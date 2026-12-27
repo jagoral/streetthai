@@ -1,0 +1,266 @@
+import { afterEach, beforeEach, expect, test } from "vitest";
+import { getRxStorageDexie } from "rxdb/plugins/storage-dexie";
+import { clearTestDatabases } from "../../../packages/db/tests/clear-test-databases.ts";
+import { createHttpBillingApiClient } from "../src/billing/api-client.ts";
+import { createBrowserSessionStore } from "../src/billing/session-store.ts";
+import { politeMark } from "../src/components/device-marks.tsx";
+import { createDbConnection } from "../src/db/use-street-thai-db.ts";
+import { wordlessScript } from "../src/features/landing/landing-marks.tsx";
+import { createSavedStore } from "../src/features/saved/saved-store.ts";
+import { signOut } from "../src/features/settings/account-screen.tsx";
+import { createPlaceStore } from "../src/features/topics/places.ts";
+import { createArea, followArea, nameOwner } from "../src/lib/area.ts";
+import { inTurnAcrossTabs } from "../src/lib/in-turn.ts";
+
+const clock = {
+  now: () => new Date("2026-12-27T09:00:00.000Z"),
+  sleep: () => new Promise<void>(() => {}),
+};
+const openAll = () => window.localStorage;
+let names = 0;
+const open: (() => Promise<void>)[] = [];
+
+/** The app as one load of a tab builds it, on the real storage and database of the browser. */
+function openTab() {
+  const loads: string[] = [];
+  const asked: string[] = [];
+  let hasDatabase = false;
+  const area = createArea(openAll);
+  const session = createBrowserSessionStore(area.openStorage);
+  const connection = createDbConnection({
+    loadStorage: async () => {
+      hasDatabase = true;
+      return getRxStorageDexie();
+    },
+    get name() {
+      return area.databaseName();
+    },
+    openStorage: area.openStorage,
+    sleep: clock.sleep,
+  });
+  const { promise: hasLoaded, resolve: load } = Promise.withResolvers<void>();
+  const loadAnew = (address = "here") => {
+    loads.push(address);
+    load();
+  };
+  const billingApi = createHttpBillingApiClient({
+    session,
+    sharedBrowser: {
+      area,
+      openAll,
+      inTurn: inTurnAcrossTabs("area-owners-test"),
+      newName: () => `test-${(names += 1)}`,
+      loadAnew,
+    },
+    fetch: async (url, init) => {
+      asked.push(url);
+      const { email = "" } = JSON.parse(String(init?.body ?? "{}"));
+      if (email !== "") lastEmail = email;
+      return Response.json(
+        { learnerId: `id-of-${lastEmail}`, email: lastEmail },
+        { headers: { "set-auth-token": `token-of-${lastEmail}` } },
+      );
+    },
+  });
+  nameOwner(area, session.read()?.learnerId);
+  const saved = createSavedStore({
+    connection,
+    clock,
+    openStorage: area.openStorage,
+    inTurn: inTurnAcrossTabs("area-owners-test-saved"),
+  });
+  const places = createPlaceStore(area.openStorage);
+  let isClosed = false;
+  const close = async () => {
+    if (isClosed) return;
+    isClosed = true;
+    if (hasDatabase) await (await connection.open()).db.close();
+  };
+  open.push(close);
+  return {
+    loads,
+    asked,
+    area,
+    session,
+    saved,
+    places,
+    close,
+    learner: connection.learner,
+    /** Resolves also when the tab only waits to load anew. */
+    signIn: async (email: string) => {
+      await Promise.race([billingApi.verifyEmailOtp(email, "123456"), hasLoaded]);
+    },
+    signOut: async () => signOut(billingApi, (await connection.open()).db, clock),
+    seen: async () => {
+      await saved.load();
+      return {
+        voice: connection.learner.read().voice,
+        opened: places.read().opened,
+        saved: saved.read().phrases.map(({ id }) => id),
+        ...paintedFirst(),
+      };
+    },
+  };
+}
+let lastEmail = "";
+
+/** What the scripts of a page decide before anything is painted. */
+function paintedFirst() {
+  const { dataset } = document.documentElement;
+  delete dataset["polite"];
+  new Function(politeMark)();
+  const isKa = dataset["polite"] === "ka";
+  delete dataset["polite"];
+  const opened: string[] = [];
+  new Function("location", wordlessScript)({ replace: (address: string) => opened.push(address) });
+  return { isKa, goesToLanding: opened.length > 0 };
+}
+
+const nobody = { voice: undefined, opened: [], saved: [], isKa: false, goesToLanding: true };
+const ann = {
+  voice: "female",
+  opened: ["hello"],
+  saved: ["hello"],
+  isKa: true,
+  goesToLanding: false,
+};
+const ben = { voice: "male", opened: ["bye"], saved: ["bye"], isKa: false, goesToLanding: false };
+
+async function annLearns(tab: ReturnType<typeof openTab>) {
+  tab.learner.choose("female");
+  tab.places.open({ id: "hello" });
+  await tab.saved.save("hello");
+}
+
+beforeEach(async () => {
+  localStorage.clear();
+  await clearTestDatabases("streetthai");
+});
+
+afterEach(async () => {
+  for (const close of open.splice(0)) await close();
+  localStorage.clear();
+  await clearTestDatabases("streetthai");
+});
+
+test("two people, one after the other, each find their own places, saved phrases and polite word", async () => {
+  const first = openTab();
+  await annLearns(first);
+  await first.signIn("ann");
+  expect(first.loads).toEqual([]);
+  expect(await first.seen()).toEqual(ann);
+  await first.signOut();
+  expect(first.loads).toEqual(["/"]);
+  expect(first.asked).toContain("/api/v1/auth/sign-out");
+  await first.close();
+
+  const second = openTab();
+  expect(await second.seen()).toEqual(nobody);
+  expect(second.session.read()).toBeNull();
+  second.learner.choose("male");
+  await second.signIn("ben");
+  expect(second.loads).toEqual([]);
+  second.places.open({ id: "bye" });
+  await second.saved.save("bye");
+  expect(await second.seen()).toEqual(ben);
+  await second.signOut();
+  await second.close();
+
+  const third = openTab();
+  await third.signIn("ann");
+  expect(third.loads).toEqual(["here"]);
+  await third.close();
+  const annAgain = openTab();
+  expect(await annAgain.seen()).toEqual(ann);
+  expect(annAgain.session.read()?.email).toBe("ann");
+  await annAgain.signOut();
+  await annAgain.close();
+
+  const fifth = openTab();
+  await fifth.signIn("ben");
+  await fifth.close();
+  expect(await openTab().seen()).toEqual(ben);
+});
+
+test("what somebody learns after a sign-out stays apart when another person signs in", async () => {
+  const first = openTab();
+  await first.signIn("ann");
+  await first.signOut();
+  await first.close();
+  const guest = openTab();
+  await annLearns(guest);
+
+  await guest.signIn("ben");
+
+  expect(guest.loads).toEqual(["here"]);
+  expect(guest.session.read()).toBeNull();
+  expect(await guest.seen()).toMatchObject({ saved: ["hello"] });
+  await guest.close();
+  const next = openTab();
+  expect(await next.seen()).toEqual(nobody);
+  expect(next.session.read()?.email).toBe("ben");
+});
+
+test("another person does not get the area of somebody whose session has ended", async () => {
+  const first = openTab();
+  await annLearns(first);
+  await first.signIn("ann");
+  first.session.write(null);
+
+  await first.signIn("ben");
+
+  await first.close();
+  const next = openTab();
+  expect(await next.seen()).toEqual(nobody);
+  expect(next.session.read()?.email).toBe("ben");
+});
+
+test("of two tabs that sign in one after the other, the later person gets an area of their own", async () => {
+  const one = openTab();
+  const other = openTab();
+  expect(other.session.read()).toBeNull();
+  await one.signIn("ann");
+
+  await other.signIn("ben");
+
+  expect(other.loads).toEqual(["here"]);
+  expect(localStorage.getItem("streetthai.session.v1")).toBeNull();
+  expect(localStorage.getItem("streetthai.owner.v1")).toBe("id-of-ann");
+  expect(createBrowserSessionStore(createArea(openAll).openStorage).read()?.email).toBe("ben");
+});
+
+test("a session from before areas had owners names the owner of its area", async () => {
+  localStorage.setItem(
+    "streetthai.session.v1",
+    JSON.stringify({ learnerId: "id-of-ann", email: "ann", token: "old" }),
+  );
+  const first = openTab();
+  await annLearns(first);
+  first.session.write(null);
+
+  await first.signIn("ben");
+
+  await first.close();
+  expect(await openTab().seen()).toEqual(nobody);
+});
+
+test("a tab that is left open loads anew when another tab signs out", async () => {
+  const left = openTab();
+  const heard = new EventTarget();
+  const loads: string[] = [];
+  left.area.prefix();
+  followArea(
+    { addEventListener: heard.addEventListener.bind(heard) },
+    left.area,
+    openAll,
+    () => void loads.push("anew"),
+  );
+  heard.dispatchEvent(new StorageEvent("storage", { key: "streetthai.area.v1" }));
+  expect(loads).toEqual([]);
+
+  await left.signIn("ann");
+  await left.signOut();
+  heard.dispatchEvent(new StorageEvent("storage", { key: "streetthai.area.v1" }));
+
+  expect(loads).toEqual(["anew"]);
+});
