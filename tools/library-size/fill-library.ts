@@ -12,6 +12,7 @@ import {
   soundIntroPack,
   soundIntroScreens,
 } from "../../packages/content/index.ts";
+import { listsOf } from "../../packages/content/lists.ts";
 import { orderLinesOf } from "../../packages/content/order-lines.ts";
 import {
   buildUps,
@@ -64,6 +65,7 @@ for (const pack of filled) {
   await writeFile(join(packsFolder, `${pack.id}.json`), JSON.stringify(pack));
 }
 await writeFile(join(root, "src/content/index.json"), JSON.stringify(indexOf(filled)));
+await writeFile(join(root, "src/content/lists.json"), JSON.stringify(listsOf(filled)));
 await writeFile(join(root, "src/content/order-lines.json"), JSON.stringify(orderLinesOf(filled)));
 await fillRegistry(filled.map(({ id }) => id));
 console.log(

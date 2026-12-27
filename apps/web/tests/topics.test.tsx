@@ -805,8 +805,7 @@ function slowPacks() {
     arrive: () => network.resolve(),
     fail: () => network.reject(new TypeError("offline")),
     content: createContentCatalog("internal", {
-      loadOrderLines: async () => [],
-      index: libraryFrom(topicLibrary).index,
+      ...libraryFrom(topicLibrary),
       entries: topicLibrary.map((pack) => ({
         id: pack.id,
         async load(): Promise<StudioPack> {
@@ -828,8 +827,7 @@ interface Network {
 /** Paid packs load only while the network is not offline. */
 function flakyPacks(network: Network) {
   return createContentCatalog("internal", {
-    loadOrderLines: async () => [],
-    index: libraryFrom(topicLibrary).index,
+    ...libraryFrom(topicLibrary),
     entries: topicLibrary.map((pack) => ({
       id: pack.id,
       async load(): Promise<StudioPack> {

@@ -1,11 +1,10 @@
-# Better Auth inside the Elysia API signs learners in, and RxDB replicates through Elysia routes
+# Better Auth inside the Elysia API signs learners in, and one route joins their progress
 
-Sign-in is Better Auth, running as a library inside the Elysia API at `/api/v1/auth/*` and storing users and sessions in Neon ([ADR-0007](0007-railway-neon-platform.md)). Learner data replicates through three Elysia routes per collection, which implement RxDB's HTTP replication protocol: a checkpointed pull, a push that detects conflicts, and an SSE change stream. Every replicated write therefore passes through the same Zod validation, auth macro and error shape as the rest of the API ([ADR-0005](0005-elysia-api-layer.md)), and the `verify:sync` model describes a protocol this repo owns. The [TOM-65](https://linear.app/tomasz-goral/issue/TOM-65) spike passed both gates on a deployed preview; the evidence comment on that issue holds the raw numbers.
+Sign-in is Better Auth, running as a library inside the Elysia API at `/api/v1/auth/*` and storing users and sessions in Neon ([ADR-0007](0007-railway-neon-platform.md)). The app reads and writes a **Learner**'s progress on the device, so nothing waits for the network. One Elysia route, `POST /api/v1/learner/progress`, joins what the devices of one account know. Every synced write therefore passes through the same Zod validation, auth macro and error shape as the rest of the API ([ADR-0005](0005-elysia-api-layer.md)), and `bun run verify:sync` checks rules that this repo owns. The [TOM-65](https://linear.app/tomasz-goral/issue/TOM-65) spike passed the sign-in gate on a deployed preview; the evidence comment on that issue holds the raw numbers.
 
 | ID | Gate | Result |
 | -- | -- | -- |
 | G3 | Better Auth signs in on a preview, the handoff works across storage boundaries, and protected routes return 401 in the error shape | PASS for the email code: a real code went out through Resend EU, sign-in returned a bearer token, and an anonymous call got `401 {error:{code:"unauthorized",...}}`. The handoff passed between two clients with no shared storage. Google sign-in was not run: the OAuth client waits for the privacy page ([TOM-47](https://linear.app/tomasz-goral/issue/TOM-47)) |
-| G4 | `learner_settings` syncs through Elysia and survives offline edits and reconnect | PASS: a Vitest browser test with real IndexedDB (Dexie storage) against a real Bun server covers offline edits, a close and reopen with a pending push, a delete against a stale edit, and ABA, 100 runs with no failure. The same routes ran on Neon in staging and in the preview |
 | N5 | OXLint strict rules on Better Auth and Drizzle code | 2: no `as` casts were needed. First-pass code hit `no-underscore-dangle` on RxDB's `_deleted` (fixed with a destructuring rename), plus `no-shadow`, `consistent-function-scoping`, `no-bare-error` and `no-array-sort`, all fixed without a suppression |
 
 ## Sessions are bearer tokens, for the PWA and the NitroUI app alike
@@ -36,19 +35,46 @@ sequenceDiagram
 
 The server stores only the SHA-256 of the handoff ID, and a claim deletes the row, so a second claim returns 404. Better Auth's verify returns the same session the Safari tab holds, not a new one, so signing out in either place signs out both.
 
-## Replication is RxDB's HTTP protocol over three routes
+## Progress follows the account
 
-| Route | Body | Answer |
-| -- | -- | -- |
-| `POST /api/v1/sync/learner-settings/pull` | `{ checkpoint: { id, updatedAt } \| null, limit }` | Documents changed after the checkpoint, oldest first, and the new checkpoint |
-| `POST /api/v1/sync/learner-settings/push` | `[{ assumedMasterState?, newDocumentState }]` | The current server document for each conflict; an empty array means every write applied |
-| `GET /api/v1/sync/learner-settings/stream` | none | SSE: `ready` on connect (the client answers with a resync), `change` with a pull-shaped batch, and `heartbeat` every 8 s |
+The rules are pure functions in [`@streetthai/progress`](../../packages/progress/index.ts). The route and the device call the same ones. The exchange is not switched on yet: until it is, all progress stays on the device.
 
-All three require `{ auth: true }` and scope every query to the session's learner. The server alone sets `updatedAt`, as `max(now, last + 1)` per learner inside the push transaction, with the learner's rows locked `FOR UPDATE`, so a `(updatedAt, id)` checkpoint never skips a change. `updatedAt` lives only on the server and in the checkpoint, so the client RxDB schema in `@streetthai/db` stays unchanged. A push conflicts when the server document differs from `assumedMasterState`, and RxDB's default handler lets the server version win. Clients read the stream with `fetch` and a stream parser, not `EventSource`, because `EventSource` cannot send an `Authorization` header and Hermes has no `EventSource`.
+RxDB's replication protocol is not used. In it one side of a conflict wins, but progress made on two devices must be added together. Most of the progress is also not in RxDB: Home needs it before the database opens, so it is in `localStorage`.
 
-## A guest keeps data on the device until first sign-in
+| Kind | Rule when two devices differ |
+| :-- | :-- |
+| Phrases heard, built, started | A mark only ever becomes true. A retired id is mapped to the current one first. |
+| Order of the phrases | The day of the last opening, then its turn: one more than the highest turn that the device knew. |
+| Days on which a line was met | All days together, each once, at most the latest 30. A count from before days were kept stays beside them, one per area, and the largest total wins. |
+| Saved phrases | One entry per save, with a random id. "Removed" only ever becomes true. |
+| Old phrases offered on a day | The newer day wins. For one day, the lines and the end come from one device, the same one everywhere, and what was left behind on either counts. |
+| Polite word, old phrases not remembered, later the missed answers | The account wins when both sides changed. The next change of the device that made the last one is never a conflict. |
+| First conversation said to its end, sound intro done | A mark only ever becomes true. |
 
-A learner without an account writes only to local RxDB, and nothing replicates. On first sign-in, replication starts. Local documents the server has never seen are pushed without an `assumedMasterState` and applied. A document that already exists on the server, because the learner used the app on another device first, conflicts and the server version wins. Anonymous server accounts are not created, so the API never holds data for someone who has not signed in.
+- **Missing is not removed.** A browser may drop its storage at any time. Only a removal that somebody tapped travels.
+- **A removal ends the saves that the device showed, and no other.** A phrase that was saved again elsewhere stays saved. After an exchange has noted the removal, Undo is a new save in the old place. Before that it only takes back the tap, so a removal on another device still counts. An Undo has the time of the old save, so an Undo on another device can be the same phrase on the screen. A removal then ends both.
+- **When in doubt a phrase stays saved.** If the app is closed in the milliseconds in which an exchange writes, one removal may have to be repeated: the phrase comes back once, and the **Learner** removes it again. No save is lost by this.
+- **Taps and the exchange take turns, under the lock `streetthai.saved` that taps use already.** The notes that wait are carried out before a request, before its answer and before the Memory Bank is changed. Otherwise a waiting removal would end a save that nobody saw. The device then notes its own saves and removals, joins the answer, changes the Memory Bank, and only then notes what it shows. Without Web Locks there is no exchange.
+- **A device sends single entries, never a whole document**, so an old version of the app cannot erase what it does not know. The same request twice changes nothing.
+- **Limits:** 500 entries and 64 KB per request, 5,000 entries per **Learner**, and no day later than tomorrow. A day from a wrong clock is dropped alone, and the marks beside it stay. One bad entry is refused alone. Logs hold counts, never ids.
+- **What stays on the device:** the name, the country, the chosen country and job, the unfinished place in the conversation, theme and sounds, marks of what was asked or seen once, kept recordings, Food choices, and the session. `met-days` also holds the country and the job that the **Learner** said to Bee, so these ids are never sent.
+
+## Each owner has an area in the browser
+
+Several people can use one browser. An area is a set of storage keys, a database and a session. It belongs to nobody yet, or to one account. A pointer names the current one, and the keys and the database from before areas are the first one.
+
+- **Without an account nothing leaves the device.** On sign-in the owner is written into the area before there is a session, and then its progress is joined with the account. Anonymous server accounts are not created.
+- **Storage that was lost in part is asked about.** A browser can drop `localStorage` and keep the database. When the app finds anything in the database that travels and none of its keys, it first writes a mark that lasts until the question is answered, and only then its other keys. Until somebody signs in, the app shows what is there, as today. When the database cannot be read, a sign-in treats the area as one that somebody may have used.
+- **Sign-in decides under one lock**, and reads the owner again there. Another tab may have signed in meanwhile.
+- **Names of areas are random and never used again.** What a tab that was left open still writes stays in its own area, and never reaches the next account. Such a tab loads the current area as soon as it notices.
+- **Another account gets its own area, and sees only its own progress.** Progress that somebody made after a sign-out, or after a session had ended, stays apart and unseen. Once somebody is signed in, the app asks "Is this yours?" and says what is there, such as the number of saved phrases, but no name and no email. Only a "yes" moves it into their account. Closing the question is a "no" for now, and it may come again on another day.
+- **When the account whose session ended comes back**, what was learned meanwhile joins it without a question.
+- **Sign-out opens a new, empty area.** The next person sees nothing of this one, and nothing that somebody left unclaimed. The old area is deleted once the server has confirmed everything in it and no tab holds it. What never travels is then gone from this device. Somebody who learns without an account on a shared device therefore no longer sees that progress after another person has signed in and out. It is kept, and theirs again after a sign-in and a "yes".
+- **A deleted account is never filled again by a device.** The old session ends with the account, and an account made later with the same email is another owner.
+
+## The models prove that each rule is needed
+
+`bun run verify:sync-models` runs [`SavedSync.tla`](../../specs/tla/SavedSync.tla) for saved phrases on two devices, and [`AccountAreas.tla`](../../specs/tla/AccountAreas.tla) for people and tabs in one browser. [`check-rules.ts`](../../tools/tla/check-rules.ts) then takes out one rule after the other, and fails unless the model breaks the promise that this rule keeps. It also shows that the good endings can be reached, because a model in which nothing arrives would keep every promise. `bun run verify:sync-wide` checks larger bounds and takes some minutes, so do it in CI, not on a computer that somebody works on. CI runs both only when the rules or the models change, because the models read no other code. Three saves found errors that two did not. Outside CI, TLC uses two cores at a low priority and stops after five minutes. `bun run verify:sync` runs the same walk of two devices on the functions of `@streetthai/progress`.
 
 ## Two marks tell a page what the database cannot say in time
 
@@ -63,17 +89,17 @@ The database opens after the first paint, but the page must know at once which p
 - **A change that the database reports never starts the app** and never replaces a word this tab has not saved yet.
 - **Every page is prerendered with `kráp`.** For somebody who says `kâ`, the parts that depend on the voice (`useVoiced`) stay hidden, in their place, until the app has put them right. Nobody who says `kâ` is greeted with `kráp`.
 
-## The days on which a line was met stay on the device
+## The days on which a line was met are counted on the device
 
-So that old lines can come back, [`met-days.ts`](../../apps/web/src/features/old-lines/met-days.ts) keeps in `localStorage`, under `streetthai.met-days.v1`, for each phrase on how many different days the Learner has met it and the last of these days, and the last two days on which they met anything. It is not replicated.
+So that old lines can come back, [`met-days.ts`](../../apps/web/src/features/old-lines/met-days.ts) keeps in `localStorage`, under `streetthai.met-days.v1`, for each phrase on how many different days the Learner has met it and the last of these days, and the last two days on which they met anything. It is sent only by the exchange above.
 
 - **A phrase counts as met** when it was heard or left with Next, where it also becomes the Learner's place in a Topic. The Learner's own lines in the first conversation count at its end, the country only when it has a line.
 - **A day begins at local midnight.** A day that is one ahead, after a flight to the west, counts as today. A day further ahead comes from a wrong clock and is ignored once the line is met again.
 - **[`oldLines`](../../apps/web/src/features/old-lines/old-lines.ts) decides the order:** the lines met on the fewest days first, then those met the longest ago. How many of them a screen shows is up to the screen.
 
-## The Memory Bank is one document per saved phrase, on the device only
+## The Memory Bank is one document per saved phrase
 
-A saved phrase is one document, `{ id, savedAt }`, in the RxDB collection `memory_bank` ([`memory-bank.ts`](../../packages/db/lib/memory-bank.ts)). It has no replication routes yet, so it never leaves the device. Two devices that save different phrases touch different documents, and removing a phrase leaves RxDB's deleted document as a tombstone, so a later push can tell the server about the removal instead of the server's copy bringing the phrase back.
+A saved phrase is one document, `{ id, savedAt }`, in the RxDB collection `memory_bank` ([`memory-bank.ts`](../../packages/db/lib/memory-bank.ts)). Removing a phrase leaves RxDB's deleted document, which tells a removal from a document that is missing.
 
 - **A new collection leaves the old data alone.** Dexie storage keeps each collection in an IndexedDB database of its own, so adding one runs no migration on a Learner's settings or Pass. `memory-bank.browser.test.ts` proves it in real IndexedDB, from a copy of the schemas that shipped before.
 - **The Memory Bank may fail alone.** On a phone without room for the new collection, settings and the Pass still open and saving reports an error, because a full disk must not lock out a **Learner** who paid.
@@ -83,14 +109,13 @@ A saved phrase is one document, `{ id, savedAt }`, in the RxDB collection `memor
 - **Notes are safe to repeat, and one tab at a time carries them out.** A note holds the time of the save, so doing it twice changes nothing, and a Web Lock keeps a late write of one tab from undoing a tap in another. `bun run verify:sync` checks the order of these steps, in [`SavedNotes.tla`](../../specs/tla/SavedNotes.tla) and on the real code.
 - **"Saved on this device" waits for the database.** A browser may write `localStorage` to the disk a moment later, so the words appear only once the Memory Bank holds the phrase.
 - **One refused write never blocks the next.** RxDB's cached queries and `incrementalUpsert` keep a rejected promise until the app reloads. Settings, the Pass and the Memory Bank therefore read and write through [`documents.ts`](../../packages/db/lib/documents.ts) or the storage itself, in a queue per collection. Only a collection that IndexedDB refused to open stays closed until the app reloads.
-- **Clearing browser data loses the phrases.** Until replication exists there is no second copy, and a browser may also evict the data of a site that is rarely opened. The Saved screen says that saves live on this device only.
-- **Replication needs a conflict rule of its own.** With RxDB's default handler the server wins, so a phrase a guest saves again would be lost at first sign-in when the server holds its tombstone. Settle that rule, and model it in `verify:sync`, together with the routes. `savedAt` orders the phrases of one device and is not a trustworthy time: one save under a clock that runs ahead moves every later save after it.
+- **Clearing browser data loses the phrases.** Until the exchange is switched on there is no second copy, and a browser may also evict the data of a site that is rarely opened. The Saved screen says that saves live on this device only.
+- **`savedAt` orders the phrases, and nothing else.** One save under a clock that runs ahead moves every later save after it, so no rule of the exchange compares times to decide what is saved.
 
 ## Consequences
 
-- **Content equality cannot catch ABA.** A server value that changes and changes back looks unchanged to an offline client, so its stale edit is accepted. That is fine for `learner_settings`. Collections where last-writer detection matters, such as review logs, must replicate a server revision field, and the `verify:sync` TLA+ model must cover it.
 - **The handoff needs a confirmation code before launch.** Anyone can open the sign-in page with a handoff ID they made, so a phishing link could hand a victim's session to the attacker's app. Show the same short code in the app and in the Safari tab, and complete the handoff only after the learner confirms they match.
 - **The handoff is not yet tested on a device.** The spike tested it between two clients with no shared storage, not from iOS Safari to a home-screen app.
-- **Sync fan-out is in-process.** The Postgres store notifies listeners in the same process, which works with one Railway replica. Move to `LISTEN/NOTIFY` or a broker before adding a replica.
-- **`@streetthai/db` must expose its RxDB collections** (or accept a replication hook) so the app can start replication; the spike's browser test declared the schema inline.
-- **Guest merge is per document.** A learner who onboarded as a guest on a second device keeps the first device's settings after signing in. Revisit if learners report lost choices.
+- **The other device shows news once it is opened with a signal.** There is no permanent connection, so no sync state lives in the memory of a server, and a second replica needs nothing more.
+- **Deleting an account deletes its synced progress**, through a foreign key to the user. It cannot reach data on the devices.
+- **A new kind of progress needs a rule here first.** One that is neither a mark that becomes true nor a choice, such as a review log, needs its own model in `verify:sync-models`.

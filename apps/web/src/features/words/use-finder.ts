@@ -1,30 +1,52 @@
+import type { ContentCatalog, LibraryLists } from "@streetthai/content";
 import { useEffect, useState } from "react";
+import type { Found } from "./find-words.ts";
 
-export type Finder = typeof import("./finder.ts");
+type FinderCode = typeof import("./finder.ts");
+
+/** The search and its results. */
+export interface Finder extends Omit<FinderCode, "findWords"> {
+  /** What stands under the text in the words, the sets, the phrases and the dishes. */
+  readonly find: (text: string) => Found | undefined;
+}
+
+/** What the search looks through. The words and the dishes load with it. */
+export type Searched = Pick<ContentCatalog, "loadLists" | "peekLists" | "phrases" | "topics">;
 
 /**
- * The search, `undefined` while it loads, or `"failed"`. It loads after the page, because Phrases has to open
- * fast. Once loaded it is there at once, so that Back shows the results in the first picture.
+ * The search in `content`, `undefined` while it loads and without `content`, or `"failed"`. It loads after the
+ * page, because Phrases has to open fast. Once loaded it is there at once, so that Back shows the results in
+ * the first picture.
  */
-export function useFinder(isWanted: boolean): Finder | "failed" | undefined {
-  const [finder, setFinder] = useState<Finder | "failed" | undefined>(() => loaded);
+export function useFinder(content: Searched | undefined): Finder | "failed" | undefined {
+  const [, setCame] = useState<LibraryLists | undefined>(undefined);
+  const [failedFor, setFailedFor] = useState<Searched | undefined>(undefined);
   useEffect(() => {
-    if (!isWanted || loaded !== undefined) return;
+    if (content === undefined || finderIn(content) !== undefined) return;
     let isCurrent = true;
-    void import("./finder.ts").then(
-      (module) => {
-        loaded = module;
-        if (isCurrent) setFinder(module);
+    void Promise.all([import("./finder.ts"), content.loadLists()]).then(
+      ([module, lists]) => {
+        code = module;
+        if (isCurrent) setCame(lists);
       },
       () => {
-        if (isCurrent) setFinder("failed");
+        if (isCurrent) setFailedFor(content);
       },
     );
     return () => {
       isCurrent = false;
     };
-  }, [isWanted]);
-  return finder;
+  }, [content]);
+  if (content === undefined) return undefined;
+  return finderIn(content) ?? (failedFor === content ? "failed" : undefined);
 }
 
-let loaded: Finder | undefined;
+function finderIn({ phrases, topics, peekLists }: Searched): Finder | undefined {
+  const lists = peekLists();
+  if (code === undefined || lists === undefined) return undefined;
+  const { findWords, ...parts } = code;
+  const where = { phrases, topics, sets: lists.wordSets, dishes: lists.dishes };
+  return { ...parts, find: (text) => findWords(where, text) };
+}
+
+let code: FinderCode | undefined;

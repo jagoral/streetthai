@@ -5,20 +5,17 @@ import { prefersReducedMotion } from "../../../lib/reduced-motion.ts";
 export const OPENING_MS = 300;
 
 /** Lets an element come from `from` to where it is. It does nothing for a Learner who asks for less motion. */
-export function slide(element: Element | null, from: SlideStart): void {
+export function slide(element: Element | null, from: SlideStart, to: SlideStart = rest): void {
   if (prefersReducedMotion()) return;
-  element?.animate(
-    "clipPath" in from ? [from, { clipPath: wholeGround }] : [from, { transform: "none" }],
-    {
-      duration: OPENING_MS,
-      easing: "cubic-bezier(0.32, 0.72, 0, 1)",
-    },
-  );
+  element?.animate([from, to], {
+    duration: OPENING_MS,
+    easing: "cubic-bezier(0.32, 0.72, 0, 1)",
+  });
 }
 
 type SlideStart = { readonly transform: string } | { readonly clipPath: string };
 
-const wholeGround = "inset(0 round 20px)";
+const rest: SlideStart = { transform: "none" };
 
 /**
  * Lets the rows of a list make room for the open one. The row `at` that was tapped, or else the one that

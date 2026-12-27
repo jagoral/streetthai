@@ -66,4 +66,3 @@ The spike's server used 0.21-0.29 GB of RAM and almost no CPU, which is about $3
 - **Migrations run at boot on one replica.** Drizzle's migrator takes no lock, so add a pre-deploy migration step before running more than one replica.
 - **SSE needs a heartbeat under 10 s.** Bun closes a connection that is idle for 10 s, and Cloudflare closes one that is idle for about 100 s. Stream routes send a `heartbeat` event every 8 s.
 - **Cloudflare must respect origin cache headers.** The zone's Browser Cache TTL was set to "Respect existing headers" after Cloudflare rewrote `sw.js` to `max-age=14400`. Nitro's route rule sends `cache-control: no-cache` for `/sw.js`, so a new service worker reaches learners on their next visit.
-- **One replica fans out sync changes in memory.** Running a second replica needs Postgres `LISTEN/NOTIFY` or a broker behind the sync stream ([ADR-0008](0008-better-auth-and-rxdb-sync.md)).

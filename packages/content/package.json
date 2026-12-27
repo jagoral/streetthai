@@ -5,6 +5,8 @@
   "exports": {
     ".": "./index.ts",
     "./committed": "./committed.ts",
+    "./dish-orders": "./dish-orders.ts",
+    "./lists": "./lists.ts",
     "./order-lines": "./order-lines.ts"
   },
   "scripts": {
