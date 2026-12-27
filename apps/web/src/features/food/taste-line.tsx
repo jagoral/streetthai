@@ -2,6 +2,7 @@ import { dishTastes, type DishTaste } from "@streetthai/content";
 import { cn } from "../../lib/utils.ts";
 import { DottedWords } from "./dotted-words.tsx";
 import { Chili } from "./taste-marks.tsx";
+import type { DishOrder } from "./use-dish-order.ts";
 
 interface DishTasteProps {
   readonly slug: string;
@@ -35,8 +36,9 @@ export function TasteAdvice({ sentences, className }: TasteAdviceProps) {
   );
 }
 
-export function adviceFor(slug: string): readonly string[] {
-  return dishTastes[slug]?.advice ?? [];
+/** What to know about the taste of a dish, and before the choice of its meat. */
+export function adviceOf(slug: string, { advice }: Pick<DishOrder, "advice">): readonly string[] {
+  return [...(dishTastes[slug]?.advice ?? []), ...advice];
 }
 
 /** The words in the order of a sentence: what can taste hot with a mild dish stands last, right after "not spicy". */

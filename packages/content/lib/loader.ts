@@ -9,7 +9,7 @@ import { firstConversationFrom, type FirstConversation } from "./first-conversat
 import { indexOf, isVoiced, stepId, type IndexedPack, type Stroke } from "./library-index.ts";
 import type { SpecialLetter, StoredLists } from "./library-lists.ts";
 import { isLiveReady } from "./live-ready.ts";
-import type { OrderChange } from "./order-lines.ts";
+import type { DishLines, OrderChange, ShortOrders } from "./order-lines.ts";
 import type { VerbUse } from "./verb-lines.ts";
 import type { PackEntry, PackLibrary } from "./packs.ts";
 import { parseStudioPack } from "./parse/studio-pack.ts";
@@ -221,6 +221,8 @@ export interface ContentCatalog {
   getDish(slug: string): Promise<Dish | undefined>;
   /** What a Learner can ask for after the order of a dish, only with sound. Often nothing. */
   getOrderChanges(this: void, slug: string): Promise<readonly OrderChange[]>;
+  /** The shortest ways to order a dish, only with sound. Nothing when its usual one has none yet. */
+  getShortOrders(this: void, slug: string): Promise<ShortOrders | undefined>;
   /** How people use a verb of a Word Set, by its word card: up to three lines, only with sound. Often nothing. */
   getVerbUses(this: void, wordId: string): Promise<readonly VerbUse[]>;
 }
@@ -415,26 +417,26 @@ export function createContentCatalog(
     });
   }
 
-  let dishChanges: Promise<(slug: string) => readonly OrderChange[]> | undefined;
+  let dishLines: Promise<DishLines> | undefined;
 
-  async function loadDishChanges() {
-    const [{ orderChangesOf }, lines] = await Promise.all([
+  async function loadDishLines(): Promise<DishLines> {
+    const [{ dishLinesOf }, lines] = await Promise.all([
       import("./order-lines.ts"),
       loadOrderLines(),
     ]);
-    return orderChangesOf(
+    return dishLinesOf(
       lines,
       (line) => shows(line) && admitted.some(({ id }) => id === line.packId),
     );
   }
 
   /** Loads the lines once, so that the arrow keys go from dish to dish without a wait. */
-  async function getOrderChanges(slug: string): Promise<readonly OrderChange[]> {
-    dishChanges ??= loadDishChanges().catch((error: unknown) => {
-      dishChanges = undefined;
+  function openDishLines(): Promise<DishLines> {
+    dishLines ??= loadDishLines().catch((error: unknown) => {
+      dishLines = undefined;
       throw error;
     });
-    return (await dishChanges)(slug);
+    return dishLines;
   }
 
   let usesOfVerbs: Promise<(wordId: string) => readonly VerbUse[]> | undefined;
@@ -491,7 +493,8 @@ export function createContentCatalog(
     async getDish(slug) {
       return (await listDishes()).find((dish) => dish.slug === slug);
     },
-    getOrderChanges,
+    getOrderChanges: async (slug) => (await openDishLines()).changes(slug),
+    getShortOrders: async (slug) => (await openDishLines()).shortOrders(slug),
     getVerbUses,
   };
 }

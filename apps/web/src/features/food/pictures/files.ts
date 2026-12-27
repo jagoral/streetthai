@@ -31,6 +31,10 @@ import tomYumGoong from "./tom-yum-goong.svg?url&no-inline";
 import tomYumNoodles from "./tom-yum-noodles.svg?url&no-inline";
 import padKraPaoLayers from "./pad-kra-pao-layers.svg?url&no-inline";
 import somTamLayers from "./som-tam-layers.svg?url&no-inline";
+import padKraPaoBeefLayers from "./pad-kra-pao-beef-layers.svg?url&no-inline";
+import padKraPaoChickenLayers from "./pad-kra-pao-chicken-layers.svg?url&no-inline";
+import padKraPaoCrispyPorkLayers from "./pad-kra-pao-crispy-pork-layers.svg?url&no-inline";
+import padKraPaoShrimpLayers from "./pad-kra-pao-shrimp-layers.svg?url&no-inline";
 
 export const dishPictureFiles: Readonly<Record<string, string>> = {
   "boat-noodles": boatNoodles,
@@ -68,4 +72,14 @@ export const dishPictureFiles: Readonly<Record<string, string>> = {
 export const livingPlateFiles: Readonly<Record<string, string>> = {
   "pad-kra-pao": padKraPaoLayers,
   "som-tam": somTamLayers,
+};
+
+/** The plates of a dish with its other meats. The one above shows the usual meat. */
+export const meatPlateFiles: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  "pad-kra-pao": {
+    beef: padKraPaoBeefLayers,
+    chicken: padKraPaoChickenLayers,
+    "crispy-pork": padKraPaoCrispyPorkLayers,
+    shrimp: padKraPaoShrimpLayers,
+  },
 };

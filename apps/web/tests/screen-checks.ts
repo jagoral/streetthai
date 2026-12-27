@@ -92,6 +92,7 @@ export async function loadFonts(): Promise<void> {
   await Promise.all([...document.fonts].map((face) => face.load()));
 }
 
+/** Everything stays on the screen, and in its own box, except a word of a large line, whose meaning and tint reach out of it. */
 export function expectNoHorizontalOverflow(container: Element): void {
   expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
   const tooWide: string[] = [];
@@ -100,7 +101,8 @@ export function expectNoHorizontalOverflow(container: Element): void {
     if (element.closest(unseen) !== null) continue;
     const { scrollWidth, clientWidth, tagName, className } = element;
     const { right } = element.getBoundingClientRect();
-    if (scrollWidth > (clientWidth || scrollWidth) || right > window.innerWidth) {
+    const isTooFull = !element.matches(wordOfLine) && scrollWidth > (clientWidth || scrollWidth);
+    if (isTooFull || right > window.innerWidth) {
       tooWide.push(`${tagName} ${className}: ${scrollWidth} in ${clientWidth}, ends at ${right}`);
     }
   }
@@ -234,6 +236,7 @@ export function rgb(hex: string): string {
     : `rgba(${red}, ${green}, ${blue}, ${cssAlpha(alpha)})`;
 }
 
+const wordOfLine = '[data-slot="stage-words"], [data-slot="stage-words"] *';
 const starting = "[data-starting-style]";
 const transparent = "rgba(0, 0, 0, 0)";
 const painted = new Map<string, readonly number[]>();

@@ -1,0 +1,220 @@
+import type { ShortOrder, Voice } from "@streetthai/content";
+import { useEffect, useRef, useState } from "react";
+import type { AudioPlayer } from "../../audio/audio-player.ts";
+import { ClipError, PlayButton } from "../../components/play-button.tsx";
+import { cn } from "../../lib/utils.ts";
+import type { RideMotion } from "../../ride/ride-motion.ts";
+import { useBallRide } from "../../ride/use-ball-ride.ts";
+import { StageSlower } from "../../stage/stage-controls.tsx";
+import { keepFocus } from "../../stage/stage-keys.ts";
+import { useStageWindow, type StageWindow } from "../../stage/stage-window.ts";
+import type { WordsBox } from "../../stage/stage-words.tsx";
+import { LongerWay, LongerWayButton } from "./longer-way.tsx";
+import { MeatChoice } from "./meat-choice.tsx";
+import { OrderWords } from "./order-words.tsx";
+import type { DishOrder } from "./use-dish-order.ts";
+import type { OrderSound } from "./use-order-sound.ts";
+
+export interface OrderSlipProps {
+  readonly slug: string;
+  readonly said: DishOrder;
+  readonly sound: OrderSound;
+  readonly voice: Voice;
+  readonly audio: AudioPlayer;
+  readonly playbackRate: number;
+  readonly onSlowerChange: (slower: boolean) => void;
+  readonly motion: RideMotion | undefined;
+  readonly isPhone?: boolean;
+}
+
+/**
+ * The order as a slip of paper: the dish large, and under it every change that was added, with its strokes and
+ * meanings. Nothing on it ever leaves its place, so that somebody can read all of it while it sounds. Play says
+ * the whole order and the ball goes from line to line. It fades at the end of a line, because a flight back to Play
+ * would take it over the letters. The name of a line says that line, and a word itself. The
+ * word for the meat opens what else the dish can be ordered with. A plain omelette has no such word, so there its
+ * name stands under the line and opens the same list.
+ */
+export function OrderSlip({
+  slug,
+  said,
+  sound,
+  voice,
+  audio,
+  playbackRate,
+  onSlowerChange,
+  motion,
+  isPhone = false,
+}: OrderSlipProps) {
+  const window = useStageWindow();
+  const { order, lines, chosen, choices, choice, choose, longer, isLongerSame } = said;
+  const [isLonger, setIsLonger] = useState(false);
+  if (isLonger && !isLongerSame) setIsLonger(false);
+  const current = lines[sound.at] ?? order;
+  const ride = useBallRide({ playback: sound.clip, line: current, motion, carry: audio });
+  const { play, at, rest } = sound;
+  const isResting = at !== 0 && play.status === "idle" && ride.phase === "home";
+  useEffect(() => {
+    if (isResting) rest();
+  }, [isResting, rest]);
+  const button = useRef<HTMLButtonElement>(null);
+  const canPlay = order.clip !== undefined;
+  const { large, extra } = isPhone ? phoneWords : largestWords(window);
+  const isTwoRows = isPhone && longer === undefined;
+  const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
+  const meats = (box: WordsBox | undefined) =>
+    choice && (
+      <MeatChoice
+        box={box}
+        choices={choices}
+        choice={choice}
+        voice={voice}
+        isFlat={isPhone}
+        onToggle={() => setIsLonger(false)}
+        onChoose={(next: ShortOrder) => {
+          choose(next);
+          sound.sayNew(0, next.lines[voice]);
+        }}
+      />
+    );
+  return (
+    <section
+      aria-labelledby="your-order"
+      data-ride-still={isPhone && sound.saysNew ? "" : undefined}
+      className={cn(
+        "order-slip relative shrink-0 text-card-foreground",
+        isPhone
+          ? "-mx-4 px-4.5 pt-3 pb-5 max-[359px]:-mx-2 max-[359px]:px-1.5"
+          : "-mx-6 px-6 pt-2 pb-3 tall:pt-4 tall:pb-4",
+      )}
+    >
+      <div className="mb-1 flex flex-wrap items-center gap-x-3.5 gap-y-2 border-b-2 border-dashed border-border pb-2 tall:mb-3 tall:pb-3.5">
+        {canPlay && (
+          <PlayButton
+            playback={play}
+            label="Play your order"
+            ride={{ home: button, ballIsOut: ride.ballIsOut }}
+            size="small"
+          />
+        )}
+        <div>
+          <h2 id="your-order" className="text-ui-lead-lg leading-6 font-medium">
+            Your order
+          </h2>
+          {order.clip?.source === "preview" && (
+            <p className="text-ui-sm leading-5 text-muted-foreground">AI voice</p>
+          )}
+        </div>
+        {canPlay && (
+          <div className="ml-auto">
+            <StageSlower slower={playbackRate !== 1} onSlowerChange={onSlowerChange} />
+          </div>
+        )}
+      </div>
+      <ClipError playback={play} className="pb-2 text-left" />
+      <ol aria-label="Your order, line by line">
+        {lines.map((line, index) => (
+          <li
+            key={chosen[index - 1]?.id ?? "order"}
+            data-slot="order-line"
+            className={cn("relative", index > 0 && "added-word tall:pt-1")}
+          >
+            <div
+              className={cn(
+                "transition-opacity duration-200",
+                sound.saysAll && at !== index && "opacity-40",
+              )}
+            >
+              <div className="flex flex-wrap items-center gap-x-3 tall:mb-1">
+                <LineName
+                  says={says[index] ?? ""}
+                  canPlay={line.clip !== undefined}
+                  isPhone={isPhone}
+                  onPress={() => sound.practise(index)}
+                />
+                <p aria-live="polite" className="text-ui-md font-medium">
+                  {sound.isYourTurn && at === index && "Your turn: say it"}
+                </p>
+                {index === 0 && longer !== undefined && !isPhone && (
+                  <LongerWayButton
+                    isOpen={isLonger}
+                    isThere={isLongerSame}
+                    onPress={() => setIsLonger((last) => !last)}
+                    className="ml-auto min-h-7"
+                  />
+                )}
+              </div>
+              <OrderWords
+                sentence={line}
+                isOneRow={index > 0 || !isTwoRows}
+                largest={index > 0 ? extra : isTwoRows ? phoneWords.inTwoRows : large}
+                ride={at === index && canPlay ? ride : undefined}
+                over={
+                  index === 0 && choice?.choice ? { ...choice.choice, render: meats } : undefined
+                }
+                onPart={(part) => {
+                  sound.stop();
+                  if (line.clip !== undefined) audio.playPart(line.clip.url, part);
+                }}
+              />
+            </div>
+            {index === 0 && isLonger && longer !== undefined && !isPhone && (
+              <LongerWay
+                slug={slug}
+                longer={longer}
+                audio={audio}
+                playbackRate={playbackRate}
+                onSound={sound.stop}
+                isOneRow
+                className="added-word absolute top-full right-0 z-30 mt-1 w-full rounded-2xl border border-border bg-card px-4 py-2 shadow-[0_12px_32px_rgb(20_30_50/0.22)]"
+              />
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+interface LineNameProps {
+  readonly says: string;
+  readonly canPlay: boolean;
+  readonly isPhone: boolean;
+  readonly onPress: () => void;
+}
+
+/** What a line means. A press says the line. */
+function LineName({ says, canPlay, isPhone, onPress }: LineNameProps) {
+  const className = "text-left text-ui-md font-medium text-pretty grand:text-ui-lead-lg";
+  if (!canPlay) return <p className={className}>{says}</p>;
+  return (
+    <button
+      type="button"
+      aria-label={`Play: ${says}`}
+      data-practice=""
+      onMouseDown={keepFocus}
+      onClick={onPress}
+      className={cn(
+        className,
+        "-ml-2.5 flex items-center rounded-full px-2.5 transition-colors duration-120 hover:bg-secondary",
+        isPhone ? "-my-2 min-h-11" : "min-h-7",
+      )}
+    >
+      {says}
+    </button>
+  );
+}
+
+interface LargestWords {
+  readonly large: number;
+  readonly extra: number;
+}
+
+/** The largest words on a phone, in frame px: the dish, a change, and a dish that stands over how many. */
+const phoneWords = { large: 36, extra: 25, inTwoRows: 32 } as const;
+
+/** The largest words on a desktop, so that a dish with two changes stands in the window without a scroll. */
+function largestWords({ width, height }: StageWindow): LargestWords {
+  if (width >= 1800 && height >= 900) return { large: 88, extra: 48 };
+  return height > 800 ? { large: 62, extra: 32 } : { large: 48, extra: 22 };
+}
