@@ -4,8 +4,10 @@ import { afterEach, expect, test } from "vitest";
 import { cdp, page } from "vitest/browser";
 import { StageChoice } from "../src/stage/stage-controls.tsx";
 import { mountScreen, useRidePage } from "./ball-ride-harness.tsx";
+import { advanceMotion, useSteppedMotion } from "./stepped-motion.ts";
 
 useRidePage();
+useSteppedMotion();
 
 afterEach(() => allowMotion(false));
 
@@ -25,16 +27,16 @@ test("the pill flows to the option that is clicked", async () => {
   const female = page.getByRole("button", { name: "Female", exact: true });
   await expect.element(female).toBeVisible();
   const start = pill().x;
-  const places = new Set<number>();
-  const slider = document.querySelector("[data-selection-pill]");
-  if (slider === null) throw new Error("no pill");
-  const watcher = new MutationObserver(() => places.add(pill().x));
-  watcher.observe(slider, { attributes: true });
   await female.click();
-  await expect.poll(() => distance(female.element())).toBeLessThan(0.5);
-  watcher.disconnect();
+  await expect.element(female).toHaveAttribute("aria-pressed", "true");
+  const places: number[] = [];
+  for (let frame = 0; frame < 60; frame += 1) {
+    advanceMotion(20);
+    places.push(pill().x);
+  }
   const end = female.element().getBoundingClientRect().x;
-  expect([...places].filter((x) => x > start + 2 && x < end - 2).length).toBeGreaterThan(1);
+  expect(places.filter((x) => x > start + 2 && x < end - 2).length).toBeGreaterThan(1);
+  expect(distance(female.element())).toBeLessThan(0.5);
 });
 
 function Chooser() {
