@@ -10,6 +10,7 @@ import {
   type SentEntry,
 } from "./parse/entries.ts";
 import { joinPhrases } from "./phrases.ts";
+import { isSameEntry } from "./same.ts";
 import { joinSaves } from "./saves.ts";
 
 /** So many entries one Learner can have. */
@@ -28,12 +29,12 @@ export interface ExchangeResult {
 }
 
 /** An account that nobody has sent anything to. */
-export const emptyAccount: AccountProgress = { version: 0, entries: new Map(), others: [] };
+export const emptyAccount: AccountProgress = { version: 0, entries: new Map(), others: new Map() };
 
 /**
  * Joins what a device sent with what the account holds. The same request again changes nothing. An entry with a
  * day from a wrong clock loses that day alone. A full account takes no new entries, but those that it holds,
- * removals too, still change.
+ * removals too, still change. Nothing is written beside an entry that this server cannot read.
  */
 export function exchangeProgress(
   account: AccountProgress,
@@ -48,7 +49,8 @@ export function exchangeProgress(
     const name = nameOf(entry);
     const held = entries.get(name);
     const joined =
-      held === undefined && entries.size + account.others.length >= maxHeldEntries
+      account.others.has(name) ||
+      (held === undefined && entries.size + account.others.size >= maxHeldEntries)
         ? undefined
         : joinEntry(held, entry, today);
     if (joined === undefined) {
@@ -56,7 +58,7 @@ export function exchangeProgress(
       continue;
     }
     taken.add(name);
-    if (held !== undefined && JSON.stringify(held) === JSON.stringify(joined)) continue;
+    if (held !== undefined && isSameEntry(held, joined)) continue;
     entries.set(name, joined);
     isChanged = true;
   }
@@ -69,14 +71,15 @@ export function exchangeProgress(
       entries: all.flatMap(([name, entry]) =>
         since !== account.version || taken.has(name) ? entry : [],
       ),
+      others: since === account.version ? [] : [...account.others.values()],
       refused,
-      isFull: all.length + account.others.length >= maxHeldEntries,
+      isFull: all.length + account.others.size >= maxHeldEntries,
     },
   };
 }
 
 /** The entry that holds both, or `undefined` when nothing of the sent one can be taken. */
-function joinEntry(
+export function joinEntry(
   held: HeldEntry | undefined,
   sent: SentEntry,
   today: Day,

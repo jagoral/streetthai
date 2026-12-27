@@ -51,3 +51,16 @@ export {
   type ReadRequest,
   type SentEntry,
 } from "./lib/parse/entries.ts";
+export {
+  isConfirmed,
+  maxSentBytes,
+  newDeviceRecord,
+  nextRequest,
+  noteFacts,
+  receiveAnswer,
+  type ChoiceFact,
+  type DeviceAnswer,
+  type DeviceFact,
+  type DeviceRecord,
+} from "./lib/device.ts";
+export { parseDeviceRecord, parseProgressAnswer, writeDeviceRecord } from "./lib/parse/device.ts";
