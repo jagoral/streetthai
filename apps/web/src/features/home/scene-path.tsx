@@ -7,7 +7,7 @@ import { toneStroke } from "../../stage/tone-stroke.ts";
 export interface ScenePathProps {
   scene: SceneSummary;
   voice: Voice;
-  /** The place of the next phrase, where the ball waits. */
+  /** The place of the next phrase, where the ball waits. After the last one it is at the end of the path. */
   next: number;
   /** The ids of the phrases that are done. Their strokes have their colour, also those after the ball. */
   done: ReadonlySet<string>;
@@ -58,6 +58,9 @@ export function ScenePath({ scene, voice, next, done, isRepeat, rides }: ScenePa
                           done={isRepeat || done.has(scene.phrases[index]?.id ?? "")}
                         />
                         {index === next && <PathBall tone={tone} slot="path-ball" />}
+                        {index === tones.length - 1 && next === tones.length && (
+                          <PathBall tone={tone} slot="path-ball" isAtEnd />
+                        )}
                         {rides && leavesRow(index, next) && (
                           <PathBall tone={tone} slot="path-ball-leaving" />
                         )}
@@ -151,15 +154,17 @@ function PathLink({ from, to }: PathLinkProps) {
 interface PathBallProps {
   tone: Tone;
   slot: "path-ball" | "path-ball-leaving";
+  isAtEnd?: boolean;
 }
 
-/** The ball at the start of a stroke. The one that leaves a row shows only while it rides. */
-function PathBall({ tone, slot }: PathBallProps) {
+/** The ball at the start of a stroke, or at its end. The one that leaves a row shows only while it rides. */
+function PathBall({ tone, slot, isAtEnd = false }: PathBallProps) {
+  const { x, y } = toneStrokePoint(tone, isAtEnd ? 1 : 0);
   return (
     <span
       data-slot={slot}
-      className="absolute left-0 z-1 size-8.5 -translate-1/2 rounded-full bg-primary ring-4 ring-background data-[slot=path-ball-leaving]:opacity-0"
-      style={{ top: `${toneStrokePoint(tone, 0).y * 100}%` }}
+      className="absolute z-1 size-8.5 -translate-1/2 rounded-full bg-primary ring-4 ring-background data-[slot=path-ball-leaving]:opacity-0"
+      style={{ left: `${x * 100}%`, top: `${y * 100}%` }}
     />
   );
 }
