@@ -4,6 +4,7 @@ import { politeWordKey, startedKey } from "../db/learner-voice-store.ts";
 import {
   areaKey,
   beginStorage,
+  isLeftHere,
   isOfFirstArea,
   isLeftOwned,
   keysOf,
@@ -141,11 +142,7 @@ export async function partFromUnsure({
 
 /** Whether this tab shows the progress of an account although nobody is signed in, as after a session has ended. */
 export function showsLeftProgress(area: Area, session: Pick<SessionStore, "read">): boolean {
-  try {
-    return session.read() === null && area.openStorage().getItem(ownerKey) !== null;
-  } catch {
-    return false;
-  }
+  return session.read() === null && isLeftHere(area);
 }
 
 /**

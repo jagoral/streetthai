@@ -159,7 +159,7 @@ function SignedIn({ title, session, leaving, cannotReadSaved }: SignedInProps) {
       <h3
         className={cn(
           settingsLabelClassName,
-          "pt-10 pb-2.5 font-medium text-muted-foreground snug:pt-11 roomy:pt-13 grand:pt-15 [@media(height<43.75rem)]:pt-6",
+          "pt-10 pb-2.5 font-medium text-muted-foreground snug:pt-11 roomy:pt-13 grand:pt-15 [@media(height<49rem)]:pt-5",
         )}
       >
         Your rights
@@ -179,7 +179,7 @@ function SignedIn({ title, session, leaving, cannotReadSaved }: SignedInProps) {
       <p
         className={cn(
           settingsLabelClassName,
-          "max-w-190 pt-4 text-muted-foreground [@media(height<43.75rem)]:pt-2",
+          "max-w-190 pt-4 text-muted-foreground [@media(height<49rem)]:pt-2",
         )}
       >
         {accountCopy.device.deletion}

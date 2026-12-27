@@ -3,6 +3,7 @@ import type { Clock } from "../../billing/clock.ts";
 import { DbCodeMissingError, type DbConnection } from "../../db/use-street-thai-db.ts";
 import type { InTurn } from "../../lib/in-turn.ts";
 import { createSavedNotes, type NoteStorage, type SavedNote } from "./saved-notes.ts";
+import type { SavedPlace } from "./saved-words.ts";
 import { createSavedVisit, type SavedVisit } from "./saved-visit.ts";
 
 export interface SavedStoreOptions {
@@ -12,8 +13,8 @@ export interface SavedStoreOptions {
   readonly openStorage: () => NoteStorage;
   /** Lets one tab after another carry out the notes. */
   readonly inTurn: InTurn;
-  /** Whether the saves go to the account of somebody who is signed in. Without it they never do. */
-  readonly isInAccount?: () => boolean;
+  /** Where the saves live now. Without it that is this device. */
+  readonly place?: () => SavedPlace;
 }
 
 /** The Memory Bank as the screens show it. */
@@ -46,8 +47,8 @@ export interface SavedStore {
   remove(phrases: readonly SavedPhrase[]): Promise<boolean>;
   /** What the open phrase remembers about Save until another one opens. */
   readonly visit: SavedVisit;
-  /** Whether the saves go to an account. A sign-in on another page can change it. */
-  readonly isInAccount: () => boolean;
+  /** Where the saves live. A sign-in on another page can change it. */
+  readonly place: () => SavedPlace;
 }
 
 /** The view before the device's saves are loaded, and on the server. */
@@ -173,7 +174,7 @@ export function createSavedStore(options: SavedStoreOptions): SavedStore {
 
   return {
     visit: createSavedVisit(),
-    isInAccount: options.isInAccount ?? (() => false),
+    place: options.place ?? (() => "onDevice"),
     read: () => view,
     subscribe(listener) {
       listeners.add(listener);

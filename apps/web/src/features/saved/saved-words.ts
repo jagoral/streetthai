@@ -9,7 +9,12 @@ export const savedNotice = {
     "Saved on this device only. Clearing your browser data removes them, and Safari can remove them after seven days without a visit. When you sign in, they are saved to your account too.",
   inAccount:
     "Saved on this device and, when you have a signal, in your account. You find them on every phone and computer where you sign in.",
+  /** The session of an account has ended by itself, and its progress is still here. */
+  ofLastAccount:
+    "These phrases belong to the account that was last signed in on this device. What is learned here is added to it at the next sign-in.",
 } as const;
+
+export type SavedPlace = keyof typeof savedNotice;
 
 export const nothingSavedTitle = "Nothing saved yet.";
 export const nothingSavedHelp = "Tap the bookmark on a phrase to keep it here.";

@@ -21,6 +21,8 @@ export default defineConfig({
   forbidOnly: true,
   fullyParallel: true,
   globalTimeout: 240_000,
+  // A test opens the app up to twenty times on two devices.
+  timeout: 90_000,
   // A sign-out waits three seconds for the account at most, and then the app loads anew.
   expect: { timeout: 10_000 },
   use: {

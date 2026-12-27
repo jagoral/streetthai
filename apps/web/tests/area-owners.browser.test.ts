@@ -900,3 +900,12 @@ test("a removal that somebody confirmed is not taken back by a look", async () =
   await look();
   expect(marks()).toEqual({ unsure: leftFound, owner: "id-of-ann" });
 });
+
+test("a session that is not the owner's, as an old tab can leave it, has to end", () => {
+  const area = createArea(openAll);
+  expect(nameOwner(area, undefined)).toBe(false);
+  expect(nameOwner(area, "id-of-ann")).toBe(false);
+  expect(nameOwner(area, "id-of-ann")).toBe(false);
+  expect(nameOwner(area, "id-of-ben")).toBe(true);
+  expect(localStorage.getItem("streetthai.owner.v1")).toBe("id-of-ann");
+});

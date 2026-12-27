@@ -94,7 +94,8 @@ async function hold(email: string, until: number): Promise<Response> {
 
 async function waitingNow(): Promise<number> {
   const [row] = await sql`select count(*)::int as count from pg_stat_activity
-    where datname = current_database() and wait_event_type = 'Lock'`;
+    where datname = current_database() and wait_event_type = 'Lock'
+      and query like '%learner_progress%'`;
   return row.count;
 }
 

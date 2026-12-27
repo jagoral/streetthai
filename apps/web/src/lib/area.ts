@@ -164,15 +164,29 @@ export function createArea(openAll: () => AreaStorage, onLost: () => void = () =
   };
 }
 
-/** Notes the owner of an area whose session is from before areas had owners. */
-export function nameOwner(area: Area, learnerId: string | undefined): void {
+/**
+ * Notes the owner of an area whose session is from before areas had owners. Answers whether the session is of somebody
+ * else than the owner. A tab from before the areas can leave that, and the session must end then: the next sign-in opens
+ * the area of that person.
+ */
+export function nameOwner(area: Area, learnerId: string | undefined): boolean {
+  if (learnerId === undefined) return false;
   try {
     const storage = area.openStorage();
-    if (learnerId !== undefined && storage.getItem(ownerKey) === null) {
-      storage.setItem(ownerKey, learnerId);
-    }
+    const owner = storage.getItem(ownerKey);
+    if (owner === null) storage.setItem(ownerKey, learnerId);
+    return owner !== null && owner !== learnerId;
   } catch {
-    return;
+    return false;
+  }
+}
+
+/** Whether the progress here belongs to an account. When nobody is signed in then, its session has ended. */
+export function isLeftHere(area: Area): boolean {
+  try {
+    return area.openStorage().getItem(ownerKey) !== null;
+  } catch {
+    return false;
   }
 }
 

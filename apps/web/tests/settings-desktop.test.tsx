@@ -58,7 +58,7 @@ test("Settings opens on the account, and signed out that is where the email goes
   await expect
     .element(
       page.getByText(
-        "An account keeps your Thailand Pass, your saved phrases and your progress. You find them on every phone and computer where you sign in.",
+        "An account keeps your Thailand Pass, your saved phrases and your progress. You find them on every phone and computer where you sign in. What was learned on this device without an account is added to yours. If somebody has signed out here before, the app asks you first.",
       ),
     )
     .toBeVisible();

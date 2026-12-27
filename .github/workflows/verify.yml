@@ -29,6 +29,7 @@ on:
       - apps/web/tests/saved-walks.ts
       - apps/web/tests/sync.verify.test.ts
       - apps/web/tests/two-devices-server.ts
+      - e2e/network-guard.ts
       - e2e/two-devices/**
       - playwright.two-devices.config.ts
       - vitest.config.ts
@@ -64,6 +65,7 @@ on:
       - apps/web/tests/saved-walks.ts
       - apps/web/tests/sync.verify.test.ts
       - apps/web/tests/two-devices-server.ts
+      - e2e/network-guard.ts
       - e2e/two-devices/**
       - playwright.two-devices.config.ts
       - vitest.config.ts

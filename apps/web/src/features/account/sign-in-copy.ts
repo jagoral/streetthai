@@ -24,23 +24,31 @@ export const accountCopy = {
     cannotRead:
       "This phone cannot read your saved phrases right now, so nothing is sent to your account. What you have saved stays on this phone. Close the app and open it again.",
     signOut:
-      "After you sign out, the app starts empty on this phone. Your phrases and your progress come back when you sign in again. You may have to enter your name, country, work and food choices again.",
+      "After you sign out, the app starts empty on this phone. A hidden copy of your progress can stay here for some time. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again.",
     deletion:
-      "When we delete your account, you also lose your saved phrases, your progress and your Thailand Pass. A copy of your progress can stay on phones and computers where you used the app. After the deletion, open Settings there and choose “Remove progress from this phone”. If you do not see it, delete the website data of StreetThai in the browser.",
+      "When we delete your account, you also lose your saved phrases, your progress and your Thailand Pass. A copy of your progress can stay on phones and computers where you used the app. After the deletion, open Settings there and choose “Remove progress from this phone”, or delete the website data of StreetThai in the browser.",
   },
   device: {
     keeps,
     cannotRead:
       "This device cannot read your saved phrases right now, so nothing is sent to your account. What you have saved stays on this device. Close the app and open it again.",
     signOut:
-      "After you sign out, the app starts empty on this device. Your phrases and your progress come back when you sign in again. You may have to enter your name, country, work and food choices again.",
+      "After you sign out, the app starts empty on this device. A hidden copy of your progress can stay here for some time. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again.",
     deletion:
-      "When we delete your account, you also lose your saved phrases, your progress and your Thailand Pass. A copy of your progress can stay on phones and computers where you used the app. After the deletion, open Settings there and choose “Remove progress from this device”. If you do not see it, delete the website data of StreetThai in the browser.",
+      "When we delete your account, you also lose your saved phrases, your progress and your Thailand Pass. A copy of your progress can stay on phones and computers where you used the app. After the deletion, open Settings there and choose “Remove progress from this device”, or delete the website data of StreetThai in the browser.",
   },
 } as const;
 
-const signInDescription =
+const keepsForYou =
   "An account keeps your Thailand Pass, your saved phrases and your progress. You find them on every phone and computer where you sign in.";
+
+/** Somebody who shares a device must know this before they sign in. */
+const isAdded = {
+  phone:
+    "What was learned on this phone without an account is added to yours. If somebody has signed out here before, the app asks you first.",
+  device:
+    "What was learned on this device without an account is added to yours. If somebody has signed out here before, the app asks you first.",
+} as const;
 
 /** What signing in says on a phone, by what the Learner wanted. */
 export const signInCopy: Record<SignInReason, SignInCopy> = {
@@ -54,7 +62,7 @@ export const signInCopy: Record<SignInReason, SignInCopy> = {
   },
   settings: {
     title: "Sign in",
-    description: signInDescription,
+    description: `${keepsForYou} ${isAdded.phone}`,
   },
 };
 
@@ -67,6 +75,6 @@ export const desktopSignInCopy: Record<SignInReason, SignInCopy> = {
   restore: signInCopy.restore,
   settings: {
     title: signInCopy.settings.title,
-    description: signInDescription,
+    description: `${keepsForYou} ${isAdded.device}`,
   },
 };

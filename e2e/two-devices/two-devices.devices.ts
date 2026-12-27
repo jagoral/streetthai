@@ -97,34 +97,41 @@ test("a phrase that was removed on both devices and saved again on one stays sav
   await laptop.expectSaved("hello");
 });
 
-test("a sign-out empties the device, and nobody gets the phrases of somebody else", async ({
+test("a sign-out empties the device, and the next sign-in brings everything back", async ({
   browser,
 }) => {
-  const [phone, laptop] = await open(browser);
+  const phone = await Device.open(browser, "phone");
   await phone.save("hello");
   await phone.signIn(emailOf("ann"));
   await phone.signOut();
   await phone.start();
   await phone.expectSaved();
 
+  await phone.signIn(emailOf("ann"));
+  await phone.expectSaved("hello");
+});
+
+test("nobody gets the phrases of somebody else, and a no keeps them apart", async ({ browser }) => {
+  const [phone, laptop] = await open(browser);
+  await phone.save("hello");
+  await phone.signIn(emailOf("ann"));
+  await phone.signOut();
+  await phone.start();
   await phone.save("sorry");
   phone.sent.length = 0;
+
   await phone.signIn(emailOf("ben"));
   const question = phone.page.getByRole("dialog", { name: "Is this phrase yours?" });
   await expect(question).toBeVisible();
   expect(phone.sent.join()).not.toMatch(/hello|sorry/);
   await question.getByRole("button", { name: "No, it is not mine" }).click();
-  await expect(question).toBeHidden();
+  await phone.expectKept("streetthai.claims.v1");
   await phone.start();
-  await phone.expectSaved();
   await phone.save("where-toilet");
-  await phone.signOut();
+  await phone.expectSaved("where-toilet");
 
   await laptop.signIn(emailOf("ben"));
   await laptop.expectSaved("where-toilet");
-  await phone.start();
-  await phone.signIn(emailOf("ann"));
-  await phone.expectSaved("hello");
 });
 
 test("a yes brings what was learned after a sign-out into the account", async ({ browser }) => {

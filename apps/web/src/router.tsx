@@ -38,6 +38,7 @@ import type { SharedBrowser } from "./lib/area-owners.ts";
 import { hasExchange, hasOwnedAreas } from "./lib/area-switch.ts";
 import {
   createArea,
+  isLeftHere,
   followArea,
   nameOwner,
   noteStorage,
@@ -109,7 +110,7 @@ export function getRouter() {
   });
   let stayInArea: (() => void) | undefined;
   if (hasOwnedAreas && typeof window !== "undefined") {
-    nameOwner(area, session.read()?.learnerId);
+    if (nameOwner(area, session.read()?.learnerId)) session.write(null);
     stayInArea = followArea(window, area, openDeviceStorage, loadAnew);
     session.subscribe(holdArea(window, area, () => navigator.locks));
   }
@@ -156,7 +157,11 @@ export function getRouter() {
       clock,
       openStorage: area.openStorage,
       inTurn: whileKept(area, inTurnAcrossTabs("streetthai.saved")),
-      isInAccount: () => hasExchange && session.read() !== null,
+      place() {
+        if (!hasExchange) return "onDevice";
+        if (session.read() !== null) return "inAccount";
+        return isLeftHere(area) ? "ofLastAccount" : "onDevice";
+      },
     }),
     firstSave: createFirstSave(area.openStorage),
     places: createPlaceStore(area.openStorage, metDays),

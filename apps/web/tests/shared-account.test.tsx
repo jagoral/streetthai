@@ -53,11 +53,11 @@ test.each([
     await expect
       .element(signOut)
       .toHaveAccessibleDescription(
-        `After you sign out, the app starts empty on this ${device}. Your phrases and your progress come back when you sign in again. You may have to enter your name, country, work and food choices again.`,
+        `After you sign out, the app starts empty on this ${device}. A hidden copy of your progress can stay here for some time. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again.`,
       );
     const words = document.body.textContent;
     expect(words).toContain(
-      `After the deletion, open Settings there and choose “Remove progress from this ${device}”. If you do not see it, delete the website data of StreetThai in the browser.`,
+      `After the deletion, open Settings there and choose “Remove progress from this ${device}”, or delete the website data of StreetThai in the browser.`,
     );
     expect(words).not.toContain(`stay on this ${device}`);
     for (const start of [/^After you sign out/, /^When we delete your account/]) {

@@ -120,6 +120,13 @@ export class Device {
       .toEqual(expect.arrayContaining([...phraseIds]));
   }
 
+  /** Waits until the device holds a key with this name, in whatever area. */
+  async expectKept(name: string): Promise<void> {
+    await expect
+      .poll(() => this.page.evaluate(() => Object.keys(localStorage).join()))
+      .toContain(name);
+  }
+
   /** The app goes to the background, which is when it sends what waits. */
   async leave(page = this.page): Promise<void> {
     await page.evaluate(() =>

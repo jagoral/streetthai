@@ -16,13 +16,13 @@ import { LockedPhraseLink, PhraseRow, PlainRow } from "../phrases/phrase-row.tsx
 import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
 import { NothingSavedYet } from "./nothing-saved-yet.tsx";
 import type { SavedRow } from "./saved-rows.ts";
-import { nothingSavedHelp, savedNotice, savedTitle } from "./saved-words.ts";
+import { nothingSavedHelp, savedNotice, savedTitle, type SavedPlace } from "./saved-words.ts";
 
 export interface SavedScreenProps {
   /** `undefined` while the device's saves are not loaded. */
   rows: readonly SavedRow[] | undefined;
-  /** Whether the saves go to an account too. */
-  isInAccount?: boolean;
+  /** Where the saves live. */
+  place?: SavedPlace;
   /** The library, which loads only the cards of the saved phrases that are open. */
   content: ContentCatalog;
   clock: Pick<Clock, "sleep">;
@@ -75,7 +75,7 @@ interface SavedRowsProps extends Omit<SavedScreenProps, "rows" | "onBack"> {
 
 function SavedRows({
   rows,
-  isInAccount = false,
+  place = "onDevice",
   content,
   clock,
   audio,
@@ -107,9 +107,7 @@ function SavedRows({
           {isPreview && <p className="text-ui-sm text-muted-foreground">AI voice</p>}
         </div>
         {rows.length > 0 && (
-          <p className="text-ui-sm text-muted-foreground">
-            {isInAccount ? savedNotice.inAccount : savedNotice.onDevice}
-          </p>
+          <p className="text-ui-sm text-muted-foreground">{savedNotice[place]}</p>
         )}
       </div>
       <ul className="-mx-3 flex flex-col gap-1">
