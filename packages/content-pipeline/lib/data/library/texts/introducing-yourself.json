@@ -353,14 +353,14 @@
     "line": "สาม=sǎam:r=three วัน=wan:m=day *",
     "replies": [
       {
-        "meaning": "Do you like Thailand?",
-        "question": true,
-        "line": "ชอบ=chɔ̂ɔp:f เมือง=mʉang:m ไทย=tai:m ไหม=mái:h *"
-      },
-      {
         "meaning": "You speak really well!",
         "question": false,
         "line": "พูด=pûut:f เก่ง=gèng:l มาก=mâak:f เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Do you like Thailand?",
+        "question": true,
+        "line": "ชอบ=chɔ̂ɔp:f เมือง=mʉang:m ไทย=tai:m ไหม=mái:h *"
       }
     ]
   },
