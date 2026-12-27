@@ -1,4 +1,3 @@
-import { Ant } from "./ant.tsx";
 import { CatFace } from "./cat-face.tsx";
 
 const coat = "#f0b368";
@@ -6,7 +5,7 @@ const dark = "#d9924a";
 const firstPrints = [30, 44, 58, 72] as const;
 const nextPrints = [86, 98, 110, 122] as const;
 
-/** The cat walks along a sandy path in its red shoes and leaves footprints. The second time an ant follows it. */
+/** The cat walks along a sandy path in its red shoes and leaves footprints. The second time it walks on. */
 export function WalkCat() {
   return (
     <>
@@ -14,11 +13,6 @@ export function WalkCat() {
       <path d="M-20 -17H186" stroke="#d8c69f" strokeWidth="2" />
       <Prints at={firstPrints} className="walk-first" />
       <Prints at={nextPrints} className="walk-next" />
-      <g className="walk-follows">
-        <g transform="translate(0 -8)">
-          <Ant />
-        </g>
-      </g>
       <g className="walk-way">
         <ellipse cx="0" cy="-6" rx="18" ry="2.6" className="moving-shadow" />
         <g className="walk-bob">
@@ -50,15 +44,12 @@ interface PrintsProps {
 
 function Prints({ at, className }: PrintsProps) {
   return (
-    <g className={className}>
+    <g fill="#c3a871" className={className}>
       {at.map((x, index) => (
-        <path
-          key={x}
-          d={`M${x - 5} ${index % 2 === 0 ? -5 : -10}h2.500m2.500 0h4`}
-          stroke="#c3a871"
-          strokeWidth="3.4"
-          strokeLinecap="round"
-        />
+        <g key={x} transform={`translate(${x} ${index % 2 === 0 ? -5 : -11})`}>
+          <ellipse cx="1.500" rx="3.6" ry="2.1" />
+          <ellipse cx="-4.500" rx="1.8" ry="1.7" />
+        </g>
       ))}
     </g>
   );

@@ -15,14 +15,6 @@
     transform: translateX(138px);
   }
 
-  .walk-follows {
-    transform: translateX(-20px);
-  }
-
-  [data-step="2"] .walk-follows {
-    transform: translateX(66px);
-  }
-
   [data-step="0"] .walk-first,
   :is([data-step="0"], [data-step="1"]) .walk-next {
     opacity: 0;
@@ -53,14 +45,6 @@
       animation: walk-further 1680ms linear var(--voice-at) backwards;
     }
 
-    [data-step="2"]:not([data-next]) .walk-follows {
-      animation: walk-after 2100ms linear var(--voice-at) backwards;
-
-      & .ant-leg {
-        animation: ant-stride 140ms ease-in-out var(--voice-at) 15 alternate;
-      }
-    }
-
     :is([data-step="1"], [data-step="2"]):not([data-next]) {
       & .walk-bob {
         animation: walk-bob 210ms ease-in-out var(--voice-at) 8 alternate;
@@ -77,19 +61,19 @@
 
     [data-step="1"]:not([data-next]) .walk-first,
     [data-step="2"]:not([data-next]) .walk-next {
-      & path {
+      & > g {
         animation: walk-print 100ms linear var(--voice-at) backwards;
       }
 
-      & path:nth-of-type(2) {
+      & > g:nth-of-type(2) {
         animation-delay: calc(var(--voice-at) + 420ms);
       }
 
-      & path:nth-of-type(3) {
+      & > g:nth-of-type(3) {
         animation-delay: calc(var(--voice-at) + 840ms);
       }
 
-      & path:nth-of-type(4) {
+      & > g:nth-of-type(4) {
         animation-delay: calc(var(--voice-at) + 1260ms);
       }
     }
@@ -105,12 +89,6 @@
 @keyframes walk-further {
   from {
     transform: translateX(88px);
-  }
-}
-
-@keyframes walk-after {
-  from {
-    transform: translateX(-20px);
   }
 }
 
