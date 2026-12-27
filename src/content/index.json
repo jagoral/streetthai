@@ -7879,7 +7879,14 @@
       ]
     },
     "phrases": [],
-    "words": [],
+    "words": [
+      {
+        "id": "word-do-walk",
+        "status": "generated",
+        "meaning": "walk",
+        "isVoiced": true
+      }
+    ],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -8644,12 +8651,6 @@
         "id": "intro-tell",
         "status": "generated",
         "meaning": "tell",
-        "isVoiced": true
-      },
-      {
-        "id": "intro-you-to-a-close-friend",
-        "status": "generated",
-        "meaning": "you, to a close friend",
         "isVoiced": true
       }
     ],

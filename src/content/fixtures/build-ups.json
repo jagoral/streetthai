@@ -6742,14 +6742,14 @@
         }
       },
       {
-        "id": "intro-you-to-a-close-friend",
+        "id": "word-do-walk",
         "status": "generated",
-        "meaning": "you, to a close friend",
+        "meaning": "walk",
         "lines": {
           "male": {
-            "thai": "เธอ",
-            "syllables": [{ "soundSpelling": "təə", "tone": "mid", "joinsNext": false }],
-            "wordMeanings": ["you"],
+            "thai": "เดิน",
+            "syllables": [{ "soundSpelling": "dəən", "tone": "mid", "joinsNext": false }],
+            "wordMeanings": ["walk"],
             "clip": {
               "url": "/fixture-clip.mp3",
               "source": "preview",
@@ -6757,9 +6757,9 @@
             }
           },
           "female": {
-            "thai": "เธอ",
-            "syllables": [{ "soundSpelling": "təə", "tone": "mid", "joinsNext": false }],
-            "wordMeanings": ["you"],
+            "thai": "เดิน",
+            "syllables": [{ "soundSpelling": "dəən", "tone": "mid", "joinsNext": false }],
+            "wordMeanings": ["walk"],
             "clip": {
               "url": "/fixture-clip.mp3",
               "source": "preview",

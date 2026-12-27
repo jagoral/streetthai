@@ -42,6 +42,17 @@ describe("the Sound Spelling intro", () => {
     expect(await catalog.getSoundIntro()).toBeUndefined();
   });
 
+  test("takes a word from a Word Set, and is nowhere while that set may not be shown", async () => {
+    const [walk, others] = [words.slice(-1), words.slice(0, -1)];
+    const catalog = catalogOf({ words: others, wordSet: walk });
+    expect(catalog.hasSoundIntro).toBe(true);
+    const screens = await catalog.getSoundIntro();
+    expect(screens?.flat().map(({ id }) => id)).toEqual(soundIntroScreens.flat());
+    expect(
+      catalogOf({ words: others, wordSet: walk, spotCheck: passed, mode: "live" }).hasSoundIntro,
+    ).toBe(false);
+  });
+
   test("reaches Learners only after the native spot-check", () => {
     expect(seenIn({})).not.toContain("live");
     expect(seenIn({ spotCheck: passed })).toContain("live");
@@ -50,11 +61,18 @@ describe("the Sound Spelling intro", () => {
 
 interface IntroSetup {
   readonly words?: readonly object[];
+  /** The words of a second pack, which nobody has spot-checked. */
+  readonly wordSet?: readonly object[];
   readonly spotCheck?: object;
   readonly mode?: BuildMode;
 }
 
-function catalogOf({ words: some = words, spotCheck, mode = "user-testing" }: IntroSetup) {
+function catalogOf({
+  words: some = words,
+  wordSet = [],
+  spotCheck,
+  mode = "user-testing",
+}: IntroSetup) {
   const intro = pack({
     id: soundIntroPack,
     phrases: [],
@@ -63,7 +81,14 @@ function catalogOf({ words: some = words, spotCheck, mode = "user-testing" }: In
     words: some,
     ...(spotCheck === undefined ? {} : { spotCheck }),
   });
-  return createContentCatalog(mode, libraryFrom([parseStudioPack(intro)]));
+  const other = pack({
+    id: "everyday-actions",
+    phrases: [],
+    prices: [],
+    dishes: [],
+    words: wordSet,
+  });
+  return createContentCatalog(mode, libraryFrom([intro, other].map(parseStudioPack)));
 }
 
 /** The builds that show the intro. */
