@@ -3717,6 +3717,52 @@
       "date": "2026-12-26"
     }
   ],
+  "can-i-pay-by-card": [
+    {
+      "textHash": "caf674f8049f62615eed0e636a41b188b2dec798105c5b4f3387e977e1360f18",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "จ่ายบัตรได้ไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "รับแต่เงินสดครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "caf674f8049f62615eed0e636a41b188b2dec798105c5b4f3387e977e1360f18",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Can I pay by card? Natural everyday Thai at a till, correct endings.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Yes, you can / Sure. Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "We only accept cash / Cash only. Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
   "can-i-sit-here": [
     {
       "textHash": "7c2f8978ea542b5a5310f39699801d5956f461de2d66bca80b6fb8b73f7f6ce0",

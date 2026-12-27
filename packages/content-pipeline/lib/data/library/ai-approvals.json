@@ -1809,6 +1809,31 @@
     ],
     "date": "2026-12-26"
   },
+  "can-i-pay-by-card": {
+    "textHash": "caf674f8049f62615eed0e636a41b188b2dec798105c5b4f3387e977e1360f18",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "Brevity: at a till, people also commonly ask the slightly shorter question 'accept card, or not?', which does the same job and is just as polite. The line on the card is also correct, natural and common, and it uses the pattern 'can I ...?'."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 1,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
   "can-i-sit-here": {
     "textHash": "7c2f8978ea542b5a5310f39699801d5956f461de2d66bca80b6fb8b73f7f6ce0",
     "verdict": "approve",

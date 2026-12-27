@@ -2415,7 +2415,14 @@
         {
           "id": "at-the-7-eleven",
           "title": "At the 7-Eleven",
-          "phrases": ["have-sunscreen", "heat-it-up", "no-bag", "paid-already", "receipt-please"]
+          "phrases": [
+            "have-sunscreen",
+            "heat-it-up",
+            "no-bag",
+            "can-i-pay-by-card",
+            "paid-already",
+            "receipt-please"
+          ]
         },
         {
           "id": "who-is-paying",
@@ -2564,6 +2571,16 @@
         "tones": {
           "male": "falling",
           "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "can-i-pay-by-card",
+        "status": "generated",
+        "meaning": "Can I pay by card?",
+        "tones": {
+          "male": "low",
+          "female": "low"
         },
         "replies": 2
       },

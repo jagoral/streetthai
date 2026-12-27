@@ -25,7 +25,7 @@ const searches: readonly (readonly [typed: string, phraseId: string])[] = [
   ["no spice", "not-spicy"],
   ["spicy no", "not-spicy"],
   ["not too spicy", "less-spicy"],
-  ["can i pay by card", "pay-by-card"],
+  ["can i pay by card", sameWords("can-i-pay-by-card") ?? "pay-by-card"],
   ["too expensive", "bit-expensive"],
   ["slow down", "drive-slower"],
   ["how do i get there", "how-to-get-there"],
@@ -649,6 +649,11 @@ test("a question about what is in the food finds words, and no phrase that looks
   expect(typed.flatMap((text) => [...phraseIds(text), ...slugs(text)])).toEqual([]);
   expect(find("does this have egg").words.map(({ word }) => word.meaning)).toContain("egg");
 });
+
+/** The phrase that says exactly what was typed, once it has its sound and is in the library. */
+function sameWords(phraseId: string): string | undefined {
+  return phrases.find(({ id }) => id === phraseId)?.id;
+}
 
 function saysHowDishesAreFound(text: string): boolean {
   return !isPlainlyNoFood(text, { sets, phrases, dishes });

@@ -361,7 +361,10 @@ interface ScrollEdges {
   readonly headHeight: number;
 }
 
-/** What of the words `scroller` shows. It looks again when `content` changes. */
+/**
+ * What of the words `scroller` shows. It looks again when `content` changes. The parts of the page say how long
+ * it is, because rows that slide would make it longer for a moment.
+ */
 function useScrollEdges(scroller: RefObject<HTMLElement | null>, content: unknown): ScrollEdges {
   const [edges, setEdges] = useState<ScrollEdges>({
     isAtTop: true,
@@ -373,7 +376,11 @@ function useScrollEdges(scroller: RefObject<HTMLElement | null>, content: unknow
     if (element === null) return;
     const look = () => {
       const isAtTop = element.scrollTop < 1;
-      const isAtEnd = element.scrollTop + element.clientHeight >= element.scrollHeight - 1;
+      const length = [...element.children].reduce(
+        (sum, part) => sum + part.getBoundingClientRect().height,
+        0,
+      );
+      const isAtEnd = element.scrollTop + element.clientHeight >= length - 1;
       const headHeight = element.querySelector("[data-slot=stage-head]")?.clientHeight ?? 0;
       setEdges((last) =>
         last.isAtTop === isAtTop && last.isAtEnd === isAtEnd && last.headHeight === headHeight
