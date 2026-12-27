@@ -60,7 +60,7 @@ export function HomeScreen({
       {hasSkipped ? (
         <SkippedNote nextId={next?.phrase.id} />
       ) : (
-        <KnownNote next={next} done={done} hasSaidLines={hasSaidLines} />
+        oldPhrases === 0 && <KnownNote next={next} done={done} hasSaidLines={hasSaidLines} />
       )}
       {next !== undefined && (
         <SceneOnHome
@@ -236,7 +236,7 @@ function SceneOnHome({
           rides={seen !== undefined && seen.scene === name && seen.index < index}
         />
       </div>
-      {(done.size === 0 || finishedTopic !== undefined) && !isRepeat && (
+      {(done.size === 0 || finishedTopic !== undefined) && !isRepeat && oldPhrases === 0 && (
         <p className="shrink-0 pb-3 text-ui-sm text-pretty text-muted-foreground group-has-data-[tight=true]/home:hidden short:hidden sideways:hidden">
           Each line is one phrase. Its shape shows how your voice moves in the first sound.
         </p>
