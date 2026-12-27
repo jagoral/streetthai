@@ -10,6 +10,7 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { ignoreHeldKey, keepFocus } from "../../stage/stage-keys.ts";
 import type { RowCard } from "../phrases/phrase-row.tsx";
+import { OpenRow } from "./bigger/open-row.tsx";
 import { MovingPicture } from "./moving/moving-picture.tsx";
 import type { PlayAllPlace } from "./play-all.ts";
 import { rowLabel } from "./set-words.ts";
@@ -40,6 +41,8 @@ export interface WordRowProps {
   /** The drawing that does what the word means, once the word has played. */
   drawing?: ComponentType | undefined;
   pictureMotion?: RideMotion | undefined;
+  /** Whether the row opens for a large picture, and whether it is open now. */
+  open?: { readonly isOpen: boolean; readonly onOpen: () => void } | undefined;
   /** Whether the Thai came after the page. It fades in then, and the English stays. */
   isLate: boolean;
   /** The name of its set, on a list of words from several sets. */
@@ -67,6 +70,7 @@ export const WordRow = memo(function WordRow({
   lanes,
   drawing,
   pictureMotion,
+  open,
   isLate,
   from,
 }: WordRowProps) {
@@ -85,7 +89,7 @@ export const WordRow = memo(function WordRow({
   });
   const ride = useBallRide({ playback, line, motion });
   const isPlayable = line.clip !== undefined;
-  const isMarked = step !== undefined || playback.status === "playing";
+  const isMarked = step !== undefined || playback.status === "playing" || open?.isOpen === true;
   const isTurn = step === "turn";
   const hasFailed =
     (isLast || isPassedOver) &&
@@ -95,7 +99,7 @@ export const WordRow = memo(function WordRow({
     step !== "aiming";
 
   return (
-    <li data-slot="word-row" className="relative px-4">
+    <li data-slot="word-row" data-word={id} className="relative px-4">
       <span aria-hidden="true" data-on={isMarked || undefined} className="word-row-fill" />
       {isPlayable && (
         <button
@@ -109,6 +113,7 @@ export const WordRow = memo(function WordRow({
           aria-current={isMarked || undefined}
           aria-describedby={hasFailed ? errorId : undefined}
           onClick={({ detail }) => {
+            if (open?.isOpen === true && playback.status === "playing") return;
             if (!onTap(index, id, detail > 0)) playback.toggle();
           }}
           onMouseDown={keepFocus}
@@ -125,32 +130,53 @@ export const WordRow = memo(function WordRow({
           aria-hidden={isPlayable || undefined}
           className={cn(
             "word-lanes-thai",
+            open?.isOpen === true && "invisible",
             isLate && "transition-opacity duration-140 ease-settle starting:opacity-0",
           )}
         >
           <ToneSyllables
             syllables={line.syllables}
             size="list"
-            ride={isPlayable && isLast ? ride : undefined}
+            ride={isPlayable && isLast && open?.isOpen !== true ? ride : undefined}
             ring={isTurn}
           />
         </div>
-        {isPlayable && isLast && step === undefined && drawing !== undefined && (
-          <MovingPicture
-            key={line.clip?.url}
-            drawing={drawing}
-            heard={heard}
-            timing={line.clip?.timing}
-            playback={playback}
-            motion={pictureMotion}
-          />
-        )}
+        {isPlayable &&
+          isLast &&
+          step === undefined &&
+          drawing !== undefined &&
+          open === undefined && (
+            <MovingPicture
+              key={line.clip?.url}
+              drawing={drawing}
+              heard={heard}
+              timing={line.clip?.timing}
+              playback={playback}
+              motion={pictureMotion}
+            />
+          )}
         {from === undefined ? (
           <YourTurn isOn={isTurn} />
         ) : (
           <SetName isHidden={isPlayable}>{from}</SetName>
         )}
       </WordLanes>
+      {isPlayable &&
+        isLast &&
+        step === undefined &&
+        drawing !== undefined &&
+        open !== undefined && (
+          <OpenRow
+            key={line.clip?.url}
+            drawing={drawing}
+            line={line}
+            playback={playback}
+            heard={heard}
+            ride={ride}
+            motion={pictureMotion}
+            {...open}
+          />
+        )}
       {hasFailed && (
         <div id={errorId} className="pointer-events-none relative pb-3">
           <ClipError
