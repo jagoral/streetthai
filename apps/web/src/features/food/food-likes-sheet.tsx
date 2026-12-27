@@ -35,7 +35,7 @@ export interface FoodLikesSheetProps {
 }
 
 /**
- * What a Learner likes, chosen once: the taste that Food opens with, the meat on Pad kra pao, and what they ask for
+ * What a Learner likes, chosen once: the taste that Food opens with, the meat, and what they ask for
  * with every dish that has the line. A sheet on a phone and a window on a desktop. It asks only what somebody
  * likes, never what they cannot eat. It is closed in its first render, so that it also moves in the first time.
  */
@@ -62,7 +62,10 @@ export function FoodLikesSheet({ open, onOpenChange, likes, onChange }: FoodLike
           </Choice>
         ))}
       </Group>
-      <Group title="Which meat on Pad kra pao?">
+      <Group
+        title="Which meat do you like?"
+        note="Pad kra pao opens with it. Other dishes that usually have it come first."
+      >
         {meatIds.map((id) => (
           <Choice key={id} isOn={likes.meat === id} onPress={() => onChange(afterMeat(likes, id))}>
             {likedMeats[id]}
@@ -125,13 +128,16 @@ export function FoodLikesSheet({ open, onOpenChange, likes, onChange }: FoodLike
 
 interface GroupProps {
   readonly title: string;
+  /** What a choice does, where it is not the same for every dish. */
+  readonly note?: string;
   readonly children: ReactNode;
 }
 
-function Group({ title, children }: GroupProps) {
+function Group({ title, note, children }: GroupProps) {
   return (
     <fieldset className="min-w-0">
       <legend className="pb-2 text-ui-md font-semibold lg:text-ui-lead">{title}</legend>
+      {note !== undefined && <p className="-mt-1 pb-2 text-ui-md text-pretty">{note}</p>}
       <div className="flex flex-wrap gap-2 max-[429px]:gap-1.5">{children}</div>
     </fieldset>
   );

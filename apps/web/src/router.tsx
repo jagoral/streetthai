@@ -115,7 +115,7 @@ export function getRouter() {
     clickSoundsSetting: createClickSoundsSetting(openDeviceStorage),
     englishFirst: createEnglishFirst(openDeviceStorage),
     numbersFirst: createNumbersFirst(openDeviceStorage),
-    foodLikes: createFoodLikes(openDeviceStorage),
+    foodLikes: createFoodLikes(area.openStorage),
     meaningsSetting: createMeaningsSetting(openDeviceStorage),
     slower: createSlowerStore(),
     clock,

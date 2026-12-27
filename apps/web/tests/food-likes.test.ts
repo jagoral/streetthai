@@ -4,17 +4,28 @@ import {
   afterMeat,
   afterTaste,
   afterWish,
+  choiceAfterLikes,
   createFoodLikes,
+  foodLikesKey,
   hasLikes,
+  likedMeatFirst,
   likedMeats,
   likedPlate,
   likedWishes,
+  likedWithoutLine,
   likesInWords,
+  meatFirstSays,
   noLikes,
   orderInWords,
   type FoodLikes,
 } from "../src/features/food/food-likes.ts";
+import { areaKey, createArea } from "../src/lib/area.ts";
+import { todaysDish } from "./dish-content.ts";
 import { mapStorage } from "./map-storage.ts";
+
+const dishes = await Promise.all(
+  ["khao-pad", "khao-man-gai", "pad-kra-pao", "thai-iced-tea"].map(todaysDish),
+);
 
 const mildChicken: FoodLikes = {
   tastes: ["not-spicy"],
@@ -22,12 +33,47 @@ const mildChicken: FoodLikes = {
   wishes: ["fried-egg", "less-oil"],
 };
 
+test("dishes that usually have the liked meat come first, and none is left out", () => {
+  const sorted = likedMeatFirst(dishes, mildChicken).map(({ slug }) => slug);
+  expect(sorted).toEqual(["khao-man-gai", "pad-kra-pao", "khao-pad", "thai-iced-tea"]);
+  expect(likedMeatFirst(dishes, noLikes)).toEqual(dishes);
+  expect(meatFirstSays(dishes, mildChicken)).toBe("Dishes that usually have chicken come first.");
+  expect(meatFirstSays(dishes, { ...noLikes, meat: "beef" })).toBeUndefined();
+});
+
+test("a dish names what somebody likes and it has no line for, but a drink does not", () => {
+  const missing = dishes.map((dish) => [dish.slug, likedWithoutLine(dish, mildChicken)]);
+  expect(Object.fromEntries(missing)).toEqual({
+    "khao-pad": ["chicken"],
+    "khao-man-gai": ["less oil"],
+    "pad-kra-pao": ["less oil"],
+    "thai-iced-tea": [],
+  });
+});
+
+test("what was chosen by hand stays until the liked tastes change", () => {
+  expect(choiceAfterLikes([], mildChicken, { ...mildChicken, wishes: [] })).toEqual([]);
+  expect(choiceAfterLikes([], mildChicken, afterTaste(mildChicken, "spicy"))).toBeUndefined();
+});
+
 test("likes are kept on the device and come back when the app loads again", () => {
   const storage = mapStorage();
   createFoodLikes(() => storage).set(mildChicken);
   expect(createFoodLikes(() => storage).get()).toEqual(mildChicken);
   createFoodLikes(() => storage).set(noLikes);
   expect(createFoodLikes(() => storage).get()).toEqual(noLikes);
+});
+
+test("the next person on the same device does not see the likes of the one before", () => {
+  const values = new Map<string, string>();
+  const all = { ...mapStorage(values), key: () => null, length: 0 };
+  createFoodLikes(createArea(() => all).openStorage).set(mildChicken);
+  all.setItem(areaKey, "area-two:");
+  const next = createFoodLikes(createArea(() => all).openStorage);
+  expect(next.get()).toEqual(noLikes);
+  next.set({ ...noLikes, meat: "beef" });
+  expect(values.get(`area-two:${foodLikesKey}`)).toBe("beef");
+  expect(values.get(foodLikesKey)).toBe("not-spicy chicken fried-egg less-oil");
 });
 
 test("a name that the app does not know is left out", () => {
@@ -79,11 +125,9 @@ test("without likes every dish opens with its usual plate", () => {
 });
 
 test("the words say what is asked for, and nothing for the usual plate", () => {
-  expect(likesInWords(mildChicken)).toBe(
-    "not spicy, fried egg, less oil, pad kra pao with chicken",
-  );
+  expect(likesInWords(mildChicken)).toBe("not spicy, chicken, fried egg, less oil");
   expect(orderInWords(likedPlate("pad-kra-pao", mildChicken))).toBe(
-    "chicken, less spicy, fried egg",
+    "chicken, fried egg, less spicy",
   );
   expect(orderInWords({ chosen: [], meat: "minced-pork" })).toBe("");
 });

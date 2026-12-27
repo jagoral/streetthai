@@ -1,4 +1,4 @@
-import { dishTastes, orderChanges, type OrderChangeId } from "@streetthai/content";
+import { dishTastes, orderChanges, type Dish, type OrderChangeId } from "@streetthai/content";
 import type { DishMeat } from "@streetthai/content/dish-orders";
 import { useSyncExternalStore } from "react";
 import type { SettingStorage } from "../../lib/device-switch.ts";
@@ -42,7 +42,7 @@ export interface FoodLikes {
 
 export const noLikes: FoodLikes = { tastes: [], meat: undefined, wishes: [] };
 
-/** Keeps the likes on the device, under the names of what is liked. */
+/** Keeps the likes of one person on the device, in the storage of their area, under the names of what is liked. */
 export interface FoodLikesStore {
   get(): FoodLikes;
   set(likes: FoodLikes): void;
@@ -57,7 +57,7 @@ export function createFoodLikes(openStorage: () => SettingStorage): FoodLikesSto
 
   function readSaved(): FoodLikes {
     try {
-      return likesOf((openStorage().getItem(key) ?? "").split(" "));
+      return likesOf((openStorage().getItem(foodLikesKey) ?? "").split(" "));
     } catch {
       return noLikes;
     }
@@ -68,7 +68,7 @@ export function createFoodLikes(openStorage: () => SettingStorage): FoodLikesSto
     set(next) {
       likes = next;
       try {
-        openStorage().setItem(key, namesOf(next).join(" "));
+        openStorage().setItem(foodLikesKey, namesOf(next).join(" "));
       } catch {
         likes = next;
       }
@@ -117,27 +117,76 @@ export function likedPlate(slug: string, { tastes, meat, wishes }: FoodLikes): O
   const taste = dishTastes[slug];
   const isTooHot = tastes.includes("not-spicy") && taste?.heat !== "not-spicy";
   const asks: readonly OrderChangeId[] = [
-    ...(isTooHot ? (["less-spicy"] as const) : []),
     ...wishes,
+    ...(isTooHot ? (["less-spicy"] as const) : []),
   ];
   return {
     chosen: asks.filter((id) => taste?.changes.includes(id)),
-    ...(slug === "pad-kra-pao" && meat !== undefined && { meat }),
+    ...(slug === dishWithMeats && meat !== undefined && { meat }),
   };
+}
+
+/**
+ * What somebody likes and this dish has no line for, such as "chicken" and "less oil". It is empty for sweets and
+ * drinks, and says nothing of a fried egg, which nobody expects with every dish.
+ */
+export function likedWithoutLine(dish: Dish, likes: FoodLikes): readonly string[] {
+  const { slug, kind } = dish;
+  const taste = dishTastes[slug];
+  if (!mealKinds.has(kind) || taste === undefined) return [];
+  const { tastes, wishes } = likes;
+  const meat = meatWord(likes);
+  const asked = wishes.filter(
+    (id) => id !== "less-sweet" && id !== "fried-egg" && (id !== "less-rice" || kind === "rice"),
+  );
+  const isTooHot = tastes.includes("not-spicy") && taste.heat !== "not-spicy";
+  return [
+    ...(meat === undefined || usuallyHas(dish, meat) ? [] : [meat]),
+    ...[...asked, ...(isTooHot ? (["less-spicy"] as const) : [])]
+      .filter((id) => !taste.changes.includes(id))
+      .map((id) => orderChanges[id].toLowerCase()),
+  ];
+}
+
+/** The same dishes, but first those that usually have the meat that somebody likes. None is left out. */
+export function likedMeatFirst(dishes: readonly Dish[], likes: FoodLikes): readonly Dish[] {
+  const meat = meatWord(likes);
+  if (meat === undefined) return dishes;
+  return dishes.toSorted(
+    (one, other) => Number(usuallyHas(other, meat)) - Number(usuallyHas(one, meat)),
+  );
+}
+
+/** Says that dishes with the liked meat stand first. Nothing when only Pad kra pao can have it. */
+export function meatFirstSays(dishes: readonly Dish[], likes: FoodLikes): string | undefined {
+  const meat = meatWord(likes);
+  if (meat === undefined) return undefined;
+  const others = dishes.filter(({ slug }) => slug !== dishWithMeats);
+  if (!others.some((dish) => usuallyHas(dish, meat))) return undefined;
+  return `Dishes that usually have ${meat} come first.`;
 }
 
 /** The name of the list, and of the button that opens it. */
 export const foodLikesTitle = "What you like";
 
-/** The likes in a few words, such as "not spicy, less oil, pad kra pao with chicken". */
+/** The likes in a few words, such as "not spicy, chicken, less oil". */
 export function likesInWords({ tastes, meat, wishes }: FoodLikes): string {
   return [
     ...tasteChoices.filter(({ id }) => tastes.includes(id)).map(({ name }) => name),
+    ...(meat === undefined ? [] : [likedMeats[meat]]),
     ...wishes.map((id) => orderChanges[id]),
-    ...(meat === undefined ? [] : [`pad kra pao with ${likedMeats[meat]}`]),
   ]
     .join(", ")
     .toLowerCase();
+}
+
+/** What Food shows after new likes: what was chosen by hand stays, until the liked tastes themselves change. */
+export function choiceAfterLikes(
+  picked: readonly TasteChoice[] | undefined,
+  before: FoodLikes,
+  next: FoodLikes,
+): readonly TasteChoice[] | undefined {
+  return before.tastes.join(" ") === next.tastes.join(" ") ? picked : undefined;
 }
 
 /** What an order asks for in place of the usual plate, such as "chicken, less oil". Empty for the usual one. */
@@ -148,8 +197,37 @@ export function orderInWords({ chosen, meat }: OrderedPlate): string {
     .toLowerCase();
 }
 
-const key = "streetthai.food-likes.v1";
+/** Holds the names of what is liked, such as `not-spicy less-oil chicken`. */
+export const foodLikesKey = "streetthai.food-likes.v1";
+
+/** The one dish that can be ordered with another meat. */
+export const dishWithMeats = "pad-kra-pao";
+
 const usualMeat = "minced-pork";
+const mealKinds: ReadonlySet<string> = new Set([
+  "rice",
+  "noodles",
+  "curries-soups",
+  "grilled-salads",
+]);
+
+/** How the descriptions of the dishes name a meat. */
+const meatWords = {
+  "minced-pork": "pork",
+  chicken: "chicken",
+  "crispy-pork": "pork",
+  beef: "beef",
+  shrimp: "shrimp",
+} as const satisfies Record<LikedMeat, string>;
+
+function meatWord({ meat }: FoodLikes): string | undefined {
+  return meat === undefined ? undefined : meatWords[meat];
+}
+
+/** Whether the description of a dish names the meat. Pad kra pao can have each of them. */
+function usuallyHas({ slug, description }: Dish, meat: string): boolean {
+  return slug === dishWithMeats || description.split(/\W+/u).includes(meat);
+}
 
 function namesOf({ tastes, meat, wishes }: FoodLikes): readonly string[] {
   return [...tastes, ...(meat === undefined ? [] : [meat]), ...wishes];

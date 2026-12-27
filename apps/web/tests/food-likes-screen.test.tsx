@@ -31,16 +31,29 @@ test.each([
     const all = dishes();
     await choose("Not spicy", "Chicken", "Fried egg");
     await expect
-      .element(page.getByText("You like: not spicy, fried egg, pad kra pao with chicken."))
+      .element(
+        page.getByText(
+          "You like: not spicy, chicken, fried egg. Dishes that usually have chicken come first.",
+        ),
+      )
       .toBeVisible();
     await expect.element(taste("Not spicy")).toHaveAttribute("aria-pressed", "true");
-    expect(dishes().length).toBeLessThan(all.length);
+    await expect.element(own().getByRole("link", { name: "Pad kra pao" })).toBeVisible();
+    await expect.element(page.getByRole("heading", { name: "Not spicy: 17 dishes" })).toBeVisible();
+    expect(dishes()).toHaveLength(18);
+    expect(dishes().slice(0, 4).toSorted()).toEqual([
+      "gai-yang",
+      "khao-man-gai",
+      "khao-mok-gai",
+      "pad-kra-pao",
+    ]);
     await page.getByRole("button", { name: "Show all dishes" }).click();
     await expect.poll(() => dishes().toSorted()).toEqual(all.toSorted());
     const kraPao = page.getByRole("link", { name: "Pad kra pao" });
     const words = () => kraPao.element().textContent;
-    await expect.poll(words).toContain("spicy, you ask for less");
-    await expect.poll(words).toContain("With chicken, fried egg");
+    await expect.poll(words).toContain("Yours: chicken, fried egg, less spicy");
+    expect(words()).toContain("minced pork");
+    await expect.element(own()).not.toBeInTheDocument();
     await kraPao.click();
     await expect.poll(address).toBe("/food/pad-kra-pao");
     for (const name of ["Fried egg", "Less spicy"])
@@ -69,7 +82,7 @@ test("a change of one order stays with this order, and new likes change every di
   await expect.element(page.getByText("You like: fried egg, less oil.")).toBeVisible();
   await page.getByRole("link", { name: "Pad kra pao" }).click();
   await expect.element(egg()).toHaveAttribute("aria-pressed", "false");
-  await page.getByRole("button", { name: "Change what you like" }).click();
+  await page.getByRole("button", { name: "Change for all dishes" }).click();
   await sheet().getByRole("button", { name: "Crispy pork" }).click();
   await sheet().getByRole("button", { name: "Done" }).click();
   await expect.element(egg()).toHaveAttribute("aria-pressed", "true");
@@ -90,6 +103,28 @@ test("a meat without a line of its own is neither on the plate nor in the order"
   );
   expect(layers.length).toBeGreaterThan(0);
   expect(layers.filter((href) => href?.includes("shrimp"))).toEqual([]);
+});
+
+test("a taste that somebody presses shows only its own dishes, and taking out a wish does not undo it", async () => {
+  await mountApp("/food", { content });
+  await choose("Not spicy", "Beef", "Less oil");
+  await expect.element(own()).toBeVisible();
+  await expect.element(page.getByText("You like: not spicy, beef, less oil.")).toBeVisible();
+  await page.getByRole("button", { name: "Show all dishes" }).click();
+  await expect.element(own()).not.toBeInTheDocument();
+  await choose("Less oil");
+  await expect.element(page.getByText("You like: not spicy, beef.")).toBeVisible();
+  await expect.element(taste("Not spicy")).toHaveAttribute("aria-pressed", "false");
+  await choose("Spicy");
+  await expect.element(taste("Spicy")).toHaveAttribute("aria-pressed", "true");
+  await expect.element(own()).not.toBeInTheDocument();
+});
+
+test("a dish says what it has no line for", async () => {
+  await mountApp("/food", { content });
+  await choose("Chicken", "Less oil");
+  await page.getByRole("link", { name: "Pad kra pao" }).click();
+  await expect.element(page.getByText("This page has no line for less oil.")).toBeVisible();
 });
 
 test("Clear all brings the first Food back, and the browser's Back closes only the list", async () => {
@@ -169,6 +204,10 @@ function taste(name: string) {
 
 function egg() {
   return page.getByRole("button", { name: "Fried egg", exact: true });
+}
+
+function own() {
+  return page.getByRole("region", { name: "Your pad kra pao" });
 }
 
 function dishes(): readonly string[] {

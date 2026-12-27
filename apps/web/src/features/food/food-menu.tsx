@@ -23,7 +23,11 @@ import {
   foodLikesTitle,
   hasLikes,
   likedPlate,
+  choiceAfterLikes,
+  dishWithMeats,
+  likedMeatFirst,
   likesInWords,
+  meatFirstSays,
   orderInWords,
   useFoodLikes,
   type FoodLikes,
@@ -63,14 +67,20 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
   const isDesktop = useIsDesktop();
   const menu = useRef<HTMLDivElement>(null);
   const choices = useRef<HTMLDivElement>(null);
-  const groups = useMemo(() => dishGroups(dishes), [dishes]);
   const likes = useFoodLikes(store);
+  const groups = useMemo(() => dishGroups(likedMeatFirst(dishes, likes)), [dishes, likes]);
   const shown = useShownInHistory("likes");
   const [picked, setChosen] = useState(memory.foodChoice);
+  const isOpenedByLikes = picked === undefined && likes.tastes.length > 0;
   const chosen = picked ?? likes.tastes;
-  const found = useMemo(() => suiting(inMenuOrder(dishes), chosen), [dishes, chosen]);
+  const found = useMemo(
+    () => likedMeatFirst(suiting(inMenuOrder(dishes), chosen), likes),
+    [dishes, chosen, likes],
+  );
   const [lastStop, setStop] = useState(() => memory.lastOpen.get(dishListName));
-  const stop = found.some(({ slug }) => slug === lastStop) ? lastStop : found[0]?.slug;
+  const own = isOpenedByLikes ? ownDish(dishes, found, likes) : undefined;
+  const listed = own === undefined ? found : [own, ...found];
+  const stop = listed.some(({ slug }) => slug === lastStop) ? lastStop : found[0]?.slug;
 
   useLayoutEffect(() => {
     if (!memory.lastOpen.has(dishListName) || document.activeElement !== document.body) return;
@@ -98,9 +108,10 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
   }
 
   function like(next: FoodLikes) {
-    memory.foodChoice = undefined;
+    const choice = choiceAfterLikes(picked, likes, next);
+    memory.foodChoice = choice;
     memory.dishOrders.clear();
-    setChosen(undefined);
+    setChosen(choice);
     store.set(next);
   }
 
@@ -141,7 +152,7 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
         {dishes.length > 0 && (
           <p className="pb-2 text-ui-lead text-pretty lg:pt-1 lg:pb-0 lg:text-ui-lead-lg grand:text-[1.4375rem] grand:leading-7.75">
             {hasLikes(likes)
-              ? `You like: ${likesInWords(likes)}.`
+              ? [`You like: ${likesInWords(likes)}.`, meatFirstSays(dishes, likes)].join(" ").trim()
               : "Open a dish to learn how to order it in Thai."}
           </p>
         )}
@@ -171,6 +182,17 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
             />
           )}
           <div ref={menu} onKeyDown={move} className="@container">
+            {own !== undefined && (
+              <section aria-labelledby="own-dish" className="pt-5 lg:pt-7">
+                <h2
+                  id="own-dish"
+                  className="pb-3.5 text-[1.5rem] leading-7.5 tracking-[-0.02em] lg:text-[1.875rem] lg:leading-9 grand:text-[2.375rem] grand:leading-11.5"
+                >
+                  Your pad kra pao
+                </h2>
+                <ul className="menu-plates menu-plates-wide">{itemOf(own, !isDesktop)}</ul>
+              </section>
+            )}
             {chosen.length > 0 ? (
               <ChosenDishes
                 chosen={chosen}
@@ -204,6 +226,16 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
       )}
     </main>
   );
+}
+
+/** Pad kra pao with the meat that somebody likes, when it does not have the taste that Food opens with. */
+function ownDish(
+  dishes: readonly Dish[],
+  found: readonly Dish[],
+  { meat }: FoodLikes,
+): Dish | undefined {
+  if (meat === undefined || found.some(({ slug }) => slug === dishWithMeats)) return undefined;
+  return dishes.find(({ slug }) => slug === dishWithMeats);
 }
 
 interface TasteRowProps {
@@ -461,24 +493,21 @@ interface MenuItemProps {
 interface TasteWordsProps {
   readonly id: string;
   readonly taste: DishTaste;
-  /** Whether the order asks for less chili, which stands beside how spicy the dish usually is. */
-  readonly asksForLess: boolean;
 }
 
 /** What a dish is like. A row breaks only between two words. What is hot beside a mild dish has its own row. */
-function TasteWords({ id, taste, asksForLess }: TasteWordsProps) {
-  const [first, ...others] = taste.words;
+function TasteWords({ id, taste }: TasteWordsProps) {
+  const [first = "", ...others] = taste.words;
   return (
     <span id={id} className="block pt-0.5 text-ui-md font-medium grand:text-ui-lead">
       <DottedWords words={[first.charAt(0).toUpperCase() + first.slice(1), ...others]} />
-      {asksForLess && lessSpicy}
       <HotWithIt taste={taste} />
     </span>
   );
 }
 
 /** In the whole menu only what can be hot, so that a dish without a word here is a mild one. */
-function HeatWords({ id, taste, asksForLess }: TasteWordsProps) {
+function HeatWords({ id, taste }: TasteWordsProps) {
   const { heat, words, hotBeside, isPeppery } = taste;
   const isMild = heat === "not-spicy";
   if (isMild && hotBeside === undefined && !isPeppery) return null;
@@ -490,15 +519,11 @@ function HeatWords({ id, taste, asksForLess }: TasteWordsProps) {
         <>
           <Chili className="mr-1 size-[1.05em] -translate-y-[0.08em]" />
           <span className="inline-block first-letter:uppercase">{words[0]}</span>
-          {asksForLess && lessSpicy}
         </>
       )}
     </span>
   );
 }
-
-/** Stands after how spicy a dish is, when its order asks for less. */
-const lessSpicy = <span className="font-normal">, you ask for less</span>;
 
 /** What can taste hot with a mild dish, each in its own row. */
 function HotWithIt({ taste: { hotBeside, isPeppery } }: Pick<TasteWordsProps, "taste">) {
@@ -537,18 +562,14 @@ function MenuItem({ dish, isStar, isStop, withTaste, order, onFocus }: MenuItemP
     ) : (
       <LivingPlate dish={dish} {...order} className="menu-plate" />
     );
-  const asksForLess = order.chosen.includes("less-spicy");
-  const asks = orderInWords({
-    ...order,
-    chosen: order.chosen.filter((id) => id !== "less-spicy"),
-  });
+  const asks = orderInWords(order);
   return (
     <li className={cn(isStar && "menu-star", !hasPlate && "menu-text")}>
       <Link
         to="/food/$slug"
         params={{ slug }}
         aria-label={name}
-        aria-describedby={`taste-${slug} dish-${slug}`}
+        aria-describedby={`taste-${slug} dish-${slug} asks-${slug}`}
         data-dish={slug}
         data-kind={isStar ? kind : undefined}
         tabIndex={isStop ? 0 : -1}
@@ -566,18 +587,21 @@ function MenuItem({ dish, isStar, isStop, withTaste, order, onFocus }: MenuItemP
           <span className="menu-name">{name}</span>
           {taste !== undefined &&
             (withTaste ? (
-              <TasteWords id={`taste-${slug}`} taste={taste} asksForLess={asksForLess} />
+              <TasteWords id={`taste-${slug}`} taste={taste} />
             ) : (
-              <HeatWords id={`taste-${slug}`} taste={taste} asksForLess={asksForLess} />
+              <HeatWords id={`taste-${slug}`} taste={taste} />
             ))}
-          {asks !== "" && (
-            <span id={`asks-${slug}`} className="block pt-0.5 text-ui-md font-medium">
-              With {asks}
-            </span>
-          )}
           <span id={`dish-${slug}`} className="menu-description">
             {description}
           </span>
+          {asks !== "" && (
+            <span
+              id={`asks-${slug}`}
+              className="block pt-1 text-ui-md font-medium text-pretty grand:text-ui-lead"
+            >
+              Yours: {asks}
+            </span>
+          )}
         </span>
       </Link>
     </li>

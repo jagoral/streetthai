@@ -30,7 +30,7 @@ import { dishListName } from "./dish-list-name.ts";
 import { DishPlate } from "./dish-plate.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import { notEverything } from "./dish-words.ts";
-import { useFoodLikes, type FoodLikesStore } from "./food-likes.ts";
+import { choiceAfterLikes, useFoodLikes, type FoodLikesStore } from "./food-likes.ts";
 import { LikesOnDish } from "./likes-on-dish.tsx";
 import { NotEverything } from "./not-everything.tsx";
 import { LivingPlate } from "./living-plate.tsx";
@@ -158,13 +158,13 @@ export function DishDesktop({
             }}
           />
           <LikesOnDish
-            slug={slug}
+            dish={dish}
             plate={said.plateOf(slug)}
             store={likes}
             onChange={(next) => {
               sound.current?.stop();
               said.forget();
-              memory.foodChoice = undefined;
+              memory.foodChoice = choiceAfterLikes(memory.foodChoice, likes.get(), next);
               likes.set(next);
             }}
           />

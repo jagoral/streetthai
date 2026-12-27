@@ -1,11 +1,18 @@
+import type { Dish } from "@streetthai/content";
 import { useShownInHistory } from "../../lib/shown-in-history.ts";
 import { cn } from "../../lib/utils.ts";
 import { FoodLikesLater } from "./food-likes-later.tsx";
-import { likedPlate, useFoodLikes, type FoodLikes, type FoodLikesStore } from "./food-likes.ts";
+import {
+  likedPlate,
+  likedWithoutLine,
+  useFoodLikes,
+  type FoodLikes,
+  type FoodLikesStore,
+} from "./food-likes.ts";
 import type { OrderedPlate } from "./use-dish-order.ts";
 
 export interface LikesOnDishProps {
-  readonly slug: string;
+  readonly dish: Dish;
   readonly plate: OrderedPlate;
   readonly store: FoodLikesStore;
   /** Hears new likes, so that the dish opens with them again. */
@@ -13,12 +20,14 @@ export interface LikesOnDishProps {
   readonly className?: string;
 }
 
-/** Under the buttons of a dish that opens with something chosen: why, and the way to change it for every dish. */
-export function LikesOnDish({ slug, plate, store, onChange, className }: LikesOnDishProps) {
+/** Under the buttons of a dish: that it opened with what somebody likes, what it has no line for, and the way to change it for every dish. */
+export function LikesOnDish({ dish, plate, store, onChange, className }: LikesOnDishProps) {
   const likes = useFoodLikes(store);
   const shown = useShownInHistory("likes");
-  const liked = likedPlate(slug, likes);
-  if (!shown.open && liked.chosen.length === 0 && liked.meat === undefined) return null;
+  const liked = likedPlate(dish.slug, likes);
+  const missing = likedWithoutLine(dish, likes);
+  const opensWithNothing = liked.chosen.length === 0 && liked.meat === undefined;
+  if (!shown.open && opensWithNothing && missing.length === 0) return null;
   const isSame =
     liked.meat === plate.meat &&
     liked.chosen.length === plate.chosen.length &&
@@ -26,16 +35,28 @@ export function LikesOnDish({ slug, plate, store, onChange, className }: LikesOn
   return (
     <p
       data-slot="likes-on-dish"
-      className={cn("px-4 text-center text-ui-md text-[#112d4e]", className)}
+      className={cn("px-4 pt-1.5 text-center text-ui-md text-pretty text-[#112d4e]", className)}
     >
-      <span>{isSame ? "Opened the way you like it." : "Changed for this order only."}</span>{" "}
+      {!(isSame && opensWithNothing) && (
+        <span>{isSame ? "Opened the way you like it." : "Changed for this order only."}</span>
+      )}{" "}
+      {missing.length > 0 && (
+        <span>
+          This page has no line for{" "}
+          {missing.length < 3
+            ? missing.join(" or ")
+            : opensWithNothing
+              ? "what you like"
+              : "the rest"}
+          .
+        </span>
+      )}{" "}
       <button
         type="button"
-        aria-label="Change what you like"
         onClick={() => shown.onOpenChange(true)}
-        className="min-h-11 font-semibold underline underline-offset-4 outline-[#112d4e]"
+        className="relative touch-control font-semibold whitespace-nowrap before:absolute before:inset-x-0 before:-inset-y-2.5 underline underline-offset-4 outline-[#112d4e]"
       >
-        Change
+        Change for all dishes
       </button>
       <FoodLikesLater {...shown} likes={likes} onChange={onChange} />
     </p>

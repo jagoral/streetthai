@@ -14,7 +14,12 @@ import type { StageMemory } from "../../stage/stage-memory.ts";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { Added, AddToOrder } from "./add-to-order.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
-import { createFoodLikes, useFoodLikes, type FoodLikesStore } from "./food-likes.ts";
+import {
+  choiceAfterLikes,
+  createFoodLikes,
+  useFoodLikes,
+  type FoodLikesStore,
+} from "./food-likes.ts";
 import { LikesOnDish } from "./likes-on-dish.tsx";
 import { LivingPlate } from "./living-plate.tsx";
 import { LongerWay, LongerWayButton } from "./longer-way.tsx";
@@ -142,13 +147,14 @@ export function DishScreen({
             }}
           />
           <LikesOnDish
-            slug={slug}
+            dish={dish}
             plate={said.plateOf(slug)}
             store={likes}
             onChange={(next) => {
               sound.stop();
               said.forget();
-              if (memory !== undefined) memory.foodChoice = undefined;
+              if (memory !== undefined)
+                memory.foodChoice = choiceAfterLikes(memory.foodChoice, likes.get(), next);
               likes.set(next);
             }}
           />
