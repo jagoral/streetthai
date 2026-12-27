@@ -7,6 +7,7 @@ import {
   type EntitlementStore,
 } from "@streetthai/entitlements";
 import type { WideEventLogger } from "@streetthai/logging";
+import { progressAnswerSchema } from "@streetthai/progress";
 import { Elysia } from "elysia";
 import { z } from "zod";
 import { createAuth, type AuthAdapters } from "./auth.ts";
@@ -17,6 +18,8 @@ import {
   paddleWebhookAckSchema,
   type PaddleAdapters,
 } from "./paddle-webhook.ts";
+import type { ProgressStore } from "./progress-store.ts";
+import { handleProgress } from "./progress.ts";
 
 /**
  * Every side effect the API performs, injected by the composition root (or a test).
@@ -28,6 +31,7 @@ export interface ApiAdapters {
   auth: AuthAdapters;
   entitlements: EntitlementStore;
   paddle: PaddleAdapters;
+  progress: ProgressStore;
 }
 
 /**
@@ -43,6 +47,7 @@ export function createApi({
   auth: authAdapters,
   entitlements,
   paddle,
+  progress,
 }: ApiAdapters) {
   const auth = createAuth({ ...authAdapters, generateId });
 
@@ -118,6 +123,16 @@ export function createApi({
           offlineAllowanceDays: OFFLINE_ALLOWANCE_DAYS,
         };
       },
+    )
+    .post(
+      "/learner/progress",
+      {
+        auth: true,
+        parse: "none",
+        response: { 200: progressAnswerSchema, 400: apiErrorBodySchema },
+      },
+      ({ request, learner, wideEvent }) =>
+        handleProgress({ request, learnerId: learner.learnerId, now, progress, wideEvent }),
     );
 }
 

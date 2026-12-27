@@ -8,6 +8,7 @@
       "tests"
     ],
     "catalog": {
+      "@electric-sql/pglite": "0.6.3",
       "@base-ui/react": "1.9.0",
       "@fontsource/noto-sans": "5.3.0",
       "@fontsource/noto-sans-thai-looped": "5.3.0",

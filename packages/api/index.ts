@@ -1,4 +1,5 @@
 export * as authSchema from "./auth-schema.ts";
+export * as progressSchema from "./progress-schema.ts";
 export {
   drizzleAuthDatabase,
   memoryAuthDatabase,
@@ -27,4 +28,11 @@ export {
   type PaddleAdapters,
   type PaddleWebhookAck,
 } from "./lib/paddle-webhook.ts";
+export {
+  drizzleProgressStore,
+  memoryProgressStore,
+  type MemoryProgressStoreOptions,
+  type ProgressStore,
+} from "./lib/progress-store.ts";
+export { maxProgressBytes } from "./lib/progress.ts";
 export { createTestApi, type TestApiOverrides } from "./lib/test-api.ts";

@@ -11,6 +11,9 @@
     "fmt": "bun fmt",
     "fmt:check": "bun fmt --check"
   },
+  "dependencies": {
+    "zod": "catalog:"
+  },
   "devDependencies": {
     "@streetthai/config": "workspace:*",
     "@types/node": "catalog:",
