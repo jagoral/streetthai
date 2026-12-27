@@ -39,6 +39,7 @@ export const modelProofs: Readonly<Record<string, ModelProofs>> = {
       { rule: "the Memory Bank is written before the record says so", breaks: "NoneReturns" },
       { rule: "taps wait for the exchange", breaks: "NoneIsLost" },
       { rule: "a tap that waits goes before the exchange", breaks: "NoneIsLost" },
+      { rule: "only what was on the screen counts as shown", breaks: "NoneIsLost" },
     ],
   },
   AccountAreas: {
@@ -49,7 +50,8 @@ export const modelProofs: Readonly<Record<string, ModelProofs>> = {
       { rule: "each area has its own names", breaks: "OnlyTheirOwn" },
       { rule: "the owner is written before the session", breaks: "OnlyTheirOwn" },
       { rule: "signing in reads the owner again under the lock", breaks: "OnlyTheirOwn" },
-      { rule: "what was learned after a sign-out is asked about", breaks: "OnlyTheirOwn" },
+      { rule: "what nobody claimed is joined only after a yes", breaks: "OnlyTheirOwn" },
+      { rule: "signing out opens an empty area", breaks: "StartsEmpty" },
       { rule: "what was learned after a session ended is noted apart", breaks: "OnlyTheirOwn" },
       { rule: "storage that was lost in part is asked about", breaks: "OnlyTheirOwn" },
       { rule: "an area is deleted only when all of it was sent", breaks: "NothingIsLost" },

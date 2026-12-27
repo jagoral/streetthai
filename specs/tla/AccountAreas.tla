@@ -4,7 +4,8 @@
 
   Promise: what was learned while an account was signed in reaches that account and no other one. What was
   learned while nobody was signed in reaches the account that signs in first, or after a sign-out or an
-  ended session, the account whose owner said "yes, this is mine". Nothing that was learned is lost.
+  ended session, the account whose owner said "yes, this is mine". Without that yes it stays apart, and the
+  next person never sees it as their own. Nothing that was learned is lost.
 
   Governing ADR:
     docs/adr/0008-better-auth-and-rxdb-sync.md, "Each owner has an area in the browser"
@@ -27,9 +28,11 @@
       the property tests of packages/progress.
     - A fact counts as learned once its write is on disk.
     - The question is answered truthfully.
+    - A loss of localStorage is remembered until the question is answered, and a sign-in that cannot read the
+      database treats its area as one that somebody may have used.
     - Signing in holds one lock, so two sign-ins never interleave. All else runs beside it.
-    - Moving the facts of a "yes" is one step here. The code copies them before it clears them. A crash in
-      between leaves a copy behind, and the next person to sign in is asked about it once more.
+    - Moving the facts of a "yes" is one step here. The code copies them before it clears them. After a crash in
+      between a copy is left, and the question comes once more.
     - The browser drops localStorage as a whole: the pointer, the owners, the sessions and the notes on what
       was learned late, but not the databases. An area other than the first one cannot be found again
       after that, and what only it held is gone. So is what the first area held in localStorage alone; the
@@ -47,7 +50,8 @@ Rules == {
   "each area has its own names",
   "the owner is written before the session",
   "signing in reads the owner again under the lock",
-  "what was learned after a sign-out is asked about",
+  "what nobody claimed is joined only after a yes",
+  "signing out opens an empty area",
   "what was learned after a session ended is noted apart",
   "storage that was lost in part is asked about",
   "an area is deleted only when all of it was sent",
@@ -82,12 +86,13 @@ VARIABLES
   learned,   \* the facts that are on disk
   mayGo,     \* per fact: the one account that may get it, or NOBODY while nobody may
   needsYes,  \* the facts that somebody must claim first: learned signed out, after a sign-out or an ended session
+  old,       \* the facts from before the last sign-out
   signedOut, \* somebody has signed out in this browser, as far as it can know
   signIns, crashes, lostKeys
 
 browser == <<current, made, exists, owner, session, isFirst>>
 contents == <<facts, late, sent>>
-truth == <<account, learned, mayGo, needsYes, signedOut>>
+truth == <<account, learned, mayGo, needsYes, old, signedOut>>
 counts == <<signIns, crashes, lostKeys>>
 vars == <<browser, contents, tabArea, writing, request, signIn, truth, counts>>
 
@@ -106,7 +111,7 @@ Init ==
   /\ signIn = [t \in TABS |-> NoSignIn]
   /\ account = [x \in ACCOUNTS |-> {}]
   /\ learned = {}
-  /\ mayGo = [f \in Facts |-> NOBODY] /\ needsYes = {} /\ signedOut = FALSE
+  /\ mayGo = [f \in Facts |-> NOBODY] /\ needsYes = {} /\ old = {} /\ signedOut = FALSE
   /\ signIns = 0 /\ crashes = 0 /\ lostKeys = 0
 
 ----------------------------------------------------------------------------
@@ -125,7 +130,7 @@ Learn(t) ==
              isLate |-> isLate /\ Has("what was learned after a session ended is noted apart")]]
        /\ mayGo' = [mayGo EXCEPT ![f] = session[a]]
        /\ needsYes' = IF session[a] = NOBODY /\ (owner[a] # NOBODY \/ signedOut) THEN needsYes \cup {f} ELSE needsYes \ {f}
-  /\ UNCHANGED <<browser, contents, tabArea, request, signIn, account, learned, signedOut, counts>>
+  /\ UNCHANGED <<browser, contents, tabArea, request, signIn, account, learned, old, signedOut, counts>>
 
 \* The write reaches the disk, whatever happened meanwhile. A guest who taps while somebody signs in counts
 \* as that somebody.
@@ -138,7 +143,7 @@ Write(t) ==
      /\ learned' = learned \cup {w.fact}
      /\ mayGo' = IF w.wasFree THEN [mayGo EXCEPT ![w.fact] = owner[w.area]] ELSE mayGo
   /\ writing' = [writing EXCEPT ![t] = NoWrite]
-  /\ UNCHANGED <<browser, sent, tabArea, request, signIn, account, needsYes, signedOut, counts>>
+  /\ UNCHANGED <<browser, sent, tabArea, request, signIn, account, needsYes, old, signedOut, counts>>
 
 \* A tab whose area is no longer current loads the current one.
 Load(t) ==
@@ -158,7 +163,7 @@ Apply(t) ==
   /\ r # NoRequest /\ ~r.isBack
   /\ account' = [account EXCEPT ![r.who] = @ \cup r.facts]
   /\ request' = [request EXCEPT ![t] = [r EXCEPT !.facts = account'[r.who], !.isBack = TRUE]]
-  /\ UNCHANGED <<browser, contents, tabArea, writing, signIn, learned, mayGo, needsYes, signedOut, counts>>
+  /\ UNCHANGED <<browser, contents, tabArea, writing, signIn, learned, mayGo, needsYes, old, signedOut, counts>>
 
 Receive(t) ==
   LET r == request[t]
@@ -182,46 +187,49 @@ StartSignIn(t) ==
 
 LockIsFree == \A t \in TABS : signIn[t].target = 0
 
-\* Chooses the area of the account and writes the first half: its owner, before there is a session.
+\* Chooses the area of the account and writes the first half: its owner, before there is a session. The area of
+\* nobody becomes theirs only when nobody else can have learned there. Otherwise it stays, unseen, until a Claim.
 ChooseArea(t) ==
   LET x == signIn[t].who
       seen == IF Has("signing in reads the owner again under the lock") THEN owner[current] ELSE signIn[t].saw
-      loose == IF seen = NOBODY THEN facts[current] ELSE late[current]
-      mustAsk == loose # {} /\ seen # x /\ ~(seen = NOBODY /\ isFirst[current])
-      mine == {a \in exists \ {current} : owner[a] = x} IN
-  /\ x # NOBODY /\ LockIsFree
-  /\ \E saysYes \in BOOLEAN :
-       LET asked == mustAsk /\ Has("what was learned after a sign-out is asked about")
-           takes == ~asked \/ saysYes
-           stays == seen = x \/ (seen = NOBODY /\ takes /\ mine = {})
-           target == IF stays THEN current ELSE IF mine # {} THEN CHOOSE a \in mine : TRUE ELSE made + 1
-           moves == IF stays \/ ~takes THEN {} ELSE loose
-           isTheirs == late[current] # {} /\ owner[current] = x
-           given == {f \in loose \cup late[current] : mayGo[f] = NOBODY /\
-             \/ (f \notin needsYes /\ takes)
-             \/ (f \in needsYes /\ ((asked /\ saysYes) \/ (f \in late[current] /\ isTheirs)))} IN
-       /\ ~asked => saysYes
-       /\ asked /\ saysYes => \A f \in loose : mayGo[f] \in {NOBODY, x}
-       /\ target \in Areas
-       /\ signIn' = [signIn EXCEPT ![t].target = target]
-       /\ made' = IF target > made THEN target ELSE made
-       /\ exists' = exists \cup {target}
-       /\ IF Has("the owner is written before the session")
-          THEN /\ owner' = [owner EXCEPT ![target] = x]
-               /\ UNCHANGED <<session, current>>
-          ELSE /\ session' = [session EXCEPT ![target] = x, ![current] = IF target = current THEN x ELSE NOBODY]
-               /\ current' = target
-               /\ UNCHANGED <<owner>>
-       /\ facts' = [a \in Areas |->
-            CASE a = target -> facts[a] \cup moves \cup (IF seen = x THEN late[a] ELSE {})
-              [] a = current /\ seen = NOBODY -> facts[a] \ moves
-              [] OTHER -> facts[a]]
-       /\ late' = [a \in Areas |->
-            CASE a = target /\ seen = x -> {}
-              [] a = current /\ seen # NOBODY -> late[a] \ moves
-              [] OTHER -> late[a]]
-       /\ mayGo' = [f \in Facts |-> IF f \in given THEN x ELSE mayGo[f]]
-  /\ UNCHANGED <<isFirst, sent, tabArea, writing, request, account, learned, needsYes, signedOut, counts>>
+      isFree == seen = NOBODY /\ (isFirst[current] \/ facts[current] = {}
+                                  \/ ~Has("what nobody claimed is joined only after a yes"))
+      mine == {a \in exists \ {current} : owner[a] = x}
+      stays == seen = x \/ (isFree /\ mine = {})
+      target == IF stays THEN current ELSE IF mine # {} THEN CHOOSE a \in mine : TRUE ELSE made + 1
+      given == {f \in facts[current] \cup late[current] : stays /\ mayGo[f] = NOBODY /\
+                 (f \notin needsYes \/ (f \in late[current] /\ owner[current] = x))} IN
+  /\ x # NOBODY /\ LockIsFree /\ target \in Areas
+  /\ signIn' = [signIn EXCEPT ![t].target = target]
+  /\ made' = IF target > made THEN target ELSE made
+  /\ exists' = exists \cup {target}
+  /\ IF Has("the owner is written before the session")
+     THEN /\ owner' = [owner EXCEPT ![target] = x]
+          /\ UNCHANGED <<session, current>>
+     ELSE /\ session' = [session EXCEPT ![target] = x, ![current] = IF target = current THEN x ELSE NOBODY]
+          /\ current' = target
+          /\ UNCHANGED owner
+  /\ facts' = IF seen = x THEN [facts EXCEPT ![target] = @ \cup late[target]] ELSE facts
+  /\ late' = IF seen = x THEN [late EXCEPT ![target] = {}] ELSE late
+  /\ mayGo' = [f \in Facts |-> IF f \in given THEN x ELSE mayGo[f]]
+  /\ UNCHANGED <<isFirst, sent, tabArea, writing, request, account, learned, needsYes, old, signedOut, counts>>
+
+\* What nobody claimed in an area that is not the current one.
+Unclaimed(a) == IF owner[a] = NOBODY THEN facts[a] ELSE late[a]
+
+\* "Is this yours?" and a truthful yes, at any time while somebody is signed in. No answer changes nothing.
+Claim(t) ==
+  LET x == session[current] IN
+  /\ tabArea[t] = current /\ x # NOBODY /\ LockIsFree
+  /\ \E a \in exists \ {current} :
+       /\ Unclaimed(a) # {} /\ \A f \in Unclaimed(a) : mayGo[f] \in {NOBODY, x}
+       /\ facts' = [b \in Areas |->
+            CASE b = current -> facts[b] \cup Unclaimed(a)
+              [] b = a /\ owner[a] = NOBODY -> {}
+              [] OTHER -> facts[b]]
+       /\ late' = [late EXCEPT ![a] = {}]
+       /\ mayGo' = [f \in Facts |-> IF f \in Unclaimed(a) THEN x ELSE mayGo[f]]
+  /\ UNCHANGED <<browser, sent, tabArea, writing, request, signIn, account, learned, needsYes, old, signedOut, counts>>
 
 \* The second half: the session, and the pointer. The tab loads the area by itself.
 FinishSignIn(t) ==
@@ -237,12 +245,13 @@ FinishSignIn(t) ==
   /\ signIn' = [signIn EXCEPT ![t] = NoSignIn]
   /\ UNCHANGED <<made, exists, isFirst, contents, tabArea, writing, request, truth, counts>>
 
-\* The area of nobody is there again, or a new one is made.
+\* The next person sees nothing of this one, and nothing of what somebody left unclaimed before.
 SignOut(t) ==
   LET free == {a \in exists : owner[a] = NOBODY}
-      next == IF free # {} THEN CHOOSE a \in free : TRUE ELSE made + 1 IN
+      next == IF free # {} /\ ~Has("signing out opens an empty area") THEN CHOOSE a \in free : TRUE ELSE made + 1 IN
   /\ tabArea[t] = current /\ session[current] # NOBODY /\ LockIsFree /\ next \in Areas
   /\ signedOut' = TRUE
+  /\ old' = learned
   /\ session' = [session EXCEPT ![current] = NOBODY]
   /\ current' = next
   /\ made' = IF next > made THEN next ELSE made
@@ -255,7 +264,7 @@ SessionEnds ==
   /\ UNCHANGED <<current, made, exists, owner, isFirst, contents, tabArea, writing, request, signIn, truth, counts>>
 
 Delete(a) ==
-  /\ a \in exists /\ a # current /\ owner[a] # NOBODY /\ LockIsFree
+  /\ a \in exists /\ a # current /\ LockIsFree
   /\ Has("an area is deleted only when all of it was sent") => facts[a] \subseteq sent[a] /\ late[a] = {}
   /\ Has("an area is deleted only when no tab holds it") => \A t \in TABS : tabArea[t] # a
   /\ exists' = exists \ {a}
@@ -278,6 +287,7 @@ LoseKeys ==
   /\ lostKeys' = lostKeys + 1
   /\ current' = 1
   /\ exists' = {1}
+  /\ old' = {}
   /\ signedOut' = (facts[1] \cup late[1] # {})
   /\ isFirst' = [isFirst EXCEPT ![1] = facts[1] \cup late[1] = {} \/ ~Has("storage that was lost in part is asked about")]
   /\ owner' = [a \in Areas |-> NOBODY]
@@ -295,7 +305,7 @@ LoseKeys ==
 Next ==
   \/ \E t \in TABS :
        \/ Learn(t) \/ Write(t) \/ Load(t) \/ Send(t) \/ Apply(t) \/ Receive(t)
-       \/ StartSignIn(t) \/ ChooseArea(t) \/ FinishSignIn(t) \/ SignOut(t) \/ Crash(t)
+       \/ StartSignIn(t) \/ ChooseArea(t) \/ Claim(t) \/ FinishSignIn(t) \/ SignOut(t) \/ Crash(t)
   \/ SessionEnds
   \/ \E a \in Areas : Delete(a)
   \/ LoseKeys
@@ -310,6 +320,14 @@ TypeOK ==
   /\ \A f \in Facts : mayGo[f] \in Owners
 
 OnlyTheirOwn == \A x \in ACCOUNTS : \A f \in account[x] : mayGo[f] = x
+
+\* Whoever is signed in sees their own progress and nobody else's, also before anything is sent.
+SeesOnlyTheirOwn ==
+  \A a \in exists : owner[a] # NOBODY /\ (a = current => session[a] # NOBODY) =>
+    \A f \in facts[a] : mayGo[f] = owner[a]
+
+\* Whoever is signed out after a sign-out sees only what was learned since.
+StartsEmpty == owner[current] = NOBODY => facts[current] \cap old = {}
 
 NothingIsLost ==
   \A f \in learned :

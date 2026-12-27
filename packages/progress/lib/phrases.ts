@@ -28,11 +28,18 @@ export function joinPhrases(one: PhraseFacts, other: PhraseFacts): PhraseFacts {
   return joined;
 }
 
-/** The facts once a phrase stands large on `day`. */
-export function openPhrase(facts: PhraseFacts, id: string, day: Day): PhraseFacts {
+/**
+ * The facts once a phrase stands large on `today`. After a flight to the west the last opening can be from
+ * tomorrow; the phrase then takes that day, so that it still stands last. `acceptedPhrases` goes before it.
+ */
+export function openPhrase(facts: PhraseFacts, id: string, today: Day): PhraseFacts {
   const turn = Math.max(0, ...[...facts.values()].map((marks) => marks.turn)) + 1;
+  const openedOn = [...facts.values()].reduce(
+    (latest, marks) => ((marks.openedOn ?? "") > latest ? (marks.openedOn ?? latest) : latest),
+    today,
+  );
   const { isHeard, isBuilt, isStarted } = facts.get(id) ?? noMarks;
-  return new Map([...facts, [id, { isHeard, isBuilt, isStarted, openedOn: day, turn }]]);
+  return new Map([...facts, [id, { isHeard, isBuilt, isStarted, openedOn, turn }]]);
 }
 
 /** The facts without days that no clock can be right about. The marks of such a phrase stay. */

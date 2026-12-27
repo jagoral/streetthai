@@ -9,7 +9,7 @@ export {
   type DaysBefore,
   type MetLine,
 } from "./lib/met-lines.ts";
-export { joinOffers, type DayOffer } from "./lib/offers.ts";
+export { acceptedOffer, joinOffers, type DayOffer } from "./lib/offers.ts";
 export {
   acceptedPhrases,
   byLastOpening,

@@ -36,6 +36,8 @@
       sees it. No rule reads it.
     - A tap in the few milliseconds in which the Memory Bank is written counts as a tap after it.
     - Two taps on Save never have the same time. On the real devices they can, in the same millisecond.
+    - A save of another device counts as seen when it has the time of the document on the screen. Only an Undo
+      gives two saves one time, and the Learner sees one phrase.
     - A save is gone when the browser drops the only copy of it before the account has one.
     - A removal is forgotten when the browser drops the Memory Bank before the record knew of it, or when the
       app went away between Put and Mark and the phrase is removed before the next exchange. The phrase
@@ -56,7 +58,8 @@ Rules == {
   "missing is not removed",
   "the Memory Bank is written before the record says so",
   "taps wait for the exchange",
-  "a tap that waits goes before the exchange"
+  "a tap that waits goes before the exchange",
+  "only what was on the screen counts as shown"
 }
 ASSUME WITHOUT \subseteq Rules
 Has(rule) == rule \notin WITHOUT
@@ -83,6 +86,7 @@ VARIABLES
   forgotten, \* a removal had no note that lasted, see the assumptions
   interrupted, \* per device: the app went away between Put and Mark
   waiting,   \* per device: a tap that is noted and not yet carried out, and the nrs that the Learner saw
+  seenOn,    \* per device: the nrs that were ever on its screen
   rounds,    \* per device: exchanges since everything went quiet, or -1 before that
   taps, crashes, lostBanks, lostRecords
 
@@ -91,16 +95,18 @@ wires == <<request, answer>>
 ghosts == <<wanted, removedOn, noted, forgotten, interrupted>>
 faults == <<crashes, lostBanks, lostRecords>>
 ends == <<waiting, rounds>>
-vars == <<bank, known, saves, wires, phase, ghosts, ends, taps, faults>>
+vars == <<seenOn, bank, known, saves, wires, phase, ghosts, ends, taps, faults>>
 
 IsLive(state) == state \in {"arrived", "shown"}
+LiveIn(record) == {i \in Ids : IsLive(record[i])}
 
 ----------------------------------------------------------------------------
 \* The rules, over what a device can see: its document, its record and the times of the saves.
 
 Settled(b, record) ==
   [i \in Ids |->
-    CASE b.is = "saved" /\ record[i] = "arrived" /\ timeOf[i] = b.at -> "shown"
+    CASE b.is = "saved" /\ record[i] = "arrived" /\
+         (timeOf[i] = b.at \/ ~Has("only what was on the screen counts as shown")) -> "shown"
       [] b.is = "removed" /\ record[i] = "shown" ->
            IF timeOf[i] = b.at \/ Has("a removal ends every save that was shown") THEN "ended" ELSE "shown"
       [] b.is = "removed" /\ record[i] = "arrived" ->
@@ -143,6 +149,7 @@ Init ==
   /\ forgotten = FALSE
   /\ interrupted = [d \in DEVICES |-> FALSE]
   /\ waiting = [d \in DEVICES |-> NoTap]
+  /\ seenOn = [d \in DEVICES |-> {}]
   /\ rounds = [d \in DEVICES |-> -1]
   /\ taps = 0 /\ crashes = 0 /\ lostBanks = 0 /\ lostRecords = 0
 
@@ -172,7 +179,8 @@ IsQuiet == \E d \in DEVICES : rounds[d] >= 0
 Tap(d) ==
   /\ ~IsQuiet /\ waiting[d] = NoTap
   /\ LET seen == {i \in Ids : known[d][i] = "shown" \/ (phase[d] = "put" /\ known[d][i] = "arrived")}
-         saw == {bank[d].nr} \cup {nrOf[i] : i \in seen} IN
+         wasThere(i) == nrOf[i] \in seenOn[d] \/ timeOf[i] = bank[d].at
+         saw == {bank[d].nr} \cup {nrOf[i] : i \in {j \in seen : wasThere(j)}} IN
      \E tap \in {"save", "remove", "undo"} :
        /\ tap = "save" => bank[d].is # "saved" /\ taps < MAX_SAVES
        /\ tap = "remove" => bank[d].is = "saved"
@@ -331,12 +339,19 @@ HasTurn(d) ==
   \/ /\ rounds[d] < EnoughRounds
      /\ \A e \in DEVICES \ {d} : rounds[d] <= rounds[e] /\ phase[e] = "idle" /\ request[e] = Nothing
 
-Next ==
+Step ==
   \/ GoQuiet
   \/ \E d \in DEVICES :
        \/ Tap(d) \/ Save(d) \/ Undo(d) \/ Remove(d) \/ Stop(d)
        \/ Crash(d) \/ LoseBank(d) \/ LoseRecord(d)
        \/ HasTurn(d) /\ (Send(d) \/ Apply(d) \/ Receive(d) \/ Put(d) \/ Mark(d))
+
+\* What the screen shows follows the Memory Bank. No rule reads it.
+Next ==
+  /\ Step
+  /\ seenOn' = [d \in DEVICES |-> seenOn[d]
+       \cup (IF bank'[d].is = "saved" THEN {bank'[d].nr} ELSE {})
+       \cup (IF phase[d] = "received" /\ phase'[d] = "put" THEN {nrOf[i] : i \in LiveIn(known[d])} ELSE {})]
 
 Spec == Init /\ [][Next]_vars
 

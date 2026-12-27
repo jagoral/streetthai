@@ -16,6 +16,7 @@ import {
 import { describe, expect, test } from "vitest";
 import {
   acceptedDays,
+  acceptedOffer,
   acceptedPhrases,
   byLastOpening,
   countMetDays,
@@ -91,17 +92,18 @@ const saves: Arbitrary<readonly AccountSave[]> = dictionary(
   })),
 );
 
-/** What three areas chose for two days. An area never changes its choice, and only leaves more behind. */
+/** What three areas chose for two days, each in one of two tabs. */
 const offer: Arbitrary<DayOffer> = record({
   area: constantFrom("a", "b", "c"),
   day: constantFrom(dayOf(1), dayOf(2)),
   passed: subarray(["hello", "thanks", "water"]),
-}).map(({ area, day: chosenOn, passed }) => ({
+  tab: constantFrom("1", "2"),
+}).map(({ area, day: chosenOn, passed, tab }) => ({
   area,
   day: chosenOn,
   passed,
-  lines: [`line-${area}-${chosenOn}`],
-  until: `until-${area}-${chosenOn}`,
+  lines: [`line-${area}-${chosenOn}-${tab}`],
+  until: `until-${area}-${chosenOn}-${tab}`,
 }));
 
 describe("joining is adding: order and repeats change nothing", () => {
@@ -181,6 +183,11 @@ describe("the order of the phrases", () => {
     ]);
   });
 
+  test("after a flight to the west the phrase that is opened next stands last", () => {
+    const inBangkok = openPhrase(new Map(), "hello", dayOf(2));
+    expect(byLastOpening(openPhrase(inBangkok, "thanks", dayOf(1)))).toEqual(["hello", "thanks"]);
+  });
+
   test("a wrong clock loses its day and keeps the marks", () => {
     const wrong = openPhrase(new Map(), "hello", "2031-01-01");
     const heard = joinPhrases(wrong, new Map([["hello", { ...noOpening, isHeard: true }]]));
@@ -195,10 +202,8 @@ describe("the old phrases of a day", () => {
     assert(
       property(offer, offer, (phone, laptop) => {
         const joined = joinOffers(phone, laptop);
-        const source = [phone, laptop].find(
-          ({ area, day: on }) => area === joined.area && on === joined.day,
-        );
-        expect([joined.lines, joined.until]).toEqual([source?.lines, source?.until]);
+        const chosen = [phone, laptop].map(({ lines, until }) => ({ lines, until }));
+        expect(chosen).toContainEqual({ lines: joined.lines, until: joined.until });
         const sameDay = [phone, laptop].filter(({ day: on }) => on === joined.day);
         expect(new Set(joined.passed)).toEqual(new Set(sameDay.flatMap(({ passed }) => passed)));
         expect(joined.day >= phone.day && joined.day >= laptop.day).toBe(true);
@@ -206,6 +211,12 @@ describe("the old phrases of a day", () => {
       sampled,
     );
   });
+});
+
+test("an offer from a wrong clock never wins over a real one", () => {
+  const real = { area: "a", day: dayOf(1), lines: ["hello"], until: null, passed: [] };
+  expect(acceptedOffer({ ...real, day: "2031-01-01" }, dayOf(1))).toBeUndefined();
+  expect(acceptedOffer(real, dayOf(1))).toBe(real);
 });
 
 describe("several phrases in the Memory Bank", () => {
@@ -219,6 +230,27 @@ describe("several phrases in the Memory Bank", () => {
     const known = settleSaves([], both, () => String((last += 1)));
     expect(known.map(({ phraseId }) => phraseId)).toEqual(["hello", "thanks"]);
     expect(new Set(known.map(({ id }) => id)).size).toBe(2);
+  });
+
+  test("a phrase gets a save of its own beside a known one of the same time", () => {
+    const known = settleSaves([], both.slice(0, 1), () => "a");
+    const settled = settleSaves(known, both, () => "b");
+    expect(settled.map(({ id, phraseId }) => [id, phraseId])).toEqual([
+      ["a", "hello"],
+      ["b", "thanks"],
+    ]);
+  });
+
+  test("a save that arrived and was never on the screen outlives a removal", () => {
+    const own = settleSaves([], both.slice(0, 1), () => "own");
+    const other = { id: "other", phraseId: "hello", savedAt: "2", isRemoved: false };
+    const beforeRemoval = settleSaves(receiveSaves(own, [other]), both.slice(0, 1), () => "new");
+    const removed = both.slice(0, 1).map((phrase) => ({ ...phrase, isRemoved: true }));
+    const after = settleSaves(beforeRemoval, removed, () => "new");
+    expect(after.map(({ id, state }) => [id, state])).toEqual([
+      ["own", "ended"],
+      ["other", "arrived"],
+    ]);
   });
 
   test("a new device shows each phrase, with the time of its last save", () => {
