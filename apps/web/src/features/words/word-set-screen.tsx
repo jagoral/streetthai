@@ -209,7 +209,7 @@ export function WordSetScreen({
           )}
         </div>
         {hasPlayAll && (
-          <div className="relative mb-4 @min-[264px]:hidden">
+          <div className="relative -mx-4 mb-4 @min-[264px]:hidden">
             {!isWaiting && <EnglishFirstSwitch setting={englishFirst} />}
             <PlayAllButton
               isOn={false}
@@ -275,7 +275,7 @@ export function WordSetScreen({
               className="scroll-mt-20 scroll-mb-32"
             />
             {hasPrices && (
-              <div className="px-1 [&>a]:scroll-mt-20 [&>a]:scroll-mb-32">
+              <div className="[&>a]:pl-4 [&>a]:scroll-mt-20 [&>a]:scroll-mb-32">
                 <PricesRow
                   access={access}
                   list={wordsOf(set.id)}
@@ -291,8 +291,7 @@ export function WordSetScreen({
   );
 }
 
-const actBarClassName =
-  "pt-11 pr-[max(24px,env(safe-area-inset-right,0px))] pb-[max(24px,env(safe-area-inset-bottom,0px))] pl-[max(24px,env(safe-area-inset-left,0px))]";
+const actBarClassName = "px-2 pt-11 pb-[max(24px,env(safe-area-inset-bottom,0px))]";
 const actClassName =
   "screen-act flex min-h-16 w-full items-center justify-center rounded-full bg-primary px-5 py-2 text-center text-ui-lead-lg font-medium text-primary-foreground transition-[scale] duration-120 ease-settle touch-control active:scale-97 motion-reduce:active:scale-100";
 
