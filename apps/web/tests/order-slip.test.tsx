@@ -186,27 +186,20 @@ test("Play says every line once, one after the other, and the others go pale", a
   const { audio } = mountSlip(quick);
   await page.getByRole("button", { name: "Less spicy" }).click();
   const less = clipOf("less-spicy");
-  await expect.element(play()).toHaveAccessibleDescription(/A bit less spicy, please\.$/);
   expect(audio.started).toEqual([]);
-  expect(news()).toHaveLength(1);
   await play().click();
-  await expect.poll(() => audio.started).toEqual([less]);
-  expect(news()).toHaveLength(0);
-  audio.finish();
-  await expect.poll(paleLines).toEqual([false, false]);
-  await play().click();
-  await expect.poll(() => audio.started).toEqual([less, order.clip?.url]);
+  await expect.poll(() => audio.started).toEqual([order.clip?.url]);
   await expect.poll(paleLines).toEqual([false, true]);
   audio.finish();
-  await expect.poll(() => audio.started).toEqual([less, order.clip?.url, less]);
+  await expect.poll(() => audio.started).toEqual([order.clip?.url, less]);
   await expect.poll(paleLines).toEqual([true, false]);
   audio.finish();
   await expect.element(play()).toHaveAttribute("aria-pressed", "false");
   await expect.poll(paleLines).toEqual([false, false]);
-  expect(audio.started).toHaveLength(3);
+  expect(audio.started).toHaveLength(2);
 });
 
-test("after two choices Play says both new lines, then the whole order, and what was cut short stays new", async () => {
+test("Play always says the whole order, also after a new choice and after it was cut short", async () => {
   const { audio } = await mountApp("/food/pad-kra-pao", { content: recorded });
   const [, chicken] = shortOrdersOf("pad-kra-pao")?.orders ?? [];
   const changes = await todaysCatalog.getOrderChanges("pad-kra-pao");
@@ -214,37 +207,30 @@ test("after two choices Play says both new lines, then the whole order, and what
   const spicy = changes.find(({ id }) => id === "less-spicy")?.lines.male.clip?.url;
   const meat = chicken?.lines.male.clip?.url;
   await page.getByRole("button", { name: "Fried egg" }).click();
-  await play().click();
-  await expect.poll(() => audio.started).toEqual([egg]);
-  audio.finish();
-  await expect.element(play()).toHaveAttribute("aria-pressed", "false");
   await page.getByRole("button", { name: "Less spicy" }).click();
   await chooseMeat("minced pork", "Chicken");
   await play().click();
-  await expect.poll(() => audio.started).toEqual([egg, meat]);
+  await expect.poll(() => audio.started).toEqual([meat]);
   await play().click();
-  await expect.poll(news).toHaveLength(1);
-  for (const said of [
-    [meat, spicy],
-    [meat, egg, spicy],
-  ]) {
-    await expect.element(play()).toHaveAttribute("aria-pressed", "false");
-    await play().click();
-    for (const url of said) {
-      await expect.poll(() => audio.started.at(-1)).toBe(url);
-      audio.finish();
-    }
+  await expect.element(play()).toHaveAttribute("aria-pressed", "false");
+  await play().click();
+  for (const url of [meat, egg, spicy]) {
+    await expect.poll(() => audio.started.at(-1)).toBe(url);
+    audio.finish();
   }
-  expect(audio.started).toEqual([egg, meat, meat, spicy, meat, egg, spicy]);
+  await expect.element(play()).toHaveAttribute("aria-pressed", "false");
+  expect(audio.started).toEqual([meat, meat, egg, spicy]);
 });
 
-test("the mark on Play leaves when the choice is taken back, and when the vendor has heard the order", async () => {
+test("the hint of a new line leaves when the choice is taken back, and when the vendor has heard the order", async () => {
+  await page.viewport(320, 568);
   const { audio } = mountSlip(quick);
   const less = page.getByRole("button", { name: "Less spicy", exact: true });
+  const hint = page.getByRole("button", { name: /^Show the new line/ });
   await less.click();
-  await expect.poll(news).toHaveLength(1);
+  await expect.element(hint).toBeVisible();
   await less.click();
-  await expect.poll(news).toHaveLength(0);
+  await expect.element(hint).not.toBeInTheDocument();
   await less.click();
   await page.getByRole("button", { name: "Show the vendor" }).click();
   await page.getByRole("button", { name: /^Play both out loud/ }).click();
@@ -254,7 +240,7 @@ test("the mark on Play leaves when the choice is taken back, and when the vendor
   audio.finish();
   await page.getByRole("button", { name: "Close" }).click();
   await expect.element(play()).toBeVisible();
-  expect(news()).toHaveLength(0);
+  await expect.element(hint).not.toBeInTheDocument();
 });
 
 test("an order is said from memory: its words come back sentence by sentence, each after one voice", async () => {
@@ -264,7 +250,6 @@ test("an order is said from memory: its words come back sentence by sentence, ea
   await page.getByRole("button", { name: "Say it from memory" }).click();
   await expect.element(page.getByText("Say it aloud in Thai, then press Play.")).toBeVisible();
   expect(shownWords()).toEqual([false, false]);
-  expect(news()).toHaveLength(0);
   const height = boxOf(slot("order-line")).height;
   await page.getByRole("button", { name: "Play: Add a fried egg, please." }).click();
   await expect.poll(shownWords).toEqual([false, true]);
@@ -285,17 +270,17 @@ test("each sentence of a long order comes into sight when it is said, until some
     await page.getByRole("button", { name, exact: true }).click();
   const large = page.getByRole("button", { name: "Play your order" });
   await large.click();
-  for (const place of [1, 2, 3]) {
-    await expect.poll(() => audio.started).toHaveLength(place);
+  for (const place of [0, 1, 2, 3]) {
+    await expect.poll(() => audio.started).toHaveLength(place + 1);
     await expect.poll(() => isInSight(place)).toBe(true);
     audio.finish();
   }
   window.scrollTo({ top: 0, behavior: "instant" });
   await large.click();
-  await expect.poll(() => audio.started).toHaveLength(4);
+  await expect.poll(() => audio.started).toHaveLength(5);
   window.scrollTo({ top: 40, behavior: "instant" });
   audio.finish();
-  await expect.poll(() => audio.started).toHaveLength(5);
+  await expect.poll(() => audio.started).toHaveLength(6);
   await settle(page.getByRole("main").element());
   expect(window.scrollY).toBe(40);
 });
@@ -394,7 +379,7 @@ test.each([
   [390, 844],
   [1280, 800],
 ])(
-  "at %i x %i another meat changes the line and the plate in silence, closes the list, and Play says the new line first",
+  "at %i x %i another meat changes the line and the plate in silence, closes the list, and Play says the order with it",
   async (width, height) => {
     await page.viewport(width, height);
     const { audio } = await mountApp("/food/pad-kra-pao", { content: recorded });
@@ -734,10 +719,6 @@ function clipOf(id: string): string | undefined {
 }
 
 /** The mark on Play for what nobody has heard yet. */
-function news(): readonly Element[] {
-  return [...document.querySelectorAll('[data-slot="play-news"]')];
-}
-
 function ground(element: Element): string {
   return getComputedStyle(element).backgroundColor;
 }

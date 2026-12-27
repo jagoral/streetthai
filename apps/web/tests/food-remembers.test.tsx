@@ -44,7 +44,6 @@ test.each([
     await dish("Khao pad").click();
     await expect.element(wish("Less oil")).toHaveAttribute("aria-pressed", "true");
     await expect.element(page.getByRole("button", { name: /^Play: A bit less oil/ })).toBeVisible();
-    expect(document.querySelector('[data-slot="play-news"]')).toBeNull();
     await everyDish("less oil").click();
     await expect.element(everyDish("less oil")).not.toBeChecked();
     await expect.element(wish("Less oil")).toHaveAttribute("aria-pressed", "true");
@@ -73,18 +72,18 @@ test("two wishes have their tick boxes side by side, and each box stays when the
     await expect.element(everyDish(name)).not.toBeChecked();
 });
 
-test("a dish keeps its order when the app loads again, and it is no news on Play", async () => {
+test("a dish keeps its order when the app loads again, and no line of it is new", async () => {
   const local = new Map<string, string>();
   const first = await openDish("Pad kra pao", local);
   await wish("Fried egg").click();
   await wish("More meat").click();
-  await expect.poll(() => document.querySelector('[data-slot="play-news"]')).not.toBeNull();
+  await expect.element(newLineHint()).toBeInTheDocument();
   await first.close();
   await mountApp("/food/pad-kra-pao", { content, local });
   for (const name of ["Fried egg", "More meat"])
     await expect.element(wish(name)).toHaveAttribute("aria-pressed", "true");
   await expect.element(wish("Less oil")).toHaveAttribute("aria-pressed", "false");
-  expect(document.querySelector('[data-slot="play-news"]')).toBeNull();
+  await expect.element(newLineHint()).not.toBeInTheDocument();
 });
 
 test("a dish says why a wish for every dish is not in its order", async () => {
@@ -336,6 +335,10 @@ async function openDish(name: string, local?: Map<string, string>) {
 async function backToFood(): Promise<void> {
   await page.getByRole("link", { name: "Back to Food" }).click();
   await expect.element(page.getByRole("heading", { name: "Food", level: 1 })).toBeVisible();
+}
+
+function newLineHint() {
+  return page.getByRole("button", { name: /^Show the new line/ });
 }
 
 function dish(name: string) {

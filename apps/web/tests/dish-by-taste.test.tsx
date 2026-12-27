@@ -44,15 +44,18 @@ test("on a laptop a change is said after the order, and a second press takes it 
   await expect.element(lineThatSays(change.meaning)).toBeVisible();
   expect(audio.started).toEqual([]);
   await play().click();
-  await expect.poll(() => audio.started).toEqual([after.clip?.url]);
+  await expect.poll(() => audio.started).toEqual([order.clip?.url]);
+  audio.finish();
+  await expect.poll(() => audio.started).toEqual([order.clip?.url, after.clip?.url]);
   audio.finish();
   await button.click();
   await expect.element(lineThatSays(change.meaning)).not.toBeInTheDocument();
   await play().click();
-  await expect.poll(() => audio.started).toEqual([after.clip?.url, order.clip?.url]);
+  await expect.poll(() => audio.started).toHaveLength(3);
+  expect(audio.started.at(-1)).toBe(order.clip?.url);
   audio.finish();
   await expect.element(play()).toHaveAttribute("aria-pressed", "false");
-  expect(audio.started).toHaveLength(2);
+  expect(audio.started).toHaveLength(3);
 });
 
 test("on a phone a second press takes an extra back, from the page and from what the vendor hears", async () => {
@@ -73,18 +76,16 @@ test("on a phone a second press takes an extra back, from the page and from what
   expect(audio.started).toHaveLength(1);
 });
 
-test("on a laptop Space says a new change first and then the order, and the change stays", async () => {
+test("on a laptop Space says the order and then the change, and the change stays", async () => {
   await page.viewport(1280, 800);
   const { audio } = await mountApp("/food/som-tam");
   const { order, after } = orderOf("som-tam", "less-spicy");
   await changeButton("Less spicy").click();
   await expect.element(changeButton("Less spicy")).toHaveAttribute("aria-pressed", "true");
   await userEvent.keyboard(" ");
-  await expect.poll(() => audio.started).toEqual([after.clip?.url]);
+  await expect.poll(() => audio.started).toEqual([order.clip?.url]);
   audio.finish();
-  await expect.element(play()).toHaveAttribute("aria-pressed", "false");
-  await userEvent.keyboard(" ");
-  await expect.poll(() => audio.started).toEqual([after.clip?.url, order.clip?.url]);
+  await expect.poll(() => audio.started).toEqual([order.clip?.url, after.clip?.url]);
   await expect.element(changeButton("Less spicy")).toHaveAttribute("aria-pressed", "true");
 });
 
@@ -227,13 +228,15 @@ test("on a laptop each dish keeps its own extras while the page is open", async 
 test("on a laptop an extra that is taken back while its line runs starts nothing", async () => {
   await page.viewport(1280, 800);
   const { audio } = await mountApp("/food/som-tam");
-  const { after } = orderOf("som-tam", "less-spicy");
+  const { order, after } = orderOf("som-tam", "less-spicy");
   await changeButton("Less spicy").click();
   await play().click();
-  await expect.poll(() => audio.started).toEqual([after.clip?.url]);
+  await expect.poll(() => audio.started).toEqual([order.clip?.url]);
+  audio.finish();
+  await expect.poll(() => audio.started).toEqual([order.clip?.url, after.clip?.url]);
   await changeButton("Less spicy").click();
   await expect.element(play()).toHaveAttribute("aria-pressed", "false");
-  expect(audio.started).toHaveLength(1);
+  expect(audio.started).toHaveLength(2);
 });
 
 test("on a laptop a click on a word says only that word, also while the line runs", async () => {

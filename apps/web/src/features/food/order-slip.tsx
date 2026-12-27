@@ -129,7 +129,6 @@ export function OrderSlip({
             label="Play your order"
             ride={{ home: button, ballIsOut: ride.ballIsOut }}
             size="small"
-            news={newsOf(sound.unheard.flatMap((place) => says[place] ?? []))}
           />
         )}
         <div className={cn("min-w-0 flex-1 basis-32", isPhone && "min-h-16")}>
@@ -263,11 +262,6 @@ const hiddenOrderClassName = cn(hiddenWordsClassName, "[&_[data-slot=meat-choice
 
 function scrollBehavior(): ScrollBehavior {
   return prefersReducedMotion() ? "instant" : "smooth";
-}
-
-/** What Play says first, for somebody who cannot see its mark. */
-function newsOf(lines: readonly string[]): string | undefined {
-  return lines.length === 0 ? undefined : `Says what is new first: ${lines.join(" ")}`;
 }
 
 interface HowItStaysProps {
