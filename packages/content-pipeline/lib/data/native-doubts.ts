@@ -4,6 +4,9 @@ export interface NativeDoubt {
   readonly doubt: string;
 }
 
+const casualI =
+  "The reply uses the casual word for I or me with the polite ending. One reader finds this normal between friends, another says that it clashes for a man. What would a man say here?";
+
 /** Each of these stays on the native speaker's list, even when the sample would leave it out. */
 export const nativeDoubts: readonly NativeDoubt[] = [
   {
@@ -24,4 +27,11 @@ export const nativeDoubts: readonly NativeDoubt[] = [
     id: "word-breakfast",
     doubt: "Hotels often write a more formal word on the breakfast card.",
   },
+  { id: "dont-like-this-colour", doubt: casualI },
+  { id: "this-is-a-present", doubt: casualI },
+  { id: "dont-think-so", doubt: casualI },
+  { id: "not-very-good", doubt: casualI },
+  { id: "its-easy", doubt: casualI },
+  { id: "hotter-than-yesterday", doubt: casualI },
+  { id: "like-rainy-season", doubt: casualI },
 ];

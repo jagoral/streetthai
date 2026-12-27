@@ -88,8 +88,18 @@ function PaywallPage() {
 function Paywall() {
   const { phrase } = Route.useLoaderData();
   const { topic: wantedTopic, set: setId } = Route.useSearch();
-  const { content, db, billingApi, paddle, clock, access, places, stage, clickSoundsSetting } =
-    Route.useRouteContext();
+  const {
+    content,
+    db,
+    billingApi,
+    paddle,
+    payments,
+    clock,
+    access,
+    places,
+    stage,
+    clickSoundsSetting,
+  } = Route.useRouteContext();
   const { history } = useRouter();
   const navigate = useNavigate();
   const visit = useLocation({ select: ({ state }) => state.key });
@@ -127,6 +137,7 @@ function Paywall() {
       connection={db}
       billingApi={billingApi}
       paddle={paddle}
+      payments={payments}
       clock={clock}
       counts={countOffer(content)}
       phrase={phrase}

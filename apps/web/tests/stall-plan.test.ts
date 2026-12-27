@@ -6,6 +6,7 @@ import {
   stallPhrases,
   stallWishes,
   type ConversationCard,
+  type StallTalk,
 } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { array, assert, constantFrom, double, property, record, subarray } from "fast-check";
@@ -155,23 +156,25 @@ describe("the plan of a talk", () => {
 });
 
 describe("the talk", () => {
-  test("a drink costs what fits it, and something else than the last one", () => {
+  test("a drink costs what fits it, and something else than the last one while it has another price", () => {
     const costs = new Set<string>();
     assert(
-      property(talks, constantFrom(20, 50, 100), (setup, baht) => {
+      property(talks, constantFrom(20, 30, 50, 100), (setup, baht) => {
         const { run, plan: of } = played({ ...setup, last: { ...last, baht } });
         const price = priceOf(of, run.story).baht;
-        expect(price).not.toBe(baht);
+        const { drink } = run.story;
+        const others = talk.prices.filter(
+          (one) => one.baht !== baht && drink?.baht.includes(one.baht),
+        );
+        expect(price !== baht || others.length === 0).toBe(true);
         costs.add(`${run.story.drink?.slug} ${price}`);
       }),
       seeded,
     );
-    expect([...costs].toSorted()).toEqual([
-      "mango-smoothie 100",
-      "mango-smoothie 50",
-      "thai-iced-tea 20",
-      "thai-iced-tea 50",
-    ]);
+    const possible = drinks.flatMap(({ slug, baht }) =>
+      talk.prices.filter((one) => baht.includes(one.baht)).map((one) => `${slug} ${one.baht}`),
+    );
+    expect([...costs].toSorted()).toEqual(possible.toSorted());
   });
 
   test("comes to its end from every decision, and the dashes know its length at the end", () => {
@@ -207,6 +210,31 @@ describe("the talk", () => {
       ["none", "order wish price pay reply thanks"],
       ["chat", "order chat price pay thanks"],
       ["sold-out", "order reorder wish price pay reply thanks"],
+    ]);
+  });
+
+  test("once more prices are recorded, a later smoothie has its three to hear, and the first talk keeps to those it showed", () => {
+    const [cheapest] = talk.prices;
+    const more = [60, 70].map((baht) => ({ ...cheapest, baht }));
+    const [, ...others] = talk.prices.filter(({ baht }) => baht <= 50);
+    const prices: StallTalk["prices"] = [cheapest, ...others, ...more];
+    const costs = [undefined, last].flatMap((before) =>
+      [0.1, 0.5, 0.9].map((number) => {
+        const { turns } = played({
+          values: [number],
+          last: before,
+          talk: { ...talk, prices },
+          drink: "dish: mango-smoothie",
+        });
+        const asked = turns.find(({ run }) => run.step === "price")?.turn.ways[0]?.answer.question;
+        return `${before === undefined ? "first" : "later"} ${asked?.options.join(", ")}: ${asked?.right}`;
+      }),
+    );
+    expect([...new Set(costs)]).toEqual([
+      "first 20 baht, 30 baht, 50 baht: 50 baht",
+      "later 50 baht, 60 baht, 70 baht: 50 baht",
+      "later 50 baht, 60 baht, 70 baht: 60 baht",
+      "later 50 baht, 60 baht, 70 baht: 70 baht",
     ]);
   });
 
@@ -325,6 +353,14 @@ describe("the last talk on the device", () => {
     expect(createStallVisits(() => storage).last()).toEqual(visit);
   });
 
+  test("a talk from before, with a price that is gone and without its lines, is still read", () => {
+    const storage = mapStorage();
+    storage.setItem(stallVisitKey, '{"visits":2,"drink":"A mango smoothie","baht":100}');
+    const kept = createStallVisits(() => storage).last();
+    expect(kept).toEqual({ visits: 2, drink: "A mango smoothie", baht: 100, said: [] });
+    expect(played({ last: kept }).run.page).toBe("paid");
+  });
+
   test("belongs to one account, and another one on the same device begins with its first talk", () => {
     const local = new Map<string, string>();
     const visitsIn = (area: string) => {
@@ -369,6 +405,7 @@ function inTurn<Result>(work: () => Promise<Result>): Promise<Result> {
 }
 
 interface PlanSetup {
+  readonly talk?: StallTalk;
   readonly values?: readonly number[];
   readonly met?: ReadonlySet<string>;
   readonly last?: LastVisit | undefined;
@@ -395,11 +432,17 @@ interface PlayedTurn {
   readonly run: StallRun;
 }
 
-function plan({ values = [0.5], met = everything, last: before, countryId }: PlanSetup): StallPlan {
-  if (talk === undefined) throw new Error("the library has no talk at the stall");
+function plan({
+  talk: of = talk,
+  values = [0.5],
+  met = everything,
+  last: before,
+  countryId,
+}: PlanSetup): StallPlan {
+  if (of === undefined) throw new Error("the library has no talk at the stall");
   let at = 0;
   const random = () => values[at++ % values.length] ?? 0;
-  return planVisit({ talk, met, last: before, countryId, random });
+  return planVisit({ talk: of, met, last: before, countryId, random });
 }
 
 function play(of: StallPlan, run: StallRun, events: readonly StallEvent[]): StallRun {

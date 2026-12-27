@@ -1385,11 +1385,11 @@
           "notes": [
             "The line means: Sorry, what was that?",
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: It's one hundred baht.",
+            "They may reply: Seventy baht.",
             "They may reply: What's your name?",
             "The wrong register can offend or mislead here.",
             "How locals use it: Everybody says it. With its polite word it is fine to a stranger too.",
-            "From an earlier review: Keep the line and the Word Meanings, the tip and the first reply. The Word Meaning of ná is again? here, because it asks the person to repeat. The second reply is the question of the card 'What's your name?', word for word, because the learner can answer it."
+            "From an earlier review: Keep the line and the Word Meanings, the tip and the second reply. The first reply is only the price that the seller says again, in the form of the reply Fifty baht on the card One mat, please: seventy and baht. The Word Meaning of ná is again? here, because it asks the person to repeat. The second reply is the question of the card 'What's your name?', word for word, because the learner can answer it."
           ]
         },
         {
@@ -7793,9 +7793,9 @@
             "The line means: One coconut, please.",
             "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: Would you like it cold?",
-            "They may reply: Fifty baht.",
+            "They may reply: Sixty baht.",
             "What a Learner swaps in: two coconuts",
-            "From an earlier review: The tip explains the counting word for fruit, or the swap for two."
+            "From an earlier review: Keep the line, the Word Meanings, the tip and the first reply. The second reply is only the price, in the form of the reply Fifty baht on the card One mat, please: sixty and baht."
           ]
         },
         {
@@ -8114,15 +8114,15 @@
           "kind": "phrase",
           "id": "this-is-my-friend",
           "situation": "Visiting a friend, At the door",
-          "intent": "Introduce the person who came with you: this, friend, my (rao). Without the word for my it can be heard as 'hey, mate'.",
+          "intent": "Introduce the person who came with you, at the door of a friend's home: this, friend, and the polite word. The person stands beside you, so Thai needs no word for my.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
             "The line means: This is my friend.",
             "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: Hello! Come in.",
+            "They may reply: Come in!",
             "They may reply: Nice to meet you.",
-            "From an earlier review: The tip, in exactly these words: You can add the name at the end: nîi pʉ̂an rao chʉ̂ʉ bii, this is my friend Bee."
+            "From an earlier review: Men and women say the same line, so there is no female line and no word for my. The first reply is only the invitation to come in, without a greeting before it. Keep the second reply. The tip, in exactly these words: Thai needs no word for “my” here. You can add the name at the end: chʉ̂ʉ bii, called Bee."
           ]
         },
         {
@@ -8344,7 +8344,7 @@
             "Said to: A Thai friend, such as Nat. Address: Their nickname.",
             "They may reply: Yes, I will!",
             "They may reply: When are you free?",
-            "From an earlier review: Give bâang the Word Meaning 'in turn'. The tip, in exactly these words: Say it to your friend. Bâang here means that it is their turn to visit you."
+            "From an earlier review: A polite man says pǒm for my, so line has pǒm. The woman's line has rao, in female. Give bâang the Word Meaning 'in turn'. The tip, in exactly these words: Say it to your friend. Bâang here means that it is their turn to visit you."
           ]
         },
         {

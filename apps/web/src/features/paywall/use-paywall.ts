@@ -21,6 +21,7 @@ import {
   type EntitlementRefreshResult,
 } from "../../billing/entitlement-sync.ts";
 import type { PaddleCheckoutAdapter } from "../../billing/paddle-adapter.ts";
+import type { PaymentNotes } from "../../billing/payment-note.ts";
 import type { LearnerSession } from "../../billing/session-store.ts";
 import {
   accessDates,
@@ -29,6 +30,7 @@ import {
   type EntitlementView,
 } from "../../billing/use-entitlement.ts";
 import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.ts";
+import { holdPayment } from "../../lib/payment-hold.ts";
 import { useIsDesktop } from "../../stage/stage-window.ts";
 import type { SignInReason } from "../account/sign-in-sheet.tsx";
 import { PASS_PRICE } from "./offer.ts";
@@ -44,6 +46,7 @@ export interface PaywallOptions {
   readonly connection: DbConnection;
   readonly billingApi: BillingApiClient;
   readonly paddle: PaddleCheckoutAdapter;
+  readonly payments: PaymentNotes;
   readonly clock: Clock;
   /** The locked phrase that led here. */
   readonly phrase?: PhraseCard | undefined;
@@ -106,6 +109,7 @@ export function usePaywall({
   connection,
   billingApi,
   paddle,
+  payments,
   clock,
   phrase,
   topic,
@@ -117,7 +121,7 @@ export function usePaywall({
   const session = useLearnerSession(billingApi.session);
   const cached = useOfflineEntitlement(db, clock);
   const isDesktop = useIsDesktop();
-  const checkout = usePassCheckout({ db, billingApi, paddle, clock });
+  const checkout = usePassCheckout({ db, billingApi, paddle, payments, clock });
   const { phase, message, start, fail } = checkout;
 
   const [soldOn, setSoldOn] = useState<EntitlementView | null>(null);
@@ -137,6 +141,7 @@ export function usePaywall({
     phase.kind === "paying" ||
     phase.kind === "checking" ||
     phase.kind === "activating";
+  useEffect(() => (isBusy ? holdPayment() : undefined), [isBusy]);
   const isIdle = phase.kind === "idle";
   const access = isIdle || soldOn === null ? cached : soldOn;
   const now = clock.now();

@@ -8,6 +8,7 @@ import { actionClassName } from "../../components/action-class.ts";
 import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.ts";
 import { supportEmail } from "../../legal/refund.ts";
 import { leaveArea, type SharedBrowser } from "../../lib/area-owners.ts";
+import { isPaying, PaymentOpenError } from "../../lib/payment-hold.ts";
 import { cn } from "../../lib/utils.ts";
 import { accountKeeps, sharedAccountCopy } from "../account/sign-in-copy.ts";
 import { SettingsExternalRow, SettingsLegalRow } from "./settings-row.tsx";
@@ -44,15 +45,22 @@ function Account({ connection, billingApi, clock }: AccountScreenProps) {
     <SettingsScreen
       slot="settings-account"
       action={
-        <button
-          type="button"
-          onClick={leaving.leave}
-          aria-busy={leaving.isLeaving}
-          aria-describedby={isShared ? signOutNoteId : undefined}
-          className={cn(actionClassName, "bg-secondary text-secondary-foreground")}
-        >
-          {leaving.words}
-        </button>
+        <>
+          {leaving.problem !== undefined && (
+            <p role="alert" className="pb-4 text-ui-md">
+              {leaving.problem}
+            </p>
+          )}
+          <button
+            type="button"
+            onClick={leaving.leave}
+            aria-busy={leaving.isLeaving}
+            aria-describedby={isShared ? signOutNoteId : undefined}
+            className={cn(actionClassName, "bg-secondary text-secondary-foreground")}
+          >
+            {leaving.words}
+          </button>
+        </>
       }
     >
       <h1 tabIndex={-1} className="pt-4 text-ui-xl outline-none">
@@ -95,12 +103,15 @@ export function browserToLeave({
 /**
  * Signs out at once, and tells the server without waiting for it. In a shared browser it first sends what the account
  * does not have, for a few seconds at most, and the next person starts empty: the app loads anew in another area.
+ * While a payment is open in any tab it rejects with a `PaymentOpenError` and changes nothing, because that tab could
+ * no longer see whether the payment went through. The browser ends this when the tab is closed or gone.
  */
 export async function signOut(
   billingApi: BillingApiClient,
   db: StreetThaiDb,
   clock: Clock,
 ): Promise<void> {
+  if (await isPaying().catch(() => false)) throw new PaymentOpenError();
   const { session } = billingApi;
   const sharedBrowser = browserToLeave(billingApi);
   const signedIn = session.read();
@@ -120,16 +131,25 @@ export async function signOut(
 /** The words on the button, and what a tap does. A second tap while it runs does nothing. */
 export function useSignOut(billingApi: BillingApiClient, db: StreetThaiDb, clock: Clock) {
   const [isLeaving, setLeaving] = useState(false);
+  const [problem, setProblem] = useState<string>();
   return {
     isLeaving,
+    /** Why the last tap did not sign out. */
+    problem,
     words: isLeaving ? "Signing out..." : "Sign out",
     leave() {
       if (isLeaving) return;
       setLeaving(true);
-      void signOut(billingApi, db, clock).finally(() => setLeaving(false));
+      setProblem(undefined);
+      void signOut(billingApi, db, clock)
+        .catch(() => setProblem(paymentIsOpen))
+        .finally(() => setLeaving(false));
     },
   };
 }
+
+const paymentIsOpen =
+  "A payment is open in another tab. Finish it or close it first, and then sign out here.";
 
 async function runBestEffort<T>(operation: () => Promise<T> | T): Promise<void> {
   try {

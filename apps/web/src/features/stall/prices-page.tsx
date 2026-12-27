@@ -7,7 +7,7 @@ import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { AnswerWords } from "../answer-drill/answer-words.tsx";
 import { otherVoice } from "../conversation/conversation-places.ts";
 import { isLowScreen, StallButton, StallFrame, StallHeading } from "./stall-frame.tsx";
-import { inBaht } from "./stall-plan.ts";
+import { inBaht, pricesBefore } from "./stall-plan.ts";
 import type { StallPageProps } from "./stall-talk.tsx";
 
 /** Before the first talk: the three prices that the seller can say, each with its sound. */
@@ -27,14 +27,14 @@ export function PricesPage({ talk, send, voice, audio, motion, isWide, onLeave }
     >
       <StallHeading
         over="Before you go"
-        isPreview={talk.prices.some(
+        isPreview={pricesBefore(talk).some(
           ({ card }) => card.lines[sellerVoice].clip?.source === "preview",
         )}
       >
         The seller will say one of these prices.
       </StallHeading>
       <ul className="flex flex-col gap-1.5 pt-3.5 [@media(height<39rem)]:pt-2">
-        {talk.prices.map((price) => (
+        {pricesBefore(talk).map((price) => (
           <PriceRow
             key={price.baht}
             price={price}

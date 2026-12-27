@@ -3305,7 +3305,7 @@
       "id": "im-thirty",
       "status": "generated",
       "meaning": "I'm thirty.",
-      "tip": "Put your own age after aa-yú, with no word for \"am\".",
+      "tip": "Put your own age after aa-yú, with no word for “am”.",
       "lines": {
         "male": {
           "thai": "อายุสามสิบครับ",
@@ -3469,10 +3469,10 @@
           }
         },
         {
-          "meaning": "So you're older than me.",
+          "meaning": "Then you're the older one.",
           "lines": {
             "male": {
-              "thai": "งั้นก็อายุมากกว่าเราครับ",
+              "thai": "งั้นก็เป็นพี่สิครับ",
               "particle": "kráp",
               "syllables": [
                 {
@@ -3486,28 +3486,18 @@
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "aa",
+                  "soundSpelling": "bpen",
                   "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "yú",
-                  "tone": "high",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "mâak",
+                  "soundSpelling": "pîi",
                   "tone": "falling",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "gwàa",
+                  "soundSpelling": "sì",
                   "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "rao",
-                  "tone": "mid",
                   "joinsNext": false
                 },
                 {
@@ -3516,20 +3506,20 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["in that case", "then", "age", "much", "more than", "me"],
+              "wordMeanings": ["in that case", "then", "be", "older sibling", "surely"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/im-thirty-reply-1-male-d8435889e83c.mp3",
+                "url": "https://audio.streetthai.app/preview/about-me/im-thirty-reply-2-male-b74413b588bd.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.28, 0.88, 1.6, 1.7, 2.04, 2.3, 2.46, 2.72],
-                  "ends": [0.88, 1.6, 1.7, 2.04, 2.3, 2.44, 2.72, 2.98],
-                  "length": 3.19
+                  "starts": [0.32, 0.68, 0.84, 1.18, 1.5, 1.64],
+                  "ends": [0.68, 0.84, 1.18, 1.5, 1.64, 2],
+                  "length": 2.25
                 }
               }
             },
             "female": {
-              "thai": "งั้นก็อายุมากกว่าเราค่ะ",
-              "particle": "kâ",
+              "thai": "งั้นก็เป็นพี่สิคะ",
+              "particle": "ká",
               "syllables": [
                 {
                   "soundSpelling": "ngán",
@@ -3542,44 +3532,34 @@
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "aa",
+                  "soundSpelling": "bpen",
                   "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "yú",
-                  "tone": "high",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "mâak",
+                  "soundSpelling": "pîi",
                   "tone": "falling",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "gwàa",
+                  "soundSpelling": "sì",
                   "tone": "low",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "rao",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
+                  "soundSpelling": "ká",
+                  "tone": "high",
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["in that case", "then", "age", "much", "more than", "me"],
+              "wordMeanings": ["in that case", "then", "be", "older sibling", "surely"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/im-thirty-reply-1-female-f31905eaa986.mp3",
+                "url": "https://audio.streetthai.app/preview/about-me/im-thirty-reply-2-female-1d49209f93ab.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.24, 0.62, 1.38, 1.46, 1.8, 2.06, 2.2, 2.56],
-                  "ends": [0.62, 1.36, 1.46, 1.78, 2.06, 2.2, 2.56, 2.8],
-                  "length": 2.98
+                  "starts": [0.24, 0.82, 0.92, 1.24, 1.58, 1.72],
+                  "ends": [0.8, 0.92, 1.22, 1.58, 1.72, 2],
+                  "length": 2.22
                 }
               }
             }

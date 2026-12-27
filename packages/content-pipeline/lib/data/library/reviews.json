@@ -4710,6 +4710,46 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "9462b37534471799e78294f336d558dfadbdd055b791d3cee6564d72c3ac7eef",
+      "backTranslation": {
+        "line": "Come and visit my place sometime.",
+        "replies": ["I'll definitely come.", "What day are you free?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "6b6a0778d9a2c8e95ade4cc826b6ad8197fc2ae3ce4c3fd2a90a1afe77ca07fb",
+      "backTranslation": {
+        "line": "Come and visit us at home some time, okay?",
+        "replies": ["I'll definitely come.", "Which day are you free?"]
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Heard without the scene, the line means \"come and visit us at home some time\". The sense of \"me too\", that it is now the friend's turn, comes only from the situation. Naming the speaker's own home would make that contrast clear."
+      ],
+      "better": "มาเที่ยวบ้านผมบ้างนะครับ",
+      "date": "2026-12-27"
     }
   ],
   "coming-down": [
@@ -18870,6 +18910,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "0fe8910c5fb65d219a0f020d61149126227aab645221be1d73351e63d19cc12c",
+      "backTranslation": {
+        "line": "Can I have one coconut, please?",
+        "replies": ["Would you like a cold one?", "Sixty baht."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "one-grilled-fish": [
@@ -24918,6 +24977,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "3a98465643d1d724a666e5657f09a10fe617543f655edb1a67108f7161267566",
+      "backTranslation": {
+        "line": "Sorry, what was that?",
+        "replies": ["Seventy baht.", "What's your name?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "speak-a-little-thai": [
@@ -26898,6 +26976,44 @@
       ],
       "better": "นี่เพื่อนผมครับ",
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "9656472563c968896cceb54bc373d991d089237b0bbaf4f50c4f73167880cc2f",
+      "backTranslation": {
+        "line": "This is my friend.",
+        "replies": ["Hello, come on in.", "Nice to meet you."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "d18eaddcc9ba016ddb5ca2c273848dfc432ef2bc29e6b9affd518234c1d71f69",
+      "backTranslation": {
+        "line": "This is my friend.",
+        "replies": ["Come on in.", "Nice to meet you."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "three-days": [

@@ -42,6 +42,6 @@ export const believableAnswers: Readonly<Record<string, readonly string[]>> = {
   "three-days": ["What do you do?", "Where are you from?"],
   "eat-here": ["Two people, right?", "Just a moment, please."],
   "no-bag": ["Twenty baht.", "Come again!"],
-  "to-this-place": ["It's one hundred baht.", "Just a moment, please."],
+  "to-this-place": ["Just a moment, please.", "Wait a moment, please."],
   "call-the-police": ["Just a moment, please.", "Wait a moment, please."],
 };
