@@ -1,9 +1,10 @@
 import { phraseGate, type WholeWordSet } from "@streetthai/content";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect, useMemo } from "react";
+import { EarlyTapSound, useEarlyTap } from "../audio/early-tap-sound.tsx";
 import { useAccess } from "../billing/access-store.ts";
 import { useTopicAccess } from "../billing/last-access.ts";
-import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
+import { useLearner, useLearnerVoice } from "../features/learner/use-learner-voice.ts";
 import { useReturnToRow } from "../features/phrases/also-say.tsx";
 import type { RowCard } from "../features/phrases/phrase-row.tsx";
 import { pricesSet } from "../features/price-drill/prices-words.ts";
@@ -37,17 +38,21 @@ export const Route = createFileRoute("/phrases/words/$id")({
 
 function WordSetPage() {
   const { id } = Route.useParams();
-  const { numbersFirst } = Route.useRouteContext();
+  const { db, numbersFirst } = Route.useRouteContext();
+  useEarlyTap(useLearner(db).isKnown || undefined);
   const { set } = Route.useLoaderData();
   useEffect(() => {
     if (id === pricesSet) numbersFirst.set(false);
   }, [id, numbersFirst]);
   if (set === undefined) throw notFound();
   return (
-    <ByWidth
-      phone={<WordSetOnPhone key={id} set={set} />}
-      desktop={<OpenOnDesktop key={id} set={set} />}
-    />
+    <>
+      <EarlyTapSound />
+      <ByWidth
+        phone={<WordSetOnPhone key={id} set={set} />}
+        desktop={<OpenOnDesktop key={id} set={set} />}
+      />
+    </>
   );
 }
 

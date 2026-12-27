@@ -289,7 +289,7 @@ interface AwaitedClip {
 }
 
 /** A sound of a few samples, all of them silent. */
-const silence =
+export const silence =
   "data:audio/wav;base64,UklGRjQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YRAAAACAgICAgICAgICAgICAgICA";
 
 interface PreparedClip {
