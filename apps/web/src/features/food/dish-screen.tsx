@@ -1,5 +1,5 @@
 import type { Dish, OrderChange, ShortOrders, Voice } from "@streetthai/content";
-import { Link } from "@tanstack/react-router";
+import { Link, useHydrated } from "@tanstack/react-router";
 import { useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
@@ -7,6 +7,7 @@ import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
+import { hiddenForLikes, hiddenUnderHeadForLikes } from "../../components/device-marks.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
@@ -96,6 +97,7 @@ export function DishScreen({
   });
   const newest = sound.unheard.at(-1);
   const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
+  const settled = useHydrated();
   const [isLonger, setIsLonger] = useState(false);
   if (isLonger && !isUsual) setIsLonger(false);
 
@@ -107,7 +109,11 @@ export function DishScreen({
         <div
           data-kind={kind}
           data-cloth={slug}
-          className="tablecloth @container flex flex-col items-center rounded-b-4xl pt-2 pb-3 compact:pt-1.5 short:pb-2"
+          data-settled={settled}
+          className={cn(
+            "tablecloth @container flex flex-col items-center rounded-b-4xl pt-2 pb-3 compact:pt-1.5 short:pb-2",
+            hiddenUnderHeadForLikes,
+          )}
         >
           <div className="flex w-full flex-wrap items-center gap-y-1 pr-2.5 pl-1">
             <Link
@@ -168,7 +174,13 @@ export function DishScreen({
         </div>
       }
     >
-      <div className="dish-body flex flex-1 flex-col px-6 pt-3 max-[359px]:px-4 compact:pt-2">
+      <div
+        data-settled={settled}
+        className={cn(
+          "dish-body flex flex-1 flex-col px-6 pt-3 max-[359px]:px-4 compact:pt-2",
+          hiddenForLikes,
+        )}
+      >
         <p data-slot="dish-description" className="pb-3 text-ui-md text-pretty">
           {said.description}
         </p>

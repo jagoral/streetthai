@@ -23,7 +23,7 @@ import type { Clock } from "../billing/clock.ts";
 import type { LastAccess } from "../billing/last-access.ts";
 import type { PaddleCheckoutAdapter } from "../billing/paddle-adapter.ts";
 import { AppFrame } from "../components/app-shell.tsx";
-import { politeMark } from "../components/device-marks.tsx";
+import { likesMark, politeMark } from "../components/device-marks.tsx";
 import { ThemeProvider } from "../components/theme-provider.tsx";
 import type { DbConnection } from "../db/use-street-thai-db.ts";
 import { RailAccount } from "../features/account/rail-account.tsx";
@@ -161,7 +161,7 @@ function RootDocument({ children }: RootDocumentProps) {
       </head>
       <body>
         {import.meta.env.SSR && <ScriptOnce>{loadingScript}</ScriptOnce>}
-        <ThemeProvider beforePaint={import.meta.env.SSR ? politeMark : ""}>
+        <ThemeProvider beforePaint={import.meta.env.SSR ? `${politeMark}${likesMark}` : ""}>
           {children}
         </ThemeProvider>
         <Scripts />

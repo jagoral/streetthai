@@ -1,5 +1,5 @@
 import { dishTastes, type Dish, type DishTaste } from "@streetthai/content";
-import { Link } from "@tanstack/react-router";
+import { Link, useHydrated } from "@tanstack/react-router";
 import {
   useEffect,
   useLayoutEffect,
@@ -12,6 +12,7 @@ import {
 } from "react";
 import { NavGlyph, navItems } from "../../components/nav-items.tsx";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
+import { hiddenForLikes, hiddenUnderHeadForLikes } from "../../components/device-marks.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useIsDesktop } from "../../stage/stage-window.ts";
@@ -64,6 +65,7 @@ export interface FoodMenuProps {
  * alike and with their taste. On a desktop the menu is one stop for Tab, which the arrow keys move, and coming back the focus is on the dish that was open.
  */
 export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
+  const settled = useHydrated();
   const isDesktop = useIsDesktop();
   const menu = useRef<HTMLDivElement>(null);
   const choices = useRef<HTMLDivElement>(null);
@@ -130,7 +132,13 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
   const small = groups.filter(({ kind }) => smallKinds.has(kind));
 
   return (
-    <main className="min-h-dvh bg-background px-6 pt-[env(safe-area-inset-top,0px)] pb-(--tab-clear) text-foreground max-[359px]:px-4 lg:px-10 lg:pt-8 snug:px-14 grand:px-22 grand:pt-11">
+    <main
+      data-settled={settled}
+      className={cn(
+        "min-h-dvh bg-background px-6 pt-[env(safe-area-inset-top,0px)] pb-(--tab-clear) text-foreground max-[359px]:px-4 lg:px-10 lg:pt-8 snug:px-14 grand:px-22 grand:pt-11",
+        hiddenUnderHeadForLikes,
+      )}
+    >
       <header>
         <div className="flex flex-wrap items-center justify-between gap-x-4">
           <h1
@@ -150,7 +158,13 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
           )}
         </div>
         {dishes.length > 0 && (
-          <p className="pb-2 text-ui-lead text-pretty lg:pt-1 lg:pb-0 lg:text-ui-lead-lg grand:text-[1.4375rem] grand:leading-7.75">
+          <p
+            data-settled={settled}
+            className={cn(
+              "pb-2 text-ui-lead text-pretty lg:pt-1 lg:pb-0 lg:text-ui-lead-lg grand:text-[1.4375rem] grand:leading-7.75",
+              hiddenForLikes,
+            )}
+          >
             {hasLikes(likes)
               ? [`You like: ${likesInWords(likes)}.`, meatFirstSays(dishes, likes)].join(" ").trim()
               : "Open a dish to learn how to order it in Thai."}

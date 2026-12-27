@@ -1,5 +1,7 @@
 import type { Dish, OrderChange, ShortOrders, Voice } from "@streetthai/content";
-import { Link, linkOptions, useNavigate } from "@tanstack/react-router";
+import { Link, linkOptions, useHydrated, useNavigate } from "@tanstack/react-router";
+import { cn } from "../../lib/utils.ts";
+import { hiddenUnderHeadForLikes } from "../../components/device-marks.tsx";
 import {
   useEffect,
   useImperativeHandle,
@@ -84,6 +86,7 @@ export function DishDesktop({
     memory.dishOrders,
     useFoodLikes(likes),
   );
+  const settled = useHydrated();
   const sound = useRef<OrderSound>(null);
   const back = dishWayBack(search);
   const navigate = useNavigate();
@@ -113,7 +116,11 @@ export function DishDesktop({
       <div
         data-kind={kind}
         data-cloth={slug}
-        className="tablecloth flex w-[46%] shrink-0 flex-col px-10 pt-4 pb-8 tall:snug:px-14 tall:pt-6 tall:pb-10 grand:px-22"
+        data-settled={settled}
+        className={cn(
+          "tablecloth flex w-[46%] shrink-0 flex-col px-10 pt-4 pb-8 tall:snug:px-14 tall:pt-6 tall:pb-10 grand:px-22",
+          hiddenUnderHeadForLikes,
+        )}
       >
         <div className="-ml-3 flex min-h-11 shrink-0 items-center gap-2">
           <Link
@@ -286,7 +293,11 @@ function Order({ dish, said, sound: handle, audio, slower, voice, motion }: Orde
   return (
     <div
       data-ride-scroller=""
-      className="flex min-w-0 flex-1 flex-col overflow-y-auto px-10 pt-2 pb-2.5 tall:snug:px-14 tall:pt-7 tall:pb-6 grand:px-20 grand:pt-12"
+      data-settled={useHydrated()}
+      className={cn(
+        "flex min-w-0 flex-1 flex-col overflow-y-auto px-10 pt-2 pb-2.5 tall:snug:px-14 tall:pt-7 tall:pb-6 grand:px-20 grand:pt-12",
+        hiddenUnderHeadForLikes,
+      )}
     >
       <div className="flex shrink-0 flex-wrap items-baseline justify-between gap-x-4">
         <h1 className="text-[2.25rem] leading-10 font-medium tracking-[-0.03em] text-balance wrap-anywhere tall:text-[2.75rem] tall:leading-13 grand:text-[5.5rem] grand:leading-23">
