@@ -37,7 +37,9 @@ test.each(names)("the card says %s exactly as written, and makes no Thai for it"
 
 test.each(names)("the question whether you are Sam asks for %s", async (name) => {
   const card = await cardOf(contentWithName(library, name, ruler), "thats-right");
-  expect(card.cue).toBe(`Bee asks, “chʉ̂ʉ ${name} châi mái?”, your name's ${name}, right?`);
+  expect(card.cue).toBe(
+    `Your neighbour Bee asks, “chʉ̂ʉ ${name} châi mái?”, your name's ${name}, right?`,
+  );
 });
 
 test("only these two cards change, and every list says the name", async () => {

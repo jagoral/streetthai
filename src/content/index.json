@@ -163,7 +163,7 @@
           "female": "falling"
         },
         "replies": 0,
-        "cue": "Bee spills a little coffee and says sorry."
+        "cue": "Your neighbour Bee spills a little coffee and says sorry."
       },
       {
         "id": "dont-understand",
@@ -274,7 +274,7 @@
           "female": "falling"
         },
         "replies": 0,
-        "cue": "Bee asks, “chʉ̂ʉ sɛɛm châi mái?”, your name's Sam, right?"
+        "cue": "Your neighbour Bee asks, “chʉ̂ʉ sɛɛm châi mái?”, your name's Sam, right?"
       },
       {
         "id": "it-isnt",
@@ -295,7 +295,7 @@
           "female": "falling"
         },
         "replies": 0,
-        "cue": "Bee asks, \"Shall we have lunch at one?\""
+        "cue": "Your neighbour Bee asks, \"Shall we have lunch at one?\""
       },
       {
         "id": "speak-a-little-thai",

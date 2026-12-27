@@ -117,7 +117,7 @@ export const greetings: MapTopic = {
           id: "sorry",
           meaning: "Sorry!",
           intent: 'Say sorry for a small bump or spill, or say "excuse me" to get past.',
-          hint: "Keep the line, the tip, the Word Meanings and the Thai of both replies. Only the English of the first reply is new, the same as on the card no-worries. The second reply means It's OK, it was nothing, and says both parts: mâi-bpen-rai first, then nít-diao eeng.",
+          hint: 'Keep the line, the Word Meanings and both replies. The first reply is the card no-worries, word for word. The tip, in exactly these words: It also works as "excuse me", to get past someone or before a question. It can soften a no to an older person too. The second reply means It\'s OK, it was nothing, and says both parts: mâi-bpen-rai first, then nít-diao eeng.',
           sentence: "statement",
           to: "neighbour",
           verbs: [],
@@ -135,7 +135,7 @@ export const greetings: MapTopic = {
           verbs: [],
           warnings: ["word-for-word"],
           replies: [],
-          cue: "Bee spills a little coffee and says sorry.",
+          cue: "Your neighbour Bee spills a little coffee and says sorry.",
         },
         {
           id: "dont-understand",
@@ -278,14 +278,14 @@ export const greetings: MapTopic = {
           verbs: [],
           warnings: [],
           replies: [],
-          cue: "Bee asks, “chʉ̂ʉ sɛɛm châi mái?”, your name's Sam, right?",
+          cue: "Your neighbour Bee asks, “chʉ̂ʉ sɛɛm châi mái?”, your name's Sam, right?",
         },
         {
           id: "it-isnt",
           meaning: "No, it isn't.",
           intent:
             "Say that something is not right, such as a wrong order or a wrong place: not, yes. The partner of 'That's right!'.",
-          hint: "The tip, in exactly these words: Use it for a wrong name, a wrong order or a wrong place. With an older person, say kɔ̌ɔ-tôot, sorry, first.",
+          hint: "The tip, in exactly these words: Use it for a wrong name, order or place. Mâi with a falling voice means not, while mái with a high voice asks the question.",
           sentence: "statement",
           to: "neighbour",
           verbs: [],
@@ -302,7 +302,7 @@ export const greetings: MapTopic = {
           verbs: ["can"],
           warnings: ["word-for-word"],
           replies: [],
-          cue: 'Bee asks, "Shall we have lunch at one?"',
+          cue: 'Your neighbour Bee asks, "Shall we have lunch at one?"',
         },
         {
           id: "speak-a-little-thai",
