@@ -1,4 +1,4 @@
-import type { Dish, OrderChange, OrderChangeId, ShortOrders, Voice } from "@streetthai/content";
+import type { Dish, OrderChange, ShortOrders, Voice } from "@streetthai/content";
 import { Link, useHydrated } from "@tanstack/react-router";
 import { useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -15,7 +15,7 @@ import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { Added, AddToOrder } from "./add-to-order.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import type { FoodMemoryStore } from "./food-memory.ts";
-import { InEveryDish } from "./in-every-dish.tsx";
+import { NotInThisOrder } from "./in-every-dish.tsx";
 import { LivingPlate } from "./living-plate.tsx";
 import { LongerWay, LongerWayButton } from "./longer-way.tsx";
 import { NewLineBelow } from "./new-line-below.tsx";
@@ -85,7 +85,6 @@ export function DishScreen({
   const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
   const settled = useHydrated();
   const [isLonger, setIsLonger] = useState(false);
-  const [pressed, setPressed] = useState<OrderChangeId>();
   if (isLonger && !isUsual) setIsLonger(false);
 
   return (
@@ -135,18 +134,11 @@ export function DishScreen({
             changes={said.changes}
             chosen={chosen}
             onToggle={(change) => {
-              setPressed(change.id);
               said.toggle(change.id);
               sound.stop();
             }}
           />
-          <InEveryDish
-            dish={dish}
-            said={said}
-            store={food}
-            pressed={pressed}
-            onPress={setPressed}
-          />
+          <NotInThisOrder dish={dish} said={said} store={food} />
         </div>
       }
       footerClassName="z-20 bg-background before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-4 before:bg-linear-to-t before:from-background before:to-transparent pt-2 pb-[max(20px,env(safe-area-inset-bottom,0px))] compact:pb-[max(12px,env(safe-area-inset-bottom,0px))] short:pt-1.5 short:pb-[max(8px,env(safe-area-inset-bottom,0px))]"
@@ -176,6 +168,7 @@ export function DishScreen({
           playbackRate={playbackRate}
           slower={slower}
           motion={motion}
+          food={food}
           isPhone
         />
         {longer !== undefined && (

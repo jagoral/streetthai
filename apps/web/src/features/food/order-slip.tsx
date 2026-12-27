@@ -1,4 +1,4 @@
-import type { OrderChange, ShortOrder, Voice } from "@streetthai/content";
+import type { OrderChange, OrderChangeId, ShortOrder, Voice } from "@streetthai/content";
 import { useEffect, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
@@ -13,6 +13,8 @@ import { StageSlower } from "../../stage/stage-controls.tsx";
 import { keepFocus } from "../../stage/stage-keys.ts";
 import { useStageWindow, type StageWindow } from "../../stage/stage-window.ts";
 import type { WordsBox } from "../../stage/stage-words.tsx";
+import { everywhereWishes, type FoodMemoryStore } from "./food-memory.ts";
+import { EveryDishTick } from "./in-every-dish.tsx";
 import { LongerWay, LongerWayButton } from "./longer-way.tsx";
 import { MeatChoice } from "./meat-choice.tsx";
 import { OrderWords } from "./order-words.tsx";
@@ -28,6 +30,8 @@ export interface OrderSlipProps {
   readonly playbackRate: number;
   readonly slower: SlowerStore;
   readonly motion: RideMotion | undefined;
+  /** Where Food keeps orders. With it, each line that can be asked for in every dish has a tick box. */
+  readonly food?: FoodMemoryStore;
   readonly isPhone?: boolean;
 }
 
@@ -48,6 +52,7 @@ export function OrderSlip({
   playbackRate,
   slower,
   motion,
+  food,
   isPhone = false,
 }: OrderSlipProps) {
   const window = useStageWindow();
@@ -76,6 +81,10 @@ export function OrderSlip({
   const { large, extra } = isPhone ? phoneWords : largestWords(window, chosen.length);
   const isTwoRows = isPhone && longer === undefined;
   const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
+  const wishFor = (index: number) =>
+    sound.isYourTurn && at === index
+      ? undefined
+      : everywhereWishes.find((id) => id === chosen[index - 1]?.id);
   const meats = (box: WordsBox | undefined) =>
     choice && (
       <MeatChoice
@@ -111,28 +120,35 @@ export function OrderSlip({
             news={newsOf(sound.unheard.flatMap((place) => says[place] ?? []))}
           />
         )}
-        <div>
-          <h2 id="your-order" className="text-ui-lead-lg leading-6 font-medium">
-            Your order
-          </h2>
-          {order.clip?.source === "preview" && (
-            <p className="text-ui-sm leading-5 text-muted-foreground">AI voice</p>
+        <div className={cn("min-w-0 flex-1 basis-32", food !== undefined && "min-h-16")}>
+          <div className="flex flex-wrap items-center gap-x-3.5">
+            <div>
+              <h2 id="your-order" className="text-ui-lead-lg leading-6 font-medium">
+                Your order
+              </h2>
+              {order.clip?.source === "preview" && (
+                <p className="text-ui-sm leading-5 text-muted-foreground">AI voice</p>
+              )}
+            </div>
+            {canPlay && (
+              <div className={cn("ml-auto", isPhone && "-my-1")}>
+                <StageSlower
+                  slower={playbackRate !== 1}
+                  onSlowerChange={
+                    slowerThatPlays(slower, {
+                      audio,
+                      isSounding: play.status === "playing",
+                      play: play.toggle,
+                    }).set
+                  }
+                />
+              </div>
+            )}
+          </div>
+          {food !== undefined && (chosen.length > 0 || !isUsual) && (
+            <p className="text-ui-sm leading-5 text-muted-foreground">Stays until you change it.</p>
           )}
         </div>
-        {canPlay && (
-          <div className="ml-auto">
-            <StageSlower
-              slower={playbackRate !== 1}
-              onSlowerChange={
-                slowerThatPlays(slower, {
-                  audio,
-                  isSounding: play.status === "playing",
-                  play: play.toggle,
-                }).set
-              }
-            />
-          </div>
-        )}
       </div>
       <p role="status" className="sr-only">
         {[`${said.says}.`, ...says.slice(1)].join(" ")}
@@ -154,7 +170,7 @@ export function OrderSlip({
               <div
                 data-slot="order-line-name"
                 className={cn(
-                  "flex flex-wrap items-center gap-x-3 tall:mb-1",
+                  "flex flex-wrap items-center gap-x-3 max-[389px]:gap-x-1 tall:mb-1",
                   index === 0 && choice !== undefined && !isPhone && "max-[1199px]:mb-3",
                 )}
               >
@@ -164,9 +180,15 @@ export function OrderSlip({
                   isPhone={isPhone}
                   onPress={() => sound.practise(index)}
                 />
-                <p aria-live="polite" className="text-ui-md font-medium">
+                <p
+                  aria-live="polite"
+                  className="text-ui-md font-medium empty:-mr-3 max-[389px]:empty:-mr-1"
+                >
                   {sound.isYourTurn && at === index && "Your turn: say it"}
                 </p>
+                {food !== undefined && (
+                  <InEveryDishToo slug={slug} id={wishFor(index)} store={food} />
+                )}
                 {index === 0 && longer !== undefined && !isPhone && (
                   <LongerWayButton
                     isOpen={isLonger}
@@ -216,6 +238,27 @@ function scrollBehavior(): ScrollBehavior {
 /** What Play says first, for somebody who cannot see its mark. */
 function newsOf(lines: readonly string[]): string | undefined {
   return lines.length === 0 ? undefined : `Says what is new first: ${lines.join(" ")}`;
+}
+
+interface InEveryDishTooProps {
+  readonly slug: string;
+  readonly id: OrderChangeId | undefined;
+  readonly store: FoodMemoryStore;
+}
+
+/** Beside a line that can be asked for in every dish: the tick box for it. */
+function InEveryDishToo({ slug, id, store }: InEveryDishTooProps) {
+  if (id === undefined) return null;
+  return (
+    <EveryDishTick
+      slug={slug}
+      id={id}
+      store={store}
+      className="-my-2 ml-auto min-h-11 pr-0 [--tick-paper:var(--card)] text-ui-md text-card-foreground before:hidden max-[389px]:gap-1 max-[389px]:text-ui-sm"
+    >
+      In every dish
+    </EveryDishTick>
+  );
 }
 
 interface ChangeNoteProps {

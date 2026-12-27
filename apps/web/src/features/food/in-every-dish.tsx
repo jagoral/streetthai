@@ -1,4 +1,5 @@
 import { orderChanges, type Dish, type OrderChangeId } from "@streetthai/content";
+import type { ReactNode } from "react";
 import { cn } from "../../lib/utils.ts";
 import {
   afterEverywhere,
@@ -49,34 +50,9 @@ export function InEveryDish({ dish, said, store, pressed, onPress }: InEveryDish
             Ask in every dish for:
           </p>
           {offered.map((id) => (
-            <label
-              key={id}
-              className="relative flex min-h-8 cursor-pointer items-center gap-1.5 px-1.5 font-medium before:absolute before:inset-x-0 before:-inset-y-1.5"
-            >
-              <input
-                type="checkbox"
-                aria-label={`Ask for ${orderChanges[id].toLowerCase()} in every dish`}
-                checked={memory.everywhere.includes(id)}
-                onChange={() => {
-                  onPress(id);
-                  store.set(afterEverywhere(memory, id, dish.slug));
-                }}
-                className="peer relative size-5.5 appearance-none rounded-md border-2 border-[#112d4e] bg-[#fff] outline-[#112d4e] checked:bg-[#112d4e]"
-              />
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                className="pointer-events-none absolute left-2.25 z-1 size-4 text-[#fff] opacity-0 peer-checked:opacity-100"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={3.5}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M5 12.5l4.5 4.5L19 7.5" />
-              </svg>
-              <span className="relative">{orderChanges[id].toLowerCase()}</span>
-            </label>
+            <EveryDishTick key={id} slug={dish.slug} id={id} store={store} onPress={onPress}>
+              {orderChanges[id].toLowerCase()}
+            </EveryDishTick>
           ))}
         </div>
       )}
@@ -86,5 +62,80 @@ export function InEveryDish({ dish, said, store, pressed, onPress }: InEveryDish
         <p>Each button adds a Thai sentence.</p>
       )}
     </div>
+  );
+}
+
+export interface NotInThisOrderProps {
+  readonly dish: Dish;
+  readonly said: DishOrder;
+  readonly store: FoodMemoryStore;
+}
+
+/** On the cloth of a phone: what somebody asks for in every dish and what this order does not say. Mostly nothing. */
+export function NotInThisOrder({ dish, said, store }: NotInThisOrderProps) {
+  const missing = missingHere(
+    dish,
+    useFoodMemory(store),
+    said.chosen.map(({ id }) => id),
+  );
+  if (missing.length === 0) return null;
+  return (
+    <p className="px-4 pt-2 text-center text-ui-md text-pretty text-[#112d4e]">
+      Not in this order: {missing.join(", ")}.
+    </p>
+  );
+}
+
+export interface EveryDishTickProps {
+  readonly slug: string;
+  readonly id: OrderChangeId;
+  readonly store: FoodMemoryStore;
+  readonly onPress?: (id: OrderChangeId) => void;
+  readonly className?: string;
+  /** What stands beside the box. */
+  readonly children: ReactNode;
+}
+
+/** A tick box that asks for a wish in every dish that has the sentence, or no longer. */
+export function EveryDishTick({
+  slug,
+  id,
+  store,
+  onPress,
+  className,
+  children,
+}: EveryDishTickProps) {
+  const memory = useFoodMemory(store);
+  return (
+    <label
+      className={cn(
+        "relative flex min-h-8 cursor-pointer items-center gap-1.5 px-1.5 font-medium text-[#112d4e] before:absolute before:inset-x-0 before:-inset-y-1.5",
+        className,
+      )}
+    >
+      <input
+        type="checkbox"
+        aria-label={`Ask for ${orderChanges[id].toLowerCase()} in every dish`}
+        checked={memory.everywhere.includes(id)}
+        onChange={() => {
+          onPress?.(id);
+          store.set(afterEverywhere(memory, id, slug));
+        }}
+        className="peer relative size-5.5 appearance-none rounded-md border-2 border-current bg-(--tick-paper,#fff) outline-current checked:bg-current"
+      />
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        className="pointer-events-none absolute left-2.25 z-1 size-4 text-(--tick-paper,#fff) opacity-0 peer-checked:opacity-100"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={3.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M5 12.5l4.5 4.5L19 7.5" />
+      </svg>
+      <span className="relative">{children}</span>
+    </label>
   );
 }

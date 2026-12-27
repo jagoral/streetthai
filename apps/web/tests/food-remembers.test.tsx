@@ -28,7 +28,7 @@ test.each([
   async (width, height) => {
     await page.viewport(width, height);
     const { audio } = await openDish("Pad kra pao");
-    await expect.element(page.getByText("Each button adds a Thai sentence.")).toBeVisible();
+    await expect.element(page.getByRole("checkbox")).not.toBeInTheDocument();
     await wish("Less oil").click();
     await expect.element(everyDish("less oil")).not.toBeChecked();
     await everyDish("less oil").click();
@@ -62,7 +62,7 @@ test("two wishes have their tick boxes side by side, and each box stays when the
   const local = new Map<string, string>();
   const first = await openDish("Pad kra pao", local);
   await wish("Fried egg").click();
-  await expect.element(page.getByText("This order stays until you change it.")).toBeVisible();
+  await expect.element(page.getByText("Stays until you change it.")).toBeVisible();
   await expect.element(page.getByRole("checkbox")).not.toBeInTheDocument();
   await wish("Less spicy").click();
   await wish("Less oil").click();
