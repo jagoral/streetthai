@@ -33,6 +33,9 @@ export const privacyPolicy: LegalDocument = {
             p(
               "What you do in the app stays on your device: your saved phrases, your settings, your place in each Topic, the days on which you heard a phrase, the answers you missed, the pictures you have seen, and the name, country and work you give in the first conversation. Clearing your browser data removes it, and Safari can remove it after seven days without a visit.",
             ),
+            p(
+              "Your device also keeps the recordings that it has downloaded, up to 20 MB, so that they play without a signal. When you clear your browser data, they go too.",
+            ),
             p("What you choose in Food is kept only until the page loads again."),
             p(
               "Our servers keep short-lived logs of requests, with your IP address. We do not count page visits.",
