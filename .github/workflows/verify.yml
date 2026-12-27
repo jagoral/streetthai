@@ -18,7 +18,9 @@ on:
       - apps/web/src/sync/**
       - apps/web/tests/area-walks.ts
       - apps/web/tests/map-storage.ts
+      - apps/web/tests/progress-server.ts
       - apps/web/tests/saved-device.ts
+      - apps/web/tests/saved-walks.ts
       - apps/web/tests/sync.verify.test.ts
       - vitest.config.ts
       - package.json
@@ -42,7 +44,9 @@ on:
       - apps/web/src/sync/**
       - apps/web/tests/area-walks.ts
       - apps/web/tests/map-storage.ts
+      - apps/web/tests/progress-server.ts
       - apps/web/tests/saved-device.ts
+      - apps/web/tests/saved-walks.ts
       - apps/web/tests/sync.verify.test.ts
       - vitest.config.ts
       - package.json

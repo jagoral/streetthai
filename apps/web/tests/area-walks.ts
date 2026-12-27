@@ -1,16 +1,11 @@
 import {
-  emptyAccount,
-  exchangeProgress,
   isConfirmed,
   newDeviceRecord,
   nextRequest,
   noteFacts,
   parseDeviceRecord,
-  parseProgressAnswer,
-  parseProgressRequest,
   receiveAnswer,
   writeDeviceRecord,
-  type AccountProgress,
   type DeviceRecord,
 } from "@streetthai/progress";
 import { array, assert, constantFrom, property, record } from "fast-check";
@@ -22,25 +17,9 @@ import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { readFacts, writeStores } from "../src/sync/area-stores.ts";
 import { mapStorage } from "./map-storage.ts";
+import { ProgressServer } from "./progress-server.ts";
 
 export const today = "2026-12-25";
-
-export class ProgressServer {
-  account: AccountProgress = emptyAccount;
-  readonly asked: string[] = [];
-
-  answer(request: ReturnType<typeof nextRequest>, day: string) {
-    const text = JSON.stringify(request);
-    this.asked.push(text);
-    const read = parseProgressRequest(text);
-    if (read === undefined || read.unreadable > 0) throw new RangeError(`not readable: ${text}`);
-    const { account, answer } = exchangeProgress(this.account, read, day);
-    this.account = account;
-    const received = parseProgressAnswer(JSON.stringify(answer));
-    if (received === undefined) throw new RangeError("no answer");
-    return received;
-  }
-}
 
 /** One area with the real stores of the app. */
 export class Device {
