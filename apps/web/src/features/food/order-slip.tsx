@@ -19,6 +19,8 @@ import { LongerWay, LongerWayButton } from "./longer-way.tsx";
 import { MeatChoice } from "./meat-choice.tsx";
 import { OrderWords } from "./order-words.tsx";
 import type { DishOrder } from "./use-dish-order.ts";
+import type { FromMemory } from "./use-from-memory.ts";
+import { hiddenWordsClassName, sayItAloud } from "../old-lines/old-phrase-parts.tsx";
 import type { OrderSound } from "./use-order-sound.ts";
 
 export interface OrderSlipProps {
@@ -33,6 +35,8 @@ export interface OrderSlipProps {
   /** On a phone, where Food keeps orders. With it, each line that can be asked for in every dish has a tick box. */
   readonly food?: FoodMemoryStore;
   readonly isPhone?: boolean;
+  /** Hides the words of the sentences that the Learner says from memory. */
+  readonly memory?: FromMemory;
 }
 
 /**
@@ -54,6 +58,7 @@ export function OrderSlip({
   motion,
   food,
   isPhone = false,
+  memory,
 }: OrderSlipProps) {
   const { slug } = dish;
   const window = useStageWindow();
@@ -82,8 +87,9 @@ export function OrderSlip({
   const { large, extra } = isPhone ? phoneWords : largestWords(window, chosen.length);
   const isTwoRows = isPhone && longer === undefined;
   const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
+  const isAsking = memory?.isAsking === true;
   const everyDishWish = (index: number) =>
-    sound.isYourTurn && at === index
+    isAsking || (sound.isYourTurn && at === index)
       ? []
       : everywhereWishes.filter((id) => id === chosen[index - 1]?.id);
   const meats = (box: WordsBox | undefined) =>
@@ -111,7 +117,10 @@ export function OrderSlip({
           : "-mx-6 px-6 pt-2 pb-3 tall:pt-4 tall:pb-4",
       )}
     >
-      <div className="mb-1 flex flex-wrap items-center gap-x-3.5 gap-y-2 border-b-2 border-dashed border-border pb-2 tall:mb-3 tall:pb-3.5">
+      <div
+        data-slot="order-head"
+        className="mb-1 scroll-mt-4 flex flex-wrap items-center gap-x-3.5 gap-y-2 border-b-2 border-dashed border-border pb-2 tall:mb-3 tall:pb-3.5"
+      >
         {canPlay && (
           <PlayButton
             playback={play}
@@ -146,7 +155,9 @@ export function OrderSlip({
               </div>
             )}
           </div>
-          {food !== undefined && <HowItStays said={said} slug={slug} store={food} />}
+          {food !== undefined && (
+            <HowItStays said={said} slug={slug} store={food} isAsking={isAsking} />
+          )}
         </div>
       </div>
       <p role="status" className="sr-only">
@@ -181,7 +192,7 @@ export function OrderSlip({
                   says={says[index] ?? ""}
                   canPlay={line.clip !== undefined}
                   isPhone={isPhone}
-                  onPress={() => sound.practise(index)}
+                  onPress={() => (isAsking ? sound.sayOnce(index) : sound.practise(index))}
                 />
                 <p
                   aria-live="polite"
@@ -202,19 +213,25 @@ export function OrderSlip({
                   />
                 )}
               </div>
-              <OrderWords
-                sentence={line}
-                isOneRow={index > 0 || !isTwoRows}
-                largest={index > 0 ? extra : isTwoRows ? phoneWords.inTwoRows : large}
-                ride={at === index && canPlay ? ride : undefined}
-                over={
-                  index === 0 && choice?.choice ? { ...choice.choice, render: meats } : undefined
-                }
-                onPart={(part) => {
-                  sound.stop();
-                  if (line.clip !== undefined) audio.playPart(line.clip.url, part);
-                }}
-              />
+              <div className={cn(memory?.isHidden(index) === true && hiddenOrderClassName)}>
+                <OrderWords
+                  sentence={line}
+                  isOneRow={index > 0 || !isTwoRows}
+                  largest={index > 0 ? extra : isTwoRows ? phoneWords.inTwoRows : large}
+                  ride={at === index && canPlay ? ride : undefined}
+                  over={
+                    index === 0 && choice?.choice ? { ...choice.choice, render: meats } : undefined
+                  }
+                  onPart={
+                    memory?.isHidden(index) === true
+                      ? undefined
+                      : (part) => {
+                          sound.stop();
+                          if (line.clip !== undefined) audio.playPart(line.clip.url, part);
+                        }
+                  }
+                />
+              </div>
             </div>
             <ChangeNote slug={slug} change={chosen[index - 1]} />
             {index === 0 && isLonger && longer !== undefined && !isPhone && (
@@ -236,6 +253,8 @@ export function OrderSlip({
   );
 }
 
+const hiddenOrderClassName = cn(hiddenWordsClassName, "[&_[data-slot=meat-choice]]:invisible");
+
 function scrollBehavior(): ScrollBehavior {
   return prefersReducedMotion() ? "instant" : "smooth";
 }
@@ -249,11 +268,13 @@ interface HowItStaysProps {
   readonly said: DishOrder;
   readonly slug: string;
   readonly store: FoodMemoryStore;
+  readonly isAsking: boolean;
 }
 
-/** In the head of the slip: what the buttons do, and after a change that the order stays. */
-function HowItStays({ said, slug, store }: HowItStaysProps) {
-  const says = howItStays(said, useFoodMemory(store), slug);
+/** In the head of the slip: what the buttons do, after a change that the order stays, and what to do from memory. */
+function HowItStays({ said, slug, store, isAsking }: HowItStaysProps) {
+  const stays = howItStays(said, useFoodMemory(store), slug);
+  const says = isAsking ? sayItAloud : stays;
   if (says === undefined) return null;
   return <p className="text-ui-sm leading-5 text-pretty text-muted-foreground">{says}</p>;
 }

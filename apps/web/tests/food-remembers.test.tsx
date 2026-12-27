@@ -94,11 +94,15 @@ test("a dish says why a wish for every dish is not in its order", async () => {
   await expect.element(everyDish("less spicy")).toBeChecked();
   await wish("Less spicy").click();
   await expect.element(page.getByText("You turned off “Less spicy” for this dish.")).toBeVisible();
-  await expect.element(everyDish("less spicy")).toBeChecked();
+  await expect.element(everyDish("less spicy", "other ")).toBeChecked();
   await backToFood();
   await dish("Green curry").click();
   await expect
-    .element(page.getByText("We have no sentence for “Less spicy” with this dish."))
+    .element(
+      page.getByText(
+        "You ask for “Less spicy” in every dish. We have no sentence for it with this dish.",
+      ),
+    )
     .toBeVisible();
   await expect.element(page.getByText(notEverything)).toBeInTheDocument();
 });
@@ -122,7 +126,7 @@ test("a wish that was turned off in one dish can be ended in every dish from the
   await wish("Less spicy").click();
   await everyDish("less spicy").click();
   await wish("Less spicy").click();
-  await everyDish("less spicy").click();
+  await everyDish("less spicy", "other ").click();
   await expect.element(page.getByRole("checkbox")).not.toBeInTheDocument();
   await backToFood();
   expect(cardOf("som-tam")).not.toContain("You ask for");
@@ -320,8 +324,8 @@ function wish(name: string) {
     .getByRole("button", { name, exact: true });
 }
 
-function everyDish(name: string) {
-  return page.getByRole("checkbox", { name: `Ask for ${name} in every dish` });
+function everyDish(name: string, which = "") {
+  return page.getByRole("checkbox", { name: `Ask for ${name} in every ${which}dish` });
 }
 
 function taste(name: string) {

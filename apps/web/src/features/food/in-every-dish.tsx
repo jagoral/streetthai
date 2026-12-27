@@ -28,15 +28,15 @@ export interface InEveryDishProps {
 export function InEveryDish({ dish, said, store, pressed, onPress }: InEveryDishProps) {
   const memory = useFoodMemory(store);
   const chosen = said.chosen.map(({ id }) => id);
+  const { without, turnedOff } = missingIn(dish, said, memory);
   const offered = everywhereWishes.filter(
     (id) =>
       said.changes.some((change) => change.id === id) &&
+      !turnedOff.includes(id) &&
       (chosen.includes(id) || memory.everywhere.includes(id) || id === pressed),
   );
-  const { without, turnedOff } = missingIn(dish, said, memory);
-  const why = [...withoutSentence(without), ...turnedOffHere(turnedOff)];
   const stays = howItStays(said, memory, dish.slug);
-  if (said.changes.length === 0 && why.length === 0) return null;
+  if (said.changes.length === 0 && without.length === 0) return null;
   return (
     <div
       data-slot="in-every-dish"
@@ -58,8 +58,14 @@ export function InEveryDish({ dish, said, store, pressed, onPress }: InEveryDish
           ))}
         </div>
       )}
-      {why.map((sentence) => (
-        <p key={sentence}>{sentence}</p>
+      {without.length > 0 && <p>{withoutSentence(without)}</p>}
+      {turnedOff.map((id) => (
+        <div key={id} className="flex flex-wrap items-center justify-center gap-x-2">
+          <p>{turnedOffHere(id)}</p>
+          <EveryDishTick slug={dish.slug} id={id} store={store} isOffHere onPress={onPress}>
+            {inOthers}
+          </EveryDishTick>
+        </div>
       ))}
       {stays !== undefined && <p>{stays}</p>}
     </div>
@@ -91,13 +97,11 @@ export function NotInThisOrder({ dish, said, store }: NotInThisOrderProps) {
       data-slot="not-in-this-order"
       className="mt-3 flex flex-col gap-1 border-t-2 border-dashed border-border pt-2.5 text-ui-md text-pretty text-muted-foreground"
     >
-      {withoutSentence(without).map((sentence) => (
-        <p key={sentence}>{sentence}</p>
-      ))}
+      {without.length > 0 && <p>{withoutSentence(without)}</p>}
       {turnedOff.map((id) => (
         <div key={id} className="flex flex-wrap items-center gap-x-3">
-          <p>{turnedOffHere([id])}</p>
-          <InEveryDishToo slug={dish.slug} id={id} store={store} />
+          <p>{turnedOffHere(id)}</p>
+          <InEveryDishToo slug={dish.slug} id={id} store={store} isOffHere />
         </div>
       ))}
     </div>
@@ -108,18 +112,21 @@ export interface InEveryDishTooProps {
   readonly slug: string;
   readonly id: OrderChangeId;
   readonly store: FoodMemoryStore;
+  /** Whether the Learner turned the wish off in this dish, so that it counts for the others. */
+  readonly isOffHere?: boolean;
 }
 
 /** On the slip, beside a line that can be asked for in every dish: the tick box for it. */
-export function InEveryDishToo({ slug, id, store }: InEveryDishTooProps) {
+export function InEveryDishToo({ slug, id, store, isOffHere = false }: InEveryDishTooProps) {
   return (
     <EveryDishTick
       slug={slug}
       id={id}
       store={store}
+      isOffHere={isOffHere}
       className="-my-2 ml-auto min-h-11 pr-0 [--tick-paper:var(--card)] text-ui-md text-card-foreground before:hidden max-[389px]:gap-1 max-[389px]:pl-0.5 max-[389px]:text-ui-sm"
     >
-      In every dish
+      {isOffHere ? inOthers : "In every dish"}
     </EveryDishTick>
   );
 }
@@ -129,6 +136,8 @@ export interface EveryDishTickProps {
   readonly id: OrderChangeId;
   readonly store: FoodMemoryStore;
   readonly onPress?: (id: OrderChangeId) => void;
+  /** Whether the Learner turned the wish off in this dish, so that it counts for the others. */
+  readonly isOffHere?: boolean;
   readonly className?: string;
   /** What stands beside the box. */
   readonly children: ReactNode;
@@ -140,6 +149,7 @@ export function EveryDishTick({
   id,
   store,
   onPress,
+  isOffHere = false,
   className,
   children,
 }: EveryDishTickProps) {
@@ -153,7 +163,7 @@ export function EveryDishTick({
     >
       <input
         type="checkbox"
-        aria-label={`Ask for ${orderChanges[id].toLowerCase()} in every dish`}
+        aria-label={`Ask for ${orderChanges[id].toLowerCase()} ${isOffHere ? "in every other dish" : "in every dish"}`}
         checked={memory.everywhere.includes(id)}
         onChange={() => {
           onPress?.(id);
@@ -198,14 +208,17 @@ function missingIn(dish: Dish, said: DishOrder, memory: FoodMemory): MissingWish
   };
 }
 
-/** Says that there is no sentence, and never that a cook cannot do it. */
-function withoutSentence(wishes: readonly OrderChangeId[]): readonly string[] {
-  return wishes.length === 0 ? [] : [`We have no sentence for ${quoted(wishes)} with this dish.`];
+/** Says whose wish it is and that there is no sentence, and never that a cook cannot do it. */
+function withoutSentence(wishes: readonly OrderChangeId[]): string {
+  const them = wishes.length === 1 ? "it" : "them";
+  return `You ask for ${quoted(wishes)} in every dish. We have no sentence for ${them} with this dish.`;
 }
 
-function turnedOffHere(wishes: readonly OrderChangeId[]): readonly string[] {
-  return wishes.length === 0 ? [] : [`You turned off ${quoted(wishes)} for this dish.`];
+function turnedOffHere(wish: OrderChangeId): string {
+  return `You turned off ${quoted([wish])} for this dish.`;
 }
+
+const inOthers = "In every other dish";
 
 function quoted(wishes: readonly OrderChangeId[]): string {
   return new Intl.ListFormat("en").format(wishes.map((id) => `“${orderChanges[id]}”`));

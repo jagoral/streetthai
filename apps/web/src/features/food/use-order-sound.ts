@@ -34,6 +34,8 @@ export interface OrderSound {
   readonly isYourTurn: boolean;
   /** Says a line, leaves time to say it, and says it again. A second press ends it. */
   readonly practise: (at: number) => void;
+  /** Says a line once. A second press ends it. */
+  readonly sayOnce: (at: number) => void;
   readonly stop: () => void;
   /** Takes every line as heard, after the screen for the vendor said them. */
   readonly heardAll: () => void;
@@ -41,7 +43,7 @@ export interface OrderSound {
   readonly rest: () => void;
 }
 
-type Part = "all" | "new" | "first" | "your-turn" | "again";
+type Part = "all" | "new" | "once" | "first" | "your-turn" | "again";
 
 interface Said {
   readonly at: number;
@@ -117,6 +119,9 @@ export function useOrderSound({
     setSaid({ at: next, part, url });
   };
 
+  const sayAlone = (next: number, part: Part) =>
+    now?.at === next && now.part !== "all" ? stop() : say(next, part, urlAt(next));
+
   return {
     play: {
       ...playback,
@@ -137,8 +142,8 @@ export function useOrderSound({
     saysAll: now?.part === "all",
     unheard,
     isYourTurn,
-    practise: (next) =>
-      now?.at === next && now.part !== "all" ? stop() : say(next, "first", urlAt(next)),
+    practise: (next) => sayAlone(next, "first"),
+    sayOnce: (next) => sayAlone(next, "once"),
     stop,
     heardAll: () => setKnown((before) => new Set([...before, ...names])),
     rest: () => setLast(0),

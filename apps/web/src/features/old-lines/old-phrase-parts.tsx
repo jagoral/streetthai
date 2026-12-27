@@ -12,6 +12,9 @@ import type { OldPhrases } from "./use-old-phrases.ts";
 export const hiddenWordsClassName =
   "[&_[data-slot=tone-syllable-text]]:invisible [&_[data-slot=word-meaning]]:invisible [&_[data-slot=stage-words]_.sr-only]:invisible [&_[data-slot=tone-syllables]_.sr-only]:invisible";
 
+/** What somebody does with words that are hidden. */
+export const sayItAloud = "Say it aloud in Thai, then press Play.";
+
 /** One stroke for each phrase, the same as in its Scene. */
 export function useTrail(phrases: readonly PhraseSummary[], voice: Voice) {
   return useMemo(
@@ -57,7 +60,7 @@ export function WhatToDo({ isHeard, note, className }: WhatToDoProps) {
     <p className={cn("text-muted-foreground", className)}>
       <OneOfTwo
         isSecond={isHeard}
-        first="Say it aloud in Thai, then press Play."
+        first={sayItAloud}
         second={note ?? "Listen, then say it again."}
       />
     </p>

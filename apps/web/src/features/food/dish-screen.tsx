@@ -8,6 +8,7 @@ import { Chevron } from "../../components/chevron.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import { hiddenForFood, hiddenUnderHeadForFood } from "../../components/device-marks.tsx";
+import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
@@ -23,6 +24,7 @@ import { OrderSlip } from "./order-slip.tsx";
 import { ShowTheVendor } from "./show-the-vendor.tsx";
 import { adviceOf, TasteAdvice, TasteLine } from "./taste-line.tsx";
 import { clipsOf, useDishOrder } from "./use-dish-order.ts";
+import { useFromMemory } from "./use-from-memory.ts";
 import { useOrderSound } from "./use-order-sound.ts";
 import { useSpokenLines } from "./use-spoken-lines.ts";
 
@@ -74,6 +76,7 @@ export function DishScreen({
     playbackRate,
     motion,
   });
+  const memory = useFromMemory(said.lineNames, sound);
   const spoken = useSpokenLines({
     audio,
     urls: clipsOf(lines),
@@ -169,28 +172,43 @@ export function DishScreen({
           slower={slower}
           motion={motion}
           food={food}
+          memory={memory}
           isPhone
         />
-        {longer !== undefined && (
-          <>
+        <div className="mt-2 flex flex-wrap items-center gap-x-4">
+          {longer !== undefined && (
             <LongerWayButton
               isOpen={isLonger}
               isThere={isUsual}
               onPress={() => setIsLonger((last) => !last)}
-              className="mt-2 min-h-11 self-start"
+              className="min-h-11"
             />
-            {isLonger && (
-              <LongerWay
-                slug={slug}
-                longer={longer}
-                audio={audio}
-                playbackRate={playbackRate}
-                onSound={sound.stop}
-                isOneRow={false}
-                className="added-word pb-3"
-              />
-            )}
-          </>
+          )}
+          {said.order.clip !== undefined && (
+            <button
+              type="button"
+              data-slot="from-memory"
+              onClick={() => {
+                setIsLonger(false);
+                memory.toggle();
+                if (!memory.isAsking) showWhatToDo();
+              }}
+              className="ml-auto min-h-11 text-ui-md text-muted-foreground underline underline-offset-4 hover:text-foreground"
+            >
+              {memory.isAsking ? "Show the words" : "Say it from memory"}
+            </button>
+          )}
+        </div>
+        {isLonger && longer !== undefined && (
+          <LongerWay
+            slug={slug}
+            longer={longer}
+            audio={audio}
+            playbackRate={playbackRate}
+            onSound={sound.stop}
+            isOneRow={false}
+            className="added-word pb-3"
+          />
         )}
         <div className="flex flex-col gap-1 pt-3">
           <TasteLine slug={slug} className="text-ui-md" />
@@ -207,6 +225,13 @@ export function DishScreen({
       </div>
     </ScreenFrame>
   );
+}
+
+/** The head of the slip says what to do. A long order may have pushed it out of sight. */
+function showWhatToDo(): void {
+  document
+    .querySelector('[data-slot="order-head"]')
+    ?.scrollIntoView({ block: "nearest", behavior: prefersReducedMotion() ? "instant" : "smooth" });
 }
 
 const noChanges: readonly OrderChange[] = [];

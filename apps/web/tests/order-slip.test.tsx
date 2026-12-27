@@ -257,6 +257,51 @@ test("the mark on Play leaves when the choice is taken back, and when the vendor
   expect(news()).toHaveLength(0);
 });
 
+test("an order is said from memory: its words come back sentence by sentence, each after one voice", async () => {
+  await page.viewport(390, 844);
+  const { audio } = await mountApp("/food/pad-kra-pao", { content: recorded });
+  await page.getByRole("button", { name: "Fried egg" }).click();
+  await page.getByRole("button", { name: "Say it from memory" }).click();
+  await expect.element(page.getByText("Say it aloud in Thai, then press Play.")).toBeVisible();
+  expect(shownWords()).toEqual([false, false]);
+  expect(news()).toHaveLength(0);
+  const height = boxOf(slot("order-line")).height;
+  await page.getByRole("button", { name: "Play: Add a fried egg, please." }).click();
+  await expect.poll(shownWords).toEqual([false, true]);
+  await expect.poll(() => audio.started).toHaveLength(1);
+  audio.finish();
+  await expect.element(yourTurn()).not.toBeInTheDocument();
+  expect(audio.started).toHaveLength(1);
+  await page.getByRole("button", { name: "Play your order" }).click();
+  await expect.poll(shownWords).toEqual([true, true]);
+  expect(boxOf(slot("order-line")).height).toBe(height);
+  await expect.element(page.getByRole("button", { name: "Say it from memory" })).toBeVisible();
+});
+
+test("a long order shows what to do from memory, also when its head was out of sight", async () => {
+  await page.viewport(390, 664);
+  await mountApp("/food/pad-kra-pao", { content: recorded });
+  for (const name of ["Fried egg", "Less spicy", "Less oil", "Less rice"])
+    await page.getByRole("button", { name, exact: true }).click();
+  await page.getByRole("button", { name: "Say it from memory" }).click();
+  await expect
+    .element(page.getByText("Say it aloud in Thai, then press Play."))
+    .toBeInViewport({ ratio: 1 });
+});
+
+test("the words come back without a voice, and when the order changes", async () => {
+  await page.viewport(390, 844);
+  const { audio } = await mountApp("/food/pad-kra-pao", { content: recorded });
+  await page.getByRole("button", { name: "Say it from memory" }).click();
+  expect(shownWords()).toEqual([false]);
+  await page.getByRole("button", { name: "Show the words" }).click();
+  expect(shownWords()).toEqual([true]);
+  await page.getByRole("button", { name: "Say it from memory" }).click();
+  await page.getByRole("button", { name: "Fried egg" }).click();
+  await expect.poll(shownWords).toEqual([true, true]);
+  expect(audio.started).toEqual([]);
+});
+
 test("on a small phone a new line under the vendor button is named over it, and a press shows the line", async () => {
   await page.viewport(320, 568);
   const { audio } = await mountApp("/food/pad-kra-pao", { content: recorded });
@@ -797,6 +842,14 @@ function nameOfOrder() {
 
 function wordButton(): Element {
   return slot("word-button");
+}
+
+/** For each sentence, whether its words can be seen. */
+function shownWords(): readonly boolean[] {
+  return [...document.querySelectorAll('[data-slot="order-line"]')].map((line) => {
+    const word = line.querySelector('[data-slot="tone-syllable-text"]');
+    return word !== null && getComputedStyle(word).visibility === "visible";
+  });
 }
 
 function yourTurn() {

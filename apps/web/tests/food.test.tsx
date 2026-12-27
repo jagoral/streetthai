@@ -293,6 +293,7 @@ test("the dish page shows the name, the order and Show the vendor, and nothing o
     "Play your order",
     "Slower",
     expect.stringMatching(new RegExp(`^Play: ${dish.name}, `)),
+    "Say it from memory",
     "Show the vendor",
   ]);
   expect(main.querySelector('[lang="th"]:not(.sr-only)')).toBeNull();
