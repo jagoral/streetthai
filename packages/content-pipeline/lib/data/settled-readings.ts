@@ -10,6 +10,8 @@ const longLetters =
 
 const shortWater = "น้ำ is short in a compound, as the dictionary itself says for น้ำแข็ง and น้ำเปล่า";
 
+const shortNoodle = "the dictionary says its first word sên when it stands alone";
+
 const finalL =
   "the closing ล is said n, as in every Thai word, and the dictionary writes the foreign l";
 
@@ -48,9 +50,6 @@ export const settledReadings: readonly SettledReading[] = [
       "the dictionary's reading ends with the word for fashion, which the letters do not have",
   },
   { word: "แถวไหน", soundSpelling: "tɛ̌ɛo-nǎi", reason: longLetters },
-  {
-    word: "เส้นใหญ่",
-    soundSpelling: "sên-yài",
-    reason: "the dictionary says its first word sên when it stands alone",
-  },
+  { word: "เส้นใหญ่", soundSpelling: "sên-yài", reason: shortNoodle },
+  { word: "เส้นเล็ก", soundSpelling: "sên-lék", reason: shortNoodle },
 ];
