@@ -179,8 +179,7 @@ IsQuiet == \E d \in DEVICES : rounds[d] >= 0
 Tap(d) ==
   /\ ~IsQuiet /\ waiting[d] = NoTap
   /\ LET seen == {i \in Ids : known[d][i] = "shown" \/ (phase[d] = "put" /\ known[d][i] = "arrived")}
-         wasThere(i) == nrOf[i] \in seenOn[d] \/ timeOf[i] = bank[d].at
-         saw == {bank[d].nr} \cup {nrOf[i] : i \in {j \in seen : wasThere(j)}} IN
+         saw == {bank[d].nr} \cup ({nrOf[i] : i \in seen} \cap seenOn[d]) IN
      \E tap \in {"save", "remove", "undo"} :
        /\ tap = "save" => bank[d].is # "saved" /\ taps < MAX_SAVES
        /\ tap = "remove" => bank[d].is = "saved"
@@ -346,11 +345,14 @@ Step ==
        \/ Crash(d) \/ LoseBank(d) \/ LoseRecord(d)
        \/ HasTurn(d) /\ (Send(d) \/ Apply(d) \/ Receive(d) \/ Put(d) \/ Mark(d))
 
+\* The saves that this device knows and that have the time of its document.
+Twins(d) == {nrOf[i] : i \in {j \in LiveIn(known[d]) : timeOf[j] = bank[d].at}}
+
 \* What the screen shows follows the Memory Bank. No rule reads it.
 Next ==
   /\ Step
   /\ seenOn' = [d \in DEVICES |-> seenOn[d]
-       \cup (IF bank'[d].is = "saved" THEN {bank'[d].nr} ELSE {})
+       \cup (IF bank'[d].is = "saved" THEN {bank'[d].nr} \cup Twins(d)' ELSE {})
        \cup (IF phase[d] = "received" /\ phase'[d] = "put" THEN {nrOf[i] : i \in LiveIn(known[d])} ELSE {})]
 
 Spec == Init /\ [][Next]_vars
