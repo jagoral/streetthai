@@ -5,6 +5,7 @@ import {
   type EntitlementSnapshot,
 } from "@streetthai/entitlements/client";
 import * as z from "zod/mini";
+import type { SharedBrowser } from "../lib/area-owners.ts";
 import type { LearnerSession, SessionStore } from "./session-store.ts";
 
 /**
@@ -34,6 +35,8 @@ export function toError(caught: unknown): Error {
  */
 export interface BillingApiClient {
   readonly session: SessionStore;
+  /** Set when each owner has an area in this browser. A sign-out then leaves the area. */
+  readonly sharedBrowser?: SharedBrowser | undefined;
   sendEmailOtp(email: string): Promise<void>;
   verifyEmailOtp(email: string, otp: string): Promise<LearnerSession>;
   signOut(): Promise<void>;
@@ -47,6 +50,7 @@ export interface BillingApiClient {
 export interface CreateHttpBillingApiClientOptions {
   readonly fetch: (input: string, init?: RequestInit) => Promise<Response>;
   readonly session: SessionStore;
+  readonly sharedBrowser?: SharedBrowser | undefined;
   readonly basePath?: string;
 }
 
@@ -57,10 +61,12 @@ export interface CreateHttpBillingApiClientOptions {
 export function createHttpBillingApiClient({
   fetch: fetchImpl,
   session,
+  sharedBrowser,
   basePath = "/api/v1",
 }: CreateHttpBillingApiClientOptions): BillingApiClient {
   return {
     session,
+    sharedBrowser,
 
     async sendEmailOtp(email) {
       const response = await requestJson(
@@ -76,6 +82,7 @@ export function createHttpBillingApiClient({
     },
 
     async verifyEmailOtp(email, otp) {
+      const owners = sharedBrowser && (await import("../lib/area-owners.ts"));
       const response = await requestJson(fetchImpl, `${basePath}/auth/sign-in/email-otp`, {
         method: "POST",
         headers: { "content-type": "application/json" },
@@ -102,7 +109,12 @@ export function createHttpBillingApiClient({
         email: me.email,
         token,
       };
-      session.write(verified);
+      if (sharedBrowser === undefined || owners === undefined) {
+        session.write(verified);
+      } else if (await owners.enterArea(sharedBrowser, session, verified)) {
+        sharedBrowser.loadAnew();
+        await new Promise<never>(() => {});
+      }
       return verified;
     },
 
@@ -115,6 +127,7 @@ export function createHttpBillingApiClient({
       try {
         await fetchImpl(`${basePath}/auth/sign-out`, {
           method: "POST",
+          keepalive: true,
           headers: {
             authorization: `Bearer ${current.token}`,
             "content-type": "application/json",

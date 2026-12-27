@@ -43,6 +43,7 @@ test("the marked word is the verb in both voices, and drinking is also said with
     "word-do-sit nâng",
     "word-do-walk dəən",
     "word-do-sleep nɔɔn",
+    "word-do-wake-up dtʉ̀ʉn",
     "word-do-work tam-ngaan",
     "word-do-wait rɔɔ",
   ]);

@@ -963,6 +963,79 @@
     }
   },
   {
+    "verb": "word-do-drink",
+    "id": "use-dont-drink",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "I don't drink",
+    "isAnswer": false,
+    "verbAt": 1,
+    "lines": {
+      "male": {
+        "thai": "ไม่ดื่มครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "mâi",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dʉ̀ʉm",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["not", "drink"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/use-dont-drink-male-d1b542c10745.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.52, 0.84],
+            "ends": [0.52, 0.84, 1.06],
+            "length": 1.2
+          }
+        }
+      },
+      "female": {
+        "thai": "ไม่ดื่มค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "mâi",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dʉ̀ʉm",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["not", "drink"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/use-dont-drink-female-067c3e6dc4b9.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.5, 0.88],
+            "ends": [0.5, 0.88, 1.1],
+            "length": 1.25
+          }
+        }
+      }
+    }
+  },
+  {
     "verb": "word-do-buy",
     "id": "where-buy-ticket",
     "packId": "transport",
@@ -1572,6 +1645,99 @@
   },
   {
     "verb": "word-do-walk",
+    "id": "use-can-i-walk-there",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Can I walk there?",
+    "isAnswer": false,
+    "verbAt": 0,
+    "lines": {
+      "male": {
+        "thai": "เดินไปได้ไหมครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "dəən",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "bpai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dâai",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["walk", "go", "can", "or not?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/use-can-i-walk-there-male-fe901bc629f9.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.54, 0.68, 0.86, 1.02],
+            "ends": [0.54, 0.68, 0.86, 1, 1.22],
+            "length": 1.41
+          }
+        }
+      },
+      "female": {
+        "thai": "เดินไปได้ไหมคะ",
+        "particle": "ká",
+        "syllables": [
+          {
+            "soundSpelling": "dəən",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "bpai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dâai",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["walk", "go", "can", "or not?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/use-can-i-walk-there-female-74a1f7a8d274.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.14, 0.42, 0.62, 0.86, 1.04],
+            "ends": [0.42, 0.62, 0.86, 1.04, 1.24],
+            "length": 1.46
+          }
+        }
+      }
+    }
+  },
+  {
+    "verb": "word-do-walk",
     "id": "how-to-get-there-answer-2",
     "packId": "getting-around",
     "status": "generated",
@@ -1684,6 +1850,285 @@
     }
   },
   {
+    "verb": "word-do-walk",
+    "id": "use-cant-walk-there",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "You can't walk there",
+    "isAnswer": true,
+    "verbAt": 0,
+    "lines": {
+      "male": {
+        "thai": "เดินไปไม่ได้ครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "dəən",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "bpai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mâi",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dâai",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["walk", "go", "not", "can"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/use-cant-walk-there-male-4fbf2f408dac.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.54, 0.74, 0.88, 1.18],
+            "ends": [0.54, 0.72, 0.88, 1.18, 1.46],
+            "length": 1.65
+          }
+        }
+      },
+      "female": {
+        "thai": "เดินไปไม่ได้ค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "dəən",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "bpai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mâi",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dâai",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["walk", "go", "not", "can"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/use-cant-walk-there-female-b030fc7cd35f.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.2, 0.48, 0.66, 0.8, 1.18],
+            "ends": [0.48, 0.64, 0.8, 1.18, 1.4],
+            "length": 1.59
+          }
+        }
+      }
+    }
+  },
+  {
+    "verb": "word-do-sleep",
+    "id": "use-off-to-bed",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "I'm off to bed",
+    "isAnswer": false,
+    "verbAt": 1,
+    "lines": {
+      "male": {
+        "thai": "ไปนอนแล้วนะครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "bpai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nɔɔn",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "lɛ́ɛo",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ná",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["go", "sleep", "now", "friendly word"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/use-off-to-bed-male-f42341992489.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.44, 0.66, 0.92, 1.06],
+            "ends": [0.42, 0.66, 0.92, 1.06, 1.28],
+            "length": 1.38
+          }
+        }
+      },
+      "female": {
+        "thai": "ไปนอนแล้วนะคะ",
+        "particle": "ká",
+        "syllables": [
+          {
+            "soundSpelling": "bpai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nɔɔn",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "lɛ́ɛo",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ná",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["go", "sleep", "now", "friendly word"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/use-off-to-bed-female-845447b666ed.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.08, 0.26, 0.54, 0.84, 1],
+            "ends": [0.24, 0.52, 0.84, 1, 1.22],
+            "length": 1.41
+          }
+        }
+      }
+    }
+  },
+  {
+    "verb": "word-do-sleep",
+    "id": "use-slept-little",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "I didn't sleep much last night",
+    "isAnswer": false,
+    "verbAt": 1,
+    "lines": {
+      "male": {
+        "thai": "เมื่อคืนนอนน้อยครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "mʉ̂a",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "kʉʉn",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nɔɔn",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nɔ́ɔi",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["last night", "sleep", "not much"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/use-slept-little-male-2b68f73b79d9.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.48, 0.76, 1, 1.26],
+            "ends": [0.48, 0.76, 1, 1.26, 1.5],
+            "length": 1.7
+          }
+        }
+      },
+      "female": {
+        "thai": "เมื่อคืนนอนน้อยค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "mʉ̂a",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "kʉʉn",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nɔɔn",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nɔ́ɔi",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["last night", "sleep", "not much"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/use-slept-little-female-210a7144cc2f.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.5, 0.76, 1.04, 1.4],
+            "ends": [0.5, 0.76, 1.04, 1.4, 1.62],
+            "length": 1.8
+          }
+        }
+      }
+    }
+  },
+  {
     "verb": "word-do-sleep",
     "id": "cant-sleep",
     "packId": "hotel",
@@ -1761,6 +2206,265 @@
             "starts": [0.2, 0.5, 0.7, 1.1],
             "ends": [0.5, 0.7, 1.08, 1.46],
             "length": 1.75
+          }
+        }
+      }
+    }
+  },
+  {
+    "verb": "word-do-wake-up",
+    "id": "use-awake-yet",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Are you awake yet?",
+    "isAnswer": false,
+    "verbAt": 0,
+    "lines": {
+      "male": {
+        "thai": "ตื่นหรือยังครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "dtʉ̀ʉn",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "rʉ̌ʉ",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "yang",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["wake up", "or", "not yet"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/use-awake-yet-male-982fba01c3a2.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.5, 0.64, 0.82],
+            "ends": [0.48, 0.64, 0.82, 1.04],
+            "length": 1.15
+          }
+        }
+      },
+      "female": {
+        "thai": "ตื่นหรือยังคะ",
+        "particle": "ká",
+        "syllables": [
+          {
+            "soundSpelling": "dtʉ̀ʉn",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "rʉ̌ʉ",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "yang",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["wake up", "or", "not yet"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/use-awake-yet-female-c7c2f3c659b5.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.1, 0.32, 0.48, 0.72],
+            "ends": [0.32, 0.48, 0.72, 0.94],
+            "length": 1.15
+          }
+        }
+      }
+    }
+  },
+  {
+    "verb": "word-do-wake-up",
+    "id": "use-just-woke-up",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "I've just woken up",
+    "isAnswer": false,
+    "verbAt": 1,
+    "lines": {
+      "male": {
+        "thai": "เพิ่งตื่นครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "pə̂ng",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dtʉ̀ʉn",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["just now", "wake up"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/use-just-woke-up-male-549574671fa2.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.58, 0.9],
+            "ends": [0.58, 0.88, 1.14],
+            "length": 1.31
+          }
+        }
+      },
+      "female": {
+        "thai": "เพิ่งตื่นค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "pə̂ng",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dtʉ̀ʉn",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["just now", "wake up"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/use-just-woke-up-female-e9d12f960c52.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.08, 0.42, 0.8],
+            "ends": [0.42, 0.8, 1.02],
+            "length": 1.18
+          }
+        }
+      }
+    }
+  },
+  {
+    "verb": "word-do-wake-up",
+    "id": "use-getting-up-tomorrow",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "What time are you getting up tomorrow?",
+    "isAnswer": false,
+    "verbAt": 1,
+    "lines": {
+      "male": {
+        "thai": "พรุ่งนี้ตื่นกี่โมงครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "prûng",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "níi",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dtʉ̀ʉn",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gìi",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "moong",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["tomorrow", "wake up", "what time"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/use-getting-up-tomorrow-male-4c80a9f986d0.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.52, 0.78, 1, 1.12, 1.38],
+            "ends": [0.52, 0.78, 1, 1.12, 1.38, 1.62],
+            "length": 1.78
+          }
+        }
+      },
+      "female": {
+        "thai": "พรุ่งนี้ตื่นกี่โมงคะ",
+        "particle": "ká",
+        "syllables": [
+          {
+            "soundSpelling": "prûng",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "níi",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dtʉ̀ʉn",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gìi",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "moong",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["tomorrow", "wake up", "what time"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/use-getting-up-tomorrow-female-6406065d887e.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.1, 0.36, 0.6, 0.84, 0.98, 1.28],
+            "ends": [0.36, 0.6, 0.84, 0.98, 1.28, 1.5],
+            "length": 1.7
           }
         }
       }
@@ -2060,6 +2764,89 @@
             "starts": [0.16, 0.44, 1.12, 1.34, 1.58, 1.64, 1.88],
             "ends": [0.44, 1.12, 1.34, 1.58, 1.64, 1.88, 2.1],
             "length": 2.3
+          }
+        }
+      }
+    }
+  },
+  {
+    "verb": "word-do-wait",
+    "id": "use-long-wait",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Is it a long wait?",
+    "isAnswer": false,
+    "verbAt": 0,
+    "lines": {
+      "male": {
+        "thai": "รอนานไหมครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "rɔɔ",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "naan",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["wait", "long time", "or not?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/use-long-wait-male-4725b453baeb.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.48, 0.72, 0.88],
+            "ends": [0.48, 0.72, 0.84, 1.12],
+            "length": 1.31
+          }
+        }
+      },
+      "female": {
+        "thai": "รอนานไหมคะ",
+        "particle": "ká",
+        "syllables": [
+          {
+            "soundSpelling": "rɔɔ",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "naan",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["wait", "long time", "or not?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/use-long-wait-female-c88e1b45d356.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.38, 0.62, 0.8],
+            "ends": [0.36, 0.62, 0.8, 1],
+            "length": 1.2
           }
         }
       }
