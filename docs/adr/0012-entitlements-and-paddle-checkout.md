@@ -51,6 +51,15 @@ While offline, both **Thailand Pass** and **Subscription** retain paid **Entitle
 
 After `checkout.completed`, the client shows the *"Activating your pass"* state while polling `GET /api/v1/learner/entitlement` for about 15 seconds, then falls back to *"This can take a few minutes. Check Settings."* if the webhook is still in flight, because the app sends no email other than sign-in codes.
 
+## One payment at a time on a device
+
+Before the app opens Paddle, it asks the server for the Pass. That check misses a payment whose webhook is late, so two more things on the device stand in front of it:
+
+- **A payment is open in some tab.** The Paywall holds a Web Lock (`apps/web/src/lib/payment-hold.ts`) from "Opening checkout..." until the payment is over. While any tab holds it, *Sign out* changes nothing and says "A payment is open in another tab.", and another tab does not open a second checkout. The browser gives the lock back when the tab is closed, loads anew or crashes, so it cannot stay for ever.
+- **A payment may have gone through.** A note in the storage of the **Learner**'s area (`apps/web/src/billing/payment-note.ts`) is written when a payment starts and when Paddle says that it is paid. It goes when the server knows of the payment, when Paddle says that it failed, or when the **Learner** chose another method. While it stands, *Get the Pass* waits for the webhook instead of opening Paddle. A paid one keeps saying "Payment received", for at most three days, because Paddle repeats a webhook for about two. One that was only started leads to one check, then to "Check your email for a Paddle receipt before trying again", and then a new try is open.
+
+This does not make a second payment impossible. The note is unknown to another device or browser, and to one whose data was cleared. Only the server could close that, by keeping each checkout from the moment it opens. `specs/tla/Entitlements.tla` does not model it: there each accepted payment adds its days, so a second one is extra days and not a lost payment.
+
 ## The payment form is Paddle's, inside our popup
 
 The Paywall opens a popup of our own, a sheet on a phone and a dialog on a desktop, and Paddle.js puts its one-page form inside it (`displayMode: "inline"`). Paddle's own overlay ignores the colours and corners saved in the Paddle account, so it cannot look like StreetThai. Card details stay in Paddle's frame, and its "Sold by Paddle" line is always shown whole. The frame has a light and a dark style, chosen when it opens, so the popup keeps the theme it opened with.

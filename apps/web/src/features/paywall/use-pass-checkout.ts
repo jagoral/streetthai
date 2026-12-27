@@ -14,15 +14,18 @@ import {
   type PaddleCheckoutAdapter,
   type PaddleCheckoutEvent,
 } from "../../billing/paddle-adapter.ts";
+import { hasArrived, type PaymentNotes } from "../../billing/payment-note.ts";
 import type { LearnerSession } from "../../billing/session-store.ts";
 import { shownTheme, type PaintedTheme } from "../../components/theme-provider.tsx";
 import { legalTextDate } from "../../legal/seller.ts";
+import { isPaying, PaymentOpenError } from "../../lib/payment-hold.ts";
 
 /** Everything a checkout talks to. */
 export interface CheckoutAdapters {
   readonly db: StreetThaiDb;
   readonly billingApi: BillingApiClient;
   readonly paddle: PaddleCheckoutAdapter;
+  readonly payments: PaymentNotes;
   readonly clock: Clock;
 }
 
@@ -82,9 +85,16 @@ export const FORM_TIMEOUT_MS = 15_000;
 
 /**
  * Buys one Thailand Pass. It asks the server first and opens Paddle only when the answer matches the
- * screen, so nobody pays twice for a pass bought on another phone or by an earlier, unclear try.
+ * screen, so nobody pays twice for a pass bought on another phone or by an earlier, unclear try. While a
+ * payment is open in another tab, or an earlier one from this device may still reach the server, it does not open Paddle.
  */
-export function usePassCheckout({ db, billingApi, paddle, clock }: CheckoutAdapters): PassCheckout {
+export function usePassCheckout({
+  db,
+  billingApi,
+  paddle,
+  payments,
+  clock,
+}: CheckoutAdapters): PassCheckout {
   const [phase, setPhase] = useState<CheckoutPhase>({ kind: "idle" });
   const [message, setMessage] = useState<CheckoutMessage | null>(null);
   const [form, setForm] = useState<CheckoutForm | null>(null);
@@ -127,6 +137,12 @@ export function usePassCheckout({ db, billingApi, paddle, clock }: CheckoutAdapt
     attempt.current?.abort();
     const { signal } = (attempt.current = new AbortController());
     setMessage(null);
+    const isPayingElsewhere = await isPaying().catch(() => false);
+    if (signal.aborted) return;
+    if (isPayingElsewhere) {
+      fail(new PaymentOpenError());
+      return;
+    }
     setPhase({ kind: "opening" });
 
     const answer = access ?? (await refreshEntitlementFromServer(billingApi, db, clock));
@@ -136,6 +152,9 @@ export function usePassCheckout({ db, billingApi, paddle, clock }: CheckoutAdapt
       return;
     }
     const { expiresAt } = answer.cache;
+    const earlier = payments.read(session.learnerId, clock.now());
+    const isEarlierHere = earlier !== null && hasArrived(earlier, expiresAt);
+    if (isEarlierHere) payments.clear();
     if (expiresAt?.getTime() !== shownExpiresAt?.getTime()) {
       setPhase({ kind: "idle" });
       if (shownExpiresAt === null) onAccessFound();
@@ -147,21 +166,32 @@ export function usePassCheckout({ db, billingApi, paddle, clock }: CheckoutAdapt
     let mayBePaid = false;
     let isDeclined = false;
 
-    async function waitForPass(kind: "checking" | "activating") {
+    function note(isPaid: boolean) {
+      payments.write({
+        learnerId: session.learnerId,
+        previousExpiresAt: expiresAt,
+        notedAt: clock.now(),
+        isPaid,
+      });
+    }
+
+    async function waitForPass(kind: "checking" | "activating", previousExpiresAt = expiresAt) {
       setPhase({ kind });
       const result = await pollEntitlementActivation({
         billingApi,
         db,
         clock,
-        target: { expectedStatus: "thailand_pass", previousExpiresAt: expiresAt },
+        target: { expectedStatus: "thailand_pass", previousExpiresAt },
         signal,
       });
       if (signal.aborted) return;
       if (result.kind === "activated" && result.cache.expiresAt !== null) {
+        payments.clear();
         setPhase({ kind: "activated", expiresAt: result.cache.expiresAt });
       } else if (kind === "activating") {
         setPhase({ kind: "timed_out" });
       } else {
+        payments.clear();
         setPhase({ kind: "idle" });
         setMessage({ kind: "unclear" });
         onUnclear();
@@ -198,6 +228,7 @@ export function usePassCheckout({ db, billingApi, paddle, clock }: CheckoutAdapt
         case "checkout.payment_started":
           mayBePaid = true;
           isDeclined = false;
+          note(false);
           update({ isProcessing: !event.inOwnWindow });
           return;
         case "checkout.form_returned":
@@ -205,14 +236,17 @@ export function usePassCheckout({ db, billingApi, paddle, clock }: CheckoutAdapt
           return;
         case "checkout.payment_stopped":
           mayBePaid = false;
+          payments.clear();
           update({ isProcessing: false });
           return;
         case "checkout.payment_failed":
           mayBePaid = false;
+          payments.clear();
           isDeclined = true;
           update({ isProcessing: false });
           return;
         case "checkout.completed":
+          note(true);
           formClosed.abort();
           void waitForPass("activating");
           return;
@@ -227,6 +261,11 @@ export function usePassCheckout({ db, billingApi, paddle, clock }: CheckoutAdapt
         case "checkout.closed":
           leave();
       }
+    }
+
+    if (earlier !== null && !isEarlierHere) {
+      await waitForPass(earlier.isPaid ? "activating" : "checking", earlier.previousExpiresAt);
+      return;
     }
 
     async function limitLoading() {

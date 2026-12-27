@@ -148,6 +148,11 @@ function SignedIn({ title, session, billingApi, db, clock }: SignedInProps) {
       >
         {leaving.words}
       </button>
+      {leaving.problem !== undefined && (
+        <p role="alert" className={cn(settingsTextClassName, "pt-4")}>
+          {leaving.problem}
+        </p>
+      )}
       <h3
         className={cn(
           settingsLabelClassName,
