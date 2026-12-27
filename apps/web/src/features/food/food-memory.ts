@@ -169,12 +169,12 @@ export function orderInWords({ chosen, meat }: OrderedPlate): string {
   return [...other, ...(chosen.length === 0 ? [] : [inWords(chosen)])].join(", ");
 }
 
-/** Whether two orders ask for the same, in whatever order it was chosen. */
+/** Whether two orders say the same, sentence by sentence. In another order they differ, so that no sentence changes its place. */
 export function isSamePlate(one: OrderedPlate, other: OrderedPlate): boolean {
   return (
     one.meat === other.meat &&
     one.chosen.length === other.chosen.length &&
-    one.chosen.every((id) => other.chosen.includes(id))
+    one.chosen.every((id, place) => other.chosen[place] === id)
   );
 }
 

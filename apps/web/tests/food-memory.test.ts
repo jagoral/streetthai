@@ -125,6 +125,16 @@ test("a wish that was taken out of one dish stays out of it, and in all the othe
   expect(plateIn(without, "pad-see-ew").chosen).toEqual(["less-oil"]);
 });
 
+test("the sentences of a dish keep their places when each of them is asked for in every dish", () => {
+  const rice = afterOrder(emptyMemory, "pad-kra-pao", { chosen: ["less-rice", "less-oil"] });
+  const both = afterEverywhere(
+    afterEverywhere(rice, "less-rice", "pad-kra-pao"),
+    "less-oil",
+    "pad-kra-pao",
+  );
+  expect(plateIn(both, "pad-kra-pao").chosen).toEqual(["less-rice", "less-oil"]);
+});
+
 test("an order never asks for no chili and for less chili at once", () => {
   const mild = afterOrder(emptyMemory, "som-tam", { chosen: ["no-chili"] });
   const on = afterEverywhere(mild, "less-spicy", "pad-kra-pao");
