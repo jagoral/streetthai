@@ -3,11 +3,12 @@ import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import {
   closingTitle,
-  countSetWords,
   countSetsAndFree,
+  countSetWords,
   hasLanes,
-  letterParts,
+  hasVerbUses,
   keepWordWhole,
+  letterParts,
   noteParts,
   rowLabel,
 } from "../src/features/words/set-words.ts";
@@ -83,6 +84,18 @@ test.each([
 test("no line of a note ends inside a Thai word", () => {
   const shown = noteParts("Say mee-sǎa, April.").map(({ text }) => keepWordWhole(text));
   expect(shown.join("")).toBe("Say mee-\u2060sǎa, April.");
+});
+
+test("the sets that show lines under their words are the ones that have such lines", async () => {
+  const { loadLists, getVerbUses } = createContentCatalog("internal", committedLibrary);
+  const { wordSets } = await loadLists();
+  const withLines = await Promise.all(
+    wordSets.map(async ({ id, words }) => {
+      const uses = await Promise.all(words.map((word) => getVerbUses(word.id)));
+      return uses.flat().length > 0 ? [id] : [];
+    }),
+  );
+  expect(withLines.flat()).toEqual(wordSets.map(({ id }) => id).filter(hasVerbUses));
 });
 
 test("every Thai syllable in the notes of the library has a tone", async () => {

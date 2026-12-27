@@ -1,4 +1,4 @@
-import type { Voice } from "@streetthai/content";
+import type { VerbUse, Voice } from "@streetthai/content";
 import { memo, useId, useState, type ComponentType } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
@@ -17,6 +17,7 @@ import type { PlayAllPlace } from "./play-all.ts";
 import { rowLabel } from "./set-words.ts";
 import { swatches } from "./swatches.ts";
 import type { PlayAllHere } from "./use-play-all.ts";
+import { VerbUses } from "./verb-uses.tsx";
 
 export interface WordRowProps {
   card: RowCard;
@@ -41,6 +42,8 @@ export interface WordRowProps {
   lanes: boolean;
   /** The drawing that does what the word means, together with the voice. */
   drawing?: ComponentType | undefined;
+  /** How people use the word, which stands under its picture. */
+  uses?: readonly VerbUse[] | undefined;
   /** The frames in which an opening row waits for its voice. */
   openingMotion?: RideMotion | undefined;
   /** Closes the row again, which a tap on a word with a drawing opens. */
@@ -72,6 +75,7 @@ export const WordRow = memo(function WordRow({
   onBroken,
   lanes,
   drawing,
+  uses = noUses,
   openingMotion,
   onClose,
   isLate,
@@ -187,7 +191,15 @@ export const WordRow = memo(function WordRow({
           isWaiting={opening.isWaiting}
           heard={heard}
           motion={motion}
-        />
+        >
+          <VerbUses
+            meaning={meaning}
+            uses={uses}
+            voice={voice}
+            audio={audio}
+            onPlay={opening.giveWay}
+          />
+        </OpenWord>
       )}
       {hasFailed && (
         <div id={errorId} className="pointer-events-none relative pb-3">
@@ -315,4 +327,5 @@ function EnglishWord({ meaning, isHeavy }: EnglishWordProps) {
   );
 }
 
+const noUses: readonly VerbUse[] = [];
 const blockWidths = [118, 70, 126, 130, 106, 102, 108];
