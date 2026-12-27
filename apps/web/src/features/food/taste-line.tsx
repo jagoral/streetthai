@@ -1,5 +1,6 @@
 import { dishTastes, type DishTaste } from "@streetthai/content";
 import { cn } from "../../lib/utils.ts";
+import { DottedWords } from "./dotted-words.tsx";
 import { Chili } from "./taste-marks.tsx";
 
 interface DishTasteProps {
@@ -13,18 +14,11 @@ export function TasteLine({ slug, className }: DishTasteProps) {
   if (taste === undefined) return null;
   const isHot = taste.heat === "spicy" || taste.heat === "a-little";
   return (
-    <p
-      data-slot="taste"
-      className={cn("font-medium text-pretty first-letter:uppercase", className)}
-    >
-      Usually{" "}
-      {wordsOf(taste).map((word, index) => (
-        <span key={word}>
-          {index > 0 && <span className="px-1 text-muted-foreground"> · </span>}
-          {index === 0 && isHot && <Chili className="mr-1 size-[1.1em] -translate-y-[0.1em]" />}
-          {word}
-        </span>
-      ))}
+    <p data-slot="taste" className={cn("font-medium text-pretty", className)}>
+      <DottedWords
+        words={wordsOf(taste)}
+        start={<>Usually {isHot && <Chili className="mr-1 size-[1.1em] -translate-y-[0.1em]" />}</>}
+      />
     </p>
   );
 }

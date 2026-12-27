@@ -40,10 +40,8 @@ import type { PlaceStore } from "../features/topics/places.ts";
 import type { FocusReturn } from "../lib/focus-return.ts";
 import type { MeaningsSetting } from "../features/phrases/meanings-setting.ts";
 import type { MovingPictures } from "../features/words/moving/moving-pictures.ts";
-import type { SeenPictures } from "../features/words/moving/seen-pictures.ts";
 import type { NumbersFirst } from "../features/price-drill/numbers-first.tsx";
 import type { EnglishFirst } from "../features/words/english-first.ts";
-import { offerLaunchImages } from "../lib/launch-image.ts";
 import type { ListScroll } from "../lib/list-scroll.ts";
 import { loadingScript } from "../lib/watch-loading.ts";
 import type { StageMemory } from "../stage/stage-memory.ts";
@@ -76,7 +74,6 @@ export interface RouterContext {
   soundsMark: SoundsMark;
   conversationStore: ConversationStore;
   movingPictures: MovingPictures;
-  seenPictures: SeenPictures;
 }
 
 export const Route = createRootRouteWithContext<RouterContext>()({
@@ -127,10 +124,20 @@ function refreshWhenBack(page: Window, refresh: () => void): () => void {
   return () => listening.abort();
 }
 
+/** Only Safari on iOS has this mark, so no other browser loads the drawing. */
+function offerLaunchImagesOnIos(): void {
+  if (!("standalone" in navigator)) return;
+  void import("../lib/launch-image.ts").then(
+    ({ offerLaunchImages }) => offerLaunchImages(window),
+    () => {},
+  );
+}
+
 interface RootDocumentProps {
   children: ReactNode;
 }
 
+/** The scripts of the page are only for its HTML, so the build leaves them out of the code for the browser. */
 function RootDocument({ children }: RootDocumentProps) {
   const hydrated = useHydrated();
   const isBeforeStart = useIsBeforeStart();
@@ -145,8 +152,10 @@ function RootDocument({ children }: RootDocumentProps) {
         <HeadContent />
       </head>
       <body>
-        <ScriptOnce>{loadingScript}</ScriptOnce>
-        <ThemeProvider beforePaint={politeMark}>{children}</ThemeProvider>
+        {import.meta.env.SSR && <ScriptOnce>{loadingScript}</ScriptOnce>}
+        <ThemeProvider beforePaint={import.meta.env.SSR ? politeMark : ""}>
+          {children}
+        </ThemeProvider>
         <Scripts />
       </body>
     </html>
@@ -158,7 +167,7 @@ function RootComponent() {
     Route.useRouteContext();
   useOwnWords();
   useEffect(registerServiceWorker, [registerServiceWorker]);
-  useEffect(() => offerLaunchImages(window), []);
+  useEffect(offerLaunchImagesOnIos, []);
   useEffect(() => void saved.load(), [saved]);
   useEffect(() => refreshWhenBack(window, db.learner.refresh), [db]);
   useEffect(

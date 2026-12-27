@@ -6,7 +6,8 @@ import {
 } from "@streetthai/content";
 import { metIds } from "../topics/opened-phrases.ts";
 import type { Places } from "../topics/places.ts";
-import { choiceCount, type AnswerSource, type AskedPhrase } from "./answer-questions.ts";
+import type { AnswerSource, AskedPhrase } from "./answer-questions.ts";
+import { choiceCount } from "./choice-count.ts";
 
 /**
  * The phrases the Learner met, in the order of the library. Everything else in this exercise asks here, so

@@ -47,13 +47,13 @@ export const outAndAbout: MapTopic = {
           id: "admission-fee",
           meaning: "How much is the admission fee?",
           intent:
-            'At the ticket desk of a museum or national park. Ask "How much is the admission fee?" One reply says "The admission fee is 95 baht.", with the number in full.',
+            'At the ticket desk of a museum or national park. Ask "How much is the admission fee?" One reply gives a round price: a hundred baht.',
           hint: "The tip has nothing about tones. It helps at the ticket window, for example by saying what maa gìi kon (how many people?) means and to hold up fingers.",
           sentence: "question",
           to: "staff",
           verbs: [],
           warnings: [],
-          replies: ["The admission fee is 95 baht.", "How many people?"],
+          replies: ["A hundred baht.", "How many people?"],
         },
         {
           id: "two-tickets",
@@ -128,7 +128,7 @@ export const outAndAbout: MapTopic = {
           to: "staff",
           verbs: [],
           warnings: [],
-          replies: ["It's ginger tea.", "It's massage oil."],
+          replies: ["It's ginger tea.", "It's green curry."],
         },
         {
           id: "whats-this-in-thai",

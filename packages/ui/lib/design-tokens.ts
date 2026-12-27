@@ -44,8 +44,10 @@ const defaultFontSize = 16;
  *
  * From 1024px, where desktop starts, a last block repeats type and spacing in rem, so a larger browser
  * font makes the whole desktop layout larger.
+ *
+ * Only the build uses it. The mark lets the bundler leave it out of the app, where it would run at every start.
  */
-export const designTokensCss = themeCss();
+export const designTokensCss = /* @__PURE__ */ themeCss();
 
 type ThemeShape<Tree> = {
   readonly [Key in keyof Tree]: Tree[Key] extends string ? string : ThemeShape<Tree[Key]>;

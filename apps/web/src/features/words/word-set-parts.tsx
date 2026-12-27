@@ -157,7 +157,7 @@ export function WordRows({
   style,
   ...row
 }: WordRowsProps) {
-  const { movingPictures, seenPictures } = root.useRouteContext();
+  const { movingPictures } = root.useRouteContext();
   const pictures = useSetPictures(movingPictures, set.id);
   const [last, setLast] = useState<string | undefined>(undefined);
   const { state, tapRow, onBroken } = playAll;
@@ -201,7 +201,6 @@ export function WordRows({
             onBroken={onBroken}
             lanes={lanes}
             drawing={pictures?.drawings[card.id]}
-            seenPictures={seenPictures}
             {...row}
           />
         ))}

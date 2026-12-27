@@ -10,7 +10,7 @@ export const orderChanges = {
   "no-chili": "No chili",
   "no-pepper": "No pepper",
   "less-oil": "Less oil",
-  "more-vegetables": "More vegetables",
+  "more-vegetables": "Lots of vegetables",
   "less-rice": "Less rice",
   "no-skin": "No skin",
   "no-coriander": "No coriander",

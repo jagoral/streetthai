@@ -14,7 +14,7 @@ import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { createAccessStore } from "../src/billing/access-store.ts";
 import { createLastAccess } from "../src/billing/last-access.ts";
 import type { LearnerSession } from "../src/billing/session-store.ts";
-import { startedKey } from "../src/db/learner-voice-store.ts";
+import { politeWordKey, startedKey } from "../src/db/learner-voice-store.ts";
 import type { DbConnection } from "../src/db/use-street-thai-db.ts";
 import { createFirstSave } from "../src/features/saved/first-save.ts";
 import { createSavedStore } from "../src/features/saved/saved-store.ts";
@@ -30,7 +30,6 @@ import {
   movingPictures,
   type MovingPictures,
 } from "../src/features/words/moving/moving-pictures.ts";
-import { createSeenPictures } from "../src/features/words/moving/seen-pictures.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createListScroll } from "../src/lib/list-scroll.ts";
 import { Route as rootRoute, type RouterContext } from "../src/routes/__root.tsx";
@@ -108,6 +107,8 @@ export interface AppSetup {
   neverAnswers?: boolean;
   /** Whether nobody has pressed Start on this device, so that `/` is the landing page. */
   isNew?: boolean;
+  /** Whether nobody has chosen a polite word on this device, so that a page with a line asks for it. */
+  hasNoWord?: boolean;
   /** What the browser keeps for the app besides its database. */
   local?: Map<string, string>;
   /** The addresses that were open before the first one, for a page that was loaded again. */
@@ -148,6 +149,8 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     local = new Map<string, string>(),
   } = setup;
   if (setup.isNew !== true) local.set(startedKey, "1");
+  if (setup.isNew !== true && setup.hasNoWord !== true && !local.has(politeWordKey))
+    local.set(politeWordKey, "krap");
   const localStorage = mapStorage(local);
   const own = openTestConnection(dbName, () => localStorage);
   const { db } = await own.open();
@@ -205,7 +208,6 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     soundsMark: createSoundsMark(() => localStorage),
     conversationStore: createConversationStore(() => localStorage),
     movingPictures: setup.movingPictures ?? movingPictures,
-    seenPictures: createSeenPictures(() => localStorage),
   };
   const router = createRouter({
     routeTree,

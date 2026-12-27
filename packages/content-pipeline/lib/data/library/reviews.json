@@ -327,6 +327,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "ce75d278002a2d8e5c8df97f7c5d5fecb4700a3c1403ef176bcc5a59f20e0ed5",
+      "backTranslation": {
+        "line": "How much is the entrance fee?",
+        "replies": [
+          "A hundred baht.",
+          "How many of you are there? (literally: How many people have come?)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "aircon-not-cold": [
@@ -885,6 +907,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "4c7c3fecec2acd90a01b1ae1b53c12b894140e3b79df845daeec45a2dd83d3fe",
+      "backTranslation": {
+        "line": "That's awesome! / Absolutely brilliant!",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "baht-100": [
@@ -1919,6 +1960,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "ccb32c221ea60a048e39fad13f936f4a32da4fd278de5e370e8a59acfa75b061",
+      "backTranslation": {
+        "line": "One bottle of plain water, please.",
+        "replies": ["One bottle, right?", "Would you like ice with that?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "brakes-not-right": [
@@ -2683,6 +2743,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "59b6169c1ef20954e2af7d36cfd5260ede393521dfcafc19622a630bd779a18b",
+      "backTranslation": {
+        "line": "Please call an ambulance.",
+        "replies": ["OK, I'll call for you now.", "The ambulance is on its way."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "call-the-police": [
@@ -3839,6 +3918,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "b1be5e44dda542c209d0288c83c14136872bab6931b8351b631944517040c92b",
+      "backTranslation": {
+        "line": "The bill, please.",
+        "replies": ["Thirty baht.", "Just a moment, please."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "checking-out": [
@@ -4514,6 +4612,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "a6126984ba23eea16327bfec481918d3bc4c965f92ab1714133c6e75a680c873",
+      "backTranslation": {
+        "line": "It's very tasty.",
+        "replies": ["Come again another day.", "Would you like another plate?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "didnt-mean-to": [
@@ -4807,6 +4924,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "7590192fe726d74b99fd2f2a206fd1818b4e6217aa086b3012b8bf066d2ec4a0",
+      "backTranslation": {
+        "line": "Do you like Thailand?",
+        "replies": ["Yes, I do.", "I like it a lot."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "do-you-understand": [
@@ -5519,6 +5655,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "387ea0894f24fff293362c7a514c70d448f60f6e2480a69d78bacb5e7e2fa6ae",
+      "backTranslation": {
+        "line": "I've already eaten.",
+        "replies": ["What did you have?", "That's good."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "eaten-yet": [
@@ -8226,6 +8381,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "d4bc950ba92b4efd70af46358955e12b566db7e771e8ba1b6e66de9076e8217d",
+      "backTranslation": {
+        "line": "I'll take this one.",
+        "replies": ["This one, right?", "Twenty baht."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "have-to-go-now": [
@@ -8527,6 +8701,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "25f6d946706a9bd2a44986b832eae631e1cf36683231120d140b5f7d7bd34c75",
+      "backTranslation": {
+        "line": "Help! / Please help me!",
+        "replies": ["What happened?", "I'm coming! / On my way."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "help-you-carry": [
@@ -8676,6 +8869,30 @@
       ],
       "better": null,
       "date": "2026-12-25"
+    }
+  ],
+  "how-do-you-say": [
+    {
+      "textHash": "bf6175a0e9eba2864dc6229f8bddafe405250ad5a384b93a8c167c9efca68159",
+      "backTranslation": {
+        "line": "How do you say \"friend\" (the English word) in Thai?",
+        "replies": [
+          "\"Phuean\" (the Thai word for friend).",
+          "I'll write it down for you in a moment, okay?"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "how-long-here": [
@@ -9064,6 +9281,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "81de4b20a11cac5c575c7f6b1b091d4b08db0a5f76c5dbe76afcb60b19569c53",
+      "backTranslation": {
+        "line": "How much is this one?",
+        "replies": ["Twenty baht.", "Which one?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "how-much-a-class": [
@@ -9488,6 +9724,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "927236fa2bdca5e246297c19a062b6b44cced6268d26e301a804511d3ee63ae2",
+      "backTranslation": {
+        "line": "I want to go. / I'd like to go. (where is not said)",
+        "replies": [
+          "Let's go together, okay?",
+          "Go in the cool season (winter), okay? (friendly advice; it could also be heard as \"Let's go in the cool season\", as who goes is not said)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "im-a-chef": [
@@ -9633,6 +9891,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "431dfea57b9511d4d3dfd3a64582703914a451f2f79ab5b7c7eea4c21a6848e3",
+      "backTranslation": {
+        "line": "I'm a teacher. (who is not said; without other context it is heard as the speaker)",
+        "replies": ["Oh, do you teach in Thailand?", "That's great! / How nice!"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "im-an-engineer": [
@@ -9995,6 +10272,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "bb1454c0dcb315db34d57804fa9b3fbe3cbbbb210225deec1bcfd4d202f27e83",
+      "backTranslation": {
+        "line": "I'm off now. / I'll get going, bye.",
+        "replies": ["OK.", "See you later."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The tip says that women say ká after ná, 'as here', but the line on this card ends in the man's polite word, so 'as here' points at nothing the learner can see.",
+        "The end of the tip, 'also to end a hard talk politely', is unclear: it does not say what a hard talk is, and leaving in the middle of a disagreement with this line can still seem abrupt."
+      ],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "im-sleepy": [
@@ -11460,6 +11759,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "3159aaff5030b2dc8203fc208c691d253431afb3bb548ab1d1c72a7f36024a0a",
+      "backTranslation": {
+        "line": "I'm learning Thai.",
+        "replies": ["I'll speak slowly, then.", "You're really good!"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "leave-at-lobby": [
@@ -12537,6 +12855,51 @@
       ],
       "better": "อยู่กรุงเทพครับ",
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "51a8eb1a1788dd202108115a5e0f02392f1ca770a1e0900de3d66edf097aad44",
+      "backTranslation": {
+        "line": "I live here. / I'm staying here. (Without context it can also mean \"I'm here\" or \"It's here\".)",
+        "replies": ["Where are you from?", "Have you been living here long?"]
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Heard alone, the line is ambiguous: it can mean I live here, I'm staying here, I'm here now, or it's here. It says 'I live here, I'm not a tourist' only after a question such as 'Are you on holiday?', and the card does not show that question. The tip admits the second meaning but does not say when the line is clear."
+      ],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "51201e97667f942fb1030be3f62e92d940d126a709e41c7586479ecd14c05e97",
+      "backTranslation": {
+        "line": "I'm here. / I live here. (Said politely by a man. With no context it is ambiguous: it can mean \"I'm right here\", \"I live/stay here\", or \"It's here\".)",
+        "replies": [
+          "Where are you from? / Where have you come from? (polite, male speaker)",
+          "Have you been here long? / Have you lived here long? (polite, male speaker)"
+        ]
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Heard with no context, the line first means \"I'm here\" and only then \"I live here\". It does not by itself say that the speaker is a resident and not a tourist; it depends on a question such as \"Are you here on holiday?\" coming before it. The tip says this honestly, so it is a small weakness, not an error."
+      ],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "live-near-here": [
@@ -13090,6 +13453,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "db0d7c12eb180650b9a1beffbd9985c24c8f7fb3c1a8b4eaf3221ea1ab18ad2f",
+      "backTranslation": {
+        "line": "I've got this (showing the problem). Do you have any medicine for it?",
+        "replies": ["Yes. Take this one.", "You should go and see a doctor."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "medium-spicy": [
@@ -14009,6 +14391,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "ab4c41e2dffec3c9ebc5be847e4a8715673c6b0d91a3924105817ed89e9e17e8",
+      "backTranslation": {
+        "line": "No, that's all right, thank you. (politely declining)",
+        "replies": ["OK.", "You can have a look first. / Feel free to look around."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "no-worries": [
@@ -14567,6 +14968,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "e20a6c88d12ac07435e25302995c0e45f376b7f13d59404e26b1e13c7399f4a7",
+      "backTranslation": {
+        "line": "Not yet. I'm hungry now.",
+        "replies": ["Come and eat, then.", "What would you like to have? / What shall we have?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "of-course": [
@@ -14691,6 +15111,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "a45934f93fbd4a104387e422584fffd54e4eb6a9d4bc4e2e005a4850711aeb4c",
+      "backTranslation": {
+        "line": "Sure, go ahead. / Of course, no problem.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "on-holiday": [
@@ -15118,6 +15557,153 @@
       "date": "2026-12-26"
     }
   ],
+  "order-gai-yang": [
+    {
+      "textHash": "f423af04ef1b9483365d2514ad3590eb479fe64a4b259d52e71a1c72ff7e53b2",
+      "backTranslation": {
+        "line": "Grilled chicken, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-green-curry-beef": [
+    {
+      "textHash": "9ef73aaba324905f85cc1aa2635d6902efde481cb7a7b1c9a94bef135184bfff",
+      "backTranslation": {
+        "line": "Green curry with beef, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Brevity: at a stall, people commonly drop the word for 'curry' and say only the 'green sweet' part plus the meat. That shorter order is just as respectful with the polite particle. The full name is also correct and natural."
+      ],
+      "better": "เขียวหวานเนื้อครับ",
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "a28baabcbaa88586981f1757d34b3e68e6abbdda9ebeb2b1310881322a31e584",
+      "backTranslation": {
+        "line": "Green curry with beef, please. (just the short name of the dish, heard as an order)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-green-curry-chicken": [
+    {
+      "textHash": "0c7a8cb362213881b4deb129fec7d307bc474798efaa352b59bdeccf329eb713",
+      "backTranslation": {
+        "line": "Green curry with chicken, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Brevity: at a stall, people commonly drop the word for 'curry' and say only the 'green sweet' part plus the meat. That shorter order is just as respectful with the polite particle. The full name is also correct and natural."
+      ],
+      "better": "เขียวหวานไก่ครับ",
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "8ff0ba2a0c61442f94817b6f8369db7a787070ed109a98efdd74c528b7c3a3e1",
+      "backTranslation": {
+        "line": "Green curry with chicken, please. (just the short name of the dish, heard as an order)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-green-curry-pork": [
+    {
+      "textHash": "9164acaaeeae9bd3732478f815115682e9faa51f1f48080c601c55f17655266e",
+      "backTranslation": {
+        "line": "Green curry with pork, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Brevity: at a stall, people commonly drop the word for 'curry' and say only the 'green sweet' part plus the meat. That shorter order is just as respectful with the polite particle. The full name is also correct and natural."
+      ],
+      "better": "เขียวหวานหมูครับ",
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "81fecc04b9a59d83869f21672eead84147efb83a0d8c941a4dabec1268d92299",
+      "backTranslation": {
+        "line": "Green curry with pork, please. (just the short name of the dish, heard as an order)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
   "order-holy-basil": [
     {
       "textHash": "dc9f44c50121c3477d13a978f0bc5e1bbe1675e30adb72ddaf3ae29aa8c4fc53",
@@ -15156,6 +15742,590 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    }
+  ],
+  "order-khao-man-gai": [
+    {
+      "textHash": "bac7a2d61619b9ef2af4e5907b6f9649acf4b3b6e84021df152ed08aa04e5a53",
+      "backTranslation": {
+        "line": "Chicken rice (khao man gai: chicken with rice cooked in chicken fat), please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-khao-pad-chicken": [
+    {
+      "textHash": "b0beab0c972ddb2761ef25e0b1cc8745ad3383707176daec9268bb0f3e16d67d",
+      "backTranslation": {
+        "line": "Fried rice with chicken, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "39247f17d1d4b96919d2589ac70a668d8e7f146a56dc934b77dfe606b2ea1af7",
+      "backTranslation": {
+        "line": "Chicken fried rice, please. (just the name of the dish, heard as an order)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-khao-pad-pork": [
+    {
+      "textHash": "f41e0f85dde417790104455ebf2374bb84c3e52a06c5c6a1d43604fe63fcc525",
+      "backTranslation": {
+        "line": "Fried rice with pork, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "521c38e6ea39794bb717596dd4705e14fb7b1b22ddeaf73bdee88feaf0760541",
+      "backTranslation": {
+        "line": "Pork fried rice, please. (just the name of the dish, heard as an order)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-khao-pad-seafood": [
+    {
+      "textHash": "9060f1b24027b691705942f2496c7f5a309e095d8223c5cb405978abe1f18e7a",
+      "backTranslation": {
+        "line": "Fried rice with seafood, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "7a76865c2c40a363dcde6d55f17c29f94eb6b8eca133a5aec57fe86cc4442b89",
+      "backTranslation": {
+        "line": "Seafood fried rice, please. (just the name of the dish, heard as an order; the word for seafood is literally 'sea')",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-khao-pad-shrimp": [
+    {
+      "textHash": "e93810e91e86e9b7ff4883805e8568438aaaba9a5142decb93fbc7de09e9f0ac",
+      "backTranslation": {
+        "line": "Fried rice with shrimp, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "eef05c72d5dccb5b90688169636f8a655cd7c3d8aea75fcfdc0811f424154d67",
+      "backTranslation": {
+        "line": "Fried rice with shrimp, please. (just the name of the dish, heard as an order)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-khao-soi-beef": [
+    {
+      "textHash": "7043fab22d1ccaba14be85fb00747ad2c3fe924cc8f2d610c4831f817bf42c10",
+      "backTranslation": {
+        "line": "Khao soi with beef, please. (northern Thai curry noodle soup)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-khao-soi-chicken": [
+    {
+      "textHash": "54ac93e39ee7d9b03a8532bd2e8ed9156e2ffc667daf5d92470ce1a7d443fcb8",
+      "backTranslation": {
+        "line": "Khao soi with chicken, please. (northern Thai curry noodle soup)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-kra-pao-beef": [
+    {
+      "textHash": "0f04be2d0e28c57add00713a1f464d538ffa693d4e318c928050b29bc2adceb1",
+      "backTranslation": {
+        "line": "Stir-fried holy basil with beef, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-kra-pao-chicken": [
+    {
+      "textHash": "5aa52093d70b17734ce5b17859acedbc177f10002c7049c275cd00a20b2774fd",
+      "backTranslation": {
+        "line": "Stir-fried holy basil with chicken, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-kra-pao-crispy-pork": [
+    {
+      "textHash": "884645d7856f2f233d8bc1735597863a2876236b8f331e48e0faf4cbb91b0fc0",
+      "backTranslation": {
+        "line": "Stir-fried holy basil with crispy pork, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-kra-pao-minced-pork": [
+    {
+      "textHash": "d79c4d3553e87388b57c5ad9a724a975371ee49c95afab5af8608f3d9339b360",
+      "backTranslation": {
+        "line": "Stir-fried holy basil with minced pork, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-kra-pao-shrimp": [
+    {
+      "textHash": "d4ffe5983cdf0e3c52164890b076928df6d759338432cdea559e04ef67758704",
+      "backTranslation": {
+        "line": "Stir-fried holy basil with shrimp, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-see-ew-beef": [
+    {
+      "textHash": "7d5f42a6a99026d9ee31b9c7e2d3c665a87f3a5075fdb9444cdef0e6533b5d4e",
+      "backTranslation": {
+        "line": "Pad see ew with beef, please. (noodles stir-fried with soy sauce)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-see-ew-chicken": [
+    {
+      "textHash": "9ed25d354495363cfe6c03d318c9db2829acc770ffa7c8d7820772f6b2b47f33",
+      "backTranslation": {
+        "line": "Pad see ew with chicken, please. (noodles stir-fried with soy sauce)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-see-ew-pork": [
+    {
+      "textHash": "918d99a02648279104617620be7f531c3c5b8931edd8dd7cc7c2ae8724287af2",
+      "backTranslation": {
+        "line": "Pad see ew with pork, please. (noodles stir-fried with soy sauce)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-see-ew-shrimp": [
+    {
+      "textHash": "e970e31df1cbc28f73408c2254b22cfe0401719ba8406b7bac98337e449de9c0",
+      "backTranslation": {
+        "line": "Pad see ew with shrimp, please. (noodles stir-fried with soy sauce)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-thai-chicken": [
+    {
+      "textHash": "3fff2bada61bd2563bab183c2da481bd2bac2a1ad2b208f0e8573a89c7aa2e30",
+      "backTranslation": {
+        "line": "Pad thai with chicken, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-thai-fresh-shrimp": [
+    {
+      "textHash": "66ee9ed91bada0e1ddedb6e076a2e9c60e5c40ebdda5810c2647e777a6388026",
+      "backTranslation": {
+        "line": "Pad thai with fresh shrimp, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-thai-plain": [
+    {
+      "textHash": "c476c81b542ece08b023958218edc546a32008626bea4878b56b13a9d0b16c28",
+      "backTranslation": {
+        "line": "Regular (plain, ordinary) pad thai, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "Consistency: the meaning on the card adds 'usually with dried shrimp', but the Thai says only 'plain pad thai' and the Word Meanings have no shrimp. The addition is background about the dish and belongs in a tip, not in the meaning."
+      ],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-thai-seafood": [
+    {
+      "textHash": "009db05ffb9f97149e94fd1de3f6160561b8cbfaa1d28dd6e69502d810e2887f",
+      "backTranslation": {
+        "line": "Pad thai with seafood, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-som-tam": [
+    {
+      "textHash": "76c95ddc4b7d4b7d5d9dca282260d6fda439bd708b56b7d847b055b599573b40",
+      "backTranslation": {
+        "line": "Thai-style papaya salad (som tam Thai), please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Brevity: at a papaya salad stall, people commonly drop the first syllable of the dish name and say only the 'pounded' part plus 'Thai'. That shorter order is just as respectful with the polite particle. The full name is also correct and natural."
+      ],
+      "better": "ตำไทยครับ",
+      "date": "2026-12-27"
+    }
+  ],
+  "order-tom-yum-chicken": [
+    {
+      "textHash": "06ada1d4df2f1a7048603657c7ae125a813be1ebca13baed1fe84e0c815edd2d",
+      "backTranslation": {
+        "line": "Tom yum with chicken, please. (hot and sour soup)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-tom-yum-seafood": [
+    {
+      "textHash": "7da1b23da15fa083e9d7afc17ed43d0f77e98939e0a2b9e5fc66a4e3c666abfe",
+      "backTranslation": {
+        "line": "Tom yum with seafood, please. (hot and sour soup)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-tom-yum-shrimp": [
+    {
+      "textHash": "7841eff859ad1a1a2f23d63e8cdea5a86e39758920150b6e95a7eb387560605a",
+      "backTranslation": {
+        "line": "Tom yum with shrimp (tom yum goong), please. (hot and sour soup)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "other-colours": [
@@ -15586,6 +16756,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "4d046ee8afc6960029e49fa9b8c45c1001df04a78859a950987f8de8d2b03e1d",
+      "backTranslation": {
+        "line": "Can I scan? (to pay by QR code)",
+        "replies": ["You can scan right here.", "We only take cash."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "pay-cash": [
@@ -16276,6 +17465,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "8f9e3bb59dfc3db1b5e0bdcb3a38f338b1ddc74fd95024838f9f7d3f748e5dba",
+      "backTranslation": {
+        "line": "It's absolutely delicious!",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "receipt-please": [
@@ -18413,6 +19621,25 @@
       ],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "6ece095bda7f1a105363df9a2e2a5e7ebe22aa7018cd9add3047c8a5d45f5f32",
+      "backTranslation": {
+        "line": "Did you sleep well?",
+        "replies": ["I slept very well.", "I didn't sleep very soundly."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "smells-so-good": [
@@ -18621,6 +19848,25 @@
       ],
       "better": "วันนี้ร้อนจังเลยครับ",
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "6c5fa8457415ac384cff96383d01e68db1f877bc0c12597b20f48a574a15170a",
+      "backTranslation": {
+        "line": "It's so hot today.",
+        "replies": ["I know, right? It's really hot.", "It'll probably rain soon."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "softer-please": [
@@ -19662,6 +20908,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "c45c3668f2507ca130129220f21123129cb5ddcf4057566ad1e3effdacc5a6c9",
+      "backTranslation": {
+        "line": "I'm studying. / I'm still a student.",
+        "replies": ["What are you studying?", "What year are you in?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "suits-you": [
@@ -19787,6 +21052,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "dffe52bbc6a62c18704c5a0694716455c6881a916eae1d8a2b4ddaf4bc47164f",
+      "backTranslation": {
+        "line": "Two people. / A table for two.",
+        "replies": ["Two people, right?", "Sit anywhere you like."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "take-care": [
@@ -19920,6 +21204,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "a6fb573928152a525cd994d600937495953717ea619c21e3537501843e98f228",
+      "backTranslation": {
+        "line": "Have a safe trip.",
+        "replies": ["See you when you're back.", "Thanks. Take care of yourself too."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "take-my-seat": [
@@ -20373,6 +21676,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "31aaf4c86169e048dcc9e2ea8caa36e2d1dccf8eabf80389407fbc918f880950",
+      "backTranslation": {
+        "line": "Thank you so much.",
+        "replies": ["You're welcome. / No problem.", "If you need anything, just tell me any time."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "that-hurts": [
@@ -20577,6 +21899,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "6fe656e46cd8019111701fe1b084bf39caf3f7112be7b68cb04301e899ccab67",
+      "backTranslation": {
+        "line": "Yes, that's right.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "the-red-one": [
@@ -20735,6 +22076,69 @@
       ],
       "better": "สามวันแล้วครับ",
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "a23729918e1ebdf137cd869acafc685cf743f79dd6eda05ac37e58a301b3081a",
+      "backTranslation": {
+        "line": "Three days. (polite, male speaker)",
+        "replies": [
+          "You speak really well! (polite, male speaker)",
+          "Do you like Thailand? (polite, male speaker)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "b49996d94418e5f641e9e4dfd59b6b75596fd9193dcceda284b862215d6a2a19",
+      "backTranslation": {
+        "line": "Three days.",
+        "replies": ["Do you like Thailand?", "You speak really well!"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "81f611290774ba38e823b2f913e5e8d4cb494bacdb3556b4f8105abb0dd96d80",
+      "backTranslation": {
+        "line": "Three days. (polite, male speaker; said alone it is just a length of time, with nothing to say what the three days refer to)",
+        "replies": ["You speak really well!", "Do you like Thailand?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "Reply 1 (You speak really well!) is a common compliment to a foreigner, but it does not pick up the three days. It would fit after almost any line. A reaction to the short stay, such as only three days and you already speak this well, would answer the line better.",
+        "Minor point on the tip: the question how many days can also ask how long somebody will stay in total. The tip does not say that this short answer fits both questions and that only the question makes clear which one is meant."
+      ],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "ticket-to-chiang-mai": [
@@ -20935,6 +22339,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "3417870688aaa89221479a8797e2884a337c7b6b9ff9fed969d2f31f517fe990",
+      "backTranslation": {
+        "line": "Please take me to the hospital.",
+        "replies": ["Which hospital?", "Quick, get in the car right away."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "to-this-place": [
@@ -23798,6 +25221,25 @@
       ],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "b626c40e47426e55fa579004cbb560a605d4454946aebabee94a2cba8f7dfbb0",
+      "backTranslation": {
+        "line": "What time? (it could also be heard as \"What time is it?\", depending on the situation)",
+        "replies": ["Any time is fine."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "what-time-close": [
@@ -23989,6 +25431,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "f746852791c05552cfad597df6953a34f761bd7c518afabef38a7d8d728a2e2c",
+      "backTranslation": {
+        "line": "What is this? / What's this one?",
+        "replies": ["Ginger tea.", "Green curry."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "whats-this-in-thai": [
@@ -24661,6 +26122,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "c01193ed00bdd1b6016f65a118dec2e712fe281bb405bb1d9ee324412cf60852",
+      "backTranslation": {
+        "line": "Where is the toilet?",
+        "replies": [
+          "It's on the second floor. (the floor numbered 2)",
+          "Go straight, then turn right."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "which-bus-old-town": [
@@ -35936,6 +37419,25 @@
       ],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "d26714e59458a9432ff1b56afdb0e64fde1b458aa6946f2ce4c1d20ec2ade0b0",
+      "backTranslation": {
+        "line": "Yes, I'll have it. / Yes, I want it.",
+        "replies": ["Sure. / OK.", "Here you go."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "you-can-do-it": [
