@@ -21,7 +21,7 @@ export const stallDrinks = [
     slug: "mango-smoothie",
     name: "A mango smoothie",
     meaning: "One mango smoothie, please.",
-    baht: [30, 50],
+    baht: [50, 60, 70],
   },
 ] as const;
 
@@ -79,7 +79,10 @@ export const stallReplies = {
   moreSlowly: { to: "speak-slowly", meaning: "I'll speak slower." },
 } as const;
 
-/** What a drink can cost, in baht. The seller names one price in each talk, so the Learner has to listen. */
+/**
+ * What a drink can cost, in baht. The seller names one price in each talk, so the Learner has to listen. A price
+ * without a recording is left out, and so is its place in the list of a drink.
+ */
 export const stallPrices = [
   { baht: 20, to: "how-much", meaning: "Twenty baht." },
   { baht: 30, to: "check-bill", meaning: "Thirty baht." },
