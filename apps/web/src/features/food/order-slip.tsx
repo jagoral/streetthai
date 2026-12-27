@@ -107,7 +107,7 @@ export function OrderSlip({
       className={cn(
         "order-slip relative shrink-0 text-card-foreground",
         isPhone
-          ? "z-10 -mx-4 px-4.5 pt-3 pb-5 [&_:is(button,input)]:scroll-mb-28 max-[359px]:-mx-2 max-[359px]:px-1.5"
+          ? "z-10 -mx-4 px-4.5 pt-3 pb-5 max-[359px]:-mx-2 max-[359px]:px-1.5"
           : "-mx-6 px-6 pt-2 pb-3 tall:pt-4 tall:pb-4",
       )}
     >

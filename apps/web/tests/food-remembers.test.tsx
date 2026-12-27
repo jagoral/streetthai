@@ -128,26 +128,33 @@ test("a wish that was turned off in one dish can be ended in every dish from the
   expect(cardOf("som-tam")).not.toContain("You ask for");
 });
 
-test("the keyboard reaches a line of the order without a hint or the vendor button over it", async () => {
-  await page.viewport(320, 568);
+test.each([
+  [320, 568],
+  [640, 400],
+])("at %i x %i nothing covers what the keyboard reaches on a dish", async (width, height) => {
+  await page.viewport(width, height);
   await openDish("Pad kra pao");
   await wish("Less spicy").click();
-  const hint = page.getByRole("button", { name: "Show the new line: A bit less spicy, please." });
-  await expect.element(hint).toBeVisible();
-  for (
-    let tabs = 0;
-    tabs < 12 && document.activeElement !== everyDish("less spicy").element();
-    tabs++
-  )
+  await expect.element(page.getByRole("button", { name: /^Show the new line/ })).toBeVisible();
+  const last = page.getByRole("button", { name: "A longer way to say it" }).element();
+  const covered: string[] = [];
+  let reached = 0;
+  while (document.activeElement !== last && reached < 20) {
     await userEvent.keyboard("{Tab}");
-  await expect.element(everyDish("less spicy")).toHaveFocus();
-  expect(document.querySelector('[data-slot="new-line-below"]')?.checkVisibility() ?? false).toBe(
-    false,
-  );
-  const foot = document.querySelector('[data-slot="screen-footer"]')?.getBoundingClientRect().top;
-  expect(everyDish("less spicy").element().getBoundingClientRect().bottom).toBeLessThanOrEqual(
-    foot ?? 0,
-  );
+    reached += 1;
+    const focus = document.activeElement;
+    if (focus === null || focus.closest('[data-slot="screen-footer"]') !== null) continue;
+    const { bottom, left, right } = focus.getBoundingClientRect();
+    const isUnder = ["screen-footer", "new-line-below"].some((name) => {
+      const over = document.querySelector(`[data-slot="${name}"]`);
+      if (over?.checkVisibility() !== true) return false;
+      const box = over.getBoundingClientRect();
+      return bottom > box.top && left < box.right && right > box.left;
+    });
+    if (isUnder) covered.push(focus.getAttribute("aria-label") ?? focus.textContent);
+  }
+  expect(document.activeElement).toBe(last);
+  expect(covered).toEqual([]);
 });
 
 test("less spicy comes back after no chili was tried, and no chili needs no reason", async () => {

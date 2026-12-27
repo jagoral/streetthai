@@ -129,14 +129,16 @@ export function DishScreen({
             </div>
           </div>
           <LivingPlate dish={dish} {...said.plateOf(slug)} className="dish-plate-phone" />
-          <AddToOrder
-            changes={said.changes}
-            chosen={chosen}
-            onToggle={(change) => {
-              said.toggle(change.id);
-              sound.stop();
-            }}
-          />
+          <div className="[&_button]:scroll-mb-36">
+            <AddToOrder
+              changes={said.changes}
+              chosen={chosen}
+              onToggle={(change) => {
+                said.toggle(change.id);
+                sound.stop();
+              }}
+            />
+          </div>
         </div>
       }
       footerClassName="z-20 bg-background before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-4 before:bg-linear-to-t before:from-background before:to-transparent pt-2 pb-[max(20px,env(safe-area-inset-bottom,0px))] compact:pb-[max(12px,env(safe-area-inset-bottom,0px))] short:pt-1.5 short:pb-[max(8px,env(safe-area-inset-bottom,0px))]"
@@ -150,7 +152,7 @@ export function DishScreen({
       <div
         data-settled={settled}
         className={cn(
-          "dish-body flex flex-1 flex-col px-6 pt-3 max-[359px]:px-4 compact:pt-2",
+          "dish-body flex flex-1 flex-col [&_:is(a,button,input)]:scroll-mb-36 px-6 pt-3 max-[359px]:px-4 compact:pt-2",
           hiddenForFood,
         )}
       >
