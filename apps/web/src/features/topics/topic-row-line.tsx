@@ -1,5 +1,5 @@
 import type { TopicSummary, Voice } from "@streetthai/content";
-import { Tick } from "../steps/step-player.tsx";
+import { Tick } from "../../components/tick.tsx";
 import { LineStrokes, type StrokeLook } from "./line-strokes.tsx";
 import type { TopicProgress } from "./opened-phrases.ts";
 import { phrasesIn } from "./topic-words.ts";

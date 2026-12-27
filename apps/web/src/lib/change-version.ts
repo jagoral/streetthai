@@ -1,4 +1,5 @@
 import type { RouterHistory } from "@tanstack/react-router";
+import type { openInNewestVersion } from "./open-in-newest-version.ts";
 import { isTab } from "./screen-change.ts";
 
 /** What the change of versions asks of the app and the browser. */
@@ -26,6 +27,10 @@ export interface Surroundings {
   /** The text field the Learner is in, whose text a full load would lose. */
   readonly openField: () => Element | null;
   readonly reload: () => void;
+  /** Tells once of the first tap or key on this page. */
+  readonly onFirstTouch: (tell: () => void) => void;
+  /** Loads the part for a page that nobody has touched, once the page has loaded and can be used. */
+  readonly loadOpening: () => Promise<typeof openInNewestVersion>;
 }
 
 /**
@@ -40,6 +45,8 @@ export interface Surroundings {
  * that is gone loads the page that the Learner is on the way to, when the server answers. Each such load needs
  * a move of the Learner before it, so there is no circle. A page that was just loaded anew and still misses a
  * file shows the error, and the router does not load it once more.
+ *
+ * On a page that nobody has touched yet there is nothing to lose, so `openInNewestVersion` changes it at once.
  */
 export function changeVersionCalmly(history: RouterHistory, surroundings: Surroundings): void {
   const { isSounding, openWindow, openField } = surroundings;
@@ -91,6 +98,20 @@ export function changeVersionCalmly(history: RouterHistory, surroundings: Surrou
   surroundings.onTakeover(() => {
     isWaiting = true;
   });
+  let isTouched = false;
+  surroundings.onFirstTouch(() => {
+    isTouched = true;
+  });
+  void surroundings.loadOpening().then(
+    (openInNewest) =>
+      openInNewest(history, {
+        isWaiting: () => isWaiting,
+        isTouched,
+        isInUse: () => isSounding() || openWindow() !== null || openField() !== null,
+        change,
+      }),
+    () => {},
+  );
 }
 
 /** Whether the app is asking the server for the new version just now. */
@@ -143,6 +164,17 @@ export function createSurroundings(
         if (tell()) event.preventDefault();
       }),
     reload: () => window.location.reload(),
+    onFirstTouch: (tell) => {
+      for (const type of ["pointerdown", "keydown"]) {
+        window.addEventListener(type, tell, { capture: true, once: true });
+      }
+    },
+    loadOpening: async () => {
+      if (document.readyState !== "complete") {
+        await new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
+      }
+      return (await import("./open-in-newest-version.ts")).openInNewestVersion;
+    },
   };
 }
 

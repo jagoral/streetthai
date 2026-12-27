@@ -6,9 +6,8 @@ export interface PoliteQuestionProps {
 }
 
 /**
- * Asks on Home of a desktop for the polite word, while the Learner has never chosen one. None of the two is
- * marked, because Home only stands with kráp until somebody says so. After the choice it is gone; Settings and the
- * page of a phrase change the word later.
+ * Asks for the polite word, while the Learner has never chosen one. None of the two is marked, because the app
+ * only stands with kráp until somebody says so. After the choice it goes; Settings changes the word later.
  */
 export function PoliteQuestion({ onChoose }: PoliteQuestionProps) {
   return (
