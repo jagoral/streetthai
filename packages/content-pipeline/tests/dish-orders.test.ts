@@ -13,9 +13,11 @@ const saidAs: Readonly<Record<DishMeat, readonly string[]>> = {
   "crispy-pork": ["pork crispy"],
   chicken: ["chicken"],
   beef: ["beef"],
-  shrimp: ["shrimp", "shrimp fresh"],
+  shrimp: ["shrimp", "shrimp fresh", "chopped shrimp"],
   seafood: ["seafood"],
-  plain: ["plain"],
+  duck: ["duck"],
+  "salted-fish": ["fish salty"],
+  plain: ["plain", ""],
 };
 
 test("the choice of a short order is exactly the words of its line that name the meat", () => {

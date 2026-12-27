@@ -50,6 +50,14 @@
   "mango-smoothie": {
     "line": "มะม่วง=má:h-mûang:f ปั่น=bpàn:l หนึ่ง=nʉ̀ng:l แก้ว=gɛ̂ɛo:f *"
   },
+  "order-boat-noodles-beef": {
+    "meaning": "Thin noodles in nam tok soup with beef",
+    "line": "เส้นเล็ก=sên:f-lék:h=thin_noodles น้ำตก=nám:h-dtòk:l=waterfall เนื้อ=nʉ́a:h=beef *"
+  },
+  "order-boat-noodles-pork": {
+    "meaning": "Thin noodles in nam tok soup with pork",
+    "line": "เส้นเล็ก=sên:f-lék:h=thin_noodles น้ำตก=nám:h-dtòk:l=waterfall หมู=mǔu:r=pork *"
+  },
   "order-gai-yang": {
     "meaning": "Grilled chicken",
     "line": "ไก่=gài:l=chicken ย่าง=yâang:f=grilled *"
@@ -66,9 +74,49 @@
     "meaning": "Green curry with pork",
     "line": "เขียวหวาน=kǐao:r-wǎan:r=green_curry หมู=mǔu:r=pork *"
   },
+  "order-hoi-tod": {
+    "meaning": "Hoi tod",
+    "line": "หอยทอด=hɔ̌ɔi:r-tɔ̂ɔt:f=fried_mussels *"
+  },
+  "order-jok-chicken": {
+    "meaning": "Jok with chicken",
+    "line": "โจ๊ก=jóok:h=rice_porridge ไก่=gài:l=chicken *"
+  },
+  "order-jok-pork": {
+    "meaning": "Jok with pork",
+    "line": "โจ๊ก=jóok:h=rice_porridge หมู=mǔu:r=pork *"
+  },
+  "order-kana-crispy-pork": {
+    "meaning": "Kana with crispy pork",
+    "line": "คะน้า=ká:h-náa:h=Chinese_kale หมู=mǔu:r=pork กรอบ=grɔ̀ɔp:l=crispy *"
+  },
+  "order-kana-salted-fish": {
+    "meaning": "Kana with salted fish",
+    "line": "คะน้า=ká:h-náa:h=Chinese_kale ปลา=bplaa:m=fish เค็ม=kem:m=salty *"
+  },
+  "order-khao-kai-jiao-chopped-shrimp": {
+    "meaning": "Khao kai jiao with chopped shrimp",
+    "line": "ข้าว=kâao:f=rice ไข่เจียว=kài:l-jiao:m=omelette กุ้งสับ=gûng:f-sàp:l=chopped_shrimp *"
+  },
+  "order-khao-kai-jiao-minced-pork": {
+    "meaning": "Khao kai jiao with minced pork",
+    "line": "ข้าว=kâao:f=rice ไข่เจียว=kài:l-jiao:m=omelette หมูสับ=mǔu:r-sàp:l=minced_pork *"
+  },
+  "order-khao-kai-jiao-plain": {
+    "meaning": "Plain khao kai jiao",
+    "line": "ข้าว=kâao:f=rice ไข่เจียว=kài:l-jiao:m=omelette *"
+  },
+  "order-khao-kha-moo": {
+    "meaning": "Khao kha moo",
+    "line": "ข้าว=kâao:f=rice ขา=kǎa:r=leg หมู=mǔu:r=pork *"
+  },
   "order-khao-man-gai": {
     "meaning": "Khao man gai",
     "line": "ข้าว=kâao:f=rice มัน=man:m=oily ไก่=gài:l=chicken *"
+  },
+  "order-khao-mok-gai": {
+    "meaning": "Khao mok gai",
+    "line": "ข้าวหมก=kâao:f-mòk:l=spiced_rice ไก่=gài:l=chicken *"
   },
   "order-khao-pad-chicken": {
     "meaning": "Khao pad with chicken",
@@ -94,6 +142,42 @@
     "meaning": "Khao soi with chicken",
     "line": "ข้าวซอย=kâao:f-sɔɔi:m=khao_soi ไก่=gài:l=chicken *"
   },
+  "order-larb-chicken": {
+    "meaning": "Larb with chicken",
+    "line": "ลาบ=lâap:f=minced_meat_salad ไก่=gài:l=chicken *"
+  },
+  "order-larb-duck": {
+    "meaning": "Larb with duck",
+    "line": "ลาบ=lâap:f=minced_meat_salad เป็ด=bpèt:l=duck *"
+  },
+  "order-larb-pork": {
+    "meaning": "Larb with pork",
+    "line": "ลาบ=lâap:f=minced_meat_salad หมู=mǔu:r=pork *"
+  },
+  "order-mango-smoothie": {
+    "meaning": "Mango smoothie",
+    "line": "มะม่วง=má:h-mûang:f=mango ปั่น=bpàn:l=blended *"
+  },
+  "order-mango-sticky-rice": {
+    "meaning": "Mango sticky rice",
+    "line": "ข้าว=kâao:f=rice เหนียว=nǐao:r=sticky มะม่วง=má:h-mûang:f=mango *"
+  },
+  "order-massaman-curry-beef": {
+    "meaning": "Massaman curry with beef",
+    "line": "มัสมั่น=mát:h-sà:l-màn:l=massaman เนื้อ=nʉ́a:h=beef *"
+  },
+  "order-massaman-curry-chicken": {
+    "meaning": "Massaman curry with chicken",
+    "line": "มัสมั่น=mát:h-sà:l-màn:l=massaman ไก่=gài:l=chicken *"
+  },
+  "order-nam-tok-beef": {
+    "meaning": "Nam tok with beef",
+    "line": "น้ำตก=nám:h-dtòk:l=waterfall เนื้อ=nʉ́a:h=beef *"
+  },
+  "order-nam-tok-pork": {
+    "meaning": "Nam tok with pork",
+    "line": "น้ำตก=nám:h-dtòk:l=waterfall หมู=mǔu:r=pork *"
+  },
   "order-pad-kra-pao-beef": {
     "meaning": "Pad kra pao with beef",
     "line": "กะเพรา=gà:l-prao:m=holy_basil เนื้อ=nʉ́a:h=beef *"
@@ -113,6 +197,10 @@
   "order-pad-kra-pao-shrimp": {
     "meaning": "Pad kra pao with shrimp",
     "line": "กะเพรา=gà:l-prao:m=holy_basil กุ้ง=gûng:f=shrimp *"
+  },
+  "order-pad-pak-boong": {
+    "meaning": "Pad pak boong",
+    "line": "ผัด=pàt:l=stir_fry ผักบุ้ง=pàk:l-bûng:f=morning_glory *"
   },
   "order-pad-see-ew-beef": {
     "meaning": "Pad see ew with beef",
@@ -146,13 +234,65 @@
     "meaning": "Pad thai with seafood",
     "line": "ผัดไทย=pàt:l-tai:m=pad_thai ทะเล=tá:h-lee:m=seafood *"
   },
+  "order-panang-curry-beef": {
+    "meaning": "Panang curry with beef",
+    "line": "พะแนง=pá:h-nɛɛng:m=panang เนื้อ=nʉ́a:h=beef *"
+  },
+  "order-panang-curry-chicken": {
+    "meaning": "Panang curry with chicken",
+    "line": "พะแนง=pá:h-nɛɛng:m=panang ไก่=gài:l=chicken *"
+  },
+  "order-panang-curry-pork": {
+    "meaning": "Panang curry with pork",
+    "line": "พะแนง=pá:h-nɛɛng:m=panang หมู=mǔu:r=pork *"
+  },
+  "order-rad-na-chicken": {
+    "meaning": "Rad na with chicken",
+    "line": "ราดหน้า=râat:f-nâa:f=gravy_on_top ไก่=gài:l=chicken *"
+  },
+  "order-rad-na-pork": {
+    "meaning": "Rad na with pork",
+    "line": "ราดหน้า=râat:f-nâa:f=gravy_on_top หมู=mǔu:r=pork *"
+  },
+  "order-rad-na-seafood": {
+    "meaning": "Rad na with seafood",
+    "line": "ราดหน้า=râat:f-nâa:f=gravy_on_top ทะเล=tá:h-lee:m=seafood *"
+  },
+  "order-rad-na-shrimp": {
+    "meaning": "Rad na with shrimp",
+    "line": "ราดหน้า=râat:f-nâa:f=gravy_on_top กุ้ง=gûng:f=shrimp *"
+  },
   "order-som-tam": {
     "meaning": "Som tam Thai",
     "line": "ส้มตำ=sôm:f-dtam:m=papaya_salad ไทย=tai:m=Thai *"
   },
+  "order-thai-iced-tea": {
+    "meaning": "Thai iced tea",
+    "line": "ชา=chaa:m=tea เย็น=yen:m=iced *"
+  },
+  "order-tom-kha-chicken": {
+    "meaning": "Tom kha with chicken",
+    "line": "ต้ม=dtôm:f=boiled ข่า=kàa:l=galangal ไก่=gài:l=chicken *"
+  },
+  "order-tom-kha-seafood": {
+    "meaning": "Tom kha with seafood",
+    "line": "ต้ม=dtôm:f=boiled ข่า=kàa:l=galangal ทะเล=tá:h-lee:m=seafood *"
+  },
+  "order-tom-kha-shrimp": {
+    "meaning": "Tom kha with shrimp",
+    "line": "ต้ม=dtôm:f=boiled ข่า=kàa:l=galangal กุ้ง=gûng:f=shrimp *"
+  },
   "order-tom-yum-chicken": {
     "meaning": "Tom yum with chicken",
     "line": "ต้มยำ=dtôm:f-yam:m=tom_yum ไก่=gài:l=chicken *"
+  },
+  "order-tom-yum-noodles-pork": {
+    "meaning": "Thin tom yum noodles with pork",
+    "line": "เส้นเล็ก=sên:f-lék:h=thin_noodles ต้มยำ=dtôm:f-yam:m=tom_yum หมู=mǔu:r=pork *"
+  },
+  "order-tom-yum-noodles-seafood": {
+    "meaning": "Thin tom yum noodles with seafood",
+    "line": "เส้นเล็ก=sên:f-lék:h=thin_noodles ต้มยำ=dtôm:f-yam:m=tom_yum ทะเล=tá:h-lee:m=seafood *"
   },
   "order-tom-yum-seafood": {
     "meaning": "Tom yum with seafood",
