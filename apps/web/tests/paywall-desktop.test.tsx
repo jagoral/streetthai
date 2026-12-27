@@ -32,6 +32,7 @@ describe("the offer of a locked phrase", () => {
       "$19.99 once, tax included. Never renews.",
       "34 more phrases, in a male and a female voice. Both are AI voices for now.",
       "Replies you may hear back to 34 of them",
+      "Some of these phrases come back for practice, as the free ones do.",
       "20 more sets of words, and 5 more sentences to build",
       "Always free: 15 phrases with their replies, 7 sets of words, 3 sentences to build, 6 dishes, “Listen to prices”, “Listen to answers” with the free phrases, “How to read the sounds” and the first conversation.",
       "After 90 days: everything under “You get” locks. Nothing else changes, and you can extend before it ends or get a new one later.",

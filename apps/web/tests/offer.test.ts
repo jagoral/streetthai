@@ -63,6 +63,7 @@ test("the offer says all of it, and names only what is there", () => {
   expect(passLines(all).map(({ text }) => text)).toEqual([
     "328 more phrases, in a male and a female voice. Both are AI voices for now.",
     "Replies you may hear back to 310 of them",
+    "Some of these phrases come back for practice, as the free ones do.",
     "20 more sets of words, and 5 more sentences to build",
   ]);
   expect(alwaysFree(all)).toBe(
@@ -82,7 +83,7 @@ test("the offer says all of it, and names only what is there", () => {
     hasFirstConversation: false,
   };
   expect(passLines(few).at(-1)?.text).toBe("1 more sentence to build");
-  expect(passLines({ ...few, pass: { phrases: 1, wordSets: 0, buildUps: 0 } })).toHaveLength(2);
+  expect(passLines({ ...few, pass: { phrases: 1, wordSets: 0, buildUps: 0 } })).toHaveLength(3);
   expect(alwaysFree(few)).toBe("1 phrase with its replies and 1 set of words.");
 });
 
