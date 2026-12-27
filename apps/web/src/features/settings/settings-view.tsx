@@ -1,6 +1,6 @@
 import { helpTitle } from "./help-title.ts";
 import type { PhraseCard } from "@streetthai/content";
-import { Suspense, useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
@@ -22,6 +22,7 @@ import { signInRowDetail } from "../account/sign-in-copy.ts";
 import { SignInSteps } from "../account/sign-in-sheet.tsx";
 import type { SignIn } from "../account/use-sign-in.ts";
 import { useLearner } from "../learner/use-learner-voice.ts";
+import type { LeftProgress } from "./left-progress.ts";
 import { PoliteWordRow } from "./polite-word-sheet.tsx";
 import { ThemeChoice } from "./theme-choice.tsx";
 import {
@@ -43,6 +44,7 @@ export interface SettingsViewProps {
   readonly signIn: SignIn;
   readonly isSignInOpen: boolean;
   readonly onSignInOpenChange: (open: boolean) => void;
+  readonly leftProgress?: LeftProgress | undefined;
 }
 
 /**
@@ -70,6 +72,7 @@ function SettingsRows({
   signIn,
   isSignInOpen,
   onSignInOpenChange,
+  leftProgress,
 }: SettingsViewProps) {
   const { db } = useStreetThaiDb(connection);
   const session = useLearnerSession(billingApi.session);
@@ -104,6 +107,13 @@ function SettingsRows({
             />
           )}
         </li>
+        {session === null && leftProgress?.isThere() === true && (
+          <li>
+            <Suspense fallback={<div className="min-h-14" />}>
+              <RemoveProgressRow leftProgress={leftProgress} device="phone" />
+            </Suspense>
+          </li>
+        )}
         <li>
           <AccessRow access={access} now={clock.now()} focusReturn={focusReturn} />
         </li>
@@ -142,6 +152,10 @@ function SettingsRows({
     </>
   );
 }
+
+const RemoveProgressRow = lazy(async () => ({
+  default: (await import("./remove-progress.tsx")).RemoveProgressRow,
+}));
 
 interface AccessRowProps {
   readonly access: EntitlementView;

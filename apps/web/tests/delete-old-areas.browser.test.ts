@@ -14,6 +14,7 @@ import { createBrowserSessionStore } from "../src/billing/session-store.ts";
 import { holdArea, whileUnheld } from "../src/sync/area-hold.ts";
 import { createAreaRecord, onlyInTurn, recordKey } from "../src/sync/area-record.ts";
 import { deleteOldAreas } from "../src/sync/delete-old-areas.ts";
+import { createLeftProgress } from "../src/sync/left-progress.ts";
 import { ProgressServer } from "./progress-server.ts";
 
 const today = "2026-12-27";
@@ -250,6 +251,40 @@ test("progress of nobody cannot be removed, nor from a tab that is not in the cu
   expect(await removeLeftProgress(browser, session)).toBe(false);
   expect(localStorage.getItem(areaKey)).toBe(old);
   expect(localStorage.getItem(old + removedKey)).toBeNull();
+});
+
+test.each([
+  ["everything", undefined, true],
+  ["not the last phrase", "save", false],
+] as const)("Settings knows when the account holds %s", async (_, afterExchange, isAllSent) => {
+  await leaveBehind(old, afterExchange);
+  localStorage.setItem(areaKey, old);
+  const { browser, session } = openTab();
+  const { memoryBank, close } = await openDatabase(databaseBehind(old));
+  const record = createAreaRecord({
+    openStorage: browser.area.openStorage,
+    openMemoryBank: async () => memoryBank,
+    inTurn: inSavedTurn,
+    today: () => today,
+    newId,
+  });
+  const loads: (string | undefined)[] = [];
+  const left = createLeftProgress(
+    { ...browser, loadAnew: (address) => void loads.push(address) },
+    session,
+    record,
+  );
+  expect(left.isThere()).toBe(false);
+  session.write(null);
+
+  expect(left.isThere()).toBe(true);
+  expect(await left.isAllSent()).toBe(isAllSent);
+  await left.remove();
+  await close();
+
+  expect(loads).toEqual(["/"]);
+  await deleteAll();
+  expect(await leftOf(old)).toEqual(nothing);
 });
 
 test("somebody who signs in after the removal and before the deletion gets a new area", async () => {
