@@ -4,6 +4,7 @@ import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { beforeEach, expect, onTestFinished, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { foodLikesKey } from "../src/features/food/food-likes.ts";
 import { notEverything } from "../src/features/food/dish-words.ts";
 import { placesKey } from "../src/features/topics/places.ts";
 import { WordField } from "../src/features/words/word-field.tsx";
@@ -218,6 +219,23 @@ test.each([390, 1280])(
     await expect
       .element(page.getByRole("heading", { level: 2, name: /^Not spicy: \d+ dishes$/ }))
       .toBeVisible();
+  },
+);
+
+test.each([
+  ["spicy food", /^Spicy, \d+ dishes in Food$/, ["spicy"]],
+  ["menu", /^All dishes, \d+ in Food$/, []],
+])(
+  "for this visit the search for %s wins over the remembered taste, and does not change it",
+  async (searched, name, pressed) => {
+    const local = new Map([[foodLikesKey, "not-spicy chicken"]]);
+    const app = await open({ ...withPass, content: withDishes, local });
+    await field().fill(searched);
+    await page.getByRole("link", { name }).click();
+    await expect.poll(app.address).toBe("/food");
+    await expect.poll(pressedTastes).toEqual(pressed);
+    await expect.element(page.getByText(/^You like: chicken\./)).toBeVisible();
+    expect(local.get(foodLikesKey)).toBe("not-spicy chicken");
   },
 );
 
@@ -749,4 +767,9 @@ function foundHeights(): number[] {
   return [...document.querySelectorAll('button[aria-label$=", Fruit"]')].map(
     (word) => boxOf(word.closest("li") ?? word).height,
   );
+}
+
+function pressedTastes(): readonly string[] {
+  const pressed = document.querySelectorAll('[data-taste-choice][aria-pressed="true"]');
+  return [...pressed].map((button) => button.textContent.replace("×", "").trim().toLowerCase());
 }
