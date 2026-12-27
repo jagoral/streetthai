@@ -7477,6 +7477,32 @@
       "date": "2026-12-25"
     }
   ],
+  "fewer-noodles": [
+    {
+      "textHash": "9e2c9574d3295db33da8ef73743a3e3fd26ac0ff2f1089aab95a96b1e661adad",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เส้นน้อยครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "9e2c9574d3295db33da8ef73743a3e3fd26ac0ff2f1089aab95a96b1e661adad",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Less noodles / a small amount of noodles (polite). Natural everyday spoken Thai for ordering at a noodle stall.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
   "fill-it-up": [
     {
       "textHash": "5f86336f687ab6ed86f024bf37112ac2d8a72bbcc151f5741847f4a285cdb633",
@@ -18315,6 +18341,136 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "more-beef": [
+    {
+      "textHash": "976f1685820a3963f465460ab1404aa32a300675bc9c1bb3fe542355df33e299",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เพิ่มเนื้อครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "976f1685820a3963f465460ab1404aa32a300675bc9c1bb3fe542355df33e299",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Add beef / extra beef (polite). Natural everyday spoken Thai for ordering (in food contexts, เนื้อ means beef).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "more-chicken": [
+    {
+      "textHash": "5f6c4a7e6a422b94f4113e254a3601f256bd1824364f2dd5329f477a64389f30",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เพิ่มไก่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "5f6c4a7e6a422b94f4113e254a3601f256bd1824364f2dd5329f477a64389f30",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Add chicken / extra chicken (polite). Natural everyday spoken Thai for ordering.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "more-crispy-pork": [
+    {
+      "textHash": "25cec75b86e979188eefd747ebd22eaed263754d2a94a78d3f9c64b95e6680fe",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เพิ่มหมูกรอบครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "25cec75b86e979188eefd747ebd22eaed263754d2a94a78d3f9c64b95e6680fe",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Add crispy pork / extra crispy pork (polite). Natural everyday spoken Thai for ordering.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "more-minced-pork": [
+    {
+      "textHash": "7afb225fe859fd977f4d78fa5353c957be2a38fbeadc9eee31fabe682ccab07b",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เพิ่มหมูสับครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "7afb225fe859fd977f4d78fa5353c957be2a38fbeadc9eee31fabe682ccab07b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Add minced pork / extra minced pork (polite). Natural everyday spoken Thai for ordering.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "more-shrimp": [
+    {
+      "textHash": "fa6b115682beff1d8fe45930779e586a861026f1ca957eba1aba16de38b063ee",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เพิ่มกุ้งครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "fa6b115682beff1d8fe45930779e586a861026f1ca957eba1aba16de38b063ee",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Add shrimp / extra shrimp (polite). Natural everyday spoken Thai for ordering.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "more-vegetables": [
