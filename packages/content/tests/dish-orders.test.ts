@@ -40,9 +40,9 @@ test("no text of a short order promises that something is missing, and plain pad
   expect(
     texts.filter((text) => /\b(?:no|not|without|free|vegetarian|vegan)\b/iu.test(text)),
   ).toEqual([]);
-  const plain = texts.filter((text) => /\bplain\b/iu.test(text));
-  expect(plain).toHaveLength(2);
-  expect(plain.filter((text) => !text.includes("usually with dried shrimp"))).toEqual([]);
+  const plain = dishOrders["pad-thai"]?.orders.find(({ choice }) => choice?.meat === "plain");
+  expect(plain?.meaning).toBe("Plain pad thai, usually with dried shrimp");
+  expect(plain?.choice?.name).toBe("Plain, usually with dried shrimp");
 });
 
 const usualSom = "order-som-tam";

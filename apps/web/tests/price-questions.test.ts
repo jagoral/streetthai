@@ -4,28 +4,24 @@ import {
   askedAnew,
   canBeConfused,
   drillLength,
-  priceQuestions,
+  questionsInTurns,
 } from "../src/features/price-drill/price-questions.ts";
 import { isFirstSentence } from "../src/features/price-drill/bare-numbers.ts";
 import { committedDrillPrices, committedPrices } from "./committed-prices.ts";
 import { randomFrom, unmixed } from "./random-from.ts";
 
-test("each question plays the chosen voice's clip, and items without one are skipped", () => {
+test("the voices take turns, and a price without a clip in that voice is said in the other", () => {
   const prices = [price(95, "male"), price(1000), price(15000, "female"), price(22000, "male")];
-
-  const male = priceQuestions(prices, "male", unmixed);
-
-  expect(male.map(({ amount }) => amount)).toEqual([95, 22000]);
-  expect(male.map(({ clipUrl }) => clipUrl)).toEqual([
-    "/clips/95-male.mp3",
-    "/clips/22000-male.mp3",
-  ]);
-  expect(priceQuestions(prices, "female", unmixed).map(({ amount }) => amount)).toEqual([15000]);
+  const said = (first: Voice) =>
+    questionsInTurns(prices, first, unmixed).map(({ clipUrl }) => clipUrl);
+  const all = ["/clips/95-male.mp3", "/clips/15000-female.mp3", "/clips/22000-male.mp3"];
+  expect(said("male")).toEqual(all);
+  expect(said("female")).toEqual(all);
 });
 
 test("every run has another order inside each length, other wrong amounts, and other places", () => {
   const runs = Array.from({ length: 20 }, (_, seed) =>
-    priceQuestions(committedPrices, "male", randomFrom(seed + 1)),
+    questionsInTurns(committedPrices, "male", randomFrom(seed + 1)),
   );
   for (const run of runs) {
     const lengths = run.map(({ amount }) => `${amount}`.length);
@@ -50,7 +46,7 @@ test("a run opens with a number that Numbers has taught, then come tens, then te
   const groups = [[20], [40, 50, 60], [14, 15, 16], [21, 95]];
   const opened = new Set<string>();
   for (let seed = 1; seed <= 50; seed += 1) {
-    const run = priceQuestions(committedPrices, "male", randomFrom(seed));
+    const run = questionsInTurns(committedPrices, "male", randomFrom(seed));
     const short = run.map(({ amount }) => amount).filter((amount) => amount < 100);
     const places = short.map((amount) => groups.findIndex((group) => group.includes(amount)));
     expect(places).not.toContain(-1);
@@ -69,13 +65,13 @@ test("when a run leaves a price out, it is never the one that Numbers has taught
   expect(committedPrices.length).toBeGreaterThan(drillLength);
   for (let run = 1; run <= 100; run += 1) {
     const random = randomFrom(run * 20_000_003);
-    expect(priceQuestions(committedPrices, "male", random)[0]?.amount).toBe(20);
+    expect(questionsInTurns(committedPrices, "male", random)[0]?.amount).toBe(20);
   }
 });
 
 test("the taught number never stands beside two amounts of the same words", () => {
   for (let seed = 1; seed <= 200; seed += 1) {
-    const run = priceQuestions(committedPrices, "male", randomFrom(seed));
+    const run = questionsInTurns(committedPrices, "male", randomFrom(seed));
     const options = run.find(({ amount }) => amount === 20)?.options ?? [];
     for (const [teen, ten] of [
       [14, 40],
@@ -88,12 +84,12 @@ test("the taught number never stands beside two amounts of the same words", () =
 });
 
 test("the same random numbers give the same run", () => {
-  const [one, other] = [1, 2].map(() => priceQuestions(committedPrices, "male", randomFrom(5)));
+  const [one, other] = [1, 2].map(() => questionsInTurns(committedPrices, "male", randomFrom(5)));
   expect(one).toEqual(other);
 });
 
 test("two amounts of the same words in the other order always stand together", () => {
-  const run = priceQuestions(committedPrices, "male", randomFrom(9));
+  const run = questionsInTurns(committedPrices, "male", randomFrom(9));
   for (const [amount, twin] of [
     [14, 40],
     [40, 14],
@@ -111,7 +107,7 @@ test("two amounts of the same words in the other order always stand together", (
 
 test("a price of two digits never stands beside a longer one in a full run", () => {
   for (let seed = 1; seed <= 50; seed += 1) {
-    const run = priceQuestions(committedPrices, "male", randomFrom(seed));
+    const run = questionsInTurns(committedPrices, "male", randomFrom(seed));
     const short = run.filter(({ amount }) => amount < 100).flatMap(({ options }) => options);
     expect(Math.max(...short)).toBeLessThan(100);
   }
@@ -120,7 +116,7 @@ test("a price of two digits never stands beside a longer one in a full run", () 
 test("asked anew, the order opens with another price, and the wrong amounts are asked again too", () => {
   for (let seed = 1; seed <= 50; seed += 1) {
     const random = randomFrom(seed);
-    const before = priceQuestions(committedPrices, "male", random).slice(3, 11);
+    const before = questionsInTurns(committedPrices, "male", random).slice(3, 11);
     const after = askedAnew(committedPrices, before, random);
     expect(after.map(({ id }) => id).toSorted()).toEqual(before.map(({ id }) => id).toSorted());
     expect(after[0]?.id).not.toBe(before[0]?.id);
@@ -140,7 +136,7 @@ test("two prices that a short form can mix up never stand side by side", () => {
   expect(canBeConfused(14, 40)).toBe(false);
   for (let seed = 1; seed <= 200; seed += 1) {
     const random = randomFrom(seed);
-    const run = priceQuestions(committedPrices, "female", random);
+    const run = questionsInTurns(committedPrices, "female", random);
     for (const { options } of [...run, ...askedAnew(committedPrices, run, random)]) {
       expect(options).toHaveLength(4);
       expect(options.some((one) => options.some((other) => canBeConfused(one, other)))).toBe(false);
@@ -148,10 +144,10 @@ test("two prices that a short form can mix up never stand side by side", () => {
   }
 });
 
-test("distractors come from every loaded amount, even ones the chosen voice cannot play, and never repeat an amount", () => {
+test("distractors come from every loaded amount, even ones that no voice can play, and never repeat an amount", () => {
   const prices = [price(95, "male"), price(1000), price(1000, "female"), price(15000, "female")];
 
-  const [question] = priceQuestions(prices, "male", unmixed);
+  const [question] = questionsInTurns(prices, "male", unmixed);
 
   expect(question?.options).toEqual([95, 1000, 15000]);
 });
@@ -159,7 +155,7 @@ test("distractors come from every loaded amount, even ones the chosen voice cann
 test("a run stops at fifteen questions", () => {
   const prices = Array.from({ length: 20 }, (_, index) => price(index + 1, "male"));
 
-  const questions = priceQuestions(prices, "male", unmixed);
+  const questions = questionsInTurns(prices, "male", unmixed);
 
   expect(questions).toHaveLength(drillLength);
   expect(drillLength).toBe(15);
@@ -183,7 +179,7 @@ function price(amount: number, clipVoice?: Voice): PriceItem {
 
 /** The questions of a run of `prices` that say that the number is now in a sentence. */
 function newAt(prices: readonly PriceItem[]): readonly number[] {
-  const questions = priceQuestions(prices, "male", unmixed);
+  const questions = questionsInTurns(prices, "male", unmixed);
   return questions.flatMap((_question, index) =>
     isFirstSentence(questions, index) ? [index] : [],
   );

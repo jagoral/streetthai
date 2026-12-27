@@ -32,12 +32,12 @@ import { Baht } from "./baht.tsx";
 import { formatBaht } from "./price-format.ts";
 import { useLateEnter } from "./use-late-enter.ts";
 import { useOneOfMany } from "./use-one-of-many.ts";
-import { missedPrices, vendorLine, type MissedPrice, type PriceRun } from "./price-run.ts";
+import { missedPrices, type MissedPrice, type PriceRound } from "./price-run.ts";
 import { byWindow, drillWidth, rem } from "./price-sizes.ts";
 import { RunDashes } from "./run-dashes.tsx";
 
 export interface PriceResultsStageProps {
-  run: PriceRun;
+  run: PriceRound;
   prices: readonly PriceItem[];
   audio: AudioPlayer;
   /** Asks the missed prices again. */
@@ -75,7 +75,7 @@ export function PriceResultsStage({
   const { playback, playbackOf, toggle } = useOneOfMany(audio);
   const missed = missedPrices(run).map((price) => ({
     ...price,
-    line: vendorLine(prices, price.question, run.voice),
+    line: price.question.line,
   }));
   const total = run.questions.length;
   const isLow = window.height < 700;

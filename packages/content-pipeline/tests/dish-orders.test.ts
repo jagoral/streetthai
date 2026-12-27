@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { dishOrders, type DishMeat } from "@streetthai/content";
+import { dishOrders, type Dish, type DishMeat } from "@streetthai/content";
 import { beforeTheMap, libraryItems } from "../index.ts";
 import { committed } from "./committed-library.ts";
 
@@ -13,9 +13,11 @@ const saidAs: Readonly<Record<DishMeat, readonly string[]>> = {
   "crispy-pork": ["pork crispy"],
   chicken: ["chicken"],
   beef: ["beef"],
-  shrimp: ["shrimp", "shrimp fresh"],
+  shrimp: ["shrimp", "shrimp fresh", "chopped shrimp"],
   seafood: ["seafood"],
-  plain: ["plain"],
+  duck: ["duck"],
+  "salted-fish": ["fish salty"],
+  plain: ["plain", ""],
 };
 
 test("the choice of a short order is exactly the words of its line that name the meat", () => {
@@ -29,6 +31,20 @@ test("the choice of a short order is exactly the words of its line that name the
   );
   expect(wrong).toEqual([]);
 });
+
+test("the library text of a dish explains the same words as the card Learners have, so a publish drops none", () => {
+  const other = items.flatMap(({ id, card, published }) => {
+    if (card === undefined || published === undefined) return [];
+    return "slug" in card && "slug" in published && explained(card) !== explained(published)
+      ? [id]
+      : [];
+  });
+  expect(other).toEqual([]);
+});
+
+function explained({ sentences: { male, female } }: Dish): string {
+  return JSON.stringify([male.wordMeanings, female.wordMeanings]);
+}
 
 function lineOf(id: string) {
   const item = items.find(({ brief, topic }) => brief.id === id && topic.id === beforeTheMap);

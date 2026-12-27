@@ -19,7 +19,14 @@
         {
           "id": "when-you-are-stuck",
           "title": "When it gets difficult",
-          "phrases": ["sorry", "no-worries", "dont-understand", "speak-slowly", "say-that-again"]
+          "phrases": [
+            "sorry",
+            "no-worries",
+            "dont-understand",
+            "speak-slowly",
+            "say-that-again",
+            "how-do-you-say"
+          ]
         },
         {
           "id": "buy-something",
@@ -185,6 +192,16 @@
         "tones": {
           "male": "rising",
           "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "how-do-you-say",
+        "status": "generated",
+        "meaning": "How do you say “friend” in Thai?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
         },
         "replies": 2
       },
@@ -10951,7 +10968,176 @@
     "spotCheck": null,
     "isWhole": true,
     "phrases": [],
-    "words": [],
+    "words": [
+      {
+        "id": "order-pad-kra-pao-minced-pork",
+        "status": "generated",
+        "meaning": "Pad kra pao with minced pork",
+        "isVoiced": true
+      },
+      {
+        "id": "order-pad-kra-pao-chicken",
+        "status": "generated",
+        "meaning": "Pad kra pao with chicken",
+        "isVoiced": true
+      },
+      {
+        "id": "order-pad-kra-pao-crispy-pork",
+        "status": "generated",
+        "meaning": "Pad kra pao with crispy pork",
+        "isVoiced": true
+      },
+      {
+        "id": "order-pad-kra-pao-beef",
+        "status": "generated",
+        "meaning": "Pad kra pao with beef",
+        "isVoiced": true
+      },
+      {
+        "id": "order-pad-kra-pao-shrimp",
+        "status": "generated",
+        "meaning": "Pad kra pao with shrimp",
+        "isVoiced": true
+      },
+      {
+        "id": "order-khao-man-gai",
+        "status": "generated",
+        "meaning": "Khao man gai",
+        "isVoiced": true
+      },
+      {
+        "id": "order-khao-pad-pork",
+        "status": "generated",
+        "meaning": "Khao pad with pork",
+        "isVoiced": true
+      },
+      {
+        "id": "order-khao-pad-chicken",
+        "status": "generated",
+        "meaning": "Khao pad with chicken",
+        "isVoiced": true
+      },
+      {
+        "id": "order-khao-pad-shrimp",
+        "status": "generated",
+        "meaning": "Khao pad with shrimp",
+        "isVoiced": true
+      },
+      {
+        "id": "order-khao-pad-seafood",
+        "status": "generated",
+        "meaning": "Khao pad with seafood",
+        "isVoiced": true
+      },
+      {
+        "id": "order-pad-thai-fresh-shrimp",
+        "status": "generated",
+        "meaning": "Pad thai with fresh shrimp",
+        "isVoiced": true
+      },
+      {
+        "id": "order-pad-thai-plain",
+        "status": "generated",
+        "meaning": "Plain pad thai, usually with dried shrimp",
+        "isVoiced": true
+      },
+      {
+        "id": "order-pad-thai-chicken",
+        "status": "generated",
+        "meaning": "Pad thai with chicken",
+        "isVoiced": true
+      },
+      {
+        "id": "order-pad-thai-seafood",
+        "status": "generated",
+        "meaning": "Pad thai with seafood",
+        "isVoiced": true
+      },
+      {
+        "id": "order-khao-soi-chicken",
+        "status": "generated",
+        "meaning": "Khao soi with chicken",
+        "isVoiced": true
+      },
+      {
+        "id": "order-khao-soi-beef",
+        "status": "generated",
+        "meaning": "Khao soi with beef",
+        "isVoiced": true
+      },
+      {
+        "id": "order-pad-see-ew-pork",
+        "status": "generated",
+        "meaning": "Pad see ew with pork",
+        "isVoiced": true
+      },
+      {
+        "id": "order-pad-see-ew-chicken",
+        "status": "generated",
+        "meaning": "Pad see ew with chicken",
+        "isVoiced": true
+      },
+      {
+        "id": "order-pad-see-ew-shrimp",
+        "status": "generated",
+        "meaning": "Pad see ew with shrimp",
+        "isVoiced": true
+      },
+      {
+        "id": "order-pad-see-ew-beef",
+        "status": "generated",
+        "meaning": "Pad see ew with beef",
+        "isVoiced": true
+      },
+      {
+        "id": "order-tom-yum-shrimp",
+        "status": "generated",
+        "meaning": "Tom yum with shrimp",
+        "isVoiced": true
+      },
+      {
+        "id": "order-tom-yum-seafood",
+        "status": "generated",
+        "meaning": "Tom yum with seafood",
+        "isVoiced": true
+      },
+      {
+        "id": "order-tom-yum-chicken",
+        "status": "generated",
+        "meaning": "Tom yum with chicken",
+        "isVoiced": true
+      },
+      {
+        "id": "order-green-curry-chicken",
+        "status": "generated",
+        "meaning": "Green curry with chicken",
+        "isVoiced": true
+      },
+      {
+        "id": "order-green-curry-pork",
+        "status": "generated",
+        "meaning": "Green curry with pork",
+        "isVoiced": true
+      },
+      {
+        "id": "order-green-curry-beef",
+        "status": "generated",
+        "meaning": "Green curry with beef",
+        "isVoiced": true
+      },
+      {
+        "id": "order-som-tam",
+        "status": "generated",
+        "meaning": "Som tam Thai",
+        "isVoiced": true
+      },
+      {
+        "id": "order-gai-yang",
+        "status": "generated",
+        "meaning": "Grilled chicken",
+        "isVoiced": true
+      }
+    ],
     "prices": [
       {
         "id": "baht-20",

@@ -1,7 +1,7 @@
 import { OpensSounds, soundsTitle, useSoundsOpener } from "../sounds/sounds-link.tsx";
 import { openerIn } from "../../lib/focus-return.ts";
 import { Chevron } from "../../components/chevron.tsx";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { useHasFailed, useHeard } from "../../audio/use-heard.ts";
@@ -43,6 +43,7 @@ import {
   stageLines,
   useTrade,
 } from "./stage-cards.tsx";
+import { answerSlot } from "./stage-answer.tsx";
 import { StageMore } from "./stage-more.tsx";
 import { meantWords, useWordMeanings } from "./word-meanings.ts";
 import { WordSwitch, useWordSwitch } from "./word-switch.tsx";
@@ -72,6 +73,8 @@ export interface PhraseStageProps {
   words?: PhraseWords | undefined;
   /** A sentence under the title that tells the Learner what to say in place of the example. */
   hint?: string | undefined;
+  /** The row with what the Learner can say to a large reply that asks something back, by what the reply means. */
+  answerTo?: ((question: string) => ReactNode) | undefined;
 }
 
 export interface StagePlayback {
@@ -105,6 +108,7 @@ export function PhraseStage({
   fuller,
   words: helpful,
   hint,
+  answerTo,
 }: PhraseStageProps) {
   const window = useStageWindow();
   const isSlower = useSlower(slower);
@@ -145,7 +149,9 @@ export function PhraseStage({
     if (picked === undefined) return;
     const focused = document.activeElement;
     const losesSwitch = meantWords(picked.line).length === 0 && focused === wordSwitch.current;
-    const isLeaving = `[data-slot="${alsoSaySlot}"], [data-slot="${saveSlot}"]`;
+    const isLeaving = [alsoSaySlot, saveSlot, answerSlot]
+      .map((slot) => `[data-slot="${slot}"]`)
+      .join();
     if (losesSwitch || focused?.matches(isLeaving) === true) {
       const hasPlay = url !== undefined && picked.line.clip !== undefined;
       const next = hasPlay
@@ -192,6 +198,7 @@ export function PhraseStage({
     },
   };
   const place = { memory, isLow };
+  const answer = reply === undefined ? undefined : answerTo?.(large.meaning);
   const row = [
     fuller && <AlsoSay fuller={fuller} simple={card.id} {...place} />,
     helpful && <WordsLine words={helpful} phrase={card.id} {...place} />,
@@ -322,6 +329,7 @@ export function PhraseStage({
         label={large.who}
         note={previewNote(large.line)}
         title={large.meaning}
+        beside={isLow && answer}
         row={
           under && {
             of: card.meaning,
@@ -350,6 +358,7 @@ export function PhraseStage({
             <span className="min-w-0">{card.cue}</span>
           </p>
         )}
+        {!isLow && answer}
         <div
           ref={replies}
           className="flex shrink-0 flex-col gap-2.5 snug:flex-row snug:gap-4 empty:hidden"

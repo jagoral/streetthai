@@ -3,6 +3,7 @@ import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { placesKey } from "../src/features/topics/places.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
+import { learnedToday } from "./home-source.ts";
 import { boxOf, expectNoHorizontalOverflow } from "./screen-checks.ts";
 import { topicLibrary } from "./topic-library.ts";
 import { manySetsCatalog } from "./word-set-library.ts";
@@ -82,7 +83,10 @@ test.each([
   async (width, height) => {
     await page.viewport(width, height);
     const opened = ["how-much"];
-    const local = new Map([[placesKey, JSON.stringify({ opened, recent: opened })]]);
+    const local = new Map([
+      [placesKey, JSON.stringify({ opened, recent: opened })],
+      learnedToday(opened),
+    ]);
     await mountApp("/", { content, local });
     const heading = page.getByRole("heading", { level: 2, name: `${title}.` });
     const words = page.getByText(warning, { exact: true });

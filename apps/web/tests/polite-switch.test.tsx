@@ -6,7 +6,6 @@ import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { DishDesktop } from "../src/features/food/dish-desktop.tsx";
 import { HomeStage } from "../src/features/home/home-stage.tsx";
 import { PhraseStage } from "../src/features/phrases/phrase-stage.tsx";
-import { PriceDrillStage } from "../src/features/price-drill/price-drill-stage.tsx";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import { StageWords } from "../src/stage/stage-words.tsx";
@@ -27,17 +26,13 @@ import { packDish } from "./dish-content.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { homeSource } from "./home-source.ts";
-import { toPhrases } from "./prices-exit.ts";
-import { packPrices } from "./price-content.ts";
 import { changeTheirVoice, choosePoliteWord } from "./screen-checks.ts";
 import { topicCatalog } from "./topic-library.ts";
-import { unmixed } from "./random-from.ts";
 
 const howMuch = phraseCard("how-much");
 const takeaway = phraseCard("takeaway");
 const [firstReply] = howMuch.replyVariants;
-const [firstPrice] = packPrices();
-if (firstReply === undefined || firstPrice === undefined) throw new Error("the pack is too small");
+if (firstReply === undefined) throw new Error("the pack is too small");
 
 const openings: Opening[] = [];
 
@@ -73,7 +68,6 @@ const switches: readonly SwitchCase[] = [
     choose: () => changeTheirVoice("Female"),
   },
   { name: "Food", screen: Food, lines: packDish("pad-thai").sentences, choose: press("kâ") },
-  { name: "Prices", screen: Prices, key: "4", lines: firstPrice.lines, choose: press("Female") },
 ];
 
 test.each(switches)(
@@ -257,20 +251,6 @@ function Food({ audio, motion }: ScreenProps) {
         kâ
       </button>
     </>
-  );
-}
-
-function Prices({ audio, motion }: ScreenProps) {
-  const [memory] = useState(createStageMemory);
-  return (
-    <PriceDrillStage
-      prices={packPrices()}
-      audio={audio}
-      memory={memory}
-      random={unmixed}
-      exit={toPhrases}
-      motion={motion}
-    />
   );
 }
 

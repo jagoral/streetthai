@@ -29,7 +29,6 @@ import { OpenedTitle } from "../phrases/opened-title.tsx";
 import { PhraseWarning } from "../phrases/phrase-warning.tsx";
 import { nameInList, warningOf } from "../phrases/phrase-warnings.ts";
 import { lockedLabel, type RowCard } from "../phrases/phrase-row.tsx";
-import { VoiceSwitch } from "../phrases/voice-switch.tsx";
 import { PricesLine } from "../price-drill/prices-row.tsx";
 import { SetRow } from "../words/set-row.tsx";
 import { countSets, wordsTitle } from "../words/set-words.ts";
@@ -68,7 +67,6 @@ export interface TopicStageProps {
   places: Places;
   audio: AudioPlayer;
   voice: Voice;
-  onVoiceChange: (voice: Voice) => void;
   /** Hears that Start or Continue opens a phrase of the Topic, so that Home goes on there. */
   onStart: (phrase: PhraseSummary) => void;
   memory: StageMemory;
@@ -96,7 +94,6 @@ export function TopicStage({
   places,
   audio,
   voice,
-  onVoiceChange,
   onStart,
   memory,
   focusReturn,
@@ -170,9 +167,6 @@ export function TopicStage({
     <StageFrame
       fades
       scroller={useStageScroll(phrasesOf(topic.id), memory)}
-      controls={
-        gate === "open" && <VoiceSwitch of="learner" voice={voice} onChange={onVoiceChange} />
-      }
       foot={
         <div
           data-settled={settled}

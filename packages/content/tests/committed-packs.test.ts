@@ -44,6 +44,13 @@ test("invited testers get phrases, prices and dishes, each generated and under i
   expect(new Set(statuses)).toEqual(new Set(["generated"]));
 });
 
+test("every word of a dish order has its meaning in both voices, also after a pack is published again", () => {
+  const unexplained = dishes.filter(({ sentences }) =>
+    voices.some((voice) => sentences[voice].wordMeanings === undefined),
+  );
+  expect(unexplained.map(({ slug }) => slug)).toEqual([]);
+});
+
 test("the dishes stand like a menu: kind after kind, the best known first", () => {
   const menu = dishKinds.map((kind) => [kind, slugsOf(kind)] as const);
   expect(Object.fromEntries(menu)).toMatchInlineSnapshot(`
@@ -194,6 +201,7 @@ test("exactly these everyday phrases are free, and the Thailand Pass opens other
       "whats-your-name",
       "sorry-what",
       "say-that-again",
+      "how-do-you-say",
       "nice-to-meet-you",
       "where-from",
       "from-uk",

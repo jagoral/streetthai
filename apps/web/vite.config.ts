@@ -12,6 +12,7 @@ import { loadBuildContent } from "./src/build-content.ts";
 import { BUILD_MODE } from "./src/build-mode.ts";
 import { startFiles } from "./src/code-files.ts";
 import { writePlatesInPage } from "./src/features/food/plates-in-page.ts";
+import { keepAddresses } from "./src/keep-addresses.ts";
 import { writePrecacheBundles } from "./src/service-worker/write-bundles.ts";
 import { sharedLinks, sharePicture, writeSharedLinks } from "./src/shared-links.ts";
 import { shortenPages } from "./src/shorter-pages.ts";
@@ -30,7 +31,7 @@ const appShell = "phrases/app-shell";
  * the root tabs, the Settings screens, one page per Topic, one Phrase Card per phrase, one page per
  * Build-up, the list of Word Sets and one page per set, the Sound
  * Spelling intro and the First Conversation when they are complete, Saved, and one dish page per dish this
- * build loads, the price drill, and the legal pages.
+ * build loads, the price drill, the phrases from earlier days, and the legal pages.
  */
 export const prerenderedRoutes: readonly string[] = [
   "/",
@@ -53,6 +54,7 @@ export const prerenderedRoutes: readonly string[] = [
   "/settings/help",
   "/prices",
   "/answers",
+  "/earlier",
   "/privacy",
   "/terms",
   "/refund",
@@ -206,6 +208,7 @@ export const nitroOptions = {
       if (dishes.length > 0) writePlatesInPage(nitroPublicDir);
       writeSharedLinks(nitroPublicDir, sharedLinks(catalog), BUILD_MODE);
       shortenPages(nitroPublicDir);
+      keepAddresses(nitroPublicDir);
       await pwaApi.generateSW();
       await writePrecacheBundles(nitroPublicDir);
     },
@@ -232,11 +235,13 @@ const pwaApi = findPwaApi(pwaPlugins);
 
 /**
  * A page names dozens of files, so a piece of code that screens share has no other name than
- * its hash. A screen, a file of content and the code of the database keep their names, because a page
- * asks for few of them.
+ * its hash. A screen, a file of content, the code of the database and the parts for the old phrases keep
+ * their names, because a page asks for few of them.
  */
 function shortName({ facadeModuleId }: ChunkPlace): string {
-  return /\/src\/(?:content|routes)\/|\/packages\/db\/|\/storage-dexie\//.test(facadeModuleId ?? "")
+  return /\/src\/(?:content|routes)\/|\/packages\/db\/|\/storage-dexie\/|\/old-lines\/(?:day-on-home|old-phrase-stage)\./.test(
+    facadeModuleId ?? "",
+  )
     ? "assets/[name]-[hash].js"
     : "assets/[hash].js";
 }

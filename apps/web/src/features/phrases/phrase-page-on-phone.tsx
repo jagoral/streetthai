@@ -1,5 +1,5 @@
 import { phraseGate, type PhraseCard } from "@streetthai/content";
-import { getRouteApi, useNavigate } from "@tanstack/react-router";
+import { getRouteApi, useHydrated, useLocation, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { useAccess } from "../../billing/access-store.ts";
 import { forgetListStart } from "../../lib/list-start.ts";
@@ -14,13 +14,14 @@ import { phrasesOf } from "../topics/topic-words.ts";
 import { wordsOf } from "../words/set-words.ts";
 import { wordsOfPhrase } from "../words/phrase-words.ts";
 import { AnswerRow } from "./answer-row.tsx";
-import { answerTo } from "./answers-to-questions.ts";
+import { openAnswerTo } from "./answers-to-questions.ts";
+import type { DayEnd } from "../old-lines/met-days.ts";
 import { AlsoSayRow } from "./also-say-row.tsx";
 import { useReturnToRow } from "./also-say.tsx";
 import { PhraseCardScreen, type PhraseCardScreenProps } from "./phrase-card-screen.tsx";
 import { usePhraseVoices } from "./phrase-voices.tsx";
 import { StepByStep } from "./step-by-step.tsx";
-import { SceneLine } from "./scene-line.tsx";
+import { DayEndLine, SceneLine } from "./scene-line.tsx";
 import { sceneNews, scenePlaceOf } from "./scene-place.ts";
 import { WordsRow } from "./words-row.tsx";
 import { useAtReplies } from "./use-at-replies.ts";
@@ -42,6 +43,7 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
     stage,
     listScroll,
     places,
+    metDays,
     meaningsSetting,
     conversationStore,
   } = phrase.useRouteContext();
@@ -62,9 +64,12 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
     (() => {
       stage.returnsTo = { id: simple.id, step: undefined };
     });
+  const standsAlone = foundInList(list) !== undefined || set !== undefined || simple !== undefined;
+  const isHydrated = useHydrated();
+  const dayEnd = useLocation({ select: ({ state }) => state.dayEnd });
+  const walk = useWalk(standsAlone);
   const topic = content.topics.find(({ id }) => id === card.topicId);
   const listName = list ?? (set === undefined ? phrasesOf(card.topicId) : wordsOf(set.id));
-  const standsAlone = foundInList(list) !== undefined || set !== undefined || simple !== undefined;
   const hasMoved = useRef(false);
   useEffect(() => {
     if (standsAlone) {
@@ -79,6 +84,11 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
   }, [card.id, focusReturn, listName, stage, standsAlone]);
   if (topic === undefined) return null;
   const isInTopic = !standsAlone && list !== "saved";
+  const offer = metDays.offer();
+  const hasOldLeft =
+    offer?.day === metDays.today() && offer.lines.some((id) => !offer.passed.includes(id));
+  const endsDay =
+    isHydrated && isInTopic && hasOldLeft && dayEnd?.until === card.id ? dayEnd : undefined;
   const aside = ({ id }: Pick<PhraseCard, "id">) => {
     const hint = ownHint(id);
     if (hint !== undefined)
@@ -106,12 +116,32 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
       scenePlace={isInTopic ? scenePlaceOf(topic, card) : undefined}
       isDone={doneIds(here).has(card.id)}
       sceneText={isInTopic ? sceneNews(topic, card)?.text : undefined}
-      foot={isInTopic ? (other) => <SceneLine topic={topic} card={other} /> : undefined}
+      foot={
+        isInTopic
+          ? (other) =>
+              endsDay !== undefined && other.id === card.id ? (
+                <DayEndLine
+                  topic={topic}
+                  card={other}
+                  end={endsDay}
+                  onSkip={() => {
+                    onMeet?.();
+                    if (offer) metDays.keepOffer({ ...offer, passed: offer.lines });
+                  }}
+                />
+              ) : (
+                <SceneLine topic={topic} card={other} />
+              )
+          : undefined
+      }
+      endsDay={endsDay !== undefined}
       aside={aside}
       answerTo={({ id }, question) => {
-        const answer = answerTo(content, conversationStore.read(), id, question);
-        if (answer === undefined || phraseGate(answer.phrase, access) !== "open") return undefined;
-        return <AnswerRow key={`${id} ${question}`} answer={answer} voice={voices.voice} />;
+        const { occupation } = conversationStore.read();
+        const answer = openAnswerTo(content, { occupation, access }, id, question);
+        return (
+          answer && <AnswerRow key={`${id} ${question}`} answer={answer} voice={voices.voice} />
+        );
       }}
       card={card}
       topic={topic}
@@ -122,12 +152,13 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
       voices={voices}
       memory={stage}
       meanings={meaningsSetting}
-      {...useWalk(standsAlone)}
+      {...walk}
       onOpen={({ id }) =>
         void navigate({
           to: "/phrases/$id",
           params: { id },
           search: listSearch(list),
+          state: true,
           replace: true,
         })
       }
@@ -172,6 +203,13 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
       }}
     />
   );
+}
+
+declare module "@tanstack/react-router" {
+  interface HistoryState {
+    /** Set where Home opened this phrase, or one before it, and the Scene of the day may end with it. */
+    dayEnd?: DayEnd | undefined;
+  }
 }
 
 /**
