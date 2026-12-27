@@ -58,6 +58,20 @@ test("a clip that failed is asked for again by the next load, and lets the other
   expect(asked).toEqual(["go high", "come low", "go low"]);
 });
 
+test("a clip that came but does not play loads again once it is forgotten, and one on its way loads once", async () => {
+  const { line, asked, answer } = slowLine();
+  void line.load("go");
+  line.forget("go");
+  void line.load("go");
+  expect(asked).toEqual(["go low"]);
+  await answer("go");
+  void line.load("go");
+  expect(asked).toEqual(["go low"]);
+  line.forget("go");
+  void line.loadTapped("go");
+  expect(asked).toEqual(["go low", "go high"]);
+});
+
 /** A line on which each clip comes only when the test says so. */
 function slowLine() {
   const asked: string[] = [];

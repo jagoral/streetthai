@@ -9,6 +9,8 @@ export interface ClipLine {
   loadTapped(url: string): Promise<void>;
   /** Whether the clip is on its way, or waits for its turn. */
   isLoading(url: string): boolean;
+  /** Lets a clip that came but does not play load again. */
+  forget(url: string): void;
 }
 
 /** Brings one clip, and answers whether it is there. It must not reject. */
@@ -67,6 +69,9 @@ export function createClipLine(bring: BringClip): ClipLine {
       callWaiting();
     },
     isLoading: (url) => loading.has(url),
+    forget(url) {
+      if (!loading.has(url)) loads.delete(url);
+    },
   };
 }
 
