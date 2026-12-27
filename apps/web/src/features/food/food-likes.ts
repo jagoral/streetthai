@@ -2,7 +2,7 @@ import { dishTastes, orderChanges, type Dish, type OrderChangeId } from "@street
 import type { DishMeat } from "@streetthai/content/dish-orders";
 import { useSyncExternalStore } from "react";
 import type { SettingStorage } from "../../lib/device-switch.ts";
-import { afterPress, tasteChoices, type TasteChoice } from "./taste-choice.ts";
+import { afterPress, chosenName, tasteChoices, type TasteChoice } from "./taste-choice.ts";
 import type { OrderedPlate } from "./use-dish-order.ts";
 
 /** The meats that somebody can like, by the names on their buttons. Only Pad kra pao has a choice of meat. */
@@ -126,6 +126,13 @@ export function likedPlate(slug: string, { tastes, meat, wishes }: FoodLikes): O
   };
 }
 
+/** How spicy a dish usually is, such as "spicy", when somebody likes food that is not spicy. Else nothing. */
+export function hotForLikes(slug: string, { tastes }: FoodLikes): string | undefined {
+  const taste = dishTastes[slug];
+  if (!tastes.includes("not-spicy") || taste === undefined || taste.heat === "not-spicy") return;
+  return taste.words[0];
+}
+
 /**
  * What somebody likes and this dish has no line for, such as "chicken" and "less oil". It is empty for sweets and
  * drinks, and says nothing of a fried egg, which nobody expects with every dish.
@@ -166,6 +173,16 @@ export function meatFirstSays(dishes: readonly Dish[], likes: FoodLikes): string
   return `Dishes that usually have ${meat} come first.`;
 }
 
+/** Says that the list shows something else than the liked tastes, and only for now. */
+export function forNowSays(
+  picked: readonly TasteChoice[] | undefined,
+  { tastes }: FoodLikes,
+): string | undefined {
+  if (picked === undefined || tastes.length === 0 || picked.join() === tastes.join()) return;
+  const shown = picked.length === 0 ? "all" : chosenName(picked).toLowerCase();
+  return `Showing ${shown} dishes for now.`;
+}
+
 /** The name of the list, and of the button that opens it. */
 export const foodLikesTitle = "What you like";
 
@@ -178,6 +195,33 @@ export function likesInWords({ tastes, meat, wishes }: FoodLikes): string {
   ]
     .join(", ")
     .toLowerCase();
+}
+
+/**
+ * The orders that were changed by hand, after new likes. What somebody changed in an order stays, and the new likes
+ * change only the rest. An order that is now the liked one is left out.
+ */
+export function ordersAfterLikes(
+  orders: ReadonlyMap<string, OrderedPlate>,
+  before: FoodLikes,
+  next: FoodLikes,
+): ReadonlyMap<string, OrderedPlate> {
+  return new Map(
+    [...orders].flatMap(([slug, order]) => {
+      const liked = likedPlate(slug, next);
+      const changed = plateAfterLikes(order, likedPlate(slug, before), liked);
+      return isSamePlate(changed, liked) ? [] : [[slug, changed] as const];
+    }),
+  );
+}
+
+/** Whether two orders ask for the same, in whatever order it was chosen. */
+export function isSamePlate(one: OrderedPlate, other: OrderedPlate): boolean {
+  return (
+    one.meat === other.meat &&
+    one.chosen.length === other.chosen.length &&
+    one.chosen.every((id) => other.chosen.includes(id))
+  );
 }
 
 /** What Food shows after new likes: what was chosen by hand stays, until the liked tastes themselves change. */
@@ -222,6 +266,25 @@ const meatWords = {
 
 function meatWord({ meat }: FoodLikes): string | undefined {
   return meat === undefined ? undefined : meatWords[meat];
+}
+
+function plateAfterLikes(
+  order: OrderedPlate,
+  before: OrderedPlate,
+  next: OrderedPlate,
+): OrderedPlate {
+  const added = order.chosen.filter((id) => !before.chosen.includes(id));
+  const removed = before.chosen.filter((id) => !order.chosen.includes(id));
+  const liked = next.chosen.filter(
+    (id) =>
+      !removed.includes(id) &&
+      !added.includes(id) &&
+      !(id === "less-spicy" && added.includes("no-chili")),
+  );
+  return {
+    chosen: [...liked, ...added],
+    meat: order.meat === before.meat ? next.meat : order.meat,
+  };
 }
 
 /** Whether the description of a dish names the meat. Pad kra pao can have each of them. */

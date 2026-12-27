@@ -63,7 +63,10 @@ test.each([
     await expect
       .element(page.getByRole("button", { name: "Play: Pad kra pao with chicken" }))
       .toBeInTheDocument();
-    await expect.element(page.getByText("Opened the way you like it.")).toBeVisible();
+    await expect
+      .element(page.getByText("Usually spicy. You ask for less, but it can still be hot."))
+      .toBeVisible();
+    await expect.element(page.getByText("Opened the way you like it.")).not.toBeInTheDocument();
     expect(document.querySelector('[data-slot="play-news"]')).toBeNull();
     expect(audio.started).toEqual([]);
     router.history.back();
@@ -71,7 +74,7 @@ test.each([
   },
 );
 
-test("a change of one order stays with this order, and new likes change every dish", async () => {
+test("a change of one order stays with this order, and new likes leave it as it is", async () => {
   const { address, router } = await mountApp("/food", { content });
   await choose("Fried egg", "Less oil");
   await page.getByRole("link", { name: "Pad kra pao" }).click();
@@ -85,10 +88,11 @@ test("a change of one order stays with this order, and new likes change every di
   await page.getByRole("button", { name: "Change for all dishes" }).click();
   await sheet().getByRole("button", { name: "Crispy pork" }).click();
   await sheet().getByRole("button", { name: "Done" }).click();
-  await expect.element(egg()).toHaveAttribute("aria-pressed", "true");
   await expect
     .element(page.getByRole("button", { name: "Play: Pad kra pao with crispy pork" }))
     .toBeInTheDocument();
+  await expect.element(egg()).toHaveAttribute("aria-pressed", "false");
+  await expect.element(page.getByText("Changed for this order only.")).toBeVisible();
 });
 
 test("a meat without a line of its own is neither on the plate nor in the order", async () => {
@@ -116,7 +120,11 @@ test("a taste that somebody presses shows only its own dishes, and taking out a 
   await expect.element(own()).not.toBeInTheDocument();
   await choose("Less oil");
   await expect
-    .element(page.getByText("You like: not spicy, beef. Pad kra pao opens with beef."))
+    .element(
+      page.getByText(
+        "You like: not spicy, beef. Pad kra pao opens with beef. Showing all dishes for now.",
+      ),
+    )
     .toBeVisible();
   await expect.element(taste("Not spicy")).toHaveAttribute("aria-pressed", "false");
   await choose("Spicy");
@@ -131,6 +139,28 @@ test("a dish says what it has no line for", async () => {
   await expect
     .element(page.getByText("There is no Thai sentence here for less oil."))
     .toBeVisible();
+});
+
+test("after Clear all on a dish the focus is on the link again", async () => {
+  await mountApp("/food", { content });
+  await choose("Fried egg");
+  await page.getByRole("link", { name: "Pad kra pao" }).click();
+  const link = page.getByRole("button", { name: "Change for all dishes" });
+  await link.click();
+  await sheet().getByRole("button", { name: "Clear all" }).click();
+  await sheet().getByRole("button", { name: "Done" }).click();
+  await expect.element(sheet()).not.toBeInTheDocument();
+  await expect.element(link).toHaveFocus();
+});
+
+test("on a desktop Tab reaches Your pad kra pao first", async () => {
+  await page.viewport(1280, 800);
+  await mountApp("/food", { content });
+  await choose("Not spicy", "Chicken");
+  await expect
+    .element(own().getByRole("link", { name: "Pad kra pao" }))
+    .toHaveAttribute("tabindex", "0");
+  expect(document.querySelectorAll('a[data-dish][tabindex="0"]')).toHaveLength(1);
 });
 
 test("Clear all brings the first Food back, and the browser's Back closes only the list", async () => {
@@ -182,7 +212,9 @@ test.each([
     await page.getByRole("button", { name: "Show all dishes" }).click();
     await page.getByRole("link", { name: "Pad kra pao" }).click();
     const main = page.getByRole("main").element();
-    await expect.element(page.getByText("Opened the way you like it.")).toBeVisible();
+    await expect
+      .element(page.getByText("Usually spicy. You ask for less, but it can still be hot."))
+      .toBeVisible();
     await settle(main);
     const why = main.querySelector('[data-slot="likes-on-dish"]') ?? main;
     expectNoHorizontalOverflow(why);

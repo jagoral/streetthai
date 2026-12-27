@@ -1,8 +1,11 @@
+import { useState } from "react";
 import type { Dish } from "@streetthai/content";
 import { useShownInHistory } from "../../lib/shown-in-history.ts";
 import { cn } from "../../lib/utils.ts";
 import { FoodLikesLater } from "./food-likes-later.tsx";
 import {
+  hotForLikes,
+  isSamePlate,
   likedPlate,
   likedWithoutLine,
   useFoodLikes,
@@ -27,20 +30,29 @@ export function LikesOnDish({ dish, plate, store, onChange, className }: LikesOn
   const liked = likedPlate(dish.slug, likes);
   const missing = likedWithoutLine(dish, likes);
   const opensWithNothing = liked.chosen.length === 0 && liked.meat === undefined;
-  if (!shown.open && opensWithNothing && missing.length === 0) return null;
-  const isSame =
-    liked.meat === plate.meat &&
-    liked.chosen.length === plate.chosen.length &&
-    liked.chosen.every((id) => plate.chosen.includes(id));
+  const [wasOpened, setWasOpened] = useState(false);
+  if (!shown.open && !wasOpened && opensWithNothing && missing.length === 0) return null;
+  const isSame = isSamePlate(liked, plate);
+  const heat = hotForLikes(dish.slug, likes);
   return (
     <p
       data-slot="likes-on-dish"
       className={cn("px-4 pt-1.5 text-center text-ui-md text-pretty text-[#112d4e]", className)}
     >
       {!(isSame && opensWithNothing) && (
-        <span>{isSame ? "Opened the way you like it." : "Changed for this order only."}</span>
+        <span>
+          {!isSame
+            ? "Changed for this order only."
+            : heat === undefined && "Opened the way you like it."}
+        </span>
       )}{" "}
-      {missing.length > 0 && (
+      {heat !== undefined && (
+        <span>
+          Usually {heat}
+          {plate.chosen.includes("less-spicy") && ". You ask for less, but it can still be hot"}.
+        </span>
+      )}{" "}
+      {isSame && missing.length > 0 && (
         <span>
           There is no Thai sentence here for{" "}
           {missing.length < 3
@@ -53,7 +65,10 @@ export function LikesOnDish({ dish, plate, store, onChange, className }: LikesOn
       )}{" "}
       <button
         type="button"
-        onClick={() => shown.onOpenChange(true)}
+        onClick={() => {
+          setWasOpened(true);
+          shown.onOpenChange(true);
+        }}
         className="relative touch-control font-semibold whitespace-nowrap before:absolute before:inset-x-0 before:-inset-y-2.5 underline underline-offset-4 outline-[#112d4e]"
       >
         Change for all dishes

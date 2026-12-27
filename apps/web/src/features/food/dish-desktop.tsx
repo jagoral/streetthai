@@ -170,7 +170,7 @@ export function DishDesktop({
             store={likes}
             onChange={(next) => {
               sound.current?.stop();
-              said.forget();
+              said.follow(next);
               memory.foodChoice = choiceAfterLikes(memory.foodChoice, likes.get(), next);
               likes.set(next);
             }}

@@ -10,7 +10,7 @@ import type {
 import type { DishMeat } from "@streetthai/content/dish-orders";
 import { useState } from "react";
 import { amountOf } from "./order-amount.ts";
-import { likedPlate, noLikes, type FoodLikes } from "./food-likes.ts";
+import { likedPlate, noLikes, ordersAfterLikes, type FoodLikes } from "./food-likes.ts";
 import { orderParts } from "./order-parts.ts";
 import { hasPlateWith } from "./living-plate.tsx";
 
@@ -56,8 +56,8 @@ export interface DishOrder {
   readonly lineNames: readonly string[];
   /** The names of the lines that the dish opens with, because the Learner likes it that way. */
   readonly likedNames: readonly string[];
-  /** Leaves the order of every dish to what the Learner likes. */
-  readonly forget: () => void;
+  /** Gives every order what the Learner likes now. What they changed by hand stays. */
+  readonly follow: (next: FoodLikes) => void;
   /** What was chosen for a dish, also for one that is not open. */
   readonly plateOf: (slug: string) => OrderedPlate;
 }
@@ -135,12 +135,22 @@ export function useDishOrder(
       choices.find(({ choice }) => choice?.meat === liked.meat)?.id ?? short?.orders[0].id ?? slug,
       ...liked.chosen,
     ],
-    forget() {
-      kept?.clear();
-      setAsked(new Map());
+    follow(next) {
+      const orders = ordersAfterLikes(asked, likes, next);
+      if (kept !== undefined) keepOrders(kept, orders);
+      setAsked(orders);
     },
     plateOf,
   };
+}
+
+/** Puts `orders` in the place of everything that is kept. */
+export function keepOrders(
+  kept: Map<string, OrderedPlate>,
+  orders: ReadonlyMap<string, OrderedPlate>,
+): void {
+  kept.clear();
+  for (const [slug, order] of orders) kept.set(slug, order);
 }
 
 /** The liked plate without a meat that has no line, because a plate must never show another meat than the order says. */

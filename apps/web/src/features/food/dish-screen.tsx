@@ -158,7 +158,7 @@ export function DishScreen({
             store={likes}
             onChange={(next) => {
               sound.stop();
-              said.forget();
+              said.follow(next);
               if (memory !== undefined)
                 memory.foodChoice = choiceAfterLikes(memory.foodChoice, likes.get(), next);
               likes.set(next);

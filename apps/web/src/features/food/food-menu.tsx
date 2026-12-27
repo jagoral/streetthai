@@ -28,13 +28,15 @@ import {
   dishWithMeats,
   likedMeatFirst,
   likesInWords,
+  forNowSays,
   meatFirstSays,
+  ordersAfterLikes,
   orderInWords,
   useFoodLikes,
   type FoodLikes,
   type FoodLikesStore,
 } from "./food-likes.ts";
-import type { OrderedPlate } from "./use-dish-order.ts";
+import { keepOrders, type OrderedPlate } from "./use-dish-order.ts";
 import { useShownInHistory } from "../../lib/shown-in-history.ts";
 import { LivingPlate } from "./living-plate.tsx";
 import { livingPlateFiles } from "./pictures/files.ts";
@@ -82,7 +84,7 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
   const [lastStop, setStop] = useState(() => memory.lastOpen.get(dishListName));
   const own = isOpenedByLikes ? ownDish(dishes, found, likes) : undefined;
   const listed = own === undefined ? found : [own, ...found];
-  const stop = listed.some(({ slug }) => slug === lastStop) ? lastStop : found[0]?.slug;
+  const stop = listed.some(({ slug }) => slug === lastStop) ? lastStop : listed[0]?.slug;
 
   useLayoutEffect(() => {
     if (!memory.lastOpen.has(dishListName) || document.activeElement !== document.body) return;
@@ -112,7 +114,7 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
   function like(next: FoodLikes) {
     const choice = choiceAfterLikes(picked, likes, next);
     memory.foodChoice = choice;
-    memory.dishOrders.clear();
+    keepOrders(memory.dishOrders, ordersAfterLikes(memory.dishOrders, likes, next));
     setChosen(choice);
     store.set(next);
   }
@@ -166,7 +168,13 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
             )}
           >
             {hasLikes(likes)
-              ? [`You like: ${likesInWords(likes)}.`, meatFirstSays(dishes, likes)].join(" ").trim()
+              ? [
+                  `You like: ${likesInWords(likes)}.`,
+                  meatFirstSays(dishes, likes),
+                  forNowSays(picked, likes),
+                ]
+                  .join(" ")
+                  .trim()
               : "Open a dish to learn how to order it in Thai."}
           </p>
         )}

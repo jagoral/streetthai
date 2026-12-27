@@ -6,6 +6,7 @@ import {
   afterWish,
   choiceAfterLikes,
   createFoodLikes,
+  forNowSays,
   foodLikesKey,
   hasLikes,
   likedMeatFirst,
@@ -16,6 +17,8 @@ import {
   likesInWords,
   meatFirstSays,
   noLikes,
+  hotForLikes,
+  ordersAfterLikes,
   orderInWords,
   type FoodLikes,
 } from "../src/features/food/food-likes.ts";
@@ -73,6 +76,37 @@ test("a dish names what somebody likes and it has no line for, but a drink does 
     "pad-kra-pao": ["less oil"],
     "thai-iced-tea": [],
   });
+});
+
+test("new likes keep what was changed by hand in an order, and change the rest", () => {
+  const before: FoodLikes = { tastes: ["not-spicy"], meat: "chicken", wishes: ["fried-egg"] };
+  const orders = new Map([["pad-kra-pao", { chosen: ["less-spicy"], meat: "chicken" } as const]]);
+  const after = (next: FoodLikes) => ordersAfterLikes(orders, before, next).get("pad-kra-pao");
+  expect(after({ ...before, wishes: ["fried-egg", "less-oil"] })?.chosen).toEqual(["less-spicy"]);
+  expect(after({ ...before, meat: "beef" })).toEqual({ chosen: ["less-spicy"], meat: "beef" });
+  expect(after({ ...before, tastes: [] })).toEqual({ chosen: [], meat: "chicken" });
+  expect(after({ ...before, wishes: [] })).toBeUndefined();
+});
+
+test("an order never asks for no chili and for less chili at once", () => {
+  const orders = new Map([["som-tam", { chosen: ["no-chili"] } as const]]);
+  const after = ordersAfterLikes(orders, noLikes, { ...noLikes, tastes: ["not-spicy"] });
+  expect(after.get("som-tam")?.chosen).toEqual(["no-chili"]);
+});
+
+test("a hot dish says so to who likes food that is not spicy, and to nobody else", () => {
+  expect(hotForLikes("pad-kra-pao", mildChicken)).toBe("spicy");
+  expect(hotForLikes("khao-soi", mildChicken)).toBe("a little spicy");
+  expect(hotForLikes("khao-pad", mildChicken)).toBeUndefined();
+  expect(hotForLikes("pad-kra-pao", { ...mildChicken, tastes: [] })).toBeUndefined();
+});
+
+test("Food says when it shows something else than the liked tastes", () => {
+  expect(forNowSays([], mildChicken)).toBe("Showing all dishes for now.");
+  expect(forNowSays(["spicy"], mildChicken)).toBe("Showing spicy dishes for now.");
+  expect(forNowSays(["not-spicy"], mildChicken)).toBeUndefined();
+  expect(forNowSays(undefined, mildChicken)).toBeUndefined();
+  expect(forNowSays([], noLikes)).toBeUndefined();
 });
 
 test("what was chosen by hand stays until the liked tastes change", () => {
