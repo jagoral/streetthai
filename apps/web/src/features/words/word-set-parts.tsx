@@ -37,6 +37,7 @@ import {
   hasVerbUses,
   isToneTwin,
   keepWordWhole,
+  isInsideThai,
   letterParts,
   noteParts,
   rowsInTwoColumns,
@@ -139,9 +140,13 @@ export function SetNote({ set }: SetProps) {
         : set.note;
   return (
     <p className="text-[14px] leading-5.5 text-pretty text-muted-foreground lg:text-[0.875rem] grand:text-ui-md">
-      {noteParts(note).map(({ text, tone }, index) =>
+      {noteParts(note).map(({ text, tone }, index, parts) =>
         tone === undefined ? (
-          keepWordWhole(text)
+          isInsideThai(parts, index) ? (
+            "\u00a0"
+          ) : (
+            keepWordWhole(text)
+          )
         ) : (
           <span key={index} className={cn("font-sound font-semibold", toneText[tone])}>
             {text}

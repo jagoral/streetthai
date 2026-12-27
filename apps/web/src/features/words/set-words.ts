@@ -153,6 +153,15 @@ export function keepWordWhole(text: string): string {
   return text === "-" ? "-\u2060" : text;
 }
 
+/** Whether the part is the space between two Thai words that are said together, so that no line ends there. */
+export function isInsideThai(parts: readonly NotePart[], index: number): boolean {
+  return (
+    parts[index]?.text === " " &&
+    parts[index - 1]?.tone !== undefined &&
+    parts[index + 1]?.tone !== undefined
+  );
+}
+
 export interface NotePart {
   readonly text: string;
   readonly tone?: Tone;

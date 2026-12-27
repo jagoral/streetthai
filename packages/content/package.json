@@ -7,6 +7,7 @@
     "./committed": "./committed.ts",
     "./dish-orders": "./dish-orders.ts",
     "./lists": "./lists.ts",
+    "./not-or-question": "./not-or-question.ts",
     "./order-lines": "./order-lines.ts",
     "./verb-lines": "./verb-lines.ts"
   },

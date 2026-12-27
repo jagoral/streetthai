@@ -46,9 +46,7 @@ export function OpenWord({ word, drawing, line, ride, children, ...options }: Op
   }, []);
   return (
     <div data-picture={word} className="open-word">
-      <style href="open-word" precedence="moving">
-        {styles}
-      </style>
+      <OpenWordStyles />
       <div aria-hidden="true" className="open-word-seen">
         {drawing !== undefined && (
           <MovingPicture drawing={drawing} timing={line.clip?.timing} state={state} />
@@ -59,5 +57,14 @@ export function OpenWord({ word, drawing, line, ride, children, ...options }: Op
       </div>
       {children}
     </div>
+  );
+}
+
+/** The styles of an open word and of the lines under it, for each place that shows such lines. */
+export function OpenWordStyles() {
+  return (
+    <style href="open-word" precedence="moving">
+      {styles}
+    </style>
   );
 }

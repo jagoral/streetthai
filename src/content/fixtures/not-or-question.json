@@ -1,0 +1,170 @@
+[
+  {
+    "verb": "not-or-question",
+    "id": "take-two-answer-2",
+    "packId": "shopping",
+    "status": "generated",
+    "meaning": "Would you like a bag?",
+    "isAnswer": true,
+    "verbAt": 2,
+    "verbLength": 1,
+    "lines": {
+      "male": {
+        "thai": "เอาถุงไหมครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "ao",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "tǔng",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["take", "bag", "yes or no?"],
+        "clip": {
+          "url": "/take-two-answer-2-male.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.16, 0.52, 0.84, 1.04],
+            "ends": [0.52, 0.84, 1.02, 1.3],
+            "length": 1.49
+          }
+        }
+      },
+      "female": {
+        "thai": "เอาถุงไหมคะ",
+        "particle": "ká",
+        "syllables": [
+          {
+            "soundSpelling": "ao",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "tǔng",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["take", "bag", "yes or no?"],
+        "clip": {
+          "url": "/take-two-answer-2-female.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.1, 0.4, 0.72, 0.94],
+            "ends": [0.4, 0.72, 0.94, 1.18],
+            "length": 1.44
+          }
+        }
+      }
+    }
+  },
+  {
+    "verb": "not-or-question",
+    "id": "no-bag",
+    "packId": "first-days",
+    "status": "generated",
+    "meaning": "I don't want a bag.",
+    "isAnswer": false,
+    "verbAt": 0,
+    "verbLength": 1,
+    "lines": {
+      "male": {
+        "thai": "ไม่เอาถุงครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "mâi",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ao",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "tǔng",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["not", "take", "bag"],
+        "clip": {
+          "url": "/no-bag-male.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.5, 0.9, 1.34],
+            "ends": [0.5, 0.88, 1.34, 1.74],
+            "length": 2.01
+          }
+        }
+      },
+      "female": {
+        "thai": "ไม่เอาถุงค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "mâi",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ao",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "tǔng",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["not", "take", "bag"],
+        "clip": {
+          "url": "/no-bag-female.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.24, 0.46, 0.86, 1.32],
+            "ends": [0.46, 0.84, 1.32, 1.66],
+            "length": 1.91
+          }
+        }
+      }
+    }
+  }
+]
