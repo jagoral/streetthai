@@ -5,8 +5,10 @@ import { afterEach, beforeEach, expect, test } from "vitest";
 import { clearTestDatabases } from "../../../packages/db/tests/clear-test-databases.ts";
 import { lastAccessKey } from "../src/billing/last-access.ts";
 import { createBrowserSessionStore } from "../src/billing/session-store.ts";
-import { politeWordKey } from "../src/db/learner-voice-store.ts";
+import { politeWordKey, startedKey } from "../src/db/learner-voice-store.ts";
+import { createMissedStore, missedKey } from "../src/features/answer-drill/missed-store.ts";
 import { conversationKey } from "../src/features/conversation/conversation-store.ts";
+import { askedKey } from "../src/features/saved/ask-to-keep.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import {
   areaKey,
@@ -14,7 +16,9 @@ import {
   databaseBehind,
   ownerKey,
   removedKey,
+  leftFound,
   storageBehind,
+  unsureKey,
 } from "../src/lib/area.ts";
 import { createAreaRecord, onlyInTurn, type AreaRecord } from "../src/sync/area-record.ts";
 import { deleteOldAreas } from "../src/sync/delete-old-areas.ts";
@@ -53,7 +57,11 @@ async function learnAsGuest(prefix: string, opened: readonly string[], saved: re
 }
 
 /** Ann is signed in, in her own area. `change` replaces a part of her record. */
-async function annIsHere(change: (record: AreaRecord) => Partial<AreaRecord> = () => ({})) {
+async function annIsHere(
+  change: (record: AreaRecord) => Partial<AreaRecord> = () => ({}),
+  openOther = openDatabase,
+  openOwn: () => Promise<unknown> = async () => {},
+) {
   localStorage.setItem(areaKey, mine);
   localStorage.setItem(mine + ownerKey, ann.learnerId);
   const area = createArea(openAll);
@@ -76,7 +84,8 @@ async function annIsHere(change: (record: AreaRecord) => Partial<AreaRecord> = (
     record: { ...record, ...change(record) },
     inAreaTurn,
     inSavedTurn,
-    openDatabase,
+    openDatabase: openOther,
+    openOwn,
     today,
     newId,
   };
@@ -349,4 +358,81 @@ test("a save that a forgotten tab only removes after the yes brings no question"
 
   expect(Object.keys(localStorage).filter((key) => key.startsWith(guest))).toEqual([]);
   expect(tab.saved()).toHaveLength(2);
+});
+
+test("phrases that a loss of storage has left are asked about, although nothing else tells of them", async () => {
+  await learnAsGuest("", [], ["hello"]);
+  const tab = await annIsHere();
+  localStorage.setItem(unsureKey, leftFound);
+  const question = await tab.find();
+  expect(question).toMatchObject({ found: { opened: 0, saved: 1 } });
+
+  await question?.yes();
+
+  expect(tab.saved()).toEqual(["hello"]);
+  expect(tab.storage.getItem(unsureKey)).toBeNull();
+  await startAgain();
+  expect(localStorage.getItem(unsureKey)).toBeNull();
+  expect(await tab.find()).toBeUndefined();
+});
+
+test("a phrase that a guest saved and never opened is asked about, and a yes brings it along", async () => {
+  localStorage.setItem(guest + askedKey, "asked");
+  await learnAsGuest(guest, [], ["hello"]);
+  const tab = await annIsHere();
+  const question = await tab.find();
+  expect(question).toMatchObject({ found: { opened: 0, saved: 1 } });
+
+  await question?.yes();
+
+  expect(tab.saved()).toEqual(["hello"]);
+  await startAgain();
+  expect(Object.keys(localStorage).filter((key) => key.startsWith(guest))).toEqual([]);
+});
+
+test("nobody is asked about an area where only Start was pressed, and its database stays closed", async () => {
+  localStorage.setItem(guest + startedKey, "1");
+  localStorage.setItem(guest + politeWordKey, "ka");
+  const tab = await annIsHere();
+  expect(await tab.findWithoutDatabase()).toBeUndefined();
+});
+
+test.each(["area-a", "area-b"])(
+  "%s cannot be read, and the other is asked about",
+  async (broken) => {
+    await learnAsGuest("area-a:", ["hello"], []);
+    await learnAsGuest("area-b:", ["bye"], []);
+    const tab = await annIsHere(undefined, async (name) => {
+      if (name.endsWith(broken)) throw new Error("no room");
+      return openDatabase(name);
+    });
+    expect(await tab.find()).toMatchObject({ found: { opened: 1 } });
+    expect(await tab.findAll()).toHaveLength(1);
+  },
+);
+
+const answers = (prefix: string) => createMissedStore(() => storageBehind(localStorage, prefix));
+
+test("a missed answer that this person has understood since does not come back with a yes", async () => {
+  await learnAsGuest(guest, ["hello"], []);
+  answers(guest).record("hello", "Yes.", false);
+  answers(guest).record("bye", "See you.", false);
+  const tab = await annIsHere();
+  answers(mine).record("hello", "Yes.", false);
+  await tab.record.note();
+  answers(mine).record("hello", "Yes.", true);
+  await tab.record.note();
+  localStorage.removeItem(mine + missedKey);
+
+  await (await tab.find())?.yes();
+  await tab.record.note();
+
+  expect(answers(mine).read()).toEqual([["bye", "See you."]]);
+});
+
+test("a yes waits for the database of the tab before it takes the turn that the database may need", async () => {
+  await learnAsGuest(guest, ["hello"], []);
+  const tab = await annIsHere(undefined, undefined, () => inAreaTurn(async () => {}));
+  await (await tab.find())?.yes();
+  expect(tab.opened()).toEqual(["hello"]);
 });

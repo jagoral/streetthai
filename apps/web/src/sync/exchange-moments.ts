@@ -48,6 +48,7 @@ export async function exchangeAtMoments(options: ExchangeMomentsOptions): Promis
     if (result === "done") {
       newsAt = now();
       faults = 0;
+      isRefused = false;
     } else if (result === "failed") {
       faults += 1;
     } else if (result === "refused") {

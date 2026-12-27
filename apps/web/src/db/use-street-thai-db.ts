@@ -15,6 +15,11 @@ export interface DbConnectionOptions<TInternals, TInstanceCreationOptions> {
   readonly name?: string;
   /** Where the polite word is marked for the first moment of the app. Without it, nothing is marked. */
   readonly openStorage?: () => SettingStorage;
+  /**
+   * Runs once the database is open, before anybody gets it, and answers whether its saved phrases may be used in this
+   * visit. Settings and the Pass open in any case.
+   */
+  readonly onOpen?: (db: StreetThaiDb) => Promise<boolean>;
   /** Ends the wait for the saved polite word. Without it, the wait has no end. */
   readonly sleep?: (ms: number) => Promise<void>;
 }
@@ -107,13 +112,18 @@ async function openStreetThaiDb<TInternals, TInstanceCreationOptions>(
   if (import.meta.env.SSR) {
     throw new ClientOnlyDbError();
   }
-  const { createDb, politeParticles, storage } = await loadCode(options);
+  const { createDb, closedMemoryBank, politeParticles, storage } = await loadCode(options);
   const db = await createDb({
     storage,
     ...(options.name === undefined ? {} : { name: options.name }),
   });
   await Promise.all([db.learnerSettings.preload(), db.entitlement.preload()]);
-  return { db, politeParticles };
+  const mayUse = (await options.onOpen?.(db)) ?? true;
+  if (mayUse) return { db, politeParticles };
+  return {
+    db: { ...db, memoryBank: closedMemoryBank(new SavedPhrasesHeldError()) },
+    politeParticles,
+  };
 }
 
 /** A missing file can also come back as an empty module, because the page may be about to load anew. */
@@ -122,9 +132,22 @@ async function loadCode<TInternals, TInstanceCreationOptions>({
 }: DbConnectionOptions<TInternals, TInstanceCreationOptions>) {
   try {
     const [module, storage] = await Promise.all([import("@streetthai/db"), loadStorage()]);
-    return { createDb: module.createDb, politeParticles: module.politeParticles, storage };
+    return {
+      createDb: module.createDb,
+      closedMemoryBank: module.closedMemoryBank,
+      politeParticles: module.politeParticles,
+      storage,
+    };
   } catch (error) {
     throw new DbCodeMissingError(error);
+  }
+}
+
+/** Nobody could look whose the saved phrases are, so they stay closed until the next start. */
+class SavedPhrasesHeldError extends Error {
+  constructor() {
+    super("The saved phrases could not be read");
+    this.name = "SavedPhrasesHeldError";
   }
 }
 

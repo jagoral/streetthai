@@ -5,7 +5,7 @@ export type AreaLocks = Pick<LockManager, "request">;
 
 /**
  * Holds the area of this tab for as long as the tab lives, from the moment it has an owner, so that no other tab
- * deletes it. An area of nobody is never deleted and not held: a tab that holds a lock loads anew when somebody
+ * deletes it. An area of nobody is not held, and goes only after somebody said that it is theirs: a tab that holds a lock loads anew when somebody
  * comes back to it with Back. Answers a function to call when this tab has written the owner itself.
  */
 export function holdArea(
