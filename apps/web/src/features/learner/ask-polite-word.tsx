@@ -8,13 +8,19 @@ import { useLacksPoliteWord } from "./use-learner-voice.ts";
  * signal is lost, the page stays as it is and the next one asks.
  */
 export function AskPoliteWord() {
-  const { audio, content, db } = useRouteContext({ from: "__root__" });
+  const { audio, clock, content, db } = useRouteContext({ from: "__root__" });
   const lacksWord = useLacksPoliteWord(db);
   const Sheet = useLate(loadSheet, lacksWord);
 
   if (Sheet === undefined) return null;
   return (
-    <Sheet open={lacksWord} audio={audio} content={content} onChoose={db.learner.chooseFirst} />
+    <Sheet
+      open={lacksWord}
+      audio={audio}
+      clock={clock}
+      content={content}
+      onChoose={db.learner.chooseFirst}
+    />
   );
 }
 

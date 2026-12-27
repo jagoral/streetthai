@@ -94,11 +94,15 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
   const endsDay =
     isHydrated && isInTopic && canEnd && dayEnd?.until === card.id ? dayEnd : undefined;
   const aside = (one: PhraseCard) => {
-    const hint = ownHint(one.id) ?? whyHigh(one);
+    const own = ownHint(one.id);
+    const hint = own ?? whyHigh(one);
     return (
       <>
         {hint !== undefined && (
-          <p data-slot="own-hint" className="text-ui-md text-muted-foreground">
+          <p
+            data-slot={own === undefined ? "high-polite-note" : "own-hint"}
+            className="text-ui-md text-muted-foreground"
+          >
             {hint}
           </p>
         )}

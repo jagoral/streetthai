@@ -44,6 +44,19 @@ test.each([
   },
 );
 
+test("on a very short phone the note about names leaves its room, so that nothing scrolls, and comes back", async () => {
+  await page.viewport(...small);
+  const { close } = await mountApp(asksName, { content, local: woman() });
+  await expect.poll(shown).toEqual([inQuestion]);
+  const goodToKnow = page.getByRole("button", { name: /^Good to know/ });
+  await expect.element(goodToKnow).not.toBeInTheDocument();
+  await expect.poll(scrolls).toBe(0);
+  await close();
+  await mountApp(asksName, { content, local: woman([[highPoliteNoteKey, "told"]]) });
+  await expect.element(goodToKnow).toBeVisible();
+  await expect.poll(scrolls).toBe(0);
+});
+
 test("it does not come back when the app opens again", async () => {
   await mountApp(asksName, { content, local: woman([[highPoliteNoteKey, "told"]]) });
   await heading("What's your name?");
@@ -112,6 +125,10 @@ test("on Home of a laptop it stands over the player until the answer comes", asy
   await expect.poll(shown).toEqual([inQuestion]);
   await expect.element(page.getByText(/^Each line shows/)).not.toBeInTheDocument();
 });
+
+function scrolls(): number {
+  return document.documentElement.scrollHeight - innerHeight;
+}
 
 function woman(more: readonly (readonly [string, string])[] = []): Map<string, string> {
   return new Map([[politeWordKey, "ka"], ...more]);
