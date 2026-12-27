@@ -70,18 +70,22 @@ export interface LongerOrder {
 }
 
 /**
- * What a Learner says for a dish: the order, and every change after it. Each dish keeps what was chosen for as
- * long as the page is open, so that a look at another dish loses none of it.
+ * What a Learner says for a dish: the order, and every change after it. `kept` holds what was chosen for each dish
+ * until the app is loaded again, so that a look at another dish or another page loses none of it.
  */
 export function useDishOrder(
   { dish, changes = noChanges, short }: DishSpeech,
   voice: Voice,
+  kept?: Map<string, OrderedPlate>,
 ): DishOrder {
   const { slug } = dish;
-  const [asked, setAsked] = useState<ReadonlyMap<string, OrderedPlate>>(new Map());
+  const [asked, setAsked] = useState<ReadonlyMap<string, OrderedPlate>>(() => new Map(kept));
   const plateOf = (other: string) => asked.get(other) ?? usualPlate;
   const plate = plateOf(slug);
-  const put = (now: OrderedPlate) => setAsked((last) => new Map([...last, [slug, now]]));
+  const put = (now: OrderedPlate) => {
+    kept?.set(slug, now);
+    setAsked((last) => new Map([...last, [slug, now]]));
+  };
   const chosen = plate.chosen.flatMap((id) => changes.find((change) => change.id === id) ?? []);
   const full = dish.sentences[voice];
   const amount = amountOf(full);
@@ -104,12 +108,12 @@ export function useDishOrder(
     chosen,
     toggle(id) {
       const isIn = plate.chosen.includes(id);
-      const kept = plate.chosen.filter((other) => other !== id && other !== insteadOf.get(id));
+      const others = plate.chosen.filter((other) => other !== id && other !== insteadOf.get(id));
       put({
         ...plate,
-        chosen: isIn ? plate.chosen.filter((other) => other !== id) : [...kept, id],
+        chosen: isIn ? plate.chosen.filter((other) => other !== id) : [...others, id],
       });
-      return isIn ? undefined : kept.length + 1;
+      return isIn ? undefined : others.length + 1;
     },
     lines: [order, ...chosen.map(({ lines }) => lines[voice])],
     plateOf,

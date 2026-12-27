@@ -21,6 +21,7 @@ import {
   useRidePage,
 } from "./ball-ride-harness.tsx";
 import { mountApp } from "./app-harness.tsx";
+import { buildUpCatalog } from "./build-up-library.ts";
 import { packDish, todaysCatalog, todaysDish } from "./dish-content.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
@@ -257,6 +258,33 @@ test("on a laptop the arrows move through the open meats, and Escape closes only
   await userEvent.keyboard("{Escape}");
   await expect.poll(address).toBe("/food");
 });
+
+test.each([
+  [390, 844],
+  [1280, 800],
+])(
+  "at %i x %i an order stays as it was chosen after a look at the sounds, and after a look at Food",
+  async (width, height) => {
+    await page.viewport(width, height);
+    const { getSoundIntro } = buildUpCatalog;
+    const content = { ...recorded, hasSoundIntro: true, getSoundIntro };
+    const { address } = await mountApp("/food/pad-kra-pao", { content });
+    await chooseMeat("minced pork", "Chicken");
+    const egg = page.getByRole("button", { name: "Fried egg" });
+    await egg.click();
+    await page.getByRole("link", { name: "How to read the sounds" }).click();
+    await expect.poll(address).toBe("/sounds");
+    await page.getByRole("button", { name: "Close" }).click();
+    await expect.poll(address).toBe("/food/pad-kra-pao");
+    await expect.element(change("chicken")).toBeVisible();
+    await expect.element(egg).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("link", { name: "Back to Food" }).click();
+    await expect.poll(address).toBe("/food");
+    await page.getByRole("link", { name: /^Pad kra pao/ }).click();
+    await expect.element(change("chicken")).toBeVisible();
+    await expect.element(egg).toHaveAttribute("aria-pressed", "true");
+  },
+);
 
 test("a dish offers no meat whose plate is not drawn, and keeps its own description", async () => {
   const { description } = packDish("khao-pad");

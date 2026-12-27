@@ -73,7 +73,7 @@ export function DishDesktop({
   voice,
   ...rest
 }: DishDesktopProps) {
-  const said = useDishOrder({ dish, changes, short }, voice);
+  const said = useDishOrder({ dish, changes, short }, voice, memory.dishOrders);
   const sound = useRef<OrderSound>(null);
   const back = dishWayBack(search);
   const navigate = useNavigate();
