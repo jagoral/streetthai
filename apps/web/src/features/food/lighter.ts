@@ -7,17 +7,17 @@ import { dishTastes, orderChanges } from "@streetthai/content";
 /** Sketch only: the wishes for a lighter meal of each dish, in the order of their buttons. */
 const lighter: Readonly<Record<string, readonly OrderChangeId[]>> = {
   "pad-kra-pao": ["less-oil", "less-rice"],
-  "khao-man-gai": ["chicken-breast", "no-rice"],
-  "khao-pad": [],
+  "khao-man-gai": ["chicken-breast", "less-rice"],
+  "khao-pad": ["less-rice"],
   "khao-kha-moo": ["no-fat", "boiled-egg"],
   "pad-thai": ["more-shrimp", "fewer-noodles", "no-sugar"],
-  "khao-soi": ["fewer-noodles"],
-  "boat-noodles": ["fewer-noodles", "boiled-egg"],
+  "boat-noodles": ["boiled-egg"],
   "pad-see-ew": ["fewer-noodles"],
   "tom-yum-noodles": ["fewer-noodles"],
   "rad-na": ["fewer-noodles"],
   "som-tam": ["no-sugar"],
   "gai-yang": ["chicken-breast"],
+  "kana-moo-krob": ["less-oil", "more-crispy-pork"],
 };
 
 const tips: Readonly<Record<string, string>> = {
