@@ -1762,12 +1762,27 @@
       "note": "Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like.",
       "saidWordId": "word-cooking",
       "hasPreviewAudio": true,
-      "specialLetters": ["ʉ", "ɔ"],
+      "specialLetters": ["ʉ", "ɔ", "ə"],
       "words": [
         {
           "id": "word-travel",
           "status": "generated",
           "meaning": "go out, go on a trip"
+        },
+        {
+          "id": "word-go-to-the-sea",
+          "status": "generated",
+          "meaning": "go to the sea"
+        },
+        {
+          "id": "word-go-to-cafes",
+          "status": "generated",
+          "meaning": "go to cafés"
+        },
+        {
+          "id": "word-walk-around-markets",
+          "status": "generated",
+          "meaning": "walk around markets"
         },
         {
           "id": "word-listening-to-music",
@@ -1780,9 +1795,34 @@
           "meaning": "watch a film"
         },
         {
+          "id": "word-watch-series",
+          "status": "generated",
+          "meaning": "watch a series"
+        },
+        {
           "id": "word-football",
           "status": "generated",
           "meaning": "play football"
+        },
+        {
+          "id": "word-watch-football",
+          "status": "generated",
+          "meaning": "watch football"
+        },
+        {
+          "id": "word-do-muay-thai",
+          "status": "generated",
+          "meaning": "do Muay Thai"
+        },
+        {
+          "id": "word-watch-muay-thai",
+          "status": "generated",
+          "meaning": "watch Muay Thai"
+        },
+        {
+          "id": "word-go-to-the-gym",
+          "status": "generated",
+          "meaning": "go to the gym"
         },
         {
           "id": "word-run",
@@ -1798,6 +1838,16 @@
           "id": "word-yoga",
           "status": "generated",
           "meaning": "do yoga"
+        },
+        {
+          "id": "word-hike",
+          "status": "generated",
+          "meaning": "hike"
+        },
+        {
+          "id": "word-play-games",
+          "status": "generated",
+          "meaning": "play games"
         },
         {
           "id": "word-cooking",

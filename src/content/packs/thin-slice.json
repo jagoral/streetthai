@@ -10722,6 +10722,4468 @@
           }
         }
       }
+    },
+    {
+      "id": "hobby-not-really-travel",
+      "status": "generated",
+      "meaning": "I don't really like going on trips",
+      "lines": {
+        "male": {
+          "thai": "ไม่ค่อยชอบไปเที่ยวครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tîao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "go", "sightsee"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-travel-male-cf1196c17b4f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.44, 0.66, 0.86, 1.02, 1.4],
+              "ends": [0.44, 0.66, 0.86, 1.02, 1.4, 1.62],
+              "length": 1.78
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่ค่อยชอบไปเที่ยวค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tîao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "go", "sightsee"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-travel-female-cadc91cd40a9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.34, 0.58, 0.78, 0.92, 1.34],
+              "ends": [0.34, 0.58, 0.78, 0.92, 1.34, 1.56],
+              "length": 1.78
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-ask-travel",
+      "status": "generated",
+      "meaning": "Do you like going on trips?",
+      "lines": {
+        "male": {
+          "thai": "ชอบไปเที่ยวไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tîao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "go", "sightsee", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-travel-male-e55d9e9629bc.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.48, 0.62, 0.84, 1],
+              "ends": [0.48, 0.62, 0.84, 1, 1.22],
+              "length": 1.36
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบไปเที่ยวไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tîao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "go", "sightsee", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-travel-female-56fbb07af8db.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.38, 0.5, 0.78, 0.96],
+              "ends": [0.38, 0.5, 0.78, 0.96, 1.16],
+              "length": 1.36
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-like-sea",
+      "status": "generated",
+      "meaning": "I like going to the sea.",
+      "lines": {
+        "male": {
+          "thai": "ชอบไปทะเลครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lee",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "go", "sea"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-sea-male-f5d7bc270203.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.52, 0.7, 0.8, 1.1],
+              "ends": [0.52, 0.7, 0.8, 1.1, 1.38],
+              "length": 1.52
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบไปทะเลค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lee",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "go", "sea"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-sea-female-64acb7157df5.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.48, 0.7, 0.82, 1.14],
+              "ends": [0.48, 0.7, 0.8, 1.14, 1.4],
+              "length": 1.52
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-not-really-sea",
+      "status": "generated",
+      "meaning": "I don't really like going to the sea.",
+      "lines": {
+        "male": {
+          "thai": "ไม่ค่อยชอบไปทะเลครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lee",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "go", "sea"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-sea-male-0addd8772dbf.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.42, 0.64, 0.86, 1.02, 1.14, 1.46],
+              "ends": [0.42, 0.64, 0.86, 1.02, 1.14, 1.46, 1.66],
+              "length": 1.85
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่ค่อยชอบไปทะเลค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lee",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "go", "sea"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-sea-female-2c021a629ae2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.34, 0.56, 0.8, 0.98, 1.08, 1.42],
+              "ends": [0.34, 0.56, 0.8, 0.98, 1.08, 1.42, 1.68],
+              "length": 1.83
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-ask-sea",
+      "status": "generated",
+      "meaning": "Do you like going to the sea?",
+      "lines": {
+        "male": {
+          "thai": "ชอบไปทะเลไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lee",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "go", "sea", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-sea-male-2739a979dcc4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.5, 0.68, 0.78, 0.9, 1.12],
+              "ends": [0.5, 0.68, 0.78, 0.9, 1.12, 1.34],
+              "length": 1.49
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบไปทะเลไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lee",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "go", "sea", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-sea-female-41c83762a87b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.4, 0.58, 0.68, 0.86, 1.06],
+              "ends": [0.4, 0.58, 0.68, 0.82, 1.04, 1.26],
+              "length": 1.46
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-like-cafes",
+      "status": "generated",
+      "meaning": "I like going to cafés.",
+      "lines": {
+        "male": {
+          "thai": "ชอบไปคาเฟ่ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kaa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "fêe",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "go", "café"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-cafes-male-f105a4b3f9f1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.54, 0.74, 0.92, 1.32],
+              "ends": [0.54, 0.74, 0.92, 1.32, 1.6],
+              "length": 1.75
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบไปคาเฟ่ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kaa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "fêe",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "go", "café"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-cafes-female-afd65fb23ad3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.46, 0.66, 0.84, 1.24],
+              "ends": [0.46, 0.64, 0.84, 1.24, 1.48],
+              "length": 1.62
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-not-really-cafes",
+      "status": "generated",
+      "meaning": "I don't really like going to cafés.",
+      "lines": {
+        "male": {
+          "thai": "ไม่ค่อยชอบไปคาเฟ่ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kaa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "fêe",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "go", "café"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-cafes-male-807db4f54726.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.42, 0.6, 0.8, 0.96, 1.12, 1.52],
+              "ends": [0.42, 0.6, 0.8, 0.96, 1.12, 1.52, 1.7],
+              "length": 1.83
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่ค่อยชอบไปคาเฟ่ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kaa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "fêe",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "go", "café"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-cafes-female-d1c329be12ac.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.34, 0.58, 0.82, 1, 1.16, 1.6],
+              "ends": [0.34, 0.58, 0.82, 1, 1.16, 1.6, 1.82],
+              "length": 2.01
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-ask-cafes",
+      "status": "generated",
+      "meaning": "Do you like going to cafés?",
+      "lines": {
+        "male": {
+          "thai": "ชอบไปคาเฟ่ไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kaa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "fêe",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "go", "café", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-cafes-male-71675bfbcc92.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.52, 0.7, 0.9, 1.12, 1.28],
+              "ends": [0.52, 0.7, 0.84, 1.12, 1.28, 1.52],
+              "length": 1.7
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบไปคาเฟ่ไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kaa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "fêe",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "go", "café", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-cafes-female-feba3c495750.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.38, 0.56, 0.72, 1, 1.18],
+              "ends": [0.38, 0.56, 0.72, 1, 1.18, 1.38],
+              "length": 1.57
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-like-markets",
+      "status": "generated",
+      "meaning": "I like walking around markets.",
+      "lines": {
+        "male": {
+          "thai": "ชอบเดินตลาดครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dəən",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "làat",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "walk", "market"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-markets-male-e487e88922d1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.54, 0.78, 0.84, 1.22],
+              "ends": [0.54, 0.78, 0.84, 1.2, 1.44],
+              "length": 1.62
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบเดินตลาดค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dəən",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "làat",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "walk", "market"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-markets-female-9240479a1cf1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.46, 0.74, 0.86, 1.18],
+              "ends": [0.46, 0.74, 0.86, 1.18, 1.42],
+              "length": 1.57
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-not-really-markets",
+      "status": "generated",
+      "meaning": "I don't really like walking around markets.",
+      "lines": {
+        "male": {
+          "thai": "ไม่ค่อยชอบเดินตลาดครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dəən",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "làat",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "walk", "market"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-markets-male-6b768bb3227b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.44, 0.64, 0.84, 1.06, 1.1, 1.46],
+              "ends": [0.44, 0.64, 0.84, 1.06, 1.1, 1.44, 1.66],
+              "length": 1.78
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่ค่อยชอบเดินตลาดค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dəən",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "làat",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "walk", "market"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-markets-female-6425a6d89beb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.46, 0.7, 0.92, 1.16, 1.28, 1.62],
+              "ends": [0.46, 0.7, 0.92, 1.16, 1.28, 1.62, 1.88],
+              "length": 2.04
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-ask-markets",
+      "status": "generated",
+      "meaning": "Do you like walking around markets?",
+      "lines": {
+        "male": {
+          "thai": "ชอบเดินตลาดไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dəən",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "làat",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "walk", "market", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-markets-male-996db3fedea4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.54, 0.74, 0.82, 1.04, 1.18],
+              "ends": [0.52, 0.74, 0.8, 1.04, 1.18, 1.42],
+              "length": 1.54
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบเดินตลาดไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dəən",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "làat",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "walk", "market", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-markets-female-8572efc8ff4d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.4, 0.64, 0.78, 0.98, 1.16],
+              "ends": [0.4, 0.64, 0.68, 0.98, 1.16, 1.38],
+              "length": 1.57
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-not-really-music",
+      "status": "generated",
+      "meaning": "I don't really like listening to music.",
+      "lines": {
+        "male": {
+          "thai": "ไม่ค่อยชอบฟังเพลงครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "fang",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pleeng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "listen", "song"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-music-male-984a2ac8f18d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.46, 0.7, 0.94, 1.12, 1.5],
+              "ends": [0.46, 0.68, 0.94, 1.12, 1.5, 1.72],
+              "length": 1.93
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่ค่อยชอบฟังเพลงค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "fang",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pleeng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "listen", "song"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-music-female-11e9c36e7f8a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.38, 0.62, 0.88, 1.08, 1.54],
+              "ends": [0.38, 0.62, 0.88, 1.08, 1.54, 1.76],
+              "length": 1.93
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-like-films",
+      "status": "generated",
+      "meaning": "I like watching films.",
+      "lines": {
+        "male": {
+          "thai": "ชอบดูหนังครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǎng",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "watch", "film"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-films-male-3e599bc8e689.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.6, 0.74, 1.06],
+              "ends": [0.6, 0.74, 1.06, 1.28],
+              "length": 1.44
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบดูหนังค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǎng",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "watch", "film"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-films-female-cc812100639e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.52, 0.72, 1.08],
+              "ends": [0.52, 0.7, 1.08, 1.32],
+              "length": 1.49
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-not-really-films",
+      "status": "generated",
+      "meaning": "I don't really like watching films.",
+      "lines": {
+        "male": {
+          "thai": "ไม่ค่อยชอบดูหนังครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǎng",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "watch", "film"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-films-male-79c1ab366eed.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.46, 0.68, 0.92, 1.08, 1.42],
+              "ends": [0.46, 0.66, 0.92, 1.08, 1.42, 1.64],
+              "length": 1.85
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่ค่อยชอบดูหนังค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǎng",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "watch", "film"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-films-female-bde9709d71ec.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.38, 0.6, 0.86, 1.02, 1.36],
+              "ends": [0.38, 0.6, 0.86, 1, 1.36, 1.62],
+              "length": 1.8
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-like-series",
+      "status": "generated",
+      "meaning": "I like watching series.",
+      "lines": {
+        "male": {
+          "thai": "ชอบดูซีรีส์ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sii",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rîi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "watch", "series"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-series-male-36e29e898d87.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.62, 0.8, 1.02, 1.34],
+              "ends": [0.62, 0.8, 1.02, 1.34, 1.56],
+              "length": 1.65
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบดูซีรีส์ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sii",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rîi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "watch", "series"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-series-female-b91bf1341321.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.52, 0.72, 0.96, 1.32],
+              "ends": [0.52, 0.72, 0.96, 1.32, 1.56],
+              "length": 1.7
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-not-really-series",
+      "status": "generated",
+      "meaning": "I don't really like watching series.",
+      "lines": {
+        "male": {
+          "thai": "ไม่ค่อยชอบดูซีรีส์ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sii",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rîi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "watch", "series"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-series-male-6254eba6e454.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.44, 0.64, 0.88, 1.06, 1.24, 1.54],
+              "ends": [0.44, 0.64, 0.88, 1.04, 1.24, 1.54, 1.76],
+              "length": 1.96
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่ค่อยชอบดูซีรีส์ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sii",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rîi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "watch", "series"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-series-female-2fd29ca20692.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.34, 0.58, 0.82, 1.02, 1.24, 1.58],
+              "ends": [0.34, 0.58, 0.82, 1, 1.24, 1.58, 1.78],
+              "length": 1.99
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-ask-series",
+      "status": "generated",
+      "meaning": "Do you like watching series?",
+      "lines": {
+        "male": {
+          "thai": "ชอบดูซีรีส์ไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sii",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rîi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "watch", "series", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-series-male-09fa0f5c8e65.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.56, 0.74, 0.9, 1.1, 1.26],
+              "ends": [0.56, 0.74, 0.9, 1.1, 1.26, 1.5],
+              "length": 1.65
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบดูซีรีส์ไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sii",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rîi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "watch", "series", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-series-female-a82bbe4815e4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.46, 0.66, 0.86, 1.06, 1.22],
+              "ends": [0.46, 0.66, 0.84, 1.06, 1.22, 1.42],
+              "length": 1.62
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-like-football",
+      "status": "generated",
+      "meaning": "I like playing football.",
+      "lines": {
+        "male": {
+          "thai": "ชอบเตะบอลครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtè",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bɔn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "kick", "ball"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-football-male-bc818587ea4c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.52, 0.8, 1.08],
+              "ends": [0.52, 0.78, 1.08, 1.32],
+              "length": 1.52
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบเตะบอลค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtè",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bɔn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "kick", "ball"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-football-female-c4018e822ab0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.52, 0.88, 1.24],
+              "ends": [0.52, 0.86, 1.24, 1.46],
+              "length": 1.62
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-not-really-football",
+      "status": "generated",
+      "meaning": "I don't really like playing football.",
+      "lines": {
+        "male": {
+          "thai": "ไม่ค่อยชอบเตะบอลครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtè",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bɔn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "kick", "ball"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-football-male-7d0e064c60d5.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.46, 0.7, 0.94, 1.2, 1.54],
+              "ends": [0.46, 0.7, 0.94, 1.2, 1.54, 1.76],
+              "length": 1.96
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่ค่อยชอบเตะบอลค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtè",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bɔn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "kick", "ball"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-football-female-0103b9d01584.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.46, 0.68, 0.94, 1.24, 1.58],
+              "ends": [0.46, 0.68, 0.92, 1.24, 1.58, 1.82],
+              "length": 1.96
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-like-watch-football",
+      "status": "generated",
+      "meaning": "I like watching football.",
+      "lines": {
+        "male": {
+          "thai": "ชอบดูบอลครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bɔn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "watch", "ball"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-watch-football-male-312eabc584f8.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.6, 0.78, 1.14],
+              "ends": [0.6, 0.78, 1.12, 1.36],
+              "length": 1.52
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบดูบอลค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bɔn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "watch", "ball"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-watch-football-female-1f964fb28672.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.5, 0.72, 1.1],
+              "ends": [0.5, 0.7, 1.1, 1.34],
+              "length": 1.46
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-not-really-watch-football",
+      "status": "generated",
+      "meaning": "I don't really like watching football.",
+      "lines": {
+        "male": {
+          "thai": "ไม่ค่อยชอบดูบอลครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bɔn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "watch", "ball"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-watch-football-male-532748756a7e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.42, 0.62, 0.88, 1.04, 1.38],
+              "ends": [0.42, 0.62, 0.88, 1.04, 1.38, 1.62],
+              "length": 1.8
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่ค่อยชอบดูบอลค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bɔn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "watch", "ball"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-watch-football-female-360afb499c5f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.44, 0.68, 0.94, 1.12, 1.5],
+              "ends": [0.44, 0.66, 0.94, 1.12, 1.5, 1.72],
+              "length": 1.91
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-ask-watch-football",
+      "status": "generated",
+      "meaning": "Do you like watching football?",
+      "lines": {
+        "male": {
+          "thai": "ชอบดูบอลไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bɔn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "watch", "ball", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-watch-football-male-3799e213f177.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.56, 0.7, 0.9, 1.06],
+              "ends": [0.56, 0.7, 0.9, 1.06, 1.3],
+              "length": 1.44
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบดูบอลไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bɔn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "watch", "ball", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-watch-football-female-6d353ee7d085.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.48, 0.64, 0.86, 1.04],
+              "ends": [0.48, 0.64, 0.86, 1.04, 1.24],
+              "length": 1.44
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-like-muay-thai",
+      "status": "generated",
+      "meaning": "I like doing Muay Thai.",
+      "lines": {
+        "male": {
+          "thai": "ชอบต่อยมวยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "muai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "punch", "boxing"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-muay-thai-male-90690d709e6d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.6, 0.84, 1.14],
+              "ends": [0.6, 0.84, 1.14, 1.36],
+              "length": 1.54
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบต่อยมวยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "muai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "punch", "boxing"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-muay-thai-female-0c222303e28a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.6, 0.88, 1.26],
+              "ends": [0.6, 0.86, 1.26, 1.5],
+              "length": 1.62
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-not-really-muay-thai",
+      "status": "generated",
+      "meaning": "I don't really like doing Muay Thai.",
+      "lines": {
+        "male": {
+          "thai": "ไม่ค่อยชอบต่อยมวยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "muai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "punch", "boxing"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-muay-thai-male-242636660089.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.44, 0.66, 0.94, 1.18, 1.46],
+              "ends": [0.44, 0.66, 0.94, 1.14, 1.46, 1.66],
+              "length": 1.85
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่ค่อยชอบต่อยมวยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "muai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "punch", "boxing"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-muay-thai-female-5366d6afd503.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.3, 0.56, 0.86, 1.12, 1.46],
+              "ends": [0.3, 0.56, 0.86, 1.1, 1.46, 1.68],
+              "length": 1.88
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-like-watch-muay-thai",
+      "status": "generated",
+      "meaning": "I like watching Muay Thai.",
+      "lines": {
+        "male": {
+          "thai": "ชอบดูมวยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "muai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "watch", "boxing"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-watch-muay-thai-male-a1a9713d247a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.58, 0.76, 1.1],
+              "ends": [0.58, 0.74, 1.1, 1.32],
+              "length": 1.54
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบดูมวยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "muai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "watch", "boxing"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-watch-muay-thai-female-b36efd941325.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.5, 0.7, 1.1],
+              "ends": [0.5, 0.7, 1.1, 1.36],
+              "length": 1.46
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-not-really-watch-muay-thai",
+      "status": "generated",
+      "meaning": "I don't really like watching Muay Thai.",
+      "lines": {
+        "male": {
+          "thai": "ไม่ค่อยชอบดูมวยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "muai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "watch", "boxing"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-watch-muay-thai-male-7468d4cd9c0d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.42, 0.64, 0.92, 1.08, 1.4],
+              "ends": [0.42, 0.64, 0.92, 1.08, 1.4, 1.64],
+              "length": 1.85
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่ค่อยชอบดูมวยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "muai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "watch", "boxing"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-watch-muay-thai-female-6b178682a138.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.46, 0.68, 0.94, 1.12, 1.48],
+              "ends": [0.44, 0.68, 0.94, 1.1, 1.48, 1.7],
+              "length": 1.88
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-ask-watch-muay-thai",
+      "status": "generated",
+      "meaning": "Do you like watching Muay Thai?",
+      "lines": {
+        "male": {
+          "thai": "ชอบดูมวยไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "muai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "watch", "boxing", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-watch-muay-thai-male-512bf183487d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.56, 0.7, 0.9, 1.06],
+              "ends": [0.56, 0.7, 0.9, 1.04, 1.28],
+              "length": 1.52
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบดูมวยไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "muai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "watch", "boxing", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-watch-muay-thai-female-eed8bbe1e113.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.46, 0.62, 0.86, 1.04],
+              "ends": [0.46, 0.62, 0.86, 1.04, 1.26],
+              "length": 1.46
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-like-gym",
+      "status": "generated",
+      "meaning": "I like going to the gym.",
+      "lines": {
+        "male": {
+          "thai": "ชอบไปยิมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yim",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "go", "gym"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-gym-male-4c086edd5c92.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.54, 0.76, 1.08],
+              "ends": [0.52, 0.76, 1.08, 1.3],
+              "length": 1.44
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบไปยิมค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yim",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "go", "gym"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-gym-female-35ac7b2deb08.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.5, 0.72, 1.04],
+              "ends": [0.5, 0.72, 1.04, 1.26],
+              "length": 1.46
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-not-really-gym",
+      "status": "generated",
+      "meaning": "I don't really like going to the gym.",
+      "lines": {
+        "male": {
+          "thai": "ไม่ค่อยชอบไปยิมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yim",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "go", "gym"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-gym-male-4aa0477e548e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.44, 0.64, 0.86, 1.06, 1.38],
+              "ends": [0.44, 0.64, 0.86, 1.06, 1.38, 1.58],
+              "length": 1.75
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่ค่อยชอบไปยิมค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yim",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "go", "gym"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-gym-female-2acebcb9250e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.34, 0.58, 0.8, 1, 1.34],
+              "ends": [0.34, 0.56, 0.8, 1, 1.34, 1.56],
+              "length": 1.78
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-like-running",
+      "status": "generated",
+      "meaning": "I like running.",
+      "lines": {
+        "male": {
+          "thai": "ชอบวิ่งครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wîng",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "run"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-running-male-0d0bb6131012.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.64, 0.92],
+              "ends": [0.64, 0.92, 1.2],
+              "length": 1.28
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบวิ่งค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wîng",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "run"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-running-female-b51d384dbac0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.58, 0.92],
+              "ends": [0.56, 0.92, 1.16],
+              "length": 1.31
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-not-really-running",
+      "status": "generated",
+      "meaning": "I don't really like running.",
+      "lines": {
+        "male": {
+          "thai": "ไม่ค่อยชอบวิ่งครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wîng",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "run"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-running-male-c8b095d08e53.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.46, 0.68, 0.98, 1.26],
+              "ends": [0.46, 0.68, 0.98, 1.26, 1.5],
+              "length": 1.67
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่ค่อยชอบวิ่งค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wîng",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "run"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-running-female-d8d8937817df.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.38, 0.62, 0.98, 1.32],
+              "ends": [0.38, 0.62, 0.96, 1.32, 1.54],
+              "length": 1.7
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-like-swimming",
+      "status": "generated",
+      "meaning": "I like swimming.",
+      "lines": {
+        "male": {
+          "thai": "ชอบว่ายน้ำครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wâai",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "náam",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "swim"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-swimming-male-9010c99ca8fc.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.64, 0.84, 1.18],
+              "ends": [0.62, 0.84, 1.18, 1.38],
+              "length": 1.57
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบว่ายน้ำค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wâai",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "náam",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "swim"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-swimming-female-d5729dcc611a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.52, 0.76, 1.12],
+              "ends": [0.52, 0.76, 1.12, 1.36],
+              "length": 1.52
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-not-really-swimming",
+      "status": "generated",
+      "meaning": "I don't really like swimming.",
+      "lines": {
+        "male": {
+          "thai": "ไม่ค่อยชอบว่ายน้ำครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wâai",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "náam",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "swim"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-swimming-male-e4d30c3e75d2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.44, 0.66, 0.92, 1.12, 1.46],
+              "ends": [0.44, 0.64, 0.92, 1.12, 1.44, 1.66],
+              "length": 1.83
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่ค่อยชอบว่ายน้ำค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wâai",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "náam",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "swim"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-swimming-female-1b6200f23096.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.46, 0.66, 0.94, 1.16, 1.5],
+              "ends": [0.44, 0.66, 0.92, 1.16, 1.5, 1.72],
+              "length": 1.88
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-like-yoga",
+      "status": "generated",
+      "meaning": "I like doing yoga.",
+      "lines": {
+        "male": {
+          "thai": "ชอบเล่นโยคะครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lên",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yoo",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "play", "yoga"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-yoga-male-5614bb1bd5eb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.52, 0.74, 0.96, 1.26],
+              "ends": [0.52, 0.74, 0.9, 1.26, 1.5],
+              "length": 1.67
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบเล่นโยคะค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lên",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yoo",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "play", "yoga"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-yoga-female-84cfbfe90cfb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.44, 0.66, 0.9, 1.22],
+              "ends": [0.44, 0.66, 0.9, 1.22, 1.46],
+              "length": 1.62
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-not-really-yoga",
+      "status": "generated",
+      "meaning": "I don't really like doing yoga.",
+      "lines": {
+        "male": {
+          "thai": "ไม่ค่อยชอบเล่นโยคะครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lên",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yoo",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "play", "yoga"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-yoga-male-cb24ee95cdb4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.44, 0.68, 0.88, 1.08, 1.3, 1.62],
+              "ends": [0.44, 0.66, 0.88, 1.08, 1.24, 1.6, 1.84],
+              "length": 2.04
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่ค่อยชอบเล่นโยคะค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lên",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yoo",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "play", "yoga"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-yoga-female-c17c23da9583.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.32, 0.54, 0.76, 0.96, 1.2, 1.52],
+              "ends": [0.32, 0.54, 0.76, 0.96, 1.2, 1.52, 1.78],
+              "length": 1.93
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-like-hiking",
+      "status": "generated",
+      "meaning": "I like hiking.",
+      "lines": {
+        "male": {
+          "thai": "ชอบเดินป่าครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dəən",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpàa",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "walk", "forest"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-hiking-male-92bd8af2e3a3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.52, 0.84, 1.1],
+              "ends": [0.52, 0.82, 1.1, 1.34],
+              "length": 1.57
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบเดินป่าค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dəən",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpàa",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "walk", "forest"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-hiking-female-2c1329da43cd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.48, 0.84, 1.18],
+              "ends": [0.48, 0.84, 1.18, 1.4],
+              "length": 1.57
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-not-really-hiking",
+      "status": "generated",
+      "meaning": "I don't really like hiking.",
+      "lines": {
+        "male": {
+          "thai": "ไม่ค่อยชอบเดินป่าครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dəən",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpàa",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "walk", "forest"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-hiking-male-e9c7ccacf72e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.46, 0.68, 0.88, 1.2, 1.46],
+              "ends": [0.44, 0.66, 0.88, 1.2, 1.46, 1.72],
+              "length": 1.91
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่ค่อยชอบเดินป่าค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dəən",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpàa",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "walk", "forest"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-hiking-female-acd2045180fc.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.38, 0.62, 0.86, 1.2, 1.54],
+              "ends": [0.36, 0.62, 0.86, 1.2, 1.54, 1.78],
+              "length": 1.96
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-like-games",
+      "status": "generated",
+      "meaning": "I like playing games.",
+      "lines": {
+        "male": {
+          "thai": "ชอบเล่นเกมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lên",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "geem",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "play", "game"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-games-male-bcdccf68c550.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.52, 0.74, 1.08],
+              "ends": [0.52, 0.7, 1.08, 1.3],
+              "length": 1.49
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบเล่นเกมค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lên",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "geem",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "play", "game"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-games-female-5eaf7c45a9fe.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.48, 0.68, 1.12],
+              "ends": [0.46, 0.68, 1.12, 1.36],
+              "length": 1.52
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-not-really-games",
+      "status": "generated",
+      "meaning": "I don't really like playing games.",
+      "lines": {
+        "male": {
+          "thai": "ไม่ค่อยชอบเล่นเกมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lên",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "geem",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "play", "game"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-games-male-38f83b619c19.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.46, 0.7, 0.88, 1.12, 1.48],
+              "ends": [0.46, 0.7, 0.88, 1.12, 1.46, 1.66],
+              "length": 1.85
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่ค่อยชอบเล่นเกมค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lên",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "geem",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "play", "game"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-games-female-967dee36ebde.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.32, 0.56, 0.76, 0.98, 1.42],
+              "ends": [0.32, 0.56, 0.76, 0.96, 1.42, 1.66],
+              "length": 1.83
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-ask-games",
+      "status": "generated",
+      "meaning": "Do you like playing games?",
+      "lines": {
+        "male": {
+          "thai": "ชอบเล่นเกมไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lên",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "geem",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "play", "game", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-games-male-b0b4f544e608.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.5, 0.72, 0.94, 1.1],
+              "ends": [0.5, 0.68, 0.94, 1.1, 1.32],
+              "length": 1.44
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบเล่นเกมไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lên",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "geem",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "play", "game", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-games-female-8cc5ab28491f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.4, 0.6, 0.84, 1.02],
+              "ends": [0.4, 0.58, 0.84, 1.02, 1.22],
+              "length": 1.41
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-not-really-cooking",
+      "status": "generated",
+      "meaning": "I don't really like cooking.",
+      "lines": {
+        "male": {
+          "thai": "ไม่ค่อยชอบทำอาหารครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tam",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "hǎan",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "make", "food"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-cooking-male-b7796a8353ec.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.46, 0.7, 0.94, 1.1, 1.22, 1.52],
+              "ends": [0.46, 0.7, 0.94, 1.08, 1.2, 1.52, 1.74],
+              "length": 1.96
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่ค่อยชอบทำอาหารค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tam",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "hǎan",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "make", "food"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-cooking-female-68f741570f3f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.34, 0.58, 0.82, 1, 1.16, 1.5],
+              "ends": [0.34, 0.58, 0.82, 1, 1.16, 1.5, 1.78],
+              "length": 1.91
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-ask-cook",
+      "status": "generated",
+      "meaning": "Can you cook?",
+      "lines": {
+        "male": {
+          "thai": "ทำอาหารเป็นไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "tam",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "hǎan",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpen",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["make", "food", "know how", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-cook-male-8a0f632d65d1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.5, 0.62, 0.88, 1.08, 1.24],
+              "ends": [0.5, 0.62, 0.88, 1.08, 1.24, 1.48],
+              "length": 1.67
+            }
+          }
+        },
+        "female": {
+          "thai": "ทำอาหารเป็นไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "tam",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "hǎan",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpen",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["make", "food", "know how", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-cook-female-5ff7c4737b0b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.34, 0.48, 0.76, 0.96, 1.14],
+              "ends": [0.34, 0.48, 0.72, 0.96, 1.14, 1.36],
+              "length": 1.54
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-like-reading",
+      "status": "generated",
+      "meaning": "I like reading.",
+      "lines": {
+        "male": {
+          "thai": "ชอบอ่านหนังสือครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "àan",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǎng",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sʉ̌ʉ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "read", "book"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-reading-male-0102fb8f1a45.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.54, 0.68, 0.9, 1.16],
+              "ends": [0.54, 0.68, 0.9, 1.16, 1.4],
+              "length": 1.52
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบอ่านหนังสือค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "àan",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǎng",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sʉ̌ʉ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "read", "book"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-reading-female-535753186159.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.48, 0.64, 0.9, 1.2],
+              "ends": [0.48, 0.64, 0.9, 1.2, 1.46],
+              "length": 1.62
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-not-really-reading",
+      "status": "generated",
+      "meaning": "I don't really like reading.",
+      "lines": {
+        "male": {
+          "thai": "ไม่ค่อยชอบอ่านหนังสือครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "àan",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǎng",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sʉ̌ʉ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "read", "book"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-reading-male-5b6d2dbc037d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.44, 0.64, 0.84, 0.96, 1.2, 1.48],
+              "ends": [0.44, 0.64, 0.84, 0.96, 1.2, 1.48, 1.68],
+              "length": 1.88
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่ค่อยชอบอ่านหนังสือค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "àan",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǎng",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sʉ̌ʉ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "read", "book"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-reading-female-3a3191324f8a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.44, 0.68, 0.9, 1.04, 1.3, 1.62],
+              "ends": [0.44, 0.68, 0.9, 1.04, 1.28, 1.62, 1.86],
+              "length": 2.04
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-like-photos",
+      "status": "generated",
+      "meaning": "I like taking photos.",
+      "lines": {
+        "male": {
+          "thai": "ชอบถ่ายรูปครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tàai",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rûup",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "take", "photo"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-photos-male-535d498c6c6c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.54, 0.8, 1.04],
+              "ends": [0.54, 0.78, 1.04, 1.3],
+              "length": 1.46
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบถ่ายรูปค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tàai",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rûup",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "take", "photo"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-photos-female-cbd7b5458a75.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.48, 0.78, 1.08],
+              "ends": [0.48, 0.78, 1.08, 1.32],
+              "length": 1.46
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-not-really-photos",
+      "status": "generated",
+      "meaning": "I don't really like taking photos.",
+      "lines": {
+        "male": {
+          "thai": "ไม่ค่อยชอบถ่ายรูปครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tàai",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rûup",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "take", "photo"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-photos-male-cc68bf02aca6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.46, 0.66, 0.92, 1.16, 1.4],
+              "ends": [0.46, 0.66, 0.92, 1.14, 1.4, 1.62],
+              "length": 1.83
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่ค่อยชอบถ่ายรูปค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tàai",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rûup",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "take", "photo"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-photos-female-9f082c0e8a4e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.36, 0.56, 0.8, 1.08, 1.36],
+              "ends": [0.36, 0.56, 0.8, 1.06, 1.36, 1.6],
+              "length": 1.78
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-like-singing",
+      "status": "generated",
+      "meaning": "I like singing.",
+      "lines": {
+        "male": {
+          "thai": "ชอบร้องเพลงครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rɔ́ɔng",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pleeng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "sing", "song"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-singing-male-2a04a8f6f942.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.6, 0.8, 1.14],
+              "ends": [0.58, 0.8, 1.14, 1.36],
+              "length": 1.52
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบร้องเพลงค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rɔ́ɔng",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pleeng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "sing", "song"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-singing-female-1123b71ba32c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.52, 0.74, 1.16],
+              "ends": [0.5, 0.74, 1.16, 1.4],
+              "length": 1.54
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-not-really-singing",
+      "status": "generated",
+      "meaning": "I don't really like singing.",
+      "lines": {
+        "male": {
+          "thai": "ไม่ค่อยชอบร้องเพลงครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rɔ́ɔng",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pleeng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "sing", "song"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-singing-male-b05df38e09f2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.46, 0.7, 0.94, 1.14, 1.5],
+              "ends": [0.46, 0.68, 0.94, 1.14, 1.5, 1.7],
+              "length": 1.96
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่ค่อยชอบร้องเพลงค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rɔ́ɔng",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pleeng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "sing", "song"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-singing-female-170c675d1157.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.4, 0.62, 0.86, 1.06, 1.48],
+              "ends": [0.4, 0.6, 0.86, 1.06, 1.48, 1.74],
+              "length": 1.88
+            }
+          }
+        }
+      }
     }
   ],
   "buildUps": []
