@@ -5718,6 +5718,27 @@
       ],
       "better": "กินแล้วครับ",
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "d491be2682cf7a5cea71fe3daaa25560bd4ad6b173b2a230ab4484ac1b168400",
+      "backTranslation": {
+        "line": "I've already eaten.",
+        "replies": ["What did you have?", "That's good."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Brevity: people commonly answer this question with only eat plus already and the polite particle, and leave out the word for meal. That is shorter and just as friendly. The full form is also correct and natural, and it mirrors the question."
+      ],
+      "better": "กินแล้วครับ",
+      "date": "2026-12-27"
     }
   ],
   "eaten-yet": [
@@ -20925,6 +20946,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "ab9b933215f4aafc739547bd6f0674a8d3143153decfdf17f915fc21cd547aa3",
+      "backTranslation": {
+        "line": "Sorry. / Excuse me.",
+        "replies": [
+          "It's all right. / No problem.",
+          "It's all right, it's only a little. / It's nothing much."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "sorry-for-your-loss": [
@@ -22548,6 +22591,25 @@
     },
     {
       "textHash": "31aaf4c86169e048dcc9e2ea8caa36e2d1dccf8eabf80389407fbc918f880950",
+      "backTranslation": {
+        "line": "Thank you so much.",
+        "replies": ["You're welcome. / No problem.", "If you need anything, just tell me any time."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "712f99a13d00f44a7c5a98577eaa67c1d328bcdf902d25bb8c7885cfc74b1c2f",
       "backTranslation": {
         "line": "Thank you so much.",
         "replies": ["You're welcome. / No problem.", "If you need anything, just tell me any time."]

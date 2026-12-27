@@ -7133,6 +7133,50 @@
         }
       ],
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "d491be2682cf7a5cea71fe3daaa25560bd4ad6b173b2a230ab4484ac1b168400",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "กินแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "กินอะไรมาคะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ดีแล้วค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "d491be2682cf7a5cea71fe3daaa25560bd4ad6b173b2a230ab4484ac1b168400",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I've eaten already / Have eaten already (polite; subject omitted, กินข้าว means eating a meal). Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "What did you eat? (polite question, with มา implying what you just ate / ate earlier). Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "That's good / Good (glad to hear it) (polite). Natural everyday spoken Thai response.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "eaten-yet": [
@@ -26669,6 +26713,50 @@
         }
       ],
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "ab9b933215f4aafc739547bd6f0674a8d3143153decfdf17f915fc21cd547aa3",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ขอโทษครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่เป็นไรครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เชิญครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "ab9b933215f4aafc739547bd6f0674a8d3143153decfdf17f915fc21cd547aa3",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Sorry / Excuse me (polite). Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "It's okay / No problem / Never mind (polite). Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "It's okay, it's just a tiny bit / barely anything (polite; fits brushing off a small bump, wait, or minor mishap). Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "sorry-for-your-loss": [
@@ -28608,6 +28696,50 @@
         },
         {
           "first": "If you need anything, you can let me know anytime. Natural everyday Thai, correct endings (นะครับ / นะคะ).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "712f99a13d00f44a7c5a98577eaa67c1d328bcdf902d25bb8c7885cfc74b1c2f",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ขอบคุณมากครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่เป็นไรครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ยินดีครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "712f99a13d00f44a7c5a98577eaa67c1d328bcdf902d25bb8c7885cfc74b1c2f",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Thank you very much indeed / Thank you so much (warm, polite). Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "It's okay / No problem / You're welcome (polite). Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "If you need anything, you can let me know anytime (warm, polite). Natural everyday spoken Thai.",
           "marks": "22222",
           "problem": null
         }

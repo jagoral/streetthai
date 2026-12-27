@@ -2821,7 +2821,7 @@
     "date": "2026-12-25"
   },
   "eaten-already": {
-    "textHash": "c6547176b39773217af0231109701be08733a66c4b43663c26be7c427642d5b5",
+    "textHash": "d491be2682cf7a5cea71fe3daaa25560bd4ad6b173b2a230ab4484ac1b168400",
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
@@ -11500,7 +11500,7 @@
     "date": "2026-12-25"
   },
   "sorry": {
-    "textHash": "ec898926938ee0683e2603d92f4ada0652a6a3dc2ddb060fab6bd66c87cfaf45",
+    "textHash": "ab9b933215f4aafc739547bd6f0674a8d3143153decfdf17f915fc21cd547aa3",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -11520,7 +11520,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-26"
+    "date": "2026-12-27"
   },
   "sorry-for-your-loss": {
     "textHash": "028bdf25ed60618b3737d5f077845632a3ed5d4830a107773d92473d850a3685",
@@ -12069,7 +12069,7 @@
     "date": "2026-12-26"
   },
   "thank-you-so-much": {
-    "textHash": "31aaf4c86169e048dcc9e2ea8caa36e2d1dccf8eabf80389407fbc918f880950",
+    "textHash": "712f99a13d00f44a7c5a98577eaa67c1d328bcdf902d25bb8c7885cfc74b1c2f",
     "verdict": "approve",
     "risk": "medium",
     "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ขอบคุณมากครับ\"."],

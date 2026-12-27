@@ -117,7 +117,7 @@ export const greetings: MapTopic = {
           id: "sorry",
           meaning: "Sorry!",
           intent: 'Say sorry for a small bump or spill, or say "excuse me" to get past.',
-          hint: "Keep the line, the tip, the Word Meanings and the Thai of both replies. Only the English of the first reply is new, the same as on the card no-worries. The second reply means It's OK, it was nothing, and says both parts: mâi-bpen-rai first, then nít-diao eeng.",
+          hint: 'Keep the line, the Word Meanings and both replies. The first reply is the card no-worries, word for word. The tip, in exactly these words: It also works as "excuse me", to get past someone or before a question. It can soften a no to an older person too. The second reply means It\'s OK, it was nothing, and says both parts: mâi-bpen-rai first, then nít-diao eeng.',
           sentence: "statement",
           to: "neighbour",
           verbs: [],

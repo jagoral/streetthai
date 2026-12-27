@@ -6,7 +6,7 @@
 export const believableAnswers: Readonly<Record<string, readonly string[]>> = {
   "my-name-sam": ["I'm Bee. And you?", "Do you like it here?", "What do you do?"],
   "whats-your-name": ["Where are you from?", "I'm from Chiang Mai.", "I'm good."],
-  "thank-you": ["It's nothing.", "See you!", "OK!"],
+  "thank-you": ["No worries!", "See you!", "OK!"],
   sorry: ["What happened?", "Oh, sorry!", "Which one?"],
   "speak-slowly": ["I'll say it slowly.", "Just a moment, please.", "OK!"],
   "say-that-again": ["I'll speak slowly.", "Just a moment, please.", "Sorry!"],
