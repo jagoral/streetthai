@@ -8,8 +8,10 @@ import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import fixture from "../../../src/content/fixtures/first-conversation.json";
+import { politeWordKey } from "../src/db/learner-voice-store.ts";
 import { conversationKey } from "../src/features/conversation/conversation-store.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
+import { daysAfter, learner } from "./billing-harness.ts";
 import { jobCatalog } from "./conversation-library.ts";
 import { boxOf, expectNoHorizontalOverflow, expectNoOverlap } from "./screen-checks.ts";
 
@@ -27,6 +29,32 @@ test("a phone with room shows at once how the answer sounds", async () => {
   const sound = card?.lines.male.syllables.map(({ soundSpelling }) => soundSpelling).join(" ");
   await expect.element(row).toBeVisible();
   await expect.poll(shownInRow).toBe(`You can say ${sound} My name's Sam, for example`);
+});
+
+test.each([
+  ["bottle-of-water", /Would you like ice with that\?/, "krap"],
+  ["bottle-of-water", /Would you like ice with that\?/, "ka"],
+  ["nice-to-meet-you", /What do you do\?/, "krap"],
+  ["live-here", /Where are you from\?/, "krap"],
+  ["im-good", /Have you eaten yet\?/, "krap"],
+])("on a phone the answer on %s to %s never leaves %s alone", async (id, asked, politeWord) => {
+  await page.viewport(390, 844);
+  const app = await mountApp(`/phrases/${id}`, {
+    content: createContentCatalog("internal", committedLibrary),
+    local: new Map([[politeWordKey, politeWord]]),
+    signedInAs: learner,
+    serve: (server) => server.passUntil(daysAfter(60)),
+  });
+  await page.getByRole("button", { name: asked }).click();
+  await expect.poll(() => answerWords().length).toBeGreaterThan(0);
+  for (const width of [320, 360, 390]) {
+    await page.viewport(width, 844);
+    for (const words of answerWords()) {
+      const [before, last] = words.slice(-2).map(boxOf);
+      expect(last?.top, `${width} px`).toBe(before?.top);
+    }
+  }
+  expect(app.address()).toBe(`/phrases/${id}`);
 });
 
 test("a question has what the Learner can say under its Thai, and a tap plays it there", async () => {
@@ -201,6 +229,15 @@ test("on a desktop an answer that needs the Thailand Pass is not there without i
 function shownInRow(): string | undefined {
   const answer = document.querySelector<HTMLElement>('[data-slot="answer-row"]');
   return answer?.innerText.replaceAll(/\s+/g, " ").trim();
+}
+
+/** The words of each answer in the order they are read, each with the syllables of one word. */
+function answerWords(): readonly (readonly Element[])[] {
+  const sounds = document.querySelectorAll('[data-slot="answer-row"] .font-sound');
+  return [...sounds].map((sound) => {
+    const syllables = [...sound.querySelectorAll('[class*="text-tone"]')];
+    return [...new Set(syllables.flatMap(({ parentElement }) => parentElement ?? []))];
+  });
 }
 
 function withPaid(id: string): ContentCatalog {
