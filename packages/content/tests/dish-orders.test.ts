@@ -1,12 +1,53 @@
 import { expect, test } from "vitest";
 import { committedLibrary } from "../committed.ts";
-import { dishMeats, dishOrders } from "../dish-orders.ts";
+import { dishMeats, dishOrders, type DishMeat } from "../dish-orders.ts";
 import { createContentCatalog, parseStudioPack } from "../index.ts";
 import { orderLinesOf } from "../order-lines.ts";
 
 const catalog = createContentCatalog("internal", committedLibrary);
 const dishes = Object.entries(dishOrders);
 const orders = dishes.flatMap(([, dish]) => dish.orders);
+
+/** What is on the usual plate of the dishes whose short order names no choice. "none" is a dish without meat, fish or egg. */
+const mainThings: Readonly<Record<string, RegExp | "none">> = {
+  "gai-yang": /chicken/,
+  "hoi-tod": /mussels.*egg/,
+  "khao-kha-moo": /pork/,
+  "khao-man-gai": /chicken/,
+  "khao-mok-gai": /chicken/,
+  "mango-smoothie": "none",
+  "mango-sticky-rice": "none",
+  "moo-ping": /pork/,
+  "pad-pak-boong": "none",
+  "sai-krok-isan": /pork/,
+  "som-tam": /shrimp/,
+  "sticky-rice": "none",
+  "thai-iced-tea": "none",
+};
+
+/** The words for the usual choice of a dish, in its English line. */
+const saidInEnglish: Readonly<Record<DishMeat, RegExp>> = {
+  "minced-pork": /minced pork/,
+  pork: /pork/,
+  "crispy-pork": /crispy pork/,
+  chicken: /chicken/,
+  beef: /beef/,
+  shrimp: /shrimp/,
+  seafood: /seafood/,
+  duck: /duck/,
+  "salted-fish": /salted fish/,
+  plain: /egg/,
+};
+
+test("the line of every dish in the list names the main thing on its usual plate, as no picture shows which meat it is", async () => {
+  const { dishes: listed } = await catalog.loadLists();
+  expect(listed.filter(({ slug }) => mainThingOf(slug) === undefined)).toEqual([]);
+  const silent = listed.filter(({ slug, name, description }) => {
+    const words = mainThingOf(slug);
+    return words instanceof RegExp && !words.test(`${name}, ${description}`.toLowerCase());
+  });
+  expect(silent.map(({ slug, description }) => `${slug}: ${description}`)).toEqual([]);
+});
 
 test("short orders belong to a dish of the library, and each has its own id", async () => {
   const slugs = new Set((await catalog.loadLists()).dishes.map(({ slug }) => slug));
@@ -98,4 +139,10 @@ async function sliceWith(ids: readonly string[]) {
   if (line === undefined) throw new Error("the pack has no dishes");
   const words = ids.map((id) => ({ id, status: "generated" as const, meaning: id, lines: line }));
   return { pack: { ...pack, words }, line };
+}
+
+/** The words that the English line of a dish has to hold, or nothing when nobody wrote down what is on its plate. */
+function mainThingOf(slug: string): RegExp | "none" | undefined {
+  const meat = dishOrders[slug]?.orders[0].choice?.meat;
+  return meat === undefined ? mainThings[slug] : saidInEnglish[meat];
 }
