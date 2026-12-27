@@ -55,7 +55,7 @@ export function ListenPage({
     onBroken: goOnAsking,
   });
   const isFailed = playback.status === "failed" && asking === undefined;
-  const mayPick = isHeard && asking === undefined && !sound.isSounding;
+  const mayPick = isHeard && asking === undefined && playback.status !== "playing";
   const pick = (option: string) => send({ type: "picked", option });
 
   function goOnAsking() {
@@ -68,7 +68,7 @@ export function ListenPage({
   }
 
   function hearAgain() {
-    if (asking === undefined && !sound.isSounding) play();
+    if (asking === undefined && playback.status !== "playing") play();
   }
 
   return (
@@ -97,7 +97,7 @@ export function ListenPage({
             <div
               role="group"
               aria-label={asks}
-              className="grid grid-cols-[repeat(auto-fit,minmax(5.625rem,1fr))] gap-2 pt-1"
+              className="grid grid-cols-[repeat(auto-fit,minmax(5.25rem,1fr))] gap-2 pt-1"
             >
               {options.map((option, at) => (
                 <StallChoice

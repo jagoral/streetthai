@@ -40,7 +40,7 @@ export function StallFrame({
   return (
     <ScreenFrame
       slot="stall-talk"
-      className="@container"
+      className="@container [@media(height<39rem)]:pb-[max(12px,env(safe-area-inset-bottom,0px))]"
       headerClassName="px-3"
       header={
         <>

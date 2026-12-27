@@ -2,10 +2,11 @@ import type { ConversationCard } from "@streetthai/content";
 import { useState } from "react";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { SpelledLine } from "../../components/spelled-line.tsx";
+import { cn } from "../../lib/utils.ts";
 import { otherVoice } from "../conversation/conversation-places.ts";
 import { SaidLine } from "./said-line.tsx";
 import { StallChoice } from "./stall-choice.tsx";
-import { StallButton, StallFrame, StallGoal, StallHeading } from "./stall-frame.tsx";
+import { isLowScreen, StallButton, StallFrame, StallGoal, StallHeading } from "./stall-frame.tsx";
 import { turnOf } from "./stall-run.ts";
 import type { StallPageProps } from "./stall-talk.tsx";
 
@@ -51,52 +52,57 @@ export function FindPage({
           Object.fromEntries(choices.map((card, at) => [`${at + 1}`, () => choose(card)]))),
       }}
       next={
-        isHeard && (
-          <div className="flex flex-col motion-safe:animate-in motion-safe:duration-260 motion-safe:ease-settle motion-safe:fade-in-0">
-            <StallGoal>{goal}</StallGoal>
-            <p role="status" className="pb-2 text-ui-md text-muted-foreground">
-              {run.isFromMemory ? (
-                "Say it aloud first, from memory."
-              ) : wrong === undefined ? (
-                "Which of your phrases says that?"
-              ) : (
-                <>
-                  <span className="font-medium text-foreground">Not now.</span> That one says “
-                  {wrong.meaning}”
-                </>
-              )}
-            </p>
+        <div
+          className={cn(
+            "flex flex-col",
+            isHeard
+              ? "motion-safe:animate-in motion-safe:duration-260 motion-safe:ease-settle motion-safe:fade-in-0"
+              : "invisible",
+          )}
+        >
+          <StallGoal>{goal}</StallGoal>
+          <p role="status" className="pb-2 text-ui-md text-muted-foreground">
             {run.isFromMemory ? (
-              <StallButton isWide={isWide} onClick={showChoices}>
-                Now find it
-              </StallButton>
+              "Say it aloud first, from memory."
+            ) : wrong === undefined ? (
+              "Which of your phrases says that?"
             ) : (
-              <div role="group" aria-label={goal} className="flex flex-col gap-2">
-                {choices.map((card, at) => {
-                  const isRuledOut = run.ruledOut.includes(card.id);
-                  return (
-                    <StallChoice
-                      key={card.id}
-                      hint={isWide ? `${at + 1}` : undefined}
-                      isOff={isRuledOut}
-                      isRuledOut={isRuledOut}
-                      onClick={() => choose(card)}
-                    >
-                      <span className="flex flex-wrap gap-x-[0.4em] font-sound font-semibold">
-                        <SpelledLine syllables={card.lines[voice].syllables} />
-                      </span>
-                      {isRuledOut && (
-                        <span className="block text-ui-sm text-muted-foreground">
-                          {card.meaning}
-                        </span>
-                      )}
-                    </StallChoice>
-                  );
-                })}
-              </div>
+              <>
+                <span className="font-medium text-foreground">Not now.</span>{" "}
+                <span className={isLowScreen() ? "sr-only" : undefined}>
+                  That one says “{wrong.meaning}”
+                </span>
+              </>
             )}
-          </div>
-        )
+          </p>
+          {run.isFromMemory ? (
+            <StallButton isWide={isWide} onClick={showChoices}>
+              Now find it
+            </StallButton>
+          ) : (
+            <div role="group" aria-label={goal} className="flex flex-col gap-2">
+              {choices.map((card, at) => {
+                const isRuledOut = run.ruledOut.includes(card.id);
+                return (
+                  <StallChoice
+                    key={card.id}
+                    hint={isWide ? `${at + 1}` : undefined}
+                    isOff={isRuledOut}
+                    isRuledOut={isRuledOut}
+                    onClick={() => choose(card)}
+                  >
+                    <span className="flex flex-wrap gap-x-[0.4em] font-sound font-semibold">
+                      <SpelledLine syllables={card.lines[voice].syllables} />
+                    </span>
+                    {isRuledOut && (
+                      <span className="block text-ui-sm text-muted-foreground">{card.meaning}</span>
+                    )}
+                  </StallChoice>
+                );
+              })}
+            </div>
+          )}
+        </div>
       }
     >
       {before === undefined ? (

@@ -62,7 +62,7 @@ test("the first talk shows the three prices, then leads over four lines to the e
   expect(heading()).toBe("Wait a moment, please.");
   expect(opened.audio.started.at(-1)).toBe(lines.wait.lines.female.clip?.url);
   expect(text()).toContain("The seller makes your drink.");
-  expect(text()).not.toContain("Find out the price");
+  expect(choices()).toEqual([]);
   await hear(opened);
 
   await expectGoal("Your drink is ready. Find out the price.");
@@ -261,7 +261,7 @@ test.for([
     if (zoom > 1) await zoomText(zoom);
     const opened = await open({ voice, isWide: width >= 1024 });
     const seen: (string | undefined)[] = [];
-    for (let step = 0; step < 30; step += 1) {
+    for (let step = 0; step < 40; step += 1) {
       const main = page.getByRole("main").element();
       await settle(main);
       expectTextInside(main);
@@ -272,7 +272,7 @@ test.for([
       expect([heading(), zoom === 1 ? scrollHeight : height]).toEqual([heading(), height]);
       seen.push(heading());
       if (heading() === "Your drink is paid for.") break;
-      await goOn(opened, voice);
+      await stumbleOn(opened, voice);
     }
     expect(seen.at(-1)).toBe("Your drink is paid for.");
     expect(boxOf(button("Done")).width).toBeGreaterThan(80);
@@ -340,20 +340,25 @@ async function openAt(line: "askPrice", setup: Setup = {}): Promise<Opened> {
   return opened;
 }
 
-/** Does the right thing on the open page, as a Learner who knows the lines. */
-async function goOn(opened: Opened, voice: Voice): Promise<void> {
+/** Goes on as a Learner who first takes every wrong phrase and misses every answer, because then the page is fullest. */
+async function stumbleOn(opened: Opened, voice: Voice): Promise<void> {
   const next = ["Go to the stall", "I said it", "Go on"].find(hasButton);
   if (next !== undefined) return press(next);
   if (heading() === "Listen.") {
     await startSound(opened);
     await hear(opened);
-    return press(hasButton("In cash") ? "In cash" : `${priceThatSounds(opened).baht} baht`);
+    if (hasButton("By card")) return press("By card");
+    return press(`${priceThatSounds(opened).baht === 20 ? 50 : 20} baht`);
   }
   if (choices().length === 0) return hear(opened);
   const goal = document.querySelector('main [role="group"]')?.ariaLabel ?? "";
   const line = goals.find(([start]) => goal.startsWith(start))?.[1];
   if (line === undefined) throw new Error(`no line for ${goal}`);
-  return choose(lines[line].lines[voice]);
+  const right = lines[line].lines[voice];
+  const wrong = choices().find(
+    (one) => one.ariaDisabled !== "true" && spelled(one) !== spelling(right),
+  );
+  return wrong === undefined ? choose(right) : act(() => wrong.click());
 }
 
 const goals = [
@@ -420,7 +425,9 @@ function nameOf(one: HTMLElement): string {
 
 /** The phrases to choose from. */
 function choices(): HTMLElement[] {
-  return [...document.querySelectorAll<HTMLElement>('main [role="group"] button')];
+  return [...document.querySelectorAll<HTMLElement>('main [role="group"] button')].filter((one) =>
+    one.checkVisibility({ visibilityProperty: true }),
+  );
 }
 
 async function choose(line: WordLine): Promise<void> {
