@@ -2833,15 +2833,16 @@
           "kind": "phrase",
           "id": "no-sugar",
           "situation": "Street food and drinks, Coffee and cold drinks",
-          "intent": "Ordering an iced coffee or tea. Say \"No sugar, please.\"",
+          "intent": "Ordering an iced coffee or tea. Ask the seller not to put sugar in.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: No sugar, please.",
+            "The line means: Don't add sugar, please.",
             "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: Do you want milk in it?",
             "They may reply: This one is already sweet.",
-            "What a Learner swaps in: milk or condensed milk"
+            "What a Learner swaps in: milk or condensed milk",
+            "From an earlier review: Keep the line, the Word Meanings, the replies and the tip."
           ]
         },
         {

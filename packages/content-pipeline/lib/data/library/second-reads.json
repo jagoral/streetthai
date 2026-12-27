@@ -24075,6 +24075,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "3dc568d1f76d6ae6c3c8646126f5e7e13272021446baa9dd396809fdda13a802",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ใส่น้ำตาลนะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "แต่นมข้นหวานอยู่แล้วนะคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "3dc568d1f76d6ae6c3c8646126f5e7e13272021446baa9dd396809fdda13a802",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "No sugar / Don't add sugar (or: doesn't have sugar added), polite. Natural everyday spoken Thai; nothing wrong or odd.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Do (you) add milk? / Does it have milk in it? / Would you like milk added? (polite yes/no question; subjectless, so who adds/wants milk depends on context). Natural everyday spoken Thai; nothing wrong or odd.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "This one is already sweet (polite statement). Natural everyday spoken Thai; nothing wrong or odd.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "no-thank-you": [
