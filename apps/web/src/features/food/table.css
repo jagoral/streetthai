@@ -369,12 +369,14 @@ html:active-view-transition-type(dish) {
     z-index: 2;
   }
 
+  /** Both pictures inherit how the corners run. Backwards, the old one would come back over the list. */
   &::view-transition-old(dish-cloth),
   &::view-transition-new(dish-cloth) {
     width: 100%;
     height: 100%;
     object-fit: cover;
     animation-duration: 160ms;
+    animation-direction: normal;
   }
 
   &::view-transition-old(dish-plate),
