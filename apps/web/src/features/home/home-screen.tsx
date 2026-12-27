@@ -58,7 +58,7 @@ export function HomeScreen({
   return (
     <HomeFrame>
       {hasSkipped ? (
-        <SkippedNote />
+        <SkippedNote nextId={next?.phrase.id} />
       ) : (
         <KnownNote next={next} done={done} hasSaidLines={hasSaidLines} />
       )}

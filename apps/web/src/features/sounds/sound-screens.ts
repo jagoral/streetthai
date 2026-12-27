@@ -97,11 +97,7 @@ export const soundScreens: readonly SoundScreen[] = [
       "intro-return": { parts: [{ text: "give back" }], after: "mid tone", vowel: "ʉ" },
       "intro-already": { parts: [{ text: "already" }], after: "high tone", vowel: "ɛ" },
       "intro-tell": { parts: [{ text: "tell" }], after: "low tone", vowel: "ɔ" },
-      "intro-you-to-a-close-friend": {
-        parts: [{ text: "you (to a close friend)" }],
-        after: "mid tone",
-        vowel: "ə",
-      },
+      "word-do-walk": { parts: [{ text: "walk" }], after: "mid tone", vowel: "ə" },
     },
   },
 ];

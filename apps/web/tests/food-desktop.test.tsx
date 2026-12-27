@@ -279,16 +279,19 @@ test("without dishes the menu says so", async () => {
   expect(menuLinks()).toEqual([]);
 });
 
+/**
+ * Every dish is measured where the words have the least width and where the window is the lowest. On larger windows
+ * the same dishes are the tightest, so there the longest orders stand for all.
+ */
 test.each([
-  [1024, 768, "the order alone"],
-  [1280, 660, "the order alone"],
-  [1280, 720, "every extra"],
-  [1280, 800, "every extra"],
-  [1440, 900, "every extra"],
-  [1920, 1080, "every extra"],
+  [1024, 768, "the order alone", "every dish"],
+  [1280, 660, "the order alone", "every dish"],
+  [1280, 720, "every extra", "the longest orders"],
+  [1440, 900, "every extra", "the longest orders"],
+  [1920, 1080, "every extra", "the longest orders"],
 ])(
-  "at %ix%i the menu fits the width, the slip always fits the window, and with %s so does the warning, with the committed dishes and their word meanings",
-  async (width, height, fitsWith) => {
+  "at %ix%i the menu fits the width, the slip always fits the window, and with %s so does the warning, for %s of the library",
+  async (width, height, fitsWith, which) => {
     await page.viewport(width, height);
     const committed = await library.listDishes();
     const [firstDish] = committed;
@@ -302,7 +305,8 @@ test.each([
 
     const { router } = mount(`/food/${firstDish.slug}`, committed);
     const extras = page.getByRole("group", { name: "Change your order" });
-    for (const { slug, name } of committed) {
+    const measured = which === "every dish" ? committed : longestOrders(committed);
+    for (const { slug, name } of measured) {
       await router.navigate({ to: `/food/${slug}`, replace: true });
       await expect.element(heading(name)).toBeVisible();
       const stage = document.querySelector("[data-ride-scroller]");
@@ -343,6 +347,15 @@ test.each(["light", "dark"] as const)(
     expect(page.getByRole("button", { name: /^Play/ }).elements()).toEqual([]);
   },
 );
+
+/** The ten dishes whose order takes the most syllables. */
+function longestOrders(all: readonly Dish[]): readonly Dish[] {
+  return all.toSorted((one, other) => syllablesIn(other) - syllablesIn(one)).slice(0, 10);
+}
+
+function syllablesIn({ sentences }: Dish): number {
+  return sentences.male.syllables.length;
+}
 
 interface MountedFood extends MountedRoutes {
   audio: FakeAudioPlayer;

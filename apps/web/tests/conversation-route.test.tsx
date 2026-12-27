@@ -218,6 +218,19 @@ describe("the ways in", () => {
     expect(page.getByText(note).elements(), "it is said once").toEqual([]);
   });
 
+  test("on a desktop the note after Skip goes with the first phrase", async () => {
+    await page.viewport(1280, 800);
+    const { app } = await landed();
+    await start.click();
+    await seen("Hello!");
+    await page.getByRole("button", { name: "Skip" }).click();
+    await expect.element(page.getByRole("status").filter({ hasText: note })).toBeInTheDocument();
+    expect(app.address()).toBe("/");
+    await page.getByRole("button", { name: /^Next phrase/ }).click();
+    await expect.element(page.getByRole("heading", { name: "My name's Sam." })).toBeVisible();
+    expect(page.getByText(note).elements()).toEqual([]);
+  });
+
   const known = page.getByText(/^You have already said the first lines to Bee\./);
 
   test("Go to Home after the lines ends it too, and Home says that its first lines are known", async () => {

@@ -2,7 +2,7 @@ import type { BuildMode } from "./build-mode.ts";
 import { currentPhraseId } from "./current-phrase-id.ts";
 import { conversationTopic, helloTopic } from "./data/first-conversation.ts";
 import { notYetLive } from "./data/not-yet-live.ts";
-import { soundIntroPack, soundIntroScreens } from "./data/sound-intro.ts";
+import { isSoundIntroWord, soundIntroScreens } from "./data/sound-intro.ts";
 import { wordGroups } from "./data/word-groups.ts";
 import { retiredPhrases } from "./data/retired-phrases.ts";
 import { firstConversationFrom, type FirstConversation } from "./first-conversation.ts";
@@ -266,7 +266,8 @@ export function createContentCatalog(
       .flatMap(({ words }) => words.filter(shows).map(({ id, meaning }) => [id, meaning] as const)),
   );
   const load = packLoader(entries);
-  const introWords = admitted.find(({ id }) => id === soundIntroPack)?.words.filter(shows) ?? [];
+  const introPacks = admitted.filter(({ words }) => words.some(isSoundIntroWord));
+  const introWords = introPacks.flatMap(({ words }) => words.filter(shows));
   const hasSoundIntro = soundIntroScreens
     .flat()
     .every((id) => introWords.some((word) => word.id === id && word.isVoiced));
@@ -402,7 +403,8 @@ export function createContentCatalog(
 
   async function getSoundIntro(): Promise<SoundIntro | undefined> {
     if (!hasSoundIntro) return undefined;
-    const { words } = await load(soundIntroPack);
+    const packs = await Promise.all(introPacks.map(({ id }) => load(id)));
+    const words = packs.flatMap((pack) => pack.words);
     return soundIntroScreens.map((screen) =>
       screen.flatMap((id) => words.filter((word) => word.id === id)),
     );

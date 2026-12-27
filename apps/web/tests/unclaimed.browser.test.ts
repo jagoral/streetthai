@@ -1,0 +1,261 @@
+import { createDb, deleteDb } from "@streetthai/db";
+import { isConfirmed } from "@streetthai/progress";
+import { getRxStorageDexie } from "rxdb/plugins/storage-dexie";
+import { afterEach, beforeEach, expect, test } from "vitest";
+import { clearTestDatabases } from "../../../packages/db/tests/clear-test-databases.ts";
+import { lastAccessKey } from "../src/billing/last-access.ts";
+import { createBrowserSessionStore } from "../src/billing/session-store.ts";
+import { politeWordKey } from "../src/db/learner-voice-store.ts";
+import { conversationKey } from "../src/features/conversation/conversation-store.ts";
+import { createPlaceStore } from "../src/features/topics/places.ts";
+import {
+  areaKey,
+  createArea,
+  databaseBehind,
+  ownerKey,
+  removedKey,
+  storageBehind,
+} from "../src/lib/area.ts";
+import { createAreaRecord, onlyInTurn, type AreaRecord } from "../src/sync/area-record.ts";
+import { deleteOldAreas } from "../src/sync/delete-old-areas.ts";
+import { claimsKey, findAllUnclaimed, findUnclaimed } from "../src/sync/unclaimed.ts";
+import { ProgressServer } from "./progress-server.ts";
+
+const openAll = () => window.localStorage;
+const inAreaTurn = onlyInTurn("unclaimed-test");
+const inSavedTurn = onlyInTurn("unclaimed-test-saved");
+const guest = "area-unclaimed-guest:";
+const mine = "area-unclaimed-ann:";
+const ann = { learnerId: "id-of-ann", email: "ann", token: "t" };
+const openDatabase = (name: string) => createDb({ storage: getRxStorageDexie(), name });
+let day = 25;
+let ids = 0;
+const today = () => `2026-12-${day}`;
+const newId = () => `id-${(ids += 1)}`;
+const open: (() => Promise<void>)[] = [];
+
+async function clear() {
+  await Promise.all(open.splice(0).map((close) => close()));
+  await clearTestDatabases("streetthai");
+  localStorage.clear();
+  day = 25;
+}
+beforeEach(clear);
+afterEach(clear);
+
+/** What somebody did in an area without an account. */
+async function learnAsGuest(prefix: string, opened: readonly string[], saved: readonly string[]) {
+  const places = createPlaceStore(() => storageBehind(localStorage, prefix));
+  for (const id of opened) places.open({ id });
+  const { memoryBank, close } = await openDatabase(databaseBehind(prefix));
+  for (const id of saved) await memoryBank.save(id, new Date(`${today()}T09:00:00.000Z`));
+  await close();
+}
+
+/** Ann is signed in, in her own area. `change` replaces a part of her record. */
+async function annIsHere(change: (record: AreaRecord) => Partial<AreaRecord> = () => ({})) {
+  localStorage.setItem(areaKey, mine);
+  localStorage.setItem(mine + ownerKey, ann.learnerId);
+  const area = createArea(openAll);
+  const session = createBrowserSessionStore(area.openStorage);
+  session.write(ann);
+  const { memoryBank, close } = await openDatabase(area.databaseName());
+  open.push(close);
+  await memoryBank.preload();
+  const record = createAreaRecord({
+    openStorage: area.openStorage,
+    openMemoryBank: async () => memoryBank,
+    inTurn: inSavedTurn,
+    today,
+    newId,
+  });
+  const options = {
+    area,
+    openAll,
+    session,
+    record: { ...record, ...change(record) },
+    inAreaTurn,
+    inSavedTurn,
+    openDatabase,
+    today,
+    newId,
+  };
+  return {
+    session,
+    record,
+    find: () => findUnclaimed(options),
+    findAll: () => findAllUnclaimed(options),
+    /** The same look, on a device that would tell when a database is opened. */
+    findWithoutDatabase: () =>
+      findUnclaimed({ ...options, openDatabase: () => Promise.reject(new Error("opened")) }),
+    storage: area.openStorage(),
+    opened: () => createPlaceStore(area.openStorage).read().opened,
+    saved: () => memoryBank.phrases()?.map(({ id }) => id),
+  };
+}
+
+test.each([
+  ["the first area", ""],
+  ["a later area", guest],
+])("a yes brings the progress of %s into the account, and the old area goes", async (_, prefix) => {
+  await learnAsGuest(prefix, ["hello", "thank-you"], ["hello"]);
+  const tab = await annIsHere();
+  createPlaceStore(() => tab.storage).open({ id: "how-much" });
+  const question = await tab.find();
+  expect(question).toMatchObject({ found: { opened: 2, saved: 1 } });
+
+  await question?.yes();
+
+  expect(tab.opened()).toEqual(["how-much", "hello", "thank-you"]);
+  expect(tab.saved()).toEqual(["hello"]);
+  const server = new ProgressServer();
+  const request = await tab.record.note();
+  expect(isConfirmed(await tab.record.receive(request, server.answer(request, today())))).toBe(
+    true,
+  );
+  expect(server.account.entries.has("phrase:thank-you")).toBe(true);
+  expect(await tab.find()).toBeUndefined();
+
+  await deleteOldAreas({
+    openAll,
+    openLocks: () => navigator.locks,
+    inAreaTurn,
+    inSavedTurn,
+    openDatabase,
+    deleteDatabase: (name) => deleteDb({ storage: getRxStorageDexie(), name }),
+    today,
+    newId,
+  });
+  expect(
+    Object.keys(localStorage).filter((key) => key !== areaKey && !key.startsWith(mine)),
+  ).toEqual([]);
+  expect(tab.opened()).toHaveLength(3);
+});
+
+test("a name comes along where there is none here, and a choice that was made here stays", async () => {
+  await learnAsGuest(guest, ["hello"], []);
+  localStorage.setItem(guest + conversationKey, '{"name":"Ann"}');
+  localStorage.setItem(guest + politeWordKey, "krap");
+  localStorage.setItem(guest + lastAccessKey, "of nobody");
+  const tab = await annIsHere();
+  tab.storage.setItem(politeWordKey, "ka");
+  await tab.record.note();
+
+  await (await tab.find())?.yes();
+
+  expect(tab.storage.getItem(conversationKey)).toBe('{"name":"Ann"}');
+  expect(tab.storage.getItem(politeWordKey)).toBe("ka");
+  expect(tab.storage.getItem(lastAccessKey)).toBeNull();
+  expect(tab.session.read()).toEqual(ann);
+});
+
+test("a no is final for this progress, and more progress is asked about anew", async () => {
+  await learnAsGuest(guest, ["hello"], []);
+  const tab = await annIsHere();
+  await (await tab.find())?.no();
+  day += 1;
+  expect(await tab.findWithoutDatabase()).toBeUndefined();
+  expect(tab.opened()).toEqual([]);
+
+  await learnAsGuest(guest, ["thank-you"], []);
+  expect(await tab.find()).toMatchObject({ found: { opened: 2, saved: 0 } });
+});
+
+test("after a wrong no, Settings still finds all of it, and a yes brings it into the account", async () => {
+  await learnAsGuest("", ["hello"], []);
+  await learnAsGuest(guest, ["thank-you"], ["how-much"]);
+  const tab = await annIsHere();
+  await (await tab.find())?.no();
+  await (await tab.find())?.no();
+  expect(await tab.find()).toBeUndefined();
+
+  const all = await tab.findAll();
+  expect(all.map(({ found }) => found)).toEqual(
+    expect.arrayContaining([
+      { opened: 1, saved: 0 },
+      { opened: 1, saved: 1 },
+    ]),
+  );
+  for (const question of all) await question.yes();
+  expect(tab.opened()).toHaveLength(2);
+  expect(tab.saved()).toEqual(["how-much"]);
+  expect(await tab.findAll()).toEqual([]);
+});
+
+test("Settings offers nothing while nobody is signed in, and nothing of somebody else", async () => {
+  await learnAsGuest(guest, ["hello"], []);
+  const tab = await annIsHere();
+  localStorage.setItem(guest + ownerKey, "id-of-ben");
+  expect(await tab.findAll()).toEqual([]);
+  localStorage.removeItem(guest + ownerKey);
+  tab.session.write(null);
+  expect(await tab.findAll()).toEqual([]);
+});
+
+test("closed, it comes once more on another day, and then never again", async () => {
+  await learnAsGuest(guest, ["hello"], []);
+  const tab = await annIsHere();
+  await (await tab.find())?.later();
+  expect(await tab.findWithoutDatabase()).toBeUndefined();
+
+  day += 1;
+  const second = await tab.find();
+  expect(second).toBeDefined();
+  await second?.later();
+
+  day += 1;
+  expect(await tab.find()).toBeUndefined();
+  expect(localStorage.getItem(guest + removedKey)).toBeNull();
+});
+
+test("the answer of one person says nothing for the next one", async () => {
+  await learnAsGuest(guest, ["hello"], []);
+  const tab = await annIsHere();
+  await (await tab.find())?.no();
+  localStorage.removeItem(mine + claimsKey);
+  expect(await tab.find()).toMatchObject({ found: { opened: 1 } });
+});
+
+test("nothing is asked without a phrase, about somebody's own area, or while nobody is signed in", async () => {
+  createPlaceStore(() => storageBehind(localStorage, guest)).start({ id: "hello" });
+  const tab = await annIsHere();
+  expect(await tab.find()).toBeUndefined();
+
+  await learnAsGuest(guest, ["hello"], []);
+  localStorage.setItem(guest + ownerKey, "id-of-ben");
+  expect(await tab.find()).toBeUndefined();
+
+  localStorage.removeItem(guest + ownerKey);
+  tab.session.write(null);
+  expect(await tab.find()).toBeUndefined();
+});
+
+test("a yes that stops half-way loses nothing, and the next yes counts nothing twice", async () => {
+  await learnAsGuest(guest, ["hello"], ["hello"]);
+  const stopped = await annIsHere(({ take }) => ({
+    take: async (other) => {
+      await take(other);
+      throw new Error("the app is gone");
+    },
+  }));
+  await expect((await stopped.find())?.yes()).rejects.toThrow("the app is gone");
+  expect(localStorage.getItem(guest + removedKey)).toBeNull();
+  await open.pop()?.();
+
+  const tab = await annIsHere();
+  await (await tab.find())?.yes();
+  const request = await tab.record.note();
+  expect(request.entries.filter(({ kind }) => kind === "save")).toHaveLength(1);
+  expect(tab.saved()).toEqual(["hello"]);
+  expect(localStorage.getItem(guest + removedKey)).toBe("1");
+});
+
+test("an answer after the person has signed out changes nothing", async () => {
+  await learnAsGuest(guest, ["hello"], []);
+  const tab = await annIsHere();
+  const question = await tab.find();
+  tab.session.write(null);
+  await question?.yes();
+  expect(tab.opened()).toEqual([]);
+  expect(localStorage.getItem(guest + removedKey)).toBeNull();
+});
