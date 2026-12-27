@@ -55,7 +55,7 @@ test.each([
   await expect
     .element(
       sheet.getByText(
-        `On this ${device}, 12 phrases were opened and 3 were saved without an account. If they are yours, you can add them to your account. If not, they stay on this ${device}, and nothing is added to your account. You can also decide later in Settings.`,
+        `On this ${device}, 12 phrases were opened and 3 were saved without an account. If they are yours, you can add them to your account. If not, they stay on this ${device}, and nothing is added to your account. You can change this later in Settings.`,
       ),
     )
     .toBeVisible();

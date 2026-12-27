@@ -64,7 +64,7 @@ export function ClaimSheet({
   );
 }
 
-const canWait = "You can also decide later in Settings.";
+const canWait = "You can change this later in Settings.";
 
 /** It speaks of the phrases, not of a somebody, who would sound like a stranger on the phone. */
 function wordsFor({ opened, saved }: UnclaimedProgress, device: "phone" | "device") {
