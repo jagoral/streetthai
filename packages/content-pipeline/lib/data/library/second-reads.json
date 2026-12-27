@@ -1873,6 +1873,32 @@
       "date": "2026-12-25"
     }
   ],
+  "boiled-egg": [
+    {
+      "textHash": "ef4a9f973ee009ba4c16d79ffd09966227cbcbbc11dd97362b02aea24cee4f37",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เอาไข่ต้มครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "ef4a9f973ee009ba4c16d79ffd09966227cbcbbc11dd97362b02aea24cee4f37",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Literally \"Take boiled egg\" (\"I'll have a boiled egg\", quantity unspecified). Natural everyday stall Thai; both polite particles are right.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
   "book-a-table": [
     {
       "textHash": "d30568eecbd52dc94550d43e933a613030b1f55be0b66395bc8d0d1b893030b7",
@@ -4763,6 +4789,32 @@
       "date": "2026-12-27"
     }
   ],
+  "chicken-breast": [
+    {
+      "textHash": "cac332bd2b2ea8ee4319f276a01473c0b44344c3d7203247d12a6546a3efccda",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เอาอกครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "cac332bd2b2ea8ee4319f276a01473c0b44344c3d7203247d12a6546a3efccda",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Literally \"Take chicken breast\" (\"I'll have chicken breast\"). Natural everyday stall Thai; both polite particles are right.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
   "clean-the-room": [
     {
       "textHash": "ea9a4dd70d537b77deba41866976f7cd2d8c9f2278bbbc2529824ae42a0aac26",
@@ -6345,6 +6397,42 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "dont-know-this-person": [
+    {
+      "textHash": "e94a7348374cc4404dbe6ac9d237d3a83b3884fe9fe90cdd5ef1c62a13edfc03",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่รู้จักคนนี้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่ต้องกลัวนะครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "e94a7348374cc4404dbe6ac9d237d3a83b3884fe9fe90cdd5ef1c62a13edfc03",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "(I) don't know this person [polite statement: male / female]. Completely natural everyday spoken Thai; omitting the subject pronoun is standard and the polite statement particles are correct.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "What happened? / What's going on? [polite question: male / female]. Completely natural everyday spoken Thai; the polite question particles (including female คะ) are used correctly.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "dont-like-running": [
@@ -17621,6 +17709,50 @@
         }
       ],
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "6469f7d76dfc4286c03f8dff3e70cad16fbeb0cea4b93aaa2d961930f8745978",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "น้ำมันน้อยๆ ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ค่ะ น้อยๆ นะคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "6469f7d76dfc4286c03f8dff3e70cad16fbeb0cea4b93aaa2d961930f8745978",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Literally \"Oil little a-bit\" (\"A bit less oil, please\"). Natural as a quick modifier when ordering cooked-to-order food, though slightly elliptical without a verb like ใส่ (ใส่น้ำมันน้อยหน่อย / ใส่น้ำมันน้อยๆ).",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Literally \"Can\" (\"Sure\" / \"Okay, can do\"). Completely natural stall response; both polite particles are right.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Literally \"This one made-ahead already\" (\"This one is already pre-made\"). Natural vendor speech; both polite particles are right.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "less-rice": [
@@ -19745,6 +19877,50 @@
         }
       ],
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "6c582908e25dd10880ee4d0678e6c745f2845f6871dd842c089b2fe9e6e87a43",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ขอผักเยอะๆ ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ผักเพิ่มคิดเพิ่มนะครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "6c582908e25dd10880ee4d0678e6c745f2845f6871dd842c089b2fe9e6e87a43",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "May I have lots of vegetables, please. Completely natural everyday spoken Thai; both ครับ and ค่ะ fit.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "That's five baht extra, okay? Natural polite stall Thai from a vendor informing a customer of a 5-baht surcharge; นะครับ and นะคะ are both correct.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "This is all the vegetables left (there's only this much vegetable left). Natural everyday spoken Thai for a vendor gesturing at the remaining vegetables; slightly brisk without นะ, though normal at a busy stall.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "my-birthday-in-may": [
@@ -20725,6 +20901,32 @@
       "date": "2026-12-25"
     }
   ],
+  "no-fat": [
+    {
+      "textHash": "d4254007bf1a1c1d30586d95c323333837114c66d6a383e07c3a42be479a858d",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่เอามันครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "d4254007bf1a1c1d30586d95c323333837114c66d6a383e07c3a42be479a858d",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Literally \"Don't take fat\" (\"No fat, please\") at a meat stall, though out of context มัน can also mean \"potato/sweet potato\" or the blunt pronoun \"it\". Natural at a pork/meat stall like ข้าวขาหมู, though ไม่เอาติดมัน or เอาเนื้อล้วน is less ambiguous if the topic is not already fatty meat.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
   "no-hot-water": [
     {
       "textHash": "3328e9c27c35f1403f136c09ecf3b559e381e4ef1f2e2b9f9165f9e2ddfc6f17",
@@ -20885,6 +21087,32 @@
         }
       ],
       "date": "2026-12-26"
+    }
+  ],
+  "no-rice": [
+    {
+      "textHash": "849e72ab676739268b9e80288b15680664c7bc7d29703e673e3e19bfdc539d0c",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่เอาข้าวครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "849e72ab676739268b9e80288b15680664c7bc7d29703e673e3e19bfdc539d0c",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Literally \"Don't take rice\" (\"No rice, please\"). Natural everyday stall Thai; both polite particles are right.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "no-skin": [
@@ -34125,6 +34353,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "d3672fe6f29978e538436b06cb26cf5b126411352ce80a42d0443c4391ee6505",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ว่างๆ ชอบทำอะไรครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ชอบดูหนังครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ชอบฟังเพลงค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "d3672fe6f29978e538436b06cb26cf5b126411352ce80a42d0443c4391ee6505",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "What do you like to do? (polite, subject omitted). Natural everyday spoken Thai; it is general rather than specifying free time, and the polite question endings ครับ / คะ are right.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I like to cook / I like cooking. (polite, subject omitted). Natural everyday spoken Thai; ทำอาหาร is standard and completely normal (slightly neater than casual ทำกับข้าว), and the statement endings ครับ / ค่ะ are right.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I like going out / going on trips / traveling. (polite, subject omitted). Natural everyday spoken Thai; ไปเที่ยว covers both going out for fun and taking trips, and the statement endings ครับ / ค่ะ are right.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "what-do-you-think": [

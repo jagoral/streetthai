@@ -779,6 +779,8 @@
     "ห้าสิบ": ["hâa-sìp"],
     "ฬา": ["laa"],
     "อ": ["ɔɔ", "ɔɔ-àang", "à-"],
+    "อก": ["òk"],
+    "อกไก่": [],
     "อยาก": ["yàak"],
     "อยู่": ["yùu"],
     "อย่า": ["yàa"],
@@ -1107,6 +1109,7 @@
     "ไก่": ["gài"],
     "ไข่": ["kài"],
     "ไข่ดาว": ["kài-daao"],
+    "ไข่ต้ม": ["kài-dtôm"],
     "ไข่เจียว": ["kài-jiao"],
     "ไข้": ["kâi"],
     "ไง": ["ngai"],
@@ -4095,6 +4098,11 @@
       "within": 2099,
       "commonerOrder": null
     },
+    "ผักเหลือแค่นี้": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "ผัด": {
       "whole": 1,
       "within": 445,
@@ -6955,6 +6963,11 @@
       "within": 4480,
       "commonerOrder": null
     },
+    "อันนี้ทำไว้แล้ว": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "อันนี้นะ": {
       "whole": 7,
       "within": 58,
@@ -8065,6 +8078,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "เพิ่มห้าบาทนะ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "เพิ่มเนื้อ": {
       "whole": 0,
       "within": 13,
@@ -8600,6 +8618,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "เอาอกไก่": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "เอาอะไรดี": {
       "whole": 3,
       "within": 38,
@@ -8643,6 +8666,11 @@
     "เอาไก่ไหม": {
       "whole": 0,
       "within": 2,
+      "commonerOrder": null
+    },
+    "เอาไข่ต้ม": {
+      "whole": 0,
+      "within": 4,
       "commonerOrder": null
     },
     "เอาไม่เผ็ดเลยไหม": {
@@ -9970,6 +9998,11 @@
       "within": 8,
       "commonerOrder": null
     },
+    "ไม่รู้จักคนนี้": {
+      "whole": 0,
+      "within": 8,
+      "commonerOrder": null
+    },
     "ไม่รู้จักที่นี่": {
       "whole": 0,
       "within": 12,
@@ -10095,9 +10128,19 @@
       "within": 0,
       "commonerOrder": null
     },
+    "ไม่เอาข้าว": {
+      "whole": 0,
+      "within": 2,
+      "commonerOrder": null
+    },
     "ไม่เอาถุง": {
       "whole": 1,
       "within": 5,
+      "commonerOrder": null
+    },
+    "ไม่เอามัน": {
+      "whole": 0,
+      "within": 132,
       "commonerOrder": null
     },
     "ไม่เอาสั้นมากนะ": {

@@ -878,6 +878,29 @@
     ],
     "date": "2026-12-25"
   },
+  "boiled-egg": {
+    "textHash": "ef4a9f973ee009ba4c16d79ffd09966227cbcbbc11dd97362b02aea24cee4f37",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
   "book-a-table": {
     "textHash": "d30568eecbd52dc94550d43e933a613030b1f55be0b66395bc8d0d1b893030b7",
     "verdict": "approve",
@@ -2142,6 +2165,29 @@
     ],
     "date": "2026-12-27"
   },
+  "chicken-breast": {
+    "textHash": "cac332bd2b2ea8ee4319f276a01473c0b44344c3d7203247d12a6546a3efccda",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"เอาอกครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
   "clean-the-room": {
     "textHash": "08a495ac2dfff21b24225275086d1d8820c16435fb016f95a3ecaa4e6d99ba1d",
     "verdict": "approve",
@@ -2608,6 +2654,29 @@
       "Street reader (Claude Sonnet 5.6)"
     ],
     "date": "2026-12-25"
+  },
+  "dont-know-this-person": {
+    "textHash": "e94a7348374cc4404dbe6ac9d237d3a83b3884fe9fe90cdd5ef1c62a13edfc03",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
   },
   "dont-like-running": {
     "textHash": "f97ee18141f1f94bb6783fb3b6717fc6a79ec3eaf079e76e30e8890f870462d5",
@@ -7872,13 +7941,16 @@
     "date": "2026-12-25"
   },
   "less-oil": {
-    "textHash": "80072f26b84ae4ddf585c1185576bc273e27d023ed17a905876e78934da81ea4",
+    "textHash": "6469f7d76dfc4286c03f8dff3e70cad16fbeb0cea4b93aaa2d961930f8745978",
     "verdict": "approve",
-    "risk": "low",
-    "reasons": [],
+    "risk": "medium",
+    "reasons": [
+      "The line is understood and acceptable, but this pattern sits more easily on a taste word such as spicy or sweet than on a noun such as oil. With oil, a local more often opens with the request word and says 'not much' twice.",
+      "Street reader (Claude Sonnet 5.6) would say \"น้ำมันน้อยๆ ครับ\"."
+    ],
     "scores": {
       "meaning": 2,
-      "naturalness": 2,
+      "naturalness": 1,
       "wordOrder": 2,
       "register": 2,
       "brevity": 2,
@@ -7892,7 +7964,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-26"
+    "date": "2026-12-27"
   },
   "less-rice": {
     "textHash": "f2697b507883f9c9a973173c72eff79125edfc223a48e91978a786ba92e08b66",
@@ -8765,7 +8837,7 @@
     "date": "2026-12-27"
   },
   "more-vegetables": {
-    "textHash": "61b2b22cc0e57cdf11ba4caee49462c06caf434da1047afa857aeacdddcc37ef",
+    "textHash": "6c582908e25dd10880ee4d0678e6c745f2845f6871dd842c089b2fe9e6e87a43",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -8785,7 +8857,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-26"
+    "date": "2026-12-27"
   },
   "my-birthday-in-may": {
     "textHash": "45de17a821d4541bba6e1510b40f43c0050007a06f8d5086f6d2550cc9d38747",
@@ -9144,6 +9216,31 @@
     ],
     "date": "2026-12-25"
   },
+  "no-fat": {
+    "textHash": "d4254007bf1a1c1d30586d95c323333837114c66d6a383e07c3a42be479a858d",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "The word for fat also means \"it\" and is part of the word for potato, so without a fatty meat dish in view the line can be heard as \"I do not want it\". It is clear at a pork leg stall, but the place on the card is only a stall that cooks to order."
+    ],
+    "scores": {
+      "meaning": 1,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
   "no-hot-water": {
     "textHash": "7bebbbc2e5959be3808d35badb726a22a84f0604cbfb6a568ec34ad56ebf8478",
     "verdict": "approve",
@@ -9195,6 +9292,29 @@
       "Blind reader (Gemini 4 Neon)"
     ],
     "date": "2026-12-26"
+  },
+  "no-rice": {
+    "textHash": "849e72ab676739268b9e80288b15680664c7bc7d29703e673e3e19bfdc539d0c",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
   },
   "no-skin": {
     "textHash": "d297da747b8defe8996103bfe576ec8a92c132f8a76876a723d277c2c6856096",
@@ -14806,10 +14926,10 @@
     "date": "2026-12-25"
   },
   "what-do-you-like-doing": {
-    "textHash": "74b4688cfc3c839d0ddc465d787ec7dee13b86670a3d673ecedce60eaade2a8e",
+    "textHash": "d3672fe6f29978e538436b06cb26cf5b126411352ce80a42d0443c4391ee6505",
     "verdict": "approve",
-    "risk": "low",
-    "reasons": [],
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ว่างๆ ชอบทำอะไรครับ\"."],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -14823,10 +14943,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   "what-do-you-think": {
     "textHash": "82248f9b01b18b44087e1828d00de6fdf4c7e68927b2dafbcfa40f4fadf27786",

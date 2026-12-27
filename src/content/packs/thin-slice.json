@@ -10724,194 +10724,6 @@
       }
     },
     {
-      "id": "hobby-not-really-travel",
-      "status": "generated",
-      "meaning": "I don't really like going on trips",
-      "lines": {
-        "male": {
-          "thai": "ไม่ค่อยชอบไปเที่ยวครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "mâi",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "kɔ̂i",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "chɔ̂ɔp",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "bpai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "tîao",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["not very", "like", "go", "sightsee"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-travel-male-cf1196c17b4f.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.26, 0.44, 0.66, 0.86, 1.02, 1.4],
-              "ends": [0.44, 0.66, 0.86, 1.02, 1.4, 1.62],
-              "length": 1.78
-            }
-          }
-        },
-        "female": {
-          "thai": "ไม่ค่อยชอบไปเที่ยวค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "mâi",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "kɔ̂i",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "chɔ̂ɔp",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "bpai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "tîao",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["not very", "like", "go", "sightsee"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-travel-female-cadc91cd40a9.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.34, 0.58, 0.78, 0.92, 1.34],
-              "ends": [0.34, 0.58, 0.78, 0.92, 1.34, 1.56],
-              "length": 1.78
-            }
-          }
-        }
-      }
-    },
-    {
-      "id": "hobby-ask-travel",
-      "status": "generated",
-      "meaning": "Do you like going on trips?",
-      "lines": {
-        "male": {
-          "thai": "ชอบไปเที่ยวไหมครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "chɔ̂ɔp",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "bpai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "tîao",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mái",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["like", "go", "sightsee", "or not?"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-travel-male-e55d9e9629bc.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.26, 0.48, 0.62, 0.84, 1],
-              "ends": [0.48, 0.62, 0.84, 1, 1.22],
-              "length": 1.36
-            }
-          }
-        },
-        "female": {
-          "thai": "ชอบไปเที่ยวไหมคะ",
-          "particle": "ká",
-          "syllables": [
-            {
-              "soundSpelling": "chɔ̂ɔp",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "bpai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "tîao",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mái",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ká",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["like", "go", "sightsee", "or not?"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-travel-female-56fbb07af8db.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.38, 0.5, 0.78, 0.96],
-              "ends": [0.38, 0.5, 0.78, 0.96, 1.16],
-              "length": 1.36
-            }
-          }
-        }
-      }
-    },
-    {
       "id": "hobby-like-sea",
       "status": "generated",
       "meaning": "I like going to the sea.",
@@ -11203,6 +11015,194 @@
               "starts": [0.18, 0.4, 0.58, 0.68, 0.86, 1.06],
               "ends": [0.4, 0.58, 0.68, 0.82, 1.04, 1.26],
               "length": 1.46
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-not-really-travel",
+      "status": "generated",
+      "meaning": "I don't really like going on trips",
+      "lines": {
+        "male": {
+          "thai": "ไม่ค่อยชอบไปเที่ยวครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tîao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "go", "sightsee"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-travel-male-cf1196c17b4f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.44, 0.66, 0.86, 1.02, 1.4],
+              "ends": [0.44, 0.66, 0.86, 1.02, 1.4, 1.62],
+              "length": 1.78
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่ค่อยชอบไปเที่ยวค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tîao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "go", "sightsee"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-travel-female-cadc91cd40a9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.34, 0.58, 0.78, 0.92, 1.34],
+              "ends": [0.34, 0.58, 0.78, 0.92, 1.34, 1.56],
+              "length": 1.78
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-ask-travel",
+      "status": "generated",
+      "meaning": "Do you like going on trips?",
+      "lines": {
+        "male": {
+          "thai": "ชอบไปเที่ยวไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tîao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "go", "sightsee", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-travel-male-e55d9e9629bc.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.48, 0.62, 0.84, 1],
+              "ends": [0.48, 0.62, 0.84, 1, 1.22],
+              "length": 1.36
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบไปเที่ยวไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tîao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "go", "sightsee", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-travel-female-56fbb07af8db.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.38, 0.5, 0.78, 0.96],
+              "ends": [0.38, 0.5, 0.78, 0.96, 1.16],
+              "length": 1.36
             }
           }
         }

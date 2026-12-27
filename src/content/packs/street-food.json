@@ -5885,85 +5885,6 @@
       }
     },
     {
-      "id": "less-rice",
-      "status": "generated",
-      "meaning": "A bit less rice, please.",
-      "lines": {
-        "male": {
-          "thai": "ข้าวน้อยหน่อยครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "kâao",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nɔ́ɔi",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nɔ̀i",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["rice", "not much", "a little"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/street-food/less-rice-male-ddf43e141180.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.48, 0.7, 0.92],
-              "ends": [0.48, 0.7, 0.92, 1.16],
-              "length": 1.36
-            }
-          }
-        },
-        "female": {
-          "thai": "ข้าวน้อยหน่อยค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "kâao",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nɔ́ɔi",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nɔ̀i",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["rice", "not much", "a little"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/street-food/less-rice-female-59639c256a6a.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.16, 0.44, 0.66, 0.94],
-              "ends": [0.42, 0.66, 0.94, 1.2],
-              "length": 1.36
-            }
-          }
-        }
-      }
-    },
-    {
       "id": "more-vegetables",
       "status": "generated",
       "meaning": "Lots of vegetables, please.",
@@ -6047,6 +5968,85 @@
               "starts": [0.16, 0.46, 0.68, 0.9, 1.28],
               "ends": [0.46, 0.68, 0.9, 1.22, 1.54],
               "length": 1.75
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "less-rice",
+      "status": "generated",
+      "meaning": "A bit less rice, please.",
+      "lines": {
+        "male": {
+          "thai": "ข้าวน้อยหน่อยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ́ɔi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["rice", "not much", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/less-rice-male-ddf43e141180.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.48, 0.7, 0.92],
+              "ends": [0.48, 0.7, 0.92, 1.16],
+              "length": 1.36
+            }
+          }
+        },
+        "female": {
+          "thai": "ข้าวน้อยหน่อยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ́ɔi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["rice", "not much", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/less-rice-female-59639c256a6a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.44, 0.66, 0.94],
+              "ends": [0.42, 0.66, 0.94, 1.2],
+              "length": 1.36
             }
           }
         }

@@ -2553,7 +2553,9 @@
               "can-i-order",
               "whats-good",
               "want-to-try-this",
-              "one-pad-thai"
+              "one-pad-thai",
+              "less-oil",
+              "more-vegetables"
             ]
           },
           {
@@ -2665,6 +2667,36 @@
             "They may reply: Shrimp or pork?",
             "What a Learner swaps in: another dish from the Word Set Thai dishes",
             "From an earlier review: The tip, in exactly these words: Put another dish in place of pàt-tai. For a curry use tûai, bowl, and for khao soi use chaam, noodle bowl."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "less-oil",
+          "situation": "Street food and drinks, Sit down and choose",
+          "intent": "Ask for a stir-fry or fried rice with less oil: oil, not much, a little. The same pattern as 'A bit less spicy, please.', with no verb and no opening request word.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: A bit less oil, please.",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Sure.",
+            "They may reply: This one's already made.",
+            "From an earlier review: Keep the line and the Word Meanings. The tip, in exactly these words: Say it when you order, before the cook starts. The second reply is friendly: this one is already made, so it cannot change."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "more-vegetables",
+          "situation": "Street food and drinks, Sit down and choose",
+          "intent": "Ask for plenty of vegetables in noodle soup or stir-fried noodles: may I have, vegetables, a lot, said twice. Not the word for adding, which can mean a paid extra.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Lots of vegetables, please.",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: It's five baht more, OK?",
+            "They may reply: This is all we have left.",
+            "From an earlier review: Keep the line and the Word Meanings. The tip, in exactly these words: A little more is often free. A lot more can cost a little extra. The first reply says the price and checks that it is all right. The second reply is friendly: the vegetables are nearly gone."
           ]
         },
         {
@@ -2933,18 +2965,6 @@
         },
         {
           "kind": "word",
-          "id": "less-oil",
-          "situation": "At a food stall, right after ordering a dish that is cooked to order",
-          "intent": "Ask for a stir-fry or fried rice with less oil: oil, not much, a little. The same pattern as 'A bit less spicy, please.', with no verb and no opening request word.",
-          "sentence": "statement",
-          "notes": [
-            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
-            "The line means: A bit less oil, please.",
-            "It is a wish about taste. It says nothing about an allergy."
-          ]
-        },
-        {
-          "kind": "word",
           "id": "less-rice",
           "situation": "At a food stall, right after ordering a dish that is cooked to order",
           "intent": "Ask for less rice with chicken rice or stewed pork leg: rice, not much, a little. The same pattern as 'A bit less spicy, please.', with no verb and no opening request word.",
@@ -2969,18 +2989,6 @@
         },
         {
           "kind": "word",
-          "id": "more-vegetables",
-          "situation": "At a food stall, right after ordering a dish that is cooked to order",
-          "intent": "Ask for plenty of vegetables in noodle soup or stir-fried noodles: may I have, vegetables, a lot, said twice. Not the word for adding, which can mean a paid extra.",
-          "sentence": "statement",
-          "notes": [
-            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
-            "The line means: Lots of vegetables, please.",
-            "It is a wish about taste. It says nothing about an allergy."
-          ]
-        },
-        {
-          "kind": "word",
           "id": "no-skin",
           "situation": "At a food stall, right after ordering a dish that is cooked to order",
           "intent": "Say that you do not want the skin, with chicken rice or stewed pork leg: not, want, skin. Not 'do not put in', because the skin is a part of the meat.",
@@ -2988,6 +2996,42 @@
           "notes": [
             "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
             "The line means: No skin, please.",
+            "It is a wish about taste. It says nothing about an allergy."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "no-fat",
+          "situation": "At a food stall, right after ordering a dish that is cooked to order",
+          "intent": "Say that you do not want the fatty pieces, with stewed pork leg: not, want, fat. The same pattern as 'No skin, please.' It is about the pieces of meat, not about the oil in the pan.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: No fat, please.",
+            "It is a wish about taste. It says nothing about an allergy."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "chicken-breast",
+          "situation": "At a food stall, right after ordering a dish that is cooked to order",
+          "intent": "Choose the breast at a stall for chicken rice or grilled chicken: take, chicken breast. The shortest respectful form, with no opening request word.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Chicken breast, please.",
+            "It is a wish about taste. It says nothing about an allergy."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "no-rice",
+          "situation": "At a food stall, right after ordering a dish that is cooked to order",
+          "intent": "Say that you do not want the rice that comes with a dish: not, want, rice. The same pattern as 'No skin, please.'",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: No rice, please.",
             "It is a wish about taste. It says nothing about an allergy."
           ]
         },
@@ -3068,6 +3112,17 @@
           "notes": [
             "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
             "The line means: More shrimp, please."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "boiled-egg",
+          "situation": "At a food stall, right after ordering a dish that is cooked to order",
+          "intent": "Choose a boiled egg with stewed pork leg or noodle soup, where the stall has them ready: take, boiled egg. The shortest respectful form, with no opening request word.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: A boiled egg, please."
           ]
         },
         {
@@ -4598,7 +4653,7 @@
             "The line means: What do you like to do?",
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
             "They may reply: I like cooking.",
-            "They may reply: I like going out.",
+            "They may reply: I like going on trips.",
             "From an earlier review: The tip, in exactly these words: To ask about days off, say wan yùt chɔ̂ɔp tam à-rai, what do you like to do on days off."
           ]
         },
@@ -8546,6 +8601,7 @@
               "fell-off-scooter",
               "lost-my-phone",
               "leave-me-alone",
+              "dont-know-this-person",
               "sorry-for-your-loss"
             ]
           }
@@ -8741,6 +8797,22 @@
             "The wrong register can offend or mislead here.",
             "How locals use it: Only when \"No, thank you\" did not work. Firm and steady, not angry. Say it once, then walk towards other people.",
             "From an earlier review: The tip says that the Thai is blunter than the English \"please\"."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "dont-know-this-person",
+          "situation": "Health and help, Trouble and bad news",
+          "intent": "Tell people nearby that the person who follows or bothers you is a stranger to you, so that they can step in: not, know a person, this person. No word for I.",
+          "sentence": "statement",
+          "replies": 1,
+          "notes": [
+            "The line means: I don't know this person.",
+            "Said to: A stranger. Address: Older sibling when you need to get their attention.",
+            "They may reply: What happened?",
+            "The wrong register can offend or mislead here.",
+            "How locals use it: Said loudly to the people around, not to the stranger. For somebody who keeps following or bothering you, not for a pushy seller.",
+            "From an earlier review: The tip, in exactly these words: Say it loudly to people near you, and go to them or to an open shop. Use it when a stranger keeps following or bothering you, not for a pushy seller. In danger, shout chûai dûai, help! The reply has the same Thai as 'What happened?' after 'Please help me!'."
           ]
         },
         {
@@ -11970,19 +12042,23 @@
       "items": [
         {
           "kind": "word",
-          "id": "word-travel",
-          "situation": "The Word Set \"Hobbies\"",
-          "intent": "Say \"go out, go on a trip\" on its own.",
-          "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
-        },
-        {
-          "kind": "word",
           "id": "word-go-to-the-sea",
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"go to the sea\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-travel",
+          "situation": "The Word Set \"Hobbies\"",
+          "intent": "Say \"go out, go on a trip\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -11990,7 +12066,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"go to cafés\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -11998,7 +12076,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"walk around markets\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12006,7 +12086,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"listen to music\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12014,7 +12096,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"watch a film\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12022,7 +12106,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"watch a series\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12030,7 +12116,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"play football\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12038,7 +12126,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"watch football\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12046,7 +12136,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"do Muay Thai\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12054,7 +12146,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"watch Muay Thai\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12062,7 +12156,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"go to the gym\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12070,7 +12166,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"run\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12078,7 +12176,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"swim\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12086,7 +12186,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"do yoga\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12094,7 +12196,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"hike\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12102,7 +12206,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"play games\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12110,7 +12216,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"cook\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12118,7 +12226,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"read\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12126,7 +12236,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"take photos\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12134,12 +12246,14 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"sing\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         }
       ],
       "buildUps": [],
       "wordSet": {
-        "note": "Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like.",
+        "note": "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer.",
         "endsOn": "like-cooking"
       }
     },
@@ -15434,30 +15548,6 @@
         },
         {
           "kind": "word",
-          "id": "hobby-not-really-travel",
-          "situation": "Somebody you have just met talks about going on trips. It is not for you, and you say so gently.",
-          "intent": "Say that you do not like going on trips much: not really, like, then the everyday words for the activity, as its word card says them.",
-          "sentence": "statement",
-          "notes": [
-            "It is a whole sentence. End the line with *.",
-            "The line means: I don't really like going on trips",
-            "Use only these words. It is the shortest line that people really say here."
-          ]
-        },
-        {
-          "kind": "word",
-          "id": "hobby-ask-travel",
-          "situation": "You have just met somebody and ask about their free time.",
-          "intent": "Ask it as people really do: like, go on a trip, and the question word. The activity is said as on its word card.",
-          "sentence": "question",
-          "notes": [
-            "It is a whole sentence. End the line with *.",
-            "The line means: Do you like going on trips?",
-            "Use only these words. It is the shortest line that people really say here."
-          ]
-        },
-        {
-          "kind": "word",
           "id": "hobby-like-sea",
           "situation": "Somebody you have just met asks what you like to do.",
           "intent": "Say that you like going to the sea: like, then the everyday words for the activity, as its word card says them.",
@@ -15489,6 +15579,30 @@
           "notes": [
             "It is a whole sentence. End the line with *.",
             "The line means: Do you like going to the sea?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-not-really-travel",
+          "situation": "Somebody you have just met talks about going on trips. It is not for you, and you say so gently.",
+          "intent": "Say that you do not like going on trips much: not really, like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't really like going on trips",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-ask-travel",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: like, go on a trip, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you like going on trips?",
             "Use only these words. It is the shortest line that people really say here."
           ]
         },

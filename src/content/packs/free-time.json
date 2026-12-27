@@ -233,7 +233,7 @@
           }
         },
         {
-          "meaning": "I like going out.",
+          "meaning": "I like going on trips.",
           "lines": {
             "male": {
               "thai": "ชอบไปเที่ยวครับ",
@@ -260,7 +260,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["like", "go", "have fun"],
+              "wordMeanings": ["like", "go", "sightsee"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/what-do-you-like-doing-reply-2-male-b93123b66bf7.mp3",
                 "source": "preview",
@@ -296,7 +296,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["like", "go", "have fun"],
+              "wordMeanings": ["like", "go", "sightsee"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/what-do-you-like-doing-reply-2-female-9c3a92d7d266.mp3",
                 "source": "preview",
