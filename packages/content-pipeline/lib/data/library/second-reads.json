@@ -7089,6 +7089,50 @@
         }
       ],
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "c6547176b39773217af0231109701be08733a66c4b43663c26be7c427642d5b5",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "กินแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "กินอะไรครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เสียดายจังครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "c6547176b39773217af0231109701be08733a66c4b43663c26be7c427642d5b5",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I've eaten already. Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "What did you eat? Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "That's good / Good to hear. Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "eaten-yet": [
@@ -14761,6 +14805,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "0d6ac974c9d4536583813c7b2a8b956eb0e0706ae2f6c9c0720f644dfe498526",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ใช่ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อ้าว เหรอครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ขอโทษครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "0d6ac974c9d4536583813c7b2a8b956eb0e0706ae2f6c9c0720f644dfe498526",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "No, that's not right / It isn't. Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Oh, sorry! Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Which one, then? Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "its-difficult": [
@@ -19335,6 +19423,30 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "61e641f93866251259440fd6ce5d969d25efb32c2e7255286af2f8d3dc988773",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่เป็นไรครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "61e641f93866251259440fd6ce5d969d25efb32c2e7255286af2f8d3dc988773",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "It's okay / No worries / Don't mention it. Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "not-going-if-it-rains": [
@@ -20162,6 +20274,30 @@
       "lines": [
         {
           "first": "Sure! / Go ahead! / No problem! Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "853507ce5219357526426c3475a481304c2cc3f23601ae2e3aae0e0d51b07cc9",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "853507ce5219357526426c3475a481304c2cc3f23601ae2e3aae0e0d51b07cc9",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Sure / Go ahead / No problem. Natural everyday Thai, correct endings.",
           "marks": "22222",
           "problem": null
         }
@@ -28756,6 +28892,30 @@
     },
     {
       "textHash": "6fe656e46cd8019111701fe1b084bf39caf3f7112be7b68cb04301e899ccab67",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Yes / That's right. Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "9b0b70261b1d4212ce06beaea2d82fabe5ca6b885498a21d21cbad888475eaa9",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ใช่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "9b0b70261b1d4212ce06beaea2d82fabe5ca6b885498a21d21cbad888475eaa9",
       "reader": "gemini",
       "lines": [
         {

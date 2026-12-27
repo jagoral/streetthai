@@ -5697,6 +5697,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "c6547176b39773217af0231109701be08733a66c4b43663c26be7c427642d5b5",
+      "backTranslation": {
+        "line": "I've already eaten.",
+        "replies": ["What did you have?", "That's good."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Brevity: people commonly answer this question with only eat plus already and the polite particle, and leave out the word for meal. That is shorter and just as friendly. The full form is also correct and natural, and it mirrors the question."
+      ],
+      "better": "กินแล้วครับ",
+      "date": "2026-12-27"
     }
   ],
   "eaten-yet": [
@@ -11079,6 +11100,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "0d6ac974c9d4536583813c7b2a8b956eb0e0706ae2f6c9c0720f644dfe498526",
+      "backTranslation": {
+        "line": "No, that's not it. / No, that's not right.",
+        "replies": ["Oh, sorry.", "Which one is it, then?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "its-difficult": [
@@ -14515,6 +14555,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "61e641f93866251259440fd6ce5d969d25efb32c2e7255286af2f8d3dc988773",
+      "backTranslation": {
+        "line": "It's all right. / Never mind. / No problem. (also used for: You're welcome, or a polite No, thanks)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "not-going-if-it-rains": [
@@ -15173,6 +15232,27 @@
       },
       "problems": [],
       "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "853507ce5219357526426c3475a481304c2cc3f23601ae2e3aae0e0d51b07cc9",
+      "backTranslation": {
+        "line": "Sure, go ahead. / Yes, of course.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Brevity: to agree to a plan, people also commonly say only the word for can with the polite particle, which is shorter and just as respectful. The extra word on the card is natural and makes the answer warmer and more willing."
+      ],
+      "better": "ได้ครับ",
       "date": "2026-12-27"
     }
   ],
@@ -22691,6 +22771,25 @@
     },
     {
       "textHash": "6fe656e46cd8019111701fe1b084bf39caf3f7112be7b68cb04301e899ccab67",
+      "backTranslation": {
+        "line": "Yes, that's right.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "9b0b70261b1d4212ce06beaea2d82fabe5ca6b885498a21d21cbad888475eaa9",
       "backTranslation": {
         "line": "Yes, that's right.",
         "replies": []

@@ -53,7 +53,7 @@ export interface DishOrders {
 const cookedInAdvance = "Curry stalls cook it in advance. Ask what they have today.";
 
 const atBoatNoodles =
-  "Say this at a boat noodle stall. Sên-lék is the thin noodle, and the seller may ask which one you want.";
+  "Say this at a boat noodle stall. Sên-lék is the thin noodle. The seller may ask which you want.";
 
 const thinNoodles = "Sên-lék is the thin noodle. The seller may ask which one you want.";
 
