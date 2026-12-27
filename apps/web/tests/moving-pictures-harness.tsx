@@ -175,7 +175,7 @@ export function arrow(name: string) {
 }
 
 export function playAll() {
-  return page.getByRole("button", { name: "Play all", exact: true });
+  return page.getByRole("button", { name: "Play all words", exact: true });
 }
 
 export function rowOf(meaning: string): Element {

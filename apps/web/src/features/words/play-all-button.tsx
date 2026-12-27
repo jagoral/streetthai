@@ -63,7 +63,7 @@ export function PlayAllButton({
           />
         )}
       </svg>
-      {isOn ? "Stop" : "Play all"}
+      {isOn ? "Stop" : "Play all words"}
     </button>
   );
 }

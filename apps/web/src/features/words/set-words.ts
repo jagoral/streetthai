@@ -70,6 +70,11 @@ export function hasVerbUses(setId: string): boolean {
   return verbSets.has(setId);
 }
 
+/** Whether the set says what its strokes and colours mean before its own note. */
+export function explainsStrokes(setId: string): boolean {
+  return setsThatExplain.has(setId);
+}
+
 /** What a screen reader says for a word: its English, then each syllable with its tone. */
 export function rowLabel(meaning: string, syllables: readonly Syllable[]): string {
   return `${meaning}, ${spokenTones(syllables)}`;
@@ -151,5 +156,7 @@ function markOf(syllable: string): Tone | undefined {
 function hasMark(text: string | undefined): boolean {
   return text !== undefined && markOf(text) !== undefined;
 }
+
+const setsThatExplain: ReadonlySet<string> = new Set(["everyday-actions", "opposites"]);
 
 const verbSets: ReadonlySet<string> = new Set(["everyday-actions"]);

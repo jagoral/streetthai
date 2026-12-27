@@ -175,7 +175,7 @@ test("no other Topic and no other set leads to the exercise from the stage", asy
 
 test("after Play all the row at the end of the words is in sight, over the buttons", async () => {
   const { audio } = await open(numbers);
-  await page.getByRole("button", { name: "Play all" }).click();
+  await page.getByRole("button", { name: "Play all words" }).click();
   while (audio.started.length < 14) {
     const heard = audio.started.length;
     audio.finish();
