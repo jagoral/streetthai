@@ -13657,6 +13657,27 @@
       ],
       "better": "หวานน้อยครับ",
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "e15a3a3e8dd9a60b3050b6b05a6a465919941f4a801ab9a6895d47c7537138e3",
+      "backTranslation": {
+        "line": "Not too sweet, please. (Less sugar, please.)",
+        "replies": ["Sure, no problem.", "What percent sweetness would you like?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The softening particle before the polite particle is natural but optional: the same line without it is just as common when ordering a drink, and still respectful."
+      ],
+      "better": "หวานน้อยครับ",
+      "date": "2026-12-27"
     }
   ],
   "let-me-think": [
