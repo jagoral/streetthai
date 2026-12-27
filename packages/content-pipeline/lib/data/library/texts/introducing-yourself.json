@@ -7,9 +7,26 @@
     "meaning": "Where is it?",
     "line": "อยู่=yùu:l=is_at ไหน=nǎi:r=where"
   },
+  "delicious": {
+    "meaning": "It was really delicious.",
+    "tip": "Say it when you finish eating. Offered another plate? Say ao with your polite word to take it, or ìm lɛ́ɛo, I'm full.",
+    "line": "อร่อย=à:l-rɔ̀i:l=delicious มาก=mâak:f=very *",
+    "replies": [
+      {
+        "meaning": "Come back again next time!",
+        "question": false,
+        "line": "วันหลัง=wan:m-lǎng:r มา=maa:m ใหม่=mài:l นะ=ná:h *"
+      },
+      {
+        "meaning": "Would you like another plate?",
+        "question": true,
+        "line": "เอา=ao:m อีก=ìik:l จาน=jaan:m ไหม=mái:h *"
+      }
+    ]
+  },
   "do-you-like-thailand": {
     "meaning": "Do you like Thailand?",
-    "tip": "People will often ask you this. Mái makes it a yes or no question. Ask a Thai about another place, as in chɔ̂ɔp chiang-mài mái.",
+    "tip": "Mái makes this a yes or no question. It is neutral, not impatient like the English “or not?”. With another place: chɔ̂ɔp chiang-mài mái.",
     "line": "ชอบ=chɔ̂ɔp:f=like เมือง=mʉang:m=country ไทย=tai:m=Thai ไหม=mái:h=or_not? *",
     "replies": [
       {
@@ -26,7 +43,7 @@
   },
   "eaten-already": {
     "meaning": "I've eaten already.",
-    "tip": "In the question, change rʉ̌ʉ yang to lɛ́ɛo, already, and you have this answer. If asked what you had, name a dish: pàt tai.",
+    "tip": "Here lɛ́ɛo means already; gin lɛ́ɛo is enough with friends. If asked what you had, name a dish: pàt tai.",
     "line": "กิน=gin:m=eat ข้าว=kâao:f=meal แล้ว=lɛ́ɛo:h=already *",
     "replies": [
       {
@@ -166,23 +183,6 @@
       }
     ]
   },
-  "help-me": {
-    "meaning": "Please help me!",
-    "tip": "Only for real danger: shout it again and again, and drop the polite ending if you have no time for it.",
-    "line": "ช่วย=chûai:f=help ด้วย=dûai:f=please *",
-    "replies": [
-      {
-        "meaning": "What happened?",
-        "question": true,
-        "line": "เกิด=gə̀ət:l อะไร=à:l-rai:m ขึ้น=kʉ̂n:f *"
-      },
-      {
-        "meaning": "I'm coming!",
-        "question": false,
-        "line": "กำลัง=gam:m-lang:m ไป=bpai:m *"
-      }
-    ]
-  },
   "im-a-chef": {
     "meaning": "I'm a chef.",
     "line": "เป็น=bpen:m=be เชฟ=chéep:h=chef *"
@@ -243,7 +243,7 @@
   },
   "live-here": {
     "meaning": "I live here.",
-    "tip": "Here yùu means “live”, not “right now”. It is clearer with the city: yùu grung-têep, I live in Bangkok.",
+    "tip": "Here yùu means “live”. The line can also mean that you are here now. To name the city, say yùu grung-têep, I live in Bangkok.",
     "line": "อยู่=yùu:l=live ที่นี่=tîi:f-nîi:f=here *",
     "replies": [
       {
@@ -276,6 +276,23 @@
         "meaning": "What do you do?",
         "question": true,
         "line": "ทำงาน=tam:m-ngaan:m อะไร=à:l-rai:m *"
+      }
+    ]
+  },
+  "not-yet-hungry": {
+    "meaning": "Not yet. I'm hungry!",
+    "tip": "Lɛ́ɛo says that it has happened: gin lɛ́ɛo, I've eaten; hǐu lɛ́ɛo, I've got hungry. Not hungry? Say only yang ləəi, not yet.",
+    "line": "ยัง=yang:m=not_yet เลย=ləəi:m=at_all _ หิว=hǐu:r=hungry แล้ว=lɛ́ɛo:h=now *",
+    "replies": [
+      {
+        "meaning": "Come and eat!",
+        "question": false,
+        "line": "มา=maa:m กิน=gin:m ข้าว=kâao:f เลย=ləəi:m *"
+      },
+      {
+        "meaning": "What would you like?",
+        "question": true,
+        "line": "เอา=ao:m อะไร=à:l-rai:m ดี=dii:m *"
       }
     ]
   },
@@ -313,9 +330,26 @@
       }
     ]
   },
+  "so-hot-today": {
+    "meaning": "It's so hot today!",
+    "tip": "Jang, so, fits other words too: à-rɔ̀i jang, so delicious! The weather is an easy way to start a chat with anyone.",
+    "line": "วันนี้=wan:m-níi:h=today ร้อน=rɔ́ɔn:h=hot จัง=jang:m=so *",
+    "replies": [
+      {
+        "meaning": "It really is!",
+        "question": false,
+        "line": "นั่น=nân:f สิ=sì:l _ ร้อน=rɔ́ɔn:h มาก=mâak:f *"
+      },
+      {
+        "meaning": "I think it'll rain later.",
+        "question": false,
+        "line": "เดี๋ยว=dǐao:r ฝน=fǒn:r น่าจะ=nâa:f-jà:l ตก=dtòk:l *"
+      }
+    ]
+  },
   "studying": {
     "meaning": "I'm studying.",
-    "tip": "If they ask which year you are in, say bpii and the number, such as bpii sɔ̌ɔng for second year.",
+    "tip": "Yùu after the action means it is going on now, or these days. Bpii sɔ̌ɔng is second year, but sɔ̌ɔng bpii is two years.",
     "line": "เรียน=rian:m=learn อยู่=yùu:l=right_now *",
     "replies": [
       {
@@ -332,7 +366,7 @@
   },
   "table-for-two": {
     "meaning": "There are two of us.",
-    "tip": "Swap in your own number, such as sǎam kon for three people. If you are alone, say kon diao.",
+    "tip": "Swap in your own number, such as sǎam kon for three people. Alone? Kon diao, only one person, says that nobody else is coming.",
     "line": "สอง=sɔ̌ɔng:r=two คน=kon:m=people *",
     "replies": [
       {
@@ -349,7 +383,7 @@
   },
   "three-days": {
     "meaning": "Three days.",
-    "tip": "Change sǎam for your own number: sɔ̌ɔng wan, two days. The question is gìi wan, how many days, or naan rʉ̌ʉ yang, long yet?",
+    "tip": "Change sǎam for your own number: sɔ̌ɔng wan, two days. It answers gìi wan, how many days, and also “Have you been here long?”.",
     "line": "สาม=sǎam:r=three วัน=wan:m=day *",
     "replies": [
       {
@@ -417,7 +451,7 @@
   },
   "where-toilet": {
     "meaning": "Where is the restroom?",
-    "tip": "Use yùu nǎi right after the word for any place to ask where it is.",
+    "tip": "Put yùu nǎi after any place to ask where it is. The answer can be fast, so watch where they point.",
     "line": "ห้องน้ำ=hɔ̂ng:f-náam:h=restroom อยู่=yùu:l=is_at ไหน=nǎi:r=where *",
     "replies": [
       {

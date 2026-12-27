@@ -1,6 +1,11 @@
 import { createBrowserHistory } from "@tanstack/react-router";
 import { afterEach, describe, expect, test } from "vitest";
-import { changeVersionCalmly, createSurroundings } from "../src/lib/change-version.ts";
+import {
+  changeVersionCalmly,
+  createSurroundings,
+  type Surroundings,
+} from "../src/lib/change-version.ts";
+import type { VersionChange } from "../src/lib/open-in-newest-version.ts";
 
 const start = window.location.href;
 /** Tells the app that was opened last that a file is gone. It says whether it takes care of that. */
@@ -129,6 +134,37 @@ test("the version that the page came with is not a new one", () => {
   expect(app.loads).toEqual(["/food"]);
 });
 
+test("the part for an untouched page learns what waits and what is in use, and can load the page", async () => {
+  const given: VersionChange[] = [];
+  const app = openAt("/food", {
+    opening: Promise.resolve((_history, version) => given.push(version)),
+  });
+  await answered();
+  const [version] = given;
+  expect(version?.isTouched).toBe(false);
+  expect([version?.isWaiting(), version?.isInUse()]).toEqual([false, false]);
+  app.takeOver();
+  app.isSounding = true;
+  expect([version?.isWaiting(), version?.isInUse()]).toEqual([true, true]);
+  app.isSounding = false;
+  const dialog = openWindow();
+  expect(version?.isInUse()).toBe(true);
+  dialog.remove();
+  version?.change();
+  expect(app.loads).toEqual(["/food"]);
+});
+
+test.each(["pointerdown", "keydown"])(
+  "that part learns of a %s before it was there",
+  async (type) => {
+    const given: VersionChange[] = [];
+    openAt("/food", { opening: Promise.resolve((_history, version) => given.push(version)) });
+    document.body.dispatchEvent(new Event(type, { bubbles: true }));
+    await answered();
+    expect(given.map(({ isTouched }) => isTouched)).toEqual([true]);
+  },
+);
+
 describe("on a first visit, when nothing is stored", () => {
   test("a file that is gone loads the page that the tap leads to, and once", async () => {
     const app = openAt("/");
@@ -198,13 +234,16 @@ describe("on a first visit, when nothing is stored", () => {
   });
 });
 
+/** The part for an untouched page has tests of its own. */
+const never: ReturnType<Surroundings["loadOpening"]> = new Promise(() => {});
+
 /** Long enough for the answer of the server in these tests, which is there at once. */
 async function answered(): Promise<void> {
   await new Promise((resolve) => requestAnimationFrame(resolve));
 }
 
 /** The page of a test has no worker, so the first one that takes over is the one it came with. */
-function openAt(path: string, { isReload = false } = {}) {
+function openAt(path: string, { isReload = false, opening = never } = {}) {
   window.history.replaceState(null, "", path);
   const history = createBrowserHistory();
   const loads: string[] = [];
@@ -215,6 +254,7 @@ function openAt(path: string, { isReload = false } = {}) {
     isOnline: true,
     isSilent: false,
     isAsking: false,
+    opening,
     losePatience: () => {},
     arrive: () => {},
     takeOver: () => {
@@ -243,6 +283,7 @@ function openAt(path: string, { isReload = false } = {}) {
       loseFile = tell;
     },
     reload: () => loads.push(window.location.pathname),
+    loadOpening: () => app.opening,
   });
   return app;
 }

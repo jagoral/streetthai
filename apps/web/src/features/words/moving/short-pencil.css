@@ -1,0 +1,228 @@
+.short-body {
+  transform-origin: 12px 0;
+}
+
+.short-shadow {
+  transform-origin: 16px -7px;
+}
+
+[data-step="1"] {
+  & .short-body {
+    transform: scaleX(0.3);
+  }
+
+  & .short-point {
+    transform: translateX(-74.2px);
+  }
+
+  & .short-shadow {
+    transform: scaleX(0.4379);
+  }
+}
+
+[data-step="2"] {
+  & .short-body {
+    transform: scaleX(0.005);
+  }
+
+  & .short-point {
+    transform: translateX(-105.47px);
+  }
+
+  & .short-shadow {
+    transform: scaleX(0.201);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-step="1"], [data-step="2"]):not([data-next]) {
+    & .short-body {
+      animation: short-body calc(var(--voice-for) * 1.15) var(--voice-at) backwards;
+    }
+
+    & .short-point {
+      animation: short-point calc(var(--voice-for) * 1.15) var(--voice-at) backwards;
+    }
+
+    & .short-shadow {
+      animation: short-shadow calc(var(--voice-for) * 1.15) var(--voice-at) backwards;
+    }
+  }
+
+  [data-step="2"]:not([data-next]) {
+    & .short-body {
+      animation-name: short-again-body;
+    }
+
+    & .short-point {
+      animation-name: short-again-point;
+    }
+
+    & .short-shadow {
+      animation-name: short-again-shadow;
+    }
+  }
+}
+
+/* The body, the point and the shadow move by the same share, so the pencil stays in one piece. */
+@keyframes short-body {
+  0% {
+    transform: scaleX(1);
+    animation-timing-function: linear;
+  }
+
+  18% {
+    transform: scaleX(0.76);
+    animation-timing-function: linear;
+  }
+
+  40% {
+    transform: scaleX(0.76);
+    animation-timing-function: linear;
+  }
+
+  58% {
+    transform: scaleX(0.52);
+    animation-timing-function: linear;
+  }
+
+  80% {
+    transform: scaleX(0.52);
+    animation-timing-function: linear;
+  }
+
+  100% {
+    transform: scaleX(0.3);
+    animation-timing-function: linear;
+  }
+}
+
+@keyframes short-point {
+  0% {
+    transform: translateX(0px);
+    animation-timing-function: linear;
+  }
+
+  18% {
+    transform: translateX(-25.44px);
+    animation-timing-function: linear;
+  }
+
+  40% {
+    transform: translateX(-25.44px);
+    animation-timing-function: linear;
+  }
+
+  58% {
+    transform: translateX(-50.88px);
+    animation-timing-function: linear;
+  }
+
+  80% {
+    transform: translateX(-50.88px);
+    animation-timing-function: linear;
+  }
+
+  100% {
+    transform: translateX(-74.2px);
+    animation-timing-function: linear;
+  }
+}
+
+@keyframes short-shadow {
+  0% {
+    transform: scaleX(1);
+    animation-timing-function: linear;
+  }
+
+  18% {
+    transform: scaleX(0.8073);
+    animation-timing-function: linear;
+  }
+
+  40% {
+    transform: scaleX(0.8073);
+    animation-timing-function: linear;
+  }
+
+  58% {
+    transform: scaleX(0.6145);
+    animation-timing-function: linear;
+  }
+
+  80% {
+    transform: scaleX(0.6145);
+    animation-timing-function: linear;
+  }
+
+  100% {
+    transform: scaleX(0.4379);
+    animation-timing-function: linear;
+  }
+}
+
+@keyframes short-again-body {
+  0% {
+    transform: scaleX(0.3);
+    animation-timing-function: linear;
+  }
+
+  30% {
+    transform: scaleX(0.14);
+    animation-timing-function: linear;
+  }
+
+  60% {
+    transform: scaleX(0.14);
+    animation-timing-function: linear;
+  }
+
+  100% {
+    transform: scaleX(0.005);
+    animation-timing-function: linear;
+  }
+}
+
+@keyframes short-again-point {
+  0% {
+    transform: translateX(-74.2px);
+    animation-timing-function: linear;
+  }
+
+  30% {
+    transform: translateX(-91.16px);
+    animation-timing-function: linear;
+  }
+
+  60% {
+    transform: translateX(-91.16px);
+    animation-timing-function: linear;
+  }
+
+  100% {
+    transform: translateX(-105.47px);
+    animation-timing-function: linear;
+  }
+}
+
+@keyframes short-again-shadow {
+  0% {
+    transform: scaleX(0.4379);
+    animation-timing-function: linear;
+  }
+
+  30% {
+    transform: scaleX(0.3094);
+    animation-timing-function: linear;
+  }
+
+  60% {
+    transform: scaleX(0.3094);
+    animation-timing-function: linear;
+  }
+
+  100% {
+    transform: scaleX(0.201);
+    animation-timing-function: linear;
+  }
+}
