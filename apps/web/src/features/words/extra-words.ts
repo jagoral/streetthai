@@ -82,6 +82,23 @@ export const extraSetWords: Readonly<Record<string, readonly string[]>> = {
   drinks: ["cold drink", "something to drink", "beverage", "thirsty"],
 };
 
+/** The same for the Topics. */
+export const extraTopicWords: Readonly<Record<string, readonly string[]>> = {
+  "introducing-yourself": ["introduce", "introduction"],
+  "muay-thai": [
+    "boxing",
+    "thai boxing",
+    "kickboxing",
+    "muaythai",
+    "martial arts",
+    "gym",
+    "training",
+  ],
+  "free-time": ["hobby", "hobbies", "sport"],
+  "getting-around": ["transport", "directions"],
+  "out-and-about": ["sightseeing"],
+};
+
 /**
  * The same for the dishes of Food, under the last part of their address: other English names, and the ways
  * that menus write the Thai name in Latin letters. A spelling that can mean two dishes stands at both.

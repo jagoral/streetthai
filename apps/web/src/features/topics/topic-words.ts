@@ -1,12 +1,12 @@
 import type { BuildUpSummary, TopicSummary } from "@streetthai/content";
 
 /** How many phrases a Topic has. */
-export function phrasesIn({ scenes }: TopicSummary): number {
+export function phrasesIn({ scenes }: Pick<TopicSummary, "scenes">): number {
   return scenes.reduce((total, { phrases }) => total + phrases.length, 0);
 }
 
 /** "20 phrases" */
-export function countWords(topic: TopicSummary): string {
+export function countWords(topic: Pick<TopicSummary, "scenes">): string {
   const count = phrasesIn(topic);
   return `${count} ${count === 1 ? "phrase" : "phrases"}`;
 }

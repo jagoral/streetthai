@@ -29,6 +29,8 @@ export interface StageMemory {
    * Sets is empty again in Phrases and in a Topic, and the one of Phrases in a Topic and in another tab.
    */
   readonly findText: Record<FoundIn, string>;
+  /** The Topic that this field found and the Learner opened. While it is open, the text stays for the way back. */
+  foundTopic: string | undefined;
   /** The words of the sets that this field has loaded, by the id of the set. */
   readonly foundSets: Map<string, readonly WordCard[]>;
   /** Whether "Hear each word" stands open in More. Closed when the app opens. */
@@ -86,6 +88,7 @@ export function createStageMemory(): StageMemory {
     returnsTo: undefined,
     leftList: undefined,
     findText: { words: "", phrases: "" },
+    foundTopic: undefined,
     foundSets: new Map(),
     wordByWord: false,
     homeMeanings: true,

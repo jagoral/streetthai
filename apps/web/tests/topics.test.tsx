@@ -8,13 +8,14 @@ import { daysAfter, learner } from "./billing-harness.ts";
 import { placesKey } from "../src/features/topics/places.ts";
 import {
   boxOf,
+  expectBeside,
   expectNoHorizontalOverflow,
   expectReadable,
   expectTargets,
   framesPassed,
+  pressButton,
   settle,
   soundBegins,
-  expectBeside,
   swipeToNext,
 } from "./screen-checks.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
@@ -168,7 +169,7 @@ describe("a Topic on a phone", () => {
     await note.click();
     await expect.element(note).toHaveAttribute("aria-expanded", "true");
     await expect.element(text).toBeVisible();
-    await note.click();
+    await pressButton(note);
     await expect.element(note).toHaveAttribute("aria-expanded", "false");
   });
 
@@ -227,14 +228,14 @@ describe("a Topic on a phone", () => {
       signedInAs: learner,
       serve: (server) => server.free(),
     });
-    await link("The Topic shopping, 2 phrases, locked").click();
+    await pressButton(link("The Topic shopping, 2 phrases, locked"));
     await link("See the Thailand Pass").click();
-    await page.getByRole("checkbox").click();
+    await pressButton(page.getByRole("checkbox"));
     await page.getByRole("button", { name: /^Get the Pass/ }).click();
     await expect.poll(() => app.paddle.opened).toHaveLength(1);
     app.server.passUntil(daysAfter(90));
     app.paddle.emit("checkout.completed", "checkout.closed");
-    await button("Open The Topic shopping").click();
+    await pressButton(button("Open The Topic shopping"));
     await expect.poll(app.address).toBe("/topics/shopping");
     app.router.history.back();
     await expect.poll(app.address).toBe("/phrases");
@@ -292,7 +293,7 @@ describe("a Topic on a phone", () => {
     await expect.element(arrow).toHaveFocus();
     expect(getComputedStyle(arrow.element()).opacity).toBe("1");
     await page.getByRole("link", { name: /^(Start|Continue): / }).click();
-    await back.click();
+    await pressButton(back);
     await expect.element(page.getByRole("link", { name: /^(Start|Continue): / })).toHaveFocus();
   });
 
@@ -329,12 +330,12 @@ describe("a Topic on a phone", () => {
     const app = await mountApp("/topics/first-days");
     await page.getByRole("link", { name: /^Start: / }).click();
     await expect.poll(app.address).toBe(`/phrases/${free[0]?.id}`);
-    await link("Back to First days").click();
+    await pressButton(link("Back to First days"));
     await expect.element(page.getByRole("link", { name: /^Start: / })).toHaveFocus();
     await page.getByRole("link", { name: /^Start: / }).click();
-    await link("Next phrase").click();
+    await pressButton(link("Next phrase"));
     await expect.poll(app.address).toBe(`/phrases/${free[1]?.id}`);
-    await link("Back to First days").click();
+    await pressButton(link("Back to First days"));
     await expect
       .poll(() => document.activeElement?.getAttribute("aria-label"))
       .toMatch(new RegExp(`^Open: ${free[1]?.title}`));
@@ -448,7 +449,7 @@ describe("on a desktop", () => {
     const app = await open("/phrases/pay-cash");
     await app.router.navigate({ to: "/phrases" });
     await expect.element(link("The Topic first-days, 1 phrase, open")).toBeVisible();
-    await link("The Topic shopping, 2 phrases, locked").click();
+    await pressButton(link("The Topic shopping, 2 phrases, locked"));
     await expect.element(heading("The Topic shopping")).toBeVisible();
     await app.router.navigate({ to: "/phrases" });
     await expect.element(link("The Topic shopping, 2 phrases, locked, open")).toBeVisible();
@@ -493,7 +494,7 @@ describe("on a desktop", () => {
       await app.router.navigate({ to: "/phrases/$id", params: { id: "delicious" } });
       await expect.element(link("Back to The Topic greetings")).toBeVisible();
       if (way === "Escape") await userEvent.keyboard("{Escape}");
-      else await link("Back to The Topic greetings").click();
+      else await pressButton(link("Back to The Topic greetings"));
       await expect.poll(app.address).toBe("/topics/greetings");
       await framesPassed();
       expect(openStage().scrollTop).toBe(40);
@@ -520,7 +521,7 @@ describe("on a desktop", () => {
       await expect.poll(app.address).toBe("/phrases/delicious");
       await expect.element(link("Back to The Topic greetings")).toBeVisible();
       if (way === "Escape") await userEvent.keyboard("{Escape}");
-      else if (way === "the arrow") await link("Back to The Topic greetings").click();
+      else if (way === "the arrow") await pressButton(link("Back to The Topic greetings"));
       else app.router.history.back();
       await expect.element(link("It was really delicious")).toHaveFocus();
       expect(app.address()).toBe("/topics/greetings");
@@ -545,7 +546,7 @@ describe("on a desktop", () => {
   test("after Down the way back leads to the phrase that is open now, and brings it into sight", async () => {
     await page.viewport(1024, 500);
     const app = await open("/topics/greetings");
-    await link("Start: How much is this?").click();
+    await pressButton(link("Start: How much is this?"));
     await expect.poll(app.address).toBe("/phrases/how-much");
     await userEvent.keyboard("{ArrowDown}{ArrowDown}");
     await expect.poll(app.address).toBe("/phrases/delicious");
@@ -631,7 +632,7 @@ describe("on a desktop", () => {
     "a phrase that was left another way does not take the focus when %s opens its Topic again",
     async (way) => {
       const app = await open("/topics/greetings");
-      await link("How much is this?").click();
+      await pressButton(link("How much is this?"));
       await expect.element(link("Back to The Topic greetings")).toBeVisible();
       await soundBegins(app.audio);
       await app.router.navigate(
@@ -668,7 +669,7 @@ describe("on a desktop", () => {
   test("Back to Phrases shows the Topic that stood there before the click", async () => {
     const app = await open("/phrases");
     await expect.element(link("The Topic greetings, 3 phrases, open")).toBeVisible();
-    await link("The Topic shopping, 2 phrases, locked").click();
+    await pressButton(link("The Topic shopping, 2 phrases, locked"));
     await expect.element(heading("The Topic shopping")).toBeVisible();
     app.router.history.back();
     await expect.poll(app.address).toBe("/phrases");
@@ -774,21 +775,22 @@ describe("on a desktop", () => {
       signedInAs: learner,
       serve: (server) => server.free(),
     });
-    await page.getByRole("checkbox").click();
+    await pressButton(page.getByRole("checkbox"));
     await page.getByRole("button", { name: /^Get the Pass/ }).click();
     await expect.poll(() => app.paddle.opened).toHaveLength(1);
     app.server.passUntil(daysAfter(90));
     app.paddle.emit("checkout.completed", "checkout.closed");
-    await button("Open The Topic shopping").click();
+    await pressButton(button("Open The Topic shopping"));
     await expect.poll(app.address).toBe("/phrases");
     await expect.element(heading("The Topic shopping")).toBeVisible();
   });
 
   test("a double click on Back leaves the Pass page once", async () => {
     const app = await open("/phrases");
-    await link("The Topic shopping, 2 phrases, locked").click();
-    await link("See the Thailand Pass").click();
+    await pressButton(link("The Topic shopping, 2 phrases, locked"));
+    await pressButton(link("See the Thailand Pass"));
     await expect.poll(app.address).toBe("/plans?topic=shopping");
+    await expect.element(button("Back")).toBeVisible();
     const back = button("Back").element();
     for (const _ of [1, 2]) back.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     await expect.poll(app.address).toBe("/topics/shopping");

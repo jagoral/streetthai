@@ -51,8 +51,8 @@ test("a word plays in place and says its set, and a second tap stops it", async 
   await field().fill("co");
   const coconut = page.getByRole("button", { name: /^coconut, .*, Fruit$/ });
   await expect.element(coconut).toBeVisible();
-  expect(headings()).toEqual(["Words", "Sets"]);
-  await expect.element(page.getByRole("status")).toHaveTextContent("2 words, 1 set");
+  expect(headings()).toEqual(["Words", "Sets", "Topics"]);
+  await expect.element(page.getByRole("status")).toHaveTextContent("2 words, 1 set, 1 topic");
   await expect.element(page.getByRole("link", { name: "Colours, 10 words" })).toBeVisible();
   await coconut.click();
   expect(audio.started).toEqual([clipOf("word-coconut")]);
@@ -334,7 +334,7 @@ test("the line for a screen reader is there before the first letter", async () =
   const line = document.querySelector('[role="status"]');
   expect(line?.textContent).toBe("");
   await field().fill("co");
-  await expect.poll(() => line?.textContent).toBe("2 words, 1 set");
+  await expect.poll(() => line?.textContent).toBe("2 words, 1 set, 1 topic");
   expect(line?.isConnected).toBe(true);
 });
 
@@ -504,8 +504,53 @@ test("an open phrase stands over locked words, and one line says what the lock m
 test("a set with the text in its name stands over a word that has it only in its explanation", async () => {
   await open(withPass);
   await field().fill("fruits");
-  await expect.element(page.getByRole("status")).toHaveTextContent("1 word, 1 set");
-  expect(headings()).toEqual(["Sets", "Words"]);
+  await expect.element(page.getByRole("status")).toHaveTextContent("1 word, 1 set, 1 topic");
+  expect(headings()).toEqual(["Topics", "Sets", "Words"]);
+});
+
+test.each([
+  [390, "/phrases"],
+  [1280, "/phrases"],
+  [390, "/phrases/words"],
+  [1280, "/phrases/words"],
+])(
+  "at %i px a title in %s finds its Topic first, locked too, and Back leads to what was looked for",
+  async (width, path) => {
+    await page.viewport(width, 844);
+    const app = await mountApp(path, { content: manySetsCatalog });
+    await field().fill(" FRUIT ");
+    const topic = page.getByRole("link", { name: /^Fruit, \d+ phrases?, locked$/ });
+    await expect.element(topic).toBeVisible();
+    expect(headings()[0]).toBe("Topics");
+    await expect.element(page.getByText(/^Topics.* with a lock need/)).toBeVisible();
+    await topic.click();
+    await expect.poll(app.address).toBe("/topics/fruit");
+    app.router.history.back();
+    await expect.element(field()).toHaveValue(" FRUIT ");
+    await expect.element(topic).toHaveFocus();
+  },
+);
+
+test("with the Pass a Topic that was found has no lock, and Back on its page leads to the search", async () => {
+  const app = await mountApp("/phrases", withPass);
+  await field().fill("fruit");
+  const topic = page.getByRole("link", { name: /^Fruit, \d+ phrases?$/ });
+  await topic.click();
+  await expect.poll(app.address).toBe("/topics/fruit");
+  await page.getByRole("link", { name: "Back to Phrases" }).click();
+  await expect.element(field()).toHaveValue("fruit");
+  await expect.element(topic).toHaveFocus();
+});
+
+test("a Scene is found by its title and leads to its Topic", async () => {
+  const [scene] = manySetsCatalog.topics.flatMap((topic) =>
+    topic.id === "fruit" ? topic.scenes.map(({ title }) => ({ title, topic: topic.title })) : [],
+  );
+  if (scene === undefined) throw new Error("the Topic has no Scene");
+  const app = await mountApp("/phrases", withPass);
+  await field().fill(scene.title);
+  await page.getByRole("link", { name: `${scene.title}, ${scene.topic}`, exact: true }).click();
+  await expect.poll(app.address).toBe("/topics/fruit");
 });
 
 test("words stand first, then sets, then phrases", async () => {
