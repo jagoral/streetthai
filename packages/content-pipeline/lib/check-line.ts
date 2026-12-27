@@ -3,6 +3,7 @@ import type { PhraseBrief } from "./parse/manifest.ts";
 import { knownSpellings } from "./data/known-spellings.ts";
 import {
   allergyWord,
+  allowedBefore,
   bannedWords,
   embeddingWord,
   femalePronoun,
@@ -28,7 +29,7 @@ export function lineProblems(
     ...(onlyThaiAndSpaces.test(line.thai)
       ? []
       : ["the Thai holds something other than Thai script and spaces."]),
-    ...line.words.flatMap(wordProblems),
+    ...line.words.flatMap((word, index) => wordProblems(word, line.words[index + 1])),
     ...(line.polite || particleRule === "optional" ? [] : ["the line must end with *."]),
   ].map((problem) => `${where}: ${problem}`);
 }
@@ -105,11 +106,14 @@ function endsHigh({ words }: GeneratedLine): boolean {
   );
 }
 
-function wordProblems(word: GeneratedWord): string[] {
+function wordProblems(word: GeneratedWord, next: GeneratedWord | undefined): string[] {
   const problems = word.syllables.flatMap((syllable) =>
     soundSpellingProblems(syllable.soundSpelling, syllable.tone),
   );
-  if (bannedWords.includes(word.thai) || word.thai.includes(allergyWord)) {
+  const isBanned =
+    bannedWords.includes(word.thai) &&
+    (next === undefined || allowedBefore.get(word.thai) !== next.thai);
+  if (isBanned || word.thai.includes(allergyWord)) {
     problems.push(`"${word.thai}" is banned.`);
   }
   if (particleScripts.includes(word.thai)) {

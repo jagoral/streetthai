@@ -137,7 +137,7 @@
           "kind": "phrase",
           "id": "and-you",
           "situation": "First words, Say hello",
-          "intent": "Return the question just asked. It must work without a cold word for \"you\".",
+          "intent": "Return the question just asked, politely, to somebody whose age the learner does not know.",
           "sentence": "question",
           "replies": 2,
           "notes": [
@@ -147,8 +147,8 @@
             "They may reply: I'm from Chiang Mai.",
             "A word-for-word translation goes wrong here.",
             "The wrong register can offend or mislead here.",
-            "How locals use it: Most people put the other person's nickname or a family word where English says \"you\".",
-            "From an earlier review: Keep the line, the Word Meanings and the first reply. The second reply is maa jàak and Chiang Mai, with the same Thai as the first reply of the card 'Where are you from?', because the learner has met maa jàak and not bpen kon. The tip, in exactly these words: Here lɛ́ɛo means and, not already. Pîi, older brother or sister, is a warm “you” for someone a bit older than you. Not sure? Say kun, polite to most adults."
+            "How locals use it: Kun is polite to most adults. Friends put a nickname or a family word where English says \"you\".",
+            "From an earlier review: The line is kun, you, and lâ, what about, and nothing before them: the shortest way to ask back that is polite to most adults. Keep both replies word for word. The second reply is maa jàak and Chiang Mai, with the same Thai as the first reply of the card 'Where are you from?', because the learner has met maa jàak and not bpen kon. The tip, in exactly these words: With someone a bit older than you, pîi lâ is warmer. Pîi means older brother or sister."
           ]
         },
         {

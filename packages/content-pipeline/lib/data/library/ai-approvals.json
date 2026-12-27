@@ -214,19 +214,19 @@
     "date": "2026-12-26"
   },
   "and-you": {
-    "textHash": "a7bf34cbdc4bd29e1e63f52f9dfec8a7eea4fbee0636fd4ea0fc7d5d4f837b63",
+    "textHash": "47f605811e98795415e3a20ae9932461c8444dc607f96a26bb80fde1616664e8",
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
-      "Minor: the opening word for \"and\" can be dropped, and the shorter line is also common and still respectful. The full line is just as natural, so this is no reason to change it.",
-      "Street reader (Claude Sonnet 5.6) would say \"แล้วสบายดีไหมครับ\"."
+      "Minor, in the tip only: the version for someone older is shown without the polite particle, so a learner could drop it with the very person who should hear it. The tip could say to keep the polite word at the end.",
+      "Street reader (Claude Sonnet 5.6) would say \"แล้วคุณล่ะครับ\"."
     ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
       "wordOrder": 2,
       "register": 2,
-      "brevity": 1,
+      "brevity": 2,
       "replies": 2,
       "consistency": 2
     },
