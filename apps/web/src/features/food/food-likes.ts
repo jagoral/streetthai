@@ -34,7 +34,6 @@ export const likedWishes = [
   "less-rice",
   "fewer-noodles",
   "less-sweet",
-  "no-sugar",
 ] as const satisfies readonly OrderChangeId[];
 
 /** What a Learner likes. It is a wish that Food opens with, and never a promise about what is in a dish. */
