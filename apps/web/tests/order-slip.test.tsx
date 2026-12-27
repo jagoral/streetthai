@@ -182,8 +182,13 @@ test.each(["pad-kra-pao", "som-tam", "green-curry"])(
 test("Play says every line once, one after the other, and the others go pale", async () => {
   const { audio } = mountSlip(quick);
   await page.getByRole("button", { name: "Less spicy" }).click();
-  const less = extras.find(({ id }) => id === "less-spicy")?.lines.male.clip?.url;
+  const less = clipOf("less-spicy");
+  await expect.element(play()).toHaveAccessibleDescription(/A bit less spicy, please\.$/);
+  expect(audio.started).toEqual([]);
+  expect(news()).toHaveLength(1);
+  await play().click();
   await expect.poll(() => audio.started).toEqual([less]);
+  expect(news()).toHaveLength(0);
   audio.finish();
   await expect.poll(paleLines).toEqual([false, false]);
   await play().click();
@@ -196,6 +201,66 @@ test("Play says every line once, one after the other, and the others go pale", a
   await expect.element(play()).toHaveAttribute("aria-pressed", "false");
   await expect.poll(paleLines).toEqual([false, false]);
   expect(audio.started).toHaveLength(3);
+});
+
+test("after two choices Play says both new lines, then the whole order, and what was cut short stays new", async () => {
+  const { audio } = await mountApp("/food/pad-kra-pao", { content: recorded });
+  const [, chicken] = shortOrdersOf("pad-kra-pao")?.orders ?? [];
+  const changes = await todaysCatalog.getOrderChanges("pad-kra-pao");
+  const egg = changes.find(({ id }) => id === "fried-egg")?.lines.male.clip?.url;
+  const spicy = changes.find(({ id }) => id === "less-spicy")?.lines.male.clip?.url;
+  const meat = chicken?.lines.male.clip?.url;
+  await page.getByRole("button", { name: "Fried egg" }).click();
+  await play().click();
+  await expect.poll(() => audio.started).toEqual([egg]);
+  audio.finish();
+  await expect.element(play()).toHaveAttribute("aria-pressed", "false");
+  await page.getByRole("button", { name: "Less spicy" }).click();
+  await chooseMeat("minced pork", "Chicken");
+  await play().click();
+  await expect.poll(() => audio.started).toEqual([egg, meat]);
+  await play().click();
+  await expect.poll(news).toHaveLength(1);
+  for (const said of [
+    [meat, spicy],
+    [meat, egg, spicy],
+  ]) {
+    await expect.element(play()).toHaveAttribute("aria-pressed", "false");
+    await play().click();
+    for (const url of said) {
+      await expect.poll(() => audio.started.at(-1)).toBe(url);
+      audio.finish();
+    }
+  }
+  expect(audio.started).toEqual([egg, meat, meat, spicy, meat, egg, spicy]);
+});
+
+test("the mark on Play leaves when the choice is taken back, and when the vendor has heard the order", async () => {
+  const { audio } = mountSlip(quick);
+  const less = page.getByRole("button", { name: "Less spicy", exact: true });
+  await less.click();
+  await expect.poll(news).toHaveLength(1);
+  await less.click();
+  await expect.poll(news).toHaveLength(0);
+  await less.click();
+  await page.getByRole("button", { name: "Show the vendor" }).click();
+  await page.getByRole("button", { name: /^Play both out loud/ }).click();
+  await expect.poll(() => audio.started).toHaveLength(1);
+  audio.finish();
+  await expect.poll(() => audio.started).toHaveLength(2);
+  audio.finish();
+  await page.getByRole("button", { name: "Close" }).click();
+  await expect.element(play()).toBeVisible();
+  expect(news()).toHaveLength(0);
+});
+
+test("a screen reader hears the order after each choice", async () => {
+  mountSlip(quick);
+  const status = page.getByRole("status");
+  await expect.element(status).toBeInTheDocument();
+  const usual = status.element().textContent;
+  await page.getByRole("button", { name: "Less spicy" }).click();
+  await expect.poll(() => status.element().textContent).toBe(`${usual} A bit less spicy, please.`);
 });
 
 test("another polite word ends the line that runs, and it does not come back with the old one", async () => {
@@ -214,7 +279,7 @@ test.each([
   [390, 844],
   [1280, 800],
 ])(
-  "at %i x %i another meat changes the line and the plate, says the new line at once, and closes the list",
+  "at %i x %i another meat changes the line and the plate in silence, closes the list, and Play says the new line first",
   async (width, height) => {
     await page.viewport(width, height);
     const { audio } = await mountApp("/food/pad-kra-pao", { content: recorded });
@@ -228,7 +293,6 @@ test.each([
       await meats()
         .getByRole("button", { name: new RegExp(`${meat?.choice?.name}$`) })
         .click();
-      await expect.poll(() => audio.started.at(-1)).toBe(meat?.lines.male.clip?.url);
       await expect
         .element(page.getByRole("button", { name: `Play: ${meat?.meaning}` }))
         .toBeVisible();
@@ -236,7 +300,9 @@ test.each([
       await expect.element(meats()).not.toBeInTheDocument();
       expect(plate()).not.toBe(usual);
     }
-    expect(audio.started).toHaveLength(2);
+    expect(audio.started).toEqual([]);
+    await play().click();
+    await expect.poll(() => audio.started).toEqual([crispy?.lines.male.clip?.url]);
     await page.getByRole("button", { name: "Show the vendor" }).click();
     await expect
       .poll(() => page.getByRole("dialog").element().textContent)
@@ -472,6 +538,7 @@ test.each([
       .click();
     let last = "chicken";
     for (const name of names) {
+      await play().click();
       await expect.element(play()).toHaveAttribute("aria-pressed", "true");
       const before = audio.started.length;
       await change(last).click();
@@ -484,7 +551,8 @@ test.each([
       await userEvent.click(document.elementFromPoint(x, y) ?? document.body);
       last = name.toLowerCase();
       await expect.element(change(last)).toBeVisible();
-      await expect.poll(() => audio.started.length).toBe(before + 1);
+      await expect.element(play()).toHaveAttribute("aria-pressed", "false");
+      expect(audio.started).toHaveLength(before);
     }
   },
 );
@@ -544,6 +612,15 @@ test("a dish without a recorded short order has its full line on the slip, and n
     order.thai,
   );
 });
+
+function clipOf(id: string): string | undefined {
+  return extras.find((extra) => extra.id === id)?.lines.male.clip?.url;
+}
+
+/** The mark on Play for what nobody has heard yet. */
+function news(): readonly Element[] {
+  return [...document.querySelectorAll('[data-slot="play-news"]')];
+}
 
 function ground(element: Element): string {
   return getComputedStyle(element).backgroundColor;

@@ -64,8 +64,13 @@ export function DishScreen({
   const said = useDishOrder({ dish, changes, short }, voice, memory?.dishOrders);
   const { chosen, lines, longer, isUsual } = said;
   const playbackRate = useSlower(slower) ? slowerRate : 1;
-  const spoken = useSpokenLines({ audio, urls: clipsOf(lines), playbackRate });
-  const sound = useOrderSound({ audio, lines, playbackRate, motion });
+  const sound = useOrderSound({ audio, lines, names: said.lineNames, playbackRate, motion });
+  const spoken = useSpokenLines({
+    audio,
+    urls: clipsOf(lines),
+    playbackRate,
+    onHeard: sound.heardAll,
+  });
   const [isLonger, setIsLonger] = useState(false);
   if (isLonger && !isUsual) setIsLonger(false);
 
@@ -112,9 +117,8 @@ export function DishScreen({
             changes={changes}
             chosen={chosen}
             onToggle={(change) => {
-              const line = said.toggle(change.id);
-              if (line === undefined) sound.stop();
-              else sound.sayNew(line, change.lines[voice]);
+              said.toggle(change.id);
+              sound.stop();
             }}
           />
         </div>

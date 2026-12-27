@@ -59,7 +59,7 @@ export interface AddedProps {
 export function Added({ meat, chosen = [], className }: AddedProps) {
   const names = [...(meat === undefined ? [] : [meat]), ...chosen.map(({ name }) => name)];
   return (
-    <p aria-live="polite" data-slot="added" className={className}>
+    <p data-slot="added" className={className}>
       {names.map((name, index) => (
         <Fragment key={name}>
           <span className="added-word inline-block">

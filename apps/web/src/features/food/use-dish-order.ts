@@ -47,10 +47,12 @@ export interface DishOrder {
   readonly otherMeat: string | undefined;
   /** Every change that the Learner asks for, in the order they were chosen. None for the usual plate. */
   readonly chosen: readonly OrderChange[];
-  /** Adds a change to the order and gives the place of its line, or takes the change back. */
-  readonly toggle: (id: OrderChangeId) => number | undefined;
+  /** Adds a change to the order, or takes it back. */
+  readonly toggle: (id: OrderChangeId) => void;
   /** The order and what the changes say, one after the other. */
   readonly lines: readonly DishSentence[];
+  /** What each of `lines` is, whoever says it. */
+  readonly lineNames: readonly string[];
   /** What was chosen for a dish, also for one that is not open. */
   readonly plateOf: (slug: string) => OrderedPlate;
 }
@@ -117,9 +119,9 @@ export function useDishOrder(
         ...plate,
         chosen: isIn ? plate.chosen.filter((other) => other !== id) : [...others, id],
       });
-      return isIn ? undefined : others.length + 1;
     },
     lines: [order, ...chosen.map(({ lines }) => lines[voice])],
+    lineNames: [ordered?.id ?? slug, ...chosen.map(({ id }) => id)],
     plateOf,
   };
 }
