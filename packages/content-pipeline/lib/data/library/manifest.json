@@ -156,7 +156,7 @@
             "They may reply: No worries!",
             "They may reply: No harm done.",
             "How locals use it: Also the everyday \"excuse me\", to get past someone or before a question.",
-            "From an earlier review: Keep the line, the tip, the Word Meanings and the Thai of both replies. Only the English of the first reply is new, the same as on the card no-worries. The second reply means It's OK, it was nothing, and says both parts: mâi-bpen-rai first, then nít-diao eeng."
+            "From an earlier review: Keep the line, the Word Meanings and both replies. The first reply is the card no-worries, word for word. The tip, in exactly these words: It also works as \"excuse me\", to get past someone or before a question. It can soften a no to an older person too. The second reply means It's OK, it was nothing, and says both parts: mâi-bpen-rai first, then nít-diao eeng."
           ]
         },
         {
@@ -166,7 +166,7 @@
           "intent": "The famous easy \"never mind\" after someone says sorry or thanks you.",
           "sentence": "statement",
           "replies": 0,
-          "cue": "Bee spills a little coffee and says sorry.",
+          "cue": "Your neighbour Bee spills a little coffee and says sorry.",
           "notes": [
             "The line means: No worries!",
             "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
@@ -335,7 +335,7 @@
           "intent": "Confirm that someone has understood or guessed correctly. The everyday \"yes, exactly\".",
           "sentence": "statement",
           "replies": 0,
-          "cue": "Bee asks, “chʉ̂ʉ sɛɛm châi mái?”, your name's Sam, right?",
+          "cue": "Your neighbour Bee asks, “chʉ̂ʉ sɛɛm châi mái?”, your name's Sam, right?",
           "notes": [
             "The line means: That's right!",
             "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
@@ -354,7 +354,7 @@
             "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
             "They may reply: Oh, sorry!",
             "They may reply: Which one, then?",
-            "From an earlier review: The tip, in exactly these words: Use it for a wrong name, a wrong order or a wrong place. With an older person, say kɔ̌ɔ-tôot, sorry, first."
+            "From an earlier review: The tip, in exactly these words: Use it for a wrong name, order or place. Mâi with a falling voice means not, while mái with a high voice asks the question."
           ]
         },
         {
@@ -364,7 +364,7 @@
           "intent": "Agree to a plan or a request: yes, that works.",
           "sentence": "statement",
           "replies": 0,
-          "cue": "Bee asks, \"Shall we have lunch at one?\"",
+          "cue": "Your neighbour Bee asks, \"Shall we have lunch at one?\"",
           "notes": [
             "The line means: OK, no problem.",
             "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
@@ -703,7 +703,7 @@
             "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: What did you have?",
             "They may reply: Good to hear!",
-            "From an earlier review: Keep the line and the Word Meanings and the first reply. The second reply is the first reply of the card 'I'm good.', word for word. The tip, in exactly these words: Here lɛ́ɛo means already; gin lɛ́ɛo is enough with friends. If asked what you had, name a dish: pàt tai."
+            "From an earlier review: Keep the line and the Word Meanings and the first reply. The second reply is the first reply of the card 'I'm good.', word for word. The tip, in exactly these words: In gin kâao lɛ́ɛo, lɛ́ɛo means already. In lɛ́ɛo pîi lâ, and you?, it means and. If asked what you had, name a dish: pàt tai."
           ]
         },
         {
@@ -1433,9 +1433,9 @@
           "notes": [
             "The line means: Thank you so much.",
             "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
-            "They may reply: It's nothing.",
+            "They may reply: No worries!",
             "They may reply: Come and ask any time.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Say it when somebody really helped you, such as a stranger who showed you the way. For something small, kɔ̀ɔp-kun is enough."
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The first reply is the card no-worries, word for word. The tip, in exactly these words: Say it when somebody really helped you, such as a stranger who showed you the way. For something small, kɔ̀ɔp-kun is enough."
           ]
         },
         {
@@ -8931,7 +8931,7 @@
             "Said to: Your Muay Thai trainer. Address: The word for teacher, which every trainer is called.",
             "They may reply: See you!",
             "They may reply: What time are you coming tomorrow?",
-            "What a Learner swaps in: use this line or the one before, whichever is true",
+            "What a Learner swaps in: use this line or the next one, whichever is true",
             "From an earlier review: The tip gives a day to swap in, such as wan jan, Monday, and no remark about endings."
           ]
         },

@@ -221,7 +221,7 @@ export const introducingYourself: MapTopic = {
           id: "eaten-already",
           meaning: "I've eaten already.",
           intent: 'The short, friendly answer to "Have you eaten yet?".',
-          hint: "Keep the line and the Word Meanings and the first reply. The second reply is the first reply of the card 'I'm good.', word for word. The tip, in exactly these words: Here lɛ́ɛo means already; gin lɛ́ɛo is enough with friends. If asked what you had, name a dish: pàt tai.",
+          hint: "Keep the line and the Word Meanings and the first reply. The second reply is the first reply of the card 'I'm good.', word for word. The tip, in exactly these words: In gin kâao lɛ́ɛo, lɛ́ɛo means already. In lɛ́ɛo pîi lâ, and you?, it means and. If asked what you had, name a dish: pàt tai.",
           sentence: "statement",
           to: "vendor",
           verbs: ["eat"],

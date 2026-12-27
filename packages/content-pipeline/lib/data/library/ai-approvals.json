@@ -2821,16 +2821,19 @@
     "date": "2026-12-25"
   },
   "eaten-already": {
-    "textHash": "387ea0894f24fff293362c7a514c70d448f60f6e2480a69d78bacb5e7e2fa6ae",
+    "textHash": "d491be2682cf7a5cea71fe3daaa25560bd4ad6b173b2a230ab4484ac1b168400",
     "verdict": "approve",
     "risk": "medium",
-    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"กินแล้วครับ\"."],
+    "reasons": [
+      "Brevity: people commonly answer this question with only eat plus already and the polite particle, and leave out the word for meal. That is shorter and just as friendly. The full form is also correct and natural, and it mirrors the question.",
+      "Street reader (Claude Sonnet 5.6) would say \"กินแล้วครับ\"."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
       "wordOrder": 2,
       "register": 2,
-      "brevity": 2,
+      "brevity": 1,
       "replies": 2,
       "consistency": 2
     },
@@ -6279,7 +6282,7 @@
     "date": "2026-12-25"
   },
   "it-isnt": {
-    "textHash": "b049776f242b859fe9a460e137903d6667f610cbea31d5625d5e48af1fec2cde",
+    "textHash": "0d6ac974c9d4536583813c7b2a8b956eb0e0706ae2f6c9c0720f644dfe498526",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -6296,10 +6299,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   "its-difficult": {
     "textHash": "a92826c405bbb20005c1ce4863054c730a3ec2165ba87683743f8afada0f51a2",
@@ -8028,7 +8031,7 @@
     "date": "2026-12-27"
   },
   "no-worries": {
-    "textHash": "ab309f4b7262db2a7fe80d1de1df9e054084ab507b76f2145f7f037e5faa0a11",
+    "textHash": "61e641f93866251259440fd6ce5d969d25efb32c2e7255286af2f8d3dc988773",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -8048,7 +8051,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   "not-going-if-it-rains": {
     "textHash": "eef100f3a79fa105cecbefd4ba3abaa6e5700eede01f0ea301c194deb701fdc6",
@@ -8361,16 +8364,19 @@
     "date": "2026-12-25"
   },
   "ok-can-do": {
-    "textHash": "a45934f93fbd4a104387e422584fffd54e4eb6a9d4bc4e2e005a4850711aeb4c",
+    "textHash": "853507ce5219357526426c3475a481304c2cc3f23601ae2e3aae0e0d51b07cc9",
     "verdict": "approve",
     "risk": "medium",
-    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ได้ครับ\"."],
+    "reasons": [
+      "Brevity: to agree to a plan, people also commonly say only the word for can with the polite particle, which is shorter and just as respectful. The extra word on the card is natural and makes the answer warmer and more willing.",
+      "Street reader (Claude Sonnet 5.6) would say \"ได้ครับ\"."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
       "wordOrder": 2,
       "register": 2,
-      "brevity": 2,
+      "brevity": 1,
       "replies": 2,
       "consistency": 2
     },
@@ -11494,7 +11500,7 @@
     "date": "2026-12-25"
   },
   "sorry": {
-    "textHash": "ec898926938ee0683e2603d92f4ada0652a6a3dc2ddb060fab6bd66c87cfaf45",
+    "textHash": "ab9b933215f4aafc739547bd6f0674a8d3143153decfdf17f915fc21cd547aa3",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -11514,7 +11520,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-26"
+    "date": "2026-12-27"
   },
   "sorry-for-your-loss": {
     "textHash": "028bdf25ed60618b3737d5f077845632a3ed5d4830a107773d92473d850a3685",
@@ -12063,7 +12069,7 @@
     "date": "2026-12-26"
   },
   "thank-you-so-much": {
-    "textHash": "31aaf4c86169e048dcc9e2ea8caa36e2d1dccf8eabf80389407fbc918f880950",
+    "textHash": "712f99a13d00f44a7c5a98577eaa67c1d328bcdf902d25bb8c7885cfc74b1c2f",
     "verdict": "approve",
     "risk": "medium",
     "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ขอบคุณมากครับ\"."],
@@ -12207,7 +12213,7 @@
     "date": "2026-12-26"
   },
   "thats-right": {
-    "textHash": "6fe656e46cd8019111701fe1b084bf39caf3f7112be7b68cb04301e899ccab67",
+    "textHash": "9b0b70261b1d4212ce06beaea2d82fabe5ca6b885498a21d21cbad888475eaa9",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],

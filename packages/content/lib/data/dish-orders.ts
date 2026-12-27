@@ -53,7 +53,7 @@ export interface DishOrders {
 const cookedInAdvance = "Curry stalls cook it in advance. Ask what they have today.";
 
 const atBoatNoodles =
-  "Say this at a boat noodle stall. Sên-lék is the thin noodle, and the seller may ask which one you want.";
+  "Say this at a boat noodle stall. Sên-lék is the thin noodle. The seller may ask which you want. Nám-dtòk means waterfall. Here it is the name of the soup.";
 
 const thinNoodles = "Sên-lék is the thin noodle. The seller may ask which one you want.";
 
@@ -238,6 +238,7 @@ export const dishOrders: Readonly<Record<string, DishOrders>> = {
   "nam-tok-moo": {
     name: "Nam tok",
     description: "Spicy grilled meat salad from Isan",
+    aboutLine: "Nám-dtòk means waterfall. Here it is the name of the dish.",
     orders: withMeats("Nam tok", 1, [
       { meat: "pork", name: "Pork" },
       { meat: "beef", name: "Beef" },

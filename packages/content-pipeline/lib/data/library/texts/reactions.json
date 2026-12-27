@@ -51,23 +51,6 @@
     "line": "ดี=dii:m=good เลย=ləəi:m=really *",
     "replies": []
   },
-  "it-isnt": {
-    "meaning": "No, it isn't.",
-    "tip": "Use it for a wrong name, a wrong order or a wrong place. With an older person, say kɔ̌ɔ-tôot, sorry, first.",
-    "line": "ไม่=mâi:f=not ใช่=châi:f=right *",
-    "replies": [
-      {
-        "meaning": "Oh, sorry!",
-        "question": false,
-        "line": "อ้าว=âao:f _ ขอโทษ=kɔ̌ɔ:r-tôot:f *"
-      },
-      {
-        "meaning": "Which one, then?",
-        "question": true,
-        "line": "แล้ว=lɛ́ɛo:h อัน=an:m ไหน=nǎi:r ล่ะ=lâ:f *"
-      }
-    ]
-  },
   "lets-go": {
     "meaning": "Let's go!",
     "tip": "Say it to one friend or to a whole group, when everybody is ready to leave.",

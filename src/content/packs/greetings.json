@@ -1249,7 +1249,7 @@
       "id": "sorry",
       "status": "generated",
       "meaning": "Sorry!",
-      "tip": "It also works as \"excuse me\", to get past someone or before a question.",
+      "tip": "It also works as \"excuse me\", to get past someone or before a question. It can soften a no to an older person too.",
       "lines": {
         "male": {
           "thai": "ขอโทษครับ",
@@ -1580,7 +1580,7 @@
           }
         }
       },
-      "cue": "Bee spills a little coffee and says sorry.",
+      "cue": "Your neighbour Bee spills a little coffee and says sorry.",
       "replyVariants": []
     },
     {
@@ -4092,14 +4092,14 @@
           }
         }
       },
-      "cue": "Bee asks, “chʉ̂ʉ sɛɛm châi mái?”, your name's Sam, right?",
+      "cue": "Your neighbour Bee asks, “chʉ̂ʉ sɛɛm châi mái?”, your name's Sam, right?",
       "replyVariants": []
     },
     {
       "id": "it-isnt",
       "status": "generated",
       "meaning": "No, it isn't.",
-      "tip": "Use it for a wrong name, a wrong order or a wrong place. With an older person, say kɔ̌ɔ-tôot, sorry, first.",
+      "tip": "Use it for a wrong name, order or place. Mâi with a falling voice means not, while mái with a high voice asks the question.",
       "lines": {
         "male": {
           "thai": "ไม่ใช่ครับ",
@@ -4400,7 +4400,7 @@
           }
         }
       },
-      "cue": "Bee asks, \"Shall we have lunch at one?\"",
+      "cue": "Your neighbour Bee asks, \"Shall we have lunch at one?\"",
       "replyVariants": []
     },
     {

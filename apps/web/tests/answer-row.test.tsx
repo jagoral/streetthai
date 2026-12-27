@@ -11,7 +11,7 @@ import fixture from "../../../src/content/fixtures/first-conversation.json";
 import { conversationKey } from "../src/features/conversation/conversation-store.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { jobCatalog } from "./conversation-library.ts";
-import { expectNoHorizontalOverflow, expectNoOverlap } from "./screen-checks.ts";
+import { boxOf, expectNoHorizontalOverflow, expectNoOverlap } from "./screen-checks.ts";
 
 useAppPage("answer-row", [360, 640]);
 
@@ -77,6 +77,25 @@ test.each([
   },
 );
 
+test("both answers to an offer have their strokes on one line, and end where the cards do", async () => {
+  await page.viewport(1280, 800);
+  const library = createContentCatalog("user-testing", committedLibrary);
+  await mountApp("/phrases/bottle-of-water", { content: library });
+  await page.getByRole("button", { name: /Would you like ice with that\?/ }).click();
+  await expect.element(row.nth(1)).toBeVisible();
+  for (const [index, id] of ["yes-please", "no-thank-you"].entries()) {
+    const card = await library.getPhrase(id);
+    const strokes = () => row.nth(index).element().querySelectorAll('[data-slot="tone-stroke"]');
+    await expect.poll(() => strokes().length).toBe(card?.lines.male.syllables.length);
+  }
+  const [yes, no] = [row.nth(0).element(), row.nth(1).element()].map(boxOf);
+  expect(no?.top).toBe(yes?.top);
+  const sign = row.nth(1).element().querySelector("svg:last-of-type");
+  const card = [...document.querySelectorAll('[data-trade="card"]')].at(-1);
+  if (sign === null || card === undefined) throw new Error("the page has no sign or no card");
+  expect(boxOf(sign).right).toBeLessThanOrEqual(boxOf(card).right + 2);
+});
+
 test("a line that asks nothing has no such row", async () => {
   await mountApp("/phrases/whats-your-name", { content });
   await page.getByRole("button", { name: /My name's Bee/ }).click();
@@ -118,13 +137,14 @@ test("a job without its recording gives way to the example", async () => {
 });
 
 test.each([
-  [1024, 640],
-  [1280, 660],
-  [1280, 800],
-  [1920, 1080],
+  [1024, 640, 0],
+  [1024, 800, 0],
+  [1280, 660, 0],
+  [1280, 800, 3],
+  [1920, 1080, 3],
 ])(
-  "in a window of %i x %i a reply that asks has the answer under it, and nothing moves",
-  async (width, height) => {
+  "in a window of %i x %i a reply that asks has the answer under it, with %i strokes, and nothing moves",
+  async (width, height, strokes) => {
     await page.viewport(width, height);
     const app = await mountApp("/phrases/whats-your-name", { content });
     const play = page.getByRole("button", { name: /^Play: / });
@@ -135,7 +155,8 @@ test.each([
     const parts = [...document.querySelectorAll('[data-slot="stage-words"], [data-trade="card"]')];
     expectNoOverlap([row.element(), ...parts]);
     expectNoHorizontalOverflow(row.element());
-    expect(row.element().getBoundingClientRect().height).toBeLessThan(50);
+    expect(row.element().querySelectorAll('[data-slot="tone-stroke"]')).toHaveLength(strokes);
+    expect(row.element().getBoundingClientRect().height).toBeLessThan(strokes === 0 ? 50 : 72);
     await row.click();
     const card = await content.getPhrase("my-name-sam");
     await expect.poll(() => app.audio.started.at(-1)).toBe(card?.lines.male.clip?.url);
