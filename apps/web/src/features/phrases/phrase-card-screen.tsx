@@ -23,6 +23,7 @@ import {
   foundInList,
   wayToFound,
 } from "../saved/list-search.ts";
+import type { DayEnd } from "../old-lines/met-days.ts";
 import { SaveButton, SaveMessage } from "../saved/save-button.tsx";
 import type { SavedHere } from "../saved/use-saved.tsx";
 import { TrailBar } from "../steps/trail-bar.tsx";
@@ -84,8 +85,11 @@ export interface PhraseCardScreenProps {
   onMeet?: (() => void) | undefined;
   /** Hears a tap on Done, which leads to the list too. */
   onDone?: () => void;
-  /** Whether Next leads to the phrases from earlier days that end the day. A swipe still opens the next phrase. */
-  endsDay?: boolean;
+  /**
+   * Set where Next leads to the phrases from earlier days that end the day, or, where none is left, is Finish and
+   * leads Home. A swipe still opens the next phrase.
+   */
+  endsDay?: Pick<DayEnd, "left"> | undefined;
 }
 
 export interface PhrasePlace {
@@ -130,7 +134,7 @@ export function PhraseCardScreen({
   onBack,
   onMeet,
   onDone,
-  endsDay = false,
+  endsDay,
 }: PhraseCardScreenProps) {
   const leavingId = useRef<string | undefined>(undefined);
   const swipe = useRef<PhraseSwipeHand>(null);
@@ -165,18 +169,23 @@ export function PhraseCardScreen({
     if (!hasFailed) onMeet?.();
   };
   const back = wayBack({ list, topic, set, simple });
-  const isEnd = nextId === undefined && !endsDay;
+  const isEnd = nextId === undefined && endsDay === undefined;
   const onward = (
     <OnwardKey
       isEnd={isEnd}
+      isFinish={endsDay?.left === 0}
       way={
-        endsDay
-          ? { to: "/earlier" }
+        endsDay !== undefined
+          ? { to: endsDay.left === 0 ? "/" : "/earlier" }
           : nextId === undefined
             ? { ...back.link, resetScroll: false }
             : { to: "/phrases/$id", params: { id: nextId }, search: listSearch(list), state: true }
       }
-      onGo={endsDay || neighbours.next === undefined ? undefined : () => swipe.current?.goOn()}
+      onGo={
+        endsDay !== undefined || neighbours.next === undefined
+          ? undefined
+          : () => swipe.current?.goOn()
+      }
       onDone={() => {
         leave();
         if (isEnd) onDone?.();

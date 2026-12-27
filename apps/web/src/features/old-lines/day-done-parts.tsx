@@ -2,9 +2,12 @@ import type { Voice } from "@streetthai/content";
 import { toneStrokePath, toneStrokePoint } from "@streetthai/ui";
 import { Link } from "@tanstack/react-router";
 import { Fragment } from "react";
+import { textPressClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { inWholeNames } from "../../lib/in-whole-names.ts";
 import { carryChange } from "../../lib/screen-change.ts";
+import { cn } from "../../lib/utils.ts";
+import { isPlainClick } from "../../stage/list-stage.tsx";
 import { keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
 import { toneStroke } from "../../stage/tone-stroke.ts";
 import { HomeFrame } from "../home/home-frame.tsx";
@@ -16,10 +19,12 @@ import type { DoneDay } from "./day-done.ts";
 export interface DayDoneProps {
   day: DoneDay;
   voice: Voice;
+  /** Hears that the Learner opens the Scene of the day in the list of its Topic. */
+  onOpenScene: () => void;
 }
 
 /** Home on a phone, once the day is done. It says so, shows what was learned today, and leaves the rest open. */
-export function DayDoneScreen({ day: { topic, scene, next }, voice }: DayDoneProps) {
+export function DayDoneScreen({ day: { topic, scene, next }, voice, onOpenScene }: DayDoneProps) {
   return (
     <HomeFrame>
       <section
@@ -41,7 +46,12 @@ export function DayDoneScreen({ day: { topic, scene, next }, voice }: DayDonePro
           </div>
         </div>
         <p className="shrink-0 pt-3 text-ui-lead text-pretty tall:pt-5">{text}</p>
-        <LearnedToday scene={scene} className="pt-3 text-ui-sm tall:pt-5" />
+        <LearnedToday
+          topic={topic}
+          scene={scene}
+          onOpen={onOpenScene}
+          className="pt-1 text-ui-sm tall:pt-3"
+        />
         <div data-slot="day-path" className="flex flex-1 flex-col pb-4 short:pb-2 sideways:hidden">
           <ScenePath
             scene={scene}
@@ -78,6 +88,7 @@ export function DayDoneStage({
   asksVoice,
   onVoiceChange,
   onGoOn,
+  onOpenScene,
 }: DayDoneStageProps) {
   useStageKeys({ ArrowRight: onGoOn });
   return (
@@ -96,7 +107,12 @@ export function DayDoneStage({
         </div>
       </div>
       <p className="mt-5 shrink-0 text-ui-lead-lg">{text}</p>
-      <LearnedToday scene={scene} className="mt-[6vh] text-ui-md" />
+      <LearnedToday
+        topic={topic}
+        scene={scene}
+        onOpen={onOpenScene}
+        className="mt-[5vh] text-ui-md"
+      />
       <div className="flex flex-1 items-center py-10">
         <LargeMark scene={scene} voice={voice} />
       </div>
@@ -115,14 +131,32 @@ export function DayDoneStage({
   );
 }
 
-interface LearnedTodayProps extends Pick<DoneDay, "scene"> {
+interface LearnedTodayProps extends Pick<DoneDay, "topic" | "scene"> {
+  onOpen: () => void;
   className: string;
 }
 
-function LearnedToday({ scene, className }: LearnedTodayProps) {
+/** Names what was learned today, and leads to it, so that the Learner can repeat it. */
+function LearnedToday({ topic, scene, onOpen, className }: LearnedTodayProps) {
   return (
     <p className={`shrink-0 ${className}`}>
-      <span className="text-muted-foreground">Today</span> {inWholeNames(scene.title)}
+      <Link
+        to="/topics/$id"
+        params={{ id: topic.id }}
+        onClick={(event) => {
+          if (isPlainClick(event)) onOpen();
+        }}
+        className={cn(
+          textPressClassName,
+          "inline-flex min-h-11 max-w-full touch-control items-center gap-1.5",
+        )}
+      >
+        <span className="min-w-0 wrap-anywhere">
+          <span className="text-muted-foreground">Today</span>{" "}
+          <span className="font-medium">{inWholeNames(scene.title)}</span>
+        </span>
+        <Chevron direction="forward" className="size-4.5 shrink-0" />
+      </Link>
     </p>
   );
 }

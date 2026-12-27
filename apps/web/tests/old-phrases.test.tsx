@@ -180,12 +180,40 @@ test("the same phrase opened from Phrases, a link or Saved leads on as always", 
   await expect.element(page.getByRole("link", { name: /^Go on to / })).not.toBeInTheDocument();
 });
 
-test("where four or fewer are old, the last new phrase leads on as always", async () => {
+test("where four or fewer are old, the last new phrase ends the day with Finish", async () => {
   const app = await openHome(met.slice(0, 7), 1, met.slice(0, 4));
   await leaveFirstPart();
+  await expect.element(page.getByRole("link", { name: "Next phrase" })).toBeVisible();
+  await goToTheLastNewOne(app);
+  await expect.element(page.getByText("“The Scene snack” ends here.").first()).toBeVisible();
+  await expect.element(page.getByText(/^Next: /)).not.toBeInTheDocument();
+  await hear(app);
+  await page.getByRole("link", { name: "Finish" }).click();
+  await expect.poll(app.address).toBe("/");
+  await expect.element(page.getByText("That is all for today")).toBeVisible();
+});
+
+test("on the first day the last phrase of a Scene leads on as always", async () => {
+  const app = await openHome(met, 0);
+  await page.getByRole("link", { name: /^Continue: / }).click();
   await goToTheLastNewOne(app);
   await expect.element(page.getByRole("link", { name: "Next phrase" })).toBeVisible();
-  await expect.element(page.getByText("Next: phrases from earlier days")).not.toBeInTheDocument();
+  await expect.element(page.getByRole("link", { name: "Finish" })).not.toBeInTheDocument();
+});
+
+test("the Scene of the day leads to its phrases in the list of the Topic", async () => {
+  const app = await openHome();
+  await finishTheDay(app);
+  await page.getByRole("link", { name: "Today The Scene snack" }).click();
+  await expect.poll(app.address).toBe("/topics/first-days");
+  const heading = page.getByRole("heading", { level: 2, name: "The Scene snack" });
+  await expect.element(heading).toBeInViewport();
+  expect(window.scrollY).toBeGreaterThan(0);
+  await expect
+    .poll(() => document.activeElement?.closest("section")?.textContent)
+    .toContain("The Scene snack");
+  await app.router.navigate({ to: "/" });
+  await expect.element(page.getByText("That is all for today")).toBeVisible();
 });
 
 test("one that the Learner did not remember is kept, also when they say so before the sound ends", async () => {
@@ -195,7 +223,7 @@ test("one that the Learner did not remember is kept, also when they say so befor
   await expect.poll(() => app.audio.started).toHaveLength(1);
   app.audio.setClipTime({ position: 0.4, length: 1 });
   await twoFrames();
-  await page.getByRole("button", { name: "I didn't remember it" }).click();
+  await page.getByRole("button", { name: "I forgot it. Show it again another day" }).click();
   app.audio.finish();
   await expect.poll(() => kept(app).lines).toContainEqual([met[0], { days: 2, last: dayOf(0) }]);
   expect(kept(app).missed).toEqual([met[0]]);

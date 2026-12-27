@@ -1,28 +1,12 @@
 import type { ContentCatalog, PhraseSummary } from "@streetthai/content";
 import type { Places } from "../topics/places.ts";
-import type { DayEnd, MetDaysStore } from "./met-days.ts";
-import { oldLinesBefore, offerToday } from "./offer.ts";
+import type { MetDaysStore } from "./met-days.ts";
 
 export interface EndOfDaySource {
   readonly content: ContentCatalog;
   readonly metDays: MetDaysStore;
   readonly places: Places;
   readonly hasPaidAccess: boolean | undefined;
-}
-
-/** Whether old phrases are left for the end of the day, and where it is. Only the browser knows. */
-export function endOfDay({
-  content,
-  metDays,
-  hasPaidAccess,
-}: Omit<EndOfDaySource, "places">): DayEnd | undefined {
-  const offer = offerToday(metDays);
-  if (offer?.until === undefined) return undefined;
-  const phrases = phrasesOf(content, offer.lines.slice(oldLinesBefore), hasPaidAccess);
-  const left = firstLeft(metDays, phrases, 0);
-  if (left === undefined) return undefined;
-  const isOne = firstLeft(metDays, phrases, left + 1) === undefined;
-  return { until: offer.until, isOne };
 }
 
 /** Leaves phrases behind for today. */

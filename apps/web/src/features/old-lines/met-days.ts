@@ -41,8 +41,8 @@ export interface Offer {
 export interface DayEnd {
   /** The last phrase of the Scene that the day began with. */
   readonly until: string;
-  /** Whether only one old phrase is left for it. */
-  readonly isOne: boolean;
+  /** How many old phrases come after it. Where none does, the day ends right there. */
+  readonly left: number;
 }
 
 /**

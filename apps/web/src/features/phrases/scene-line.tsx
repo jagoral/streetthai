@@ -15,16 +15,18 @@ export function SceneLine({ topic, card }: SceneLineProps) {
 }
 
 export interface DayEndLineProps extends SceneLineProps {
-  end: Pick<DayEnd, "isOne">;
+  end: Pick<DayEnd, "left">;
 }
 
-/** The same line where Next leads to phrases from earlier days. */
-export function DayEndLine({ topic, card, end: { isOne } }: DayEndLineProps) {
+/** The same line where Next leads to phrases from earlier days, or where the day ends. */
+export function DayEndLine({ topic, card, end: { left } }: DayEndLineProps) {
   const news = sceneNews(topic, card);
   if (news === undefined) return null;
   return (
-    <EndLine next={isOne ? "a phrase from an earlier day" : "phrases from earlier days"}>
+    <EndLine next={left === 0 ? undefined : left === 1 ? onePhrase : "phrases from earlier days"}>
       {news.text}
     </EndLine>
   );
 }
+
+const onePhrase = "a phrase from an earlier day";
