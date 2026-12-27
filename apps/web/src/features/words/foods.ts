@@ -52,14 +52,17 @@ export function isPlainlyNoFood(text: string, where: TextsOfApp): boolean {
   if (typed.some(startsFood)) return false;
   const meant = typed.filter((word) => !smallWords.has(word));
   if (meant.length === 0) return typed.length > 1;
-  const texts = textsOf(where);
+  const { eatingBesideWord, texts } = textsOf(where);
   const ofDishes = textOfDishes(where);
   return meant.every((word) => {
     const forms = [...formsOf(word), ...(isOtherWord(word) ? otherWordsFor(word) : [])];
     const parts = forms.map((form) => ` ${form} `);
     if (parts.some((part) => ofDishes.includes(part))) return false;
-    const having = texts.filter(({ said }) => parts.some((part) => said.includes(part)));
-    return having.length > 0 && !having.some(({ isOfEating }) => isOfEating);
+    const found = forms.flatMap((form) => {
+      if (!form.includes(" ")) return eatingBesideWord.get(form) ?? [];
+      return texts.filter(({ said }) => said.includes(` ${form} `)).map((one) => one.isOfEating);
+    });
+    return found.length > 0 && !found.includes(true);
   });
 }
 
@@ -154,7 +157,13 @@ interface SaidInApp {
   readonly isOfEating: boolean;
 }
 
-const textsBefore = new WeakMap<TextsOfApp["phrases"], readonly SaidInApp[]>();
+interface TextsBefore {
+  readonly texts: readonly SaidInApp[];
+  /** For every word that the app says, whether one of the texts with it is about eating. */
+  readonly eatingBesideWord: ReadonlyMap<string, boolean>;
+}
+
+const textsBefore = new WeakMap<TextsOfApp["phrases"], TextsBefore>();
 const dishesBefore = new WeakMap<TextsOfApp["dishes"], string>();
 
 /** The names and descriptions of all dishes in single words, with a space at both ends. */
@@ -171,9 +180,10 @@ function textOfDishes({ dishes }: TextsOfApp): string {
  * Every phrase with its extra words, and every word of a Word Set with the name of its set, in single words
  * with a space at both ends. They are kept, because each letter that the Learner types asks for them.
  */
-function textsOf({ sets, phrases }: TextsOfApp): readonly SaidInApp[] {
+function textsOf({ sets, phrases }: TextsOfApp): TextsBefore {
   const before = textsBefore.get(phrases);
   if (before !== undefined) return before;
+  const eatingBesideWord = new Map<string, boolean>();
   const texts = [
     ...phrases.flatMap(({ id, meaning }) => [meaning, ...(extraWords[id] ?? [])]),
     ...sets.flatMap(({ id, title, words }) => [
@@ -184,8 +194,13 @@ function textsOf({ sets, phrases }: TextsOfApp): readonly SaidInApp[] {
     ]),
   ].map((text) => {
     const words = wordsOf(text);
-    return { said: ` ${words.join(" ")} `, isOfEating: words.some(isAboutEating) };
+    const isOfEating = words.some(isAboutEating);
+    for (const word of words) {
+      eatingBesideWord.set(word, isOfEating || eatingBesideWord.get(word) === true);
+    }
+    return { said: ` ${words.join(" ")} `, isOfEating };
   });
-  textsBefore.set(phrases, texts);
-  return texts;
+  const all = { texts, eatingBesideWord };
+  textsBefore.set(phrases, all);
+  return all;
 }
