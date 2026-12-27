@@ -6,7 +6,7 @@ import { hear, open, pairsId, step, word } from "./moving-pictures-harness.tsx";
 import { checkMovingSet } from "./moving-set-checks.tsx";
 import { framesPassed } from "./screen-checks.ts";
 
-checkMovingSet(pairsId);
+checkMovingSet(pairsId, { staysInFrame: true });
 
 test("near and far stand side by side under each of the two, and one tap plays one of them once", async () => {
   const app = await open({}, pairsId);
