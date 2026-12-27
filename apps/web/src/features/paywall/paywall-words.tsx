@@ -185,6 +185,7 @@ export const offerIcons = {
   replies: (
     <path d="M6 4.5h12a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-2.5 2.5h-6.5L7 20.5v-4H6a2.5 2.5 0 0 1-2.5-2.5V7A2.5 2.5 0 0 1 6 4.5z" />
   ),
+  practice: <path d="M8 5.5l-4 4 4 4M4 9.5h10.5a5 5 0 0 1 0 10H8" />,
   words: (
     <>
       <path d="M3.9 17.5L8.1 7l4.2 10.5M5.5 14h5.2" />

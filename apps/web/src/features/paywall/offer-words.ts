@@ -5,7 +5,7 @@ import type { OfferCounts } from "./offer.ts";
 
 /** One line under "You get". */
 export interface PassLine {
-  readonly icon: "phrases" | "replies" | "words";
+  readonly icon: "phrases" | "replies" | "practice" | "words";
   readonly text: string;
 }
 
@@ -21,6 +21,10 @@ export function passLines({ pass, passAnswered }: OfferCounts): readonly PassLin
       text: `${pass.phrases} more ${pass.phrases === 1 ? "phrase" : "phrases"}, in a male and a female voice. Both are AI voices for now.`,
     },
     { icon: "replies", text: `Replies you may hear back to ${passAnswered} of them` },
+    {
+      icon: "practice",
+      text: "Some of these phrases come back for practice, as the free ones do.",
+    },
     ...(practice.length === 0 ? [] : [{ icon: "words", text: practice.join(", and ") } as const]),
   ];
 }
