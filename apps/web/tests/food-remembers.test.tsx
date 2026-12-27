@@ -36,11 +36,7 @@ test.each([
 
     await backToFood();
     await expect
-      .element(
-        page.getByText(
-          "You ask for less oil in every dish that has the sentence. Open a dish to change it.",
-        ),
-      )
+      .element(page.getByText("Where it fits, you ask for: less oil. Open a dish to change it."))
       .toBeVisible();
     expect(cardOf("khao-pad")).toContain("You ask for: less oil");
     expect(cardOf("khao-man-gai")).not.toContain("You ask for");
