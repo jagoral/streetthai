@@ -689,6 +689,11 @@
     "wordMeanings": ["not", "understand", "may I have", "one more", "time"],
     "date": "2026-12-25"
   },
+  "2f52d2aa83386c8a2b1cb68d54a2b1689e2003c38b74715fedd0562f6f3cf941": {
+    "thai": "ไม่รู้จักครับ",
+    "wordMeanings": ["not", "know"],
+    "date": "2026-12-27"
+  },
   "2fa7063bfeb577bd6a9884955e82127bd1176cba79d201d98aeff5438c1934ef": {
     "thai": "ได้ ทำได้ครับ",
     "wordMeanings": ["can", "do", "can"],
@@ -833,6 +838,11 @@
     "thai": "ไม่เป็นไร อิ่มแล้วครับ",
     "wordMeanings": ["never mind", "full", "now"],
     "date": "2026-12-25"
+  },
+  "37bab12f4c38cab891e66b4eb10333963c52adee9678758267f1411023fdc895": {
+    "thai": "บิดสะโพกอีกหน่อยครับ",
+    "wordMeanings": ["twist", "hip", "some more", "a little"],
+    "date": "2026-12-27"
   },
   "37d5ec701900a74ddb6c98276186e55dbb9c35ce8bb7a8fe4bb8bfdd0e4943cc": {
     "thai": "อยู่ที่นี่นานหรือยังครับ",

@@ -1114,6 +1114,7 @@
     "ไข้": ["kâi"],
     "ไง": ["ngai"],
     "ไซ": ["sai"],
+    "ไซส์": [],
     "ได้": ["dâai"],
     "ไทย": ["tai", "tai-yá-"],
     "ไป": ["bpai"],
@@ -3993,7 +3994,7 @@
       "within": 19508,
       "commonerOrder": null
     },
-    "บิดสะโพกอีก": {
+    "บิดสะโพกอีกหน่อย": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -5118,11 +5119,6 @@
       "within": 0,
       "commonerOrder": null
     },
-    "มีใหญ่กว่านี้ไหม": {
-      "whole": 0,
-      "within": 2,
-      "commonerOrder": null
-    },
     "มีไข้": {
       "whole": 5,
       "within": 407,
@@ -5131,6 +5127,11 @@
     "มีไข้ไหม": {
       "whole": 3,
       "within": 5,
+      "commonerOrder": null
+    },
+    "มีไซส์ใหญ่กว่านี้ไหม": {
+      "whole": 1,
+      "within": 2,
       "commonerOrder": null
     },
     "มือ": {
@@ -10043,14 +10044,14 @@
       "within": 8,
       "commonerOrder": null
     },
+    "ไม่รู้จัก": {
+      "whole": 62,
+      "within": 6115,
+      "commonerOrder": null
+    },
     "ไม่รู้จักคนนี้": {
       "whole": 0,
       "within": 8,
-      "commonerOrder": null
-    },
-    "ไม่รู้จักที่นี่": {
-      "whole": 0,
-      "within": 12,
       "commonerOrder": null
     },
     "ไม่รู้เหมือนกัน": {

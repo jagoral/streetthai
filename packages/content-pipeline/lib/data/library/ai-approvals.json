@@ -2481,17 +2481,19 @@
     "date": "2026-12-27"
   },
   "do-you-like-thailand": {
-    "textHash": "30a2a185d060e6a88f82aedd9511b8f971ff432a53e83a22b89f92518cc95342",
+    "textHash": "d2f4c74283790dbc8ae91b777d7d4c5b3b94c96b93f5c84a3a6cdec190335999",
     "verdict": "approve",
-    "risk": "low",
-    "reasons": [],
+    "risk": "medium",
+    "reasons": [
+      "The two replies hardly differ: both say yes, and the second only adds 'a lot'. A second reply with other content, such as liking the food or finding it hot, would teach more."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
       "wordOrder": 2,
       "register": 2,
       "brevity": 2,
-      "replies": 2,
+      "replies": 1,
       "consistency": 2
     },
     "reviewers": [
@@ -4371,11 +4373,12 @@
     "date": "2026-12-26"
   },
   "have-a-bigger-one": {
-    "textHash": "c6ba9b40982e905c0d41d0068687d88799aa7801254a2ab5d1a65a7e5e599107",
-    "verdict": "hold",
-    "risk": "high",
+    "textHash": "41c6f10f839a43431aa89842adafbea0426adda0d0cbb85b55c637c2f305a9d0",
+    "verdict": "approve",
+    "risk": "medium",
     "reasons": [
-      "Blind reader (Gemini 4 Neon), line: Thai needs a noun or classifier such as ไซส์, ตัว, or อัน after มี, as in มีไซส์ใหญ่กว่านี้ไหม, rather than bare มีใหญ่กว่านี้ไหม.",
+      "\"ไซส์\" is said high, although its letters say mid.",
+      "No dictionary we have knows \"ไซส์\", which we spell sái.",
       "No dictionary we have knows \"แป๊บ\", which we spell bpɛ́p."
     ],
     "scores": {
@@ -4636,16 +4639,18 @@
     "date": "2026-12-27"
   },
   "have-sunscreen": {
-    "textHash": "350a95d1af1517f2d0219448d852844260478d79525191f8404411036b4df897",
+    "textHash": "47a02c5a8580ac0421dc90f13027cdc5d27b5d28bb48cb58ded4aafc4b866861",
     "verdict": "approve",
-    "risk": "low",
-    "reasons": [],
+    "risk": "medium",
+    "reasons": [
+      "In everyday speech the word for cream is often dropped from the word for sunscreen, so a shorter respectful line is common. The full word is still natural and clear."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
       "wordOrder": 2,
       "register": 2,
-      "brevity": 2,
+      "brevity": 1,
       "replies": 2,
       "consistency": 2
     },
@@ -8524,12 +8529,10 @@
     "date": "2026-12-25"
   },
   "like-this": {
-    "textHash": "d756c4e86f9a3c7cad7be14295fe4a9eed089a65fe753adb1b1df0d72fde4763",
-    "verdict": "hold",
-    "risk": "high",
-    "reasons": [
-      "Street reader (Claude Sonnet 5.6), reply 2: บิดสะโพกอีก sounds like 'twist the hip again'; for 'more' a trainer says บิดสะโพกอีกหน่อย or อีกนิด."
-    ],
+    "textHash": "15814c37941c2eb3f495c35d6d93764177bc8becfe26bcae1005ab2dbec0ae3c",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -12717,12 +12720,11 @@
     "date": "2026-12-25"
   },
   "show-me-on-the-map": {
-    "textHash": "d7a693c076bddbab1199294db83805e324f1fab9f90d68d1ccc02d1e749b671b",
-    "verdict": "hold",
-    "risk": "high",
+    "textHash": "4a6b2c0bea801ce940095a3fa91d3a531824db659a14530f7cde7c26d6fae0b2",
+    "verdict": "approve",
+    "risk": "medium",
     "reasons": [
-      "Street reader (Claude Sonnet 5.6), reply 2: ที่นี่ means 'here', so the line sounds like 'I don't know this area'; about a place shown on the phone people say ไม่รู้จักที่นี้ or just ไม่รู้จัก.",
-      "The line softens the request twice, with the word for \"a little\" and with \"can you\". A shorter line that keeps only the first softener and the polite particle is common and still respectful."
+      "A shorter respectful line is common: the softener already makes the request polite, so the closing question 'can you?' can be left out."
     ],
     "scores": {
       "meaning": 2,
