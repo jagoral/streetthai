@@ -1,0 +1,224 @@
+import { createDb, deleteDb } from "@streetthai/db";
+import { getRxStorageDexie } from "rxdb/plugins/storage-dexie";
+import { afterEach, beforeEach, expect, test } from "vitest";
+import { clearTestDatabases } from "../../../packages/db/tests/clear-test-databases.ts";
+import { createClickSoundsSetting } from "../src/audio/click-sounds-setting.ts";
+import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
+import { createNumbersFirst } from "../src/features/price-drill/numbers-first.tsx";
+import { createPlaceStore } from "../src/features/topics/places.ts";
+import { createEnglishFirst } from "../src/features/words/english-first.ts";
+import { areaKey, createArea, databaseBehind, ownerKey } from "../src/lib/area.ts";
+import { holdArea, whileUnheld } from "../src/sync/area-hold.ts";
+import { createAreaRecord, onlyInTurn, recordKey } from "../src/sync/area-record.ts";
+import { deleteOldAreas } from "../src/sync/delete-old-areas.ts";
+import { ProgressServer } from "./progress-server.ts";
+
+const today = "2026-12-27";
+const openAll = () => window.localStorage;
+const openLocks = () => navigator.locks;
+const inSavedTurn = onlyInTurn("delete-old-areas-test-saved");
+let ids = 0;
+const newId = () => `id-${(ids += 1)}`;
+
+const old = "area-delete-test-ann:";
+const next = "area-delete-test-next:";
+const annSession = { learnerId: "id-of-ann", email: "ann", token: "old" };
+
+const openDatabase = (name: string) => createDb({ storage: getRxStorageDexie(), name });
+
+function deleteAll(changed: Partial<Parameters<typeof deleteOldAreas>[0]> = {}) {
+  return deleteOldAreas({
+    openAll,
+    openLocks,
+    inAreaTurn: onlyInTurn("delete-old-areas-test"),
+    inSavedTurn,
+    openDatabase,
+    deleteDatabase: (name) => deleteDb({ storage: getRxStorageDexie(), name }),
+    today: () => today,
+    newId,
+    ...changed,
+  });
+}
+
+/** Somebody learned and saved in the area with this prefix, and exchanged. Then another area became the current one. */
+async function leaveBehind(prefix: string, afterExchange?: "open" | "save") {
+  localStorage.setItem(areaKey, prefix);
+  const { openStorage, databaseName } = createArea(openAll);
+  openStorage().setItem(ownerKey, "id-of-ann");
+  openStorage().setItem("streetthai.session.v1", JSON.stringify(annSession));
+  createPlaceStore(openStorage).open({ id: "hello" });
+  const { memoryBank, close } = await openDatabase(databaseName());
+  await memoryBank.save("hello", new Date(`${today}T09:00:00.000Z`));
+  const area = createAreaRecord({
+    openStorage,
+    openMemoryBank: async () => memoryBank,
+    inTurn: inSavedTurn,
+    today: () => today,
+    newId,
+  });
+  const request = await area.note();
+  await area.receive(request, new ProgressServer().answer(request, today));
+  if (afterExchange === "open") createPlaceStore(openStorage).open({ id: "bye" });
+  if (afterExchange === "save") await memoryBank.save("bye", new Date(`${today}T10:00:00.000Z`));
+  await close();
+  localStorage.setItem(areaKey, next);
+}
+
+async function leftOf(prefix: string) {
+  const databases = await indexedDB.databases();
+  const name = databaseBehind(prefix);
+  return {
+    keys: Object.keys(localStorage).filter((key) => key.startsWith(prefix)),
+    databases: databases.filter((one) => one.name?.includes(`-${name}--`)).length,
+  };
+}
+
+const nothing = { keys: [], databases: 0 };
+
+async function clear() {
+  await clearTestDatabases("streetthai");
+  localStorage.clear();
+}
+beforeEach(clear);
+afterEach(clear);
+
+test("an area that was signed out of goes, with its keys, its session and its database", async () => {
+  await leaveBehind(old);
+  expect((await leftOf(old)).databases).toBeGreaterThan(0);
+  localStorage.setItem(`${next}streetthai.places.v2`, "of somebody else");
+
+  await deleteAll();
+
+  expect(await leftOf(old)).toEqual(nothing);
+  expect(Object.keys(localStorage).toSorted()).toEqual([
+    `${next}streetthai.places.v2`,
+    "streetthai.area.v1",
+  ]);
+});
+
+test("the first area goes without the settings of the device and without another area", async () => {
+  const settings = [
+    createClickSoundsSetting,
+    createEnglishFirst,
+    createNumbersFirst,
+    createMeaningsSetting,
+  ].map((create) => create(openAll));
+  for (const setting of settings) setting.set(!setting.isOn());
+  localStorage.setItem("theme", "dark");
+  localStorage.setItem(`${next}streetthai.places.v2`, "of somebody else");
+  const before = [areaKey, ...Object.keys(localStorage)].toSorted();
+  expect(before).toHaveLength(7);
+  await leaveBehind("");
+  const { memoryBank, close } = await openDatabase(databaseBehind(next));
+  await memoryBank.save("bye", new Date(`${today}T09:00:00.000Z`));
+  await close();
+
+  await deleteAll();
+
+  expect(Object.keys(localStorage).toSorted()).toEqual(before);
+  expect((await leftOf("")).databases).toBe(0);
+  const other = await openDatabase(databaseBehind(next));
+  expect(await other.memoryBank.documents()).toHaveLength(1);
+  await other.close();
+});
+
+test.each(["open", "save"] as const)(
+  "an area stays when the last tap in it, %s, was not sent",
+  async (tap) => {
+    await leaveBehind(old, tap);
+    await deleteAll();
+    const left = await leftOf(old);
+    expect(left.databases).toBeGreaterThan(0);
+    expect(left.keys).toContain(old + ownerKey);
+  },
+);
+
+test("the current area, an area of nobody and one that never exchanged stay", async () => {
+  await leaveBehind(old);
+  const kept = await leftOf(old);
+  localStorage.setItem(areaKey, old);
+  await deleteAll();
+  expect(await leftOf(old)).toEqual(kept);
+
+  localStorage.setItem(areaKey, next);
+  localStorage.removeItem(old + ownerKey);
+  await deleteAll();
+  expect((await leftOf(old)).keys).toContain(`${old}streetthai.places.v2`);
+
+  localStorage.setItem(old + ownerKey, "id-of-ann");
+  localStorage.removeItem(old + recordKey);
+  await deleteAll();
+  expect((await leftOf(old)).keys).toContain(`${old}streetthai.places.v2`);
+});
+
+test("an area stays while a tab holds it, and goes after that", async () => {
+  await leaveBehind(old);
+  const { promise: tabIsGone, resolve: closeTab } = Promise.withResolvers<void>();
+  const { promise: isHeld, resolve: held } = Promise.withResolvers<void>();
+  const tab = navigator.locks.request(`streetthai.in-area:${old}`, { mode: "shared" }, () => {
+    held();
+    return tabIsGone;
+  });
+  await isHeld;
+  await deleteAll();
+  expect((await leftOf(old)).keys).toContain(old + recordKey);
+
+  closeTab();
+  await tab;
+  await deleteAll();
+  expect(await leftOf(old)).toEqual(nothing);
+});
+
+test("a deletion that stops half-way goes on at the next start", async () => {
+  await leaveBehind(old);
+  let removals = 0;
+  const stopping = () => ({
+    getItem: (key: string) => localStorage.getItem(key),
+    setItem: (key: string, value: string) => localStorage.setItem(key, value),
+    removeItem: (key: string) => {
+      removals += 1;
+      if (removals > 1) throw new Error("the app is gone");
+      localStorage.removeItem(key);
+    },
+    key: (index: number) => localStorage.key(index),
+    length: localStorage.length,
+  });
+  await deleteAll({ openAll: stopping });
+  expect((await leftOf(old)).keys).toContain(old + recordKey);
+
+  await deleteAll();
+  expect(await leftOf(old)).toEqual(nothing);
+});
+
+test("what a tab from before the areas learns after the deletion stays, as progress of nobody", async () => {
+  await leaveBehind("");
+  const oldTab = createPlaceStore(openAll);
+  oldTab.read();
+  await deleteAll();
+  expect((await leftOf("")).databases).toBe(0);
+
+  oldTab.open({ id: "bye" });
+  await deleteAll();
+
+  expect(createPlaceStore(openAll).read().opened).toContain("bye");
+  expect(localStorage.getItem(ownerKey)).toBeNull();
+});
+
+test("a tab holds its area from the moment it has an owner, and never one of nobody", async () => {
+  const prefix = "area-delete-test-hold:";
+  localStorage.setItem(areaKey, prefix);
+  const tab = new EventTarget();
+  const addEventListener = tab.addEventListener.bind(tab);
+  holdArea({ addEventListener }, createArea(openAll), openLocks);
+  const isFree = async () => {
+    let isUnheld = false;
+    await whileUnheld(prefix, openLocks, async () => void (isUnheld = true));
+    return isUnheld;
+  };
+  expect(await isFree()).toBe(true);
+
+  localStorage.setItem(prefix + ownerKey, "id-of-ann");
+  tab.dispatchEvent(new StorageEvent("storage", { key: prefix + ownerKey }));
+
+  expect(await isFree()).toBe(false);
+});

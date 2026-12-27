@@ -36,7 +36,7 @@ export function createArea(openAll: () => AreaStorage): Area {
     },
     databaseName() {
       try {
-        return `streetthai${prefixIn(openAll()).replace(/^(.+):$/, "-$1")}`;
+        return databaseBehind(prefixIn(openAll()));
       } catch {
         return "streetthai";
       }
@@ -83,7 +83,13 @@ export function readInArea(key: string): string {
   return `localStorage.getItem((localStorage.getItem(${JSON.stringify(areaKey)})||"")+${JSON.stringify(key)})`;
 }
 
-function storageBehind(all: AreaStorage, prefix: string): AreaStorage {
+/** The name of the database of the area with this prefix. */
+export function databaseBehind(prefix: string): string {
+  return `streetthai${prefix.replace(/^(.+):$/, "-$1")}`;
+}
+
+/** The storage of the area with this prefix. */
+export function storageBehind(all: AreaStorage, prefix: string): AreaStorage {
   return {
     getItem: (key) => all.getItem(prefix + key),
     setItem: (key, value) => all.setItem(prefix + key, value),
