@@ -23,15 +23,6 @@ export function courseUpTo({ topics }: Pick<ContentCatalog, "topics">, id: strin
   return idsUpTo(topics, id);
 }
 
-/** The last phrase of the Scene that holds `id`. */
-export function lastOfScene({ topics }: Pick<ContentCatalog, "topics">, id: string): string {
-  const scenes = topics.flatMap((topic) => topic.scenes);
-  const scene = scenes.find(({ phrases }) => phrases.some((phrase) => phrase.id === id));
-  const last = scene?.phrases.at(-1)?.id;
-  if (last === undefined) throw new Error(`no Scene has ${id}`);
-  return last;
-}
-
 /** The phrases of the Topic of `id` up to `id`, as a Learner has opened them who began with this Topic. */
 export function topicUpTo({ topics }: Pick<ContentCatalog, "topics">, id: string): string[] {
   return idsUpTo(

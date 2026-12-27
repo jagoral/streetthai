@@ -18,6 +18,7 @@ import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
 import { HomeHeader } from "../home/home-header.tsx";
 import { useCardPlayback } from "../phrases/use-card-playback.ts";
+import { PhraseWarning } from "../phrases/phrase-warning.tsx";
 import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
 import { useWordMeanings } from "../phrases/word-meanings.ts";
 import { HomeSave } from "../saved/save-button.tsx";
@@ -193,6 +194,7 @@ function OpenPhrase({
             <HomeSave save={save} />
             <WhatToDo isHeard={isHeard} className="pt-1 text-ui-lead" />
           </div>
+          <PhraseWarning phrase={phrase} />
         </div>
       </div>
       <div

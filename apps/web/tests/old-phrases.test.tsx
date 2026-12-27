@@ -1,5 +1,3 @@
-import { createContentCatalog } from "@streetthai/content";
-import { committedLibrary } from "@streetthai/content/committed";
 import { afterEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { metDaysKey } from "../src/features/old-lines/met-days.ts";
@@ -7,18 +5,18 @@ import { placesKey } from "../src/features/topics/places.ts";
 import { asTitle } from "../src/lib/as-title.ts";
 import { mountApp, useAppPage, type MountedApp } from "./app-harness.tsx";
 import { day0 } from "./billing-harness.ts";
-import { courseUpTo, lastOfScene } from "./home-source.ts";
+import { course, oldPhrasesCatalog as content, warningCatalog } from "./old-phrases-library.ts";
 import { boxOf, expectNoHorizontalOverflow, expectTargets } from "./screen-checks.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
-
-const content = createContentCatalog("user-testing", committedLibrary);
 
 useAppPage("old-phrases", [320, 640]);
 
 afterEach(resetZoom);
 
-const met = courseUpTo(content, "say-that-again").slice(0, 7);
-const next = courseUpTo(content, "say-that-again")[7] ?? "";
+const met = course.slice(0, 7);
+const next = course[7] ?? "";
+/** The last phrase of the Scene that holds the first new one, and the first of the Scene after it. */
+const [lastNew = "", nextScene = ""] = course.slice(9);
 
 test("Home says that phrases from earlier days come first, and nothing else is new on it", async () => {
   await openHome();
@@ -101,7 +99,7 @@ test("after the last new phrase of the Scene Next leads to the other two, and th
   await page.getByRole("button", { name: "Home" }).click();
   await expect.poll(app.address).toBe("/");
   await expect
-    .element(page.getByRole("link", { name: /^Continue: How much is this/ }))
+    .element(page.getByRole("link", { name: `Continue: ${meaningOf(nextScene)}` }))
     .toBeVisible();
   await expect.element(page.getByText(/come first/)).not.toBeInTheDocument();
 });
@@ -111,7 +109,7 @@ test("the next Scene stays one tap away, and then no old phrase comes any more t
   await leaveFirstPart();
   await goToTheLastNewOne(app);
   await page.getByRole("link", { name: /^Go on to / }).click();
-  await expect.poll(app.address).toBe("/phrases/how-much");
+  await expect.poll(app.address).toBe(`/phrases/${nextScene}`);
   await expect.element(page.getByRole("link", { name: "Next phrase" })).toBeVisible();
   await app.router.navigate({ to: "/" });
   await expect.element(page.getByRole("link", { name: /^Continue: / })).toBeVisible();
@@ -178,6 +176,18 @@ test("the bookmark in the header saves an old phrase, and the next one is not sa
   await expect.element(trail(2, 4)).toBeVisible();
 });
 
+test("the warning of a phrase stands on its page before Play and after it", async () => {
+  const { id = "" } = warningCatalog.phrases[0] ?? {};
+  const app = await openHome([id, ...met.slice(1)], 1, undefined, false, warningCatalog);
+  await wayOn().click();
+  const warning = page.getByText("Only for real danger", { exact: true });
+  await expect.element(warning).toBeVisible();
+  const before = boxOf(warning.element());
+  await hear(app);
+  await expect.element(warning).toBeVisible();
+  expect(boxOf(warning.element())).toEqual(before);
+});
+
 test("two old phrases are two strokes, and one is said in the singular", async () => {
   await openHome(met.slice(0, 2));
   await wayOn().click();
@@ -204,9 +214,6 @@ test("somebody who learned everything today sees Home as always", async () => {
   await expect.element(page.getByRole("link", { name: /^Continue: / })).toBeVisible();
   await expect.element(page.getByText(/come first/)).not.toBeInTheDocument();
 });
-
-/** The last phrase of the Scene that holds the first new one. */
-const lastNew = lastOfScene(content, "say-that-again");
 
 async function leaveFirstPart() {
   await wayOn().click();
@@ -236,6 +243,7 @@ async function openHome(
   daysAgo = 1,
   old = ids,
   hasNoWord = false,
+  catalog = content,
 ): Promise<MountedApp> {
   const last = dayOf(daysAgo);
   const lines = ids.map((id) => [id, { days: 1, last: old.includes(id) ? last : dayOf(0) }]);
@@ -243,7 +251,7 @@ async function openHome(
     [placesKey, JSON.stringify({ opened: ids, recent: ids.toReversed() })],
     [metDaysKey, JSON.stringify({ last, lines })],
   ]);
-  const app = await mountApp("/", { content, local, hasNoWord });
+  const app = await mountApp("/", { content: catalog, local, hasNoWord });
   devices.set(app, local);
   return app;
 }

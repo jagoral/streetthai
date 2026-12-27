@@ -1,18 +1,14 @@
-import { createContentCatalog } from "@streetthai/content";
-import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { metDaysKey } from "../src/features/old-lines/met-days.ts";
 import { placesKey } from "../src/features/topics/places.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
-import { courseUpTo, lastOfScene } from "./home-source.ts";
-import { expectNoHorizontalOverflow } from "./screen-checks.ts";
-
-const content = createContentCatalog("user-testing", committedLibrary);
+import { course, oldPhrasesCatalog, warningCatalog } from "./old-phrases-library.ts";
+import { boxOf, expectNoHorizontalOverflow } from "./screen-checks.ts";
 
 useAppPage("old-phrases-stage", [1280, 720]);
 
-const firstTwo = courseUpTo(content, "whats-your-name").slice(0, 2);
+const firstTwo = course.slice(0, 2);
 
 test("on a laptop they stand on Home itself, and after the last one Home stands at the first new phrase", async () => {
   const app = await openHome();
@@ -68,8 +64,7 @@ test("New phrases leaves them at once, and their own address leads to Home on a 
 });
 
 test("after the last new phrase the others stand there, and then Home stands at the next Scene", async () => {
-  const learned = courseUpTo(content, lastOfScene(content, "say-that-again")).slice(0, -1);
-  const app = await openHome(learned);
+  const app = await openHome(course.slice(0, 9));
   await page.getByRole("button", { name: "New phrases" }).click();
   const old = page.getByRole("button", { name: "Phrases from earlier days" });
   await expect.element(old).toBeVisible();
@@ -86,13 +81,36 @@ test("after the last new phrase the others stand there, and then Home stands at 
   await expect.element(trail(2)).toBeInTheDocument();
   await page.getByRole("button", { name: "New phrases" }).click();
   await expect
-    .element(page.getByRole("heading", { level: 2, name: "How much is this?" }))
+    .element(page.getByRole("heading", { level: 2, name: "I'm learning Thai." }))
     .toBeVisible();
   await expect.element(page.getByRole("button", { name: "Next phrase" })).toBeVisible();
   expect(app.address()).toBe("/");
 });
 
-function openHome(met: readonly string[] = firstTwo) {
+test.each([
+  [1280, 720],
+  [1024, 640],
+])(
+  "at %i x %i the warning of a phrase stands under its title before Play and after it",
+  async (width, height) => {
+    await page.viewport(width, height);
+    const { id = "" } = warningCatalog.phrases[0] ?? {};
+    const app = await openHome([id], warningCatalog);
+    const warning = page.getByText("Only for real danger", { exact: true });
+    await expect.element(warning).toBeVisible();
+    const before = boxOf(warning.element());
+    const title = boxOf(page.getByRole("heading", { level: 2 }).element());
+    expect(before.top).toBeGreaterThanOrEqual(title.bottom);
+    await userEvent.keyboard(" ");
+    await expect.poll(() => app.audio.started).toHaveLength(1);
+    await expect.poll(isHidden).toBe(false);
+    expect(boxOf(warning.element())).toEqual(before);
+    const main = page.getByRole("main").element();
+    expect(main.scrollHeight).toBeLessThanOrEqual(main.clientHeight);
+  },
+);
+
+function openHome(met: readonly string[] = firstTwo, content = oldPhrasesCatalog) {
   const last = "2026-01-24";
   const local = new Map([
     [placesKey, JSON.stringify({ opened: met, recent: met.toReversed() })],
