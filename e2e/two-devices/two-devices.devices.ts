@@ -193,7 +193,8 @@ test("after a session has ended the app asks whose account it is, and nothing of
   );
   await laptop.page.goto("/saved");
   await isMissing;
-  await laptop.expectSaved("hello");
+  const bookmark = laptop.page.getByRole("button", { name: "Save phrase" });
+  await expect(bookmark).toHaveAttribute("aria-pressed", "true");
   await laptop.page.unroute(itsCode);
 
   await laptop.page.goto("/saved");
