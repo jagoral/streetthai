@@ -19,6 +19,7 @@ export {
   type PhraseFacts,
   type PhraseMarks,
 } from "./lib/phrases.ts";
+export { knownSaves, type SavesRecord } from "./lib/record-saves.ts";
 export { decideChoice, type Choice, type ChoiceChange } from "./lib/choices.ts";
 export {
   joinSaves,
@@ -53,11 +54,14 @@ export {
 } from "./lib/parse/entries.ts";
 export {
   isConfirmed,
+  markSavesShown,
   maxSentBytes,
   newDeviceRecord,
   nextRequest,
   noteFacts,
+  noteSaves,
   receiveAnswer,
+  savesToShow,
   type ChoiceFact,
   type DeviceAnswer,
   type DeviceFact,

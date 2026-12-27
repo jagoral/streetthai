@@ -1,22 +1,34 @@
+import { array, assert, boolean, constantFrom, property, record } from "fast-check";
 import { describe, expect, test } from "vitest";
 import {
   exchangeProgress,
   isConfirmed,
+  knownSaves,
+  markSavesShown,
+  markShown,
   maxHeldEntries,
   maxSentBytes,
   maxSentEntries,
   newDeviceRecord,
   nextRequest,
   noteFacts,
+  noteSaves,
   parseDeviceRecord,
   parseHeldProgress,
   parseProgressAnswer,
   parseProgressRequest,
   receiveAnswer,
+  receiveSaves,
+  savesToShow,
+  settleSaves,
+  toShow,
   writeDeviceRecord,
   type AccountProgress,
+  type AccountSave,
+  type BankPhrase,
   type DeviceFact,
   type DeviceRecord,
+  type KnownSave,
 } from "../index.ts";
 import {
   confirmOnlyStored,
@@ -306,5 +318,84 @@ describe("one device", () => {
     expect(parseProgressAnswer("<html>")).toBeUndefined();
     expect(parseDeviceRecord(null)).toBeUndefined();
     expect(parseDeviceRecord("{}")).toBeUndefined();
+  });
+});
+
+const onceEach = <One extends Readonly<Record<"id", string>>>(list: readonly One[]) => [
+  ...new Map(list.map((one) => [one.id, one])).values(),
+];
+const counter = () => {
+  let last = 0;
+  return () => `new-${(last += 1)}`;
+};
+const answerWithSaves = (saves: readonly AccountSave[]) => {
+  const entries = saves.map((save) => ({ kind: "save", ...save }));
+  const answer = { version: 1, entries, others: [], refused: 0, isFull: false };
+  const read = parseProgressAnswer(JSON.stringify(answer));
+  if (read === undefined) throw new RangeError("the device cannot read the answer");
+  return read;
+};
+
+describe("the saves in the record", () => {
+  const ids = constantFrom("one", "two");
+  const times = constantFrom("2026-12-25T08:00:00.000Z", "2026-12-26T08:00:00.000Z");
+  const phrases = constantFrom("hello", "thanks");
+  const banks = array(record({ id: phrases, savedAt: times, isRemoved: boolean() }), {
+    maxLength: 2,
+  });
+  const answers = array(
+    record({ id: ids, phraseId: phrases, savedAt: times, isRemoved: boolean() }),
+    { maxLength: 3 },
+  );
+  const look = record({ bank: banks, answer: answers, isMarked: boolean() });
+  test("go through the same states as the rules that the model speaks of, also over a restart", () => {
+    assert(
+      property(array(look, { maxLength: 6 }), (looks) => {
+        const [idOfRule, idOfRecord] = [counter(), counter()];
+        const placeOf = new Map<string, AccountSave>();
+        let known: readonly KnownSave[] = [];
+        let device = newDeviceRecord("phone");
+        for (const { bank: read, answer: said, isMarked } of looks) {
+          const bank: readonly BankPhrase[] = onceEach(read);
+          const saves = onceEach(said).map((save) => {
+            const first = placeOf.get(save.id) ?? save;
+            placeOf.set(save.id, first);
+            return { ...first, isRemoved: save.isRemoved };
+          });
+          known = receiveSaves(settleSaves(known, bank, idOfRule), saves);
+          device = reopened(
+            receiveAnswer(
+              noteSaves(device, bank, idOfRecord, today),
+              [],
+              answerWithSaves(saves),
+              today,
+            ),
+          );
+          expect(knownSaves(device)).toEqual(known);
+          expect(savesToShow(device, bank)).toEqual(toShow(known, bank));
+          if (!isMarked) continue;
+          known = markShown(known);
+          device = reopened(markSavesShown(device));
+          expect(knownSaves(device)).toEqual(known);
+        }
+      }),
+      { seed: 79, numRuns: 300 },
+    );
+  });
+
+  test("a save and its removal wait until the account has them, and what is known waits no more", () => {
+    const server = new ProgressServer();
+    const saved = { id: "hello", savedAt: "2026-12-26T08:00:00.000Z", isRemoved: false };
+    const newId = counter();
+    const first = noteSaves(newDeviceRecord("phone"), [saved], newId, today);
+    expect(isConfirmed(first)).toBe(false);
+    const after = markSavesShown(exchange(server, first));
+    expect(isConfirmed(after)).toBe(true);
+    expect(noteSaves(after, [saved], newId, today)).toEqual(after);
+
+    const removed = noteSaves(after, [{ ...saved, isRemoved: true }], newId, today);
+    expect(isConfirmed(removed)).toBe(false);
+    exchange(server, removed);
+    expect(server.account.entries.get("save:new-1")).toMatchObject({ isRemoved: true });
   });
 });

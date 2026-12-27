@@ -10,6 +10,7 @@ const recordSchema = z.object({
   version: z.nullable(z.int().check(z.gte(0))),
   entries: z.array(z.unknown()),
   waiting: z.array(z.string()),
+  shown: z.array(z.string()),
 });
 
 /** Reads what the server answered, or `undefined` when it is no answer. */

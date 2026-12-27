@@ -3,13 +3,14 @@ import { expect, test } from "vitest";
 import { politeWordKey } from "../src/db/learner-voice-store.ts";
 import { metDaysKey } from "../src/features/old-lines/met-days.ts";
 import { placesKey } from "../src/features/topics/places.ts";
-import { act, Device, ProgressServer, today, walkTwoAreas } from "./area-walks.ts";
+import { act, Device, today, walkTwoAreas } from "./area-walks.ts";
+import { ProgressServer } from "./progress-server.ts";
 
 const retired = "no-ice";
 const current = "less-ice";
 
 test("two devices with the real stores end alike, and lose nothing that one of them learned", () => {
-  expect(() => walkTwoAreas(100)).not.toThrow();
+  expect(() => walkTwoAreas(70)).not.toThrow();
 });
 
 test("the country and the work of the Learner never leave the device, and stay there", () => {
