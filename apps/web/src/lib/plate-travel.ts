@@ -26,7 +26,9 @@ export function landWithPlate(): void {
 /** Forgets the last plate. Call it before every screen change. */
 export function settlePlate(): void {
   carried = undefined;
-  for (const part of document.querySelectorAll<HTMLElement>("[data-plate], [data-cloth]")) {
+  for (const part of document.querySelectorAll<HTMLElement>(
+    "[data-plate], [data-cloth], [data-dish]",
+  )) {
     part.style.removeProperty("view-transition-name");
   }
 }
@@ -44,8 +46,15 @@ function nameParts(dish: string): boolean {
   const plate = partInSight(`[data-plate="${dish}"]`);
   if (plate === undefined) return false;
   plate.style.setProperty("view-transition-name", "dish-plate");
-  partInSight(`[data-cloth="${dish}"]`)?.style.setProperty("view-transition-name", "dish-cloth");
+  const cloth = partInSight(`[data-cloth="${dish}"]`);
+  if (cloth !== undefined) wholeCard(cloth).style.setProperty("view-transition-name", "dish-cloth");
   return true;
+}
+
+/** On a phone the card of a dish has its words on the cloth. It travels whole, because the cloth alone would hide them. */
+function wholeCard(cloth: HTMLElement): HTMLElement {
+  const card = cloth.closest<HTMLElement>("[data-dish]");
+  return card !== null && card.offsetHeight <= cloth.offsetHeight ? card : cloth;
 }
 
 function partInSight(selector: string): HTMLElement | undefined {
