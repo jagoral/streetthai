@@ -35,7 +35,7 @@ import { createNumbersFirst } from "./features/price-drill/numbers-first.tsx";
 import { createEnglishFirst } from "./features/words/english-first.ts";
 import { movingPictures } from "./features/words/moving/moving-pictures.ts";
 import type { SharedBrowser } from "./lib/area-owners.ts";
-import { hasOwnedAreas } from "./lib/area-switch.ts";
+import { hasExchange, hasOwnedAreas } from "./lib/area-switch.ts";
 import { createArea, followArea, nameOwner, type Area } from "./lib/area.ts";
 import { changeVersionCalmly, createAsking, createSurroundings } from "./lib/change-version.ts";
 import { createFocusReturn } from "./lib/focus-return.ts";
@@ -45,6 +45,9 @@ import { createScreenChange, landScreen } from "./lib/screen-change.ts";
 import { createConnection, stayWithoutSignal } from "./lib/stay-without-signal.ts";
 import { routeTree } from "./routeTree.gen.ts";
 import { focusNewTitles } from "./lib/title-focus.ts";
+import { holdArea } from "./sync/area-hold.ts";
+import { createLazySync, type ProgressSync } from "./sync/lazy-sync.ts";
+import { createShowNews } from "./sync/show-news.ts";
 import { createStageMemory } from "./stage/stage-memory.ts";
 import type { RouterContext } from "./routes/__root.tsx";
 
@@ -69,14 +72,21 @@ export function getRouter() {
     openStorage: area.openStorage,
     sleep: clock.sleep,
   });
+  let progressSync: ProgressSync | undefined;
+  const browser = hasOwnedAreas ? createSharedBrowser(area) : undefined;
+  const sharedBrowser =
+    browser && hasExchange
+      ? { ...browser, sendLast: async () => progressSync?.sendLast() }
+      : browser;
   const billingApi = createHttpBillingApiClient({
     fetch: (input, init) => fetch(input, init),
     session,
-    sharedBrowser: hasOwnedAreas ? createSharedBrowser(area) : undefined,
+    sharedBrowser,
   });
   if (hasOwnedAreas && typeof window !== "undefined") {
     nameOwner(area, session.read()?.learnerId);
     followArea(window, area, openDeviceStorage, loadAnew);
+    session.subscribe(holdArea(window, area, () => navigator.locks));
   }
   const clips = createKeptClips({
     address: soundAddress,
@@ -146,6 +156,47 @@ export function getRouter() {
     defaultNotFoundComponent: PageNotFound,
   });
   if (screenChange) router.subscribe("onRendered", landScreen);
+  if (hasExchange && sharedBrowser !== undefined && typeof window !== "undefined") {
+    const onArrival = (tell: () => void) => void router.subscribe("onResolved", tell);
+    const onNews = createShowNews({
+      page: window,
+      onArrival,
+      refresh() {
+        context.places.refresh();
+        context.soundsMark.refresh();
+        db.learner.refresh();
+      },
+    });
+    progressSync = createLazySync(
+      sharedBrowser,
+      session,
+      async () => {
+        const { createBrowserSync } = await import("./sync/browser-sync.ts");
+        return createBrowserSync({
+          browser: sharedBrowser,
+          session,
+          openDb: async () => (await db.open({ canWait: true })).db,
+          fetch: (input, init) => fetch(input, init),
+          sleep: clock.sleep,
+          surroundings: {
+            onArrival,
+            onSight: (tell) =>
+              document.addEventListener("visibilitychange", () =>
+                tell(document.visibilityState === "visible"),
+              ),
+            onSignal: (tell) => window.addEventListener("online", tell),
+          },
+          now: () => clock.now().getTime(),
+          today: metDays.today,
+          newId: () => crypto.randomUUID(),
+          onNews,
+        });
+      },
+      clock.sleep,
+      lineIsFree,
+    );
+    router.update({ context: { ...router.options.context, progressSync } });
+  }
   if (typeof window !== "undefined") {
     focusNewTitles(router);
     stayWithoutSignal(router, connection);
