@@ -15557,6 +15557,153 @@
       "date": "2026-12-26"
     }
   ],
+  "order-gai-yang": [
+    {
+      "textHash": "f423af04ef1b9483365d2514ad3590eb479fe64a4b259d52e71a1c72ff7e53b2",
+      "backTranslation": {
+        "line": "Grilled chicken, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-green-curry-beef": [
+    {
+      "textHash": "9ef73aaba324905f85cc1aa2635d6902efde481cb7a7b1c9a94bef135184bfff",
+      "backTranslation": {
+        "line": "Green curry with beef, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Brevity: at a stall, people commonly drop the word for 'curry' and say only the 'green sweet' part plus the meat. That shorter order is just as respectful with the polite particle. The full name is also correct and natural."
+      ],
+      "better": "เขียวหวานเนื้อครับ",
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "a28baabcbaa88586981f1757d34b3e68e6abbdda9ebeb2b1310881322a31e584",
+      "backTranslation": {
+        "line": "Green curry with beef, please. (just the short name of the dish, heard as an order)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-green-curry-chicken": [
+    {
+      "textHash": "0c7a8cb362213881b4deb129fec7d307bc474798efaa352b59bdeccf329eb713",
+      "backTranslation": {
+        "line": "Green curry with chicken, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Brevity: at a stall, people commonly drop the word for 'curry' and say only the 'green sweet' part plus the meat. That shorter order is just as respectful with the polite particle. The full name is also correct and natural."
+      ],
+      "better": "เขียวหวานไก่ครับ",
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "8ff0ba2a0c61442f94817b6f8369db7a787070ed109a98efdd74c528b7c3a3e1",
+      "backTranslation": {
+        "line": "Green curry with chicken, please. (just the short name of the dish, heard as an order)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-green-curry-pork": [
+    {
+      "textHash": "9164acaaeeae9bd3732478f815115682e9faa51f1f48080c601c55f17655266e",
+      "backTranslation": {
+        "line": "Green curry with pork, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Brevity: at a stall, people commonly drop the word for 'curry' and say only the 'green sweet' part plus the meat. That shorter order is just as respectful with the polite particle. The full name is also correct and natural."
+      ],
+      "better": "เขียวหวานหมูครับ",
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "81fecc04b9a59d83869f21672eead84147efb83a0d8c941a4dabec1268d92299",
+      "backTranslation": {
+        "line": "Green curry with pork, please. (just the short name of the dish, heard as an order)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
   "order-holy-basil": [
     {
       "textHash": "dc9f44c50121c3477d13a978f0bc5e1bbe1675e30adb72ddaf3ae29aa8c4fc53",
@@ -15595,6 +15742,590 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    }
+  ],
+  "order-khao-man-gai": [
+    {
+      "textHash": "bac7a2d61619b9ef2af4e5907b6f9649acf4b3b6e84021df152ed08aa04e5a53",
+      "backTranslation": {
+        "line": "Chicken rice (khao man gai: chicken with rice cooked in chicken fat), please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-khao-pad-chicken": [
+    {
+      "textHash": "b0beab0c972ddb2761ef25e0b1cc8745ad3383707176daec9268bb0f3e16d67d",
+      "backTranslation": {
+        "line": "Fried rice with chicken, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "39247f17d1d4b96919d2589ac70a668d8e7f146a56dc934b77dfe606b2ea1af7",
+      "backTranslation": {
+        "line": "Chicken fried rice, please. (just the name of the dish, heard as an order)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-khao-pad-pork": [
+    {
+      "textHash": "f41e0f85dde417790104455ebf2374bb84c3e52a06c5c6a1d43604fe63fcc525",
+      "backTranslation": {
+        "line": "Fried rice with pork, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "521c38e6ea39794bb717596dd4705e14fb7b1b22ddeaf73bdee88feaf0760541",
+      "backTranslation": {
+        "line": "Pork fried rice, please. (just the name of the dish, heard as an order)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-khao-pad-seafood": [
+    {
+      "textHash": "9060f1b24027b691705942f2496c7f5a309e095d8223c5cb405978abe1f18e7a",
+      "backTranslation": {
+        "line": "Fried rice with seafood, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "7a76865c2c40a363dcde6d55f17c29f94eb6b8eca133a5aec57fe86cc4442b89",
+      "backTranslation": {
+        "line": "Seafood fried rice, please. (just the name of the dish, heard as an order; the word for seafood is literally 'sea')",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-khao-pad-shrimp": [
+    {
+      "textHash": "e93810e91e86e9b7ff4883805e8568438aaaba9a5142decb93fbc7de09e9f0ac",
+      "backTranslation": {
+        "line": "Fried rice with shrimp, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "eef05c72d5dccb5b90688169636f8a655cd7c3d8aea75fcfdc0811f424154d67",
+      "backTranslation": {
+        "line": "Fried rice with shrimp, please. (just the name of the dish, heard as an order)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-khao-soi-beef": [
+    {
+      "textHash": "7043fab22d1ccaba14be85fb00747ad2c3fe924cc8f2d610c4831f817bf42c10",
+      "backTranslation": {
+        "line": "Khao soi with beef, please. (northern Thai curry noodle soup)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-khao-soi-chicken": [
+    {
+      "textHash": "54ac93e39ee7d9b03a8532bd2e8ed9156e2ffc667daf5d92470ce1a7d443fcb8",
+      "backTranslation": {
+        "line": "Khao soi with chicken, please. (northern Thai curry noodle soup)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-kra-pao-beef": [
+    {
+      "textHash": "0f04be2d0e28c57add00713a1f464d538ffa693d4e318c928050b29bc2adceb1",
+      "backTranslation": {
+        "line": "Stir-fried holy basil with beef, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-kra-pao-chicken": [
+    {
+      "textHash": "5aa52093d70b17734ce5b17859acedbc177f10002c7049c275cd00a20b2774fd",
+      "backTranslation": {
+        "line": "Stir-fried holy basil with chicken, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-kra-pao-crispy-pork": [
+    {
+      "textHash": "884645d7856f2f233d8bc1735597863a2876236b8f331e48e0faf4cbb91b0fc0",
+      "backTranslation": {
+        "line": "Stir-fried holy basil with crispy pork, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-kra-pao-minced-pork": [
+    {
+      "textHash": "d79c4d3553e87388b57c5ad9a724a975371ee49c95afab5af8608f3d9339b360",
+      "backTranslation": {
+        "line": "Stir-fried holy basil with minced pork, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-kra-pao-shrimp": [
+    {
+      "textHash": "d4ffe5983cdf0e3c52164890b076928df6d759338432cdea559e04ef67758704",
+      "backTranslation": {
+        "line": "Stir-fried holy basil with shrimp, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-see-ew-beef": [
+    {
+      "textHash": "7d5f42a6a99026d9ee31b9c7e2d3c665a87f3a5075fdb9444cdef0e6533b5d4e",
+      "backTranslation": {
+        "line": "Pad see ew with beef, please. (noodles stir-fried with soy sauce)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-see-ew-chicken": [
+    {
+      "textHash": "9ed25d354495363cfe6c03d318c9db2829acc770ffa7c8d7820772f6b2b47f33",
+      "backTranslation": {
+        "line": "Pad see ew with chicken, please. (noodles stir-fried with soy sauce)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-see-ew-pork": [
+    {
+      "textHash": "918d99a02648279104617620be7f531c3c5b8931edd8dd7cc7c2ae8724287af2",
+      "backTranslation": {
+        "line": "Pad see ew with pork, please. (noodles stir-fried with soy sauce)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-see-ew-shrimp": [
+    {
+      "textHash": "e970e31df1cbc28f73408c2254b22cfe0401719ba8406b7bac98337e449de9c0",
+      "backTranslation": {
+        "line": "Pad see ew with shrimp, please. (noodles stir-fried with soy sauce)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-thai-chicken": [
+    {
+      "textHash": "3fff2bada61bd2563bab183c2da481bd2bac2a1ad2b208f0e8573a89c7aa2e30",
+      "backTranslation": {
+        "line": "Pad thai with chicken, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-thai-fresh-shrimp": [
+    {
+      "textHash": "66ee9ed91bada0e1ddedb6e076a2e9c60e5c40ebdda5810c2647e777a6388026",
+      "backTranslation": {
+        "line": "Pad thai with fresh shrimp, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-thai-plain": [
+    {
+      "textHash": "c476c81b542ece08b023958218edc546a32008626bea4878b56b13a9d0b16c28",
+      "backTranslation": {
+        "line": "Regular (plain, ordinary) pad thai, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "Consistency: the meaning on the card adds 'usually with dried shrimp', but the Thai says only 'plain pad thai' and the Word Meanings have no shrimp. The addition is background about the dish and belongs in a tip, not in the meaning."
+      ],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-thai-seafood": [
+    {
+      "textHash": "009db05ffb9f97149e94fd1de3f6160561b8cbfaa1d28dd6e69502d810e2887f",
+      "backTranslation": {
+        "line": "Pad thai with seafood, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-som-tam": [
+    {
+      "textHash": "76c95ddc4b7d4b7d5d9dca282260d6fda439bd708b56b7d847b055b599573b40",
+      "backTranslation": {
+        "line": "Thai-style papaya salad (som tam Thai), please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Brevity: at a papaya salad stall, people commonly drop the first syllable of the dish name and say only the 'pounded' part plus 'Thai'. That shorter order is just as respectful with the polite particle. The full name is also correct and natural."
+      ],
+      "better": "ตำไทยครับ",
+      "date": "2026-12-27"
+    }
+  ],
+  "order-tom-yum-chicken": [
+    {
+      "textHash": "06ada1d4df2f1a7048603657c7ae125a813be1ebca13baed1fe84e0c815edd2d",
+      "backTranslation": {
+        "line": "Tom yum with chicken, please. (hot and sour soup)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-tom-yum-seafood": [
+    {
+      "textHash": "7da1b23da15fa083e9d7afc17ed43d0f77e98939e0a2b9e5fc66a4e3c666abfe",
+      "backTranslation": {
+        "line": "Tom yum with seafood, please. (hot and sour soup)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "order-tom-yum-shrimp": [
+    {
+      "textHash": "7841eff859ad1a1a2f23d63e8cdea5a86e39758920150b6e95a7eb387560605a",
+      "backTranslation": {
+        "line": "Tom yum with shrimp (tom yum goong), please. (hot and sour soup)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "other-colours": [

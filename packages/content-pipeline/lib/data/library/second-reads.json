@@ -20779,6 +20779,182 @@
       "date": "2026-12-26"
     }
   ],
+  "order-gai-yang": [
+    {
+      "textHash": "f423af04ef1b9483365d2514ad3590eb479fe64a4b259d52e71a1c72ff7e53b2",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไก่ย่างครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "f423af04ef1b9483365d2514ad3590eb479fe64a4b259d52e71a1c72ff7e53b2",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Grilled chicken, please. Natural everyday Thai order (roadside grill carts usually ask which cut or how much), correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-green-curry-beef": [
+    {
+      "textHash": "9ef73aaba324905f85cc1aa2635d6902efde481cb7a7b1c9a94bef135184bfff",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เขียวหวานเนื้อครับ",
+          "marks": "22212",
+          "problem": "At a stall people usually drop แกง and just say เขียวหวานเนื้อ, so this is not quite the shortest order."
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "9ef73aaba324905f85cc1aa2635d6902efde481cb7a7b1c9a94bef135184bfff",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Beef green curry, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "a28baabcbaa88586981f1757d34b3e68e6abbdda9ebeb2b1310881322a31e584",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เขียวหวานเนื้อครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "a28baabcbaa88586981f1757d34b3e68e6abbdda9ebeb2b1310881322a31e584",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Beef green curry, please. Natural everyday spoken Thai (dropping แกง before เขียวหวาน is common at stalls), correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-green-curry-chicken": [
+    {
+      "textHash": "0c7a8cb362213881b4deb129fec7d307bc474798efaa352b59bdeccf329eb713",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เขียวหวานไก่ครับ",
+          "marks": "22212",
+          "problem": "At a stall people usually drop แกง and just say เขียวหวานไก่, so this is not quite the shortest order."
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "0c7a8cb362213881b4deb129fec7d307bc474798efaa352b59bdeccf329eb713",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Chicken green curry, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "8ff0ba2a0c61442f94817b6f8369db7a787070ed109a98efdd74c528b7c3a3e1",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เขียวหวานไก่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "8ff0ba2a0c61442f94817b6f8369db7a787070ed109a98efdd74c528b7c3a3e1",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Chicken green curry, please. Natural everyday spoken Thai (dropping แกง before เขียวหวาน is common at stalls), correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-green-curry-pork": [
+    {
+      "textHash": "9164acaaeeae9bd3732478f815115682e9faa51f1f48080c601c55f17655266e",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เขียวหวานหมูครับ",
+          "marks": "22212",
+          "problem": "At a stall people usually drop แกง and just say เขียวหวานหมู, so this is not quite the shortest order."
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "9164acaaeeae9bd3732478f815115682e9faa51f1f48080c601c55f17655266e",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Pork green curry, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "81fecc04b9a59d83869f21672eead84147efb83a0d8c941a4dabec1268d92299",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เขียวหวานหมูครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "81fecc04b9a59d83869f21672eead84147efb83a0d8c941a4dabec1268d92299",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Pork green curry, please. Natural everyday spoken Thai (dropping แกง before เขียวหวาน is common at stalls), correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
   "order-holy-basil": [
     {
       "textHash": "dc9f44c50121c3477d13a978f0bc5e1bbe1675e30adb72ddaf3ae29aa8c4fc53",
@@ -20867,6 +21043,726 @@
         }
       ],
       "date": "2026-12-26"
+    }
+  ],
+  "order-khao-man-gai": [
+    {
+      "textHash": "bac7a2d61619b9ef2af4e5907b6f9649acf4b3b6e84021df152ed08aa04e5a53",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ข้าวมันไก่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "bac7a2d61619b9ef2af4e5907b6f9649acf4b3b6e84021df152ed08aa04e5a53",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Hainanese chicken rice (khao man kai), please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-khao-pad-chicken": [
+    {
+      "textHash": "b0beab0c972ddb2761ef25e0b1cc8745ad3383707176daec9268bb0f3e16d67d",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ข้าวผัดไก่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "b0beab0c972ddb2761ef25e0b1cc8745ad3383707176daec9268bb0f3e16d67d",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Chicken fried rice, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "39247f17d1d4b96919d2589ac70a668d8e7f146a56dc934b77dfe606b2ea1af7",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ข้าวผัดไก่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "39247f17d1d4b96919d2589ac70a668d8e7f146a56dc934b77dfe606b2ea1af7",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Chicken fried rice, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-khao-pad-pork": [
+    {
+      "textHash": "f41e0f85dde417790104455ebf2374bb84c3e52a06c5c6a1d43604fe63fcc525",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ข้าวผัดหมูครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "f41e0f85dde417790104455ebf2374bb84c3e52a06c5c6a1d43604fe63fcc525",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Pork fried rice, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "521c38e6ea39794bb717596dd4705e14fb7b1b22ddeaf73bdee88feaf0760541",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ข้าวผัดหมูครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "521c38e6ea39794bb717596dd4705e14fb7b1b22ddeaf73bdee88feaf0760541",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Pork fried rice, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-khao-pad-seafood": [
+    {
+      "textHash": "9060f1b24027b691705942f2496c7f5a309e095d8223c5cb405978abe1f18e7a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ข้าวผัดทะเลครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "9060f1b24027b691705942f2496c7f5a309e095d8223c5cb405978abe1f18e7a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Seafood fried rice, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "7a76865c2c40a363dcde6d55f17c29f94eb6b8eca133a5aec57fe86cc4442b89",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ข้าวผัดทะเลครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "7a76865c2c40a363dcde6d55f17c29f94eb6b8eca133a5aec57fe86cc4442b89",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Seafood fried rice, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-khao-pad-shrimp": [
+    {
+      "textHash": "e93810e91e86e9b7ff4883805e8568438aaaba9a5142decb93fbc7de09e9f0ac",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ข้าวผัดกุ้งครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "e93810e91e86e9b7ff4883805e8568438aaaba9a5142decb93fbc7de09e9f0ac",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Shrimp fried rice, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "eef05c72d5dccb5b90688169636f8a655cd7c3d8aea75fcfdc0811f424154d67",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ข้าวผัดกุ้งครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "eef05c72d5dccb5b90688169636f8a655cd7c3d8aea75fcfdc0811f424154d67",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Shrimp fried rice, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-khao-soi-beef": [
+    {
+      "textHash": "7043fab22d1ccaba14be85fb00747ad2c3fe924cc8f2d610c4831f817bf42c10",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ข้าวซอยเนื้อครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "7043fab22d1ccaba14be85fb00747ad2c3fe924cc8f2d610c4831f817bf42c10",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Beef khao soi (Northern curry noodles with beef), please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-khao-soi-chicken": [
+    {
+      "textHash": "54ac93e39ee7d9b03a8532bd2e8ed9156e2ffc667daf5d92470ce1a7d443fcb8",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ข้าวซอยไก่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "54ac93e39ee7d9b03a8532bd2e8ed9156e2ffc667daf5d92470ce1a7d443fcb8",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Chicken khao soi (Northern curry noodles with chicken), please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-kra-pao-beef": [
+    {
+      "textHash": "0f04be2d0e28c57add00713a1f464d538ffa693d4e318c928050b29bc2adceb1",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "กะเพราเนื้อครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "0f04be2d0e28c57add00713a1f464d538ffa693d4e318c928050b29bc2adceb1",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Beef holy basil stir-fry, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-kra-pao-chicken": [
+    {
+      "textHash": "5aa52093d70b17734ce5b17859acedbc177f10002c7049c275cd00a20b2774fd",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "กะเพราไก่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "5aa52093d70b17734ce5b17859acedbc177f10002c7049c275cd00a20b2774fd",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Chicken holy basil stir-fry, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-kra-pao-crispy-pork": [
+    {
+      "textHash": "884645d7856f2f233d8bc1735597863a2876236b8f331e48e0faf4cbb91b0fc0",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "กะเพราหมูกรอบครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "884645d7856f2f233d8bc1735597863a2876236b8f331e48e0faf4cbb91b0fc0",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Crispy pork holy basil stir-fry, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-kra-pao-minced-pork": [
+    {
+      "textHash": "d79c4d3553e87388b57c5ad9a724a975371ee49c95afab5af8608f3d9339b360",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "กะเพราหมูสับครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "d79c4d3553e87388b57c5ad9a724a975371ee49c95afab5af8608f3d9339b360",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Minced pork holy basil stir-fry, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-kra-pao-shrimp": [
+    {
+      "textHash": "d4ffe5983cdf0e3c52164890b076928df6d759338432cdea559e04ef67758704",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "กะเพรากุ้งครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "d4ffe5983cdf0e3c52164890b076928df6d759338432cdea559e04ef67758704",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Shrimp holy basil stir-fry, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-see-ew-beef": [
+    {
+      "textHash": "7d5f42a6a99026d9ee31b9c7e2d3c665a87f3a5075fdb9444cdef0e6533b5d4e",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ผัดซีอิ๊วเนื้อครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "7d5f42a6a99026d9ee31b9c7e2d3c665a87f3a5075fdb9444cdef0e6533b5d4e",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Beef pad see ew (stir-fried soy-sauce noodles with beef), please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-see-ew-chicken": [
+    {
+      "textHash": "9ed25d354495363cfe6c03d318c9db2829acc770ffa7c8d7820772f6b2b47f33",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ผัดซีอิ๊วไก่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "9ed25d354495363cfe6c03d318c9db2829acc770ffa7c8d7820772f6b2b47f33",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Chicken pad see ew (stir-fried soy-sauce noodles with chicken), please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-see-ew-pork": [
+    {
+      "textHash": "918d99a02648279104617620be7f531c3c5b8931edd8dd7cc7c2ae8724287af2",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ผัดซีอิ๊วหมูครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "918d99a02648279104617620be7f531c3c5b8931edd8dd7cc7c2ae8724287af2",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Pork pad see ew (stir-fried soy-sauce noodles with pork), please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-see-ew-shrimp": [
+    {
+      "textHash": "e970e31df1cbc28f73408c2254b22cfe0401719ba8406b7bac98337e449de9c0",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ผัดซีอิ๊วกุ้งครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "e970e31df1cbc28f73408c2254b22cfe0401719ba8406b7bac98337e449de9c0",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Shrimp pad see ew (stir-fried soy-sauce noodles with shrimp), please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-thai-chicken": [
+    {
+      "textHash": "3fff2bada61bd2563bab183c2da481bd2bac2a1ad2b208f0e8573a89c7aa2e30",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ผัดไทยไก่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "3fff2bada61bd2563bab183c2da481bd2bac2a1ad2b208f0e8573a89c7aa2e30",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Chicken Pad Thai, please. Natural Thai order (mostly at food courts or tourist/halal stalls; traditional Bangkok Pad Thai carts rarely serve chicken), correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-thai-fresh-shrimp": [
+    {
+      "textHash": "66ee9ed91bada0e1ddedb6e076a2e9c60e5c40ebdda5810c2647e777a6388026",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ผัดไทยกุ้งสดครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "66ee9ed91bada0e1ddedb6e076a2e9c60e5c40ebdda5810c2647e777a6388026",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Fresh-shrimp Pad Thai, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-thai-plain": [
+    {
+      "textHash": "c476c81b542ece08b023958218edc546a32008626bea4878b56b13a9d0b16c28",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ผัดไทยครับ",
+          "marks": "22212",
+          "problem": "The shortest order is just ผัดไทย, and ธรรมดา is added mainly when the seller offers a choice such as fresh shrimp or a bigger portion."
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "c476c81b542ece08b023958218edc546a32008626bea4878b56b13a9d0b16c28",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Plain/regular Pad Thai (egg, tofu, and dried shrimp, without fresh shrimp), please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-thai-seafood": [
+    {
+      "textHash": "009db05ffb9f97149e94fd1de3f6160561b8cbfaa1d28dd6e69502d810e2887f",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ผัดไทยทะเลครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "009db05ffb9f97149e94fd1de3f6160561b8cbfaa1d28dd6e69502d810e2887f",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Seafood Pad Thai, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-som-tam": [
+    {
+      "textHash": "76c95ddc4b7d4b7d5d9dca282260d6fda439bd708b56b7d847b055b599573b40",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ตำไทยครับ",
+          "marks": "22212",
+          "problem": "At the stall people very often drop ส้ม and just say ตำไทย, so this is not quite the shortest order, although it is fully natural."
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "76c95ddc4b7d4b7d5d9dca282260d6fda439bd708b56b7d847b055b599573b40",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Som tam Thai (Thai-style green papaya salad with dried shrimp and peanuts), please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-tom-yum-chicken": [
+    {
+      "textHash": "06ada1d4df2f1a7048603657c7ae125a813be1ebca13baed1fe84e0c815edd2d",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ต้มยำไก่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "06ada1d4df2f1a7048603657c7ae125a813be1ebca13baed1fe84e0c815edd2d",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Chicken tom yum (hot and sour chicken soup), please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-tom-yum-seafood": [
+    {
+      "textHash": "7da1b23da15fa083e9d7afc17ed43d0f77e98939e0a2b9e5fc66a4e3c666abfe",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ต้มยำทะเลครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "7da1b23da15fa083e9d7afc17ed43d0f77e98939e0a2b9e5fc66a4e3c666abfe",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Seafood tom yum (hot and sour seafood soup), please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-tom-yum-shrimp": [
+    {
+      "textHash": "7841eff859ad1a1a2f23d63e8cdea5a86e39758920150b6e95a7eb387560605a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ต้มยำกุ้งครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "7841eff859ad1a1a2f23d63e8cdea5a86e39758920150b6e95a7eb387560605a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Shrimp tom yum (hot and sour shrimp soup), please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "other-colours": [
