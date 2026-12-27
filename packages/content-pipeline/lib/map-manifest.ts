@@ -1,4 +1,4 @@
-import { dishOrders, type DishOrder } from "@streetthai/content";
+import { dishOrders, type DishOrder } from "@streetthai/content/dish-orders";
 import { buildUps } from "./data/library-map/build-ups.ts";
 import { introWords } from "./data/library-map/intro-words.ts";
 import { people } from "./data/library-map/people.ts";

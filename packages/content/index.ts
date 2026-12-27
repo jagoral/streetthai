@@ -30,14 +30,6 @@ export {
   type DishTaste,
   type OrderChangeId,
 } from "./lib/data/dish-tastes.ts";
-export {
-  dishMeats,
-  dishOrders,
-  type DishChoice,
-  type DishMeat,
-  type DishOrder,
-  type DishOrders,
-} from "./lib/data/dish-orders.ts";
 export { freeTopics } from "./lib/data/free-topics.ts";
 export { setsOfPairs, wordGroups, type WordGroup } from "./lib/data/word-groups.ts";
 export {

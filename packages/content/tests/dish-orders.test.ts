@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { committedLibrary } from "../committed.ts";
-import { createContentCatalog, dishMeats, dishOrders } from "../index.ts";
+import { dishMeats, dishOrders } from "../dish-orders.ts";
+import { createContentCatalog } from "../index.ts";
 
 const catalog = createContentCatalog("internal", committedLibrary);
 const dishes = Object.entries(dishOrders);
