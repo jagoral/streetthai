@@ -106,7 +106,7 @@ test.each([720, 800])(
       saved: ["pay-by-scan"],
     });
     app.clock.hold();
-    const ends = page.getByText(/^The sentence is complete\./);
+    const ends = page.getByText(/^After a verb, /);
     await expect.element(ends).toBeVisible();
     await expect.element(save).toHaveAttribute("aria-pressed", "true");
     const place = boxOf(ends.element());
