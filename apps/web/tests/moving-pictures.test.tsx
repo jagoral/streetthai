@@ -5,6 +5,7 @@ import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { movingPictures } from "../src/features/words/moving/moving-pictures.ts";
 import { boxOf, framesPassed } from "./screen-checks.ts";
+import { holdAnimations } from "./stepped-motion.ts";
 import { zoomText } from "./zoom-text.ts";
 import {
   actionsId,
@@ -269,13 +270,13 @@ test.each([
 test("while a row opens, its picture is uncovered only as far as the next word has made room", async () => {
   const app = await open();
   await setMotion("no-preference");
+  await holdAnimations();
   await word("big").click();
   await expect.poll(() => app.audio.started.length).toBe(1);
   const row = rowOf("big");
   const uncovered = row.querySelector(".open-word");
   const sliding = slides();
   expect(sliding.length).toBeGreaterThan(2);
-  for (const slide of sliding) slide.pause();
   for (const time of [0, 60, 150, 299]) {
     for (const slide of sliding) slide.currentTime = time;
     if (uncovered === null) throw new Error("no open row");
