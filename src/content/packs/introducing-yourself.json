@@ -445,35 +445,25 @@
       },
       "replyVariants": [
         {
-          "meaning": "You live here, right?",
+          "meaning": "What's your name?",
           "lines": {
             "male": {
-              "thai": "อยู่ที่นี่ใช่ไหมครับ",
+              "thai": "ชื่ออะไรครับ",
               "particle": "kráp",
               "syllables": [
                 {
-                  "soundSpelling": "yùu",
-                  "tone": "low",
+                  "soundSpelling": "chʉ̂ʉ",
+                  "tone": "falling",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "tîi",
-                  "tone": "falling",
+                  "soundSpelling": "à",
+                  "tone": "low",
                   "joinsNext": true
                 },
                 {
-                  "soundSpelling": "nîi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "châi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
+                  "soundSpelling": "rai",
+                  "tone": "mid",
                   "joinsNext": false
                 },
                 {
@@ -482,44 +472,34 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["live", "here", "right", "or not?"],
+              "wordMeanings": ["name", "what"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/introducing-yourself/from-uk-reply-2-male-868d92d7a1a7.mp3",
+                "url": "https://audio.streetthai.app/preview/introducing-yourself/whats-your-name-male-bc4ad0320856.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.28, 0.6, 0.82, 1.16, 1.34, 1.52],
-                  "ends": [0.6, 0.82, 1.16, 1.34, 1.52, 1.84],
-                  "length": 2.01
+                  "starts": [0.28, 0.72, 0.78, 1.08],
+                  "ends": [0.7, 0.78, 1.06, 1.38],
+                  "length": 1.52
                 }
               }
             },
             "female": {
-              "thai": "อยู่ที่นี่ใช่ไหมคะ",
+              "thai": "ชื่ออะไรคะ",
               "particle": "ká",
               "syllables": [
                 {
-                  "soundSpelling": "yùu",
-                  "tone": "low",
+                  "soundSpelling": "chʉ̂ʉ",
+                  "tone": "falling",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "tîi",
-                  "tone": "falling",
+                  "soundSpelling": "à",
+                  "tone": "low",
                   "joinsNext": true
                 },
                 {
-                  "soundSpelling": "nîi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "châi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
+                  "soundSpelling": "rai",
+                  "tone": "mid",
                   "joinsNext": false
                 },
                 {
@@ -528,14 +508,14 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["live", "here", "right", "or not?"],
+              "wordMeanings": ["name", "what"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/introducing-yourself/from-uk-reply-2-female-0ab2eb3c6a77.mp3",
+                "url": "https://audio.streetthai.app/preview/introducing-yourself/whats-your-name-female-f142c64b76c6.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.16, 0.48, 0.7, 1.06, 1.24, 1.44],
-                  "ends": [0.48, 0.7, 1.06, 1.24, 1.44, 1.7],
-                  "length": 1.96
+                  "starts": [0.3, 0.7, 0.8, 1.1],
+                  "ends": [0.7, 0.8, 1.1, 1.38],
+                  "length": 1.57
                 }
               }
             }
