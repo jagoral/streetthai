@@ -24,7 +24,14 @@
         {
           "id": "buy-something",
           "title": "Buy something",
-          "phrases": ["how-much", "have-this-one", "no-thank-you", "bottle-of-water", "check-bill"]
+          "phrases": [
+            "how-much",
+            "have-this-one",
+            "no-thank-you",
+            "yes-please",
+            "bottle-of-water",
+            "check-bill"
+          ]
         },
         {
           "id": "yes-and-no",
@@ -212,6 +219,16 @@
         "replies": 2
       },
       {
+        "id": "yes-please",
+        "status": "generated",
+        "meaning": "Yes, please.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
         "id": "bottle-of-water",
         "status": "generated",
         "meaning": "One bottle of plain water, please.",
@@ -351,7 +368,13 @@
         {
           "id": "how-are-you",
           "title": "Small talk",
-          "phrases": ["hows-it-going", "im-good", "do-you-like-thailand", "yes-i-like-it"]
+          "phrases": [
+            "hows-it-going",
+            "im-good",
+            "three-days",
+            "do-you-like-thailand",
+            "yes-i-like-it"
+          ]
         },
         {
           "id": "out-with-bee",
@@ -488,6 +511,16 @@
         "tones": {
           "male": "low",
           "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "three-days",
+        "status": "generated",
+        "meaning": "Three days.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
         },
         "replies": 2
       },
@@ -803,6 +836,42 @@
         "id": "from-the-us",
         "status": "generated",
         "meaning": "I'm from the US.",
+        "isVoiced": true
+      },
+      {
+        "id": "im-a-nurse",
+        "status": "generated",
+        "meaning": "I'm a nurse.",
+        "isVoiced": true
+      },
+      {
+        "id": "im-a-doctor",
+        "status": "generated",
+        "meaning": "I'm a doctor.",
+        "isVoiced": true
+      },
+      {
+        "id": "im-a-programmer",
+        "status": "generated",
+        "meaning": "I'm a programmer.",
+        "isVoiced": true
+      },
+      {
+        "id": "im-an-engineer",
+        "status": "generated",
+        "meaning": "I'm an engineer.",
+        "isVoiced": true
+      },
+      {
+        "id": "im-a-chef",
+        "status": "generated",
+        "meaning": "I'm a chef.",
+        "isVoiced": true
+      },
+      {
+        "id": "my-own-business",
+        "status": "generated",
+        "meaning": "I run my own business.",
         "isVoiced": true
       },
       {

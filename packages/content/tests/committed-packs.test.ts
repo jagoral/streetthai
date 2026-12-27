@@ -3,6 +3,7 @@ import {
   conversationTopic,
   conversationTopicTitle,
   moreConversationCountries,
+  moreConversationOccupations,
   createContentCatalog,
   dishKinds,
   indexOf,
@@ -142,6 +143,14 @@ test('each country behind "Another country" has its own recorded line in both vo
   );
 });
 
+test('all seven jobs behind "Another job" stand there with their sound', async () => {
+  const jobs = (await catalog.getFirstConversation())?.moreOccupations;
+  expect(jobs?.map(({ id }) => id)).toEqual([...moreConversationOccupations]);
+  expect(jobs).toHaveLength(7);
+  for (const { lines } of jobs ?? [])
+    for (const voice of voices) expect(lines[voice].clip).toBeDefined();
+});
+
 test("the words that open Listen to prices say only twenty and only sixty", async () => {
   for (const [set, id, meaning] of [
     ["numbers", "word-twenty", "twenty"],
@@ -168,6 +177,7 @@ test("exactly these everyday phrases are free, and the Thailand Pass opens other
       "slept-well",
       "hows-it-going",
       "im-good",
+      "three-days",
       "do-you-like-thailand",
       "yes-i-like-it",
       "table-for-two",
@@ -218,6 +228,7 @@ test("exactly these everyday phrases are free, and the Thailand Pass opens other
       "no-worries",
       "have-this-one",
       "no-thank-you",
+      "yes-please",
       "thats-right",
       "it-isnt",
       "dont-know",
