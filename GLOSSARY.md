@@ -103,7 +103,7 @@ A small collection of single words of one kind, such as fruit or colours. It has
 _Avoid_: vocabulary list, word list
 
 **Moving Picture**:
-A small drawing at the end of a row of a **Word Set** that does what its word means, just after the word was said. The first time it shows the meaning, the second time a surprise. A Word Set has one for each of its words or for none.
+A drawing in the open row of a word of a **Word Set** that does what the word means, together with the voice. The first time it shows the meaning, the second time a surprise. A Word Set has one for each of its words or for none.
 _Avoid_: Animation, animated icon, cartoon
 
 **Dish Taste**:
