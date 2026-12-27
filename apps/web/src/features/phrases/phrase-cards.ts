@@ -6,14 +6,11 @@ import type { ContentCatalog, TopicPhrase } from "@streetthai/content";
  */
 export const CARDS_TIMEOUT_MS = 5_000;
 
-/** The card a Settings screen speaks with, or the first one when this build has no phrase `id`. */
-export async function loadSampleCard(
-  content: ContentCatalog,
-  id: string,
-): Promise<TopicPhrase | undefined> {
+/** The card that Settings shows both polite words with: one that everybody meets early, or the first of this build. */
+export async function loadSampleCard(content: ContentCatalog): Promise<TopicPhrase | undefined> {
   const [first] = content.phrases;
   return (
-    (await content.getPhrase(id)) ??
+    (await content.getPhrase("thank-you")) ??
     (first === undefined ? undefined : await content.getPhrase(first.id))
   );
 }

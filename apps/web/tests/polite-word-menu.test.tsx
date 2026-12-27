@@ -52,7 +52,7 @@ test("on the smallest phone both lines stay inside the sheet", async () => {
 
 test.each([
   ["a phrase", "/phrases/less-sweet", {}],
-  ["a Build-up", "/phrases/build/can", { content: buildUpCatalog }],
+  ["the last step of a Build-up", "/phrases/build/can#4", { content: buildUpCatalog }],
 ])(
   "on a laptop %s has the row behind More, and a window for the change",
   async (_, path, setup) => {
@@ -73,6 +73,13 @@ test.each([
     expect(audio.started).toHaveLength(2);
   },
 );
+
+test("on a laptop a step without a polite word has no More, as on a phone", async () => {
+  await page.viewport(1280, 800);
+  await mountApp("/phrases/build/can", { content: buildUpCatalog });
+  await expect.element(page.getByRole("heading", { name: "Can", exact: true })).toBeVisible();
+  expect(more.query()).toBeNull();
+});
 
 test("on a laptop the keys lead into the menu and back to its button", async () => {
   await page.viewport(1280, 800);
