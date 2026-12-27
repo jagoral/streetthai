@@ -158,8 +158,9 @@ function variantOf(phrase: MapPhrase) {
 }
 
 function wordOf({ id, meaning }: Pick<MapWord, "id" | "meaning">, index: number): WordCard {
-  const model =
-    wordCards.find((card) => card.id === id) ?? cards[(id.length + index) % cards.length];
+  const own = wordCards.find((card) => card.id === id);
+  if (own !== undefined) return { ...own, lines: linesOf(own.lines, id) };
+  const model = cards[(id.length + index) % cards.length];
   if (model === undefined) throw new TypeError("the packs have no phrase");
   return { id, status: "generated", meaning, lines: withMeanings(linesOf(model.lines, id)) };
 }
