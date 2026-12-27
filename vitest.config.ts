@@ -3,6 +3,7 @@ import { playwright } from "@vitest/browser-playwright";
 import { configDefaults, defineConfig } from "vitest/config";
 import { EvenSequencer } from "./tools/vitest/even-sequencer.ts";
 import { importGraph } from "./tools/vitest/import-graph.ts";
+import { browserTests, packReaders } from "./tools/vitest/pack-readers.ts";
 import { StuckSuiteReporter } from "./tools/vitest/stuck-suite-reporter.ts";
 import { SuiteBudgetReporter } from "./tools/vitest/suite-budget-reporter.ts";
 
@@ -13,6 +14,8 @@ const exclude = [
   "internal-docs/**",
   ".product-docs/**",
 ];
+
+const readers = packReaders(import.meta.dirname);
 
 export default defineConfig({
   test: {
@@ -38,8 +41,10 @@ export default defineConfig({
         extends: true,
         test: {
           name: "browser",
-          include: ["**/*.test.tsx", "**/*.browser.test.ts"],
+          include: process.env["ONLY_PACK_READERS"] === "true" ? [...readers] : browserTests,
           exclude,
+          setupFiles: ["tools/vitest/pack-guard.ts"],
+          provide: { packReaders: readers },
           maxWorkers: "100%",
           // PLATFORM: vitest@5.1.2 looks every 50 ms by default, so each wait of a test cost up to that much.
           expect: { poll: { interval: 10 } },

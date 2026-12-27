@@ -16,9 +16,8 @@ import { createSlowerStore } from "../src/audio/slower-store.ts";
 import type { RideMotion } from "../src/ride/ride-motion.ts";
 import globalCss from "../src/styles.css?inline";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
-import { frozenCatalog } from "./frozen-pack.ts";
+import { frozenCatalog, frozenPack } from "./frozen-pack.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
-import { packDishes } from "./dish-content.ts";
 import { pageReady } from "./page-changed.ts";
 import { PhraseCardPage } from "./phrase-card-page.tsx";
 import { mountRoutes, type MountedRoutes, type MountRoutesOptions } from "./router-harness.tsx";
@@ -41,7 +40,7 @@ export function useRidePage(size: PageSize = [360, 740]): void {
     document.head.append(style);
     const lines = [
       ...phrases.flatMap((card) => Object.values(card.lines)),
-      ...packDishes().flatMap(({ sentences }) => Object.values(sentences)),
+      ...frozenPack.dishes.flatMap(({ sentences }) => Object.values(sentences)),
     ];
     const spellings = lines.flatMap(({ syllables }) =>
       syllables.map(({ soundSpelling }) => soundSpelling),
