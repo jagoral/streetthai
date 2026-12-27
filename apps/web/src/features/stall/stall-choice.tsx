@@ -34,7 +34,7 @@ export function StallChoice({
           ? isRuledOut
             ? "text-muted-foreground"
             : "opacity-65"
-          : "hover:bg-muted active:scale-98 active:bg-muted motion-reduce:active:scale-100",
+          : "active:scale-98 active:bg-muted motion-reduce:active:scale-100",
       )}
     >
       <span className="min-w-0">{children}</span>

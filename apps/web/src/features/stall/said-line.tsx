@@ -9,9 +9,6 @@ import { AnswerWords } from "../answer-drill/answer-words.tsx";
 import { PlayGlyph } from "../steps/step-player.tsx";
 import { isLowScreen, StallHeading } from "./stall-frame.tsx";
 
-/** `whole`: the line sounded to its end. `cut`: it could not play, or somebody stopped it. */
-export type Hearing = "whole" | "cut";
-
 export interface SaidLineProps {
   who: "Seller" | "You";
   meaning: string;
@@ -20,7 +17,7 @@ export interface SaidLineProps {
   motion: RideMotion;
   isWide: boolean;
   /** Called each time the line is over, however it ended, so that the talk never waits for a sound. */
-  onHeard: (hearing: Hearing) => void;
+  onHeard?: () => void;
   children?: ReactNode;
 }
 
@@ -39,15 +36,15 @@ export function SaidLine({
     audio,
     url: line.clip?.url,
     autoPlay: true,
-    onEnd: () => onHeard("whole"),
-    onBroken: () => onHeard("cut"),
+    onEnd: onHeard,
+    onBroken: onHeard,
   });
   const ride = useBallRide({ playback, line, motion });
   const isPlaying = playback.status === "playing";
 
   function playOrStop() {
     playback.toggle();
-    if (isPlaying) onHeard("cut");
+    if (isPlaying) onHeard?.();
   }
 
   return (

@@ -8,7 +8,7 @@ import {
 } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { slowerRate } from "../src/components/slower-toggle.tsx";
 import { StallTalk } from "../src/features/stall/stall-talk.tsx";
@@ -69,8 +69,8 @@ test("the first talk shows the three prices, then leads over four lines to the e
   await expectGoal("Your drink is ready. Find out the price.");
   expect(text()).not.toContain("this, how much");
   await choose(lines.askPrice.lines.male);
-  await hear(opened);
-  await glide(opened.motion, 6000);
+  await press("I said it");
+  await startSound(opened);
   expect(heading()).toBe("Listen.");
   expect(text()).not.toMatch(/yîi|hâa|Twenty|Fifty/);
   const right = priceThatSounds(opened);
@@ -82,7 +82,7 @@ test("the first talk shows the three prices, then leads over four lines to the e
 
   await expectGoal("You would like to pay by card. Ask first.");
   await choose(lines.askToPay.lines.male);
-  await press("Go on");
+  await press("I said it");
   await startSound(opened);
   await hear(opened);
   await press("By card");
@@ -93,10 +93,11 @@ test("the first talk shows the three prices, then leads over four lines to the e
 
   await expectGoal("You pay in cash. Thank the seller.");
   await choose(lines.thanks.lines.male);
-  await press("Go on");
+  await press("I said it");
   await hear(opened);
+  await glide(opened.motion, 6000);
   expect(opened.visits.last()).toBeUndefined();
-  await glide(opened.motion, 1200);
+  await press("Go on");
   expect(heading()).toBe("Your drink is paid for.");
   expect(text()).toMatch(
     new RegExp(
@@ -175,31 +176,30 @@ test("a woman hears her own lines in her voice, and a man answers", async () => 
   expect(opened.audio.started.at(-1)).toBe(lines.wait.lines.male.clip?.url);
 });
 
-test("the pause for the line ends by itself after the length of the line, and only once it sounded", async () => {
+test("the talk never goes on by itself: each line waits for the same button", async () => {
   const opened = await openAt("askPrice");
-  await glide(opened.motion, 3000);
-  expect(heading()).toBe("How much is this?");
   await hear(opened);
-  await expect.element(page.getByText("Your turn to say it.")).toBeVisible();
-  const length = lines.askPrice.lines.male.clip?.timing?.length ?? 0;
-  await glide(opened.motion, length * 1000 + 300);
+  await glide(opened.motion, 10_000);
   expect(heading()).toBe("How much is this?");
-  await glide(opened.motion, 400);
+  expect(text()).toContain("Right. Say it aloud with the voice.");
+  await press("I said it");
   expect(heading()).toBe("Listen.");
 });
 
-test("a line that somebody stopped waits for a tap", async () => {
-  const opened = await openAt("askPrice");
-  await press("Hear it again");
-  await glide(opened.motion, 6000);
-  expect(heading()).toBe("How much is this?");
-  await press("Go on");
-  expect(heading()).toBe("Listen.");
+test("a choice under a resting mouse looks like the others", async () => {
+  await page.viewport(1280, 800);
+  await open({ isWide: true });
+  await press("Go to the stall");
+  const [first, second] = choices();
+  if (first === undefined || second === undefined) throw new Error("no choices");
+  await userEvent.hover(first);
+  expect(first.matches(":hover")).toBe(true);
+  expect(getComputedStyle(first).backgroundColor).toBe(getComputedStyle(second).backgroundColor);
 });
 
 test("the choices wait for the whole answer, and the two help phrases make the seller say it again", async () => {
   const opened = await openAt("askPrice");
-  await press("Go on");
+  await press("I said it");
   await startSound(opened);
   const price = priceThatSounds(opened);
   const { url } = price.card.lines.female.clip ?? {};
@@ -231,7 +231,7 @@ test("without a sound the talk goes on, and an answer that nobody heard is no mi
   await fail(opened);
   await expect.element(page.getByRole("alert")).toBeVisible();
   await glide(opened.motion, 6000);
-  await press("Go on");
+  await press("I said it");
   await startSound(opened);
   await fail(opened);
   await expect.element(page.getByRole("alert")).toBeVisible();
@@ -268,13 +268,6 @@ test("on a desktop the whole talk works with the keys", async () => {
   expect(heading()).toBe(card.meaning);
   await key("Escape");
   expect(opened.left).toBe(1);
-});
-
-test("with less motion the ball stays away, and the pause still ends", async () => {
-  const opened = await openAt("askPrice", { motion: new FakeRideMotion(true) });
-  await hear(opened);
-  await glide(opened.motion, 4000);
-  expect(heading()).toBe("Listen.");
 });
 
 test.for([

@@ -7,7 +7,6 @@ import {
 import { committedLibrary } from "@streetthai/content/committed";
 import { array, assert, double, property, subarray } from "fast-check";
 import { describe, expect, test } from "vitest";
-import { pauseToSay } from "../src/features/stall/stall-pause.ts";
 import { planVisit, type StallPlan } from "../src/features/stall/stall-plan.ts";
 import { stallRun, startStall, turnOf, type StallRun } from "../src/features/stall/stall-run.ts";
 import {
@@ -201,11 +200,6 @@ describe("the talk", () => {
     expect(stallRun(first, run, { type: "picked", option: "20 baht" })).toBe(run);
     expect(stallRun(first, run, { type: "chose-line", id: "takeaway" })).toBe(run);
   });
-});
-
-test("the pause is a little longer than the line, also when the clip has no times", () => {
-  expect(pauseToSay(1.2)).toBe(1700);
-  expect(pauseToSay(undefined)).toBe(2000);
 });
 
 describe("the last talk on the device", () => {
