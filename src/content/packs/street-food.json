@@ -13,7 +13,15 @@
       {
         "id": "sit-down-and-choose",
         "title": "Sit down and choose",
-        "phrases": ["menu-please", "can-i-order", "whats-good", "want-to-try-this", "one-pad-thai"]
+        "phrases": [
+          "menu-please",
+          "can-i-order",
+          "whats-good",
+          "want-to-try-this",
+          "one-pad-thai",
+          "less-oil",
+          "more-vegetables"
+        ]
       },
       {
         "id": "order-it-your-way",
@@ -1369,6 +1377,518 @@
                   "starts": [0.1, 0.92, 1.2, 1.56],
                   "ends": [0.92, 1.2, 1.56, 1.82],
                   "length": 2.01
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "less-oil",
+      "status": "generated",
+      "meaning": "A bit less oil, please.",
+      "tip": "Say it when you order, before the cook starts.",
+      "lines": {
+        "male": {
+          "thai": "น้ำมันน้อยหน่อยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "nám",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "man",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ́ɔi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["oil", "not much", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/less-oil-male-de7a137e3ddf.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.34, 0.54, 0.76, 1],
+              "ends": [0.34, 0.54, 0.76, 0.98, 1.22],
+              "length": 1.33
+            }
+          }
+        },
+        "female": {
+          "thai": "น้ำมันน้อยหน่อยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "nám",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "man",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ́ɔi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["oil", "not much", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/less-oil-female-b2bcae986654.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.36, 0.58, 0.84, 1.14],
+              "ends": [0.36, 0.56, 0.84, 1.14, 1.38],
+              "length": 1.54
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Sure.",
+          "lines": {
+            "male": {
+              "thai": "ได้ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["can"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-reply-1-male-0b006adf0a67.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.66],
+                  "ends": [0.64, 1.06],
+                  "length": 1.41
+                }
+              }
+            },
+            "female": {
+              "thai": "ได้ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["can"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-reply-1-female-1f6883a32e2d.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.7],
+                  "ends": [0.68, 1.02],
+                  "length": 1.33
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "This one's already made.",
+          "lines": {
+            "male": {
+              "thai": "อันนี้ทำไว้แล้วครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "an",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tam",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "wái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["thing", "this", "make", "in advance", "already"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/street-food/less-oil-reply-2-male-ff422c31d765.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.4, 1.22, 1.48, 1.64, 1.92],
+                  "ends": [0.38, 1.22, 1.48, 1.64, 1.92, 2.22],
+                  "length": 2.4
+                }
+              }
+            },
+            "female": {
+              "thai": "อันนี้ทำไว้แล้วค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "an",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tam",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "wái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["thing", "this", "make", "in advance", "already"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/street-food/less-oil-reply-2-female-1f2b480bf578.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.34, 1.02, 1.3, 1.48, 1.86],
+                  "ends": [0.32, 1, 1.3, 1.48, 1.86, 2.16],
+                  "length": 2.35
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more-vegetables",
+      "status": "generated",
+      "meaning": "Lots of vegetables, please.",
+      "tip": "A little more is often free. A lot more can cost a little extra.",
+      "lines": {
+        "male": {
+          "thai": "ขอผักเยอะๆ ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pàk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yə́",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yə́",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["may I have", "vegetables", "a lot", "a lot"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/more-vegetables-male-ca5d35b07178.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.52, 0.7, 0.88, 1.16],
+              "ends": [0.38, 0.7, 0.88, 1.1, 1.4],
+              "length": 1.57
+            }
+          }
+        },
+        "female": {
+          "thai": "ขอผักเยอะๆ ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pàk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yə́",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yə́",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["may I have", "vegetables", "a lot", "a lot"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/more-vegetables-female-db5cd3605455.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.46, 0.68, 0.9, 1.28],
+              "ends": [0.46, 0.68, 0.9, 1.22, 1.54],
+              "length": 1.75
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "It's five baht more, OK?",
+          "lines": {
+            "male": {
+              "thai": "เพิ่มห้าบาทนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "pə̂əm",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["add", "five", "baht", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/street-food/more-vegetables-reply-1-male-6539d61eac57.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 1, 1.32, 1.64, 1.8],
+                  "ends": [1, 1.32, 1.62, 1.8, 2.16],
+                  "length": 2.27
+                }
+              }
+            },
+            "female": {
+              "thai": "เพิ่มห้าบาทนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "pə̂əm",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["add", "five", "baht", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/street-food/more-vegetables-reply-1-female-6ddb4405f268.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.64, 0.94, 1.28, 1.46],
+                  "ends": [0.62, 0.94, 1.26, 1.46, 1.78],
+                  "length": 2.01
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "This is all we have left.",
+          "lines": {
+            "male": {
+              "thai": "ผักเหลือแค่นี้ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "pàk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lʉ̌a",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kɛ̂ɛ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["vegetables", "remaining", "only", "this"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/street-food/more-vegetables-reply-2-male-74a57a906e7f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.42, 0.86, 1.22, 1.52],
+                  "ends": [0.42, 0.86, 1.22, 1.52, 1.84],
+                  "length": 2.09
+                }
+              }
+            },
+            "female": {
+              "thai": "ผักเหลือแค่นี้ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "pàk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lʉ̌a",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kɛ̂ɛ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["vegetables", "remaining", "only", "this"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/street-food/more-vegetables-reply-2-female-000ee11aea6a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.5, 0.9, 1.28, 1.62],
+                  "ends": [0.48, 0.9, 1.28, 1.62, 1.9],
+                  "length": 2.09
                 }
               }
             }
@@ -5796,184 +6316,6 @@
   "dishes": [],
   "words": [
     {
-      "id": "less-oil",
-      "status": "generated",
-      "meaning": "A bit less oil, please.",
-      "lines": {
-        "male": {
-          "thai": "น้ำมันน้อยหน่อยครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "nám",
-              "tone": "high",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "man",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nɔ́ɔi",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nɔ̀i",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["oil", "not much", "a little"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/street-food/less-oil-male-de7a137e3ddf.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.34, 0.54, 0.76, 1],
-              "ends": [0.34, 0.54, 0.76, 0.98, 1.22],
-              "length": 1.33
-            }
-          }
-        },
-        "female": {
-          "thai": "น้ำมันน้อยหน่อยค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "nám",
-              "tone": "high",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "man",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nɔ́ɔi",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nɔ̀i",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["oil", "not much", "a little"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/street-food/less-oil-female-b2bcae986654.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.16, 0.36, 0.58, 0.84, 1.14],
-              "ends": [0.36, 0.56, 0.84, 1.14, 1.38],
-              "length": 1.54
-            }
-          }
-        }
-      }
-    },
-    {
-      "id": "more-vegetables",
-      "status": "generated",
-      "meaning": "Lots of vegetables, please.",
-      "lines": {
-        "male": {
-          "thai": "ขอผักเยอะๆ ครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "kɔ̌ɔ",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "pàk",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "yə́",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "yə́",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["may I have", "vegetables", "a lot", "a lot"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/street-food/more-vegetables-male-ca5d35b07178.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.16, 0.52, 0.7, 0.88, 1.16],
-              "ends": [0.38, 0.7, 0.88, 1.1, 1.4],
-              "length": 1.57
-            }
-          }
-        },
-        "female": {
-          "thai": "ขอผักเยอะๆ ค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "kɔ̌ɔ",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "pàk",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "yə́",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "yə́",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["may I have", "vegetables", "a lot", "a lot"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/street-food/more-vegetables-female-db5cd3605455.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.16, 0.46, 0.68, 0.9, 1.28],
-              "ends": [0.46, 0.68, 0.9, 1.22, 1.54],
-              "length": 1.75
-            }
-          }
-        }
-      }
-    },
-    {
       "id": "less-rice",
       "status": "generated",
       "meaning": "A bit less rice, please.",
@@ -6053,6 +6395,75 @@
       }
     },
     {
+      "id": "fewer-noodles",
+      "status": "generated",
+      "meaning": "Fewer noodles, please.",
+      "lines": {
+        "male": {
+          "thai": "เส้นน้อยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "sên",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ́ɔi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["noodle strands", "not much"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/fewer-noodles-male-a02b1e5bb221.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.52, 0.78],
+              "ends": [0.5, 0.78, 0.94],
+              "length": 0.99
+            }
+          }
+        },
+        "female": {
+          "thai": "เส้นน้อยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "sên",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ́ɔi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["noodle strands", "not much"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/fewer-noodles-female-c58911743c64.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.42, 0.76],
+              "ends": [0.4, 0.74, 0.96],
+              "length": 1.07
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "no-skin",
       "status": "generated",
       "meaning": "No skin, please.",
@@ -6126,6 +6537,243 @@
               "starts": [0.16, 0.32, 0.52, 0.88],
               "ends": [0.3, 0.48, 0.88, 1.16],
               "length": 1.33
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "no-fat",
+      "status": "generated",
+      "meaning": "No fat, please.",
+      "lines": {
+        "male": {
+          "thai": "ไม่เอามันครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ao",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "man",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not", "take", "fat"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/no-fat-male-b90d0b3476f7.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.42, 0.64, 0.92],
+              "ends": [0.42, 0.62, 0.92, 1.12],
+              "length": 1.33
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่เอามันค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ao",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "man",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not", "take", "fat"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/no-fat-female-73ec1ff0c4e9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.48, 0.78, 1.1],
+              "ends": [0.44, 0.78, 1.08, 1.34],
+              "length": 1.49
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "chicken-breast",
+      "status": "generated",
+      "meaning": "Chicken breast, please.",
+      "lines": {
+        "male": {
+          "thai": "เอาอกไก่ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "ao",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "òk",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["take", "chicken breast"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/chicken-breast-male-adef571ef58f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.46, 0.66, 0.96],
+              "ends": [0.46, 0.64, 0.96, 1.2],
+              "length": 1.31
+            }
+          }
+        },
+        "female": {
+          "thai": "เอาอกไก่ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "ao",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "òk",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["take", "chicken breast"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/chicken-breast-female-86463e25d79d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.34, 0.56, 0.92],
+              "ends": [0.34, 0.56, 0.92, 1.14],
+              "length": 1.28
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "no-rice",
+      "status": "generated",
+      "meaning": "No rice, please.",
+      "lines": {
+        "male": {
+          "thai": "ไม่เอาข้าวครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ao",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not", "take", "rice"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/no-rice-male-139b18b8d9a0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.42, 0.66, 0.98],
+              "ends": [0.42, 0.64, 0.98, 1.26],
+              "length": 1.33
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่เอาข้าวค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ao",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not", "take", "rice"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/no-rice-female-58a762bf671f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.44, 0.76, 1.18],
+              "ends": [0.44, 0.74, 1.18, 1.42],
+              "length": 1.59
             }
           }
         }
@@ -6294,6 +6942,450 @@
               "starts": [0.14, 0.44, 0.68, 1.02],
               "ends": [0.42, 0.68, 1, 1.22],
               "length": 1.36
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "more-minced-pork",
+      "status": "generated",
+      "meaning": "More minced pork, please.",
+      "lines": {
+        "male": {
+          "thai": "เพิ่มหมูสับครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "pə̂əm",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sàp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["add", "minced pork"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/more-minced-pork-male-a9c66e55cfe0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.6, 0.84, 1.1],
+              "ends": [0.6, 0.82, 1.1, 1.34],
+              "length": 1.49
+            }
+          }
+        },
+        "female": {
+          "thai": "เพิ่มหมูสับค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "pə̂əm",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sàp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["add", "minced pork"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/more-minced-pork-female-0c6573e87f57.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.48, 0.74, 1.06],
+              "ends": [0.48, 0.74, 1.06, 1.3],
+              "length": 1.41
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "more-chicken",
+      "status": "generated",
+      "meaning": "More chicken, please.",
+      "lines": {
+        "male": {
+          "thai": "เพิ่มไก่ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "pə̂əm",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["add", "chicken"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/more-chicken-male-a8c5a451ad12.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.58, 0.86],
+              "ends": [0.58, 0.86, 1.08],
+              "length": 1.25
+            }
+          }
+        },
+        "female": {
+          "thai": "เพิ่มไก่ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "pə̂əm",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["add", "chicken"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/more-chicken-female-5ced04461b9d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.42, 0.78],
+              "ends": [0.42, 0.76, 0.98],
+              "length": 1.12
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "more-crispy-pork",
+      "status": "generated",
+      "meaning": "More crispy pork, please.",
+      "lines": {
+        "male": {
+          "thai": "เพิ่มหมูกรอบครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "pə̂əm",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "grɔ̀ɔp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["add", "pork", "crispy"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/more-crispy-pork-male-82bf53ff4445.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.6, 0.82, 1.18],
+              "ends": [0.6, 0.82, 1.18, 1.42],
+              "length": 1.52
+            }
+          }
+        },
+        "female": {
+          "thai": "เพิ่มหมูกรอบค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "pə̂əm",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "grɔ̀ɔp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["add", "pork", "crispy"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/more-crispy-pork-female-2c8cc3f67f5b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.46, 0.72, 1.14],
+              "ends": [0.44, 0.72, 1.14, 1.36],
+              "length": 1.49
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "more-beef",
+      "status": "generated",
+      "meaning": "More beef, please.",
+      "lines": {
+        "male": {
+          "thai": "เพิ่มเนื้อครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "pə̂əm",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ́a",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["add", "beef"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/more-beef-male-e35cca7a5924.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.56, 0.9],
+              "ends": [0.56, 0.9, 1.1],
+              "length": 1.15
+            }
+          }
+        },
+        "female": {
+          "thai": "เพิ่มเนื้อค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "pə̂əm",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ́a",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["add", "beef"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/more-beef-female-5e6104bf7331.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.4, 0.76],
+              "ends": [0.4, 0.76, 0.98],
+              "length": 1.12
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "more-shrimp",
+      "status": "generated",
+      "meaning": "More shrimp, please.",
+      "lines": {
+        "male": {
+          "thai": "เพิ่มกุ้งครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "pə̂əm",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gûng",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["add", "shrimp"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/more-shrimp-male-7fd771e72aac.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.74, 1.04],
+              "ends": [0.74, 1.04, 1.32],
+              "length": 1.49
+            }
+          }
+        },
+        "female": {
+          "thai": "เพิ่มกุ้งค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "pə̂əm",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gûng",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["add", "shrimp"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/more-shrimp-female-95fa9be2e88c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.5, 0.8],
+              "ends": [0.5, 0.8, 1.06],
+              "length": 1.18
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "boiled-egg",
+      "status": "generated",
+      "meaning": "A boiled egg, please.",
+      "lines": {
+        "male": {
+          "thai": "เอาไข่ต้มครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "ao",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kài",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtôm",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["take", "boiled egg"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/boiled-egg-male-be3d127918cd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.44, 0.74, 1.02],
+              "ends": [0.44, 0.74, 1.02, 1.24],
+              "length": 1.38
+            }
+          }
+        },
+        "female": {
+          "thai": "เอาไข่ต้มค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "ao",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kài",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtôm",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["take", "boiled egg"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/boiled-egg-female-3c3662c5f791.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.32, 0.66, 0.98],
+              "ends": [0.3, 0.66, 0.98, 1.22],
+              "length": 1.33
             }
           }
         }
