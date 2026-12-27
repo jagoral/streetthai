@@ -20,7 +20,7 @@ describe("the talk at the drinks stall", () => {
       "Can I pay by card?",
       "Thank you.",
       "Wait a moment, please.",
-      "Yes, you can.",
+      "I only take cash.",
       "Come again!",
     ]);
     const prices = talk?.prices ?? [];

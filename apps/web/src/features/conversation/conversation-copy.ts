@@ -417,6 +417,7 @@ const politeHelp = `Women usually say ${female}, and men say ${male}.`;
 const tasks: Partial<Record<StepKey, string>> = {
   "own-to-go": "Say it aloud, or press Play first.",
   "own-ask-price": "Your tea is ready. Ask the price aloud.",
+  "own-thanks": "You pay in cash. Thank the seller.",
   "own-hello": "Say hello. Then press Play to check yourself.",
   "ask-name": "Ask for Bee’s name.",
   "own-country": "Say where you are from.",

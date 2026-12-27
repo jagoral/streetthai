@@ -47,7 +47,7 @@ export function stallTalkFrom(source: readonly PhraseCard[]): StallTalk | undefi
     const card = reply(line);
     return card === undefined ? [] : [{ baht, card }];
   });
-  const cardIsFine = reply(stallReplies.cardIsFine);
+  const onlyCash = reply(stallReplies.onlyCash);
   const comeAgain = reply(stallReplies.comeAgain);
   if (
     toGo === undefined ||
@@ -57,12 +57,12 @@ export function stallTalkFrom(source: readonly PhraseCard[]): StallTalk | undefi
     wait === undefined ||
     price === undefined ||
     otherPrices.length < stallPrices.length - 1 ||
-    cardIsFine === undefined ||
+    onlyCash === undefined ||
     comeAgain === undefined
   )
     return undefined;
   return {
-    lines: { toGo, askPrice, askToPay, thanks, wait, cardIsFine, comeAgain },
+    lines: { toGo, askPrice, askToPay, thanks, wait, onlyCash, comeAgain },
     prices: [price, ...otherPrices],
   };
 }

@@ -112,6 +112,12 @@ test.each([
   }
 });
 
+test("the seller takes no card, so the last line says that the Learner pays in cash", async () => {
+  expect(stall?.lines.onlyCash.meaning).toBe("I only take cash.");
+  await openTalk({ part: "stall", key: "own-thanks" }, stall);
+  await expect.element(page.getByText("You pay in cash. Thank the seller.")).toBeVisible();
+});
+
 test("the talk has eight lines and ends on the four of the Learner, which play", async () => {
   const opened = await open();
   const titles = await playAll(opened);

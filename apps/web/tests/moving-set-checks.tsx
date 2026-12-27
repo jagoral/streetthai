@@ -32,9 +32,11 @@ const stageSizes: readonly PageSize[] = [
   [1024, 600],
 ];
 
-export interface MoreSizes {
+export interface MoreChecks {
   readonly rows?: readonly PageSize[];
   readonly stages?: readonly PageSize[];
+  /** Whether nothing in the drawings but the ground may reach past the sides of the picture. */
+  readonly staysInFrame?: boolean;
 }
 
 /**
@@ -42,12 +44,13 @@ export interface MoreSizes {
  * calls this, so the files share the machines of CI. The larger pages are the same for all sets, so only the set
  * with the longest words measures them too, as `more`.
  */
-export function checkMovingSet(id: string, more: MoreSizes = {}): void {
+export function checkMovingSet(id: string, more: MoreChecks = {}): void {
   useMovingPictures(`moving-set-${id}-test`);
 
   test("every picture stands until the voice, moves in both steps, and rests in the end", async () => {
     await setMotion("no-preference");
     const app = await open({}, id);
+    const cut: string[] = [];
     for (const { meaning } of wordsIn(id)) {
       for (const wanted of ["1", "2"]) {
         const clips = app.audio.started.length;
@@ -60,9 +63,11 @@ export function checkMovingSet(id: string, more: MoreSizes = {}): void {
         for (const slide of slides()) slide.finish();
         await framesPassed();
         expect(movements(), `${meaning}, step ${wanted}`).toEqual([]);
+        if (more.staysInFrame) cut.push(...cutShapes(meaning));
         await say(app, meaning);
       }
     }
+    expect(cut).toEqual([]);
   });
 
   test.each([...stageSizes, ...(more.stages ?? [])])(
@@ -105,6 +110,22 @@ export function checkMovingSet(id: string, more: MoreSizes = {}): void {
       expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(width);
     },
   );
+}
+
+/** The shapes that the left or the right edge of the picture cuts. The ground may go on past both. */
+function cutShapes(meaning: string): string[] {
+  const drawing = rowOf(meaning).querySelector(`${picture} svg`);
+  if (drawing === null) throw new Error("a row without its drawing");
+  const frame = boxOf(drawing);
+  return [...drawing.querySelectorAll("path, rect, circle, ellipse")]
+    .filter((shape) => shape.checkVisibility({ opacityProperty: true }))
+    .filter((shape) => {
+      const { left, right } = boxOf(shape);
+      const isGround = left < frame.left && right > frame.right;
+      const isCut = left < frame.left - 1 || right > frame.right + 1;
+      return isCut && !isGround;
+    })
+    .map((shape) => shape.outerHTML);
 }
 
 function expectWhole(meaning: string, [width, height]: PageSize): void {

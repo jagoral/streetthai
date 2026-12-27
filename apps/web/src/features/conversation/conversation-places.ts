@@ -22,7 +22,7 @@ const stallKeys = [
   "own-ask-price",
   "price",
   "own-ask-to-pay",
-  "card-is-fine",
+  "only-cash",
   "own-thanks",
   "come-again",
 ] as const;

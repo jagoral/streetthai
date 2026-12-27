@@ -15,7 +15,7 @@ export const stallPhrases = {
  */
 export const stallReplies = {
   wait: { to: "takeaway", meaning: "Wait a moment, please." },
-  cardIsFine: { to: "can-i-pay-by-card", meaning: "Yes, you can." },
+  onlyCash: { to: "can-i-pay-by-card", meaning: "I only take cash." },
   comeAgain: { to: "thank-you", meaning: "Come again!" },
 } as const;
 

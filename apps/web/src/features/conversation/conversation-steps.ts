@@ -169,7 +169,7 @@ const stallLines = {
   wait: "wait",
   "own-ask-price": "askPrice",
   "own-ask-to-pay": "askToPay",
-  "card-is-fine": "cardIsFine",
+  "only-cash": "onlyCash",
   "own-thanks": "thanks",
   "come-again": "comeAgain",
 } as const satisfies Record<Exclude<StallKey, "price">, StallLineId>;
@@ -183,7 +183,7 @@ const neighbourKeys = [
   "nice-too",
   "wait",
   "price",
-  "card-is-fine",
+  "only-cash",
   "come-again",
 ] as const satisfies readonly StepKey[];
 
