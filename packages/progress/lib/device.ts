@@ -9,6 +9,7 @@ import {
   type ProgressRequest,
   type SentEntry,
 } from "./parse/entries.ts";
+import { isSameEntry } from "./same.ts";
 
 /** What one area of a browser knows of the progress of its owner, and what the account may not know yet. */
 export interface DeviceRecord extends HeldProgress {
@@ -27,7 +28,13 @@ export interface DeviceRecord extends HeldProgress {
 
 /** What the server answered, as a device reads it. */
 export interface DeviceAnswer
-  extends HeldProgress, Pick<ProgressAnswer, "version" | "refused" | "isFull"> {}
+  extends HeldProgress, Pick<ProgressAnswer, "version" | "refused" | "isFull"> {
+  /**
+   * The names of the entries that the server could read, whether this device can or not. Only these can be taken:
+   * beside an entry that the server itself cannot read it refuses everything.
+   */
+  readonly readByServer: ReadonlySet<string>;
+}
 
 /** A choice as the stores of the app hold it. */
 export type ChoiceFact = Pick<
@@ -74,7 +81,7 @@ export function noteFacts(
       const version = known?.kind === "choice" ? known.version : 0;
       next = { ...fact, area: record.name, number, version };
     }
-    if (next === undefined || isSame(known, next)) continue;
+    if (next === undefined || (known !== undefined && isSameEntry(known, next))) continue;
     entries.set(name, next);
     waiting.add(name);
   }
@@ -98,8 +105,8 @@ export function nextRequest({ version, entries, waiting }: DeviceRecord): Progre
 }
 
 /**
- * Joins an answer. An entry stops waiting when the answer holds it and it has not changed since it was sent. One
- * that the server refused goes to the end, so that it never holds up the others.
+ * Joins an answer. An entry stops waiting when the server has read and answered it, and it has not changed since it
+ * was sent. One that the server refused goes to the end, so that it never holds up the others.
  */
 export function receiveAnswer(
   record: DeviceRecord,
@@ -115,9 +122,7 @@ export function receiveAnswer(
     const known = record.entries.get(name);
     if (!waiting.delete(name)) continue;
     const isTaken =
-      (answer.entries.has(name) || answer.others.has(name)) &&
-      known !== undefined &&
-      isSame(toSent(known), entry);
+      answer.readByServer.has(name) && known !== undefined && isSameEntry(toSent(known), entry);
     if (!isTaken) waiting.add(name);
   }
   for (const [name, entry] of answer.entries) {
@@ -154,10 +159,6 @@ function toSent(entry: HeldEntry): SentEntry {
   if (entry.kind !== "choice") return entry;
   const { version, ...choice } = entry;
   return { ...choice, basedOn: version };
-}
-
-function isSame(one: unknown, other: unknown): boolean {
-  return JSON.stringify(one) === JSON.stringify(other);
 }
 
 function isSameMap(

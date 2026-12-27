@@ -10,6 +10,7 @@ import {
   type SentEntry,
 } from "./parse/entries.ts";
 import { joinPhrases } from "./phrases.ts";
+import { isSameEntry } from "./same.ts";
 import { joinSaves } from "./saves.ts";
 
 /** So many entries one Learner can have. */
@@ -57,7 +58,7 @@ export function exchangeProgress(
       continue;
     }
     taken.add(name);
-    if (held !== undefined && JSON.stringify(held) === JSON.stringify(joined)) continue;
+    if (held !== undefined && isSameEntry(held, joined)) continue;
     entries.set(name, joined);
     isChanged = true;
   }

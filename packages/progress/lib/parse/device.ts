@@ -16,7 +16,9 @@ const recordSchema = z.object({
 export function parseProgressAnswer(body: string): DeviceAnswer | undefined {
   try {
     const { version, refused, isFull, entries, others } = answerSchema.parse(JSON.parse(body));
-    return { version, refused, isFull, ...readEntries([...entries, ...others]) };
+    const read = readEntries(entries);
+    const readByServer = new Set([...read.entries.keys(), ...read.others.keys()]);
+    return { version, refused, isFull, readByServer, ...readEntries([...entries, ...others]) };
   } catch {
     return undefined;
   }

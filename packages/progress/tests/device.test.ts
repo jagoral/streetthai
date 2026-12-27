@@ -83,6 +83,21 @@ const facts = oneof(
     }),
   }),
   record({ kind: constantFrom("mark" as const), id: ids }),
+  record({
+    kind: constantFrom("save" as const),
+    id: ids,
+    phraseId: constantFrom("hello"),
+    savedAt: constantFrom("2026-12-26T08:00:00.000Z"),
+    isRemoved: boolean(),
+  }),
+  record({
+    kind: constantFrom("offer" as const),
+    day: days,
+    area: ids,
+    lines: array(ids, { maxLength: 2 }),
+    until: ids,
+    passed: array(ids, { maxLength: 2 }),
+  }),
   record({ kind: constantFrom("choice" as const), id: ids, value: constantFrom("a", "b") }),
 );
 const steps = array(
@@ -93,7 +108,31 @@ const steps = array(
   { maxLength: 30, size: "max" },
 );
 
+/** The same fact with its fields in the opposite order. */
+const turned = <Fact extends DeviceFact>(fact: Fact): Fact => ({
+  ...Object.fromEntries(Object.entries(fact).toReversed()),
+  ...fact,
+});
+
 describe("two devices of one account", () => {
+  test("a fact that is noted again after a restart is not new, whatever the order of its fields", () => {
+    assert(
+      property(array(facts, { maxLength: 12, size: "max" }), (noted) => {
+        const server = new Server();
+        const lasting = noted.filter(({ kind }) => kind !== "choice");
+        const first = noteFacts(newDeviceRecord("phone"), lasting.map(turned), today);
+        const before = reopened(exchange(server, first));
+
+        expect(noteFacts(before, lasting, today)).toBe(before);
+        expect(noteFacts(before, lasting.map(turned), today)).toBe(before);
+        const { version } = server.account;
+        server.answer(nextRequest(first));
+        expect(server.account.version).toBe(version);
+      }),
+      { seed: 80, numRuns: 1_000 },
+    );
+  });
+
   test("end with the same progress, and nothing that one of them noted is missing", () => {
     assert(
       property(steps, (walk) => {
@@ -219,6 +258,56 @@ describe("an older version of the app beside a newer one", () => {
     expect([one, other].map(isConfirmed)).toEqual([false, false]);
   });
 
+  test("an entry that a rolled-back server refuses goes on waiting, although it names what it holds", () => {
+    const server = new Server();
+    server.account = {
+      version: 1,
+      entries: new Map(),
+      others: new Map([["phrase:hello", newerPhrase]]),
+    };
+    const device = noteFacts(newDeviceRecord("phone"), [heard("hello", true)], today);
+
+    const after = exchange(server, exchange(server, device));
+
+    expect(isConfirmed(after)).toBe(false);
+    expect(after.waiting).toEqual(["phrase:hello"]);
+    expect(after.entries.get("phrase:hello")).toMatchObject({ isBuilt: true });
+  });
+
+  test("it also waits in an app that can read what the server cannot", () => {
+    const device = noteFacts(newDeviceRecord("phone"), [heard("hello", true)], today);
+    const { entries } = nextRequest(device);
+    const answer = parseProgressAnswer(
+      JSON.stringify({
+        version: 1,
+        entries: [],
+        others: [phraseEntry("hello")],
+        refused: 1,
+        isFull: false,
+      }),
+    );
+    if (answer === undefined) throw new RangeError("no answer");
+
+    const after = receiveAnswer(device, entries, answer, today);
+
+    expect(after.waiting).toEqual(["phrase:hello"]);
+    expect(after.entries.get("phrase:hello")).toMatchObject({ isBuilt: true });
+  });
+
+  test("what a newer server took no longer waits, also when this version cannot read the result", () => {
+    const device = noteFacts(newDeviceRecord("phone"), [heard("hello")], today);
+
+    const after = receiveAnswer(
+      device,
+      nextRequest(device).entries,
+      answerWith(newerPhrase),
+      today,
+    );
+
+    expect(isConfirmed(after)).toBe(true);
+    expect([...after.others.values()]).toEqual([newerPhrase]);
+  });
+
   test("a new field that an older server does not know is refused and waits", () => {
     const server = new Server();
     const request = parseProgressRequest(JSON.stringify({ since: null, entries: [newerPhrase] }));
@@ -246,18 +335,28 @@ describe("an older version of the app beside a newer one", () => {
         server.account = {
           version: 1,
           entries: new Map(),
-          others: new Map([["star:far", { kind: "star", id: "far" }]]),
+          others: new Map<string, unknown>([
+            ["star:far", { kind: "star", id: "far" }],
+            ["phrase:one", { ...phraseEntry("one"), isLoved: true }],
+          ]),
         };
         let device = newDeviceRecord("phone");
         const stars: string[] = [];
+        let isOneNoted = false;
+        let isOneBuilt = false;
         for (const [at, { what }] of walk.entries()) {
           if (moments.includes(at)) {
             stars.push(`star-${at}`);
             const text = notedByNewer(device, { kind: "star", id: `star-${at}` });
             device = parseDeviceRecord(text) ?? newDeviceRecord("lost");
           }
-          if (typeof what === "object") device = noteFacts(device, [what], today);
-          else if (what === "exchange") device = exchange(server, device);
+          if (typeof what === "object") {
+            device = noteFacts(device, [what], today);
+            if (what.kind === "phrase" && what.id === "one") {
+              isOneNoted = true;
+              isOneBuilt ||= what.isBuilt;
+            }
+          } else if (what === "exchange") device = exchange(server, device);
           else if (what === "lost answer") server.answer(nextRequest(device));
           else device = reopened(device);
         }
@@ -269,7 +368,9 @@ describe("an older version of the app beside a newer one", () => {
           expect(waiting).toContain(`star:${id}`);
         }
         expect(entries).toContainEqual({ kind: "star", id: "far" });
-        expect(isConfirmed(device)).toBe(stars.length === 0);
+        expect(isConfirmed(device)).toBe(stars.length === 0 && !isOneNoted);
+        const one = device.entries.get("phrase:one") ?? { isBuilt: isOneBuilt };
+        expect(one).toMatchObject({ isBuilt: isOneBuilt });
       }),
       { seed: 79, numRuns: 1_000 },
     );
