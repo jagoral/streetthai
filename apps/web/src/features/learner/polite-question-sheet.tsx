@@ -16,7 +16,7 @@ import {
   BottomSheetDescription,
   BottomSheetTitle,
 } from "../../components/ui/bottom-sheet.tsx";
-import { ModalBackdrop } from "../../components/ui/modal-backdrop.tsx";
+import { DesktopWindow } from "../../components/ui/desktop-window.tsx";
 import { useIsDesktop } from "../../stage/stage-window.ts";
 import { WordRow } from "../../stage/stage-words.tsx";
 import { wordPart } from "../phrases/word-part.ts";
@@ -62,24 +62,20 @@ export function PoliteQuestionSheet({ open, audio, content, onChoose }: PoliteQu
       </BottomSheet>
     );
   return (
-    <Dialog.Root open={open}>
-      <Dialog.Portal>
-        <ModalBackdrop />
-        <Dialog.Popup
-          initialFocus={heading}
-          finalFocus={ownLine}
-          className="fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-2rem)] w-130 flex-col overflow-y-auto overscroll-contain rounded-[1.9375rem] bg-popover px-8 pt-7 pb-8 text-popover-foreground shadow-[0_-16px_48px_#112d4e29] transition-[opacity,scale] duration-200 ease-settle data-ending-style:scale-97 data-ending-style:opacity-0 data-starting-style:scale-97 data-starting-style:opacity-0 motion-reduce:scale-100! dark:shadow-[inset_0_1px_0_#ffffff24,0_-20px_60px_#000000a6] forced-colors:border"
-        >
-          <Dialog.Title ref={heading} tabIndex={-1} className="text-ui-heading outline-none">
-            {title}
-          </Dialog.Title>
-          <Dialog.Description className="pt-1.5 text-ui-md leading-6 text-muted-foreground">
-            <WhyPoliteWord />
-          </Dialog.Description>
-          {cards}
-        </Dialog.Popup>
-      </Dialog.Portal>
-    </Dialog.Root>
+    <DesktopWindow
+      open={open}
+      initialFocus={heading}
+      finalFocus={ownLine}
+      className="px-8 pt-7 pb-8"
+    >
+      <Dialog.Title ref={heading} tabIndex={-1} className="text-ui-heading outline-none">
+        {title}
+      </Dialog.Title>
+      <Dialog.Description className="pt-1.5 text-ui-md leading-6 text-muted-foreground">
+        <WhyPoliteWord />
+      </Dialog.Description>
+      {cards}
+    </DesktopWindow>
   );
 }
 
