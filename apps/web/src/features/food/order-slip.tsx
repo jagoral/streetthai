@@ -188,6 +188,7 @@ function LineName({ says, canPlay, isPhone, onPress }: LineNameProps) {
     <button
       type="button"
       aria-label={`Play: ${says}`}
+      data-practice=""
       onMouseDown={keepFocus}
       onClick={onPress}
       className={cn(

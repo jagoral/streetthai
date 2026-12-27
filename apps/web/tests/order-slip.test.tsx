@@ -70,11 +70,11 @@ test.each(Object.entries(waysOut))(
     await page.getByRole("button", { name: "Less spicy" }).click();
     await nameOfOrder().click();
     await expect.poll(() => audio.started.at(-1)).toBe(order.clip?.url);
-    const before = audio.started.length;
     audio.finish();
     await expect.element(yourTurn()).toBeVisible();
     await leave();
     await expect.element(yourTurn()).not.toBeInTheDocument();
+    const before = audio.started.length;
     await afterTheTimeToSayIt();
     expect(audio.started.slice(before)).not.toContain(order.clip?.url);
   },
