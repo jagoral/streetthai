@@ -452,6 +452,63 @@
       }
     },
     {
+      "id": "word-sing",
+      "status": "generated",
+      "meaning": "sing",
+      "lines": {
+        "male": {
+          "thai": "ร้องเพลง",
+          "syllables": [
+            {
+              "soundSpelling": "rɔ́ɔng",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pleeng",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sing", "song"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time-activities/word-sing-male-5a78f9e1ba5b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.42],
+              "ends": [0.38, 0.86],
+              "length": 0.99
+            }
+          }
+        },
+        "female": {
+          "thai": "ร้องเพลง",
+          "syllables": [
+            {
+              "soundSpelling": "rɔ́ɔng",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pleeng",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sing", "song"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time-activities/word-sing-female-92bfe41e52e6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.46],
+              "ends": [0.46, 1.04],
+              "length": 1.18
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "word-football",
       "status": "generated",
       "meaning": "play football",
@@ -1207,63 +1264,6 @@
               "starts": [0.14, 0.48],
               "ends": [0.48, 0.98],
               "length": 1.12
-            }
-          }
-        }
-      }
-    },
-    {
-      "id": "word-sing",
-      "status": "generated",
-      "meaning": "sing",
-      "lines": {
-        "male": {
-          "thai": "ร้องเพลง",
-          "syllables": [
-            {
-              "soundSpelling": "rɔ́ɔng",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "pleeng",
-              "tone": "mid",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["sing", "song"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/free-time-activities/word-sing-male-5a78f9e1ba5b.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.42],
-              "ends": [0.38, 0.86],
-              "length": 0.99
-            }
-          }
-        },
-        "female": {
-          "thai": "ร้องเพลง",
-          "syllables": [
-            {
-              "soundSpelling": "rɔ́ɔng",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "pleeng",
-              "tone": "mid",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["sing", "song"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/free-time-activities/word-sing-female-92bfe41e52e6.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.46],
-              "ends": [0.46, 1.04],
-              "length": 1.18
             }
           }
         }

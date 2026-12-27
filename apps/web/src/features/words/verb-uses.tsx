@@ -1,6 +1,7 @@
 import {
   lineWords,
   type ContentCatalog,
+  type LineWord,
   type VerbUse,
   type Voice,
   type WholeWordSet,
@@ -11,14 +12,14 @@ import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { useVoiced } from "../../components/device-marks.tsx";
 import { ClipError } from "../../components/play-button.tsx";
 import { toneText } from "../../components/tone-syllables.tsx";
-import { cn } from "../../lib/utils.ts";
 import { ignoreHeldKey, keepFocus } from "../../stage/stage-keys.ts";
-import { hasVerbUses, rowLabel } from "./set-words.ts";
+import { meaningOf } from "../phrases/word-meanings.ts";
+import { hasVerbUses, keepWordWhole, rowLabel } from "./set-words.ts";
 
-/** The uses of each verb of a set, by the id of its word. */
+/** The lines of each verb or hobby of a set, by the id of its word. */
 export type UsesOfVerbs = ReadonlyMap<string, readonly VerbUse[]>;
 
-/** The uses of the verbs of a set once they are here. Without them the words work as they always do. */
+/** The uses of the verbs of a set once they are here, or none when they did not load. */
 export function useVerbUses(
   { getVerbUses }: Pick<ContentCatalog, "getVerbUses">,
   { id, words }: Pick<WholeWordSet, "id" | "words">,
@@ -31,7 +32,9 @@ export function useVerbUses(
       (uses) => {
         if (isCurrent) setLoaded({ setId: id, uses: new Map(uses) });
       },
-      () => {},
+      () => {
+        if (isCurrent) setLoaded({ setId: id, uses: new Map() });
+      },
     );
     return () => {
       isCurrent = false;
@@ -41,6 +44,8 @@ export function useVerbUses(
 }
 
 export interface VerbUsesProps {
+  /** Whether a Word Meaning stands under each word of a line. */
+  hasMeanings: boolean;
   /** The English of the verb. */
   meaning: string;
   uses: readonly VerbUse[];
@@ -51,8 +56,9 @@ export interface VerbUsesProps {
 }
 
 /**
- * How people use a verb: up to three short lines under its picture, with the verb marked in each, so that one
- * sees that it never changes. A tap plays a line once, and a second tap stops it.
+ * How people use a verb, or say whether they like a hobby: up to three short lines, with the words of the
+ * card marked in each, so that one sees that they never change. A tap plays a line once, and a second tap
+ * stops it.
  */
 export function VerbUses({ meaning, uses, ...line }: VerbUsesProps) {
   if (uses.length === 0) return null;
@@ -78,16 +84,17 @@ export function LineSign({ isPlaying }: LineSignProps) {
   );
 }
 
-interface VerbLineProps extends Pick<VerbUsesProps, "voice" | "audio" | "onPlay"> {
+interface VerbLineProps extends Pick<VerbUsesProps, "hasMeanings" | "voice" | "audio" | "onPlay"> {
   use: VerbUse;
 }
 
-function VerbLine({ use, voice, audio, onPlay }: VerbLineProps) {
+function VerbLine({ use, hasMeanings, voice, audio, onPlay }: VerbLineProps) {
   const errorId = useId();
   const voiced = useVoiced();
-  const { verbAt } = use;
   const meaning = asSentence(use.meaning);
   const line = use.lines[voice];
+  const words = lineWords(line);
+  const end = use.verbAt + use.verbLength;
   const playback = useClipPlayback({ audio, url: line.clip?.url });
   const isPlaying = playback.status === "playing";
   return (
@@ -108,20 +115,14 @@ function VerbLine({ use, voice, audio, onPlay }: VerbLineProps) {
       >
         <span className="min-w-0 flex-1">
           <span className="block text-ui-md">{meaning}</span>
-          <span className="verb-use-line">
-            {lineWords(line).map(({ syllables }, index) => (
-              <span key={index}>
-                {index > 0 && " "}
-                <span className={cn(index === verbAt && "verb-use-verb")}>
-                  {syllables.map(({ soundSpelling, tone, joinsNext }, at) => (
-                    <span key={at} className={toneText[tone]}>
-                      {soundSpelling}
-                      {joinsNext && <span className="text-muted-foreground">-</span>}
-                    </span>
-                  ))}
-                </span>
-              </span>
-            ))}
+          <span data-glossed={hasMeanings || undefined} className="verb-use-line">
+            <Words words={words.slice(0, use.verbAt)} hasMeanings={hasMeanings} />
+            {use.verbAt > 0 && " "}
+            <span className="verb-use-verb">
+              <Words words={words.slice(use.verbAt, end)} hasMeanings={hasMeanings} />
+            </span>
+            {end < words.length && " "}
+            <Words words={words.slice(end)} hasMeanings={hasMeanings} />
           </span>
         </span>
         <LineSign isPlaying={isPlaying} />
@@ -131,6 +132,29 @@ function VerbLine({ use, voice, audio, onPlay }: VerbLineProps) {
       </div>
     </li>
   );
+}
+
+interface WordsProps {
+  words: readonly LineWord[];
+  hasMeanings: boolean;
+}
+
+/** Some words of a line, each syllable in the colour of its tone, with the Word Meanings under them if they show. */
+function Words({ words, hasMeanings }: WordsProps) {
+  return words.map((word, index) => (
+    <span key={word.from} className="verb-use-word">
+      {!hasMeanings && index > 0 && " "}
+      <span>
+        {word.syllables.map(({ soundSpelling, tone, joinsNext }, at) => (
+          <span key={at} className={toneText[tone]}>
+            {soundSpelling}
+            {joinsNext && <span className="text-muted-foreground">{keepWordWhole("-")}</span>}
+          </span>
+        ))}
+      </span>
+      {hasMeanings && <span className="verb-use-meaning">{meaningOf(word)}</span>}
+    </span>
+  ));
 }
 
 /** A line that no phrase has is stored like a word, without the full stop. */

@@ -119,7 +119,7 @@ A short line that a **Learner** says right after the order to have a dish cooked
 _Avoid_: customisation, modifier, option
 
 **Verb Use**:
-One of the two or three short lines under a verb of a **Word Set** that show how people use it, such as "Have you eaten yet?" under "eat".
+One of the two or three short lines under a verb or a hobby of a **Word Set** that show how people use it, such as "Have you eaten yet?" under "eat" and "I like going to the sea." under "go to the sea".
 _Avoid_: example sentence, conjugation, usage
 
 **Audio Clip**:

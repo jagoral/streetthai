@@ -46,6 +46,7 @@ export const hobbyUses: Readonly<Record<string, readonly VerbUseSource[]>> = {
     notReally("series", "watching series"),
     asks("series", "Do you like watching series?", "like, watch, series, and the question word"),
   ],
+  "word-sing": [likes("singing", "singing"), notReally("singing", "singing")],
   "word-football": [
     likes("football", "playing football"),
     notReally("football", "playing football"),
@@ -93,7 +94,6 @@ export const hobbyUses: Readonly<Record<string, readonly VerbUseSource[]>> = {
   ],
   "word-reading": [likes("reading", "reading"), notReally("reading", "reading")],
   "word-taking-photos": [likes("photos", "taking photos"), notReally("photos", "taking photos")],
-  "word-sing": [likes("singing", "singing"), notReally("singing", "singing")],
 };
 
 /** The lines that are recorded for the hobbies alone. The app shows none of them before they have sound. */
