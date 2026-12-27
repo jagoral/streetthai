@@ -621,7 +621,12 @@ function wrongAnswer(opened: Opened): string {
   if (hasButton("What you do")) return "What you do";
   if (hasButton("It will rain")) return "You are good";
   if (hasButton("A bag")) return says(lines.isLessSweet) ? "A bag" : "Less sugar";
-  return `${priceThatSounds(opened).baht === 20 ? 50 : 20} baht`;
+  const right = `${priceThatSounds(opened).baht} baht`;
+  return (
+    buttons()
+      .map(nameOf)
+      .find((name) => name.endsWith(" baht") && name !== right) ?? right
+  );
 }
 
 const goals = [

@@ -171,11 +171,10 @@ describe("the talk", () => {
       }),
       seeded,
     );
-    expect([...costs].toSorted()).toEqual([
-      "mango-smoothie 50",
-      "thai-iced-tea 20",
-      "thai-iced-tea 30",
-    ]);
+    const possible = drinks.flatMap(({ slug, baht }) =>
+      talk.prices.filter((one) => baht.includes(one.baht)).map((one) => `${slug} ${one.baht}`),
+    );
+    expect([...costs].toSorted()).toEqual(possible.toSorted());
   });
 
   test("comes to its end from every decision, and the dashes know its length at the end", () => {
@@ -217,7 +216,8 @@ describe("the talk", () => {
   test("once more prices are recorded, a later smoothie has its three to hear, and the first talk keeps to those it showed", () => {
     const [cheapest] = talk.prices;
     const more = [60, 70].map((baht) => ({ ...cheapest, baht }));
-    const prices: StallTalk["prices"] = [...talk.prices, ...more];
+    const [, ...others] = talk.prices.filter(({ baht }) => baht <= 50);
+    const prices: StallTalk["prices"] = [cheapest, ...others, ...more];
     const costs = [undefined, last].flatMap((before) =>
       [0.1, 0.5, 0.9].map((number) => {
         const { turns } = played({

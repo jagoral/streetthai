@@ -16,7 +16,7 @@ import { dish, pack, phraseCard } from "./builders.ts";
 const passed = { passed: true, reviewer: "TFL reviewer", date: "2026-12-01" };
 
 describe("the talk at the drinks stall", () => {
-  test("has its lines and three prices in the library, each in both voices with every Word Meaning", async () => {
+  test("has its lines and at least three prices in the library, each in both voices with every Word Meaning", async () => {
     const talk = await createContentCatalog("user-testing", committedLibrary).getStallTalk();
     expect(Object.values(talk?.lines ?? {}).map(({ meaning }) => meaning)).toEqual([
       "Less sweet, please.",
@@ -57,11 +57,16 @@ describe("the talk at the drinks stall", () => {
       "I'll speak slower.",
     ]);
     const prices = talk?.prices ?? [];
-    expect(prices.map((price) => [price.baht, price.card.meaning])).toEqual([
+    const recorded = prices.map((price) => [price.baht, price.card.meaning]);
+    expect(recorded.slice(0, 3)).toEqual([
       [20, "Twenty baht."],
       [30, "Thirty baht."],
       [50, "Fifty baht."],
     ]);
+    expect([
+      [60, "Sixty baht."],
+      [70, "Seventy baht."],
+    ]).toEqual(expect.arrayContaining(recorded.slice(3)));
     const drinks = talk?.drinks ?? [];
     expect(drinks.map(({ slug, card: { meaning } }) => [slug, meaning])).toEqual([
       ["thai-iced-tea", "One Thai iced tea, please."],
@@ -110,6 +115,11 @@ describe("the talk at the drinks stall", () => {
     expect(talk?.others.thanks.map(({ id }) => id)).toEqual(["takeaway", "how-much", "no-bag"]);
   });
 
+  test("takes each price once its line is recorded", async () => {
+    expect(await bahtOf({ without: ["one-coconut"] })).toEqual([20, 30, 50, 70]);
+    expect(await bahtOf({})).toEqual([20, 30, 50, 60, 70]);
+  });
+
   test("finds the seller's lines wherever they stand among the replies", async () => {
     expect((await catalogOf({ isTurned: true }).getStallTalk())?.lines.gotIt.meaning).toBe(
       "Sure, got it.",
@@ -117,8 +127,8 @@ describe("the talk at the drinks stall", () => {
   });
 
   test.each([
-    ["a phrase of the Learner is missing", { without: "can-i-pay-by-card" }],
-    ["a phrase with a price is missing", { without: "one-mat" }],
+    ["a phrase of the Learner is missing", { without: ["can-i-pay-by-card"] }],
+    ["a drink has no recorded price", { unpriced: true }],
     ["a phrase is a placeholder", { placeholder: "how-much" }],
     ["a drink is missing", { withoutDrink: "mango-smoothie" }],
     ["a line has a clip of one voice only", { silent: "thank-you" }],
@@ -141,8 +151,14 @@ describe("the talk at the drinks stall", () => {
   });
 });
 
+async function bahtOf(setup: Setup): Promise<readonly number[] | undefined> {
+  return (await catalogOf(setup).getStallTalk())?.prices.map(({ baht }) => baht);
+}
+
 interface Setup {
-  readonly without?: string;
+  readonly without?: readonly string[];
+  /** Whether the library lacks every price of the smoothie. */
+  readonly unpriced?: boolean;
   readonly withoutDrink?: string;
   readonly placeholder?: string;
   readonly silent?: string;
@@ -157,8 +173,9 @@ const replies = {
   "how-much": ["Twenty baht.", "Which one?"],
   "thank-you": ["Come again!", "Thank you!"],
   "speak-slowly": ["I'll speak slower.", "Sure."],
-  "sorry-what": ["It's one hundred baht.", "Where are you going?"],
+  "sorry-what": ["Seventy baht.", "Where are you going?"],
   "check-bill": ["Thirty baht.", "Just a moment, please."],
+  "one-coconut": ["Sixty baht.", "Would you like it cold?"],
   "one-mat": ["Fifty baht.", "Would you like an umbrella too?"],
   "less-sweet": ["Sure, got it.", "How sweet, in percent?"],
   "no-bag": ["Sure, okay.", "Would you like a receipt?"],
@@ -212,7 +229,7 @@ function catalogOf({ checked = [], mode = "user-testing", ...setup }: Setup = {}
     ],
     ["street-food", ["same-again"]],
     ["shopping", ["take-two", "have-sunscreen"]],
-    ["sea", ["one-mat"]],
+    ["sea", ["one-mat", "one-coconut"]],
     ["food", []],
   ] as const;
   return createContentCatalog(
@@ -229,7 +246,9 @@ function catalogOf({ checked = [], mode = "user-testing", ...setup }: Setup = {}
                     .filter((slug) => slug !== setup.withoutDrink)
                     .map((slug) => ({ ...dish(), slug, sentences: spoken }))
                 : [],
-            phrases: ids.filter((one) => one !== setup.without).map((one) => card(one, setup)),
+            phrases: ids
+              .filter((one) => setup.without?.includes(one) !== true)
+              .map((one) => card(one, setup)),
             ...(checked.includes(id) ? { spotCheck: passed } : {}),
           }),
         ),
@@ -239,8 +258,12 @@ function catalogOf({ checked = [], mode = "user-testing", ...setup }: Setup = {}
   );
 }
 
-function card(id: keyof typeof replies, { placeholder, silent, isTurned = false }: Setup) {
-  const meanings = isTurned ? replies[id].toReversed() : replies[id];
+function card(
+  id: keyof typeof replies,
+  { placeholder, silent, unpriced = false, isTurned = false }: Setup,
+) {
+  const known = replies[id].filter((one) => !unpriced || !/^(Fifty|Sixty|Seventy) /.test(one));
+  const meanings = isTurned ? known.toReversed() : known;
   return {
     ...phraseCard({ status: id === placeholder ? "placeholder" : "generated" }),
     id,

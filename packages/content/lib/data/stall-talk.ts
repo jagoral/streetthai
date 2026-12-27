@@ -87,6 +87,8 @@ export const stallPrices = [
   { baht: 20, to: "how-much", meaning: "Twenty baht." },
   { baht: 30, to: "check-bill", meaning: "Thirty baht." },
   { baht: 50, to: "one-mat", meaning: "Fifty baht." },
+  { baht: 60, to: "one-coconut", meaning: "Sixty baht." },
+  { baht: 70, to: "sorry-what", meaning: "Seventy baht." },
 ] as const;
 
 /**
