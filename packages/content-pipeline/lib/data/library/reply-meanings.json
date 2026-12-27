@@ -629,6 +629,11 @@
     "wordMeanings": ["right", "make", "myself"],
     "date": "2026-12-25"
   },
+  "2c6de43c672cc3ba0c05c1e6b1da1a592eaf41ff72da01ea23a0df1148bc8fc3": {
+    "thai": "ผักเหลือแค่นี้ครับ",
+    "wordMeanings": ["vegetables", "remaining", "only", "this"],
+    "date": "2026-12-27"
+  },
   "2c8497edd860b8188c55c1c6b5b41a001d7a011d0fd200b28915824225390551": {
     "thai": "สีเดียวกันไหมครับ",
     "wordMeanings": ["colour", "the same", "or not?"],
@@ -1874,6 +1879,11 @@
     "wordMeanings": ["is at", "floor", "two"],
     "date": "2026-12-25"
   },
+  "7ffef321927351294060a2701fe8a143f1080d245736f2d82b8f1a95f528e05c": {
+    "thai": "เพิ่มห้าบาทนะครับ",
+    "wordMeanings": ["add", "five", "baht", "okay?"],
+    "date": "2026-12-27"
+  },
   "80784fba47a5043c3a668dadedc2b8593cefd7468bb72ff79835e736df46772e": {
     "thai": "สวัสดี เข้ามาเลยครับ",
     "wordMeanings": ["hello", "enter", "come", "really"],
@@ -2324,6 +2334,11 @@
     "thai": "ใส่พริกไทยได้ไหมครับ",
     "wordMeanings": ["put in", "pepper", "can", "or not?"],
     "date": "2026-12-25"
+  },
+  "977f42cc58db2e524b5a6d27fa273739b38e961294db5766795ef0e8887bf3b7": {
+    "thai": "อันนี้ทำไว้แล้วครับ",
+    "wordMeanings": ["thing", "this", "make", "in advance", "already"],
+    "date": "2026-12-27"
   },
   "981683a984c79656b5c88f38baae574c501e73c8d2ab9d2ebf3ff0285cc42fa4": {
     "thai": "ถ่ายรูปกันครับ",

@@ -99,6 +99,11 @@ export function packTopic(
   };
 }
 
+/** The part of its pack a card belongs in. A published word that the map makes a phrase stays a word until the phrase is recorded. */
+export function kindInPack({ kind }: Topic["items"][number], card: LibraryCard): string {
+  return kind === "phrase" && isWord(card) ? "word" : kind;
+}
+
 /** What a Word Set says about itself in its pack. */
 export function packWordSet({ title, wordSet }: Topic): PackWordSet | undefined {
   return wordSet === undefined ? undefined : { title, ...wordSet };
@@ -232,13 +237,14 @@ function refreshedPack(topic: Topic, { library, cards }: Published): StudioPack 
   const { decisions, aiApprovals, published } = library;
   const own = topic.items.flatMap((item) => {
     const card = cards.get(item.id);
-    const { id, kind } = item;
-    return card === undefined ? [] : [{ id, kind, card: described(card, item) }];
+    if (card === undefined) return [];
+    return [{ id: item.id, kind: kindInPack(item, card), card: described(card, item) }];
   });
   if (own.length === 0) return undefined;
   const ofKind = (wanted: string) =>
     own.filter(({ kind }) => kind === wanted).map(({ card }) => card);
   const held = new Set(own.map(({ id }) => id));
+  const phrases = new Set(own.flatMap(({ kind, id }) => (kind === "phrase" ? [id] : [])));
   const sources = published.filter((pack) => cardsOf(pack).some(([id]) => held.has(id)));
   const buildUps = published.flatMap((pack) => pack.buildUps);
   const isWhole = topic.items.every(({ id }) => {
@@ -254,7 +260,7 @@ function refreshedPack(topic: Topic, { library, cards }: Published): StudioPack 
     automatedChecksPassed: sources.every(({ automatedChecksPassed }) => automatedChecksPassed),
     spotCheck: null,
     isWhole: isWhole || published.some(({ id, isWhole: was }) => id === topic.id && was),
-    topic: packTopic(topic, held, cards),
+    topic: packTopic(topic, phrases, cards),
     wordSet: packWordSet(topic),
     phrases: ofKind("phrase"),
     prices: ofKind("price"),

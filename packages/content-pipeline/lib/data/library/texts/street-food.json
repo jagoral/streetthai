@@ -1,4 +1,8 @@
 {
+  "boiled-egg": {
+    "meaning": "A boiled egg, please.",
+    "line": "เอา=ao:m=take ไข่ต้ม=kài:l-dtôm:f=boiled_egg *"
+  },
   "build-want": {
     "meaning": "want to",
     "line": "อยาก=yàak:l=want_to"
@@ -40,6 +44,10 @@
         "line": "รับ=ráp:h อะไร=à:l-rai:m ดี=dii:m *"
       }
     ]
+  },
+  "chicken-breast": {
+    "meaning": "Chicken breast, please.",
+    "line": "เอา=ao:m=take อกไก่=òk:l-gài:l=chicken_breast *"
   },
   "didnt-order-this": {
     "meaning": "Excuse me, I didn't order this.",
@@ -166,7 +174,20 @@
   },
   "less-oil": {
     "meaning": "A bit less oil, please.",
-    "line": "น้ำมัน=nám:h-man:m=oil น้อย=nɔ́ɔi:h=not_much หน่อย=nɔ̀i:l=a_little *"
+    "tip": "Say it when you order, before the cook starts.",
+    "line": "น้ำมัน=nám:h-man:m=oil น้อย=nɔ́ɔi:h=not_much หน่อย=nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "Sure.",
+        "question": false,
+        "line": "ได้=dâai:f *"
+      },
+      {
+        "meaning": "This one's already made.",
+        "question": false,
+        "line": "อัน=an:m นี้=níi:h ทำ=tam:m ไว้=wái:h แล้ว=lɛ́ɛo:h *"
+      }
+    ]
   },
   "less-rice": {
     "meaning": "A bit less rice, please.",
@@ -228,7 +249,20 @@
   },
   "more-vegetables": {
     "meaning": "Lots of vegetables, please.",
-    "line": "ขอ=kɔ̌ɔ:r=may_I_have ผัก=pàk:l=vegetables เยอะ=yə́:h=a_lot ๆ=yə́:h=a_lot _ *"
+    "tip": "A little more is often free. A lot more can cost a little extra.",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have ผัก=pàk:l=vegetables เยอะ=yə́:h=a_lot ๆ=yə́:h=a_lot _ *",
+    "replies": [
+      {
+        "meaning": "It's five baht more, OK?",
+        "question": true,
+        "line": "เพิ่ม=pə̂əm:f ห้า=hâa:f บาท=bàat:l นะ=ná:h *"
+      },
+      {
+        "meaning": "This is all we have left.",
+        "question": false,
+        "line": "ผัก=pàk:l เหลือ=lʉ̌a:r แค่=kɛ̂ɛ:f นี้=níi:h *"
+      }
+    ]
   },
   "no-coriander": {
     "meaning": "No coriander, please.",
@@ -247,9 +281,17 @@
       }
     ]
   },
+  "no-fat": {
+    "meaning": "No fat, please.",
+    "line": "ไม่=mâi:f=not เอา=ao:m=take มัน=man:m=fat *"
+  },
   "no-pepper": {
     "meaning": "No pepper, please.",
     "line": "ไม่=mâi:f=not ใส่=sài:l=put_in พริกไทย=prík:h-tai:m=pepper *"
+  },
+  "no-rice": {
+    "meaning": "No rice, please.",
+    "line": "ไม่=mâi:f=not เอา=ao:m=take ข้าว=kâao:f=rice *"
   },
   "no-skin": {
     "meaning": "No skin, please.",
