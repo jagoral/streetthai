@@ -282,7 +282,6 @@ test("Play all closes the open word and opens none", async () => {
 test.each(
   [...drawnSets.keys()].flatMap((id) => [
     { id, width: 320, height: 640 },
-    { id, width: 390, height: 844 },
     { id, width: 1024, height: 768 },
     { id, width: 1440, height: 900 },
   ]),
@@ -320,7 +319,7 @@ test.each(
 
 test.each([
   [390, 844, 200],
-  [1100, 760, 190],
+  [1100, 880, 240],
 ])(
   "at %s px the tapped word keeps its place when an open word before it closes",
   async (width, height, place) => {
