@@ -237,6 +237,27 @@ test("somebody who repeats everything goes through all of it", async () => {
   await expect.poll(app.address).toBe(`/phrases/${all[at + 1]}`);
 });
 
+test("somebody who hears every old phrase again and the new ones sees that the day is done, also after a visit elsewhere", async () => {
+  const old = course.slice(0, 2);
+  const app = await openHome(old);
+  await wayOn().click();
+  await hear(app);
+  await page.getByRole("button", { name: "Next phrase" }).click();
+  await expect.element(title()).toHaveTextContent(meaningOf(old[1]));
+  await hear(app);
+  await page.getByRole("button", { name: "New phrases" }).click();
+  for (const id of course.slice(2, 5)) {
+    await expect.element(title()).toHaveTextContent(meaningOf(id));
+    await hear(app);
+    await page.getByRole("link", { name: id === course[4] ? "Finish" : "Next phrase" }).click();
+  }
+  const heading = page.getByRole("heading", { level: 2, name: "That is all for today" });
+  await expect.element(heading).toBeVisible();
+  await app.router.navigate({ to: "/phrases" });
+  await app.router.navigate({ to: "/" });
+  await expect.element(heading).toBeVisible();
+});
+
 test("on the first day the last phrase of a Scene leads on as always", async () => {
   const app = await openHome(met, 0);
   await page.getByRole("link", { name: /^Continue: / }).click();
