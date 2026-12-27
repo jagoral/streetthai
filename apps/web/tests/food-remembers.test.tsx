@@ -102,7 +102,7 @@ test("a dish without a sentence for it says that a wish for every dish is not in
 
 test("a wish that would sound like a diet is not offered for every dish", async () => {
   await openDish("Pad Thai");
-  await wish("No sugar").click();
+  await wish("No extra sugar").click();
   await expect.element(page.getByText(/^The sauce is usually made in advance/)).toBeInTheDocument();
   await expect.element(page.getByRole("checkbox")).not.toBeInTheDocument();
 });
@@ -182,6 +182,25 @@ test.each([
     expect(popup.scrollHeight).toBeLessThanOrEqual(popup.clientHeight);
   },
 );
+
+test.each([
+  [360, 740],
+  [390, 844],
+])("at %i x %i the wishes of every dish stand in two rows at most", async (width, height) => {
+  await page.viewport(width, height);
+  const { dishes } = await todaysCatalog.loadLists();
+  const { router } = await mountApp("/food", { content });
+  const rows: Record<string, number> = {};
+  for (const { slug, name } of dishes) {
+    if ((await todaysCatalog.getOrderChanges(slug)).length === 0) continue;
+    await router.navigate({ to: "/food/$slug", params: { slug } });
+    await expect.element(page.getByRole("heading", { name, level: 1 })).toBeVisible();
+    const wishes = page.getByRole("group", { name: "Change your order" }).getByRole("button");
+    rows[slug] = new Set(wishes.elements().map((one) => one.getBoundingClientRect().top)).size;
+  }
+  expect(Object.keys(rows).length).toBeGreaterThan(15);
+  expect(Object.entries(rows).filter(([, count]) => count > 2)).toEqual([]);
+});
 
 test("on a laptop the line of a new wish comes into sight", async () => {
   await page.viewport(1280, 720);

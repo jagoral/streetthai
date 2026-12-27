@@ -126,7 +126,7 @@ export function EveryDishTick({
       <svg
         aria-hidden="true"
         viewBox="0 0 24 24"
-        className="pointer-events-none absolute left-2.25 z-1 size-4 text-(--tick-paper,#fff) opacity-0 peer-checked:opacity-100"
+        className="pointer-events-none absolute z-1 ml-0.75 size-4 text-(--tick-paper,#fff) opacity-0 peer-checked:opacity-100"
         fill="none"
         stroke="currentColor"
         strokeWidth={3.5}

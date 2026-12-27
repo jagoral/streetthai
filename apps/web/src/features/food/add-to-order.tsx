@@ -29,7 +29,7 @@ export function AddToOrder({ changes, chosen, onToggle }: AddToOrderProps) {
             data-practice=""
             onMouseDown={keepFocus}
             onClick={() => onToggle(change)}
-            className="flex min-h-11 items-center gap-1.5 rounded-full bg-[#fff] pr-4 pl-3 text-ui-md shadow-[0_2px_6px_rgb(20_30_50/0.18)] max-[389px]:gap-1 max-[389px]:pr-3 max-[389px]:pl-2.5 font-medium text-[#112d4e] outline-[#112d4e] transition-[scale,background-color,color] duration-120 ease-settle active:scale-97 aria-pressed:bg-[#112d4e] aria-pressed:text-[#fff] motion-reduce:active:scale-100 forced-colors:border forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText]"
+            className="flex min-h-11 items-center gap-1.5 rounded-full bg-[#fff] pr-4 pl-3 text-ui-md shadow-[0_2px_6px_rgb(20_30_50/0.18)] max-[429px]:gap-1 max-[429px]:pr-3 max-[429px]:pl-2.5 font-medium text-[#112d4e] outline-[#112d4e] transition-[scale,background-color,color] duration-120 ease-settle active:scale-97 aria-pressed:bg-[#112d4e] aria-pressed:text-[#fff] motion-reduce:active:scale-100 forced-colors:border forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText]"
           >
             <svg
               aria-hidden="true"

@@ -17,7 +17,7 @@ export const orderChanges = {
   "no-skin": "No skin",
   "no-coriander": "No coriander",
   "less-sweet": "Less sweet",
-  "no-sugar": "No sugar",
+  "no-sugar": "No extra sugar",
   "less-ice": "Less ice",
   "fried-egg": "Fried egg",
   "sauce-on-the-side": "Sauce on the side",
@@ -147,7 +147,7 @@ export const dishTastes: Readonly<Record<string, DishTaste>> = {
     words: ["not spicy", "sweet and sour"],
     hotBeside: "chili-powder",
     isFried: true,
-    changes: ["no-chili", "less-oil", "no-sugar", "more-shrimp", "fewer-noodles"],
+    changes: ["no-chili", "less-oil", "more-shrimp", "no-sugar", "fewer-noodles"],
     changeNotes: {
       "no-sugar":
         "The sauce is usually made in advance with sugar in it, so the dish will still be sweet even if the cook adds no extra sugar.",

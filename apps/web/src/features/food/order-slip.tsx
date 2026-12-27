@@ -170,7 +170,7 @@ export function OrderSlip({
               <div
                 data-slot="order-line-name"
                 className={cn(
-                  "flex flex-wrap items-center gap-x-3 max-[389px]:gap-x-1 tall:mb-1",
+                  "flex flex-wrap items-center gap-x-3 max-[429px]:gap-x-1 tall:mb-1",
                   index === 0 && choice !== undefined && !isPhone && "max-[1199px]:mb-3",
                 )}
               >
@@ -182,7 +182,7 @@ export function OrderSlip({
                 />
                 <p
                   aria-live="polite"
-                  className="text-ui-md font-medium empty:-mr-3 max-[389px]:empty:-mr-1"
+                  className="text-ui-md font-medium empty:-mr-3 max-[429px]:empty:-mr-1"
                 >
                   {sound.isYourTurn && at === index && "Your turn: say it"}
                 </p>
@@ -254,7 +254,7 @@ function InEveryDishToo({ slug, id, store }: InEveryDishTooProps) {
       slug={slug}
       id={id}
       store={store}
-      className="-my-2 ml-auto min-h-11 pr-0 [--tick-paper:var(--card)] text-ui-md text-card-foreground before:hidden max-[389px]:gap-1 max-[389px]:text-ui-sm"
+      className="-my-2 ml-auto min-h-11 pr-0 [--tick-paper:var(--card)] text-ui-md text-card-foreground before:hidden max-[389px]:gap-1 max-[389px]:pl-0.5 max-[389px]:text-ui-sm"
     >
       In every dish
     </EveryDishTick>
@@ -279,7 +279,7 @@ interface LineNameProps {
   readonly onPress: () => void;
 }
 
-/** What a line means. A press says the line. */
+/** What a line means, with a small Play before it, because a press says this line alone. */
 function LineName({ says, canPlay, isPhone, onPress }: LineNameProps) {
   const className = "text-left text-ui-md font-medium text-pretty grand:text-ui-lead-lg";
   if (!canPlay) return <p className={className}>{says}</p>;
@@ -292,10 +292,22 @@ function LineName({ says, canPlay, isPhone, onPress }: LineNameProps) {
       onClick={onPress}
       className={cn(
         className,
-        "-ml-2.5 flex items-center rounded-full px-2.5 transition-colors duration-120 hover:bg-secondary",
-        isPhone ? "-my-2 min-h-11" : "min-h-7",
+        "-ml-2.5 flex items-center gap-1.5 rounded-full pl-2.5 transition-colors duration-120 hover:bg-secondary",
+        isPhone ? "-my-2 min-h-11 pr-1 max-[389px]:gap-0.5 max-[389px]:pr-0" : "min-h-7 pr-2.5",
       )}
     >
+      <svg
+        aria-hidden="true"
+        data-slot="line-play"
+        viewBox="0 0 12 12"
+        className="size-3 shrink-0"
+        fill="currentColor"
+        stroke="currentColor"
+        strokeWidth={1.5}
+        strokeLinejoin="round"
+      >
+        <path d="M3 2v8l6.5-4z" />
+      </svg>
       {says}
     </button>
   );
