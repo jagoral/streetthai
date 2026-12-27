@@ -8,7 +8,7 @@ const notSoldOrBuilt =
   /\bplans?\b|\bpro\b|monthly|annual|subscription|early access|coming soon|trial|google|one[ -]tap|in settings|offline|24 months|7-day/i;
 
 const notCollected =
-  /plausible|push|reminder email|synced|review history|across phones|your recording|record yourself|some practice audio|google|mozilla/i;
+  /plausible|push|pictures you|reminder email|synced|review history|across phones|your recording|record yourself|some practice audio|google|mozilla/i;
 
 test.each([termsOfService, refundPolicy])(
   "the $title names nothing StreetThai does not sell or do today",
