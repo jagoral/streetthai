@@ -4653,7 +4653,7 @@
             "The line means: What do you like to do?",
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
             "They may reply: I like cooking.",
-            "They may reply: I like going out.",
+            "They may reply: I like going on trips.",
             "From an earlier review: The tip, in exactly these words: To ask about days off, say wan yùt chɔ̂ɔp tam à-rai, what do you like to do on days off."
           ]
         },
@@ -12042,19 +12042,23 @@
       "items": [
         {
           "kind": "word",
-          "id": "word-travel",
-          "situation": "The Word Set \"Hobbies\"",
-          "intent": "Say \"go out, go on a trip\" on its own.",
-          "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
-        },
-        {
-          "kind": "word",
           "id": "word-go-to-the-sea",
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"go to the sea\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-travel",
+          "situation": "The Word Set \"Hobbies\"",
+          "intent": "Say \"go out, go on a trip\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12062,7 +12066,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"go to cafés\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12070,7 +12076,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"walk around markets\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12078,7 +12086,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"listen to music\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12086,7 +12096,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"watch a film\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12094,7 +12106,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"watch a series\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12102,7 +12116,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"play football\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12110,7 +12126,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"watch football\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12118,7 +12136,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"do Muay Thai\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12126,7 +12146,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"watch Muay Thai\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12134,7 +12156,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"go to the gym\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12142,7 +12166,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"run\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12150,7 +12176,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"swim\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12158,7 +12186,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"do yoga\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12166,7 +12196,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"hike\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12174,7 +12206,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"play games\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12182,7 +12216,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"cook\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12190,7 +12226,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"read\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12198,7 +12236,9 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"take photos\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         },
         {
           "kind": "word",
@@ -12206,12 +12246,14 @@
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"sing\" on its own.",
           "sentence": "statement",
-          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
         }
       ],
       "buildUps": [],
       "wordSet": {
-        "note": "Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like.",
+        "note": "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer.",
         "endsOn": "like-cooking"
       }
     },
@@ -15506,30 +15548,6 @@
         },
         {
           "kind": "word",
-          "id": "hobby-not-really-travel",
-          "situation": "Somebody you have just met talks about going on trips. It is not for you, and you say so gently.",
-          "intent": "Say that you do not like going on trips much: not really, like, then the everyday words for the activity, as its word card says them.",
-          "sentence": "statement",
-          "notes": [
-            "It is a whole sentence. End the line with *.",
-            "The line means: I don't really like going on trips",
-            "Use only these words. It is the shortest line that people really say here."
-          ]
-        },
-        {
-          "kind": "word",
-          "id": "hobby-ask-travel",
-          "situation": "You have just met somebody and ask about their free time.",
-          "intent": "Ask it as people really do: like, go on a trip, and the question word. The activity is said as on its word card.",
-          "sentence": "question",
-          "notes": [
-            "It is a whole sentence. End the line with *.",
-            "The line means: Do you like going on trips?",
-            "Use only these words. It is the shortest line that people really say here."
-          ]
-        },
-        {
-          "kind": "word",
           "id": "hobby-like-sea",
           "situation": "Somebody you have just met asks what you like to do.",
           "intent": "Say that you like going to the sea: like, then the everyday words for the activity, as its word card says them.",
@@ -15561,6 +15579,30 @@
           "notes": [
             "It is a whole sentence. End the line with *.",
             "The line means: Do you like going to the sea?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-not-really-travel",
+          "situation": "Somebody you have just met talks about going on trips. It is not for you, and you say so gently.",
+          "intent": "Say that you do not like going on trips much: not really, like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't really like going on trips",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-ask-travel",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: like, go on a trip, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you like going on trips?",
             "Use only these words. It is the shortest line that people really say here."
           ]
         },

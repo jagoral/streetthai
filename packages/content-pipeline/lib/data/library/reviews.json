@@ -27977,6 +27977,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "d3672fe6f29978e538436b06cb26cf5b126411352ce80a42d0443c4391ee6505",
+      "backTranslation": {
+        "line": "What do you like doing?",
+        "replies": ["I like cooking.", "I like going out to places / travelling."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "what-do-you-think": [

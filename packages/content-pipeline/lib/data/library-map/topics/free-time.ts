@@ -25,7 +25,7 @@ export const freeTime: MapTopic = {
           to: "new-friend",
           verbs: ["like", "do"],
           warnings: [],
-          replies: ["I like cooking.", "I like going out."],
+          replies: ["I like cooking.", "I like going on trips."],
         },
         {
           id: "like-cooking",
