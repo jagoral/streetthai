@@ -12,6 +12,7 @@ import frozenPlaces from "../../../src/content/fixtures/where-things-are.json";
 import { everydayActions } from "../src/features/words/moving/everyday-actions.tsx";
 import { type MovingPictures } from "../src/features/words/moving/moving-pictures.ts";
 import { sizeWeightAgeSpeed } from "../src/features/words/moving/size-weight-age-speed.tsx";
+import { whereThingsAre } from "../src/features/words/moving/where-things-are.tsx";
 import { browserMotion, type RideMotion } from "../src/ride/ride-motion.ts";
 import { mountApp, useAppPage, type AppSetup, type MountedApp } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
@@ -36,22 +37,7 @@ export const { wordSets: wholeSets } = await content.loadLists();
 export const drawnSets = new Map([
   [setId, sizeWeightAgeSpeed],
   [actionsId, everydayActions],
-]);
-/** With a set of longer words, each under a picture of the other sets. */
-export const openSets = new Map([
-  ...drawnSets,
-  [
-    placesId,
-    {
-      ...sizeWeightAgeSpeed,
-      drawings: Object.fromEntries(
-        parseStudioPack(frozenPlaces).words.flatMap(({ id }, index) => {
-          const drawing = Object.values(sizeWeightAgeSpeed.drawings)[index % 10];
-          return drawing === undefined ? [] : [[id, drawing] as const];
-        }),
-      ),
-    },
-  ],
+  [placesId, whereThingsAre],
 ]);
 /** Three lines for "go", "work" and "wait", with the sound of other words. */
 export const uses: readonly VerbUse[] = parseStudioPack(frozenActions)
@@ -79,9 +65,9 @@ export const steppedMotion: RideMotion = {
     }),
 };
 export const pictures: MovingPictures = {
-  has: (id) => openSets.has(id),
+  has: (id) => drawnSets.has(id),
   load: (id) => {
-    const set = openSets.get(id);
+    const set = drawnSets.get(id);
     return Promise.resolve(set && { ...set, motion: steppedMotion });
   },
 };

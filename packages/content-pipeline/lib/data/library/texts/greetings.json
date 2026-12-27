@@ -1,7 +1,7 @@
 {
   "and-you": {
     "meaning": "And you?",
-    "tip": "Pîi, older brother or sister, is a polite, friendly “you”, also when you do not know somebody's age. With a friend, use the nickname.",
+    "tip": "Here lɛ́ɛo means and, not already. Pîi, older brother or sister, is a warm “you” for someone a bit older than you. Not sure? Say kun, polite to most adults.",
     "line": "แล้ว=lɛ́ɛo:h=and พี่=pîi:f=you ล่ะ=lâ:f=what_about *",
     "replies": [
       {
@@ -214,9 +214,9 @@
     "line": "มา=maa:m=come จาก=jàak:l=from อังกฤษ=ang:m-grìt:l=the_UK *",
     "replies": [
       {
-        "meaning": "You live here, right?",
+        "meaning": "What's your name?",
         "question": true,
-        "line": "อยู่=yùu:l ที่นี่=tîi:f-nîi:f ใช่=châi:f ไหม=mái:h *"
+        "line": "ชื่อ=chʉ̂ʉ:f อะไร=à:l-rai:m *"
       },
       {
         "meaning": "I'm from Chiang Mai.",
@@ -227,7 +227,7 @@
   },
   "have-this-one": {
     "meaning": "I'll have this one.",
-    "tip": "If they repeat it to check, say châi, that's right. For two plates, add sɔ̌ɔng, two, and jaan, plate, after níi.",
+    "tip": "If they repeat it to check, say châi, that's right. If spicy food is not for you, say mâi dâai, I can't. Dâai means you can eat it.",
     "line": "เอา=ao:m=take อัน=an:m=thing นี้=níi:h=this *",
     "replies": [
       {
@@ -236,9 +236,9 @@
         "line": "อัน=an:m นี้=níi:h นะ=ná:h *"
       },
       {
-        "meaning": "Twenty baht.",
-        "question": false,
-        "line": "ยี่สิบ=yîi:f-sìp:l บาท=bàat:l *"
+        "meaning": "It's a bit spicy, OK?",
+        "question": true,
+        "line": "เผ็ด=pèt:l หน่อย=nɔ̀i:l _ กิน=gin:m ได้=dâai:f ไหม=mái:h *"
       }
     ]
   },

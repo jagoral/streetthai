@@ -50,7 +50,7 @@ test("without the Pass an offer has only the answers that are open", () => {
 });
 
 test("a line that asks nothing, and a question without a good answer, have none", () => {
-  expect(answerTo(library, nobody, "have-this-one", "Twenty baht.")).toBeUndefined();
+  expect(answerTo(library, nobody, "from-uk", "I'm from Chiang Mai.")).toBeUndefined();
   expect(answerTo(library, nobody, "eaten-already", "What did you have?")).toBeUndefined();
   expect(answerTo(library, nobody, "thank-you", "This one, right?")).toBeUndefined();
 });

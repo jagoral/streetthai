@@ -1,4 +1,6 @@
 import type { ClipTime } from "@streetthai/content";
+import { createClipLine } from "./clip-line.ts";
+import { networkClips, type KeptClips } from "./kept-clips.ts";
 import { quietPartOf, silenced } from "./quiet-part.ts";
 import { createPartPlayer, type ClipPart, type PartPlayer } from "./part-player.ts";
 
@@ -83,11 +85,13 @@ export class ClipPlaybackError extends Error {
 /**
  * The production player: one lazily created `HTMLAudioElement` shared by every clip, so starting
  * a clip always stops the one before it. A repeat of the clip that the element holds does not load
- * it again, because on a phone that takes up to a second.
+ * it again, because on a phone that takes up to a second. A clip that the network does not bring plays from
+ * the device when `clips` has it there, and one from the device that does not play comes from the network.
  */
 export function createHtmlAudioPlayer(
   createElement: () => HTMLAudioElement = () => new Audio(),
   parts: PartPlayer = createPartPlayer(),
+  clips: KeptClips = networkClips,
 ): AudioPlayer {
   let element: HTMLAudioElement | undefined;
   let finishCurrent: (() => void) | undefined;
@@ -95,32 +99,39 @@ export function createHtmlAudioPlayer(
   let currentClip: AbortSignal | undefined;
   let heldUrl: string | undefined;
   let isWaiting = false;
-  // SHORTCUT: clips stay in memory until the app closes; drop old ones once a session loads 1,000.
-  const loads = new Map<string, Promise<void>>();
+  /** The clip that a tap waits for in silence, and the speed it will have. */
+  let awaited: AwaitedClip | undefined;
   const inMemory = new Map<string, string>();
 
-  async function keepInMemory(url: string): Promise<void> {
+  /** The clip as it may sound. One from the device that cannot be decoded is forgotten, and the network asked. */
+  async function fetchForMemory(url: string, priority: RequestPriority): Promise<Blob> {
+    const bring = () => clips.load(url, { priority });
+    const quiet = quietPartOf(url);
+    const clip = await bring();
+    if (quiet === undefined) return clip;
     try {
-      const response = await fetch(url, { priority: "low" });
-      if (!response.ok) return;
-      const quiet = quietPartOf(url);
-      const clip =
-        quiet === undefined
-          ? await response.blob()
-          : await silenced(await response.arrayBuffer(), quiet);
-      inMemory.set(url, URL.createObjectURL(clip));
+      return await silenced(await clip.arrayBuffer(), quiet);
     } catch {
-      return;
-    } finally {
-      if (!inMemory.has(url)) loads.delete(url);
+      void clips.forget(url);
+      return silenced(await (await bring()).arrayBuffer(), quiet);
     }
   }
+
+  const line = createClipLine(async (url, priority) => {
+    try {
+      inMemory.set(url, URL.createObjectURL(await fetchForMemory(url, priority)));
+      return true;
+    } catch {
+      return false;
+    }
+  });
 
   let prepared: PreparedClip | undefined;
 
   function open(url: string, playbackRate: number): HTMLAudioElement {
     element ??= createElement();
     isWaiting = false;
+    awaited = undefined;
     parts.stop();
     element.pause();
     finishCurrent?.();
@@ -138,74 +149,138 @@ export function createHtmlAudioPlayer(
     return element;
   }
 
+  /** Plays what `audio` holds until it ends or is stopped. */
+  async function sound(
+    url: string,
+    audio: HTMLAudioElement,
+    playbackRate: number,
+    waiting?: PreparedClip,
+  ): Promise<void> {
+    const listening = new AbortController();
+    const { signal } = listening;
+    currentClip = signal;
+    const finished = new Promise<void>((resolve, reject) => {
+      finishCurrent = resolve;
+      refuseCurrent = reject;
+      const end = () => {
+        if (audio.ended && !audio.muted) resolve();
+      };
+      audio.addEventListener("ended", end, { signal });
+      const pause = () => {
+        if (!audio.paused || isWaiting) return;
+        if (audio.ended) resolve();
+        else reject(new DOMException("The browser paused the clip.", "NotAllowedError"));
+      };
+      audio.addEventListener("pause", pause, { signal });
+      audio.addEventListener("error", () => reject(new ClipPlaybackError(url)), { signal });
+    });
+    if (waiting !== undefined) {
+      audio.playbackRate = playbackRate;
+      soundFromStart(audio, signal);
+    }
+    try {
+      await Promise.all([waiting?.started ?? audio.play(), finished]);
+    } catch (error) {
+      const reason = error instanceof DOMException ? error.name : undefined;
+      if (reason === "NotSupportedError") throw new ClipPlaybackError(url, { cause: error });
+      if (reason !== "AbortError") throw error;
+    } finally {
+      listening.abort();
+    }
+  }
+
+  /**
+   * After a clip did not play: from the device instead of the network, or the other way round. A clip with a
+   * silent part is made again, because its own address would sound whole.
+   */
+  async function changeSource(url: string, audio: HTMLAudioElement): Promise<boolean> {
+    heldUrl = undefined;
+    const old = inMemory.get(url);
+    if (old !== undefined && audio.src === old) {
+      URL.revokeObjectURL(old);
+      inMemory.delete(url);
+      line.forget(url);
+      void clips.forget(url);
+      if (quietPartOf(url) !== undefined) await line.loadTapped(url);
+      return quietPartOf(url) === undefined || inMemory.has(url);
+    }
+    if (quietPartOf(url) !== undefined) return false;
+    const kept = old === undefined ? await clips.find(url) : undefined;
+    if (kept !== undefined) inMemory.set(url, URL.createObjectURL(kept));
+    return inMemory.has(url);
+  }
+
   function stop(): void {
     parts.stop();
     prepared = undefined;
+    awaited = undefined;
     currentClip = undefined;
     isWaiting = false;
     finishCurrent?.();
     element?.pause();
   }
 
-  function load(url: string): Promise<void> {
-    const loading = loads.get(url) ?? keepInMemory(url);
-    loads.set(url, loading);
-    return loading;
+  /**
+   * Starts the element in the tap, without a sound, and puts the clip before all others. A phone lets an element
+   * that a tap has started sound later too, when the clip is there.
+   */
+  function awaitClip(url: string, playbackRate: number): AwaitedClip {
+    if (awaited?.url === url) return awaited;
+    stop();
+    element ??= createElement();
+    heldUrl = undefined;
+    element.muted = true;
+    element.loop = true;
+    element.src = silence;
+    element.play().catch(() => {});
+    awaited = { url, playbackRate, isThere: loadTapped(url) };
+    return awaited;
+  }
+
+  /**
+   * Asks once more for a clip with a silent part when a request from before the tap has failed. Any other clip
+   * then plays from its own address.
+   */
+  async function loadTapped(url: string): Promise<void> {
+    const takesOver = line.isLoading(url);
+    await line.loadTapped(url);
+    if (takesOver && waitsForSilence(url)) await line.loadTapped(url);
   }
 
   /** Whether only the clip in memory is silent where it must be, and it is not there yet. */
   const waitsForSilence = (url: string) => quietPartOf(url) !== undefined && !inMemory.has(url);
 
   return {
-    load,
+    load: line.load,
     async play(url, { playbackRate = 1 } = {}) {
-      if (waitsForSilence(url)) {
-        stop();
+      if (line.isLoading(url) || waitsForSilence(url)) {
+        const clip = awaitClip(url, playbackRate);
+        finishCurrent?.();
         const left = new Promise<"left">((resolve) => {
           finishCurrent = () => resolve("left");
         });
-        if ((await Promise.race([left, load(url)])) === "left") return;
-        if (!inMemory.has(url)) throw new ClipPlaybackError(url);
+        if ((await Promise.race([left, clip.isThere])) === "left") return;
+        if (waitsForSilence(url)) throw new ClipPlaybackError(url);
+        ({ playbackRate } = clip);
       }
       const waiting = prepared?.url === url && isRunning(prepared.audio) ? prepared : undefined;
       prepared = undefined;
       const audio = waiting?.audio ?? open(url, playbackRate);
-      const listening = new AbortController();
-      const { signal } = listening;
-      currentClip = signal;
-      const finished = new Promise<void>((resolve, reject) => {
-        finishCurrent = resolve;
-        refuseCurrent = reject;
-        const end = () => {
-          if (audio.ended && !audio.muted) resolve();
-        };
-        audio.addEventListener("ended", end, { signal });
-        const pause = () => {
-          if (!audio.paused || isWaiting) return;
-          if (audio.ended) resolve();
-          else reject(new DOMException("The browser paused the clip.", "NotAllowedError"));
-        };
-        audio.addEventListener("pause", pause, { signal });
-        audio.addEventListener("error", () => reject(new ClipPlaybackError(url)), { signal });
-      });
-      if (waiting !== undefined) {
-        audio.playbackRate = playbackRate;
-        soundFromStart(audio, signal);
-      }
+      const playing = sound(url, audio, playbackRate, waiting);
+      const clip = currentClip;
       try {
-        await Promise.all([waiting?.started ?? audio.play(), finished]);
+        await playing;
       } catch (error) {
-        const reason = error instanceof DOMException ? error.name : undefined;
-        if (reason === "NotSupportedError") throw new ClipPlaybackError(url, { cause: error });
-        if (reason !== "AbortError") throw error;
-      } finally {
-        listening.abort();
+        if (!(error instanceof ClipPlaybackError) || currentClip !== clip) throw error;
+        const hasOther = await changeSource(url, audio);
+        if (currentClip !== clip) return;
+        if (!hasOther) throw error;
+        await sound(url, open(url, playbackRate), playbackRate);
       }
     },
     prepare(url, { playbackRate = 1 } = {}) {
-      if (waitsForSilence(url)) {
-        stop();
-        void load(url);
+      if (line.isLoading(url) || waitsForSilence(url)) {
+        awaitClip(url, playbackRate);
         return;
       }
       const audio = open(url, playbackRate);
@@ -219,6 +294,7 @@ export function createHtmlAudioPlayer(
     },
     playPart(url, part) {
       prepared = undefined;
+      awaited = undefined;
       currentClip = undefined;
       finishCurrent?.();
       element?.pause();
@@ -239,6 +315,7 @@ export function createHtmlAudioPlayer(
       });
     },
     setPlaybackRate(playbackRate) {
+      if (awaited !== undefined) awaited.playbackRate = playbackRate;
       if (element === undefined || currentClip?.aborted !== false) return;
       element.playbackRate = playbackRate;
     },
@@ -251,6 +328,17 @@ export function createHtmlAudioPlayer(
     },
   };
 }
+
+interface AwaitedClip {
+  readonly url: string;
+  playbackRate: number;
+  /** Resolves when the clip is there or has failed. */
+  readonly isThere: Promise<void>;
+}
+
+/** A sound of a few samples, all of them silent. */
+export const silence =
+  "data:audio/wav;base64,UklGRjQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YRAAAACAgICAgICAgICAgICAgICA";
 
 interface PreparedClip {
   readonly url: string;

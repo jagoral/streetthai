@@ -60,6 +60,7 @@
     "dont-eat-beef": ["food choice"],
     "dont-eat-meat": ["food choice"],
     "dont-eat-pork": ["food choice"],
+    "dont-feel-well": ["sample"],
     "dont-know": ["free"],
     "dont-like-running": ["sample"],
     "dont-splash-me": ["sample"],

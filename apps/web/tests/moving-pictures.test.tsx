@@ -16,7 +16,6 @@ import {
   movements,
   next,
   open,
-  openSets,
   picture,
   rowOf,
   say,
@@ -54,7 +53,7 @@ test("a set has a picture for each of its words or for none, and no row is open 
 test("each set with pictures has its own test file", () => {
   const files = Object.keys(import.meta.glob("./moving-set-*.test.tsx"));
   expect(files.toSorted()).toEqual(
-    [...openSets.keys()].map((id) => `./moving-set-${id}.test.tsx`).toSorted(),
+    [...drawnSets.keys()].map((id) => `./moving-set-${id}.test.tsx`).toSorted(),
   );
 });
 

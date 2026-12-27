@@ -1,3 +1,5 @@
+import { networkClips } from "./kept-clips.ts";
+
 /** Two media times of a clip, in seconds. */
 export interface ClipPart {
   readonly from: number;
@@ -31,7 +33,7 @@ export interface PartPlayerOptions {
 
 export function createPartPlayer({
   createContext = () => new AudioContext(),
-  loadClip = fetchClip,
+  loadClip = fetchBytes,
 }: PartPlayerOptions = {}): PartPlayer {
   let context: BaseAudioContext | undefined;
   let clip: LoadedClip | undefined;
@@ -141,17 +143,8 @@ interface SoundingPart {
   readonly endsAt: number;
 }
 
-class ClipLoadError extends Error {
-  constructor(url: string, status: number) {
-    super(`The clip ${url} answered ${status}.`);
-    this.name = "ClipLoadError";
-  }
-}
-
-async function fetchClip(url: string): Promise<ArrayBuffer> {
-  const response = await fetch(url);
-  if (!response.ok) throw new ClipLoadError(url, response.status);
-  return response.arrayBuffer();
+async function fetchBytes(url: string): Promise<ArrayBuffer> {
+  return (await networkClips.load(url)).arrayBuffer();
 }
 
 // PLATFORM: https://www.w3.org/TR/audio-session/ - without it, the silent switch of an iPhone mutes

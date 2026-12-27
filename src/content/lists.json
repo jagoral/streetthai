@@ -2430,7 +2430,7 @@
     },
     {
       "id": "opposites",
-      "note": "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level.",
+      "note": "Listen for the tone: glâi, near, goes up a little, then falls; glai, far, stays level.",
       "saidWordId": "word-is-expensive",
       "hasPreviewAudio": true,
       "specialLetters": ["ʉ", "ɛ", "ɔ"],
@@ -2478,12 +2478,12 @@
         {
           "id": "word-is-strong",
           "status": "generated",
-          "meaning": "strong (a person)"
+          "meaning": "strong; healthy (a person)"
         },
         {
           "id": "word-is-weak",
           "status": "generated",
-          "meaning": "weak (a person)"
+          "meaning": "weak; frail (a person)"
         }
       ]
     },

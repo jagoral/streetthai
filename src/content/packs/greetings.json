@@ -628,35 +628,25 @@
       },
       "replyVariants": [
         {
-          "meaning": "You live here, right?",
+          "meaning": "What's your name?",
           "lines": {
             "male": {
-              "thai": "อยู่ที่นี่ใช่ไหมครับ",
+              "thai": "ชื่ออะไรครับ",
               "particle": "kráp",
               "syllables": [
                 {
-                  "soundSpelling": "yùu",
-                  "tone": "low",
+                  "soundSpelling": "chʉ̂ʉ",
+                  "tone": "falling",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "tîi",
-                  "tone": "falling",
+                  "soundSpelling": "à",
+                  "tone": "low",
                   "joinsNext": true
                 },
                 {
-                  "soundSpelling": "nîi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "châi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
+                  "soundSpelling": "rai",
+                  "tone": "mid",
                   "joinsNext": false
                 },
                 {
@@ -665,44 +655,34 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["live", "here", "right", "or not?"],
+              "wordMeanings": ["name", "what"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/introducing-yourself/from-uk-reply-2-male-868d92d7a1a7.mp3",
+                "url": "https://audio.streetthai.app/preview/introducing-yourself/whats-your-name-male-bc4ad0320856.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.28, 0.6, 0.82, 1.16, 1.34, 1.52],
-                  "ends": [0.6, 0.82, 1.16, 1.34, 1.52, 1.84],
-                  "length": 2.01
+                  "starts": [0.28, 0.72, 0.78, 1.08],
+                  "ends": [0.7, 0.78, 1.06, 1.38],
+                  "length": 1.52
                 }
               }
             },
             "female": {
-              "thai": "อยู่ที่นี่ใช่ไหมคะ",
+              "thai": "ชื่ออะไรคะ",
               "particle": "ká",
               "syllables": [
                 {
-                  "soundSpelling": "yùu",
-                  "tone": "low",
+                  "soundSpelling": "chʉ̂ʉ",
+                  "tone": "falling",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "tîi",
-                  "tone": "falling",
+                  "soundSpelling": "à",
+                  "tone": "low",
                   "joinsNext": true
                 },
                 {
-                  "soundSpelling": "nîi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "châi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
+                  "soundSpelling": "rai",
+                  "tone": "mid",
                   "joinsNext": false
                 },
                 {
@@ -711,14 +691,14 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["live", "here", "right", "or not?"],
+              "wordMeanings": ["name", "what"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/introducing-yourself/from-uk-reply-2-female-0ab2eb3c6a77.mp3",
+                "url": "https://audio.streetthai.app/preview/introducing-yourself/whats-your-name-female-f142c64b76c6.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.16, 0.48, 0.7, 1.06, 1.24, 1.44],
-                  "ends": [0.48, 0.7, 1.06, 1.24, 1.44, 1.7],
-                  "length": 1.96
+                  "starts": [0.3, 0.7, 0.8, 1.1],
+                  "ends": [0.7, 0.8, 1.1, 1.38],
+                  "length": 1.57
                 }
               }
             }
@@ -1063,7 +1043,7 @@
       "id": "and-you",
       "status": "generated",
       "meaning": "And you?",
-      "tip": "Pîi, older brother or sister, is a polite, friendly “you”, also when you do not know somebody's age. With a friend, use the nickname.",
+      "tip": "Here lɛ́ɛo means and, not already. Pîi, older brother or sister, is a warm “you” for someone a bit older than you. Not sure? Say kun, polite to most adults.",
       "lines": {
         "male": {
           "thai": "แล้วพี่ล่ะครับ",
@@ -3133,7 +3113,7 @@
       "id": "have-this-one",
       "status": "generated",
       "meaning": "I'll have this one.",
-      "tip": "If they repeat it to check, say châi, that's right. For two plates, add sɔ̌ɔng, two, and jaan, plate, after níi.",
+      "tip": "If they repeat it to check, say châi, that's right. If spicy food is not for you, say mâi dâai, I can't. Dâai means you can eat it.",
       "lines": {
         "male": {
           "thai": "เอาอันนี้ครับ",
@@ -3287,25 +3267,35 @@
           }
         },
         {
-          "meaning": "Twenty baht.",
+          "meaning": "It's a bit spicy, OK?",
           "lines": {
             "male": {
-              "thai": "ยี่สิบบาทครับ",
+              "thai": "เผ็ดหน่อย กินได้ไหมครับ",
               "particle": "kráp",
               "syllables": [
                 {
-                  "soundSpelling": "yîi",
-                  "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "sìp",
+                  "soundSpelling": "pèt",
                   "tone": "low",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "bàat",
+                  "soundSpelling": "nɔ̀i",
                   "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gin",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
                   "joinsNext": false
                 },
                 {
@@ -3314,50 +3304,60 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["twenty", "baht"],
+              "wordMeanings": ["spicy", "a little", "eat", "can", "or not?"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/greetings/have-this-one-reply-2-male-c7657b130ef0.mp3",
+                "url": "https://audio.streetthai.app/preview/street-food/want-to-try-this-reply-1-male-1d870065a85b.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.22, 0.54, 0.88, 1.24],
-                  "ends": [0.52, 0.88, 1.24, 1.56],
-                  "length": 1.8
+                  "starts": [0.2, 0.6, 1.66, 1.82, 2.04, 2.2],
+                  "ends": [0.6, 1, 1.82, 2.04, 2.18, 2.46],
+                  "length": 2.61
                 }
               }
             },
             "female": {
-              "thai": "ยี่สิบบาทค่ะ",
-              "particle": "kâ",
+              "thai": "เผ็ดหน่อย กินได้ไหมคะ",
+              "particle": "ká",
               "syllables": [
                 {
-                  "soundSpelling": "yîi",
-                  "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "sìp",
+                  "soundSpelling": "pèt",
                   "tone": "low",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "bàat",
+                  "soundSpelling": "nɔ̀i",
                   "tone": "low",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "kâ",
+                  "soundSpelling": "gin",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
                   "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["twenty", "baht"],
+              "wordMeanings": ["spicy", "a little", "eat", "can", "or not?"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/greetings/have-this-one-reply-2-female-ed0cd5a34c6d.mp3",
+                "url": "https://audio.streetthai.app/preview/street-food/want-to-try-this-reply-1-female-e5fc9b4f7683.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.2, 0.5, 0.82, 1.22],
-                  "ends": [0.48, 0.82, 1.22, 1.52],
-                  "length": 1.72
+                  "starts": [0.08, 0.48, 1.62, 1.8, 2.04, 2.22],
+                  "ends": [0.48, 0.88, 1.8, 2.04, 2.22, 2.44],
+                  "length": 2.64
                 }
               }
             }

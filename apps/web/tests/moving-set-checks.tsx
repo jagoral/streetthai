@@ -66,19 +66,23 @@ export function checkMovingSet(id: string, more: MoreSizes = {}): void {
   });
 
   test.each([...stageSizes, ...(more.stages ?? [])])(
-    "at %i x %i every word of the stage is whole, with nothing to scroll",
+    "at %i x %i every word of the stage is whole at one size, with nothing to scroll",
     async (width, height) => {
       await page.viewport(width, height);
       const app = await open({}, id);
       await playAll().click();
+      const sizes = new Set<string | null | undefined>();
       for (const [index] of wordsIn(id).entries()) {
         await expect.poll(() => app.audio.started.length).toBe(index + 1);
         await expect.element(wordNumber(index + 1, wordsIn(id).length)).toBeVisible();
         const popup = stage().element();
         expect(popup.scrollHeight).toBeLessThanOrEqual(popup.clientHeight);
         expect(popup.scrollWidth).toBeLessThanOrEqual(popup.clientWidth);
+        const thai = popup.querySelector('[data-slot="tone-syllables"]');
+        sizes.add(thai?.getAttribute("data-size"));
         app.audio.finish();
       }
+      expect(sizes.size).toBe(1);
     },
   );
 

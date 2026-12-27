@@ -1,6 +1,6 @@
 import type { StreetThaiDb } from "@streetthai/db";
 import { Navigate } from "@tanstack/react-router";
-import { useEffect, useId, useRef, type RefObject } from "react";
+import { lazy, Suspense, useEffect, useId, useRef, type RefObject } from "react";
 import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
 import { refreshEntitlementFromServer } from "../../billing/entitlement-sync.ts";
@@ -19,6 +19,7 @@ import {
 } from "../account/sign-in-parts.tsx";
 import type { SignIn } from "../account/use-sign-in.ts";
 import { signOut } from "./account-screen.tsx";
+import type { LeftProgress } from "./left-progress.ts";
 import { SettingsDesktop, type SettingsListProps } from "./settings-desktop.tsx";
 import {
   ExternalCard,
@@ -33,11 +34,12 @@ import {
 export interface AccountStageProps extends SettingsListProps {
   /** Signing in, on the same place while nobody is signed in. Without it the page goes to Settings. */
   signIn?: SignIn;
+  leftProgress?: LeftProgress | undefined;
 }
 
 /** The account on a desktop. */
 export function AccountStage(props: AccountStageProps) {
-  const { signIn: _, ...list } = props;
+  const { signIn: _, leftProgress: _left, ...list } = props;
   return (
     <SettingsDesktop open="account" {...list}>
       <Account {...props} />
@@ -45,7 +47,7 @@ export function AccountStage(props: AccountStageProps) {
   );
 }
 
-function Account({ connection, billingApi, clock, signIn }: AccountStageProps) {
+function Account({ connection, billingApi, clock, signIn, leftProgress }: AccountStageProps) {
   const { db } = useStreetThaiDb(connection);
   const session = useLearnerSession(billingApi.session);
   const title = useRef<HTMLHeadingElement>(null);
@@ -68,8 +70,25 @@ function Account({ connection, billingApi, clock, signIn }: AccountStageProps) {
     );
   }
   if (signIn === undefined) return <Navigate to="/settings" replace />;
-  return <SigningIn title={title} signIn={signIn} />;
+  return (
+    <>
+      <SigningIn title={title} signIn={signIn} />
+      {leftProgress?.isThere() === true && (
+        <Suspense fallback={null}>
+          <RemoveProgressRow
+            leftProgress={leftProgress}
+            device="device"
+            className="mt-9 -ml-3 max-w-190"
+          />
+        </Suspense>
+      )}
+    </>
+  );
 }
+
+const RemoveProgressRow = lazy(async () => ({
+  default: (await import("./remove-progress.tsx")).RemoveProgressRow,
+}));
 
 interface SignedInProps {
   title: RefObject<HTMLHeadingElement | null>;
