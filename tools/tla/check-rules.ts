@@ -2,13 +2,23 @@ import { spawnSync } from "node:child_process";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
-import { isBroken, modelProofs, rulesIn, withBounds, withoutRule } from "./rule-proofs.ts";
+import {
+  isBroken,
+  modelProofs,
+  onlyInvariant,
+  rulesIn,
+  withBounds,
+  withoutRule,
+} from "./rule-proofs.ts";
 
 const specPath = resolve(process.argv[2] ?? "");
 const model = basename(specPath, ".tla");
+const isWide = process.argv.includes("--wide");
 const proofs = modelProofs[model];
 if (proofs === undefined) {
-  console.error(`Usage: bun tools/tla/check-rules.ts <spec.tla>. No proofs for "${model}".`);
+  console.error(
+    `Usage: bun tools/tla/check-rules.ts <spec.tla> [--wide]. No proofs for "${model}".`,
+  );
   process.exit(1);
 }
 
@@ -27,7 +37,7 @@ try {
     failures.push(`The model has no rule "${rule}".`);
   }
 
-  for (const bounds of proofs.holdsWithin) {
+  for (const bounds of isWide ? [proofs.holdsWidely] : proofs.holdsWithin) {
     const { exitCode, output } = await runTlc(withBounds(config, bounds));
     const label = `${model} holds within ${JSON.stringify(bounds)}`;
     const states = /(\d+) distinct states found, 0 states left/.exec(output)?.[1];
@@ -39,7 +49,18 @@ try {
     }
   }
 
-  for (const proof of proofs.rules) {
+  for (const never of isWide ? [] : proofs.reaches) {
+    const { exitCode, output } = await runTlc(onlyInvariant(config, never));
+    const label = `${model} breaks ${never}, so this end can be reached`;
+    if (isBroken(exitCode, output, never)) {
+      console.log(`ok    ${label}`);
+    } else {
+      console.log(output);
+      failures.push(`${label}: it does not. TLC ended with ${exitCode}.`);
+    }
+  }
+
+  for (const proof of isWide ? [] : proofs.rules) {
     const { exitCode, output } = await runTlc(withoutRule(config, proof));
     const label = `${model} without "${proof.rule}" breaks ${proof.breaks}`;
     if (isBroken(exitCode, output, proof.breaks)) {

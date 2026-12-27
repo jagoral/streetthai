@@ -1,6 +1,7 @@
 export {
   acceptedDays,
   countMetDays,
+  daysBefore,
   isAcceptedDay,
   joinMetLines,
   maxKeptDays,
@@ -8,9 +9,12 @@ export {
   type DaysBefore,
   type MetLine,
 } from "./lib/met-lines.ts";
+export { joinOffers, type DayOffer } from "./lib/offers.ts";
 export {
+  acceptedPhrases,
   byLastOpening,
   joinPhrases,
+  openPhrase,
   underCurrentIds,
   type PhraseFacts,
   type PhraseMarks,

@@ -16,17 +16,26 @@ import {
 import { describe, expect, test } from "vitest";
 import {
   acceptedDays,
+  acceptedPhrases,
   byLastOpening,
   countMetDays,
+  daysBefore,
   decideChoice,
   joinMetLines,
+  joinOffers,
   joinPhrases,
   joinSaves,
+  markShown,
   maxKeptDays,
+  openPhrase,
+  receiveSaves,
+  settleSaves,
+  toShow,
   underCurrentIds,
   type AccountSave,
   type Choice,
   type ChoiceChange,
+  type DayOffer,
   type DaysBefore,
   type MetLine,
   type PhraseFacts,
@@ -44,7 +53,7 @@ const marks: Arbitrary<PhraseMarks> = record(
     isBuilt: boolean(),
     isStarted: boolean(),
     openedOn: option(day),
-    arrival: nat({ max: 3 }),
+    turn: nat({ max: 3 }),
   },
   { noNullPrototype: true },
 );
@@ -53,6 +62,8 @@ const phrases: Arbitrary<PhraseFacts> = dictionary(
   marks,
   { noNullPrototype: true },
 ).map((facts) => new Map(Object.entries(facts)));
+
+const noOpening = { isBuilt: false, isStarted: false, openedOn: null, turn: 0 };
 
 /** What three areas had counted before days were kept. Each is written once. */
 const oldCounts: [string, DaysBefore][] = [
@@ -80,12 +91,28 @@ const saves: Arbitrary<readonly AccountSave[]> = dictionary(
   })),
 );
 
+/** What three areas chose for two days. An area never changes its choice, and only leaves more behind. */
+const offer: Arbitrary<DayOffer> = record({
+  area: constantFrom("a", "b", "c"),
+  day: constantFrom(dayOf(1), dayOf(2)),
+  passed: subarray(["hello", "thanks", "water"]),
+}).map(({ area, day: chosenOn, passed }) => ({
+  area,
+  day: chosenOn,
+  passed,
+  lines: [`line-${area}-${chosenOn}`],
+  until: `until-${area}-${chosenOn}`,
+}));
+
 describe("joining is adding: order and repeats change nothing", () => {
   test("phrases", () => {
     expect(() => assertLaws(phrases, joinPhrases)).not.toThrow();
   });
   test("days on which a line was met", () => {
     expect(() => assertLaws(metLine, joinMetLines)).not.toThrow();
+  });
+  test("offers of a day", () => {
+    expect(() => assertLaws(offer, joinOffers, passedInOrder)).not.toThrow();
   });
   test("saves", () => {
     expect(() => assertLaws(saves, joinSaves, byId)).not.toThrow();
@@ -126,13 +153,13 @@ describe("phrases", () => {
     );
   });
 
-  test("the openings of one day stand in the order in which they arrived", () => {
-    const opened = (arrival: number): PhraseMarks => ({
+  test("the openings of one day stand in the order of their turns", () => {
+    const opened = (turn: number): PhraseMarks => ({
       isHeard: true,
       isBuilt: false,
       isStarted: false,
       openedOn: dayOf(1),
-      arrival,
+      turn,
     });
     const facts = new Map([
       ["water", opened(2)],
@@ -140,6 +167,82 @@ describe("phrases", () => {
       ["thanks", opened(1)],
     ]);
     expect(byLastOpening(facts)).toEqual(["hello", "thanks", "water"]);
+  });
+});
+
+describe("the order of the phrases", () => {
+  test("a phrase that is opened again on the same day stands last, and a repeated request changes nothing", () => {
+    const opened = openPhrase(openPhrase(new Map(), "hello", dayOf(1)), "thanks", dayOf(1));
+    const again = openPhrase(opened, "hello", dayOf(1));
+    expect(byLastOpening(joinPhrases(opened, again))).toEqual(["thanks", "hello"]);
+    expect(byLastOpening(joinPhrases(joinPhrases(opened, again), opened))).toEqual([
+      "thanks",
+      "hello",
+    ]);
+  });
+
+  test("a wrong clock loses its day and keeps the marks", () => {
+    const wrong = openPhrase(new Map(), "hello", "2031-01-01");
+    const heard = joinPhrases(wrong, new Map([["hello", { ...noOpening, isHeard: true }]]));
+    const facts = openPhrase(acceptedPhrases(heard, dayOf(1)), "thanks", dayOf(1));
+    expect(byLastOpening(facts)).toEqual(["hello", "thanks"]);
+    expect(facts.get("hello")?.isHeard).toBe(true);
+  });
+});
+
+describe("the old phrases of a day", () => {
+  test("lines and end come from one device, and what was left behind on either stays behind", () => {
+    assert(
+      property(offer, offer, (phone, laptop) => {
+        const joined = joinOffers(phone, laptop);
+        const source = [phone, laptop].find(
+          ({ area, day: on }) => area === joined.area && on === joined.day,
+        );
+        expect([joined.lines, joined.until]).toEqual([source?.lines, source?.until]);
+        const sameDay = [phone, laptop].filter(({ day: on }) => on === joined.day);
+        expect(new Set(joined.passed)).toEqual(new Set(sameDay.flatMap(({ passed }) => passed)));
+        expect(joined.day >= phone.day && joined.day >= laptop.day).toBe(true);
+      }),
+      sampled,
+    );
+  });
+});
+
+describe("several phrases in the Memory Bank", () => {
+  const both = [
+    { id: "hello", savedAt: "1", isRemoved: false },
+    { id: "thanks", savedAt: "1", isRemoved: false },
+  ];
+
+  test("two phrases with one time get a save each", () => {
+    let last = 0;
+    const known = settleSaves([], both, () => String((last += 1)));
+    expect(known.map(({ phraseId }) => phraseId)).toEqual(["hello", "thanks"]);
+    expect(new Set(known.map(({ id }) => id)).size).toBe(2);
+  });
+
+  test("a new device shows each phrase, with the time of its last save", () => {
+    const answer = ["1", "2", "3"].map((id) => ({
+      id,
+      phraseId: id === "3" ? "thanks" : "hello",
+      savedAt: id,
+      isRemoved: false,
+    }));
+    const known = receiveSaves([], answer);
+    expect(toShow(known, [])).toEqual({
+      save: [
+        { id: "hello", savedAt: "2" },
+        { id: "thanks", savedAt: "3" },
+      ],
+      remove: [],
+    });
+  });
+
+  test("a browser that dropped the Memory Bank removes nothing, and shows all again", () => {
+    const shown = markShown(settleSaves([], both, () => "a"));
+    const settled = settleSaves(shown, [], () => "b");
+    expect(settled.map(({ state }) => state)).toEqual(["arrived", "arrived"]);
+    expect(toShow(settled, []).save.map(({ id }) => id)).toEqual(["hello", "thanks"]);
   });
 });
 
@@ -157,6 +260,16 @@ describe("days on which a line was met", () => {
     expect(countMetDays(old)).toBe(5);
     expect(countMetDays(joinMetLines(old, sameDay))).toBe(5);
     expect(countMetDays(joinMetLines(old, nextDay))).toBe(6);
+  });
+
+  test("a line that was met before days were kept counts one more than its days", () => {
+    const before = new Map([["phone", daysBefore(1, null, dayOf(1))]]);
+    expect(countMetDays({ days: [dayOf(1)], before })).toBe(2);
+  });
+
+  test("an old count with a last day in the future goes on counting", () => {
+    const before = new Map([["phone", daysBefore(5, "2031-01-01", dayOf(1))]]);
+    expect(countMetDays({ days: [dayOf(2), dayOf(3)], before })).toBe(7);
   });
 
   test("joining never lowers the count, and never counts more than both together", () => {
@@ -196,6 +309,17 @@ describe("a choice that replaces the one before it", () => {
     expect(decideChoice(held, change("ka", "phone", 2, 0)).value).toBe("ka");
   });
 
+  test("a device that lost its counter can still choose on top of the newest version", () => {
+    const held = decideChoice(undefined, change("krap", "phone", 3, 0));
+    expect(decideChoice(held, change("ka", "phone", 1, held.version)).value).toBe("ka");
+  });
+
+  test("a repeated request that names a version which does not exist yet is taken once", () => {
+    const held = decideChoice(undefined, change("krap", "phone", 1, 0));
+    const once = decideChoice(held, change("krap", "phone", 2, 2));
+    expect(decideChoice(once, change("krap", "phone", 2, 2))).toBe(once);
+  });
+
   test("a repeated or late request changes nothing", () => {
     const changes: Arbitrary<ChoiceChange<string>> = record({
       value: constantFrom("krap", "ka"),
@@ -229,6 +353,10 @@ function change(
 
 function byId(all: readonly AccountSave[]): readonly AccountSave[] {
   return all.toSorted((one, other) => (one.id < other.id ? -1 : 1));
+}
+
+function passedInOrder(one: DayOffer): DayOffer {
+  return { ...one, passed: one.passed.toSorted() };
 }
 
 type Join<Facts> = (one: Facts, other: Facts) => Facts;

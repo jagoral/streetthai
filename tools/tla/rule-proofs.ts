@@ -11,6 +11,13 @@ export type Bounds = Readonly<Record<string, number>>;
 /** One model: the bounds within which it must hold, and one proof for each of its rules. */
 export interface ModelProofs {
   readonly holdsWithin: readonly Bounds[];
+  /** Bounds that take a minute or more. `check-rules.ts --wide` checks only these. */
+  readonly holdsWidely: Bounds;
+  /**
+   * Invariants named `Never...` that the full set of rules must break. They show that the good endings can be
+   * reached, because a model in which nothing arrives would keep every promise.
+   */
+  readonly reaches: readonly string[];
   readonly rules: readonly RuleProof[];
 }
 
@@ -21,8 +28,9 @@ export const modelProofs: Readonly<Record<string, ModelProofs>> = {
       {},
       { MAX_CRASHES: 0, MAX_LOST_BANKS: 1 },
       { MAX_CRASHES: 0, MAX_LOST_RECORDS: 1 },
-      { MAX_CRASHES: 0, MAX_SAVES: 3 },
     ],
+    holdsWidely: { MAX_CRASHES: 0, MAX_SAVES: 3 },
+    reaches: ["NeverEndsSaved", "NeverEndsRemoved"],
     rules: [
       { rule: "undo is a new save", breaks: "NoneIsLost" },
       { rule: "a removal ends only what was shown", breaks: "NoneIsLost" },
@@ -30,16 +38,20 @@ export const modelProofs: Readonly<Record<string, ModelProofs>> = {
       { rule: "missing is not removed", breaks: "NoneIsLost", bounds: { MAX_LOST_BANKS: 1 } },
       { rule: "the Memory Bank is written before the record says so", breaks: "NoneReturns" },
       { rule: "taps wait for the exchange", breaks: "NoneIsLost" },
+      { rule: "a tap that waits goes before the exchange", breaks: "NoneIsLost" },
     ],
   },
   AccountAreas: {
     holdsWithin: [{}, { MAX_FACTS: 1, MAX_SIGN_INS: 3 }],
+    holdsWidely: { MAX_SIGN_INS: 3 },
+    reaches: ["NeverBothServed"],
     rules: [
       { rule: "each area has its own names", breaks: "OnlyTheirOwn" },
       { rule: "the owner is written before the session", breaks: "OnlyTheirOwn" },
       { rule: "signing in reads the owner again under the lock", breaks: "OnlyTheirOwn" },
       { rule: "what was learned after a sign-out is asked about", breaks: "OnlyTheirOwn" },
-      { rule: "the owner is also in the database", breaks: "OnlyTheirOwn" },
+      { rule: "what was learned after a session ended is noted apart", breaks: "OnlyTheirOwn" },
+      { rule: "storage that was lost in part is asked about", breaks: "OnlyTheirOwn" },
       { rule: "an area is deleted only when all of it was sent", breaks: "NothingIsLost" },
       { rule: "an area is deleted only when no tab holds it", breaks: "NothingIsLost" },
     ],
@@ -73,7 +85,12 @@ export function withoutRule(config: string, { rule, breaks, bounds = {} }: RuleP
     /^ {2}WITHOUT = \{\}$/m,
     `  WITHOUT = {"${rule}"}`,
   );
-  return replaceOnce(taken, /^INVARIANTS\n(?: {2}\w+\n)+/m, `INVARIANTS\n  ${breaks}\n`);
+  return onlyInvariant(taken, breaks);
+}
+
+/** The configuration that asks for one invariant and no other. */
+export function onlyInvariant(config: string, name: string): string {
+  return replaceOnce(config, /^INVARIANTS\n(?: {2}\w+\n)+/m, `INVARIANTS\n  ${name}\n`);
 }
 
 /**

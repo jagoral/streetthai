@@ -1,4 +1,4 @@
-import type { Day } from "./met-lines.ts";
+import { isAcceptedDay, type Day } from "./met-lines.ts";
 
 /** What is true of one phrase. A mark only ever becomes true, so two devices are joined by adding. */
 export interface PhraseMarks {
@@ -9,16 +9,16 @@ export interface PhraseMarks {
   /** The day on which it was opened last, or `null` when nobody kept one. */
   readonly openedOn: Day | null;
   /**
-   * The number that the server gave to this opening, counted up for each Learner, or 0 while it has not
-   * arrived there. It puts the openings of one day in order.
+   * Puts the openings of one day in order: one more than the highest turn that the device knew. It needs no
+   * clock, and a phrase that is opened again moves to the end.
    */
-  readonly arrival: number;
+  readonly turn: number;
 }
 
 /** The marks of the phrases by their ids. */
 export type PhraseFacts = ReadonlyMap<string, PhraseMarks>;
 
-/** Everything that is true on one side or on the other. The later opening wins, by its day and then by its arrival. */
+/** Everything that is true on one side or on the other. The later opening wins, by its day and then by its turn. */
 export function joinPhrases(one: PhraseFacts, other: PhraseFacts): PhraseFacts {
   const joined = new Map(one);
   for (const [id, marks] of other) {
@@ -26,6 +26,23 @@ export function joinPhrases(one: PhraseFacts, other: PhraseFacts): PhraseFacts {
     joined.set(id, known === undefined ? marks : joinMarks(known, marks));
   }
   return joined;
+}
+
+/** The facts once a phrase stands large on `day`. */
+export function openPhrase(facts: PhraseFacts, id: string, day: Day): PhraseFacts {
+  const turn = Math.max(0, ...[...facts.values()].map((marks) => marks.turn)) + 1;
+  const { isHeard, isBuilt, isStarted } = facts.get(id) ?? noMarks;
+  return new Map([...facts, [id, { isHeard, isBuilt, isStarted, openedOn: day, turn }]]);
+}
+
+/** The facts without days that no clock can be right about. The marks of such a phrase stay. */
+export function acceptedPhrases(facts: PhraseFacts, today: Day): PhraseFacts {
+  return new Map(
+    [...facts].map(([id, marks]) => {
+      const isWrong = marks.openedOn !== null && !isAcceptedDay(marks.openedOn, today);
+      return [id, isWrong ? { ...marks, openedOn: null } : marks];
+    }),
+  );
 }
 
 /** The facts under the ids that the phrases have today. What was heard under a retired id counts for the new one. */
@@ -48,19 +65,21 @@ export function byLastOpening(facts: PhraseFacts): readonly string[] {
     .map(([id]) => id);
 }
 
+const noMarks = { isHeard: false, isBuilt: false, isStarted: false };
+
 function joinMarks(one: PhraseMarks, other: PhraseMarks): PhraseMarks {
-  const { openedOn, arrival } = compareOpenings(one, other) < 0 ? other : one;
+  const { openedOn, turn } = compareOpenings(one, other) < 0 ? other : one;
   return {
     isHeard: one.isHeard || other.isHeard,
     isBuilt: one.isBuilt || other.isBuilt,
     isStarted: one.isStarted || other.isStarted,
     openedOn,
-    arrival,
+    turn,
   };
 }
 
 function compareOpenings(one: PhraseMarks, other: PhraseMarks): number {
-  return compare(one.openedOn ?? "", other.openedOn ?? "") || one.arrival - other.arrival;
+  return compare(one.openedOn ?? "", other.openedOn ?? "") || one.turn - other.turn;
 }
 
 function compare(one: string, other: string): number {

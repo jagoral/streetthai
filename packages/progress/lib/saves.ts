@@ -11,9 +11,9 @@ export interface AccountSave {
 }
 
 /**
- * What a device knows of a save. `arrived`: the account has it, and the Memory Bank does not show it yet.
+ * What a device knows of a save. `arrived`: the account has it, and the Memory Bank may not show it yet.
  * `shown`: the Memory Bank shows it, so a removal means it too. `hiding`: another device removed it, and the
- * Memory Bank still shows it. `ended`: it is removed here as well.
+ * Memory Bank may still show it. `ended`: it is removed here as well.
  */
 export type KnownSaveState = "arrived" | "shown" | "hiding" | "ended";
 
@@ -53,7 +53,10 @@ export function joinSaves(
   return [...joined.values()];
 }
 
-/** The record once an answer of the account came. The Memory Bank follows with `settleSaves` and `toShow`. */
+/**
+ * The record once an answer of the account came. `settleSaves` goes before it, because an Undo that is not in the
+ * record yet has the time of an old save, and would be taken for one that arrives. `toShow` follows.
+ */
 export function receiveSaves(
   known: readonly KnownSave[],
   answer: readonly AccountSave[],
@@ -68,10 +71,10 @@ export function receiveSaves(
 
 /**
  * The record once it has read the Memory Bank, where the Learner saves and removes. A removal ends every save that
- * was shown and none that only arrived. A document that is missing ends nothing: the browser dropped it.
+ * was shown and none that only arrived. A document with the time of a save that arrived shows that save. A document that is missing ends nothing: the browser dropped it.
  * A phrase that is saved without a save in the record gets a new one, also after an Undo, which
- * brings back the old time. Before an exchange and after its answer, call it while no tap can change the
- * Memory Bank. `newId` returns a random id.
+ * brings back the old time. Call it before a request and before its answer is joined, once every tap that waits is
+ * carried out, and while no other tap can change the Memory Bank. `newId` returns a random id.
  */
 export function settleSaves(
   known: readonly KnownSave[],
@@ -80,7 +83,7 @@ export function settleSaves(
 ): readonly KnownSave[] {
   const documents = new Map(bank.map((phrase) => [phrase.id, phrase]));
   const settled = known.map((save) => {
-    const state = settledState(save.state, documents.get(save.phraseId));
+    const state = settledState(save, documents.get(save.phraseId));
     return state === save.state ? save : { ...save, state };
   });
   const added = bank
@@ -124,14 +127,19 @@ export function markShown(known: readonly KnownSave[]): readonly KnownSave[] {
 
 function stateAfter(before: KnownSaveState | undefined, isRemoved: boolean): KnownSaveState {
   if (!isRemoved) return before ?? "arrived";
-  return before === "shown" || before === "hiding" ? "hiding" : "ended";
+  return before === undefined || before === "ended" ? "ended" : "hiding";
 }
 
-function settledState(state: KnownSaveState, document: BankPhrase | undefined): KnownSaveState {
+function settledState(
+  { state, savedAt }: KnownSave,
+  document: BankPhrase | undefined,
+): KnownSaveState {
   if (state === "ended") return state;
   if (document === undefined) return state === "hiding" ? "ended" : "arrived";
-  if (document.isRemoved) return state === "arrived" ? state : "ended";
-  return state === "arrived" ? "shown" : state;
+  if (state === "arrived") {
+    return !document.isRemoved && document.savedAt === savedAt ? "shown" : state;
+  }
+  return document.isRemoved ? "ended" : state;
 }
 
 function isLive(state: KnownSaveState): boolean {

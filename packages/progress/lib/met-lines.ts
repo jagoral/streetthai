@@ -29,15 +29,20 @@ export function joinMetLines(one: MetLine, other: MetLine): MetLine {
   return { days: latest([...one.days, ...other.days]), before };
 }
 
+/** What an area writes once for a line that it counted before. A last day from a wrong clock becomes `today`. */
+export function daysBefore(count: number, last: Day | null, today: Day): DaysBefore {
+  return { count, last: last === null || isAcceptedDay(last, today) ? last : today };
+}
+
 /**
  * On how many days a line was met. An old count knows only its last day, so of several counts the one that
- * gives the most wins, together with each kept day after it. That can be too low, never too high.
+ * gives the most wins, together with each kept day after it. Days on two devices before that can count too few.
  */
 export function countMetDays({ days, before }: MetLine): number {
   const olds = [...before.values()];
   const known = [...new Set([...days, ...olds.flatMap(({ last }) => last ?? [])])];
   const totals = olds.map(
-    ({ count, last }) => count + (last === null ? 0 : known.filter((day) => day > last).length),
+    ({ count, last }) => count + known.filter((day) => day > (last ?? "")).length,
   );
   return Math.max(known.length, ...totals);
 }

@@ -44,18 +44,19 @@ RxDB's replication protocol is not used. In it one side of a conflict wins, but 
 | Kind | Rule when two devices differ |
 | :-- | :-- |
 | Phrases heard, built, started | A mark only ever becomes true. A retired id is mapped to the current one first. |
-| Order of the phrases | The day of the last opening, then its arrival at the server. |
+| Order of the phrases | The day of the last opening, then its turn: one more than the highest turn that the device knew. |
 | Days on which a line was met | All days together, each once, at most the latest 30. A count from before days were kept stays beside them, one per area, and the largest total wins. |
 | Saved phrases | One entry per save, with a random id. "Removed" only ever becomes true. |
-| Polite word, later the missed answers | The account wins when both sides changed. The next change of the device that made the last one is never a conflict. |
+| Old phrases offered on a day | The newer day wins. For one day, the lines and the end come from one device, the same one everywhere, and what was left behind on either counts. |
+| Polite word, old phrases not remembered, later the missed answers | The account wins when both sides changed. The next change of the device that made the last one is never a conflict. |
 | First conversation said to its end, sound intro done | A mark only ever becomes true. |
 
 - **Missing is not removed.** A browser may drop its storage at any time. Only a removal that somebody tapped travels.
-- **A removal ends the saves that the device showed, and no other.** A phrase that was saved again elsewhere stays saved. Undo is a new save in the old place, because the removal may have reached the account already.
+- **A removal ends the saves that the device showed, and no other.** A phrase that was saved again elsewhere stays saved. After an exchange has noted the removal, Undo is a new save in the old place. Before that it only takes back the tap, so a removal on another device still counts.
 - **When in doubt a phrase stays saved.** After a crash in the middle of an exchange, one removal may have to be repeated. No save is lost.
-- **Saves are settled with the Memory Bank while no tap can change it.** The device joins the answer, changes the Memory Bank, and only then notes what it shows.
+- **Taps and the exchange take turns, under the lock `streetthai.saved` that taps use already.** The notes that wait are carried out before a request, before its answer and before the Memory Bank is changed. Otherwise a waiting removal would end a save that nobody saw. The device then notes its own saves and removals, joins the answer, changes the Memory Bank, and only then notes what it shows. Without Web Locks there is no exchange.
 - **A device sends single entries, never a whole document**, so an old version of the app cannot erase what it does not know. The same request twice changes nothing.
-- **Limits:** 500 entries and 64 KB per request, 5,000 entries per **Learner**, and no day later than tomorrow. One bad entry is refused alone. Logs hold counts, never ids.
+- **Limits:** 500 entries and 64 KB per request, 5,000 entries per **Learner**, and no day later than tomorrow. A day from a wrong clock is dropped alone, and the marks beside it stay. One bad entry is refused alone. Logs hold counts, never ids.
 - **What stays on the device:** the name, the country, the chosen country and job, the unfinished place in the conversation, theme and sounds, marks of what was asked or seen once, kept recordings, Food choices, and the session. `met-days` also holds the country and the job that the **Learner** said to Bee, so these ids are never sent.
 
 ## Each owner has an area in the browser
@@ -63,15 +64,15 @@ RxDB's replication protocol is not used. In it one side of a conflict wins, but 
 Several people can use one browser. An area is a set of storage keys, a database and a session. It belongs to nobody yet, or to one account. A pointer names the current one, and the keys and the database from before areas are the first one.
 
 - **Without an account nothing leaves the device.** On sign-in the owner is written into the area before there is a session, and then its progress is joined with the account. Anonymous server accounts are not created.
-- **The owner is also written in the database**, because a browser can drop `localStorage` alone. Progress that belongs to an account is then never taken for nobody's.
+- **Storage that was lost in part is asked about.** A browser can drop `localStorage` and keep the database. When the app finds saved phrases and none of its keys, it asks whose they are, as after a sign-out.
 - **Sign-in decides under one lock**, and reads the owner again there. Another tab may have signed in meanwhile.
-- **Names of areas are random and never used again.** What a tab that was left open still writes stays in its own area, and never reaches the next account.
-- **Another account gets its own area.** When somebody learned here after a sign-out, or after a session had ended, the app asks whose it is before it joins anything. After a "no" it stays where it is.
-- **Sign-out empties the device.** It ends the session and goes to the area of nobody. The old area is deleted once the server has confirmed everything in it and no tab holds it. What never travels is then gone from this device.
+- **Names of areas are random and never used again.** What a tab that was left open still writes stays in its own area, and never reaches the next account. Such a tab loads the current area as soon as it notices.
+- **Another account gets its own area.** When somebody learned here after a sign-out, or after a session had ended, the app asks another account whose it is before it joins anything. After a "no" it stays where it is. When the account whose session ended comes back, what was learned meanwhile joins it without a question.
+- **Sign-out empties the device.** It ends the session and goes to the area of nobody, which holds only what somebody learned signed out and nobody claimed. The old area is deleted once the server has confirmed everything in it and no tab holds it. What never travels is then gone from this device.
 
 ## The models prove that each rule is needed
 
-`bun run verify:sync` runs [`SavedSync.tla`](../../specs/tla/SavedSync.tla) for saved phrases on two devices, and [`AccountAreas.tla`](../../specs/tla/AccountAreas.tla) for people and tabs in one browser. [`check-rules.ts`](../../tools/tla/check-rules.ts) then takes out one rule after the other, and fails unless the model breaks the promise that this rule keeps. The same walk of two devices runs on the functions of `@streetthai/progress`.
+`bun run verify:sync` runs [`SavedSync.tla`](../../specs/tla/SavedSync.tla) for saved phrases on two devices, and [`AccountAreas.tla`](../../specs/tla/AccountAreas.tla) for people and tabs in one browser. [`check-rules.ts`](../../tools/tla/check-rules.ts) then takes out one rule after the other, and fails unless the model breaks the promise that this rule keeps. It also shows that the good endings can be reached, because a model in which nothing arrives would keep every promise. `bun run verify:sync-wide` checks larger bounds and takes a minute or more. The same walk of two devices runs on the functions of `@streetthai/progress`.
 
 ## Two marks tell a page what the database cannot say in time
 

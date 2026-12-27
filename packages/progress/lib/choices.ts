@@ -27,6 +27,8 @@ export function decideChoice<Value>(
   { value, basedOn, area, number }: ChoiceChange<Value>,
 ): Choice<Value> {
   if (held === undefined) return { value, version: 1, area, number };
-  const isNext = held.area === area ? number > held.number : basedOn === held.version;
+  const isRepeated = held.area === area && held.number === number && held.value === value;
+  if (isRepeated) return held;
+  const isNext = basedOn === held.version || (held.area === area && number > held.number);
   return isNext ? { value, version: held.version + 1, area, number } : held;
 }
