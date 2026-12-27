@@ -50,6 +50,8 @@ export interface PlaceStore {
   build(phrase: OpenedPhrase): void;
   /** Remembers that Start of a Topic leads to this phrase, so that Home goes on there once it is open. */
   start(phrase: OpenedPhrase): void;
+  /** Shows what another part of the app has written into the storage, such as progress from another device. */
+  refresh(): void;
   /** Calls `listener` after each change, until the returned function is called. */
   subscribe(listener: () => void): () => void;
 }
@@ -118,6 +120,7 @@ export function createPlaceStore(
         return built.includes(id) ? kept : { ...kept, built: [...built, id] };
       }),
     start: (phrase) => change((kept) => placesStarted(kept, phrase)),
+    refresh: () => change((kept) => kept),
     subscribe(listener) {
       listeners.add(listener);
       return () => listeners.delete(listener);

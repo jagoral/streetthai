@@ -14,6 +14,11 @@ export interface SharedBrowser {
   readonly newName: () => string;
   /** Loads the app anew, so that the tab opens the current area: at `address`, or where it is. */
   readonly loadAnew: (address?: string) => void;
+  /**
+   * Sends once more what the account does not have, before a sign-out. It never rejects, and takes a few seconds at
+   * most. Without it a sign-out empties nothing, because this device may hold the only copy.
+   */
+  readonly sendLast?: (() => Promise<void>) | undefined;
 }
 
 /**

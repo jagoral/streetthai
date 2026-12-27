@@ -1,0 +1,63 @@
+[data-picture="word-is-expensive"] {
+  .cat-asleep,
+  .low-coin,
+  .expensive-sweat,
+  [data-step="0"] :is(.high-coin, .expensive-mouth) {
+    opacity: 0;
+  }
+
+  [data-step="0"] .high-coin {
+    transform: translateY(-30px);
+  }
+
+  :is([data-step="1"], [data-step="2"]) .low-price {
+    opacity: 0.25;
+  }
+
+  [data-step="2"] .expensive-sweat {
+    opacity: 1;
+  }
+
+  .standing-head {
+    transform-box: view-box;
+    transform-origin: 0 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-step="1"]:not([data-next]) {
+      & .low-price {
+        transition: opacity 160ms linear var(--voice-at);
+      }
+
+      & .high-coin {
+        transition-duration: 240ms;
+        transition-property: opacity, transform;
+        transition-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
+      }
+
+      & .expensive-mouth {
+        transition: opacity 60ms linear calc(var(--voice-at) + 500ms);
+      }
+    }
+
+    [data-step="2"]:not([data-next]) {
+      & .standing-head {
+        animation: expensive-no 480ms ease-in-out var(--voice-at) 3;
+      }
+
+      & .expensive-sweat {
+        transition: opacity 160ms linear var(--voice-at);
+      }
+    }
+  }
+}
+
+@keyframes expensive-no {
+  25% {
+    transform: translateX(-4px) rotate(-4deg);
+  }
+
+  75% {
+    transform: translateX(4px) rotate(4deg);
+  }
+}
