@@ -1,5 +1,4 @@
-import { createDb } from "@streetthai/db";
-import { deleteDb } from "@streetthai/db/delete";
+import { createDb, deleteDb } from "@streetthai/db";
 import { getRxStorageDexie } from "rxdb/plugins/storage-dexie";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { clearTestDatabases } from "../../../packages/db/tests/clear-test-databases.ts";
@@ -34,7 +33,7 @@ function deleteAll(changed: Partial<Parameters<typeof deleteOldAreas>[0]> = {}) 
     inAreaTurn: onlyInTurn("delete-old-areas-test"),
     inSavedTurn,
     openDatabase,
-    deleteDatabase: deleteDb,
+    deleteDatabase: (name) => deleteDb({ storage: getRxStorageDexie(), name }),
     today: () => today,
     newId,
     ...changed,
