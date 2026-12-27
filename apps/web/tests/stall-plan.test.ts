@@ -30,6 +30,7 @@ import {
   type LastVisit,
 } from "../src/features/stall/stall-visits.ts";
 import { areaKey, createArea } from "../src/lib/area.ts";
+import { leaveArea } from "../src/lib/area-owners.ts";
 import { mapStorage } from "./map-storage.ts";
 
 const talk = await createContentCatalog("user-testing", committedLibrary).getStallTalk();
@@ -335,6 +336,16 @@ describe("the last talk on the device", () => {
     expect(visitsIn("area-ann:").last()).toEqual(visit);
   });
 
+  test("is gone for the next person after a sign-out", async () => {
+    const all = mapStorage(new Map());
+    const area = createArea(() => all);
+    createStallVisits(area.openStorage).finished(visit);
+    const browser = { area, openAll: () => all, inTurn, newName: () => "next", loadAnew: () => {} };
+    await leaveArea(browser, { learnerId: "ann" });
+    const next = createStallVisits(createArea(() => all).openStorage);
+    expect(next.last()).toBeUndefined();
+  });
+
   test("something else in its place counts as no talk", () => {
     const storage = mapStorage();
     for (const kept of ["{", "[]", '{"visits":0}', '{"visits":"2"}']) {
@@ -351,6 +362,11 @@ describe("the last talk on the device", () => {
     expect(visits.last()).toEqual(visit);
   });
 });
+
+/** One tab alone has every turn. */
+function inTurn<Result>(work: () => Promise<Result>): Promise<Result> {
+  return work();
+}
 
 interface PlanSetup {
   readonly values?: readonly number[];

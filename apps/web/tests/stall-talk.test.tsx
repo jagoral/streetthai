@@ -9,7 +9,7 @@ import {
   type WordLine,
 } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
-import { expect, test } from "vitest";
+import { afterEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { slowerRate } from "../src/components/slower-toggle.tsx";
@@ -28,7 +28,7 @@ import {
   expectTextInside,
   settle,
 } from "./screen-checks.ts";
-import { zoomText } from "./zoom-text.ts";
+import { growText, resetText, zoomText } from "./zoom-text.ts";
 
 const stall = await createContentCatalog("user-testing", committedLibrary).getStallTalk();
 if (stall === undefined) throw new Error("the library has no talk at the stall");
@@ -49,6 +49,7 @@ const before: LastVisit = {
 const third: LastVisit = { ...before, visits: 2 };
 
 useRidePage([390, 844]);
+afterEach(resetText);
 
 test("the Learner orders, wishes, understands and pays, and the seller comes back to the wish", async () => {
   const opened = await open();
@@ -456,13 +457,16 @@ test.for([
   { width: 1280, height: 800, zoom: 1, voice: "female" },
   { width: 320, height: 568, zoom: 1, voice: "female", last: before, number: 0.7 },
   { width: 1280, height: 800, zoom: 1, voice: "female", last: before, number: 0.7 },
+  { width: 390, height: 844, zoom: 1, grown: 1.3, voice: "female", last: before },
+  { width: 320, height: 568, zoom: 1, grown: 1.3, voice: "male", last: third },
   { width: 320, height: 640, zoom: 2, voice: "female" },
   { width: 1280, height: 800, zoom: 2, voice: "male" },
 ] as const)(
-  "at $width x $height with text at $zoom every page of the talk of a $voice after $last.visits talks with $number fits",
-  async ({ width, height, zoom, voice, last, number }) => {
+  "at $width x $height with text at $zoom and $grown every page of the talk of a $voice after $last.visits talks with $number fits",
+  async ({ width, height, zoom, grown = 1, voice, last, number }) => {
     await page.viewport(width, height);
     if (zoom > 1) await zoomText(zoom);
+    growText(grown);
     const opened = await open({ voice, isWide: width >= 1024, last, number });
     const seen: (string | undefined)[] = [];
     for (let step = 0; step < 60; step += 1) {
@@ -473,7 +477,7 @@ test.for([
       expectReadable(main, "h1, [data-slot='answer-words'] *");
       expectTargets(main);
       const { scrollHeight } = document.documentElement;
-      expect([heading(), zoom === 1 ? scrollHeight : height]).toEqual([heading(), height]);
+      expect([heading(), zoom * grown === 1 ? scrollHeight : height]).toEqual([heading(), height]);
       seen.push(heading());
       if (heading() === "Your drink is paid for.") break;
       await stumbleOn(opened, voice);

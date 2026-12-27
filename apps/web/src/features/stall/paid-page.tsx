@@ -87,7 +87,7 @@ export function PaidPage({
                 onClick={() =>
                   isPlaying ? playback.stop() : setAsked({ id, turn: asked.turn + 1 })
                 }
-                className="-ml-2.5 flex min-h-11 w-[calc(100%+0.625rem)] items-center justify-between gap-3 rounded-2xl px-2.5 text-left touch-control transition-colors duration-120 hover:bg-muted active:bg-muted"
+                className="-ml-2.5 flex min-h-11 w-[calc(100%+--spacing(2.5))] items-center justify-between gap-3 rounded-2xl px-2.5 text-left touch-control transition-colors duration-120 hover:bg-muted active:bg-muted"
               >
                 <span className="min-w-0">
                   <span className="block text-ui-sm text-muted-foreground">{meaning}</span>
