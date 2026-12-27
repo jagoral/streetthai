@@ -760,6 +760,30 @@
       ],
       "better": null,
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "47f605811e98795415e3a20ae9932461c8444dc607f96a26bb80fde1616664e8",
+      "backTranslation": {
+        "line": "And you? / How about you? (polite, male speaker; hands back a question that was just asked, so on its own it does not say what is being asked)",
+        "replies": [
+          "My name is Bee. (polite, male speaker)",
+          "I'm from Chiang Mai. (polite, male speaker)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Minor, in the tip only: the version for someone older is shown without the polite particle, so a learner could drop it with the very person who should hear it. The tip could say to keep the polite word at the end."
+      ],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "another-pillow": [

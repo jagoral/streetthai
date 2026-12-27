@@ -853,6 +853,50 @@
         }
       ],
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "47f605811e98795415e3a20ae9932461c8444dc607f96a26bb80fde1616664e8",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "แล้วคุณล่ะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "สบายดีครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ก็เรื่อยๆ ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "47f605811e98795415e3a20ae9932461c8444dc607f96a26bb80fde1616664e8",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "And you? / What about you? (polite, with the correct question particle คะ for women; natural everyday spoken Thai).",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "(My) name is Bee. (polite, subject omitted; natural everyday spoken Thai).",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "(I) come from Chiang Mai. / (I'm) from Chiang Mai. (polite, subject omitted; natural everyday spoken Thai).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "another-pillow": [
