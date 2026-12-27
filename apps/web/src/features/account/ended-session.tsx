@@ -1,6 +1,7 @@
 import { lazy, Suspense, useRef, useState } from "react";
 import { useLearnerSession } from "../../billing/use-entitlement.ts";
 import { actionClassName } from "../../components/action-class.ts";
+import { PaymentOpenError } from "../../lib/payment-hold.ts";
 import { cn } from "../../lib/utils.ts";
 import { useIsDesktop } from "../../stage/stage-window.ts";
 import type { LeftProgress } from "../settings/left-progress.ts";
@@ -30,8 +31,8 @@ export function EndedSession({ left, ...signIn }: EndedSessionProps) {
     setStep("leaving");
     try {
       await left.leave();
-    } catch {
-      setStep("failed");
+    } catch (error) {
+      setStep(error instanceof PaymentOpenError ? "paying" : "failed");
     }
   }
 
@@ -55,9 +56,11 @@ export function EndedSession({ left, ...signIn }: EndedSessionProps) {
       title="Is this your account?"
       text={`After 90 days without a visit, the app signs out by itself, but the phrases of the account stay on this ${device}. If they are not yours, start with an empty app. They come back when the owner signs in here. If you go on without signing in, the app asks the owner later whether the new phrases are theirs.`}
     >
-      {step === "failed" && (
+      {(step === "failed" || step === "paying") && (
         <p role="alert" className="pb-1 text-ui-md">
-          Nothing was changed. Please try again.
+          {step === "failed"
+            ? "Nothing was changed. Please try again."
+            : "A payment is open in another tab. Finish it first, and then answer here."}
         </p>
       )}
       <button type="button" onClick={() => setStep("signing in")} className={answerClassName}>
@@ -78,6 +81,6 @@ export function EndedSession({ left, ...signIn }: EndedSessionProps) {
   );
 }
 
-type Step = "asking" | "closed" | "signing in" | "leaving" | "failed";
+type Step = "asking" | "closed" | "signing in" | "leaving" | "failed" | "paying";
 
 const SignIn = lazy(async () => ({ default: (await import("./rail-sign-in.tsx")).RailSignIn }));

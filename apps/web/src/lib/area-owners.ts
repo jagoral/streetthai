@@ -17,6 +17,7 @@ import {
   type AreaStorage,
 } from "./area.ts";
 import type { InTurn } from "./in-turn.ts";
+import { isPaying, PaymentOpenError } from "./payment-hold.ts";
 
 /** A browser in which each owner has an area. */
 export interface SharedBrowser {
@@ -62,6 +63,7 @@ export async function enterArea(
     const stays = owner === learnerId || (owner === null && own.length === 0);
     const found = stays ? current : own[0];
     const target = found ?? `area-${newName()}:`;
+    if (target !== current) await refuseWhilePaying();
     all.setItem(target + ownerKey, learnerId);
     if (found === undefined) vouch(storageBehind(all, target), verified.token);
     mustLoad = isLost || target !== area.prefix();
@@ -119,6 +121,7 @@ export async function leaveEndedArea(
   let isLeft = false;
   await browser.inTurn(async () => {
     if (!showsLeftProgress(browser, session)) return;
+    await refuseWhilePaying();
     browser.openAll().setItem(areaKey, `area-${browser.newName()}:`);
     isLeft = true;
   });
@@ -143,6 +146,7 @@ export async function removeLeftProgress(
     const prefix = area.prefix();
     const before = all.getItem(areaKey);
     if (!showsLeftProgress(browser, session)) return;
+    await refuseWhilePaying();
     all.setItem(areaKey, `area-${newName()}:`);
     try {
       all.setItem(prefix + removedKey, "1");
@@ -154,6 +158,14 @@ export async function removeLeftProgress(
     isRemoved = true;
   });
   return isRemoved;
+}
+
+/**
+ * Another area loads all other tabs anew. A tab with an open payment could then not show whether it went through. Where
+ * the browser cannot tell, nobody is held up.
+ */
+async function refuseWhilePaying(): Promise<void> {
+  if (await isPaying().catch(() => false)) throw new PaymentOpenError();
 }
 
 /** The areas of an account in this browser, without one that its owner removed. */

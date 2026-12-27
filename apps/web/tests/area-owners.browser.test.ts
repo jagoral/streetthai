@@ -30,6 +30,7 @@ import {
   removeLeftProgress,
 } from "../src/lib/area-owners.ts";
 import { inTurnAcrossTabs } from "../src/lib/in-turn.ts";
+import { holdPayment, isPaying, PaymentOpenError } from "../src/lib/payment-hold.ts";
 import { holdArea } from "../src/sync/area-hold.ts";
 import { findLaterAreas } from "../src/sync/later-areas.ts";
 
@@ -750,4 +751,49 @@ test("who says that an ended account is not theirs starts empty, and its owner f
   await guest.signIn("ann");
   await guest.close();
   expect(await openTab().seen()).not.toEqual(nobody);
+});
+
+/** Runs `work` while a payment is open in another tab. */
+async function whilePaying(work: () => Promise<void>) {
+  const end = holdPayment();
+  await expect.poll(() => isPaying()).toBe(true);
+  try {
+    await work();
+  } finally {
+    end();
+    await expect.poll(() => isPaying()).toBe(false);
+  }
+}
+
+test.each([
+  ["somebody says that an ended account is not theirs", leaveEndedArea],
+  ["somebody removes the progress of an ended account", removeLeftProgress],
+])("while a payment is open in another tab nothing changes when %s", async (_, leave) => {
+  const tab = openTab();
+  await tab.signIn("ann");
+  await annLearns(tab);
+  tab.session.write(null);
+  const before = { ...localStorage };
+  await whilePaying(async () => {
+    await expect(leave(tab.browser, tab.session)).rejects.toThrow(PaymentOpenError);
+    expect({ ...localStorage }).toEqual(before);
+  });
+  expect(await leave(tab.browser, tab.session), "and after the payment it works").toBe(true);
+});
+
+test("while a payment is open in another tab, only a sign-in that would load that tab anew is refused", async () => {
+  const tab = openTab();
+  await tab.signIn("ann");
+  tab.session.write(null);
+  const before = { ...localStorage };
+  await whilePaying(async () => {
+    await expect(tab.signIn("ben")).rejects.toThrow(PaymentOpenError);
+    expect({ ...localStorage }).toEqual(before);
+    await tab.signIn("ann");
+    expect(tab.session.read()?.email).toBe("ann");
+    expect(tab.loads).toEqual([]);
+  });
+  tab.session.write(null);
+  await tab.signIn("ben");
+  expect(tab.loads).toEqual(["here"]);
 });

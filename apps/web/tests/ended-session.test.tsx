@@ -18,6 +18,7 @@ import {
   settle,
   type PageSize,
 } from "./screen-checks.ts";
+import { PaymentOpenError } from "../src/lib/payment-hold.ts";
 import { useSettingsPage } from "./settings-harness.tsx";
 
 useSettingsPage("streetthai-ended-session");
@@ -118,4 +119,12 @@ test("a yes opens the sign-in, and after it nothing is asked", async () => {
   await expect.poll(() => api.session.read()?.email).toBe(learner.email);
   await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
   expect(calls).toEqual([]);
+});
+
+test("a no while a payment is open in another tab says what to do first", async () => {
+  await open(phone, () => Promise.reject(new PaymentOpenError()));
+  await button("No, start with an empty app").click();
+  await expect
+    .element(question.getByRole("alert"))
+    .toHaveTextContent("A payment is open in another tab. Finish it first, and then answer here.");
 });

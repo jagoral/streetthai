@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { PaymentOpenError } from "../../lib/payment-hold.ts";
 import { cn } from "../../lib/utils.ts";
 import { answerClassName, QuestionSheet } from "../account/question-sheet.tsx";
 import type { RemovableProgress } from "./left-progress.ts";
@@ -31,8 +32,8 @@ export function RemoveProgressRow({ leftProgress, device, className }: RemovePro
     setStep("removing");
     try {
       await leftProgress.remove();
-    } catch {
-      setStep("failed");
+    } catch (error) {
+      setStep(error instanceof PaymentOpenError ? "paying" : "failed");
     }
   }
 
@@ -50,7 +51,7 @@ export function RemoveProgressRow({ leftProgress, device, className }: RemovePro
         />
       </button>
       <QuestionSheet
-        open={step === "asking" || step === "removing" || step === "failed"}
+        open={step !== "closed" && step !== "looking"}
         onClose={() => setStep("closed")}
         title={`Remove progress from this ${device}?`}
         text={
@@ -68,9 +69,11 @@ export function RemoveProgressRow({ leftProgress, device, className }: RemovePro
         }
         finalFocus={row}
       >
-        {step === "failed" && (
+        {(step === "failed" || step === "paying") && (
           <p role="alert" className="pb-1 text-ui-md">
-            The progress was not removed. Please try again.
+            {step === "failed"
+              ? "The progress was not removed. Please try again."
+              : "A payment is open in another tab. Finish it first, and then remove the progress here."}
           </p>
         )}
         <button
@@ -89,7 +92,7 @@ export function RemoveProgressRow({ leftProgress, device, className }: RemovePro
   );
 }
 
-type Step = "closed" | "looking" | "asking" | "removing" | "failed";
+type Step = "closed" | "looking" | "asking" | "removing" | "failed" | "paying";
 type Sent = "all" | "some" | "unknown";
 
 const allComesBack =

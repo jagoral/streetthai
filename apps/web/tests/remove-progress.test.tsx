@@ -7,6 +7,7 @@ import {
   settle,
   type PageSize,
 } from "./screen-checks.ts";
+import { PaymentOpenError } from "../src/lib/payment-hold.ts";
 import { mountSettings, useSettingsPage } from "./settings-harness.tsx";
 
 useSettingsPage("streetthai-remove-progress");
@@ -115,4 +116,14 @@ test.each([
   const { row } = await openSettings(size, { isThere: false });
   await expect.element(page.getByText("Sign in").first()).toBeVisible();
   await expect.element(row).not.toBeInTheDocument();
+});
+
+test("a removal while a payment is open in another tab says what to do first", async () => {
+  const { question } = await ask(phone, { remove: () => Promise.reject(new PaymentOpenError()) });
+  await question.getByRole("button", { name: "Remove the progress" }).click();
+  await expect
+    .element(question.getByRole("alert"))
+    .toHaveTextContent(
+      "A payment is open in another tab. Finish it first, and then remove the progress here.",
+    );
 });
