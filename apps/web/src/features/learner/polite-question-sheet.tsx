@@ -8,8 +8,9 @@ import {
   type Voice,
 } from "@streetthai/content";
 import { lineSize } from "@streetthai/ui";
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
+import type { Clock } from "../../billing/clock.ts";
 import {
   BottomSheet,
   BottomSheetContent,
@@ -17,6 +18,7 @@ import {
   BottomSheetTitle,
 } from "../../components/ui/bottom-sheet.tsx";
 import { DesktopWindow } from "../../components/ui/desktop-window.tsx";
+import { cn } from "../../lib/utils.ts";
 import { useIsDesktop } from "../../stage/stage-window.ts";
 import { WordRow } from "../../stage/stage-words.tsx";
 import { wordPart } from "../phrases/word-part.ts";
@@ -24,24 +26,42 @@ import { wordPart } from "../phrases/word-part.ts";
 export interface PoliteQuestionSheetProps {
   open: boolean;
   audio: AudioPlayer;
+  clock: Pick<Clock, "sleep">;
   content: Pick<ContentCatalog, "topics" | "getPhrase">;
   onChoose: (voice: Voice) => void;
 }
 
 /**
  * The question for the polite word over a page: a sheet on a phone and a window on a desktop. It stays until one
- * of the two is chosen, and neither is marked. A tap says the word, saves it and leads the focus to the line.
+ * of the two is chosen, and neither is marked before. A tap says the word, saves it at once and marks it. The
+ * sheet closes a moment later, sound or not, so that the Learner sees what they chose and can still take the
+ * other one. Then the focus goes to the line.
  */
-export function PoliteQuestionSheet({ open, audio, content, onChoose }: PoliteQuestionSheetProps) {
+export function PoliteQuestionSheet({
+  open: isAsked,
+  audio,
+  clock,
+  content,
+  onChoose,
+}: PoliteQuestionSheetProps) {
+  const [choice, setChoice] = useState<Choice | undefined>(undefined);
+  const [seen, setSeen] = useState<Choice | undefined>(undefined);
+  useEffect(() => {
+    if (choice === undefined) return;
+    void clock.sleep(timeToSee).then(() => setSeen(choice));
+  }, [choice, clock]);
+  const open = isAsked || choice !== seen;
   const isDesktop = useIsDesktop();
   const heading = useRef<HTMLHeadingElement>(null);
   const say = usePoliteSounds({ audio, content });
   const cards = (
     <PoliteCards
       isWide={isDesktop}
+      chosen={choice?.voice}
       onChoose={(voice) => {
         say(voice);
         onChoose(voice);
+        setChoice({ voice });
       }}
     />
   );
@@ -80,13 +100,21 @@ export function PoliteQuestionSheet({ open, audio, content, onChoose }: PoliteQu
 }
 
 const title = "Choose your polite word";
+/** How long the chosen word stays in sight, in ms. */
+const timeToSee = 1500;
+
+/** One tap. A tap on the same word again is another one, and starts the time again. */
+interface Choice {
+  readonly voice: Voice;
+}
 
 interface PoliteCardsProps {
   isWide: boolean;
+  chosen: Voice | undefined;
   onChoose: (voice: Voice) => void;
 }
 
-function PoliteCards({ isWide, onChoose }: PoliteCardsProps) {
+function PoliteCards({ isWide, chosen, onChoose }: PoliteCardsProps) {
   return (
     <div
       role="group"
@@ -99,6 +127,7 @@ function PoliteCards({ isWide, onChoose }: PoliteCardsProps) {
           type="button"
           data-option=""
           aria-label={politeWords[voice].syllable.soundSpelling}
+          aria-pressed={voice === chosen}
           onClick={() => onChoose(voice)}
           className="relative h-38 rounded-[1.625rem] bg-muted px-6 pt-4 text-left transition-[scale] duration-120 ease-settle active:scale-97 motion-reduce:active:scale-100 lg:h-44 lg:px-7 lg:pt-5 forced-colors:border"
         >
@@ -108,22 +137,43 @@ function PoliteCards({ isWide, onChoose }: PoliteCardsProps) {
               size={lineSize(isWide ? largeWord : smallWord)}
             />
           </span>
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            className="absolute right-4.5 bottom-4.5 size-6"
-            fill="currentColor"
-          >
-            <path
-              d="M8 5.5v13l10.5-6.5z"
-              stroke="currentColor"
-              strokeWidth="3"
-              strokeLinejoin="round"
-            />
-          </svg>
+          <ChoiceMark isChosen={voice === chosen} />
         </button>
       ))}
+      <p role="status" className="sr-only">
+        {chosen !== undefined && `You chose ${politeWords[chosen].syllable.soundSpelling}.`}
+      </p>
     </div>
+  );
+}
+
+interface ChoiceMarkProps {
+  isChosen: boolean;
+}
+
+/** An empty circle, or one with a tick. */
+function ChoiceMark({ isChosen }: ChoiceMarkProps) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="absolute right-4.5 bottom-4.5 size-6"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <circle cx="12" cy="12" r="10" strokeWidth="1.75" className="opacity-45" />
+      <g
+        className={cn(
+          "origin-center transition-[scale,opacity] duration-180 ease-settle motion-reduce:transition-none",
+          isChosen ? "scale-100 opacity-100" : "scale-50 opacity-0",
+        )}
+      >
+        <circle cx="12" cy="12" r="11" fill="currentColor" stroke="none" />
+        <path d="M7.2 12.4l3.2 3.2 6.4-6.8" strokeWidth="2.25" className="stroke-muted" />
+      </g>
+    </svg>
   );
 }
 

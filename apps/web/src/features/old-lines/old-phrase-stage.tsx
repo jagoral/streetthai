@@ -17,6 +17,7 @@ import { StagePlayer, StageSlower } from "../../stage/stage-controls.tsx";
 import { ignoreHeldKey, keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
+import { useHighPoliteNote } from "../learner/high-polite-note.ts";
 import { HomeHeader } from "../home/home-header.tsx";
 import { useCardPlayback } from "../phrases/use-card-playback.ts";
 import { PhraseWarning } from "../phrases/phrase-warning.tsx";
@@ -120,6 +121,7 @@ function OpenPhrase({
     clock,
   );
   const card = cards.cardOf(phrase.id);
+  const whyHigh = useHighPoliteNote(isHeard ? card : undefined);
   const line: SpokenLine = card?.lines[voice] ?? noLine;
   const meanings = useWordMeanings(card?.lines[voice]);
   const clip = useClipPlayback({
@@ -193,7 +195,7 @@ function OpenPhrase({
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <h2 className="min-w-0 text-ui-title grand:text-ui-title-wide">{phrase.meaning}</h2>
             <HomeSave save={save} />
-            <WhatToDo isHeard={isHeard} className="pt-1 text-ui-lead" />
+            <WhatToDo isHeard={isHeard} note={whyHigh(card)} className="pt-1 text-ui-lead" />
           </div>
           <PhraseWarning phrase={phrase} />
         </div>

@@ -26,7 +26,7 @@ test.each([
     const { audio, local, close } = await open(path);
     await expect.element(question()).toBeVisible();
     await expect.element(question().getByRole("heading")).toHaveFocus();
-    expect(question().element().querySelector("[aria-pressed], [aria-checked]")).toBeNull();
+    expect(question().element().querySelector('[aria-pressed="true"]')).toBeNull();
     expectNoHorizontalOverflow(question().element());
 
     await card("female").click();

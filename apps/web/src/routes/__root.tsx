@@ -33,6 +33,7 @@ import type { ConversationStore } from "../features/conversation/conversation-st
 import { useLearner } from "../features/learner/use-learner-voice.ts";
 import type { FirstSave } from "../features/saved/first-save.ts";
 import type { SavedStore } from "../features/saved/saved-store.ts";
+import type { HighPoliteNote } from "../features/learner/high-polite-note.ts";
 import type { SoundsMark } from "../features/sounds/sounds-mark.ts";
 import type { MissedStore } from "../features/answer-drill/missed-store.ts";
 import type { MetDaysStore } from "../features/old-lines/met-days.ts";
@@ -72,6 +73,7 @@ export interface RouterContext {
   listScroll: ListScroll;
   stage: StageMemory;
   soundsMark: SoundsMark;
+  highPoliteNote: HighPoliteNote;
   conversationStore: ConversationStore;
   movingPictures: MovingPictures;
 }

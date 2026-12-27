@@ -278,6 +278,9 @@ export function CardBody({
   );
 }
 
+/** On a very short phone it leaves its room to the sentence about ká, which stands there once. */
+const besideNoteClassName = "short:group-has-data-[slot=high-polite-note]/card:hidden";
+
 interface ReplyRowsProps {
   card: NotedPhrase;
   /** Says the replies. */
@@ -355,7 +358,10 @@ function ReplyRows({
         </div>
       )}
       {note !== undefined && (
-        <GoodToKnowRow note={note} className={reply === undefined ? undefined : "compact:hidden"} />
+        <GoodToKnowRow
+          note={note}
+          className={reply === undefined ? besideNoteClassName : "compact:hidden"}
+        />
       )}
     </div>
   );

@@ -1,3 +1,4 @@
+import { useHighPoliteNote } from "../features/learner/high-polite-note.ts";
 import { wordsOfPhrase } from "../features/words/phrase-words.ts";
 import { phraseGate, type TopicPhrase } from "@streetthai/content";
 import { Navigate, ScriptOnce, createFileRoute, notFound, redirect } from "@tanstack/react-router";
@@ -142,6 +143,7 @@ function PhraseOnDesktop({ onMeet }: PhrasePageProps) {
   const standsAlone = saved.list !== undefined || set !== undefined || simple !== undefined;
   const opensReplies = useAtReplies();
   const ownHint = useOwnHint();
+  const whyHigh = useHighPoliteNote(card);
   if (phraseGate(card, access) === "locked") {
     const search = { phrase: card.id, ...listSearch(saved.list), ...simpleSearch(simple) };
     return <Navigate to="/plans" search={search} replace />;
@@ -165,7 +167,7 @@ function PhraseOnDesktop({ onMeet }: PhrasePageProps) {
       set={set}
       simple={simple}
       words={standsAlone ? undefined : wordsOfPhrase(content, card.id, ownHint(card.id))}
-      hint={ownHint(card.id)}
+      hint={ownHint(card.id) ?? whyHigh(card)}
       answerTo={(question) => {
         const { occupation } = conversationStore.read();
         const answer = openAnswerTo(content, { occupation, access }, card.id, question);
