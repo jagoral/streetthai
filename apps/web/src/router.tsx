@@ -144,7 +144,7 @@ export function getRouter() {
     clock,
     billingApi,
     paddle: createBrowserPaddleAdapter(),
-    payments: createPaymentNotes(area.openStorage),
+    payments: createPaymentNotes(openDeviceStorage),
     access,
     lastAccess: createLastAccess({
       access,

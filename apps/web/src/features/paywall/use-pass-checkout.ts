@@ -154,7 +154,7 @@ export function usePassCheckout({
     const { expiresAt } = answer.cache;
     const earlier = payments.read(session.learnerId, clock.now());
     const isEarlierHere = earlier !== null && hasArrived(earlier, expiresAt);
-    if (isEarlierHere) payments.clear();
+    if (isEarlierHere) payments.clear(session.learnerId);
     if (expiresAt?.getTime() !== shownExpiresAt?.getTime()) {
       setPhase({ kind: "idle" });
       if (shownExpiresAt === null) onAccessFound();
@@ -186,12 +186,12 @@ export function usePassCheckout({
       });
       if (signal.aborted) return;
       if (result.kind === "activated" && result.cache.expiresAt !== null) {
-        payments.clear();
+        payments.clear(session.learnerId);
         setPhase({ kind: "activated", expiresAt: result.cache.expiresAt });
       } else if (kind === "activating") {
         setPhase({ kind: "timed_out" });
       } else {
-        payments.clear();
+        payments.clear(session.learnerId);
         setPhase({ kind: "idle" });
         setMessage({ kind: "unclear" });
         onUnclear();
@@ -236,12 +236,12 @@ export function usePassCheckout({
           return;
         case "checkout.payment_stopped":
           mayBePaid = false;
-          payments.clear();
+          payments.clear(session.learnerId);
           update({ isProcessing: false });
           return;
         case "checkout.payment_failed":
           mayBePaid = false;
-          payments.clear();
+          payments.clear(session.learnerId);
           isDeclined = true;
           update({ isProcessing: false });
           return;
