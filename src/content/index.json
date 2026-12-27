@@ -7276,8 +7276,8 @@
             "get-some-water",
             "short-rest",
             "leg-hurts",
-            "come-again-on-thursday",
-            "see-you-tomorrow"
+            "see-you-tomorrow",
+            "come-again-on-thursday"
           ]
         }
       ],
@@ -7437,9 +7437,9 @@
         "replies": 2
       },
       {
-        "id": "come-again-on-thursday",
+        "id": "see-you-tomorrow",
         "status": "generated",
-        "meaning": "See you on Thursday.",
+        "meaning": "See you tomorrow.",
         "tones": {
           "male": "mid",
           "female": "mid"
@@ -7447,9 +7447,9 @@
         "replies": 2
       },
       {
-        "id": "see-you-tomorrow",
+        "id": "come-again-on-thursday",
         "status": "generated",
-        "meaning": "See you tomorrow.",
+        "meaning": "See you on Thursday.",
         "tones": {
           "male": "mid",
           "female": "mid"
@@ -8100,7 +8100,7 @@
     "spotCheck": null,
     "isWhole": true,
     "wordSet": {
-      "title": "What things are like",
+      "title": "Good, easy, clean, open",
       "endsOn": "its-easy",
       "voiced": [
         "generated",
@@ -8529,7 +8529,7 @@
     "spotCheck": null,
     "isWhole": true,
     "wordSet": {
-      "title": "Opposites",
+      "title": "Near, cheap, quiet, strong",
       "endsOn": "bit-expensive",
       "voiced": [
         "generated",
