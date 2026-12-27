@@ -46,6 +46,7 @@ export function SettingsHome({ memory, clickSoundsSetting, ...view }: SettingsHo
           memory={memory}
           clickSoundsSetting={clickSoundsSetting}
           signIn={signIn}
+          leftProgress={view.leftProgress}
         />
       }
     />

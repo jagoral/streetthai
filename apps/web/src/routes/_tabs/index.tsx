@@ -1,6 +1,7 @@
 import type { Voice } from "@streetthai/content";
 import { createFileRoute, useHydrated, useRouter } from "@tanstack/react-router";
 import { Suspense, lazy, useEffect, useRef, useState, type Ref } from "react";
+import { soundAddress } from "../../audio/kept-clips.ts";
 import { useAccess } from "../../billing/access-store.ts";
 import { useAwaitsPaidAccess } from "../../billing/last-access.ts";
 import { addressOf, openPlace } from "../../features/conversation/conversation-address.ts";
@@ -33,7 +34,7 @@ export const Route = createFileRoute("/_tabs/")({
     ]);
     return { home, landing };
   },
-  head: () => ({ links: [{ rel: "preconnect", href: "https://audio.streetthai.app" }] }),
+  head: () => ({ links: [{ rel: "preconnect", href: soundAddress }] }),
   component: FirstPage,
 });
 

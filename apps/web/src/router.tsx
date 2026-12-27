@@ -8,6 +8,7 @@ import { createClickSoundsSetting } from "./audio/click-sounds-setting.ts";
 import { createWebClickSounds } from "./audio/click-sounds.ts";
 import optionSoundUrl from "./audio/click-sounds/low-thumps.mp3";
 import keySoundUrl from "./audio/click-sounds/uhk-soft.mp3";
+import { browserFreeSpace, createKeptClips, soundAddress } from "./audio/kept-clips.ts";
 import { createPartPlayer, unlockOnFirstTap } from "./audio/part-player.ts";
 import { createSlowerStore } from "./audio/slower-store.ts";
 import { putThaiFirst } from "./audio/thai-first.ts";
@@ -77,7 +78,15 @@ export function getRouter() {
     nameOwner(area, session.read()?.learnerId);
     followArea(window, area, openDeviceStorage, loadAnew);
   }
-  const parts = createPartPlayer();
+  const clips = createKeptClips({
+    address: soundAddress,
+    limit: 20_000_000,
+    patience: () => clock.sleep(300),
+    freeSpace: browserFreeSpace,
+  });
+  const parts = createPartPlayer({
+    loadClip: async (url) => (await clips.load(url)).arrayBuffer(),
+  });
   if (typeof window !== "undefined") unlockOnFirstTap(parts, window);
   const access = createAccessStore({ connection: db, billingApi, clock });
   const metDays = createMetDaysStore(area.openStorage, clock);
@@ -86,7 +95,7 @@ export function getRouter() {
     registerServiceWorker: () => void lineIsFree().then(registerServiceWorker),
     content: createContentCatalog(BUILD_MODE, committedLibrary),
     ...putThaiFirst(
-      createHtmlAudioPlayer(undefined, parts),
+      createHtmlAudioPlayer(undefined, parts, clips),
       createWebClickSounds({
         urls: { key: keySoundUrl, option: optionSoundUrl },
         random: () => Math.random(),
