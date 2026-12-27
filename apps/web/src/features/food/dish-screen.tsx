@@ -58,11 +58,12 @@ export function DishScreen({
   const { slug, kind, note } = dish;
   const back = dishWayBack(search);
   const said = useDishOrder({ dish, changes, short }, voice);
-  const { chosen, lines, longer } = said;
+  const { chosen, lines, longer, isLongerSame } = said;
   const playbackRate = useSlower(slower) ? slowerRate : 1;
   const spoken = useSpokenLines({ audio, urls: clipsOf(lines), playbackRate });
   const sound = useOrderSound({ audio, lines, playbackRate, motion });
   const [isLonger, setIsLonger] = useState(false);
+  if (isLonger && !isLongerSame) setIsLonger(false);
 
   return (
     <ScreenFrame
@@ -139,6 +140,7 @@ export function DishScreen({
           <>
             <LongerWayButton
               isOpen={isLonger}
+              isThere={isLongerSame}
               onPress={() => setIsLonger((last) => !last)}
               className="mt-2 min-h-11 self-start"
             />

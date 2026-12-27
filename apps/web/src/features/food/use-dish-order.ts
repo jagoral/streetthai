@@ -36,6 +36,8 @@ export interface DishOrder {
   readonly rows: readonly ThaiRow[];
   /** The full line of the dish, when the order is a shorter one. */
   readonly longer: LongerOrder | undefined;
+  /** Whether the full line asks for the same meat as the order, so that nobody who chose another one can say it by mistake. */
+  readonly isLongerSame: boolean;
   /** The short orders that differ in the meat, or none when there is nothing to choose. */
   readonly choices: readonly ShortOrder[];
   /** The one of `choices` that is ordered. */
@@ -95,6 +97,7 @@ export function useDishOrder(
     order,
     rows: ordered === undefined ? rowsOf(full) : [order],
     longer: short && { line: full, amount, usual: short.orders[0].meaning },
+    isLongerSame: ordered === undefined || ordered === short?.orders[0],
     choices,
     choice: choices.length === 0 ? undefined : ordered,
     choose: ({ choice }) => put({ ...plate, meat: choice?.meat }),

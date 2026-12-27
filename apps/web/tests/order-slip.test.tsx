@@ -27,6 +27,7 @@ import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import { shortOrdersOf } from "./short-orders.ts";
 import { boxOf, settle } from "./screen-checks.ts";
+import { zoomText } from "./zoom-text.ts";
 
 useRidePage([390, 844]);
 
@@ -269,31 +270,74 @@ test("a dish offers no meat whose plate is not drawn, and keeps its own descript
 
 test.each([
   [390, 844],
-  [1280, 720],
+  [1280, 800],
 ])(
-  "at %i x %i the longer way keeps its own name with every meat, and is heard alone",
+  "at %i x %i the longer way is heard alone, and leaves without moving anything when another meat is chosen",
   async (width, height) => {
     await page.viewport(width, height);
     const { audio } = await mountApp("/food/pad-kra-pao", { content: recorded });
-    await change("minced pork").click();
-    await meats()
-      .getByRole("button", { name: /Chicken$/ })
-      .click();
-    await page.getByRole("heading", { level: 1 }).click();
-    await page.getByRole("button", { name: "A longer way to say it" }).click();
-    const longer = page.getByRole("group", {
-      name: "Pad kra pao with minced pork over rice",
-    });
-    await expect.element(longer).toBeVisible();
+    const button = page.getByRole("button", { name: "A longer way to say it" });
+    await expect.element(button).toBeVisible();
+    await settle(page.getByRole("main").element());
+    const before = placesOnPage();
+    await button.click();
+    const longer = page.getByRole("group", { name: "Pad kra pao with minced pork over rice" });
     await longer.getByRole("button", { name: /^Play: / }).click();
     await expect
       .poll(() => audio.started.at(-1))
       .toBe(packDish("pad-kra-pao").sentences.male.clip?.url);
     await expect.element(play()).toHaveAttribute("aria-pressed", "false");
-    await page.getByRole("button", { name: "A longer way to say it" }).click();
+    await chooseMeat("minced pork", "Chicken");
     await expect.element(longer).not.toBeInTheDocument();
+    await expect.element(button).not.toBeInTheDocument();
+    await settle(page.getByRole("main").element());
+    expect(placesOnPage()).toEqual(before);
+    await chooseMeat("chicken", "Minced pork");
+    await expect.element(button).toHaveAttribute("aria-expanded", "false");
   },
 );
+
+test.each([
+  [320, 568, 1],
+  [320, 568, 2],
+  [360, 640, 1],
+  [390, 664, 1],
+  [390, 844, 1],
+])(
+  "at %i x %i and zoom %i every meat is in sight above Show the vendor",
+  async (width, height, zoom) => {
+    await page.viewport(width, height);
+    await mountApp("/food/pad-kra-pao", { content: recorded });
+    await expect.element(change("minced pork")).toBeVisible();
+    if (zoom > 1) await zoomText(zoom);
+    await settle(page.getByRole("main").element());
+    await change("minced pork").click();
+    await expect.element(meats()).toBeVisible();
+    await settle(meats().element());
+    const vendor = boxOf(page.getByRole("button", { name: "Show the vendor" }).element());
+    for (const meat of meats().getByRole("button").elements()) {
+      const { left, right, top, bottom } = boxOf(meat);
+      expect(Math.min(left, top)).toBeGreaterThanOrEqual(0);
+      expect(right).toBeLessThanOrEqual(width);
+      expect(bottom).toBeLessThanOrEqual(vendor.top);
+    }
+  },
+);
+
+test("the vendor reads the chosen meat and every extra in Thai", async () => {
+  await mountApp("/food/pad-kra-pao", { content: recorded });
+  await chooseMeat("minced pork", "Crispy pork");
+  const buttons = page.getByRole("group", { name: "Change your order" }).getByRole("button");
+  for (const extra of buttons.elements()) await userEvent.click(extra);
+  await page.getByRole("button", { name: "Show the vendor" }).click();
+  const [, , crispy] = shortOrdersOf("pad-kra-pao")?.orders ?? [];
+  const changes = await recorded.getOrderChanges("pad-kra-pao");
+  const lines = [crispy, ...changes].map((line) => line?.lines.male.thai);
+  const vendor = page.getByRole("dialog");
+  await expect.element(vendor).toBeVisible();
+  const shown = [...vendor.element().querySelectorAll('[lang="th"]')].map((row) => row.textContent);
+  expect(shown.join("")).toBe(lines.join(""));
+});
 
 test.each([
   [1024, 768],
@@ -329,6 +373,19 @@ function paleLines(): readonly boolean[] {
 
 function change(meat: string) {
   return page.getByRole("button", { name: `Change ${meat}`, exact: true });
+}
+
+/** Where the warning stands on the page, and how high the slip is, in whole px. */
+function placesOnPage(): readonly number[] {
+  const warning = page.getByRole("main").getByText(notEverything).element();
+  return [boxOf(warning).top + window.scrollY, boxOf(slot("order-line")).height].map(Math.round);
+}
+
+async function chooseMeat(before: string, meat: string): Promise<void> {
+  await change(before).click();
+  await meats()
+    .getByRole("button", { name: new RegExp(`${meat}$`) })
+    .click();
 }
 
 function meats() {

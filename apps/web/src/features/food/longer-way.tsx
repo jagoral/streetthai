@@ -9,12 +9,14 @@ import type { LongerOrder } from "./use-dish-order.ts";
 
 export interface LongerWayButtonProps {
   readonly isOpen: boolean;
+  /** Whether it can be seen and pressed. Without it only its place stays, so that nothing moves. */
+  readonly isThere: boolean;
   readonly onPress: () => void;
   readonly className?: string;
 }
 
-/** Opens and closes the `LongerWay`. It keeps its place and its words, whatever is ordered. */
-export function LongerWayButton({ isOpen, onPress, className }: LongerWayButtonProps) {
+/** Opens and closes the `LongerWay`. It is there only while the order has the meat of the full line. */
+export function LongerWayButton({ isOpen, isThere, onPress, className }: LongerWayButtonProps) {
   return (
     <button
       type="button"
@@ -23,6 +25,7 @@ export function LongerWayButton({ isOpen, onPress, className }: LongerWayButtonP
       onClick={onPress}
       className={cn(
         "text-ui-md text-muted-foreground underline underline-offset-4 hover:text-foreground",
+        !isThere && "invisible",
         className,
       )}
     >

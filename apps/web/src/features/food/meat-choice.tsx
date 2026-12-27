@@ -1,6 +1,6 @@
 import type { ShortOrder, Voice } from "@streetthai/content";
 import { spokenWords } from "@streetthai/ui";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "../../lib/utils.ts";
 import type { WordsBox } from "../../stage/stage-words.tsx";
 
@@ -11,7 +11,10 @@ export interface MeatChoiceProps {
   readonly choice: ShortOrder;
   readonly voice: Voice;
   readonly onChoose: (order: ShortOrder) => void;
-  /** Whether the choices stand side by side over the width of the line, as on a phone. */
+  /** Hears that the list opens or closes, so that nothing else stands open over it. */
+  readonly onToggle: () => void;
+  /** Whether the choices stand side by side over the width of the line, as on a phone, where the page moves up when the
+   * button at its foot would cover them. */
   readonly isFlat: boolean;
 }
 
@@ -20,10 +23,23 @@ export interface MeatChoiceProps {
  * the whole order is in sight while it sounds, and with a press beside it, with Escape, or with a second press on the
  * word.
  */
-export function MeatChoice({ box, choices, choice, voice, onChoose, isFlat }: MeatChoiceProps) {
+export function MeatChoice({
+  box,
+  choices,
+  choice,
+  voice,
+  onChoose,
+  onToggle,
+  isFlat,
+}: MeatChoiceProps) {
   const place = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLUListElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   const { name } = choice.choice ?? { name: "" };
+
+  useLayoutEffect(() => {
+    if (isOpen) list.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -58,7 +74,10 @@ export function MeatChoice({ box, choices, choice, voice, onChoose, isFlat }: Me
         type="button"
         aria-label={`Change ${name.toLowerCase()}`}
         aria-expanded={isOpen}
-        onClick={() => setIsOpen((last) => !last)}
+        onClick={() => {
+          setIsOpen((last) => !last);
+          onToggle();
+        }}
         className={cn(
           "z-20 rounded-2xl border-2 border-dashed border-foreground/35 transition-colors duration-120 hover:border-foreground/70 aria-expanded:border-solid aria-expanded:border-foreground",
           box === undefined ? "relative mt-2 min-h-11 px-4 text-ui-md" : "absolute",
@@ -88,10 +107,11 @@ export function MeatChoice({ box, choices, choice, voice, onChoose, isFlat }: Me
       </button>
       {isOpen && (
         <ul
+          ref={list}
           aria-label="Choose the meat"
           className={cn(
             "added-word absolute z-30 rounded-2xl border border-border bg-card p-1 text-card-foreground shadow-[0_12px_32px_rgb(20_30_50/0.22)]",
-            isFlat ? "no-bar -inset-x-2.5 flex justify-between overflow-x-auto" : "w-max",
+            isFlat ? "-inset-x-2.5 flex scroll-mb-22 flex-wrap justify-around" : "w-max",
           )}
           style={{
             left: isFlat ? undefined : Math.min(box?.left ?? 0, furthestLeft),
@@ -111,7 +131,7 @@ export function MeatChoice({ box, choices, choice, voice, onChoose, isFlat }: Me
                 className={cn(
                   "w-full rounded-xl transition-[scale] duration-120 ease-settle hover:bg-secondary active:scale-97 aria-pressed:bg-secondary motion-reduce:active:scale-100 forced-colors:aria-pressed:outline-2",
                   isFlat
-                    ? "flex min-h-13 flex-col items-center justify-center px-1.5"
+                    ? "flex min-h-13 flex-col items-center justify-center px-1.5 max-[389px]:px-1"
                     : "grid h-11 grid-cols-[7.5rem_1fr] items-center px-3.5 text-left",
                 )}
               >
