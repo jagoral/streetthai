@@ -139,7 +139,7 @@ export const specialDays: MapTopic = {
           meaning: "Please don't splash me!",
           intent:
             "Ask people in the street at Songkran not to throw water at you: don't, splash, softener (yàa sàat ná).",
-          hint: "The tip, in exactly these words: Say it with a smile, and hold up your phone or bag to show why.",
+          hint: "The tip, in exactly these words: At Songkran, the Thai New Year in April, people splash water on each other. Smile as you say it, and point at your phone.",
           sentence: "statement",
           to: "stranger",
           verbs: [],

@@ -115,7 +115,7 @@ export function rowLabel(meaning: string, syllables: readonly Syllable[]): strin
 /**
  * The note of a set in parts. Every syllable of Sound Spelling has its tone, which its mark says. One without
  * a mark is a mid tone when a hyphen joins it to Sound Spelling, or when it is one of `midSyllables`. Some of
- * those are English words too (pan, gin), so a test names every note that says them.
+ * those are English words too (gin, lung), so a test names every note that says them.
  */
 export function noteParts(note: string): readonly NotePart[] {
   const texts = note.split(/([\p{L}\p{M}]+)/u);
@@ -162,7 +162,7 @@ const narrowLanes = { plain: 196, swatch: 160 };
 
 /** The Thai syllables without a tone mark that a note says as a word of their own. */
 const midSyllables: ReadonlySet<string> = new Set(
-  "bai bpai bpen chaam dii dtua gin glai kruu lung maa pan wan yen".split(" "),
+  "bai bpai bpen chaam dii dtua gin glai kruu lung maa nʉng rɛɛng wan yen".split(" "),
 );
 
 const toneMarks: readonly (readonly [mark: string, tone: Tone])[] = [
