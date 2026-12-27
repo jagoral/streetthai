@@ -1,6 +1,7 @@
 import type { OrderChange } from "@streetthai/content";
 import { Fragment } from "react";
 import { keepFocus } from "../../stage/stage-keys.ts";
+import { moveWithArrows } from "./arrow-focus.ts";
 
 export interface AddToOrderProps {
   readonly changes: readonly OrderChange[];
@@ -8,13 +9,14 @@ export interface AddToOrderProps {
   readonly onToggle: (change: OrderChange) => void;
 }
 
-/** What somebody can ask for. A press adds it to the plate, and a second press takes the same thing back. */
+/** What somebody can ask for. A press adds it to the plate, and a second press takes the same thing back. The arrow keys move through the wishes. */
 export function AddToOrder({ changes, chosen, onToggle }: AddToOrderProps) {
   if (changes.length === 0) return null;
   return (
     <div
       role="group"
       aria-label="Change your order"
+      onKeyDown={moveWithArrows}
       className="flex w-full flex-wrap justify-center gap-2 px-3 pt-3 compact:pt-2 short:pt-1.5"
     >
       {changes.map((change) => {
