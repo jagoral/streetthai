@@ -41,6 +41,7 @@ import { spokenStep, stepTitle, trailSteps } from "./step-words.ts";
 import { TrailBar } from "../steps/trail-bar.tsx";
 import { useBuildUp } from "./use-build-up.ts";
 import { stageMeanings, useStageSteps } from "./use-stage-steps.ts";
+import { asTitle } from "../../lib/as-title.ts";
 
 export interface BuildUpStageProps extends Omit<
   BuildUpScreenProps,
@@ -332,7 +333,9 @@ export function BuildUpStage({
                   )}
                   style={{ visibility: index === step ? undefined : "hidden" }}
                 >
-                  {index === last && reply !== undefined ? reply.meaning : stepTitle(meaning)}
+                  {index === last && reply !== undefined
+                    ? asTitle(reply.meaning)
+                    : stepTitle(meaning)}
                 </Title>
               );
             })}

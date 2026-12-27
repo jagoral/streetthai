@@ -3,6 +3,7 @@ import { afterEach, describe, expect, onTestFinished, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { lastAccessKey } from "../src/billing/last-access.ts";
 import { placesKey } from "../src/features/topics/places.ts";
+import { asTitle } from "../src/lib/as-title.ts";
 import { mountApp, useAppPage, type AppSetup } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
@@ -389,7 +390,7 @@ describe("on a desktop", () => {
       .toSorted((a, b) => b.meaning.length - a.meaning.length)[0];
     const before = ids[ids.indexOf(long?.id ?? "") - 1] ?? "";
     await open("/", [...ids.filter((id) => id !== before), before], { content: frozenCatalog });
-    await expect.element(heading(long?.meaning ?? "")).toBeVisible();
+    await expect.element(heading(asTitle(long?.meaning ?? ""))).toBeVisible();
     const main = page.getByRole("main").element();
     await settle(main);
     expect(main.scrollHeight).toBeLessThanOrEqual(main.clientHeight);
@@ -399,7 +400,7 @@ describe("on a desktop", () => {
   test("going on from the last phrase without playing it finishes all, and it does not come back", async () => {
     await page.viewport(1280, 800);
     await open("/", greetings);
-    await expect.element(heading("I'll pay in cash.")).toBeVisible();
+    await expect.element(heading("I'll pay in cash")).toBeVisible();
     expect(page.getByText(allFree).elements()).toEqual([]);
     const count = page.getByText(/^\d+ of \d+ opened$/);
     const seen: (string | undefined)[] = [];

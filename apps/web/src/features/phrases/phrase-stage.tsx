@@ -51,6 +51,7 @@ import { meantWords, useWordMeanings } from "./word-meanings.ts";
 import { WordSwitch, useWordSwitch } from "./word-switch.tsx";
 import { cn } from "../../lib/utils.ts";
 import { inWholeNames } from "../../lib/in-whole-names.ts";
+import { asTitle } from "../../lib/as-title.ts";
 
 export interface PhraseStageProps {
   card: NotedPhrase;
@@ -338,11 +339,11 @@ export function PhraseStage({
       <StageHeading
         label={large.who}
         note={previewNote(large.line)}
-        title={large.meaning}
+        title={asTitle(large.meaning)}
         beside={isLow && answer}
         row={
           under && {
-            of: card.meaning,
+            of: asTitle(card.meaning),
             isShown: reply === undefined,
             content: under,
             isBeside: isLow,

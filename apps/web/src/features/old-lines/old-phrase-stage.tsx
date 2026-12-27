@@ -193,7 +193,9 @@ function OpenPhrase({
             )}
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-            <h2 className="min-w-0 text-ui-title grand:text-ui-title-wide">{phrase.meaning}</h2>
+            <h2 className="min-w-0 text-ui-title grand:text-ui-title-wide">
+              {asTitle(phrase.meaning)}
+            </h2>
             <HomeSave save={save} />
             <WhatToDo isHeard={isHeard} note={whyHigh(card)} className="pt-1 text-ui-lead" />
           </div>

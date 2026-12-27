@@ -161,21 +161,21 @@ describe("the way from Home to the page of its phrase, on a desktop", () => {
     const { router, address } = await hearAndOpen();
     router.history.back();
     await expect.poll(address).toBe("/");
-    await expect.element(heading("Not spicy, please.")).toBeVisible();
+    await expect.element(heading("Not spicy, please")).toBeVisible();
     await expect.element(toPage).toHaveFocus();
     await page.getByRole("button", { name: "Next phrase" }).click();
-    await expect.element(heading("No chili, please.")).toBeVisible();
+    await expect.element(heading("No chili, please")).toBeVisible();
   });
 
   test("the key Home leads to the same phrase, and the next visit goes on", async () => {
     const { router, address } = await hearAndOpen();
     await page.getByRole("link", { name: "Home", exact: true }).click();
     await expect.poll(address).toBe("/");
-    await expect.element(heading("Not spicy, please.")).toBeVisible();
+    await expect.element(heading("Not spicy, please")).toBeVisible();
     await router.navigate({ to: "/settings" });
     await expect.poll(address).toBe("/settings");
     await router.navigate({ to: "/" });
-    await expect.element(heading("No chili, please.")).toBeVisible();
+    await expect.element(heading("No chili, please")).toBeVisible();
   });
 
   test("once the Learner has opened another phrase, Home goes on", async () => {
@@ -183,7 +183,7 @@ describe("the way from Home to the page of its phrase, on a desktop", () => {
     await userEvent.keyboard("{ArrowDown}");
     await expect.poll(address).toBe("/phrases/no-chili");
     await router.navigate({ to: "/" });
-    await expect.element(heading("No chili, please.")).toBeVisible();
+    await expect.element(heading("No chili, please")).toBeVisible();
   });
 });
 

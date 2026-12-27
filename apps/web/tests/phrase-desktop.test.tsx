@@ -57,7 +57,7 @@ test.each(["Escape", "a click"])("%s on the way back opens the Topic", async (wa
 test("a click opens a phrase, plays it, adds a step to Back and keeps the focus on the row", async () => {
   const { audio, router } = mount("how-much");
   await row("Less sweet, please").click();
-  await expect.element(heading("Less sweet, please.")).toBeVisible();
+  await expect.element(heading("Less sweet, please")).toBeVisible();
   expect(audio.started).toEqual([phraseCard("less-sweet").lines.male.clip?.url]);
   expect(document.activeElement?.getAttribute("aria-label")).toBe("Less sweet, please, open");
   expect(router.history.length).toBe(2);
@@ -151,7 +151,7 @@ test("Down and Up open the next row silently and replace the address", async () 
   const { audio, router } = mount("how-much");
   await expect.element(heading(howMuch.meaning)).toBeVisible();
   await userEvent.keyboard("{ArrowDown}");
-  await expect.element(heading("I'll take it to go, please.")).toBeVisible();
+  await expect.element(heading("I'll take it to go, please")).toBeVisible();
   await userEvent.keyboard("{ArrowUp}{ArrowUp}");
   await expect.element(heading("Could I get the bill, please?")).toBeVisible();
   expect(audio.started).toEqual([]);
@@ -166,7 +166,7 @@ test("1 puts what they may say in the large place and plays it, and 1 again trad
   const [reply] = howMuch.replyVariants;
   await expect.element(heading(howMuch.meaning)).toBeVisible();
   await userEvent.keyboard("1");
-  await expect.element(heading(reply?.meaning ?? "")).toBeVisible();
+  await expect.element(heading(asTitle(reply?.meaning ?? ""))).toBeVisible();
   expect(audio.started).toEqual([reply?.lines.male.clip?.url]);
   await expect
     .element(page.getByRole("button", { name: `You say: ${howMuch.meaning}` }))
@@ -210,7 +210,7 @@ test("a screen reader hears who says the large line, after its Thai and not over
     ["You say", howMuch.meaning],
   ] as const) {
     await userEvent.keyboard("1");
-    await expect.element(heading(meaning)).toBeVisible();
+    await expect.element(heading(asTitle(meaning))).toBeVisible();
     expect(saidAfterSound()).toBe("");
     audio.finish();
     await expect.poll(saidAfterSound).toBe(`${who}: ${asTitle(meaning)}`);
@@ -245,7 +245,7 @@ test("a row shows its focus ring inside its own edge, and only when a key moved 
 
 test("the voice picked for a reply stays for the next phrase", async () => {
   mount("pay-cash");
-  await expect.element(heading("I'll pay in cash.")).toBeVisible();
+  await expect.element(heading("I'll pay in cash")).toBeVisible();
   await userEvent.keyboard("1");
   await changeTheirVoice("Female");
   await row("How much is this?").click();
@@ -274,7 +274,7 @@ test("a click with Cmd is left to the browser and plays nothing here", async () 
 
 test("Down stays in the Topic: after its last phrase nothing opens", async () => {
   const { router } = mount("stop-here");
-  await expect.element(heading("Please pull over right here.")).toBeVisible();
+  await expect.element(heading("Please pull over right here")).toBeVisible();
   await userEvent.keyboard("{ArrowDown}{ArrowUp}");
   await expect.element(heading("Where is the restroom?")).toBeVisible();
   expect(router.state.location.pathname).toBe("/phrases/where-toilet");
@@ -341,7 +341,7 @@ test.each([
   const places = new Set<number>();
   for (const id of ["how-much", "card-minimum", "order-holy-basil"]) {
     const { unmount } = mount(id, paid);
-    await expect.element(heading(phraseCard(id).meaning)).toBeVisible();
+    await expect.element(heading(asTitle(phraseCard(id).meaning))).toBeVisible();
     await expect.poll(() => document.querySelector('[data-slot="stage-row"]')).not.toBeNull();
     const stage = document.querySelector("[data-ride-scroller]");
     if (stage === null) throw new Error("no stage");
