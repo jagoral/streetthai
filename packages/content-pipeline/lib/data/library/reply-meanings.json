@@ -206,8 +206,8 @@
   },
   "0dbb4b50be82afdea27ed6248bee2da320d886381fc2bd3436dc2b4b51401c8b": {
     "thai": "อยู่ เข้ามาเลยครับ",
-    "wordMeanings": ["at home", "enter", "come", "really"],
-    "date": "2026-12-25"
+    "wordMeanings": ["at home", "enter", "come", "right away"],
+    "date": "2026-12-27"
   },
   "0e1b378f3f1d531461b3796b637b1b9c2a7c61c750a5e90ded5244b180ec0c98": {
     "thai": "ซอยไหนครับ",
@@ -989,6 +989,11 @@
     "wordMeanings": ["put in", "spring onion", "can", "yes or no?"],
     "date": "2026-12-27"
   },
+  "3ffd056bc37020a683c1744f9ac9836bcc4d86647096277d071828a3b38a1356": {
+    "thai": "เจ็ดสิบบาทครับ",
+    "wordMeanings": ["seventy", "baht"],
+    "date": "2026-12-27"
+  },
   "40260b6ce1be6f155c40a2bbee3c1212d2143028afa961d055da4612f73fcab6": {
     "thai": "เอาจานกี่ใบครับ",
     "wordMeanings": ["take", "plate", "how many", "piece"],
@@ -1113,6 +1118,11 @@
     "thai": "โรงพยาบาลไหนครับ",
     "wordMeanings": ["hospital", "which"],
     "date": "2026-12-25"
+  },
+  "472375fe423db10d53d7ee23b412f15bc448514605c1e90d9d9477131916bb36": {
+    "thai": "หกสิบบาทครับ",
+    "wordMeanings": ["sixty", "baht"],
+    "date": "2026-12-27"
   },
   "472879c00411ff4a9fc8d9f6e04bea29c914ee929fa76e382b8c7a714d0ecfd3": {
     "thai": "ดีแล้วครับ",
@@ -3237,8 +3247,8 @@
   },
   "d8de26dacffe7c0bf4811606d4bece75446f915c59f6cb583f6ba1708ad60e27": {
     "thai": "เข้ามาเลย ประตูเปิดอยู่ครับ",
-    "wordMeanings": ["enter", "come", "really", "door", "open", "right now"],
-    "date": "2026-12-25"
+    "wordMeanings": ["enter", "come", "right away", "door", "open", "right now"],
+    "date": "2026-12-27"
   },
   "d9475e8f158d83968a4bac0c1f381bb117514008c741e7e1fceebc47b9860a98": {
     "thai": "ถอดตรงนี้เลยครับ",

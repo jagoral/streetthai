@@ -18910,6 +18910,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "0fe8910c5fb65d219a0f020d61149126227aab645221be1d73351e63d19cc12c",
+      "backTranslation": {
+        "line": "Can I have one coconut, please?",
+        "replies": ["Would you like a cold one?", "Sixty baht."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "one-grilled-fish": [
@@ -24958,6 +24977,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "3a98465643d1d724a666e5657f09a10fe617543f655edb1a67108f7161267566",
+      "backTranslation": {
+        "line": "Sorry, what was that?",
+        "replies": ["Seventy baht.", "What's your name?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "speak-a-little-thai": [

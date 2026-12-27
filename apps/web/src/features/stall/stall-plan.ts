@@ -307,7 +307,7 @@ export function turnAt(plan: StallPlan, step: StallStep, story: StallStory): Sta
               card: price.card,
               question: {
                 asks: "What does it cost?",
-                options: plan.talk.prices.map(inBaht),
+                options: pricesToHear(plan, story, price).map(inBaht),
                 right: inBaht(price),
               },
             },
@@ -379,14 +379,41 @@ export function isTriedFromMemory({ isFirst, known }: StallPlan, { ways }: Stall
   return !isFirst && ways.some(({ own }) => known.has(own.id));
 }
 
-/** What the drink of the Learner costs this time: a price that fits it, and not the one of the last talk. */
-export function priceOf(
-  { talk, lastBaht, pricePick }: StallPlan,
-  { drink }: StallStory,
-): StallPrice {
-  const fitting = talk.prices.filter(({ baht }) => drink?.baht.includes(baht));
+/**
+ * What the drink of the Learner costs this time: a price that fits it, and not the one of the last talk while it has
+ * another one. The first talk costs one of the prices that its first page shows.
+ */
+export function priceOf(plan: StallPlan, { drink }: StallStory): StallPrice {
+  const { talk, lastBaht, pricePick } = plan;
+  const fitting = pricesIn(plan).filter(({ baht }) => drink?.baht.includes(baht));
   const others = fitting.filter(({ baht }) => baht !== lastBaht);
-  return anyOf(others, () => pricePick, talk.prices[0]);
+  return anyOf(others.length > 0 ? others : fitting, () => pricePick, talk.prices[0]);
+}
+
+/** The prices that the first page of the first talk shows. A low phone has room for three. */
+export function pricesBefore({ prices }: StallTalk): readonly StallPrice[] {
+  return prices.slice(0, 3);
+}
+
+/** What a drink can cost in this talk. */
+function pricesIn({ talk, isFirst }: StallPlan): readonly StallPrice[] {
+  return isFirst ? pricesBefore(talk) : talk.prices;
+}
+
+/**
+ * The prices to choose from, from low to high: what this drink can cost, and then the nearest ones of the stall, so
+ * that the picture of the drink tells as little as it can.
+ */
+function pricesToHear(
+  plan: StallPlan,
+  { drink }: StallStory,
+  price: StallPrice,
+): readonly StallPrice[] {
+  const prices = pricesIn(plan);
+  const distance = (one: StallPrice) =>
+    Math.abs(one.baht - price.baht) + (drink?.baht.includes(one.baht) ? 0 : 1000);
+  const three = prices.toSorted((one, other) => distance(one) - distance(other)).slice(0, 3);
+  return prices.filter((one) => three.includes(one));
 }
 
 export function inBaht({ baht }: Pick<StallPrice, "baht">): string {
