@@ -1,0 +1,55 @@
+name: Verify sync, wide
+
+# Takes minutes, so it runs only when the rules of the sync or their models change.
+on:
+  pull_request:
+    paths:
+      - specs/tla/SavedSync.*
+      - specs/tla/AccountAreas.*
+      - tools/tla/**
+      - packages/progress/**
+      - .github/workflows/verify-sync-wide.yml
+  push:
+    branches: [main]
+    paths:
+      - specs/tla/SavedSync.*
+      - specs/tla/AccountAreas.*
+      - tools/tla/**
+      - packages/progress/**
+      - .github/workflows/verify-sync-wide.yml
+
+concurrency:
+  group: verify-sync-wide-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  verify-sync-wide:
+    name: bun run verify:sync-wide
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/streetthai/tla
+          key: tla-${{ runner.os }}-${{ hashFiles('tools/tla/ensure-tla-jar.ts') }}
+      - run: bun install --frozen-lockfile
+      - run: bun run verify:sync-wide

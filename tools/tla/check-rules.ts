@@ -37,7 +37,7 @@ try {
     failures.push(`The model has no rule "${rule}".`);
   }
 
-  for (const bounds of isWide ? [proofs.holdsWidely] : proofs.holdsWithin) {
+  for (const bounds of isWide ? proofs.holdsWidely : proofs.holdsWithin) {
     const { exitCode, output } = await runTlc(withBounds(config, bounds));
     const label = `${model} holds within ${JSON.stringify(bounds)}`;
     const states = /(\d+) distinct states found, 0 states left/.exec(output)?.[1];

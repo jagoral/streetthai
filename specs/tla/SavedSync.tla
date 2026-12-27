@@ -24,8 +24,8 @@
     the functions above land together with this model; the exchange is not confirmed yet
 
   Bounds: one phrase, because no step reads or writes another one, and two devices. SavedSync.cfg allows
-  two saves and one crash; tools/tla/rule-proofs.ts adds a lost database and a lost record, and, for
-  `bun run verify:sync-wide`, three saves. Three are needed: an Undo on both devices is a third save.
+  two saves and one crash; tools/tla/rule-proofs.ts adds a lost database, and, for
+  `bun run verify:sync-wide`, a lost record and three saves. Three are needed: an Undo on both devices is a third save.
 
   Rules: WITHOUT takes rules out. SavedSync.cfg takes none. tools/tla/check-rules.ts takes out one after the
   other and demands that the model then breaks the promise that the rule keeps.

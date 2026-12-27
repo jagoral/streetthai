@@ -11,8 +11,8 @@ export type Bounds = Readonly<Record<string, number>>;
 /** One model: the bounds within which it must hold, and one proof for each of its rules. */
 export interface ModelProofs {
   readonly holdsWithin: readonly Bounds[];
-  /** Bounds that take a minute or more. `check-rules.ts --wide` checks only these. */
-  readonly holdsWidely: Bounds;
+  /** Bounds that take minutes, for CI. `check-rules.ts --wide` checks only these. */
+  readonly holdsWidely: readonly Bounds[];
   /**
    * Invariants named `Never...` that the full set of rules must break. They show that the good endings can be
    * reached, because a model in which nothing arrives would keep every promise.
@@ -24,12 +24,11 @@ export interface ModelProofs {
 /** The proofs by the name of the model in `specs/tla/`. */
 export const modelProofs: Readonly<Record<string, ModelProofs>> = {
   SavedSync: {
-    holdsWithin: [
-      {},
-      { MAX_CRASHES: 0, MAX_LOST_BANKS: 1 },
+    holdsWithin: [{}, { MAX_CRASHES: 0, MAX_LOST_BANKS: 1 }],
+    holdsWidely: [
       { MAX_CRASHES: 0, MAX_LOST_RECORDS: 1 },
+      { MAX_CRASHES: 0, MAX_SAVES: 3 },
     ],
-    holdsWidely: { MAX_CRASHES: 0, MAX_SAVES: 3 },
     reaches: ["NeverEndsSaved", "NeverEndsRemoved"],
     rules: [
       { rule: "undo is a new save", breaks: "NoneIsLost" },
@@ -44,7 +43,7 @@ export const modelProofs: Readonly<Record<string, ModelProofs>> = {
   },
   AccountAreas: {
     holdsWithin: [{}, { MAX_FACTS: 1, MAX_SIGN_INS: 3 }],
-    holdsWidely: { MAX_SIGN_INS: 3 },
+    holdsWidely: [{ MAX_SIGN_INS: 3 }],
     reaches: ["NeverBothServed"],
     rules: [
       { rule: "each area has its own names", breaks: "OnlyTheirOwn" },
