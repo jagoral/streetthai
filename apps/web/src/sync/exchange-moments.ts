@@ -69,7 +69,7 @@ export async function exchangeAtMoments(options: ExchangeMomentsOptions): Promis
 
   surroundings.onSight((isInSight) => {
     if (!isInSight && mayRun(0)) void run({ onlyIfWaiting: true });
-    if (isInSight && mayRun(pauseBeforeReturn)) void run({});
+    if (isInSight && mayRun(pauseBeforeReturn)) void run({ afterOthers: true });
   });
   surroundings.onSignal(() => {
     if (mayRun()) void run({});

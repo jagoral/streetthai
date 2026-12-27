@@ -88,7 +88,7 @@ test("who comes back gets news, but not twice in ten seconds", async () => {
   expect(await app.comeBack()).toBe(1);
   app.phone.minutes = 0.2;
   expect(await app.comeBack()).toBe(2);
-  expect(app.wishes.at(-1)).toEqual({});
+  expect(app.wishes.at(-1)).toEqual({ afterOthers: true });
   app.phone.minutes = 0.3;
   expect(await app.comeBack()).toBe(2);
 });

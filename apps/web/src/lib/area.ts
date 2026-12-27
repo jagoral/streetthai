@@ -187,14 +187,15 @@ export function whileKept(area: Pick<Area, "isLost">, inTurn: InTurn): InTurn {
 
 /**
  * Loads the app anew when another tab has made another area the current one, or when the storage was lost. It looks
- * when another tab writes, and when somebody comes back to this one, also with the browser's Back.
+ * when another tab writes, and when somebody comes back to this one, also with the browser's Back. Answers the look, for
+ * each new page: WebKit gives up the load after a sign-out when somebody goes to another page in that moment.
  */
 export function followArea(
   tab: Pick<Window, "addEventListener">,
   area: Area,
   openAll: () => AreaStorage,
   loadAnew: () => void,
-): void {
+): () => void {
   const check = () => {
     try {
       if (area.isLost() || (openAll().getItem(areaKey) ?? "") !== area.prefix()) loadAnew();
@@ -209,6 +210,7 @@ export function followArea(
   tab.addEventListener("pageshow", ({ persisted }) => {
     if (persisted) check();
   });
+  return check;
 }
 
 /** For a script that runs before the first paint: the code that reads `key` in the current area. */

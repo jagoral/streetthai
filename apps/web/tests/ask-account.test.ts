@@ -33,6 +33,8 @@ test.each([
   [401, "ended"],
   [400, "refused"],
   [413, "refused"],
+  [403, "failed"],
+  [429, "failed"],
   [500, "failed"],
   [503, "failed"],
 ])("a status %i means %s", async (status, kind) => {

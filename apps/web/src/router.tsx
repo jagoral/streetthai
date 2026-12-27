@@ -107,9 +107,10 @@ export function getRouter() {
     session,
     sharedBrowser,
   });
+  let stayInArea: (() => void) | undefined;
   if (hasOwnedAreas && typeof window !== "undefined") {
     nameOwner(area, session.read()?.learnerId);
-    followArea(window, area, openDeviceStorage, loadAnew);
+    stayInArea = followArea(window, area, openDeviceStorage, loadAnew);
     session.subscribe(holdArea(window, area, () => navigator.locks));
   }
   const clips = createKeptClips({
@@ -183,6 +184,7 @@ export function getRouter() {
     defaultNotFoundComponent: PageNotFound,
   });
   if (screenChange) router.subscribe("onRendered", landScreen);
+  if (stayInArea) router.subscribe("onResolved", stayInArea);
   if (hasExchange && sharedBrowser !== undefined && typeof window !== "undefined") {
     const onArrival = (tell: () => void) => void router.subscribe("onResolved", tell);
     const onNews = createShowNews({

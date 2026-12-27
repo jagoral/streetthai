@@ -7,7 +7,7 @@ export type Reply =
   | { readonly kind: "ended" }
   /** The server cannot read the request, so the same one again would not help. */
   | { readonly kind: "refused" }
-  /** The server is there and has a fault, or it was silent for too long. */
+  /** The server is there and has a fault, something on the way refused the request, or it was silent for too long. */
   | { readonly kind: "failed" }
   /** The request did not get out. */
   | { readonly kind: "offline" };
@@ -49,7 +49,7 @@ export function createAskAccount({ fetch, sleep }: AskAccountOptions): AskAccoun
       return { kind: "offline" };
     }
     if (response.status === 401) return { kind: "ended" };
-    if (response.status >= 400 && response.status < 500) return { kind: "refused" };
+    if (unreadable.has(response.status)) return { kind: "refused" };
     if (!response.ok) return { kind: "failed" };
     try {
       const answer = parseProgressAnswer(await response.text());
@@ -59,6 +59,9 @@ export function createAskAccount({ fetch, sleep }: AskAccountOptions): AskAccoun
     }
   }
 }
+
+/** Every other refusal, such as one by a proxy on the way, may be over a moment later. */
+const unreadable: ReadonlySet<number> = new Set([400, 413, 422]);
 
 /** A browser lets requests of up to 64 KB in all go on after the page has gone. Three bytes per character are possible. */
 const longestKeptAlive = 20_000;
