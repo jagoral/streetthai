@@ -74,7 +74,7 @@ export function stallTalkFrom(packs: readonly StallSource[]): StallTalk | undefi
     lessSweet: phrase(stallWishes.lessSweet),
     noBag: phrase(stallWishes.noBag),
     payCash: phrase(stallWishes.payCash),
-    allRightThen: phrase(stallWishes.allRightThen),
+    noWorries: phrase(stallWishes.noWorries),
     yes: phrase(stallWishes.yes),
     no: phrase(stallWishes.no),
     right: phrase(stallWishes.right),

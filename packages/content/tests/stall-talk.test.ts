@@ -21,7 +21,7 @@ describe("the talk at the drinks stall", () => {
       "Less sweet, please.",
       "I don't want a bag.",
       "I'll pay in cash.",
-      "OK, no problem.",
+      "No worries!",
       "Yes, please.",
       "No, thank you.",
       "That's right!",
@@ -155,7 +155,7 @@ const replies = {
   "thats-right": ["OK!", "Good."],
   "it-isnt": ["Oh, sorry!", "Which one, then?"],
   "same-again": ["Less sweet, right?", "Which one?"],
-  "ok-can-do": ["OK!", "I'm good."],
+  "no-worries": ["OK!", "I'm good."],
   "take-two": ["Same colour?", "Would you like a bag?"],
 } as const;
 
@@ -175,7 +175,7 @@ function catalogOf({ checked = [], mode = "user-testing", ...setup }: Setup = {}
         "no-thank-you",
         "thats-right",
         "it-isnt",
-        "ok-can-do",
+        "no-worries",
       ],
     ],
     ["street-food", ["same-again"]],

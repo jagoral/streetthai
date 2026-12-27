@@ -214,10 +214,10 @@ export function turnAt(plan: StallPlan, step: StallStep, story: StallStory): Sta
     case "cash":
       return {
         goal: "That is no problem. Say so.",
-        choices: mixed(["allRightThen", "askToPay", "noBag"]),
+        choices: mixed(["noWorries", "askToPay", "noBag"]),
         ways: [
           {
-            own: lines.allRightThen,
+            own: lines.noWorries,
             decides: { pays: "in cash" },
             answer: { card: lines.thanksToo },
             next: "reply",
@@ -288,7 +288,7 @@ function replyTo(
           {
             own: lines.noBag,
             decides: { took: false },
-            answer: { card: lines.fine },
+            answer: { card: lines.allRight },
             next: "thanks",
           },
         ],
@@ -299,7 +299,7 @@ function replyTo(
           opens: { ...asksAbout(lines.wantsBag, "A bag"), after: "The seller forgot." },
           goal: "You do not want a bag. Say it again.",
           choices: mixed(["yes", "noBag", "right"]),
-          ways: [{ own: lines.noBag, answer: { card: lines.fine }, next: "thanks" }],
+          ways: [{ own: lines.noBag, answer: { card: lines.allRight }, next: "thanks" }],
         };
       return {
         opens: {

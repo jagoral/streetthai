@@ -20,7 +20,7 @@ export const stallWishes = {
   lessSweet: "less-sweet",
   noBag: "no-bag",
   payCash: "pay-cash",
-  allRightThen: "ok-can-do",
+  noWorries: "no-worries",
   yes: "yes-please",
   no: "no-thank-you",
   right: "thats-right",

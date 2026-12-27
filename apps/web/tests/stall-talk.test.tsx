@@ -105,7 +105,7 @@ test("the Learner orders, wishes, understands and pays, and the seller comes bac
   expect(text()).toContain("Many small stalls take no cards, so carry some cash.");
   await hear(opened);
   await expectGoal("That is no problem. Say so.");
-  await choose(lines.allRightThen.lines.male);
+  await choose(lines.noWorries.lines.male);
   await press("I said it");
   expect(heading()).toBe("Thank you!");
   await press("Go on");
@@ -527,7 +527,7 @@ const goals = [
   ["Tell the seller one more"],
   ["Your drink is ready", "askPrice"],
   ["How would you like to pay", "askToPay", "payCash"],
-  ["That is no problem", "allRightThen"],
+  ["That is no problem", "noWorries"],
   ["That is what you asked", "right"],
   ["You do not want a bag", "noBag"],
   ["Do you want a bag", "noBag", "yes"],
