@@ -98,10 +98,15 @@ test("the library has the agreed size", () => {
   expect(words.length).toBeLessThanOrEqual(490);
 });
 
-test("the Sound Spelling intro has the words of its screens, and those that left it are proposed as cut", () => {
+test("the Sound Spelling intro has the words of its screens, and those that left it are proposed as cut, or kept without being said", () => {
   const cut = new Set(proposals.filter(({ decision }) => decision === "Cut").map(({ id }) => id));
   const ids = introWords.map(({ id }) => id).filter((id) => !cut.has(id));
-  expect(ids).toEqual(soundIntroScreens.flat());
+  const inWordSets = new Set(wordSets.flatMap(({ words }) => words.map(({ id }) => id)));
+  const said = soundIntroScreens.flat();
+  const ownWords = new Set<string>(said.filter((id) => !inWordSets.has(id)));
+  expect(ids.filter((id) => ownWords.has(id))).toEqual([...ownWords]);
+  expect(ids.filter((id) => !ownWords.has(id))).toEqual(["intro-you-to-a-close-friend"]);
+  expect(said.filter((id) => inWordSets.has(id))).toEqual(["word-do-walk"]);
 });
 
 test("the first conversation finds its phrases and occupations in the library", () => {
