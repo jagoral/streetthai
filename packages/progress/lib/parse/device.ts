@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { heldEntrySchema, nameOf, progressAnswerSchema, type ProgressAnswer } from "./entries.ts";
-import type { DeviceRecord } from "../device.ts";
+import type { DeviceAnswer, DeviceRecord } from "../device.ts";
+import { progressAnswerSchema, readEntries } from "./entries.ts";
 
-const looseAnswerSchema = progressAnswerSchema.extend({ entries: z.array(z.unknown()) });
+const answerSchema = progressAnswerSchema.extend({ entries: z.array(z.unknown()) });
 
 const recordSchema = z.object({
   name: z.string().min(1),
@@ -12,14 +12,11 @@ const recordSchema = z.object({
   waiting: z.array(z.string()),
 });
 
-/**
- * Reads what the server answered, or `undefined` when it is no answer. An entry from a newer server that this
- * version of the app does not know is left out alone.
- */
-export function parseProgressAnswer(body: string): ProgressAnswer | undefined {
+/** Reads what the server answered, or `undefined` when it is no answer. */
+export function parseProgressAnswer(body: string): DeviceAnswer | undefined {
   try {
-    const answer = looseAnswerSchema.parse(JSON.parse(body));
-    return { ...answer, entries: readable(answer.entries) };
+    const { version, refused, isFull, entries, others } = answerSchema.parse(JSON.parse(body));
+    return { version, refused, isFull, ...readEntries([...entries, ...others]) };
   } catch {
     return undefined;
   }
@@ -29,19 +26,14 @@ export function parseProgressAnswer(body: string): ProgressAnswer | undefined {
 export function parseDeviceRecord(kept: string | null): DeviceRecord | undefined {
   if (kept === null) return undefined;
   try {
-    const { entries, waiting, ...record } = recordSchema.parse(JSON.parse(kept));
-    const known = new Map(readable(entries).map((entry) => [nameOf(entry), entry]));
-    return { ...record, entries: known, waiting: waiting.filter((name) => known.has(name)) };
+    const { entries, ...record } = recordSchema.parse(JSON.parse(kept));
+    return { ...record, ...readEntries(entries) };
   } catch {
     return undefined;
   }
 }
 
-/** The text that `parseDeviceRecord` reads. */
-export function writeDeviceRecord(record: DeviceRecord): string {
-  return JSON.stringify({ ...record, entries: [...record.entries.values()] });
-}
-
-function readable(entries: readonly unknown[]) {
-  return entries.flatMap((entry) => heldEntrySchema.safeParse(entry).data ?? []);
+/** The text that `parseDeviceRecord` reads, also in a version of the app that can read more of it. */
+export function writeDeviceRecord({ entries, others, ...record }: DeviceRecord): string {
+  return JSON.stringify({ ...record, entries: [...entries.values(), ...others.values()] });
 }

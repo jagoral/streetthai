@@ -11,6 +11,7 @@ import {
   nextRequest,
   noteFacts,
   parseDeviceRecord,
+  parseHeldProgress,
   parseProgressAnswer,
   parseProgressRequest,
   receiveAnswer,
@@ -23,8 +24,8 @@ import {
 
 const today = "2026-12-27";
 
-const heard = (id: string, isBuilt = false): DeviceFact => ({
-  kind: "phrase",
+const phraseEntry = (id: string, isBuilt = false) => ({
+  kind: "phrase" as const,
   id,
   isHeard: true,
   isBuilt,
@@ -32,6 +33,7 @@ const heard = (id: string, isBuilt = false): DeviceFact => ({
   openedOn: today,
   turn: 1,
 });
+const heard = (id: string, isBuilt?: boolean): DeviceFact => phraseEntry(id, isBuilt);
 const politeWord = (value: string): DeviceFact => ({ kind: "choice", id: "polite-word", value });
 
 /** The server as the device meets it: over JSON, and by its real rules. */
@@ -147,6 +149,133 @@ describe("two devices of one account", () => {
   });
 });
 
+/** What a newer version of the app does here: it notes an entry that this version cannot read. */
+const notedByNewer = (device: DeviceRecord, entry: Readonly<Record<string, unknown>>) => {
+  const { entries, waiting, ...rest } = JSON.parse(writeDeviceRecord(device));
+  const name = `${String(entry["kind"])}:${String(entry["id"])}`;
+  const others = entries.filter(
+    (one: Readonly<Record<string, unknown>>) => one["id"] !== entry["id"],
+  );
+  return JSON.stringify({ ...rest, entries: [...others, entry], waiting: [...waiting, name] });
+};
+const star = { kind: "star", id: "hello" };
+const newerPhrase = { ...heard("hello"), isLoved: true };
+
+const answerWith = (entry: unknown) => {
+  const answer = parseProgressAnswer(
+    JSON.stringify({ version: 7, entries: [entry], others: [], refused: 0, isFull: false }),
+  );
+  if (answer === undefined) throw new RangeError("no answer");
+  return answer;
+};
+
+describe("an older version of the app beside a newer one", () => {
+  test.each([
+    ["a new kind", star],
+    ["a new field of a kind that it knows", newerPhrase],
+  ])("%s that waits stays in the record, and the area is not confirmed", (_, entry) => {
+    const server = new Server();
+    const text = notedByNewer(newDeviceRecord("phone"), entry);
+    const older = parseDeviceRecord(text) ?? newDeviceRecord("lost");
+
+    const after = exchange(server, noteFacts(older, [heard("hello"), heard("bye")], today));
+
+    expect(isConfirmed(after)).toBe(false);
+    expect(JSON.parse(writeDeviceRecord(after)).entries).toContainEqual(entry);
+    expect(server.account.entries.has("phrase:bye")).toBe(true);
+  });
+
+  test.each([
+    ["a new kind", star],
+    ["a new field of a kind that it knows", newerPhrase],
+  ])("%s that the server answers is kept for the version that can read it", (_, entry) => {
+    const device = receiveAnswer(newDeviceRecord("phone"), [], answerWith(entry), today);
+
+    expect(JSON.parse(writeDeviceRecord(reopened(device))).entries).toEqual([entry]);
+    expect(isConfirmed(device)).toBe(true);
+  });
+
+  test("what is noted beside an entry that it cannot read makes the area unconfirmed", () => {
+    const device = receiveAnswer(newDeviceRecord("phone"), [], answerWith(newerPhrase), today);
+
+    const after = noteFacts(device, [heard("hello", true)], today);
+
+    expect(isConfirmed(device)).toBe(true);
+    expect(isConfirmed(after)).toBe(false);
+    expect(noteFacts(after, [heard("hello", true)], today)).toBe(after);
+  });
+
+  test("an answer never replaces what waits here, whichever of the two it cannot read", () => {
+    const text = notedByNewer(newDeviceRecord("phone"), newerPhrase);
+    const unread = parseDeviceRecord(text) ?? newDeviceRecord("lost");
+    const read = noteFacts(newDeviceRecord("phone"), [heard("hello", true)], today);
+
+    const one = receiveAnswer(unread, [], answerWith(phraseEntry("hello")), today);
+    const other = receiveAnswer(read, [], answerWith(newerPhrase), today);
+
+    expect([...one.others.values()]).toEqual([newerPhrase]);
+    expect(one.entries.size).toBe(0);
+    expect(other.entries.get("phrase:hello")).toMatchObject({ isBuilt: true });
+    expect([one, other].map(isConfirmed)).toEqual([false, false]);
+  });
+
+  test("a new field that an older server does not know is refused and waits", () => {
+    const server = new Server();
+    const request = parseProgressRequest(JSON.stringify({ since: null, entries: [newerPhrase] }));
+
+    expect(request?.unreadable).toBe(1);
+    expect(server.account.entries.size).toBe(0);
+  });
+
+  test("an older server does not write beside an entry that it cannot read", () => {
+    const { account, answer } = exchangeProgress(
+      { version: 1, ...parseHeldProgress(JSON.stringify([newerPhrase])) },
+      { since: 1, entries: [{ kind: "mark", id: "sounds" }, phraseEntry("hello")], unreadable: 0 },
+      today,
+    );
+
+    expect([...account.others.values()]).toEqual([newerPhrase]);
+    expect([...account.entries.keys()]).toEqual(["mark:sounds"]);
+    expect(answer.refused).toBe(1);
+  });
+
+  test("whatever a newer version noted is never lost while older ones write", () => {
+    assert(
+      property(steps, array(integer({ min: 0, max: 29 }), { maxLength: 4 }), (walk, moments) => {
+        const server = new Server();
+        server.account = {
+          version: 1,
+          entries: new Map(),
+          others: new Map([["star:far", { kind: "star", id: "far" }]]),
+        };
+        let device = newDeviceRecord("phone");
+        const stars: string[] = [];
+        for (const [at, { what }] of walk.entries()) {
+          if (moments.includes(at)) {
+            stars.push(`star-${at}`);
+            const text = notedByNewer(device, { kind: "star", id: `star-${at}` });
+            device = parseDeviceRecord(text) ?? newDeviceRecord("lost");
+          }
+          if (typeof what === "object") device = noteFacts(device, [what], today);
+          else if (what === "exchange") device = exchange(server, device);
+          else if (what === "lost answer") server.answer(nextRequest(device));
+          else device = reopened(device);
+        }
+        device = reopened(exchange(server, exchange(server, device)));
+
+        const { entries, waiting } = JSON.parse(writeDeviceRecord(device));
+        for (const id of stars) {
+          expect(entries).toContainEqual({ kind: "star", id });
+          expect(waiting).toContain(`star:${id}`);
+        }
+        expect(entries).toContainEqual({ kind: "star", id: "far" });
+        expect(isConfirmed(device)).toBe(stars.length === 0);
+      }),
+      { seed: 79, numRuns: 1_000 },
+    );
+  });
+});
+
 describe("one device", () => {
   test("what changes while a request is on its way still waits after the answer", () => {
     const server = new Server();
@@ -214,7 +343,7 @@ describe("one device", () => {
       names.map((name) => heard(name)),
       today,
     );
-    server.account = { version: 1, entries: held.entries, others: [] };
+    server.account = { version: 1, entries: held.entries, others: new Map() };
     const device = noteFacts(newDeviceRecord("phone"), [heard("new"), heard("old-1")], today);
 
     const after = exchange(server, device);
@@ -231,7 +360,7 @@ describe("one device", () => {
       names.map((name) => heard(name)),
       today,
     );
-    server.account = { version: 1, entries: held.entries, others: [] };
+    server.account = { version: 1, entries: held.entries, others: new Map() };
     const refused = Array.from({ length: maxSentEntries }, (_, index) => heard(`new-${index}`));
     const device = noteFacts(newDeviceRecord("phone"), [...refused, heard("old-1", true)], today);
 
@@ -263,20 +392,7 @@ describe("one device", () => {
     expect(server.account.entries.size).toBe(many.length + long.length);
   });
 
-  test("an entry from a newer server is left out alone, and a broken record counts as none", () => {
-    const answer = {
-      version: 3,
-      entries: [
-        { kind: "newer", id: "x" },
-        { kind: "mark", id: "sounds" },
-      ],
-      refused: 0,
-      isFull: false,
-    };
-
-    expect(parseProgressAnswer(JSON.stringify(answer))?.entries).toEqual([
-      { kind: "mark", id: "sounds" },
-    ]);
+  test("a broken answer and a broken record count as none", () => {
     expect(parseProgressAnswer("<html>")).toBeUndefined();
     expect(parseDeviceRecord(null)).toBeUndefined();
     expect(parseDeviceRecord("{}")).toBeUndefined();

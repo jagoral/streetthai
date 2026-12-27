@@ -4,23 +4,30 @@ import {
   maxSentEntries,
   nameOf,
   type HeldEntry,
+  type HeldProgress,
   type ProgressAnswer,
   type ProgressRequest,
   type SentEntry,
 } from "./parse/entries.ts";
 
 /** What one area of a browser knows of the progress of its owner, and what the account may not know yet. */
-export interface DeviceRecord {
+export interface DeviceRecord extends HeldProgress {
   /** Random, given once. The account tells the areas apart by it. */
   readonly name: string;
   /** The number of the last choice that was made here. */
   readonly number: number;
   /** The version of the account that this area knows, or `null` before its first answer. */
   readonly version: number | null;
-  readonly entries: ReadonlyMap<string, HeldEntry>;
-  /** The names of the entries that no answer has confirmed, in the order in which they are sent. */
+  /**
+   * The names of the entries that no answer has confirmed, in the order in which they are sent. One that this
+   * version cannot read stays here until a version that can has sent it.
+   */
   readonly waiting: readonly string[];
 }
+
+/** What the server answered, as a device reads it. */
+export interface DeviceAnswer
+  extends HeldProgress, Pick<ProgressAnswer, "version" | "refused" | "isFull"> {}
 
 /** A choice as the stores of the app hold it. */
 export type ChoiceFact = Pick<
@@ -36,12 +43,13 @@ export const maxSentBytes = 60_000;
 
 /** The record of an area that has noted nothing. */
 export function newDeviceRecord(name: string): DeviceRecord {
-  return { name, number: 0, version: null, entries: new Map(), waiting: [] };
+  return { name, number: 0, version: null, entries: new Map(), others: new Map(), waiting: [] };
 }
 
 /**
  * Notes what the stores hold. What the record knows already changes nothing, and what is missing in the stores
- * is not removed. Answers the same object when nothing is new.
+ * is not removed. Beside an entry that this version cannot read it notes nothing, but the name waits, so that
+ * the area does not count as confirmed. Answers the same object when nothing is new.
  */
 export function noteFacts(
   record: DeviceRecord,
@@ -53,6 +61,10 @@ export function noteFacts(
   let { number } = record;
   for (const fact of facts) {
     const name = nameOf(fact);
+    if (record.others.has(name)) {
+      waiting.add(name);
+      continue;
+    }
     const known = entries.get(name);
     let next: HeldEntry | undefined;
     if (fact.kind !== "choice") {
@@ -92,21 +104,25 @@ export function nextRequest({ version, entries, waiting }: DeviceRecord): Progre
 export function receiveAnswer(
   record: DeviceRecord,
   sent: readonly SentEntry[],
-  answer: ProgressAnswer,
+  answer: DeviceAnswer,
   today: Day,
 ): DeviceRecord {
   const entries = new Map(record.entries);
+  const others = new Map(record.others);
   const waiting = new Set(record.waiting);
-  const answered = new Set(answer.entries.map(nameOf));
   for (const entry of sent) {
     const name = nameOf(entry);
     const known = record.entries.get(name);
     if (!waiting.delete(name)) continue;
-    const isTaken = answered.has(name) && known !== undefined && isSame(toSent(known), entry);
+    const isTaken =
+      (answer.entries.has(name) || answer.others.has(name)) &&
+      known !== undefined &&
+      isSame(toSent(known), entry);
     if (!isTaken) waiting.add(name);
   }
-  for (const entry of answer.entries) {
-    const name = nameOf(entry);
+  for (const [name, entry] of answer.entries) {
+    if (others.has(name) && waiting.has(name)) continue;
+    others.delete(name);
     const known = entries.get(name);
     if (entry.kind !== "choice") {
       entries.set(name, joinEntry(known, entry, today) ?? entry);
@@ -116,7 +132,12 @@ export function receiveAnswer(
       entries.set(name, entry);
     }
   }
-  return { ...record, version: answer.version, entries, waiting: [...waiting] };
+  for (const [name, other] of answer.others) {
+    if (waiting.has(name)) continue;
+    entries.delete(name);
+    others.set(name, other);
+  }
+  return { ...record, version: answer.version, entries, others, waiting: [...waiting] };
 }
 
 /** Whether the account holds everything that this record knows. */

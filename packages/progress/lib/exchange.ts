@@ -28,12 +28,12 @@ export interface ExchangeResult {
 }
 
 /** An account that nobody has sent anything to. */
-export const emptyAccount: AccountProgress = { version: 0, entries: new Map(), others: [] };
+export const emptyAccount: AccountProgress = { version: 0, entries: new Map(), others: new Map() };
 
 /**
  * Joins what a device sent with what the account holds. The same request again changes nothing. An entry with a
  * day from a wrong clock loses that day alone. A full account takes no new entries, but those that it holds,
- * removals too, still change.
+ * removals too, still change. Nothing is written beside an entry that this server cannot read.
  */
 export function exchangeProgress(
   account: AccountProgress,
@@ -48,7 +48,8 @@ export function exchangeProgress(
     const name = nameOf(entry);
     const held = entries.get(name);
     const joined =
-      held === undefined && entries.size + account.others.length >= maxHeldEntries
+      account.others.has(name) ||
+      (held === undefined && entries.size + account.others.size >= maxHeldEntries)
         ? undefined
         : joinEntry(held, entry, today);
     if (joined === undefined) {
@@ -69,8 +70,9 @@ export function exchangeProgress(
       entries: all.flatMap(([name, entry]) =>
         since !== account.version || taken.has(name) ? entry : [],
       ),
+      others: since === account.version ? [] : [...account.others.values()],
       refused,
-      isFull: all.length + account.others.length >= maxHeldEntries,
+      isFull: all.length + account.others.size >= maxHeldEntries,
     },
   };
 }

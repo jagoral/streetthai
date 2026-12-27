@@ -59,6 +59,7 @@ export {
   noteFacts,
   receiveAnswer,
   type ChoiceFact,
+  type DeviceAnswer,
   type DeviceFact,
   type DeviceRecord,
 } from "./lib/device.ts";

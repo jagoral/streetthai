@@ -87,7 +87,7 @@ export function memoryProgressStore({ learnerExists }: MemoryProgressStoreOption
 }
 
 function toText({ entries, others }: AccountProgress): string {
-  return JSON.stringify([...entries.values(), ...others]);
+  return JSON.stringify([...entries.values(), ...others.values()]);
 }
 
 function dayOf(now: Date): string {
