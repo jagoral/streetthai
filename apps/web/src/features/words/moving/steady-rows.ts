@@ -5,16 +5,23 @@ import { prefersReducedMotion } from "../../../lib/reduced-motion.ts";
 export const OPENING_MS = 300;
 
 /** Lets an element come from `from` to where it is. It does nothing for a Learner who asks for less motion. */
-export function slide(element: Element | null, from: Keyframe): void {
+export function slide(element: Element | null, from: SlideStart): void {
   if (prefersReducedMotion()) return;
-  element?.animate([from, { transform: "none", clipPath: "inset(0 round 20px)" }].map(only(from)), {
-    duration: OPENING_MS,
-    easing: "cubic-bezier(0.32, 0.72, 0, 1)",
-  });
+  element?.animate(
+    "clipPath" in from ? [from, { clipPath: wholeGround }] : [from, { transform: "none" }],
+    {
+      duration: OPENING_MS,
+      easing: "cubic-bezier(0.32, 0.72, 0, 1)",
+    },
+  );
 }
 
+type SlideStart = { readonly transform: string } | { readonly clipPath: string };
+
+const wholeGround = "inset(0 round 20px)";
+
 /**
- * Lets the rows of a list make room for the open one. The row `at`, which was tapped, keeps its place under the
+ * Lets the rows of a list make room for the open one. The row `at` that was tapped, or else the one that closes, keeps its place under the
  * finger, or moves only as far as it must to be seen whole. All others slide to their new places.
  */
 export function useSteadyRows(
@@ -45,7 +52,7 @@ export function useSteadyRows(
     if (wasOpen.current !== open) {
       const before = (part: Element) => (places.current.get(part) ?? placeOf(part)) - from;
       const from = scrolled.current;
-      const row = parts.find((part) => part.getAttribute("data-word") === at);
+      const row = parts.find((part) => part.getAttribute("data-word") === (at ?? wasOpen.current));
       if (row !== undefined) {
         const top = before(row);
         const away = open === undefined ? 0 : outOfSight(row, top);
@@ -67,13 +74,15 @@ function outOfSight(row: Element, top: number): number {
   const head = document.querySelector('[data-slot="stage-head"]')?.getBoundingClientRect().bottom;
   const foot = document.querySelector('[data-slot="screen-footer"]')?.getBoundingClientRect().top;
   const first = (head ?? 0) + edge;
-  const last = (foot ?? window.innerHeight) - edge;
+  const last = (foot ?? window.innerHeight) - (head === undefined ? edge : stageFade);
   const bottom = top + row.getBoundingClientRect().height;
   if (bottom > last) return Math.min(bottom - last, top - first);
   return Math.min(top - first, 0);
 }
 
 const edge = 12;
+/** The rows fade out over the foot of a stage. */
+const stageFade = 40;
 
 /** Where an element stands once it has come to rest, although it may still slide. */
 function layoutTop(part: Element): number {
@@ -92,10 +101,4 @@ function scrollerOf(list: HTMLElement | null): Element {
   return (
     list?.closest("[data-ride-scroller]") ?? document.scrollingElement ?? document.documentElement
   );
-}
-
-/** Keeps of a keyframe only what `from` has too. */
-function only(from: Keyframe): (keyframe: Keyframe) => Keyframe {
-  return (keyframe) =>
-    Object.fromEntries(Object.entries(keyframe).filter(([name]) => Object.hasOwn(from, name)));
 }
