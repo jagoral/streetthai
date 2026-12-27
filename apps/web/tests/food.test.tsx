@@ -422,12 +422,12 @@ describe.each(["light", "dark"] as const)("in %s, the longest sentence at 360px"
     const words = vendor.querySelector('[data-slot="vendor-words"]');
     if (words === null) throw new Error("the vendor screen has no words");
     expect(boxOf(words).height).toBeGreaterThan(window.innerHeight * 0.25);
-    const moreBelow = page.getByText(/^(More of your order below|About allergies, below)$/);
+    const moreBelow = () => vendor.querySelectorAll('[data-slot="more-below"]').length;
     const isCovered = words.scrollHeight > words.clientHeight + 17;
-    await expect.poll(() => moreBelow.elements().length, { interval: 4 }).toBe(isCovered ? 1 : 0);
+    await expect.poll(moreBelow, { interval: 4 }).toBe(isCovered ? 1 : 0);
 
     words.scrollTo(0, words.scrollHeight);
-    await expect.element(moreBelow).not.toBeInTheDocument();
+    await expect.poll(moreBelow, { interval: 4 }).toBe(0);
     for (const line of vendorLines()) {
       expect(boxOf(line).bottom).toBeLessThanOrEqual(boxOf(words).bottom);
       expect(paintedSize(line, zoom)).toBeGreaterThanOrEqual(48);

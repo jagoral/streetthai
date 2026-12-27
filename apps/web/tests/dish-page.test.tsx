@@ -196,6 +196,8 @@ const lessonLines = () =>
     .elements()
     .map((play) => play.getAttribute("aria-label"));
 const pageWidth = () => document.documentElement.scrollWidth;
+const moreBelow = () =>
+  document.querySelector('[role="dialog"] [data-slot="more-below"]')?.textContent;
 
 test.each([
   [320, 568, 1],
@@ -252,17 +254,20 @@ test.each([360, 390, 430])(
 );
 
 test.each([
-  [360, 640, "About allergies, below"],
-  [320, 400, "More of your order below"],
-])("at %i x %i the screen for the vendor says %s", async (width, height, words) => {
-  await page.viewport(width, height);
-  await mountApp("/food/pad-kra-pao", { content: today });
-  const extras = page.getByRole("group", { name: "Change your order" }).getByRole("button");
-  await expect.element(extras.first()).toBeVisible();
-  for (const extra of extras.elements()) await userEvent.click(extra);
-  await page.getByRole("button", { name: "Show the vendor" }).click();
-  await expect.element(page.getByRole("dialog").getByText(words)).toBeVisible();
-});
+  [360, 640, "the warning", ""],
+  [320, 400, "the order", "More of your order below"],
+])(
+  "at %i x %i the screen for the vendor shows that more of %s is below",
+  async (width, height, _part, words) => {
+    await page.viewport(width, height);
+    await mountApp("/food/pad-kra-pao", { content: today });
+    const extras = page.getByRole("group", { name: "Change your order" }).getByRole("button");
+    await expect.element(extras.first()).toBeVisible();
+    for (const extra of extras.elements()) await userEvent.click(extra);
+    await page.getByRole("button", { name: "Show the vendor" }).click();
+    await expect.poll(moreBelow).toBe(words);
+  },
+);
 
 test("the polite word stands in the middle of its frame in the lesson and for the vendor", async () => {
   await mountApp("/food/pad-kra-pao", { content: today });
