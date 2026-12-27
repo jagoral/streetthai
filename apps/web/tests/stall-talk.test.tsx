@@ -1,6 +1,6 @@
 import { createContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
-import { expect, test } from "vitest";
+import { afterEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { roundFrom } from "../src/features/stall/first-round.ts";
 import { ball, largeWords, openTalk, title, voice, type Opened } from "./conversation-harness.tsx";
@@ -13,10 +13,12 @@ import {
   expectTargets,
   expectTextInside,
 } from "./screen-checks.ts";
+import { resetZoom, zoomText } from "./zoom-text.ts";
 
 const stall = await createContentCatalog("user-testing", committedLibrary).getStallTalk();
 if (stall === undefined) throw new Error("the library has no talk at the stall");
 useRidePage([390, 844]);
+afterEach(resetZoom);
 
 const apart = 'section [data-glide$="-letters"], h1, header, [data-slot="key-caption"]';
 
@@ -112,10 +114,41 @@ test.each([
   }
 });
 
-test("the seller takes no card, so the last line says that the Learner pays in cash", async () => {
+test("the seller takes no card, the page says that this is usual, and the last line says that the Learner pays in cash", async () => {
   expect(stall?.lines.onlyCash.meaning).toBe("I only take cash.");
-  await openTalk({ part: "stall", key: "own-thanks" }, stall);
-  await expect.element(page.getByText("You pay in cash. Thank the seller.")).toBeVisible();
+  const opened = await openTalk({ part: "stall", key: "own-ask-to-pay" }, stall);
+  await goOn(opened);
+  await expect.element(cashAdvice()).not.toBeInTheDocument();
+  await hearAll(opened);
+  await expect.element(cashAdvice()).toBeVisible();
+  await next();
+  await glide(opened.motion, 1500);
+  await expect.element(cashAdvice()).not.toBeInTheDocument();
+  await expect.element(page.getByText("You pay in cash. Thank the seller.").first()).toBeVisible();
+});
+
+test.for([
+  { width: 320, height: 568, zoom: 1 },
+  { width: 320, height: 640, zoom: 2 },
+  { width: 390, height: 844, zoom: 1 },
+  { width: 1280, height: 720, zoom: 1 },
+  { width: 1280, height: 720, zoom: 2 },
+])("the sentence on cash fits at $width x $height with text at $zoom", async (room) => {
+  await page.viewport(room.width, room.height);
+  if (room.zoom > 1) await zoomText(room.zoom);
+  const isWide = room.width >= 1024;
+  const opened = await openTalk({ part: "stall", key: "own-ask-to-pay" }, stall, { isWide });
+  await goOn(opened);
+  await hearAll(opened);
+  await expect.element(cashAdvice()).toBeVisible();
+  const main = page.getByRole("main").element();
+  expectTextInside(main);
+  expectNoOverlap([...main.querySelectorAll(apart)]);
+  cashAdvice().element().scrollIntoView({ block: "center" });
+  const player = document.querySelector('[data-slot="conversation-player"]');
+  expect(boxOf(cashAdvice().element()).bottom).toBeLessThanOrEqual(
+    player?.getBoundingClientRect().top ?? 0,
+  );
 });
 
 test("the talk has eight lines and ends on the four of the Learner, which play", async () => {
@@ -331,6 +364,10 @@ test.each([
   }
   expect(title()).toBe("Your tea is paid for.");
 });
+
+function cashAdvice() {
+  return page.getByText("Many small stalls take no cards, so carry some cash.").first();
+}
 
 function openPrice(isWide = false): Promise<Opened> {
   return openTalk({ part: "stall", key: "price" }, stall, { isWide });

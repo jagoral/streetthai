@@ -369,7 +369,7 @@ function talkNote(
   return { text: tasks[key] ?? "Say it aloud, then press Play." };
 }
 
-/** Whether the Learner heard the right price, and why the first line of a woman ends in another polite word. */
+/** Whether the Learner heard the right price, why a line of a woman ends in another polite word, and how people pay. */
 function sellerNote(
   { pickedPrice, isHeard }: ConversationRun,
   { key, line, baht }: ConversationStep,
@@ -379,6 +379,8 @@ function sellerNote(
     return pickedPrice === baht
       ? { now: "Right.", text: "" }
       : { now: "Not quite.", text: `You picked ${pickedPrice} baht.` };
+  if (key === "only-cash" && isHeard)
+    return { text: "Many small stalls take no cards, so carry some cash." };
   const reason = highPoliteReason(line);
   if (key !== "wait" || !isHeard || reason === undefined) return undefined;
   return { text: whyHighPoliteWord(voice, reason) };
