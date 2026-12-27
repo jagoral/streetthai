@@ -13,6 +13,7 @@ import {
 } from "../lib/area.ts";
 import { beforeLearning, type SharedBrowser } from "../lib/area-owners.ts";
 import type { InTurn } from "../lib/in-turn.ts";
+import { PaymentOpenError } from "../lib/payment-hold.ts";
 import {
   createAreaRecord,
   recordKey,
@@ -34,6 +35,8 @@ export interface OwnProgressOptions
   readonly openDatabase: (name: string) => Promise<OldDatabase>;
   /** Notes the Pass that this device knows in the database with this name too, so that it opens without a signal. */
   readonly copyPass: (name: string) => Promise<void>;
+  /** Whether a payment is open in any tab. */
+  readonly isPaying: () => Promise<boolean>;
 }
 
 /**
@@ -95,16 +98,19 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
           if (signedIn === undefined) return;
           if (isVouched(area.openStorage(), asked.token))
             throw new RangeError("another tab has said yes");
+          if (await options.isPaying()) throw new PaymentOpenError();
           await partFrom(signedIn);
         }),
     };
   }
 
+  /** Until the last moment the new areas are marked as removed. So after a stop nobody is asked about a half of them. */
   async function partFrom(signedIn: LearnerSession): Promise<void> {
     const all = openAll();
     const from = area.prefix();
     const { kept, now } = await record.look();
-    const to = `area-${newName()}:`;
+    const to = begin(signedIn.learnerId);
+    let theirs: string | undefined;
     for (const name of beforeLearning) {
       const value = all.getItem(from + name);
       if (value !== null) all.setItem(to + name, value);
@@ -115,15 +121,17 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
       await fill(to, kept.entries);
       const share = shareOfOthers(kept.entries, now.entries);
       if (share.size > 0) {
-        const theirs = `area-${newName()}:`;
+        theirs = begin(signedIn.learnerId);
         await fill(theirs, share);
         noteNo(all, theirs, signedIn.learnerId);
       }
     }
     await options.copyPass(databaseBehind(to)).catch(() => undefined);
-    all.setItem(to + ownerKey, signedIn.learnerId);
     vouch(storageBehind(all, to), signedIn.token);
     all.setItem(to + sessionKey, JSON.stringify(signedIn));
+    for (const mark of [ownerKey, removedKey])
+      if (theirs !== undefined) all.removeItem(theirs + mark);
+    all.removeItem(to + removedKey);
     all.setItem(areaKey, to);
     all.removeItem(from + sessionKey);
     all.removeItem(from + ownerKey);
@@ -138,6 +146,13 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
       return isVouched(area.openStorage(), signedIn.token) || (await find()) === undefined;
     },
   };
+
+  function begin(learnerId: string): string {
+    const prefix = `area-${newName()}:`;
+    openAll().setItem(prefix + removedKey, "1");
+    openAll().setItem(prefix + ownerKey, learnerId);
+    return prefix;
+  }
 
   async function fill(prefix: string, entries: DeviceRecord["entries"]): Promise<void> {
     const { memoryBank, close } = await options.openDatabase(databaseBehind(prefix));

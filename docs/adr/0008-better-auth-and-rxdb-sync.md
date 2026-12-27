@@ -73,9 +73,9 @@ RxDB's replication protocol is not used. In it one side of a conflict wins, but 
 
 Three sentences are the whole rule, and every case below follows from them:
 
-1. What somebody learns while they are signed in goes to their account.
-2. What is learned while nobody is signed in belongs to nobody yet: at the next sign-in the app asks whose it is, and only a "yes" adds it.
-3. After a sign-out the app starts empty. After a session has ended by itself, it asks first: "Is this your account?"
+1. What you learn while you are signed in goes to your account.
+2. What is learned while nobody is signed in belongs to nobody yet: at the next sign-in the app asks whose it is, and only a yes adds it.
+3. After a sign-out the app starts empty. After a session has ended by itself, it asks first ("Is this your account?").
 
 Several people can use one browser. An area is a set of storage keys, a database and a session. It belongs to nobody yet, or to one account. A pointer names the current one, and the keys and the database from before areas are the first one.
 
@@ -92,9 +92,9 @@ Several people can use one browser. An area is a set of storage keys, a database
 - **There is one question, "Are these phrases yours?"** It is about everything that was learned without an owner, also a missed answer or the first conversation, and it names the first phrases.
   - The app knows who learned only while one sign-in lasts. So an area notes the sign-in with which its record goes on (`vouchedKey`, a mark of the token and not the token). After any other sign-in, what is new since the record was last kept is asked about ([`own-progress.ts`](../../apps/web/src/sync/own-progress.ts)). So is an area without an owner ([`unclaimed.ts`](../../apps/web/src/sync/unclaimed.ts)).
   - Nothing is sent before the answer, so the question has no Close. Both answers take one tap and work without a signal. When its code does not load, the next start asks.
-  - It never stands in the way of paying. On the page of the Pass it waits, and it comes on the next page. The Pass works before the answer, and a "no" takes the Pass along, also without a signal.
+  - It never stands in the way of paying. On the page of the Pass it waits, and it comes on the next page. The Pass works before the answer, and a "no" takes the Pass along, also without a signal. While a payment is open in any tab, a "no" waits, because it would load that tab anew ([`payment-hold.ts`](../../apps/web/src/lib/payment-hold.ts)).
   - A "yes" copies first and marks the old area only then. After a stop in between, the question comes once more, and nothing counts twice, because the old area keeps the ids in a record of its own. What never travels, such as the name, comes along where this person has none. A choice that was made here stays.
-  - A "no" keeps what the account had before. Only what is new goes into an area of nobody, without what the owner had learned about the same phrases, and whoever learned it is asked at their next sign-in. A mixed area is then deleted. Its name, country and work go with it, because the app cannot tell whose they are.
+  - A "no" keeps what the account had before. Only what is new goes into an area of nobody, without what the owner had learned about the same phrases, and whoever learned it is asked at their next sign-in. Until the last moment the new areas are marked as removed, so after a stop half-way the same question comes again, and nobody is asked about a half. A mixed area is then deleted. Its name, country and work go with it, because the app cannot tell whose they are.
   - After a "no" that person is asked again only when more phrases were opened there. The answer lies in the area that it is about, by the id of the account, so it lasts after a sign-out too. The next person is asked anew. A wrong "no" can be undone: Settings shows a row to whoever is signed in, which opens the same question, and there it can be closed.
   - Progress that nobody claims is never deleted by the app. An area that cannot be read now brings no question, and does not stop the one about another area.
   - The look for the question, the answers and the deletion take turns under the lock of the sign-in. The app notes something for an account only if the same sign-in still lasts in the moment of the writing.

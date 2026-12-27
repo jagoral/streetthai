@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { PaymentOpenError } from "../../lib/payment-hold.ts";
 import type { UnclaimedQuestion } from "../../sync/unclaimed.ts";
 import { ClaimSheet, type ClaimSheetProps } from "./claim-sheet.tsx";
 import { answerClassName, QuestionSheet } from "./question-sheet.tsx";
@@ -23,8 +24,8 @@ export function ClaimDialog({ question, onClose, loadAnew, ...sheet }: ClaimDial
       await (isTheirs ? question.yes() : question.no());
       if (isTheirs) setStep("added");
       else loadAnew();
-    } catch {
-      setStep("failed");
+    } catch (error) {
+      setStep(error instanceof PaymentOpenError ? "paying" : "failed");
     }
   }
 
@@ -52,7 +53,7 @@ export function ClaimDialog({ question, onClose, loadAnew, ...sheet }: ClaimDial
   return (
     <ClaimSheet
       found={question.found}
-      hasFailed={step === "failed"}
+      problem={problems[step]}
       isAnswering={step === "answering"}
       onAnswer={(isTheirs) => void answer(isTheirs)}
       onClose={onClose && close}
@@ -61,7 +62,12 @@ export function ClaimDialog({ question, onClose, loadAnew, ...sheet }: ClaimDial
   );
 }
 
-type Step = "asking" | "answering" | "added" | "failed";
+type Step = "asking" | "answering" | "added" | "failed" | "paying";
+
+const problems: Partial<Record<Step, string>> = {
+  failed: "Nothing was changed. Please try again.",
+  paying: "A payment is open in another tab. Finish it first, and then answer here.",
+};
 
 function isOne({ found: { phrases } }: UnclaimedQuestion): boolean {
   return phrases.length === 1;

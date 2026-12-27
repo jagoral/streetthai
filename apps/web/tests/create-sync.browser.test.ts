@@ -7,6 +7,7 @@ import { createMissedStore } from "../src/features/answer-drill/missed-store.ts"
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { areaKey, createArea, ownerKey, offeredToKey, vouch } from "../src/lib/area.ts";
 import { enterArea, leaveArea, type SharedBrowser } from "../src/lib/area-owners.ts";
+import { holdPayment, isPaying, PaymentOpenError } from "../src/lib/payment-hold.ts";
 import { holdArea } from "../src/sync/area-hold.ts";
 import { onlyInTurn } from "../src/sync/area-record.ts";
 import { copyPass } from "../src/sync/browser-sync.ts";
@@ -31,7 +32,7 @@ beforeEach(clear);
 afterEach(clear);
 
 /** One load of the app, on the storage, the databases and the locks of the browser. */
-async function openTab(server: ProgressServer) {
+async function openTab(server: ProgressServer, openOther = openDatabase) {
   const area = createArea(openAll);
   const session = createBrowserSessionStore(area.openStorage);
   const browser: SharedBrowser = {
@@ -49,7 +50,7 @@ async function openTab(server: ProgressServer) {
     browser,
     session,
     openDb: async () => db,
-    openDatabase,
+    openDatabase: openOther,
     deleteDatabase: (name) => deleteDb({ storage, name }),
     emptyDatabase: (name) => emptyDb({ storage, name }),
     copyPass: (name) => copyPass(db, () => openDatabase(name)),
@@ -362,4 +363,108 @@ test("a no is refused when another tab has said yes", async () => {
   await one?.yes();
   await expect(two?.no()).rejects.toThrow("another tab has said yes");
   expect(tab.places.read().opened).toEqual(["hello", "thank-you"]);
+});
+
+test.each(["yes", "no"] as const)(
+  "closed or without a signal while it is open, the question comes back the same, and then %s still works",
+  async (answer) => {
+    const server = new ProgressServer();
+    const first = await openTab(server);
+    first.places.open({ id: "hello" });
+    await first.bank.save("hello", new Date(`${today}T09:00:00.000Z`));
+    await enterArea(first.browser, first.session, ann);
+    await first.sync.start();
+    const before = await first.sync.findUnclaimed();
+    await first.close();
+
+    const next = await openTab(server);
+    next.line.isThere = false;
+    await next.sync.start();
+    const again = await next.sync.findUnclaimed();
+    expect(again?.found).toEqual(before?.found);
+    expect(next.bank.phrases()).toHaveLength(1);
+    await again?.[answer]();
+    await next.close();
+
+    const last = await openTab(server);
+    await last.sync.start();
+    expect(heldBy(server)).toEqual(answer === "yes" ? ["hello"] : []);
+    expect(last.places.read().opened).toEqual(answer === "yes" ? ["hello"] : []);
+    expect(await last.sync.findAllUnclaimed(), "after a no Settings still has it").toHaveLength(
+      answer === "yes" ? 0 : 1,
+    );
+  },
+);
+
+test.each([1, 2])(
+  "a no that stops at step %i loses nothing, and nobody else is asked about what the owner knew",
+  async (step) => {
+    const server = new ProgressServer();
+    const before = await learnedAfterTheEnd(server);
+    await before.close();
+    let count = 0;
+    const tab = await openTab(server, async (name) => {
+      count += 1;
+      if (count === step) throw new Error("the app is gone");
+      return openDatabase(name);
+    });
+    tab.session.write(annAgain);
+    await expect((await tab.sync.findUnclaimed())?.no()).rejects.toThrow("the app is gone");
+    expect(await tab.sync.findUnclaimed(), "it is asked again").toMatchObject({
+      found: { phrases: ["thank-you"] },
+    });
+    expect(tab.places.read().opened).toEqual(["hello", "thank-you"]);
+
+    await leaveArea(tab.browser, annAgain);
+    tab.session.write(null);
+    await tab.close();
+    const bens = await openTab(new ProgressServer());
+    await enterArea(bens.browser, bens.session, { ...ann, learnerId: "ben", token: "of ben" });
+    const offered = (await bens.sync.findAllUnclaimed()).flatMap(({ found }) => found.phrases);
+    expect(offered).not.toContain("hello");
+  },
+);
+
+test("while a payment is open in another tab a no waits, because it would load that tab anew", async () => {
+  const server = new ProgressServer();
+  const tab = await learnedAfterTheEnd(server);
+  tab.session.write(annAgain);
+  const question = await tab.sync.findUnclaimed();
+  const endPayment = holdPayment();
+  await expect(question?.no()).rejects.toThrow(PaymentOpenError);
+  expect(localStorage.getItem(areaKey) ?? "").toBe("");
+  expect(tab.session.read()).toEqual(annAgain);
+  endPayment();
+  await expect.poll(() => isPaying()).toBe(false);
+  await question?.no();
+  expect(localStorage.getItem(areaKey)).not.toBe("");
+});
+
+test("where the saved phrases cannot be read, the sign-in works, what was opened stays, and nothing is sent", async () => {
+  const server = new ProgressServer();
+  const tab = await openTab(server);
+  tab.places.open({ id: "hello" });
+  await tab.db.close();
+  await enterArea(tab.browser, tab.session, ann);
+  await tab.sync.start();
+  await tab.sync.sendLast();
+  await expect(tab.sync.findUnclaimed()).rejects.toThrow("closed");
+  expect(tab.session.read()).toEqual(ann);
+  expect(tab.places.read().opened).toEqual(["hello"]);
+  expect(server.asked).toEqual([]);
+});
+
+test("the question waits for a save that another tab has begun, so that it is not missed", async () => {
+  const server = new ProgressServer();
+  const tab = await openTab(server);
+  const mayWrite = Promise.withResolvers<void>();
+  const saving = onlyInTurn("streetthai.saved")(async () => {
+    await mayWrite.promise;
+    await tab.bank.save("hello", new Date(`${today}T09:00:00.000Z`));
+  });
+  await enterArea(tab.browser, tab.session, ann);
+  const finding = tab.sync.findUnclaimed();
+  mayWrite.resolve();
+  await saving;
+  expect(await finding).toMatchObject({ found: { saved: 1, phrases: ["hello"] } });
 });

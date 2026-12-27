@@ -353,7 +353,8 @@ SayYes(t) ==
   /\ UNCHANGED <<browser, contents, tabArea, writing, request, signIn, account, learned, needsYes, old, removal, counts, known, offered, oldTab>>
 
 \* A truthful no: something of it is not theirs. The person gets a new area with what was known. Only what is new stays
-\* behind, in an area of nobody. The code copies it there, and then gives the old area up.
+\* behind, in an area of nobody. The code copies it there, and then gives the old area up. It is one step here,
+\* because the new areas are marked as removed until the pointer changes: partFrom.
 SayNo(t) ==
   LET a == current
       x == session[a]

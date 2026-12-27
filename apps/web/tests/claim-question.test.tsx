@@ -2,6 +2,7 @@ import { createRoot } from "react-dom/client";
 import { afterEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { ClaimQuestion } from "../src/features/account/claim-question.tsx";
+import { PaymentOpenError } from "../src/lib/payment-hold.ts";
 import type { UnclaimedQuestion } from "../src/sync/unclaimed.ts";
 import { useSettingsPage } from "./settings-harness.tsx";
 
@@ -77,6 +78,15 @@ test("a yes that failed says so, and the next one can work", async () => {
     .toHaveTextContent("Nothing was changed. Please try again.");
   await button("Yes, add them to my account").click();
   await expect.element(done).toBeVisible();
+  expect(calls).toEqual([]);
+});
+
+test("a no while a payment is open in another tab says what to do first", async () => {
+  const calls = await open({ no: () => Promise.reject(new PaymentOpenError()) });
+  await button("No, they are not mine").click();
+  await expect
+    .element(question.getByRole("alert"))
+    .toHaveTextContent("A payment is open in another tab. Finish it first, and then answer here.");
   expect(calls).toEqual([]);
 });
 

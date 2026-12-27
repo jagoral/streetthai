@@ -1,6 +1,7 @@
 import type { StreetThaiDb } from "@streetthai/db";
 import type { SessionStore } from "../billing/session-store.ts";
 import type { SharedBrowser } from "../lib/area-owners.ts";
+import { isPaying } from "../lib/payment-hold.ts";
 import type { AreaLocks } from "./area-hold.ts";
 import { createAreaRecord, onlyInTurn } from "./area-record.ts";
 import { createAskAccount, type AskAccountOptions } from "./ask-account.ts";
@@ -61,6 +62,7 @@ export function createSync(options: SyncOptions): Sync {
   const own = createOwnProgress({
     ...options,
     ...browser,
+    isPaying: () => isPaying(openLocks),
     session,
     record,
     inAreaTurn,

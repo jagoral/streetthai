@@ -1,4 +1,5 @@
 import { expect, test, type Browser } from "@playwright/test";
+import { fakeCheckout, issuedCode } from "../fake-checkout.ts";
 import { Device } from "./device.ts";
 
 test.afterEach(() => Device.closeAll());
@@ -263,4 +264,46 @@ test("two tabs of one laptop save, and after a sign-out in one the other shows n
     "aria-pressed",
     "false",
   );
+});
+
+test("somebody who comes back and signs in while buying loads the page once, before the payment, and pays once", async ({
+  browser,
+}) => {
+  const { page } = await Device.open(browser, "phone");
+  const payments = await fakeCheckout(page);
+  await page.route("**/api/v1/learner/progress", (route) => route.abort());
+  const enterCode = async () => {
+    await page.getByRole("textbox", { name: "Email" }).fill("buyer@example.com");
+    await page.getByRole("button", { name: "Send 6-digit code" }).click();
+    await page.getByLabel("6-digit code").fill(issuedCode);
+  };
+  await page.goto("/settings");
+  await page.getByRole("button", { name: /^Sign in/ }).click();
+  await enterCode();
+  await expect(page.getByRole("link", { name: /buyer@example\.com/ })).toBeVisible();
+  await page.goto("/phrases/hello");
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+  await page.goto("/settings/account");
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(page.getByRole("heading", { name: "Speak everyday Thai" })).toBeVisible();
+
+  await page.goto("/plans");
+  const buy = page.getByRole("button", { name: "Get the Pass - $19.99" });
+  const pay = page.getByRole("button", { name: "Pay $19.99" });
+  await page.getByRole("checkbox").check();
+  await buy.click();
+  const isLoadedAnew = page.waitForEvent("load");
+  await enterCode();
+  await isLoadedAnew;
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+  await expect(pay, "no payment was open when the page loaded anew").toHaveCount(0);
+
+  let loads = 0;
+  page.on("load", () => (loads += 1));
+  await page.getByRole("checkbox").check();
+  await buy.click();
+  await pay.click();
+  await expect(page.getByText("Your 90-Day Thailand Pass is on")).toBeVisible();
+  expect(loads).toBe(0);
+  expect(payments).toHaveLength(1);
 });

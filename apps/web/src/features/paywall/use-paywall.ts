@@ -29,6 +29,7 @@ import {
   type EntitlementView,
 } from "../../billing/use-entitlement.ts";
 import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.ts";
+import { holdPayment } from "../../lib/payment-hold.ts";
 import { useIsDesktop } from "../../stage/stage-window.ts";
 import type { SignInReason } from "../account/sign-in-sheet.tsx";
 import { PASS_PRICE } from "./offer.ts";
@@ -137,6 +138,7 @@ export function usePaywall({
     phase.kind === "paying" ||
     phase.kind === "checking" ||
     phase.kind === "activating";
+  useEffect(() => (isBusy ? holdPayment() : undefined), [isBusy]);
   const isIdle = phase.kind === "idle";
   const access = isIdle || soldOn === null ? cached : soldOn;
   const now = clock.now();

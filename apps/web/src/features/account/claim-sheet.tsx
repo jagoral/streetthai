@@ -15,8 +15,8 @@ export interface ClaimSheetProps extends Pick<QuestionSheetProps, "finalFocus"> 
   readonly found: UnclaimedProgress;
   /** What a phrase means, by its id, to name the first ones. */
   readonly meaningOf: (id: string) => string | undefined;
-  /** Whether an answer could not be carried out. */
-  readonly hasFailed?: boolean;
+  /** Why an answer could not be carried out. */
+  readonly problem?: string | undefined;
   readonly isAnswering?: boolean;
   readonly onAnswer: (isTheirs: boolean) => void;
   /** Closes it without an answer. Only Settings has it, where somebody has opened the question. */
@@ -31,7 +31,7 @@ export function ClaimSheet({
   open,
   found,
   meaningOf,
-  hasFailed = false,
+  problem,
   isAnswering = false,
   onAnswer,
   onClose,
@@ -46,9 +46,9 @@ export function ClaimSheet({
       text={onClose === undefined ? `${words.text} ${words.wayBack}` : words.text}
       finalFocus={finalFocus}
     >
-      {hasFailed && (
+      {problem !== undefined && (
         <p role="alert" className="pb-1 text-ui-md">
-          Nothing was changed. Please try again.
+          {problem}
         </p>
       )}
       <button

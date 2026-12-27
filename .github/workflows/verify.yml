@@ -25,6 +25,7 @@ on:
       - apps/web/src/features/account/**
       - apps/web/src/features/settings/**
       - apps/web/src/lib/area*.ts
+      - apps/web/src/lib/payment-hold.ts
       - apps/web/src/lib/reloaded-page.ts
       - apps/web/src/server/**
       - apps/web/src/sync/**
@@ -69,6 +70,7 @@ on:
       - apps/web/src/features/account/**
       - apps/web/src/features/settings/**
       - apps/web/src/lib/area*.ts
+      - apps/web/src/lib/payment-hold.ts
       - apps/web/src/lib/reloaded-page.ts
       - apps/web/src/server/**
       - apps/web/src/sync/**
