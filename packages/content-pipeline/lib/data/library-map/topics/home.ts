@@ -234,7 +234,7 @@ export const home: MapTopic = {
           meaning: "Can I stay longer?",
           intent:
             "Ask the condo office or landlord to extend your stay. Four short words: stay, on, can, or not.",
-          hint: "The tip, in exactly these words: They will ask how long. For one more month, say ìik dʉan; for one more week, ìik aa-tít.",
+          hint: "The tip, in exactly these words: They will ask how long. For one more month, say ìik dʉan nʉng; for one more week, ìik aa-tít nʉng.",
           sentence: "question",
           to: "condo",
           verbs: ["be-at", "can"],

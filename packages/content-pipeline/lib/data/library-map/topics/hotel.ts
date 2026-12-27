@@ -31,7 +31,7 @@ export const hotel: MapTopic = {
           meaning: "Do you have a room?",
           intent:
             "Ask at the front desk of a hotel or guesthouse without a booking: have, room, or not. Short, with the word for free or empty only if people need it.",
-          hint: "The first reply has a pause after yes and says stay, so that it cannot be heard as one question. The tip, in exactly these words: The staff may say hɔ̂ng wâang, a free room, in the answer.",
+          hint: "The first reply has a pause after yes and says stay, so that it cannot be heard as one question. The tip, in exactly these words: You may hear wâang, available, or dtem, full. Mâi wâang and mâi mii mean that there is no room.",
           sentence: "question",
           to: "staff",
           verbs: ["have"],

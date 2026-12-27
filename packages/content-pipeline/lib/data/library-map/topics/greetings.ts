@@ -248,7 +248,7 @@ export const greetings: MapTopic = {
           id: "have-this-one",
           meaning: "I'll have this one.",
           intent: "Point at a picture or a tray and order that one.",
-          hint: "Keep the line and the Word Meanings and both replies. The tip, in exactly these words: If they repeat it to check, say châi, that's right. If spicy food is not for you, say mâi dâai, I can't. Dâai means you can eat it.",
+          hint: "Keep the line and the Word Meanings and both replies. The tip, in exactly these words: If they repeat it to check, say châi, that's right. Asked whether a bit spicy is OK, say dâai, or mâi dâai, I can't.",
           sentence: "statement",
           to: "vendor",
           verbs: ["take"],

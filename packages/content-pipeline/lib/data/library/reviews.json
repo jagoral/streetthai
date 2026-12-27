@@ -5840,6 +5840,25 @@
       ],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "b5dfab6a1ffabfb8f32339ba784091db3c87561667b6d8125066a1df7765b3e4",
+      "backTranslation": {
+        "line": "Please don't splash me (don't throw water).",
+        "replies": ["OK, go right ahead (you can go).", "It's only a little bit."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "dont-think-so": [
@@ -6276,6 +6295,27 @@
       },
       "problems": [
         "Brevity: people commonly answer this question with only eat plus already and the polite particle, and leave out the word for meal. That is shorter and just as friendly. The full form is also correct and natural, and it mirrors the question."
+      ],
+      "better": "กินแล้วครับ",
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "e3f974afa54ff53ab631281ecc4c505140c891c271cbe5afbce4cc992d1f2db0",
+      "backTranslation": {
+        "line": "I've already eaten.",
+        "replies": ["What did you eat?", "That's good."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The learner wants the short answer, but the line repeats the word for meal. After the question \"Have you eaten yet?\", only eat and already, with the polite particle, is shorter, very common and just as respectful."
       ],
       "better": "กินแล้วครับ",
       "date": "2026-12-27"
@@ -8819,6 +8859,67 @@
       "problems": [],
       "better": null,
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "273f99af829799b0ecdf531cc99c6ea9e74497ef298f153e93329aa8f8744b7f",
+      "backTranslation": {
+        "line": "Do you have a room?",
+        "replies": ["Yes. How many people are staying?", "Sorry, we're full."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The tip tells the learner to listen for the word for empty as good news, but a common refusal is \"there are no empty rooms\", which contains the same word. The tip should say that the word for not in front turns the answer into a no."
+      ],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "ae9b41fe56c9dba78ace118798da440e3808a1d607dccf18b7d5303cea11f45a",
+      "backTranslation": {
+        "line": "Do you have a room? / Do you have any rooms available?",
+        "replies": ["Yes, we do. How many people are staying?", "Sorry, we're full."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The tip opens with the word for free, which is in neither the line nor the replies, and it does not say that these are words the learner may hear in the answer. Only the word for full is on the card. Say first that these are possible answers."
+      ],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "5ae2ebcf98cd7d5779bdb06be1810c841c8c3c9aded8e6bae4abfd7b23d59888",
+      "backTranslation": {
+        "line": "Do you have a room? / Are there any rooms available?",
+        "replies": ["Yes, we do. How many people are staying?", "Sorry, we're full."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "have-an-umbrella": [
@@ -9392,6 +9493,25 @@
       "problems": [
         "Minor: when pointing, locals also commonly say only \"this one\" with the polite particle, without the verb \"take\". The line with the verb is still short, natural and clearer as an order."
       ],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "89111211b7fc9124ac70a4e41d3f00b09f7aaf8447764f01d47ac68534692466",
+      "backTranslation": {
+        "line": "I'll take this one.",
+        "replies": ["This one, right?", "It's a bit spicy. Can you eat it?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
       "better": null,
       "date": "2026-12-27"
     }
@@ -12936,6 +13056,25 @@
       ],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "d52a0c02755feff0bfca2e7cda4ac5b466136736f2dcfb2d1cd4ebb044469807",
+      "backTranslation": {
+        "line": "I'm sleepy.",
+        "replies": ["Go home and rest.", "Do you want some coffee?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "im-thirty": [
@@ -13005,6 +13144,49 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "6efe74ee56b49f8f39317860cfe1f9cd8ad4358ce97a1caef737cba49c0d7c3e",
+      "backTranslation": {
+        "line": "I'm thirty.",
+        "replies": ["You look so young!", "Then you're older than me."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "The second reply uses the casual, intimate word for I together with the polite male particle. It is understandable, but a man who speaks politely to a new acquaintance would more often use the ordinary male word for I."
+      ],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "cf1aa6d4adc43a5ce14f5bdc2b5becef424f1b4e068fc624aa964284a25faa9f",
+      "backTranslation": {
+        "line": "I'm thirty years old.",
+        "replies": [
+          "You look so young!",
+          "Then you're older than me, so I should call you \"pii\" (older brother or sister)."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "in-front-of-7-eleven": [
@@ -17082,6 +17264,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "780e08242e98f04b27f9622731f186ac71acd0779c4a6a0a5da595a949785108",
+      "backTranslation": {
+        "line": "What time is the next class?",
+        "replies": ["Four in the afternoon.", "In ten minutes."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "nice-and-cool": [
@@ -21435,6 +21636,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "099f3595ab33b933afd1bc468eac5a5fa4329a5a5700c09032d264f74e319fa7",
+      "backTranslation": {
+        "line": "Do you play sports?",
+        "replies": ["I play football.", "I don't play, but I like watching."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "please-stop": [
@@ -25182,6 +25402,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "be0d872b0c0037115128fe3e7d109b7d58530da13d598500cd9aed185ea3ed6a",
+      "backTranslation": {
+        "line": "Can I stay on (stay longer)?",
+        "replies": ["Sure, no problem.", "How much longer will you stay?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "staying-another-month": [
@@ -25448,6 +25687,25 @@
       "textHash": "c45c3668f2507ca130129220f21123129cb5ddcf4057566ad1e3effdacc5a6c9",
       "backTranslation": {
         "line": "I'm studying. / I'm still a student.",
+        "replies": ["What are you studying?", "What year are you in?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "f0ba687bef06722dcbaf7ef8be3fb7b97b3a521a06d871c11d29c839e734d1f4",
+      "backTranslation": {
+        "line": "I'm studying (I'm a student at the moment).",
         "replies": ["What are you studying?", "What year are you in?"]
       },
       "scores": {
@@ -28621,6 +28879,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "1639080fdd270dfd5fc9b66f5521264e1fdce8e45161e7226142553ba843c5ba",
+      "backTranslation": {
+        "line": "Turn right.",
+        "replies": ["This soi (side street), right?", "OK."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "two-nights": [
@@ -30354,6 +30631,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "c66a2c8b4c37be8950ba07d69a041d2248c7d597b48c54f1cd52a29d4fb6b1ea",
+      "backTranslation": {
+        "line": "What time do you open?",
+        "replies": ["Nine in the morning.", "We're closed on Sundays."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "what-to-call-you": [
@@ -30986,6 +31282,30 @@
       },
       "problems": [],
       "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "ea6bb1b82f7a6b27d3a3f13cc78397677f6df0488f8d03225c876122399f39b7",
+      "backTranslation": {
+        "line": "Where do you come from?",
+        "replies": [
+          "I come from Chiang Mai.",
+          "I'm from Bangkok. And you? (addressing someone older)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 1,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Said to a Thai person, the line can also be heard as \"Where have you just come from?\". To ask about a home town, locals more often ask which place the person is a native of, which is the question that the tip gives only as an alternative."
+      ],
+      "better": "เป็นคนที่ไหนครับ",
       "date": "2026-12-27"
     }
   ],

@@ -66,6 +66,7 @@ test.each([
   ["a mark on the letters", "Every name starts with sǐi, “colour”.", "sǐi rising"],
   ["no word of the set", "Say mâi in front: mâi yài, not big.", "mâi falling|mâi falling|yài low"],
   ["no mark", "To be: bpen kruu, a teacher. Say pîi.", "bpen mid|kruu mid|pîi falling"],
+  ["no mark, one said lightly", "One ticket: dtǔa bai nʉng.", "dtǔa rising|bai mid|nʉng mid"],
   ["no mark beside a hyphen", "mee-sǎa for April", "mee mid|sǎa rising"],
   ["an English word with an accent", "In a café, a sauté or a purée. Say yen.", "yen mid"],
   ["no Thai", "Two well-known shops, a man and a 7-Eleven.", ""],
@@ -148,7 +149,6 @@ test("no English word in the notes of the library has a tone", async () => {
       .map(({ text }) => `${id}: ${text}`),
   );
   expect(said.toSorted()).toEqual([
-    "building-numbers: pan",
     "days: wan",
     "everyday-actions: gin",
     "family: lung",
