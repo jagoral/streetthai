@@ -1,4 +1,11 @@
-import type { Dish, DishSentence, OrderChange, PhraseLine } from "@streetthai/content";
+import {
+  createContentCatalog,
+  type Dish,
+  type DishSentence,
+  type OrderChange,
+  type PhraseLine,
+} from "@streetthai/content";
+import { committedLibrary } from "@streetthai/content/committed";
 import { frozenCatalog, frozenPack } from "./frozen-pack.ts";
 import { worstCaseCard } from "./phrase-content.ts";
 
@@ -24,6 +31,15 @@ const orderChanges = new Map(
 /** What a Learner can ask for after the order of a dish of the frozen pack. */
 export function changesOf(slug: string): readonly OrderChange[] {
   return orderChanges.get(slug) ?? [];
+}
+
+/** The dishes as the app has them today, with Word Meanings and every extra. The frozen pack has neither. */
+export const todaysCatalog = createContentCatalog("internal", committedLibrary);
+
+export async function todaysDish(slug: string): Promise<Dish> {
+  const dish = await todaysCatalog.getDish(slug);
+  if (dish === undefined) throw new Error(`the library has no ${slug}`);
+  return dish;
 }
 
 /** The dish with the longest Thai sentence in the pack. */
