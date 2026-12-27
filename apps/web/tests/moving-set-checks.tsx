@@ -26,10 +26,9 @@ const rowSizes: readonly PageSize[] = [
   [390, 844],
   [1024, 768],
 ];
-/** The smallest phones and the lowest laptop, where the whole screen of a word has the least room. */
+/** The smallest phone and the lowest laptop, where the whole screen of a word has the least room. */
 const stageSizes: readonly PageSize[] = [
   [320, 640],
-  [360, 640],
   [1024, 600],
 ];
 

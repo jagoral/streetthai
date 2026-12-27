@@ -11,6 +11,7 @@ import { cn } from "../../../lib/utils.ts";
 import type { RideMotion } from "../../../ride/ride-motion.ts";
 import { useBallRide } from "../../../ride/use-ball-ride.ts";
 import { ignoreHeldKey } from "../../../stage/stage-keys.ts";
+import { useStageWindow } from "../../../stage/stage-window.ts";
 import type { RowCard } from "../../phrases/phrase-row.tsx";
 import { PlayAllButton } from "../play-all-button.tsx";
 import type { PlayAllPlace } from "../play-all.ts";
@@ -163,9 +164,10 @@ function StageWord({
     onBroken: step === undefined ? undefined : onBroken,
   });
   const ride = useBallRide({ playback, line, motion });
+  const { width } = useStageWindow();
   const state = usePictureStep({ playback, isWaiting: step === "arriving", heard, motion });
   const isTurn = step === "turn";
-  const isLarge = widest * phraseSizes.phrase.word <= window.innerWidth - sidePadding;
+  const isLarge = widest * phraseSizes.phrase.word <= width - sidePadding;
   return (
     <button
       type="button"
