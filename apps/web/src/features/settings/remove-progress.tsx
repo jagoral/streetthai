@@ -46,7 +46,7 @@ export function RemoveProgressRow({ leftProgress, device, className }: RemovePro
       >
         <SettingsRowContent
           title={`Remove progress from this ${device}`}
-          detail="It belongs to an account that is not signed in"
+          detail="From the account that was last signed in"
         />
       </button>
       <QuestionSheet
@@ -55,12 +55,12 @@ export function RemoveProgressRow({ leftProgress, device, className }: RemovePro
         title={`Remove progress from this ${device}?`}
         text={
           <>
-            {`The phrases that were opened and saved, the name, the country and the food choices are removed from this ${device}. ${kept}`}
+            {`The phrases that were opened and saved, the name, the country and the food choices are removed from this ${device}. ${comesBack}`}
             {sent !== "all" && (
               <strong className="mt-3 block font-medium text-foreground">
                 {sent === "some"
-                  ? "Some progress has not reached the account yet. If you remove it, it is lost for good."
-                  : `This ${device} cannot check whether everything has reached the account. What has not reached it is lost for good.`}
+                  ? `Some progress is only on this ${device}. If you remove it, it is lost for good.`
+                  : `This ${device} cannot check whether everything is also in the account. What is only on this ${device} is lost for good.`}
                 {signInFirst}
               </strong>
             )}
@@ -93,9 +93,9 @@ type Step = "closed" | "looking" | "asking" | "removing" | "failed";
 type Sent = "all" | "some" | "unknown";
 
 /** This device often cannot know that an account was deleted, so the words are true in both cases. */
-const kept =
-  "If the account still exists, it keeps the phrases that have reached it. If it was deleted, nothing is kept.";
-const signInFirst = " To keep it, sign in to the account first, if it still exists.";
+const comesBack =
+  "What is in the account comes back when you sign in again. If the account was deleted, nothing comes back.";
+const signInFirst = " To keep it, sign in to the same account first.";
 
 async function howMuchWasSent(leftProgress: LeftProgress): Promise<Sent> {
   try {

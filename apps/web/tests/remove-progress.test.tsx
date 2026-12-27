@@ -48,10 +48,10 @@ test.each([
     const { question } = await ask(size, { isAllSent: async () => false });
     const words = question.element().textContent;
     expect(words).toContain(
-      `The phrases that were opened and saved, the name, the country and the food choices are removed from this ${device}. If the account still exists, it keeps the phrases that have reached it. If it was deleted, nothing is kept.`,
+      `The phrases that were opened and saved, the name, the country and the food choices are removed from this ${device}. What is in the account comes back when you sign in again. If the account was deleted, nothing comes back.`,
     );
     expect(words).toContain(
-      "Some progress has not reached the account yet. If you remove it, it is lost for good. To keep it, sign in to the account first, if it still exists.",
+      `Some progress is only on this ${device}. If you remove it, it is lost for good. To keep it, sign in to the same account first.`,
     );
     expectNoHorizontalOverflow(question.element());
     expectTargets(question.element());
@@ -61,14 +61,16 @@ test.each([
 
 test("it speaks of a loss only when there is one, or when the phone cannot check", async () => {
   const { question } = await ask(phone);
-  expect(question.element().textContent).toContain("If it was deleted, nothing is kept.");
+  expect(question.element().textContent).toContain(
+    "If the account was deleted, nothing comes back.",
+  );
   expect(question.element().textContent).not.toContain("lost");
 });
 
 test("when the phone cannot check it, it says so", async () => {
   const { question } = await ask(phone, { isAllSent: () => Promise.reject(new Error("no locks")) });
   expect(question.element().textContent).toContain(
-    "This phone cannot check whether everything has reached the account. What has not reached it is lost for good. To keep it, sign in to the account first, if it still exists.",
+    "This phone cannot check whether everything is also in the account. What is only on this phone is lost for good. To keep it, sign in to the same account first.",
   );
 });
 
