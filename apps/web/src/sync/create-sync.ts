@@ -11,6 +11,7 @@ import { createLeftProgress } from "./left-progress.ts";
 import { createOwnProgress } from "./own-progress.ts";
 import { lookIntoFirst } from "./older-saves.ts";
 import {
+  closedKey,
   findAllUnclaimed,
   findUnclaimed,
   type UnclaimedOptions,
@@ -78,10 +79,14 @@ export function createSync(options: SyncOptions): Sync {
   const others = { openAll, inAreaTurn, inSavedTurn, openDatabase, today, newId };
   const unclaimed: UnclaimedOptions = { ...others, area, session, record, openOwn: options.openDb };
 
-  /** It comes before the others, and at each start until there is an answer, because nothing is sent before that. */
+  /** It comes before the others, because nothing is sent before there is an answer. */
   async function findAmongOwn(): Promise<UnclaimedQuestion | undefined> {
     const question = await own.find();
-    return question && { ...question, isAmongOwn: true, later: async () => undefined };
+    return question && { ...question, isAmongOwn: true, later: noteClosed };
+  }
+
+  async function noteClosed(): Promise<void> {
+    area.openStorage().setItem(closedKey, today());
   }
 
   return {
@@ -94,7 +99,11 @@ export function createSync(options: SyncOptions): Sync {
     async sendLast() {
       await exchange({ onlyIfWaiting: true, afterOthers: true }).catch(() => undefined);
     },
-    findUnclaimed: async () => (await findAmongOwn()) ?? findUnclaimed(unclaimed),
+    async findUnclaimed() {
+      const amongOwn = await findAmongOwn();
+      if (amongOwn === undefined) return findUnclaimed(unclaimed);
+      return area.openStorage().getItem(closedKey) === today() ? undefined : amongOwn;
+    },
     async findAllUnclaimed() {
       const amongOwn = await findAmongOwn();
       return amongOwn === undefined ? findAllUnclaimed(unclaimed) : [amongOwn];

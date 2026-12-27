@@ -22,6 +22,7 @@ import {
 } from "../lib/area.ts";
 import { isLearnedIn, keysIn } from "../lib/area-owners.ts";
 import type { InTurn } from "../lib/in-turn.ts";
+import { askedOwnerKey } from "./lazy-sync.ts";
 import { recordKey, type AreaRecord, type AreaRecordOptions } from "./area-record.ts";
 import { parseClaims, type Claims } from "./claims.parse.ts";
 import { noteArea, type OldDatabase } from "./delete-old-areas.ts";
@@ -134,6 +135,12 @@ async function questionAbout(
     later: () => answer("later"),
   };
 }
+
+/**
+ * Holds the day on which somebody closed the question about what is new among their own progress. It comes again on
+ * another day, and Settings has it all the time.
+ */
+export const closedKey = "streetthai.own-question-closed.v1";
 
 /** Holds the answers in the area of the person who gave them. */
 export const claimsKey = "streetthai.claims.v1";
@@ -265,5 +272,7 @@ const ofOneArea: ReadonlySet<string> = new Set([
   unsureKey,
   recordKey,
   claimsKey,
+  closedKey,
+  askedOwnerKey,
   lastAccessKey,
 ]);

@@ -18,6 +18,7 @@ import { leaveArea, type SharedBrowser } from "../src/lib/area-owners.ts";
 import { holdArea } from "../src/sync/area-hold.ts";
 import { onlyInTurn } from "../src/sync/area-record.ts";
 import { createSync } from "../src/sync/create-sync.ts";
+import { closedKey } from "../src/sync/unclaimed.ts";
 import { ProgressServer } from "./progress-server.ts";
 
 const ann = { learnerId: "id-of-ann", email: "ann", token: "token-of-ann" };
@@ -258,7 +259,14 @@ test("after a session has ended learning goes on, and nothing of it is sent befo
   const question = await tab.sync.findUnclaimed();
   expect(question).toMatchObject({ found: { opened: 1, saved: 1 }, isAmongOwn: true });
   await question?.later();
-  expect(await tab.sync.findUnclaimed(), "it comes again").toMatchObject({ isAmongOwn: true });
+  expect(await tab.sync.findUnclaimed(), "not again on this day").toBeUndefined();
+  expect(await tab.sync.findAllUnclaimed(), "but in Settings").toMatchObject([
+    { isAmongOwn: true },
+  ]);
+  await tab.sync.sendLast();
+  expect(heldBy(server), "and nothing is sent").toEqual(["hello"]);
+  localStorage.setItem(closedKey, "2026-12-26");
+  expect(await tab.sync.findUnclaimed(), "on another day").toMatchObject({ isAmongOwn: true });
   await question?.yes();
   await tab.sync.start();
   expect(heldBy(server)).toEqual(["hello", "thank-you"]);

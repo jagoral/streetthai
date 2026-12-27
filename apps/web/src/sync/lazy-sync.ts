@@ -19,7 +19,7 @@ export interface ProgressSync {
 }
 
 /** Holds the last day on which somebody closed the question whose progress of an ended session it is. */
-const askedOwnerKey = "streetthai.asked-owner.v1";
+export const askedOwnerKey = "streetthai.asked-owner.v1";
 
 /** So long a sign-out waits for the account, and for the code that sends. */
 export const longestGoodbye = 3_000;
