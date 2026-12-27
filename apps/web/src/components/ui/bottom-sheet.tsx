@@ -5,6 +5,7 @@ import { iconButtonClassName } from "../action-class.ts";
 import { backdropClassName } from "../backdrop-class.ts";
 import { CloseIcon } from "../close-icon.tsx";
 import type { PaintedTheme } from "../theme-provider.tsx";
+import { holdFocus } from "./hold-focus.ts";
 
 export type BottomSheetProps = Omit<Drawer.Root.Props, "swipeDirection">;
 
@@ -135,7 +136,7 @@ function SheetSurface({
   children,
 }: SheetSurfaceProps) {
   return (
-    <Drawer.Portal>
+    <Drawer.Portal onMouseDown={holdFocus}>
       <Drawer.Backdrop
         className={cn(
           backdropClassName,
