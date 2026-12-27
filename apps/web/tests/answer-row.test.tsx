@@ -4,6 +4,7 @@ import {
   parseStudioPack,
   type ContentCatalog,
 } from "@streetthai/content";
+import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import fixture from "../../../src/content/fixtures/first-conversation.json";
@@ -45,6 +46,36 @@ test("a question has what the Learner can say under its Thai, and a tap plays it
   expect(app.address()).toBe("/phrases/whats-your-name");
   await expect.element(page.getByRole("link", { name: /^Next phrase/ })).toBeInViewport();
 });
+
+test.each([
+  [360, 640],
+  [390, 844],
+  [1024, 640],
+  [1280, 660],
+  [1280, 800],
+])(
+  "at %i x %i an offer can be taken or turned down, and each answer plays",
+  async (width, height) => {
+    await page.viewport(width, height);
+    const library = createContentCatalog("user-testing", committedLibrary);
+    const app = await mountApp("/phrases/bottle-of-water", { content: library });
+    await page.getByRole("button", { name: /Would you like ice with that\?/ }).click();
+    const yes = page.getByRole("button", { name: /^You can say: Yes, please\./ });
+    const no = page.getByRole("button", { name: /^You can say: No, thank you\./ });
+    for (const [answer, id] of [
+      [yes, "yes-please"],
+      [no, "no-thank-you"],
+    ] as const) {
+      await expect.element(answer).toBeInViewport({ ratio: 1 });
+      expect(answer.element().getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
+      await answer.click();
+      const card = await library.getPhrase(id);
+      await expect.poll(() => app.audio.started.at(-1)).toBe(card?.lines.male.clip?.url);
+    }
+    expectNoOverlap([yes.element(), no.element()]);
+    expect(app.address()).toBe("/phrases/bottle-of-water");
+  },
+);
 
 test("a line that asks nothing has no such row", async () => {
   await mountApp("/phrases/whats-your-name", { content });
@@ -122,6 +153,19 @@ test("on a desktop the row goes with its question, and the focus on it goes to P
   if (answer instanceof HTMLElement) answer.focus();
   await userEvent.keyboard("1");
   await expect.element(row).not.toBeInTheDocument();
+  await expect.element(page.getByRole("button", { name: /^(Play|Stop): / })).toHaveFocus();
+});
+
+test("on a desktop the focus on the second answer to an offer goes to Play too", async () => {
+  await page.viewport(1280, 800);
+  const library = createContentCatalog("user-testing", committedLibrary);
+  await mountApp("/phrases/bottle-of-water", { content: library });
+  await page.getByRole("button", { name: /Would you like ice with that\?/ }).click();
+  await expect.element(row.nth(1)).toBeVisible();
+  const no = row.nth(1).element();
+  if (no instanceof HTMLElement) no.focus();
+  await userEvent.keyboard("1");
+  await expect.element(row).toHaveAccessibleName("You can say: That's right! Play");
   await expect.element(page.getByRole("button", { name: /^(Play|Stop): / })).toHaveFocus();
 });
 

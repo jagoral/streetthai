@@ -156,7 +156,7 @@ export function PhraseStage({
     const isLeaving = [alsoSaySlot, saveSlot, answerSlot]
       .map((slot) => `[data-slot="${slot}"]`)
       .join();
-    if (losesSwitch || focused?.matches(isLeaving) === true) {
+    if (losesSwitch || focused?.closest(isLeaving)) {
       const hasPlay = url !== undefined && picked.line.clip !== undefined;
       const next = hasPlay
         ? foot.current?.querySelector("button")
