@@ -179,7 +179,7 @@ describe("designTokensCss", () => {
     expect(root.get("--st-color-card-foreground")).toBe("#112d4e");
     expect(root.get("--st-color-tab-glass")).toBe("#ffffffd6");
     expect(root.get("--st-tone-rising")).toBe("#9e478f");
-    expect(root.get("--st-text-ui-lg-line-height")).toBe("30px");
+    expect(root.get("--st-text-ui-lg-line-height")).toBe("1.875rem");
     expect(root.get("--st-space-0_5")).toBe("2px");
     expect(root.get("--st-radius-base")).toBe("12px");
     expect(dark.get("--st-color-background")).toBe("#060607");
@@ -197,10 +197,17 @@ describe("designTokensCss", () => {
     expect(semanticEntries(light)).toEqual(semanticEntries(dark));
   });
 
-  test("from 1024px type and spacing follow the browser's font size", () => {
+  test("type follows the text size on every screen", () => {
+    const { size, lineHeight } = designTokens.light.text.uiMd;
+    expect([size, lineHeight]).toEqual(["16px", "22px"]);
+    expect(root.get("--st-text-ui-md-size")).toBe("1rem");
+    expect(root.get("--st-text-ui-md-line-height")).toBe("1.375rem");
+    const type = [...root].filter(([property]) => property.startsWith("--st-text-"));
+    expect(type.filter(([, value]) => value.endsWith("px"))).toEqual([]);
+  });
+
+  test("from 1024px spacing follows the browser's font size too", () => {
     expect(desktop.get("--st-space-1")).toBe("0.25rem");
-    expect(desktop.get("--st-text-ui-md-size")).toBe("1rem");
-    expect(desktop.get("--st-text-ui-title-line-height")).toBe("2.75rem");
     for (const [property, value] of desktop) {
       expect(root.get(property)).toBe(`${Number.parseFloat(value) * 16}px`);
     }

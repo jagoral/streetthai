@@ -58,7 +58,7 @@ export function ReadingLink({ set }: SetProps) {
       name={openerIn(wordsOf(set.id), "sounds")}
       offersLetters
       label="How to read the lines and letters"
-      className="-mt-1.5 -ml-3 flex min-h-11 items-center rounded-full py-3 pr-2 pl-3 text-[15px] leading-5 font-medium touch-control lg:text-[0.9375rem] active:bg-muted grand:text-ui-lead"
+      className="-mt-1.5 -ml-3 flex min-h-11 items-center rounded-full py-3 pr-2 pl-3 text-[0.9375rem] leading-5 font-medium touch-control active:bg-muted grand:text-ui-lead"
     >
       <span>
         Lines and{" "}
@@ -115,7 +115,7 @@ export function Hint({ set, line, state, hasSound, className }: HintProps) {
 export function SetNote({ set: { note } }: SetProps) {
   if (note === undefined) return null;
   return (
-    <p className="text-[14px] leading-5.5 text-pretty text-muted-foreground lg:text-[0.875rem] grand:text-ui-md">
+    <p className="text-[0.875rem] leading-5.5 text-pretty text-muted-foreground grand:text-ui-md">
       {noteParts(note).map(({ text, tone }, index, parts) =>
         tone === undefined ? (
           isInsideThai(parts, index) ? (
