@@ -28,17 +28,19 @@ import { useWordMeanings } from "../phrases/word-meanings.ts";
 import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
 import type { FocusReturn } from "../../lib/focus-return.ts";
 import { SkippedNote } from "../conversation/skipped-note.tsx";
+import { earlierTitle, nameOfNext } from "../old-lines/names.ts";
+import type { EndOfDay } from "../old-lines/end-of-day.ts";
 import { HomeSave } from "../saved/save-button.tsx";
 import { SavedProvider, useSavedHere, type Saving } from "../saved/use-saved.tsx";
 import { FinishedNote } from "../topics/finished-note.tsx";
 import { PhraseWarning } from "../phrases/phrase-warning.tsx";
 import { TopicPicture } from "../topics/topic-picture.tsx";
 import type { HomeContent } from "./home-content.ts";
+import { HomeHeader } from "./home-header.tsx";
 import { HomeRow } from "./home-row.tsx";
 import { howManyDone } from "./how-many-done.ts";
 import { KnownNote } from "./known-note.tsx";
 import { PageLink } from "./page-link.tsx";
-import { PoliteQuestion } from "../learner/polite-question.tsx";
 import { SceneMark } from "./scene-mark.tsx";
 import { TopicFinishedNote } from "./topic-finished-note.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
@@ -59,6 +61,8 @@ export interface HomeStageProps extends HomeSource, HomeContent {
   /** Whether the Learner has come to the end of the first conversation. */
   hasSaidLines?: boolean;
   motion?: RideMotion | undefined;
+  /** What ends the day after the last phrase of its Scene: phrases from earlier days, which `onOpen` shows here. */
+  endOfDay?: (EndOfDay & { readonly onOpen: () => void }) | undefined;
   /** Lets the Learner save the phrase here, as on its page. */
   saving?: Saving | undefined;
 }
@@ -91,6 +95,7 @@ export function HomeStage({
   hasSkipped = false,
   hasSaidLines = false,
   motion,
+  endOfDay,
   saving,
 }: HomeStageProps) {
   const [from] = useState(memory.homeVisit);
@@ -113,6 +118,7 @@ export function HomeStage({
     goBack,
   } = useNextOnHome({ content, places, hasPaidAccess, isWaiting, from });
   const phrase = next?.phrase;
+  const endsDay = endOfDay?.until === phrase?.id ? endOfDay : undefined;
   const [startId, setStartId] = useState<string | undefined>(undefined);
   /** The phrase that Next or Previous brought. */
   const [arrivedId, setArrivedId] = useState<string | undefined>(undefined);
@@ -190,9 +196,15 @@ export function HomeStage({
     w: hasMeanings ? switchMeanings : undefined,
     W: hasMeanings ? switchMeanings : undefined,
     ArrowLeft: previous && openPrevious,
-    ArrowRight: following && openNext,
+    ArrowRight: endsDay === undefined ? following && openNext : openOld,
   });
   const settled = useHydrated() && !isWaiting;
+
+  function openOld() {
+    if (isWaiting) return;
+    meet();
+    endsDay?.onOpen();
+  }
 
   function switchMeanings() {
     glide();
@@ -226,24 +238,19 @@ export function HomeStage({
       data-ride-scroller=""
       className="flex h-dvh flex-col overflow-y-auto bg-background px-10 pt-5 pb-9 text-foreground snug:px-14 grand:px-22"
     >
-      <div className="flex min-h-11 shrink-0 flex-wrap items-center gap-x-6">
-        <h1 tabIndex={-1} className="sr-only">
-          StreetThai
-        </h1>
+      <HomeHeader
+        asksVoice={asksVoice}
+        onVoiceChange={(chosen) => {
+          setStartId(undefined);
+          onVoiceChange(chosen);
+        }}
+      >
         {hasSkipped ? (
           <SkippedNote />
         ) : (
           <KnownNote next={next} done={done} hasSaidLines={hasSaidLines} />
         )}
-        {asksVoice && (
-          <PoliteQuestion
-            onChoose={(chosen) => {
-              setStartId(undefined);
-              onVoiceChange(chosen);
-            }}
-          />
-        )}
-      </div>
+      </HomeHeader>
       {isFinished && (
         <div data-settled={settled} className={cn("shrink-0 pt-6", hiddenForPlace)}>
           <FinishedNote
@@ -366,8 +373,13 @@ export function HomeStage({
       {next?.isRepeat === true ? (
         <div className="h-7 shrink-0" />
       ) : (
-        <HomeRow answer={answer} voice={replyVoice} playback={answerPlayback} />
+        <div data-settled={settled} className={cn("shrink-0", hiddenForPlace)}>
+          <HomeRow answer={answer} voice={replyVoice} playback={answerPlayback} />
+        </div>
       )}
+      <p aria-live="polite" data-slot="said-answer" className="sr-only">
+        {answer !== undefined && phrase?.id === heardHere && `They may say: ${answer.meaning}`}
+      </p>
       {next !== undefined && (
         <div className="flex shrink-0 items-center justify-between gap-4">
           <StagePlayer
@@ -394,6 +406,20 @@ export function HomeStage({
                 onLeave={() => nextKey.current?.focus({ preventScroll: true })}
               />
             )}
+            {endsDay !== undefined && following !== undefined && (
+              <button
+                type="button"
+                data-practice=""
+                onMouseDown={keepFocus}
+                onClick={() => {
+                  endsDay.skip();
+                  openNext();
+                }}
+                className={cn(wayClassName, "px-5 text-foreground")}
+              >
+                {nameOfNext(following)}
+              </button>
+            )}
             <button
               ref={nextKey}
               type="button"
@@ -401,10 +427,10 @@ export function HomeStage({
               aria-keyshortcuts="ArrowRight"
               onKeyDown={ignoreHeldKey}
               onMouseDown={keepFocus}
-              onClick={openNext}
+              onClick={endsDay === undefined ? openNext : openOld}
               className={cn(wayClassName, "bg-card pr-4 pl-5 text-card-foreground")}
             >
-              Next phrase
+              {endsDay === undefined ? "Next phrase" : earlierTitle}
               <Chevron direction="forward" className="size-4.5" />
             </button>
           </div>
@@ -415,9 +441,6 @@ export function HomeStage({
         hasSound={card === undefined ? cards.isWaiting : !isSilent}
         isSounding={playback.status === "playing"}
       />
-      <p aria-live="polite" data-slot="said-answer" className="sr-only">
-        {answer !== undefined && phrase?.id === heardHere && `They may say: ${answer.meaning}`}
-      </p>
     </main>
   );
 }

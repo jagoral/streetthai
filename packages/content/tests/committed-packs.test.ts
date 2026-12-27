@@ -45,6 +45,13 @@ test("invited testers get phrases, prices and dishes, each generated and under i
   expect(new Set(statuses)).toEqual(new Set(["generated"]));
 });
 
+test("every word of a dish order has its meaning in both voices, also after a pack is published again", () => {
+  const unexplained = dishes.filter(({ sentences }) =>
+    voices.some((voice) => sentences[voice].wordMeanings === undefined),
+  );
+  expect(unexplained.map(({ slug }) => slug)).toEqual([]);
+});
+
 test("the dishes stand like a menu: kind after kind, the best known first", async () => {
   const { dishes: listed } = await catalog.loadLists();
   const slugsOf = (wanted: DishKind) =>

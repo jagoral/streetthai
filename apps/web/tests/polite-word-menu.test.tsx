@@ -5,6 +5,7 @@ import { politeWordKey } from "../src/db/learner-voice-store.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { phraseCard } from "./ball-ride-harness.tsx";
 import { buildUpCatalog } from "./build-up-library.ts";
+import { frozenCatalog } from "./frozen-pack.ts";
 import { choosePoliteWord, expectNoHorizontalOverflow, expectTargets } from "./screen-checks.ts";
 
 useAppPage("polite-menu-test", [390, 844]);
@@ -89,3 +90,15 @@ test("on a laptop the keys lead into the menu and back to its button", async () 
   await expect.element(sheet).not.toBeInTheDocument();
   await expect.element(more).toHaveFocus();
 });
+
+test.each(["/phrases", `/topics/${frozenCatalog.topics[0]?.id}`])(
+  "on a laptop %s plays its line with the chosen word and shows no switch",
+  async (path) => {
+    await page.viewport(1280, 800);
+    const { audio } = await mountApp(path, { local: new Map([[politeWordKey, "ka"]]) });
+    await page.getByRole("button", { name: "Play: How much is this?" }).click();
+    await expect.poll(() => audio.started).toEqual([phraseCard("how-much").lines.female.clip?.url]);
+    expect(page.getByRole("button", { name: "kráp", exact: true }).query()).toBeNull();
+    expect(page.getByText("Polite word").query()).toBeNull();
+  },
+);

@@ -5,7 +5,7 @@ import { useAccess } from "../billing/access-store.ts";
 import { useListAccess, useTopicAccess } from "../billing/last-access.ts";
 import { hasAnswers } from "../features/answer-drill/met-phrases.ts";
 import { AskPoliteWord } from "../features/learner/ask-polite-word.tsx";
-import { useLearnerVoice, useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
+import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
 import type { RowCard } from "../features/phrases/phrase-row.tsx";
 import { usePhraseCards } from "../features/phrases/use-phrase-cards.ts";
 import { useSavedRows } from "../features/saved/use-saved.tsx";
@@ -124,7 +124,7 @@ function TopicOnDesktop() {
     stage,
   } = Route.useRouteContext();
   const access = useAccess(store);
-  const { voice, choose } = useLearnerVoiceChoice(db);
+  const voice = useLearnerVoice(db);
   const best = topic.bestKnown.id;
   const loads = topic.access === "pass" && phraseGate(topic, access) === "open";
   const loaded = usePhraseCards(content, loads ? [best] : [], clock);
@@ -146,7 +146,6 @@ function TopicOnDesktop() {
       places={usePlaces(places)}
       audio={audio}
       voice={voice}
-      onVoiceChange={choose}
       onStart={places.start}
       memory={stage}
       focusReturn={focusReturn}
