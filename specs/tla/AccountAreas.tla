@@ -444,10 +444,11 @@ TypeOK ==
 OnlyTheirOwn == \A x \in ACCOUNTS : \A f \in account[x] : mayGo[f] = x
 
 \* An area with an owner holds nothing of somebody else, also before anything is sent. What nobody knows whose it is
-\* can be in it only until the owner has answered.
+\* can be in it only until the owner has answered. After a loss of localStorage that is everything that is left: whoever
+\* opens the app sees it, also without a sign-in, because nothing says any more whose it is.
 SeesOnlyTheirOwn ==
   \A a \in exists : owner[a] # NOBODY =>
-    \A f \in facts[a] : mayGo[f] = owner[a] \/ (mayGo[f] = NOBODY /\ ~vouched[a])
+    \A f \in facts[a] : mayGo[f] = owner[a] \/ (~vouched[a] /\ (mayGo[f] = NOBODY \/ lostKeys > 0))
 
 \* Nobody is asked about the progress of somebody else. After a loss of localStorage the app cannot know it.
 OnlyTheirOwnIsOffered ==
@@ -468,11 +469,12 @@ NothingIsLost ==
 OnlyTheirOwnIsGivenUp == \A f \in givenUp \cap learned : mayGo[f] # NOBODY \/ f \in needsYes
 
 \* What is not in its account yet lies in the area of that account, or where somebody is asked: the next to sign in, or
-\* the owner of the area.
+\* the owner of the area. After a loss of localStorage that owner can be asked about phrases of somebody else too.
 AllGetsHome ==
   \A f \in learned :
     \/ mayGo[f] # NOBODY /\ f \in account[mayGo[f]]
-    \/ \E a \in exists : f \in facts[a] /\ (owner[a] \in {mayGo[f], NOBODY} \/ mayGo[f] = NOBODY)
+    \/ \E a \in exists : f \in facts[a] /\ (\/ owner[a] \in {mayGo[f], NOBODY} \/ mayGo[f] = NOBODY
+                                            \/ lostKeys > 0 /\ ~vouched[a] /\ f \notin known[a])
     \/ f \in givenUp
 
 \* An answer means that the account holds what was sent.

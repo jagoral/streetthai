@@ -193,6 +193,7 @@ function RootComponent() {
     () => watchPresses(window, { sounds: clickSounds, setting: clickSoundsSetting }),
     [clickSounds, clickSoundsSetting],
   );
+  /** No question stands in the way of paying. It comes on the next page. */
   const isPaying = useChildMatches({
     select: (matches) => matches.some(({ routeId }) => routeId === "/plans"),
   });
@@ -214,7 +215,7 @@ function RootComponent() {
           meaningOf={progressSync.unclaimed.meaningOf}
         />
       )}
-      {EndedSession !== undefined && isHydrated && progressSync !== undefined && (
+      {EndedSession !== undefined && isHydrated && !isPaying && progressSync !== undefined && (
         <EndedSession
           left={progressSync.left}
           connection={db}
@@ -231,8 +232,7 @@ interface ClaimQuestionWhenSignedInProps extends ClaimQuestionProps {
 }
 
 /**
- * Looks once after each sign-in, but not on the page of the Pass: somebody who signs in to pay finishes that first, and
- * is asked on the next page. When the code of a question does not come, the page stays as it is, and the next start
+ * Looks once after each sign-in. When the code of a question does not come, the page stays as it is, and the next start
  * asks.
  */
 function ClaimQuestionWhenSignedIn({ sessionStore, ...props }: ClaimQuestionWhenSignedInProps) {

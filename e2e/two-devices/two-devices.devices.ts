@@ -122,13 +122,11 @@ test("nobody gets the phrases of somebody else, and a no keeps them apart", asyn
   await phone.save("sorry");
   phone.sent.length = 0;
 
-  await phone.signIn(emailOf("ben"));
+  await phone.signInAgain(emailOf("ben"));
   const question = phone.page.getByRole("dialog", { name: "Is this phrase yours?" });
   await expect(question).toBeVisible();
   expect(phone.sent.join()).not.toMatch(/hello|sorry/);
-  await question.getByRole("button", { name: "No, it is not mine" }).click();
-  await phone.expectKept("streetthai.claims.v1");
-  await phone.start();
+  await phone.partFrom(question);
   await phone.save("where-toilet");
   await phone.expectSaved("where-toilet");
 
@@ -143,12 +141,7 @@ test("a yes brings what was learned after a sign-out into the account", async ({
   await phone.signOut();
   await phone.start();
   await phone.save("sorry");
-  await phone.signIn(emailOf("ann"));
-
-  await phone.page.getByRole("button", { name: "Yes, add it to my account" }).click();
-  const answered = phone.page.waitForEvent("load");
-  await phone.page.getByRole("button", { name: "Go on" }).click();
-  await answered;
+  await phone.signInAndAdd(emailOf("ann"));
 
   await phone.expectSaved("hello", "sorry");
   await laptop.signIn(emailOf("ann"));
@@ -204,9 +197,8 @@ test("after a session has ended the app asks whose account it is, and nothing of
   await laptop.start();
   await laptop.save("sorry");
 
-  await laptop.signIn(ann);
-  const claim = laptop.page.getByRole("dialog", { name: "Is this phrase yours?" });
-  await claim.getByRole("button", { name: "No, it is not mine" }).click();
+  await laptop.signInAgain(ann);
+  await laptop.partFrom(laptop.page.getByRole("dialog", { name: "Is this phrase yours?" }));
   await laptop.expectSaved("hello");
   await phone.signIn(ann);
   await phone.expectSaved("hello");

@@ -9,6 +9,7 @@ import { areaKey, createArea, ownerKey, offeredToKey, vouch } from "../src/lib/a
 import { enterArea, leaveArea, type SharedBrowser } from "../src/lib/area-owners.ts";
 import { holdArea } from "../src/sync/area-hold.ts";
 import { onlyInTurn } from "../src/sync/area-record.ts";
+import { copyPass } from "../src/sync/browser-sync.ts";
 import { createSync } from "../src/sync/create-sync.ts";
 import { ProgressServer } from "./progress-server.ts";
 
@@ -20,7 +21,6 @@ const openDatabase = (name: string) => createDb({ storage, name });
 const open: (() => Promise<void>)[] = [];
 let ids = 0;
 let areas = 0;
-const copies: string[] = [];
 
 async function clear() {
   await Promise.all(open.splice(0).map((close) => close()));
@@ -43,7 +43,7 @@ async function openTab(server: ProgressServer) {
   };
   const places = createPlaceStore(area.openStorage);
   const db = await openDatabase(area.databaseName());
-  await db.memoryBank.preload();
+  await Promise.all([db.memoryBank.preload(), db.entitlement.preload()]);
   const line = { isThere: true };
   const sync = createSync({
     browser,
@@ -52,7 +52,7 @@ async function openTab(server: ProgressServer) {
     openDatabase,
     deleteDatabase: (name) => deleteDb({ storage, name }),
     emptyDatabase: (name) => emptyDb({ storage, name }),
-    copyPass: async (name) => void copies.push(name),
+    copyPass: (name) => copyPass(db, () => openDatabase(name)),
     openLocks: () => navigator.locks,
     fetch: async (_, { body }) => {
       if (!line.isThere) throw new TypeError("offline");
@@ -81,7 +81,7 @@ async function openTab(server: ProgressServer) {
     isClosed = true;
   };
   open.push(close);
-  return { area, browser, session, places, bank: db.memoryBank, sync, line, close };
+  return { area, browser, session, places, db, bank: db.memoryBank, sync, line, close };
 }
 
 async function signedIn(server: ProgressServer) {
@@ -261,13 +261,17 @@ test("a no keeps what was known, and only what is new stays apart, for whoever l
   const server = new ProgressServer();
   const tab = await learnedAfterTheEnd(server);
   tab.session.write(annAgain);
-  copies.length = 0;
+  const at = new Date(`${today}T10:00:00.000Z`);
+  const expiresAt = new Date(at.getTime() + 60 * 86_400_000);
+  await tab.db.reconcileEntitlement(
+    { status: "thailand_pass", expiresAt, passEndedAt: null, checkedAt: at },
+    at,
+  );
   await (await tab.sync.findUnclaimed())?.no();
-  expect(copies, "the Pass comes along").toHaveLength(1);
   await tab.close();
 
   const after = await openTab(server);
-  expect(copies).toEqual([after.area.databaseName()]);
+  expect(after.db.readOfflineEntitlement(at).hasPaidAccess, "the Pass comes along").toBe(true);
   await after.sync.start();
   expect(after.session.read()).toEqual(annAgain);
   expect(after.places.read().opened).toEqual(["hello"]);

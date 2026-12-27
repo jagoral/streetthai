@@ -19,14 +19,22 @@ export function createBrowserSync(options: BrowserSyncOptions): Sync {
     deleteDatabase: (name) => deleteDb({ storage, name }),
     emptyDatabase: (name) => emptyDb({ storage, name }),
     async copyPass(name) {
-      const pass = (await options.openDb()).entitlementCache();
-      if (pass === undefined) return;
-      const next = await createDb({ storage, name });
-      try {
-        await next.reconcileEntitlement(pass, pass.highWaterAt);
-      } finally {
-        await next.close();
-      }
+      await copyPass(await options.openDb(), () => createDb({ storage, name }));
     },
   });
+}
+
+/** Notes the Pass that one database knows in another one, with the latest moment that this device has seen. */
+export async function copyPass(
+  from: Pick<StreetThaiDb, "entitlementCache">,
+  openNext: () => Promise<Pick<StreetThaiDb, "reconcileEntitlement" | "close">>,
+): Promise<void> {
+  const pass = from.entitlementCache();
+  if (pass === undefined) return;
+  const next = await openNext();
+  try {
+    await next.reconcileEntitlement(pass, pass.highWaterAt);
+  } finally {
+    await next.close();
+  }
 }
