@@ -178,7 +178,7 @@ export function goToLesson(): void {
   heading?.closest("section")?.scrollIntoView({ behavior: isCalm ? "auto" : "smooth" });
 }
 
-/** Whether the lesson has come up to the top half of the phone, where a way to it is of no more use. */
+/** Whether the lesson has come up to the top quarter of the phone, where a way to it is of no more use. */
 export function useIsInLesson(): boolean {
   const [isIn, setIsIn] = useState(false);
   useEffect(() => {
@@ -186,7 +186,7 @@ export function useIsInLesson(): boolean {
     if (lesson === null || lesson === undefined) return undefined;
     const observer = new IntersectionObserver(
       ([entry]) => setIsIn(entry?.isIntersecting === true),
-      { rootMargin: "0px 0px -50% 0px" },
+      { rootMargin: "0px 0px -75% 0px" },
     );
     observer.observe(lesson);
     return () => observer.disconnect();

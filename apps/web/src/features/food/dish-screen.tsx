@@ -12,12 +12,11 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import { politeOptions, StageChoice } from "../../stage/stage-controls.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
-import { notEverything } from "./dish-words.ts";
 import { goToLesson, LearnSection, useIsInLesson } from "./learn-section.tsx";
 import { LivingPlate } from "./living-plate.tsx";
+import { NotEverything } from "./not-everything.tsx";
 import { ShowTheVendor, wayOnClassName } from "./show-the-vendor.tsx";
 import { adviceFor, TasteLine } from "./taste-line.tsx";
-import { Caution } from "./taste-marks.tsx";
 import { useDishOrder } from "./use-dish-order.ts";
 import { useSpokenLines } from "./use-spoken-lines.ts";
 
@@ -38,8 +37,8 @@ export interface DishScreenProps {
 
 /**
  * The dish page on a phone, a pushed screen. The plate is the order: a button under it adds what somebody asks
- * for, and the plate shows it. Below stand what the dish is and is like, the note and the warning, and one scroll
- * further the lesson. At the bottom always Show the vendor, the main button, and until the lesson is in sight a
+ * for, and the plate shows it. Below stand what the dish is and is like and the note, one scroll further the
+ * lesson, and at the end the small line on allergies. At the bottom always Show the vendor, the main button, and until the lesson is in sight a
  * way to it. The polite word is saved for the whole app, and each one has its own stored sentence and clip.
  */
 export function DishScreen({
@@ -159,7 +158,6 @@ export function DishScreen({
         </p>
         <TasteLine slug={dish.slug} className="text-ui-md" />
         {dish.note !== undefined && <p className="pt-1 text-ui-md text-pretty">{dish.note}</p>}
-        <Caution className="pt-2.5 text-ui-md text-pretty compact:pt-1.5">{notEverything}</Caution>
         <LearnSection
           dish={dish}
           changes={[...chosen, ...open]}
@@ -171,6 +169,7 @@ export function DishScreen({
           motion={motion}
           advice={adviceFor(dish.slug)}
         />
+        <NotEverything className="border-t border-border pt-4 pb-6" />
       </div>
     </ScreenFrame>
   );

@@ -145,6 +145,32 @@ test.each([390, 1280])(
   },
 );
 
+test.each([
+  [390, "light"],
+  [390, "dark"],
+  [1280, "light"],
+  [1280, "dark"],
+] as const)(
+  "at %i px in %s the warning is small and quiet, ends the page and can be read",
+  async (width, theme) => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    await page.viewport(width, 800);
+    await mountApp("/food/khao-soi", { content });
+    const line = page.getByRole("main").getByText(notEverything);
+    await expect.element(line).toBeVisible();
+    const main = page.getByRole("main").element();
+    await settle(main);
+    const warning = line.element();
+    expect(warning.closest("[aria-hidden], details")).toBeNull();
+    expect(warning.parentElement?.lastElementChild).toBe(warning);
+    expect(warning.parentElement?.querySelectorAll(":scope > p > svg")).toHaveLength(0);
+    const small = page.getByRole("main").getByText("AI voice").element();
+    expect(getComputedStyle(warning).fontSize).toBe(getComputedStyle(small).fontSize);
+    expect(getComputedStyle(warning).color).toBe(getComputedStyle(small).color);
+    expectReadable(main);
+  },
+);
+
 test("on a phone the arrow leads back to the place in Food where the dish was opened", async () => {
   await page.viewport(390, 640);
   const app = await mountApp("/food", { content });
@@ -198,8 +224,8 @@ test.each([
       'main [data-slot="lesson-line"], main [data-slot="stage-row"]',
     );
     if (words === null) throw new Error("the page has no order");
-    expect(boxOf(words).top).toBeGreaterThanOrEqual(
-      boxOf(page.getByText(notEverything).element()).bottom,
+    expect(boxOf(words).bottom).toBeLessThanOrEqual(
+      boxOf(page.getByText(notEverything).element()).top,
     );
     expect(
       document.querySelector('main [data-slot="dish-picture"]:not([aria-hidden="true"])'),
@@ -246,19 +272,22 @@ test("the polite word stands in the middle of its frame in the lesson and for th
   await expect.poll(offCentre).toEqual([0]);
 });
 
-test("on a common phone the lesson begins above the buttons, and its way in goes once it is there", async () => {
-  await mountApp("/food/pad-thai", { content });
-  const slower = page.getByRole("button", { name: "Slower" });
-  await expect.element(slower).toBeVisible();
-  await settle(page.getByRole("main").element());
-  expect(boxOf(slower.element()).bottom).toBeLessThanOrEqual(boxOf(footerOfPage()).top);
-  const wayIn = page.getByRole("button", { name: "Say it yourself" });
-  await wayIn.click();
-  await expect.element(page.getByRole("heading", { name: "Learn to say it" })).toHaveFocus();
-  await expect.element(wayIn).not.toBeInTheDocument();
-  window.scrollTo({ top: 0, behavior: "instant" });
-  await expect.element(wayIn).toBeVisible();
-});
+test.each(["pad-thai", "sticky-rice"])(
+  "on a common phone the lesson of %s begins above the buttons, and its way in goes once it is there",
+  async (slug) => {
+    await mountApp(`/food/${slug}`, { content });
+    const slower = page.getByRole("button", { name: "Slower" });
+    await expect.element(slower).toBeVisible();
+    await settle(page.getByRole("main").element());
+    expect(boxOf(slower.element()).bottom).toBeLessThanOrEqual(boxOf(footerOfPage()).top);
+    const wayIn = page.getByRole("button", { name: "Say it yourself" });
+    await wayIn.click();
+    await expect.element(page.getByRole("heading", { name: "Learn to say it" })).toHaveFocus();
+    await expect.element(wayIn).not.toBeInTheDocument();
+    window.scrollTo({ top: 0, behavior: "instant" });
+    await expect.element(wayIn).toBeVisible();
+  },
+);
 
 test.each([
   [320, 568, "pad-kra-pao"],
@@ -268,7 +297,7 @@ test.each([
   [360, 640, "pad-kra-pao"],
   [375, 667, "pad-kra-pao"],
 ])(
-  "at %i x %i the whole warning of %s stands above the buttons, also with every extra, and Back works",
+  "at %i x %i the warning of %s stands under every line to say, also with every extra, and Back works",
   async (width, height, slug) => {
     await page.viewport(width, height);
     const app = await mountApp(`/food/${slug}`, { content: today });
@@ -277,7 +306,11 @@ test.each([
     const extras = page.getByRole("group", { name: "Change your order" }).getByRole("button");
     for (const extra of extras.elements()) await userEvent.click(extra);
     await settle(page.getByRole("main").element());
-    expect(boxOf(warning.element()).bottom).toBeLessThanOrEqual(boxOf(footerOfPage()).top);
+    const lines = [...document.querySelectorAll('main [data-slot="lesson-line"]')];
+    expect(lines).toHaveLength(1 + extras.elements().length);
+    expect(Math.max(...lines.map((line) => boxOf(line).bottom))).toBeLessThanOrEqual(
+      boxOf(warning.element()).top,
+    );
     expectNoHorizontalOverflow(page.getByRole("main").element());
     await page.getByRole("link", { name: "Back to Food", exact: true }).click();
     await expect.poll(app.address).toBe("/food");
