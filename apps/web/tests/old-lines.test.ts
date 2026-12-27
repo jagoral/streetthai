@@ -13,7 +13,7 @@ import { afterEach, expect, test } from "vitest";
 import { noChoices } from "../src/features/conversation/conversation-places.ts";
 import { saidIds } from "../src/features/conversation/conversation-steps.ts";
 import { createMetDaysStore, metDaysKey } from "../src/features/old-lines/met-days.ts";
-import { offerFrom } from "../src/features/old-lines/offer.ts";
+import { offerFrom, offerToday } from "../src/features/old-lines/offer.ts";
 import { oldLines, type OldLinesQuestion } from "../src/features/old-lines/old-lines.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 
@@ -416,7 +416,7 @@ function device(start = new Date(2026, 0, 5, 9)) {
     /** What Home brings back, as it notes it. */
     offered() {
       const { metDays } = app;
-      const offer = offerFrom(ask().due, metDays.missed(), metDays.offer(), metDays.today());
+      const offer = offerToday(metDays) ?? offerFrom(ask().due, metDays.missed(), metDays.today());
       app.metDays.keepOffer(offer);
       return offer.lines;
     },

@@ -56,6 +56,11 @@ export interface MetDaysStore {
   /** Every line that was met since the device keeps days. */
   read(): ReadonlyMap<string, MetDays>;
   today(): LocalDay;
+  /**
+   * Whether a day is today, or tomorrow for a Learner who has flown west. A day after that comes from a clock
+   * that was wrong, and does not count.
+   */
+  isToday(day: LocalDay): boolean;
   yesterday(): LocalDay;
   /** How many days ago the Learner last met a line on another day than today, or `undefined` when they never did. */
   daysAway(): number | undefined;
@@ -93,10 +98,6 @@ export function createMetDaysStore(
   const record = () => (known ??= readKept());
   const today = () => dayFrom(clock.now(), 0);
 
-  /**
-   * Whether a day is today, or tomorrow for a Learner who has flown west. A day after that comes from a clock
-   * that was wrong, and does not count.
-   */
   function isNow(day: LocalDay): boolean {
     return day === today() || day === dayFrom(clock.now(), 1);
   }
@@ -145,6 +146,7 @@ export function createMetDaysStore(
   return {
     read: () => record()?.lines ?? new Map<string, MetDays>(),
     today,
+    isToday: isNow,
     yesterday: () => dayFrom(clock.now(), -1),
     daysAway() {
       const kept = record();

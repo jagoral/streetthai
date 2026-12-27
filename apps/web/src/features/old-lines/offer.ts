@@ -1,6 +1,14 @@
-import { oldLinesBefore } from "./end-of-day.ts";
-import type { LocalDay, Offer } from "./met-days.ts";
+import type { LocalDay, MetDaysStore, Offer } from "./met-days.ts";
 import type { OldLine } from "./old-lines.ts";
+
+/** How many old lines come before the new phrases, at most. The others come after the Scene of the day. */
+export const oldLinesBefore = 4;
+
+/** What came back today already. It stays the same all day, also for somebody who flies west. */
+export function offerToday(metDays: Pick<MetDaysStore, "offer" | "isToday">): Offer | undefined {
+  const offer = metDays.offer();
+  return offer !== undefined && metDays.isToday(offer.day) ? offer : undefined;
+}
 
 /** How many old lines come back on one day, at most. */
 export const oldLinesADay = 6;
@@ -10,15 +18,13 @@ export const oldLinesADay = 6;
  * most lines come back twice within a week. Then those that never came back, and last the ones that are known
  * well, after four days. Of those that the Learner did not remember, two open the day and a third opens its
  * second part, so that somebody who forgets half of them sees each again the next day. Where fewer are there,
- * fewer come. The choice stays the same all day.
+ * fewer come.
  */
 export function offerFrom(
   due: readonly OldLine[],
   missed: ReadonlySet<string>,
-  before: Offer | undefined,
   today: LocalDay,
 ): Offer {
-  if (before?.day === today) return before;
   const first = due.filter(({ id }) => missed.has(id)).slice(0, missedADay);
   const rest = due.filter((line) => !first.includes(line));
   const others = [

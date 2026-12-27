@@ -2,9 +2,7 @@ import type { ContentCatalog, PhraseSummary } from "@streetthai/content";
 import { nextOnHome } from "../topics/next-phrase.ts";
 import type { Places } from "../topics/places.ts";
 import type { DayEnd, MetDaysStore } from "./met-days.ts";
-
-/** How many old lines come before the new phrases, at most. The others come after the Scene of the day. */
-export const oldLinesBefore = 4;
+import { oldLinesBefore, offerToday } from "./offer.ts";
 
 export interface EndOfDaySource {
   readonly content: ContentCatalog;
@@ -26,8 +24,8 @@ export function endOfDay({
   places,
   hasPaidAccess,
 }: EndOfDaySource): EndOfDay | undefined {
-  const offer = metDays.offer();
-  if (offer?.until === undefined || offer.day !== metDays.today()) return undefined;
+  const offer = offerToday(metDays);
+  if (offer?.until === undefined) return undefined;
   const phrases = phrasesOf(content, offer.lines.slice(oldLinesBefore), hasPaidAccess);
   const left = firstLeft(metDays, phrases, 0);
   if (left === undefined) return undefined;
