@@ -18,6 +18,12 @@ test("the first word of a line is heard from before its measured start", async (
   expect(partsOf(lines.male)[0]?.from).toBeCloseTo(0.18);
 });
 
+test("a word whose last letter the alignment gave no length is heard to its end", async () => {
+  const { replyVariants } = await cardOf("cut-it-up");
+  const big = replyVariants[1]?.lines.female;
+  expect(big && partsOf(big)[1]).toEqual({ from: 0.56, to: 1.18 });
+});
+
 test("no word of the library takes in the word before it, starts late or ends elsewhere", async () => {
   const words = (await linesOfTheLibrary()).flatMap((line) => {
     const { starts = [], ends = [] } = line.clip?.timing ?? {};
