@@ -24,6 +24,29 @@ export const accountKeeps = {
   device: `${passWorks.device} ${staysHere.device}`,
 } as const;
 
+const comesAlong = {
+  phone:
+    "Your pass, your saved phrases and your progress are saved to your account, so they work on any phone.",
+  device:
+    "Your pass, your saved phrases and your progress are saved to your account, so they work on any device.",
+} as const;
+
+/** What the account page says once a sign-out leaves the device empty. It is true without a signal too. */
+export const sharedAccountCopy = {
+  phone: {
+    keeps: comesAlong.phone,
+    signOut:
+      "After you sign out, the app starts empty on this phone. Your progress comes back when you sign in again. You enter your name, your country and your food choices again.",
+  },
+  device: {
+    keeps: comesAlong.device,
+    signOut:
+      "After you sign out, the app starts empty on this device. Your progress comes back when you sign in again. You enter your name, your country and your food choices again.",
+  },
+  deletion:
+    "When we delete your account, a copy of your progress can stay on the phones and computers where you used the app. To remove it there, delete the website data of StreetThai in the browser.",
+} as const;
+
 /** What signing in says on a phone, by what the Learner wanted. */
 export const signInCopy: Record<SignInReason, SignInCopy> = {
   paywall: {

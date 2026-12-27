@@ -9,7 +9,7 @@ import { useLearnerSession } from "../../billing/use-entitlement.ts";
 import { useStreetThaiDb } from "../../db/use-street-thai-db.ts";
 import { supportEmail } from "../../legal/refund.ts";
 import { cn } from "../../lib/utils.ts";
-import { accountKeeps, desktopSignInCopy } from "../account/sign-in-copy.ts";
+import { accountKeeps, desktopSignInCopy, sharedAccountCopy } from "../account/sign-in-copy.ts";
 import { SignInDialog } from "../account/sign-in-dialog.tsx";
 import {
   EmailField,
@@ -18,7 +18,7 @@ import {
   signInButtonClassName,
 } from "../account/sign-in-parts.tsx";
 import type { SignIn } from "../account/use-sign-in.ts";
-import { signOut } from "./account-screen.tsx";
+import { browserToLeave, signOut } from "./account-screen.tsx";
 import type { LeftProgress } from "./left-progress.ts";
 import type { UnclaimedOffer } from "./unclaimed-rows.tsx";
 import { SettingsDesktop, type SettingsListProps } from "./settings-desktop.tsx";
@@ -119,6 +119,8 @@ interface SignedInProps {
 }
 
 function SignedIn({ title, session, billingApi, db, clock }: SignedInProps) {
+  const signOutNoteId = useId();
+  const isShared = browserToLeave(billingApi) !== undefined;
   return (
     <>
       <SettingsTitle title={title}>{session.email}</SettingsTitle>
@@ -126,11 +128,17 @@ function SignedIn({ title, session, billingApi, db, clock }: SignedInProps) {
         Signed in with email
       </p>
       <p className={cn(settingsTextClassName, "pt-5 snug:pt-6 roomy:pt-7 grand:pt-8")}>
-        {accountKeeps.device}
+        {isShared ? sharedAccountCopy.device.keeps : accountKeeps.device}
       </p>
+      {isShared && (
+        <p id={signOutNoteId} className={cn(settingsTextClassName, "pt-3")}>
+          {sharedAccountCopy.device.signOut}
+        </p>
+      )}
       <button
         type="button"
         onClick={() => void signOut(billingApi, db, clock)}
+        aria-describedby={isShared ? signOutNoteId : undefined}
         className={cn(
           settingsButtonClassName,
           "mt-6 h-13 self-start bg-secondary text-ui-lead text-secondary-foreground roomy:mt-7 grand:mt-8",
@@ -158,6 +166,11 @@ function SignedIn({ title, session, billingApi, db, clock }: SignedInProps) {
           detail={`Email ${supportEmail}`}
         />
       </WaysOn>
+      {isShared && (
+        <p className={cn(settingsLabelClassName, "max-w-190 pt-4 text-muted-foreground")}>
+          {sharedAccountCopy.deletion}
+        </p>
+      )}
     </>
   );
 }
