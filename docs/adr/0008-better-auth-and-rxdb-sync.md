@@ -74,7 +74,7 @@ Several people can use one browser. An area is a set of storage keys, a database
 
 ## The models prove that each rule is needed
 
-`bun run verify:sync` runs [`SavedSync.tla`](../../specs/tla/SavedSync.tla) for saved phrases on two devices, and [`AccountAreas.tla`](../../specs/tla/AccountAreas.tla) for people and tabs in one browser. [`check-rules.ts`](../../tools/tla/check-rules.ts) then takes out one rule after the other, and fails unless the model breaks the promise that this rule keeps. It also shows that the good endings can be reached, because a model in which nothing arrives would keep every promise. `bun run verify:sync-wide` checks larger bounds and takes some minutes, so CI runs it only when these rules or models change. Three saves found errors that two did not. Outside CI, TLC uses two cores at a low priority and stops after five minutes. The same walk of two devices runs on the functions of `@streetthai/progress`.
+`bun run verify:sync-models` runs [`SavedSync.tla`](../../specs/tla/SavedSync.tla) for saved phrases on two devices, and [`AccountAreas.tla`](../../specs/tla/AccountAreas.tla) for people and tabs in one browser. [`check-rules.ts`](../../tools/tla/check-rules.ts) then takes out one rule after the other, and fails unless the model breaks the promise that this rule keeps. It also shows that the good endings can be reached, because a model in which nothing arrives would keep every promise. `bun run verify:sync-wide` checks larger bounds and takes some minutes, so do it in CI, not on a computer that somebody works on. CI runs both only when the rules or the models change, because the models read no other code. Three saves found errors that two did not. Outside CI, TLC uses two cores at a low priority and stops after five minutes. `bun run verify:sync` runs the same walk of two devices on the functions of `@streetthai/progress`.
 
 ## Two marks tell a page what the database cannot say in time
 
@@ -118,4 +118,4 @@ A saved phrase is one document, `{ id, savedAt }`, in the RxDB collection `memor
 - **The handoff is not yet tested on a device.** The spike tested it between two clients with no shared storage, not from iOS Safari to a home-screen app.
 - **The other device shows news once it is opened with a signal.** There is no permanent connection, so no sync state lives in the memory of a server, and a second replica needs nothing more.
 - **Deleting an account deletes its synced progress**, through a foreign key to the user. It cannot reach data on the devices.
-- **A new kind of progress needs a rule here first.** One that is neither a mark that becomes true nor a choice, such as a review log, needs its own model in `verify:sync`.
+- **A new kind of progress needs a rule here first.** One that is neither a mark that becomes true nor a choice, such as a review log, needs its own model in `verify:sync-models`.
