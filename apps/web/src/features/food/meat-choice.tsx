@@ -5,7 +5,7 @@ import { cn } from "../../lib/utils.ts";
 import type { WordsBox } from "../../stage/stage-words.tsx";
 
 export interface MeatChoiceProps {
-  /** The word that it stands over. Without it the button stands under the line, with its name. */
+  /** The word that it stands round, over its meaning. Without it the button stands under the line, with its name. */
   readonly box: WordsBox | undefined;
   readonly choices: readonly ShortOrder[];
   readonly choice: ShortOrder;
@@ -36,6 +36,7 @@ export function MeatChoice({
   const list = useRef<HTMLUListElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   const { name } = choice.choice ?? { name: "" };
+  const beside = isFlat ? 5 : 8;
 
   useLayoutEffect(() => {
     if (isOpen) list.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
@@ -84,10 +85,10 @@ export function MeatChoice({
         )}
         style={
           box && {
-            left: box.left - 8,
+            left: box.left - beside,
             top: box.top - 5,
-            width: box.width + 16,
-            height: box.height + 9,
+            width: box.width + 2 * beside,
+            height: box.height + 5,
           }
         }
       >
@@ -115,7 +116,7 @@ export function MeatChoice({
           )}
           style={{
             left: isFlat ? undefined : Math.min(box?.left ?? 0, furthestLeft),
-            top: box === undefined ? "100%" : box.top + box.height + 8,
+            top: box === undefined ? "100%" : box.top + box.height + box.below + 8,
           }}
         >
           {choices.map((one) => (
