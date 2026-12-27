@@ -1,4 +1,4 @@
-import type { OrderChange, OrderChangeId, ShortOrder, Voice } from "@streetthai/content";
+import type { Dish, OrderChange, OrderChangeId, ShortOrder, Voice } from "@streetthai/content";
 import { useEffect, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
@@ -13,8 +13,8 @@ import { StageSlower } from "../../stage/stage-controls.tsx";
 import { keepFocus } from "../../stage/stage-keys.ts";
 import { useStageWindow, type StageWindow } from "../../stage/stage-window.ts";
 import type { WordsBox } from "../../stage/stage-words.tsx";
-import { everywhereWishes, type FoodMemoryStore } from "./food-memory.ts";
-import { EveryDishTick } from "./in-every-dish.tsx";
+import { everywhereWishes, useFoodMemory, type FoodMemoryStore } from "./food-memory.ts";
+import { EveryDishTick, howItStays, NotInThisOrder } from "./in-every-dish.tsx";
 import { LongerWay, LongerWayButton } from "./longer-way.tsx";
 import { MeatChoice } from "./meat-choice.tsx";
 import { OrderWords } from "./order-words.tsx";
@@ -22,7 +22,7 @@ import type { DishOrder } from "./use-dish-order.ts";
 import type { OrderSound } from "./use-order-sound.ts";
 
 export interface OrderSlipProps {
-  readonly slug: string;
+  readonly dish: Dish;
   readonly said: DishOrder;
   readonly sound: OrderSound;
   readonly voice: Voice;
@@ -30,7 +30,7 @@ export interface OrderSlipProps {
   readonly playbackRate: number;
   readonly slower: SlowerStore;
   readonly motion: RideMotion | undefined;
-  /** Where Food keeps orders. With it, each line that can be asked for in every dish has a tick box. */
+  /** On a phone, where Food keeps orders. With it, each line that can be asked for in every dish has a tick box. */
   readonly food?: FoodMemoryStore;
   readonly isPhone?: boolean;
 }
@@ -44,7 +44,7 @@ export interface OrderSlipProps {
  * name stands under the line and opens the same list.
  */
 export function OrderSlip({
-  slug,
+  dish,
   said,
   sound,
   voice,
@@ -55,6 +55,7 @@ export function OrderSlip({
   food,
   isPhone = false,
 }: OrderSlipProps) {
+  const { slug } = dish;
   const window = useStageWindow();
   const { order, lines, chosen, choices, choice, choose, longer, isUsual } = said;
   const [isLonger, setIsLonger] = useState(false);
@@ -120,7 +121,7 @@ export function OrderSlip({
             news={newsOf(sound.unheard.flatMap((place) => says[place] ?? []))}
           />
         )}
-        <div className={cn("min-w-0 flex-1 basis-32", food !== undefined && "min-h-16")}>
+        <div className={cn("min-w-0 flex-1 basis-32", isPhone && "min-h-16")}>
           <div className="flex flex-wrap items-center gap-x-3.5">
             <div>
               <h2 id="your-order" className="text-ui-lead-lg leading-6 font-medium">
@@ -145,9 +146,7 @@ export function OrderSlip({
               </div>
             )}
           </div>
-          {food !== undefined && (chosen.length > 0 || !isUsual) && (
-            <p className="text-ui-sm leading-5 text-muted-foreground">Stays until you change it.</p>
-          )}
+          {food !== undefined && <HowItStays said={said} slug={slug} store={food} />}
         </div>
       </div>
       <p role="status" className="sr-only">
@@ -159,7 +158,11 @@ export function OrderSlip({
           <li
             key={chosen[index - 1]?.id ?? "order"}
             data-slot="order-line"
-            className={cn("relative scroll-mb-8", index > 0 && "added-word tall:pt-1")}
+            className={cn(
+              "relative scroll-mb-8",
+              index > 0 && "added-word pt-1.5",
+              index === 1 && choice !== undefined && "pt-4",
+            )}
           >
             <div
               className={cn(
@@ -227,6 +230,7 @@ export function OrderSlip({
           </li>
         ))}
       </ol>
+      {food !== undefined && <NotInThisOrder dish={dish} said={said} store={food} />}
     </section>
   );
 }
@@ -238,6 +242,19 @@ function scrollBehavior(): ScrollBehavior {
 /** What Play says first, for somebody who cannot see its mark. */
 function newsOf(lines: readonly string[]): string | undefined {
   return lines.length === 0 ? undefined : `Says what is new first: ${lines.join(" ")}`;
+}
+
+interface HowItStaysProps {
+  readonly said: DishOrder;
+  readonly slug: string;
+  readonly store: FoodMemoryStore;
+}
+
+/** In the head of the slip: what the buttons do, and after a change that the order stays. */
+function HowItStays({ said, slug, store }: HowItStaysProps) {
+  const says = howItStays(said, useFoodMemory(store), slug);
+  if (says === undefined) return null;
+  return <p className="text-ui-sm leading-5 text-pretty text-muted-foreground">{says}</p>;
 }
 
 interface InEveryDishTooProps {

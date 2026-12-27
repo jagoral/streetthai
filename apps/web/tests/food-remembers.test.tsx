@@ -58,7 +58,7 @@ test("two wishes have their tick boxes side by side, and each box stays when the
   const local = new Map<string, string>();
   const first = await openDish("Pad kra pao", local);
   await wish("Fried egg").click();
-  await expect.element(page.getByText("Stays until you change it.")).toBeVisible();
+  await expect.element(page.getByText("This order stays until you change it.")).toBeVisible();
   await expect.element(page.getByRole("checkbox")).not.toBeInTheDocument();
   await wish("Less spicy").click();
   await wish("Less oil").click();
@@ -87,17 +87,63 @@ test("a dish keeps its order when the app loads again, and it is no news on Play
   expect(document.querySelector('[data-slot="play-news"]')).toBeNull();
 });
 
-test("a dish without a sentence for it says that a wish for every dish is not in its order", async () => {
+test("a dish says why a wish for every dish is not in its order", async () => {
   await openDish("Pad kra pao");
   await wish("Less spicy").click();
   await everyDish("less spicy").click();
   await expect.element(everyDish("less spicy")).toBeChecked();
   await wish("Less spicy").click();
-  await expect.element(page.getByText("Not in this order: less spicy.")).toBeVisible();
+  await expect.element(page.getByText("You turned off “Less spicy” for this dish.")).toBeVisible();
   await backToFood();
   await dish("Green curry").click();
-  await expect.element(page.getByText("Not in this order: less spicy.")).toBeVisible();
+  await expect
+    .element(page.getByText("We have no sentence for “Less spicy” with this dish."))
+    .toBeVisible();
   await expect.element(page.getByText(notEverything)).toBeInTheDocument();
+});
+
+test("a wish that was chosen by hand stays when it is no longer asked for in every dish", async () => {
+  await openDish("Pad kra pao");
+  await wish("Less oil").click();
+  await everyDish("less oil").click();
+  await backToFood();
+  await dish("Khao pad").click();
+  await everyDish("less oil").click();
+  await expect.element(everyDish("less oil")).not.toBeChecked();
+  await backToFood();
+  expect(cardOf("pad-kra-pao")).toContain("You ask for: less oil");
+  expect(cardOf("khao-pad")).toContain("You ask for: less oil");
+  expect(cardOf("pad-see-ew")).not.toContain("You ask for");
+});
+
+test("less spicy comes back after no chili was tried, and no chili needs no reason", async () => {
+  await openDish("Pad kra pao");
+  await wish("Less spicy").click();
+  await everyDish("less spicy").click();
+  await backToFood();
+  await dish("Som tam").click();
+  await wish("No chili").click();
+  await expect.element(wish("Less spicy")).toHaveAttribute("aria-pressed", "false");
+  await expect.element(page.getByText(/“Less spicy”/u)).not.toBeInTheDocument();
+  await wish("No chili").click();
+  await expect.element(wish("Less spicy")).toHaveAttribute("aria-pressed", "true");
+});
+
+test.each([
+  [1280, 720],
+  [1280, 800],
+  [1440, 900],
+])("at %i x %i no button moves when wishes are chosen", async (width, height) => {
+  await page.viewport(width, height);
+  await openDish("Pad kra pao");
+  const group = page.getByRole("group", { name: "Change your order" }).element();
+  await settle(page.getByRole("main").element());
+  const { top } = group.getBoundingClientRect();
+  for (const name of ["Less spicy", "Less oil", "Less rice"]) {
+    await wish(name).click();
+    await settle(page.getByRole("main").element());
+    expect(group.getBoundingClientRect().top).toBe(top);
+  }
 });
 
 test("a wish that would sound like a diet is not offered for every dish", async () => {

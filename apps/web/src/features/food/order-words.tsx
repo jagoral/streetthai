@@ -79,6 +79,7 @@ export function OrderWords({
           meanings={meanings}
           ride={ride}
           litWord={lit}
+          isClose={over === undefined}
           over={over}
           onWord={
             canPlayWords

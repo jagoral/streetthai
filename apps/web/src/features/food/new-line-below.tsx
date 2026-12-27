@@ -10,7 +10,8 @@ export interface NewLineBelowProps {
 
 /**
  * Names the new line of an order over the button at the foot of a phone, while the name of the line cannot be seen. A choice
- * is silent, so without it nobody would see what a tap did. A press brings the line into the middle. It makes room for the open list of meats.
+ * is silent, so without it nobody would see what a tap did. A press brings the line into the middle. It stands on the paper of the
+ * page, so that no word looks out from under it, and makes room for the open list of meats.
  */
 export function NewLineBelow({ place, says }: NewLineBelowProps) {
   const root = useRef<HTMLDivElement>(null);
@@ -33,7 +34,7 @@ export function NewLineBelow({ place, says }: NewLineBelowProps) {
   return (
     <div
       ref={root}
-      className="absolute inset-x-0 bottom-full z-10 flex justify-center in-[main:has([data-slot=meat-choice]>[aria-expanded=true])]:hidden"
+      className="absolute inset-x-0 bottom-full z-10 flex justify-center has-[button]:bg-background has-[button]:before:absolute has-[button]:before:inset-x-0 has-[button]:before:bottom-full has-[button]:before:h-4 has-[button]:before:bg-linear-to-t has-[button]:before:from-background has-[button]:before:to-transparent in-[main:has([data-slot=meat-choice]>[aria-expanded=true])]:hidden"
     >
       {isHidden && says !== undefined && (
         <button

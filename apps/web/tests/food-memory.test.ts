@@ -23,6 +23,7 @@ const everything: FoodMemory = {
   orders: new Map([
     ["pad-kra-pao", { chosen: ["fried-egg", "less-oil"], meat: "crispy-pork" }],
     ["pad-pak-boong", { chosen: [] }],
+    ["pad-thai", { chosen: ["no-chili", "less-oil"], came: ["less-oil"] }],
   ]),
 };
 
@@ -135,6 +136,15 @@ test("the sentences of a dish keep their places when each of them is asked for i
   expect(plateIn(both, "pad-kra-pao").chosen).toEqual(["less-rice", "less-oil"]);
 });
 
+test("a wish that is no longer asked for in every dish stays where it was chosen by hand", () => {
+  const byHand = afterOrder(emptyMemory, "pad-kra-pao", { chosen: ["less-oil"] });
+  const on = afterEverywhere(byHand, "less-oil", "pad-kra-pao");
+  const off = afterEverywhere(on, "less-oil", "khao-pad");
+  expect(plateIn(off, "pad-kra-pao").chosen).toEqual(["less-oil"]);
+  expect(plateIn(off, "khao-pad").chosen).toEqual(["less-oil"]);
+  expect(plateIn(off, "pad-see-ew").chosen).toEqual([]);
+});
+
 test("an order never asks for no chili and for less chili at once", () => {
   const mild = afterOrder(emptyMemory, "som-tam", { chosen: ["no-chili"] });
   const on = afterEverywhere(mild, "less-spicy", "pad-kra-pao");
@@ -151,14 +161,14 @@ test("a dish names each wish for every dish that is not in its order, where some
     ]),
   );
   expect(Object.fromEntries(missing)).toEqual({
-    "green-curry": ["less spicy", "less oil"],
-    "khao-kai-jiao": ["less spicy", "less oil"],
-    "khao-soi": ["less oil", "lots of vegetables", "fewer noodles"],
+    "green-curry": ["less-spicy", "less-oil"],
+    "khao-kai-jiao": ["less-spicy", "less-oil"],
+    "khao-soi": ["less-oil", "more-vegetables", "fewer-noodles"],
     "pad-kra-pao": [],
     "mango-smoothie": [],
   });
   const kraPao = await todaysDish("pad-kra-pao");
-  expect(missingHere(kraPao, all, ["less-oil"])).toEqual(["less spicy", "less rice"]);
+  expect(missingHere(kraPao, all, ["less-oil"])).toEqual(["less-spicy", "less-rice"]);
 });
 
 test("the words say what is asked for, and nothing for the usual plate", () => {

@@ -6,6 +6,7 @@ import {
   everywhereWishes,
   missingHere,
   useFoodMemory,
+  type FoodMemory,
   type FoodMemoryStore,
 } from "./food-memory.ts";
 import type { DishOrder } from "./use-dish-order.ts";
@@ -32,13 +33,13 @@ export function InEveryDish({ dish, said, store, pressed, onPress }: InEveryDish
       said.changes.some((change) => change.id === id) &&
       (chosen.includes(id) || memory.everywhere.includes(id) || id === pressed),
   );
-  const missing = missingHere(dish, memory, chosen);
-  const isChanged = chosen.length > 0 || said.otherMeat !== undefined;
-  if (said.changes.length === 0 && missing.length === 0) return null;
+  const why = whyMissing(dish, said, memory);
+  const stays = howItStays(said, memory, dish.slug);
+  if (said.changes.length === 0 && why.length === 0) return null;
   return (
     <div
       data-slot="in-every-dish"
-      className="flex min-h-8 flex-col items-center justify-center px-4 pt-1 text-center text-ui-md text-pretty text-[#112d4e]"
+      className="flex min-h-23 flex-col items-center px-4 pt-1 text-center text-ui-md text-pretty text-[#112d4e]"
     >
       {offered.length > 0 && (
         <div
@@ -56,13 +57,19 @@ export function InEveryDish({ dish, said, store, pressed, onPress }: InEveryDish
           ))}
         </div>
       )}
-      {missing.length > 0 && <p>Not in this order: {missing.join(", ")}.</p>}
-      {isChanged && <p>This order stays until you change it.</p>}
-      {!isChanged && offered.length === 0 && missing.length === 0 && (
-        <p>Each button adds a Thai sentence.</p>
-      )}
+      {why.map((sentence) => (
+        <p key={sentence}>{sentence}</p>
+      ))}
+      {stays !== undefined && <p>{stays}</p>}
     </div>
   );
+}
+
+/** That an order stays, once somebody changed it, or else what the buttons do. Nothing where a dish has no buttons. */
+export function howItStays(said: DishOrder, memory: FoodMemory, slug: string): string | undefined {
+  if (said.chosen.length > 0 || said.otherMeat !== undefined || memory.orders.has(slug))
+    return "This order stays until you change it.";
+  return said.changes.length > 0 ? "Each button adds a Thai sentence." : undefined;
 }
 
 export interface NotInThisOrderProps {
@@ -71,18 +78,19 @@ export interface NotInThisOrderProps {
   readonly store: FoodMemoryStore;
 }
 
-/** On the cloth of a phone: what somebody asks for in every dish and what this order does not say. Mostly nothing. */
+/** At the end of the slip on a phone: what somebody asks for in every dish, but not in this order, and why. */
 export function NotInThisOrder({ dish, said, store }: NotInThisOrderProps) {
-  const missing = missingHere(
-    dish,
-    useFoodMemory(store),
-    said.chosen.map(({ id }) => id),
-  );
-  if (missing.length === 0) return null;
+  const why = whyMissing(dish, said, useFoodMemory(store));
+  if (why.length === 0) return null;
   return (
-    <p className="px-4 pt-2 text-center text-ui-md text-pretty text-[#112d4e]">
-      Not in this order: {missing.join(", ")}.
-    </p>
+    <div
+      data-slot="not-in-this-order"
+      className="mt-3 flex flex-col gap-1 border-t-2 border-dashed border-border pt-2.5 text-ui-md text-pretty text-muted-foreground"
+    >
+      {why.map((sentence) => (
+        <p key={sentence}>{sentence}</p>
+      ))}
+    </div>
   );
 }
 
@@ -138,4 +146,24 @@ export function EveryDishTick({
       <span className="relative">{children}</span>
     </label>
   );
+}
+
+/** Why a wish for every dish is not in an order. It says that there is no sentence, and never that a cook cannot do it. */
+function whyMissing(dish: Dish, said: DishOrder, memory: FoodMemory): readonly string[] {
+  const missing = missingHere(
+    dish,
+    memory,
+    said.chosen.map(({ id }) => id),
+  );
+  const hasSentence = (id: OrderChangeId) => said.changes.some((change) => change.id === id);
+  const without = missing.filter((id) => !hasSentence(id));
+  const turnedOff = missing.filter(hasSentence);
+  return [
+    ...(without.length > 0 ? [`We have no sentence for ${quoted(without)} with this dish.`] : []),
+    ...(turnedOff.length > 0 ? [`You turned off ${quoted(turnedOff)} for this dish.`] : []),
+  ];
+}
+
+function quoted(wishes: readonly OrderChangeId[]): string {
+  return new Intl.ListFormat("en").format(wishes.map((id) => `“${orderChanges[id]}”`));
 }

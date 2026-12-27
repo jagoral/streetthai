@@ -15,7 +15,6 @@ import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { Added, AddToOrder } from "./add-to-order.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import type { FoodMemoryStore } from "./food-memory.ts";
-import { NotInThisOrder } from "./in-every-dish.tsx";
 import { LivingPlate } from "./living-plate.tsx";
 import { LongerWay, LongerWayButton } from "./longer-way.tsx";
 import { NewLineBelow } from "./new-line-below.tsx";
@@ -138,7 +137,6 @@ export function DishScreen({
               sound.stop();
             }}
           />
-          <NotInThisOrder dish={dish} said={said} store={food} />
         </div>
       }
       footerClassName="z-20 bg-background before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-4 before:bg-linear-to-t before:from-background before:to-transparent pt-2 pb-[max(20px,env(safe-area-inset-bottom,0px))] compact:pb-[max(12px,env(safe-area-inset-bottom,0px))] short:pt-1.5 short:pb-[max(8px,env(safe-area-inset-bottom,0px))]"
@@ -160,7 +158,7 @@ export function DishScreen({
           {said.description}
         </p>
         <OrderSlip
-          slug={slug}
+          dish={dish}
           said={said}
           sound={sound}
           voice={voice}

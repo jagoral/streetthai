@@ -325,7 +325,7 @@ function Order({ dish, said, sound: handle, audio, slower, voice, motion }: Orde
         <TasteAdvice sentences={adviceOf(slug, said)} className="text-ui-sm" />
       </div>
       <OrderSlip
-        slug={slug}
+        dish={dish}
         said={said}
         sound={sound}
         voice={voice}

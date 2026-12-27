@@ -142,7 +142,10 @@ export function useDishOrder(
     toggle(id) {
       const isIn = plate.chosen.includes(id);
       const others = plate.chosen.filter((other) => other !== id && other !== insteadOf.get(id));
-      const asked = isIn ? others : [...others, id];
+      const back = memory.everywhere.filter(
+        (one) => isIn && one === insteadOf.get(id) && usual.some((change) => change.id === one),
+      );
+      const asked = isIn ? [...others, ...back] : [...others, id];
       put({ ...plate, chosen: asked }, isIn ? undefined : id);
     },
     lines: [order, ...chosen.map(({ lines }) => lines[voice])],
