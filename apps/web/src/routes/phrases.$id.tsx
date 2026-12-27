@@ -129,6 +129,7 @@ function PhraseOnDesktop({ onMeet }: PhrasePageProps) {
     places,
     slower,
     stage,
+    meaningsSetting,
   } = Route.useRouteContext();
   const access = useAccess(store);
   const here = usePlaces(places);
@@ -156,6 +157,7 @@ function PhraseOnDesktop({ onMeet }: PhrasePageProps) {
       slower={slower}
       voices={voices}
       memory={stage}
+      meanings={meaningsSetting}
       onMeet={onMeet}
       focusReturn={focusReturn}
       startWithReply={opensReplies ? 0 : undefined}

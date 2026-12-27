@@ -30,7 +30,7 @@ export interface StageMemory {
   readonly findText: Record<FoundIn, string>;
   /** The words of the sets that this field has loaded, by the id of the set. */
   readonly foundSets: Map<string, readonly WordCard[]>;
-  /** Whether the words of a phrase stand over their meanings. Off when the app opens. */
+  /** Whether "Hear each word" stands open in More. Closed when the app opens. */
   wordByWord: boolean;
   /** Whether Home shows what each word means. It does, until the Learner hides it with the key W. */
   homeMeanings: boolean;

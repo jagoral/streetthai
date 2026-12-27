@@ -45,6 +45,7 @@ import {
 } from "./stage-cards.tsx";
 import { answerSlot } from "./stage-answer.tsx";
 import { StageMore } from "./stage-more.tsx";
+import type { MeaningsSetting } from "./meanings-setting.ts";
 import { meantWords, useWordMeanings } from "./word-meanings.ts";
 import { WordSwitch, useWordSwitch } from "./word-switch.tsx";
 import { inWholeNames } from "../../lib/in-whole-names.ts";
@@ -54,8 +55,9 @@ export interface PhraseStageProps {
   audio: AudioPlayer;
   slower: SlowerStore;
   voices: PhraseVoices;
-  /** Keeps whether the meanings of the words show, for every phrase while the app is open. */
   memory: StageMemory;
+  /** Whether the meanings of the words show, for every phrase. */
+  meanings: MeaningsSetting;
   /** Plays the learner's line as soon as the stage opens. */
   playAtOnce?: boolean;
   /** Which Reply Variant stands in the large place first, instead of the learner's line. */
@@ -99,6 +101,7 @@ export function PhraseStage({
   slower,
   voices: chosen,
   memory,
+  meanings: setting,
   playAtOnce = false,
   startWithReply,
   onPlayback,
@@ -134,7 +137,7 @@ export function PhraseStage({
   const replies = useRef<HTMLDivElement>(null);
   const wordSwitch = useRef<HTMLButtonElement>(null);
   const trade = useTrade(stage);
-  const words = useWordSwitch(memory, useGlide(stage, '[data-slot="stage-syllable"]'));
+  const words = useWordSwitch(setting, useGlide(stage, '[data-slot="stage-syllable"]'));
   const meanings = useWordMeanings(large.line);
   const hasMeanings = meanings !== undefined;
   const { playing, toggle } = { playing: playback.status === "playing", toggle: playback.toggle };

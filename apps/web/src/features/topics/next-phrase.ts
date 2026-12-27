@@ -127,6 +127,8 @@ function nextIn(walk: readonly Step[], places: Places): NextPhrase | undefined {
  * The Topic that was gone on with last, by its Start or from its first phrase on, and is not finished. Without
  * Start one phrase does not begin a Topic, because somebody may only need it, and neither do phrases from further
  * on. A sentence that was only built begins nothing, and leaves no gap between the first phrases either.
+ * Start opens the first phrase that is not done. So one with several before it, and none of them done, was started in
+ * another Topic and came here with an update, and it does not count.
  */
 function begunLast(topics: readonly TopicSummary[], places: Places): TopicSummary | undefined {
   const { opened, started = [] } = places;
@@ -140,7 +142,9 @@ function begunLast(topics: readonly TopicSummary[], places: Places): TopicSummar
     const gap = ids.findIndex((id) => !known.has(id));
     if (gap < 0) continue;
     const inOrder = ids.slice(0, gap).filter((id) => turns.has(id));
-    const begins = [...(inOrder.length > 1 ? inOrder : []), ...ids.filter((id) => byStart.has(id))];
+    const isStart = (id: string, at: number) =>
+      byStart.has(id) && (at < 2 || ids.slice(0, at).some((before) => known.has(before)));
+    const begins = [...(inOrder.length > 1 ? inOrder : []), ...ids.filter(isStart)];
     const turn = Math.max(...begins.map((id) => turns.get(id) ?? -1));
     if (turn > last) [begun, last] = [topic, turn];
   }

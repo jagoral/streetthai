@@ -1,3 +1,4 @@
+import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
 import { noPlaces } from "../src/features/topics/places.ts";
 import type { Voice } from "@streetthai/content";
 import { useParams } from "@tanstack/react-router";
@@ -372,6 +373,7 @@ function controlOf(key: string): Element {
 function Phrases({ id, ...stage }: Omit<ScreenParts, "voice" | "onVoiceChange">) {
   return (
     <PhrasesDesktop
+      meanings={createMeaningsSetting(() => window.localStorage)}
       topic={topicOfCards(cards)}
       places={noPlaces}
       card={cards.find((card) => card.id === id) ?? phraseCard("how-much")}
