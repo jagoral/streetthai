@@ -185,7 +185,7 @@ export function EveryDishTick({
           onPress?.(id);
           store.set(afterEverywhere(memory, id, slug));
         }}
-        className="peer relative size-5.5 appearance-none rounded-md border-2 border-current bg-(--tick-paper,#fff) outline-current checked:bg-current"
+        className="peer relative size-5.5 shrink-0 appearance-none rounded-md border-2 border-current bg-(--tick-paper,#fff) outline-current checked:bg-current"
       />
       <svg
         aria-hidden="true"

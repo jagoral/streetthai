@@ -6,11 +6,12 @@ import { todaysCatalog } from "./dish-content.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import { expectNoHorizontalOverflow, expectReadable, settle } from "./screen-checks.ts";
 import { shortOrdersOf } from "./short-orders.ts";
-import { resetZoom, zoomText } from "./zoom-text.ts";
+import { growText, resetText, resetZoom, zoomText } from "./zoom-text.ts";
 
 useAppPage("food-remembers-test", [390, 844]);
 
 afterEach(resetZoom);
+afterEach(resetText);
 
 const content = {
   ...frozenCatalog,
@@ -251,6 +252,20 @@ test.each([
       .toBeVisible();
   },
 );
+
+test("the box keeps its shape beside the longest wish in large text on a narrow phone", async () => {
+  await page.viewport(320, 640);
+  await openDish("Pad see ew");
+  growText(1.3);
+  await wish("Lots of vegetables").click();
+  await everyDish("lots of vegetables").click();
+  await wish("Lots of vegetables").click();
+  const box = everyDish("lots of vegetables", "other ");
+  await expect.element(box).toBeChecked();
+  const { width, height } = box.element().getBoundingClientRect();
+  expect(width).toBeCloseTo(height, 1);
+  expect(document.documentElement.scrollWidth).toBe(320);
+});
 
 test("less spicy comes back after no chili was tried, and no chili needs no reason", async () => {
   await openDish("Pad kra pao");
