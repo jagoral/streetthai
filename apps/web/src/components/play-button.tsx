@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type { ClipPlayback } from "../audio/use-clip-playback.ts";
 import { cn } from "../lib/utils.ts";
 import type { BallRide } from "../ride/use-ball-ride.ts";
@@ -17,6 +18,8 @@ export interface PlayButtonProps {
   size?: PlayButtonSize;
   /** Keeps its place and its size but leaves the strongest fill to the next step beside it. */
   quiet?: boolean;
+  /** What there is to hear that nobody has heard yet. A small mark stands on the button until then. */
+  news?: string | undefined;
 }
 
 /**
@@ -31,21 +34,24 @@ export function PlayButton({
   ride,
   size = "full",
   quiet = false,
+  news,
 }: PlayButtonProps) {
   const playing = playback.status === "playing";
   const away = ride?.ballIsOut ?? false;
+  const newsId = useId();
 
   return (
     <button
       ref={ride?.home}
       type="button"
       aria-label={label}
+      aria-describedby={news === undefined ? undefined : newsId}
       aria-pressed={playing}
       data-practice=""
       data-ball={away ? "away" : "home"}
       onClick={playback.toggle}
       className={cn(
-        "flex shrink-0 items-center justify-center rounded-full forced-colors:border transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100",
+        "relative flex shrink-0 items-center justify-center rounded-full forced-colors:border transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100",
         sizes[size].button,
         away
           ? "text-foreground inset-ring-[2.5px] inset-ring-secondary"
@@ -66,6 +72,20 @@ export function PlayButton({
           />
         )}
       </svg>
+      {news !== undefined && (
+        <>
+          <span id={newsId} hidden>
+            {news}
+          </span>
+          {!playing && (
+            <span
+              aria-hidden="true"
+              data-slot="play-news"
+              className="added-word absolute top-0 right-0 size-4 rounded-full border-[2.5px] border-card bg-[#d43a2f]"
+            />
+          )}
+        </>
+      )}
     </button>
   );
 }

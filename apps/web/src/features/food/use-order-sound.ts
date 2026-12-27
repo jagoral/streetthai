@@ -10,15 +10,15 @@ export interface OrderSoundOptions {
   /** The order and what follows it. */
   readonly lines: readonly DishSentence[];
   readonly playbackRate: number;
-  /** Says the order once as soon as it is there, as after a click that opened its dish. */
-  readonly playsAtOnce?: boolean;
+  /** What each line is, so that one in another voice is not a new one. */
+  readonly names: readonly string[];
   /** Its frames count the time to say a line. */
   readonly motion?: RideMotion | undefined;
 }
 
 /** Everything that the slip of an order says, of which one line sounds at a time. */
 export interface OrderSound {
-  /** Says every line once, one after the other. While anything is said, a press ends it. */
+  /** Says every line that is new once, and when there is none, the whole order. While anything is said, a press ends it. */
   readonly play: ClipPlayback;
   /** The clip of the line at `at`. */
   readonly clip: Pick<ClipPlayback, "status" | "clipTime">;
@@ -26,20 +26,20 @@ export interface OrderSound {
   readonly at: number;
   /** Whether every line is said. */
   readonly saysAll: boolean;
-  /** Whether it is a line that a press has just brought in. */
-  readonly saysNew: boolean;
+  /** The places of the lines that came in after the page opened and were not heard to the end yet. */
+  readonly unheard: readonly number[];
   /** Whether it is silent, so that the Learner can say the line. */
   readonly isYourTurn: boolean;
   /** Says a line, leaves time to say it, and says it again. A second press ends it. */
   readonly practise: (at: number) => void;
-  /** Says a line once that a press brings in with the next render. */
-  readonly sayNew: (at: number, line: DishSentence) => void;
   readonly stop: () => void;
+  /** Takes every line as heard, after the screen for the vendor said them. */
+  readonly heardAll: () => void;
   /** Goes back to the first line, once the ball is home. */
   readonly rest: () => void;
 }
 
-type Part = "all" | "once" | "first" | "your-turn" | "again";
+type Part = "all" | "new" | "first" | "your-turn" | "again";
 
 interface Said {
   readonly at: number;
@@ -51,15 +51,16 @@ interface Said {
 export function useOrderSound({
   audio,
   lines,
+  names,
   playbackRate,
-  playsAtOnce = false,
   motion = browserMotion,
 }: OrderSoundOptions): OrderSound {
   const urlAt = (at: number) => lines[at]?.clip?.url;
-  const [said, setSaid] = useState<Said | undefined>(() => {
-    const url = urlAt(0);
-    return playsAtOnce && url !== undefined ? { at: 0, part: "once", url } : undefined;
-  });
+  const [said, setSaid] = useState<Said | undefined>();
+  const [known, setKnown] = useState<ReadonlySet<string>>(() => new Set(names));
+  const unheard = names.flatMap((name, place) =>
+    known.has(name) || urlAt(place) === undefined ? [] : place,
+  );
   const [last, setLast] = useState(0);
   const [turn, setTurn] = useState(0);
   const now = said !== undefined && said.url === urlAt(said.at) ? said : undefined;
@@ -75,9 +76,15 @@ export function useOrderSound({
     playbackRate,
     onEnd: () => {
       const next = now && urlAt(now.at + 1);
+      const name = names[at];
+      if (now !== undefined && name !== undefined) setKnown((before) => new Set([...before, name]));
+      const nextNew = unheard.find((place) => place !== at);
+      const newUrl = nextNew === undefined ? undefined : urlAt(nextNew);
       if (now?.part === "first") setSaid({ ...now, part: "your-turn" });
       else if (now?.part === "all" && next !== undefined)
         setSaid({ at: now.at + 1, part: "all", url: next });
+      else if (now?.part === "new" && nextNew !== undefined && newUrl !== undefined)
+        setSaid({ at: nextNew, part: "new", url: newUrl });
       else setSaid(undefined);
     },
     onBroken: () => setSaid(undefined),
@@ -112,7 +119,12 @@ export function useOrderSound({
       ...playback,
       status: now !== undefined ? "playing" : playback.status === "failed" ? "failed" : "idle",
       stop,
-      toggle: () => (now === undefined ? say(0, "all", urlAt(0)) : stop()),
+      toggle() {
+        const [first] = unheard;
+        if (now !== undefined) stop();
+        else if (first === undefined) say(0, "all", urlAt(0));
+        else say(first, "new", urlAt(first));
+      },
     },
     clip: {
       status: isYourTurn || now === undefined ? "idle" : playback.status,
@@ -120,12 +132,12 @@ export function useOrderSound({
     },
     at,
     saysAll: now?.part === "all",
-    saysNew: now?.part === "once",
+    unheard,
     isYourTurn,
     practise: (next) =>
       now?.at === next && now.part !== "all" ? stop() : say(next, "first", urlAt(next)),
-    sayNew: (next, line) => say(next, "once", line.clip?.url),
     stop,
+    heardAll: () => setKnown((before) => new Set([...before, ...names])),
     rest: () => setLast(0),
   };
 }

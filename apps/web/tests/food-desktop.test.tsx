@@ -206,11 +206,13 @@ test("an open dish has the others of its kind under it, and the arrows go on to 
   expect(router.history.length).toBe(1);
 });
 
-test("a click opens another dish and plays it, and Down opens the next one silently", async () => {
+test("a click opens another dish silently, as Down does, and Space says it", async () => {
   const { audio, router } = mount("/food/pad-thai");
   await row("Pad see ew").click();
   await expect.element(heading("Pad see ew")).toBeVisible();
-  expect(audio.started).toEqual([packDish("pad-see-ew").sentences.male.clip?.url]);
+  expect(audio.started).toEqual([]);
+  await userEvent.keyboard(" ");
+  await expect.poll(() => audio.started).toEqual([packDish("pad-see-ew").sentences.male.clip?.url]);
   await userEvent.keyboard("{ArrowDown}");
   await expect.element(heading("Pad see ew")).not.toBeInTheDocument();
   expect(audio.started).toHaveLength(1);

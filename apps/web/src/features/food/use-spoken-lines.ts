@@ -7,6 +7,8 @@ export interface SpokenLinesOptions {
   /** The clips in the order they are said. */
   readonly urls: readonly string[];
   readonly playbackRate: number;
+  /** Hears that all of them were said to the end. */
+  readonly onHeard?: () => void;
 }
 
 /** Several clips that play as one. */
@@ -16,7 +18,12 @@ export interface SpokenLines extends ClipPlayback {
 }
 
 /** Plays several clips one after the other as one, such as an order and what the Learner asks for after it. */
-export function useSpokenLines({ audio, urls, playbackRate }: SpokenLinesOptions): SpokenLines {
+export function useSpokenLines({
+  audio,
+  urls,
+  playbackRate,
+  onHeard,
+}: SpokenLinesOptions): SpokenLines {
   const [at, setAt] = useState<number | undefined>(undefined);
   const playback = useClipPlayback({
     audio,
@@ -24,7 +31,11 @@ export function useSpokenLines({ audio, urls, playbackRate }: SpokenLinesOptions
     autoPlay: at !== undefined,
     turn: at ?? 0,
     playbackRate,
-    onEnd: () => setAt((last = 0) => (last + 1 < urls.length ? last + 1 : undefined)),
+    onEnd() {
+      const next = (at ?? 0) + 1;
+      setAt(next < urls.length ? next : undefined);
+      if (next >= urls.length) onHeard?.();
+    },
     onBroken: (reason) => {
       if (reason === "stopped") setAt(undefined);
     },
