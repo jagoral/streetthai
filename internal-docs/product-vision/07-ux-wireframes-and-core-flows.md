@@ -217,18 +217,18 @@ A tap on a reply makes it the large line, on the same screen. The learner's own 
 - **Trust Badges:** `[Audited: Kru Name ✓]` appears **only** on studio cards, in the More sheet; custom AI cards are transparently labeled **`Beta Tone Card (auto-generated)`** with yellow `Check tone` chips + `"Ask a Thai friend to verify"` share + **`Practise in ChatGPT Voice`** prompt copy button; synthetic TTS displays an `auto-voice` badge + ID3/C2PA metadata.
 
 ### D. Dish Page and Show the Vendor
-The dish page in the app lets a learner hear one order and show it. On a phone the order comes first and the lesson second, because somebody at a stall has ten seconds. First the picture with the name beside it, what the dish is and is like, and the warning, which is always in sight without scrolling. Then the card "Your order": the polite word with who says which, the words in plain Sound Spelling, their English, and the Order Changes. One scroll below, "Learn to say it" has the same words large, as tone syllables with their strokes. The actions stay at the bottom while the rest scrolls.
+The dish page in the app lets a learner hear one order and show it. On a phone the order comes first and the lesson second, because somebody at a stall has ten seconds. First the picture with the name beside it, then what the dish is and is like. Then the card "Your order": the polite word with who says which, the words in plain Sound Spelling, their English, and the Order Changes. One scroll below, "Learn to say it" has the same words large, as tone syllables with their strokes. The warning on allergies ends the page on every screen, on a desktop under Play: small and grey like the other small text, without a sign, always in the page itself and never behind a tap. The actions stay at the bottom while the rest scrolls.
 
 ```text
 ┌──────────────────────────────┐  ┌──────────────────────────────┐
 │  ‹                           │  │  ✕                           │
 │  Som tam            (plate)  │  │  In Thai (for the vendor)    │
 │  what it is, its taste       │  │  the stored sentence,        │
-│  ⚠ warning on allergies      │  │  as large as it fits         │
-│  Your order      [kráp][kâ]  │  │                              │
-│   the order, its English     │  │  Your order (for you)        │
-│   [+ Less spicy][+ No chili] │  │  Som tam                     │
-│  Learn to say it  [Slower]   │  │                              │
+│  Your order      [kráp][kâ]  │  │  as large as it fits         │
+│   the order, its English     │  │                              │
+│   [+ Less spicy][+ No chili] │  │  Your order (for you)        │
+│  Learn to say it  [Slower]   │  │  Som tam                     │
+│  warning on allergies, small │  │  warning on allergies, small │
 │  ( Show the vendor )   ( ▶ ) │  │  ( ▶ Play it out loud )      │
 └──────────────────────────────┘  └──────────────────────────────┘
 ```

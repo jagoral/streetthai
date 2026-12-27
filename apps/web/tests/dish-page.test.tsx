@@ -129,6 +129,32 @@ test.each([390, 1280])(
   },
 );
 
+test.each([
+  [390, "light"],
+  [390, "dark"],
+  [1280, "light"],
+  [1280, "dark"],
+] as const)(
+  "at %i px in %s the warning is small and quiet, ends the page and can be read",
+  async (width, theme) => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    await page.viewport(width, 800);
+    await mountApp("/food/khao-soi", { content });
+    const line = page.getByRole("main").getByText(notEverything);
+    await expect.element(line).toBeVisible();
+    const main = page.getByRole("main").element();
+    await settle(main);
+    const warning = line.element();
+    expect(warning.closest("[aria-hidden], details")).toBeNull();
+    expect(warning.parentElement?.lastElementChild).toBe(warning);
+    expect(warning.parentElement?.querySelectorAll(":scope > p > svg")).toHaveLength(0);
+    const small = page.getByRole("main").getByText("AI voice").element();
+    expect(getComputedStyle(warning).fontSize).toBe(getComputedStyle(small).fontSize);
+    expect(getComputedStyle(warning).color).toBe(getComputedStyle(small).color);
+    expectReadable(main);
+  },
+);
+
 test("on a phone the arrow leads back to the place in Food where the dish was opened", async () => {
   await page.viewport(390, 640);
   const app = await mountApp("/food", { content });
@@ -179,8 +205,8 @@ test.each([
       'main [data-slot="tone-syllables"], main [data-slot="stage-row"]',
     );
     if (words === null) throw new Error("the page has no order");
-    expect(boxOf(words).top).toBeGreaterThanOrEqual(
-      boxOf(page.getByText(notEverything).element()).bottom,
+    expect(boxOf(words).bottom).toBeLessThanOrEqual(
+      boxOf(page.getByText(notEverything).element()).top,
     );
     expect(
       document.querySelector('main [data-slot="dish-picture"]:not([aria-hidden="true"])'),
@@ -222,9 +248,10 @@ test.each([
     }
     expect(boxOf(order).bottom).toBeLessThanOrEqual(boxOf(footer).top);
     const warning = boxOf(page.getByText(notEverything).element());
-    expect(warning.bottom, "the warning stands over the order").toBeLessThanOrEqual(
-      boxOf(order).top,
-    );
+    expect(
+      Math.max(...strokes.map((stroke) => boxOf(stroke).bottom)),
+      "the warning stands under every line to say",
+    ).toBeLessThanOrEqual(warning.top);
     expect(Math.max(...strokes.map((stroke) => boxOf(stroke).right))).toBeLessThanOrEqual(width);
     await page.getByRole("link", { name: "Back to Food", exact: true }).click();
     await expect.poll(app.address).toBe("/food");
