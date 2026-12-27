@@ -16,6 +16,7 @@ import { Added, AddToOrder } from "./add-to-order.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import { LivingPlate } from "./living-plate.tsx";
 import { LongerWay, LongerWayButton } from "./longer-way.tsx";
+import { NewLineBelow } from "./new-line-below.tsx";
 import { NotEverything } from "./not-everything.tsx";
 import { OrderSlip } from "./order-slip.tsx";
 import { ShowTheVendor } from "./show-the-vendor.tsx";
@@ -71,6 +72,8 @@ export function DishScreen({
     playbackRate,
     onHeard: sound.heardAll,
   });
+  const newest = sound.unheard.at(-1);
+  const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
   const [isLonger, setIsLonger] = useState(false);
   if (isLonger && !isUsual) setIsLonger(false);
 
@@ -125,7 +128,8 @@ export function DishScreen({
       }
       footerClassName="z-20 bg-background before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-4 before:bg-linear-to-t before:from-background before:to-transparent pt-2 pb-[max(20px,env(safe-area-inset-bottom,0px))] compact:pb-[max(12px,env(safe-area-inset-bottom,0px))] short:pt-1.5 short:pb-[max(8px,env(safe-area-inset-bottom,0px))]"
       footer={
-        <div className="mx-auto flex max-w-[390px] px-2">
+        <div className="relative mx-auto flex max-w-[390px] px-2">
+          <NewLineBelow place={newest} says={newest === undefined ? undefined : says[newest]} />
           <ShowTheVendor said={said} voice={voice} playback={spoken} onOpen={sound.stop} />
         </div>
       }

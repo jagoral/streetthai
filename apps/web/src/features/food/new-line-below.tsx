@@ -1,0 +1,70 @@
+import { useEffect, useRef, useState } from "react";
+import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
+
+export interface NewLineBelowProps {
+  /** The place of the line in the order that came in last and that nobody has heard yet. */
+  readonly place: number | undefined;
+  /** What that line means. */
+  readonly says: string | undefined;
+}
+
+/**
+ * Names the new line of an order over the button at the foot of a phone, while that button hides the line. A choice
+ * is silent, so without it nobody would see what a tap did. A press brings the line into the middle.
+ */
+export function NewLineBelow({ place, says }: NewLineBelowProps) {
+  const root = useRef<HTMLDivElement>(null);
+  const [isHidden, setIsHidden] = useState(false);
+
+  useEffect(() => {
+    const line = lineAt(place);
+    if (line === undefined) return setIsHidden(false);
+    const foot = Math.ceil(
+      root.current?.closest('[data-slot="screen-footer"]')?.getBoundingClientRect().height ?? 0,
+    );
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsHidden(entry !== undefined && entry.intersectionRatio < 0.9),
+      { rootMargin: `100000px 0px -${foot}px 0px`, threshold: [0, 0.9] },
+    );
+    observer.observe(line);
+    return () => observer.disconnect();
+  }, [place, says]);
+
+  return (
+    <div ref={root} className="absolute inset-x-0 bottom-full z-10 flex justify-center">
+      {isHidden && says !== undefined && (
+        <button
+          type="button"
+          aria-label={`Show the new line: ${says}`}
+          data-slot="new-line-below"
+          onClick={() =>
+            lineAt(place)?.scrollIntoView({
+              block: "center",
+              behavior: prefersReducedMotion() ? "instant" : "smooth",
+            })
+          }
+          className="added-word mx-3 mb-1 flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-card px-4 text-left text-ui-md leading-5 font-medium text-card-foreground shadow-[0_4px_14px_rgb(20_30_50/0.22)]"
+        >
+          {says}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="size-4.5 shrink-0"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2.25}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M12 5v14M6 13l6 6 6-6" />
+          </svg>
+        </button>
+      )}
+    </div>
+  );
+}
+
+function lineAt(place: number | undefined): Element | undefined {
+  if (place === undefined) return undefined;
+  return document.querySelectorAll('main [data-slot="order-line"]')[place];
+}
