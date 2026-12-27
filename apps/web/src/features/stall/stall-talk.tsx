@@ -9,7 +9,7 @@ import { PaidPage } from "./paid-page.tsx";
 import { PricesPage } from "./prices-page.tsx";
 import { ReplyPage } from "./reply-page.tsx";
 import { SayPage } from "./say-page.tsx";
-import { planVisit, type StallPlan } from "./stall-plan.ts";
+import { planVisit, priceOf, type StallPlan } from "./stall-plan.ts";
 import {
   stallRun,
   startStall,
@@ -89,7 +89,7 @@ function OneVisit({ plan, visits, onAgain, motion = browserMotion, ...shared }: 
         visits.finished({
           visits: plan.visits,
           drink: run.story.drink?.name ?? "",
-          baht: plan.price.baht,
+          baht: priceOf(plan, run.story).baht,
           said: [
             ...new Set([
               ...(visits.last()?.said ?? []),

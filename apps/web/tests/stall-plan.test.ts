@@ -10,7 +10,12 @@ import {
 import { committedLibrary } from "@streetthai/content/committed";
 import { array, assert, constantFrom, double, property, record, subarray } from "fast-check";
 import { describe, expect, test } from "vitest";
-import { planVisit, type StallPlan, type StallTurn } from "../src/features/stall/stall-plan.ts";
+import {
+  planVisit,
+  priceOf,
+  type StallPlan,
+  type StallTurn,
+} from "../src/features/stall/stall-plan.ts";
 import {
   countOf,
   stallRun,
@@ -65,7 +70,7 @@ describe("the plan of a talk", () => {
           const isOpen =
             ["order", "wish", "chat"].includes(run.step) ||
             (run.step === "country" && setup.countryId === undefined);
-          expect(new Set(ids).size).toBe(["order", "reorder"].includes(run.step) ? 2 : 3);
+          expect(new Set(ids).size).toBe(["order", "reorder", "like"].includes(run.step) ? 2 : 3);
           expect(turn.ways.map((way) => way.own.id).every((id) => ids.includes(id))).toBe(true);
           expect(turn.ways.length === ids.length).toBe(isOpen);
         }
@@ -132,7 +137,7 @@ describe("the plan of a talk", () => {
     );
   });
 
-  test("the first seller takes only cash, and the next talk has another price", () => {
+  test("the first seller takes only cash, and a later one sometimes takes cards", () => {
     const later = new Set<boolean>();
     assert(
       property(numbers, (values) => {
@@ -140,7 +145,6 @@ describe("the plan of a talk", () => {
         const second = plan({ values, last });
         expect([first.isFirst, first.visits, first.takesCards]).toEqual([true, 1, false]);
         expect([second.isFirst, second.visits]).toEqual([false, 2]);
-        expect(second.price.baht).not.toBe(last.baht);
         later.add(second.takesCards);
       }),
       seeded,
@@ -150,15 +154,39 @@ describe("the plan of a talk", () => {
 });
 
 describe("the talk", () => {
+  test("a drink costs what fits it, and something else than the last one", () => {
+    const costs = new Set<string>();
+    assert(
+      property(talks, constantFrom(20, 50, 100), (setup, baht) => {
+        const { run, plan: of } = played({ ...setup, last: { ...last, baht } });
+        const price = priceOf(of, run.story).baht;
+        expect(price).not.toBe(baht);
+        costs.add(`${run.story.drink?.slug} ${price}`);
+      }),
+      seeded,
+    );
+    expect([...costs].toSorted()).toEqual([
+      "mango-smoothie 100",
+      "mango-smoothie 50",
+      "thai-iced-tea 20",
+      "thai-iced-tea 50",
+    ]);
+  });
+
   test("comes to its end from every decision, and the dashes know its length at the end", () => {
     assert(
       property(talks, (setup) => {
         const { run, plan: of } = played(setup);
         const isRefused = setup.pay === stallPhrases.askToPay && !of.takesCards;
         const isAskedWhereFrom = of.event === "chat" && setup.chat === stallChat.onHoliday;
-        const extra = [of.event === "sold-out", isRefused, isAskedWhereFrom].filter(Boolean);
+        const extra = [
+          of.event === "sold-out",
+          isRefused,
+          isAskedWhereFrom,
+          isAskedWhereFrom,
+        ].filter(Boolean);
         expect(run.page).toBe("paid");
-        expect(run.said).toHaveLength(6 + extra.length);
+        expect(run.said).toHaveLength((of.event === "chat" ? 5 : 6) + extra.length);
         expect(countOf(of, run).total).toBe(run.said.length);
         expect(run.understood).toBe(run.asked);
         expect(run.story.pays).toBe(
@@ -176,7 +204,7 @@ describe("the talk", () => {
     });
     expect(events).toEqual([
       ["none", "order wish price pay reply thanks"],
-      ["chat", "order wish chat price pay thanks"],
+      ["chat", "order chat price pay thanks"],
       ["sold-out", "order reorder wish price pay reply thanks"],
     ]);
   });
@@ -198,13 +226,18 @@ describe("the talk", () => {
     );
   });
 
-  test("without small talk the seller comes back to the wish, and asks about a receipt only where they take cards", () => {
+  test("the seller asks about the sugar at once, before they make the drink", () => {
+    const { turns } = played({ wish: stallWishes.lessSweet });
+    expect(turns.map(({ run }) => run.step).join(" ")).toBe("order wish reply price pay thanks");
+  });
+
+  test("after a wish for the packing the seller comes back to it, and asks about a receipt only where they take cards", () => {
     assert(
       property(talks, (setup) => {
         const { turns, plan: of } = played(setup);
         const asked = turns.find(({ run }) => run.step === "reply")?.turn.opens;
         const expected = {
-          [stallWishes.lessSweet]: "Less sweet, right?",
+          [stallWishes.lessSweet]: undefined,
           [stallPhrases.toGo]: "Would you like a bag?",
           [stallWishes.noBag]: of.takesCards
             ? "Would you like a receipt?"
@@ -217,7 +250,7 @@ describe("the talk", () => {
   });
 
   test("a later talk begins at the stall, and each line is said from memory first", () => {
-    const later = plan({ last });
+    const later = plan({ last, met: new Set(Object.values(stallChat)) });
     const run = startStall(later);
     expect([run.page, run.isFromMemory]).toEqual(["find", true]);
     const open = stallRun(later, run, { type: "showed-choices" });
@@ -226,7 +259,7 @@ describe("the talk", () => {
       { type: "chose-line", id: drinks[0].card.id },
       { type: "said-line" },
     ]);
-    expect(next).toMatchObject({ step: "wish", isFromMemory: true });
+    expect(next).toMatchObject({ step: "chat", isFromMemory: true });
   });
 
   test("asks from memory only for a line that the Learner has met or said here before", () => {

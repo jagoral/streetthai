@@ -60,7 +60,7 @@ test("the Learner orders, wishes, understands and pays, and the seller comes bac
   expect(opened.audio.started).toEqual([prices[1]?.card.lines.female.clip?.url]);
   await press("Go to the stall");
   expect(heading()).toBe("It is your turn.");
-  expect(pictures()).toBe(2);
+  expect([onStall(), pictures()]).toEqual([2, 2]);
   expect(text()).toContain("tea, iced, one, glass");
 
   await expectGoal("What would you like to drink? You decide.");
@@ -81,6 +81,17 @@ test("the Learner orders, wishes, understands and pays, and the seller comes bac
   await choose(lines.lessSweet.lines.male);
   expect(text()).toContain("Say it aloud with the voice.");
   expect(text()).not.toContain("Right.");
+  await press("I said it");
+
+  await startSound(opened);
+  expect(heading()).toBe("Listen.");
+  expect(opened.audio.started.at(-1)).toBe(lines.isLessSweet.lines.female.clip?.url);
+  await hear(opened);
+  await press("Less sugar");
+  expect(heading()).toBe("Less sweet, right?");
+  await hear(opened);
+  await expectGoal("That is what you asked for. Say so.");
+  await choose(lines.right.lines.male);
   await press("I said it");
   expect(text()).toContain("The seller makes your drink with less sugar.");
   await hear(opened);
@@ -113,20 +124,8 @@ test("the Learner orders, wishes, understands and pays, and the seller comes bac
   await expectGoal("That is no problem. Say so.");
   await choose(lines.noWorries.lines.male);
   await press("I said it");
-  expect(heading()).toBe("Thank you!");
-  await press("Go on");
-
-  await startSound(opened);
-  expect(heading()).toBe("Listen.");
-  expect(opened.audio.started.at(-1)).toBe(lines.isLessSweet.lines.female.clip?.url);
-  await hear(opened);
-  await press("Less sugar");
-  expect(heading()).toBe("Less sweet, right?");
-  expect(text()).toContain("Right. The seller remembers what you said.");
-  await hear(opened);
-  await expectGoal("That is what you asked for. Say so.");
-  await choose(lines.right.lines.male);
-  await press("I said it");
+  expect(heading()).toBe("OK!");
+  expect(text()).toContain("The seller gives you your drink.");
   await hear(opened);
 
   await expectGoal("You have your drink. Thank the seller.");
@@ -147,10 +146,10 @@ test("the Learner orders, wishes, understands and pays, and the seller comes bac
     said: [
       "dish: thai-iced-tea",
       "less-sweet",
+      "thats-right",
       "how-much",
       "can-i-pay-by-card",
       "no-worries",
-      "thats-right",
       "thank-you",
     ],
   });
@@ -216,7 +215,15 @@ test("in the second talk the Learner chats, and the seller asks where they come 
   expect(choices()).toHaveLength(3);
   await choose(germany.lines.male);
   await press("I said it");
-  expect(heading()).toBe("Your Thai is good already!");
+  await startSound(opened);
+  await hear(opened);
+  await press("If you like Thailand");
+  expect(heading()).toBe("Do you like Thailand?");
+  await hear(opened);
+  await expectGoal("You like it here. Say so.");
+  await choose(lines.likeIt.lines.male);
+  await press("I said it");
+  expect(heading()).toBe("I'm so glad!");
   await hear(opened);
   expect(text()).toContain("Your drink is ready. Ask the price.");
 });
@@ -233,6 +240,7 @@ test("in the third talk the first drink is gone, so the Learner orders the other
   expect(pictures()).toBe(0);
   await hear(opened);
   expect(text()).toContain("Order the other drink.");
+  expect(onStall()).toBe(1);
   await press("Now find it");
   await choose(mango.card.lines.male);
   await press("Go on");
@@ -601,6 +609,7 @@ function wrongAnswer(opened: Opened): string {
     Object.values(spoken).some(({ clip }) => clip?.url === sounded);
   if (hasButton("Yes")) return says(lines.cardIsFine) ? "No" : "Yes";
   if (hasButton("Your name")) return "Your name";
+  if (hasButton("What you do")) return "What you do";
   if (hasButton("It will rain")) return "You are good";
   if (hasButton("A bag")) return says(lines.isLessSweet) ? "A bag" : "Less sugar";
   return `${priceThatSounds(opened).baht === 20 ? 50 : 20} baht`;
@@ -612,6 +621,7 @@ const goals = [
   ["Order the other"],
   ["Talk a little", "onHoliday"],
   ["Choose a country"],
+  ["You like it here", "likeIt"],
   ["Your drink is ready", "askPrice"],
   ["How would you like to pay", "askToPay", "payCash"],
   ["That is no problem", "noWorries"],
@@ -713,6 +723,11 @@ function spelling({ syllables }: WordLine): string {
   return syllables
     .map(({ soundSpelling, joinsNext }) => `${soundSpelling}${joinsNext ? "-" : ""}`)
     .join("");
+}
+
+/** How many drinks stand on the picture of the stall. */
+function onStall(): number {
+  return document.querySelectorAll('main [data-slot="stall-picture"] use').length;
 }
 
 /** How many pictures of drinks the page shows. */

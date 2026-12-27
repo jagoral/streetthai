@@ -9,10 +9,20 @@ export const stallPhrases = {
   thanks: "thank-you",
 } as const;
 
-/** The drinks that the Learner can order, by their dish. Each has its picture and its line. */
+/** The drinks that the Learner can order, by their dish, with what each can cost. Each has its picture and its line. */
 export const stallDrinks = [
-  { slug: "thai-iced-tea", name: "A Thai iced tea", meaning: "One Thai iced tea, please." },
-  { slug: "mango-smoothie", name: "A mango smoothie", meaning: "One mango smoothie, please." },
+  {
+    slug: "thai-iced-tea",
+    name: "A Thai iced tea",
+    meaning: "One Thai iced tea, please.",
+    baht: [20, 50],
+  },
+  {
+    slug: "mango-smoothie",
+    name: "A mango smoothie",
+    meaning: "One mango smoothie, please.",
+    baht: [50, 100],
+  },
 ] as const;
 
 /** The phrases that the Learner may say at the stall when they decide so. All of them are free. */
@@ -32,6 +42,7 @@ export const stallChat = {
   isHot: "so-hot-today",
   learning: "learning-thai",
   onHoliday: "on-holiday",
+  likeIt: "yes-i-like-it",
 } as const;
 
 /** The countries that stand to choose from when the app does not know where the Learner comes from. */
@@ -59,11 +70,11 @@ export const stallReplies = {
   isLessSweet: { to: "same-again", meaning: "Less sweet, right?" },
   wantsBag: { to: "take-two", meaning: "Would you like a bag?" },
   wantsReceipt: { to: "no-bag", meaning: "Would you like a receipt?" },
-  hereYouAre: { to: "yes-please", meaning: "Here you are." },
   hotToo: { to: "so-hot-today", meaning: "It really is!" },
   youAreGood: { to: "learning-thai", meaning: "You're really good!" },
   whereFrom: { to: "on-holiday", meaning: "Where are you from?" },
-  goodThai: { to: "here-a-week", meaning: "Your Thai is good already!" },
+  likesThailand: { to: "three-days", meaning: "Do you like Thailand?" },
+  glad: { to: "yes-i-like-it", meaning: "I'm so glad!" },
   soldOut: { to: "have-sunscreen", meaning: "Sorry, we're out." },
   moreSlowly: { to: "speak-slowly", meaning: "I'll speak slower." },
 } as const;

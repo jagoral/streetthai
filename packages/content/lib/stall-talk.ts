@@ -30,6 +30,8 @@ export interface StallDrink {
   readonly slug: string;
   /** Such as "A Thai iced tea". */
   readonly name: string;
+  /** What it can cost. */
+  readonly baht: readonly number[];
   /** How the Learner orders it. */
   readonly card: ConversationCard;
 }
@@ -92,6 +94,7 @@ export function stallTalkFrom(packs: readonly StallSource[]): StallTalk | undefi
     isHot: phrase(stallChat.isHot),
     learning: phrase(stallChat.learning),
     onHoliday: phrase(stallChat.onHoliday),
+    likeIt: phrase(stallChat.likeIt),
     toGo: phrase(stallPhrases.toGo),
     askPrice: phrase(stallPhrases.askPrice),
     askToPay: phrase(stallPhrases.askToPay),
@@ -109,11 +112,11 @@ export function stallTalkFrom(packs: readonly StallSource[]): StallTalk | undefi
     isLessSweet: reply(stallReplies.isLessSweet),
     wantsBag: reply(stallReplies.wantsBag),
     wantsReceipt: reply(stallReplies.wantsReceipt),
-    hereYouAre: reply(stallReplies.hereYouAre),
     hotToo: reply(stallReplies.hotToo),
     youAreGood: reply(stallReplies.youAreGood),
     whereFrom: reply(stallReplies.whereFrom),
-    goodThai: reply(stallReplies.goodThai),
+    likesThailand: reply(stallReplies.likesThailand),
+    glad: reply(stallReplies.glad),
     soldOut: reply(stallReplies.soldOut),
     moreSlowly: reply(stallReplies.moreSlowly),
   };
@@ -121,10 +124,10 @@ export function stallTalkFrom(packs: readonly StallSource[]): StallTalk | undefi
     const card = reply(line);
     return card === undefined ? [] : [{ baht, card }];
   });
-  const [drink, ...otherDrinks] = stallDrinks.flatMap(({ slug, name, meaning }) => {
+  const [drink, ...otherDrinks] = stallDrinks.flatMap(({ slug, name, meaning, baht }) => {
     const dish = dishes.find((one) => one.slug === slug);
     const card = dish && voiced({ id: `dish: ${slug}`, meaning, lines: dish.sentences });
-    return card === undefined || dish === undefined ? [] : [{ slug, name, card }];
+    return card === undefined || dish === undefined ? [] : [{ slug, name, card, baht }];
   });
   if (drink === undefined || otherDrinks.length < stallDrinks.length - 1) return undefined;
   if (!isWhole(lines) || price === undefined || otherPrices.length < stallPrices.length - 1)

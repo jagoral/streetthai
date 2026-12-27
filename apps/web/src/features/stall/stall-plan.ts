@@ -18,7 +18,10 @@ export interface StallPlan {
   readonly isFirst: boolean;
   /** The last drink with its article, such as "a Thai iced tea". `undefined` in the first talk. */
   readonly lastDrink: string | undefined;
-  readonly price: StallPrice;
+  /** What the last drink cost. */
+  readonly lastBaht: number | undefined;
+  /** Which of its prices the drink has this time, from 0 to 1. */
+  readonly pricePick: number;
   readonly takesCards: boolean;
   readonly event: StallEventOfVisit;
   /** Where the Learner said that they come from, in the first conversation. */
@@ -30,21 +33,23 @@ export interface StallPlan {
 }
 
 /**
- * What makes this visit another one. `chat`: the Learner talks a little while the seller makes the drink. `sold-out`:
+ * What makes this visit another one. `chat`: the Learner talks with the seller in place of a wish. `sold-out`:
  * the first drink that they order is gone.
  */
 export type StallEventOfVisit = "none" | "chat" | "sold-out";
 
 /**
- * `order`: a drink. `reorder`: another one, because the first is gone. `chat`: a line of small talk, and `country`
- * where the Learner comes from. `wish`: one more thing about it. `price`: what it costs. `pay`: by card or in cash. `cash`: only
- * after a seller who takes no cards. `reply`: the seller asks about the wish. `thanks`: the last line.
+ * `order`: a drink. `reorder`: another one, because the first is gone. `chat`: a line of small talk, `country`
+ * where the Learner comes from, and `like` that they like it here. `wish`: one more thing about the drink. `price`:
+ * what it costs. `pay`: by card or in cash. `cash`: only after a seller who takes no cards. `reply`: the seller asks
+ * about the wish. `thanks`: the last line.
  */
 export type StallStep =
   | "order"
   | "reorder"
   | "chat"
   | "country"
+  | "like"
   | "wish"
   | "price"
   | "pay"
@@ -122,17 +127,15 @@ export function planVisit({ talk, met, last, countryId, random }: StallPlanOptio
     country: talk.countries.find(({ id }) => id === countryId),
     isFirst: last === undefined,
     lastDrink: last?.drink,
-    price: anyOf(
-      talk.prices.filter(({ baht }) => baht !== last?.baht),
-      random,
-      talk.prices[0],
-    ),
+    lastBaht: last?.baht,
+    pricePick: random(),
     takesCards: last !== undefined && random() < 0.5,
     mix: {
       order: mixOf(),
       reorder: mixOf(),
       chat: mixOf(),
       country: mixOf(),
+      like: mixOf(),
       wish: mixOf(),
       price: mixOf(),
       pay: mixOf(),
@@ -152,12 +155,14 @@ export function turnAt(plan: StallPlan, step: StallStep, story: StallStory): Sta
       ids.map((id) => lines[id]),
       random,
     );
-  /** After small talk the seller has nothing more to ask. */
   const isChat = plan.event === "chat";
-  const afterPaying = isChat ? "thanks" : "reply";
-  const takesMoney: StallAnswer = isChat
+  /** The seller asks about the sugar right away, and after small talk they have nothing to ask. */
+  const hasNoMoreQuestion = isChat || story.wish === "lessSweet";
+  const afterPaying = hasNoMoreQuestion ? "thanks" : "reply";
+  const takesMoney: StallAnswer = hasNoMoreQuestion
     ? { card: lines.allRight, after: "The seller gives you your drink." }
     : { card: lines.thanksToo };
+  const price = priceOf(plan, story);
   switch (step) {
     case "order": {
       const ways = plan.talk.drinks.map((drink): StallWay =>
@@ -171,7 +176,12 @@ export function turnAt(plan: StallPlan, step: StallStep, story: StallStory): Sta
               },
               next: "reorder",
             }
-          : { own: drink.card, decides: { drink }, answer: { card: lines.gotIt }, next: "wish" },
+          : {
+              own: drink.card,
+              decides: { drink },
+              answer: { card: lines.gotIt },
+              next: isChat ? "chat" : "wish",
+            },
       );
       return {
         goal: "What would you like to drink? You decide.",
@@ -237,11 +247,30 @@ export function turnAt(plan: StallPlan, step: StallStep, story: StallStory): Sta
         ),
         ways: cards.map((own) => ({
           own,
-          answer: { card: lines.goodThai, after: "That is praise for your Thai." },
-          next: "price",
+          answer: {
+            card: lines.likesThailand,
+            question: {
+              asks: "What does the seller want to know?",
+              options: ["What you do", "If you like Thailand", "How long you stay"],
+              right: "If you like Thailand",
+            },
+          },
+          next: "like",
         })),
       };
     }
+    case "like":
+      return {
+        goal: "You like it here. Say so.",
+        choices: mixed(["likeIt", "right"]),
+        ways: [
+          {
+            own: lines.likeIt,
+            answer: { card: lines.glad, after: "The seller is happy about that." },
+            next: "price",
+          },
+        ],
+      };
     case "wish":
       return {
         goal: "Tell the seller one more thing. You decide.",
@@ -250,20 +279,20 @@ export function turnAt(plan: StallPlan, step: StallStep, story: StallStory): Sta
           {
             own: lines.lessSweet,
             decides: { wish: "lessSweet" },
-            answer: { card: lines.gotIt, after: "The seller makes your drink with less sugar." },
-            next: plan.event === "chat" ? "chat" : "price",
+            answer: asksAbout(lines.isLessSweet, "Less sugar"),
+            next: "reply",
           },
           {
             own: lines.toGo,
             decides: { wish: "toGo" },
             answer: { card: lines.fine, after: "The seller makes your drink to go." },
-            next: plan.event === "chat" ? "chat" : "price",
+            next: "price",
           },
           {
             own: lines.noBag,
             decides: { wish: "noBag" },
             answer: { card: lines.fine, after: "The seller makes your drink." },
-            next: plan.event === "chat" ? "chat" : "price",
+            next: "price",
           },
         ],
       };
@@ -275,11 +304,11 @@ export function turnAt(plan: StallPlan, step: StallStep, story: StallStory): Sta
           {
             own: lines.askPrice,
             answer: {
-              card: plan.price.card,
+              card: price.card,
               question: {
                 asks: "What does it cost?",
                 options: plan.talk.prices.map(inBaht),
-                right: inBaht(plan.price),
+                right: inBaht(price),
               },
             },
             next: "pay",
@@ -350,11 +379,21 @@ export function isTriedFromMemory({ isFirst, known }: StallPlan, { ways }: Stall
   return !isFirst && ways.some(({ own }) => known.has(own.id));
 }
 
+/** What the drink of the Learner costs this time: a price that fits it, and not the one of the last talk. */
+export function priceOf(
+  { talk, lastBaht, pricePick }: StallPlan,
+  { drink }: StallStory,
+): StallPrice {
+  const fitting = talk.prices.filter(({ baht }) => drink?.baht.includes(baht));
+  const others = fitting.filter(({ baht }) => baht !== lastBaht);
+  return anyOf(others, () => pricePick, talk.prices[0]);
+}
+
 export function inBaht({ baht }: Pick<StallPrice, "baht">): string {
   return `${baht} baht`;
 }
 
-/** What the seller asks at the end follows from what the Learner wished for at the beginning. */
+/** What the seller asks follows from what the Learner wished for: about the sugar right away, and about the rest at the end. */
 function replyTo(
   plan: StallPlan,
   wish: StallWish,
@@ -370,17 +409,13 @@ function replyTo(
   switch (wish) {
     case "lessSweet":
       return {
-        opens: {
-          ...asksAbout(lines.isLessSweet, "Less sugar"),
-          after: "The seller remembers what you said.",
-        },
         goal: "That is what you asked for. Say so.",
         choices: mixed(["right", "notRight", "no"]),
         ways: [
           {
             own: lines.right,
-            answer: { card: lines.hereYouAre, after: "The seller gives you your drink." },
-            next: "thanks",
+            answer: { card: lines.gotIt, after: "The seller makes your drink with less sugar." },
+            next: "price",
           },
         ],
       };

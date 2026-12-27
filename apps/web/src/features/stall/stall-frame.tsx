@@ -7,6 +7,7 @@ import { KeyHint } from "../../stage/stage-controls.tsx";
 import { useStageKeys, type StageKeys } from "../../stage/stage-keys.ts";
 import { unlessDoubleTap } from "../answer-drill/missed-answers.tsx";
 import { DishPicture } from "../food/dish-picture.tsx";
+import { StallPicture } from "./stall-picture.tsx";
 import { pillLook, quietLook } from "../price-drill/price-question-screen.tsx";
 
 export interface StallFrameProps {
@@ -14,6 +15,8 @@ export interface StallFrameProps {
   count?: StallCount | undefined;
   /** The dish whose picture stands over the page: the drink that the Learner ordered. A low page has no room for it. */
   picture?: string | undefined;
+  /** The drinks on the stall, whose picture stands over the page in place of a drink. */
+  stall?: readonly string[] | undefined;
   isWide: boolean;
   /** What the keys do on this page. Escape always leaves. */
   keys?: StageKeys;
@@ -38,6 +41,7 @@ const noKeys: StageKeys = {};
 export function StallFrame({
   count,
   picture,
+  stall,
   isWide,
   keys = noKeys,
   onLeave,
@@ -77,6 +81,12 @@ export function StallFrame({
             <DishPicture
               slug={picture}
               className="mb-4 -ml-2 size-28 max-[374px]:size-28 lg:mb-1 lg:size-20 [@media(height<46rem)]:hidden"
+            />
+          )}
+          {stall !== undefined && (
+            <StallPicture
+              drinks={stall}
+              className="mb-4 size-44 rounded-3xl lg:mb-3 lg:size-32 @max-[16rem]:hidden [@media(height<46rem)]:hidden"
             />
           )}
           {children}

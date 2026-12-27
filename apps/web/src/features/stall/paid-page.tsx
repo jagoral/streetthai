@@ -6,7 +6,7 @@ import { useLateEnter } from "../price-drill/use-late-enter.ts";
 import { PlayGlyph } from "../steps/step-player.tsx";
 import { otherVoice } from "../conversation/conversation-places.ts";
 import { StallButton, StallFrame, StallHeading } from "./stall-frame.tsx";
-import { inBaht, type StallPlan } from "./stall-plan.ts";
+import { inBaht, priceOf, type StallPlan } from "./stall-plan.ts";
 import type { StallRun } from "./stall-run.ts";
 import type { StallPageProps } from "./stall-talk.tsx";
 
@@ -107,16 +107,18 @@ export function PaidPage({
 }
 
 /** What the decisions led to, such as "A Thai iced tea, to go, without a bag, 50 baht, in cash." */
-function bought({ price }: StallPlan, { story: { drink, wish, took, pays } }: StallRun): string {
+function bought(plan: StallPlan, { story }: StallRun): string {
+  const { drink, wish, took, pays } = story;
   const parts = {
+    nothing: [],
     lessSweet: ["less sweet"],
     toGo: ["to go", took === true ? "in a bag" : "without a bag"],
     noBag: [
       "without a bag",
       ...(took === undefined ? [] : [took ? "with a receipt" : "without a receipt"]),
     ],
-  }[wish ?? "toGo"];
-  return `${[drink?.name ?? "A drink", ...parts, inBaht(price), pays ?? "in cash"].join(", ")}.`;
+  }[wish ?? "nothing"];
+  return `${[drink?.name ?? "A drink", ...parts, inBaht(priceOf(plan, story)), pays ?? "in cash"].join(", ")}.`;
 }
 
 function howItWent({ asked, understood }: StallRun): string {

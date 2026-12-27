@@ -56,6 +56,11 @@ export function FindPage({
     <StallFrame
       count={countOf(plan, run)}
       picture={run.story.drink?.slug}
+      stall={
+        heard === undefined || run.step === "reorder"
+          ? plan.talk.drinks.filter((drink) => drink !== run.story.missed).map(({ slug }) => slug)
+          : undefined
+      }
       isWide={isWide}
       onLeave={onLeave}
       keys={{

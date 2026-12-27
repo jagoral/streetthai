@@ -30,6 +30,7 @@ describe("the talk at the drinks stall", () => {
       "It's so hot today!",
       "I'm learning Thai.",
       "I'm here on holiday.",
+      "Yes, I like it.",
       "I'll take it to go, please.",
       "How much is this?",
       "Can I pay by card?",
@@ -47,11 +48,11 @@ describe("the talk at the drinks stall", () => {
       "Less sweet, right?",
       "Would you like a bag?",
       "Would you like a receipt?",
-      "Here you are.",
       "It really is!",
       "You're really good!",
       "Where are you from?",
-      "Your Thai is good already!",
+      "Do you like Thailand?",
+      "I'm so glad!",
       "Sorry, we're out.",
       "I'll speak slower.",
     ]);
@@ -131,7 +132,7 @@ describe("the talk at the drinks stall", () => {
     expect(
       catalogOf({
         mode: "live",
-        checked: ["first-days", "greetings", "street-food", "about-me", "shopping", "sea", "food"],
+        checked: ["first-days", "greetings", "street-food", "shopping", "sea", "food"],
       }).hasStallTalk,
     ).toBe(true);
     expect(catalogOf({ mode: "live", checked: ["first-days", "greetings"] }).hasStallTalk).toBe(
@@ -170,7 +171,8 @@ const replies = {
   "so-hot-today": ["It really is!", "I think it'll rain later."],
   "learning-thai": ["I'll speak slowly.", "You're really good!"],
   "on-holiday": ["Where are you from?", "How many days have you been here?"],
-  "here-a-week": ["Do you like it here?", "Your Thai is good already!"],
+  "three-days": ["You speak really well!", "Do you like Thailand?"],
+  "yes-i-like-it": ["Thank you!", "I'm so glad!"],
   "have-sunscreen": ["Yes, over here.", "Sorry, we're out."],
   "take-two": ["Same colour?", "Would you like a bag?"],
 } as const;
@@ -189,6 +191,8 @@ function catalogOf({ checked = [], mode = "user-testing", ...setup }: Setup = {}
         "learning-thai",
         "so-hot-today",
         "on-holiday",
+        "three-days",
+        "yes-i-like-it",
       ],
     ],
     [
@@ -205,7 +209,6 @@ function catalogOf({ checked = [], mode = "user-testing", ...setup }: Setup = {}
       ],
     ],
     ["street-food", ["same-again"]],
-    ["about-me", ["here-a-week"]],
     ["shopping", ["take-two", "have-sunscreen"]],
     ["sea", ["one-mat"]],
     ["food", []],
