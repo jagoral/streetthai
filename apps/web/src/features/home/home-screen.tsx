@@ -1,10 +1,9 @@
 import type { TopicSummary, Voice } from "@streetthai/content";
 import { Link, linkOptions, useHydrated } from "@tanstack/react-router";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { hiddenForPlace } from "../../components/device-marks.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import { openerIn, type FocusReturn, useOpener } from "../../lib/focus-return.ts";
-import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import { carryChange } from "../../lib/screen-change.ts";
 import { cn } from "../../lib/utils.ts";
 import type { SceneSeen, StageMemory } from "../../stage/stage-memory.ts";
@@ -139,21 +138,9 @@ function SceneOnHome({
     },
     [openerRef],
   );
-  const [isRowHidden, setRowHidden] = useState(false);
-  const path = useRef<HTMLDivElement>(null);
-  const leavesFrom = useGlide(path, isRowHidden);
   useEffect(() => focusReturn.returnElsewhere("home", start.current), [focusReturn]);
 
-  const soundsRow = !isRepeat && (
-    <SoundsRow
-      mark={soundsMark}
-      start={start}
-      onHide={() => {
-        leavesFrom();
-        setRowHidden(true);
-      }}
-    />
-  );
+  const soundsRow = !isRepeat && <SoundsRow mark={soundsMark} start={start} />;
 
   return (
     <section
@@ -239,7 +226,7 @@ function SceneOnHome({
           {`${oldPhrases > 0 ? ". " : ""}${lead}: ${phrase.meaning} ${index + 1} of ${scene.phrases.length}.${count}`}
         </span>
       </p>
-      <div ref={path} className="flex flex-1 flex-col">
+      <div className="flex flex-1 flex-col">
         <ScenePath
           scene={scene}
           voice={voice}
@@ -256,9 +243,6 @@ function SceneOnHome({
       )}
       <div className="contents sideways:flex sideways:shrink-0 sideways:items-stretch sideways:gap-3 sideways:[&>*]:mb-0 sideways:[&>*]:flex-1">
         {soundsRow}
-        <p role="status" className="sr-only">
-          {isRowHidden && "You can find it in Help."}
-        </p>
         <Link
           {...(oldPhrases > 0
             ? linkOptions({ to: "/earlier" })
@@ -293,28 +277,3 @@ const noteLook = {
 function sceneName({ topic, scene }: NextPhrase): string {
   return `${topic.id}/${scene.id}`;
 }
-
-/**
- * Lets the path glide and grow into the room of the row under it when that row goes. Call the returned
- * function while the row is still there.
- */
-function useGlide(path: RefObject<HTMLElement | null>, isRowHidden: boolean): () => void {
-  const before = useRef<number>(undefined);
-  useLayoutEffect(() => {
-    const { current: element } = path;
-    if (!isRowHidden || element === null || before.current === undefined) return;
-    if (prefersReducedMotion()) return;
-    const freed = heightOf(element) - before.current;
-    element.animate([{ paddingBottom: `${freed}px` }, { paddingBottom: "0px" }], glide);
-  }, [isRowHidden, path]);
-  return () => {
-    before.current = path.current === null ? undefined : heightOf(path.current);
-  };
-}
-
-function heightOf(element: Element): number {
-  return element.getBoundingClientRect().height;
-}
-
-/** The curve `--ease-settle`. */
-const glide = { duration: 200, easing: "cubic-bezier(0.23, 1, 0.32, 1)" };

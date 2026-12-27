@@ -14,7 +14,7 @@ import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { keepFocus } from "../../stage/stage-keys.ts";
 import { plainText, type CopyPart, type WordLabel } from "./sound-screens.ts";
 import type { SaidWord } from "./use-sounds.ts";
-import { vowelHelp } from "./vowel-help.ts";
+import { helpWith } from "./vowel-help.ts";
 
 export interface SoundWordProps {
   word: WordCard;
@@ -113,7 +113,7 @@ export function SoundWord({
               className={cn("text-pretty text-muted-foreground", helpClassName)}
             >
               <span className="mr-1.5 font-sound font-semibold text-foreground">{label.vowel}</span>
-              {vowelHelp[label.vowel]}
+              {helpWith(label.vowel)}
             </p>
           )}
         </div>
@@ -161,7 +161,7 @@ function spokenWord(word: WordCard, { line }: SaidWord, label: WordLabel | undef
   const tones = line.syllables.map(({ tone }) => tone).join(", ");
   const meaning =
     label === undefined || label.before !== undefined ? word.meaning : plainText(label.parts);
-  const help = label?.vowel && `${label.vowel}: ${vowelHelp[label.vowel]}`;
+  const help = label?.vowel && `${label.vowel}: ${helpWith(label.vowel)}`;
   return [spelling, label?.spoken, `${tones} tone`, meaning, help]
     .filter((part) => part !== undefined)
     .join(", ");

@@ -1,3 +1,4 @@
+import { helpTitle } from "./help-title.ts";
 import { paddleBuyerPortalUrl, supportEmail } from "../../legal/refund.ts";
 import { cn } from "../../lib/utils.ts";
 import { SettingsDesktop, type SettingsListProps } from "./settings-desktop.tsx";
@@ -18,7 +19,7 @@ import {
 export function HelpStage(list: SettingsListProps) {
   return (
     <SettingsDesktop open="help" isStatic {...list}>
-      <SettingsTitle>Help and legal</SettingsTitle>
+      <SettingsTitle>{helpTitle}</SettingsTitle>
       <div className="flex flex-col gap-4 pt-6 snug:pt-7 roomy:pt-8 grand:pt-9">
         <SoundsCard />
         <ConversationCard />
