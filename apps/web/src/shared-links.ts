@@ -19,8 +19,8 @@ export const sharePicture = { file: "share-picture.png", width: 1200, height: 63
  */
 export function sharedLinks({
   topics,
-  dishes,
-}: Pick<ContentCatalog, "topics" | "dishes">): readonly SharedLink[] {
+  dishCount,
+}: Pick<ContentCatalog, "topics" | "dishCount">): readonly SharedLink[] {
   const { first, freePhrases } = landingPhrases({ topics });
   const landing = {
     route: "/",
@@ -34,7 +34,7 @@ export function sharedLinks({
   };
   return [
     ...(first === undefined ? [] : [landing]),
-    ...(dishes.length === 0 ? [] : [food]),
+    ...(dishCount === 0 ? [] : [food]),
     ...topics.flatMap(({ id, title, canSay }) =>
       canSay === undefined ? [] : [{ route: `/topics/${id}`, title, text: canSay }],
     ),

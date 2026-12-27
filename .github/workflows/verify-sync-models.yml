@@ -1,0 +1,91 @@
+name: Verify sync models
+
+# The models read no code of the app, so they run only when the rules of the sync or the models change.
+on:
+  pull_request:
+    paths:
+      - specs/tla/SavedSync.*
+      - specs/tla/AccountAreas.*
+      - tools/tla/**
+      - packages/progress/**
+      - .github/workflows/verify-sync-models.yml
+  push:
+    branches: [main]
+    paths:
+      - specs/tla/SavedSync.*
+      - specs/tla/AccountAreas.*
+      - tools/tla/**
+      - packages/progress/**
+      - .github/workflows/verify-sync-models.yml
+
+concurrency:
+  group: verify-sync-models-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  rules:
+    name: Rules taken out, ${{ matrix.model }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [SavedSync, AccountAreas]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/streetthai/tla
+          key: tla-${{ runner.os }}-${{ hashFiles('tools/tla/ensure-tla-jar.ts') }}
+      - run: bun install --frozen-lockfile
+      - run: bun tools/tla/check-rules.ts specs/tla/${{ matrix.model }}.tla
+
+  wide:
+    name: Larger bounds, ${{ matrix.model }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [SavedSync, AccountAreas]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/streetthai/tla
+          key: tla-${{ runner.os }}-${{ hashFiles('tools/tla/ensure-tla-jar.ts') }}
+      - run: bun install --frozen-lockfile
+      - run: bun tools/tla/check-rules.ts specs/tla/${{ matrix.model }}.tla --wide

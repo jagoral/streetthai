@@ -1,49 +1,33 @@
-/* The rest of the row after the Thai word. Rows whose words stand above each other have none. */
-.moving-picture-room {
-  display: none;
+/* The part of a row that is open. It begins in the room that the word above it left. */
+.open-word {
   position: relative;
-  container-type: inline-size;
-}
+  margin: -24px -16px 0;
+  padding-bottom: 10px;
+  pointer-events: none;
 
-@container (min-width: 264px) {
-  .word-lanes-beside:not(.word-lanes-swatch):has(.moving-picture-room) {
-    grid-template-columns: 104px fit-content(100%) minmax(0, 1fr);
-
-    & > .moving-picture-room {
-      display: block;
-      grid-column: 3;
-      grid-row: 1 / span 2;
-      align-self: stretch;
-    }
+  @media (min-width: 1024px) {
+    margin-top: -12px;
   }
 }
 
-@container (min-width: 342px) {
-  .word-lanes-beside:not(.word-lanes-swatch):has(.moving-picture-room) {
-    grid-template-columns: 124px fit-content(100%) minmax(0, 1fr);
-  }
+.open-word-thai {
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin: 10px 16px 0;
+  transform-origin: top left;
 }
 
-/* `--voice-at` and `--voice-for` say when the voice is heard. A step moves with it and comes to rest after it.
-   It reaches to the edges of the white ground, cuts off what does not fit, and needs room to be readable. */
+/* The open row must fit between the head and the foot of a low window.
+   `--voice-at` and `--voice-for` say when the voice is heard. A step moves with it and comes to rest after it. */
 .moving-picture {
   --voice-at: 160ms;
   --voice-for: 450ms;
-  display: none;
-  position: absolute;
-  inset: -8px -16px -3px auto;
-  width: min(100% + 16px, 166px);
+  position: relative;
   overflow: hidden;
+  width: min(100%, 58vh);
+  margin-inline: auto;
+  aspect-ratio: 166 / 86;
   border-radius: 20px;
-  mask-image: linear-gradient(to right, transparent, #000 6%);
-
-  @media (min-width: 1024px) {
-    bottom: 3px;
-  }
-
-  @container (min-width: 110px) {
-    display: block;
-  }
 }
 
 .moving-drawing {
@@ -107,5 +91,36 @@
 
   to {
     transform: rotate(18deg);
+  }
+}
+
+/* A word that has the whole screen. The picture leaves room for the word, the head and the buttons. */
+.stage-word {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  outline-offset: -6px;
+  touch-action: manipulation;
+  transition: opacity 140ms linear;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  & .moving-picture {
+    width: min(100%, max(14rem, (100dvh - 26rem) * 1.93));
+    border-radius: 0;
+
+    @media (min-width: 640px) {
+      border-radius: 28px;
+    }
+  }
+
+  & .tone-line {
+    width: 100%;
+    justify-content: center;
   }
 }

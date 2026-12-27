@@ -8,7 +8,7 @@ import { slot } from "./ball-ride-harness.tsx";
 import { buildUpCatalog, meantReplyCatalog } from "./build-up-library.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import { courseUpTo, learnedToday } from "./home-source.ts";
-import { boxOf, expectOnTop } from "./screen-checks.ts";
+import { boxOf, expectOnTop, textBoxOf } from "./screen-checks.ts";
 
 const content = buildUpCatalog;
 
@@ -239,7 +239,7 @@ test("a sentence that was built has its tick in the Topic, and Home counts it an
   await app.router.navigate({ to: "/topics/$id", params: { id: "first-days" } });
   await expect.element(row).toBeVisible();
   await app.router.navigate({ to: "/phrases/build/$id", params: { id: "can" }, hash: "4" });
-  await expect.element(page.getByText(/^The sentence is complete/)).toBeVisible();
+  await expect.element(page.getByText(/^After a verb, /)).toBeVisible();
   await app.router.navigate({ to: "/topics/$id", params: { id: "first-days" } });
   await expect.element(ticked).toBeVisible();
   expect(await homeText()).toBe(
@@ -250,12 +250,15 @@ test("a sentence that was built has its tick in the Topic, and Home counts it an
 });
 
 test("after the last step Next says which new phrase comes, and opens it", async () => {
+  await page.viewport(390, 844);
   const local = opened(...ids.filter((id) => id !== "less-sweet"));
   const app = await mountApp("/phrases/build/can#4", { content, local });
-  const end = page.getByText(/^The sentence is complete\./);
+  const end = page.getByText(/^After a verb, /);
   await expect
     .element(end)
-    .toHaveTextContent("The sentence is complete. Next: “Less sweet, please”");
+    .toHaveTextContent(
+      "After a verb, dâai is “can”, dâai mái is “can I?”, and mâi dâai is “cannot”. Next: “Less sweet, please”",
+    );
   await page.getByRole("button", { name: "Next phrase" }).click();
   await expect.poll(app.address).toBe("/phrases/less-sweet");
 });
@@ -263,9 +266,7 @@ test("after the last step Next says which new phrase comes, and opens it", async
 test.each([390, 1280])("at %i px Next is Done when no phrase is new", async (width) => {
   await page.viewport(width, 844);
   const app = await mountApp("/phrases/build/can#4", { content, local: opened(...ids) });
-  await expect
-    .element(page.getByText("The sentence is complete. This Topic is finished."))
-    .toBeVisible();
+  await expect.element(page.getByText(/^After a verb, .* This Topic is finished\.$/)).toBeVisible();
   await page.getByRole("button", { name: /^Done/ }).click();
   await expect.poll(app.address).toBe("/topics/first-days");
 });
@@ -431,24 +432,51 @@ function click(element: Element): void {
 }
 
 test.each([
-  { width: 390, says: "The sentence is complete. Next: “How much is this?”" },
-  { width: 1024, says: "The sentence is complete." },
-  { width: 1200, says: "The sentence is complete." },
-  { width: 1280, says: "The sentence is complete. Next: “How much is this?”" },
-])("at $width px the last step says: $says", async ({ width, says }) => {
+  { width: 390, next: " Next: “How much is this?”" },
+  { width: 1024, next: "" },
+  { width: 1200, next: "" },
+  { width: 1280, next: "" },
+  { width: 1440, next: " Next: “How much is this?”" },
+])("at $width px the last step says how Thai asks, and:$next", async ({ width, next }) => {
   await page.viewport(width, 844);
   await mountApp("/phrases/build/can#4", { content });
-  const ends = page.getByText(says, { exact: true });
+  const ends = page.getByText(/^After a verb, /);
   await expect.element(ends).toBeVisible();
   const play = page.getByRole("button", { name: "Play", exact: true }).element();
   const { height } = ends.element().getBoundingClientRect();
   expect(height).toBeLessThan(play.getBoundingClientRect().height);
+  const shown = ends.element();
+  const innerText = shown instanceof HTMLElement ? shown.innerText : "";
+  const title = page.getByRole("heading", { name: "Can I pay by scanning a QR code?" }).element();
+  const word = page.getByText("jàai", { exact: true }).first().element();
+  for (const near of [title, word]) {
+    const [box, sentence] = [textBoxOf(near), textBoxOf(shown)];
+    const isApart = box.right <= sentence.left || box.bottom <= sentence.top;
+    expect(isApart || sentence.bottom <= box.top || sentence.right <= box.left).toBe(true);
+  }
+  expect(innerText.replaceAll(/\s+/gu, " ")).toBe(
+    `After a verb, dâai is “can”, dâai mái is “can I?”, and mâi dâai is “cannot”.${next}`,
+  );
+});
+
+test("a Build-up that shows no way of asking says that its sentence is complete", async () => {
+  await mountApp("/phrases/build/go#3", { content });
+  await expect.element(page.getByText(/^The sentence is complete\./)).toBeVisible();
+});
+
+test("on a small phone the way of asking leaves out what is next, and no sound breaks in two", async () => {
+  await page.viewport(320, 568);
+  await mountApp("/phrases/build/can#4", { content });
+  await expect.element(page.getByText(/^After a verb, /)).toBeVisible();
+  await expect.element(page.getByText(/^Next: /)).not.toBeVisible();
+  const sounds = document.querySelectorAll('[data-slot="end-line"] .font-sound');
+  expect([...sounds].map((sound) => sound.getClientRects().length)).toEqual([1, 1, 1]);
 });
 
 test("before the last step nobody sees or hears that the sentence is complete", async () => {
   await mountApp("/phrases/build/can#3", { content });
   await expect.element(page.getByRole("button", { name: /^Next/ }).first()).toBeVisible();
-  await expect.element(page.getByText(/^The sentence is complete/)).not.toBeVisible();
+  await expect.element(page.getByText(/^After a verb, /)).not.toBeVisible();
 });
 
 describe.each([
@@ -491,20 +519,20 @@ test.each([
   [360, 640],
   [375, 667],
 ])(
-  "at %i x %i “The sentence is complete.” stands clear of the player and its soft edge",
+  "at %i x %i the way of asking stands clear of the player and its soft edge",
   async (width, height) => {
     await page.viewport(width, height);
     await mountApp("/phrases/build/can#4", { content });
-    const ends = page.getByText(/^The sentence is complete\./);
+    const ends = page.getByText(/^After a verb, /);
     await expect.element(ends).toBeVisible();
     const player = document.querySelector('[data-slot="screen-footer"]');
     const edge = document.querySelector('[data-slot="scroll-fade"]') ?? player;
     const replies = page.getByRole("group", { name: "What they may say back" }).element();
-    const underSentence = page
-      .getByText(/^Next: “How much is this\?”$/)
-      .element()
-      .getBoundingClientRect();
-    expect(underSentence.top).toBeLessThanOrEqual(edge?.getBoundingClientRect().top ?? 0);
-    expect(underSentence.bottom).toBeLessThanOrEqual(replies.getBoundingClientRect().top);
+    const [first, last] = ["dâai", "mâi dâai"].map((sound) =>
+      ends.getByText(sound, { exact: true }).element().getBoundingClientRect(),
+    );
+    expect(first?.bottom).toBeLessThanOrEqual(edge?.getBoundingClientRect().top ?? 0);
+    expect(last?.top).toBeLessThanOrEqual(edge?.getBoundingClientRect().top ?? 0);
+    expect(last?.bottom).toBeLessThanOrEqual(replies.getBoundingClientRect().top);
   },
 );

@@ -106,10 +106,9 @@ const phraseInTopicPage = /<li data-slot="phrase-row".*?<\/li>|<li><a data-pract
 /** The cards that the page hands to the app. */
 const cardsInTopicPage = /cards:(?:\$R\[\d+\]=)?\[.*?(?=<\/script>)/gs;
 
-const { phrases, topics, wordSets, hasSoundIntro, fullerVersion, getPhrase } = createContentCatalog(
-  "internal",
-  committedLibrary,
-);
+const { phrases, topics, wordSets, hasSoundIntro, fullerVersion, getPhrase, loadLists } =
+  createContentCatalog("internal", committedLibrary);
+const { wordSets: wholeSets } = await loadLists();
 const buildUps = topics.flatMap(({ scenes }) => scenes.flatMap((scene) => scene.buildUps));
 const pages = phrases.map(({ id, access }) => {
   const route = `phrases/${id}`;
@@ -172,7 +171,7 @@ test("the page of a paid Topic has its text and no Sound Spelling, and no Topic 
 });
 
 test("the page of a paid Word Set has its English words and no Sound Spelling", () => {
-  const problems = wordSets
+  const problems = wholeSets
     .filter(({ access }) => access === "pass")
     .filter(({ id, words }) => {
       const html = builtFile(`phrases/words/${id}`).toString("utf8").replaceAll("&#x27;", "'");

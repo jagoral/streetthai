@@ -67,10 +67,10 @@ export function TopicsTab({
   const endedAt = access?.passEndedAt ?? null;
   const [text, setText] = useState(() => source?.memory.findText.phrases ?? "");
   const canFind = source !== undefined && sets.length >= manySets;
-  const loaded = useFinder(canFind);
+  const loaded = useFinder(canFind ? source.content : undefined);
   const hasField = canFind && loaded !== "failed";
   const finder = hasField ? loaded : undefined;
-  const found = hasField ? finder?.findWords({ sets, ...source.content }, text) : undefined;
+  const found = hasField ? finder?.find(text) : undefined;
   return (
     <AppShell
       title="Phrases"

@@ -541,7 +541,7 @@
       "id": "whats-your-name",
       "status": "generated",
       "meaning": "What's your name?",
-      "tip": "With someone older, say your own name first and then ask.",
+      "tip": "À-rai, what, stands where the name will stand in the answer. With someone older, say your own name first and then ask.",
       "lines": {
         "male": {
           "thai": "ชื่ออะไรครับ",

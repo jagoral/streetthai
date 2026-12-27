@@ -6,12 +6,8 @@ import { extraDishWords, extraSetWords, extraWords } from "../src/features/words
 import { foods, isPlainlyNoFood, namesFood } from "../src/features/words/foods.ts";
 import { findWords, isNothing } from "../src/features/words/find-words.ts";
 
-const {
-  wordSets: sets,
-  phrases,
-  topics,
-  dishes,
-} = createContentCatalog("internal", committedLibrary);
+const { phrases, topics, loadLists } = createContentCatalog("internal", committedLibrary);
+const { wordSets: sets, dishes } = await loadLists();
 
 /** What beginners type, most of it from the learner tests, and the phrase that has to come first. */
 const searches: readonly (readonly [typed: string, phraseId: string])[] = [

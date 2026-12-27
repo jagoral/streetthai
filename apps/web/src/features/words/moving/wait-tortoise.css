@@ -1,0 +1,71 @@
+[data-picture="word-do-wait"] {
+  .wait-hour,
+  .wait-minute {
+    transform-origin: 34px -62px;
+  }
+
+  [data-step="1"] {
+    & .wait-hour {
+      transform: rotate(60deg);
+    }
+
+    & .wait-minute {
+      transform: rotate(720deg);
+    }
+  }
+
+  [data-step="2"] {
+    & .wait-hour {
+      transform: rotate(150deg);
+    }
+
+    & .wait-minute {
+      transform: rotate(1800deg);
+    }
+  }
+
+  .wait-flower {
+    transform-origin: 56px -5px;
+    transform: scale(0);
+  }
+
+  [data-step="2"] .wait-flower {
+    transform: none;
+  }
+
+  .tortoise-head {
+    transform-origin: 16px -12px;
+  }
+
+  .tortoise-eye {
+    transform-origin: 33px -21px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :is([data-step="1"], [data-step="2"]):not([data-next]) {
+      & .wait-hour,
+      & .wait-minute {
+        transition: transform 2200ms linear var(--voice-at);
+      }
+
+      & .wait-flower {
+        transition: transform 1500ms var(--ease-settle) calc(var(--voice-at) + 500ms);
+      }
+
+      & .tortoise-head {
+        animation: wait-look 1100ms ease-in-out calc(var(--voice-at) + 300ms) 2;
+      }
+
+      & .tortoise-eye {
+        animation: moving-blink 240ms linear calc(var(--voice-at) + 900ms) 2;
+      }
+    }
+  }
+}
+
+@keyframes wait-look {
+  40%,
+  60% {
+    transform: translateX(3px) rotate(-8deg);
+  }
+}

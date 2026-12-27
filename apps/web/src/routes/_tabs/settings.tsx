@@ -5,7 +5,7 @@ import { pageTitle } from "../../lib/page-title.ts";
 
 export const Route = createFileRoute("/_tabs/settings")({
   ssr: false,
-  loader: ({ context }) => loadSampleCard(context.content, "not-spicy"),
+  loader: ({ context }) => loadSampleCard(context.content),
   head: () => pageTitle("Settings"),
   component: SettingsPage,
 });

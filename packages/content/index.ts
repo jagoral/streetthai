@@ -30,14 +30,6 @@ export {
   type DishTaste,
   type OrderChangeId,
 } from "./lib/data/dish-tastes.ts";
-export {
-  dishMeats,
-  dishOrders,
-  type DishChoice,
-  type DishMeat,
-  type DishOrder,
-  type DishOrders,
-} from "./lib/data/dish-orders.ts";
 export { freeTopics } from "./lib/data/free-topics.ts";
 export { setsOfPairs, wordGroups, type WordGroup } from "./lib/data/word-groups.ts";
 export {
@@ -47,6 +39,7 @@ export {
   type BuildUpSummary,
   type ContentCatalog,
   type DishSummary,
+  type LibraryLists,
   type LoadedBuildUp,
   type LoadedTopic,
   type PhraseSummary,
@@ -55,18 +48,16 @@ export {
   type StepCard,
   type TopicPhrase,
   type TopicSummary,
+  type WholeWordSet,
   type WordSetSummary,
   type WordSummary,
 } from "./lib/loader.ts";
 export { particleScript } from "./lib/data/particles.ts";
 export type { PackEntry, PackLibrary } from "./lib/packs.ts";
-export {
-  indexOf,
-  type LibraryIndex,
-  type SpecialLetter,
-  type Stroke,
-} from "./lib/library-index.ts";
+export { indexOf, type LibraryIndex, type Stroke } from "./lib/library-index.ts";
+export type { SpecialLetter } from "./lib/library-lists.ts";
 export type { OrderChange } from "./lib/order-lines.ts";
+export type { VerbUse } from "./lib/verb-lines.ts";
 export { lineWords, matchWords, type LineWord, type WordedLine } from "./lib/line-words.ts";
 export { parseStudioPack, StudioPackError } from "./lib/parse/studio-pack.ts";
 export { phraseGate, type PaidAccess, type PhraseGate } from "./lib/phrase-gate.ts";

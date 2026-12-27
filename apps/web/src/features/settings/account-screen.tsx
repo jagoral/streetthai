@@ -7,6 +7,7 @@ import { useLearnerSession } from "../../billing/use-entitlement.ts";
 import { actionClassName } from "../../components/action-class.ts";
 import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.ts";
 import { supportEmail } from "../../legal/refund.ts";
+import { leaveArea } from "../../lib/area-owners.ts";
 import { cn } from "../../lib/utils.ts";
 import { accountKeeps } from "../account/sign-in-copy.ts";
 import { SettingsExternalRow, SettingsLegalRow } from "./settings-row.tsx";
@@ -70,14 +71,25 @@ function Account({ connection, billingApi, clock }: AccountScreenProps) {
   );
 }
 
-/** Signs out at once, and tells the server without waiting for it. */
+/**
+ * Signs out at once, and tells the server without waiting for it. In a shared browser the next person starts
+ * empty: the app loads anew in another area.
+ */
 export async function signOut(
   billingApi: BillingApiClient,
   db: StreetThaiDb,
   clock: Clock,
 ): Promise<void> {
+  const { session, sharedBrowser } = billingApi;
+  const signedIn = session.read();
+  if (sharedBrowser !== undefined && signedIn !== null) {
+    await runBestEffort(() => leaveArea(sharedBrowser, signedIn));
+    void runBestEffort(() => billingApi.signOut());
+    sharedBrowser.loadAnew("/");
+    return;
+  }
   const request = runBestEffort(() => billingApi.signOut());
-  billingApi.session.write(null);
+  session.write(null);
   await runBestEffort(() => db.clearEntitlement(clock.now()));
   await request;
 }

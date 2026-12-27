@@ -12799,6 +12799,169 @@
     ],
     "date": "2026-12-25"
   },
+  "use-awake-yet": {
+    "textHash": "19450741fd33cf7605f6e9571f1357f79c68ab1760efffeb22a479ccd20f5429",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "Brevity: between friends, and above all in a message, people commonly drop the word for or and say only wake up plus not yet. That shorter question is just as friendly with the polite particle. The full form is also correct and natural."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 1,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "use-can-i-walk-there": {
+    "textHash": "9d4d0bc98865661f7de0e504269ba2f077d7f3b95fe64db78e97607ccc1c0fdc",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "use-cant-walk-there": {
+    "textHash": "c5d7d078524369cbf90c14a52dea95d91a8fee8f8f52462d114ceea14a3b89b7",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "use-dont-drink": {
+    "textHash": "b671c4daca9432a1e1bfa0c39ac19ba4a55e033fff1cb8516eeea0602180d549",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "use-getting-up-tomorrow": {
+    "textHash": "50f84f7b3fec90ea3ba31f3a2bc820431f2ad9583dd9931f835da125c64fe097",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "use-just-woke-up": {
+    "textHash": "2b20e415122201c46b46cc52f4eecac6854e79a129895e24dc082addf418c51d",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "use-long-wait": {
+    "textHash": "67bacbf325a0dc0b21b794edbadff293799d2be5e5e4a67443494f3252b33943",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
   "use-meter": {
     "textHash": "d097ef5c84314591df9c42a60c6a4cf3eaf6cac2d1c934370912d2773a7ce080",
     "verdict": "approve",
@@ -12824,6 +12987,52 @@
       "Street reader (Claude Sonnet 5.6)"
     ],
     "date": "2026-12-25"
+  },
+  "use-off-to-bed": {
+    "textHash": "0e18dc2ad3821bae22deefcd687707cae0f3671cf62e99ec9eabf9c15644fec8",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "use-slept-little": {
+    "textHash": "0d1dd7abc084f07d2944a9179fb6d34b86f9b9f86f7836baa63018745ce19392",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
   },
   "vegetarian": {
     "textHash": "425b6619d562fb7daa62329202acad475cda9ce9858082d267014e7801065dd3",
@@ -13609,17 +13818,15 @@
     "date": "2026-12-25"
   },
   "whats-your-name": {
-    "textHash": "b36631836637a645e79e607a868c31319e3963e545e67a8f205dd9253022f918",
+    "textHash": "b43951a658b02f215f848a3c4bf205ead0a36dfdc6e760795f5cb87ab9ce059b",
     "verdict": "approve",
-    "risk": "medium",
-    "reasons": [
-      "The learner wants a warm question for a new neighbour. The bare question is polite and very common, but it can sound a little direct as a first question to a stranger, above all an older one. A softening question word before the polite particle makes it friendlier. The tip helps only with older people."
-    ],
+    "risk": "low",
+    "reasons": [],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
       "wordOrder": 2,
-      "register": 1,
+      "register": 2,
       "brevity": 2,
       "replies": 2,
       "consistency": 2
@@ -13631,7 +13838,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   "when-boat-back": {
     "textHash": "7127cfe885e65f81f6e203b9a9fc55e64a601ec11e47edf98e851d5c923cadfd",

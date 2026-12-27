@@ -54,7 +54,7 @@ export const greetings: MapTopic = {
           meaning: "What's your name?",
           intent:
             "Ask a new neighbour's name in a warm, everyday way. Nicknames are what people give.",
-          hint: "Keep the line, the tip and the Word Meanings. The nickname in both replies is Bee, bii, which men and women both have.",
+          hint: "Keep the line and the Word Meanings. The tip, in exactly these words: À-rai, what, stands where the name will stand in the answer. With someone older, say your own name first and then ask. The nickname in both replies is Bee, bii, which men and women both have.",
           sentence: "question",
           to: "neighbour",
           verbs: [],

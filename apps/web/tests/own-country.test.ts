@@ -13,6 +13,7 @@ import { wordsOfPhrase } from "../src/features/words/phrase-words.ts";
 
 const library = createContentCatalog("user-testing", committedLibrary);
 const lines = (await library.loadTopic(conversationTopic))?.words ?? [];
+const countries = (await library.loadLists()).wordSets.find(({ id }) => id === "countries");
 const recorded = [...conversationCountries, ...moreConversationCountries].filter((id) =>
   lines.some((line) => line.id === id),
 );
@@ -25,7 +26,7 @@ test("every country with a recorded line takes the place of the UK, with its sou
     const card = await own.getPhrase("from-uk");
     expect(card).toMatchObject({ id: "from-uk", meaning: line?.meaning, lines: line?.lines });
     expect(card?.replyVariants).toEqual(example?.replyVariants);
-    expect(card?.tip).toBe(library.wordSets.find(({ id }) => id === "countries")?.note);
+    expect(card?.tip).toBe(countries?.note);
     for (const voice of voices) {
       const { clip, wordMeanings } = card?.lines[voice] ?? {};
       expect(clip?.url).toContain(country);
@@ -72,10 +73,16 @@ test("another choice takes the place of the first one, and the UK brings the lib
   expect(contentWithCountry(spain, undefined)).toBe(library);
 });
 
-test("the Countries behind the card end on the own country, and the row does not speak of the UK", () => {
+test("the Countries behind the card end on the own country, and the row does not speak of the UK", async () => {
   const own = contentWithCountry(library, "from-canada");
   const way = wordsOfPhrase(own, "from-uk");
   expect(way?.label).toBe("To name another country");
-  expect(way?.set).toMatchObject({ id: "countries", saidWordId: "word-canada" });
+  expect(way?.set).toMatchObject({ id: "countries" });
+  const { wordSets } = await own.loadLists();
+  expect(wordSets.find(({ id }) => id === "countries")).toMatchObject({
+    saidWordId: "word-canada",
+    phrase: { meaning: "I'm from Canada." },
+  });
+  expect(own.peekLists()?.wordSets).toBe(wordSets);
   expect(way?.set.phrase.meaning).toBe("I'm from Canada.");
 });

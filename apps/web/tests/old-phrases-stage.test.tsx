@@ -16,7 +16,7 @@ test("on a laptop they stand on Home itself, and after the last one Home stands 
   expect(isHidden()).toBe(true);
   expect(spoken()).not.toMatch(/[\u0E00-\u0E7F]| tone/);
   await expect
-    .element(page.getByRole("button", { name: "I didn't remember it" }))
+    .element(page.getByRole("button", { name: "I forgot it. Show it again another day" }))
     .not.toBeInTheDocument();
   const main = page.getByRole("main").element();
   expect(main.scrollHeight).toBeLessThanOrEqual(main.clientHeight);
@@ -32,9 +32,11 @@ test("on a laptop they stand on Home itself, and after the last one Home stands 
   await expect.poll(() => app.audio.started).toHaveLength(1);
   await expect.poll(isHidden).toBe(false);
   expect(spoken()).toMatch(/[\u0E00-\u0E7F].*low tone/s);
-  await expect.element(page.getByRole("button", { name: "I didn't remember it" })).toBeVisible();
+  await expect
+    .element(page.getByRole("button", { name: "I forgot it. Show it again another day" }))
+    .toBeVisible();
 
-  const missed = page.getByRole("button", { name: "I didn't remember it" });
+  const missed = page.getByRole("button", { name: "I forgot it. Show it again another day" });
   expect(missed.element().getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
   expect(buttonsBelow()).toEqual(["Slower", "Next phrase"]);
   await page.getByRole("button", { name: "Save phrase" }).click();
@@ -63,12 +65,15 @@ test("New phrases leaves them at once, and their own address leads to Home on a 
   await expect.element(page.getByText("2 of 5 phrases done")).toBeVisible();
 });
 
-test("after the last new phrase the others stand there, and then Home stands at the next Scene", async () => {
-  const app = await openHome(course.slice(0, 9));
+test("after the last new phrase the others stand there, then the day is done, and a press leads to the next Scene", async () => {
+  const app = await openHome(course.slice(0, 7));
   await page.getByRole("button", { name: "New phrases" }).click();
+  await goOnFrom(course[7]);
+  await goOnFrom(course[8]);
+  const heard = app.audio.started.length;
   const old = page.getByRole("button", { name: "Phrases from earlier days" });
   await expect.element(old).toBeVisible();
-  await expect.element(page.getByRole("button", { name: "New phrases" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "New phrases" })).not.toBeInTheDocument();
   const main = page.getByRole("main").element();
   expect(main.scrollWidth).toBeLessThanOrEqual(main.clientWidth);
   const row = document.querySelector('[aria-label="Player"]')?.parentElement;
@@ -79,12 +84,46 @@ test("after the last new phrase the others stand there, and then Home stands at 
   expect(isHidden()).toBe(true);
   await page.getByRole("button", { name: "Next phrase" }).click();
   await expect.element(trail(2)).toBeInTheDocument();
-  await page.getByRole("button", { name: "New phrases" }).click();
+  await page.getByRole("button", { name: "Finish" }).click();
+  const done = page.getByRole("heading", { level: 2, name: "That is all for today" });
+  await expect.element(done).toHaveFocus();
+  await expect.element(page.getByText("Today The Scene snack")).toBeVisible();
+  const end = page.getByRole("main").element();
+  expect(end.scrollHeight).toBeLessThanOrEqual(end.clientHeight);
+  expectNoHorizontalOverflow(end);
+  expect(app.audio.started).toHaveLength(heard);
+  await page.getByRole("button", { name: "Go on to “The Scene way”" }).click();
   await expect
     .element(page.getByRole("heading", { level: 2, name: "I'm learning Thai." }))
     .toBeVisible();
   await expect.element(page.getByRole("button", { name: "Next phrase" })).toBeVisible();
   expect(app.address()).toBe("/");
+});
+
+test("with few old phrases Finish stands on the last new one, and the Scene leads to its list", async () => {
+  const app = await openHome(course.slice(0, 2));
+  await page.getByRole("button", { name: "New phrases" }).click();
+  await goOnFrom(course[2]);
+  await goOnFrom(course[3]);
+  const finish = page.getByRole("button", { name: "Finish" });
+  await expect.element(finish).toBeVisible();
+  await expect.poll(() => app.audio.started).toHaveLength(2);
+  app.audio.setClipTime({ position: 0.4, length: 1 });
+  app.audio.finish();
+  await expect.element(finish).toBeVisible();
+  await userEvent.keyboard("{ArrowRight}");
+  await expect
+    .element(page.getByRole("heading", { level: 2, name: "That is all for today" }))
+    .toHaveFocus();
+  await page.getByRole("link", { name: "Today The Scene breakfast" }).click();
+  await expect.poll(app.address).toBe("/topics/first-days");
+  await expect
+    .element(page.getByRole("heading", { level: 3, name: "The Scene breakfast" }))
+    .toBeInViewport();
+  await expect
+    .poll(() => document.activeElement?.closest('[data-slot="topic-stage"], main')?.textContent)
+    .toContain("The Scene breakfast");
+  expect(document.activeElement?.tagName).toBe("A");
 });
 
 test.each([
@@ -117,6 +156,14 @@ function openHome(met: readonly string[] = firstTwo, content = oldPhrasesCatalog
     [metDaysKey, JSON.stringify({ last, lines: met.map((id) => [id, { days: 1, last }]) })],
   ]);
   return mountApp("/", { content, local });
+}
+
+async function goOnFrom(id: string | undefined) {
+  const name = oldPhrasesCatalog.phrases.find((phrase) => phrase.id === id)?.meaning ?? "";
+  const heading = page.getByRole("heading", { level: 2, name, exact: true });
+  await expect.element(heading).toBeVisible();
+  await page.getByRole("button", { name: "Next phrase" }).click();
+  await expect.element(heading).not.toBeInTheDocument();
 }
 
 /** What a screen reader can read of the large line. */

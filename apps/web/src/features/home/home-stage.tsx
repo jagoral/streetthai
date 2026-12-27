@@ -28,8 +28,8 @@ import { useWordMeanings } from "../phrases/word-meanings.ts";
 import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
 import type { FocusReturn } from "../../lib/focus-return.ts";
 import { SkippedNote } from "../conversation/skipped-note.tsx";
-import { earlierTitle, nameOfNext } from "../old-lines/names.ts";
-import type { EndOfDay } from "../old-lines/end-of-day.ts";
+import { earlierTitle, finishName } from "../old-lines/names.ts";
+import type { DayEnd } from "../old-lines/met-days.ts";
 import { HomeSave } from "../saved/save-button.tsx";
 import { SavedProvider, useSavedHere, type Saving } from "../saved/use-saved.tsx";
 import { FinishedNote } from "../topics/finished-note.tsx";
@@ -61,8 +61,8 @@ export interface HomeStageProps extends HomeSource, HomeContent {
   /** Whether the Learner has come to the end of the first conversation. */
   hasSaidLines?: boolean;
   motion?: RideMotion | undefined;
-  /** What ends the day after the last phrase of its Scene: phrases from earlier days, which `onOpen` shows here. */
-  endOfDay?: (EndOfDay & { readonly onOpen: () => void }) | undefined;
+  /** What ends the day after the last phrase of its Scene: phrases from earlier days, or that it is done. `onOpen` shows it here. */
+  endOfDay?: (DayEnd & { readonly onOpen: () => void }) | undefined;
   /** Lets the Learner save the phrase here, as on its page. */
   saving?: Saving | undefined;
 }
@@ -196,11 +196,11 @@ export function HomeStage({
     w: hasMeanings ? switchMeanings : undefined,
     W: hasMeanings ? switchMeanings : undefined,
     ArrowLeft: previous && openPrevious,
-    ArrowRight: endsDay === undefined ? following && openNext : openOld,
+    ArrowRight: endsDay === undefined ? following && openNext : endDay,
   });
   const settled = useHydrated() && !isWaiting;
 
-  function openOld() {
+  function endDay() {
     if (isWaiting) return;
     meet();
     endsDay?.onOpen();
@@ -406,20 +406,6 @@ export function HomeStage({
                 onLeave={() => nextKey.current?.focus({ preventScroll: true })}
               />
             )}
-            {endsDay !== undefined && following !== undefined && (
-              <button
-                type="button"
-                data-practice=""
-                onMouseDown={keepFocus}
-                onClick={() => {
-                  endsDay.skip();
-                  openNext();
-                }}
-                className={cn(wayClassName, "px-5 text-foreground")}
-              >
-                {nameOfNext(following)}
-              </button>
-            )}
             <button
               ref={nextKey}
               type="button"
@@ -427,10 +413,14 @@ export function HomeStage({
               aria-keyshortcuts="ArrowRight"
               onKeyDown={ignoreHeldKey}
               onMouseDown={keepFocus}
-              onClick={endsDay === undefined ? openNext : openOld}
+              onClick={endsDay === undefined ? openNext : endDay}
               className={cn(wayClassName, "bg-card pr-4 pl-5 text-card-foreground")}
             >
-              {endsDay === undefined ? "Next phrase" : earlierTitle}
+              {endsDay === undefined
+                ? "Next phrase"
+                : endsDay.left === 0
+                  ? finishName
+                  : earlierTitle}
               <Chevron direction="forward" className="size-4.5" />
             </button>
           </div>

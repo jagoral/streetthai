@@ -247,7 +247,11 @@ export function BuildUpScreen({
             isPlaying={large.playback.status === "playing"}
             ride={large.ride}
             onChoose={choose}
-            foot={playback.status !== "failed" && <SentenceEnds following={following} />}
+            foot={
+              playback.status !== "failed" && (
+                <SentenceEnds buildUp={loaded.summary.id} following={following} />
+              )
+            }
             steps={{
               last,
               isLast,

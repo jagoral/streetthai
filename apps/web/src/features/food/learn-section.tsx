@@ -109,7 +109,13 @@ function LessonLine({
   motion,
   playbackRate,
 }: LessonLineProps) {
-  const { playback, isYourTurn } = useSaidTwice({ running, audio, clip: line.clip, playbackRate });
+  const { playback, isYourTurn } = useSaidTwice({
+    running,
+    audio,
+    clip: line.clip,
+    playbackRate,
+    motion,
+  });
   const ride = useBallRide({
     playback: { status: isYourTurn ? "idle" : playback.status, clipTime: playback.clipTime },
     line,

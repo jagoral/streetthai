@@ -25,6 +25,8 @@ Every **Topic** carries one access label, `free` or `pass`, so a **Learner** can
 
 **The page of a dish says its Order Changes for free, also those of a paid Topic.** Somebody who orders a dish needs "A bit less spicy, please." right there, so the line, its **Audio Clip** and its Thai for the vendor are open on that page. The **Phrase Card**, its **Reply Variants** and the **Topic** still need the **Thailand Pass**. Only the changes in `packages/content/lib/data/dish-tastes.ts` are open this way. The pipeline copies them into `src/content/order-lines.json`, so the page never loads the pack of a paid **Topic**.
 
+**A free Word Set says its Verb Uses for free, also those of a paid Topic.** Under "buy" in "Go, eat, sleep, buy" everybody hears "Where do I buy a ticket?", because no free phrase says that verb. Only the line and its **Audio Clip** are open there; the **Phrase Card**, its tip and its **Reply Variants** still need the **Thailand Pass**. The lines are the ones in `packages/content/lib/data/verb-uses.ts`, and a test names the eleven of a paid **Topic**. One more needs the owner. The pipeline copies them into `src/content/verb-lines.json`.
+
 **No build shows a wrong label or an incomplete offer.** The web build refuses phrases without a labelled **Topic**, an id used twice, and any label that differs from the list of free **Topics**, "Greetings and small talk", "Introducing yourself" and "First days". A live build also refuses to start when:
 
 - a free **Topic** is missing or has no phrase to show;

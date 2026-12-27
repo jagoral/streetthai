@@ -15,12 +15,25 @@ export function EndLine({ children, next, className }: EndLineProps) {
     <p data-slot="end-line" className={cn("text-ui-md", className)}>
       {children.slice(0, -end.length)}
       <span className="whitespace-nowrap">{end}</span>
-      {next !== undefined && (
-        <>
-          {" "}
-          <span className="inline-block text-ui-sm text-muted-foreground">Next: {next}</span>
-        </>
-      )}
+      {next !== undefined && <NextUp>{next}</NextUp>}
     </p>
+  );
+}
+
+export interface NextUpProps {
+  /** What Next leads to. */
+  children: string;
+  className?: string;
+}
+
+/** Says at the end of a line what Next leads to. */
+export function NextUp({ children, className }: NextUpProps) {
+  return (
+    <>
+      {" "}
+      <span className={cn("inline-block text-ui-sm text-muted-foreground", className)}>
+        Next: {children}
+      </span>
+    </>
   );
 }

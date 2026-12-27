@@ -19,6 +19,9 @@ import {
   useLearnerVoiceChoice,
 } from "../../features/learner/use-learner-voice.ts";
 import type { DayOnHome, DayOnHomeProps } from "../../features/old-lines/day-on-home.tsx";
+import type { LocalDay } from "../../features/old-lines/met-days.ts";
+import { offerToday } from "../../features/old-lines/offer.ts";
+import { useToday } from "../../features/old-lines/use-today.ts";
 import { useOpener } from "../../lib/focus-return.ts";
 import { ByWidth } from "../../stage/by-width.tsx";
 import { isDesktopWindow } from "../../stage/stage-window.ts";
@@ -186,7 +189,13 @@ const WithOldPhrases = lazy(async () => {
   }
 });
 
-const dayWithoutOldPhrases: DayOnHome = { left: 0, stage: undefined, end: undefined };
+const dayWithoutOldPhrases: DayOnHome = { left: 0, instead: undefined, end: undefined };
+
+interface AskedDay {
+  readonly on: LocalDay | undefined;
+  /** Whether the Learner has met a phrase before that day, also when they have heard all of them again. */
+  readonly hasEarlier: boolean;
+}
 
 function HomePage() {
   const {
@@ -225,32 +234,34 @@ function HomePage() {
     onFirstSave: () => listScroll.forget("phrases"),
   };
   const hydrated = useHydrated();
-  const [hasEarlier, setHasEarlier] = useState<boolean | undefined>(undefined);
-  if (hydrated && hasEarlier === undefined) {
+  const today = useToday(metDays);
+  const [asked, setAsked] = useState<AskedDay>({ on: undefined, hasEarlier: false });
+  if (hydrated && today !== undefined && asked.on !== today) {
     const met = metDays.read();
-    const today = metDays.today();
     const isOld = [...met.values()].some(({ last }) => last < today);
-    setHasEarlier(isOld || places.read().opened.some((id) => !met.has(id)));
+    const hasUnknown = places.read().opened.some((id) => !met.has(id));
+    const hasEarlier = isOld || hasUnknown || offerToday(metDays) !== undefined;
+    setAsked({ on: today, hasEarlier });
   }
   const shared = { clock, audio, slower, voice, asksVoice, onVoiceChange: choose, saving };
-  const show = (day?: DayOnHome, isWaiting = source.isWaiting) => (
-    <ByWidth
-      phone={
-        <HomeScreen
-          {...source}
-          isWaiting={isWaiting}
-          hasSkipped={hasSkipped}
-          hasSaidLines={hasSaidLines}
-          voice={voice}
-          memory={stage}
-          focusReturn={focusReturn}
-          soundsMark={soundsMark}
-          oldPhrases={day?.left ?? 0}
-          dayEnd={day?.end && { until: day.end.until, isOne: day.end.isOne, next: day.end.next }}
-        />
-      }
-      desktop={
-        day?.stage || (
+  const show = (day?: DayOnHome, isWaiting = source.isWaiting) =>
+    day?.instead || (
+      <ByWidth
+        phone={
+          <HomeScreen
+            {...source}
+            isWaiting={isWaiting}
+            hasSkipped={hasSkipped}
+            hasSaidLines={hasSaidLines}
+            voice={voice}
+            memory={stage}
+            focusReturn={focusReturn}
+            soundsMark={soundsMark}
+            oldPhrases={day?.left ?? 0}
+            dayEnd={day?.end && { until: day.end.until, left: day.end.left }}
+          />
+        }
+        desktop={
           <HomeStage
             {...source}
             {...home}
@@ -262,14 +273,19 @@ function HomePage() {
             focusReturn={focusReturn}
             memory={stage}
           />
-        )
-      }
-    />
-  );
-  if (hasEarlier !== true) return show();
+        }
+      />
+    );
+  if (!asked.hasEarlier) return show();
   return (
     <Suspense fallback={show(undefined, true)}>
-      <WithOldPhrases source={{ ...source, metDays }} stage={shared}>
+      <WithOldPhrases
+        key={today}
+        source={{ ...source, metDays }}
+        stage={shared}
+        focusReturn={focusReturn}
+        memory={stage}
+      >
         {show}
       </WithOldPhrases>
     </Suspense>

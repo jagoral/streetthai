@@ -1,7 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { indexOf, type LibraryIndex, type StudioPack } from "@streetthai/content";
+import { listsOf } from "@streetthai/content/lists";
 import { orderLinesOf } from "@streetthai/content/order-lines";
+import { verbLinesOf } from "@streetthai/content/verb-lines";
 import { repoRoot, writeJson } from "./draft.ts";
 import { workingCopy } from "./library-source.ts";
 import { readLibrary, type Library } from "./library.ts";
@@ -9,19 +11,27 @@ import { readLibrary, type Library } from "./library.ts";
 /** The index the app reads before it loads a pack, relative to the repository root. */
 export const indexFile = "src/content/index.json";
 
+/** The words of the Word Sets and the names of the dishes, relative to the repository root. */
+export const listsFile = "src/content/lists.json";
+
 /** What a Learner can say after ordering a dish, relative to the repository root. */
 export const orderLinesFile = "src/content/order-lines.json";
+
+/** How people use the verbs of a Word Set, relative to the repository root. */
+export const verbLinesFile = "src/content/verb-lines.json";
 
 /** The index of the published packs, in the order of the library map. */
 export function publishedIndex(library: Library): LibraryIndex {
   return indexOf(inMapOrder(library));
 }
 
-/** Writes the index of the packs on disk, and the lines that the dishes take out of them. Every command that writes a pack ends with it. */
+/** Writes the index of the packs on disk, and the three files that load on demand. Every command that writes a pack ends with it. */
 export async function writeIndex(): Promise<void> {
   const library = await readLibrary(workingCopy(repoRoot));
   await writeJson(indexFile, publishedIndex(library));
+  await writeJson(listsFile, listsOf(inMapOrder(library)));
   await writeJson(orderLinesFile, orderLinesOf(inMapOrder(library)));
+  await writeJson(verbLinesFile, verbLinesOf(inMapOrder(library)));
 }
 
 function inMapOrder({ manifest, published }: Library): readonly StudioPack[] {

@@ -26,6 +26,18 @@ test("Save is as wide on as off, right of Show to a local, and its message stand
   expect(message.top - off.bottom).toBeCloseTo(0, 0);
 });
 
+test("the ring around the way back stays clear of the title", async () => {
+  await mountApp("/saved");
+  const back = page.getByRole("link", { name: "Back to Phrases" });
+  await expect.element(back).toBeVisible();
+  const link = back.element();
+  if (link instanceof HTMLElement) link.focus({ focusVisible: true });
+  const { outlineOffset, outlineWidth } = getComputedStyle(link);
+  const ring = Number.parseFloat(outlineOffset) + Number.parseFloat(outlineWidth);
+  const title = boxOf(heading("Saved").element());
+  expect(title.left - boxOf(link).right - ring).toBeGreaterThanOrEqual(4);
+});
+
 test.each([1024, 1280, 1440, 1920])(
   "at %i px the message covers nothing and moves nothing, also beside a reply",
   async (width) => {
@@ -94,7 +106,7 @@ test.each([720, 800])(
       saved: ["pay-by-scan"],
     });
     app.clock.hold();
-    const ends = page.getByText(/^The sentence is complete\./);
+    const ends = page.getByText(/^After a verb, /);
     await expect.element(ends).toBeVisible();
     await expect.element(save).toHaveAttribute("aria-pressed", "true");
     const place = boxOf(ends.element());

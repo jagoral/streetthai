@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
-import { dishOrders, type Dish, type DishMeat } from "@streetthai/content";
+import type { Dish } from "@streetthai/content";
+import { dishOrders, type DishMeat } from "@streetthai/content/dish-orders";
 import { beforeTheMap, libraryItems } from "../index.ts";
 import { committed } from "./committed-library.ts";
 

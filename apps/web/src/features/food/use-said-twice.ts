@@ -1,7 +1,8 @@
-import { useEffect, useState, type RefObject } from "react";
+import { useLayoutEffect, useState, type RefObject } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback, type ClipPlayback } from "../../audio/use-clip-playback.ts";
 import type { Clip } from "@streetthai/content";
+import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
 import { repeatTimeOf } from "../sounds/sounds-run.ts";
 
 export interface SaidTwice {
@@ -18,10 +19,18 @@ interface SaidTwiceOptions {
   readonly audio: AudioPlayer;
   readonly clip: Clip | undefined;
   readonly playbackRate: number;
+  /** Its frames count the time to say the line. */
+  readonly motion?: RideMotion | undefined;
 }
 
 /** A line that is heard, said by the Learner in the time to repeat, and heard again. */
-export function useSaidTwice({ running, audio, clip, playbackRate }: SaidTwiceOptions): SaidTwice {
+export function useSaidTwice({
+  running,
+  audio,
+  clip,
+  playbackRate,
+  motion = browserMotion,
+}: SaidTwiceOptions): SaidTwice {
   const [part, setPart] = useState<"idle" | "first" | "your-turn" | "again">("idle");
   const playback = useClipPlayback({
     audio,
@@ -35,11 +44,17 @@ export function useSaidTwice({ running, audio, clip, playbackRate }: SaidTwiceOp
   const { status, stop, prepare } = playback;
   const silence = repeatTimeOf(clip?.timing?.length ?? 2, playbackRate);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (part !== "your-turn") return undefined;
-    const timer = setTimeout(() => setPart("again"), silence);
-    return () => clearTimeout(timer);
-  }, [part, silence]);
+    let cancel = motion.nextFrame((start) => {
+      const wait = (time: number) => {
+        if (time - start >= silence) setPart("again");
+        else cancel = motion.nextFrame(wait);
+      };
+      cancel = motion.nextFrame(wait);
+    });
+    return () => cancel();
+  }, [motion, part, silence]);
 
   const end = () => {
     setPart("idle");

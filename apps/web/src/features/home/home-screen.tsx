@@ -1,8 +1,7 @@
 import type { TopicSummary, Voice } from "@streetthai/content";
 import { Link, linkOptions, useHydrated } from "@tanstack/react-router";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
-import { DeviceMarks, hiddenForPlace } from "../../components/device-marks.tsx";
-import { LogoMark } from "../../components/logo-mark.tsx";
+import { hiddenForPlace } from "../../components/device-marks.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import { openerIn, type FocusReturn, useOpener } from "../../lib/focus-return.ts";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
@@ -17,6 +16,7 @@ import { earlierTitle } from "../old-lines/names.ts";
 import { FinishedNote } from "../topics/finished-note.tsx";
 import type { NextPhrase } from "../topics/next-phrase.ts";
 import { TopicPicture } from "../topics/topic-picture.tsx";
+import { HomeFrame } from "./home-frame.tsx";
 import { howManyDone } from "./how-many-done.ts";
 import { KnownNote } from "./known-note.tsx";
 import { ScenePath } from "./scene-path.tsx";
@@ -57,14 +57,7 @@ export function HomeScreen({
 }: HomeScreenProps) {
   const { next, isFinished, finishedTopic, done } = useNextOnHome(source);
   return (
-    <main className="mx-auto flex min-h-dvh max-w-120 flex-col sideways:max-w-180 bg-background pt-[env(safe-area-inset-top,0px)] pr-[max(24px,env(safe-area-inset-right,0px))] pb-(--tab-clear) pl-[max(24px,env(safe-area-inset-left,0px))] text-foreground">
-      <DeviceMarks />
-      <header className="flex min-h-13 shrink-0 items-center">
-        <h1 tabIndex={-1} className="outline-none">
-          <LogoMark className="h-7 w-auto" />
-          <span className="sr-only">StreetThai</span>
-        </h1>
-      </header>
+    <HomeFrame>
       {hasSkipped ? (
         <SkippedNote />
       ) : (
@@ -88,7 +81,7 @@ export function HomeScreen({
           dayEnd={dayEnd}
         />
       )}
-    </main>
+    </HomeFrame>
   );
 }
 
@@ -272,7 +265,7 @@ function SceneOnHome({
             : linkOptions({
                 to: "/phrases/$id",
                 params: { id: phrase.id },
-                state: { dayEnd },
+                state: { dayEnd, skipsDone: !isRepeat },
               }))}
           viewTransition={carryChange}
           ref={startRef}

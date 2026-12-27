@@ -114,6 +114,10 @@ _Avoid_: trait, tag, dietary label
 A short line that a **Learner** says right after the order to have a dish cooked in another way, such as "A bit less spicy, please."
 _Avoid_: customisation, modifier, option
 
+**Verb Use**:
+One of the two or three short lines under a verb of a **Word Set** that show how people use it, such as "Have you eaten yet?" under "eat".
+_Avoid_: example sentence, conjugation, usage
+
 **Audio Clip**:
 A spoken clip (male or female voice, plus Chiang Mai `jâo` variants) of one Thai line, such as a **Phrase Card**, **Reply Variant**, **Build-up** step, price or dish order, either studio-recorded or **Preview Audio**.
 _Avoid_: recording, sound, TTS

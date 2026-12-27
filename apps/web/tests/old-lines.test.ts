@@ -13,7 +13,7 @@ import { afterEach, expect, test } from "vitest";
 import { noChoices } from "../src/features/conversation/conversation-places.ts";
 import { saidIds } from "../src/features/conversation/conversation-steps.ts";
 import { createMetDaysStore, metDaysKey } from "../src/features/old-lines/met-days.ts";
-import { offerFrom } from "../src/features/old-lines/offer.ts";
+import { offerFrom, offerToday } from "../src/features/old-lines/offer.ts";
 import { oldLines, type OldLinesQuestion } from "../src/features/old-lines/old-lines.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 
@@ -358,6 +358,24 @@ test("another tab loses nothing", () => {
   expect(phone.due({ places: { opened: [], recent: [] } })).toEqual([a, b, c]);
 });
 
+test("a tab that was open since yesterday takes over what another one has offered and left behind today", () => {
+  const phone = device();
+  phone.meet(a, b, c);
+  const other = createMetDaysStore(() => phone.storage, { now: phone.now });
+  expect(other.read().size).toBe(3);
+  phone.sleepOver();
+  const offer = { day: phone.metDays.today(), lines: [a, b, c], until: c };
+  phone.metDays.keepOffer({ ...offer, passed: [a] });
+  phone.metDays.repeat(a);
+
+  expect(offerToday(other)).toEqual({ ...offer, passed: [a] });
+  expect(other.read().get(a)?.days).toBe(2);
+  other.keepOffer({ day: other.today(), lines: [b, c], until: b, passed: [b] });
+  for (const store of [other, phone.metDays]) {
+    expect(store.offer()).toEqual({ ...offer, passed: [a, b] });
+  }
+});
+
 test.each(["", "[]", "{", '{"last":"soon","lines":[]}', '{"last":"2026-01-05","lines":[["x",1]]}'])(
   "a broken record counts as none: %s",
   (text) => {
@@ -416,7 +434,7 @@ function device(start = new Date(2026, 0, 5, 9)) {
     /** What Home brings back, as it notes it. */
     offered() {
       const { metDays } = app;
-      const offer = offerFrom(ask().due, metDays.missed(), metDays.offer(), metDays.today());
+      const offer = offerToday(metDays) ?? offerFrom(ask().due, metDays.missed(), metDays.today());
       app.metDays.keepOffer(offer);
       return offer.lines;
     },
