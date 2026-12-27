@@ -17,7 +17,7 @@ export const orderChanges = {
   "no-skin": "No skin",
   "no-coriander": "No coriander",
   "less-sweet": "Less sweet",
-  "no-sugar": "No extra sugar",
+  "no-sugar": "Don't add sugar",
   "less-ice": "Less ice",
   "fried-egg": "Fried egg",
   "sauce-on-the-side": "Sauce on the side",

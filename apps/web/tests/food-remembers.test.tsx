@@ -193,7 +193,7 @@ test.each([
 
 test("a wish that would sound like a diet is not offered for every dish", async () => {
   await openDish("Pad Thai");
-  await wish("No extra sugar").click();
+  await wish("Don't add sugar").click();
   await expect.element(page.getByText(/^The sauce is usually made in advance/)).toBeInTheDocument();
   await expect.element(page.getByRole("checkbox")).not.toBeInTheDocument();
 });
