@@ -10008,7 +10008,7 @@
     "date": "2026-12-25"
   },
   "one-coconut": {
-    "textHash": "8277a826dce4d4a385de6089a3aaa964a6e6bf0677eecd6c26210144d8e1c8f7",
+    "textHash": "0fe8910c5fb65d219a0f020d61149126227aab645221be1d73351e63d19cc12c",
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
@@ -10031,7 +10031,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-26"
+    "date": "2026-12-27"
   },
   "one-grilled-fish": {
     "textHash": "7c9b55df7e02afb1cf56d42a13b0d02967404d0f8d14527c96cdf6fb921e392b",
@@ -13142,7 +13142,7 @@
     "date": "2026-12-25"
   },
   "sorry-what": {
-    "textHash": "5c5e7760b4d69432c2c39ddfc9bdb110972ef1e6c4bf136b87bd9cbbc994dfc0",
+    "textHash": "3a98465643d1d724a666e5657f09a10fe617543f655edb1a67108f7161267566",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -13162,7 +13162,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-26"
+    "date": "2026-12-27"
   },
   "speak-a-little-thai": {
     "textHash": "c7f771b7874cc6d260c37072ba36ab03de8f7e6ffbbb6abcd937b9b800cc7653",

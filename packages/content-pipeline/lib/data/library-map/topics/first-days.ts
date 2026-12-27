@@ -21,12 +21,12 @@ export const firstDays: MapTopic = {
           meaning: "Sorry, what was that?",
           intent:
             "You did not hear what somebody said. The short question that Thai people ask all day in this moment: what, then the softening ná.",
-          hint: "Keep the line and the Word Meanings, the tip and the first reply. The Word Meaning of ná is again? here, because it asks the person to repeat. The second reply is the question of the card 'What's your name?', word for word, because the learner can answer it.",
+          hint: "Keep the line and the Word Meanings, the tip and the second reply. The first reply is only the price that the seller says again, in the form of the reply Fifty baht on the card One mat, please: seventy and baht. The Word Meaning of ná is again? here, because it asks the person to repeat. The second reply is the question of the card 'What's your name?', word for word, because the learner can answer it.",
           sentence: "question",
           to: "new-friend",
           verbs: [],
           warnings: ["register"],
-          replies: ["It's one hundred baht.", "What's your name?"],
+          replies: ["Seventy baht.", "What's your name?"],
           localUse: "Everybody says it. With its polite word it is fine to a stranger too.",
         },
         {

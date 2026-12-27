@@ -26117,6 +26117,50 @@
         }
       ],
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "0fe8910c5fb65d219a0f020d61149126227aab645221be1d73351e63d19cc12c",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เอามะพร้าวลูกนึงครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ค่ะ รอแป๊บนะคะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ลูกละหกสิบบาทค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "0fe8910c5fb65d219a0f020d61149126227aab645221be1d73351e63d19cc12c",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "May I have one coconut, please? Natural everyday spoken Thai (colloquial ลูกนึง for ลูกหนึ่ง, with matching statement/request particles ครับ/ค่ะ).",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Do you want a cold/chilled one? Natural everyday spoken Thai, with matching question particles ครับ/คะ.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Sixty baht. Natural everyday spoken Thai, with matching statement particles ครับ/ค่ะ.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "one-grilled-fish": [
@@ -33279,6 +33323,50 @@
         }
       ],
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "3a98465643d1d724a666e5657f09a10fe617543f655edb1a67108f7161267566",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อะไรนะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "บอกว่า หกสิบบาทค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่มีอะไรค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "3a98465643d1d724a666e5657f09a10fe617543f655edb1a67108f7161267566",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "What was that? / Sorry, what did you say? Natural everyday spoken Thai asking for repetition, with matching question particles ครับ/คะ.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Seventy baht. Natural everyday spoken Thai, with matching statement particles ครับ/ค่ะ.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "What's your name? (or, with subject omitted, What is it called?) Natural everyday spoken Thai, with matching question particles ครับ/คะ.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "speak-a-little-thai": [
