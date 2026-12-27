@@ -200,9 +200,10 @@ function layOutSentence({
     let x = 0;
     const own = { widths, gap: meaningGap };
     const isTight = widthWithMeanings(part, size.word, own) > width;
-    const placed = (places?.advances ?? wordAdvances(part, size.word, own)).map(
+    const shared = isTight ? places : undefined;
+    const placed = (shared?.advances ?? wordAdvances(part, size.word, own)).map(
       (advance, index): PlacedWord => {
-        const meaningLeft = isTight ? places?.lefts[index] : undefined;
+        const meaningLeft = shared?.lefts[index];
         const place = { x, y, row, size, meaningTop: size.rowHeight + 10 * scale, meaningLeft };
         x += advance;
         return place;

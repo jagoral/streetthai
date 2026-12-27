@@ -385,12 +385,7 @@ function MissedCard({
           meanings={
             sum && {
               texts: numbers,
-              places: placeMeanings(
-                line.syllables,
-                word,
-                { widths, gap: meaningGap },
-                Number.POSITIVE_INFINITY,
-              ),
+              places: placeMeanings(line.syllables, word, { widths, gap: meaningGap }),
               marks: numbers.map(() => true),
               scale: window.scale,
             }

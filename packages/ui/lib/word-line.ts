@@ -87,13 +87,13 @@ export function fitLine({
     const below = meanings?.height ?? 0;
     const fits = (word: number) =>
       lineSize(word, look).rowHeight + below <= room &&
-      (meanings === undefined || placeMeanings(syllables, word, meanings, width).width <= width);
+      (meanings === undefined || placeMeanings(syllables, word, meanings).width <= width);
     const least = breaksForMeanings ? Math.min(smallest, leastInRoom) : leastInRoom;
     let word = oneRow;
     while (!fits(word) && word > least) word -= 1;
     const size = lineSize(word, look);
     const height = size.rowHeight + below;
-    const places = meanings && placeMeanings(syllables, word, meanings, width);
+    const places = meanings && placeMeanings(syllables, word, meanings);
     return {
       rows: [{ from: 0, to: syllables.length, size, ...(places && { places }) }],
       gap: 0,
@@ -133,27 +133,23 @@ export interface MeantPlaces {
   readonly width: number;
 }
 
-/**
- * Places a row of words with a meaning under each. A meaning stands under the middle of its word, and one that
- * is wider starts with it and moves the next word on. When the row is then wider than `width`, a wide meaning
- * takes the free space beside the meanings of its neighbours instead, on both sides of its word, so that the
- * words keep their size. It always reaches under the whole of its own word.
- */
+/** Places a row of words with a meaning under each, as `placeUnder` does. */
 export function placeMeanings(
   syllables: readonly LineSyllable[],
   word: number,
   below: Pick<MeaningsBelow, "widths" | "gap">,
-  width: number,
 ): MeantPlaces {
   const boxes = spokenWords(syllables).map((said) => lineWidth(said) * word);
-  const advances = wordAdvances(syllables, word, below);
-  const used = advances.reduce((total, advance) => total + advance, 0);
-  const lefts = boxes.map((box, index) => Math.max(0, (box - (below.widths[index] ?? 0)) / 2));
-  if (used <= width) return { advances, lefts, width: used };
-  return shareSpace(boxes, below, lineWordGap * word);
+  return placeUnder(boxes, below, lineWordGap * word);
 }
 
-function shareSpace(
+/**
+ * Places words, each as wide as its box, with a meaning under each. A meaning stands under the middle of its word.
+ * One that is wider takes the free space beside the meanings of its neighbours, on both sides of its word, and the
+ * words move apart only where two meanings would come closer than the `gap`. It always reaches under the whole of
+ * its own word.
+ */
+export function placeUnder(
   boxes: readonly number[],
   { widths, gap }: Pick<MeaningsBelow, "widths" | "gap">,
   wordGap: number,
@@ -319,7 +315,7 @@ function twoRows(
     meanings &&
     parts.map((part, index) => {
       const widths = index === 0 ? meanings.widths : meanings.widths.slice(firstWords);
-      return placeMeanings(part, at, { ...meanings, widths }, width);
+      return placeMeanings(part, at, { ...meanings, widths });
     });
   const fits = (at: number) =>
     heightOf(sizesAt(at)) + below + at * 0.7 <= room &&
