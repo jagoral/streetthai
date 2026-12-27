@@ -693,6 +693,30 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "a7bf34cbdc4bd29e1e63f52f9dfec8a7eea4fbee0636fd4ea0fc7d5d4f837b63",
+      "backTranslation": {
+        "line": "And what about you? (polite, male speaker, to someone a little older)",
+        "replies": [
+          "My name is Bee. (polite, male speaker)",
+          "I'm from Chiang Mai. (polite, male speaker)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Minor: the opening word for \"and\" can be dropped, and the shorter line is also common and still respectful. The full line is just as natural, so this is no reason to change it."
+      ],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "another-pillow": [
@@ -7113,6 +7137,28 @@
       ],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "0f0dd7087f8b619114915bb5388c7c5f89b449b8f523b41e41674fb4333194c4",
+      "backTranslation": {
+        "line": "I'm from England. (polite, male speaker)",
+        "replies": [
+          "What's your name? (polite, male speaker)",
+          "I'm from Chiang Mai. (polite, male speaker)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "gai-yang": [
@@ -8520,6 +8566,65 @@
         "consistency": 2
       },
       "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "db8fc30303ec0b58e961a8b8ef66de4560de9d15eec179d1dfc672610656f158",
+      "backTranslation": {
+        "line": "I will take this one. (polite, male speaker)",
+        "replies": ["This one, right?", "It is a little spicy. Can you eat it?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "386ca62f35936bd6f9b202ae5ead35d5eb78cc3813953873da3d40c837b7d363",
+      "backTranslation": {
+        "line": "I'll have this one, please.",
+        "replies": ["This one, right?", "It's a bit spicy. Can you eat that?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "e20a47f187ae62c2d8663de06740ab7fb67abeed4f55d8aadde077d8a705eabc",
+      "backTranslation": {
+        "line": "I'll take this one, please.",
+        "replies": ["This one, right?", "It's a bit spicy. Can you eat it?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Minor: when pointing, locals also commonly say only \"this one\" with the polite particle, without the verb \"take\". The line with the verb is still short, natural and clearer as an order."
+      ],
       "better": null,
       "date": "2026-12-27"
     }
@@ -13578,6 +13683,25 @@
       ],
       "better": "เหมือนกันเลยครับ",
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "c98ee9275b74eb236846a202af0cfdb2702a6a84cce48106110e905c1640a498",
+      "backTranslation": {
+        "line": "Same here. / Likewise. / It is the same. (polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "medicine-for-this": [
@@ -18789,6 +18913,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "49c77f1460ece72ccb54dd2aa1aa752118a21967a7f7808f0ff67ec894f9d165",
+      "backTranslation": {
+        "line": "I am retired. / I have already retired. (polite, male speaker)",
+        "replies": ["What work did you do before?", "You do not look old enough to be retired yet!"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "return-ticket": [
@@ -23249,6 +23392,25 @@
       ],
       "better": null,
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "17200380c0637520db9aa4693bc79a04d5d8ef2c8294e686ad22abaff349057b",
+      "backTranslation": {
+        "line": "Three days. (polite, male speaker)",
+        "replies": ["You speak really well!", "Do you like Thailand?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "ticket-to-chiang-mai": [
@@ -27272,6 +27434,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "0c77619fdb053d3256953687f87bfff113968802a2b119bb7158723720e3897f",
+      "backTranslation": {
+        "line": "Where are you from? / Where have you come from? (polite, male speaker)",
+        "replies": [
+          "I am from Chiang Mai. / I have come from Chiang Mai.",
+          "I am from Bangkok. And you? (polite, to someone a little older)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "where-get-on-boat": [
@@ -32918,6 +33102,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "52d837108226ea779c984a977b6392ed9f3bd2a7e828b90d7a56797cd6c0826c",
+      "backTranslation": {
+        "line": "strong; healthy and fit (of the body)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "word-is-the-same": [
@@ -32981,6 +33184,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "a53924bb0a98a0c7b5f59af66390fef9a7b749b47e63a2f1f4825dfedf59f9fd",
+      "backTranslation": {
+        "line": "weak (lacking strength, in body or character)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "word-island": [

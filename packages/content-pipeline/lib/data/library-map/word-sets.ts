@@ -776,7 +776,7 @@ export const wordSets: readonly MapWordSet[] = [
     id: "opposites",
     title: "Near, cheap, quiet, strong",
     endsOnPhraseId: "bit-expensive",
-    note: "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level.",
+    note: "Listen for the tone: glâi, near, goes up a little, then falls; glai, far, stays level.",
     words: [
       { id: "word-is-near", meaning: "near" },
       { id: "word-is-far", meaning: "far" },
@@ -786,8 +786,8 @@ export const wordSets: readonly MapWordSet[] = [
       { id: "word-is-noisy", meaning: "noisy" },
       { id: "word-is-the-same", meaning: "the same (as each other)" },
       { id: "word-is-different", meaning: "different (from each other)" },
-      { id: "word-is-strong", meaning: "strong (a person)" },
-      { id: "word-is-weak", meaning: "weak (a person)" },
+      { id: "word-is-strong", meaning: "strong; healthy (a person)" },
+      { id: "word-is-weak", meaning: "weak; frail (a person)" },
     ],
   },
   {

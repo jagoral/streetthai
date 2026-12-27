@@ -172,9 +172,9 @@
     "line": "มา=maa:m=come จาก=jàak:l=from อังกฤษ=ang:m-grìt:l=the_UK *",
     "replies": [
       {
-        "meaning": "You live here, right?",
+        "meaning": "What's your name?",
         "question": true,
-        "line": "อยู่=yùu:l ที่นี่=tîi:f-nîi:f ใช่=châi:f ไหม=mái:h *"
+        "line": "ชื่อ=chʉ̂ʉ:f อะไร=à:l-rai:m *"
       },
       {
         "meaning": "I'm from Chiang Mai.",
@@ -315,7 +315,7 @@
   },
   "retired": {
     "meaning": "I'm retired.",
-    "tip": "To add your old job, say kəəi bpen and the job: kəəi bpen kruu means \"I used to be a teacher\".",
+    "tip": "To add your old job, say kəəi bpen, used to be, and then the job: kəəi bpen kruu, used to be a teacher.",
     "line": "เกษียณ=gà:l-sǐan:r=retired แล้ว=lɛ́ɛo:h=now *",
     "replies": [
       {
@@ -383,7 +383,7 @@
   },
   "three-days": {
     "meaning": "Three days.",
-    "tip": "Change sǎam for your own number: sɔ̌ɔng wan, two days. It answers gìi wan, how many days, and also “Have you been here long?”.",
+    "tip": "Change sǎam for your own number: sɔ̌ɔng wan, two days. It answers gìi wan, how many days. To “Have you been here long?”, say sǎam wan lɛ́ɛo, three days already.",
     "line": "สาม=sǎam:r=three วัน=wan:m=day *",
     "replies": [
       {
@@ -417,7 +417,7 @@
   },
   "where-from": {
     "meaning": "Where are you from?",
-    "tip": "You will also hear bpen kon tîi-nǎi, which asks the same. Maa jàak nǎi can also mean “Where have you just been?”",
+    "tip": "Bpen kon tîi-nǎi asks the same. When someone just tells you their home town, smile, nod and say your polite word. You don't need a longer answer.",
     "line": "มา=maa:m=come จาก=jàak:l=from ไหน=nǎi:r=where *",
     "replies": [
       {
