@@ -31,6 +31,18 @@ export function savedRows(
 }
 
 /**
+ * The phrase that a desktop opens with Saved: the last saved one that the Learner may open, or the last saved one
+ * of all when every one is locked. `undefined` while the app does not know whether it is open.
+ */
+export function rowToOpen(
+  rows: readonly SavedRow[],
+  access: ListAccess | undefined,
+): SavedRow | undefined {
+  const row = rows.find((one) => phraseGate(one, access) !== "locked") ?? rows[0];
+  return row && phraseGate(row, access) === "unknown" ? undefined : row;
+}
+
+/**
  * The phrases beside the open one on a phone. A locked phrase is passed over, and one whose access the
  * app does not know yet ends the walk. From a phrase that is not in the list, the first row is next.
  */
