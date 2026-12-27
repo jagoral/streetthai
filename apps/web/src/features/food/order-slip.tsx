@@ -33,7 +33,10 @@ export interface OrderSlipProps {
   readonly playbackRate: number;
   readonly slower: SlowerStore;
   readonly motion: RideMotion | undefined;
-  /** On a phone, where Food keeps orders. With it, each line that can be asked for in every dish has a tick box. */
+  /**
+   * Where Food keeps orders. With it, the slip ends with the wishes for every dish that are not in this order. On a
+   * phone each line that can be asked for in every dish has a tick box too.
+   */
   readonly food?: FoodMemoryStore;
   readonly isPhone?: boolean;
   /** Hides the words of the sentences that the Learner says from memory. */
@@ -156,7 +159,7 @@ export function OrderSlip({
               </div>
             )}
           </div>
-          {food !== undefined && (
+          {isPhone && food !== undefined && (
             <HowItStays said={said} slug={slug} store={food} isAsking={isAsking} />
           )}
         </div>
@@ -205,7 +208,8 @@ export function OrderSlip({
                 >
                   {sound.isYourTurn && at === index && "Your turn: say it"}
                 </p>
-                {food !== undefined &&
+                {isPhone &&
+                  food !== undefined &&
                   everyDishWish(index).map((id) => (
                     <InEveryDishToo key={id} slug={slug} id={id} store={food} />
                   ))}

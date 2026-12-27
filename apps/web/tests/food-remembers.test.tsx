@@ -128,6 +128,29 @@ test("a dish that is not spicy anyway says so, with what is hot beside it", asyn
     .toBeVisible();
 });
 
+test.each([
+  [1280, 720],
+  [1440, 900],
+])(
+  "at %i x %i the reasons stand on the slip, so the wishes on the cloth stay where they are",
+  async (width, height) => {
+    await page.viewport(width, height);
+    await openDish("Pad kra pao");
+    for (const name of ["Less spicy", "Less oil"]) await wish(name).click();
+    for (const name of ["less spicy", "less oil"]) await everyDish(name).click();
+    await backToFood();
+    await dish("Khao pad").click();
+    const slip = page.getByRole("region", { name: "Your order" });
+    await expect.element(slip.getByText(/^You ask for “Less spicy” in every dish\./)).toBeVisible();
+    await settle(page.getByRole("main").element());
+    const before = wish("Less oil").element().getBoundingClientRect().top;
+    await wish("Less oil").click();
+    await expect.element(slip.getByText("You turned off “Less oil” for this dish.")).toBeVisible();
+    await settle(page.getByRole("main").element());
+    expect(wish("Less oil").element().getBoundingClientRect().top).toBeCloseTo(before, 0);
+  },
+);
+
 test("a wish that was chosen by hand stays when it is no longer asked for in every dish", async () => {
   await openDish("Pad kra pao");
   await wish("Less oil").click();

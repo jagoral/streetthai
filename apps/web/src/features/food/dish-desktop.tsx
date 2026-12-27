@@ -174,7 +174,7 @@ export function DishDesktop({
         </div>
         <SameKind dishes={dishes} dish={dish} plateOf={said.plateOf} search={search} />
       </div>
-      <Order key={slug} dish={dish} said={said} sound={sound} voice={voice} {...rest} />
+      <Order key={slug} dish={dish} said={said} sound={sound} voice={voice} food={food} {...rest} />
     </main>
   );
 }
@@ -271,7 +271,7 @@ function SameKind({ dishes, dish, plateOf, search }: SameKindProps) {
 
 interface OrderProps extends Pick<
   DishDesktopProps,
-  "dish" | "audio" | "slower" | "voice" | "motion"
+  "dish" | "audio" | "slower" | "voice" | "motion" | "food"
 > {
   readonly said: DishOrder;
   /** Lets the buttons on the cloth say a line, or end the one that is said. */
@@ -279,7 +279,7 @@ interface OrderProps extends Pick<
 }
 
 /** The dish in words, and its order on a slip of paper. */
-function Order({ dish, said, sound: handle, audio, slower, voice, motion }: OrderProps) {
+function Order({ dish, said, sound: handle, audio, slower, voice, motion, food }: OrderProps) {
   const { slug, note } = dish;
   const playbackRate = useSlower(slower) ? slowerRate : 1;
   const sound = useOrderSound({
@@ -326,6 +326,7 @@ function Order({ dish, said, sound: handle, audio, slower, voice, motion }: Orde
       </div>
       <OrderSlip
         dish={dish}
+        food={food}
         said={said}
         sound={sound}
         voice={voice}

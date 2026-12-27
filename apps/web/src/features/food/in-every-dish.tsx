@@ -24,13 +24,13 @@ export interface InEveryDishProps {
 }
 
 /**
- * Under the wishes of a dish: a tick box for each wish of its order that can be asked for in every dish, what is asked
- * for everywhere and is not in this order, and how long the dish keeps its order. A box stays while its wish does.
+ * Under the wishes of a dish on a desktop: a tick box for each wish of its order that can be asked for in every dish,
+ * and how long the dish keeps its order. A box stays while its wish does.
  */
 export function InEveryDish({ dish, said, store, pressed, onPress }: InEveryDishProps) {
   const memory = useFoodMemory(store);
   const chosen = said.chosen.map(({ id }) => id);
-  const { without, turnedOff } = missingIn(dish, said, memory);
+  const { turnedOff } = missingIn(dish, said, memory);
   const offered = everywhereWishes.filter(
     (id) =>
       said.changes.some((change) => change.id === id) &&
@@ -39,7 +39,7 @@ export function InEveryDish({ dish, said, store, pressed, onPress }: InEveryDish
   );
   const news = useEndedWish(store, dish.slug);
   const stays = howItStays(said, memory, dish.slug);
-  if (said.changes.length === 0 && without.length === 0) return null;
+  if (said.changes.length === 0) return null;
   return (
     <div
       data-slot="in-every-dish"
@@ -61,17 +61,6 @@ export function InEveryDish({ dish, said, store, pressed, onPress }: InEveryDish
           ))}
         </div>
       )}
-      {whyWithout(dish.slug, without).map((sentence) => (
-        <p key={sentence}>{sentence}</p>
-      ))}
-      {turnedOff.map((id) => (
-        <div key={id} className="flex flex-wrap items-center justify-center gap-x-2">
-          <p>{turnedOffHere(id)}</p>
-          <EveryDishTick slug={dish.slug} id={id} store={store} isOffHere onPress={onPress}>
-            {inOthers}
-          </EveryDishTick>
-        </div>
-      ))}
       <p aria-live="polite">{news}</p>
       {news === undefined && stays !== undefined && <p>{stays}</p>}
     </div>
@@ -97,7 +86,7 @@ export interface NotInThisOrderProps {
 }
 
 /**
- * At the end of the slip on a phone: what somebody asks for in every dish, but not in this order, and why. A wish that
+ * At the end of the slip: what somebody asks for in every dish, but not in this order, and why. A wish that
  * was turned off here keeps its tick box, so that it can be ended in every dish from here too.
  */
 export function NotInThisOrder({ dish, said, store }: NotInThisOrderProps) {
