@@ -13264,6 +13264,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "66bcc593fae4be1d2ae0c1f9a283fbb872271caff355ec62358c96d98c1aae4b",
+      "backTranslation": {
+        "line": "One mango smoothie, please. (mango blended with ice; literally \"mango blended, one glass\"; an order; polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "A shorter respectful line is common: the name of the drink and the polite particle are enough to order one. 'One glass' is natural and correct, but it is only needed to make the number clear."
+      ],
+      "better": "มะม่วงปั่นครับ",
+      "date": "2026-12-27"
     }
   ],
   "mango-sticky-rice": [

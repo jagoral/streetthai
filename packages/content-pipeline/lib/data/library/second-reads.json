@@ -17455,6 +17455,30 @@
         }
       ],
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "66bcc593fae4be1d2ae0c1f9a283fbb872271caff355ec62358c96d98c1aae4b",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มะม่วงปั่นครับ",
+          "marks": "22212",
+          "problem": "หนึ่งแก้ว is not needed when ordering a single drink, since the dish name with the polite word already gets you one glass."
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "66bcc593fae4be1d2ae0c1f9a283fbb872271caff355ec62358c96d98c1aae4b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "One cup of mango smoothie, please. Grammatical and natural everyday Thai with correct endings (แก้วนึง or bare มะม่วงปั่น is also common casually, and หนึ่งแก้ว is clear and natural for one cup).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "maybe": [

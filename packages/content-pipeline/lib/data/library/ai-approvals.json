@@ -7357,16 +7357,20 @@
     "date": "2026-12-25"
   },
   "mango-smoothie": {
-    "textHash": "a805263a36822f9e80499fa8369afab4f02cbc681ad6a9ec0c9a186cc263a705",
+    "textHash": "66bcc593fae4be1d2ae0c1f9a283fbb872271caff355ec62358c96d98c1aae4b",
     "verdict": "approve",
     "risk": "medium",
-    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"มะม่วงปั่นแก้วหนึ่งครับ\"."],
+    "reasons": [
+      "A shorter respectful line is common: the name of the drink and the polite particle are enough to order one. 'One glass' is natural and correct, but it is only needed to make the number clear.",
+      "Street reader (Claude Sonnet 5.6), line: หนึ่งแก้ว is not needed when ordering a single drink, since the dish name with the polite word already gets you one glass.",
+      "Street reader (Claude Sonnet 5.6) would say \"มะม่วงปั่นครับ\"."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
       "wordOrder": 2,
       "register": 2,
-      "brevity": 2,
+      "brevity": 1,
       "replies": 2,
       "consistency": 2
     },
@@ -7377,7 +7381,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-26"
+    "date": "2026-12-27"
   },
   "maybe": {
     "textHash": "559404923f26d7e9a411b9d95f9a98ff913c4dcf12d6dccc2fbd21d5975d1e65",
