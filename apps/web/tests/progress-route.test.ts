@@ -98,6 +98,7 @@ describe("progress of one account", () => {
     expect(await response.json()).toEqual({
       version: 2,
       entries: [heard("hello"), heard("bye")],
+      others: [],
       refused: 0,
       isFull: false,
     });

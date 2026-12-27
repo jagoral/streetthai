@@ -5,7 +5,11 @@ const area = z.string().min(1).max(40);
 const day = z.iso.date();
 const count = z.int().min(0).max(1_000_000_000);
 
-const phraseSchema = z.object({
+/**
+ * The objects are strict: an entry with a field that this version does not know counts as one that it cannot read.
+ * Otherwise the field would be dropped without a word, and confirmed.
+ */
+const phraseSchema = z.strictObject({
   kind: z.literal("phrase"),
   id,
   isHeard: z.boolean(),
@@ -15,14 +19,14 @@ const phraseSchema = z.object({
   turn: count,
 });
 
-const lineSchema = z.object({
+const lineSchema = z.strictObject({
   kind: z.literal("line"),
   id,
   days: z.array(day).max(40),
-  before: z.array(z.object({ area, count, last: day.nullable() })).max(20),
+  before: z.array(z.strictObject({ area, count, last: day.nullable() })).max(20),
 });
 
-const saveSchema = z.object({
+const saveSchema = z.strictObject({
   kind: z.literal("save"),
   id,
   phraseId: id,
@@ -30,7 +34,7 @@ const saveSchema = z.object({
   isRemoved: z.boolean(),
 });
 
-const offerSchema = z.object({
+const offerSchema = z.strictObject({
   kind: z.literal("offer"),
   day,
   area,
@@ -39,7 +43,7 @@ const offerSchema = z.object({
   passed: z.array(id).max(80),
 });
 
-const markSchema = z.object({ kind: z.literal("mark"), id });
+const markSchema = z.strictObject({ kind: z.literal("mark"), id });
 
 const choice = {
   kind: z.literal("choice"),
@@ -55,7 +59,7 @@ const heldEntrySchema = z.discriminatedUnion("kind", [
   saveSchema,
   offerSchema,
   markSchema,
-  z.object({ ...choice, version: count }),
+  z.strictObject({ ...choice, version: count }),
 ]);
 
 const sentEntrySchema = z.discriminatedUnion("kind", [
@@ -64,7 +68,7 @@ const sentEntrySchema = z.discriminatedUnion("kind", [
   saveSchema,
   offerSchema,
   markSchema,
-  z.object({ ...choice, basedOn: count }),
+  z.strictObject({ ...choice, basedOn: count }),
 ]);
 
 /** So many entries fit in one request. */
@@ -81,6 +85,8 @@ export const progressAnswerSchema = z.object({
   version: count,
   /** All entries, or only those that were sent when nothing else is new since the version that the device knew. */
   entries: z.array(heldEntrySchema),
+  /** Entries that this server cannot read, for a device that can. They come together with all entries. */
+  others: z.array(z.unknown()),
   /** How many of the sent entries were not taken. */
   refused: count,
   /** Whether the account takes no new entries. Those that it holds can still change. */
@@ -107,11 +113,16 @@ export interface ReadRequest extends ProgressRequest {
   readonly unreadable: number;
 }
 
+/** The part of an entry that names it. */
+export type NamedEntry =
+  | Pick<Extract<HeldEntry, Record<"kind", "offer">>, "kind">
+  | Pick<Exclude<HeldEntry, Record<"kind", "offer">>, "kind" | "id">;
+
 /** What an account holds, by the names of the entries. */
 export interface HeldProgress {
   readonly entries: ReadonlyMap<string, HeldEntry>;
-  /** Entries that a newer server wrote and this one cannot read. They are written back as they are. */
-  readonly others: readonly unknown[];
+  /** Entries that a newer version wrote and this one cannot read. They are written back as they are. */
+  readonly others: ReadonlyMap<string, unknown>;
 }
 
 /** Reads a request, or `undefined` when it is none. One entry that cannot be read is left out alone. */
@@ -127,17 +138,31 @@ export function parseProgressRequest(body: string): ReadRequest | undefined {
 
 /** Reads the text that the database holds. */
 export function parseHeldProgress(stored: string): HeldProgress {
+  return readEntries(z.array(z.unknown()).parse(JSON.parse(stored)));
+}
+
+/** Tells the entries that this version can read from the others. */
+export function readEntries(list: readonly unknown[]): HeldProgress {
   const entries = new Map<string, HeldEntry>();
-  const others: unknown[] = [];
-  for (const one of z.array(z.unknown()).parse(JSON.parse(stored))) {
+  const others = new Map<string, unknown>();
+  for (const one of list) {
     const { data } = heldEntrySchema.safeParse(one);
-    if (data === undefined) others.push(one);
+    if (data === undefined) others.set(nameOfOther(one), one);
     else entries.set(nameOf(data), data);
   }
   return { entries, others };
 }
 
 /** What an entry is known by. An account has one offer, the one of the newest day. */
-export function nameOf(entry: HeldEntry | SentEntry): string {
+export function nameOf(entry: NamedEntry): string {
   return entry.kind === "offer" ? entry.kind : `${entry.kind}:${entry.id}`;
+}
+
+const otherSchema = z.object({ kind: z.string(), id: z.string().optional() });
+
+/** The name that a version which can read the entry gives it, as far as it follows `nameOf`. */
+function nameOfOther(entry: unknown): string {
+  const { data } = otherSchema.safeParse(entry);
+  if (data === undefined) return JSON.stringify(entry);
+  return data.id === undefined || data.kind === "offer" ? data.kind : `${data.kind}:${data.id}`;
 }

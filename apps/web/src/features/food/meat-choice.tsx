@@ -5,7 +5,7 @@ import { cn } from "../../lib/utils.ts";
 import type { WordsBox } from "../../stage/stage-words.tsx";
 
 export interface MeatChoiceProps {
-  /** The word that it stands over. Without it the button stands under the line, with its name. */
+  /** The word that it stands round, over its meaning. Without it the button stands under the line, with its name. */
   readonly box: WordsBox | undefined;
   readonly choices: readonly ShortOrder[];
   readonly choice: ShortOrder;
@@ -36,6 +36,7 @@ export function MeatChoice({
   const list = useRef<HTMLUListElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   const { name } = choice.choice ?? { name: "" };
+  const beside = isFlat ? 5 : 8;
 
   useLayoutEffect(() => {
     if (isOpen) list.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
@@ -79,15 +80,16 @@ export function MeatChoice({
           onToggle();
         }}
         className={cn(
-          "z-20 rounded-2xl border-2 border-dashed border-foreground/35 transition-colors duration-120 hover:border-foreground/70 aria-expanded:border-solid aria-expanded:border-foreground",
+          "z-20 border-2 border-dashed border-foreground/35 transition-colors duration-120 hover:border-foreground/70 aria-expanded:border-solid aria-expanded:border-foreground",
+          isFlat ? "rounded-xl" : "rounded-2xl",
           box === undefined ? "relative mt-2 min-h-11 px-4 text-ui-md" : "absolute",
         )}
         style={
           box && {
-            left: box.left - 8,
+            left: box.left - beside,
             top: box.top - 5,
-            width: box.width + 16,
-            height: box.height + 9,
+            width: box.width + 2 * beside,
+            height: box.height + beside + 2,
           }
         }
       >
@@ -95,7 +97,10 @@ export function MeatChoice({
         <svg
           aria-hidden="true"
           viewBox="0 0 24 24"
-          className="absolute -top-2.5 -right-2.5 size-6 rounded-full bg-primary p-1 text-primary-foreground"
+          className={cn(
+            "absolute rounded-full bg-primary text-primary-foreground",
+            isFlat ? "-top-1 -right-2 size-4.5 p-0.5" : "-top-2.5 -right-2.5 size-6 p-1",
+          )}
           fill="none"
           stroke="currentColor"
           strokeWidth={2.5}
@@ -115,7 +120,7 @@ export function MeatChoice({
           )}
           style={{
             left: isFlat ? undefined : Math.min(box?.left ?? 0, furthestLeft),
-            top: box === undefined ? "100%" : box.top + box.height + 8,
+            top: box === undefined ? "100%" : box.top + box.height + box.below + 8,
           }}
         >
           {choices.map((one) => (

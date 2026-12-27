@@ -72,12 +72,14 @@ export interface WordsOver {
   readonly render: (box: WordsBox | undefined) => ReactNode;
 }
 
-/** The place of some words with their strokes and meanings, in px from the top left of the line. */
+/** The place of some words with their strokes, in px from the top left of the line. */
 export interface WordsBox {
   readonly left: number;
   readonly top: number;
   readonly width: number;
   readonly height: number;
+  /** The height of the meanings under it. They may be wider than their words, and stand close to each other. */
+  readonly below: number;
 }
 
 /**
@@ -226,7 +228,6 @@ export function StageWords({
           boxOf(over, {
             syllables,
             line,
-            meaningWidths: meanings === undefined ? [] : meaningWidths,
             below: meanings === undefined ? 0 : meaningHeight * scale,
           }),
         )}
@@ -411,39 +412,35 @@ function meaningsOf(
 interface PlacedLine {
   readonly syllables: readonly Syllable[];
   readonly line: FittedLine;
-  readonly meaningWidths: readonly number[];
   /** The height of the meanings under a row, in px. */
   readonly below: number;
 }
 
-/** The box around the words of `over` and their meanings. */
+/** The box around the words of `over`. */
 function boxOf(
   { from, to }: Pick<WordsOver, "from" | "to">,
-  { syllables, line, meaningWidths, below }: PlacedLine,
+  { syllables, line, below }: PlacedLine,
 ): WordsBox | undefined {
   let top = 0;
   for (const row of line.rows) {
     const { size, places } = row;
     const first = spokenWords(syllables.slice(0, row.from)).length;
     const words = spokenWords(syllables.slice(row.from, row.to));
-    const height = size.rowHeight + below;
+    const height = size.rowHeight;
     if (from >= first && to <= first + words.length) {
       let start = 0;
       const ends = words.map((word, index) => {
         const width = lineWidth(word) * size.word;
-        const left = start + (places?.lefts[index] ?? 0);
-        const place = {
-          from: Math.min(start, left),
-          to: Math.max(start + width, left + (meaningWidths[first + index] ?? 0)),
-        };
+        const place = { from: start, to: start + width };
         start += places?.advances[index] ?? width + lineWordGap * size.word;
         return place;
       });
       const covered = ends.slice(from - first, to - first);
       const left = Math.min(...covered.map((place) => place.from));
-      return { left, top, width: Math.max(...covered.map((place) => place.to)) - left, height };
+      const width = Math.max(...covered.map((place) => place.to)) - left;
+      return { left, top, width, height, below };
     }
-    top += height + line.gap;
+    top += height + below + line.gap;
   }
   return undefined;
 }

@@ -321,9 +321,9 @@ interface ForTheVendorProps extends Pick<DishDesktopProps, "audio" | "slower"> {
   readonly onOpen: () => void;
 }
 
-/** Fills the window with the order as the vendor reads it. */
+/** Fills the window with the order as the vendor reads it. The description names the usual meat, so it is not beside another. */
 function ForTheVendor({
-  said: { description, says, order, rows, lines, chosen },
+  said: { description, isUsual, says, order, rows, lines, chosen },
   audio,
   slower,
   onOpen,
@@ -344,7 +344,7 @@ function ForTheVendor({
       name={
         chosen.length === 0 ? says : `${says}. ${chosen.map(({ meaning }) => meaning).join(" ")}`
       }
-      detail={description}
+      {...(isUsual && { detail: description })}
       remark={notEverything}
       playback={order.clip && playback}
       {...(chosen.length > 0 && { playLabel: playWith(chosen.length) })}
