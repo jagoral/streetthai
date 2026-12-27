@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { createContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
@@ -8,6 +8,7 @@ import { loadBuildContent } from "../src/build-content.ts";
 import viteConfig, {
   indexingRules,
   nitroOptions,
+  picturesWithoutHash,
   prerenderedRoutes,
   pwaOptions,
   tanstackStartOptions,
@@ -102,6 +103,11 @@ test("the nested index.html workaround keys index.html by route (/ and a/b) unde
 test("Nitro builds the standalone bun server and hooks the service worker build into vite:compile:before", () => {
   expect(nitroOptions.preset).toBe("bun");
   expect(Object.keys(nitroOptions.hooks)).toEqual(["vite:compile:before"]);
+});
+
+test("every picture whose name has no hash is kept for a day", () => {
+  const files = readdirSync(new URL("public/", webDir)).map((file) => `/${file}`);
+  expect([...picturesWithoutHash].toSorted()).toEqual(files.toSorted());
 });
 
 test("only a live build may be listed by search engines", () => {
@@ -202,6 +208,11 @@ test("the four root tabs, the page that stands in for others, the Settings scree
   expect(nitroOptions.routeRules).toEqual({
     ...indexingRules(BUILD_MODE),
     ...Object.fromEntries(routes.map((path) => [path, { prerender: true }])),
-    "/sw.js": { headers: { "cache-control": "no-cache" } },
+    ...Object.fromEntries(
+      picturesWithoutHash.map((path) => [
+        path,
+        { headers: { "cache-control": "public, max-age=86400" } },
+      ]),
+    ),
   });
 });

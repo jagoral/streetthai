@@ -1,7 +1,6 @@
 import { dishTastes, type Dish, type DishTaste } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import {
-  Fragment,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -19,6 +18,7 @@ import { useIsDesktop } from "../../stage/stage-window.ts";
 import { dishListName } from "./dish-list-name.ts";
 import { dishGroups, inMenuOrder, type DishGroup } from "./dish-groups.ts";
 import { DishPlate, isWithoutPicture } from "./dish-plate.tsx";
+import { DottedWords } from "./dotted-words.tsx";
 import { nearestDish } from "./nearest-dish.ts";
 import { NotEverything } from "./not-everything.tsx";
 import {
@@ -421,20 +421,10 @@ interface TasteWordsProps {
 
 /** What a dish is like. A row breaks only between two words. What is hot beside a mild dish has its own row. */
 function TasteWords({ id, taste }: TasteWordsProps) {
-  const { words } = taste;
+  const [first, ...others] = taste.words;
   return (
     <span id={id} className="block pt-0.5 text-ui-md font-medium grand:text-ui-lead">
-      <span className="block first-letter:uppercase">
-        {words.map((word, index) => (
-          <Fragment key={word}>
-            {index > 0 && " "}
-            <span className="whitespace-nowrap">
-              {word}
-              {index < words.length - 1 && <span className="text-muted-foreground"> ·</span>}
-            </span>
-          </Fragment>
-        ))}
-      </span>
+      <DottedWords words={[first.charAt(0).toUpperCase() + first.slice(1), ...others]} />
       <HotWithIt taste={taste} />
     </span>
   );
@@ -464,7 +454,7 @@ function HotWithIt({ taste: { hotBeside, isPeppery } }: Pick<TasteWordsProps, "t
   return (
     <>
       {hotBeside !== undefined && (
-        <span className="block">
+        <span className="block text-balance">
           {" "}
           <SideDish className="mr-1 size-[1.05em] -translate-y-[0.08em]" />
           {hotOnTheSide[hotBeside]}

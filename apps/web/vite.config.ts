@@ -174,18 +174,32 @@ export function indexingRules(mode: BuildMode) {
   return mode === "live" ? {} : { "/**": { headers: { "x-robots-tag": "noindex, nofollow" } } };
 }
 
+/** Files whose address stays the same when they change. The other answers are in `cache-answers.ts`. */
+export const picturesWithoutHash: readonly string[] = [
+  "/apple-touch-icon.png",
+  "/favicon-16x16.png",
+  "/favicon-32x32.png",
+  "/maskable-512x512.png",
+  "/pwa-192x192.png",
+  "/pwa-512x512.png",
+  `/${sharePicture.file}`,
+];
+
+const keptForADay = { headers: { "cache-control": "public, max-age=86400" } };
+
 /**
  * Nitro options: the standalone `bun` server preset; every prerendered route is also a Nitro
  * prerender route rule; the service worker is generated after the prerender, before the server
- * bundle, so the server serves `sw.js` as a static file that browsers always revalidate.
+ * bundle, so the server serves `sw.js` as a static file. `cache-answers.ts` makes browsers ask for it each time.
  */
 export const nitroOptions = {
   preset: "bun",
   routeRules: {
     ...indexingRules(BUILD_MODE),
     ...Object.fromEntries(prerenderedRoutes.map((path) => [path, { prerender: true }])),
-    "/sw.js": { headers: { "cache-control": "no-cache" } },
+    ...Object.fromEntries(picturesWithoutHash.map((path) => [path, keptForADay])),
   },
+  plugins: [join(import.meta.dirname, "src/server/cache-answers.ts")],
   hooks: {
     "vite:compile:before": async (app) => {
       nitroPublicDir = app.options.output.publicDir;
