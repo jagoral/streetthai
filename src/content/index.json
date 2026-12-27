@@ -2398,7 +2398,7 @@
         {
           "id": "at-the-7-eleven",
           "title": "At the 7-Eleven",
-          "phrases": ["have-sunscreen", "no-bag", "paid-already", "receipt-please", "heat-it-up"]
+          "phrases": ["have-sunscreen", "heat-it-up", "no-bag", "paid-already", "receipt-please"]
         },
         {
           "id": "who-is-paying",
@@ -2531,6 +2531,16 @@
         "replies": 2
       },
       {
+        "id": "heat-it-up",
+        "status": "generated",
+        "meaning": "Yes, heat it up, please.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
         "id": "no-bag",
         "status": "generated",
         "meaning": "I don't want a bag.",
@@ -2557,16 +2567,6 @@
         "tones": {
           "male": "rising",
           "female": "rising"
-        },
-        "replies": 2
-      },
-      {
-        "id": "heat-it-up",
-        "status": "generated",
-        "meaning": "Yes, heat it up, please.",
-        "tones": {
-          "male": "low",
-          "female": "low"
         },
         "replies": 2
       },

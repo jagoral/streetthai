@@ -332,7 +332,7 @@ export const introducingYourself: MapTopic = {
           id: "im-a-teacher",
           meaning: "I'm a teacher.",
           intent: "Answer the question about your job with the name of the job: be, then the job.",
-          hint: "Keep the line and the Word Meanings and the tip. The first reply is the present second one, word for word. The second is the reply 'Great!' of the card 'The rain has stopped.', word for word.",
+          hint: "Keep the line and the Word Meanings. The tip, in exactly these words: Is your job not listed here? Say it in English, then ask paa-sǎa tai pûut wâa yang-ngai, how do you say it in Thai? The first reply is the present second one, word for word. The second is the reply 'Great!' of the card 'The rain has stopped.', word for word.",
           sentence: "statement",
           to: "new-friend",
           verbs: [],
