@@ -1,5 +1,6 @@
 import {
   conversationCountries,
+  conversationPhrases,
   conversationTopic,
   currentPhraseId,
   moreConversationCountries,
@@ -41,6 +42,8 @@ export interface OldWord extends OldLineBase {
 
 interface OldLineBase {
   readonly id: string;
+  /** Whether it belongs to getting to know people: the first conversation, or the Topic that opens it. */
+  readonly isConversation: boolean;
   /** `unknown` for one that was met before the device kept days. */
   readonly lastMet: "yesterday" | "earlier" | "unknown";
   /** On how many days it was met, and the last of them, which is empty when nobody knows it. */
@@ -100,13 +103,17 @@ function linesOf({ phrases, topics }: OldLinesQuestion["content"]): Map<string, 
     .filter(({ id }) => id === conversationTopic)
     .flatMap(({ id: topicId, access }) =>
       [...conversationCountries, ...moreConversationCountries, ...moreConversationOccupations].map(
-        (id): [string, KnownLine] => [id, { line: { kind: "word", id, topicId }, access }],
+        (id): [string, KnownLine] => [
+          id,
+          { line: { kind: "word", id, topicId, isConversation: true }, access },
+        ],
       ),
     );
-  const said = phrases.map(({ id, meaning, access }): [string, KnownLine] => [
-    id,
-    { line: { kind: "phrase", id, meaning }, access },
-  ]);
+  const inConversation = new Set<string>(Object.values(conversationPhrases));
+  const said = phrases.map(({ id, meaning, access, topicId }): [string, KnownLine] => {
+    const isConversation = topicId === conversationTopic || inConversation.has(id);
+    return [id, { line: { kind: "phrase", id, meaning, isConversation }, access }];
+  });
   return new Map([...words, ...said]);
 }
 
