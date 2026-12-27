@@ -3,8 +3,9 @@ import { afterEach, describe, expect, test } from "vitest";
 import {
   changeVersionCalmly,
   createSurroundings,
-  type Workers,
+  type Surroundings,
 } from "../src/lib/change-version.ts";
+import type { VersionChange } from "../src/lib/open-in-newest-version.ts";
 
 const start = window.location.href;
 /** Tells the app that was opened last that a file is gone. It says whether it takes care of that. */
@@ -133,212 +134,23 @@ test("the version that the page came with is not a new one", () => {
   expect(app.loads).toEqual(["/food"]);
 });
 
-describe("a page that nobody has touched", () => {
-  test.each(["/", "/phrases/hello", "/hello"])("opens %s anew in the new version", (path) => {
-    const app = openAt(path, { isTouched: false });
-    app.time = 12_000;
-    app.takeOver();
-    expect(app.loads).toEqual([path]);
+test("the part for an untouched page learns what waits and what is in use, and can load the page", async () => {
+  const given: VersionChange[] = [];
+  const app = openAt("/food", {
+    opening: Promise.resolve((_history, version) => given.push(version)),
   });
-
-  test("waits until the new version is ready to answer, and a touch before that keeps the page", () => {
-    const app = openAt("/", { isTouched: false });
-    changeWorker();
-    changeWorker();
-    expect(app.loads).toEqual([]);
-    app.beReady();
-    expect(app.loads).toEqual(["/"]);
-    const touched = openAt("/", { isTouched: false });
-    changeWorker();
-    changeWorker();
-    touch("pointerdown");
-    touched.beReady();
-    expect(touched.loads).toEqual([]);
-  });
-
-  test("the browser tells once that a version is ready, also when it already is", () => {
-    const next = Object.assign(new EventTarget(), startingWorker);
-    const workers = Object.assign(new EventTarget(), { controller: next });
-    let told = 0;
-    plainSurroundings(workers).onReady(() => {
-      told += 1;
-    });
-    workers.dispatchEvent(new Event("controllerchange"));
-    expect(told).toBe(0);
-    next.state = "activated";
-    next.dispatchEvent(new Event("statechange"));
-    next.dispatchEvent(new Event("statechange"));
-    expect(told).toBe(1);
-    workers.dispatchEvent(new Event("controllerchange"));
-    expect(told).toBe(2);
-  });
-
-  test("stays when the new version comes late", () => {
-    const app = openAt("/", { isTouched: false });
-    app.time = 20_001;
-    app.takeOver();
-    expect(app.loads).toEqual([]);
-    app.history.push("/settings");
-    expect(app.loads).toEqual(["/settings"]);
-  });
-
-  test.each(["pointerdown", "click", "keydown", "wheel", "touchmove", "input"])(
-    "is touched by %s, and then the new version waits for the next tab",
-    (type) => {
-      const app = openAt("/", { isTouched: false });
-      touch(type);
-      app.takeOver();
-      expect(app.loads).toEqual([]);
-      app.history.push("/settings");
-      expect(app.loads).toEqual(["/settings"]);
-    },
-  );
-
-  test("is touched by a focus that moves, and not by one that comes back with the window", () => {
-    const button = document.createElement("button");
-    document.body.append(button);
-    button.focus();
-    const app = openAt("/", { isTouched: false });
-    button.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
-    app.takeOver();
-    expect(app.loads).toEqual(["/"]);
-    const moved = openAt("/", { isTouched: false });
-    const other = document.createElement("button");
-    document.body.append(other);
-    other.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
-    moved.takeOver();
-    expect(moved.loads).toEqual([]);
-  });
-
-  test("is touched by a scroll, and not by the one that puts it back to its place", () => {
-    const app = openAt("/", { isTouched: false });
-    touch("scroll");
-    app.takeOver();
-    expect(app.loads).toEqual(["/"]);
-    const scrolled = openAt("/", { isTouched: false });
-    scrolled.time = 1001;
-    touch("scroll");
-    scrolled.takeOver();
-    expect(scrolled.loads).toEqual([]);
-  });
-
-  test("is touched by the way back, which a swipe asks for without a tap", () => {
-    const app = openAt("/phrases", { isTouched: false });
-    app.history.push("/topics/greetings");
-    app.takeOver();
-    expect(app.loads).toEqual([]);
-  });
-
-  test("stays while a clip sounds, a window is open or a field holds words", () => {
-    const app = openAt("/", { isTouched: false });
-    app.isSounding = true;
-    app.takeOver();
-    app.isSounding = false;
-    const dialog = openWindow();
-    app.takeOver();
-    dialog.remove();
-    const field = document.createElement("input");
-    field.value = "rice";
-    document.body.append(field);
-    app.takeOver();
-    expect(app.loads).toEqual([]);
-    field.remove();
-    app.takeOver();
-    expect(app.loads).toEqual(["/"]);
-  });
-
-  test("loads no second time within a minute, when two servers answer in turn", () => {
-    const notes = createNotes();
-    const first = openAt("/", { isTouched: false, notes });
-    first.time = 3000;
-    first.takeOver();
-    const second = openAt("/", { isTouched: false, isReload: true, notes });
-    second.time = 6000;
-    second.takeOver();
-    const later = openAt("/", { isTouched: false, notes });
-    later.time = 63_000;
-    later.beAway(300_000);
-    later.takeOver();
-    expect([first.loads, second.loads, later.loads]).toEqual([["/"], [], ["/"]]);
-  });
-
-  test("never loads by itself where the browser keeps no notes", () => {
-    const notes = { lastLoad: () => undefined, noteLoad: () => false };
-    const app = openAt("/", { isTouched: false, notes });
-    app.takeOver();
-    expect(app.loads).toEqual([]);
-  });
-});
-
-test("it is time to look for a new version once the page has loaded, and when the signal is back", () => {
-  let looks = 0;
-  plainSurroundings().onLookTime(() => {
-    looks += 1;
-  });
-  expect(looks).toBe(1);
-  window.dispatchEvent(new Event("online"));
-  expect(looks).toBe(2);
-});
-
-describe("back from the background", () => {
-  test("the app looks for a new version each time, and now and then while it is in front", () => {
-    const app = openAt("/");
-    app.beLookTime();
-    expect(app.looks).toBe(1);
-    app.show(false);
-    app.beLookTime();
-    expect(app.looks).toBe(1);
-    app.show(true);
-    app.show(true);
-    expect(app.looks).toBe(2);
-  });
-
-  test("after a long absence a version that waits comes at once", () => {
-    const app = openAt("/topics/greetings");
-    app.takeOver();
-    app.beAway(299_999);
-    expect(app.loads).toEqual([]);
-    app.beAway(300_000);
-    expect(app.loads).toEqual(["/topics/greetings"]);
-  });
-
-  test("after a long absence a version that comes soon loads, unless the Learner goes on first", () => {
-    const app = openAt("/food");
-    app.beAway(300_000);
-    app.time += 4000;
-    app.takeOver();
-    expect(app.loads).toEqual(["/food"]);
-    const goesOn = openAt("/food");
-    goesOn.beAway(300_000);
-    touch("pointerdown");
-    goesOn.takeOver();
-    expect(goesOn.loads).toEqual([]);
-  });
-
-  test.each([
-    "/hello",
-    "/sounds",
-    "/prices",
-    "/answers",
-    "/plans",
-    "/phrases/build/hello",
-    "/phrases/words/numbers",
-    "/settings/account",
-  ])("the progress on %s stays, however long the absence", (path) => {
-    const app = openAt(path);
-    app.takeOver();
-    app.beAway(86_400_000);
-    expect(app.loads).toEqual([]);
-  });
-
-  test("the browser tells of leaving and coming back", () => {
-    const seen: boolean[] = [];
-    plainSurroundings().onSight((isInFront) => seen.push(isInFront));
-    window.dispatchEvent(new Event("pagehide"));
-    window.dispatchEvent(new Event("pageshow"));
-    document.dispatchEvent(new Event("visibilitychange"));
-    expect(seen).toEqual([false, true, true]);
-  });
+  await answered();
+  const [version] = given;
+  expect([version?.isWaiting(), version?.isInUse()]).toEqual([false, false]);
+  app.takeOver();
+  app.isSounding = true;
+  expect([version?.isWaiting(), version?.isInUse()]).toEqual([true, true]);
+  app.isSounding = false;
+  const dialog = openWindow();
+  expect(version?.isInUse()).toBe(true);
+  dialog.remove();
+  version?.change();
+  expect(app.loads).toEqual(["/food"]);
 });
 
 describe("on a first visit, when nothing is stored", () => {
@@ -410,13 +222,16 @@ describe("on a first visit, when nothing is stored", () => {
   });
 });
 
+/** The part for an untouched page has tests of its own. */
+const never: ReturnType<Surroundings["loadOpening"]> = new Promise(() => {});
+
 /** Long enough for the answer of the server in these tests, which is there at once. */
 async function answered(): Promise<void> {
   await new Promise((resolve) => requestAnimationFrame(resolve));
 }
 
 /** The page of a test has no worker, so the first one that takes over is the one it came with. */
-function openAt(path: string, { isReload = false, isTouched = true, notes = createNotes() } = {}) {
+function openAt(path: string, { isReload = false, opening = never } = {}) {
   window.history.replaceState(null, "", path);
   const history = createBrowserHistory();
   const loads: string[] = [];
@@ -427,23 +242,12 @@ function openAt(path: string, { isReload = false, isTouched = true, notes = crea
     isOnline: true,
     isSilent: false,
     isAsking: false,
+    opening,
     losePatience: () => {},
     arrive: () => {},
-    time: 0,
-    looks: 0,
-    show: (_isInFront: boolean) => {},
-    beLookTime: () => {},
-    /** Leaves the app and comes back after so many ms. */
-    beAway: (absence: number) => {
-      app.show(false);
-      app.time += absence;
-      app.show(true);
-    },
-    beReady: () => {},
     takeOver: () => {
       changeWorker();
       changeWorker();
-      app.beReady();
     },
   };
   changeVersionCalmly(history, {
@@ -463,60 +267,13 @@ function openAt(path: string, { isReload = false, isTouched = true, notes = crea
         app.losePatience = () => resolve(false);
       }),
     isReload: () => isReload,
-    now: () => app.time,
-    onReady: (tell) => {
-      app.beReady = tell;
-    },
-    onSight: (tell) => {
-      app.show = tell;
-    },
-    onLookTime: (tell) => {
-      app.beLookTime = tell;
-    },
-    look: () => {
-      app.looks += 1;
-    },
-    ...notes,
     onFileGone: (tell) => {
       loseFile = tell;
     },
     reload: () => loads.push(window.location.pathname),
+    loadOpening: () => app.opening,
   });
-  if (isTouched) touch("pointerdown");
   return app;
-}
-
-interface WorkerState {
-  state: ServiceWorkerState;
-}
-
-const startingWorker: WorkerState = { state: "activating" };
-
-/** What the browser itself tells, for a page where the app does nothing. */
-function plainSurroundings(workers?: Workers) {
-  const app = {
-    isSounding: () => false,
-    onArrival: () => {},
-    doesServerAnswer: () => Promise.resolve(true),
-    onAsking: () => {},
-  };
-  return createSurroundings(app, workers);
-}
-
-function touch(type: string): void {
-  document.body.dispatchEvent(new Event(type, { bubbles: true }));
-}
-
-/** What one tab notes about its own loads, which stays when its page is loaded anew. */
-function createNotes() {
-  let last: number | undefined;
-  return {
-    lastLoad: () => last,
-    noteLoad: (time: number) => {
-      last = time;
-      return true;
-    },
-  };
 }
 
 function changeWorker(): void {
