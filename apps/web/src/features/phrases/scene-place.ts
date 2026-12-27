@@ -28,15 +28,28 @@ export interface SceneNews {
   readonly next: string | undefined;
 }
 
-/** What the first and the last phrase of a Scene say about it. The last phrase of a Topic names the Topic. */
+/** What Next leads to where it passes over what is done. */
+export interface WayOn {
+  /** The next new phrase of the Topic, or `undefined` when none is left. */
+  readonly nextId: string | undefined;
+}
+
+/**
+ * What the first and the last phrase of a Scene say about it. The last phrase of a Topic names the Topic. With
+ * a `way` the last one is that after which Next leaves the Scene.
+ */
 export function sceneNews(
   topic: Pick<TopicSummary, "title" | "scenes">,
   card: Pick<PhraseSummary, "id">,
+  way?: WayOn,
 ): SceneNews | undefined {
   const place = scenePlaceOf(topic, card);
   if (place === undefined) return undefined;
-  const { scene, at, after } = place;
-  if (at === scene.phrases.length - 1) {
+  const { scene, at } = place;
+  const following = way?.nextId === undefined ? undefined : scenePlaceOf(topic, { id: way.nextId });
+  const after = way === undefined ? place.after : following?.scene;
+  const isLast = way === undefined ? at === scene.phrases.length - 1 : after?.id !== scene.id;
+  if (isLast) {
     const ended = after === undefined ? topic : scene;
     return { text: `“${ended.title}” ends here.`, next: after && `“${after.title}”` };
   }

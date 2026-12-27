@@ -66,8 +66,11 @@ test("New phrases leaves them at once, and their own address leads to Home on a 
 });
 
 test("after the last new phrase the others stand there, then the day is done, and a press leads to the next Scene", async () => {
-  const app = await openHome(course.slice(0, 9));
+  const app = await openHome(course.slice(0, 7));
   await page.getByRole("button", { name: "New phrases" }).click();
+  await goOnFrom(course[7]);
+  await goOnFrom(course[8]);
+  const heard = app.audio.started.length;
   const old = page.getByRole("button", { name: "Phrases from earlier days" });
   await expect.element(old).toBeVisible();
   await expect.element(page.getByRole("button", { name: "New phrases" })).not.toBeInTheDocument();
@@ -88,7 +91,7 @@ test("after the last new phrase the others stand there, then the day is done, an
   const end = page.getByRole("main").element();
   expect(end.scrollHeight).toBeLessThanOrEqual(end.clientHeight);
   expectNoHorizontalOverflow(end);
-  expect(app.audio.started).toEqual([]);
+  expect(app.audio.started).toHaveLength(heard);
   await page.getByRole("button", { name: "Go on to “The Scene way”" }).click();
   await expect
     .element(page.getByRole("heading", { level: 2, name: "I'm learning Thai." }))
@@ -98,12 +101,13 @@ test("after the last new phrase the others stand there, then the day is done, an
 });
 
 test("with few old phrases Finish stands on the last new one, and the Scene leads to its list", async () => {
-  const app = await openHome(course.slice(0, 4));
+  const app = await openHome(course.slice(0, 2));
   await page.getByRole("button", { name: "New phrases" }).click();
+  await goOnFrom(course[2]);
+  await goOnFrom(course[3]);
   const finish = page.getByRole("button", { name: "Finish" });
   await expect.element(finish).toBeVisible();
-  await userEvent.keyboard(" ");
-  await expect.poll(() => app.audio.started).toHaveLength(1);
+  await expect.poll(() => app.audio.started).toHaveLength(2);
   app.audio.setClipTime({ position: 0.4, length: 1 });
   app.audio.finish();
   await expect.element(finish).toBeVisible();
@@ -152,6 +156,14 @@ function openHome(met: readonly string[] = firstTwo, content = oldPhrasesCatalog
     [metDaysKey, JSON.stringify({ last, lines: met.map((id) => [id, { days: 1, last }]) })],
   ]);
   return mountApp("/", { content, local });
+}
+
+async function goOnFrom(id: string | undefined) {
+  const name = oldPhrasesCatalog.phrases.find((phrase) => phrase.id === id)?.meaning ?? "";
+  const heading = page.getByRole("heading", { level: 2, name, exact: true });
+  await expect.element(heading).toBeVisible();
+  await page.getByRole("button", { name: "Next phrase" }).click();
+  await expect.element(heading).not.toBeInTheDocument();
 }
 
 /** What a screen reader can read of the large line. */
