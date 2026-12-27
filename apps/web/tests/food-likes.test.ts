@@ -23,7 +23,8 @@ import {
   type FoodLikes,
 } from "../src/features/food/food-likes.ts";
 import { dishGroups } from "../src/features/food/dish-groups.ts";
-import { areaKey, createArea } from "../src/lib/area.ts";
+import { createArea } from "../src/lib/area.ts";
+import { enterArea } from "../src/lib/area-owners.ts";
 import { todaysCatalog, todaysDish } from "./dish-content.ts";
 import { mapStorage } from "./map-storage.ts";
 
@@ -122,16 +123,32 @@ test("likes are kept on the device and come back when the app loads again", () =
   expect(createFoodLikes(() => storage).get()).toEqual(noLikes);
 });
 
-test("the next person on the same device does not see the likes of the one before", () => {
+test("a second account on the same device starts without likes, and the first one finds its own again", async () => {
   const values = new Map<string, string>();
-  const all = mapStorage(values);
-  createFoodLikes(createArea(() => all).openStorage).set(mildChicken);
-  all.setItem(areaKey, "area-two:");
-  const next = createFoodLikes(createArea(() => all).openStorage);
-  expect(next.get()).toEqual(noLikes);
-  next.set({ ...noLikes, meat: "beef" });
-  expect(values.get(`area-two:${foodLikesKey}`)).toBe("beef");
-  expect(values.get(foodLikesKey)).toBe("not-spicy chicken fried-egg less-oil");
+  const openAll = () => mapStorage(values);
+  let names = 0;
+  const signIn = (learnerId: string) =>
+    enterArea(
+      {
+        area: createArea(openAll),
+        openAll,
+        inTurn: (step) => step(),
+        newName: () => `test-${(names += 1)}`,
+        loadAnew: () => {},
+      },
+      { write: () => {} },
+      { learnerId, email: learnerId, token: learnerId },
+    );
+  const likesNow = () => createFoodLikes(createArea(openAll).openStorage);
+
+  await signIn("ann");
+  likesNow().set(mildChicken);
+  await signIn("ben");
+  expect(likesNow().get()).toEqual(noLikes);
+  likesNow().set({ ...noLikes, meat: "beef" });
+  await signIn("ann");
+  expect(likesNow().get()).toEqual(mildChicken);
+  expect([...values.keys()].filter((key) => key.endsWith(foodLikesKey))).toHaveLength(2);
 });
 
 test("a name that the app does not know is left out", () => {

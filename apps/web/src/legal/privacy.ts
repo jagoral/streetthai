@@ -37,7 +37,7 @@ export const privacyPolicy: LegalDocument = {
               "Your device also keeps the recordings that it has downloaded, up to 20 MB, so that they play without a signal. When you clear your browser data, they go too.",
             ),
             p(
-              "What you choose under “What you like” in Food stays on your device too, so that Food opens the same way next time. It is not sent to us. Anything else you choose in Food is kept only until the page loads again.",
+              "What you choose under “What you like” in Food stays on your device until you clear it, so that Food opens the same way next time. It is not sent to us. Anything else you choose in Food is kept only until the page loads again.",
             ),
             p(
               "Our servers keep short-lived logs of requests, with your IP address. We do not count page visits.",
