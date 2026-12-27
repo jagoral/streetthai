@@ -6006,6 +6006,27 @@
       "date": "2026-12-25"
     }
   ],
+  "fewer-noodles": [
+    {
+      "textHash": "9e2c9574d3295db33da8ef73743a3e3fd26ac0ff2f1089aab95a96b1e661adad",
+      "backTranslation": {
+        "line": "Not many noodles, please. / Go easy on the noodles, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
   "fill-it-up": [
     {
       "textHash": "bf86dccb0dec507f2924280626a405e11ed25e40231e5ec4784f7637f01b246a",
@@ -13890,6 +13911,111 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "more-beef": [
+    {
+      "textHash": "976f1685820a3963f465460ab1404aa32a300675bc9c1bb3fe542355df33e299",
+      "backTranslation": {
+        "line": "Extra beef, please. / Add beef, please. (the word usually means beef, but in a dish with another meat it could be heard as extra meat)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "more-chicken": [
+    {
+      "textHash": "5f6c4a7e6a422b94f4113e254a3601f256bd1824364f2dd5329f477a64389f30",
+      "backTranslation": {
+        "line": "Extra chicken, please. / Add chicken, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "more-crispy-pork": [
+    {
+      "textHash": "25cec75b86e979188eefd747ebd22eaed263754d2a94a78d3f9c64b95e6680fe",
+      "backTranslation": {
+        "line": "Extra crispy pork, please. / Add crispy pork, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "more-minced-pork": [
+    {
+      "textHash": "7afb225fe859fd977f4d78fa5353c957be2a38fbeadc9eee31fabe682ccab07b",
+      "backTranslation": {
+        "line": "Extra minced pork, please. / Add minced pork, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "more-shrimp": [
+    {
+      "textHash": "fa6b115682beff1d8fe45930779e586a861026f1ca957eba1aba16de38b063ee",
+      "backTranslation": {
+        "line": "Extra shrimp, please. / Add shrimp, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "more-vegetables": [

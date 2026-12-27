@@ -75,6 +75,10 @@
       }
     ]
   },
+  "fewer-noodles": {
+    "meaning": "Fewer noodles, please.",
+    "line": "เส้น=sên:f=noodle_strands น้อย=nɔ́ɔi:h=not_much *"
+  },
   "food-not-here": {
     "meaning": "My food hasn't come yet.",
     "tip": "Say it with a smile, so it sounds like a gentle check and not a complaint.",
@@ -201,6 +205,26 @@
         "line": "เมนู=mee:m-nuu:m อยู่=yùu:l บน=bon:m ผนัง=pà:l-nǎng:r *"
       }
     ]
+  },
+  "more-beef": {
+    "meaning": "More beef, please.",
+    "line": "เพิ่ม=pə̂əm:f=add เนื้อ=nʉ́a:h=beef *"
+  },
+  "more-chicken": {
+    "meaning": "More chicken, please.",
+    "line": "เพิ่ม=pə̂əm:f=add ไก่=gài:l=chicken *"
+  },
+  "more-crispy-pork": {
+    "meaning": "More crispy pork, please.",
+    "line": "เพิ่ม=pə̂əm:f=add หมู=mǔu:r=pork กรอบ=grɔ̀ɔp:l=crispy *"
+  },
+  "more-minced-pork": {
+    "meaning": "More minced pork, please.",
+    "line": "เพิ่ม=pə̂əm:f=add หมูสับ=mǔu:r-sàp:l=minced_pork *"
+  },
+  "more-shrimp": {
+    "meaning": "More shrimp, please.",
+    "line": "เพิ่ม=pə̂əm:f=add กุ้ง=gûng:f=shrimp *"
   },
   "more-vegetables": {
     "meaning": "Lots of vegetables, please.",

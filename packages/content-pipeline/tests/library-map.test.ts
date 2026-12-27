@@ -10,6 +10,7 @@ import {
   setsOfPairs,
   wordGroups,
 } from "@streetthai/content";
+import { committedLibrary } from "@streetthai/content/committed";
 import frozenLibrary from "../../../src/content/fixtures/frozen-library.json";
 import greetings from "../lib/data/library/texts/greetings.json";
 import introducingYourself from "../lib/data/library/texts/introducing-yourself.json";
@@ -85,6 +86,20 @@ test("every recordable item has its own id", () => {
   expect(repeated(ids)).toEqual([]);
   expect(repeated(phrases.map(({ meaning }) => meaning))).toEqual([]);
   expect(repeated([...topics, ...scenes].map(({ id }) => id))).toEqual([]);
+});
+
+test("an extra line of a phrase is in the app only with the sound of both voices", async () => {
+  const lines = phrases.flatMap(({ moreLines }) => moreLines?.lines ?? []);
+  const packs = await Promise.all(
+    committedLibrary.entries.map(async ({ load }) => parseStudioPack(await load())),
+  );
+  const inApp = packs.flatMap(({ words }) => words);
+  const silent = lines.filter(({ id }) => {
+    const card = inApp.find((word) => word.id === id);
+    return card !== undefined && !(card.lines.male.clip && card.lines.female.clip);
+  });
+  expect(lines.length).toBeGreaterThan(0);
+  expect(silent).toEqual([]);
 });
 
 test("the library has the agreed size", () => {

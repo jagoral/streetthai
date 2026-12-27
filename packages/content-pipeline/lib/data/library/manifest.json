@@ -2958,6 +2958,18 @@
         },
         {
           "kind": "word",
+          "id": "fewer-noodles",
+          "situation": "At a food stall, right after ordering a dish that is cooked to order",
+          "intent": "Ask for fewer noodles in noodle soup or stir-fried noodles, in the shortest form people say at a stall: noodles, not much. Two words and the polite word, with no verb and no opening request word.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Fewer noodles, please.",
+            "It is a wish about taste. It says nothing about an allergy."
+          ]
+        },
+        {
+          "kind": "word",
           "id": "more-vegetables",
           "situation": "At a food stall, right after ordering a dish that is cooked to order",
           "intent": "Ask for plenty of vegetables in noodle soup or stir-fried noodles: may I have, vegetables, a lot, said twice. Not the word for adding, which can mean a paid extra.",
@@ -3002,6 +3014,61 @@
             "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
             "The line means: Sauce on the side, please.",
             "It is a wish about taste. It says nothing about an allergy."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "more-minced-pork",
+          "situation": "At a food stall, right after ordering a dish that is cooked to order",
+          "intent": "Ask for more minced pork on the plate or in the bowl, as a paid extra: add, minced pork. The same pattern as 'Add a fried egg, please.', with no opening request word. Name the minced pork in full, because the plain word for pork can bring sliced pork.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: More minced pork, please."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "more-chicken",
+          "situation": "At a food stall, right after ordering a dish that is cooked to order",
+          "intent": "Ask for more chicken on the plate or in the bowl, as a paid extra: add, chicken. The same pattern as 'Add a fried egg, please.', with no opening request word.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: More chicken, please."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "more-crispy-pork",
+          "situation": "At a food stall, right after ordering a dish that is cooked to order",
+          "intent": "Ask for more crispy pork on the plate or in the bowl, as a paid extra: add, crispy pork. The same pattern as 'Add a fried egg, please.', with no opening request word.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: More crispy pork, please."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "more-beef",
+          "situation": "At a food stall, right after ordering a dish that is cooked to order",
+          "intent": "Ask for more beef on the plate or in the bowl, as a paid extra: add, beef. The same pattern as 'Add a fried egg, please.', with no opening request word. At a stall the everyday word for meat means beef.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: More beef, please."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "more-shrimp",
+          "situation": "At a food stall, right after ordering a dish that is cooked to order",
+          "intent": "Ask for more shrimp on the plate or in the bowl, as a paid extra: add, shrimp. The same pattern as 'Add a fried egg, please.', with no opening request word.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: More shrimp, please."
           ]
         },
         {
