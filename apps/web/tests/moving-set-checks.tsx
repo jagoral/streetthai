@@ -1,0 +1,131 @@
+import { expect, test } from "vitest";
+import { page } from "vitest/browser";
+import {
+  finishMovements,
+  hear,
+  movements,
+  open,
+  picture,
+  playAll,
+  rowOf,
+  say,
+  setMotion,
+  slides,
+  stage,
+  step,
+  useMovingPictures,
+  word,
+  wordNumber,
+  wordsIn,
+} from "./moving-pictures-harness.tsx";
+import { boxOf, expectNoOverlap, framesPassed, type PageSize } from "./screen-checks.ts";
+
+/** The smallest phone, the usual phone and the smallest laptop, where a row has the least room. */
+const rowSizes: readonly PageSize[] = [
+  [320, 640],
+  [390, 844],
+  [1024, 768],
+];
+/** The smallest phone and the lowest laptop, where the whole screen of a word has the least room. */
+const stageSizes: readonly PageSize[] = [
+  [320, 640],
+  [1024, 600],
+];
+
+export interface MoreSizes {
+  readonly rows?: readonly PageSize[];
+  readonly stages?: readonly PageSize[];
+}
+
+/**
+ * What each set of moving pictures must keep with its own words and pictures. Every set has a test file that
+ * calls this, so the files share the machines of CI. The larger pages are the same for all sets, so only the set
+ * with the longest words measures them too, as `more`.
+ */
+export function checkMovingSet(id: string, more: MoreSizes = {}): void {
+  useMovingPictures(`moving-set-${id}-test`);
+
+  test("every picture stands until the voice, moves in both steps, and rests in the end", async () => {
+    await setMotion("no-preference");
+    const app = await open({}, id);
+    for (const { meaning } of wordsIn(id)) {
+      for (const wanted of ["1", "2"]) {
+        const clips = app.audio.started.length;
+        await word(meaning).click();
+        await expect.poll(() => app.audio.started.length).toBe(clips + 1);
+        app.audio.setClipTime({ position: 0.02, length: 0.8 });
+        await expect.poll(step).toBe(wanted);
+        expect(movements(), `${meaning}, step ${wanted}`).not.toEqual([]);
+        finishMovements();
+        for (const slide of slides()) slide.finish();
+        await framesPassed();
+        expect(movements(), `${meaning}, step ${wanted}`).toEqual([]);
+        await say(app, meaning);
+      }
+    }
+  });
+
+  test.each([...stageSizes, ...(more.stages ?? [])])(
+    "at %i x %i every word of the stage is whole at one size, with nothing to scroll",
+    async (width, height) => {
+      await page.viewport(width, height);
+      const app = await open({}, id);
+      await playAll().click();
+      const sizes = new Set<string | null | undefined>();
+      for (const [index] of wordsIn(id).entries()) {
+        await expect.poll(() => app.audio.started.length).toBe(index + 1);
+        await expect.element(wordNumber(index + 1, wordsIn(id).length)).toBeVisible();
+        const popup = stage().element();
+        expect(popup.scrollHeight).toBeLessThanOrEqual(popup.clientHeight);
+        expect(popup.scrollWidth).toBeLessThanOrEqual(popup.clientWidth);
+        const thai = popup.querySelector('[data-slot="tone-syllables"]');
+        sizes.add(thai?.getAttribute("data-size"));
+        app.audio.finish();
+      }
+      expect(sizes.size).toBe(1);
+    },
+  );
+
+  test.each([...rowSizes, ...(more.rows ?? [])])(
+    "at %i x %i an open row shows its picture and its word whole at one size, and covers nothing",
+    async (width, height) => {
+      await page.viewport(width, height);
+      const app = await open({}, id);
+      const sizes: string[] = [];
+      for (const { meaning } of wordsIn(id)) {
+        await hear(app, meaning);
+        expectWhole(meaning, height);
+        for (let look = 0; look < 4; look += 1) {
+          await new Promise(requestAnimationFrame);
+          const thai = rowOf(meaning).querySelector('.open-word-thai [data-slot="tone-syllables"]');
+          sizes.push(`${meaning}: ${thai?.getAttribute("data-size")}`);
+        }
+      }
+      expect([...new Set(sizes)]).toEqual(wordsIn(id).map(({ meaning }) => `${meaning}: long`));
+      expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(width);
+    },
+  );
+}
+
+function expectWhole(meaning: string, height: number): void {
+  const row = rowOf(meaning);
+  const [english, drawn, thai] = [".word-lanes-english span", picture, ".open-word-thai"].map(
+    (part) => row.querySelector(part),
+  );
+  if (!english || !drawn || !thai) throw new Error("a row without its parts");
+  const ground = boxOf(row);
+  const seen = boxOf(drawn);
+  expect(seen.right - seen.left).toBeCloseTo(
+    Math.min(ground.right - ground.left, height * 0.58),
+    0,
+  );
+  expectNoOverlap([english, thai, drawn]);
+  expect(boxOf(thai).bottom).toBeLessThanOrEqual(ground.bottom);
+  expect(boxOf(thai).right).toBeLessThanOrEqual(ground.right);
+  expect(row.querySelector(".word-lanes-thai")?.checkVisibility({ visibilityProperty: true })).toBe(
+    false,
+  );
+  const foot = document.querySelector('[data-slot="screen-footer"]')?.getBoundingClientRect();
+  expect(ground.bottom).toBeLessThanOrEqual((foot?.top ?? height) + 1);
+  expect(ground.top).toBeGreaterThanOrEqual(0);
+}

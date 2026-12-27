@@ -11,6 +11,8 @@ import {
 } from "fast-check";
 import { getRxStorageMemory } from "rxdb/plugins/storage-memory";
 import { expect, test } from "vitest";
+import { walkTwoAreas } from "./area-walks.ts";
+import { walkTwoSavedLists } from "./saved-walks.ts";
 import { SavedDevice, finish, type Tab } from "./saved-device.ts";
 
 /**
@@ -52,6 +54,16 @@ const code = {
 const withCrashes = events([tap, step, crash, code]);
 const withoutNotes = events([tap, step, fullStorage]).map(inOneTab);
 const withRefusals = events([tap, step, crash, fullStorage, fullDisk, code]);
+
+const areaSeeds = Array.from({ length: 10 }, (_, index) => 77 + index);
+
+test.each(areaSeeds)("two devices with the real stores end alike, from seed %i", (areaSeed) => {
+  expect(() => walkTwoAreas(500, areaSeed)).not.toThrow();
+});
+
+test.each(areaSeeds)("two lists of saved phrases end alike, from seed %i", async (areaSeed) => {
+  await expect(walkTwoSavedLists(50, areaSeed)).resolves.toBeUndefined();
+});
 
 test("whatever was shown is there after any close or crash, in its place, with two tabs", async () => {
   let crashes = 0;

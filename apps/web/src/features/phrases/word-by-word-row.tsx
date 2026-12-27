@@ -1,27 +1,13 @@
 import type { Clip, PhraseLine, VendorLine } from "@streetthai/content";
 import { wordByWordGap, wordByWordLengths, wordByWordSize } from "@streetthai/ui";
-import {
-  useEffect,
-  useId,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
-import type { ClipPart } from "../../audio/part-player.ts";
 import { TextRuler } from "../../components/text-ruler.tsx";
-import {
-  RidingBall,
-  ToneSyllable,
-  toneLineStyle,
-  type ToneGaps,
-} from "../../components/tone-syllables.tsx";
+import { ToneSyllable, toneLineStyle, type ToneGaps } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
-import type { BallRide } from "../../ride/use-ball-ride.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import type { StageLine } from "./stage-cards.tsx";
+import { useLitWord } from "./use-lit-word.ts";
 import { meantWords, type MeantWord } from "./word-meanings.ts";
 import { wordPart } from "./word-part.ts";
 
@@ -113,47 +99,23 @@ export function WordByWordRow({ line, label, audio, memory, className, icon }: W
   );
 }
 
-export interface WordsProps {
+interface WordsProps {
   words: readonly MeantWord[];
   clip: Clip | undefined;
-  audio: Pick<AudioPlayer, "playPart">;
+  audio: AudioPlayer;
   /** What a screen reader calls the list of words. */
   name: string;
-  /** The ball of the whole line, which rides these strokes. */
-  ride?: BallRide | undefined;
-  /** The syllable that starts a row of its own, such as the number after the name of a dish. */
-  newRowAt?: number | undefined;
-  className?: string;
 }
 
-export function Words({ words, clip, audio, name, ride, newRowAt, className }: WordsProps) {
+function Words({ words, clip, audio, name }: WordsProps) {
   const space = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [meanings, setMeanings] = useState<readonly number[]>([]);
-  const isLesson = ride !== undefined;
+  const { lit, light } = useLitWord();
   const texts = useMemo(() => words.map(({ meaning }) => meaning), [words]);
-  const [lit, setLit] = useState<Lit>();
-  const rows = useMemo(() => inRows(words, newRowAt), [words, newRowAt]);
-  const largest = Math.min(
-    ...rows.map((row) => {
-      const from = words.findIndex((first) => first === row[0]);
-      return wordByWordSize({
-        syllables: row.flatMap(({ syllables }) => syllables),
-        meanings: meanings
-          .slice(from, from + row.length)
-          .map((meaning) => (isLesson ? Math.max(fingerWidth, meaning) : meaning)),
-        width,
-      });
-    }),
-  );
-  const size = { ...wordByWordLengths(largest), ...(ride !== undefined && ballOf(largest)) };
+  const syllables = words.flatMap((word) => word.syllables);
+  const size = wordByWordLengths(wordByWordSize({ syllables, meanings, width }));
   const gaps: ToneGaps = { word: wordByWordGap / size.word, join: joinGap };
-
-  useEffect(() => {
-    if (lit === undefined) return undefined;
-    const timer = setTimeout(() => setLit(undefined), lit.milliseconds);
-    return () => clearTimeout(timer);
-  }, [lit]);
 
   useLayoutEffect(() => {
     const element = space.current;
@@ -166,77 +128,59 @@ export function Words({ words, clip, audio, name, ride, newRowAt, className }: W
   }, []);
 
   return (
-    <div className={cn("px-4 pt-1.5 pb-5 @min-[320px]:px-6", className)}>
+    <div className="px-4 pt-1.5 pb-5 @min-[320px]:px-6">
       <div ref={space} className="relative">
         <TextRuler texts={texts} className={meaningType} onWidths={setMeanings} />
-        <div ref={ride?.phrase} data-ride={ride?.phase} className="relative">
-          <div
-            className="flex flex-col gap-y-7 font-sound font-semibold"
-            style={toneLineStyle(size, gaps)}
-          >
-            {rows.map((row) => (
-              <ul
-                key={row[0]?.from}
-                aria-label={name}
-                className="flex flex-wrap items-start gap-y-7"
-                style={{ columnGap: wordByWordGap }}
-              >
-                {row.map((word) => {
-                  const part = wordPart(clip, word);
-                  const drawn = (
-                    <>
-                      <span className="flex flex-wrap gap-y-2">
-                        {word.syllables.map((syllable, index) => (
-                          <ToneSyllable
-                            key={index}
-                            syllable={syllable}
-                            joinsPrevious={index > 0}
-                            size={size}
-                            gaps={gaps}
-                            ride={ride}
-                            isFirst={ride !== undefined && word.from === 0 && index === 0}
-                          />
-                        ))}
-                      </span>
-                      <span
-                        data-slot={isLesson ? "word-meaning" : undefined}
-                        className={cn(
-                          "block text-center font-interface text-foreground",
-                          meaningType,
-                        )}
-                      >
-                        {word.meaning}
-                      </span>
-                    </>
-                  );
-                  return (
-                    <li key={word.from}>
-                      {part === undefined || clip === undefined ? (
-                        drawn
-                      ) : (
-                        <button
-                          type="button"
-                          data-lit={lit?.from === word.from}
-                          onClick={() => {
-                            setLit({ from: word.from, milliseconds: litFor(part) });
-                            audio.playPart(clip.url, part);
-                          }}
-                          className={cn(
-                            isLesson && "min-w-11",
-                            "block rounded-sm text-left select-none transition-[scale,background-color,box-shadow] data-[lit=true]:bg-secondary data-[lit=true]:shadow-[0_0_0_0.3125rem_var(--secondary)] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100",
-                          )}
-                        >
-                          {drawn}
-                        </button>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            ))}
-          </div>
-          {ride !== undefined && <RidingBall ride={ride} size={size} />}
-        </div>
+        <ul
+          aria-label={name}
+          className="flex flex-wrap items-start gap-y-7 font-sound font-semibold"
+          style={{ ...toneLineStyle(size, gaps), columnGap: wordByWordGap }}
+        >
+          {words.map((word) => {
+            const part = wordPart(clip, word);
+            const drawn = (
+              <>
+                <span className="flex flex-wrap gap-y-2">
+                  {word.syllables.map((syllable, index) => (
+                    <ToneSyllable
+                      key={index}
+                      syllable={syllable}
+                      joinsPrevious={index > 0}
+                      size={size}
+                      gaps={gaps}
+                      ride={undefined}
+                      isFirst={false}
+                    />
+                  ))}
+                </span>
+                <span
+                  className={cn("block text-center font-interface text-foreground", meaningType)}
+                >
+                  {word.meaning}
+                </span>
+              </>
+            );
+            return (
+              <li key={word.from}>
+                {part === undefined || clip === undefined ? (
+                  drawn
+                ) : (
+                  <button
+                    type="button"
+                    data-lit={lit === word.from}
+                    onClick={() => {
+                      light(word.from, part);
+                      audio.playPart(clip.url, part);
+                    }}
+                    className="block rounded-sm text-left select-none transition-[scale,background-color,box-shadow] data-[lit=true]:bg-secondary data-[lit=true]:shadow-[0_0_0_0.3125rem_var(--secondary)] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100"
+                  >
+                    {drawn}
+                  </button>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </div>
   );
@@ -244,30 +188,3 @@ export function Words({ words, clip, audio, name, ride, newRowAt, className }: W
 
 const meaningType = "text-ui-xs font-normal";
 const joinGap = 0.215;
-
-function inRows(words: readonly MeantWord[], newRowAt: number | undefined) {
-  if (newRowAt === undefined) return [words];
-  return [
-    words.filter(({ from }) => from < newRowAt),
-    words.filter(({ from }) => from >= newRowAt),
-  ];
-}
-
-/** The ball over words this small. It stays under the letters and over the meanings. */
-function ballOf(word: number) {
-  return { ball: Math.round(word * 0.6), ballEdge: 3 };
-}
-
-/** The word that sounds alone, which stands on a tint for as long as it does. */
-interface Lit {
-  readonly from: number;
-  readonly milliseconds: number;
-}
-
-function litFor({ from, to }: ClipPart): number {
-  return Math.max(shortestLight, (to - from) * 1000);
-}
-
-const shortestLight = 600;
-/** The least width of a word that a finger can tap, in px. */
-const fingerWidth = 44;

@@ -13,28 +13,29 @@ export const Route = createFileRoute("/food/$slug")({
   loader: async ({ params, context }) => {
     const dish = await context.content.getDish(params.slug);
     if (dish === undefined) throw notFound();
-    const [changes, dishes] = await Promise.all([
+    const [changes, short, dishes] = await Promise.all([
       context.content.getOrderChanges(params.slug),
+      context.content.getShortOrders(params.slug),
       context.content.listDishes(),
     ]);
-    return { dish, changes, dishes };
+    return { dish, changes, short, dishes };
   },
   head: ({ loaderData }) => pageTitle(loaderData?.dish.name),
   component: DishPage,
 });
 
 function DishPage() {
-  const { dish, changes, dishes } = Route.useLoaderData();
+  const { dish, changes, short, dishes } = Route.useLoaderData();
   const { audio, db, listScroll, slower, stage } = Route.useRouteContext();
-  const { voice, choose } = useLearnerVoiceChoice(db);
+  const { voice } = useLearnerVoiceChoice(db);
   const search = readDishSearch({ ...Route.useSearch() });
   const onBack = () => listScroll.returnTo(search.list ?? dishListName);
-  const order = { search, dish, changes, audio, slower, voice, onVoiceChange: choose, onBack };
+  const order = { search, dish, changes, short, audio, slower, voice, onBack };
   return (
     <>
       <AskPoliteWord />
       <ByWidth
-        phone={<DishScreen key={dish.slug} {...order} />}
+        phone={<DishScreen key={dish.slug} {...order} memory={stage} />}
         desktop={<DishDesktop {...order} dishes={dishes} memory={stage} />}
       />
     </>

@@ -721,6 +721,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "a7bf34cbdc4bd29e1e63f52f9dfec8a7eea4fbee0636fd4ea0fc7d5d4f837b63",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "แล้วสบายดีไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "สบายดีครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ก็เรื่อยๆ ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "a7bf34cbdc4bd29e1e63f52f9dfec8a7eea4fbee0636fd4ea0fc7d5d4f837b63",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "And what about you (older sibling / phii)? Natural everyday spoken Thai bouncing a question back to someone addressed politely as phii; both ครับ and คะ are right for a question, nothing odd.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "(My) name is Bee. Natural spoken Thai with omitted subject and proper statement particles ครับ/ค่ะ; nothing odd.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "(I) come from Chiang Mai. Natural spoken Thai with omitted subject and proper statement particles ครับ/ค่ะ; nothing odd.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "another-pillow": [
@@ -3717,6 +3761,52 @@
       "date": "2026-12-26"
     }
   ],
+  "can-i-pay-by-card": [
+    {
+      "textHash": "caf674f8049f62615eed0e636a41b188b2dec798105c5b4f3387e977e1360f18",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "จ่ายบัตรได้ไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "รับแต่เงินสดครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "caf674f8049f62615eed0e636a41b188b2dec798105c5b4f3387e977e1360f18",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Can I pay by card? Natural everyday Thai at a till, correct endings.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Yes, you can / Sure. Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "We only accept cash / Cash only. Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
   "can-i-sit-here": [
     {
       "textHash": "7c2f8978ea542b5a5310f39699801d5956f461de2d66bca80b6fb8b73f7f6ce0",
@@ -4647,6 +4737,30 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "42ee909067c2ad04be9683035530be038470c69fe6d743b15d0b300f330d0abe",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชนแก้วครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "42ee909067c2ad04be9683035530be038470c69fe6d743b15d0b300f330d0abe",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Cheers! (literally 'clink glasses'). Natural Thai, slightly polite with ครับ/ค่ะ.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "clean-the-room": [
@@ -7043,6 +7157,94 @@
         }
       ],
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "c6547176b39773217af0231109701be08733a66c4b43663c26be7c427642d5b5",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "กินแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "กินอะไรครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เสียดายจังครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "c6547176b39773217af0231109701be08733a66c4b43663c26be7c427642d5b5",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I've eaten already. Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "What did you eat? Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "That's good / Good to hear. Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "d491be2682cf7a5cea71fe3daaa25560bd4ad6b173b2a230ab4484ac1b168400",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "กินแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "กินอะไรมาคะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ดีแล้วค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "d491be2682cf7a5cea71fe3daaa25560bd4ad6b173b2a230ab4484ac1b168400",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I've eaten already / Have eaten already (polite; subject omitted, กินข้าว means eating a meal). Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "What did you eat? (polite question, with มา implying what you just ate / ate earlier). Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "That's good / Good (glad to hear it) (polite). Natural everyday spoken Thai response.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "eaten-yet": [
@@ -8701,6 +8903,50 @@
         }
       ],
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "0f0dd7087f8b619114915bb5388c7c5f89b449b8f523b41e41674fb4333194c4",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากอังกฤษครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อ๋อ จากอังกฤษเหรอครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "มาอยู่ไทยนานหรือยังครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "0f0dd7087f8b619114915bb5388c7c5f89b449b8f523b41e41674fb4333194c4",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "\"I'm from England / the UK\" (subject omitted, literally \"come from England/the UK\"), polite statement with ครับ/ค่ะ. Completely natural everyday spoken Thai; nothing wrong or odd.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "\"What's your name?\" (subject omitted, literally \"named what?\"), polite question with ครับ/คะ. Natural everyday spoken Thai and the female question particle คะ is spelled correctly; omitting คุณ can feel slightly direct with much older strangers, though ครับ/คะ keeps it polite.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "\"I'm from Chiang Mai\" (subject omitted, literally \"come from Chiang Mai\"), polite statement with ครับ/ค่ะ. Completely natural everyday spoken Thai; nothing wrong or odd.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "gecko-in-my-room": [
@@ -9409,6 +9655,30 @@
         }
       ],
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "55544e55b609cd7924aa3556802e3994f022e8972e823229e9473eabfa3752c7",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ดีเลยครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "55544e55b609cd7924aa3556802e3994f022e8972e823229e9473eabfa3752c7",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "What a great idea! / That's a really good idea. Natural everyday Thai.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "good-luck": [
@@ -10481,6 +10751,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "fcb1576efabaff92311591a435088e64401f73d2888862ea1ac25823e490ca59",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มีครีมกันแดดไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "มีค่ะ อยู่ตรงโน้นค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่มีค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "fcb1576efabaff92311591a435088e64401f73d2888862ea1ac25823e490ca59",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you have sunscreen? Natural everyday Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Yes, we do — it's over there. Natural everyday Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Sorry, it's all out / sold out. Natural polite Thai.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "have-this-one": [
@@ -10654,6 +10968,72 @@
         },
         {
           "first": "Twenty baht. Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "386ca62f35936bd6f9b202ae5ead35d5eb78cc3813953873da3d40c837b7d363",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เอาอันนี้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เอากี่อันคะ",
+          "marks": "22122",
+          "problem": "A seller warning about spice would normally soften the first part with na (เผ็ดหน่อยนะ), and without it the opening can sound like a request to make it spicier."
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "e20a47f187ae62c2d8663de06740ab7fb67abeed4f55d8aadde077d8a705eabc",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เอาอันนี้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "กี่อันคะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เอาอะไรอีกไหมคะ",
+          "marks": "22122",
+          "problem": "A seller would normally soften the warning with na, as in 'phet noi na', because the bare 'phet noi' can sound like a request to make it a bit spicy."
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "e20a47f187ae62c2d8663de06740ab7fb67abeed4f55d8aadde077d8a705eabc",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'll take this one (polite: male ครับ / female ค่ะ). Natural, standard everyday spoken Thai for ordering or choosing an item while pointing at it.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "This one, right? / This one, okay? (polite: male ครับ / female คะ). Natural everyday spoken Thai used either to confirm a selection or to gently indicate an item; นะคะ uses the right คะ ending.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "It's a bit spicy—can you eat it? (polite question: male ครับ / female คะ). Natural everyday spoken Thai, such as a vendor or host checking if someone can handle the heat; slightly brisk without นะ after หน่อย and กิน is casual compared to ทาน, but nothing is wrong.",
           "marks": "22222",
           "problem": null
         }
@@ -14715,6 +15095,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "0d6ac974c9d4536583813c7b2a8b956eb0e0706ae2f6c9c0720f644dfe498526",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ใช่ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อ้าว เหรอครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ขอโทษครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "0d6ac974c9d4536583813c7b2a8b956eb0e0706ae2f6c9c0720f644dfe498526",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "No, that's not right / It isn't. Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Oh, sorry! Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Which one, then? Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "its-difficult": [
@@ -16661,6 +17085,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "dcbfb3c2974b185ef8368d85f3e6b67d4d8d8cb83ccccd6517f9c35f774ee1b2",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "แบบนี้ถูกไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ใช่ ถูกแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ยกศอกขึ้นอีกหน่อยครับ",
+          "marks": "22122",
+          "problem": "A trainer would more usually say บิดสะโพกอีกหน่อย, and bare อีก at the end sounds clipped."
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "dcbfb3c2974b185ef8368d85f3e6b67d4d8d8cb83ccccd6517f9c35f774ee1b2",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Like this, right? Natural everyday Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Exactly! / Spot on! Natural everyday Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Twist your hips more. Natural terse coaching/drill command without a polite ending.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "like-this-photo": [
@@ -17551,6 +18019,30 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "c98ee9275b74eb236846a202af0cfdb2702a6a84cce48106110e905c1640a498",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เหมือนกันครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "c98ee9275b74eb236846a202af0cfdb2702a6a84cce48106110e905c1640a498",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Same / Me too / Likewise. Natural polite everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "medicine-for-this": [
@@ -18873,6 +19365,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "7bebbbc2e5959be3808d35badb726a22a84f0604cbfb6a568ec34ad56ebf8478",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "น้ำอุ่นไม่ร้อนครับ",
+          "marks": "22122",
+          "problem": "For a shower people usually say น้ำอุ่นไม่ร้อน or ไม่มีน้ำอุ่น, while bare น้ำไม่ร้อน sounds like talk about boiling water."
+        },
+        {
+          "first": "เดี๋ยวให้ช่างไปดูให้นะคะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เปิดเบรกเกอร์หรือยังคะ",
+          "marks": "12222",
+          "problem": "ขึ้นไป means going up to have a look, which the card does not say and which is wrong if the person is not below."
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "7bebbbc2e5959be3808d35badb726a22a84f0604cbfb6a568ec34ad56ebf8478",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "The water isn't hot. Natural everyday Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Since when? Natural everyday Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I'll go upstairs and check it for you in a moment. Natural everyday Thai.",
+          "marks": "12222",
+          "problem": "ขึ้นไป specifically means 'go upstairs', which is narrower than the card's general 'I'll come and have a look' (เดี๋ยวไปดูให้นะครับ/คะ works on any floor)."
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "no-ice": [
@@ -19289,6 +19825,30 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "61e641f93866251259440fd6ce5d969d25efb32c2e7255286af2f8d3dc988773",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่เป็นไรครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "61e641f93866251259440fd6ce5d969d25efb32c2e7255286af2f8d3dc988773",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "It's okay / No worries / Don't mention it. Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "not-going-if-it-rains": [
@@ -19995,6 +20555,30 @@
         }
       ],
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "b4d6071d3321fc4af831a50e753e28c9b4c513a2f37432ac2758d1c0426ec618",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ได้เลยครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "b4d6071d3321fc4af831a50e753e28c9b4c513a2f37432ac2758d1c0426ec618",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Sure! / Of course! Natural everyday Thai.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "oh-i-see": [
@@ -20116,6 +20700,54 @@
       "lines": [
         {
           "first": "Sure! / Go ahead! / No problem! Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "853507ce5219357526426c3475a481304c2cc3f23601ae2e3aae0e0d51b07cc9",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "853507ce5219357526426c3475a481304c2cc3f23601ae2e3aae0e0d51b07cc9",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Sure / Go ahead / No problem. Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "bda22c9f3d81dddfd42e707335817c12aa0e63ce728c2d0e92197d63a1ade84c",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "bda22c9f3d81dddfd42e707335817c12aa0e63ce728c2d0e92197d63a1ade84c",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Sure thing! / Go right ahead! / No problem at all. Natural everyday Thai.",
           "marks": "22222",
           "problem": null
         }
@@ -24337,6 +24969,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "49c77f1460ece72ccb54dd2aa1aa752118a21967a7f7808f0ff67ec894f9d165",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เกษียณแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ดีจังเลยค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เมื่อก่อนทำงานอะไรคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "49c77f1460ece72ccb54dd2aa1aa752118a21967a7f7808f0ff67ec894f9d165",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm already retired. Natural polite everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "What work did you do before? Natural polite everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "You don't look like you've reached retirement age at all. Natural polite compliment in spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "return-ticket": [
@@ -26487,6 +27163,94 @@
         }
       ],
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "ab9b933215f4aafc739547bd6f0674a8d3143153decfdf17f915fc21cd547aa3",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ขอโทษครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่เป็นไรครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เชิญครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "ab9b933215f4aafc739547bd6f0674a8d3143153decfdf17f915fc21cd547aa3",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Sorry / Excuse me (polite). Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "It's okay / No problem / Never mind (polite). Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "It's okay, it's just a tiny bit / barely anything (polite; fits brushing off a small bump, wait, or minor mishap). Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "bb66d016343ff7395cc253709c6e5834d9805a032de84b5438e364156aeb6d91",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ขอโทษครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่เป็นไรค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เชิญค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "bb66d016343ff7395cc253709c6e5834d9805a032de84b5438e364156aeb6d91",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Sorry / Excuse me. Natural everyday Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "It's okay / No worries / Never mind. Natural everyday Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "It's fine, it's just a tiny bit / nothing much. Natural everyday Thai.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "sorry-for-your-loss": [
@@ -28431,6 +29195,50 @@
         }
       ],
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "712f99a13d00f44a7c5a98577eaa67c1d328bcdf902d25bb8c7885cfc74b1c2f",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ขอบคุณมากครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่เป็นไรครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ยินดีครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "712f99a13d00f44a7c5a98577eaa67c1d328bcdf902d25bb8c7885cfc74b1c2f",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Thank you very much indeed / Thank you so much (warm, polite). Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "It's okay / No problem / You're welcome (polite). Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "If you need anything, you can let me know anytime (warm, polite). Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "that-hurts": [
@@ -28710,6 +29518,30 @@
     },
     {
       "textHash": "6fe656e46cd8019111701fe1b084bf39caf3f7112be7b68cb04301e899ccab67",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Yes / That's right. Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "9b0b70261b1d4212ce06beaea2d82fabe5ca6b885498a21d21cbad888475eaa9",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ใช่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "9b0b70261b1d4212ce06beaea2d82fabe5ca6b885498a21d21cbad888475eaa9",
       "reader": "gemini",
       "lines": [
         {
@@ -29122,6 +29954,50 @@
         },
         {
           "first": "Do you like Thailand?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "17200380c0637520db9aa4693bc79a04d5d8ef2c8294e686ad22abaff349057b",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "สามวันครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "แล้วจะอยู่กี่วันคะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ชอบเมืองไทยไหมคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "17200380c0637520db9aa4693bc79a04d5d8ef2c8294e686ad22abaff349057b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Three days. Natural polite short reply in everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "You speak very well / are really good at talking. Natural polite spoken Thai; without naming a language it can mean either fluent in context or talkative/articulate.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Do you like Thailand? Natural polite everyday spoken Thai.",
           "marks": "22222",
           "problem": null
         }
@@ -29853,6 +30729,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "fb5bcaeff9b2c68d0e1fb50abe4ecead6ba545a9555ecbd3d066270d1c588b20",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ขอลองได้ไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ค่ะ ห้องลองอยู่ทางโน้นค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ตัวนี้ลองไม่ได้นะคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "fb5bcaeff9b2c68d0e1fb50abe4ecead6ba545a9555ecbd3d066270d1c588b20",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Can I try it (on)? Natural everyday Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "The mirror is over there. Natural Thai (though as a direct answer to 'Can I try it on?' it skips saying 'yes').",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Sorry, you can't try it (on). Natural polite Thai.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "try-this-shirt": [
@@ -31045,6 +31965,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "f4ea0e4d1ce38fa6516c224d9a7cceedd86571c4fb4fdefd8f4bf1d4134f3958",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อยากไปทะเลครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไปทะเลที่ไหนดีคะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไปด้วยกันสิคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "f4ea0e4d1ce38fa6516c224d9a7cceedd86571c4fb4fdefd8f4bf1d4134f3958",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I want to go to the beach / the sea. Natural everyday Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I want to go too. Natural everyday Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "When should we go? Natural everyday Thai.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "want-to-try-some": [
@@ -32977,6 +33941,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "0c77619fdb053d3256953687f87bfff113968802a2b119bb7158723720e3897f",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากจังหวัดอะไรครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "มาจากอังกฤษครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เป็นคนเชียงใหม่ค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "0c77619fdb053d3256953687f87bfff113968802a2b119bb7158723720e3897f",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Where are you from? / Where did you come from? Natural polite everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I'm from Chiang Mai. / I came from Chiang Mai. Natural polite everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I'm a Bangkok native (from Bangkok). And what about you (addressing someone older/senior, 'phi')? Natural spoken Thai, though written กรุงเทพ omits the abbreviation mark ฯ (กรุงเทพฯ) and พี่ assumes an older interlocutor.",
+          "marks": "21222",
+          "problem": "Bangkok is missing the standard Thai abbreviation mark ฯ (กรุงเทพฯ)."
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "where-get-on-boat": [
@@ -33115,6 +34123,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "863e520d65167f45b94e5823c8ebb65c91fa44571ff57c4386c0c1e72c8ed43a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เจอกันที่ไหนดีครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เจอกันที่บีทีเอสอโศกก็ได้ค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ที่ไหนก็ได้ค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "863e520d65167f45b94e5823c8ebb65c91fa44571ff57c4386c0c1e72c8ed43a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Where should we meet? Natural everyday Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Let's meet in front of the market, okay? Natural everyday Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I'll come pick you up shortly. Natural everyday Thai.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "where-to-queue": [
@@ -37421,6 +38473,30 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "6240ed209552e96c689183b860be7b486fe939fd4dd7820cee4c4f2722117f44",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ข้างล่างครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "6240ed209552e96c689183b860be7b486fe939fd4dd7820cee4c4f2722117f44",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Downstairs; below; underneath; at the bottom. Natural standalone word.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "word-dress": [
@@ -39879,6 +40955,30 @@
         }
       ],
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "52d837108226ea779c984a977b6392ed9f3bd2a7e828b90d7a56797cd6c0826c",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "แข็งแรง",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "52d837108226ea779c984a977b6392ed9f3bd2a7e828b90d7a56797cd6c0826c",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Strong, healthy, or sturdy (bare adjective, no polite particle). Natural standard Thai.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "word-is-the-same": [
@@ -39955,6 +41055,30 @@
         }
       ],
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "a53924bb0a98a0c7b5f59af66390fef9a7b749b47e63a2f1f4825dfedf59f9fd",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อ่อนแอ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "a53924bb0a98a0c7b5f59af66390fef9a7b749b47e63a2f1f4825dfedf59f9fd",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Weak or frail (bare adjective, no polite particle). Natural standard Thai.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "word-island": [
@@ -45583,6 +46707,30 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "d1db923efb8afd5b86ad1bdbac60e49d73e835d37da4d455cb1432ad40c27a61",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ข้างบนครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "d1db923efb8afd5b86ad1bdbac60e49d73e835d37da4d455cb1432ad40c27a61",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Upstairs; above; on top. Natural standalone word.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "word-van": [
@@ -47243,6 +48391,30 @@
         }
       ],
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "16278d1cdf6430aa3c1e8ec52d06376e1139053c6f65ae5124a93124941f62c2",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "สู้ๆ นะครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "16278d1cdf6430aa3c1e8ec52d06376e1139053c6f65ae5124a93124941f62c2",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Keep going! / Hang in there! / You've got this! Natural everyday Thai.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "younger-brother": [

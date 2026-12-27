@@ -17,11 +17,13 @@
         Mark     = markShown
         Apply    = joinSaves
     packages/progress/tests/sync.verify.test.ts walks these steps on the functions.
-    The exchange itself (Send, Put on the Memory Bank, the lock around Receive, Put and Mark) has no code
-    yet. The change that adds it confirms the correspondence.
+    - apps/web/src/sync/area-record.ts
+        note     = the tap that waits, then Send
+        receive  = the tap that waits, then Receive, Put and Mark, all in one turn of the lock that taps take
+    apps/web/tests/saved-walks.ts walks two devices on the real Memory Bank. Nothing calls area-record.ts yet.
 
   Last confirmed sync commit:
-    the functions above land together with this model; the exchange is not confirmed yet
+    the change that adds apps/web/src/sync/area-record.ts
 
   Bounds: one phrase, because no step reads or writes another one, and two devices. SavedSync.cfg allows
   two saves and one crash; tools/tla/rule-proofs.ts adds a lost database, and, for

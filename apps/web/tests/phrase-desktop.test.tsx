@@ -1,3 +1,4 @@
+import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
 import { noPlaces } from "../src/features/topics/places.ts";
 import { designTokens } from "@streetthai/ui";
 import { useParams } from "@tanstack/react-router";
@@ -179,6 +180,18 @@ test("1 puts what they may say in the large place and plays it, and 1 again trad
   await userEvent.keyboard("1");
   await expect.element(heading(howMuch.meaning)).toBeVisible();
   expect(audio.started.at(-1)).toBe(howMuch.lines.male.clip?.url);
+});
+
+test("Slower plays the large line slowly at once, also a reply", async () => {
+  const { audio } = mount("how-much");
+  await expect.element(heading(howMuch.meaning)).toBeVisible();
+  await userEvent.keyboard("1");
+  await expect.poll(() => audio.started).toHaveLength(1);
+  audio.finish();
+  await expect.element(page.getByRole("button", { name: /^Play: / })).toBeVisible();
+  await page.getByRole("button", { name: "Slower" }).click();
+  expect(audio.started).toEqual([audio.started[0], audio.started[0]]);
+  expect(audio.speed).toBe(0.75);
 });
 
 test("both replies are loaded before a click", async () => {
@@ -376,6 +389,7 @@ function mount(
     if (topic === undefined) throw new Error(`${open} has no Topic`);
     return (
       <PhrasesDesktop
+        meanings={createMeaningsSetting(() => window.localStorage)}
         topic={topic}
         places={noPlaces}
         card={{ ...card, ...change }}

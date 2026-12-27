@@ -8,6 +8,7 @@ import type { Clock } from "../../billing/clock.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
+import { slowerThatPlays } from "../../components/slower-that-plays.ts";
 import { asTitle } from "../../lib/as-title.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
@@ -16,6 +17,7 @@ import { StagePlayer, StageSlower } from "../../stage/stage-controls.tsx";
 import { ignoreHeldKey, keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
+import { useHighPoliteNote } from "../learner/high-polite-note.ts";
 import { HomeHeader } from "../home/home-header.tsx";
 import { useCardPlayback } from "../phrases/use-card-playback.ts";
 import { PhraseWarning } from "../phrases/phrase-warning.tsx";
@@ -119,6 +121,7 @@ function OpenPhrase({
     clock,
   );
   const card = cards.cardOf(phrase.id);
+  const whyHigh = useHighPoliteNote(isHeard ? card : undefined);
   const line: SpokenLine = card?.lines[voice] ?? noLine;
   const meanings = useWordMeanings(card?.lines[voice]);
   const clip = useClipPlayback({
@@ -192,7 +195,7 @@ function OpenPhrase({
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <h2 className="min-w-0 text-ui-title grand:text-ui-title-wide">{phrase.meaning}</h2>
             <HomeSave save={save} />
-            <WhatToDo isHeard={isHeard} className="pt-1 text-ui-lead" />
+            <WhatToDo isHeard={isHeard} note={whyHigh(card)} className="pt-1 text-ui-lead" />
           </div>
           <PhraseWarning phrase={phrase} />
         </div>
@@ -232,7 +235,16 @@ function OpenPhrase({
             />
           }
         >
-          <StageSlower slower={isSlower} onSlowerChange={slower.set} />
+          <StageSlower
+            slower={isSlower}
+            onSlowerChange={
+              slowerThatPlays(slower, {
+                audio,
+                isSounding: playback.status === "playing",
+                play: playback.toggle,
+              }).set
+            }
+          />
           <ClipError playback={playback} className="max-w-60 text-left" />
         </StagePlayer>
         <div className="flex shrink-0 gap-2">

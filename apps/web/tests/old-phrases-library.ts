@@ -34,6 +34,18 @@ export const warningCatalog = createContentCatalog(
   ),
 );
 
+/** The same, but the Scene that ends the second day has a name as long as the longest one of the course. */
+export const longNameCatalog = createContentCatalog(
+  "internal",
+  libraryFrom(
+    packs.map((pack) =>
+      parseStudioPack(
+        JSON.parse(JSON.stringify(pack).replaceAll("The Scene snack", "When something goes wrong")),
+      ),
+    ),
+  ),
+);
+
 /** The ids of the first Topic, in the order of the course. */
 export const course =
   oldPhrasesCatalog.topics[0]?.scenes.flatMap(({ phrases }) => phrases.map(({ id }) => id)) ?? [];

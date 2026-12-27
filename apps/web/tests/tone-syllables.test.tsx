@@ -241,7 +241,7 @@ test("a word wider than the page takes the rows it needs, with its meaning under
         fitted={{ size, width: undefined }}
         meanings={{
           texts: ["May", "polite word"],
-          widths: [undefined, undefined],
+          places: [],
           rows: [
             { from: 0, to: 1, ...row },
             { from: 1, to: 2, ...row },

@@ -44,6 +44,8 @@ export interface DishOrders {
   readonly name?: string;
   /** What is on the plate with every choice. Missing for a dish without a choice. */
   readonly description?: string;
+  /** What a Learner should know to say the order, whether there is a choice or not. */
+  readonly aboutLine?: string;
   /** What a Learner should know before the choice. */
   readonly advice?: string;
 }
@@ -51,7 +53,7 @@ export interface DishOrders {
 const cookedInAdvance = "Curry stalls cook it in advance. Ask what they have today.";
 
 const atBoatNoodles =
-  "Say this at a boat noodle stall. Sên-lék is the thin noodle, and the seller may ask which one you want.";
+  "Say this at a boat noodle stall. Sên-lék is the thin noodle. The seller may ask which you want. Nám-dtòk means waterfall. Here it is the name of the soup.";
 
 const thinNoodles = "Sên-lék is the thin noodle. The seller may ask which one you want.";
 
@@ -68,7 +70,7 @@ interface MeatName extends Pick<DishChoice, "meat" | "name"> {
  */
 export const dishOrders: Readonly<Record<string, DishOrders>> = {
   "pad-kra-pao": {
-    description: "Stir-fried with chili and holy basil, on rice, sometimes with a fried egg",
+    description: "Stir-fried with chili and holy basil, on rice, usually with minced pork",
     orders: withMeats("Pad kra pao", 1, [
       { meat: "minced-pork", name: "Minced pork" },
       { meat: "chicken", name: "Chicken" },
@@ -165,7 +167,7 @@ export const dishOrders: Readonly<Record<string, DishOrders>> = {
   "boat-noodles": {
     description:
       "Noodle soup in a dark, spiced broth, usually with meatballs and thickened with blood",
-    advice: atBoatNoodles,
+    aboutLine: atBoatNoodles,
     orders: withMeats(
       "Boat noodles",
       2,
@@ -178,7 +180,7 @@ export const dishOrders: Readonly<Record<string, DishOrders>> = {
   },
   "tom-yum-noodles": {
     description: "Hot, sour noodle soup with peanuts",
-    advice: thinNoodles,
+    aboutLine: thinNoodles,
     orders: withMeats(
       "Tom yum noodles",
       2,
@@ -236,6 +238,7 @@ export const dishOrders: Readonly<Record<string, DishOrders>> = {
   "nam-tok-moo": {
     name: "Nam tok",
     description: "Spicy grilled meat salad from Isan",
+    aboutLine: "Nám-dtòk means waterfall. Here it is the name of the dish.",
     orders: withMeats("Nam tok", 1, [
       { meat: "pork", name: "Pork" },
       { meat: "beef", name: "Beef" },

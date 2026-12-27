@@ -14,6 +14,7 @@ import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { ignoreHeldKey } from "../../stage/stage-keys.ts";
+import { useHighPoliteNote } from "../learner/high-polite-note.ts";
 import { CardBody } from "../phrases/card-body.tsx";
 import type { MeaningsSetting } from "../phrases/meanings-setting.ts";
 import { PhrasePlayer } from "../phrases/phrase-player.tsx";
@@ -142,6 +143,7 @@ function OpenPhrase(props: OpenPhraseProps) {
   });
   if (playback.status === "playing" && !isHeard) setHeard(true);
   useHeard(playback, old.hear);
+  const whyHigh = useHighPoliteNote(isHeard ? card : undefined);
   const alone = useMemo(() => ({ ...card, replyVariants: [], cue: undefined }), [card]);
   useLayoutEffect(() => {
     if (goesOn.current) next.current?.focus({ preventScroll: true });
@@ -174,6 +176,7 @@ function OpenPhrase(props: OpenPhraseProps) {
           <div className="@container mx-auto flex max-w-[390px] justify-end px-6">{onward}</div>
         ) : (
           <PhrasePlayer
+            audio={audio}
             playback={playback}
             label="Play your line"
             ride={ride}
@@ -195,7 +198,7 @@ function OpenPhrase(props: OpenPhraseProps) {
               From earlier days
             </p>
           }
-          also={<WhatToDo isHeard={isHeard} className="pt-1 text-ui-md" />}
+          also={<WhatToDo isHeard={isHeard} note={whyHigh(card)} className="pt-1 text-ui-md" />}
           foot={<MissedKey isHeard={isHeard} onMiss={old.miss} />}
         />
       </div>

@@ -19,6 +19,7 @@ import type { DbConnection } from "../src/db/use-street-thai-db.ts";
 import { createFirstSave } from "../src/features/saved/first-save.ts";
 import { createSavedStore } from "../src/features/saved/saved-store.ts";
 import { createConversationStore } from "../src/features/conversation/conversation-store.ts";
+import { createHighPoliteNote } from "../src/features/learner/high-polite-note.ts";
 import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
@@ -178,7 +179,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     clickSoundsSetting: clickSoundsSetting(),
     englishFirst: createEnglishFirst(() => window.localStorage),
     numbersFirst: createNumbersFirst(() => localStorage),
-    meaningsSetting: createMeaningsSetting(() => window.localStorage),
+    meaningsSetting: createMeaningsSetting(() => localStorage),
     slower: createSlowerStore(),
     clock,
     billingApi: server.api,
@@ -207,6 +208,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     listScroll: createListScroll(),
     stage: createStageMemory(),
     soundsMark: createSoundsMark(() => localStorage),
+    highPoliteNote: createHighPoliteNote(() => localStorage),
     conversationStore: createConversationStore(() => localStorage),
     movingPictures: setup.movingPictures ?? movingPictures,
   };

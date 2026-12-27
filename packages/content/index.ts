@@ -56,7 +56,7 @@ export { particleScript } from "./lib/data/particles.ts";
 export type { PackEntry, PackLibrary } from "./lib/packs.ts";
 export { indexOf, type LibraryIndex, type Stroke } from "./lib/library-index.ts";
 export type { SpecialLetter } from "./lib/library-lists.ts";
-export type { OrderChange } from "./lib/order-lines.ts";
+export type { OrderChange, ShortOrder, ShortOrders } from "./lib/order-lines.ts";
 export type { VerbUse } from "./lib/verb-lines.ts";
 export { lineWords, matchWords, type LineWord, type WordedLine } from "./lib/line-words.ts";
 export { parseStudioPack, StudioPackError } from "./lib/parse/studio-pack.ts";

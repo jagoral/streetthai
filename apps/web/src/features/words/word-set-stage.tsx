@@ -23,8 +23,15 @@ import { originSearch } from "../saved/list-search.ts";
 import { hasPicture, TopicPicture } from "../topics/topic-picture.tsx";
 import { seePass } from "../topics/topic-words.ts";
 import { EnglishFirstSwitch } from "./english-first-switch.tsx";
+import { stageFade } from "./moving/steady-rows.ts";
 import { PlayAllButton } from "./play-all-button.tsx";
-import { countSetWords, rowsInTwoColumns, wordsOf, wordsTitle } from "./set-words.ts";
+import {
+  countSetWords,
+  explainsStrokes,
+  rowsInTwoColumns,
+  wordsOf,
+  wordsTitle,
+} from "./set-words.ts";
 import { rowsOf, usePlayAll, type PlayAllHere } from "./use-play-all.ts";
 import { WaitingWordRow } from "./word-row.tsx";
 import {
@@ -110,7 +117,7 @@ export function WordSetStage({
   });
 
   const isTall = window.height >= 900 && window.width >= 1366;
-  const headStays = window.height >= 700;
+  const headStays = window.height >= (explainsStrokes(set.id) ? 800 : 700);
   const twoColumns = window.width >= 1240;
   const columns = {
     className: cn("-mx-4", twoColumns && "grid grid-flow-col grid-cols-2 gap-x-2"),
@@ -167,6 +174,7 @@ export function WordSetStage({
           >
             {(state === "ready" || isWaiting || state === "failed") && (
               <Hint
+                set={set}
                 line={hint}
                 state={state}
                 hasSound={playAll.canPlay}
@@ -348,8 +356,9 @@ function Fade({ edge, isOn }: FadeProps) {
       aria-hidden="true"
       className={cn(
         "pointer-events-none absolute -inset-x-4 to-background from-transparent",
-        edge === "top" ? "top-full h-6 bg-linear-to-t" : "bottom-full h-16 bg-linear-to-b",
+        edge === "top" ? "top-full h-6 bg-linear-to-t" : "bottom-full bg-linear-to-b",
       )}
+      style={edge === "bottom" ? { height: stageFade } : undefined}
     />
   );
 }
@@ -361,7 +370,10 @@ interface ScrollEdges {
   readonly headHeight: number;
 }
 
-/** What of the words `scroller` shows. It looks again when `content` changes. */
+/**
+ * What of the words `scroller` shows. It looks again when `content` changes. The parts of the page say how long
+ * it is, because rows that slide would make it longer for a moment.
+ */
 function useScrollEdges(scroller: RefObject<HTMLElement | null>, content: unknown): ScrollEdges {
   const [edges, setEdges] = useState<ScrollEdges>({
     isAtTop: true,
@@ -373,7 +385,11 @@ function useScrollEdges(scroller: RefObject<HTMLElement | null>, content: unknow
     if (element === null) return;
     const look = () => {
       const isAtTop = element.scrollTop < 1;
-      const isAtEnd = element.scrollTop + element.clientHeight >= element.scrollHeight - 1;
+      const length = [...element.children].reduce(
+        (sum, part) => sum + part.getBoundingClientRect().height,
+        0,
+      );
+      const isAtEnd = element.scrollTop + element.clientHeight >= length - 1;
       const headHeight = element.querySelector("[data-slot=stage-head]")?.clientHeight ?? 0;
       setEdges((last) =>
         last.isAtTop === isAtTop && last.isAtEnd === isAtEnd && last.headHeight === headHeight

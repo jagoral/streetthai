@@ -2,6 +2,7 @@ import type { SpokenLine, Voice } from "@streetthai/content";
 import { useState, type ReactNode } from "react";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { cdp, page, userEvent } from "vitest/browser";
+import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { DishDesktop } from "../src/features/food/dish-desktop.tsx";
 import { HomeStage } from "../src/features/home/home-stage.tsx";
@@ -75,7 +76,7 @@ test.each(switches)(
   async ({ screen: Screen, key, lines, choose }) => {
     const props = { audio: new FakeAudioPlayer(), motion: new FakeRideMotion(true) };
     mountScreen(() => <Screen {...props} />);
-    await expect.element(page.getByRole("button", { name: /^Play/ })).toBeVisible();
+    await expect.element(page.getByRole("button", { name: /^Play/ }).first()).toBeVisible();
     if (key !== undefined) await userEvent.keyboard(key);
     await expect.poll(shownWords).toEqual(wordsOf(lines.male));
     const last = shownWords().length - 1;
@@ -222,6 +223,7 @@ function Phrase({ audio, motion }: ScreenProps) {
   return (
     <PhraseStage
       memory={memory}
+      meanings={createMeaningsSetting(() => window.localStorage)}
       card={howMuch}
       audio={audio}
       slower={slower}
@@ -237,16 +239,20 @@ function Food({ audio, motion }: ScreenProps) {
   const [memory] = useState(createStageMemory);
   const dish = packDish("pad-thai");
   return (
-    <DishDesktop
-      dishes={[dish]}
-      dish={dish}
-      audio={audio}
-      slower={slower}
-      voice={voice}
-      onVoiceChange={setVoice}
-      memory={memory}
-      motion={motion}
-    />
+    <>
+      <DishDesktop
+        dishes={[dish]}
+        dish={dish}
+        audio={audio}
+        slower={slower}
+        voice={voice}
+        memory={memory}
+        motion={motion}
+      />
+      <button type="button" onClick={() => setVoice("female")}>
+        kâ
+      </button>
+    </>
   );
 }
 

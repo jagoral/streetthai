@@ -26,7 +26,7 @@ test.each([
     const { audio, local, close } = await open(path);
     await expect.element(question()).toBeVisible();
     await expect.element(question().getByRole("heading")).toHaveFocus();
-    expect(question().element().querySelector("[aria-pressed], [aria-checked]")).toBeNull();
+    expect(question().element().querySelector('[aria-pressed="true"]')).toBeNull();
     expectNoHorizontalOverflow(question().element());
 
     await card("female").click();
@@ -59,8 +59,13 @@ test.each([
   });
   await framesPassed();
   await expect.element(question()).toBeVisible();
+  await expect.element(card("male")).toHaveFocus();
+  for (const voice of ["female", "male"] as const) {
+    await userEvent.tab({ shift: true });
+    await expect.element(card(voice)).toHaveFocus();
+  }
   await userEvent.tab();
-  expect(question().element().contains(document.activeElement)).toBe(true);
+  await expect.element(card("female")).toHaveFocus();
   expect(address()).toBe(phrasePath);
 });
 

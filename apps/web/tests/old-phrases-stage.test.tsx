@@ -87,7 +87,7 @@ test("after the last new phrase the others stand there, then the day is done, an
   await page.getByRole("button", { name: "Finish" }).click();
   const done = page.getByRole("heading", { level: 2, name: "That is all for today" });
   await expect.element(done).toHaveFocus();
-  await expect.element(page.getByText("Today The Scene snack")).toBeVisible();
+  await expect.element(page.getByText("You finished “The Scene snack” today")).toBeVisible();
   const end = page.getByRole("main").element();
   expect(end.scrollHeight).toBeLessThanOrEqual(end.clientHeight);
   expectNoHorizontalOverflow(end);
@@ -115,7 +115,7 @@ test("with few old phrases Finish stands on the last new one, and the Scene lead
   await expect
     .element(page.getByRole("heading", { level: 2, name: "That is all for today" }))
     .toHaveFocus();
-  await page.getByRole("link", { name: "Today The Scene breakfast" }).click();
+  await page.getByRole("link", { name: "You finished “The Scene breakfast” today" }).click();
   await expect.poll(app.address).toBe("/topics/first-days");
   await expect
     .element(page.getByRole("heading", { level: 3, name: "The Scene breakfast" }))

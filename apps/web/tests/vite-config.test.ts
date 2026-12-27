@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { createContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
+import { resolveConfig } from "vite";
 import { expect, test } from "vitest";
 import { BUILD_MODE } from "../src/build-mode.ts";
 import { loadBuildContent } from "../src/build-content.ts";
@@ -15,6 +17,10 @@ import viteConfig, {
 } from "../vite.config.ts";
 
 const webDir = new URL("../", import.meta.url);
+const webConfig = {
+  configFile: fileURLToPath(new URL("vite.config.ts", webDir)),
+  root: fileURLToPath(webDir),
+};
 
 interface RootManifest {
   workspaces: { catalog: Record<string, string> };
@@ -38,6 +44,24 @@ test("vite-plugin-pwa builds and workbox-window ships, both pinned exactly in th
   );
   expect(manifest.devDependencies).toMatchObject({ "vite-plugin-pwa": "catalog:" });
   expect(manifest.dependencies).toMatchObject({ "workbox-window": "catalog:" });
+});
+
+test("a build writes its pages from a free port of its own, and never moves aside to another address", async () => {
+  const { preview } = await resolveConfig(
+    { ...webConfig, preview: { port: 0 } },
+    "serve",
+    "production",
+    "production",
+    true,
+  );
+  expect(preview).toMatchObject({ host: "127.0.0.1", port: 0 });
+});
+
+test("a dev server stands at one exact address, unless somebody opens it to a phone", async () => {
+  const { server } = await resolveConfig(webConfig, "serve");
+  expect(server.host).toBe("127.0.0.1");
+  const { server: open } = await resolveConfig({ ...webConfig, server: { host: true } }, "serve");
+  expect(open.host).toBe(true);
 });
 
 test("the PWA plugin generates a claiming Workbox service worker without manifest icons", () => {

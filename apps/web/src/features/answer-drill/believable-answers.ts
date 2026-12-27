@@ -6,7 +6,7 @@
 export const believableAnswers: Readonly<Record<string, readonly string[]>> = {
   "my-name-sam": ["I'm Bee. And you?", "Do you like it here?", "What do you do?"],
   "whats-your-name": ["Where are you from?", "I'm from Chiang Mai.", "I'm good."],
-  "thank-you": ["It's nothing.", "See you!", "OK!"],
+  "thank-you": ["No worries!", "See you!", "OK!"],
   sorry: ["What happened?", "Oh, sorry!", "Which one?"],
   "speak-slowly": ["I'll say it slowly.", "Just a moment, please.", "OK!"],
   "say-that-again": ["I'll speak slowly.", "Just a moment, please.", "Sorry!"],
@@ -27,7 +27,7 @@ export const believableAnswers: Readonly<Record<string, readonly string[]>> = {
   "thank-you-so-much": ["Come again!", "See you!", "I'm so glad!"],
   "no-chili": ["What would you like?", "Just a moment, please.", "Which one?"],
   "less-sweet": ["Would you like ice with that?", "Just a moment, please.", "Which one?"],
-  "pay-by-scan": ["Sure, go ahead.", "Wait a moment, please.", "Do you have small change?"],
+  "can-i-pay-by-card": ["Sure, go ahead.", "Wait a moment, please.", "Do you have small change?"],
   "stop-here": ["Where do you want to go?", "Wait a moment, please.", "Which one?"],
   "where-off-to": ["Busy with work.", "I'm good.", "I'm from Chiang Mai."],
   "out-for-walk": ["I think it'll rain later.", "Where are you going?", "I'm so glad!"],

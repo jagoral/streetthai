@@ -54,7 +54,7 @@ export function acceptedDays(days: readonly Day[], today: Day): readonly Day[] {
 
 /** Whether a day is not after tomorrow. After a flight to the west, tomorrow is a day that the Learner has seen. */
 export function isAcceptedDay(day: Day, today: Day): boolean {
-  return day <= dayAfter(today);
+  return day <= today || day <= dayAfter(today);
 }
 
 function latest(days: readonly Day[]): readonly Day[] {

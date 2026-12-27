@@ -258,7 +258,7 @@ test.each([
 ] as const)("after Play all, %s px show %s above the button", async (height, _shown) => {
   await page.viewport(390, height);
   const { audio } = await open("/phrases/words/numbers");
-  await page.getByRole("button", { name: "Play all", exact: true }).click();
+  await page.getByRole("button", { name: "Play all words", exact: true }).click();
   while (audio.started.length < 14) {
     const heard = audio.started.length;
     audio.finish();

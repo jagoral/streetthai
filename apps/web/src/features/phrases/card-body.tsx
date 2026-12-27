@@ -15,7 +15,7 @@ import {
   lineRowInGridClassName,
   lineRowsClassName,
 } from "./line-row.tsx";
-import { leastWidth } from "./card-fit.ts";
+import type { CardMeanings } from "./card-fit.ts";
 import { useWordMeanings } from "./word-meanings.ts";
 import { warningOf } from "./phrase-warnings.ts";
 import type { PhraseVoices } from "./phrase-voices.tsx";
@@ -93,9 +93,10 @@ export function CardBody({
   const texts = useWordMeanings(showsMeanings ? line : undefined);
   const [widths, setWidths] = useState<readonly number[]>([]);
   const under = useMemo(
-    () => texts && { widths, gap: meaningGap, height: meaningHeight },
+    () => texts && { ...widthsOf(texts, widths), gap: meaningGap, height: meaningHeight },
     [texts, widths],
   );
+  const measured = useMemo(() => texts && [...texts, ...texts.flatMap(halvesOf)], [texts]);
   const hasAnswer = large !== undefined && answer !== undefined;
   const fit = useCardFit(body, line, under, hasAnswer ? answerSlack : 0);
   const leave = useLineChange(body, reply);
@@ -201,17 +202,17 @@ export function CardBody({
               hasAnswer ? "flex-auto justify-end" : "flex-1 justify-center",
             )}
           >
-            {texts !== undefined && (
-              <TextRuler texts={texts} className={meaningType} onWidths={setWidths} />
+            {measured !== undefined && (
+              <TextRuler texts={measured} className={meaningType} onWidths={setWidths} />
             )}
             <ToneSyllables
               key={reply ?? "own"}
               meanings={
                 texts &&
-                under &&
-                fit.meant && {
+                fit.meant &&
+                fit.places && {
                   texts,
-                  widths: texts.map((_text, index) => leastWidth(under, index, fit.size.word)),
+                  places: fit.places,
                   rows: fit.meant,
                   className: meaningType,
                 }
@@ -276,6 +277,9 @@ export function CardBody({
     </div>
   );
 }
+
+/** On a very short phone it leaves its room to the sentence about ká, which stands there once. */
+const besideNoteClassName = "short:group-has-data-[slot=high-polite-note]/card:hidden";
 
 interface ReplyRowsProps {
   card: NotedPhrase;
@@ -354,7 +358,10 @@ function ReplyRows({
         </div>
       )}
       {note !== undefined && (
-        <GoodToKnowRow note={note} className={reply === undefined ? undefined : "compact:hidden"} />
+        <GoodToKnowRow
+          note={note}
+          className={reply === undefined ? besideNoteClassName : "compact:hidden"}
+        />
       )}
     </div>
   );
@@ -381,6 +388,37 @@ function showLine(body: HTMLElement): void {
   const statusBar = Number.parseFloat(getComputedStyle(main).paddingTop);
   const by = Math.min(title.top - statusBar, toRow);
   window.scrollTo({ top: Math.max(0, window.scrollY + by), behavior: "instant" });
+}
+
+/** How wide each meaning is on one row and in two, from the widths of the texts and then of their halves. */
+function widthsOf(
+  texts: readonly string[],
+  measured: readonly number[],
+): Pick<CardMeanings, "widths" | "broken"> {
+  let next = texts.length;
+  return {
+    widths: measured.slice(0, texts.length),
+    broken: texts.map((text) => {
+      const halves = halvesOf(text).length;
+      next += halves;
+      return halves === 0
+        ? undefined
+        : Math.ceil(Math.max(...measured.slice(next - halves, next))) + 1;
+    }),
+  };
+}
+
+/** A meaning of several words in two parts that are as even as they can be, or none for a single word. */
+function halvesOf(text: string): readonly string[] {
+  const words = text.split(" ");
+  const cuts = words
+    .slice(1)
+    .map((_word, index) => [words.slice(0, index + 1).join(" "), words.slice(index + 1).join(" ")]);
+  return cuts.toSorted((one, other) => longest(one) - longest(other))[0] ?? [];
+}
+
+function longest(parts: readonly string[]): number {
+  return Math.max(...parts.map(({ length }) => length));
 }
 
 /** Rows that stand under the foot of the card on a short screen. */

@@ -1088,5 +1088,5285 @@
         }
       }
     }
+  },
+  {
+    "id": "order-pad-kra-pao-minced-pork",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Pad kra pao with minced pork",
+    "lines": {
+      "male": {
+        "thai": "กะเพราหมูสับครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "gà",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "prao",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "sàp",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["holy basil", "minced pork"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-kra-pao-minced-pork-male-d101e032c020.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.4, 0.72, 0.96, 1.24],
+            "ends": [0.4, 0.72, 0.96, 1.24, 1.5],
+            "length": 1.67
+          }
+        }
+      },
+      "female": {
+        "thai": "กะเพราหมูสับค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "gà",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "prao",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "sàp",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["holy basil", "minced pork"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-kra-pao-minced-pork-female-f0a26b7424f8.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.1, 0.22, 0.58, 0.88, 1.2],
+            "ends": [0.22, 0.58, 0.86, 1.2, 1.44],
+            "length": 1.59
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-pad-kra-pao-chicken",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Pad kra pao with chicken",
+    "lines": {
+      "male": {
+        "thai": "กะเพราไก่ครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "gà",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "prao",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["holy basil", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-kra-pao-chicken-male-6d044ca81d57.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.42, 0.76, 1.12],
+            "ends": [0.4, 0.76, 1.12, 1.34],
+            "length": 1.44
+          }
+        }
+      },
+      "female": {
+        "thai": "กะเพราไก่ค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "gà",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "prao",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["holy basil", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-kra-pao-chicken-female-71c61b5b7f3e.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.1, 0.22, 0.62, 1.04],
+            "ends": [0.22, 0.54, 1.02, 1.26],
+            "length": 1.41
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-pad-kra-pao-crispy-pork",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Pad kra pao with crispy pork",
+    "lines": {
+      "male": {
+        "thai": "กะเพราหมูกรอบครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "gà",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "prao",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "grɔ̀ɔp",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["holy basil", "pork", "crispy"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-kra-pao-crispy-pork-male-0bf844fc23fc.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.42, 0.74, 0.9, 1.36],
+            "ends": [0.42, 0.74, 0.9, 1.36, 1.58],
+            "length": 1.72
+          }
+        }
+      },
+      "female": {
+        "thai": "กะเพราหมูกรอบค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "gà",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "prao",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "grɔ̀ɔp",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["holy basil", "pork", "crispy"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-kra-pao-crispy-pork-female-51148ff1df1b.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.08, 0.2, 0.48, 0.74, 1.18],
+            "ends": [0.2, 0.48, 0.64, 1.18, 1.42],
+            "length": 1.54
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-pad-kra-pao-beef",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Pad kra pao with beef",
+    "lines": {
+      "male": {
+        "thai": "กะเพราเนื้อครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "gà",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "prao",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nʉ́a",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["holy basil", "beef"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-kra-pao-beef-male-89cceaee9e95.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.42, 0.76, 1.18],
+            "ends": [0.42, 0.76, 1.18, 1.42],
+            "length": 1.54
+          }
+        }
+      },
+      "female": {
+        "thai": "กะเพราเนื้อค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "gà",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "prao",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nʉ́a",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["holy basil", "beef"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-kra-pao-beef-female-577c6e52a86d.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.1, 0.2, 0.56, 1],
+            "ends": [0.2, 0.56, 1, 1.24],
+            "length": 1.38
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-pad-kra-pao-shrimp",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Pad kra pao with shrimp",
+    "lines": {
+      "male": {
+        "thai": "กะเพรากุ้งครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "gà",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "prao",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gûng",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["holy basil", "shrimp"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-kra-pao-shrimp-male-9b64da5f2bfa.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.42, 0.82, 1.16],
+            "ends": [0.4, 0.82, 1.16, 1.42],
+            "length": 1.54
+          }
+        }
+      },
+      "female": {
+        "thai": "กะเพรากุ้งค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "gà",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "prao",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gûng",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["holy basil", "shrimp"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-kra-pao-shrimp-female-01c04f64aedb.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.1, 0.22, 0.62, 0.96],
+            "ends": [0.22, 0.62, 0.96, 1.2],
+            "length": 1.33
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-khao-man-gai",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Khao man gai",
+    "lines": {
+      "male": {
+        "thai": "ข้าวมันไก่ครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "man",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rice", "oily", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-man-gai-male-1657163c6b55.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.52, 0.7, 1.04],
+            "ends": [0.52, 0.7, 1.04, 1.26],
+            "length": 1.41
+          }
+        }
+      },
+      "female": {
+        "thai": "ข้าวมันไก่ค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "man",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rice", "oily", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-man-gai-female-0f6f653566f1.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.14, 0.4, 0.62, 0.98],
+            "ends": [0.4, 0.62, 0.96, 1.18],
+            "length": 1.31
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-khao-pad-pork",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Khao pad with pork",
+    "lines": {
+      "male": {
+        "thai": "ข้าวผัดหมูครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "pàt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rice", "stir fry", "pork"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-pad-pork-male-87f8dbb0e0a3.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.6, 0.86, 1.16],
+            "ends": [0.6, 0.86, 1.16, 1.42],
+            "length": 1.59
+          }
+        }
+      },
+      "female": {
+        "thai": "ข้าวผัดหมูค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "pàt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rice", "stir fry", "pork"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-pad-pork-female-09de8db50a68.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.16, 0.46, 0.72, 1.08],
+            "ends": [0.46, 0.72, 1.08, 1.34],
+            "length": 1.52
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-khao-pad-chicken",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Khao pad with chicken",
+    "lines": {
+      "male": {
+        "thai": "ข้าวผัดไก่ครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "pàt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rice", "stir fry", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-pad-chicken-male-df5a55f08db8.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.58, 0.8, 1.12],
+            "ends": [0.58, 0.8, 1.12, 1.38],
+            "length": 1.49
+          }
+        }
+      },
+      "female": {
+        "thai": "ข้าวผัดไก่ค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "pàt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rice", "stir fry", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-pad-chicken-female-9c69253668f1.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.16, 0.44, 0.7, 1.08],
+            "ends": [0.44, 0.7, 1.08, 1.3],
+            "length": 1.49
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-khao-pad-shrimp",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Khao pad with shrimp",
+    "lines": {
+      "male": {
+        "thai": "ข้าวผัดกุ้งครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "pàt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gûng",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rice", "stir fry", "shrimp"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-pad-shrimp-male-0e2ce8a3404f.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.58, 0.88, 1.18],
+            "ends": [0.58, 0.88, 1.18, 1.46],
+            "length": 1.57
+          }
+        }
+      },
+      "female": {
+        "thai": "ข้าวผัดกุ้งค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "pàt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gûng",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rice", "stir fry", "shrimp"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-pad-shrimp-female-92f55e529063.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.16, 0.46, 0.78, 1.1],
+            "ends": [0.46, 0.76, 1.1, 1.34],
+            "length": 1.46
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-khao-pad-seafood",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Khao pad with seafood",
+    "lines": {
+      "male": {
+        "thai": "ข้าวผัดทะเลครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "pàt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "tá",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "lee",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rice", "stir fry", "seafood"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-pad-seafood-male-0598760824c6.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.56, 0.76, 0.88, 1.16],
+            "ends": [0.56, 0.76, 0.86, 1.14, 1.4],
+            "length": 1.54
+          }
+        }
+      },
+      "female": {
+        "thai": "ข้าวผัดทะเลค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "pàt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "tá",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "lee",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rice", "stir fry", "seafood"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-pad-seafood-female-09e86224bb44.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.48, 0.7, 0.82, 1.16],
+            "ends": [0.48, 0.7, 0.82, 1.16, 1.46],
+            "length": 1.59
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-pad-thai-fresh-shrimp",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Pad thai with fresh shrimp",
+    "lines": {
+      "male": {
+        "thai": "ผัดไทยกุ้งสดครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "pàt",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "tai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gûng",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "sòt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["pad thai", "shrimp", "fresh"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-thai-fresh-shrimp-male-172ef4e7f7d6.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.54, 0.9, 1.2, 1.44],
+            "ends": [0.54, 0.9, 1.2, 1.44, 1.7],
+            "length": 1.8
+          }
+        }
+      },
+      "female": {
+        "thai": "ผัดไทยกุ้งสดค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "pàt",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "tai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gûng",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "sòt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["pad thai", "shrimp", "fresh"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-thai-fresh-shrimp-female-6fdeb8cb6c8b.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.16, 0.44, 0.84, 1.16, 1.44],
+            "ends": [0.44, 0.82, 1.16, 1.44, 1.68],
+            "length": 1.85
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-pad-thai-plain",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Plain pad thai, usually with dried shrimp",
+    "lines": {
+      "male": {
+        "thai": "ผัดไทยธรรมดาครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "pàt",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "tai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "tam",
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "má",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "daa",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["pad thai", "plain"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-thai-plain-male-de3be579e334.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.54, 0.9, 1.04, 1.14, 1.44],
+            "ends": [0.54, 0.9, 1.04, 1.14, 1.44, 1.68],
+            "length": 1.83
+          }
+        }
+      },
+      "female": {
+        "thai": "ผัดไทยธรรมดาค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "pàt",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "tai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "tam",
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "má",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "daa",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["pad thai", "plain"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-thai-plain-female-13b172199e3a.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.12, 0.38, 0.76, 0.9, 1, 1.32],
+            "ends": [0.38, 0.74, 0.9, 1, 1.32, 1.56],
+            "length": 1.72
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-pad-thai-chicken",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Pad thai with chicken",
+    "lines": {
+      "male": {
+        "thai": "ผัดไทยไก่ครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "pàt",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "tai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["pad thai", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-thai-chicken-male-cd9486fec943.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.54, 0.9, 1.26],
+            "ends": [0.54, 0.9, 1.26, 1.52],
+            "length": 1.67
+          }
+        }
+      },
+      "female": {
+        "thai": "ผัดไทยไก่ค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "pàt",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "tai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["pad thai", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-thai-chicken-female-bb8228482db0.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.12, 0.38, 0.74, 1.12],
+            "ends": [0.38, 0.74, 1.12, 1.38],
+            "length": 1.54
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-pad-thai-seafood",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Pad thai with seafood",
+    "lines": {
+      "male": {
+        "thai": "ผัดไทยทะเลครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "pàt",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "tai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "tá",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "lee",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["pad thai", "seafood"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-thai-seafood-male-104f3cdc4322.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.54, 0.88, 0.98, 1.28],
+            "ends": [0.54, 0.88, 0.98, 1.28, 1.54],
+            "length": 1.7
+          }
+        }
+      },
+      "female": {
+        "thai": "ผัดไทยทะเลค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "pàt",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "tai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "tá",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "lee",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["pad thai", "seafood"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-thai-seafood-female-64a672a58c4d.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.12, 0.38, 0.72, 0.84, 1.2],
+            "ends": [0.38, 0.72, 0.84, 1.2, 1.46],
+            "length": 1.62
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-khao-soi-chicken",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Khao soi with chicken",
+    "lines": {
+      "male": {
+        "thai": "ข้าวซอยไก่ครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "sɔɔi",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["khao soi", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-soi-chicken-male-dcf41b146dd8.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.58, 0.86, 1.2],
+            "ends": [0.56, 0.86, 1.2, 1.44],
+            "length": 1.62
+          }
+        }
+      },
+      "female": {
+        "thai": "ข้าวซอยไก่ค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "sɔɔi",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["khao soi", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-soi-chicken-female-65f5564b56b3.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.14, 0.46, 0.76, 1.16],
+            "ends": [0.44, 0.76, 1.16, 1.38],
+            "length": 1.54
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-khao-soi-beef",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Khao soi with beef",
+    "lines": {
+      "male": {
+        "thai": "ข้าวซอยเนื้อครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "sɔɔi",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nʉ́a",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["khao soi", "beef"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-soi-beef-male-d0135d55c6d8.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.62, 0.88, 1.28],
+            "ends": [0.6, 0.88, 1.28, 1.5],
+            "length": 1.65
+          }
+        }
+      },
+      "female": {
+        "thai": "ข้าวซอยเนื้อค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "sɔɔi",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nʉ́a",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["khao soi", "beef"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-soi-beef-female-07954f83ac3c.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.16, 0.46, 0.74, 1.16],
+            "ends": [0.46, 0.74, 1.16, 1.4],
+            "length": 1.57
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-pad-see-ew-pork",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Pad see ew with pork",
+    "lines": {
+      "male": {
+        "thai": "ผัดซีอิ๊วหมูครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "pàt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "sii",
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "íu",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["stir fry", "soy sauce", "pork"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-see-ew-pork-male-eb5ae6d07996.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.56, 0.76, 1, 1.3],
+            "ends": [0.56, 0.76, 1, 1.3, 1.56],
+            "length": 1.72
+          }
+        }
+      },
+      "female": {
+        "thai": "ผัดซีอิ๊วหมูค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "pàt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "sii",
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "íu",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["stir fry", "soy sauce", "pork"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-see-ew-pork-female-1fbf9ba8591f.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.12, 0.4, 0.6, 0.84, 1.22],
+            "ends": [0.38, 0.58, 0.84, 1.22, 1.48],
+            "length": 1.65
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-pad-see-ew-chicken",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Pad see ew with chicken",
+    "lines": {
+      "male": {
+        "thai": "ผัดซีอิ๊วไก่ครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "pàt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "sii",
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "íu",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["stir fry", "soy sauce", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-see-ew-chicken-male-43adc766fee0.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.54, 0.7, 0.94, 1.28],
+            "ends": [0.54, 0.7, 0.94, 1.28, 1.5],
+            "length": 1.67
+          }
+        }
+      },
+      "female": {
+        "thai": "ผัดซีอิ๊วไก่ค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "pàt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "sii",
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "íu",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["stir fry", "soy sauce", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-see-ew-chicken-female-969c2e82ae55.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.12, 0.4, 0.58, 0.82, 1.2],
+            "ends": [0.4, 0.58, 0.82, 1.2, 1.42],
+            "length": 1.59
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-pad-see-ew-shrimp",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Pad see ew with shrimp",
+    "lines": {
+      "male": {
+        "thai": "ผัดซีอิ๊วกุ้งครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "pàt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "sii",
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "íu",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gûng",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["stir fry", "soy sauce", "shrimp"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-see-ew-shrimp-male-8c4559e25e9e.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.54, 0.72, 1, 1.32],
+            "ends": [0.52, 0.72, 1, 1.32, 1.6],
+            "length": 1.8
+          }
+        }
+      },
+      "female": {
+        "thai": "ผัดซีอิ๊วกุ้งค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "pàt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "sii",
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "íu",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gûng",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["stir fry", "soy sauce", "shrimp"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-see-ew-shrimp-female-beb99bdf67c1.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.22, 0.5, 0.68, 0.96, 1.3],
+            "ends": [0.5, 0.68, 0.96, 1.3, 1.56],
+            "length": 1.7
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-pad-see-ew-beef",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Pad see ew with beef",
+    "lines": {
+      "male": {
+        "thai": "ผัดซีอิ๊วเนื้อครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "pàt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "sii",
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "íu",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nʉ́a",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["stir fry", "soy sauce", "beef"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-see-ew-beef-male-aff0a50143cf.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.52, 0.72, 0.92, 1.28],
+            "ends": [0.52, 0.72, 0.92, 1.28, 1.54],
+            "length": 1.65
+          }
+        }
+      },
+      "female": {
+        "thai": "ผัดซีอิ๊วเนื้อค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "pàt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "sii",
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "íu",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nʉ́a",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["stir fry", "soy sauce", "beef"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-see-ew-beef-female-040393550f49.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.46, 0.64, 0.84, 1.28],
+            "ends": [0.44, 0.64, 0.84, 1.28, 1.52],
+            "length": 1.7
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-tom-yum-shrimp",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Tom yum with shrimp",
+    "lines": {
+      "male": {
+        "thai": "ต้มยำกุ้งครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "dtôm",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "yam",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gûng",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["tom yum", "shrimp"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-tom-yum-shrimp-male-7d50a97f1bfa.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.5, 0.78, 1.06],
+            "ends": [0.5, 0.76, 1.06, 1.28],
+            "length": 1.33
+          }
+        }
+      },
+      "female": {
+        "thai": "ต้มยำกุ้งค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "dtôm",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "yam",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gûng",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["tom yum", "shrimp"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-tom-yum-shrimp-female-fa7dd2319c8b.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.1, 0.34, 0.62, 0.94],
+            "ends": [0.34, 0.62, 0.92, 1.16],
+            "length": 1.31
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-tom-yum-seafood",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Tom yum with seafood",
+    "lines": {
+      "male": {
+        "thai": "ต้มยำทะเลครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "dtôm",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "yam",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "tá",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "lee",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["tom yum", "seafood"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-tom-yum-seafood-male-b5f87796c2ec.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.54, 0.76, 0.86, 1.14],
+            "ends": [0.54, 0.76, 0.86, 1.14, 1.38],
+            "length": 1.54
+          }
+        }
+      },
+      "female": {
+        "thai": "ต้มยำทะเลค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "dtôm",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "yam",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "tá",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "lee",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["tom yum", "seafood"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-tom-yum-seafood-female-0fcb430ad786.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.1, 0.34, 0.56, 0.66, 0.98],
+            "ends": [0.34, 0.56, 0.66, 0.98, 1.24],
+            "length": 1.36
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-tom-yum-chicken",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Tom yum with chicken",
+    "lines": {
+      "male": {
+        "thai": "ต้มยำไก่ครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "dtôm",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "yam",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["tom yum", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-tom-yum-chicken-male-5bfc8e670712.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.56, 0.8, 1.12],
+            "ends": [0.54, 0.8, 1.12, 1.36],
+            "length": 1.52
+          }
+        }
+      },
+      "female": {
+        "thai": "ต้มยำไก่ค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "dtôm",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "yam",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["tom yum", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-tom-yum-chicken-female-df84002cb173.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.1, 0.36, 0.62, 0.98],
+            "ends": [0.34, 0.62, 0.98, 1.22],
+            "length": 1.38
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-green-curry-chicken",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Green curry with chicken",
+    "lines": {
+      "male": {
+        "thai": "เขียวหวานไก่ครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "kǐao",
+            "tone": "rising",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "wǎan",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["green curry", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-green-curry-chicken-male-51abf11e826d.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.6, 0.88, 1.22],
+            "ends": [0.6, 0.88, 1.22, 1.44],
+            "length": 1.54
+          }
+        }
+      },
+      "female": {
+        "thai": "เขียวหวานไก่ค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "kǐao",
+            "tone": "rising",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "wǎan",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["green curry", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-green-curry-chicken-female-e3bf6e0f2bb3.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.12, 0.44, 0.76, 1.14],
+            "ends": [0.44, 0.76, 1.14, 1.38],
+            "length": 1.54
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-green-curry-pork",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Green curry with pork",
+    "lines": {
+      "male": {
+        "thai": "เขียวหวานหมูครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "kǐao",
+            "tone": "rising",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "wǎan",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["green curry", "pork"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-green-curry-pork-male-e113aef46b88.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.6, 0.88, 1.16],
+            "ends": [0.6, 0.88, 1.16, 1.42],
+            "length": 1.54
+          }
+        }
+      },
+      "female": {
+        "thai": "เขียวหวานหมูค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "kǐao",
+            "tone": "rising",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "wǎan",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["green curry", "pork"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-green-curry-pork-female-6c35af10e79d.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.1, 0.44, 0.74, 1.08],
+            "ends": [0.44, 0.74, 1.06, 1.3],
+            "length": 1.49
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-green-curry-beef",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Green curry with beef",
+    "lines": {
+      "male": {
+        "thai": "เขียวหวานเนื้อครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "kǐao",
+            "tone": "rising",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "wǎan",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nʉ́a",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["green curry", "beef"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-green-curry-beef-male-4cb4367fcf3e.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.66, 0.96, 1.3],
+            "ends": [0.66, 0.94, 1.3, 1.54],
+            "length": 1.67
+          }
+        }
+      },
+      "female": {
+        "thai": "เขียวหวานเนื้อค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "kǐao",
+            "tone": "rising",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "wǎan",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nʉ́a",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["green curry", "beef"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-green-curry-beef-female-ff00fec11bee.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.12, 0.5, 0.8, 1.2],
+            "ends": [0.5, 0.78, 1.2, 1.44],
+            "length": 1.59
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-som-tam",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Som tam Thai",
+    "lines": {
+      "male": {
+        "thai": "ส้มตำไทยครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "sôm",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "dtam",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "tai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["papaya salad", "Thai"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-som-tam-male-8bb70d54e82d.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.58, 0.8, 1.16],
+            "ends": [0.56, 0.8, 1.16, 1.4],
+            "length": 1.49
+          }
+        }
+      },
+      "female": {
+        "thai": "ส้มตำไทยค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "sôm",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "dtam",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "tai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["papaya salad", "Thai"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-som-tam-female-449b58112f8f.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.22, 0.52, 0.74, 1.18],
+            "ends": [0.52, 0.74, 1.18, 1.4],
+            "length": 1.52
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-gai-yang",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Grilled chicken",
+    "lines": {
+      "male": {
+        "thai": "ไก่ย่างครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "yâang",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["chicken", "grilled"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-gai-yang-male-88609a76dc28.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.56, 0.96],
+            "ends": [0.56, 0.94, 1.2],
+            "length": 1.31
+          }
+        }
+      },
+      "female": {
+        "thai": "ไก่ย่างค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "yâang",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["chicken", "grilled"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-gai-yang-female-b3428734ecfb.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.08, 0.42, 0.84],
+            "ends": [0.42, 0.84, 1.06],
+            "length": 1.2
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-khao-kha-moo",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Khao kha moo",
+    "lines": {
+      "male": {
+        "thai": "ข้าวขาหมูครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kǎa",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rice", "leg", "pork"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-kha-moo-male-86fa8b8ed5d1.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.6, 0.82, 1.12],
+            "ends": [0.58, 0.82, 1.12, 1.38],
+            "length": 1.52
+          }
+        }
+      },
+      "female": {
+        "thai": "ข้าวขาหมูค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kǎa",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rice", "leg", "pork"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-kha-moo-female-0b7e9998597e.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.5, 0.76, 1.1],
+            "ends": [0.5, 0.76, 1.1, 1.38],
+            "length": 1.52
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-khao-mok-gai",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Khao mok gai",
+    "lines": {
+      "male": {
+        "thai": "ข้าวหมกไก่ครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "mòk",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["spiced rice", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-mok-gai-male-a5e3a9f5c6d5.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.58, 0.86, 1.2],
+            "ends": [0.58, 0.84, 1.2, 1.42],
+            "length": 1.54
+          }
+        }
+      },
+      "female": {
+        "thai": "ข้าวหมกไก่ค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "mòk",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["spiced rice", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-mok-gai-female-1cf8bd847626.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.16, 0.44, 0.72, 1.1],
+            "ends": [0.44, 0.72, 1.1, 1.32],
+            "length": 1.46
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-khao-kai-jiao-plain",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Plain khao kai jiao",
+    "lines": {
+      "male": {
+        "thai": "ข้าวไข่เจียวครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kài",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "jiao",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rice", "omelette"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-kai-jiao-plain-male-8f4e79aa7129.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.54, 0.76, 1.08],
+            "ends": [0.52, 0.76, 1.08, 1.32],
+            "length": 1.49
+          }
+        }
+      },
+      "female": {
+        "thai": "ข้าวไข่เจียวค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kài",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "jiao",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rice", "omelette"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-kai-jiao-plain-female-c3f0dc806cef.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.16, 0.44, 0.66, 1.14],
+            "ends": [0.42, 0.66, 1.14, 1.38],
+            "length": 1.52
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-khao-kai-jiao-minced-pork",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Khao kai jiao with minced pork",
+    "lines": {
+      "male": {
+        "thai": "ข้าวไข่เจียวหมูสับครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kài",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "jiao",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "sàp",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rice", "omelette", "minced pork"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-kai-jiao-minced-pork-male-33b111c003fe.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.54, 0.78, 1.04, 1.28, 1.58],
+            "ends": [0.54, 0.78, 1.04, 1.26, 1.58, 1.8],
+            "length": 1.96
+          }
+        }
+      },
+      "female": {
+        "thai": "ข้าวไข่เจียวหมูสับค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kài",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "jiao",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "sàp",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rice", "omelette", "minced pork"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-kai-jiao-minced-pork-female-ab5574917f02.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.14, 0.42, 0.68, 0.96, 1.22, 1.52],
+            "ends": [0.42, 0.62, 0.96, 1.2, 1.52, 1.78],
+            "length": 1.93
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-khao-kai-jiao-chopped-shrimp",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Khao kai jiao with chopped shrimp",
+    "lines": {
+      "male": {
+        "thai": "ข้าวไข่เจียวกุ้งสับครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kài",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "jiao",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gûng",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "sàp",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rice", "omelette", "chopped shrimp"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-kai-jiao-chopped-shrimp-male-7fd2cfaced1e.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.52, 0.74, 1.02, 1.3, 1.56],
+            "ends": [0.52, 0.74, 1.02, 1.3, 1.56, 1.8],
+            "length": 1.91
+          }
+        }
+      },
+      "female": {
+        "thai": "ข้าวไข่เจียวกุ้งสับค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kài",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "jiao",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gûng",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "sàp",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rice", "omelette", "chopped shrimp"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-kai-jiao-chopped-shrimp-female-e3f6813936f1.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.16, 0.44, 0.68, 1, 1.3, 1.62],
+            "ends": [0.44, 0.68, 1, 1.3, 1.62, 1.86],
+            "length": 2.01
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-jok-pork",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Jok with pork",
+    "lines": {
+      "male": {
+        "thai": "โจ๊กหมูครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "jóok",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rice porridge", "pork"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-jok-pork-male-db866abec229.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.62, 0.96],
+            "ends": [0.62, 0.96, 1.2],
+            "length": 1.36
+          }
+        }
+      },
+      "female": {
+        "thai": "โจ๊กหมูค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "jóok",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rice porridge", "pork"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-jok-pork-female-3732bccff241.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.1, 0.48, 0.86],
+            "ends": [0.48, 0.86, 1.1],
+            "length": 1.25
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-jok-chicken",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Jok with chicken",
+    "lines": {
+      "male": {
+        "thai": "โจ๊กไก่ครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "jóok",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rice porridge", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-jok-chicken-male-04956820b78c.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.64, 1],
+            "ends": [0.64, 1, 1.22],
+            "length": 1.33
+          }
+        }
+      },
+      "female": {
+        "thai": "โจ๊กไก่ค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "jóok",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rice porridge", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-jok-chicken-female-30c1c3af64f4.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.1, 0.48, 0.86],
+            "ends": [0.48, 0.86, 1.1],
+            "length": 1.23
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-boat-noodles-pork",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Thin noodles in nam tok soup with pork",
+    "lines": {
+      "male": {
+        "thai": "เส้นเล็กน้ำตกหมูครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "sên",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "lék",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nám",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "dtòk",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["thin noodles", "waterfall", "pork"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-boat-noodles-pork-male-cb4df5779a1b.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.52, 0.74, 0.92, 1.12, 1.42],
+            "ends": [0.5, 0.74, 0.92, 1.12, 1.42, 1.64],
+            "length": 1.78
+          }
+        }
+      },
+      "female": {
+        "thai": "เส้นเล็กน้ำตกหมูค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "sên",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "lék",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nám",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "dtòk",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["thin noodles", "waterfall", "pork"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-boat-noodles-pork-female-48eb7eb6448f.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.22, 0.52, 0.86, 1.1, 1.3, 1.64],
+            "ends": [0.52, 0.86, 1.08, 1.3, 1.64, 1.88],
+            "length": 2.01
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-boat-noodles-beef",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Thin noodles in nam tok soup with beef",
+    "lines": {
+      "male": {
+        "thai": "เส้นเล็กน้ำตกเนื้อครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "sên",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "lék",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nám",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "dtòk",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nʉ́a",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["thin noodles", "waterfall", "beef"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-boat-noodles-beef-male-69604d7aa36b.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.48, 0.8, 1.02, 1.16, 1.54],
+            "ends": [0.48, 0.8, 1.02, 1.16, 1.54, 1.76],
+            "length": 1.88
+          }
+        }
+      },
+      "female": {
+        "thai": "เส้นเล็กน้ำตกเนื้อค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "sên",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "lék",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nám",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "dtòk",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nʉ́a",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["thin noodles", "waterfall", "beef"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-boat-noodles-beef-female-8852c67c563f.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.46, 0.8, 1.04, 1.24, 1.66],
+            "ends": [0.44, 0.8, 1.04, 1.24, 1.66, 1.9],
+            "length": 2.01
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-tom-yum-noodles-pork",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Thin tom yum noodles with pork",
+    "lines": {
+      "male": {
+        "thai": "เส้นเล็กต้มยำหมูครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "sên",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "lék",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dtôm",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "yam",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["thin noodles", "tom yum", "pork"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-tom-yum-noodles-pork-male-c0a4707991f0.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.52, 0.82, 1.04, 1.22, 1.5],
+            "ends": [0.52, 0.82, 1.04, 1.22, 1.5, 1.72],
+            "length": 1.83
+          }
+        }
+      },
+      "female": {
+        "thai": "เส้นเล็กต้มยำหมูค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "sên",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "lék",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dtôm",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "yam",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["thin noodles", "tom yum", "pork"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-tom-yum-noodles-pork-female-80cf37ae62aa.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.48, 0.84, 1.1, 1.34, 1.68],
+            "ends": [0.46, 0.84, 1.1, 1.34, 1.68, 1.92],
+            "length": 2.04
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-tom-yum-noodles-seafood",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Thin tom yum noodles with seafood",
+    "lines": {
+      "male": {
+        "thai": "เส้นเล็กต้มยำทะเลครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "sên",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "lék",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dtôm",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "yam",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "tá",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "lee",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["thin noodles", "tom yum", "seafood"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-tom-yum-noodles-seafood-male-e40bfaaff7dd.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.52, 0.84, 1.06, 1.26, 1.34, 1.62],
+            "ends": [0.5, 0.84, 1.06, 1.26, 1.34, 1.62, 1.84],
+            "length": 1.96
+          }
+        }
+      },
+      "female": {
+        "thai": "เส้นเล็กต้มยำทะเลค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "sên",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "lék",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dtôm",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "yam",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "tá",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "lee",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["thin noodles", "tom yum", "seafood"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-tom-yum-noodles-seafood-female-c4a5b288f1b7.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.48, 0.82, 1.1, 1.3, 1.42, 1.74],
+            "ends": [0.46, 0.82, 1.08, 1.3, 1.42, 1.72, 1.96],
+            "length": 2.09
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-rad-na-pork",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Rad na with pork",
+    "lines": {
+      "male": {
+        "thai": "ราดหน้าหมูครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "râat",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "nâa",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["gravy on top", "pork"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-rad-na-pork-male-f2170f8bcf06.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.54, 0.8, 1.12],
+            "ends": [0.54, 0.8, 1.12, 1.36],
+            "length": 1.49
+          }
+        }
+      },
+      "female": {
+        "thai": "ราดหน้าหมูค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "râat",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "nâa",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["gravy on top", "pork"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-rad-na-pork-female-8253ec1fedb3.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.2, 0.48, 0.76, 1.12],
+            "ends": [0.46, 0.74, 1.1, 1.34],
+            "length": 1.46
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-rad-na-chicken",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Rad na with chicken",
+    "lines": {
+      "male": {
+        "thai": "ราดหน้าไก่ครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "râat",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "nâa",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["gravy on top", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-rad-na-chicken-male-4c295c74c7dd.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.56, 0.86, 1.22],
+            "ends": [0.56, 0.86, 1.22, 1.46],
+            "length": 1.65
+          }
+        }
+      },
+      "female": {
+        "thai": "ราดหน้าไก่ค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "râat",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "nâa",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["gravy on top", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-rad-na-chicken-female-3c72e74f347b.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.46, 0.78, 1.18],
+            "ends": [0.46, 0.78, 1.18, 1.4],
+            "length": 1.54
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-rad-na-shrimp",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Rad na with shrimp",
+    "lines": {
+      "male": {
+        "thai": "ราดหน้ากุ้งครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "râat",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "nâa",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gûng",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["gravy on top", "shrimp"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-rad-na-shrimp-male-2160eec8dcca.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.56, 0.88, 1.24],
+            "ends": [0.56, 0.88, 1.24, 1.48],
+            "length": 1.67
+          }
+        }
+      },
+      "female": {
+        "thai": "ราดหน้ากุ้งค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "râat",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "nâa",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gûng",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["gravy on top", "shrimp"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-rad-na-shrimp-female-3283f3c92610.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.46, 0.78, 1.14],
+            "ends": [0.46, 0.78, 1.14, 1.36],
+            "length": 1.52
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-rad-na-seafood",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Rad na with seafood",
+    "lines": {
+      "male": {
+        "thai": "ราดหน้าทะเลครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "râat",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "nâa",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "tá",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "lee",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["gravy on top", "seafood"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-rad-na-seafood-male-d57c30b1fe8c.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.58, 0.84, 0.96, 1.28],
+            "ends": [0.58, 0.84, 0.96, 1.28, 1.52],
+            "length": 1.72
+          }
+        }
+      },
+      "female": {
+        "thai": "ราดหน้าทะเลค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "râat",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "nâa",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "tá",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "lee",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["gravy on top", "seafood"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-rad-na-seafood-female-b5afa8f91d38.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.46, 0.72, 0.84, 1.16],
+            "ends": [0.46, 0.72, 0.84, 1.14, 1.38],
+            "length": 1.49
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-massaman-curry-chicken",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Massaman curry with chicken",
+    "lines": {
+      "male": {
+        "thai": "มัสมั่นไก่ครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "mát",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "sà",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "màn",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["massaman", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-massaman-curry-chicken-male-c7b921f27e97.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.42, 0.52, 0.88, 1.2],
+            "ends": [0.42, 0.52, 0.88, 1.2, 1.44],
+            "length": 1.59
+          }
+        }
+      },
+      "female": {
+        "thai": "มัสมั่นไก่ค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "mát",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "sà",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "màn",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["massaman", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-massaman-curry-chicken-female-113d997bec51.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.2, 0.34, 0.44, 0.82, 1.2],
+            "ends": [0.34, 0.44, 0.82, 1.18, 1.4],
+            "length": 1.54
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-massaman-curry-beef",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Massaman curry with beef",
+    "lines": {
+      "male": {
+        "thai": "มัสมั่นเนื้อครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "mát",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "sà",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "màn",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nʉ́a",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["massaman", "beef"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-massaman-curry-beef-male-0f5fb3328bfc.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.4, 0.5, 0.82, 1.18],
+            "ends": [0.4, 0.5, 0.8, 1.18, 1.4],
+            "length": 1.59
+          }
+        }
+      },
+      "female": {
+        "thai": "มัสมั่นเนื้อค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "mát",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "sà",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "màn",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nʉ́a",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["massaman", "beef"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-massaman-curry-beef-female-d24d38e67f82.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.28, 0.48, 0.74, 1.14],
+            "ends": [0.28, 0.44, 0.74, 1.14, 1.36],
+            "length": 1.49
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-tom-kha-chicken",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Tom kha with chicken",
+    "lines": {
+      "male": {
+        "thai": "ต้มข่าไก่ครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "dtôm",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kàa",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["boiled", "galangal", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-tom-kha-chicken-male-5ab409494cc9.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.56, 0.74, 1.16],
+            "ends": [0.54, 0.74, 1.16, 1.38],
+            "length": 1.46
+          }
+        }
+      },
+      "female": {
+        "thai": "ต้มข่าไก่ค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "dtôm",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kàa",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["boiled", "galangal", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-tom-kha-chicken-female-d9180160b3a4.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.1, 0.4, 0.62, 1.1],
+            "ends": [0.4, 0.62, 1.1, 1.3],
+            "length": 1.41
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-tom-kha-shrimp",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Tom kha with shrimp",
+    "lines": {
+      "male": {
+        "thai": "ต้มข่ากุ้งครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "dtôm",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kàa",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gûng",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["boiled", "galangal", "shrimp"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-tom-kha-shrimp-male-ab12a2a45d6a.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.56, 0.84, 1.14],
+            "ends": [0.54, 0.84, 1.14, 1.38],
+            "length": 1.46
+          }
+        }
+      },
+      "female": {
+        "thai": "ต้มข่ากุ้งค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "dtôm",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kàa",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gûng",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["boiled", "galangal", "shrimp"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-tom-kha-shrimp-female-805ed04a7fce.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.1, 0.38, 0.72, 1.06],
+            "ends": [0.38, 0.72, 1.06, 1.3],
+            "length": 1.46
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-tom-kha-seafood",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Tom kha with seafood",
+    "lines": {
+      "male": {
+        "thai": "ต้มข่าทะเลครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "dtôm",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kàa",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "tá",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "lee",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["boiled", "galangal", "seafood"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-tom-kha-seafood-male-7bf040c18598.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.58, 0.84, 0.94, 1.22],
+            "ends": [0.56, 0.84, 0.94, 1.22, 1.46],
+            "length": 1.59
+          }
+        }
+      },
+      "female": {
+        "thai": "ต้มข่าทะเลค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "dtôm",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kàa",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "tá",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "lee",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["boiled", "galangal", "seafood"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-tom-kha-seafood-female-e7467abf84e1.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.1, 0.4, 0.68, 0.78, 1.1],
+            "ends": [0.4, 0.66, 0.78, 1.1, 1.36],
+            "length": 1.52
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-panang-curry-pork",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Panang curry with pork",
+    "lines": {
+      "male": {
+        "thai": "พะแนงหมูครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "pá",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "nɛɛng",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["panang", "pork"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-panang-curry-pork-male-f18c59caa9dd.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.4, 0.7, 1.02],
+            "ends": [0.4, 0.7, 1.02, 1.26],
+            "length": 1.44
+          }
+        }
+      },
+      "female": {
+        "thai": "พะแนงหมูค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "pá",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "nɛɛng",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["panang", "pork"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-panang-curry-pork-female-748b14baf57a.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.1, 0.24, 0.58, 0.96],
+            "ends": [0.24, 0.58, 0.96, 1.2],
+            "length": 1.36
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-panang-curry-chicken",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Panang curry with chicken",
+    "lines": {
+      "male": {
+        "thai": "พะแนงไก่ครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "pá",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "nɛɛng",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["panang", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-panang-curry-chicken-male-94f6607d4a60.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.4, 0.74, 1.08],
+            "ends": [0.4, 0.68, 1.08, 1.3],
+            "length": 1.44
+          }
+        }
+      },
+      "female": {
+        "thai": "พะแนงไก่ค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "pá",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "nɛɛng",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["panang", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-panang-curry-chicken-female-bf4f9373931d.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.1, 0.24, 0.6, 0.98],
+            "ends": [0.24, 0.54, 0.96, 1.22],
+            "length": 1.36
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-panang-curry-beef",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Panang curry with beef",
+    "lines": {
+      "male": {
+        "thai": "พะแนงเนื้อครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "pá",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "nɛɛng",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nʉ́a",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["panang", "beef"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-panang-curry-beef-male-b0295ac0201f.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.38, 0.7, 1.02],
+            "ends": [0.38, 0.68, 1.02, 1.26],
+            "length": 1.41
+          }
+        }
+      },
+      "female": {
+        "thai": "พะแนงเนื้อค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "pá",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "nɛɛng",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nʉ́a",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["panang", "beef"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-panang-curry-beef-female-0806470c62cc.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.12, 0.26, 0.56, 0.94],
+            "ends": [0.26, 0.56, 0.92, 1.16],
+            "length": 1.28
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-larb-pork",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Larb with pork",
+    "lines": {
+      "male": {
+        "thai": "ลาบหมูครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "lâap",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["minced meat salad", "pork"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-larb-pork-male-dd0a94c43944.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.6, 0.9],
+            "ends": [0.58, 0.9, 1.14],
+            "length": 1.31
+          }
+        }
+      },
+      "female": {
+        "thai": "ลาบหมูค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "lâap",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["minced meat salad", "pork"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-larb-pork-female-c4e08704c48f.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.6, 0.96],
+            "ends": [0.6, 0.96, 1.22],
+            "length": 1.31
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-larb-chicken",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Larb with chicken",
+    "lines": {
+      "male": {
+        "thai": "ลาบไก่ครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "lâap",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["minced meat salad", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-larb-chicken-male-6345c52cf01a.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.62, 0.98],
+            "ends": [0.6, 0.96, 1.2],
+            "length": 1.33
+          }
+        }
+      },
+      "female": {
+        "thai": "ลาบไก่ค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "lâap",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["minced meat salad", "chicken"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-larb-chicken-female-ff6b78f5bef6.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.6, 1],
+            "ends": [0.6, 0.98, 1.22],
+            "length": 1.36
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-larb-duck",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Larb with duck",
+    "lines": {
+      "male": {
+        "thai": "ลาบเป็ดครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "lâap",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "bpèt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["minced meat salad", "duck"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-larb-duck-male-a06ca5b27b6f.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.58, 0.94],
+            "ends": [0.56, 0.92, 1.18],
+            "length": 1.33
+          }
+        }
+      },
+      "female": {
+        "thai": "ลาบเป็ดค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "lâap",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "bpèt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["minced meat salad", "duck"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-larb-duck-female-11ce658f0bc3.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.6, 0.96],
+            "ends": [0.6, 0.96, 1.2],
+            "length": 1.38
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-nam-tok-pork",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Nam tok with pork",
+    "lines": {
+      "male": {
+        "thai": "น้ำตกหมูครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "nám",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "dtòk",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["waterfall", "pork"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-nam-tok-pork-male-db95aca03336.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.48, 0.7, 1.02],
+            "ends": [0.48, 0.7, 1.02, 1.26],
+            "length": 1.46
+          }
+        }
+      },
+      "female": {
+        "thai": "น้ำตกหมูค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "nám",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "dtòk",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["waterfall", "pork"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-nam-tok-pork-female-e341054c0747.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.5, 0.72, 1.06],
+            "ends": [0.5, 0.72, 1.06, 1.32],
+            "length": 1.49
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-nam-tok-beef",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Nam tok with beef",
+    "lines": {
+      "male": {
+        "thai": "น้ำตกเนื้อครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "nám",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "dtòk",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nʉ́a",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["waterfall", "beef"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-nam-tok-beef-male-b4b27cad9f2a.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.54, 0.74, 1.16],
+            "ends": [0.54, 0.72, 1.16, 1.4],
+            "length": 1.59
+          }
+        }
+      },
+      "female": {
+        "thai": "น้ำตกเนื้อค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "nám",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "dtòk",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nʉ́a",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["waterfall", "beef"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-nam-tok-beef-female-139d5445627b.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.4, 0.6, 1.02],
+            "ends": [0.4, 0.6, 1.02, 1.28],
+            "length": 1.41
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-hoi-tod",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Hoi tod",
+    "lines": {
+      "male": {
+        "thai": "หอยทอดครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "hɔ̌ɔi",
+            "tone": "rising",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "tɔ̂ɔt",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["fried mussels"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-hoi-tod-male-90142ec39e9a.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.62, 1],
+            "ends": [0.62, 1, 1.26],
+            "length": 1.36
+          }
+        }
+      },
+      "female": {
+        "thai": "หอยทอดค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "hɔ̌ɔi",
+            "tone": "rising",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "tɔ̂ɔt",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["fried mussels"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-hoi-tod-female-484f6993fb69.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.56, 0.98],
+            "ends": [0.54, 0.98, 1.24],
+            "length": 1.36
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-pad-pak-boong",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Pad pak boong",
+    "lines": {
+      "male": {
+        "thai": "ผัดผักบุ้งครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "pàt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "pàk",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "bûng",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["stir fry", "morning glory"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-pak-boong-male-0441a660fb53.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.54, 0.8, 1.12],
+            "ends": [0.54, 0.8, 1.1, 1.34],
+            "length": 1.52
+          }
+        }
+      },
+      "female": {
+        "thai": "ผัดผักบุ้งค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "pàt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "pàk",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "bûng",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["stir fry", "morning glory"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-pak-boong-female-366418e34785.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.16, 0.42, 0.7, 1.04],
+            "ends": [0.42, 0.7, 1.04, 1.3],
+            "length": 1.41
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-kana-crispy-pork",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Kana with crispy pork",
+    "lines": {
+      "male": {
+        "thai": "คะน้าหมูกรอบครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "náa",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "grɔ̀ɔp",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["Chinese kale", "pork", "crispy"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-kana-crispy-pork-male-ae972e1a17dd.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.42, 0.64, 0.8, 1.24],
+            "ends": [0.42, 0.64, 0.8, 1.24, 1.5],
+            "length": 1.72
+          }
+        }
+      },
+      "female": {
+        "thai": "คะน้าหมูกรอบค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "náa",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mǔu",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "grɔ̀ɔp",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["Chinese kale", "pork", "crispy"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-kana-crispy-pork-female-0a826c448bb9.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.14, 0.3, 0.52, 0.76, 1.16],
+            "ends": [0.3, 0.52, 0.74, 1.16, 1.42],
+            "length": 1.57
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-kana-salted-fish",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Kana with salted fish",
+    "lines": {
+      "male": {
+        "thai": "คะน้าปลาเค็มครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "náa",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "bplaa",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kem",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["Chinese kale", "fish", "salty"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-kana-salted-fish-male-d8a49f05e5fa.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.46, 0.74, 0.96, 1.32],
+            "ends": [0.44, 0.74, 0.96, 1.32, 1.56],
+            "length": 1.65
+          }
+        }
+      },
+      "female": {
+        "thai": "คะน้าปลาเค็มค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "náa",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "bplaa",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kem",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["Chinese kale", "fish", "salty"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-kana-salted-fish-female-013c29de1f5a.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.14, 0.32, 0.62, 0.84, 1.26],
+            "ends": [0.3, 0.6, 0.84, 1.26, 1.52],
+            "length": 1.67
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-mango-sticky-rice",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Mango sticky rice",
+    "lines": {
+      "male": {
+        "thai": "ข้าวเหนียวมะม่วงครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nǐao",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "má",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "mûang",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rice", "sticky", "mango"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-mango-sticky-rice-male-6d98d21d0352.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.48, 0.74, 0.86, 1.2],
+            "ends": [0.48, 0.74, 0.86, 1.2, 1.42],
+            "length": 1.62
+          }
+        }
+      },
+      "female": {
+        "thai": "ข้าวเหนียวมะม่วงค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nǐao",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "má",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "mûang",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rice", "sticky", "mango"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-mango-sticky-rice-female-69fe2b88f522.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.38, 0.68, 0.84, 1.2],
+            "ends": [0.38, 0.68, 0.84, 1.2, 1.46],
+            "length": 1.57
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-thai-iced-tea",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Thai iced tea",
+    "lines": {
+      "male": {
+        "thai": "ชาเย็นครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "chaa",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "yen",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["tea", "iced"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-thai-iced-tea-male-9b6c25461237.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.52, 0.92],
+            "ends": [0.52, 0.9, 1.16],
+            "length": 1.31
+          }
+        }
+      },
+      "female": {
+        "thai": "ชาเย็นค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "chaa",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "yen",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["tea", "iced"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-thai-iced-tea-female-8aa5d8fe14b0.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.5, 0.98],
+            "ends": [0.5, 0.96, 1.2],
+            "length": 1.33
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "order-mango-smoothie",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Mango smoothie",
+    "lines": {
+      "male": {
+        "thai": "มะม่วงปั่นครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "má",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "mûang",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "bpàn",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["mango", "blended"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-mango-smoothie-male-7cd575e7b0cf.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.46, 0.88, 1.24],
+            "ends": [0.46, 0.88, 1.12, 1.52],
+            "length": 1.67
+          }
+        }
+      },
+      "female": {
+        "thai": "มะม่วงปั่นค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "má",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "mûang",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "bpàn",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["mango", "blended"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-mango-smoothie-female-40e6fa75bd66.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.2, 0.38, 0.78, 1.16],
+            "ends": [0.36, 0.78, 1.16, 1.38],
+            "length": 1.54
+          }
+        }
+      }
+    }
   }
 ]

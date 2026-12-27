@@ -48,7 +48,7 @@ export function useCardFit(
 
   return useMemo(
     () => ({
-      ...fitCardLine(line.syllables, { ...room, slack }, meanings, sentences),
+      ...fitCardLine(line.syllables, { ...room, slack, air }, meanings, sentences),
       playerHeight: room.player,
       isTall: room.isTall,
     }),
@@ -71,6 +71,9 @@ const usualRoom: MeasuredRoom = {
 
 /** The space above and below the strokes, in px. */
 const around = { large: 42, small: 18 } as const satisfies Record<CardTitle, number>;
+
+/** What is left of that beside the padding of the strokes, in px. */
+const air = { large: 14, small: 2 } as const satisfies Record<CardTitle, number>;
 
 /** A page of steps has no strokes to fit, so it says only whether it is too tall. */
 function roomIn(body: HTMLElement, main: HTMLElement): Partial<MeasuredRoom> {

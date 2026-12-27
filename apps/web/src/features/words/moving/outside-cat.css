@@ -1,0 +1,26 @@
+[data-picture="word-outside"] {
+  --x0: 60px;
+  --y0: -21px;
+  --x1: 136px;
+  --y1: -6px;
+  --up1: -34px;
+  --x2: 136px;
+  --y2: -6px;
+  --up2: -14px;
+
+  .outside-in .cat-asleep,
+  [data-step="0"] .outside-out,
+  :is([data-step="1"], [data-step="2"]) .outside-in {
+    opacity: 0;
+  }
+
+  [data-step="2"] .cat-arm-right {
+    transform: rotate(-140deg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-step="1"]:not([data-next]) :is(.outside-in, .outside-out) {
+      transition: opacity 1ms linear var(--voice-at);
+    }
+  }
+}

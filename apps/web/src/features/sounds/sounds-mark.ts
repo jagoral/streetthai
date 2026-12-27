@@ -8,6 +8,13 @@ import type { SettingStorage } from "../../audio/click-sounds-setting.ts";
 export interface SoundsMark {
   isSet(): boolean;
   set(): void;
+  /**
+   * Whether it was set since the app opened, and Home has not yet said to the end where the intro is now. In
+   * memory only.
+   */
+  isNew(): boolean;
+  /** Call it when the Learner leaves Home, which has said it. */
+  told(): void;
   /** Calls `listener` after a change, until the returned function is called. */
   subscribe(listener: () => void): () => void;
 }
@@ -19,6 +26,7 @@ export const soundsMarkKey = "streetthai.sounds.v1";
 export function createSoundsMark(openStorage: () => SettingStorage): SoundsMark {
   const listeners = new Set<() => void>();
   let isSet: boolean | undefined;
+  let isNew = false;
 
   function readKept(): boolean {
     try {
@@ -36,9 +44,16 @@ export function createSoundsMark(openStorage: () => SettingStorage): SoundsMark 
     }
   }
 
+  const read = () => (isSet ??= readKept());
+
   return {
-    isSet: () => (isSet ??= readKept()),
+    isSet: read,
+    isNew: () => isNew,
+    told() {
+      isNew = false;
+    },
     set() {
+      isNew ||= !read();
       isSet = true;
       keep();
       for (const listener of listeners) listener();

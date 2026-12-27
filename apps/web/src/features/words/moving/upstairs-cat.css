@@ -1,0 +1,34 @@
+[data-picture="word-upstairs"] {
+  --x0: 122px;
+  --y0: -4px;
+  --x1: 50px;
+  --y1: -43px;
+  --up1: -40px;
+  --x2: 50px;
+  --y2: -43px;
+  --up2: -45px;
+
+  [data-step="2"] .cat-arm-right {
+    transform: rotate(-140deg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-step="1"]:not([data-next]) .place-cat {
+      animation: upstairs-climb 1100ms linear var(--voice-at) backwards;
+    }
+  }
+}
+
+@keyframes upstairs-climb {
+  from {
+    transform: translate(122px, -4px);
+  }
+
+  25% {
+    transform: translate(108px, -4px);
+  }
+
+  75% {
+    transform: translate(74px, -43px);
+  }
+}

@@ -468,17 +468,6 @@ html:active-view-transition-type(dish) {
   color: #0a1c33;
 }
 
-/** The soft switch on the cloth. The cloth is bright in both themes, and so is what stands on it. */
-.polite-on-cloth {
-  --foreground: #112d4e;
-  --muted-foreground: #465a75;
-  --secondary: #dbe2ef;
-
-  color: #112d4e;
-  background-color: #ffffff;
-  outline-color: #112d4e;
-}
-
 /** What an order changes on the plate comes from above, and leaves faster than it came. */
 .plate-layer {
   transform-box: view-box;
@@ -512,6 +501,28 @@ html:active-view-transition-type(dish) {
   }
 }
 
+/** A slip of paper with a torn lower edge. The mask stands behind it, so that it cuts off no list on the slip. */
+.order-slip {
+  --background: var(--card);
+
+  isolation: isolate;
+
+  &::before {
+    --tooth: 0.75rem;
+
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--card);
+    border-radius: 0.75rem 0.75rem 0 0;
+    mask:
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% /
+        var(--tooth) 51% repeat-x,
+      linear-gradient(#000 0 0) top / 100% 51% no-repeat;
+  }
+}
+
 .on-cloth > kbd {
   color: #112d4e;
   background-color: #ffffff73;
@@ -538,10 +549,10 @@ html:active-view-transition-type(dish) {
 
 .small-dish-name {
   position: absolute;
-  bottom: 100%;
+  top: 100%;
   left: 50%;
-  padding: 0.25rem 0.75rem;
-  margin-bottom: 0.25rem;
+  z-index: 1;
+  padding: 0.125rem 0.75rem;
   font-size: 0.9375rem;
   font-weight: 500;
   line-height: 1.375rem;

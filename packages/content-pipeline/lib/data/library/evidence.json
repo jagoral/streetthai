@@ -2388,6 +2388,11 @@
       "within": 16494,
       "commonerOrder": null
     },
+    "จ่ายบัตรได้ไหม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "จ่ายรวมกันเลย": {
       "whole": 0,
       "within": 0,
@@ -6636,11 +6641,6 @@
     "อยู่ที่นี่นานหรือยัง": {
       "whole": 0,
       "within": 4,
-      "commonerOrder": null
-    },
-    "อยู่ที่นี่ใช่ไหม": {
-      "whole": 2,
-      "within": 210,
       "commonerOrder": null
     },
     "อยู่ที่ใบเสร็จ": {

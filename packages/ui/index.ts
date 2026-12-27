@@ -31,6 +31,7 @@ export {
   lineWidth,
   lineWordGap,
   placeMeanings,
+  placeUnder,
   spokenWords,
   widthWithMeanings,
   wordAdvances,

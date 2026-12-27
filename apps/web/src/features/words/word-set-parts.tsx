@@ -26,6 +26,8 @@ import { leadsInCircle } from "./phrase-words.ts";
 import {
   closingTitle,
   hasLanes,
+  explainsStrokes,
+  hasVerbUses,
   keepWordWhole,
   letterParts,
   noteParts,
@@ -34,6 +36,7 @@ import {
 } from "./set-words.ts";
 import { FADE_MS, type PlayAllHere } from "./use-play-all.ts";
 import type { SetWords } from "./use-set-words.ts";
+import { useVerbUses } from "./verb-uses.tsx";
 import { WordRow } from "./word-row.tsx";
 
 export interface SetProps {
@@ -80,7 +83,7 @@ export function LettersLink({ set }: SetProps) {
   );
 }
 
-export interface HintProps {
+export interface HintProps extends SetProps {
   /** Takes the focus from "Try again", which goes when it is pressed. */
   line: RefObject<HTMLParagraphElement | null>;
   state: SetWords["state"];
@@ -89,9 +92,14 @@ export interface HintProps {
 }
 
 /** What to do with the words. */
-export function Hint({ line, state, hasSound, className }: HintProps) {
+export function Hint({ set, line, state, hasSound, className }: HintProps) {
   return (
-    <p ref={line} role="status" tabIndex={-1} className={cn("text-ui-lead", className)}>
+    <p
+      ref={line}
+      role="status"
+      tabIndex={-1}
+      className={cn("text-ui-lead text-balance", className)}
+    >
       {state === "loading" ? (
         "Loading the Thai words."
       ) : state === "failed" ? (
@@ -102,7 +110,8 @@ export function Hint({ line, state, hasSound, className }: HintProps) {
       ) : hasSound ? (
         <>
           <span className="pointer-fine:hidden">Tap</span>
-          <span className="hidden pointer-fine:inline">Click</span> a word to hear it.
+          <span className="hidden pointer-fine:inline">Click</span> a word to hear it
+          {hasVerbUses(set.id) && " and to see how it is used"}.
         </>
       ) : (
         "The sound for these words is not ready yet. You can read them now."
@@ -113,7 +122,12 @@ export function Hint({ line, state, hasSound, className }: HintProps) {
 
 /** What the lines and colours of the words mean, or the note of the set. */
 export function SetNote({ set }: SetProps) {
-  const { note = "Each line and colour shows how your voice moves." } = set;
+  const note =
+    set.note === undefined
+      ? strokesNote
+      : explainsStrokes(set.id)
+        ? `${strokesNote} ${set.note}`
+        : set.note;
   return (
     <p className="text-[14px] leading-5.5 text-pretty text-muted-foreground lg:text-[0.875rem] grand:text-ui-md">
       {noteParts(note).map(({ text, tone }, index) =>
@@ -173,7 +187,8 @@ export function WordRows({
   style,
   ...row
 }: WordRowsProps) {
-  const { movingPictures } = root.useRouteContext();
+  const { content, movingPictures } = root.useRouteContext();
+  const uses = useVerbUses(content, set);
   const [last, setLast] = useState<string | undefined>(undefined);
   const { state, tapRow, onBroken } = playAll;
   const { turn, failed } = state;
@@ -249,6 +264,7 @@ export function WordRows({
                 onBroken={onBroken}
                 lanes={lanes}
                 drawing={pictures?.drawings[card.id]}
+                uses={uses?.get(card.id)}
                 openingMotion={pictures?.motion}
                 onClose={close}
                 {...row}
@@ -284,6 +300,8 @@ function useCloseKey(isOpen: boolean, close: () => void): void {
 /** Where Escape belongs to something else. */
 const blocksKeys = '[role="dialog"], input:focus, textarea:focus';
 
+const strokesNote = "Each line and colour shows how your voice moves.";
+
 const root = getRouteApi("__root__");
 
 const fillTimes: FillTimes = { "--fill-slide": `${GLIDE_MS}ms`, "--fill-fade": `${FADE_MS}ms` };
@@ -296,10 +314,13 @@ export interface ClosingRowProps extends SetProps {
   className: string;
 }
 
-/** The phrase that uses a word of the set. It is not there for a Learner who came from that phrase. */
+/**
+ * The phrase that uses a word of the set. It is not there for a Learner who came from that phrase,
+ * and not where each word shows its own lines.
+ */
 export function ClosingRow({ set, from, focusReturn, className }: ClosingRowProps) {
   const opener = useOpener(focusReturn, openerIn(wordsOf(set.id), "phrase"));
-  if (leadsInCircle(set, from)) return null;
+  if (hasVerbUses(set.id) || leadsInCircle(set, from)) return null;
   return (
     <Link
       to="/phrases/$id"

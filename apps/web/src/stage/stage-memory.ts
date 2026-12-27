@@ -1,5 +1,6 @@
 import type { Voice, WordCard } from "@streetthai/content";
 import type { TasteChoice } from "../features/food/taste-choice.ts";
+import type { OrderedPlate } from "../features/food/use-dish-order.ts";
 import type { HomeVisit } from "../features/home/use-next-on-home.ts";
 import type { FoundIn } from "../features/saved/list-search.ts";
 
@@ -30,7 +31,7 @@ export interface StageMemory {
   readonly findText: Record<FoundIn, string>;
   /** The words of the sets that this field has loaded, by the id of the set. */
   readonly foundSets: Map<string, readonly WordCard[]>;
-  /** Whether the words of a phrase stand over their meanings. Off when the app opens. */
+  /** Whether "Hear each word" stands open in More. Closed when the app opens. */
   wordByWord: boolean;
   /** Whether Home shows what each word means. It does, until the Learner hides it with the key W. */
   homeMeanings: boolean;
@@ -40,6 +41,8 @@ export interface StageMemory {
   homeVisit: HomeVisit | undefined;
   /** What the dishes of Food are chosen by, so that they are the same after a look at one of them. */
   foodChoice: readonly TasteChoice[];
+  /** What the Learner chose for each dish, by its slug, so that a look at another page changes no order. */
+  readonly dishOrders: Map<string, OrderedPlate>;
 }
 
 export interface LeftList {
@@ -86,5 +89,6 @@ export function createStageMemory(): StageMemory {
     home: undefined,
     homeVisit: undefined,
     foodChoice: [],
+    dishOrders: new Map(),
   };
 }

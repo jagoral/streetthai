@@ -17,6 +17,7 @@ import {
   PopoverTrigger,
 } from "../../components/ui/popover.tsx";
 import { WarningIcon } from "../../components/warning-icon.tsx";
+import { slowerThatPlays } from "../../components/slower-that-plays.ts";
 import { useGlide } from "../../lib/glide.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
@@ -45,8 +46,10 @@ import {
 } from "./stage-cards.tsx";
 import { answerSlot } from "./stage-answer.tsx";
 import { StageMore } from "./stage-more.tsx";
+import type { MeaningsSetting } from "./meanings-setting.ts";
 import { meantWords, useWordMeanings } from "./word-meanings.ts";
 import { WordSwitch, useWordSwitch } from "./word-switch.tsx";
+import { cn } from "../../lib/utils.ts";
 import { inWholeNames } from "../../lib/in-whole-names.ts";
 
 export interface PhraseStageProps {
@@ -54,8 +57,9 @@ export interface PhraseStageProps {
   audio: AudioPlayer;
   slower: SlowerStore;
   voices: PhraseVoices;
-  /** Keeps whether the meanings of the words show, for every phrase while the app is open. */
   memory: StageMemory;
+  /** Whether the meanings of the words show, for every phrase. */
+  meanings: MeaningsSetting;
   /** Plays the learner's line as soon as the stage opens. */
   playAtOnce?: boolean;
   /** Which Reply Variant stands in the large place first, instead of the learner's line. */
@@ -99,6 +103,7 @@ export function PhraseStage({
   slower,
   voices: chosen,
   memory,
+  meanings: setting,
   playAtOnce = false,
   startWithReply,
   onPlayback,
@@ -134,7 +139,7 @@ export function PhraseStage({
   const replies = useRef<HTMLDivElement>(null);
   const wordSwitch = useRef<HTMLButtonElement>(null);
   const trade = useTrade(stage);
-  const words = useWordSwitch(memory, useGlide(stage, '[data-slot="stage-syllable"]'));
+  const words = useWordSwitch(setting, useGlide(stage, '[data-slot="stage-syllable"]'));
   const meanings = useWordMeanings(large.line);
   const hasMeanings = meanings !== undefined;
   const { playing, toggle } = { playing: playback.status === "playing", toggle: playback.toggle };
@@ -152,7 +157,7 @@ export function PhraseStage({
     const isLeaving = [alsoSaySlot, saveSlot, answerSlot]
       .map((slot) => `[data-slot="${slot}"]`)
       .join();
-    if (losesSwitch || focused?.matches(isLeaving) === true) {
+    if (losesSwitch || focused?.closest(isLeaving)) {
       const hasPlay = url !== undefined && picked.line.clip !== undefined;
       const next = hasPlay
         ? foot.current?.querySelector("button")
@@ -274,7 +279,12 @@ export function PhraseStage({
                 )
               }
             >
-              <StageSlower slower={isSlower} onSlowerChange={slower.set} />
+              <StageSlower
+                slower={isSlower}
+                onSlowerChange={
+                  slowerThatPlays(slower, { audio, isSounding: playing, play: toggle }).set
+                }
+              />
               {!isWide && (
                 <Popover open={isTipOpen} onOpenChange={setIsTipOpen}>
                   <PopoverTrigger
@@ -339,7 +349,10 @@ export function PhraseStage({
           }
         }
       />
-      <div ref={stage} className="flex min-h-0 flex-1 shrink-0 flex-col gap-5.5">
+      <div
+        ref={stage}
+        className={cn("flex min-h-0 flex-1 shrink-0 flex-col gap-5.5", isLow && "max-snug:gap-2.5")}
+      >
         <div data-trade="large" className="flex flex-1 origin-top-left flex-col">
           <StageWords
             key={reply ?? "yours"}

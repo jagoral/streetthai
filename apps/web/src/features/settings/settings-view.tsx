@@ -1,3 +1,4 @@
+import { helpTitle } from "./help-title.ts";
 import type { PhraseCard } from "@streetthai/content";
 import { Suspense, useEffect, useRef } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -127,7 +128,7 @@ function SettingsRows({
             to="/settings/help"
             focusReturn={focusReturn}
             name="help"
-            title="Help and legal"
+            title={helpTitle}
           />
         </li>
       </ul>

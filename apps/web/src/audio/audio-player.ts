@@ -1,4 +1,5 @@
 import type { ClipTime } from "@streetthai/content";
+import { createClipLine } from "./clip-line.ts";
 import { networkClips, type KeptClips } from "./kept-clips.ts";
 import { quietPartOf, silenced } from "./quiet-part.ts";
 import { createPartPlayer, type ClipPart, type PartPlayer } from "./part-player.ts";
@@ -98,13 +99,13 @@ export function createHtmlAudioPlayer(
   let currentClip: AbortSignal | undefined;
   let heldUrl: string | undefined;
   let isWaiting = false;
-  // SHORTCUT: clips stay in memory until the app closes; drop old ones once a session loads 1,000.
-  const loads = new Map<string, Promise<void>>();
+  /** The clip that a tap waits for in silence, and the speed it will have. */
+  let awaited: AwaitedClip | undefined;
   const inMemory = new Map<string, string>();
 
   /** The clip as it may sound. One from the device that cannot be decoded is forgotten, and the network asked. */
-  async function fetchForMemory(url: string): Promise<Blob> {
-    const bring = () => clips.load(url, { priority: "low" });
+  async function fetchForMemory(url: string, priority: RequestPriority): Promise<Blob> {
+    const bring = () => clips.load(url, { priority });
     const quiet = quietPartOf(url);
     const clip = await bring();
     if (quiet === undefined) return clip;
@@ -116,21 +117,21 @@ export function createHtmlAudioPlayer(
     }
   }
 
-  async function keepInMemory(url: string): Promise<void> {
+  const line = createClipLine(async (url, priority) => {
     try {
-      inMemory.set(url, URL.createObjectURL(await fetchForMemory(url)));
+      inMemory.set(url, URL.createObjectURL(await fetchForMemory(url, priority)));
+      return true;
     } catch {
-      return;
-    } finally {
-      if (!inMemory.has(url)) loads.delete(url);
+      return false;
     }
-  }
+  });
 
   let prepared: PreparedClip | undefined;
 
   function open(url: string, playbackRate: number): HTMLAudioElement {
     element ??= createElement();
     isWaiting = false;
+    awaited = undefined;
     parts.stop();
     element.pause();
     finishCurrent?.();
@@ -198,9 +199,9 @@ export function createHtmlAudioPlayer(
     if (old !== undefined && audio.src === old) {
       URL.revokeObjectURL(old);
       inMemory.delete(url);
-      loads.delete(url);
+      line.forget(url);
       void clips.forget(url);
-      if (quietPartOf(url) !== undefined) await load(url);
+      if (quietPartOf(url) !== undefined) await line.loadTapped(url);
       return quietPartOf(url) === undefined || inMemory.has(url);
     }
     if (quietPartOf(url) !== undefined) return false;
@@ -212,31 +213,55 @@ export function createHtmlAudioPlayer(
   function stop(): void {
     parts.stop();
     prepared = undefined;
+    awaited = undefined;
     currentClip = undefined;
     isWaiting = false;
     finishCurrent?.();
     element?.pause();
   }
 
-  function load(url: string): Promise<void> {
-    const loading = loads.get(url) ?? keepInMemory(url);
-    loads.set(url, loading);
-    return loading;
+  /**
+   * Starts the element in the tap, without a sound, and puts the clip before all others. A phone lets an element
+   * that a tap has started sound later too, when the clip is there.
+   */
+  function awaitClip(url: string, playbackRate: number): AwaitedClip {
+    if (awaited?.url === url) return awaited;
+    stop();
+    element ??= createElement();
+    heldUrl = undefined;
+    element.muted = true;
+    element.loop = true;
+    element.src = silence;
+    element.play().catch(() => {});
+    awaited = { url, playbackRate, isThere: loadTapped(url) };
+    return awaited;
+  }
+
+  /**
+   * Asks once more for a clip with a silent part when a request from before the tap has failed. Any other clip
+   * then plays from its own address.
+   */
+  async function loadTapped(url: string): Promise<void> {
+    const takesOver = line.isLoading(url);
+    await line.loadTapped(url);
+    if (takesOver && waitsForSilence(url)) await line.loadTapped(url);
   }
 
   /** Whether only the clip in memory is silent where it must be, and it is not there yet. */
   const waitsForSilence = (url: string) => quietPartOf(url) !== undefined && !inMemory.has(url);
 
   return {
-    load,
+    load: line.load,
     async play(url, { playbackRate = 1 } = {}) {
-      if (waitsForSilence(url)) {
-        stop();
+      if (line.isLoading(url) || waitsForSilence(url)) {
+        const clip = awaitClip(url, playbackRate);
+        finishCurrent?.();
         const left = new Promise<"left">((resolve) => {
           finishCurrent = () => resolve("left");
         });
-        if ((await Promise.race([left, load(url)])) === "left") return;
-        if (!inMemory.has(url)) throw new ClipPlaybackError(url);
+        if ((await Promise.race([left, clip.isThere])) === "left") return;
+        if (waitsForSilence(url)) throw new ClipPlaybackError(url);
+        ({ playbackRate } = clip);
       }
       const waiting = prepared?.url === url && isRunning(prepared.audio) ? prepared : undefined;
       prepared = undefined;
@@ -254,9 +279,8 @@ export function createHtmlAudioPlayer(
       }
     },
     prepare(url, { playbackRate = 1 } = {}) {
-      if (waitsForSilence(url)) {
-        stop();
-        void load(url);
+      if (line.isLoading(url) || waitsForSilence(url)) {
+        awaitClip(url, playbackRate);
         return;
       }
       const audio = open(url, playbackRate);
@@ -270,6 +294,7 @@ export function createHtmlAudioPlayer(
     },
     playPart(url, part) {
       prepared = undefined;
+      awaited = undefined;
       currentClip = undefined;
       finishCurrent?.();
       element?.pause();
@@ -290,6 +315,7 @@ export function createHtmlAudioPlayer(
       });
     },
     setPlaybackRate(playbackRate) {
+      if (awaited !== undefined) awaited.playbackRate = playbackRate;
       if (element === undefined || currentClip?.aborted !== false) return;
       element.playbackRate = playbackRate;
     },
@@ -302,6 +328,17 @@ export function createHtmlAudioPlayer(
     },
   };
 }
+
+interface AwaitedClip {
+  readonly url: string;
+  playbackRate: number;
+  /** Resolves when the clip is there or has failed. */
+  readonly isThere: Promise<void>;
+}
+
+/** A sound of a few samples, all of them silent. */
+const silence =
+  "data:audio/wav;base64,UklGRjQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YRAAAACAgICAgICAgICAgICAgICA";
 
 interface PreparedClip {
   readonly url: string;

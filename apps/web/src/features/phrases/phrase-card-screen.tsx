@@ -260,6 +260,7 @@ export function PhraseCardScreen({
           <div className="@container mx-auto flex max-w-[390px] justify-end px-6">{onward}</div>
         ) : (
           <PhrasePlayer
+            audio={audio}
             playback={playback}
             label={large === undefined ? "Play your line" : "Play their line"}
             ride={ride}

@@ -5,7 +5,12 @@ import { placesKey } from "../src/features/topics/places.ts";
 import { asTitle } from "../src/lib/as-title.ts";
 import { mountApp, useAppPage, type MountedApp } from "./app-harness.tsx";
 import { day0 } from "./billing-harness.ts";
-import { course, oldPhrasesCatalog as content, warningCatalog } from "./old-phrases-library.ts";
+import {
+  course,
+  longNameCatalog,
+  oldPhrasesCatalog as content,
+  warningCatalog,
+} from "./old-phrases-library.ts";
 import { boxOf, expectNoHorizontalOverflow, expectTargets } from "./screen-checks.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
 
@@ -110,7 +115,7 @@ test("then Home says that the day is done, shows its Scene, and leads on, also a
   await expect
     .element(page.getByText("The next phrases can wait until tomorrow, or you can go on now."))
     .toBeVisible();
-  await expect.element(page.getByText("Today The Scene snack")).toBeVisible();
+  await expect.element(page.getByText("You finished “The Scene snack” today")).toBeVisible();
   expect(document.querySelectorAll('[data-slot="path-stroke-done"]')).toHaveLength(5);
   await expect.element(page.getByText(/\d/)).not.toBeInTheDocument();
   expectTargets(page.getByRole("main").element());
@@ -132,6 +137,30 @@ test("then Home says that the day is done, shows its Scene, and leads on, also a
   await expect.element(page.getByRole("link", { name: /^Continue: / })).toBeVisible();
   await expect.element(heading).not.toBeInTheDocument();
 });
+
+test.each([
+  ["a short name", content, 1],
+  ["the longest one", longNameCatalog, 2],
+])(
+  "with %s the arrow stands right behind the line, and the room under it is the same",
+  async (_, catalog, rows) => {
+    const app = await openHome(met, 1, met, false, catalog);
+    await finishTheDay(app);
+    const link = page.getByRole("link", { name: /^You finished “.+” today$/ });
+    await expect.element(link).toBeVisible();
+    const box = boxOf(link.element());
+    const [start] = [...link.element().children].map(boxOf);
+    const today = boxOf(only('[data-slot="day-done"] a[href^="/topics/"] > :last-child > span'));
+    const arrow = boxOf(only('[data-slot="day-done"] a[href^="/topics/"] svg'));
+    if (start === undefined) throw new Error("no line");
+    expect(Math.round((today.top - start.top) / start.height)).toBe(rows - 1);
+    expect(arrow.left - today.right).toBeLessThan(8);
+    expect(arrow.top).toBeLessThan(today.bottom);
+    expect(arrow.bottom).toBeGreaterThan(today.top);
+    expect(Math.abs(box.bottom - today.bottom - 12)).toBeLessThan(3);
+    expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(window.innerHeight);
+  },
+);
 
 test("a phone that was closed overnight starts the next day when it is opened again", async () => {
   const app = await openHome();
@@ -269,7 +298,7 @@ test("on the first day the last phrase of a Scene leads on as always", async () 
 test("the Scene of the day leads to its phrases in the list of the Topic", async () => {
   const app = await openHome();
   await finishTheDay(app);
-  await page.getByRole("link", { name: "Today The Scene snack" }).click();
+  await page.getByRole("link", { name: "You finished “The Scene snack” today" }).click();
   await expect.poll(app.address).toBe("/topics/first-days");
   const heading = page.getByRole("heading", { level: 2, name: "The Scene snack" });
   await expect.element(heading).toBeInViewport();

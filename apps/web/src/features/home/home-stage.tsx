@@ -14,6 +14,7 @@ import { SaidAfterSound } from "../../components/said-after-sound.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import { useGlide } from "../../lib/glide.ts";
 import { slowerRate } from "../../components/slower-toggle.tsx";
+import { slowerThatPlays } from "../../components/slower-that-plays.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
@@ -37,6 +38,7 @@ import { PhraseWarning } from "../phrases/phrase-warning.tsx";
 import { TopicPicture } from "../topics/topic-picture.tsx";
 import type { HomeContent } from "./home-content.ts";
 import { HomeHeader } from "./home-header.tsx";
+import { useHighPoliteNote } from "../learner/high-polite-note.ts";
 import { HomeRow } from "./home-row.tsx";
 import { howManyDone } from "./how-many-done.ts";
 import { KnownNote } from "./known-note.tsx";
@@ -133,6 +135,7 @@ export function HomeStage({
   const cards = usePhraseCards(content, ids, clock);
   const loaded = phrase && cards.cardOf(phrase.id);
   const card = loaded ?? (first?.id === phrase?.id ? first : undefined);
+  const whyHigh = useHighPoliteNote(next?.isRepeat === true ? undefined : card);
   const line: SpokenLine = card?.lines[voice] ?? noLine;
   const url = line.clip?.url;
   const stage = useRef<HTMLDivElement>(null);
@@ -374,7 +377,12 @@ export function HomeStage({
         <div className="h-7 shrink-0" />
       ) : (
         <div data-settled={settled} className={cn("shrink-0", hiddenForPlace)}>
-          <HomeRow answer={answer} voice={replyVoice} playback={answerPlayback} />
+          <HomeRow
+            answer={answer}
+            voice={replyVoice}
+            playback={answerPlayback}
+            note={whyHigh(card)}
+          />
         </div>
       )}
       <p aria-live="polite" data-slot="said-answer" className="sr-only">
@@ -393,7 +401,16 @@ export function HomeStage({
               />
             }
           >
-            <StageSlower slower={isSlower} onSlowerChange={slower.set} />
+            <StageSlower
+              slower={isSlower}
+              onSlowerChange={
+                slowerThatPlays(slower, {
+                  audio,
+                  isSounding: playback.status === "playing" || answerPlayback.status === "playing",
+                  play: player.toggle,
+                }).set
+              }
+            />
             <ClipError
               playback={answerPlayback.status === "failed" ? answerPlayback : openAndPlay}
               className="max-w-60 text-left"

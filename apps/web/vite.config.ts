@@ -269,8 +269,27 @@ export default defineConfig({
     nitro(nitroOptions),
     viteReact(),
     ...pwaPlugins,
+    ownAddress(),
   ],
 });
+
+/**
+ * Gives each build a server of its own to write the pages from: a build whose port is taken fails at once.
+ * A dev server whose port is taken goes on to the next one. `--host` still opens it to a phone.
+ */
+function ownAddress(): Plugin {
+  const host = "127.0.0.1";
+  return {
+    name: "own-address",
+    enforce: "post",
+    // PLATFORM: nitro@3.0.261103-rc turns port 0, any free one, into 3000, and Bun gives a second
+    // server on `localhost` the same port at 127.0.0.1. Two worktrees then read each other's pages.
+    config: ({ server }, { isPreview }) =>
+      isPreview === true
+        ? { preview: { host, port: 0 } }
+        : { server: { host: server?.host ?? host } },
+  };
+}
 
 function withoutCloseBundleServiceWorker(plugin: Plugin): Plugin {
   // PLATFORM: vite-plugin-pwa@2.0.0 builds the worker in `vite-plugin-pwa:build` closeBundle,

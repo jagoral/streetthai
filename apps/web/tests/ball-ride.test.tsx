@@ -404,7 +404,11 @@ test("another polite word and back mid-ride leaves Play ready, not playing", asy
 
 test.each([1, 0.75])("at %sx the ball moves on at the speed of the voice", async (speed) => {
   const { audio, motion, line } = await mountCard(shortCard());
-  if (speed !== 1) await slower().click();
+  if (speed !== 1) {
+    await slower().click();
+    audio.finish();
+    await expectPhase("home");
+  }
   await startRiding({ audio, motion, line });
   const { starts, ends } = timingOf(line);
   const from = (starts[0] ?? 0) + 0.02;

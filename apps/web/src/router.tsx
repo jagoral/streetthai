@@ -26,6 +26,7 @@ import { createMissedStore } from "./features/answer-drill/missed-store.ts";
 import { createConversationStore } from "./features/conversation/conversation-store.ts";
 import { createFirstSave } from "./features/saved/first-save.ts";
 import { createSavedStore } from "./features/saved/saved-store.ts";
+import { createHighPoliteNote } from "./features/learner/high-polite-note.ts";
 import { createSoundsMark } from "./features/sounds/sounds-mark.ts";
 import { createMetDaysStore } from "./features/old-lines/met-days.ts";
 import { createPlaceStore } from "./features/topics/places.ts";
@@ -129,6 +130,7 @@ export function getRouter() {
     listScroll: createListScroll(),
     stage: createStageMemory(),
     soundsMark: createSoundsMark(area.openStorage),
+    highPoliteNote: createHighPoliteNote(area.openStorage),
     conversationStore: createConversationStore(area.openStorage),
     movingPictures,
   };

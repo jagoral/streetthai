@@ -149,19 +149,33 @@ test("Playwright e2e runs in Chromium with the browser project's context, no ret
 });
 
 test("Playwright e2e builds and serves apps/web in production mode, plus a dev server for hydration checks", () => {
-  expect(playwrightConfig.webServer).toMatchObject([
+  const { webServer = [] } = playwrightConfig;
+  expect(structuredClone(webServer)).toMatchObject([
     {
       command: expect.stringMatching(
         /turbo run build --filter=@streetthai\/web && bun apps\/web\/\.output\/server\/index\.mjs$/,
       ),
-      env: { NODE_ENV: "production" },
-      reuseExistingServer: false,
+      env: { NODE_ENV: "production", HOST: "127.0.0.1", PORT: "0" },
     },
     {
-      command: expect.stringMatching(/--cwd apps\/web dev /),
-      reuseExistingServer: false,
+      command: expect.stringMatching(
+        /--cwd apps\/web dev --host 127\.0\.0\.1 --port [1-9]\d+ --strictPort$/,
+      ),
     },
   ]);
+});
+
+test("Playwright waits for the line of its own servers, never for an address that another run could answer", () => {
+  const [app, dev] = [playwrightConfig.webServer ?? []].flat();
+  expect(app?.wait?.stdout?.exec("Listening on: http://127.0.0.1:52011/")?.groups).toEqual({
+    e2e_app_port: "52011",
+  });
+  expect(dev?.command).toContain(`--port ${process.env["E2E_DEV_PORT"]} `);
+  expect(dev?.wait?.stdout?.source).toContain(`:${process.env["E2E_DEV_PORT"]}`);
+  for (const server of [app, dev]) {
+    expect(server).not.toHaveProperty("url");
+    expect(server).not.toHaveProperty("port");
+  }
 });
 
 test("OXLint bans Radix imports because shadcn/ui runs on Base UI (ADR-0002)", () => {

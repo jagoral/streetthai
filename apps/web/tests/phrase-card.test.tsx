@@ -160,7 +160,7 @@ test("the player plays the learner's line, and a preview clip is labelled on the
   await expect.element(play).toHaveAttribute("aria-pressed", "false");
 });
 
-test("Slower stays on until tapped again and fills instead of drawing an outline", async () => {
+test("Slower plays the line slowly at once, stays on until tapped again, and fills instead of drawing an outline", async () => {
   const audio = new FakeAudioPlayer();
   mountCard(cardWithClip("male"), audio);
   const play = page.getByRole("button", { name: "Play your line" });
@@ -177,7 +177,10 @@ test("Slower stays on until tapped again and fills instead of drawing an outline
   expect(style.backgroundColor).toBe(rgb(designTokens.light.color.primary));
   expect(style.color).toBe(rgb(designTokens.light.color.primaryForeground));
   expect(style.borderTopWidth).toBe("0px");
-  expect(audio.started).toEqual([]);
+  expect(audio.started).toEqual([fixtureClipUrl]);
+  expect(audio.speed).toBe(0.75);
+  audio.finish();
+  await expect.element(play).toHaveAttribute("aria-pressed", "false");
 
   for (let times = 0; times < 2; times += 1) {
     await play.click();
@@ -189,8 +192,29 @@ test("Slower stays on until tapped again and fills instead of drawing an outline
 
   await slower.click();
   await expect.element(slower).toHaveAttribute("aria-pressed", "false");
+  await expect.element(play).toHaveAttribute("aria-pressed", "false");
+  expect(audio.started).toHaveLength(3);
   await play.click();
   expect(audio.speed).toBe(1);
+});
+
+test("Slower only changes the speed while a line sounds, also when it is another line", async () => {
+  const audio = new FakeAudioPlayer();
+  mountCard(cardWithClip("male"), audio);
+  const slower = page.getByRole("button", { name: "Slower" });
+  await page.getByRole("button", { name: "Play your line" }).click();
+  await slower.click();
+  await expect.poll(() => audio.speed).toBe(0.75);
+  await slower.click();
+  await expect.poll(() => audio.speed).toBe(1);
+  expect(audio.started).toHaveLength(1);
+  audio.finish();
+
+  void audio.play("another-line.mp3");
+  audio.setClipTime({ position: 0.1, length: 1 });
+  await slower.click();
+  await expect.element(slower).toHaveAttribute("aria-pressed", "true");
+  expect(audio.started.slice(1)).toEqual(["another-line.mp3"]);
 });
 
 test("Slower stays on in the next card, and off once it is tapped off there", async () => {
@@ -291,6 +315,8 @@ test("the voice chosen in More is the one the card shows and plays", async () =>
   const card = await longestCard();
   mountCard(card, audio);
   await page.getByRole("button", { name: "Slower" }).click();
+  audio.finish();
+  audio.started.length = 0;
   await page.getByRole("button", { name: "More" }).click();
   await choosePoliteWord("female");
   await userEvent.keyboard("{Escape}");
@@ -344,9 +370,7 @@ describe.each(["light", "dark"] as const)("in %s, the longest phrase at 360px", 
     await zoomText(zoom);
     const audio = new FakeAudioPlayer();
     mountCard(await longestCard(), audio);
-    const play = page.getByRole("button", { name: "Play your line" });
     await page.getByRole("button", { name: "Slower" }).click();
-    await play.click();
     audio.fail(new ClipPlaybackError("offline"));
     await expect.element(page.getByRole("alert")).toBeVisible();
     const main = page.getByRole("main").element();

@@ -33,9 +33,9 @@ describe("the first conversation", () => {
       words: [country("from-the-us"), country("from-france")],
     }).getFirstConversation();
     expect(conversation?.countries.map(({ id }) => id)).toEqual([
-      "from-france",
       "from-uk",
       "from-the-us",
+      "from-france",
     ]);
     expect(conversation?.occupations.map(({ id }) => id)).toEqual(["work-online", "studying"]);
   });

@@ -36,7 +36,7 @@ test("Play all plays the words in their order, with the Learner's turn after eac
   const { audio, clock } = await openFruit();
   const before = rowTops();
   const release = clock.hold();
-  await button("Play all").click();
+  await button("Play all words").click();
   expect(audio.started).toEqual([clipOf("word-mango")]);
   await expect.element(button("Stop")).toBeVisible();
   expect(marked()).toEqual(["mango, má high tone, mûang falling tone"]);
@@ -61,10 +61,10 @@ test("Play all plays the words in their order, with the Learner's turn after eac
 test("Stop ends it at once, and a tap then plays one word without a turn", async () => {
   const { audio, clock } = await openFruit();
   clock.hold();
-  await button("Play all").click();
+  await button("Play all words").click();
   await button("Stop").click();
   expect(audio.stops).toBe(1);
-  await expect.element(button("Play all")).toBeVisible();
+  await expect.element(button("Play all words")).toBeVisible();
   expect(marked()).toEqual([]);
   await word(/^banana/).click();
   audio.finish();
@@ -74,28 +74,28 @@ test("Stop ends it at once, and a tap then plays one word without a turn", async
 
 test("a tap on another row goes on from there, and a tap on the row that sounds stops", async () => {
   const { audio } = await openFruit();
-  await button("Play all").click();
+  await button("Play all words").click();
   await word(/^watermelon/).click();
   expect(audio.started.at(-1)).toBe(clipOf("word-watermelon"));
   audio.finish();
   await expect.poll(() => audio.started.at(-1)).toBe(clipOf("word-coconut"));
   await word(/^coconut/).click();
-  await expect.element(button("Play all")).toBeVisible();
+  await expect.element(button("Play all words")).toBeVisible();
   expect(marked()).toEqual([]);
 });
 
 test("a call that takes the sound away stops it", async () => {
   const { audio } = await openFruit();
-  await button("Play all").click();
+  await button("Play all words").click();
   audio.fail(new DOMException("The browser paused the clip.", "NotAllowedError"));
-  await expect.element(button("Play all")).toBeVisible();
+  await expect.element(button("Play all words")).toBeVisible();
   expect(audio.started).toHaveLength(1);
 });
 
 test("it stops when the Learner leaves the screen, also during their turn", async () => {
   const { audio, clock, router } = await openFruit();
   const release = clock.hold();
-  await button("Play all").click();
+  await button("Play all words").click();
   audio.finish();
   await expect.poll(turns).toEqual(["mango"]);
   await router.navigate({ to: "/phrases/words" });
@@ -106,7 +106,7 @@ test("it stops when the Learner leaves the screen, also during their turn", asyn
 
 test("the pause is two seconds for a short word, and the fill comes before the next clip", async () => {
   const { audio, clock } = await openFruit();
-  await button("Play all").click();
+  await button("Play all words").click();
   const start = clock.now().getTime();
   audio.finish();
   await expect.poll(() => audio.started.length).toBe(2);
@@ -116,7 +116,7 @@ test("the pause is two seconds for a short word, and the fill comes before the n
 test("clips that fail are passed over without a turn, and the end counts them above the button", async () => {
   await page.viewport(390, 640);
   const { audio } = await openFruit();
-  await button("Play all").click();
+  await button("Play all words").click();
   audio.fail(new ClipPlaybackError("offline"));
   await expect.poll(() => audio.started.length).toBe(2);
   expect(turns()).toEqual([]);
@@ -124,10 +124,10 @@ test("clips that fail are passed over without a turn, and the end counts them ab
   await word(/^orange/).click();
   audio.fail(new ClipPlaybackError("offline"));
   await expect.element(page.getByText("2 words did not play.")).toBeInTheDocument();
-  await expect.element(button("Play all")).toBeVisible();
+  await expect.element(button("Play all words")).toBeVisible();
   expect(marked()).toEqual([]);
   expect(document.querySelector('[role="alert"]')).toBeNull();
-  const act = button("Play all").element();
+  const act = button("Play all words").element();
   await expect.poll(() => boxOf(closingRow()).bottom).toBeLessThanOrEqual(boxOf(act).top);
   await word(/^mango,/).click();
   await expect.element(page.getByText("2 words did not play.")).not.toBeInTheDocument();
@@ -136,7 +136,7 @@ test("clips that fail are passed over without a turn, and the end counts them ab
 test("the list follows the words until the Learner moves it, and again after a tap on a row", async () => {
   await page.viewport(390, 640);
   const { audio } = await openFruit();
-  await button("Play all").click();
+  await button("Play all words").click();
   const letGos: readonly (() => void)[] = [
     () => window.dispatchEvent(new Event("touchstart")),
     () => window.dispatchEvent(new Event("wheel")),
@@ -162,7 +162,7 @@ test("a finger stops the list where it is, also on its last way", async () => {
   await setMotion("no-preference");
   await page.viewport(390, 640);
   const { audio } = await openFruit();
-  await button("Play all").click();
+  await button("Play all words").click();
   await word(/^orange/).click();
   window.scrollTo(0, 0);
   await twoFrames();
@@ -185,13 +185,13 @@ test("a finger stops the list where it is, also on its last way", async () => {
 
 test("a finger on Stop that lifts after the last word starts nothing, and Enter then plays", async () => {
   const { audio } = await openFruit();
-  await button("Play all").click();
+  await button("Play all words").click();
   await word(/^orange/).click();
   const act = button("Stop").element();
   const { left, right, top, bottom } = boxOf(act);
   await touch("touchStart", [{ x: (left + right) / 2, y: (top + bottom) / 2 }]);
   audio.finish();
-  await expect.element(button("Play all")).toBeVisible();
+  await expect.element(button("Play all words")).toBeVisible();
   const before = audio.started.length;
   const clicked = new Promise((resolve) => {
     act.addEventListener("click", resolve, { once: true });
@@ -200,7 +200,7 @@ test("a finger on Stop that lifts after the last word starts nothing, and Enter 
   await clicked;
   await twoFrames();
   expect(audio.started).toHaveLength(before);
-  button("Play all").element().focus();
+  button("Play all words").element().focus();
   await userEvent.keyboard("{Enter}");
   await expect.poll(() => audio.started.length).toBe(before + 1);
 });
@@ -208,7 +208,7 @@ test("a finger on Stop that lifts after the last word starts nothing, and Enter 
 test("the ball does not scroll the page away from the focus", async () => {
   await page.viewport(390, 640);
   const { audio } = await openFruit();
-  await button("Play all").click();
+  await button("Play all words").click();
   await word(/^guava/).click();
   word(/^mango,/)
     .element()
@@ -225,14 +225,14 @@ test("the ball does not scroll the page away from the focus", async () => {
 
 test("an old error does not come back when Play all starts again", async () => {
   const { audio, clock } = await openFruit();
-  await button("Play all").click();
+  await button("Play all words").click();
   audio.finish();
   await expect.poll(() => audio.started.length).toBe(2);
   audio.fail(new ClipPlaybackError("offline"));
   await expect.poll(() => audio.started.length).toBe(3);
   await button("Stop").click();
   const release = clock.hold();
-  await button("Play all").click();
+  await button("Play all words").click();
   audio.finish();
   await expect.poll(turns).toEqual(["mango"]);
   release();
@@ -244,7 +244,7 @@ test("an old error does not come back when Play all starts again", async () => {
 test("a tap on the row that the fill is on its way to plays it at once", async () => {
   const { audio, clock } = await openFruit();
   const release = clock.hold();
-  await button("Play all").click();
+  await button("Play all words").click();
   audio.finish();
   await expect.poll(turns).toEqual(["mango"]);
   release();
@@ -259,7 +259,7 @@ test("a tap on the row that the fill is on its way to plays it at once", async (
 test("a tap on the row whose turn it is plays its word again", async () => {
   const { audio, clock } = await openFruit();
   clock.hold();
-  await button("Play all").click();
+  await button("Play all words").click();
   audio.finish();
   await expect.poll(turns).toEqual(["mango"]);
   await word(/^mango,/).click();
@@ -270,7 +270,7 @@ test("a tap on the row whose turn it is plays its word again", async () => {
 test("the time of an earlier turn does not cut a later one short", async () => {
   const { audio, clock } = await openFruit();
   const endFirstTurn = clock.hold();
-  await button("Play all").click();
+  await button("Play all words").click();
   audio.finish();
   await expect.poll(turns).toEqual(["mango"]);
   clock.hold();
@@ -286,20 +286,20 @@ test("the time of an earlier turn does not cut a later one short", async () => {
 test("it stops when the phone is locked, also during the Learner's turn", async () => {
   const { audio, clock } = await openFruit();
   clock.hold();
-  await button("Play all").click();
+  await button("Play all words").click();
   audio.finish();
   await expect.poll(turns).toEqual(["mango"]);
   Object.defineProperty(document, "hidden", { configurable: true, value: true });
   document.dispatchEvent(new Event("visibilitychange"));
   Reflect.deleteProperty(document, "hidden");
-  await expect.element(button("Play all")).toBeVisible();
+  await expect.element(button("Play all words")).toBeVisible();
   expect(marked()).toEqual([]);
 });
 
 test("during the Learner's turn the ring stands on the start of the first stroke", async () => {
   const { audio, clock } = await openFruit();
   clock.hold();
-  await button("Play all").click();
+  await button("Play all words").click();
   await word(/^watermelon/).click();
   audio.finish();
   await expect.poll(turns).toEqual(["watermelon"]);
@@ -312,7 +312,7 @@ test("during the Learner's turn the ring stands on the start of the first stroke
 test("the fill slides to a neighbour, and fades to a row that a tap chose", async () => {
   await setMotion("no-preference");
   const { audio } = await openFruit();
-  await button("Play all").click();
+  await button("Play all words").click();
   audio.finish();
   await expect.poll(() => audio.started.length).toBe(2);
   expect(fillsThatSlide()).toEqual(["banana"]);
@@ -332,9 +332,9 @@ test("with large text a small Stop stays at the bottom and has the focus meanwhi
   const { audio, clock } = await openFruit();
   const main = page.getByRole("main").element();
   await settle(main);
-  expect(visibleButtons()).toEqual(["Play all"]);
+  expect(visibleButtons()).toEqual(["Play all words"]);
   const release = clock.hold();
-  await button("Play all").click();
+  await button("Play all words").click();
   await expect.element(button("Stop")).toHaveFocus();
   expect(boxOf(button("Stop").element()).bottom).toBeLessThanOrEqual(740);
   audio.finish();
@@ -347,7 +347,7 @@ test("with large text a small Stop stays at the bottom and has the focus meanwhi
   await expect.element(word(/^mango,/)).toHaveFocus();
   release();
 
-  await button("Play all").click();
+  await button("Play all words").click();
   await word(/^orange/).click();
   button("Stop").element().focus();
   audio.finish();
@@ -359,7 +359,7 @@ test("with large text the list still moves to the last row, which takes the focu
   await page.viewport(360, 740);
   await zoomText(2);
   const { audio } = await openFruit();
-  await button("Play all").click();
+  await button("Play all words").click();
   await word(/^orange/).click();
   button("Stop").element().focus();
   window.scrollBy({ top: -300, behavior: "instant" });
@@ -375,7 +375,7 @@ test.each([
 ] as const)("in %s at %i px every row has room for the Learner's turn", async (id, width) => {
   await page.viewport(width, 844);
   await mountApp(`/phrases/words/${id}`, setup);
-  await expect.element(button("Play all")).toBeVisible();
+  await expect.element(button("Play all words")).toBeVisible();
   for (const row of document.querySelectorAll('[data-slot="word-row"]')) {
     const [line, english, thai] = ["your-turn", "english", "thai"].map((name) =>
       row.querySelector(name === "your-turn" ? '[data-slot="your-turn"]' : `.word-lanes-${name}`),
@@ -389,7 +389,7 @@ test.each([
 
 async function openFruit(): Promise<MountedApp> {
   const app = await mountApp("/phrases/words/fruits", setup);
-  await expect.element(button("Play all")).toBeVisible();
+  await expect.element(button("Play all words")).toBeVisible();
   return app;
 }
 
@@ -472,7 +472,7 @@ function visibleButtons(): string[] {
   return [...document.querySelectorAll("button")]
     .filter(
       (one) =>
-        /^(Play all|Stop)$/.test(one.textContent ?? "") &&
+        /^(Play all words|Stop)$/.test(one.textContent ?? "") &&
         one.checkVisibility({ visibilityProperty: true }),
     )
     .map((one) => one.textContent ?? "");

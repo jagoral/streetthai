@@ -693,6 +693,30 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "a7bf34cbdc4bd29e1e63f52f9dfec8a7eea4fbee0636fd4ea0fc7d5d4f837b63",
+      "backTranslation": {
+        "line": "And what about you? (polite, male speaker, to someone a little older)",
+        "replies": [
+          "My name is Bee. (polite, male speaker)",
+          "I'm from Chiang Mai. (polite, male speaker)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Minor: the opening word for \"and\" can be dropped, and the shorter line is also common and still respectful. The full line is just as natural, so this is no reason to change it."
+      ],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "another-pillow": [
@@ -3279,6 +3303,29 @@
       "date": "2026-12-26"
     }
   ],
+  "can-i-pay-by-card": [
+    {
+      "textHash": "caf674f8049f62615eed0e636a41b188b2dec798105c5b4f3387e977e1360f18",
+      "backTranslation": {
+        "line": "Can I pay by card?",
+        "replies": ["Yes, you can.", "We only take cash."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Brevity: at a till, people also commonly ask the slightly shorter question 'accept card, or not?', which does the same job and is just as polite. The line on the card is also correct, natural and common, and it uses the pattern 'can I ...?'."
+      ],
+      "better": "รับบัตรไหมครับ",
+      "date": "2026-12-27"
+    }
+  ],
   "can-i-sit-here": [
     {
       "textHash": "76df918b4a2f3d490a7e77751b873b50957da6705859b0e452a0ad52c1c461c3",
@@ -4067,6 +4114,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "42ee909067c2ad04be9683035530be038470c69fe6d743b15d0b300f330d0abe",
+      "backTranslation": {
+        "line": "Cheers! (literally: clink glasses)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "clean-the-room": [
@@ -5674,6 +5740,48 @@
       "problems": [],
       "better": null,
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "c6547176b39773217af0231109701be08733a66c4b43663c26be7c427642d5b5",
+      "backTranslation": {
+        "line": "I've already eaten.",
+        "replies": ["What did you have?", "That's good."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Brevity: people commonly answer this question with only eat plus already and the polite particle, and leave out the word for meal. That is shorter and just as friendly. The full form is also correct and natural, and it mirrors the question."
+      ],
+      "better": "กินแล้วครับ",
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "d491be2682cf7a5cea71fe3daaa25560bd4ad6b173b2a230ab4484ac1b168400",
+      "backTranslation": {
+        "line": "I've already eaten.",
+        "replies": ["What did you have?", "That's good."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Brevity: people commonly answer this question with only eat plus already and the polite particle, and leave out the word for meal. That is shorter and just as friendly. The full form is also correct and natural, and it mirrors the question."
+      ],
+      "better": "กินแล้วครับ",
+      "date": "2026-12-27"
     }
   ],
   "eaten-yet": [
@@ -7029,6 +7137,28 @@
       ],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "0f0dd7087f8b619114915bb5388c7c5f89b449b8f523b41e41674fb4333194c4",
+      "backTranslation": {
+        "line": "I'm from England. (polite, male speaker)",
+        "replies": [
+          "What's your name? (polite, male speaker)",
+          "I'm from Chiang Mai. (polite, male speaker)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "gai-yang": [
@@ -7528,6 +7658,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "55544e55b609cd7924aa3556802e3994f022e8972e823229e9473eabfa3752c7",
+      "backTranslation": {
+        "line": "What a good idea!",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "good-luck": [
@@ -8303,6 +8452,25 @@
       ],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "fcb1576efabaff92311591a435088e64401f73d2888862ea1ac25823e490ca59",
+      "backTranslation": {
+        "line": "Do you have sunscreen?",
+        "replies": ["Yes, it's over there.", "Sorry, we've run out."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "have-this-one": [
@@ -8398,6 +8566,65 @@
         "consistency": 2
       },
       "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "db8fc30303ec0b58e961a8b8ef66de4560de9d15eec179d1dfc672610656f158",
+      "backTranslation": {
+        "line": "I will take this one. (polite, male speaker)",
+        "replies": ["This one, right?", "It is a little spicy. Can you eat it?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "386ca62f35936bd6f9b202ae5ead35d5eb78cc3813953873da3d40c837b7d363",
+      "backTranslation": {
+        "line": "I'll have this one, please.",
+        "replies": ["This one, right?", "It's a bit spicy. Can you eat that?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "e20a47f187ae62c2d8663de06740ab7fb67abeed4f55d8aadde077d8a705eabc",
+      "backTranslation": {
+        "line": "I'll take this one, please.",
+        "replies": ["This one, right?", "It's a bit spicy. Can you eat it?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Minor: when pointing, locals also commonly say only \"this one\" with the polite particle, without the verb \"take\". The line with the verb is still short, natural and clearer as an order."
+      ],
       "better": null,
       "date": "2026-12-27"
     }
@@ -11056,6 +11283,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "0d6ac974c9d4536583813c7b2a8b956eb0e0706ae2f6c9c0720f644dfe498526",
+      "backTranslation": {
+        "line": "No, that's not it. / No, that's not right.",
+        "replies": ["Oh, sorry.", "Which one is it, then?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "its-difficult": [
@@ -12652,6 +12898,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "dcbfb3c2974b185ef8368d85f3e6b67d4d8d8cb83ccccd6517f9c35f774ee1b2",
+      "backTranslation": {
+        "line": "Like this, right? / Is this the right way?",
+        "replies": [
+          "Yes, exactly.",
+          "Twist your hips more. (an instruction, without a polite word)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "like-this-photo": [
@@ -13415,6 +13683,25 @@
       ],
       "better": "เหมือนกันเลยครับ",
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "c98ee9275b74eb236846a202af0cfdb2702a6a84cce48106110e905c1640a498",
+      "backTranslation": {
+        "line": "Same here. / Likewise. / It is the same. (polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "medicine-for-this": [
@@ -14218,6 +14505,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "7bebbbc2e5959be3808d35badb726a22a84f0604cbfb6a568ec34ad56ebf8478",
+      "backTranslation": {
+        "line": "The water isn't hot. / There's no hot water.",
+        "replies": ["Since when?", "I'll come up and have a look for you in a moment."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "no-ice": [
@@ -14492,6 +14798,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "61e641f93866251259440fd6ce5d969d25efb32c2e7255286af2f8d3dc988773",
+      "backTranslation": {
+        "line": "It's all right. / Never mind. / No problem. (also used for: You're welcome, or a polite No, thanks)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "not-going-if-it-rains": [
@@ -15029,6 +15354,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "b4d6071d3321fc4af831a50e753e28c9b4c513a2f37432ac2758d1c0426ec618",
+      "backTranslation": {
+        "line": "Of course you can! / Sure!",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "oh-i-see": [
@@ -15150,6 +15494,48 @@
       },
       "problems": [],
       "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "853507ce5219357526426c3475a481304c2cc3f23601ae2e3aae0e0d51b07cc9",
+      "backTranslation": {
+        "line": "Sure, go ahead. / Yes, of course.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Brevity: to agree to a plan, people also commonly say only the word for can with the polite particle, which is shorter and just as respectful. The extra word on the card is natural and makes the answer warmer and more willing."
+      ],
+      "better": "ได้ครับ",
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "bda22c9f3d81dddfd42e707335817c12aa0e63ce728c2d0e92197d63a1ade84c",
+      "backTranslation": {
+        "line": "Sure, go ahead. / Yes, of course.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Brevity: to agree to a plan, people also commonly say only the word for can with the polite particle, which is shorter and just as respectful. The extra word on the card is natural and makes the answer warmer and more willing."
+      ],
+      "better": "ได้ครับ",
       "date": "2026-12-27"
     }
   ],
@@ -18527,6 +18913,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "49c77f1460ece72ccb54dd2aa1aa752118a21967a7f7808f0ff67ec894f9d165",
+      "backTranslation": {
+        "line": "I am retired. / I have already retired. (polite, male speaker)",
+        "replies": ["What work did you do before?", "You do not look old enough to be retired yet!"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "return-ticket": [
@@ -20822,6 +21227,50 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "ab9b933215f4aafc739547bd6f0674a8d3143153decfdf17f915fc21cd547aa3",
+      "backTranslation": {
+        "line": "Sorry. / Excuse me.",
+        "replies": [
+          "It's all right. / No problem.",
+          "It's all right, it's only a little. / It's nothing much."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "bb66d016343ff7395cc253709c6e5834d9805a032de84b5438e364156aeb6d91",
+      "backTranslation": {
+        "line": "Sorry. / Excuse me.",
+        "replies": [
+          "It's all right. / No problem.",
+          "It's all right, it's only a little. / It's nothing much."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "sorry-for-your-loss": [
@@ -22461,6 +22910,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "712f99a13d00f44a7c5a98577eaa67c1d328bcdf902d25bb8c7885cfc74b1c2f",
+      "backTranslation": {
+        "line": "Thank you so much.",
+        "replies": ["You're welcome. / No problem.", "If you need anything, just tell me any time."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "that-hurts": [
@@ -22668,6 +23136,25 @@
     },
     {
       "textHash": "6fe656e46cd8019111701fe1b084bf39caf3f7112be7b68cb04301e899ccab67",
+      "backTranslation": {
+        "line": "Yes, that's right.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "9b0b70261b1d4212ce06beaea2d82fabe5ca6b885498a21d21cbad888475eaa9",
       "backTranslation": {
         "line": "Yes, that's right.",
         "replies": []
@@ -22903,6 +23390,25 @@
         "Reply 1 (You speak really well!) is a common compliment to a foreigner, but it does not pick up the three days. It would fit after almost any line. A reaction to the short stay, such as only three days and you already speak this well, would answer the line better.",
         "Minor point on the tip: the question how many days can also ask how long somebody will stay in total. The tip does not say that this short answer fits both questions and that only the question makes clear which one is meant."
       ],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "17200380c0637520db9aa4693bc79a04d5d8ef2c8294e686ad22abaff349057b",
+      "backTranslation": {
+        "line": "Three days. (polite, male speaker)",
+        "replies": ["You speak really well!", "Do you like Thailand?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
       "better": null,
       "date": "2026-12-27"
     }
@@ -24358,6 +24864,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "fb5bcaeff9b2c68d0e1fb50abe4ecead6ba545a9555ecbd3d066270d1c588b20",
+      "backTranslation": {
+        "line": "Can I try it? / Can I try it on?",
+        "replies": ["The mirror is over there.", "Sorry, you can't try it on."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "try-this-shirt": [
@@ -25509,6 +26034,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "f4ea0e4d1ce38fa6516c224d9a7cceedd86571c4fb4fdefd8f4bf1d4134f3958",
+      "backTranslation": {
+        "line": "I want to go to the sea. / I'd like to go to the beach.",
+        "replies": ["I want to go too.", "When shall we go?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "want-to-try-some": [
@@ -26890,6 +27434,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "0c77619fdb053d3256953687f87bfff113968802a2b119bb7158723720e3897f",
+      "backTranslation": {
+        "line": "Where are you from? / Where have you come from? (polite, male speaker)",
+        "replies": [
+          "I am from Chiang Mai. / I have come from Chiang Mai.",
+          "I am from Bangkok. And you? (polite, to someone a little older)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "where-get-on-boat": [
@@ -26972,6 +27538,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "863e520d65167f45b94e5823c8ebb65c91fa44571ff57c4386c0c1e72c8ed43a",
+      "backTranslation": {
+        "line": "Where shall we meet?",
+        "replies": ["Let's meet in front of the market.", "I'll come and pick you up."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "where-to-queue": [
@@ -30465,6 +31050,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "6240ed209552e96c689183b860be7b486fe939fd4dd7820cee4c4f2722117f44",
+      "backTranslation": {
+        "line": "Below. / Down there. / Downstairs.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "word-dress": [
@@ -32498,6 +33102,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "52d837108226ea779c984a977b6392ed9f3bd2a7e828b90d7a56797cd6c0826c",
+      "backTranslation": {
+        "line": "strong; healthy and fit (of the body)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "word-is-the-same": [
@@ -32561,6 +33184,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "a53924bb0a98a0c7b5f59af66390fef9a7b749b47e63a2f1f4825dfedf59f9fd",
+      "backTranslation": {
+        "line": "weak (lacking strength, in body or character)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "word-island": [
@@ -37203,6 +37845,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "d1db923efb8afd5b86ad1bdbac60e49d73e835d37da4d455cb1432ad40c27a61",
+      "backTranslation": {
+        "line": "Above. / Up there. / Upstairs.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "word-van": [
@@ -38476,6 +39137,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "16278d1cdf6430aa3c1e8ec52d06376e1139053c6f65ae5124a93124941f62c2",
+      "backTranslation": {
+        "line": "Keep going, you can do it! (friendly encouragement)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Brevity: people just as commonly cheer someone on with only the doubled word for fight and the polite particle. The extra friendly word on the card is natural and makes it a little warmer, but it is not needed."
+      ],
+      "better": "สู้ๆ ครับ",
+      "date": "2026-12-27"
     }
   ],
   "younger-brother": [

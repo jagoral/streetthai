@@ -1,0 +1,20 @@
+[data-picture="word-next-to"] {
+  --x0: 22px;
+  --y0: -8px;
+  --x1: 59px;
+  --y1: -8px;
+  --up1: -20px;
+  --x2: 59px;
+  --y2: -8px;
+  --up2: -18px;
+
+  :is([data-step="1"], [data-step="2"]) .cat-arm-right {
+    transform: rotate(-96deg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-step="1"]:not([data-next]) .cat-arm-right {
+      transition: transform 200ms var(--ease-settle) calc(var(--voice-at) + 560ms);
+    }
+  }
+}

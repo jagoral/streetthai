@@ -1,6 +1,5 @@
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
 import { mountApp, useAppPage, type AppSetup } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
 import {
@@ -18,6 +17,7 @@ const withPass: AppSetup = {
   serve: (server) => server.passUntil(daysAfter(30)),
 };
 const scan = "/phrases/pay-by-scan";
+const choiceKey = "streetthai.word-by-word.v1";
 const row = page.getByRole("button", { name: "Word meanings" });
 const hears = page.getByRole("button", { name: "Hear each word" });
 const onPhone = page.getByRole("switch", { name: "Word meanings" });
@@ -80,7 +80,8 @@ test("on a phone and on a laptop each meaning stands under the middle of its wor
 
 test("the switch in More takes the meanings away, the phone keeps that, and a reply follows it", async () => {
   await page.viewport(390, 844);
-  await mountApp(scan, { content: meantReplyCatalog });
+  const local = new Map<string, string>();
+  await mountApp(scan, { content: meantReplyCatalog, local });
   await page.getByRole("button", { name: /^They may say: / }).click();
   await expect.poll(meanings).toEqual(["scan", "here", "can", "go ahead", "polite word"]);
   await more.click();
@@ -88,10 +89,10 @@ test("the switch in More takes the meanings away, the phone keeps that, and a re
   await onPhone.click();
   await expect.element(onPhone).not.toBeChecked();
   await expect.poll(meanings).toEqual([]);
-  expect(createMeaningsSetting(() => window.localStorage).isOn()).toBe(false);
+  expect(local.get(choiceKey)).toBe("off");
   await onPhone.click();
   await expect.poll(meanings).toHaveLength(5);
-  expect(createMeaningsSetting(() => window.localStorage).isOn()).toBe(true);
+  expect(local.get(choiceKey)).toBe("on");
 });
 
 test("on a phone the row opens in place, a tap on a word plays it, and the next phrase keeps it open", async () => {
@@ -175,30 +176,54 @@ test("a phrase without Word Meanings has no row, no switch, and W does nothing",
   expect(document.querySelector('[data-slot="word-meaning"]')).toBeNull();
 });
 
-test("on a desktop W puts the meanings under the strokes, moves nothing up or down, and stays on", async () => {
+test("on a desktop the meanings show at first, W takes them away and moves nothing, and the device keeps that", async () => {
   await page.viewport(1280, 800);
-  const { router } = await mountApp(scan, { content: buildUpCatalog });
-  await expect.element(row).toHaveAttribute("aria-pressed", "false");
+  const local = new Map<string, string>();
+  const { router } = await mountApp(scan, { content: buildUpCatalog, local });
+  await expect.element(row).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(meanings).toEqual(["scan", "pay", "can", "or not?", "polite word"]);
   const card = page.getByRole("button", { name: /^They may say/ }).first();
   const tops = () => [boxOf(firstWord()).top, boxOf(card.element()).top];
   const before = tops();
   await userEvent.keyboard("w");
-  await expect.element(row).toHaveAttribute("aria-pressed", "true");
-  await expect.poll(meanings).toEqual(["scan", "pay", "can", "or not?", "polite word"]);
+  await expect.element(row).toHaveAttribute("aria-pressed", "false");
+  await expect.poll(meanings).toEqual([]);
   expect(tops()).toEqual(before);
+  expect(local.get(choiceKey)).toBe("off");
 
-  await userEvent.keyboard("1");
-  await expect.poll(meanings).toEqual([]);
   await router.navigate({ to: "/phrases/$id", params: { id: "how-much" } });
-  await expect.poll(meanings).toContain("how much");
+  await expect
+    .element(page.getByRole("heading", { level: 2, name: "How much is this?" }))
+    .toBeVisible();
+  await expect.element(row).toHaveAttribute("aria-pressed", "false");
+  expect(meanings()).toEqual([]);
   await row.click();
-  await expect.poll(meanings).toEqual([]);
+  await expect.poll(meanings).toContain("how much");
+  expect(local.get(choiceKey)).toBe("on");
+});
+
+test("in a narrow and low desktop window both replies stand whole over the player, with the meanings on", async () => {
+  await page.viewport(1024, 640);
+  await mountApp("/phrases/how-much", { content: meantReplyCatalog });
+  const cards = page.getByRole("button", { name: /^They may say/ });
+  await expect.element(cards.nth(1)).toBeVisible();
+  await expect.element(row).toHaveAttribute("aria-pressed", "true");
+  const stage = row.element().closest("[data-ride-scroller]");
+  if (stage === null) throw new Error("the switch stands outside the stage");
+  await expect.poll(() => stage.scrollHeight - stage.clientHeight).toBe(0);
+});
+
+test("a desktop opens without the meanings when the Learner took them away before", async () => {
+  await page.viewport(1280, 800);
+  const local = new Map([[choiceKey, "off"]]);
+  await mountApp(scan, { content: buildUpCatalog, local });
+  await expect.element(row).toHaveAttribute("aria-pressed", "false");
+  expect(meanings()).toEqual([]);
 });
 
 test("on a desktop a large reply shows its meanings, its card never does, and a line without them has no switch", async () => {
   await page.viewport(1280, 800);
   await mountApp(scan, { content: meantReplyCatalog });
-  await row.click();
   await expect.poll(meanings).toEqual(["scan", "pay", "can", "or not?", "polite word"]);
   const spoken = page.getByRole("list", { name: "Word meanings" });
   await expect.element(spoken.getByRole("listitem").first()).toHaveTextContent("sà-gɛɛn: scan");

@@ -2,6 +2,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { playwright } from "@vitest/browser-playwright";
 import { configDefaults, defineConfig } from "vitest/config";
 import { EvenSequencer } from "./tools/vitest/even-sequencer.ts";
+import { importGraph } from "./tools/vitest/import-graph.ts";
 import { StuckSuiteReporter } from "./tools/vitest/stuck-suite-reporter.ts";
 import { SuiteBudgetReporter } from "./tools/vitest/suite-budget-reporter.ts";
 
@@ -40,6 +41,8 @@ export default defineConfig({
           include: ["**/*.test.tsx", "**/*.browser.test.ts"],
           exclude,
           maxWorkers: "100%",
+          // PLATFORM: vitest@5.1.2 looks every 50 ms by default, so each wait of a test cost up to that much.
+          expect: { poll: { interval: 10 } },
           sequence: { groupOrder: 1 },
           browser: {
             enabled: true,
@@ -52,7 +55,7 @@ export default defineConfig({
             instances: [{ browser: "chromium" }],
           },
         },
-        plugins: [tailwindcss()],
+        plugins: [tailwindcss(), importGraph(import.meta.dirname)],
         optimizeDeps: {
           entries: ["**/*.test.tsx", "**/*.browser.test.ts"],
         },

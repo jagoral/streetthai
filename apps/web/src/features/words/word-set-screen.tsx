@@ -216,13 +216,13 @@ export function WordSetScreen({
               isWaiting={isWaiting}
               isAway={isOn}
               onToggle={playAll.toggle}
-              className="min-h-16 w-full gap-2 px-5 py-2 text-ui-lead-lg"
+              className="min-h-16 w-full gap-1 py-2 pr-2.5 pl-0.5 text-ui-md"
             />
           </div>
         )}
         {state === "ready" || state === "loading" || state === "failed" ? (
           <>
-            <Hint line={hint} state={state} hasSound={playAll.canPlay} />
+            <Hint set={set} line={hint} state={state} hasSound={playAll.canPlay} />
             {(state === "loading" || playAll.canPlay) && <SetNote set={set} />}
           </>
         ) : null}
