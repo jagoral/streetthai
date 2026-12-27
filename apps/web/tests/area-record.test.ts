@@ -1,7 +1,8 @@
 import { expect, test } from "vitest";
 import { createAreaRecord, recordKey } from "../src/sync/area-record.ts";
+import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
 import { mapStorage } from "./map-storage.ts";
-import { today, walkTwoSavedLists, withDevices } from "./saved-walks.ts";
+import { clock, today, walkTwoSavedLists, withDevices } from "./saved-walks.ts";
 
 test("a phrase saved on the phone stands on the laptop, and a removal there reaches the phone", async () => {
   await withDevices(async (phone, laptop, server) => {
@@ -91,14 +92,22 @@ test("an app that stops before a removal reaches the Memory Bank carries it out 
   });
 });
 
-test("a saved phrase that names the country of the Learner stays on the device", async () => {
+test("a saved phrase that names a country travels, and the same country said to Bee does not", async () => {
   await withDevices(async (phone, laptop, server) => {
-    await phone.act("save", "from-canada");
-    await phone.act("save", "how-much");
-    for (const device of [phone, laptop, phone]) await device.exchange(server);
+    const metDays = createMetDaysStore(() => mapStorage(phone.local), clock);
+    metDays.meet("from-canada");
+    metDays.miss("from-canada", true);
+    await phone.exchange(server);
     expect(server.asked.join()).not.toContain("from-canada");
-    expect(phone.ids()).toEqual(["how-much", "from-canada"]);
-    expect(laptop.ids()).toEqual(["how-much"]);
+
+    await phone.act("save", "from-canada");
+    for (const device of [phone, laptop]) await device.exchange(server);
+
+    expect(laptop.ids()).toEqual(["from-canada"]);
+    const names = [...server.account.entries].filter(([, entry]) =>
+      JSON.stringify(entry).includes("from-canada"),
+    );
+    expect(names.map(([, { kind }]) => kind)).toEqual(["save"]);
   });
 });
 

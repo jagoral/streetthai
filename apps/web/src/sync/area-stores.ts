@@ -72,11 +72,6 @@ export function writeStores(storage: SettingStorage, record: DeviceRecord, today
   }
 }
 
-/** Whether a phrase names the country of the Learner. Such a phrase stays on the device, also when it was saved. */
-export function isOwnCountry(id: string): boolean {
-  return countries.has(currentPhraseId(id));
-}
-
 type PhraseEntry = Extract<HeldEntry, Record<"kind", "phrase">>;
 type LineEntry = Extract<HeldEntry, Record<"kind", "line">>;
 

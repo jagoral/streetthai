@@ -12,7 +12,10 @@ import { mapStorage } from "./map-storage.ts";
 import { ProgressServer } from "./progress-server.ts";
 
 export const today = "2026-12-27";
-const clock = { now: () => new Date("2026-12-27T09:00:00.000Z"), sleep: () => Promise.resolve() };
+export const clock = {
+  now: () => new Date("2026-12-27T09:00:00.000Z"),
+  sleep: () => Promise.resolve(),
+};
 let runs = 0;
 
 /** One area with the real saved phrases and places of the app, and its real record. */
