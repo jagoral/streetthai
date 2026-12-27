@@ -58,7 +58,7 @@ export function StallFrame({
     >
       <div
         className={cn(
-          "@container mx-auto flex w-full flex-1 flex-col gap-5 [@media(height<39rem)]:gap-2.5",
+          "@container mx-auto flex w-full flex-1 flex-col gap-5 [@media(height<39rem)]:gap-1",
           isWide
             ? "max-w-190 px-6 pb-7 [@media(height<39rem)]:pb-4"
             : "px-6 @max-[15rem]:px-3 [@media(height<39rem)]:px-5",

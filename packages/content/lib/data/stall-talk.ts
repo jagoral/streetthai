@@ -44,5 +44,5 @@ export const stallOthers = {
   toGo: ["how-much", "can-i-pay-by-card", "thank-you", "less-sweet", "have-this-one"],
   askPrice: ["can-i-pay-by-card", "thank-you", "thank-you-so-much", "no-bag", "less-sweet"],
   askToPay: ["takeaway", "thank-you", "thank-you-so-much", "speak-slowly", "pay-cash"],
-  thanks: ["takeaway", "how-much", "sorry", "no-bag", "hello"],
+  thanks: ["takeaway", "how-much", "sorry", "no-bag"],
 } as const satisfies Record<keyof typeof stallPhrases, readonly string[]>;

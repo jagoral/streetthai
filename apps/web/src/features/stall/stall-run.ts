@@ -16,8 +16,10 @@ export interface StallRun {
   readonly ruledOut: readonly string[];
   /** What the Learner picked for the last answer. `undefined` when it asked for nothing, or did not play. */
   readonly picked: string | undefined;
-  /** How many answers were picked wrong. */
-  readonly missed: number;
+  /** How many phrases were found at the first try. */
+  readonly found: number;
+  /** How many answers were picked right. */
+  readonly understood: number;
 }
 
 export type StallEvent =
@@ -37,7 +39,8 @@ export function startStall({ isFirst }: StallPlan): StallRun {
     isFromMemory: !isFirst,
     ruledOut: [],
     picked: undefined,
-    missed: 0,
+    found: 0,
+    understood: 0,
   };
 }
 
@@ -56,7 +59,7 @@ export function stallRun(plan: StallPlan, run: StallRun, event: StallEvent): Sta
     case "chose-line":
       if (run.page !== "find" || run.ruledOut.includes(event.id)) return run;
       return event.id === turn.own.id
-        ? { ...run, page: "say" }
+        ? { ...run, page: "say", found: run.found + (run.ruledOut.length === 0 ? 1 : 0) }
         : { ...run, ruledOut: [...run.ruledOut, event.id] };
     case "said-line":
       if (run.page !== "say") return run;
@@ -66,7 +69,7 @@ export function stallRun(plan: StallPlan, run: StallRun, event: StallEvent): Sta
       if (run.page !== "listen" || turn.question === undefined) return run;
       return answered(
         plan,
-        { ...run, missed: run.missed + (event.option === turn.question.right ? 0 : 1) },
+        { ...run, understood: run.understood + (event.option === turn.question.right ? 1 : 0) },
         event.option,
       );
     case "skipped":

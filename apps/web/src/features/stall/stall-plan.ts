@@ -40,8 +40,8 @@ export interface StallPlanOptions {
 }
 
 /**
- * Plans a talk that differs from the last one in its drink and its price. The seller takes only cash the first
- * time, as at many small stalls, and a card the second time. After that it is open.
+ * Plans a talk that differs from the last one in its drink and its price. The first seller takes only cash, as
+ * many small stalls do. After that nobody can know it before they listen.
  */
 export function planVisit({ talk, met, last, random }: StallPlanOptions): StallPlan {
   const { lines } = talk;
@@ -55,7 +55,7 @@ export function planVisit({ talk, met, last, random }: StallPlanOptions): StallP
     random,
     talk.prices[0],
   );
-  const paysByCard = last !== undefined && (last.visits === 1 || random() < 0.5);
+  const paysByCard = last !== undefined && random() < 0.5;
   const choicesFor = (own: StallOwnLine) =>
     choicesOf({
       right: lines[own],
@@ -126,7 +126,9 @@ interface ChoicesOptions {
  * shortest of the three alone, so that nobody finds it by its length.
  */
 function choicesOf({ right, others, random }: ChoicesOptions): readonly ConversationCard[] {
-  const pairs = others.flatMap((one, at) => others.slice(at + 1).map((other) => [one, other]));
+  const pairs = others
+    .flatMap((one, at) => others.slice(at + 1).map((other) => [one, other]))
+    .filter((pair) => !pair.every(({ id }) => thanks.has(id)));
   const length = syllablesOf(right);
   const hidden = pairs.filter((pair) => {
     const lengths = pair.map(syllablesOf);
@@ -148,6 +150,9 @@ function isInTalk(lines: StallTalk["lines"], id: string): boolean {
 function anyOf<Item>(items: readonly Item[], random: Random, otherwise: Item): Item {
   return items[Math.floor(random() * items.length)] ?? otherwise;
 }
+
+/** Two of these beside each other would be the same wrong choice twice. */
+const thanks: ReadonlySet<string> = new Set(["thank-you", "thank-you-so-much"]);
 
 const drinks = ["an iced tea", "an iced coffee", "a lime juice"] as const;
 const byCard = "By card";

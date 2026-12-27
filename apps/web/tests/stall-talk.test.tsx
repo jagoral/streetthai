@@ -50,6 +50,7 @@ test("the first talk shows the three prices, then leads over four lines to the e
   expect(opened.audio.started).toEqual([prices[1]?.card.lines.female.clip?.url]);
   await press("Go to the stall");
   expect(heading()).toMatch(/^You have just ordered an? /);
+  expect(text()).toContain("take, go back, home");
 
   await expectGoal("You want to take it with you.");
   await choose(lines.toGo.lines.male);
@@ -66,6 +67,7 @@ test("the first talk shows the three prices, then leads over four lines to the e
   await hear(opened);
 
   await expectGoal("Your drink is ready. Find out the price.");
+  expect(text()).not.toContain("this, how much");
   await choose(lines.askPrice.lines.male);
   await hear(opened);
   await glide(opened.motion, 6000);
@@ -97,7 +99,10 @@ test("the first talk shows the three prices, then leads over four lines to the e
   await glide(opened.motion, 1200);
   expect(heading()).toBe("Your drink is paid for.");
   expect(text()).toMatch(
-    new RegExp(`, ${right.baht} baht, in cash\\. You missed one answer\\.`, "u"),
+    new RegExp(
+      `, ${right.baht} baht, in cash\\. You found 4 of 4 phrases at the first try and understood 1 of 2 answers\\.`,
+      "u",
+    ),
   );
   expect(opened.visits.last()).toMatchObject({ visits: 1, baht: right.baht });
 
@@ -134,7 +139,12 @@ test.each([
     }
     expect(headings).toContain(answer);
     expect(goals).toContain(goal);
-    expect(text()).toMatch(new RegExp(`baht, ${paid}\\. You missed`, "u"));
+    expect(text()).toMatch(
+      new RegExp(
+        `baht, ${paid}\\. You found 0 of 4 phrases at the first try and understood 0 of 2 answers`,
+        "u",
+      ),
+    );
   },
 );
 
@@ -297,6 +307,7 @@ test.for([
     }
     expect(seen.at(-1)).toBe("Your drink is paid for.");
     expect(boxOf(button("Done")).width).toBeGreaterThan(80);
+    expect(text()).toContain("Next time you say each phrase from memory first.");
   },
 );
 

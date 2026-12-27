@@ -6,6 +6,7 @@ import { useLateEnter } from "../price-drill/use-late-enter.ts";
 import { PlayGlyph } from "../steps/step-player.tsx";
 import { StallButton, StallFrame, StallHeading } from "./stall-frame.tsx";
 import { inBaht, type StallPlan } from "./stall-plan.ts";
+import type { StallRun } from "./stall-run.ts";
 import type { StallPageProps } from "./stall-talk.tsx";
 
 export interface PaidPageProps extends StallPageProps {
@@ -42,7 +43,9 @@ export function PaidPage({
       next={
         <>
           <p className="pb-2 text-ui-md text-muted-foreground">
-            Next time you say each line first, and the seller answers something else.
+            {plan.isFirst
+              ? "Next time you say each phrase from memory first."
+              : "Next time the drink and the price are different."}
           </p>
           <div className="flex flex-row-reverse flex-wrap gap-x-2.5">
             <div className="flex-[2_1_9rem]">
@@ -65,7 +68,9 @@ export function PaidPage({
       >
         Your drink is paid for.
       </StallHeading>
-      <p className="pt-2 text-ui-md text-muted-foreground">{bought(plan, run.missed)}</p>
+      <p className="pt-2 text-ui-md text-muted-foreground">
+        {bought(plan)} {howItWent(plan, run)}
+      </p>
       <ul className="flex flex-col gap-3 pt-4 [@media(height<39rem)]:gap-0.5 [@media(height<39rem)]:pt-1.5">
         {own.map(({ id, meaning, lines }) => {
           const isPlaying = asked.id === id && playback.status === "playing";
@@ -97,14 +102,14 @@ export function PaidPage({
   );
 }
 
-/** Such as "An iced tea, 50 baht, in cash. You missed one answer." */
-function bought({ drink, paysByCard, ...price }: StallPlan, missed: number): string {
-  const answers =
-    missed === 0
-      ? "You picked every answer right."
-      : missed === 1
-        ? "You missed one answer."
-        : `You missed ${missed} answers.`;
+/** Such as "An iced tea, 50 baht, in cash." */
+function bought({ drink, paysByCard, ...price }: StallPlan): string {
   const what = `${drink.charAt(0).toUpperCase()}${drink.slice(1)}`;
-  return `${what}, ${inBaht(price)}, ${paysByCard ? "by card" : "in cash"}. ${answers}`;
+  return `${what}, ${inBaht(price)}, ${paysByCard ? "by card" : "in cash"}.`;
+}
+
+/** What the Learner did in this talk, the wrong phrases too. */
+function howItWent({ turns }: StallPlan, { found, understood }: StallRun): string {
+  const answers = turns.filter(({ question }) => question !== undefined).length;
+  return `You found ${found} of ${turns.length} phrases at the first try and understood ${understood} of ${answers} answers.`;
 }

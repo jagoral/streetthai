@@ -69,6 +69,19 @@ describe("the plan of a talk", () => {
     );
   });
 
+  test("never two ways to say thank you as the wrong choices", () => {
+    assert(
+      property(numbers, (values) => {
+        const { turns } = plan({ values });
+        for (const { own: right, choices } of turns) {
+          const wrong = choices.filter((card) => card !== right).map(({ id }) => id);
+          expect(wrong.filter((id) => id.startsWith("thank-you")).length).toBeLessThan(2);
+        }
+      }),
+      { seed: 20261227 },
+    );
+  });
+
   test("the right phrase can stand in each of the three places", () => {
     const places = new Set<number>();
     assert(
@@ -95,20 +108,25 @@ describe("the plan of a talk", () => {
     );
   });
 
-  test("the first seller takes only cash, the second one takes cards, and the next talk has another drink and price", () => {
+  test("the first seller takes only cash, and the next talk has another drink and price", () => {
+    const later = new Set<boolean>();
     assert(
       property(numbers, (values) => {
         const first = plan({ values });
         const second = plan({ values, last: first });
         expect([first.isFirst, first.visits, first.paysByCard]).toEqual([true, 1, false]);
-        expect([second.isFirst, second.visits, second.paysByCard]).toEqual([false, 2, true]);
+        expect([second.isFirst, second.visits]).toEqual([false, 2]);
+        later.add(second.paysByCard);
         expect(second.drink).not.toBe(first.drink);
         expect(second.baht).not.toBe(first.baht);
         expect(first.turns[2]?.answer.meaning).toBe("I only take cash.");
-        expect(second.turns[2]?.answer.meaning).toBe("Yes, you can.");
+        expect(second.turns[2]?.answer.meaning).toBe(
+          second.paysByCard ? "Yes, you can." : "I only take cash.",
+        );
       }),
       { seed: 20261227 },
     );
+    expect(later.size).toBe(2);
   });
 });
 
@@ -138,7 +156,7 @@ describe("the talk", () => {
       "goodbye",
       "paid",
     ]);
-    expect(run.missed).toBe(0);
+    expect([run.found, run.understood]).toEqual([4, 2]);
   });
 
   test("a later talk begins at the stall, and each line is said from memory first", () => {
@@ -156,7 +174,7 @@ describe("the talk", () => {
     const next = stallRun(first, run, { type: "chose-line", id: wrong });
     expect([next.page, next.ruledOut]).toEqual(["find", [wrong]]);
     expect(stallRun(first, next, { type: "chose-line", id: wrong })).toBe(next);
-    expect(goOn(first, goOn(first, next)).ruledOut).toEqual([]);
+    expect(goOn(first, goOn(first, next))).toMatchObject({ ruledOut: [], found: 0 });
   });
 
   test("a wrong answer counts and goes along to the next page, and a silent one counts nothing", () => {
@@ -166,13 +184,13 @@ describe("the talk", () => {
       page: "find",
       at: 2,
       picked: "7 baht",
-      missed: 1,
+      understood: 0,
     });
     expect(stallRun(first, run, { type: "skipped" })).toMatchObject({
       page: "find",
       at: 2,
       picked: undefined,
-      missed: 0,
+      understood: 0,
     });
   });
 

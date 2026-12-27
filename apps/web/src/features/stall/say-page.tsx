@@ -44,9 +44,9 @@ export function SayPage({
           <div role="status">
             <StallGoal>
               {isFirst
-                ? "Say it aloud with the voice."
+                ? "Right. Say it aloud with the voice."
                 : hearing === undefined
-                  ? "Listen, then say it."
+                  ? "Right. Listen, then say it."
                   : "Your turn to say it."}
             </StallGoal>
           </div>

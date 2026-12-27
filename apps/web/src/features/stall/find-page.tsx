@@ -1,9 +1,10 @@
-import type { ConversationCard } from "@streetthai/content";
+import type { ConversationCard, WordLine } from "@streetthai/content";
 import { useState } from "react";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { SpelledLine } from "../../components/spelled-line.tsx";
 import { cn } from "../../lib/utils.ts";
 import { otherVoice } from "../conversation/conversation-places.ts";
+import { meantWords } from "../phrases/word-meanings.ts";
 import { SaidLine } from "./said-line.tsx";
 import { StallChoice } from "./stall-choice.tsx";
 import { isLowScreen, StallButton, StallFrame, StallGoal, StallHeading } from "./stall-frame.tsx";
@@ -34,6 +35,8 @@ export function FindPage({
     url: wrong?.lines[voice].clip?.url,
     autoPlay: wrong !== undefined,
   });
+  /** The very first choice comes before the Learner knows how the talk works, so its words help. */
+  const showsMeanings = plan.isFirst && run.at === 0;
   const showsChoices = isHeard && !run.isFromMemory;
   const showChoices = () => send({ type: "showed-choices" });
   const choose = ({ id }: ConversationCard) => {
@@ -80,7 +83,11 @@ export function FindPage({
               Now find it
             </StallButton>
           ) : (
-            <div role="group" aria-label={goal} className="flex flex-col gap-2">
+            <div
+              role="group"
+              aria-label={goal}
+              className="flex flex-col gap-2 [@media(height<39rem)]:gap-1.5"
+            >
               {choices.map((card, at) => {
                 const isRuledOut = run.ruledOut.includes(card.id);
                 return (
@@ -94,8 +101,10 @@ export function FindPage({
                     <span className="flex flex-wrap gap-x-[0.4em] font-sound font-semibold">
                       <SpelledLine syllables={card.lines[voice].syllables} />
                     </span>
-                    {isRuledOut && (
-                      <span className="block text-ui-sm text-muted-foreground">{card.meaning}</span>
+                    {(isRuledOut || showsMeanings) && (
+                      <span className="block text-ui-sm text-muted-foreground">
+                        {isRuledOut ? card.meaning : meaningsOf(card.lines[voice])}
+                      </span>
                     )}
                   </StallChoice>
                 );
@@ -122,6 +131,12 @@ export function FindPage({
       )}
     </StallFrame>
   );
+}
+
+/** The words one by one, without the polite word, such as "take, go back, home". */
+function meaningsOf(line: WordLine): string {
+  const words = meantWords(line).map(({ meaning }) => meaning);
+  return (line.particle === undefined ? words : words.slice(0, -1)).join(", ");
 }
 
 interface ResultProps {
