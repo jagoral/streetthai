@@ -55,6 +55,17 @@ test("Continue leads through four of them, and then to the first new phrase", as
     .not.toBeInTheDocument();
 });
 
+test("somebody who has never chosen a polite word is asked over the first old phrase", async () => {
+  const app = await openHome(met, 1, met, true);
+  await wayOn().click();
+  const question = page.getByRole("dialog", { name: "Choose your polite word" });
+  await expect.element(question).toBeVisible();
+  await question.getByRole("button").first().click();
+  await expect.element(question).not.toBeInTheDocument();
+  expect(app.address()).toBe("/earlier");
+  await expect.element(title()).toHaveTextContent(meaningOf(met[0]));
+});
+
 test("New phrases leaves them for the rest of the day, and Back goes on where the Learner was", async () => {
   const app = await openHome();
   await wayOn().click();
@@ -220,14 +231,19 @@ interface OnDevice {
 const devices = new WeakMap<MountedApp, Map<string, string>>();
 
 /** Those of `ids` that are not `old` were learned today. */
-async function openHome(ids: readonly string[] = met, daysAgo = 1, old = ids): Promise<MountedApp> {
+async function openHome(
+  ids: readonly string[] = met,
+  daysAgo = 1,
+  old = ids,
+  hasNoWord = false,
+): Promise<MountedApp> {
   const last = dayOf(daysAgo);
   const lines = ids.map((id) => [id, { days: 1, last: old.includes(id) ? last : dayOf(0) }]);
   const local = new Map([
     [placesKey, JSON.stringify({ opened: ids, recent: ids.toReversed() })],
     [metDaysKey, JSON.stringify({ last, lines })],
   ]);
-  const app = await mountApp("/", { content, local });
+  const app = await mountApp("/", { content, local, hasNoWord });
   devices.set(app, local);
   return app;
 }

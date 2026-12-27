@@ -2,6 +2,7 @@ import { Navigate, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useAccess } from "../billing/access-store.ts";
 import { useAwaitsPaidAccess } from "../billing/last-access.ts";
 import { useNextOnHome } from "../features/home/use-next-on-home.ts";
+import { AskPoliteWord } from "../features/learner/ask-polite-word.tsx";
 import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
 import { endOfDay } from "../features/old-lines/end-of-day.ts";
 import { earlierTitle, nameOfNext } from "../features/old-lines/names.ts";
@@ -55,31 +56,34 @@ function EarlierOnPhone() {
   if (!old.isKnown) return <EmptyScreen />;
   if (old.at === undefined) return <Navigate to="/" replace />;
   return (
-    <OldPhraseScreen
-      old={old}
-      content={content}
-      clock={clock}
-      audio={audio}
-      slower={slower}
-      voices={voices}
-      meanings={meaningsSetting}
-      saving={{
-        store: saved,
-        firstSave,
-        onFirstSave: () => listScroll.forget("phrases"),
-      }}
-      after={old.isAfter ? "Home" : nameOfNext(next)}
-      onEnd={() => {
-        old.leave();
-        const end = endOfDay({ ...source, metDays, places: places.read() });
-        const dayEnd = end && { until: end.until, isOne: end.isOne, next: end.next };
-        if (old.isAfter || next === undefined) {
-          void navigate({ to: "/", replace: true });
-          return;
-        }
-        const params = { id: next.phrase.id };
-        void navigate({ to: "/phrases/$id", params, state: { dayEnd }, replace: true });
-      }}
-    />
+    <>
+      <OldPhraseScreen
+        old={old}
+        content={content}
+        clock={clock}
+        audio={audio}
+        slower={slower}
+        voices={voices}
+        meanings={meaningsSetting}
+        saving={{
+          store: saved,
+          firstSave,
+          onFirstSave: () => listScroll.forget("phrases"),
+        }}
+        after={old.isAfter ? "Home" : nameOfNext(next)}
+        onEnd={() => {
+          old.leave();
+          const end = endOfDay({ ...source, metDays, places: places.read() });
+          const dayEnd = end && { until: end.until, isOne: end.isOne, next: end.next };
+          if (old.isAfter || next === undefined) {
+            void navigate({ to: "/", replace: true });
+            return;
+          }
+          const params = { id: next.phrase.id };
+          void navigate({ to: "/phrases/$id", params, state: { dayEnd }, replace: true });
+        }}
+      />
+      <AskPoliteWord />
+    </>
   );
 }
