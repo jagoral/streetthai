@@ -163,7 +163,7 @@ export function OrderSlip({
                 playbackRate={playbackRate}
                 onSound={sound.stop}
                 isOneRow
-                className="added-word absolute top-full right-0 z-30 mt-2 w-full rounded-2xl border border-border bg-card p-4 pb-2 shadow-[0_12px_32px_rgb(20_30_50/0.22)]"
+                className="added-word absolute top-full right-0 z-30 mt-1 w-full rounded-2xl border border-border bg-card px-4 py-2 shadow-[0_12px_32px_rgb(20_30_50/0.22)]"
               />
             )}
           </li>

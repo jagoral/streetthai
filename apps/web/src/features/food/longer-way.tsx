@@ -58,7 +58,7 @@ export function LongerWay({
   const nameDiffers = whyTheNameDiffers[slug];
   return (
     <div role="group" aria-label={name} className={className}>
-      <div className="flex items-center gap-3 pb-2">
+      <div className="flex items-center gap-3 pb-2 lg:pb-1 lg:[&_button]:size-11">
         {url !== undefined && (
           <PlayButton
             playback={{
@@ -84,7 +84,9 @@ export function LongerWay({
           if (url !== undefined) audio.playPart(url, part);
         }}
       />
-      {nameDiffers !== undefined && <p className="text-ui-sm text-pretty">{nameDiffers}</p>}
+      {nameDiffers !== undefined && (
+        <p className="text-ui-sm text-pretty lg:max-snug:hidden">{nameDiffers}</p>
+      )}
     </div>
   );
 }

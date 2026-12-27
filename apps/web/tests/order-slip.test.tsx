@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
+import { notEverything } from "../src/features/food/dish-words.ts";
 import { DishScreen } from "../src/features/food/dish-screen.tsx";
 import {
   expectNear,
@@ -23,7 +24,7 @@ import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import { shortOrdersOf } from "./short-orders.ts";
-import { boxOf } from "./screen-checks.ts";
+import { boxOf, settle } from "./screen-checks.ts";
 
 useRidePage([390, 844]);
 
@@ -269,6 +270,23 @@ test.each([
     await expect.element(longer).not.toBeInTheDocument();
   },
 );
+
+test.each([
+  [1024, 768],
+  [1280, 660],
+  [1280, 720],
+  [1440, 900],
+])("at %i x %i the longer way never covers the lines on allergies", async (width, height) => {
+  await page.viewport(width, height);
+  await mountApp("/food/pad-kra-pao", { content: recorded });
+  await page.getByRole("button", { name: "A longer way to say it" }).click();
+  const longer = page.getByRole("group", { name: "Pad kra pao with minced pork over rice" });
+  await expect.element(longer).toBeVisible();
+  await settle(longer.element());
+  expect(boxOf(longer.element()).bottom).toBeLessThanOrEqual(
+    boxOf(page.getByRole("main").getByText(notEverything).element()).top,
+  );
+});
 
 test("a dish without a recorded short order has its full line on the slip, and no longer way", async () => {
   mountSlip(quick);
