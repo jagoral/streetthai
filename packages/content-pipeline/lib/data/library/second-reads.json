@@ -11793,6 +11793,32 @@
       "date": "2026-12-27"
     }
   ],
+  "hobby-ask-football": [
+    {
+      "textHash": "5c98bfd8c33cbd1bdf531dde3a8bf4ab92604fa467d3f5eb7ad063a49feb90fc",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบเตะบอลไหมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "5c98bfd8c33cbd1bdf531dde3a8bf4ab92604fa467d3f5eb7ad063a49feb90fc",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you like playing football/soccer? (Specifically playing, not watching.) Natural everyday spoken Thai; nothing wrong or odd.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
   "hobby-ask-games": [
     {
       "textHash": "ed050db02617b110c8c847d63e7294433ef72f542883a066b7320a23d0826cdf",
@@ -11819,6 +11845,58 @@
       "date": "2026-12-27"
     }
   ],
+  "hobby-ask-gym": [
+    {
+      "textHash": "c0661b0a193abe1cb965cdb7fee7dd1462dd0f8302e014a7a26f17d0ca41eae9",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไปยิมบ้างไหมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "c0661b0a193abe1cb965cdb7fee7dd1462dd0f8302e014a7a26f17d0ca41eae9",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you go to the gym at all / sometimes? Natural everyday spoken Thai (note: asks whether you go rather than whether you like it, and in Thailand ฟิตเนส is also very common alongside ยิม, though ไปยิม is fine).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-ask-hiking": [
+    {
+      "textHash": "89a2c134d7ee490259eb9dd9fa78a88926fc56dd39be1dfd5801f519277ff3f3",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบเดินป่าไหมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "89a2c134d7ee490259eb9dd9fa78a88926fc56dd39be1dfd5801f519277ff3f3",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you like hiking/trekking in the forest/mountains? Natural everyday spoken Thai; nothing wrong or odd.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
   "hobby-ask-markets": [
     {
       "textHash": "d407a7bd9bb1f6b3cc006f1cbfdf8c9b58fbbbb26707764cb23ee862eaecdf09",
@@ -11838,6 +11916,110 @@
       "lines": [
         {
           "first": "Do you like walking around markets? (polite)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-ask-muay-thai": [
+    {
+      "textHash": "cb30e442f8f629b516ddde71527bb3882e58d1d6346d666ef702ddef7669c329",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบต่อยมวยไหมครับ",
+          "marks": "12222",
+          "problem": "ต่อยมวย means boxing in general and only usually implies Muay Thai, so a careful teacher would say ต่อยมวยไทย or change the card to \"boxing\"."
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "cb30e442f8f629b516ddde71527bb3882e58d1d6346d666ef702ddef7669c329",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you like boxing / doing Muay Thai? (Specifically doing/practicing boxing, not watching it.) Natural everyday spoken Thai; nothing wrong or odd.",
+          "marks": "12222",
+          "problem": "The Thai says boxing in general rather than specifically Muay Thai, even though it often refers to Muay Thai in Thailand."
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-ask-photos": [
+    {
+      "textHash": "f082e9ef9ef1f955b7cb310d9661511e331d5f433c402ea330bc33b5e86a9071",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบถ่ายรูปไหมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "f082e9ef9ef1f955b7cb310d9661511e331d5f433c402ea330bc33b5e86a9071",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you like taking photos / photography? Natural everyday spoken Thai; nothing wrong or odd.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-ask-reading": [
+    {
+      "textHash": "695da242576207c845d5c69056de29afbad9254f2681b181c563e84f56907932",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบอ่านหนังสือไหมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "695da242576207c845d5c69056de29afbad9254f2681b181c563e84f56907932",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you like reading books? Natural everyday spoken Thai; nothing wrong or odd.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-ask-running": [
+    {
+      "textHash": "ba012c5187061aeedcfbd37f2d49e0334cc02484ef8b2f9b12290cf7bfc7ddec",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบวิ่งไหมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "ba012c5187061aeedcfbd37f2d49e0334cc02484ef8b2f9b12290cf7bfc7ddec",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you like running/jogging? Natural everyday spoken Thai; nothing wrong or odd.",
           "marks": "22222",
           "problem": null
         }
@@ -11890,6 +12072,32 @@
       "lines": [
         {
           "first": "Do you like watching TV series? (polite)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-ask-singing": [
+    {
+      "textHash": "963113d807e9f1c3e4a338cc33b0b2f90a035a614d1f137b10ab9d00c0494d1b",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบร้องเพลงไหมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "963113d807e9f1c3e4a338cc33b0b2f90a035a614d1f137b10ab9d00c0494d1b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you like singing? Natural everyday spoken Thai; nothing wrong or odd.",
           "marks": "22222",
           "problem": null
         }
@@ -11968,6 +12176,32 @@
       "lines": [
         {
           "first": "Do you like watching boxing / Muay Thai? (polite)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-ask-yoga": [
+    {
+      "textHash": "effa338e6733290db8db2a8b00eb0ffddff165c1ad9e3ee99f52adf98f7c8701",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบเล่นโยคะไหมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "effa338e6733290db8db2a8b00eb0ffddff165c1ad9e3ee99f52adf98f7c8701",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you like doing yoga? (Uses the standard Thai verb เล่น for yoga/sports.) Natural everyday spoken Thai; nothing wrong or odd.",
           "marks": "22222",
           "problem": null
         }

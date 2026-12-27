@@ -9117,6 +9117,27 @@
       "date": "2026-12-27"
     }
   ],
+  "hobby-ask-football": [
+    {
+      "textHash": "5c98bfd8c33cbd1bdf531dde3a8bf4ab92604fa467d3f5eb7ad063a49feb90fc",
+      "backTranslation": {
+        "line": "Do you like playing football (soccer)?",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
   "hobby-ask-games": [
     {
       "textHash": "ed050db02617b110c8c847d63e7294433ef72f542883a066b7320a23d0826cdf",
@@ -9138,11 +9159,140 @@
       "date": "2026-12-27"
     }
   ],
+  "hobby-ask-gym": [
+    {
+      "textHash": "c0661b0a193abe1cb965cdb7fee7dd1462dd0f8302e014a7a26f17d0ca41eae9",
+      "backTranslation": {
+        "line": "Do you ever go to the gym?",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-ask-hiking": [
+    {
+      "textHash": "89a2c134d7ee490259eb9dd9fa78a88926fc56dd39be1dfd5801f519277ff3f3",
+      "backTranslation": {
+        "line": "Do you like hiking in the forest (jungle trekking)?",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
   "hobby-ask-markets": [
     {
       "textHash": "d407a7bd9bb1f6b3cc006f1cbfdf8c9b58fbbbb26707764cb23ee862eaecdf09",
       "backTranslation": {
         "line": "Do you like walking around markets?",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-ask-muay-thai": [
+    {
+      "textHash": "cb30e442f8f629b516ddde71527bb3882e58d1d6346d666ef702ddef7669c329",
+      "backTranslation": {
+        "line": "Do you like boxing (doing it yourself, not watching it)?",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The card's meaning says Muay Thai, but the line only says boxing in general. A Bangkok local may well think of Muay Thai, but the line does not name it and also covers Western boxing.",
+        "The Word Meanings say 'boxing' while the card's meaning says 'Muay Thai', so a learner cannot see where 'Thai' comes from. The line itself is natural: change the English meaning to 'Do you like boxing?', or explain in a tip that the word for boxing here usually means Muay Thai."
+      ],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-ask-photos": [
+    {
+      "textHash": "f082e9ef9ef1f955b7cb310d9661511e331d5f433c402ea330bc33b5e86a9071",
+      "backTranslation": {
+        "line": "Do you like taking photos?",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-ask-reading": [
+    {
+      "textHash": "695da242576207c845d5c69056de29afbad9254f2681b181c563e84f56907932",
+      "backTranslation": {
+        "line": "Do you like reading books?",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-ask-running": [
+    {
+      "textHash": "ba012c5187061aeedcfbd37f2d49e0334cc02484ef8b2f9b12290cf7bfc7ddec",
+      "backTranslation": {
+        "line": "Do you like running?",
         "replies": []
       },
       "scores": {
@@ -9185,6 +9335,27 @@
       "textHash": "603d6eaf66d8d96ab1f5fd2451eafcbf5a0f6297dd69f7a4e90e9ebf1610c604",
       "backTranslation": {
         "line": "Do you like watching series (TV dramas)?",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-ask-singing": [
+    {
+      "textHash": "963113d807e9f1c3e4a338cc33b0b2f90a035a614d1f137b10ab9d00c0494d1b",
+      "backTranslation": {
+        "line": "Do you like singing?",
         "replies": []
       },
       "scores": {
@@ -9286,6 +9457,27 @@
       "problems": [
         "The card promises Muay Thai, but the Thai word is the general word for boxing and also covers Western boxing, as the Word Meaning on the card itself says. The meaning and the Word Meaning do not agree; say boxing in the meaning, or explain that people in Thailand usually mean Muay Thai by it."
       ],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-ask-yoga": [
+    {
+      "textHash": "effa338e6733290db8db2a8b00eb0ffddff165c1ad9e3ee99f52adf98f7c8701",
+      "backTranslation": {
+        "line": "Do you like doing yoga?",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
       "better": null,
       "date": "2026-12-27"
     }
