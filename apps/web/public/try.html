@@ -62,12 +62,8 @@
         padding: 20px;
         margin-top: 20px;
       }
-      ol {
-        margin: 0 0 12px;
-        padding-left: 22px;
-      }
-      li {
-        margin: 4px 0;
+      section p {
+        margin: 12px 0 0;
       }
       button {
         display: block;
@@ -97,28 +93,40 @@
     <main>
       <h1>Phrases from earlier days</h1>
       <p class="soft">
-        These buttons open the app as if you had already used it for some days. They change only
-        what this browser keeps for this test page. To come back here, open the link again.
+        Each button opens the app on day 5 of learning, at another place. It takes about three
+        minutes, with the sound on. To come back here, open the link again.
       </p>
 
       <section>
-        <h2>Day 5</h2>
-        <p class="soft">You learned five phrases on each of the last four days.</p>
-        <button type="button" data-start="day5">Open the app on day 5</button>
+        <h2>1. The start of the day</h2>
+        <button type="button" data-start="old">Open the first old phrase</button>
+        <p>
+          New: four phrases that you already know come first, with the Thai hidden, so look at
+          whether you can say each one before you press Play.
+        </p>
       </section>
-
       <section>
-        <h2>After a week away</h2>
-        <p class="soft">You learned for four days, and then did not open the app for a week.</p>
-        <button type="button" class="second" data-start="away">Open the app after a week</button>
+        <h2>2. The end of the day</h2>
+        <button type="button" data-start="last">Open the last new phrase</button>
+        <p>
+          New: the button on the right now leads to two more old phrases and then the day ends, so
+          look at whether it is clear what comes, and how to go straight on instead.
+        </p>
+      </section>
+      <section>
+        <h2>3. Home on that day</h2>
+        <button type="button" class="second" data-start="home">Open Home</button>
+        <p>
+          New: one quiet line on a phone says that old phrases come first (a computer shows the
+          first one at once), so look at whether you notice it.
+        </p>
       </section>
     </main>
     <script>
-      const scenes = [
+      const [a, b, c] = [
         ["hello", "my-name-sam", "whats-your-name", "and-you", "thank-you"],
         ["sorry", "no-worries", "dont-understand", "speak-slowly", "say-that-again"],
         ["how-much", "have-this-one", "no-thank-you", "bottle-of-water", "check-bill"],
-        ["thats-right", "it-isnt", "ok-can-do", "speak-a-little-thai", "im-off-see-you"],
       ];
       const daysAgo = (n) => {
         const t = new Date();
@@ -130,39 +138,65 @@
         ].join("-");
       };
       const met = (ids, days, ago) => ids.map((id) => [id, { days, last: daysAgo(ago) }]);
-      const [a, b, c, d] = scenes;
-      const daysBefore = { day5: 0, away: 7 };
-      const put = (key, value) =>
-        localStorage.setItem(key, typeof value === "string" ? value : JSON.stringify(value));
-      const withoutOldCopy = (async () => {
+      const put = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+      const morning = {
+        opened: [...a, ...b, ...c.slice(0, 2)],
+        days: {
+          last: daysAgo(1),
+          before: daysAgo(2),
+          lines: [...met(a, 2, 2), ...met(b, 1, 2), ...met(c.slice(0, 2), 1, 1)],
+        },
+      };
+      const evening = {
+        opened: [...a, ...b, ...c.slice(0, 4)],
+        days: {
+          last: daysAgo(0),
+          before: daysAgo(1),
+          lines: [
+            ...met(a.slice(0, 4), 3, 0),
+            ...met(a.slice(4), 2, 2),
+            ...met(b, 1, 2),
+            ...met(c.slice(0, 2), 1, 1),
+            ...met(c.slice(2, 4), 1, 0),
+          ],
+          offer: {
+            day: daysAgo(0),
+            lines: [...a, b[0]],
+            passed: a.slice(0, 4),
+            until: "check-bill",
+          },
+        },
+      };
+      /** An installed copy of an older version, or a page in the browser's cache, would open instead of this one. */
+      async function removeOldCopy(address) {
         try {
           const workers = await navigator.serviceWorker.getRegistrations();
           await Promise.all(workers.map((worker) => worker.unregister()));
           const names = await caches.keys();
           await Promise.all(names.map((name) => caches.delete(name)));
         } catch {}
-      })();
+        await Promise.all(
+          ["/try.html", address].map((page) => fetch(page, { cache: "reload" }).catch(() => {})),
+        );
+      }
       document.addEventListener("click", async ({ target }) => {
         if (!(target instanceof HTMLButtonElement)) return;
-        const away = daysBefore[target.dataset.start] ?? 0;
-        const opened = scenes.flat();
-        put("streetthai.started.v1", "1");
+        const { start } = target.dataset;
+        const { opened, days } = start === "last" ? evening : morning;
+        localStorage.setItem("streetthai.started.v1", "1");
         if (localStorage.getItem("streetthai.polite-word.v1") === null)
-          put("streetthai.polite-word.v1", "krap");
+          localStorage.setItem("streetthai.polite-word.v1", "krap");
         put("streetthai.places.v2", { opened, recent: [...opened].reverse() });
-        put("streetthai.met-days.v1", {
-          last: daysAgo(away + 1),
-          before: daysAgo(away + 2),
-          lines: [
-            ...met(a, 2, away + 3),
-            ...met(b, 2, away + 2),
-            ...met(c.slice(0, 1), 2, away + 1),
-            ...met(c.slice(1), 1, away + 2),
-            ...met(d, 1, away + 1),
-          ],
-        });
-        await withoutOldCopy;
-        location.assign("/");
+        put("streetthai.met-days.v1", days);
+        const isPhone = matchMedia("(width < 1024px)").matches;
+        const address =
+          !isPhone || start === "home" ? "/" : start === "old" ? "/earlier" : "/phrases/check-bill";
+        await removeOldCopy(address);
+        if (address === "/phrases/check-bill") {
+          const state = { isDay: true, key: "try", __TSR_key: "try", __TSR_index: 0 };
+          history.replaceState(state, "", address);
+          location.reload();
+        } else location.assign(address);
       });
     </script>
   </body>
