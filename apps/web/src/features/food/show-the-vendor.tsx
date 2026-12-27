@@ -7,7 +7,7 @@ import { Sheet, SheetTrigger } from "../../components/ui/sheet.tsx";
 import { useShownInHistory } from "../../lib/shown-in-history.ts";
 import { cn } from "../../lib/utils.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
-import { notEverything } from "./dish-words.ts";
+import { NotEverything } from "./not-everything.tsx";
 import { amountOf } from "./order-amount.ts";
 import { orderParts } from "./order-parts.ts";
 import { WhoSaysWhat } from "./polite-choice.tsx";
@@ -59,7 +59,7 @@ export function ShowTheVendor({
         clipSource={order.clip?.source}
         {...(chosen.length > 0 && { playLabel: playWith(chosen.length) })}
       >
-        <VendorWords note={<p className="pt-3 pb-1 text-ui-md text-pretty">{notEverything}</p>}>
+        <VendorWords note={<NotEverything className="pt-3 pb-1" />}>
           <WhoSaysWhat voice={voice} onChoose={onVoiceChange} className="pb-1" />
           {rowsOf(order).map((row) => (
             <ThaiToShow key={row.thai} line={row} isOneOfMany={isOneOfMany} isEven />

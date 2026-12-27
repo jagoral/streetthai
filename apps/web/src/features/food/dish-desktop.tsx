@@ -35,12 +35,12 @@ import { dishListName } from "./dish-list-name.ts";
 import { DishPlate } from "./dish-plate.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import { notEverything, whatTheLinesAre, whyTheNameDiffers } from "./dish-words.ts";
+import { NotEverything } from "./not-everything.tsx";
 import { LivingPlate } from "./living-plate.tsx";
 import { amountOf } from "./order-amount.ts";
 import { orderParts } from "./order-parts.ts";
 import { canSayWords, OrderWords } from "./order-words.tsx";
 import { adviceFor, TasteAdvice, TasteLine } from "./taste-line.tsx";
-import { Caution } from "./taste-marks.tsx";
 import { playWith, useStopOnClose } from "./show-the-vendor.tsx";
 import { useDishOrder, type DishOrder } from "./use-dish-order.ts";
 import { useSaidTwice, type RunningLine } from "./use-said-twice.ts";
@@ -387,9 +387,6 @@ function Order({
         sentences={advice}
         className="pt-1 text-ui-md text-pretty grand:text-[1.1875rem] grand:leading-6.75"
       />
-      <Caution className="pt-1 [@media(44rem<height<=50rem)]:pt-2.5 text-ui-md text-pretty tall:pt-3 grand:text-[1.1875rem] grand:leading-6.75">
-        {notEverything}
-      </Caution>
       <section
         aria-label="Learn to say it"
         className="flex flex-1 shrink-0 flex-col py-0.5 [@media(44rem<height<=50rem)]:pt-2.5 tall:pt-5 tall:pb-3"
@@ -504,6 +501,7 @@ function Order({
         )}
       </div>
       <StageClipError playback={playback} />
+      <NotEverything className="shrink-0 pt-2 tall:pt-4 grand:text-ui-md" />
     </div>
   );
 }

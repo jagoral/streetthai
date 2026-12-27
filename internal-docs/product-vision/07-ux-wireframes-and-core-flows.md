@@ -217,7 +217,7 @@ A tap on a reply makes it the large line, on the same screen. The learner's own 
 - **Trust Badges:** `[Audited: Kru Name ✓]` appears **only** on studio cards, in the More sheet; custom AI cards are transparently labeled **`Beta Tone Card (auto-generated)`** with yellow `Check tone` chips + `"Ask a Thai friend to verify"` share + **`Practise in ChatGPT Voice`** prompt copy button; synthetic TTS displays an `auto-voice` badge + ID3/C2PA metadata.
 
 ### D. Dish Page and Show the Vendor
-The dish page in the app lets a learner show one order, hear it, and learn to say it. On a phone the plate is the order: a button under it adds what somebody asks for, and the plate and the line under the name show it at once. Then come what the dish is and is like, the note, and the warning, which is always in sight without scrolling. One scroll below, "Learn to say it" has every line. At the bottom stands Show the vendor, and beside it, until the lesson is in sight, `Say it yourself`, which leads there.
+The dish page in the app lets a learner show one order, hear it, and learn to say it. On a phone the plate is the order: a button under it adds what somebody asks for, and the plate and the line under the name show it at once. Then come what the dish is and is like, and the note. One scroll below, "Learn to say it" has every line. The warning on allergies ends the page on every screen, on a desktop under Play: small and grey like the other small text, without a sign, always in the page itself and never behind a tap. At the bottom stands Show the vendor, and beside it, until the lesson is in sight, `Say it yourself`, which leads there.
 
 ```text
 ┌──────────────────────────────┐  ┌──────────────────────────────┐
@@ -226,10 +226,10 @@ The dish page in the app lets a learner show one order, hear it, and learn to sa
 │           (plate)            │  │  the dish, large in Thai     │
 │   [✓ Less spicy][+ No chili] │  │  one plate, large in Thai    │
 │  what it is, its taste       │  │  Som tam, one plate          │
-│  ⚠ warning on allergies      │  │  ──────────────────────────  │
-│                              │  │  less spicy, large in Thai   │
-│  Learn to say it  [Slower]   │  │  A bit less spicy, please.   │
-│  (Show the vendor)(Say it    │  │  ⚠ warning on allergies      │
+│                              │  │  ──────────────────────────  │
+│  Learn to say it  [Slower]   │  │  less spicy, large in Thai   │
+│  warning on allergies, small │  │  A bit less spicy, please.   │
+│  (Show the vendor)(Say it    │  │  warning on allergies, small │
 │                    yourself) │  │  ( ▶ Play both out loud )    │
 └──────────────────────────────┘  └──────────────────────────────┘
 ```
