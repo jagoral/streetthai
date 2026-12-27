@@ -8,4 +8,5 @@ export const retiredPhrases: ReadonlyMap<string, string> = new Map([
   ["go-harder", "one-more-round"],
   ["card-minimum", "pay-by-card"],
   ["pay-with-qr", "pay-by-scan"],
+  ["leave-me-alone", "help-me"],
 ]);

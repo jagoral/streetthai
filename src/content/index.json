@@ -7064,7 +7064,7 @@
         {
           "id": "when-it-goes-wrong",
           "title": "Trouble and bad news",
-          "phrases": ["fell-off-scooter", "lost-my-phone", "leave-me-alone", "sorry-for-your-loss"]
+          "phrases": ["fell-off-scooter", "lost-my-phone", "sorry-for-your-loss"]
         }
       ],
       "bestKnown": "dont-feel-well",
@@ -7216,16 +7216,6 @@
         "tones": {
           "male": "mid",
           "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "leave-me-alone",
-        "status": "generated",
-        "meaning": "Please leave me alone!",
-        "tones": {
-          "male": "low",
-          "female": "low"
         },
         "replies": 2
       },
