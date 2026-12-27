@@ -32,7 +32,8 @@ export interface OrderSlipProps {
  * meanings. Nothing on it ever leaves its place, so that somebody can read all of it while it sounds. Play says
  * the whole order and the ball goes from line to line. It fades at the end of a line, because a flight back to Play
  * would take it over the letters. The name of a line says that line, and a word itself. The
- * word for the meat opens what else the dish can be ordered with.
+ * word for the meat opens what else the dish can be ordered with. A plain omelette has no such word, so there its
+ * name stands under the line and opens the same list.
  */
 export function OrderSlip({
   slug,
@@ -60,10 +61,8 @@ export function OrderSlip({
   const { large, extra } = isPhone ? phoneWords : largestWords(window);
   const isTwoRows = isPhone && longer === undefined;
   const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
-  const over = choice?.choice && {
-    from: choice.choice.from,
-    to: choice.choice.to,
-    render: (box: WordsBox | undefined) => (
+  const meats = (box: WordsBox | undefined) =>
+    choice && (
       <MeatChoice
         box={box}
         choices={choices}
@@ -75,8 +74,9 @@ export function OrderSlip({
           sound.sayNew(0, next.lines[voice]);
         }}
       />
-    ),
-  };
+    );
+  const { from = 0, to = 0 } = choice?.choice ?? {};
+  const hasWord = from < to;
   return (
     <section
       aria-labelledby="your-order"
@@ -148,12 +148,13 @@ export function OrderSlip({
                 isOneRow={index > 0 || !isTwoRows}
                 largest={index > 0 ? extra : isTwoRows ? phoneWords.inTwoRows : large}
                 ride={at === index && canPlay ? ride : undefined}
-                over={index === 0 ? over : undefined}
+                over={index === 0 && hasWord ? { from, to, render: meats } : undefined}
                 onPart={(part) => {
                   sound.stop();
                   if (line.clip !== undefined) audio.playPart(line.clip.url, part);
                 }}
               />
+              {index === 0 && !hasWord && <div className="relative">{meats(undefined)}</div>}
             </div>
             {index === 0 && isLonger && longer !== undefined && !isPhone && (
               <LongerWay

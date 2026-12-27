@@ -26,8 +26,8 @@ export interface DishOrder {
   /** The name and the description of the dish, which fit every meat when there is a choice. */
   readonly name: string;
   readonly description: string;
-  /** What to know before the choice. */
-  readonly advice: string | undefined;
+  /** What to know about the order, and before the choice. */
+  readonly advice: readonly string[];
   /** What the order means. */
   readonly says: string;
   /** The order itself. */
@@ -90,7 +90,7 @@ export function useDishOrder(
   return {
     name: about?.name ?? dish.name,
     description: about?.description ?? dish.description,
-    advice: about?.advice,
+    advice: [short?.aboutLine, about?.advice].flatMap((sentence) => sentence ?? []),
     says: ordered?.meaning ?? [dish.name, amount].filter(Boolean).join(", "),
     order,
     rows: ordered === undefined ? rowsOf(full) : [order],

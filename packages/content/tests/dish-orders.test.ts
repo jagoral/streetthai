@@ -35,7 +35,12 @@ test("every meat is a choice of some dish", () => {
 test("no text of a short order promises that something is missing, and plain pad thai names its dried shrimp", () => {
   const texts = [
     ...orders.flatMap(({ meaning, choice }) => [meaning, choice?.name ?? ""]),
-    ...dishes.flatMap(([, { name, description, advice }]) => [name, description, advice ?? ""]),
+    ...dishes.flatMap(([, { name, description, advice, aboutLine }]) => [
+      name,
+      description,
+      advice,
+      aboutLine,
+    ]),
   ].flatMap((text) => text ?? []);
   expect(
     texts.filter((text) => /\b(?:no|not|without|free|vegetarian|vegan)\b/iu.test(text)),

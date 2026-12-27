@@ -38,7 +38,7 @@ export function TasteAdvice({ sentences, className }: TasteAdviceProps) {
 
 /** What to know about the taste of a dish, and before the choice of its meat. */
 export function adviceOf(slug: string, { advice }: Pick<DishOrder, "advice">): readonly string[] {
-  return [...(dishTastes[slug]?.advice ?? []), ...(advice === undefined ? [] : [advice])];
+  return [...(dishTastes[slug]?.advice ?? []), ...advice];
 }
 
 /** The words in the order of a sentence: what can taste hot with a mild dish stands last, right after "not spicy". */

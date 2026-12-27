@@ -44,6 +44,8 @@ export interface DishOrders {
   readonly name?: string;
   /** What is on the plate with every choice. Missing for a dish without a choice. */
   readonly description?: string;
+  /** What a Learner should know to say the order, whether there is a choice or not. */
+  readonly aboutLine?: string;
   /** What a Learner should know before the choice. */
   readonly advice?: string;
 }
@@ -165,7 +167,7 @@ export const dishOrders: Readonly<Record<string, DishOrders>> = {
   "boat-noodles": {
     description:
       "Noodle soup in a dark, spiced broth, usually with meatballs and thickened with blood",
-    advice: atBoatNoodles,
+    aboutLine: atBoatNoodles,
     orders: withMeats(
       "Boat noodles",
       2,
@@ -178,7 +180,7 @@ export const dishOrders: Readonly<Record<string, DishOrders>> = {
   },
   "tom-yum-noodles": {
     description: "Hot, sour noodle soup with peanuts",
-    advice: thinNoodles,
+    aboutLine: thinNoodles,
     orders: withMeats(
       "Tom yum noodles",
       2,
