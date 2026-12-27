@@ -19,6 +19,7 @@ import {
 } from "../../features/learner/use-learner-voice.ts";
 import type { DayOnHome, DayOnHomeProps } from "../../features/old-lines/day-on-home.tsx";
 import type { LocalDay } from "../../features/old-lines/met-days.ts";
+import { offerToday } from "../../features/old-lines/offer.ts";
 import { useToday } from "../../features/old-lines/use-today.ts";
 import { useOpener } from "../../lib/focus-return.ts";
 import { ByWidth } from "../../stage/by-width.tsx";
@@ -191,7 +192,7 @@ const dayWithoutOldPhrases: DayOnHome = { left: 0, instead: undefined, end: unde
 
 interface AskedDay {
   readonly on: LocalDay | undefined;
-  /** Whether the Learner has met a phrase before that day. */
+  /** Whether the Learner has met a phrase before that day, also when they have heard all of them again. */
   readonly hasEarlier: boolean;
 }
 
@@ -237,7 +238,8 @@ function HomePage() {
   if (hydrated && today !== undefined && asked.on !== today) {
     const met = metDays.read();
     const isOld = [...met.values()].some(({ last }) => last < today);
-    const hasEarlier = isOld || places.read().opened.some((id) => !met.has(id));
+    const hasUnknown = places.read().opened.some((id) => !met.has(id));
+    const hasEarlier = isOld || hasUnknown || offerToday(metDays) !== undefined;
     setAsked({ on: today, hasEarlier });
   }
   const shared = { clock, audio, slower, voice, asksVoice, onVoiceChange: choose, saving };

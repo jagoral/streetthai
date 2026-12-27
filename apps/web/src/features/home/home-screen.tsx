@@ -265,7 +265,7 @@ function SceneOnHome({
             : linkOptions({
                 to: "/phrases/$id",
                 params: { id: phrase.id },
-                state: { dayEnd },
+                state: { dayEnd, skipsDone: !isRepeat },
               }))}
           viewTransition={carryChange}
           ref={startRef}

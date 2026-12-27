@@ -1,10 +1,9 @@
 import type { ContentCatalog, PhraseSummary } from "@streetthai/content";
 import { useHydrated } from "@tanstack/react-router";
 import { useState } from "react";
-import { nextOnHome } from "../topics/next-phrase.ts";
 import type { PlaceStore } from "../topics/places.ts";
 import type { MetDaysStore } from "./met-days.ts";
-import { firstLeft, isOpenWith, pass, phrasesOf } from "./end-of-day.ts";
+import { firstLeft, isOpenWith, pass, phrasesOf, untilOf } from "./end-of-day.ts";
 import { offerFrom, offerToday, oldLinesBefore } from "./offer.ts";
 import { oldLines } from "./old-lines.ts";
 
@@ -105,8 +104,7 @@ function runFrom({ content, places, metDays, hasPaidAccess }: OldPhrasesSource):
   const kept = offerToday(metDays);
   let offer = kept ?? offerFrom(old, metDays.missed(), metDays.today());
   if (offer !== kept && offer.lines.length > 0) {
-    const next = nextOnHome(content.topics, places.read(), isOpen);
-    offer = { ...offer, until: next?.scene.phrases.at(-1)?.id };
+    offer = { ...offer, until: untilOf(content.topics, places.read(), isOpen) };
     metDays.keepOffer(offer);
   }
   const before = phrasesOf(content, offer.lines.slice(0, oldLinesBefore), hasPaidAccess);
