@@ -37,7 +37,6 @@ import { createStageMemory } from "../src/stage/stage-memory.ts";
 import { boxOf, expectReadable, saidAfterSound, settle, soundBegins } from "./screen-checks.ts";
 
 const content = await loadHomeContent(frozenCatalog);
-const wordSwitch = page.getByRole("button", { name: "Word meanings" });
 
 useRidePage([1280, 800]);
 
@@ -313,9 +312,9 @@ test("a phrase opened ahead has its colour, and Home stays before it with the fi
 });
 
 test("the polite word changes the words without playing, and a click on it keeps Space for Play", async () => {
-  const { audio } = mountHome();
+  const { audio } = mountHome({ asksVoice: true });
   await page.getByRole("button", { name: "kâ" }).click();
-  await expect.element(page.getByRole("button", { name: "kâ", pressed: true })).toBeVisible();
+  await expect.poll(() => slot("stage-words").textContent).toContain("kâ");
   expect(audio.started).toEqual([]);
   await userEvent.keyboard(" ");
   expect(audio.started).toEqual([firstPhrase().lines.female.clip?.url]);
@@ -424,20 +423,19 @@ test("at 1024 px the link stands beside or under the longest title, and inside t
   expect(way.right).toBeLessThanOrEqual(boxOf(nextPhrase().element()).right);
 });
 
-test("Word meanings shows what each word means, by click and by key, and stays on for the next phrase", async () => {
+test("what each word means stands under it, and the key W hides it, also for the next phrase", async () => {
   const { audio } = mountHome({ catalog: withMeanings });
-  await expect.element(wordSwitch).toHaveAttribute("aria-pressed", "false");
   const meanings = page.getByRole("list", { name: "Word meanings" });
-  expect(meanings.query()).toBeNull();
-  await wordSwitch.click();
   await expect.element(meanings).toBeInTheDocument();
+  expect(page.getByRole("button", { name: "Word meanings" }).query()).toBeNull();
+  await userEvent.keyboard("w");
+  await expect.element(meanings).not.toBeInTheDocument();
   expect(audio.started).toEqual([]);
   await userEvent.keyboard("{ArrowRight}");
   await expect.element(phrase("Not spicy, please.")).not.toBeInTheDocument();
-  await expect.element(meanings).toBeInTheDocument();
-  await userEvent.keyboard("w");
-  await expect.element(wordSwitch).toHaveAttribute("aria-pressed", "false");
   expect(meanings.query()).toBeNull();
+  await userEvent.keyboard("w");
+  await expect.element(meanings).toBeInTheDocument();
 });
 
 test.each([1024, 1280, 1920])(
@@ -447,8 +445,9 @@ test.each([1024, 1280, 1920])(
     const { audio } = mountHome();
     await expect.element(nextPhrase()).toBeVisible();
     const before = boxOf(nextPhrase().element());
-    const margin = page.getByRole("group", { name: "Polite word" }).element();
-    expect(before.right).toBeCloseTo(boxOf(margin).right, 0);
+    const main = page.getByRole("main").element();
+    const margin = Number.parseFloat(getComputedStyle(main).paddingRight);
+    expect(before.right).toBeCloseTo(boxOf(main).right - margin, 0);
     await userEvent.keyboard(" ");
     audio.fail(new ClipPlaybackError("clip"));
     const error = page.getByRole("alert");
@@ -460,15 +459,13 @@ test.each([1024, 1280, 1920])(
   },
 );
 
-test("Tab goes from Play to Slower to Word meanings to Next phrase", async () => {
+test("Tab goes from Play to Slower to Next phrase", async () => {
   mountHome({ catalog: withMeanings });
   await expect.element(phrase("Not spicy, please.")).toBeVisible();
   const stop = play("Not spicy, please.").element();
   if (stop instanceof HTMLElement) stop.focus();
   await userEvent.keyboard("{Tab}");
   await expect.element(page.getByRole("button", { name: "Slower" })).toHaveFocus();
-  await userEvent.keyboard("{Tab}");
-  await expect.element(wordSwitch).toHaveFocus();
   await userEvent.keyboard("{Tab}");
   await expect.element(nextPhrase()).toHaveFocus();
 });
@@ -505,9 +502,15 @@ interface HomeSetup {
   /** The phrases the Learner has opened, the last one last. */
   opened?: readonly string[];
   catalog?: ContentCatalog;
+  /** Whether the Learner has never chosen a polite word. */
+  asksVoice?: boolean;
 }
 
-function mountHome({ opened = [], catalog = frozenCatalog }: HomeSetup = {}): MountedHome {
+function mountHome({
+  opened = [],
+  catalog = frozenCatalog,
+  asksVoice = false,
+}: HomeSetup = {}): MountedHome {
   const source = homeSource(catalog, opened);
   const audio = new FakeAudioPlayer();
   const motion = new FakeRideMotion();
@@ -527,6 +530,7 @@ function mountHome({ opened = [], catalog = frozenCatalog }: HomeSetup = {}): Mo
               audio={audio}
               slower={slower}
               voice={voice}
+              asksVoice={asksVoice}
               onVoiceChange={setVoice}
               focusReturn={focusReturn}
               memory={createStageMemory()}

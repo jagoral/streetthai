@@ -1,6 +1,12 @@
 import { createContentCatalog, sentenceStarts, voices } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
-import { fitLineBySentence, lineWidth, spokenWords } from "@streetthai/ui";
+import {
+  fitLine,
+  fitLineBySentence,
+  lineWidth,
+  spokenWords,
+  type FitLineOptions,
+} from "@streetthai/ui";
 import { expect, test } from "vitest";
 import { TextRuler } from "../src/components/text-ruler.tsx";
 import { meantWords } from "../src/features/phrases/word-meanings.ts";
@@ -17,6 +23,13 @@ const windows = [
   { width: 1280, height: 800, scale: 1, room: 250 },
   { width: 1440, height: 900, scale: 1, room: 370 },
   { width: 1920, height: 1080, scale: 1, room: 480 },
+];
+
+/** The space that Home has for its words, measured on its page with every free phrase. */
+const homes = [
+  { name: "Home, 1024 x 768", width: 848, room: 271, largest: 130, largestInTwoRows: 46 },
+  { name: "Home, 1280 x 720", width: 1072, room: 226, largest: 122, largestInTwoRows: 46 },
+  { name: "Home, 1440 x 900", width: 1232, room: 386, largest: 153, largestInTwoRows: 60 },
 ];
 
 /** The part of the empty space beside a stage that a drawn line may use, because its letters are only estimated. */
@@ -67,14 +80,24 @@ test("in every line of the library, the meanings stand apart, each under its own
   const widthsOf = (line: LibraryLine, widths: readonly number[]) =>
     meantWords(line).map(({ meaning }) => widths[texts.indexOf(meaning)] ?? 0);
 
-  const faults = windows.flatMap(({ room, ...window }) => {
-    const width = stageWidth(window);
+  const stages = [
+    ...windows.map(({ room, ...window }) => ({
+      name: `${window.width}`,
+      options: { width: stageWidth(window), room, ...largestWords(window) },
+      fit: (options: FitLineOptions, line: LibraryLine) =>
+        fitLineBySentence(options, sentenceStarts(line)),
+    })),
+    ...homes.map(({ name, ...options }) => ({
+      name,
+      options: { ...options, smallest: 40, look: "home" as const },
+      fit: fitLine,
+    })),
+  ];
+  const faults = stages.flatMap(({ name: stageName, options, fit }) => {
+    const { width } = options;
     return lines.flatMap(({ id, line }) => {
       const meanings = { widths: widthsOf(line, measured), gap: meaningGap, height: 32 };
-      const { rows } = fitLineBySentence(
-        { syllables: line.syllables, width, room, ...largestWords(window), meanings },
-        sentenceStarts(line),
-      );
+      const { rows } = fit({ ...options, syllables: line.syllables, meanings }, line);
       const real = widthsOf(line, drawn);
       return rows.flatMap(({ from, to, size, places }) => {
         const words = spokenWords(line.syllables.slice(from, to));
@@ -85,7 +108,7 @@ test("in every line of the library, the meanings stand apart, each under its own
           const left = x + (places?.lefts[index] ?? 0);
           const over = { left: x, right: x + lineWidth(word) * size.word };
           x += places?.advances[index] ?? 0;
-          return { name: `${window.width}, ${id}`, box: { left, right: left + text }, word: over };
+          return { name: `${stageName}, ${id}`, box: { left, right: left + text }, word: over };
         });
         return faultsOf(placed, width + 1);
       });

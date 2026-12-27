@@ -48,6 +48,22 @@ test("a mouse click on Save leaves the focus, so Space still plays, and the keyb
   await expect.poll(app.stored).toEqual([]);
 });
 
+test("Home asks for the polite word only while none was chosen, and then never again", async () => {
+  const app = await mountApp("/");
+  const question = page.getByRole("group", { name: "Polite word" });
+  await expect.element(question).toBeVisible();
+  await question.getByRole("button", { name: "kâ" }).click();
+  await expect.element(question).not.toBeInTheDocument();
+  await expect
+    .poll(() => document.querySelector('[data-slot="stage-words"]')?.textContent)
+    .toContain("kâ");
+  expect(app.audio.started).toEqual([]);
+  await app.router.navigate({ to: "/food" });
+  await app.router.navigate({ to: "/" });
+  await expect.element(heading()).toBeVisible();
+  expect(question.query()).toBeNull();
+});
+
 const save = page.getByRole("button", { name: "Save phrase" });
 
 function heading() {
