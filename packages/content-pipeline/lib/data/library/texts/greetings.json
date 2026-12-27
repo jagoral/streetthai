@@ -55,9 +55,9 @@
     "line": "เช็ก=chék:h=check บิล=bin:m=bill *",
     "replies": [
       {
-        "meaning": "Twenty baht.",
+        "meaning": "Thirty baht.",
         "question": false,
-        "line": "ยี่สิบ=yîi:f-sìp:l บาท=bàat:l *"
+        "line": "สามสิบ=sǎam:r-sìp:l บาท=bàat:l *"
       },
       {
         "meaning": "Just a moment, please.",
@@ -131,6 +131,23 @@
         "meaning": "Hello! What's your name?",
         "question": true,
         "line": "สวัสดี=sà:l-wàt:l-dii:m _ ชื่อ=chʉ̂ʉ:f อะไร=à:l-rai:m *"
+      }
+    ]
+  },
+  "how-do-you-say": {
+    "meaning": "How do you say “friend” in Thai?",
+    "tip": "Put your own word in place of freen. For a thing in front of you, say an níi rîak wâa à-rai, what is this called?",
+    "line": "เฟรนด์=freen:m=friend ภาษา=paa:m-sǎa:r=language ไทย=tai:m=Thai พูด=pûut:f=speak ว่า=wâa:f=as ยังไง=yang:m-ngai:m=how *",
+    "replies": [
+      {
+        "meaning": "Friend.",
+        "question": false,
+        "line": "เพื่อน=pʉ̂an:f *"
+      },
+      {
+        "meaning": "I'll write it down for you.",
+        "question": false,
+        "line": "เดี๋ยว=dǐao:r เขียน=kǐan:r ให้=hâi:f นะ=ná:h *"
       }
     ]
   },

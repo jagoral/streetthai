@@ -25,7 +25,7 @@
       {
         "id": "at-the-7-eleven",
         "title": "At the 7-Eleven",
-        "phrases": ["have-sunscreen", "no-bag", "paid-already", "receipt-please", "heat-it-up"]
+        "phrases": ["have-sunscreen", "heat-it-up", "no-bag", "paid-already", "receipt-please"]
       },
       {
         "id": "who-is-paying",
@@ -1848,6 +1848,242 @@
       ]
     },
     {
+      "id": "heat-it-up",
+      "status": "generated",
+      "meaning": "Yes, heat it up, please.",
+      "tip": "At the till, listen for ùn mái or wéep mái. Both ask: shall I heat it up?",
+      "lines": {
+        "male": {
+          "thai": "อุ่นด้วยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "ùn",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["heat up", "please"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/shopping/heat-it-up-male-c167155751df.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.46, 0.78],
+              "ends": [0.44, 0.76, 1.1],
+              "length": 1.25
+            }
+          }
+        },
+        "female": {
+          "thai": "อุ่นด้วยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "ùn",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["heat up", "please"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/shopping/heat-it-up-female-41625e9676bf.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.44, 0.74],
+              "ends": [0.44, 0.74, 1.08],
+              "length": 1.33
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Just a moment.",
+          "lines": {
+            "male": {
+              "thai": "รอสักครู่นะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sàk",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "krûu",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["wait", "a short while", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/check-bill-reply-1-male-552096f63755.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.5, 0.76, 1.08, 1.24],
+                  "ends": [0.5, 0.76, 1.08, 1.24, 1.5],
+                  "length": 1.72
+                }
+              }
+            },
+            "female": {
+              "thai": "รอสักครู่นะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sàk",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "krûu",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["wait", "a short while", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/check-bill-reply-1-female-106d79b4b83f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.42, 0.62, 0.88, 1.06],
+                  "ends": [0.42, 0.62, 0.88, 1.04, 1.36],
+                  "length": 1.65
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Do you want a spoon?",
+          "lines": {
+            "male": {
+              "thai": "รับช้อนไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ráp",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chɔ́ɔn",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["take", "spoon", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/shopping/heat-it-up-reply-2-male-cebb4c8c704c.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.3, 0.6, 0.94, 1.12],
+                  "ends": [0.6, 0.94, 1.12, 1.4],
+                  "length": 1.67
+                }
+              }
+            },
+            "female": {
+              "thai": "รับช้อนไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "ráp",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chɔ́ɔn",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["take", "spoon", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/shopping/heat-it-up-reply-2-female-51bf3f6f3c83.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.54, 0.96, 1.16],
+                  "ends": [0.54, 0.96, 1.16, 1.42],
+                  "length": 1.65
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "no-bag",
       "status": "generated",
       "meaning": "I don't want a bag.",
@@ -2548,242 +2784,6 @@
                   "starts": [0.24, 0.46, 0.76, 0.96, 1.12],
                   "ends": [0.46, 0.76, 0.96, 1.12, 1.4],
                   "length": 1.7
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "heat-it-up",
-      "status": "generated",
-      "meaning": "Yes, heat it up, please.",
-      "tip": "At the till, listen for ùn mái or wéep mái. Both ask: shall I heat it up?",
-      "lines": {
-        "male": {
-          "thai": "อุ่นด้วยครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "ùn",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dûai",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["heat up", "please"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/shopping/heat-it-up-male-c167155751df.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.1, 0.46, 0.78],
-              "ends": [0.44, 0.76, 1.1],
-              "length": 1.25
-            }
-          }
-        },
-        "female": {
-          "thai": "อุ่นด้วยค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "ùn",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dûai",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["heat up", "please"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/shopping/heat-it-up-female-41625e9676bf.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.1, 0.44, 0.74],
-              "ends": [0.44, 0.74, 1.08],
-              "length": 1.33
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "Just a moment.",
-          "lines": {
-            "male": {
-              "thai": "รอสักครู่นะครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "rɔɔ",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "sàk",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "krûu",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ná",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["wait", "a short while", "okay?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/check-bill-reply-1-male-552096f63755.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.24, 0.5, 0.76, 1.08, 1.24],
-                  "ends": [0.5, 0.76, 1.08, 1.24, 1.5],
-                  "length": 1.72
-                }
-              }
-            },
-            "female": {
-              "thai": "รอสักครู่นะคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "rɔɔ",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "sàk",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "krûu",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ná",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["wait", "a short while", "okay?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/check-bill-reply-1-female-106d79b4b83f.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.16, 0.42, 0.62, 0.88, 1.06],
-                  "ends": [0.42, 0.62, 0.88, 1.04, 1.36],
-                  "length": 1.65
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "Do you want a spoon?",
-          "lines": {
-            "male": {
-              "thai": "รับช้อนไหมครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "ráp",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "chɔ́ɔn",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["take", "spoon", "or not?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/shopping/heat-it-up-reply-2-male-cebb4c8c704c.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.3, 0.6, 0.94, 1.12],
-                  "ends": [0.6, 0.94, 1.12, 1.4],
-                  "length": 1.67
-                }
-              }
-            },
-            "female": {
-              "thai": "รับช้อนไหมคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "ráp",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "chɔ́ɔn",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["take", "spoon", "or not?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/shopping/heat-it-up-reply-2-female-51bf3f6f3c83.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.22, 0.54, 0.96, 1.16],
-                  "ends": [0.54, 0.96, 1.16, 1.42],
-                  "length": 1.65
                 }
               }
             }

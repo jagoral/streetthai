@@ -29,12 +29,13 @@ import {
  * "Please say that again." on the second day and "I can speak a little Thai." on the fourth. The owner
  * then said yes to "Yes, please.", "Three days." and "Please call the police!": 67 free phrases, and
  * 23 phrases in two of the Topics. On 27 December they moved "Three days." to directly after "I'm here on
- * holiday.", whose answer asks for it, so the third and the fifth day have six new phrases.
+ * holiday.", whose answer asks for it. The same day they said yes to a 68th free phrase, for this one only:
+ * "How do you say … in Thai?", with which a Learner gets new words from the people around them.
  */
 const firstWeek = {
   greetings: [
     ["hello", "my-name-sam", "whats-your-name", "and-you", "thank-you"],
-    ["sorry", "no-worries", "dont-understand", "speak-slowly", "say-that-again"],
+    ["sorry", "no-worries", "dont-understand", "speak-slowly", "say-that-again", "how-do-you-say"],
     ["how-much", "have-this-one", "no-thank-you", "yes-please", "bottle-of-water", "check-bill"],
     ["thats-right", "it-isnt", "ok-can-do", "speak-a-little-thai", "im-off-see-you"],
   ],
@@ -158,7 +159,7 @@ test("only the first three Topics are free", () => {
   ]);
 });
 
-test("the free Topics hold the 67 phrases of the agreed first week, Scene by Scene", () => {
+test("the free Topics hold the 68 phrases of the agreed first week, Scene by Scene", () => {
   const free = topics
     .slice(0, 3)
     .map(({ id, scenes: own }) => [
@@ -166,12 +167,12 @@ test("the free Topics hold the 67 phrases of the agreed first week, Scene by Sce
       own.map((scene) => scene.phrases.map((phrase) => phrase.id)),
     ]);
   expect(Object.fromEntries(free)).toEqual(firstWeek);
-  expect(Object.values(firstWeek).flat(2)).toHaveLength(67);
+  expect(Object.values(firstWeek).flat(2)).toHaveLength(68);
 });
 
-test("a learner needs 31 phrases for the first conversation, six a day at most", () => {
+test("a learner needs 32 phrases for the first conversation, six a day at most", () => {
   const days = [...firstWeek.greetings, ...firstWeek["introducing-yourself"].slice(0, 2)];
-  expect(days.map(({ length }) => length)).toEqual([5, 5, 6, 5, 6, 4]);
+  expect(days.map(({ length }) => length)).toEqual([5, 6, 6, 5, 6, 4]);
 });
 
 test("a fuller version comes after its simple phrase, which is not a fuller version itself", () => {
