@@ -1,4 +1,4 @@
-import type { Syllable, VendorLine } from "@streetthai/content";
+import type { Syllable, VendorLine, Voice } from "@streetthai/content";
 import { expect, test } from "vitest";
 import type { AnswerQuestion } from "../src/features/answer-drill/answer-questions.ts";
 import type { Random } from "../src/lib/shuffled.ts";
@@ -6,7 +6,6 @@ import {
   answersToHear,
   countsOf,
   heardBefore,
-  inVoice,
   keepAsked,
   keepRun,
   keptRun,
@@ -24,14 +23,9 @@ import {
 } from "../src/features/answer-drill/answer-run.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 
-test("the voices take turns, a woman first, and one voice can say all of them", () => {
+test("the voices take turns, a woman first", () => {
   const run = startRun(questions);
   expect(run.questions.map(({ voice }) => voice)).toEqual(["female", "male", "female"]);
-  expect(inVoice(run, "male").questions.map(({ voice }) => voice)).toEqual([
-    "male",
-    "male",
-    "male",
-  ]);
 });
 
 test("each reason for ká is told at its first answer only, and never in a man's voice", () => {
@@ -45,7 +39,7 @@ test("each reason for ká is told at its first answer only, and never in a man's
     ends("c", "nǎi", "ká"),
     ends("d", "ná", "ká"),
   ];
-  const run = inVoice(startRun(asked), "female");
+  const run = saidBy("female", startRun(asked));
   const at = (index: number) => ({ ...run, round: { ...run.round, index } });
   expect([0, 1, 2, 3].map((index) => newHighPoliteReason(at(index)))).toEqual([
     undefined,
@@ -53,7 +47,7 @@ test("each reason for ká is told at its first answer only, and never in a man's
     undefined,
     "after-na",
   ]);
-  expect(newHighPoliteReason(inVoice(at(1), "male"))).toBeUndefined();
+  expect(newHighPoliteReason(saidBy("male", at(1)))).toBeUndefined();
 });
 
 test("a pick stays, and Next opens the answer after it", () => {
@@ -180,4 +174,8 @@ function played(run: AnswerRun, picks: readonly string[]): AnswerRun {
 function reversing(): Random {
   let next = 1;
   return () => (next /= 2);
+}
+
+function saidBy(voice: Voice, run: AnswerRun): AnswerRun {
+  return { ...run, questions: run.questions.map((asked) => ({ ...asked, voice })) };
 }
