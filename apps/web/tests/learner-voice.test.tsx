@@ -170,7 +170,7 @@ test("a dish opened from a menu that was loaded directly plays in the saved voic
   await connection.open();
   await page.getByRole("link", { name: dish.name }).click();
   await expect
-    .element(page.getByRole("button", { name: "kâ", exact: true, pressed: true }))
+    .element(page.getByRole("button", { name: "Women say kâ", pressed: true }))
     .toBeVisible();
   await userEvent.keyboard(" ");
   await expect.poll(() => audio.started).toEqual([dish.sentences.female.clip?.url]);
