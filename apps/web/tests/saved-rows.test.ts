@@ -35,7 +35,7 @@ test("somebody who saved one of the phrases that were cut finds the nearest one"
     "one-more-round",
     "pay-by-card",
     "pay-by-scan",
-    "help-me",
+    "dont-know-this-person",
   ];
   expect([...retiredPhrases.keys()]).toEqual(expect.arrayContaining(cut));
   const all = near.map((id) => ({ id, meaning: id, access: "free" }) as const);

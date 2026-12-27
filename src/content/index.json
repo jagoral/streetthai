@@ -2012,7 +2012,9 @@
             "can-i-order",
             "whats-good",
             "want-to-try-this",
-            "one-pad-thai"
+            "one-pad-thai",
+            "less-oil",
+            "more-vegetables"
           ]
         },
         {
@@ -2132,6 +2134,26 @@
         "tones": {
           "male": "low",
           "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "less-oil",
+        "status": "generated",
+        "meaning": "A bit less oil, please.",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "more-vegetables",
+        "status": "generated",
+        "meaning": "Lots of vegetables, please.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
         },
         "replies": 2
       },
@@ -2298,27 +2320,39 @@
     ],
     "words": [
       {
-        "id": "less-oil",
-        "status": "generated",
-        "meaning": "A bit less oil, please.",
-        "isVoiced": true
-      },
-      {
-        "id": "more-vegetables",
-        "status": "generated",
-        "meaning": "Lots of vegetables, please.",
-        "isVoiced": true
-      },
-      {
         "id": "less-rice",
         "status": "generated",
         "meaning": "A bit less rice, please.",
         "isVoiced": true
       },
       {
+        "id": "fewer-noodles",
+        "status": "generated",
+        "meaning": "Fewer noodles, please.",
+        "isVoiced": true
+      },
+      {
         "id": "no-skin",
         "status": "generated",
         "meaning": "No skin, please.",
+        "isVoiced": true
+      },
+      {
+        "id": "no-fat",
+        "status": "generated",
+        "meaning": "No fat, please.",
+        "isVoiced": true
+      },
+      {
+        "id": "chicken-breast",
+        "status": "generated",
+        "meaning": "Chicken breast, please.",
+        "isVoiced": true
+      },
+      {
+        "id": "no-rice",
+        "status": "generated",
+        "meaning": "No rice, please.",
         "isVoiced": true
       },
       {
@@ -2331,6 +2365,42 @@
         "id": "sauce-on-the-side",
         "status": "generated",
         "meaning": "Sauce on the side, please.",
+        "isVoiced": true
+      },
+      {
+        "id": "more-minced-pork",
+        "status": "generated",
+        "meaning": "More minced pork, please.",
+        "isVoiced": true
+      },
+      {
+        "id": "more-chicken",
+        "status": "generated",
+        "meaning": "More chicken, please.",
+        "isVoiced": true
+      },
+      {
+        "id": "more-crispy-pork",
+        "status": "generated",
+        "meaning": "More crispy pork, please.",
+        "isVoiced": true
+      },
+      {
+        "id": "more-beef",
+        "status": "generated",
+        "meaning": "More beef, please.",
+        "isVoiced": true
+      },
+      {
+        "id": "more-shrimp",
+        "status": "generated",
+        "meaning": "More shrimp, please.",
+        "isVoiced": true
+      },
+      {
+        "id": "boiled-egg",
+        "status": "generated",
+        "meaning": "A boiled egg, please.",
         "isVoiced": true
       },
       {
@@ -7057,7 +7127,12 @@
         {
           "id": "when-it-goes-wrong",
           "title": "Trouble and bad news",
-          "phrases": ["fell-off-scooter", "lost-my-phone", "sorry-for-your-loss"]
+          "phrases": [
+            "fell-off-scooter",
+            "lost-my-phone",
+            "dont-know-this-person",
+            "sorry-for-your-loss"
+          ]
         }
       ],
       "bestKnown": "dont-feel-well",
@@ -7211,6 +7286,16 @@
           "female": "mid"
         },
         "replies": 2
+      },
+      {
+        "id": "dont-know-this-person",
+        "status": "generated",
+        "meaning": "I don't know this person.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 1
       },
       {
         "id": "sorry-for-your-loss",
