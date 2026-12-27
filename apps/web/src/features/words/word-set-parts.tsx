@@ -82,7 +82,7 @@ export function LettersLink({ set }: SetProps) {
   );
 }
 
-export interface HintProps {
+export interface HintProps extends SetProps {
   /** Takes the focus from "Try again", which goes when it is pressed. */
   line: RefObject<HTMLParagraphElement | null>;
   state: SetWords["state"];
@@ -91,9 +91,9 @@ export interface HintProps {
 }
 
 /** What to do with the words. */
-export function Hint({ line, state, hasSound, className }: HintProps) {
+export function Hint({ set, line, state, hasSound, className }: HintProps) {
   return (
-    <p ref={line} role="status" tabIndex={-1} className={cn("text-ui-lead", className)}>
+    <p ref={line} role="status" tabIndex={-1} className={cn("text-ui-lead text-pretty", className)}>
       {state === "loading" ? (
         "Loading the Thai words."
       ) : state === "failed" ? (
@@ -104,7 +104,8 @@ export function Hint({ line, state, hasSound, className }: HintProps) {
       ) : hasSound ? (
         <>
           <span className="pointer-fine:hidden">Tap</span>
-          <span className="hidden pointer-fine:inline">Click</span> a word to hear it.
+          <span className="hidden pointer-fine:inline">Click</span> a word to hear it
+          {hasVerbUses(set.id) && " and to see how it is used"}.
         </>
       ) : (
         "The sound for these words is not ready yet. You can read them now."
