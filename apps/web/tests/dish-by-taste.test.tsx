@@ -1,7 +1,7 @@
 import type { OrderChange } from "@streetthai/content";
 import { orderChangesOf } from "@streetthai/content/order-lines";
 import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { page, userEvent, type Locator } from "vitest/browser";
 import { notEverything, whatTheLinesAre } from "../src/features/food/dish-words.ts";
 import { vowelHelp } from "../src/features/sounds/vowel-help.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
@@ -208,8 +208,9 @@ test("on a laptop a click on another line shows it silently, and ends the one th
 
 test("on a laptop the open line says how to say its one new vowel", async () => {
   await page.viewport(1280, 800);
-  await mountApp("/food/pad-kra-pao", { content: today });
+  await mountApp("/food/pad-kra-pao", { content: { ...today, hasSoundIntro: true } });
   await expect.poll(aboutSounds).toContain(vowelHelp["ʉ"]);
+  await expect.element(waysToSounds()).toHaveAttribute("href", "/sounds#4");
   await changeButton("Fried egg").click();
   await expect.poll(aboutSounds).toContain(vowelHelp["ə"]);
   expect(aboutSounds()).not.toContain(vowelHelp["ʉ"]);
@@ -219,9 +220,10 @@ test("on a laptop the open line says how to say its one new vowel", async () => 
 
 test("on a laptop a line with two new vowels stays without help", async () => {
   await page.viewport(1280, 800);
-  await mountApp("/food/massaman-curry", { content: today });
+  await mountApp("/food/massaman-curry", { content: { ...today, hasSoundIntro: true } });
   await expect.poll(aboutSounds).toContain(whatTheLinesAre);
   for (const help of Object.values(vowelHelp)) expect(aboutSounds()).not.toContain(help);
+  await expect.element(waysToSounds()).toHaveAttribute("href", "/sounds");
 });
 
 test.each([0, 1, 2])(
@@ -412,6 +414,10 @@ test.each([
 
 function added(): string {
   return document.querySelector('[data-slot="added"]')?.textContent.trim() ?? "no line for it";
+}
+
+function waysToSounds(): Locator {
+  return page.getByRole("link", { name: "How to read the sounds" });
 }
 
 /** What stands under the words about their sounds. */
