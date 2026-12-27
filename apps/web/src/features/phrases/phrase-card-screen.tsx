@@ -52,6 +52,8 @@ export interface PhraseCardScreenProps {
   neighbours?: PhraseNeighbours;
   /** The id of the phrase that comes next, also while its card is not loaded. Without it the list ends here. */
   nextId?: string | undefined;
+  /** The card of `nextId`, once it is loaded, where it is not the one that a swipe opens. */
+  following?: PhraseCard | undefined;
   /** Where the phrase stands in its list, which a screen reader hears when another one opens. */
   place?: PhrasePlace | undefined;
   /** Where the phrase stands in its Scene. Without it the page says nothing of a Scene. */
@@ -117,6 +119,7 @@ export function PhraseCardScreen({
   motion,
   neighbours = noNeighbours,
   nextId,
+  following = neighbours.next,
   place,
   scenePlace,
   isDone = false,
@@ -155,7 +158,7 @@ export function PhraseCardScreen({
     slower,
     motion,
     opensWithReply,
-    next: neighbours.next,
+    next: following,
   });
   const large = reply === undefined ? undefined : card.replyVariants[reply];
   const ownPlayback = useClipPlayback({
@@ -170,6 +173,7 @@ export function PhraseCardScreen({
   };
   const back = wayBack({ list, topic, set, simple });
   const isEnd = nextId === undefined && endsDay === undefined;
+  const slides = endsDay === undefined && nextId !== undefined && nextId === neighbours.next?.id;
   const onward = (
     <OnwardKey
       isEnd={isEnd}
@@ -181,11 +185,7 @@ export function PhraseCardScreen({
             ? { ...back.link, resetScroll: false }
             : { to: "/phrases/$id", params: { id: nextId }, search: listSearch(list), state: true }
       }
-      onGo={
-        endsDay !== undefined || neighbours.next === undefined
-          ? undefined
-          : () => swipe.current?.goOn()
-      }
+      onGo={slides ? () => swipe.current?.goOn() : undefined}
       onDone={() => {
         leave();
         if (isEnd) onDone?.();
@@ -275,7 +275,7 @@ export function PhraseCardScreen({
         neighbours={neighbours}
         list={list}
         onOpen={(other) => {
-          if (other.id === nextId) leave();
+          if (other.id === neighbours.next?.id) leave();
           onOpen(other);
         }}
         onLeave={() => {

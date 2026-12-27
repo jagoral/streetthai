@@ -79,7 +79,12 @@ function EarlierOnPhone() {
             return;
           }
           const params = { id: next.phrase.id };
-          void navigate({ to: "/phrases/$id", params, state: { dayEnd }, replace: true });
+          void navigate({
+            to: "/phrases/$id",
+            params,
+            state: { dayEnd, skipsDone: !next.isRepeat },
+            replace: true,
+          });
         }}
       />
       <AskPoliteWord />

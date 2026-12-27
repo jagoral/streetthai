@@ -65,6 +65,7 @@ export function DayDoneScreen({ day: { topic, scene, next }, voice, onOpenScene 
         <Link
           to="/phrases/$id"
           params={{ id: next.id }}
+          state={{ skipsDone: true }}
           viewTransition={carryChange}
           className="flex min-h-16 shrink-0 touch-control items-center justify-center rounded-full bg-card px-5 py-3 short:py-1.5 text-center text-ui-lead font-medium text-balance text-card-foreground transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100 sideways:mt-3 sideways:min-h-12"
         >

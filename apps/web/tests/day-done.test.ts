@@ -1,11 +1,18 @@
+import {
+  createContentCatalog,
+  libraryFrom,
+  type ContentCatalog,
+  type PhraseAccess,
+} from "@streetthai/content";
 import { expect, test } from "vitest";
 import { doneDay, endOfDay } from "../src/features/old-lines/day-done.ts";
 import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
 import { offerFrom, offerToday } from "../src/features/old-lines/offer.ts";
 import { oldLines } from "../src/features/old-lines/old-lines.ts";
-import { nextOnHome } from "../src/features/topics/next-phrase.ts";
+import { untilOf } from "../src/features/old-lines/end-of-day.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { course, oldPhrasesCatalog as content } from "./old-phrases-library.ts";
+import { topicOf } from "./topic-library.ts";
 
 const [breakfast, snack] = [course.slice(0, 5), course.slice(5, 10)];
 
@@ -131,7 +138,7 @@ test("with few old phrases the last new one ends the day, before it is heard and
   phone.leaveOld();
   const until = breakfast.at(-1);
   expect(phone.end()).toEqual({ until, left: 0 });
-  phone.meet(...breakfast.slice(3));
+  phone.meet(...breakfast.slice(2));
   expect(phone.end()).toEqual({ until, left: 0 });
   expect(phone.done()).toMatchObject({ scene: { id: "breakfast" } });
   phone.openPage(snack[0] ?? "");
@@ -165,11 +172,118 @@ test("the last new phrase ends nothing on the first day, and nothing where no ne
   expect(last.end()).toBeUndefined();
 });
 
-/** A phone on the second day of somebody who learned only three phrases on the first one. */
+const pay = ["how-much", "takeaway", "pay-cash"];
+const way = ["learning-thai", "dont-understand", "speak-slowly"];
+
+test.each([
+  ["last", [...pay, "pay-by-card"]],
+  ["first", ["pay-by-card", ...pay]],
+  ["in the middle", ["how-much", "pay-by-card", "takeaway", "pay-cash"]],
+])("a phrase that a release adds %s to a finished Scene is not a whole day", (_, scene) => {
+  const phone = dayAfterLearning(pay, library({ pay, way }));
+  phone.release(library({ pay: scene, way }));
+  phone.open();
+  phone.hearOld();
+  phone.meet("pay-by-card");
+  expect(phone.done()).toBeUndefined();
+  phone.meet(...way.slice(0, -1));
+  expect(phone.end()).toBeUndefined();
+  expect(phone.done()).toBeUndefined();
+});
+
+test("it ends with the last phrase of the next Scene, before a third one", () => {
+  const third = ["use-meter", "turn-left-here", "stop-here"];
+  const phone = dayAfterLearning(pay, library({ pay, way, third }));
+  phone.release(library({ pay: [...pay, "pay-by-card"], way, third }));
+  phone.open();
+  phone.hearOld();
+  expect(phone.end()).toEqual({ until: "speak-slowly", left: 0 });
+  phone.meet("pay-by-card", ...way);
+  expect(phone.done()).toMatchObject({ scene: { id: "way" }, next: { name: "The Scene third" } });
+});
+
+test("a release in the middle of the day changes nothing about this day", () => {
+  const phone = dayAfterLearning(pay, library({ pay, way }));
+  phone.open();
+  expect(phone.until()).toBe("speak-slowly");
+  phone.hearOld();
+  phone.meet(...way.slice(0, 1));
+  phone.release(library({ pay: [...pay, "pay-by-card"], way, third: ["stop-here"] }));
+  phone.reload();
+  phone.open();
+  expect(phone.until()).toBe("speak-slowly");
+});
+
+test("the next Scene may be in another free Topic, but never in one behind the Pass", () => {
+  const added = { pay: [...pay, "pay-by-card"] };
+  const inFree = dayAfterLearning(pay, library({ pay }, { access: "free", scenes: { way } }));
+  inFree.release(library(added, { access: "free", scenes: { way } }));
+  inFree.open();
+  expect(inFree.until()).toBe("speak-slowly");
+
+  const locked = library(added, { access: "pass", scenes: { way } });
+  const inPass = dayAfterLearning(pay, library({ pay }, { access: "pass", scenes: { way } }));
+  inPass.release(locked);
+  inPass.open();
+  expect(inPass.until()).toBe("pay-by-card");
+
+  const withPass = dayAfterLearning(pay, library({ pay }, { access: "pass", scenes: { way } }));
+  withPass.release(locked);
+  withPass.buyPass();
+  withPass.open();
+  expect(withPass.until()).toBe("speak-slowly");
+});
+
+test("a day whose last phrase a release moves behind the Pass does not say that it is done", () => {
+  const phone = dayAfterLearning(pay, library({ pay, way }));
+  phone.open();
+  phone.hearOld();
+  phone.meet(...way);
+  phone.release(
+    library(
+      { pay, way: way.slice(0, 2), third: ["stop-here"] },
+      { access: "pass", scenes: { more: way.slice(2) } },
+    ),
+  );
+  expect(phone.end()).toBeUndefined();
+  expect(phone.done()).toBeUndefined();
+});
+
+test("three new phrases of a begun Scene are enough for a day, and so is a whole short one", () => {
+  const phone = dayAfterLearning(snack.slice(0, 2), library({ snack, way }));
+  phone.open();
+  expect(phone.until()).toBe(snack.at(-1));
+  const short = dayAfterLearning(pay, library({ pay, short: ["stop-here"], way }));
+  short.open();
+  expect(short.until()).toBe("stop-here");
+});
+
+function dayAfterLearning(ids: readonly string[], catalog: ContentCatalog) {
+  const phone = device(catalog);
+  phone.open();
+  phone.meet(...ids);
+  phone.at(24 + 9);
+  return phone;
+}
+
+type Scenes = Readonly<Record<string, readonly string[]>>;
+
+interface OtherTopic {
+  access: PhraseAccess;
+  scenes: Scenes;
+}
+
+function library(scenes: Scenes, other?: OtherTopic): ContentCatalog {
+  const packs = [topicOf({ id: "first-days", access: "free", scenes })];
+  if (other !== undefined) packs.push(topicOf({ id: "getting-around", ...other }));
+  return createContentCatalog("internal", libraryFrom(packs));
+}
+
+/** A phone on the second day of somebody who learned only two phrases on the first one. */
 function shortDay() {
   const phone = device();
   phone.open();
-  phone.meet(...breakfast.slice(0, 3));
+  phone.meet(...breakfast.slice(0, 2));
   phone.at(24 + 9);
   phone.open();
   return phone;
@@ -193,14 +307,16 @@ function doneToday() {
   return phone;
 }
 
-function device() {
+/** The library can change while the phone is used, as after a release. */
+function device(first: ContentCatalog = content) {
+  let catalog = first;
   const kept = new Map<string, string>();
   const storage = {
     getItem: (key: string) => kept.get(key) ?? null,
     setItem: (key: string, value: string) => void kept.set(key, value),
   };
-  let first = 5;
-  let time = new Date(2026, 0, first, 9);
+  let firstDay = 5;
+  let time = new Date(2026, 0, firstDay, 9);
   const create = () => {
     const metDays = createMetDaysStore(() => storage, { now: () => time });
     return { metDays, places: createPlaceStore(() => storage, metDays) };
@@ -210,14 +326,23 @@ function device() {
     const offer = metDays.offer();
     if (offer !== undefined) metDays.keepOffer({ ...offer, passed: ids });
   };
+  let hasPaidAccess = false;
+  const source = () => ({ content: catalog, metDays, places: places.read(), hasPaidAccess });
   return {
+    release(next: ContentCatalog) {
+      catalog = next;
+    },
+    buyPass() {
+      hasPaidAccess = true;
+    },
+    until: () => metDays.offer()?.until,
     /** The clock of the phone shows this hour, counted from the start of its day. */
     at(hour: number, minute = 0) {
-      time = new Date(2026, 0, first, hour, minute);
+      time = new Date(2026, 0, firstDay, hour, minute);
     },
     /** Counts the hours from the day of now on. */
     startOver() {
-      first = time.getDate();
+      firstDay = time.getDate();
     },
     reload() {
       ({ metDays, places } = create());
@@ -225,9 +350,9 @@ function device() {
     /** What Home does when it opens: it chooses the old phrases of a new day. */
     open() {
       if (offerToday(metDays) !== undefined) return;
-      const { due } = oldLines({ content, metDays, places: places.read(), hasPaidAccess: false });
+      const { due } = oldLines({ ...source(), hasPaidAccess });
       const offer = offerFrom(due, metDays.missed(), metDays.today());
-      const until = nextOnHome(content.topics, places.read(), false)?.scene.phrases.at(-1)?.id;
+      const until = untilOf(catalog.topics, places.read(), hasPaidAccess);
       if (offer.lines.length > 0) metDays.keepOffer({ ...offer, until });
     },
     meet(...ids: readonly string[]) {
@@ -243,7 +368,7 @@ function device() {
     leaveOld(...others: readonly string[]) {
       passed([...others, ...(metDays.offer()?.lines ?? [])]);
     },
-    end: () => endOfDay({ content, metDays, places: places.read(), hasPaidAccess: false }),
-    done: () => doneDay({ content, metDays, places: places.read(), hasPaidAccess: false }),
+    end: () => endOfDay(source()),
+    done: () => doneDay(source()),
   };
 }
