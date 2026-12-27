@@ -1,5 +1,6 @@
 import { Dialog } from "@base-ui/react/dialog";
 import type { Voice } from "@streetthai/content";
+import { lineWidth, phraseSizes } from "@streetthai/ui";
 import { useRef, useState, type ComponentType, type KeyboardEvent } from "react";
 import type { AudioPlayer } from "../../../audio/audio-player.ts";
 import { useClipPlayback } from "../../../audio/use-clip-playback.ts";
@@ -50,6 +51,7 @@ export function WordStage({
   if (at !== undefined && at.index !== shown) setShown(at.index);
   const card = cards[shown];
   const drawing = card === undefined ? undefined : pictures.drawings[card.id];
+  const widest = Math.max(...cards.map(({ lines }) => lineWidth(lines[voice].syllables)));
   const hasClip = ({ lines }: RowCard) => lines[voice].clip !== undefined;
   const before = cards.findLastIndex((one, index) => index < shown && hasClip(one));
   const after = cards.findIndex((one, index) => index > shown && hasClip(one));
@@ -90,6 +92,7 @@ export function WordStage({
             <StageWord
               key={card.id}
               card={card}
+              widest={widest}
               drawing={drawing}
               step={at?.step}
               turn={state.turn}
@@ -123,6 +126,8 @@ export function WordStage({
 
 interface StageWordProps extends Pick<WordStageProps, "voice" | "audio" | "motion"> {
   card: RowCard;
+  /** The width of the longest word of the set, in em. All words take the size at which that one fits. */
+  widest: number;
   drawing: ComponentType;
   step: PlayAllPlace["step"] | undefined;
   turn: number;
@@ -133,6 +138,7 @@ interface StageWordProps extends Pick<WordStageProps, "voice" | "audio" | "motio
 
 function StageWord({
   card: { id, meaning, lines },
+  widest,
   drawing,
   step,
   turn,
@@ -159,6 +165,7 @@ function StageWord({
   const ride = useBallRide({ playback, line, motion });
   const state = usePictureStep({ playback, isWaiting: step === "arriving", heard, motion });
   const isTurn = step === "turn";
+  const isLarge = widest * phraseSizes.phrase.word <= window.innerWidth - sidePadding;
   return (
     <button
       type="button"
@@ -174,7 +181,7 @@ function StageWord({
         <span className="text-ui-xl font-medium text-balance">{meaning}</span>
         <ToneSyllables
           syllables={line.syllables}
-          size="phrase"
+          size={isLarge ? "phrase" : "long"}
           rows={1}
           ride={ride}
           ring={isTurn}
@@ -192,6 +199,8 @@ function StageWord({
     </button>
   );
 }
+
+const sidePadding = 48;
 
 interface StepButtonProps {
   label: string;

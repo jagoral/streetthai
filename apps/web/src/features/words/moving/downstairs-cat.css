@@ -1,0 +1,34 @@
+[data-picture="word-downstairs"] {
+  --x0: 50px;
+  --y0: -43px;
+  --x1: 122px;
+  --y1: -4px;
+  --up1: -40px;
+  --x2: 122px;
+  --y2: -4px;
+  --up2: -6px;
+
+  [data-step="2"] .cat-arm-right {
+    transform: rotate(-140deg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-step="1"]:not([data-next]) .place-cat {
+      animation: downstairs-climb 1100ms linear var(--voice-at) backwards;
+    }
+  }
+}
+
+@keyframes downstairs-climb {
+  from {
+    transform: translate(50px, -43px);
+  }
+
+  25% {
+    transform: translate(74px, -43px);
+  }
+
+  75% {
+    transform: translate(108px, -4px);
+  }
+}
