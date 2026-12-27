@@ -125,7 +125,7 @@
             "A word-for-word translation goes wrong here.",
             "The wrong register can offend or mislead here.",
             "How locals use it: Most people put the other person's nickname or a family word where English says \"you\".",
-            "From an earlier review: Keep the line, the Word Meanings and the first reply. The second reply is maa jàak and Chiang Mai, with the same Thai as the first reply of the card 'Where are you from?', because the learner has met maa jàak and not bpen kon. The tip, in exactly these words: Pîi, older brother or sister, is a polite, friendly “you”, also when you do not know somebody's age. With a friend, use the nickname."
+            "From an earlier review: Keep the line, the Word Meanings and the first reply. The second reply is maa jàak and Chiang Mai, with the same Thai as the first reply of the card 'Where are you from?', because the learner has met maa jàak and not bpen kon. The tip, in exactly these words: Here lɛ́ɛo means and, not already. Pîi, older brother or sister, is a warm “you” for someone a bit older than you. Not sure? Say kun, polite to most adults."
           ]
         },
         {
@@ -261,9 +261,9 @@
             "The line means: I'll have this one.",
             "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: This one, right?",
-            "They may reply: Twenty baht.",
+            "They may reply: It's a bit spicy, OK?",
             "A word-for-word translation goes wrong here.",
-            "From an earlier review: Keep the line and the Word Meanings and both replies. The tip, in exactly these words: If they repeat it to check, say châi, that's right. For two plates, add sɔ̌ɔng, two, and jaan, plate, after níi."
+            "From an earlier review: Keep the line and the Word Meanings and both replies. The tip, in exactly these words: If they repeat it to check, say châi, that's right. If spicy food is not for you, say mâi dâai, I can't. Dâai means you can eat it."
           ]
         },
         {
@@ -541,10 +541,10 @@
           "notes": [
             "The line means: I'm from the UK.",
             "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
-            "They may reply: You live here, right?",
+            "They may reply: What's your name?",
             "They may reply: I'm from Chiang Mai.",
             "What a Learner swaps in: your country, from the Countries Word Set",
-            "From an earlier review: Keep the line, the Word Meanings, the tip and both replies, and only change their order. The first reply is now 'You live here, right?', which the next card answers. The second is the first reply of the card 'Where are you from?', so two cards in a row do not open with the same answer."
+            "From an earlier review: Keep the line, the Word Meanings and the tip. The first reply is the reply 'What's your name?' of the card 'Sorry, what?', word for word, because the learner knows the answer from the first day. The second is the first reply of the card 'Where are you from?', so two cards in a row do not open with the same answer."
           ]
         },
         {
@@ -2004,7 +2004,7 @@
           "intent": "Say that the same is true for you, for feelings and wishes: hungry, tired, wanting to go. Ordering the same dish takes another line.",
           "sentence": "statement",
           "replies": 0,
-          "cue": "Nat says, \"I'm hungry.\"",
+          "cue": "Nat says, “I'm hungry.”",
           "notes": [
             "The line means: Me too!",
             "Said to: A Thai friend, such as Nat. Address: Their nickname.",
@@ -13379,7 +13379,7 @@
           "intent": "Say \"near\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level."
+            "Listen for the tone: glâi, near, goes up a little, then falls; glai, far, stays level."
           ]
         },
         {
@@ -13389,7 +13389,7 @@
           "intent": "Say \"far\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level."
+            "Listen for the tone: glâi, near, goes up a little, then falls; glai, far, stays level."
           ]
         },
         {
@@ -13399,7 +13399,7 @@
           "intent": "Say \"cheap\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level."
+            "Listen for the tone: glâi, near, goes up a little, then falls; glai, far, stays level."
           ]
         },
         {
@@ -13409,7 +13409,7 @@
           "intent": "Say \"expensive\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level."
+            "Listen for the tone: glâi, near, goes up a little, then falls; glai, far, stays level."
           ]
         },
         {
@@ -13419,7 +13419,7 @@
           "intent": "Say \"quiet\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level."
+            "Listen for the tone: glâi, near, goes up a little, then falls; glai, far, stays level."
           ]
         },
         {
@@ -13429,7 +13429,7 @@
           "intent": "Say \"noisy\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level."
+            "Listen for the tone: glâi, near, goes up a little, then falls; glai, far, stays level."
           ]
         },
         {
@@ -13439,7 +13439,7 @@
           "intent": "Say \"the same (as each other)\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level."
+            "Listen for the tone: glâi, near, goes up a little, then falls; glai, far, stays level."
           ]
         },
         {
@@ -13449,33 +13449,33 @@
           "intent": "Say \"different (from each other)\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level."
+            "Listen for the tone: glâi, near, goes up a little, then falls; glai, far, stays level."
           ]
         },
         {
           "kind": "word",
           "id": "word-is-strong",
           "situation": "The Word Set \"Near, cheap, quiet, strong\"",
-          "intent": "Say \"strong (a person)\" on its own.",
+          "intent": "Say \"strong; healthy (a person)\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level."
+            "Listen for the tone: glâi, near, goes up a little, then falls; glai, far, stays level."
           ]
         },
         {
           "kind": "word",
           "id": "word-is-weak",
           "situation": "The Word Set \"Near, cheap, quiet, strong\"",
-          "intent": "Say \"weak (a person)\" on its own.",
+          "intent": "Say \"weak; frail (a person)\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level."
+            "Listen for the tone: glâi, near, goes up a little, then falls; glai, far, stays level."
           ]
         }
       ],
       "buildUps": [],
       "wordSet": {
-        "note": "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level.",
+        "note": "Listen for the tone: glâi, near, goes up a little, then falls; glai, far, stays level.",
         "endsOn": "bit-expensive"
       }
     },

@@ -155,7 +155,7 @@ export const reactions: MapTopic = {
           verbs: [],
           warnings: [],
           replies: [],
-          cue: 'Nat says, "I\'m hungry."',
+          cue: "Nat says, “I'm hungry.”",
         },
         {
           id: "up-to-you",
