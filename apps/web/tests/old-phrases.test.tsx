@@ -11,7 +11,7 @@ import {
   oldPhrasesCatalog as content,
   warningCatalog,
 } from "./old-phrases-library.ts";
-import { boxOf, expectNoHorizontalOverflow, expectTargets } from "./screen-checks.ts";
+import { boxOf, expectNoHorizontalOverflow, expectTargets, pressButton } from "./screen-checks.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
 
 useAppPage("old-phrases", [320, 640]);
@@ -50,7 +50,8 @@ test("Continue leads through four of them, and then to the first new phrase", as
     expect(boxOf(firstStroke())).toEqual(before);
     await page.getByRole("button", { name: index < 3 ? "Next phrase" : "New phrases" }).click();
   }
-  await expect.poll(app.address).toBe(`/phrases/${next}`);
+  await expect.element(title()).toHaveTextContent(meaningOf(next));
+  expect(app.address()).toBe(`/phrases/${next}`);
   await app.router.navigate({ to: "/" });
   await expect.element(page.getByRole("link", { name: /^Continue: / })).toBeVisible();
   await expect
@@ -60,7 +61,7 @@ test("Continue leads through four of them, and then to the first new phrase", as
 
 test("somebody who has never chosen a polite word is asked over the first old phrase", async () => {
   const app = await openHome(met, 1, met, true);
-  await wayOn().click();
+  await pressButton(wayOn());
   const question = page.getByRole("dialog", { name: "Choose your polite word" });
   await expect.element(question).toBeVisible();
   await question.getByRole("button").first().click();
@@ -71,15 +72,16 @@ test("somebody who has never chosen a polite word is asked over the first old ph
 
 test("New phrases leaves them for the rest of the day, and Back goes on where the Learner was", async () => {
   const app = await openHome();
-  await wayOn().click();
+  await pressButton(wayOn());
   await page.getByRole("button", { name: "Next phrase" }).click();
   await expect.element(title()).toHaveTextContent(meaningOf(met[1]));
   await page.getByRole("link", { name: "Back to Home" }).click();
-  await wayOn().click();
+  await pressButton(wayOn());
   await expect.element(title()).toHaveTextContent(meaningOf(met[1]));
   await expect.element(trail(2, 4)).toBeInTheDocument();
   await page.getByRole("button", { name: "New phrases" }).click();
-  await expect.poll(app.address).toBe(`/phrases/${next}`);
+  await expect.element(title()).toHaveTextContent(meaningOf(next));
+  expect(app.address()).toBe(`/phrases/${next}`);
   await app.router.navigate({ to: "/earlier" });
   await expect.poll(app.address).toBe("/");
 });
@@ -99,7 +101,7 @@ test("after the last new phrase of the Scene Next leads to the other two, and th
   await expect.element(title()).toHaveTextContent(meaningOf(met[4]));
   await expect.element(trail(1, 2)).toBeInTheDocument();
   await expect.element(page.getByRole("button", { name: "Finish" })).toBeVisible();
-  await page.getByRole("button", { name: "Next phrase" }).click();
+  await pressButton(page.getByRole("button", { name: "Next phrase" }));
   await expect.element(title()).toHaveTextContent(meaningOf(met[5]));
   await page.getByRole("button", { name: "Finish" }).click();
   await expect.poll(app.address).toBe("/");
@@ -178,10 +180,11 @@ test("Finish over the first of the two leaves both, and no old phrase comes any 
   await goToTheLastNewOne(app);
   await page.getByRole("link", { name: "Next phrase" }).click();
   await expect.element(trail(1, 2)).toBeInTheDocument();
-  await page.getByRole("button", { name: "Finish" }).click();
+  await pressButton(page.getByRole("button", { name: "Finish" }));
   await expect.poll(app.address).toBe("/");
-  await page.getByRole("link", { name: "Go on to “The Scene way”" }).click();
-  await expect.poll(app.address).toBe(`/phrases/${nextScene}`);
+  await pressButton(page.getByRole("link", { name: "Go on to “The Scene way”" }));
+  await expect.element(title()).toHaveTextContent(meaningOf(nextScene));
+  expect(app.address()).toBe(`/phrases/${nextScene}`);
   await app.router.navigate({ to: "/" });
   await expect.element(page.getByRole("link", { name: /^Continue: / })).toBeVisible();
   await expect.element(page.getByText(/come first/)).not.toBeInTheDocument();
@@ -190,11 +193,11 @@ test("Finish over the first of the two leaves both, and no old phrase comes any 
 test("where the Topic ends too, the end of the day leads to the next new Topic", async () => {
   const following = content.topics[1];
   const app = await openHome(course.slice(0, -3));
-  await wayOn().click();
-  await page.getByRole("button", { name: "New phrases" }).click();
+  await pressButton(wayOn());
+  await pressButton(page.getByRole("button", { name: "New phrases" }));
   await goTo(app, course.at(-1));
-  await page.getByRole("link", { name: "Next phrase" }).click();
-  await page.getByRole("button", { name: "Finish" }).click();
+  await pressButton(page.getByRole("link", { name: "Next phrase" }));
+  await pressButton(page.getByRole("button", { name: "Finish" }));
   await page.getByRole("link", { name: `Go on to “${following?.title}”` }).click();
   await expect.poll(app.address).toBe(`/phrases/${following?.scenes[0]?.phrases[0]?.id}`);
 });
@@ -230,10 +233,10 @@ test("from Home Next passes over what is done, and the line under the phrase nam
   await expect.element(title()).toHaveTextContent(meaningOf(course[5]));
   await expect.poll(endLines).toContain("“The Scene snack” ends here. Next: “The Scene way”");
   await hear(app);
-  await page.getByRole("link", { name: "Next phrase" }).click();
+  await pressButton(page.getByRole("link", { name: "Next phrase" }));
   await expect.poll(app.address).toBe(`/phrases/${course[10]}`);
   await expect.element(title()).toHaveTextContent(meaningOf(course[10]));
-  await page.getByRole("link", { name: "Next phrase" }).click();
+  await pressButton(page.getByRole("link", { name: "Next phrase" }));
   await expect.poll(app.address).toBe(`/phrases/${course[11]}`);
 });
 
@@ -241,7 +244,7 @@ test("opened from the list, the same phrase leads on in the order of the list", 
   const app = await openHome(gap, 0);
   await app.router.navigate({ to: "/phrases/$id", params: { id: course[5] ?? "" } });
   await expect.element(page.getByText("“The Scene snack” begins here.").first()).toBeVisible();
-  await page.getByRole("link", { name: "Next phrase" }).click();
+  await pressButton(page.getByRole("link", { name: "Next phrase" }));
   await expect.poll(app.address).toBe(`/phrases/${course[6]}`);
 });
 
@@ -250,7 +253,7 @@ test("where nothing new is left in the Topic, Next is Done and leads to its list
     course.filter((id) => id !== course[5]),
     0,
   );
-  await page.getByRole("link", { name: /^Continue: / }).click();
+  await pressButton(page.getByRole("link", { name: /^Continue: / }));
   await expect.element(page.getByText("“The Topic first-days” ends here.").first()).toBeVisible();
   await page.getByRole("link", { name: "Done", exact: true }).click();
   await expect.poll(app.address).toBe("/topics/first-days");
@@ -261,7 +264,7 @@ test("somebody who repeats everything goes through all of it", async () => {
   const app = await openHome(all, 0);
   await page.getByRole("link", { name: /^Repeat: / }).click();
   const from = app.address();
-  await page.getByRole("link", { name: "Next phrase" }).click();
+  await pressButton(page.getByRole("link", { name: "Next phrase" }));
   const at = all.indexOf(from.replace("/phrases/", ""));
   await expect.poll(app.address).toBe(`/phrases/${all[at + 1]}`);
 });
@@ -269,12 +272,12 @@ test("somebody who repeats everything goes through all of it", async () => {
 test("somebody who hears every old phrase again and the new ones sees that the day is done, also after a visit elsewhere", async () => {
   const old = course.slice(0, 2);
   const app = await openHome(old);
-  await wayOn().click();
+  await pressButton(wayOn());
   await hear(app);
-  await page.getByRole("button", { name: "Next phrase" }).click();
+  await pressButton(page.getByRole("button", { name: "Next phrase" }));
   await expect.element(title()).toHaveTextContent(meaningOf(old[1]));
   await hear(app);
-  await page.getByRole("button", { name: "New phrases" }).click();
+  await pressButton(page.getByRole("button", { name: "New phrases" }));
   for (const id of course.slice(2, 5)) {
     await expect.element(title()).toHaveTextContent(meaningOf(id));
     await hear(app);
@@ -289,7 +292,7 @@ test("somebody who hears every old phrase again and the new ones sees that the d
 
 test("on the first day the last phrase of a Scene leads on as always", async () => {
   const app = await openHome(met, 0);
-  await page.getByRole("link", { name: /^Continue: / }).click();
+  await pressButton(page.getByRole("link", { name: /^Continue: / }));
   await goToTheLastNewOne(app);
   await expect.element(page.getByRole("link", { name: "Next phrase" })).toBeVisible();
   await expect.element(page.getByRole("link", { name: "Finish" })).not.toBeInTheDocument();
@@ -312,7 +315,7 @@ test("the Scene of the day leads to its phrases in the list of the Topic", async
 
 test("one that the Learner did not remember is kept, also when they say so before the sound ends", async () => {
   const app = await openHome();
-  await wayOn().click();
+  await pressButton(wayOn());
   await page.getByRole("button", { name: "Play your line" }).click();
   await expect.poll(() => app.audio.started).toHaveLength(1);
   app.audio.setClipTime({ position: 0.4, length: 1 });
@@ -326,14 +329,14 @@ test("one that the Learner did not remember is kept, also when they say so befor
 test("the bookmark in the header saves an old phrase, and the next one is not saved", async () => {
   const app = await openHome();
   app.clock.hold();
-  await wayOn().click();
+  await pressButton(wayOn());
   const save = page.getByRole("button", { name: "Save phrase" });
   await save.click();
   await expect.element(save).toHaveAttribute("aria-pressed", "true");
   await expect.element(page.getByText("Saved on this device")).toBeVisible();
   await expect.poll(app.stored).toEqual([met[0]]);
   expectNoHorizontalOverflow(only("main > header"));
-  await page.getByRole("button", { name: "Next phrase" }).click();
+  await pressButton(page.getByRole("button", { name: "Next phrase" }));
   await expect.element(save).toHaveAttribute("aria-pressed", "false");
   await expect.element(trail(2, 4)).toBeVisible();
 });
@@ -341,7 +344,7 @@ test("the bookmark in the header saves an old phrase, and the next one is not sa
 test("the warning of a phrase stands on its page before Play and after it", async () => {
   const { id = "" } = warningCatalog.phrases[0] ?? {};
   const app = await openHome([id, ...met.slice(1)], 1, undefined, false, warningCatalog);
-  await wayOn().click();
+  await pressButton(wayOn());
   const warning = page.getByText("Only for real danger", { exact: true });
   await expect.element(warning).toBeVisible();
   const before = boxOf(warning.element());
@@ -352,16 +355,16 @@ test("the warning of a phrase stands on its page before Play and after it", asyn
 
 test("two old phrases are two strokes, and one is said in the singular", async () => {
   await openHome(met.slice(0, 2));
-  await wayOn().click();
+  await pressButton(wayOn());
   await expect.element(trail(1, 2)).toBeInTheDocument();
-  await page.getByRole("button", { name: "Next phrase" }).click();
-  await page.getByRole("link", { name: "Back to Home" }).click();
+  await pressButton(page.getByRole("button", { name: "Next phrase" }));
+  await pressButton(page.getByRole("link", { name: "Back to Home" }));
   await expect.element(page.getByText("A phrase from an earlier day comes first")).toBeVisible();
 });
 
 test("the page fits a small phone, and with text twice as large nothing stands outside of it", async () => {
   await openHome();
-  await wayOn().click();
+  await pressButton(wayOn());
   await expect.element(title()).toBeVisible();
   await expect.poll(() => document.querySelector('[data-slot="tone-syllables"]')).not.toBeNull();
   expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(640);
@@ -384,8 +387,8 @@ function endLines(): string[] {
 }
 
 async function leaveFirstPart() {
-  await wayOn().click();
-  await page.getByRole("button", { name: "New phrases" }).click();
+  await pressButton(wayOn());
+  await pressButton(page.getByRole("button", { name: "New phrases" }));
   await expect.element(title()).toHaveTextContent(meaningOf(next));
 }
 
@@ -399,10 +402,10 @@ function expectDoneFits() {
 async function finishTheDay(app: MountedApp) {
   await leaveFirstPart();
   await goToTheLastNewOne(app);
-  await page.getByRole("link", { name: "Next phrase" }).click();
+  await pressButton(page.getByRole("link", { name: "Next phrase" }));
   await expect.poll(app.address).toBe("/earlier");
-  await page.getByRole("button", { name: "Next phrase" }).click();
-  await page.getByRole("button", { name: "Finish" }).click();
+  await pressButton(page.getByRole("button", { name: "Next phrase" }));
+  await pressButton(page.getByRole("button", { name: "Finish" }));
   await expect.poll(app.address).toBe("/");
 }
 
@@ -413,7 +416,7 @@ function goToTheLastNewOne(app: MountedApp) {
 async function goTo(app: MountedApp, id: string | undefined) {
   while (app.address() !== `/phrases/${id}`) {
     const from = app.address();
-    await page.getByRole("link", { name: "Next phrase" }).click();
+    await pressButton(page.getByRole("link", { name: "Next phrase" }));
     await expect.poll(app.address).not.toBe(from);
   }
   await expect.element(title()).toHaveTextContent(meaningOf(id));
@@ -457,7 +460,7 @@ function dayOf(daysAgo: number): string {
 
 async function hear({ audio }: MountedApp) {
   const before = audio.started.length;
-  await page.getByRole("button", { name: "Play your line" }).click();
+  await pressButton(page.getByRole("button", { name: "Play your line" }));
   await expect.poll(() => audio.started.length).toBe(before + 1);
   audio.setClipTime({ position: 0.4, length: 1 });
   await twoFrames();
