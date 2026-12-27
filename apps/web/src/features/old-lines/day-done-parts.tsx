@@ -34,7 +34,7 @@ export function DayDoneScreen({ day: { topic, scene, next }, voice }: DayDonePro
             className="size-[80px] rounded-[20px] sideways:size-[56px] sideways:rounded-[16px] tall:size-[112px] tall:rounded-[28px]"
           />
           <div className="min-w-[min(100%,10rem)] flex-1">
-            <p className="text-ui-lead text-muted-foreground">{topic.title}</p>
+            <p className="text-ui-lead text-muted-foreground short:hidden">{topic.title}</p>
             <h2 id="day-done" className="mt-0.5 text-ui-scene text-balance wrap-anywhere">
               {title}
             </h2>
@@ -42,7 +42,7 @@ export function DayDoneScreen({ day: { topic, scene, next }, voice }: DayDonePro
         </div>
         <p className="shrink-0 pt-3 text-ui-lead text-pretty tall:pt-5">{text}</p>
         <LearnedToday scene={scene} className="pt-3 text-ui-sm tall:pt-5" />
-        <div data-slot="day-path" className="flex flex-1 flex-col pb-4 sideways:hidden">
+        <div data-slot="day-path" className="flex flex-1 flex-col pb-4 short:pb-2 sideways:hidden">
           <ScenePath
             scene={scene}
             voice={voice}
@@ -56,7 +56,7 @@ export function DayDoneScreen({ day: { topic, scene, next }, voice }: DayDonePro
           to="/phrases/$id"
           params={{ id: next.id }}
           viewTransition={carryChange}
-          className="flex min-h-16 shrink-0 touch-control items-center justify-center rounded-full bg-card px-5 py-3 text-center text-ui-lead font-medium text-balance text-card-foreground transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100 sideways:mt-3 sideways:min-h-12"
+          className="flex min-h-16 shrink-0 touch-control items-center justify-center rounded-full bg-card px-5 py-3 short:py-1.5 text-center text-ui-lead font-medium text-balance text-card-foreground transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100 sideways:mt-3 sideways:min-h-12"
         >
           {wayOnTo(next.name)}
         </Link>
