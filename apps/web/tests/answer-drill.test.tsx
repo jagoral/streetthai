@@ -119,7 +119,7 @@ test("a right pick shows the words with their meanings, and Next plays the next 
   expect(mainOf().querySelectorAll(spoken).length).toBeGreaterThan(0);
   expect(audio.started).toHaveLength(1);
 
-  await next().click();
+  await pressButton(next());
   await expect.element(page.getByText("2 of 6")).toBeVisible();
   await expect.element(page.getByRole("group", { name: "What did they answer?" })).toBeVisible();
   expect(audio.started).toHaveLength(1);
@@ -205,7 +205,7 @@ test("Slower plays the answer slowly at once, before the pick too, and goes off 
   await expect.element(next()).toBeVisible();
   const heard = audio.started.length;
   const clip = audio.started.at(-1);
-  await slower.click();
+  await pressButton(slower);
   await expect.element(slower).toHaveAttribute("aria-pressed", "true");
   expect(audio.started.slice(heard)).toEqual([clip]);
   expect(audio.speed).toBe(0.75);
@@ -274,7 +274,7 @@ test("a tap on Slower before the clip starts by itself does not stop it", async 
   const { audio, motion } = mounted;
   await answer(mounted);
   await expect.element(page.getByText("They answered", { exact: true })).toBeVisible();
-  await next().click();
+  await pressButton(next());
   await expect.element(page.getByText("2 of 6")).toBeVisible();
   await expect.element(page.getByText("They answered", { exact: true })).not.toBeInTheDocument();
   const before = audio.started.length;
@@ -374,7 +374,7 @@ test("an exercise that was left goes on at the same answer, silently, and a fini
   await pressButton(play());
   audio.finish();
   await expect.poll(choiceStates).toEqual(["live", "live", "live"]);
-  await choice(heardMeaning(audio)).click();
+  await pressButton(choice(heardMeaning(audio)));
   await pressButton(next());
   await expect.element(page.getByText("3 of 3")).toBeVisible();
   await answer(mounted);
@@ -533,7 +533,7 @@ test.each([
       await expect.element(page.getByText(`${index + 1} of 6`)).toBeVisible();
       const meaning = await hear(mounted);
       const others = choiceNames().filter((name) => name !== meaning);
-      await choice(others[index % 2] ?? "").click();
+      await pressButton(choice(others[index % 2] ?? ""));
       await expect.element(next()).toBeVisible();
       await settle(mainOf());
       await framesPassed();
@@ -546,7 +546,7 @@ test.each([
         const { top, bottom } = boxOf(one);
         if (top < 0 || bottom > clearOfButtons()) hidden.push(`${index + 1}: ${one.textContent}`);
       }
-      await next().click();
+      await pressButton(next());
     }
     expect(hidden).toEqual([]);
   },

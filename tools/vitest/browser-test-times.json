@@ -3,7 +3,7 @@
   "apps/web/tests/also-say-desktop.test.tsx": 4.8,
   "apps/web/tests/also-say-phone.test.tsx": 6.5,
   "apps/web/tests/answer-drill-stage.test.tsx": 6.8,
-  "apps/web/tests/answer-drill.test.tsx": 11.5,
+  "apps/web/tests/answer-drill.test.tsx": 15,
   "apps/web/tests/answer-row.test.tsx": 9,
   "apps/web/tests/area-owners.browser.test.ts": 0.5,
   "apps/web/tests/area-record.browser.test.ts": 0.2,
