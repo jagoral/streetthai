@@ -1,0 +1,135 @@
+.old-chair {
+  transform-origin: 131px -5px;
+
+  :is([data-step="1"], [data-step="2"]) & {
+    transform: rotate(8deg);
+  }
+}
+
+.old-case {
+  transform-origin: 22px -5px;
+
+  [data-step="2"] & {
+    transform: rotate(-7deg);
+  }
+}
+
+:is([data-step="1"], [data-step="2"]) .old-new-chair,
+[data-step="2"] .old-new-case {
+  opacity: 0;
+}
+
+/* What the new things do not hide while they are still new. */
+.old-worn-chair,
+.old-worn-case {
+  opacity: 0;
+}
+
+:is([data-step="1"], [data-step="2"]) .old-worn-chair,
+[data-step="2"] .old-worn-case {
+  opacity: 1;
+}
+
+.old-dust {
+  opacity: 0;
+}
+
+.old-dust-chair {
+  transform-origin: 116px -5px;
+}
+
+.old-dust-case {
+  transform-origin: 44px -5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-step="1"]:not([data-next]) .old-new-chair,
+  [data-step="2"] .old-new-case {
+    animation: old-fade calc(var(--voice-for) * 1.2) linear var(--voice-at) backwards;
+  }
+
+  [data-step="1"]:not([data-next]) .old-worn-chair,
+  [data-step="2"] .old-worn-case {
+    animation: old-appear calc(var(--voice-for) * 1.2) linear var(--voice-at) backwards;
+  }
+
+  [data-step="1"]:not([data-next]) .old-chair {
+    animation: old-creak calc(var(--voice-for) * 2.4) ease-in-out var(--voice-at) backwards;
+  }
+
+  [data-step="2"] .old-case {
+    animation: old-sag calc(var(--voice-for) * 2.4) ease-in-out var(--voice-at) backwards;
+  }
+
+  [data-step="1"]:not([data-next]) .old-dust-chair,
+  [data-step="2"] .old-dust-case {
+    animation: old-dust 900ms var(--ease-settle) calc(var(--voice-at) + var(--voice-for));
+  }
+}
+
+@keyframes old-fade {
+  0% {
+    opacity: 1;
+  }
+}
+
+@keyframes old-appear {
+  0% {
+    opacity: 0;
+  }
+}
+
+/* It gives way on the end of the word. */
+@keyframes old-creak {
+  0%,
+  25% {
+    transform: none;
+  }
+
+  48% {
+    transform: rotate(10.5deg);
+  }
+
+  66% {
+    transform: rotate(6deg);
+  }
+
+  84% {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes old-sag {
+  0%,
+  25% {
+    transform: none;
+  }
+
+  48% {
+    transform: rotate(-9.5deg);
+  }
+
+  66% {
+    transform: rotate(-5deg);
+  }
+
+  84% {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes old-dust {
+  0% {
+    opacity: 0;
+    transform: scale(0.6, 0.5);
+  }
+
+  25% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) scale(1.25, 1.3);
+  }
+}

@@ -92,6 +92,7 @@ export const health: MapTopic = {
         },
         {
           id: "medicine-for-this",
+          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Show a photo and say pʉ̂an, friend, before the line. Or say pʉ̂an bpùat hǔa, my friend has a headache, then mii yaa mái.",
           meaning: "Do you have medicine for this?",
           intent: "Ask for medicine while you show or describe the problem.",
           sentence: "question",

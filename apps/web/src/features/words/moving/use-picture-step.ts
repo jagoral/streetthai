@@ -1,63 +1,145 @@
-import type { SpokenLine } from "@streetthai/content";
 import { useEffect, useState } from "react";
 import type { ClipPlayback } from "../../../audio/use-clip-playback.ts";
 import { browserMotion, type RideMotion } from "../../../ride/ride-motion.ts";
-import type { SeenPictures } from "./seen-pictures.ts";
 
 export interface PictureStepOptions {
-  readonly wordId: string;
-  readonly line: SpokenLine;
-  readonly playback: Pick<ClipPlayback, "status" | "clipTime">;
+  readonly playback: Pick<ClipPlayback, "status" | "toggle" | "stop" | "clipTime">;
+  /** How often the clip of the word sounded to its end. */
+  readonly heard: number;
   readonly motion?: RideMotion | undefined;
-  readonly seen: SeenPictures;
 }
 
-/** How far a picture is. `0`: it waits for the voice. `1`: it shows the word. `2`: the surprise. */
-export type PictureStep = 0 | 1 | 2;
+export interface PictureState {
+  /** How far the picture is. `0`: it has just come. `1`: it shows the word. `2`: the word once more, stronger. */
+  readonly step: 0 | 1 | 2;
+  /** The step that it gets ready for, while it stands and waits for the voice. */
+  readonly next: 1 | 2 | undefined;
+}
 
 /**
- * Follows the clip of a word. The picture takes a step each time the word was said, and it starts again after
- * the last one. Once the Learner has seen both steps, there is only the first.
+ * Follows the clip of a word and gives the state of its picture, or nothing while there is none. The first
+ * voice of a tap has no picture, so that the ear and the tone line come first. After a short breath the
+ * picture comes and stands. Then the word sounds once more, and the picture does what it means together
+ * with the voice. The next tap shows the next step, and the one after that starts again.
  */
 export function usePictureStep({
-  wordId,
-  line,
-  playback: { status, clipTime },
+  playback: { status, toggle, stop, clipTime },
+  heard,
   motion = browserMotion,
-  seen,
-}: PictureStepOptions): PictureStep {
-  const [step, setStep] = useState<PictureStep>(0);
+}: PictureStepOptions): PictureState | undefined {
+  const [step, setStep] = useState<PictureState["step"]>(0);
+  const [place, setPlace] = useState<PicturePlace>("away");
   const [wasPlaying, setWasPlaying] = useState(false);
+  const [lastHeard, setLastHeard] = useState(heard);
   const isPlaying = status === "playing";
+  const next = step === 1 ? 2 : 1;
   if (isPlaying !== wasPlaying) {
     setWasPlaying(isPlaying);
-    if (isPlaying && (step === 2 || seen.has(wordId))) setStep(0);
+    if (isPlaying && place !== "says") {
+      setPlace("away");
+      if (step === 2) setStep(0);
+    }
+    if (!isPlaying && place === "says") {
+      setPlace("rests");
+      setStep(next);
+    }
+    if (!isPlaying && place === "moves") setPlace("rests");
+  }
+  if (heard !== lastHeard) {
+    setLastHeard(heard);
+    if (place === "away") setPlace("waits");
   }
 
   useEffect(() => {
-    if (!isPlaying) return;
-    const { timing } = line.clip ?? {};
-    const moment = (movesWith === "end" ? timing?.ends.at(-1) : timing?.starts[0]) ?? 0;
-    const look = () => {
-      const time = clipTime();
-      if (time === undefined || time.position === 0 || time.position < moment) {
-        cancel = motion.nextFrame(look);
-        return;
-      }
-      setStep((last) => (last === 1 ? 2 : 1));
-    };
-    let cancel = motion.nextFrame(look);
-    return () => cancel();
-  }, [clipTime, isPlaying, line, motion]);
+    if (place !== "waits") return;
+    return after(motion, breath, () => setPlace("stands"));
+  }, [motion, place]);
 
   useEffect(() => {
-    if (step === 2) seen.add(wordId);
-  }, [seen, step, wordId]);
+    if (place !== "stands") return;
+    const cancel = after(motion, motion.reduced() ? looksFor : standsFor, () => {
+      if (document.visibilityState !== "visible") return;
+      setPlace("says");
+      toggle();
+    });
+    const endListening = onEveryPress(() => {
+      setPlace("rests");
+      setStep(next);
+    });
+    return () => {
+      cancel();
+      endListening();
+    };
+  }, [motion, next, place, toggle]);
 
-  return step;
+  useEffect(() => {
+    if (place !== "says") return;
+    return when(
+      motion,
+      () => (clipTime()?.position ?? 0) > 0,
+      () => {
+        setPlace("moves");
+        setStep(next);
+      },
+    );
+  }, [clipTime, motion, next, place]);
+
+  const speaks = place === "says" || place === "moves";
+  useEffect(() => {
+    if (!speaks) return;
+    const endListening = onEveryPress(stop);
+    return () => {
+      endListening();
+      stop();
+    };
+  }, [speaks, stop]);
+
+  if (place === "away" || place === "waits") return undefined;
+  const isReady = place === "stands" || place === "says";
+  if (motion.reduced()) return { step: isReady ? next : step, next: undefined };
+  return { step, next: isReady ? next : undefined };
 }
 
-/** The moment of the voice at which a picture moves: the `end` of the word, so that the eye follows the tone first, or its `start`. */
-const movesWith: VoiceMoment = "end";
+type PicturePlace = "away" | "waits" | "stands" | "says" | "moves" | "rests";
 
-type VoiceMoment = "start" | "end";
+/** The empty moment between the end of the clip and the picture, in ms. */
+const breath = 260;
+
+/** How long a picture stands before the voice moves it, in ms, so that the eye finds it. */
+const standsFor = 520;
+
+/** The same with reduced motion, where the Learner has a still picture to look at. */
+const looksFor = 900;
+
+/** Calls `act` on the first frame that is at least `wait` ms later. Returns how to cancel it. */
+function after(motion: RideMotion, wait: number, act: () => void): () => void {
+  let since: number | undefined;
+  return when(
+    motion,
+    (time) => {
+      since ??= time;
+      return time - since >= wait;
+    },
+    act,
+  );
+}
+
+/** Calls `act` on the first frame on which `isTime`. Returns how to cancel it. */
+function when(motion: RideMotion, isTime: (time: number) => boolean, act: () => void): () => void {
+  const look = (time: number) => {
+    if (isTime(time)) act();
+    else cancel = motion.nextFrame(look);
+  };
+  let cancel = motion.nextFrame(look);
+  return () => cancel();
+}
+
+/** Calls `act` before whatever the click or the key is for. Returns how to end that. */
+function onEveryPress(act: () => void): () => void {
+  document.addEventListener("click", act, true);
+  document.addEventListener("keydown", act, true);
+  return () => {
+    document.removeEventListener("click", act, true);
+    document.removeEventListener("keydown", act, true);
+  };
+}
