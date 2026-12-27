@@ -40,7 +40,7 @@ export function PopoverContent({
         <PopoverPrimitive.Popup
           data-slot="popover-content"
           className={cn(
-            "origin-(--transform-origin) rounded-[1.625rem] bg-popover px-6 pt-5 pb-5.5 text-popover-foreground shadow-[0_14px_36px_#112d4e29] transition-[opacity,scale] duration-150 ease-settle data-ending-style:opacity-0 data-starting-style:scale-97 data-starting-style:opacity-0 dark:shadow-[inset_0_1px_0_#ffffff24,0_14px_36px_#00000066]",
+            "origin-(--transform-origin) rounded-[1.625rem] bg-popover px-6 pt-5 pb-5.5 text-popover-foreground shadow-[0_14px_36px_#112d4e29] transition-[opacity,scale] duration-150 ease-settle data-ending-style:opacity-0 data-starting-style:scale-97 data-starting-style:opacity-0 motion-reduce:scale-100! dark:shadow-[inset_0_1px_0_#ffffff24,0_14px_36px_#00000066]",
             className,
           )}
           {...props}

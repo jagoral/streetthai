@@ -18,7 +18,7 @@ export function TooltipContent({ children, ...props }: TooltipPrimitive.Popup.Pr
       <TooltipPrimitive.Positioner side="right" sideOffset={14} className="z-50">
         <TooltipPrimitive.Popup
           data-slot="tooltip-content"
-          className="origin-(--transform-origin) rounded-md bg-primary px-2.5 py-1.5 text-ui-sm text-primary-foreground transition-[opacity,scale] duration-125 ease-settle data-ending-style:opacity-0 data-instant:duration-0 data-starting-style:scale-97 data-starting-style:opacity-0"
+          className="origin-(--transform-origin) rounded-md bg-primary px-2.5 py-1.5 text-ui-sm text-primary-foreground transition-[opacity,scale] duration-125 ease-settle data-ending-style:opacity-0 data-instant:duration-0 data-starting-style:scale-97 data-starting-style:opacity-0 motion-reduce:scale-100!"
           {...props}
         >
           {children}

@@ -30,6 +30,18 @@ test("a click opens the note in silence, and Escape closes only the note", async
   expect(app.audio.started).toEqual([]);
 });
 
+test("somebody who asks for less motion sees it open without growing", async () => {
+  await mountApp("/phrases/how-much", { content });
+  await line.click();
+  await expect.element(box).toBeVisible();
+  const popup = box.element();
+  if (!(popup instanceof HTMLElement)) throw new TypeError("the note is no element of the page");
+  popup.style.transition = "none";
+  popup.setAttribute("data-starting-style", "");
+  expect(getComputedStyle(popup).opacity).toBe("0");
+  expect(getComputedStyle(popup).scale).toBe("1");
+});
+
 test("the keyboard opens it, and it goes with the learner's line", async () => {
   await mountApp("/phrases/how-much", { content });
   await expect.element(line).toBeVisible();
