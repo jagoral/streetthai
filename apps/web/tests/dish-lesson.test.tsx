@@ -4,6 +4,8 @@ import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { DishScreen } from "../src/features/food/dish-screen.tsx";
+import { repeatTimeOf } from "../src/features/sounds/sounds-run.ts";
+import { act } from "./build-up-harness.tsx";
 import {
   expectNear,
   expectPhase,
@@ -27,15 +29,19 @@ useRidePage([390, 844]);
 const extras = await todaysCatalog.getOrderChanges("som-tam");
 const quick = quickDish(await todaysDish("som-tam"));
 const order = quick.sentences.male;
+const timeToSayIt = repeatTimeOf(order.clip?.timing?.length ?? 0, 1);
 
 test("a line plays, leaves time to say it, and plays again, and then waits", async () => {
-  const { audio } = mountLesson(quick);
+  const motion = new FakeRideMotion();
+  const { audio } = mountLesson(quick, motion);
   await playOrder().click();
   await expect.poll(() => audio.started).toEqual([order.clip?.url]);
   await expect.element(yourTurn()).not.toBeInTheDocument();
   audio.finish();
   await expect.element(yourTurn()).toBeVisible();
+  await pass(motion, timeToSayIt - 1);
   expect(audio.started).toHaveLength(1);
+  await act(() => motion.advance(1));
   await expect.poll(() => audio.started).toHaveLength(2);
   await expect.element(yourTurn()).not.toBeInTheDocument();
   audio.finish();
@@ -54,15 +60,34 @@ const waysOut = {
 test.each(Object.entries(waysOut))(
   "%s ends the line also in the time to say it, and it does not come back",
   async (_, leave) => {
-    const { audio } = mountLesson(quick);
+    const motion = new FakeRideMotion();
+    const { audio } = mountLesson(quick, motion);
     await playOrder().click();
     await expect.poll(() => audio.started).toHaveLength(1);
     audio.finish();
     await expect.element(yourTurn()).toBeVisible();
+    await pass(motion, timeToSayIt - 1);
     await leave();
     await expect.element(yourTurn()).not.toBeInTheDocument();
-    await afterTheTimeToSayIt();
+    await pass(motion, timeToSayIt);
     expect(audio.started.slice(1)).not.toContain(order.clip?.url);
+  },
+);
+
+test.each(Object.entries(waysOut))(
+  "%s stops the line also when it has just come back",
+  async (_, leave) => {
+    const motion = new FakeRideMotion();
+    const { audio } = mountLesson(quick, motion);
+    await playOrder().click();
+    await expect.poll(() => audio.started).toHaveLength(1);
+    audio.finish();
+    await expect.element(yourTurn()).toBeVisible();
+    await pass(motion, timeToSayIt);
+    await expect.poll(() => audio.started).toHaveLength(2);
+    const stops = audio.stops;
+    await leave();
+    await expect.poll(() => audio.stops).toBeGreaterThan(stops);
   },
 );
 
@@ -163,9 +188,10 @@ function quickly<Line extends Pick<PhraseLine, "clip">>(line: Line): Line {
   return { ...line, clip: { ...clip, timing: { ...clip.timing, length: 0.1 } } };
 }
 
-/** Longer than the 0.9 s that a quick line leaves to say it. */
-function afterTheTimeToSayIt(): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, 1100));
+/** Lets `ms` go by for the screen. The first frame only tells it what time it is. */
+async function pass(motion: FakeRideMotion, ms: number): Promise<void> {
+  await act(() => motion.advance());
+  await act(() => motion.advance(ms));
 }
 
 function playOrder() {
