@@ -7,7 +7,6 @@ import {
 } from "@streetthai/content";
 import type { DishMeat } from "@streetthai/content/dish-orders";
 import { useSyncExternalStore } from "react";
-import type { SettingStorage } from "../../lib/device-switch.ts";
 import { tasteChoices, type TasteChoice } from "./taste-choice.ts";
 import type { OrderedPlate } from "./use-dish-order.ts";
 
@@ -44,8 +43,13 @@ export interface FoodMemoryStore {
   subscribe(listener: () => void): () => void;
 }
 
-/** When the browser blocks storage, it lasts until the app loads again. */
-export function createFoodMemory(openStorage: () => SettingStorage): FoodMemoryStore {
+type FoodStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
+
+/**
+ * When the browser blocks storage, it lasts until the app loads again. The key is there only while something is kept,
+ * because a key without anything would say that this person already has a Food of their own.
+ */
+export function createFoodMemory(openStorage: () => FoodStorage): FoodMemoryStore {
   const listeners = new Set<() => void>();
   let memory: FoodMemory | undefined;
 
@@ -61,8 +65,11 @@ export function createFoodMemory(openStorage: () => SettingStorage): FoodMemoryS
     get: () => (memory ??= readSaved()),
     set(next) {
       memory = next;
+      const names = namesOf(next);
       try {
-        openStorage().setItem(foodMemoryKey, namesOf(next).join(" "));
+        const storage = openStorage();
+        if (names.length === 0) storage.removeItem(foodMemoryKey);
+        else storage.setItem(foodMemoryKey, names.join(" "));
       } catch {
         memory = next;
       }

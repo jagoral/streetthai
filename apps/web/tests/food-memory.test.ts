@@ -34,6 +34,17 @@ test("the tastes, the wishes for every dish and each order come back when the ap
   expect(createFoodMemory(() => storage).get()).toEqual(emptyMemory);
 });
 
+test("the key is there only while something is kept", () => {
+  const values = new Map<string, string>();
+  const store = createFoodMemory(() => mapStorage(values));
+  expect(store.get()).toEqual(emptyMemory);
+  expect(values.has(foodMemoryKey)).toBe(false);
+  store.set(afterOrder(store.get(), "pad-kra-pao", { chosen: ["less-oil"] }));
+  expect(values.has(foodMemoryKey)).toBe(true);
+  store.set(afterOrder(store.get(), "pad-kra-pao", { chosen: [] }));
+  expect(values.has(foodMemoryKey)).toBe(false);
+});
+
 test("a name that the app does not know any more is left out", () => {
   const kept = "sour less-oil no-pork pad-kra-pao:dragon,fried-egg,gold a-lost-dish:less-oil";
   const storage = mapStorage(new Map([[foodMemoryKey, kept]]));
