@@ -14,6 +14,8 @@ export interface HomeRowProps {
   answer: ReplyVariant | undefined;
   voice: Voice;
   playback: Pick<ClipPlayback, "status" | "toggle">;
+  /** What the Learner has to know about this phrase before the answer, in place of the sentence about the lines. */
+  note?: string | undefined;
 }
 
 /**
@@ -21,7 +23,7 @@ export interface HomeRowProps {
  * heard. Then one answer stands there, ready to play, and nothing around it moves. The way to the Sound
  * Spelling intro goes to the right end of the row, and steps back where the answer needs the room.
  */
-export function HomeRow({ answer, voice, playback }: HomeRowProps) {
+export function HomeRow({ answer, voice, playback, note }: HomeRowProps) {
   const row = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const way = useRef<HTMLSpanElement>(null);
@@ -56,7 +58,9 @@ export function HomeRow({ answer, voice, playback }: HomeRowProps) {
       className="relative mb-7 flex min-h-6 shrink-0 items-center text-ui-md text-muted-foreground tall:mb-10 grand:text-ui-lead-lg"
     >
       {answer === undefined || line === undefined ? (
-        <p>Each line shows how your voice moves. Each colour is one of the five tones.</p>
+        <p>
+          {note ?? "Each line shows how your voice moves. Each colour is one of the five tones."}
+        </p>
       ) : (
         <button
           key={answer.meaning}

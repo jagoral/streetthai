@@ -78,18 +78,18 @@ describe("a word under which a meaning stands", () => {
 
 describe("the places of the meanings in a row", () => {
   const below = { widths: [30, 90, 26, 200, 72], gap: 14 };
-  const roomy = widthWithMeanings(scan, 50, below);
 
-  test("start with the words while the row has the width for it", () => {
-    const { advances, lefts, width } = placeMeanings(scan, 50, below, roomy);
-    expect(advances).toEqual(wordAdvances(scan, 50, below));
-    expect(lefts.every((left) => left >= 0)).toBe(true);
-    expect(width).toBe(roomy);
+  test("leave the usual space between two words when a wide meaning fits beside its neighbours", () => {
+    const oneWide = { widths: [30, 90, 26, 40, 72], gap: 14 };
+    const usual = wordAdvances(scan, 50, { widths: [], gap: 0 });
+    const { advances, lefts } = placeMeanings(scan, 50, oneWide);
+    expect(advances.slice(0, -1).map(Math.round)).toEqual(usual.slice(0, -1).map(Math.round));
+    expect(lefts[1]).toBeLessThan(0);
   });
 
-  test("use the free space beside their neighbours in a narrower row, and stay apart and under their words", () => {
-    const { advances, lefts, width } = placeMeanings(scan, 50, below, roomy - 1);
-    expect(width).toBeLessThan(roomy);
+  test("use the free space beside their neighbours, and stay apart and under their words", () => {
+    const { advances, lefts, width } = placeMeanings(scan, 50, below);
+    expect(width).toBeLessThan(widthWithMeanings(scan, 50, below));
     expect(lefts.some((left) => left < 0)).toBe(true);
     const usual = wordAdvances(scan, 50, { widths: [], gap: 0 });
     let x = 0;

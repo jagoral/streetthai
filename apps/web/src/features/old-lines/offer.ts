@@ -16,8 +16,8 @@ export const oldLinesADay = 6;
 /**
  * The lines that come back today, out of `due`. One place goes to a line that came back before and has rested:
  * two days after the first time, four after a later one. The other places go to those that never came back, so
- * that nearly every line comes back within the week. In both, the lines of a conversation come first. More
- * rested lines fill the places that are left. Of those that the Learner did not remember, two open the day and a
+ * that nearly every line comes back within the week. A line that has waited three days for its first return goes
+ * before the others. Then, in both, the lines of a conversation come first. More rested lines fill the places that are left. Of those that the Learner did not remember, two open the day and a
  * third opens its second part, so that somebody who forgets half of them sees each again the next day.
  */
 export function offerFrom(
@@ -34,9 +34,12 @@ export function offerFrom(
     )
     .toSorted((one, other) => restOf(other.met.last, today) - restOf(one.met.last, today));
   const [again, ...later] = conversationFirst(rested);
+  const never = rest.filter(isFirstReturn);
+  const hasWaited = ({ met }: OldLine) => met.last !== "" && restOf(met.last, today) >= longestWait;
   const others = [
     ...(again === undefined ? [] : [again]),
-    ...conversationFirst(rest.filter(isFirstReturn)),
+    ...never.filter(hasWaited),
+    ...conversationFirst(never.filter((line) => !hasWaited(line))),
     ...later,
   ];
   const lines = [
@@ -59,6 +62,8 @@ function conversationFirst(lines: readonly OldLine[]): readonly OldLine[] {
 
 const missedADay = 3;
 const missedBefore = 2;
+/** After how many days without a first return a line no longer lets those of a conversation go first. */
+const longestWait = 3;
 
 /** How many days ago a line was last met. Nobody knows it for one that has no day, so it has rested. */
 function restOf(last: LocalDay, today: LocalDay): number {
