@@ -7,6 +7,7 @@ export function FrontCat() {
   return (
     <>
       <Meadow />
+      <ellipse cx="92" cy="-13" rx="42" ry="4" fill="#9db492" />
       <g transform="translate(92 -14) scale(2)">
         <Box />
       </g>

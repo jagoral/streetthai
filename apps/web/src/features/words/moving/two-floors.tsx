@@ -1,7 +1,10 @@
-/** A house that is open at the front, with a floor above the other and stairs between them. */
+import { Meadow } from "./meadow.tsx";
+
+/** A house on the meadow that is open at the front, with a floor above the other and stairs between them. */
 export function TwoFloors() {
   return (
     <>
+      <Meadow />
       <path d="M18 -78L83 -97L148 -78Z" fill="#d9705c" />
       <rect x="26" y="-79" width="114" height="79" fill="#fbf1dc" />
       <rect x="26" y="-41" width="114" height="41" fill="#f3dfba" />
