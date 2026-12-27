@@ -1,4 +1,4 @@
-import { politeWords } from "@streetthai/content";
+import { politeWords, type PhraseLine } from "@streetthai/content";
 import { designTokens, toneStrokePath, tones } from "@streetthai/ui";
 import { describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
@@ -512,19 +512,22 @@ test("a phrase without a Play button grows its ball on the first stroke and shri
 });
 
 describe("the ball never crosses a word and the words never move", () => {
-  const groupSize = 10;
-  const groups = [1, 1.5, 2].flatMap((zoom) =>
-    phrases.flatMap((_, index) =>
-      index % groupSize === 0
-        ? [{ zoom, from: index + 1, cards: phrases.slice(index, index + groupSize) }]
-        : [],
-    ),
+  const longestFirst = phrases.toSorted(
+    (one, other) => other.lines.male.syllables.length - one.lines.male.syllables.length,
   );
 
-  test.each(groups)("at zoom $zoom, in the phrases from number $from", async ({ zoom, cards }) => {
+  /** A phrase whose every way of the ball another one has shown already at this zoom is not played again. */
+  test.each([1, 1.5, 2])("at zoom %s, on every way from tone to tone", async (zoom) => {
     await zoomText(zoom);
-    for (const card of cards) {
+    const shown = new Set<string>();
+    for (const card of longestFirst) {
       const { audio, motion, line, unmount } = await mountCard(card);
+      const ways = waysOfBall(line);
+      if (ways.every((way) => shown.has(way))) {
+        unmount();
+        continue;
+      }
+      for (const way of ways) shown.add(way);
       window.scrollTo(0, document.documentElement.scrollHeight);
       playButton().click();
       await expectPhase("waiting");
@@ -569,3 +572,17 @@ describe("the ball never crosses a word and the words never move", () => {
     }
   });
 });
+
+/** The ways of the ball in a line as it is laid out: from tone to tone, on a row or to the next one, and home. */
+function waysOfBall({ syllables }: PhraseLine): readonly string[] {
+  const rows = [...new Set(syllables.map((_, index) => rowTop(index)))];
+  const end = strokePoints(syllables.length - 1).at(-1)?.x ?? 0;
+  const part = Math.floor((3 * end) / window.innerWidth);
+  return syllables.map(({ tone }, index) => {
+    const before = syllables[index - 1];
+    if (before === undefined)
+      return `home from part ${part} of row ${rows.length}, ${syllables.at(-1)?.tone}`;
+    const isNewRow = rowTop(index) !== rowTop(index - 1);
+    return `${before.tone} to ${tone}${isNewRow ? " on a new row" : ""}`;
+  });
+}
