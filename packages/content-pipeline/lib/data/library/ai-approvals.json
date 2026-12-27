@@ -10826,14 +10826,12 @@
     "date": "2026-12-25"
   },
   "three-days": {
-    "textHash": "b15779d22e5a4517734bb1f541b495cc33f363c366ac1cfb51790c44f5494c39",
+    "textHash": "a23729918e1ebdf137cd869acafc685cf743f79dd6eda05ac37e58a301b3081a",
     "verdict": "approve",
-    "risk": "medium",
-    "reasons": [
-      "The bare number and day does not say whether it is the time so far or the length of the whole trip. The learner wants to say how long they have been here, and a local would often add the short word for 'already' to make that clear. After a question that clearly asks about the time so far, the short line works."
-    ],
+    "risk": "low",
+    "reasons": [],
     "scores": {
-      "meaning": 1,
+      "meaning": 2,
       "naturalness": 2,
       "wordOrder": 2,
       "register": 2,
@@ -10848,7 +10846,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-26"
+    "date": "2026-12-27"
   },
   "ticket-to-chiang-mai": {
     "textHash": "d82fd195b08d350eb018a77e55c5a60fc96025a21232f2f0f44834805f9ca424",

@@ -363,18 +363,19 @@
         {
           "id": "where-you-are-from",
           "title": "Meeting somebody new",
-          "phrases": ["where-from", "from-uk", "live-here", "on-holiday", "nice-to-meet-you"]
+          "phrases": [
+            "where-from",
+            "from-uk",
+            "live-here",
+            "on-holiday",
+            "three-days",
+            "nice-to-meet-you"
+          ]
         },
         {
           "id": "how-are-you",
           "title": "Small talk",
-          "phrases": [
-            "hows-it-going",
-            "im-good",
-            "three-days",
-            "do-you-like-thailand",
-            "yes-i-like-it"
-          ]
+          "phrases": ["hows-it-going", "im-good", "do-you-like-thailand", "yes-i-like-it"]
         },
         {
           "id": "out-with-bee",
@@ -485,6 +486,16 @@
         "replies": 2
       },
       {
+        "id": "three-days",
+        "status": "generated",
+        "meaning": "Three days.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
         "id": "nice-to-meet-you",
         "status": "generated",
         "meaning": "Nice to meet you.",
@@ -511,16 +522,6 @@
         "tones": {
           "male": "low",
           "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "three-days",
-        "status": "generated",
-        "meaning": "Three days.",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
         },
         "replies": 2
       },

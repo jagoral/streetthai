@@ -20735,6 +20735,28 @@
       ],
       "better": "สามวันแล้วครับ",
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "a23729918e1ebdf137cd869acafc685cf743f79dd6eda05ac37e58a301b3081a",
+      "backTranslation": {
+        "line": "Three days. (polite, male speaker)",
+        "replies": [
+          "You speak really well! (polite, male speaker)",
+          "Do you like Thailand? (polite, male speaker)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "ticket-to-chiang-mai": [

@@ -119,6 +119,19 @@ export const introducingYourself: MapTopic = {
           swapIn: "work, or to study",
         },
         {
+          id: "three-days",
+          meaning: "Three days.",
+          intent:
+            'Answer "How many days have you been here?" with the shortest natural line: the number and day.',
+          hint: "The line is the line of the card 'For three days.', word for word. The first reply is the reply 'You speak really well!' of the card 'I can speak a little Thai.', word for word, because the learner knows its words by then. The second is the question of the card 'Do you like Thailand?', word for word. The tip, in exactly these words: Change sǎam for your own number: sɔ̌ɔng wan, two days. The question is gìi wan, how many days, or naan rʉ̌ʉ yang, long yet?",
+          sentence: "statement",
+          to: "new-friend",
+          verbs: [],
+          warnings: [],
+          replies: ["You speak really well!", "Do you like Thailand?"],
+          swapIn: "any number, from the Numbers Word Set",
+        },
+        {
           id: "nice-to-meet-you",
           meaning: "Nice to meet you.",
           intent: "Say you are pleased to meet someone, once names are known.",
@@ -159,19 +172,6 @@ export const introducingYourself: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Good to hear!", "Have you eaten yet?"],
-        },
-        {
-          id: "three-days",
-          meaning: "Three days.",
-          intent:
-            'Answer "How many days have you been here?" with the shortest natural line: the number and day.',
-          hint: "The line is the line of the card 'For three days.', word for word. The first reply is the question of the next card, 'Do you like Thailand?', word for word. The second is the reply 'You speak really well!' of the card 'I can speak a little Thai.', word for word. The tip, in exactly these words: Change sǎam for your own number: sɔ̌ɔng wan, two days. The question is gìi wan, how many days, or naan rʉ̌ʉ yang, long yet?",
-          sentence: "statement",
-          to: "new-friend",
-          verbs: [],
-          warnings: [],
-          replies: ["Do you like Thailand?", "You speak really well!"],
-          swapIn: "any number, from the Numbers Word Set",
         },
         {
           id: "do-you-like-thailand",
