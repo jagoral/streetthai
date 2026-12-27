@@ -22,7 +22,6 @@ async function open(changed: Partial<UnclaimedQuestion> = {}) {
   const say = (what: string) => async () => void calls.push(what);
   const found: UnclaimedQuestion = {
     found: { opened: 12, saved: 3 },
-    comesAgain: true,
     yes: say("yes"),
     no: say("no"),
     later: say("later"),

@@ -42,18 +42,16 @@ export interface UnclaimedOptions extends Pick<AreaRecordOptions, "today" | "new
 /** Progress that somebody made here while nobody was signed in, and that nobody has claimed. */
 export interface UnclaimedQuestion {
   readonly found: UnclaimedProgress;
-  /** Whether the question comes once more, on another day, when it is closed now. */
-  readonly comesAgain: boolean;
   /** Takes it into the account of whoever is signed in. After it the app must load anew. */
   readonly yes: () => Promise<void>;
-  /** It is not theirs. They are never asked about it again, unless more is there. */
+  /** It is not theirs. They are never asked about it again, unless more is there, but Settings still offers it. */
   readonly no: () => Promise<void>;
   /** Closed without an answer. */
   readonly later: () => Promise<void>;
 }
 
 /**
- * Looks for progress of nobody that the person who is signed in may claim. `undefined` when there is none, when it
+ * Looks for progress of nobody to ask the person who is signed in about. `undefined` when there is none, when it
  * holds no opened and no saved phrase, or when they have answered. The rules are in ADR-0008, "Each owner has an
  * area in the browser". A yes is `Claim` of `specs/tla/AccountAreas.tla`.
  */
@@ -64,32 +62,54 @@ export async function findUnclaimed(
   if (!isTheirs(options)) return undefined;
   const claims = parseClaims(area.openStorage().getItem(claimsKey));
   for (const prefix of areasOfNobody(openAll())) {
-    const opened = openedIn(openAll(), prefix);
-    const claim = claims[prefix];
-    const before = claim?.opened === opened ? claim : undefined;
-    if (isAnswered(before, today())) continue;
-    const found = { opened, saved: savedIn(await noteArea(options, prefix)) };
-    if (found.opened + found.saved === 0) continue;
-    const answer = (what: "no" | "later") =>
-      options.inAreaTurn(async () => {
-        if (!isTheirs(options)) return;
-        const closings = (before?.closings ?? 0) + (what === "later" ? 1 : 0);
-        const now = parseClaims(area.openStorage().getItem(claimsKey));
-        const next: Claims = {
-          ...now,
-          [prefix]: { answer: what, day: today(), closings, opened },
-        };
-        area.openStorage().setItem(claimsKey, JSON.stringify(next));
-      });
-    return {
-      found,
-      comesAgain: before === undefined,
-      yes: () => options.inAreaTurn(() => take(options, prefix)),
-      no: () => answer("no"),
-      later: () => answer("later"),
-    };
+    const before = claims[prefix];
+    const isSame = before?.opened === openedIn(openAll(), prefix);
+    if (isSame && isAnswered(before, today())) continue;
+    const question = await questionAbout(options, prefix);
+    if (question !== undefined) return question;
   }
   return undefined;
+}
+
+/** All progress of nobody that the person who is signed in may still claim, also after a no: the way back for Settings. */
+export async function findAllUnclaimed(
+  options: UnclaimedOptions,
+): Promise<readonly UnclaimedQuestion[]> {
+  if (!isTheirs(options)) return [];
+  const questions: UnclaimedQuestion[] = [];
+  for (const prefix of areasOfNobody(options.openAll())) {
+    const question = await questionAbout(options, prefix);
+    if (question !== undefined) questions.push(question);
+  }
+  return questions;
+}
+
+async function questionAbout(
+  options: UnclaimedOptions,
+  prefix: string,
+): Promise<UnclaimedQuestion | undefined> {
+  const { area, openAll, today } = options;
+  const opened = openedIn(openAll(), prefix);
+  const found = { opened, saved: savedIn(await noteArea(options, prefix)) };
+  if (found.opened + found.saved === 0) return undefined;
+  const answer = (what: "no" | "later") =>
+    options.inAreaTurn(async () => {
+      if (!isTheirs(options)) return;
+      const claims = parseClaims(area.openStorage().getItem(claimsKey));
+      const before = claims[prefix]?.opened === opened ? claims[prefix] : undefined;
+      const closings = (before?.closings ?? 0) + (what === "later" ? 1 : 0);
+      const next: Claims = {
+        ...claims,
+        [prefix]: { answer: what, day: today(), closings, opened },
+      };
+      area.openStorage().setItem(claimsKey, JSON.stringify(next));
+    });
+  return {
+    found,
+    yes: () => options.inAreaTurn(() => take(options, prefix)),
+    no: () => answer("no"),
+    later: () => answer("later"),
+  };
 }
 
 /** Holds the answers in the area of the person who gave them. */

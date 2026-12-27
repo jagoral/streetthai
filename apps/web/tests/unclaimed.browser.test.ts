@@ -18,7 +18,7 @@ import {
 } from "../src/lib/area.ts";
 import { createAreaRecord, onlyInTurn, type AreaRecord } from "../src/sync/area-record.ts";
 import { deleteOldAreas } from "../src/sync/delete-old-areas.ts";
-import { claimsKey, findUnclaimed } from "../src/sync/unclaimed.ts";
+import { claimsKey, findAllUnclaimed, findUnclaimed } from "../src/sync/unclaimed.ts";
 import { ProgressServer } from "./progress-server.ts";
 
 const openAll = () => window.localStorage;
@@ -84,6 +84,7 @@ async function annIsHere(change: (record: AreaRecord) => Partial<AreaRecord> = (
     session,
     record,
     find: () => findUnclaimed(options),
+    findAll: () => findAllUnclaimed(options),
     /** The same look, on a device that would tell when a database is opened. */
     findWithoutDatabase: () =>
       findUnclaimed({ ...options, openDatabase: () => Promise.reject(new Error("opened")) }),
@@ -101,7 +102,7 @@ test.each([
   const tab = await annIsHere();
   createPlaceStore(() => tab.storage).open({ id: "how-much" });
   const question = await tab.find();
-  expect(question).toMatchObject({ found: { opened: 2, saved: 1 }, comesAgain: true });
+  expect(question).toMatchObject({ found: { opened: 2, saved: 1 } });
 
   await question?.yes();
 
@@ -157,7 +158,38 @@ test("a no is final for this progress, and more progress is asked about anew", a
   expect(tab.opened()).toEqual([]);
 
   await learnAsGuest(guest, ["thank-you"], []);
-  expect(await tab.find()).toMatchObject({ found: { opened: 2, saved: 0 }, comesAgain: true });
+  expect(await tab.find()).toMatchObject({ found: { opened: 2, saved: 0 } });
+});
+
+test("after a wrong no, Settings still finds all of it, and a yes brings it into the account", async () => {
+  await learnAsGuest("", ["hello"], []);
+  await learnAsGuest(guest, ["thank-you"], ["how-much"]);
+  const tab = await annIsHere();
+  await (await tab.find())?.no();
+  await (await tab.find())?.no();
+  expect(await tab.find()).toBeUndefined();
+
+  const all = await tab.findAll();
+  expect(all.map(({ found }) => found)).toEqual(
+    expect.arrayContaining([
+      { opened: 1, saved: 0 },
+      { opened: 1, saved: 1 },
+    ]),
+  );
+  for (const question of all) await question.yes();
+  expect(tab.opened()).toHaveLength(2);
+  expect(tab.saved()).toEqual(["how-much"]);
+  expect(await tab.findAll()).toEqual([]);
+});
+
+test("Settings offers nothing while nobody is signed in, and nothing of somebody else", async () => {
+  await learnAsGuest(guest, ["hello"], []);
+  const tab = await annIsHere();
+  localStorage.setItem(guest + ownerKey, "id-of-ben");
+  expect(await tab.findAll()).toEqual([]);
+  localStorage.removeItem(guest + ownerKey);
+  tab.session.write(null);
+  expect(await tab.findAll()).toEqual([]);
 });
 
 test("closed, it comes once more on another day, and then never again", async () => {
@@ -168,7 +200,7 @@ test("closed, it comes once more on another day, and then never again", async ()
 
   day += 1;
   const second = await tab.find();
-  expect(second).toMatchObject({ comesAgain: false });
+  expect(second).toBeDefined();
   await second?.later();
 
   day += 1;

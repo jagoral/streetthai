@@ -20,7 +20,7 @@ afterEach(() => {
   for (const unmount of unmounts.splice(0)) unmount();
 });
 
-async function ask([width, height]: PageSize, found: UnclaimedProgress, comesAgain = true) {
+async function ask([width, height]: PageSize, found: UnclaimedProgress, isInSettings = false) {
   await page.viewport(width, height);
   const answers: string[] = [];
   const host = document.createElement("div");
@@ -34,7 +34,7 @@ async function ask([width, height]: PageSize, found: UnclaimedProgress, comesAga
     <ClaimSheet
       open
       found={found}
-      comesAgain={comesAgain}
+      isInSettings={isInSettings}
       onAnswer={(isTheirs) => answers.push(isTheirs ? "yes" : "no")}
       onLater={() => answers.push("later")}
     />,
@@ -55,7 +55,7 @@ test.each([
   await expect
     .element(
       sheet.getByText(
-        `On this ${device}, 12 phrases were opened and 3 were saved without an account. If they are yours, you can add them to your account. If not, they stay on this ${device}, and nothing is added to your account. You can also close this and decide on another day.`,
+        `On this ${device}, 12 phrases were opened and 3 were saved without an account. If they are yours, you can add them to your account. If not, they stay on this ${device}, and nothing is added to your account. You can also decide later in Settings.`,
       ),
     )
     .toBeVisible();
@@ -101,10 +101,10 @@ test.each([
   expect(sheet.element().textContent).toContain(`On this phone, ${words}`);
 });
 
-test("the last time it does not promise to come again", async () => {
-  const { sheet } = await ask(phone, { opened: 12, saved: 3 }, false);
+test("opened from Settings it does not send anybody there", async () => {
+  const { sheet } = await ask(phone, { opened: 12, saved: 3 }, true);
 
-  expect(sheet.element().textContent).not.toContain("another day");
+  expect(sheet.element().textContent).not.toContain("Settings");
 });
 
 test("each button gives its answer, and Close and Escape give none", async () => {

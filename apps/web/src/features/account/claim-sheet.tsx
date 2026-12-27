@@ -1,5 +1,5 @@
 import { useIsDesktop } from "../../stage/stage-window.ts";
-import { answerClassName, QuestionSheet } from "./question-sheet.tsx";
+import { answerClassName, QuestionSheet, type QuestionSheetProps } from "./question-sheet.tsx";
 
 /**
  * What somebody learned in this browser while nobody was signed in. Enough to know it again, and no name. At
@@ -10,11 +10,11 @@ export interface UnclaimedProgress {
   readonly saved: number;
 }
 
-export interface ClaimSheetProps {
+export interface ClaimSheetProps extends Pick<QuestionSheetProps, "finalFocus"> {
   readonly open: boolean;
   readonly found: UnclaimedProgress;
-  /** Whether it comes once more when it is closed. Then it says so. */
-  readonly comesAgain: boolean;
+  /** Whether it was opened from Settings. Everywhere else it says that Settings has it too. */
+  readonly isInSettings?: boolean;
   /** Whether a yes could not be carried out. */
   readonly hasFailed?: boolean;
   readonly isAdding?: boolean;
@@ -27,11 +27,12 @@ export interface ClaimSheetProps {
 export function ClaimSheet({
   open,
   found,
-  comesAgain,
+  isInSettings = false,
   hasFailed = false,
   isAdding = false,
   onAnswer,
   onLater,
+  finalFocus,
 }: ClaimSheetProps) {
   const isDesktop = useIsDesktop();
   const words = wordsFor(found, isDesktop ? "device" : "phone");
@@ -40,7 +41,8 @@ export function ClaimSheet({
       open={open}
       onClose={onLater}
       title={words.title}
-      text={comesAgain ? `${words.text} ${canWait}` : words.text}
+      text={isInSettings ? words.text : `${words.text} ${canWait}`}
+      finalFocus={finalFocus}
     >
       {hasFailed && (
         <p role="alert" className="pb-1 text-ui-md">
@@ -62,7 +64,7 @@ export function ClaimSheet({
   );
 }
 
-const canWait = "You can also close this and decide on another day.";
+const canWait = "You can also decide later in Settings.";
 
 /** It speaks of the phrases, not of a somebody, who would sound like a stranger on the phone. */
 function wordsFor({ opened, saved }: UnclaimedProgress, device: "phone" | "device") {
