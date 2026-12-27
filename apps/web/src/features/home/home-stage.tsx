@@ -14,6 +14,7 @@ import { SaidAfterSound } from "../../components/said-after-sound.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import { useGlide } from "../../lib/glide.ts";
 import { slowerRate } from "../../components/slower-toggle.tsx";
+import { slowerThatPlays } from "../../components/slower-that-plays.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
@@ -393,7 +394,16 @@ export function HomeStage({
               />
             }
           >
-            <StageSlower slower={isSlower} onSlowerChange={slower.set} />
+            <StageSlower
+              slower={isSlower}
+              onSlowerChange={
+                slowerThatPlays(slower, {
+                  audio,
+                  isSounding: playback.status === "playing" || answerPlayback.status === "playing",
+                  play: player.toggle,
+                }).set
+              }
+            />
             <ClipError
               playback={answerPlayback.status === "failed" ? answerPlayback : openAndPlay}
               className="max-w-60 text-left"

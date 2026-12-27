@@ -70,7 +70,7 @@ interface MeatName extends Pick<DishChoice, "meat" | "name"> {
  */
 export const dishOrders: Readonly<Record<string, DishOrders>> = {
   "pad-kra-pao": {
-    description: "Stir-fried with chili and holy basil, on rice, sometimes with a fried egg",
+    description: "Stir-fried with chili and holy basil, on rice, usually with minced pork",
     orders: withMeats("Pad kra pao", 1, [
       { meat: "minced-pork", name: "Minced pork" },
       { meat: "chicken", name: "Chicken" },

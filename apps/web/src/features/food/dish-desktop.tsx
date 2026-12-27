@@ -305,7 +305,7 @@ function Order({ dish, said, sound: handle, audio, slower, voice, memory, motion
         voice={voice}
         audio={audio}
         playbackRate={playbackRate}
-        onSlowerChange={slower.set}
+        slower={slower}
         motion={motion}
       />
       <NotEverything className="mt-auto -mr-6 shrink-0 pt-1.5 tall:pt-4 grand:text-ui-md" />

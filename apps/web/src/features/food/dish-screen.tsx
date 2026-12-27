@@ -132,7 +132,7 @@ export function DishScreen({
           voice={voice}
           audio={audio}
           playbackRate={playbackRate}
-          onSlowerChange={slower.set}
+          slower={slower}
           motion={motion}
           isPhone
         />

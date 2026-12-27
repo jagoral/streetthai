@@ -2,6 +2,7 @@ import { useHydrated } from "@tanstack/react-router";
 import { Fragment, useEffect, useMemo, useRef } from "react";
 import { soundStarts as appSoundStarts } from "../../audio/sound-start.ts";
 import { CloseIcon } from "../../components/close-icon.tsx";
+import { slowerThatPlays } from "../../components/slower-that-plays.ts";
 import { cn } from "../../lib/utils.ts";
 import { browserMotion } from "../../ride/ride-motion.ts";
 import { KeyHint } from "../../stage/stage-controls.tsx";
@@ -220,7 +221,11 @@ export function SoundsStage({
             onMain={sounds.pressMain}
             onNext={sounds.pressNext}
             onPressStart={sounds.pressStarts}
-            slower={slower}
+            slower={slowerThatPlays(slower, {
+              audio,
+              isSounding: sounds.buttons.main === "stop",
+              play: sounds.pressMain,
+            })}
             main={main}
           />
           <StageClipError playback={sounds} />

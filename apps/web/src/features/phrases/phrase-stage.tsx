@@ -17,6 +17,7 @@ import {
   PopoverTrigger,
 } from "../../components/ui/popover.tsx";
 import { WarningIcon } from "../../components/warning-icon.tsx";
+import { slowerThatPlays } from "../../components/slower-that-plays.ts";
 import { useGlide } from "../../lib/glide.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
@@ -277,7 +278,12 @@ export function PhraseStage({
                 )
               }
             >
-              <StageSlower slower={isSlower} onSlowerChange={slower.set} />
+              <StageSlower
+                slower={isSlower}
+                onSlowerChange={
+                  slowerThatPlays(slower, { audio, isSounding: playing, play: toggle }).set
+                }
+              />
               {!isWide && (
                 <Popover open={isTipOpen} onOpenChange={setIsTipOpen}>
                   <PopoverTrigger

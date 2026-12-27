@@ -326,7 +326,7 @@ test("with less motion the ball stands at the end of a full line while the word 
 test("a word said with Slower leaves more time to repeat it", async () => {
   const { audio, motion } = await open(3);
   await press("Slower");
-  await press("Play");
+  expect(audio.started).toHaveLength(1);
   await act(() => audio.finish());
   await glide(motion, 2350);
   expect(audio.started).toHaveLength(1);
@@ -434,7 +434,7 @@ test("a screen reader hears each word with what it teaches and its tone", async 
       "pàa, p as in pet, low tone, cut, as in surgery",
       "gài, g as in sky, low tone, chicken",
       "kài, k as in kiss, low tone, egg",
-      "kʉʉn, mid tone, give back, ʉ: Say “oo” as in “food”, with your lips spread, not round.",
+      "kʉʉn, mid tone, give back, ʉ: The line is part of the letter. Say “oo” as in “food”, with your lips spread, not round.",
       "lɛ́ɛo, high tone, already, ɛ: Say “e” as in “bed”, with your mouth a little more open.",
       "bɔ̀ɔk, low tone, tell, ɔ: Hold one sound between “ah” and “oh”, with your lips a little round.",
       "təə, mid tone, you (to a close friend), ə: Hold one steady “oh”, with your lips flat, not round.",

@@ -5,6 +5,8 @@ import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
+import type { SlowerStore } from "../../audio/slower-store.ts";
+import { slowerThatPlays } from "../../components/slower-that-plays.ts";
 import { StageSlower } from "../../stage/stage-controls.tsx";
 import { keepFocus } from "../../stage/stage-keys.ts";
 import { useStageWindow, type StageWindow } from "../../stage/stage-window.ts";
@@ -22,7 +24,7 @@ export interface OrderSlipProps {
   readonly voice: Voice;
   readonly audio: AudioPlayer;
   readonly playbackRate: number;
-  readonly onSlowerChange: (slower: boolean) => void;
+  readonly slower: SlowerStore;
   readonly motion: RideMotion | undefined;
   readonly isPhone?: boolean;
 }
@@ -42,7 +44,7 @@ export function OrderSlip({
   voice,
   audio,
   playbackRate,
-  onSlowerChange,
+  slower,
   motion,
   isPhone = false,
 }: OrderSlipProps) {
@@ -107,7 +109,16 @@ export function OrderSlip({
         </div>
         {canPlay && (
           <div className="ml-auto">
-            <StageSlower slower={playbackRate !== 1} onSlowerChange={onSlowerChange} />
+            <StageSlower
+              slower={playbackRate !== 1}
+              onSlowerChange={
+                slowerThatPlays(slower, {
+                  audio,
+                  isSounding: play.status === "playing",
+                  play: play.toggle,
+                }).set
+              }
+            />
           </div>
         )}
       </div>

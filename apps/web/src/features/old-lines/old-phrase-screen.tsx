@@ -174,6 +174,7 @@ function OpenPhrase(props: OpenPhraseProps) {
           <div className="@container mx-auto flex max-w-[390px] justify-end px-6">{onward}</div>
         ) : (
           <PhrasePlayer
+            audio={audio}
             playback={playback}
             label="Play your line"
             ride={ride}
