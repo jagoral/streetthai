@@ -39,7 +39,7 @@ export function SentenceEnds({
         ))}
         {hasRoom && next === undefined && " This Topic is finished."}
         {hasRoom && next !== undefined && (
-          <NextUp className="compact:hidden lg:max-[89.99rem]:hidden">{next}</NextUp>
+          <NextUp className="block compact:hidden lg:max-[89.99rem]:hidden">{next}</NextUp>
         )}
       </p>
     );
