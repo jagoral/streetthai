@@ -190,6 +190,19 @@ test("a word that does not play keeps its row open and says so", async () => {
   expect(shown()).toHaveLength(1);
 });
 
+test("a browser that refuses the voice after the tap leaves the picture ready, and the next tap sounds", async () => {
+  await setMotion("no-preference");
+  const app = await open();
+  await word("big").click();
+  await expect.poll(() => app.audio.started.length).toBe(1);
+  app.audio.fail(new DOMException("The browser paused the clip.", "NotAllowedError"));
+  await expect.element(word("big")).not.toHaveAttribute("aria-current");
+  expect([step(), next()]).toEqual(["0", "1"]);
+  await hear(app, "big");
+  expect(app.audio.prepared).toHaveLength(1);
+  expect(step()).toBe("1");
+});
+
 test("a tap on another word closes the open one", async () => {
   const app = await open();
   for (const meaning of ["big", "fast"]) {
