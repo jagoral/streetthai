@@ -68,7 +68,7 @@ export interface TopicsPaneProps {
  * The Topics left of the stage. A click opens a Topic and adds a step to Back. Up and Down open the next
  * one and replace the address, locked ones too. The rows that open Saved, the Word Sets,
  * Listen to prices and Listen to answers stand first, and the arrow keys pass them by. A field over them finds
- * a phrase, a word or a dish.
+ * a Topic, a phrase, a word or a dish.
  */
 export function TopicsPane({
   topics,

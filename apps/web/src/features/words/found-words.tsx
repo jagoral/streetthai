@@ -25,6 +25,8 @@ import { notEverything } from "../food/dish-words.ts";
 import { chosenName } from "../food/taste-choice.ts";
 import { phraseLink } from "../phrases/phrase-link.ts";
 import { warningOf } from "../phrases/phrase-warnings.ts";
+import { TopicPicture } from "../topics/topic-picture.tsx";
+import { countWords } from "../topics/topic-words.ts";
 import { countFound, isNothing, type Found, type FoundPhrase } from "./find-words.ts";
 import { namesFood } from "./foods.ts";
 import { hasLanes } from "./set-words.ts";
@@ -62,7 +64,8 @@ export interface FoundWordsProps {
 
 /**
  * The result of the field "Find a word": the words, which play in place and say which set they are from, then
- * the sets, the phrases, which open and say which Topic they are from, and the dishes of Food. The sets go
+ * the sets, the Topics, the phrases, which open and say which Topic they are from, and the dishes of Food. A
+ * Topic whose title is exactly the text goes first, and one that only fits goes after a phrase that is the answer. The sets go
  * before the words when no word has the text itself. When nothing over them is open, the open phrases go
  * first and then the dishes, which are all free. What is locked shows no Thai and leads to the Thailand Pass,
  * and a line under the first part with a lock says so. For "food" or "menu" the page of all dishes goes
@@ -103,17 +106,48 @@ export function FoundWords({
   const locked = [
     ...(isAnyLocked(found.words.map(({ set }) => set)) ? ["words"] : []),
     ...(isAnyLocked(found.sets) ? ["sets"] : []),
+    ...(found.topics.some(({ topic }) => phraseGate(topic, access) === "locked") ? ["topics"] : []),
     ...(phraseGates.includes("locked") ? ["phrases"] : []),
   ];
+  const topicsFirst = found.topicsFirst && !found.phrasesFirst;
+  const phrasesOverTopics = found.phrasesFirst || found.hasExactPhrase;
   const firstLocked = [
+    ...(topicsFirst ? ["topics"] : []),
+    ...(phrasesFirst && !phrasesOverTopics ? ["topics"] : []),
     ...(phrasesFirst ? ["phrases"] : []),
     ...(setsFirst ? ["sets"] : []),
     "words",
     "sets",
-    "phrases",
+    ...(phrasesOverTopics ? ["phrases", "topics"] : ["topics", "phrases"]),
   ].find((part) => locked.includes(part));
   const lockedParts = listFormat.format(locked);
   const lockLine = `${lockedParts.charAt(0).toUpperCase()}${lockedParts.slice(1)} with a lock need the paid Thailand Pass.`;
+  const topics = found.topics.length > 0 && (
+    <FoundPart heading="Topics" note={firstLocked === "topics" ? lockLine : undefined}>
+      <ul className="@container">
+        {found.topics.map(({ topic, scene }) => (
+          <SilentRow
+            key={scene?.id ?? topic.id}
+            list="phrases"
+            way={{ to: "/topics/$id", params: { id: topic.id } }}
+            name={`topic/${scene?.id ?? topic.id}`}
+            title={(scene ?? topic).title}
+            from={scene === undefined ? countWords(topic) : topic.title}
+            picture={
+              <TopicPicture topic={topic.id} drawing="small" className="size-14 rounded-2xl" />
+            }
+            isLocked={phraseGate(topic, access) === "locked"}
+            focusReturn={focusReturn}
+            hasArrow={phraseGate(topic, access) === "open"}
+            onOpen={() => {
+              memory.foundTopic = topic.id;
+              memory.findText.phrases = text;
+            }}
+          />
+        ))}
+      </ul>
+    </FoundPart>
+  );
   const phrases = found.phrases.length > 0 && (
     <FoundPart heading="Phrases" note={firstLocked === "phrases" ? lockLine : undefined}>
       <ul>
@@ -130,6 +164,13 @@ export function FoundWords({
         ))}
       </ul>
     </FoundPart>
+  );
+  const topicsAndPhrases = (
+    <>
+      {!topicsFirst && !phrasesOverTopics && topics}
+      {phrases}
+      {!topicsFirst && phrasesOverTopics && topics}
+    </>
   );
   const { taste } = found;
   const byTaste = taste !== undefined && (
@@ -216,7 +257,8 @@ export function FoundWords({
       {lineFirst && line}
       {byTaste}
       {found.leadsToFood && dishes}
-      {phrasesFirst && phrases}
+      {topicsFirst && topics}
+      {phrasesFirst && topicsAndPhrases}
       {!found.leadsToFood && isLockedAbove && dishes}
       {setsFirst && sets}
       {found.words.length > 0 && (
@@ -283,7 +325,7 @@ export function FoundWords({
         </FoundPart>
       )}
       {!setsFirst && sets}
-      {!phrasesFirst && phrases}
+      {!phrasesFirst && topicsAndPhrases}
       {!found.leadsToFood && !isLockedAbove && dishes}
       {!lineFirst && line}
     </>

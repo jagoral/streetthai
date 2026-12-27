@@ -2,7 +2,12 @@ import { createContentCatalog, wordGroups } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import { dishKinds, findDishes } from "../src/features/words/dish-search.ts";
-import { extraDishWords, extraSetWords, extraWords } from "../src/features/words/extra-words.ts";
+import {
+  extraDishWords,
+  extraSetWords,
+  extraTopicWords,
+  extraWords,
+} from "../src/features/words/extra-words.ts";
 import { foods, isPlainlyNoFood, namesFood } from "../src/features/words/foods.ts";
 import { findWords, isNothing } from "../src/features/words/find-words.ts";
 
@@ -637,6 +642,66 @@ test("what somebody wants is not found behind a no", () => {
   expect(phraseIds("i am married")).toEqual([]);
 });
 
+test("every title of a Topic, a Scene, a Word Set and a dish finds itself", () => {
+  const missing = [
+    ...topics.map(({ id, title }) => ({ title, isIn: (text: string) => firstTopic(text) === id })),
+    ...topics.flatMap(({ scenes }) =>
+      scenes.map(({ id, title }) => ({ title, isIn: (text: string) => firstTopic(text) === id })),
+    ),
+    ...sets.map(({ id, title }) => ({
+      title,
+      isIn: (text: string) => find(text).sets.some((set) => set.id === id),
+    })),
+    ...dishes.map(({ slug, name }) => ({
+      title: name,
+      isIn: (text: string) => slugs(text).includes(slug),
+    })),
+  ].flatMap(({ title, isIn }) => typings(title).filter((text) => !isIn(text)));
+  expect(missing).toEqual([]);
+});
+
+test.each([
+  ["muay", "muay-thai"],
+  ["boxing", "muay-thai"],
+  ["gym", "muay-thai"],
+  ["hobbies", "free-time"],
+  ["weather", "weather"],
+  ["shopping", "shopping"],
+  ["temple", "out-and-about"],
+])("%s finds the Topic %s", (typed, id) => {
+  expect(firstTopic(typed)).toBe(id);
+});
+
+test("every extra word of a Topic finds it", () => {
+  expect(missed(extraTopicWords, topicIds)).toEqual([]);
+});
+
+test("a title is no answer about food, and small words alone find none", () => {
+  const typed = [
+    "allergic to fruit",
+    "fruit allergy",
+    "no fruit",
+    "what can i eat",
+    "is there fruit in this",
+    "eat",
+    "what",
+    "the",
+  ];
+  expect(typed.filter((text) => find(text).topics.length > 0)).toEqual([]);
+});
+
+test("a phrase that is the answer stays the first result, over a title that only has the text", () => {
+  for (const text of ["help", "hello"]) {
+    const { topics: titles, topicsFirst, phrasesFirst, hasExactPhrase } = find(text);
+    expect([text, titles.length, topicsFirst, phrasesFirst || hasExactPhrase]).toEqual([
+      text,
+      1,
+      false,
+      true,
+    ]);
+  }
+});
+
 test("a question about what is in the food finds words, and no phrase that looks like an answer", () => {
   const typed = [
     "is there pork in this",
@@ -679,6 +744,20 @@ function find(text: string) {
   const found = findWords({ sets, phrases, topics, dishes }, text);
   if (found === undefined) throw new Error(`"${text}" is too short to look for`);
   return found;
+}
+
+function topicIds(text: string): readonly string[] {
+  return find(text).topics.map(({ topic }) => topic.id);
+}
+
+/** A title as people type it. */
+function typings(title: string): readonly string[] {
+  return [title, title.toUpperCase(), ` ${title.toLowerCase()} `];
+}
+
+function firstTopic(text: string): string | undefined {
+  const [first] = find(text).topics;
+  return first?.scene?.id ?? first?.topic.id;
 }
 
 function phraseIds(text: string): readonly string[] {

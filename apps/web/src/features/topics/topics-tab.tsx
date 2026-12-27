@@ -49,7 +49,7 @@ export interface TopicsTabProps {
  * The Phrases tab on a phone: every Topic, the free ones first, each with the strokes of the line it is
  * best known by and with how much of it was opened. Topics that need the Thailand Pass stand under their
  * own heading with a lock, and open too. With paid access all of them stand in one list. After a Pass
- * ended, a line under the title says when. A field finds a phrase, a word or a dish, and its results stand in
+ * ended, a line under the title says when. A field finds a Topic, a phrase, a word or a dish, and its results stand in
  * the place of the list. No Thai script on the list (ch.07 §1C).
  */
 export function TopicsTab({
