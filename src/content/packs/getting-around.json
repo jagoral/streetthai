@@ -683,7 +683,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["point", "let me", "see", "please", "can", "or not?"],
+          "wordMeanings": ["point", "let me", "see", "please", "can", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/getting-around/show-me-on-the-map-male-65f7bffe55dc.mp3",
             "source": "preview",
@@ -734,7 +734,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["point", "let me", "see", "please", "can", "or not?"],
+          "wordMeanings": ["point", "let me", "see", "please", "can", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/getting-around/show-me-on-the-map-female-1ecdc2868e05.mp3",
             "source": "preview",
@@ -825,10 +825,10 @@
           }
         },
         {
-          "meaning": "I don't know this place.",
+          "meaning": "I don't know it.",
           "lines": {
             "male": {
-              "thai": "ไม่รู้จักที่นี่ครับ",
+              "thai": "ไม่รู้จักครับ",
               "particle": "kráp",
               "syllables": [
                 {
@@ -847,34 +847,24 @@
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "tîi",
-                  "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "nîi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
                   "soundSpelling": "kráp",
                   "tone": "high",
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["not", "know", "this place"],
+              "wordMeanings": ["not", "know"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/getting-around/show-me-on-the-map-reply-2-male-0d1ca61a29e0.mp3",
+                "url": "https://audio.streetthai.app/preview/getting-around/show-me-on-the-map-reply-2-male-8965e7a24f85.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.3, 0.64, 0.86, 1.14, 1.32, 1.66],
-                  "ends": [0.64, 0.86, 1.14, 1.32, 1.66, 1.98],
-                  "length": 2.17
+                  "starts": [0.36, 0.7, 0.94, 1.28],
+                  "ends": [0.7, 0.94, 1.28, 1.62],
+                  "length": 1.88
                 }
               }
             },
             "female": {
-              "thai": "ไม่รู้จักที่นี่ค่ะ",
+              "thai": "ไม่รู้จักค่ะ",
               "particle": "kâ",
               "syllables": [
                 {
@@ -893,29 +883,19 @@
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "tîi",
-                  "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "nîi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
                   "soundSpelling": "kâ",
                   "tone": "falling",
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["not", "know", "this place"],
+              "wordMeanings": ["not", "know"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/getting-around/show-me-on-the-map-reply-2-female-2da394ba6314.mp3",
+                "url": "https://audio.streetthai.app/preview/getting-around/show-me-on-the-map-reply-2-female-96fff051e560.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.24, 0.46, 0.8, 1.1, 1.3, 1.66],
-                  "ends": [0.46, 0.8, 1.1, 1.28, 1.66, 1.94],
-                  "length": 2.19
+                  "starts": [0.18, 0.52, 0.78, 1.16],
+                  "ends": [0.4, 0.78, 1.16, 1.44],
+                  "length": 1.7
                 }
               }
             }

@@ -4230,6 +4230,10 @@
             "joinsNext": false
           },
           {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
             "tone": "low",
             "joinsNext": false
           },
@@ -4253,6 +4257,10 @@
         "female": [
           {
             "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
             "joinsNext": false
           },
           {
@@ -4363,7 +4371,7 @@
       {
         "id": "have-a-bigger-one",
         "status": "generated",
-        "meaning": "Do you have a bigger one?",
+        "meaning": "Do you have a bigger size?",
         "tones": {
           "male": "mid",
           "female": "mid"
