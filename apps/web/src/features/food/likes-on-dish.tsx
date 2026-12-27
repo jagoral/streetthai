@@ -42,7 +42,7 @@ export function LikesOnDish({ dish, plate, store, onChange, className }: LikesOn
       )}{" "}
       {missing.length > 0 && (
         <span>
-          This page has no line for{" "}
+          There is no Thai sentence here for{" "}
           {missing.length < 3
             ? missing.join(" or ")
             : opensWithNothing

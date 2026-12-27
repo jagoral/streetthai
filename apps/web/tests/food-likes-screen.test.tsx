@@ -109,11 +109,15 @@ test("a taste that somebody presses shows only its own dishes, and taking out a 
   await mountApp("/food", { content });
   await choose("Not spicy", "Beef", "Less oil");
   await expect.element(own()).toBeVisible();
-  await expect.element(page.getByText("You like: not spicy, beef, less oil.")).toBeVisible();
+  await expect
+    .element(page.getByText("You like: not spicy, beef, less oil. Pad kra pao opens with beef."))
+    .toBeVisible();
   await page.getByRole("button", { name: "Show all dishes" }).click();
   await expect.element(own()).not.toBeInTheDocument();
   await choose("Less oil");
-  await expect.element(page.getByText("You like: not spicy, beef.")).toBeVisible();
+  await expect
+    .element(page.getByText("You like: not spicy, beef. Pad kra pao opens with beef."))
+    .toBeVisible();
   await expect.element(taste("Not spicy")).toHaveAttribute("aria-pressed", "false");
   await choose("Spicy");
   await expect.element(taste("Spicy")).toHaveAttribute("aria-pressed", "true");
@@ -124,7 +128,9 @@ test("a dish says what it has no line for", async () => {
   await mountApp("/food", { content });
   await choose("Chicken", "Less oil");
   await page.getByRole("link", { name: "Pad kra pao" }).click();
-  await expect.element(page.getByText("This page has no line for less oil.")).toBeVisible();
+  await expect
+    .element(page.getByText("There is no Thai sentence here for less oil."))
+    .toBeVisible();
 });
 
 test("Clear all brings the first Food back, and the browser's Back closes only the list", async () => {

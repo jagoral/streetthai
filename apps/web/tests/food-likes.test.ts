@@ -38,7 +38,7 @@ test("dishes that usually have the liked meat come first, and none is left out",
   expect(sorted).toEqual(["khao-man-gai", "pad-kra-pao", "khao-pad", "thai-iced-tea"]);
   expect(likedMeatFirst(dishes, noLikes)).toEqual(dishes);
   expect(meatFirstSays(dishes, mildChicken)).toBe("Dishes that usually have chicken come first.");
-  expect(meatFirstSays(dishes, { ...noLikes, meat: "beef" })).toBeUndefined();
+  expect(meatFirstSays(dishes, { ...noLikes, meat: "beef" })).toBe("Pad kra pao opens with beef.");
 });
 
 test("a dish names what somebody likes and it has no line for, but a drink does not", () => {

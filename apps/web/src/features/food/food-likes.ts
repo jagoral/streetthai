@@ -157,12 +157,12 @@ export function likedMeatFirst(dishes: readonly Dish[], likes: FoodLikes): reado
   );
 }
 
-/** Says that dishes with the liked meat stand first. Nothing when only Pad kra pao can have it. */
+/** Says what the liked meat does: dishes that usually have it stand first, or Pad kra pao alone opens with it. */
 export function meatFirstSays(dishes: readonly Dish[], likes: FoodLikes): string | undefined {
   const meat = meatWord(likes);
   if (meat === undefined) return undefined;
   const others = dishes.filter(({ slug }) => slug !== dishWithMeats);
-  if (!others.some((dish) => usuallyHas(dish, meat))) return undefined;
+  if (!others.some((dish) => usuallyHas(dish, meat))) return `Pad kra pao opens with ${meat}.`;
   return `Dishes that usually have ${meat} come first.`;
 }
 

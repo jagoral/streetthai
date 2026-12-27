@@ -64,7 +64,7 @@ export function FoodLikesSheet({ open, onOpenChange, likes, onChange }: FoodLike
       </Group>
       <Group
         title="Which meat do you like?"
-        note="Pad kra pao opens with it. Other dishes that usually have it come first."
+        note="Pad kra pao opens with it. If other dishes usually have it, they come first."
       >
         {meatIds.map((id) => (
           <Choice key={id} isOn={likes.meat === id} onPress={() => onChange(afterMeat(likes, id))}>

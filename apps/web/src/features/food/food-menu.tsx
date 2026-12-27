@@ -204,6 +204,9 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
                 >
                   Your pad kra pao
                 </h2>
+                <p className="-mt-2.5 pb-4 text-ui-md text-pretty lg:text-ui-lead">
+                  Usually spicy. It stands here because you can choose its meat.
+                </p>
                 <ul className="menu-plates menu-plates-wide">{itemOf(own, !isDesktop)}</ul>
               </section>
             )}
