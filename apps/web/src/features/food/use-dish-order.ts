@@ -43,6 +43,8 @@ export interface DishOrder {
   /** The one of `choices` that is ordered. */
   readonly choice: ShortOrder | undefined;
   readonly choose: (order: ShortOrder) => void;
+  /** The meat that was chosen in place of the usual one. */
+  readonly otherMeat: string | undefined;
   /** Every change that the Learner asks for, in the order they were chosen. None for the usual plate. */
   readonly chosen: readonly OrderChange[];
   /** Adds a change to the order and gives the place of its line, or takes the change back. */
@@ -93,6 +95,7 @@ export function useDishOrder(
   const ordered = choices.find(({ choice }) => choice?.meat === plate.meat) ?? short?.orders[0];
   const order = ordered?.lines[voice] ?? full;
   const about = choices.length === 0 ? undefined : short;
+  const isUsual = ordered === undefined || ordered === short?.orders[0];
   return {
     name: about?.name ?? dish.name,
     description: about?.description ?? dish.description,
@@ -101,7 +104,8 @@ export function useDishOrder(
     order,
     rows: ordered === undefined ? rowsOf(full) : [order],
     longer: short && { line: full, amount, usual: short.orders[0].meaning },
-    isUsual: ordered === undefined || ordered === short?.orders[0],
+    isUsual,
+    otherMeat: isUsual ? undefined : ordered.choice?.name,
     choices,
     choice: choices.length === 0 ? undefined : ordered,
     choose: ({ choice }) => put({ ...plate, meat: choice?.meat }),

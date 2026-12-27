@@ -24,7 +24,7 @@ import type { StageMemory } from "../../stage/stage-memory.ts";
 import { ThaiWindow } from "../../stage/thai-window.tsx";
 import { livingPlateFiles } from "./pictures/files.ts";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
-import { AddToOrder } from "./add-to-order.tsx";
+import { Added, AddToOrder } from "./add-to-order.tsx";
 import { dishGroups, inMenuOrder, kindTitles } from "./dish-groups.ts";
 import { dishListName } from "./dish-list-name.ts";
 import { DishPlate } from "./dish-plate.tsx";
@@ -283,6 +283,10 @@ function Order({ dish, said, sound: handle, audio, slower, voice, memory, motion
         <h1 className="text-[2.25rem] leading-10 font-medium tracking-[-0.03em] text-balance wrap-anywhere tall:text-[2.75rem] tall:leading-13 grand:text-[5.5rem] grand:leading-23">
           {said.name}
         </h1>
+        <Added
+          meat={said.otherMeat}
+          className="mr-auto text-ui-lead-lg font-medium max-[1199px]:w-min max-[1199px]:self-center max-[1199px]:text-ui-md max-[1199px]:leading-4.5 grand:text-[2.5rem]"
+        />
         <SoundsLink
           name="dish-sounds"
           className="text-ui-sm whitespace-nowrap text-muted-foreground underline underline-offset-4 hover:text-foreground grand:text-ui-md"

@@ -292,6 +292,34 @@ test.each([
   },
 );
 
+test("on a phone the title names another meat before the extras, and says nothing of the usual one", async () => {
+  await mountApp("/food/pad-kra-pao", { content: recorded });
+  await page.getByRole("button", { name: "Fried egg" }).click();
+  await expect.poll(added).toBe("fried egg");
+  await chooseMeat("minced pork", "Crispy pork");
+  await expect.poll(added).toBe("crispy pork, fried egg");
+  await chooseMeat("crispy pork", "Minced pork");
+  await expect.poll(added).toBe("fried egg");
+});
+
+test.each([
+  [1024, 768],
+  [1280, 800],
+])(
+  "at %i x %i the title names another meat and moves nothing, and says nothing of the usual one",
+  async (width, height) => {
+    await page.viewport(width, height);
+    await mountApp("/food/pad-kra-pao", { content: recorded });
+    await expect.element(change("minced pork")).toBeVisible();
+    expect(added()).toBe("");
+    const before = boxOf(slot("order-line")).top;
+    await chooseMeat("minced pork", "Crispy pork");
+    await expect.poll(added).toBe("crispy pork");
+    await settle(page.getByRole("main").element());
+    expect(boxOf(slot("order-line")).top).toBe(before);
+  },
+);
+
 test("a dish offers no meat whose plate is not drawn, and keeps its own description", async () => {
   const { description } = packDish("khao-pad");
   await mountApp("/food/khao-pad", { content: recorded });
@@ -490,6 +518,11 @@ function paleLines(): readonly boolean[] {
   return [...document.querySelectorAll('[data-slot="order-line"] > div:first-child')].map(
     (line) => getComputedStyle(line).opacity !== "1",
   );
+}
+
+/** What stands after the name of the dish in the title. */
+function added(): string {
+  return slot("added").textContent.replaceAll(/\s+/g, " ").trim();
 }
 
 function change(meat: string) {

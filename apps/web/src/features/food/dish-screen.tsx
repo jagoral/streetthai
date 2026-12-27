@@ -95,12 +95,13 @@ export function DishScreen({
                 tabIndex={-1}
                 className={cn(
                   "text-[1.5rem] leading-7 font-medium tracking-[-0.02em] text-balance wrap-anywhere outline-none transition-[translate] duration-200 ease-settle compact:text-[1.375rem] short:text-[1.25rem] motion-reduce:transition-none",
-                  chosen.length === 0 && "@min-[18rem]:translate-y-2.5",
+                  chosen.length === 0 && said.isUsual && "@min-[18rem]:translate-y-2.5",
                 )}
               >
                 {said.name}
               </h1>
               <Added
+                meat={said.otherMeat}
                 chosen={chosen}
                 className="min-h-5 text-ui-md leading-5 font-medium compact:text-ui-sm compact:leading-5 compact:tracking-[-0.01em]"
               />
