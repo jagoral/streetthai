@@ -53,7 +53,6 @@ export const modelProofs: Readonly<Record<string, ModelProofs>> = {
       { rule: "each area has its own names", breaks: "OnlyTheirOwn" },
       { rule: "the owner is written before the session", breaks: "OnlyTheirOwn" },
       { rule: "signing in reads the owner again under the lock", breaks: "OnlyTheirOwn" },
-      { rule: "what nobody claimed is joined only after a yes", breaks: "OnlyTheirOwn" },
       { rule: "signing out opens an empty area", breaks: "StartsEmpty" },
       { rule: "a tab that stayed open during a loss writes nothing", breaks: "OnlyTheirOwn" },
       { rule: "after a loss the databases of later areas are looked for", breaks: "NothingIsLost" },

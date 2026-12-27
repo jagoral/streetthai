@@ -5,16 +5,7 @@ import { clearTestDatabases } from "../../../packages/db/tests/clear-test-databa
 import { createBrowserSessionStore } from "../src/billing/session-store.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
-import {
-  areaKey,
-  createArea,
-  leftFound,
-  notLooked,
-  ownerKey,
-  offeredToKey,
-  unsureKey,
-  vouch,
-} from "../src/lib/area.ts";
+import { areaKey, createArea, ownerKey, offeredToKey, vouch } from "../src/lib/area.ts";
 import { enterArea, leaveArea, type SharedBrowser } from "../src/lib/area-owners.ts";
 import { holdArea } from "../src/sync/area-hold.ts";
 import { onlyInTurn } from "../src/sync/area-record.ts";
@@ -29,6 +20,7 @@ const openDatabase = (name: string) => createDb({ storage, name });
 const open: (() => Promise<void>)[] = [];
 let ids = 0;
 let areas = 0;
+const copies: string[] = [];
 
 async function clear() {
   await Promise.all(open.splice(0).map((close) => close()));
@@ -60,6 +52,7 @@ async function openTab(server: ProgressServer) {
     openDatabase,
     deleteDatabase: (name) => deleteDb({ storage, name }),
     emptyDatabase: (name) => emptyDb({ storage, name }),
+    copyPass: async (name) => void copies.push(name),
     openLocks: () => navigator.locks,
     fetch: async (_, { body }) => {
       if (!line.isThere) throw new TypeError("offline");
@@ -214,20 +207,19 @@ test("the app takes the lock that the deletion asks for", async () => {
   expect(locks).toEqual(["streetthai.in-area:"]);
 });
 
-test("from an area that holds phrases from before a loss, or was not looked into, nothing is sent", async () => {
+test("after a loss of localStorage the phrases that are left are asked about before anything is sent", async () => {
   const server = new ProgressServer();
-  const tab = await signedIn(server);
-  await tab.bank.save("hello", new Date(`${today}T09:00:00.000Z`));
+  const before = await signedIn(server);
+  await before.bank.save("hello", new Date(`${today}T09:00:00.000Z`));
+  await before.close();
+  localStorage.clear();
 
-  for (const mark of [leftFound, notLooked]) {
-    localStorage.setItem(unsureKey, mark);
-    await tab.sync.start();
-    await tab.sync.sendLast();
-    expect(server.asked).toEqual([]);
-  }
-  localStorage.removeItem(unsureKey);
+  const tab = await openTab(server);
+  await enterArea(tab.browser, tab.session, ann);
+  await tab.sync.start();
   await tab.sync.sendLast();
-  expect(server.asked).not.toEqual([]);
+  expect(server.asked).toEqual([]);
+  expect(await tab.sync.findUnclaimed()).toMatchObject({ found: { saved: 1, phrases: ["hello"] } });
 });
 
 /** Ann learned `hello` here, and her session ended by itself. She or somebody else goes on: `thank-you`, and a save. */
@@ -257,9 +249,8 @@ test("after a session has ended learning goes on, and nothing of it is sent befo
   expect(heldBy(server)).toEqual(["hello"]);
 
   const question = await tab.sync.findUnclaimed();
-  expect(question).toMatchObject({ found: { opened: 1, saved: 1 }, isAmongOwn: true });
-  await question?.later();
-  expect(await tab.sync.findUnclaimed(), "it comes again").toMatchObject({ isAmongOwn: true });
+  expect(question).toMatchObject({ found: { opened: 1, saved: 1 } });
+  expect(await tab.sync.findUnclaimed(), "it comes again").toMatchObject({ found: { saved: 1 } });
   await question?.yes();
   await tab.sync.start();
   expect(heldBy(server)).toEqual(["hello", "thank-you"]);
@@ -270,10 +261,13 @@ test("a no keeps what was known, and only what is new stays apart, for whoever l
   const server = new ProgressServer();
   const tab = await learnedAfterTheEnd(server);
   tab.session.write(annAgain);
+  copies.length = 0;
   await (await tab.sync.findUnclaimed())?.no();
+  expect(copies, "the Pass comes along").toHaveLength(1);
   await tab.close();
 
   const after = await openTab(server);
+  expect(copies).toEqual([after.area.databaseName()]);
   await after.sync.start();
   expect(after.session.read()).toEqual(annAgain);
   expect(after.places.read().opened).toEqual(["hello"]);
@@ -335,7 +329,6 @@ test("missed answers of somebody else are asked about too, although no phrase is
   expect([...server.account.entries.keys()].join()).not.toContain("misheard");
   expect(await tab.sync.findUnclaimed()).toMatchObject({
     found: { opened: 0, saved: 0 },
-    isAmongOwn: true,
   });
 });
 

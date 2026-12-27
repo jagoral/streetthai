@@ -2,60 +2,48 @@ import { asTitle } from "../../lib/as-title.ts";
 import { useIsDesktop } from "../../stage/stage-window.ts";
 import { answerClassName, QuestionSheet, type QuestionSheetProps } from "./question-sheet.tsx";
 
-/**
- * What somebody learned in this browser while nobody was signed in. Enough to know it again, and no name. Both are 0
- * only when something else was learned among the progress of the person who is asked.
- */
+/** What somebody learned here while nobody was signed in. All are 0 when it was something else than phrases. */
 export interface UnclaimedProgress {
   readonly opened: number;
   readonly saved: number;
-  /** Their ids, when they are among the progress of the person who is asked, who sees them on the screen anyway. */
-  readonly phrases?: readonly string[];
+  /** The ids of all of them. */
+  readonly phrases: readonly string[];
 }
 
 export interface ClaimSheetProps extends Pick<QuestionSheetProps, "finalFocus"> {
   readonly open: boolean;
   readonly found: UnclaimedProgress;
-  /** Whether it lies among the progress of the person who is asked, and may be theirs or of a guest. */
-  readonly isAmongOwn?: boolean;
-  /** What a phrase means, by its id, to name the first ones of `found.phrases`. */
-  readonly meaningOf?: ((id: string) => string | undefined) | undefined;
-  /** Whether it was opened from Settings. Everywhere else it says that Settings has it too. */
-  readonly isInSettings?: boolean;
-  /** Whether a yes could not be carried out. */
+  /** What a phrase means, by its id, to name the first ones. */
+  readonly meaningOf: (id: string) => string | undefined;
+  /** Whether an answer could not be carried out. */
   readonly hasFailed?: boolean;
-  readonly isAdding?: boolean;
+  readonly isAnswering?: boolean;
   readonly onAnswer: (isTheirs: boolean) => void;
-  /** Closed without an answer: nothing is added. */
-  readonly onLater: () => void;
+  /** Closes it without an answer. Only Settings has it, where somebody has opened the question. */
+  readonly onClose?: (() => void) | undefined;
 }
 
 /**
- * "Are these phrases yours?". Only a yes adds something to the account: a wrong one would mix two people for good. About
- * their own progress somebody must answer before they go on, because nothing is sent before that. In Settings they can
- * close it.
+ * "Are these phrases yours?". Only a yes adds something to the account: a wrong one would mix two people for good. At a
+ * sign-in it must be answered, because nothing is sent before that.
  */
 export function ClaimSheet({
   open,
   found,
-  isAmongOwn = false,
   meaningOf,
-  isInSettings = false,
   hasFailed = false,
-  isAdding = false,
+  isAnswering = false,
   onAnswer,
-  onLater,
+  onClose,
   finalFocus,
 }: ClaimSheetProps) {
-  const isDesktop = useIsDesktop();
-  const device = isDesktop ? "device" : "phone";
-  const words = isAmongOwn ? wordsAmongOwn(found, device, meaningOf) : wordsFor(found, device);
+  const words = wordsFor(found, useIsDesktop() ? "device" : "phone", meaningOf);
   return (
     <QuestionSheet
       open={open}
-      onClose={isAmongOwn && !isInSettings ? undefined : onLater}
+      onClose={onClose}
       title={words.title}
-      text={isInSettings || isAmongOwn ? words.text : `${words.text} ${canWait}`}
+      text={onClose === undefined ? `${words.text} ${words.wayBack}` : words.text}
       finalFocus={finalFocus}
     >
       {hasFailed && (
@@ -66,7 +54,7 @@ export function ClaimSheet({
       <button
         type="button"
         onClick={() => onAnswer(true)}
-        aria-busy={isAdding}
+        aria-busy={isAnswering}
         className={answerClassName}
       >
         {words.yes}
@@ -78,34 +66,23 @@ export function ClaimSheet({
   );
 }
 
-const canWait = "You can also answer later in Settings.";
-
 type DeviceWord = "phone" | "device";
 
 /** It speaks of the phrases, not of a somebody, who would sound like a stranger on the phone. */
-function wordsFor({ opened, saved }: UnclaimedProgress, device: DeviceWord) {
-  const [ask, these, they, stay] = asksOf(Math.max(opened, saved));
-  return {
-    title: ask,
-    text: `${whatWasDone(opened, saved)} on this ${device} without an account. Only a yes adds ${they} to yours. If ${these} not yours, ${stay} on this ${device}, unseen.`,
-    yes: `Yes, add ${they} to my account`,
-    no: `No, ${these} not mine`,
-  };
-}
-
-function wordsAmongOwn(
-  { opened, saved, phrases: ids = [] }: UnclaimedProgress,
+function wordsFor(
+  { phrases }: UnclaimedProgress,
   device: DeviceWord,
   meaningOf: ClaimSheetProps["meaningOf"],
 ) {
-  const [ask, these, they, stay, was] = asksOf(ids.length || Math.max(opened, saved));
+  const [ask, these, they, stay, was] = asksOf(phrases.length);
   const names = namesOf(
-    ids.flatMap((id) => meaningOf?.(id) ?? []),
-    ids.length,
+    phrases.flatMap((id) => meaningOf(id) ?? []),
+    phrases.length,
   );
   return {
     title: ask,
-    text: `${was} on this ${device}, and the app does not know by whom${names}. If ${these} not yours, ${stay} on this ${device}, unseen. You can still add ${they} later in Settings.`,
+    text: `${was} on this ${device}, and the app does not know by whom${names}. If ${these} not yours, ${stay} on this ${device}, unseen.`,
+    wayBack: `You can still add ${they} later in Settings.`,
     yes: `Yes, add ${they} to my account`,
     no: `No, ${these} not mine`,
   };
@@ -141,15 +118,4 @@ function asksOf(count: number) {
     "they stay",
     "These phrases were opened or saved",
   ] as const;
-}
-
-function whatWasDone(opened: number, saved: number): string {
-  if (opened === 1 && saved === 1) return "1 phrase was opened and saved";
-  if (opened === 0) return `${phrases(saved)} saved`;
-  if (saved === 0) return `${phrases(opened)} opened`;
-  return `${phrases(opened)} opened and ${saved} ${saved === 1 ? "was" : "were"} saved`;
-}
-
-function phrases(count: number): string {
-  return count === 1 ? "1 phrase was" : `${count} phrases were`;
 }

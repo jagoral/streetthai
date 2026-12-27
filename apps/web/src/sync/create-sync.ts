@@ -8,8 +8,7 @@ import { deleteOldAreas, type OldAreasOptions } from "./delete-old-areas.ts";
 import { createExchange } from "./exchange.ts";
 import { exchangeAtMoments, type Surroundings } from "./exchange-moments.ts";
 import { createLeftProgress } from "./left-progress.ts";
-import { createOwnProgress } from "./own-progress.ts";
-import { lookIntoFirst } from "./older-saves.ts";
+import { createOwnProgress, type OwnProgressOptions } from "./own-progress.ts";
 import {
   findAllUnclaimed,
   findUnclaimed,
@@ -26,6 +25,7 @@ export interface SyncOptions
   /** The database of the area of this tab. */
   readonly openDb: () => Promise<Pick<StreetThaiDb, "memoryBank">>;
   readonly openLocks: () => AreaLocks & LockManager;
+  readonly copyPass: OwnProgressOptions["copyPass"];
   readonly surroundings: Surroundings;
   readonly now: () => number;
   readonly today: () => string;
@@ -78,26 +78,19 @@ export function createSync(options: SyncOptions): Sync {
   const others = { openAll, inAreaTurn, inSavedTurn, openDatabase, today, newId };
   const unclaimed: UnclaimedOptions = { ...others, area, session, record, openOwn: options.openDb };
 
-  /** It comes before the others, because nothing is sent before there is an answer. */
-  async function findAmongOwn(): Promise<UnclaimedQuestion | undefined> {
-    const question = await own.find();
-    return question && { ...question, isAmongOwn: true, later: async () => undefined };
-  }
-
   return {
     async start() {
       if (session.read() !== null) await options.openDb().catch(() => undefined);
       await exchangeAtMoments({ ...options, exchange });
-      await lookIntoFirst({ ...browser, inTurn: inAreaTurn }, openDatabase).catch(() => undefined);
       await deleteOldAreas({ ...options, ...others });
     },
     async sendLast() {
       await exchange({ onlyIfWaiting: true, afterOthers: true }).catch(() => undefined);
     },
-    findUnclaimed: async () => (await findAmongOwn()) ?? findUnclaimed(unclaimed),
+    findUnclaimed: async () => (await own.find()) ?? findUnclaimed(unclaimed),
     async findAllUnclaimed() {
-      const amongOwn = await findAmongOwn();
-      return amongOwn === undefined ? findAllUnclaimed(unclaimed) : [amongOwn];
+      const question = await own.find();
+      return question === undefined ? findAllUnclaimed(unclaimed) : [question];
     },
     left: createLeftProgress(browser, session, record),
   };

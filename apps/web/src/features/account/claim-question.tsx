@@ -15,7 +15,6 @@ export interface ClaimQuestionProps extends Pick<ClaimDialogProps, "meaningOf"> 
  */
 export function ClaimQuestion({ look, loadAnew, meaningOf }: ClaimQuestionProps) {
   const [question, setQuestion] = useState<UnclaimedQuestion>();
-  const [isOpen, setOpen] = useState(true);
   const hasLooked = useRef(false);
 
   useEffect(() => {
@@ -25,16 +24,5 @@ export function ClaimQuestion({ look, loadAnew, meaningOf }: ClaimQuestionProps)
   }, [look]);
 
   if (question === undefined) return null;
-  return (
-    <ClaimDialog
-      question={question}
-      open={isOpen}
-      onClose={(isAnswered) => {
-        setOpen(false);
-        if (!isAnswered) question.later().catch(() => {});
-      }}
-      loadAnew={loadAnew}
-      meaningOf={meaningOf}
-    />
-  );
+  return <ClaimDialog open question={question} loadAnew={loadAnew} meaningOf={meaningOf} />;
 }

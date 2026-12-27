@@ -57,7 +57,7 @@ import { focusNewTitles } from "./lib/title-focus.ts";
 import { holdArea } from "./sync/area-hold.ts";
 import { createLazySync, type ProgressSync } from "./sync/lazy-sync.ts";
 import { createStallVisits } from "./features/stall/stall-visits.ts";
-import { createLook, findLaterAreas, lookForLeft, partBeforeUse } from "./sync/older-saves.ts";
+import { findLaterAreas } from "./sync/later-areas.ts";
 import { createShowNews } from "./sync/show-news.ts";
 import { createStageMemory } from "./stage/stage-memory.ts";
 import type { RouterContext } from "./routes/__root.tsx";
@@ -85,12 +85,6 @@ export function getRouter() {
       return area.databaseName();
     },
     openStorage: area.openStorage,
-    async onOpen({ memoryBank }) {
-      const inSavedTurn = inTurnAcrossTabs("streetthai.saved");
-      const mayUse = await lookForLeft(area, memoryBank, inSavedTurn, clock.sleep);
-      if (hasExchange) await partBeforeUse(createSharedBrowser(area));
-      return mayUse;
-    },
     sleep: clock.sleep,
   });
   let progressSync: ProgressSync | undefined;
@@ -100,7 +94,6 @@ export function getRouter() {
       ? {
           ...browser,
           sendLast: async () => progressSync?.sendLast(),
-          lookForLeft: createLook(db, clock.sleep),
         }
       : browser;
   const billingApi = createHttpBillingApiClient({
@@ -236,6 +229,7 @@ export function getRouter() {
       clock.sleep,
       lineIsFree,
       metDays.today,
+      (id) => context.content.phrases.find((phrase) => phrase.id === id)?.meaning,
     );
     router.update({ context: { ...router.options.context, progressSync } });
   }

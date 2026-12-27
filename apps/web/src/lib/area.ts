@@ -65,46 +65,28 @@ export const storageKey = "streetthai.storage.v1:";
 /** Stands on the device until somebody has looked for databases of later areas that a loss left without keys. */
 export const laterAreasKey = "streetthai.look-around.v1";
 
-/**
- * Stands in an area when its database may hold phrases from before a loss of `localStorage`: `notLooked` until
- * the app has looked, and `leftFound` once it found some. Then only a "yes" brings them into an account. A later area gets it when the loss took everything that led to it.
- */
-export const unsureKey = "streetthai.unsure.v1";
-export const notLooked = "not looked";
-export const leftFound = "found";
+/** Stands in a later area whose keys a loss took, so that something leads to its database again. */
+export const foundKey = "streetthai.found.v1";
 
 /**
  * Gives the storage its name. One without any key of a person belongs to a new device, or to one that has lost its keys and kept
- * its database, and nothing else tells the two apart. Call it before anything else reads or writes a key.
+ * its databases. Then somebody looks for databases of later areas. Call it before anything else reads or writes a key.
  */
 export function noteStorage(openAll: () => AreaStorage, newName: () => string): void {
   try {
     const all = openAll();
     if (nameIn(all) !== null) return;
     if (keysOf(all).some(isOfFirstArea)) all.setItem(storageKey + newName(), "1");
-    else beginStorage(all, notLooked, newName);
+    else beginStorage(all, newName);
   } catch {
     return;
   }
 }
 
 /** Marks a storage in which nothing is left. The name comes last, so that a stop in between begins again. */
-export function beginStorage(all: AreaStorage, unsure: string, newName: () => string): void {
+export function beginStorage(all: AreaStorage, newName: () => string): void {
   all.setItem(laterAreasKey, "1");
-  all.setItem(unsureKey, unsure);
   all.setItem(storageKey + newName(), "1");
-}
-
-/**
- * Whether the first area has an owner although it holds phrases from before a loss. One that its owner has removed is
- * left alone: that was a confirmed tap.
- */
-export function isLeftOwned(all: AreaStorage): boolean {
-  return (
-    all.getItem(unsureKey) === leftFound &&
-    all.getItem(ownerKey) !== null &&
-    all.getItem(removedKey) === null
-  );
 }
 
 /** The key with the name of this storage, or `null` when it has none. */

@@ -32,6 +32,7 @@ export function createLazySync(
   sleep: (ms: number) => Promise<void>,
   whenToStart: () => Promise<void>,
   today: () => string,
+  meaningOf: UnclaimedOffer["meaningOf"],
 ): ProgressSync {
   let loading: Promise<Sync> | undefined;
   let hasStarted = false;
@@ -90,6 +91,6 @@ export function createLazySync(
         }
       },
     },
-    unclaimed: { look: async () => (await sync()).findAllUnclaimed(), loadAnew },
+    unclaimed: { look: async () => (await sync()).findAllUnclaimed(), loadAnew, meaningOf },
   };
 }

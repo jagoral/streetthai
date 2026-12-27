@@ -17,9 +17,8 @@ import {
   databaseBehind,
   ownerKey,
   removedKey,
-  leftFound,
+  foundKey,
   storageBehind,
-  unsureKey,
   vouch,
 } from "../src/lib/area.ts";
 import { createAreaRecord, onlyInTurn, type AreaRecord } from "../src/sync/area-record.ts";
@@ -191,8 +190,8 @@ test("after a wrong no, Settings still finds all of it, and a yes brings it into
   const all = await tab.findAll();
   expect(all.map(({ found }) => found)).toEqual(
     expect.arrayContaining([
-      { opened: 1, saved: 0 },
-      { opened: 1, saved: 1 },
+      { opened: 1, saved: 0, phrases: ["hello"] },
+      { opened: 1, saved: 1, phrases: ["how-much", "thank-you"] },
     ]),
   );
   for (const question of all) await question.yes();
@@ -211,22 +210,6 @@ test("Settings offers nothing while nobody is signed in, and nothing of somebody
   expect(await tab.findAll()).toEqual([]);
 });
 
-test("closed, it comes once more on another day, and then never again", async () => {
-  await learnAsGuest(guest, ["hello"], []);
-  const tab = await annIsHere();
-  await (await tab.find())?.later();
-  expect(await tab.findWithoutDatabase()).toBeUndefined();
-
-  day += 1;
-  const second = await tab.find();
-  expect(second).toBeDefined();
-  await second?.later();
-
-  day += 1;
-  expect(await tab.find()).toBeUndefined();
-  expect(localStorage.getItem(guest + removedKey)).toBeNull();
-});
-
 test("the answer of one person says nothing for the next one, and lasts longer than their area", async () => {
   await learnAsGuest(guest, ["hello"], []);
   const tab = await annIsHere();
@@ -237,11 +220,8 @@ test("the answer of one person says nothing for the next one, and lasts longer t
   expect(await tab.find()).toMatchObject({ found: { opened: 1 } });
 });
 
-test("nothing is asked without a phrase, about somebody's own area, or while nobody is signed in", async () => {
-  createPlaceStore(() => storageBehind(localStorage, guest)).start({ id: "hello" });
+test("nothing is asked about somebody's own area, or while nobody is signed in", async () => {
   const tab = await annIsHere();
-  expect(await tab.find()).toBeUndefined();
-
   await learnAsGuest(guest, ["hello"], []);
   localStorage.setItem(guest + ownerKey, "id-of-ben");
   expect(await tab.find()).toBeUndefined();
@@ -249,6 +229,12 @@ test("nothing is asked without a phrase, about somebody's own area, or while nob
   localStorage.removeItem(guest + ownerKey);
   tab.session.write(null);
   expect(await tab.find()).toBeUndefined();
+});
+
+test("progress without a phrase is asked about too", async () => {
+  answers(guest).record("hello", "Yes.", false);
+  const tab = await annIsHere();
+  expect(await tab.find()).toMatchObject({ found: { opened: 0, saved: 0, phrases: [] } });
 });
 
 test("a yes that stops half-way loses nothing, and the next yes counts nothing twice", async () => {
@@ -383,19 +369,19 @@ test("a save that a forgotten tab only removes after the yes brings no question"
   expect(tab.saved()).toHaveLength(2);
 });
 
-test("phrases that a loss of storage has left are asked about, although nothing else tells of them", async () => {
-  await learnAsGuest("", [], ["hello"]);
+test("phrases of a later area whose keys a loss took are asked about, although nothing else tells of them", async () => {
+  await learnAsGuest(guest, [], ["hello"]);
   const tab = await annIsHere();
-  localStorage.setItem(unsureKey, leftFound);
+  localStorage.setItem(guest + foundKey, "1");
   const question = await tab.find();
   expect(question).toMatchObject({ found: { opened: 0, saved: 1 } });
 
   await question?.yes();
 
   expect(tab.saved()).toEqual(["hello"]);
-  expect(tab.storage.getItem(unsureKey)).toBeNull();
+  expect(tab.storage.getItem(foundKey)).toBeNull();
   await startAgain();
-  expect(localStorage.getItem(unsureKey)).toBeNull();
+  expect(localStorage.getItem(guest + foundKey)).toBeNull();
   expect(await tab.find()).toBeUndefined();
 });
 

@@ -1,4 +1,3 @@
-import { currentPhraseId } from "@streetthai/content";
 import { noteFacts, parseDeviceRecord, type DeviceRecord } from "@streetthai/progress";
 import type { SessionStore } from "../billing/session-store.ts";
 import { sessionKey } from "../billing/session-store.ts";
@@ -14,11 +13,11 @@ import {
   offeredToKey,
   ownerKey,
   removedKey,
-  unsureKey,
   vouchedKey,
   type Area,
-  type AreaStorage,
+  foundKey,
   isVouched,
+  type AreaStorage,
 } from "../lib/area.ts";
 import { isLearnedIn, keysIn } from "../lib/area-owners.ts";
 import type { InTurn } from "../lib/in-turn.ts";
@@ -26,6 +25,7 @@ import { askedOwnerKey } from "./lazy-sync.ts";
 import { recordKey, type AreaRecord, type AreaRecordOptions } from "./area-record.ts";
 import { parseClaims, type Claims } from "./claims.parse.ts";
 import { noteArea, type OldDatabase } from "./delete-old-areas.ts";
+import { newSince } from "./new-since.ts";
 
 export interface UnclaimedOptions extends Pick<AreaRecordOptions, "today" | "newId"> {
   readonly area: Area;
@@ -42,35 +42,30 @@ export interface UnclaimedOptions extends Pick<AreaRecordOptions, "today" | "new
   readonly openOwn: () => Promise<unknown>;
 }
 
-/** Progress that somebody made here while nobody was signed in, and that nobody has claimed. */
+/** "Are these phrases yours?" After each answer the app must load anew. */
 export interface UnclaimedQuestion {
   readonly found: UnclaimedProgress;
-  /** Whether it lies among the progress of the person who is asked, as after their session had ended. */
-  readonly isAmongOwn?: boolean;
-  /** Takes it into the account of whoever is signed in. After it the app must load anew. */
-  readonly yes: () => Promise<void>;
+  /** Takes it into the account of whoever is signed in. */
+  yes(): Promise<void>;
   /** It is not theirs. They are never asked about it again, unless more is there, but Settings still offers it. */
-  readonly no: () => Promise<void>;
-  /** Closed without an answer. */
-  readonly later: () => Promise<void>;
+  no(): Promise<void>;
 }
 
 /**
- * Looks for progress of nobody to ask the person who is signed in about. `undefined` when there is none, when it
- * holds no opened and no saved phrase, or when they have answered. The rules are in ADR-0008, "Each owner has an
- * area in the browser". A yes is `Claim` of `specs/tla/AccountAreas.tla`.
+ * Looks for progress of nobody to ask the person who is signed in about. `undefined` when there is none, or when they
+ * have said no. The rules are in ADR-0008, "Each owner has an area in the browser". A yes is `Claim` of
+ * `specs/tla/AccountAreas.tla`.
  */
 export async function findUnclaimed(
   options: UnclaimedOptions,
 ): Promise<UnclaimedQuestion | undefined> {
-  const { openAll, session, today } = options;
+  const { openAll, session } = options;
   const learnerId = session.read()?.learnerId;
   if (learnerId === undefined || !isTheirs(options)) return undefined;
   for (const prefix of areasToOffer(options)) {
-    const before = parseClaims(openAll().getItem(prefix + claimsKey))[learnerId];
-    const isSame = before?.opened === openedIn(openAll(), prefix).length;
-    if (isSame && isAnswered(before, today())) continue;
-    const question = await questionAbout(options, prefix).catch(() => undefined);
+    const { [learnerId]: refused } = parseClaims(openAll().getItem(prefix + claimsKey));
+    if (refused === openedIn(openAll(), prefix)) continue;
+    const question = await questionAbout(options, prefix, learnerId).catch(() => undefined);
     if (question !== undefined) return question;
   }
   return undefined;
@@ -83,10 +78,11 @@ export async function findUnclaimed(
 export async function findAllUnclaimed(
   options: UnclaimedOptions,
 ): Promise<readonly UnclaimedQuestion[]> {
-  if (!isTheirs(options)) return [];
+  const learnerId = options.session.read()?.learnerId;
+  if (learnerId === undefined || !isTheirs(options)) return [];
   const questions: UnclaimedQuestion[] = [];
   for (const prefix of areasToOffer(options)) {
-    const question = await questionAbout(options, prefix).catch(() => undefined);
+    const question = await questionAbout(options, prefix, learnerId).catch(() => undefined);
     if (question !== undefined) questions.push(question);
   }
   return questions;
@@ -95,77 +91,41 @@ export async function findAllUnclaimed(
 async function questionAbout(
   options: UnclaimedOptions,
   prefix: string,
+  learnerId: string,
 ): Promise<UnclaimedQuestion | undefined> {
-  const { openAll, session, today } = options;
-  const signedIn = session.read();
-  if (signedIn === null) return undefined;
+  const { openAll, session } = options;
   let found: UnclaimedProgress | undefined;
   await options.inAreaTurn(async () => {
     if (!isOfNobody(openAll(), prefix)) return;
     const { entries } = await noteArea(options, prefix);
-    const isOffered = openAll().getItem(prefix + offeredToKey) !== null;
-    if (isOffered && isAllKnown(options, entries)) {
-      openAll().setItem(prefix + removedKey, "1");
-      return;
-    }
-    const known = isOffered ? knownHere(options) : undefined;
-    const saved = savedIn(entries).filter((id) => known?.saved.has(id) !== true);
-    const opened = openedIn(openAll(), prefix).filter((id) => known?.opened.has(id) !== true);
-    found = { opened: opened.length, saved: saved.length };
+    const isTheirOld = openAll().getItem(prefix + offeredToKey) !== null;
+    found = newSince(undefined, isTheirOld ? unknownHere(options, entries) : entries);
+    if (isTheirOld && found === undefined) openAll().setItem(prefix + removedKey, "1");
   });
-  if (found === undefined || found.opened + found.saved === 0) return undefined;
-  const { learnerId } = signedIn;
-  const answer = (what: Claim["answer"]) =>
-    options.inAreaTurn(async () => {
-      if (isTheirs(options) && session.read()?.learnerId === learnerId)
-        noteAnswer(openAll(), prefix, learnerId, what, today());
-    });
-  return {
-    found,
-    async yes() {
-      await options.openOwn();
-      await options.inAreaTurn(() => take(options, prefix));
-    },
-    no: () => answer("no"),
-    later: () => answer("later"),
-  };
+  return (
+    found && {
+      found,
+      async yes() {
+        await options.openOwn();
+        await options.inAreaTurn(() => take(options, prefix));
+      },
+      no: () =>
+        options.inAreaTurn(async () => {
+          if (isTheirs(options) && session.read()?.learnerId === learnerId)
+            noteNo(openAll(), prefix, learnerId);
+        }),
+    }
+  );
 }
 
 /** Holds the answers in the area that they are about, by account. So they last longer than the area of that person. */
 export const claimsKey = "streetthai.claims.v1";
 
-type Claim = Claims[string];
-
 /** Notes that the progress in an area of nobody is not of this person. */
-export function noteNo(all: AreaStorage, prefix: string, learnerId: string, today: string): void {
-  noteAnswer(all, prefix, learnerId, "no", today);
-}
-
-function noteAnswer(
-  all: AreaStorage,
-  prefix: string,
-  learnerId: string,
-  answer: Claim["answer"],
-  day: string,
-): void {
+export function noteNo(all: AreaStorage, prefix: string, learnerId: string): void {
   const claims = parseClaims(all.getItem(prefix + claimsKey));
-  const opened = openedIn(all, prefix).length;
-  const before = claims[learnerId]?.opened === opened ? claims[learnerId] : undefined;
-  const closings = (before?.closings ?? 0) + (answer === "later" ? 1 : 0);
-  const next: Claims = { ...claims, [learnerId]: { answer, day, closings, opened } };
+  const next: Claims = { ...claims, [learnerId]: openedIn(all, prefix) };
   all.setItem(prefix + claimsKey, JSON.stringify(next));
-}
-
-/** So often the question comes when it is only closed. */
-const mostClosings = 2;
-
-/**
- * Whether the question stays away today. An answer is about the phrases that were opened then: their number is read
- * without the database, which would otherwise open at each start after a no.
- */
-function isAnswered(claim: Claim | undefined, today: string): boolean {
-  if (claim === undefined) return false;
-  return claim.answer === "no" || claim.closings >= mostClosings || claim.day === today;
 }
 
 /**
@@ -209,36 +169,23 @@ function areasToOffer({ openAll, session }: UnclaimedOptions): readonly string[]
   });
 }
 
-function knownHere({ area, openAll }: UnclaimedOptions) {
-  const all = openAll();
-  return {
-    opened: new Set(openedIn(all, area.prefix())),
-    saved: new Set(savedIn(recordHere({ area, openAll })?.entries ?? new Map())),
-  };
-}
-
-/** Whether the person who is asked has all of it, as after a yes whose deletion stopped half-way. It can go then. */
-function isAllKnown(options: UnclaimedOptions, entries: DeviceRecord["entries"]): boolean {
-  const own = recordHere(options);
-  if (own === undefined) return false;
-  const facts = [...entries.values()].flatMap((entry) => (entry.kind === "choice" ? [] : [entry]));
-  return noteFacts(own, facts, options.today()) === own;
-}
-
-function recordHere({ area, openAll }: Pick<UnclaimedOptions, "area" | "openAll">) {
-  return parseDeviceRecord(openAll().getItem(area.prefix() + recordKey));
-}
-
-function openedIn(all: AreaStorage, prefix: string): readonly string[] {
-  const ids = parsePlaces(all.getItem(prefix + placesKey))?.opened ?? [];
-  return [...new Set(ids.map((id) => currentPhraseId(id)))];
-}
-
-function savedIn(entries: DeviceRecord["entries"]): readonly string[] {
-  const ids = [...entries.values()].flatMap((entry) =>
-    entry.kind === "save" && !entry.isRemoved ? currentPhraseId(entry.phraseId) : [],
+/**
+ * What the person who is asked does not have yet. Nothing is left of it after a yes whose deletion stopped half-way, and
+ * the area can go then.
+ */
+function unknownHere({ area, openAll, today }: UnclaimedOptions, entries: DeviceRecord["entries"]) {
+  const own = parseDeviceRecord(openAll().getItem(area.prefix() + recordKey));
+  if (own === undefined) return entries;
+  return new Map(
+    [...entries].filter(
+      ([, entry]) => entry.kind !== "choice" && noteFacts(own, [entry], today()) !== own,
+    ),
   );
-  return [...new Set(ids)];
+}
+
+/** How many phrases were opened there. It is read without the database, which would otherwise open at each start. */
+function openedIn(all: AreaStorage, prefix: string): number {
+  return parsePlaces(all.getItem(prefix + placesKey))?.opened.length ?? 0;
 }
 
 /**
@@ -278,7 +225,7 @@ const ofOneArea: ReadonlySet<string> = new Set([
   offeredToKey,
   vouchedKey,
   removedKey,
-  unsureKey,
+  foundKey,
   recordKey,
   claimsKey,
   askedOwnerKey,

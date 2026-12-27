@@ -16,6 +16,7 @@ import { mountSettings, row, useSettingsPage } from "./settings-harness.tsx";
 useSettingsPage("streetthai-unclaimed-rows");
 
 const phone: PageSize = [390, 844];
+const meaningOf = (id: string) => ({ hello: "Hello", bye: "Goodbye" })[id];
 const rows = page.getByRole("button", { name: /^Phrases without an account/ });
 const question = page.getByRole("dialog", { name: "Are these phrases yours?" });
 
@@ -24,12 +25,15 @@ async function openSettings([width, height]: PageSize, counts: readonly (readonl
   const calls: string[] = [];
   const say = (what: string) => async () => void calls.push(what);
   const all: readonly UnclaimedQuestion[] = counts.map(([opened = 0, saved = 0]) => ({
-    found: { opened, saved },
+    found: { opened, saved, phrases: ["hello", "bye"] },
     yes: say("yes"),
     no: say("no"),
-    later: say("later"),
   }));
-  const unclaimed = { look: async () => all, loadAnew: () => void calls.push("load anew") };
+  const unclaimed = {
+    look: async () => all,
+    loadAnew: () => void calls.push("load anew"),
+    meaningOf,
+  };
   await mountSettings({ passUntil: daysAfter(62), unclaimed });
   await expect.element(page.getByRole("heading", { name: "Settings", level: 1 })).toBeVisible();
   return calls;
@@ -113,7 +117,7 @@ test("without such progress Settings has no row", async () => {
   await page.viewport(...phone);
   await mountSettings({
     passUntil: daysAfter(62),
-    unclaimed: { look: async () => (looks.push("looked"), []), loadAnew: () => {} },
+    unclaimed: { look: async () => (looks.push("looked"), []), loadAnew: () => {}, meaningOf },
   });
   await expect.poll(() => looks).toEqual(["looked"]);
   await expect.element(rows).not.toBeInTheDocument();

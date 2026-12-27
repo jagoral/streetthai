@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../../lib/utils.ts";
 import type { UnclaimedQuestion } from "../../sync/unclaimed.ts";
-import { ClaimDialog } from "../account/claim-dialog.tsx";
+import { ClaimDialog, type ClaimDialogProps } from "../account/claim-dialog.tsx";
 import { SettingsRowContent, settingsRowClassName } from "./settings-row.tsx";
 
-/** The way back after a no, or after the question was closed. */
+/** The way back after a no. */
 export interface UnclaimedOffer {
   readonly look: () => Promise<readonly UnclaimedQuestion[]>;
   readonly loadAnew: () => void;
+  readonly meaningOf: ClaimDialogProps["meaningOf"];
 }
 
 export interface UnclaimedRowsProps {
@@ -32,6 +33,7 @@ export function UnclaimedRows({ offer, device, className }: UnclaimedRowsProps) 
       key={index}
       question={question}
       loadAnew={offer.loadAnew}
+      meaningOf={offer.meaningOf}
       device={device}
       className={className}
     />
@@ -41,15 +43,15 @@ export function UnclaimedRows({ offer, device, className }: UnclaimedRowsProps) 
 interface UnclaimedRowProps {
   readonly question: UnclaimedQuestion;
   readonly loadAnew: () => void;
+  readonly meaningOf: ClaimDialogProps["meaningOf"];
   readonly device: "phone" | "device";
   readonly className: string | undefined;
 }
 
-function UnclaimedRow({ question, loadAnew, device, className }: UnclaimedRowProps) {
+function UnclaimedRow({ question, loadAnew, meaningOf, device, className }: UnclaimedRowProps) {
   const row = useRef<HTMLButtonElement>(null);
   const [isOpen, setOpen] = useState(false);
   const { opened, saved } = question.found;
-  const isAmongOwn = question.isAmongOwn === true;
   const counts = [
     ...(opened > 0 ? [`${opened} opened`] : []),
     ...(saved > 0 ? [`${saved} saved`] : []),
@@ -63,11 +65,9 @@ function UnclaimedRow({ question, loadAnew, device, className }: UnclaimedRowPro
         className={cn(settingsRowClassName, className)}
       >
         <SettingsRowContent
-          title={isAmongOwn ? "Are these phrases yours?" : "Phrases without an account"}
+          title="Phrases without an account"
           detail={
-            isAmongOwn
-              ? `Until you answer, nothing from this ${device} is added to your account`
-              : `${counts} on this ${device}`
+            counts === "" ? `Other progress on this ${device}` : `${counts} on this ${device}`
           }
         />
       </button>
@@ -76,7 +76,7 @@ function UnclaimedRow({ question, loadAnew, device, className }: UnclaimedRowPro
         open={isOpen}
         onClose={() => setOpen(false)}
         loadAnew={loadAnew}
-        isInSettings
+        meaningOf={meaningOf}
         finalFocus={row}
       />
     </>

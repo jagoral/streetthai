@@ -21,10 +21,9 @@ async function open(changed: Partial<UnclaimedQuestion> = {}) {
   const calls: string[] = [];
   const say = (what: string) => async () => void calls.push(what);
   const found: UnclaimedQuestion = {
-    found: { opened: 12, saved: 3 },
+    found: { opened: 1, saved: 1, phrases: ["hello", "bye"] },
     yes: say("yes"),
     no: say("no"),
-    later: say("later"),
     ...changed,
   };
   render(async () => found, calls);
@@ -40,7 +39,13 @@ function render(look: () => Promise<UnclaimedQuestion | undefined>, calls: strin
     root.unmount();
     host.remove();
   });
-  root.render(<ClaimQuestion look={look} loadAnew={() => void calls.push("load anew")} />);
+  root.render(
+    <ClaimQuestion
+      look={look}
+      loadAnew={() => void calls.push("load anew")}
+      meaningOf={() => undefined}
+    />,
+  );
 }
 
 test("a yes says that it is done, and only then the app loads anew", async () => {
@@ -52,14 +57,10 @@ test("a yes says that it is done, and only then the app loads anew", async () =>
   expect(calls).toEqual(["yes", "load anew"]);
 });
 
-test.each([
-  ["No, they are not mine", "no"],
-  ["Close", "later"],
-])("%s closes it and adds nothing", async (name, answer) => {
+test("a no adds nothing, and the app loads anew without them", async () => {
   const calls = await open();
-  await button(name).click();
-  await expect.element(question).not.toBeInTheDocument();
-  expect(calls).toEqual([answer]);
+  await button("No, they are not mine").click();
+  expect(calls).toEqual(["no", "load anew"]);
 });
 
 test("a yes that failed says so, and the next one can work", async () => {

@@ -15,6 +15,7 @@ import {
   areaKey,
   createArea,
   endForeignSession,
+  isVouched,
   offeredToKey,
   ownerKey,
   removedKey,
@@ -84,6 +85,7 @@ class Household {
       openDatabase,
       deleteDatabase: async () => {},
       emptyDatabase: async () => {},
+      copyPass: async () => {},
       openLocks: () => ({ request, query: async () => ({}) }),
       fetch: async (_, init) =>
         this.#answer(new Headers(init?.headers).get("authorization") ?? "", String(init?.body)),
@@ -187,11 +189,13 @@ class Household {
       await this.start();
     },
     answer: async () => {
-      const person = people.find((one) => one === this.tab.session.read()?.email);
+      const signedIn = this.tab.session.read();
+      const person = people.find((one) => one === signedIn?.email);
       const question = await this.tab.sync.findUnclaimed();
-      if (question === undefined || person === undefined) return;
+      if (question === undefined || person === undefined || signedIn === null) return;
       this.asked += 1;
-      const prefix = question.isAmongOwn ? this.tab.area.prefix() : prefixOf(this.#lastOpened);
+      const isInPlace = !isVouched(this.tab.area.openStorage(), signedIn.token);
+      const prefix = isInPlace ? this.tab.area.prefix() : prefixOf(this.#lastOpened);
       const unknown = this.#idsIn(prefix).filter((id) => !this.#heldBy(person).includes(id));
       for (const other of people.filter((one) => one !== person)) {
         const known = unknown.filter((id) => this.#heldBy(other).includes(id));

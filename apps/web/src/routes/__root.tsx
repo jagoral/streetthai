@@ -181,7 +181,7 @@ function RootDocument({ children }: RootDocumentProps) {
 function RootComponent() {
   const { registerServiceWorker, db, billingApi, clock, clickSounds, clickSoundsSetting, saved } =
     Route.useRouteContext();
-  const { progressSync, content } = Route.useRouteContext();
+  const { progressSync } = Route.useRouteContext();
   const isHydrated = useHydrated();
   useOwnWords();
   useEffect(registerServiceWorker, [registerServiceWorker]);
@@ -193,6 +193,9 @@ function RootComponent() {
     () => watchPresses(window, { sounds: clickSounds, setting: clickSoundsSetting }),
     [clickSounds, clickSoundsSetting],
   );
+  const isPaying = useChildMatches({
+    select: (matches) => matches.some(({ routeId }) => routeId === "/plans"),
+  });
   const isWhole = useChildMatches({
     select: (matches) =>
       matches.some(({ routeId }) => routeId === "/sounds" || routeId === "/hello"),
@@ -203,12 +206,12 @@ function RootComponent() {
       foot={<RailAccount connection={db} billingApi={billingApi} clock={clock} />}
     >
       <Outlet />
-      {ClaimQuestion !== undefined && isHydrated && progressSync !== undefined && (
+      {ClaimQuestion !== undefined && isHydrated && !isPaying && progressSync !== undefined && (
         <ClaimQuestion
           sessionStore={billingApi.session}
           look={progressSync.lookOnce}
           loadAnew={progressSync.loadAnew}
-          meaningOf={(id) => content.phrases.find((phrase) => phrase.id === id)?.meaning}
+          meaningOf={progressSync.unclaimed.meaningOf}
         />
       )}
       {EndedSession !== undefined && isHydrated && progressSync !== undefined && (
@@ -228,7 +231,8 @@ interface ClaimQuestionWhenSignedInProps extends ClaimQuestionProps {
 }
 
 /**
- * Looks once after each sign-in. When the code of a question does not come, the page stays as it is, and the next start
+ * Looks once after each sign-in, but not on the page of the Pass: somebody who signs in to pay finishes that first, and
+ * is asked on the next page. When the code of a question does not come, the page stays as it is, and the next start
  * asks.
  */
 function ClaimQuestionWhenSignedIn({ sessionStore, ...props }: ClaimQuestionWhenSignedInProps) {

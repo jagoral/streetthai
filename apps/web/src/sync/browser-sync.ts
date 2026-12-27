@@ -1,11 +1,13 @@
-import { createDb, deleteDb, emptyDb } from "@streetthai/db";
+import { createDb, deleteDb, emptyDb, type StreetThaiDb } from "@streetthai/db";
 import { getRxStorageDexie } from "rxdb/plugins/storage-dexie";
 import { createSync, type Sync, type SyncOptions } from "./create-sync.ts";
 
-export type BrowserSyncOptions = Omit<
+export interface BrowserSyncOptions extends Omit<
   SyncOptions,
-  "openDatabase" | "deleteDatabase" | "emptyDatabase" | "openLocks"
->;
+  "openDb" | "openDatabase" | "deleteDatabase" | "emptyDatabase" | "openLocks" | "copyPass"
+> {
+  readonly openDb: () => Promise<StreetThaiDb>;
+}
 
 /** The sync on the real databases and locks of the browser. It loads after the page can be used. */
 export function createBrowserSync(options: BrowserSyncOptions): Sync {
@@ -16,5 +18,15 @@ export function createBrowserSync(options: BrowserSyncOptions): Sync {
     openDatabase: (name) => createDb({ storage, name }),
     deleteDatabase: (name) => deleteDb({ storage, name }),
     emptyDatabase: (name) => emptyDb({ storage, name }),
+    async copyPass(name) {
+      const pass = (await options.openDb()).entitlementCache();
+      if (pass === undefined) return;
+      const next = await createDb({ storage, name });
+      try {
+        await next.reconcileEntitlement(pass, pass.highWaterAt);
+      } finally {
+        await next.close();
+      }
+    },
   });
 }

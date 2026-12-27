@@ -1,6 +1,6 @@
 import type { HeldEntry } from "@streetthai/progress";
 import { expect, test } from "vitest";
-import { shareOfOthers } from "../src/sync/own-progress.ts";
+import { shareOfOthers } from "../src/sync/new-since.ts";
 
 const opened = {
   kind: "phrase",

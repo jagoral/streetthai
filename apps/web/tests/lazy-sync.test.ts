@@ -7,10 +7,9 @@ import { mapStorage } from "./map-storage.ts";
 
 const never = () => new Promise<never>(() => {});
 const question = {
-  found: { opened: 1, saved: 0 },
+  found: { opened: 1, saved: 0, phrases: ["hello"] },
   yes: async () => {},
   no: async () => {},
-  later: async () => {},
 };
 
 function open(change: Partial<Sync> = {}, sleep: (ms: number) => Promise<void> = never) {
@@ -45,6 +44,7 @@ function open(change: Partial<Sync> = {}, sleep: (ms: number) => Promise<void> =
     sleep,
     () => isFree.promise,
     () => phone.today,
+    () => undefined,
   );
   return { lazy, calls, loads, session, all, phone, isFree: isFree.resolve };
 }
