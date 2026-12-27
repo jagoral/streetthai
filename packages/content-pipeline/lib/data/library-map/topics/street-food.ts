@@ -1,5 +1,6 @@
 import type { MapTopic } from "../types.ts";
 
+/** This Topic has 23 phrases and its first Scene 7, the most that a Topic and a Scene can hold. */
 export const streetFood: MapTopic = {
   id: "street-food",
   title: "Street food and drinks",
@@ -73,6 +74,30 @@ export const streetFood: MapTopic = {
           replies: ["Is that all?", "Shrimp or pork?"],
           swapIn: "another dish from the Word Set Thai dishes",
         },
+        {
+          id: "less-oil",
+          meaning: "A bit less oil, please.",
+          intent:
+            "Ask for a stir-fry or fried rice with less oil: oil, not much, a little. The same pattern as 'A bit less spicy, please.', with no verb and no opening request word.",
+          hint: "Keep the line and the Word Meanings. The tip, in exactly these words: Say it when you order, before the cook starts. The second reply is friendly: this one is already made, so it cannot change.",
+          sentence: "statement",
+          to: "vendor",
+          verbs: [],
+          warnings: [],
+          replies: ["Sure.", "This one's already made."],
+        },
+        {
+          id: "more-vegetables",
+          meaning: "Lots of vegetables, please.",
+          intent:
+            "Ask for plenty of vegetables in noodle soup or stir-fried noodles: may I have, vegetables, a lot, said twice. Not the word for adding, which can mean a paid extra.",
+          hint: "Keep the line and the Word Meanings. The tip, in exactly these words: A little more is often free. A lot more can cost a little extra. The first reply says the price and checks that it is all right. The second reply is friendly: the vegetables are nearly gone.",
+          sentence: "statement",
+          to: "vendor",
+          verbs: ["ask-for"],
+          warnings: [],
+          replies: ["It's five baht more, OK?", "This is all we have left."],
+        },
       ],
     },
     {
@@ -96,12 +121,6 @@ export const streetFood: MapTopic = {
             onlyTaste: true,
             lines: [
               {
-                id: "less-oil",
-                meaning: "A bit less oil, please.",
-                intent:
-                  "Ask for a stir-fry or fried rice with less oil: oil, not much, a little. The same pattern as 'A bit less spicy, please.', with no verb and no opening request word.",
-              },
-              {
                 id: "less-rice",
                 meaning: "A bit less rice, please.",
                 intent:
@@ -114,16 +133,28 @@ export const streetFood: MapTopic = {
                   "Ask for fewer noodles in noodle soup or stir-fried noodles, in the shortest form people say at a stall: noodles, not much. Two words and the polite word, with no verb and no opening request word.",
               },
               {
-                id: "more-vegetables",
-                meaning: "Lots of vegetables, please.",
-                intent:
-                  "Ask for plenty of vegetables in noodle soup or stir-fried noodles: may I have, vegetables, a lot, said twice. Not the word for adding, which can mean a paid extra.",
-              },
-              {
                 id: "no-skin",
                 meaning: "No skin, please.",
                 intent:
                   "Say that you do not want the skin, with chicken rice or stewed pork leg: not, want, skin. Not 'do not put in', because the skin is a part of the meat.",
+              },
+              {
+                id: "no-fat",
+                meaning: "No fat, please.",
+                intent:
+                  "Say that you do not want the fatty pieces, with stewed pork leg: not, want, fat. The same pattern as 'No skin, please.' It is about the pieces of meat, not about the oil in the pan.",
+              },
+              {
+                id: "chicken-breast",
+                meaning: "Chicken breast, please.",
+                intent:
+                  "Choose the breast at a stall for chicken rice or grilled chicken: take, chicken breast. The shortest respectful form, with no opening request word.",
+              },
+              {
+                id: "no-rice",
+                meaning: "No rice, please.",
+                intent:
+                  "Say that you do not want the rice that comes with a dish: not, want, rice. The same pattern as 'No skin, please.'",
               },
               {
                 id: "no-pepper",
@@ -194,6 +225,12 @@ export const streetFood: MapTopic = {
                 meaning: "More shrimp, please.",
                 intent:
                   "Ask for more shrimp on the plate or in the bowl, as a paid extra: add, shrimp. The same pattern as 'Add a fried egg, please.', with no opening request word.",
+              },
+              {
+                id: "boiled-egg",
+                meaning: "A boiled egg, please.",
+                intent:
+                  "Choose a boiled egg with stewed pork leg or noodle soup, where the stall has them ready: take, boiled egg. The shortest respectful form, with no opening request word.",
               },
             ],
           },

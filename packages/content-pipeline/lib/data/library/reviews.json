@@ -1826,6 +1826,27 @@
       "date": "2026-12-24"
     }
   ],
+  "boiled-egg": [
+    {
+      "textHash": "ef4a9f973ee009ba4c16d79ffd09966227cbcbbc11dd97362b02aea24cee4f37",
+      "backTranslation": {
+        "line": "I'll have a boiled egg, please.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
   "book-a-table": [
     {
       "textHash": "d30568eecbd52dc94550d43e933a613030b1f55be0b66395bc8d0d1b893030b7",
@@ -4119,6 +4140,27 @@
       "textHash": "42ee909067c2ad04be9683035530be038470c69fe6d743b15d0b300f330d0abe",
       "backTranslation": {
         "line": "Cheers! (literally: clink glasses)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "chicken-breast": [
+    {
+      "textHash": "cac332bd2b2ea8ee4319f276a01473c0b44344c3d7203247d12a6546a3efccda",
+      "backTranslation": {
+        "line": "I'll have chicken breast, please.",
         "replies": []
       },
       "scores": {
@@ -13326,6 +13368,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "6469f7d76dfc4286c03f8dff3e70cad16fbeb0cea4b93aaa2d961930f8745978",
+      "backTranslation": {
+        "line": "Go easy on the oil, please. (A little less oil, please.)",
+        "replies": ["Sure. / Can do.", "This one is already made."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 1,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The line is understood and acceptable, but this pattern sits more easily on a taste word such as spicy or sweet than on a noun such as oil. With oil, a local more often opens with the request word and says 'not much' twice."
+      ],
+      "better": "ขอน้ำมันน้อยๆ ครับ",
+      "date": "2026-12-27"
     }
   ],
   "less-rice": [
@@ -15105,6 +15168,44 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "0b09011402b84651c9537746e7c682fb7ce38095baa65183086d74ffb13c0cbb",
+      "backTranslation": {
+        "line": "Can I have lots of vegetables, please?",
+        "replies": ["That's five baht extra, okay?", "This is all the vegetables we have left."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "6c582908e25dd10880ee4d0678e6c745f2845f6871dd842c089b2fe9e6e87a43",
+      "backTranslation": {
+        "line": "Can I have lots of vegetables, please?",
+        "replies": ["That's five baht extra, okay?", "This is all the vegetables we have left."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "my-birthday-in-may": [
@@ -15680,6 +15781,29 @@
       "date": "2026-12-24"
     }
   ],
+  "no-fat": [
+    {
+      "textHash": "d4254007bf1a1c1d30586d95c323333837114c66d6a383e07c3a42be479a858d",
+      "backTranslation": {
+        "line": "No fat, please. (When ordering meat: I don't want the fatty part. Unclear without that context: it can also be heard as \"I don't want it\" or \"No potato\".)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The word for fat also means \"it\" and is part of the word for potato, so without a fatty meat dish in view the line can be heard as \"I do not want it\". It is clear at a pork leg stall, but the place on the card is only a stall that cooks to order."
+      ],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
   "no-hot-water": [
     {
       "textHash": "3328e9c27c35f1403f136c09ecf3b559e381e4ef1f2e2b9f9165f9e2ddfc6f17",
@@ -15762,6 +15886,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    }
+  ],
+  "no-rice": [
+    {
+      "textHash": "849e72ab676739268b9e80288b15680664c7bc7d29703e673e3e19bfdc539d0c",
+      "backTranslation": {
+        "line": "No rice, please. (I don't want rice.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "no-skin": [

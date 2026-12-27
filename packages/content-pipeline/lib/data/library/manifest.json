@@ -2553,7 +2553,9 @@
               "can-i-order",
               "whats-good",
               "want-to-try-this",
-              "one-pad-thai"
+              "one-pad-thai",
+              "less-oil",
+              "more-vegetables"
             ]
           },
           {
@@ -2665,6 +2667,36 @@
             "They may reply: Shrimp or pork?",
             "What a Learner swaps in: another dish from the Word Set Thai dishes",
             "From an earlier review: The tip, in exactly these words: Put another dish in place of pàt-tai. For a curry use tûai, bowl, and for khao soi use chaam, noodle bowl."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "less-oil",
+          "situation": "Street food and drinks, Sit down and choose",
+          "intent": "Ask for a stir-fry or fried rice with less oil: oil, not much, a little. The same pattern as 'A bit less spicy, please.', with no verb and no opening request word.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: A bit less oil, please.",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Sure.",
+            "They may reply: This one's already made.",
+            "From an earlier review: Keep the line and the Word Meanings. The tip, in exactly these words: Say it when you order, before the cook starts. The second reply is friendly: this one is already made, so it cannot change."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "more-vegetables",
+          "situation": "Street food and drinks, Sit down and choose",
+          "intent": "Ask for plenty of vegetables in noodle soup or stir-fried noodles: may I have, vegetables, a lot, said twice. Not the word for adding, which can mean a paid extra.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Lots of vegetables, please.",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: It's five baht more, OK?",
+            "They may reply: This is all we have left.",
+            "From an earlier review: Keep the line and the Word Meanings. The tip, in exactly these words: A little more is often free. A lot more can cost a little extra. The first reply says the price and checks that it is all right. The second reply is friendly: the vegetables are nearly gone."
           ]
         },
         {
@@ -2933,18 +2965,6 @@
         },
         {
           "kind": "word",
-          "id": "less-oil",
-          "situation": "At a food stall, right after ordering a dish that is cooked to order",
-          "intent": "Ask for a stir-fry or fried rice with less oil: oil, not much, a little. The same pattern as 'A bit less spicy, please.', with no verb and no opening request word.",
-          "sentence": "statement",
-          "notes": [
-            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
-            "The line means: A bit less oil, please.",
-            "It is a wish about taste. It says nothing about an allergy."
-          ]
-        },
-        {
-          "kind": "word",
           "id": "less-rice",
           "situation": "At a food stall, right after ordering a dish that is cooked to order",
           "intent": "Ask for less rice with chicken rice or stewed pork leg: rice, not much, a little. The same pattern as 'A bit less spicy, please.', with no verb and no opening request word.",
@@ -2969,18 +2989,6 @@
         },
         {
           "kind": "word",
-          "id": "more-vegetables",
-          "situation": "At a food stall, right after ordering a dish that is cooked to order",
-          "intent": "Ask for plenty of vegetables in noodle soup or stir-fried noodles: may I have, vegetables, a lot, said twice. Not the word for adding, which can mean a paid extra.",
-          "sentence": "statement",
-          "notes": [
-            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
-            "The line means: Lots of vegetables, please.",
-            "It is a wish about taste. It says nothing about an allergy."
-          ]
-        },
-        {
-          "kind": "word",
           "id": "no-skin",
           "situation": "At a food stall, right after ordering a dish that is cooked to order",
           "intent": "Say that you do not want the skin, with chicken rice or stewed pork leg: not, want, skin. Not 'do not put in', because the skin is a part of the meat.",
@@ -2988,6 +2996,42 @@
           "notes": [
             "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
             "The line means: No skin, please.",
+            "It is a wish about taste. It says nothing about an allergy."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "no-fat",
+          "situation": "At a food stall, right after ordering a dish that is cooked to order",
+          "intent": "Say that you do not want the fatty pieces, with stewed pork leg: not, want, fat. The same pattern as 'No skin, please.' It is about the pieces of meat, not about the oil in the pan.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: No fat, please.",
+            "It is a wish about taste. It says nothing about an allergy."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "chicken-breast",
+          "situation": "At a food stall, right after ordering a dish that is cooked to order",
+          "intent": "Choose the breast at a stall for chicken rice or grilled chicken: take, chicken breast. The shortest respectful form, with no opening request word.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Chicken breast, please.",
+            "It is a wish about taste. It says nothing about an allergy."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "no-rice",
+          "situation": "At a food stall, right after ordering a dish that is cooked to order",
+          "intent": "Say that you do not want the rice that comes with a dish: not, want, rice. The same pattern as 'No skin, please.'",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: No rice, please.",
             "It is a wish about taste. It says nothing about an allergy."
           ]
         },
@@ -3068,6 +3112,17 @@
           "notes": [
             "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
             "The line means: More shrimp, please."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "boiled-egg",
+          "situation": "At a food stall, right after ordering a dish that is cooked to order",
+          "intent": "Choose a boiled egg with stewed pork leg or noodle soup, where the stall has them ready: take, boiled egg. The shortest respectful form, with no opening request word.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: A boiled egg, please."
           ]
         },
         {

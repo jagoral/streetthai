@@ -94,17 +94,21 @@ test("nothing about a dish says that something is missing from it, or that it is
   expect(said.filter((text) => promise.test(text))).toEqual([]);
 });
 
+interface SpokenCard {
+  readonly id: string;
+  readonly lines: Readonly<Record<"male" | "female", object>>;
+}
+
 test("a change stays out of the app until both voices have its sound", async () => {
   const entry = committedLibrary.entries.find(({ id }) => id === "street-food");
   const pack = parseStudioPack(await entry?.load());
-  const withSilent = (voice: "male" | "female") => ({
-    ...pack,
-    words: pack.words.map((word) => {
-      if (word.id !== "less-oil") return word;
-      const { clip: _clip, ...silent } = word.lines[voice];
-      return { ...word, lines: { ...word.lines, [voice]: silent } };
-    }),
-  });
+  const withSilent = (voice: "male" | "female") => {
+    const silenced = <Card extends SpokenCard>(card: Card) =>
+      card.id === "less-oil"
+        ? { ...card, lines: { ...card.lines, [voice]: { ...card.lines[voice], clip: undefined } } }
+        : card;
+    return { ...pack, phrases: pack.phrases.map(silenced), words: pack.words.map(silenced) };
+  };
   const idsOf = (one: typeof pack) => orderLinesOf([one]).map(({ id }) => id);
   expect(idsOf(pack)).toContain("less-oil");
   for (const voice of ["male", "female"] as const) {
