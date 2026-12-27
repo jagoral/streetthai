@@ -233,6 +233,12 @@ export const answers: readonly KnownAnswer[] = [
     isExample: true,
   },
   {
+    card: "eat-here",
+    question: "What would you like?",
+    answer: "have-this-one",
+    meaning: "I'll have this one.",
+  },
+  {
     card: "not-spicy",
     question: "No chili at all, right?",
     answer: "thats-right",
@@ -247,6 +253,12 @@ export const answers: readonly KnownAnswer[] = [
   {
     card: "takeaway",
     question: "Do you want a spoon and fork?",
+    answer: "yes-please",
+    meaning: "Yes, please.",
+  },
+  {
+    card: "no-bag",
+    question: "Would you like a receipt?",
     answer: "yes-please",
     meaning: "Yes, please.",
   },

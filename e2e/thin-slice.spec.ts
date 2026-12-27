@@ -6,7 +6,7 @@ test.use({ serviceWorkers: "block" });
 test("a learner goes from Home to Phrases, hears a phrase of the open Topic with a click, stops it on its row and Play starts it again", async ({
   page,
 }) => {
-  const card = firstDays.phrases.find(({ id }) => id === "pay-by-scan");
+  const card = firstDays.phrases.find(({ id }) => id === "can-i-pay-by-card");
   if (card === undefined) throw new Error("the committed pack lacks the first phrase of the list");
   const title = card.meaning.replace(/\.$/, "");
   const clipUrl = card.lines.male.clip.url;

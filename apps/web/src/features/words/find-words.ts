@@ -76,18 +76,15 @@ export function findWords(where: FindIn, text: string): Found | undefined {
     (namesFood(text) || (dishes.length === 0 && !isPlainlyNoFood(text, where)));
   const leadsToFood = where.dishes.length > 0 && asksForAllDishes(text);
   const rest = { dishes, allDishes: where.dishes, leadsToFood, taste, saysHowDishesAreFound };
-  const looked = look(where, asTyped);
   const answer = answers.get(text.trim().toLowerCase());
-  const phrases = looked.phrases.toSorted(
-    (one, other) => Number(other.phrase.id === answer) - Number(one.phrase.id === answer),
-  );
-  const phrasesFirst = answer !== undefined && phrases[0]?.phrase.id === answer;
-  const found = { ...looked, phrases, phrasesFirst, ...rest };
+  const looked = withAnswerFirst(look(where, asTyped), answer);
+  const phrasesFirst = answer !== undefined && looked.phrases[0]?.phrase.id === answer;
+  const found = { ...looked, phrasesFirst, ...rest };
   const isExact = found.phrases.some(({ phrase }) => asTyped.rank(phrase.meaning) === exact);
   if (wordByWord === undefined) return found;
   const isRefused = endsInNo(text) && !isExact;
   return isRefused || isNothing({ ...found, dishes: [], leadsToFood: false, taste: undefined })
-    ? { ...look(where, wordByWord), phrasesFirst: false, ...rest }
+    ? { ...withAnswerFirst(look(where, wordByWord), answer), phrasesFirst: false, ...rest }
     : found;
 }
 
@@ -134,6 +131,15 @@ function look(
         return topic === undefined ? [] : [{ phrase, topic }];
       }),
   };
+}
+
+function withAnswerFirst<Looked extends Pick<Found, "phrases">>(
+  looked: Looked,
+  answer: string | undefined,
+): Looked {
+  const isAnswer = ({ phrase }: Found["phrases"][number]) => Number(phrase.id === answer);
+  const phrases = looked.phrases.toSorted((one, other) => isAnswer(other) - isAnswer(one));
+  return { ...looked, phrases };
 }
 
 type Ranked = Pick<PhraseSummary, "access" | "meaning">;

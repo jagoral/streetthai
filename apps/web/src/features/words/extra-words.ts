@@ -59,6 +59,7 @@ export const extraWords: Readonly<Record<string, readonly string[]>> = {
   "return-ticket": ["round trip"],
   "where-atm": ["cash machine", "withdraw", "cash"],
   "change-money": ["currency exchange", "exchange"],
+  "can-i-pay-by-card": ["credit card"],
   "pay-by-card": ["credit card", "pay by card"],
   "bill-in-a-restaurant": ["pay"],
   "receipt-please": ["invoice", "bill"],
@@ -292,5 +293,6 @@ export const answers: ReadonlyMap<string, string> = new Map([
   ["ambulance", "call-an-ambulance"],
   ["hospital", "to-hospital"],
   ["doctor", "to-hospital"],
+  ["i need a doctor", "to-hospital"],
   ["police", "call-the-police"],
 ]);

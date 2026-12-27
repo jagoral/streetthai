@@ -148,6 +148,19 @@ export const transport: MapTopic = {
           warnings: [],
           replies: ["Sure.", "It's still far."],
         },
+        {
+          id: "take-care",
+          meaning: "Have a safe trip!",
+          intent:
+            "A warm goodbye to someone who is about to travel. Here the neighbour is leaving for a trip.",
+          hint: "Keep the line and the Word Meanings. Keep both replies word for word, but put the one about coming back first, because it is the easier one. The tip, in exactly these words: Say this to someone leaving on a journey. Ná makes a line softer and friendlier, as in the goodbye bpai gɔ̀ɔn ná.",
+          sentence: "statement",
+          to: "neighbour",
+          verbs: [],
+          warnings: ["word-for-word"],
+          replies: ["See you when I'm back!", "Thank you, you take care too!"],
+          localUse: "Mostly for a longer goodbye or a journey, not for every goodbye.",
+        },
       ],
     },
     {

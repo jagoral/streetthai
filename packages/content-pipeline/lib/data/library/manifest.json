@@ -1319,7 +1319,7 @@
       "title": "First days",
       "about": {
         "access": "free",
-        "story": "People talk fast, so you ask them again. You order at Lek's, just how you like it, and take a taxi home. Then Bee leaves for the day, and your friend Nat arrives.",
+        "story": "People talk fast, so you ask them again. You eat at Lek's, just how you like it, and take a taxi home. Your friend Nat has good news. You also learn to call for help.",
         "canSay": "You can order food the way you like it, pay and ask for help, in Thai.",
         "cultureNotes": [],
         "scenes": [
@@ -1331,29 +1331,29 @@
           {
             "id": "just-how-you-like-it",
             "title": "Just how you like it",
-            "phrases": ["not-spicy", "no-chili", "less-sweet", "really-really-delicious"]
+            "phrases": ["eat-here", "not-spicy", "no-chili", "less-sweet"]
           },
           {
             "id": "pay-and-get-around",
             "title": "Pay and go home",
-            "phrases": ["takeaway", "pay-by-scan", "pay-cash", "stop-here"]
+            "phrases": [
+              "takeaway",
+              "no-bag",
+              "can-i-pay-by-card",
+              "pay-cash",
+              "to-this-place",
+              "stop-here"
+            ]
           },
           {
             "id": "friends-and-neighbours",
             "title": "Friends and neighbours",
-            "phrases": [
-              "slept-well",
-              "where-off-to",
-              "out-for-walk",
-              "take-care",
-              "long-time-no-see",
-              "awesome"
-            ]
+            "phrases": ["where-off-to", "out-for-walk", "really-really-delicious", "awesome"]
           },
           {
             "id": "when-something-goes-wrong",
             "title": "When something goes wrong",
-            "phrases": ["im-lost", "help-me", "to-hospital", "call-an-ambulance", "call-the-police"]
+            "phrases": ["im-lost", "help-me", "call-an-ambulance", "to-hospital", "call-the-police"]
           }
         ],
         "bestKnown": "not-spicy",
@@ -1366,9 +1366,9 @@
             "text": "Chili first came from the Americas. It reached Thailand a few hundred years ago, when Ayutthaya was the capital.",
             "confirmedBy": "ai"
           },
-          "pay-by-scan": {
-            "title": "Payments by phone",
-            "text": "Thailand has about 70 million people. In mid-2025 PromptPay, the system behind these QR codes, handled more than 74 million payments and transfers a day.",
+          "no-bag": {
+            "title": "Plastic bags in Thailand",
+            "text": "7-Eleven and many other shops in Thailand stopped giving out plastic bags in 2020, to cut waste. Now a bag at 7-Eleven is free again, but you can say no if you do not need one.",
             "confirmedBy": "ai"
           }
         }
@@ -1440,6 +1440,20 @@
         },
         {
           "kind": "phrase",
+          "id": "eat-here",
+          "situation": "First days, Just how you like it",
+          "intent": "Answer \"Eat here or take away?\".",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: We'll eat here.",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: What would you like?",
+            "They may reply: Have a seat."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "not-spicy",
           "situation": "First days, Just how you like it",
           "intent": "Ordering a dish at a street food stall. Say \"Not spicy, please.\" in the shortest polite form.",
@@ -1488,21 +1502,6 @@
         },
         {
           "kind": "phrase",
-          "id": "really-really-delicious",
-          "situation": "First days, Just how you like it",
-          "intent": "The delighted version, much stronger than the polite \"It was really delicious\".",
-          "sentence": "statement",
-          "replies": 0,
-          "cue": "Lek, who runs the food stall, gives you a spoon to taste the new soup.",
-          "notes": [
-            "The line means: Really, really delicious!",
-            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
-            "How locals use it: The excited version, for people you already chat with.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Sùt sùt is stronger than mâak, very. Keep it for people you already chat with; for others, à-rɔ̀i mâak is enough."
-          ]
-        },
-        {
-          "kind": "phrase",
           "id": "takeaway",
           "situation": "First days, Pay and go home",
           "intent": "Ordering at a street food stall. Say you want the food to take away.",
@@ -1518,17 +1517,32 @@
         },
         {
           "kind": "phrase",
-          "id": "pay-by-scan",
+          "id": "no-bag",
           "situation": "First days, Pay and go home",
-          "intent": "Paying at a market stall. Ask whether you can pay with a QR code. The short everyday question is only: scan, can, or not. You hold up your phone, so the word for pay is not needed.",
+          "intent": "Paying at a 7-Eleven. Turn down the plastic bag, in the words people really use at the till.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I don't want a bag.",
+            "Said to: Shop or rental staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Sure, okay.",
+            "They may reply: Would you like a receipt?",
+            "From an earlier review: The owner asked for exactly this line: mâi ao tǔng, not want bag. Not mâi ráp tǔng. Keep both replies word for word. The tip, in exactly these words: Say it while your things are being scanned. Keep the polite word: mâi ao without it sounds blunt."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "can-i-pay-by-card",
+          "situation": "First days, Pay and go home",
+          "intent": "At the till of a shop or restaurant, with a foreign bank card in your hand. Ask whether you can pay with it: pay, card, can, or not.",
           "sentence": "question",
           "replies": 2,
           "notes": [
-            "The line means: Can I scan to pay?",
-            "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
-            "They may reply: You can scan right here.",
+            "The line means: Can I pay by card?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Yes, you can.",
             "They may reply: I only take cash.",
-            "From an earlier review: The tip, in exactly these words: Many foreign bank apps cannot pay Thai QR codes, so test yours first and carry cash. Without cash, ask before you order."
+            "From an earlier review: The tip, in exactly these words: Street stalls, markets and taxis usually want cash or a Thai QR payment. Some shops take cards only above a certain amount, so carry cash."
           ]
         },
         {
@@ -1548,6 +1562,20 @@
         },
         {
           "kind": "phrase",
+          "id": "to-this-place",
+          "situation": "First days, Pay and go home",
+          "intent": "Show the driver a map or an address and ask to go there.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: To this place, please.",
+            "Said to: A driver. Address: Older sibling, or uncle or aunt for an older driver.",
+            "They may reply: Which lane is it?",
+            "They may reply: OK, get in."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "stop-here",
           "situation": "First days, Pay and go home",
           "intent": "In the back of a taxi, close to the destination. Ask the driver to pull over right here.",
@@ -1559,23 +1587,6 @@
             "They may reply: Sure, no problem.",
             "They may reply: Is just ahead okay?",
             "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: To call the driver politely, say pîi (older brother or sister) first. Nɔ̀i means a little, but here it only softens the request."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "slept-well",
-          "situation": "First days, Friends and neighbours",
-          "intent": "Ask a friend who just got off the night bus whether they slept well.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: Did you sleep well?",
-            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: Yes, really well.",
-            "They may reply: Not really.",
-            "A word-for-word translation goes wrong here.",
-            "How locals use it: Asked to people you know well or stay with, not to a shopkeeper.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The second reply says \"not so well\", not that the person hardly slept. The tip, in exactly these words: Ask people you know well, such as a friend you travel with, when you meet in the morning."
           ]
         },
         {
@@ -1611,33 +1622,17 @@
         },
         {
           "kind": "phrase",
-          "id": "take-care",
+          "id": "really-really-delicious",
           "situation": "First days, Friends and neighbours",
-          "intent": "A warm goodbye to someone who is about to travel. Here the neighbour is leaving for a trip.",
+          "intent": "The delighted version, much stronger than the polite \"It was really delicious\".",
           "sentence": "statement",
-          "replies": 2,
+          "replies": 0,
+          "cue": "Lek, who runs the food stall, gives you a spoon to taste the new soup.",
           "notes": [
-            "The line means: Have a safe trip!",
-            "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
-            "They may reply: See you when I'm back!",
-            "They may reply: Thank you, you take care too!",
-            "A word-for-word translation goes wrong here.",
-            "How locals use it: Mostly for a longer goodbye or a journey, not for every goodbye.",
-            "From an earlier review: Keep the line and the Word Meanings. Keep both replies word for word, but put the one about coming back first, because it is the easier one. The tip, in exactly these words: Say this to someone leaving on a journey. Ná makes a line softer and friendlier, as in the goodbye bpai gɔ̀ɔn ná."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "long-time-no-see",
-          "situation": "First days, Friends and neighbours",
-          "intent": "Greet a friend you have not met for months.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: Long time no see!",
-            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: It really has been a long time!",
-            "They may reply: I've been up north."
+            "The line means: Really, really delicious!",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "How locals use it: The excited version, for people you already chat with.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Sùt sùt is stronger than mâak, very. Keep it for people you already chat with; for others, à-rɔ̀i mâak is enough."
           ]
         },
         {
@@ -1690,21 +1685,6 @@
         },
         {
           "kind": "phrase",
-          "id": "to-hospital",
-          "situation": "First days, When something goes wrong",
-          "intent": "Ask a driver or a passer-by to take you to a hospital now.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: Please take me to hospital.",
-            "Said to: A driver. Address: Older sibling, or uncle or aunt for an older driver.",
-            "They may reply: Which hospital?",
-            "They may reply: Get in, quick!",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: If they ask which hospital, say tîi glâi tîi-sùt, the nearest. If you know which one you want, say its name after roong-pá-yaa-baan."
-          ]
-        },
-        {
-          "kind": "phrase",
           "id": "call-an-ambulance",
           "situation": "First days, When something goes wrong",
           "intent": "Ask a passer-by to phone for an ambulance.",
@@ -1717,6 +1697,21 @@
             "They may reply: They're on their way.",
             "How locals use it: The ambulance number is 1669.",
             "From an earlier review: Keep the line, the Word Meanings and both replies. No medical advice. Please stands for the first and the last word on purpose, because this call is urgent. The tip, in exactly these words: Call 1669 for an ambulance, or show someone the number. Chûai and dûai around a request make it polite, not a shout."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "to-hospital",
+          "situation": "First days, When something goes wrong",
+          "intent": "Ask a driver or a passer-by to take you to a hospital now.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Please take me to hospital.",
+            "Said to: A driver. Address: Older sibling, or uncle or aunt for an older driver.",
+            "They may reply: Which hospital?",
+            "They may reply: Get in, quick!",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: If they ask which hospital, say tîi glâi tîi-sùt, the nearest. If you know which one you want, say its name after roong-pá-yaa-baan."
           ]
         },
         {
@@ -1803,7 +1798,7 @@
               "word": "build-can-i"
             },
             {
-              "phrase": "pay-by-scan"
+              "phrase": "can-i-pay-by-card"
             }
           ]
         },
@@ -2555,7 +2550,6 @@
             "id": "sit-down-and-choose",
             "title": "Sit down and choose",
             "phrases": [
-              "eat-here",
               "menu-please",
               "can-i-order",
               "whats-good",
@@ -2597,20 +2591,6 @@
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
-        {
-          "kind": "phrase",
-          "id": "eat-here",
-          "situation": "Street food and drinks, Sit down and choose",
-          "intent": "Answer \"Eat here or take away?\".",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: We'll eat here.",
-            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
-            "They may reply: What would you like?",
-            "They may reply: Have a seat."
-          ]
-        },
         {
           "kind": "phrase",
           "id": "menu-please",
@@ -3084,8 +3064,7 @@
               "card-minimum",
               "have-sunscreen",
               "heat-it-up",
-              "no-bag",
-              "can-i-pay-by-card",
+              "pay-by-scan",
               "pay-with-qr",
               "paid-already",
               "receipt-please"
@@ -3111,9 +3090,9 @@
           "bill-in-a-restaurant": "check-bill"
         },
         "goodToKnow": {
-          "no-bag": {
-            "title": "Plastic bags in Thailand",
-            "text": "7-Eleven and many other shops in Thailand stopped giving out plastic bags in 2020, to cut waste. Now a bag at 7-Eleven is free again, but you can say no if you do not need one.",
+          "pay-by-scan": {
+            "title": "Payments by phone",
+            "text": "Thailand has about 70 million people. In mid-2025 PromptPay, the system behind these QR codes, handled more than 74 million payments and transfers a day.",
             "confirmedBy": "ai"
           }
         }
@@ -3258,32 +3237,17 @@
         },
         {
           "kind": "phrase",
-          "id": "no-bag",
+          "id": "pay-by-scan",
           "situation": "Paying and shopping, At the 7-Eleven",
-          "intent": "Paying at a 7-Eleven. Turn down the plastic bag, in the words people really use at the till.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I don't want a bag.",
-            "Said to: Shop or rental staff. Address: Usually no word for \"you\". Older sibling when you need one.",
-            "They may reply: Sure, okay.",
-            "They may reply: Would you like a receipt?",
-            "From an earlier review: The owner asked for exactly this line: mâi ao tǔng, not want bag. Not mâi ráp tǔng. Keep both replies word for word. The tip, in exactly these words: Say it while your things are being scanned. Keep the polite word: mâi ao without it sounds blunt."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "can-i-pay-by-card",
-          "situation": "Paying and shopping, At the 7-Eleven",
-          "intent": "At the till of a shop or restaurant, with a foreign bank card in your hand. Ask whether you can pay with it: pay, card, can, or not.",
+          "intent": "Paying at a market stall. Ask whether you can pay with a QR code. The short everyday question is only: scan, can, or not. You hold up your phone, so the word for pay is not needed.",
           "sentence": "question",
           "replies": 2,
           "notes": [
-            "The line means: Can I pay by card?",
-            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
-            "They may reply: Yes, you can.",
+            "The line means: Can I scan to pay?",
+            "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: You can scan right here.",
             "They may reply: I only take cash.",
-            "From an earlier review: The tip, in exactly these words: Street stalls, markets and taxis usually want cash or a Thai QR payment. Some shops take cards only above a certain amount, so carry cash."
+            "From an earlier review: The tip, in exactly these words: Many foreign bank apps cannot pay Thai QR codes, so test yours first and carry cash. Without cash, ask before you order."
           ]
         },
         {
@@ -3524,7 +3488,6 @@
             "id": "in-the-taxi",
             "title": "In the taxi",
             "phrases": [
-              "to-this-place",
               "use-meter",
               "go-straight",
               "turn-left-here",
@@ -3662,20 +3625,6 @@
             "They may reply: How many people?",
             "What a Learner swaps in: any place name",
             "From an earlier review: The tip, in exactly these words: Point at the place on your phone and agree the price first. In a taxi with a meter, ask gòt mí-dtə̂ə mái (will you use the meter?)."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "to-this-place",
-          "situation": "Getting around, In the taxi",
-          "intent": "Show the driver a map or an address and ask to go there.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: To this place, please.",
-            "Said to: A driver. Address: Older sibling, or uncle or aunt for an older driver.",
-            "They may reply: Which lane is it?",
-            "They may reply: OK, get in."
           ]
         },
         {
@@ -5401,7 +5350,8 @@
               "help-you-carry",
               "getting-off-here",
               "there-yet",
-              "tell-me-when-there"
+              "tell-me-when-there",
+              "take-care"
             ]
           },
           {
@@ -5592,6 +5542,23 @@
         },
         {
           "kind": "phrase",
+          "id": "take-care",
+          "situation": "Buses, trains and boats, On the way",
+          "intent": "A warm goodbye to someone who is about to travel. Here the neighbour is leaving for a trip.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Have a safe trip!",
+            "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
+            "They may reply: See you when I'm back!",
+            "They may reply: Thank you, you take care too!",
+            "A word-for-word translation goes wrong here.",
+            "How locals use it: Mostly for a longer goodbye or a journey, not for every goodbye.",
+            "From an earlier review: Keep the line and the Word Meanings. Keep both replies word for word, but put the one about coming back first, because it is the easier one. The tip, in exactly these words: Say this to someone leaving on a journey. Ná makes a line softer and friendlier, as in the goodbye bpai gɔ̀ɔn ná."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "ticket-to-chiang-mai",
           "situation": "Buses, trains and boats, A longer trip",
           "intent": "Buy one bus or train ticket at the counter.",
@@ -5732,7 +5699,8 @@
               "turn-on-the-fan",
               "another-pillow",
               "gecko-in-my-room",
-              "cant-sleep"
+              "cant-sleep",
+              "slept-well"
             ]
           },
           {
@@ -6004,6 +5972,23 @@
             "They may reply: What's the matter?",
             "They may reply: Is it too hot?",
             "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: In the morning, the same words say that you couldn't sleep. To give a reason, add rɔ́ɔn (hot) or sǐang dang (it's noisy)."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "slept-well",
+          "situation": "At a hotel, A good night's sleep",
+          "intent": "Ask a friend who just got off the night bus whether they slept well.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Did you sleep well?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Yes, really well.",
+            "They may reply: Not really.",
+            "A word-for-word translation goes wrong here.",
+            "How locals use it: Asked to people you know well or stay with, not to a shopkeeper.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The second reply says \"not so well\", not that the person hardly slept. The tip, in exactly these words: Ask people you know well, such as a friend you travel with, when you meet in the morning."
           ]
         },
         {
@@ -7898,6 +7883,7 @@
             "phrases": [
               "im-here",
               "is-anyone-home",
+              "long-time-no-see",
               "brought-you-something",
               "this-is-my-friend",
               "lovely-home"
@@ -7970,6 +7956,20 @@
             "They may reply: Yes! Come in.",
             "They may reply: One moment, please.",
             "From an earlier review: The tip, in exactly these words: Call it from the door or the gate, and wait for an answer. If your friend's parents are at home, greet them first: sà-wàt-dii, hello."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "long-time-no-see",
+          "situation": "Visiting a friend, At the door",
+          "intent": "Greet a friend you have not met for months.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Long time no see!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: It really has been a long time!",
+            "They may reply: I've been up north."
           ]
         },
         {

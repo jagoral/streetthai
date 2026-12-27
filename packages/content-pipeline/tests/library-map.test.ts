@@ -55,10 +55,10 @@ const firstWeek = {
   ],
   "first-days": [
     ["sorry-what", "dont-know", "learning-thai", "thank-you-so-much"],
-    ["not-spicy", "no-chili", "less-sweet", "really-really-delicious"],
-    ["takeaway", "pay-by-scan", "pay-cash", "stop-here"],
-    ["slept-well", "where-off-to", "out-for-walk", "take-care", "long-time-no-see", "awesome"],
-    ["im-lost", "help-me", "to-hospital", "call-an-ambulance", "call-the-police"],
+    ["eat-here", "not-spicy", "no-chili", "less-sweet"],
+    ["takeaway", "no-bag", "can-i-pay-by-card", "pay-cash", "to-this-place", "stop-here"],
+    ["where-off-to", "out-for-walk", "really-really-delicious", "awesome"],
+    ["im-lost", "help-me", "call-an-ambulance", "to-hospital", "call-the-police"],
   ],
 } as const;
 

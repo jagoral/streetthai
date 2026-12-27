@@ -16,6 +16,7 @@
         "phrases": [
           "im-here",
           "is-anyone-home",
+          "long-time-no-see",
           "brought-you-something",
           "this-is-my-friend",
           "lovely-home"
@@ -583,6 +584,302 @@
                   "starts": [0.24, 0.46, 0.76, 0.96, 1.12],
                   "ends": [0.46, 0.76, 0.96, 1.12, 1.4],
                   "length": 1.7
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "long-time-no-see",
+      "status": "generated",
+      "meaning": "Long time no see!",
+      "tip": "Use it after weeks or months apart, not for someone you saw a few days ago.",
+      "lines": {
+        "male": {
+          "thai": "ไม่เจอกันนานเลยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jəə",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "naan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ləəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not", "meet", "each other", "long time", "really"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/greetings/long-time-no-see-male-31471c2f2dd0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.54, 0.8, 1.08, 1.36, 1.58],
+              "ends": [0.48, 0.8, 1.08, 1.36, 1.58, 1.9],
+              "length": 2.14
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่เจอกันนานเลยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jəə",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "naan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ləəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not", "meet", "each other", "long time", "really"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/greetings/long-time-no-see-female-e734c96800cd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.38, 0.74, 0.96, 1.22, 1.48],
+              "ends": [0.38, 0.74, 0.96, 1.22, 1.48, 1.8],
+              "length": 2.06
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "It really has been a long time!",
+          "lines": {
+            "male": {
+              "thai": "นั่นสิ นานมากเลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "nân",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sì",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "naan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["that", "surely", "long time", "very", "really"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/long-time-no-see-reply-1-male-47efca3ab020.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.66, 1.62, 1.98, 2.24, 2.42],
+                  "ends": [0.64, 0.86, 1.98, 2.24, 2.42, 2.7],
+                  "length": 2.85
+                }
+              }
+            },
+            "female": {
+              "thai": "นั่นสิ นานมากเลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "nân",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sì",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "naan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["that", "surely", "long time", "very", "really"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/long-time-no-see-reply-1-female-b21d9a32d518.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.54, 1.46, 1.84, 2.1, 2.3],
+                  "ends": [0.54, 0.8, 1.84, 2.1, 2.3, 2.58],
+                  "length": 2.72
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "I've been up north.",
+          "lines": {
+            "male": {
+              "thai": "ไปอยู่ทางเหนือมาครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "taang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nʉ̌a",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["go", "stay", "way", "north", "before now"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/long-time-no-see-reply-2-male-d1b72de11256.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.26, 0.56, 0.82, 1.22, 1.42],
+                  "ends": [0.26, 0.54, 0.8, 1.18, 1.42, 1.66],
+                  "length": 1.83
+                }
+              }
+            },
+            "female": {
+              "thai": "ไปอยู่ทางเหนือมาค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "taang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nʉ̌a",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["go", "stay", "way", "north", "before now"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/long-time-no-see-reply-2-female-df2291481173.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.26, 0.56, 0.8, 1.22, 1.52],
+                  "ends": [0.26, 0.56, 0.8, 1.22, 1.52, 1.78],
+                  "length": 1.96
                 }
               }
             }

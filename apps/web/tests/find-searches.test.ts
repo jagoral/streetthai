@@ -14,9 +14,9 @@ const searches: readonly (readonly [typed: string, phraseId: string])[] = [
   ["toilet", "where-toilet"],
   ["where is the toilet", "where-toilet"],
   ["Where's the bathroom?", "where-toilet"],
-  ["taxi", "stop-here"],
-  ["taxi driver", "stop-here"],
-  ["driver", "stop-here"],
+  ["taxi", "to-this-place"],
+  ["taxi driver", "to-this-place"],
+  ["driver", "to-this-place"],
   ["stop", "stop-here"],
   ["pull over", "stop-here"],
   ["petrol station", "fill-it-up"],
@@ -25,7 +25,7 @@ const searches: readonly (readonly [typed: string, phraseId: string])[] = [
   ["no spice", "not-spicy"],
   ["spicy no", "not-spicy"],
   ["not too spicy", "less-spicy"],
-  ["can i pay by card", sameWords("can-i-pay-by-card") ?? "pay-by-card"],
+  ["can i pay by card", "can-i-pay-by-card"],
   ["too expensive", "bit-expensive"],
   ["slow down", "drive-slower"],
   ["how do i get there", "how-to-get-there"],
@@ -47,8 +47,8 @@ const searches: readonly (readonly [typed: string, phraseId: string])[] = [
   ["bill", "check-bill"],
   ["how much", "how-much"],
   ["how much is this", "how-much"],
-  ["pay", "pay-by-scan"],
-  ["credit card", "pay-by-card"],
+  ["pay", "can-i-pay-by-card"],
+  ["credit card", "can-i-pay-by-card"],
   ["doctor", "to-hospital"],
   ["i need a doctor", "to-hospital"],
   ["emergency", "help-me"],
@@ -649,11 +649,6 @@ test("a question about what is in the food finds words, and no phrase that looks
   expect(typed.flatMap((text) => [...phraseIds(text), ...slugs(text)])).toEqual([]);
   expect(find("does this have egg").words.map(({ word }) => word.meaning)).toContain("egg");
 });
-
-/** The phrase that says exactly what was typed, once it has its sound and is in the library. */
-function sameWords(phraseId: string): string | undefined {
-  return phrases.find(({ id }) => id === phraseId)?.id;
-}
 
 function saysHowDishesAreFound(text: string): boolean {
   return !isPlainlyNoFood(text, { sets, phrases, dishes });
