@@ -7,9 +7,9 @@ import { StandingCat } from "./standing-cat.tsx";
 export function NoisyDrum() {
   return (
     <>
-      <ellipse cx="132" cy="-1" rx="20" ry="3" className="moving-shadow" />
+      <ellipse cx="137" cy="-1" rx="20" ry="3" className="moving-shadow" />
       <ListeningCat />
-      <g transform="translate(-34 0)">
+      <g transform="translate(-28 0)">
         <ellipse cx="83" cy="-1" rx="30" ry="3" className="moving-shadow" />
         <g transform="translate(83 -14) scale(.95)">
           <StandingCat />
