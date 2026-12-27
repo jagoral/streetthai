@@ -10,6 +10,7 @@ import { browserMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { StageFrame, headingTop, largestWords } from "../../stage/stage-frame.tsx";
 import { SaidAfterSound } from "../../components/said-after-sound.tsx";
+import { slowerThatPlays } from "../../components/slower-that-plays.ts";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
@@ -263,7 +264,11 @@ export function BuildUpStage({
               ride={reply === undefined ? buildUp.ride : replyRide}
               onMain={reply === undefined ? buildUp.pressMain : toggle}
               onNext={reply === undefined ? buildUp.pressNext : leaveReply}
-              slower={slower}
+              slower={slowerThatPlays(slower, {
+                audio,
+                isSounding: shownButtons.main === "stop",
+                play: reply === undefined ? buildUp.pressMain : toggle,
+              })}
               main={main}
               {...(isWide && {
                 beside: (
