@@ -10,6 +10,7 @@ import {
   savesToShow,
   writeDeviceRecord,
   type DeviceAnswer,
+  type DeviceFact,
   type DeviceRecord,
   type ProgressRequest,
 } from "@streetthai/progress";
@@ -41,6 +42,11 @@ export interface AreaRecord {
   note(): Promise<ProgressRequest>;
   /** Joins the answer to a request of `note`, and shows it in the area. Answers the record as it is now. */
   receive(sent: ProgressRequest, answer: DeviceAnswer): Promise<DeviceRecord>;
+  /**
+   * Notes what another area knows as learned in this one, and shows it here. It waits to be sent. A choice that was
+   * made here stays.
+   */
+  take(other: Pick<DeviceRecord, "entries">): Promise<DeviceRecord>;
 }
 
 /**
@@ -77,6 +83,23 @@ export function createAreaRecord(options: AreaRecordOptions): AreaRecord {
     return { bank, storage, day, record: noteFacts(withSaves, readFacts(storage, kept, day), day) };
   }
 
+  /** Joins something with the area as it is now, and shows the result in it. */
+  async function joined(join: (record: DeviceRecord, day: string) => DeviceRecord) {
+    const memoryBank = await options.openMemoryBank();
+    let shown: DeviceRecord | undefined;
+    await inTurn(async () => {
+      const { bank, storage, day, record } = await noted(memoryBank);
+      const next = join(record, day);
+      writeStores(storage, next, day);
+      keep(next);
+      await memoryBank.change(savesToShow(next, bank));
+      shown = markSavesShown(next);
+      keep(shown);
+    });
+    if (shown === undefined) throw new RangeError("the turn ended before the area was joined");
+    return shown;
+  }
+
   return {
     async note() {
       const memoryBank = await options.openMemoryBank();
@@ -89,20 +112,14 @@ export function createAreaRecord(options: AreaRecordOptions): AreaRecord {
       if (request === undefined) throw new RangeError("the turn ended before the area was noted");
       return request;
     },
-    async receive({ entries }, answer) {
-      const memoryBank = await options.openMemoryBank();
-      let shown: DeviceRecord | undefined;
-      await inTurn(async () => {
-        const { bank, storage, day, record } = await noted(memoryBank);
-        const next = receiveAnswer(record, entries, answer, day);
-        writeStores(storage, next, day);
-        keep(next);
-        await memoryBank.change(savesToShow(next, bank));
-        shown = markSavesShown(next);
-        keep(shown);
-      });
-      if (shown === undefined) throw new RangeError("the turn ended before the answer was joined");
-      return shown;
-    },
+    receive: ({ entries }, answer) =>
+      joined((record, day) => receiveAnswer(record, entries, answer, day)),
+    take: (other) =>
+      joined((record, day) => {
+        const facts = [...other.entries].flatMap(([name, entry]): readonly DeviceFact[] =>
+          entry.kind === "choice" && record.entries.has(name) ? [] : [entry],
+        );
+        return noteFacts(record, facts, day);
+      }),
   };
 }

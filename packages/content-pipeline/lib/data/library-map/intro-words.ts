@@ -1,6 +1,9 @@
 import type { IntroWord } from "./types.ts";
 
-/** The words of the Sound Spelling intro. `proposals` has the ones that left it, because ids are permanent. */
+/**
+ * The words that were recorded for the Sound Spelling intro. `soundIntroScreens` has those that it says. "You, to a close
+ * friend" is not among them, because beginners took it for the usual "you": "walk" of a Word Set has the same vowel.
+ */
 export const introWords: readonly IntroWord[] = [
   { id: "intro-rice", screen: "Tone changes meaning", meaning: "rice", soundSpelling: "kâao" },
   { id: "intro-white", screen: "Tone changes meaning", meaning: "white", soundSpelling: "kǎao" },

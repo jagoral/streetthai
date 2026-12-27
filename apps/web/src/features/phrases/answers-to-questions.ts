@@ -139,9 +139,10 @@ export const answers: readonly KnownAnswer[] = [
   },
   {
     card: "from-uk",
-    question: "You live here, right?",
-    answer: "thats-right",
-    meaning: "That's right!",
+    question: "What's your name?",
+    answer: "my-name-sam",
+    meaning: "My name's Sam.",
+    isExample: true,
   },
   {
     card: "live-here",

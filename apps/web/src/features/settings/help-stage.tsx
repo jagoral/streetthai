@@ -46,11 +46,11 @@ export function HelpStage(list: SettingsListProps) {
             title="Receipts and invoices"
             detail="Opens Paddle"
           />
-          <LegalCard page="refund" title="Refunds" />
+          <LegalCard page="terms" title="Terms" />
         </WaysOn>
         <WaysOn>
-          <LegalCard page="terms" title="Terms" />
           <LegalCard page="privacy" title="Privacy" />
+          <LegalCard page="refund" title="Refunds" />
         </WaysOn>
       </div>
       <div

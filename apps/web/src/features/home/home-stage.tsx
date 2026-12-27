@@ -249,7 +249,7 @@ export function HomeStage({
         }}
       >
         {hasSkipped ? (
-          <SkippedNote />
+          <SkippedNote nextId={next?.phrase.id} />
         ) : (
           <KnownNote next={next} done={done} hasSaidLines={hasSaidLines} />
         )}
