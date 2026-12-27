@@ -155,7 +155,7 @@ test("without the Pass a dish says these lines of a paid Topic and no others, an
   const packs = await Promise.all(committedLibrary.entries.map(({ load }) => load()));
   const lines = orderLinesOf(packs.map(parseStudioPack));
   const said = await Promise.all((await listDishes()).map(({ slug }) => getOrderChanges(slug)));
-  const open = new Set(said.flat().map(({ id }) => id));
+  const open = new Set<string>(said.flat().map(({ id }) => id));
   const paidAndOpen = lines.filter(({ id, packId }) => open.has(id) && paid.has(packId));
   expect(paidAndOpen.map(({ id }) => id).toSorted()).toEqual([
     "fried-egg",

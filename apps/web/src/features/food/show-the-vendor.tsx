@@ -1,4 +1,4 @@
-import type { Dish, DishSentence, OrderChange, Voice } from "@streetthai/content";
+import type { Voice } from "@streetthai/content";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { ShowThaiSheet, showThaiGutter } from "../../components/show-thai-sheet.tsx";
@@ -8,17 +8,12 @@ import { useShownInHistory } from "../../lib/shown-in-history.ts";
 import { cn } from "../../lib/utils.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { NotEverything } from "./not-everything.tsx";
-import { amountOf } from "./order-amount.ts";
-import { orderParts } from "./order-parts.ts";
-import { WhoSaysWhat } from "./polite-choice.tsx";
+import type { DishOrder } from "./use-dish-order.ts";
 
 export interface ShowTheVendorProps {
-  readonly dish: Dish;
-  readonly order: DishSentence;
-  /** What the Learner asks for after the order, each on rows of its own over what it means. */
-  readonly chosen: readonly OrderChange[];
+  /** The order, and what the Learner asks for after it, each on rows of its own over what it means. */
+  readonly said: Pick<DishOrder, "order" | "rows" | "says" | "chosen">;
   readonly voice: Voice;
-  readonly onVoiceChange: (voice: Voice) => void;
   /** Says the order and every change. It stops when the screen closes, because only this screen can stop it. */
   readonly playback: ClipPlayback;
   /** Hears that the screen opens, before anything on it can sound. */
@@ -27,35 +22,22 @@ export interface ShowTheVendorProps {
 
 /**
  * The Show the vendor button and the full screen it opens: the stored Thai as large as the phone allows, each
- * line over its English, and Play. The polite word stands over it, for somebody who meets it only here. Only the
- * words scroll. Closing gives the focus back to the button. The browser's Back closes it too.
+ * line over its English, and Play. Only the words scroll. Closing gives the focus back to the button. The browser's Back closes it too.
  */
 export function ShowTheVendor({
-  dish,
-  order,
-  chosen,
+  said: { order, rows, says, chosen },
   voice,
-  onVoiceChange,
   playback,
   onOpen,
 }: ShowTheVendorProps) {
   const shown = useShownInHistory("vendor");
-  const wasOpen = useRef(false);
+  useStopOnClose(shown.open, playback);
   const { height } = useStageWindow();
   const isOneOfMany = chosen.length > 1 && height < tallPhone;
-  const amount = amountOf(order);
-
-  useEffect(() => {
-    if (wasOpen.current && !shown.open) playback.stop();
-    wasOpen.current = shown.open;
-  });
 
   return (
     <Sheet {...shown}>
-      <SheetTrigger
-        onClick={onOpen}
-        className={cn(wayOnClassName, "bg-primary text-primary-foreground")}
-      >
+      <SheetTrigger onClick={onOpen} className={vendorButtonClassName}>
         Show the vendor
       </SheetTrigger>
       <ShowThaiSheet
@@ -65,14 +47,10 @@ export function ShowTheVendor({
         {...(chosen.length > 0 && { playLabel: playWith(chosen.length) })}
       >
         <VendorWords note={<NotEverything className="pt-3 pb-1" />}>
-          <WhoSaysWhat voice={voice} onChoose={onVoiceChange} className="pb-1" />
-          {rowsOf(order).map((row) => (
+          {rows.map((row) => (
             <ThaiToShow key={row.thai} line={row} isOneOfMany={isOneOfMany} isEven />
           ))}
-          <p className="text-ui-md text-muted-foreground">
-            {dish.name}
-            {amount !== undefined && `, ${amount}`}
-          </p>
+          <p className="text-ui-md text-muted-foreground">{says}</p>
           {chosen.map(({ id, meaning, lines }) => (
             <div
               key={id}
@@ -167,26 +145,22 @@ function VendorWords({ children, note }: VendorWordsProps) {
   );
 }
 
+/** Stops what the vendor hears when their screen closes, because the page has no Stop for it. */
+export function useStopOnClose(isOpen: boolean, { stop }: Pick<ClipPlayback, "stop">): void {
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (wasOpen.current && !isOpen) stop();
+    wasOpen.current = isOpen;
+  }, [isOpen, stop]);
+}
+
 /** What Play says when it says the order and the changes. */
 export function playWith(changes: number): string {
   return changes > 1 ? "Play all out loud" : "Play both out loud";
 }
 
-/** The classes of a button at the bottom of the dish page, of which two stand side by side. */
-export const wayOnClassName =
-  "min-h-15 min-w-0 flex-1 basis-32 rounded-full px-2 py-2 max-[359px]:px-1 text-ui-md font-medium transition-[scale] duration-120 ease-settle select-none active:scale-96 motion-reduce:active:scale-100 forced-colors:border";
-
-type VendorLine = Pick<DishSentence, "thai" | "syllables">;
-
-/** The dish and how many as lines of their own, so that no row holds the end of the one and the start of the other. */
-function rowsOf(order: DishSentence): readonly VendorLine[] {
-  const { firstRow, thaiRows } = orderParts(order);
-  if (firstRow === undefined || thaiRows === undefined) return [order];
-  return [
-    { thai: thaiRows[0], syllables: order.syllables.slice(0, firstRow) },
-    { thai: thaiRows[1], syllables: order.syllables.slice(firstRow) },
-  ];
-}
+const vendorButtonClassName =
+  "min-h-15 min-w-0 flex-1 basis-32 rounded-full px-2 py-2 max-[359px]:px-1 text-ui-md font-medium transition-[scale] duration-120 ease-settle select-none active:scale-96 motion-reduce:active:scale-100 forced-colors:border bg-primary text-primary-foreground";
 
 /** From this height, in px, three lines stand whole at their full size. */
 const tallPhone = 780;

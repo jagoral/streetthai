@@ -75,7 +75,7 @@ test.each(switches)(
   async ({ screen: Screen, key, lines, choose }) => {
     const props = { audio: new FakeAudioPlayer(), motion: new FakeRideMotion(true) };
     mountScreen(() => <Screen {...props} />);
-    await expect.element(page.getByRole("button", { name: /^Play/ })).toBeVisible();
+    await expect.element(page.getByRole("button", { name: /^Play/ }).first()).toBeVisible();
     if (key !== undefined) await userEvent.keyboard(key);
     await expect.poll(shownWords).toEqual(wordsOf(lines.male));
     const last = shownWords().length - 1;
@@ -237,16 +237,20 @@ function Food({ audio, motion }: ScreenProps) {
   const [memory] = useState(createStageMemory);
   const dish = packDish("pad-thai");
   return (
-    <DishDesktop
-      dishes={[dish]}
-      dish={dish}
-      audio={audio}
-      slower={slower}
-      voice={voice}
-      onVoiceChange={setVoice}
-      memory={memory}
-      motion={motion}
-    />
+    <>
+      <DishDesktop
+        dishes={[dish]}
+        dish={dish}
+        audio={audio}
+        slower={slower}
+        voice={voice}
+        memory={memory}
+        motion={motion}
+      />
+      <button type="button" onClick={() => setVoice("female")}>
+        kâ
+      </button>
+    </>
   );
 }
 

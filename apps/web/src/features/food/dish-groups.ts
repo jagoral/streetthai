@@ -36,5 +36,5 @@ export function inMenuOrder(dishes: readonly Dish[]): readonly Dish[] {
   return dishGroups(dishes).flatMap(({ star, others }) => [star, ...others]);
 }
 
-/** Where the first dish of a kind is not its star: pad kra pao usually comes without the egg of its picture. */
-const chosenStars: ReadonlyMap<DishKind, string> = new Map([["rice", "khao-mok-gai"]]);
+/** The star of a kind that has one of its own. Of the others it is the first dish. */
+const chosenStars: ReadonlyMap<DishKind, string> = new Map([["rice", "pad-kra-pao"]]);
