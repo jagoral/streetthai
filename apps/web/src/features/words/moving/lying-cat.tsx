@@ -30,8 +30,8 @@ export function LyingCat() {
           <CatFace />
         </g>
       </g>
-      <ellipse cx="-38" cy="-12.500" rx="7" ry="4.500" fill="#f0b368" />
-      <ellipse cx="-20" cy="-12.500" rx="7" ry="4.500" fill="#f0b368" />
+      <ellipse cx="-39" cy="-12.500" rx="7" ry="4.500" fill="#f0b368" />
+      <ellipse cx="-14" cy="-12.500" rx="7" ry="4.500" fill="#f0b368" />
     </>
   );
 }

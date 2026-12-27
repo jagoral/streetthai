@@ -16,8 +16,8 @@ import waitStyles from "./wait-tortoise.css?inline";
 import { WaitTortoise } from "./wait-tortoise.tsx";
 import wakeStyles from "./wake-cat.css?inline";
 import { WakeCat } from "./wake-cat.tsx";
-import walkStyles from "./walk-ant.css?inline";
-import { WalkAnt } from "./walk-ant.tsx";
+import walkStyles from "./walk-cat.css?inline";
+import { WalkCat } from "./walk-cat.tsx";
 import workStyles from "./work-cat.css?inline";
 import { WorkCat } from "./work-cat.tsx";
 import frameStyles from "./moving-picture.css?inline";
@@ -32,7 +32,7 @@ export const everydayActions: SetPictures = {
     "word-do-drink": DrinkElephant,
     "word-do-buy": BuyTortoise,
     "word-do-sit": SitElephant,
-    "word-do-walk": WalkAnt,
+    "word-do-walk": WalkCat,
     "word-do-sleep": SleepCat,
     "word-do-wake-up": WakeCat,
     "word-do-work": WorkCat,

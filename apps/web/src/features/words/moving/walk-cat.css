@@ -1,0 +1,137 @@
+[data-picture="word-do-walk"] {
+  .cat-asleep {
+    opacity: 0;
+  }
+
+  .walk-way {
+    transform: translateX(33px);
+  }
+
+  [data-step="1"] .walk-way {
+    transform: translateX(88px);
+  }
+
+  [data-step="2"] .walk-way {
+    transform: translateX(138px);
+  }
+
+  .walk-follows {
+    transform: translateX(-20px);
+  }
+
+  [data-step="2"] .walk-follows {
+    transform: translateX(66px);
+  }
+
+  [data-step="0"] .walk-first,
+  :is([data-step="0"], [data-step="1"]) .walk-next {
+    opacity: 0;
+  }
+
+  .walk-ahead,
+  .walk-back {
+    transform-box: view-box;
+    transform-origin: 0 0;
+  }
+
+  :is([data-step="1"], [data-step="2"]) {
+    & .walk-ahead {
+      transform: rotate(-24deg);
+    }
+
+    & .walk-back {
+      transform: rotate(24deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-step="1"]:not([data-next]) .walk-way {
+      animation: walk-on 1680ms linear var(--voice-at) backwards;
+    }
+
+    [data-step="2"]:not([data-next]) .walk-way {
+      animation: walk-further 1680ms linear var(--voice-at) backwards;
+    }
+
+    [data-step="2"]:not([data-next]) .walk-follows {
+      animation: walk-after 2100ms linear var(--voice-at) backwards;
+
+      & .ant-leg {
+        animation: ant-stride 140ms ease-in-out var(--voice-at) 15 alternate;
+      }
+    }
+
+    :is([data-step="1"], [data-step="2"]):not([data-next]) {
+      & .walk-bob {
+        animation: walk-bob 210ms ease-in-out var(--voice-at) 8 alternate;
+      }
+
+      & .walk-ahead {
+        animation: walk-stride 420ms ease-in-out var(--voice-at) 4 alternate-reverse;
+      }
+
+      & .walk-back {
+        animation: walk-stride 420ms ease-in-out var(--voice-at) 4 alternate;
+      }
+    }
+
+    [data-step="1"]:not([data-next]) .walk-first,
+    [data-step="2"]:not([data-next]) .walk-next {
+      & path {
+        animation: walk-print 100ms linear var(--voice-at) backwards;
+      }
+
+      & path:nth-of-type(2) {
+        animation-delay: calc(var(--voice-at) + 420ms);
+      }
+
+      & path:nth-of-type(3) {
+        animation-delay: calc(var(--voice-at) + 840ms);
+      }
+
+      & path:nth-of-type(4) {
+        animation-delay: calc(var(--voice-at) + 1260ms);
+      }
+    }
+  }
+}
+
+@keyframes walk-on {
+  from {
+    transform: translateX(33px);
+  }
+}
+
+@keyframes walk-further {
+  from {
+    transform: translateX(88px);
+  }
+}
+
+@keyframes walk-after {
+  from {
+    transform: translateX(-20px);
+  }
+}
+
+@keyframes walk-bob {
+  to {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes walk-stride {
+  from {
+    transform: rotate(30deg);
+  }
+
+  to {
+    transform: rotate(-30deg);
+  }
+}
+
+@keyframes walk-print {
+  from {
+    opacity: 0;
+  }
+}
