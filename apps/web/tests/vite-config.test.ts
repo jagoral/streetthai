@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { createContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
-import { resolveConfig } from "vite";
+import { mergeConfig, resolveConfig, type InlineConfig } from "vite";
 import { expect, test } from "vitest";
 import { BUILD_MODE } from "../src/build-mode.ts";
 import { loadBuildContent } from "../src/build-content.ts";
@@ -17,10 +17,11 @@ import viteConfig, {
 } from "../vite.config.ts";
 
 const webDir = new URL("../", import.meta.url);
-const webConfig = {
-  configFile: fileURLToPath(new URL("vite.config.ts", webDir)),
-  root: fileURLToPath(webDir),
-};
+/**
+ * What Vite makes of the config file and the options of a command. The file is loaded once, above: Vite would
+ * bundle it and run it again, with the whole library, for each question.
+ */
+const webConfig: InlineConfig = { ...viteConfig, configFile: false, root: fileURLToPath(webDir) };
 
 interface RootManifest {
   workspaces: { catalog: Record<string, string> };
@@ -48,7 +49,7 @@ test("vite-plugin-pwa builds and workbox-window ships, both pinned exactly in th
 
 test("a build writes its pages from a free port of its own, and never moves aside to another address", async () => {
   const { preview } = await resolveConfig(
-    { ...webConfig, preview: { port: 0 } },
+    mergeConfig(webConfig, { preview: { port: 0 } }),
     "serve",
     "production",
     "production",
@@ -60,7 +61,10 @@ test("a build writes its pages from a free port of its own, and never moves asid
 test("a dev server stands at one exact address, unless somebody opens it to a phone", async () => {
   const { server } = await resolveConfig(webConfig, "serve");
   expect(server.host).toBe("127.0.0.1");
-  const { server: open } = await resolveConfig({ ...webConfig, server: { host: true } }, "serve");
+  const { server: open } = await resolveConfig(
+    mergeConfig(webConfig, { server: { host: true } }),
+    "serve",
+  );
   expect(open.host).toBe(true);
 });
 

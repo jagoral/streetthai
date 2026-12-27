@@ -29,10 +29,17 @@ export function matchText(text: string): Matching | undefined {
   const forms = formsOf(wanted);
   const named = [...forms, ...others.flatMap(withPlurals)];
   const inFull = wanted.includes(" ") ? wordsOf(text).join(" ") : undefined;
-  const fits = (english: string) =>
-    (inFull !== undefined && has(fullText(english), inFull)) ||
-    [wanted, ...others].some((part) => has(english, part)) ||
-    forms.some((form) => hasWhole(english, form));
+  const begins = [wanted, ...others].map((part) => ` ${part}`);
+  const wholes = forms.filter((form) => !form.startsWith(wanted)).map(asWhole);
+  const names = named.map(asWhole);
+  const fits = (english: string) => {
+    const said = spaced(english);
+    return (
+      hasOne(said, begins) ||
+      hasOne(said, wholes) ||
+      (inFull !== undefined && has(fullText(english), inFull))
+    );
+  };
   const rank = (english: string) => {
     const said = unexplained(english);
     const isFirst = (parts: readonly string[]) =>
@@ -47,7 +54,7 @@ export function matchText(text: string): Matching | undefined {
     fits: (english, extra = []) =>
       fits(english) ||
       extra.some((word) => forms.includes(word) || (wanted.length >= 6 && word.startsWith(wanted))),
-    isNamed: (english) => named.some((form) => hasWhole(english, form)),
+    isNamed: (english) => hasOne(spaced(english), names),
     hasPhrases: true,
     isAside: (english) => rank(english) >= onlyExplained,
     rank,
@@ -73,26 +80,21 @@ export function matchWords(text: string): Matching | undefined {
   const refused = new Set(
     hasMeaning && looked.includes(no) && behind.length === 0 ? looked : behind,
   );
-  const formsIn = remembered((word) => [
-    ...formsOf(word),
-    ...otherWordsFor(word).flatMap(withPlurals),
+  const partsFor = remembered((word) => [
+    ...[...formsOf(word), ...otherWordsFor(word).flatMap(withPlurals)].map(asWhole),
+    ...(word === last && word.length > 2 ? [` ${word}`] : []),
   ]);
-  const isIn = (english: string, word: string) =>
-    formsIn(word).some((form) => hasWhole(english, form)) ||
-    (word === last && word.length > 2 && has(english, word));
   const fits = (english: string, extra: readonly string[] = []) => {
     if (extra.includes(whole)) return true;
     const pieces = looked.length > 1 ? extra : extra.filter((part) => !part.includes(" "));
     const clauses = clausesOf(english);
     return looked.every((word) => {
-      if (word === no) return clauses.some((clause) => hasWhole(clause, no));
-      const isRefused = refused.has(word);
+      if (word === no) return clauses.some(({ said }) => said.includes(asWhole(no)));
+      const parts = partsFor(word);
+      if (refused.has(word)) return clauses.some(({ afterNo }) => hasOne(afterNo, parts));
       return (
-        clauses.some((clause) => {
-          const [before = "", ...after] = clause.split(` ${no} `);
-          return isIn(isRefused ? after.join(" ") : before, word);
-        }) ||
-        (!isRefused && pieces.some((part) => isIn(part, word)))
+        clauses.some(({ beforeNo }) => hasOne(beforeNo, parts)) ||
+        pieces.some((piece) => hasOne(spaced(piece), parts))
       );
     });
   };
@@ -102,7 +104,11 @@ export function matchWords(text: string): Matching | undefined {
     hasPhrases: !asksWhatIsInside.test(typed.join(" ")),
     isAside: (english) => !fits(unexplained(english)),
     rank(english) {
-      const missing = typed.filter((word) => !clausesOf(english).some((one) => isIn(one, word)));
+      const clauses = clausesOf(english);
+      const missing = typed.filter((word) => {
+        const parts = partsFor(word);
+        return !clauses.some(({ said }) => hasOne(said, parts));
+      });
       if (looked.length === 1 || !hasWhole(english, whole)) return missing.length;
       return missing.length - (plain(english).startsWith(whole) ? 0.75 : 0.5);
     },
@@ -121,9 +127,20 @@ export function asksAboutFood(text: string): boolean {
   return [asksWhatIsInside, asksWhatIsThere, asksForAdvice].some((asks) => asks.test(typed));
 }
 
-/** The parts of a sentence between its signs, in single words, with a space at both ends. */
-const clausesOf = remembered((english: string): readonly string[] =>
-  english.split(/[.,!?;:()]/).map((clause) => ` ${wordsOf(clause).join(" ")} `),
+/** A part of a sentence between its signs, in single words, with a space at both ends. */
+interface Clause {
+  readonly said: string;
+  /** What stands before the first "no", which is all of it when it has none. */
+  readonly beforeNo: string;
+  readonly afterNo: string;
+}
+
+const clausesOf = remembered((english: string): readonly Clause[] =>
+  english.split(/[.,!?;:()]/).map((clause) => {
+    const said = ` ${wordsOf(clause).join(" ")} `;
+    const [before = "", ...after] = said.split(asWhole(no));
+    return { said, beforeNo: spaced(before), afterNo: spaced(after.join(" ")) };
+  }),
 );
 
 /** The words of a text without short forms, so that "what's" is "what is", and every "not" is a "no". */
@@ -186,6 +203,15 @@ export const smallWords: ReadonlySet<string> = new Set(
     "nearest closest near nearby please so very",
   ].flatMap((line) => line.split(" ")),
 );
+
+/** Whether a text with a space at both ends has one of `parts`, which begin with a space too. */
+function hasOne(said: string, parts: readonly string[]): boolean {
+  return parts.some((part) => said.includes(part));
+}
+
+function asWhole(word: string): string {
+  return ` ${word} `;
+}
 
 function has(english: string, part: string): boolean {
   return spaced(english).includes(` ${part}`);
