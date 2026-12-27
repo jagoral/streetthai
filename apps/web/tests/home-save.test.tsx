@@ -49,7 +49,7 @@ test("a mouse click on Save leaves the focus, so Space still plays, and the keyb
 });
 
 test("Home asks for the polite word only while none was chosen, and then never again", async () => {
-  const app = await mountApp("/");
+  const app = await mountApp("/", { hasNoWord: true });
   const question = page.getByRole("group", { name: "Polite word" });
   await expect.element(question).toBeVisible();
   await question.getByRole("button", { name: "kâ" }).click();
