@@ -195,7 +195,11 @@ function hasMark(text: string | undefined): boolean {
   return text !== undefined && markOf(text) !== undefined;
 }
 
-const setsThatExplain: ReadonlySet<string> = new Set(["everyday-actions", "opposites"]);
+const setsThatExplain: ReadonlySet<string> = new Set([
+  "everyday-actions",
+  "opposites",
+  "free-time-activities",
+]);
 
 const toneTwins: ReadonlySet<string> = new Set(["word-is-near", "word-is-far"]);
 
@@ -209,7 +213,7 @@ const groupsOfSets: ReadonlyMap<string, readonly { title: string; first: string 
       { title: "Going out", first: "word-go-to-the-sea" },
       { title: "Music and films", first: "word-listening-to-music" },
       { title: "Sport", first: "word-football" },
-      { title: "More hobbies", first: "word-play-games" },
+      { title: "Games, cooking, books and photos", first: "word-play-games" },
     ],
   ],
 ]);

@@ -1,10 +1,11 @@
 import type { Voice, WholeWordSet } from "@streetthai/content";
-import { getRouteApi, Link } from "@tanstack/react-router";
+import { getRouteApi, Link, useLocation } from "@tanstack/react-router";
 import {
   Fragment,
   useCallback,
   useEffect,
   useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -21,7 +22,7 @@ import type { RowCard } from "../phrases/phrase-row.tsx";
 import { listSearch, originSearch, type SetOrigin } from "../saved/list-search.ts";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { GLIDE_MS } from "./glide-scroll.ts";
-import { useSteadyRows } from "./moving/steady-rows.ts";
+import { showOpenRow, useSteadyRows } from "./moving/steady-rows.ts";
 import type { SetPictures } from "./moving/moving-pictures.ts";
 import { useSetPictures } from "./moving/use-set-pictures.ts";
 import { WordStage } from "./moving/word-stage.tsx";
@@ -195,11 +196,13 @@ export function WordRows({
   style,
   ...row
 }: WordRowsProps) {
-  const { content, movingPictures } = root.useRouteContext();
+  const { content, movingPictures, openWords } = root.useRouteContext();
+  const entry = useLocation({ select: ({ state }) => state.key });
   const uses = useVerbUses(content, set);
   const [last, setLast] = useState<string | undefined>(() =>
-    startsOpen(set.id) ? set.words[0]?.id : undefined,
+    startsOpen(set.id) ? (openWords.of(entry) ?? { word: set.words[0]?.id }).word : undefined,
   );
+  useEffect(() => openWords.leave(entry, { word: last }), [entry, last, openWords]);
   const [isTapped, setIsTapped] = useState(!startsOpen(set.id));
   const { state, tapRow, onBroken } = playAll;
   const { turn, failed } = state;
@@ -214,6 +217,14 @@ export function WordRows({
   const list = useRef<HTMLDivElement>(null);
   const headings = useId();
   useSteadyRows(list, open, last, isTapped);
+  const isBack = !isTapped && open !== undefined && open !== set.words[0]?.id;
+  useLayoutEffect(() => {
+    const opened = list.current?.querySelector('[data-slot="word-row"]:has([data-open])');
+    if (!isBack || !opened) return;
+    showOpenRow(opened);
+    const frame = requestAnimationFrame(() => showOpenRow(opened));
+    return () => cancelAnimationFrame(frame);
+  }, [isBack]);
   const close = useCallback(() => {
     setIsTapped(true);
     setLast(undefined);

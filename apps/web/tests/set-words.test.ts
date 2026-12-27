@@ -107,7 +107,7 @@ test("the groups of Hobbies hold all its words once, and no group is parted betw
     "Going out",
     "Music and films",
     "Sport",
-    "More hobbies",
+    "Games, cooking, books and photos",
   ]);
   expect(groups.map(({ from }) => from)).toEqual([0, ...groups.slice(0, -1).map(({ to }) => to)]);
   expect(groups.at(-1)?.to).toBe(hobbies.words.length);

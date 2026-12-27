@@ -207,6 +207,7 @@ export const WordRow = memo(function WordRow({
             hasMeanings={hasMeanings}
             voice={voice}
             audio={audio}
+            motion={motion}
             onPlay={opening.giveWay}
           />
           {twins !== undefined && (
