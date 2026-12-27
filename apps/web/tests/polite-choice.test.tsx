@@ -1,9 +1,8 @@
-import { politeWords, type ContentCatalog } from "@streetthai/content";
+import { politeWords } from "@streetthai/content";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { politeWordKey } from "../src/db/learner-voice-store.ts";
-import { mountApp, useAppPage, type AppSetup } from "./app-harness.tsx";
-import { frozenCatalog } from "./frozen-pack.ts";
+import { mountApp, useAppPage } from "./app-harness.tsx";
 import type { PageSize } from "./screen-checks.ts";
 
 const phone: PageSize = [390, 844];
@@ -53,15 +52,8 @@ test("a tap on the other word changes the choice, and its own time begins", asyn
 });
 
 test("without the sound, as without a signal, it is chosen and the card closes", async () => {
-  const withSound = frozenCatalog.topics[0]?.scenes[0]?.phrases[0]?.id;
-  const content: ContentCatalog = {
-    ...frozenCatalog,
-    getPhrase: (id) =>
-      id === withSound ? Promise.reject(new Error("no signal")) : frozenCatalog.getPhrase(id),
-  };
-  const { audio, local, sleeps } = await open(`/topics/${frozenCatalog.topics[0]?.id}`, {
-    content,
-  });
+  const { audio, local, sleeps } = await open("/phrases/less-sweet");
+  audio.playPart = () => {};
   await card("female").click();
   await expect.element(card("female")).toHaveAttribute("aria-pressed", "true");
   await expect.poll(() => local.get(politeWordKey)).toBe("ka");
@@ -76,9 +68,9 @@ interface Sleep {
 }
 
 /** Opens the page for somebody without a polite word. The time that the card stays ends when the test says so. */
-async function open(path: string, setup: AppSetup = {}) {
+async function open(path: string) {
   const local = new Map<string, string>();
-  const app = await mountApp(path, { ...setup, isNew: true, local });
+  const app = await mountApp(path, { isNew: true, local });
   await expect.element(question()).toBeVisible();
   const sleeps: Sleep[] = [];
   app.clock.sleep = (ms) => {
