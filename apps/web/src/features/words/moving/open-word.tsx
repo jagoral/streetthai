@@ -1,7 +1,8 @@
-import type { ClipTiming, SpokenLine } from "@streetthai/content";
-import { useLayoutEffect, useRef, type ComponentType, type CSSProperties } from "react";
+import type { SpokenLine } from "@streetthai/content";
+import { useLayoutEffect, useRef, type ComponentType } from "react";
 import { ToneSyllables } from "../../../components/tone-syllables.tsx";
 import type { BallRide } from "../../../ride/use-ball-ride.ts";
+import { MovingPicture } from "./moving-picture.tsx";
 import { slide } from "./steady-rows.ts";
 import { usePictureStep, type PictureStepOptions } from "./use-picture-step.ts";
 
@@ -18,8 +19,8 @@ export interface OpenWordProps extends PictureStepOptions {
  * voice, and the word under it, larger. The word glides there from its place in the row. All of it is only for
  * the eye, because the button of the row says the word.
  */
-export function OpenWord({ word, drawing: Drawing, line, ride, ...options }: OpenWordProps) {
-  const { step, next } = usePictureStep(options);
+export function OpenWord({ word, drawing, line, ride, ...options }: OpenWordProps) {
+  const state = usePictureStep(options);
   const large = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const element = large.current;
@@ -39,31 +40,10 @@ export function OpenWord({ word, drawing: Drawing, line, ride, ...options }: Ope
   }, []);
   return (
     <div aria-hidden="true" data-picture={word} className="open-word">
-      <div
-        data-slot="moving-picture"
-        data-step={step}
-        data-next={next}
-        className="moving-picture"
-        style={voiceTimes(line.clip?.timing)}
-      >
-        <svg viewBox="0 -86 166 86" className="moving-drawing">
-          <Drawing />
-        </svg>
-      </div>
+      <MovingPicture drawing={drawing} timing={line.clip?.timing} state={state} />
       <div ref={large} className="open-word-thai">
         <ToneSyllables syllables={line.syllables} size="long" ride={ride} ring={false} />
       </div>
     </div>
   );
-}
-
-interface VoiceTimes extends CSSProperties {
-  "--voice-at": string;
-  "--voice-for": string;
-}
-
-function voiceTimes(timing: ClipTiming | undefined): VoiceTimes | undefined {
-  const [start, end] = [timing?.starts[0], timing?.ends.at(-1)];
-  if (start === undefined || end === undefined) return undefined;
-  return { "--voice-at": `${start}s`, "--voice-for": `${end - start}s` };
 }

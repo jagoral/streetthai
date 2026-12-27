@@ -19,7 +19,9 @@ import { listSearch, originSearch, type SetOrigin } from "../saved/list-search.t
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { GLIDE_MS } from "./glide-scroll.ts";
 import { useSteadyRows } from "./moving/steady-rows.ts";
+import type { SetPictures } from "./moving/moving-pictures.ts";
 import { useSetPictures } from "./moving/use-set-pictures.ts";
+import { WordStage } from "./moving/word-stage.tsx";
 import { leadsInCircle } from "./phrase-words.ts";
 import {
   closingTitle,
@@ -142,6 +144,7 @@ export function SaidLine({ playAll: { said } }: SaidLineProps) {
 
 export interface WordRowsProps extends SetProps {
   cards: readonly RowCard[];
+  pictures: SetPictures | undefined;
   playAll: PlayAllHere;
   isLate: boolean;
   audio: AudioPlayer;
@@ -161,6 +164,7 @@ export interface WordRowsProps extends SetProps {
 export function WordRows({
   set,
   cards,
+  pictures,
   playAll,
   onHeard = playAll.onHeard,
   isStill = false,
@@ -170,11 +174,11 @@ export function WordRows({
   ...row
 }: WordRowsProps) {
   const { movingPictures } = root.useRouteContext();
-  const pictures = useSetPictures(movingPictures, set.id);
   const [last, setLast] = useState<string | undefined>(undefined);
   const { state, tapRow, onBroken } = playAll;
-  const { at, turn, failed } = state;
-  if (at !== undefined && last !== undefined) setLast(undefined);
+  const { turn, failed } = state;
+  const at = state.isOnStage ? undefined : state.at;
+  if (state.at !== undefined && last !== undefined) setLast(undefined);
   const open =
     last !== undefined && pictures?.drawings[last] !== undefined && at === undefined
       ? last
@@ -202,9 +206,20 @@ export function WordRows({
   return (
     <>
       {pictures !== undefined && (
-        <style href={`moving-${set.id}`} precedence="moving">
-          {pictures.styles}
-        </style>
+        <>
+          <style href={`moving-${set.id}`} precedence="moving">
+            {pictures.styles}
+          </style>
+          <WordStage
+            title={set.title}
+            cards={cards}
+            pictures={pictures}
+            playAll={playAll}
+            voice={row.voice}
+            audio={row.audio}
+            motion={row.motion}
+          />
+        </>
       )}
       <div
         ref={list}
@@ -244,6 +259,11 @@ export function WordRows({
       </div>
     </>
   );
+}
+
+/** The pictures of a set, once they are here. */
+export function useWordPictures({ set }: SetProps): SetPictures | undefined {
+  return useSetPictures(root.useRouteContext().movingPictures, set.id);
 }
 
 /** Escape closes the open word first. Only the next one leaves the page. */
