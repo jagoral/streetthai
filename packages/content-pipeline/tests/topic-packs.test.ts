@@ -541,6 +541,31 @@ describe("a published word", () => {
   test("stays as it is until its text is approved", () => {
     expect(refreshed(written, "places").words).toEqual(pack.words);
   });
+
+  describe("that the map makes a phrase", () => {
+    const before = parseStudioPack({ ...taxi, words: pack.words });
+    const scenes = taxi.topic?.scenes.map((scene) =>
+      scene.id === "end" ? { ...scene, phrases: [...scene.phrases, item.id] } : scene,
+    );
+    const after = parseStudioPack({
+      ...taxi,
+      topic: { ...taxi.topic, scenes },
+      phrases: [...taxi.phrases, phrase(item.id)],
+    });
+    const from = { ...library([after]), published: [before] };
+
+    test("stays a word with its sound until the phrase is published", () => {
+      const waiting = refreshed(from, "taxi");
+      expect(waiting.words).toEqual(pack.words);
+      expect(idsIn(waiting)).toEqual(idsIn(taxi));
+    });
+
+    test("leaves the words once the phrase is published", () => {
+      const done = refreshed({ ...from, published: [before, after] }, "taxi");
+      expect(done.words).toEqual([]);
+      expect(idsIn(done)).toEqual(idsIn(after));
+    });
+  });
 });
 
 test("a dish gets a new kind, description and note without new audio, and loses a note that is gone", () => {

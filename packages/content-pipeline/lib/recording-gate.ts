@@ -14,7 +14,7 @@ import { nativeList } from "./native-list.ts";
 import type { NativeList } from "./parse/library-records.ts";
 import type { Topic } from "./parse/manifest.ts";
 import { textHash } from "./text-hash.ts";
-import { packTopic, packWordSet, refreshedPacks } from "./topic-packs.ts";
+import { kindInPack, packTopic, packWordSet, refreshedPacks } from "./topic-packs.ts";
 
 /** Thrown when the library itself is broken, or a Topic has nothing to record. Nothing is recorded. */
 export class RecordingRefusedError extends Error {
@@ -93,9 +93,9 @@ export class ApprovedLibrary {
         return card === undefined ? [] : [[item.id, { item, card }] as const];
       }),
     );
-    const own = topic.items.flatMap(({ id, kind }) => {
-      const card = cards.get(id)?.card;
-      return card === undefined ? [] : [{ id, kind, card }];
+    const own = topic.items.flatMap((item) => {
+      const card = cards.get(item.id)?.card;
+      return card === undefined ? [] : [{ id: item.id, kind: kindInPack(item, card), card }];
     });
     const ofKind = (wanted: string) =>
       own.filter(({ kind }) => kind === wanted).map(({ card }) => card);
