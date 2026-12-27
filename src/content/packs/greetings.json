@@ -1249,7 +1249,7 @@
       "id": "sorry",
       "status": "generated",
       "meaning": "Sorry!",
-      "tip": "It also works as \"excuse me\", to get past someone or before a question. It can soften a no to an older person too.",
+      "tip": "It also works as “excuse me”, to get past someone or before a question. It can soften a no to an older person too.",
       "lines": {
         "male": {
           "thai": "ขอโทษครับ",
@@ -4400,7 +4400,7 @@
           }
         }
       },
-      "cue": "Your neighbour Bee asks, \"Shall we have lunch at one?\"",
+      "cue": "Your neighbour Bee asks, “Shall we have lunch at one?”",
       "replyVariants": []
     },
     {

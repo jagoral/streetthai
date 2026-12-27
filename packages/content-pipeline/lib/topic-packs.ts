@@ -6,6 +6,7 @@ import {
   type VendorLine,
   type Voice,
   voices,
+  type WordCard,
 } from "@streetthai/content";
 import { cardsOf, libraryItems, refusedCards, type LibraryItem } from "./library-item.ts";
 import type { Library } from "./library.ts";
@@ -29,7 +30,7 @@ export class LostCardError extends Error {
  * replacement stays until Learners have the replacement, or until that is cut too. A card whose Thai the
  * native speaker refused goes at once. Replies get their checked Word Meanings, and prices the words of
  * their approved text. A phrase whose approved text sounds the same gets its new Word Meanings, tip and
- * English. It writes no text and records nothing, so a new
+ * English, and so does a word. It writes no text and records nothing, so a new
  * label, story or place needs no audio. A Topic without a published card has no pack.
  */
 export function refreshedPacks(library: Library): readonly StudioPack[] {
@@ -37,10 +38,7 @@ export function refreshedPacks(library: Library): readonly StudioPack[] {
   const cards = new Map(
     library.published
       .flatMap(cardsOf)
-      .map(
-        ([id, card]) =>
-          [id, withPriceWords(withNewWords(card, texts.get(id)), texts.get(id))] as const,
-      )
+      .map(([id, card]) => [id, withNewEnglish(card, texts.get(id))] as const)
       .map(([id, card]) => [id, withReplyMeanings(card, library.replyMeanings)] as const),
   );
   const items = library.manifest.topics.flatMap((topic) => topic.items);
@@ -136,6 +134,23 @@ function described(card: LibraryCard, item: Topic["items"][number]): LibraryCard
   const { note: _before, ...dish } = card;
   const { dishKind: kind, description, note } = item;
   return { ...dish, kind, description, ...(note === undefined ? {} : { note }) };
+}
+
+function withNewEnglish(card: LibraryCard, item: LibraryItem | undefined): LibraryCard {
+  return withWordEnglish(withPriceWords(withNewWords(card, item), item), item);
+}
+
+/** A word with the English of its approved text, when both voices sound the same syllable for syllable. */
+function withWordEnglish(card: LibraryCard, item: LibraryItem | undefined): LibraryCard {
+  const text = item?.card;
+  if (!isWord(card) || text === undefined || !isWord(text)) return card;
+  if (item?.state !== "approved" && item?.ai?.verdict !== "approve") return card;
+  if (!voices.every((voice) => soundsSame(card.lines[voice], text.lines[voice]))) return card;
+  return { ...text, status: card.status, lines: withClips(text.lines, card.lines) };
+}
+
+function isWord(card: LibraryCard): card is WordCard {
+  return "lines" in card && !("replyVariants" in card) && !("amount" in card);
 }
 
 /**

@@ -77,7 +77,7 @@
   },
   "cheers": {
     "meaning": "Cheers!",
-    "tip": "The words mean \"bump glasses\", so say it as you lift yours, whatever is in it.",
+    "tip": "The words mean “bump glasses”, so say it as you lift yours, whatever is in it.",
     "line": "ชน=chon:m=bump แก้ว=gɛ̂ɛo:f=glass *",
     "replies": []
   },
@@ -259,7 +259,7 @@
   },
   "want-to-go-to-the-sea": {
     "meaning": "I want to go to the sea.",
-    "tip": "Swap tá-lee for any place, such as chiang-mài; you need no word for \"to\".",
+    "tip": "Swap tá-lee for any place, such as chiang-mài; you need no word for “to”.",
     "line": "อยาก=yàak:l=want_to ไป=bpai:m=go ทะเล=tá:h-lee:m=sea *",
     "replies": [
       {
@@ -339,7 +339,7 @@
   },
   "where-shall-we-meet": {
     "meaning": "Where shall we meet?",
-    "tip": "Ending on dii, good, asks \"where would be good?\" and leaves your friend free to suggest a place.",
+    "tip": "Ending on dii, good, asks “where would be good?” and leaves your friend free to suggest a place.",
     "line": "เจอ=jəə:m=meet กัน=gan:m=each_other ที่ไหน=tîi:f-nǎi:r=where ดี=dii:m=good *",
     "replies": [
       {

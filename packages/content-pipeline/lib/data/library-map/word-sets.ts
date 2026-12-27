@@ -398,8 +398,8 @@ export const wordSets: readonly MapWordSet[] = [
       { id: "word-opposite", meaning: "opposite" },
       { id: "word-inside", meaning: "inside" },
       { id: "word-outside", meaning: "outside" },
-      { id: "word-upstairs", meaning: "upstairs" },
-      { id: "word-downstairs", meaning: "downstairs" },
+      { id: "word-upstairs", meaning: "above; upstairs" },
+      { id: "word-downstairs", meaning: "below; downstairs" },
     ],
   },
   {

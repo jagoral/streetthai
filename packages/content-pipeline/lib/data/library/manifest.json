@@ -156,7 +156,7 @@
             "They may reply: No worries!",
             "They may reply: No harm done.",
             "How locals use it: Also the everyday \"excuse me\", to get past someone or before a question.",
-            "From an earlier review: Keep the line, the Word Meanings and both replies. The first reply is the card no-worries, word for word. The tip, in exactly these words: It also works as \"excuse me\", to get past someone or before a question. It can soften a no to an older person too. The second reply means It's OK, it was nothing, and says both parts: mâi-bpen-rai first, then nít-diao eeng."
+            "From an earlier review: Keep the line, the Word Meanings and both replies. The first reply is the card no-worries, word for word. The tip, in exactly these words: It also works as “excuse me”, to get past someone or before a question. It can soften a no to an older person too. The second reply means It's OK, it was nothing, and says both parts: mâi-bpen-rai first, then nít-diao eeng."
           ]
         },
         {
@@ -364,7 +364,7 @@
           "intent": "Agree to a plan or a request: yes, that works.",
           "sentence": "statement",
           "replies": 0,
-          "cue": "Your neighbour Bee asks, \"Shall we have lunch at one?\"",
+          "cue": "Your neighbour Bee asks, “Shall we have lunch at one?”",
           "notes": [
             "The line means: OK, no problem.",
             "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
@@ -2036,7 +2036,7 @@
           "intent": "Welcome what a friend suggests, in two or three short words.",
           "sentence": "statement",
           "replies": 0,
-          "cue": "Nat says, \"Let us take the boat across the river.\"",
+          "cue": "Nat says, “Let us take the boat across the river.”",
           "notes": [
             "The line means: Good idea!",
             "Said to: A Thai friend, such as Nat. Address: Their nickname."
@@ -2062,7 +2062,7 @@
           "intent": "Say yes gladly when somebody asks you for something small or asks whether they may do something.",
           "sentence": "statement",
           "replies": 0,
-          "cue": "Nat asks, \"Can my friend come too?\"",
+          "cue": "Nat asks, “Can my friend come too?”",
           "notes": [
             "The line means: Of course!",
             "Said to: A Thai friend, such as Nat. Address: Their nickname.",
@@ -2542,7 +2542,7 @@
       "title": "Street food and drinks",
       "about": {
         "access": "pass",
-        "story": "Nat's friends leave, and you two go to Lek's for lunch. It is full, but there is space for two. You call Lek over, order your way, and find out how spicy \"a little\" is.",
+        "story": "Nat's friends leave, and you two go to Lek's for lunch. It is full, but there is space for two. You call Lek over, order your way, and find out how spicy “a little” is.",
         "canSay": "You can order a meal and a cold drink, and say when the order is wrong, in Thai.",
         "cultureNotes": [],
         "scenes": [
@@ -3216,7 +3216,7 @@
             "They may reply: Yes, over there.",
             "They may reply: Sorry, we're out.",
             "What a Learner swaps in: a SIM card, a charger, anything you need",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Swap kriim-gan-dɛ̀ɛt for anything you need, such as sim (a SIM card). Mái is a neutral question word, not impatient like the English \"or not?\"."
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Swap kriim-gan-dɛ̀ɛt for anything you need, such as sim (a SIM card). Mái is a neutral question word, not impatient like the English “or not?”."
           ]
         },
         {
@@ -8817,7 +8817,7 @@
             "Said to: Your Muay Thai trainer. Address: The word for teacher, which every trainer is called.",
             "They may reply: That's it!",
             "They may reply: Turn your hip more.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Hold the position while you ask, so that the trainer can correct it. Châi mái together means \"is that right?\"."
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Hold the position while you ask, so that the trainer can correct it. Châi mái together means “is that right?”."
           ]
         },
         {
@@ -11331,14 +11331,14 @@
           "kind": "word",
           "id": "word-upstairs",
           "situation": "The Word Set \"Where things are\"",
-          "intent": "Say \"upstairs\" on its own.",
+          "intent": "Say \"above; upstairs\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-downstairs",
           "situation": "The Word Set \"Where things are\"",
-          "intent": "Say \"downstairs\" on its own.",
+          "intent": "Say \"below; downstairs\" on its own.",
           "sentence": "statement"
         }
       ],
