@@ -1,5 +1,5 @@
 import { spokenTones } from "../../lib/spoken-tones.ts";
-import { conversationTopicTitle, politeWords, type Voice } from "@streetthai/content";
+import { conversationTopicTitle, type Voice } from "@streetthai/content";
 import {
   keysOf,
   type Choices,
@@ -190,11 +190,7 @@ export function noteOf(
   switch (key) {
     case "hello":
       return {
-        text: `You meet your neighbour. ${
-          voice === "male"
-            ? `Women usually say ${female}, and men say ${male}.`
-            : `Men usually say ${male}, and women say ${female}.`
-        } The line and its colour show the tone of each syllable. Another tone can make another word.`,
+        text: "You meet your neighbour. The line and its colour show the tone of each syllable. Another tone can make another word.",
       };
     case "own-name":
       return run.isOpen
@@ -336,9 +332,6 @@ function saysOnly(words: ConversationStep["words"]): Note {
 
 /** The one who talks with the Learner, before and after they said their name. */
 const other = { stranger: "Your neighbour", name: "Bee" } as const;
-
-const male = politeWords.male.syllable.soundSpelling;
-const female = politeWords.female.syllable.soundSpelling;
 
 const tasks: Partial<Record<StepKey, string>> = {
   "own-hello": "Say hello. Then press Play to check yourself.",

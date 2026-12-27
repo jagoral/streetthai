@@ -5,10 +5,7 @@ import { useAccess } from "../../billing/access-store.ts";
 import { useListAccess, useTopicAccess } from "../../billing/last-access.ts";
 import { hasAnswers } from "../../features/answer-drill/met-phrases.ts";
 import { AskPoliteWord } from "../../features/learner/ask-polite-word.tsx";
-import {
-  useLearnerVoice,
-  useLearnerVoiceChoice,
-} from "../../features/learner/use-learner-voice.ts";
+import { useLearnerVoice } from "../../features/learner/use-learner-voice.ts";
 import { usePhraseCards } from "../../features/phrases/use-phrase-cards.ts";
 import { useSavedRows } from "../../features/saved/use-saved.tsx";
 import { topicOpenedLast } from "../../features/topics/next-phrase.ts";
@@ -79,7 +76,7 @@ function PhrasesOnDesktop() {
     stage,
   } = Route.useRouteContext();
   const access = useAccess(store);
-  const { voice, choose } = useLearnerVoiceChoice(db);
+  const voice = useLearnerVoice(db);
   const here = usePlaces(places);
   const topicOf = (id: string | undefined) => content.topics.find((topic) => topic.id === id);
   const visit = `${topicsList}@${useLocation({ select: ({ state }) => state.key })}`;
@@ -119,7 +116,6 @@ function PhrasesOnDesktop() {
         places={here}
         audio={audio}
         voice={voice}
-        onVoiceChange={choose}
         onStart={places.start}
         memory={stage}
         focusReturn={focusReturn}
