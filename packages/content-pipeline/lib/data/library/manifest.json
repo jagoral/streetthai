@@ -2547,7 +2547,7 @@
         "scenes": [
           {
             "id": "sit-down-and-choose",
-            "title": "Sit down and choose",
+            "title": "Sit down and order",
             "phrases": [
               "menu-please",
               "can-i-order",
@@ -2595,7 +2595,7 @@
         {
           "kind": "phrase",
           "id": "menu-please",
-          "situation": "Street food and drinks, Sit down and choose",
+          "situation": "Street food and drinks, Sit down and order",
           "intent": "Ask for the menu after you sit down: ask for, menu, a little.",
           "sentence": "statement",
           "replies": 2,
@@ -2609,7 +2609,7 @@
         {
           "kind": "phrase",
           "id": "can-i-order",
-          "situation": "Street food and drinks, Sit down and choose",
+          "situation": "Street food and drinks, Sit down and order",
           "intent": "Tell the stall that you are ready to order, in three short words: order, food, and the softening nɔ̀i.",
           "sentence": "statement",
           "replies": 2,
@@ -2627,7 +2627,7 @@
         {
           "kind": "phrase",
           "id": "whats-good",
-          "situation": "Street food and drinks, Sit down and choose",
+          "situation": "Street food and drinks, Sit down and order",
           "intent": "Ask what the stall is known for.",
           "sentence": "question",
           "replies": 2,
@@ -2642,7 +2642,7 @@
         {
           "kind": "phrase",
           "id": "want-to-try-this",
-          "situation": "Street food and drinks, Sit down and choose",
+          "situation": "Street food and drinks, Sit down and order",
           "intent": "Point at a dish you do not know and say you want to try it.",
           "sentence": "statement",
           "replies": 2,
@@ -2656,7 +2656,7 @@
         {
           "kind": "phrase",
           "id": "one-pad-thai",
-          "situation": "Street food and drinks, Sit down and choose",
+          "situation": "Street food and drinks, Sit down and order",
           "intent": "Order one plate of a dish by its name, the same way as the iced coffee line: pad thai, plate, one. No word for ask for.",
           "sentence": "statement",
           "replies": 2,
@@ -2672,7 +2672,7 @@
         {
           "kind": "phrase",
           "id": "less-oil",
-          "situation": "Street food and drinks, Sit down and choose",
+          "situation": "Street food and drinks, Sit down and order",
           "intent": "Ask for a stir-fry or fried rice with less oil: oil, not much, a little. The same pattern as 'A bit less spicy, please.', with no verb and no opening request word.",
           "sentence": "statement",
           "replies": 2,
@@ -2687,7 +2687,7 @@
         {
           "kind": "phrase",
           "id": "more-vegetables",
-          "situation": "Street food and drinks, Sit down and choose",
+          "situation": "Street food and drinks, Sit down and order",
           "intent": "Ask for plenty of vegetables in noodle soup or stir-fried noodles: may I have, vegetables, a lot, said twice. Not the word for adding, which can mean a paid extra.",
           "sentence": "statement",
           "replies": 2,
