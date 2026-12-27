@@ -62,6 +62,8 @@ export interface StageWordsProps {
   /** The word that sounds alone. */
   litWord?: number | undefined;
   over?: WordsOver | undefined;
+  /** Brings the meanings closer to the strokes, so that they stand apart from what follows. */
+  isClose?: boolean;
 }
 
 /** What a page puts over some words of a line, such as a control. A screen reader reads it after the line. */
@@ -106,6 +108,7 @@ export function StageWords({
   onWord,
   litWord,
   over,
+  isClose = false,
 }: StageWordsProps) {
   const { scale } = useStageWindow();
   const voiced = useVoiced();
@@ -214,6 +217,7 @@ export function StageWords({
                   ...meaningsOf(syllables, { from, to }, meanings, marked),
                   places,
                   scale,
+                  top: isClose ? 0 : meaningTop,
                 }
               }
             />
@@ -260,6 +264,8 @@ export interface RowMeanings {
   readonly marks?: readonly boolean[];
   /** How much larger than usual the learner reads text. */
   readonly scale: number;
+  /** The space between the strokes and the texts, in px. */
+  readonly top?: number;
 }
 
 /** One row of words on one baseline over their strokes. It never wraps. */
@@ -334,7 +340,7 @@ export function WordRow({
                   : meaningType,
               )}
               style={{
-                top: size.rowHeight + meaningTop * meanings.scale,
+                top: size.rowHeight + (meanings.top ?? meaningTop) * meanings.scale,
                 left: meanings.places.lefts[starts.indexOf(index)],
               }}
             >
@@ -400,7 +406,7 @@ function meaningsOf(
   { from, to }: RowPart,
   texts: readonly string[],
   marked: ReadonlySet<number> | undefined,
-): Omit<RowMeanings, "scale" | "places"> {
+): Omit<RowMeanings, "scale" | "places" | "top"> {
   const first = spokenWords(syllables.slice(0, from)).length;
   const last = first + spokenWords(syllables.slice(from, to)).length;
   return {

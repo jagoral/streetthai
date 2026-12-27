@@ -86,10 +86,17 @@ export function OrderSlip({
         "order-slip relative shrink-0 text-card-foreground",
         isPhone
           ? "z-10 -mx-4 px-4.5 pt-3 pb-5 max-[359px]:-mx-2 max-[359px]:px-1.5"
-          : "-mx-6 px-6 pt-2 pb-3 tall:pt-4 tall:pb-4",
+          : "-mx-6 px-6 pt-[calc(0.5rem+4*var(--air))] pb-[calc(0.5rem+4*var(--air))]",
       )}
     >
-      <div className="mb-1 flex flex-wrap items-center gap-x-3.5 gap-y-2 border-b-2 border-dashed border-border pb-2 tall:mb-3 tall:pb-3.5">
+      <div
+        className={cn(
+          "flex flex-wrap items-center gap-x-3.5 gap-y-2 border-b-2 border-dashed border-border",
+          isPhone
+            ? "mb-1 pb-2 tall:mb-3 tall:pb-3.5"
+            : "mb-[calc(0.25rem+5*var(--air))] pb-[calc(0.5rem+4*var(--air))]",
+        )}
+      >
         {canPlay && (
           <PlayButton
             playback={play}
@@ -108,7 +115,7 @@ export function OrderSlip({
           )}
         </div>
         {canPlay && (
-          <div className="ml-auto">
+          <div className={cn("ml-auto", !isPhone && "-mr-4.5")}>
             <StageSlower
               slower={playbackRate !== 1}
               onSlowerChange={
@@ -131,7 +138,12 @@ export function OrderSlip({
           <li
             key={chosen[index - 1]?.id ?? "order"}
             data-slot="order-line"
-            className={cn("relative", index > 0 && "added-word tall:pt-1")}
+            className={cn(
+              "relative",
+              index > 0 && "added-word",
+              index > 0 && (isPhone ? "tall:pt-1" : "pt-[calc(8*var(--air))]"),
+              index === 1 && choice !== undefined && !isPhone && "pt-[calc(12*var(--air))]",
+            )}
           >
             <div
               className={cn(
@@ -141,8 +153,9 @@ export function OrderSlip({
             >
               <div
                 className={cn(
-                  "flex flex-wrap items-center gap-x-3 tall:mb-1",
-                  index === 0 && choice !== undefined && !isPhone && "max-[1199px]:mb-3",
+                  "flex flex-wrap items-center gap-x-3",
+                  isPhone && "tall:mb-1",
+                  !isPhone && index === 0 && "mb-1 max-[1199px]:mb-3",
                 )}
               >
                 <LineName
@@ -239,6 +252,6 @@ const phoneWords = { large: 36, extra: 25, inTwoRows: 32 } as const;
 
 /** The largest words on a desktop, so that a dish with two changes stands in the window without a scroll. */
 function largestWords({ width, height }: StageWindow): LargestWords {
-  if (width >= 1800 && height >= 900) return { large: 88, extra: 48 };
-  return height > 800 ? { large: 62, extra: 32 } : { large: 48, extra: 22 };
+  if (width >= 1800 && height >= 900) return { large: 84, extra: 44 };
+  return height > 800 ? { large: 60, extra: 26 } : { large: 48, extra: 22 };
 }
