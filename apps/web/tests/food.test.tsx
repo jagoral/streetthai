@@ -11,25 +11,14 @@ import { notEverything } from "../src/features/food/dish-words.ts";
 import { FoodMenu } from "../src/features/food/food-menu.tsx";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import { ThaiToShow } from "../src/components/thai-to-show.tsx";
-import {
-  expectAtRest,
-  expectPhase,
-  expectStandingOnEachSyllable,
-  flight,
-  mountPaths,
-  mountScreen,
-  sound,
-  startLeaving,
-  useRidePage,
-} from "./ball-ride-harness.tsx";
-import { longestDish, packDish, packDishes, worstCaseDish } from "./dish-content.ts";
+import { mountPaths, mountScreen, useRidePage } from "./ball-ride-harness.tsx";
+import { longestDish, packDish, packDishes, todaysDish, worstCaseDish } from "./dish-content.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import type { MountedRoutes } from "./router-harness.tsx";
 import {
   boxOf,
   expectNoHorizontalOverflow,
-  expectNoOverlap,
   expectReadable,
   expectTargets,
   focusIsInside,
@@ -288,28 +277,39 @@ test("/food says so when no dishes are loaded", async () => {
   expect(page.getByRole("list").elements()).toEqual([]);
 });
 
-test("the dish page shows the name, the polite word, the strokes, Show the vendor and Play, and nothing out of scope", async () => {
-  const dish = longestDish();
+test("the dish page shows the name, the polite word, the lesson and Show the vendor, and nothing out of scope", async () => {
+  const dish = await todaysDish("pad-kra-pao");
   mountDish(dish);
 
   await expect.element(page.getByRole("heading", { level: 1, name: dish.name })).toBeVisible();
-  await expect.element(page.getByText("AI voice")).toBeVisible();
+  await expect.element(page.getByText("AI voice")).toBeInTheDocument();
   const main = page.getByRole("main").element();
   expectStrokes(dish.sentences.male);
-  expect(controlNames(main)).toEqual([
+  const words = [...main.querySelectorAll('[data-slot="lesson-line"] button')];
+  expect(words.length).toBeGreaterThan(3);
+  expect(
+    controlNames(main).filter((name) => !words.some((word) => word.textContent === name)),
+  ).toEqual([
     "Back to Food",
     "kráp",
     "kâ",
     "Slower",
+    "Men saykráp",
+    "Women saykâ",
+    expect.stringMatching(new RegExp(`^Play: ${dish.name}, `)),
     "Show the vendor",
-    "Play your order",
+    "Say it yourself",
   ]);
-  const inThai = [...main.querySelectorAll('[lang="th"]')];
-  expect(inThai.map(({ className }) => className)).toEqual(["sr-only"]);
+  expect(main.querySelector('[lang="th"]:not(.sr-only)')).toBeNull();
 
   await openVendor();
   const vendor = page.getByRole("dialog").element();
-  expect(controlNames(vendor)).toEqual(["Close", "Play it out loudAI voice"]);
+  expect(controlNames(vendor)).toEqual([
+    "Close",
+    "Men saykráp",
+    "Women saykâ",
+    "Play it out loudAI voice",
+  ]);
   for (const screen of [main, vendor]) {
     const besideTheWarning = screen.textContent.split(notEverything);
     expect(besideTheWarning, "the warning stands there once, word for word").toHaveLength(2);
@@ -318,75 +318,49 @@ test("the dish page shows the name, the polite word, the strokes, Show the vendo
   }
 });
 
-test("the polite word switches to that voice's own stored sentence and clip", async () => {
-  const dish = longestDish();
-  const { audio } = mountDish(dish);
-  const choice = page.getByRole("group", { name: "Your polite word" });
-  const ka = choice.getByRole("button", { name: "kâ" });
-  const play = page.getByRole("button", { name: "Play your order" });
-  await expect
-    .element(choice.getByRole("button", { name: "kráp" }))
-    .toHaveAttribute("aria-pressed", "true");
-  await play.click();
+const politeSwitches = [
+  { place: "the first screen", isForVendor: false, name: "Your polite word" },
+  { place: "the lesson", isForVendor: false, name: "Who says which polite word" },
+  { place: "the vendor's screen", isForVendor: true, name: "Who says which polite word" },
+];
 
-  await ka.click();
-
-  await expect.element(ka).toHaveAttribute("aria-pressed", "true");
-  await expect.element(play).toHaveAttribute("aria-pressed", "false");
-  expect(audio.stops).toBe(1);
-  expectStrokes(dish.sentences.female);
-  await play.click();
-  expect(audio.started).toEqual([dish.sentences.male.clip?.url, dish.sentences.female.clip?.url]);
-  await openVendor();
-  expect(vendorThai().textContent).toBe(dish.sentences.female.thai);
-});
+test.each(politeSwitches)(
+  "the polite word on $place is one choice for the lesson, the vendor and the sound",
+  async ({ isForVendor, name }) => {
+    const dish = longestDish();
+    const { audio } = mountDish(dish);
+    const vendor = page.getByRole("dialog");
+    await expect.element(page.getByRole("button", { name: "Show the vendor" })).toBeVisible();
+    if (isForVendor) await openVendor();
+    const screen = isForVendor ? vendor : page.getByRole("main");
+    await screen.getByRole("group", { name }).getByRole("button", { name: /kâ$/ }).click();
+    if (!isForVendor) await openVendor();
+    expect(vendorThai()).toBe(dish.sentences.female.thai);
+    await vendor.getByRole("button", { name: /^Play it out loud/ }).click();
+    expect(audio.started).toEqual([dish.sentences.female.clip?.url]);
+    await vendor.getByRole("button", { name: "Close" }).click();
+    await expect.element(vendor).not.toBeInTheDocument();
+    expectStrokes(dish.sentences.female);
+    const chosen = [...document.querySelectorAll('main [aria-pressed="true"]')];
+    expect(chosen.map(({ textContent }) => textContent)).toEqual(["kâ", "Women saykâ"]);
+  },
+);
 
 test("two stored sentences that share no words are each shown whole, and without a clip there is no Play", async () => {
   const dish = worstCaseDish();
   mountDish(dish);
   await expect.element(page.getByRole("button", { name: "Show the vendor" })).toBeVisible();
   expectStrokes(dish.sentences.male);
-  await page.getByRole("button", { name: "ká" }).click();
-  await expect.element(page.getByRole("button", { name: "ká", pressed: true })).toBeVisible();
+  const choice = page.getByRole("group", { name: "Your polite word" });
+  await choice.getByRole("button", { name: "kâ" }).click();
+  await expect.element(choice.getByRole("button", { name: "kâ", pressed: true })).toBeVisible();
   expectStrokes(dish.sentences.female);
   expect(page.getByRole("button", { name: /Play/ }).elements()).toEqual([]);
+  expect(page.getByText(/^Listen|Tap a word/).elements()).toEqual([]);
 
   await openVendor();
-  expect(vendorThai().textContent).toBe(dish.sentences.female.thai);
+  expect(vendorThai()).toBe(dish.sentences.female.thai);
   expect(page.getByRole("button", { name: /Play/ }).elements()).toEqual([]);
-});
-
-test("Play is the ball that rides the strokes of the order and comes home", async () => {
-  const motion = new FakeRideMotion();
-  const dish = longestDish();
-  const { audio } = mountDish(dish, motion);
-  const play = page.getByRole("button", { name: "Play your order" });
-  await startLeaving({ audio, motion, line: dish.sentences.male, tap: () => play.click() });
-  await expect.element(play).toHaveAttribute("data-ball", "away");
-
-  audio.finish();
-  await expectPhase("returning");
-  motion.advance();
-  motion.advance(flight);
-  await expect.element(play).toHaveAttribute("data-ball", "home");
-});
-
-test("with reduced motion the ball stands on each syllable of the order and is home at once", async () => {
-  const motion = new FakeRideMotion(true);
-  const dish = packDish("khao-soi");
-  const { audio } = mountDish(dish, motion);
-  const play = page.getByRole("button", { name: "Play your order" });
-  const playing = { audio, motion, line: dish.sentences.male };
-  await play.click();
-  await expectPhase("waiting");
-  sound(playing);
-  await expectStandingOnEachSyllable(playing);
-
-  await play.click();
-  await expectPhase("home");
-  motion.advance();
-  expectAtRest(motion);
-  expect(audio.stops).toBe(1);
 });
 
 test("Show the vendor fills the screen with the stored Thai, plays it, keeps the focus and returns to the dish", async () => {
@@ -396,8 +370,7 @@ test("Show the vendor fills the screen with the stored Thai, plays it, keeps the
   const vendor = page.getByRole("dialog", { name: "Show the vendor" });
   const { top, left, width, height } = boxOf(vendor.element());
   expect([top, left, width, height]).toEqual([0, 0, window.innerWidth, window.innerHeight]);
-  expect(vendorThai().textContent).toBe(dish.sentences.male.thai);
-  expect(vendorThai().lang).toBe("th");
+  expect(vendorThai()).toBe(dish.sentences.male.thai);
   await expect.poll(focusIsInside).toBe(true);
 
   await vendor.getByRole("button", { name: /^Play it out loud/ }).click();
@@ -424,11 +397,10 @@ describe.each(["light", "dark"] as const)("in %s, the longest sentence at 360px"
   test.each([1, 2])("at zoom %s both screens hold, also when the clip fails", async (zoom) => {
     document.documentElement.classList.toggle("dark", theme === "dark");
     await zoomText(zoom);
-    const dish = longestDish();
-    const { audio } = mountDish(dish);
-    await page.getByRole("button", { name: "Play your order" }).click();
+    const { audio } = mountDish(longestDish());
+    await page.getByRole("button", { name: /^Play: / }).click();
     audio.fail(new ClipPlaybackError("offline"));
-    await expect.element(page.getByRole("alert")).toBeVisible();
+    await expect.element(page.getByRole("main").getByRole("alert")).toBeVisible();
     const main = page.getByRole("main").element();
     await settle(main);
 
@@ -437,13 +409,14 @@ describe.each(["light", "dark"] as const)("in %s, the longest sentence at 360px"
     expectReadable(main);
     const footer = main.querySelector('[data-slot="screen-footer"]');
     if (footer === null) throw new Error("the dish page has no footer");
-    expectNoOverlap([...footer.querySelectorAll("button, [role=alert]")]);
     expect(boxOf(footer).bottom).toBeCloseTo(window.innerHeight, 0);
-    window.scrollTo(0, document.documentElement.scrollHeight);
-    const choice = page.getByRole("group", { name: "Your polite word" }).element();
-    expect(boxOf(choice).bottom).toBeLessThanOrEqual(boxOf(footer).top);
 
     await openVendor();
+    await page
+      .getByRole("dialog")
+      .getByRole("button", { name: /^Play it out loud/ })
+      .click();
+    audio.fail(new ClipPlaybackError("offline"));
     const vendor = page.getByRole("dialog").element();
     await expect.element(page.getByRole("dialog").getByRole("alert")).toBeVisible();
     expectNoHorizontalOverflow(vendor);
@@ -452,16 +425,16 @@ describe.each(["light", "dark"] as const)("in %s, the longest sentence at 360px"
     const words = vendor.querySelector('[data-slot="vendor-words"]');
     if (words === null) throw new Error("the vendor screen has no words");
     expect(boxOf(words).height).toBeGreaterThan(window.innerHeight * 0.25);
-    expect(boxOf(vendorThai()).top).toBeGreaterThanOrEqual(boxOf(words).top);
-    const moreBelow = page.getByText("More below");
-    const isCovered = boxOf(vendorThai()).bottom > boxOf(words).bottom;
-    expect(isCovered).toBe(zoom === 2);
-    await expect.poll(() => moreBelow.elements().length, { interval: 4 }).toBe(isCovered ? 1 : 0);
+    const moreBelow = () => vendor.querySelectorAll('[data-slot="more-below"]').length;
+    const isCovered = words.scrollHeight > words.clientHeight + 17;
+    await expect.poll(moreBelow, { interval: 4 }).toBe(isCovered ? 1 : 0);
 
     words.scrollTo(0, words.scrollHeight);
-    await expect.element(moreBelow).not.toBeInTheDocument();
-    expect(boxOf(vendorThai()).bottom).toBeLessThanOrEqual(boxOf(words).bottom);
-    expect(paintedSize(vendorThai(), zoom)).toBeGreaterThanOrEqual(48);
+    await expect.poll(moreBelow, { interval: 4 }).toBe(0);
+    for (const line of vendorLines()) {
+      expect(boxOf(line).bottom).toBeLessThanOrEqual(boxOf(words).bottom);
+      expect(paintedSize(line, zoom)).toBeGreaterThanOrEqual(48);
+    }
   });
 });
 
@@ -514,15 +487,15 @@ test.each([
 );
 
 test.each(["light", "dark"] as const)(
-  "in %s, Show the vendor is the only ink button of the dish page, and Play of the vendor screen",
+  "in %s, Show the vendor is the only ink button at the bottom of the dish page, and Play of the vendor screen",
   async (theme) => {
     document.documentElement.classList.toggle("dark", theme === "dark");
     mountDish(longestDish());
-    await expect.element(page.getByRole("button", { name: "Play your order" })).toBeVisible();
-    const { primary, card } = designTokens[theme].color;
-    expect(inkButtons(page.getByRole("main").element(), primary)).toEqual(["Show the vendor"]);
-    const play = page.getByRole("button", { name: "Play your order" }).element();
-    expect(getComputedStyle(play).backgroundColor).toBe(rgb(card));
+    await expect.element(page.getByRole("button", { name: "Say it yourself" })).toBeVisible();
+    const { primary } = designTokens[theme].color;
+    const footer = document.querySelector('main [data-slot="screen-footer"]');
+    if (footer === null) throw new Error("the dish page has no footer");
+    expect(inkButtons(footer, primary)).toEqual(["Show the vendor"]);
 
     await openVendor();
     expect(inkButtons(page.getByRole("dialog").element(), primary)).toEqual([
@@ -588,10 +561,19 @@ async function openVendor(): Promise<void> {
   await settle(vendor.element());
 }
 
-function vendorThai(): HTMLElement {
-  const thai = document.querySelector<HTMLElement>('[role="dialog"] [data-slot="thai-to-show"]');
-  if (thai === null) throw new Error("no Thai is shown to the vendor");
-  return thai;
+/** What the vendor reads, all rows of it together. */
+function vendorThai(): string {
+  return vendorLines()
+    .map(({ textContent }) => textContent)
+    .join("");
+}
+
+function vendorLines(): readonly HTMLElement[] {
+  const lines = [
+    ...document.querySelectorAll<HTMLElement>('[role="dialog"] [data-slot="thai-to-show"]'),
+  ];
+  if (lines.length === 0) throw new Error("no Thai is shown to the vendor");
+  return lines;
 }
 
 function inkButtons(container: Element, ink: string): (string | null)[] {

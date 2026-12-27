@@ -1,9 +1,9 @@
 import { Link, type LinkProps } from "@tanstack/react-router";
 import { Chevron } from "../../components/chevron.tsx";
 import { KeyCaption } from "../../components/key-caption.tsx";
+import { Tick } from "../../components/tick.tsx";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import { ignoreHeldKey } from "../../stage/stage-keys.ts";
-import { Tick } from "../steps/step-player.tsx";
 
 export interface OnwardKeyProps {
   /** Where it leads: the next phrase, or the list when this phrase ends it. */

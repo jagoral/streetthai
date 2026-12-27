@@ -435,18 +435,19 @@
           {
             "id": "where-you-are-from",
             "title": "Meeting somebody new",
-            "phrases": ["where-from", "from-uk", "live-here", "on-holiday", "nice-to-meet-you"]
+            "phrases": [
+              "where-from",
+              "from-uk",
+              "live-here",
+              "on-holiday",
+              "three-days",
+              "nice-to-meet-you"
+            ]
           },
           {
             "id": "how-are-you",
             "title": "Small talk",
-            "phrases": [
-              "hows-it-going",
-              "im-good",
-              "three-days",
-              "do-you-like-thailand",
-              "yes-i-like-it"
-            ]
+            "phrases": ["hows-it-going", "im-good", "do-you-like-thailand", "yes-i-like-it"]
           },
           {
             "id": "out-with-bee",
@@ -556,6 +557,22 @@
         },
         {
           "kind": "phrase",
+          "id": "three-days",
+          "situation": "Getting to know people, Meeting somebody new",
+          "intent": "Answer \"How many days have you been here?\" with the shortest natural line: the number and day.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Three days.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: You speak really well!",
+            "They may reply: Do you like Thailand?",
+            "What a Learner swaps in: any number, from the Numbers Word Set",
+            "From an earlier review: The line is the line of the card 'For three days.', word for word. The first reply is the reply 'You speak really well!' of the card 'I can speak a little Thai.', word for word, because the learner knows its words by then. The second is the question of the card 'Do you like Thailand?', word for word. The tip, in exactly these words: Change sǎam for your own number: sɔ̌ɔng wan, two days. The question is gìi wan, how many days, or naan rʉ̌ʉ yang, long yet?"
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "nice-to-meet-you",
           "situation": "Getting to know people, Meeting somebody new",
           "intent": "Say you are pleased to meet someone, once names are known.",
@@ -601,22 +618,6 @@
             "They may reply: Good to hear!",
             "They may reply: Have you eaten yet?",
             "From an earlier review: Keep the line and the Word Meanings, the tip and the first reply. The second reply is the question of the card 'Have you eaten yet?', word for word, because the learner can answer it."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "three-days",
-          "situation": "Getting to know people, Small talk",
-          "intent": "Answer \"How many days have you been here?\" with the shortest natural line: the number and day.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: Three days.",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: Do you like Thailand?",
-            "They may reply: You speak really well!",
-            "What a Learner swaps in: any number, from the Numbers Word Set",
-            "From an earlier review: The line is the line of the card 'For three days.', word for word. The first reply is the question of the next card, 'Do you like Thailand?', word for word. The second is the reply 'You speak really well!' of the card 'I can speak a little Thai.', word for word. The tip, in exactly these words: Change sǎam for your own number: sɔ̌ɔng wan, two days. The question is gìi wan, how many days, or naan rʉ̌ʉ yang, long yet?"
           ]
         },
         {

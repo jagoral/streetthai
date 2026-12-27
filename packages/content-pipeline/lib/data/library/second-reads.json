@@ -25879,6 +25879,50 @@
         }
       ],
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "a23729918e1ebdf137cd869acafc685cf743f79dd6eda05ac37e58a301b3081a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "สามวันครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อยู่กี่วันครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ชอบเมืองไทยไหมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "a23729918e1ebdf137cd869acafc685cf743f79dd6eda05ac37e58a301b3081a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Three days.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "You speak really well!",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Do you like Thailand?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "ticket-to-chiang-mai": [

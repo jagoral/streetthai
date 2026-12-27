@@ -174,6 +174,9 @@ function HomePage() {
     focusReturn,
     stage,
     soundsMark,
+    saved,
+    firstSave,
+    listScroll,
     conversationStore,
     ...context
   } = Route.useRouteContext();
@@ -214,6 +217,11 @@ function HomePage() {
           onVoiceChange={choose}
           focusReturn={focusReturn}
           memory={stage}
+          saving={{
+            store: saved,
+            firstSave,
+            onFirstSave: () => listScroll.forget("phrases"),
+          }}
         />
       }
     />
