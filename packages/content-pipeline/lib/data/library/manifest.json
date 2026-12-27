@@ -8722,8 +8722,8 @@
               "get-some-water",
               "short-rest",
               "leg-hurts",
-              "come-again-on-thursday",
-              "see-you-tomorrow"
+              "see-you-tomorrow",
+              "come-again-on-thursday"
             ]
           }
         ],
@@ -8921,22 +8921,6 @@
         },
         {
           "kind": "phrase",
-          "id": "come-again-on-thursday",
-          "situation": "Muay Thai, Rest and say goodbye",
-          "intent": "Say goodbye to the trainer and name the day you will be back: meet, each other, Thursday, and the softening ná.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: See you on Thursday.",
-            "Said to: Your Muay Thai trainer. Address: The word for teacher, which every trainer is called.",
-            "They may reply: See you on Thursday!",
-            "They may reply: Morning or afternoon?",
-            "What a Learner swaps in: any day, from the Days Word Set",
-            "From an earlier review: Never say it as \"come back on Thursday\", which sounds like an order. The tip says to swap in the day of your next class."
-          ]
-        },
-        {
-          "kind": "phrase",
           "id": "see-you-tomorrow",
           "situation": "Muay Thai, Rest and say goodbye",
           "intent": "Leaving the gym or a regular food stall. Say see you tomorrow.",
@@ -8949,6 +8933,22 @@
             "They may reply: What time are you coming tomorrow?",
             "What a Learner swaps in: use this line or the one before, whichever is true",
             "From an earlier review: The tip gives a day to swap in, such as wan jan, Monday, and no remark about endings."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "come-again-on-thursday",
+          "situation": "Muay Thai, Rest and say goodbye",
+          "intent": "Say goodbye to the trainer and name the day you will be back: meet, each other, Thursday, and the softening ná.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: See you on Thursday.",
+            "Said to: Your Muay Thai trainer. Address: The word for teacher, which every trainer is called.",
+            "They may reply: See you on Thursday!",
+            "They may reply: Morning or afternoon?",
+            "What a Learner swaps in: any day, from the Days Word Set",
+            "From an earlier review: Never say it as \"come back on Thursday\", which sounds like an order. The tip says to swap in the day of your next class."
           ]
         }
       ],
@@ -11524,14 +11524,14 @@
     },
     {
       "id": "good-bad-easy-difficult",
-      "title": "What things are like",
+      "title": "Good, easy, clean, open",
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
         {
           "kind": "word",
           "id": "word-good",
-          "situation": "The Word Set \"What things are like\"",
+          "situation": "The Word Set \"Good, easy, clean, open\"",
           "intent": "Say \"good\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -11541,7 +11541,7 @@
         {
           "kind": "word",
           "id": "word-bad",
-          "situation": "The Word Set \"What things are like\"",
+          "situation": "The Word Set \"Good, easy, clean, open\"",
           "intent": "Say \"bad\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -11551,7 +11551,7 @@
         {
           "kind": "word",
           "id": "word-easy",
-          "situation": "The Word Set \"What things are like\"",
+          "situation": "The Word Set \"Good, easy, clean, open\"",
           "intent": "Say \"easy\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -11561,7 +11561,7 @@
         {
           "kind": "word",
           "id": "word-difficult",
-          "situation": "The Word Set \"What things are like\"",
+          "situation": "The Word Set \"Good, easy, clean, open\"",
           "intent": "Say \"difficult\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -11571,7 +11571,7 @@
         {
           "kind": "word",
           "id": "word-clean",
-          "situation": "The Word Set \"What things are like\"",
+          "situation": "The Word Set \"Good, easy, clean, open\"",
           "intent": "Say \"clean\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -11581,7 +11581,7 @@
         {
           "kind": "word",
           "id": "word-dirty",
-          "situation": "The Word Set \"What things are like\"",
+          "situation": "The Word Set \"Good, easy, clean, open\"",
           "intent": "Say \"dirty\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -11591,7 +11591,7 @@
         {
           "kind": "word",
           "id": "word-open-now",
-          "situation": "The Word Set \"What things are like\"",
+          "situation": "The Word Set \"Good, easy, clean, open\"",
           "intent": "Say \"open\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -11601,7 +11601,7 @@
         {
           "kind": "word",
           "id": "word-closed-now",
-          "situation": "The Word Set \"What things are like\"",
+          "situation": "The Word Set \"Good, easy, clean, open\"",
           "intent": "Say \"closed\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -13368,14 +13368,14 @@
     },
     {
       "id": "opposites",
-      "title": "Opposites",
+      "title": "Near, cheap, quiet, strong",
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
         {
           "kind": "word",
           "id": "word-is-near",
-          "situation": "The Word Set \"Opposites\"",
+          "situation": "The Word Set \"Near, cheap, quiet, strong\"",
           "intent": "Say \"near\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -13385,7 +13385,7 @@
         {
           "kind": "word",
           "id": "word-is-far",
-          "situation": "The Word Set \"Opposites\"",
+          "situation": "The Word Set \"Near, cheap, quiet, strong\"",
           "intent": "Say \"far\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -13395,7 +13395,7 @@
         {
           "kind": "word",
           "id": "word-is-cheap",
-          "situation": "The Word Set \"Opposites\"",
+          "situation": "The Word Set \"Near, cheap, quiet, strong\"",
           "intent": "Say \"cheap\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -13405,7 +13405,7 @@
         {
           "kind": "word",
           "id": "word-is-expensive",
-          "situation": "The Word Set \"Opposites\"",
+          "situation": "The Word Set \"Near, cheap, quiet, strong\"",
           "intent": "Say \"expensive\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -13415,7 +13415,7 @@
         {
           "kind": "word",
           "id": "word-is-quiet",
-          "situation": "The Word Set \"Opposites\"",
+          "situation": "The Word Set \"Near, cheap, quiet, strong\"",
           "intent": "Say \"quiet\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -13425,7 +13425,7 @@
         {
           "kind": "word",
           "id": "word-is-noisy",
-          "situation": "The Word Set \"Opposites\"",
+          "situation": "The Word Set \"Near, cheap, quiet, strong\"",
           "intent": "Say \"noisy\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -13435,7 +13435,7 @@
         {
           "kind": "word",
           "id": "word-is-the-same",
-          "situation": "The Word Set \"Opposites\"",
+          "situation": "The Word Set \"Near, cheap, quiet, strong\"",
           "intent": "Say \"the same (as each other)\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -13445,7 +13445,7 @@
         {
           "kind": "word",
           "id": "word-is-different",
-          "situation": "The Word Set \"Opposites\"",
+          "situation": "The Word Set \"Near, cheap, quiet, strong\"",
           "intent": "Say \"different (from each other)\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -13455,7 +13455,7 @@
         {
           "kind": "word",
           "id": "word-is-strong",
-          "situation": "The Word Set \"Opposites\"",
+          "situation": "The Word Set \"Near, cheap, quiet, strong\"",
           "intent": "Say \"strong (a person)\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -13465,7 +13465,7 @@
         {
           "kind": "word",
           "id": "word-is-weak",
-          "situation": "The Word Set \"Opposites\"",
+          "situation": "The Word Set \"Near, cheap, quiet, strong\"",
           "intent": "Say \"weak (a person)\" on its own.",
           "sentence": "statement",
           "notes": [

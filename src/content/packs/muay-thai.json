@@ -28,8 +28,8 @@
           "get-some-water",
           "short-rest",
           "leg-hurts",
-          "come-again-on-thursday",
-          "see-you-tomorrow"
+          "see-you-tomorrow",
+          "come-again-on-thursday"
         ]
       }
     ],
@@ -2819,6 +2819,272 @@
       ]
     },
     {
+      "id": "see-you-tomorrow",
+      "status": "generated",
+      "meaning": "See you tomorrow.",
+      "tip": "Swap prûng-níi for another day, such as wan jan (Monday).",
+      "lines": {
+        "male": {
+          "thai": "เจอกันพรุ่งนี้นะครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "jəə",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "prûng",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["meet", "each other", "tomorrow", "okay?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/see-you-tomorrow-male-47051f49f02d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.5, 0.82, 1.06, 1.24, 1.38],
+              "ends": [0.5, 0.82, 1.06, 1.24, 1.38, 1.7],
+              "length": 1.91
+            }
+          }
+        },
+        "female": {
+          "thai": "เจอกันพรุ่งนี้นะคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "jəə",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "prûng",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["meet", "each other", "tomorrow", "okay?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/see-you-tomorrow-female-543a199c5106.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.4, 0.66, 0.92, 1.1, 1.28],
+              "ends": [0.38, 0.66, 0.92, 1.1, 1.28, 1.6],
+              "length": 1.88
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "See you!",
+          "lines": {
+            "male": {
+              "thai": "เจอกันครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "jəə",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["meet", "each other"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/see-you-tomorrow-reply-1-male-d14a78b9b1fe.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.56, 0.88],
+                  "ends": [0.56, 0.86, 1.2],
+                  "length": 1.52
+                }
+              }
+            },
+            "female": {
+              "thai": "เจอกันค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "jəə",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["meet", "each other"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/see-you-tomorrow-reply-1-female-c8feb4d0fc7f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.46, 0.76],
+                  "ends": [0.44, 0.76, 1.16],
+                  "length": 1.49
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "What time are you coming tomorrow?",
+          "lines": {
+            "male": {
+              "thai": "พรุ่งนี้มากี่โมงครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "prûng",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "moong",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["tomorrow", "come", "what time"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/see-you-tomorrow-reply-2-male-3fc7ffdf5b2b.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.48, 1.36, 1.58, 1.76, 2.08],
+                  "ends": [0.46, 1.36, 1.58, 1.76, 2.08, 2.36],
+                  "length": 2.46
+                }
+              }
+            },
+            "female": {
+              "thai": "พรุ่งนี้มากี่โมงคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "prûng",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "moong",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["tomorrow", "come", "what time"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/see-you-tomorrow-reply-2-female-880b19c583e4.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.44, 1.1, 1.34, 1.54, 1.94],
+                  "ends": [0.44, 1.1, 1.34, 1.54, 1.92, 2.2],
+                  "length": 2.4
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "come-again-on-thursday",
       "status": "generated",
       "meaning": "See you on Thursday.",
@@ -3117,272 +3383,6 @@
                   "starts": [0.2, 1, 1.24, 1.62],
                   "ends": [1, 1.24, 1.62, 1.86],
                   "length": 2.04
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "see-you-tomorrow",
-      "status": "generated",
-      "meaning": "See you tomorrow.",
-      "tip": "Swap prûng-níi for another day, such as wan jan (Monday).",
-      "lines": {
-        "male": {
-          "thai": "เจอกันพรุ่งนี้นะครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "jəə",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "gan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "prûng",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "níi",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ná",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["meet", "each other", "tomorrow", "okay?"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/see-you-tomorrow-male-47051f49f02d.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.2, 0.5, 0.82, 1.06, 1.24, 1.38],
-              "ends": [0.5, 0.82, 1.06, 1.24, 1.38, 1.7],
-              "length": 1.91
-            }
-          }
-        },
-        "female": {
-          "thai": "เจอกันพรุ่งนี้นะคะ",
-          "particle": "ká",
-          "syllables": [
-            {
-              "soundSpelling": "jəə",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "gan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "prûng",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "níi",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ná",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ká",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["meet", "each other", "tomorrow", "okay?"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/see-you-tomorrow-female-543a199c5106.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.1, 0.4, 0.66, 0.92, 1.1, 1.28],
-              "ends": [0.38, 0.66, 0.92, 1.1, 1.28, 1.6],
-              "length": 1.88
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "See you!",
-          "lines": {
-            "male": {
-              "thai": "เจอกันครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "jəə",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gan",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["meet", "each other"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/see-you-tomorrow-reply-1-male-d14a78b9b1fe.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.1, 0.56, 0.88],
-                  "ends": [0.56, 0.86, 1.2],
-                  "length": 1.52
-                }
-              }
-            },
-            "female": {
-              "thai": "เจอกันค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "jəə",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gan",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["meet", "each other"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/see-you-tomorrow-reply-1-female-c8feb4d0fc7f.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.08, 0.46, 0.76],
-                  "ends": [0.44, 0.76, 1.16],
-                  "length": 1.49
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "What time are you coming tomorrow?",
-          "lines": {
-            "male": {
-              "thai": "พรุ่งนี้มากี่โมงครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "prûng",
-                  "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "níi",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "maa",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gìi",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "moong",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["tomorrow", "come", "what time"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/see-you-tomorrow-reply-2-male-3fc7ffdf5b2b.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.16, 0.48, 1.36, 1.58, 1.76, 2.08],
-                  "ends": [0.46, 1.36, 1.58, 1.76, 2.08, 2.36],
-                  "length": 2.46
-                }
-              }
-            },
-            "female": {
-              "thai": "พรุ่งนี้มากี่โมงคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "prûng",
-                  "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "níi",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "maa",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gìi",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "moong",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["tomorrow", "come", "what time"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/see-you-tomorrow-reply-2-female-880b19c583e4.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.12, 0.44, 1.1, 1.34, 1.54, 1.94],
-                  "ends": [0.44, 1.1, 1.34, 1.54, 1.92, 2.2],
-                  "length": 2.4
                 }
               }
             }
