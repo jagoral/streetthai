@@ -198,7 +198,7 @@ test("the end names the missed answers and asks them again", async () => {
   await page.getByRole("button", { name: /^Try 1 again/ }).click();
   await expect.element(page.getByText("1 of 1")).toBeVisible();
   await expect
-    .element(page.getByRole("button", { name: "Play the answer, female voice" }))
+    .element(page.getByRole("button", { name: "Play the answer, male voice" }))
     .toBeVisible();
   await answer(mounted);
   await next().click();
