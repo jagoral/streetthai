@@ -10,6 +10,7 @@ import { VitePWA, type VitePWAOptions, type VitePluginPWAAPI } from "vite-plugin
 import { APP_TAGLINE } from "./src/app-tagline.ts";
 import { loadBuildContent } from "./src/build-content.ts";
 import { BUILD_MODE } from "./src/build-mode.ts";
+import { startFiles } from "./src/code-files.ts";
 import { writePlatesInPage } from "./src/features/food/plates-in-page.ts";
 import { writePrecacheBundles } from "./src/service-worker/write-bundles.ts";
 import { sharedLinks, sharePicture, writeSharedLinks } from "./src/shared-links.ts";
@@ -231,28 +232,6 @@ const pwaPlugins = VitePWA(pwaOptions).map(withoutCloseBundleServiceWorker);
 const pwaApi = findPwaApi(pwaPlugins);
 
 /**
- * Keeps small files together that pages need together anyway. A page names each file it needs, so a small
- * one that splits off, because one more screen uses only a part, makes every phrase page larger.
- */
-const filesTogether = [
-  {
-    name: "every-page",
-    test: /\/src\/(?:components\/(?:action-class|backdrop-class|close-icon|logo-mark|warning-icon)|lib\/(?:logo-paths|reduced-motion)|ride\/ride-motion)\.tsx?$/,
-    includeDependenciesRecursively: false,
-  },
-  {
-    name: "react",
-    test: /\/node_modules\/(?:react\/(?:index|jsx-runtime|cjs\/react(?:-jsx-runtime)?\.production)|@tanstack\/react-router\/dist\/esm\/(?:useRouter|routerContext))\.js$/,
-    includeDependenciesRecursively: false,
-  },
-  {
-    name: "playback",
-    test: /\/src\/(?:components\/(?:play-button|tone-syllables)|audio\/use-clip-playback|ride\/voice-clock)\.tsx?$/,
-    includeDependenciesRecursively: false,
-  },
-];
-
-/**
  * A page names dozens of files, so a piece of code that screens share has no other name than
  * its hash. A screen, a file of content, the code of the database and the parts for the old phrases keep
  * their names, because a page asks for few of them.
@@ -275,7 +254,7 @@ export default defineConfig({
     client: {
       build: {
         rolldownOptions: {
-          output: { chunkFileNames: shortName, codeSplitting: { groups: filesTogether } },
+          output: { chunkFileNames: shortName, codeSplitting: { groups: startFiles() } },
         },
       },
     },
