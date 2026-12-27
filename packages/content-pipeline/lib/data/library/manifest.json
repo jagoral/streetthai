@@ -286,7 +286,7 @@
             "They may reply: This one, right?",
             "They may reply: It's a bit spicy, OK?",
             "A word-for-word translation goes wrong here.",
-            "From an earlier review: Keep the line and the Word Meanings and both replies. The tip, in exactly these words: If they repeat it to check, say châi, that's right. If spicy food is not for you, say mâi dâai, I can't. Dâai means you can eat it."
+            "From an earlier review: Keep the line and the Word Meanings and both replies. The tip, in exactly these words: If they repeat it to check, say châi, that's right. Asked whether a bit spicy is OK, say dâai, or mâi dâai, I can't."
           ]
         },
         {
@@ -840,7 +840,7 @@
             "They may reply: I'm from Chiang Mai.",
             "They may reply: I'm from Bangkok. And you?",
             "A word-for-word translation goes wrong here.",
-            "From an earlier review: The line is maa jàak nǎi, with the same Thai and Word Meanings as the question that the neighbour asks on the card 'My name's Sam.', because the learner answers with maa jàak and a country. The first reply answers with the same words: maa jàak and Chiang Mai. The second is the old second reply, word for word. The tip, in exactly these words: You will also hear bpen kon tîi-nǎi, which asks the same. Maa jàak nǎi can also mean “Where have you just been?”"
+            "From an earlier review: The line is maa jàak nǎi, with the same Thai and Word Meanings as the question that the neighbour asks on the card 'My name's Sam.', because the learner answers with maa jàak and a country. The first reply answers with the same words: maa jàak and Chiang Mai. The second is the old second reply, word for word. The tip, in exactly these words: You can also ask bpen kon tîi-nǎi, which town or country are you from? If you do not know the town, smile and nod."
           ]
         },
         {
@@ -1014,7 +1014,7 @@
             "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: What did you have?",
             "They may reply: Good to hear!",
-            "From an earlier review: Keep the line and the Word Meanings and the first reply. The second reply is the first reply of the card 'I'm good.', word for word. The tip, in exactly these words: In gin kâao lɛ́ɛo, lɛ́ɛo means already. In lɛ́ɛo pîi lâ, and you?, it means and. If asked what you had, name a dish: pàt tai."
+            "From an earlier review: Keep the line and the Word Meanings and the first reply. The second reply is the first reply of the card 'I'm good.', word for word. The tip, in exactly these words: Lɛ́ɛo at the end means already. If they ask what you had, name a dish, such as pàt-tai."
           ]
         },
         {
@@ -1155,7 +1155,7 @@
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
             "They may reply: What are you studying?",
             "They may reply: Which year are you in?",
-            "From an earlier review: The Word Meaning of rian is learn, as on the card about learning Thai. The second reply asks with rian bpii nǎi. Keep the rest of the first version: rian and yùu. The tip, in exactly these words: Yùu after the action means it is going on now, or these days. Bpii sɔ̌ɔng is second year, but sɔ̌ɔng bpii is two years."
+            "From an earlier review: The Word Meaning of rian is learn, as on the card about learning Thai. The second reply asks with rian bpii nǎi. Keep the rest of the first version: rian and yùu. The tip, in exactly these words: Yùu at the end means it is going on now, or these days. If they ask your year, bpii sɔ̌ɔng is second year."
           ]
         },
         {
@@ -2387,11 +2387,11 @@
             "The line means: I'm thirty.",
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
             "They may reply: You look younger!",
-            "They may reply: So you're older than me.",
+            "They may reply: Then you're the older one.",
             "A word-for-word translation goes wrong here.",
             "How locals use it: Your answer to \"How old are you?\", a normal question here, because age decides what people call each other. If you ask it back, ask people of about your own age.",
             "What a Learner swaps in: your age",
-            "From an earlier review: The reply about age says clearly who is older: older than me."
+            "From an earlier review: Keep the line, its Word Meanings and the first reply. The second reply is what a younger person says to somebody they have just met: then, are, older sibling, and a soft ending, in the order of the everyday line for it. No word for I or me. The tip, in exactly these words: Put your own age after aa-yú, with no word for “am”."
           ]
         },
         {
@@ -2833,15 +2833,16 @@
           "kind": "phrase",
           "id": "no-sugar",
           "situation": "Street food and drinks, Coffee and cold drinks",
-          "intent": "Ordering an iced coffee or tea. Say \"No sugar, please.\"",
+          "intent": "Ordering an iced coffee or tea. Ask the seller not to put sugar in.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: No sugar, please.",
+            "The line means: Don't add sugar, please.",
             "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: Do you want milk in it?",
             "They may reply: This one is already sweet.",
-            "What a Learner swaps in: milk or condensed milk"
+            "What a Learner swaps in: milk or condensed milk",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Say it as you order. Milky iced coffee and tea often have sweet condensed milk, and sellers may still add it."
           ]
         },
         {
@@ -3820,7 +3821,7 @@
             "Said to: A driver. Address: Older sibling, or uncle or aunt for an older driver.",
             "They may reply: At this lane?",
             "They may reply: OK.",
-            "From an earlier review: The tip, in exactly these words: For an early warning, start with kâang-nâa, up ahead. Ná at the end makes the line softer."
+            "From an earlier review: The tip, in exactly these words: For an early warning, start with kâang-nâa, up ahead. To make it softer, end with ná kráp, women with ná ká."
           ]
         },
         {
@@ -4863,7 +4864,7 @@
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
             "They may reply: I play football.",
             "They may reply: No, but I like watching.",
-            "From an earlier review: Keep everything exactly. Only the Sound Spelling of football changes, in the first reply and in the tip: the dictionary and the word ball in the library have the short vowel, bɔn and not bɔɔn."
+            "From an earlier review: Keep everything exactly. Only the Sound Spelling of football changes, in the first reply and in the tip: the dictionary and the word ball in the library have the short vowel, bɔn and not bɔɔn. The tip, in exactly these words: For ball sports, put the name after lên, play: lên fút-bɔn mái, do you play football? Running and swimming need no lên."
           ]
         },
         {
@@ -4925,7 +4926,7 @@
             "Said to: A Thai friend, such as Nat. Address: Their nickname.",
             "They may reply: Go home and rest.",
             "They may reply: Would you like some coffee?",
-            "From an earlier review: The tip, in exactly these words: As a guest, add nít-nɔ̀i, a little, so that your host does not feel boring."
+            "From an earlier review: The tip, in exactly these words: As a guest, add nít-nɔ̀i, a little, so that your host does not think you are bored."
           ]
         },
         {
@@ -5867,7 +5868,7 @@
             "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
             "They may reply: Yes. How many people are staying?",
             "They may reply: Sorry, we're full.",
-            "From an earlier review: The first reply has a pause after yes and says stay, so that it cannot be heard as one question. The tip, in exactly these words: The staff may say hɔ̂ng wâang, a free room, in the answer."
+            "From an earlier review: The first reply has a pause after yes and says stay, so that it cannot be heard as one question. The tip, in exactly these words: You may hear wâang, available, or dtem, full. Mâi wâang and mâi mii mean that there is no room."
           ]
         },
         {
@@ -6858,7 +6859,7 @@
             "They may reply: Yes, no problem.",
             "They may reply: How much longer?",
             "A word-for-word translation goes wrong here.",
-            "From an earlier review: The tip, in exactly these words: They will ask how long. For one more month, say ìik dʉan; for one more week, ìik aa-tít."
+            "From an earlier review: The tip, in exactly these words: They will ask how long. For one more month, say ìik dʉan nʉng; for one more week, ìik aa-tít nʉng."
           ]
         },
         {
@@ -7056,7 +7057,8 @@
             "The line means: What time do you open?",
             "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
             "They may reply: At nine in the morning.",
-            "They may reply: We're closed on Sundays."
+            "They may reply: We're closed on Sundays.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Listen for moong by day, tîang, noon, or tûm in the evening: nʉ̀ng tûm is seven. To ask when they close, say bpìt gìi-moong."
           ]
         },
         {
@@ -8558,7 +8560,7 @@
             "Said to: A stranger. Address: Older sibling when you need to get their attention.",
             "They may reply: OK, you can pass.",
             "They may reply: Just a little!",
-            "From an earlier review: The tip, in exactly these words: Say it with a smile, and hold up your phone or bag to show why."
+            "From an earlier review: The tip, in exactly these words: At Songkran, the Thai New Year in April, people splash water on each other. Smile as you say it, and point at your phone."
           ]
         }
       ],
@@ -8925,7 +8927,7 @@
             "They may reply: At four in the afternoon.",
             "They may reply: In ten minutes!",
             "A word-for-word translation goes wrong here.",
-            "From an earlier review: The tip says that in the answer cháao means morning and yen means four to six in the afternoon or evening."
+            "From an earlier review: The tip, in exactly these words: Cháao is morning, bàai one to three, yen four to six in the afternoon. Then tûm counts from one: nʉ̀ng tûm is seven."
           ]
         },
         {
@@ -9278,7 +9280,7 @@
           "intent": "Say \"eleven\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht."
+            "Rɔ́ɔi hâa alone is usually 150, with bàat usually 105. Not sure? Ask to see the number."
           ]
         },
         {
@@ -9288,7 +9290,7 @@
           "intent": "Say \"twelve\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht."
+            "Rɔ́ɔi hâa alone is usually 150, with bàat usually 105. Not sure? Ask to see the number."
           ]
         },
         {
@@ -9298,7 +9300,7 @@
           "intent": "Say \"twenty-one\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht."
+            "Rɔ́ɔi hâa alone is usually 150, with bàat usually 105. Not sure? Ask to see the number."
           ]
         },
         {
@@ -9308,7 +9310,7 @@
           "intent": "Say \"thirty-five\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht."
+            "Rɔ́ɔi hâa alone is usually 150, with bàat usually 105. Not sure? Ask to see the number."
           ]
         },
         {
@@ -9318,7 +9320,7 @@
           "intent": "Say \"forty-five\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht."
+            "Rɔ́ɔi hâa alone is usually 150, with bàat usually 105. Not sure? Ask to see the number."
           ]
         },
         {
@@ -9328,7 +9330,7 @@
           "intent": "Say \"sixty\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht."
+            "Rɔ́ɔi hâa alone is usually 150, with bàat usually 105. Not sure? Ask to see the number."
           ]
         },
         {
@@ -9338,7 +9340,7 @@
           "intent": "Say \"a hundred and twenty\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht."
+            "Rɔ́ɔi hâa alone is usually 150, with bàat usually 105. Not sure? Ask to see the number."
           ]
         },
         {
@@ -9348,7 +9350,7 @@
           "intent": "Say \"a hundred and fifty\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht."
+            "Rɔ́ɔi hâa alone is usually 150, with bàat usually 105. Not sure? Ask to see the number."
           ]
         },
         {
@@ -9358,7 +9360,7 @@
           "intent": "Say \"one thousand two hundred\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht."
+            "Rɔ́ɔi hâa alone is usually 150, with bàat usually 105. Not sure? Ask to see the number."
           ]
         },
         {
@@ -9368,13 +9370,13 @@
           "intent": "Say \"twelve thousand\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht."
+            "Rɔ́ɔi hâa alone is usually 150, with bàat usually 105. Not sure? Ask to see the number."
           ]
         }
       ],
       "buildUps": [],
       "wordSet": {
-        "note": "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht.",
+        "note": "Rɔ́ɔi hâa alone is usually 150, with bàat usually 105. Not sure? Ask to see the number.",
         "endsOn": "how-much"
       }
     },
@@ -9694,7 +9696,7 @@
           "intent": "Say \"mother\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+            "Bpâa and lung also mean “you” to people your parents' age or older. Not sure? Say pîi."
           ]
         },
         {
@@ -9704,7 +9706,7 @@
           "intent": "Say \"father\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+            "Bpâa and lung also mean “you” to people your parents' age or older. Not sure? Say pîi."
           ]
         },
         {
@@ -9714,7 +9716,7 @@
           "intent": "Say \"older brother\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+            "Bpâa and lung also mean “you” to people your parents' age or older. Not sure? Say pîi."
           ]
         },
         {
@@ -9724,7 +9726,7 @@
           "intent": "Say \"older sister\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+            "Bpâa and lung also mean “you” to people your parents' age or older. Not sure? Say pîi."
           ]
         },
         {
@@ -9734,7 +9736,7 @@
           "intent": "Say \"younger brother\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+            "Bpâa and lung also mean “you” to people your parents' age or older. Not sure? Say pîi."
           ]
         },
         {
@@ -9744,7 +9746,7 @@
           "intent": "Say \"younger sister\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+            "Bpâa and lung also mean “you” to people your parents' age or older. Not sure? Say pîi."
           ]
         },
         {
@@ -9754,7 +9756,7 @@
           "intent": "Say \"husband\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+            "Bpâa and lung also mean “you” to people your parents' age or older. Not sure? Say pîi."
           ]
         },
         {
@@ -9764,7 +9766,7 @@
           "intent": "Say \"wife\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+            "Bpâa and lung also mean “you” to people your parents' age or older. Not sure? Say pîi."
           ]
         },
         {
@@ -9774,7 +9776,7 @@
           "intent": "Say \"partner\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+            "Bpâa and lung also mean “you” to people your parents' age or older. Not sure? Say pîi."
           ]
         },
         {
@@ -9784,7 +9786,7 @@
           "intent": "Say \"child (son or daughter)\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+            "Bpâa and lung also mean “you” to people your parents' age or older. Not sure? Say pîi."
           ]
         },
         {
@@ -9794,7 +9796,7 @@
           "intent": "Say \"aunt (older than your parent)\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+            "Bpâa and lung also mean “you” to people your parents' age or older. Not sure? Say pîi."
           ]
         },
         {
@@ -9804,7 +9806,7 @@
           "intent": "Say \"uncle (older than your parent)\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+            "Bpâa and lung also mean “you” to people your parents' age or older. Not sure? Say pîi."
           ]
         },
         {
@@ -9814,7 +9816,7 @@
           "intent": "Say \"grandmother (mother's side)\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+            "Bpâa and lung also mean “you” to people your parents' age or older. Not sure? Say pîi."
           ]
         },
         {
@@ -9824,13 +9826,13 @@
           "intent": "Say \"grandfather (mother's side)\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bpâa and lung also address people older than your parents. If you are not sure, say pîi."
+            "Bpâa and lung also mean “you” to people your parents' age or older. Not sure? Say pîi."
           ]
         }
       ],
       "buildUps": [],
       "wordSet": {
-        "note": "Bpâa and lung also address people older than your parents. If you are not sure, say pîi.",
+        "note": "Bpâa and lung also mean “you” to people your parents' age or older. Not sure? Say pîi.",
         "endsOn": "younger-brother"
       }
     },
@@ -10214,7 +10216,7 @@
           "intent": "Say \"black\" on its own.",
           "sentence": "statement",
           "notes": [
-            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”."
+            "The colour of a syllable shows its tone. In this list, every name starts with sǐi, “colour”."
           ]
         },
         {
@@ -10224,7 +10226,7 @@
           "intent": "Say \"white\" on its own.",
           "sentence": "statement",
           "notes": [
-            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”."
+            "The colour of a syllable shows its tone. In this list, every name starts with sǐi, “colour”."
           ]
         },
         {
@@ -10234,7 +10236,7 @@
           "intent": "Say \"red\" on its own.",
           "sentence": "statement",
           "notes": [
-            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”."
+            "The colour of a syllable shows its tone. In this list, every name starts with sǐi, “colour”."
           ]
         },
         {
@@ -10244,7 +10246,7 @@
           "intent": "Say \"dark blue\" on its own.",
           "sentence": "statement",
           "notes": [
-            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”."
+            "The colour of a syllable shows its tone. In this list, every name starts with sǐi, “colour”."
           ]
         },
         {
@@ -10254,7 +10256,7 @@
           "intent": "Say \"sky blue\" on its own.",
           "sentence": "statement",
           "notes": [
-            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”."
+            "The colour of a syllable shows its tone. In this list, every name starts with sǐi, “colour”."
           ]
         },
         {
@@ -10264,7 +10266,7 @@
           "intent": "Say \"green\" on its own.",
           "sentence": "statement",
           "notes": [
-            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”."
+            "The colour of a syllable shows its tone. In this list, every name starts with sǐi, “colour”."
           ]
         },
         {
@@ -10274,7 +10276,7 @@
           "intent": "Say \"yellow\" on its own.",
           "sentence": "statement",
           "notes": [
-            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”."
+            "The colour of a syllable shows its tone. In this list, every name starts with sǐi, “colour”."
           ]
         },
         {
@@ -10284,7 +10286,7 @@
           "intent": "Say \"orange (colour)\" on its own.",
           "sentence": "statement",
           "notes": [
-            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”."
+            "The colour of a syllable shows its tone. In this list, every name starts with sǐi, “colour”."
           ]
         },
         {
@@ -10294,7 +10296,7 @@
           "intent": "Say \"pink\" on its own.",
           "sentence": "statement",
           "notes": [
-            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”."
+            "The colour of a syllable shows its tone. In this list, every name starts with sǐi, “colour”."
           ]
         },
         {
@@ -10304,13 +10306,13 @@
           "intent": "Say \"purple\" on its own.",
           "sentence": "statement",
           "notes": [
-            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”."
+            "The colour of a syllable shows its tone. In this list, every name starts with sǐi, “colour”."
           ]
         }
       ],
       "buildUps": [],
       "wordSet": {
-        "note": "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”.",
+        "note": "The colour of a syllable shows its tone. In this list, every name starts with sǐi, “colour”.",
         "endsOn": "the-red-one"
       }
     },
@@ -11079,7 +11081,7 @@
           "intent": "Say \"person (for counting)\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets."
+            "Thing, number, counting word: dtǔa sɔ̌ɔng bai, two tickets. One ticket is often dtǔa bai nʉng."
           ]
         },
         {
@@ -11089,7 +11091,7 @@
           "intent": "Say \"thing (for counting)\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets."
+            "Thing, number, counting word: dtǔa sɔ̌ɔng bai, two tickets. One ticket is often dtǔa bai nʉng."
           ]
         },
         {
@@ -11099,7 +11101,7 @@
           "intent": "Say \"glass (of a drink)\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets."
+            "Thing, number, counting word: dtǔa sɔ̌ɔng bai, two tickets. One ticket is often dtǔa bai nʉng."
           ]
         },
         {
@@ -11109,7 +11111,7 @@
           "intent": "Say \"bottle (of a drink)\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets."
+            "Thing, number, counting word: dtǔa sɔ̌ɔng bai, two tickets. One ticket is often dtǔa bai nʉng."
           ]
         },
         {
@@ -11119,7 +11121,7 @@
           "intent": "Say \"plate (of food)\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets."
+            "Thing, number, counting word: dtǔa sɔ̌ɔng bai, two tickets. One ticket is often dtǔa bai nʉng."
           ]
         },
         {
@@ -11129,7 +11131,7 @@
           "intent": "Say \"ticket or bag (for counting)\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets."
+            "Thing, number, counting word: dtǔa sɔ̌ɔng bai, two tickets. One ticket is often dtǔa bai nʉng."
           ]
         },
         {
@@ -11139,7 +11141,7 @@
           "intent": "Say \"piece (of something cut)\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets."
+            "Thing, number, counting word: dtǔa sɔ̌ɔng bai, two tickets. One ticket is often dtǔa bai nʉng."
           ]
         },
         {
@@ -11149,7 +11151,7 @@
           "intent": "Say \"time (once, twice)\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets."
+            "Thing, number, counting word: dtǔa sɔ̌ɔng bai, two tickets. One ticket is often dtǔa bai nʉng."
           ]
         },
         {
@@ -11159,13 +11161,13 @@
           "intent": "Say \"kilo (of fruit)\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets."
+            "Thing, number, counting word: dtǔa sɔ̌ɔng bai, two tickets. One ticket is often dtǔa bai nʉng."
           ]
         }
       ],
       "buildUps": [],
       "wordSet": {
-        "note": "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets.",
+        "note": "Thing, number, counting word: dtǔa sɔ̌ɔng bai, two tickets. One ticket is often dtǔa bai nʉng.",
         "endsOn": "bottle-of-water"
       }
     },
@@ -11579,7 +11581,7 @@
           "situation": "The Word Set \"Size, weight, age and speed\"",
           "intent": "Say \"big\" on its own.",
           "sentence": "statement",
-          "notes": ["Say mâi in front to make the opposite: mâi yài, not big."]
+          "notes": ["Mâi in front means not: mâi yài, not big."]
         },
         {
           "kind": "word",
@@ -11587,7 +11589,7 @@
           "situation": "The Word Set \"Size, weight, age and speed\"",
           "intent": "Say \"small\" on its own.",
           "sentence": "statement",
-          "notes": ["Say mâi in front to make the opposite: mâi yài, not big."]
+          "notes": ["Mâi in front means not: mâi yài, not big."]
         },
         {
           "kind": "word",
@@ -11595,7 +11597,7 @@
           "situation": "The Word Set \"Size, weight, age and speed\"",
           "intent": "Say \"long\" on its own.",
           "sentence": "statement",
-          "notes": ["Say mâi in front to make the opposite: mâi yài, not big."]
+          "notes": ["Mâi in front means not: mâi yài, not big."]
         },
         {
           "kind": "word",
@@ -11603,7 +11605,7 @@
           "situation": "The Word Set \"Size, weight, age and speed\"",
           "intent": "Say \"short (length, not height)\" on its own.",
           "sentence": "statement",
-          "notes": ["Say mâi in front to make the opposite: mâi yài, not big."]
+          "notes": ["Mâi in front means not: mâi yài, not big."]
         },
         {
           "kind": "word",
@@ -11611,7 +11613,7 @@
           "situation": "The Word Set \"Size, weight, age and speed\"",
           "intent": "Say \"heavy\" on its own.",
           "sentence": "statement",
-          "notes": ["Say mâi in front to make the opposite: mâi yài, not big."]
+          "notes": ["Mâi in front means not: mâi yài, not big."]
         },
         {
           "kind": "word",
@@ -11619,7 +11621,7 @@
           "situation": "The Word Set \"Size, weight, age and speed\"",
           "intent": "Say \"light (not heavy)\" on its own.",
           "sentence": "statement",
-          "notes": ["Say mâi in front to make the opposite: mâi yài, not big."]
+          "notes": ["Mâi in front means not: mâi yài, not big."]
         },
         {
           "kind": "word",
@@ -11627,7 +11629,7 @@
           "situation": "The Word Set \"Size, weight, age and speed\"",
           "intent": "Say \"new\" on its own.",
           "sentence": "statement",
-          "notes": ["Say mâi in front to make the opposite: mâi yài, not big."]
+          "notes": ["Mâi in front means not: mâi yài, not big."]
         },
         {
           "kind": "word",
@@ -11635,7 +11637,7 @@
           "situation": "The Word Set \"Size, weight, age and speed\"",
           "intent": "Say \"old (things, not people)\" on its own.",
           "sentence": "statement",
-          "notes": ["Say mâi in front to make the opposite: mâi yài, not big."]
+          "notes": ["Mâi in front means not: mâi yài, not big."]
         },
         {
           "kind": "word",
@@ -11643,7 +11645,7 @@
           "situation": "The Word Set \"Size, weight, age and speed\"",
           "intent": "Say \"fast\" on its own.",
           "sentence": "statement",
-          "notes": ["Say mâi in front to make the opposite: mâi yài, not big."]
+          "notes": ["Mâi in front means not: mâi yài, not big."]
         },
         {
           "kind": "word",
@@ -11651,12 +11653,12 @@
           "situation": "The Word Set \"Size, weight, age and speed\"",
           "intent": "Say \"slow\" on its own.",
           "sentence": "statement",
-          "notes": ["Say mâi in front to make the opposite: mâi yài, not big."]
+          "notes": ["Mâi in front means not: mâi yài, not big."]
         }
       ],
       "buildUps": [],
       "wordSet": {
-        "note": "Say mâi in front to make the opposite: mâi yài, not big.",
+        "note": "Mâi in front means not: mâi yài, not big.",
         "endsOn": "have-a-bigger-one"
       }
     },
@@ -12558,9 +12560,7 @@
           "situation": "The Word Set \"Weather and nature\"",
           "intent": "Say \"hot\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao."
-          ]
+          "notes": ["Sunshine is dɛ̀ɛt, strong sun dɛ̀ɛt rɛɛng. For a cold drink, say yen, not nǎao."]
         },
         {
           "kind": "word",
@@ -12568,9 +12568,7 @@
           "situation": "The Word Set \"Weather and nature\"",
           "intent": "Say \"cold (weather)\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao."
-          ]
+          "notes": ["Sunshine is dɛ̀ɛt, strong sun dɛ̀ɛt rɛɛng. For a cold drink, say yen, not nǎao."]
         },
         {
           "kind": "word",
@@ -12578,9 +12576,7 @@
           "situation": "The Word Set \"Weather and nature\"",
           "intent": "Say \"rain\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao."
-          ]
+          "notes": ["Sunshine is dɛ̀ɛt, strong sun dɛ̀ɛt rɛɛng. For a cold drink, say yen, not nǎao."]
         },
         {
           "kind": "word",
@@ -12588,9 +12584,7 @@
           "situation": "The Word Set \"Weather and nature\"",
           "intent": "Say \"sun\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao."
-          ]
+          "notes": ["Sunshine is dɛ̀ɛt, strong sun dɛ̀ɛt rɛɛng. For a cold drink, say yen, not nǎao."]
         },
         {
           "kind": "word",
@@ -12598,9 +12592,7 @@
           "situation": "The Word Set \"Weather and nature\"",
           "intent": "Say \"wind\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao."
-          ]
+          "notes": ["Sunshine is dɛ̀ɛt, strong sun dɛ̀ɛt rɛɛng. For a cold drink, say yen, not nǎao."]
         },
         {
           "kind": "word",
@@ -12608,9 +12600,7 @@
           "situation": "The Word Set \"Weather and nature\"",
           "intent": "Say \"sea\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao."
-          ]
+          "notes": ["Sunshine is dɛ̀ɛt, strong sun dɛ̀ɛt rɛɛng. For a cold drink, say yen, not nǎao."]
         },
         {
           "kind": "word",
@@ -12618,9 +12608,7 @@
           "situation": "The Word Set \"Weather and nature\"",
           "intent": "Say \"tree\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao."
-          ]
+          "notes": ["Sunshine is dɛ̀ɛt, strong sun dɛ̀ɛt rɛɛng. For a cold drink, say yen, not nǎao."]
         },
         {
           "kind": "word",
@@ -12628,9 +12616,7 @@
           "situation": "The Word Set \"Weather and nature\"",
           "intent": "Say \"island\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao."
-          ]
+          "notes": ["Sunshine is dɛ̀ɛt, strong sun dɛ̀ɛt rɛɛng. For a cold drink, say yen, not nǎao."]
         },
         {
           "kind": "word",
@@ -12638,9 +12624,7 @@
           "situation": "The Word Set \"Weather and nature\"",
           "intent": "Say \"mountain\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao."
-          ]
+          "notes": ["Sunshine is dɛ̀ɛt, strong sun dɛ̀ɛt rɛɛng. For a cold drink, say yen, not nǎao."]
         },
         {
           "kind": "word",
@@ -12648,9 +12632,7 @@
           "situation": "The Word Set \"Weather and nature\"",
           "intent": "Say \"river\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao."
-          ]
+          "notes": ["Sunshine is dɛ̀ɛt, strong sun dɛ̀ɛt rɛɛng. For a cold drink, say yen, not nǎao."]
         },
         {
           "kind": "word",
@@ -12658,9 +12640,7 @@
           "situation": "The Word Set \"Weather and nature\"",
           "intent": "Say \"waterfall\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao."
-          ]
+          "notes": ["Sunshine is dɛ̀ɛt, strong sun dɛ̀ɛt rɛɛng. For a cold drink, say yen, not nǎao."]
         },
         {
           "kind": "word",
@@ -12668,14 +12648,12 @@
           "situation": "The Word Set \"Weather and nature\"",
           "intent": "Say \"flower\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao."
-          ]
+          "notes": ["Sunshine is dɛ̀ɛt, strong sun dɛ̀ɛt rɛɛng. For a cold drink, say yen, not nǎao."]
         }
       ],
       "buildUps": [],
       "wordSet": {
-        "note": "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao.",
+        "note": "Sunshine is dɛ̀ɛt, strong sun dɛ̀ɛt rɛɛng. For a cold drink, say yen, not nǎao.",
         "endsOn": "its-raining"
       }
     },
@@ -12962,7 +12940,7 @@
           "intent": "Say \"spicy\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Delicious is always praise. To the cook, some of the others can sound like a complaint."
+            "Delicious is always praise. To the cook, salty or bland can sound like a complaint."
           ]
         },
         {
@@ -12972,7 +12950,7 @@
           "intent": "Say \"sweet\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Delicious is always praise. To the cook, some of the others can sound like a complaint."
+            "Delicious is always praise. To the cook, salty or bland can sound like a complaint."
           ]
         },
         {
@@ -12982,7 +12960,7 @@
           "intent": "Say \"sour\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Delicious is always praise. To the cook, some of the others can sound like a complaint."
+            "Delicious is always praise. To the cook, salty or bland can sound like a complaint."
           ]
         },
         {
@@ -12992,7 +12970,7 @@
           "intent": "Say \"salty\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Delicious is always praise. To the cook, some of the others can sound like a complaint."
+            "Delicious is always praise. To the cook, salty or bland can sound like a complaint."
           ]
         },
         {
@@ -13002,7 +12980,7 @@
           "intent": "Say \"bitter\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Delicious is always praise. To the cook, some of the others can sound like a complaint."
+            "Delicious is always praise. To the cook, salty or bland can sound like a complaint."
           ]
         },
         {
@@ -13012,7 +12990,7 @@
           "intent": "Say \"bland\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Delicious is always praise. To the cook, some of the others can sound like a complaint."
+            "Delicious is always praise. To the cook, salty or bland can sound like a complaint."
           ]
         },
         {
@@ -13022,7 +13000,7 @@
           "intent": "Say \"oily, rich\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Delicious is always praise. To the cook, some of the others can sound like a complaint."
+            "Delicious is always praise. To the cook, salty or bland can sound like a complaint."
           ]
         },
         {
@@ -13032,13 +13010,13 @@
           "intent": "Say \"delicious\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Delicious is always praise. To the cook, some of the others can sound like a complaint."
+            "Delicious is always praise. To the cook, salty or bland can sound like a complaint."
           ]
         }
       ],
       "buildUps": [],
       "wordSet": {
-        "note": "Delicious is always praise. To the cook, some of the others can sound like a complaint.",
+        "note": "Delicious is always praise. To the cook, salty or bland can sound like a complaint.",
         "endsOn": "too-spicy"
       }
     },

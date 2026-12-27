@@ -90,7 +90,7 @@
     },
     {
       "id": "building-numbers",
-      "note": "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht.",
+      "note": "Rɔ́ɔi hâa alone is usually 150, with bàat usually 105. Not sure? Ask to see the number.",
       "hasPreviewAudio": true,
       "specialLetters": ["ʉ", "ɔ"],
       "words": [
@@ -302,7 +302,7 @@
     },
     {
       "id": "family",
-      "note": "Bpâa and lung also address people older than your parents. If you are not sure, say pîi.",
+      "note": "Bpâa and lung also mean “you” to people your parents' age or older. Not sure? Say pîi.",
       "saidWordId": "word-younger-brother",
       "hasPreviewAudio": true,
       "specialLetters": ["ɛ", "ɔ"],
@@ -622,7 +622,7 @@
     },
     {
       "id": "colours",
-      "note": "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”.",
+      "note": "The colour of a syllable shows its tone. In this list, every name starts with sǐi, “colour”.",
       "saidWordId": "word-red",
       "hasPreviewAudio": true,
       "specialLetters": ["ʉ", "ɛ", "ə"],
@@ -1117,7 +1117,7 @@
     },
     {
       "id": "counting-words",
-      "note": "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets.",
+      "note": "Thing, number, counting word: dtǔa sɔ̌ɔng bai, two tickets. One ticket is often dtǔa bai nʉng.",
       "saidWordId": "word-count-bottles",
       "hasPreviewAudio": true,
       "specialLetters": ["ɛ"],
@@ -1452,7 +1452,7 @@
     },
     {
       "id": "size-weight-age-speed",
-      "note": "Say mâi in front to make the opposite: mâi yài, not big.",
+      "note": "Mâi in front means not: mâi yài, not big.",
       "saidWordId": "word-big",
       "hasPreviewAudio": true,
       "specialLetters": [],
@@ -2018,7 +2018,7 @@
     },
     {
       "id": "weather-and-nature",
-      "note": "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao.",
+      "note": "Sunshine is dɛ̀ɛt, strong sun dɛ̀ɛt rɛɛng. For a cold drink, say yen, not nǎao.",
       "saidWordId": "word-rain",
       "hasPreviewAudio": true,
       "specialLetters": ["ɛ", "ɔ"],
@@ -2145,7 +2145,7 @@
     },
     {
       "id": "tastes",
-      "note": "Delicious is always praise. To the cook, some of the others can sound like a complaint.",
+      "note": "Delicious is always praise. To the cook, salty or bland can sound like a complaint.",
       "saidWordId": "word-spicy",
       "hasPreviewAudio": true,
       "specialLetters": ["ʉ", "ɔ"],

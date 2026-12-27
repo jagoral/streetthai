@@ -356,7 +356,7 @@
       "id": "have-a-room",
       "status": "generated",
       "meaning": "Do you have a room?",
-      "tip": "The staff may say hɔ̂ng wâang, a free room, in the answer.",
+      "tip": "You may hear wâang, available, or dtem, full. Mâi wâang and mâi mii mean that there is no room.",
       "lines": {
         "male": {
           "thai": "มีห้องไหมครับ",

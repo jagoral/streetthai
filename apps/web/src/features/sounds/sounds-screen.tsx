@@ -204,7 +204,7 @@ export function SoundsScreen({
           <div
             data-slot="sound-words"
             data-measured={isMeasured}
-            className={cn("relative flex-1", hiddenForRoom)}
+            className={cn("@container relative flex-1", hiddenForRoom)}
           >
             {intro.map((words, index) => {
               const look = looks[index];
@@ -243,7 +243,7 @@ export function SoundsScreen({
                         onSay={() => sounds.sayOne(at)}
                         labelTop={look?.labelGaps[at] ?? 0}
                         className={cn(
-                          index === 2 && at === 2 && "max-[22rem]:col-span-2",
+                          index === 2 && at === 2 && "@max-[19rem]:col-span-2",
                           index === 3 &&
                             "w-auto min-[16rem]:col-span-2 min-[16rem]:grid min-[16rem]:grid-cols-subgrid min-[16rem]:items-center",
                         )}
@@ -300,6 +300,6 @@ const labelClassNames: readonly string[] = [
 const columns: readonly string[] = [
   "flex-col sideways:flex-row",
   "flex-col sideways:flex-row",
-  "grid grid-cols-[repeat(2,auto)] min-[22rem]:grid-cols-[repeat(3,auto)] sideways:flex",
+  "grid grid-cols-[repeat(2,auto)] @min-[19rem]:grid-cols-[repeat(3,auto)] sideways:flex",
   "grid grid-cols-1 min-[16rem]:grid-cols-[auto_1fr] sideways:grid-cols-[auto_1fr_auto_1fr]",
 ];

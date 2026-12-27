@@ -3583,7 +3583,7 @@
       "id": "play-any-sports",
       "status": "generated",
       "meaning": "Do you play any sports?",
-      "tip": "To ask about one sport, put its name after lên, play: lên fút-bɔn mái, do you play football?",
+      "tip": "For ball sports, put the name after lên, play: lên fút-bɔn mái, do you play football? Running and swimming need no lên.",
       "lines": {
         "male": {
           "thai": "เล่นกีฬาไหมครับ",
@@ -4587,7 +4587,7 @@
       "id": "im-sleepy",
       "status": "generated",
       "meaning": "I'm sleepy.",
-      "tip": "As a guest, add nít-nɔ̀i, a little, so that your host does not feel boring.",
+      "tip": "As a guest, add nít-nɔ̀i, a little, so that your host does not think you are bored.",
       "lines": {
         "male": {
           "thai": "ง่วงครับ",

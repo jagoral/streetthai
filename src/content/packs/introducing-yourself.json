@@ -64,7 +64,7 @@
       "id": "where-from",
       "status": "generated",
       "meaning": "Where are you from?",
-      "tip": "Bpen kon tîi-nǎi asks the same. When someone just tells you their home town, smile, nod and say your polite word. You don't need a longer answer.",
+      "tip": "You can also ask bpen kon tîi-nǎi, which town or country are you from? If you do not know the town, smile and nod.",
       "lines": {
         "male": {
           "thai": "มาจากไหนครับ",
@@ -2800,7 +2800,7 @@
       "id": "eaten-already",
       "status": "generated",
       "meaning": "I've eaten already.",
-      "tip": "In gin kâao lɛ́ɛo, lɛ́ɛo means already. In lɛ́ɛo pîi lâ, and you?, it means and. If asked what you had, name a dish: pàt tai.",
+      "tip": "Lɛ́ɛo at the end means already. If they ask what you had, name a dish, such as pàt-tai.",
       "lines": {
         "male": {
           "thai": "กินข้าวแล้วครับ",
@@ -5174,7 +5174,7 @@
       "id": "studying",
       "status": "generated",
       "meaning": "I'm studying.",
-      "tip": "Yùu after the action means it is going on now, or these days. Bpii sɔ̌ɔng is second year, but sɔ̌ɔng bpii is two years.",
+      "tip": "Yùu at the end means it is going on now, or these days. If they ask your year, bpii sɔ̌ɔng is second year.",
       "lines": {
         "male": {
           "thai": "เรียนอยู่ครับ",

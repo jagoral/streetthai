@@ -30,7 +30,7 @@ export interface Space {
 
 export interface LayoutOptions {
   readonly isWide: boolean;
-  /** How many px a desktop frame px is, which grows with the browser's font size. */
+  /** How large the text is: 1 is its usual size. On a desktop everything grows with it. */
   readonly scale: number;
   readonly run: ConversationRun;
   readonly step: ConversationStep | undefined;
@@ -49,17 +49,19 @@ export function conversationLayout(
   const lineRoom =
     height -
     (isLow ? besidesLine - 34 : besidesLine) -
-    noteHeight(step) -
+    noteHeight(step) * scale -
+    textOverLine * (scale - 1) -
     (hasTextButton(run, step) ? 44 : 0);
   const inRows = (rows: number) =>
-    (lineRoom - rows * meaningRow - (rows - 1) * 14) / (rows * rowShare);
+    (lineRoom - rows * meaningRow * scale - (rows - 1) * 14) / (rows * rowShare);
   const largest = Math.min(height < 700 ? 44 : 60, Math.max(34, Math.floor(inRows(1))));
   return {
     pad,
     spaceAround(line) {
       const rows = line?.rows ?? 1;
       const taken = rows > 1 ? 104 + 72 + (line?.height ?? 0) : 350;
-      const free = Math.max(0, height - 52 - 66 - 120 - taken);
+      const larger = textOverLine * (scale - 1);
+      const free = Math.max(0, height - 52 - 66 - 120 - taken - larger);
       return {
         above: asks ? (height >= 800 ? 27 : 0) : Math.round(free * 0.34),
         between: Math.min(22, 6 + Math.round(free * 0.2)),
@@ -71,10 +73,10 @@ export function conversationLayout(
       largestInTwoRows: Math.min(46, Math.max(22, Math.floor(inRows(2)))),
       smallest: step?.key === "ask-country" || step?.key === "ask-work" ? 20 : 34,
       least: 19,
-      meaningHeight: meaningRow,
+      meaningHeight: meaningRow * scale,
     },
     ownLine: ownRoom(column, 19),
-    meaningSize: 15,
+    meaningSize: 15 * scale,
     trail: trailFor(column + 24 - 2 * 58 - 24),
     hasFixedButtons: height >= 540,
     isLow,
@@ -86,6 +88,8 @@ const rowShare = 2.84;
 const meaningRow = 26;
 /** What stands over and under a line on a phone: the top, the small line, the titles, the gaps and the player. */
 const besidesLine = 382;
+/** How much of that is text, which grows with the text size: the small line, the titles and who speaks. */
+const textOverLine = 122;
 
 /** The room for the note under a line on a phone. */
 function noteHeight(step: ConversationStep | undefined): number {
