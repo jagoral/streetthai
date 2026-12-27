@@ -115,11 +115,6 @@ export function retryMissed(run: AnswerRun, random: Random): AnswerRun {
   };
 }
 
-/** Lets every answer that is still to come speak in one voice. */
-export function inVoice(run: AnswerRun, voice: Voice): AnswerRun {
-  return { ...run, questions: run.questions.map((question) => ({ ...question, voice })) };
-}
-
 /** The answers of the whole run that were not understood yet. */
 export function missedAnswers({ questions, lastPicks }: AnswerRun): readonly AskedAnswer[] {
   return questions.filter(({ id, meaning }) => {

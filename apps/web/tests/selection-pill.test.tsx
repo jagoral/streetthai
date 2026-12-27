@@ -2,7 +2,7 @@ import type { Voice } from "@streetthai/content";
 import { useState } from "react";
 import { afterEach, expect, test } from "vitest";
 import { cdp, page } from "vitest/browser";
-import { StageChoice, voiceOptions } from "../src/stage/stage-controls.tsx";
+import { StageChoice } from "../src/stage/stage-controls.tsx";
 import { mountScreen, useRidePage } from "./ball-ride-harness.tsx";
 
 useRidePage();
@@ -57,3 +57,8 @@ async function allowMotion(isAllowed: boolean): Promise<void> {
     features: [{ name: "prefers-reduced-motion", value: isAllowed ? "no-preference" : "reduce" }],
   });
 }
+
+const voiceOptions = [
+  { value: "male", text: "Male" },
+  { value: "female", text: "Female" },
+] as const;

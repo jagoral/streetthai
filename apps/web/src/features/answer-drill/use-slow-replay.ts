@@ -6,8 +6,6 @@ export interface SlowReplay {
   readonly isSlower: boolean;
   /** Turning it on plays the line slowly from its beginning, also while it already plays. */
   readonly onSlowerChange: (isSlower: boolean) => void;
-  /** Lets the next clip wait for Play, as after a change of the voice. */
-  readonly rest: () => void;
   /** What `useClipPlayback` needs for it. */
   readonly options: Required<Pick<ClipPlaybackOptions, "autoPlay" | "turn" | "playbackRate">>;
 }
@@ -25,7 +23,6 @@ export function useSlowReplay(): SlowReplay {
       setIsSlower(next);
       if (next) setTurn(turn + 1);
     },
-    rest: () => setTurn(0),
     options: { autoPlay: turn > 0, turn, playbackRate: isSlower ? slowerRate : 1 },
   };
 }
