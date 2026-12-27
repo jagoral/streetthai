@@ -58,7 +58,7 @@ test("on a phone a second press takes an extra back, from the page and from what
   const { audio } = await mountApp("/food/som-tam");
   const { change, order } = orderOf("som-tam", "less-spicy");
   await changeButton("Less spicy").click();
-  await expect.poll(added).toBe("less spicy");
+  await expect.poll(added).toBe("You ask for: less spicy");
   await changeButton("Less spicy").click();
   await expect.element(changeButton("Less spicy")).toHaveAttribute("aria-pressed", "false");
   await expect.poll(added).toBe("");
@@ -254,7 +254,7 @@ test("taking one change back leaves the other in the order", async () => {
   await changeButton("Less spicy").click();
   await changeButton("Less spicy").click();
   await expect.element(changeButton("Fried egg")).toHaveAttribute("aria-pressed", "true");
-  await expect.poll(added).toBe("fried egg");
+  await expect.poll(added).toBe("You ask for: fried egg");
 });
 
 test("no dish offers more extras than stand beside each other under its plate", () => {
@@ -377,7 +377,7 @@ test.each([
 test("without the Pass a dish says a line of a paid Topic, and its Phrase Card stays behind the Pass", async () => {
   const { address, router } = await mountApp("/food/som-tam");
   await changeButton("Less spicy").click();
-  await expect.poll(added).toBe("less spicy");
+  await expect.poll(added).toBe("You ask for: less spicy");
   await router.navigate({ to: "/phrases/$id", params: { id: "less-spicy" } });
   await expect.poll(address).toBe("/plans?phrase=less-spicy");
 });

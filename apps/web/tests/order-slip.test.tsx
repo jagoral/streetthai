@@ -385,11 +385,11 @@ test.each([
 test("on a phone the title names another meat before the extras, and says nothing of the usual one", async () => {
   await mountApp("/food/pad-kra-pao", { content: recorded });
   await page.getByRole("button", { name: "Fried egg" }).click();
-  await expect.poll(added).toBe("fried egg");
+  await expect.poll(added).toBe("You ask for: fried egg");
   await chooseMeat("minced pork", "Crispy pork");
-  await expect.poll(added).toBe("crispy pork, fried egg");
+  await expect.poll(added).toBe("You ask for: crispy pork, fried egg");
   await chooseMeat("crispy pork", "Minced pork");
-  await expect.poll(added).toBe("fried egg");
+  await expect.poll(added).toBe("You ask for: fried egg");
 });
 
 test.each([
