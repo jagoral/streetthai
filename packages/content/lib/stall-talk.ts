@@ -30,7 +30,7 @@ export interface StallDrink {
   readonly slug: string;
   /** Such as "A Thai iced tea". */
   readonly name: string;
-  /** What it can cost. */
+  /** What it can cost. Not every price has its recording. */
   readonly baht: readonly number[];
   /** How the Learner orders it. */
   readonly card: ConversationCard;
@@ -130,7 +130,9 @@ export function stallTalkFrom(packs: readonly StallSource[]): StallTalk | undefi
     return card === undefined || dish === undefined ? [] : [{ slug, name, card, baht }];
   });
   if (drink === undefined || otherDrinks.length < stallDrinks.length - 1) return undefined;
-  if (!isWhole(lines) || price === undefined || otherPrices.length < stallPrices.length - 1)
+  const isSold = ({ baht }: StallDrink) =>
+    [price, ...otherPrices].some((one) => one !== undefined && baht.includes(one.baht));
+  if (!isWhole(lines) || price === undefined || ![drink, ...otherDrinks].every(isSold))
     return undefined;
   return {
     lines,
