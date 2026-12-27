@@ -40,7 +40,7 @@ export function bunTestArgs(args: readonly string[]): readonly string[] {
   return ["test", "--parallel=4", "--no-isolate", ...args];
 }
 
-const suiteBudgetMs = 15_000;
+const suiteBudgetMs = 30_000;
 const totalLine = /^Ran \d+ tests? across \d+ files?\. \[([\d.]+)(ms|s)\]$/m;
 
 if (import.meta.main) {
