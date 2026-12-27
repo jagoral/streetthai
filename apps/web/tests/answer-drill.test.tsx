@@ -21,12 +21,13 @@ import {
 import { slot, useRidePage } from "./ball-ride-harness.tsx";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import {
-  expectCoversNothing,
   boxOf,
+  expectCoversNothing,
   expectNoHorizontalOverflow,
   expectReadable,
   expectTargets,
   framesPassed,
+  pressButton,
   settle,
 } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
@@ -114,10 +115,10 @@ test("a right pick shows the words with their meanings, and Next plays the next 
 
 test("a tap on Stop leaves choices to pick, also in the first hearing", async () => {
   const { audio } = mountAnswers();
-  await play().click();
+  await pressButton(play());
   await expect.element(play()).toHaveAttribute("aria-pressed", "true");
   expect(choiceStates()).not.toContain("live");
-  await play().click();
+  await pressButton(play());
   await expect.element(play()).toHaveAttribute("aria-pressed", "false");
   await expect.poll(choiceStates).toEqual(["live", "live", "live"]);
   expect(audio.started).toHaveLength(1);
@@ -184,17 +185,17 @@ test("Slower comes after the pick, plays the answer slowly at once, and goes off
   await expect.element(slower).toHaveAttribute("aria-pressed", "true");
   expect(audio.started.slice(heard)).toEqual([clip]);
   expect(audio.speed).toBe(0.75);
-  await slower.click();
+  await pressButton(slower);
   expect(audio.speed).toBe(1);
-  await slower.click();
+  await pressButton(slower);
   expect(audio.speed).toBe(0.75);
   expect(audio.started.slice(heard)).toEqual([clip, clip]);
   audio.finish();
   await expect.element(slower).toHaveAttribute("aria-pressed", "false");
-  await play().click();
+  await pressButton(play());
   expect(audio.speed).toBe(1);
   audio.finish();
-  await next().click();
+  await pressButton(next());
   await answer(mounted, true);
   expect(audio.speed).toBe(1);
   await expect.element(slower).toHaveAttribute("aria-pressed", "false");
@@ -202,7 +203,7 @@ test("Slower comes after the pick, plays the answer slowly at once, and goes off
 
 test("a clip that cannot load offers Try again and Skip, and a skipped answer leaves the count", async () => {
   const { audio } = mountAnswers();
-  await play().click();
+  await pressButton(play());
   audio.fail(new ClipPlaybackError("clip"));
   await expect.element(page.getByRole("alert")).toHaveTextContent("Couldn't play this answer.");
   await page.getByRole("button", { name: "Try again" }).click();
@@ -229,10 +230,10 @@ test("the end lists the missed answers, plays them, and asks only them again in 
   await page.getByRole("button", { name: "Try 2 again" }).click();
   await expect.element(page.getByText("1 of 2")).toBeVisible();
   expect(await answer(mounted)).toBe(meanings[4]);
-  await next().click();
+  await pressButton(next());
   expect(await answer(mounted)).toBe(meanings[1]);
   expect(audio.started.at(-1)).not.toBe(missedClip);
-  await next().click();
+  await pressButton(next());
   await expect.element(heading("You got all six. Two of them needed another try.")).toHaveFocus();
   await expect.element(page.getByText("You will hear these two again later.")).toBeVisible();
   expect(answerStates()).toEqual(statesWith("later"));
@@ -271,7 +272,7 @@ test("a double tap on the last Next stays at the end", async () => {
   const mounted = mountAnswers();
   for (let index = 0; index < 5; index += 1) {
     await answer(mounted);
-    await next().click();
+    await pressButton(next());
     await expect.element(page.getByText(`${index + 2} of 6`)).toBeVisible();
   }
   await answer(mounted);
@@ -282,7 +283,7 @@ test("a double tap on the last Next stays at the end", async () => {
 
 test("with reduced motion the ball stays on Play", async () => {
   const { audio, motion } = mountAnswers({ motion: new FakeRideMotion(true) });
-  await play().click();
+  await pressButton(play());
   await expect.element(play()).toHaveAttribute("aria-pressed", "true");
   audio.setClipTime({ position: 0.5, length: 2 });
   motion.advance(50);
@@ -296,7 +297,7 @@ test("an exercise that was left goes on at the same answer, silently, and a fini
   });
   const { audio, routes } = mounted;
   await answer(mounted);
-  await next().click();
+  await pressButton(next());
   const asked = page.getByRole("heading", { level: 1 }).element().textContent;
   await expect.element(page.getByText("2 of 2")).toBeVisible();
   const started = audio.started.length;
@@ -306,11 +307,11 @@ test("an exercise that was left goes on at the same answer, silently, and a fini
   await expect.element(page.getByText("2 of 2")).toBeVisible();
   await expect.element(heading(asked)).toBeVisible();
   expect(audio.started).toHaveLength(started);
-  await play().click();
+  await pressButton(play());
   audio.finish();
   await expect.poll(choiceStates).toEqual(["live", "live", "live"]);
   await choice(heardMeaning(audio)).click();
-  await next().click();
+  await pressButton(next());
   routes.router.history.push("/phrases");
   await expect.element(page.getByText("Phrases", { exact: true })).toBeVisible();
   routes.router.history.push("/answers");
@@ -368,7 +369,7 @@ test("an answer with ká says why, once in a run, over the buttons on a low phon
       told.push(why.textContent);
       room.push(boxOf(why).top, boxOf(slot("screen-footer")).top - boxOf(why).bottom);
     }
-    await next().click();
+    await pressButton(next());
   }
   expect(told).toEqual(["After ná, women say ká."]);
   expect(Math.min(...room)).toBeGreaterThanOrEqual(0);
@@ -392,7 +393,7 @@ test.each([
       const result = boxOf(slot("large-result"));
       expect(result.top).toBeGreaterThanOrEqual(0);
       expect(result.bottom).toBeLessThanOrEqual(boxOf(slot("screen-footer")).top);
-      await next().click();
+      await pressButton(next());
     }
   },
 );
@@ -441,7 +442,7 @@ test("on a short phone the right choice stands over the buttons after every pick
       .poll(() => boxOf(right).bottom)
       .toBeLessThanOrEqual(boxOf(slot("screen-footer")).top);
     expect(boxOf(right).top).toBeGreaterThanOrEqual(0);
-    await next().click();
+    await pressButton(next());
   }
   expect(seen).toEqual(new Set([0, 1, 2]));
 });
@@ -467,19 +468,19 @@ test.each([
 test("the focus follows the buttons when a clip fails, before and after the pick", async () => {
   const mounted = mountAnswers();
   const { audio } = mounted;
-  await play().click();
+  await pressButton(play());
   audio.fail(new ClipPlaybackError("clip"));
   const again = page.getByRole("button", { name: "Try again" });
   await expect.element(again).toHaveFocus();
-  await again.click();
+  await pressButton(again);
   await expect.element(play()).toHaveFocus();
   audio.fail(new ClipPlaybackError("clip"));
   await expect.element(again).toHaveFocus();
-  await again.click();
+  await pressButton(again);
   audio.finish();
   await expect.poll(choiceStates).toEqual(["live", "live", "live"]);
-  await choice(heardMeaning(audio)).click();
-  await play().click();
+  await pressButton(choice(heardMeaning(audio)));
+  await pressButton(play());
   audio.fail(new ClipPlaybackError("clip"));
   await expect.element(again).toHaveFocus();
 });

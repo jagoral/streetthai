@@ -208,13 +208,14 @@ export async function settle(element: Element): Promise<void> {
 }
 
 /**
- * Presses a button without the wait of a real click, which stands still for some frames first. For a test that
- * measures the same page dozens of times. As a real click does, it fails on a button that something covers.
+ * Presses a button or a link without the wait of a real click, which stands still for some frames first. For steps
+ * that a test repeats: each control has a real click somewhere in its file. As a real click does, it fails on one
+ * that something covers. It is quick, so wait for the next page itself after it, not only for its address.
  */
 export async function pressButton(button: Locator): Promise<void> {
   await expect.element(button).toBeEnabled();
   const element = button.element();
-  if (!(element instanceof HTMLElement)) throw new Error("only a button can be pressed");
+  if (!(element instanceof HTMLElement)) throw new Error("only a button or a link can be pressed");
   element.scrollIntoView({ block: "nearest" });
   const isOnTop = () => {
     const { left, top, width, height } = element.getBoundingClientRect();

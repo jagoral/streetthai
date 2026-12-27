@@ -12,6 +12,7 @@ import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { frozenPack } from "./frozen-pack.ts";
 import { toPhrases } from "./prices-exit.ts";
 import type { MountedRoutes } from "./router-harness.tsx";
+import { pressButton } from "./screen-checks.ts";
 
 /** Six phrases of the frozen library, each with two short answers that sound different. */
 export const askedIds = [
@@ -126,7 +127,7 @@ export async function hear({ audio, motion }: MountedAnswers): Promise<string> {
   await expect.element(play()).toBeVisible();
   motion.advance();
   motion.advance(700);
-  if (page.getByText(howItWorks).elements().length > 0) await play().click();
+  if (page.getByText(howItWorks).elements().length > 0) await pressButton(play());
   await expect.element(play()).toHaveAttribute("aria-pressed", "true");
   audio.finish();
   await expect.poll(choiceStates).toEqual(["live", "live", "live"]);
@@ -137,7 +138,7 @@ export async function hear({ audio, motion }: MountedAnswers): Promise<string> {
 export async function answer(mounted: MountedAnswers, isWrong = false): Promise<string> {
   const meaning = await hear(mounted);
   const other = choiceNames().find((name) => name !== meaning) ?? "";
-  await choice(isWrong ? other : meaning).click();
+  await pressButton(choice(isWrong ? other : meaning));
   await expect.element(next()).toBeVisible();
   return meaning;
 }
@@ -152,7 +153,7 @@ export async function finishRound(
   for (let index = 0; index < count; index += 1) {
     await expect.element(page.getByText(`${index + 1} of ${count}`)).toBeVisible();
     meanings.push(await answer(mounted, wrong.has(index)));
-    await next().click();
+    await pressButton(next());
   }
   return meanings;
 }
