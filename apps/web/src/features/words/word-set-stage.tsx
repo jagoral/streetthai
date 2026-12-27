@@ -23,6 +23,7 @@ import { originSearch } from "../saved/list-search.ts";
 import { hasPicture, TopicPicture } from "../topics/topic-picture.tsx";
 import { seePass } from "../topics/topic-words.ts";
 import { EnglishFirstSwitch } from "./english-first-switch.tsx";
+import { stageFade } from "./moving/steady-rows.ts";
 import { PlayAllButton } from "./play-all-button.tsx";
 import { countSetWords, rowsInTwoColumns, wordsOf, wordsTitle } from "./set-words.ts";
 import { rowsOf, usePlayAll, type PlayAllHere } from "./use-play-all.ts";
@@ -348,8 +349,9 @@ function Fade({ edge, isOn }: FadeProps) {
       aria-hidden="true"
       className={cn(
         "pointer-events-none absolute -inset-x-4 to-background from-transparent",
-        edge === "top" ? "top-full h-6 bg-linear-to-t" : "bottom-full h-16 bg-linear-to-b",
+        edge === "top" ? "top-full h-6 bg-linear-to-t" : "bottom-full bg-linear-to-b",
       )}
+      style={edge === "bottom" ? { height: stageFade } : undefined}
     />
   );
 }
