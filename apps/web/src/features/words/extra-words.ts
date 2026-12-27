@@ -1,3 +1,20 @@
+/** What somebody types whom a stranger follows or bothers. */
+const bothered = [
+  "following me",
+  "someone is following me",
+  "somebody is following me",
+  "being followed",
+  "i am being followed",
+  "stranger",
+  "leave me alone",
+  "harassing",
+  "harassing me",
+  "harassment",
+  "harassed",
+  "stalker",
+  "stalking",
+];
+
 /**
  * English words that somebody types when they need this phrase, though its meaning does not say them: "taxi"
  * for what is said to the driver. They are only searched and never shown, because they are no translation. A
@@ -41,9 +58,10 @@ export const extraWords: Readonly<Record<string, readonly string[]>> = {
   "ok-can-do": ["okay", "sure", "of course"],
   "stop-here": ["taxi", "driver", "stop", "stop here", "drop me off"],
   "im-lost": ["directions"],
-  "help-me": ["emergency"],
+  "help-me": ["emergency", ...bothered],
   "to-hospital": ["doctor", "emergency", "help"],
   "call-an-ambulance": ["emergency", "doctor", "accident", "hurt", "injured", "help"],
+  "dont-know-this-person": bothered,
   "call-the-police": ["emergency", "thief", "stolen", "help"],
   "dont-feel-well": ["doctor", "sick", "ill", "unwell"],
   "medicine-for-this": ["pharmacy", "chemist", "drugstore", "pills"],
