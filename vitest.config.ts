@@ -2,6 +2,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { playwright } from "@vitest/browser-playwright";
 import { configDefaults, defineConfig } from "vitest/config";
 import { EvenSequencer } from "./tools/vitest/even-sequencer.ts";
+import { importGraph } from "./tools/vitest/import-graph.ts";
 import { StuckSuiteReporter } from "./tools/vitest/stuck-suite-reporter.ts";
 import { SuiteBudgetReporter } from "./tools/vitest/suite-budget-reporter.ts";
 
@@ -54,7 +55,7 @@ export default defineConfig({
             instances: [{ browser: "chromium" }],
           },
         },
-        plugins: [tailwindcss()],
+        plugins: [tailwindcss(), importGraph(import.meta.dirname)],
         optimizeDeps: {
           entries: ["**/*.test.tsx", "**/*.browser.test.ts"],
         },
