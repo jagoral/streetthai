@@ -55,7 +55,7 @@ test.each([
   await expect
     .element(
       sheet.getByText(
-        `On this ${device}, 12 phrases were opened and 3 were saved without an account. If they are yours, you can add them to your account. If not, they stay on this ${device}, and nothing is added to your account. You can change this later in Settings.`,
+        `12 phrases were opened and 3 were saved on this ${device} without an account. ${ofMany} You can also answer later in Settings.`,
       ),
     )
     .toBeVisible();
@@ -64,41 +64,41 @@ test.each([
   expectReadable(sheet.element());
 });
 
-const ofOne = "If it is yours, you can add it to your account. If not, it stays on this phone";
-const ofMany =
-  "If they are yours, you can add them to your account. If not, they stay on this phone";
+const nothingYet = "Until you say yes, nothing is added to your account.";
+const ofOne = `${nothingYet} If it is not yours, the owner can sign in here and add it.`;
+const ofMany = `${nothingYet} If they are not yours, the owner can sign in here and add them.`;
 
 test.each([
   [
     { opened: 1, saved: 0 },
     "Is this phrase yours?",
-    `1 phrase was opened without an account. ${ofOne}`,
+    `1 phrase was opened on this phone without an account. ${ofOne}`,
   ],
   [
     { opened: 1, saved: 1 },
     "Is this phrase yours?",
-    `1 phrase was opened and 1 was saved without an account. ${ofOne}`,
+    `1 phrase was opened and saved on this phone without an account. ${ofOne}`,
   ],
   [
     { opened: 0, saved: 1 },
     "Is this phrase yours?",
-    `1 phrase was saved without an account. ${ofOne}`,
+    `1 phrase was saved on this phone without an account. ${ofOne}`,
   ],
   [
     { opened: 0, saved: 2 },
     "Are these phrases yours?",
-    `2 phrases were saved without an account. ${ofMany}`,
+    `2 phrases were saved on this phone without an account. ${ofMany}`,
   ],
   [
     { opened: 5, saved: 1 },
     "Are these phrases yours?",
-    `5 phrases were opened and 1 was saved without an account. ${ofMany}`,
+    `5 phrases were opened and 1 was saved on this phone without an account. ${ofMany}`,
   ],
 ])("of %o it says only what is there", async (found, title, words) => {
   const { sheet } = await ask(phone, found);
 
   expect(sheet.getByRole("heading").element().textContent).toBe(title);
-  expect(sheet.element().textContent).toContain(`On this phone, ${words}`);
+  expect(sheet.element().textContent).toContain(words);
 });
 
 test("opened from Settings it does not send anybody there", async () => {

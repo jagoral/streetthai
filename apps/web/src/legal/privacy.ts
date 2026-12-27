@@ -60,7 +60,7 @@ export const privacyPolicy: LegalDocument = {
               "Your name, your country, your work, your last talk at the drinks stall, your other settings and the recordings stay on your device. If you save a phrase that names a country, we get the phrase as it stands in our list, not the country that you chose. If you open or save a phrase about work, we get that phrase, but not that it is your work.",
             ),
             p(
-              "After you sign out, the app starts empty on that device. The device keeps a copy that the app does not show. It deletes the copy at a later visit, once everything in it has reached your account, but in some cases not before 11 January 2027. If something could not be sent, the copy stays until you sign in there again. What stays only on your device, such as your name, is then deleted too.",
+              "After you sign out, the app starts empty on that device. The device keeps a hidden copy, with your name and what else stays only on your device. The app shows it to nobody else. It deletes the copy when somebody opens the app there again and everything that belongs in your account has arrived, but on some devices not before 11 January 2027. Until then, or if something could not be sent, the copy stays, and you find it when you sign in there again. To remove it at once, delete the website data of StreetThai in the browser. What was not sent is then lost.",
             ),
             p(
               "If you do not open the app for 90 days, your session ends. The device goes on showing your progress, and what anybody learns there is added to your account when you sign in again. To remove your progress from the device, open Settings there.",

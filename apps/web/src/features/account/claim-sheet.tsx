@@ -64,30 +64,29 @@ export function ClaimSheet({
   );
 }
 
-const canWait = "You can change this later in Settings.";
+const canWait = "You can also answer later in Settings.";
 
 /** It speaks of the phrases, not of a somebody, who would sound like a stranger on the phone. */
 function wordsFor({ opened, saved }: UnclaimedProgress, device: "phone" | "device") {
   const isOne = Math.max(opened, saved) === 1;
-  const done = [
-    ...(opened > 0 ? [`${phrases(opened)} opened`] : []),
-    ...(saved > 0 ? [`${opened > 0 ? were(saved) : phrases(saved)} saved`] : []),
-  ].join(" and ");
-  const [ask, these, they, stay] = isOne
-    ? ["Is this phrase yours?", "it is", "it", "it stays"]
-    : ["Are these phrases yours?", "they are", "them", "they stay"];
+  const [ask, these, they] = isOne
+    ? ["Is this phrase yours?", "it is", "it"]
+    : ["Are these phrases yours?", "they are", "them"];
   return {
     title: ask,
-    text: `On this ${device}, ${done} without an account. If ${these} yours, you can add ${they} to your account. If not, ${stay} on this ${device}, and nothing is added to your account.`,
+    text: `${whatWasDone(opened, saved)} on this ${device} without an account. Until you say yes, nothing is added to your account. If ${these} not yours, the owner can sign in here and add ${they}.`,
     yes: `Yes, add ${they} to my account`,
     no: `No, ${these} not mine`,
   };
 }
 
-function phrases(count: number): string {
-  return count === 1 ? "1 phrase was" : `${count} phrases were`;
+function whatWasDone(opened: number, saved: number): string {
+  if (opened === 1 && saved === 1) return "1 phrase was opened and saved";
+  if (opened === 0) return `${phrases(saved)} saved`;
+  if (saved === 0) return `${phrases(opened)} opened`;
+  return `${phrases(opened)} opened and ${saved} ${saved === 1 ? "was" : "were"} saved`;
 }
 
-function were(count: number): string {
-  return count === 1 ? "1 was" : `${count} were`;
+function phrases(count: number): string {
+  return count === 1 ? "1 phrase was" : `${count} phrases were`;
 }

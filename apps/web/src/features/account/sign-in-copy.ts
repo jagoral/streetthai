@@ -24,7 +24,7 @@ export const accountCopy = {
     cannotRead:
       "This phone cannot read your saved phrases right now, so nothing is sent to your account. What you have saved stays on this phone. Close the app and open it again.",
     signOut:
-      "After you sign out, the app starts empty on this phone. A hidden copy of your progress can stay here for some time. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again.",
+      "After you sign out, the app starts empty on this phone. A hidden copy can stay here for some time, but the app shows it to nobody else. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again.",
     deletion:
       "When we delete your account, you also lose your saved phrases, your progress and your Thailand Pass. A copy of your progress can stay on phones and computers where you used the app. After the deletion, open Settings there and choose “Remove progress from this phone”, or delete the website data of StreetThai in the browser.",
   },
@@ -33,7 +33,7 @@ export const accountCopy = {
     cannotRead:
       "This device cannot read your saved phrases right now, so nothing is sent to your account. What you have saved stays on this device. Close the app and open it again.",
     signOut:
-      "After you sign out, the app starts empty on this device. A hidden copy of your progress can stay here for some time. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again.",
+      "After you sign out, the app starts empty on this device. A hidden copy can stay here for some time, but the app shows it to nobody else. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again.",
     deletion:
       "When we delete your account, you also lose your saved phrases, your progress and your Thailand Pass. A copy of your progress can stay on phones and computers where you used the app. After the deletion, open Settings there and choose “Remove progress from this device”, or delete the website data of StreetThai in the browser.",
   },
