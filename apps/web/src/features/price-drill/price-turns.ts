@@ -58,6 +58,16 @@ export function skipPrice({ questions, lastPicks, round }: PriceTurns): PriceTur
   };
 }
 
+/** The run as far as it was answered, for the result of a Learner who stops before its end. */
+export function answeredTurns({ questions, lastPicks, round }: PriceTurns): PriceTurns {
+  const { length } = round.picks;
+  return {
+    lastPicks,
+    questions: questions.filter(({ id }) => lastPicks.has(id)),
+    round: { ...round, questions: round.questions.slice(0, length), index: length },
+  };
+}
+
 /** Asks only the missed prices again, each in the other voice, in another order and beside other amounts. */
 export function retryMissed(
   turns: PriceTurns,

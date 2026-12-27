@@ -1,6 +1,7 @@
 import type { Voice } from "@streetthai/content";
 import { createFileRoute, useHydrated, useRouter } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type Ref } from "react";
+import { Suspense, lazy, useEffect, useRef, useState, type Ref } from "react";
+import { soundAddress } from "../../audio/kept-clips.ts";
 import { useAccess } from "../../billing/access-store.ts";
 import { useAwaitsPaidAccess } from "../../billing/last-access.ts";
 import { addressOf, openPlace } from "../../features/conversation/conversation-address.ts";
@@ -12,9 +13,18 @@ import { HomeStage } from "../../features/home/home-stage.tsx";
 import { loadLandingContent, type LandingContent } from "../../features/landing/landing-content.ts";
 import { LandingMarks, takeEarlyPress } from "../../features/landing/landing-marks.tsx";
 import { LandingPage } from "../../features/landing/landing-page.tsx";
-import { useLearner, useLearnerVoiceChoice } from "../../features/learner/use-learner-voice.ts";
+import {
+  useLacksPoliteWord,
+  useLearner,
+  useLearnerVoiceChoice,
+} from "../../features/learner/use-learner-voice.ts";
+import type { DayOnHome, DayOnHomeProps } from "../../features/old-lines/day-on-home.tsx";
+import type { LocalDay } from "../../features/old-lines/met-days.ts";
+import { offerToday } from "../../features/old-lines/offer.ts";
+import { useToday } from "../../features/old-lines/use-today.ts";
 import { useOpener } from "../../lib/focus-return.ts";
 import { ByWidth } from "../../stage/by-width.tsx";
+import { isDesktopWindow } from "../../stage/stage-window.ts";
 
 export const Route = createFileRoute("/_tabs/")({
   loader: async ({ context: { content } }) => {
@@ -24,7 +34,7 @@ export const Route = createFileRoute("/_tabs/")({
     ]);
     return { home, landing };
   },
-  head: () => ({ links: [{ rel: "preconnect", href: "https://audio.streetthai.app" }] }),
+  head: () => ({ links: [{ rel: "preconnect", href: soundAddress }] }),
   component: FirstPage,
 });
 
@@ -163,6 +173,30 @@ function LandingStates({ content, startRef, onStart, onResume }: LandingStatesPr
 
 const states: readonly (Voice | undefined)[] = [undefined, "male", "female"];
 
+/**
+ * Only a day after the first one needs it, so it is not in the code that Home starts with. Where it does not
+ * load, Home goes on with the new phrases.
+ */
+const WithOldPhrases = lazy(async () => {
+  try {
+    const [part] = await Promise.all([
+      import("../../features/old-lines/day-on-home.tsx"),
+      isDesktopWindow() && import("../../features/old-lines/old-phrase-stage.tsx"),
+    ]);
+    return { default: part.WithOldPhrases };
+  } catch {
+    return { default: ({ children }: DayOnHomeProps) => children(dayWithoutOldPhrases) };
+  }
+});
+
+const dayWithoutOldPhrases: DayOnHome = { left: 0, instead: undefined, end: undefined };
+
+interface AskedDay {
+  readonly on: LocalDay | undefined;
+  /** Whether the Learner has met a phrase before that day, also when they have heard all of them again. */
+  readonly hasEarlier: boolean;
+}
+
 function HomePage() {
   const {
     audio,
@@ -170,15 +204,21 @@ function HomePage() {
     db,
     content,
     places,
+    metDays,
     clock,
     focusReturn,
     stage,
     soundsMark,
+    saved,
+    firstSave,
+    listScroll,
     conversationStore,
     ...context
   } = Route.useRouteContext();
+  const { home } = Route.useLoaderData();
   const access = useAccess(context.access);
   const { voice, choose } = useLearnerVoiceChoice(db);
+  const asksVoice = useLacksPoliteWord(db);
   const [hasSkipped] = useState(() => conversationStore.left() === "skipped");
   const [hasSaidLines] = useState(() => conversationStore.hasSaidLines());
   useEffect(() => conversationStore.forgetLeft(), [conversationStore]);
@@ -188,34 +228,66 @@ function HomePage() {
     hasPaidAccess: access?.hasPaidAccess,
     isWaiting: useAwaitsPaidAccess(access, context.lastAccess, clock),
   };
+  const saving = {
+    store: saved,
+    firstSave,
+    onFirstSave: () => listScroll.forget("phrases"),
+  };
+  const hydrated = useHydrated();
+  const today = useToday(metDays);
+  const [asked, setAsked] = useState<AskedDay>({ on: undefined, hasEarlier: false });
+  if (hydrated && today !== undefined && asked.on !== today) {
+    const met = metDays.read();
+    const isOld = [...met.values()].some(({ last }) => last < today);
+    const hasUnknown = places.read().opened.some((id) => !met.has(id));
+    const hasEarlier = isOld || hasUnknown || offerToday(metDays) !== undefined;
+    setAsked({ on: today, hasEarlier });
+  }
+  const shared = { clock, audio, slower, voice, asksVoice, onVoiceChange: choose, saving };
+  const show = (day?: DayOnHome, isWaiting = source.isWaiting) =>
+    day?.instead || (
+      <ByWidth
+        phone={
+          <HomeScreen
+            {...source}
+            isWaiting={isWaiting}
+            hasSkipped={hasSkipped}
+            hasSaidLines={hasSaidLines}
+            voice={voice}
+            memory={stage}
+            focusReturn={focusReturn}
+            soundsMark={soundsMark}
+            oldPhrases={day?.left ?? 0}
+            dayEnd={day?.end && { until: day.end.until, left: day.end.left }}
+          />
+        }
+        desktop={
+          <HomeStage
+            {...source}
+            {...home}
+            {...shared}
+            isWaiting={isWaiting}
+            hasSkipped={hasSkipped}
+            hasSaidLines={hasSaidLines}
+            endOfDay={day?.end}
+            focusReturn={focusReturn}
+            memory={stage}
+          />
+        }
+      />
+    );
+  if (!asked.hasEarlier) return show();
   return (
-    <ByWidth
-      phone={
-        <HomeScreen
-          {...source}
-          hasSkipped={hasSkipped}
-          hasSaidLines={hasSaidLines}
-          voice={voice}
-          memory={stage}
-          focusReturn={focusReturn}
-          soundsMark={soundsMark}
-        />
-      }
-      desktop={
-        <HomeStage
-          {...source}
-          hasSkipped={hasSkipped}
-          hasSaidLines={hasSaidLines}
-          {...Route.useLoaderData().home}
-          clock={clock}
-          audio={audio}
-          slower={slower}
-          voice={voice}
-          onVoiceChange={choose}
-          focusReturn={focusReturn}
-          memory={stage}
-        />
-      }
-    />
+    <Suspense fallback={show(undefined, true)}>
+      <WithOldPhrases
+        key={today}
+        source={{ ...source, metDays }}
+        stage={shared}
+        focusReturn={focusReturn}
+        memory={stage}
+      >
+        {show}
+      </WithOldPhrases>
+    </Suspense>
   );
 }

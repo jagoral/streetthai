@@ -17,27 +17,10 @@ export interface PriceQuestion {
 export const drillLength = 15;
 
 /**
- * The questions of one price drill run in the chosen vendor voice, skipping any price without a vendor clip
- * in that voice, capped at `drillLength`. The run goes from amounts that are easy to hear to hard ones
- * (`stepOf`), and inside each step the order is another one every time. So are the wrong amounts and the
+ * The questions of one run, at most `drillLength`. The voices take turns, `first` first. A price without a clip
+ * in the voice whose turn it is speaks in the other one. The run goes from amounts that are easy to hear to hard
+ * ones (`stepOf`), and inside each step the order is another one every time. So are the wrong amounts and the
  * places of all of them, so that only the ear can tell the price and not the memory of the last run.
- */
-export function priceQuestions(
-  prices: readonly DrillPrice[],
-  vendorVoice: Voice,
-  random: Random,
-): PriceQuestion[] {
-  const playable = prices.filter((price) => spoken(price, vendorVoice) !== undefined);
-  return withOptions(
-    prices,
-    inSteps(playable, random).flatMap((price) => spoken(price, vendorVoice) ?? []),
-    random,
-  );
-}
-
-/**
- * The same questions with voices that take turns, `first` first. A price without a clip in the voice
- * whose turn it is speaks in the other one.
  */
 export function questionsInTurns(
   prices: readonly DrillPrice[],

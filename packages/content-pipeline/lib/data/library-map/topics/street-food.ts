@@ -8,7 +8,7 @@ export const streetFood: MapTopic = {
   promise: "Order it your way and fix what goes wrong.",
   bestKnown: "less-spicy",
   story:
-    "Nat's friends leave, and you two go to Lek's for lunch. It is full, but there is space for two. You call Lek over, order your way, and find out how spicy \"a little\" is.",
+    "Nat's friends leave, and you two go to Lek's for lunch. It is full, but there is space for two. You call Lek over, order your way, and find out how spicy “a little” is.",
   canSay: "You can order a meal and a cold drink, and say when the order is wrong, in Thai.",
   cultureNotes: [],
   scenes: [
@@ -16,16 +16,6 @@ export const streetFood: MapTopic = {
       id: "sit-down-and-choose",
       title: "Sit down and choose",
       phrases: [
-        {
-          id: "eat-here",
-          meaning: "We'll eat here.",
-          intent: 'Answer "Eat here or take away?".',
-          sentence: "statement",
-          to: "vendor",
-          verbs: ["eat"],
-          warnings: [],
-          replies: ["What would you like?", "Have a seat."],
-        },
         {
           id: "menu-please",
           meaning: "Can I have the menu, please?",
@@ -118,6 +108,12 @@ export const streetFood: MapTopic = {
                   "Ask for less rice with chicken rice or stewed pork leg: rice, not much, a little. The same pattern as 'A bit less spicy, please.', with no verb and no opening request word.",
               },
               {
+                id: "fewer-noodles",
+                meaning: "Fewer noodles, please.",
+                intent:
+                  "Ask for fewer noodles in noodle soup or stir-fried noodles, in the shortest form people say at a stall: noodles, not much. Two words and the polite word, with no verb and no opening request word.",
+              },
+              {
                 id: "more-vegetables",
                 meaning: "Lots of vegetables, please.",
                 intent:
@@ -166,6 +162,41 @@ export const streetFood: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["We don't have any.", "Do you want it well done or runny?"],
+          moreLines: {
+            situation: "At a food stall, right after ordering a dish that is cooked to order",
+            lines: [
+              {
+                id: "more-minced-pork",
+                meaning: "More minced pork, please.",
+                intent:
+                  "Ask for more minced pork on the plate or in the bowl, as a paid extra: add, minced pork. The same pattern as 'Add a fried egg, please.', with no opening request word. Name the minced pork in full, because the plain word for pork can bring sliced pork.",
+              },
+              {
+                id: "more-chicken",
+                meaning: "More chicken, please.",
+                intent:
+                  "Ask for more chicken on the plate or in the bowl, as a paid extra: add, chicken. The same pattern as 'Add a fried egg, please.', with no opening request word.",
+              },
+              {
+                id: "more-crispy-pork",
+                meaning: "More crispy pork, please.",
+                intent:
+                  "Ask for more crispy pork on the plate or in the bowl, as a paid extra: add, crispy pork. The same pattern as 'Add a fried egg, please.', with no opening request word.",
+              },
+              {
+                id: "more-beef",
+                meaning: "More beef, please.",
+                intent:
+                  "Ask for more beef on the plate or in the bowl, as a paid extra: add, beef. The same pattern as 'Add a fried egg, please.', with no opening request word. At a stall the everyday word for meat means beef.",
+              },
+              {
+                id: "more-shrimp",
+                meaning: "More shrimp, please.",
+                intent:
+                  "Ask for more shrimp on the plate or in the bowl, as a paid extra: add, shrimp. The same pattern as 'Add a fried egg, please.', with no opening request word.",
+              },
+            ],
+          },
         },
         {
           id: "no-coriander",

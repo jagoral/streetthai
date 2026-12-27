@@ -128,6 +128,53 @@ test("a Topic that was started keeps Home, also when an update puts a new phrase
   expect(shown(nextOnHome([greetings, grown], places, false))).toBe("city/meal/menu 0");
 });
 
+test.each([
+  ["last", ["bed", "key", "towel", "slept-well"]],
+  ["in the middle", ["bed", "key", "slept-well", "towel"]],
+])(
+  "a phrase that was started and then moves to a paid Topic, %s there, leaves Home where it was",
+  (_, night) => {
+    const hotel = topicOf("hotel", "pass", { night });
+    const friends = topicOf("friends", "free", { meet: ["how-are-you", "see-you", "good-luck"] });
+    const places = {
+      opened: ["hi", "bye", "thanks", "slept-well", "how-are-you"],
+      recent: ["hi", "bye", "thanks", "how-are-you", "slept-well"],
+      started: ["hi", "slept-well"],
+    };
+    for (const hasPass of [false, true]) {
+      const home = nextOnHome([greetings, friends, hotel], places, hasPass);
+      expect(shown(home)).toBe("friends/meet/see-you 1");
+    }
+  },
+);
+
+test("a phrase that was met in its paid Topic counts as done where it is free now", () => {
+  const now = topicOf("city", "free", { meal: ["eat-here", "soup", "rice"] });
+  const places = { opened: ["eat-here"], recent: ["eat-here"], started: ["eat-here"] };
+  expect(shown(nextOnHome([now], places, false))).toBe("city/meal/soup 1");
+});
+
+test("somebody who has finished a Topic does the new phrases of all its Scenes, one after another", () => {
+  const now = topicOf("city", "free", {
+    order: ["eat-here", "soup", "rice"],
+    pay: ["bill", "no-bag", "card", "cash", "to-this-place"],
+  });
+  const store = placeStore();
+  for (const id of ["soup", "rice", "bill", "cash"]) store.meet({ id });
+  const steps = Array.from({ length: 5 }, () => {
+    const next = nextOnHome([now, firstDays], store.read(), false);
+    if (next !== undefined) store.meet(next.phrase);
+    return shown(next);
+  });
+  expect(steps).toEqual([
+    "city/order/eat-here 0",
+    "city/pay/no-bag 1",
+    "city/pay/card 2",
+    "city/pay/to-this-place 4",
+    "first-days/food/water 0",
+  ]);
+});
+
 test("phrases from the middle do not take Home from a Topic that was started after them", () => {
   const store = placeStore();
   for (const id of ["hi", "bye"]) open(store, id);

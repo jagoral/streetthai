@@ -7,14 +7,15 @@ import { createBrowserPaddleAdapter } from "../src/billing/paddle-adapter.ts";
 import { createSessionStore } from "../src/billing/session-store.ts";
 import { createDbConnection } from "../src/db/use-street-thai-db.ts";
 import { createConversationStore } from "../src/features/conversation/conversation-store.ts";
+import { createHighPoliteNote } from "../src/features/learner/high-polite-note.ts";
 import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createFirstSave } from "../src/features/saved/first-save.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { createSavedStore } from "../src/features/saved/saved-store.ts";
 import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
+import { createNumbersFirst } from "../src/features/price-drill/numbers-first.tsx";
 import { createEnglishFirst } from "../src/features/words/english-first.ts";
 import { movingPictures } from "../src/features/words/moving/moving-pictures.ts";
-import { createSeenPictures } from "../src/features/words/moving/seen-pictures.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createListScroll } from "../src/lib/list-scroll.ts";
 import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
@@ -38,6 +39,7 @@ export function routerContext(content: ContentCatalog): RouterContext {
     clickSounds: new FakeClickSounds(),
     clickSoundsSetting: clickSoundsSetting(),
     englishFirst: createEnglishFirst(() => window.localStorage),
+    numbersFirst: createNumbersFirst(() => window.localStorage),
     meaningsSetting: createMeaningsSetting(() => window.localStorage),
     slower: createSlowerStore(),
     clock,
@@ -59,9 +61,9 @@ export function routerContext(content: ContentCatalog): RouterContext {
     listScroll: createListScroll(),
     stage: createStageMemory(),
     soundsMark: createSoundsMark(() => window.localStorage),
+    highPoliteNote: createHighPoliteNote(() => window.localStorage),
     conversationStore: createConversationStore(() => window.localStorage),
     movingPictures,
-    seenPictures: createSeenPictures(() => window.localStorage),
   };
 }
 

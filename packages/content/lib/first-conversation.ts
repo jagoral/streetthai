@@ -4,6 +4,7 @@ import {
   conversationPhrases,
   conversationReplies,
   moreConversationCountries,
+  moreConversationOccupations,
 } from "./data/first-conversation.ts";
 import { lineWords } from "./line-words.ts";
 import { voices, type PhraseCard, type Voice, type WordCard, type WordLine } from "./schema.ts";
@@ -24,6 +25,8 @@ export interface FirstConversation {
   readonly moreCountries: readonly ConversationCard[];
   /** What the Learner may say about their work. There is at least one. */
   readonly occupations: readonly ConversationCard[];
+  /** The jobs behind "Another job". Empty while fewer than two have their clips, because one is no list. */
+  readonly moreOccupations: readonly ConversationCard[];
 }
 
 export interface ConversationSource {
@@ -61,6 +64,7 @@ export function firstConversationFrom(source: ConversationSource): FirstConversa
   const beeName = reply(conversationReplies.beeName);
   const askCountry = reply(conversationReplies.askCountry);
   const niceToMeetYouToo = reply(conversationReplies.niceToMeetYouToo);
+  const moreOccupations = moreConversationOccupations.flatMap((id) => said(id) ?? []);
   const occupations = conversationOccupations.flatMap((id) => phrase(id) ?? []);
   if (
     hello === undefined ||
@@ -90,6 +94,7 @@ export function firstConversationFrom(source: ConversationSource): FirstConversa
     countries: conversationCountries.flatMap((id) => said(id) ?? []),
     moreCountries: moreConversationCountries.flatMap((id) => said(id) ?? []),
     occupations,
+    moreOccupations: moreOccupations.length < 2 ? [] : moreOccupations,
   };
 }
 

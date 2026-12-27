@@ -1,15 +1,18 @@
 import { Link, type LinkProps } from "@tanstack/react-router";
 import { Chevron } from "../../components/chevron.tsx";
 import { KeyCaption } from "../../components/key-caption.tsx";
+import { Tick } from "../../components/tick.tsx";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import { ignoreHeldKey } from "../../stage/stage-keys.ts";
-import { Tick } from "../steps/step-player.tsx";
+import { finishName } from "../old-lines/names.ts";
 
 export interface OnwardKeyProps {
   /** Where it leads: the next phrase, or the list when this phrase ends it. */
   way: LinkProps;
   /** Whether the list ends here, so that it is called Done. */
   isEnd: boolean;
+  /** Whether it ends the day and leads Home, so that it is called Finish. */
+  isFinish?: boolean;
   /** Takes the way itself. Without it the link opens the address. */
   onGo?: (() => void) | undefined;
   /** Hears a tap that opens the address of the link. */
@@ -17,12 +20,12 @@ export interface OnwardKeyProps {
 }
 
 /**
- * The white key right of Play, which always goes on: to the next phrase, or back to the list as Done. It is
+ * The white key right of Play, which always goes on: to the next phrase, back to the list as Done, or Home as Finish. It is
  * a link, so it already works while the app is loading. Its name says where it leads and never changes from
  * phrase to phrase.
  */
-export function OnwardKey({ way, isEnd, onGo, onDone }: OnwardKeyProps) {
-  const name = isEnd ? "Done" : "Next phrase";
+export function OnwardKey({ way, isEnd, isFinish = false, onGo, onDone }: OnwardKeyProps) {
+  const name = isEnd ? "Done" : isFinish ? finishName : "Next phrase";
   return (
     <div className="relative flex w-fit min-w-12 justify-center justify-self-end">
       <Link

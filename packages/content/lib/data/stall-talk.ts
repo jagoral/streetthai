@@ -5,7 +5,7 @@ export const stallTopic = "first-days";
 export const stallPhrases = {
   toGo: "takeaway",
   askPrice: "how-much",
-  askToScan: "pay-by-scan",
+  askToPay: "can-i-pay-by-card",
   thanks: "thank-you",
 } as const;
 
@@ -15,7 +15,7 @@ export const stallPhrases = {
  */
 export const stallReplies = {
   wait: { to: "takeaway", meaning: "Wait a moment, please." },
-  scanHere: { to: "pay-by-scan", meaning: "You can scan right here." },
+  cardIsFine: { to: "can-i-pay-by-card", meaning: "Yes, you can." },
   comeAgain: { to: "thank-you", meaning: "Come again!" },
 } as const;
 

@@ -223,6 +223,18 @@ export const hotel: MapTopic = {
           warnings: [],
           replies: ["What's the matter?", "Is it too hot?"],
         },
+        {
+          id: "slept-well",
+          meaning: "Did you sleep well?",
+          intent: "Ask a friend who just got off the night bus whether they slept well.",
+          hint: 'Keep the line, the Word Meanings and the replies. The second reply says "not so well", not that the person hardly slept. The tip, in exactly these words: Ask people you know well, such as a friend you travel with, when you meet in the morning.',
+          sentence: "question",
+          to: "friend",
+          verbs: [],
+          warnings: ["word-for-word"],
+          replies: ["Yes, really well.", "Not really."],
+          localUse: "Asked to people you know well or stay with, not to a shopkeeper.",
+        },
       ],
     },
     {

@@ -3,19 +3,20 @@ import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import {
   closingTitle,
-  countSetWords,
   countSetsAndFree,
+  countSetWords,
   hasLanes,
-  letterParts,
+  hasVerbUses,
   keepWordWhole,
+  letterParts,
   noteParts,
   rowLabel,
 } from "../src/features/words/set-words.ts";
 import { swatches } from "../src/features/words/swatches.ts";
-import { wordSetCatalog, wordSetPacks } from "./word-set-library.ts";
+import { wholeSets, wordSetCatalog, wordSetPacks } from "./word-set-library.ts";
 
 test("the last row names the word that the phrase says, or no word", () => {
-  const titles = wordSetCatalog.wordSets.map(closingTitle);
+  const titles = wholeSets.map(closingTitle);
   expect(titles).toEqual([
     "Use “two” in a phrase",
     "Use “seven in the evening” in a phrase",
@@ -38,9 +39,8 @@ test("the last row names the word without the note in brackets after it", () => 
 });
 
 test("a count of one word has no s", () => {
-  const { words } = setOf("fruits");
-  expect(countSetWords({ words })).toBe("11 words");
-  expect(countSetWords({ words: words.slice(0, 1) })).toBe("1 word");
+  expect(countSetWords(setOf("fruits"))).toBe("11 words");
+  expect(countSetWords({ wordCount: 1 })).toBe("1 word");
 });
 
 test("the count of sets says how many are free, unless all or none are or the Learner has the Pass", () => {
@@ -86,8 +86,21 @@ test("no line of a note ends inside a Thai word", () => {
   expect(shown.join("")).toBe("Say mee-\u2060sǎa, April.");
 });
 
+test("the sets that show lines under their words are the ones that have such lines", async () => {
+  const { loadLists, getVerbUses } = createContentCatalog("internal", committedLibrary);
+  const { wordSets } = await loadLists();
+  const withLines = await Promise.all(
+    wordSets.map(async ({ id, words }) => {
+      const uses = await Promise.all(words.map((word) => getVerbUses(word.id)));
+      return uses.flat().length > 0 ? [id] : [];
+    }),
+  );
+  expect(withLines.flat()).toEqual(wordSets.map(({ id }) => id).filter(hasVerbUses));
+});
+
 test("every Thai syllable in the notes of the library has a tone", async () => {
-  const { wordSets, loadWordSet } = createContentCatalog("internal", committedLibrary);
+  const { loadLists, loadWordSet } = createContentCatalog("internal", committedLibrary);
+  const { wordSets } = await loadLists();
   const packs = await Promise.all(wordSets.map(({ id }) => loadWordSet(id)));
   const midInWords = new Set(
     packs
@@ -102,8 +115,8 @@ test("every Thai syllable in the notes of the library has a tone", async () => {
   expect(plain.filter((text) => !english.has(text))).toEqual([]);
 });
 
-test("no English word in the notes of the library has a tone", () => {
-  const { wordSets } = createContentCatalog("internal", committedLibrary);
+test("no English word in the notes of the library has a tone", async () => {
+  const { wordSets } = await createContentCatalog("internal", committedLibrary).loadLists();
   const inBothLanguages = new Set(["pan", "gin", "wan", "lung", "yen"]);
   const said = wordSets.flatMap(({ id, note = "" }) =>
     noteParts(note)
@@ -148,7 +161,7 @@ function joined(letters: Parameters<typeof letterParts>[0]): string {
 }
 
 function setOf(id: string) {
-  const set = wordSetCatalog.wordSets.find((one) => one.id === id);
+  const set = wholeSets.find((one) => one.id === id);
   if (set === undefined) throw new TypeError(`the fixture has no ${id}`);
   return set;
 }

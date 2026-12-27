@@ -1,0 +1,102 @@
+[data-picture="word-is-noisy"] {
+  .cat-asleep,
+  [data-step="0"] :is(.drum-sound, .listening-squint, .listening-paws),
+  :is([data-step="1"], [data-step="2"])
+    .listening-cat
+    :is(.cat-awake, .cat-arm-left, .cat-arm-right) {
+    opacity: 0;
+  }
+
+  :is(.cat-arm-left, .cat-arm-right) {
+    transform-box: view-box;
+    transform-origin: 0 0;
+  }
+
+  .cat-arm-left {
+    transform: rotate(58deg);
+  }
+
+  .cat-arm-right {
+    transform: rotate(-58deg);
+  }
+
+  .listening-cat :is(.cat-arm-left, .cat-arm-right) {
+    transform: none;
+  }
+
+  .drum-stick-left {
+    transform-origin: 62px -36px;
+  }
+
+  .drum-stick-right {
+    transform-origin: 104px -36px;
+  }
+
+  .drum-sound {
+    transform-origin: 0 -26px;
+  }
+
+  [data-step="2"] .drum-sound {
+    transform: scale(1.08);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :is([data-step="1"], [data-step="2"]):not([data-next]) {
+      & .drum-sound {
+        animation: noisy-sound 260ms ease-out var(--voice-at) 5 backwards;
+      }
+
+      & .noisy-drum {
+        animation: noisy-shake 130ms linear var(--voice-at) 10;
+      }
+
+      & .drum-stick-left {
+        animation: noisy-beat 260ms ease-in-out var(--voice-at) 5;
+      }
+
+      & .drum-stick-right {
+        animation: noisy-beat-right 260ms ease-in-out calc(var(--voice-at) + 130ms) 5;
+      }
+    }
+
+    [data-step="1"]:not([data-next])
+      .listening-cat
+      :is(.cat-awake, .listening-squint, .listening-paws) {
+      transition: opacity 80ms linear calc(var(--voice-at) + 200ms);
+    }
+
+    [data-step="2"]:not([data-next]) :is(.drum-sound, .drum-stick-left, .drum-stick-right) {
+      animation-duration: 180ms;
+      animation-iteration-count: 8;
+    }
+  }
+}
+
+@keyframes noisy-sound {
+  from {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+}
+
+@keyframes noisy-shake {
+  30% {
+    transform: translate(-1px, 1px);
+  }
+
+  70% {
+    transform: translate(1px, 0);
+  }
+}
+
+@keyframes noisy-beat {
+  50% {
+    transform: rotate(-52deg);
+  }
+}
+
+@keyframes noisy-beat-right {
+  50% {
+    transform: rotate(52deg);
+  }
+}

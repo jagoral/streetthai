@@ -107,7 +107,7 @@ A small collection of single words of one kind, such as fruit or colours. It has
 _Avoid_: vocabulary list, word list
 
 **Moving Picture**:
-A small drawing at the end of a row of a **Word Set** that does what its word means, just after the word was said. The first time it shows the meaning, the second time a surprise. A Word Set has one for each of its words or for none.
+A drawing in the open row of a word of a **Word Set** that does what the word means, together with the voice. The first time it shows the meaning, the second time a surprise. A Word Set has one for each of its words or for none.
 _Avoid_: Animation, animated icon, cartoon
 
 **Dish Taste**:
@@ -117,6 +117,10 @@ _Avoid_: trait, tag, dietary label
 **Order Change**:
 A short line that a **Learner** says right after the order to have a dish cooked in another way, such as "A bit less spicy, please."
 _Avoid_: customisation, modifier, option
+
+**Verb Use**:
+One of the two or three short lines under a verb of a **Word Set** that show how people use it, such as "Have you eaten yet?" under "eat".
+_Avoid_: example sentence, conjugation, usage
 
 **Audio Clip**:
 A spoken clip (male or female voice, plus Chiang Mai `jâo` variants) of one Thai line, such as a **Phrase Card**, **Reply Variant**, **Build-up** step, price or dish order, either studio-recorded or **Preview Audio**.

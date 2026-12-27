@@ -1,6 +1,7 @@
 import type { SoundIntroWordId } from "@streetthai/content";
 import type { Tone } from "@streetthai/ui";
 import type { TrailStep } from "../steps/trail.ts";
+import type { NewVowel } from "./vowel-help.ts";
 
 /** A piece of English copy. `sound` sets it as Sound Spelling, and `under` marks the letter to listen for. */
 export interface CopyPart {
@@ -18,6 +19,8 @@ export interface WordLabel {
   readonly after?: string;
   /** What a screen reader hears between the Sound Spelling and the tone. */
   readonly spoken?: string;
+  /** The vowel letter of the word that English does not have. How to say it stands under the word. */
+  readonly vowel?: NewVowel;
 }
 
 export interface SoundScreen {
@@ -91,13 +94,10 @@ export const soundScreens: readonly SoundScreen[] = [
     tone: "mid",
     isRepeated: true,
     labels: {
-      "intro-return": { parts: [{ text: "give back" }], after: "mid tone" },
-      "intro-already": { parts: [{ text: "already" }], after: "high tone" },
-      "intro-tell": { parts: [{ text: "tell" }], after: "low tone" },
-      "intro-you-to-a-close-friend": {
-        parts: [{ text: "you (to a close friend)" }],
-        after: "mid tone",
-      },
+      "intro-return": { parts: [{ text: "give back" }], after: "mid tone", vowel: "ʉ" },
+      "intro-already": { parts: [{ text: "already" }], after: "high tone", vowel: "ɛ" },
+      "intro-tell": { parts: [{ text: "tell" }], after: "low tone", vowel: "ɔ" },
+      "word-do-walk": { parts: [{ text: "walk" }], after: "mid tone", vowel: "ə" },
     },
   },
 ];

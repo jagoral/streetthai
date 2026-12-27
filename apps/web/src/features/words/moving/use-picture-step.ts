@@ -1,63 +1,69 @@
-import type { SpokenLine } from "@streetthai/content";
 import { useEffect, useState } from "react";
 import type { ClipPlayback } from "../../../audio/use-clip-playback.ts";
 import { browserMotion, type RideMotion } from "../../../ride/ride-motion.ts";
-import type { SeenPictures } from "./seen-pictures.ts";
 
 export interface PictureStepOptions {
-  readonly wordId: string;
-  readonly line: SpokenLine;
   readonly playback: Pick<ClipPlayback, "status" | "clipTime">;
+  /** Whether the row waits for its clip, so that it can open first. */
+  readonly isWaiting: boolean;
+  /** How often the clip of the word sounded to its end. */
+  readonly heard: number;
   readonly motion?: RideMotion | undefined;
-  readonly seen: SeenPictures;
 }
 
-/** How far a picture is. `0`: it waits for the voice. `1`: it shows the word. `2`: the surprise. */
-export type PictureStep = 0 | 1 | 2;
+export interface PictureState {
+  /** How far the picture is. `0`: it has just come. `1`: it shows the word. `2`: the word once more, stronger. */
+  readonly step: 0 | 1 | 2;
+  /** The step that it gets ready for, while it stands and waits for the voice. */
+  readonly next: 1 | 2 | undefined;
+}
 
 /**
- * Follows the clip of a word. The picture takes a step each time the word was said, and it starts again after
- * the last one. Once the Learner has seen both steps, there is only the first.
+ * Follows the clip of a word and gives the state of its picture. The picture comes with the tap and stands
+ * until the clip sounds. Then it does what the word means together with the
+ * voice. The next tap shows the next step, and the one after that starts again. A clip that was stopped
+ * before it sounded leaves the picture as it stands, and the next tap shows the same step.
  */
 export function usePictureStep({
-  wordId,
-  line,
   playback: { status, clipTime },
+  isWaiting,
+  heard,
   motion = browserMotion,
-  seen,
-}: PictureStepOptions): PictureStep {
-  const [step, setStep] = useState<PictureStep>(0);
+}: PictureStepOptions): PictureState {
+  const [step, setStep] = useState<PictureState["step"]>(0);
+  const [place, setPlace] = useState<"stands" | "moves">("stands");
   const [wasPlaying, setWasPlaying] = useState(false);
-  const isPlaying = status === "playing";
+  const [lastHeard, setLastHeard] = useState(heard);
+  const isPlaying = isWaiting || status === "playing";
+  const next = step === 1 ? 2 : 1;
   if (isPlaying !== wasPlaying) {
     setWasPlaying(isPlaying);
-    if (isPlaying && (step === 2 || seen.has(wordId))) setStep(0);
+    if (isPlaying) {
+      setPlace("stands");
+      if (step === 2) setStep(0);
+    }
+  }
+  if (heard !== lastHeard) {
+    setLastHeard(heard);
+    if (place === "stands") {
+      setPlace("moves");
+      setStep(next);
+    }
   }
 
   useEffect(() => {
-    if (!isPlaying) return;
-    const { timing } = line.clip ?? {};
-    const moment = (movesWith === "end" ? timing?.ends.at(-1) : timing?.starts[0]) ?? 0;
+    if (!isPlaying || place !== "stands") return;
     const look = () => {
-      const time = clipTime();
-      if (time === undefined || time.position === 0 || time.position < moment) {
-        cancel = motion.nextFrame(look);
-        return;
-      }
-      setStep((last) => (last === 1 ? 2 : 1));
+      if ((clipTime()?.position ?? 0) > 0) {
+        setPlace("moves");
+        setStep(next);
+      } else cancel = motion.nextFrame(look);
     };
     let cancel = motion.nextFrame(look);
     return () => cancel();
-  }, [clipTime, isPlaying, line, motion]);
+  }, [clipTime, isPlaying, motion, next, place]);
 
-  useEffect(() => {
-    if (step === 2) seen.add(wordId);
-  }, [seen, step, wordId]);
-
-  return step;
+  const isReady = place === "stands";
+  if (motion.reduced()) return { step: isReady ? next : step, next: undefined };
+  return { step, next: isReady ? next : undefined };
 }
-
-/** The moment of the voice at which a picture moves: the `end` of the word, so that the eye follows the tone first, or its `start`. */
-const movesWith: VoiceMoment = "end";
-
-type VoiceMoment = "start" | "end";

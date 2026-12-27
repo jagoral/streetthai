@@ -36,6 +36,7 @@ const pages: Readonly<Record<string, readonly [address: string, name: string]>> 
   "/saved": ["/saved", "Saved"],
   "/prices": ["/prices", "Listen to prices"],
   "/answers": ["/answers", "Listen to answers"],
+  "/earlier": ["/earlier", "Phrases from earlier days"],
   "/sounds": ["/sounds", "How to read the sounds"],
   "/hello": ["/hello", "Your first conversation"],
   "/stall": ["/stall", "Talk at the drinks stall"],

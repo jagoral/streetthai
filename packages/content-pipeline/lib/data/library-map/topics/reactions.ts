@@ -155,7 +155,7 @@ export const reactions: MapTopic = {
           verbs: [],
           warnings: [],
           replies: [],
-          cue: 'Nat says, "I\'m hungry."',
+          cue: "Nat says, “I'm hungry.”",
         },
         {
           id: "up-to-you",
@@ -184,7 +184,7 @@ export const reactions: MapTopic = {
           verbs: [],
           warnings: [],
           replies: [],
-          cue: 'Nat says, "Let us take the boat across the river."',
+          cue: "Nat says, “Let us take the boat across the river.”",
         },
         {
           id: "great",
@@ -208,7 +208,7 @@ export const reactions: MapTopic = {
           verbs: [],
           warnings: [],
           replies: [],
-          cue: 'Nat asks, "Can my friend come too?"',
+          cue: "Nat asks, “Can my friend come too?”",
         },
         {
           id: "thats-fine-too",

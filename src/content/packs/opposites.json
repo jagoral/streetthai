@@ -4,8 +4,8 @@
   "spotCheck": null,
   "isWhole": true,
   "wordSet": {
-    "title": "Opposites",
-    "note": "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level.",
+    "title": "Near, cheap, quiet, strong",
+    "note": "Listen for the tone: glâi, near, goes up a little, then falls; glai, far, stays level.",
     "endsOn": "bit-expensive"
   },
   "phrases": [],
@@ -421,7 +421,7 @@
     {
       "id": "word-is-strong",
       "status": "generated",
-      "meaning": "strong (a person)",
+      "meaning": "strong; healthy (a person)",
       "lines": {
         "male": {
           "thai": "แข็งแรง",
@@ -478,7 +478,7 @@
     {
       "id": "word-is-weak",
       "status": "generated",
-      "meaning": "weak (a person)",
+      "meaning": "weak; frail (a person)",
       "lines": {
         "male": {
           "thai": "อ่อนแอ",

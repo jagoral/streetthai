@@ -142,7 +142,7 @@ export const freeTime: MapTopic = {
           to: "new-friend",
           verbs: ["want", "go"],
           warnings: [],
-          replies: ["Let's go together!", "Go in winter."],
+          replies: ["Let's go together!", "Go in the cool season."],
         },
         {
           id: "is-it-fun",

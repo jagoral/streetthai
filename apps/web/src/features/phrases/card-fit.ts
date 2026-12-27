@@ -1,6 +1,7 @@
 import type { Syllable } from "@streetthai/content";
 import {
   phraseSizeAt,
+  placeUnder,
   rowWidths,
   sentenceRows,
   soundWidth,
@@ -8,13 +9,22 @@ import {
   type LineAtSize,
   type PhraseSize,
 } from "@streetthai/ui";
-import { phraseGaps, wordsOfLine, type MeantRow } from "../../components/tone-syllables.tsx";
+import {
+  phraseGaps,
+  wordsOfLine,
+  type MeaningPlace,
+  type MeantRow,
+} from "../../components/tone-syllables.tsx";
 
 /** The space for the words and strokes of the large line of a Phrase Card, in px. */
 export interface CardRoom {
   readonly width: number;
   /** The height that is left on the screen with the title in its large and in its small size. */
   readonly heights: Readonly<Record<CardTitle, number>>;
+  /** How much the page may scroll so that a new sentence still starts a row, in px. */
+  readonly slack?: number;
+  /** The air around the words in px, with either title, that a meaning in two rows may take. */
+  readonly air?: Readonly<Record<CardTitle, number>>;
 }
 
 /** The meanings under the words of the line, one for each word. */
@@ -25,6 +35,8 @@ export interface CardMeanings {
   readonly gap: number;
   /** The height of the line that they stand on, in px. */
   readonly height: number;
+  /** How wide each one is in two rows, in px, or `undefined` for a meaning of one word. */
+  readonly broken?: readonly (number | undefined)[];
 }
 
 export type CardTitle = "large" | "small";
@@ -41,6 +53,8 @@ export interface CardFit {
   readonly fits: boolean;
   /** The rows, for a line with meanings. */
   readonly meant?: readonly MeantRow[];
+  /** Where each word and its meaning stand, for a line with meanings. */
+  readonly places?: readonly MeaningPlace[];
 }
 
 /**
@@ -49,13 +63,55 @@ export interface CardFit {
  * fits it. When the last word would have a row to itself, the words get smaller too, down to 34 px, as long as
  * that brings it to the others and leaves the title as it is. With `meanings` a word takes at least the width
  * of what stands under it. `sentences` are the words that open a new sentence: a row starts there when the
- * words stay as large and in as many rows.
+ * words stay as large and in as many rows. That may make the page scroll by the `slack` of the room.
+ * Last, each meaning gets its place. One that still leaves a hole before the next word takes two rows, but only
+ * where the page has the room for it.
  */
 export function fitCardLine(
   syllables: readonly Syllable[],
-  room: CardRoom,
+  { slack = 0, ...room }: CardRoom,
   meanings?: CardMeanings,
   sentences: readonly number[] = [],
+): CardFit {
+  const placed = (fit: CardFit) =>
+    meanings === undefined ? fit : withPlaces(fit, wordsOfLine(syllables), room, meanings);
+  const fit = fitInRoom(syllables, room, meanings, sentences);
+  if (slack === 0 || sentences.length === 0 || fit.starts !== undefined) return placed(fit);
+  const { large, small } = room.heights;
+  const heights = { large: large + slack, small: small + slack };
+  const looser = fitInRoom(syllables, { ...room, heights }, meanings, sentences);
+  if (looser.starts === undefined) return placed(fit);
+  const height = looser.meant ? heightOf(looser.meant) : looser.rows * looser.size.rowHeight;
+  return placed({ ...looser, fits: looser.fits && height <= room.heights[looser.title] });
+}
+
+/**
+ * The width in px that makes the rows of a line even, or `undefined` for a line in one row. It is for a list,
+ * where every line keeps its size: `words` are as wide as they stand there, so it never brings a row more.
+ */
+export function evenRowsWidth(line: LineAtSize, full: number): number | undefined {
+  return evenWidth(line, rowsOf(line, full), full);
+}
+
+/**
+ * The least width of a word of `letters` px, so that its meaning keeps its space to the next one, or `undefined`
+ * without a meaning. The words have a space of their own between them.
+ */
+function leastWidth(
+  meanings: Pick<CardMeanings, "widths" | "gap"> | undefined,
+  index: number,
+  letters: number,
+): number | undefined {
+  const width = meanings?.widths[index];
+  if (meanings === undefined || width === undefined) return undefined;
+  return width + Math.max(0, meanings.gap - phraseGaps.word * letters);
+}
+
+function fitInRoom(
+  syllables: readonly Syllable[],
+  room: CardRoom,
+  meanings: CardMeanings | undefined,
+  sentences: readonly number[],
 ): CardFit {
   const words = wordsOfLine(syllables);
   const at = (letters: number): LineAtSize => ({
@@ -105,7 +161,12 @@ export function fitCardLine(
     const isHigher = height > heightOf(fit.meant) && height > room.heights[fit.title];
     if (isHigher) return fit;
     const width = Math.min(room.width, Math.ceil(Math.max(...rowWidths(line, starts))) + 1);
-    return { ...fit, starts, width, ...(meant !== undefined && { meant }) };
+    return {
+      ...fit,
+      starts,
+      width,
+      ...(meant !== undefined && { meant }),
+    };
   };
   const found = largest(inWidth);
   if (found === undefined) return bySentence(fitted(smallest, "small", false));
@@ -119,27 +180,59 @@ export function fitCardLine(
   return bySentence(together?.title === found.title ? together : found);
 }
 
-/**
- * The width in px that makes the rows of a line even, or `undefined` for a line in one row. It is for a list,
- * where every line keeps its size: `words` are as wide as they stand there, so it never brings a row more.
- */
-export function evenRowsWidth(line: LineAtSize, full: number): number | undefined {
-  return evenWidth(line, rowsOf(line, full), full);
+/** Gives each word and its meaning their places in the rows of a line that has its size. */
+function withPlaces(
+  fit: CardFit,
+  words: readonly (readonly Syllable[])[],
+  room: CardRoom,
+  meanings: CardMeanings,
+): CardFit {
+  const letters = fit.size.word;
+  const wordGap = phraseGaps.word * letters;
+  const boxes = words.map((word) => drawnWidth(word) * letters);
+  const air = room.air?.[fit.title] ?? 0;
+  let free = fit.fits
+    ? room.heights[fit.title] + air - heightOf(fit.meant)
+    : Number.POSITIVE_INFINITY;
+  const rows = (fit.meant ?? []).map((row) => {
+    const inRow = boxes.slice(row.from, row.to);
+    const texts = inRow.map((_box, index) => meanings.widths[row.from + index] ?? 0);
+    if (Math.max(...inRow) > room.width) return { row, places: inRow.map(() => ({})) };
+    const place = (widths: readonly number[]) =>
+      placeUnder(inRow, { widths, gap: meanings.gap }, wordGap);
+    const { advances } = place(texts);
+    const broken = inRow.map((box, index) => {
+      const isHole = index < inRow.length - 1 && (advances[index] ?? 0) - box > wordGap + leastHole;
+      return isHole ? meanings.broken?.[row.from + index] : undefined;
+    });
+    const takesTwo = secondRow <= free && broken.some((width) => width !== undefined);
+    if (takesTwo) free -= secondRow;
+    const { advances: moves, lefts } = takesTwo
+      ? place(texts.map((text, index) => broken[index] ?? text))
+      : place(texts);
+    return {
+      row: takesTwo ? { ...row, height: row.height + secondRow } : row,
+      places: inRow.map((_box, index): MeaningPlace => {
+        const width = takesTwo ? broken[index] : undefined;
+        return {
+          left: lefts[index] ?? 0,
+          ...(index < inRow.length - 1 && { minWidth: (moves[index] ?? 0) - wordGap }),
+          ...(width !== undefined && { width }),
+        };
+      }),
+    };
+  });
+  return {
+    ...fit,
+    meant: rows.map(({ row }) => row),
+    places: rows.flatMap(({ places }) => places),
+  };
 }
 
-/**
- * The least width of a word of `letters` px, so that its meaning keeps its space to the next one, or `undefined`
- * without a meaning. The words have a space of their own between them.
- */
-export function leastWidth(
-  meanings: Pick<CardMeanings, "widths" | "gap"> | undefined,
-  index: number,
-  letters: number,
-): number | undefined {
-  const width = meanings?.widths[index];
-  if (meanings === undefined || width === undefined) return undefined;
-  return width + Math.max(0, meanings.gap - phraseGaps.word * letters);
-}
+/** How much higher a meaning in two rows is, in px: twice 18 in the place of 20. */
+const secondRow = 16;
+/** How much wider than usual the space before the next word is, in px, when it looks like a hole. */
+const leastHole = 8;
 
 const smallest = 23;
 const letterSizes = [48, 40, 34, 30, 26, smallest] as const;
@@ -161,6 +254,15 @@ function widthOf(word: readonly Syllable[], letters: number): number {
     const width = soundWidth(soundSpelling) + (joinsNext ? phraseGaps.join : 0);
     return total + width * letters + signs * rounding;
   }, 0);
+}
+
+/** The width that a word is drawn with, in em. */
+function drawnWidth(word: readonly Syllable[]): number {
+  return word.reduce(
+    (total, { soundSpelling, joinsNext }) =>
+      total + soundWidth(soundSpelling) + (joinsNext ? phraseGaps.join : 0),
+    0,
+  );
 }
 
 function rowsOf(line: LineAtSize, width: number): number {

@@ -123,7 +123,7 @@ export function priceOf({ prices }: Pick<StallTalk, "prices">, round: number): S
 /** What was kept, without the countries and occupations that this conversation does not have. */
 export function knownChoices(talk: TalkLines, choices: Choices): Choices {
   if (!("countries" in talk)) return choices;
-  const { countries, moreCountries, occupations } = talk;
+  const { countries, moreCountries, occupations, moreOccupations } = talk;
   const { name, country, ownCountry, occupation } = choices;
   return {
     name,
@@ -132,7 +132,10 @@ export function knownChoices(talk: TalkLines, choices: Choices): Choices {
       country === undefined || knows([...countries, ...moreCountries], country)
         ? country
         : "another",
-    occupation: occupation === undefined || knows(occupations, occupation) ? occupation : "none",
+    occupation:
+      occupation === undefined || knows([...occupations, ...moreOccupations], occupation)
+        ? occupation
+        : "none",
   };
 }
 
@@ -165,8 +168,8 @@ const stallLines = {
   "own-to-go": "toGo",
   wait: "wait",
   "own-ask-price": "askPrice",
-  "own-ask-to-scan": "askToScan",
-  "scan-here": "scanHere",
+  "own-ask-to-pay": "askToPay",
+  "card-is-fine": "cardIsFine",
   "own-thanks": "thanks",
   "come-again": "comeAgain",
 } as const satisfies Record<Exclude<StallKey, "price">, StallLineId>;
@@ -180,7 +183,7 @@ const neighbourKeys = [
   "nice-too",
   "wait",
   "price",
-  "scan-here",
+  "card-is-fine",
   "come-again",
 ] as const satisfies readonly StepKey[];
 
@@ -214,7 +217,7 @@ function cardOf(
 }
 
 function beeCardOf(
-  { lines, countries, moreCountries, occupations }: FirstConversation,
+  { lines, countries, moreCountries, occupations, moreOccupations }: FirstConversation,
   key: BeeKey,
   { country, occupation }: Choices,
 ): ConversationCard {
@@ -237,7 +240,11 @@ function beeCardOf(
     case "ask-work":
       return lines.askWork;
     case "own-work":
-      return occupations.find(({ id }) => id === occupation) ?? occupations[0] ?? lines.askWork;
+      return (
+        [...occupations, ...moreOccupations].find(({ id }) => id === occupation) ??
+        occupations[0] ??
+        lines.askWork
+      );
     case "nice":
       return lines.niceToMeetYou;
     case "nice-too":

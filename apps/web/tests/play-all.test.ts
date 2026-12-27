@@ -35,6 +35,27 @@ test("each word sounds, then it is the Learner's turn, then the fill goes on to 
   ]);
 });
 
+test("on the stage every word comes into sight before it sounds, and the same word once more sounds at once", () => {
+  const start: PlayAllEvent = { type: "start", isNamed: false, isOnStage: true };
+  const other: PlayAllEvent = { type: "choose", index: 2, isNamed: false };
+  const same: PlayAllEvent = { type: "choose", index: 0, isNamed: false };
+  const heard = ["arrived", "heard"] as const;
+  const first = playAllAfter(noPlayAll, start, spoken);
+  expect(first.at).toEqual({ index: 0, step: "arriving", slides: false });
+  const turn = after(heard, spoken, first);
+  expect(playAllAfter(turn, same, spoken).at).toEqual({
+    index: 0,
+    step: "sounding",
+    slides: false,
+  });
+  expect(playAllAfter(turn, other, spoken).at).toEqual({
+    index: 2,
+    step: "arriving",
+    slides: false,
+  });
+  expect(after([next], spoken, turn).isOnStage).toBe(true);
+});
+
 test("after the last word and its turn it is off and has ended, and the next start begins at the first word", () => {
   const end = after(["start", "heard", next, "arrived", "heard", next, "arrived", "heard", next]);
   expect(end.at).toBeUndefined();

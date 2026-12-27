@@ -40,29 +40,29 @@ export function stallTalkFrom(source: readonly PhraseCard[]): StallTalk | undefi
   };
   const toGo = phrase(stallPhrases.toGo);
   const askPrice = phrase(stallPhrases.askPrice);
-  const askToScan = phrase(stallPhrases.askToScan);
+  const askToPay = phrase(stallPhrases.askToPay);
   const thanks = phrase(stallPhrases.thanks);
   const wait = reply(stallReplies.wait);
   const [price, ...otherPrices] = stallPrices.flatMap(({ baht, ...line }) => {
     const card = reply(line);
     return card === undefined ? [] : [{ baht, card }];
   });
-  const scanHere = reply(stallReplies.scanHere);
+  const cardIsFine = reply(stallReplies.cardIsFine);
   const comeAgain = reply(stallReplies.comeAgain);
   if (
     toGo === undefined ||
     askPrice === undefined ||
-    askToScan === undefined ||
+    askToPay === undefined ||
     thanks === undefined ||
     wait === undefined ||
     price === undefined ||
     otherPrices.length < stallPrices.length - 1 ||
-    scanHere === undefined ||
+    cardIsFine === undefined ||
     comeAgain === undefined
   )
     return undefined;
   return {
-    lines: { toGo, askPrice, askToScan, thanks, wait, scanHere, comeAgain },
+    lines: { toGo, askPrice, askToPay, thanks, wait, cardIsFine, comeAgain },
     prices: [price, ...otherPrices],
   };
 }

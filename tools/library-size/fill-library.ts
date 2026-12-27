@@ -4,6 +4,7 @@ import {
   indexOf,
   lineWords,
   parseStudioPack,
+  retiredPhrases,
   type PhraseCard,
   type PhraseLine,
   type StudioPack,
@@ -12,12 +13,15 @@ import {
   soundIntroPack,
   soundIntroScreens,
 } from "../../packages/content/index.ts";
+import { listsOf } from "../../packages/content/lists.ts";
+import { orderLinesOf } from "../../packages/content/order-lines.ts";
+import { verbLinesOf } from "../../packages/content/verb-lines.ts";
 import {
   buildUps,
   fullerVersionsOf,
   goodToKnowOf,
   introWords,
-  topics,
+  topics as mapTopics,
   wordSets,
   type MapPhrase,
   type MapWord,
@@ -36,15 +40,24 @@ class WorkingCopyError extends Error {
 
 /**
  * Fills a checkout with a pack for every Topic of the library map, so its build has the size the app
- * will have. Each phrase of the map, and each step of its Build-ups, gets its own id, meaning and clip
- * addresses and the lines of a published card, its own if it has one, so nothing here is new Thai. So does
- * each word of the Sound Spelling intro and of each Word Set. A line without Word Meanings gets some of
- * usual length. The result is measured and never committed.
+ * will have. Each phrase of the map, each step of its Build-ups, and each line that belongs to a phrase, as
+ * "Less oil" belongs to "Less spicy", gets its own id, meaning and clip addresses and the lines of a published
+ * card, its own if it has one, so nothing here is new Thai. So does each word of the Sound Spelling intro and
+ * of each Word Set, which keeps its own card too. A line without Word Meanings gets some of
+ * usual length. A phrase that left the app stays out, although the map still holds it. The result is measured
+ * and never committed.
  */
 const repoRoot = resolve(import.meta.dirname, "../..");
 const root = resolve(process.argv[2] ?? repoRoot);
 if (root === repoRoot && process.env["CI"] !== "true") throw new WorkingCopyError();
 
+const topics = mapTopics.map((topic) => ({
+  ...topic,
+  scenes: topic.scenes.map((scene) => ({
+    ...scene,
+    phrases: scene.phrases.filter(({ id }) => !retiredPhrases.has(id)),
+  })),
+}));
 const usualMeanings = ["or not?", "scan", "holy basil", "pay"];
 const packsFolder = join(root, "src/content/packs");
 const names = (await readdir(packsFolder)).toSorted();
@@ -54,6 +67,7 @@ const published = await Promise.all(
   ),
 );
 const cards = published.flatMap(({ phrases }) => phrases);
+const wordCards = published.flatMap(({ words }) => words);
 const made = [...topics.map(packOf), ...wordSets.map(setPack), introPack()];
 const filled = [...made, ...published.filter(({ id }) => made.every((pack) => pack.id !== id))];
 
@@ -62,6 +76,9 @@ for (const pack of filled) {
   await writeFile(join(packsFolder, `${pack.id}.json`), JSON.stringify(pack));
 }
 await writeFile(join(root, "src/content/index.json"), JSON.stringify(indexOf(filled)));
+await writeFile(join(root, "src/content/lists.json"), JSON.stringify(listsOf(filled)));
+await writeFile(join(root, "src/content/order-lines.json"), JSON.stringify(orderLinesOf(filled)));
+await writeFile(join(root, "src/content/verb-lines.json"), JSON.stringify(verbLinesOf(filled)));
 await fillRegistry(filled.map(({ id }) => id));
 console.log(
   `Filled ${root} with ${filled.length} packs and ${topics.flatMap(({ scenes }) => scenes.flatMap(({ phrases }) => phrases)).length} phrases.`,
@@ -98,9 +115,13 @@ function packOf(topic: (typeof topics)[number]) {
     phrases: phrases.map(cardOf),
     prices: [],
     dishes: [],
-    words: own.flatMap(({ steps }) =>
-      steps.flatMap((step, index) => ("id" in step ? [wordOf(step, index)] : [])),
-    ),
+    words: [
+      ...phrases.flatMap((phrase) => (phrase.variants ?? []).map(variantOf(phrase))),
+      ...phrases.flatMap(({ moreLines }) => (moreLines?.lines ?? []).map(wordOf)),
+      ...own.flatMap(({ steps }) =>
+        steps.flatMap((step, index) => ("id" in step ? [wordOf(step, index)] : [])),
+      ),
+    ],
     buildUps: own.map(({ verb, steps }) => ({
       id: `build-up-${verb}`,
       steps: steps.map((step) => ("id" in step ? { word: step.id } : { phrase: step.phraseId })),
@@ -137,7 +158,19 @@ function introPack() {
   });
 }
 
+/** A variant borrows the line of its own phrase, so it has as many words as the real one. */
+function variantOf(phrase: MapPhrase) {
+  const model = cards.find(({ id }) => id === phrase.id);
+  return (variant: MapWord, index: number): WordCard => {
+    const card = wordOf(variant, index);
+    if (model === undefined) return card;
+    return { ...card, lines: withMeanings(linesOf(model.lines, variant.id)) };
+  };
+}
+
 function wordOf({ id, meaning }: Pick<MapWord, "id" | "meaning">, index: number): WordCard {
+  const own = wordCards.find((card) => card.id === id);
+  if (own !== undefined) return { ...own, lines: linesOf(own.lines, id) };
   const model = cards[(id.length + index) % cards.length];
   if (model === undefined) throw new TypeError("the packs have no phrase");
   return { id, status: "generated", meaning, lines: withMeanings(linesOf(model.lines, id)) };

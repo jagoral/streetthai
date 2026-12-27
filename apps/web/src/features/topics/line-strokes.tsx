@@ -1,7 +1,7 @@
 import type { Stroke } from "@streetthai/content";
 import { toneStrokePath, toneStrokePoint, type Tone } from "@streetthai/ui";
 import { useVoiced } from "../../components/device-marks.tsx";
-import { RidingBall, type ToneLineStyle } from "../../components/tone-syllables.tsx";
+import { RidingBall, strokeAhead, type ToneLineStyle } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { BallRide } from "../../ride/use-ball-ride.ts";
 
@@ -64,10 +64,7 @@ export function LineStrokes({ strokes, look, locked = false, ride, tune }: LineS
             className={cn("line-stroke", locked ? "text-stroke-locked" : toneText[tone])}
           >
             <svg data-slot="tone-stroke" viewBox="0 0 1 1" preserveAspectRatio="none">
-              <path
-                d={toneStrokePath(tone)}
-                className={filling ? "opacity-75 dark:opacity-56" : undefined}
-              />
+              <path d={toneStrokePath(tone)} className={filling ? strokeAhead : undefined} />
               {ride !== undefined && (
                 <path data-slot="tone-fill" className={filling ? undefined : "hidden"} />
               )}

@@ -10,6 +10,7 @@ import { ClipError } from "../../components/play-button.tsx";
 import { SaidAfterSound } from "../../components/said-after-sound.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { TextRuler } from "../../components/text-ruler.tsx";
+import { slowerThatPlays } from "../../components/slower-that-plays.ts";
 import { asTitle } from "../../lib/as-title.ts";
 import { cn } from "../../lib/utils.ts";
 import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
@@ -227,7 +228,11 @@ export function BuildUpScreen({
               ride={isReply ? large.ride : ride}
               onMain={isReply ? large.playback.toggle : buildUp.pressMain}
               onNext={isReply ? onDone : buildUp.pressNext}
-              slower={slower}
+              slower={slowerThatPlays(slower, {
+                audio,
+                isSounding: buttons.main === "stop",
+                play: isReply ? large.playback.toggle : buildUp.pressMain,
+              })}
               onward={onward}
             />
           </>
@@ -247,7 +252,11 @@ export function BuildUpScreen({
             isPlaying={large.playback.status === "playing"}
             ride={large.ride}
             onChoose={choose}
-            foot={playback.status !== "failed" && <SentenceEnds following={following} />}
+            foot={
+              playback.status !== "failed" && (
+                <SentenceEnds buildUp={loaded.summary.id} following={following} />
+              )
+            }
             steps={{
               last,
               isLast,

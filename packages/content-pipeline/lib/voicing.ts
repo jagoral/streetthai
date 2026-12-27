@@ -17,6 +17,8 @@ export interface Voicing {
   readonly maxAttempts: number;
   /** Collects every take, earlier ones included, by clip name. */
   readonly takes: Record<string, readonly ClipAttempt[]>;
+  /** Called after every take, once its sound is saved, so that a run that ends early loses none. */
+  readonly keepTakes: () => Promise<void>;
   /** Takes from a run that did not finish. A good one is used again; new takes get new seeds. */
   readonly earlierTakes: EarlierReport["takes"];
   /** Clips asked for again by name. An earlier take never stands in for them. */
@@ -53,7 +55,7 @@ async function makeClip(
   name: string,
   thai: string,
   voice: Voice,
-  { adapters, maxAttempts, takes, earlierTakes, retakes = [], isWord = false }: Voicing,
+  { adapters, maxAttempts, takes, keepTakes, earlierTakes, retakes = [], isWord = false }: Voicing,
 ): Promise<Clip> {
   const url = `clips/${name}.mp3`;
   const attempts = [...(earlierTakes[name] ?? [])];
@@ -65,12 +67,11 @@ async function makeClip(
     const speech = await adapters.speak(isWord ? inSentence(spokenWord(thai)) : thai, voice, seed);
     const judge = isWord ? judgeWord : listenTo;
     const { mp3, ...take } = await judge(thai, speech.mp3, adapters);
+    const isGood = take.problems.length === 0;
+    await adapters.save(isGood ? url : `rejected/${name}-${seed}.mp3`, mp3);
     attempts.push({ seed, thai, credits: speech.credits, ...take });
-    if (take.problems.length === 0) {
-      await adapters.save(url, mp3);
-      return { url, source: "preview" };
-    }
-    await adapters.save(`rejected/${name}-${seed}.mp3`, mp3);
+    await keepTakes();
+    if (isGood) return { url, source: "preview" };
   }
   throw new ClipRejectedError(name);
 }
@@ -122,8 +123,11 @@ function startOf(word: string, alignment: Alignment): number | undefined {
   return Math.max((before.end + first.start) / 2, first.start - longestLead);
 }
 
-/** The most sound, in seconds, kept before a word, so that it starts soon after the tap. */
-const longestLead = 0.15;
+/**
+ * The most, in seconds, kept before the time the alignment gives a word, so that it starts soon after the tap.
+ * That time is where the vowel begins, and a long first sound such as "s" or "m" mostly starts 0.1 to 0.24 before it.
+ */
+const longestLead = 0.25;
 
 /** The shortest pause, in seconds, at which a cut leaves both words whole. */
 const shortestPause = 0.1;

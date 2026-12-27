@@ -14,17 +14,31 @@
         {
           "id": "say-hello",
           "title": "Say hello",
-          "phrases": ["hello", "my-name-sam", "whats-your-name", "and-you", "thank-you"]
+          "phrases": ["hello", "my-name-sam", "from-uk", "whats-your-name", "and-you", "thank-you"]
         },
         {
           "id": "when-you-are-stuck",
           "title": "When it gets difficult",
-          "phrases": ["sorry", "no-worries", "dont-understand", "speak-slowly", "say-that-again"]
+          "phrases": [
+            "sorry",
+            "no-worries",
+            "dont-understand",
+            "speak-slowly",
+            "say-that-again",
+            "how-do-you-say"
+          ]
         },
         {
           "id": "buy-something",
           "title": "Buy something",
-          "phrases": ["how-much", "have-this-one", "no-thank-you", "bottle-of-water", "check-bill"]
+          "phrases": [
+            "how-much",
+            "have-this-one",
+            "no-thank-you",
+            "yes-please",
+            "bottle-of-water",
+            "check-bill"
+          ]
         },
         {
           "id": "yes-and-no",
@@ -101,6 +115,16 @@
         "replies": 2
       },
       {
+        "id": "from-uk",
+        "status": "generated",
+        "meaning": "I'm from the UK.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
         "id": "whats-your-name",
         "status": "generated",
         "meaning": "What's your name?",
@@ -149,7 +173,7 @@
           "female": "falling"
         },
         "replies": 0,
-        "cue": "Bee spills a little coffee and says sorry."
+        "cue": "Your neighbour Bee spills a little coffee and says sorry."
       },
       {
         "id": "dont-understand",
@@ -178,6 +202,16 @@
         "tones": {
           "male": "rising",
           "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "how-do-you-say",
+        "status": "generated",
+        "meaning": "How do you say “friend” in Thai?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
         },
         "replies": 2
       },
@@ -212,6 +246,16 @@
         "replies": 2
       },
       {
+        "id": "yes-please",
+        "status": "generated",
+        "meaning": "Yes, please.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
         "id": "bottle-of-water",
         "status": "generated",
         "meaning": "One bottle of plain water, please.",
@@ -240,7 +284,7 @@
           "female": "falling"
         },
         "replies": 0,
-        "cue": "Bee asks, “chʉ̂ʉ sɛɛm châi mái?”, your name's Sam, right?"
+        "cue": "Your neighbour Bee asks, “chʉ̂ʉ sɛɛm châi mái?”, your name's Sam, right?"
       },
       {
         "id": "it-isnt",
@@ -261,7 +305,7 @@
           "female": "falling"
         },
         "replies": 0,
-        "cue": "Bee asks, \"Shall we have lunch at one?\""
+        "cue": "Your neighbour Bee asks, “Shall we have lunch at one?”"
       },
       {
         "id": "speak-a-little-thai",
@@ -280,364 +324,6 @@
         "tones": {
           "male": "mid",
           "female": "mid"
-        },
-        "replies": 2
-      }
-    ],
-    "words": [
-      {
-        "id": "build-speak",
-        "status": "generated",
-        "meaning": "speak",
-        "isVoiced": true
-      },
-      {
-        "id": "build-speak-thai",
-        "status": "generated",
-        "meaning": "speak Thai",
-        "isVoiced": true
-      },
-      {
-        "id": "build-can-speak-thai",
-        "status": "generated",
-        "meaning": "can speak Thai",
-        "isVoiced": true
-      }
-    ],
-    "prices": [],
-    "dishes": [],
-    "buildUps": [
-      {
-        "id": "build-up-speak",
-        "steps": [
-          {
-            "word": "build-speak"
-          },
-          {
-            "word": "build-speak-thai"
-          },
-          {
-            "word": "build-can-speak-thai"
-          },
-          {
-            "phrase": "speak-a-little-thai"
-          }
-        ],
-        "meaning": "speak",
-        "tones": {
-          "male": ["falling", "mid", "falling", "high"],
-          "female": ["falling", "mid", "falling", "high"]
-        }
-      }
-    ]
-  },
-  {
-    "id": "introducing-yourself",
-    "automatedChecksPassed": true,
-    "spotCheck": null,
-    "isWhole": true,
-    "topic": {
-      "title": "Getting to know people",
-      "access": "free",
-      "story": "You and Bee tell each other where you are from and how you are. In “Your first conversation” you get to know each other in one talk. Later you eat together and talk about work.",
-      "canSay": "You can say where you are from and what you do, and ask the same, in Thai.",
-      "cultureNotes": [],
-      "scenes": [
-        {
-          "id": "where-you-are-from",
-          "title": "Meeting somebody new",
-          "phrases": ["where-from", "from-uk", "live-here", "on-holiday", "nice-to-meet-you"]
-        },
-        {
-          "id": "how-are-you",
-          "title": "Small talk",
-          "phrases": ["hows-it-going", "im-good", "do-you-like-thailand", "yes-i-like-it"]
-        },
-        {
-          "id": "out-with-bee",
-          "title": "Out with Bee",
-          "phrases": [
-            "eaten-yet",
-            "eaten-already",
-            "not-yet-hungry",
-            "so-hot-today",
-            "table-for-two",
-            "delicious",
-            "where-toilet"
-          ]
-        },
-        {
-          "id": "what-you-do",
-          "title": "What you do",
-          "phrases": [
-            "what-do-you-do",
-            "work-online",
-            "im-a-teacher",
-            "work-at-a-company",
-            "studying",
-            "retired"
-          ]
-        }
-      ],
-      "bestKnown": "where-from",
-      "strokes": {
-        "male": [
-          {
-            "tone": "mid",
-            "joinsNext": false
-          },
-          {
-            "tone": "low",
-            "joinsNext": false
-          },
-          {
-            "tone": "rising",
-            "joinsNext": false
-          },
-          {
-            "tone": "high",
-            "joinsNext": false
-          }
-        ],
-        "female": [
-          {
-            "tone": "mid",
-            "joinsNext": false
-          },
-          {
-            "tone": "low",
-            "joinsNext": false
-          },
-          {
-            "tone": "rising",
-            "joinsNext": false
-          },
-          {
-            "tone": "high",
-            "joinsNext": false
-          }
-        ]
-      },
-      "hasPreviewAudio": true
-    },
-    "phrases": [
-      {
-        "id": "where-from",
-        "status": "generated",
-        "meaning": "Where are you from?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "from-uk",
-        "status": "generated",
-        "meaning": "I'm from the UK.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "live-here",
-        "status": "generated",
-        "meaning": "I live here.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "on-holiday",
-        "status": "generated",
-        "meaning": "I'm here on holiday.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "nice-to-meet-you",
-        "status": "generated",
-        "meaning": "Nice to meet you.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "hows-it-going",
-        "status": "generated",
-        "meaning": "How's it going?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "im-good",
-        "status": "generated",
-        "meaning": "I'm good.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "do-you-like-thailand",
-        "status": "generated",
-        "meaning": "Do you like Thailand?",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "yes-i-like-it",
-        "status": "generated",
-        "meaning": "Yes, I like it.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "eaten-yet",
-        "status": "generated",
-        "meaning": "Have you eaten yet?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "eaten-already",
-        "status": "generated",
-        "meaning": "I've eaten already.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "not-yet-hungry",
-        "status": "generated",
-        "meaning": "Not yet. I'm hungry!",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "so-hot-today",
-        "status": "generated",
-        "meaning": "It's so hot today!",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "table-for-two",
-        "status": "generated",
-        "meaning": "There are two of us.",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
-        },
-        "replies": 2
-      },
-      {
-        "id": "delicious",
-        "status": "generated",
-        "meaning": "It was really delicious.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "where-toilet",
-        "status": "generated",
-        "meaning": "Where is the restroom?",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "what-do-you-do",
-        "status": "generated",
-        "meaning": "What do you do?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "work-online",
-        "status": "generated",
-        "meaning": "I work online.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "im-a-teacher",
-        "status": "generated",
-        "meaning": "I'm a teacher.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "work-at-a-company",
-        "status": "generated",
-        "meaning": "I work at a company.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "studying",
-        "status": "generated",
-        "meaning": "I'm studying.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "retired",
-        "status": "generated",
-        "meaning": "I'm retired.",
-        "tones": {
-          "male": "low",
-          "female": "low"
         },
         "replies": 2
       }
@@ -806,6 +492,399 @@
         "isVoiced": true
       },
       {
+        "id": "build-speak",
+        "status": "generated",
+        "meaning": "speak",
+        "isVoiced": true
+      },
+      {
+        "id": "build-speak-thai",
+        "status": "generated",
+        "meaning": "speak Thai",
+        "isVoiced": true
+      },
+      {
+        "id": "build-can-speak-thai",
+        "status": "generated",
+        "meaning": "can speak Thai",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": [
+      {
+        "id": "build-up-speak",
+        "steps": [
+          {
+            "word": "build-speak"
+          },
+          {
+            "word": "build-speak-thai"
+          },
+          {
+            "word": "build-can-speak-thai"
+          },
+          {
+            "phrase": "speak-a-little-thai"
+          }
+        ],
+        "meaning": "speak",
+        "tones": {
+          "male": ["falling", "mid", "falling", "high"],
+          "female": ["falling", "mid", "falling", "high"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "introducing-yourself",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "topic": {
+      "title": "Getting to know people",
+      "access": "free",
+      "story": "You and Bee tell each other where you are from and how you are. In “Your first conversation” you get to know each other in one talk. Later you eat together and talk about work.",
+      "canSay": "You can say where you are from and what you do, and ask the same, in Thai.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "where-you-are-from",
+          "title": "Meeting somebody new",
+          "phrases": ["where-from", "live-here", "on-holiday", "three-days", "nice-to-meet-you"]
+        },
+        {
+          "id": "how-are-you",
+          "title": "Small talk",
+          "phrases": [
+            "hows-it-going",
+            "im-good",
+            "do-you-like-thailand",
+            "yes-i-like-it",
+            "what-do-you-do"
+          ]
+        },
+        {
+          "id": "out-with-bee",
+          "title": "Out with Bee",
+          "phrases": [
+            "eaten-yet",
+            "eaten-already",
+            "not-yet-hungry",
+            "so-hot-today",
+            "table-for-two",
+            "delicious",
+            "where-toilet"
+          ]
+        },
+        {
+          "id": "what-you-do",
+          "title": "What you do",
+          "phrases": ["work-online", "im-a-teacher", "work-at-a-company", "studying", "retired"]
+        }
+      ],
+      "bestKnown": "where-from",
+      "strokes": {
+        "male": [
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ]
+      },
+      "hasPreviewAudio": true
+    },
+    "phrases": [
+      {
+        "id": "where-from",
+        "status": "generated",
+        "meaning": "Where are you from?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "live-here",
+        "status": "generated",
+        "meaning": "I live here.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "on-holiday",
+        "status": "generated",
+        "meaning": "I'm here on holiday.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "three-days",
+        "status": "generated",
+        "meaning": "Three days.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "nice-to-meet-you",
+        "status": "generated",
+        "meaning": "Nice to meet you.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "hows-it-going",
+        "status": "generated",
+        "meaning": "How's it going?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "im-good",
+        "status": "generated",
+        "meaning": "I'm good.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "do-you-like-thailand",
+        "status": "generated",
+        "meaning": "Do you like Thailand?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "yes-i-like-it",
+        "status": "generated",
+        "meaning": "Yes, I like it.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "what-do-you-do",
+        "status": "generated",
+        "meaning": "What do you do?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "eaten-yet",
+        "status": "generated",
+        "meaning": "Have you eaten yet?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "eaten-already",
+        "status": "generated",
+        "meaning": "I've eaten already.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "not-yet-hungry",
+        "status": "generated",
+        "meaning": "Not yet. I'm hungry!",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "so-hot-today",
+        "status": "generated",
+        "meaning": "It's so hot today!",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "table-for-two",
+        "status": "generated",
+        "meaning": "There are two of us.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "delicious",
+        "status": "generated",
+        "meaning": "It was really delicious.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "where-toilet",
+        "status": "generated",
+        "meaning": "Where is the restroom?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "work-online",
+        "status": "generated",
+        "meaning": "I work online.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "im-a-teacher",
+        "status": "generated",
+        "meaning": "I'm a teacher.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "work-at-a-company",
+        "status": "generated",
+        "meaning": "I work at a company.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "studying",
+        "status": "generated",
+        "meaning": "I'm studying.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "retired",
+        "status": "generated",
+        "meaning": "I'm retired.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      }
+    ],
+    "words": [
+      {
+        "id": "im-a-nurse",
+        "status": "generated",
+        "meaning": "I'm a nurse.",
+        "isVoiced": true
+      },
+      {
+        "id": "im-a-doctor",
+        "status": "generated",
+        "meaning": "I'm a doctor.",
+        "isVoiced": true
+      },
+      {
+        "id": "im-a-programmer",
+        "status": "generated",
+        "meaning": "I'm a programmer.",
+        "isVoiced": true
+      },
+      {
+        "id": "im-an-engineer",
+        "status": "generated",
+        "meaning": "I'm an engineer.",
+        "isVoiced": true
+      },
+      {
+        "id": "im-a-chef",
+        "status": "generated",
+        "meaning": "I'm a chef.",
+        "isVoiced": true
+      },
+      {
+        "id": "my-own-business",
+        "status": "generated",
+        "meaning": "I run my own business.",
+        "isVoiced": true
+      },
+      {
         "id": "build-eat",
         "status": "generated",
         "meaning": "eat",
@@ -885,7 +964,7 @@
     "topic": {
       "title": "First days",
       "access": "free",
-      "story": "People talk fast, so you ask them again. You order at Lek's, just how you like it, and take a taxi home. Then Bee leaves for the day, and your friend Nat arrives.",
+      "story": "People talk fast, so you ask them again. You eat at Lek's, just how you like it, and take a taxi home. Your friend Nat has good news. You also learn to call for help.",
       "canSay": "You can order food the way you like it, pay and ask for help, in Thai.",
       "cultureNotes": [],
       "scenes": [
@@ -897,29 +976,29 @@
         {
           "id": "just-how-you-like-it",
           "title": "Just how you like it",
-          "phrases": ["not-spicy", "no-chili", "less-sweet", "really-really-delicious"]
+          "phrases": ["eat-here", "not-spicy", "no-chili", "less-sweet"]
         },
         {
           "id": "pay-and-get-around",
           "title": "Pay and go home",
-          "phrases": ["takeaway", "pay-by-scan", "pay-cash", "stop-here"]
+          "phrases": [
+            "takeaway",
+            "no-bag",
+            "can-i-pay-by-card",
+            "pay-cash",
+            "to-this-place",
+            "stop-here"
+          ]
         },
         {
           "id": "friends-and-neighbours",
           "title": "Friends and neighbours",
-          "phrases": [
-            "slept-well",
-            "where-off-to",
-            "out-for-walk",
-            "take-care",
-            "long-time-no-see",
-            "awesome"
-          ]
+          "phrases": ["where-off-to", "out-for-walk", "really-really-delicious", "awesome"]
         },
         {
           "id": "when-something-goes-wrong",
           "title": "When something goes wrong",
-          "phrases": ["im-lost", "help-me", "to-hospital", "call-an-ambulance"]
+          "phrases": ["im-lost", "help-me", "call-an-ambulance", "to-hospital", "call-the-police"]
         }
       ],
       "bestKnown": "not-spicy",
@@ -1000,6 +1079,16 @@
         "replies": 2
       },
       {
+        "id": "eat-here",
+        "status": "generated",
+        "meaning": "We'll eat here.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
         "id": "not-spicy",
         "status": "generated",
         "meaning": "Not spicy, please.",
@@ -1030,17 +1119,6 @@
         "replies": 2
       },
       {
-        "id": "really-really-delicious",
-        "status": "generated",
-        "meaning": "Really, really delicious!",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 0,
-        "cue": "Lek, who runs the food stall, gives you a spoon to taste the new soup."
-      },
-      {
         "id": "takeaway",
         "status": "generated",
         "meaning": "I'll take it to go, please.",
@@ -1051,9 +1129,19 @@
         "replies": 2
       },
       {
-        "id": "pay-by-scan",
+        "id": "no-bag",
         "status": "generated",
-        "meaning": "Can I scan to pay?",
+        "meaning": "I don't want a bag.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "can-i-pay-by-card",
+        "status": "generated",
+        "meaning": "Can I pay by card?",
         "tones": {
           "male": "low",
           "female": "low"
@@ -1071,19 +1159,19 @@
         "replies": 2
       },
       {
-        "id": "stop-here",
+        "id": "to-this-place",
         "status": "generated",
-        "meaning": "Please pull over right here.",
+        "meaning": "To this place, please.",
         "tones": {
-          "male": "low",
-          "female": "low"
+          "male": "mid",
+          "female": "mid"
         },
         "replies": 2
       },
       {
-        "id": "slept-well",
+        "id": "stop-here",
         "status": "generated",
-        "meaning": "Did you sleep well?",
+        "meaning": "Please pull over right here.",
         "tones": {
           "male": "low",
           "female": "low"
@@ -1111,24 +1199,15 @@
         "replies": 2
       },
       {
-        "id": "take-care",
+        "id": "really-really-delicious",
         "status": "generated",
-        "meaning": "Have a safe trip!",
+        "meaning": "Really, really delicious!",
         "tones": {
-          "male": "mid",
-          "female": "mid"
+          "male": "low",
+          "female": "low"
         },
-        "replies": 2
-      },
-      {
-        "id": "long-time-no-see",
-        "status": "generated",
-        "meaning": "Long time no see!",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
+        "replies": 0,
+        "cue": "Lek, who runs the food stall, gives you a spoon to taste the new soup."
       },
       {
         "id": "awesome",
@@ -1162,6 +1241,16 @@
         "replies": 2
       },
       {
+        "id": "call-an-ambulance",
+        "status": "generated",
+        "meaning": "Please call an ambulance!",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
         "id": "to-hospital",
         "status": "generated",
         "meaning": "Please take me to hospital.",
@@ -1172,9 +1261,9 @@
         "replies": 2
       },
       {
-        "id": "call-an-ambulance",
+        "id": "call-the-police",
         "status": "generated",
-        "meaning": "Please call an ambulance!",
+        "meaning": "Please call the police!",
         "tones": {
           "male": "falling",
           "female": "falling"
@@ -1253,7 +1342,7 @@
             "word": "build-can-i"
           },
           {
-            "phrase": "pay-by-scan"
+            "phrase": "can-i-pay-by-card"
           }
         ],
         "meaning": "can",
@@ -1484,7 +1573,7 @@
           "female": "rising"
         },
         "replies": 0,
-        "cue": "Nat says, \"I'm hungry.\""
+        "cue": "Nat says, “I'm hungry.”"
       },
       {
         "id": "up-to-you",
@@ -1505,7 +1594,7 @@
           "female": "mid"
         },
         "replies": 0,
-        "cue": "Nat says, \"Let us take the boat across the river.\""
+        "cue": "Nat says, “Let us take the boat across the river.”"
       },
       {
         "id": "great",
@@ -1527,7 +1616,7 @@
           "female": "falling"
         },
         "replies": 0,
-        "cue": "Nat asks, \"Can my friend come too?\""
+        "cue": "Nat asks, “Can my friend come too?”"
       },
       {
         "id": "thats-fine-too",
@@ -1911,7 +2000,7 @@
     "topic": {
       "title": "Street food and drinks",
       "access": "pass",
-      "story": "Nat's friends leave, and you two go to Lek's for lunch. It is full, but there is space for two. You call Lek over, order your way, and find out how spicy \"a little\" is.",
+      "story": "Nat's friends leave, and you two go to Lek's for lunch. It is full, but there is space for two. You call Lek over, order your way, and find out how spicy “a little” is.",
       "canSay": "You can order a meal and a cold drink, and say when the order is wrong, in Thai.",
       "cultureNotes": [],
       "scenes": [
@@ -1919,7 +2008,6 @@
           "id": "sit-down-and-choose",
           "title": "Sit down and choose",
           "phrases": [
-            "eat-here",
             "menu-please",
             "can-i-order",
             "whats-good",
@@ -1997,16 +2085,6 @@
       "hasPreviewAudio": true
     },
     "phrases": [
-      {
-        "id": "eat-here",
-        "status": "generated",
-        "meaning": "We'll eat here.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
       {
         "id": "menu-please",
         "status": "generated",
@@ -2319,7 +2397,13 @@
         {
           "id": "at-the-7-eleven",
           "title": "At the 7-Eleven",
-          "phrases": ["have-sunscreen", "no-bag", "paid-already", "receipt-please", "heat-it-up"]
+          "phrases": [
+            "have-sunscreen",
+            "heat-it-up",
+            "pay-by-scan",
+            "paid-already",
+            "receipt-please"
+          ]
         },
         {
           "id": "who-is-paying",
@@ -2452,12 +2536,22 @@
         "replies": 2
       },
       {
-        "id": "no-bag",
+        "id": "heat-it-up",
         "status": "generated",
-        "meaning": "I don't want a bag.",
+        "meaning": "Yes, heat it up, please.",
         "tones": {
-          "male": "falling",
-          "female": "falling"
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "pay-by-scan",
+        "status": "generated",
+        "meaning": "Can I scan to pay?",
+        "tones": {
+          "male": "low",
+          "female": "low"
         },
         "replies": 2
       },
@@ -2478,16 +2572,6 @@
         "tones": {
           "male": "rising",
           "female": "rising"
-        },
-        "replies": 2
-      },
-      {
-        "id": "heat-it-up",
-        "status": "generated",
-        "meaning": "Yes, heat it up, please.",
-        "tones": {
-          "male": "low",
-          "female": "low"
         },
         "replies": 2
       },
@@ -2669,7 +2753,6 @@
           "id": "in-the-taxi",
           "title": "In the taxi",
           "phrases": [
-            "to-this-place",
             "use-meter",
             "go-straight",
             "turn-left-here",
@@ -2809,16 +2892,6 @@
         "id": "how-much-to-this-place",
         "status": "generated",
         "meaning": "How much to this place?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "to-this-place",
-        "status": "generated",
-        "meaning": "To this place, please.",
         "tones": {
           "male": "mid",
           "female": "mid"
@@ -4285,7 +4358,8 @@
             "help-you-carry",
             "getting-off-here",
             "there-yet",
-            "tell-me-when-there"
+            "tell-me-when-there",
+            "take-care"
           ]
         },
         {
@@ -4455,6 +4529,16 @@
         "replies": 2
       },
       {
+        "id": "take-care",
+        "status": "generated",
+        "meaning": "Have a safe trip!",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
         "id": "ticket-to-chiang-mai",
         "status": "generated",
         "meaning": "One ticket to Chiang Mai, please.",
@@ -4569,7 +4653,8 @@
             "turn-on-the-fan",
             "another-pillow",
             "gecko-in-my-room",
-            "cant-sleep"
+            "cant-sleep",
+            "slept-well"
           ]
         },
         {
@@ -4793,6 +4878,16 @@
         "tones": {
           "male": "mid",
           "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "slept-well",
+        "status": "generated",
+        "meaning": "Did you sleep well?",
+        "tones": {
+          "male": "low",
+          "female": "low"
         },
         "replies": 2
       },
@@ -5894,7 +5989,7 @@
           "male": "low",
           "female": "low"
         },
-        "replies": 2
+        "replies": 1
       },
       {
         "id": "see-you-at-seven",
@@ -6444,6 +6539,7 @@
           "phrases": [
             "im-here",
             "is-anyone-home",
+            "long-time-no-see",
             "brought-you-something",
             "this-is-my-friend",
             "lovely-home"
@@ -6529,6 +6625,16 @@
         "tones": {
           "male": "mid",
           "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "long-time-no-see",
+        "status": "generated",
+        "meaning": "Long time no see!",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
         },
         "replies": 2
       },
@@ -6924,7 +7030,7 @@
       "title": "Health and help",
       "access": "pass",
       "story": "Too much sun, too much chili. A pharmacy is still open, and you say where it hurts. You also learn what to say after an accident, or when a friend has bad news.",
-      "canSay": "You can say where it hurts, ask for medicine and ask somebody to call the police, in Thai.",
+      "canSay": "You can say where it hurts, ask for medicine and say what happened, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -6951,13 +7057,7 @@
         {
           "id": "when-it-goes-wrong",
           "title": "Trouble and bad news",
-          "phrases": [
-            "fell-off-scooter",
-            "call-the-police",
-            "lost-my-phone",
-            "leave-me-alone",
-            "sorry-for-your-loss"
-          ]
+          "phrases": ["fell-off-scooter", "lost-my-phone", "sorry-for-your-loss"]
         }
       ],
       "bestKnown": "dont-feel-well",
@@ -7103,32 +7203,12 @@
         "replies": 2
       },
       {
-        "id": "call-the-police",
-        "status": "generated",
-        "meaning": "Please call the police!",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
         "id": "lost-my-phone",
         "status": "generated",
         "meaning": "I've lost my phone.",
         "tones": {
           "male": "mid",
           "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "leave-me-alone",
-        "status": "generated",
-        "meaning": "Please leave me alone!",
-        "tones": {
-          "male": "low",
-          "female": "low"
         },
         "replies": 2
       },
@@ -7179,8 +7259,8 @@
             "get-some-water",
             "short-rest",
             "leg-hurts",
-            "come-again-on-thursday",
-            "see-you-tomorrow"
+            "see-you-tomorrow",
+            "come-again-on-thursday"
           ]
         }
       ],
@@ -7340,9 +7420,9 @@
         "replies": 2
       },
       {
-        "id": "come-again-on-thursday",
+        "id": "see-you-tomorrow",
         "status": "generated",
-        "meaning": "See you on Thursday.",
+        "meaning": "See you tomorrow.",
         "tones": {
           "male": "mid",
           "female": "mid"
@@ -7350,9 +7430,9 @@
         "replies": 2
       },
       {
-        "id": "see-you-tomorrow",
+        "id": "come-again-on-thursday",
         "status": "generated",
-        "meaning": "See you tomorrow.",
+        "meaning": "See you on Thursday.",
         "tones": {
           "male": "mid",
           "female": "mid"
@@ -7372,110 +7452,28 @@
     "isWhole": true,
     "wordSet": {
       "title": "Numbers",
-      "note": "52 is “five ten two”. In 20, two becomes yîi. One at the end becomes èt, as in 11, 21 and 31.",
       "endsOn": "bottle-of-water",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ʉ", "ɛ", "ɔ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-zero",
-        "status": "generated",
-        "meaning": "zero",
-        "isVoiced": true
-      },
-      {
-        "id": "word-half",
-        "status": "generated",
-        "meaning": "half",
-        "isVoiced": true
-      },
-      {
-        "id": "word-one",
-        "status": "generated",
-        "meaning": "one",
-        "isVoiced": true
-      },
-      {
-        "id": "word-two",
-        "status": "generated",
-        "meaning": "two",
-        "isVoiced": true
-      },
-      {
-        "id": "word-three",
-        "status": "generated",
-        "meaning": "three",
-        "isVoiced": true
-      },
-      {
-        "id": "word-four",
-        "status": "generated",
-        "meaning": "four",
-        "isVoiced": true
-      },
-      {
-        "id": "word-five",
-        "status": "generated",
-        "meaning": "five",
-        "isVoiced": true
-      },
-      {
-        "id": "word-six",
-        "status": "generated",
-        "meaning": "six",
-        "isVoiced": true
-      },
-      {
-        "id": "word-seven",
-        "status": "generated",
-        "meaning": "seven",
-        "isVoiced": true
-      },
-      {
-        "id": "word-eight",
-        "status": "generated",
-        "meaning": "eight",
-        "isVoiced": true
-      },
-      {
-        "id": "word-nine",
-        "status": "generated",
-        "meaning": "nine",
-        "isVoiced": true
-      },
-      {
-        "id": "word-ten",
-        "status": "generated",
-        "meaning": "ten",
-        "isVoiced": true
-      },
-      {
-        "id": "word-twenty",
-        "status": "generated",
-        "meaning": "twenty",
-        "isVoiced": true
-      },
-      {
-        "id": "word-hundred",
-        "status": "generated",
-        "meaning": "hundred",
-        "isVoiced": true
-      },
-      {
-        "id": "word-thousand",
-        "status": "generated",
-        "meaning": "thousand",
-        "isVoiced": true
-      },
-      {
-        "id": "word-ten-thousand",
-        "status": "generated",
-        "meaning": "ten thousand",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -7487,74 +7485,22 @@
     "isWhole": true,
     "wordSet": {
       "title": "Bigger numbers",
-      "note": "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht.",
       "endsOn": "how-much",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ʉ", "ɔ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-eleven",
-        "status": "generated",
-        "meaning": "eleven",
-        "isVoiced": true
-      },
-      {
-        "id": "word-twelve",
-        "status": "generated",
-        "meaning": "twelve",
-        "isVoiced": true
-      },
-      {
-        "id": "word-twenty-one",
-        "status": "generated",
-        "meaning": "twenty-one",
-        "isVoiced": true
-      },
-      {
-        "id": "word-thirty-five",
-        "status": "generated",
-        "meaning": "thirty-five",
-        "isVoiced": true
-      },
-      {
-        "id": "word-forty-five",
-        "status": "generated",
-        "meaning": "forty-five",
-        "isVoiced": true
-      },
-      {
-        "id": "word-sixty",
-        "status": "generated",
-        "meaning": "sixty",
-        "isVoiced": true
-      },
-      {
-        "id": "word-hundred-and-twenty",
-        "status": "generated",
-        "meaning": "a hundred and twenty",
-        "isVoiced": true
-      },
-      {
-        "id": "word-hundred-and-fifty",
-        "status": "generated",
-        "meaning": "a hundred and fifty",
-        "isVoiced": true
-      },
-      {
-        "id": "word-twelve-hundred",
-        "status": "generated",
-        "meaning": "one thousand two hundred",
-        "isVoiced": true
-      },
-      {
-        "id": "word-twelve-thousand",
-        "status": "generated",
-        "meaning": "twelve thousand",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -7566,189 +7512,41 @@
     "isWhole": true,
     "wordSet": {
       "title": "Countries",
-      "note": "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ.",
       "endsOn": "from-uk",
-      "saidWordId": "word-the-uk",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ʉ", "ɛ", "ɔ", "ə"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-the-uk",
-        "status": "generated",
-        "meaning": "the UK",
-        "isVoiced": true
-      },
-      {
-        "id": "word-the-us",
-        "status": "generated",
-        "meaning": "the US",
-        "isVoiced": true
-      },
-      {
-        "id": "word-australia",
-        "status": "generated",
-        "meaning": "Australia",
-        "isVoiced": true
-      },
-      {
-        "id": "word-canada",
-        "status": "generated",
-        "meaning": "Canada",
-        "isVoiced": true
-      },
-      {
-        "id": "word-ireland",
-        "status": "generated",
-        "meaning": "Ireland",
-        "isVoiced": true
-      },
-      {
-        "id": "word-new-zealand",
-        "status": "generated",
-        "meaning": "New Zealand",
-        "isVoiced": true
-      },
-      {
-        "id": "word-germany",
-        "status": "generated",
-        "meaning": "Germany",
-        "isVoiced": true
-      },
-      {
-        "id": "word-france",
-        "status": "generated",
-        "meaning": "France",
-        "isVoiced": true
-      },
-      {
-        "id": "word-spain",
-        "status": "generated",
-        "meaning": "Spain",
-        "isVoiced": true
-      },
-      {
-        "id": "word-italy",
-        "status": "generated",
-        "meaning": "Italy",
-        "isVoiced": true
-      },
-      {
-        "id": "word-the-netherlands",
-        "status": "generated",
-        "meaning": "the Netherlands",
-        "isVoiced": true
-      },
-      {
-        "id": "word-belgium",
-        "status": "generated",
-        "meaning": "Belgium",
-        "isVoiced": true
-      },
-      {
-        "id": "word-switzerland",
-        "status": "generated",
-        "meaning": "Switzerland",
-        "isVoiced": true
-      },
-      {
-        "id": "word-austria",
-        "status": "generated",
-        "meaning": "Austria",
-        "isVoiced": true
-      },
-      {
-        "id": "word-poland",
-        "status": "generated",
-        "meaning": "Poland",
-        "isVoiced": true
-      },
-      {
-        "id": "word-sweden",
-        "status": "generated",
-        "meaning": "Sweden",
-        "isVoiced": true
-      },
-      {
-        "id": "word-norway",
-        "status": "generated",
-        "meaning": "Norway",
-        "isVoiced": true
-      },
-      {
-        "id": "word-denmark",
-        "status": "generated",
-        "meaning": "Denmark",
-        "isVoiced": true
-      },
-      {
-        "id": "word-finland",
-        "status": "generated",
-        "meaning": "Finland",
-        "isVoiced": true
-      },
-      {
-        "id": "word-russia",
-        "status": "generated",
-        "meaning": "Russia",
-        "isVoiced": true
-      },
-      {
-        "id": "word-israel",
-        "status": "generated",
-        "meaning": "Israel",
-        "isVoiced": true
-      },
-      {
-        "id": "word-india",
-        "status": "generated",
-        "meaning": "India",
-        "isVoiced": true
-      },
-      {
-        "id": "word-china",
-        "status": "generated",
-        "meaning": "China",
-        "isVoiced": true
-      },
-      {
-        "id": "word-japan",
-        "status": "generated",
-        "meaning": "Japan",
-        "isVoiced": true
-      },
-      {
-        "id": "word-south-korea",
-        "status": "generated",
-        "meaning": "Korea",
-        "isVoiced": true
-      },
-      {
-        "id": "word-malaysia",
-        "status": "generated",
-        "meaning": "Malaysia",
-        "isVoiced": true
-      },
-      {
-        "id": "word-singapore",
-        "status": "generated",
-        "meaning": "Singapore",
-        "isVoiced": true
-      },
-      {
-        "id": "word-the-philippines",
-        "status": "generated",
-        "meaning": "the Philippines",
-        "isVoiced": true
-      },
-      {
-        "id": "word-thailand",
-        "status": "generated",
-        "meaning": "Thailand",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -7760,99 +7558,26 @@
     "isWhole": true,
     "wordSet": {
       "title": "Family",
-      "note": "Bpâa and lung also address people older than your parents. If you are not sure, say pîi.",
       "endsOn": "younger-brother",
-      "saidWordId": "word-younger-brother",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ɛ", "ɔ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-mother",
-        "status": "generated",
-        "meaning": "mother",
-        "isVoiced": true
-      },
-      {
-        "id": "word-father",
-        "status": "generated",
-        "meaning": "father",
-        "isVoiced": true
-      },
-      {
-        "id": "word-older-brother",
-        "status": "generated",
-        "meaning": "older brother",
-        "isVoiced": true
-      },
-      {
-        "id": "word-older-sister",
-        "status": "generated",
-        "meaning": "older sister",
-        "isVoiced": true
-      },
-      {
-        "id": "word-younger-brother",
-        "status": "generated",
-        "meaning": "younger brother",
-        "isVoiced": true
-      },
-      {
-        "id": "word-younger-sister",
-        "status": "generated",
-        "meaning": "younger sister",
-        "isVoiced": true
-      },
-      {
-        "id": "word-husband",
-        "status": "generated",
-        "meaning": "husband",
-        "isVoiced": true
-      },
-      {
-        "id": "word-wife",
-        "status": "generated",
-        "meaning": "wife",
-        "isVoiced": true
-      },
-      {
-        "id": "word-partner",
-        "status": "generated",
-        "meaning": "partner",
-        "isVoiced": true
-      },
-      {
-        "id": "word-child",
-        "status": "generated",
-        "meaning": "child (son or daughter)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-aunt",
-        "status": "generated",
-        "meaning": "aunt (older than your parent)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-uncle",
-        "status": "generated",
-        "meaning": "uncle (older than your parent)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-mothers-mother",
-        "status": "generated",
-        "meaning": "grandmother (mother's side)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-mothers-father",
-        "status": "generated",
-        "meaning": "grandfather (mother's side)",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -7865,90 +7590,24 @@
     "wordSet": {
       "title": "Common foods",
       "endsOn": "holy-basil-and-egg",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ʉ", "ɛ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-rice",
-        "status": "generated",
-        "meaning": "rice",
-        "isVoiced": true
-      },
-      {
-        "id": "word-sticky-rice",
-        "status": "generated",
-        "meaning": "sticky rice",
-        "isVoiced": true
-      },
-      {
-        "id": "word-noodles",
-        "status": "generated",
-        "meaning": "noodles",
-        "isVoiced": true
-      },
-      {
-        "id": "word-egg",
-        "status": "generated",
-        "meaning": "egg",
-        "isVoiced": true
-      },
-      {
-        "id": "word-pork",
-        "status": "generated",
-        "meaning": "pork",
-        "isVoiced": true
-      },
-      {
-        "id": "word-chicken",
-        "status": "generated",
-        "meaning": "chicken",
-        "isVoiced": true
-      },
-      {
-        "id": "word-beef",
-        "status": "generated",
-        "meaning": "beef",
-        "isVoiced": true
-      },
-      {
-        "id": "word-fish",
-        "status": "generated",
-        "meaning": "fish",
-        "isVoiced": true
-      },
-      {
-        "id": "word-shrimp",
-        "status": "generated",
-        "meaning": "shrimp",
-        "isVoiced": true
-      },
-      {
-        "id": "word-vegetables",
-        "status": "generated",
-        "meaning": "vegetables",
-        "isVoiced": true
-      },
-      {
-        "id": "word-curry",
-        "status": "generated",
-        "meaning": "curry",
-        "isVoiced": true
-      },
-      {
-        "id": "word-bread",
-        "status": "generated",
-        "meaning": "bread",
-        "isVoiced": true
-      },
-      {
-        "id": "word-breakfast",
-        "status": "generated",
-        "meaning": "breakfast",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -7961,73 +7620,21 @@
     "wordSet": {
       "title": "Coffee and tea",
       "endsOn": "iced-coffee",
-      "saidWordId": "word-iced",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ɛ", "ɔ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-hot",
-        "status": "generated",
-        "meaning": "hot",
-        "isVoiced": true
-      },
-      {
-        "id": "word-iced",
-        "status": "generated",
-        "meaning": "iced",
-        "isVoiced": true
-      },
-      {
-        "id": "word-blended",
-        "status": "generated",
-        "meaning": "blended",
-        "isVoiced": true
-      },
-      {
-        "id": "word-black-coffee",
-        "status": "generated",
-        "meaning": "black coffee",
-        "isVoiced": true
-      },
-      {
-        "id": "word-latte",
-        "status": "generated",
-        "meaning": "latte",
-        "isVoiced": true
-      },
-      {
-        "id": "word-thai-tea",
-        "status": "generated",
-        "meaning": "Thai tea",
-        "isVoiced": true
-      },
-      {
-        "id": "word-green-tea",
-        "status": "generated",
-        "meaning": "green tea",
-        "isVoiced": true
-      },
-      {
-        "id": "word-fresh-milk",
-        "status": "generated",
-        "meaning": "fresh milk",
-        "isVoiced": true
-      },
-      {
-        "id": "word-condensed-milk",
-        "status": "generated",
-        "meaning": "condensed milk",
-        "isVoiced": true
-      },
-      {
-        "id": "word-sugar",
-        "status": "generated",
-        "meaning": "sugar",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -8039,62 +7646,20 @@
     "isWhole": true,
     "wordSet": {
       "title": "Drinks",
-      "note": "Nám and a fruit make a drink: nám-sôm, orange juice, and nám-má-práao, coconut water.",
       "endsOn": "one-more-please",
-      "hasPreviewAudio": true,
-      "specialLetters": []
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-water",
-        "status": "generated",
-        "meaning": "water",
-        "isVoiced": true
-      },
-      {
-        "id": "word-coconut-water",
-        "status": "generated",
-        "meaning": "coconut water",
-        "isVoiced": true
-      },
-      {
-        "id": "word-orange-juice",
-        "status": "generated",
-        "meaning": "orange juice",
-        "isVoiced": true
-      },
-      {
-        "id": "word-lime-juice",
-        "status": "generated",
-        "meaning": "lime juice",
-        "isVoiced": true
-      },
-      {
-        "id": "word-soft-drink",
-        "status": "generated",
-        "meaning": "soft drink, such as cola",
-        "isVoiced": true
-      },
-      {
-        "id": "word-soda-water",
-        "status": "generated",
-        "meaning": "soda water",
-        "isVoiced": true
-      },
-      {
-        "id": "word-beer",
-        "status": "generated",
-        "meaning": "beer",
-        "isVoiced": true
-      },
-      {
-        "id": "word-wine",
-        "status": "generated",
-        "meaning": "wine",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -8107,79 +7672,22 @@
     "wordSet": {
       "title": "Fruit",
       "endsOn": "like-mango-best",
-      "saidWordId": "word-mango",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ɛ", "ɔ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-mango",
-        "status": "generated",
-        "meaning": "mango",
-        "isVoiced": true
-      },
-      {
-        "id": "word-banana",
-        "status": "generated",
-        "meaning": "banana",
-        "isVoiced": true
-      },
-      {
-        "id": "word-pineapple",
-        "status": "generated",
-        "meaning": "pineapple",
-        "isVoiced": true
-      },
-      {
-        "id": "word-watermelon",
-        "status": "generated",
-        "meaning": "watermelon",
-        "isVoiced": true
-      },
-      {
-        "id": "word-coconut",
-        "status": "generated",
-        "meaning": "coconut",
-        "isVoiced": true
-      },
-      {
-        "id": "word-papaya",
-        "status": "generated",
-        "meaning": "papaya",
-        "isVoiced": true
-      },
-      {
-        "id": "word-mangosteen",
-        "status": "generated",
-        "meaning": "mangosteen",
-        "isVoiced": true
-      },
-      {
-        "id": "word-rambutan",
-        "status": "generated",
-        "meaning": "rambutan",
-        "isVoiced": true
-      },
-      {
-        "id": "word-durian",
-        "status": "generated",
-        "meaning": "durian",
-        "isVoiced": true
-      },
-      {
-        "id": "word-guava",
-        "status": "generated",
-        "meaning": "guava",
-        "isVoiced": true
-      },
-      {
-        "id": "word-orange-fruit",
-        "status": "generated",
-        "meaning": "orange (fruit)",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -8191,75 +7699,22 @@
     "isWhole": true,
     "wordSet": {
       "title": "Colours",
-      "note": "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”.",
       "endsOn": "the-red-one",
-      "saidWordId": "word-red",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ʉ", "ɛ", "ə"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-black",
-        "status": "generated",
-        "meaning": "black",
-        "isVoiced": true
-      },
-      {
-        "id": "word-white",
-        "status": "generated",
-        "meaning": "white",
-        "isVoiced": true
-      },
-      {
-        "id": "word-red",
-        "status": "generated",
-        "meaning": "red",
-        "isVoiced": true
-      },
-      {
-        "id": "word-dark-blue",
-        "status": "generated",
-        "meaning": "dark blue",
-        "isVoiced": true
-      },
-      {
-        "id": "word-sky-blue",
-        "status": "generated",
-        "meaning": "sky blue",
-        "isVoiced": true
-      },
-      {
-        "id": "word-green",
-        "status": "generated",
-        "meaning": "green",
-        "isVoiced": true
-      },
-      {
-        "id": "word-yellow",
-        "status": "generated",
-        "meaning": "yellow",
-        "isVoiced": true
-      },
-      {
-        "id": "word-orange-colour",
-        "status": "generated",
-        "meaning": "orange (colour)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-pink",
-        "status": "generated",
-        "meaning": "pink",
-        "isVoiced": true
-      },
-      {
-        "id": "word-purple",
-        "status": "generated",
-        "meaning": "purple",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -8271,69 +7726,21 @@
     "isWhole": true,
     "wordSet": {
       "title": "Telling the time",
-      "note": "Thais count the hours in their own way, so learn each time as one phrase.",
       "endsOn": "see-you-at-seven",
-      "saidWordId": "word-seven-in-the-evening",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ʉ", "ɔ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-seven-in-the-morning",
-        "status": "generated",
-        "meaning": "seven in the morning",
-        "isVoiced": true
-      },
-      {
-        "id": "word-ten-in-the-morning",
-        "status": "generated",
-        "meaning": "ten in the morning",
-        "isVoiced": true
-      },
-      {
-        "id": "word-noon",
-        "status": "generated",
-        "meaning": "noon",
-        "isVoiced": true
-      },
-      {
-        "id": "word-one-in-the-afternoon",
-        "status": "generated",
-        "meaning": "one in the afternoon",
-        "isVoiced": true
-      },
-      {
-        "id": "word-four-in-the-afternoon",
-        "status": "generated",
-        "meaning": "four in the afternoon",
-        "isVoiced": true
-      },
-      {
-        "id": "word-seven-in-the-evening",
-        "status": "generated",
-        "meaning": "seven in the evening",
-        "isVoiced": true
-      },
-      {
-        "id": "word-eight-in-the-evening",
-        "status": "generated",
-        "meaning": "eight in the evening",
-        "isVoiced": true
-      },
-      {
-        "id": "word-half-past-eight-in-the-evening",
-        "status": "generated",
-        "meaning": "half past eight in the evening",
-        "isVoiced": true
-      },
-      {
-        "id": "word-midnight",
-        "status": "generated",
-        "meaning": "midnight",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -8345,99 +7752,26 @@
     "isWhole": true,
     "wordSet": {
       "title": "Days and weeks",
-      "note": "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt.",
       "endsOn": "cant-go-today",
-      "saidWordId": "word-today",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ʉ", "ɔ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-monday",
-        "status": "generated",
-        "meaning": "Monday",
-        "isVoiced": true
-      },
-      {
-        "id": "word-tuesday",
-        "status": "generated",
-        "meaning": "Tuesday",
-        "isVoiced": true
-      },
-      {
-        "id": "word-wednesday",
-        "status": "generated",
-        "meaning": "Wednesday",
-        "isVoiced": true
-      },
-      {
-        "id": "word-thursday",
-        "status": "generated",
-        "meaning": "Thursday",
-        "isVoiced": true
-      },
-      {
-        "id": "word-friday",
-        "status": "generated",
-        "meaning": "Friday",
-        "isVoiced": true
-      },
-      {
-        "id": "word-saturday",
-        "status": "generated",
-        "meaning": "Saturday",
-        "isVoiced": true
-      },
-      {
-        "id": "word-sunday",
-        "status": "generated",
-        "meaning": "Sunday",
-        "isVoiced": true
-      },
-      {
-        "id": "word-today",
-        "status": "generated",
-        "meaning": "today",
-        "isVoiced": true
-      },
-      {
-        "id": "word-tomorrow",
-        "status": "generated",
-        "meaning": "tomorrow",
-        "isVoiced": true
-      },
-      {
-        "id": "word-yesterday",
-        "status": "generated",
-        "meaning": "yesterday",
-        "isVoiced": true
-      },
-      {
-        "id": "word-weekend",
-        "status": "generated",
-        "meaning": "weekend",
-        "isVoiced": true
-      },
-      {
-        "id": "word-this-week",
-        "status": "generated",
-        "meaning": "this week",
-        "isVoiced": true
-      },
-      {
-        "id": "word-next-week",
-        "status": "generated",
-        "meaning": "next week",
-        "isVoiced": true
-      },
-      {
-        "id": "word-next-month",
-        "status": "generated",
-        "meaning": "next month",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -8449,68 +7783,21 @@
     "isWhole": true,
     "wordSet": {
       "title": "Question words",
-      "note": "The question word often stands at the end. After “how many”, add a counting word.",
       "endsOn": "where-toilet",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ʉ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-what",
-        "status": "generated",
-        "meaning": "what",
-        "isVoiced": true
-      },
-      {
-        "id": "word-where",
-        "status": "generated",
-        "meaning": "where",
-        "isVoiced": true
-      },
-      {
-        "id": "word-when",
-        "status": "generated",
-        "meaning": "when",
-        "isVoiced": true
-      },
-      {
-        "id": "word-who",
-        "status": "generated",
-        "meaning": "who",
-        "isVoiced": true
-      },
-      {
-        "id": "word-why-question",
-        "status": "generated",
-        "meaning": "why",
-        "isVoiced": true
-      },
-      {
-        "id": "word-how",
-        "status": "generated",
-        "meaning": "how",
-        "isVoiced": true
-      },
-      {
-        "id": "word-how-much",
-        "status": "generated",
-        "meaning": "how much",
-        "isVoiced": true
-      },
-      {
-        "id": "word-how-many",
-        "status": "generated",
-        "meaning": "how many (before a counting word)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-which-one",
-        "status": "generated",
-        "meaning": "which one",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -8522,51 +7809,11 @@
     "isWhole": true,
     "wordSet": {
       "title": "Joining words",
-      "note": "Between two things, such as rice and egg, people usually say gàp.",
       "endsOn": "because-its-fun",
-      "saidWordId": "word-because",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ʉ", "ɛ", "ɔ"]
+      "voiced": ["generated", "generated", "generated", "generated", "generated", "generated"]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-and",
-        "status": "generated",
-        "meaning": "and",
-        "isVoiced": true
-      },
-      {
-        "id": "word-or",
-        "status": "generated",
-        "meaning": "or",
-        "isVoiced": true
-      },
-      {
-        "id": "word-but",
-        "status": "generated",
-        "meaning": "but",
-        "isVoiced": true
-      },
-      {
-        "id": "word-because",
-        "status": "generated",
-        "meaning": "because",
-        "isVoiced": true
-      },
-      {
-        "id": "word-with-someone",
-        "status": "generated",
-        "meaning": "with; and (between two things)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-then-after-that",
-        "status": "generated",
-        "meaning": "and then; and also",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -8578,99 +7825,26 @@
     "isWhole": true,
     "wordSet": {
       "title": "Useful verbs: have, want, can",
-      "note": "Can goes after the verb: pûut dâai, can speak. Want to goes before it: yàak bpai, want to go.",
       "endsOn": "can-you-do-it",
-      "saidWordId": "word-do-can",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ɔ", "ə"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-do-have",
-        "status": "generated",
-        "meaning": "have",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-want",
-        "status": "generated",
-        "meaning": "want to",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-take",
-        "status": "generated",
-        "meaning": "take, want (a thing)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-like",
-        "status": "generated",
-        "meaning": "like",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-can",
-        "status": "generated",
-        "meaning": "can",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-make",
-        "status": "generated",
-        "meaning": "do, make",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-look",
-        "status": "generated",
-        "meaning": "look, watch",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-live",
-        "status": "generated",
-        "meaning": "be at, live",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-love",
-        "status": "generated",
-        "meaning": "love",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-give",
-        "status": "generated",
-        "meaning": "give",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-help",
-        "status": "generated",
-        "meaning": "help",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-use",
-        "status": "generated",
-        "meaning": "use",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-open",
-        "status": "generated",
-        "meaning": "open, turn on",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-close",
-        "status": "generated",
-        "meaning": "close, turn off",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -8682,78 +7856,27 @@
     "isWhole": true,
     "wordSet": {
       "title": "Go, eat, sleep, buy",
-      "note": "A Thai verb never changes. For drinks, people often say gin too.",
       "endsOn": "out-for-walk",
-      "saidWordId": "word-do-walk",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ʉ", "ɔ", "ə"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
     "words": [
       {
-        "id": "word-do-go",
-        "status": "generated",
-        "meaning": "go",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-come",
-        "status": "generated",
-        "meaning": "come",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-eat",
-        "status": "generated",
-        "meaning": "eat",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-drink",
-        "status": "generated",
-        "meaning": "drink",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-buy",
-        "status": "generated",
-        "meaning": "buy",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-sit",
-        "status": "generated",
-        "meaning": "sit",
-        "isVoiced": true
-      },
-      {
         "id": "word-do-walk",
         "status": "generated",
         "meaning": "walk",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-sleep",
-        "status": "generated",
-        "meaning": "sleep",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-wake-up",
-        "status": "generated",
-        "meaning": "wake up",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-work",
-        "status": "generated",
-        "meaning": "work",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-wait",
-        "status": "generated",
-        "meaning": "wait",
         "isVoiced": true
       }
     ],
@@ -8769,85 +7892,23 @@
     "wordSet": {
       "title": "Verbs for speaking and thinking",
       "endsOn": "ive-forgotten",
-      "saidWordId": "word-do-forget",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ʉ", "ɔ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-do-know",
-        "status": "generated",
-        "meaning": "know (a fact)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-speak",
-        "status": "generated",
-        "meaning": "speak",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-think",
-        "status": "generated",
-        "meaning": "think",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-understand",
-        "status": "generated",
-        "meaning": "understand",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-remember",
-        "status": "generated",
-        "meaning": "remember",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-forget",
-        "status": "generated",
-        "meaning": "forget",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-ask",
-        "status": "generated",
-        "meaning": "ask",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-answer",
-        "status": "generated",
-        "meaning": "answer",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-tell",
-        "status": "generated",
-        "meaning": "tell",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-listen",
-        "status": "generated",
-        "meaning": "listen",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-read",
-        "status": "generated",
-        "meaning": "read",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-write",
-        "status": "generated",
-        "meaning": "write",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -8859,69 +7920,21 @@
     "isWhole": true,
     "wordSet": {
       "title": "Counting people, plates, bottles",
-      "note": "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets.",
       "endsOn": "bottle-of-water",
-      "saidWordId": "word-count-bottles",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ɛ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-count-people",
-        "status": "generated",
-        "meaning": "person (for counting)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-count-things",
-        "status": "generated",
-        "meaning": "thing (for counting)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-count-glasses",
-        "status": "generated",
-        "meaning": "glass (of a drink)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-count-bottles",
-        "status": "generated",
-        "meaning": "bottle (of a drink)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-count-plates",
-        "status": "generated",
-        "meaning": "plate (of food)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-count-tickets",
-        "status": "generated",
-        "meaning": "ticket or bag (for counting)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-count-pieces",
-        "status": "generated",
-        "meaning": "piece (of something cut)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-count-times",
-        "status": "generated",
-        "meaning": "time (once, twice)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-count-kilos",
-        "status": "generated",
-        "meaning": "kilo (of fruit)",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -8934,84 +7947,23 @@
     "wordSet": {
       "title": "Transport",
       "endsOn": "which-bus-old-town",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ʉ", "ɛ", "ɔ", "ə"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-taxi",
-        "status": "generated",
-        "meaning": "taxi",
-        "isVoiced": true
-      },
-      {
-        "id": "word-tuk-tuk",
-        "status": "generated",
-        "meaning": "tuk-tuk",
-        "isVoiced": true
-      },
-      {
-        "id": "word-motorbike-taxi",
-        "status": "generated",
-        "meaning": "motorbike taxi",
-        "isVoiced": true
-      },
-      {
-        "id": "word-songthaew",
-        "status": "generated",
-        "meaning": "shared pickup truck",
-        "isVoiced": true
-      },
-      {
-        "id": "word-bus",
-        "status": "generated",
-        "meaning": "bus",
-        "isVoiced": true
-      },
-      {
-        "id": "word-van",
-        "status": "generated",
-        "meaning": "van",
-        "isVoiced": true
-      },
-      {
-        "id": "word-train",
-        "status": "generated",
-        "meaning": "train",
-        "isVoiced": true
-      },
-      {
-        "id": "word-skytrain",
-        "status": "generated",
-        "meaning": "skytrain",
-        "isVoiced": true
-      },
-      {
-        "id": "word-boat",
-        "status": "generated",
-        "meaning": "boat",
-        "isVoiced": true
-      },
-      {
-        "id": "word-plane",
-        "status": "generated",
-        "meaning": "plane",
-        "isVoiced": true
-      },
-      {
-        "id": "word-car",
-        "status": "generated",
-        "meaning": "car",
-        "isVoiced": true
-      },
-      {
-        "id": "word-bicycle",
-        "status": "generated",
-        "meaning": "bicycle",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -9024,109 +7976,27 @@
     "wordSet": {
       "title": "Places in town",
       "endsOn": "where-bus-stop",
-      "saidWordId": "word-bus-stop",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ɛ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-market",
-        "status": "generated",
-        "meaning": "market",
-        "isVoiced": true
-      },
-      {
-        "id": "word-temple",
-        "status": "generated",
-        "meaning": "temple",
-        "isVoiced": true
-      },
-      {
-        "id": "word-restaurant",
-        "status": "generated",
-        "meaning": "restaurant",
-        "isVoiced": true
-      },
-      {
-        "id": "word-shop",
-        "status": "generated",
-        "meaning": "shop",
-        "isVoiced": true
-      },
-      {
-        "id": "word-bank",
-        "status": "generated",
-        "meaning": "bank",
-        "isVoiced": true
-      },
-      {
-        "id": "word-post-office",
-        "status": "generated",
-        "meaning": "post office",
-        "isVoiced": true
-      },
-      {
-        "id": "word-school",
-        "status": "generated",
-        "meaning": "school",
-        "isVoiced": true
-      },
-      {
-        "id": "word-hotel",
-        "status": "generated",
-        "meaning": "hotel",
-        "isVoiced": true
-      },
-      {
-        "id": "word-airport",
-        "status": "generated",
-        "meaning": "airport",
-        "isVoiced": true
-      },
-      {
-        "id": "word-train-station",
-        "status": "generated",
-        "meaning": "train station",
-        "isVoiced": true
-      },
-      {
-        "id": "word-bus-stop",
-        "status": "generated",
-        "meaning": "bus stop",
-        "isVoiced": true
-      },
-      {
-        "id": "word-beach",
-        "status": "generated",
-        "meaning": "beach",
-        "isVoiced": true
-      },
-      {
-        "id": "word-pharmacy",
-        "status": "generated",
-        "meaning": "pharmacy",
-        "isVoiced": true
-      },
-      {
-        "id": "word-hospital",
-        "status": "generated",
-        "meaning": "hospital",
-        "isVoiced": true
-      },
-      {
-        "id": "word-police-station",
-        "status": "generated",
-        "meaning": "police station",
-        "isVoiced": true
-      },
-      {
-        "id": "word-park",
-        "status": "generated",
-        "meaning": "park",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -9139,85 +8009,23 @@
     "wordSet": {
       "title": "Where things are",
       "endsOn": "turn-left-up-ahead",
-      "saidWordId": "word-left-side",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ɔ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-here",
-        "status": "generated",
-        "meaning": "here (this exact spot)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-over-there",
-        "status": "generated",
-        "meaning": "over there",
-        "isVoiced": true
-      },
-      {
-        "id": "word-left-side",
-        "status": "generated",
-        "meaning": "left",
-        "isVoiced": true
-      },
-      {
-        "id": "word-right-side",
-        "status": "generated",
-        "meaning": "right",
-        "isVoiced": true
-      },
-      {
-        "id": "word-in-front",
-        "status": "generated",
-        "meaning": "in front; up ahead",
-        "isVoiced": true
-      },
-      {
-        "id": "word-behind",
-        "status": "generated",
-        "meaning": "behind",
-        "isVoiced": true
-      },
-      {
-        "id": "word-next-to",
-        "status": "generated",
-        "meaning": "next to",
-        "isVoiced": true
-      },
-      {
-        "id": "word-opposite",
-        "status": "generated",
-        "meaning": "opposite",
-        "isVoiced": true
-      },
-      {
-        "id": "word-inside",
-        "status": "generated",
-        "meaning": "inside",
-        "isVoiced": true
-      },
-      {
-        "id": "word-outside",
-        "status": "generated",
-        "meaning": "outside",
-        "isVoiced": true
-      },
-      {
-        "id": "word-upstairs",
-        "status": "generated",
-        "meaning": "upstairs",
-        "isVoiced": true
-      },
-      {
-        "id": "word-downstairs",
-        "status": "generated",
-        "meaning": "downstairs",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -9230,73 +8038,21 @@
     "wordSet": {
       "title": "Toiletries and small things",
       "endsOn": "have-sunscreen",
-      "saidWordId": "word-sunscreen",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ɛ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-soap",
-        "status": "generated",
-        "meaning": "soap",
-        "isVoiced": true
-      },
-      {
-        "id": "word-shampoo",
-        "status": "generated",
-        "meaning": "shampoo",
-        "isVoiced": true
-      },
-      {
-        "id": "word-toothpaste",
-        "status": "generated",
-        "meaning": "toothpaste",
-        "isVoiced": true
-      },
-      {
-        "id": "word-toothbrush",
-        "status": "generated",
-        "meaning": "toothbrush",
-        "isVoiced": true
-      },
-      {
-        "id": "word-tissues",
-        "status": "generated",
-        "meaning": "tissues",
-        "isVoiced": true
-      },
-      {
-        "id": "word-sunscreen",
-        "status": "generated",
-        "meaning": "sunscreen",
-        "isVoiced": true
-      },
-      {
-        "id": "word-umbrella",
-        "status": "generated",
-        "meaning": "umbrella",
-        "isVoiced": true
-      },
-      {
-        "id": "word-battery",
-        "status": "generated",
-        "meaning": "battery (such as AA)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-charger",
-        "status": "generated",
-        "meaning": "charger",
-        "isVoiced": true
-      },
-      {
-        "id": "word-sim-card",
-        "status": "generated",
-        "meaning": "SIM card",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -9308,75 +8064,22 @@
     "isWhole": true,
     "wordSet": {
       "title": "Size, weight, age and speed",
-      "note": "Say mâi in front to make the opposite: mâi yài, not big.",
       "endsOn": "have-a-bigger-one",
-      "saidWordId": "word-big",
-      "hasPreviewAudio": true,
-      "specialLetters": []
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-big",
-        "status": "generated",
-        "meaning": "big",
-        "isVoiced": true
-      },
-      {
-        "id": "word-small",
-        "status": "generated",
-        "meaning": "small",
-        "isVoiced": true
-      },
-      {
-        "id": "word-long-length",
-        "status": "generated",
-        "meaning": "long",
-        "isVoiced": true
-      },
-      {
-        "id": "word-short-length",
-        "status": "generated",
-        "meaning": "short (length, not height)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-heavy",
-        "status": "generated",
-        "meaning": "heavy",
-        "isVoiced": true
-      },
-      {
-        "id": "word-light-weight",
-        "status": "generated",
-        "meaning": "light (not heavy)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-new",
-        "status": "generated",
-        "meaning": "new",
-        "isVoiced": true
-      },
-      {
-        "id": "word-old-things",
-        "status": "generated",
-        "meaning": "old (things, not people)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-fast",
-        "status": "generated",
-        "meaning": "fast",
-        "isVoiced": true
-      },
-      {
-        "id": "word-slow",
-        "status": "generated",
-        "meaning": "slow",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -9387,64 +8090,21 @@
     "spotCheck": null,
     "isWhole": true,
     "wordSet": {
-      "title": "What things are like",
-      "note": "For something that is only a little bad, people say mâi-kɔ̂i dii, not very good.",
+      "title": "Good, easy, clean, open",
       "endsOn": "its-easy",
-      "saidWordId": "word-easy",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ə"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-good",
-        "status": "generated",
-        "meaning": "good",
-        "isVoiced": true
-      },
-      {
-        "id": "word-bad",
-        "status": "generated",
-        "meaning": "bad",
-        "isVoiced": true
-      },
-      {
-        "id": "word-easy",
-        "status": "generated",
-        "meaning": "easy",
-        "isVoiced": true
-      },
-      {
-        "id": "word-difficult",
-        "status": "generated",
-        "meaning": "difficult",
-        "isVoiced": true
-      },
-      {
-        "id": "word-clean",
-        "status": "generated",
-        "meaning": "clean",
-        "isVoiced": true
-      },
-      {
-        "id": "word-dirty",
-        "status": "generated",
-        "meaning": "dirty",
-        "isVoiced": true
-      },
-      {
-        "id": "word-open-now",
-        "status": "generated",
-        "meaning": "open",
-        "isVoiced": true
-      },
-      {
-        "id": "word-closed-now",
-        "status": "generated",
-        "meaning": "closed",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -9457,85 +8117,23 @@
     "wordSet": {
       "title": "In your room",
       "endsOn": "a-towel",
-      "saidWordId": "word-towel",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ɛ", "ɔ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-bed",
-        "status": "generated",
-        "meaning": "bed",
-        "isVoiced": true
-      },
-      {
-        "id": "word-pillow",
-        "status": "generated",
-        "meaning": "pillow",
-        "isVoiced": true
-      },
-      {
-        "id": "word-towel",
-        "status": "generated",
-        "meaning": "towel",
-        "isVoiced": true
-      },
-      {
-        "id": "word-table",
-        "status": "generated",
-        "meaning": "table",
-        "isVoiced": true
-      },
-      {
-        "id": "word-chair",
-        "status": "generated",
-        "meaning": "chair",
-        "isVoiced": true
-      },
-      {
-        "id": "word-door",
-        "status": "generated",
-        "meaning": "door",
-        "isVoiced": true
-      },
-      {
-        "id": "word-window",
-        "status": "generated",
-        "meaning": "window",
-        "isVoiced": true
-      },
-      {
-        "id": "word-lamp",
-        "status": "generated",
-        "meaning": "light (lamp)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-fan",
-        "status": "generated",
-        "meaning": "fan",
-        "isVoiced": true
-      },
-      {
-        "id": "word-air-conditioner",
-        "status": "generated",
-        "meaning": "air conditioner",
-        "isVoiced": true
-      },
-      {
-        "id": "word-fridge",
-        "status": "generated",
-        "meaning": "fridge",
-        "isVoiced": true
-      },
-      {
-        "id": "word-key",
-        "status": "generated",
-        "meaning": "key",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -9548,79 +8146,22 @@
     "wordSet": {
       "title": "When and how often",
       "endsOn": "not-yet-hungry",
-      "saidWordId": "word-not-yet-word",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ɛ", "ɔ", "ə"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-now",
-        "status": "generated",
-        "meaning": "now",
-        "isVoiced": true
-      },
-      {
-        "id": "word-soon-word",
-        "status": "generated",
-        "meaning": "in a moment",
-        "isVoiced": true
-      },
-      {
-        "id": "word-before-word",
-        "status": "generated",
-        "meaning": "before, first",
-        "isVoiced": true
-      },
-      {
-        "id": "word-after-word",
-        "status": "generated",
-        "meaning": "after",
-        "isVoiced": true
-      },
-      {
-        "id": "word-always",
-        "status": "generated",
-        "meaning": "always, all the time",
-        "isVoiced": true
-      },
-      {
-        "id": "word-often",
-        "status": "generated",
-        "meaning": "often",
-        "isVoiced": true
-      },
-      {
-        "id": "word-sometimes",
-        "status": "generated",
-        "meaning": "sometimes",
-        "isVoiced": true
-      },
-      {
-        "id": "word-never",
-        "status": "generated",
-        "meaning": "never (up to now)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-again",
-        "status": "generated",
-        "meaning": "again, one more",
-        "isVoiced": true
-      },
-      {
-        "id": "word-already-word",
-        "status": "generated",
-        "meaning": "already",
-        "isVoiced": true
-      },
-      {
-        "id": "word-not-yet-word",
-        "status": "generated",
-        "meaning": "not yet",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -9633,85 +8174,23 @@
     "wordSet": {
       "title": "Feelings",
       "endsOn": "im-sleepy",
-      "saidWordId": "word-sleepy",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ʉ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-happy",
-        "status": "generated",
-        "meaning": "happy, glad",
-        "isVoiced": true
-      },
-      {
-        "id": "word-sad",
-        "status": "generated",
-        "meaning": "sad",
-        "isVoiced": true
-      },
-      {
-        "id": "word-tired",
-        "status": "generated",
-        "meaning": "tired",
-        "isVoiced": true
-      },
-      {
-        "id": "word-sleepy",
-        "status": "generated",
-        "meaning": "sleepy",
-        "isVoiced": true
-      },
-      {
-        "id": "word-bored",
-        "status": "generated",
-        "meaning": "bored",
-        "isVoiced": true
-      },
-      {
-        "id": "word-angry",
-        "status": "generated",
-        "meaning": "angry",
-        "isVoiced": true
-      },
-      {
-        "id": "word-afraid",
-        "status": "generated",
-        "meaning": "afraid",
-        "isVoiced": true
-      },
-      {
-        "id": "word-worried",
-        "status": "generated",
-        "meaning": "worried (about a problem)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-excited",
-        "status": "generated",
-        "meaning": "excited, nervous",
-        "isVoiced": true
-      },
-      {
-        "id": "word-hungry",
-        "status": "generated",
-        "meaning": "hungry",
-        "isVoiced": true
-      },
-      {
-        "id": "word-thirsty",
-        "status": "generated",
-        "meaning": "thirsty",
-        "isVoiced": true
-      },
-      {
-        "id": "word-full",
-        "status": "generated",
-        "meaning": "full (after eating)",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -9724,79 +8203,22 @@
     "wordSet": {
       "title": "Free-time activities",
       "endsOn": "like-cooking",
-      "saidWordId": "word-cooking",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ʉ", "ɔ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-cooking",
-        "status": "generated",
-        "meaning": "cook",
-        "isVoiced": true
-      },
-      {
-        "id": "word-reading",
-        "status": "generated",
-        "meaning": "read",
-        "isVoiced": true
-      },
-      {
-        "id": "word-swim",
-        "status": "generated",
-        "meaning": "swim",
-        "isVoiced": true
-      },
-      {
-        "id": "word-run",
-        "status": "generated",
-        "meaning": "run",
-        "isVoiced": true
-      },
-      {
-        "id": "word-football",
-        "status": "generated",
-        "meaning": "play football",
-        "isVoiced": true
-      },
-      {
-        "id": "word-watching-films",
-        "status": "generated",
-        "meaning": "watch a film",
-        "isVoiced": true
-      },
-      {
-        "id": "word-listening-to-music",
-        "status": "generated",
-        "meaning": "listen to music",
-        "isVoiced": true
-      },
-      {
-        "id": "word-taking-photos",
-        "status": "generated",
-        "meaning": "take photos",
-        "isVoiced": true
-      },
-      {
-        "id": "word-travel",
-        "status": "generated",
-        "meaning": "go out, go on a trip",
-        "isVoiced": true
-      },
-      {
-        "id": "word-sing",
-        "status": "generated",
-        "meaning": "sing",
-        "isVoiced": true
-      },
-      {
-        "id": "word-yoga",
-        "status": "generated",
-        "meaning": "do yoga",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -9808,56 +8230,19 @@
     "isWhole": true,
     "wordSet": {
       "title": "I, you, we",
-      "note": "Thai often leaves out “I” and “you”. Not sure of an adult's age? Say pîi, not bpâa or lung.",
       "endsOn": "what-to-call-you",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ɔ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-i",
-        "status": "generated",
-        "meaning": "I",
-        "isVoiced": true
-      },
-      {
-        "id": "word-we",
-        "status": "generated",
-        "meaning": "we",
-        "isVoiced": true
-      },
-      {
-        "id": "word-you-older",
-        "status": "generated",
-        "meaning": "you (to somebody a little older)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-you-younger",
-        "status": "generated",
-        "meaning": "you (to somebody younger)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-you-older-man",
-        "status": "generated",
-        "meaning": "you (to a man about your parents' age)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-you-older-woman",
-        "status": "generated",
-        "meaning": "you (to a woman about your parents' age)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-he-she-they",
-        "status": "generated",
-        "meaning": "he, she, they",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -9869,63 +8254,20 @@
     "isWhole": true,
     "wordSet": {
       "title": "People",
-      "note": "You will often hear fà-ràng for a Westerner. It is casual, and usually not meant to be rude.",
       "endsOn": "this-is-my-friend",
-      "saidWordId": "word-friend",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ʉ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-friend",
-        "status": "generated",
-        "meaning": "friend",
-        "isVoiced": true
-      },
-      {
-        "id": "word-man",
-        "status": "generated",
-        "meaning": "man",
-        "isVoiced": true
-      },
-      {
-        "id": "word-woman",
-        "status": "generated",
-        "meaning": "woman",
-        "isVoiced": true
-      },
-      {
-        "id": "word-child-young-person",
-        "status": "generated",
-        "meaning": "child",
-        "isVoiced": true
-      },
-      {
-        "id": "word-foreigner",
-        "status": "generated",
-        "meaning": "foreigner",
-        "isVoiced": true
-      },
-      {
-        "id": "word-neighbour",
-        "status": "generated",
-        "meaning": "neighbour",
-        "isVoiced": true
-      },
-      {
-        "id": "word-boss",
-        "status": "generated",
-        "meaning": "boss",
-        "isVoiced": true
-      },
-      {
-        "id": "word-everyone",
-        "status": "generated",
-        "meaning": "everyone",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -9937,68 +8279,21 @@
     "isWhole": false,
     "wordSet": {
       "title": "Animals",
-      "note": "To count animals, say the animal, the number, then dtua. Two dogs are mǎa sɔ̌ɔng dtua.",
       "endsOn": "so-cute",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ɛ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-dog",
-        "status": "generated",
-        "meaning": "dog",
-        "isVoiced": true
-      },
-      {
-        "id": "word-cat",
-        "status": "generated",
-        "meaning": "cat",
-        "isVoiced": true
-      },
-      {
-        "id": "word-mosquito",
-        "status": "generated",
-        "meaning": "mosquito",
-        "isVoiced": true
-      },
-      {
-        "id": "word-ant",
-        "status": "generated",
-        "meaning": "ant",
-        "isVoiced": true
-      },
-      {
-        "id": "word-cockroach",
-        "status": "generated",
-        "meaning": "cockroach",
-        "isVoiced": true
-      },
-      {
-        "id": "word-gecko",
-        "status": "generated",
-        "meaning": "gecko (a small one on the wall)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-snake",
-        "status": "generated",
-        "meaning": "snake",
-        "isVoiced": true
-      },
-      {
-        "id": "word-monkey",
-        "status": "generated",
-        "meaning": "monkey",
-        "isVoiced": true
-      },
-      {
-        "id": "word-elephant",
-        "status": "generated",
-        "meaning": "elephant",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -10010,87 +8305,24 @@
     "isWhole": true,
     "wordSet": {
       "title": "Weather and nature",
-      "note": "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao.",
       "endsOn": "its-raining",
-      "saidWordId": "word-rain",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ɛ", "ɔ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-hot-weather",
-        "status": "generated",
-        "meaning": "hot",
-        "isVoiced": true
-      },
-      {
-        "id": "word-cold-weather",
-        "status": "generated",
-        "meaning": "cold (weather)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-rain",
-        "status": "generated",
-        "meaning": "rain",
-        "isVoiced": true
-      },
-      {
-        "id": "word-sun",
-        "status": "generated",
-        "meaning": "sun",
-        "isVoiced": true
-      },
-      {
-        "id": "word-wind",
-        "status": "generated",
-        "meaning": "wind",
-        "isVoiced": true
-      },
-      {
-        "id": "word-sea",
-        "status": "generated",
-        "meaning": "sea",
-        "isVoiced": true
-      },
-      {
-        "id": "word-tree",
-        "status": "generated",
-        "meaning": "tree",
-        "isVoiced": true
-      },
-      {
-        "id": "word-island",
-        "status": "generated",
-        "meaning": "island",
-        "isVoiced": true
-      },
-      {
-        "id": "word-mountain",
-        "status": "generated",
-        "meaning": "mountain",
-        "isVoiced": true
-      },
-      {
-        "id": "word-river",
-        "status": "generated",
-        "meaning": "river",
-        "isVoiced": true
-      },
-      {
-        "id": "word-waterfall",
-        "status": "generated",
-        "meaning": "waterfall",
-        "isVoiced": true
-      },
-      {
-        "id": "word-flower",
-        "status": "generated",
-        "meaning": "flower",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -10103,73 +8335,21 @@
     "wordSet": {
       "title": "Clothes",
       "endsOn": "try-this-shirt",
-      "saidWordId": "word-shirt",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ʉ", "ɛ", "ɔ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-shirt",
-        "status": "generated",
-        "meaning": "shirt",
-        "isVoiced": true
-      },
-      {
-        "id": "word-trousers",
-        "status": "generated",
-        "meaning": "trousers",
-        "isVoiced": true
-      },
-      {
-        "id": "word-skirt",
-        "status": "generated",
-        "meaning": "skirt",
-        "isVoiced": true
-      },
-      {
-        "id": "word-dress",
-        "status": "generated",
-        "meaning": "dress",
-        "isVoiced": true
-      },
-      {
-        "id": "word-shoes",
-        "status": "generated",
-        "meaning": "shoes",
-        "isVoiced": true
-      },
-      {
-        "id": "word-sandals",
-        "status": "generated",
-        "meaning": "sandals",
-        "isVoiced": true
-      },
-      {
-        "id": "word-hat",
-        "status": "generated",
-        "meaning": "hat",
-        "isVoiced": true
-      },
-      {
-        "id": "word-bag-to-carry",
-        "status": "generated",
-        "meaning": "bag",
-        "isVoiced": true
-      },
-      {
-        "id": "word-belt",
-        "status": "generated",
-        "meaning": "belt",
-        "isVoiced": true
-      },
-      {
-        "id": "word-swimsuit",
-        "status": "generated",
-        "meaning": "swimsuit",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -10181,63 +8361,20 @@
     "isWhole": true,
     "wordSet": {
       "title": "Tastes",
-      "note": "Delicious is always praise. To the cook, some of the others can sound like a complaint.",
       "endsOn": "too-spicy",
-      "saidWordId": "word-spicy",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ʉ", "ɔ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-spicy",
-        "status": "generated",
-        "meaning": "spicy",
-        "isVoiced": true
-      },
-      {
-        "id": "word-sweet",
-        "status": "generated",
-        "meaning": "sweet",
-        "isVoiced": true
-      },
-      {
-        "id": "word-sour",
-        "status": "generated",
-        "meaning": "sour",
-        "isVoiced": true
-      },
-      {
-        "id": "word-salty",
-        "status": "generated",
-        "meaning": "salty",
-        "isVoiced": true
-      },
-      {
-        "id": "word-bitter",
-        "status": "generated",
-        "meaning": "bitter",
-        "isVoiced": true
-      },
-      {
-        "id": "word-bland",
-        "status": "generated",
-        "meaning": "bland",
-        "isVoiced": true
-      },
-      {
-        "id": "word-oily",
-        "status": "generated",
-        "meaning": "oily, rich",
-        "isVoiced": true
-      },
-      {
-        "id": "word-tasty",
-        "status": "generated",
-        "meaning": "delicious",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -10250,79 +8387,22 @@
     "wordSet": {
       "title": "Thai dishes",
       "endsOn": "one-pad-thai",
-      "saidWordId": "word-pad-thai",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ɛ", "ɔ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-pad-thai",
-        "status": "generated",
-        "meaning": "pad thai",
-        "isVoiced": true
-      },
-      {
-        "id": "word-papaya-salad",
-        "status": "generated",
-        "meaning": "papaya salad",
-        "isVoiced": true
-      },
-      {
-        "id": "word-green-curry",
-        "status": "generated",
-        "meaning": "green curry",
-        "isVoiced": true
-      },
-      {
-        "id": "word-tom-yum",
-        "status": "generated",
-        "meaning": "tom yum",
-        "isVoiced": true
-      },
-      {
-        "id": "word-fried-rice",
-        "status": "generated",
-        "meaning": "fried rice",
-        "isVoiced": true
-      },
-      {
-        "id": "word-khao-soi",
-        "status": "generated",
-        "meaning": "khao soi",
-        "isVoiced": true
-      },
-      {
-        "id": "word-massaman-curry",
-        "status": "generated",
-        "meaning": "massaman curry",
-        "isVoiced": true
-      },
-      {
-        "id": "word-grilled-chicken",
-        "status": "generated",
-        "meaning": "grilled chicken",
-        "isVoiced": true
-      },
-      {
-        "id": "word-omelette",
-        "status": "generated",
-        "meaning": "omelette",
-        "isVoiced": true
-      },
-      {
-        "id": "word-mango-sticky-rice",
-        "status": "generated",
-        "meaning": "mango sticky rice",
-        "isVoiced": true
-      },
-      {
-        "id": "word-satay",
-        "status": "generated",
-        "meaning": "satay",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -10334,63 +8414,20 @@
     "isWhole": true,
     "wordSet": {
       "title": "On the table",
-      "note": "People eat rice with a spoon and a fork. A large bowl for noodles is chaam.",
       "endsOn": "less-ice",
-      "saidWordId": "word-ice",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ɛ", "ɔ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-spoon",
-        "status": "generated",
-        "meaning": "spoon",
-        "isVoiced": true
-      },
-      {
-        "id": "word-fork",
-        "status": "generated",
-        "meaning": "fork",
-        "isVoiced": true
-      },
-      {
-        "id": "word-chopsticks",
-        "status": "generated",
-        "meaning": "chopsticks",
-        "isVoiced": true
-      },
-      {
-        "id": "word-knife",
-        "status": "generated",
-        "meaning": "knife",
-        "isVoiced": true
-      },
-      {
-        "id": "word-bowl",
-        "status": "generated",
-        "meaning": "small bowl",
-        "isVoiced": true
-      },
-      {
-        "id": "word-straw",
-        "status": "generated",
-        "meaning": "straw",
-        "isVoiced": true
-      },
-      {
-        "id": "word-fish-sauce",
-        "status": "generated",
-        "meaning": "fish sauce",
-        "isVoiced": true
-      },
-      {
-        "id": "word-ice",
-        "status": "generated",
-        "meaning": "ice",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -10402,87 +8439,24 @@
     "isWhole": true,
     "wordSet": {
       "title": "Jobs",
-      "note": "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi.",
       "endsOn": "im-a-teacher",
-      "saidWordId": "word-teacher",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ʉ", "ɛ", "ɔ", "ə"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-teacher",
-        "status": "generated",
-        "meaning": "teacher",
-        "isVoiced": true
-      },
-      {
-        "id": "word-student",
-        "status": "generated",
-        "meaning": "student (at a university)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-doctor",
-        "status": "generated",
-        "meaning": "doctor",
-        "isVoiced": true
-      },
-      {
-        "id": "word-nurse",
-        "status": "generated",
-        "meaning": "nurse",
-        "isVoiced": true
-      },
-      {
-        "id": "word-engineer",
-        "status": "generated",
-        "meaning": "engineer",
-        "isVoiced": true
-      },
-      {
-        "id": "word-programmer",
-        "status": "generated",
-        "meaning": "programmer",
-        "isVoiced": true
-      },
-      {
-        "id": "word-designer",
-        "status": "generated",
-        "meaning": "designer",
-        "isVoiced": true
-      },
-      {
-        "id": "word-job-cook",
-        "status": "generated",
-        "meaning": "cook (in a restaurant)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-driver",
-        "status": "generated",
-        "meaning": "driver",
-        "isVoiced": true
-      },
-      {
-        "id": "word-photographer",
-        "status": "generated",
-        "meaning": "photographer",
-        "isVoiced": true
-      },
-      {
-        "id": "word-company-employee",
-        "status": "generated",
-        "meaning": "company employee",
-        "isVoiced": true
-      },
-      {
-        "id": "word-business-owner",
-        "status": "generated",
-        "meaning": "business owner",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -10495,73 +8469,21 @@
     "wordSet": {
       "title": "Minute, day, morning, night",
       "endsOn": "here-a-week",
-      "saidWordId": "word-week",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ʉ", "ɔ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-minute",
-        "status": "generated",
-        "meaning": "minute",
-        "isVoiced": true
-      },
-      {
-        "id": "word-hour",
-        "status": "generated",
-        "meaning": "hour (how long)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-day",
-        "status": "generated",
-        "meaning": "day",
-        "isVoiced": true
-      },
-      {
-        "id": "word-week",
-        "status": "generated",
-        "meaning": "week",
-        "isVoiced": true
-      },
-      {
-        "id": "word-month",
-        "status": "generated",
-        "meaning": "month",
-        "isVoiced": true
-      },
-      {
-        "id": "word-year",
-        "status": "generated",
-        "meaning": "year",
-        "isVoiced": true
-      },
-      {
-        "id": "word-morning",
-        "status": "generated",
-        "meaning": "morning",
-        "isVoiced": true
-      },
-      {
-        "id": "word-evening",
-        "status": "generated",
-        "meaning": "early evening",
-        "isVoiced": true
-      },
-      {
-        "id": "word-night",
-        "status": "generated",
-        "meaning": "night (when it is dark)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-every-day",
-        "status": "generated",
-        "meaning": "every day",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -10574,61 +8496,19 @@
     "wordSet": {
       "title": "Meet, send, play, stop",
       "endsOn": "where-shall-we-meet",
-      "saidWordId": "word-do-meet",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ɔ", "ə"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-do-meet",
-        "status": "generated",
-        "meaning": "meet",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-send",
-        "status": "generated",
-        "meaning": "send",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-try",
-        "status": "generated",
-        "meaning": "try (to see how it is)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-teach",
-        "status": "generated",
-        "meaning": "teach",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-start",
-        "status": "generated",
-        "meaning": "start",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-stop",
-        "status": "generated",
-        "meaning": "stop (doing something)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-play",
-        "status": "generated",
-        "meaning": "play",
-        "isVoiced": true
-      },
-      {
-        "id": "word-do-wash",
-        "status": "generated",
-        "meaning": "wash (hands, dishes)",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -10639,76 +8519,23 @@
     "spotCheck": null,
     "isWhole": true,
     "wordSet": {
-      "title": "Opposites",
-      "note": "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level.",
+      "title": "Near, cheap, quiet, strong",
       "endsOn": "bit-expensive",
-      "saidWordId": "word-is-expensive",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ʉ", "ɛ", "ɔ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-is-near",
-        "status": "generated",
-        "meaning": "near",
-        "isVoiced": true
-      },
-      {
-        "id": "word-is-far",
-        "status": "generated",
-        "meaning": "far",
-        "isVoiced": true
-      },
-      {
-        "id": "word-is-cheap",
-        "status": "generated",
-        "meaning": "cheap",
-        "isVoiced": true
-      },
-      {
-        "id": "word-is-expensive",
-        "status": "generated",
-        "meaning": "expensive",
-        "isVoiced": true
-      },
-      {
-        "id": "word-is-quiet",
-        "status": "generated",
-        "meaning": "quiet",
-        "isVoiced": true
-      },
-      {
-        "id": "word-is-noisy",
-        "status": "generated",
-        "meaning": "noisy",
-        "isVoiced": true
-      },
-      {
-        "id": "word-is-the-same",
-        "status": "generated",
-        "meaning": "the same (as each other)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-is-different",
-        "status": "generated",
-        "meaning": "different (from each other)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-is-strong",
-        "status": "generated",
-        "meaning": "strong (a person)",
-        "isVoiced": true
-      },
-      {
-        "id": "word-is-weak",
-        "status": "generated",
-        "meaning": "weak (a person)",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -10721,73 +8548,21 @@
     "wordSet": {
       "title": "Cooking and ingredients",
       "endsOn": "order-holy-basil",
-      "saidWordId": "word-chili",
-      "hasPreviewAudio": true,
-      "specialLetters": ["ɔ"]
+      "voiced": [
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated",
+        "generated"
+      ]
     },
     "phrases": [],
-    "words": [
-      {
-        "id": "word-deep-fried",
-        "status": "generated",
-        "meaning": "deep-fried",
-        "isVoiced": true
-      },
-      {
-        "id": "word-stir-fried",
-        "status": "generated",
-        "meaning": "stir-fried",
-        "isVoiced": true
-      },
-      {
-        "id": "word-grilled",
-        "status": "generated",
-        "meaning": "grilled",
-        "isVoiced": true
-      },
-      {
-        "id": "word-boiled",
-        "status": "generated",
-        "meaning": "boiled",
-        "isVoiced": true
-      },
-      {
-        "id": "word-garlic",
-        "status": "generated",
-        "meaning": "garlic",
-        "isVoiced": true
-      },
-      {
-        "id": "word-chili",
-        "status": "generated",
-        "meaning": "chili",
-        "isVoiced": true
-      },
-      {
-        "id": "word-lime",
-        "status": "generated",
-        "meaning": "lime",
-        "isVoiced": true
-      },
-      {
-        "id": "word-tofu",
-        "status": "generated",
-        "meaning": "tofu",
-        "isVoiced": true
-      },
-      {
-        "id": "word-mushroom",
-        "status": "generated",
-        "meaning": "mushroom",
-        "isVoiced": true
-      },
-      {
-        "id": "word-soup",
-        "status": "generated",
-        "meaning": "soup (Western style)",
-        "isVoiced": true
-      }
-    ],
+    "words": [],
     "prices": [],
     "dishes": [],
     "buildUps": []
@@ -10870,12 +8645,6 @@
         "status": "generated",
         "meaning": "tell",
         "isVoiced": true
-      },
-      {
-        "id": "intro-you-to-a-close-friend",
-        "status": "generated",
-        "meaning": "you, to a close friend",
-        "isVoiced": true
       }
     ],
     "prices": [],
@@ -10891,287 +8660,147 @@
     "words": [],
     "prices": [
       {
-        "id": "baht-20",
         "status": "generated"
       },
       {
-        "id": "baht-40",
         "status": "generated"
       },
       {
-        "id": "baht-14",
         "status": "generated"
       },
       {
-        "id": "baht-50",
         "status": "generated"
       },
       {
-        "id": "baht-15",
         "status": "generated"
       },
       {
-        "id": "baht-60",
         "status": "generated"
       },
       {
-        "id": "baht-16",
         "status": "generated"
       },
       {
-        "id": "baht-21",
         "status": "generated"
       },
       {
-        "id": "baht-100",
         "status": "generated"
       },
       {
-        "id": "baht-105",
         "status": "generated"
       },
       {
-        "id": "baht-120",
         "status": "generated"
       },
       {
-        "id": "baht-150",
         "status": "generated"
       },
       {
-        "id": "baht-250",
         "status": "generated"
       },
       {
-        "id": "baht-1200",
         "status": "generated"
       },
       {
-        "id": "baht-1500",
         "status": "generated"
       },
       {
-        "id": "baht-95",
         "status": "generated"
       }
     ],
     "dishes": [
       {
-        "slug": "pad-kra-pao",
-        "status": "generated",
-        "name": "Pad kra pao",
-        "kind": "rice",
-        "description": "Minced pork, chili and holy basil on rice, sometimes a fried egg"
+        "status": "generated"
       },
       {
-        "slug": "khao-man-gai",
-        "status": "generated",
-        "name": "Khao man gai",
-        "kind": "rice",
-        "description": "Poached chicken on rice cooked in chicken fat"
+        "status": "generated"
       },
       {
-        "slug": "khao-pad",
-        "status": "generated",
-        "name": "Khao pad",
-        "kind": "rice",
-        "description": "Fried rice with pork and egg"
+        "status": "generated"
       },
       {
-        "slug": "khao-kha-moo",
-        "status": "generated",
-        "name": "Khao kha moo",
-        "kind": "rice",
-        "description": "Stewed pork leg on rice"
+        "status": "generated"
       },
       {
-        "slug": "khao-mok-gai",
-        "status": "generated",
-        "name": "Khao mok gai",
-        "kind": "rice",
-        "description": "Spiced yellow rice with chicken"
+        "status": "generated"
       },
       {
-        "slug": "khao-kai-jiao",
-        "status": "generated",
-        "name": "Khao kai jiao",
-        "kind": "rice",
-        "description": "Crispy Thai omelette of beaten egg, on rice"
+        "status": "generated"
       },
       {
-        "slug": "joke",
-        "status": "generated",
-        "name": "Jok",
-        "kind": "rice",
-        "description": "Rice porridge with minced pork"
+        "status": "generated"
       },
       {
-        "slug": "pad-thai",
-        "status": "generated",
-        "name": "Pad Thai",
-        "kind": "noodles",
-        "description": "Stir-fried rice noodles with shrimp, egg, tofu and peanuts"
+        "status": "generated"
       },
       {
-        "slug": "khao-soi",
-        "status": "generated",
-        "name": "Khao soi",
-        "kind": "noodles",
-        "description": "Northern coconut curry soup with egg noodles and chicken"
+        "status": "generated"
       },
       {
-        "slug": "boat-noodles",
-        "status": "generated",
-        "name": "Boat noodles",
-        "kind": "noodles",
-        "description": "Noodle soup with pork in a dark, spiced broth, usually with pork balls and thickened with blood"
+        "status": "generated"
       },
       {
-        "slug": "pad-see-ew",
-        "status": "generated",
-        "name": "Pad see ew",
-        "kind": "noodles",
-        "description": "Wide noodles stir-fried with dark soy sauce, pork and egg"
+        "status": "generated"
       },
       {
-        "slug": "tom-yum-noodles",
-        "status": "generated",
-        "name": "Tom yum noodles",
-        "kind": "noodles",
-        "description": "Hot, sour soup with pork and peanuts"
+        "status": "generated"
       },
       {
-        "slug": "rad-na",
-        "status": "generated",
-        "name": "Rad na",
-        "kind": "noodles",
-        "description": "Wide noodles in thick gravy with pork"
+        "status": "generated"
       },
       {
-        "slug": "tom-yum-goong",
-        "status": "generated",
-        "name": "Tom yum goong",
-        "kind": "curries-soups",
-        "description": "Hot and sour soup with shrimp"
+        "status": "generated"
       },
       {
-        "slug": "green-curry",
-        "status": "generated",
-        "name": "Green curry",
-        "kind": "curries-soups",
-        "description": "Green coconut curry with chicken"
+        "status": "generated"
       },
       {
-        "slug": "massaman-curry",
-        "status": "generated",
-        "name": "Massaman curry",
-        "kind": "curries-soups",
-        "description": "Mild, rich coconut curry with chicken and peanuts"
+        "status": "generated"
       },
       {
-        "slug": "tom-kha-gai",
-        "status": "generated",
-        "name": "Tom kha gai",
-        "kind": "curries-soups",
-        "description": "Coconut soup with chicken and galangal"
+        "status": "generated"
       },
       {
-        "slug": "panang-curry",
-        "status": "generated",
-        "name": "Panang curry",
-        "kind": "curries-soups",
-        "description": "Thick, creamy coconut curry with pork"
+        "status": "generated"
       },
       {
-        "slug": "som-tam",
-        "status": "generated",
-        "name": "Som tam",
-        "kind": "grilled-salads",
-        "description": "Sweet, sour and spicy green papaya salad with dried shrimp and peanuts"
+        "status": "generated"
       },
       {
-        "slug": "moo-ping",
-        "status": "generated",
-        "name": "Moo ping",
-        "kind": "grilled-salads",
-        "description": "Grilled pork skewers, five sticks"
+        "status": "generated"
       },
       {
-        "slug": "gai-yang",
-        "status": "generated",
-        "name": "Gai yang",
-        "kind": "grilled-salads",
-        "description": "Grilled chicken"
+        "status": "generated"
       },
       {
-        "slug": "larb-moo",
-        "status": "generated",
-        "name": "Larb moo",
-        "kind": "grilled-salads",
-        "description": "Spicy minced pork salad from Isan"
+        "status": "generated"
       },
       {
-        "slug": "nam-tok-moo",
-        "status": "generated",
-        "name": "Nam tok moo",
-        "kind": "grilled-salads",
-        "description": "Spicy grilled pork salad from Isan"
+        "status": "generated"
       },
       {
-        "slug": "sai-krok-isan",
-        "status": "generated",
-        "name": "Sai krok Isan",
-        "kind": "grilled-salads",
-        "description": "Sour, fermented sausage from Isan, usually pork"
+        "status": "generated"
       },
       {
-        "slug": "hoi-tod",
-        "status": "generated",
-        "name": "Hoi tod",
-        "kind": "grilled-salads",
-        "description": "Crispy pan-fried batter with mussels and egg"
+        "status": "generated"
       },
       {
-        "slug": "pad-pak-boong",
-        "status": "generated",
-        "name": "Pad pak boong",
-        "kind": "vegetables-sides",
-        "description": "Morning glory, a leafy green vegetable, stir-fried with garlic and chili in a savoury sauce"
+        "status": "generated"
       },
       {
-        "slug": "kana-moo-krob",
-        "status": "generated",
-        "name": "Kana moo krob",
-        "kind": "vegetables-sides",
-        "description": "Chinese kale stir-fried with crispy pork, garlic and chili"
+        "status": "generated"
       },
       {
-        "slug": "sticky-rice",
-        "status": "generated",
-        "name": "Sticky rice",
-        "kind": "vegetables-sides",
-        "description": "Plain sticky rice, one small pack"
+        "status": "generated"
       },
       {
-        "slug": "mango-sticky-rice",
-        "status": "generated",
-        "name": "Mango sticky rice",
-        "kind": "sweets",
-        "description": "Ripe mango with sweet sticky rice, coconut cream and crisp mung beans"
+        "status": "generated"
       },
       {
-        "slug": "thai-iced-tea",
-        "status": "generated",
-        "name": "Thai iced tea",
-        "kind": "drinks",
-        "description": "Iced milk tea, sweet and orange in colour"
+        "status": "generated"
       },
       {
-        "slug": "mango-smoothie",
-        "status": "generated",
-        "name": "Mango smoothie",
-        "kind": "drinks",
-        "description": "Cold, sweet drink of ripe mango blended with ice"
+        "status": "generated"
       }
     ],
     "buildUps": []

@@ -22,22 +22,25 @@ import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useStageScroll } from "../../stage/stage-scroll.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
-import { conversationTopic, stallTopic } from "@streetthai/content";
-import { ConversationRow } from "../conversation/conversation-row.tsx";
+import { conversationTopic, helloTopic, stallTopic } from "@streetthai/content";
+import { ConversationAgainRow, ConversationRow } from "../conversation/conversation-row.tsx";
 import { StallRow } from "../stall/stall-row.tsx";
 import { BuildUpRow } from "../build-up/build-up-row.tsx";
-import { OpenedTitle, openedName } from "../phrases/opened-title.tsx";
+import { OpenedTitle } from "../phrases/opened-title.tsx";
+import { PhraseWarning } from "../phrases/phrase-warning.tsx";
+import { nameInList, warningOf } from "../phrases/phrase-warnings.ts";
 import { lockedLabel, type RowCard } from "../phrases/phrase-row.tsx";
-import { VoiceSwitch } from "../phrases/voice-switch.tsx";
 import { PricesLine } from "../price-drill/prices-row.tsx";
 import { SetRow } from "../words/set-row.tsx";
 import { countSets, wordsTitle } from "../words/set-words.ts";
 import { BestLine, useBestLine, type BestLineSource } from "./best-line.tsx";
 import { CultureNotes } from "./culture-notes.tsx";
+import { emergencyNote, emergencyTitle } from "./emergency.ts";
 import { FinishedNote } from "./finished-note.tsx";
 import type { StrokeLook } from "./line-strokes.tsx";
 import { doneIds, progressIn } from "./opened-phrases.ts";
 import type { Places } from "./places.ts";
+import { RepeatLink } from "./repeat-link.tsx";
 import { pressAct, topicAct } from "./topic-act.ts";
 import { NotOpenedLine } from "./not-opened-line.tsx";
 import { TopicActWords } from "./topic-act-words.tsx";
@@ -51,6 +54,8 @@ export interface TopicStageProps {
   topics: readonly TopicSummary[];
   /** The Word Sets of the Topic. They stand right of its Scenes, or under them. */
   sets: readonly WordSetSummary[];
+  /** The free phrases that call for help, at the top of the Topic about it. */
+  emergency?: readonly PhraseSummary[];
   /** Whether the Topic leads to Listen to prices. */
   hasPrices?: boolean;
   /** The card of the best-known phrase, once it is loaded. */
@@ -63,7 +68,6 @@ export interface TopicStageProps {
   places: Places;
   audio: AudioPlayer;
   voice: Voice;
-  onVoiceChange: (voice: Voice) => void;
   /** Hears that Start or Continue opens a phrase of the Topic, so that Home goes on there. */
   onStart: (phrase: PhraseSummary) => void;
   memory: StageMemory;
@@ -82,6 +86,7 @@ export function TopicStage({
   topic,
   topics,
   sets,
+  emergency = [],
   hasPrices = false,
   best: card,
   cardOf,
@@ -90,7 +95,6 @@ export function TopicStage({
   places,
   audio,
   voice,
-  onVoiceChange,
   onStart,
   memory,
   focusReturn,
@@ -164,9 +168,6 @@ export function TopicStage({
     <StageFrame
       fades
       scroller={useStageScroll(phrasesOf(topic.id), memory)}
-      controls={
-        gate === "open" && <VoiceSwitch of="learner" voice={voice} onChange={onVoiceChange} />
-      }
       foot={
         <div
           data-settled={settled}
@@ -188,6 +189,11 @@ export function TopicStage({
                 {open === undefined ? seePass : <TopicActWords act={open} />}
               </Link>
               <KeyHint>Enter</KeyHint>
+              {open?.repeat && (
+                <span className="ml-4 min-w-0">
+                  <RepeatLink repeat={open.repeat} list={list} focusReturn={focusReturn} />
+                </span>
+              )}
             </>
           )}
         </div>
@@ -252,10 +258,34 @@ export function TopicStage({
           }
         />
       </div>
+      {emergency.length > 0 && (
+        <div className="shrink-0 pt-7">
+          <SceneColumn
+            title={emergencyTitle}
+            detail={gate === "open" ? undefined : emergencyNote}
+            className="grid grid-cols-2 gap-x-12"
+          >
+            {emergency.map((phrase) => (
+              <li key={phrase.id}>
+                <OpenRow
+                  phrase={phrase}
+                  isOpened={opened.has(phrase.id)}
+                  list={list}
+                  focusReturn={focusReturn}
+                  memory={memory}
+                />
+              </li>
+            ))}
+          </SceneColumn>
+        </div>
+      )}
       <CultureNotes
         notes={topic.cultureNotes}
         className="-mx-4 shrink-0 pt-6.5 snug:grid-cols-[calc(50%-0.625rem)_minmax(0,1fr)]"
       />
+      {topic.id === helloTopic && (
+        <ConversationAgainRow name={openerIn(phrasesOf(topic.id), "conversation")} />
+      )}
       {topic.id === conversationTopic && (
         <ConversationRow
           name={openerIn(phrasesOf(topic.id), "conversation")}
@@ -363,7 +393,11 @@ function OpenRow({ phrase: { id, meaning }, isOpened, list, focusReturn, memory 
       params={{ id }}
       ref={opener.ref}
       data-practice=""
-      aria-label={isOpened ? openedName(meaning, true) : undefined}
+      aria-label={
+        isOpened || warningOf({ id }) !== undefined
+          ? nameInList({ id, meaning }, isOpened)
+          : undefined
+      }
       onClick={(event) => {
         opener.onClick(event);
         if (isPlainClick(event)) memory.playNext(id);
@@ -372,6 +406,7 @@ function OpenRow({ phrase: { id, meaning }, isOpened, list, focusReturn, memory 
     >
       <span>
         <OpenedTitle meaning={meaning} isOpened={isOpened} />
+        <PhraseWarning phrase={{ id }} />
       </span>
     </Link>
   );
@@ -387,7 +422,7 @@ interface SceneColumnProps {
   /** What stands between the title and the list, so that all titles of a row start at the same height. */
   first?: ReactNode;
   /** What stands beside the title, in small. */
-  detail?: string;
+  detail?: string | undefined;
   headingRef?: Ref<HTMLHeadingElement>;
   /** How the list lays out its rows, and their colour. */
   className: string;

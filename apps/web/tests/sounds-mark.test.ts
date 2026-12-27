@@ -25,6 +25,21 @@ test("with blocked storage it lasts until the app is closed", () => {
   expect(createSoundsMark(blocked).isSet()).toBe(false);
 });
 
+test("it is new once, until Home has told it, and not after the app opens again", () => {
+  const kept = new Map<string, string>();
+  const storage = {
+    getItem: (key: string) => kept.get(key) ?? null,
+    setItem: (key: string, value: string) => void kept.set(key, value),
+  };
+  const mark = createSoundsMark(() => storage);
+  expect(mark.isNew()).toBe(false);
+  mark.set();
+  expect(mark.isNew()).toBe(true);
+  mark.told();
+  mark.set();
+  expect([mark.isNew(), createSoundsMark(() => storage).isNew()]).toEqual([false, false]);
+});
+
 function blocked(): never {
   throw new Error("blocked");
 }

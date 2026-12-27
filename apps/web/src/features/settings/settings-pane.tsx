@@ -1,3 +1,4 @@
+import { helpTitle } from "./help-title.ts";
 import { politeWords } from "@streetthai/content";
 import { notSet } from "./polite-word-sheet.tsx";
 import { useNavigate, type LinkProps } from "@tanstack/react-router";
@@ -68,7 +69,7 @@ export function SettingsPane({
       title: "Polite word",
       detail: voice === undefined ? notSet : politeWords[voice].syllable.soundSpelling,
     },
-    { page: "help", link: { to: "/settings/help" }, title: "Help and legal" },
+    { page: "help", link: { to: "/settings/help" }, title: helpTitle },
   ];
   const step = useRowSteps(
     rows,

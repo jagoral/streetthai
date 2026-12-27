@@ -1,6 +1,7 @@
 import type { BuildUpSummary } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import { Chevron } from "../../components/chevron.tsx";
+import { Tick } from "../../components/tick.tsx";
 import {
   createFocusReturn,
   openerIn,
@@ -8,7 +9,6 @@ import {
   type FocusReturn,
 } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
-import { Tick } from "../steps/step-player.tsx";
 import { buildUpKey } from "../topics/topic-words.ts";
 
 export interface StepByStepProps {

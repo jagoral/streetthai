@@ -1,6 +1,6 @@
 import type { StreetThaiDb } from "@streetthai/db";
 import { Navigate } from "@tanstack/react-router";
-import { useEffect, useId, useRef, type RefObject } from "react";
+import { lazy, Suspense, useEffect, useId, useRef, type RefObject } from "react";
 import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
 import { refreshEntitlementFromServer } from "../../billing/entitlement-sync.ts";
@@ -9,7 +9,7 @@ import { useLearnerSession } from "../../billing/use-entitlement.ts";
 import { useStreetThaiDb } from "../../db/use-street-thai-db.ts";
 import { supportEmail } from "../../legal/refund.ts";
 import { cn } from "../../lib/utils.ts";
-import { accountKeeps, desktopSignInCopy } from "../account/sign-in-copy.ts";
+import { accountKeeps, desktopSignInCopy, sharedAccountCopy } from "../account/sign-in-copy.ts";
 import { SignInDialog } from "../account/sign-in-dialog.tsx";
 import {
   EmailField,
@@ -18,7 +18,9 @@ import {
   signInButtonClassName,
 } from "../account/sign-in-parts.tsx";
 import type { SignIn } from "../account/use-sign-in.ts";
-import { signOut } from "./account-screen.tsx";
+import { browserToLeave, signOut } from "./account-screen.tsx";
+import type { LeftProgress } from "./left-progress.ts";
+import type { UnclaimedOffer } from "./unclaimed-rows.tsx";
 import { SettingsDesktop, type SettingsListProps } from "./settings-desktop.tsx";
 import {
   ExternalCard,
@@ -33,11 +35,13 @@ import {
 export interface AccountStageProps extends SettingsListProps {
   /** Signing in, on the same place while nobody is signed in. Without it the page goes to Settings. */
   signIn?: SignIn;
+  leftProgress?: LeftProgress | undefined;
+  unclaimed?: UnclaimedOffer | undefined;
 }
 
 /** The account on a desktop. */
 export function AccountStage(props: AccountStageProps) {
-  const { signIn: _, ...list } = props;
+  const { signIn: _, leftProgress: _left, unclaimed: _unclaimed, ...list } = props;
   return (
     <SettingsDesktop open="account" {...list}>
       <Account {...props} />
@@ -45,7 +49,14 @@ export function AccountStage(props: AccountStageProps) {
   );
 }
 
-function Account({ connection, billingApi, clock, signIn }: AccountStageProps) {
+function Account({
+  connection,
+  billingApi,
+  clock,
+  signIn,
+  leftProgress,
+  unclaimed,
+}: AccountStageProps) {
   const { db } = useStreetThaiDb(connection);
   const session = useLearnerSession(billingApi.session);
   const title = useRef<HTMLHeadingElement>(null);
@@ -64,12 +75,40 @@ function Account({ connection, billingApi, clock, signIn }: AccountStageProps) {
 
   if (session !== null) {
     return (
-      <SignedIn title={title} session={session} billingApi={billingApi} db={db} clock={clock} />
+      <>
+        <SignedIn title={title} session={session} billingApi={billingApi} db={db} clock={clock} />
+        {unclaimed !== undefined && (
+          <Suspense fallback={null}>
+            <UnclaimedRows offer={unclaimed} device="device" className="mt-6 -ml-3 max-w-190" />
+          </Suspense>
+        )}
+      </>
     );
   }
   if (signIn === undefined) return <Navigate to="/settings" replace />;
-  return <SigningIn title={title} signIn={signIn} />;
+  return (
+    <>
+      <SigningIn title={title} signIn={signIn} />
+      {leftProgress?.isThere() === true && (
+        <Suspense fallback={null}>
+          <RemoveProgressRow
+            leftProgress={leftProgress}
+            device="device"
+            className="mt-9 -ml-3 max-w-190"
+          />
+        </Suspense>
+      )}
+    </>
+  );
 }
+
+const RemoveProgressRow = lazy(async () => ({
+  default: (await import("./remove-progress.tsx")).RemoveProgressRow,
+}));
+
+const UnclaimedRows = lazy(async () => ({
+  default: (await import("./unclaimed-rows.tsx")).UnclaimedRows,
+}));
 
 interface SignedInProps {
   title: RefObject<HTMLHeadingElement | null>;
@@ -80,6 +119,8 @@ interface SignedInProps {
 }
 
 function SignedIn({ title, session, billingApi, db, clock }: SignedInProps) {
+  const signOutNoteId = useId();
+  const isShared = browserToLeave(billingApi) !== undefined;
   return (
     <>
       <SettingsTitle title={title}>{session.email}</SettingsTitle>
@@ -87,11 +128,17 @@ function SignedIn({ title, session, billingApi, db, clock }: SignedInProps) {
         Signed in with email
       </p>
       <p className={cn(settingsTextClassName, "pt-5 snug:pt-6 roomy:pt-7 grand:pt-8")}>
-        {accountKeeps.device}
+        {isShared ? sharedAccountCopy.device.keeps : accountKeeps.device}
       </p>
+      {isShared && (
+        <p id={signOutNoteId} className={cn(settingsTextClassName, "pt-3")}>
+          {sharedAccountCopy.device.signOut}
+        </p>
+      )}
       <button
         type="button"
         onClick={() => void signOut(billingApi, db, clock)}
+        aria-describedby={isShared ? signOutNoteId : undefined}
         className={cn(
           settingsButtonClassName,
           "mt-6 h-13 self-start bg-secondary text-ui-lead text-secondary-foreground roomy:mt-7 grand:mt-8",
@@ -119,6 +166,11 @@ function SignedIn({ title, session, billingApi, db, clock }: SignedInProps) {
           detail={`Email ${supportEmail}`}
         />
       </WaysOn>
+      {isShared && (
+        <p className={cn(settingsLabelClassName, "max-w-190 pt-4 text-muted-foreground")}>
+          {sharedAccountCopy.device.deletion}
+        </p>
+      )}
     </>
   );
 }

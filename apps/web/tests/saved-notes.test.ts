@@ -200,6 +200,55 @@ test("a tab that stopped in the middle of its turn does not hide the saved phras
   });
 });
 
+test("without the code of the database, every tap shows on and is stored at the next start", async () => {
+  await withDevice("no-code", async (device) => {
+    const early = device.open();
+    void early.store.save("pay-cash");
+    await finish(early);
+    early.crash();
+
+    device.isCodeMissing = true;
+    const tab = device.open();
+    void tab.store.load();
+    const taps = [tab.store.save("how-much"), tab.store.save("check-bill")];
+    const [gone] = tab.store.read().phrases;
+    taps.push(tab.store.remove(gone === undefined ? [] : [gone]));
+    await finish(tab);
+    expect(await Promise.all(taps)).toEqual([false, false, false]);
+    expect(ids(tab)).toEqual(["how-much"]);
+    taps.push(tab.store.restore(gone === undefined ? [] : [gone]));
+    await finish(tab);
+    expect(await taps[3]).toBe(false);
+    expect(ids(tab)).toEqual(["check-bill", "how-much"]);
+    tab.crash();
+
+    device.isCodeMissing = false;
+    expect(await afterRestart(device)).toEqual(["check-bill", "how-much", "pay-cash"]);
+    expect(device.local.size).toBe(0);
+  });
+});
+
+test("without the code of the database and without a note, a tap is refused and the one before it stays", async () => {
+  await withDevice("no-code-no-note", async (device) => {
+    device.isCodeMissing = true;
+    const tab = device.open();
+    const saving = tab.store.save("how-much");
+    await finish(tab);
+    expect(await saving).toBe(false);
+
+    device.isStorageFull = true;
+    const refusedSave = tab.store.save("pay-cash").catch(() => "refused");
+    await finish(tab);
+    expect(await refusedSave).toBe("refused");
+    expect(ids(tab)).toEqual(["how-much"]);
+    tab.crash();
+
+    device.isStorageFull = false;
+    device.isCodeMissing = false;
+    expect(await afterRestart(device)).toEqual(["how-much"]);
+  });
+});
+
 async function withDevice(
   name: string,
   check: (device: SavedDevice) => Promise<void>,

@@ -1,3 +1,4 @@
+import { helpTitle } from "./help-title.ts";
 import { paddleBuyerPortalUrl, supportEmail } from "../../legal/refund.ts";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { ConversationLink, conversationTitle } from "../conversation/conversation-link.tsx";
@@ -14,7 +15,7 @@ export function HelpScreen() {
   return (
     <SettingsScreen slot="settings-help">
       <h1 tabIndex={-1} className="pt-2 pb-3.5 text-ui-xl outline-none">
-        Help and legal
+        {helpTitle}
       </h1>
       <div className="-mx-3">
         <SoundsLink name="help-sounds" className={settingsRowClassName}>

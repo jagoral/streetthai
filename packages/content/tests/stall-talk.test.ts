@@ -11,10 +11,10 @@ describe("the talk at the drinks stall", () => {
     expect(Object.values(talk?.lines ?? {}).map(({ meaning }) => meaning)).toEqual([
       "I'll take it to go, please.",
       "How much is this?",
-      "Can I scan to pay?",
+      "Can I pay by card?",
       "Thank you.",
       "Wait a moment, please.",
-      "You can scan right here.",
+      "Yes, you can.",
       "Come again!",
     ]);
     const prices = talk?.prices ?? [];
@@ -37,7 +37,7 @@ describe("the talk at the drinks stall", () => {
   });
 
   test.each([
-    ["a phrase of the Learner is missing", { without: "pay-by-scan" }],
+    ["a phrase of the Learner is missing", { without: "can-i-pay-by-card" }],
     ["a phrase with a price is missing", { without: "one-mat" }],
     ["a phrase is a placeholder", { placeholder: "how-much" }],
     ["a line has a clip of one voice only", { silent: "thank-you" }],
@@ -68,7 +68,7 @@ interface Setup {
 
 const replies = {
   takeaway: ["Wait a moment, please.", "Do you want a spoon and fork?"],
-  "pay-by-scan": ["You can scan right here.", "I only take cash."],
+  "can-i-pay-by-card": ["Yes, you can.", "I only take cash."],
   "how-much": ["Twenty baht.", "Which one?"],
   "thank-you": ["Come again!", "It's nothing."],
   "sorry-what": ["It's one hundred baht.", "Where are you going?"],
@@ -77,7 +77,7 @@ const replies = {
 
 function catalogOf({ checked = [], mode = "user-testing", ...setup }: Setup = {}) {
   const packs = [
-    ["first-days", ["takeaway", "pay-by-scan", "sorry-what"]],
+    ["first-days", ["takeaway", "can-i-pay-by-card", "sorry-what"]],
     ["greetings", ["how-much", "thank-you"]],
     ["sea", ["one-mat"]],
   ] as const;

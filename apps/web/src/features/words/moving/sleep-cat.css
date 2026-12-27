@@ -1,0 +1,95 @@
+[data-picture="word-do-sleep"] {
+  .cat-asleep,
+  .sleep-z {
+    opacity: 0;
+  }
+
+  :is([data-step="1"], [data-step="2"]) {
+    & .cat-asleep,
+    & .sleep-z {
+      opacity: 1;
+    }
+
+    & .cat-awake {
+      opacity: 0;
+    }
+
+    & .lying-head {
+      transform: translate(-2px, 3px) rotate(-5deg);
+    }
+  }
+
+  [data-step="1"] .sleep-z-3 {
+    display: none;
+  }
+
+  .sleep-moon {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+
+  [data-step="2"] .sleep-moon {
+    opacity: 1;
+    transform: none;
+  }
+
+  .lying-head {
+    transform-origin: -28px -26px;
+  }
+
+  .lying-body {
+    transform-origin: 8px -14px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :is([data-step="1"], [data-step="2"]):not([data-next]) {
+      & .lying-head {
+        transition: transform 600ms var(--ease-settle) var(--voice-at);
+      }
+
+      & .cat-awake,
+      & .cat-asleep {
+        transition: opacity 120ms linear calc(var(--voice-at) + 180ms);
+      }
+    }
+
+    :is([data-step="1"], [data-step="2"]) .lying-body {
+      animation: sleep-breath 1500ms ease-in-out var(--voice-at) 4 alternate;
+    }
+
+    :is([data-step="1"], [data-step="2"]):not([data-next]) .sleep-z {
+      animation: sleep-z 1300ms ease-out calc(var(--voice-at) + 350ms) 2 backwards;
+    }
+
+    :is([data-step="1"], [data-step="2"]):not([data-next]) .sleep-z-2 {
+      animation-delay: calc(var(--voice-at) + 750ms);
+    }
+
+    [data-step="2"]:not([data-next]) .sleep-z-3 {
+      animation-delay: calc(var(--voice-at) + 1150ms);
+    }
+
+    [data-step="2"]:not([data-next]) .sleep-moon {
+      transition:
+        opacity 500ms linear var(--voice-at),
+        transform 1400ms var(--ease-settle) var(--voice-at);
+    }
+  }
+}
+
+@keyframes sleep-breath {
+  to {
+    transform: scale(1.02, 1.09);
+  }
+}
+
+@keyframes sleep-z {
+  from {
+    opacity: 0;
+    transform: translate(-8px, 10px);
+  }
+
+  60% {
+    opacity: 1;
+  }
+}

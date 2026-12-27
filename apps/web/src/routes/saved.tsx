@@ -1,9 +1,11 @@
 import { Navigate, createFileRoute } from "@tanstack/react-router";
 import { useLayoutEffect } from "react";
 import { useAccess } from "../billing/access-store.ts";
+import { useTopicAccess } from "../billing/last-access.ts";
 import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
 import { NothingSavedYet } from "../features/saved/nothing-saved-yet.tsx";
 import { SavedPane } from "../features/saved/saved-pane.tsx";
+import { rowToOpen } from "../features/saved/saved-rows.ts";
 import { SavedScreen } from "../features/saved/saved-screen.tsx";
 import { nothingSavedHelpOnStage, savedTitle } from "../features/saved/saved-words.ts";
 import { useSavedRows, useSavedView } from "../features/saved/use-saved.tsx";
@@ -43,12 +45,15 @@ function SavedOnPhone() {
   );
 }
 
-/** A desktop shows Saved beside its first phrase, the last saved one. With nothing saved, the stage says so. */
+/**
+ * A desktop shows Saved beside the last saved phrase that the Learner may open. With nothing saved, the stage
+ * says so. While the access is unknown, the stage is empty when the phrase depends on it.
+ */
 function SavedOnDesktop() {
-  const { access, content, saved, stage } = Route.useRouteContext();
-  const listAccess = useAccess(access);
+  const { access, content, lastAccess, saved, stage } = Route.useRouteContext();
+  const listAccess = useTopicAccess(useAccess(access), lastAccess);
   const rows = useSavedRows(saved, content.phrases);
-  const first = rows?.[0];
+  const first = rows && rowToOpen(rows, listAccess);
   if (first !== undefined) {
     return (
       <Navigate to="/phrases/$id" params={{ id: first.id }} search={{ list: "saved" }} replace />
@@ -67,7 +72,7 @@ function SavedOnDesktop() {
         }
       >
         <StageFrame className="items-center justify-center pb-16">
-          <NothingSavedYet help={nothingSavedHelpOnStage} />
+          {rows.length === 0 && <NothingSavedYet help={nothingSavedHelpOnStage} />}
         </StageFrame>
       </ListStage>
     );

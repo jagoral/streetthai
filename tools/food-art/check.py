@@ -23,7 +23,7 @@ for st in ['']:
               red=p['chili'] in body or (d=='basil' and p['chili'] in s)
               if bool(k['spice'])!=red:bad.append(w+': chili does not match the order')
               c=body.count('<g transform')
-              if c!=(A.HEAT if size>=A.SMALL else A.FEW)[k['spice']]:bad.append(f'{w}: {c} chilies')
+              if c!=A.chilies(d,size<A.SMALL,k['spice']):bad.append(f'{w}: {c} chilies')
           for key,name in(('egg','Egg'),('satnuts','Peanut sauce'),('nuts','Peanuts'),('shrimp','Dried shrimp' if d=='papaya' else 'Shrimp')):
               if key in k and k[key]==0 and name in n:bad.append(f'{w}: {name} drawn')
               if key in k and k[key] and name not in n and not(size<A.SMALL and name=='Dried shrimp'):bad.append(f'{w}: {name} missing')

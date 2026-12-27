@@ -15,7 +15,7 @@ import {
   lineRowInGridClassName,
   lineRowsClassName,
 } from "./line-row.tsx";
-import { leastWidth } from "./card-fit.ts";
+import type { CardMeanings } from "./card-fit.ts";
 import { useWordMeanings } from "./word-meanings.ts";
 import { warningOf } from "./phrase-warnings.ts";
 import type { PhraseVoices } from "./phrase-voices.tsx";
@@ -45,6 +45,8 @@ export interface CardBodyProps {
   foot?: ReactNode;
   /** What stands at the end of the line over the title. */
   aside?: ReactNode;
+  /** What the Learner can say to the large reply, as a row under its strokes. The note of the phrase waits then. */
+  answer?: ReactNode;
   /**
    * What a page of steps shows in the place of the title and the strokes of the learner's own line. It keeps
    * its size while a reply is large, but nobody sees it then.
@@ -77,6 +79,7 @@ export function CardBody({
   onChoose,
   also,
   aside,
+  answer,
   foot,
   steps,
   showsMeanings = false,
@@ -90,10 +93,12 @@ export function CardBody({
   const texts = useWordMeanings(showsMeanings ? line : undefined);
   const [widths, setWidths] = useState<readonly number[]>([]);
   const under = useMemo(
-    () => texts && { widths, gap: meaningGap, height: meaningHeight },
+    () => texts && { ...widthsOf(texts, widths), gap: meaningGap, height: meaningHeight },
     [texts, widths],
   );
-  const fit = useCardFit(body, line, under);
+  const measured = useMemo(() => texts && [...texts, ...texts.flatMap(halvesOf)], [texts]);
+  const hasAnswer = large !== undefined && answer !== undefined;
+  const fit = useCardFit(body, line, under, hasAnswer ? answerSlack : 0);
   const leave = useLineChange(body, reply);
   const warning = warningOf(card);
   const isInSteps = steps !== undefined && large === undefined;
@@ -167,6 +172,7 @@ export function CardBody({
             className={cn(
               "relative flex flex-col gap-1 pt-3",
               large !== undefined && "group-data-[heading=small]/card:pt-1",
+              hasAnswer && "[@media(max-height:659px)]:-mt-2",
             )}
           >
             <p className="flex flex-wrap items-baseline gap-x-3.5 text-ui-sm text-muted-foreground">
@@ -191,19 +197,22 @@ export function CardBody({
           )}
           <div
             data-slot="card-strokes"
-            className="flex flex-1 flex-col justify-center py-3.5 group-data-[heading=small]/card:py-2"
+            className={cn(
+              "flex flex-col py-3.5 group-data-[heading=small]/card:py-2",
+              hasAnswer ? "flex-auto justify-end" : "flex-1 justify-center",
+            )}
           >
-            {texts !== undefined && (
-              <TextRuler texts={texts} className={meaningType} onWidths={setWidths} />
+            {measured !== undefined && (
+              <TextRuler texts={measured} className={meaningType} onWidths={setWidths} />
             )}
             <ToneSyllables
               key={reply ?? "own"}
               meanings={
                 texts &&
-                under &&
-                fit.meant && {
+                fit.meant &&
+                fit.places && {
                   texts,
-                  widths: texts.map((_text, index) => leastWidth(under, index, fit.size.word)),
+                  places: fit.places,
                   rows: fit.meant,
                   className: meaningType,
                 }
@@ -214,6 +223,11 @@ export function CardBody({
               tune={large === undefined ? `phrases/${card.id}` : undefined}
             />
           </div>
+          {hasAnswer && (
+            <div data-slot="card-answer" className="flex flex-auto flex-col">
+              {answer}
+            </div>
+          )}
         </>
       )}
       <ReplyRows
@@ -223,6 +237,7 @@ export function CardBody({
         isPlaying={isPlaying}
         onChoose={choose}
         steps={steps}
+        hasAnswer={answer !== undefined}
         isAfterFoot={isInSteps && fit.isTall}
       />
       {card.cue !== undefined && (
@@ -263,6 +278,9 @@ export function CardBody({
   );
 }
 
+/** On a very short phone it leaves its room to the sentence about ká, which stands there once. */
+const besideNoteClassName = "short:group-has-data-[slot=high-polite-note]/card:hidden";
+
 interface ReplyRowsProps {
   card: NotedPhrase;
   /** Says the replies. */
@@ -272,6 +290,8 @@ interface ReplyRowsProps {
   isPlaying: boolean;
   onChoose: (reply: number, at: number) => void;
   steps?: Pick<StepsInCard, "last" | "isLast"> | undefined;
+  /** Whether the strokes have a row with what the Learner can say. */
+  hasAnswer: boolean;
   /** Whether they stand under the foot, because the page of steps is taller than the screen. */
   isAfterFoot: boolean;
 }
@@ -287,9 +307,10 @@ function ReplyRows({
   isPlaying,
   onChoose,
   steps,
+  hasAnswer,
   isAfterFoot,
 }: ReplyRowsProps) {
-  const note = steps === undefined ? card.goodToKnow : undefined;
+  const note = steps === undefined && !hasAnswer ? card.goodToKnow : undefined;
   if (card.replyVariants.length === 0 && note === undefined) return null;
   const isAway = steps !== undefined && !steps.isLast;
   return (
@@ -337,7 +358,10 @@ function ReplyRows({
         </div>
       )}
       {note !== undefined && (
-        <GoodToKnowRow note={note} className={reply === undefined ? undefined : "compact:hidden"} />
+        <GoodToKnowRow
+          note={note}
+          className={reply === undefined ? besideNoteClassName : "compact:hidden"}
+        />
       )}
     </div>
   );
@@ -366,6 +390,37 @@ function showLine(body: HTMLElement): void {
   window.scrollTo({ top: Math.max(0, window.scrollY + by), behavior: "instant" });
 }
 
+/** How wide each meaning is on one row and in two, from the widths of the texts and then of their halves. */
+function widthsOf(
+  texts: readonly string[],
+  measured: readonly number[],
+): Pick<CardMeanings, "widths" | "broken"> {
+  let next = texts.length;
+  return {
+    widths: measured.slice(0, texts.length),
+    broken: texts.map((text) => {
+      const halves = halvesOf(text).length;
+      next += halves;
+      return halves === 0
+        ? undefined
+        : Math.ceil(Math.max(...measured.slice(next - halves, next))) + 1;
+    }),
+  };
+}
+
+/** A meaning of several words in two parts that are as even as they can be, or none for a single word. */
+function halvesOf(text: string): readonly string[] {
+  const words = text.split(" ");
+  const cuts = words
+    .slice(1)
+    .map((_word, index) => [words.slice(0, index + 1).join(" "), words.slice(index + 1).join(" ")]);
+  return cuts.toSorted((one, other) => longest(one) - longest(other))[0] ?? [];
+}
+
+function longest(parts: readonly string[]): number {
+  return Math.max(...parts.map(({ length }) => length));
+}
+
 /** Rows that stand under the foot of the card on a short screen. */
 const afterFootClassName = "short:order-1";
 
@@ -373,6 +428,9 @@ const meaningType = "text-[0.9375rem] leading-5 short:text-ui-sm";
 /** In px. */
 const meaningGap = 14;
 const meaningHeight = 20;
+
+/** In px. On a low screen the page scrolls so much rather than bring the answer close to the replies. */
+const answerSlack = 32;
 
 /** In px, so that the fade over the player leaves the row alone. */
 const rowSpace = 44;

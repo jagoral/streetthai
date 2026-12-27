@@ -1,6 +1,13 @@
-import { particles, voices, type Dish, type Voice } from "@streetthai/content";
+import {
+  createContentCatalog,
+  particles,
+  voices,
+  type Dish,
+  type Voice,
+} from "@streetthai/content";
+import { committedLibrary } from "@streetthai/content/committed";
 import { useParams } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
@@ -21,10 +28,19 @@ import {
   expectNoHorizontalOverflow,
   expectReadable,
   expectTargets,
+  pressButton,
   settle,
 } from "./screen-checks.ts";
 
 const dishes = packDishes();
+const library = createContentCatalog("internal", committedLibrary);
+const changes = new Map(
+  await Promise.all(
+    (await library.listDishes()).map(
+      async ({ slug }) => [slug, await library.getOrderChanges(slug)] as const,
+    ),
+  ),
+);
 const [first, second] = dishes;
 if (first === undefined || second === undefined) throw new Error("the pack has no dishes");
 
@@ -97,25 +113,25 @@ test("a press on a kind brings its dishes to the top and marks it, also the last
 
 test("the menu is one stop for Tab, the arrows move to the nearest plate and Enter opens the dish, which waits for Play", async () => {
   const { audio, router } = mount("/food");
-  await expect.element(menuLink("Khao mok gai")).toBeVisible();
+  await expect.element(menuLink("Pad kra pao")).toBeVisible();
   expect(menuLinks().filter(({ tabIndex }) => tabIndex === 0)).toHaveLength(1);
   menuLinks()[0]?.focus();
   const steps = [
-    ["{ArrowRight}", "Pad kra pao"],
     ["{ArrowRight}", "Khao man gai"],
+    ["{ArrowRight}", "Khao pad"],
     ["{ArrowDown}", "Khao kai jiao"],
-    ["{ArrowUp}", "Khao man gai"],
+    ["{ArrowUp}", "Khao pad"],
+    ["{ArrowLeft}", "Khao man gai"],
     ["{ArrowLeft}", "Pad kra pao"],
-    ["{ArrowLeft}", "Khao mok gai"],
-    ["{ArrowLeft}", "Khao mok gai"],
-    ["{ArrowUp}", "Khao mok gai"],
+    ["{ArrowLeft}", "Pad kra pao"],
+    ["{ArrowUp}", "Pad kra pao"],
   ] as const;
   for (const [keys, name] of steps) {
     await userEvent.keyboard(keys);
     await expect.element(menuLink(name)).toHaveFocus();
   }
   await userEvent.keyboard("{ArrowRight}{Enter}");
-  const opened = packDish("pad-kra-pao");
+  const opened = packDish("khao-man-gai");
   await expect.element(heading(opened.name)).toBeVisible();
   expect(router.state.location.pathname).toBe(`/food/${opened.slug}`);
   expect(audio.started).toEqual([]);
@@ -124,7 +140,7 @@ test("the menu is one stop for Tab, the arrows move to the nearest plate and Ent
 
 test("a dish that the arrows bring into sight stands clear of the row of kinds", async () => {
   mount("/food");
-  await expect.element(menuLink("Khao mok gai")).toBeVisible();
+  await expect.element(menuLink("Pad kra pao")).toBeVisible();
   menuLinks()[0]?.focus();
   await userEvent.keyboard("{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{ArrowUp}");
   await expect.element(menuLink("Tom yum goong")).toHaveFocus();
@@ -172,7 +188,7 @@ test("Escape goes back to the menu and the focus to the dish that was open", asy
   const { router } = mount("/food/khao-mok-gai");
   await expect.element(heading("Khao mok gai")).toBeVisible();
   await userEvent.keyboard("{ArrowRight}{Escape}");
-  await expect.element(menuLink("Pad kra pao")).toHaveFocus();
+  await expect.element(menuLink("Khao kai jiao")).toHaveFocus();
   expect(router.state.location.pathname).toBe("/food");
 });
 
@@ -190,11 +206,13 @@ test("an open dish has the others of its kind under it, and the arrows go on to 
   expect(router.history.length).toBe(1);
 });
 
-test("a click opens another dish and plays it, and Down opens the next one silently", async () => {
+test("a click opens another dish silently, as Down does, and Space says it", async () => {
   const { audio, router } = mount("/food/pad-thai");
   await row("Pad see ew").click();
   await expect.element(heading("Pad see ew")).toBeVisible();
-  expect(audio.started).toEqual([packDish("pad-see-ew").sentences.male.clip?.url]);
+  expect(audio.started).toEqual([]);
+  await userEvent.keyboard(" ");
+  await expect.poll(() => audio.started).toEqual([packDish("pad-see-ew").sentences.male.clip?.url]);
   await userEvent.keyboard("{ArrowDown}");
   await expect.element(heading("Pad see ew")).not.toBeInTheDocument();
   expect(audio.started).toHaveLength(1);
@@ -202,29 +220,32 @@ test("a click opens another dish and plays it, and Down opens the next one silen
 });
 
 test("the polite word changes the order, its Thai and its clip, silently", async () => {
-  const { audio, chosen } = mount(`/food/${first.slug}`);
-  await page.getByRole("button", { name: "kâ", exact: true }).click();
-  expect(chosen).toEqual(["female"]);
+  const { audio, sayAs } = mount(`/food/${first.slug}`);
+  await expect.element(heading(first.name)).toBeVisible();
+  sayAs("female");
   await expect
-    .element(page.getByRole("button", { name: /Show the vendor$/ }))
-    .toHaveTextContent(`${first.sentences.female.thai}Show the vendor`);
+    .poll(() => document.querySelector('[data-slot="stage-words"] [lang="th"]')?.textContent)
+    .toBe(first.sentences.female.thai);
   expect(audio.started).toEqual([]);
   await userEvent.keyboard(" ");
   expect(audio.started).toEqual([first.sentences.female.clip?.url]);
 });
 
-test("Slower slows the order and Space still plays it", async () => {
+test("Slower says the order slowly at once, and Space still stops and plays it", async () => {
   const { audio } = mount(`/food/${first.slug}`);
-  await page.getByRole("button", { name: "Slower" }).click();
-  await expect
-    .element(page.getByRole("button", { name: "Slower" }))
-    .toHaveAttribute("aria-pressed", "true");
+  const slower = page.getByRole("button", { name: "Slower" });
+  await slower.click();
+  await expect.element(slower).toHaveAttribute("aria-pressed", "true");
+  await expect.element(play()).toHaveAttribute("aria-pressed", "true");
+  expect([audio.started.length, audio.speed]).toEqual([1, 0.75]);
   await userEvent.keyboard(" ");
-  expect(audio.started).toHaveLength(1);
-  await expect.element(play(first.name)).toHaveAttribute("aria-pressed", "true");
+  await expect.element(play()).toHaveAttribute("aria-pressed", "false");
+  await userEvent.keyboard(" ");
+  await expect.element(play()).toHaveAttribute("aria-pressed", "true");
+  expect([audio.started.length, audio.speed]).toEqual([2, 0.75]);
 });
 
-test("the Thai card shows the vendor the order in two rows, and Escape closes only that", async () => {
+test("Show the vendor shows the order in two rows, and Escape closes only that", async () => {
   const { audio, router } = mount(`/food/${first.slug}`);
   const opener = page.getByRole("button", { name: /Show the vendor$/ });
   await opener.click();
@@ -260,25 +281,34 @@ test("without dishes the menu says so", async () => {
   expect(menuLinks()).toEqual([]);
 });
 
+/**
+ * Every dish is measured where the words have the least width and where the window is the lowest. On larger windows
+ * the same dishes are the tightest, so there the longest orders stand for all.
+ */
 test.each([
-  [1024, 768],
-  [1280, 660],
-  [1280, 800],
-  [1440, 900],
-  [1920, 1080],
+  [1024, 768, "the order alone", "every dish"],
+  [1280, 660, "the order alone", "every dish"],
+  [1280, 720, "every extra", "the longest orders"],
+  [1440, 900, "every extra", "the longest orders"],
+  [1920, 1080, "every extra", "the longest orders"],
 ])(
-  "at %ix%i the menu fits the width, and every order with its warning fits the window",
-  async (width, height) => {
+  "at %ix%i the menu fits the width, the slip always fits the window, and with %s so does the warning, for %s of the library",
+  async (width, height, fitsWith, which) => {
     await page.viewport(width, height);
-    const menu = mount("/food");
-    await expect.element(menuLink(first.name)).toBeVisible();
+    const committed = await library.listDishes();
+    const [firstDish] = committed;
+    if (firstDish === undefined) throw new Error("the library has no dishes");
+    const menu = mount("/food", committed);
+    await expect.element(menuLink(firstDish.name)).toBeVisible();
     const screen = page.getByRole("main").element();
     expectNoHorizontalOverflow(screen);
     expectTargets(screen);
     menu.unmount();
 
-    const { router } = mount(`/food/${first.slug}`);
-    for (const { slug, name } of dishes) {
+    const { router } = mount(`/food/${firstDish.slug}`, committed);
+    const extras = page.getByRole("group", { name: "Change your order" });
+    const measured = which === "every dish" ? committed : longestOrders(committed);
+    for (const { slug, name } of measured) {
       await router.navigate({ to: `/food/${slug}`, replace: true });
       await expect.element(heading(name)).toBeVisible();
       const stage = document.querySelector("[data-ride-scroller]");
@@ -286,7 +316,14 @@ test.each([
       await expect.poll(() => stage.querySelector('[data-slot="stage-row"]')).not.toBeNull();
       expect(stage.scrollWidth, `${slug}`).toBeLessThanOrEqual(stage.clientWidth);
       expect(stage.scrollHeight, `${slug}`).toBeLessThanOrEqual(stage.clientHeight);
-      expect(rowsOfWords(), `${slug}`).toBe(2);
+      expect(rowsOfWords(), `${slug}`).toBeLessThanOrEqual(width < 1280 ? 2 : 1);
+      for (const change of await library.getOrderChanges(slug)) {
+        await pressButton(extras.getByRole("button", { name: change.name }));
+        await expect.element(page.getByText(change.meaning)).toBeVisible();
+      }
+      const seen = fitsWith === "every extra" ? stage.scrollHeight : endOfSlip();
+      expect(seen, `${slug} with every extra`).toBeLessThanOrEqual(stage.clientHeight);
+      expect(stage.scrollWidth, `${slug} with every extra`).toBeLessThanOrEqual(stage.clientWidth);
     }
   },
 );
@@ -313,10 +350,19 @@ test.each(["light", "dark"] as const)(
   },
 );
 
+/** The ten dishes whose order takes the most syllables. */
+function longestOrders(all: readonly Dish[]): readonly Dish[] {
+  return all.toSorted((one, other) => syllablesIn(other) - syllablesIn(one)).slice(0, 10);
+}
+
+function syllablesIn({ sentences }: Dish): number {
+  return sentences.male.syllables.length;
+}
+
 interface MountedFood extends MountedRoutes {
   audio: FakeAudioPlayer;
-  /** Every polite word the switch saved. */
-  chosen: Voice[];
+  /** Changes the polite word, as Settings does. */
+  sayAs: (voice: Voice) => void;
 }
 
 function mount(initialPath: string, shown: readonly Dish[] = dishes): MountedFood {
@@ -324,24 +370,24 @@ function mount(initialPath: string, shown: readonly Dish[] = dishes): MountedFoo
   const motion = new FakeRideMotion();
   const slower = createSlowerStore();
   const memory = createStageMemory();
-  const chosen: Voice[] = [];
+  let sayAs: ((voice: Voice) => void) | undefined;
 
   function OpenDish() {
     const { slug } = useParams({ strict: false });
     const [voice, setVoice] = useState<Voice>("male");
+    useEffect(() => {
+      sayAs = setVoice;
+    }, []);
     const dish = shown.find((candidate) => candidate.slug === slug);
     if (dish === undefined) return null;
     return (
       <DishDesktop
         dishes={shown}
         dish={dish}
+        changes={changes.get(dish.slug) ?? []}
         audio={audio}
         slower={slower}
         voice={voice}
-        onVoiceChange={(next) => {
-          chosen.push(next);
-          setVoice(next);
-        }}
         memory={memory}
         motion={motion}
       />
@@ -358,7 +404,7 @@ function mount(initialPath: string, shown: readonly Dish[] = dishes): MountedFoo
       { path: "/food/$slug", component: OpenDish },
     ],
   });
-  return { ...routes, audio, chosen };
+  return { ...routes, audio, sayAs: (voice) => sayAs?.(voice) };
 }
 
 function menuLinks(): HTMLAnchorElement[] {
@@ -387,6 +433,13 @@ function heading(name: string) {
   return page.getByRole("heading", { level: 1, name, exact: true });
 }
 
-function play(name: string) {
-  return page.getByRole("button", { name: `Play: ${name}`, exact: true });
+function play() {
+  return page.getByRole("button", { name: "Play your order" });
+}
+
+/** Where the slip with the order ends in the window. */
+function endOfSlip(): number {
+  const slip = document.querySelector('[data-slot="order-line"]')?.closest("section");
+  if (slip === null || slip === undefined) throw new Error("the page has no slip");
+  return boxOf(slip).bottom;
 }

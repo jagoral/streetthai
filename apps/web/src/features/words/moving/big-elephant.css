@@ -1,0 +1,138 @@
+.big-size {
+  transform: translate(14px, -5px) scale(0.36);
+
+  [data-step="1"] & {
+    transform: translate(11px, -5px) scale(0.76);
+  }
+
+  [data-step="2"] & {
+    transform: translate(7px, -5px) scale(1);
+  }
+}
+
+.big-ear {
+  transform-origin: 66px 76px;
+}
+
+.big-tail {
+  transform-origin: 134px 82px;
+}
+
+.big-head {
+  transform-origin: 74px 88px;
+}
+
+.big-ant {
+  transform: translateX(40px);
+
+  :is([data-next="2"], [data-step="2"]) & {
+    transform: none;
+  }
+}
+
+.big-ant .ant-head {
+  [data-step="2"] & {
+    transform: rotate(-34deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-next="2"] {
+    & .big-ant {
+      transition: transform 480ms linear;
+
+      @starting-style {
+        transform: translateX(40px);
+      }
+    }
+
+    & .big-ant .ant-leg {
+      animation: ant-stride 80ms linear 6 alternate;
+    }
+  }
+
+  :is([data-step="1"], [data-step="2"]):not([data-next]) .big-size {
+    animation: big-grow calc(var(--voice-for) * 1.7) var(--voice-at) backwards;
+  }
+
+  [data-step="2"]:not([data-next]) .big-size {
+    animation-name: big-grow-on;
+  }
+
+  [data-step="2"] .big-ant .ant-head {
+    animation: big-look 420ms var(--ease-spring) calc(var(--voice-at) + var(--voice-for)) backwards;
+  }
+
+  [data-step="2"] .big-ant .ant-eye {
+    animation: moving-blink 200ms linear calc(var(--voice-at) + var(--voice-for) + 600ms);
+  }
+
+  [data-step="1"]:not([data-next]) .big-size {
+    & .big-ear {
+      animation: big-ear 520ms var(--ease-settle) calc(var(--voice-at) + var(--voice-for) * 0.8);
+    }
+
+    & .big-tail {
+      animation: big-tail 700ms var(--ease-settle) calc(var(--voice-at) + var(--voice-for) * 0.8);
+    }
+
+    & .moving-eye {
+      animation: moving-blink 200ms linear calc(var(--voice-at) + var(--voice-for) + 500ms);
+    }
+  }
+}
+
+/* It grows as long as the word lasts, and then its weight settles. */
+@keyframes big-grow {
+  0% {
+    transform: translate(14px, -5px) scale(0.36);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.4, 1);
+  }
+
+  59% {
+    transform: translate(11px, -5px) scale(0.78, 0.82);
+    animation-timing-function: ease-in-out;
+  }
+
+  78% {
+    transform: translate(11px, -5px) scale(0.79, 0.73);
+  }
+}
+
+@keyframes big-grow-on {
+  0% {
+    transform: translate(11px, -5px) scale(0.76);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.4, 1);
+  }
+
+  59% {
+    transform: translate(7px, -5px) scale(1, 1.02);
+    animation-timing-function: ease-in-out;
+  }
+
+  78% {
+    transform: translate(7px, -5px) scale(1.02, 0.95);
+  }
+}
+
+@keyframes big-look {
+  0% {
+    transform: none;
+  }
+}
+
+@keyframes big-ear {
+  40% {
+    transform: rotate(-16deg) scaleX(1.12);
+  }
+}
+
+@keyframes big-tail {
+  30% {
+    transform: rotate(-24deg);
+  }
+
+  65% {
+    transform: rotate(14deg);
+  }
+}

@@ -25,6 +25,7 @@ import {
   type Speaker,
 } from "./conversation-steps.ts";
 import { highPoliteReason, whyHighPoliteWord } from "../../lib/high-polite-word.ts";
+import { vowelHelp } from "../sounds/vowel-help.ts";
 
 /** A note under the line. The part in `now` is what the Learner does now, and stands out. */
 export interface Note {
@@ -229,11 +230,7 @@ export function noteOf(
   switch (key) {
     case "hello":
       return {
-        text: `You meet your neighbour. ${
-          voice === "male"
-            ? `Women usually say ${female}, and men say ${male}.`
-            : `Men usually say ${male}, and women say ${female}.`
-        } The line and its colour show the tone of each syllable. Another tone can make another word.`,
+        text: "You meet your neighbour. The line and its colour show the tone of each syllable. Another tone can make another word.",
       };
     case "own-name":
       return run.isOpen
@@ -390,7 +387,7 @@ function sellerNote(
 /** Its bar looks like deleted text inside a word, so it stands alone too. The sound intro teaches it again. */
 const newVowel: LetterHelp = {
   letter: "ʉ",
-  text: "This letter is a vowel. Say “oo” as in “food”, with your lips spread, not round.",
+  text: `This letter is a vowel. ${vowelHelp["ʉ"]}`,
 };
 /** What stands over the prices. */
 export const choosePrice = "Choose the price you hear";

@@ -102,15 +102,24 @@ describe("line by line", () => {
 
   test("the second list of countries closes with Back, and an answer from it goes on", () => {
     const asks = at({ part: "learn", key: "ask-country" });
-    const open = conversationRun(asks, { type: "showed-countries" });
-    expect([open.showsMoreCountries, open.place]).toEqual([true, asks.place]);
+    const open = conversationRun(asks, { type: "showed-more" });
+    expect([open.showsMore, open.place]).toEqual([true, asks.place]);
     const back = after(open, "back");
-    expect([back.showsMoreCountries, back.place]).toEqual([false, asks.place]);
+    expect([back.showsMore, back.place]).toEqual([false, asks.place]);
     const irish = conversationRun(open, { type: "chose-country", country: "from-ireland" });
-    expect([keyOf(irish), irish.showsMoreCountries]).toEqual(["own-country", false]);
-    expect(after(irish, "back").showsMoreCountries).toBe(false);
-    const work = at({ part: "learn", key: "ask-work" });
-    expect(conversationRun(work, { type: "showed-countries" })).toBe(work);
+    expect([keyOf(irish), irish.showsMore]).toEqual(["own-country", false]);
+    expect(after(irish, "back").showsMore).toBe(false);
+  });
+
+  test("the second list of jobs opens at the question about the work, and nowhere else", () => {
+    const asks = at({ part: "learn", key: "ask-work" }, polish);
+    const open = conversationRun(asks, { type: "showed-more" });
+    expect([open.showsMore, open.place]).toEqual([true, asks.place]);
+    expect(after(open, "back").showsMore).toBe(false);
+    const nurse = conversationRun(open, { type: "chose-occupation", occupation: "im-a-nurse" });
+    expect([keyOf(nurse), nurse.showsMore]).toEqual(["own-work", false]);
+    const nice = at({ part: "learn", key: "nice" }, polish);
+    expect(conversationRun(nice, { type: "showed-more" })).toBe(nice);
   });
 
   test("“None of these” takes the question back, and Back shows it again", () => {

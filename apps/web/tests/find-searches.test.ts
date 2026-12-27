@@ -6,21 +6,17 @@ import { extraDishWords, extraSetWords, extraWords } from "../src/features/words
 import { foods, isPlainlyNoFood, namesFood } from "../src/features/words/foods.ts";
 import { findWords, isNothing } from "../src/features/words/find-words.ts";
 
-const {
-  wordSets: sets,
-  phrases,
-  topics,
-  dishes,
-} = createContentCatalog("internal", committedLibrary);
+const { phrases, topics, loadLists } = createContentCatalog("internal", committedLibrary);
+const { wordSets: sets, dishes } = await loadLists();
 
 /** What beginners type, most of it from the learner tests, and the phrase that has to come first. */
 const searches: readonly (readonly [typed: string, phraseId: string])[] = [
   ["toilet", "where-toilet"],
   ["where is the toilet", "where-toilet"],
   ["Where's the bathroom?", "where-toilet"],
-  ["taxi", "stop-here"],
-  ["taxi driver", "stop-here"],
-  ["driver", "stop-here"],
+  ["taxi", "to-this-place"],
+  ["taxi driver", "to-this-place"],
+  ["driver", "to-this-place"],
   ["stop", "stop-here"],
   ["pull over", "stop-here"],
   ["petrol station", "fill-it-up"],
@@ -29,7 +25,7 @@ const searches: readonly (readonly [typed: string, phraseId: string])[] = [
   ["no spice", "not-spicy"],
   ["spicy no", "not-spicy"],
   ["not too spicy", "less-spicy"],
-  ["can i pay by card", "pay-by-card"],
+  ["can i pay by card", "can-i-pay-by-card"],
   ["too expensive", "bit-expensive"],
   ["slow down", "drive-slower"],
   ["how do i get there", "how-to-get-there"],
@@ -51,11 +47,17 @@ const searches: readonly (readonly [typed: string, phraseId: string])[] = [
   ["bill", "check-bill"],
   ["how much", "how-much"],
   ["how much is this", "how-much"],
-  ["pay", "pay-by-scan"],
-  ["credit card", "pay-by-card"],
+  ["pay", "can-i-pay-by-card"],
+  ["credit card", "can-i-pay-by-card"],
   ["doctor", "to-hospital"],
   ["i need a doctor", "to-hospital"],
   ["emergency", "help-me"],
+  ["help", "help-me"],
+  ["help me", "help-me"],
+  ["ambulance", "call-an-ambulance"],
+  ["hospital", "to-hospital"],
+  ["police", "call-the-police"],
+  ["hurt", "call-an-ambulance"],
   ["i am sick", "dont-feel-well"],
   ["i'm lost", "im-lost"],
   ["i cannot", "i-cant"],
@@ -91,6 +93,24 @@ const searches: readonly (readonly [typed: string, phraseId: string])[] = [
 
 test.each(searches)("“%s” finds %s first", (typed, id) => {
   expect(phraseIds(typed)[0]).toBe(id);
+});
+
+test.each(["help", "emergency", "ambulance", "hospital", "doctor", "police"])(
+  "“%s” shows its free phrase over the words",
+  (typed) => {
+    const found = findWords({ sets, phrases, topics, dishes }, typed);
+    expect(found?.phrasesFirst).toBe(true);
+    expect(found?.phrases[0]?.phrase.access).toBe("free");
+  },
+);
+
+test("“help” shows every free phrase that calls for help before the locked ones", () => {
+  expect(phraseIds("help").slice(0, 4).toSorted()).toEqual([
+    "call-an-ambulance",
+    "call-the-police",
+    "help-me",
+    "to-hospital",
+  ]);
 });
 
 test.each([
@@ -450,6 +470,47 @@ test("food as such leads to all dishes, and a single food, a diet or a refusal n
     "fo",
   ];
   expect([...foods, ...others].filter((text) => find(text).leadsToFood)).toEqual([]);
+});
+
+test("a taste leads to Food with that choice made", () => {
+  const typed: readonly (readonly [string, readonly string[]])[] = [
+    ["spicy", ["spicy"]],
+    ["Spicy food", ["spicy"]],
+    ["not spicy", ["not-spicy"]],
+    ["non-spicy dishes", ["not-spicy"]],
+    ["spicy no", ["not-spicy"]],
+    ["mild", ["not-spicy"]],
+    ["something that isn't spicy", ["not-spicy"]],
+    ["I want something not too spicy", ["not-spicy"]],
+    ["not fried", ["not-fried"]],
+    ["food without fried", ["not-fried"]],
+    ["not spicy, not fried", ["not-spicy", "not-fried"]],
+    ["spicy but not fried", ["spicy", "not-fried"]],
+  ];
+  expect(typed.map(([text]) => [text, find(text).taste?.chosen])).toEqual(typed);
+  expect(typed.filter(([text]) => find(text).saysHowDishesAreFound)).toEqual([]);
+});
+
+test("what is in a dish never leads to a taste", () => {
+  const typed = [
+    ...foods,
+    "peanuts",
+    "no chili",
+    "no spicy sauce",
+    "not fried egg",
+    "is this spicy",
+    "are there spicy dishes with shrimp",
+    "allergic to spicy food",
+    "fried",
+    "healthy",
+    "spicy shrimp",
+    "vegetarian",
+    "menu",
+  ];
+  expect(typed.filter((text) => find(text).taste !== undefined)).toEqual([]);
+  expect(
+    ["peanuts", "shrimp", "no chili"].filter((text) => !find(text).saysHowDishesAreFound),
+  ).toEqual([]);
 });
 
 test("the line on dishes stands first for a food, a diet and a refusal, and not for a plain no", () => {

@@ -6,7 +6,7 @@ import { pageTitle } from "../lib/page-title.ts";
 
 export const Route = createFileRoute("/settings/polite")({
   ssr: false,
-  loader: ({ context }) => loadSampleCard(context.content, "takeaway"),
+  loader: ({ context }) => loadSampleCard(context.content),
   head: () => pageTitle("Polite word"),
   component: PolitePage,
 });

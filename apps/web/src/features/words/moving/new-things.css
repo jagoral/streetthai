@@ -1,0 +1,88 @@
+.new-cloth {
+  transform-origin: 116px -60px;
+}
+
+.new-cloth-case {
+  transform-origin: 44px -44px;
+}
+
+:is([data-step="1"], [data-step="2"]) .new-cloth-chair,
+[data-step="2"] .new-cloth-case {
+  opacity: 0;
+}
+
+.new-spark {
+  opacity: 0;
+}
+
+:is([data-step="1"], [data-step="2"]) .new-spark-chair,
+[data-step="2"] .new-spark-case {
+  opacity: 1;
+}
+
+.new-label-chair {
+  transform-origin: 130px -48px;
+}
+
+.new-label-case {
+  transform-origin: 52px -42px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-step="1"]:not([data-next]) .new-cloth-chair,
+  [data-step="2"] .new-cloth-case {
+    animation: new-cloth calc(var(--voice-for) * 1.4) var(--voice-at) backwards;
+  }
+
+  [data-step="1"]:not([data-next]) .new-label-chair,
+  [data-step="2"] .new-label-case {
+    animation: new-label 900ms ease-in-out calc(var(--voice-at) + var(--voice-for) * 0.7);
+  }
+
+  [data-step="1"]:not([data-next]) .new-spark-chair .moving-spark,
+  [data-step="2"] .new-spark-case .moving-spark {
+    animation: new-spark 460ms var(--ease-spring) calc(var(--voice-at) + var(--voice-for)) backwards;
+  }
+}
+
+/* It is pulled up and away as long as the word lasts. */
+@keyframes new-cloth {
+  0% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translateY(-10px) scale(0.86, 0.96);
+    animation-timing-function: cubic-bezier(0.4, 0.2, 0.7, 1);
+  }
+
+  85%,
+  100% {
+    opacity: 1;
+    transform: translate(-26px, -110px) rotate(-26deg) scale(0.6, 0.9);
+  }
+}
+
+@keyframes new-label {
+  20% {
+    transform: rotate(24deg);
+  }
+
+  50% {
+    transform: rotate(-16deg);
+  }
+
+  78% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes new-spark {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-60deg);
+  }
+}

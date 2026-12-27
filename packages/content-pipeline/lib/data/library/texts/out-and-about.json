@@ -5,9 +5,9 @@
     "line": "ค่าเข้า=kâa:f-kâo:f=admission_fee เท่าไหร่=tâo:f-rài:l=how_much *",
     "replies": [
       {
-        "meaning": "The admission fee is 95 baht.",
+        "meaning": "A hundred baht.",
         "question": false,
-        "line": "ค่าเข้า=kâa:f-kâo:f เก้าสิบ=gâao:f-sìp:l ห้า=hâa:f บาท=bàat:l *"
+        "line": "ร้อย=rɔ́ɔi:h บาท=bàat:l *"
       },
       {
         "meaning": "How many people?",
@@ -316,9 +316,9 @@
         "line": "ชา=chaa:m ขิง=kǐng:r *"
       },
       {
-        "meaning": "It's massage oil.",
+        "meaning": "It's green curry.",
         "question": false,
-        "line": "น้ำมัน=nám:h-man:m นวด=nûat:f *"
+        "line": "แกง=gɛɛng:m เขียว=kǐao:r หวาน=wǎan:r *"
       }
     ]
   },

@@ -1,0 +1,117 @@
+import type { ContentCatalog, PhraseSummary } from "@streetthai/content";
+import { useHydrated } from "@tanstack/react-router";
+import { useState } from "react";
+import type { PlaceStore } from "../topics/places.ts";
+import type { MetDaysStore } from "./met-days.ts";
+import { firstLeft, isOpenWith, pass, phrasesOf, untilOf } from "./end-of-day.ts";
+import { offerFrom, offerToday, oldLinesBefore } from "./offer.ts";
+import { oldLines } from "./old-lines.ts";
+
+export interface OldPhrasesSource {
+  readonly content: ContentCatalog;
+  readonly places: PlaceStore;
+  readonly metDays: MetDaysStore;
+  readonly hasPaidAccess: boolean | undefined;
+  /** Whether the app does not know the access yet. Until then nothing comes back. */
+  readonly isWaiting: boolean;
+}
+
+/** The phrases from earlier days that come now: the first part of the day, or the one after its Scene. */
+export interface OldPhrases {
+  /** Whether the device was asked. The server and the first render in the browser know nothing. */
+  readonly isKnown: boolean;
+  /** Whether they come after the new phrases, as the end of the day. */
+  readonly isAfter: boolean;
+  /** All of this part, also those that are done. */
+  readonly phrases: readonly PhraseSummary[];
+  /** The place of the open one, or `undefined` when none is left. */
+  readonly at: number | undefined;
+  readonly isLast: boolean;
+  /** Counts the open one as met today. The Learner's place in the Topics stays. */
+  readonly hear: () => void;
+  readonly miss: (isMissed: boolean) => void;
+  /** Leaves the open one for the next one. */
+  readonly goOn: () => void;
+  /** Leaves all of them for today, without a change on this screen. */
+  readonly leave: () => void;
+  /** Takes them off this screen. */
+  readonly close: () => void;
+  /** Asks again, once the Scene of the day has ended on this screen. */
+  readonly refresh: () => void;
+}
+
+/** Follows the phrases of today through one visit. A later visit goes on at the first one that is left. */
+export function useOldPhrases(source: OldPhrasesSource): OldPhrases {
+  const { metDays, isWaiting } = source;
+  const isReady = useHydrated() && !isWaiting;
+  const [run, setRun] = useState<Run | undefined>(undefined);
+  if (isReady && (run === undefined || isOutdated(run, source))) setRun(runFrom(source));
+  const [missedId, setMissedId] = useState<string | undefined>(undefined);
+  const { phrases, at, isAfter } = run ?? noRun;
+  const open = at === undefined ? undefined : phrases[at];
+  const following = at === undefined ? undefined : firstLeft(metDays, phrases, at + 1);
+
+  return {
+    isKnown: run !== undefined,
+    isAfter,
+    phrases,
+    at,
+    isLast: open !== undefined && following === undefined,
+    hear() {
+      if (open === undefined) return;
+      metDays.repeat(open.id);
+      if (missedId === open.id) metDays.miss(open.id, true);
+    },
+    miss(isMissed) {
+      if (open === undefined) return;
+      metDays.miss(open.id, isMissed);
+      setMissedId(isMissed ? open.id : undefined);
+    },
+    goOn() {
+      if (open !== undefined) pass(metDays, [open.id]);
+      setRun((last = noRun) => ({ ...last, at: following }));
+    },
+    leave: () =>
+      pass(
+        metDays,
+        phrases.map(({ id }) => id),
+      ),
+    close: () => setRun((last = noRun) => ({ ...last, at: undefined })),
+    refresh: () => setRun(runFrom(source)),
+  };
+}
+
+interface Run {
+  readonly isAfter: boolean;
+  readonly phrases: readonly PhraseSummary[];
+  readonly at: number | undefined;
+  /** Whether the Learner had the Pass when the phrases were chosen. */
+  readonly hadPass: boolean;
+}
+
+const noRun: Run = { isAfter: false, phrases: [], at: undefined, hadPass: false };
+
+/** Whether a phrase of the run is closed by now, or the Pass that has just become known may bring some. */
+function isOutdated({ phrases, hadPass }: Run, { hasPaidAccess }: OldPhrasesSource): boolean {
+  if (phrases.length === 0) return hasPaidAccess === true && !hadPass;
+  return phrases.some((phrase) => !isOpenWith(hasPaidAccess, phrase));
+}
+
+function runFrom({ content, places, metDays, hasPaidAccess }: OldPhrasesSource): Run {
+  const isOpen = hasPaidAccess === true;
+  const { due } = oldLines({ content, metDays, places: places.read(), hasPaidAccess: isOpen });
+  const old = due.filter(({ kind }) => kind === "phrase");
+  const kept = offerToday(metDays);
+  let offer = kept ?? offerFrom(old, metDays.missed(), metDays.today());
+  if (offer !== kept && offer.lines.length > 0) {
+    offer = { ...offer, until: untilOf(content.topics, places.read(), isOpen) };
+    metDays.keepOffer(offer);
+  }
+  const before = phrasesOf(content, offer.lines.slice(0, oldLinesBefore), hasPaidAccess);
+  const first = { isAfter: false, phrases: before, at: firstLeft(metDays, before, 0) };
+  const isEnd =
+    offer.until !== undefined && metDays.isToday(metDays.read().get(offer.until)?.last ?? "");
+  if (first.at !== undefined || !isEnd) return { ...first, hadPass: isOpen };
+  const after = phrasesOf(content, offer.lines.slice(oldLinesBefore), hasPaidAccess);
+  return { isAfter: true, phrases: after, at: firstLeft(metDays, after, 0), hadPass: isOpen };
+}

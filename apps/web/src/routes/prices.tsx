@@ -12,7 +12,7 @@ import {
 import { phrasesOf } from "../features/topics/topic-words.ts";
 import { wordsOf } from "../features/words/set-words.ts";
 import { ByWidth } from "../stage/by-width.tsx";
-import { pricesTitle } from "../features/price-drill/prices-words.ts";
+import { pricesSet, pricesTitle } from "../features/price-drill/prices-words.ts";
 import { pageTitle } from "../lib/page-title.ts";
 import { createStageMemory } from "../stage/stage-memory.ts";
 
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/prices")({
 
 function PriceDrillPage() {
   const prices = Route.useLoaderData();
-  const { audio, listScroll, stage } = Route.useRouteContext();
+  const { audio, content, listScroll, numbersFirst, stage } = Route.useRouteContext();
   const opened = useOpenedIn();
   const link = pricesBack(opened);
   const list = listOf(opened);
@@ -44,6 +44,8 @@ function PriceDrillPage() {
     audio,
     memory: isRunning ? stage : untouched,
     random: isRunning ? random : unmixed,
+    numbersFirst:
+      isRunning && content.wordSets.some(({ id }) => id === pricesSet) ? numbersFirst : undefined,
   };
   const phone = <PriceDrillScreen {...shared} exit={onPhone} />;
   const desktop = <PriceDrillStage {...shared} exit={onDesktop} />;

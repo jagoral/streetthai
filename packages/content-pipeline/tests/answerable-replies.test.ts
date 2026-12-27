@@ -13,7 +13,7 @@ type Way =
   | { readonly open: string };
 
 const firstConversation = "The first conversation teaches the answer before the lessons.";
-const yes = { tip: "no-thank-you", says: "To accept, say ao" };
+const yes = { line: "yes-please" };
 const right = { tip: "have-this-one", says: "say châi" };
 
 /** Every question that a reply of the free Topics asks: `card: reply` and what answers it. */
@@ -26,11 +26,14 @@ const ways: Readonly<Record<string, Way>> = {
   "bottle-of-water: One bottle, right?": right,
   "bottle-of-water: Would you like ice with that?": yes,
   "it-isnt: Which one, then?": { line: "have-this-one" },
+  "have-this-one: It's a bit spicy, OK?": { tip: "have-this-one", says: "mâi dâai, I can't" },
   "where-from: I'm from Bangkok. And you?": { line: "from-uk" },
-  "from-uk: You live here, right?": { line: "live-here" },
+  "from-uk: What's your name?": { line: "my-name-sam" },
   "live-here: Where are you from?": { line: "from-uk" },
   "on-holiday: Where are you from?": { line: "from-uk" },
-  "on-holiday: Do you like Thailand?": { line: "yes-i-like-it" },
+  "live-here: Have you been here long?": { line: "three-days" },
+  "on-holiday: How many days have you been here?": { line: "three-days" },
+  "three-days: Do you like Thailand?": { line: "yes-i-like-it" },
   "nice-to-meet-you: What do you do?": { open: firstConversation },
   "im-good: Have you eaten yet?": { line: "eaten-already" },
   "eaten-yet: Not yet. Have you?": { line: "eaten-already" },
@@ -45,18 +48,24 @@ const ways: Readonly<Record<string, Way>> = {
   },
   "work-at-a-company: What kind of work?": { tip: "work-online", says: "name your job" },
   "studying: What are you studying?": { line: "learning-thai" },
-  "studying: Which year are you in?": { tip: "studying", says: "which year" },
+  "studying: Which year are you in?": { tip: "studying", says: "second year" },
   "retired: What did you do before?": { tip: "retired", says: "your old job" },
   "sorry-what: What's your name?": { line: "my-name-sam" },
+  "eat-here: What would you like?": { line: "have-this-one" },
   "not-spicy: No chili at all, right?": { line: "thats-right" },
   "no-chili: Is it okay to add pepper?": { line: "ok-can-do" },
   "less-sweet: What percent sweet?": { tip: "less-sweet", says: "what percent" },
   "takeaway: Do you want a spoon and fork?": yes,
+  "no-bag: Would you like a receipt?": yes,
   "pay-cash: Do you have small change?": { tip: "pay-cash", says: "Say mii" },
+  "to-this-place: Which lane is it?": { line: "dont-know" },
   "stop-here: Is just ahead okay?": { line: "ok-can-do" },
   "out-for-walk: Have you eaten yet?": { line: "eaten-already" },
   "im-lost: Where do you want to go?": { tip: "im-lost", says: "to show next" },
   "help-me: What happened?": { line: "call-an-ambulance" },
+  "call-the-police: What happened?": {
+    open: "It depends on what happened. The tip has the numbers to call.",
+  },
   "to-hospital: Which hospital?": { tip: "to-hospital", says: "which hospital" },
 };
 

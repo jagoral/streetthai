@@ -1,9 +1,9 @@
 import { expect, test } from "vitest";
 import { countFound, findWords } from "../src/features/words/find-words.ts";
 import { wordSections } from "../src/features/words/word-sections.ts";
-import { manySetsCatalog, wordSetCatalog } from "./word-set-library.ts";
+import { manySetsCatalog, wholeSets as sets, wordSetCatalog } from "./word-set-library.ts";
 
-const { wordSets: sets, phrases, topics } = wordSetCatalog;
+const { phrases, topics } = wordSetCatalog;
 
 test("it looks from the second letter, at the start of any word, in words and in names", () => {
   expect(find("c")).toBeUndefined();
@@ -163,7 +163,14 @@ function isSetFirst(text: string) {
   return findWords({ sets, phrases: [], topics, dishes: [] }, text)?.setsFirst;
 }
 
-const nothing = { words: [], sets: [], phrases: [], dishes: [], leadsToFood: false };
+const nothing = {
+  words: [],
+  sets: [],
+  phrases: [],
+  dishes: [],
+  leadsToFood: false,
+  taste: undefined,
+};
 
 function count(text: string): string {
   return countFound(findWords({ sets, phrases: [], topics, dishes: [] }, text) ?? nothing);

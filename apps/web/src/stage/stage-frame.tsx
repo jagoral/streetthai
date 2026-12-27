@@ -69,6 +69,8 @@ export interface StageHeadingProps {
   title: string;
   /** A row that belongs to one title. It keeps its space while another title shows. */
   row?: HeadingRow | undefined;
+  /** What stands beside the title when both fit, whichever title shows. It takes no height there. */
+  beside?: ReactNode;
 }
 
 export interface HeadingRow {
@@ -82,7 +84,9 @@ export interface HeadingRow {
 }
 
 /** The label and the title over the large words. Its place depends on the window alone. */
-export function StageHeading({ label, note, title, detail, remark, row }: StageHeadingProps) {
+export function StageHeading(props: StageHeadingProps) {
+  const { label, note, title, detail, remark, row, beside } = props;
+  const heading = <TitleBeside title={title} beside={beside} />;
   return (
     <div
       className={cn("flex shrink-0 flex-col gap-1", row?.isBeside === true ? "mb-3.25" : "mb-4.5")}
@@ -91,11 +95,7 @@ export function StageHeading({ label, note, title, detail, remark, row }: StageH
         <span className="flex shrink-0 items-center gap-2.5 whitespace-nowrap">{label}</span>
         {note !== undefined && <span className="shrink-0">{note}</span>}
       </p>
-      {row === undefined ? (
-        <h2 className={titleClassName}>{title}</h2>
-      ) : (
-        <TitleWithRow title={title} row={row} />
-      )}
+      {row === undefined ? heading : <TitleWithRow title={title} row={row} heading={heading} />}
       {detail !== undefined && (
         <p className="text-ui-lead text-pretty wrap-anywhere grand:text-ui-lead-lg">{detail}</p>
       )}
@@ -137,10 +137,23 @@ export interface LargestWords {
 interface TitleWithRowProps {
   title: string;
   row: HeadingRow;
+  /** The title that shows while the row does not. */
+  heading: ReactNode;
+}
+
+function TitleBeside({ title, beside }: Pick<StageHeadingProps, "title" | "beside">) {
+  const heading = <h2 className={titleClassName}>{title}</h2>;
+  if (beside === undefined || beside === false || beside === null) return heading;
+  return (
+    <div className="flex flex-wrap items-baseline gap-x-7">
+      {heading}
+      <div className="-my-2 max-w-full empty:hidden">{beside}</div>
+    </div>
+  );
 }
 
 /** The title that has the row decides how much space both take, also while another title shows. */
-function TitleWithRow({ title, row }: TitleWithRowProps) {
+function TitleWithRow({ title, row, heading }: TitleWithRowProps) {
   const { isShown } = row;
   return (
     <div className="grid grid-cols-1">
@@ -161,7 +174,7 @@ function TitleWithRow({ title, row }: TitleWithRowProps) {
           {row.content}
         </div>
       </div>
-      {!isShown && <h2 className={cn(titleClassName, "col-start-1 row-start-1")}>{title}</h2>}
+      {!isShown && <div className="col-start-1 row-start-1">{heading}</div>}
     </div>
   );
 }

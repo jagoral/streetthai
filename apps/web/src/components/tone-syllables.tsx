@@ -7,6 +7,7 @@ import {
   type PhraseSizeName,
   type Tone,
   lineJoinGap,
+  soundWidth,
 } from "@streetthai/ui";
 import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { cn } from "../lib/utils.ts";
@@ -21,6 +22,9 @@ export const toneText = {
   high: "text-tone-high",
   rising: "text-tone-rising",
 } as const satisfies Record<Tone, string>;
+
+/** How pale a stroke is while the ball rides and has not filled it yet. It keeps a contrast of 3 to 1. */
+export const strokeAhead = "opacity-75 dark:opacity-56";
 
 /**
  * The hyphen after a syllable of a large line whose syllables are placed one by one, `lineJoinGap` apart. It takes
@@ -49,6 +53,8 @@ export interface ToneSyllablesProps {
   syllables: readonly Syllable[];
   /** The largest size the phrase may take. It steps down until every word fits a row. */
   size?: PhraseSizeName;
+  /** How many rows the largest size may take, two by default. With more it steps down. */
+  rows?: number;
   /** The size that the screen has worked out itself, and the width that breaks the rows. It replaces `size`. */
   fitted?: FittedPhrase | undefined;
   /** The ball that rides these strokes. Leave it out for a phrase that has no clip. */
@@ -58,8 +64,8 @@ export interface ToneSyllablesProps {
   /** What the line belongs to, by which it travels to the next screen (`tuneOf`). */
   tune?: string | undefined;
   /**
-   * The meaning of each word, under the middle of its strokes, so that it belongs to all its syllables. One
-   * wider than its word starts where the word starts. It needs `fitted`, which knows their widths.
+   * The meaning of each word, under the middle of its strokes, so that it belongs to all its syllables. It needs
+   * `fitted`, which knows their widths.
    */
   meanings?: MeaningsUnder | undefined;
 }
@@ -75,12 +81,21 @@ export interface MeantRow {
 
 export interface MeaningsUnder {
   readonly texts: readonly string[];
-  /** The least width of each word in px, so that its meaning keeps its space to the next one. */
-  readonly widths: readonly (number | undefined)[];
+  /** Where each word and its meaning stand. */
+  readonly places: readonly MeaningPlace[];
   /** The row of each word. */
   readonly rows: readonly MeantRow[];
   /** The type of the texts. */
   readonly className: string;
+}
+
+export interface MeaningPlace {
+  /** The least width of the word in px, so that its meaning keeps its space to the next one. */
+  readonly minWidth?: number;
+  /** Where the meaning starts from the start of its word, in px. Without it, it stands under the middle. */
+  readonly left?: number;
+  /** The width of a meaning in two rows, in px. */
+  readonly width?: number;
 }
 
 export interface FittedPhrase {
@@ -95,12 +110,14 @@ export interface FittedPhrase {
  * A phrase as ch.06 tone syllables: each Sound Spelling syllable in its tone colour (mid is ink)
  * stands above its tone stroke. The words share one baseline; the strokes are as high as the voice. Syllables that join the next one form one
  * hyphenated word. Rows break between words; a word breaks after a hyphen only when it is wider than
- * a row at every size. With a `ride`, a ring waits on the first stroke until the clip sounds, then the
- * ball rides: strokes ahead dim and fill as it passes, and the words never move.
+ * a row at every size, and its meaning then stands under the last of its rows. With a `ride`, a ring waits on
+ * the first stroke until the clip sounds, then the ball rides: strokes ahead dim and fill as it passes, and the
+ * words never move.
  */
 export function ToneSyllables({
   syllables,
   size: largest = "phrase",
+  rows = maxPhraseRows,
   fitted,
   ride,
   ring = true,
@@ -112,7 +129,7 @@ export function ToneSyllables({
   const container = ride?.phrase ?? ownContainer;
   const phrase = wordsOfLine(syllables);
   const [measured, setMeasured] = useState<PhraseSizeName | undefined>(undefined);
-  const sizeName = measured ?? fittingSize(estimatedWidths(phrase), typicalRowWidth, largest);
+  const sizeName = measured ?? fittingSize(estimatedWidths(phrase), typicalRowWidth, largest, rows);
   const size = fitted?.size ?? phraseSizes[sizeName];
   const isFitted = fitted?.size !== undefined;
 
@@ -123,9 +140,9 @@ export function ToneSyllables({
       const rowWidth = Number.parseFloat(getComputedStyle(element).width);
       if (!(rowWidth > 0)) return;
       const widths = measuredWidths(element);
-      const steady = fittingSize(widths, rowWidth - measuringSlack, largest);
+      const steady = fittingSize(widths, rowWidth - measuringSlack, largest, rows);
       setMeasured((current) =>
-        current === steady ? current : fittingSize(widths, rowWidth, largest),
+        current === steady ? current : fittingSize(widths, rowWidth, largest, rows),
       );
     };
     fit();
@@ -133,7 +150,7 @@ export function ToneSyllables({
     observer.observe(element);
     for (const text of element.querySelectorAll(syllableText)) observer.observe(text);
     return () => observer.disconnect();
-  }, [container, isFitted, largest, syllables]);
+  }, [container, isFitted, largest, rows, syllables]);
 
   return (
     <div
@@ -148,6 +165,7 @@ export function ToneSyllables({
     >
       {phrase.map((word, wordIndex) => {
         const row = meanings?.rows.find(({ to }) => wordIndex < to);
+        const { minWidth, left, width } = meanings?.places[wordIndex] ?? {};
         return (
           <Fragment key={wordIndex}>
             {wordIndex > 0 &&
@@ -157,7 +175,12 @@ export function ToneSyllables({
             <span
               data-slot="tone-word"
               className={row && "relative"}
-              style={row && { minWidth: meanings?.widths[wordIndex], height: row.height }}
+              style={
+                row && {
+                  minWidth,
+                  marginBottom: row.height - size.rowHeight,
+                }
+              }
             >
               {word.map((syllable, syllableIndex) => (
                 <ToneSyllable
@@ -174,10 +197,12 @@ export function ToneSyllables({
                 <span
                   data-slot="word-meaning"
                   className={cn(
-                    "absolute inset-x-0 text-center font-interface font-normal whitespace-nowrap text-foreground",
+                    "absolute text-center font-interface font-normal text-foreground",
+                    left === undefined && "inset-x-0",
                     meanings?.className,
+                    width === undefined ? "whitespace-nowrap" : "leading-4.5 short:leading-4.5",
                   )}
-                  style={{ top: row.meaningTop }}
+                  style={{ top: `calc(100% - ${size.rowHeight - row.meaningTop}px)`, left, width }}
                 >
                   {meanings?.texts[wordIndex]}
                 </span>
@@ -254,7 +279,7 @@ export function ToneSyllable({
   opening: firstOpening,
 }: ToneSyllableProps) {
   const [opening] = useState(firstOpening);
-  const { tone, soundSpelling, joinsNext } = syllable;
+  const { tone, soundSpelling, joinsNext, ownScale } = syllable;
   const startInset = strokeInset(joinsPrevious ? gaps.join : gaps.word, size);
   const endInset = strokeInset(joinsNext ? gaps.join : gaps.word, size);
   const hyphenWidth = joinsNext ? gaps.join * size.word : 0;
@@ -263,12 +288,26 @@ export function ToneSyllable({
   return (
     <span
       data-tone={tone}
+      data-own={ownScale === undefined ? undefined : ""}
       data-joined={joinsPrevious ? "" : undefined}
       data-joins={joinsNext ? "" : undefined}
       className="tone-syllable"
     >
       <span data-slot="tone-syllable-text" className={opening && "motion-safe:animate-words-rise"}>
-        {soundSpelling}
+        {ownScale === undefined ? (
+          soundSpelling
+        ) : (
+          <span
+            dir="auto"
+            className="inline-block text-center font-interface font-medium"
+            style={{
+              fontSize: `${ownScale}em`,
+              width: `${soundWidth(soundSpelling) / ownScale}em`,
+            }}
+          >
+            {soundSpelling}
+          </span>
+        )}
         {joinsNext && <span aria-hidden="true" className="tone-hyphen" />}
       </span>
       <svg
@@ -279,10 +318,7 @@ export function ToneSyllable({
         className={opening && "motion-safe:animate-line-draw"}
         style={opening && drawingTime(opening)}
       >
-        <path
-          d={toneStrokePath(tone)}
-          className={filling ? "opacity-75 dark:opacity-56" : undefined}
-        />
+        <path d={toneStrokePath(tone)} className={filling ? strokeAhead : undefined} />
         {ride !== undefined && (
           <path data-slot="tone-fill" className={filling ? undefined : "hidden"} />
         )}
@@ -311,7 +347,7 @@ export function ToneSyllable({
           }}
         />
       )}
-      <span className="sr-only">{` ${tone} tone`}</span>
+      {ownScale === undefined && <span className="sr-only">{` ${tone} tone`}</span>}
     </span>
   );
 }
@@ -407,13 +443,13 @@ function fittingSize(
   phrase: readonly (readonly number[])[],
   rowWidth: number,
   largest: PhraseSizeName,
+  rows: number,
 ): PhraseSizeName {
   const wordWidths = phrase.map((word) => word.reduce((total, width) => total + width, 0));
   const fits = (widths: readonly number[], name: PhraseSizeName) =>
     widths.every((width) => width * phraseSizes[name].word <= rowWidth);
   const candidates = sizesUpTo(largest).filter(
-    (name) =>
-      name !== "phrase" || rowCount(wordWidths, rowWidth / phraseSizes[name].word) <= maxPhraseRows,
+    (name) => name !== "phrase" || rowCount(wordWidths, rowWidth / phraseSizes[name].word) <= rows,
   );
   return (
     candidates.find((name) => fits(wordWidths, name)) ??

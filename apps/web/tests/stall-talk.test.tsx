@@ -120,7 +120,7 @@ test("the talk has eight lines and ends on the four of the Learner, which play",
     "Listen to the seller.",
     "How much is this?",
     "Listen to the seller.",
-    "Can I scan to pay?",
+    "Can I pay by card?",
     "Listen to the seller.",
     "Thank you.",
     "Listen to the seller.",
@@ -181,7 +181,7 @@ test("a wrong price is corrected, and the talk goes on", async () => {
     .element(page.getByRole("button", { name: "Try another price" }))
     .not.toBeInTheDocument();
   await next();
-  await expect.poll(title).toBe("Can I scan to pay?");
+  await expect.poll(title).toBe("Can I pay by card?");
 });
 
 test("before the pick every price is one plain stroke of the same size, and then its curves come", async () => {
@@ -201,13 +201,6 @@ test("before the pick every price is one plain stroke of the same size, and then
   const [first] = seen;
   expect(first).toEqual([["text-stroke-locked"], expect.any(Number), expect.any(Number)]);
   expect(seen).toEqual([first, first, first]);
-});
-
-test("to compare, the address with curves shows them before the pick, and still no words", async () => {
-  await openTalk({ part: "stall", key: "price" }, stall, { showsPriceCurves: true });
-  expect(largeStrokes().length).toBeGreaterThan(1);
-  expect(largeStrokes()).not.toContain("text-stroke-locked");
-  expect(largeWords()).toEqual([]);
 });
 
 test("on a desktop the numbers pick a price", async () => {

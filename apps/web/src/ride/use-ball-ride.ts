@@ -74,6 +74,7 @@ export function useBallRide({
       onPhase: setPhase,
       from,
       onEnter: (index) => {
+        if (line.syllables[index]?.ownScale !== undefined) return;
         const { url, timing } = line.clip ?? {};
         const [start, end] = [timing?.starts[index], timing?.ends[index]];
         if (url !== undefined && start !== undefined && end !== undefined) {

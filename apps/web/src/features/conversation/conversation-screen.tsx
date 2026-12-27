@@ -77,8 +77,6 @@ export interface ConversationScreenProps {
   firstChoices?: Choices;
   /** Which of the prices the seller names first. */
   firstRound?: number;
-  /** Whether the curves of a price show before the Learner has picked it. */
-  showsPriceCurves?: boolean;
   /** Whether the neighbour says the first line at once, because Start has just been pressed. */
   isGreeted?: boolean;
   /** Whether Back leaves from the page with the lines, because a row opened that page. */
@@ -115,7 +113,6 @@ export function ConversationScreen({
   firstPlace = theStart,
   firstChoices = noChoices,
   firstRound = 0,
-  showsPriceCurves = false,
   isGreeted = false,
   leavesFromLines = false,
   visit = "",
@@ -162,7 +159,7 @@ export function ConversationScreen({
   });
   const openAt = all.findIndex(({ key }) => key === step?.key);
   const ruler = useTextRuler(look.meaningSize);
-  const isPlain = isAskingPrice(run) && !showsPriceCurves;
+  const isPlain = isAskingPrice(run);
   const fitted = useMemo(
     () =>
       step &&
@@ -269,7 +266,7 @@ export function ConversationScreen({
           ...(step.key === "ask-work" &&
             asks &&
             Object.fromEntries(
-              occupationsOf(conversation).map(({ id }, at) => [
+              occupationsOf(conversation, run.showsMore).map(({ id }, at) => [
                 `${at + 1}`,
                 () => send({ type: "chose-occupation", occupation: id }),
               ]),
@@ -538,16 +535,16 @@ export function ConversationScreen({
               />
             ) : asks && "countries" in conversation ? (
               <Answers
-                key={run.showsMoreCountries ? "more-countries" : step.key}
+                key={run.showsMore ? "more-answers" : step.key}
                 asksCountry={step.key === "ask-country"}
                 ownCountry={choices.ownCountry}
                 chosen={step.key === "ask-country" ? choices.country : undefined}
-                showsMore={run.showsMoreCountries}
+                showsMore={run.showsMore}
                 conversation={conversation}
                 isWide={isWide}
                 motion={motion}
                 onCountry={(country) => send({ type: "chose-country", country })}
-                onMore={() => send({ type: "showed-countries" })}
+                onMore={() => send({ type: "showed-more" })}
                 onOccupation={(occupation) => send({ type: "chose-occupation", occupation })}
               />
             ) : run.isWriting ? (
@@ -614,8 +611,9 @@ const theStart: Place = { part: "learn", key: "hello" };
 const ignore = () => {};
 
 /** What the Learner can answer about their work, when the talk asks for it. */
-function occupationsOf(talk: TalkLines): readonly ConversationCard[] {
-  return "countries" in talk ? talk.occupations : [];
+function occupationsOf(talk: TalkLines, showsMore: boolean): readonly ConversationCard[] {
+  if (!("countries" in talk)) return [];
+  return showsMore ? talk.moreOccupations : talk.occupations;
 }
 
 /** What the tea at the stall can cost. */

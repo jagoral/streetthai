@@ -22,6 +22,7 @@
     "@streetthai/entitlements": "workspace:*",
     "@streetthai/env": "workspace:*",
     "@streetthai/logging": "workspace:*",
+    "@streetthai/progress": "workspace:*",
     "@streetthai/ui": "workspace:*",
     "@tanstack/react-router": "catalog:",
     "@tanstack/react-start": "catalog:",
@@ -38,6 +39,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "catalog:",
     "@fontsource/noto-sans": "catalog:",
     "@fontsource/noto-sans-thai-looped": "catalog:",
     "@fontsource/schibsted-grotesk": "catalog:",

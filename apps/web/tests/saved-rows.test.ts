@@ -21,8 +21,22 @@ test("a retired phrase shows as its replacement, once, and keeps everything that
 });
 
 test("somebody who saved one of the phrases that were cut finds the nearest one", () => {
-  const cut = ["medium-spicy", "no-ice", "go-harder", "card-minimum", "pay-with-qr"];
-  const near = ["less-spicy", "less-ice", "one-more-round", "pay-by-card", "pay-by-scan"];
+  const cut = [
+    "medium-spicy",
+    "no-ice",
+    "go-harder",
+    "card-minimum",
+    "pay-with-qr",
+    "leave-me-alone",
+  ];
+  const near = [
+    "less-spicy",
+    "less-ice",
+    "one-more-round",
+    "pay-by-card",
+    "pay-by-scan",
+    "help-me",
+  ];
   expect([...retiredPhrases.keys()]).toEqual(expect.arrayContaining(cut));
   const all = near.map((id) => ({ id, meaning: id, access: "free" }) as const);
   const rows = savedRows(

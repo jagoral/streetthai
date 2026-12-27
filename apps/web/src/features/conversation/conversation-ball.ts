@@ -106,7 +106,8 @@ export function createConversationBall({
   }
 
   function draw(time: number): void {
-    const passed = Math.min(longestFrame, time - (last ?? time));
+    const sinceLast = time - (last ?? time);
+    const passed = Math.min(longestFrame, sinceLast);
     last = time;
     const before = spot;
     const isBusy = moving === undefined ? follow(time, passed) : fly(passed);
@@ -116,7 +117,7 @@ export function createConversationBall({
     const isChanging = change(passed);
     write();
     if (moving === undefined && wait !== undefined) {
-      waited += passed;
+      waited += sinceLast;
       if (waited >= wait) {
         wait = undefined;
         onLanded();
@@ -297,6 +298,7 @@ interface Ride {
 }
 
 const nowhere: Spot = { x: 0, y: 0, width: 0 };
+/** The ball moves on by no more than this in one frame, so a late frame is no jump. A wait counts the whole time. */
 const longestFrame = 34;
 const hopTime = 70;
 const holeOpens = 160;

@@ -14,14 +14,18 @@ export interface Connection {
  * Keeps the open page when the next screen cannot load because the phone has no connection. Without this the
  * router loads the whole page anew, which it does for a file that a new release replaced, and the browser's
  * error page takes the place of the page that still worked. With a connection no move is held, however slow
- * it is, and the way back and forward never is. A held move gives way to every later one.
+ * it is, and the way back and forward never is. A held move gives way to every later one. One that waits only
+ * for the answer of the server goes on when the connection is back, because that answer may never come.
  */
 export function stayWithoutSignal(router: AnyRouter, connection: Connection): void {
   const history: RouterHistory = router.history;
   let letGo: (() => void) | undefined;
   let latest = 0;
+  let signal = Promise.withResolvers<true>();
   connection.watch((isOffline) => {
     letGo?.();
+    if (isOffline) signal = Promise.withResolvers();
+    else signal.resolve(true);
     letGo = isOffline ? history.block({ enableBeforeUnload: false, blockerFn: stays }) : undefined;
   });
 
@@ -33,7 +37,8 @@ export function stayWithoutSignal(router: AnyRouter, connection: Connection): vo
       return false;
     }
     const opens =
-      (await canOpen(router, nextLocation.href)) || (await connection.doesServerAnswer());
+      (await canOpen(router, nextLocation.href)) ||
+      (await Promise.race([signal.promise, connection.doesServerAnswer()]));
     return !opens || move !== latest || history.location !== currentLocation;
   }
 }

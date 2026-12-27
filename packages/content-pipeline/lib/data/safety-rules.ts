@@ -70,36 +70,36 @@ export const factChecks: readonly FactCheck[] = [
   },
   {
     id: "help-me",
-    textHash: "1d522fb3bf4135fcb334b832342e891bb161a9ba9617a6bd3a6aba1e50358717",
+    textHash: "25f6d946706a9bd2a44986b832eae631e1cf36683231120d140b5f7d7bd34c75",
     facts: [
       {
         claim: "The tip says how to call for help, and names no number, place or treatment.",
         source: null,
       },
     ],
-    date: "2026-12-25",
+    date: "2026-12-27",
   },
   {
     id: "to-hospital",
-    textHash: "7c1e248af2e32820c0f9463146c73bf36726db44b0397e7b1a8d4bb2127be7e9",
+    textHash: "3417870688aaa89221479a8797e2884a337c7b6b9ff9fed969d2f31f517fe990",
     facts: [
       {
-        claim: "The tip gives the words for the nearest hospital and the sense of one word.",
+        claim: "The tip gives the words for the nearest hospital and says where its name goes.",
         source: null,
       },
     ],
-    date: "2026-12-26",
+    date: "2026-12-27",
   },
   {
     id: "call-an-ambulance",
-    textHash: "99ef0d95a0ae89fe591c455726d4d17ce12bfba4fb760d3de247fba1e6141f5a",
+    textHash: "59b6169c1ef20954e2af7d36cfd5260ede393521dfcafc19622a630bd779a18b",
     facts: [
       {
         claim: "The ambulance number in Thailand is 1669.",
         source: "https://www.gov.uk/foreign-travel-advice/thailand/getting-help",
       },
     ],
-    date: "2026-12-26",
+    date: "2026-12-27",
   },
   {
     id: "rent-a-scooter",
@@ -224,14 +224,15 @@ export const factChecks: readonly FactCheck[] = [
   },
   {
     id: "medicine-for-this",
-    textHash: "5ed9274e7fae52bae787451d722a1922544392ba0e23f084717f7237b850124d",
+    textHash: "db0d7c12eb180650b9a1beffbd9985c24c8f7fb3c1a8b4eaf3221ea1ab18ad2f",
     facts: [
       {
-        claim: "The line asks for medicine and names none. A reply says to see a doctor.",
+        claim:
+          "The line asks for medicine and names none, and the tip names a headache only to say it in Thai. A reply says to see a doctor.",
         source: null,
       },
     ],
-    date: "2026-12-25",
+    date: "2026-12-27",
   },
   {
     id: "fell-off-scooter",

@@ -6,7 +6,14 @@ import { mountApp, useAppPage, type AppSetup, type MountedApp } from "./app-harn
 import { daysAfter, learner } from "./billing-harness.ts";
 import { buildUpCatalog } from "./build-up-library.ts";
 import { boxOf, expectNoOverlap, expectReadable, settle } from "./screen-checks.ts";
-import { catalogOf, clipOf, wordSetCatalog, wordSetPacks } from "./word-set-library.ts";
+import {
+  catalogOf,
+  clipOf,
+  wholeSets,
+  withLists,
+  wordSetCatalog,
+  wordSetPacks,
+} from "./word-set-library.ts";
 
 const withPass: AppSetup = {
   signedInAs: learner,
@@ -40,7 +47,7 @@ test("Up and Down in the list go from set to set in silence and add no step to B
 
 test("Enter on the row of another set opens that set, and plays nothing", async () => {
   const app = await open("/phrases/words/numbers");
-  await expect.element(button("Play all")).toBeVisible();
+  await expect.element(button("Play all words")).toBeVisible();
   const row = link("Fruit, 11 words, locked").element();
   if (row instanceof HTMLElement) row.focus();
   await userEvent.keyboard("{Enter}");
@@ -136,10 +143,10 @@ test("the words read down and then across, and twelve of them fit without a scro
 });
 
 test("two words that belong together stay in one column", async () => {
-  const [set] = wordSetCatalog.wordSets.filter(({ id }) => id === "fruits");
+  const set = wholeSets.find(({ id }) => id === "fruits");
   if (set === undefined) throw new Error("the library has no Fruit");
   const pairs = { ...set, id: "opposites", title: "Opposites", words: set.words.slice(0, 10) };
-  const content = { ...wordSetCatalog, wordSets: [...wordSetCatalog.wordSets, pairs] };
+  const content = withLists(wordSetCatalog, { wordSets: [...wholeSets, pairs], dishes: [] });
   await open("/phrases/words/opposites", { content });
   await expect.element(heading("Opposites")).toBeVisible();
   const lefts = [...document.querySelectorAll('[data-slot="text-word-row"]')].map(
@@ -178,13 +185,16 @@ test("the words stand in one column until 1240 px", async () => {
 
 test("the title and the button stay while more words scroll between them", async () => {
   await open("/phrases/words/numbers");
-  await expect.element(button("Play all")).toBeVisible();
-  const [title, act] = [boxOf(heading("Numbers").element()), boxOf(button("Play all").element())];
+  await expect.element(button("Play all words")).toBeVisible();
+  const [title, act] = [
+    boxOf(heading("Numbers").element()),
+    boxOf(button("Play all words").element()),
+  ];
   stage().scrollTop = 60;
   await settle(stage());
   expect(stage().scrollTop).toBeGreaterThan(20);
   expect(boxOf(heading("Numbers").element())).toEqual(title);
-  expect(boxOf(button("Play all").element())).toEqual(act);
+  expect(boxOf(button("Play all words").element())).toEqual(act);
   expect(boxOf(closingRow().element()).bottom).toBeLessThan(window.innerHeight);
 });
 
@@ -209,7 +219,7 @@ test("Enter is Play all and then Stop, with the focus on the button", async () =
   await expect.element(button("Stop")).toHaveFocus();
   expect(audio.started).toEqual([clipOf("word-mango")]);
   await userEvent.keyboard("{Enter}");
-  await expect.element(button("Play all")).toHaveFocus();
+  await expect.element(button("Play all words")).toHaveFocus();
   expect(audio.stops).toBe(1);
 });
 
@@ -278,10 +288,10 @@ test("Down goes on from the word that had the focus or was clicked last", async 
 
 test("after all words have played, Down starts at the first word again", async () => {
   const { audio } = await openFruit();
-  await button("Play all").click();
+  await button("Play all words").click();
   await word(/^orange/).click();
   audio.finish();
-  await expect.element(button("Play all")).toBeVisible();
+  await expect.element(button("Play all words")).toBeVisible();
   await userEvent.keyboard("{ArrowDown}");
   await expect.element(word(/^mango,/)).toHaveFocus();
   expect(audio.started.at(-1)).toBe(clipOf("word-mango"));
@@ -322,7 +332,7 @@ test.each([700, 900])(
   async (height) => {
     await page.viewport(1100, height);
     const { audio } = await open("/phrases/words/numbers");
-    await expect.element(button("Play all")).toBeVisible();
+    await expect.element(button("Play all words")).toBeVisible();
     await userEvent.keyboard("{Enter}{ArrowDown}");
     for (let more = 0; more < 8; more += 1) {
       const heard = audio.started.length;
@@ -342,7 +352,7 @@ test.each([700, 900])(
 test("in a low window Play all keeps the word in sight between the title and the button", async () => {
   await page.viewport(1280, 700);
   const { audio } = await open("/phrases/words/numbers");
-  await expect.element(button("Play all")).toBeVisible();
+  await expect.element(button("Play all words")).toBeVisible();
   await userEvent.keyboard("{Enter}");
   expect(stage().scrollTop).toBe(0);
   const last = word(/^six,/);
@@ -357,7 +367,7 @@ test("in a low window Play all keeps the word in sight between the title and the
 
 test("a word that did not play is counted beside the number of words", async () => {
   const { audio } = await openFruit();
-  await button("Play all").click();
+  await button("Play all words").click();
   await word(/^orange/).click();
   audio.fail(new ClipPlaybackError("offline"));
   await expect.element(page.getByText("1 word did not play.")).toBeInViewport();
@@ -369,7 +379,7 @@ test.each(["Enter", "a click"])(
     const app = await open("/phrases/words/fruits");
     const pass = link("See the Thailand Pass");
     await expect.element(pass).toBeVisible();
-    await expect.element(button("Play all")).not.toBeInTheDocument();
+    await expect.element(button("Play all words")).not.toBeInTheDocument();
     if (way === "Enter") await userEvent.keyboard("{Enter}");
     else await pass.click();
     await expect.poll(app.address).toBe("/plans?set=fruits");
@@ -396,7 +406,7 @@ test("words that did not load say so, and Enter asks for them again", async () =
     .toHaveTextContent("The Thai words did not load. Check your connection and try again.");
   isOffline = false;
   await userEvent.keyboard("{Enter}");
-  await expect.element(button("Play all")).toBeVisible();
+  await expect.element(button("Play all words")).toBeVisible();
 });
 
 test.each([
@@ -433,7 +443,7 @@ async function open(path: string, setup: AppSetup = {}): Promise<MountedApp> {
 
 async function openFruit(id = "fruits"): Promise<MountedApp> {
   const app = await open(`/phrases/words/${id}`, withPass);
-  await expect.element(button("Play all")).toBeVisible();
+  await expect.element(button("Play all words")).toBeVisible();
   return app;
 }
 

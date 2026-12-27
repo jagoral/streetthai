@@ -1,6 +1,14 @@
-import type { Voice, WordSetSummary } from "@streetthai/content";
+import type { Voice, WholeWordSet } from "@streetthai/content";
 import { getRouteApi, Link } from "@tanstack/react-router";
-import { useCallback, useState, type CSSProperties, type RefObject } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type RefObject,
+} from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { toneText } from "../../components/tone-syllables.tsx";
@@ -11,22 +19,30 @@ import type { RowCard } from "../phrases/phrase-row.tsx";
 import { listSearch, originSearch, type SetOrigin } from "../saved/list-search.ts";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { GLIDE_MS } from "./glide-scroll.ts";
+import { useSteadyRows } from "./moving/steady-rows.ts";
+import type { SetPictures } from "./moving/moving-pictures.ts";
 import { useSetPictures } from "./moving/use-set-pictures.ts";
+import { WordStage } from "./moving/word-stage.tsx";
 import { leadsInCircle } from "./phrase-words.ts";
 import {
   closingTitle,
   hasLanes,
+  explainsStrokes,
+  hasVerbUses,
+  isToneTwin,
   keepWordWhole,
   letterParts,
   noteParts,
+  rowsInTwoColumns,
   wordsOf,
 } from "./set-words.ts";
 import { FADE_MS, type PlayAllHere } from "./use-play-all.ts";
 import type { SetWords } from "./use-set-words.ts";
+import { useVerbUses } from "./verb-uses.tsx";
 import { WordRow } from "./word-row.tsx";
 
 export interface SetProps {
-  set: WordSetSummary;
+  set: WholeWordSet;
 }
 
 /** The way to the Sound Spelling intro. It names the letters of this set that a beginner cannot guess. */
@@ -35,6 +51,7 @@ export function LettersLink({ set }: SetProps) {
   return (
     <SoundsLink
       name={openerIn(wordsOf(set.id), "sounds")}
+      toVowels={letters.length > 0}
       label={
         letters.length === 0
           ? soundsTitle
@@ -68,7 +85,7 @@ export function LettersLink({ set }: SetProps) {
   );
 }
 
-export interface HintProps {
+export interface HintProps extends SetProps {
   /** Takes the focus from "Try again", which goes when it is pressed. */
   line: RefObject<HTMLParagraphElement | null>;
   state: SetWords["state"];
@@ -77,9 +94,14 @@ export interface HintProps {
 }
 
 /** What to do with the words. */
-export function Hint({ line, state, hasSound, className }: HintProps) {
+export function Hint({ set, line, state, hasSound, className }: HintProps) {
   return (
-    <p ref={line} role="status" tabIndex={-1} className={cn("text-ui-lead", className)}>
+    <p
+      ref={line}
+      role="status"
+      tabIndex={-1}
+      className={cn("text-ui-lead text-balance", className)}
+    >
       {state === "loading" ? (
         "Loading the Thai words."
       ) : state === "failed" ? (
@@ -90,7 +112,8 @@ export function Hint({ line, state, hasSound, className }: HintProps) {
       ) : hasSound ? (
         <>
           <span className="pointer-fine:hidden">Tap</span>
-          <span className="hidden pointer-fine:inline">Click</span> a word to hear it.
+          <span className="hidden pointer-fine:inline">Click</span> a word to hear it
+          {hasVerbUses(set.id) && " and to see how it is used"}.
         </>
       ) : (
         "The sound for these words is not ready yet. You can read them now."
@@ -101,7 +124,12 @@ export function Hint({ line, state, hasSound, className }: HintProps) {
 
 /** What the lines and colours of the words mean, or the note of the set. */
 export function SetNote({ set }: SetProps) {
-  const { note = "Each line and colour shows how your voice moves." } = set;
+  const note =
+    set.note === undefined
+      ? strokesNote
+      : explainsStrokes(set.id)
+        ? `${strokesNote} ${set.note}`
+        : set.note;
   return (
     <p className="text-[14px] leading-5.5 text-pretty text-muted-foreground lg:text-[0.875rem] grand:text-ui-md">
       {noteParts(note).map(({ text, tone }, index) =>
@@ -132,6 +160,7 @@ export function SaidLine({ playAll: { said } }: SaidLineProps) {
 
 export interface WordRowsProps extends SetProps {
   cards: readonly RowCard[];
+  pictures: SetPictures | undefined;
   playAll: PlayAllHere;
   isLate: boolean;
   audio: AudioPlayer;
@@ -141,6 +170,8 @@ export interface WordRowsProps extends SetProps {
   onHeard?: () => void;
   /** Whether the fill goes to its row at once, as after a key. */
   isStill?: boolean;
+  /** Whether the words stand in two columns that read down and then across. */
+  hasTwoColumns?: boolean;
   className: string;
   style?: CSSProperties;
 }
@@ -149,19 +180,33 @@ export interface WordRowsProps extends SetProps {
 export function WordRows({
   set,
   cards,
+  pictures,
   playAll,
   onHeard = playAll.onHeard,
   isStill = false,
+  hasTwoColumns = false,
   className,
   style,
   ...row
 }: WordRowsProps) {
-  const { movingPictures, seenPictures } = root.useRouteContext();
-  const pictures = useSetPictures(movingPictures, set.id);
+  const { content, movingPictures } = root.useRouteContext();
+  const uses = useVerbUses(content, set);
   const [last, setLast] = useState<string | undefined>(undefined);
   const { state, tapRow, onBroken } = playAll;
-  const { at, turn, failed } = state;
-  if (at !== undefined && last !== undefined) setLast(undefined);
+  const { turn, failed } = state;
+  const at = state.isOnStage ? undefined : state.at;
+  if (state.at !== undefined && last !== undefined) setLast(undefined);
+  const open =
+    last !== undefined && pictures?.drawings[last] !== undefined && at === undefined
+      ? last
+      : undefined;
+  const list = useRef<HTMLDivElement>(null);
+  useSteadyRows(list, open, last);
+  const close = useCallback(() => {
+    setLast(undefined);
+    list.current?.querySelector<HTMLElement>("[data-open]")?.focus({ preventScroll: true });
+  }, []);
+  useCloseKey(open !== undefined, close);
   const tap = useCallback(
     (index: number, id: string, isPointer: boolean) => {
       const isDealtWith = tapRow(index, isPointer);
@@ -171,43 +216,95 @@ export function WordRows({
     [tapRow],
   );
   const lanes = hasLanes(cards);
+  const twins = useMemo(() => cards.filter(({ id }) => isToneTwin(id)), [cards]);
+  const placed = cards.map((card, index) => ({ card, index }));
+  const isSplit = hasTwoColumns && movingPictures.has(set.id);
+  const half = isSplit ? rowsInTwoColumns(set) : placed.length;
+  const columns = [placed.slice(0, half), placed.slice(half)].filter((column) => column.length > 0);
   return (
     <>
       {pictures !== undefined && (
-        <style href={`moving-${set.id}`} precedence="moving">
-          {pictures.styles}
-        </style>
+        <>
+          <style href={`moving-${set.id}`} precedence="moving">
+            {pictures.styles}
+          </style>
+          <WordStage
+            title={set.title}
+            cards={cards}
+            pictures={pictures}
+            playAll={playAll}
+            voice={row.voice}
+            audio={row.audio}
+            motion={row.motion}
+          />
+        </>
       )}
-      <ul
-        aria-label={set.title}
+      <div
+        ref={list}
         data-ride-still={at === undefined ? undefined : ""}
         data-slides={at?.slides === true ? "" : undefined}
         data-still={isStill ? "" : undefined}
-        className={cn("word-rows", className)}
-        style={{ ...fillTimes, ...style }}
+        className={cn("word-rows", className, isSplit && "grid-flow-row items-start")}
+        style={{ ...fillTimes, ...(isSplit ? {} : style) }}
       >
-        {cards.map((card, index) => (
-          <WordRow
-            key={card.id}
-            card={card}
-            index={index}
-            isLast={at === undefined ? card.id === last : index === at.index}
-            onTap={tap}
-            step={index === at?.index ? at.step : undefined}
-            turn={index === at?.index ? turn : 0}
-            isPassedOver={failed.includes(card.id)}
-            onHeard={onHeard}
-            onBroken={onBroken}
-            lanes={lanes}
-            drawing={pictures?.drawings[card.id]}
-            seenPictures={seenPictures}
-            {...row}
-          />
+        {columns.map((column) => (
+          <ul
+            key={column[0]?.index}
+            aria-label={set.title}
+            className={isSplit ? "min-w-0" : "contents"}
+          >
+            {column.map(({ card, index }) => (
+              <WordRow
+                key={card.id}
+                card={card}
+                index={index}
+                isLast={at === undefined ? card.id === last : index === at.index}
+                onTap={tap}
+                step={index === at?.index ? at.step : undefined}
+                turn={index === at?.index ? turn : 0}
+                isPassedOver={failed.includes(card.id)}
+                onHeard={onHeard}
+                onBroken={onBroken}
+                lanes={lanes}
+                drawing={pictures?.drawings[card.id]}
+                uses={uses?.get(card.id)}
+                twins={twins.some(({ id }) => id === card.id) ? twins : undefined}
+                openingMotion={pictures?.motion}
+                onClose={close}
+                {...row}
+              />
+            ))}
+          </ul>
         ))}
-      </ul>
+      </div>
     </>
   );
 }
+
+/** The pictures of a set, once they are here. */
+export function useWordPictures({ set }: SetProps): SetPictures | undefined {
+  return useSetPictures(root.useRouteContext().movingPictures, set.id);
+}
+
+/** Escape closes the open word first. Only the next one leaves the page. */
+function useCloseKey(isOpen: boolean, close: () => void): void {
+  useEffect(() => {
+    if (!isOpen) return;
+    const press = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || document.querySelector(blocksKeys) !== null) return;
+      event.preventDefault();
+      event.stopPropagation();
+      close();
+    };
+    window.addEventListener("keydown", press, { capture: true });
+    return () => window.removeEventListener("keydown", press, { capture: true });
+  }, [close, isOpen]);
+}
+
+/** Where Escape belongs to something else. */
+const blocksKeys = '[role="dialog"], input:focus, textarea:focus';
+
+const strokesNote = "Each line and colour shows how your voice moves.";
 
 const root = getRouteApi("__root__");
 
@@ -221,10 +318,13 @@ export interface ClosingRowProps extends SetProps {
   className: string;
 }
 
-/** The phrase that uses a word of the set. It is not there for a Learner who came from that phrase. */
+/**
+ * The phrase that uses a word of the set. It is not there for a Learner who came from that phrase,
+ * and not where each word shows its own lines.
+ */
 export function ClosingRow({ set, from, focusReturn, className }: ClosingRowProps) {
   const opener = useOpener(focusReturn, openerIn(wordsOf(set.id), "phrase"));
-  if (leadsInCircle(set, from)) return null;
+  if (hasVerbUses(set.id) || leadsInCircle(set, from)) return null;
   return (
     <Link
       to="/phrases/$id"

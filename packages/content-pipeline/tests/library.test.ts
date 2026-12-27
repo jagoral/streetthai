@@ -65,11 +65,14 @@ afterEach(async () => {
  * card teaches counts as met, because question and answer stand side by side.
  */
 const wordsNeverTaughtFirst = {
-  prices: ["ยี่สิบ", "บาท"],
+  prices: ["ยี่สิบ", "สามสิบ", "บาท"],
   names: ["บี", "เชียงใหม่"],
-  sameInEnglish: ["โอเค", "อ้าว"],
+  sameInEnglish: ["โอเค", "อ้าว", "ออนไลน์"],
   firstConversation: ["เช่นกัน"],
 };
+
+/** On this one card the reply is the word that was asked for, so it is new to the learner on purpose. */
+const theWordThatWasAskedFor = { card: "how-do-you-say", word: "เพื่อน" };
 
 describe("the committed library", () => {
   const library = committed;
@@ -208,10 +211,10 @@ describe("the committed library", () => {
     const cards = days.flatMap(({ phrases }) =>
       phrases.flatMap(({ id }) => {
         const card = items.find((item) => item.id === id)?.card;
-        return card !== undefined && "replyVariants" in card ? [card] : [];
+        return card !== undefined && "replyVariants" in card ? [{ ...card, id }] : [];
       }),
     );
-    const unknown = cards.flatMap(({ lines, replyVariants, meaning }, index) => {
+    const unknown = cards.flatMap(({ id, lines, replyVariants, meaning }, index) => {
       const met = new Set([
         ...Object.values(wordsNeverTaughtFirst).flat(),
         ...cards
@@ -220,6 +223,7 @@ describe("the committed library", () => {
             [card, ...card.replyVariants].flatMap((said) => wordsOf(said.lines.male)),
           ),
         ...wordsOf(lines.male),
+        ...(id === theWordThatWasAskedFor.card ? [theWordThatWasAskedFor.word] : []),
         ...(cards[index + 1] === undefined
           ? []
           : wordsOf(cards[index + 1]?.lines.male ?? lines.male)),
@@ -228,7 +232,7 @@ describe("the committed library", () => {
       const words = first === undefined ? [] : wordsOf(first.lines.male);
       return words.filter((word) => !met.has(word)).map((word) => `${meaning} ${word}`);
     });
-    expect(cards).toHaveLength(29);
+    expect(cards).toHaveLength(33);
     expect(unknown).toEqual([]);
   });
 

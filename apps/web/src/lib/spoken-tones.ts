@@ -5,7 +5,11 @@ import type { Syllable } from "@streetthai/content";
  * phrase. How a voice reads a Sound Spelling is not sure, so it stands only where a clip says the line too.
  */
 export function spokenTones(
-  syllables: readonly Pick<Syllable, "soundSpelling" | "tone">[],
+  syllables: readonly Pick<Syllable, "soundSpelling" | "tone" | "ownScale">[],
 ): string {
-  return syllables.map(({ soundSpelling, tone }) => `${soundSpelling} ${tone} tone`).join(", ");
+  return syllables
+    .map(({ soundSpelling, tone, ownScale }) =>
+      ownScale === undefined ? `${soundSpelling} ${tone} tone` : soundSpelling,
+    )
+    .join(", ");
 }

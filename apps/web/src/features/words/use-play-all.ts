@@ -38,6 +38,8 @@ export interface PlayAllOptions {
   readonly page: RefObject<HTMLElement | null>;
   /** The element that scrolls the rows, when it is not the page. */
   readonly scroller?: RefObject<HTMLElement | null>;
+  /** Whether the words have pictures that are here. Each word then has the whole screen. */
+  readonly hasPictures?: boolean;
 }
 
 export interface PlayAllHere {
@@ -60,6 +62,8 @@ export interface PlayAllHere {
   readonly goTo: (index: number) => void;
   /** Marks the row at `index` in silence while Play all is on, as a held key does. */
   readonly aimAt: (index: number) => void;
+  /** Plays the word that has the screen once more. It does nothing while the word sounds. */
+  readonly again: () => void;
   /** Scrolls the row at `index` into sight at once. */
   readonly showRow: (index: number) => void;
   /** Hears that the clip of the row that Play all is at came to its end. */
@@ -82,6 +86,7 @@ export function usePlayAll({
   motion = browserMotion,
   page,
   scroller,
+  hasPictures = false,
 }: PlayAllOptions): PlayAllHere {
   const words = useMemo(
     () =>
@@ -92,6 +97,7 @@ export function usePlayAll({
           meaning,
           url: clip?.url,
           length: clip === undefined ? undefined : (clip.timing?.length ?? usualLength),
+          silence: clip?.timing?.starts[0] ?? 0,
         };
       }),
     [cards, voice],
@@ -100,7 +106,7 @@ export function usePlayAll({
     (last: PlayAll, event: PlayAllEvent) => playAllAfter(last, event, words),
     noPlayAll,
   );
-  const { at, hasEnded } = state;
+  const { at, hasEnded, isOnStage } = state;
   const step = at?.step;
   const first = wordAfter(words, -1);
   const { prepare: prepareFirst, stop: stopFirst } = useClipPlayback({
@@ -124,15 +130,15 @@ export function usePlayAll({
     [motion, scroller],
   );
 
-  const letGo = useCallback(() => {
-    follows.current = false;
-    stopGlide.current?.();
-  }, []);
-
   const now = useRef(state);
   useLayoutEffect(() => {
     now.current = state;
   }, [state]);
+  const letGo = useCallback(() => {
+    if (now.current.isOnStage && now.current.at !== undefined) return;
+    follows.current = false;
+    stopGlide.current?.();
+  }, []);
 
   const arrivesAt = at?.step === "arriving" ? at.index : undefined;
   useLayoutEffect(() => {
@@ -144,11 +150,13 @@ export function usePlayAll({
     if (at === undefined || at.step === "sounding" || at.step === "aiming") return;
     const { index, slides } = at;
     let isCurrent = true;
-    const { length = 0, meaning = "" } = words[index] ?? {};
+    const { length = 0, meaning = "", silence = 0 } = words[index] ?? {};
     const saying = englishFirst.isOn() ? timeToSay(meaning) : 0;
     const wait = {
       opening: timeToSay("Stop"),
-      arriving: Math.max(slides ? GLIDE_MS : FADE_MS, saying),
+      arriving: isOnStage
+        ? Math.max(FADE_MS, SEEN_MS - silence * 1000)
+        : Math.max(slides ? GLIDE_MS : FADE_MS, saying),
       turn: pauseAfter(length),
     }[at.step];
     void clock.sleep(wait).then(() => {
@@ -156,14 +164,15 @@ export function usePlayAll({
       if (at.step !== "turn") send({ type: "arrived" });
       else {
         const next = wordAfter(words, index);
-        const canSlide = !motion.reduced() && isNeighbour(rowsOf(page.current), index, next);
+        const canSlide =
+          !isOnStage && !motion.reduced() && isNeighbour(rowsOf(page.current), index, next);
         send({ type: "next", slides: canSlide });
       }
     });
     return () => {
       isCurrent = false;
     };
-  }, [at, clock, englishFirst, motion, page, words]);
+  }, [at, clock, englishFirst, isOnStage, motion, page, words]);
 
   const isBeforeTurn = step === "opening" || step === "arriving" || step === "sounding";
   useEffect(() => {
@@ -226,10 +235,11 @@ export function usePlayAll({
     }
     follows.current = true;
     if (first !== undefined) glideTo(rowsOf(page.current)[first], middleBand);
-    const isOnNow = englishFirst.isOn();
-    if (isOnNow) prepareFirst();
-    send({ type: "start", isNamed: isOnNow });
-  }, [englishFirst, first, glideTo, isOn, page, prepareFirst]);
+    const isNamedNow = englishFirst.isOn();
+    const hasStage = hasPictures && !isNamedNow;
+    if (isNamedNow || hasStage) prepareFirst();
+    send({ type: "start", isNamed: isNamedNow, isOnStage: hasStage });
+  }, [englishFirst, first, glideTo, hasPictures, isOn, page, prepareFirst]);
 
   const tapRow = useCallback((index: number, goesAlong: boolean) => {
     const { at: place } = now.current;
@@ -251,6 +261,12 @@ export function usePlayAll({
     [englishFirst, stopFirst],
   );
   const aimAt = useCallback((index: number) => send({ type: "aim", index }), []);
+  const again = useCallback(() => {
+    const { at: place } = now.current;
+    if (place === undefined || place.step === "sounding") return;
+    stopFirst();
+    send({ type: "choose", index: place.index, isNamed: false });
+  }, [stopFirst]);
   const showRow = useCallback(
     (index: number) => {
       const row = rowsOf(page.current)[index];
@@ -279,6 +295,7 @@ export function usePlayAll({
     tapRow,
     goTo,
     aimAt,
+    again,
     showRow,
     onHeard,
     onBroken,
@@ -287,6 +304,8 @@ export function usePlayAll({
 
 /** How long the fill takes to fade from one row to another, in ms. */
 export const FADE_MS = 140;
+/** The time from the picture of a word on the whole screen to its voice, in ms. The silence of its clip counts. */
+const SEEN_MS = 480;
 /** For a clip that does not say how long it is, in seconds. */
 const usualLength = 1;
 

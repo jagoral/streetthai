@@ -2,6 +2,7 @@ import type { ContentCatalog, TopicSummary } from "@streetthai/content";
 import { beforeEach, describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
+import { soundsMarkKey } from "../src/features/sounds/sounds-mark.ts";
 import { mountApp, useAppPage, type AppSetup } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
 import {
@@ -199,13 +200,20 @@ describe("one set", () => {
     }
   });
 
-  test("the way to the sounds names the letters of the set, and stays one name for a screen reader", async () => {
-    const app = await open("/phrases/words/fruits", withPass);
+  test("the way to the sounds names the letters of the set, opens at them, and leads back", async () => {
+    const local = new Map<string, string>();
+    const app = await open("/phrases/words/fruits", { ...withPass, local });
     const sounds = page.getByRole("link", {
       name: "How to read ɛ and ɔ, how to read the sounds",
     });
     await sounds.click();
-    await expect.poll(app.address).toBe("/sounds");
+    await expect.element(heading("Four new vowel letters")).toBeVisible();
+    expect(app.address()).toBe("/sounds#4");
+    await expect.poll(() => document.querySelector('[data-may-end="true"]')).not.toBeNull();
+    await page.getByRole("button", { name: "Done" }).click();
+    await expect.poll(app.address).toBe("/phrases/words/fruits");
+    await expect.element(sounds).toHaveFocus();
+    expect(local.has(soundsMarkKey), "Home still offers the screens before it").toBe(false);
   });
 
   test("a colour has a rounded square with an edge beside its name, never a circle", async () => {
@@ -345,6 +353,65 @@ describe.each([
     document.documentElement.classList.add("dark");
     expectReadable(main);
   });
+});
+
+test.each([320, 390, 430])(
+  "at %s px every box of a set stands on the same two edges, and its text starts on one line",
+  async (width) => {
+    await page.viewport(width, 844);
+    await open("/phrases/words/numbers", withPass);
+    const act = page.getByRole("button", { name: "Play all words", exact: true });
+    await expect.element(act).toBeVisible();
+    const main = page.getByRole("main").element();
+    const boxes = [
+      act.element(),
+      ...main.querySelectorAll(
+        '.word-row-fill, [data-slot="closing-row"], [data-slot="practice-row"]',
+      ),
+    ];
+    expect(boxes.length).toBeGreaterThan(3);
+    for (const box of boxes) {
+      expect(boxOf(box).left).toBeCloseTo(8, 0);
+      expect(boxOf(box).right).toBeCloseTo(width - 8, 0);
+    }
+    const texts = main.querySelectorAll(
+      'h1, .word-lanes-english, [data-slot="closing-row"] > span:first-child',
+    );
+    for (const text of texts) expect(boxOf(text).left).toBeCloseTo(24, 0);
+  },
+);
+
+test.each([
+  [320, 640, 1],
+  [320, 640, 2],
+  [390, 844, 1],
+  [1024, 768, 1],
+  [640, 400, 1],
+  [1280, 800, 1],
+])("at %i x %i with text %ix as large, “Play all words” is whole on one row", async (...size) => {
+  const [width, height, zoom] = size;
+  await page.viewport(width, height);
+  await zoomText(zoom);
+  await open("/phrases/words/numbers", withPass);
+  const act = page.getByRole("button", { name: "Play all words", exact: true });
+  await expect.element(act).toBeVisible();
+  await settle(act.element());
+  const label = document.createRange();
+  label.selectNodeContents(act.element());
+  const [words, box] = [label.getBoundingClientRect(), boxOf(act.element())];
+  expect(label.getClientRects().length).toBe(2);
+  expect(words.left).toBeGreaterThan(box.left);
+  expect(words.right).toBeLessThan(box.right);
+  expect(box.right).toBeLessThanOrEqual(width);
+});
+
+test("the button of a locked set is as wide as its boxes would be", async () => {
+  await page.viewport(390, 844);
+  await open("/phrases/words/fruits");
+  const act = link("See the Thailand Pass");
+  await expect.element(act).toBeVisible();
+  expect(boxOf(act.element()).left).toBeCloseTo(8, 0);
+  expect(boxOf(act.element()).right).toBeCloseTo(382, 0);
 });
 
 describe.each([

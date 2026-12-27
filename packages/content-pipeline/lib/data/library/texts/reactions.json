@@ -51,23 +51,6 @@
     "line": "ดี=dii:m=good เลย=ləəi:m=really *",
     "replies": []
   },
-  "it-isnt": {
-    "meaning": "No, it isn't.",
-    "tip": "Use it for a wrong name, a wrong order or a wrong place. With an older person, say kɔ̌ɔ-tôot, sorry, first.",
-    "line": "ไม่=mâi:f=not ใช่=châi:f=right *",
-    "replies": [
-      {
-        "meaning": "Oh, sorry!",
-        "question": false,
-        "line": "อ้าว=âao:f _ ขอโทษ=kɔ̌ɔ:r-tôot:f *"
-      },
-      {
-        "meaning": "Which one, then?",
-        "question": true,
-        "line": "แล้ว=lɛ́ɛo:h อัน=an:m ไหน=nǎi:r ล่ะ=lâ:f *"
-      }
-    ]
-  },
   "lets-go": {
     "meaning": "Let's go!",
     "tip": "Say it to one friend or to a whole group, when everybody is ready to leave.",
@@ -76,7 +59,7 @@
   },
   "me-too": {
     "meaning": "Me too!",
-    "tip": "Put the feeling first to say all of it, as in hǐu mʉ̌an-gan for \"I'm hungry too\".",
+    "tip": "Put the feeling first to say all of it: hǐu mʉ̌an-gan, I'm hungry too.",
     "line": "เหมือนกัน=mʉ̌an:r-gan:m=also *",
     "replies": []
   },
@@ -165,7 +148,7 @@
   },
   "you-can-do-it": {
     "meaning": "You can do it!",
-    "tip": "The words say \"fight, fight\", and they fit before a test, a match or a hard day at work.",
+    "tip": "The words say “fight, fight”, and they fit before a test, a match or a hard day at work.",
     "line": "สู้=sûu:f=fight ๆ=sûu:f=fight _ นะ=ná:h=friendly_word *",
     "replies": []
   }

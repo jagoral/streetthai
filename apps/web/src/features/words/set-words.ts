@@ -2,6 +2,7 @@ import {
   setsOfPairs,
   type SpecialLetter,
   type Syllable,
+  type WholeWordSet,
   type WordSetSummary,
 } from "@streetthai/content";
 import { lineWidth, phraseSizes, spokenWords, type Tone } from "@streetthai/ui";
@@ -22,13 +23,16 @@ export function wordsOf(setId: string): string {
 }
 
 /** "11 words" */
-export function countSetWords({ words }: Pick<WordSetSummary, "words">): string {
-  return `${words.length} ${words.length === 1 ? "word" : "words"}`;
+export function countSetWords({ wordCount }: Pick<WordSetSummary, "wordCount">): string {
+  return `${wordCount} ${wordCount === 1 ? "word" : "words"}`;
 }
 
 /** How many words stand in the first of two columns. Where the words are pairs, no pair is parted. */
-export function rowsInTwoColumns({ id, words }: Pick<WordSetSummary, "id" | "words">): number {
-  const half = Math.ceil(words.length / 2);
+export function rowsInTwoColumns({
+  id,
+  wordCount,
+}: Pick<WordSetSummary, "id" | "wordCount">): number {
+  const half = Math.ceil(wordCount / 2);
   return setsOfPairs.includes(id) ? half + (half % 2) : half;
 }
 
@@ -52,10 +56,28 @@ export function countSetsAndFree(
  * The row at the end of a set. It names the word that the phrase says, when there is one. The note in brackets
  * after a word, as in "bottle (of a drink)", is only for the list.
  */
-export function closingTitle({ words, saidWordId }: WordSetSummary): string {
+export function closingTitle({
+  words,
+  saidWordId,
+}: Pick<WholeWordSet, "words" | "saidWordId">): string {
   const said = words.find(({ id }) => id === saidWordId);
   if (said === undefined) return "A phrase for these words";
   return `Use “${said.meaning.replace(/ \([^()]*\)$/, "")}” in a phrase`;
+}
+
+/** Whether the open row of a word shows how people use it. Those lines take the place of the phrase at the end. */
+export function hasVerbUses(setId: string): boolean {
+  return verbSets.has(setId);
+}
+
+/** Whether the set says what its strokes and colours mean before its own note. */
+export function explainsStrokes(setId: string): boolean {
+  return setsThatExplain.has(setId);
+}
+
+/** Whether the word is one of the pair that differs only by its tone, near and far. */
+export function isToneTwin(id: string): boolean {
+  return toneTwins.has(id);
 }
 
 /** What a screen reader says for a word: its English, then each syllable with its tone. */
@@ -139,3 +161,9 @@ function markOf(syllable: string): Tone | undefined {
 function hasMark(text: string | undefined): boolean {
   return text !== undefined && markOf(text) !== undefined;
 }
+
+const setsThatExplain: ReadonlySet<string> = new Set(["everyday-actions", "opposites"]);
+
+const toneTwins: ReadonlySet<string> = new Set(["word-is-near", "word-is-far"]);
+
+const verbSets: ReadonlySet<string> = new Set(["everyday-actions"]);

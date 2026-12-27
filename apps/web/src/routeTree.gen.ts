@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TabsRouteImport } from './routes/_tabs'
 import { Route as AnswersRouteImport } from './routes/answers'
+import { Route as EarlierRouteImport } from './routes/earlier'
 import { Route as HelloRouteImport } from './routes/hello'
 import { Route as PlansRouteImport } from './routes/plans'
 import { Route as PricesRouteImport } from './routes/prices'
@@ -46,6 +47,11 @@ const TabsRoute = TabsRouteImport.update({
 const AnswersRoute = AnswersRouteImport.update({
   id: '/answers',
   path: '/answers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EarlierRoute = EarlierRouteImport.update({
+  id: '/earlier',
+  path: '/earlier',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HelloRoute = HelloRouteImport.update({
@@ -187,6 +193,7 @@ const PhrasesBuildIdRepliesRoute = PhrasesBuildIdRepliesRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof TabsIndexRoute
   '/answers': typeof AnswersRoute
+  '/earlier': typeof EarlierRoute
   '/hello': typeof HelloRoute
   '/plans': typeof PlansRoute
   '/prices': typeof PricesRoute
@@ -216,6 +223,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/answers': typeof AnswersRoute
+  '/earlier': typeof EarlierRoute
   '/hello': typeof HelloRoute
   '/plans': typeof PlansRoute
   '/prices': typeof PricesRoute
@@ -248,6 +256,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_tabs': typeof TabsRouteWithChildren
   '/answers': typeof AnswersRoute
+  '/earlier': typeof EarlierRoute
   '/hello': typeof HelloRoute
   '/plans': typeof PlansRoute
   '/prices': typeof PricesRoute
@@ -281,6 +290,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/answers'
+    | '/earlier'
     | '/hello'
     | '/plans'
     | '/prices'
@@ -310,6 +320,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/answers'
+    | '/earlier'
     | '/hello'
     | '/plans'
     | '/prices'
@@ -341,6 +352,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_tabs'
     | '/answers'
+    | '/earlier'
     | '/hello'
     | '/plans'
     | '/prices'
@@ -373,6 +385,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   TabsRoute: typeof TabsRouteWithChildren
   AnswersRoute: typeof AnswersRoute
+  EarlierRoute: typeof EarlierRoute
   HelloRoute: typeof HelloRoute
   PlansRoute: typeof PlansRoute
   PricesRoute: typeof PricesRoute
@@ -410,6 +423,13 @@ declare module '@tanstack/react-router' {
       path: '/answers'
       fullPath: '/answers'
       preLoaderRoute: typeof AnswersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/earlier': {
+      id: '/earlier'
+      path: '/earlier'
+      fullPath: '/earlier'
+      preLoaderRoute: typeof EarlierRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hello': {
@@ -647,6 +667,7 @@ const PhrasesBuildIdRouteWithChildren = PhrasesBuildIdRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   TabsRoute: TabsRouteWithChildren,
   AnswersRoute: AnswersRoute,
+  EarlierRoute: EarlierRoute,
   HelloRoute: HelloRoute,
   PlansRoute: PlansRoute,
   PricesRoute: PricesRoute,

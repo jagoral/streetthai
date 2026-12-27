@@ -2,6 +2,7 @@ import {
   authSchema,
   createApi,
   drizzleAuthDatabase,
+  drizzleProgressStore,
   toApiError,
   type EmailSender,
 } from "@streetthai/api";
@@ -88,6 +89,7 @@ export function createProductionApi(source: EnvSource, io: ServerIo) {
         return rows.length > 0;
       },
     }),
+    progress: drizzleProgressStore(db),
     paddle: {
       webhookSecret: env.PADDLE_WEBHOOK_SECRET,
       checkoutConfig: {

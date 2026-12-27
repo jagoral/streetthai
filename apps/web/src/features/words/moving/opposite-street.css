@@ -1,0 +1,75 @@
+[data-picture="word-opposite"] {
+  .cat-asleep {
+    opacity: 0;
+  }
+
+  .cat-arm-right {
+    transform-box: view-box;
+    transform-origin: 0 0;
+  }
+
+  :is([data-step="1"], [data-step="2"]) .cat-arm-right {
+    transform: rotate(-84deg);
+  }
+
+  .opposite-line {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1;
+  }
+
+  .opposite-heads {
+    opacity: 0;
+  }
+
+  :is([data-step="1"], [data-step="2"]) {
+    & .opposite-line {
+      stroke-dashoffset: 0;
+    }
+
+    & .opposite-heads {
+      opacity: 1;
+    }
+  }
+
+  .opposite-box {
+    transform-origin: 139px -7px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-step="1"]:not([data-next]) {
+      & .cat-arm-right {
+        transition: transform 240ms var(--ease-settle) var(--voice-at);
+      }
+
+      & .opposite-line {
+        transition: stroke-dashoffset 520ms cubic-bezier(0.4, 0, 0.5, 1) var(--voice-at);
+      }
+
+      & .opposite-heads {
+        transition: opacity 60ms linear calc(var(--voice-at) + 440ms);
+      }
+
+      & .opposite-box {
+        animation: opposite-hop 480ms calc(var(--voice-at) + 500ms);
+      }
+    }
+
+    [data-step="2"]:not([data-next]) .opposite-box {
+      animation: opposite-hop 480ms var(--voice-at);
+    }
+  }
+}
+
+@keyframes opposite-hop {
+  30% {
+    transform: translateY(-9px);
+  }
+
+  60% {
+    transform: none;
+  }
+
+  78% {
+    transform: translateY(-3px);
+  }
+}

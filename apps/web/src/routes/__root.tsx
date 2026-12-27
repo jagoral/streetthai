@@ -28,10 +28,12 @@ import type { DbConnection } from "../db/use-street-thai-db.ts";
 import { RailAccount } from "../features/account/rail-account.tsx";
 import { landingPhrases } from "../features/landing/landing-content.ts";
 import { landingPaths } from "../features/landing/landing-marks.tsx";
+import { useOwnWords } from "../features/conversation/own-words.ts";
 import type { ConversationStore } from "../features/conversation/conversation-store.ts";
 import { useLearner } from "../features/learner/use-learner-voice.ts";
 import type { FirstSave } from "../features/saved/first-save.ts";
 import type { SavedStore } from "../features/saved/saved-store.ts";
+import type { HighPoliteNote } from "../features/learner/high-polite-note.ts";
 import type { SoundsMark } from "../features/sounds/sounds-mark.ts";
 import type { MissedStore } from "../features/answer-drill/missed-store.ts";
 import type { MetDaysStore } from "../features/old-lines/met-days.ts";
@@ -39,9 +41,8 @@ import type { PlaceStore } from "../features/topics/places.ts";
 import type { FocusReturn } from "../lib/focus-return.ts";
 import type { MeaningsSetting } from "../features/phrases/meanings-setting.ts";
 import type { MovingPictures } from "../features/words/moving/moving-pictures.ts";
-import type { SeenPictures } from "../features/words/moving/seen-pictures.ts";
+import type { NumbersFirst } from "../features/price-drill/numbers-first.tsx";
 import type { EnglishFirst } from "../features/words/english-first.ts";
-import { offerLaunchImages } from "../lib/launch-image.ts";
 import type { ListScroll } from "../lib/list-scroll.ts";
 import { loadingScript } from "../lib/watch-loading.ts";
 import type { StageMemory } from "../stage/stage-memory.ts";
@@ -55,6 +56,7 @@ export interface RouterContext {
   clickSounds: ClickSounds;
   clickSoundsSetting: ClickSoundsSetting;
   englishFirst: EnglishFirst;
+  numbersFirst: NumbersFirst;
   meaningsSetting: MeaningsSetting;
   slower: SlowerStore;
   clock: Clock;
@@ -71,9 +73,9 @@ export interface RouterContext {
   listScroll: ListScroll;
   stage: StageMemory;
   soundsMark: SoundsMark;
+  highPoliteNote: HighPoliteNote;
   conversationStore: ConversationStore;
   movingPictures: MovingPictures;
-  seenPictures: SeenPictures;
 }
 
 export const Route = createRootRouteWithContext<RouterContext>()({
@@ -124,10 +126,20 @@ function refreshWhenBack(page: Window, refresh: () => void): () => void {
   return () => listening.abort();
 }
 
+/** Only Safari on iOS has this mark, so no other browser loads the drawing. */
+function offerLaunchImagesOnIos(): void {
+  if (!("standalone" in navigator)) return;
+  void import("../lib/launch-image.ts").then(
+    ({ offerLaunchImages }) => offerLaunchImages(window),
+    () => {},
+  );
+}
+
 interface RootDocumentProps {
   children: ReactNode;
 }
 
+/** The scripts of the page are only for its HTML, so the build leaves them out of the code for the browser. */
 function RootDocument({ children }: RootDocumentProps) {
   const hydrated = useHydrated();
   const isBeforeStart = useIsBeforeStart();
@@ -142,8 +154,10 @@ function RootDocument({ children }: RootDocumentProps) {
         <HeadContent />
       </head>
       <body>
-        <ScriptOnce>{loadingScript}</ScriptOnce>
-        <ThemeProvider beforePaint={politeMark}>{children}</ThemeProvider>
+        {import.meta.env.SSR && <ScriptOnce>{loadingScript}</ScriptOnce>}
+        <ThemeProvider beforePaint={import.meta.env.SSR ? politeMark : ""}>
+          {children}
+        </ThemeProvider>
         <Scripts />
       </body>
     </html>
@@ -153,8 +167,9 @@ function RootDocument({ children }: RootDocumentProps) {
 function RootComponent() {
   const { registerServiceWorker, db, billingApi, clock, clickSounds, clickSoundsSetting, saved } =
     Route.useRouteContext();
+  useOwnWords();
   useEffect(registerServiceWorker, [registerServiceWorker]);
-  useEffect(() => offerLaunchImages(window), []);
+  useEffect(offerLaunchImagesOnIos, []);
   useEffect(() => void saved.load(), [saved]);
   useEffect(() => refreshWhenBack(window, db.learner.refresh), [db]);
   useEffect(

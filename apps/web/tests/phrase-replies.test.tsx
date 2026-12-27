@@ -32,6 +32,7 @@ import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { firstDays } from "./phrase-card-page.tsx";
 import {
   boxOf,
+  choosePoliteWord,
   expectNoHorizontalOverflow,
   expectNoOverlap,
   expectReadable,
@@ -267,7 +268,11 @@ test("Slower slows every line", async () => {
 
 test("More has both voices from the start, and another voice does not play by itself", async () => {
   const { audio } = await mount();
-  await switchVoice("Your voice", "Female");
+  await page.getByRole("button", { name: "More" }).click();
+  await choosePoliteWord("female");
+  await userEvent.keyboard("{Escape}");
+  await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
+  audio.started.length = 0;
   await rows.first.click();
   expect(audio.started).toEqual([firstReply.lines.male.clip?.url]);
   await switchVoice("Their voice", "Female", "Male", "Female");

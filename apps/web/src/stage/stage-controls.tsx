@@ -91,12 +91,6 @@ export const politeOptions = voices.map((value) => ({
   text: politeWords[value].syllable.soundSpelling,
 }));
 
-/** The `options` of the voice of whoever is not the learner. */
-export const voiceOptions = [
-  { value: "male", text: "Male" },
-  { value: "female", text: "Female" },
-] as const;
-
 export interface StageSlowerProps {
   slower: boolean;
   onSlowerChange: (slower: boolean) => void;
@@ -134,15 +128,28 @@ export function StageSlower({ slower, onSlowerChange }: StageSlowerProps) {
 export interface StagePlayerProps {
   /** Play, which is the ball. */
   play: ReactNode;
+  /** Whether the name of the key shows only under Play, while a pointer or the keyboard is on it. */
+  isCalm?: boolean;
   children?: ReactNode;
 }
 
 /** The bottom left of every stage: Play, the key that plays, and what stands beside them. */
-export function StagePlayer({ play, children }: StagePlayerProps) {
+export function StagePlayer({ play, isCalm = false, children }: StagePlayerProps) {
   return (
     <section aria-label="Player" className="flex shrink-0 items-center gap-3 snug:gap-4">
-      {play}
-      <KeyHint>Space</KeyHint>
+      {isCalm ? (
+        <span className="group/play relative flex">
+          {play}
+          <span className="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 pt-1 opacity-0 transition-opacity duration-120 ease-settle group-hover/play:opacity-100 group-has-focus-visible/play:opacity-100">
+            <KeyHint>Space</KeyHint>
+          </span>
+        </span>
+      ) : (
+        <>
+          {play}
+          <KeyHint>Space</KeyHint>
+        </>
+      )}
       {children}
     </section>
   );

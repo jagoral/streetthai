@@ -11,11 +11,11 @@ import { cn } from "../../lib/utils.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { ListSection } from "../topics/topics-tab.tsx";
-import { findWords, isNothing } from "./find-words.ts";
-import { FoundStatus, FoundWords, type FoundWordsSource } from "./found-words.tsx";
+import type { FoundWordsSource } from "./found-words.tsx";
 import { SetRow } from "./set-row.tsx";
 import { wordsList, wordsTitle } from "./set-words.ts";
-import { WordField } from "./word-field.tsx";
+import { useFinder } from "./use-finder.ts";
+import { WordField, putKeyboardAway } from "./word-field.tsx";
 import { isPaidSet, manySets, wordSections } from "./word-sections.ts";
 
 export interface WordsScreenProps {
@@ -43,9 +43,12 @@ export function WordsScreen({
   focusReturn,
   onBack,
 }: WordsScreenProps) {
-  const [text, setText] = useState(() => memory.findText);
-  const hasField = sets.length >= manySets;
-  const found = hasField ? findWords({ sets, ...source.content }, text) : undefined;
+  const [text, setText] = useState(() => memory.findText.words);
+  const canFind = sets.length >= manySets;
+  const loaded = useFinder(canFind ? source.content : undefined);
+  const hasField = canFind && loaded !== "failed";
+  const finder = hasField ? loaded : undefined;
+  const found = finder?.find(text);
   const row = (set: WordSetSummary) => (
     <SetRow
       key={set.id}
@@ -87,15 +90,15 @@ export function WordsScreen({
             <WordField
               text={text}
               onChange={(next) => {
-                memory.findText = next;
+                memory.findText.words = next;
                 setText(next);
               }}
               onEnter={(field) => field.blur()}
             />
-            <FoundStatus found={found} text={text} />
+            {finder && <finder.FoundStatus found={found} text={text} />}
           </div>
         )}
-        {found === undefined || isNothing(found) ? (
+        {finder === undefined || found === undefined || finder.isNothing(found) ? (
           wordSections(sets, access).map(({ key, heading, sets: items }) => (
             <ListSection key={key} heading={heading} hasGaps={false}>
               {items.map(row)}
@@ -103,18 +106,12 @@ export function WordsScreen({
           ))
         ) : (
           <div className="-mx-4" onClick={putKeyboardAway}>
-            <FoundWords found={found} text={text} source={source}>
+            <finder.FoundWords found={found} text={text} list={wordsList} source={source}>
               <ul className="@container flex flex-col px-1">{found.sets.map(row)}</ul>
-            </FoundWords>
+            </finder.FoundWords>
           </div>
         )}
       </div>
     </ScreenFrame>
   );
-}
-
-/** A word that plays leaves the focus where it was, and the keyboard would hide half of the words. */
-function putKeyboardAway(): void {
-  const { activeElement } = document;
-  if (activeElement instanceof HTMLInputElement) activeElement.blur();
 }

@@ -26,19 +26,27 @@ export interface PlayAll {
   readonly failed: readonly string[];
   /** Whether it went through to the last word, and nothing has played since. */
   readonly hasEnded: boolean;
+  /** Whether each word has the whole screen, with its picture. The words come into sight before they sound. */
+  readonly isOnStage: boolean;
 }
 
 export type PlayAllEvent =
   | { readonly type: "arrived" | "heard" | "failed" | "stop" | "forget" }
   /** `isNamed` says that a screen reader has the English word to say before the Thai sounds. */
-  | { readonly type: "start"; readonly isNamed: boolean }
+  | { readonly type: "start"; readonly isNamed: boolean; readonly isOnStage?: boolean }
   /** A tap on a row or a key that chose it, while Play all is on. */
   | { readonly type: "choose"; readonly index: number; readonly isNamed: boolean }
   /** A held key passes a row. The word sounds once it is chosen. */
   | { readonly type: "aim"; readonly index: number }
   | { readonly type: "next"; readonly slides: boolean };
 
-export const noPlayAll: PlayAll = { at: undefined, turn: 0, failed: [], hasEnded: false };
+export const noPlayAll: PlayAll = {
+  at: undefined,
+  turn: 0,
+  failed: [],
+  hasEnded: false,
+  isOnStage: false,
+};
 
 /** What comes after `event`. An event that does not fit the place, such as a late one, changes nothing. */
 export function playAllAfter(
@@ -50,6 +58,8 @@ export function playAllAfter(
   if (event.type === "start") {
     const first = wordAfter(words, -1);
     if (first === undefined) return state;
+    if (event.isOnStage === true)
+      return { ...noPlayAll, at: arriving(first), turn, isOnStage: true };
     return event.isNamed
       ? { ...noPlayAll, at: { ...arriving(first), step: "opening" }, turn }
       : { ...noPlayAll, at: sounding(first), turn: turn + 1 };
@@ -60,7 +70,8 @@ export function playAllAfter(
     case "stop":
       return { ...state, at: undefined };
     case "choose":
-      if (event.isNamed) return { ...state, at: arriving(event.index) };
+      if (event.isNamed || (state.isOnStage && event.index !== at.index))
+        return { ...state, at: arriving(event.index) };
       return { ...withAnotherTry(state, event.index, words), at: sounding(event.index) };
     case "aim":
       return { ...state, at: { index: event.index, step: "aiming", slides: false } };

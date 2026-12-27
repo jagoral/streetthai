@@ -15,6 +15,13 @@
       "when": 1797850518246,
       "tag": "0001_entitlements",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798350169275,
+      "tag": "0002_learner_progress",
+      "breakpoints": true
     }
   ]
 }

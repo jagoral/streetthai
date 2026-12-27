@@ -8,6 +8,7 @@ import { createClickSoundsSetting } from "./audio/click-sounds-setting.ts";
 import { createWebClickSounds } from "./audio/click-sounds.ts";
 import optionSoundUrl from "./audio/click-sounds/low-thumps.mp3";
 import keySoundUrl from "./audio/click-sounds/uhk-soft.mp3";
+import { browserFreeSpace, createKeptClips, soundAddress } from "./audio/kept-clips.ts";
 import { createPartPlayer, unlockOnFirstTap } from "./audio/part-player.ts";
 import { createSlowerStore } from "./audio/slower-store.ts";
 import { putThaiFirst } from "./audio/thai-first.ts";
@@ -25,13 +26,17 @@ import { createMissedStore } from "./features/answer-drill/missed-store.ts";
 import { createConversationStore } from "./features/conversation/conversation-store.ts";
 import { createFirstSave } from "./features/saved/first-save.ts";
 import { createSavedStore } from "./features/saved/saved-store.ts";
+import { createHighPoliteNote } from "./features/learner/high-polite-note.ts";
 import { createSoundsMark } from "./features/sounds/sounds-mark.ts";
 import { createMetDaysStore } from "./features/old-lines/met-days.ts";
 import { createPlaceStore } from "./features/topics/places.ts";
 import { createMeaningsSetting } from "./features/phrases/meanings-setting.ts";
+import { createNumbersFirst } from "./features/price-drill/numbers-first.tsx";
 import { createEnglishFirst } from "./features/words/english-first.ts";
 import { movingPictures } from "./features/words/moving/moving-pictures.ts";
-import { createSeenPictures } from "./features/words/moving/seen-pictures.ts";
+import type { SharedBrowser } from "./lib/area-owners.ts";
+import { hasOwnedAreas } from "./lib/area-switch.ts";
+import { createArea, followArea, nameOwner, type Area } from "./lib/area.ts";
 import { changeVersionCalmly, createAsking, createSurroundings } from "./lib/change-version.ts";
 import { createFocusReturn } from "./lib/focus-return.ts";
 import { inTurnAcrossTabs } from "./lib/in-turn.ts";
@@ -47,7 +52,8 @@ import type { RouterContext } from "./routes/__root.tsx";
  * Composition root: builds the router and injects every app-wide dependency through its context.
  */
 export function getRouter() {
-  const session = createBrowserSessionStore();
+  const area = createArea(openDeviceStorage);
+  const session = createBrowserSessionStore(area.openStorage);
   const clock = createSystemClock();
   const connection = createConnection();
   const firstClip = createFirstClip({ sleep: clock.sleep, askWithin: 150, comeWithin: 2_000 });
@@ -57,31 +63,48 @@ export function getRouter() {
   const db = createDbConnection({
     loadStorage: loadDexieStorage,
     whenToLoad: lineIsFree,
-    openStorage: () => window.localStorage,
+    get name() {
+      return area.databaseName();
+    },
+    openStorage: area.openStorage,
     sleep: clock.sleep,
   });
   const billingApi = createHttpBillingApiClient({
     fetch: (input, init) => fetch(input, init),
     session,
+    sharedBrowser: hasOwnedAreas ? createSharedBrowser(area) : undefined,
   });
-  const parts = createPartPlayer();
+  if (hasOwnedAreas && typeof window !== "undefined") {
+    nameOwner(area, session.read()?.learnerId);
+    followArea(window, area, openDeviceStorage, loadAnew);
+  }
+  const clips = createKeptClips({
+    address: soundAddress,
+    limit: 20_000_000,
+    patience: () => clock.sleep(300),
+    freeSpace: browserFreeSpace,
+  });
+  const parts = createPartPlayer({
+    loadClip: async (url) => (await clips.load(url)).arrayBuffer(),
+  });
   if (typeof window !== "undefined") unlockOnFirstTap(parts, window);
   const access = createAccessStore({ connection: db, billingApi, clock });
-  const metDays = createMetDaysStore(() => window.localStorage, clock);
+  const metDays = createMetDaysStore(area.openStorage, clock);
   const context: RouterContext = {
     db,
     registerServiceWorker: () => void lineIsFree().then(registerServiceWorker),
     content: createContentCatalog(BUILD_MODE, committedLibrary),
     ...putThaiFirst(
-      createHtmlAudioPlayer(undefined, parts),
+      createHtmlAudioPlayer(undefined, parts, clips),
       createWebClickSounds({
         urls: { key: keySoundUrl, option: optionSoundUrl },
         random: () => Math.random(),
       }),
     ),
-    clickSoundsSetting: createClickSoundsSetting(() => window.localStorage),
-    englishFirst: createEnglishFirst(() => window.localStorage),
-    meaningsSetting: createMeaningsSetting(() => window.localStorage),
+    clickSoundsSetting: createClickSoundsSetting(openDeviceStorage),
+    englishFirst: createEnglishFirst(openDeviceStorage),
+    numbersFirst: createNumbersFirst(openDeviceStorage),
+    meaningsSetting: createMeaningsSetting(openDeviceStorage),
     slower: createSlowerStore(),
     clock,
     billingApi,
@@ -89,27 +112,27 @@ export function getRouter() {
     access,
     lastAccess: createLastAccess({
       access,
-      openStorage: () => window.localStorage,
+      openStorage: area.openStorage,
       session,
       clock,
     }),
     saved: createSavedStore({
       connection: db,
       clock,
-      openStorage: () => window.localStorage,
+      openStorage: area.openStorage,
       inTurn: inTurnAcrossTabs("streetthai.saved"),
     }),
-    firstSave: createFirstSave(() => window.localStorage),
-    places: createPlaceStore(() => window.localStorage, metDays),
+    firstSave: createFirstSave(area.openStorage),
+    places: createPlaceStore(area.openStorage, metDays),
     metDays,
-    missedAnswers: createMissedStore(() => window.localStorage),
+    missedAnswers: createMissedStore(area.openStorage),
     focusReturn: createFocusReturn(),
     listScroll: createListScroll(),
     stage: createStageMemory(),
-    soundsMark: createSoundsMark(() => window.localStorage),
-    conversationStore: createConversationStore(() => window.localStorage),
+    soundsMark: createSoundsMark(area.openStorage),
+    highPoliteNote: createHighPoliteNote(area.openStorage),
+    conversationStore: createConversationStore(area.openStorage),
     movingPictures,
-    seenPictures: createSeenPictures(() => window.localStorage),
   };
   const { audio } = context;
   const screenChange = typeof window === "undefined" ? undefined : createScreenChange(window);
@@ -144,6 +167,20 @@ declare module "@tanstack/react-router" {
     router: ReturnType<typeof getRouter>;
   }
 }
+
+/** For the settings of the device. What belongs to a person goes through the area. */
+const openDeviceStorage = () => window.localStorage;
+
+const loadAnew = (address?: string) =>
+  address === undefined ? window.location.reload() : window.location.assign(address);
+
+const createSharedBrowser = (area: Area): SharedBrowser => ({
+  area,
+  openAll: openDeviceStorage,
+  inTurn: inTurnAcrossTabs("streetthai.area"),
+  newName: () => crypto.randomUUID(),
+  loadAnew,
+});
 
 const loadDexieStorage = createClientOnlyFn(async () => {
   const { getRxStorageDexie } = await import("rxdb/plugins/storage-dexie");
