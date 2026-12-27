@@ -23,7 +23,7 @@ import {
   stageLines,
   useTrade,
 } from "../phrases/stage-cards.tsx";
-import { VoiceSwitch } from "../phrases/voice-switch.tsx";
+import { StageMore } from "../phrases/stage-more.tsx";
 import { useWordMeanings } from "../phrases/word-meanings.ts";
 import { SaveMessage, saveSlot, StageSaveWithMessage } from "../saved/save-button.tsx";
 import { SentenceEnds } from "./sentence-ends.tsx";
@@ -222,12 +222,15 @@ export function BuildUpStage({
                 isMessageElsewhere={!isUnderSave}
               />
             </div>
-            <VoiceSwitch
-              of={reply === undefined ? "learner" : "local"}
-              voice={reply === undefined ? voice : voices.replyVoice}
-              onChange={(next) => {
-                setStartUrl(undefined);
-                (reply === undefined ? voices.onVoiceChange : voices.onReplyVoiceChange)(next);
+            <StageMore
+              audio={audio}
+              card={card}
+              voices={{
+                ...voices,
+                onReplyVoiceChange: (next) => {
+                  setStartUrl(undefined);
+                  voices.onReplyVoiceChange(next);
+                },
               }}
             />
           </>
