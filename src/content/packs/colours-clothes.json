@@ -844,7 +844,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["have", "colour", "other", "or not?"],
+          "wordMeanings": ["have", "colour", "other", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/colours-clothes/other-colours-male-1839afd55c82.mp3",
             "source": "preview",
@@ -885,7 +885,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["have", "colour", "other", "or not?"],
+          "wordMeanings": ["have", "colour", "other", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/colours-clothes/other-colours-female-f7fbf5c259ad.mp3",
             "source": "preview",
@@ -1130,7 +1130,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["have", "colour", "black", "or not?"],
+          "wordMeanings": ["have", "colour", "black", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/colours-clothes/have-it-in-black-male-30abb140af69.mp3",
             "source": "preview",
@@ -1171,7 +1171,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["have", "colour", "black", "or not?"],
+          "wordMeanings": ["have", "colour", "black", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/colours-clothes/have-it-in-black-female-feced12cdc3d.mp3",
             "source": "preview",
@@ -1361,7 +1361,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["try", "can", "or not?"],
+          "wordMeanings": ["try", "can", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/colours-clothes/try-it-on-male-865956835095.mp3",
             "source": "preview",
@@ -1397,7 +1397,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["try", "can", "or not?"],
+          "wordMeanings": ["try", "can", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/colours-clothes/try-it-on-female-a49bd4bf28c9.mp3",
             "source": "preview",
@@ -2823,7 +2823,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["piece of clothing", "single", "right", "or not?"],
+              "wordMeanings": ["piece of clothing", "single", "right", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/colours-clothes/the-red-one-reply-1-male-0f111d99926c.mp3",
                 "source": "preview",
@@ -2864,7 +2864,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["piece of clothing", "single", "right", "or not?"],
+              "wordMeanings": ["piece of clothing", "single", "right", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/colours-clothes/the-red-one-reply-1-female-b4ee357ee6c7.mp3",
                 "source": "preview",

@@ -815,7 +815,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["drink", "water", "enough", "or not?"],
+        "wordMeanings": ["drink", "water", "enough", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/health/headache-reply-2-male-ec8141bac7cd.mp3",
           "source": "preview",
@@ -856,7 +856,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["drink", "water", "enough", "or not?"],
+        "wordMeanings": ["drink", "water", "enough", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/health/headache-reply-2-female-0fddf2edbe89.mp3",
           "source": "preview",
@@ -1374,7 +1374,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["sit", "here", "can", "or not?"],
+        "wordMeanings": ["sit", "here", "can", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/out-and-about/can-i-sit-here-male-881a9ed72181.mp3",
           "source": "preview",
@@ -1420,7 +1420,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["sit", "here", "can", "or not?"],
+        "wordMeanings": ["sit", "here", "can", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/out-and-about/can-i-sit-here-female-9c546358ab4a.mp3",
           "source": "preview",
@@ -1701,7 +1701,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["walk", "go", "can", "or not?"],
+        "wordMeanings": ["walk", "go", "can", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/use-can-i-walk-there-male-fe901bc629f9.mp3",
           "source": "preview",
@@ -1742,7 +1742,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["walk", "go", "can", "or not?"],
+        "wordMeanings": ["walk", "go", "can", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/use-can-i-walk-there-female-74a1f7a8d274.mp3",
           "source": "preview",
@@ -2834,7 +2834,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["wait", "long time", "or not?"],
+        "wordMeanings": ["wait", "long time", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/use-long-wait-male-4725b453baeb.mp3",
           "source": "preview",
@@ -2870,7 +2870,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["wait", "long time", "or not?"],
+        "wordMeanings": ["wait", "long time", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/use-long-wait-female-c88e1b45d356.mp3",
           "source": "preview",
@@ -3334,7 +3334,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "go", "sea", "or not?"],
+        "wordMeanings": ["like", "go", "sea", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-sea-male-2739a979dcc4.mp3",
           "source": "preview",
@@ -3380,7 +3380,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "go", "sea", "or not?"],
+        "wordMeanings": ["like", "go", "sea", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-sea-female-41c83762a87b.mp3",
           "source": "preview",
@@ -3621,7 +3621,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "go", "sightsee", "or not?"],
+        "wordMeanings": ["like", "go", "sightsee", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-travel-male-e55d9e9629bc.mp3",
           "source": "preview",
@@ -3662,7 +3662,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "go", "sightsee", "or not?"],
+        "wordMeanings": ["like", "go", "sightsee", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-travel-female-56fbb07af8db.mp3",
           "source": "preview",
@@ -3928,7 +3928,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "go", "café", "or not?"],
+        "wordMeanings": ["like", "go", "café", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-cafes-male-71675bfbcc92.mp3",
           "source": "preview",
@@ -3974,7 +3974,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "go", "café", "or not?"],
+        "wordMeanings": ["like", "go", "café", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-cafes-female-feba3c495750.mp3",
           "source": "preview",
@@ -4240,7 +4240,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "walk", "market", "or not?"],
+        "wordMeanings": ["like", "walk", "market", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-markets-male-996db3fedea4.mp3",
           "source": "preview",
@@ -4286,7 +4286,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "walk", "market", "or not?"],
+        "wordMeanings": ["like", "walk", "market", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-markets-female-8572efc8ff4d.mp3",
           "source": "preview",
@@ -4819,7 +4819,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "watch", "film", "or not?"],
+        "wordMeanings": ["like", "watch", "film", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/free-time/do-you-like-films-male-ebd3e9eb7167.mp3",
           "source": "preview",
@@ -4860,7 +4860,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "watch", "film", "or not?"],
+        "wordMeanings": ["like", "watch", "film", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/free-time/do-you-like-films-female-ef30af5f37da.mp3",
           "source": "preview",
@@ -5126,7 +5126,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "watch", "series", "or not?"],
+        "wordMeanings": ["like", "watch", "series", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-series-male-09fa0f5c8e65.mp3",
           "source": "preview",
@@ -5172,7 +5172,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "watch", "series", "or not?"],
+        "wordMeanings": ["like", "watch", "series", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-series-female-a82bbe4815e4.mp3",
           "source": "preview",
@@ -5413,7 +5413,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "sing", "song", "or not?"],
+        "wordMeanings": ["like", "sing", "song", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-singing-male-8f3709d23e8f.mp3",
           "source": "preview",
@@ -5454,7 +5454,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "sing", "song", "or not?"],
+        "wordMeanings": ["like", "sing", "song", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-singing-female-bac5f43fc986.mp3",
           "source": "preview",
@@ -5695,7 +5695,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "kick", "ball", "or not?"],
+        "wordMeanings": ["like", "kick", "ball", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-football-male-9c5051a432de.mp3",
           "source": "preview",
@@ -5736,7 +5736,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "kick", "ball", "or not?"],
+        "wordMeanings": ["like", "kick", "ball", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-football-female-ffc95e2387a6.mp3",
           "source": "preview",
@@ -5977,7 +5977,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "watch", "ball", "or not?"],
+        "wordMeanings": ["like", "watch", "ball", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-watch-football-male-3799e213f177.mp3",
           "source": "preview",
@@ -6018,7 +6018,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "watch", "ball", "or not?"],
+        "wordMeanings": ["like", "watch", "ball", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-watch-football-female-6d353ee7d085.mp3",
           "source": "preview",
@@ -6259,7 +6259,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "punch", "boxing", "or not?"],
+        "wordMeanings": ["like", "punch", "boxing", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-muay-thai-male-22b2d4b54828.mp3",
           "source": "preview",
@@ -6300,7 +6300,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "punch", "boxing", "or not?"],
+        "wordMeanings": ["like", "punch", "boxing", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-muay-thai-female-e8ee408bb270.mp3",
           "source": "preview",
@@ -6541,7 +6541,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "watch", "boxing", "or not?"],
+        "wordMeanings": ["like", "watch", "boxing", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-watch-muay-thai-male-512bf183487d.mp3",
           "source": "preview",
@@ -6582,7 +6582,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "watch", "boxing", "or not?"],
+        "wordMeanings": ["like", "watch", "boxing", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-watch-muay-thai-female-eed8bbe1e113.mp3",
           "source": "preview",
@@ -6823,7 +6823,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["go", "gym", "now and then", "or not?"],
+        "wordMeanings": ["go", "gym", "now and then", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-gym-male-d83703d97c6d.mp3",
           "source": "preview",
@@ -6864,7 +6864,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["go", "gym", "now and then", "or not?"],
+        "wordMeanings": ["go", "gym", "now and then", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-gym-female-800d1566d381.mp3",
           "source": "preview",
@@ -7080,7 +7080,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "run", "or not?"],
+        "wordMeanings": ["like", "run", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-running-male-2d440002be29.mp3",
           "source": "preview",
@@ -7116,7 +7116,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "run", "or not?"],
+        "wordMeanings": ["like", "run", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-running-female-0e2ecf22347b.mp3",
           "source": "preview",
@@ -7357,7 +7357,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["swim", "know how", "or not?"],
+        "wordMeanings": ["swim", "know how", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/sea/can-you-swim-male-0ff296faa921.mp3",
           "source": "preview",
@@ -7398,7 +7398,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["swim", "know how", "or not?"],
+        "wordMeanings": ["swim", "know how", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/sea/can-you-swim-female-beacbc526ca3.mp3",
           "source": "preview",
@@ -7664,7 +7664,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "play", "yoga", "or not?"],
+        "wordMeanings": ["like", "play", "yoga", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-yoga-male-878adc961b95.mp3",
           "source": "preview",
@@ -7710,7 +7710,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "play", "yoga", "or not?"],
+        "wordMeanings": ["like", "play", "yoga", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-yoga-female-517c096cd73a.mp3",
           "source": "preview",
@@ -7951,7 +7951,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "walk", "forest", "or not?"],
+        "wordMeanings": ["like", "walk", "forest", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-hiking-male-d860fc0ab1d5.mp3",
           "source": "preview",
@@ -7992,7 +7992,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "walk", "forest", "or not?"],
+        "wordMeanings": ["like", "walk", "forest", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-hiking-female-7a5b1d7eaac6.mp3",
           "source": "preview",
@@ -8233,7 +8233,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "play", "game", "or not?"],
+        "wordMeanings": ["like", "play", "game", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-games-male-b0b4f544e608.mp3",
           "source": "preview",
@@ -8274,7 +8274,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "play", "game", "or not?"],
+        "wordMeanings": ["like", "play", "game", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-games-female-8cc5ab28491f.mp3",
           "source": "preview",
@@ -8540,7 +8540,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["make", "food", "know how", "or not?"],
+        "wordMeanings": ["make", "food", "know how", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-cook-male-8a0f632d65d1.mp3",
           "source": "preview",
@@ -8586,7 +8586,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["make", "food", "know how", "or not?"],
+        "wordMeanings": ["make", "food", "know how", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-cook-female-5ff7c4737b0b.mp3",
           "source": "preview",
@@ -8852,7 +8852,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "read", "book", "or not?"],
+        "wordMeanings": ["like", "read", "book", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-reading-male-a4059ecf5f0f.mp3",
           "source": "preview",
@@ -8898,7 +8898,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "read", "book", "or not?"],
+        "wordMeanings": ["like", "read", "book", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-reading-female-361370158b40.mp3",
           "source": "preview",
@@ -9139,7 +9139,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "take", "photo", "or not?"],
+        "wordMeanings": ["like", "take", "photo", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-photos-male-3c4c6eb979c6.mp3",
           "source": "preview",
@@ -9180,7 +9180,7 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["like", "take", "photo", "or not?"],
+        "wordMeanings": ["like", "take", "photo", "yes or no?"],
         "clip": {
           "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-photos-female-583718892120.mp3",
           "source": "preview",

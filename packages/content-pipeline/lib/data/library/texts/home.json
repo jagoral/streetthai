@@ -240,7 +240,7 @@
   "send-me-a-message": {
     "meaning": "Could you text me?",
     "tip": "Say it when a phone call is too fast for you, then let your phone translate the message.",
-    "line": "พิมพ์=pim:m=type มา=maa:m=to_me ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "line": "พิมพ์=pim:m=type มา=maa:m=to_me ได้=dâai:f=can ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "OK, I'll text you.",
@@ -257,7 +257,7 @@
   "stay-another-month": {
     "meaning": "Can I stay longer?",
     "tip": "They will ask how long. For one more month, say ìik dʉan; for one more week, ìik aa-tít.",
-    "line": "อยู่=yùu:l=stay ต่อ=dtɔ̀ɔ:l=on ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "line": "อยู่=yùu:l=stay ต่อ=dtɔ̀ɔ:l=on ได้=dâai:f=can ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "Yes, no problem.",

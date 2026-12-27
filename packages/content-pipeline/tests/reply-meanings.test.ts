@@ -210,7 +210,7 @@ test("the committed Word Meanings of replies belong to a card, and fit its words
       thai === "ไหม" && line.wordMeanings !== undefined ? [line.wordMeanings[index]] : [],
     ),
   );
-  expect(askWords.filter((meaning) => meaning !== "or not?")).toEqual([]);
+  expect(askWords.filter((meaning) => meaning !== "yes or no?")).toEqual([]);
 });
 
 async function answer(kind: "words" | "check", value: object): Promise<void> {

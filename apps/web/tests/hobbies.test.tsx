@@ -81,7 +81,7 @@ test("each word of a line has its meaning under it, and the last one is the poli
     "chɔ̂ɔp: like",
     "bpai: go",
     "tá-lee: sea",
-    "mái: or not?",
+    "mái: yes or no?",
     "kráp: polite word",
   ]);
 });

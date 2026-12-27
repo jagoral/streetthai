@@ -575,7 +575,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["like", "go", "sea", "or not?"],
+          "wordMeanings": ["like", "go", "sea", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/made-up/hobby-ask-sea-male.mp3",
             "source": "preview",
@@ -621,7 +621,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["like", "go", "sea", "or not?"],
+          "wordMeanings": ["like", "go", "sea", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/made-up/hobby-ask-sea-female.mp3",
             "source": "preview",
@@ -887,7 +887,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["like", "walk", "market", "or not?"],
+          "wordMeanings": ["like", "walk", "market", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/made-up/hobby-ask-markets-male.mp3",
             "source": "preview",
@@ -933,7 +933,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["like", "walk", "market", "or not?"],
+          "wordMeanings": ["like", "walk", "market", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/made-up/hobby-ask-markets-female.mp3",
             "source": "preview",

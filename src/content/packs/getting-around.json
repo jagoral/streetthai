@@ -96,7 +96,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["speak", "English", "can", "or not?"],
+          "wordMeanings": ["speak", "English", "can", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/getting-around/speak-english-male-96ce349a27ed.mp3",
             "source": "preview",
@@ -142,7 +142,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["speak", "English", "can", "or not?"],
+          "wordMeanings": ["speak", "English", "can", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/getting-around/speak-english-female-9e19eb49d07c.mp3",
             "source": "preview",
@@ -949,7 +949,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["far", "or not?"],
+          "wordMeanings": ["far", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/getting-around/is-it-far-male-db405d99754f.mp3",
             "source": "preview",
@@ -980,7 +980,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["far", "or not?"],
+          "wordMeanings": ["far", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/getting-around/is-it-far-female-aca5806442cb.mp3",
             "source": "preview",
@@ -1541,7 +1541,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["go", "town", "old", "or not?"],
+          "wordMeanings": ["go", "town", "old", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/getting-around/going-to-old-town-male-a3d62a6dd975.mp3",
             "source": "preview",
@@ -1582,7 +1582,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["go", "town", "old", "or not?"],
+          "wordMeanings": ["go", "town", "old", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/getting-around/going-to-old-town-female-9c1ecd5a70c1.mp3",
             "source": "preview",
@@ -2073,7 +2073,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["press", "meter", "or not?"],
+          "wordMeanings": ["press", "meter", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/use-meter-male-9e728ea34254.mp3",
             "source": "preview",
@@ -2114,7 +2114,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["press", "meter", "or not?"],
+          "wordMeanings": ["press", "meter", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/use-meter-female-e35eacc03d64.mp3",
             "source": "preview",
@@ -2212,7 +2212,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["flat rate", "can", "or not?"],
+              "wordMeanings": ["flat rate", "can", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/use-meter-reply-2-male-40422a5789e4.mp3",
                 "source": "preview",
@@ -2248,7 +2248,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["flat rate", "can", "or not?"],
+              "wordMeanings": ["flat rate", "can", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/use-meter-reply-2-female-f0f0d64e98bf.mp3",
                 "source": "preview",
@@ -2428,7 +2428,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["reach", "red light", "right", "or not?"],
+              "wordMeanings": ["reach", "red light", "right", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/go-straight-reply-2-male-6faa0435c1d4.mp3",
                 "source": "preview",
@@ -2474,7 +2474,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["reach", "red light", "right", "or not?"],
+              "wordMeanings": ["reach", "red light", "right", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/go-straight-reply-2-female-54f6b287e370.mp3",
                 "source": "preview",
@@ -2649,7 +2649,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["lane", "this", "right", "or not?"],
+              "wordMeanings": ["lane", "this", "right", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/turn-left-here-reply-2-male-c75330926487.mp3",
                 "source": "preview",
@@ -2690,7 +2690,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["lane", "this", "right", "or not?"],
+              "wordMeanings": ["lane", "this", "right", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/turn-left-here-reply-2-female-42649ebac165.mp3",
                 "source": "preview",
@@ -2895,7 +2895,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["lane", "next", "right", "or not?"],
+              "wordMeanings": ["lane", "next", "right", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-reply-2-male-56f0a13ab797.mp3",
                 "source": "preview",
@@ -2936,7 +2936,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["lane", "next", "right", "or not?"],
+              "wordMeanings": ["lane", "next", "right", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/turn-left-here-reply-2-female-fd631e3fa79d.mp3",
                 "source": "preview",
@@ -3054,7 +3054,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["lane", "this", "right", "or not?"],
+              "wordMeanings": ["lane", "this", "right", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/turn-right-ahead-reply-1-male-09a4d84058d1.mp3",
                 "source": "preview",
@@ -3095,7 +3095,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["lane", "this", "right", "or not?"],
+              "wordMeanings": ["lane", "this", "right", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/turn-right-ahead-reply-1-female-cad7539982b3.mp3",
                 "source": "preview",
@@ -3698,7 +3698,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["have", "driving licence", "or not?"],
+              "wordMeanings": ["have", "driving licence", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/rent-a-scooter-reply-2-male-7bcf48f4beae.mp3",
                 "source": "preview",
@@ -3744,7 +3744,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["have", "driving licence", "or not?"],
+              "wordMeanings": ["have", "driving licence", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/rent-a-scooter-reply-2-female-cbfc8b2c0879.mp3",
                 "source": "preview",
@@ -4178,7 +4178,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["ask to", "look at", "passport", "please", "can", "or not?"],
+              "wordMeanings": ["ask to", "look at", "passport", "please", "can", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/for-three-days-reply-1-male-d6183169831e.mp3",
                 "source": "preview",
@@ -4239,7 +4239,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["ask to", "look at", "passport", "please", "can", "or not?"],
+              "wordMeanings": ["ask to", "look at", "passport", "please", "can", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/for-three-days-reply-1-female-b2a902edecef.mp3",
                 "source": "preview",
@@ -4440,7 +4440,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["have", "helmet", "or not?"],
+          "wordMeanings": ["have", "helmet", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/getting-around/have-a-helmet-male-9f7fd51a718a.mp3",
             "source": "preview",
@@ -4486,7 +4486,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["have", "helmet", "or not?"],
+          "wordMeanings": ["have", "helmet", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/getting-around/have-a-helmet-female-434196d450fb.mp3",
             "source": "preview",
@@ -5084,7 +5084,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["nine", "five", "right", "or not?"],
+              "wordMeanings": ["nine", "five", "right", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/fill-it-up-reply-1-male-da260108d896.mp3",
                 "source": "preview",
@@ -5125,7 +5125,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["nine", "five", "right", "or not?"],
+              "wordMeanings": ["nine", "five", "right", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/fill-it-up-reply-1-female-e88905fc4636.mp3",
                 "source": "preview",

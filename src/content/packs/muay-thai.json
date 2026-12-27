@@ -328,7 +328,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["borrow", "gloves", "can", "or not?"],
+          "wordMeanings": ["borrow", "gloves", "can", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/muay-thai/borrow-gloves-male-6be1f06ea39d.mp3",
             "source": "preview",
@@ -369,7 +369,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["borrow", "gloves", "can", "or not?"],
+          "wordMeanings": ["borrow", "gloves", "can", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/muay-thai/borrow-gloves-female-a07868a721b9.mp3",
             "source": "preview",
@@ -1750,7 +1750,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["hurts", "or not?"],
+              "wordMeanings": ["hurts", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/go-lighter-reply-2-male-60010cb9a823.mp3",
                 "source": "preview",
@@ -1781,7 +1781,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["hurts", "or not?"],
+              "wordMeanings": ["hurts", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/go-lighter-reply-2-female-bd315199811a.mp3",
                 "source": "preview",
@@ -1883,7 +1883,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["tired", "or not?"],
+              "wordMeanings": ["tired", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/one-more-round-reply-1-male-10e116fa1a71.mp3",
                 "source": "preview",
@@ -1908,7 +1908,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["tired", "or not?"],
+              "wordMeanings": ["tired", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/one-more-round-reply-1-female-8f8825bf752b.mp3",
                 "source": "preview",
@@ -2357,7 +2357,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["rest", "a moment", "can", "or not?"],
+          "wordMeanings": ["rest", "a moment", "can", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/short-rest-male-12e7aea10cd8.mp3",
             "source": "preview",
@@ -2403,7 +2403,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["rest", "a moment", "can", "or not?"],
+          "wordMeanings": ["rest", "a moment", "can", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/short-rest-female-7e7f6f22f0eb.mp3",
             "source": "preview",
