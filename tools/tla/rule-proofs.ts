@@ -43,7 +43,7 @@ export const modelProofs: Readonly<Record<string, ModelProofs>> = {
   },
   AccountAreas: {
     holdsWithin: [{}, { MAX_FACTS: 1, MAX_SIGN_INS: 3 }],
-    holdsWidely: [{ MAX_SIGN_INS: 3 }],
+    holdsWidely: [{ MAX_SIGN_INS: 3, MAX_REMOVALS: 0 }],
     reaches: ["NeverBothServed"],
     rules: [
       { rule: "each area has its own names", breaks: "OnlyTheirOwn" },
@@ -54,6 +54,8 @@ export const modelProofs: Readonly<Record<string, ModelProofs>> = {
       { rule: "storage that was lost in part is asked about", breaks: "OnlyTheirOwn" },
       { rule: "an area is deleted only when all of it was sent", breaks: "NothingIsLost" },
       { rule: "an area is deleted only when no tab holds it", breaks: "NothingIsLost" },
+      { rule: "only an area with an owner can be removed", breaks: "OnlyTheirOwnIsGivenUp" },
+      { rule: "a removed area is never opened again", breaks: "NothingIsLost" },
     ],
   },
 };

@@ -1,7 +1,7 @@
 import type { LearnerSession, SessionStore } from "../billing/session-store.ts";
 import { sessionKey } from "../billing/session-store.ts";
 import { politeWordKey, startedKey } from "../db/learner-voice-store.ts";
-import { areaKey, ownerKey, type Area, type AreaStorage } from "./area.ts";
+import { areaKey, ownerKey, removedKey, type Area, type AreaStorage } from "./area.ts";
 import type { InTurn } from "./in-turn.ts";
 
 /** A browser in which each owner has an area. */
@@ -38,7 +38,8 @@ export async function enterArea(
     const owner = all.getItem(current + ownerKey);
     const own = keysOf(all)
       .filter((key) => key.endsWith(ownerKey) && all.getItem(key) === learnerId)
-      .map((key) => key.slice(0, -ownerKey.length));
+      .map((key) => key.slice(0, -ownerKey.length))
+      .filter((prefix) => all.getItem(prefix + removedKey) === null);
     const isFree = owner === null && (current === "" || !holdsProgress(all, current));
     const stays = owner === learnerId || (isFree && own.length === 0);
     const target = stays ? current : (own[0] ?? `area-${newName()}:`);
@@ -70,6 +71,37 @@ export function leaveArea(
     all.setItem(prefix + ownerKey, learnerId);
     if ((all.getItem(areaKey) ?? "") === prefix) all.setItem(areaKey, `area-${newName()}:`);
   });
+}
+
+/** Whether this tab shows the progress of an account although nobody is signed in, as after a session has ended. */
+export function showsLeftProgress(area: Area, session: Pick<SessionStore, "read">): boolean {
+  try {
+    return session.read() === null && area.openStorage().getItem(ownerKey) !== null;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Removes the progress of an account from this device, after somebody has confirmed it. A new, empty area becomes the
+ * current one at once. The old one is deleted at a start of the app, also when not all of it was sent. Answers whether
+ * it was done: not when somebody has signed in meanwhile, and never in an area of nobody. The step is `Remove` of the
+ * model.
+ */
+export async function removeLeftProgress(
+  { area, openAll, inTurn, newName }: SharedBrowser,
+  session: Pick<SessionStore, "read">,
+): Promise<boolean> {
+  let isRemoved = false;
+  await inTurn(async () => {
+    const all = openAll();
+    const prefix = area.prefix();
+    if ((all.getItem(areaKey) ?? "") !== prefix || !showsLeftProgress(area, session)) return;
+    all.setItem(areaKey, `area-${newName()}:`);
+    all.setItem(prefix + removedKey, "1");
+    isRemoved = true;
+  });
+  return isRemoved;
 }
 
 /** What somebody has before they learn anything. It may go to whoever signs in. */

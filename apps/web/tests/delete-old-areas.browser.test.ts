@@ -1,4 +1,5 @@
 import { createDb, deleteDb } from "@streetthai/db";
+import { newDeviceRecord, writeDeviceRecord } from "@streetthai/progress";
 import { getRxStorageDexie } from "rxdb/plugins/storage-dexie";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { clearTestDatabases } from "../../../packages/db/tests/clear-test-databases.ts";
@@ -7,7 +8,9 @@ import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.
 import { createNumbersFirst } from "../src/features/price-drill/numbers-first.tsx";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { createEnglishFirst } from "../src/features/words/english-first.ts";
-import { areaKey, createArea, databaseBehind, ownerKey } from "../src/lib/area.ts";
+import { areaKey, createArea, databaseBehind, ownerKey, removedKey } from "../src/lib/area.ts";
+import { enterArea, removeLeftProgress, type SharedBrowser } from "../src/lib/area-owners.ts";
+import { createBrowserSessionStore } from "../src/billing/session-store.ts";
 import { holdArea, whileUnheld } from "../src/sync/area-hold.ts";
 import { createAreaRecord, onlyInTurn, recordKey } from "../src/sync/area-record.ts";
 import { deleteOldAreas } from "../src/sync/delete-old-areas.ts";
@@ -70,6 +73,20 @@ async function leftOf(prefix: string) {
   return {
     keys: Object.keys(localStorage).filter((key) => key.startsWith(prefix)),
     databases: databases.filter((one) => one.name?.includes(`-${name}--`)).length,
+  };
+}
+
+/** The storage of a browser in which the app goes away when it wants to remove such a key. */
+function stoppingWhen(isTheEnd: (key: string) => boolean) {
+  return {
+    getItem: (key: string) => localStorage.getItem(key),
+    setItem: (key: string, value: string) => localStorage.setItem(key, value),
+    removeItem: (key: string) => {
+      if (isTheEnd(key)) throw new Error("the app is gone");
+      localStorage.removeItem(key);
+    },
+    key: (index: number) => localStorage.key(index),
+    length: localStorage.length,
   };
 }
 
@@ -172,21 +189,84 @@ test("an area stays while a tab holds it, and goes after that", async () => {
 test("a deletion that stops half-way goes on at the next start", async () => {
   await leaveBehind(old);
   let removals = 0;
-  const stopping = () => ({
-    getItem: (key: string) => localStorage.getItem(key),
-    setItem: (key: string, value: string) => localStorage.setItem(key, value),
-    removeItem: (key: string) => {
-      removals += 1;
-      if (removals > 1) throw new Error("the app is gone");
-      localStorage.removeItem(key);
-    },
-    key: (index: number) => localStorage.key(index),
-    length: localStorage.length,
-  });
-  await deleteAll({ openAll: stopping });
+  await deleteAll({ openAll: () => stoppingWhen(() => (removals += 1) > 1) });
   expect((await leftOf(old)).keys).toContain(old + recordKey);
 
   await deleteAll();
+  expect(await leftOf(old)).toEqual(nothing);
+});
+
+test("a removal of progress that was never sent also goes on after a stop half-way", async () => {
+  await leaveBehind(old);
+  localStorage.setItem(old + recordKey, writeDeviceRecord(newDeviceRecord("never-sent")));
+  localStorage.setItem(old + removedKey, "1");
+  await deleteAll({ openAll: () => stoppingWhen((key) => key === old + recordKey) });
+  expect((await leftOf(old)).keys.toSorted()).toEqual(
+    [recordKey, removedKey, ownerKey].map((key) => old + key).toSorted(),
+  );
+
+  await deleteAll();
+  expect(await leftOf(old)).toEqual(nothing);
+});
+
+/** This tab with its session, in the area that is the current one. */
+function openTab() {
+  const area = createArea(openAll);
+  const browser: SharedBrowser = {
+    area,
+    openAll,
+    inTurn: onlyInTurn("delete-old-areas-test"),
+    newName: newId,
+    loadAnew: () => {},
+  };
+  area.prefix();
+  return { browser, session: createBrowserSessionStore(area.openStorage) };
+}
+
+test("progress that was removed goes, also what was not sent, and the device starts empty", async () => {
+  await leaveBehind(old, "save");
+  localStorage.setItem(areaKey, old);
+  const { browser, session } = openTab();
+  expect(await removeLeftProgress(browser, session)).toBe(false);
+
+  session.write(null);
+  expect(await removeLeftProgress(browser, session)).toBe(true);
+  expect(createPlaceStore(createArea(openAll).openStorage).read().opened).toEqual([]);
+  await deleteAll();
+
+  expect(await leftOf(old)).toEqual(nothing);
+});
+
+test("progress of nobody cannot be removed, nor from a tab that is not in the current area", async () => {
+  await leaveBehind(old);
+  localStorage.setItem(areaKey, old);
+  const { browser, session } = openTab();
+  session.write(null);
+  localStorage.setItem(areaKey, next);
+  expect(await removeLeftProgress(browser, session)).toBe(false);
+
+  localStorage.setItem(areaKey, old);
+  localStorage.removeItem(old + ownerKey);
+  expect(await removeLeftProgress(browser, session)).toBe(false);
+  expect(localStorage.getItem(areaKey)).toBe(old);
+  expect(localStorage.getItem(old + removedKey)).toBeNull();
+});
+
+test("somebody who signs in after the removal and before the deletion gets a new area", async () => {
+  await leaveBehind(old);
+  localStorage.setItem(areaKey, old);
+  const left = openTab();
+  left.session.write(null);
+  await removeLeftProgress(left.browser, left.session);
+  createPlaceStore(createArea(openAll).openStorage).open({ id: "thank-you" });
+  const after = openTab();
+
+  await enterArea(after.browser, after.session, annSession);
+  await deleteAll();
+
+  const now = createArea(openAll);
+  expect(now.prefix()).not.toBe(old);
+  expect(now.openStorage().getItem(ownerKey)).toBe("id-of-ann");
   expect(await leftOf(old)).toEqual(nothing);
 });
 
