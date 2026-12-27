@@ -12,6 +12,7 @@ import { loadBuildContent } from "./src/build-content.ts";
 import { BUILD_MODE } from "./src/build-mode.ts";
 import { startFiles } from "./src/code-files.ts";
 import { writePlatesInPage } from "./src/features/food/plates-in-page.ts";
+import { keepAddresses } from "./src/keep-addresses.ts";
 import { writePrecacheBundles } from "./src/service-worker/write-bundles.ts";
 import { sharedLinks, sharePicture, writeSharedLinks } from "./src/shared-links.ts";
 import { shortenPages } from "./src/shorter-pages.ts";
@@ -207,6 +208,7 @@ export const nitroOptions = {
       if (dishes.length > 0) writePlatesInPage(nitroPublicDir);
       writeSharedLinks(nitroPublicDir, sharedLinks(catalog), BUILD_MODE);
       shortenPages(nitroPublicDir);
+      keepAddresses(nitroPublicDir);
       await pwaApi.generateSW();
       await writePrecacheBundles(nitroPublicDir);
     },
