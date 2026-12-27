@@ -124,6 +124,6 @@ test("a removal while a payment is open in another tab says what to do first", a
   await expect
     .element(question.getByRole("alert"))
     .toHaveTextContent(
-      "A payment is open in another tab. Finish it first, and then remove the progress here.",
+      "A payment is open in another tab. Finish it or close it first, and then remove the progress here.",
     );
 });

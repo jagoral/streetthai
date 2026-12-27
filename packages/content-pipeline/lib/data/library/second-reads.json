@@ -5811,6 +5811,94 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "9462b37534471799e78294f336d558dfadbdd055b791d3cee6564d72c3ac7eef",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "วันหลังมาเที่ยวบ้านผมบ้างนะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้เลยครับ แล้วจะไปนะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ค่ะ ว่างๆ จะแวะไปนะคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "9462b37534471799e78294f336d558dfadbdd055b791d3cee6564d72c3ac7eef",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Man: 'Come visit my house sometime, okay? (polite, warm).' Woman: 'Come visit my/our house sometime, okay? (polite, warm).' The man's version is completely natural everyday spoken Thai. The woman's version uses เรา, which is natural among peers (friendly singular 'I') or as 'our/my family's place', though unlike ผม it is ambiguous between 'my' and 'our' and is too peer-level as a singular 'I' when speaking politely to someone older.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "'I'll definitely go / Definitely going (polite).' Completely natural, idiomatic everyday spoken Thai in both male (ครับ) and female (ค่ะ) forms.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "'What day are you free? / Which day are you available? (polite).' Completely natural everyday spoken Thai in both forms, with the female question particle คะ used correctly.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "6b6a0778d9a2c8e95ade4cc826b6ad8197fc2ae3ce4c3fd2a90a1afe77ca07fb",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "วันหลังไปเที่ยวบ้านผมบ้างนะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้เลยครับ ว่างๆ จะไปนะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "บ้านอยู่แถวไหนคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "6b6a0778d9a2c8e95ade4cc826b6ad8197fc2ae3ce4c3fd2a90a1afe77ca07fb",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Come visit at the house sometime, okay? (Literally: come visit/hang out at home some, [softener] [polite], with no explicit 'my'.) Natural, warm everyday spoken Thai; both นะครับ and นะคะ are correct.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I'll definitely go. (Literally: go definitely [polite], subject omitted.) Natural everyday spoken Thai; both ครับ and ค่ะ are correct.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Which day are you free? (Literally: free which day [polite], subject omitted.) Natural everyday spoken Thai; both ครับ and question คะ are correct.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "coming-down": [
@@ -35843,6 +35931,94 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "9656472563c968896cceb54bc373d991d089237b0bbaf4f50c4f73167880cc2f",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "นี่เพื่อนผมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "สวัสดีครับ ยินดีที่ได้รู้จักครับ",
+          "marks": "22122",
+          "problem": "Thai people nearly always give the greeting its own ending and say sawatdee khrap or kha before asking someone in, so the bare sawatdee sounds clipped."
+        },
+        {
+          "first": "สวัสดีค่ะ เชิญเข้ามาก่อนค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "9656472563c968896cceb54bc373d991d089237b0bbaf4f50c4f73167880cc2f",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Man: 'This is my friend (polite).' Woman: 'This is my/our friend (polite).' The man's version is completely natural. In the woman's version, เพื่อนเรา with polite ค่ะ is slightly awkward and ambiguous: it easily reads as 'our friend', and using peer-level เรา as singular 'I' clashes with polite ค่ะ when speaking to an older person or stranger (where หนู or a nickname would be used), whereas among peers who use เรา, bare ค่ะ sounds a bit stiff.",
+          "marks": "22122",
+          "problem": "In the woman's line, pairing peer-level เรา with bare polite ค่ะ in นี่เพื่อนเราค่ะ sounds slightly awkward, can be heard as 'our friend', and would be too casual if an older host answers the door."
+        },
+        {
+          "first": "'Hello, come right in (polite).' Slightly unnatural/clipped as spoken Thai because สวัสดี is left bare without ครับ/ค่ะ directly after it while the polite particle only appears at the end of เข้ามาเลย. In polite spoken Thai, สวัสดี almost always takes its own ครับ/ค่ะ (สวัสดีครับ/ค่ะ เข้ามาเลยครับ/ค่ะ); bare สวัสดี sounds abrupt or casual and clashes with the polite ending.",
+          "marks": "22121",
+          "problem": "Leaving สวัสดี bare without its own ครับ or ค่ะ before เข้ามาเลยครับ/ค่ะ sounds clipped and slightly abrupt when greeting a newly introduced guest, where Thai speakers would normally say สวัสดีครับ/ค่ะ เข้ามาเลยครับ/ค่ะ."
+        },
+        {
+          "first": "'Nice to meet you / Pleased to get to know you (polite).' Standard, completely natural everyday polite spoken Thai in both male (ครับ) and female (ค่ะ) forms.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "d18eaddcc9ba016ddb5ca2c273848dfc432ef2bc29e6b9affd518234c1d71f69",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "นี่เพื่อนผมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "สวัสดีค่ะ เข้ามาก่อนสิคะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ยินดีที่ได้รู้จักค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "d18eaddcc9ba016ddb5ca2c273848dfc432ef2bc29e6b9affd518234c1d71f69",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "This is a friend. (Literally: this [is] friend [polite], with no possessive 'my'.) Grammatical and usable when context makes 'my' obvious, but slightly bare/abrupt on its own as an introduction since Thai speakers normally include a possessive (e.g. เพื่อนผม / เพื่อนฉัน / เพื่อนหนู) or a name; both ครับ and ค่ะ are correct.",
+          "marks": "22122",
+          "problem": "Bare นี่เพื่อนครับ/ค่ะ sounds clipped and incomplete as an introduction at the door, because Thai speakers normally add a possessive such as เพื่อนผม or เพื่อนฉัน/หนู (or the friend's name)."
+        },
+        {
+          "first": "Come right in. (Literally: enter-come right away [polite].) Natural, welcoming everyday spoken Thai; both ครับ and ค่ะ are correct.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Nice to meet you. (Literally: glad to have gotten to know [you] [polite].) Natural, standard polite spoken Thai; both ครับ and ค่ะ are correct.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "three-days": [

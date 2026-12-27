@@ -6,6 +6,7 @@ import { AccountScreen } from "../src/features/settings/account-screen.tsx";
 import { AccountStage } from "../src/features/settings/account-stage.tsx";
 import { areaKey, createArea, ownerKey } from "../src/lib/area.ts";
 import type { SharedBrowser } from "../src/lib/area-owners.ts";
+import { holdPayment, isPaying } from "../src/lib/payment-hold.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import { onlyInTurn } from "../src/sync/area-record.ts";
 import { mountPaths, useRidePage } from "./ball-ride-harness.tsx";
@@ -151,6 +152,55 @@ test("the button says that it is signing out, and a second tap does nothing", as
   await expect.poll(() => loaded).toEqual(["/"]);
   expect(asked).toBe(1);
 });
+
+test.each([
+  ["a phone", [390, 844]],
+  ["a laptop", [1280, 800]],
+] as const)(
+  "on %s a sign-out waits while a payment is open in another tab, and says so",
+  async (_, size) => {
+    const { loaded, session } = await openAccount(size, false);
+    const closeTab = await payInAnotherTab();
+    const signOut = page.getByRole("button", { name: "Sign out" });
+    await signOut.click();
+    const problem = page.getByRole("alert");
+    await expect
+      .element(problem)
+      .toHaveTextContent(
+        "A payment is open in another tab. Finish it or close it first, and then sign out here.",
+      );
+    await expectOnTop(problem);
+    expectReadable(document.body);
+    expect(session.read()).toEqual(learner);
+
+    closeTab();
+    await expect.poll(() => isPaying()).toBe(false);
+    await signOut.click();
+    await expect.poll(() => session.read()).toBeNull();
+    expect(loaded).toEqual([]);
+  },
+);
+
+test("a sign-out that empties the device waits too, before it sends or loads anything", async () => {
+  const { loaded, session } = await openAccount([390, 844], true);
+  const closeTab = await payInAnotherTab();
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect.element(page.getByRole("alert")).toBeVisible();
+  expect(loaded).toEqual([]);
+  expect(localStorage.getItem(areaKey)).toBeNull();
+  expect(session.read()).toEqual(learner);
+  closeTab();
+});
+
+/** A page of its own that holds the payment and never ends it, as in a tab that crashes. */
+async function payInAnotherTab(): Promise<() => void> {
+  const tab = document.createElement("iframe");
+  document.body.append(tab);
+  onTestFinished(() => tab.remove());
+  holdPayment(() => tab.contentWindow?.navigator.locks ?? navigator.locks);
+  await expect.poll(() => isPaying()).toBe(true);
+  return () => tab.remove();
+}
 
 async function openAccount(
   [width, height]: PageSize,

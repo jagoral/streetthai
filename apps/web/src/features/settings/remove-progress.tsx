@@ -73,7 +73,7 @@ export function RemoveProgressRow({ leftProgress, device, className }: RemovePro
           <p role="alert" className="pb-1 text-ui-md">
             {step === "failed"
               ? "The progress was not removed. Please try again."
-              : "A payment is open in another tab. Finish it first, and then remove the progress here."}
+              : "A payment is open in another tab. Finish it or close it first, and then remove the progress here."}
           </p>
         )}
         <button

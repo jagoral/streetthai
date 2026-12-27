@@ -126,5 +126,7 @@ test("a no while a payment is open in another tab says what to do first", async 
   await button("No, start with an empty app").click();
   await expect
     .element(question.getByRole("alert"))
-    .toHaveTextContent("A payment is open in another tab. Finish it first, and then answer here.");
+    .toHaveTextContent(
+      "A payment is open in another tab. Finish it or close it first, and then answer here.",
+    );
 });

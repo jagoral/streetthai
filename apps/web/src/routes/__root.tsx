@@ -22,6 +22,7 @@ import type { BillingApiClient } from "../billing/api-client.ts";
 import type { Clock } from "../billing/clock.ts";
 import type { LastAccess } from "../billing/last-access.ts";
 import type { PaddleCheckoutAdapter } from "../billing/paddle-adapter.ts";
+import type { PaymentNotes } from "../billing/payment-note.ts";
 import { AppFrame } from "../components/app-shell.tsx";
 import { politeMark } from "../components/device-marks.tsx";
 import { ThemeProvider } from "../components/theme-provider.tsx";
@@ -72,6 +73,7 @@ export interface RouterContext {
   clock: Clock;
   billingApi: BillingApiClient;
   paddle: PaddleCheckoutAdapter;
+  payments: PaymentNotes;
   access: AccessStore;
   lastAccess: LastAccess;
   saved: SavedStore;

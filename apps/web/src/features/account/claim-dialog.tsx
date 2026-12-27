@@ -66,7 +66,7 @@ type Step = "asking" | "answering" | "added" | "failed" | "paying";
 
 const problems: Partial<Record<Step, string>> = {
   failed: "Nothing was changed. Please try again.",
-  paying: "A payment is open in another tab. Finish it first, and then answer here.",
+  paying: "A payment is open in another tab. Finish it or close it first, and then answer here.",
 };
 
 function isOne({ found: { phrases } }: UnclaimedQuestion): boolean {

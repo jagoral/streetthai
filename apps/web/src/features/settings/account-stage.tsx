@@ -152,6 +152,11 @@ function SignedIn({ title, session, leaving, cannotReadSaved, children }: Signed
       >
         {leaving.words}
       </button>
+      {leaving.problem !== undefined && (
+        <p role="alert" className={cn(settingsTextClassName, "pt-4")}>
+          {leaving.problem}
+        </p>
+      )}
       {children}
       <h3
         className={cn(

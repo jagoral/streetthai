@@ -36,7 +36,8 @@
   "come-and-visit-me": {
     "meaning": "Come and visit me too!",
     "tip": "Say it to your friend. Bâang here means that it is their turn to visit you.",
-    "line": "มา=maa:m=come เที่ยว=tîao:f=visit บ้าน=bâan:f=home เรา=rao:m=my บ้าง=bâang:f=in_turn นะ=ná:h=okay? *",
+    "line": "มา=maa:m=come เที่ยว=tîao:f=visit บ้าน=bâan:f=home ผม=pǒm:r=my บ้าง=bâang:f=in_turn นะ=ná:h=okay? *",
+    "female": "มา=maa:m=come เที่ยว=tîao:f=visit บ้าน=bâan:f=home เรา=rao:m=my บ้าง=bâang:f=in_turn นะ=ná:h=okay? *",
     "replies": [
       {
         "meaning": "Yes, I will!",
@@ -307,13 +308,13 @@
   },
   "this-is-my-friend": {
     "meaning": "This is my friend.",
-    "tip": "You can add the name at the end: nîi pʉ̂an rao chʉ̂ʉ bii, this is my friend Bee.",
-    "line": "นี่=nîi:f=this เพื่อน=pʉ̂an:f=friend เรา=rao:m=my *",
+    "tip": "Thai needs no word for “my” here. You can add the name at the end: chʉ̂ʉ bii, called Bee.",
+    "line": "นี่=nîi:f=this เพื่อน=pʉ̂an:f=friend *",
     "replies": [
       {
-        "meaning": "Hello! Come in.",
+        "meaning": "Come in!",
         "question": false,
-        "line": "สวัสดี=sà:l-wàt:l-dii:m _ เข้า=kâo:f มา=maa:m เลย=ləəi:m *"
+        "line": "เข้า=kâo:f มา=maa:m เลย=ləəi:m *"
       },
       {
         "meaning": "Nice to meet you.",

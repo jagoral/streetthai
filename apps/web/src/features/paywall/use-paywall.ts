@@ -21,6 +21,7 @@ import {
   type EntitlementRefreshResult,
 } from "../../billing/entitlement-sync.ts";
 import type { PaddleCheckoutAdapter } from "../../billing/paddle-adapter.ts";
+import type { PaymentNotes } from "../../billing/payment-note.ts";
 import type { LearnerSession } from "../../billing/session-store.ts";
 import {
   accessDates,
@@ -45,6 +46,7 @@ export interface PaywallOptions {
   readonly connection: DbConnection;
   readonly billingApi: BillingApiClient;
   readonly paddle: PaddleCheckoutAdapter;
+  readonly payments: PaymentNotes;
   readonly clock: Clock;
   /** The locked phrase that led here. */
   readonly phrase?: PhraseCard | undefined;
@@ -107,6 +109,7 @@ export function usePaywall({
   connection,
   billingApi,
   paddle,
+  payments,
   clock,
   phrase,
   topic,
@@ -118,7 +121,7 @@ export function usePaywall({
   const session = useLearnerSession(billingApi.session);
   const cached = useOfflineEntitlement(db, clock);
   const isDesktop = useIsDesktop();
-  const checkout = usePassCheckout({ db, billingApi, paddle, clock });
+  const checkout = usePassCheckout({ db, billingApi, paddle, payments, clock });
   const { phase, message, start, fail } = checkout;
 
   const [soldOn, setSoldOn] = useState<EntitlementView | null>(null);

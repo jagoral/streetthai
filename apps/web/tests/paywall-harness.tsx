@@ -8,6 +8,7 @@ import { createRoot } from "react-dom/client";
 import { afterEach, beforeAll, beforeEach, expect } from "vitest";
 import { page } from "vitest/browser";
 import { createAccessStore } from "../src/billing/access-store.ts";
+import { createPaymentNotes, type PaymentNotes } from "../src/billing/payment-note.ts";
 import type { LearnerSession } from "../src/billing/session-store.ts";
 import type { DbConnection } from "../src/db/use-street-thai-db.ts";
 import { EU_ART_16M_CONSENT_LABEL } from "../src/features/paywall/offer.ts";
@@ -27,6 +28,7 @@ import {
 import { contentShown } from "./content-shown.ts";
 import { clickSoundsSetting } from "./fake-click-sounds.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
+import { mapStorage } from "./map-storage.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
 
 export const buyWords = "Get the Pass - $19.99";
@@ -89,6 +91,8 @@ export interface PaywallSetup {
   topic?: string | undefined;
   signedInAs?: LearnerSession | null;
   connection?: DbConnection;
+  /** What this device remembers of an earlier payment. */
+  payments?: PaymentNotes;
   serve?: (server: FakeBillingServer) => void;
   /** The server answers about access only after this, and the clock stands still until then. */
   holdsAnswer?: Promise<void>;
@@ -161,6 +165,7 @@ interface PreparedPaywall extends Omit<MountedPaywall, "leave"> {
 async function preparePaywall({
   signedInAs = null,
   connection = openTestConnection(dbName),
+  payments = memoryNotes(),
   serve,
   holdsAnswer,
   motion,
@@ -190,6 +195,7 @@ async function preparePaywall({
         connection={connection}
         billingApi={server.api}
         paddle={paddle}
+        payments={payments}
         clock={clock}
         counts={counts}
         phrase={phrase}
@@ -216,6 +222,12 @@ async function preparePaywall({
         await db.close();
       }),
   };
+}
+
+/** The notes of a device that has none yet. */
+export function memoryNotes(): PaymentNotes {
+  const storage = mapStorage(new Map());
+  return createPaymentNotes(() => storage);
 }
 
 function addressOf({ phrase, topic }: PaywallSetup): string {

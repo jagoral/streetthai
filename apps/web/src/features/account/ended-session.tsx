@@ -60,7 +60,7 @@ export function EndedSession({ left, ...signIn }: EndedSessionProps) {
         <p role="alert" className="pb-1 text-ui-md">
           {step === "failed"
             ? "Nothing was changed. Please try again."
-            : "A payment is open in another tab. Finish it first, and then answer here."}
+            : "A payment is open in another tab. Finish it or close it first, and then answer here."}
         </p>
       )}
       <button type="button" onClick={() => setStep("signing in")} className={answerClassName}>

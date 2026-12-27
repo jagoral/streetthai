@@ -2,6 +2,7 @@ import { createDb, deleteDb, emptyDb } from "@streetthai/db";
 import { getRxStorageDexie } from "rxdb/plugins/storage-dexie";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { clearTestDatabases } from "../../../packages/db/tests/clear-test-databases.ts";
+import { createPaymentNotes } from "../src/billing/payment-note.ts";
 import { createBrowserSessionStore } from "../src/billing/session-store.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
@@ -467,4 +468,38 @@ test("the question waits for a save that another tab has begun, so that it is no
   mayWrite.resolve();
   await saving;
   expect(await finding).toMatchObject({ found: { saved: 1, phrases: ["hello"] } });
+});
+
+test("the note of a payment outlives a sign-out with the deletion of the area, a no, and a removal", async () => {
+  const server = new ProgressServer();
+  const notedAt = new Date(`${today}T10:00:00.000Z`);
+  const notes = createPaymentNotes(openAll);
+  const isNoted = () => notes.read(ann.learnerId, notedAt)?.isPaid;
+  notes.write({ learnerId: ann.learnerId, previousExpiresAt: null, notedAt, isPaid: true });
+
+  const first = await signedIn(server);
+  first.places.open({ id: "hello" });
+  await first.sync.start();
+  await leaveArea(first.browser, ann);
+  await first.close();
+  const guest = await openTab(server);
+  await guest.sync.start();
+  expect(localStorage.getItem("streetthai.places.v2"), "the area is deleted").toBeNull();
+  expect(isNoted(), "after the sign-out").toBe(true);
+
+  guest.places.open({ id: "thank-you" });
+  await enterArea(guest.browser, guest.session, annAgain);
+  await (await guest.sync.findUnclaimed())?.no();
+  await guest.close();
+  const back = await openTab(server);
+  await back.sync.start();
+  expect(isNoted(), "after the no").toBe(true);
+
+  back.session.write(null);
+  await back.sync.left.remove();
+  await back.close();
+  const last = await openTab(server);
+  await last.sync.start();
+  expect(isNoted(), "after the removal").toBe(true);
+  expect(server.asked.join()).not.toContain("streetthai.payment");
 });
