@@ -1,10 +1,11 @@
 import type { ReactNode, RefObject } from "react";
 import { useSlower } from "../../audio/slower-store.ts";
 import { Chevron } from "../../components/chevron.tsx";
+import { Tick } from "../../components/tick.tsx";
 import { cn } from "../../lib/utils.ts";
 import { KeyHint, StageSlower } from "../../stage/stage-controls.tsx";
 import { keepFocus } from "../../stage/stage-keys.ts";
-import { PlayGlyph, Tick, pressProps, type StepControls } from "./step-player.tsx";
+import { PlayGlyph, pressProps, type StepControls } from "./step-player.tsx";
 
 export interface StepStagePlayerProps extends StepControls {
   /** Play, for a screen that has to put the focus somewhere. */

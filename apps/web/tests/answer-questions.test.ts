@@ -5,13 +5,13 @@ import {
   answerQuestions,
   answersOf,
   areClearlyDifferent,
-  choiceCount,
   hasTwoAnswers,
   runLength,
   shortestRun,
   type AskedPhrase,
 } from "../src/features/answer-drill/answer-questions.ts";
 import { believableAnswers } from "../src/features/answer-drill/believable-answers.ts";
+import { choiceCount } from "../src/features/answer-drill/choice-count.ts";
 import { loadAnswerSource } from "../src/features/answer-drill/met-phrases.ts";
 import { randomFrom } from "./random-from.ts";
 
