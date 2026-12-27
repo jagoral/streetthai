@@ -12,8 +12,10 @@ import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { useVoiced } from "../../components/device-marks.tsx";
 import { ClipError } from "../../components/play-button.tsx";
 import { toneText } from "../../components/tone-syllables.tsx";
+import type { RideMotion } from "../../ride/ride-motion.ts";
 import { ignoreHeldKey, keepFocus } from "../../stage/stage-keys.ts";
 import { meaningOf } from "../phrases/word-meanings.ts";
+import { useSaidSyllable } from "./use-said-syllable.ts";
 import { hasVerbUses, keepWordWhole, rowLabel } from "./set-words.ts";
 
 /** The lines of each verb or hobby of a set, by the id of its word. */
@@ -51,6 +53,7 @@ export interface VerbUsesProps {
   uses: readonly VerbUse[];
   voice: Voice;
   audio: AudioPlayer;
+  motion?: RideMotion | undefined;
   /** Hears that a line starts to play. */
   onPlay: () => void;
 }
@@ -84,11 +87,14 @@ export function LineSign({ isPlaying }: LineSignProps) {
   );
 }
 
-interface VerbLineProps extends Pick<VerbUsesProps, "hasMeanings" | "voice" | "audio" | "onPlay"> {
+interface VerbLineProps extends Pick<
+  VerbUsesProps,
+  "hasMeanings" | "voice" | "audio" | "motion" | "onPlay"
+> {
   use: VerbUse;
 }
 
-function VerbLine({ use, hasMeanings, voice, audio, onPlay }: VerbLineProps) {
+function VerbLine({ use, hasMeanings, voice, audio, motion, onPlay }: VerbLineProps) {
   const errorId = useId();
   const voiced = useVoiced();
   const meaning = asSentence(use.meaning);
@@ -97,6 +103,7 @@ function VerbLine({ use, hasMeanings, voice, audio, onPlay }: VerbLineProps) {
   const end = use.verbAt + use.verbLength;
   const playback = useClipPlayback({ audio, url: line.clip?.url });
   const isPlaying = playback.status === "playing";
+  const said = useSaidSyllable({ playback, line, isOn: hasMeanings, motion });
   return (
     <li data-slot="verb-use">
       <button
@@ -115,14 +122,18 @@ function VerbLine({ use, hasMeanings, voice, audio, onPlay }: VerbLineProps) {
       >
         <span className="min-w-0 flex-1">
           <span className="block text-ui-md">{meaning}</span>
-          <span data-glossed={hasMeanings || undefined} className="verb-use-line">
-            <Words words={words.slice(0, use.verbAt)} hasMeanings={hasMeanings} />
+          <span
+            data-glossed={hasMeanings || undefined}
+            data-said={said === undefined ? undefined : ""}
+            className="verb-use-line"
+          >
+            <Words words={words.slice(0, use.verbAt)} said={said} hasMeanings={hasMeanings} />
             {use.verbAt > 0 && " "}
             <span className="verb-use-verb">
-              <Words words={words.slice(use.verbAt, end)} hasMeanings={hasMeanings} />
+              <Words words={words.slice(use.verbAt, end)} said={said} hasMeanings={hasMeanings} />
             </span>
             {end < words.length && " "}
-            <Words words={words.slice(end)} hasMeanings={hasMeanings} />
+            <Words words={words.slice(end)} said={said} hasMeanings={hasMeanings} />
           </span>
         </span>
         <LineSign isPlaying={isPlaying} />
@@ -136,13 +147,15 @@ function VerbLine({ use, hasMeanings, voice, audio, onPlay }: VerbLineProps) {
 
 interface WordsProps {
   words: readonly LineWord[];
+  /** The syllable that the voice says now. */
+  said: number | undefined;
   hasMeanings: boolean;
 }
 
 /** Some words of a line, each syllable in the colour of its tone, with the Word Meanings under them if they show. */
-function Words({ words, hasMeanings }: WordsProps) {
+function Words({ words, said, hasMeanings }: WordsProps) {
   return words.map((word, index) => (
-    <span key={word.from} className="verb-use-word">
+    <span key={word.from} data-now={isSaid(word, said) || undefined} className="verb-use-word">
       {!hasMeanings && index > 0 && " "}
       <span>
         {word.syllables.map(({ soundSpelling, tone, joinsNext }, at) => (
@@ -155,6 +168,10 @@ function Words({ words, hasMeanings }: WordsProps) {
       {hasMeanings && <span className="verb-use-meaning">{meaningOf(word)}</span>}
     </span>
   ));
+}
+
+function isSaid({ from, syllables }: LineWord, said: number | undefined): boolean {
+  return said !== undefined && said >= from && said < from + syllables.length;
 }
 
 /** A line that no phrase has is stored like a word, without the full stop. */

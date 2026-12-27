@@ -124,6 +124,35 @@
     grid-auto-flow: row;
   }
 
+  /* While a line plays, the word that the voice says keeps its colour and gets a bar. The others lose theirs, not
+     their contrast. */
+  &[data-said] .verb-use-word:not([data-now]) * {
+    color: var(--muted-foreground);
+  }
+
+  & .verb-use-word {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 1.625rem 0 auto;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--foreground);
+      opacity: 0;
+      transition: opacity 120ms var(--ease-settle);
+    }
+
+    &[data-now]::after {
+      opacity: 1;
+    }
+  }
+
+  &[data-said] .verb-use-word[data-now] .verb-use-meaning {
+    color: var(--foreground);
+  }
+
   & .verb-use-meaning {
     font: 400 0.8125rem / 1.125rem var(--font-sans);
     color: var(--muted-foreground);

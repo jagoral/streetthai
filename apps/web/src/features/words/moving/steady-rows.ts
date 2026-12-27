@@ -76,6 +76,20 @@ export function useSteadyRows(
   });
 }
 
+/**
+ * Brings a row that is open already to the middle, and then as far as it must go to be seen whole. The router
+ * puts back the scroll of a page later, so call it again in the next frame.
+ */
+export function showOpenRow(row: Element): void {
+  row.scrollIntoView({ block: "center", behavior: "instant" });
+  const scroller = scrollerOf(row);
+  scroller.scrollTop += outOfSight(
+    row,
+    row.getBoundingClientRect().top,
+    scroller !== document.scrollingElement,
+  );
+}
+
 /** How far the list must scroll to show the whole row whose top is at `top`. Its top matters most. */
 function outOfSight(row: Element, top: number, isOnStage: boolean): number {
   const head = document.querySelector('[data-slot="stage-head"]')?.getBoundingClientRect().bottom;
@@ -104,7 +118,7 @@ function partsOf(list: HTMLElement): readonly Element[] {
   return [...around, ...list.querySelectorAll('[data-slot="word-row"], [data-slot="word-group"]')];
 }
 
-function scrollerOf(list: HTMLElement | null): Element {
+function scrollerOf(list: Element | null): Element {
   return (
     list?.closest("[data-ride-scroller]") ?? document.scrollingElement ?? document.documentElement
   );

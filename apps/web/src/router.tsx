@@ -41,6 +41,7 @@ import { changeVersionCalmly, createAsking, createSurroundings } from "./lib/cha
 import { createFocusReturn } from "./lib/focus-return.ts";
 import { inTurnAcrossTabs } from "./lib/in-turn.ts";
 import { createListScroll } from "./lib/list-scroll.ts";
+import { createOpenWords } from "./features/words/open-words.ts";
 import { createScreenChange, landScreen } from "./lib/screen-change.ts";
 import { createConnection, stayWithoutSignal } from "./lib/stay-without-signal.ts";
 import { routeTree } from "./routeTree.gen.ts";
@@ -139,6 +140,7 @@ export function getRouter() {
     missedAnswers: createMissedStore(area.openStorage),
     focusReturn: createFocusReturn(),
     listScroll: createListScroll(),
+    openWords: createOpenWords(),
     stage: createStageMemory(),
     soundsMark: createSoundsMark(area.openStorage),
     highPoliteNote: createHighPoliteNote(area.openStorage),

@@ -86,6 +86,23 @@ test("each word of a line has its meaning under it, and the last one is the poli
   ]);
 });
 
+test("while a sentence plays, the word that the voice says stands out, and no word does before and after", async () => {
+  const app = await open();
+  const [, softer] = usesOf("word-go-to-the-sea");
+  const { starts = [], length = 0 } = softer?.lines.male.clip?.timing ?? {};
+  await line("I don't really like going to the sea.").click();
+  app.audio.setClipTime({ position: 0, length });
+  expect(standingOut()).toEqual([]);
+  const said = ["mâi-kɔ̂i", "mâi-kɔ̂i", "chɔ̂ɔp", "bpai", "tá-lee", "tá-lee", "kráp"];
+  expect(starts).toHaveLength(said.length);
+  for (const [index, position] of starts.entries()) {
+    app.audio.setClipTime({ position, length });
+    await expect.poll(standingOut).toEqual([said[index]]);
+  }
+  app.audio.finish();
+  await expect.poll(standingOut).toEqual([]);
+});
+
 test("another hobby closes the open one, and so does its button", async () => {
   const app = await open();
   await hear(app, "sing");
@@ -107,6 +124,30 @@ test("Escape leaves the page while only the example is open, and closes a hobby 
   await expect.element(word("sing")).not.toBeInTheDocument();
 });
 
+test("after How to read the sounds the hobby that was open last is open again, silent and at its place", async () => {
+  const app = await open();
+  await hear(app, "play football");
+  await page.getByRole("link", { name: /^How to read/ }).click();
+  await expect.element(word("play football")).not.toBeInTheDocument();
+  const clips = app.audio.started.length;
+  await page.getByRole("button", { name: "Close", exact: true }).click();
+  await expect.element(line("I like playing football.")).toBeInTheDocument();
+  expect(document.querySelectorAll(".open-word")).toHaveLength(1);
+  expect(rowOf("play football").querySelectorAll(".open-word")).toHaveLength(1);
+  await framesPassed();
+  expect(app.audio.started).toHaveLength(clips);
+});
+
+test("a page whose hobbies were all closed comes back without an open one", async () => {
+  await open();
+  await page.getByRole("button", { name: "Close go to the sea" }).click();
+  await page.getByRole("link", { name: /^How to read/ }).click();
+  await expect.element(word("play football")).not.toBeInTheDocument();
+  await page.getByRole("button", { name: "Close", exact: true }).click();
+  await expect.element(word("play football")).toBeVisible();
+  expect(document.querySelectorAll(".open-word")).toHaveLength(0);
+});
+
 test("the hobbies stand in lists, each with the name of its group", async () => {
   await open();
   const sizes = ["Going out", "Music and films", "Sport"].map(
@@ -124,6 +165,13 @@ test("the names of the groups keep their place above their words when a hobby op
   const parts = [...document.querySelectorAll('[data-slot="word-group"], [data-slot="word-row"]')];
   expect(parts).toHaveLength(8);
   expectNoOverlap(parts);
+});
+
+test("the page says what lines and colours mean before its own note", async () => {
+  await open();
+  await expect
+    .element(page.getByText(/^Each line and colour shows how your voice moves\. /))
+    .toBeVisible();
 });
 
 test("the page says what a tap brings, and ends without a phrase of its own", async () => {
@@ -184,6 +232,10 @@ function isOnTwoLines(part: Element): boolean {
 
 function spelling(part: Element): string {
   return (part.firstElementChild?.textContent ?? "").replaceAll("\u2060", "");
+}
+
+function standingOut(): readonly string[] {
+  return [...document.querySelectorAll(".verb-use-word[data-now]")].map(spelling);
 }
 
 function spellings(part: Element): string {
