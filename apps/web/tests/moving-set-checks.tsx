@@ -19,6 +19,7 @@ import {
   wordsIn,
 } from "./moving-pictures-harness.tsx";
 import { boxOf, expectNoOverlap, framesPassed, type PageSize } from "./screen-checks.ts";
+import { holdAnimations } from "./stepped-motion.ts";
 
 /** The smallest phone, the usual phone and the smallest laptop, where a row has the least room. */
 const rowSizes: readonly PageSize[] = [
@@ -50,6 +51,7 @@ export function checkMovingSet(id: string, more: MoreChecks = {}): void {
   test("every picture stands until the voice, moves in both steps, and rests in the end", async () => {
     await setMotion("no-preference");
     const app = await open({}, id);
+    await holdAnimations();
     const cut: string[] = [];
     for (const { meaning } of wordsIn(id)) {
       for (const wanted of ["1", "2"]) {

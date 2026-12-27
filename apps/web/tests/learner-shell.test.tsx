@@ -5,6 +5,7 @@ import { AppFrame, AppShell, LearnerShell } from "../src/components/app-shell.ts
 import globalCss from "../src/styles.css?inline";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
 import { loadFonts, rgb } from "./screen-checks.ts";
+import { holdAnimations } from "./stepped-motion.ts";
 
 const tabs = [
   { name: "Home", path: "/" },
@@ -112,6 +113,7 @@ test("hiding a nav mid-animation never replays its icon when it shows again", as
   mountShell("/");
   const nav = page.getByRole("navigation", { name: "Main" });
   await expect.element(nav).toBeVisible();
+  await holdAnimations();
   const lens = lensElement();
   const started = new Promise((resolve) => {
     lens.addEventListener("animationstart", resolve, { once: true });
@@ -133,6 +135,7 @@ test("a tap on the open tab starts its act again, and a tab opened without a tap
   const { router } = mountShell("/");
   const nav = page.getByRole("navigation", { name: "Main" });
   await expect.element(nav).toBeVisible();
+  await holdAnimations();
 
   await nav.getByRole("link", { name: "Home" }).click();
   await expect.poll(actingIcon).not.toBeNull();
