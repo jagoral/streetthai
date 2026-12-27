@@ -331,7 +331,8 @@ test.each([
     scroller.scrollBy({ top: boxOf(row).top - place, behavior: "instant" });
     await framesPassed();
     expect(boxOf(row).top).toBeCloseTo(place, 0);
-    await word("small").click();
+    clickWithoutScroll(row);
+    await expect.poll(() => row.querySelector(picture)).not.toBeNull();
     expect(boxOf(row).top).toBeCloseTo(place, 0);
   },
 );
@@ -403,6 +404,11 @@ function rowOf(meaning: string): Element {
   const row = word(meaning).element().closest('[data-slot="word-row"]');
   if (row === null) throw new Error(`no row for ${meaning}`);
   return row;
+}
+
+/** A click of the browser tools scrolls the row to a place of its own first. */
+function clickWithoutScroll(row: Element): void {
+  row.querySelector("button")?.click();
 }
 
 function shown(): readonly Element[] {
