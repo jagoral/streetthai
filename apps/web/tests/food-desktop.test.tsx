@@ -113,25 +113,25 @@ test("a press on a kind brings its dishes to the top and marks it, also the last
 
 test("the menu is one stop for Tab, the arrows move to the nearest plate and Enter opens the dish, which waits for Play", async () => {
   const { audio, router } = mount("/food");
-  await expect.element(menuLink("Khao mok gai")).toBeVisible();
+  await expect.element(menuLink("Pad kra pao")).toBeVisible();
   expect(menuLinks().filter(({ tabIndex }) => tabIndex === 0)).toHaveLength(1);
   menuLinks()[0]?.focus();
   const steps = [
-    ["{ArrowRight}", "Pad kra pao"],
     ["{ArrowRight}", "Khao man gai"],
+    ["{ArrowRight}", "Khao pad"],
     ["{ArrowDown}", "Khao kai jiao"],
-    ["{ArrowUp}", "Khao man gai"],
+    ["{ArrowUp}", "Khao pad"],
+    ["{ArrowLeft}", "Khao man gai"],
     ["{ArrowLeft}", "Pad kra pao"],
-    ["{ArrowLeft}", "Khao mok gai"],
-    ["{ArrowLeft}", "Khao mok gai"],
-    ["{ArrowUp}", "Khao mok gai"],
+    ["{ArrowLeft}", "Pad kra pao"],
+    ["{ArrowUp}", "Pad kra pao"],
   ] as const;
   for (const [keys, name] of steps) {
     await userEvent.keyboard(keys);
     await expect.element(menuLink(name)).toHaveFocus();
   }
   await userEvent.keyboard("{ArrowRight}{Enter}");
-  const opened = packDish("pad-kra-pao");
+  const opened = packDish("khao-man-gai");
   await expect.element(heading(opened.name)).toBeVisible();
   expect(router.state.location.pathname).toBe(`/food/${opened.slug}`);
   expect(audio.started).toEqual([]);
@@ -140,7 +140,7 @@ test("the menu is one stop for Tab, the arrows move to the nearest plate and Ent
 
 test("a dish that the arrows bring into sight stands clear of the row of kinds", async () => {
   mount("/food");
-  await expect.element(menuLink("Khao mok gai")).toBeVisible();
+  await expect.element(menuLink("Pad kra pao")).toBeVisible();
   menuLinks()[0]?.focus();
   await userEvent.keyboard("{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{ArrowUp}");
   await expect.element(menuLink("Tom yum goong")).toHaveFocus();
@@ -188,7 +188,7 @@ test("Escape goes back to the menu and the focus to the dish that was open", asy
   const { router } = mount("/food/khao-mok-gai");
   await expect.element(heading("Khao mok gai")).toBeVisible();
   await userEvent.keyboard("{ArrowRight}{Escape}");
-  await expect.element(menuLink("Pad kra pao")).toHaveFocus();
+  await expect.element(menuLink("Khao kai jiao")).toHaveFocus();
   expect(router.state.location.pathname).toBe("/food");
 });
 

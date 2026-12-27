@@ -74,7 +74,7 @@ describe.each([...pictures, ...plates])("the picture of $slug", ({ svg }) => {
 });
 
 test.each(plates)(
-  "the plate of $slug holds the food of its picture, two chilies for less spicy and none for no chili",
+  "the plate of $slug holds the food of its picture, one chili for less spicy and none for no chili",
   ({ slug, svg }) => {
     const large = drawingOf(pictures.find((picture) => picture.slug === slug)?.svg ?? "", "large");
     const [always = "", lastChili = "", moreChili = ""] = [
@@ -82,7 +82,7 @@ test.each(plates)(
       "last-chili",
       "more-chili",
     ].map((id) => drawingOf(svg, id));
-    expect([always, lastChili, moreChili].map(piecesOfChili)).toEqual([0, 2, 2]);
+    expect([always, lastChili, moreChili].map(piecesOfChili)).toEqual([0, 1, 3]);
     const food = colourCounts(always + lastChili + moreChili + drawingOf(svg, "fried-egg"));
     for (const [colour, count] of colourCounts(large)) {
       expect(food.get(colour) ?? 0, `${colour} in ${slug}`).toBeGreaterThanOrEqual(count);

@@ -212,15 +212,17 @@ test.each([
   [390, 844],
   [1280, 800],
 ])(
-  "at %i x %i another meat changes the line and the plate, says the new line at once, and leaves the list open",
+  "at %i x %i another meat changes the line and the plate, says the new line at once, and closes the list",
   async (width, height) => {
     await page.viewport(width, height);
     const { audio } = await mountApp("/food/pad-kra-pao", { content: recorded });
     const [, chicken, crispy] = shortOrdersOf("pad-kra-pao")?.orders ?? [];
-    await change("minced pork").click();
-    await expect.element(meats()).toBeVisible();
     const usual = plate();
-    for (const meat of [chicken, crispy]) {
+    for (const [before, meat] of [
+      ["minced pork", chicken],
+      ["chicken", crispy],
+    ] as const) {
+      await change(before).click();
       await meats()
         .getByRole("button", { name: new RegExp(`${meat?.choice?.name}$`) })
         .click();
@@ -229,12 +231,10 @@ test.each([
         .element(page.getByRole("button", { name: `Play: ${meat?.meaning}` }))
         .toBeVisible();
       await expect.element(change(meat?.choice?.name.toLowerCase() ?? "")).toBeVisible();
-      await expect.element(meats()).toBeVisible();
+      await expect.element(meats()).not.toBeInTheDocument();
       expect(plate()).not.toBe(usual);
     }
     expect(audio.started).toHaveLength(2);
-    await page.getByRole("heading", { level: 1 }).click();
-    await expect.element(meats()).not.toBeInTheDocument();
     await page.getByRole("button", { name: "Show the vendor" }).click();
     await expect
       .poll(() => page.getByRole("dialog").element().textContent)
@@ -246,10 +246,7 @@ test("on a laptop the arrows move through the open meats, and Escape closes only
   await page.viewport(1280, 800);
   const { address } = await mountApp("/food/pad-kra-pao", { content: recorded });
   await change("minced pork").click();
-  await meats()
-    .getByRole("button", { name: /Minced pork$/ })
-    .click();
-  await userEvent.keyboard("{ArrowDown}");
+  await userEvent.keyboard("{ArrowDown}{ArrowDown}");
   await expect.element(meats().getByRole("button", { name: /Chicken$/ })).toHaveFocus();
   expect(address()).toBe("/food/pad-kra-pao");
   await userEvent.keyboard("{Escape}");

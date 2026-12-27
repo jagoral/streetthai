@@ -13,8 +13,8 @@ export interface LivingPlateProps {
 }
 
 /**
- * The plate as it is ordered, with the meat that was chosen. An egg comes only when somebody asks for one. With less spicy two of
- * the chilies stay, and with no chili every loose slice leaves. Nothing else that belongs to the dish ever leaves
+ * The plate as it is ordered, with the meat that was chosen. An egg comes only when somebody asks for one. With less spicy one
+ * chili stays, and with no chili every loose slice leaves. Nothing else that belongs to the dish ever leaves
  * the plate. A dish without a drawing in layers shows its picture.
  */
 export function LivingPlate({ dish, chosen, meat, className }: LivingPlateProps) {

@@ -16,8 +16,9 @@ export interface MeatChoiceProps {
 }
 
 /**
- * The word of an order that somebody can change, and what it can be. The list stays open while they try one after
- * the other, and closes with a press beside it, with Escape, or with a second press on the word.
+ * The word of an order that somebody can change, and what it can be. The list closes with a choice, so that
+ * the whole order is in sight while it sounds, and with a press beside it, with Escape, or with a second press on the
+ * word.
  */
 export function MeatChoice({ box, choices, choice, voice, onChoose, isFlat }: MeatChoiceProps) {
   const place = useRef<HTMLDivElement>(null);
@@ -102,7 +103,11 @@ export function MeatChoice({ box, choices, choice, voice, onChoose, isFlat }: Me
               <button
                 type="button"
                 aria-pressed={one.id === choice.id}
-                onClick={() => onChoose(one)}
+                onClick={() => {
+                  onChoose(one);
+                  place.current?.querySelector("button")?.focus({ preventScroll: true });
+                  setIsOpen(false);
+                }}
                 className={cn(
                   "w-full rounded-xl transition-[scale] duration-120 ease-settle hover:bg-secondary active:scale-97 aria-pressed:bg-secondary motion-reduce:active:scale-100 forced-colors:aria-pressed:outline-2",
                   isFlat

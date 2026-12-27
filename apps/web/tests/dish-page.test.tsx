@@ -80,11 +80,11 @@ test("on a desktop, Escape leads back to the place in Food, and to the dish that
 
   await userEvent.keyboard("{Enter}");
   await expect.poll(app.address).toBe("/food/som-tam");
-  const first = page.getByRole("link", { name: "Khao mok gai", exact: true });
+  const first = page.getByRole("link", { name: "Pad kra pao", exact: true });
   const menu = inMenuOrder(await frozenCatalog.listDishes());
   const steps = menu.findIndex(({ slug }) => slug === "som-tam");
   await userEvent.keyboard("{ArrowUp}".repeat(steps));
-  await expect.poll(app.address).toBe("/food/khao-mok-gai");
+  await expect.poll(app.address).toBe("/food/pad-kra-pao");
   await userEvent.keyboard("{Escape}");
   await expect.element(first).toHaveFocus();
   await expect.element(first).toBeInViewport();

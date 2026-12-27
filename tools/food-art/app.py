@@ -7,7 +7,8 @@ APP=pathlib.Path(__file__).resolve().parents[2]/'apps/web/src/features/food/pict
 # So are sticky rice, joke and hoi tod, on the owner's word of the same day: averages 8.79, 8.76 and 8.75, newcomers 8.08, 7.98 and 8.25.
 # Rad na is drawn but missing: average 8.47, newcomers 7.42, because its noodles read as onion or squid at 72 px. The owner agreed that it stays in the list without a picture.
 # The bar stays the same for every later picture.
-DISHES={'pad-kra-pao':('holy-basil',{}),'khao-soi':('khao-soi',{}),'som-tam':('papaya-salad',{}),'pad-thai':('pad-thai',{'shrimp':True}),'tom-yum-goong':('tom-yum',{}),'tom-kha-gai':('tom-kha',{}),
+# Pad kra pao is the usual plate, which has no egg.
+DISHES={'pad-kra-pao':('holy-basil',{'spice':'medium spicy','extras':[]}),'khao-soi':('khao-soi',{}),'som-tam':('papaya-salad',{}),'pad-thai':('pad-thai',{'shrimp':True}),'tom-yum-goong':('tom-yum',{}),'tom-kha-gai':('tom-kha',{}),
  'green-curry':('green-curry',{}),'panang-curry':('panang-curry',{}),'gai-yang':('grilled-chicken',{}),'pad-see-ew':('pad-see-ew',{}),'khao-kai-jiao':('omelette-rice',{}),'mango-sticky-rice':('mango-sticky-rice',{}),
  'massaman-curry':('massaman-curry',{}),'khao-pad':('fried-rice',{}),'khao-kha-moo':('pork-leg-rice',{}),'moo-ping':('grilled-pork-sticks',{}),'khao-mok-gai':('chicken-biryani',{}),
  'tom-yum-noodles':('tom-yum-noodles',{}),'thai-iced-tea':('iced-tea',{}),'kana-moo-krob':('kale-crispy-pork',{}),'sai-krok-isan':('isan-sausage',{}),
@@ -19,7 +20,7 @@ COLOURS={'rim':('#a3b5d0','#6a6a73'),'plate':('#dfe7f2','#2f2f34'),'bowl':('#819
 SIZES={'large':88,'small':72}   # px on the phone; from 76 down food.py draws the simpler one
 HEX='#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?'   # the last two are the transparency
 # The dishes whose plate follows the order on their own page, and whether an order can add an egg to the plate.
-# Only what somebody adds and the number of chilies change. With less spicy two chilies stay, and with no chili every loose slice leaves, because somebody who asks for none must see that the page understood. Nothing else that belongs to the dish ever leaves the plate.
+# Only what somebody adds and the number of chilies change. With less spicy one chili stays, because two still look like a hot dish to people who see only this plate, and with no chili every loose slice leaves, because somebody who asks for none must see that the page understood. Nothing else that belongs to the dish ever leaves the plate.
 LIVING={'pad-kra-pao':('holy-basil',True),'som-tam':('papaya-salad',False)}
 # The other meats that a dish can be ordered with, by the name that the short orders give them, once their plates are drawn. The dish offers no other, because a plate with the wrong meat is a lie.
 MEATS={'pad-kra-pao':{'chicken':'chicken','crispy-pork':'crispy pork','beef':'beef','shrimp':'shrimp'}}
