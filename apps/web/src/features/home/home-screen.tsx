@@ -182,7 +182,7 @@ function SceneOnHome({
               </p>
               <p
                 id={isFinished || finishedTopic !== undefined ? undefined : "home-scene"}
-                className="text-[20px] leading-[28px] tracking-[-0.01em] wrap-anywhere short:text-ui-lead-lg"
+                className="text-[1.25rem] leading-7 tracking-[-0.01em] wrap-anywhere short:text-ui-lead-lg"
               >
                 {finishedTopic === undefined ? inWholeNames(scene.title) : topic.title}
               </p>
@@ -269,7 +269,7 @@ const noteLook = {
   id: "home-scene",
   className: "pt-2 short:pt-0 sideways:flex-5 sideways:pt-0 tall:pt-4",
   titleClassName:
-    "text-ui-xl font-normal short:text-[20px] short:leading-[28px] sideways:text-ui-lead-lg sideways:font-medium tall:text-ui-scene",
+    "text-ui-xl font-normal short:text-[1.25rem] short:leading-7 sideways:text-ui-lead-lg sideways:font-medium tall:text-ui-scene",
   textClassName:
     "pt-2 text-ui-lead short:pt-1 short:text-ui-md sideways:pt-0.5 sideways:text-ui-sm sideways:text-wrap",
 };

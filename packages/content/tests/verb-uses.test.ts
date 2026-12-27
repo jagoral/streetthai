@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { committedLibrary } from "../committed.ts";
 import { createContentCatalog, lineWords, parseStudioPack, voices } from "../index.ts";
+import { notOrQuestion } from "../not-or-question.ts";
 import { hobbyUses, verbLinesOf, verbUses } from "../verb-lines.ts";
 
 const packs = await Promise.all(
@@ -96,6 +97,37 @@ test("without the Pass the verbs say these lines of a paid Topic and no others, 
   ]);
   expect(said.flatMap((use) => Object.keys(use)).filter(isExtra)).toEqual([]);
   expect([...loaded]).toEqual([]);
+});
+
+test("the note about mâi and mái has a question and its answer with the same words, for free", async () => {
+  const loaded: string[] = [];
+  const { topics, phrases, getVerbUses } = createContentCatalog("internal", {
+    ...committedLibrary,
+    entries: committedLibrary.entries.map(({ id, load }) => ({
+      id,
+      load: () => {
+        loaded.push(id);
+        return load();
+      },
+    })),
+  });
+  const said = await getVerbUses(notOrQuestion.id);
+  expect(
+    said.map(({ meaning, verbAt, lines: { male, female } }) => [
+      meaning,
+      spellingOf(lineWords(male)),
+      spellingOf(lineWords(female)),
+      spellingOf(lineWords(male).slice(verbAt, verbAt + 1)),
+    ]),
+  ).toEqual([
+    ["Would you like a bag?", "ao tǔng mái kráp", "ao tǔng mái ká", "mái"],
+    ["I don't want a bag.", "mâi ao tǔng kráp", "mâi ao tǔng kâ", "mâi"],
+  ]);
+  expect(said.flatMap((use) => Object.keys(use)).filter(isExtra)).toEqual([]);
+  expect(loaded).toEqual([]);
+  const free = new Set(topics.flatMap(({ id, access }) => (access === "free" ? [id] : [])));
+  expect(phrases.filter(({ topicId }) => free.has(topicId))).toHaveLength(68);
+  expect(phrases.find(({ id }) => id === "take-two")?.access).toBe("pass");
 });
 
 test("a word that is no verb of the set has no uses", async () => {

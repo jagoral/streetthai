@@ -42,8 +42,8 @@ const defaultFontSize = 16;
  * and tone stroke). Semantic variables never hold a raw value, so a Paper change is one edit in
  * `designTokens`.
  *
- * From 1024px, where desktop starts, a last block repeats type and spacing in rem, so a larger browser
- * font makes the whole desktop layout larger.
+ * Type is in rem, so it follows the text size of the phone or the browser. From 1024px, where desktop
+ * starts, a last block repeats spacing in rem too, so there a larger font makes the whole layout larger.
  *
  * Only the build uses it. The mark lets the bundler leave it out of the app, where it would run at every start.
  */
@@ -202,21 +202,30 @@ function sharedTokens() {
 }
 
 function themeCss(): string {
-  const light = declarations(designTokens.light);
+  const light = themeDeclarations(designTokens.light);
   const lightValues = new Map(light);
-  const darkOverrides = declarations(designTokens.dark).filter(
+  const darkOverrides = themeDeclarations(designTokens.dark).filter(
     ([property, value]) => lightValues.get(property) !== value,
   );
   const overridden = new Set(darkOverrides.map(([property]) => property));
   const lightAgain = light.filter(([property]) => overridden.has(property));
   const semanticVariables = semanticDeclarations();
-  const { text, space } = designTokens.light;
-  const desktop = declarations({ text, space }).flatMap(([property, value]) =>
+  return `:root{${cssBody([...light, ...semanticVariables])}}.light{${cssBody([...lightAgain, ...semanticVariables])}}.dark{${cssBody([...darkOverrides, ...semanticVariables])}}@media (width >= 1024px){:root{${cssBody(inRem({ space: designTokens.light.space }))}}}`;
+}
+
+function themeDeclarations({ text, ...rest }: DesignTokens[ThemeName]): readonly CssDeclaration[] {
+  const type = new Map(inRem({ text }));
+  return declarations({ ...rest, text }).map(
+    ([property, value]) => [property, type.get(property) ?? value] as const,
+  );
+}
+
+function inRem(tree: TokenTree): readonly CssDeclaration[] {
+  return declarations(tree).flatMap(([property, value]) =>
     value.endsWith("px")
       ? [[property, `${Number.parseFloat(value) / defaultFontSize}rem`] as const]
       : [],
   );
-  return `:root{${cssBody([...light, ...semanticVariables])}}.light{${cssBody([...lightAgain, ...semanticVariables])}}.dark{${cssBody([...darkOverrides, ...semanticVariables])}}@media (width >= 1024px){:root{${cssBody(desktop)}}}`;
 }
 
 function semanticDeclarations(): readonly CssDeclaration[] {

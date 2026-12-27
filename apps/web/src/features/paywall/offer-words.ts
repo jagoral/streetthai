@@ -1,11 +1,35 @@
 import { answersTitle } from "../answer-drill/answers-words.ts";
 import { pricesTitle } from "../price-drill/prices-words.ts";
 import { soundsTitle } from "../sounds/sounds-link.tsx";
-import type { OfferCounts } from "./offer.ts";
+import { THAILAND_PASS_DAYS } from "@streetthai/entitlements/client";
+import type { OfferCounts, PassAbility } from "./offer.ts";
+
+export const abilitiesTitle = "In Thai, you learn to";
+
+/**
+ * Three things that a Learner can say with the Pass. The Topic that led to the offer comes first, then those
+ * that people who stay in Thailand need most.
+ */
+export function offeredAbilities(
+  { passAbilities }: OfferCounts,
+  leadTopicId: string | undefined,
+): readonly PassAbility[] {
+  const wanted = new Set([leadTopicId, ...mostNeeded]);
+  return [...wanted]
+    .flatMap((id) => passAbilities.filter(({ topicId }) => topicId === id))
+    .slice(0, mostNeeded.length);
+}
+
+/** How long the Scenes of the Pass take. It is left out when one a day does not fit into the Pass. */
+export function passPlan({ passScenes }: OfferCounts): string | undefined {
+  return passScenes < 2 || passScenes > THAILAND_PASS_DAYS
+    ? undefined
+    : `There are ${passScenes} short scenes from everyday life. With one a day, you finish in ${passScenes} days.`;
+}
 
 /** One line under "You get". */
 export interface PassLine {
-  readonly icon: "phrases" | "replies" | "words";
+  readonly icon: "phrases" | "replies" | "practice" | "words";
   readonly text: string;
 }
 
@@ -21,6 +45,10 @@ export function passLines({ pass, passAnswered }: OfferCounts): readonly PassLin
       text: `${pass.phrases} more ${pass.phrases === 1 ? "phrase" : "phrases"}, in a male and a female voice. Both are AI voices for now.`,
     },
     { icon: "replies", text: `Replies you may hear back to ${passAnswered} of them` },
+    {
+      icon: "practice",
+      text: "Some of these phrases come back for practice, as the free ones do.",
+    },
     ...(practice.length === 0 ? [] : [{ icon: "words", text: practice.join(", and ") } as const]),
   ];
 }
@@ -44,6 +72,8 @@ export function alwaysFree(counts: OfferCounts): string {
 /** What ends with the Pass. It points at the list, so that the two never differ. */
 export const afterThePass =
   "everything under “You get” locks. Nothing else changes, and you can extend before it ends or get a new one later.";
+
+const mostNeeded = ["getting-around", "home", "plans"];
 
 function counted(count: number, one: string, more: string): string | undefined {
   return count === 0 ? undefined : `${count} ${count === 1 ? one : more}`;

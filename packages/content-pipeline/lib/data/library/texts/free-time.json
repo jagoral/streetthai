@@ -19,7 +19,7 @@
   "are-you-tired": {
     "meaning": "Are you tired?",
     "tip": "Nʉ̀ai is tired after work or sport. If you need sleep, the word is ngûang, sleepy.",
-    "line": "เหนื่อย=nʉ̀ai:l=tired ไหม=mái:h=or_not? *",
+    "line": "เหนื่อย=nʉ̀ai:l=tired ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "A little.",
@@ -53,7 +53,7 @@
   "do-you-like-films": {
     "meaning": "Do you like watching films?",
     "tip": "People will often ask you chɔ̂ɔp aa-hǎan tai mái, do you like Thai food? Answer both with chɔ̂ɔp mâak, I like it a lot.",
-    "line": "ชอบ=chɔ̂ɔp:f=like ดู=duu:m=watch หนัง=nǎng:r=film ไหม=mái:h=or_not? *",
+    "line": "ชอบ=chɔ̂ɔp:f=like ดู=duu:m=watch หนัง=nǎng:r=film ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "I like it a lot.",
@@ -87,7 +87,7 @@
   "ever-been-to-chiang-mai": {
     "meaning": "Have you ever been to Chiang Mai?",
     "tip": "Swap in any other place.",
-    "line": "เคย=kəəi:m=ever ไป=bpai:m=go เชียงใหม่=chiang:m-mài:l=Chiang_Mai ไหม=mái:h=or_not? *",
+    "line": "เคย=kəəi:m=ever ไป=bpai:m=go เชียงใหม่=chiang:m-mài:l=Chiang_Mai ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "Yes, I have.",
@@ -189,7 +189,7 @@
   "is-it-fun": {
     "meaning": "Is it fun?",
     "tip": "Ask it about a place, a class or a film. For food, ask à-rɔ̀i mái, is it delicious?",
-    "line": "สนุก=sà:l-nùk:l=fun ไหม=mái:h=or_not? *",
+    "line": "สนุก=sà:l-nùk:l=fun ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "It's really fun.",
@@ -291,7 +291,7 @@
   "play-any-sports": {
     "meaning": "Do you play any sports?",
     "tip": "To ask about one sport, put its name after lên, play: lên fút-bɔn mái, do you play football?",
-    "line": "เล่น=lên:f=play กีฬา=gii:m-laa:m=sport ไหม=mái:h=or_not? *",
+    "line": "เล่น=lên:f=play กีฬา=gii:m-laa:m=sport ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "I play football.",

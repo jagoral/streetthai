@@ -953,7 +953,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["go", "together", "again", "or not?"],
+              "wordMeanings": ["go", "together", "again", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/opinions/think-so-too-reply-2-male-eeffcd947abb.mp3",
                 "source": "preview",
@@ -994,7 +994,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["go", "together", "again", "or not?"],
+              "wordMeanings": ["go", "together", "again", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/opinions/think-so-too-reply-2-female-fe65291e030a.mp3",
                 "source": "preview",
@@ -3430,7 +3430,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["understand", "or not?"],
+          "wordMeanings": ["understand", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/opinions/do-you-understand-male-9a4b554d57fd.mp3",
             "source": "preview",
@@ -3466,7 +3466,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["understand", "or not?"],
+          "wordMeanings": ["understand", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/opinions/do-you-understand-female-f110dac07a82.mp3",
             "source": "preview",
@@ -4374,7 +4374,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["do", "can", "or not?"],
+          "wordMeanings": ["do", "can", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/opinions/can-you-do-it-male-cf1a9a4fe174.mp3",
             "source": "preview",
@@ -4410,7 +4410,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["do", "can", "or not?"],
+          "wordMeanings": ["do", "can", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/opinions/can-you-do-it-female-283be3681b3e.mp3",
             "source": "preview",

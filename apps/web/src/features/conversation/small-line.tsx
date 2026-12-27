@@ -67,7 +67,7 @@ export function SmallLine({
         aria-hidden="true"
         className={cn(
           "flex max-w-full flex-wrap items-center font-sound font-semibold text-muted-foreground",
-          isWide ? "gap-x-2.75 text-[1.625rem] leading-9" : "gap-x-2 text-[19px] leading-6.5",
+          isWide ? "gap-x-2.75 text-[1.625rem] leading-9" : "gap-x-2 text-[1.1875rem] leading-6.5",
           before.speaker === "you" && "justify-end",
         )}
       >

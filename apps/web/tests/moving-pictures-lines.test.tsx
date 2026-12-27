@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { boxOf, expectNoOverlap, framesPassed } from "./screen-checks.ts";
+import { holdAnimations } from "./stepped-motion.ts";
 import { zoomText } from "./zoom-text.ts";
 import {
   actionsId,
@@ -107,10 +108,11 @@ test.each([
   expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(width);
 });
 
-test("the verbs say what lines and colours mean before their own note", async () => {
+test("the verbs say their own note alone, because the link over it leads to what the lines mean", async () => {
   await open({ content: withUses }, actionsId);
+  await expect.element(page.getByText(/^A Thai verb never/)).toBeVisible();
   await expect
-    .element(page.getByText(/^Each line and colour shows how your voice moves\. A Thai verb never/))
+    .element(page.getByRole("link", { name: "How to read the lines and letters", exact: true }))
     .toBeVisible();
 });
 
@@ -179,12 +181,9 @@ test.each([
     const row = rowOf("wake up");
     row.scrollIntoView({ block: "center" });
     const tappedAt = boxOf(row).top;
+    await holdAnimations();
     clickWithoutScroll(row);
     await expect.poll(() => row.querySelectorAll(picture).length).toBe(1);
-    for (const slide of row.getAnimations()) {
-      slide.pause();
-      slide.currentTime = 0;
-    }
     expect(boxOf(row).top).toBeCloseTo(tappedAt, 0);
   },
 );

@@ -2,7 +2,7 @@ import { designTokens, designTokensCss } from "@streetthai/ui";
 import { afterEach, beforeAll, describe, expect, test } from "vitest";
 import { cdp } from "vitest/browser";
 import globalCss from "../src/styles.css?inline";
-import { rgb } from "./screen-checks.ts";
+import { framesPassed, rgb } from "./screen-checks.ts";
 
 const stackedDiacritics = "ปั๊ม ญี่ปุ่น กิ๊ฟ ฟื้น";
 const soundSpellingVowels = ["a", "e", "i", "o", "u", "ʉ", "ɛ", "ɔ", "ə"];
@@ -137,9 +137,9 @@ describe("font faces", () => {
       element.textContent = sample;
       await document.fonts.load(`600 36px "Noto Sans"`, sample);
 
-      await expect
-        .poll(() => renderedFonts(element.id))
-        .toEqual([{ familyName: "Noto Sans SemiBold", isCustomFont: true }]);
+      expect(await drawnFonts(element.id)).toEqual([
+        { familyName: "Noto Sans SemiBold", isCustomFont: true },
+      ]);
       expect(rareLetterFiles("Noto Sans")).toEqual(["600 unloaded"]);
     },
   );
@@ -205,12 +205,22 @@ interface RenderedFont {
 
 /**
  * The first command waits until the browser has connected, over a second while the other pages of the suite open.
- * So it runs before the tests, and their wait for the drawing measures only the drawing.
+ * So it runs before the tests.
  */
 async function connectToDevTools(): Promise<void> {
   const session = cdp();
   await session.send("DOM.enable");
   await session.send("CSS.enable");
+}
+
+/**
+ * Waits for the drawing itself, and not for a time: on a busy machine one answer of the browser can take over a
+ * second.
+ */
+async function drawnFonts(elementId: string): Promise<RenderedFont[]> {
+  await framesPassed();
+  const fonts = await renderedFonts(elementId);
+  return fonts.length === 0 ? drawnFonts(elementId) : fonts;
 }
 
 /** Empty until the browser has drawn the element, which can be a frame after its fonts have loaded. */

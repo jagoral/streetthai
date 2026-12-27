@@ -28,7 +28,7 @@ import { ConsentBox } from "./consent-box.tsx";
 import { DaysAhead } from "./days-ahead.tsx";
 import { LockedTune } from "./locked-tune.tsx";
 import { offerLead } from "./offer-lead.ts";
-import { passLines } from "./offer-words.ts";
+import { abilitiesTitle, offeredAbilities, passLines, passPlan } from "./offer-words.ts";
 import { EU_ART_16M_CONSENT_LABEL, PASS_PRICE, type OfferCounts } from "./offer.ts";
 import {
   activatingWords,
@@ -207,7 +207,7 @@ export function PaywallPhone({
                 </h1>
                 <p>{priceLine}</p>
               </div>
-              <OfferDetails counts={counts} />
+              <OfferDetails counts={counts} topicId={topic?.id} />
               <SmallPrint className="pt-9" />
             </>
           ) : (
@@ -298,11 +298,28 @@ function CloseButton({ onClose }: CloseButtonProps) {
 
 interface OfferDetailsProps {
   counts: OfferCounts;
+  /** The locked Topic that led here, or the one of the locked phrase. */
+  topicId: string | undefined;
 }
 
-function OfferDetails({ counts }: OfferDetailsProps) {
+function OfferDetails({ counts, topicId }: OfferDetailsProps) {
+  const abilities = offeredAbilities(counts, topicId);
+  const plan = passPlan(counts);
   return (
     <>
+      {abilities.length > 0 && (
+        <section className="flex flex-col gap-2 px-6 pt-6">
+          <h2 className="text-ui-md font-medium">{abilitiesTitle}</h2>
+          <ul className="flex flex-col gap-2">
+            {abilities.map(({ topicId: id, text }) => (
+              <OfferRow key={id} icon={offerIcons.ability}>
+                {text}
+              </OfferRow>
+            ))}
+          </ul>
+          {plan !== undefined && <p className="pt-1 text-pretty">{plan}</p>}
+        </section>
+      )}
       <section className="flex flex-col gap-2 px-6 pt-6">
         <h2 className="text-ui-md font-medium">You get</h2>
         <ul className="flex flex-col gap-2">

@@ -2,7 +2,7 @@ import type { ItemKind } from "../parse/manifest.ts";
 
 const commonRules = `THAI
 - Write what Bangkok locals really say: short, warm, spoken. Drop pronouns when Thai would.
-- Never use ดิฉัน or a bare คุณ. Never write about allergies.
+- Never use ดิฉัน or a bare คุณ, except in the learner's "And you?", which is คุณ ล่ะ. Never write about allergies.
 - Write every number as Thai words. The Thai itself holds only Thai script: no Latin letters, digits or punctuation.
 
 POLITE PARTICLES
@@ -39,7 +39,7 @@ TONES
 
 /** The Word Meanings that are the same on every card, for learner lines and replies alike. */
 export const settledMeanings = `- The same word with the same job has the same meaning in every card, and one meaning does not stand for two words, except please, which stands for the softening หน่อย and ด้วย. Words that are easy to get wrong:
-  - ไหม=or_not? with the question mark. นะ=okay? where one asks or arranges something, but friendly_word after ขอโทษ, in a wish, a cheer or congratulations, and where one only tells something, and again? in อะไรนะ, ล่ะ=what_about, จัง=so, หรือ=or, ด้วย=please in a request (otherwise too or with_you), ช่วย=could_you where it opens a request, but please in a call for an ambulance or the police, and help where somebody helps.
+  - ไหม=yes_or_no? with the question mark. นะ=okay? where one asks or arranges something, but friendly_word after ขอโทษ, in a wish, a cheer or congratulations, and where one only tells something, and again? in อะไรนะ, ล่ะ=what_about, จัง=so, หรือ=or, ด้วย=please in a request (otherwise too or with_you), ช่วย=could_you where it opens a request, but please in a call for an ambulance or the police, and help where somebody helps.
   - หน่อย=a_little where the line asks for or names a small amount, as in "a bit shorter" or "wait a little", and please where it only softens the request, as in "the menu, please". น้อย=not_much. เหมือนกัน=also.
   - ขอ=ask_to before an action, may_I_have before a thing.
   - กว่า=more_than before what it compares with, otherwise more. ให้=for_me, or for_us when the request is for two people, but let_me before what the learner does, as in "let me watch".
@@ -64,7 +64,7 @@ LEARNER LINE
 - One softener is enough: หน่อย, or ได้ไหม, or an opening ขอ. A favour from a stranger may keep two.
 - Only a brief that calls the line the longer or more polite version of another line asks for more words. Then the line adds what the brief names, and still nothing that is not needed.
 - line: end it with *. Men and women say the same line, so write female only when the line needs "I": then line uses ผม and female is the same line with ฉัน or หนู.
-- Use พี่ to address someone when unsure of age. A name stands alone or after พี่ or น้อง, never after คุณ.
+- Use พี่ to address someone when unsure of age, except in "And you?", where คุณ ล่ะ is polite to most adults. A name stands alone or after พี่ or น้อง, never after คุณ.
 - The brief gives the meaning in English. Say what a Thai would say at that moment, not a translation of it.
 
 REPLIES

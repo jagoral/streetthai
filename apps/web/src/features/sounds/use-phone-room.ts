@@ -32,7 +32,8 @@ export function usePhoneRoom(screen: RefObject<HTMLElement | null>): Room {
 
 type Room = Omit<PhoneRoom, "label">;
 
-const typicalRoom: Room = { width: 342, height: 558, isLow: false, grid: "wide" };
+const typicalRoom: Room = { width: 342, height: 558, isLow: false, grid: "wide", textScale: 1 };
+const usualTextSize = 16;
 const playerSelector = '[data-slot="screen-footer"]';
 const measuredParts = `[data-slot="sound-words"], [data-slot="sound-text"], ${playerSelector}`;
 
@@ -41,14 +42,15 @@ function isSameRoom(one: Room, other: Room): boolean {
     one.width === other.width &&
     one.height === other.height &&
     one.isLow === other.isLow &&
+    one.textScale === other.textScale &&
     one.grid === other.grid
   );
 }
 
 /** Follows the conditions of the classes in `sounds-screen.tsx`, which grow with the text size. */
-function gridOf(): PhoneGrid {
+function gridOf(width: number, textScale: number): PhoneGrid {
   if (matchMedia("(height < 28rem) and (30rem <= width < 1024px)").matches) return "sideways";
-  return matchMedia("(width >= 22rem)").matches ? "wide" : "narrow";
+  return width >= 304 * textScale ? "wide" : "narrow";
 }
 
 function measureRoom(screen: HTMLElement): Room | undefined {
@@ -56,10 +58,14 @@ function measureRoom(screen: HTMLElement): Room | undefined {
   const footer = screen.querySelector<HTMLElement>(playerSelector);
   if (words === null || footer === null) return undefined;
   const top = words.getBoundingClientRect().top - screen.getBoundingClientRect().top;
+  const width = words.clientWidth;
+  const textScale =
+    Number.parseFloat(getComputedStyle(document.documentElement).fontSize) / usualTextSize;
   return {
-    width: words.clientWidth,
+    width,
     height: Math.floor(window.innerHeight - footer.offsetHeight - top),
     isLow: window.innerHeight < 800,
-    grid: gridOf(),
+    grid: gridOf(width, textScale),
+    textScale,
   };
 }

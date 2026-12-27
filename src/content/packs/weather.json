@@ -1185,7 +1185,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["today", "rain", "will", "fall", "or not?"],
+          "wordMeanings": ["today", "rain", "will", "fall", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/weather/rain-today-male-ff5778236034.mp3",
             "source": "preview",
@@ -1236,7 +1236,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["today", "rain", "will", "fall", "or not?"],
+          "wordMeanings": ["today", "rain", "will", "fall", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/weather/rain-today-female-a6f13b306491.mp3",
             "source": "preview",
@@ -1742,7 +1742,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["have", "umbrella", "or not?"],
+          "wordMeanings": ["have", "umbrella", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/weather/have-an-umbrella-male-1decf671cf23.mp3",
             "source": "preview",
@@ -1778,7 +1778,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["have", "umbrella", "or not?"],
+          "wordMeanings": ["have", "umbrella", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/weather/have-an-umbrella-female-e153a957a644.mp3",
             "source": "preview",
@@ -2386,7 +2386,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["wait", "a moment", "or not?"],
+              "wordMeanings": ["wait", "a moment", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/its-raining-reply-1-male-26ef8bbfb740.mp3",
                 "source": "preview",
@@ -2427,7 +2427,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["wait", "a moment", "or not?"],
+              "wordMeanings": ["wait", "a moment", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/its-raining-reply-1-female-9a9e99b4ad89.mp3",
                 "source": "preview",
@@ -2468,7 +2468,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["have", "umbrella", "or not?"],
+              "wordMeanings": ["have", "umbrella", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/its-raining-reply-2-male-89d0bfc22d3f.mp3",
                 "source": "preview",
@@ -2504,7 +2504,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["have", "umbrella", "or not?"],
+              "wordMeanings": ["have", "umbrella", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/its-raining-reply-2-female-b1d3b597d386.mp3",
                 "source": "preview",

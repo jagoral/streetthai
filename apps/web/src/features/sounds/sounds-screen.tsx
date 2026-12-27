@@ -19,6 +19,7 @@ import { TrailBar } from "../steps/trail-bar.tsx";
 import { useSwipe } from "../steps/use-swipe.ts";
 import { hiddenForRoom } from "./room-mark.tsx";
 import { layOutPhoneScreens } from "./intro-layout.ts";
+import { LettersWay } from "./letters-way.tsx";
 import { Copy, SoundWord } from "./sound-word.tsx";
 import { labelOf, screenTrail, soundScreens, spokenScreen } from "./sound-screens.ts";
 import { ToneKey } from "./tone-key.tsx";
@@ -203,7 +204,7 @@ export function SoundsScreen({
           <div
             data-slot="sound-words"
             data-measured={isMeasured}
-            className={cn("relative flex-1", hiddenForRoom)}
+            className={cn("@container relative flex-1", hiddenForRoom)}
           >
             {intro.map((words, index) => {
               const look = looks[index];
@@ -242,7 +243,7 @@ export function SoundsScreen({
                         onSay={() => sounds.sayOne(at)}
                         labelTop={look?.labelGaps[at] ?? 0}
                         className={cn(
-                          index === 2 && at === 2 && "max-[22rem]:col-span-2",
+                          index === 2 && at === 2 && "@max-[19rem]:col-span-2",
                           index === 3 &&
                             "w-auto min-[16rem]:col-span-2 min-[16rem]:grid min-[16rem]:grid-cols-subgrid min-[16rem]:items-center",
                         )}
@@ -256,11 +257,16 @@ export function SoundsScreen({
                     );
                   })}
                   {index === 0 && (
-                    <ToneKey
-                      className="gap-x-6 gap-y-2 max-[19rem]:order-first max-[19rem]:grid max-[19rem]:w-full max-[19rem]:grid-cols-2 max-[19rem]:pb-6 min-[19rem]:absolute min-[19rem]:right-0 min-[19rem]:flex-col sideways:gap-0"
+                    <div
+                      className="flex flex-col gap-5 max-[19rem]:order-first max-[19rem]:w-full max-[19rem]:pb-6 min-[19rem]:absolute min-[19rem]:right-0 sideways:flex-row-reverse"
                       style={{ top: look?.top }}
-                      itemClassName="items-center gap-3 text-[0.875rem]"
-                    />
+                    >
+                      <ToneKey
+                        className="gap-x-6 gap-y-2 max-[19rem]:grid max-[19rem]:grid-cols-2 min-[19rem]:flex-col sideways:gap-0"
+                        itemClassName="items-center gap-3 text-[0.875rem]"
+                      />
+                      <LettersWay className="self-start" />
+                    </div>
                   )}
                 </div>
               );
@@ -294,6 +300,6 @@ const labelClassNames: readonly string[] = [
 const columns: readonly string[] = [
   "flex-col sideways:flex-row",
   "flex-col sideways:flex-row",
-  "grid grid-cols-[repeat(2,auto)] min-[22rem]:grid-cols-[repeat(3,auto)] sideways:flex",
+  "grid grid-cols-[repeat(2,auto)] @min-[19rem]:grid-cols-[repeat(3,auto)] sideways:flex",
   "grid grid-cols-1 min-[16rem]:grid-cols-[auto_1fr] sideways:grid-cols-[auto_1fr_auto_1fr]",
 ];

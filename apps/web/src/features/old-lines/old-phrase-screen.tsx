@@ -25,11 +25,13 @@ import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
 import { SaveButton, SaveMessage } from "../saved/save-button.tsx";
 import { SavedProvider, useSavedHere, type Saving } from "../saved/use-saved.tsx";
 import { TrailBar } from "../steps/trail-bar.tsx";
+import type { TrailSize } from "../steps/trail.ts";
 import { earlierTitle } from "./names.ts";
 import {
   MissedKey,
   WhatToDo,
   hiddenWordsClassName,
+  isLongTrail,
   placeText,
   useTrail,
 } from "./old-phrase-parts.tsx";
@@ -206,6 +208,9 @@ function OpenPhrase(props: OpenPhraseProps) {
   );
 }
 
+/** For up to 14 strokes, 164 px in all, between the buttons of a phone that is 360 px wide. */
+const longTrail: TrailSize = { stroke: 8, gap: 4, high: 10 };
+
 interface HeaderProps extends Pick<OldPhraseScreenProps, "old" | "voices" | "after" | "onEnd"> {
   isHeard?: boolean;
 }
@@ -214,6 +219,7 @@ function Header({ old, voices, after, onEnd, isHeard = false }: HeaderProps) {
   const { phrases, at = 0 } = old;
   const steps = useTrail(phrases, voices.voice);
   const { save } = useSavedHere();
+  const isLong = isLongTrail(phrases);
   return (
     <>
       <Link to="/" aria-label="Back to Home" className={iconButtonClassName}>
@@ -224,11 +230,19 @@ function Header({ old, voices, after, onEnd, isHeard = false }: HeaderProps) {
           <TrailBar
             label={`${earlierTitle}, ${at + 1} of ${phrases.length}`}
             steps={steps}
-            size={sceneTrail}
+            size={isLong ? longTrail : sceneTrail}
             step={at}
             isHeard={isHeard}
-            className="relative hidden shrink-0 @min-[90px]:block"
+            className={cn(
+              "relative hidden shrink-0",
+              isLong ? "@min-[164px]:block" : "@min-[90px]:block",
+            )}
           />
+        )}
+        {save.message === undefined && isLong && (
+          <p className="hidden self-center text-ui-sm whitespace-nowrap text-muted-foreground @min-[64px]:block @min-[164px]:hidden">
+            {at + 1} of {phrases.length}
+          </p>
         )}
         <SaveMessage save={save} className="min-w-0 self-center text-right text-ui-sm" />
       </div>

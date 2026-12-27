@@ -200,7 +200,7 @@ interface TabFaceProps {
 
 function TabFace({ label, act, children }: TabFaceProps) {
   return (
-    <span className="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 transition-[scale] duration-120 ease-settle group-active/tab:scale-96 motion-reduce:group-active/tab:scale-100 text-[0.75rem]/[1.1667] tracking-[0.01em]">
+    <span className="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 transition-[scale] duration-120 ease-settle group-active/tab:scale-96 motion-reduce:group-active/tab:scale-100 text-[min(0.75rem,4.62cqi)]/[1.1667] tracking-[0.01em]">
       <NavGlyph
         key={act?.run}
         className={cn(
@@ -210,7 +210,7 @@ function TabFace({ label, act, children }: TabFaceProps) {
       >
         {children}
       </NavGlyph>
-      <span className="max-w-full truncate px-1 @max-[16.25rem]:sr-only">{label}</span>
+      <span className="max-w-full truncate px-1 @max-[260px]:sr-only">{label}</span>
     </span>
   );
 }

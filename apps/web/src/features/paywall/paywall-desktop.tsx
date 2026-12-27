@@ -115,6 +115,7 @@ export function PaywallDesktop({
           paywall={paywall}
           counts={counts}
           lead={lead}
+          topicId={topic?.id}
           onBack={lead === undefined || saved?.list === "saved" ? undefined : onClose}
           save={save}
         />

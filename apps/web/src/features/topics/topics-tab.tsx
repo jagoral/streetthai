@@ -233,7 +233,7 @@ function OpenRow({ topic, voice, places, focusReturn }: OpenRowProps) {
       >
         <TopicPicture topic={topic.id} drawing="small" className={rowPicture} />
         <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-          <span className="text-[18px] leading-[26px] font-medium tracking-[-0.01em]">
+          <span className="text-[1.125rem] leading-6.5 font-medium tracking-[-0.01em]">
             {topic.title}
           </span>
           <TopicRowLine

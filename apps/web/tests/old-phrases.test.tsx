@@ -7,8 +7,10 @@ import { mountApp, useAppPage, type MountedApp } from "./app-harness.tsx";
 import { day0 } from "./billing-harness.ts";
 import {
   course,
+  longDayCatalog,
   longNameCatalog,
   oldPhrasesCatalog as content,
+  secondPartOfALongDay,
   warningCatalog,
 } from "./old-phrases-library.ts";
 import { boxOf, expectNoHorizontalOverflow, expectTargets, pressButton } from "./screen-checks.ts";
@@ -86,7 +88,7 @@ test("New phrases leaves them for the rest of the day, and Back goes on where th
   await expect.poll(app.address).toBe("/");
 });
 
-test("after the last new phrase of the Scene Next leads to the other two, and they lead Home", async () => {
+test("after the last new phrase of the Scene Next leads to the other three, and they lead Home", async () => {
   const app = await openHome();
   await leaveFirstPart();
   await goToTheLastNewOne(app);
@@ -99,7 +101,7 @@ test("after the last new phrase of the Scene Next leads to the other two, and th
   await old.click();
   await expect.poll(app.address).toBe("/earlier");
   await expect.element(title()).toHaveTextContent(meaningOf(met[4]));
-  await expect.element(trail(1, 2)).toBeInTheDocument();
+  await expect.element(trail(1, 3)).toBeInTheDocument();
   await expect.element(page.getByRole("button", { name: "Finish" })).toBeVisible();
   await pressButton(page.getByRole("button", { name: "Next phrase" }));
   await expect.element(title()).toHaveTextContent(meaningOf(met[5]));
@@ -174,12 +176,12 @@ test("a phone that was closed overnight starts the next day when it is opened ag
   await expect.element(page.getByText(/come(s)? first/)).toBeVisible();
 });
 
-test("Finish over the first of the two leaves both, and no old phrase comes any more today", async () => {
+test("Finish over the first of the three leaves them all, and no old phrase comes any more today", async () => {
   const app = await openHome();
   await leaveFirstPart();
   await goToTheLastNewOne(app);
   await page.getByRole("link", { name: "Next phrase" }).click();
-  await expect.element(trail(1, 2)).toBeInTheDocument();
+  await expect.element(trail(1, 3)).toBeInTheDocument();
   await pressButton(page.getByRole("button", { name: "Finish" }));
   await expect.poll(app.address).toBe("/");
   await pressButton(page.getByRole("link", { name: "Go on to “The Scene way”" }));
@@ -374,6 +376,23 @@ test("the page fits a small phone, and with text twice as large nothing stands o
   expectInside();
 });
 
+test("at 360 px the 14 strokes of a long second part stand between the buttons, also with large text", async () => {
+  await openSecondPart(360);
+  await expect.element(page.getByText("1 of 14", { exact: true })).not.toBeVisible();
+  expectBetweenButtons(trail(1, 14).element());
+  await zoomText(2);
+  expectInside();
+});
+
+test("at 320 px, where the 14 strokes have no room, a number says how far the Learner is", async () => {
+  await openSecondPart(320);
+  const place = page.getByText("1 of 14", { exact: true });
+  await expect.element(place).toBeVisible();
+  expectBetweenButtons(place.element());
+  await zoomText(2);
+  expectInside();
+});
+
 test("somebody who learned everything today sees Home as always", async () => {
   await openHome(met, 0);
   await expect.element(page.getByRole("link", { name: /^Continue: / })).toBeVisible();
@@ -384,6 +403,21 @@ test("somebody who learned everything today sees Home as always", async () => {
 function endLines(): string[] {
   const lines = document.querySelectorAll('[data-slot="end-line"]');
   return [...lines].map(({ textContent }) => textContent);
+}
+
+async function openSecondPart(width: number) {
+  await page.viewport(width, 640);
+  const local = secondPartOfALongDay(dayOf(1), dayOf(0));
+  await mountApp("/earlier", { content: longDayCatalog, local });
+  await expect.element(page.getByRole("button", { name: "Finish" })).toBeVisible();
+}
+
+function expectBetweenButtons(element: Element) {
+  const { left, right } = boxOf(element);
+  const back = boxOf(page.getByRole("link", { name: "Back to Home" }).element());
+  const finish = boxOf(page.getByRole("button", { name: "Finish" }).element());
+  expect(left).toBeGreaterThanOrEqual(back.right);
+  expect(right).toBeLessThanOrEqual(finish.left);
 }
 
 async function leaveFirstPart() {

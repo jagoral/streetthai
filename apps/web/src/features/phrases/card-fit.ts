@@ -188,6 +188,7 @@ function withPlaces(
   meanings: CardMeanings,
 ): CardFit {
   const letters = fit.size.word;
+  const higher = secondRow * meanings.height;
   const wordGap = phraseGaps.word * letters;
   const boxes = words.map((word) => drawnWidth(word) * letters);
   const air = room.air?.[fit.title] ?? 0;
@@ -205,13 +206,13 @@ function withPlaces(
       const isHole = index < inRow.length - 1 && (advances[index] ?? 0) - box > wordGap + leastHole;
       return isHole ? meanings.broken?.[row.from + index] : undefined;
     });
-    const takesTwo = secondRow <= free && broken.some((width) => width !== undefined);
-    if (takesTwo) free -= secondRow;
+    const takesTwo = higher <= free && broken.some((width) => width !== undefined);
+    if (takesTwo) free -= higher;
     const { advances: moves, lefts } = takesTwo
       ? place(texts.map((text, index) => broken[index] ?? text))
       : place(texts);
     return {
-      row: takesTwo ? { ...row, height: row.height + secondRow } : row,
+      row: takesTwo ? { ...row, height: row.height + higher } : row,
       places: inRow.map((_box, index): MeaningPlace => {
         const width = takesTwo ? broken[index] : undefined;
         return {
@@ -229,8 +230,8 @@ function withPlaces(
   };
 }
 
-/** How much higher a meaning in two rows is, in px: twice 18 in the place of 20. */
-const secondRow = 16;
+/** How much higher a meaning in two rows is, for each px of its usual height: twice 18 in the place of 20. */
+const secondRow = 0.8;
 /** How much wider than usual the space before the next word is, in px, when it looks like a hole. */
 const leastHole = 8;
 

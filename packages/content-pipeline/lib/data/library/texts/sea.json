@@ -36,7 +36,7 @@
   "can-you-swim": {
     "meaning": "Can you swim?",
     "tip": "Bpen here means know how to. If a friend asks you, answer bpen, I can, or mâi bpen, I can't.",
-    "line": "ว่ายน้ำ=wâai:f-náam:h=swim เป็น=bpen:m=know_how ไหม=mái:h=or_not? *",
+    "line": "ว่ายน้ำ=wâai:f-náam:h=swim เป็น=bpen:m=know_how ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "Yes, a little.",
@@ -104,7 +104,7 @@
   "is-this-fresh": {
     "meaning": "Is this fresh?",
     "tip": "Point at the fish as you ask. If the seller says sòt (fresh), the answer is yes.",
-    "line": "อัน=an:m=thing นี้=níi:h=this สด=sòt:l=fresh ไหม=mái:h=or_not? *",
+    "line": "อัน=an:m=thing นี้=níi:h=this สด=sòt:l=fresh ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "It came in this morning.",
@@ -121,7 +121,7 @@
   "is-this-one-spicy": {
     "meaning": "Is this one spicy?",
     "tip": "Point at the dish as you ask. If the answer is mâi pèt (not spicy), it can still taste spicy to you.",
-    "line": "อัน=an:m=thing นี้=níi:h=this เผ็ด=pèt:l=spicy ไหม=mái:h=or_not? *",
+    "line": "อัน=an:m=thing นี้=níi:h=this เผ็ด=pèt:l=spicy ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "Yes, very spicy.",
@@ -223,7 +223,7 @@
   "shower-here": {
     "meaning": "Is there a shower here?",
     "tip": "There is often a small charge, so ask tâo-rài, how much. For the restroom, say hɔ̂ng-náam.",
-    "line": "มี=mii:m=have ที่=tîi:f=place อาบน้ำ=àap:l-náam:h=shower ไหม=mái:h=or_not? *",
+    "line": "มี=mii:m=have ที่=tîi:f=place อาบน้ำ=àap:l-náam:h=shower ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "Yes, it's behind the shop.",
@@ -240,7 +240,7 @@
   "sit-in-the-shade": {
     "meaning": "Can we sit in the shade?",
     "tip": "To say the sun is strong, say dɛ̀ɛt rɛɛng (sun, strong).",
-    "line": "นั่ง=nâng:f=sit ใน=nai:m=in ที่=tîi:f=place ร่ม=rôm:f=shade ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "line": "นั่ง=nâng:f=sit ใน=nai:m=in ที่=tîi:f=place ร่ม=rôm:f=shade ได้=dâai:f=can ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "Of course. Over there, under the trees.",
@@ -274,7 +274,7 @@
   "table-by-the-sea": {
     "meaning": "Do you have a table by the sea?",
     "tip": "For a table by the window, change tá-lee (sea) to nâa-dtàang (window).",
-    "line": "มี=mii:m=have โต๊ะ=dtó:h=table ริม=rim:m=by ทะเล=tá:h-lee:m=sea ไหม=mái:h=or_not? *",
+    "line": "มี=mii:m=have โต๊ะ=dtó:h=table ริม=rim:m=by ทะเล=tá:h-lee:m=sea ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "Yes. How many of you?",

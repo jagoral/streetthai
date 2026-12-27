@@ -7,6 +7,8 @@ declare module "@tanstack/react-router" {
   interface HistoryState {
     /** Whether a link opened the sound intro after its first screens. It goes with the first step to another. */
     readonly skipsScreens?: boolean;
+    /** Whether the first screen shows the way straight to the vowel letters, as from a Word Set. */
+    readonly offersLetters?: boolean;
   }
 }
 

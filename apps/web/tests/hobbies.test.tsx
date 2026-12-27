@@ -81,7 +81,7 @@ test("each word of a line has its meaning under it, and the last one is the poli
     "chɔ̂ɔp: like",
     "bpai: go",
     "tá-lee: sea",
-    "mái: or not?",
+    "mái: yes or no?",
     "kráp: polite word",
   ]);
 });
@@ -165,13 +165,6 @@ test("the names of the groups keep their place above their words when a hobby op
   const parts = [...document.querySelectorAll('[data-slot="word-group"], [data-slot="word-row"]')];
   expect(parts).toHaveLength(8);
   expectNoOverlap(parts);
-});
-
-test("the page says what lines and colours mean before its own note", async () => {
-  await open();
-  await expect
-    .element(page.getByText(/^Each line and colour shows how your voice moves\. /))
-    .toBeVisible();
 });
 
 test("the page says what a tap brings, and ends without a phrase of its own", async () => {

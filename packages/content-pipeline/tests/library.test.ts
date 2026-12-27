@@ -167,7 +167,7 @@ describe("the committed library", () => {
       ),
     );
     expect(meanings.length).toBeGreaterThan(40);
-    expect(new Set(meanings)).toEqual(new Set(["or not?"]));
+    expect(new Set(meanings)).toEqual(new Set(["yes or no?"]));
   });
 
   test("says each variant of a phrase as the phrase, polite word included, with one other word", () => {
@@ -480,7 +480,7 @@ describe("the blind reviewer's desk", () => {
 
   test("shows the reviewer the Word Meanings of a line, once the Thai is translated", async () => {
     const folder = await emptyFolder();
-    const wordMeanings = ["stop", "or not?"];
+    const wordMeanings = ["stop", "yes or no?"];
     const phrases = pack.phrases.map((card) => ({
       ...card,
       lines: { ...card.lines, male: { ...card.lines.male, wordMeanings } },
@@ -489,12 +489,12 @@ describe("the blind reviewer's desk", () => {
     await askReviewer(folder, explained);
     const [first = ""] = await readdir(folder);
     const name = first.replace(".translate.md", "");
-    expect(await readFile(join(folder, first), "utf8")).not.toContain("or not?");
+    expect(await readFile(join(folder, first), "utf8")).not.toContain("yes or no?");
     const translated = { line: "Stop.", replies: ["By the market.", "Here?"] };
     await writeFile(join(folder, `${name}.translate.json`), JSON.stringify(translated));
     await askReviewer(folder, explained);
     const request = await readFile(join(folder, `${name}.score.md`), "utf8");
-    expect(request).toContain("Word Meanings: stop · or not?");
+    expect(request).toContain("Word Meanings: stop · yes or no?");
   });
 
   test("tells the reviewer where a line is said, once the Thai is translated", async () => {

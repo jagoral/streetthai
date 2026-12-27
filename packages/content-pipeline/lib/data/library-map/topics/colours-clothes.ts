@@ -116,9 +116,10 @@ export const coloursClothes: MapTopic = {
         },
         {
           id: "have-a-bigger-one",
-          meaning: "Do you have a bigger one?",
-          intent: "Ask for the next size up.",
-          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Gwàa níi means more than this. Hold up the one you tried, and swap yài, big, for lék, small, if you need a smaller one.",
+          meaning: "Do you have a bigger size?",
+          intent:
+            "Ask for the next size up: have, size, big, more than this, and the question word.",
+          hint: "Keep the replies. The line names the size with the everyday loanword, because the line without it sounds clipped in a shop. The tip, in exactly these words: Gwàa níi means more than this. Hold up the one you tried, and swap yài, big, for lék, small, if you need a smaller size.",
           sentence: "question",
           to: "seller",
           verbs: ["have"],

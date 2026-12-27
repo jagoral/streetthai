@@ -32,6 +32,7 @@ import {
   MissedKey,
   WhatToDo,
   hiddenWordsClassName,
+  isLongTrail,
   placeText,
   useTrail,
 } from "./old-phrase-parts.tsx";
@@ -171,7 +172,7 @@ function OpenPhrase({
             <TrailBar
               label={`${earlierTitle}, ${at + 1} of ${phrases.length}`}
               steps={steps}
-              size={stageTrail}
+              size={isLongTrail(phrases) ? longStageTrail : stageTrail}
               step={at}
               isHeard={isHeard}
               className="relative -my-3 shrink-0"
@@ -277,5 +278,6 @@ function OpenPhrase({
 
 const noLine: SpokenLine = { syllables: [] };
 const stageTrail = { stroke: 30, gap: 8, high: 12 };
+const longStageTrail = { stroke: 16, gap: 6, high: 10 };
 const wayClassName =
   "flex h-13 shrink-0 items-center gap-2 rounded-full text-ui-md font-medium transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 motion-reduce:active:scale-100";

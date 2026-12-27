@@ -30,8 +30,12 @@ describe("the offer of a locked phrase", () => {
     const words = page.getByRole("main").element().textContent;
     for (const line of [
       "$19.99 once, tax included. Never renews.",
+      "In Thai, you learn to",
+      "Ask the way, guide a taxi driver and rent a scooter",
+      "There are 70 short scenes from everyday life. With one a day, you finish in 70 days.",
       "34 more phrases, in a male and a female voice. Both are AI voices for now.",
       "Replies you may hear back to 34 of them",
+      "Some of these phrases come back for practice, as the free ones do.",
       "20 more sets of words, and 5 more sentences to build",
       "Always free: 15 phrases with their replies, 7 sets of words, 3 sentences to build, 6 dishes, “Listen to prices”, “Listen to answers” with the free phrases, “How to read the sounds” and the first conversation.",
       "After 90 days: everything under “You get” locks. Nothing else changes, and you can extend before it ends or get a new one later.",

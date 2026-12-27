@@ -1,6 +1,5 @@
 import {
   setsOfPairs,
-  type SpecialLetter,
   type Syllable,
   type WholeWordSet,
   type WordSetSummary,
@@ -103,11 +102,6 @@ export function groupsOf({ id, words }: Pick<WholeWordSet, "id" | "words">): rea
   return starts.map((group, index) => ({ ...group, to: starts[index + 1]?.from ?? words.length }));
 }
 
-/** Whether the set says what its strokes and colours mean before its own note. */
-export function explainsStrokes(setId: string): boolean {
-  return setsThatExplain.has(setId);
-}
-
 /** Whether the word is one of the pair that differs only by its tone, near and far. */
 export function isToneTwin(id: string): boolean {
   return toneTwins.has(id);
@@ -116,19 +110,6 @@ export function isToneTwin(id: string): boolean {
 /** What a screen reader says for a word: its English, then each syllable with its tone. */
 export function rowLabel(meaning: string, syllables: readonly Syllable[]): string {
   return `${meaning}, ${spokenTones(syllables)}`;
-}
-
-/** The letters with commas between them, and "and" before the last one. */
-export function letterParts(letters: readonly SpecialLetter[]): readonly LetterPart[] {
-  return letters.map((letter, index) => ({
-    letter,
-    before: index === 0 ? "" : index === letters.length - 1 ? " and " : ", ",
-  }));
-}
-
-export interface LetterPart {
-  readonly letter: SpecialLetter;
-  readonly before: string;
 }
 
 /**
@@ -151,6 +132,15 @@ export function noteParts(note: string): readonly NotePart[] {
 /** A word joiner after the hyphen between two syllables, so that no line ends inside a Thai word. */
 export function keepWordWhole(text: string): string {
   return text === "-" ? "-\u2060" : text;
+}
+
+/** Whether the part is the space between two Thai words that are said together, so that no line ends there. */
+export function isInsideThai(parts: readonly NotePart[], index: number): boolean {
+  return (
+    parts[index]?.text === " " &&
+    parts[index - 1]?.tone !== undefined &&
+    parts[index + 1]?.tone !== undefined
+  );
 }
 
 export interface NotePart {
@@ -194,12 +184,6 @@ function markOf(syllable: string): Tone | undefined {
 function hasMark(text: string | undefined): boolean {
   return text !== undefined && markOf(text) !== undefined;
 }
-
-const setsThatExplain: ReadonlySet<string> = new Set([
-  "everyday-actions",
-  "opposites",
-  "free-time-activities",
-]);
 
 const toneTwins: ReadonlySet<string> = new Set(["word-is-near", "word-is-far"]);
 

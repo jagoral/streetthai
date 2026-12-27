@@ -19,7 +19,7 @@
   "can-i-help": {
     "meaning": "Can I help?",
     "tip": "Hâi, let me, makes it clear that you offer help and do not ask for it.",
-    "line": "ให้=hâi:f=let_me ช่วย=chûai:f=help ไหม=mái:h=or_not? *",
+    "line": "ให้=hâi:f=let_me ช่วย=chûai:f=help ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "No need. Sit down.",
@@ -87,7 +87,7 @@
   "have-any-children": {
     "meaning": "Do you have any children?",
     "tip": "This is a normal question in Thailand. If somebody answers in one word, do not ask more, and talk about something else.",
-    "line": "มี=mii:m=have ลูก=lûuk:f=child ไหม=mái:h=or_not? *",
+    "line": "มี=mii:m=have ลูก=lûuk:f=child ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "I have two.",
@@ -104,7 +104,7 @@
   "have-any-pets": {
     "meaning": "Do you have any pets?",
     "tip": "Líang here means to keep an animal. To ask about one kind, say líang mɛɛo mái, do you have a cat?",
-    "line": "เลี้ยง=líang:h=keep สัตว์=sàt:l=animal ไหม=mái:h=or_not? *",
+    "line": "เลี้ยง=líang:h=keep สัตว์=sàt:l=animal ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "I have a cat.",
@@ -155,7 +155,7 @@
   "is-anyone-home": {
     "meaning": "Is anyone home?",
     "tip": "Call it from the door or the gate, and wait for an answer. If your friend's parents are at home, greet them first: sà-wàt-dii, hello.",
-    "line": "มี=mii:m=there_is ใคร=krai:m=anyone อยู่=yùu:l=at_home ไหม=mái:h=or_not? *",
+    "line": "มี=mii:m=there_is ใคร=krai:m=anyone อยู่=yùu:l=at_home ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "Yes! Come in.",
@@ -189,7 +189,7 @@
   "live-with-family": {
     "meaning": "Do you live with your family?",
     "tip": "Many adults in Thailand live with their family, so this is a normal and warm question.",
-    "line": "อยู่=yùu:l=live กับ=gàp:l=with ครอบครัว=krɔ̂ɔp:f-krua:m=family ไหม=mái:h=or_not? *",
+    "line": "อยู่=yùu:l=live กับ=gàp:l=with ครอบครัว=krɔ̂ɔp:f-krua:m=family ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "Yes, with my parents.",

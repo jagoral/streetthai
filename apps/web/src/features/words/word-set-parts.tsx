@@ -20,7 +20,7 @@ import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import type { RowCard } from "../phrases/phrase-row.tsx";
 import { listSearch, originSearch, type SetOrigin } from "../saved/list-search.ts";
-import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
+import { SoundsLink } from "../sounds/sounds-link.tsx";
 import { GLIDE_MS } from "./glide-scroll.ts";
 import { showOpenRow, useSteadyRows } from "./moving/steady-rows.ts";
 import type { SetPictures } from "./moving/moving-pictures.ts";
@@ -30,14 +30,13 @@ import { leadsInCircle } from "./phrase-words.ts";
 import {
   closingTitle,
   hasLanes,
-  explainsStrokes,
   glossesLines,
   groupsOf,
   startsOpen,
   hasVerbUses,
   isToneTwin,
   keepWordWhole,
-  letterParts,
+  isInsideThai,
   noteParts,
   rowsInTwoColumns,
   wordsOf,
@@ -52,42 +51,25 @@ export interface SetProps {
   set: WholeWordSet;
 }
 
-/** The way to the Sound Spelling intro. It names the letters of this set that a beginner cannot guess. */
-export function LettersLink({ set }: SetProps) {
-  const letters = letterParts(set.specialLetters);
+/** The way to the page that explains the lines and the letters under and in every word. The same words on every set. */
+export function ReadingLink({ set }: SetProps) {
   return (
     <SoundsLink
       name={openerIn(wordsOf(set.id), "sounds")}
-      toVowels={letters.length > 0}
-      label={
-        letters.length === 0
-          ? soundsTitle
-          : `How to read ${letters.map(({ before, letter }) => before + letter).join("")}, how to read the sounds`
-      }
-      className="-mt-1.5 -ml-3 flex min-h-11 items-center gap-1 rounded-full py-3 pr-2 pl-3 text-[15px] leading-5 font-medium touch-control lg:text-[0.9375rem] active:bg-muted grand:text-ui-lead"
+      offersLetters
+      label="How to read the lines and letters"
+      className="-mt-1.5 -ml-3 flex min-h-11 items-center rounded-full py-3 pr-2 pl-3 text-[0.9375rem] leading-5 font-medium touch-control active:bg-muted grand:text-ui-lead"
     >
-      {letters.length === 0 ? (
-        <>
-          <span>{soundsTitle}</span>
-          <Chevron direction="forward" className="size-4 shrink-0 text-muted-foreground" />
-        </>
-      ) : (
-        <span>
-          How to read{" "}
-          <span className="whitespace-nowrap">
-            {letters.map(({ letter, before }) => (
-              <span key={letter}>
-                {before}
-                <span className="font-sound font-semibold">{letter}</span>
-              </span>
-            ))}
-            <Chevron
-              direction="forward"
-              className="ml-1 inline size-4 align-[-0.1875rem] text-muted-foreground"
-            />
-          </span>
+      <span>
+        Lines and{" "}
+        <span className="whitespace-nowrap">
+          letters
+          <Chevron
+            direction="forward"
+            className="ml-1 inline size-4 align-[-0.1875rem] text-muted-foreground"
+          />
         </span>
-      )}
+      </span>
     </SoundsLink>
   );
 }
@@ -129,19 +111,18 @@ export function Hint({ set, line, state, hasSound, className }: HintProps) {
   );
 }
 
-/** What the lines and colours of the words mean, or the note of the set. */
-export function SetNote({ set }: SetProps) {
-  const note =
-    set.note === undefined
-      ? strokesNote
-      : explainsStrokes(set.id)
-        ? `${strokesNote} ${set.note}`
-        : set.note;
+/** The note of the set. "Colours" says there that its colours show the voice. */
+export function SetNote({ set: { note } }: SetProps) {
+  if (note === undefined) return null;
   return (
-    <p className="text-[14px] leading-5.5 text-pretty text-muted-foreground lg:text-[0.875rem] grand:text-ui-md">
-      {noteParts(note).map(({ text, tone }, index) =>
+    <p className="text-[0.875rem] leading-5.5 text-pretty text-muted-foreground grand:text-ui-md">
+      {noteParts(note).map(({ text, tone }, index, parts) =>
         tone === undefined ? (
-          keepWordWhole(text)
+          isInsideThai(parts, index) ? (
+            "\u00a0"
+          ) : (
+            keepWordWhole(text)
+          )
         ) : (
           <span key={index} className={cn("font-sound font-semibold", toneText[tone])}>
             {text}
@@ -356,8 +337,6 @@ function useCloseKey(isOpen: boolean, close: () => void): void {
 
 /** Where Escape belongs to something else. */
 const blocksKeys = '[role="dialog"], input:focus, textarea:focus';
-
-const strokesNote = "Each line and colour shows how your voice moves.";
 
 const root = getRouteApi("__root__");
 
