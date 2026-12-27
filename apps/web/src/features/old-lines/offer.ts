@@ -10,31 +10,37 @@ export function offerToday(metDays: Pick<MetDaysStore, "offer" | "isToday">): Of
   return offer !== undefined && metDays.isToday(offer.day) ? offer : undefined;
 }
 
-/** How many old lines come back on one day, at most. */
-export const oldLinesADay = 6;
+/**
+ * How many old lines come back on one day, at most. The exchange with the account takes no more than 20 in one offer
+ * (`packages/progress/lib/parse/entries.ts`).
+ */
+export const oldLinesADay = 18;
 
 /**
- * The lines that come back today, out of `due`. One place goes to a line that came back before and has rested:
- * two days after the first time, four after a later one. The other places go to those that never came back, so
- * that nearly every line comes back within the week. A line that has waited three days for its first return goes
- * before the others. Then, in both, the lines of a conversation come first. More rested lines fill the places that are left. Of those that the Learner did not remember, two open the day and a
- * third opens its second part, so that somebody who forgets half of them sees each again the next day.
+ * The lines that come back today, out of `due`. Up to half of the places go to those that the Learner did not
+ * remember, the one met the longest ago first, so that somebody who forgets half of them sees each again within
+ * days. Two of them open the day and the others open its second part. One place goes to a line that came back before
+ * and has rested. The other places go to those that never came back: first one that has waited three days, then the
+ * lines of a conversation. More rested lines fill the places that are left, the one that has rested the longest
+ * first. There the lines of a conversation have no advantage, because they would come back all the time and keep
+ * the others away.
  */
 export function offerFrom(
   due: readonly OldLine[],
   missed: ReadonlySet<string>,
   today: LocalDay,
 ): Offer {
-  const first = due.filter(({ id }) => missed.has(id)).slice(0, missedADay);
+  const longestAgo = (one: OldLine, other: OldLine) =>
+    restOf(other.met.last, today) - restOf(one.met.last, today);
+  const first = due
+    .filter(({ id }) => missed.has(id))
+    .toSorted(longestAgo)
+    .slice(0, missedADay);
   const rest = due.filter((line) => !first.includes(line));
-  const rested = rest
-    .filter(
-      (line) =>
-        !isFirstReturn(line) && restOf(line.met.last, today) >= (line.met.days === 2 ? 2 : 4),
-    )
-    .toSorted((one, other) => restOf(other.met.last, today) - restOf(one.met.last, today));
-  const [again, ...later] = conversationFirst(rested);
-  const never = rest.filter(isFirstReturn);
+  const [again, ...later] = rest
+    .filter(({ met }) => met.days > 1 && restOf(met.last, today) >= restAfter(met.days))
+    .toSorted(longestAgo);
+  const never = rest.filter(({ met }) => met.days === 1);
   const hasWaited = ({ met }: OldLine) => met.last !== "" && restOf(met.last, today) >= longestWait;
   const others = [
     ...(again === undefined ? [] : [again]),
@@ -51,16 +57,20 @@ export function offerFrom(
   return { day: today, lines: lines.slice(0, oldLinesADay).map(({ id }) => id), passed: [] };
 }
 
-/** Whether a line has never come back. */
-function isFirstReturn({ met }: OldLine): boolean {
-  return met.days === 1;
+/**
+ * How many days a line rests that was met on `days` days: two after its first return, then twice as long each
+ * time. So somebody who has few lines, as without the Pass, does not get the same ones every few days for good.
+ */
+function restAfter(days: number): number {
+  return Math.min(longestRest, 2 ** (days - 1));
 }
 
 function conversationFirst(lines: readonly OldLine[]): readonly OldLine[] {
   return lines.toSorted((one, other) => Number(other.isConversation) - Number(one.isConversation));
 }
 
-const missedADay = 3;
+const longestRest = 16;
+const missedADay = oldLinesADay / 2;
 const missedBefore = 2;
 /** After how many days without a first return a line no longer lets those of a conversation go first. */
 const longestWait = 3;

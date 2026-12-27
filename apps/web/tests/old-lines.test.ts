@@ -199,7 +199,7 @@ test("one that came back and has rested opens the day, and those that never came
   phone.hear(...two);
   phone.meet(...three);
   phone.sleepOver();
-  expect(phone.offered()).toEqual([one[0], ...three]);
+  expect(phone.offered()).toEqual([one[0], ...three, ...one.slice(1)]);
 });
 
 test("lines of a conversation come before the others, also those from yesterday", () => {
@@ -215,7 +215,52 @@ test("lines of a conversation come before the others, also those from yesterday"
     "how-much",
     "check-bill",
     "no-thank-you",
+    "yes-please",
+    "sorry",
+    "bottle-of-water",
   ]);
+});
+
+test("a line that has waited three days for its first return goes before those of a conversation", () => {
+  const phone = device();
+  const waiting = ["how-much", "check-bill"];
+  phone.meet(...waiting);
+  phone.sleepOver(2);
+  phone.meet("hows-it-going", "im-good");
+  phone.sleepOver();
+  expect(phone.offered()).toEqual([...waiting, "hows-it-going", "im-good"]);
+});
+
+test("among those that have rested, the longest rested goes first, also before those of a conversation", () => {
+  const phone = device();
+  const [talked, others] = [
+    ["hows-it-going", "im-good"],
+    ["how-much", "check-bill"],
+  ];
+  for (const ids of [others, talked]) {
+    phone.meet(...ids);
+    phone.sleepOver();
+    phone.hear(...ids);
+  }
+  phone.sleepOver(3);
+  expect(phone.offered()).toEqual([...others, ...talked]);
+});
+
+test("a line rests two days after its first return, then four, eight and sixteen, and never longer", () => {
+  const phone = device();
+  phone.meet(a);
+  phone.sleepOver();
+  const rests: number[] = [];
+  for (let turn = 0; turn < 7; turn += 1) {
+    phone.hear(a);
+    let days = 0;
+    do {
+      phone.sleepOver();
+      days += 1;
+    } while (phone.offered().length === 0);
+    rests.push(days);
+  }
+  expect(rests).toEqual([2, 4, 8, 16, 16, 16, 16]);
 });
 
 const talks: readonly [string, readonly string[]][] = [
@@ -223,52 +268,47 @@ const talks: readonly [string, readonly string[]][] = [
   ["without it", []],
 ];
 
-test.each(talks)(
-  "%s, one Scene a day, every phrase of the first six days comes back by day 7, but one at most, and that by day 8",
-  (_name, said) => {
-    const waiting = neverBack(daysTo(7), said);
-    expect(waiting.length, `not back by day 7: ${waiting.join(", ")}`).toBeLessThanOrEqual(1);
-    const byDay8 = neverBack(daysTo(8), said);
-    expect(waiting.filter((id) => byDay8.includes(id))).toEqual([]);
-  },
-);
-
-test.each(talks)(
-  "%s, no phrase waits longer than three days for its first return, with one Scene a day",
-  (_name, said) => {
-    const long = waits(daysTo(14), said).filter(({ days }) => days > 3);
-    expect(long).toEqual([]);
-  },
-);
-
 test.each(
-  talks.flatMap(([name, said]) => [
-    { name, said, skipped: [3], by: 8 },
-    { name, said, skipped: [3, 4], by: 9 },
-  ]),
+  talks.flatMap(([name, said]) =>
+    [[], [3], [3, 4], [2, 5, 6, 9]].map((skipped) => ({ name, said, skipped })),
+  ),
 )(
-  "$name, who skips days $skipped has every phrase of the first six days back by day $by",
-  ({ said, skipped, by }) => {
-    const days = daysTo(by).filter((day) => !skipped.includes(day));
-    const learned = scenesOf(days.filter((day) => day <= 6).length);
-    expect(neverBack(days, said).filter((id) => learned.includes(id))).toEqual([]);
+  "$name, one Scene a day, every phrase comes back on the next day that the Learner is here, without days $skipped",
+  ({ said, skipped }) => {
+    const days = daysTo(14).filter((day) => !skipped.includes(day));
+    const { met, back } = walk({ days, said });
+    const first = [...met.keys()].map((id) => [id, back.get(id)?.[0]]);
+    expect(first).toEqual([...met].map(([id, day]) => [id, days.find((one) => one > day)]));
   },
 );
-
-test("after two weeks every free phrase but one has come back", () => {
-  expect(neverBack(daysTo(14), talk).length).toBeLessThanOrEqual(1);
-});
 
 test.each([
-  { last: 7, most: 4 },
-  { last: 14, most: 3 },
+  { forgets: "nothing", every: 0, twice: 0.75 },
+  { forgets: "every second one", every: 2, twice: 0.65 },
 ])(
-  "who skips days 3 and 4 has at most $most that never came back by day $last",
-  ({ last, most }) => {
-    const days = daysTo(last).filter((day) => day !== 3 && day !== 4);
-    expect(neverBack(days, talk).length).toBeLessThanOrEqual(most);
+  "with the Pass, who learns all of it and forgets $forgets has everything back, most of it twice, and what was forgotten soon",
+  ({ every, twice }) => {
+    const days = daysTo(90);
+    const { met, back, waits } = walk({ days, scenes: allScenes, every });
+    const learned = [...met].filter(([, day]) => day < 90).map(([id]) => id);
+    expect(learned.length).toBeGreaterThan(400);
+    expect(learned.filter((id) => !back.has(id))).toEqual([]);
+    const often = learned.filter((id) => (back.get(id)?.length ?? 0) > 1);
+    expect(often.length / learned.length).toBeGreaterThan(twice);
+    expect(Math.max(0, ...waits)).toBeLessThanOrEqual(4);
   },
 );
+
+test("without the Pass, who has learned every free phrase gets few of them on a day, and none too often", () => {
+  const { back, sizes } = walk({ days: daysTo(90) });
+  const late = sizes.slice(45);
+  expect(late.reduce((sum, size) => sum + size, 0) / late.length).toBeLessThan(8);
+  const rests = [...back.values()].map((days) =>
+    days.slice(1).map((day, at) => day - (days[at] ?? day)),
+  );
+  expect(rests.filter(([first = 0]) => first < 2)).toEqual([]);
+  expect(rests.filter((all) => all.slice(1).some((rest) => rest < 4))).toEqual([]);
+});
 
 test("somebody who has learned less gets less, and none comes twice on a day", () => {
   const phone = device();
@@ -284,15 +324,40 @@ test("somebody who has learned less gets less, and none comes twice on a day", (
 
 test("they stay the same all day, also when one of them was heard and the app opens again", () => {
   const phone = device();
-  phone.meet(...free.slice(0, 9));
+  phone.meet(...free.slice(0, 20));
   phone.sleepOver();
-  expect(phone.offered()).toEqual(free.slice(0, 6));
+  const lines = phone.offered();
+  expect(lines).toHaveLength(18);
   phone.hear(b);
   phone.restart();
-  expect(phone.offered()).toEqual(free.slice(0, 6));
+  expect(phone.offered()).toEqual(lines);
 });
 
-test("two that the Learner did not remember open the next day and a third ends it, until they are heard again", () => {
+test("a day that began with the six of an older version keeps them, and the next day has more", () => {
+  const phone = device();
+  phone.meet(...free.slice(0, 20));
+  phone.sleepOver();
+  const six = free.slice(0, 6);
+  phone.metDays.keepOffer({ day: phone.metDays.today(), lines: six, passed: [a] });
+  phone.restart();
+  expect(phone.offered()).toEqual(six);
+  phone.hear(...six);
+  phone.sleepOver();
+  expect(phone.offered()).toEqual(free.slice(6, 20));
+});
+
+test("who stops early loses nothing: what was left comes back the next day", () => {
+  const phone = device();
+  phone.meet(...free.slice(0, 18));
+  phone.sleepOver();
+  const lines = phone.offered();
+  phone.hear(...lines.slice(0, 4));
+  phone.metDays.keepOffer({ day: phone.metDays.today(), lines, passed: lines });
+  phone.sleepOver();
+  expect(phone.offered()).toEqual(expect.arrayContaining(lines.slice(4)));
+});
+
+test("two that the Learner did not remember open the next day and the others open its second part, until they are heard again", () => {
   const phone = device();
   phone.meet(a, b, c, d, e);
   phone.sleepOver();
@@ -303,7 +368,7 @@ test("two that the Learner did not remember open the next day and a third ends i
   phone.meet(...free.slice(5, 10));
   phone.restart();
   phone.sleepOver();
-  expect(phone.offered()).toEqual([a, c, free[5], free[6], e, free[7]]);
+  expect(phone.offered()).toEqual([a, c, free[5], free[6], e, ...free.slice(7, 10)]);
   phone.hear(a);
   expect([...phone.metDays.missed()]).toEqual([c, e]);
 });
@@ -324,14 +389,14 @@ test("somebody who forgets every second one sees each of them again the next day
   expect(count).toBeGreaterThan(50);
 });
 
-test("after a week away the old ones are there, as many as on any day", () => {
+test("after a week away the old ones are there, and no more than on any other day", () => {
   const phone = device();
   phone.meet(...free.slice(0, 5));
   phone.sleepOver();
   phone.hear(...free.slice(0, 5));
   phone.meet(...free.slice(5, 10));
   phone.sleepOver(8);
-  expect(phone.offered()).toEqual([free[0], ...free.slice(5, 10)]);
+  expect(phone.offered()).toEqual([free[0], ...free.slice(5, 10), ...free.slice(1, 5)]);
 });
 
 test.each(moreConversationCountries)(
@@ -483,9 +548,10 @@ function device(start = new Date(2026, 0, 5, 9)) {
     ask,
     due: (asked?: Partial<OldLinesQuestion>) => ask(asked).due.map(({ id }) => id),
     /** What Home brings back, as it notes it. */
-    offered() {
+    offered(asked?: Partial<OldLinesQuestion>) {
       const { metDays } = app;
-      const offer = offerToday(metDays) ?? offerFrom(ask().due, metDays.missed(), metDays.today());
+      const offer =
+        offerToday(metDays) ?? offerFrom(ask(asked).due, metDays.missed(), metDays.today());
       app.metDays.keepOffer(offer);
       return offer.lines;
     },
@@ -532,57 +598,57 @@ test("the note of an older version, which knew no passed ones, still counts", ()
   expect(phone.metDays.missed().size).toBe(0);
 });
 
-const talk = saidIds({ ...noChoices, occupation: "on-holiday" });
-
 function daysTo(last: number): readonly number[] {
   return Array.from({ length: last }, (_, index) => index + 1);
 }
 
-/** The phrases that never came back by the last of `days`, without those that are new on it. */
-function neverBack(days: readonly number[], said: readonly string[]): readonly string[] {
-  const learned = scenesOf(days.length - 1);
-  return waits(days, said)
-    .filter(({ id, isBack }) => !isBack && learned.includes(id))
-    .map(({ id }) => id);
+interface Course {
+  /** The days on which the Learner is here. */
+  readonly days: readonly number[];
+  /** What the Learner said in the talk on the first of them. */
+  readonly said?: readonly string[];
+  readonly scenes?: readonly (readonly string[])[];
+  /** Which of the old phrases the Learner does not remember, such as every second. None with 0. */
+  readonly every?: number;
 }
 
-/**
- * How long each phrase waited for its first return, or waits by the last of `days`, for a Learner who does one
- * free Scene of the library on each of them, as long as there are any.
- */
-function waits(days: readonly number[], said: readonly string[]): readonly Wait[] {
+/** A Learner who hears all that comes back and then does one Scene on each day, as long as there are any. */
+function walk({ days, said = [], scenes = freeScenes, every = 0 }: Course) {
   const phone = device();
   const met = new Map(said.map((id) => [id, days[0] ?? 1]));
-  const back = new Map<string, number>();
+  const back = new Map<string, number[]>();
+  const forgotten = new Map<string, number>();
+  const waits: number[] = [];
+  const sizes: number[] = [];
+  let count = 0;
   for (const id of said) phone.metDays.meet(id);
   for (const [turn, day] of days.entries()) {
-    const old = phone.offered();
-    expect(old.length).toBeLessThanOrEqual(6);
+    const old = phone.offered({ hasPaidAccess: scenes === allScenes });
+    expect(old.length).toBeLessThanOrEqual(18);
+    expect(new Set(old).size).toBe(old.length);
+    sizes.push(old.length);
     phone.hear(...old);
-    for (const id of old) if (!back.has(id)) back.set(id, day);
-    const scene = freeScenes[turn] ?? [];
+    for (const id of old) {
+      back.set(id, [...(back.get(id) ?? []), day]);
+      waits.push(day - (forgotten.get(id) ?? day));
+      forgotten.delete(id);
+      count += 1;
+      if (every === 0 || count % every > 0) continue;
+      phone.metDays.miss(id, true);
+      forgotten.set(id, day);
+    }
+    const scene = scenes[turn] ?? [];
     phone.meet(...scene);
     for (const id of scene) if (!met.has(id)) met.set(id, day);
     phone.sleepOver((days[turn + 1] ?? day + 1) - day);
   }
-  return [...met].map(([id, day]) => ({
-    id,
-    days: (back.get(id) ?? days.at(-1) ?? day) - day,
-    isBack: back.has(id),
-  }));
-}
-
-/** The phrases of the first `count` free Scenes. */
-function scenesOf(count: number): readonly string[] {
-  return freeScenes.slice(0, count).flat();
-}
-
-interface Wait {
-  readonly id: string;
-  readonly days: number;
-  readonly isBack: boolean;
+  for (const [id, day] of met) if (day === days.at(-1) && !back.has(id)) met.delete(id);
+  return { met, back, waits, sizes };
 }
 
 const freeScenes = content.topics
   .filter(({ access }) => access === "free")
   .flatMap(({ scenes }) => scenes.map(({ phrases }) => phrases.map(({ id }) => id)));
+const allScenes = content.topics.flatMap(({ scenes }) =>
+  scenes.map(({ phrases }) => phrases.map(({ id }) => id)),
+);
