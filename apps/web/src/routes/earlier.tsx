@@ -27,8 +27,19 @@ function EarlierPage() {
 }
 
 function EarlierOnPhone() {
-  const { content, places, metDays, clock, audio, slower, meaningsSetting, ...context } =
-    Route.useRouteContext();
+  const {
+    content,
+    places,
+    metDays,
+    clock,
+    audio,
+    slower,
+    meaningsSetting,
+    saved,
+    firstSave,
+    listScroll,
+    ...context
+  } = Route.useRouteContext();
   const access = useAccess(context.access);
   const navigate = useNavigate();
   const source = {
@@ -51,6 +62,11 @@ function EarlierOnPhone() {
       slower={slower}
       voices={voices}
       meanings={meaningsSetting}
+      saving={{
+        store: saved,
+        firstSave,
+        onFirstSave: () => listScroll.forget("phrases"),
+      }}
       after={old.isAfter ? "Home" : nameOfNext(next)}
       onEnd={() => {
         old.leave();

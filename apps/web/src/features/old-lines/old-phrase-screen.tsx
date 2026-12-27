@@ -21,6 +21,8 @@ import type { PhraseVoices } from "../phrases/phrase-voices.tsx";
 import { sceneTrail } from "../phrases/scene-place.ts";
 import { useLargeLine } from "../phrases/use-large-line.ts";
 import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
+import { SaveButton, SaveMessage } from "../saved/save-button.tsx";
+import { SavedProvider, useSavedHere, type Saving } from "../saved/use-saved.tsx";
 import { TrailBar } from "../steps/trail-bar.tsx";
 import {
   MissedKey,
@@ -35,7 +37,9 @@ import type { OldPhrases } from "./use-old-phrases.ts";
 export interface OldPhraseScreenProps {
   old: OldPhrases;
   content: ContentCatalog;
-  clock: Pick<Clock, "sleep">;
+  clock: Clock;
+  /** Lets the Learner save the phrase here, as on its page. */
+  saving: Saving;
   audio: AudioPlayer;
   slower: SlowerStore;
   voices: PhraseVoices;
@@ -54,10 +58,18 @@ export interface OldPhraseScreenProps {
  * way there is open at any time. Those at the end of the day lead to Home.
  */
 export function OldPhraseScreen(props: OldPhraseScreenProps) {
-  const { old } = props;
+  const { old, content, clock, saving } = props;
   return (
     <>
-      <OldPhraseOnScreen {...props} />
+      <SavedProvider
+        {...saving}
+        clock={clock}
+        items={content.phrases}
+        list={undefined}
+        phraseId={old.phrases[old.at ?? 0]?.id}
+      >
+        <OldPhraseOnScreen {...props} />
+      </SavedProvider>
       <p aria-live="polite" className="sr-only">
         {placeText(old)}
       </p>
@@ -198,20 +210,24 @@ interface HeaderProps extends Pick<OldPhraseScreenProps, "old" | "voices" | "aft
 function Header({ old, voices, after, onEnd, isHeard = false }: HeaderProps) {
   const { phrases, at = 0 } = old;
   const steps = useTrail(phrases, voices.voice);
+  const { save } = useSavedHere();
   return (
     <>
       <Link to="/" aria-label="Back to Home" className={iconButtonClassName}>
         <Chevron direction="back" className="size-5.5" />
       </Link>
       <div className="@container flex min-w-0 flex-1 justify-center">
-        <TrailBar
-          label={`${earlierTitle}, ${at + 1} of ${phrases.length}`}
-          steps={steps}
-          size={sceneTrail}
-          step={at}
-          isHeard={isHeard}
-          className="relative hidden shrink-0 @min-[130px]:block"
-        />
+        {save.message === undefined && (
+          <TrailBar
+            label={`${earlierTitle}, ${at + 1} of ${phrases.length}`}
+            steps={steps}
+            size={sceneTrail}
+            step={at}
+            isHeard={isHeard}
+            className="relative hidden shrink-0 @min-[90px]:block"
+          />
+        )}
+        <SaveMessage save={save} className="min-w-0 self-center text-right text-ui-sm" />
       </div>
       <button
         type="button"
@@ -223,6 +239,7 @@ function Header({ old, voices, after, onEnd, isHeard = false }: HeaderProps) {
       >
         {after}
       </button>
+      <SaveButton save={save} />
     </>
   );
 }

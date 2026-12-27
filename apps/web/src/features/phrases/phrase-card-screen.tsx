@@ -166,9 +166,6 @@ export function PhraseCardScreen({
             ? { ...back.link, resetScroll: false }
             : { to: "/phrases/$id", params: { id: nextId }, search: listSearch(list), state: true }
       }
-      other={
-        endsDay ? { name: "Phrases from earlier days", caption: "Earlier phrases" } : undefined
-      }
       onGo={endsDay || neighbours.next === undefined ? undefined : () => swipe.current?.goOn()}
       onDone={() => {
         onMeet?.();

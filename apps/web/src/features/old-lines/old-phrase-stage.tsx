@@ -9,20 +9,19 @@ import { Chevron } from "../../components/chevron.tsx";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import { asTitle } from "../../lib/as-title.ts";
-import { useGlide } from "../../lib/glide.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { StagePlayer, StageSlower } from "../../stage/stage-controls.tsx";
 import { ignoreHeldKey, keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
-import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
 import { HomeHeader } from "../home/home-header.tsx";
 import { useCardPlayback } from "../phrases/use-card-playback.ts";
 import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
 import { useWordMeanings } from "../phrases/word-meanings.ts";
-import { WordSwitch, useWordSwitch } from "../phrases/word-switch.tsx";
+import { HomeSave } from "../saved/save-button.tsx";
+import { SavedProvider, useSavedHere, type Saving } from "../saved/use-saved.tsx";
 import { TrailBar } from "../steps/trail-bar.tsx";
 import { TopicPicture } from "../topics/topic-picture.tsx";
 import {
@@ -38,12 +37,13 @@ import type { OldPhrases } from "./use-old-phrases.ts";
 export interface OldPhraseStageProps {
   old: OldPhrases;
   content: ContentCatalog;
-  clock: Pick<Clock, "sleep">;
+  clock: Clock;
   audio: AudioPlayer;
   slower: SlowerStore;
   voice: Voice;
   onVoiceChange: (voice: Voice) => void;
-  memory: Pick<StageMemory, "wordByWord">;
+  /** Lets the Learner save the phrase here, as on its page. */
+  saving: Saving;
   /** What comes after them, such as “New phrases”. */
   after: string;
   /** Goes there. */
@@ -53,11 +53,11 @@ export interface OldPhraseStageProps {
 
 /**
  * Home on a desktop while phrases from earlier days are left for today: each stands where the next phrase will,
- * with its words hidden until Play. The row of strokes over it is the phrases of today. After the last one,
- * the same button leads to the new phrases.
+ * with its words and their meanings hidden until Play. The row of strokes over it is the phrases of today, and
+ * the way beside it leaves them. After the last one, Next leads to the new phrases.
  */
 export function OldPhraseStage(props: OldPhraseStageProps) {
-  const { old, voice, onVoiceChange } = props;
+  const { old, content, clock, saving, voice, onVoiceChange } = props;
   const phrase = old.at === undefined ? undefined : old.phrases[old.at];
   const goesOn = useRef(false);
   return (
@@ -68,7 +68,15 @@ export function OldPhraseStage(props: OldPhraseStageProps) {
     >
       <HomeHeader voice={voice} onVoiceChange={onVoiceChange} />
       {phrase !== undefined && (
-        <OpenPhrase key={phrase.id} {...props} phrase={phrase} goesOn={goesOn} />
+        <SavedProvider
+          {...saving}
+          clock={clock}
+          items={content.phrases}
+          list={undefined}
+          phraseId={phrase.id}
+        >
+          <OpenPhrase key={phrase.id} {...props} phrase={phrase} goesOn={goesOn} />
+        </SavedProvider>
       )}
       <p aria-live="polite" className="sr-only">
         {placeText(old)}
@@ -90,7 +98,6 @@ function OpenPhrase({
   audio,
   slower,
   voice,
-  memory,
   after,
   onEnd,
   motion,
@@ -102,7 +109,7 @@ function OpenPhrase({
   const isSlower = useSlower(slower);
   const window = useStageWindow();
   const next = useRef<HTMLButtonElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
+  const { save } = useSavedHere();
   const cards = usePhraseCards(
     content,
     phrases.map(({ id }) => id),
@@ -110,7 +117,6 @@ function OpenPhrase({
   );
   const card = cards.cardOf(phrase.id);
   const line: SpokenLine = card?.lines[voice] ?? noLine;
-  const words = useWordSwitch(memory, useGlide(stage, '[data-slot="stage-syllable"]'));
   const meanings = useWordMeanings(card?.lines[voice]);
   const clip = useClipPlayback({
     audio,
@@ -130,7 +136,6 @@ function OpenPhrase({
   const topic = content.topics.find(({ scenes }) =>
     scenes.some((scene) => scene.phrases.some(({ id }) => id === phrase.id)),
   );
-  const switchWords = isHeard && meanings !== undefined ? words.onSwitch : undefined;
 
   useLayoutEffect(() => {
     if (goesOn.current) next.current?.focus({ preventScroll: true });
@@ -146,7 +151,7 @@ function OpenPhrase({
     old.goOn();
   }
 
-  useStageKeys({ " ": playback.toggle, w: switchWords, W: switchWords, ArrowRight: goOn });
+  useStageKeys({ " ": playback.toggle, ArrowRight: goOn });
 
   return (
     <>
@@ -165,18 +170,30 @@ function OpenPhrase({
               isHeard={isHeard}
               className="relative -my-3 shrink-0"
             />
+            {!isLast && (
+              <button
+                type="button"
+                data-practice=""
+                onMouseDown={keepFocus}
+                onClick={onEnd}
+                className="-my-3 flex min-h-11 items-center gap-1 rounded-full px-2.5 font-medium underline-offset-4 hover:underline"
+              >
+                {after}
+                <Chevron direction="forward" className="size-4" />
+              </button>
+            )}
             {line.clip?.source === "preview" && (
               <span className="ml-auto text-muted-foreground">AI voice</span>
             )}
           </div>
-          <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <h2 className="min-w-0 text-ui-title grand:text-ui-title-wide">{phrase.meaning}</h2>
-            <WhatToDo isHeard={isHeard} className="text-ui-lead" />
+            <HomeSave save={save} />
+            <WhatToDo isHeard={isHeard} className="pt-1 text-ui-lead" />
           </div>
         </div>
       </div>
       <div
-        ref={stage}
         className={cn(
           "flex w-full max-w-375 shrink-0 grow flex-col pb-5",
           !isHeard && hiddenWordsClassName,
@@ -189,13 +206,19 @@ function OpenPhrase({
             largest={Math.min(170, Math.floor(window.height * 0.17))}
             largestInTwoRows={window.height > 800 ? 60 : 46}
             look="home"
-            meanings={words.isOn ? meanings : undefined}
+            meanings={meanings}
             ride={line.clip === undefined ? undefined : ride}
           />
         )}
       </div>
-      <div className="flex shrink-0 items-center justify-between gap-4 pt-7">
+      <MissedKey
+        isHeard={isHeard}
+        onMiss={old.miss}
+        className="mb-3 -ml-4 self-start px-4 text-left text-ui-lead"
+      />
+      <div className="flex shrink-0 items-center justify-between gap-4">
         <StagePlayer
+          isCalm
           play={
             <PlayButton
               playback={playback}
@@ -206,22 +229,9 @@ function OpenPhrase({
           }
         >
           <StageSlower slower={isSlower} onSlowerChange={slower.set} />
-          {isHeard && meanings !== undefined && <WordSwitch {...words} />}
-          <MissedKey isHeard={isHeard} onMiss={old.miss} className="min-h-13" />
           <ClipError playback={playback} className="max-w-60 text-left" />
         </StagePlayer>
         <div className="flex shrink-0 gap-2">
-          {!isLast && (
-            <button
-              type="button"
-              data-practice=""
-              onMouseDown={keepFocus}
-              onClick={onEnd}
-              className={cn(wayClassName, "px-5")}
-            >
-              {after}
-            </button>
-          )}
           <button
             ref={next}
             type="button"

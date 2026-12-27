@@ -24,7 +24,13 @@ test("on a laptop they stand on Home itself, and after the last one Home stands 
     .not.toBeInTheDocument();
   const main = page.getByRole("main").element();
   expect(main.scrollHeight).toBeLessThanOrEqual(main.clientHeight);
-  expectNoHorizontalOverflow(main);
+  expect(main.scrollWidth).toBeLessThanOrEqual(main.clientWidth);
+  for (const part of main.children) {
+    if (part.querySelector('[data-slot="stage-words"]') === null) expectNoHorizontalOverflow(part);
+  }
+  for (const meaning of main.querySelectorAll('[data-slot="word-meaning"]')) {
+    expect(meaning.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth);
+  }
 
   await userEvent.keyboard(" ");
   await expect.poll(() => app.audio.started).toHaveLength(1);
@@ -32,8 +38,17 @@ test("on a laptop they stand on Home itself, and after the last one Home stands 
   expect(spoken()).toMatch(/[\u0E00-\u0E7F].*low tone/s);
   await expect.element(page.getByRole("button", { name: "I didn't remember it" })).toBeVisible();
 
+  const missed = page.getByRole("button", { name: "I didn't remember it" });
+  expect(missed.element().getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
+  expect(buttonsBelow()).toEqual(["Slower", "Next phrase"]);
+  await page.getByRole("button", { name: "Save phrase" }).click();
+  await expect.poll(app.stored).toEqual([firstTwo[0]]);
+
   await userEvent.keyboard("{ArrowRight}");
   await expect.element(trail(2)).toBeInTheDocument();
+  await expect
+    .element(page.getByRole("button", { name: "Save phrase" }))
+    .toHaveAttribute("aria-pressed", "false");
   expect(isHidden()).toBe(true);
   await page.getByRole("button", { name: "New phrases" }).click();
   await expect.element(page.getByRole("button", { name: "Next phrase" })).toBeVisible();
@@ -89,6 +104,14 @@ function spoken(): string {
 
 function trail(at: number) {
   return page.getByRole("img", { name: `Phrases from earlier days, ${at} of 2` });
+}
+
+/** The names of the buttons in the row of Play. */
+function buttonsBelow(): string[] {
+  const row = document.querySelector('[aria-label="Player"]')?.parentElement;
+  return [...(row?.querySelectorAll("button") ?? [])]
+    .map(({ innerText }) => innerText)
+    .filter(Boolean);
 }
 
 function isHidden(): boolean {

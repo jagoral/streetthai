@@ -85,6 +85,8 @@ export function useOldPhrases(source: OldPhrasesSource): OldPhrases {
 export interface EndOfDay {
   /** The last phrase of the Scene that the day began with. */
   readonly until: string;
+  /** Whether only one old phrase is left for it. */
+  readonly isOne: boolean;
   /** Leaves the old phrases that would come after it for today. */
   readonly skip: () => void;
 }
@@ -98,13 +100,15 @@ export function endOfDay({
   const offer = metDays.offer();
   if (offer?.until === undefined || offer.day !== metDays.today()) return undefined;
   const phrases = phrasesOf(content, offer.lines.slice(oldLinesBefore), hasPaidAccess);
-  if (firstLeft(metDays, phrases, 0) === undefined) return undefined;
+  const left = firstLeft(metDays, phrases, 0);
+  if (left === undefined) return undefined;
+  const isOne = firstLeft(metDays, phrases, left + 1) === undefined;
   const skip = () =>
     pass(
       metDays,
       phrases.map(({ id }) => id),
     );
-  return { until: offer.until, skip };
+  return { until: offer.until, isOne, skip };
 }
 
 function pass(metDays: MetDaysStore, ids: readonly string[]): void {

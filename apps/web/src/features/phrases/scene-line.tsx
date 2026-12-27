@@ -18,17 +18,21 @@ export function SceneLine({ topic, card }: SceneLineProps) {
 export interface DayEndLineProps extends SceneLineProps {
   /** The next Scene or, where the Topic ends, the next new Topic: its first phrase, and its name in quotation marks. */
   next: { readonly id: string; readonly name: string } | undefined;
+  /** Whether only one phrase from an earlier day is left. */
+  isOne: boolean;
   /** Hears that the Learner goes straight on. */
   onSkip: () => void;
 }
 
 /** The same line where Next leads to phrases from earlier days. What follows has a way of its own here. */
-export function DayEndLine({ topic, card, next, onSkip }: DayEndLineProps) {
+export function DayEndLine({ topic, card, next, isOne, onSkip }: DayEndLineProps) {
   const news = sceneNews(topic, card);
   if (news === undefined) return null;
   return (
     <>
-      <EndLine>{news.text}</EndLine>
+      <EndLine next={isOne ? "a phrase from an earlier day" : "phrases from earlier days"}>
+        {news.text}
+      </EndLine>
       {next !== undefined && (
         <Link
           to="/phrases/$id"

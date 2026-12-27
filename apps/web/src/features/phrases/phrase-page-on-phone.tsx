@@ -120,6 +120,7 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
                   topic={topic}
                   card={other}
                   next={afterDay()}
+                  isOne={endsDay.isOne}
                   onSkip={() => {
                     onMeet?.();
                     endsDay.skip();

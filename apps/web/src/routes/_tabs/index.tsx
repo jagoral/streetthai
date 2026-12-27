@@ -179,6 +179,9 @@ function HomePage() {
     focusReturn,
     stage,
     soundsMark,
+    saved,
+    firstSave,
+    listScroll,
     conversationStore,
     ...context
   } = Route.useRouteContext();
@@ -193,6 +196,11 @@ function HomePage() {
     places,
     hasPaidAccess: access?.hasPaidAccess,
     isWaiting: useAwaitsPaidAccess(access, context.lastAccess, clock),
+  };
+  const saving = {
+    store: saved,
+    firstSave,
+    onFirstSave: () => listScroll.forget("phrases"),
   };
   const old = useOldPhrases({ ...source, metDays });
   const { next } = useNextOnHome(source);
@@ -228,7 +236,7 @@ function HomePage() {
             slower={slower}
             voice={voice}
             onVoiceChange={choose}
-            memory={stage}
+            saving={saving}
             after={nameOfNext(next)}
             onEnd={() => {
               hasBegun.current = true;
@@ -250,6 +258,7 @@ function HomePage() {
             onVoiceChange={choose}
             focusReturn={focusReturn}
             memory={stage}
+            saving={saving}
           />
         )
       }

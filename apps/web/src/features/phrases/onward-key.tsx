@@ -10,8 +10,6 @@ export interface OnwardKeyProps {
   way: LinkProps;
   /** Whether the list ends here, so that it is called Done. */
   isEnd: boolean;
-  /** What it is called and what stands under it, where it leads to something else than a phrase or the list. */
-  other?: { readonly name: string; readonly caption: string } | undefined;
   /** Takes the way itself. Without it the link opens the address. */
   onGo?: (() => void) | undefined;
   /** Hears a tap that opens the address of the link. */
@@ -23,9 +21,8 @@ export interface OnwardKeyProps {
  * a link, so it already works while the app is loading. Its name says where it leads and never changes from
  * phrase to phrase.
  */
-export function OnwardKey({ way, isEnd, other, onGo, onDone }: OnwardKeyProps) {
-  const usual = isEnd ? "Done" : "Next phrase";
-  const { name, caption } = other ?? { name: usual, caption: usual };
+export function OnwardKey({ way, isEnd, onGo, onDone }: OnwardKeyProps) {
+  const name = isEnd ? "Done" : "Next phrase";
   return (
     <div className="relative flex w-fit min-w-12 justify-center justify-self-end">
       <Link
@@ -48,7 +45,7 @@ export function OnwardKey({ way, isEnd, other, onGo, onDone }: OnwardKeyProps) {
       >
         {isEnd ? <Tick className="size-6" /> : <Chevron direction="forward" className="size-5.5" />}
       </Link>
-      <KeyCaption>{caption}</KeyCaption>
+      <KeyCaption>{name}</KeyCaption>
     </div>
   );
 }

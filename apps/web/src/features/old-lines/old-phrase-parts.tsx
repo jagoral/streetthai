@@ -78,7 +78,7 @@ export interface MissedKeyProps {
   className?: string;
 }
 
-/** Lets the Learner say that they did not remember the phrase, so that it comes back soon. Nobody has to. */
+/** Lets the Learner say that they did not remember the phrase, so that it comes back soon. Quiet, because nobody has to. */
 export function MissedKey({ isHeard, onMiss, className }: MissedKeyProps) {
   const [isMissed, setMissed] = useState(false);
   return (
@@ -93,7 +93,7 @@ export function MissedKey({ isHeard, onMiss, className }: MissedKeyProps) {
         setMissed(!isMissed);
       }}
       className={cn(
-        "min-h-11 touch-control rounded-full bg-card px-5 text-center text-ui-md font-medium text-card-foreground transition-colors duration-120 ease-settle hover:bg-muted active:bg-muted",
+        "min-h-11 touch-control rounded-full px-5 text-center text-ui-md font-medium text-muted-foreground transition-colors duration-120 ease-settle hover:text-foreground active:text-foreground aria-pressed:text-foreground",
         !isHeard && "invisible",
         className,
       )}

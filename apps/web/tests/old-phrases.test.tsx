@@ -74,8 +74,8 @@ test("after the last new phrase of the Scene Next leads to the other two, and th
   const app = await openHome();
   await leaveFirstPart();
   await goToTheLastNewOne(app);
-  const old = page.getByRole("link", { name: "Phrases from earlier days" });
-  await expect.element(old).toBeVisible();
+  const old = page.getByRole("link", { name: "Next phrase" });
+  await expect.element(page.getByText("Next: phrases from earlier days")).toBeVisible();
   await expect.element(page.getByRole("link", { name: /^Go on to / })).toBeVisible();
   for (const caption of document.querySelectorAll('[data-slot="key-caption"]')) {
     expect(boxOf(caption).right).toBeLessThanOrEqual(window.innerWidth);
@@ -115,7 +115,7 @@ test("where the Topic ends too, the next new Topic stays one tap away", async ()
   await wayOn().click();
   await page.getByRole("button", { name: "New phrases" }).click();
   await expect.element(title()).toHaveTextContent(meaningOf(last));
-  await expect.element(page.getByRole("link", { name: "Phrases from earlier days" })).toBeVisible();
+  await expect.element(page.getByText("Next: phrases from earlier days")).toBeVisible();
   await page.getByRole("link", { name: `Go on to “${following?.title}”` }).click();
   await expect.poll(app.address).toBe(`/phrases/${following?.scenes[0]?.phrases[0]?.id}`);
   await expect.element(page.getByRole("link", { name: "Next phrase" })).toBeVisible();
@@ -127,9 +127,7 @@ test("the same phrase opened from Phrases, a link or Saved leads on as always", 
   await app.router.navigate({ to: "/phrases/$id", params: { id: lastNew } });
   await expect.element(title()).toHaveTextContent(meaningOf(lastNew));
   await expect.element(page.getByRole("link", { name: "Next phrase" })).toBeVisible();
-  await expect
-    .element(page.getByRole("link", { name: "Phrases from earlier days" }))
-    .not.toBeInTheDocument();
+  await expect.element(page.getByText("Next: phrases from earlier days")).not.toBeInTheDocument();
   await expect.element(page.getByRole("link", { name: /^Go on to / })).not.toBeInTheDocument();
 });
 
@@ -138,9 +136,7 @@ test("where four or fewer are old, the last new phrase leads on as always", asyn
   await leaveFirstPart();
   await goToTheLastNewOne(app);
   await expect.element(page.getByRole("link", { name: "Next phrase" })).toBeVisible();
-  await expect
-    .element(page.getByRole("link", { name: "Phrases from earlier days" }))
-    .not.toBeInTheDocument();
+  await expect.element(page.getByText("Next: phrases from earlier days")).not.toBeInTheDocument();
 });
 
 test("one that the Learner did not remember is kept, also when they say so before the sound ends", async () => {
@@ -154,6 +150,21 @@ test("one that the Learner did not remember is kept, also when they say so befor
   app.audio.finish();
   await expect.poll(() => kept(app).lines).toContainEqual([met[0], { days: 2, last: dayOf(0) }]);
   expect(kept(app).missed).toEqual([met[0]]);
+});
+
+test("the bookmark in the header saves an old phrase, and the next one is not saved", async () => {
+  const app = await openHome();
+  app.clock.hold();
+  await wayOn().click();
+  const save = page.getByRole("button", { name: "Save phrase" });
+  await save.click();
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
+  await expect.element(page.getByText("Saved on this device")).toBeVisible();
+  await expect.poll(app.stored).toEqual([met[0]]);
+  expectNoHorizontalOverflow(only("main > header"));
+  await page.getByRole("button", { name: "Next phrase" }).click();
+  await expect.element(save).toHaveAttribute("aria-pressed", "false");
+  await expect.element(trail(2, 4)).toBeVisible();
 });
 
 test("two old phrases are two strokes, and one is said in the singular", async () => {
