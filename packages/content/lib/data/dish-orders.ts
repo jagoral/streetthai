@@ -7,6 +7,8 @@ export const dishMeats = [
   "beef",
   "shrimp",
   "seafood",
+  "duck",
+  "salted-fish",
   "plain",
 ] as const;
 
@@ -17,7 +19,10 @@ export interface DishChoice {
   readonly meat: DishMeat;
   /** What its button says. */
   readonly name: string;
-  /** Its place among the words of the line: from this word on, and up to but without the word `to`. */
+  /**
+   * Its place among the words of the line: from this word on, and up to but without the word `to`. Both are the
+   * same where the line has no word for it, as in a plain omelette.
+   */
   readonly from: number;
   readonly to: number;
 }
@@ -44,6 +49,11 @@ export interface DishOrders {
 }
 
 const cookedInAdvance = "Curry stalls cook it in advance. Ask what they have today.";
+
+const atBoatNoodles =
+  "Say this at a boat noodle stall. Sên-lék is the thin noodle, and the seller may ask which one you want.";
+
+const thinNoodles = "Sên-lék is the thin noodle. The seller may ask which one you want.";
 
 interface MeatName extends Pick<DishChoice, "meat" | "name"> {
   /** How many Thai words name it, when it is not one. */
@@ -129,17 +139,138 @@ export const dishOrders: Readonly<Record<string, DishOrders>> = {
   },
   "som-tam": { orders: [{ id: "order-som-tam", meaning: "Som tam Thai" }] },
   "gai-yang": { orders: [{ id: "order-gai-yang", meaning: "Grilled chicken" }] },
+  "khao-kha-moo": { orders: [{ id: "order-khao-kha-moo", meaning: "Khao kha moo" }] },
+  "khao-mok-gai": { orders: [{ id: "order-khao-mok-gai", meaning: "Khao mok gai" }] },
+  "khao-kai-jiao": {
+    description: "Crispy Thai omelette of beaten egg, on rice",
+    orders: [
+      {
+        id: "order-khao-kai-jiao-plain",
+        meaning: "Plain khao kai jiao",
+        choice: { meat: "plain", name: "Plain", from: 2, to: 2 },
+      },
+      ...withMeats("Khao kai jiao", 2, [
+        { meat: "minced-pork", name: "Minced pork" },
+        { meat: "shrimp", name: "Chopped shrimp" },
+      ]),
+    ],
+  },
+  joke: {
+    description: "Rice porridge",
+    orders: withMeats("Jok", 1, [
+      { meat: "pork", name: "Pork" },
+      { meat: "chicken", name: "Chicken" },
+    ]),
+  },
+  "boat-noodles": {
+    description:
+      "Noodle soup in a dark, spiced broth, usually with meatballs and thickened with blood",
+    advice: atBoatNoodles,
+    orders: withMeats(
+      "Boat noodles",
+      2,
+      [
+        { meat: "pork", name: "Pork" },
+        { meat: "beef", name: "Beef" },
+      ],
+      "Thin noodles in nam tok soup",
+    ),
+  },
+  "tom-yum-noodles": {
+    description: "Hot, sour noodle soup with peanuts",
+    advice: thinNoodles,
+    orders: withMeats(
+      "Tom yum noodles",
+      2,
+      [
+        { meat: "pork", name: "Pork" },
+        { meat: "seafood", name: "Seafood" },
+      ],
+      "Thin tom yum noodles",
+    ),
+  },
+  "rad-na": {
+    description: "Noodles in thick gravy",
+    orders: withMeats("Rad na", 1, [
+      { meat: "pork", name: "Pork" },
+      { meat: "chicken", name: "Chicken" },
+      { meat: "shrimp", name: "Shrimp" },
+      { meat: "seafood", name: "Seafood" },
+    ]),
+  },
+  "massaman-curry": {
+    description: "Rich coconut curry with peanuts",
+    advice: cookedInAdvance,
+    orders: withMeats("Massaman curry", 1, [
+      { meat: "chicken", name: "Chicken" },
+      { meat: "beef", name: "Beef" },
+    ]),
+  },
+  "tom-kha-gai": {
+    name: "Tom kha",
+    description: "Coconut soup with galangal",
+    orders: withMeats("Tom kha", 2, [
+      { meat: "chicken", name: "Chicken" },
+      { meat: "shrimp", name: "Shrimp" },
+      { meat: "seafood", name: "Seafood" },
+    ]),
+  },
+  "panang-curry": {
+    description: "Thick, creamy coconut curry",
+    advice: cookedInAdvance,
+    orders: withMeats("Panang curry", 1, [
+      { meat: "pork", name: "Pork" },
+      { meat: "chicken", name: "Chicken" },
+      { meat: "beef", name: "Beef" },
+    ]),
+  },
+  "larb-moo": {
+    name: "Larb",
+    description: "Spicy minced meat salad from Isan",
+    orders: withMeats("Larb", 1, [
+      { meat: "pork", name: "Pork" },
+      { meat: "chicken", name: "Chicken" },
+      { meat: "duck", name: "Duck" },
+    ]),
+  },
+  "nam-tok-moo": {
+    name: "Nam tok",
+    description: "Spicy grilled meat salad from Isan",
+    orders: withMeats("Nam tok", 1, [
+      { meat: "pork", name: "Pork" },
+      { meat: "beef", name: "Beef" },
+    ]),
+  },
+  "hoi-tod": { orders: [{ id: "order-hoi-tod", meaning: "Hoi tod" }] },
+  "pad-pak-boong": { orders: [{ id: "order-pad-pak-boong", meaning: "Pad pak boong" }] },
+  "kana-moo-krob": {
+    name: "Kana",
+    description: "Chinese kale stir-fried with garlic and chili",
+    orders: withMeats("Kana", 1, [
+      { meat: "crispy-pork", name: "Crispy pork", words: 2 },
+      { meat: "salted-fish", name: "Salted fish", words: 2 },
+    ]),
+  },
+  "mango-sticky-rice": {
+    orders: [{ id: "order-mango-sticky-rice", meaning: "Mango sticky rice" }],
+  },
+  "thai-iced-tea": { orders: [{ id: "order-thai-iced-tea", meaning: "Thai iced tea" }] },
+  "mango-smoothie": { orders: [{ id: "order-mango-smoothie", meaning: "Mango smoothie" }] },
 };
 
-/** Orders that begin with the name of the dish, which has `nameWords` Thai words. The choice is the rest of the line. */
+/**
+ * Orders that begin with the name of the dish, which has `nameWords` Thai words. The choice is the rest of the line.
+ * `said` is what those words mean, where people order by other words than the name of the dish.
+ */
 function withMeats(
   dish: string,
   nameWords: number,
   [usual, ...others]: readonly [MeatName, ...MeatName[]],
+  said = dish,
 ): DishOrders["orders"] {
   const order = ({ meat, name, words = 1 }: MeatName): DishOrder => ({
     id: `order-${slugOf(dish)}-${slugOf(name)}`,
-    meaning: `${dish} with ${name.toLowerCase()}`,
+    meaning: `${said} with ${name.toLowerCase()}`,
     choice: { meat, name, from: nameWords, to: nameWords + words },
   });
   return [order(usual), ...others.map(order)];
