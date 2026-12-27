@@ -1,0 +1,197 @@
+import { expect, type Browser, type BrowserContext, type Page, type Response } from "@playwright/test";
+import { guardNetwork } from "../network-guard.ts";
+
+/** The widths of a phone and of a laptop, which show two different layouts. */
+const sizes = {
+  phone: { width: 390, height: 844 },
+  laptop: { width: 1280, height: 800 },
+} as const;
+
+/** One browser of one device, in which somebody learns. It has no storage in common with another one. */
+export class Device {
+  readonly page: Page;
+  /** The bodies of all requests that this device sent to an account. */
+  readonly sent: string[] = [];
+  readonly #context: BrowserContext;
+  readonly #isPhone: boolean;
+
+  private constructor(context: BrowserContext, page: Page, isPhone: boolean) {
+    this.#context = context;
+    this.page = page;
+    this.#isPhone = isPhone;
+    context.on("request", (request) => {
+      if (request.url().endsWith(progressPath)) this.sent.push(request.postData() ?? "");
+    });
+  }
+
+  /** A new device, on which somebody has pressed Start and chosen a polite word. */
+  static async open(browser: Browser, size: keyof typeof sizes): Promise<Device> {
+    const context = await browser.newContext({ viewport: sizes[size] });
+    await guardNetwork(context);
+    // PLATFORM: vite@8.3.8 loads the page anew, again and again, when its socket does not get through a proxy.
+    await context.routeWebSocket(/.*/, () => {});
+    await context.addInitScript(() => {
+      let sight: DocumentVisibilityState = "visible";
+      Object.defineProperty(document, "visibilityState", { get: () => sight });
+      window.addEventListener("test-sight", (event) => {
+        if (event instanceof CustomEvent) sight = event.detail;
+        document.dispatchEvent(new Event("visibilitychange"));
+      });
+    });
+    const device = new Device(context, await context.newPage(), size === "phone");
+    await device.start();
+    return device;
+  }
+
+  close(): Promise<void> {
+    return this.#context.close();
+  }
+
+  /** What Start and the choice of the polite word leave in the area that is the current one. */
+  async start(): Promise<void> {
+    await this.#load("/privacy");
+    await this.page.evaluate(() => {
+      const area = localStorage.getItem("streetthai.area.v1") ?? "";
+      localStorage.setItem(`${area}streetthai.started.v1`, "1");
+      localStorage.setItem(`${area}streetthai.polite-word.v1`, "krap");
+    });
+  }
+
+  /** Opens a page anew, as somebody does who opens the app again, and waits until it has exchanged. */
+  async visit(path: string, page = this.page): Promise<void> {
+    const isSignedIn = page.url() !== "about:blank" && (await page.evaluate(readEmail)) !== "";
+    const answered = isSignedIn ? page.waitForResponse(isExchange) : undefined;
+    await this.#load(path, page);
+    await answered;
+    await this.atRest(page);
+  }
+
+  /** Waits until nothing is on its way and nothing waits. A guest has nothing to exchange. */
+  async atRest(page = this.page): Promise<void> {
+    await expect.poll(() => page.evaluate(readRest)).toBe("at rest");
+  }
+
+  async save(phraseId: string): Promise<void> {
+    await this.visit(`/phrases/${phraseId}`);
+    await this.tapSave(true);
+  }
+
+  /** Taps the bookmark of the open phrase, and waits until the database of the device holds the change. */
+  async tapSave(isSaved: boolean, page = this.page): Promise<void> {
+    const button = page.getByRole("button", { name: "Save phrase" });
+    await expect(button).toHaveAttribute("aria-pressed", String(!isSaved));
+    await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", String(isSaved));
+    await expect
+      .poll(() => page.evaluate(() => Object.keys(localStorage).join()))
+      .not.toContain("saved-note");
+  }
+
+  /** The phrases in Saved after the app was opened again. */
+  async expectSaved(...phraseIds: readonly string[]): Promise<void> {
+    await this.visit("/saved");
+    if (phraseIds.length === 0) {
+      await expect(this.page.getByText("Nothing saved yet.")).toBeVisible();
+      return;
+    }
+    const rows = this.page.locator('a[href*="list=saved"]');
+    await expect
+      .poll(async () => {
+        const all = await rows.evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+        return [...new Set(all.map((href) => /^\/phrases\/([^/?]+)/.exec(href ?? "")?.[1]))].toSorted();
+      })
+      .toEqual(phraseIds.toSorted());
+  }
+
+  /** The phrases that count as opened here. */
+  async expectOpened(...phraseIds: readonly string[]): Promise<void> {
+    await expect
+      .poll(() => this.page.evaluate(readOpened))
+      .toEqual(expect.arrayContaining([...phraseIds]));
+  }
+
+  /** The app goes to the background, which is when it sends what waits. */
+  async leave(page = this.page): Promise<void> {
+    await page.evaluate(() =>
+      window.dispatchEvent(new CustomEvent("test-sight", { detail: "hidden" })),
+    );
+  }
+
+  async comeBack(page = this.page): Promise<void> {
+    await page.evaluate(() =>
+      window.dispatchEvent(new CustomEvent("test-sight", { detail: "visible" })),
+    );
+  }
+
+  async signal(isThere: boolean): Promise<void> {
+    await this.#context.setOffline(!isThere);
+  }
+
+  /** Signs in with the code of the email, as a person does. */
+  async signIn(email: string): Promise<void> {
+    const { page } = this;
+    await this.visit("/settings");
+    if (this.#isPhone) await page.getByRole("button", { name: /^Sign in/ }).click();
+    await page.getByRole("textbox", { name: "Email" }).fill(email);
+    await page.getByRole("button", { name: "Send 6-digit code" }).click();
+    const code = page.locator('input[autocomplete="one-time-code"]');
+    await expect(code).toBeAttached();
+    const response = await page.request.get("/test/code", { params: { email } });
+    const answered = page.waitForResponse(isExchange);
+    await code.fill(await response.text());
+    await expect.poll(() => page.evaluate(readEmail).catch(() => "")).toBe(email);
+    await answered;
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+    await this.atRest();
+  }
+
+  /** Signs out. The app then starts empty, at the landing page. */
+  async signOut(): Promise<void> {
+    await this.visit("/settings/account");
+    await this.page.getByRole("button", { name: "Sign out" }).click();
+    await this.expectEmptyStart();
+  }
+
+  /** The landing page of somebody who has learned nothing here. */
+  async expectEmptyStart(): Promise<void> {
+    await expect(this.page.getByRole("heading", { name: "Speak everyday Thai" })).toBeVisible();
+    await expect(this.page.locator("html")).toHaveAttribute("data-hydrated", "true");
+  }
+
+  /** Another tab of the same browser. */
+  secondTab(): Promise<Page> {
+    return this.#context.newPage();
+  }
+
+  async #load(path: string, page = this.page): Promise<void> {
+    await page.goto(path);
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+  }
+}
+
+const progressPath = "/api/v1/learner/progress";
+const isExchange = (response: Response) => response.url().endsWith(progressPath);
+
+/** Runs in the page: the email of whoever is signed in in the current area. */
+function readEmail(): string {
+  const area = localStorage.getItem("streetthai.area.v1") ?? "";
+  return JSON.parse(localStorage.getItem(`${area}streetthai.session.v1`) ?? "{}").email ?? "";
+}
+
+/** Runs in the page. */
+function readOpened(): readonly string[] {
+  const area = localStorage.getItem("streetthai.area.v1") ?? "";
+  return JSON.parse(localStorage.getItem(`${area}streetthai.places.v2`) ?? "{}").opened ?? [];
+}
+
+/** Runs in the page: whether the area has exchanged and nothing waits or is on its way. */
+async function readRest(): Promise<string> {
+  const area = localStorage.getItem("streetthai.area.v1") ?? "";
+  if (localStorage.getItem(`${area}streetthai.session.v1`) === null) return "at rest";
+  const { held = [], pending = [] } = await navigator.locks.query();
+  const names = [...held, ...pending].map(({ name }) => name);
+  if (names.some((name) => name?.startsWith("streetthai.exchange:"))) return "exchanging";
+  const record = JSON.parse(localStorage.getItem(`${area}streetthai.progress-record.v1`) ?? "{}");
+  if (record.version === undefined || record.version === null) return "never exchanged";
+  return record.waiting.length === 0 ? "at rest" : "something waits";
+}

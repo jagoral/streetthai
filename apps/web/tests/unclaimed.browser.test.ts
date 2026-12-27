@@ -34,7 +34,8 @@ const ann = { learnerId: "id-of-ann", email: "ann", token: "t" };
 const openDatabase = (name: string) => createDb({ storage: getRxStorageDexie(), name });
 let day = 25;
 let ids = 0;
-const today = () => `2026-12-${day}`;
+/** After the day until which the first area stays. */
+const today = () => `2027-01-${day}`;
 const newId = () => `id-${(ids += 1)}`;
 const open: (() => Promise<void>)[] = [];
 

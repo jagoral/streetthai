@@ -3,7 +3,7 @@ import type { ExchangeResult, ExchangeWish } from "./exchange.ts";
 
 /** What tells of the moments at which progress may be exchanged. */
 export interface Surroundings {
-  /** The app went to the background, or came back. */
+  /** The app went to the background, or somebody came back to it, also to a window that was in sight all the time. */
   readonly onSight: (tell: (isInSight: boolean) => void) => void;
   /** The phone has a connection again. */
   readonly onSignal: (tell: () => void) => void;
@@ -20,9 +20,11 @@ export interface ExchangeMomentsOptions {
 
 const minute = 60_000;
 
-/** Between two exchanges, but for a start, a sign-in, and what waits when the app goes to the background. */
+/** Between two exchanges, but for a start, a sign-in, a return, and what waits when the app goes to the background. */
 const shortestPause = minute;
-/** After so long the account may know something new. */
+/** Somebody who comes back may have learned on another device a moment ago. */
+const pauseBeforeReturn = 10_000;
+/** So long the pages of an app that stays open do without an exchange. */
 const newsAfter = 5 * minute;
 /** After the first, the second and every later fault of the server. */
 const pausesAfterFaults = [minute, 5 * minute, 30 * minute];
@@ -67,10 +69,10 @@ export async function exchangeAtMoments(options: ExchangeMomentsOptions): Promis
 
   surroundings.onSight((isInSight) => {
     if (!isInSight && mayRun(0)) void run({ onlyIfWaiting: true });
-    if (isInSight && mayRun()) void run({ onlyIfWaiting: !isNewsDue() });
+    if (isInSight && mayRun(pauseBeforeReturn)) void run({});
   });
   surroundings.onSignal(() => {
-    if (mayRun()) void run({ onlyIfWaiting: !isNewsDue() });
+    if (mayRun()) void run({});
   });
   surroundings.onArrival(() => {
     if (!mayRun() || !isNewsDue() || now() - lookedAt < newsAfter) return;

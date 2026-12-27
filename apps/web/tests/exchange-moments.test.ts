@@ -82,15 +82,15 @@ test("what waits is sent when the app goes to the background, also right after a
   expect(await app.leave()).toBe(2);
 });
 
-test("who comes back gets news after five minutes, and before that only sends what waits", async () => {
+test("who comes back gets news, but not twice in ten seconds", async () => {
   const app = await start();
-  app.phone.minutes = 4;
+  app.phone.minutes = 0.1;
   expect(await app.comeBack()).toBe(1);
-  app.phone.waits = true;
+  app.phone.minutes = 0.2;
   expect(await app.comeBack()).toBe(2);
-  app.phone.minutes = 9;
-  expect(await app.comeBack()).toBe(3);
-  expect(app.wishes.at(-1)).toEqual({ onlyIfWaiting: false });
+  expect(app.wishes.at(-1)).toEqual({});
+  app.phone.minutes = 0.3;
+  expect(await app.comeBack()).toBe(2);
 });
 
 test("another page sends what waits when the last exchange is over five minutes old", async () => {
@@ -118,13 +118,12 @@ test("with nothing to send, not every page looks for it", async () => {
   expect(app.wishes).toHaveLength(1);
 });
 
-test("within a minute nothing asks twice", async () => {
+test("within a minute the signal does not ask twice", async () => {
   const app = await start();
   app.phone.minutes = 6;
-  expect(await app.comeBack()).toBe(2);
+  expect(await app.signalBack()).toBe(2);
   app.phone.waits = true;
   app.phone.minutes = 6.5;
-  expect(await app.comeBack()).toBe(2);
   expect(await app.signalBack()).toBe(2);
 });
 

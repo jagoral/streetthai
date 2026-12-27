@@ -13,11 +13,12 @@ import { enterArea, removeLeftProgress, type SharedBrowser } from "../src/lib/ar
 import { createBrowserSessionStore } from "../src/billing/session-store.ts";
 import { holdArea, whileUnheld } from "../src/sync/area-hold.ts";
 import { createAreaRecord, onlyInTurn, recordKey } from "../src/sync/area-record.ts";
-import { deleteOldAreas } from "../src/sync/delete-old-areas.ts";
+import { deleteOldAreas, firstAreaStaysUntil } from "../src/sync/delete-old-areas.ts";
 import { createLeftProgress } from "../src/sync/left-progress.ts";
 import { ProgressServer } from "./progress-server.ts";
 
-const today = "2026-12-27";
+const today = firstAreaStaysUntil;
+const theDayBefore = { today: () => "2027-01-10" };
 const openAll = () => window.localStorage;
 const openLocks = () => navigator.locks;
 const inSavedTurn = onlyInTurn("delete-old-areas-test-saved");
@@ -346,6 +347,31 @@ test("what a tab from before the areas learns after the deletion stays, as progr
   await deleteAll();
 
   expect(createPlaceStore(openAll).read().opened).toContain("bye");
+  expect(localStorage.getItem(ownerKey)).toBeNull();
+});
+
+test("until its day the first area stays, and what a tab from before the areas saves in it waits for its owner", async () => {
+  await leaveBehind("");
+  await deleteAll(theDayBefore);
+  const oldTab = await openDatabase(databaseBehind(""));
+  await oldTab.memoryBank.save("bye", new Date("2027-01-10T10:00:00.000Z"));
+  await deleteAll(theDayBefore);
+  expect((await oldTab.memoryBank.documents()).map(({ id }) => id).toSorted()).toEqual([
+    "bye",
+    "hello",
+  ]);
+  await oldTab.close();
+  expect(localStorage.getItem(ownerKey)).toBe("id-of-ann");
+
+  await deleteAll();
+  expect(localStorage.getItem(ownerKey)).toBe("id-of-ann");
+});
+
+test("the first area goes at once when its owner removes the progress, also before its day", async () => {
+  await leaveBehind("", "save");
+  localStorage.setItem(removedKey, "1");
+  await deleteAll(theDayBefore);
+  expect((await leftOf("")).databases).toBe(0);
   expect(localStorage.getItem(ownerKey)).toBeNull();
 });
 

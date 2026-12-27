@@ -134,7 +134,8 @@ type LineEntry = Extract<HeldEntry, { kind: "line" }>;
 type AreaDays = LineEntry["before"][number];
 
 const maxAreas = 10;
-const maxPassed = 40;
+/** What six devices leave behind on one day when each offers 20 phrases. */
+const maxPassed = 120;
 
 function toLine({ days, before }: LineEntry, today: Day): MetLine {
   return {

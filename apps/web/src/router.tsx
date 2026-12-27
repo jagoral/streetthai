@@ -206,10 +206,12 @@ export function getRouter() {
           sleep: clock.sleep,
           surroundings: {
             onArrival,
-            onSight: (tell) =>
+            onSight: (tell) => {
               document.addEventListener("visibilitychange", () =>
                 tell(document.visibilityState === "visible"),
-              ),
+              );
+              window.addEventListener("focus", () => tell(true));
+            },
             onSignal: (tell) => window.addEventListener("online", tell),
           },
           now: () => clock.now().getTime(),

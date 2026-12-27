@@ -9,10 +9,11 @@ import { leaveArea, type SharedBrowser } from "../src/lib/area-owners.ts";
 import { holdArea } from "../src/sync/area-hold.ts";
 import { onlyInTurn } from "../src/sync/area-record.ts";
 import { createSync } from "../src/sync/create-sync.ts";
+import { firstAreaStaysUntil } from "../src/sync/delete-old-areas.ts";
 import { ProgressServer } from "./progress-server.ts";
 
 const ann = { learnerId: "id-of-ann", email: "ann", token: "token-of-ann" };
-const today = "2026-12-27";
+const today = firstAreaStaysUntil;
 const openAll = () => window.localStorage;
 const storage = getRxStorageDexie();
 const openDatabase = (name: string) => createDb({ storage, name });

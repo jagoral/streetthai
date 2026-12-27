@@ -34,8 +34,8 @@ export interface OldDatabase {
  * Deletes the areas that somebody has signed out of, each once their account holds everything in it that travels and
  * no tab is in it. One whose owner removed their progress goes without the first of the two. One of nobody goes after
  * somebody took it into their account, unless something was learned in it since. Any other area without an owner and
- * the current one always stay. The step is `Delete` of `specs/tla/AccountAreas.tla`. An area that cannot be read or
- * deleted stays for the next start.
+ * the current one always stay, and the first one until `firstAreaStaysUntil`. The step is `Delete` of
+ * `specs/tla/AccountAreas.tla`. An area that cannot be read or deleted stays for the next start.
  */
 export async function deleteOldAreas(options: OldAreasOptions): Promise<void> {
   const { openAll, openLocks, inAreaTurn } = options;
@@ -63,6 +63,12 @@ function oldAreasIn(all: AreaStorage): readonly string[] {
     .filter((prefix) => isGivenUp(all, prefix) || isRecordConfirmed(all, prefix));
 }
 
+/**
+ * A tab with a version from before 27 December 2026 knows only the first area and holds no lock on it. What somebody
+ * saved in such a tab after a deletion would be lost, so until this day the area stays, unseen.
+ */
+export const firstAreaStaysUntil = "2027-01-11";
+
 function isOld(all: AreaStorage, prefix: string): boolean {
   const isLeft = all.getItem(prefix + ownerKey) !== null || isGivenUp(all, prefix);
   return (all.getItem(areaKey) ?? "") !== prefix && isLeft;
@@ -79,8 +85,11 @@ function isRecordConfirmed(all: AreaStorage, prefix: string): boolean {
 
 async function mayGo(options: OldAreasOptions, prefix: string): Promise<boolean> {
   const all = options.openAll();
-  if (!isGivenUp(all, prefix)) return isConfirmed(await noteArea(options, prefix));
-  return all.getItem(prefix + ownerKey) !== null || (await isAllTaken(options, prefix));
+  const isRemoved = isGivenUp(all, prefix);
+  if (isRemoved && all.getItem(prefix + ownerKey) !== null) return true;
+  if (isRemoved && !(await isAllTaken(options, prefix))) return false;
+  if (prefix === "" && options.today() < firstAreaStaysUntil) return false;
+  return isRemoved || isConfirmed(await noteArea(options, prefix));
 }
 
 /**
