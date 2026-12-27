@@ -1,8 +1,11 @@
 import type { Voice, WholeWordSet } from "@streetthai/content";
-import { getRouteApi, Link } from "@tanstack/react-router";
+import { getRouteApi, Link, useLocation } from "@tanstack/react-router";
 import {
+  Fragment,
   useCallback,
   useEffect,
+  useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -19,7 +22,7 @@ import type { RowCard } from "../phrases/phrase-row.tsx";
 import { listSearch, originSearch, type SetOrigin } from "../saved/list-search.ts";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { GLIDE_MS } from "./glide-scroll.ts";
-import { useSteadyRows } from "./moving/steady-rows.ts";
+import { showOpenRow, useSteadyRows } from "./moving/steady-rows.ts";
 import type { SetPictures } from "./moving/moving-pictures.ts";
 import { useSetPictures } from "./moving/use-set-pictures.ts";
 import { WordStage } from "./moving/word-stage.tsx";
@@ -28,6 +31,9 @@ import {
   closingTitle,
   hasLanes,
   explainsStrokes,
+  glossesLines,
+  groupsOf,
+  startsOpen,
   hasVerbUses,
   isToneTwin,
   keepWordWhole,
@@ -35,6 +41,7 @@ import {
   noteParts,
   rowsInTwoColumns,
   wordsOf,
+  type WordGroup,
 } from "./set-words.ts";
 import { FADE_MS, type PlayAllHere } from "./use-play-all.ts";
 import type { SetWords } from "./use-set-words.ts";
@@ -189,27 +196,45 @@ export function WordRows({
   style,
   ...row
 }: WordRowsProps) {
-  const { content, movingPictures } = root.useRouteContext();
+  const { content, movingPictures, openWords } = root.useRouteContext();
+  const entry = useLocation({ select: ({ state }) => state.key });
   const uses = useVerbUses(content, set);
-  const [last, setLast] = useState<string | undefined>(undefined);
+  const [last, setLast] = useState<string | undefined>(() =>
+    startsOpen(set.id) ? (openWords.of(entry) ?? { word: set.words[0]?.id }).word : undefined,
+  );
+  useEffect(() => openWords.leave(entry, { word: last }), [entry, last, openWords]);
+  const [isTapped, setIsTapped] = useState(!startsOpen(set.id));
   const { state, tapRow, onBroken } = playAll;
   const { turn, failed } = state;
   const at = state.isOnStage ? undefined : state.at;
   if (state.at !== undefined && last !== undefined) setLast(undefined);
-  const open =
-    last !== undefined && pictures?.drawings[last] !== undefined && at === undefined
-      ? last
-      : undefined;
+  const isWhole = pictures !== undefined || !movingPictures.has(set.id);
+  const usesOf = (id: string) => (isWhole ? uses?.get(id) : undefined);
+  const opensUp = (id: string) =>
+    pictures?.drawings[id] !== undefined || (usesOf(id)?.length ?? 0) > 0;
+  const open = last !== undefined && at === undefined && opensUp(last) ? last : undefined;
+  const waitsForLines = startsOpen(set.id) && uses === undefined;
   const list = useRef<HTMLDivElement>(null);
-  useSteadyRows(list, open, last);
+  const headings = useId();
+  useSteadyRows(list, open, last, isTapped);
+  const isBack = !isTapped && open !== undefined && open !== set.words[0]?.id;
+  useLayoutEffect(() => {
+    const opened = list.current?.querySelector('[data-slot="word-row"]:has([data-open])');
+    if (!isBack || !opened) return;
+    showOpenRow(opened);
+    const frame = requestAnimationFrame(() => showOpenRow(opened));
+    return () => cancelAnimationFrame(frame);
+  }, [isBack]);
   const close = useCallback(() => {
+    setIsTapped(true);
     setLast(undefined);
     list.current?.querySelector<HTMLElement>("[data-open]")?.focus({ preventScroll: true });
   }, []);
-  useCloseKey(open !== undefined, close);
+  useCloseKey(open !== undefined && isTapped, close);
   const tap = useCallback(
     (index: number, id: string, isPointer: boolean) => {
       const isDealtWith = tapRow(index, isPointer);
+      setIsTapped(true);
       if (!isDealtWith) setLast(id);
       return isDealtWith;
     },
@@ -218,9 +243,8 @@ export function WordRows({
   const lanes = hasLanes(cards);
   const twins = useMemo(() => cards.filter(({ id }) => isToneTwin(id)), [cards]);
   const placed = cards.map((card, index) => ({ card, index }));
-  const isSplit = hasTwoColumns && movingPictures.has(set.id);
-  const half = isSplit ? rowsInTwoColumns(set) : placed.length;
-  const columns = [placed.slice(0, half), placed.slice(half)].filter((column) => column.length > 0);
+  const isSplit = hasTwoColumns && (movingPictures.has(set.id) || hasVerbUses(set.id));
+  const columns = columnsOf(groupsOf(set), isSplit ? rowsInTwoColumns(set) : placed.length);
   return (
     <>
       {pictures !== undefined && (
@@ -244,42 +268,71 @@ export function WordRows({
         data-ride-still={at === undefined ? undefined : ""}
         data-slides={at?.slides === true ? "" : undefined}
         data-still={isStill ? "" : undefined}
-        className={cn("word-rows", className, isSplit && "grid-flow-row items-start")}
+        className={cn(
+          "word-rows",
+          className,
+          isSplit && "grid-flow-row items-start",
+          waitsForLines && "invisible",
+        )}
         style={{ ...fillTimes, ...(isSplit ? {} : style) }}
       >
         {columns.map((column) => (
-          <ul
-            key={column[0]?.index}
-            aria-label={set.title}
-            className={isSplit ? "min-w-0" : "contents"}
-          >
-            {column.map(({ card, index }) => (
-              <WordRow
-                key={card.id}
-                card={card}
-                index={index}
-                isLast={at === undefined ? card.id === last : index === at.index}
-                onTap={tap}
-                step={index === at?.index ? at.step : undefined}
-                turn={index === at?.index ? turn : 0}
-                isPassedOver={failed.includes(card.id)}
-                onHeard={onHeard}
-                onBroken={onBroken}
-                lanes={lanes}
-                drawing={pictures?.drawings[card.id]}
-                uses={uses?.get(card.id)}
-                twins={twins.some(({ id }) => id === card.id) ? twins : undefined}
-                openingMotion={pictures?.motion}
-                onClose={close}
-                {...row}
-              />
+          <div key={column[0]?.from} className={isSplit ? "min-w-0" : "contents"}>
+            {column.map(({ title, from, to }) => (
+              <Fragment key={from}>
+                {title !== undefined && (
+                  <h2 id={`${headings}-${from}`} data-slot="word-group" className={groupTitle}>
+                    {title}
+                  </h2>
+                )}
+                <ul
+                  aria-label={title === undefined ? set.title : undefined}
+                  aria-labelledby={title === undefined ? undefined : `${headings}-${from}`}
+                  className={isSplit ? undefined : "contents"}
+                >
+                  {placed.slice(from, to).map(({ card, index }) => (
+                    <WordRow
+                      key={card.id}
+                      card={card}
+                      index={index}
+                      isLast={at === undefined ? card.id === last : index === at.index}
+                      onTap={tap}
+                      step={index === at?.index ? at.step : undefined}
+                      turn={index === at?.index ? turn : 0}
+                      isPassedOver={failed.includes(card.id)}
+                      onHeard={onHeard}
+                      onBroken={onBroken}
+                      lanes={lanes}
+                      drawing={pictures?.drawings[card.id]}
+                      uses={usesOf(card.id)}
+                      hasMeanings={glossesLines(set.id)}
+                      twins={twins.some(({ id }) => id === card.id) ? twins : undefined}
+                      openingMotion={pictures?.motion}
+                      onClose={close}
+                      {...row}
+                    />
+                  ))}
+                </ul>
+              </Fragment>
             ))}
-          </ul>
+          </div>
         ))}
       </div>
     </>
   );
 }
+
+/** The groups of two columns, or of one. A group that goes over the end of the first column is parted there. */
+function columnsOf(groups: readonly WordGroup[], end: number): readonly (readonly WordGroup[])[] {
+  const first = groups.filter(({ from }) => from < end);
+  const second = groups.filter(({ to }) => to > end);
+  return [
+    first.map((group) => ({ ...group, to: Math.min(group.to, end) })),
+    second.map((group) => ({ ...group, from: Math.max(group.from, end) })),
+  ].filter((column) => column.length > 0);
+}
+
+const groupTitle = "px-4 pt-5 pb-1 text-ui-sm font-medium text-muted-foreground first:pt-1";
 
 /** The pictures of a set, once they are here. */
 export function useWordPictures({ set }: SetProps): SetPictures | undefined {

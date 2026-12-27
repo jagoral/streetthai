@@ -52,6 +52,7 @@ export const uses: readonly VerbUse[] = parseStudioPack(frozenActions)
     meaning: ["What do you do?", "I work online", "What did you do before?"][index] ?? "",
     isAnswer: false,
     verbAt: 0,
+    verbLength: 1,
     lines: said,
   }));
 export const withUses: ContentCatalog = {

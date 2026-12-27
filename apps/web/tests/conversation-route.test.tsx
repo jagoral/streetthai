@@ -10,6 +10,7 @@ import {
 import { parseMetDays } from "../src/features/old-lines/met-days.parse.ts";
 import { metDaysKey } from "../src/features/old-lines/met-days.ts";
 import { politeWordKey, startedKey } from "../src/db/learner-voice-store.ts";
+import { asTitle } from "../src/lib/as-title.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { conversationCatalog as content, jobCatalog } from "./conversation-library.ts";
 
@@ -228,7 +229,9 @@ describe("the ways in", () => {
     await expect.element(page.getByRole("status").filter({ hasText: note })).toBeInTheDocument();
     expect(app.address()).toBe("/");
     await page.getByRole("button", { name: /^Next phrase/ }).click();
-    await expect.element(page.getByRole("heading", { name: second?.meaning ?? "" })).toBeVisible();
+    await expect
+      .element(page.getByRole("heading", { name: asTitle(second?.meaning ?? "") }))
+      .toBeVisible();
     expect(page.getByText(note).elements()).toEqual([]);
   });
 

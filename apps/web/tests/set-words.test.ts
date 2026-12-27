@@ -5,11 +5,13 @@ import {
   closingTitle,
   countSetsAndFree,
   countSetWords,
+  groupsOf,
   hasLanes,
   hasVerbUses,
   keepWordWhole,
   letterParts,
   noteParts,
+  rowsInTwoColumns,
   rowLabel,
 } from "../src/features/words/set-words.ts";
 import { swatches } from "../src/features/words/swatches.ts";
@@ -98,6 +100,26 @@ test("the sets that show lines under their words are the ones that have such lin
   expect(withLines.flat()).toEqual(wordSets.map(({ id }) => id).filter(hasVerbUses));
 });
 
+test("the groups of Hobbies hold all its words once, and no group is parted between two columns", async () => {
+  const hobbies = await committedSet("free-time-activities");
+  const groups = groupsOf(hobbies);
+  expect(groups.map(({ title }) => title)).toEqual([
+    "Going out",
+    "Music and films",
+    "Sport",
+    "Games, cooking, books and photos",
+  ]);
+  expect(groups.map(({ from }) => from)).toEqual([0, ...groups.slice(0, -1).map(({ to }) => to)]);
+  expect(groups.at(-1)?.to).toBe(hobbies.words.length);
+  expect(groups.map(({ from }) => from)).toContain(rowsInTwoColumns(hobbies));
+});
+
+test("a set without groups is one group without a name, in two halves", () => {
+  const fruit = setOf("fruits");
+  expect(groupsOf(fruit)).toEqual([{ title: undefined, from: 0, to: 11 }]);
+  expect(rowsInTwoColumns(fruit)).toBe(6);
+});
+
 test("every Thai syllable in the notes of the library has a tone", async () => {
   const { loadLists, loadWordSet } = createContentCatalog("internal", committedLibrary);
   const { wordSets } = await loadLists();
@@ -158,6 +180,13 @@ function joined(letters: Parameters<typeof letterParts>[0]): string {
   return letterParts(letters)
     .map(({ before, letter }) => before + letter)
     .join("");
+}
+
+async function committedSet(id: string) {
+  const { wordSets } = await createContentCatalog("internal", committedLibrary).loadLists();
+  const set = wordSets.find((one) => one.id === id);
+  if (set === undefined) throw new TypeError(`the library has no ${id}`);
+  return set;
 }
 
 function setOf(id: string) {

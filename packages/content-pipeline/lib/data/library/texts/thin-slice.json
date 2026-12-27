@@ -55,13 +55,41 @@
     "meaning": "Can you cook?",
     "line": "ทำ=tam:m=make อาหาร=aa:m-hǎan:r=food เป็น=bpen:m=know_how ไหม=mái:h=or_not? *"
   },
+  "hobby-ask-football": {
+    "meaning": "Do you like playing football?",
+    "line": "ชอบ=chɔ̂ɔp:f=like เตะ=dtè:l=kick บอล=bɔn:m=ball ไหม=mái:h=or_not? *"
+  },
   "hobby-ask-games": {
     "meaning": "Do you like playing games?",
     "line": "ชอบ=chɔ̂ɔp:f=like เล่น=lên:f=play เกม=geem:m=game ไหม=mái:h=or_not? *"
   },
+  "hobby-ask-gym": {
+    "meaning": "Do you ever go to the gym?",
+    "line": "ไป=bpai:m=go ยิม=yim:m=gym บ้าง=bâang:f=now_and_then ไหม=mái:h=or_not? *"
+  },
+  "hobby-ask-hiking": {
+    "meaning": "Do you like hiking?",
+    "line": "ชอบ=chɔ̂ɔp:f=like เดิน=dəən:m=walk ป่า=bpàa:l=forest ไหม=mái:h=or_not? *"
+  },
   "hobby-ask-markets": {
     "meaning": "Do you like walking around markets?",
     "line": "ชอบ=chɔ̂ɔp:f=like เดิน=dəən:m=walk ตลาด=dtà:l-làat:l=market ไหม=mái:h=or_not? *"
+  },
+  "hobby-ask-muay-thai": {
+    "meaning": "Do you like doing Muay Thai?",
+    "line": "ชอบ=chɔ̂ɔp:f=like ต่อย=dtɔ̀i:l=punch มวย=muai:m=boxing ไหม=mái:h=or_not? *"
+  },
+  "hobby-ask-photos": {
+    "meaning": "Do you like taking photos?",
+    "line": "ชอบ=chɔ̂ɔp:f=like ถ่าย=tàai:l=take รูป=rûup:f=photo ไหม=mái:h=or_not? *"
+  },
+  "hobby-ask-reading": {
+    "meaning": "Do you like reading?",
+    "line": "ชอบ=chɔ̂ɔp:f=like อ่าน=àan:l=read หนังสือ=nǎng:r-sʉ̌ʉ:r=book ไหม=mái:h=or_not? *"
+  },
+  "hobby-ask-running": {
+    "meaning": "Do you like running?",
+    "line": "ชอบ=chɔ̂ɔp:f=like วิ่ง=wîng:f=run ไหม=mái:h=or_not? *"
   },
   "hobby-ask-sea": {
     "meaning": "Do you like going to the sea?",
@@ -70,6 +98,10 @@
   "hobby-ask-series": {
     "meaning": "Do you like watching series?",
     "line": "ชอบ=chɔ̂ɔp:f=like ดู=duu:m=watch ซีรีส์=sii:m-rîi:f=series ไหม=mái:h=or_not? *"
+  },
+  "hobby-ask-singing": {
+    "meaning": "Do you like singing?",
+    "line": "ชอบ=chɔ̂ɔp:f=like ร้อง=rɔ́ɔng:h=sing เพลง=pleeng:m=song ไหม=mái:h=or_not? *"
   },
   "hobby-ask-travel": {
     "meaning": "Do you like going on trips?",
@@ -82,6 +114,10 @@
   "hobby-ask-watch-muay-thai": {
     "meaning": "Do you like watching Muay Thai?",
     "line": "ชอบ=chɔ̂ɔp:f=like ดู=duu:m=watch มวย=muai:m=boxing ไหม=mái:h=or_not? *"
+  },
+  "hobby-ask-yoga": {
+    "meaning": "Do you like doing yoga?",
+    "line": "ชอบ=chɔ̂ɔp:f=like เล่น=lên:f=play โยคะ=yoo:m-ká:h=yoga ไหม=mái:h=or_not? *"
   },
   "hobby-like-cafes": {
     "meaning": "I like going to cafés.",

@@ -38,15 +38,28 @@
       the property tests of packages/progress.
     - A fact counts as learned once its write is on disk.
     - The question is answered truthfully.
-    - A loss of localStorage is remembered until the question is answered, and a sign-in that cannot read the
-      database treats its area as one that somebody may have used.
-      The code does not do this yet, and hasExchange must stay off until it does.
+    - A loss of localStorage is remembered until the question is answered, and phrases that are left are
+      never the ones of whoever signs in next. In the code this is noteStorage in
+      apps/web/src/lib/area.ts, lookForLeft in apps/web/src/sync/older-saves.ts, and lookForLeft in enterArea.
+    - A tab can stay open during a loss. It is in stale until it loads anew, and writes nothing: check, whileKept
+      and followArea in apps/web/src/lib/area.ts. A write to the database that had begun before the loss still
+      lands there. In the code the look waits one second for it. The model lets it land before the loss instead, so
+      it does not show what a slower one does; ADR-0008 states it.
+    - A person who signed in before a release could ask is given an area of their own first: partFromUnsure in
+      apps/web/src/lib/area-owners.ts. The model has no releases, so only tests hold that.
     - Signing in holds one lock, so two sign-ins never interleave. All else runs beside it.
     - Moving the facts of a "yes" is one step here. The code copies them before it clears them. After a crash in
       between a copy is left, and the question comes once more.
-    - The browser drops localStorage as a whole: the pointer, the owners and the sessions, but not the databases. An area other than the first one cannot be found again
-      after that, and what only it held is gone. So is what the first area held in localStorage alone; the
-      model keeps it, because more facts can only do more harm.
+    - The browser drops localStorage as a whole: the pointer, the owners and the sessions, but not the databases. The
+      app finds the databases of later areas by their names, and marks them as areas of nobody: findLaterAreas in
+      apps/web/src/sync/older-saves.ts. A browser that cannot list its databases does not find them; the model has
+      only browsers that can. What localStorage alone held is gone. The model keeps it, because more facts can only do
+      more harm.
+    - After a loss that left nothing in the first area, the browser counts as new: what a guest learns there then
+      goes to whoever signs in first. So signedOut begins again, although a later area can show that somebody signed out.
+    - A sign-in that cannot read the database keeps the person in the area, and nothing is sent from it. At the next
+      start with a readable database they get an area of their own before a page sees it: partBeforeUse. The model
+      goes there at once.
     - Whoever learns while the session of another person has ended learns for that other person. The model
       does not know who it really was, so it cannot show that cost. ADR-0008 states it.
     - The server knows who asks: a token of one account never writes into another one.
@@ -63,6 +76,8 @@ Rules == {
   "what nobody claimed is joined only after a yes",
   "signing out opens an empty area",
   "storage that was lost in part is asked about",
+  "a tab that stayed open during a loss writes nothing",
+  "after a loss the databases of later areas are looked for",
   "an area is deleted only when all of it was sent",
   "an area is deleted only when no tab holds it",
   "only an area with an owner can be removed",
@@ -99,6 +114,7 @@ VARIABLES
   old,       \* the facts from before the last sign-out
   removed,   \* the areas that somebody removed with a confirmed tap; they go without the question what was sent
   givenUp,   \* the facts that went with such a tap
+  stale,     \* the tabs that stayed open while localStorage was lost
   signedOut, \* somebody has signed out in this browser, as far as it can know
   signIns, crashes, lostKeys
 
@@ -106,7 +122,7 @@ browser == <<current, made, exists, owner, session, isFirst>>
 contents == <<facts, sent>>
 removal == <<removed, givenUp>>
 truth == <<account, learned, mayGo, needsYes, old, signedOut, removal>>
-counts == <<signIns, crashes, lostKeys>>
+counts == <<signIns, crashes, lostKeys, stale>>
 vars == <<browser, contents, tabArea, writing, request, signIn, truth, counts>>
 
 \* Where a tab writes. Without names of their own all areas share one place.
@@ -126,7 +142,7 @@ Init ==
   /\ learned = {}
   /\ mayGo = [f \in Facts |-> NOBODY] /\ needsYes = {} /\ old = {} /\ signedOut = FALSE
   /\ removed = {} /\ givenUp = {}
-  /\ signIns = 0 /\ crashes = 0 /\ lostKeys = 0
+  /\ signIns = 0 /\ crashes = 0 /\ lostKeys = 0 /\ stale = {}
 
 ----------------------------------------------------------------------------
 
@@ -136,7 +152,8 @@ Learn(t) ==
   LET a == tabArea[t] IN
   /\ writing[t] = NoWrite /\ signIn[t] = NoSignIn
   /\ \E f \in Facts :
-       /\ f \notin learned /\ \A u \in TABS : writing[u].fact # f
+       /\ f \notin learned /\ \A u \in TABS : writing[u].fact # f /\ f \notin request[u].facts
+       /\ \A x \in ACCOUNTS : f \notin account[x]
        /\ \A g \in 1..(f - 1) : g \in learned \/ \E u \in TABS : writing[u].fact = g
        /\ writing' = [writing EXCEPT ![t] =
             [fact |-> f, area |-> a, wasFree |-> owner[a] = NOBODY]]
@@ -144,10 +161,13 @@ Learn(t) ==
        /\ needsYes' = IF session[a] = NOBODY /\ owner[a] = NOBODY /\ signedOut THEN needsYes \cup {f} ELSE needsYes \ {f}
   /\ UNCHANGED <<browser, contents, tabArea, request, signIn, account, learned, old, signedOut, removal, counts>>
 
+\* What a tab does that notices that the storage it opened is gone.
+IsKept(t) == Has("a tab that stayed open during a loss writes nothing") => t \notin stale
+
 \* The write reaches the disk, whatever happened meanwhile. A guest who taps while somebody signs in counts
 \* as that somebody.
 Write(t) ==
-  /\ writing[t] # NoWrite
+  /\ writing[t] # NoWrite /\ IsKept(t)
   /\ LET w == writing[t]
          place == PlaceOf(w.area) IN
      /\ facts' = IF place \in exists THEN [facts EXCEPT ![place] = @ \cup {w.fact}] ELSE facts
@@ -157,16 +177,20 @@ Write(t) ==
   /\ writing' = [writing EXCEPT ![t] = NoWrite]
   /\ UNCHANGED <<browser, sent, tabArea, request, signIn, account, needsYes, old, signedOut, removed, counts>>
 
-\* A tab whose area is no longer current loads the current one.
+\* A tab whose area is no longer current loads the current one, and so does one that lost its storage. What that
+\* one had not written is gone with it.
 Load(t) ==
-  /\ tabArea[t] # current /\ writing[t] = NoWrite /\ signIn[t] = NoSignIn
+  /\ (tabArea[t] # current /\ writing[t] = NoWrite) \/ t \in stale
+  /\ signIn[t] = NoSignIn
   /\ tabArea' = [tabArea EXCEPT ![t] = current]
+  /\ writing' = [writing EXCEPT ![t] = NoWrite]
   /\ request' = [request EXCEPT ![t] = NoRequest]
-  /\ UNCHANGED <<browser, contents, writing, signIn, truth, counts>>
+  /\ stale' = stale \ {t}
+  /\ UNCHANGED <<browser, contents, signIn, truth, signIns, crashes, lostKeys>>
 
 Send(t) ==
   LET a == tabArea[t] IN
-  /\ request[t] = NoRequest /\ a \in exists /\ session[a] # NOBODY
+  /\ request[t] = NoRequest /\ a \in exists /\ session[a] # NOBODY /\ IsKept(t)
   /\ request' = [request EXCEPT ![t] = [who |-> session[a], area |-> a, facts |-> facts[a], asked |-> facts[a], isBack |-> FALSE]]
   /\ UNCHANGED <<browser, contents, tabArea, writing, signIn, truth, counts>>
 
@@ -180,7 +204,7 @@ Apply(t) ==
 Receive(t) ==
   LET r == request[t]
       place == PlaceOf(r.area) IN
-  /\ r # NoRequest /\ r.isBack
+  /\ r # NoRequest /\ r.isBack /\ IsKept(t)
   /\ facts' = IF place \in exists THEN [facts EXCEPT ![place] = @ \cup r.facts] ELSE facts
   /\ sent' = IF place \in exists THEN [sent EXCEPT ![place] = @ \cup r.facts] ELSE sent
   /\ request' = [request EXCEPT ![t] = NoRequest]
@@ -195,7 +219,7 @@ StartSignIn(t) ==
   /\ \E x \in ACCOUNTS :
        signIn' = [signIn EXCEPT ![t] = [who |-> x, saw |-> owner[current], target |-> 0]]
   /\ signIns' = signIns + 1
-  /\ UNCHANGED <<browser, contents, tabArea, writing, request, truth, crashes, lostKeys>>
+  /\ UNCHANGED <<browser, contents, tabArea, writing, request, truth, crashes, lostKeys, stale>>
 
 LockIsFree == \A t \in TABS : signIn[t].target = 0
 
@@ -229,7 +253,7 @@ Unclaimed(a) == IF owner[a] = NOBODY THEN facts[a] ELSE {}
 \* "Is this yours?" and a truthful yes, at any time while somebody is signed in. No answer changes nothing.
 Claim(t) ==
   LET x == session[current] IN
-  /\ tabArea[t] = current /\ x # NOBODY /\ LockIsFree
+  /\ tabArea[t] = current /\ x # NOBODY /\ LockIsFree /\ IsKept(t)
   /\ \E a \in exists \ {current} :
        /\ Unclaimed(a) # {} /\ \A f \in Unclaimed(a) : mayGo[f] \in {NOBODY, x}
        /\ facts' = [b \in Areas |->
@@ -257,7 +281,7 @@ FinishSignIn(t) ==
 SignOut(t) ==
   LET free == {a \in exists : owner[a] = NOBODY}
       next == IF free # {} /\ ~Has("signing out opens an empty area") THEN CHOOSE a \in free : TRUE ELSE made + 1 IN
-  /\ tabArea[t] = current /\ session[current] # NOBODY /\ LockIsFree /\ next \in Areas
+  /\ tabArea[t] = current /\ session[current] # NOBODY /\ LockIsFree /\ next \in Areas /\ IsKept(t)
   /\ signedOut' = TRUE
   /\ old' = learned
   /\ session' = [session EXCEPT ![current] = NOBODY]
@@ -271,7 +295,7 @@ SignOut(t) ==
 Remove(t) ==
   LET a == current
       next == made + 1 IN
-  /\ tabArea[t] = a /\ session[a] = NOBODY /\ LockIsFree /\ next \in Areas
+  /\ tabArea[t] = a /\ session[a] = NOBODY /\ LockIsFree /\ next \in Areas /\ IsKept(t)
   /\ Has("only an area with an owner can be removed") => owner[a] # NOBODY
   /\ Cardinality(removed) < MAX_REMOVALS
   /\ removed' = removed \cup {a}
@@ -304,28 +328,27 @@ Crash(t) ==
   /\ writing' = [writing EXCEPT ![t] = NoWrite]
   /\ request' = [request EXCEPT ![t] = NoRequest]
   /\ signIn' = [signIn EXCEPT ![t] = NoSignIn]
+  /\ stale' = stale \ {t}
   /\ UNCHANGED <<browser, contents, truth, signIns, lostKeys>>
 
-\* The browser drops localStorage. Without a pointer the first area is the current one.
+\* The browser drops localStorage. Without a pointer the first area is the current one. The tabs stay open, and
+\* remember their area and what they were about to write. A sign-in that was on its way begins again.
 LoseKeys ==
   /\ lostKeys < MAX_LOST_KEYS
   /\ lostKeys' = lostKeys + 1
   /\ current' = 1
-  /\ exists' = {1}
+  /\ exists' = IF Has("after a loss the databases of later areas are looked for") THEN exists \cup {1} ELSE {1}
   /\ old' = {}
   /\ signedOut' = (facts[1] # {})
   /\ isFirst' = [isFirst EXCEPT ![1] = facts[1] = {} \/ ~Has("storage that was lost in part is asked about")]
   /\ owner' = [a \in Areas |-> NOBODY]
   /\ session' = [a \in Areas |-> NOBODY]
-  /\ facts' = [a \in Areas |-> IF a = 1 THEN facts[1] ELSE {}]
+  /\ facts' = [a \in Areas |-> IF a \in exists' THEN facts[a] ELSE {}]
   /\ sent' = [a \in Areas |-> {}]
-  /\ tabArea' = [t \in TABS |-> 1]
-  /\ writing' = [t \in TABS |-> NoWrite]
-  /\ request' = [t \in TABS |-> NoRequest]
+  /\ stale' = TABS
   /\ signIn' = [t \in TABS |-> NoSignIn]
-  /\ learned' = {f \in learned : f \in facts[1] \/ \E x \in ACCOUNTS : f \in account[x]}
-  /\ removed' = {} /\ givenUp' = givenUp \cap learned'
-  /\ UNCHANGED <<made, account, mayGo, needsYes, signIns, crashes>>
+  /\ removed' = {}
+  /\ UNCHANGED <<made, tabArea, writing, request, account, learned, givenUp, mayGo, needsYes, signIns, crashes>>
 
 Next ==
   \/ \E t \in TABS :

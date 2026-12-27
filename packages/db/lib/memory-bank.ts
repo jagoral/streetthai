@@ -209,7 +209,8 @@ function createMemoryBank(stored: RxCollection<SavedPhrase>, name: string): Memo
 /** The status of a write that lost to another one, as from a second tab. */
 const conflict = 409;
 
-function closedMemoryBank(reason: unknown): MemoryBank {
+/** A Memory Bank that shows nothing and refuses each write. Everything else in the database stays open. */
+export function closedMemoryBank(reason: unknown): MemoryBank {
   const refuse = () => Promise.reject(new MemoryBankClosedError(reason));
   return {
     preload: () => Promise.resolve(),

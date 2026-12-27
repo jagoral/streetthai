@@ -46,8 +46,8 @@ export interface DayEnd {
 }
 
 /**
- * Keeps on this device on how many days the Learner has met each line, so that old ones can come back. It never
- * leaves the device. `oldLines` reads it. Injected from the composition root (`router.tsx`) through the router
+ * Keeps on this device on how many days the Learner has met each line, so that old ones can come back. What of it goes
+ * to the account of a Learner is decided in `sync/area-stores.ts`. `oldLines` reads it. Injected from the composition root (`router.tsx`) through the router
  * context key `metDays`.
  */
 export interface MetDaysStore {

@@ -1,3 +1,5 @@
+import type { InTurn } from "./in-turn.ts";
+
 /** The part of `localStorage` that an area has for itself. */
 export type AreaStorage = Pick<Storage, "getItem" | "setItem" | "removeItem" | "key" | "length">;
 
@@ -6,11 +8,13 @@ export type AreaStorage = Pick<Storage, "getItem" | "setItem" | "removeItem" | "
  * area has the names from before there were areas. ADR-0008 has the rules.
  */
 export interface Area {
-  /** Throws, as `localStorage` does, when the browser blocks storage. */
+  /** Throws when the browser blocks storage, as `localStorage` does, and a `StorageLostError` after a loss. */
   readonly openStorage: () => AreaStorage;
   readonly databaseName: () => string;
   /** What stands in front of its keys. Throws when the browser blocks storage. */
   readonly prefix: () => string;
+  /** Whether the browser has dropped `localStorage` since this tab opened it. */
+  readonly isLost: () => boolean;
 }
 
 /** Holds what stands in front of each key of the current area, such as `area-1f0c:`. The first one has none. */
@@ -23,19 +27,132 @@ export const ownerKey = "streetthai.owner.v1";
 export const removedKey = "streetthai.removed.v1";
 
 /**
- * The area that is the current one when this tab first asks. The tab stays in it until it loads anew, so what
- * it still remembers of one owner never reaches the area of the next.
+ * Stands in front of a random name, and the key says that this is still the same storage. A browser that drops
+ * `localStorage` drops it too, so a tab that knew it notices. Two tabs that start at once can each write one. Neither
+ * replaces the other, or that would look like a loss.
  */
-export function createArea(openAll: () => AreaStorage): Area {
+export const storageKey = "streetthai.storage.v1:";
+
+/** Stands on the device until somebody has looked for databases of later areas that a loss left without keys. */
+export const laterAreasKey = "streetthai.look-around.v1";
+
+/**
+ * Stands in an area when its database may hold phrases from before a loss of `localStorage`: `notLooked` until
+ * the app has looked, and `leftFound` once it found some. Then only a "yes" brings them into an account. A later area gets it when the loss took everything that led to it.
+ */
+export const unsureKey = "streetthai.unsure.v1";
+export const notLooked = "not looked";
+export const leftFound = "found";
+
+/**
+ * Gives the storage its name. One without any key of a person belongs to a new device, or to one that has lost its keys and kept
+ * its database, and nothing else tells the two apart. Call it before anything else reads or writes a key.
+ */
+export function noteStorage(openAll: () => AreaStorage, newName: () => string): void {
+  try {
+    const all = openAll();
+    if (nameIn(all) !== null) return;
+    if (keysOf(all).some(isOfFirstArea)) all.setItem(storageKey + newName(), "1");
+    else beginStorage(all, notLooked, newName);
+  } catch {
+    return;
+  }
+}
+
+/** Marks a storage in which nothing is left. The name comes last, so that a stop in between begins again. */
+export function beginStorage(all: AreaStorage, unsure: string, newName: () => string): void {
+  all.setItem(laterAreasKey, "1");
+  all.setItem(unsureKey, unsure);
+  all.setItem(storageKey + newName(), "1");
+}
+
+/**
+ * Whether the first area has an owner although it holds phrases from before a loss. One that its owner has removed is
+ * left alone: that was a confirmed tap.
+ */
+export function isLeftOwned(all: AreaStorage): boolean {
+  return (
+    all.getItem(unsureKey) === leftFound &&
+    all.getItem(ownerKey) !== null &&
+    all.getItem(removedKey) === null
+  );
+}
+
+/** The key with the name of this storage, or `null` when it has none. */
+export function nameIn(all: AreaStorage): string | null {
+  return keysOf(all).find((key) => key.startsWith(storageKey)) ?? null;
+}
+
+export function keysOf(all: AreaStorage): readonly string[] {
+  return Array.from({ length: all.length }, (_, index) => all.key(index) ?? "");
+}
+
+/** The keys of the first area have nothing in front, like those that belong to the device. */
+export function isOfFirstArea(key: string): boolean {
+  return key.startsWith("streetthai.") && !key.startsWith(storageKey) && !ofTheDevice.has(key);
+}
+
+/** What stays on the device, whoever uses it: the pointer, and the settings that the router opens for the device. */
+const ofTheDevice: ReadonlySet<string> = new Set([
+  areaKey,
+  laterAreasKey,
+  "streetthai.click-sounds.v1",
+  "streetthai.english-first.v1",
+  "streetthai.numbers-first.v1",
+  "streetthai.word-by-word.v1",
+]);
+
+/** The browser has dropped `localStorage` while this tab was open. */
+export class StorageLostError extends Error {
+  constructor() {
+    super("The storage that this tab opened is gone");
+    this.name = "StorageLostError";
+  }
+}
+
+/**
+ * The area that is the current one when this tab first asks. The tab stays in it until it loads anew, so what
+ * it still remembers of one owner never reaches the area of the next. After a loss of the storage nothing tells any
+ * more whose memory this is, so the tab writes nothing, and calls `onLost`, which must load the app anew.
+ */
+export function createArea(openAll: () => AreaStorage, onLost: () => void = () => {}): Area {
   let known: string | undefined;
-  const prefixIn = (all: AreaStorage) => (known ??= all.getItem(areaKey) ?? "");
+  let name: string | null = null;
+  let isTold = false;
+
+  function prefixIn(all: AreaStorage): string {
+    if (known === undefined) {
+      name = nameIn(all);
+      known = all.getItem(areaKey) ?? "";
+    }
+    return known;
+  }
+
+  const isGone = (all: AreaStorage) => name !== null && all.getItem(name) === null;
+
+  function check(all: AreaStorage): void {
+    if (!isGone(all)) return;
+    if (!isTold) onLost();
+    isTold = true;
+    throw new StorageLostError();
+  }
 
   return {
     prefix: () => prefixIn(openAll()),
     openStorage() {
       const all = openAll();
       const prefix = prefixIn(all);
-      return prefix === "" ? all : storageBehind(all, prefix);
+      check(all);
+      return name === null && prefix === "" ? all : storageBehind(all, prefix, () => check(all));
+    },
+    isLost() {
+      try {
+        const all = openAll();
+        prefixIn(all);
+        return isGone(all);
+      } catch {
+        return false;
+      }
     },
     databaseName() {
       try {
@@ -59,7 +176,19 @@ export function nameOwner(area: Area, learnerId: string | undefined): void {
   }
 }
 
-/** Loads the app anew when another tab has made another area the current one, also after the browser's Back. */
+/** Lets a turn begin only while the storage of this tab is there, because the database has no owner without it. */
+export function whileKept(area: Pick<Area, "isLost">, inTurn: InTurn): InTurn {
+  return (work) =>
+    inTurn(async () => {
+      if (area.isLost()) throw new StorageLostError();
+      await work();
+    });
+}
+
+/**
+ * Loads the app anew when another tab has made another area the current one, or when the storage was lost. It looks
+ * when another tab writes, and when somebody comes back to this one, also with the browser's Back.
+ */
 export function followArea(
   tab: Pick<Window, "addEventListener">,
   area: Area,
@@ -68,14 +197,15 @@ export function followArea(
 ): void {
   const check = () => {
     try {
-      if ((openAll().getItem(areaKey) ?? "") !== area.prefix()) loadAnew();
+      if (area.isLost() || (openAll().getItem(areaKey) ?? "") !== area.prefix()) loadAnew();
     } catch {
       return;
     }
   };
   tab.addEventListener("storage", ({ key }) => {
-    if (key === areaKey || key === null) check();
+    if (key === areaKey || key === null || key.startsWith(storageKey)) check();
   });
+  tab.addEventListener("focus", check);
   tab.addEventListener("pageshow", ({ persisted }) => {
     if (persisted) check();
   });
@@ -91,12 +221,22 @@ export function databaseBehind(prefix: string): string {
   return `streetthai${prefix.replace(/^(.+):$/, "-$1")}`;
 }
 
-/** The storage of the area with this prefix. */
-export function storageBehind(all: AreaStorage, prefix: string): AreaStorage {
+/** The storage of the area with this prefix. `beforeWrite` may throw. */
+export function storageBehind(
+  all: AreaStorage,
+  prefix: string,
+  beforeWrite: () => void = () => {},
+): AreaStorage {
   return {
     getItem: (key) => all.getItem(prefix + key),
-    setItem: (key, value) => all.setItem(prefix + key, value),
-    removeItem: (key) => all.removeItem(prefix + key),
+    setItem(key, value) {
+      beforeWrite();
+      all.setItem(prefix + key, value);
+    },
+    removeItem(key) {
+      beforeWrite();
+      all.removeItem(prefix + key);
+    },
     key(index) {
       const key = all.key(index);
       return key?.startsWith(prefix) === true ? key.slice(prefix.length) : null;

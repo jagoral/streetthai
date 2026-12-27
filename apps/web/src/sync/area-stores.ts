@@ -16,6 +16,8 @@ import {
 } from "@streetthai/progress";
 import type { SettingStorage } from "../audio/click-sounds-setting.ts";
 import { politeWordKey } from "../db/learner-voice-store.ts";
+import { parseMissed } from "../features/answer-drill/missed-store.parse.ts";
+import { missedKey, type Missed } from "../features/answer-drill/missed-store.ts";
 import { talkedKey } from "../features/conversation/conversation-store.ts";
 import { parseMetDays } from "../features/old-lines/met-days.parse.ts";
 import { metDaysKey, type MetDays, type MetRecord } from "../features/old-lines/met-days.ts";
@@ -42,6 +44,7 @@ export function readFacts(
     ...(storage.getItem(soundsMarkKey) === null ? [] : [markOf("sounds")]),
     ...((storage.getItem(talkedKey) ?? "") === "" ? [] : [markOf("conversation")]),
     ...politeWordFact(storage.getItem(politeWordKey)),
+    ...answerFacts(parseMissed(storage.getItem(missedKey)), record),
   ];
 }
 
@@ -55,6 +58,7 @@ export function writeStores(storage: SettingStorage, record: DeviceRecord, today
     places: storage.getItem(placesKey),
     days: storage.getItem(metDaysKey),
     word: storage.getItem(politeWordKey),
+    answers: storage.getItem(missedKey),
   };
   const places = placesWith(parsePlaces(before.places) ?? noPlaces, record);
   put(storage, placesKey, before.places, hasPlaces(places) ? places : undefined);
@@ -66,6 +70,8 @@ export function writeStores(storage: SettingStorage, record: DeviceRecord, today
   if (record.entries.has("mark:conversation") && (storage.getItem(talkedKey) ?? "") === "") {
     storage.setItem(talkedKey, "done");
   }
+  const answers = answersWith(parseMissed(before.answers), record);
+  put(storage, missedKey, before.answers, answers);
   const word = record.entries.get("choice:polite-word");
   if (word?.kind === "choice" && isPoliteWord(word.value) && wordIn(before.word) !== word.value) {
     storage.setItem(politeWordKey, `${word.value}*`);
@@ -171,26 +177,71 @@ function dayFacts(
   today: string,
 ): readonly DeviceFact[] {
   const forgotten = new Set(missed.map((id) => currentPhraseId(id)).filter(mayGo));
-  const once = [...record.entries.values()].flatMap((entry) =>
-    entry.kind === "choice" && entry.id.startsWith(forgottenPrefix) && entry.value === "yes"
-      ? entry.id.slice(forgottenPrefix.length)
-      : [],
-  );
   return [
     ...[...lines].flatMap(([kept, met]) => {
       const id = currentPhraseId(kept);
       return mayGo(id) ? lineFact(id, met, record, today) : [];
     }),
     ...(offer === undefined ? [] : [offerFact(offer, record, mayGo)]),
-    ...[...new Set([...once, ...forgotten])].map((id): DeviceFact => ({
-      kind: "choice",
-      id: `${forgottenPrefix}${id}`,
-      value: forgotten.has(id) ? "yes" : "no",
-    })),
+    ...yesOrNo(forgottenPrefix, forgotten, record),
   ];
 }
 
 const forgottenPrefix = "forgotten:";
+const answerPrefix = "misheard:";
+
+/** Things that are true until they are not: "yes" for what is here, and "no" for what the record had here before. */
+function yesOrNo(
+  prefix: string,
+  here: ReadonlySet<string>,
+  record: DeviceRecord,
+): readonly DeviceFact[] {
+  return [...new Set([...withYes(prefix, record), ...here])].map((id) => ({
+    kind: "choice",
+    id: `${prefix}${id}`,
+    value: here.has(id) ? "yes" : "no",
+  }));
+}
+
+function withYes(prefix: string, { entries }: DeviceRecord): readonly string[] {
+  return [...entries.values()].flatMap((entry) =>
+    entry.kind === "choice" && entry.id.startsWith(prefix) && entry.value === "yes"
+      ? entry.id.slice(prefix.length)
+      : [],
+  );
+}
+
+/** The missed answers. One is named by its phrase and its meaning, because a phrase may have two. */
+function answerFacts(missed: Missed | undefined, record: DeviceRecord): readonly DeviceFact[] {
+  if (missed === undefined) return [];
+  const names = missed.map(([id, meaning]) => nameOfAnswer(currentPhraseId(id), meaning));
+  return yesOrNo(answerPrefix, new Set(names.filter(fits)), record);
+}
+
+function nameOfAnswer(id: string, meaning: string): string {
+  return `${id}:${meaning}`;
+}
+
+/** The account takes no longer name. An answer with one stays on this device. */
+const longestName = 100;
+
+function fits(name: string): boolean {
+  return answerPrefix.length + name.length <= longestName;
+}
+
+function answersWith(kept: Missed | undefined, record: DeviceRecord): Missed | undefined {
+  const stayed = (kept ?? []).filter(([id, meaning]) => {
+    const name = `choice:${answerPrefix}${nameOfAnswer(currentPhraseId(id), meaning)}`;
+    const entry = record.entries.get(name);
+    return entry?.kind !== "choice" || entry.value !== "no";
+  });
+  const has = new Set(stayed.map(([id, meaning]) => nameOfAnswer(currentPhraseId(id), meaning)));
+  const added = withYes(answerPrefix, record).flatMap((name) => {
+    const [id = "", ...meaning] = name.split(":");
+    return has.has(name) ? [] : [[id, meaning.join(":")] as const];
+  });
+  return kept === undefined && added.length === 0 ? undefined : [...stayed, ...added];
+}
 
 /** A line that was counted before the record began brings its count along, once. After that only its days count. */
 function lineFact(
@@ -293,9 +344,10 @@ function withMark(
 
 function daysWith(
   kept: MetRecord | undefined,
-  { entries }: DeviceRecord,
+  record: DeviceRecord,
   today: string,
 ): MetRecord | undefined {
+  const { entries } = record;
   const lines = new Map(kept?.lines);
   const seen = new Set([kept?.last, kept?.before]);
   const keptIds = new Map([...lines.keys()].map((id) => [currentPhraseId(id), id]));
@@ -317,7 +369,7 @@ function daysWith(
     .toReversed();
   if (last === undefined) return kept;
   const offer = offerWith(kept?.offer, entries.get("offer"));
-  const missed = missedWith(kept?.missed, entries);
+  const missed = missedWith(kept?.missed, record);
   return {
     last,
     ...(before !== undefined && { before }),
@@ -358,22 +410,15 @@ function metDaysOf({ days, before }: LineEntry): MetDays | undefined {
   return { days: Math.max(1, count), last };
 }
 
-function missedWith(
-  kept: readonly string[] = [],
-  entries: DeviceRecord["entries"],
-): readonly string[] {
+function missedWith(kept: readonly string[] = [], record: DeviceRecord): readonly string[] {
+  const { entries } = record;
   const valueOf = (id: string) => {
     const entry = entries.get(`choice:${forgottenPrefix}${currentPhraseId(id)}`);
     return entry?.kind === "choice" ? entry.value : undefined;
   };
   const stayed = kept.filter((id) => valueOf(id) !== "no");
   const has = new Set(stayed.map((id) => currentPhraseId(id)));
-  const added = [...entries.values()].flatMap((entry) => {
-    if (entry.kind !== "choice" || !entry.id.startsWith(forgottenPrefix)) return [];
-    const id = entry.id.slice(forgottenPrefix.length);
-    return entry.value === "yes" && !has.has(id) ? id : [];
-  });
-  return [...stayed, ...added];
+  return [...stayed, ...withYes(forgottenPrefix, record).filter((id) => !has.has(id))];
 }
 
 /** Writes only what is new, so that a store that has nothing to learn is not touched. */

@@ -66,9 +66,9 @@ test("the Back button of the browser returns to the row, also after the arrows w
 test("a click in the list of the same Topic leaves the focus in the list", async () => {
   await mountApp("/phrases/delicious", { content });
   await anyRow.click();
-  await expect.element(heading("I'll take it to go, please.")).toBeVisible();
+  await expect.element(heading("I'll take it to go, please")).toBeVisible();
   await userEvent.keyboard("{ArrowDown}");
-  await expect.element(heading("It was really delicious.")).toBeVisible();
+  await expect.element(heading("It was really delicious")).toBeVisible();
   await expect.element(anyRow).toBeVisible();
   await expect.element(link("It was really delicious, open")).toHaveFocus();
 });
@@ -121,7 +121,7 @@ test("after the way back, a reply and the line again leave the focus where the L
   await userEvent.keyboard("{Escape}");
   await expect.element(open).toHaveFocus();
   await userEvent.keyboard("1");
-  await expect.element(heading("One hundred baht.")).toBeVisible();
+  await expect.element(heading("One hundred baht")).toBeVisible();
   await userEvent.keyboard("1");
   await expect.element(open).toBeVisible();
   await expect.element(page.getByRole("button", { name: /^Play: / })).toHaveFocus();
@@ -134,7 +134,7 @@ test("after the way back, Down and Up in the list bring the phrase back without 
   await userEvent.keyboard("{Escape}");
   await expect.element(open).toHaveFocus();
   await userEvent.keyboard("{ArrowDown}");
-  await expect.element(heading("I'll take it to go, please.")).toBeVisible();
+  await expect.element(heading("I'll take it to go, please")).toBeVisible();
   await userEvent.keyboard("{ArrowUp}");
   await expect.element(open).toBeVisible();
   await expect.element(link("How much is this?, open")).toHaveFocus();
@@ -196,7 +196,7 @@ test("in a low window the row beside the title moves nothing", async () => {
   await expect.element(anyRow).toBeVisible();
   const { top } = wordsBox();
   await router.navigate({ href: "/phrases/pay-cash" });
-  await expect.element(heading("I'll pay in cash.")).toBeVisible();
+  await expect.element(heading("I'll pay in cash")).toBeVisible();
   expect(wordsBox().top).toBe(top);
 });
 
@@ -233,7 +233,7 @@ test.each([
   await focus(open);
   const { top } = wordsBox();
   await userEvent.keyboard("1");
-  await expect.element(heading("One hundred baht.")).toBeVisible();
+  await expect.element(heading("One hundred baht")).toBeVisible();
   await expect.element(anyRow).not.toBeInTheDocument();
   expect(wordsBox().top).toBe(top);
   await expect.element(page.getByRole("button", { name: /^Play: / })).toHaveFocus();
@@ -262,7 +262,7 @@ test.each([true, false])("dark is %s: the row can be read", async (dark) => {
 
 test("a phrase without a fuller version has no row", async () => {
   await mountApp("/phrases/pay-cash", { content });
-  await expect.element(heading("I'll pay in cash.")).toBeVisible();
+  await expect.element(heading("I'll pay in cash")).toBeVisible();
   await expect.element(anyRow).not.toBeInTheDocument();
 });
 

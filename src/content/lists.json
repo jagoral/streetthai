@@ -1800,6 +1800,11 @@
           "meaning": "watch a series"
         },
         {
+          "id": "word-sing",
+          "status": "generated",
+          "meaning": "sing"
+        },
+        {
           "id": "word-football",
           "status": "generated",
           "meaning": "play football"
@@ -1863,11 +1868,6 @@
           "id": "word-taking-photos",
           "status": "generated",
           "meaning": "take photos"
-        },
-        {
-          "id": "word-sing",
-          "status": "generated",
-          "meaning": "sing"
         }
       ]
     },

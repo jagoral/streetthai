@@ -607,7 +607,7 @@ function freeTopicPhrases(): readonly PhraseSummary[] {
 }
 
 function phrase(meaning: string) {
-  return page.getByRole("heading", { level: 2, name: meaning });
+  return page.getByRole("heading", { level: 2, name: asTitle(meaning), exact: true });
 }
 
 function play(meaning: string) {

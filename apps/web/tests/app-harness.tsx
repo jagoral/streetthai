@@ -34,6 +34,7 @@ import {
 } from "../src/features/words/moving/moving-pictures.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createListScroll } from "../src/lib/list-scroll.ts";
+import { createOpenWords } from "../src/features/words/open-words.ts";
 import { Route as rootRoute, type RouterContext } from "../src/routes/__root.tsx";
 import { Route as tabsRoute } from "../src/routes/_tabs.tsx";
 import { Route as foodRoute } from "../src/routes/_tabs/food.tsx";
@@ -210,6 +211,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     missedAnswers: createMissedStore(() => localStorage),
     focusReturn: createFocusReturn(),
     listScroll: createListScroll(),
+    openWords: createOpenWords(),
     stage: createStageMemory(),
     soundsMark: createSoundsMark(() => localStorage),
     highPoliteNote: createHighPoliteNote(() => localStorage),

@@ -16,6 +16,7 @@ import { foundInList } from "../saved/list-search.ts";
 import { SavedPane } from "../saved/saved-pane.tsx";
 import type { PhraseSave, SavedHere } from "../saved/use-saved.tsx";
 import { TopicPane, type TopicPaneProps } from "../topics/topic-pane.tsx";
+import { asTitle } from "../../lib/as-title.ts";
 
 export interface PhrasesDesktopProps {
   /** The open phrase, and its Topic. */
@@ -106,7 +107,7 @@ export function PhrasesDesktop({
           {...stage}
         />
       ) : (
-        <WaitingStage title={card.meaning} />
+        <WaitingStage title={asTitle(card.meaning)} />
       )}
     </ListStage>
   );

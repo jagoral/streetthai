@@ -37,11 +37,19 @@ import { createEnglishFirst } from "./features/words/english-first.ts";
 import { movingPictures } from "./features/words/moving/moving-pictures.ts";
 import type { SharedBrowser } from "./lib/area-owners.ts";
 import { hasExchange, hasOwnedAreas } from "./lib/area-switch.ts";
-import { createArea, followArea, nameOwner, type Area } from "./lib/area.ts";
+import {
+  createArea,
+  followArea,
+  nameOwner,
+  noteStorage,
+  whileKept,
+  type Area,
+} from "./lib/area.ts";
 import { changeVersionCalmly, createAsking, createSurroundings } from "./lib/change-version.ts";
 import { createFocusReturn } from "./lib/focus-return.ts";
 import { inTurnAcrossTabs } from "./lib/in-turn.ts";
 import { createListScroll } from "./lib/list-scroll.ts";
+import { createOpenWords } from "./features/words/open-words.ts";
 import { createScreenChange, landScreen } from "./lib/screen-change.ts";
 import { createConnection, stayWithoutSignal } from "./lib/stay-without-signal.ts";
 import { routeTree } from "./routeTree.gen.ts";
@@ -49,6 +57,7 @@ import { focusNewTitles } from "./lib/title-focus.ts";
 import { holdArea } from "./sync/area-hold.ts";
 import { createLazySync, type ProgressSync } from "./sync/lazy-sync.ts";
 import { createStallVisits } from "./features/stall/stall-visits.ts";
+import { createLook, findLaterAreas, lookForLeft, partBeforeUse } from "./sync/older-saves.ts";
 import { createShowNews } from "./sync/show-news.ts";
 import { createStageMemory } from "./stage/stage-memory.ts";
 import type { RouterContext } from "./routes/__root.tsx";
@@ -57,7 +66,11 @@ import type { RouterContext } from "./routes/__root.tsx";
  * Composition root: builds the router and injects every app-wide dependency through its context.
  */
 export function getRouter() {
-  const area = createArea(openDeviceStorage);
+  if (hasOwnedAreas && typeof window !== "undefined") {
+    noteStorage(openDeviceStorage, () => crypto.randomUUID());
+    void findLaterAreas(openDeviceStorage);
+  }
+  const area = createArea(openDeviceStorage, loadAnew);
   const session = createBrowserSessionStore(area.openStorage);
   const clock = createSystemClock();
   const connection = createConnection();
@@ -72,13 +85,23 @@ export function getRouter() {
       return area.databaseName();
     },
     openStorage: area.openStorage,
+    async onOpen({ memoryBank }) {
+      const inSavedTurn = inTurnAcrossTabs("streetthai.saved");
+      const mayUse = await lookForLeft(area, memoryBank, inSavedTurn, clock.sleep);
+      if (hasExchange) await partBeforeUse(createSharedBrowser(area));
+      return mayUse;
+    },
     sleep: clock.sleep,
   });
   let progressSync: ProgressSync | undefined;
   const browser = hasOwnedAreas ? createSharedBrowser(area) : undefined;
   const sharedBrowser =
     browser && hasExchange
-      ? { ...browser, sendLast: async () => progressSync?.sendLast() }
+      ? {
+          ...browser,
+          sendLast: async () => progressSync?.sendLast(),
+          lookForLeft: createLook(db, clock.sleep),
+        }
       : browser;
   const billingApi = createHttpBillingApiClient({
     fetch: (input, init) => fetch(input, init),
@@ -133,7 +156,7 @@ export function getRouter() {
       connection: db,
       clock,
       openStorage: area.openStorage,
-      inTurn: inTurnAcrossTabs("streetthai.saved"),
+      inTurn: whileKept(area, inTurnAcrossTabs("streetthai.saved")),
     }),
     firstSave: createFirstSave(area.openStorage),
     places: createPlaceStore(area.openStorage, metDays),
@@ -141,6 +164,7 @@ export function getRouter() {
     missedAnswers: createMissedStore(area.openStorage),
     focusReturn: createFocusReturn(),
     listScroll: createListScroll(),
+    openWords: createOpenWords(),
     stage: createStageMemory(),
     soundsMark: createSoundsMark(area.openStorage),
     highPoliteNote: createHighPoliteNote(area.openStorage),
@@ -175,7 +199,7 @@ export function getRouter() {
       sharedBrowser,
       session,
       async () => {
-        const { createBrowserSync } = await import("./sync/browser-sync.ts");
+        const { createBrowserSync } = await loadBrowserSync();
         return createBrowserSync({
           browser: sharedBrowser,
           session,
@@ -241,6 +265,8 @@ const loadDexieStorage = createClientOnlyFn(async () => {
   const { getRxStorageDexie } = await import("rxdb/plugins/storage-dexie");
   return getRxStorageDexie();
 });
+
+const loadBrowserSync = createClientOnlyFn(() => import("./sync/browser-sync.ts"));
 
 /** The plugin would reload the page as soon as a new version is stored. `changeVersionCalmly` waits. */
 const registerServiceWorker = createClientOnlyFn(() => {
