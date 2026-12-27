@@ -2306,7 +2306,7 @@
     },
     {
       "id": "jobs",
-      "note": "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi.",
+      "note": "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher.",
       "saidWordId": "word-teacher",
       "hasPreviewAudio": true,
       "specialLetters": ["ʉ", "ɛ", "ɔ", "ə"],

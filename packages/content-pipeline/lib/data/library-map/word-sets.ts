@@ -732,7 +732,7 @@ export const wordSets: readonly MapWordSet[] = [
     id: "jobs",
     title: "Jobs",
     endsOnPhraseId: "im-a-teacher",
-    note: "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi.",
+    note: "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher.",
     words: [
       { id: "word-teacher", meaning: "teacher" },
       { id: "word-student", meaning: "student (at a university)" },
