@@ -21,6 +21,7 @@ import {
   useRidePage,
 } from "./ball-ride-harness.tsx";
 import { mountApp } from "./app-harness.tsx";
+import { buildUpCatalog } from "./build-up-library.ts";
 import { packDish, todaysCatalog, todaysDish } from "./dish-content.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
@@ -258,6 +259,67 @@ test("on a laptop the arrows move through the open meats, and Escape closes only
   await expect.poll(address).toBe("/food");
 });
 
+test.each([
+  [390, 844],
+  [1280, 800],
+])(
+  "at %i x %i an order stays as it was chosen after a look at the sounds, and after a look at Food",
+  async (width, height) => {
+    await page.viewport(width, height);
+    const { getSoundIntro } = buildUpCatalog;
+    const content = { ...recorded, hasSoundIntro: true, getSoundIntro };
+    const { address, router } = await mountApp("/food/pad-kra-pao", { content });
+    await chooseMeat("minced pork", "Chicken");
+    const egg = page.getByRole("button", { name: "Fried egg" });
+    await egg.click();
+    await page.getByRole("link", { name: "How to read the sounds" }).click();
+    await expect.poll(address).toBe("/sounds");
+    await page.getByRole("button", { name: "Close" }).click();
+    await expect.poll(address).toBe("/food/pad-kra-pao");
+    await expect.element(change("chicken")).toBeVisible();
+    await expect.element(egg).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("link", { name: "How to read the sounds" }).click();
+    await expect.poll(address).toBe("/sounds");
+    router.history.back();
+    await expect.poll(address).toBe("/food/pad-kra-pao");
+    await expect.element(change("chicken")).toBeVisible();
+    await expect.element(egg).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("link", { name: "Back to Food" }).click();
+    await expect.poll(address).toBe("/food");
+    await page.getByRole("link", { name: /^Pad kra pao/ }).click();
+    await expect.element(change("chicken")).toBeVisible();
+    await expect.element(egg).toHaveAttribute("aria-pressed", "true");
+  },
+);
+
+test("on a phone the title names another meat before the extras, and says nothing of the usual one", async () => {
+  await mountApp("/food/pad-kra-pao", { content: recorded });
+  await page.getByRole("button", { name: "Fried egg" }).click();
+  await expect.poll(added).toBe("fried egg");
+  await chooseMeat("minced pork", "Crispy pork");
+  await expect.poll(added).toBe("crispy pork, fried egg");
+  await chooseMeat("crispy pork", "Minced pork");
+  await expect.poll(added).toBe("fried egg");
+});
+
+test.each([
+  [1024, 768],
+  [1280, 800],
+])(
+  "at %i x %i the title names another meat and moves nothing, and says nothing of the usual one",
+  async (width, height) => {
+    await page.viewport(width, height);
+    await mountApp("/food/pad-kra-pao", { content: recorded });
+    await expect.element(change("minced pork")).toBeVisible();
+    expect(added()).toBe("");
+    const before = boxOf(slot("order-line")).top;
+    await chooseMeat("minced pork", "Crispy pork");
+    await expect.poll(added).toBe("crispy pork");
+    await settle(page.getByRole("main").element());
+    expect(boxOf(slot("order-line")).top).toBe(before);
+  },
+);
+
 test("a dish offers no meat whose plate is not drawn, and keeps its own description", async () => {
   const { description } = packDish("khao-pad");
   await mountApp("/food/khao-pad", { content: recorded });
@@ -456,6 +518,11 @@ function paleLines(): readonly boolean[] {
   return [...document.querySelectorAll('[data-slot="order-line"] > div:first-child')].map(
     (line) => getComputedStyle(line).opacity !== "1",
   );
+}
+
+/** What stands after the name of the dish in the title. */
+function added(): string {
+  return slot("added").textContent.replaceAll(/\s+/g, " ").trim();
 }
 
 function change(meat: string) {

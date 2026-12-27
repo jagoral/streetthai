@@ -43,6 +43,8 @@ export interface DishOrder {
   /** The one of `choices` that is ordered. */
   readonly choice: ShortOrder | undefined;
   readonly choose: (order: ShortOrder) => void;
+  /** The meat that was chosen in place of the usual one. */
+  readonly otherMeat: string | undefined;
   /** Every change that the Learner asks for, in the order they were chosen. None for the usual plate. */
   readonly chosen: readonly OrderChange[];
   /** Adds a change to the order and gives the place of its line, or takes the change back. */
@@ -70,18 +72,22 @@ export interface LongerOrder {
 }
 
 /**
- * What a Learner says for a dish: the order, and every change after it. Each dish keeps what was chosen for as
- * long as the page is open, so that a look at another dish loses none of it.
+ * What a Learner says for a dish: the order, and every change after it. `kept` holds what was chosen for each dish
+ * until the app is loaded again, so that a look at another dish or another page loses none of it.
  */
 export function useDishOrder(
   { dish, changes = noChanges, short }: DishSpeech,
   voice: Voice,
+  kept?: Map<string, OrderedPlate>,
 ): DishOrder {
   const { slug } = dish;
-  const [asked, setAsked] = useState<ReadonlyMap<string, OrderedPlate>>(new Map());
+  const [asked, setAsked] = useState<ReadonlyMap<string, OrderedPlate>>(() => new Map(kept));
   const plateOf = (other: string) => asked.get(other) ?? usualPlate;
   const plate = plateOf(slug);
-  const put = (now: OrderedPlate) => setAsked((last) => new Map([...last, [slug, now]]));
+  const put = (now: OrderedPlate) => {
+    kept?.set(slug, now);
+    setAsked((last) => new Map([...last, [slug, now]]));
+  };
   const chosen = plate.chosen.flatMap((id) => changes.find((change) => change.id === id) ?? []);
   const full = dish.sentences[voice];
   const amount = amountOf(full);
@@ -89,6 +95,7 @@ export function useDishOrder(
   const ordered = choices.find(({ choice }) => choice?.meat === plate.meat) ?? short?.orders[0];
   const order = ordered?.lines[voice] ?? full;
   const about = choices.length === 0 ? undefined : short;
+  const isUsual = ordered === undefined || ordered === short?.orders[0];
   return {
     name: about?.name ?? dish.name,
     description: about?.description ?? dish.description,
@@ -97,19 +104,20 @@ export function useDishOrder(
     order,
     rows: ordered === undefined ? rowsOf(full) : [order],
     longer: short && { line: full, amount, usual: short.orders[0].meaning },
-    isUsual: ordered === undefined || ordered === short?.orders[0],
+    isUsual,
+    otherMeat: isUsual ? undefined : ordered.choice?.name,
     choices,
     choice: choices.length === 0 ? undefined : ordered,
     choose: ({ choice }) => put({ ...plate, meat: choice?.meat }),
     chosen,
     toggle(id) {
       const isIn = plate.chosen.includes(id);
-      const kept = plate.chosen.filter((other) => other !== id && other !== insteadOf.get(id));
+      const others = plate.chosen.filter((other) => other !== id && other !== insteadOf.get(id));
       put({
         ...plate,
-        chosen: isIn ? plate.chosen.filter((other) => other !== id) : [...kept, id],
+        chosen: isIn ? plate.chosen.filter((other) => other !== id) : [...others, id],
       });
-      return isIn ? undefined : kept.length + 1;
+      return isIn ? undefined : others.length + 1;
     },
     lines: [order, ...chosen.map(({ lines }) => lines[voice])],
     plateOf,

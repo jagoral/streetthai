@@ -35,7 +35,7 @@ function DishPage() {
     <>
       <AskPoliteWord />
       <ByWidth
-        phone={<DishScreen key={dish.slug} {...order} />}
+        phone={<DishScreen key={dish.slug} {...order} memory={stage} />}
         desktop={<DishDesktop {...order} dishes={dishes} memory={stage} />}
       />
     </>

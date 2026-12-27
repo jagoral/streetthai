@@ -10,6 +10,7 @@ import { slowerRate } from "../../components/slower-toggle.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
+import type { StageMemory } from "../../stage/stage-memory.ts";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { Added, AddToOrder } from "./add-to-order.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
@@ -33,6 +34,8 @@ export interface DishScreenProps {
   slower: SlowerStore;
   voice: Voice;
   motion?: RideMotion | undefined;
+  /** Keeps the order for the way back from another page. */
+  memory?: Pick<StageMemory, "dishOrders">;
   /** Where the dish was opened. Back leads there. */
   search?: DishSearch;
   /** Hears that Back leads away. */
@@ -52,12 +55,13 @@ export function DishScreen({
   slower,
   voice,
   motion,
+  memory,
   search = {},
   onBack,
 }: DishScreenProps) {
   const { slug, kind, note } = dish;
   const back = dishWayBack(search);
-  const said = useDishOrder({ dish, changes, short }, voice);
+  const said = useDishOrder({ dish, changes, short }, voice, memory?.dishOrders);
   const { chosen, lines, longer, isUsual } = said;
   const playbackRate = useSlower(slower) ? slowerRate : 1;
   const spoken = useSpokenLines({ audio, urls: clipsOf(lines), playbackRate });
@@ -91,12 +95,13 @@ export function DishScreen({
                 tabIndex={-1}
                 className={cn(
                   "text-[1.5rem] leading-7 font-medium tracking-[-0.02em] text-balance wrap-anywhere outline-none transition-[translate] duration-200 ease-settle compact:text-[1.375rem] short:text-[1.25rem] motion-reduce:transition-none",
-                  chosen.length === 0 && "@min-[18rem]:translate-y-2.5",
+                  chosen.length === 0 && said.isUsual && "@min-[18rem]:translate-y-2.5",
                 )}
               >
                 {said.name}
               </h1>
               <Added
+                meat={said.otherMeat}
                 chosen={chosen}
                 className="min-h-5 text-ui-md leading-5 font-medium compact:text-ui-sm compact:leading-5 compact:tracking-[-0.01em]"
               />
