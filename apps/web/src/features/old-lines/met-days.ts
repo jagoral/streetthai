@@ -30,7 +30,7 @@ export interface Offer {
   readonly lines: readonly string[];
   /** Those that the Learner has left behind today, heard or not. It only grows, and may hold others than `lines`. */
   readonly passed: readonly string[];
-  /** The last phrase of the Scene that the day began with. Once it is met, the second part comes. */
+  /** The last new phrase of the Scene that the day ends with. Once it is met, the second part comes. */
   readonly until?: string | undefined;
 }
 
@@ -39,7 +39,7 @@ export interface Offer {
  * so that the page of a phrase does not choose old phrases itself.
  */
 export interface DayEnd {
-  /** The last phrase of the Scene that the day began with. */
+  /** The last new phrase of the Scene that the day ends with. */
   readonly until: string;
   /** How many old phrases come after it. Where none does, the day ends right there. */
   readonly left: number;

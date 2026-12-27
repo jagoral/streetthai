@@ -53,6 +53,23 @@
     "meaning": "pay separately",
     "line": "แยก=yɛ̂ɛk:f=separately จ่าย=jàai:l=pay"
   },
+  "can-i-pay-by-card": {
+    "meaning": "Can I pay by card?",
+    "tip": "Street stalls, markets and taxis usually want cash or a Thai QR payment. Some shops take cards only above a certain amount, so carry cash.",
+    "line": "จ่าย=jàai:l=pay บัตร=bàt:l=card ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "Yes, you can.",
+        "question": false,
+        "line": "ได้=dâai:f *"
+      },
+      {
+        "meaning": "I only take cash.",
+        "question": false,
+        "line": "รับ=ráp:h แต่=dtɛ̀ɛ:l เงินสด=ngən:m-sòt:l *"
+      }
+    ]
+  },
   "change-for-thousand": {
     "meaning": "Do you have change?",
     "tip": "Hold up your thousand-baht note and ask before you order, because small stalls often cannot change it.",
