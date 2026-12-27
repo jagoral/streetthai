@@ -157,7 +157,7 @@ export const gettingAround: MapTopic = {
           meaning: "Turn right, please.",
           intent:
             'Tell the driver to turn right. The partner of "Turn left". Two short words: turn, right.',
-          hint: "The tip, in exactly these words: For an early warning, start with kâang-nâa, up ahead. Ná at the end makes the line softer.",
+          hint: "The tip, in exactly these words: For an early warning, start with kâang-nâa, up ahead. To make it softer, end with ná kráp, women with ná ká.",
           sentence: "statement",
           to: "driver",
           verbs: [],

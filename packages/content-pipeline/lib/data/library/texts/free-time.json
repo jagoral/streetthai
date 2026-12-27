@@ -171,7 +171,7 @@
   },
   "im-sleepy": {
     "meaning": "I'm sleepy.",
-    "tip": "As a guest, add nít-nɔ̀i, a little, so that your host does not feel boring.",
+    "tip": "As a guest, add nít-nɔ̀i, a little, so that your host does not think you are bored.",
     "line": "ง่วง=ngûang:f=sleepy *",
     "replies": [
       {
@@ -290,7 +290,7 @@
   },
   "play-any-sports": {
     "meaning": "Do you play any sports?",
-    "tip": "To ask about one sport, put its name after lên, play: lên fút-bɔn mái, do you play football?",
+    "tip": "For ball sports, put the name after lên, play: lên fút-bɔn mái, do you play football? Running and swimming need no lên.",
     "line": "เล่น=lên:f=play กีฬา=gii:m-laa:m=sport ไหม=mái:h=yes_or_no? *",
     "replies": [
       {

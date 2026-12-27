@@ -86,6 +86,7 @@ export const errands: MapTopic = {
           meaning: "What time do you open?",
           intent:
             "Ask when a shop, a bank or an office opens. The partner of 'What time do you close?'.",
+          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Listen for moong by day, tîang, noon, or tûm in the evening: nʉ̀ng tûm is seven. To ask when they close, say bpìt gìi-moong.",
           sentence: "question",
           to: "staff",
           verbs: [],

@@ -167,7 +167,7 @@ export const aboutMe: MapTopic = {
           id: "im-thirty",
           meaning: "I'm thirty.",
           intent: "Say your age.",
-          hint: "The reply about age says clearly who is older: older than me.",
+          hint: "The reply about age says clearly who is older: older than me. The tip, in exactly these words: Put your own age after aa-yú, with no word for “am”.",
           sentence: "statement",
           to: "new-friend",
           verbs: [],
