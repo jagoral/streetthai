@@ -254,6 +254,30 @@ test("the mark on Play leaves when the choice is taken back, and when the vendor
   expect(news()).toHaveLength(0);
 });
 
+test("on a small phone a new line under the vendor button is named over it, and a press shows the line", async () => {
+  await page.viewport(320, 568);
+  const { audio } = await mountApp("/food/pad-kra-pao", { content: recorded });
+  await page.getByRole("button", { name: "Fried egg" }).click();
+  const show = page.getByRole("button", { name: "Show the new line: Add a fried egg, please." });
+  await expect.element(show).toBeVisible();
+  await settle(page.getByRole("main").element());
+  expect(boxOf(show.element()).bottom).toBeLessThanOrEqual(
+    boxOf(page.getByRole("button", { name: "Show the vendor" }).element()).top,
+  );
+  expect(audio.started).toEqual([]);
+  await show.click();
+  await expect.element(show).not.toBeInTheDocument();
+  const line = document.querySelectorAll('[data-slot="order-line"]')[1];
+  if (line === undefined) throw new Error("The egg has no line");
+  expect(boxOf(line).bottom).toBeLessThanOrEqual(boxOf(slot("screen-footer")).top);
+});
+
+test("a tap on a choice before the app runs counts, as one on Play does", async () => {
+  await mountApp("/food/pad-kra-pao", { content: recorded });
+  for (const name of ["Fried egg", "Less spicy", "Play your order"])
+    expect(page.getByRole("button", { name }).element().matches("main [data-practice]")).toBe(true);
+});
+
 test("a screen reader hears the order after each choice", async () => {
   mountSlip(quick);
   const status = page.getByRole("status");
