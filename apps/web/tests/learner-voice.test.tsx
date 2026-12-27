@@ -155,14 +155,8 @@ test("a dish opened from a menu that was loaded directly plays in the saved voic
       {
         path: "/food/$slug",
         component: function OpenDish() {
-          const { voice, choose } = useLearnerVoiceChoice(connection);
-          return (
-            <DishDesktop
-              {...{ dish, audio, slower, voice, memory }}
-              dishes={[dish]}
-              onVoiceChange={choose}
-            />
-          );
+          const voice = useLearnerVoice(connection);
+          return <DishDesktop {...{ dish, audio, slower, voice, memory }} dishes={[dish]} />;
         },
       },
     ],
@@ -170,8 +164,8 @@ test("a dish opened from a menu that was loaded directly plays in the saved voic
   await connection.open();
   await page.getByRole("link", { name: dish.name }).click();
   await expect
-    .element(page.getByRole("button", { name: "Women say kâ", pressed: true }))
-    .toBeVisible();
+    .poll(() => document.querySelector('[data-slot="order-line"] [lang="th"]')?.textContent)
+    .toBe(dish.sentences.female.thai);
   await userEvent.keyboard(" ");
   await expect.poll(() => audio.started).toEqual([dish.sentences.female.clip?.url]);
   unmount();

@@ -1,0 +1,387 @@
+import type { Dish, PhraseLine, ShortOrders } from "@streetthai/content";
+import { useEffect, useState } from "react";
+import { expect, test } from "vitest";
+import { page, userEvent } from "vitest/browser";
+import { createSlowerStore } from "../src/audio/slower-store.ts";
+import { DishScreen } from "../src/features/food/dish-screen.tsx";
+import {
+  expectNear,
+  expectPhase,
+  expectStandingOnEachSyllable,
+  mountScreen,
+  playTo,
+  pointAt,
+  centreOf,
+  slot,
+  sound,
+  timingOf,
+  useRidePage,
+} from "./ball-ride-harness.tsx";
+import { mountApp } from "./app-harness.tsx";
+import { packDish, todaysCatalog, todaysDish } from "./dish-content.ts";
+import { FakeAudioPlayer } from "./fake-audio-player.ts";
+import { FakeRideMotion } from "./fake-ride-motion.ts";
+import { frozenCatalog } from "./frozen-pack.ts";
+import { shortOrdersOf } from "./short-orders.ts";
+import { boxOf } from "./screen-checks.ts";
+
+useRidePage([390, 844]);
+
+const extras = await todaysCatalog.getOrderChanges("som-tam");
+const quick = quickDish(await todaysDish("som-tam"));
+const order = quick.sentences.male;
+let changeVoice = () => {};
+
+/** The app once the short orders of pad kra pao and khao pad are recorded. */
+const recorded = {
+  ...frozenCatalog,
+  getOrderChanges: todaysCatalog.getOrderChanges,
+  getShortOrders: async (slug: string) => shortOrdersOf(slug),
+};
+
+test("a line plays, leaves time to say it, and plays again, and then waits", async () => {
+  const { audio } = mountSlip(quick);
+  await nameOfOrder().click();
+  await expect.poll(() => audio.started).toEqual([order.clip?.url]);
+  await expect.element(yourTurn()).not.toBeInTheDocument();
+  audio.finish();
+  await expect.element(yourTurn()).toBeVisible();
+  expect(audio.started).toHaveLength(1);
+  await expect.poll(() => audio.started).toHaveLength(2);
+  await expect.element(yourTurn()).not.toBeInTheDocument();
+  audio.finish();
+  await expect.element(play()).toHaveAttribute("aria-pressed", "false");
+  await expect.element(yourTurn()).not.toBeInTheDocument();
+});
+
+const waysOut = {
+  "a second press": () => nameOfOrder().click(),
+  "a press on Play": () => play().click(),
+  "a tap on a word": () => userEvent.click(wordButton()),
+  "another line": () =>
+    page.getByRole("button", { name: "Play: A bit less spicy, please." }).click(),
+  "Show the vendor": () => page.getByRole("button", { name: "Show the vendor" }).click(),
+};
+
+test.each(Object.entries(waysOut))(
+  "%s ends the line also in the time to say it, and it does not come back",
+  async (_, leave) => {
+    const { audio } = mountSlip(quick);
+    await page.getByRole("button", { name: "Less spicy" }).click();
+    await nameOfOrder().click();
+    await expect.poll(() => audio.started.at(-1)).toBe(order.clip?.url);
+    const before = audio.started.length;
+    audio.finish();
+    await expect.element(yourTurn()).toBeVisible();
+    await leave();
+    await expect.element(yourTurn()).not.toBeInTheDocument();
+    await afterTheTimeToSayIt();
+    expect(audio.started.slice(before)).not.toContain(order.clip?.url);
+  },
+);
+
+test("with reduced motion the ball stands on each syllable of the order and is home at once", async () => {
+  const motion = new FakeRideMotion(true);
+  const dish = await todaysDish("khao-soi");
+  const { audio } = mountSlip(dish, motion);
+  const playing = { audio, motion, line: dish.sentences.male };
+  await play().click();
+  await expectPhase("waiting");
+  sound(playing);
+  await expectStandingOnEachSyllable(playing);
+  await play().click();
+  await expectPhase("home");
+  motion.advance();
+  expect(motion.running).toBe(false);
+  expect(audio.stops).toBe(1);
+});
+
+test("a tapped word stands on a tint while it sounds, and plays only its own part", async () => {
+  const { audio } = mountSlip(quick);
+  await expect.element(play()).toBeVisible();
+  const word = page.elementLocator(wordButton());
+  await expect.element(word).toHaveAttribute("data-lit", "false");
+  await word.click();
+  await expect.element(word).toHaveAttribute("data-lit", "true");
+  expect(audio.parts).toHaveLength(1);
+  expect(audio.started).toEqual([]);
+  await expect.element(word).toHaveAttribute("data-lit", "false");
+});
+
+test("what the vendor hears stops when their screen closes, because the page has no Stop for it", async () => {
+  const { audio } = mountSlip(quick);
+  await page.getByRole("button", { name: "Show the vendor" }).click();
+  const vendor = page.getByRole("dialog");
+  await vendor.getByRole("button", { name: /^Play it out loud/ }).click();
+  await expect.poll(() => audio.started).toHaveLength(1);
+  const stops = audio.stops;
+  await vendor.getByRole("button", { name: "Close" }).click();
+  await expect.element(vendor).not.toBeInTheDocument();
+  await expect.poll(() => audio.stops).toBeGreaterThan(stops);
+});
+
+test.each(["pad-kra-pao", "som-tam", "green-curry"])(
+  "the ball rides the strokes of %s and never stands on a letter, also not on its way back",
+  async (slug) => {
+    const dish = await todaysDish(slug);
+    const line = dish.sentences.male;
+    const motion = new FakeRideMotion();
+    const { audio } = mountSlip(dish, motion);
+    const playing = { audio, motion, line };
+    await play().click();
+    await expectPhase("waiting");
+    sound(playing);
+    await expectPhase("leaving");
+    const { length } = timingOf(line);
+    for (let position = 0.1; position < length; position += 0.04) {
+      playTo({ ...playing, position });
+      expect(lettersUnderBall()).toEqual([]);
+    }
+    await expectPhase("riding");
+    expectNear(centreOf(slot("ball")), pointAt(line, audio.clipTime()?.position ?? 0), 6);
+    audio.finish();
+    await expectPhase("returning");
+    for (let frame = 0; frame < 12; frame += 1) {
+      motion.advance(16);
+      expect(lettersUnderBall()).toEqual([]);
+    }
+    await expectPhase("home");
+  },
+);
+
+test("Play says every line once, one after the other, and the others go pale", async () => {
+  const { audio } = mountSlip(quick);
+  await page.getByRole("button", { name: "Less spicy" }).click();
+  const less = extras.find(({ id }) => id === "less-spicy")?.lines.male.clip?.url;
+  await expect.poll(() => audio.started).toEqual([less]);
+  audio.finish();
+  await expect.poll(paleLines).toEqual([false, false]);
+  await play().click();
+  await expect.poll(() => audio.started).toEqual([less, order.clip?.url]);
+  await expect.poll(paleLines).toEqual([false, true]);
+  audio.finish();
+  await expect.poll(() => audio.started).toEqual([less, order.clip?.url, less]);
+  await expect.poll(paleLines).toEqual([true, false]);
+  audio.finish();
+  await expect.element(play()).toHaveAttribute("aria-pressed", "false");
+  await expect.poll(paleLines).toEqual([false, false]);
+  expect(audio.started).toHaveLength(3);
+});
+
+test("another polite word ends the line that runs, and it does not come back with the old one", async () => {
+  const { audio } = mountSlip(quick);
+  await play().click();
+  await expect.poll(() => audio.started).toHaveLength(1);
+  changeVoice();
+  await expect.element(play()).toHaveAttribute("aria-pressed", "false");
+  await play().click();
+  await expect
+    .poll(() => audio.started)
+    .toEqual([order.clip?.url, quick.sentences.female.clip?.url]);
+});
+
+test.each([
+  [390, 844],
+  [1280, 800],
+])(
+  "at %i x %i another meat changes the line and the plate, says the new line at once, and leaves the list open",
+  async (width, height) => {
+    await page.viewport(width, height);
+    const { audio } = await mountApp("/food/pad-kra-pao", { content: recorded });
+    const [, chicken, crispy] = shortOrdersOf("pad-kra-pao")?.orders ?? [];
+    await change("minced pork").click();
+    await expect.element(meats()).toBeVisible();
+    const usual = plate();
+    for (const meat of [chicken, crispy]) {
+      await meats()
+        .getByRole("button", { name: new RegExp(`${meat?.choice?.name}$`) })
+        .click();
+      await expect.poll(() => audio.started.at(-1)).toBe(meat?.lines.male.clip?.url);
+      await expect
+        .element(page.getByRole("button", { name: `Play: ${meat?.meaning}` }))
+        .toBeVisible();
+      await expect.element(change(meat?.choice?.name.toLowerCase() ?? "")).toBeVisible();
+      await expect.element(meats()).toBeVisible();
+      expect(plate()).not.toBe(usual);
+    }
+    expect(audio.started).toHaveLength(2);
+    await page.getByRole("heading", { level: 1 }).click();
+    await expect.element(meats()).not.toBeInTheDocument();
+    await page.getByRole("button", { name: "Show the vendor" }).click();
+    await expect
+      .poll(() => page.getByRole("dialog").element().textContent)
+      .toContain(crispy?.lines.male.thai);
+  },
+);
+
+test("on a laptop the arrows move through the open meats, and Escape closes only them", async () => {
+  await page.viewport(1280, 800);
+  const { address } = await mountApp("/food/pad-kra-pao", { content: recorded });
+  await change("minced pork").click();
+  await meats()
+    .getByRole("button", { name: /Minced pork$/ })
+    .click();
+  await userEvent.keyboard("{ArrowDown}");
+  await expect.element(meats().getByRole("button", { name: /Chicken$/ })).toHaveFocus();
+  expect(address()).toBe("/food/pad-kra-pao");
+  await userEvent.keyboard("{Escape}");
+  await expect.element(meats()).not.toBeInTheDocument();
+  await expect.element(change("minced pork")).toHaveFocus();
+  expect(address()).toBe("/food/pad-kra-pao");
+  await userEvent.keyboard("{Escape}");
+  await expect.poll(address).toBe("/food");
+});
+
+test("a dish offers no meat whose plate is not drawn, and keeps its own description", async () => {
+  const { description } = packDish("khao-pad");
+  await mountApp("/food/khao-pad", { content: recorded });
+  await expect
+    .element(page.getByRole("button", { name: "Play: Khao pad with pork" }))
+    .toBeVisible();
+  await expect.element(page.getByText(description)).toBeVisible();
+  expect(page.getByRole("button", { name: /^Change / }).elements()).toEqual([]);
+});
+
+test.each([
+  [390, 844],
+  [1280, 720],
+])(
+  "at %i x %i the longer way keeps its own name with every meat, and is heard alone",
+  async (width, height) => {
+    await page.viewport(width, height);
+    const { audio } = await mountApp("/food/pad-kra-pao", { content: recorded });
+    await change("minced pork").click();
+    await meats()
+      .getByRole("button", { name: /Chicken$/ })
+      .click();
+    await page.getByRole("heading", { level: 1 }).click();
+    await page.getByRole("button", { name: "A longer way to say it" }).click();
+    const longer = page.getByRole("group", {
+      name: "Pad kra pao with minced pork over rice",
+    });
+    await expect.element(longer).toBeVisible();
+    await longer.getByRole("button", { name: /^Play: / }).click();
+    await expect
+      .poll(() => audio.started.at(-1))
+      .toBe(packDish("pad-kra-pao").sentences.male.clip?.url);
+    await expect.element(play()).toHaveAttribute("aria-pressed", "false");
+    await page.getByRole("button", { name: "A longer way to say it" }).click();
+    await expect.element(longer).not.toBeInTheDocument();
+  },
+);
+
+test("a dish without a recorded short order has its full line on the slip, and no longer way", async () => {
+  mountSlip(quick);
+  await expect.element(play()).toBeVisible();
+  expect(page.getByRole("button", { name: "A longer way to say it" }).elements()).toEqual([]);
+  expect(document.querySelector('[data-slot="order-line"] [lang="th"]')?.textContent).toBe(
+    order.thai,
+  );
+});
+
+function paleLines(): readonly boolean[] {
+  return [...document.querySelectorAll('[data-slot="order-line"] > div:first-child')].map(
+    (line) => getComputedStyle(line).opacity !== "1",
+  );
+}
+
+function change(meat: string) {
+  return page.getByRole("button", { name: `Change ${meat}`, exact: true });
+}
+
+function meats() {
+  return page.getByRole("list", { name: "Choose the meat" });
+}
+
+/** The file that the open dish is drawn from. */
+function plate(): string | undefined {
+  return (
+    slot("dish-picture").querySelector('[data-layer="always"]')?.getAttribute("href") ?? undefined
+  );
+}
+
+function lettersUnderBall(): readonly string[] {
+  const ball = boxOf(slot("ball"));
+  const syllables = [
+    ...document.querySelectorAll('[data-ride] [data-slot="tone-syllable-text"]'),
+  ].filter((letters) => {
+    const text = document.createRange();
+    text.selectNodeContents(letters);
+    const { left, right, top, height } = text.getBoundingClientRect();
+    const isOver = ball.right > left && ball.left < right;
+    const end = top + height * inkShareOf(letters);
+    return ball.width > 0 && isOver && ball.bottom > top && ball.top < end;
+  });
+  return syllables.map(({ textContent }) => textContent);
+}
+
+/** Where the lowest letter of a syllable ends in the box of its line, from 0 to 1. The tail of a p is lower than an m. */
+function inkShareOf(letters: Element): number {
+  const pen = new OffscreenCanvas(1, 1).getContext("2d");
+  if (pen === null) throw new Error("the browser cannot measure letters");
+  pen.font = getComputedStyle(letters).font;
+  const { fontBoundingBoxAscent, fontBoundingBoxDescent, actualBoundingBoxDescent } =
+    pen.measureText(letters.textContent);
+  const line = fontBoundingBoxAscent + fontBoundingBoxDescent;
+  return (fontBoundingBoxAscent + actualBoundingBoxDescent) / line;
+}
+
+/** A dish whose clips are short, so that the time to say a line is short too. */
+function quickDish(dish: Dish): Dish {
+  const { male, female } = dish.sentences;
+  return { ...dish, sentences: { male: quickly(male), female: quickly(female) } };
+}
+
+function quickly<Line extends Pick<PhraseLine, "clip">>(line: Line): Line {
+  const { clip } = line;
+  if (clip?.timing === undefined) throw new Error("the clip has no timing");
+  return { ...line, clip: { ...clip, timing: { ...clip.timing, length: 0.1 } } };
+}
+
+/** Longer than the 0.9 s that a quick line leaves to say it. */
+function afterTheTimeToSayIt(): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, 1100));
+}
+
+function play() {
+  return page.getByRole("button", { name: "Play your order" });
+}
+
+/** The name of the first line, which says it. */
+function nameOfOrder() {
+  return page
+    .getByRole("listitem")
+    .getByRole("button", { name: /^Play: / })
+    .first();
+}
+
+function wordButton(): Element {
+  return slot("word-button");
+}
+
+function yourTurn() {
+  return page.getByText("Your turn: say it");
+}
+
+function mountSlip(dish: Dish, motion?: FakeRideMotion, short?: ShortOrders) {
+  const audio = new FakeAudioPlayer();
+  const slower = createSlowerStore();
+  mountScreen(function OpenDish() {
+    const [voice, setVoice] = useState<"male" | "female">("male");
+    useEffect(() => {
+      changeVoice = () => setVoice("female");
+    }, []);
+    return (
+      <DishScreen
+        dish={dish}
+        changes={dish.slug === "som-tam" ? extras : []}
+        audio={audio}
+        slower={slower}
+        voice={voice}
+        short={short}
+        motion={motion}
+      />
+    );
+  });
+  return { audio };
+}

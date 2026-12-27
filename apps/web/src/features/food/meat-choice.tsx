@@ -1,0 +1,169 @@
+import type { ShortOrder, Voice } from "@streetthai/content";
+import { spokenWords } from "@streetthai/ui";
+import { useEffect, useRef, useState } from "react";
+import { cn } from "../../lib/utils.ts";
+import type { WordsBox } from "../../stage/stage-words.tsx";
+
+export interface MeatChoiceProps {
+  /** The word that it stands over. Without it the button stands under the line, with its name. */
+  readonly box: WordsBox | undefined;
+  readonly choices: readonly ShortOrder[];
+  readonly choice: ShortOrder;
+  readonly voice: Voice;
+  readonly onChoose: (order: ShortOrder) => void;
+  /** Whether the choices stand side by side over the width of the line, as on a phone. */
+  readonly isFlat: boolean;
+}
+
+/**
+ * The word of an order that somebody can change, and what it can be. The list stays open while they try one after
+ * the other, and closes with a press beside it, with Escape, or with a second press on the word.
+ */
+export function MeatChoice({ box, choices, choice, voice, onChoose, isFlat }: MeatChoiceProps) {
+  const place = useRef<HTMLDivElement>(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const { name } = choice.choice ?? { name: "" };
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const listening = new AbortController();
+    const { signal } = listening;
+    const isInside = ({ target }: Event) =>
+      target instanceof Node && place.current?.contains(target) === true;
+    const press = (event: KeyboardEvent) => {
+      if (event.key === " " && !isInside(event)) return setIsOpen(false);
+      const step = steps.get(event.key);
+      if (event.key !== "Escape" && (step === undefined || !isInside(event))) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (step !== undefined) return moveFocus(place.current, step);
+      if (isInside(event)) place.current?.querySelector("button")?.focus();
+      setIsOpen(false);
+    };
+    document.addEventListener(
+      "pointerdown",
+      (event) => {
+        if (!isInside(event)) setIsOpen(false);
+      },
+      { signal },
+    );
+    window.addEventListener("keydown", press, { capture: true, signal });
+    return () => listening.abort();
+  }, [isOpen]);
+
+  return (
+    <div ref={place} data-slot="meat-choice">
+      <button
+        type="button"
+        aria-label={`Change ${name.toLowerCase()}`}
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen((last) => !last)}
+        className={cn(
+          "z-20 rounded-2xl border-2 border-dashed border-foreground/35 transition-colors duration-120 hover:border-foreground/70 aria-expanded:border-solid aria-expanded:border-foreground",
+          box === undefined ? "relative mt-2 min-h-11 px-4 text-ui-md" : "absolute",
+        )}
+        style={
+          box && {
+            left: box.left - 8,
+            top: box.top - 5,
+            width: box.width + 16,
+            height: box.height + 9,
+          }
+        }
+      >
+        {box === undefined && name}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          className="absolute -top-2.5 -right-2.5 size-6 rounded-full bg-primary p-1 text-primary-foreground"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2.5}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d={isOpen ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6"} />
+        </svg>
+      </button>
+      {isOpen && (
+        <ul
+          aria-label="Choose the meat"
+          className={cn(
+            "added-word absolute z-30 rounded-2xl border border-border bg-card p-1 text-card-foreground shadow-[0_12px_32px_rgb(20_30_50/0.22)]",
+            isFlat ? "no-bar -inset-x-2.5 flex justify-between overflow-x-auto" : "w-max",
+          )}
+          style={{
+            left: isFlat ? undefined : Math.min(box?.left ?? 0, furthestLeft),
+            top: box === undefined ? "100%" : box.top + box.height + 8,
+          }}
+        >
+          {choices.map((one) => (
+            <li key={one.id} className="shrink-0">
+              <button
+                type="button"
+                aria-pressed={one.id === choice.id}
+                onClick={() => onChoose(one)}
+                className={cn(
+                  "w-full rounded-xl transition-[scale] duration-120 ease-settle hover:bg-secondary active:scale-97 aria-pressed:bg-secondary motion-reduce:active:scale-100 forced-colors:aria-pressed:outline-2",
+                  isFlat
+                    ? "flex min-h-13 flex-col items-center justify-center px-1.5"
+                    : "grid h-11 grid-cols-[7.5rem_1fr] items-center px-3.5 text-left",
+                )}
+              >
+                <MeatSound
+                  order={one}
+                  voice={voice}
+                  className={isFlat ? "text-ui-md" : "text-ui-lead-lg"}
+                />
+                <span className={isFlat ? "text-[0.8125rem] leading-4.5" : "text-ui-md"}>
+                  {one.choice?.name}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+interface MeatSoundProps {
+  readonly order: ShortOrder;
+  readonly voice: Voice;
+  readonly className: string;
+}
+
+/** The words of an order that name its meat, in the colours of their tones. */
+function MeatSound({ order: { choice, lines }, voice, className }: MeatSoundProps) {
+  const words = spokenWords(lines[voice].syllables).slice(choice?.from, choice?.to);
+  return (
+    <span className={cn("font-sound font-semibold", className)}>
+      {words.map((word, place) => (
+        <span key={place}>
+          {place > 0 && " "}
+          {word.map(({ soundSpelling, tone }, index) => (
+            <span key={index} style={{ color: `var(--tone-${tone})` }}>
+              {index > 0 && "-"}
+              {soundSpelling}
+            </span>
+          ))}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function moveFocus(place: HTMLElement | null, step: number): void {
+  const buttons = [...(place?.querySelectorAll("button") ?? [])];
+  const from = buttons.findIndex((button) => button === document.activeElement);
+  buttons[(from + step + buttons.length) % buttons.length]?.focus();
+}
+
+const steps: ReadonlyMap<string, number> = new Map([
+  ["ArrowDown", 1],
+  ["ArrowRight", 1],
+  ["ArrowUp", -1],
+  ["ArrowLeft", -1],
+]);
+/** The list begins no further right, in px, so that it stays on the slip. */
+const furthestLeft = 90;

@@ -1,11 +1,11 @@
-import type { OrderChange, OrderChangeId } from "@streetthai/content";
+import type { OrderChange } from "@streetthai/content";
 import { Fragment } from "react";
 import { keepFocus } from "../../stage/stage-keys.ts";
 
 export interface AddToOrderProps {
   readonly changes: readonly OrderChange[];
   readonly chosen: readonly OrderChange[];
-  readonly onToggle: (id: OrderChangeId) => void;
+  readonly onToggle: (change: OrderChange) => void;
 }
 
 /** What somebody can ask for. A press adds it to the plate, and a second press takes the same thing back. */
@@ -25,7 +25,7 @@ export function AddToOrder({ changes, chosen, onToggle }: AddToOrderProps) {
             type="button"
             aria-pressed={isOn}
             onMouseDown={keepFocus}
-            onClick={() => onToggle(change.id)}
+            onClick={() => onToggle(change)}
             className="flex min-h-12 items-center gap-2 rounded-full bg-[#fff] px-4.5 text-ui-lead font-medium text-[#112d4e] shadow-[0_2px_6px_rgb(20_30_50/0.18)] outline-[#112d4e] transition-[scale,background-color,color] duration-120 ease-settle active:scale-97 aria-pressed:bg-[#112d4e] aria-pressed:text-[#fff] compact:gap-1.5 compact:px-3.5 compact:text-ui-md motion-reduce:active:scale-100 forced-colors:border forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText]"
           >
             <svg

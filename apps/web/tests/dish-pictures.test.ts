@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { createContentCatalog } from "@streetthai/content";
+import { createContentCatalog, dishOrders } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { describe, expect, test } from "vitest";
 
@@ -27,9 +27,27 @@ test("each picture belongs to a dish of the app, and the list names every file",
   const slugs = new Set(dishes.map(({ slug }) => slug));
   expect(pictures.length).toBeGreaterThan(0);
   expect(pictures.map(({ slug }) => slug).filter((slug) => !slugs.has(slug))).toEqual([]);
-  const [first = "", second = ""] = index.split("export const livingPlateFiles");
+  const [first = ""] = index.split("export const livingPlateFiles");
   expect(slugsIn(first)).toEqual(pictures.map(({ slug }) => slug).toSorted());
-  expect(slugsIn(second)).toEqual(plates.map(({ slug }) => slug).toSorted());
+  const imported = [...index.matchAll(/from "\.\/([^"?]+)\?url&no-inline"/g)].map(
+    ([, name]) => name,
+  );
+  expect(imported.toSorted()).toEqual(files.toSorted());
+});
+
+test("each plate with another meat is one that somebody can order", () => {
+  const usual = new Set(pictures.map(({ slug }) => slug));
+  const orders = Object.entries(dishOrders).flatMap(
+    ([
+      slug,
+      {
+        orders: [, ...others],
+      },
+    ]) => others.flatMap(({ choice }) => (choice === undefined ? [] : [`${slug}-${choice.meat}`])),
+  );
+  const withMeat = plates.map(({ slug }) => slug).filter((slug) => !usual.has(slug));
+  expect(withMeat.length).toBeGreaterThan(0);
+  expect(withMeat.filter((slug) => !orders.includes(slug))).toEqual([]);
 });
 
 describe.each([...pictures, ...plates])("the picture of $slug", ({ svg }) => {

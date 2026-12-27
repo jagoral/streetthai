@@ -1,49 +1,42 @@
-import {
-  voices,
-  type Dish,
-  type DishSentence,
-  type OrderChange,
-  type OrderChangeId,
-  type Voice,
-} from "@streetthai/content";
-import { spokenWords } from "@streetthai/ui";
+import type { Dish, OrderChange, ShortOrders, Voice } from "@streetthai/content";
 import { Link, linkOptions, useNavigate } from "@tanstack/react-router";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import {
+  useEffect,
+  useImperativeHandle,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type Ref,
+} from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { Chevron } from "../../components/chevron.tsx";
-import { PlayButton } from "../../components/play-button.tsx";
 import { SelectionPill } from "../../components/selection-pill.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import { useShownInHistory } from "../../lib/shown-in-history.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
-import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { isPlainClick, takesFocus, useRowSteps } from "../../stage/list-stage.tsx";
-import { KeyHint, StageChoice, StagePlayer, StageSlower } from "../../stage/stage-controls.tsx";
-import { keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
+import { KeyHint } from "../../stage/stage-controls.tsx";
+import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
-import { useStageWindow, type StageWindow } from "../../stage/stage-window.ts";
 import { ThaiWindow } from "../../stage/thai-window.tsx";
-import { StageClipError } from "../phrases/phrase-stage.tsx";
 import { livingPlateFiles } from "./pictures/files.ts";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
-import { vowelHelp } from "../sounds/vowel-help.ts";
-import { onlyNewVowelIn } from "../sounds/vowels-in.ts";
 import { AddToOrder } from "./add-to-order.tsx";
 import { dishGroups, inMenuOrder, kindTitles } from "./dish-groups.ts";
 import { dishListName } from "./dish-list-name.ts";
 import { DishPlate } from "./dish-plate.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
-import { notEverything, whatTheLinesAre, whyTheNameDiffers } from "./dish-words.ts";
+import { notEverything } from "./dish-words.ts";
 import { NotEverything } from "./not-everything.tsx";
 import { LivingPlate } from "./living-plate.tsx";
-import { amountOf } from "./order-amount.ts";
-import { orderParts } from "./order-parts.ts";
-import { canSayWords, OrderWords } from "./order-words.tsx";
-import { adviceFor, TasteAdvice, TasteLine } from "./taste-line.tsx";
+import { OrderSlip } from "./order-slip.tsx";
+import { adviceOf, TasteAdvice, TasteLine } from "./taste-line.tsx";
 import { playWith, useStopOnClose } from "./show-the-vendor.tsx";
-import { useDishOrder, type DishOrder } from "./use-dish-order.ts";
-import { useSaidTwice, type RunningLine } from "./use-said-twice.ts";
+import { clipsOf, useDishOrder, type DishOrder } from "./use-dish-order.ts";
+import { useOrderSound, type OrderSound } from "./use-order-sound.ts";
 import { useSpokenLines } from "./use-spoken-lines.ts";
 
 export interface DishDesktopProps {
@@ -51,10 +44,11 @@ export interface DishDesktopProps {
   dish: Dish;
   /** What the Learner can ask for after the order. */
   changes?: readonly OrderChange[];
+  /** The shortest ways to order it. */
+  short?: ShortOrders | undefined;
   audio: AudioPlayer;
   slower: SlowerStore;
   voice: Voice;
-  onVoiceChange: (voice: Voice) => void;
   memory: StageMemory;
   motion?: RideMotion | undefined;
   /** Where the dish was opened. Back leads there, also from the next dish. */
@@ -75,11 +69,12 @@ export function DishDesktop({
   search = {},
   onBack,
   changes = noChanges,
+  short,
   voice,
   ...rest
 }: DishDesktopProps) {
-  const said = useDishOrder(dish, changes, voice);
-  const running = useRef<(() => void) | undefined>(undefined);
+  const said = useDishOrder({ dish, changes, short }, voice);
+  const sound = useRef<OrderSound>(null);
   const back = dishWayBack(search);
   const navigate = useNavigate();
   const { slug, kind } = dish;
@@ -128,18 +123,17 @@ export function DishDesktop({
           </span>
           <ForTheVendor
             key={slug}
-            dish={dish}
             said={said}
             audio={rest.audio}
             slower={rest.slower}
-            onOpen={() => endLine(running)}
+            onOpen={() => sound.current?.stop()}
           />
         </div>
         <div className="grid min-h-0 flex-1 place-items-center py-3" style={sideStyle(side)}>
           <LivingPlate
             key={slug}
             dish={dish}
-            chosen={said.askedOf(slug)}
+            {...said.plateOf(slug)}
             className={side === 0 ? "dish-plate" : "dish-plate next-plate"}
           />
         </div>
@@ -147,16 +141,17 @@ export function DishDesktop({
           <AddToOrder
             changes={changes}
             chosen={said.chosen}
-            onToggle={(id) => {
-              endLine(running);
-              said.toggle(id);
+            onToggle={(change) => {
+              const line = said.toggle(change.id);
+              if (line === undefined) sound.current?.stop();
+              else sound.current?.sayNew(line, change.lines[voice]);
             }}
           />
         </div>
         <SameKind
           dishes={dishes}
           dish={dish}
-          askedOf={said.askedOf}
+          plateOf={said.plateOf}
           search={search}
           memory={memory}
         />
@@ -165,7 +160,7 @@ export function DishDesktop({
         key={slug}
         dish={dish}
         said={said}
-        running={running}
+        sound={sound}
         voice={voice}
         memory={memory}
         {...rest}
@@ -198,13 +193,13 @@ function sideStyle(side: number): SideStyle {
 interface SameKindProps {
   readonly dishes: readonly Dish[];
   readonly dish: Dish;
-  readonly askedOf: DishOrder["askedOf"];
+  readonly plateOf: DishOrder["plateOf"];
   readonly search: DishSearch;
   readonly memory: StageMemory;
 }
 
 /** The dishes of the same kind, one stop for Tab. The name of a dish stands under it at the pointer and the focus. */
-function SameKind({ dishes, dish, askedOf, search, memory }: SameKindProps) {
+function SameKind({ dishes, dish, plateOf, search, memory }: SameKindProps) {
   const list = useRef<HTMLUListElement>(null);
   const { slug, kind } = dish;
   const group = dishGroups(dishes).find((candidate) => candidate.kind === kind);
@@ -247,11 +242,7 @@ function SameKind({ dishes, dish, askedOf, search, memory }: SameKindProps) {
               className="small-dish"
             >
               {candidate.slug in livingPlateFiles ? (
-                <LivingPlate
-                  dish={candidate}
-                  chosen={askedOf(candidate.slug)}
-                  className={smallPlate}
-                />
+                <LivingPlate dish={candidate} {...plateOf(candidate.slug)} className={smallPlate} />
               ) : (
                 <DishPlate dish={candidate} className={smallPlate} isSmall />
               )}
@@ -266,328 +257,97 @@ function SameKind({ dishes, dish, askedOf, search, memory }: SameKindProps) {
   );
 }
 
-interface OrderProps extends Omit<DishDesktopProps, "dishes" | "search" | "onBack" | "changes"> {
+interface OrderProps extends Pick<
+  DishDesktopProps,
+  "dish" | "audio" | "slower" | "voice" | "memory" | "motion"
+> {
   readonly said: DishOrder;
-  readonly running: RunningLine;
+  /** Lets the buttons on the cloth say a line, or end the one that is said. */
+  readonly sound: Ref<OrderSound>;
 }
 
-/**
- * The dish in words, and the lesson: the order and every extra, one of them large, with Play. An extra that is
- * added comes up large, and a click on a line says it.
- */
-function Order({
-  dish,
-  said,
-  running,
-  audio,
-  slower,
-  voice,
-  onVoiceChange,
-  memory,
-  motion,
-}: OrderProps) {
-  const window = useStageWindow();
+/** The dish in words, and its order on a slip of paper. */
+function Order({ dish, said, sound: handle, audio, slower, voice, memory, motion }: OrderProps) {
+  const { slug, note } = dish;
   const playbackRate = useSlower(slower) ? slowerRate : 1;
-  const { order, chosen } = said;
-  const ids = chosen.map(({ id }) => id);
-  const [picked, setPicked] = useState<Picked>({ id: undefined, among: ids });
-  const added = ids.find((id) => !picked.among.includes(id));
-  if (added !== undefined || picked.among.length !== ids.length)
-    setPicked({ id: added ?? picked.id, among: ids });
-  const whole = useSpokenLines({ audio, urls: said.urls, playbackRate });
-  const change =
-    whole.at === undefined ? chosen.find(({ id }) => id === picked.id) : chosen[whole.at - 1];
-  const sentence = change?.lines[voice] ?? order;
-  const amount = amountOf(order);
-  const [playsAtOnce] = useState(() => memory.takePlay(dish.slug));
-  const { playback, isYourTurn } = useSaidTwice({
-    running,
-    audio,
-    clip: sentence.clip,
-    playbackRate,
-    playsAtOnce,
-  });
-  const ride = useBallRide({
-    playback:
-      whole.at === undefined
-        ? { status: isYourTurn ? "idle" : playback.status, clipTime: playback.clipTime }
-        : whole,
-    line: sentence,
-    motion,
-    carry: audio,
-  });
-  const lines = [
-    {
-      id: undefined,
-      says: amount === undefined ? dish.name : `${dish.name}, ${amount}`,
-      line: order,
-    },
-    ...chosen.map((asked) => ({
-      id: asked.id,
-      says: asked.meaning,
-      line: asked.lines[voice],
-    })),
-  ];
-  const canPlay = sentence.clip !== undefined;
-  const playWhole = () => {
-    const starts = whole.status !== "playing";
-    endLine(running);
-    if (!starts) return whole.stop();
-    running.current = whole.stop;
-    whole.toggle();
-  };
-  useStageKeys({ " ": canPlay ? playback.toggle : undefined });
-  const note = sentence.clip?.source === "preview" ? "AI voice" : undefined;
-  const status = !canPlay
-    ? undefined
-    : playback.status === "idle" && whole.at === undefined && canSayWords(sentence)
-      ? "Click a word to hear it alone"
-      : whole.at === undefined
-        ? "Listen, say it, listen again"
-        : "The whole order";
-  const advice = adviceFor(dish.slug);
-  const hasRoom = window.width >= 1800 || (window.width >= 1200 && dish.name.length <= longName);
-  const vowel = onlyNewVowelIn(sentence.syllables);
-  const nameDiffers = whyTheNameDiffers[dish.slug];
+  const [playsAtOnce] = useState(() => memory.takePlay(slug));
+  const sound = useOrderSound({ audio, lines: said.lines, playbackRate, playsAtOnce });
+  useImperativeHandle(handle, () => sound);
+  useStageKeys({ " ": said.order.clip === undefined ? undefined : sound.play.toggle });
   return (
     <div
       data-ride-scroller=""
-      className="flex min-w-0 flex-1 flex-col overflow-y-auto px-10 pt-2 pb-2.5 [@media(44rem<height<=50rem)]:pt-5 tall:snug:px-14 tall:pt-8 tall:pb-6 grand:px-20 grand:pt-12"
+      className="flex min-w-0 flex-1 flex-col overflow-y-auto px-10 pt-2 pb-2.5 tall:snug:px-14 tall:pt-7 tall:pb-6 grand:px-20 grand:pt-12"
     >
-      <div className="flex flex-wrap items-center justify-between gap-x-4">
-        <h1 className="text-[2.25rem] leading-9 font-medium tracking-[-0.03em] text-balance wrap-anywhere tall:text-[2.75rem] tall:leading-13 grand:text-[5.5rem] grand:leading-23">
-          {dish.name}
+      <div className="flex shrink-0 flex-wrap items-baseline justify-between gap-x-4">
+        <h1 className="text-[2.25rem] leading-10 font-medium tracking-[-0.03em] text-balance wrap-anywhere tall:text-[2.75rem] tall:leading-13 grand:text-[5.5rem] grand:leading-23">
+          {said.name}
         </h1>
-        <div className="-mr-2 shrink-0">
-          <StageChoice
-            label={politeLabel}
-            options={voices.map((value) => ({
-              value,
-              text: politeText(dish.sentences[value].particle, value, hasRoom),
-            }))}
-            chosen={voice}
-            onChoose={(next) => {
-              endLine(running);
-              onVoiceChange(next);
-            }}
-            sound
-          />
-        </div>
+        <SoundsLink
+          name="dish-sounds"
+          className="text-ui-sm whitespace-nowrap text-muted-foreground underline underline-offset-4 hover:text-foreground grand:text-ui-md"
+        >
+          {soundsTitle}
+        </SoundsLink>
       </div>
-      <div className="flex flex-wrap gap-x-5 pt-1 text-ui-lead-lg tall:block tall:pt-2 tall:text-[1.3125rem] tall:leading-7.25 grand:text-[1.6875rem] grand:leading-9">
-        <p className="text-pretty">{dish.description}</p>
-        <TasteLine slug={dish.slug} className="tall:pt-1.5" />
+      <p className="text-ui-lead-lg text-pretty tall:pt-1 grand:text-[1.6875rem] grand:leading-9">
+        {said.description}
+      </p>
+      <div className="flex shrink-0 flex-wrap items-baseline gap-x-5 pb-1.5 tall:pt-1 tall:pb-4 grand:text-ui-lead-lg">
+        <TasteLine slug={slug} className="text-ui-lead" />
+        {note !== undefined && <p className="text-ui-sm text-pretty">{note}</p>}
+        <TasteAdvice sentences={adviceOf(slug, said)} className="text-ui-sm" />
       </div>
-      {dish.note !== undefined && (
-        <p className="pt-2 text-ui-md text-pretty grand:text-[1.1875rem] grand:leading-6.75">
-          {dish.note}
-        </p>
-      )}
-      <TasteAdvice
-        sentences={advice}
-        className="pt-1 text-ui-md text-pretty grand:text-[1.1875rem] grand:leading-6.75"
+      <OrderSlip
+        slug={slug}
+        said={said}
+        sound={sound}
+        voice={voice}
+        audio={audio}
+        playbackRate={playbackRate}
+        onSlowerChange={slower.set}
+        motion={motion}
       />
-      <section
-        aria-label="Learn to say it"
-        className="flex flex-1 shrink-0 flex-col py-0.5 [@media(44rem<height<=50rem)]:pt-2.5 tall:pt-5 tall:pb-3"
-      >
-        <ol aria-label="Your order, line by line" className="flex flex-1 flex-col">
-          {lines.map(({ id, says, line }, index) =>
-            id === change?.id ? (
-              <li
-                key={id ?? "order"}
-                className="flex flex-1 flex-col [@media(height>44rem)]:snug:not-last:pb-2.5"
-              >
-                <div className="flex flex-wrap items-baseline gap-x-3 pt-0.5 text-ui-md [@media(44rem<height<=50rem)]:pb-2 tall:pb-3 grand:text-ui-lead-lg">
-                  <LineNumber place={index} of={lines.length} />
-                  <p className="font-medium">{says}</p>
-                  <p aria-live="polite" className="text-muted-foreground">
-                    {isYourTurn ? (
-                      <span className="font-medium text-foreground">Your turn: say it</span>
-                    ) : (
-                      status
-                    )}
-                  </p>
-                </div>
-                <OrderWords
-                  sentence={sentence}
-                  isOneRow={change !== undefined}
-                  largest={largestWord(window)}
-                  least={window.width >= 1800 ? 40 : leastWord}
-                  ride={canPlay ? ride : undefined}
-                  onPart={(part) => {
-                    const { clip } = sentence;
-                    if (clip === undefined) return;
-                    endLine(running);
-                    audio.playPart(clip.url, part);
-                  }}
-                />
-              </li>
-            ) : (
-              <li key={id ?? "order"}>
-                <button
-                  type="button"
-                  data-slot="closed-line"
-                  onMouseDown={keepFocus}
-                  onClick={() => {
-                    endLine(running);
-                    setPicked({ id, among: ids });
-                  }}
-                  className="-mx-3 flex h-8 w-[calc(100%+1.5rem)] flex-wrap items-center gap-x-3 overflow-hidden rounded-full px-3 text-left text-ui-md leading-8 transition-colors duration-120 hover:bg-secondary tall:h-11 tall:leading-11 grand:text-ui-lead-lg"
-                >
-                  <LineNumber place={index} of={lines.length} />
-                  <span className="font-sound font-semibold">{soundOf(line)}</span>{" "}
-                  <span className="text-muted-foreground">{says}</span>
-                </button>
-              </li>
-            ),
-          )}
-        </ol>
-        {chosen.length === 0 && nameDiffers !== undefined && (
-          <p className="text-ui-sm tall:pt-1 tall:text-ui-md">{nameDiffers}</p>
-        )}
-        <p
-          data-slot="about-sounds"
-          className="pt-0.5 text-ui-sm text-pretty text-muted-foreground tall:pt-1 tall:text-ui-md"
-        >
-          {vowel === undefined ? (
-            whatTheLinesAre
-          ) : (
-            <>
-              <span className="pr-0.5 font-sound text-ui-lead leading-none font-semibold text-foreground">
-                {vowel}
-              </span>{" "}
-              {vowelHelp[vowel]}
-            </>
-          )}{" "}
-          <SoundsLink
-            name="dish-sounds"
-            toVowels={vowel !== undefined}
-            className="whitespace-nowrap underline underline-offset-4 hover:text-foreground"
-          >
-            {soundsTitle}
-          </SoundsLink>
-        </p>
-      </section>
-      <div className="flex shrink-0 flex-wrap items-center gap-4 pt-1 max-snug:gap-2 max-roomy:[&_kbd]:hidden tall:pt-4.5">
-        <StagePlayer
-          play={
-            canPlay && (
-              <PlayButton
-                playback={playback}
-                label={`Play: ${change?.meaning ?? dish.name}`}
-                ride={ride}
-                size="stage"
-              />
-            )
-          }
-        >
-          <StageSlower slower={playbackRate !== 1} onSlowerChange={slower.set} />
-        </StagePlayer>
-        {chosen.length > 0 && canPlay && (
-          <button
-            type="button"
-            aria-pressed={whole.status === "playing"}
-            onMouseDown={keepFocus}
-            onClick={playWhole}
-            className="h-13 shrink-0 rounded-full bg-card px-4 text-ui-md font-medium text-card-foreground transition-[scale,background-color,color] duration-120 ease-settle active:scale-96 aria-pressed:bg-primary aria-pressed:text-primary-foreground motion-reduce:active:scale-100 forced-colors:border"
-          >
-            Play all
-          </button>
-        )}
-        {note !== undefined && (
-          <p className="ml-auto shrink-0 text-ui-sm text-muted-foreground grand:text-ui-md">
-            {note}
-          </p>
-        )}
-      </div>
-      <StageClipError playback={playback} />
-      <NotEverything className="shrink-0 pt-2 tall:pt-4 grand:text-ui-md" />
+      <NotEverything className="mt-auto -mr-6 shrink-0 pt-1.5 tall:pt-4 grand:text-ui-md" />
     </div>
   );
 }
 
-interface Picked {
-  /** The extra whose line stands large, or `undefined` for the order. */
-  readonly id: OrderChangeId | undefined;
-  /** The extras in the order when it was picked, by id, because a page that loads again brings new objects. */
-  readonly among: readonly OrderChangeId[];
-}
-
-interface LineNumberProps {
-  readonly place: number;
-  readonly of: number;
-}
-
-/** The place of a line in the order. A line that stands alone has none. */
-function LineNumber({ place, of }: LineNumberProps) {
-  return of === 1 ? null : <span className="text-muted-foreground">{place + 1} </span>;
-}
-
-function soundOf({ syllables }: DishSentence): string {
-  return spokenWords(syllables)
-    .map((word) => word.map(({ soundSpelling }) => soundSpelling).join("-"))
-    .join(" ");
-}
-
-/** The polite word, with who says it where that stands beside the name of the dish. */
-function politeText(word: string, voice: Voice, hasRoom: boolean): string {
-  return hasRoom ? `${voice === "male" ? "Men" : "Women"} say ${word}` : word;
-}
-
-/** The longest name, in letters, that leaves room for who says which polite word. */
-const longName = 13;
 const smallPlate = "w-11 max-w-full snug:w-12.5 roomy:w-15 grand:w-21";
-const politeLabel = "Polite word";
 const noChanges: readonly OrderChange[] = [];
-/** The smallest words of an order, in frame px. They grow into the room that the text over them leaves. */
-const leastWord = 24;
 
-function largestWord({ width, height }: StageWindow): number {
-  if (width >= 1800 && height >= 900) return 88;
-  return Math.min(66, Math.round(height * 0.069), Math.round(width * 0.042));
-}
-
-function endLine(running: RunningLine): void {
-  running.current?.();
-  running.current = undefined;
-}
-
-interface ForTheVendorProps extends Pick<DishDesktopProps, "dish" | "audio" | "slower"> {
+interface ForTheVendorProps extends Pick<DishDesktopProps, "audio" | "slower"> {
   readonly said: DishOrder;
   readonly onOpen: () => void;
 }
 
 /** Fills the window with the order as the vendor reads it. */
 function ForTheVendor({
-  dish,
-  said: { order, after, chosen, urls },
+  said: { description, says, order, rows, lines, chosen },
   audio,
   slower,
   onOpen,
 }: ForTheVendorProps) {
   const shown = useShownInHistory("vendor");
   const playbackRate = useSlower(slower) ? slowerRate : 1;
-  const playback = useSpokenLines({ audio, urls, playbackRate });
+  const playback = useSpokenLines({ audio, urls: clipsOf(lines), playbackRate });
   useStopOnClose(shown.open, playback);
-  const amount = amountOf(order);
-  const says = amount === undefined ? dish.name : `${dish.name}, ${amount}`;
-  const lines = [order.thai, ...after.map(({ thai }) => thai)];
+  const thai = (lines.length === 1 ? rows : lines).map((row) => row.thai);
   return (
     <ThaiWindow
       {...shown}
       onOpen={onOpen}
       label="In Thai (for the vendor)"
-      thai={lines.join(" ")}
-      rows={after.length === 0 ? orderParts(order).thaiRows : lines}
+      thai={lines.map((line) => line.thai).join(" ")}
+      rows={thai}
       nameLabel="Your order (for you)"
       name={
         chosen.length === 0 ? says : `${says}. ${chosen.map(({ meaning }) => meaning).join(" ")}`
       }
-      detail={dish.description}
+      detail={description}
       remark={notEverything}
       playback={order.clip && playback}
-      {...(after.length > 0 && { playLabel: playWith(after.length) })}
+      {...(chosen.length > 0 && { playLabel: playWith(chosen.length) })}
       note={order.clip?.source === "preview" ? "AI voice" : undefined}
       trigger={
         <button

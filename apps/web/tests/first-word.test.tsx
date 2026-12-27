@@ -149,16 +149,8 @@ function PhraseOf({ connection }: PageProps) {
 }
 
 function DishOf({ connection }: PageProps) {
-  const { voice, choose } = useLearnerVoiceChoice(connection);
-  return (
-    <DishScreen
-      dish={packDish("pad-thai")}
-      audio={audio}
-      slower={slower}
-      voice={voice}
-      onVoiceChange={choose}
-    />
-  );
+  const { voice } = useLearnerVoiceChoice(connection);
+  return <DishScreen dish={packDish("pad-thai")} audio={audio} slower={slower} voice={voice} />;
 }
 
 const audio = new FakeAudioPlayer();

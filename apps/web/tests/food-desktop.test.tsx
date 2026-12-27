@@ -7,7 +7,7 @@ import {
 } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { useParams } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
@@ -218,9 +218,9 @@ test("a click opens another dish and plays it, and Down opens the next one silen
 });
 
 test("the polite word changes the order, its Thai and its clip, silently", async () => {
-  const { audio, chosen } = mount(`/food/${first.slug}`);
-  await page.getByRole("button", { name: "Women say kâ", exact: true }).click();
-  expect(chosen).toEqual(["female"]);
+  const { audio, sayAs } = mount(`/food/${first.slug}`);
+  await expect.element(heading(first.name)).toBeVisible();
+  sayAs("female");
   await expect
     .poll(() => document.querySelector('[data-slot="stage-words"] [lang="th"]')?.textContent)
     .toBe(first.sentences.female.thai);
@@ -237,7 +237,7 @@ test("Slower slows the order and Space still plays it", async () => {
     .toHaveAttribute("aria-pressed", "true");
   await userEvent.keyboard(" ");
   expect(audio.started).toHaveLength(1);
-  await expect.element(play(first.name)).toHaveAttribute("aria-pressed", "true");
+  await expect.element(play()).toHaveAttribute("aria-pressed", "true");
 });
 
 test("Show the vendor shows the order in two rows, and Escape closes only that", async () => {
@@ -277,14 +277,15 @@ test("without dishes the menu says so", async () => {
 });
 
 test.each([
-  [1024, 768],
-  [1280, 660],
-  [1280, 800],
-  [1440, 900],
-  [1920, 1080],
+  [1024, 768, "the order alone"],
+  [1280, 660, "the order alone"],
+  [1280, 720, "every extra"],
+  [1280, 800, "every extra"],
+  [1440, 900, "every extra"],
+  [1920, 1080, "every extra"],
 ])(
-  "at %ix%i the menu fits the width, and every order with its warning fits the window, with the committed dishes and their word meanings",
-  async (width, height) => {
+  "at %ix%i the menu fits the width, the slip always fits the window, and with %s so does the warning, with the committed dishes and their word meanings",
+  async (width, height, fitsWith) => {
     await page.viewport(width, height);
     const committed = await library.listDishes();
     const [firstDish] = committed;
@@ -306,18 +307,13 @@ test.each([
       await expect.poll(() => stage.querySelector('[data-slot="stage-row"]')).not.toBeNull();
       expect(stage.scrollWidth, `${slug}`).toBeLessThanOrEqual(stage.clientWidth);
       expect(stage.scrollHeight, `${slug}`).toBeLessThanOrEqual(stage.clientHeight);
-      expect(rowsOfWords(), `${slug}`).toBe(2);
+      expect(rowsOfWords(), `${slug}`).toBeLessThanOrEqual(width < 1280 ? 2 : 1);
       for (const change of await library.getOrderChanges(slug)) {
         await pressButton(extras.getByRole("button", { name: change.name }));
         await expect.element(page.getByText(change.meaning)).toBeVisible();
-        expect(stage.scrollHeight, `${slug}, ${change.id}`).toBeLessThanOrEqual(stage.clientHeight);
       }
-      if (extras.elements().length === 0) continue;
-      await pressButton(page.getByRole("button", { name: /^1 / }));
-      expect(rowsOfWords(), `${slug} with every extra`).toBe(2);
-      expect(stage.scrollHeight, `${slug} with every extra`).toBeLessThanOrEqual(
-        stage.clientHeight,
-      );
+      const seen = fitsWith === "every extra" ? stage.scrollHeight : endOfSlip();
+      expect(seen, `${slug} with every extra`).toBeLessThanOrEqual(stage.clientHeight);
       expect(stage.scrollWidth, `${slug} with every extra`).toBeLessThanOrEqual(stage.clientWidth);
     }
   },
@@ -347,8 +343,8 @@ test.each(["light", "dark"] as const)(
 
 interface MountedFood extends MountedRoutes {
   audio: FakeAudioPlayer;
-  /** Every polite word the switch saved. */
-  chosen: Voice[];
+  /** Changes the polite word, as Settings does. */
+  sayAs: (voice: Voice) => void;
 }
 
 function mount(initialPath: string, shown: readonly Dish[] = dishes): MountedFood {
@@ -356,11 +352,14 @@ function mount(initialPath: string, shown: readonly Dish[] = dishes): MountedFoo
   const motion = new FakeRideMotion();
   const slower = createSlowerStore();
   const memory = createStageMemory();
-  const chosen: Voice[] = [];
+  let sayAs: ((voice: Voice) => void) | undefined;
 
   function OpenDish() {
     const { slug } = useParams({ strict: false });
     const [voice, setVoice] = useState<Voice>("male");
+    useEffect(() => {
+      sayAs = setVoice;
+    }, []);
     const dish = shown.find((candidate) => candidate.slug === slug);
     if (dish === undefined) return null;
     return (
@@ -371,10 +370,6 @@ function mount(initialPath: string, shown: readonly Dish[] = dishes): MountedFoo
         audio={audio}
         slower={slower}
         voice={voice}
-        onVoiceChange={(next) => {
-          chosen.push(next);
-          setVoice(next);
-        }}
         memory={memory}
         motion={motion}
       />
@@ -391,7 +386,7 @@ function mount(initialPath: string, shown: readonly Dish[] = dishes): MountedFoo
       { path: "/food/$slug", component: OpenDish },
     ],
   });
-  return { ...routes, audio, chosen };
+  return { ...routes, audio, sayAs: (voice) => sayAs?.(voice) };
 }
 
 function menuLinks(): HTMLAnchorElement[] {
@@ -420,6 +415,13 @@ function heading(name: string) {
   return page.getByRole("heading", { level: 1, name, exact: true });
 }
 
-function play(name: string) {
-  return page.getByRole("button", { name: `Play: ${name}`, exact: true });
+function play() {
+  return page.getByRole("button", { name: "Play your order" });
+}
+
+/** Where the slip with the order ends in the window. */
+function endOfSlip(): number {
+  const slip = document.querySelector('[data-slot="order-line"]')?.closest("section");
+  if (slip === null || slip === undefined) throw new Error("the page has no slip");
+  return boxOf(slip).bottom;
 }

@@ -1,7 +1,6 @@
-import type { Dish, DishSentence, Voice } from "@streetthai/content";
+import { voices, type Dish, type DishSentence, type Voice } from "@streetthai/content";
 import { designTokens } from "@streetthai/ui";
 import { useParams } from "@tanstack/react-router";
-import { useState } from "react";
 import { beforeAll, describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
@@ -14,7 +13,6 @@ import { ThaiToShow } from "../src/components/thai-to-show.tsx";
 import { mountPaths, mountScreen, useRidePage } from "./ball-ride-harness.tsx";
 import { longestDish, packDish, packDishes, todaysDish, worstCaseDish } from "./dish-content.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
-import { FakeRideMotion } from "./fake-ride-motion.ts";
 import type { MountedRoutes } from "./router-harness.tsx";
 import {
   boxOf,
@@ -277,39 +275,29 @@ test("/food says so when no dishes are loaded", async () => {
   expect(page.getByRole("list").elements()).toEqual([]);
 });
 
-test("the dish page shows the name, the polite word, the lesson and Show the vendor, and nothing out of scope", async () => {
+test("the dish page shows the name, the order and Show the vendor, and nothing out of scope", async () => {
   const dish = await todaysDish("pad-kra-pao");
   mountDish(dish);
 
   await expect.element(page.getByRole("heading", { level: 1, name: dish.name })).toBeVisible();
   await expect.element(page.getByText("AI voice")).toBeInTheDocument();
   const main = page.getByRole("main").element();
+  await expect.poll(() => main.querySelectorAll("[data-tone]").length).toBeGreaterThan(3);
   expectStrokes(dish.sentences.male);
-  const words = [...main.querySelectorAll('[data-slot="lesson-line"] button')];
+  const words = main.querySelectorAll('[data-slot="word-button"]');
   expect(words.length).toBeGreaterThan(3);
-  expect(
-    controlNames(main).filter((name) => !words.some((word) => word.textContent === name)),
-  ).toEqual([
+  expect(controlNames(main).filter((name) => name !== "")).toEqual([
     "Back to Food",
-    "kráp",
-    "kâ",
+    "Play your order",
     "Slower",
-    "Men saykráp",
-    "Women saykâ",
     expect.stringMatching(new RegExp(`^Play: ${dish.name}, `)),
     "Show the vendor",
-    "Say it yourself",
   ]);
   expect(main.querySelector('[lang="th"]:not(.sr-only)')).toBeNull();
 
   await openVendor();
   const vendor = page.getByRole("dialog").element();
-  expect(controlNames(vendor)).toEqual([
-    "Close",
-    "Men saykráp",
-    "Women saykâ",
-    "Play it out loudAI voice",
-  ]);
+  expect(controlNames(vendor)).toEqual(["Close", "Play it out loudAI voice"]);
   for (const screen of [main, vendor]) {
     const besideTheWarning = screen.textContent.split(notEverything);
     expect(besideTheWarning, "the warning stands there once, word for word").toHaveLength(2);
@@ -318,50 +306,32 @@ test("the dish page shows the name, the polite word, the lesson and Show the ven
   }
 });
 
-const politeSwitches = [
-  { place: "the first screen", isForVendor: false, name: "Your polite word" },
-  { place: "the lesson", isForVendor: false, name: "Who says which polite word" },
-  { place: "the vendor's screen", isForVendor: true, name: "Who says which polite word" },
-];
+test("the order, the vendor and the sound all have the polite word of the Learner", async () => {
+  const dish = longestDish();
+  const { audio } = mountDish(dish, { voice: "female" });
+  await expect.poll(() => document.querySelector("main [data-tone]")).not.toBeNull();
+  expectStrokes(dish.sentences.female);
+  await openVendor();
+  const vendor = page.getByRole("dialog");
+  expect(vendorThai()).toBe(dish.sentences.female.thai);
+  await vendor.getByRole("button", { name: /^Play it out loud/ }).click();
+  expect(audio.started).toEqual([dish.sentences.female.clip?.url]);
+});
 
-test.each(politeSwitches)(
-  "the polite word on $place is one choice for the lesson, the vendor and the sound",
-  async ({ isForVendor, name }) => {
-    const dish = longestDish();
-    const { audio } = mountDish(dish);
-    const vendor = page.getByRole("dialog");
-    await expect.element(page.getByRole("button", { name: "Show the vendor" })).toBeVisible();
-    if (isForVendor) await openVendor();
-    const screen = isForVendor ? vendor : page.getByRole("main");
-    await screen.getByRole("group", { name }).getByRole("button", { name: /kâ$/ }).click();
-    if (!isForVendor) await openVendor();
-    expect(vendorThai()).toBe(dish.sentences.female.thai);
-    await vendor.getByRole("button", { name: /^Play it out loud/ }).click();
-    expect(audio.started).toEqual([dish.sentences.female.clip?.url]);
-    await vendor.getByRole("button", { name: "Close" }).click();
-    await expect.element(vendor).not.toBeInTheDocument();
-    expectStrokes(dish.sentences.female);
-    const chosen = [...document.querySelectorAll('main [aria-pressed="true"]')];
-    expect(chosen.map(({ textContent }) => textContent)).toEqual(["kâ", "Women saykâ"]);
+test.each(voices)(
+  "two stored sentences that share no words are each shown whole, and without a clip there is no Play (%s)",
+  async (voice) => {
+    const dish = worstCaseDish();
+    mountDish(dish, { voice });
+    await expect.poll(() => document.querySelector("main [data-tone]")).not.toBeNull();
+    expectStrokes(dish.sentences[voice]);
+    expect(page.getByRole("button", { name: /Play/ }).elements()).toEqual([]);
+
+    await openVendor();
+    expect(vendorThai()).toBe(dish.sentences[voice].thai);
+    expect(page.getByRole("button", { name: /Play/ }).elements()).toEqual([]);
   },
 );
-
-test("two stored sentences that share no words are each shown whole, and without a clip there is no Play", async () => {
-  const dish = worstCaseDish();
-  mountDish(dish);
-  await expect.element(page.getByRole("button", { name: "Show the vendor" })).toBeVisible();
-  expectStrokes(dish.sentences.male);
-  const choice = page.getByRole("group", { name: "Your polite word" });
-  await choice.getByRole("button", { name: "kâ" }).click();
-  await expect.element(choice.getByRole("button", { name: "kâ", pressed: true })).toBeVisible();
-  expectStrokes(dish.sentences.female);
-  expect(page.getByRole("button", { name: /Play/ }).elements()).toEqual([]);
-  expect(page.getByText(/^Listen|Tap a word/).elements()).toEqual([]);
-
-  await openVendor();
-  expect(vendorThai()).toBe(dish.sentences.female.thai);
-  expect(page.getByRole("button", { name: /Play/ }).elements()).toEqual([]);
-});
 
 test("Show the vendor fills the screen with the stored Thai, plays it, keeps the focus and returns to the dish", async () => {
   const dish = longestDish();
@@ -398,7 +368,7 @@ describe.each(["light", "dark"] as const)("in %s, the longest sentence at 360px"
     document.documentElement.classList.toggle("dark", theme === "dark");
     await zoomText(zoom);
     const { audio } = mountDish(longestDish());
-    await page.getByRole("button", { name: /^Play: / }).click();
+    await page.getByRole("button", { name: "Play your order" }).click();
     audio.fail(new ClipPlaybackError("offline"));
     await expect.element(page.getByRole("main").getByRole("alert")).toBeVisible();
     const main = page.getByRole("main").element();
@@ -491,7 +461,7 @@ test.each(["light", "dark"] as const)(
   async (theme) => {
     document.documentElement.classList.toggle("dark", theme === "dark");
     mountDish(longestDish());
-    await expect.element(page.getByRole("button", { name: "Say it yourself" })).toBeVisible();
+    await expect.element(page.getByRole("button", { name: "Show the vendor" })).toBeVisible();
     const { primary } = designTokens[theme].color;
     const footer = document.querySelector('main [data-slot="screen-footer"]');
     if (footer === null) throw new Error("the dish page has no footer");
@@ -504,6 +474,10 @@ test.each(["light", "dark"] as const)(
   },
 );
 
+interface DishOptions {
+  readonly voice?: Voice;
+}
+
 interface MountedDish extends MountedRoutes {
   audio: FakeAudioPlayer;
 }
@@ -511,7 +485,7 @@ interface MountedDish extends MountedRoutes {
 function mountFood(
   dishes: readonly Dish[],
   initialPath: string,
-  motion?: FakeRideMotion,
+  { voice = "male" }: DishOptions = {},
 ): MountedDish {
   const audio = new FakeAudioPlayer();
   const memory = createStageMemory();
@@ -527,17 +501,9 @@ function mountFood(
         path: "/food/$slug",
         component: function DishRoute() {
           const { slug } = useParams({ strict: false });
-          const [voice, setVoice] = useState<Voice>("male");
           const dish = dishes.find((candidate) => candidate.slug === slug);
           return dish === undefined ? null : (
-            <DishScreen
-              dish={dish}
-              audio={audio}
-              slower={slower}
-              voice={voice}
-              onVoiceChange={setVoice}
-              motion={motion}
-            />
+            <DishScreen dish={dish} audio={audio} slower={slower} voice={voice} />
           );
         },
       },
@@ -550,8 +516,8 @@ function tasteButton(name: string) {
   return page.getByRole("button", { name, exact: true });
 }
 
-function mountDish(dish: Dish, motion?: FakeRideMotion): MountedDish {
-  return mountFood([dish], `/food/${dish.slug}`, motion);
+function mountDish(dish: Dish, options?: DishOptions): MountedDish {
+  return mountFood([dish], `/food/${dish.slug}`, options);
 }
 
 async function openVendor(): Promise<void> {

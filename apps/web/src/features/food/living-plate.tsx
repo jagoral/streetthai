@@ -1,21 +1,23 @@
-import type { Dish, OrderChangeId } from "@streetthai/content";
+import type { Dish, DishMeat, OrderChangeId } from "@streetthai/content";
 import { cn } from "../../lib/utils.ts";
 import { DishPlate, EmptyPlate } from "./dish-plate.tsx";
-import { livingPlateFiles } from "./pictures/files.ts";
+import { livingPlateFiles, meatPlateFiles } from "./pictures/files.ts";
 
 export interface LivingPlateProps {
   readonly dish: Dish;
   readonly chosen: readonly OrderChangeId[];
+  /** What the Learner chose for it. Without it the plate has the usual meat. */
+  readonly meat?: DishMeat | undefined;
   readonly className?: string;
 }
 
 /**
- * The plate as it is ordered. An egg comes only when somebody asks for one. With less spicy two of
+ * The plate as it is ordered, with the meat that was chosen. An egg comes only when somebody asks for one. With less spicy two of
  * the chilies stay, and with no chili every loose slice leaves. Nothing else that belongs to the dish ever leaves
  * the plate. A dish without a drawing in layers shows its picture.
  */
-export function LivingPlate({ dish, chosen, className }: LivingPlateProps) {
-  const file = livingPlateFiles[dish.slug];
+export function LivingPlate({ dish, chosen, meat, className }: LivingPlateProps) {
+  const file = meatPlateFiles[dish.slug]?.[meat ?? ""] ?? livingPlateFiles[dish.slug];
   if (file === undefined) return <DishPlate dish={dish} className={cn(className)} />;
   const asksFor = (...ids: readonly OrderChangeId[]) => chosen.some((id) => ids.includes(id));
   return (
@@ -50,6 +52,11 @@ export function LivingPlate({ dish, chosen, className }: LivingPlateProps) {
       )}
     </svg>
   );
+}
+
+/** Whether there is a plate of the dish with this meat in place of the usual one. */
+export function hasPlateWith(slug: string, meat: DishMeat): boolean {
+  return meatPlateFiles[slug]?.[meat] !== undefined;
 }
 
 const withEgg: ReadonlySet<string> = new Set(["pad-kra-pao"]);

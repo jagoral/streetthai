@@ -11,7 +11,7 @@ import {
   type MeantPlaces,
   type PhraseSize,
 } from "@streetthai/ui";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useVoiced } from "../components/device-marks.tsx";
 import { TextRuler } from "../components/text-ruler.tsx";
 import {
@@ -61,6 +61,23 @@ export interface StageWordsProps {
   onWord?: ((word: number) => void) | undefined;
   /** The word that sounds alone. */
   litWord?: number | undefined;
+  over?: WordsOver | undefined;
+}
+
+/** What a page puts over some words of a line, such as a control. A screen reader reads it after the line. */
+export interface WordsOver {
+  /** The first of the words, from 0, and the word after the last one. They stand in one row. */
+  readonly from: number;
+  readonly to: number;
+  readonly render: (box: WordsBox | undefined) => ReactNode;
+}
+
+/** The place of some words with their strokes and meanings, in px from the top left of the line. */
+export interface WordsBox {
+  readonly left: number;
+  readonly top: number;
+  readonly width: number;
+  readonly height: number;
 }
 
 /**
@@ -86,6 +103,7 @@ export function StageWords({
   restsAtEnd = false,
   onWord,
   litWord,
+  over,
 }: StageWordsProps) {
   const { scale } = useStageWindow();
   const voiced = useVoiced();
@@ -203,6 +221,15 @@ export function StageWords({
           )}
         </div>
       )}
+      {line !== undefined &&
+        over?.render(
+          boxOf(over, {
+            syllables,
+            line,
+            meaningWidths: meanings === undefined ? [] : meaningWidths,
+            below: meanings === undefined ? 0 : meaningHeight * scale,
+          }),
+        )}
     </div>
   );
 }
@@ -379,6 +406,46 @@ function meaningsOf(
     texts: texts.slice(first, last),
     marks: texts.slice(first, last).map((_text, place) => marked?.has(first + place) === true),
   };
+}
+
+interface PlacedLine {
+  readonly syllables: readonly Syllable[];
+  readonly line: FittedLine;
+  readonly meaningWidths: readonly number[];
+  /** The height of the meanings under a row, in px. */
+  readonly below: number;
+}
+
+/** The box around the words of `over` and their meanings. */
+function boxOf(
+  { from, to }: Pick<WordsOver, "from" | "to">,
+  { syllables, line, meaningWidths, below }: PlacedLine,
+): WordsBox | undefined {
+  let top = 0;
+  for (const row of line.rows) {
+    const { size, places } = row;
+    const first = spokenWords(syllables.slice(0, row.from)).length;
+    const words = spokenWords(syllables.slice(row.from, row.to));
+    const height = size.rowHeight + below;
+    if (from >= first && to <= first + words.length) {
+      let start = 0;
+      const ends = words.map((word, index) => {
+        const width = lineWidth(word) * size.word;
+        const left = start + (places?.lefts[index] ?? 0);
+        const place = {
+          from: Math.min(start, left),
+          to: Math.max(start + width, left + (meaningWidths[first + index] ?? 0)),
+        };
+        start += places?.advances[index] ?? width + lineWordGap * size.word;
+        return place;
+      });
+      const covered = ends.slice(from - first, to - first);
+      const left = Math.min(...covered.map((place) => place.from));
+      return { left, top, width: Math.max(...covered.map((place) => place.to)) - left, height };
+    }
+    top += height + line.gap;
+  }
+  return undefined;
 }
 
 interface RowPart {
