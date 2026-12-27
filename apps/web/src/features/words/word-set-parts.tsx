@@ -3,6 +3,7 @@ import { getRouteApi, Link } from "@tanstack/react-router";
 import {
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
@@ -28,6 +29,7 @@ import {
   hasLanes,
   explainsStrokes,
   hasVerbUses,
+  isToneTwin,
   keepWordWhole,
   letterParts,
   noteParts,
@@ -214,6 +216,7 @@ export function WordRows({
     [tapRow],
   );
   const lanes = hasLanes(cards);
+  const twins = useMemo(() => cards.filter(({ id }) => isToneTwin(id)), [cards]);
   const placed = cards.map((card, index) => ({ card, index }));
   const isSplit = hasTwoColumns && movingPictures.has(set.id);
   const half = isSplit ? rowsInTwoColumns(set) : placed.length;
@@ -265,6 +268,7 @@ export function WordRows({
                 lanes={lanes}
                 drawing={pictures?.drawings[card.id]}
                 uses={uses?.get(card.id)}
+                twins={twins.some(({ id }) => id === card.id) ? twins : undefined}
                 openingMotion={pictures?.motion}
                 onClose={close}
                 {...row}

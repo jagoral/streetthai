@@ -1,0 +1,51 @@
+[data-picture="word-is-cheap"] {
+  --x0: 22px;
+  --y0: -1px;
+  --x1: 22px;
+  --y1: -1px;
+  --up1: -1px;
+  --x2: 44px;
+  --y2: -1px;
+  --up2: -12px;
+
+  .high-coin,
+  [data-step="0"] .low-coin {
+    opacity: 0;
+  }
+
+  .low-coin {
+    transform: translateY(-46px);
+  }
+
+  :is([data-step="1"], [data-step="2"]) {
+    & .low-coin {
+      transform: none;
+    }
+
+    & .high-price {
+      opacity: 0.25;
+    }
+  }
+
+  [data-step="2"] .cat-arm-right {
+    transform: rotate(-84deg) scaleY(1.2);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-step="1"]:not([data-next]) {
+      & .low-coin {
+        transition:
+          transform 420ms cubic-bezier(0.5, 0, 0.7, 1.1) var(--voice-at),
+          opacity 80ms linear var(--voice-at);
+      }
+
+      & .high-price {
+        transition: opacity 160ms linear var(--voice-at);
+      }
+    }
+
+    [data-step="2"]:not([data-next]) .cat-arm-right {
+      transition: transform 200ms var(--ease-settle) calc(var(--voice-at) + 560ms);
+    }
+  }
+}

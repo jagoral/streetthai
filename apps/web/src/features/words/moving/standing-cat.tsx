@@ -20,7 +20,13 @@ export function StandingCat({ children }: StandingCatProps) {
         strokeWidth="5"
         strokeLinecap="round"
       />
-      <path d="M-6 -14V-4M6 -14V-4" stroke={coat} strokeWidth="8" strokeLinecap="round" />
+      <path
+        d="M-6 -14V-4M6 -14V-4"
+        stroke={coat}
+        strokeWidth="8"
+        strokeLinecap="round"
+        className="standing-legs"
+      />
       <ellipse cx="-7.500" cy="-2.500" rx="6" ry="3" fill={coat} />
       <ellipse cx="7.500" cy="-2.500" rx="6" ry="3" fill={coat} />
       <ellipse cx="0" cy="-23" rx="13" ry="13.500" fill={coat} />
