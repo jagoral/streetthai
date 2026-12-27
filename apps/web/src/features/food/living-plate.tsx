@@ -33,18 +33,22 @@ export function LivingPlate({ dish, chosen, meat, className }: LivingPlateProps)
     >
       <EmptyPlate slug={dish.slug} />
       <use href={`${file}#always`} data-layer="always" />
-      <use
-        href={`${file}#last-chili`}
-        data-layer="last-chili"
-        data-there={!asksFor("no-chili")}
-        className="plate-layer"
-      />
-      <use
-        href={`${file}#more-chili`}
-        data-layer="more-chili"
-        data-there={!asksFor("less-spicy", "no-chili")}
-        className="plate-layer"
-      />
+      {!withoutChili.has(dish.slug) && (
+        <>
+          <use
+            href={`${file}#last-chili`}
+            data-layer="last-chili"
+            data-there={!asksFor("no-chili")}
+            className="plate-layer"
+          />
+          <use
+            href={`${file}#more-chili`}
+            data-layer="more-chili"
+            data-there={!asksFor("less-spicy", "no-chili")}
+            className="plate-layer"
+          />
+        </>
+      )}
       {withEgg.has(dish.slug) && (
         <use
           href={`${file}#fried-egg`}
@@ -79,3 +83,5 @@ function plateFile(slug: string, { chosen, meat }: OrderedPlate): string | undef
 }
 
 const withEgg: ReadonlySet<string> = new Set(["pad-kra-pao"]);
+/** The dishes with no loose chili on the plate, so that their picture never answers a wish about chili. */
+const withoutChili: ReadonlySet<string> = new Set(["pad-thai"]);
