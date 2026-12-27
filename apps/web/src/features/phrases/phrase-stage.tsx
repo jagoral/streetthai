@@ -49,6 +49,7 @@ import { StageMore } from "./stage-more.tsx";
 import type { MeaningsSetting } from "./meanings-setting.ts";
 import { meantWords, useWordMeanings } from "./word-meanings.ts";
 import { WordSwitch, useWordSwitch } from "./word-switch.tsx";
+import { cn } from "../../lib/utils.ts";
 import { inWholeNames } from "../../lib/in-whole-names.ts";
 
 export interface PhraseStageProps {
@@ -348,7 +349,10 @@ export function PhraseStage({
           }
         }
       />
-      <div ref={stage} className="flex min-h-0 flex-1 shrink-0 flex-col gap-5.5">
+      <div
+        ref={stage}
+        className={cn("flex min-h-0 flex-1 shrink-0 flex-col gap-5.5", isLow && "max-snug:gap-2.5")}
+      >
         <div data-trade="large" className="flex flex-1 origin-top-left flex-col">
           <StageWords
             key={reply ?? "yours"}
