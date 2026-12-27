@@ -269,8 +269,21 @@ export default defineConfig({
     nitro(nitroOptions),
     viteReact(),
     ...pwaPlugins,
+    ownPreviewPort(),
   ],
 });
+
+/** Gives each build a server of its own to write the pages from. A build whose port is taken fails at once. */
+function ownPreviewPort(): Plugin {
+  return {
+    name: "own-preview-port",
+    enforce: "post",
+    apply: (_config, { isPreview }) => isPreview === true,
+    // PLATFORM: nitro@3.0.261103-rc turns port 0, any free one, into 3000, and Bun gives a second
+    // server on `localhost` the same port at 127.0.0.1. Two builds then read each other's pages.
+    config: () => ({ preview: { host: "127.0.0.1", port: 0 } }),
+  };
+}
 
 function withoutCloseBundleServiceWorker(plugin: Plugin): Plugin {
   // PLATFORM: vite-plugin-pwa@2.0.0 builds the worker in `vite-plugin-pwa:build` closeBundle,
