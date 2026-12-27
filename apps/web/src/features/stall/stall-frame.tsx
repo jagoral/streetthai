@@ -179,7 +179,7 @@ function useOpenedHere(): RefObject<HTMLHeadingElement | null> {
 
 function Dashes({ line, said, total }: StallCount) {
   return (
-    <p className="flex gap-1.5 pr-3">
+    <p className="flex min-w-0 gap-1.5 pr-3 @max-[12rem]:gap-0.5">
       <span className="sr-only">
         Line {line} of {total}
       </span>
@@ -188,7 +188,7 @@ function Dashes({ line, said, total }: StallCount) {
           key={index}
           aria-hidden="true"
           className={cn(
-            "h-1 w-3.5 rounded-full",
+            "h-1 w-3.5 min-w-1 shrink rounded-full",
             index < said ? "bg-foreground" : "bg-stroke-link",
           )}
         />

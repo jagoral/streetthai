@@ -1,3 +1,4 @@
+import { isLowScreen } from "./stall-frame.tsx";
 import type { StallHeard } from "./stall-run.ts";
 
 export interface PickResultProps {
@@ -14,7 +15,7 @@ export function PickResult({ heard: { picked, question, after } }: PickResultPro
           {picked === question?.right ? "Right." : `Not quite. You chose “${picked}”.`}
         </span>
       )}{" "}
-      {after}
+      <span className={isLowScreen() ? "sr-only" : undefined}>{after}</span>
     </p>
   );
 }

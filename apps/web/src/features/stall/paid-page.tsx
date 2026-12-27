@@ -67,7 +67,7 @@ export function PaidPage({
       >
         Your drink is paid for.
       </StallHeading>
-      <p className="pt-2 text-ui-md text-muted-foreground">
+      <p className="pt-2 text-ui-md text-muted-foreground [@media(height<39rem)]:pt-0.5">
         {bought(plan, run)} {howItWent(run)}
       </p>
       <ul className="flex flex-col gap-1.5 pt-4 [@media(height<39rem)]:gap-0.5 [@media(height<39rem)]:pt-1.5">

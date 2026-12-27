@@ -37,7 +37,7 @@ export const stallHelp = {
  * change places.
  */
 export const stallReplies = {
-  oneMoment: { to: "same-again", meaning: "Sure, one moment." },
+  oneMoment: { to: "one-more-please", meaning: "Sure, one moment." },
   onlyCash: { to: "can-i-pay-by-card", meaning: "I only take cash." },
   cardIsFine: { to: "can-i-pay-by-card", meaning: "Yes, you can." },
   comeAgain: { to: "thank-you", meaning: "Come again!" },

@@ -165,7 +165,7 @@ export function turnAt(plan: StallPlan, step: StallStep, story: StallStory): Sta
       };
     case "price":
       return {
-        goal: "Your drink is ready. Find out the price.",
+        goal: "Your drink is ready. Ask the price.",
         choices: oneOfThree(plan, "askPrice", random),
         ways: [
           {

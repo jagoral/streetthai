@@ -2,6 +2,8 @@ import {
   createContentCatalog,
   stallOthers,
   stallPhrases,
+  stallWishes,
+  type ConversationCard,
   type StallPrice,
   type Voice,
   type WordLine,
@@ -31,16 +33,18 @@ import { zoomText } from "./zoom-text.ts";
 const stall = await createContentCatalog("user-testing", committedLibrary).getStallTalk();
 if (stall === undefined) throw new Error("the library has no talk at the stall");
 const talk = stall;
-const { lines, prices } = talk;
+const { lines, prices, drinks } = talk;
+const [tea] = drinks;
 const everything = new Set<string>([
   ...Object.values(stallPhrases),
+  ...Object.values(stallWishes),
   ...Object.values(stallOthers).flat(),
 ]);
-const before: LastVisit = { visits: 1, drink: "an iced tea", baht: 20 };
+const before: LastVisit = { visits: 1, drink: "A Thai iced tea", baht: 20 };
 
 useRidePage([390, 844]);
 
-test("the first talk shows the three prices, then leads over four lines to the end", async () => {
+test("the Learner orders, wishes, understands and pays, and the seller comes back to the wish", async () => {
   const opened = await open();
   await expect
     .element(page.getByRole("heading", { name: "The seller will say one of these prices." }))
@@ -49,26 +53,36 @@ test("the first talk shows the three prices, then leads over four lines to the e
   await press("Play 50 baht");
   expect(opened.audio.started).toEqual([prices[1]?.card.lines.female.clip?.url]);
   await press("Go to the stall");
-  expect(heading()).toMatch(/^You have just ordered an? /);
-  expect(text()).toContain("take, go back, home");
+  expect(heading()).toBe("It is your turn.");
+  expect(pictures()).toBe(2);
+  expect(text()).toContain("tea, iced, one, glass");
 
-  await expectGoal("You want to take it with you.");
-  await choose(lines.toGo.lines.male);
-  expect(heading()).toBe("I'll take it to go, please.");
-  expect(opened.audio.started.at(-1)).toBe(lines.toGo.lines.male.clip?.url);
-  await hear(opened);
+  await expectGoal("What would you like to drink? You decide.");
+  await choose(tea.card.lines.male);
+  expect(heading()).toBe("One Thai iced tea, please.");
+  expect(pictures()).toBe(0);
+  expect(opened.audio.started.at(-1)).toBe(tea.card.lines.male.clip?.url);
   await glide(opened.motion, 6000);
-  expect(heading()).toBe("I'll take it to go, please.");
+  expect(heading()).toBe("One Thai iced tea, please.");
   await press("I said it");
-  expect(heading()).toBe("Wait a moment, please.");
-  expect(opened.audio.started.at(-1)).toBe(lines.wait.lines.female.clip?.url);
-  expect(text()).toContain("The seller makes your drink.");
+  expect(heading()).toBe("Sure, got it.");
+  expect(pictures()).toBe(1);
   expect(choices()).toEqual([]);
   await hear(opened);
 
-  await expectGoal("Your drink is ready. Find out the price.");
+  await expectGoal("Tell the seller one more thing. You decide.");
+  expect(text()).toContain("sweet, not much, okay?");
+  await choose(lines.lessSweet.lines.male);
+  expect(text()).toContain("Say it aloud with the voice.");
+  expect(text()).not.toContain("Right.");
+  await press("I said it");
+  expect(text()).toContain("The seller makes your drink with less sugar.");
+  await hear(opened);
+
+  await expectGoal("Your drink is ready. Ask the price.");
   expect(text()).not.toContain("this, how much");
   await choose(lines.askPrice.lines.male);
+  expect(text()).toContain("Right. Say it aloud with the voice.");
   await press("I said it");
   await startSound(opened);
   expect(heading()).toBe("Listen.");
@@ -80,18 +94,36 @@ test("the first talk shows the three prices, then leads over four lines to the e
   expect(text()).toContain("Right.");
   await hear(opened);
 
-  await expectGoal("You would like to pay by card. Ask first.");
+  await expectGoal("How would you like to pay? You decide.");
   await choose(lines.askToPay.lines.male);
   await press("I said it");
   await startSound(opened);
   await hear(opened);
-  await press("By card");
+  await press("Yes");
   expect(heading()).toBe("I only take cash.");
-  expect(text()).toContain("Not quite. You chose “By card”.");
+  expect(text()).toContain("Not quite. You chose “Yes”.");
   expect(text()).toContain("Many small stalls take no cards, so carry some cash.");
   await hear(opened);
+  await expectGoal("Then tell the seller how you pay.");
+  await choose(lines.payCash.lines.male);
+  await press("I said it");
+  expect(heading()).toBe("Thank you!");
+  await press("Go on");
 
-  await expectGoal("You pay in cash. Thank the seller.");
+  await startSound(opened);
+  expect(heading()).toBe("Listen.");
+  expect(opened.audio.started.at(-1)).toBe(lines.isLessSweet.lines.female.clip?.url);
+  await hear(opened);
+  await press("Less sugar");
+  expect(heading()).toBe("Less sweet, right?");
+  expect(text()).toContain("Right. The seller remembers what you said.");
+  await hear(opened);
+  await expectGoal("That is what you asked for. Say so.");
+  await choose(lines.right.lines.male);
+  await press("I said it");
+  await hear(opened);
+
+  await expectGoal("You have your drink. Thank the seller.");
   await choose(lines.thanks.lines.male);
   await press("I said it");
   await hear(opened);
@@ -99,18 +131,17 @@ test("the first talk shows the three prices, then leads over four lines to the e
   expect(opened.visits.last()).toBeUndefined();
   await press("Go on");
   expect(heading()).toBe("Your drink is paid for.");
-  expect(text()).toMatch(
-    new RegExp(
-      `, ${right.baht} baht, in cash\\. You found 4 of 4 phrases at the first try and understood 1 of 2 answers\\.`,
-      "u",
-    ),
+  expect(text()).toContain(
+    `A Thai iced tea, less sweet, ${right.baht} baht, in cash. You understood 2 of 3 answers.`,
   );
-  expect(opened.visits.last()).toMatchObject({ visits: 1, baht: right.baht });
+  expect(text()).toContain("Next time, say that you take it to go.");
+  expect(opened.visits.last()).toEqual({ visits: 1, drink: "A Thai iced tea", baht: right.baht });
 
   await press("Play. How much is this?");
   expect(opened.audio.started.at(-1)).toBe(lines.askPrice.lines.male.clip?.url);
   await press("Again");
-  expect(heading()).toMatch(/^You have just ordered an? /);
+  expect(heading()).toBe("It is your turn.");
+  expect(text()).toContain("Last time you had a Thai iced tea.");
   await expect.element(page.getByText("Say it aloud first, from memory.")).toBeVisible();
   expect(opened.left).toBe(0);
 });
@@ -118,62 +149,60 @@ test("the first talk shows the three prices, then leads over four lines to the e
 test("from the second talk on the phrases come after the line was said from memory", async () => {
   await open({ last: before });
   await expect.element(page.getByText("Say it aloud first, from memory.")).toBeVisible();
-  expect(text()).not.toContain("glàp");
+  expect(text()).not.toContain("chaa");
   await press("Now find it");
-  expect(text()).toContain("glàp");
+  expect(text()).toContain("chaa");
 });
 
 test.each([
-  ["cash", undefined, "I only take cash.", "You pay in cash. Thank the seller.", "in cash"],
-  ["a card", before, "Yes, you can.", "You pay by card. Thank the seller.", "by card"],
+  ["toGo", undefined, "Would you like a bag?", "to go, without a bag"],
+  ["toGo", before, "Would you like a bag?", "to go, without a bag"],
+  ["noBag", undefined, "This one, right?", "without a bag"],
+  ["noBag", before, "Would you like a receipt?", "without a bag, without a receipt"],
+  ["lessSweet", before, "Less sweet, right?", "less sweet"],
 ] as const)(
-  "a seller who takes %s says so, and the end says the same, also after a wrong pick",
-  async (_what, last, answer, goal, paid) => {
+  "the wish %s after the talk %j leads to “%s”, and the end says what the Learner got",
+  async (wish, last, asked, got) => {
     const opened = await open(last && { last });
     const headings: (string | undefined)[] = [];
-    const goals: string[] = [];
-    for (let step = 0; step < 40 && heading() !== "Your drink is paid for."; step += 1) {
-      if (hasButton("Now find it")) await press("Now find it");
-      goals.push(document.querySelector('main [role="group"]')?.ariaLabel ?? "");
-      await stumbleOn(opened, "male");
+    for (let step = 0; step < 50 && heading() !== "Your drink is paid for."; step += 1) {
+      await stumbleOn(opened, "male", wish);
       headings.push(heading());
     }
-    expect(headings).toContain(answer);
-    expect(goals).toContain(goal);
+    expect(headings).toContain(asked);
+    expect(headings).toContain(last === undefined ? "I only take cash." : "Yes, you can.");
+    const pays = last === undefined ? "in cash" : "by card";
     expect(text()).toMatch(
-      new RegExp(
-        `baht, ${paid}\\. You found 0 of 4 phrases at the first try and understood 0 of 2 answers`,
-        "u",
-      ),
+      new RegExp(`${got}, \\d+ baht, ${pays}\\. You understood 0 of 3 answers\\.`, "u"),
     );
   },
 );
 
 test("a wrong phrase sounds, says what it means and leaves the others open", async () => {
-  const opened = await open();
-  await press("Go to the stall");
-  const [wrong] = choices().filter((one) => !one.textContent?.includes("glàp"));
+  const opened = await openAt("askPrice", {}, "find");
+  const sounded = opened.audio.started.length;
+  const [wrong] = choices().filter((one) => !one.textContent?.includes("tâo"));
   if (wrong === undefined) throw new Error("no wrong phrase");
   await act(() => wrong.click());
-  expect(opened.audio.started).toHaveLength(1);
+  expect(opened.audio.started).toHaveLength(sounded + 1);
   const status = document.querySelector('main [role="status"]')?.textContent;
   expect(status).toMatch(/^Not now\. That one says “.+”$/u);
   expect(wrong.ariaDisabled).toBe("true");
   await act(() => wrong.click());
-  expect(opened.audio.started).toHaveLength(1);
+  expect(opened.audio.started).toHaveLength(sounded + 1);
   expect(choices().filter(({ ariaDisabled }) => ariaDisabled !== "true")).toHaveLength(2);
-  await choose(lines.toGo.lines.male);
-  expect(heading()).toBe("I'll take it to go, please.");
+  await choose(lines.askPrice.lines.male);
+  expect(heading()).toBe("How much is this?");
 });
 
 test("a woman hears her own lines in her voice, and a man answers", async () => {
   const opened = await open({ voice: "female" });
   await press("Go to the stall");
-  await choose(lines.toGo.lines.female);
+  await choose(tea.card.lines.female);
   expect(text()).toContain("kâ");
-  expect(opened.audio.started.at(-1)).toBe(lines.toGo.lines.female.clip?.url);
+  expect(opened.audio.started.at(-1)).toBe(tea.card.lines.female.clip?.url);
   await press("I said it");
-  expect(opened.audio.started.at(-1)).toBe(lines.wait.lines.male.clip?.url);
+  expect(opened.audio.started.at(-1)).toBe(lines.gotIt.lines.male.clip?.url);
 });
 
 test("the talk never goes on by itself: each line waits for the same button", async () => {
@@ -241,7 +270,7 @@ test("without a sound the talk goes on, and an answer that nobody heard is no mi
   expect(prices.map(({ card }) => card.meaning)).toContain(heading());
   expect(text()).not.toMatch(/Right\.|Not quite/);
   await fail(opened);
-  await expectGoal("You would like to pay by card. Ask first.");
+  await expectGoal("How would you like to pay? You decide.");
 });
 
 test("an answer that a call cuts off can be heard again or left out", async () => {
@@ -293,9 +322,9 @@ test("the second tap of a double tap presses nothing on the next page", async ()
   await press("Now find it", 2);
   expect(hasButton("Now find it")).toBe(true);
   await press("Now find it");
-  await choose(lines.toGo.lines.male, 2);
+  await choose(tea.card.lines.male, 2);
   expect(hasButton("I said it")).toBe(false);
-  await choose(lines.toGo.lines.male);
+  await choose(tea.card.lines.male);
   await press("I said it", 2);
   expect(hasButton("I said it")).toBe(true);
 });
@@ -303,24 +332,27 @@ test("the second tap of a double tap presses nothing on the next page", async ()
 test("the focus goes to the goal once the phrases show", async () => {
   await open({ last: before });
   await press("Now find it");
-  await expect.element(page.getByText("You want to take it with you.")).toHaveFocus();
+  await expect.element(page.getByText("What would you like to drink? You decide.")).toHaveFocus();
 });
 
 test("each page names the line that the talk is at", async () => {
   const opened = await openAt("askPrice");
-  expect(document.body.textContent).toContain("Line 2 of 4");
+  expect(document.body.textContent).toContain("Line 3 of 6");
   await press("I said it");
-  expect(document.body.textContent).toContain("Line 2 of 4");
+  expect(document.body.textContent).toContain("Line 3 of 6");
   await startSound(opened);
   await hear(opened);
   await press("20 baht");
-  expect(document.body.textContent).toContain("Line 3 of 4");
+  expect(document.body.textContent).toContain("Line 4 of 6");
 });
 
 test("on a desktop the whole talk works with the keys", async () => {
   await page.viewport(1280, 800);
   const opened = await open({ isWide: true });
   await key("Enter");
+  await key(placeOf(tea.card.lines.male));
+  await key("Enter");
+  await hear(opened);
   await key(placeOf(lines.toGo.lines.male));
   await key("Enter");
   await hear(opened);
@@ -358,7 +390,7 @@ test.for([
     if (zoom > 1) await zoomText(zoom);
     const opened = await open({ voice, isWide: width >= 1024 });
     const seen: (string | undefined)[] = [];
-    for (let step = 0; step < 40; step += 1) {
+    for (let step = 0; step < 60; step += 1) {
       const main = page.getByRole("main").element();
       await settle(main);
       expectTextInside(main);
@@ -373,7 +405,7 @@ test.for([
     }
     expect(seen.at(-1)).toBe("Your drink is paid for.");
     expect(boxOf(button("Done")).width).toBeGreaterThan(80);
-    expect(text()).toContain("Next time you say each phrase from memory first.");
+    expect(text()).toContain("Next time, ");
   },
 );
 
@@ -427,48 +459,80 @@ async function open({
   return opened;
 }
 
-/** Opens the first talk on the page where the Learner says one of the lines, whose clip begins. */
-async function openAt(line: "askPrice", setup: Setup = {}): Promise<Opened> {
+/** Opens the first talk where the Learner finds the line, or says it while its clip begins. */
+async function openAt(
+  line: "askPrice",
+  setup: Setup = {},
+  at: "find" | "say" = "say",
+): Promise<Opened> {
   const opened = await open(setup);
   await press("Go to the stall");
-  await choose(lines.toGo.lines.male);
-  await press("I said it");
-  await hear(opened);
-  await choose(lines[line].lines.male);
+  for (const said of [tea.card, lines.toGo]) {
+    await choose(said.lines.male);
+    await press("I said it");
+    await hear(opened);
+  }
+  if (at === "say") await choose(lines[line].lines.male);
   return opened;
 }
 
 /** Goes on as a Learner who first takes every wrong phrase and misses every answer, because then the page is fullest. */
-async function stumbleOn(opened: Opened, voice: Voice): Promise<void> {
-  const next = ["Go to the stall", "I said it", "Go on"].find(hasButton);
+async function stumbleOn(
+  opened: Opened,
+  voice: Voice,
+  wish: "lessSweet" | "toGo" | "noBag" = "toGo",
+): Promise<void> {
+  const next = ["Go to the stall", "Now find it", "I said it", "Go on"].find(hasButton);
   if (next !== undefined) return press(next);
   if (heading() === "Listen.") {
     await startSound(opened);
     await hear(opened);
-    if (hasButton("By card")) {
-      const isCash = opened.audio.started.some((url) =>
-        Object.values(lines.onlyCash.lines).some(({ clip }) => clip?.url === url),
-      );
-      return press(isCash ? "By card" : "In cash");
-    }
-    return press(`${priceThatSounds(opened).baht === 20 ? 50 : 20} baht`);
+    return press(wrongAnswer(opened));
   }
   if (choices().length === 0) return hear(opened);
   const goal = document.querySelector('main [role="group"]')?.ariaLabel ?? "";
-  const line = goals.find(([start]) => goal.startsWith(start))?.[1];
-  if (line === undefined) throw new Error(`no line for ${goal}`);
-  const right = lines[line].lines[voice];
-  const wrong = choices().find(
-    (one) => one.ariaDisabled !== "true" && spelled(one) !== spelling(right),
-  );
-  return wrong === undefined ? choose(right) : act(() => wrong.click());
+  const [, ...ids] = goals.find(([start]) => goal.startsWith(start)) ?? [];
+  const fits = goal.startsWith("Tell") ? [lines[wish]] : ids.map((id) => lines[id]);
+  const rights = [
+    ...fits,
+    ...(goal.startsWith("What would") ? drinks : []).map(({ card }) => card),
+  ];
+  const spellings = rights.map((card) => spelling(card.lines[voice]));
+  const wrong = isOpen(goal)
+    ? undefined
+    : choices().find(
+        (one) => one.ariaDisabled !== "true" && !spellings.includes(spelled(one) ?? ""),
+      );
+  const [right] = rights;
+  if (right === undefined) throw new Error(`no line for ${goal}`);
+  return wrong === undefined ? choose(right.lines[voice]) : act(() => wrong.click());
+}
+
+/** Whether every phrase of the page fits. */
+function isOpen(goal: string): boolean {
+  return goal.startsWith("What would") || goal.startsWith("Tell the seller one more");
+}
+
+function wrongAnswer(opened: Opened): string {
+  const sounded = opened.audio.started.at(-1);
+  const says = ({ lines: spoken }: ConversationCard) =>
+    Object.values(spoken).some(({ clip }) => clip?.url === sounded);
+  if (hasButton("Yes")) return says(lines.onlyCash) ? "Yes" : "No";
+  if (hasButton("A bag")) return says(lines.isLessSweet) ? "A bag" : "Less sugar";
+  return `${priceThatSounds(opened).baht === 20 ? 50 : 20} baht`;
 }
 
 const goals = [
-  ["You want to take it", "toGo"],
+  ["What would you like to drink"],
+  ["Tell the seller one more"],
   ["Your drink is ready", "askPrice"],
-  ["You would like to pay", "askToPay"],
-  ["You pay", "thanks"],
+  ["How would you like to pay", "askToPay", "payCash"],
+  ["Then tell the seller", "payCash"],
+  ["That is what you asked", "right"],
+  ["The seller points", "right"],
+  ["Do you want a bag", "noBag", "yes"],
+  ["Do you want a receipt", "no", "yes"],
+  ["You have your drink", "thanks"],
 ] as const;
 
 /** Lets the clip end. */
@@ -562,6 +626,13 @@ function spelling({ syllables }: WordLine): string {
   return syllables
     .map(({ soundSpelling, joinsNext }) => `${soundSpelling}${joinsNext ? "-" : ""}`)
     .join("");
+}
+
+/** How many pictures of drinks the page shows. */
+function pictures(): number {
+  return [...document.querySelectorAll('main [data-slot="dish-picture"]')].filter((one) =>
+    one.checkVisibility(),
+  ).length;
 }
 
 function heading(): string | undefined {

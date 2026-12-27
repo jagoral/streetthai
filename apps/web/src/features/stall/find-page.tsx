@@ -115,7 +115,7 @@ export function FindPage({
                       {drinkOf(plan, card.id) !== undefined && (
                         <DishPicture
                           slug={drinkOf(plan, card.id)?.slug ?? ""}
-                          className="-my-1 -ml-2 size-14 max-[374px]:size-12"
+                          className="-my-1 -ml-2 size-[56px] max-[374px]:size-[48px] @max-[16rem]:hidden [@media(height<39rem)]:size-[44px]"
                         />
                       )}
                       <span className="min-w-0">
