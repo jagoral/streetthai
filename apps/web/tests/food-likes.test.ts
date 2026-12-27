@@ -19,8 +19,9 @@ import {
   orderInWords,
   type FoodLikes,
 } from "../src/features/food/food-likes.ts";
+import { dishGroups } from "../src/features/food/dish-groups.ts";
 import { areaKey, createArea } from "../src/lib/area.ts";
-import { todaysDish } from "./dish-content.ts";
+import { todaysCatalog, todaysDish } from "./dish-content.ts";
 import { mapStorage } from "./map-storage.ts";
 
 const dishes = await Promise.all(
@@ -40,6 +41,29 @@ test("dishes that usually have the liked meat come first, and none is left out",
   expect(meatFirstSays(dishes, mildChicken)).toBe("Dishes that usually have chicken come first.");
   expect(meatFirstSays(dishes, { ...noLikes, meat: "beef" })).toBe("Pad kra pao opens with beef.");
 });
+
+test.each([
+  ["minced-pork", /\bpork\b/iu],
+  ["chicken", /\bchicken\b/iu],
+  ["crispy-pork", /\bpork\b/iu],
+  ["beef", /\bbeef\b/iu],
+  ["shrimp", /\bshrimp\b/iu],
+] as const)(
+  "with %s only dishes whose description names it move up, inside their kind, and Pad kra pao stays first",
+  async (meat, named) => {
+    const all = await todaysCatalog.listDishes();
+    const groups = dishGroups(likedMeatFirst(all, { ...noLikes, meat }));
+    expect(groups.map(({ kind }) => kind)).toEqual(dishGroups(all).map(({ kind }) => kind));
+    expect(groups[0]?.star.slug).toBe("pad-kra-pao");
+    for (const { kind, star, others } of groups) {
+      const usual = all.filter((dish) => dish.kind === kind && dish.slug !== "pad-kra-pao");
+      const has = usual.filter(({ description }) => named.test(description));
+      const rest = usual.filter((dish) => !has.includes(dish));
+      const shown = [star, ...others].filter(({ slug }) => slug !== "pad-kra-pao");
+      expect(shown).toEqual([...has, ...rest]);
+    }
+  },
+);
 
 test("a dish names what somebody likes and it has no line for, but a drink does not", () => {
   const missing = dishes.map((dish) => [dish.slug, likedWithoutLine(dish, mildChicken)]);

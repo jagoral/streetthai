@@ -51,7 +51,7 @@ test.each([
     await expect.poll(() => dishes().toSorted()).toEqual(all.toSorted());
     const kraPao = page.getByRole("link", { name: "Pad kra pao" });
     const words = () => kraPao.element().textContent;
-    await expect.poll(words).toContain("Yours: chicken, fried egg, less spicy");
+    await expect.poll(words).toContain("You ask for: chicken, fried egg, less spicy");
     expect(words()).toContain("minced pork");
     await expect.element(own()).not.toBeInTheDocument();
     await kraPao.click();

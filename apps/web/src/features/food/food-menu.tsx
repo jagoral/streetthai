@@ -616,7 +616,7 @@ function MenuItem({ dish, isStar, isStop, withTaste, order, onFocus }: MenuItemP
               id={`asks-${slug}`}
               className="block pt-1 text-ui-md font-medium text-pretty grand:text-ui-lead"
             >
-              Yours: {asks}
+              You ask for: {asks}
             </span>
           )}
         </span>
