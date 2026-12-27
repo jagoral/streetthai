@@ -14,7 +14,7 @@ import { phrasesOf } from "../topics/topic-words.ts";
 import { wordsOf } from "../words/set-words.ts";
 import { wordsOfPhrase } from "../words/phrase-words.ts";
 import { AnswerRow } from "./answer-row.tsx";
-import { answerTo } from "./answers-to-questions.ts";
+import { openAnswerTo } from "./answers-to-questions.ts";
 import type { DayEnd } from "../old-lines/met-days.ts";
 import { AlsoSayRow } from "./also-say-row.tsx";
 import { useReturnToRow } from "./also-say.tsx";
@@ -140,9 +140,11 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
       endsDay={endsDay !== undefined}
       aside={aside}
       answerTo={({ id }, question) => {
-        const answer = answerTo(content, conversationStore.read(), id, question);
-        if (answer === undefined || phraseGate(answer.phrase, access) !== "open") return undefined;
-        return <AnswerRow key={`${id} ${question}`} answer={answer} voice={voices.voice} />;
+        const { occupation } = conversationStore.read();
+        const answer = openAnswerTo(content, { occupation, access }, id, question);
+        return (
+          answer && <AnswerRow key={`${id} ${question}`} answer={answer} voice={voices.voice} />
+        );
       }}
       card={card}
       topic={topic}

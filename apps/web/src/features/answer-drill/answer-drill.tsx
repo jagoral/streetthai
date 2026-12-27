@@ -15,7 +15,6 @@ import { whyHighPoliteWord } from "../../lib/high-polite-word.ts";
 import { answerQuestions, type AnswerSource } from "./answer-questions.ts";
 import {
   heardBefore,
-  inVoice,
   keepAsked,
   keepRun,
   keptRun,
@@ -76,8 +75,7 @@ function Drill({
   motion,
 }: LoadedDrillProps) {
   const navigate = useNavigate();
-  const [run, setRun] = useState<AnswerRun>(() => openRun() ?? newRun("female"));
-  const [voice, setVoice] = useState<Voice>(openAnswer(run)?.voice ?? "female");
+  const [run, setRun] = useState<AnswerRun>(() => openRun() ?? newRun());
   const [playsNext, setPlaysNext] = useState(false);
   const question = openAnswer(run);
   const { round, questions } = run;
@@ -89,14 +87,13 @@ function Drill({
     const kept = keptRun(memory);
     const open = new Set(source.met.map(({ id }) => id));
     if (kept === undefined || !kept.questions.every(({ id }) => open.has(id))) return undefined;
-    return onStage ? inVoice(kept, openAnswer(kept)?.voice ?? "female") : kept;
+    return kept;
   }
 
-  function newRun(stageVoice: Voice): AnswerRun {
-    const asked = startRun(
+  function newRun(): AnswerRun {
+    return startRun(
       answerQuestions({ ...source, heard: heardBefore(memory, missed.read()) }, random),
     );
-    return onStage ? inVoice(asked, stageVoice) : asked;
   }
 
   /** Keeps it at once, because the end asks which answers were just missed. */
@@ -139,7 +136,7 @@ function Drill({
 
   function startAgain() {
     setPlaysNext(false);
-    setRun(newRun(voice));
+    setRun(newRun());
   }
 
   if (question !== undefined) {
@@ -162,10 +159,6 @@ function Drill({
         key={question.id}
         {...shared}
         index={round.index}
-        onVoiceChange={(chosen) => {
-          setVoice(chosen);
-          setRun(inVoice(run, chosen));
-        }}
         onClose={() => leave("key")}
         playAtOnce={playsNext}
       />
@@ -184,7 +177,7 @@ function Drill({
     ) : (
       <AnswersLater exit={exit} />
     );
-  const hasMore = newRun(voice).questions.length > 0;
+  const hasMore = newRun().questions.length > 0;
   const end = {
     run,
     audio,
