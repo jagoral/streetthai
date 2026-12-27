@@ -51,7 +51,7 @@
   bottom: 0;
   width: 100%;
   overflow: visible;
-  transition: opacity 220ms var(--ease-settle);
+  transition: opacity 80ms linear;
 
   @starting-style {
     opacity: 0;
