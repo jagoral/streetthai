@@ -128,7 +128,8 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
                   end={endsDay}
                   onSkip={() => {
                     onMeet?.();
-                    if (offer) metDays.keepOffer({ ...offer, passed: offer.lines });
+                    if (offer)
+                      metDays.keepOffer({ ...offer, passed: [...offer.passed, ...offer.lines] });
                   }}
                 />
               ) : (

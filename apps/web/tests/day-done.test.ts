@@ -64,6 +64,13 @@ test("a phrase that was heard on Home of a desktop is gone on to as well", () =>
   expect(phone.done()).toBeUndefined();
 });
 
+test("phrases that another device has left behind today do not disturb it", () => {
+  const phone = secondDay();
+  phone.meet(...snack);
+  phone.leaveOld("where-toilet");
+  expect(phone.done()).toBeDefined();
+});
+
 test("a phrase from elsewhere does not undo it", () => {
   const phone = doneToday();
   phone.meet("stop-here");
@@ -184,8 +191,8 @@ function device() {
     hearOld() {
       for (const id of metDays.offer()?.lines ?? []) metDays.repeat(id);
     },
-    leaveOld() {
-      passed(metDays.offer()?.lines ?? []);
+    leaveOld(...others: readonly string[]) {
+      passed([...others, ...(metDays.offer()?.lines ?? [])]);
     },
     done: () => doneDay({ content, metDays, places: places.read(), hasPaidAccess: false }),
   };

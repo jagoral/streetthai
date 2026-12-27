@@ -28,7 +28,7 @@ export interface MetRecord {
 export interface Offer {
   readonly day: LocalDay;
   readonly lines: readonly string[];
-  /** Those of them that the Learner has left behind today, heard or not. */
+  /** Those that the Learner has left behind today, heard or not. It only grows, and may hold others than `lines`. */
   readonly passed: readonly string[];
   /** The last phrase of the Scene that the day began with. Once it is met, the second part comes. */
   readonly until?: string | undefined;
