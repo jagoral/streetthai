@@ -116,12 +116,12 @@ export function DishScreen({
             >
               <Chevron direction="back" className="size-5.5" />
             </Link>
-            <div className="min-w-0 flex-1 @max-[18rem]:order-last @max-[18rem]:basis-full @max-[18rem]:px-2.5">
+            <div className="min-w-0 flex-1 @max-[15rem]:order-last @max-[15rem]:basis-full @max-[15rem]:px-2.5">
               <h1
                 tabIndex={-1}
                 className={cn(
                   "text-[1.5rem] leading-7 font-medium tracking-[-0.02em] text-balance wrap-anywhere outline-none transition-[translate] duration-200 ease-settle compact:text-[1.375rem] short:text-[1.25rem] motion-reduce:transition-none",
-                  chosen.length === 0 && said.isUsual && "@min-[18rem]:translate-y-2.5",
+                  chosen.length === 0 && said.isUsual && "@min-[15rem]:translate-y-2.5",
                 )}
               >
                 {said.name}

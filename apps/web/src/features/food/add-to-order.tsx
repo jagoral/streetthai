@@ -54,15 +54,17 @@ export function AddToOrder({ changes, chosen, onToggle }: AddToOrderProps) {
 export interface AddedProps {
   /** The meat that was chosen in place of the usual one. */
   readonly meat: string | undefined;
+  /** What the Learner asks for, on a phone. The line then begins with "You ask for", so that "no chili" is a request and never a fact about the dish. */
   readonly chosen?: readonly OrderChange[];
   readonly className: string;
 }
 
 /** What is not as usual in the order, in a few words that go on after the name of the dish. The meat stands first, so that nobody orders pork without noticing. */
-export function Added({ meat, chosen = [], className }: AddedProps) {
-  const names = [...(meat === undefined ? [] : [meat]), ...chosen.map(({ name }) => name)];
+export function Added({ meat, chosen, className }: AddedProps) {
+  const names = [...(meat === undefined ? [] : [meat]), ...(chosen ?? []).map(({ name }) => name)];
   return (
     <p data-slot="added" className={className}>
+      {chosen !== undefined && names.length > 0 && "You ask for: "}
       {names.map((name, index) => (
         <Fragment key={name}>
           <span className="added-word inline-block">

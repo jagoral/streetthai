@@ -620,7 +620,7 @@ html:active-view-transition-type(dish) {
   }
 
   .dish-plate-phone {
-    width: min(62cqi, 42dvh);
+    width: min(62cqi, 28dvh);
   }
 
   .dish-body,

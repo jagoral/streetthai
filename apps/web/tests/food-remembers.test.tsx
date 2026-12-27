@@ -267,6 +267,15 @@ test("the box keeps its shape beside the longest wish in large text on a narrow 
   expect(document.documentElement.scrollWidth).toBe(320);
 });
 
+test("in a low window every wish is in sight beside the order, also after three of them", async () => {
+  await page.viewport(640, 400);
+  await openDish("Pad kra pao");
+  const wishes = page.getByRole("group", { name: "Change your order" }).getByRole("button");
+  await expect.element(wishes.last()).toBeInViewport({ ratio: 1 });
+  for (const name of ["Less spicy", "Less oil", "Less rice"]) await wish(name).click();
+  await expect.element(wishes.last()).toBeInViewport({ ratio: 1 });
+});
+
 test("less spicy that was chosen by hand comes back too, and only once", async () => {
   await openDish("Som tam");
   await wish("Less spicy").click();

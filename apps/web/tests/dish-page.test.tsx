@@ -355,7 +355,7 @@ test.each([
     const place = boxOf(egg.element());
     expect(place.bottom).toBeLessThanOrEqual(boxOf(footerOfPage()).top);
     await egg.click();
-    await expect.element(added()).toHaveTextContent("fried egg");
+    await expect.element(added()).toHaveTextContent("You ask for: fried egg");
     await settle(main);
     expect(boxOf(egg.element()), "the button stays under the finger").toEqual(place);
     await egg.click();
