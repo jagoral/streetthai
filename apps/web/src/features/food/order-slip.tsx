@@ -13,8 +13,8 @@ import { StageSlower } from "../../stage/stage-controls.tsx";
 import { keepFocus } from "../../stage/stage-keys.ts";
 import { useStageWindow, type StageWindow } from "../../stage/stage-window.ts";
 import type { WordsBox } from "../../stage/stage-words.tsx";
-import { everywhereWishes, useFoodMemory, type FoodMemoryStore } from "./food-memory.ts";
-import { howItStays, InEveryDishToo, NotInThisOrder } from "./in-every-dish.tsx";
+import { everywhereWishes, type FoodMemoryStore } from "./food-memory.ts";
+import { InEveryDishToo, NotInThisOrder, useHowItStays } from "./in-every-dish.tsx";
 import { LongerWay, LongerWayButton } from "./longer-way.tsx";
 import { MeatChoice } from "./meat-choice.tsx";
 import { OrderWords } from "./order-words.tsx";
@@ -160,12 +160,15 @@ export function OrderSlip({
             )}
           </div>
           {isPhone && food !== undefined && (
-            <HowItStays said={said} slug={slug} store={food} isAsking={isAsking} />
+            <HowItStays key={slug} said={said} slug={slug} store={food} isAsking={isAsking} />
           )}
         </div>
       </div>
-      <p role="status" className="sr-only">
-        {[`${said.says}.`, ...says.slice(1)].join(" ")}
+      <p role="status" aria-atomic="false" className="sr-only">
+        <span>{said.says}.</span>
+        {chosen.map(({ id, meaning }) => (
+          <span key={id}> {meaning}</span>
+        ))}
       </p>
       <ClipError playback={play} className="pb-2 text-left" />
       <ol
@@ -277,7 +280,7 @@ interface HowItStaysProps {
 
 /** In the head of the slip: what the buttons do, after a change that the order stays, and what to do from memory. */
 function HowItStays({ said, slug, store, isAsking }: HowItStaysProps) {
-  const stays = howItStays(said, useFoodMemory(store), slug);
+  const stays = useHowItStays(said, store, slug);
   const says = isAsking ? sayItAloud : stays;
   if (says === undefined) return null;
   return <p className="text-ui-sm leading-5 text-pretty text-muted-foreground">{says}</p>;

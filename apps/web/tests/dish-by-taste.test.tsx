@@ -222,7 +222,7 @@ test("on a laptop each dish keeps its own extras while the page is open", async 
   await page.getByRole("link", { name: "Khao man gai", exact: true }).click();
   await expect.poll(address).toBe("/food/khao-man-gai");
   await expect.element(changeButton("No skin")).toHaveAttribute("aria-pressed", "true");
-  await expect.element(page.getByText("No skin, please.")).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "Play: No skin, please." })).toBeVisible();
 });
 
 test("on a laptop an extra that is taken back while its line runs starts nothing", async () => {

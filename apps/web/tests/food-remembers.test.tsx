@@ -267,6 +267,40 @@ test("the box keeps its shape beside the longest wish in large text on a narrow 
   expect(document.documentElement.scrollWidth).toBe(320);
 });
 
+test("less spicy that was chosen by hand comes back too, and only once", async () => {
+  await openDish("Som tam");
+  await wish("Less spicy").click();
+  await wish("No chili").click();
+  await expect.element(wish("Less spicy")).toHaveAttribute("aria-pressed", "false");
+  await wish("No chili").click();
+  await expect.element(wish("Less spicy")).toHaveAttribute("aria-pressed", "true");
+  await wish("Less spicy").click();
+  for (const name of ["Less spicy", "No chili"])
+    await expect.element(wish(name)).toHaveAttribute("aria-pressed", "false");
+});
+
+test.each([
+  [390, 844],
+  [1280, 800],
+])(
+  "at %i x %i the lines about the buttons are only for somebody who has never used them",
+  async (width, height) => {
+    await page.viewport(width, height);
+    await openDish("Pad kra pao");
+    const what = page.getByText("Each button adds a Thai sentence.");
+    const stays = page.getByText("This order stays until you change it.");
+    await expect.element(what).toBeVisible();
+    await wish("Less spicy").click();
+    await expect.element(stays).toBeVisible();
+    await backToFood();
+    await dish("Khao pad").click();
+    await wish("Less oil").click();
+    await expect.element(wish("Less oil")).toHaveAttribute("aria-pressed", "true");
+    await expect.element(what).not.toBeInTheDocument();
+    await expect.element(stays).not.toBeInTheDocument();
+  },
+);
+
 test("less spicy comes back after no chili was tried, and no chili needs no reason", async () => {
   await openDish("Pad kra pao");
   await wish("Less spicy").click();

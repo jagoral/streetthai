@@ -167,6 +167,7 @@ export function DishDesktop({
             }}
           />
           <InEveryDish
+            key={slug}
             dish={dish}
             said={said}
             store={food}

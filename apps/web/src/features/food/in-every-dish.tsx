@@ -38,7 +38,7 @@ export function InEveryDish({ dish, said, store, pressed, onPress }: InEveryDish
       (chosen.includes(id) || memory.everywhere.includes(id) || id === pressed),
   );
   const news = useEndedWish(store, dish.slug);
-  const stays = howItStays(said, memory, dish.slug);
+  const stays = useHowItStays(said, store, dish.slug);
   if (said.changes.length === 0) return null;
   return (
     <div
@@ -68,15 +68,25 @@ export function InEveryDish({ dish, said, store, pressed, onPress }: InEveryDish
 }
 
 /**
- * That an order stays, once somebody changed it, or else what the buttons do. Nothing where a dish has no
- * buttons, or for somebody who has used them.
+ * What the buttons do, and after the first press that the order stays. Both are for somebody who has never used them:
+ * nothing once Food keeps something when the dish opens. Give the component the dish as its key.
  */
-export function howItStays(said: DishOrder, memory: FoodMemory, slug: string): string | undefined {
-  if (said.chosen.length > 0 || said.otherMeat !== undefined || memory.orders.has(slug))
+export function useHowItStays(
+  said: DishOrder,
+  store: FoodMemoryStore,
+  slug: string,
+): string | undefined {
+  const memory = useFoodMemory(store);
+  const [isFirst] = useState(() => keepsNothing(store.get()));
+  if (isFirst && (said.chosen.length > 0 || memory.orders.has(slug)))
     return "This order stays until you change it.";
-  return said.changes.length > 0 && memory.everywhere.length === 0
+  return said.changes.length > 0 && keepsNothing(memory)
     ? "Each button adds a Thai sentence."
     : undefined;
+}
+
+function keepsNothing({ everywhere, orders }: FoodMemory): boolean {
+  return everywhere.length === 0 && orders.size === 0;
 }
 
 export interface NotInThisOrderProps {

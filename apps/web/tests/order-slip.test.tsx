@@ -377,6 +377,7 @@ test("a tap on a choice before the app runs counts, as one on Play does", async 
 test("a screen reader hears the order after each choice", async () => {
   mountSlip(quick);
   const status = page.getByRole("status");
+  await expect.element(status).toHaveAttribute("aria-atomic", "false");
   await expect.element(status).toBeInTheDocument();
   const usual = status.element().textContent;
   await page.getByRole("button", { name: "Less spicy" }).click();

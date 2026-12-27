@@ -310,6 +310,7 @@ test.each([
 
     const { router } = mount(`/food/${firstDish.slug}`, committed);
     const extras = page.getByRole("group", { name: "Change your order" });
+    const slip = page.getByRole("list", { name: "Your order, line by line" });
     const measured = which === "every dish" ? committed : longestOrders(committed);
     for (const { slug, name } of measured) {
       await router.navigate({ to: `/food/${slug}`, replace: true });
@@ -323,13 +324,13 @@ test.each([
       const wishes = changesWith(await library.getOrderChanges(slug), undefined);
       for (const { name: wish, meaning } of wishes.slice(0, 2)) {
         await pressButton(extras.getByRole("button", { name: wish }));
-        await expect.element(page.getByText(meaning)).toBeVisible();
+        await expect.element(slip.getByText(meaning)).toBeVisible();
       }
       const seen = fitsWith === "two wishes" ? stage.scrollHeight : endOfSlip();
       expect(seen, `${slug} with two wishes`).toBeLessThanOrEqual(stage.clientHeight);
       for (const { name: wish, meaning } of wishes.slice(2)) {
         await pressButton(extras.getByRole("button", { name: wish }));
-        await expect.element(page.getByText(meaning)).toBeInViewport({ ratio: 1 });
+        await expect.element(slip.getByText(meaning)).toBeInViewport({ ratio: 1 });
       }
       expect(stage.scrollWidth, `${slug} with every wish`).toBeLessThanOrEqual(stage.clientWidth);
     }

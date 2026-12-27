@@ -108,6 +108,7 @@ export function useDishOrder(
   );
   const [brought, setBrought] = useState<Brought>({ slug, names: [] });
   const isNew = (name: string) => brought.slug === slug && brought.names.includes(name);
+  const [replaced, setReplaced] = useState<Replaced>();
   const put = (now: OrderedPlate, name: string | undefined) => {
     store.set(afterOrder(store.get(), slug, now));
     if (name === undefined) return;
@@ -141,10 +142,17 @@ export function useDishOrder(
     chosen,
     toggle(id) {
       const isIn = plate.chosen.includes(id);
-      const others = plate.chosen.filter((other) => other !== id && other !== insteadOf.get(id));
-      const back = memory.everywhere.filter(
-        (one) => isIn && one === insteadOf.get(id) && usual.some((change) => change.id === one),
-      );
+      const other = insteadOf.get(id);
+      const others = plate.chosen.filter((one) => one !== id && one !== other);
+      const wasThere = replaced?.slug === slug && replaced.by === id;
+      const comesBack =
+        isIn &&
+        other !== undefined &&
+        (wasThere || memory.everywhere.includes(other)) &&
+        usual.some((change) => change.id === other);
+      const back = comesBack ? [other] : [];
+      if (other !== undefined)
+        setReplaced(!isIn && plate.chosen.includes(other) ? { slug, by: id } : undefined);
       const asked = isIn ? [...others, ...back] : [...others, id];
       put({ ...plate, chosen: asked }, isIn ? undefined : id);
     },
@@ -153,6 +161,12 @@ export function useDishOrder(
     opensWith: lineNames.filter((name) => !isNew(name)),
     plateOf,
   };
+}
+
+/** The wish on the dish `slug` that took the place of the one that says something else about the chili. */
+interface Replaced {
+  readonly slug: string;
+  readonly by: OrderChangeId;
 }
 
 /** What was brought into the order of the dish `slug` since it opened. */
