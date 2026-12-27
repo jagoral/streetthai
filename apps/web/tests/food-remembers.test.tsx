@@ -161,6 +161,30 @@ test.each([
   expect(covered).toEqual([]);
 });
 
+test.each([
+  [390, 844],
+  [1280, 800],
+])(
+  "at %i x %i a wish that ends in every dish says where it stays, until the next tap",
+  async (width, height) => {
+    await page.viewport(width, height);
+    await openDish("Pad kra pao");
+    await wish("Less oil").click();
+    await everyDish("less oil").click();
+    await everyDish("less oil").click();
+    const only = page.getByText("Now only in this dish.");
+    await expect.element(only).toBeVisible();
+    await expect.element(only).toHaveAttribute("aria-live", "polite");
+    await wish("Fried egg").click();
+    await expect.element(only).not.toBeInTheDocument();
+    await everyDish("less oil").click();
+    await backToFood();
+    await dish("Khao pad").click();
+    await everyDish("less oil").click();
+    await expect.element(page.getByText("No longer in every dish.")).toBeVisible();
+  },
+);
+
 test("less spicy comes back after no chili was tried, and no chili needs no reason", async () => {
   await openDish("Pad kra pao");
   await wish("Less spicy").click();

@@ -9,6 +9,7 @@ import {
   type FoodMemory,
   type FoodMemoryStore,
 } from "./food-memory.ts";
+import { useEndedWish } from "./use-ended-wish.ts";
 import type { DishOrder } from "./use-dish-order.ts";
 
 export interface InEveryDishProps {
@@ -35,6 +36,7 @@ export function InEveryDish({ dish, said, store, pressed, onPress }: InEveryDish
       !turnedOff.includes(id) &&
       (chosen.includes(id) || memory.everywhere.includes(id) || id === pressed),
   );
+  const news = useEndedWish(store, dish.slug);
   const stays = howItStays(said, memory, dish.slug);
   if (said.changes.length === 0 && without.length === 0) return null;
   return (
@@ -67,7 +69,8 @@ export function InEveryDish({ dish, said, store, pressed, onPress }: InEveryDish
           </EveryDishTick>
         </div>
       ))}
-      {stays !== undefined && <p>{stays}</p>}
+      <p aria-live="polite">{news}</p>
+      {news === undefined && stays !== undefined && <p>{stays}</p>}
     </div>
   );
 }

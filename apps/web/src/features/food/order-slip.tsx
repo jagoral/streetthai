@@ -19,6 +19,7 @@ import { LongerWay, LongerWayButton } from "./longer-way.tsx";
 import { MeatChoice } from "./meat-choice.tsx";
 import { OrderWords } from "./order-words.tsx";
 import type { DishOrder } from "./use-dish-order.ts";
+import { useLineInSight } from "./use-line-in-sight.ts";
 import type { FromMemory } from "./use-from-memory.ts";
 import { hiddenWordsClassName, sayItAloud } from "../old-lines/old-phrase-parts.tsx";
 import type { OrderSound } from "./use-order-sound.ts";
@@ -83,6 +84,7 @@ export function OrderSlip({
       behavior: scrollBehavior(),
     });
   }, [count, isPhone, lines.length]);
+  useLineInSight({ list, at, isSounding: isPhone && play.status === "playing" });
   const canPlay = order.clip !== undefined;
   const { large, extra } = isPhone ? phoneWords : largestWords(window, chosen.length);
   const isTwoRows = isPhone && longer === undefined;
@@ -164,7 +166,11 @@ export function OrderSlip({
         {[`${said.says}.`, ...says.slice(1)].join(" ")}
       </p>
       <ClipError playback={play} className="pb-2 text-left" />
-      <ol ref={list} aria-label="Your order, line by line">
+      <ol
+        ref={list}
+        data-ride-still={isPhone ? "" : undefined}
+        aria-label="Your order, line by line"
+      >
         {lines.map((line, index) => (
           <li
             key={chosen[index - 1]?.id ?? "order"}

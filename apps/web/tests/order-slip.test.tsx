@@ -278,6 +278,28 @@ test("an order is said from memory: its words come back sentence by sentence, ea
   await expect.element(page.getByRole("button", { name: "Say it from memory" })).toBeVisible();
 });
 
+test("each sentence of a long order comes into sight when it is said, until somebody scrolls", async () => {
+  await page.viewport(390, 664);
+  const { audio } = await mountApp("/food/pad-kra-pao", { content: recorded });
+  for (const name of ["Fried egg", "Less spicy", "Less oil"])
+    await page.getByRole("button", { name, exact: true }).click();
+  const large = page.getByRole("button", { name: "Play your order" });
+  await large.click();
+  for (const place of [1, 2, 3]) {
+    await expect.poll(() => audio.started).toHaveLength(place);
+    await expect.poll(() => isInSight(place)).toBe(true);
+    audio.finish();
+  }
+  window.scrollTo({ top: 0, behavior: "instant" });
+  await large.click();
+  await expect.poll(() => audio.started).toHaveLength(4);
+  window.scrollTo({ top: 40, behavior: "instant" });
+  audio.finish();
+  await expect.poll(() => audio.started).toHaveLength(5);
+  await settle(page.getByRole("main").element());
+  expect(window.scrollY).toBe(40);
+});
+
 test("a long order shows what to do from memory, also when its head was out of sight", async () => {
   await page.viewport(390, 664);
   await mountApp("/food/pad-kra-pao", { content: recorded });
@@ -842,6 +864,14 @@ function nameOfOrder() {
 
 function wordButton(): Element {
   return slot("word-button");
+}
+
+/** Whether a sentence of the order stands whole between the top edge and the bar at the foot. */
+function isInSight(place: number): boolean {
+  const line = document.querySelectorAll('[data-slot="order-line"]')[place];
+  if (line === undefined) return false;
+  const { top, bottom } = boxOf(line);
+  return top >= 0 && bottom <= boxOf(slot("screen-footer")).top;
 }
 
 /** For each sentence, whether its words can be seen. */

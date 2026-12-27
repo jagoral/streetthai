@@ -24,6 +24,7 @@ import { OrderSlip } from "./order-slip.tsx";
 import { ShowTheVendor } from "./show-the-vendor.tsx";
 import { adviceOf, TasteAdvice, TasteLine } from "./taste-line.tsx";
 import { clipsOf, useDishOrder } from "./use-dish-order.ts";
+import { useEndedWish } from "./use-ended-wish.ts";
 import { useFromMemory } from "./use-from-memory.ts";
 import { useOrderSound } from "./use-order-sound.ts";
 import { useSpokenLines } from "./use-spoken-lines.ts";
@@ -83,7 +84,8 @@ export function DishScreen({
     playbackRate,
     onHeard: sound.heardAll,
   });
-  const newest = sound.unheard.at(-1);
+  const news = useEndedWish(food, slug);
+  const newest = news === undefined ? sound.unheard.at(-1) : undefined;
   const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
   const settled = useHydrated();
   const [isLonger, setIsLonger] = useState(false);
@@ -148,6 +150,12 @@ export function DishScreen({
       footer={
         <div className="relative mx-auto flex max-w-[390px] px-2">
           <NewLineBelow place={newest} says={newest === undefined ? undefined : says[newest]} />
+          <p
+            aria-live="polite"
+            className="absolute inset-x-0 bottom-full z-10 bg-background pt-2 pb-3 text-center text-ui-md not-empty:before:absolute not-empty:before:inset-x-0 not-empty:before:bottom-full not-empty:before:h-4 not-empty:before:bg-linear-to-t not-empty:before:from-background not-empty:before:to-transparent empty:py-0"
+          >
+            {news}
+          </p>
           <ShowTheVendor said={said} voice={voice} playback={spoken} onOpen={sound.stop} />
         </div>
       }
