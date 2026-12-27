@@ -1,9 +1,9 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 
-const id = z.string().min(1).max(100);
-const area = z.string().min(1).max(40);
+const id = z.string().check(z.minLength(1), z.maxLength(100));
+const area = z.string().check(z.minLength(1), z.maxLength(40));
 const day = z.iso.date();
-const count = z.int().min(0).max(1_000_000_000);
+const count = z.int().check(z.gte(0), z.lte(1_000_000_000));
 
 /**
  * The objects are strict: an entry with a field that this version does not know counts as one that it cannot read.
@@ -15,15 +15,15 @@ const phraseSchema = z.strictObject({
   isHeard: z.boolean(),
   isBuilt: z.boolean(),
   isStarted: z.boolean(),
-  openedOn: day.nullable(),
+  openedOn: z.nullable(day),
   turn: count,
 });
 
 const lineSchema = z.strictObject({
   kind: z.literal("line"),
   id,
-  days: z.array(day).max(40),
-  before: z.array(z.strictObject({ area, count, last: day.nullable() })).max(20),
+  days: z.array(day).check(z.maxLength(40)),
+  before: z.array(z.strictObject({ area, count, last: z.nullable(day) })).check(z.maxLength(20)),
 });
 
 const saveSchema = z.strictObject({
@@ -38,9 +38,9 @@ const offerSchema = z.strictObject({
   kind: z.literal("offer"),
   day,
   area,
-  lines: z.array(id).max(20),
-  until: id.nullable(),
-  passed: z.array(id).max(80),
+  lines: z.array(id).check(z.maxLength(20)),
+  until: z.nullable(id),
+  passed: z.array(id).check(z.maxLength(80)),
 });
 
 const markSchema = z.strictObject({ kind: z.literal("mark"), id });
@@ -48,7 +48,7 @@ const markSchema = z.strictObject({ kind: z.literal("mark"), id });
 const choice = {
   kind: z.literal("choice"),
   id,
-  value: z.string().max(32),
+  value: z.string().check(z.maxLength(32)),
   area,
   number: count,
 };
@@ -75,8 +75,8 @@ const sentEntrySchema = z.discriminatedUnion("kind", [
 export const maxSentEntries = 500;
 
 const requestSchema = z.object({
-  since: count.nullable(),
-  entries: z.array(z.unknown()).max(maxSentEntries),
+  since: z.nullable(count),
+  entries: z.array(z.unknown()).check(z.maxLength(maxSentEntries)),
 });
 
 /** What the account answers to an exchange. */
@@ -158,7 +158,7 @@ export function nameOf(entry: NamedEntry): string {
   return entry.kind === "offer" ? entry.kind : `${entry.kind}:${entry.id}`;
 }
 
-const otherSchema = z.object({ kind: z.string(), id: z.string().optional() });
+const otherSchema = z.object({ kind: z.string(), id: z.optional(z.string()) });
 
 /** The name that a version which can read the entry gives it, as far as it follows `nameOf`. */
 function nameOfOther(entry: unknown): string {
