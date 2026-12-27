@@ -5,7 +5,7 @@ import { page, userEvent } from "vitest/browser";
 import { metDaysKey } from "../src/features/old-lines/met-days.ts";
 import { placesKey } from "../src/features/topics/places.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
-import { courseUpTo } from "./home-source.ts";
+import { courseUpTo, lastOfScene } from "./home-source.ts";
 import { expectNoHorizontalOverflow } from "./screen-checks.ts";
 
 const content = createContentCatalog("user-testing", committedLibrary);
@@ -68,7 +68,7 @@ test("New phrases leaves them at once, and their own address leads to Home on a 
 });
 
 test("after the last new phrase the others stand there, and then Home stands at the next Scene", async () => {
-  const learned = courseUpTo(content, "say-that-again").slice(0, 9);
+  const learned = courseUpTo(content, lastOfScene(content, "say-that-again")).slice(0, -1);
   const app = await openHome(learned);
   await page.getByRole("button", { name: "New phrases" }).click();
   const old = page.getByRole("button", { name: "Phrases from earlier days" });

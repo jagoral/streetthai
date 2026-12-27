@@ -7,7 +7,7 @@ import { placesKey } from "../src/features/topics/places.ts";
 import { asTitle } from "../src/lib/as-title.ts";
 import { mountApp, useAppPage, type MountedApp } from "./app-harness.tsx";
 import { day0 } from "./billing-harness.ts";
-import { courseUpTo } from "./home-source.ts";
+import { courseUpTo, lastOfScene } from "./home-source.ts";
 import { boxOf, expectNoHorizontalOverflow, expectTargets } from "./screen-checks.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
 
@@ -206,7 +206,7 @@ test("somebody who learned everything today sees Home as always", async () => {
 });
 
 /** The last phrase of the Scene that holds the first new one. */
-const lastNew = "say-that-again";
+const lastNew = lastOfScene(content, "say-that-again");
 
 async function leaveFirstPart() {
   await wayOn().click();
