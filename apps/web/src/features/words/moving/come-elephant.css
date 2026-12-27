@@ -1,0 +1,108 @@
+[data-picture="word-do-come"] {
+  .come-way {
+    transform: translate(83px, -47px) scale(0.16);
+  }
+
+  [data-step="1"] .come-way {
+    transform: translate(83px, -24px) scale(0.55);
+  }
+
+  [data-step="2"] .come-way {
+    transform: translate(83px, -5px) scale(1.15);
+  }
+
+  .elephant-leg {
+    transform-box: fill-box;
+    transform-origin: top;
+  }
+
+  .elephant-ear-left {
+    transform-origin: -12px -46px;
+  }
+
+  .elephant-ear-right {
+    transform-origin: 12px -46px;
+  }
+
+  .elephant-eyes {
+    transform-origin: 0 -47px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-step="1"]:not([data-next]) .come-way {
+      animation: come-near 1700ms cubic-bezier(0.4, 0, 0.5, 1) var(--voice-at) backwards;
+    }
+
+    [data-step="2"]:not([data-next]) {
+      & .come-way {
+        animation: come-here 1700ms cubic-bezier(0.4, 0, 0.5, 1) var(--voice-at) backwards;
+      }
+
+      & .elephant-ear-left {
+        animation: come-ear 260ms ease-in-out calc(var(--voice-at) + 1750ms) 4 alternate;
+      }
+
+      & .elephant-ear-right {
+        animation: come-ear-right 260ms ease-in-out calc(var(--voice-at) + 1750ms) 4 alternate;
+      }
+
+      & .elephant-eyes {
+        animation: moving-blink 260ms linear calc(var(--voice-at) + 2300ms);
+      }
+    }
+
+    :is([data-step="1"], [data-step="2"]):not([data-next]) {
+      & .come-gait {
+        animation: come-sway 280ms ease-in-out var(--voice-at) 6 alternate;
+      }
+
+      & .elephant-leg {
+        animation: come-leg 280ms ease-in-out var(--voice-at) 6 alternate;
+      }
+
+      & .elephant-leg:nth-of-type(2) {
+        animation-direction: alternate-reverse;
+      }
+    }
+  }
+}
+
+@keyframes come-near {
+  from {
+    transform: translate(83px, -47px) scale(0.16);
+  }
+}
+
+@keyframes come-here {
+  from {
+    transform: translate(83px, -24px) scale(0.55);
+  }
+}
+
+@keyframes come-sway {
+  from {
+    transform: rotate(-2.5deg);
+  }
+
+  to {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes come-leg {
+  to {
+    transform: scaleY(0.72);
+  }
+}
+
+@keyframes come-ear {
+  to {
+    transform: scaleX(0.72);
+  }
+}
+
+@keyframes come-ear-right {
+  to {
+    transform: scaleX(0.72);
+  }
+}

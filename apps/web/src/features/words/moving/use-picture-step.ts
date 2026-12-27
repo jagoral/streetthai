@@ -4,6 +4,8 @@ import { browserMotion, type RideMotion } from "../../../ride/ride-motion.ts";
 
 export interface PictureStepOptions {
   readonly playback: Pick<ClipPlayback, "status" | "clipTime">;
+  /** Whether the row waits for its clip, so that it can open first. */
+  readonly isWaiting: boolean;
   /** How often the clip of the word sounded to its end. */
   readonly heard: number;
   readonly motion?: RideMotion | undefined;
@@ -17,21 +19,22 @@ export interface PictureState {
 }
 
 /**
- * Follows the clip of a word and gives the state of its picture, or nothing while there is none. The picture
- * comes with the tap and stands until the clip sounds. Then it does what the word means together with the
+ * Follows the clip of a word and gives the state of its picture. The picture comes with the tap and stands
+ * until the clip sounds. Then it does what the word means together with the
  * voice. The next tap shows the next step, and the one after that starts again. A clip that was stopped
  * before it sounded leaves the picture as it stands, and the next tap shows the same step.
  */
 export function usePictureStep({
   playback: { status, clipTime },
+  isWaiting,
   heard,
   motion = browserMotion,
-}: PictureStepOptions): PictureState | undefined {
+}: PictureStepOptions): PictureState {
   const [step, setStep] = useState<PictureState["step"]>(0);
-  const [place, setPlace] = useState<"away" | "stands" | "moves">("away");
+  const [place, setPlace] = useState<"stands" | "moves">("stands");
   const [wasPlaying, setWasPlaying] = useState(false);
   const [lastHeard, setLastHeard] = useState(heard);
-  const isPlaying = status === "playing";
+  const isPlaying = isWaiting || status === "playing";
   const next = step === 1 ? 2 : 1;
   if (isPlaying !== wasPlaying) {
     setWasPlaying(isPlaying);
@@ -60,7 +63,6 @@ export function usePictureStep({
     return () => cancel();
   }, [clipTime, isPlaying, motion, next, place]);
 
-  if (place === "away" || status === "failed") return undefined;
   const isReady = place === "stands";
   if (motion.reduced()) return { step: isReady ? next : step, next: undefined };
   return { step, next: isReady ? next : undefined };
