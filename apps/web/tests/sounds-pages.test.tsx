@@ -1,5 +1,5 @@
-import { expect, onTestFinished, test } from "vitest";
-import { cdp, page, userEvent } from "vitest/browser";
+import { expect, test } from "vitest";
+import { page, userEvent } from "vitest/browser";
 import { politeWordKey } from "../src/db/learner-voice-store.ts";
 import { soundsMarkKey } from "../src/features/sounds/sounds-mark.ts";
 import { mountApp, useAppPage, type MountedApp } from "./app-harness.tsx";
@@ -8,6 +8,7 @@ import { buildUpCatalog } from "./build-up-library.ts";
 const content = buildUpCatalog;
 const title = "How to read the sounds";
 const way = page.getByRole("link", { name: /How to read the sounds/ });
+const again = page.getByText(/is in Settings, under/);
 const hide = page.getByRole("button", { name: `Hide “${title}”` });
 const start = page.getByRole("link", { name: /^Start: / });
 
@@ -52,45 +53,43 @@ test("the cross of the row takes it away for good, and the focus goes to Start",
   click(await seen(hide));
   await expect.element(start).toHaveFocus();
   expect(way.elements()).toEqual([]);
-  await expect.element(page.getByText("You can find it in Help.")).toBeInTheDocument();
+  await expect
+    .element(
+      page.getByRole("status").filter({ hasText: "“How to read the sounds” is in Settings" }),
+    )
+    .toHaveTextContent("“How to read the sounds” is in Settings, under “Help and legal”.");
   expect(local.has(soundsMarkKey)).toBe(true);
 });
 
 test.each([
-  ["no-preference", 200],
-  ["reduce", undefined],
-] as const)(
-  "when the row goes, with motion %s the path glides to its new middle for %s ms",
-  async (value, duration) => {
-    onTestFinished(() => setMotion("reduce"));
-    await setMotion(value);
+  [390, 844],
+  [320, 568],
+])(
+  "at %i x %i the sentence takes the room of the row on two lines, and nothing moves",
+  async (width, height) => {
+    await page.viewport(width, height);
     await mountApp("/", { content });
-    click(await seen(hide));
-    await expect.element(start).toHaveFocus();
-    const path = document.querySelector('[data-slot="scene-path"]')?.parentElement;
-    const [glide] = path?.getAnimations() ?? [];
-    expect(glide?.effect?.getTiming().duration).toBe(duration);
+    const cross = await seen(hide);
+    const row = cross.parentElement?.getBoundingClientRect();
+    const strokes = strokeBox();
+    click(cross);
+    const note = (await seen(again)).closest("p");
+    const words = note?.querySelector("span");
+    expect(note?.getBoundingClientRect()).toEqual(row);
+    expect(strokeBox()).toEqual(strokes);
+    expect(words?.getBoundingClientRect().height).toBeLessThanOrEqual(40);
   },
 );
 
-test("on a small phone the strokes grow into the room of the row without a jump", async () => {
-  onTestFinished(() => setMotion("reduce"));
-  await setMotion("no-preference");
-  await page.viewport(360, 568);
-  await mountApp("/", { content });
-  const cross = await seen(hide);
-  const before = strokeBox();
-  click(cross);
-  await expect.element(start).toHaveFocus();
-  const path = document.querySelector('[data-slot="scene-path"]')?.parentElement;
-  const [glide] = path?.getAnimations() ?? [];
-  if (glide === undefined || before === undefined) throw new Error("no glide");
-  glide.pause();
-  glide.currentTime = 0;
-  expect(strokeBox()?.height).toBeCloseTo(before.height, 0);
-  expect(strokeBox()?.top).toBeCloseTo(before.top, 0);
-  glide.finish();
-  expect(strokeBox()?.height).toBeGreaterThan(before.height + 10);
+test("the sentence stays until the Learner leaves Home, and does not come back", async () => {
+  const app = await mountApp("/", { content });
+  click(await seen(hide));
+  await seen(again);
+  await app.router.navigate({ to: "/food" });
+  await expect.poll(app.address).toBe("/food");
+  await app.router.navigate({ to: "/" });
+  await seen(start);
+  expect([way.elements(), again.elements()]).toEqual([[], []]);
 });
 
 test("on the smallest phone the row leaves Start in sight above the tab bar", async () => {
@@ -114,12 +113,13 @@ test("Done takes the row away, and Home gives the focus to Start", async () => {
   await expect.poll(app.address).toBe("/");
   await expect.element(start).toHaveFocus();
   expect([way.elements(), local.has(soundsMarkKey)]).toEqual([[], true]);
+  await seen(again);
 });
 
 test("a device that has the mark shows no row", async () => {
   await mountApp("/", { content, local: new Map([[soundsMarkKey, "done"]]) });
   await seen(start);
-  expect(way.elements()).toEqual([]);
+  expect([way.elements(), again.elements()]).toEqual([[], []]);
 });
 
 test("today's library shows no way in, and the address leads to Home", async () => {
@@ -238,12 +238,6 @@ function press(name: string): void {
 
 function click(element: Element): void {
   if (element instanceof HTMLElement) element.click();
-}
-
-async function setMotion(value: "reduce" | "no-preference"): Promise<void> {
-  await cdp().send("Emulation.setEmulatedMedia", {
-    features: [{ name: "prefers-reduced-motion", value }],
-  });
 }
 
 function strokeBox(): DOMRect | undefined {
