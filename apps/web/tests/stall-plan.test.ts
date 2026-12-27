@@ -70,9 +70,11 @@ describe("the plan of a talk", () => {
         for (const { turn, run } of played(setup).turns) {
           const ids = turn.choices.map(({ id }) => id);
           const isOpen =
-            ["order", "wish", "chat"].includes(run.step) ||
+            ["order", "wish", "chat", "pay"].includes(run.step) ||
             (run.step === "country" && setup.countryId === undefined);
-          expect(new Set(ids).size).toBe(["order", "reorder", "like"].includes(run.step) ? 2 : 3);
+          expect(new Set(ids).size).toBe(
+            ["order", "reorder", "like", "pay"].includes(run.step) ? 2 : 3,
+          );
           expect(turn.ways.map((way) => way.own.id).every((id) => ids.includes(id))).toBe(true);
           expect(turn.ways.length === ids.length).toBe(isOpen);
         }
@@ -302,6 +304,40 @@ describe("the talk", () => {
     expect(tried).toEqual(["order", "price"]);
   });
 
+  test("nobody hears of sugar where the Learner decides how to pay or answers about a bag", () => {
+    assert(
+      property(talks, (setup) => {
+        const later = played(setup).turns.filter(({ run }) => ["pay", "reply"].includes(run.step));
+        for (const { turn } of later.filter(({ run }) => run.story.wish !== "lessSweet"))
+          expect(turn.choices.map(({ id }) => id)).not.toContain(stallWishes.lessSweet);
+      }),
+      seeded,
+    );
+  });
+
+  test("the seller says thank you only as the very last line", () => {
+    assert(
+      property(talks, (setup) => {
+        const answers = played(setup).turns.flatMap(({ turn }) => turn.ways);
+        const thanked = answers.filter(({ answer }) => answer.card === lines.thanksToo);
+        expect(thanked.map(({ next }) => next)).toEqual([undefined]);
+      }),
+      seeded,
+    );
+  });
+
+  test("who knows how to say thank you says it from memory and finds nothing, and in the first talk they find it", () => {
+    const met = new Set(["thank-you", "how-much"]);
+    const thanks = (before: LastVisit | undefined) => {
+      const { turns, plan: of } = played({ last: before, met });
+      const at = (step: string) =>
+        turns.find(({ run }) => run.step === step)?.run ?? startStall(of);
+      return ["price", "thanks"].map((step) => stallRun(of, at(step), { type: "recalled" }).page);
+    };
+    expect(thanks(last)).toEqual(["find", "say"]);
+    expect(thanks(undefined)).toEqual(["find", "find"]);
+  });
+
   test("a wrong phrase is ruled out once and stays on the page of its line", () => {
     const { turns, plan: of } = played({});
     const run = turns.find((one) => one.run.step === "price")?.run ?? startStall(of);
@@ -332,6 +368,7 @@ describe("the talk", () => {
     const run = startStall(of);
     const events: StallEvent[] = [
       { type: "showed-choices" },
+      { type: "recalled" },
       { type: "said-line" },
       { type: "skipped" },
       { type: "went-on" },
