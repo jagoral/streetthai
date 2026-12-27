@@ -5,11 +5,12 @@ import {
   type ContentCatalog,
 } from "@streetthai/content";
 import { expect, test } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import fixture from "../../../src/content/fixtures/first-conversation.json";
 import { conversationKey } from "../src/features/conversation/conversation-store.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { jobCatalog } from "./conversation-library.ts";
+import { expectNoHorizontalOverflow, expectNoOverlap } from "./screen-checks.ts";
 
 useAppPage("answer-row", [360, 640]);
 
@@ -83,6 +84,53 @@ test("a job without its recording gives way to the example", async () => {
   });
   await page.getByRole("button", { name: /What do you do\?/ }).click();
   await expect.element(row).toHaveAccessibleName("You can say: I work online, for example. Play");
+});
+
+test.each([
+  [1024, 640],
+  [1280, 660],
+  [1280, 800],
+  [1920, 1080],
+])(
+  "in a window of %i x %i a reply that asks has the answer under it, and nothing moves",
+  async (width, height) => {
+    await page.viewport(width, height);
+    const app = await mountApp("/phrases/whats-your-name", { content });
+    const play = page.getByRole("button", { name: /^Play: / });
+    await expect.element(play).toBeVisible();
+    await expect.element(row).not.toBeInTheDocument();
+    await page.getByRole("button", { name: /And you\?/ }).click();
+    await expect.element(row).toHaveAccessibleName("You can say: My name's Sam, for example. Play");
+    const parts = [...document.querySelectorAll('[data-slot="stage-words"], [data-trade="card"]')];
+    expectNoOverlap([row.element(), ...parts]);
+    expectNoHorizontalOverflow(row.element());
+    expect(row.element().getBoundingClientRect().height).toBeLessThan(50);
+    await row.click();
+    const card = await content.getPhrase("my-name-sam");
+    await expect.poll(() => app.audio.started.at(-1)).toBe(card?.lines.male.clip?.url);
+    await expect.element(row).toHaveAccessibleName(/ Stop$/);
+    await expect.element(page.getByRole("heading", { name: /And you\?/ })).toBeVisible();
+  },
+);
+
+test("on a desktop the row goes with its question, and the focus on it goes to Play", async () => {
+  await page.viewport(1280, 800);
+  await mountApp("/phrases/whats-your-name", { content });
+  await page.getByRole("button", { name: /And you\?/ }).click();
+  await expect.element(row).toBeVisible();
+  const answer = row.element();
+  if (answer instanceof HTMLElement) answer.focus();
+  await userEvent.keyboard("1");
+  await expect.element(row).not.toBeInTheDocument();
+  await expect.element(page.getByRole("button", { name: /^(Play|Stop): / })).toHaveFocus();
+});
+
+test("on a desktop an answer that needs the Thailand Pass is not there without it", async () => {
+  await page.viewport(1280, 800);
+  await mountApp("/phrases/whats-your-name", { content: withPaid("my-name-sam") });
+  await page.getByRole("button", { name: /And you\?/ }).click();
+  await expect.element(page.getByRole("heading", { name: /And you\?/ })).toBeVisible();
+  await expect.element(row).not.toBeInTheDocument();
 });
 
 function shownInRow(): string | undefined {

@@ -1,5 +1,10 @@
 import type { ContentCatalog, PhraseSummary } from "@streetthai/content";
-import { conversationOccupations, moreConversationOccupations } from "@streetthai/content";
+import {
+  conversationOccupations,
+  moreConversationOccupations,
+  phraseGate,
+} from "@streetthai/content";
+import type { ListAccess } from "../../billing/last-access.ts";
 import type { Choices } from "../conversation/conversation-places.ts";
 
 /** What the Learner can say when somebody asks them something back. */
@@ -33,6 +38,21 @@ export function answerTo(
     isExample: found.isExample === true && !isTheirs,
     ...(own !== undefined && ownPhrase === undefined && { job: own }),
   };
+}
+
+/** The same, but only an answer that is open to the Learner. */
+export function openAnswerTo(
+  content: Pick<ContentCatalog, "phrases">,
+  { access, ...choices }: Pick<Choices, "occupation"> & AnswerAccess,
+  card: string,
+  question: string,
+): AnswerToQuestion | undefined {
+  const answer = answerTo(content, choices, card, question);
+  return answer && phraseGate(answer.phrase, access) === "open" ? answer : undefined;
+}
+
+export interface AnswerAccess {
+  readonly access: ListAccess | undefined;
 }
 
 interface KnownAnswer {
