@@ -1,5 +1,5 @@
 import type { MemoryBank } from "@streetthai/db";
-import { isConfirmed, parseDeviceRecord } from "@streetthai/progress";
+import { isConfirmed, parseDeviceRecord, type DeviceRecord } from "@streetthai/progress";
 import {
   areaKey,
   databaseBehind,
@@ -30,9 +30,10 @@ export interface OldDatabase {
 
 /**
  * Deletes the areas that somebody has signed out of, each once their account holds everything in it that travels and
- * no tab is in it. One that is marked goes without the first of the two: somebody removed its progress, or took it into
- * their account. Any other area without an owner and the current one always stay. The step is `Delete` of
- * `specs/tla/AccountAreas.tla`. An area that cannot be read or deleted stays for the next start.
+ * no tab is in it. One whose owner removed their progress goes without the first of the two. One of nobody goes after
+ * somebody took it into their account, unless something was learned in it since. Any other area without an owner and
+ * the current one always stay. The step is `Delete` of `specs/tla/AccountAreas.tla`. An area that cannot be read or
+ * deleted stays for the next start.
  */
 export async function deleteOldAreas(options: OldAreasOptions): Promise<void> {
   const { openAll, openLocks, inAreaTurn } = options;
@@ -41,7 +42,7 @@ export async function deleteOldAreas(options: OldAreasOptions): Promise<void> {
       await whileUnheld(prefix, openLocks, () =>
         inAreaTurn(async () => {
           if (!isOld(openAll(), prefix)) return;
-          if (!isGivenUp(openAll(), prefix) && !(await isAllSent(options, prefix))) return;
+          if (!(await mayGo(options, prefix))) return;
           await options.deleteDatabase(databaseBehind(prefix));
           removeKeys(openAll(), prefix);
         }),
@@ -74,23 +75,28 @@ function isRecordConfirmed(all: AreaStorage, prefix: string): boolean {
   return record !== undefined && isConfirmed(record);
 }
 
-/** Notes the area once more, because something may have been tapped after its last exchange. */
-async function isAllSent(options: OldAreasOptions, prefix: string): Promise<boolean> {
-  const { openAll, inSavedTurn, today, newId } = options;
-  const database = await options.openDatabase(databaseBehind(prefix));
-  try {
-    const area = createAreaRecord({
-      openStorage: () => storageBehind(openAll(), prefix),
-      openMemoryBank: async () => database.memoryBank,
-      inTurn: inSavedTurn,
-      today,
-      newId,
-    });
-    await area.note();
-  } finally {
-    await database.close();
+async function mayGo(options: OldAreasOptions, prefix: string): Promise<boolean> {
+  const all = options.openAll();
+  if (!isGivenUp(all, prefix)) return isConfirmed(await noteArea(options, prefix));
+  return all.getItem(prefix + ownerKey) !== null || (await isAllTaken(options, prefix));
+}
+
+/**
+ * Whether nothing was learned in an area after somebody took it into their account, as in a tab that did not notice.
+ * Otherwise the area is one of nobody again, and the app asks about it once more. The mark is away while this looks,
+ * so that a stop in between leads to the question and not to a loss.
+ */
+async function isAllTaken(options: OldAreasOptions, prefix: string): Promise<boolean> {
+  const all = options.openAll();
+  const taken = parseDeviceRecord(all.getItem(prefix + recordKey))?.entries;
+  all.removeItem(prefix + removedKey);
+  const { entries } = await noteArea(options, prefix);
+  for (const [name, entry] of entries) {
+    if (entry.kind === "save" && entry.isRemoved) continue;
+    if (JSON.stringify(entry) !== JSON.stringify(taken?.get(name))) return false;
   }
-  return isRecordConfirmed(openAll(), prefix);
+  all.setItem(prefix + removedKey, "1");
+  return true;
 }
 
 /**
@@ -130,4 +136,32 @@ export function keysIn(all: AreaStorage, prefix: string): readonly string[] {
 
 export function keysOf(all: AreaStorage): readonly string[] {
   return Array.from({ length: all.length }, (_, index) => all.key(index) ?? "");
+}
+
+/**
+ * Notes everything in an area that is not the current one in the record of that area, because something may have been
+ * tapped after the last time. The ids stay the same when it is noted again.
+ */
+export async function noteArea(
+  options: Pick<OldAreasOptions, "openAll" | "inSavedTurn" | "openDatabase" | "today" | "newId">,
+  prefix: string,
+): Promise<DeviceRecord> {
+  const { openAll, inSavedTurn, today, newId } = options;
+  const openStorage = () => storageBehind(openAll(), prefix);
+  const database = await options.openDatabase(databaseBehind(prefix));
+  try {
+    const area = createAreaRecord({
+      openStorage,
+      openMemoryBank: async () => database.memoryBank,
+      inTurn: inSavedTurn,
+      today,
+      newId,
+    });
+    await area.note();
+  } finally {
+    await database.close();
+  }
+  const noted = parseDeviceRecord(openStorage().getItem(recordKey));
+  if (noted === undefined) throw new RangeError("the area has no record after it was noted");
+  return noted;
 }

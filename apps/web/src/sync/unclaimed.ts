@@ -1,5 +1,5 @@
 import { currentPhraseId } from "@streetthai/content";
-import { parseDeviceRecord, type DeviceRecord } from "@streetthai/progress";
+import type { DeviceRecord } from "@streetthai/progress";
 import type { SessionStore } from "../billing/session-store.ts";
 import { sessionKey } from "../billing/session-store.ts";
 import { lastAccessKey } from "../billing/last-access.ts";
@@ -7,24 +7,11 @@ import type { UnclaimedProgress } from "../features/account/claim-sheet.tsx";
 import { noteKeyPrefix } from "../features/saved/saved-notes.ts";
 import { parsePlaces } from "../features/topics/places.parse.ts";
 import { placesKey } from "../features/topics/places.ts";
-import {
-  areaKey,
-  databaseBehind,
-  ownerKey,
-  removedKey,
-  storageBehind,
-  type Area,
-  type AreaStorage,
-} from "../lib/area.ts";
+import { areaKey, ownerKey, removedKey, type Area, type AreaStorage } from "../lib/area.ts";
 import type { InTurn } from "../lib/in-turn.ts";
-import {
-  createAreaRecord,
-  recordKey,
-  type AreaRecord,
-  type AreaRecordOptions,
-} from "./area-record.ts";
+import { recordKey, type AreaRecord, type AreaRecordOptions } from "./area-record.ts";
 import { parseClaims, type Claims } from "./claims.parse.ts";
-import { keysIn, keysOf, type OldDatabase } from "./delete-old-areas.ts";
+import { keysIn, keysOf, noteArea, type OldDatabase } from "./delete-old-areas.ts";
 
 export interface UnclaimedOptions extends Pick<AreaRecordOptions, "today" | "newId"> {
   readonly area: Area;
@@ -89,9 +76,14 @@ async function questionAbout(
   prefix: string,
 ): Promise<UnclaimedQuestion | undefined> {
   const { area, openAll, today } = options;
-  const opened = openedIn(openAll(), prefix);
-  const found = { opened, saved: savedIn(await noteArea(options, prefix)) };
-  if (found.opened + found.saved === 0) return undefined;
+  let found: UnclaimedProgress | undefined;
+  await options.inAreaTurn(async () => {
+    if (!isOfNobody(openAll(), prefix)) return;
+    const saved = savedIn(await noteArea(options, prefix));
+    found = { opened: openedIn(openAll(), prefix), saved };
+  });
+  if (found === undefined || found.opened + found.saved === 0) return undefined;
+  const { opened } = found;
   const answer = (what: "no" | "later") =>
     options.inAreaTurn(async () => {
       if (!isTheirs(options)) return;
@@ -154,28 +146,6 @@ function isOfNobody(all: AreaStorage, prefix: string): boolean {
     all.getItem(prefix + ownerKey) === null &&
     all.getItem(prefix + removedKey) === null
   );
-}
-
-/** Notes everything in another area in the record of that area, whose ids stay the same when it is noted again. */
-async function noteArea(options: UnclaimedOptions, prefix: string): Promise<DeviceRecord> {
-  const { openAll, inSavedTurn, today, newId } = options;
-  const openStorage = () => storageBehind(openAll(), prefix);
-  const database = await options.openDatabase(databaseBehind(prefix));
-  try {
-    const other = createAreaRecord({
-      openStorage,
-      openMemoryBank: async () => database.memoryBank,
-      inTurn: inSavedTurn,
-      today,
-      newId,
-    });
-    await other.note();
-  } finally {
-    await database.close();
-  }
-  const noted = parseDeviceRecord(openStorage().getItem(recordKey));
-  if (noted === undefined) throw new RangeError("the area has no record after it was noted");
-  return noted;
 }
 
 function openedIn(all: AreaStorage, prefix: string): number {
