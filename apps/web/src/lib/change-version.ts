@@ -36,7 +36,10 @@ export interface Surroundings {
   readonly onScroll: (tell: () => void) => void;
   /** Tells when the app goes to the background, and when it is back in front. */
   readonly onSight: (tell: (isInFront: boolean) => void) => void;
-  /** Tells when it is time to look for a new version: now and then, and when the signal is back. */
+  /**
+   * Tells when it is time to look for a new version: once the page has loaded, now and then, and when the
+   * signal is back. WebKit does not look by itself when the app opens again in a browser that still runs.
+   */
   readonly onLookTime: (tell: () => void) => void;
   /** Asks the server for a new version. One that is there takes over once it is stored. */
   readonly look: () => void;
@@ -223,6 +226,8 @@ export function createSurroundings(
       window.addEventListener("pageshow", () => tell(true));
     },
     onLookTime: (tell) => {
+      if (document.readyState === "complete") tell();
+      else window.addEventListener("load", tell, { once: true });
       window.addEventListener("online", tell);
       setInterval(tell, betweenLooks);
     },

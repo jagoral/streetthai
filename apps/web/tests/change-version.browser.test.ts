@@ -234,6 +234,16 @@ describe("a page that nobody has touched", () => {
   });
 });
 
+test("it is time to look for a new version once the page has loaded, and when the signal is back", () => {
+  let looks = 0;
+  plainSurroundings().onLookTime(() => {
+    looks += 1;
+  });
+  expect(looks).toBe(1);
+  window.dispatchEvent(new Event("online"));
+  expect(looks).toBe(2);
+});
+
 describe("back from the background", () => {
   test("the app looks for a new version each time, and now and then while it is in front", () => {
     const app = openAt("/");
@@ -287,12 +297,7 @@ describe("back from the background", () => {
 
   test("the browser tells of leaving and coming back", () => {
     const seen: boolean[] = [];
-    createSurroundings({
-      isSounding: () => false,
-      onArrival: () => {},
-      doesServerAnswer: () => Promise.resolve(true),
-      onAsking: () => {},
-    }).onSight((isInFront) => seen.push(isInFront));
+    plainSurroundings().onSight((isInFront) => seen.push(isInFront));
     window.dispatchEvent(new Event("pagehide"));
     window.dispatchEvent(new Event("pageshow"));
     document.dispatchEvent(new Event("visibilitychange"));
@@ -438,6 +443,16 @@ function openAt(path: string, { isReload = false, isTouched = true, notes = crea
   });
   if (isTouched) touch("pointerdown");
   return app;
+}
+
+/** What the browser itself tells, for a page where the app does nothing. */
+function plainSurroundings() {
+  return createSurroundings({
+    isSounding: () => false,
+    onArrival: () => {},
+    doesServerAnswer: () => Promise.resolve(true),
+    onAsking: () => {},
+  });
 }
 
 function touch(type: string): void {
