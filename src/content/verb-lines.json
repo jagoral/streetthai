@@ -5374,6 +5374,100 @@
     }
   },
   {
+    "verb": "word-sing",
+    "id": "hobby-ask-singing",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Do you like singing?",
+    "isAnswer": false,
+    "verbAt": 1,
+    "verbLength": 2,
+    "lines": {
+      "male": {
+        "thai": "ชอบร้องเพลงไหมครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "chɔ̂ɔp",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "rɔ́ɔng",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "pleeng",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["like", "sing", "song", "or not?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-singing-male-8f3709d23e8f.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.56, 0.74, 0.96, 1.1],
+            "ends": [0.54, 0.74, 0.96, 1.1, 1.32],
+            "length": 1.49
+          }
+        }
+      },
+      "female": {
+        "thai": "ชอบร้องเพลงไหมคะ",
+        "particle": "ká",
+        "syllables": [
+          {
+            "soundSpelling": "chɔ̂ɔp",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "rɔ́ɔng",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "pleeng",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["like", "sing", "song", "or not?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-singing-female-bac5f43fc986.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.16, 0.4, 0.6, 0.86, 1.04],
+            "ends": [0.4, 0.6, 0.86, 1.04, 1.24],
+            "length": 1.41
+          }
+        }
+      }
+    }
+  },
+  {
     "verb": "word-football",
     "id": "hobby-like-football",
     "packId": "thin-slice",
@@ -5556,6 +5650,100 @@
             "starts": [0.28, 0.46, 0.68, 0.94, 1.24, 1.58],
             "ends": [0.46, 0.68, 0.92, 1.24, 1.58, 1.82],
             "length": 1.96
+          }
+        }
+      }
+    }
+  },
+  {
+    "verb": "word-football",
+    "id": "hobby-ask-football",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Do you like playing football?",
+    "isAnswer": false,
+    "verbAt": 1,
+    "verbLength": 2,
+    "lines": {
+      "male": {
+        "thai": "ชอบเตะบอลไหมครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "chɔ̂ɔp",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dtè",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "bɔn",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["like", "kick", "ball", "or not?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-football-male-9c5051a432de.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.54, 0.78, 0.96, 1.14],
+            "ends": [0.54, 0.76, 0.96, 1.12, 1.36],
+            "length": 1.44
+          }
+        }
+      },
+      "female": {
+        "thai": "ชอบเตะบอลไหมคะ",
+        "particle": "ká",
+        "syllables": [
+          {
+            "soundSpelling": "chɔ̂ɔp",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dtè",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "bɔn",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["like", "kick", "ball", "or not?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-football-female-ffc95e2387a6.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.2, 0.42, 0.72, 0.9, 1.08],
+            "ends": [0.42, 0.7, 0.9, 1.08, 1.3],
+            "length": 1.49
           }
         }
       }
@@ -6032,6 +6220,100 @@
     }
   },
   {
+    "verb": "word-do-muay-thai",
+    "id": "hobby-ask-muay-thai",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Do you like doing Muay Thai?",
+    "isAnswer": false,
+    "verbAt": 1,
+    "verbLength": 2,
+    "lines": {
+      "male": {
+        "thai": "ชอบต่อยมวยไหมครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "chɔ̂ɔp",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dtɔ̀i",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "muai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["like", "punch", "boxing", "or not?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-muay-thai-male-22b2d4b54828.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.6, 0.82, 1, 1.16],
+            "ends": [0.6, 0.82, 1, 1.16, 1.38],
+            "length": 1.49
+          }
+        }
+      },
+      "female": {
+        "thai": "ชอบต่อยมวยไหมคะ",
+        "particle": "ká",
+        "syllables": [
+          {
+            "soundSpelling": "chɔ̂ɔp",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dtɔ̀i",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "muai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["like", "punch", "boxing", "or not?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-muay-thai-female-e8ee408bb270.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.46, 0.7, 0.94, 1.1],
+            "ends": [0.46, 0.7, 0.94, 1.1, 1.32],
+            "length": 1.52
+          }
+        }
+      }
+    }
+  },
+  {
     "verb": "word-watch-muay-thai",
     "id": "hobby-like-watch-muay-thai",
     "packId": "thin-slice",
@@ -6502,6 +6784,100 @@
     }
   },
   {
+    "verb": "word-go-to-the-gym",
+    "id": "hobby-ask-gym",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Do you ever go to the gym?",
+    "isAnswer": false,
+    "verbAt": 0,
+    "verbLength": 2,
+    "lines": {
+      "male": {
+        "thai": "ไปยิมบ้างไหมครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "bpai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "yim",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "bâang",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["go", "gym", "now and then", "or not?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-gym-male-d83703d97c6d.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.46, 0.7, 0.84, 1],
+            "ends": [0.44, 0.7, 0.84, 1, 1.22],
+            "length": 1.38
+          }
+        }
+      },
+      "female": {
+        "thai": "ไปยิมบ้างไหมคะ",
+        "particle": "ká",
+        "syllables": [
+          {
+            "soundSpelling": "bpai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "yim",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "bâang",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["go", "gym", "now and then", "or not?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-gym-female-800d1566d381.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.08, 0.26, 0.54, 0.72, 0.92],
+            "ends": [0.26, 0.54, 0.72, 0.92, 1.1],
+            "length": 1.31
+          }
+        }
+      }
+    }
+  },
+  {
     "verb": "word-run",
     "id": "hobby-like-running",
     "packId": "thin-slice",
@@ -6664,6 +7040,90 @@
             "starts": [0.2, 0.38, 0.62, 0.98, 1.32],
             "ends": [0.38, 0.62, 0.96, 1.32, 1.54],
             "length": 1.7
+          }
+        }
+      }
+    }
+  },
+  {
+    "verb": "word-run",
+    "id": "hobby-ask-running",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Do you like running?",
+    "isAnswer": false,
+    "verbAt": 1,
+    "verbLength": 1,
+    "lines": {
+      "male": {
+        "thai": "ชอบวิ่งไหมครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "chɔ̂ɔp",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "wîng",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["like", "run", "or not?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-running-male-2d440002be29.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.58, 0.72, 0.88],
+            "ends": [0.58, 0.72, 0.88, 1.12],
+            "length": 1.23
+          }
+        }
+      },
+      "female": {
+        "thai": "ชอบวิ่งไหมคะ",
+        "particle": "ká",
+        "syllables": [
+          {
+            "soundSpelling": "chɔ̂ɔp",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "wîng",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["like", "run", "or not?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-running-female-0e2ecf22347b.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.22, 0.56, 0.74, 0.94],
+            "ends": [0.56, 0.74, 0.94, 1.16],
+            "length": 1.33
           }
         }
       }
@@ -7160,6 +7620,110 @@
     }
   },
   {
+    "verb": "word-yoga",
+    "id": "hobby-ask-yoga",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Do you like doing yoga?",
+    "isAnswer": false,
+    "verbAt": 1,
+    "verbLength": 2,
+    "lines": {
+      "male": {
+        "thai": "ชอบเล่นโยคะไหมครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "chɔ̂ɔp",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "lên",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "yoo",
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["like", "play", "yoga", "or not?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-yoga-male-878adc961b95.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.5, 0.68, 0.88, 1.08, 1.22],
+            "ends": [0.5, 0.68, 0.88, 1.08, 1.22, 1.46],
+            "length": 1.59
+          }
+        }
+      },
+      "female": {
+        "thai": "ชอบเล่นโยคะไหมคะ",
+        "particle": "ká",
+        "syllables": [
+          {
+            "soundSpelling": "chɔ̂ɔp",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "lên",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "yoo",
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["like", "play", "yoga", "or not?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-yoga-female-517c096cd73a.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.4, 0.6, 0.8, 1.02, 1.22],
+            "ends": [0.4, 0.6, 0.8, 1.02, 1.22, 1.42],
+            "length": 1.62
+          }
+        }
+      }
+    }
+  },
+  {
     "verb": "word-hike",
     "id": "hobby-like-hiking",
     "packId": "thin-slice",
@@ -7342,6 +7906,100 @@
             "starts": [0.2, 0.38, 0.62, 0.86, 1.2, 1.54],
             "ends": [0.36, 0.62, 0.86, 1.2, 1.54, 1.78],
             "length": 1.96
+          }
+        }
+      }
+    }
+  },
+  {
+    "verb": "word-hike",
+    "id": "hobby-ask-hiking",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Do you like hiking?",
+    "isAnswer": false,
+    "verbAt": 1,
+    "verbLength": 2,
+    "lines": {
+      "male": {
+        "thai": "ชอบเดินป่าไหมครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "chɔ̂ɔp",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dəən",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "bpàa",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["like", "walk", "forest", "or not?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-hiking-male-d860fc0ab1d5.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.52, 0.8, 0.98, 1.14],
+            "ends": [0.52, 0.8, 0.98, 1.14, 1.38],
+            "length": 1.52
+          }
+        }
+      },
+      "female": {
+        "thai": "ชอบเดินป่าไหมคะ",
+        "particle": "ká",
+        "syllables": [
+          {
+            "soundSpelling": "chɔ̂ɔp",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dəən",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "bpàa",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["like", "walk", "forest", "or not?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-hiking-female-7a5b1d7eaac6.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.2, 0.44, 0.76, 0.96, 1.14],
+            "ends": [0.44, 0.74, 0.96, 1.14, 1.34],
+            "length": 1.54
           }
         }
       }
@@ -8150,6 +8808,110 @@
     }
   },
   {
+    "verb": "word-reading",
+    "id": "hobby-ask-reading",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Do you like reading?",
+    "isAnswer": false,
+    "verbAt": 1,
+    "verbLength": 2,
+    "lines": {
+      "male": {
+        "thai": "ชอบอ่านหนังสือไหมครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "chɔ̂ɔp",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "àan",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nǎng",
+            "tone": "rising",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "sʉ̌ʉ",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["like", "read", "book", "or not?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-reading-male-a4059ecf5f0f.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.54, 0.66, 0.86, 1, 1.16],
+            "ends": [0.54, 0.66, 0.86, 1, 1.16, 1.36],
+            "length": 1.57
+          }
+        }
+      },
+      "female": {
+        "thai": "ชอบอ่านหนังสือไหมคะ",
+        "particle": "ká",
+        "syllables": [
+          {
+            "soundSpelling": "chɔ̂ɔp",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "àan",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nǎng",
+            "tone": "rising",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "sʉ̌ʉ",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["like", "read", "book", "or not?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-reading-female-361370158b40.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.2, 0.44, 0.58, 0.8, 0.98, 1.14],
+            "ends": [0.44, 0.58, 0.8, 0.98, 1.14, 1.36],
+            "length": 1.54
+          }
+        }
+      }
+    }
+  },
+  {
     "verb": "word-taking-photos",
     "id": "hobby-like-photos",
     "packId": "thin-slice",
@@ -8332,6 +9094,100 @@
             "starts": [0.18, 0.36, 0.56, 0.8, 1.08, 1.36],
             "ends": [0.36, 0.56, 0.8, 1.06, 1.36, 1.6],
             "length": 1.78
+          }
+        }
+      }
+    }
+  },
+  {
+    "verb": "word-taking-photos",
+    "id": "hobby-ask-photos",
+    "packId": "thin-slice",
+    "status": "generated",
+    "meaning": "Do you like taking photos?",
+    "isAnswer": false,
+    "verbAt": 1,
+    "verbLength": 2,
+    "lines": {
+      "male": {
+        "thai": "ชอบถ่ายรูปไหมครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "chɔ̂ɔp",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "tàai",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "rûup",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["like", "take", "photo", "or not?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-photos-male-3c4c6eb979c6.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.54, 0.76, 0.92, 1.06],
+            "ends": [0.54, 0.76, 0.92, 1.06, 1.3],
+            "length": 1.41
+          }
+        }
+      },
+      "female": {
+        "thai": "ชอบถ่ายรูปไหมคะ",
+        "particle": "ká",
+        "syllables": [
+          {
+            "soundSpelling": "chɔ̂ɔp",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "tàai",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "rûup",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["like", "take", "photo", "or not?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/hobby-ask-photos-female-583718892120.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.44, 0.68, 0.86, 1.04],
+            "ends": [0.44, 0.68, 0.86, 1.04, 1.24],
+            "length": 1.44
           }
         }
       }
