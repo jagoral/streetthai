@@ -27,7 +27,7 @@ test("wherever a Learner stood in the old order, Home shows each phrase that the
     const unseen = before.slice(count);
     const shown = walkHome(met);
     const place = `after ${met.at(-1) ?? "nothing"}`;
-    expect(shown.toSorted(), place).toEqual(unseen.toSorted());
+    expect(shown.toSorted(), `${place}, Home shows`).toEqual(unseen.toSorted());
     const back = shown.filter(
       (id, index) => course.indexOf(id) < course.indexOf(shown[index - 1] ?? id),
     );

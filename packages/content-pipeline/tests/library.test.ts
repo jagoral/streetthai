@@ -67,7 +67,7 @@ afterEach(async () => {
 const wordsNeverTaughtFirst = {
   prices: ["ยี่สิบ", "สามสิบ", "บาท"],
   names: ["บี", "เชียงใหม่"],
-  sameInEnglish: ["โอเค", "อ้าว"],
+  sameInEnglish: ["โอเค", "อ้าว", "ออนไลน์"],
   firstConversation: ["เช่นกัน"],
 };
 
