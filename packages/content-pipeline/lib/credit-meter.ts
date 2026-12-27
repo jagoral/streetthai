@@ -35,7 +35,7 @@ export type PaidCall<Value> = () => Promise<{
  * Counts what every ElevenLabs call costs and stops at the limit. Every call books what we expect it to
  * cost at most and settles it afterwards, so calls at the same time see each other. Only a vendor that
  * charges more than the booking can pass the limit, and then by those few calls. A call that failed
- * without an answer keeps its booking, because the vendor may have charged it.
+ * without an answer keeps its booking, because the vendor may have charged it. The count names such bookings as `reserved`.
  */
 export class CreditMeter {
   readonly #before: Spending;
@@ -43,6 +43,7 @@ export class CreditMeter {
   readonly #save: (spending: Spending) => Promise<void>;
   #characters = 0;
   #credits = 0;
+  #reserved = 0;
   #saved: Promise<void> = Promise.resolve();
 
   /** `spent` is every earlier run. `run` names this one, and `save` keeps the count after each change. */
@@ -67,16 +68,22 @@ export class CreditMeter {
     const { characters, credits: booked } = price;
     this.check(what, booked);
     this.#credits += booked;
+    this.#reserved += booked;
     await this.#keep();
     const { value, credits } = await call();
     this.#credits += (credits ?? booked) - booked;
+    this.#reserved -= booked;
     if (credits !== 0) this.#characters += characters;
     await this.#keep();
     return value;
   }
 
   #keep(): Promise<void> {
-    const count = { characters: this.#characters, credits: this.#credits };
+    const count = {
+      characters: this.#characters,
+      credits: this.#credits,
+      ...(this.#reserved > 0 && { reserved: this.#reserved }),
+    };
     const spending = { ...this.#before, [this.#run]: count };
     this.#saved = this.#saved.then(() => this.#save(spending));
     return this.#saved;

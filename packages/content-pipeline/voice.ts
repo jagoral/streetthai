@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rename, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import {
@@ -76,7 +76,8 @@ async function createRecorder(meter: CreditMeter): Promise<Recorder> {
       save: async (path, content) => {
         const target = join(folder, path);
         await mkdir(dirname(target), { recursive: true });
-        await writeFile(target, content);
+        await writeFile(`${target}.new`, content);
+        await rename(`${target}.new`, target);
       },
     },
     time: createClipTimer({ ...elevenLabs, folder, run: runFfmpeg() }),
@@ -86,9 +87,9 @@ async function createRecorder(meter: CreditMeter): Promise<Recorder> {
 async function savedReports(reportsDir: string): Promise<readonly EarlierReport[]> {
   if (!existsSync(reportsDir)) return [];
   return Promise.all(
-    (await readdir(reportsDir)).map(async (file) =>
-      parseItemReport(await readFile(join(reportsDir, file), "utf8")),
-    ),
+    (await readdir(reportsDir))
+      .filter((file) => file.endsWith(".json"))
+      .map(async (file) => parseItemReport(await readFile(join(reportsDir, file), "utf8"))),
   );
 }
 
