@@ -16,30 +16,30 @@ export function SceneLine({ topic, card }: SceneLineProps) {
 }
 
 export interface DayEndLineProps extends SceneLineProps {
-  /** The phrase that begins the next Scene, unless the Topic ends here. */
-  nextId: string | undefined;
+  /** The next Scene or, where the Topic ends, the next new Topic: its first phrase, and its name in quotation marks. */
+  next: { readonly id: string; readonly name: string } | undefined;
   /** Hears that the Learner goes straight on. */
   onSkip: () => void;
 }
 
-/** The same line where Next leads to phrases from earlier days. The next Scene has a way of its own here. */
-export function DayEndLine({ topic, card, nextId, onSkip }: DayEndLineProps) {
+/** The same line where Next leads to phrases from earlier days. What follows has a way of its own here. */
+export function DayEndLine({ topic, card, next, onSkip }: DayEndLineProps) {
   const news = sceneNews(topic, card);
   if (news === undefined) return null;
   return (
     <>
       <EndLine>{news.text}</EndLine>
-      {news.next !== undefined && nextId !== undefined && (
+      {next !== undefined && (
         <Link
           to="/phrases/$id"
-          params={{ id: nextId }}
+          params={{ id: next.id }}
           replace
           data-practice=""
           draggable={false}
           onClick={onSkip}
           className="mx-auto flex min-h-11 w-fit touch-control items-center gap-0.5 rounded-full px-3 text-ui-md font-medium transition-colors duration-120 ease-settle active:bg-muted"
         >
-          {`Go on to ${news.next}`}
+          {`Go on to ${next.name}`}
           <Chevron direction="forward" className="size-4 shrink-0" />
         </Link>
       )}

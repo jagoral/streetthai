@@ -107,6 +107,20 @@ test("the next Scene stays one tap away, and then no old phrase comes any more t
   await expect.element(page.getByText(/come first/)).not.toBeInTheDocument();
 });
 
+test("where the Topic ends too, the next new Topic stays one tap away", async () => {
+  const [topic, following] = content.topics;
+  const ids = topic?.scenes.flatMap(({ phrases }) => phrases.map(({ id }) => id)) ?? [];
+  const last = ids.at(-1) ?? "";
+  const app = await openHome(ids.slice(0, -1));
+  await wayOn().click();
+  await page.getByRole("button", { name: "New phrases" }).click();
+  await expect.element(title()).toHaveTextContent(meaningOf(last));
+  await expect.element(page.getByRole("link", { name: "Phrases from earlier days" })).toBeVisible();
+  await page.getByRole("link", { name: `Go on to “${following?.title}”` }).click();
+  await expect.poll(app.address).toBe(`/phrases/${following?.scenes[0]?.phrases[0]?.id}`);
+  await expect.element(page.getByRole("link", { name: "Next phrase" })).toBeVisible();
+});
+
 test("the same phrase opened from Phrases, a link or Saved leads on as always", async () => {
   const app = await openHome();
   await leaveFirstPart();
