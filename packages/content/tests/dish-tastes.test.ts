@@ -28,7 +28,6 @@ test("the lists that a Learner chooses by hold the dishes that two models checke
     "moo-ping",
     "pad-see-ew",
     "pad-thai",
-    "rad-na",
     "sai-krok-isan",
     "sticky-rice",
     "thai-iced-tea",
@@ -74,7 +73,7 @@ test("the words of a dish say the same about chili as its list", () => {
   expect(
     slugsWhere(({ hotBeside, words }) => hotBeside !== undefined && words[0] !== "not spicy"),
   ).toEqual([]);
-  expect(slugsWhere(({ isPeppery }) => isPeppery === true)).toEqual(["hoi-tod", "joke", "rad-na"]);
+  expect(slugsWhere(({ isPeppery }) => isPeppery === true)).toEqual(["hoi-tod", "joke"]);
   expect(
     slugsWhere(({ isPeppery, words }) => isPeppery === true && words[0] !== "not spicy"),
   ).toEqual([]);

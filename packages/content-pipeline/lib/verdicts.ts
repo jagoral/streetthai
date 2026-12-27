@@ -49,7 +49,7 @@ export function ownerDecisions(library: Library, file: string): Library["decisio
 }
 
 /**
- * Adds the phrases the owner cut in a chat. Each record keeps the question, the owner's own words and the
+ * Adds the phrases and dishes the owner cut in a chat. Each record keeps the question, the owner's own words and the
  * thread, and says that the owner read no text. Nothing else can be decided this way: an approval counts
  * for a live build, so it needs the review page.
  */
@@ -57,8 +57,10 @@ export function chatCuts(library: Library, file: string): Library["decisions"] {
   const { date, thread, question, answer, cut } = parseChatCut(file);
   const kinds = new Map(libraryItems(library).map(({ id, brief }) => [id, brief.kind]));
   const problems = cut
-    .filter((id) => kinds.get(id) !== "phrase")
-    .map((id) => `${id} is no phrase of the library. A chat can only cut phrases.`);
+    .filter((id) => !["phrase", "dish"].includes(kinds.get(id) ?? ""))
+    .map(
+      (id) => `${id} is no phrase or dish of the library. A chat can only cut phrases and dishes.`,
+    );
   if (problems.length > 0) throw new ExportRefusedError(problems);
   const chat = { thread, question, answer };
   const record = { decision: "cut", textHash: null, note: null, said: null, date, chat } as const;

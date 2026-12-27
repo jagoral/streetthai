@@ -82,7 +82,7 @@ export function parseDecisionExport(file: string): DecisionExport {
   return readExport(decisionExportSchema, file);
 }
 
-/** Reads the phrases the owner cut in a chat, or throws `ExportRefusedError`. */
+/** Reads the phrases and dishes the owner cut in a chat, or throws `ExportRefusedError`. */
 export function parseChatCut(file: string): ChatCut {
   return readExport(chatCutSchema, file);
 }
@@ -209,7 +209,7 @@ const decisionExportSchema = z.strictObject({
     .refine(hasEachOnce, twice),
 });
 
-/** What somebody writes down when the owner cuts phrases in a chat. */
+/** What somebody writes down when the owner cuts phrases or dishes in a chat. */
 const chatCutSchema = z.strictObject({
   kind: z.literal("owner-chat"),
   date,
