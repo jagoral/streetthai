@@ -77,7 +77,7 @@ function Account({ connection, billingApi, clock }: AccountScreenProps) {
         />
       </div>
       {isShared && (
-        <p className="pt-1 text-ui-sm text-muted-foreground">{sharedAccountCopy.deletion}</p>
+        <p className="pt-1 text-ui-sm text-muted-foreground">{sharedAccountCopy.phone.deletion}</p>
       )}
     </SettingsScreen>
   );

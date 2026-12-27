@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, test } from "vitest";
+import { afterEach, beforeEach, expect, onTestFinished, test } from "vitest";
 import { page } from "vitest/browser";
 import type { BillingApiClient } from "../src/billing/api-client.ts";
 import type { DbConnection } from "../src/db/use-street-thai-db.ts";
@@ -18,7 +18,13 @@ import {
   openTestConnection,
 } from "./billing-harness.ts";
 import { clickSoundsSetting } from "./fake-click-sounds.ts";
-import { expectNoHorizontalOverflow, expectReadable, type PageSize } from "./screen-checks.ts";
+import { resetZoom, zoomText } from "./zoom-text.ts";
+import {
+  expectNoHorizontalOverflow,
+  expectOnTop,
+  expectReadable,
+  type PageSize,
+} from "./screen-checks.ts";
 
 const dbName = "streetthai-shared-account-test";
 const connections: DbConnection[] = [];
@@ -50,7 +56,9 @@ test.each([
         `After you sign out, the app starts empty on this ${device}. Your progress comes back when you sign in again. You enter your name, your country and your food choices again.`,
       );
     const words = document.body.textContent;
-    expect(words).toContain("a copy of your progress can stay on the phones and computers");
+    expect(words).toContain(
+      `To remove it, open Settings there and choose “Remove progress from this ${device}”. If you do not see it there, delete the website data of StreetThai in the browser.`,
+    );
     expect(words).not.toContain(`stay on this ${device}`);
     for (const start of [/^After you sign out/, /^When we delete your account/]) {
       expectNoHorizontalOverflow(page.getByText(start).element());
@@ -59,6 +67,29 @@ test.each([
     expectReadable(document.body);
   },
 );
+
+test.each([
+  ["a phone", [390, 844]],
+  ["a laptop", [1280, 800]],
+] as const)("on %s both are whole in the dark with text at 200%%", async (_, size) => {
+  document.documentElement.classList.add("dark");
+  onTestFinished(async () => {
+    document.documentElement.classList.remove("dark");
+    await resetZoom();
+  });
+  await openAccount(size, true);
+  await zoomText(2);
+  for (const start of [/^After you sign out/, /^When we delete your account/]) {
+    const sentence = page.getByText(start);
+    sentence.element().scrollIntoView({ block: "nearest" });
+    expectNoHorizontalOverflow(sentence.element());
+    await expectOnTop(sentence);
+  }
+  const title = page.getByText("Delete Account & Data").element().getBoundingClientRect();
+  expect(title.width, "the row is not squeezed").toBeGreaterThan(150);
+  expectReadable(document.body);
+  expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(size[0]);
+});
 
 test.each([
   ["a phone", [390, 844], "phone"],

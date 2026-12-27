@@ -168,7 +168,7 @@ function SignedIn({ title, session, billingApi, db, clock }: SignedInProps) {
       </WaysOn>
       {isShared && (
         <p className={cn(settingsLabelClassName, "max-w-190 pt-4 text-muted-foreground")}>
-          {sharedAccountCopy.deletion}
+          {sharedAccountCopy.device.deletion}
         </p>
       )}
     </>

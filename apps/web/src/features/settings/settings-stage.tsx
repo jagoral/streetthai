@@ -41,7 +41,11 @@ export interface WaysOnProps {
 
 /** Two cards side by side that lead away from the page. */
 export function WaysOn({ children }: WaysOnProps) {
-  return <div className="grid shrink-0 grid-cols-2 gap-4">{children}</div>;
+  return (
+    <div className="grid shrink-0 grid-cols-[repeat(auto-fit,minmax(min(100%,max(15rem,40%)),1fr))] gap-4">
+      {children}
+    </div>
+  );
 }
 
 export interface WayOnProps {

@@ -37,14 +37,16 @@ export const sharedAccountCopy = {
     keeps: comesAlong.phone,
     signOut:
       "After you sign out, the app starts empty on this phone. Your progress comes back when you sign in again. You enter your name, your country and your food choices again.",
+    deletion:
+      "When we delete your account, a copy of your progress can stay on the phones and computers where you used the app. To remove it, open Settings there and choose “Remove progress from this phone”. If you do not see it there, delete the website data of StreetThai in the browser.",
   },
   device: {
     keeps: comesAlong.device,
     signOut:
       "After you sign out, the app starts empty on this device. Your progress comes back when you sign in again. You enter your name, your country and your food choices again.",
+    deletion:
+      "When we delete your account, a copy of your progress can stay on the phones and computers where you used the app. To remove it, open Settings there and choose “Remove progress from this device”. If you do not see it there, delete the website data of StreetThai in the browser.",
   },
-  deletion:
-    "When we delete your account, a copy of your progress can stay on the phones and computers where you used the app. To remove it there, delete the website data of StreetThai in the browser.",
 } as const;
 
 /** What signing in says on a phone, by what the Learner wanted. */
