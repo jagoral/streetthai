@@ -1,0 +1,81 @@
+import type { StreetThaiDb } from "@streetthai/db";
+import type { SessionStore } from "../billing/session-store.ts";
+import type { LeftProgress } from "../features/settings/left-progress.ts";
+import type { SharedBrowser } from "../lib/area-owners.ts";
+import type { AreaLocks } from "./area-hold.ts";
+import { createAreaRecord, onlyInTurn } from "./area-record.ts";
+import { createAskAccount, type AskAccountOptions } from "./ask-account.ts";
+import { deleteOldAreas, type OldAreasOptions } from "./delete-old-areas.ts";
+import { createExchange } from "./exchange.ts";
+import { exchangeAtMoments, type Surroundings } from "./exchange-moments.ts";
+import { createLeftProgress } from "./left-progress.ts";
+import {
+  findAllUnclaimed,
+  findUnclaimed,
+  type UnclaimedOptions,
+  type UnclaimedQuestion,
+} from "./unclaimed.ts";
+
+export interface SyncOptions
+  extends AskAccountOptions, Pick<OldAreasOptions, "openDatabase" | "deleteDatabase"> {
+  readonly browser: SharedBrowser;
+  readonly session: SessionStore;
+  /** The database of the area of this tab. */
+  readonly openDb: () => Promise<Pick<StreetThaiDb, "memoryBank">>;
+  readonly openLocks: () => AreaLocks & LockManager;
+  readonly surroundings: Surroundings;
+  readonly now: () => number;
+  readonly today: () => string;
+  readonly newId: () => string;
+  /** Called when the area holds something from another device. */
+  readonly onNews: () => void;
+}
+
+/** Everything that the app does with progress and an account. ADR-0008, "Progress follows the account". */
+export interface Sync {
+  /** Exchanges now and at every later moment, and deletes what somebody signed out of. Call it once. */
+  start(): Promise<void>;
+  /** The last exchange before a sign-out. It never rejects. */
+  sendLast(): Promise<void>;
+  findUnclaimed(): Promise<UnclaimedQuestion | undefined>;
+  findAllUnclaimed(): Promise<readonly UnclaimedQuestion[]>;
+  readonly left: LeftProgress;
+}
+
+/** Connects the parts. It has the names of the locks that the taps on Save and the sign-in take too. */
+export function createSync(options: SyncOptions): Sync {
+  const { browser, session, openLocks, openDatabase, today, newId } = options;
+  const { area, openAll } = browser;
+  const inAreaTurn = onlyInTurn("streetthai.area", openLocks);
+  const inSavedTurn = onlyInTurn("streetthai.saved", openLocks);
+  const record = createAreaRecord({
+    openStorage: area.openStorage,
+    openMemoryBank: async () => (await options.openDb()).memoryBank,
+    inTurn: inSavedTurn,
+    today,
+    newId,
+  });
+  const exchange = createExchange({
+    area,
+    session,
+    record,
+    ask: createAskAccount(options),
+    openLocks,
+    onNews: options.onNews,
+  });
+  const others = { openAll, inAreaTurn, inSavedTurn, openDatabase, today, newId };
+  const unclaimed: UnclaimedOptions = { ...others, area, session, record };
+
+  return {
+    async start() {
+      await exchangeAtMoments({ ...options, exchange });
+      await deleteOldAreas({ ...others, openLocks, deleteDatabase: options.deleteDatabase });
+    },
+    async sendLast() {
+      await exchange({ onlyIfWaiting: true, afterOthers: true }).catch(() => undefined);
+    },
+    findUnclaimed: () => findUnclaimed(unclaimed),
+    findAllUnclaimed: () => findAllUnclaimed(unclaimed),
+    left: createLeftProgress(browser, session, record),
+  };
+}

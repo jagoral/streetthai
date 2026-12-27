@@ -1,6 +1,6 @@
 import {
   conversationCountries,
-  conversationTopic,
+  helloTopic,
   createContentCatalog,
   moreConversationCountries,
   voices,
@@ -12,7 +12,7 @@ import { countryLibrary } from "./own-country-library.ts";
 import { wordsOfPhrase } from "../src/features/words/phrase-words.ts";
 
 const library = createContentCatalog("user-testing", committedLibrary);
-const lines = (await library.loadTopic(conversationTopic))?.words ?? [];
+const lines = (await library.loadTopic(helloTopic))?.words ?? [];
 const countries = (await library.loadLists()).wordSets.find(({ id }) => id === "countries");
 const recorded = [...conversationCountries, ...moreConversationCountries].filter((id) =>
   lines.some((line) => line.id === id),
@@ -48,10 +48,10 @@ test("the card is the same one wherever the app asks for it, and only it changes
   const own = contentWithCountry(library, "from-canada");
   expect(own.peekPhrase("from-uk")).toBeUndefined();
   const card = await own.getPhrase("from-uk");
-  const topic = await own.loadTopic(conversationTopic);
+  const topic = await own.loadTopic(helloTopic);
   expect(own.peekPhrase("from-uk")).toBe(card);
   expect(topic?.phrases).toContain(card);
-  expect(topic?.summary).toBe(own.topics.find(({ id }) => id === conversationTopic));
+  expect(topic?.summary).toBe(own.topics.find(({ id }) => id === helloTopic));
   expect(own.phrases.map(({ id }) => id)).toEqual(library.phrases.map(({ id }) => id));
   const changed = own.phrases.filter((phrase, place) => phrase !== library.phrases[place]);
   expect(changed.map(({ meaning }) => meaning)).toEqual(["I'm from Canada."]);

@@ -310,6 +310,278 @@
             }
           }
         ]
+      },
+      {
+        "id": "from-uk",
+        "status": "generated",
+        "meaning": "I'm from the UK.",
+        "tip": "Put your own country after jàak: à-mee-rí-gaa (the US), ɔ́t-dtree-lia (Australia) or yəə-rá-man (Germany). Ang-grìt covers England and the whole UK.",
+        "lines": {
+          "male": {
+            "thai": "มาจากอังกฤษครับ",
+            "particle": "kráp",
+            "syllables": [
+              {
+                "soundSpelling": "maa",
+                "tone": "mid",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "jàak",
+                "tone": "low",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "ang",
+                "tone": "mid",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "grìt",
+                "tone": "low",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "kráp",
+                "tone": "high",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["come", "from", "the UK"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.238, 0.476, 0.714, 0.952],
+                "ends": [0.238, 0.476, 0.714, 0.952, 1.19],
+                "length": 1.2
+              }
+            }
+          },
+          "female": {
+            "thai": "มาจากอังกฤษค่ะ",
+            "particle": "kâ",
+            "syllables": [
+              {
+                "soundSpelling": "maa",
+                "tone": "mid",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "jàak",
+                "tone": "low",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "ang",
+                "tone": "mid",
+                "joinsNext": true
+              },
+              {
+                "soundSpelling": "grìt",
+                "tone": "low",
+                "joinsNext": false
+              },
+              {
+                "soundSpelling": "kâ",
+                "tone": "falling",
+                "joinsNext": false
+              }
+            ],
+            "wordMeanings": ["come", "from", "the UK"],
+            "clip": {
+              "url": "/fixture-clip.mp3",
+              "source": "preview",
+              "timing": {
+                "starts": [0, 0.238, 0.476, 0.714, 0.952],
+                "ends": [0.238, 0.476, 0.714, 0.952, 1.19],
+                "length": 1.2
+              }
+            }
+          }
+        },
+        "replyVariants": [
+          {
+            "meaning": "Is it cold there?",
+            "lines": {
+              "male": {
+                "thai": "ที่นั่นหนาวไหมครับ",
+                "particle": "kráp",
+                "syllables": [
+                  {
+                    "soundSpelling": "tîi",
+                    "tone": "falling",
+                    "joinsNext": true
+                  },
+                  {
+                    "soundSpelling": "nân",
+                    "tone": "falling",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "nǎao",
+                    "tone": "rising",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "mái",
+                    "tone": "high",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "kráp",
+                    "tone": "high",
+                    "joinsNext": false
+                  }
+                ],
+                "clip": {
+                  "url": "/fixture-clip.mp3",
+                  "source": "preview",
+                  "timing": {
+                    "starts": [0, 0.238, 0.476, 0.714, 0.952],
+                    "ends": [0.238, 0.476, 0.714, 0.952, 1.19],
+                    "length": 1.2
+                  }
+                }
+              },
+              "female": {
+                "thai": "ที่นั่นหนาวไหมคะ",
+                "particle": "ká",
+                "syllables": [
+                  {
+                    "soundSpelling": "tîi",
+                    "tone": "falling",
+                    "joinsNext": true
+                  },
+                  {
+                    "soundSpelling": "nân",
+                    "tone": "falling",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "nǎao",
+                    "tone": "rising",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "mái",
+                    "tone": "high",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "ká",
+                    "tone": "high",
+                    "joinsNext": false
+                  }
+                ],
+                "clip": {
+                  "url": "/fixture-clip.mp3",
+                  "source": "preview",
+                  "timing": {
+                    "starts": [0, 0.238, 0.476, 0.714, 0.952],
+                    "ends": [0.238, 0.476, 0.714, 0.952, 1.19],
+                    "length": 1.2
+                  }
+                }
+              }
+            }
+          },
+          {
+            "meaning": "Have you been here long?",
+            "lines": {
+              "male": {
+                "thai": "มาอยู่นานหรือยังครับ",
+                "particle": "kráp",
+                "syllables": [
+                  {
+                    "soundSpelling": "maa",
+                    "tone": "mid",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "yùu",
+                    "tone": "low",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "naan",
+                    "tone": "mid",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "rʉ̌ʉ",
+                    "tone": "rising",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "yang",
+                    "tone": "mid",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "kráp",
+                    "tone": "high",
+                    "joinsNext": false
+                  }
+                ],
+                "clip": {
+                  "url": "/fixture-clip.mp3",
+                  "source": "preview",
+                  "timing": {
+                    "starts": [0, 0.198, 0.397, 0.595, 0.793, 0.992],
+                    "ends": [0.198, 0.397, 0.595, 0.793, 0.992, 1.19],
+                    "length": 1.2
+                  }
+                }
+              },
+              "female": {
+                "thai": "มาอยู่นานหรือยังคะ",
+                "particle": "ká",
+                "syllables": [
+                  {
+                    "soundSpelling": "maa",
+                    "tone": "mid",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "yùu",
+                    "tone": "low",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "naan",
+                    "tone": "mid",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "rʉ̌ʉ",
+                    "tone": "rising",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "yang",
+                    "tone": "mid",
+                    "joinsNext": false
+                  },
+                  {
+                    "soundSpelling": "ká",
+                    "tone": "high",
+                    "joinsNext": false
+                  }
+                ],
+                "clip": {
+                  "url": "/fixture-clip.mp3",
+                  "source": "preview",
+                  "timing": {
+                    "starts": [0, 0.198, 0.397, 0.595, 0.793, 0.992],
+                    "ends": [0.198, 0.397, 0.595, 0.793, 0.992, 1.19],
+                    "length": 1.2
+                  }
+                }
+              }
+            }
+          }
+        ]
       }
     ],
     "topic": {
@@ -321,7 +593,7 @@
         {
           "id": "scene-1",
           "title": "Greetings",
-          "phrases": ["hello"]
+          "phrases": ["hello", "from-uk"]
         }
       ],
       "bestKnown": "hello"
@@ -829,278 +1101,6 @@
                   {
                     "soundSpelling": "lâ",
                     "tone": "falling",
-                    "joinsNext": false
-                  },
-                  {
-                    "soundSpelling": "ká",
-                    "tone": "high",
-                    "joinsNext": false
-                  }
-                ],
-                "clip": {
-                  "url": "/fixture-clip.mp3",
-                  "source": "preview",
-                  "timing": {
-                    "starts": [0, 0.198, 0.397, 0.595, 0.793, 0.992],
-                    "ends": [0.198, 0.397, 0.595, 0.793, 0.992, 1.19],
-                    "length": 1.2
-                  }
-                }
-              }
-            }
-          }
-        ]
-      },
-      {
-        "id": "from-uk",
-        "status": "generated",
-        "meaning": "I'm from the UK.",
-        "tip": "Put your own country after jàak: à-mee-rí-gaa (the US), ɔ́t-dtree-lia (Australia) or yəə-rá-man (Germany). Ang-grìt covers England and the whole UK.",
-        "lines": {
-          "male": {
-            "thai": "มาจากอังกฤษครับ",
-            "particle": "kráp",
-            "syllables": [
-              {
-                "soundSpelling": "maa",
-                "tone": "mid",
-                "joinsNext": false
-              },
-              {
-                "soundSpelling": "jàak",
-                "tone": "low",
-                "joinsNext": false
-              },
-              {
-                "soundSpelling": "ang",
-                "tone": "mid",
-                "joinsNext": true
-              },
-              {
-                "soundSpelling": "grìt",
-                "tone": "low",
-                "joinsNext": false
-              },
-              {
-                "soundSpelling": "kráp",
-                "tone": "high",
-                "joinsNext": false
-              }
-            ],
-            "wordMeanings": ["come", "from", "the UK"],
-            "clip": {
-              "url": "/fixture-clip.mp3",
-              "source": "preview",
-              "timing": {
-                "starts": [0, 0.238, 0.476, 0.714, 0.952],
-                "ends": [0.238, 0.476, 0.714, 0.952, 1.19],
-                "length": 1.2
-              }
-            }
-          },
-          "female": {
-            "thai": "มาจากอังกฤษค่ะ",
-            "particle": "kâ",
-            "syllables": [
-              {
-                "soundSpelling": "maa",
-                "tone": "mid",
-                "joinsNext": false
-              },
-              {
-                "soundSpelling": "jàak",
-                "tone": "low",
-                "joinsNext": false
-              },
-              {
-                "soundSpelling": "ang",
-                "tone": "mid",
-                "joinsNext": true
-              },
-              {
-                "soundSpelling": "grìt",
-                "tone": "low",
-                "joinsNext": false
-              },
-              {
-                "soundSpelling": "kâ",
-                "tone": "falling",
-                "joinsNext": false
-              }
-            ],
-            "wordMeanings": ["come", "from", "the UK"],
-            "clip": {
-              "url": "/fixture-clip.mp3",
-              "source": "preview",
-              "timing": {
-                "starts": [0, 0.238, 0.476, 0.714, 0.952],
-                "ends": [0.238, 0.476, 0.714, 0.952, 1.19],
-                "length": 1.2
-              }
-            }
-          }
-        },
-        "replyVariants": [
-          {
-            "meaning": "Is it cold there?",
-            "lines": {
-              "male": {
-                "thai": "ที่นั่นหนาวไหมครับ",
-                "particle": "kráp",
-                "syllables": [
-                  {
-                    "soundSpelling": "tîi",
-                    "tone": "falling",
-                    "joinsNext": true
-                  },
-                  {
-                    "soundSpelling": "nân",
-                    "tone": "falling",
-                    "joinsNext": false
-                  },
-                  {
-                    "soundSpelling": "nǎao",
-                    "tone": "rising",
-                    "joinsNext": false
-                  },
-                  {
-                    "soundSpelling": "mái",
-                    "tone": "high",
-                    "joinsNext": false
-                  },
-                  {
-                    "soundSpelling": "kráp",
-                    "tone": "high",
-                    "joinsNext": false
-                  }
-                ],
-                "clip": {
-                  "url": "/fixture-clip.mp3",
-                  "source": "preview",
-                  "timing": {
-                    "starts": [0, 0.238, 0.476, 0.714, 0.952],
-                    "ends": [0.238, 0.476, 0.714, 0.952, 1.19],
-                    "length": 1.2
-                  }
-                }
-              },
-              "female": {
-                "thai": "ที่นั่นหนาวไหมคะ",
-                "particle": "ká",
-                "syllables": [
-                  {
-                    "soundSpelling": "tîi",
-                    "tone": "falling",
-                    "joinsNext": true
-                  },
-                  {
-                    "soundSpelling": "nân",
-                    "tone": "falling",
-                    "joinsNext": false
-                  },
-                  {
-                    "soundSpelling": "nǎao",
-                    "tone": "rising",
-                    "joinsNext": false
-                  },
-                  {
-                    "soundSpelling": "mái",
-                    "tone": "high",
-                    "joinsNext": false
-                  },
-                  {
-                    "soundSpelling": "ká",
-                    "tone": "high",
-                    "joinsNext": false
-                  }
-                ],
-                "clip": {
-                  "url": "/fixture-clip.mp3",
-                  "source": "preview",
-                  "timing": {
-                    "starts": [0, 0.238, 0.476, 0.714, 0.952],
-                    "ends": [0.238, 0.476, 0.714, 0.952, 1.19],
-                    "length": 1.2
-                  }
-                }
-              }
-            }
-          },
-          {
-            "meaning": "Have you been here long?",
-            "lines": {
-              "male": {
-                "thai": "มาอยู่นานหรือยังครับ",
-                "particle": "kráp",
-                "syllables": [
-                  {
-                    "soundSpelling": "maa",
-                    "tone": "mid",
-                    "joinsNext": false
-                  },
-                  {
-                    "soundSpelling": "yùu",
-                    "tone": "low",
-                    "joinsNext": false
-                  },
-                  {
-                    "soundSpelling": "naan",
-                    "tone": "mid",
-                    "joinsNext": false
-                  },
-                  {
-                    "soundSpelling": "rʉ̌ʉ",
-                    "tone": "rising",
-                    "joinsNext": false
-                  },
-                  {
-                    "soundSpelling": "yang",
-                    "tone": "mid",
-                    "joinsNext": false
-                  },
-                  {
-                    "soundSpelling": "kráp",
-                    "tone": "high",
-                    "joinsNext": false
-                  }
-                ],
-                "clip": {
-                  "url": "/fixture-clip.mp3",
-                  "source": "preview",
-                  "timing": {
-                    "starts": [0, 0.198, 0.397, 0.595, 0.793, 0.992],
-                    "ends": [0.198, 0.397, 0.595, 0.793, 0.992, 1.19],
-                    "length": 1.2
-                  }
-                }
-              },
-              "female": {
-                "thai": "มาอยู่นานหรือยังคะ",
-                "particle": "ká",
-                "syllables": [
-                  {
-                    "soundSpelling": "maa",
-                    "tone": "mid",
-                    "joinsNext": false
-                  },
-                  {
-                    "soundSpelling": "yùu",
-                    "tone": "low",
-                    "joinsNext": false
-                  },
-                  {
-                    "soundSpelling": "naan",
-                    "tone": "mid",
-                    "joinsNext": false
-                  },
-                  {
-                    "soundSpelling": "rʉ̌ʉ",
-                    "tone": "rising",
-                    "joinsNext": false
-                  },
-                  {
-                    "soundSpelling": "yang",
-                    "tone": "mid",
                     "joinsNext": false
                   },
                   {
@@ -3067,7 +3067,7 @@
         {
           "id": "scene-1",
           "title": "Introducing yourself",
-          "phrases": ["my-name-sam", "whats-your-name", "from-uk", "what-do-you-do", "work-online"]
+          "phrases": ["my-name-sam", "whats-your-name", "what-do-you-do", "work-online"]
         },
         {
           "id": "scene-2",

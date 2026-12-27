@@ -1,6 +1,6 @@
 import * as z from "zod/mini";
 import { conversationTopic, helloTopic } from "./data/first-conversation.ts";
-import { soundIntroPack } from "./data/sound-intro.ts";
+import { isSoundIntroWord } from "./data/sound-intro.ts";
 import { firstConversationFrom } from "./first-conversation.ts";
 import { lineWords, matchWords, type LineWord } from "./line-words.ts";
 import {
@@ -138,9 +138,7 @@ export function indexOf(packs: readonly StudioPack[]): LibraryIndex {
         ...(card.cue === undefined ? {} : { cue: card.cue }),
       })),
       words: words
-        .filter(
-          ({ id: word }) => topic !== undefined || pack.id === soundIntroPack || steps.has(word),
-        )
+        .filter((word) => topic !== undefined || isSoundIntroWord(word) || steps.has(word.id))
         .map((word) => ({
           id: word.id,
           status: word.status,

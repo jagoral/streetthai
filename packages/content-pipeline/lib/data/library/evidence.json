@@ -7873,9 +7873,34 @@
       "within": 1391,
       "commonerOrder": null
     },
+    "เพิ่มกุ้ง": {
+      "whole": 0,
+      "within": 1,
+      "commonerOrder": null
+    },
     "เพิ่มสิบบาท": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "เพิ่มหมูกรอบ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "เพิ่มหมูสับ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "เพิ่มเนื้อ": {
+      "whole": 0,
+      "within": 13,
+      "commonerOrder": null
+    },
+    "เพิ่มไก่": {
+      "whole": 0,
+      "within": 1,
       "commonerOrder": null
     },
     "เพิ่มไข่ดาว": {
@@ -8206,6 +8231,11 @@
     "เสื้อ": {
       "whole": 19,
       "within": 15414,
+      "commonerOrder": null
+    },
+    "เส้นน้อย": {
+      "whole": 0,
+      "within": 4,
       "commonerOrder": null
     },
     "เส้นเล็กต้มยำทะเล": {

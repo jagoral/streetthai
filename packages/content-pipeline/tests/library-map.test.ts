@@ -10,6 +10,7 @@ import {
   setsOfPairs,
   wordGroups,
 } from "@streetthai/content";
+import { committedLibrary } from "@streetthai/content/committed";
 import frozenLibrary from "../../../src/content/fixtures/frozen-library.json";
 import greetings from "../lib/data/library/texts/greetings.json";
 import introducingYourself from "../lib/data/library/texts/introducing-yourself.json";
@@ -32,18 +33,19 @@ import {
  * then said yes to "Yes, please.", "Three days." and "Please call the police!": 67 free phrases, and
  * 23 phrases in two of the Topics. On 27 December they moved "Three days." to directly after "I'm here on
  * holiday.", whose answer asks for it. The same day they said yes to a 68th free phrase, for this one only:
- * "How do you say … in Thai?", with which a Learner gets new words from the people around them.
+ * "How do you say … in Thai?", with which a Learner gets new words from the people around them. Later that day they moved "I'm from the UK." to the first day and "What do
+ * you do?" to the sixth, because the Learner hears "Where are you from?" and the question about work there.
  */
 const firstWeek = {
   greetings: [
-    ["hello", "my-name-sam", "whats-your-name", "and-you", "thank-you"],
+    ["hello", "my-name-sam", "from-uk", "whats-your-name", "and-you", "thank-you"],
     ["sorry", "no-worries", "dont-understand", "speak-slowly", "say-that-again", "how-do-you-say"],
     ["how-much", "have-this-one", "no-thank-you", "yes-please", "bottle-of-water", "check-bill"],
     ["thats-right", "it-isnt", "ok-can-do", "speak-a-little-thai", "im-off-see-you"],
   ],
   "introducing-yourself": [
-    ["where-from", "from-uk", "live-here", "on-holiday", "three-days", "nice-to-meet-you"],
-    ["hows-it-going", "im-good", "do-you-like-thailand", "yes-i-like-it"],
+    ["where-from", "live-here", "on-holiday", "three-days", "nice-to-meet-you"],
+    ["hows-it-going", "im-good", "do-you-like-thailand", "yes-i-like-it", "what-do-you-do"],
     [
       "eaten-yet",
       "eaten-already",
@@ -53,7 +55,7 @@ const firstWeek = {
       "delicious",
       "where-toilet",
     ],
-    ["what-do-you-do", "work-online", "im-a-teacher", "work-at-a-company", "studying", "retired"],
+    ["work-online", "im-a-teacher", "work-at-a-company", "studying", "retired"],
   ],
   "first-days": [
     ["sorry-what", "dont-know", "learning-thai", "thank-you-so-much"],
@@ -87,6 +89,20 @@ test("every recordable item has its own id", () => {
   expect(repeated([...topics, ...scenes].map(({ id }) => id))).toEqual([]);
 });
 
+test("an extra line of a phrase is in the app only with the sound of both voices", async () => {
+  const lines = phrases.flatMap(({ moreLines }) => moreLines?.lines ?? []);
+  const packs = await Promise.all(
+    committedLibrary.entries.map(async ({ load }) => parseStudioPack(await load())),
+  );
+  const inApp = packs.flatMap(({ words }) => words);
+  const silent = lines.filter(({ id }) => {
+    const card = inApp.find((word) => word.id === id);
+    return card !== undefined && !(card.lines.male.clip && card.lines.female.clip);
+  });
+  expect(lines.length).toBeGreaterThan(0);
+  expect(silent).toEqual([]);
+});
+
 test("the library has the agreed size", () => {
   expect(topics).toHaveLength(24);
   expect(phrases.length).toBeGreaterThanOrEqual(190);
@@ -98,10 +114,15 @@ test("the library has the agreed size", () => {
   expect(words.length).toBeLessThanOrEqual(490);
 });
 
-test("the Sound Spelling intro has the words of its screens, and those that left it are proposed as cut", () => {
+test("the Sound Spelling intro has the words of its screens, and those that left it are proposed as cut, or kept without being said", () => {
   const cut = new Set(proposals.filter(({ decision }) => decision === "Cut").map(({ id }) => id));
   const ids = introWords.map(({ id }) => id).filter((id) => !cut.has(id));
-  expect(ids).toEqual(soundIntroScreens.flat());
+  const inWordSets = new Set(wordSets.flatMap(({ words }) => words.map(({ id }) => id)));
+  const said = soundIntroScreens.flat();
+  const ownWords = new Set<string>(said.filter((id) => !inWordSets.has(id)));
+  expect(ids.filter((id) => ownWords.has(id))).toEqual([...ownWords]);
+  expect(ids.filter((id) => !ownWords.has(id))).toEqual(["intro-you-to-a-close-friend"]);
+  expect(said.filter((id) => inWordSets.has(id))).toEqual(["word-do-walk"]);
 });
 
 test("the first conversation finds its phrases and occupations in the library", () => {
@@ -172,9 +193,9 @@ test("the free Topics hold the 68 phrases of the agreed first week, Scene by Sce
   expect(Object.values(firstWeek).flat(2)).toHaveLength(68);
 });
 
-test("a learner needs 32 phrases for the first conversation, six a day at most", () => {
+test("a learner needs 33 phrases for the first conversation, six a day at most", () => {
   const days = [...firstWeek.greetings, ...firstWeek["introducing-yourself"].slice(0, 2)];
-  expect(days.map(({ length }) => length)).toEqual([5, 6, 6, 5, 6, 4]);
+  expect(days.map(({ length }) => length)).toEqual([6, 6, 6, 5, 5, 5]);
 });
 
 test("a fuller version comes after its simple phrase, which is not a fuller version itself", () => {
@@ -302,8 +323,8 @@ test("each Word Set stands in the Topic it was given", () => {
     [
       "greetings: numbers",
       "greetings: building-numbers",
+      "greetings: countries",
       "greetings: counting-words",
-      "introducing-yourself: countries",
       "introducing-yourself: question-words",
       "introducing-yourself: when-and-how-often",
       "introducing-yourself: jobs",
