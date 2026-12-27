@@ -25,6 +25,7 @@ import { AmountTiles } from "./amount-tiles.tsx";
 import { bendLine } from "./bend-line.ts";
 import { ExitLink } from "./exit-link.tsx";
 import { nowInSentence } from "./bare-numbers.ts";
+import { NumbersFirstLink, type NumbersFirst } from "./numbers-first.tsx";
 import { numberSum } from "./number-sum.ts";
 import { PriceSum } from "./price-sum.tsx";
 import type { PricesExit } from "./prices-search.ts";
@@ -46,6 +47,10 @@ export interface PriceQuestionScreenProps {
   onNext: () => void;
   /** Leaves out a price whose clip cannot play. */
   onSkip: () => void;
+  /** Shows the result so far when the Learner closes. Without it, closing leaves. */
+  onStop?: (() => void) | undefined;
+  /** Offers the Word Set Numbers before the first price. */
+  numbersFirst?: NumbersFirst | undefined;
   /** Plays the clip a moment after the question opens. */
   playsByItself: boolean;
   /** Whether the numbers before it stood alone, so that one line says what is new. */
@@ -71,6 +76,8 @@ export function PriceQuestionScreen({
   onPick,
   onNext,
   onSkip,
+  onStop,
+  numbersFirst,
   playsByItself,
   isFirstSentence = false,
   motion = browserMotion,
@@ -134,6 +141,7 @@ export function PriceQuestionScreen({
   return (
     <PriceScreenFrame
       exit={exit}
+      onStop={onStop}
       count={`${position} of ${total}`}
       footer={
         isSilent ? (
@@ -214,6 +222,11 @@ export function PriceQuestionScreen({
           {isFirstSentence && !isAnswered && !isSilent && (
             <span className="text-foreground @max-[330px]:tracking-tight">{nowInSentence}</span>
           )}
+          {numbersFirst && position === 1 && !isAnswered && !isSilent && (
+            <span className="ml-auto">
+              <NumbersFirstLink offer={numbersFirst} />
+            </span>
+          )}
         </p>
         <div
           ref={said}
@@ -267,6 +280,7 @@ export function PriceQuestionScreen({
 
 export interface PriceScreenFrameProps {
   exit: PricesExit;
+  onStop?: (() => void) | undefined;
   /** Which price of how many is open. */
   count?: string;
   footer?: ReactNode;
@@ -274,14 +288,14 @@ export interface PriceScreenFrameProps {
 }
 
 /** The frame of a price question: close, the count in the centre, and the buttons at the bottom. */
-export function PriceScreenFrame({ exit, count, footer, children }: PriceScreenFrameProps) {
+export function PriceScreenFrame({ exit, onStop, count, footer, children }: PriceScreenFrameProps) {
   return (
     <ScreenFrame
       slot="price-drill"
       headerClassName="grid grid-cols-[1fr_auto_1fr] px-3"
       header={
         <>
-          <ExitLink exit={exit} aria-label="Close" className={iconButtonClassName}>
+          <ExitLink exit={exit} onStop={onStop} aria-label="Close" className={iconButtonClassName}>
             <CloseIcon className="size-5.5" />
           </ExitLink>
           <p className="text-ui-md text-muted-foreground">{count}</p>

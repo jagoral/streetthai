@@ -1,4 +1,4 @@
-import { numberWords, type PriceItem, type VendorLine, type Voice } from "@streetthai/content";
+import { numberWords, type PriceItem } from "@streetthai/content";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
@@ -7,13 +7,7 @@ import { PlayButton } from "../../components/play-button.tsx";
 import { cn } from "../../lib/utils.ts";
 import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide, type BallRide } from "../../ride/use-ball-ride.ts";
-import {
-  KeyHint,
-  StageChoice,
-  StagePlayer,
-  StageSlower,
-  voiceOptions,
-} from "../../stage/stage-controls.tsx";
+import { KeyHint, StagePlayer, StageSlower } from "../../stage/stage-controls.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
@@ -21,6 +15,7 @@ import { useSlowerEnd, useSlowReplay } from "../answer-drill/use-slow-replay.ts"
 import { StageClipError } from "../phrases/phrase-stage.tsx";
 import { meantWords } from "../phrases/word-meanings.ts";
 import { nowInSentence } from "./bare-numbers.ts";
+import { NumbersFirstLink, type NumbersFirst } from "./numbers-first.tsx";
 import { ExitLink } from "./exit-link.tsx";
 import type { PricesExit } from "./prices-search.ts";
 import { numberSum } from "./number-sum.ts";
@@ -36,19 +31,19 @@ export interface PriceQuestionStageProps {
   /** Every price, which gives the full form of a number that was said short. */
   prices: readonly PriceItem[];
   question: PriceQuestion;
-  /** What the vendor says in `voice`. */
-  line: VendorLine;
   index: number;
   total: number;
-  voice: Voice;
-  onVoiceChange: (voice: Voice) => void;
   audio: AudioPlayer;
   pick: number | undefined;
   onPick: (amount: number) => void;
   onNext: () => void;
   exit: PricesExit;
-  /** Leaves as `exit` does, for Escape. */
+  /** Shows the result so far when the Learner closes. Without it, closing leaves. */
+  onStop?: (() => void) | undefined;
+  /** Closes as the cross does, for Escape. */
   onClose: () => void;
+  /** Offers the Word Set Numbers before the first price. */
+  numbersFirst?: NumbersFirst | undefined;
   /** Plays the clip as soon as the question opens. */
   playAtOnce: boolean;
   /** Whether the numbers before it stood alone, so that one line says what is new. */
@@ -64,33 +59,31 @@ export interface PriceQuestionStageProps {
 export function PriceQuestionStage({
   prices,
   question,
-  line,
   index,
   total,
-  voice,
-  onVoiceChange,
   audio,
   pick,
   onPick,
   onNext,
   exit,
+  onStop,
   onClose,
+  numbersFirst,
   playAtOnce,
   isFirstSentence = false,
   motion = browserMotion,
 }: PriceQuestionStageProps) {
+  const { amount: answer, line } = question;
   const window = useStageWindow();
-  const [plays, setPlays] = useState(playAtOnce);
   const [isFresh, setIsFresh] = useState(false);
   const slow = useSlowReplay();
   const playback = useClipPlayback({
     audio,
     url: line.clip?.url,
     ...slow.options,
-    autoPlay: plays || slow.options.autoPlay,
+    autoPlay: playAtOnce || slow.options.autoPlay,
   });
   useSlowerEnd(slow, playback.status);
-  const { amount: answer } = question;
   const sum = useMemo(() => numberSum(line, answer, prices), [answer, line, prices]);
   const words = useMemo(() => meantWords(line), [line]);
   const numbers = useMemo(() => {
@@ -126,13 +119,6 @@ export function PriceQuestionStage({
     });
   }
 
-  function changeVoice(next: Voice) {
-    bend.current?.();
-    setPlays(!isAnswered);
-    slow.rest();
-    onVoiceChange(next);
-  }
-
   const pickKeys = isAnswered
     ? {}
     : Object.fromEntries(
@@ -153,6 +139,7 @@ export function PriceQuestionStage({
       <div className="flex h-11 w-full max-w-415 shrink-0 items-center">
         <ExitLink
           exit={exit}
+          onStop={onStop}
           aria-label="Close"
           aria-keyshortcuts="Escape"
           className="-ml-3.5 flex size-11 shrink-0 items-center justify-center rounded-full transition-colors duration-120 hover:bg-muted"
@@ -173,17 +160,6 @@ export function PriceQuestionStage({
           total={total}
           done={index}
         />
-        <div className="-mr-3.5 ml-auto flex shrink-0 items-center gap-2.5">
-          <span aria-hidden="true" className="text-ui-sm text-muted-foreground grand:text-ui-md">
-            Their voice
-          </span>
-          <StageChoice
-            label="Their voice"
-            options={voiceOptions}
-            chosen={voice}
-            onChoose={changeVoice}
-          />
-        </div>
       </div>
       <section
         ref={area}
@@ -191,8 +167,9 @@ export function PriceQuestionStage({
         aria-labelledby={titleId}
         className="flex w-full max-w-415 flex-1 shrink-0 flex-col pt-4.5 outline-none snug:pt-5.5 roomy:pt-8.5 grand:pt-13"
       >
-        <p className="min-h-5 shrink-0 text-ui-sm text-muted-foreground grand:text-ui-md">
-          {line.clip?.source === "preview" && "AI voice"}
+        <p className="flex min-h-5 shrink-0 gap-x-4 text-ui-sm text-muted-foreground grand:text-ui-md">
+          {line.clip?.source === "preview" && <span>AI voice</span>}
+          {numbersFirst && index === 0 && !isAnswered && <NumbersFirstLink offer={numbersFirst} />}
         </p>
         <h1
           ref={title}

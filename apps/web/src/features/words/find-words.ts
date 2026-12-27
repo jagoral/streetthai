@@ -2,13 +2,16 @@ import type {
   DishSummary,
   PhraseSummary,
   TopicSummary,
+  WholeWordSet,
   WordSetSummary,
   WordSummary,
 } from "@streetthai/content";
+import { chosenTitle } from "../food/taste-choice.ts";
 import { findDishes } from "./dish-search.ts";
 import { answers, extraSetWords, extraWords } from "./extra-words.ts";
 import { asksForAllDishes, isPlainlyNoFood, namesFood } from "./foods.ts";
 import { endsInNo, exact, matchText, matchWords, type Matching } from "./matching.ts";
+import { findTaste, type FoundTaste } from "./taste-search.ts";
 
 export interface FoundWord {
   readonly set: WordSetSummary;
@@ -30,17 +33,21 @@ export interface Found {
   readonly phrasesFirst: boolean;
   readonly phrases: readonly FoundPhrase[];
   readonly dishes: readonly DishSummary[];
+  /** Every dish of Food. */
+  readonly allDishes: readonly DishSummary[];
   /** Whether the page of all dishes is an answer too, as for "menu". Never for a single food. */
   readonly leadsToFood: boolean;
+  /** The dishes of Food by a taste, for a text such as "not spicy". */
+  readonly taste: FoundTaste | undefined;
   /** Whether the page says how dishes are found: for a food, and without a dish here unless the text is plainly no food. */
   readonly saysHowDishesAreFound: boolean;
 }
 
-type FoundParts = Pick<Found, "words" | "sets" | "phrases" | "dishes" | "leadsToFood">;
+type FoundParts = Pick<Found, "words" | "sets" | "phrases" | "dishes" | "leadsToFood" | "taste">;
 
 /** Where the field "Find a word" looks. */
 export interface FindIn {
-  readonly sets: readonly WordSetSummary[];
+  readonly sets: readonly WholeWordSet[];
   readonly phrases: readonly PhraseSummary[];
   /** The Topics of the phrases. A phrase without its Topic here is not found. */
   readonly topics: readonly Pick<TopicSummary, "id" | "title">[];
@@ -56,29 +63,28 @@ export interface FindIn {
  * that fit through another English word, such as "restroom" for "toilet" and a phrase for the driver for
  * "taxi". When nothing has `text` as it stands, its words are looked for one by one.
  * "Yes" and "no" alone find first the phrase that is this answer.
- * A dish is found by what it is, never by what is in it.
+ * A dish is found by what it is, never by what is in it. A taste leads to Food, with that choice made there.
  */
 export function findWords(where: FindIn, text: string): Found | undefined {
   const asTyped = matchText(text);
   if (asTyped === undefined) return undefined;
   const wordByWord = matchWords(text);
   const dishes = findDishes(where.dishes, text);
+  const taste = findTaste(where.dishes, text);
   const saysHowDishesAreFound =
-    namesFood(text) || (dishes.length === 0 && !isPlainlyNoFood(text, where));
+    taste === undefined &&
+    (namesFood(text) || (dishes.length === 0 && !isPlainlyNoFood(text, where)));
   const leadsToFood = where.dishes.length > 0 && asksForAllDishes(text);
-  const rest = { dishes, leadsToFood, saysHowDishesAreFound };
-  const looked = look(where, asTyped);
+  const rest = { dishes, allDishes: where.dishes, leadsToFood, taste, saysHowDishesAreFound };
   const answer = answers.get(text.trim().toLowerCase());
-  const phrases = looked.phrases.toSorted(
-    (one, other) => Number(other.phrase.id === answer) - Number(one.phrase.id === answer),
-  );
-  const phrasesFirst = answer !== undefined && phrases[0]?.phrase.id === answer;
-  const found = { ...looked, phrases, phrasesFirst, ...rest };
+  const looked = withAnswerFirst(look(where, asTyped), answer);
+  const phrasesFirst = answer !== undefined && looked.phrases[0]?.phrase.id === answer;
+  const found = { ...looked, phrasesFirst, ...rest };
   const isExact = found.phrases.some(({ phrase }) => asTyped.rank(phrase.meaning) === exact);
   if (wordByWord === undefined) return found;
   const isRefused = endsInNo(text) && !isExact;
-  return isRefused || isNothing({ ...found, dishes: [], leadsToFood: false })
-    ? { ...look(where, wordByWord), phrasesFirst: false, ...rest }
+  return isRefused || isNothing({ ...found, dishes: [], leadsToFood: false, taste: undefined })
+    ? { ...withAnswerFirst(look(where, wordByWord), answer), phrasesFirst: false, ...rest }
     : found;
 }
 
@@ -87,20 +93,22 @@ export function isNothing(found: Found): boolean {
 }
 
 /** "1 word, 4 sets, 2 phrases, 1 dish", and nothing for a part without a result. */
-export function countFound({ words, sets, phrases, dishes, leadsToFood }: FoundParts): string {
+export function countFound(found: FoundParts): string {
+  const { words, sets, phrases, dishes, leadsToFood, taste } = found;
   return [
     ...count(words, "word"),
     ...count(sets, "set"),
     ...count(phrases, "phrase"),
     ...count(dishes, "dish", "dishes"),
     ...(leadsToFood ? ["all dishes in Food"] : []),
+    ...(taste === undefined ? [] : [chosenTitle(taste.chosen, taste.dishes.length)]),
   ].join(", ");
 }
 
 function look(
   { sets, phrases, topics }: FindIn,
   matching: Matching,
-): Omit<Found, "phrasesFirst" | "dishes" | "leadsToFood" | "saysHowDishesAreFound"> {
+): Pick<Found, "words" | "setsFirst" | "sets" | "phrases"> {
   const { fits, isNamed, isAside, rank, hasPhrases } = matching;
   const order = (one: Ranked, other: Ranked) =>
     Number(rank(one.meaning) !== exact) - Number(rank(other.meaning) !== exact) ||
@@ -123,6 +131,15 @@ function look(
         return topic === undefined ? [] : [{ phrase, topic }];
       }),
   };
+}
+
+function withAnswerFirst<Looked extends Pick<Found, "phrases">>(
+  looked: Looked,
+  answer: string | undefined,
+): Looked {
+  const isAnswer = ({ phrase }: Found["phrases"][number]) => Number(phrase.id === answer);
+  const phrases = looked.phrases.toSorted((one, other) => isAnswer(other) - isAnswer(one));
+  return { ...looked, phrases };
 }
 
 type Ranked = Pick<PhraseSummary, "access" | "meaning">;

@@ -28,17 +28,20 @@ export const conversationReplies = {
   niceToMeetYouToo: { to: "nice-to-meet-you", place: 0, wordMeanings: ["likewise"] },
 } as const;
 
-/** The countries to choose from, in the order they are shown. One without both clips is left out. */
+/**
+ * The countries to choose from, in the order they are shown: five of the owner's choice, then by the alphabet.
+ * One without both clips is left out.
+ */
 export const conversationCountries = [
-  "from-australia",
-  "from-canada",
-  "from-france",
-  "from-germany",
-  "from-india",
-  "from-japan",
-  "from-poland",
   "from-uk",
   "from-the-us",
+  "from-poland",
+  "from-australia",
+  "from-germany",
+  "from-canada",
+  "from-france",
+  "from-india",
+  "from-japan",
 ] as const;
 
 /**
@@ -73,4 +76,18 @@ export const conversationOccupations = [
   "studying",
   "retired",
   "on-holiday",
+] as const;
+
+/**
+ * The jobs behind "Another job", in the order they are shown. One without both clips is left out. Most are whole
+ * lines among the words of `conversationTopic`, as the countries are, and have no page.
+ */
+export const moreConversationOccupations = [
+  "im-a-nurse",
+  "im-a-doctor",
+  "im-an-engineer",
+  "im-a-teacher",
+  "im-a-programmer",
+  "im-a-chef",
+  "my-own-business",
 ] as const;

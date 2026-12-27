@@ -2673,7 +2673,7 @@
           }
         },
         {
-          "meaning": "Go in winter.",
+          "meaning": "Go in the cool season.",
           "lines": {
             "male": {
               "thai": "ไปหน้าหนาวนะครับ",
@@ -2705,7 +2705,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["go", "season", "cold", "okay?"],
+              "wordMeanings": ["go", "season", "cold", "friendly word"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/id-like-to-go-reply-2-male-70f5ac8ac8b3.mp3",
                 "source": "preview",
@@ -2746,7 +2746,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["go", "season", "cold", "okay?"],
+              "wordMeanings": ["go", "season", "cold", "friendly word"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/free-time/id-like-to-go-reply-2-female-55dbcfd3c9cb.mp3",
                 "source": "preview",

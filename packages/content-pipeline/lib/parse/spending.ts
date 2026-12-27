@@ -7,7 +7,10 @@ const spendingSchema = z.record(
   z.strictObject({
     /** The characters that were spoken, delivery tags included. */
     characters: count,
+    /** What the run cost, and what is still reserved. */
     credits: count,
+    /** The part of `credits` that is booked for calls without an answer. The vendor may have charged it or not. */
+    reserved: count.exactOptional(),
   }),
 );
 

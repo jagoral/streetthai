@@ -41,9 +41,9 @@ export const extraWords: Readonly<Record<string, readonly string[]>> = {
   "stop-here": ["taxi", "driver", "stop", "stop here", "drop me off"],
   "im-lost": ["directions"],
   "help-me": ["emergency"],
-  "to-hospital": ["doctor", "emergency"],
-  "call-an-ambulance": ["emergency", "doctor", "accident"],
-  "call-the-police": ["emergency", "thief", "stolen"],
+  "to-hospital": ["doctor", "emergency", "help"],
+  "call-an-ambulance": ["emergency", "doctor", "accident", "hurt", "injured", "help"],
+  "call-the-police": ["emergency", "thief", "stolen", "help"],
   "dont-feel-well": ["doctor", "sick", "ill", "unwell"],
   "medicine-for-this": ["pharmacy", "chemist", "drugstore", "pills"],
   "lost-my-phone": ["stolen"],
@@ -59,6 +59,7 @@ export const extraWords: Readonly<Record<string, readonly string[]>> = {
   "return-ticket": ["round trip"],
   "where-atm": ["cash machine", "withdraw", "cash"],
   "change-money": ["currency exchange", "exchange"],
+  "can-i-pay-by-card": ["credit card"],
   "pay-by-card": ["credit card", "pay by card"],
   "bill-in-a-restaurant": ["pay"],
   "receipt-please": ["invoice", "bill"],
@@ -280,8 +281,18 @@ export const extraDishWords: Readonly<Record<string, readonly string[]>> = {
   "mango-smoothie": ["mango shake", "mamuang pan", "ma muang pan", "mamuang bpan", "ma muang bpan"],
 };
 
-/** The phrase that is the answer itself. It stands before those that only have the word, as "Yes, I like it" does. */
+/**
+ * The phrase that is the answer itself. It stands before those that only have the word, as "Yes, I like it" does.
+ * Whoever calls for help sees the free phrase for it first, over every word.
+ */
 export const answers: ReadonlyMap<string, string> = new Map([
   ["yes", "thats-right"],
   ["no", "it-isnt"],
+  ["help", "help-me"],
+  ["emergency", "help-me"],
+  ["ambulance", "call-an-ambulance"],
+  ["hospital", "to-hospital"],
+  ["doctor", "to-hospital"],
+  ["i need a doctor", "to-hospital"],
+  ["police", "call-the-police"],
 ]);

@@ -1,6 +1,7 @@
+import { politeWords, type Voice } from "@streetthai/content";
 import { expect } from "vitest";
 import type { FakeAudioPlayer } from "./fake-audio-player.ts";
-import { type Locator, userEvent } from "vitest/browser";
+import { page, type Locator, userEvent } from "vitest/browser";
 
 /** The size of the page in a test, in px. */
 export type PageSize = readonly [width: number, height: number];
@@ -91,7 +92,9 @@ export async function loadFonts(): Promise<void> {
   await Promise.all([...document.fonts].map((face) => face.load()));
 }
 
+/** Everything stays on the screen, and in its own box, except a word of a large line, whose meaning and tint reach out of it. */
 export function expectNoHorizontalOverflow(container: Element): void {
+  expectStill(container);
   expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
   const tooWide: string[] = [];
   for (const element of [container, ...container.querySelectorAll("*")]) {
@@ -99,7 +102,8 @@ export function expectNoHorizontalOverflow(container: Element): void {
     if (element.closest(unseen) !== null) continue;
     const { scrollWidth, clientWidth, tagName, className } = element;
     const { right } = element.getBoundingClientRect();
-    if (scrollWidth > (clientWidth || scrollWidth) || right > window.innerWidth) {
+    const isTooFull = !element.matches(wordOfLine) && scrollWidth > (clientWidth || scrollWidth);
+    if (isTooFull || right > window.innerWidth) {
       tooWide.push(`${tagName} ${className}: ${scrollWidth} in ${clientWidth}, ends at ${right}`);
     }
   }
@@ -114,8 +118,29 @@ export function boxOf(element: Element): Box {
 
 export type Box = Omit<DOMRect, "toJSON">;
 
+/**
+ * Refuses to measure what still moves or grows, so a test that forgot to `settle` always fails, and not only on a
+ * slow machine. With less motion an animation ends within its first millisecond, so it does not count.
+ */
+function expectStill(container: Element): void {
+  const moving = document.getAnimations().flatMap(({ effect, playState }) => {
+    if (playState !== "running" || !(effect instanceof KeyframeEffect)) return [];
+    const { target } = effect;
+    const { endTime } = effect.getComputedTiming();
+    const isShort = typeof endTime === "number" && endTime > 1 && endTime < Infinity;
+    if (!isShort || !(target?.contains(container) || container.contains(target))) return [];
+    const changes = effect
+      .getKeyframes()
+      .flatMap(Object.keys)
+      .filter((name) => placing.has(name));
+    return changes.length === 0 ? [] : [`${target?.outerHTML.slice(0, 80)}: ${changes.join(", ")}`];
+  });
+  expect(moving, "still moves, so wait with `settle` before you measure it").toEqual([]);
+}
+
 /** Every link and button that the layout shows is large enough for a finger. */
 export function expectTargets(container: Element): void {
+  expectStill(container);
   for (const target of container.querySelectorAll("a, button")) {
     if (!target.checkVisibility() || target.matches(unseen)) continue;
     const { width, height } = boxOf(target);
@@ -127,6 +152,7 @@ export function expectTargets(container: Element): void {
 export function expectNoOverlap(elements: readonly Element[]): void {
   expect(elements.length).toBeGreaterThan(1);
   for (const [index, element] of elements.entries()) {
+    expectStill(element);
     const box = boxOf(element);
     for (const other of elements.slice(index + 1)) {
       const next = boxOf(other);
@@ -181,6 +207,44 @@ export async function settle(element: Element): Promise<void> {
   await expect.poll(isMoving, { interval: 4 }).toBe(false);
 }
 
+/**
+ * Presses a button without the wait of a real click, which stands still for some frames first. For a test that
+ * measures the same page dozens of times. As a real click does, it fails on a button that something covers.
+ */
+export async function pressButton(button: Locator): Promise<void> {
+  await expect.element(button).toBeEnabled();
+  const element = button.element();
+  if (!(element instanceof HTMLElement)) throw new Error("only a button can be pressed");
+  element.scrollIntoView({ block: "nearest" });
+  const isOnTop = () => {
+    const { left, top, width, height } = element.getBoundingClientRect();
+    return element.contains(document.elementFromPoint(left + width / 2, top + height / 2));
+  };
+  await expect.poll(isOnTop, { interval: 4, message: "something covers the button" }).toBe(true);
+  element.focus();
+  element.click();
+}
+
+/** Chooses a polite word in the sheet that More opens. The sheet stays open, and the line plays with that word. */
+export async function choosePoliteWord(voice: Voice): Promise<void> {
+  await page.getByRole("button", { name: /^Polite word / }).click();
+  const word = page
+    .getByRole("dialog", { name: "Polite word" })
+    .getByRole("radio", { name: politeWords[voice].thai });
+  await word.click();
+  await expect.element(word).toBeChecked();
+}
+
+/** Changes the voice of whoever answers in the menu of a desktop, and closes the menu. */
+export async function changeTheirVoice(to: "Male" | "Female"): Promise<void> {
+  await page.getByRole("button", { name: "More" }).click();
+  const row = page.getByRole("button", { name: /^Their voice / });
+  await row.click();
+  await expect.element(row).toHaveTextContent(`Their voice ${to}`);
+  await userEvent.keyboard("{Escape}");
+  await expect.element(row).not.toBeInTheDocument();
+}
+
 export function focusIsInside(): boolean {
   return document.activeElement?.closest('[role="dialog"]') instanceof Element;
 }
@@ -195,7 +259,9 @@ export function rgb(hex: string): string {
     : `rgba(${red}, ${green}, ${blue}, ${cssAlpha(alpha)})`;
 }
 
+const wordOfLine = '[data-slot="stage-words"], [data-slot="stage-words"] *';
 const starting = "[data-starting-style]";
+const placing = new Set(["scale", "translate", "transform", "rotate", "width", "height"]);
 const transparent = "rgba(0, 0, 0, 0)";
 const painted = new Map<string, readonly number[]>();
 

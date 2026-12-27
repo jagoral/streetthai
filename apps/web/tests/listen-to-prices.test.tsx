@@ -123,6 +123,45 @@ test.each(["/prices", "/prices?set=gone", "/prices?topic=gone"])(
   },
 );
 
+describe("the way to Numbers before the first price", () => {
+  test("opens the set, and does not come again", async () => {
+    const app = await open("/prices");
+    await numbersFirst().click();
+    await expect.element(title("Numbers")).toBeVisible();
+    expect(app.address()).toBe("/phrases/words/numbers");
+    await link(freeName).click();
+    await expect.element(question()).toBeVisible();
+    await expect.element(numbersFirst()).not.toBeInTheDocument();
+  });
+
+  test("goes with the first answer, and the amounts keep their places", async () => {
+    const app = await open("/prices");
+    await expect.element(numbersFirst()).toBeVisible();
+    await page.getByRole("button", { name: /^Play the price/ }).click();
+    app.audio.finish();
+    await expect.poll(() => document.querySelectorAll('[data-result="live"]').length).toBe(4);
+    const before = amountPlaces();
+    await page
+      .getByRole("button", { name: /^\d+ baht$/ })
+      .first()
+      .click();
+    await expect.element(numbersFirst()).not.toBeInTheDocument();
+    expect(amountPlaces()).toEqual(before);
+    await page.getByRole("button", { name: "Next" }).click();
+    await expect.element(question()).toBeVisible();
+    await expect.element(numbersFirst()).not.toBeInTheDocument();
+    expect(app.router.options.context.numbersFirst.isOn()).toBe(false);
+  });
+
+  test("a build without the set does not offer it", async () => {
+    await open("/prices", {
+      content: catalogOf(frozenPacks.filter(({ id }) => id === "shopping" || id === "thin-slice")),
+    });
+    await expect.element(question()).toBeVisible();
+    await expect.element(numbersFirst()).not.toBeInTheDocument();
+  });
+});
+
 test("a page that was loaded again still knows its way back", async () => {
   const app = await open("/prices?set=numbers&from=topic");
   await expect.element(question()).toBeVisible();
@@ -219,7 +258,7 @@ test.each([
 ] as const)("after Play all, %s px show %s above the button", async (height, _shown) => {
   await page.viewport(390, height);
   const { audio } = await open("/phrases/words/numbers");
-  await page.getByRole("button", { name: "Play all", exact: true }).click();
+  await page.getByRole("button", { name: "Play all words", exact: true }).click();
   while (audio.started.length < 14) {
     const heard = audio.started.length;
     audio.finish();
@@ -255,6 +294,14 @@ describe.each([
 
 async function open(path: string, setup: AppSetup = {}) {
   return mountApp(path, { content, ...setup });
+}
+
+function numbersFirst() {
+  return link("Learn the numbers first");
+}
+
+function amountPlaces(): number[] {
+  return [...document.querySelectorAll("[data-result]")].map((tile) => Math.round(boxOf(tile).top));
 }
 
 function link(name: string) {

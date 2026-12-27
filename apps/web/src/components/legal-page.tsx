@@ -1,3 +1,4 @@
+import { helpTitle } from "../features/settings/help-title.ts";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { legalReturnStorageKey, resolveBackHref } from "../legal/back-href.ts";
@@ -42,7 +43,7 @@ export function LegalPage({ document }: LegalPageProps) {
       </a>
       <Link to="/settings/help" className={cn(backLinkClassName, "lg:left-27.5 landing:hidden")}>
         <Chevron direction="back" className="size-5 shrink-0" />
-        Help and legal
+        {helpTitle}
       </Link>
       <Link to="/" className={cn(backLinkClassName, "lg:left-3.5 not-landing:hidden")}>
         <Chevron direction="back" className="size-5 shrink-0" />

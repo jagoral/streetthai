@@ -37,7 +37,8 @@
           "turn-on-the-fan",
           "another-pillow",
           "gecko-in-my-room",
-          "cant-sleep"
+          "cant-sleep",
+          "slept-well"
         ]
       },
       {
@@ -4980,6 +4981,282 @@
                   "starts": [0.22, 0.6, 0.78, 1],
                   "ends": [0.58, 0.78, 0.98, 1.3],
                   "length": 1.57
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "slept-well",
+      "status": "generated",
+      "meaning": "Did you sleep well?",
+      "tip": "Ask people you know well, such as a friend you travel with, when you meet in the morning.",
+      "lines": {
+        "male": {
+          "thai": "หลับสบายไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "làp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "baai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sleep", "comfortable", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/greetings/slept-well-male-2bf79ec93c74.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.62, 0.8, 1.06, 1.24],
+              "ends": [0.62, 0.7, 1.06, 1.24, 1.54],
+              "length": 1.78
+            }
+          }
+        },
+        "female": {
+          "thai": "หลับสบายไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "làp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "baai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sleep", "comfortable", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/greetings/slept-well-female-a8838ab9b694.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.54, 0.7, 0.98, 1.2],
+              "ends": [0.54, 0.7, 0.98, 1.2, 1.5],
+              "length": 1.75
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Yes, really well.",
+          "lines": {
+            "male": {
+              "thai": "หลับสบายมากครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "làp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "baai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["sleep", "well", "very"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/slept-well-reply-1-male-83a87f67e549.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.54, 0.74, 1.16, 1.64],
+                  "ends": [0.52, 0.62, 1.16, 1.64, 1.98],
+                  "length": 2.19
+                }
+              }
+            },
+            "female": {
+              "thai": "หลับสบายมากค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "làp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "baai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["sleep", "well", "very"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/slept-well-reply-1-female-df896d4e4a98.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.5, 0.68, 1.06, 1.58],
+                  "ends": [0.5, 0.66, 1.06, 1.56, 1.84],
+                  "length": 2.09
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Not so well.",
+          "lines": {
+            "male": {
+              "thai": "หลับไม่ค่อยสนิทครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "làp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kɔ̂i",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nìt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["sleep", "not very", "soundly"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/slept-well-reply-2-male-b31dd0585524.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.3, 0.66, 0.9, 1.18, 1.3, 1.62],
+                  "ends": [0.6, 0.9, 1.16, 1.24, 1.6, 1.98],
+                  "length": 2.19
+                }
+              }
+            },
+            "female": {
+              "thai": "หลับไม่ค่อยสนิทค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "làp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kɔ̂i",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nìt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["sleep", "not very", "soundly"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/slept-well-reply-2-female-a42858a6bbab.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.62, 0.88, 1.18, 1.3, 1.66],
+                  "ends": [0.62, 0.88, 1.18, 1.3, 1.66, 1.98],
+                  "length": 2.22
                 }
               }
             }

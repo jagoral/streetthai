@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import type { LandingMotion } from "../src/features/landing/landing-motion.ts";
-import { useRidePage } from "./ball-ride-harness.tsx";
+import { strokeOpacities, useRidePage } from "./ball-ride-harness.tsx";
 import { act, glide, key, press } from "./build-up-harness.tsx";
 import { ball, largeWords, openConversation, title, voice } from "./conversation-harness.tsx";
 import { oneCountry } from "./conversation-library.ts";
@@ -113,6 +113,9 @@ describe("the ball and the voice", () => {
     expect(audio.started, "the ball is in the air").toEqual([]);
     await glide(motion, 250);
     expect(audio.started).toHaveLength(1);
+    const asOnAPhrase = strokeOpacities().map(() => "0.75");
+    expect(asOnAPhrase).not.toEqual([]);
+    await expect.poll(strokeOpacities).toEqual(asOnAPhrase);
     await act(() => audio.finish());
     expect(ball().look, "Bee's ball never opens").toBe("ball");
   });
@@ -236,6 +239,18 @@ describe("the ball and the voice", () => {
     expect(audio.started).toEqual([]);
     await glide(motion, 150);
     expect(audio.started).toHaveLength(1);
+  });
+
+  test("on a slow phone, with a frame only every 100 ms, Bee does not speak later", async () => {
+    const motion = new FakeRideMotion(true);
+    const { audio } = await openConversation({ part: "learn", key: "ask-name" }, { motion });
+    await press("Next, without playing");
+    const heard: number[] = [];
+    for (let frame = 0; frame < 5; frame += 1) {
+      await act(() => motion.advance(100));
+      heard.push(audio.started.length);
+    }
+    expect(heard).toEqual([0, 0, 0, 0, 1]);
   });
 
   test("a line of the Learner plays on the page of lines, and the ball comes back to the first one", async () => {
@@ -573,6 +588,30 @@ describe("what a screen reader hears", () => {
     await openConversation({ part: "talk", key: "own-name" }, { choices: { name: "Kasia" } });
     await pressText("Show the words");
     expect(section()?.textContent).toMatch(/tone, Kasia, /);
+  });
+
+  test.each([
+    ["own-name", { name: "Kasia" }, "Kasia"],
+    ["own-country", { country: "another", ownCountry: "Atlantis" }, "Atlantis"],
+  ] as const)(
+    "the word that the Learner wrote for %s looks as on their card",
+    async (step, choices, own) => {
+      await openConversation({ part: "talk", key: step }, { choices });
+      await pressText("Show the words");
+      const word = section()?.querySelector('[data-word]:has([dir="auto"])');
+      const letters = word?.querySelector('[dir="auto"]');
+      expect(letters?.textContent).toBe(own);
+      expect(letters && getComputedStyle(letters).fontWeight).toBe("500");
+      const line = word?.querySelector('[data-slot="tone-stroke"]');
+      expect(line && getComputedStyle(line).visibility, "a line would claim a tone").toBe("hidden");
+    },
+  );
+
+  test("a gap without a word keeps its line, as a blank", async () => {
+    await openConversation({ part: "talk", key: "own-name" });
+    await pressText("Show the words");
+    const line = section()?.querySelector('[data-word="1"] [data-slot="tone-stroke"]');
+    expect(line && getComputedStyle(line).visibility).toBe("visible");
   });
 });
 

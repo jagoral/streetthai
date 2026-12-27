@@ -18,9 +18,16 @@ import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { stagePlace } from "../../stage/stage-scroll.ts";
 import { OpenedTitle } from "../phrases/opened-title.tsx";
+import { warningOf } from "../phrases/phrase-warnings.ts";
 import { phraseLink } from "../phrases/phrase-link.ts";
-import { originSearch, type SetBehind, type SimpleBehind } from "../saved/list-search.ts";
-import { wordsOf, wordsTitle } from "../words/set-words.ts";
+import {
+  originSearch,
+  wayToFound,
+  type FoundIn,
+  type SetBehind,
+  type SimpleBehind,
+} from "../saved/list-search.ts";
+import { wordsOf } from "../words/set-words.ts";
 import { doneIds } from "./opened-phrases.ts";
 import type { Places } from "./places.ts";
 import { buildUpKey, buildUpLink, buildUpName, phrasesOf, topicsList } from "./topic-words.ts";
@@ -43,8 +50,8 @@ export interface TopicPaneProps {
   onGoOn?: (() => void) | undefined;
   /** The Word Set whose last row opened the phrase. Back leads there, until another phrase opens. */
   set?: (SetBehind & { readonly title: string }) | undefined;
-  /** Whether "Find a word" led to the phrase. Back leads there, until another phrase opens. */
-  wasFound?: boolean;
+  /** Where "Find a word" led to the phrase. Back leads there, until another phrase opens. */
+  foundIn?: FoundIn | undefined;
   /** The simple phrase that led to its Fuller Version. Back leads there, until another phrase opens. */
   simple?: SimpleBehind | undefined;
 }
@@ -68,7 +75,7 @@ export function TopicPane({
   onReplay,
   onGoOn,
   set,
-  wasFound = false,
+  foundIn,
   simple,
 }: TopicPaneProps) {
   const navigate = useNavigate();
@@ -81,15 +88,15 @@ export function TopicPane({
     })),
     ...phrases.map(({ id }) => ({ key: id, link: phraseLink(id, locked) })),
   ]);
-  const back = wayBack({ topic, set, simple, wasFound });
-  const placeBehind = wasFound ? wordsTitle : (set ?? topic).title;
+  const back = wayBack({ topic, set, simple, foundIn });
+  const placeBehind = foundIn === undefined ? (set ?? topic).title : wayToFound(foundIn).name;
   const behind = simple === undefined ? placeBehind : asTitle(simple.meaning);
   const goBack = () => {
     if (simple !== undefined) {
       memory.returnsTo = { id: simple.id, step: undefined };
       return;
     }
-    if (wasFound) return;
+    if (foundIn !== undefined) return;
     if (set !== undefined) {
       memory.backTo = wordsOf(set.id);
       return;
@@ -100,7 +107,7 @@ export function TopicPane({
       memory.scrolled.delete(stagePlace(list));
     }
   };
-  const leadsToTopic = set === undefined && simple === undefined && !wasFound;
+  const leadsToTopic = set === undefined && simple === undefined && foundIn === undefined;
   useEffect(() => {
     if (leadsToTopic && openId !== undefined) focusReturn.follow(phrasesOf(topic.id), openId);
   }, [focusReturn, leadsToTopic, openId, topic.id]);
@@ -187,6 +194,7 @@ export function TopicPane({
               key={id}
               link={phraseLink(id, locked)}
               title={asTitle(meaning)}
+              detail={warningOf({ id })}
               marked={
                 locked || !opened.has(id)
                   ? undefined
@@ -219,13 +227,13 @@ function wayBack({
   topic,
   set,
   simple,
-  wasFound,
-}: Pick<TopicPaneProps, "topic" | "set" | "simple" | "wasFound">) {
+  foundIn,
+}: Pick<TopicPaneProps, "topic" | "set" | "simple" | "foundIn">) {
   if (simple !== undefined) {
     const { id, search } = simple;
     return { to: "/phrases/$id", params: { id }, search, resetScroll: false } as const;
   }
-  if (wasFound === true) return { to: "/phrases/words", resetScroll: false } as const;
+  if (foundIn !== undefined) return wayToFound(foundIn).link;
   return set === undefined
     ? ({ to: "/topics/$id", params: { id: topic.id }, resetScroll: false } as const)
     : ({

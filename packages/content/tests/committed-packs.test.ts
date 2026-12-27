@@ -3,6 +3,7 @@ import {
   conversationTopic,
   conversationTopicTitle,
   moreConversationCountries,
+  moreConversationOccupations,
   createContentCatalog,
   dishKinds,
   indexOf,
@@ -11,6 +12,8 @@ import {
   wordGroups,
   type DishKind,
 } from "../index.ts";
+import { listsOf } from "../lists.ts";
+import { orderLinesOf } from "../order-lines.ts";
 import { committedLibrary } from "../committed.ts";
 import { cardsOf } from "./builders.ts";
 
@@ -42,7 +45,17 @@ test("invited testers get phrases, prices and dishes, each generated and under i
   expect(new Set(statuses)).toEqual(new Set(["generated"]));
 });
 
-test("the dishes stand like a menu: kind after kind, the best known first", () => {
+test("every word of a dish order has its meaning in both voices, also after a pack is published again", () => {
+  const unexplained = dishes.filter(({ sentences }) =>
+    voices.some((voice) => sentences[voice].wordMeanings === undefined),
+  );
+  expect(unexplained.map(({ slug }) => slug)).toEqual([]);
+});
+
+test("the dishes stand like a menu: kind after kind, the best known first", async () => {
+  const { dishes: listed } = await catalog.loadLists();
+  const slugsOf = (wanted: DishKind) =>
+    listed.filter(({ kind }) => kind === wanted).map(({ slug }) => slug);
   const menu = dishKinds.map((kind) => [kind, slugsOf(kind)] as const);
   expect(Object.fromEntries(menu)).toMatchInlineSnapshot(`
     {
@@ -93,8 +106,9 @@ test("the dishes stand like a menu: kind after kind, the best known first", () =
       ],
     }
   `);
-  expect(catalog.dishes.map(({ slug }) => slug)).toEqual(menu.flatMap(([, slugs]) => slugs));
-  expect(dishes.map(({ slug }) => slug)).toEqual(catalog.dishes.map(({ slug }) => slug));
+  expect(listed.map(({ slug }) => slug)).toEqual(menu.flatMap(([, slugs]) => slugs));
+  expect(dishes.map(({ slug }) => slug)).toEqual(listed.map(({ slug }) => slug));
+  expect(catalog.dishCount).toBe(listed.length);
 });
 
 test("a simple phrase leads to its longer or more polite version, in another Topic too", () => {
@@ -122,6 +136,18 @@ test("the index is made from the packs, so run content:topics after a change to 
   expect(index).toEqual(indexOf(packs));
 });
 
+test("the lists are made from the packs, so run content:topics after a change to one", async () => {
+  const { entries, loadLists } = committedLibrary;
+  const packs = await Promise.all(entries.map(async ({ load }) => parseStudioPack(await load())));
+  expect(await loadLists()).toEqual(listsOf(packs));
+});
+
+test("the lines for a dish are made from the packs, so run content:topics after a change to one", async () => {
+  const { entries, loadOrderLines } = committedLibrary;
+  const packs = await Promise.all(entries.map(async ({ load }) => parseStudioPack(await load())));
+  expect(await loadOrderLines()).toEqual(orderLinesOf(packs));
+});
+
 test("the first conversation is said to be in a Topic by its real title", () => {
   const topic = catalog.topics.find(({ id }) => id === conversationTopic);
   expect(topic?.title).toBe(conversationTopicTitle);
@@ -133,6 +159,14 @@ test('each country behind "Another country" has its own recorded line in both vo
   expect(recorded?.map(({ id }) => id)).toEqual(
     expect.arrayContaining([...moreConversationCountries]),
   );
+});
+
+test('all seven jobs behind "Another job" stand there with their sound', async () => {
+  const jobs = (await catalog.getFirstConversation())?.moreOccupations;
+  expect(jobs?.map(({ id }) => id)).toEqual([...moreConversationOccupations]);
+  expect(jobs).toHaveLength(7);
+  for (const { lines } of jobs ?? [])
+    for (const voice of voices) expect(lines[voice].clip).toBeDefined();
 });
 
 test("the words that open Listen to prices say only twenty and only sixty", async () => {
@@ -157,10 +191,9 @@ test("exactly these everyday phrases are free, and the Thailand Pass opens other
       "not-yet-hungry",
       "where-off-to",
       "out-for-walk",
-      "long-time-no-see",
-      "slept-well",
       "hows-it-going",
       "im-good",
+      "three-days",
       "do-you-like-thailand",
       "yes-i-like-it",
       "table-for-two",
@@ -171,12 +204,12 @@ test("exactly these everyday phrases are free, and the Thailand Pass opens other
       "really-really-delicious",
       "awesome",
       "im-off-see-you",
-      "take-care",
       "my-name-sam",
       "and-you",
       "whats-your-name",
       "sorry-what",
       "say-that-again",
+      "how-do-you-say",
       "nice-to-meet-you",
       "where-from",
       "from-uk",
@@ -191,12 +224,15 @@ test("exactly these everyday phrases are free, and the Thailand Pass opens other
       "not-spicy",
       "no-chili",
       "takeaway",
+      "eat-here",
+      "no-bag",
+      "to-this-place",
       "bottle-of-water",
       "less-sweet",
       "delicious",
       "how-much",
       "check-bill",
-      "pay-by-scan",
+      "can-i-pay-by-card",
       "pay-cash",
       "stop-here",
       "where-toilet",
@@ -207,9 +243,11 @@ test("exactly these everyday phrases are free, and the Thailand Pass opens other
       "help-me",
       "to-hospital",
       "call-an-ambulance",
+      "call-the-police",
       "no-worries",
       "have-this-one",
       "no-thank-you",
+      "yes-please",
       "thats-right",
       "it-isnt",
       "dont-know",
@@ -222,8 +260,9 @@ test("exactly these everyday phrases are free, and the Thailand Pass opens other
 
 test("a live build loads nothing until a native spot-check passes", async () => {
   const live = createContentCatalog("live", committedLibrary);
-  expect([live.topics, live.phrases, live.dishes, live.priceCount]).toEqual([[], [], [], 0]);
+  expect([live.topics, live.phrases, live.dishCount, live.priceCount]).toEqual([[], [], 0, 0]);
   expect(await live.listPrices()).toEqual([]);
+  expect(await live.loadLists()).toEqual({ wordSets: [], dishes: [] });
 });
 
 test("every line, replies included, has a Preview Audio clip on R2 in both voices, and no clip says two things", () => {
@@ -280,7 +319,3 @@ test("every phrase has Reply Variants or a Cue, so a Learner knows when it is sa
   const alone = phrases.filter((card) => card.replyVariants.length === 0 && card.cue === undefined);
   expect(alone.map(({ id }) => id)).toEqual([]);
 });
-
-function slugsOf(wanted: DishKind): readonly string[] {
-  return catalog.dishes.filter(({ kind }) => kind === wanted).map(({ slug }) => slug);
-}

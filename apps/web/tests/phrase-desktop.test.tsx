@@ -1,3 +1,4 @@
+import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
 import { noPlaces } from "../src/features/topics/places.ts";
 import { designTokens } from "@streetthai/ui";
 import { useParams } from "@tanstack/react-router";
@@ -20,7 +21,7 @@ import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import type { MountedRoutes } from "./router-harness.tsx";
 import { free, paid } from "./topic-page.tsx";
-import { expectReadable, rgb, saidAfterSound, settle } from "./screen-checks.ts";
+import { changeTheirVoice, expectReadable, rgb, saidAfterSound, settle } from "./screen-checks.ts";
 
 const howMuch = phraseCard("how-much");
 
@@ -171,7 +172,7 @@ test("1 puts what they may say in the large place and plays it, and 1 again trad
     .element(page.getByRole("button", { name: `You say: ${howMuch.meaning}` }))
     .toBeVisible();
 
-  await page.getByRole("button", { name: "Female" }).click();
+  await changeTheirVoice("Female");
   expect(audio.started).toHaveLength(1);
   await userEvent.keyboard(" ");
   expect(audio.started.at(-1)).toBe(reply?.lines.female.clip?.url);
@@ -179,6 +180,18 @@ test("1 puts what they may say in the large place and plays it, and 1 again trad
   await userEvent.keyboard("1");
   await expect.element(heading(howMuch.meaning)).toBeVisible();
   expect(audio.started.at(-1)).toBe(howMuch.lines.male.clip?.url);
+});
+
+test("Slower plays the large line slowly at once, also a reply", async () => {
+  const { audio } = mount("how-much");
+  await expect.element(heading(howMuch.meaning)).toBeVisible();
+  await userEvent.keyboard("1");
+  await expect.poll(() => audio.started).toHaveLength(1);
+  audio.finish();
+  await expect.element(page.getByRole("button", { name: /^Play: / })).toBeVisible();
+  await page.getByRole("button", { name: "Slower" }).click();
+  expect(audio.started).toEqual([audio.started[0], audio.started[0]]);
+  expect(audio.speed).toBe(0.75);
 });
 
 test("both replies are loaded before a click", async () => {
@@ -234,11 +247,12 @@ test("the voice picked for a reply stays for the next phrase", async () => {
   mount("pay-cash");
   await expect.element(heading("I'll pay in cash.")).toBeVisible();
   await userEvent.keyboard("1");
-  await page.getByRole("button", { name: "Female" }).click();
+  await changeTheirVoice("Female");
   await row("How much is this?").click();
   await expect.element(heading(howMuch.meaning)).toBeVisible();
   await userEvent.keyboard("1");
-  await expect.element(page.getByRole("button", { name: "Female", pressed: true })).toBeVisible();
+  await page.getByRole("button", { name: "More" }).click();
+  await expect.element(page.getByRole("button", { name: "Their voice Female" })).toBeVisible();
 });
 
 test("a click with Cmd is left to the browser and plays nothing here", async () => {
@@ -375,6 +389,7 @@ function mount(
     if (topic === undefined) throw new Error(`${open} has no Topic`);
     return (
       <PhrasesDesktop
+        meanings={createMeaningsSetting(() => window.localStorage)}
         topic={topic}
         places={noPlaces}
         card={{ ...card, ...change }}

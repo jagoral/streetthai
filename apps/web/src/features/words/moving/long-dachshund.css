@@ -1,0 +1,151 @@
+.long-size {
+  transform: translate(23px, -5px) scale(0.5);
+}
+
+/* Its height never changes. The front and the middle move by the same numbers: 32 units of body at rest, and 1/32 of scale for each more. */
+.long-middle {
+  transform-origin: 14px -30px;
+}
+
+[data-step="1"] {
+  & .long-front {
+    transform: translateX(72px);
+  }
+
+  & .long-middle {
+    transform: scaleX(3.25);
+  }
+
+  & .long-head {
+    transform: rotate(-5deg);
+  }
+}
+
+[data-step="2"] {
+  & .long-front {
+    transform: translateX(158px);
+  }
+
+  & .long-middle {
+    transform: scaleX(5.9375);
+  }
+}
+
+.long-head {
+  transform-origin: 62px -56px;
+}
+
+.long-tail {
+  transform-origin: 4px -37px;
+}
+
+.long-eye {
+  transform-origin: 80px -73px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-step="1"], [data-step="2"]):not([data-next]) {
+    & .long-front {
+      animation: long-front calc(var(--voice-for) * 1.35) linear var(--voice-at) backwards;
+    }
+
+    & .long-middle {
+      animation: long-middle calc(var(--voice-for) * 1.35) linear var(--voice-at) backwards;
+    }
+
+    & .long-step {
+      animation: long-step calc(var(--voice-for) / 5) linear var(--voice-at) 6 alternate;
+    }
+
+    & .long-step-far {
+      animation-direction: alternate-reverse;
+    }
+
+    & .long-eye {
+      animation: moving-blink 200ms linear calc(var(--voice-at) + var(--voice-for) + 500ms);
+    }
+  }
+
+  [data-step="1"]:not([data-next]) .long-head {
+    animation: long-look 380ms var(--ease-spring) calc(var(--voice-at) + var(--voice-for) * 1.35)
+      backwards;
+  }
+
+  [data-step="2"]:not([data-next]) {
+    & .long-front {
+      animation-name: long-front-on;
+    }
+
+    & .long-middle {
+      animation-name: long-middle-on;
+    }
+
+    & .long-tail {
+      animation: long-wag 120ms ease-in-out calc(var(--voice-at) + var(--voice-for) * 1.35) 4
+        alternate;
+    }
+  }
+}
+
+/* The body gets longer as long as the word lasts. */
+@keyframes long-front {
+  0% {
+    transform: none;
+  }
+
+  74% {
+    transform: translateX(78px);
+  }
+}
+
+@keyframes long-middle {
+  0% {
+    transform: none;
+  }
+
+  74% {
+    transform: scaleX(3.4375);
+  }
+}
+
+@keyframes long-front-on {
+  0% {
+    transform: translateX(72px);
+  }
+
+  74% {
+    transform: translateX(162px);
+  }
+}
+
+@keyframes long-middle-on {
+  0% {
+    transform: scaleX(3.25);
+  }
+
+  74% {
+    transform: scaleX(6.0625);
+  }
+}
+
+@keyframes long-step {
+  from {
+    transform: rotate(-20deg);
+  }
+
+  to {
+    transform: rotate(20deg);
+  }
+}
+
+@keyframes long-look {
+  0% {
+    transform: none;
+  }
+}
+
+@keyframes long-wag {
+  to {
+    transform: rotate(-20deg);
+  }
+}

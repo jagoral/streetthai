@@ -1,5 +1,6 @@
 import type { MemoryBank, StreetThaiDb } from "@streetthai/db";
 import { unknownLearner } from "../src/db/learner-voice-store.ts";
+import { DbCodeMissingError } from "../src/db/use-street-thai-db.ts";
 import { createSavedStore, type SavedStore } from "../src/features/saved/saved-store.ts";
 import { mapStorage } from "./map-storage.ts";
 
@@ -20,6 +21,8 @@ export class SavedDevice {
   isStorageFull = false;
   /** Whether the Memory Bank refuses every write. */
   isDiskFull = false;
+  /** Whether a tab that asks for the database gets no code. Such a tab never gets it. */
+  isCodeMissing = false;
   readonly #db: StreetThaiDb;
   readonly #turns: Turn[] = [];
   #running = 0;
@@ -47,12 +50,15 @@ export class SavedDevice {
     };
     const memoryBank = this.#stepped(gate);
     const db = { ...this.#db, memoryBank };
+    const openDb = async () => {
+      await gate();
+      if (this.isCodeMissing) throw new DbCodeMissingError("404");
+      return { db, politeParticles: [] };
+    };
+    let opening: ReturnType<typeof openDb> | undefined;
     const store = createSavedStore({
       connection: {
-        open: async () => {
-          await gate();
-          return { db, politeParticles: [] };
-        },
+        open: () => (opening ??= openDb()),
         current: () => undefined,
         learner: {
           read: () => unknownLearner,

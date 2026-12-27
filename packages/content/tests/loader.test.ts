@@ -2,7 +2,6 @@ import { describe, expect, test } from "vitest";
 import {
   buildModes,
   createContentCatalog,
-  indexOf,
   InvalidBuildModeError,
   libraryFrom,
   parseBuildMode,
@@ -140,7 +139,7 @@ describe("createContentCatalog", () => {
     const loads: string[] = [];
     const packs = [spotChecked, checksOnly].map(parseStudioPack);
     const catalog = createContentCatalog("user-testing", {
-      index: indexOf(packs),
+      ...libraryFrom(packs),
       entries: packs.map((loaded) => ({
         id: loaded.id,
         async load() {
@@ -150,7 +149,7 @@ describe("createContentCatalog", () => {
       })),
     });
     expect(catalog.phrases).toHaveLength(3);
-    expect(catalog.dishes).toHaveLength(2);
+    expect(catalog.dishCount).toBe(2);
     expect(catalog.priceCount).toBe(2);
     expect(loads).toEqual([]);
 

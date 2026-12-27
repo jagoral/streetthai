@@ -83,7 +83,7 @@ test.each([
     await page.viewport(width, height);
     const app = await mountApp("/phrases/how-much", { content: circle });
     await row.click();
-    await expect.element(page.getByRole("button", { name: "Play all" })).toBeVisible();
+    await expect.element(page.getByRole("button", { name: "Play all words" })).toBeVisible();
     await expect.element(lastRow).not.toBeInTheDocument();
     for (const from of [{}, { from: "topic" }] as const) {
       await app.router.navigate({
@@ -104,7 +104,7 @@ test("a set that ends on another phrase keeps its last row", async () => {
 test("with large text and no last row, the last word has the focus after Play all", async () => {
   await zoomText(2);
   const { audio } = await mountApp("/phrases/words/numbers?from=phrase", { content: circle });
-  await page.getByRole("button", { name: "Play all" }).click();
+  await page.getByRole("button", { name: "Play all words" }).click();
   const words = [...document.querySelectorAll('[data-slot="word-row"] button')];
   const last = words.at(-1);
   if (!(last instanceof HTMLElement)) throw new Error("Numbers has no words.");

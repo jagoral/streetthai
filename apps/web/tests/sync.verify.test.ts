@@ -11,6 +11,8 @@ import {
 } from "fast-check";
 import { getRxStorageMemory } from "rxdb/plugins/storage-memory";
 import { expect, test } from "vitest";
+import { walkTwoAreas } from "./area-walks.ts";
+import { walkTwoSavedLists } from "./saved-walks.ts";
 import { SavedDevice, finish, type Tab } from "./saved-device.ts";
 
 /**
@@ -30,7 +32,8 @@ interface WeightedEvent {
 type Event =
   | { readonly kind: "tap"; readonly tab: number; readonly id: string }
   | { readonly kind: "step" | "crash"; readonly tab: number }
-  | { readonly kind: "storage" | "disk"; readonly isFull: boolean };
+  | { readonly kind: "storage" | "disk"; readonly isFull: boolean }
+  | { readonly kind: "code"; readonly isMissing: boolean };
 
 const tabs = constantFrom(0, 1);
 const tap = {
@@ -43,9 +46,24 @@ const isFull = constantFrom(true, false);
 const fullStorage = { weight: 1, arbitrary: record({ kind: constant("storage"), isFull }) };
 const fullDisk = { weight: 1, arbitrary: record({ kind: constant("disk"), isFull }) };
 
-const withCrashes = events([tap, step, crash]);
+const code = {
+  weight: 1,
+  arbitrary: record({ kind: constant("code"), isMissing: isFull }),
+};
+
+const withCrashes = events([tap, step, crash, code]);
 const withoutNotes = events([tap, step, fullStorage]).map(inOneTab);
-const withRefusals = events([tap, step, crash, fullStorage, fullDisk]);
+const withRefusals = events([tap, step, crash, fullStorage, fullDisk, code]);
+
+const areaSeeds = Array.from({ length: 10 }, (_, index) => 77 + index);
+
+test.each(areaSeeds)("two devices with the real stores end alike, from seed %i", (areaSeed) => {
+  expect(() => walkTwoAreas(500, areaSeed)).not.toThrow();
+});
+
+test.each(areaSeeds)("two lists of saved phrases end alike, from seed %i", async (areaSeed) => {
+  await expect(walkTwoSavedLists(50, areaSeed)).resolves.toBeUndefined();
+});
 
 test("whatever was shown is there after any close or crash, in its place, with two tabs", async () => {
   let crashes = 0;
@@ -55,6 +73,7 @@ test("whatever was shown is there after any close or crash, in its place, with t
       await withDevice(async (db, device) => {
         const { open, shown } = await play(device, all);
         for (const { tab } of open) tab.crash();
+        device.isCodeMissing = false;
 
         const { tab } = new Learner(device);
         await finish(tab);
@@ -91,6 +110,7 @@ test("a tap says that it is done only when the database holds it, whatever the d
       await withDevice(async (db, device) => {
         const { open } = await play(device, all);
         device.isDiskFull = false;
+        device.isCodeMissing = false;
         while ((await open[0].tab.step()) || (await open[1].tab.step()));
 
         for (const { tab, answered, untrue } of open) {
@@ -136,7 +156,9 @@ async function play(device: SavedDevice, all: readonly Event[]) {
   const open: [Learner, Learner] = [new Learner(device), new Learner(device)];
   const shown = new Shown();
   for (const next of all) {
-    if ("isFull" in next) {
+    if (next.kind === "code") {
+      device.isCodeMissing = next.isMissing;
+    } else if ("isFull" in next) {
       device[next.kind === "disk" ? "isDiskFull" : "isStorageFull"] = next.isFull;
     } else {
       const at = next.tab === 0 ? 0 : 1;

@@ -1,14 +1,16 @@
 import {
   conversationCountries,
+  conversationPhrases,
   conversationTopic,
   currentPhraseId,
   moreConversationCountries,
+  moreConversationOccupations,
   type ContentCatalog,
   type PhraseAccess,
 } from "@streetthai/content";
 import { metIds } from "../topics/opened-phrases.ts";
 import type { Places } from "../topics/places.ts";
-import type { MetDaysStore } from "./met-days.ts";
+import type { MetDays, MetDaysStore } from "./met-days.ts";
 
 export interface OldLinesQuestion {
   readonly content: Pick<ContentCatalog, "phrases" | "topics">;
@@ -28,7 +30,10 @@ export interface OldPhrase extends OldLineBase {
   readonly meaning: string;
 }
 
-/** The country that the Learner named in the first conversation, such as "I'm from Canada." It has no page. */
+/**
+ * The country or the job that the Learner named in the first conversation, such as "I'm from Canada." It has no
+ * page.
+ */
 export interface OldWord extends OldLineBase {
   readonly kind: "word";
   /** The Topic that holds its card, among the `words` of `loadTopic`. */
@@ -37,8 +42,12 @@ export interface OldWord extends OldLineBase {
 
 interface OldLineBase {
   readonly id: string;
+  /** Whether it belongs to getting to know people: the first conversation, or the Topic that opens it. */
+  readonly isConversation: boolean;
   /** `unknown` for one that was met before the device kept days. */
   readonly lastMet: "yesterday" | "earlier" | "unknown";
+  /** On how many days it was met, and the last of them, which is empty when nobody knows it. */
+  readonly met: MetDays;
 }
 
 export interface OldLines {
@@ -73,9 +82,9 @@ export function oldLines({
     .filter(({ last }) => last < today)
     .filter(({ line, access }) => !except.includes(line.id) && (hasPaidAccess || access === "free"))
     .toSorted((one, other) => one.days - other.days || compare(one.last, other.last))
-    .map(({ line, last }): OldLine => {
+    .map(({ line, days, last }): OldLine => {
       const lastMet = last === yesterday ? "yesterday" : last === "" ? "unknown" : "earlier";
-      return { ...line, lastMet };
+      return { ...line, lastMet, met: { days, last } };
     });
   return {
     due,
@@ -85,24 +94,27 @@ export function oldLines({
 }
 
 interface KnownLine {
-  readonly line: Omit<OldPhrase, "lastMet"> | Omit<OldWord, "lastMet">;
+  readonly line: Omit<OldPhrase, "lastMet" | "met"> | Omit<OldWord, "lastMet" | "met">;
   readonly access: PhraseAccess;
 }
 
 function linesOf({ phrases, topics }: OldLinesQuestion["content"]): Map<string, KnownLine> {
-  const countries = topics
+  const words = topics
     .filter(({ id }) => id === conversationTopic)
     .flatMap(({ id: topicId, access }) =>
-      [...conversationCountries, ...moreConversationCountries].map((id): [string, KnownLine] => [
-        id,
-        { line: { kind: "word", id, topicId }, access },
-      ]),
+      [...conversationCountries, ...moreConversationCountries, ...moreConversationOccupations].map(
+        (id): [string, KnownLine] => [
+          id,
+          { line: { kind: "word", id, topicId, isConversation: true }, access },
+        ],
+      ),
     );
-  const said = phrases.map(({ id, meaning, access }): [string, KnownLine] => [
-    id,
-    { line: { kind: "phrase", id, meaning }, access },
-  ]);
-  return new Map([...countries, ...said]);
+  const inConversation = new Set<string>(Object.values(conversationPhrases));
+  const said = phrases.map(({ id, meaning, access, topicId }): [string, KnownLine] => {
+    const isConversation = topicId === conversationTopic || inConversation.has(id);
+    return [id, { line: { kind: "phrase", id, meaning, isConversation }, access }];
+  });
+  return new Map([...words, ...said]);
 }
 
 function compare(one: string, other: string): number {

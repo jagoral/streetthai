@@ -60,6 +60,9 @@ export interface SavedProviderProps {
   children: ReactNode;
 }
 
+/** What a screen needs to save the phrase that stands on it. */
+export type Saving = Pick<SavedProviderProps, "store" | "firstSave" | "onFirstSave">;
+
 /** Owns what a visit to one phrase remembers: a removal that can be undone, and the line about it. */
 export function SavedProvider({ children, ...options }: SavedProviderProps) {
   return <SavedContext value={useSaved(options)}>{children}</SavedContext>;

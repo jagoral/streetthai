@@ -127,8 +127,18 @@ function wordsOf(line: ReplyVariant["lines"]["male"]): readonly ExplainedWord[] 
   );
 }
 
-/** Every meaning a Thai word has on the cards of the library, the most common first. */
-function meaningsByWord(library: Library): ReadonlyMap<string, readonly string[]> {
+/** Every meaning a Thai word has on the cards of the library, the most common first, worked out once for a library. */
+function meaningsByWord(library: Library): MeaningsByWord {
+  const known = meaningsOf.get(library) ?? allMeaningsByWord(library);
+  meaningsOf.set(library, known);
+  return known;
+}
+
+type MeaningsByWord = ReadonlyMap<string, readonly string[]>;
+
+const meaningsOf = new WeakMap<Library, MeaningsByWord>();
+
+function allMeaningsByWord(library: Library): MeaningsByWord {
   const counts = new Map<string, Map<string, number>>();
   for (const { card: bare } of libraryItems(library)) {
     if (bare === undefined || !("lines" in bare) || bare.lines.male === undefined) continue;

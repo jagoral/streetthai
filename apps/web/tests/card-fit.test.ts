@@ -1,7 +1,7 @@
 import type { Syllable } from "@streetthai/content";
 import { soundWidth } from "@streetthai/ui";
 import { expect, test } from "vitest";
-import { fitCardLine, type CardRoom } from "../src/features/phrases/card-fit.ts";
+import { fitCardLine, type CardFit, type CardRoom } from "../src/features/phrases/card-fit.ts";
 
 const tall: CardRoom = { width: 342, heights: { large: 420, small: 440 } };
 
@@ -64,6 +64,18 @@ test("a new sentence starts a row without meanings too", () => {
   const line = lineOf("sà-wàt-dii chʉ̂ʉ à-rai kráp");
   expect(fitCardLine(line, tall).starts).toBeUndefined();
   expect(fitCardLine(line, tall, undefined, [1]).starts).toEqual([0, 1]);
+});
+
+test("with slack a new sentence starts a row where the page then scrolls a little", () => {
+  const line = lineOf("yang ləəi lɛ́ɛo pîi lâ kráp");
+  const low: CardRoom = { width: 312, heights: { large: 170, small: 170 } };
+  const withSlack: CardRoom = { ...low, slack: 24 };
+  expect(fitCardLine(line, low, undefined, [2])).toMatchObject({ rows: 1, fits: true });
+  expect(fitCardLine(line, withSlack, undefined, [2])).toMatchObject({
+    starts: [0, 2],
+    fits: false,
+  });
+  expect(fitCardLine(line, withSlack)).toEqual(fitCardLine(line, low));
 });
 
 test("a line in one row stays in one, whatever it says", () => {
@@ -165,6 +177,27 @@ test("a word that is wider than the row makes the line smaller, and is never cut
   expect(rowsAt(line, fit.width ?? 200, fit.size.word)).toContain("sà-wàt-dii-kráp");
 });
 
+test("a wide meaning takes two rows only where the page has the room", () => {
+  const line = lineOf("lɛ́ɛo pîi lâ kráp");
+  const meanings = {
+    widths: [26, 25, 78, 78],
+    broken: [undefined, undefined, 42, 41],
+    gap: 14,
+    height: 20,
+  };
+  const fitIn = (height: number) =>
+    fitCardLine(line, { width: 342, heights: { large: height, small: height } }, meanings);
+  const roomy = fitIn(160);
+  const oneRow = heightOf(roomy) - 16;
+  expect(roomy.places?.map(({ width }) => width)).toEqual([undefined, undefined, 42, undefined]);
+
+  const tight = fitIn(oneRow + 15);
+  expect(tight.size.word).toBe(roomy.size.word);
+  expect(tight.places?.every(({ width }) => width === undefined)).toBe(true);
+  expect(heightOf(tight)).toBe(oneRow);
+  expect(heightOf(fitIn(oneRow + 16))).toBe(oneRow + 16);
+});
+
 function lineOf(spelling: string): readonly Syllable[] {
   return spelling.split(" ").flatMap((word) =>
     word.split("-").map((soundSpelling, index, all) => ({
@@ -211,4 +244,9 @@ function widthOf(word: string): number {
     syllables.reduce((total, syllable) => total + soundWidth(syllable), 0) +
     0.215 * (syllables.length - 1)
   );
+}
+
+/** The height of the rows with their meanings, in px. */
+function heightOf({ meant = [] }: CardFit): number {
+  return meant.reduce((total, row) => total + row.height, 0);
 }

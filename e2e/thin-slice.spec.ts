@@ -6,7 +6,7 @@ test.use({ serviceWorkers: "block" });
 test("a learner goes from Home to Phrases, hears a phrase of the open Topic with a click, stops it on its row and Play starts it again", async ({
   page,
 }) => {
-  const card = firstDays.phrases.find(({ id }) => id === "pay-by-scan");
+  const card = firstDays.phrases.find(({ id }) => id === "can-i-pay-by-card");
   if (card === undefined) throw new Error("the committed pack lacks the first phrase of the list");
   const title = card.meaning.replace(/\.$/, "");
   const clipUrl = card.lines.male.clip.url;
@@ -29,6 +29,8 @@ test("a learner goes from Home to Phrases, hears a phrase of the open Topic with
     };
     const play = HTMLMediaElement.prototype.play;
     HTMLMediaElement.prototype.play = function playAndRecord(this: HTMLMediaElement) {
+      const isSilentStart = this.muted && this.src.startsWith("data:audio/wav");
+      if (isSilentStart) return play.call(this);
       const entry = { src: clipOfAddress.get(this.src) ?? this.src, outcome: "pending" };
       started.push(entry);
       const playing = play.call(this);

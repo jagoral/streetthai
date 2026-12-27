@@ -1,0 +1,14 @@
+[data-picture="word-in-front"] {
+  --x0: 24px;
+  --y0: -12px;
+  --x1: 92px;
+  --y1: -2px;
+  --up1: -34px;
+  --x2: 92px;
+  --y2: -2px;
+  --up2: -9px;
+
+  [data-step="2"] .cat-arm-right {
+    transform: rotate(-140deg);
+  }
+}

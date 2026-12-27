@@ -246,6 +246,17 @@ test("Help stays readable when the browser blocks storage", async () => {
   await expect.element(page.getByRole("heading", { level: 1, name: "Settings" })).toBeVisible();
 });
 
+test("Help names the legal pages in the order of the phone", async () => {
+  await mount("/settings/help");
+  const legal = page.getByRole("link", { name: /^(Terms|Privacy|Refunds)$/ });
+  await expect.element(legal.first()).toBeVisible();
+  expect(legal.elements().map(({ textContent }) => textContent)).toEqual([
+    "Terms",
+    "Privacy",
+    "Refunds",
+  ]);
+});
+
 test("Down and Up go from page to page and replace the address", async () => {
   const { router } = await mount("/settings/polite");
   await expect.element(title("Polite word")).toBeVisible();

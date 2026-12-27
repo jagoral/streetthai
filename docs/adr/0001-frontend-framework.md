@@ -57,7 +57,7 @@ The mobile app changes what the web app owes it:
 
 - **No static bundle requirement.** `NITRO_PRESET=static` and the SPA shell are no longer needed for mobile. Keep them only where the PWA uses them.
 - **Shared code lives in framework-free packages.** The NitroUI app cannot import React DOM components or TanStack Router routes. Domain logic such as `ts-fsrs` scheduling, Sound Spelling and tone rules, and allergy card assembly belongs in workspace packages that import neither, so `apps/web` and a future `apps/mobile` both use them.
-- **Storage differs per platform.** `@streetthai/db` uses `getRxStorageDexie()`, which needs IndexedDB. The native app needs a different RxDB storage behind the same collections and the same replication routes ([ADR-0008](0008-better-auth-and-rxdb-sync.md)).
+- **Storage differs per platform.** `@streetthai/db` uses `getRxStorageDexie()`, which needs IndexedDB. The native app needs a different RxDB storage behind the same collections and the same progress route ([ADR-0008](0008-better-auth-and-rxdb-sync.md)).
 - **The API is called by absolute URL.** The native app calls the deployed API directly. Browser CORS rules do not apply to a native HTTP client, so the CORS question the Capacitor plan raised goes away.
 
 ## Consequences
@@ -76,6 +76,7 @@ The mobile app changes what the web app owes it:
   ],
   ```
 
+- **A failed code file needs a full load on an iPhone:** when a file that several parts share fails once, WebKit 27.2 never asks for it again until the page loads anew, while Chromium 159 and Firefox do. A retry after a failed dynamic import must therefore reload the page or lead to another page, never only repeat the import.
 - **Undocumented PWA setup:** the plugin's own service worker step (`closeBundle`) runs before Nitro prerenders the HTML, so `apps/web` drops it and generates the worker in Nitro's `vite:compile:before` hook instead. Workbox needs `clientsClaim` and `skipWaiting`, or the worker activates without controlling the page, and `includeManifestIcons: false`.
 - **Double prerender declaration:** list each prerendered route in both Nitro `routeRules` (`prerender: true`) and `tanstackStart({ prerender, pages })`.
 - **Database stays client-only:** the spike's SSR bundle carried RxDB and Dexie (319 kB) into the server bundle and rendered the default `kráp` before the stored setting loaded. Database-backed routes use `ssr: false` and load `@streetthai/db` through a dynamic import in the client hook, so it leaves the server bundle; TOM-8 checks the server output no longer contains RxDB. Either framework would need this boundary, so it does not change C3.

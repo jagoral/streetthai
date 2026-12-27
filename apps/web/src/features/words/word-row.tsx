@@ -1,7 +1,8 @@
-import type { Voice } from "@streetthai/content";
-import { memo, useId, type ComponentType } from "react";
+import type { VerbUse, Voice } from "@streetthai/content";
+import { memo, useId, useState, type ComponentType } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
+import { CloseIcon } from "../../components/close-icon.tsx";
 import { useVoiced } from "../../components/device-marks.tsx";
 import { ClipError } from "../../components/play-button.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
@@ -10,12 +11,13 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { ignoreHeldKey, keepFocus } from "../../stage/stage-keys.ts";
 import type { RowCard } from "../phrases/phrase-row.tsx";
-import { MovingPicture } from "./moving/moving-picture.tsx";
-import type { SeenPictures } from "./moving/seen-pictures.ts";
+import { OpenWord } from "./moving/open-word.tsx";
+import { useOpeningWord } from "./moving/use-opening-word.ts";
 import type { PlayAllPlace } from "./play-all.ts";
 import { rowLabel } from "./set-words.ts";
 import { swatches } from "./swatches.ts";
 import type { PlayAllHere } from "./use-play-all.ts";
+import { VerbUses } from "./verb-uses.tsx";
 
 export interface WordRowProps {
   card: RowCard;
@@ -38,10 +40,14 @@ export interface WordRowProps {
   onBroken: PlayAllHere["onBroken"];
   /** Whether the English and the Thai stand side by side where the screen has room for it. */
   lanes: boolean;
-  /** The drawing that does what the word means, once the word has played. */
+  /** The drawing that does what the word means, together with the voice. */
   drawing?: ComponentType | undefined;
-  /** The words whose drawing the Learner knows. */
-  seenPictures?: SeenPictures | undefined;
+  /** How people use the word, which stands under its picture. */
+  uses?: readonly VerbUse[] | undefined;
+  /** The frames in which an opening row waits for its voice. */
+  openingMotion?: RideMotion | undefined;
+  /** Closes the row again, which a tap on a word with a drawing opens. */
+  onClose?: (() => void) | undefined;
   /** Whether the Thai came after the page. It fades in then, and the English stays. */
   isLate: boolean;
   /** The name of its set, on a list of words from several sets. */
@@ -50,7 +56,8 @@ export interface WordRowProps {
 
 /**
  * One word of a Word Set. A tap anywhere on the row plays it, and a second tap stops it. The row that plays
- * has a white fill and a heavier English word. No ring waits on it, because every row plays. After each word
+ * has a white fill and a heavier English word. A row with a drawing opens at the tap, and stays open until the
+ * Learner closes it or taps another word. No ring waits on it, because every row plays. After each word
  * of Play all the ring stands at the start of its strokes, and the row says that it is the Learner's turn.
  */
 export const WordRow = memo(function WordRow({
@@ -68,24 +75,35 @@ export const WordRow = memo(function WordRow({
   onBroken,
   lanes,
   drawing,
-  seenPictures,
+  uses = noUses,
+  openingMotion,
+  onClose,
   isLate,
   from,
 }: WordRowProps) {
   const errorId = useId();
   const voiced = useVoiced();
   const line = lines[voice];
+  const [heard, setHeard] = useState(0);
+  const countHeard = () => setHeard((times) => times + 1);
   const playback = useClipPlayback({
     audio,
     url: line.clip?.url,
     autoPlay: step === "sounding",
     turn,
-    onEnd: step === undefined ? undefined : onHeard,
+    onEnd: step !== undefined ? onHeard : drawing === undefined ? undefined : countHeard,
     onBroken: step === undefined ? undefined : onBroken,
   });
   const ride = useBallRide({ playback, line, motion });
   const isPlayable = line.clip !== undefined;
-  const isMarked = step !== undefined || playback.status === "playing";
+  const isOpen = isPlayable && isLast && step === undefined && drawing !== undefined;
+  const opening = useOpeningWord({
+    playback,
+    isOpen,
+    silence: line.clip?.timing?.starts[0] ?? 0,
+    motion: openingMotion,
+  });
+  const isMarked = step !== undefined || playback.status === "playing" || opening.isWaiting;
   const isTurn = step === "turn";
   const hasFailed =
     (isLast || isPassedOver) &&
@@ -95,13 +113,18 @@ export const WordRow = memo(function WordRow({
     step !== "aiming";
 
   return (
-    <li data-slot="word-row" className="relative px-4">
-      <span aria-hidden="true" data-on={isMarked || undefined} className="word-row-fill" />
+    <li data-slot="word-row" data-word={id} className="relative px-4">
+      <span
+        aria-hidden="true"
+        data-on={isMarked || isOpen || undefined}
+        className="word-row-fill"
+      />
       {isPlayable && (
         <button
           type="button"
           {...voiced}
           data-practice=""
+          data-open={isOpen || undefined}
           aria-label={[
             rowLabel(meaning, line.syllables),
             ...(from === undefined ? [] : [from]),
@@ -109,7 +132,10 @@ export const WordRow = memo(function WordRow({
           aria-current={isMarked || undefined}
           aria-describedby={hasFailed ? errorId : undefined}
           onClick={({ detail }) => {
-            if (!onTap(index, id, detail > 0)) playback.toggle();
+            if (onTap(index, id, detail > 0)) return;
+            if (isOpen) opening.tap();
+            else if (drawing === undefined) playback.toggle();
+            else opening.open();
           }}
           onMouseDown={keepFocus}
           onKeyDown={ignoreHeldKey}
@@ -118,43 +144,63 @@ export const WordRow = memo(function WordRow({
       )}
       <WordLanes id={id} lanes={lanes} isNamed={from !== undefined}>
         <div aria-hidden={isPlayable || undefined} className="word-lanes-english">
-          <EnglishWord meaning={meaning} isHeavy={isMarked} />
+          <EnglishWord meaning={meaning} isHeavy={isMarked || isOpen} />
           {!isPlayable && <span className="text-ui-sm text-muted-foreground">No sound yet</span>}
         </div>
         <div
           aria-hidden={isPlayable || undefined}
           className={cn(
             "word-lanes-thai",
+            isOpen && "invisible",
             isLate && "transition-opacity duration-140 ease-settle starting:opacity-0",
           )}
         >
           <ToneSyllables
             syllables={line.syllables}
             size="list"
-            ride={isPlayable && isLast ? ride : undefined}
+            ride={isPlayable && isLast && !isOpen ? ride : undefined}
             ring={isTurn}
           />
         </div>
-        {isPlayable &&
-          isLast &&
-          step === undefined &&
-          drawing !== undefined &&
-          seenPictures !== undefined && (
-            <MovingPicture
-              drawing={drawing}
-              wordId={id}
-              line={line}
-              playback={playback}
-              motion={motion}
-              seen={seenPictures}
-            />
-          )}
+        {isOpen && onClose !== undefined && (
+          <button
+            type="button"
+            aria-label={`Close ${meaning}`}
+            onClick={onClose}
+            onMouseDown={keepFocus}
+            onKeyDown={ignoreHeldKey}
+            className="word-row-close"
+          >
+            <CloseIcon className="size-5" />
+          </button>
+        )}
         {from === undefined ? (
           <YourTurn isOn={isTurn} />
         ) : (
           <SetName isHidden={isPlayable}>{from}</SetName>
         )}
       </WordLanes>
+      {isOpen && (
+        <OpenWord
+          key={line.clip?.url}
+          word={id}
+          drawing={drawing}
+          line={line}
+          ride={ride}
+          playback={playback}
+          isWaiting={opening.isWaiting}
+          heard={heard}
+          motion={motion}
+        >
+          <VerbUses
+            meaning={meaning}
+            uses={uses}
+            voice={voice}
+            audio={audio}
+            onPlay={opening.giveWay}
+          />
+        </OpenWord>
+      )}
       {hasFailed && (
         <div id={errorId} className="pointer-events-none relative pb-3">
           <ClipError
@@ -281,4 +327,5 @@ function EnglishWord({ meaning, isHeavy }: EnglishWordProps) {
   );
 }
 
+const noUses: readonly VerbUse[] = [];
 const blockWidths = [118, 70, 126, 130, 106, 102, 108];

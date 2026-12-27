@@ -2,6 +2,7 @@ import { useHydrated } from "@tanstack/react-router";
 import { Fragment, useEffect, useMemo, useRef } from "react";
 import { soundStarts as appSoundStarts } from "../../audio/sound-start.ts";
 import { CloseIcon } from "../../components/close-icon.tsx";
+import { slowerThatPlays } from "../../components/slower-that-plays.ts";
 import { cn } from "../../lib/utils.ts";
 import { browserMotion } from "../../ride/ride-motion.ts";
 import { KeyHint } from "../../stage/stage-controls.tsx";
@@ -90,6 +91,7 @@ export function SoundsStage({
     <main
       ref={page}
       data-slot="sounds"
+      data-may-end={sounds.mayEnd}
       className="flex h-dvh flex-col overflow-y-auto bg-background px-12 text-foreground"
     >
       <div className="mx-auto flex w-full max-w-260 flex-1 flex-col pb-9">
@@ -165,10 +167,7 @@ export function SoundsStage({
                   data-screen={index}
                   aria-hidden={!isOpen}
                   inert={!isOpen}
-                  className={cn(
-                    "col-start-1 row-start-1",
-                    index < 2 ? "grid grid-cols-2 gap-x-15" : "flex justify-between",
-                  )}
+                  className={cn("col-start-1 row-start-1", columns[index])}
                   style={{ visibility: isOpen ? undefined : "hidden" }}
                 >
                   {words.map((word, at) => {
@@ -196,6 +195,7 @@ export function SoundsStage({
                                 ? "text-ui-lead leading-6.5"
                                 : "text-[1.1875rem] leading-6.5",
                           )}
+                          helpClassName="mt-2 max-w-60 text-[1rem] leading-6"
                           afterClassName="ml-3 text-[1rem] leading-none"
                           hint={
                             <span className={cn("flex self-center", index < 2 ? "ml-3" : "ml-2.5")}>
@@ -221,7 +221,11 @@ export function SoundsStage({
             onMain={sounds.pressMain}
             onNext={sounds.pressNext}
             onPressStart={sounds.pressStarts}
-            slower={slower}
+            slower={slowerThatPlays(slower, {
+              audio,
+              isSounding: sounds.buttons.main === "stop",
+              play: sounds.pressMain,
+            })}
             main={main}
           />
           <StageClipError playback={sounds} />
@@ -244,3 +248,10 @@ const sideSpace = 48;
 const besidesWords = 350;
 /** How much wider the space between the two groups of similar consonants is than the others. */
 const pairGap = 2.45;
+/** The words of a screen stand on one line. On the last one each has a column, for the help under it. */
+const columns: readonly string[] = [
+  "grid grid-cols-2 gap-x-15",
+  "grid grid-cols-2 gap-x-15",
+  "flex justify-between",
+  "grid grid-cols-[repeat(3,1fr)_auto] gap-x-8",
+];

@@ -564,7 +564,7 @@
     {
       "id": "word-upstairs",
       "status": "generated",
-      "meaning": "upstairs",
+      "meaning": "above; upstairs",
       "lines": {
         "male": {
           "thai": "ข้างบน",
@@ -580,7 +580,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["upstairs"],
+          "wordMeanings": ["above"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/where-things-are/word-upstairs-male-3410e1d14871.mp3",
             "source": "preview",
@@ -605,7 +605,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["upstairs"],
+          "wordMeanings": ["above"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/where-things-are/word-upstairs-female-81020a4d517b.mp3",
             "source": "preview",
@@ -621,7 +621,7 @@
     {
       "id": "word-downstairs",
       "status": "generated",
-      "meaning": "downstairs",
+      "meaning": "below; downstairs",
       "lines": {
         "male": {
           "thai": "ข้างล่าง",
@@ -637,7 +637,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["downstairs"],
+          "wordMeanings": ["below"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/where-things-are/word-downstairs-male-6d4ca7c8a8de.mp3",
             "source": "preview",
@@ -662,7 +662,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["downstairs"],
+          "wordMeanings": ["below"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/where-things-are/word-downstairs-female-ef0a76d45c51.mp3",
             "source": "preview",

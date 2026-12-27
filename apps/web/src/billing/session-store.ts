@@ -27,13 +27,16 @@ export interface SessionStore {
   subscribe(listener: () => void): () => void;
 }
 
+/** Where a session is kept, in the area of its owner. */
+export const sessionKey = "streetthai.session.v1";
+
 /**
  * Creates a session store backed by `storage` (defaults to an in-memory map).
  */
 export function createSessionStore(storage?: SessionStorage): SessionStore {
   const backing = storage ?? createMemoryStorage();
   const listeners = new Set<() => void>();
-  let cached: LearnerSession | null = parseStoredSession(backing.getItem(SESSION_STORAGE_KEY));
+  let cached: LearnerSession | null = parseStoredSession(backing.getItem(sessionKey));
 
   return {
     read() {
@@ -42,9 +45,9 @@ export function createSessionStore(storage?: SessionStorage): SessionStore {
     write(session) {
       cached = session;
       if (session === null) {
-        backing.removeItem(SESSION_STORAGE_KEY);
+        backing.removeItem(sessionKey);
       } else {
-        backing.setItem(SESSION_STORAGE_KEY, JSON.stringify(session));
+        backing.setItem(sessionKey, JSON.stringify(session));
       }
       for (const listener of listeners) {
         listener();
@@ -75,8 +78,6 @@ export function createBrowserSessionStore(
     return createSessionStore();
   }
 }
-
-const SESSION_STORAGE_KEY = "streetthai.session.v1";
 
 const learnerSessionSchema = z.object({
   learnerId: z.string().check(z.minLength(1)),

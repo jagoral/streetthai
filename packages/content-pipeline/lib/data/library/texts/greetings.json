@@ -1,7 +1,7 @@
 {
   "and-you": {
     "meaning": "And you?",
-    "tip": "Pîi, older brother or sister, is a polite, friendly “you”, also when you do not know somebody's age. With a friend, use the nickname.",
+    "tip": "Here lɛ́ɛo means and, not already. Pîi, older brother or sister, is a warm “you” for someone a bit older than you. Not sure? Say kun, polite to most adults.",
     "line": "แล้ว=lɛ́ɛo:h=and พี่=pîi:f=you ล่ะ=lâ:f=what_about *",
     "replies": [
       {
@@ -16,15 +16,9 @@
       }
     ]
   },
-  "awesome": {
-    "meaning": "Awesome!",
-    "tip": "Say it when a friend shares good news, and choose something calmer for an official or a much older person.",
-    "line": "สุดยอด=sùt:l-yɔ̂ɔt:f=awesome เลย=ləəi:m=really *",
-    "replies": []
-  },
   "bottle-of-water": {
     "meaning": "One bottle of plain water, please.",
-    "tip": "After the word for bottle, one is nʉng, said lightly; other numbers go before it, so two bottles is sɔ̌ɔng kùat.",
+    "tip": "One usually comes after the bottle and is said lightly: kùat nʉng. Two or more come before it: sɔ̌ɔng kùat, two bottles.",
     "line": "ขอ=kɔ̌ɔ:r=may_I_have น้ำเปล่า=nám:h-bplào:l=plain_water ขวด=kùat:l=bottle นึง=nʉng:m=one *",
     "replies": [
       {
@@ -61,9 +55,9 @@
     "line": "เช็ก=chék:h=check บิล=bin:m=bill *",
     "replies": [
       {
-        "meaning": "Twenty baht.",
+        "meaning": "Thirty baht.",
         "question": false,
-        "line": "ยี่สิบ=yîi:f-sìp:l บาท=bàat:l *"
+        "line": "สามสิบ=sǎam:r-sìp:l บาท=bàat:l *"
       },
       {
         "meaning": "Just a moment, please.",
@@ -108,7 +102,7 @@
   },
   "have-this-one": {
     "meaning": "I'll have this one.",
-    "tip": "If they repeat it to check, say châi, that's right. If you want two plates of it, add sɔ̌ɔng jaan after níi.",
+    "tip": "If they repeat it to check, say châi, that's right. If spicy food is not for you, say mâi dâai, I can't. Dâai means you can eat it.",
     "line": "เอา=ao:m=take อัน=an:m=thing นี้=níi:h=this *",
     "replies": [
       {
@@ -117,9 +111,9 @@
         "line": "อัน=an:m นี้=níi:h นะ=ná:h *"
       },
       {
-        "meaning": "Twenty baht.",
-        "question": false,
-        "line": "ยี่สิบ=yîi:f-sìp:l บาท=bàat:l *"
+        "meaning": "It's a bit spicy, OK?",
+        "question": true,
+        "line": "เผ็ด=pèt:l หน่อย=nɔ̀i:l _ กิน=gin:m ได้=dâai:f ไหม=mái:h *"
       }
     ]
   },
@@ -140,9 +134,26 @@
       }
     ]
   },
+  "how-do-you-say": {
+    "meaning": "How do you say “friend” in Thai?",
+    "tip": "Put your own word in place of freen. For a thing in front of you, say an níi rîak wâa à-rai, what is this called?",
+    "line": "เฟรนด์=freen:m=friend ภาษา=paa:m-sǎa:r=language ไทย=tai:m=Thai พูด=pûut:f=speak ว่า=wâa:f=as ยังไง=yang:m-ngai:m=how *",
+    "replies": [
+      {
+        "meaning": "Friend.",
+        "question": false,
+        "line": "เพื่อน=pʉ̂an:f *"
+      },
+      {
+        "meaning": "I'll write it down for you.",
+        "question": false,
+        "line": "เดี๋ยว=dǐao:r เขียน=kǐan:r ให้=hâi:f นะ=ná:h *"
+      }
+    ]
+  },
   "how-much": {
     "meaning": "How much is this?",
-    "tip": "Yîi-sìp is twenty, and baht is the money. The answer is nearly always a number, so learn the numbers early.",
+    "tip": "The answer is nearly always a price, such as yîi-sìp bàat, twenty baht. Learn the set “Numbers”, then practise with “Listen to prices”.",
     "line": "อัน=an:m=thing นี้=níi:h=this เท่าไหร่=tâo:f-rài:l=how_much *",
     "replies": [
       {
@@ -176,7 +187,7 @@
   },
   "im-off-see-you": {
     "meaning": "I'm off!",
-    "tip": "After ná, women say ká, even when it isn't a question. Say it as you leave, or to leave a talk that gets too hard.",
+    "tip": "Women say ká in a question, and also after ná, as here. Say it only when you leave, also to end a hard talk politely.",
     "line": "ไป=bpai:m=go ก่อน=gɔ̀ɔn:l=first นะ=ná:h=okay? *",
     "replies": [
       {
@@ -188,6 +199,23 @@
         "meaning": "See you!",
         "question": false,
         "line": "แล้ว=lɛ́ɛo:h เจอ=jəə:m กัน=gan:m *"
+      }
+    ]
+  },
+  "it-isnt": {
+    "meaning": "No, it isn't.",
+    "tip": "Use it for a wrong name, order or place. Mâi with a falling voice means not, while mái with a high voice asks the question.",
+    "line": "ไม่=mâi:f=not ใช่=châi:f=right *",
+    "replies": [
+      {
+        "meaning": "Oh, sorry!",
+        "question": false,
+        "line": "อ้าว=âao:f _ ขอโทษ=kɔ̌ɔ:r-tôot:f *"
+      },
+      {
+        "meaning": "Which one, then?",
+        "question": true,
+        "line": "แล้ว=lɛ́ɛo:h อัน=an:m ไหน=nǎi:r ล่ะ=lâ:f *"
       }
     ]
   },
@@ -227,7 +255,7 @@
   },
   "no-thank-you": {
     "meaning": "No, thank you.",
-    "tip": "Use it to turn down offers. Mâi ao, don't want, sounds rude without the polite word. To accept, say ao and your polite word.",
+    "tip": "Use it to turn down offers. Mâi ao, don't want, sounds rude without the polite word.",
     "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m=never_mind _ ขอบคุณ=kɔ̀ɔp:l-kun:m=thank_you *",
     "replies": [
       {
@@ -248,26 +276,9 @@
     "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m=never_mind *",
     "replies": []
   },
-  "not-yet-hungry": {
-    "meaning": "Not yet. I'm hungry!",
-    "tip": "Here lɛ́ɛo shows a change: you were not hungry before, and now you are. If you are not hungry, stop after yang ləəi.",
-    "line": "ยัง=yang:m=not_yet เลย=ləəi:m=at_all _ หิว=hǐu:r=hungry แล้ว=lɛ́ɛo:h=now *",
-    "replies": [
-      {
-        "meaning": "Come and eat!",
-        "question": false,
-        "line": "มา=maa:m กิน=gin:m ข้าว=kâao:f เลย=ləəi:m *"
-      },
-      {
-        "meaning": "What would you like?",
-        "question": true,
-        "line": "เอา=ao:m อะไร=à:l-rai:m ดี=dii:m *"
-      }
-    ]
-  },
   "ok-can-do": {
     "meaning": "OK, no problem.",
-    "tip": "Use it to say yes to a plan or a favour, not to say that you are fine.",
+    "tip": "Say it to agree to a plan or a favour, not to say that you are fine. Asked dâai mái, is that OK?, answer dâai.",
     "line": "ได้=dâai:f=can เลย=ləəi:m=go_ahead *",
     "replies": []
   },
@@ -288,12 +299,6 @@
       }
     ]
   },
-  "really-really-delicious": {
-    "meaning": "Really, really delicious!",
-    "tip": "Keep it for people you already chat with, and put all your energy into sùt sùt.",
-    "line": "อร่อย=à:l-rɔ̀i:l=delicious สุด=sùt:l=extremely ๆ=sùt:l=extremely _ เลย=ləəi:m=really *",
-    "replies": []
-  },
   "say-that-again": {
     "meaning": "Please say that again.",
     "tip": "Say this to hear all of it again. If they spoke too fast, say chûai pûut cháa cháa nɔ̀i, please speak a bit slower.",
@@ -311,43 +316,9 @@
       }
     ]
   },
-  "slept-well": {
-    "meaning": "Did you sleep well?",
-    "tip": "Ask people you know well. Mái is a neutral question word, not impatient like the English \"or not?\".",
-    "line": "หลับ=làp:l=sleep สบาย=sà:l-baai:m=comfortable ไหม=mái:h=or_not? *",
-    "replies": [
-      {
-        "meaning": "Yes, really well.",
-        "question": false,
-        "line": "หลับ=làp:l สบาย=sà:l-baai:m มาก=mâak:f *"
-      },
-      {
-        "meaning": "Not so well.",
-        "question": false,
-        "line": "หลับ=làp:l ไม่ค่อย=mâi:f-kɔ̂i:f สนิท=sà:l-nìt:l *"
-      }
-    ]
-  },
-  "so-hot-today": {
-    "meaning": "It's so hot today!",
-    "tip": "Put your feeling into jang. It is an easy way to start a chat with anyone.",
-    "line": "วันนี้=wan:m-níi:h=today ร้อน=rɔ́ɔn:h=hot จัง=jang:m=so *",
-    "replies": [
-      {
-        "meaning": "It really is!",
-        "question": false,
-        "line": "นั่น=nân:f สิ=sì:l _ ร้อน=rɔ́ɔn:h มาก=mâak:f *"
-      },
-      {
-        "meaning": "I think it'll rain later.",
-        "question": false,
-        "line": "เดี๋ยว=dǐao:r ฝน=fǒn:r น่าจะ=nâa:f-jà:l ตก=dtòk:l *"
-      }
-    ]
-  },
   "sorry": {
     "meaning": "Sorry!",
-    "tip": "It also works as \"excuse me\", to get past someone or before a question.",
+    "tip": "It also works as “excuse me”, to get past someone or before a question. It can soften a no to an older person too.",
     "line": "ขอโทษ=kɔ̌ɔ:r-tôot:f=sorry *",
     "replies": [
       {
@@ -413,28 +384,28 @@
       }
     ]
   },
-  "thank-you-so-much": {
-    "meaning": "Thank you so much.",
-    "tip": "For something small, kɔ̀ɔp-kun is enough without mâak ləəi.",
-    "line": "ขอบคุณ=kɔ̀ɔp:l-kun:m=thank_you มาก=mâak:f=very_much เลย=ləəi:m=really *",
-    "replies": [
-      {
-        "meaning": "It's nothing.",
-        "question": false,
-        "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m *"
-      },
-      {
-        "meaning": "If you need anything, just ask any time.",
-        "question": false,
-        "line": "มี=mii:m อะไร=à:l-rai:m ก็=gɔ̂ɔ:f บอก=bɔ̀ɔk:l ได้=dâai:f ตลอด=dtà:l-lɔ̀ɔt:l นะ=ná:h *"
-      }
-    ]
-  },
   "thats-right": {
     "meaning": "That's right!",
-    "tip": "You will hear châi mái, right?, at the end of such a question. Asked dâai mái, is that OK?, answer dâai, not châi.",
+    "tip": "Mái makes a question, and châi mái means “right?”. To châi mái, answer châi, as when a seller checks what you want.",
     "line": "ใช่=châi:f=right *",
     "replies": []
+  },
+  "whats-your-name": {
+    "meaning": "What's your name?",
+    "tip": "À-rai, what, stands where the name will stand in the answer. With someone older, say your own name first and then ask.",
+    "line": "ชื่อ=chʉ̂ʉ:f=name อะไร=à:l-rai:m=what *",
+    "replies": [
+      {
+        "meaning": "My name's Bee.",
+        "question": false,
+        "line": "ชื่อ=chʉ̂ʉ:f บี=bii:m *"
+      },
+      {
+        "meaning": "I'm Bee. And you?",
+        "question": true,
+        "line": "ชื่อ=chʉ̂ʉ:f บี=bii:m _ แล้ว=lɛ́ɛo:h พี่=pîi:f ล่ะ=lâ:f *"
+      }
+    ]
   },
   "where-off-to": {
     "meaning": "Where are you off to?",
@@ -450,6 +421,23 @@
         "meaning": "I'm going to the market.",
         "question": false,
         "line": "ไป=bpai:m ตลาด=dtà:l-làat:l *"
+      }
+    ]
+  },
+  "yes-please": {
+    "meaning": "Yes, please.",
+    "tip": "Ao means take. Say it when somebody offers you something, such as ice. It isn't a yes to every question.",
+    "line": "เอา=ao:m=take *",
+    "replies": [
+      {
+        "meaning": "Sure.",
+        "question": false,
+        "line": "ได้=dâai:f *"
+      },
+      {
+        "meaning": "Here you are.",
+        "question": false,
+        "line": "นี่=nîi:f *"
       }
     ]
   }

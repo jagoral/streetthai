@@ -8,6 +8,7 @@ import {
 import { shuffled, type Random } from "../../lib/shuffled.ts";
 import { firstPhrases } from "./answers-words.ts";
 import { believableAnswers } from "./believable-answers.ts";
+import { choiceCount } from "./choice-count.ts";
 
 /** A Phrase Card as this exercise needs it. */
 export type AskedPhrase = Pick<
@@ -34,7 +35,6 @@ export const runLength = 6;
 
 /** A run with fewer answers than this does not open. */
 export const shortestRun = 3;
-export const choiceCount = 3;
 
 /** The longest answer, in syllables without its polite particle. */
 const longestAnswer = 5;

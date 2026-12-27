@@ -7,8 +7,9 @@ import { useLearnerSession } from "../../billing/use-entitlement.ts";
 import { actionClassName } from "../../components/action-class.ts";
 import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.ts";
 import { supportEmail } from "../../legal/refund.ts";
+import { leaveArea, type SharedBrowser } from "../../lib/area-owners.ts";
 import { cn } from "../../lib/utils.ts";
-import { accountKeeps } from "../account/sign-in-copy.ts";
+import { accountKeeps, sharedAccountCopy } from "../account/sign-in-copy.ts";
 import { SettingsExternalRow, SettingsLegalRow } from "./settings-row.tsx";
 import { SettingsScreen } from "./settings-screen.tsx";
 
@@ -30,10 +31,13 @@ export function AccountScreen(props: AccountScreenProps) {
   );
 }
 
+const signOutNoteId = "sign-out-note";
+
 function Account({ connection, billingApi, clock }: AccountScreenProps) {
   const { db } = useStreetThaiDb(connection);
   const session = useLearnerSession(billingApi.session);
   if (session === null) return <Navigate to="/settings" replace />;
+  const isShared = browserToLeave(billingApi) !== undefined;
 
   return (
     <SettingsScreen
@@ -42,6 +46,7 @@ function Account({ connection, billingApi, clock }: AccountScreenProps) {
         <button
           type="button"
           onClick={() => void signOut(billingApi, db, clock)}
+          aria-describedby={isShared ? signOutNoteId : undefined}
           className={cn(actionClassName, "bg-secondary text-secondary-foreground")}
         >
           Sign out
@@ -52,7 +57,12 @@ function Account({ connection, billingApi, clock }: AccountScreenProps) {
         {session.email}
       </h1>
       <p className="pt-1.5 text-muted-foreground">Signed in with email</p>
-      <p className="pt-6">{accountKeeps.phone}</p>
+      <p className="pt-6">{isShared ? sharedAccountCopy.phone.keeps : accountKeeps.phone}</p>
+      {isShared && (
+        <p id={signOutNoteId} className="pt-3">
+          {sharedAccountCopy.phone.signOut}
+        </p>
+      )}
       <h2 className="pt-13 pb-1 text-ui-sm font-medium text-muted-foreground">Your rights</h2>
       <div className="-mx-3">
         <SettingsLegalRow
@@ -66,18 +76,40 @@ function Account({ connection, billingApi, clock }: AccountScreenProps) {
           detail={`Email ${supportEmail}`}
         />
       </div>
+      {isShared && (
+        <p className="pt-1 text-ui-sm text-muted-foreground">{sharedAccountCopy.phone.deletion}</p>
+      )}
     </SettingsScreen>
   );
 }
 
-/** Signs out at once, and tells the server without waiting for it. */
+/** The browser whose area a sign-out leaves, so that this device starts empty. The words about it are shown only then. */
+export function browserToLeave({
+  sharedBrowser,
+}: Pick<BillingApiClient, "sharedBrowser">): SharedBrowser | undefined {
+  return sharedBrowser;
+}
+
+/**
+ * Signs out at once, and tells the server without waiting for it. In a shared browser the next person starts
+ * empty: the app loads anew in another area.
+ */
 export async function signOut(
   billingApi: BillingApiClient,
   db: StreetThaiDb,
   clock: Clock,
 ): Promise<void> {
+  const { session } = billingApi;
+  const sharedBrowser = browserToLeave(billingApi);
+  const signedIn = session.read();
+  if (sharedBrowser !== undefined && signedIn !== null) {
+    await runBestEffort(() => leaveArea(sharedBrowser, signedIn));
+    void runBestEffort(() => billingApi.signOut());
+    sharedBrowser.loadAnew("/");
+    return;
+  }
   const request = runBestEffort(() => billingApi.signOut());
-  billingApi.session.write(null);
+  session.write(null);
   await runBestEffort(() => db.clearEntitlement(clock.now()));
   await request;
 }

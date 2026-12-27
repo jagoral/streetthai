@@ -3,6 +3,7 @@ import { describe, expect, test } from "vitest";
 import {
   accessChanges,
   checkPrice,
+  checkWord,
   ApprovedLibrary,
   confirmedNotes,
   cultureNoteHash,
@@ -17,7 +18,15 @@ import {
   type Library,
   type Topic,
 } from "../index.ts";
-import { fortyBaht, generated, generatedPack, generatedPrice, textPack } from "./builders.ts";
+import {
+  fortyBaht,
+  generated,
+  generatedPack,
+  generatedPrice,
+  generatedWord,
+  marketWord,
+  textPack,
+} from "./builders.ts";
 import {
   decided,
   libraryOf,
@@ -495,6 +504,42 @@ describe("a published price", () => {
     const line = generatedPrice().replace('"line":"', '"line":"ทั้งหมด=táng:h-mòt:l=in_total ');
     const longer = { ...start, texts: new Map([["baht-40", line]]) };
     expect(refreshed(aiApproved(longer), "food").prices).toEqual(pack.prices);
+  });
+});
+
+describe("a published word", () => {
+  const checked = checkWord(marketWord, generatedWord());
+  if (!checked.ok) throw new TypeError("the fixture is no word");
+  const { item } = checked;
+  const clip = { url: "https://audio.example/market.mp3", source: "preview" } as const;
+  const { male, female } = item.lines;
+  const lines = { male: { ...male, clip }, female: { ...female, clip } };
+  const pack = parseStudioPack({
+    ...taxi,
+    id: "places",
+    topic: undefined,
+    wordSet: { title: "Places", endsOn: "go" },
+    phrases: [],
+    words: [
+      {
+        ...item,
+        meaning: "old English",
+        lines: {
+          male: { ...lines.male, wordMeanings: ["old"] },
+          female: { ...lines.female, wordMeanings: ["old"] },
+        },
+      },
+    ],
+  });
+  const start = library([pack]);
+  const written = { ...start, texts: new Map([[item.id, generatedWord()]]) };
+
+  test("takes the English of its approved text and keeps its clips", () => {
+    expect(refreshed(aiApproved(written), "places").words).toEqual([{ ...item, lines }]);
+  });
+
+  test("stays as it is until its text is approved", () => {
+    expect(refreshed(written, "places").words).toEqual(pack.words);
   });
 });
 

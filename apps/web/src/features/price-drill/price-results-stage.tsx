@@ -1,5 +1,5 @@
 import { lineWords, numberWords, type PriceItem, type SpokenLine } from "@streetthai/content";
-import { largestFitting, lineSize } from "@streetthai/ui";
+import { largestFitting, lineSize, placeMeanings } from "@streetthai/ui";
 import {
   useEffect,
   useId,
@@ -19,7 +19,7 @@ import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { KeyHint } from "../../stage/stage-controls.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
-import { markedType, WordRow } from "../../stage/stage-words.tsx";
+import { markedType, meaningGap, WordRow } from "../../stage/stage-words.tsx";
 import { StageClipError } from "../phrases/phrase-stage.tsx";
 import { stagePill, stageQuiet } from "../answer-drill/answer-end-stage.tsx";
 import { keepOnDoubleTap, unlessDoubleTap } from "../answer-drill/missed-answers.tsx";
@@ -27,22 +27,25 @@ import { ExitLink } from "./exit-link.tsx";
 import type { PricesExit } from "./prices-search.ts";
 import { numberSum, type NumberSum } from "./number-sum.ts";
 import { PriceSum } from "./price-sum.tsx";
+import type { RestOfRun } from "./price-results-screen.tsx";
 import { Baht } from "./baht.tsx";
 import { formatBaht } from "./price-format.ts";
 import { useLateEnter } from "./use-late-enter.ts";
 import { useOneOfMany } from "./use-one-of-many.ts";
-import { missedPrices, vendorLine, type MissedPrice, type PriceRun } from "./price-run.ts";
+import { missedPrices, type MissedPrice, type PriceRound } from "./price-run.ts";
 import { byWindow, drillWidth, rem } from "./price-sizes.ts";
 import { RunDashes } from "./run-dashes.tsx";
 
 export interface PriceResultsStageProps {
-  run: PriceRun;
+  run: PriceRound;
   prices: readonly PriceItem[];
   audio: AudioPlayer;
   /** Asks the missed prices again. */
-  onRetry: () => void;
+  onRetry?: () => void;
   /** Starts a new run. */
-  onAgain: () => void;
+  onAgain?: () => void;
+  /** Stands for a run that was closed before its end, and leads back into it. */
+  rest?: RestOfRun | undefined;
   exit: PricesExit;
   /** Leaves as `exit` does, for Escape. */
   onClose: () => void;
@@ -60,6 +63,7 @@ export function PriceResultsStage({
   audio,
   onRetry,
   onAgain,
+  rest,
   exit,
   onClose,
   motion = browserMotion,
@@ -71,7 +75,7 @@ export function PriceResultsStage({
   const { playback, playbackOf, toggle } = useOneOfMany(audio);
   const missed = missedPrices(run).map((price) => ({
     ...price,
-    line: vendorLine(prices, price.question, run.voice),
+    line: price.question.line,
   }));
   const total = run.questions.length;
   const isLow = window.height < 700;
@@ -83,7 +87,8 @@ export function PriceResultsStage({
   const shared = Math.min(...words.filter((word) => word >= 20 * window.scale));
 
   useEffect(() => title.current?.focus({ preventScroll: true }), []);
-  const enter = isPerfect ? onClose : onRetry;
+  const doneIsFirst = isPerfect || rest !== undefined;
+  const enter = doneIsFirst ? onClose : onRetry;
   useStageKeys({ Escape: onClose, Enter: enter }, useLateEnter(motion));
 
   function scrollList(event: KeyboardEvent) {
@@ -209,7 +214,7 @@ export function PriceResultsStage({
           />
         )}
         <div className="flex h-21 shrink-0 items-center gap-2">
-          {!isPerfect && (
+          {!doneIsFirst && onRetry && (
             <button
               type="button"
               data-practice=""
@@ -224,13 +229,23 @@ export function PriceResultsStage({
           <ExitLink
             exit={exit}
             onClick={keepOnDoubleTap}
-            className={isPerfect ? stagePill : stageQuiet}
-            {...(isPerfect && { "aria-keyshortcuts": "Enter" })}
+            className={doneIsFirst ? stagePill : stageQuiet}
+            {...(doneIsFirst && { "aria-keyshortcuts": "Enter" })}
           >
             Done
-            {isPerfect && <KeyHint>Enter</KeyHint>}
+            {doneIsFirst && <KeyHint>Enter</KeyHint>}
           </ExitLink>
-          {isPerfect && (
+          {rest && (
+            <button
+              type="button"
+              data-practice=""
+              onClick={unlessDoubleTap(rest.onGoOn)}
+              className={stageQuiet}
+            >
+              Go on with price {rest.next}
+            </button>
+          )}
+          {isPerfect && onAgain && (
             <button
               type="button"
               data-practice=""
@@ -368,7 +383,12 @@ function MissedCard({
           ride={ride}
           isFirst={false}
           meanings={
-            sum && { texts: numbers, widths, marks: numbers.map(() => true), scale: window.scale }
+            sum && {
+              texts: numbers,
+              places: placeMeanings(line.syllables, word, { widths, gap: meaningGap }),
+              marks: numbers.map(() => true),
+              scale: window.scale,
+            }
           }
         />
         <RidingBall ride={ride} size={size} />

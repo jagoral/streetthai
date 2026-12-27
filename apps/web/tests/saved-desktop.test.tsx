@@ -2,7 +2,7 @@ import { expect, onTestFinished, test } from "vitest";
 import { cdp, page, userEvent } from "vitest/browser";
 import { watchPointerFocus } from "../src/lib/pointer-focus.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
-import { learner } from "./billing-harness.ts";
+import { daysAfter, learner } from "./billing-harness.ts";
 import { buildUpCatalog } from "./build-up-library.ts";
 import { boxOf, expectNoOverlap, expectReadable, settle } from "./screen-checks.ts";
 
@@ -24,6 +24,18 @@ test("Save is as wide on as off, right of Show to a local, and its message stand
   const message = boxOf(status.element());
   expect(Math.abs(message.left - off.left - frameInset)).toBeLessThanOrEqual(textWidthGive);
   expect(message.top - off.bottom).toBeCloseTo(0, 0);
+});
+
+test("the ring around the way back stays clear of the title", async () => {
+  await mountApp("/saved");
+  const back = page.getByRole("link", { name: "Back to Phrases" });
+  await expect.element(back).toBeVisible();
+  const link = back.element();
+  if (link instanceof HTMLElement) link.focus({ focusVisible: true });
+  const { outlineOffset, outlineWidth } = getComputedStyle(link);
+  const ring = Number.parseFloat(outlineOffset) + Number.parseFloat(outlineWidth);
+  const title = boxOf(heading("Saved").element());
+  expect(title.left - boxOf(link).right - ring).toBeGreaterThanOrEqual(4);
 });
 
 test.each([1024, 1280, 1440, 1920])(
@@ -94,7 +106,7 @@ test.each([720, 800])(
       saved: ["pay-by-scan"],
     });
     app.clock.hold();
-    const ends = page.getByText(/^The sentence is complete\./);
+    const ends = page.getByText(/^After a verb, /);
     await expect.element(ends).toBeVisible();
     await expect.element(save).toHaveAttribute("aria-pressed", "true");
     const place = boxOf(ends.element());
@@ -357,6 +369,45 @@ test("the address of Saved opens the last saved phrase beside it", async () => {
   const app = await mountApp("/saved", { saved: ["how-much", "pay-cash"] });
   await expect.element(row("I'll pay in cash, open")).toBeVisible();
   expect(app.address()).toBe("/phrases/pay-cash?list=saved");
+});
+
+test("without a Pass Saved opens the last saved phrase that is open, in the same order, and a locked row leads to the offer", async () => {
+  const app = await mountApp("/saved", { saved: ["how-much", "pay-cash", "less-spicy"] });
+  await expect.element(row("I'll pay in cash, open")).toHaveFocus();
+  expect(app.address()).toBe("/phrases/pay-cash?list=saved");
+  expect(labels()).toEqual([
+    "A bit less spicy, please, With the Thailand Pass, locked",
+    "I'll pay in cash, open",
+    "How much is this?",
+  ]);
+  await row("A bit less spicy, please, With the Thailand Pass, locked").click();
+  await expect.poll(app.address).toBe("/plans?phrase=less-spicy&list=saved");
+});
+
+test("when every saved phrase is locked, Saved opens the offer for the last one", async () => {
+  const app = await mountApp("/saved", { saved: ["less-spicy"] });
+  await expect.element(page.getByRole("heading", { name: "90-Day Thailand Pass" })).toBeVisible();
+  expect(app.address()).toBe("/plans?phrase=less-spicy&list=saved");
+});
+
+test("with a Pass Saved opens the last saved phrase, also one that only the Pass opens", async () => {
+  const app = await mountApp("/saved", {
+    saved: ["how-much", "less-spicy"],
+    signedInAs: learner,
+    serve: (server) => server.passUntil(daysAfter(30)),
+  });
+  await expect.element(row("A bit less spicy, please, open")).toBeVisible();
+  expect(app.address()).toBe("/phrases/less-spicy?list=saved");
+});
+
+test("while the access is unknown Saved shows its rows and opens nothing that may be locked", async () => {
+  const app = await mountApp("/saved", {
+    saved: ["how-much", "less-spicy"],
+    signedInAs: learner,
+    neverAnswers: true,
+  });
+  await expect.element(row("A bit less spicy, please")).toBeVisible();
+  expect(app.address()).toBe("/saved");
 });
 
 test("Save and Escape rest while a payment runs", async () => {

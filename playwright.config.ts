@@ -1,9 +1,15 @@
+import assert from "node:assert/strict";
+import { once } from "node:events";
+import { createServer } from "node:net";
 import { defineConfig, devices } from "@playwright/test";
 
-const port = 4310;
-const baseURL = `http://localhost:${port}`;
-const devPort = 4311;
-const devBaseURL = `http://localhost:${devPort}`;
+/** One exact address: at `localhost` Bun moves a second server aside to another address with the same port. */
+const host = "127.0.0.1";
+/** The port that the app server printed. Playwright reads this file again in each worker, with the port set. */
+const baseURL = `http://${host}:${process.env["E2E_APP_PORT"]}`;
+// PLATFORM: nitro@3.0.261103-rc turns port 0 of a dev server, any free one, into 3000. Repaired in 3.0.26122300.
+const devPort = (process.env["E2E_DEV_PORT"] ??= await freePort());
+const devBaseURL = `http://${host}:${devPort}`;
 const devOnlySpecs = "*.dev.spec.ts";
 
 export default defineConfig({
@@ -12,6 +18,7 @@ export default defineConfig({
   retries: 0,
   forbidOnly: true,
   globalTimeout: 60_000,
+  workers: 3,
   use: {
     baseURL,
     timezoneId: "UTC",
@@ -21,32 +28,38 @@ export default defineConfig({
     launchOptions: { args: ["--disable-audio-output"] },
   },
   projects: [
-    { name: "chromium", testIgnore: devOnlySpecs, use: { ...devices["Desktop Chrome"] } },
     {
-      // PLATFORM: vite@8 compiles the client on the first visit, which can take longer than a check waits.
-      name: "dev-server",
-      testMatch: "dev-server.setup.ts",
-      use: { ...devices["Desktop Chrome"], baseURL: devBaseURL },
-    },
-    {
-      // React reports hydration attribute mismatches only in development builds.
+      // React reports hydration attribute mismatches only in development builds. It stands first, because its server
+      // still compiles while the other flows run.
       name: "chromium-dev",
-      dependencies: ["dev-server"],
       testMatch: devOnlySpecs,
       use: { ...devices["Desktop Chrome"], baseURL: devBaseURL },
     },
+    { name: "chromium", testIgnore: devOnlySpecs, use: { ...devices["Desktop Chrome"] } },
   ],
+  // Each run waits for the line of its own server. An address could be answered by the server of another run.
   webServer: [
     {
+      name: "app",
       command: `bun x turbo run build --filter=@streetthai/web && bun apps/web/.output/server/index.mjs`,
-      env: { PORT: String(port), NODE_ENV: "production" },
-      url: baseURL,
-      reuseExistingServer: false,
+      env: { HOST: host, PORT: "0", NODE_ENV: "production" },
+      wait: { stdout: /Listening on: http:\/\/127\.0\.0\.1:(?<e2e_app_port>\d+)/ },
     },
     {
-      command: `bun run --cwd apps/web dev --port ${devPort} --strictPort`,
-      url: devBaseURL,
-      reuseExistingServer: false,
+      name: "dev",
+      command: `bun run --cwd apps/web dev --host ${host} --port ${devPort} --strictPort`,
+      env: { NO_COLOR: "1" },
+      // Vite prints this at once. Its first page waits until Vite has compiled it, and no other flow has to.
+      wait: { stdout: new RegExp(`Local: +${devBaseURL}`) },
     },
   ],
 });
+
+async function freePort(): Promise<string> {
+  const server = createServer().listen(0, host);
+  await once(server, "listening");
+  const address = server.address();
+  server.close();
+  assert(typeof address === "object" && address !== null, "The computer gave no free port.");
+  return String(address.port);
+}

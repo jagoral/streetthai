@@ -518,7 +518,7 @@
       "id": "you-can-do-it",
       "status": "generated",
       "meaning": "You can do it!",
-      "tip": "The words say \"fight, fight\", and they fit before a test, a match or a hard day at work.",
+      "tip": "The words say “fight, fight”, and they fit before a test, a match or a hard day at work.",
       "lines": {
         "male": {
           "thai": "สู้ๆ นะครับ",
@@ -1000,7 +1000,7 @@
       "id": "me-too",
       "status": "generated",
       "meaning": "Me too!",
-      "tip": "Put the feeling first to say all of it, as in hǐu mʉ̌an-gan for \"I'm hungry too\".",
+      "tip": "Put the feeling first to say all of it: hǐu mʉ̌an-gan, I'm hungry too.",
       "lines": {
         "male": {
           "thai": "เหมือนกันครับ",
@@ -1065,7 +1065,7 @@
           }
         }
       },
-      "cue": "Nat says, \"I'm hungry.\"",
+      "cue": "Nat says, “I'm hungry.”",
       "replyVariants": []
     },
     {
@@ -1413,7 +1413,7 @@
           }
         }
       },
-      "cue": "Nat says, \"Let us take the boat across the river.\"",
+      "cue": "Nat says, “Let us take the boat across the river.”",
       "replyVariants": []
     },
     {
@@ -1557,7 +1557,7 @@
           }
         }
       },
-      "cue": "Nat asks, \"Can my friend come too?\"",
+      "cue": "Nat asks, “Can my friend come too?”",
       "replyVariants": []
     },
     {

@@ -4,7 +4,6 @@ import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import {
   answer,
-  askedIds,
   cardsOf,
   choice,
   choiceNames,
@@ -111,33 +110,16 @@ test("Slower plays the answer slowly at once, before the pick too, and goes off 
   await expect.element(slower).toHaveAttribute("aria-pressed", "false");
 });
 
-test("after Slower another voice waits for Play and speaks at its real speed", async () => {
+test("no switch for the voice stands on the page, and the voices take turns", async () => {
   const mounted = mountAnswers({ onStage: true });
-  const { audio } = mounted;
-  await answer(mounted);
-  await page.getByRole("button", { name: "Slower" }).click();
-  audio.finish();
-  const started = audio.started.length;
-  await page.getByRole("button", { name: "Female", exact: true }).click();
-  const other = page.getByRole("button", { name: "Play the answer, female voice" });
-  await expect.element(other).toHaveAttribute("aria-pressed", "false");
-  expect(audio.started).toHaveLength(started);
-  await other.click();
-  expect(audio.started).toHaveLength(started + 1);
-  expect(audio.speed).toBe(1);
-});
-
-test("the other voice says the same answer", async () => {
-  const { audio } = mountAnswers({ onStage: true });
-  await play().click();
-  const meaning = heardMeaning(audio);
-  const first = audio.started.at(-1);
-  await page.getByRole("button", { name: "Female", exact: true }).click();
-  await expect.poll(() => audio.started.at(-1)).not.toBe(first);
-  expect(heardMeaning(audio)).toBe(meaning);
-  await expect
-    .element(page.getByRole("button", { name: "Play the answer, female voice" }))
-    .toBeVisible();
+  for (const voice of ["female", "male", "female"]) {
+    await expect
+      .element(page.getByRole("button", { name: `Play the answer, ${voice} voice` }))
+      .toBeVisible();
+    expect(page.getByText("Their voice").query()).toBeNull();
+    await answer(mounted);
+    await next().click();
+  }
 });
 
 test("a clip that cannot load says so, Space tries again, and Skip leaves it out", async () => {
@@ -176,8 +158,8 @@ test("a run that was left on a phone goes on here in the voice of its open answe
   mountAnswers({ onStage: true, memory });
   await expect.element(page.getByText("2 of 6")).toBeVisible();
   await expect
-    .element(page.getByRole("button", { name: "Male", exact: true }))
-    .toHaveAttribute("aria-pressed", "true");
+    .element(page.getByRole("button", { name: "Play the answer, male voice" }))
+    .toBeVisible();
 });
 
 test("a kept run with a phrase that is closed by now is dropped", async () => {
@@ -206,23 +188,6 @@ test("skipping every answer leaves, and the next visit starts a new run", async 
   await expect.element(page.getByText("Phrases", { exact: true })).toBeVisible();
   routes.router.history.push("/answers");
   await expect.element(page.getByText("1 of 3")).toBeVisible();
-});
-
-test("another run keeps the voice that the Learner chose", async () => {
-  const met = cardsOf([...askedIds, "less-sweet"]);
-  const mounted = mountAnswers({ onStage: true, source: { met, starters: [] } });
-  await answer(mounted);
-  await next().click();
-  await page.getByRole("button", { name: "Female", exact: true }).click();
-  for (let index = 1; index < 6; index += 1) {
-    await expect.element(page.getByText(`${index + 1} of 6`)).toBeVisible();
-    await answer(mounted);
-    await next().click();
-  }
-  await page.getByRole("button", { name: /^More answers/ }).click();
-  await expect
-    .element(page.getByRole("button", { name: "Play the answer, female voice" }))
-    .toBeVisible();
 });
 
 test("the end names the missed answers and asks them again", async () => {

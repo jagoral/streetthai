@@ -28,7 +28,7 @@ import { buildUpCatalog } from "./build-up-library.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { pageReady } from "./page-changed.ts";
-import { saidAfterSound } from "./screen-checks.ts";
+import { choosePoliteWord, saidAfterSound } from "./screen-checks.ts";
 import { free } from "./topic-page.tsx";
 
 useRidePage([1280, 800]);
@@ -249,10 +249,10 @@ test("another polite word in the middle of the glide leaves a player that works"
   const { audio, motion, done } = await open("can", { step: 2, isHeard: true });
   await key("Enter");
   await glide(motion, 250);
-  await chooseVoice("kâ");
+  await sayKa();
   await glide(motion, 1000);
   await key(" ");
-  expect(audio.started).toHaveLength(1);
+  expect(audio.started).toHaveLength(2);
   await act(() => audio.finish());
   await glide(motion, 310);
   await key("Enter");
@@ -296,7 +296,7 @@ test("a clip that cannot play says so, and Next takes the ink", async () => {
 test("another polite word asks to be heard again", async () => {
   await open("can", { step: 3, isHeard: true });
   expect(said().at(-1)).toBe("kráp");
-  await chooseVoice("kâ");
+  await sayKa();
   expect(said().at(-1)).toBe("ká");
   expect(buttons()[0]).toBe("Play, Space");
 });
@@ -377,11 +377,11 @@ async function open(
   return { audio, motion, memory, done };
 }
 
-async function chooseVoice(politeWord: string): Promise<void> {
-  const other = [...document.querySelectorAll<HTMLElement>("[aria-pressed=false]")].find(
-    ({ textContent }) => textContent === politeWord,
-  );
-  await act(() => other?.click());
+async function sayKa(): Promise<void> {
+  await page.getByRole("button", { name: "More" }).click();
+  await choosePoliteWord("female");
+  await userEvent.keyboard("{Escape}");
+  await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
 }
 
 /** The word sizes that can be seen, in px. */

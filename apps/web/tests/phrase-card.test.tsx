@@ -15,6 +15,7 @@ import { cardWithClip, fixtureClipUrl, seedPhrases, worstCaseCard } from "./phra
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
 import {
   boxOf,
+  choosePoliteWord,
   expectNoHorizontalOverflow,
   expectNoOverlap,
   expectReadable,
@@ -159,7 +160,7 @@ test("the player plays the learner's line, and a preview clip is labelled on the
   await expect.element(play).toHaveAttribute("aria-pressed", "false");
 });
 
-test("Slower stays on until tapped again and fills instead of drawing an outline", async () => {
+test("Slower plays the line slowly at once, stays on until tapped again, and fills instead of drawing an outline", async () => {
   const audio = new FakeAudioPlayer();
   mountCard(cardWithClip("male"), audio);
   const play = page.getByRole("button", { name: "Play your line" });
@@ -176,7 +177,10 @@ test("Slower stays on until tapped again and fills instead of drawing an outline
   expect(style.backgroundColor).toBe(rgb(designTokens.light.color.primary));
   expect(style.color).toBe(rgb(designTokens.light.color.primaryForeground));
   expect(style.borderTopWidth).toBe("0px");
-  expect(audio.started).toEqual([]);
+  expect(audio.started).toEqual([fixtureClipUrl]);
+  expect(audio.speed).toBe(0.75);
+  audio.finish();
+  await expect.element(play).toHaveAttribute("aria-pressed", "false");
 
   for (let times = 0; times < 2; times += 1) {
     await play.click();
@@ -188,8 +192,29 @@ test("Slower stays on until tapped again and fills instead of drawing an outline
 
   await slower.click();
   await expect.element(slower).toHaveAttribute("aria-pressed", "false");
+  await expect.element(play).toHaveAttribute("aria-pressed", "false");
+  expect(audio.started).toHaveLength(3);
   await play.click();
   expect(audio.speed).toBe(1);
+});
+
+test("Slower only changes the speed while a line sounds, also when it is another line", async () => {
+  const audio = new FakeAudioPlayer();
+  mountCard(cardWithClip("male"), audio);
+  const slower = page.getByRole("button", { name: "Slower" });
+  await page.getByRole("button", { name: "Play your line" }).click();
+  await slower.click();
+  await expect.poll(() => audio.speed).toBe(0.75);
+  await slower.click();
+  await expect.poll(() => audio.speed).toBe(1);
+  expect(audio.started).toHaveLength(1);
+  audio.finish();
+
+  void audio.play("another-line.mp3");
+  audio.setClipTime({ position: 0.1, length: 1 });
+  await slower.click();
+  await expect.element(slower).toHaveAttribute("aria-pressed", "true");
+  expect(audio.started.slice(1)).toEqual(["another-line.mp3"]);
 });
 
 test("Slower stays on in the next card, and off once it is tapped off there", async () => {
@@ -258,7 +283,7 @@ test("without a clip for the chosen voice there is no player, and a studio clip 
   await expect.element(page.getByRole("region", { name: "Player" })).not.toBeInTheDocument();
 
   await page.getByRole("button", { name: "More" }).click();
-  await page.getByRole("button", { name: "Voice Male" }).click();
+  await choosePoliteWord("female");
   await userEvent.keyboard("{Escape}");
 
   await expect.element(page.getByRole("button", { name: "Play your line" })).toBeVisible();
@@ -266,7 +291,7 @@ test("without a clip for the chosen voice there is no player, and a studio clip 
   await expect.element(page.getByText("AI voice")).not.toBeInTheDocument();
 });
 
-test("More holds Show to a local, the voice and the Tip, and nothing for a missing feature", async () => {
+test("More holds Show to a local, the polite word and the Tip, and nothing for a missing feature", async () => {
   const card = cardWithClip("male");
   mountCard(card, new FakeAudioPlayer());
   await page.getByRole("button", { name: "More" }).click();
@@ -276,7 +301,13 @@ test("More holds Show to a local, the voice and the Tip, and nothing for a missi
   const controls = sheet.getByRole("button").elements();
   expect(
     controls.map((control) => control.getAttribute("aria-label") ?? control.textContent),
-  ).toEqual(["Close", "Show to a local", "Voice Male"]);
+  ).toEqual(["Close", "Show to a local", "Polite word kráp"]);
+});
+
+test("a Thai word in the Tip does not break at its hyphen", async () => {
+  mountCard({ ...cardWithClip("male"), tip: "Say pîi-chaai." }, new FakeAudioPlayer());
+  await page.getByRole("button", { name: "More" }).click();
+  await expect.element(page.getByText("Say pîi-\u2060chaai.")).toBeVisible();
 });
 
 test("the voice chosen in More is the one the card shows and plays", async () => {
@@ -284,15 +315,18 @@ test("the voice chosen in More is the one the card shows and plays", async () =>
   const card = await longestCard();
   mountCard(card, audio);
   await page.getByRole("button", { name: "Slower" }).click();
+  audio.finish();
+  audio.started.length = 0;
   await page.getByRole("button", { name: "More" }).click();
-  await page.getByRole("button", { name: "Your voice Male" }).click();
-  await expect.element(page.getByRole("button", { name: "Your voice Female" })).toBeVisible();
+  await choosePoliteWord("female");
   await userEvent.keyboard("{Escape}");
   await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
+  expect(audio.started).toEqual([card.lines.female.clip?.url]);
+  audio.finish();
 
   await page.getByRole("button", { name: "Play your line" }).click();
 
-  expect(audio.started).toEqual([card.lines.female.clip?.url]);
+  expect(audio.started).toEqual([card.lines.female.clip?.url, card.lines.female.clip?.url]);
   expect(audio.speed).toBe(0.75);
   expect(document.querySelectorAll("main [data-tone]")).toHaveLength(
     card.lines.female.syllables.length,
@@ -336,9 +370,7 @@ describe.each(["light", "dark"] as const)("in %s, the longest phrase at 360px", 
     await zoomText(zoom);
     const audio = new FakeAudioPlayer();
     mountCard(await longestCard(), audio);
-    const play = page.getByRole("button", { name: "Play your line" });
     await page.getByRole("button", { name: "Slower" }).click();
-    await play.click();
     audio.fail(new ClipPlaybackError("offline"));
     await expect.element(page.getByRole("alert")).toBeVisible();
     const main = page.getByRole("main").element();
@@ -433,9 +465,15 @@ test.each(["light", "dark"])(
     expectNoHorizontalOverflow(page.getByRole("main").element());
 
     await page.getByRole("button", { name: "More" }).click();
-    await page.getByRole("button", { name: "Voice Male" }).click();
-    await expect.element(page.getByRole("button", { name: "Voice Female" })).toBeVisible();
+    await choosePoliteWord("female");
+    const words = page.getByRole("dialog", { name: "Polite word" });
+    await settle(words.element());
+    expectNoHorizontalOverflow(words.element());
+    expectReadable(words.element(), '[data-slot="tone-syllables"] *');
     expectNoHorizontalOverflow(document.querySelector("main") ?? document.body);
+    await userEvent.keyboard("{Escape}");
+    await expect.element(words).not.toBeInTheDocument();
+    await page.getByRole("button", { name: "More" }).click();
     const sheet = page.getByRole("dialog", { name: "More" });
     await settle(sheet.element());
     expectNoHorizontalOverflow(sheet.element());

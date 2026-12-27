@@ -32,7 +32,7 @@ test.each(sizes)("on %s the English comes before each Thai word", async (_name, 
   const { audio, clock } = await openFruit();
   await turnOn();
   const stopIsRead = clock.hold();
-  await button("Play all").click();
+  await button("Play all words").click();
   await expect.element(button("Stop")).toHaveFocus();
   expect(said()).toBe("");
   const release = clock.hold();
@@ -57,7 +57,7 @@ test("the gap is as long as the word needs, after the full turn of the Learner",
   const { audio, clock } = await openFruit();
   await turnOn();
   const start = clock.now().getTime();
-  await button("Play all").click();
+  await button("Play all words").click();
   await expect.poll(() => audio.started.length).toBe(1);
   const first = clock.now().getTime();
   expect(first - start).toBe(700 + 4 * 80 + 700 + 5 * 80);
@@ -70,7 +70,7 @@ test("while it is off nothing is said, and the first word starts in the tap", as
   const { audio, clock } = await openFruit();
   await expect.element(toggle()).toHaveAttribute("aria-checked", "false");
   clock.hold();
-  await button("Play all").click();
+  await button("Play all words").click();
   expect(audio.started).toEqual([clipOf("word-mango")]);
   expect(audio.prepared).toEqual([]);
   expect(said()).toBe("");
@@ -80,11 +80,11 @@ test("Stop, or leaving the screen, ends the silent clip while the first word is 
   const { audio, clock, router } = await openFruit();
   await turnOn();
   const release = clock.hold();
-  await button("Play all").click();
+  await button("Play all words").click();
   await button("Stop").click();
   await expect.poll(() => audio.silent).toBeUndefined();
   expect(said()).toBe("");
-  await button("Play all").click();
+  await button("Play all words").click();
   await expect.poll(() => audio.silent).toBe(clipOf("word-mango"));
   await router.navigate({ to: "/phrases/words" });
   await expect.poll(() => audio.silent).toBeUndefined();
@@ -96,13 +96,13 @@ test("Stop, or leaving the screen, ends the silent clip while the first word is 
 test("Play all over the first word, which sounds after a tap, keeps its silent clip", async () => {
   const { audio, clock } = await openFruit();
   await turnOn();
-  await button("Play all").click();
+  await button("Play all words").click();
   await expect.poll(() => audio.started.length).toBe(1);
   await button("Stop").click();
   await page.getByRole("button", { name: /^mango,/ }).click();
   expect(audio.started).toHaveLength(2);
   const release = clock.hold();
-  await button("Play all").click();
+  await button("Play all words").click();
   await expect.poll(marked).toEqual(["mango, má high tone, mûang falling tone"]);
   expect(audio.silent).toBe(clipOf("word-mango"));
   release();
@@ -113,7 +113,7 @@ test("a tap on a row plays it at once, because the screen reader has just read i
   const { audio, clock } = await openFruit();
   await turnOn();
   clock.hold();
-  await button("Play all").click();
+  await button("Play all words").click();
   await page.getByRole("button", { name: /^banana/ }).click();
   expect(audio.started).toEqual([clipOf("word-banana")]);
   expect(said()).toBe("");
@@ -122,7 +122,7 @@ test("a tap on a row plays it at once, because the screen reader has just read i
 test("the word after one that did not play is said too", async () => {
   const { audio, clock } = await openFruit();
   await turnOn();
-  await button("Play all").click();
+  await button("Play all words").click();
   await expect.poll(() => audio.started.length).toBe(1);
   clock.hold();
   audio.fail(new ClipPlaybackError("offline"));
@@ -133,7 +133,7 @@ test("on a desktop an arrow during Play all says the word it chose, and Stop kee
   await page.viewport(1280, 800);
   const { audio, clock } = await openFruit();
   await turnOn();
-  await button("Play all").click();
+  await button("Play all words").click();
   await expect.poll(() => audio.started.length).toBe(1);
   const release = clock.hold();
   await userEvent.keyboard("{ArrowDown}");
@@ -149,13 +149,13 @@ test("an arrow or a tap while Stop is read ends the silent clip of the first wor
   const { audio, clock } = await openFruit();
   await turnOn();
   clock.hold();
-  await button("Play all").click();
+  await button("Play all words").click();
   expect(audio.silent).toBe(clipOf("word-mango"));
   await userEvent.keyboard("{ArrowDown}");
   await expect.poll(said).toBe("banana");
   expect(audio.silent).toBeUndefined();
   await button("Stop").click();
-  await button("Play all").click();
+  await button("Play all words").click();
   await page.getByRole("button", { name: /^pineapple/ }).click();
   expect(audio.started).toEqual([clipOf("word-pineapple")]);
   expect(audio.silent).toBeUndefined();
@@ -180,9 +180,9 @@ test.each([
     const main = page.getByRole("main").element();
     const hidden = boxOf(toggle().element());
     expect(Math.max(hidden.width, hidden.height)).toBeLessThanOrEqual(zoom);
-    button("Play all").element().focus();
+    button("Play all words").element().focus();
     await settle(main);
-    const act = boxOf(button("Play all").element());
+    const act = boxOf(button("Play all words").element());
     await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
     await expect.element(toggle()).toHaveFocus();
     await settle(main);
@@ -190,8 +190,8 @@ test.each([
     expect(shown.bottom - shown.top).toBeGreaterThanOrEqual(44);
     expect(Math.min(shown.left, shown.top)).toBeGreaterThanOrEqual(0);
     expect(shown.right).toBeLessThanOrEqual(width);
-    expect(shown.bottom).toBeLessThanOrEqual(boxOf(button("Play all").element()).top);
-    expect(boxOf(button("Play all").element()).left).toBe(act.left);
+    expect(shown.bottom).toBeLessThanOrEqual(boxOf(button("Play all words").element()).top);
+    expect(boxOf(button("Play all words").element()).left).toBe(act.left);
     if (width < 1024) expectNoHorizontalOverflow(main);
     expectReadable(main);
     await userEvent.keyboard(" ");
@@ -203,7 +203,7 @@ test.each([
 
 async function openFruit(): Promise<MountedApp> {
   const app = await mountApp("/phrases/words/fruits", setup);
-  await expect.element(button("Play all")).toBeVisible();
+  await expect.element(button("Play all words")).toBeVisible();
   return app;
 }
 

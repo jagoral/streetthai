@@ -5,9 +5,10 @@ import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { lastAccessKey } from "../src/billing/last-access.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
+import { metDaysKey } from "../src/features/old-lines/met-days.ts";
 import { placesKey, type Places } from "../src/features/topics/places.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
-import { courseUpTo, topicUpTo } from "./home-source.ts";
+import { courseUpTo, learnedToday, topicUpTo } from "./home-source.ts";
 import { framesPassed, soundBegins } from "./screen-checks.ts";
 import { topicOf } from "./topic-library.ts";
 
@@ -75,7 +76,10 @@ test.each([
   async ({ width, height }) => {
     await page.viewport(width, height);
     const opened = courseUpTo(frozenCatalog, "delicious");
-    const local = new Map([[placesKey, JSON.stringify({ opened, recent: opened })]]);
+    const local = new Map([
+      [placesKey, JSON.stringify({ opened, recent: opened })],
+      learnedToday(opened),
+    ]);
     const { address, router } = await mountApp("/phrases/check-bill", { local });
     await expect
       .element(page.getByRole("heading", { name: /^Could I get the bill, please/ }))
@@ -191,7 +195,10 @@ test.each([
   async ({ width, height }) => {
     await page.viewport(width, height);
     const opened = ["not-spicy", "no-chili", "bottle-of-water", "delicious", "check-bill"];
-    const local = new Map([[placesKey, JSON.stringify({ opened, recent: opened })]]);
+    const local = new Map([
+      [placesKey, JSON.stringify({ opened, recent: opened })],
+      learnedToday(opened),
+    ]);
     const { router } = await mountApp("/", { local });
     await expect.element(page.getByText("Iced tea and a snack")).toBeVisible();
     await router.navigate({ to: "/phrases/$id", params: { id: "not-spicy" } });
@@ -302,7 +309,7 @@ test("when the Pass ends while Home is open, a paid phrase leaves it, also after
 test("when the Pass ends on a desktop, Previous leads back to no paid phrase", async () => {
   await page.viewport(1280, 800);
   const { server } = await mountApp("/", {
-    local: new Map([[placesKey, JSON.stringify(inStreetFood)]]),
+    local: new Map([[placesKey, JSON.stringify(inStreetFood)], learnedToday(inStreetFood.opened)]),
     signedInAs: learner,
     serve: (fake) => fake.passUntil(daysAfter(40)),
   });
@@ -318,6 +325,26 @@ test("when the Pass ends on a desktop, Previous leads back to no paid phrase", a
   await expect.element(page.getByText("Iced tea and a snack", { exact: true })).toBeVisible();
   await previous.click();
   await expect.element(title).toHaveTextContent("How much is this?");
+});
+
+test("when the Pass ends, no paid phrase from an earlier day stays on a desktop", async () => {
+  await page.viewport(1280, 800);
+  const paid = frozenCatalog.phrases.filter(({ access }) => access !== "free").map(({ id }) => id);
+  const [last, met] = ["2026-01-24", paid.slice(0, 2)];
+  expect(met).toHaveLength(2);
+  const { server } = await mountApp("/", {
+    local: new Map([
+      [placesKey, JSON.stringify({ opened: met, recent: met })],
+      [metDaysKey, JSON.stringify({ last, lines: met.map((id) => [id, { days: 1, last }]) })],
+    ]),
+    signedInAs: learner,
+    serve: (fake) => fake.passUntil(daysAfter(40)),
+  });
+  const trail = page.getByRole("img", { name: /^Phrases from earlier days/ });
+  await expect.element(trail).toBeInTheDocument();
+  server.free(daysAfter(-1));
+  document.dispatchEvent(new Event("visibilitychange"));
+  await expect.element(trail).not.toBeInTheDocument();
 });
 
 describe("Start of a later Topic", () => {

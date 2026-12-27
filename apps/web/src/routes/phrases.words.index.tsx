@@ -12,8 +12,11 @@ import { ByWidth } from "../stage/by-width.tsx";
 import { pageTitle } from "../lib/page-title.ts";
 
 export const Route = createFileRoute("/phrases/words/")({
-  loader: ({ context: { content } }) => {
+  loader: async ({ context: { content } }) => {
     if (content.wordSets.length === 0) throw redirect({ to: "/phrases", replace: true });
+    const [first] = wordSections(content.wordSets, undefined).flatMap(({ sets }) => sets);
+    const { wordSets } = await content.loadLists();
+    return { first: wordSets.find(({ id }) => id === first?.id) };
   },
   head: () => pageTitle(wordsTitle),
   component: WordsPage,
@@ -23,13 +26,12 @@ function WordsPage() {
   return <ByWidth phone={<WordsOnPhone />} desktop={<WordsOnDesktop />} />;
 }
 
-/** Opens the set that was open last, or the first one. */
+/** Opens the set that was open last, or the first one, whose words come with the page. */
 function WordsOnDesktop() {
-  const { access, content, lastAccess, stage } = Route.useRouteContext();
-  const known = useListAccess(useAccess(access), lastAccess);
-  const [first] = wordSections(content.wordSets, known).flatMap(({ sets }) => sets);
+  const { content, stage } = Route.useRouteContext();
+  const { first } = Route.useLoaderData();
   const last = stage.lastOpen.get(wordsList);
-  const set = content.wordSets.find(({ id }) => id === last) ?? first;
+  const set = content.peekLists()?.wordSets.find(({ id }) => id === last) ?? first;
   return set && <WordSetOnDesktop key={set.id} set={set} first={noWords} />;
 }
 

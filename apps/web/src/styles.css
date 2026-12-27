@@ -819,6 +819,11 @@ html[data-polite="ka"] [data-voiced] {
   visibility: hidden;
 }
 
+html[data-own] main :is(h1, [data-voiced], [data-slot="also-say"], [data-slot="own-hint"]) {
+  visibility: hidden;
+}
+
+html[data-own] body::after,
 html[data-polite="ka"]:has([data-voiced]) body::after,
 html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
   @apply pointer-events-none fixed inset-x-0 bottom-[calc(var(--tab-clear)+8px)] z-30 mx-auto w-fit max-w-80 rounded-2xl bg-card px-4 py-2.5 text-center text-ui-sm text-card-foreground opacity-0 content-["This_page_is_still_loading._If_nothing_changes,_close_it_and_open_it_again."];
@@ -886,6 +891,11 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
       width: calc(100% - var(--line-from) - var(--line-to) - var(--line-hyphen));
       height: var(--line-high);
     }
+  }
+
+  /** A word that the Learner wrote has no tone. Its line only keeps the way of the ball. */
+  .tone-syllable[data-own] > svg {
+    visibility: hidden;
   }
 
   /** One of a row of strokes without words. `LineStrokes` gives the lengths. */
@@ -991,6 +1001,11 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
     @apply absolute inset-x-0 inset-y-0.75 rounded-[20px] transition-colors duration-140 ease-settle touch-control select-none active:bg-muted active:duration-0 scroll-mt-20 scroll-mb-32;
   }
 
+  /** The head of an open row, which closes it. */
+  .word-row-close {
+    @apply pointer-events-auto absolute -inset-x-4 top-0.75 bottom-6 flex items-start justify-end rounded-t-[20px] px-3 pt-3 text-muted-foreground touch-control select-none;
+  }
+
   /** The white ground of the row that plays. It lies under the words of all rows, so that it can slide. */
   .word-row-fill {
     @apply absolute inset-x-0 inset-y-0.75 -z-10 rounded-[20px] bg-card opacity-0 transition-opacity duration-(--fill-fade) ease-settle motion-reduce:duration-120 data-on:opacity-100 forced-colors:data-on:outline-1 forced-colors:data-on:outline-solid;
@@ -1091,7 +1106,7 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
     }
 
     .word-row-play {
-      @apply hover:not-aria-[current]:bg-muted hover:duration-0 active:not-aria-[current]:bg-tab-pill dark:hover:not-aria-[current]:bg-card/60 dark:active:not-aria-[current]:bg-tab-pill;
+      @apply hover:not-aria-[current]:not-data-open:bg-muted hover:duration-0 active:not-aria-[current]:not-data-open:bg-tab-pill dark:hover:not-aria-[current]:not-data-open:bg-card/60 dark:active:not-aria-[current]:not-data-open:bg-tab-pill;
     }
   }
 
@@ -1313,6 +1328,16 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
       animation-iteration-count: 1 !important;
       scroll-behavior: auto !important;
       transition-duration: 0s !important;
+    }
+
+    /* A window opens at its size and in its place, also for the one frame before it counts as open. */
+    [data-starting-style] {
+      scale: none !important;
+      transform: none !important;
+    }
+
+    [data-side][data-starting-style] {
+      translate: none !important;
     }
 
     [data-moves="true"] > .bookmark-ink {

@@ -108,6 +108,8 @@ describe("Tailwind theme", () => {
 });
 
 describe("font faces", () => {
+  beforeAll(connectToDevTools);
+
   test.each([
     ["Schibsted Grotesk", "400", "Speak"],
     ["Schibsted Grotesk", "500", "Speak"],
@@ -201,11 +203,19 @@ interface RenderedFont {
   isCustomFont: boolean;
 }
 
-/** Empty until the browser has drawn the element, which can be a frame after its fonts have loaded. */
-async function renderedFonts(elementId: string): Promise<RenderedFont[]> {
+/**
+ * The first command waits until the browser has connected, over a second while the other pages of the suite open.
+ * So it runs before the tests, and their wait for the drawing measures only the drawing.
+ */
+async function connectToDevTools(): Promise<void> {
   const session = cdp();
   await session.send("DOM.enable");
   await session.send("CSS.enable");
+}
+
+/** Empty until the browser has drawn the element, which can be a frame after its fonts have loaded. */
+async function renderedFonts(elementId: string): Promise<RenderedFont[]> {
+  const session = cdp();
   const { root } = await session.send("DOM.getDocument", { depth: -1, pierce: true });
   const node = findNodeById(root, elementId);
   expect(node).toBeDefined();

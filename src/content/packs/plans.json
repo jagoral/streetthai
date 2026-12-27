@@ -852,7 +852,7 @@
       "id": "where-shall-we-meet",
       "status": "generated",
       "meaning": "Where shall we meet?",
-      "tip": "Ending on dii, good, asks \"where would be good?\" and leaves your friend free to suggest a place.",
+      "tip": "Ending on dii, good, asks “where would be good?” and leaves your friend free to suggest a place.",
       "lines": {
         "male": {
           "thai": "เจอกันที่ไหนดีครับ",
@@ -1214,83 +1214,6 @@
         }
       },
       "replyVariants": [
-        {
-          "meaning": "Half past eight.",
-          "lines": {
-            "male": {
-              "thai": "สองทุ่มครึ่งครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "sɔ̌ɔng",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "tûm",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "krʉ̂ng",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["two", "evening hour", "half"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/plans/what-time-reply-1-male-c35dfe9f60fb.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.24, 0.58, 0.88, 1.26],
-                  "ends": [0.58, 0.88, 1.26, 1.56],
-                  "length": 1.78
-                }
-              }
-            },
-            "female": {
-              "thai": "สองทุ่มครึ่งค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "sɔ̌ɔng",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "tûm",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "krʉ̂ng",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["two", "evening hour", "half"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/plans/what-time-reply-1-female-e45311bc6f6f.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.22, 0.58, 0.9, 1.34],
-                  "ends": [0.58, 0.9, 1.34, 1.64],
-                  "length": 1.8
-                }
-              }
-            }
-          }
-        },
         {
           "meaning": "Whenever you like.",
           "lines": {
@@ -4124,7 +4047,7 @@
       "id": "cheers",
       "status": "generated",
       "meaning": "Cheers!",
-      "tip": "The words mean \"bump glasses\", so say it as you lift yours, whatever is in it.",
+      "tip": "The words mean “bump glasses”, so say it as you lift yours, whatever is in it.",
       "lines": {
         "male": {
           "thai": "ชนแก้วครับ",
@@ -4684,7 +4607,7 @@
       "id": "want-to-go-to-the-sea",
       "status": "generated",
       "meaning": "I want to go to the sea.",
-      "tip": "Swap tá-lee for any place, such as chiang-mài; you need no word for \"to\".",
+      "tip": "Swap tá-lee for any place, such as chiang-mài; you need no word for “to”.",
       "lines": {
         "male": {
           "thai": "อยากไปทะเลครับ",

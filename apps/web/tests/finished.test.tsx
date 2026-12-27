@@ -6,6 +6,7 @@ import { placesKey } from "../src/features/topics/places.ts";
 import { mountApp, useAppPage, type AppSetup } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
+import { learnedToday } from "./home-source.ts";
 import {
   boxOf,
   expectNoHorizontalOverflow,
@@ -265,6 +266,57 @@ describe("a finished Topic on a phone", () => {
     expect(app.address()).toBe("/phrases/pay-cash");
   });
 
+  test("repeats from its first phrase, and neither its ticks nor the way on of Home change", async () => {
+    const app = await open("/topics/greetings", greetings);
+    const repeat = link("Repeat this Topic: How much is this?");
+    await repeat.click();
+    await expect.element(page.getByRole("button", { name: "Play your line" })).toBeVisible();
+    expect(app.address()).toBe("/phrases/how-much");
+    app.router.history.back();
+    await expect.element(repeat).toHaveFocus();
+    await repeat.click();
+    await page.getByRole("link", { name: /^Next phrase/ }).click();
+    await page.getByRole("link", { name: /^Next phrase/ }).click();
+    await page.getByRole("link", { name: /^Done/ }).click();
+    await expect.element(page.getByText(topicDone)).toBeVisible();
+    expect(link("Open: How much is this? Done before.").elements()).toHaveLength(1);
+    await expect.element(link("Next: The Topic first-days")).toBeVisible();
+    await link("Go to Home").click();
+    await expect.element(link("Start: I'll pay in cash")).toBeVisible();
+    await expect.element(heading(topicDone)).toBeVisible();
+  });
+
+  test.each([
+    { width: 390, height: 844, zoom: 1 },
+    { width: 360, height: 640, zoom: 1 },
+    { width: 320, height: 568, zoom: 1 },
+    { width: 320, height: 640, zoom: 2 },
+  ])(
+    "after Done, at $width x $height and zoom $zoom, Repeat is clear of the button",
+    async (room) => {
+      await page.viewport(room.width, room.height);
+      await open("/phrases/delicious", greetings);
+      await page.getByRole("link", { name: /^Done/ }).click();
+      const repeat = link("Repeat this Topic: How much is this?");
+      await expect.element(repeat).toBeVisible();
+      if (room.zoom > 1) {
+        await zoomText(room.zoom);
+        window.scrollTo(0, document.documentElement.scrollHeight);
+      }
+      const foot = document.querySelector('[data-slot="screen-footer"] a');
+      if (foot === null) throw new Error("the Topic has no button");
+      const home = link("Go to Home");
+      for (const way of [repeat, home]) {
+        await expect
+          .poll(() => boxOf(foot).top - boxOf(way.element()).bottom)
+          .toBeGreaterThanOrEqual(0);
+        expect(boxOf(way.element()).height).toBeGreaterThanOrEqual(44);
+      }
+      expectNoOverlap([repeat.element(), home.element()]);
+      expectNoHorizontalOverflow(page.getByRole("main").element());
+    },
+  );
+
   test("says that all is finished once no Topic has anything new, and repeats", async () => {
     const app = await open("/topics/greetings", everyFree);
     await expect.element(link("Repeat this Topic: How much is this?")).toBeVisible();
@@ -379,6 +431,21 @@ describe("on a desktop", () => {
     expect(page.getByText(allFree).elements()).toEqual([]);
   });
 
+  test.each([
+    { width: 1024, height: 640 },
+    { width: 1280, height: 720 },
+  ])("a finished Topic repeats beside its button at $width x $height", async (room) => {
+    await page.viewport(room.width, room.height);
+    const app = await open("/topics/greetings", greetings);
+    const repeat = link("Repeat this Topic: How much is this?");
+    await expect.element(repeat).toBeVisible();
+    expectNoOverlap([link("Next: The Topic first-days").element(), repeat.element()]);
+    expect(boxOf(repeat.element()).right).toBeLessThanOrEqual(room.width);
+    await repeat.click();
+    await expect.element(heading("How much is this?")).toBeVisible();
+    expect(app.address()).toBe("/phrases/how-much");
+  });
+
   test("the last Topic says that all is finished", async () => {
     await page.viewport(1280, 800);
     await open("/topics/first-days", everyFree);
@@ -388,14 +455,18 @@ describe("on a desktop", () => {
   });
 });
 
-/** Opens the app on a device where the phrases `opened` were opened, in this order. */
+/** Opens the app on a device where the phrases `opened` were opened today, in this order. */
 function open(
   path: string,
   opened: readonly string[],
   setup: AppSetup = {},
   kept: readonly (readonly [string, string])[] = [],
 ) {
-  const local = new Map([[placesKey, JSON.stringify({ opened, recent: opened })], ...kept]);
+  const local = new Map([
+    [placesKey, JSON.stringify({ opened, recent: opened })],
+    learnedToday(opened),
+    ...kept,
+  ]);
   return mountApp(path, { content: topicCatalog, local, ...setup });
 }
 

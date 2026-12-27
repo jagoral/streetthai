@@ -2,11 +2,11 @@ import type { SpokenLine, Voice } from "@streetthai/content";
 import { useState, type ReactNode } from "react";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { cdp, page, userEvent } from "vitest/browser";
+import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { DishDesktop } from "../src/features/food/dish-desktop.tsx";
 import { HomeStage } from "../src/features/home/home-stage.tsx";
 import { PhraseStage } from "../src/features/phrases/phrase-stage.tsx";
-import { PriceDrillStage } from "../src/features/price-drill/price-drill-stage.tsx";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import { StageWords } from "../src/stage/stage-words.tsx";
@@ -27,16 +27,13 @@ import { packDish } from "./dish-content.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { homeSource } from "./home-source.ts";
-import { toPhrases } from "./prices-exit.ts";
-import { packPrices } from "./price-content.ts";
+import { changeTheirVoice, choosePoliteWord } from "./screen-checks.ts";
 import { topicCatalog } from "./topic-library.ts";
-import { unmixed } from "./random-from.ts";
 
 const howMuch = phraseCard("how-much");
 const takeaway = phraseCard("takeaway");
 const [firstReply] = howMuch.replyVariants;
-const [firstPrice] = packPrices();
-if (firstReply === undefined || firstPrice === undefined) throw new Error("the pack is too small");
+if (firstReply === undefined) throw new Error("the pack is too small");
 
 const openings: Opening[] = [];
 
@@ -58,23 +55,28 @@ interface SwitchCase {
   readonly screen: (props: ScreenProps) => ReactNode;
   readonly key?: string;
   readonly lines: Partial<Record<Voice, SpokenLine>>;
-  readonly choice: string;
+  readonly choose: () => Promise<void>;
 }
 
 const switches: readonly SwitchCase[] = [
-  { name: "Home", screen: Home, lines: howMuch.lines, choice: "kâ" },
-  { name: "Phrases", screen: Phrase, lines: howMuch.lines, choice: "kâ" },
-  { name: "a reply", screen: Phrase, key: "1", lines: firstReply.lines, choice: "Female" },
-  { name: "Food", screen: Food, lines: packDish("pad-thai").sentences, choice: "kâ" },
-  { name: "Prices", screen: Prices, key: "4", lines: firstPrice.lines, choice: "Female" },
+  { name: "Home", screen: Home, lines: howMuch.lines, choose: press("kâ") },
+  { name: "Phrases", screen: Phrase, lines: howMuch.lines, choose: inMenu },
+  {
+    name: "a reply",
+    screen: Phrase,
+    key: "1",
+    lines: firstReply.lines,
+    choose: () => changeTheirVoice("Female"),
+  },
+  { name: "Food", screen: Food, lines: packDish("pad-thai").sentences, choose: press("kâ") },
 ];
 
 test.each(switches)(
   "on $name another voice opens the last word alone, and the rest stands still",
-  async ({ screen: Screen, key, lines, choice }) => {
+  async ({ screen: Screen, key, lines, choose }) => {
     const props = { audio: new FakeAudioPlayer(), motion: new FakeRideMotion(true) };
     mountScreen(() => <Screen {...props} />);
-    await expect.element(page.getByRole("button", { name: /^Play/ })).toBeVisible();
+    await expect.element(page.getByRole("button", { name: /^Play/ }).first()).toBeVisible();
     if (key !== undefined) await userEvent.keyboard(key);
     await expect.poll(shownWords).toEqual(wordsOf(lines.male));
     const last = shownWords().length - 1;
@@ -82,7 +84,7 @@ test.each(switches)(
     const before = parts();
     openings.length = 0;
 
-    await page.getByRole("button", { name: choice, exact: true }).click();
+    await choose();
     await expect.poll(shownWords).toEqual(wordsOf(lines.female));
     await expect.poll(() => opened("words-rise")).toContain(last);
     await expect.poll(() => opened("line-draw")).toContain(last);
@@ -204,6 +206,7 @@ function Home({ audio, motion }: ScreenProps) {
       audio={audio}
       slower={slower}
       voice={voice}
+      asksVoice
       onVoiceChange={setVoice}
       focusReturn={focusReturn}
       memory={createStageMemory()}
@@ -220,6 +223,7 @@ function Phrase({ audio, motion }: ScreenProps) {
   return (
     <PhraseStage
       memory={memory}
+      meanings={createMeaningsSetting(() => window.localStorage)}
       card={howMuch}
       audio={audio}
       slower={slower}
@@ -235,30 +239,20 @@ function Food({ audio, motion }: ScreenProps) {
   const [memory] = useState(createStageMemory);
   const dish = packDish("pad-thai");
   return (
-    <DishDesktop
-      dishes={[dish]}
-      dish={dish}
-      audio={audio}
-      slower={slower}
-      voice={voice}
-      onVoiceChange={setVoice}
-      memory={memory}
-      motion={motion}
-    />
-  );
-}
-
-function Prices({ audio, motion }: ScreenProps) {
-  const [memory] = useState(createStageMemory);
-  return (
-    <PriceDrillStage
-      prices={packPrices()}
-      audio={audio}
-      memory={memory}
-      random={unmixed}
-      exit={toPhrases}
-      motion={motion}
-    />
+    <>
+      <DishDesktop
+        dishes={[dish]}
+        dish={dish}
+        audio={audio}
+        slower={slower}
+        voice={voice}
+        memory={memory}
+        motion={motion}
+      />
+      <button type="button" onClick={() => setVoice("female")}>
+        kâ
+      </button>
+    </>
   );
 }
 
@@ -324,3 +318,12 @@ async function openingEnds(): Promise<void> {
 }
 
 const openingNames = ["words-rise", "line-draw"];
+
+function press(name: string): () => Promise<void> {
+  return () => page.getByRole("button", { name, exact: true }).click();
+}
+
+async function inMenu(): Promise<void> {
+  await page.getByRole("button", { name: "More" }).click();
+  await choosePoliteWord("female");
+}

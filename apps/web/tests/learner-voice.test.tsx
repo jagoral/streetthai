@@ -19,6 +19,7 @@ import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { PhraseCardPage } from "./phrase-card-page.tsx";
 import { seedPhrases } from "./phrase-content.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
+import { choosePoliteWord } from "./screen-checks.ts";
 import { TopicPage } from "./topic-page.tsx";
 
 const TEST_DB_NAME = "streetthai-learner-voice-test";
@@ -101,10 +102,9 @@ test("saving ka in learner settings switches a Topic and PhraseCardScreen to fem
 
   await page.getByRole("link", { name: `Open: ${first.meaning}` }).click();
   await page.getByRole("button", { name: "More" }).click();
-  await expect.element(page.getByRole("button", { name: "Voice Female" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "Polite word kâ" })).toBeVisible();
 
-  await page.getByRole("button", { name: "Voice Female" }).click();
-  await expect.element(page.getByRole("button", { name: "Voice Male" })).toBeVisible();
+  await choosePoliteWord("male");
   await expect.poll(() => db.politeParticle()).toBe("krap");
 });
 
@@ -155,14 +155,8 @@ test("a dish opened from a menu that was loaded directly plays in the saved voic
       {
         path: "/food/$slug",
         component: function OpenDish() {
-          const { voice, choose } = useLearnerVoiceChoice(connection);
-          return (
-            <DishDesktop
-              {...{ dish, audio, slower, voice, memory }}
-              dishes={[dish]}
-              onVoiceChange={choose}
-            />
-          );
+          const voice = useLearnerVoice(connection);
+          return <DishDesktop {...{ dish, audio, slower, voice, memory }} dishes={[dish]} />;
         },
       },
     ],
@@ -170,8 +164,8 @@ test("a dish opened from a menu that was loaded directly plays in the saved voic
   await connection.open();
   await page.getByRole("link", { name: dish.name }).click();
   await expect
-    .element(page.getByRole("button", { name: "kâ", exact: true, pressed: true }))
-    .toBeVisible();
+    .poll(() => document.querySelector('[data-slot="order-line"] [lang="th"]')?.textContent)
+    .toBe(dish.sentences.female.thai);
   await userEvent.keyboard(" ");
   await expect.poll(() => audio.started).toEqual([dish.sentences.female.clip?.url]);
   unmount();

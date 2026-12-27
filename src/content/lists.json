@@ -1,0 +1,2799 @@
+{
+  "wordSets": [
+    {
+      "id": "numbers",
+      "note": "52 is “five ten two”. In 20, two becomes yîi. One at the end becomes èt, as in 11, 21 and 31.",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɛ", "ɔ"],
+      "words": [
+        {
+          "id": "word-zero",
+          "status": "generated",
+          "meaning": "zero"
+        },
+        {
+          "id": "word-half",
+          "status": "generated",
+          "meaning": "half"
+        },
+        {
+          "id": "word-one",
+          "status": "generated",
+          "meaning": "one"
+        },
+        {
+          "id": "word-two",
+          "status": "generated",
+          "meaning": "two"
+        },
+        {
+          "id": "word-three",
+          "status": "generated",
+          "meaning": "three"
+        },
+        {
+          "id": "word-four",
+          "status": "generated",
+          "meaning": "four"
+        },
+        {
+          "id": "word-five",
+          "status": "generated",
+          "meaning": "five"
+        },
+        {
+          "id": "word-six",
+          "status": "generated",
+          "meaning": "six"
+        },
+        {
+          "id": "word-seven",
+          "status": "generated",
+          "meaning": "seven"
+        },
+        {
+          "id": "word-eight",
+          "status": "generated",
+          "meaning": "eight"
+        },
+        {
+          "id": "word-nine",
+          "status": "generated",
+          "meaning": "nine"
+        },
+        {
+          "id": "word-ten",
+          "status": "generated",
+          "meaning": "ten"
+        },
+        {
+          "id": "word-twenty",
+          "status": "generated",
+          "meaning": "twenty"
+        },
+        {
+          "id": "word-hundred",
+          "status": "generated",
+          "meaning": "hundred"
+        },
+        {
+          "id": "word-thousand",
+          "status": "generated",
+          "meaning": "thousand"
+        },
+        {
+          "id": "word-ten-thousand",
+          "status": "generated",
+          "meaning": "ten thousand"
+        }
+      ]
+    },
+    {
+      "id": "building-numbers",
+      "note": "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht.",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɔ"],
+      "words": [
+        {
+          "id": "word-eleven",
+          "status": "generated",
+          "meaning": "eleven"
+        },
+        {
+          "id": "word-twelve",
+          "status": "generated",
+          "meaning": "twelve"
+        },
+        {
+          "id": "word-twenty-one",
+          "status": "generated",
+          "meaning": "twenty-one"
+        },
+        {
+          "id": "word-thirty-five",
+          "status": "generated",
+          "meaning": "thirty-five"
+        },
+        {
+          "id": "word-forty-five",
+          "status": "generated",
+          "meaning": "forty-five"
+        },
+        {
+          "id": "word-sixty",
+          "status": "generated",
+          "meaning": "sixty"
+        },
+        {
+          "id": "word-hundred-and-twenty",
+          "status": "generated",
+          "meaning": "a hundred and twenty"
+        },
+        {
+          "id": "word-hundred-and-fifty",
+          "status": "generated",
+          "meaning": "a hundred and fifty"
+        },
+        {
+          "id": "word-twelve-hundred",
+          "status": "generated",
+          "meaning": "one thousand two hundred"
+        },
+        {
+          "id": "word-twelve-thousand",
+          "status": "generated",
+          "meaning": "twelve thousand"
+        }
+      ]
+    },
+    {
+      "id": "countries",
+      "note": "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ.",
+      "saidWordId": "word-the-uk",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɛ", "ɔ", "ə"],
+      "words": [
+        {
+          "id": "word-the-uk",
+          "status": "generated",
+          "meaning": "the UK"
+        },
+        {
+          "id": "word-the-us",
+          "status": "generated",
+          "meaning": "the US"
+        },
+        {
+          "id": "word-poland",
+          "status": "generated",
+          "meaning": "Poland"
+        },
+        {
+          "id": "word-australia",
+          "status": "generated",
+          "meaning": "Australia"
+        },
+        {
+          "id": "word-germany",
+          "status": "generated",
+          "meaning": "Germany"
+        },
+        {
+          "id": "word-austria",
+          "status": "generated",
+          "meaning": "Austria"
+        },
+        {
+          "id": "word-belgium",
+          "status": "generated",
+          "meaning": "Belgium"
+        },
+        {
+          "id": "word-canada",
+          "status": "generated",
+          "meaning": "Canada"
+        },
+        {
+          "id": "word-china",
+          "status": "generated",
+          "meaning": "China"
+        },
+        {
+          "id": "word-denmark",
+          "status": "generated",
+          "meaning": "Denmark"
+        },
+        {
+          "id": "word-finland",
+          "status": "generated",
+          "meaning": "Finland"
+        },
+        {
+          "id": "word-france",
+          "status": "generated",
+          "meaning": "France"
+        },
+        {
+          "id": "word-india",
+          "status": "generated",
+          "meaning": "India"
+        },
+        {
+          "id": "word-ireland",
+          "status": "generated",
+          "meaning": "Ireland"
+        },
+        {
+          "id": "word-israel",
+          "status": "generated",
+          "meaning": "Israel"
+        },
+        {
+          "id": "word-italy",
+          "status": "generated",
+          "meaning": "Italy"
+        },
+        {
+          "id": "word-japan",
+          "status": "generated",
+          "meaning": "Japan"
+        },
+        {
+          "id": "word-south-korea",
+          "status": "generated",
+          "meaning": "Korea"
+        },
+        {
+          "id": "word-malaysia",
+          "status": "generated",
+          "meaning": "Malaysia"
+        },
+        {
+          "id": "word-the-netherlands",
+          "status": "generated",
+          "meaning": "the Netherlands"
+        },
+        {
+          "id": "word-new-zealand",
+          "status": "generated",
+          "meaning": "New Zealand"
+        },
+        {
+          "id": "word-norway",
+          "status": "generated",
+          "meaning": "Norway"
+        },
+        {
+          "id": "word-the-philippines",
+          "status": "generated",
+          "meaning": "the Philippines"
+        },
+        {
+          "id": "word-russia",
+          "status": "generated",
+          "meaning": "Russia"
+        },
+        {
+          "id": "word-singapore",
+          "status": "generated",
+          "meaning": "Singapore"
+        },
+        {
+          "id": "word-spain",
+          "status": "generated",
+          "meaning": "Spain"
+        },
+        {
+          "id": "word-sweden",
+          "status": "generated",
+          "meaning": "Sweden"
+        },
+        {
+          "id": "word-switzerland",
+          "status": "generated",
+          "meaning": "Switzerland"
+        },
+        {
+          "id": "word-thailand",
+          "status": "generated",
+          "meaning": "Thailand"
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "note": "Bpâa and lung also address people older than your parents. If you are not sure, say pîi.",
+      "saidWordId": "word-younger-brother",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɛ", "ɔ"],
+      "words": [
+        {
+          "id": "word-mother",
+          "status": "generated",
+          "meaning": "mother"
+        },
+        {
+          "id": "word-father",
+          "status": "generated",
+          "meaning": "father"
+        },
+        {
+          "id": "word-older-brother",
+          "status": "generated",
+          "meaning": "older brother"
+        },
+        {
+          "id": "word-older-sister",
+          "status": "generated",
+          "meaning": "older sister"
+        },
+        {
+          "id": "word-younger-brother",
+          "status": "generated",
+          "meaning": "younger brother"
+        },
+        {
+          "id": "word-younger-sister",
+          "status": "generated",
+          "meaning": "younger sister"
+        },
+        {
+          "id": "word-husband",
+          "status": "generated",
+          "meaning": "husband"
+        },
+        {
+          "id": "word-wife",
+          "status": "generated",
+          "meaning": "wife"
+        },
+        {
+          "id": "word-partner",
+          "status": "generated",
+          "meaning": "partner"
+        },
+        {
+          "id": "word-child",
+          "status": "generated",
+          "meaning": "child (son or daughter)"
+        },
+        {
+          "id": "word-aunt",
+          "status": "generated",
+          "meaning": "aunt (older than your parent)"
+        },
+        {
+          "id": "word-uncle",
+          "status": "generated",
+          "meaning": "uncle (older than your parent)"
+        },
+        {
+          "id": "word-mothers-mother",
+          "status": "generated",
+          "meaning": "grandmother (mother's side)"
+        },
+        {
+          "id": "word-mothers-father",
+          "status": "generated",
+          "meaning": "grandfather (mother's side)"
+        }
+      ]
+    },
+    {
+      "id": "foods",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɛ"],
+      "words": [
+        {
+          "id": "word-rice",
+          "status": "generated",
+          "meaning": "rice"
+        },
+        {
+          "id": "word-sticky-rice",
+          "status": "generated",
+          "meaning": "sticky rice"
+        },
+        {
+          "id": "word-noodles",
+          "status": "generated",
+          "meaning": "noodles"
+        },
+        {
+          "id": "word-egg",
+          "status": "generated",
+          "meaning": "egg"
+        },
+        {
+          "id": "word-pork",
+          "status": "generated",
+          "meaning": "pork"
+        },
+        {
+          "id": "word-chicken",
+          "status": "generated",
+          "meaning": "chicken"
+        },
+        {
+          "id": "word-beef",
+          "status": "generated",
+          "meaning": "beef"
+        },
+        {
+          "id": "word-fish",
+          "status": "generated",
+          "meaning": "fish"
+        },
+        {
+          "id": "word-shrimp",
+          "status": "generated",
+          "meaning": "shrimp"
+        },
+        {
+          "id": "word-vegetables",
+          "status": "generated",
+          "meaning": "vegetables"
+        },
+        {
+          "id": "word-curry",
+          "status": "generated",
+          "meaning": "curry"
+        },
+        {
+          "id": "word-bread",
+          "status": "generated",
+          "meaning": "bread"
+        },
+        {
+          "id": "word-breakfast",
+          "status": "generated",
+          "meaning": "breakfast"
+        }
+      ]
+    },
+    {
+      "id": "coffee",
+      "saidWordId": "word-iced",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɛ", "ɔ"],
+      "words": [
+        {
+          "id": "word-hot",
+          "status": "generated",
+          "meaning": "hot"
+        },
+        {
+          "id": "word-iced",
+          "status": "generated",
+          "meaning": "iced"
+        },
+        {
+          "id": "word-blended",
+          "status": "generated",
+          "meaning": "blended"
+        },
+        {
+          "id": "word-black-coffee",
+          "status": "generated",
+          "meaning": "black coffee"
+        },
+        {
+          "id": "word-latte",
+          "status": "generated",
+          "meaning": "latte"
+        },
+        {
+          "id": "word-thai-tea",
+          "status": "generated",
+          "meaning": "Thai tea"
+        },
+        {
+          "id": "word-green-tea",
+          "status": "generated",
+          "meaning": "green tea"
+        },
+        {
+          "id": "word-fresh-milk",
+          "status": "generated",
+          "meaning": "fresh milk"
+        },
+        {
+          "id": "word-condensed-milk",
+          "status": "generated",
+          "meaning": "condensed milk"
+        },
+        {
+          "id": "word-sugar",
+          "status": "generated",
+          "meaning": "sugar"
+        }
+      ]
+    },
+    {
+      "id": "drinks",
+      "note": "Nám and a fruit make a drink: nám-sôm, orange juice, and nám-má-práao, coconut water.",
+      "hasPreviewAudio": true,
+      "specialLetters": [],
+      "words": [
+        {
+          "id": "word-water",
+          "status": "generated",
+          "meaning": "water"
+        },
+        {
+          "id": "word-coconut-water",
+          "status": "generated",
+          "meaning": "coconut water"
+        },
+        {
+          "id": "word-orange-juice",
+          "status": "generated",
+          "meaning": "orange juice"
+        },
+        {
+          "id": "word-lime-juice",
+          "status": "generated",
+          "meaning": "lime juice"
+        },
+        {
+          "id": "word-soft-drink",
+          "status": "generated",
+          "meaning": "soft drink, such as cola"
+        },
+        {
+          "id": "word-soda-water",
+          "status": "generated",
+          "meaning": "soda water"
+        },
+        {
+          "id": "word-beer",
+          "status": "generated",
+          "meaning": "beer"
+        },
+        {
+          "id": "word-wine",
+          "status": "generated",
+          "meaning": "wine"
+        }
+      ]
+    },
+    {
+      "id": "fruits",
+      "saidWordId": "word-mango",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɛ", "ɔ"],
+      "words": [
+        {
+          "id": "word-mango",
+          "status": "generated",
+          "meaning": "mango"
+        },
+        {
+          "id": "word-banana",
+          "status": "generated",
+          "meaning": "banana"
+        },
+        {
+          "id": "word-pineapple",
+          "status": "generated",
+          "meaning": "pineapple"
+        },
+        {
+          "id": "word-watermelon",
+          "status": "generated",
+          "meaning": "watermelon"
+        },
+        {
+          "id": "word-coconut",
+          "status": "generated",
+          "meaning": "coconut"
+        },
+        {
+          "id": "word-papaya",
+          "status": "generated",
+          "meaning": "papaya"
+        },
+        {
+          "id": "word-mangosteen",
+          "status": "generated",
+          "meaning": "mangosteen"
+        },
+        {
+          "id": "word-rambutan",
+          "status": "generated",
+          "meaning": "rambutan"
+        },
+        {
+          "id": "word-durian",
+          "status": "generated",
+          "meaning": "durian"
+        },
+        {
+          "id": "word-guava",
+          "status": "generated",
+          "meaning": "guava"
+        },
+        {
+          "id": "word-orange-fruit",
+          "status": "generated",
+          "meaning": "orange (fruit)"
+        }
+      ]
+    },
+    {
+      "id": "colours",
+      "note": "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”.",
+      "saidWordId": "word-red",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɛ", "ə"],
+      "words": [
+        {
+          "id": "word-black",
+          "status": "generated",
+          "meaning": "black"
+        },
+        {
+          "id": "word-white",
+          "status": "generated",
+          "meaning": "white"
+        },
+        {
+          "id": "word-red",
+          "status": "generated",
+          "meaning": "red"
+        },
+        {
+          "id": "word-dark-blue",
+          "status": "generated",
+          "meaning": "dark blue"
+        },
+        {
+          "id": "word-sky-blue",
+          "status": "generated",
+          "meaning": "sky blue"
+        },
+        {
+          "id": "word-green",
+          "status": "generated",
+          "meaning": "green"
+        },
+        {
+          "id": "word-yellow",
+          "status": "generated",
+          "meaning": "yellow"
+        },
+        {
+          "id": "word-orange-colour",
+          "status": "generated",
+          "meaning": "orange (colour)"
+        },
+        {
+          "id": "word-pink",
+          "status": "generated",
+          "meaning": "pink"
+        },
+        {
+          "id": "word-purple",
+          "status": "generated",
+          "meaning": "purple"
+        }
+      ]
+    },
+    {
+      "id": "times",
+      "note": "Thais count the hours in their own way, so learn each time as one phrase.",
+      "saidWordId": "word-seven-in-the-evening",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɔ"],
+      "words": [
+        {
+          "id": "word-seven-in-the-morning",
+          "status": "generated",
+          "meaning": "seven in the morning"
+        },
+        {
+          "id": "word-ten-in-the-morning",
+          "status": "generated",
+          "meaning": "ten in the morning"
+        },
+        {
+          "id": "word-noon",
+          "status": "generated",
+          "meaning": "noon"
+        },
+        {
+          "id": "word-one-in-the-afternoon",
+          "status": "generated",
+          "meaning": "one in the afternoon"
+        },
+        {
+          "id": "word-four-in-the-afternoon",
+          "status": "generated",
+          "meaning": "four in the afternoon"
+        },
+        {
+          "id": "word-seven-in-the-evening",
+          "status": "generated",
+          "meaning": "seven in the evening"
+        },
+        {
+          "id": "word-eight-in-the-evening",
+          "status": "generated",
+          "meaning": "eight in the evening"
+        },
+        {
+          "id": "word-half-past-eight-in-the-evening",
+          "status": "generated",
+          "meaning": "half past eight in the evening"
+        },
+        {
+          "id": "word-midnight",
+          "status": "generated",
+          "meaning": "midnight"
+        }
+      ]
+    },
+    {
+      "id": "days",
+      "note": "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt.",
+      "saidWordId": "word-today",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɔ"],
+      "words": [
+        {
+          "id": "word-monday",
+          "status": "generated",
+          "meaning": "Monday"
+        },
+        {
+          "id": "word-tuesday",
+          "status": "generated",
+          "meaning": "Tuesday"
+        },
+        {
+          "id": "word-wednesday",
+          "status": "generated",
+          "meaning": "Wednesday"
+        },
+        {
+          "id": "word-thursday",
+          "status": "generated",
+          "meaning": "Thursday"
+        },
+        {
+          "id": "word-friday",
+          "status": "generated",
+          "meaning": "Friday"
+        },
+        {
+          "id": "word-saturday",
+          "status": "generated",
+          "meaning": "Saturday"
+        },
+        {
+          "id": "word-sunday",
+          "status": "generated",
+          "meaning": "Sunday"
+        },
+        {
+          "id": "word-today",
+          "status": "generated",
+          "meaning": "today"
+        },
+        {
+          "id": "word-tomorrow",
+          "status": "generated",
+          "meaning": "tomorrow"
+        },
+        {
+          "id": "word-yesterday",
+          "status": "generated",
+          "meaning": "yesterday"
+        },
+        {
+          "id": "word-weekend",
+          "status": "generated",
+          "meaning": "weekend"
+        },
+        {
+          "id": "word-this-week",
+          "status": "generated",
+          "meaning": "this week"
+        },
+        {
+          "id": "word-next-week",
+          "status": "generated",
+          "meaning": "next week"
+        },
+        {
+          "id": "word-next-month",
+          "status": "generated",
+          "meaning": "next month"
+        }
+      ]
+    },
+    {
+      "id": "question-words",
+      "note": "The question word often stands at the end. After “how many”, add a counting word.",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ"],
+      "words": [
+        {
+          "id": "word-what",
+          "status": "generated",
+          "meaning": "what"
+        },
+        {
+          "id": "word-where",
+          "status": "generated",
+          "meaning": "where"
+        },
+        {
+          "id": "word-when",
+          "status": "generated",
+          "meaning": "when"
+        },
+        {
+          "id": "word-who",
+          "status": "generated",
+          "meaning": "who"
+        },
+        {
+          "id": "word-why-question",
+          "status": "generated",
+          "meaning": "why"
+        },
+        {
+          "id": "word-how",
+          "status": "generated",
+          "meaning": "how"
+        },
+        {
+          "id": "word-how-much",
+          "status": "generated",
+          "meaning": "how much"
+        },
+        {
+          "id": "word-how-many",
+          "status": "generated",
+          "meaning": "how many (before a counting word)"
+        },
+        {
+          "id": "word-which-one",
+          "status": "generated",
+          "meaning": "which one"
+        }
+      ]
+    },
+    {
+      "id": "joining-words",
+      "note": "Between two things, such as rice and egg, people usually say gàp.",
+      "saidWordId": "word-because",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɛ", "ɔ"],
+      "words": [
+        {
+          "id": "word-and",
+          "status": "generated",
+          "meaning": "and"
+        },
+        {
+          "id": "word-or",
+          "status": "generated",
+          "meaning": "or"
+        },
+        {
+          "id": "word-but",
+          "status": "generated",
+          "meaning": "but"
+        },
+        {
+          "id": "word-because",
+          "status": "generated",
+          "meaning": "because"
+        },
+        {
+          "id": "word-with-someone",
+          "status": "generated",
+          "meaning": "with; and (between two things)"
+        },
+        {
+          "id": "word-then-after-that",
+          "status": "generated",
+          "meaning": "and then; and also"
+        }
+      ]
+    },
+    {
+      "id": "useful-verbs",
+      "note": "Can goes after the verb: pûut dâai, can speak. Want to goes before it: yàak bpai, want to go.",
+      "saidWordId": "word-do-can",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɔ", "ə"],
+      "words": [
+        {
+          "id": "word-do-have",
+          "status": "generated",
+          "meaning": "have"
+        },
+        {
+          "id": "word-do-want",
+          "status": "generated",
+          "meaning": "want to"
+        },
+        {
+          "id": "word-do-take",
+          "status": "generated",
+          "meaning": "take, want (a thing)"
+        },
+        {
+          "id": "word-do-like",
+          "status": "generated",
+          "meaning": "like"
+        },
+        {
+          "id": "word-do-can",
+          "status": "generated",
+          "meaning": "can"
+        },
+        {
+          "id": "word-do-make",
+          "status": "generated",
+          "meaning": "do, make"
+        },
+        {
+          "id": "word-do-look",
+          "status": "generated",
+          "meaning": "look, watch"
+        },
+        {
+          "id": "word-do-live",
+          "status": "generated",
+          "meaning": "be at, live"
+        },
+        {
+          "id": "word-do-love",
+          "status": "generated",
+          "meaning": "love"
+        },
+        {
+          "id": "word-do-give",
+          "status": "generated",
+          "meaning": "give"
+        },
+        {
+          "id": "word-do-help",
+          "status": "generated",
+          "meaning": "help"
+        },
+        {
+          "id": "word-do-use",
+          "status": "generated",
+          "meaning": "use"
+        },
+        {
+          "id": "word-do-open",
+          "status": "generated",
+          "meaning": "open, turn on"
+        },
+        {
+          "id": "word-do-close",
+          "status": "generated",
+          "meaning": "close, turn off"
+        }
+      ]
+    },
+    {
+      "id": "everyday-actions",
+      "note": "A Thai verb never changes. For drinks, people often say gin too.",
+      "saidWordId": "word-do-walk",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɔ", "ə"],
+      "words": [
+        {
+          "id": "word-do-go",
+          "status": "generated",
+          "meaning": "go"
+        },
+        {
+          "id": "word-do-come",
+          "status": "generated",
+          "meaning": "come"
+        },
+        {
+          "id": "word-do-eat",
+          "status": "generated",
+          "meaning": "eat"
+        },
+        {
+          "id": "word-do-drink",
+          "status": "generated",
+          "meaning": "drink"
+        },
+        {
+          "id": "word-do-buy",
+          "status": "generated",
+          "meaning": "buy"
+        },
+        {
+          "id": "word-do-sit",
+          "status": "generated",
+          "meaning": "sit"
+        },
+        {
+          "id": "word-do-walk",
+          "status": "generated",
+          "meaning": "walk"
+        },
+        {
+          "id": "word-do-sleep",
+          "status": "generated",
+          "meaning": "sleep"
+        },
+        {
+          "id": "word-do-wake-up",
+          "status": "generated",
+          "meaning": "wake up"
+        },
+        {
+          "id": "word-do-work",
+          "status": "generated",
+          "meaning": "work"
+        },
+        {
+          "id": "word-do-wait",
+          "status": "generated",
+          "meaning": "wait"
+        }
+      ]
+    },
+    {
+      "id": "speaking-and-thinking",
+      "saidWordId": "word-do-forget",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɔ"],
+      "words": [
+        {
+          "id": "word-do-know",
+          "status": "generated",
+          "meaning": "know (a fact)"
+        },
+        {
+          "id": "word-do-speak",
+          "status": "generated",
+          "meaning": "speak"
+        },
+        {
+          "id": "word-do-think",
+          "status": "generated",
+          "meaning": "think"
+        },
+        {
+          "id": "word-do-understand",
+          "status": "generated",
+          "meaning": "understand"
+        },
+        {
+          "id": "word-do-remember",
+          "status": "generated",
+          "meaning": "remember"
+        },
+        {
+          "id": "word-do-forget",
+          "status": "generated",
+          "meaning": "forget"
+        },
+        {
+          "id": "word-do-ask",
+          "status": "generated",
+          "meaning": "ask"
+        },
+        {
+          "id": "word-do-answer",
+          "status": "generated",
+          "meaning": "answer"
+        },
+        {
+          "id": "word-do-tell",
+          "status": "generated",
+          "meaning": "tell"
+        },
+        {
+          "id": "word-do-listen",
+          "status": "generated",
+          "meaning": "listen"
+        },
+        {
+          "id": "word-do-read",
+          "status": "generated",
+          "meaning": "read"
+        },
+        {
+          "id": "word-do-write",
+          "status": "generated",
+          "meaning": "write"
+        }
+      ]
+    },
+    {
+      "id": "counting-words",
+      "note": "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets.",
+      "saidWordId": "word-count-bottles",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɛ"],
+      "words": [
+        {
+          "id": "word-count-people",
+          "status": "generated",
+          "meaning": "person (for counting)"
+        },
+        {
+          "id": "word-count-things",
+          "status": "generated",
+          "meaning": "thing (for counting)"
+        },
+        {
+          "id": "word-count-glasses",
+          "status": "generated",
+          "meaning": "glass (of a drink)"
+        },
+        {
+          "id": "word-count-bottles",
+          "status": "generated",
+          "meaning": "bottle (of a drink)"
+        },
+        {
+          "id": "word-count-plates",
+          "status": "generated",
+          "meaning": "plate (of food)"
+        },
+        {
+          "id": "word-count-tickets",
+          "status": "generated",
+          "meaning": "ticket or bag (for counting)"
+        },
+        {
+          "id": "word-count-pieces",
+          "status": "generated",
+          "meaning": "piece (of something cut)"
+        },
+        {
+          "id": "word-count-times",
+          "status": "generated",
+          "meaning": "time (once, twice)"
+        },
+        {
+          "id": "word-count-kilos",
+          "status": "generated",
+          "meaning": "kilo (of fruit)"
+        }
+      ]
+    },
+    {
+      "id": "transport-words",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɛ", "ɔ", "ə"],
+      "words": [
+        {
+          "id": "word-taxi",
+          "status": "generated",
+          "meaning": "taxi"
+        },
+        {
+          "id": "word-tuk-tuk",
+          "status": "generated",
+          "meaning": "tuk-tuk"
+        },
+        {
+          "id": "word-motorbike-taxi",
+          "status": "generated",
+          "meaning": "motorbike taxi"
+        },
+        {
+          "id": "word-songthaew",
+          "status": "generated",
+          "meaning": "shared pickup truck"
+        },
+        {
+          "id": "word-bus",
+          "status": "generated",
+          "meaning": "bus"
+        },
+        {
+          "id": "word-van",
+          "status": "generated",
+          "meaning": "van"
+        },
+        {
+          "id": "word-train",
+          "status": "generated",
+          "meaning": "train"
+        },
+        {
+          "id": "word-skytrain",
+          "status": "generated",
+          "meaning": "skytrain"
+        },
+        {
+          "id": "word-boat",
+          "status": "generated",
+          "meaning": "boat"
+        },
+        {
+          "id": "word-plane",
+          "status": "generated",
+          "meaning": "plane"
+        },
+        {
+          "id": "word-car",
+          "status": "generated",
+          "meaning": "car"
+        },
+        {
+          "id": "word-bicycle",
+          "status": "generated",
+          "meaning": "bicycle"
+        }
+      ]
+    },
+    {
+      "id": "places-in-town",
+      "saidWordId": "word-bus-stop",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɛ"],
+      "words": [
+        {
+          "id": "word-market",
+          "status": "generated",
+          "meaning": "market"
+        },
+        {
+          "id": "word-temple",
+          "status": "generated",
+          "meaning": "temple"
+        },
+        {
+          "id": "word-restaurant",
+          "status": "generated",
+          "meaning": "restaurant"
+        },
+        {
+          "id": "word-shop",
+          "status": "generated",
+          "meaning": "shop"
+        },
+        {
+          "id": "word-bank",
+          "status": "generated",
+          "meaning": "bank"
+        },
+        {
+          "id": "word-post-office",
+          "status": "generated",
+          "meaning": "post office"
+        },
+        {
+          "id": "word-school",
+          "status": "generated",
+          "meaning": "school"
+        },
+        {
+          "id": "word-hotel",
+          "status": "generated",
+          "meaning": "hotel"
+        },
+        {
+          "id": "word-airport",
+          "status": "generated",
+          "meaning": "airport"
+        },
+        {
+          "id": "word-train-station",
+          "status": "generated",
+          "meaning": "train station"
+        },
+        {
+          "id": "word-bus-stop",
+          "status": "generated",
+          "meaning": "bus stop"
+        },
+        {
+          "id": "word-beach",
+          "status": "generated",
+          "meaning": "beach"
+        },
+        {
+          "id": "word-pharmacy",
+          "status": "generated",
+          "meaning": "pharmacy"
+        },
+        {
+          "id": "word-hospital",
+          "status": "generated",
+          "meaning": "hospital"
+        },
+        {
+          "id": "word-police-station",
+          "status": "generated",
+          "meaning": "police station"
+        },
+        {
+          "id": "word-park",
+          "status": "generated",
+          "meaning": "park"
+        }
+      ]
+    },
+    {
+      "id": "where-things-are",
+      "saidWordId": "word-left-side",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɔ"],
+      "words": [
+        {
+          "id": "word-here",
+          "status": "generated",
+          "meaning": "here (this exact spot)"
+        },
+        {
+          "id": "word-over-there",
+          "status": "generated",
+          "meaning": "over there"
+        },
+        {
+          "id": "word-left-side",
+          "status": "generated",
+          "meaning": "left"
+        },
+        {
+          "id": "word-right-side",
+          "status": "generated",
+          "meaning": "right"
+        },
+        {
+          "id": "word-in-front",
+          "status": "generated",
+          "meaning": "in front; up ahead"
+        },
+        {
+          "id": "word-behind",
+          "status": "generated",
+          "meaning": "behind"
+        },
+        {
+          "id": "word-next-to",
+          "status": "generated",
+          "meaning": "next to"
+        },
+        {
+          "id": "word-opposite",
+          "status": "generated",
+          "meaning": "opposite"
+        },
+        {
+          "id": "word-inside",
+          "status": "generated",
+          "meaning": "inside"
+        },
+        {
+          "id": "word-outside",
+          "status": "generated",
+          "meaning": "outside"
+        },
+        {
+          "id": "word-upstairs",
+          "status": "generated",
+          "meaning": "above; upstairs"
+        },
+        {
+          "id": "word-downstairs",
+          "status": "generated",
+          "meaning": "below; downstairs"
+        }
+      ]
+    },
+    {
+      "id": "toiletries",
+      "saidWordId": "word-sunscreen",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɛ"],
+      "words": [
+        {
+          "id": "word-soap",
+          "status": "generated",
+          "meaning": "soap"
+        },
+        {
+          "id": "word-shampoo",
+          "status": "generated",
+          "meaning": "shampoo"
+        },
+        {
+          "id": "word-toothpaste",
+          "status": "generated",
+          "meaning": "toothpaste"
+        },
+        {
+          "id": "word-toothbrush",
+          "status": "generated",
+          "meaning": "toothbrush"
+        },
+        {
+          "id": "word-tissues",
+          "status": "generated",
+          "meaning": "tissues"
+        },
+        {
+          "id": "word-sunscreen",
+          "status": "generated",
+          "meaning": "sunscreen"
+        },
+        {
+          "id": "word-umbrella",
+          "status": "generated",
+          "meaning": "umbrella"
+        },
+        {
+          "id": "word-battery",
+          "status": "generated",
+          "meaning": "battery (such as AA)"
+        },
+        {
+          "id": "word-charger",
+          "status": "generated",
+          "meaning": "charger"
+        },
+        {
+          "id": "word-sim-card",
+          "status": "generated",
+          "meaning": "SIM card"
+        }
+      ]
+    },
+    {
+      "id": "size-weight-age-speed",
+      "note": "Say mâi in front to make the opposite: mâi yài, not big.",
+      "saidWordId": "word-big",
+      "hasPreviewAudio": true,
+      "specialLetters": [],
+      "words": [
+        {
+          "id": "word-big",
+          "status": "generated",
+          "meaning": "big"
+        },
+        {
+          "id": "word-small",
+          "status": "generated",
+          "meaning": "small"
+        },
+        {
+          "id": "word-long-length",
+          "status": "generated",
+          "meaning": "long"
+        },
+        {
+          "id": "word-short-length",
+          "status": "generated",
+          "meaning": "short (length, not height)"
+        },
+        {
+          "id": "word-heavy",
+          "status": "generated",
+          "meaning": "heavy"
+        },
+        {
+          "id": "word-light-weight",
+          "status": "generated",
+          "meaning": "light (not heavy)"
+        },
+        {
+          "id": "word-new",
+          "status": "generated",
+          "meaning": "new"
+        },
+        {
+          "id": "word-old-things",
+          "status": "generated",
+          "meaning": "old (things, not people)"
+        },
+        {
+          "id": "word-fast",
+          "status": "generated",
+          "meaning": "fast"
+        },
+        {
+          "id": "word-slow",
+          "status": "generated",
+          "meaning": "slow"
+        }
+      ]
+    },
+    {
+      "id": "good-bad-easy-difficult",
+      "note": "For something that is only a little bad, people say mâi-kɔ̂i dii, not very good.",
+      "saidWordId": "word-easy",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ə"],
+      "words": [
+        {
+          "id": "word-good",
+          "status": "generated",
+          "meaning": "good"
+        },
+        {
+          "id": "word-bad",
+          "status": "generated",
+          "meaning": "bad"
+        },
+        {
+          "id": "word-easy",
+          "status": "generated",
+          "meaning": "easy"
+        },
+        {
+          "id": "word-difficult",
+          "status": "generated",
+          "meaning": "difficult"
+        },
+        {
+          "id": "word-clean",
+          "status": "generated",
+          "meaning": "clean"
+        },
+        {
+          "id": "word-dirty",
+          "status": "generated",
+          "meaning": "dirty"
+        },
+        {
+          "id": "word-open-now",
+          "status": "generated",
+          "meaning": "open"
+        },
+        {
+          "id": "word-closed-now",
+          "status": "generated",
+          "meaning": "closed"
+        }
+      ]
+    },
+    {
+      "id": "in-your-room",
+      "saidWordId": "word-towel",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɛ", "ɔ"],
+      "words": [
+        {
+          "id": "word-bed",
+          "status": "generated",
+          "meaning": "bed"
+        },
+        {
+          "id": "word-pillow",
+          "status": "generated",
+          "meaning": "pillow"
+        },
+        {
+          "id": "word-towel",
+          "status": "generated",
+          "meaning": "towel"
+        },
+        {
+          "id": "word-table",
+          "status": "generated",
+          "meaning": "table"
+        },
+        {
+          "id": "word-chair",
+          "status": "generated",
+          "meaning": "chair"
+        },
+        {
+          "id": "word-door",
+          "status": "generated",
+          "meaning": "door"
+        },
+        {
+          "id": "word-window",
+          "status": "generated",
+          "meaning": "window"
+        },
+        {
+          "id": "word-lamp",
+          "status": "generated",
+          "meaning": "light (lamp)"
+        },
+        {
+          "id": "word-fan",
+          "status": "generated",
+          "meaning": "fan"
+        },
+        {
+          "id": "word-air-conditioner",
+          "status": "generated",
+          "meaning": "air conditioner"
+        },
+        {
+          "id": "word-fridge",
+          "status": "generated",
+          "meaning": "fridge"
+        },
+        {
+          "id": "word-key",
+          "status": "generated",
+          "meaning": "key"
+        }
+      ]
+    },
+    {
+      "id": "when-and-how-often",
+      "saidWordId": "word-not-yet-word",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɛ", "ɔ", "ə"],
+      "words": [
+        {
+          "id": "word-now",
+          "status": "generated",
+          "meaning": "now"
+        },
+        {
+          "id": "word-soon-word",
+          "status": "generated",
+          "meaning": "in a moment"
+        },
+        {
+          "id": "word-before-word",
+          "status": "generated",
+          "meaning": "before, first"
+        },
+        {
+          "id": "word-after-word",
+          "status": "generated",
+          "meaning": "after"
+        },
+        {
+          "id": "word-always",
+          "status": "generated",
+          "meaning": "always, all the time"
+        },
+        {
+          "id": "word-often",
+          "status": "generated",
+          "meaning": "often"
+        },
+        {
+          "id": "word-sometimes",
+          "status": "generated",
+          "meaning": "sometimes"
+        },
+        {
+          "id": "word-never",
+          "status": "generated",
+          "meaning": "never (up to now)"
+        },
+        {
+          "id": "word-again",
+          "status": "generated",
+          "meaning": "again, one more"
+        },
+        {
+          "id": "word-already-word",
+          "status": "generated",
+          "meaning": "already"
+        },
+        {
+          "id": "word-not-yet-word",
+          "status": "generated",
+          "meaning": "not yet"
+        }
+      ]
+    },
+    {
+      "id": "feelings",
+      "saidWordId": "word-sleepy",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ"],
+      "words": [
+        {
+          "id": "word-happy",
+          "status": "generated",
+          "meaning": "happy, glad"
+        },
+        {
+          "id": "word-sad",
+          "status": "generated",
+          "meaning": "sad"
+        },
+        {
+          "id": "word-tired",
+          "status": "generated",
+          "meaning": "tired"
+        },
+        {
+          "id": "word-sleepy",
+          "status": "generated",
+          "meaning": "sleepy"
+        },
+        {
+          "id": "word-bored",
+          "status": "generated",
+          "meaning": "bored"
+        },
+        {
+          "id": "word-angry",
+          "status": "generated",
+          "meaning": "angry"
+        },
+        {
+          "id": "word-afraid",
+          "status": "generated",
+          "meaning": "afraid"
+        },
+        {
+          "id": "word-worried",
+          "status": "generated",
+          "meaning": "worried (about a problem)"
+        },
+        {
+          "id": "word-excited",
+          "status": "generated",
+          "meaning": "excited, nervous"
+        },
+        {
+          "id": "word-hungry",
+          "status": "generated",
+          "meaning": "hungry"
+        },
+        {
+          "id": "word-thirsty",
+          "status": "generated",
+          "meaning": "thirsty"
+        },
+        {
+          "id": "word-full",
+          "status": "generated",
+          "meaning": "full (after eating)"
+        }
+      ]
+    },
+    {
+      "id": "free-time-activities",
+      "saidWordId": "word-cooking",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɔ"],
+      "words": [
+        {
+          "id": "word-cooking",
+          "status": "generated",
+          "meaning": "cook"
+        },
+        {
+          "id": "word-reading",
+          "status": "generated",
+          "meaning": "read"
+        },
+        {
+          "id": "word-swim",
+          "status": "generated",
+          "meaning": "swim"
+        },
+        {
+          "id": "word-run",
+          "status": "generated",
+          "meaning": "run"
+        },
+        {
+          "id": "word-football",
+          "status": "generated",
+          "meaning": "play football"
+        },
+        {
+          "id": "word-watching-films",
+          "status": "generated",
+          "meaning": "watch a film"
+        },
+        {
+          "id": "word-listening-to-music",
+          "status": "generated",
+          "meaning": "listen to music"
+        },
+        {
+          "id": "word-taking-photos",
+          "status": "generated",
+          "meaning": "take photos"
+        },
+        {
+          "id": "word-travel",
+          "status": "generated",
+          "meaning": "go out, go on a trip"
+        },
+        {
+          "id": "word-sing",
+          "status": "generated",
+          "meaning": "sing"
+        },
+        {
+          "id": "word-yoga",
+          "status": "generated",
+          "meaning": "do yoga"
+        }
+      ]
+    },
+    {
+      "id": "i-you-we",
+      "note": "Thai often leaves out “I” and “you”. Not sure of an adult's age? Say pîi, not bpâa or lung.",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɔ"],
+      "words": [
+        {
+          "id": "word-i",
+          "status": "generated",
+          "meaning": "I"
+        },
+        {
+          "id": "word-we",
+          "status": "generated",
+          "meaning": "we"
+        },
+        {
+          "id": "word-you-older",
+          "status": "generated",
+          "meaning": "you (to somebody a little older)"
+        },
+        {
+          "id": "word-you-younger",
+          "status": "generated",
+          "meaning": "you (to somebody younger)"
+        },
+        {
+          "id": "word-you-older-man",
+          "status": "generated",
+          "meaning": "you (to a man about your parents' age)"
+        },
+        {
+          "id": "word-you-older-woman",
+          "status": "generated",
+          "meaning": "you (to a woman about your parents' age)"
+        },
+        {
+          "id": "word-he-she-they",
+          "status": "generated",
+          "meaning": "he, she, they"
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "note": "You will often hear fà-ràng for a Westerner. It is casual, and usually not meant to be rude.",
+      "saidWordId": "word-friend",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ"],
+      "words": [
+        {
+          "id": "word-friend",
+          "status": "generated",
+          "meaning": "friend"
+        },
+        {
+          "id": "word-man",
+          "status": "generated",
+          "meaning": "man"
+        },
+        {
+          "id": "word-woman",
+          "status": "generated",
+          "meaning": "woman"
+        },
+        {
+          "id": "word-child-young-person",
+          "status": "generated",
+          "meaning": "child"
+        },
+        {
+          "id": "word-foreigner",
+          "status": "generated",
+          "meaning": "foreigner"
+        },
+        {
+          "id": "word-neighbour",
+          "status": "generated",
+          "meaning": "neighbour"
+        },
+        {
+          "id": "word-boss",
+          "status": "generated",
+          "meaning": "boss"
+        },
+        {
+          "id": "word-everyone",
+          "status": "generated",
+          "meaning": "everyone"
+        }
+      ]
+    },
+    {
+      "id": "animals",
+      "note": "To count animals, say the animal, the number, then dtua. Two dogs are mǎa sɔ̌ɔng dtua.",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɛ"],
+      "words": [
+        {
+          "id": "word-dog",
+          "status": "generated",
+          "meaning": "dog"
+        },
+        {
+          "id": "word-cat",
+          "status": "generated",
+          "meaning": "cat"
+        },
+        {
+          "id": "word-mosquito",
+          "status": "generated",
+          "meaning": "mosquito"
+        },
+        {
+          "id": "word-ant",
+          "status": "generated",
+          "meaning": "ant"
+        },
+        {
+          "id": "word-cockroach",
+          "status": "generated",
+          "meaning": "cockroach"
+        },
+        {
+          "id": "word-gecko",
+          "status": "generated",
+          "meaning": "gecko (a small one on the wall)"
+        },
+        {
+          "id": "word-snake",
+          "status": "generated",
+          "meaning": "snake"
+        },
+        {
+          "id": "word-monkey",
+          "status": "generated",
+          "meaning": "monkey"
+        },
+        {
+          "id": "word-elephant",
+          "status": "generated",
+          "meaning": "elephant"
+        }
+      ]
+    },
+    {
+      "id": "weather-and-nature",
+      "note": "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao.",
+      "saidWordId": "word-rain",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɛ", "ɔ"],
+      "words": [
+        {
+          "id": "word-hot-weather",
+          "status": "generated",
+          "meaning": "hot"
+        },
+        {
+          "id": "word-cold-weather",
+          "status": "generated",
+          "meaning": "cold (weather)"
+        },
+        {
+          "id": "word-rain",
+          "status": "generated",
+          "meaning": "rain"
+        },
+        {
+          "id": "word-sun",
+          "status": "generated",
+          "meaning": "sun"
+        },
+        {
+          "id": "word-wind",
+          "status": "generated",
+          "meaning": "wind"
+        },
+        {
+          "id": "word-sea",
+          "status": "generated",
+          "meaning": "sea"
+        },
+        {
+          "id": "word-tree",
+          "status": "generated",
+          "meaning": "tree"
+        },
+        {
+          "id": "word-island",
+          "status": "generated",
+          "meaning": "island"
+        },
+        {
+          "id": "word-mountain",
+          "status": "generated",
+          "meaning": "mountain"
+        },
+        {
+          "id": "word-river",
+          "status": "generated",
+          "meaning": "river"
+        },
+        {
+          "id": "word-waterfall",
+          "status": "generated",
+          "meaning": "waterfall"
+        },
+        {
+          "id": "word-flower",
+          "status": "generated",
+          "meaning": "flower"
+        }
+      ]
+    },
+    {
+      "id": "clothes",
+      "saidWordId": "word-shirt",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɛ", "ɔ"],
+      "words": [
+        {
+          "id": "word-shirt",
+          "status": "generated",
+          "meaning": "shirt"
+        },
+        {
+          "id": "word-trousers",
+          "status": "generated",
+          "meaning": "trousers"
+        },
+        {
+          "id": "word-skirt",
+          "status": "generated",
+          "meaning": "skirt"
+        },
+        {
+          "id": "word-dress",
+          "status": "generated",
+          "meaning": "dress"
+        },
+        {
+          "id": "word-shoes",
+          "status": "generated",
+          "meaning": "shoes"
+        },
+        {
+          "id": "word-sandals",
+          "status": "generated",
+          "meaning": "sandals"
+        },
+        {
+          "id": "word-hat",
+          "status": "generated",
+          "meaning": "hat"
+        },
+        {
+          "id": "word-bag-to-carry",
+          "status": "generated",
+          "meaning": "bag"
+        },
+        {
+          "id": "word-belt",
+          "status": "generated",
+          "meaning": "belt"
+        },
+        {
+          "id": "word-swimsuit",
+          "status": "generated",
+          "meaning": "swimsuit"
+        }
+      ]
+    },
+    {
+      "id": "tastes",
+      "note": "Delicious is always praise. To the cook, some of the others can sound like a complaint.",
+      "saidWordId": "word-spicy",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɔ"],
+      "words": [
+        {
+          "id": "word-spicy",
+          "status": "generated",
+          "meaning": "spicy"
+        },
+        {
+          "id": "word-sweet",
+          "status": "generated",
+          "meaning": "sweet"
+        },
+        {
+          "id": "word-sour",
+          "status": "generated",
+          "meaning": "sour"
+        },
+        {
+          "id": "word-salty",
+          "status": "generated",
+          "meaning": "salty"
+        },
+        {
+          "id": "word-bitter",
+          "status": "generated",
+          "meaning": "bitter"
+        },
+        {
+          "id": "word-bland",
+          "status": "generated",
+          "meaning": "bland"
+        },
+        {
+          "id": "word-oily",
+          "status": "generated",
+          "meaning": "oily, rich"
+        },
+        {
+          "id": "word-tasty",
+          "status": "generated",
+          "meaning": "delicious"
+        }
+      ]
+    },
+    {
+      "id": "thai-dishes",
+      "saidWordId": "word-pad-thai",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɛ", "ɔ"],
+      "words": [
+        {
+          "id": "word-pad-thai",
+          "status": "generated",
+          "meaning": "pad thai"
+        },
+        {
+          "id": "word-papaya-salad",
+          "status": "generated",
+          "meaning": "papaya salad"
+        },
+        {
+          "id": "word-green-curry",
+          "status": "generated",
+          "meaning": "green curry"
+        },
+        {
+          "id": "word-tom-yum",
+          "status": "generated",
+          "meaning": "tom yum"
+        },
+        {
+          "id": "word-fried-rice",
+          "status": "generated",
+          "meaning": "fried rice"
+        },
+        {
+          "id": "word-khao-soi",
+          "status": "generated",
+          "meaning": "khao soi"
+        },
+        {
+          "id": "word-massaman-curry",
+          "status": "generated",
+          "meaning": "massaman curry"
+        },
+        {
+          "id": "word-grilled-chicken",
+          "status": "generated",
+          "meaning": "grilled chicken"
+        },
+        {
+          "id": "word-omelette",
+          "status": "generated",
+          "meaning": "omelette"
+        },
+        {
+          "id": "word-mango-sticky-rice",
+          "status": "generated",
+          "meaning": "mango sticky rice"
+        },
+        {
+          "id": "word-satay",
+          "status": "generated",
+          "meaning": "satay"
+        }
+      ]
+    },
+    {
+      "id": "on-the-table",
+      "note": "People eat rice with a spoon and a fork. A large bowl for noodles is chaam.",
+      "saidWordId": "word-ice",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɛ", "ɔ"],
+      "words": [
+        {
+          "id": "word-spoon",
+          "status": "generated",
+          "meaning": "spoon"
+        },
+        {
+          "id": "word-fork",
+          "status": "generated",
+          "meaning": "fork"
+        },
+        {
+          "id": "word-chopsticks",
+          "status": "generated",
+          "meaning": "chopsticks"
+        },
+        {
+          "id": "word-knife",
+          "status": "generated",
+          "meaning": "knife"
+        },
+        {
+          "id": "word-bowl",
+          "status": "generated",
+          "meaning": "small bowl"
+        },
+        {
+          "id": "word-straw",
+          "status": "generated",
+          "meaning": "straw"
+        },
+        {
+          "id": "word-fish-sauce",
+          "status": "generated",
+          "meaning": "fish sauce"
+        },
+        {
+          "id": "word-ice",
+          "status": "generated",
+          "meaning": "ice"
+        }
+      ]
+    },
+    {
+      "id": "jobs",
+      "note": "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi.",
+      "saidWordId": "word-teacher",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɛ", "ɔ", "ə"],
+      "words": [
+        {
+          "id": "word-teacher",
+          "status": "generated",
+          "meaning": "teacher"
+        },
+        {
+          "id": "word-student",
+          "status": "generated",
+          "meaning": "student (at a university)"
+        },
+        {
+          "id": "word-doctor",
+          "status": "generated",
+          "meaning": "doctor"
+        },
+        {
+          "id": "word-nurse",
+          "status": "generated",
+          "meaning": "nurse"
+        },
+        {
+          "id": "word-engineer",
+          "status": "generated",
+          "meaning": "engineer"
+        },
+        {
+          "id": "word-programmer",
+          "status": "generated",
+          "meaning": "programmer"
+        },
+        {
+          "id": "word-designer",
+          "status": "generated",
+          "meaning": "designer"
+        },
+        {
+          "id": "word-job-cook",
+          "status": "generated",
+          "meaning": "cook (in a restaurant)"
+        },
+        {
+          "id": "word-driver",
+          "status": "generated",
+          "meaning": "driver"
+        },
+        {
+          "id": "word-photographer",
+          "status": "generated",
+          "meaning": "photographer"
+        },
+        {
+          "id": "word-company-employee",
+          "status": "generated",
+          "meaning": "company employee"
+        },
+        {
+          "id": "word-business-owner",
+          "status": "generated",
+          "meaning": "business owner"
+        }
+      ]
+    },
+    {
+      "id": "minutes-hours-years",
+      "saidWordId": "word-week",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɔ"],
+      "words": [
+        {
+          "id": "word-minute",
+          "status": "generated",
+          "meaning": "minute"
+        },
+        {
+          "id": "word-hour",
+          "status": "generated",
+          "meaning": "hour (how long)"
+        },
+        {
+          "id": "word-day",
+          "status": "generated",
+          "meaning": "day"
+        },
+        {
+          "id": "word-week",
+          "status": "generated",
+          "meaning": "week"
+        },
+        {
+          "id": "word-month",
+          "status": "generated",
+          "meaning": "month"
+        },
+        {
+          "id": "word-year",
+          "status": "generated",
+          "meaning": "year"
+        },
+        {
+          "id": "word-morning",
+          "status": "generated",
+          "meaning": "morning"
+        },
+        {
+          "id": "word-evening",
+          "status": "generated",
+          "meaning": "early evening"
+        },
+        {
+          "id": "word-night",
+          "status": "generated",
+          "meaning": "night (when it is dark)"
+        },
+        {
+          "id": "word-every-day",
+          "status": "generated",
+          "meaning": "every day"
+        }
+      ]
+    },
+    {
+      "id": "more-everyday-verbs",
+      "saidWordId": "word-do-meet",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɔ", "ə"],
+      "words": [
+        {
+          "id": "word-do-meet",
+          "status": "generated",
+          "meaning": "meet"
+        },
+        {
+          "id": "word-do-send",
+          "status": "generated",
+          "meaning": "send"
+        },
+        {
+          "id": "word-do-try",
+          "status": "generated",
+          "meaning": "try (to see how it is)"
+        },
+        {
+          "id": "word-do-teach",
+          "status": "generated",
+          "meaning": "teach"
+        },
+        {
+          "id": "word-do-start",
+          "status": "generated",
+          "meaning": "start"
+        },
+        {
+          "id": "word-do-stop",
+          "status": "generated",
+          "meaning": "stop (doing something)"
+        },
+        {
+          "id": "word-do-play",
+          "status": "generated",
+          "meaning": "play"
+        },
+        {
+          "id": "word-do-wash",
+          "status": "generated",
+          "meaning": "wash (hands, dishes)"
+        }
+      ]
+    },
+    {
+      "id": "opposites",
+      "note": "Listen for the tone: glâi, near, goes up a little, then falls; glai, far, stays level.",
+      "saidWordId": "word-is-expensive",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɛ", "ɔ"],
+      "words": [
+        {
+          "id": "word-is-near",
+          "status": "generated",
+          "meaning": "near"
+        },
+        {
+          "id": "word-is-far",
+          "status": "generated",
+          "meaning": "far"
+        },
+        {
+          "id": "word-is-cheap",
+          "status": "generated",
+          "meaning": "cheap"
+        },
+        {
+          "id": "word-is-expensive",
+          "status": "generated",
+          "meaning": "expensive"
+        },
+        {
+          "id": "word-is-quiet",
+          "status": "generated",
+          "meaning": "quiet"
+        },
+        {
+          "id": "word-is-noisy",
+          "status": "generated",
+          "meaning": "noisy"
+        },
+        {
+          "id": "word-is-the-same",
+          "status": "generated",
+          "meaning": "the same (as each other)"
+        },
+        {
+          "id": "word-is-different",
+          "status": "generated",
+          "meaning": "different (from each other)"
+        },
+        {
+          "id": "word-is-strong",
+          "status": "generated",
+          "meaning": "strong; healthy (a person)"
+        },
+        {
+          "id": "word-is-weak",
+          "status": "generated",
+          "meaning": "weak; frail (a person)"
+        }
+      ]
+    },
+    {
+      "id": "fried-grilled-boiled",
+      "saidWordId": "word-chili",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɔ"],
+      "words": [
+        {
+          "id": "word-deep-fried",
+          "status": "generated",
+          "meaning": "deep-fried"
+        },
+        {
+          "id": "word-stir-fried",
+          "status": "generated",
+          "meaning": "stir-fried"
+        },
+        {
+          "id": "word-grilled",
+          "status": "generated",
+          "meaning": "grilled"
+        },
+        {
+          "id": "word-boiled",
+          "status": "generated",
+          "meaning": "boiled"
+        },
+        {
+          "id": "word-garlic",
+          "status": "generated",
+          "meaning": "garlic"
+        },
+        {
+          "id": "word-chili",
+          "status": "generated",
+          "meaning": "chili"
+        },
+        {
+          "id": "word-lime",
+          "status": "generated",
+          "meaning": "lime"
+        },
+        {
+          "id": "word-tofu",
+          "status": "generated",
+          "meaning": "tofu"
+        },
+        {
+          "id": "word-mushroom",
+          "status": "generated",
+          "meaning": "mushroom"
+        },
+        {
+          "id": "word-soup",
+          "status": "generated",
+          "meaning": "soup (Western style)"
+        }
+      ]
+    }
+  ],
+  "dishes": [
+    {
+      "packId": "thin-slice",
+      "slug": "pad-kra-pao",
+      "status": "generated",
+      "name": "Pad kra pao",
+      "kind": "rice",
+      "description": "Stir-fried with chili and holy basil, on rice, usually with minced pork"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "khao-man-gai",
+      "status": "generated",
+      "name": "Khao man gai",
+      "kind": "rice",
+      "description": "Poached chicken on rice cooked in chicken fat"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "khao-pad",
+      "status": "generated",
+      "name": "Khao pad",
+      "kind": "rice",
+      "description": "Fried rice with pork and egg"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "khao-kha-moo",
+      "status": "generated",
+      "name": "Khao kha moo",
+      "kind": "rice",
+      "description": "Stewed pork leg on rice"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "khao-mok-gai",
+      "status": "generated",
+      "name": "Khao mok gai",
+      "kind": "rice",
+      "description": "Spiced yellow rice with chicken"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "khao-kai-jiao",
+      "status": "generated",
+      "name": "Khao kai jiao",
+      "kind": "rice",
+      "description": "Crispy Thai omelette of beaten egg, on rice"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "joke",
+      "status": "generated",
+      "name": "Jok",
+      "kind": "rice",
+      "description": "Rice porridge with minced pork"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "pad-thai",
+      "status": "generated",
+      "name": "Pad Thai",
+      "kind": "noodles",
+      "description": "Stir-fried rice noodles with shrimp, egg, tofu and peanuts"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "khao-soi",
+      "status": "generated",
+      "name": "Khao soi",
+      "kind": "noodles",
+      "description": "Northern coconut curry soup with egg noodles and chicken"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "boat-noodles",
+      "status": "generated",
+      "name": "Boat noodles",
+      "kind": "noodles",
+      "description": "Noodle soup with pork in a dark, spiced broth, usually with pork balls and thickened with blood"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "pad-see-ew",
+      "status": "generated",
+      "name": "Pad see ew",
+      "kind": "noodles",
+      "description": "Wide noodles stir-fried with dark soy sauce, pork and egg"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "tom-yum-noodles",
+      "status": "generated",
+      "name": "Tom yum noodles",
+      "kind": "noodles",
+      "description": "Hot, sour soup with pork and peanuts"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "rad-na",
+      "status": "generated",
+      "name": "Rad na",
+      "kind": "noodles",
+      "description": "Wide noodles in thick gravy with pork"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "tom-yum-goong",
+      "status": "generated",
+      "name": "Tom yum goong",
+      "kind": "curries-soups",
+      "description": "Hot and sour soup with shrimp"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "green-curry",
+      "status": "generated",
+      "name": "Green curry",
+      "kind": "curries-soups",
+      "description": "Green coconut curry with chicken"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "massaman-curry",
+      "status": "generated",
+      "name": "Massaman curry",
+      "kind": "curries-soups",
+      "description": "Rich coconut curry with chicken and peanuts"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "tom-kha-gai",
+      "status": "generated",
+      "name": "Tom kha gai",
+      "kind": "curries-soups",
+      "description": "Coconut soup with chicken and galangal"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "panang-curry",
+      "status": "generated",
+      "name": "Panang curry",
+      "kind": "curries-soups",
+      "description": "Thick, creamy coconut curry with pork"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "som-tam",
+      "status": "generated",
+      "name": "Som tam",
+      "kind": "grilled-salads",
+      "description": "Sweet, sour and spicy green papaya salad with dried shrimp and peanuts"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "moo-ping",
+      "status": "generated",
+      "name": "Moo ping",
+      "kind": "grilled-salads",
+      "description": "Grilled pork skewers, five sticks"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "gai-yang",
+      "status": "generated",
+      "name": "Gai yang",
+      "kind": "grilled-salads",
+      "description": "Grilled chicken"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "larb-moo",
+      "status": "generated",
+      "name": "Larb moo",
+      "kind": "grilled-salads",
+      "description": "Spicy minced pork salad from Isan"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "nam-tok-moo",
+      "status": "generated",
+      "name": "Nam tok moo",
+      "kind": "grilled-salads",
+      "description": "Spicy grilled pork salad from Isan"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "sai-krok-isan",
+      "status": "generated",
+      "name": "Sai krok Isan",
+      "kind": "grilled-salads",
+      "description": "Sour, fermented sausage from Isan, usually pork"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "hoi-tod",
+      "status": "generated",
+      "name": "Hoi tod",
+      "kind": "grilled-salads",
+      "description": "Crispy pan-fried batter with mussels and egg"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "pad-pak-boong",
+      "status": "generated",
+      "name": "Pad pak boong",
+      "kind": "vegetables-sides",
+      "description": "Morning glory, a leafy green vegetable, stir-fried with garlic and chili in a savoury sauce"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "kana-moo-krob",
+      "status": "generated",
+      "name": "Kana moo krob",
+      "kind": "vegetables-sides",
+      "description": "Chinese kale stir-fried with crispy pork, garlic and chili"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "sticky-rice",
+      "status": "generated",
+      "name": "Sticky rice",
+      "kind": "vegetables-sides",
+      "description": "Plain sticky rice, one small pack"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "mango-sticky-rice",
+      "status": "generated",
+      "name": "Mango sticky rice",
+      "kind": "sweets",
+      "description": "Ripe mango with sweet sticky rice, coconut cream and crisp mung beans"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "thai-iced-tea",
+      "status": "generated",
+      "name": "Thai iced tea",
+      "kind": "drinks",
+      "description": "Iced milk tea, sweet and orange in colour"
+    },
+    {
+      "packId": "thin-slice",
+      "slug": "mango-smoothie",
+      "status": "generated",
+      "name": "Mango smoothie",
+      "kind": "drinks",
+      "description": "Cold, sweet drink of ripe mango blended with ice"
+    }
+  ]
+}

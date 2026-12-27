@@ -4,17 +4,21 @@ import { useEffect, useLayoutEffect, useMemo } from "react";
 import { useAccess } from "../billing/access-store.ts";
 import { useListAccess, useTopicAccess } from "../billing/last-access.ts";
 import { hasAnswers } from "../features/answer-drill/met-phrases.ts";
-import { useLearnerVoice, useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
+import { AskPoliteWord } from "../features/learner/ask-polite-word.tsx";
+import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
 import type { RowCard } from "../features/phrases/phrase-row.tsx";
 import { usePhraseCards } from "../features/phrases/use-phrase-cards.ts";
 import { useSavedRows } from "../features/saved/use-saved.tsx";
 import { pricesTopic } from "../features/price-drill/prices-words.ts";
+import { useEmergencyClips } from "../features/topics/use-emergency-clips.ts";
+import { emergencyPhrases } from "../features/topics/emergency.ts";
 import { packCard, unpackCard } from "../features/topics/packed-cards.ts";
 import { usePlaces } from "../features/topics/places.ts";
 import { loadTopicCards, phraseIds } from "../features/topics/topic-cards.ts";
 import { TopicScreen } from "../features/topics/topic-screen.tsx";
 import { phrasesOf } from "../features/topics/topic-words.ts";
 import { TopicsDesktop } from "../features/topics/topics-desktop.tsx";
+import { useFoundWordsSource } from "../features/words/use-found-words-source.ts";
 import { ByWidth } from "../stage/by-width.tsx";
 import { pageTitle } from "../lib/page-title.ts";
 
@@ -31,10 +35,17 @@ export const Route = createFileRoute("/topics/$id")({
 
 function TopicPage() {
   const { stage } = Route.useRouteContext();
+  useEmergencyClips(Route.useParams().id);
   useEffect(() => {
-    stage.findText = "";
+    stage.findText.words = "";
+    stage.findText.phrases = "";
   }, [stage]);
-  return <ByWidth phone={<TopicOnPhone />} desktop={<TopicOnDesktop />} />;
+  return (
+    <>
+      <AskPoliteWord />
+      <ByWidth phone={<TopicOnPhone />} desktop={<TopicOnDesktop />} />
+    </>
+  );
 }
 
 function useTopic() {
@@ -68,13 +79,19 @@ function TopicOnPhone() {
   } = Route.useRouteContext();
   const access = useAccess(store);
   const loads = topic.access === "pass" && phraseGate(topic, access) === "open";
-  const loaded = usePhraseCards(content, loads ? phraseIds(topic) : [], clock);
+  const emergency = emergencyPhrases(topic, content.phrases);
+  const loaded = usePhraseCards(
+    content,
+    [...emergency.map(({ id }) => id), ...(loads ? phraseIds(topic) : [])],
+    clock,
+  );
   useLayoutEffect(() => listScroll.follow(phrasesOf(topic.id)), [listScroll, topic.id]);
   return (
     <TopicScreen
       key={topic.id}
       topic={topic}
       topics={content.topics}
+      emergency={emergency}
       sets={content.wordSets.filter(({ topicId }) => topicId === topic.id)}
       hasPrices={topic.id === pricesTopic && content.priceCount > 0}
       cardOf={(id) => cards.find((card) => card.id === id) ?? loaded.cardOf(id)}
@@ -107,7 +124,7 @@ function TopicOnDesktop() {
     stage,
   } = Route.useRouteContext();
   const access = useAccess(store);
-  const { voice, choose } = useLearnerVoiceChoice(db);
+  const voice = useLearnerVoice(db);
   const best = topic.bestKnown.id;
   const loads = topic.access === "pass" && phraseGate(topic, access) === "open";
   const loaded = usePhraseCards(content, loads ? [best] : [], clock);
@@ -115,6 +132,8 @@ function TopicOnDesktop() {
     <TopicsDesktop
       topics={content.topics}
       topic={topic}
+      source={useFoundWordsSource()}
+      emergency={emergencyPhrases(topic, content.phrases)}
       sets={content.wordSets}
       hasPrices={content.priceCount > 0}
       hasAnswers={hasAnswers(content.phrases)}
@@ -127,7 +146,6 @@ function TopicOnDesktop() {
       places={usePlaces(places)}
       audio={audio}
       voice={voice}
-      onVoiceChange={choose}
       onStart={places.start}
       memory={stage}
       focusReturn={focusReturn}

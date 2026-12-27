@@ -1,7 +1,7 @@
 import type { Syllable } from "@streetthai/content";
 import { lineJoinGap, toneStrokePath, toneStrokePoint } from "@streetthai/ui";
 import type { CSSProperties } from "react";
-import { LineHyphen, toneText } from "../../components/tone-syllables.tsx";
+import { LineHyphen, strokeAhead, toneText } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { BallRide } from "../../ride/use-ball-ride.ts";
 
@@ -62,7 +62,7 @@ export function LandingWord({
             <path
               d={toneStrokePath(tone)}
               vectorEffect="non-scaling-stroke"
-              className={cn(filling && "opacity-75 dark:opacity-56")}
+              className={cn(filling && strokeAhead)}
             />
             {ride !== undefined && (
               <path

@@ -3,14 +3,17 @@ import {
   createContentCatalog,
   libraryFrom,
   moreConversationCountries,
+  moreConversationOccupations,
   parseStudioPack,
 } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import fixture from "../../../src/content/fixtures/first-conversation.json";
+import { jobCatalog } from "./conversation-library.ts";
 import { afterEach, expect, test } from "vitest";
 import { noChoices } from "../src/features/conversation/conversation-places.ts";
 import { saidIds } from "../src/features/conversation/conversation-steps.ts";
 import { createMetDaysStore, metDaysKey } from "../src/features/old-lines/met-days.ts";
+import { offerFrom, offerToday } from "../src/features/old-lines/offer.ts";
 import { oldLines, type OldLinesQuestion } from "../src/features/old-lines/old-lines.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 
@@ -45,7 +48,10 @@ test("nothing comes back on the first day, and everything of it does on the next
   expect(phone.ask()).toEqual({ due: [], heardToday: 0, daysAway: undefined });
   phone.sleepOver();
   expect(phone.due()).toEqual([a, b, c, d]);
-  expect(phone.ask().due[0]?.lastMet).toBe("yesterday");
+  expect(phone.ask().due[0]).toMatchObject({
+    lastMet: "yesterday",
+    met: { days: 1, last: "2026-01-05" },
+  });
   expect(phone.ask().daysAway).toBe(1);
 });
 
@@ -173,8 +179,129 @@ test("a Learner who has only done the talk gets the own lines back, the country 
     kind: "word",
     id: "from-canada",
     topicId: "introducing-yourself",
+    isConversation: true,
     lastMet: "yesterday",
+    met: { days: 1, last: "2026-01-05" },
   });
+});
+
+test("one that came back and has rested opens the day, and those that never came back get the other places", () => {
+  const phone = device();
+  const [one, two, three] = [free.slice(0, 5), free.slice(5, 10), free.slice(10, 15)];
+  phone.meet(...one);
+  phone.sleepOver();
+  expect(phone.offered()).toEqual(one);
+  phone.hear(...one);
+  phone.meet(...two);
+  phone.sleepOver();
+  expect(phone.offered(), "one night is no rest for those that came back").toEqual(two);
+  phone.hear(...two);
+  phone.meet(...three);
+  phone.sleepOver();
+  expect(phone.offered()).toEqual([one[0], ...three]);
+});
+
+test("lines of a conversation come before the others, also those from yesterday", () => {
+  const phone = device();
+  phone.meet("how-much", "check-bill", "no-thank-you", "yes-please", "sorry", "bottle-of-water");
+  phone.sleepOver();
+  phone.meet("hows-it-going", "im-good", "whats-your-name");
+  phone.sleepOver();
+  expect(phone.offered()).toEqual([
+    "hows-it-going",
+    "im-good",
+    "whats-your-name",
+    "how-much",
+    "check-bill",
+    "no-thank-you",
+  ]);
+});
+
+test("in a week of one Scene a day, every phrase of the first six days comes back", () => {
+  expect(neverBack(daysTo(7), talk)).toEqual([]);
+});
+
+test("without the talk from memory the second day has five, so one phrase waits longer, and none of a conversation", () => {
+  const waiting = neverBack(daysTo(7), []);
+  expect(waiting).toHaveLength(1);
+  const topics = content.phrases.filter(({ id }) => waiting.includes(id));
+  expect(topics.map(({ topicId }) => topicId)).not.toContain(conversationTopic);
+});
+
+test("after two weeks every free phrase but one has come back", () => {
+  expect(neverBack(daysTo(14), talk).length).toBeLessThanOrEqual(1);
+});
+
+test.each([7, 14])(
+  "who skips days 3 and 4 has at most three that never came back by day %i",
+  (last) => {
+    const days = daysTo(last).filter((day) => day !== 3 && day !== 4);
+    expect(neverBack(days, talk).length).toBeLessThanOrEqual(3);
+  },
+);
+
+test("somebody who has learned less gets less, and none comes twice on a day", () => {
+  const phone = device();
+  expect(phone.offered()).toEqual([]);
+  phone.sleepOver();
+  phone.meet(a, b);
+  phone.sleepOver();
+  expect(phone.offered()).toEqual([a, b]);
+  phone.hear(a, b);
+  phone.sleepOver();
+  expect(phone.offered()).toEqual([]);
+});
+
+test("they stay the same all day, also when one of them was heard and the app opens again", () => {
+  const phone = device();
+  phone.meet(...free.slice(0, 9));
+  phone.sleepOver();
+  expect(phone.offered()).toEqual(free.slice(0, 6));
+  phone.hear(b);
+  phone.restart();
+  expect(phone.offered()).toEqual(free.slice(0, 6));
+});
+
+test("two that the Learner did not remember open the next day and a third ends it, until they are heard again", () => {
+  const phone = device();
+  phone.meet(a, b, c, d, e);
+  phone.sleepOver();
+  phone.hear(a, b, c, d, e);
+  for (const id of [c, d, e]) phone.metDays.miss(id, true);
+  phone.metDays.miss(d, false);
+  phone.metDays.miss(a, true);
+  phone.meet(...free.slice(5, 10));
+  phone.restart();
+  phone.sleepOver();
+  expect(phone.offered()).toEqual([a, c, free[5], free[6], e, free[7]]);
+  phone.hear(a);
+  expect([...phone.metDays.missed()]).toEqual([c, e]);
+});
+
+test("somebody who forgets every second one sees each of them again the next day", () => {
+  const phone = device();
+  let count = 0;
+  let forgotten: string[] = [];
+  for (let day = 0; day < 12; day += 1) {
+    const old = phone.offered();
+    expect(old).toEqual(expect.arrayContaining(forgotten));
+    phone.hear(...old);
+    forgotten = old.filter(() => (count += 1) % 2 === 0);
+    for (const id of forgotten) phone.metDays.miss(id, true);
+    phone.meet(...free.slice(day * 5, day * 5 + 5));
+    phone.sleepOver();
+  }
+  expect(count).toBeGreaterThan(50);
+});
+
+test("after a week away the old ones are there, as many as on any day", () => {
+  const phone = device();
+  phone.meet(...free.slice(0, 5));
+  phone.sleepOver();
+  phone.hear(...free.slice(0, 5));
+  phone.meet(...free.slice(5, 10));
+  phone.sleepOver(8);
+  expect(phone.offered()).toEqual([free[0], ...free.slice(5, 10)]);
 });
 
 test.each(moreConversationCountries)(
@@ -189,6 +316,17 @@ test.each(moreConversationCountries)(
     expect(topic?.words.map(({ id }) => id)).toContain(country);
   },
 );
+
+test.each(moreConversationOccupations)('"%s" from "Another job" comes back', (occupation) => {
+  const phone = device();
+  for (const id of saidIds({ ...noChoices, occupation })) phone.metDays.meet(id);
+  phone.sleepOver();
+  const { due } = phone.ask({ content: jobCatalog });
+  expect(due.find(({ id }) => id === occupation)).toMatchObject({
+    kind: "word",
+    topicId: conversationTopic,
+  });
+});
 
 test("a country that the Learner wrote does not come back, and no other country does in its place", () => {
   const phone = device();
@@ -239,6 +377,24 @@ test("another tab loses nothing", () => {
   phone.sleepOver();
   phone.restart();
   expect(phone.due({ places: { opened: [], recent: [] } })).toEqual([a, b, c]);
+});
+
+test("a tab that was open since yesterday takes over what another one has offered and left behind today", () => {
+  const phone = device();
+  phone.meet(a, b, c);
+  const other = createMetDaysStore(() => phone.storage, { now: phone.now });
+  expect(other.read().size).toBe(3);
+  phone.sleepOver();
+  const offer = { day: phone.metDays.today(), lines: [a, b, c], until: c };
+  phone.metDays.keepOffer({ ...offer, passed: [a] });
+  phone.metDays.repeat(a);
+
+  expect(offerToday(other)).toEqual({ ...offer, passed: [a] });
+  expect(other.read().get(a)?.days).toBe(2);
+  other.keepOffer({ day: other.today(), lines: [b, c], until: b, passed: [b] });
+  for (const store of [other, phone.metDays]) {
+    expect(store.offer()).toEqual({ ...offer, passed: [a, b] });
+  }
 });
 
 test.each(["", "[]", "{", '{"last":"soon","lines":[]}', '{"last":"2026-01-05","lines":[["x",1]]}'])(
@@ -296,6 +452,16 @@ function device(start = new Date(2026, 0, 5, 9)) {
     now,
     ask,
     due: (asked?: Partial<OldLinesQuestion>) => ask(asked).due.map(({ id }) => id),
+    /** What Home brings back, as it notes it. */
+    offered() {
+      const { metDays } = app;
+      const offer = offerToday(metDays) ?? offerFrom(ask().due, metDays.missed(), metDays.today());
+      app.metDays.keepOffer(offer);
+      return offer.lines;
+    },
+    hear(...ids: readonly string[]) {
+      for (const id of ids) app.metDays.repeat(id);
+    },
     get metDays() {
       return app.metDays;
     },
@@ -312,4 +478,58 @@ function device(start = new Date(2026, 0, 5, 9)) {
       time = new Date(time.getFullYear(), time.getMonth(), time.getDate() + days, 9);
     },
   };
+}
+
+test("a damaged note of what came back loses only itself, and not the days", () => {
+  const phone = device();
+  phone.meet(a, b);
+  phone.sleepOver();
+  const { offer: _none, ...kept } = JSON.parse(phone.storage.getItem(metDaysKey) ?? "{}");
+  phone.storage.setItem(metDaysKey, JSON.stringify({ ...kept, offer: { day: "soon", lines: 7 } }));
+  phone.restart();
+  expect(phone.metDays.offer()).toBeUndefined();
+  expect(phone.due()).toEqual([a, b]);
+});
+
+test("the note of an older version, which knew no passed ones, still counts", () => {
+  const phone = device();
+  phone.meet(a, b);
+  const kept = JSON.parse(phone.storage.getItem(metDaysKey) ?? "{}");
+  const offer = { day: "2026-01-05", lines: [a], again: [] };
+  phone.storage.setItem(metDaysKey, JSON.stringify({ ...kept, offer, missed: 7 }));
+  phone.restart();
+  expect(phone.metDays.offer()).toEqual({ day: "2026-01-05", lines: [a], passed: [] });
+  expect(phone.metDays.missed().size).toBe(0);
+});
+
+const talk = saidIds({ ...noChoices, occupation: "on-holiday" });
+
+function daysTo(last: number): readonly number[] {
+  return Array.from({ length: last }, (_, index) => index + 1);
+}
+
+/**
+ * The phrases that never came back by the last of `days`, without those that are new on it, for a Learner who does
+ * one free Scene of the library on each of them, as long as there are any.
+ */
+function neverBack(days: readonly number[], said: readonly string[]): readonly string[] {
+  const phone = device();
+  const scenes = content.topics
+    .filter(({ access }) => access === "free")
+    .flatMap((topic) => topic.scenes)
+    .map(({ phrases }) => phrases.map(({ id }) => id));
+  const asked = new Set<string>();
+  for (const id of said) phone.metDays.meet(id);
+  for (const [turn, day] of days.entries()) {
+    const old = phone.offered();
+    expect(old.length).toBeLessThanOrEqual(6);
+    phone.hear(...old);
+    for (const id of old) asked.add(id);
+    phone.meet(...(scenes[turn] ?? []));
+    phone.sleepOver((days[turn + 1] ?? day + 1) - day);
+  }
+  return scenes
+    .slice(0, days.length - 1)
+    .flat()
+    .filter((id) => !asked.has(id));
 }

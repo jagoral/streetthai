@@ -7,6 +7,7 @@ import {
   recordPack,
   reuseClips,
   saysTheSame,
+  type EarlierReport,
   type RecordingAdapters,
   type RecordingRequest,
 } from "../index.ts";
@@ -17,7 +18,15 @@ interface Run extends Pick<RecordingRequest, "earlierReports" | "only"> {
   readonly pack?: StudioPack;
 }
 
+interface SavedReport {
+  readonly report: EarlierReport;
+  /** The files that were there when the report was saved. */
+  readonly files: readonly string[];
+}
+
 interface Script {
+  /** A file that takes longer to save than anything else. */
+  readonly slowFile?: string;
   readonly hear?: (thai: string, seed: number) => string;
   readonly lufs?: number;
   readonly refuseToSpeak?: string;
@@ -36,6 +45,7 @@ const oneOfEach = parseStudioPack(textPack());
 
 function recorder(script: Script = {}) {
   const drafts = new Map<string, string | Uint8Array>();
+  const reportsSaved: SavedReport[] = [];
   const spoken: string[] = [];
   const adapters: RecordingAdapters = {
     async speak(thai, _voice, seed) {
@@ -64,11 +74,15 @@ function recorder(script: Script = {}) {
       return new TextEncoder().encode(JSON.stringify({ thai, seed, from: seconds.toFixed(2) }));
     },
     async save(path, content) {
+      if (path === script.slowFile) await new Promise((resolve) => setImmediate(resolve));
       drafts.set(path, content);
+      if (!path.startsWith("reports/") || typeof content !== "string") return;
+      reportsSaved.push({ report: parseItemReport(content), files: [...drafts.keys()] });
     },
   };
   return {
     drafts,
+    reportsSaved,
     spoken,
     run: ({ pack = phraseOnly, earlierReports = [], only }: Run = {}) =>
       recordPack(
@@ -82,6 +96,10 @@ function recorder(script: Script = {}) {
         adapters,
       ),
   };
+}
+
+function takesIn({ takes }: EarlierReport) {
+  return Object.values(takes).flat();
 }
 
 function bytesOf(drafts: ReadonlyMap<string, string | Uint8Array>, path: string): Uint8Array {
@@ -126,6 +144,40 @@ describe("recordPack", () => {
     expect(pack.automatedChecksPassed).toBe(true);
   });
 
+  test("a run that ends early leaves every take, what the check heard, and the clips that passed", async () => {
+    const { run, reportsSaved } = recorder({
+      hear: (thai) => (thai === "ค่ะ" ? "คะ" : thai),
+      slowFile: "clips/stop-here-male.mp3",
+    });
+    await run();
+    const early = reportsSaved.slice(0, -1);
+    const counts = early.map(({ report }) => takesIn(report).length);
+    expect(counts).toEqual(counts.toSorted((one, other) => one - other));
+    expect(early.at(-1)?.report.takes).toEqual(reportsSaved.at(-1)?.report.takes);
+    for (const { report, files } of early) {
+      expect(report.failure).toBe("The run ended before every line had its clip.");
+      for (const [name, takes] of Object.entries(report.takes)) {
+        for (const { problems, seed } of takes) {
+          const file = problems.length === 0 ? `clips/${name}` : `rejected/${name}-${seed}`;
+          expect(files).toContain(`${file}.mp3`);
+        }
+      }
+    }
+    const left = early.find(({ report }) => report.takes["stop-here-female"]?.length === 1);
+    if (left === undefined) throw new TypeError("the first refusal was not saved");
+    expect(left.report.takes["stop-here-female"]).toEqual([
+      expect.objectContaining({ transcript: "คะ", problems: [expect.any(String)] }),
+    ]);
+
+    const again = recorder();
+    const { pack } = await again.run({ earlierReports: [left.report] });
+    const passed = takesIn(left.report).filter(({ problems }) => problems.length === 0);
+    expect(passed.length).toBeGreaterThan(0);
+    expect(again.spoken).toHaveLength(Object.keys(left.report.takes).length - passed.length);
+    expect(again.spoken).toContain("ค่ะ 2");
+    expect(pack.automatedChecksPassed).toBe(true);
+  });
+
   describe("a single word", () => {
     const wordOnly = { pack: oneOfEach, only: ["politely"] };
     const word = oneOfEach.words[0]?.lines.male.thai ?? "";
@@ -143,11 +195,11 @@ describe("recordPack", () => {
       expect(pack.automatedChecksPassed).toBe(true);
     });
 
-    test("starts soon after the tap, however long the pause before it is", async () => {
+    test("keeps its whole first sound and still starts soon after the tap, however long the pause is", async () => {
       const { run, drafts } = recorder({ pause: 1 });
       await run(wordOnly);
       expect(new TextDecoder().decode(bytesOf(drafts, "clips/politely-male.mp3"))).toContain(
-        '"from":"1.35"',
+        '"from":"1.25"',
       );
     });
 
@@ -361,6 +413,16 @@ test("limited runs no more than its limit at once and still finishes every call"
 });
 
 describe("saysTheSame", () => {
+  test("takes the English spelling of the one loanword a card asks about, and no other word there", () => {
+    const line = "เฟรนด์ภาษาไทยพูดว่ายังไงครับ";
+    expect(saysTheSame(line, "Friend ภาษาไทยพูดว่ายังไงครับ")).toBe(true);
+    for (const heard of ["แฟน", "เพื่อน", "Fan", "Friends", "Money", "Fresh", ""]) {
+      expect(saysTheSame(line, `${heard} ภาษาไทยพูดว่ายังไงครับ`)).toBe(false);
+    }
+    expect(saysTheSame(line, "Friend ภาษาไทยพูดว่ายังไงคะ")).toBe(false);
+    expect(saysTheSame("เพื่อนครับ", "Friend ครับ")).toBe(false);
+  });
+
   test("ignores spaces and punctuation, and accepts other spellings of the same sound", () => {
     expect(saysTheSame("เช็กบิลหน่อยครับ", "เช็คบิลหน่อยครับ")).toBe(true);
     expect(saysTheSame("เปิดแอร์ ได้ไหมคะ", "เปิดแอร์ได้มั้ยคะ?")).toBe(true);

@@ -53,6 +53,7 @@
     "กุมภา": ["gum-paa"],
     "กุมภาพันธ์": ["gum-paa-pan"],
     "กุ้ง": ["gûng"],
+    "กุ้งสับ": [],
     "กุ๊ก": ["gúk"],
     "ก็": ["gɔ̂", "gɔ̂ɔ"],
     "ก่อน": ["gɔ̀ɔn"],
@@ -311,6 +312,8 @@
     "ท้องเสีย": ["tɔ́ɔng-sǐia"],
     "ธ": ["tɔɔ", "tɔɔ-tong", "tá"],
     "ธนาคาร": ["tá-naa-kaan"],
+    "ธรรม": ["tam", "tam-má-"],
+    "ธรรมดา": ["tam-má-daa"],
     "ธันวา": ["tan-waa"],
     "ธันวาคม": ["tan-waa-kom"],
     "ธาร": ["taan"],
@@ -829,6 +832,7 @@
     "เขา": ["kǎo", "káo"],
     "เขียน": ["kǐian"],
     "เขียว": ["kǐao"],
+    "เขียวหวาน": ["kǐao-wǎan"],
     "เข็ม": ["kěm"],
     "เข็มขัด": ["kěm-kàt"],
     "เข่า": ["kào"],
@@ -912,6 +916,7 @@
     "เปล่า": ["bplàao"],
     "เปอร์เซ็นต์": ["bpəə-sen"],
     "เปิด": ["bpə̀ət"],
+    "เป็ด": ["bpèt"],
     "เป็น": ["bpen"],
     "เป๊ะ": ["bpé"],
     "เผา": ["pǎo"],
@@ -922,6 +927,7 @@
     "เพิ่ม": ["pə̂əm"],
     "เพื่อน": ["pʉ̂ʉan"],
     "เพื่อนบ้าน": ["pʉ̂ʉan-bâan"],
+    "เฟรนด์": [],
     "เมนู": ["mee-nuu"],
     "เมล์": ["mee"],
     "เมษา": ["mee-sǎa"],
@@ -929,6 +935,7 @@
     "เมือง": ["mʉʉang"],
     "เมื่อ": ["mʉ̂ʉa"],
     "เมื่อก่อน": ["mʉ̂ʉa-gɔ̀ɔn"],
+    "เมื่อคืน": ["mʉ̂ʉa-kʉʉn"],
     "เมื่อวาน": ["mʉ̂ʉa-waan"],
     "เมื่อเช้า": [],
     "เมื่อไหร่": ["mʉ̂ʉa-rài"],
@@ -967,6 +974,7 @@
     "เสื้อ": ["sʉ̂ʉa"],
     "เสื้อผ้า": ["sʉ̂ʉa-pâa"],
     "เส้น": ["sên"],
+    "เส้นเล็ก": ["sêen-lék"],
     "เส้นใหญ่": ["sêen-yài"],
     "เหนียว": ["nǐao"],
     "เหนือ": ["nʉ̌ʉa"],
@@ -1215,12 +1223,37 @@
       "within": 8,
       "commonerOrder": null
     },
+    "กะเพรากุ้ง": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "กะเพราหมูกรอบ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "กะเพราหมูสับ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "กะเพราหมูสับราดข้าวหนึ่งจาน": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
     },
     "กะเพราหมูสับไข่ดาว": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "กะเพราเนื้อ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "กะเพราไก่": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -1865,12 +1898,27 @@
       "within": 17582,
       "commonerOrder": null
     },
+    "ข้าวขาหมู": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "ข้าวขาหมูจานหนึ่ง": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
     },
     "ข้าวซอย": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ข้าวซอยเนื้อ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ข้าวซอยไก่": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -1890,14 +1938,44 @@
       "within": 116,
       "commonerOrder": null
     },
+    "ข้าวผัดกุ้ง": {
+      "whole": 0,
+      "within": 1,
+      "commonerOrder": null
+    },
+    "ข้าวผัดทะเล": {
+      "whole": 0,
+      "within": 3,
+      "commonerOrder": null
+    },
+    "ข้าวผัดหมู": {
+      "whole": 0,
+      "within": 1,
+      "commonerOrder": null
+    },
     "ข้าวผัดหมูหนึ่งจาน": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
     },
+    "ข้าวผัดไก่": {
+      "whole": 0,
+      "within": 1,
+      "commonerOrder": null
+    },
+    "ข้าวมันไก่": {
+      "whole": 0,
+      "within": 13,
+      "commonerOrder": null
+    },
     "ข้าวมันไก่หนึ่งจาน": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "ข้าวหมกไก่": {
+      "whole": 0,
+      "within": 2,
       "commonerOrder": null
     },
     "ข้าวหมกไก่หนึ่งจาน": {
@@ -1930,7 +2008,22 @@
       "within": 0,
       "commonerOrder": null
     },
+    "ข้าวไข่เจียว": {
+      "whole": 0,
+      "within": 6,
+      "commonerOrder": null
+    },
+    "ข้าวไข่เจียวกุ้งสับ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "ข้าวไข่เจียวหนึ่งจาน": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ข้าวไข่เจียวหมูสับ": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -2008,6 +2101,16 @@
     "คอ": {
       "whole": 9,
       "within": 58123,
+      "commonerOrder": null
+    },
+    "คะน้าปลาเค็ม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "คะน้าหมูกรอบ": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "คะน้าหมูกรอบหนึ่งจาน": {
@@ -2091,11 +2194,6 @@
       "commonerOrder": null
     },
     "ค่าห้องคืนละพันห้า": {
-      "whole": 0,
-      "within": 0,
-      "commonerOrder": null
-    },
-    "ค่าเข้าเก้าสิบห้าบาท": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -2290,6 +2388,11 @@
       "within": 16494,
       "commonerOrder": null
     },
+    "จ่ายบัตรได้ไหม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "จ่ายรวมกันเลย": {
       "whole": 0,
       "within": 0,
@@ -2479,6 +2582,11 @@
       "whole": 3,
       "within": 133,
       "commonerOrder": null
+    },
+    "ชาเย็น": {
+      "whole": 6,
+      "within": 112,
+      "commonerOrder": "เย็น ชา"
     },
     "ชาเย็นหนึ่งแก้ว": {
       "whole": 0,
@@ -2945,6 +3053,11 @@
       "within": 17141,
       "commonerOrder": null
     },
+    "ตื่นหรือยัง": {
+      "whole": 9,
+      "within": 48,
+      "commonerOrder": null
+    },
     "ตื่นเต้น": {
       "whole": 70,
       "within": 5544,
@@ -3000,6 +3113,21 @@
       "within": 3702,
       "commonerOrder": null
     },
+    "ต้มข่ากุ้ง": {
+      "whole": 0,
+      "within": 2,
+      "commonerOrder": null
+    },
+    "ต้มข่าทะเล": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ต้มข่าไก่": {
+      "whole": 0,
+      "within": 2,
+      "commonerOrder": null
+    },
     "ต้มข่าไก่หนึ่งถ้วย": {
       "whole": 0,
       "within": 0,
@@ -3010,7 +3138,22 @@
       "within": 33,
       "commonerOrder": null
     },
+    "ต้มยำกุ้ง": {
+      "whole": 5,
+      "within": 11,
+      "commonerOrder": null
+    },
     "ต้มยำกุ้งหนึ่งถ้วย": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ต้มยำทะเล": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ต้มยำไก่": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -3535,7 +3678,17 @@
       "within": 199,
       "commonerOrder": null
     },
+    "น้ำตกหมู": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "น้ำตกหมูหนึ่งจาน": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "น้ำตกเนื้อ": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -3558,11 +3711,6 @@
     "น้ำมะพร้าว": {
       "whole": 1,
       "within": 5,
-      "commonerOrder": null
-    },
-    "น้ำมันนวด": {
-      "whole": 0,
-      "within": 0,
       "commonerOrder": null
     },
     "น้ำมันน้อยหน่อย": {
@@ -3800,7 +3948,32 @@
       "within": 0,
       "commonerOrder": null
     },
+    "ผัดซีอิ๊วกุ้ง": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ผัดซีอิ๊วหมู": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "ผัดซีอิ๊วหมูหนึ่งจาน": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ผัดซีอิ๊วเนื้อ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ผัดซีอิ๊วไก่": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ผัดผักบุ้ง": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -3815,12 +3988,32 @@
       "within": 6,
       "commonerOrder": null
     },
+    "ผัดไทยกุ้งสด": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "ผัดไทยกุ้งสดหนึ่งจาน": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
     },
     "ผัดไทยจานหนึ่ง": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ผัดไทยทะเล": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ผัดไทยธรรมดา": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ผัดไทยไก่": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -3945,6 +4138,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "พรุ่งนี้ตื่นกี่โมง": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "พรุ่งนี้มากี่โมง": {
       "whole": 0,
       "within": 0,
@@ -3980,7 +4178,22 @@
       "within": 24,
       "commonerOrder": null
     },
+    "พะแนงหมู": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "พะแนงหมูหนึ่งถ้วย": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "พะแนงเนื้อ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "พะแนงไก่": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -4180,6 +4393,11 @@
       "within": 75,
       "commonerOrder": null
     },
+    "มะม่วงปั่น": {
+      "whole": 0,
+      "within": 2,
+      "commonerOrder": null
+    },
     "มะม่วงปั่นหนึ่งแก้ว": {
       "whole": 0,
       "within": 0,
@@ -4205,6 +4423,16 @@
       "within": 651750,
       "commonerOrder": null
     },
+    "มัสมั่นเนื้อ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "มัสมั่นไก่": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "มา": {
       "whole": 874,
       "within": 1118722,
@@ -4223,6 +4451,11 @@
     "มากี่คน": {
       "whole": 1,
       "within": 63,
+      "commonerOrder": null
+    },
+    "มากี่วันแล้ว": {
+      "whole": 1,
+      "within": 30,
       "commonerOrder": null
     },
     "มาคนเดียว": {
@@ -4930,6 +5163,11 @@
       "within": 171,
       "commonerOrder": null
     },
+    "รอนานไหม": {
+      "whole": 47,
+      "within": 129,
+      "commonerOrder": null
+    },
     "รอฝนหยุดก่อนนะ": {
       "whole": 0,
       "within": 0,
@@ -5040,9 +5278,29 @@
       "within": 2,
       "commonerOrder": null
     },
+    "ราดหน้ากุ้ง": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ราดหน้าทะเล": {
+      "whole": 0,
+      "within": 1,
+      "commonerOrder": null
+    },
+    "ราดหน้าหมู": {
+      "whole": 0,
+      "within": 2,
+      "commonerOrder": null
+    },
     "ราดหน้าเส้นใหญ่หมูหนึ่งจาน": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "ราดหน้าไก่": {
+      "whole": 0,
+      "within": 2,
       "commonerOrder": null
     },
     "รีบกลับมานะ": {
@@ -5195,7 +5453,22 @@
       "within": 28,
       "commonerOrder": null
     },
+    "ลาบหมู": {
+      "whole": 0,
+      "within": 1,
+      "commonerOrder": null
+    },
     "ลาบหมูหนึ่งจาน": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ลาบเป็ด": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ลาบไก่": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -5670,6 +5943,11 @@
       "within": 1966,
       "commonerOrder": null
     },
+    "สามสิบบาท": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "สามสิบห้า": {
       "whole": 1,
       "within": 29,
@@ -5908,6 +6186,11 @@
     "ส้มตำ": {
       "whole": 1,
       "within": 1,
+      "commonerOrder": null
+    },
+    "ส้มตำไทย": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "ส้มตำไทยหนึ่งจาน": {
@@ -6150,6 +6433,11 @@
       "within": 115,
       "commonerOrder": null
     },
+    "หอยทอด": {
+      "whole": 0,
+      "within": 1,
+      "commonerOrder": null
+    },
     "หอยทอดหนึ่งจาน": {
       "whole": 0,
       "within": 0,
@@ -6353,16 +6641,6 @@
     "อยู่ที่นี่นานหรือยัง": {
       "whole": 0,
       "within": 4,
-      "commonerOrder": null
-    },
-    "อยู่ที่นี่เหมือนกัน": {
-      "whole": 0,
-      "within": 67,
-      "commonerOrder": null
-    },
-    "อยู่ที่นี่ใช่ไหม": {
-      "whole": 2,
-      "within": 210,
       "commonerOrder": null
     },
     "อยู่ที่ใบเสร็จ": {
@@ -6890,6 +7168,21 @@
       "within": 0,
       "commonerOrder": null
     },
+    "เขียวหวานหมู": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "เขียวหวานเนื้อ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "เขียวหวานไก่": {
+      "whole": 0,
+      "within": 1,
+      "commonerOrder": null
+    },
     "เข็มขัด": {
       "whole": 6,
       "within": 979,
@@ -7123,6 +7416,16 @@
     "เดินทางปลอดภัยนะ": {
       "whole": 119,
       "within": 203,
+      "commonerOrder": null
+    },
+    "เดินไปได้ไหม": {
+      "whole": 0,
+      "within": 2,
+      "commonerOrder": null
+    },
+    "เดินไปไม่ได้": {
+      "whole": 0,
+      "within": 4,
       "commonerOrder": null
     },
     "เดี๋ยว": {
@@ -7560,6 +7863,11 @@
       "within": 21,
       "commonerOrder": null
     },
+    "เพิ่งตื่น": {
+      "whole": 4,
+      "within": 98,
+      "commonerOrder": null
+    },
     "เพิ่งมา": {
       "whole": 14,
       "within": 1391,
@@ -7590,6 +7898,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "เฟรนด์ภาษาไทยพูดว่ายังไง": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "เมนูอยู่บนผนัง": {
       "whole": 0,
       "within": 0,
@@ -7613,6 +7926,11 @@
     "เมื่อก่อนทำงานอะไร": {
       "whole": 0,
       "within": 1,
+      "commonerOrder": null
+    },
+    "เมื่อคืนนอนน้อย": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "เมื่อวาน": {
@@ -7888,6 +8206,26 @@
     "เสื้อ": {
       "whole": 19,
       "within": 15414,
+      "commonerOrder": null
+    },
+    "เส้นเล็กต้มยำทะเล": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "เส้นเล็กต้มยำหมู": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "เส้นเล็กน้ำตกหมู": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "เส้นเล็กน้ำตกเนื้อ": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "เหนื่อย": {
@@ -8445,9 +8783,19 @@
       "within": 11665,
       "commonerOrder": null
     },
+    "โจ๊กหมู": {
+      "whole": 0,
+      "within": 2,
+      "commonerOrder": null
+    },
     "โจ๊กหมูสับหนึ่งชาม": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "โจ๊กไก่": {
+      "whole": 0,
+      "within": 1,
       "commonerOrder": null
     },
     "โชคดีนะ": {
@@ -9050,6 +9398,11 @@
       "within": 0,
       "commonerOrder": "ที่นี่ ไป เท่าไหร่"
     },
+    "ไปนอนแล้วนะ": {
+      "whole": 1,
+      "within": 19,
+      "commonerOrder": null
+    },
     "ไปนั่งในที่ร่มกัน": {
       "whole": 0,
       "within": 0,
@@ -9208,6 +9561,11 @@
     "ไม่ดี": {
       "whole": 81,
       "within": 16729,
+      "commonerOrder": null
+    },
+    "ไม่ดื่ม": {
+      "whole": 7,
+      "within": 792,
       "commonerOrder": null
     },
     "ไม่ต้องครั้งนี้ขอเลี้ยงเอง": {

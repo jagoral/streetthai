@@ -7,6 +7,17 @@ const styles = /\/assets\/styles-[\w-]+\.css$/;
 
 test.use({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
 
+/**
+ * These flows keep the server silent or its files away. A page that hears at that moment that the computer has
+ * lost its network holds the tap instead, so the state of the computer stays out.
+ */
+test.beforeEach(({ page }) =>
+  page.addInitScript(() => {
+    Object.defineProperty(navigator, "onLine", { get: () => true });
+    window.addEventListener("offline", (event) => event.stopImmediatePropagation(), true);
+  }),
+);
+
 test("a page whose script is missing loads again once, by itself, and works", async ({ page }) => {
   const pages = await openWithout(page, anyScript, { pages: 1 });
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");

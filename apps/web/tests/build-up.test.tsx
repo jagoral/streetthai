@@ -107,6 +107,15 @@ test("a double tap on Next is one tap, also before the word was heard", async ()
   expect(title()).toBe("Can I pay?");
 });
 
+test("Slower says the word slowly at once, and turned off it says nothing", async () => {
+  const { audio } = await open("can");
+  await press("Slower");
+  expect([names()[0], audio.started.length, audio.speed]).toEqual(["Stop", 1, 0.75]);
+  await act(() => audio.finish());
+  await press("Slower");
+  expect([names()[0], audio.started.length]).toEqual(["Play", 1]);
+});
+
 test("a double tap on Play plays the word, and a later tap stops it", async () => {
   const { audio, motion } = await open("can");
   await press("Play");

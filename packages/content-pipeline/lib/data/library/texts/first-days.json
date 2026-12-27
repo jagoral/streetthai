@@ -1,4 +1,10 @@
 {
+  "awesome": {
+    "meaning": "Awesome!",
+    "tip": "Use it for something impressive, such as great food or a friend's new job. Choose something calmer for an official or a much older person.",
+    "line": "สุดยอด=sùt:l-yɔ̂ɔt:f=awesome เลย=ləəi:m=really *",
+    "replies": []
+  },
   "build-can": {
     "meaning": "can",
     "line": "ได้=dâai:f=can"
@@ -17,7 +23,7 @@
   },
   "call-an-ambulance": {
     "meaning": "Please call an ambulance!",
-    "tip": "Chûai and dûai both make this a polite request. The ambulance number is 1669, so show it on your phone as you say this.",
+    "tip": "Call 1669 for an ambulance, or show someone the number. Chûai and dûai around a request make it polite, not a shout.",
     "line": "ช่วย=chûai:f=please เรียก=rîak:f=call รถพยาบาล=rót:h-pá:h-yaa:m-baan:m=ambulance ด้วย=dûai:f=please *",
     "replies": [
       {
@@ -32,20 +38,20 @@
       }
     ]
   },
-  "delicious": {
-    "meaning": "It was really delicious.",
-    "tip": "Smile and say it when you finish eating. Make mâak a little longer to show that you mean it.",
-    "line": "อร่อย=à:l-rɔ̀i:l=delicious มาก=mâak:f=very *",
+  "help-me": {
+    "meaning": "Please help me!",
+    "tip": "Only for real danger: chûai dûai alone is a shout for help. Shout it again and again, without the polite word if you must hurry.",
+    "line": "ช่วย=chûai:f=help ด้วย=dûai:f=please *",
     "replies": [
       {
-        "meaning": "Come back again next time!",
-        "question": false,
-        "line": "วันหลัง=wan:m-lǎng:r มา=maa:m ใหม่=mài:l นะ=ná:h *"
+        "meaning": "What happened?",
+        "question": true,
+        "line": "เกิด=gə̀ət:l อะไร=à:l-rai:m ขึ้น=kʉ̂n:f *"
       },
       {
-        "meaning": "Would you like another plate?",
-        "question": true,
-        "line": "เอา=ao:m อีก=ìik:l จาน=jaan:m ไหม=mái:h *"
+        "meaning": "I'm coming!",
+        "question": false,
+        "line": "กำลัง=gam:m-lang:m ไป=bpai:m *"
       }
     ]
   },
@@ -68,7 +74,7 @@
   },
   "learning-thai": {
     "meaning": "I'm learning Thai.",
-    "tip": "Say it when people switch to English, or when they speak too fast.",
+    "tip": "Say it when somebody praises your Thai, or asks what you do in Thailand.",
     "line": "เรียน=rian:m=learn ภาษา=paa:m-sǎa:r=language ไทย=tai:m=Thai อยู่=yùu:l=right_now *",
     "replies": [
       {
@@ -136,7 +142,7 @@
   },
   "pay-by-scan": {
     "meaning": "Can I scan to pay?",
-    "tip": "Many foreign bank apps cannot pay Thai QR codes, so test yours first and carry cash. Thai often leaves out the word for \"I\".",
+    "tip": "Many foreign bank apps cannot pay Thai QR codes, so test yours first and carry cash. Without cash, ask before you order.",
     "line": "สแกน=sà:l-gɛɛn:m=scan ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
@@ -165,6 +171,29 @@
         "meaning": "Do you have small change?",
         "question": true,
         "line": "มี=mii:m เศษ=sèet:l ไหม=mái:h *"
+      }
+    ]
+  },
+  "really-really-delicious": {
+    "meaning": "Really, really delicious!",
+    "tip": "Sùt sùt is stronger than mâak, very. Keep it for people you already chat with; for others, à-rɔ̀i mâak is enough.",
+    "line": "อร่อย=à:l-rɔ̀i:l=delicious สุด=sùt:l=extremely ๆ=sùt:l=extremely _ เลย=ləəi:m=really *",
+    "replies": []
+  },
+  "slept-well": {
+    "meaning": "Did you sleep well?",
+    "tip": "Ask people you know well, such as a friend you travel with, when you meet in the morning.",
+    "line": "หลับ=làp:l=sleep สบาย=sà:l-baai:m=comfortable ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "Yes, really well.",
+        "question": false,
+        "line": "หลับ=làp:l สบาย=sà:l-baai:m มาก=mâak:f *"
+      },
+      {
+        "meaning": "Not so well.",
+        "question": false,
+        "line": "หลับ=làp:l ไม่ค่อย=mâi:f-kɔ̂i:f สนิท=sà:l-nìt:l *"
       }
     ]
   },
@@ -204,7 +233,7 @@
   },
   "take-care": {
     "meaning": "Have a safe trip!",
-    "tip": "Say this to someone leaving on a journey. After ná, women say ká, even when it is not a question.",
+    "tip": "Say this to someone leaving on a journey. Ná makes a line softer and friendlier, as in the goodbye bpai gɔ̀ɔn ná.",
     "line": "เดินทาง=dəən:m-taang:m=travel ปลอดภัย=bplɔ̀ɔt:l-pai:m=safely นะ=ná:h=friendly_word *",
     "replies": [
       {
@@ -236,9 +265,26 @@
       }
     ]
   },
+  "thank-you-so-much": {
+    "meaning": "Thank you so much.",
+    "tip": "Say it when somebody really helped you, such as a stranger who showed you the way. For something small, kɔ̀ɔp-kun is enough.",
+    "line": "ขอบคุณ=kɔ̀ɔp:l-kun:m=thank_you มาก=mâak:f=very_much เลย=ləəi:m=really *",
+    "replies": [
+      {
+        "meaning": "No worries!",
+        "question": false,
+        "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m *"
+      },
+      {
+        "meaning": "If you need anything, just ask any time.",
+        "question": false,
+        "line": "มี=mii:m อะไร=à:l-rai:m ก็=gɔ̂ɔ:f บอก=bɔ̀ɔk:l ได้=dâai:f ตลอด=dtà:l-lɔ̀ɔt:l นะ=ná:h *"
+      }
+    ]
+  },
   "to-hospital": {
     "meaning": "Please take me to hospital.",
-    "tip": "If they ask which hospital, say tîi glâi tîi-sùt, the nearest. Nɔ̀i means a little, but here it only softens the request.",
+    "tip": "If they ask which hospital, say tîi glâi tîi-sùt, the nearest. If you know which one you want, say its name after roong-pá-yaa-baan.",
     "line": "พา=paa:m=take ไป=bpai:m=go โรงพยาบาล=roong:m-pá:h-yaa:m-baan:m=hospital หน่อย=nɔ̀i:l=please *",
     "replies": [
       {

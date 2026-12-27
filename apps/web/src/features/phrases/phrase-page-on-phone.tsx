@@ -1,9 +1,11 @@
 import { phraseGate, type PhraseCard } from "@streetthai/content";
-import { getRouteApi, useNavigate } from "@tanstack/react-router";
+import { getRouteApi, useHydrated, useLocation, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { useAccess } from "../../billing/access-store.ts";
 import { forgetListStart } from "../../lib/list-start.ts";
-import { listSearch } from "../saved/list-search.ts";
+import { useHighPoliteNote } from "../learner/high-polite-note.ts";
+import { useOwnHint } from "../conversation/own-words.ts";
+import { foundInList, listSearch } from "../saved/list-search.ts";
 import { openRowBeside } from "../saved/saved-rows.ts";
 import { useSetBehind, useSimpleBehind } from "../saved/use-list-name.ts";
 import { useSavedHere } from "../saved/use-saved.tsx";
@@ -12,13 +14,16 @@ import { usePlaces } from "../topics/places.ts";
 import { phrasesOf } from "../topics/topic-words.ts";
 import { wordsOf } from "../words/set-words.ts";
 import { wordsOfPhrase } from "../words/phrase-words.ts";
+import { AnswerRow } from "./answer-row.tsx";
+import { openAnswerTo } from "./answers-to-questions.ts";
+import type { DayEnd } from "../old-lines/met-days.ts";
 import { AlsoSayRow } from "./also-say-row.tsx";
 import { useReturnToRow } from "./also-say.tsx";
 import { PhraseCardScreen, type PhraseCardScreenProps } from "./phrase-card-screen.tsx";
 import { usePhraseVoices } from "./phrase-voices.tsx";
 import { StepByStep } from "./step-by-step.tsx";
-import { SceneLine } from "./scene-line.tsx";
-import { sceneNews, scenePlaceOf } from "./scene-place.ts";
+import { DayEndLine, SceneLine } from "./scene-line.tsx";
+import { sceneNews, scenePlaceOf, type WayOn } from "./scene-place.ts";
 import { WordsRow } from "./words-row.tsx";
 import { useAtReplies } from "./use-at-replies.ts";
 import { usePhraseCards } from "./use-phrase-cards.ts";
@@ -39,7 +44,9 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
     stage,
     listScroll,
     places,
+    metDays,
     meaningsSetting,
+    conversationStore,
   } = phrase.useRouteContext();
   const here = usePlaces(places);
   const { built = [] } = here;
@@ -49,6 +56,8 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
   const { list } = saved;
   const navigate = useNavigate();
   const opensWithReply = useAtReplies();
+  const ownHint = useOwnHint();
+  const whyHigh = useHighPoliteNote(opensWithReply ? undefined : card);
   const set = useSetBehind(content.wordSets);
   const simple = useSimpleBehind(content, card.id);
   useReturnToRow(simple, stage);
@@ -57,9 +66,12 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
     (() => {
       stage.returnsTo = { id: simple.id, step: undefined };
     });
+  const standsAlone = foundInList(list) !== undefined || set !== undefined || simple !== undefined;
+  const isHydrated = useHydrated();
+  const dayEnd = useLocation({ select: ({ state }) => state.dayEnd });
+  const { wayFrom, ...walk } = useWalk(standsAlone);
   const topic = content.topics.find(({ id }) => id === card.topicId);
   const listName = list ?? (set === undefined ? phrasesOf(card.topicId) : wordsOf(set.id));
-  const standsAlone = list === "words" || set !== undefined || simple !== undefined;
   const hasMoved = useRef(false);
   useEffect(() => {
     if (standsAlone) {
@@ -74,7 +86,32 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
   }, [card.id, focusReturn, listName, stage, standsAlone]);
   if (topic === undefined) return null;
   const isInTopic = !standsAlone && list !== "saved";
-  const stepByStep = ({ id }: Pick<PhraseCard, "id">) => {
+  const offer = metDays.offer();
+  const canEnd =
+    offer !== undefined &&
+    metDays.isToday(offer.day) &&
+    (dayEnd?.left === 0 || offer.lines.some((id) => !offer.passed.includes(id)));
+  const endsDay =
+    isHydrated && isInTopic && canEnd && dayEnd?.until === card.id ? dayEnd : undefined;
+  const aside = (one: PhraseCard) => {
+    const own = ownHint(one.id);
+    const hint = own ?? whyHigh(one);
+    return (
+      <>
+        {hint !== undefined && (
+          <p
+            data-slot={own === undefined ? "high-polite-note" : "own-hint"}
+            className="text-ui-md text-muted-foreground"
+          >
+            {hint}
+          </p>
+        )}
+        {stepsTo(one)}
+      </>
+    );
+  };
+  const stepsTo = ({ id }: PhraseCard) => {
+    if (!isInTopic || ownHint(id) !== undefined) return undefined;
     const buildUp = topic.scenes
       .flatMap(({ buildUps }) => buildUps)
       .find(({ phrase: end }) => end.id === id);
@@ -92,9 +129,26 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
     <PhraseCardScreen
       scenePlace={isInTopic ? scenePlaceOf(topic, card) : undefined}
       isDone={doneIds(here).has(card.id)}
-      sceneText={isInTopic ? sceneNews(topic, card)?.text : undefined}
-      foot={isInTopic ? (other) => <SceneLine topic={topic} card={other} /> : undefined}
-      aside={isInTopic ? stepByStep : undefined}
+      sceneText={isInTopic ? sceneNews(topic, card, wayFrom(card))?.text : undefined}
+      foot={
+        isInTopic
+          ? (other) =>
+              endsDay !== undefined && other.id === card.id ? (
+                <DayEndLine topic={topic} card={other} way={wayFrom(other)} end={endsDay} />
+              ) : (
+                <SceneLine topic={topic} card={other} way={wayFrom(other)} />
+              )
+          : undefined
+      }
+      endsDay={endsDay}
+      aside={aside}
+      answerTo={({ id }, question) => {
+        const { occupation } = conversationStore.read();
+        const answer = openAnswerTo(content, { occupation, access }, id, question);
+        return (
+          answer && <AnswerRow key={`${id} ${question}`} answer={answer} voice={voices.voice} />
+        );
+      }}
       card={card}
       topic={topic}
       set={set}
@@ -104,12 +158,13 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
       voices={voices}
       memory={stage}
       meanings={meaningsSetting}
-      {...useWalk(standsAlone)}
+      {...walk}
       onOpen={({ id }) =>
         void navigate({
           to: "/phrases/$id",
           params: { id },
           search: listSearch(list),
+          state: true,
           replace: true,
         })
       }
@@ -118,7 +173,7 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
       also={({ id }) => {
         const version = content.fullerVersion(id);
         if (version === undefined) {
-          const words = isInTopic ? wordsOfPhrase(content, id) : undefined;
+          const words = isInTopic ? wordsOfPhrase(content, id, ownHint(id)) : undefined;
           return (
             words && (
               <WordsRow words={words} phrase={id} memory={id === card.id ? stage : undefined} />
@@ -144,7 +199,7 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
           toRow();
           return;
         }
-        if (list === "words" || (list === undefined && set !== undefined)) {
+        if (foundInList(list) !== undefined || (list === undefined && set !== undefined)) {
           listScroll.returnTo(listName);
           return;
         }
@@ -156,15 +211,23 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
   );
 }
 
+declare module "@tanstack/react-router" {
+  interface HistoryState {
+    /** Set where Home opened this phrase, or one before it, and the Scene of the day may end with it. */
+    dayEnd?: DayEnd | undefined;
+    /** Whether Home opened this phrase, or one before it, so that Next leads to the next one that is not done. */
+    skipsDone?: boolean | undefined;
+  }
+}
+
 /**
  * The phrases beside this one in its Topic, or in Saved, as far as the learner may open them. A phrase that a
- * Word Set, "Find a word" or its simple phrase opened stands alone, because the way on leads back there.
+ * Word Set, "Find a word" or its simple phrase opened stands alone, because the way on leads back there. From
+ * Home the way on passes over what is done, as on a desktop, and a swipe still stays in the order of the list.
  */
-function useWalk(
-  standsAlone: boolean,
-): Pick<PhraseCardScreenProps, "neighbours" | "nextId" | "place"> {
+function useWalk(standsAlone: boolean): Walk {
   const { card } = phrase.useLoaderData();
-  const { access: store, clock, content } = phrase.useRouteContext();
+  const { access: store, clock, content, places } = phrase.useRouteContext();
   const access = useAccess(store);
   const { list, walk } = useSavedHere();
   const items =
@@ -176,20 +239,42 @@ function useWalk(
     return item !== undefined && phraseGate(item, access) === "open" ? item.id : undefined;
   };
   const previous = beside(-1);
-  const next = beside(1);
+  const beyond = beside(1);
+  const isHydrated = useHydrated();
+  const isFromHome = useLocation({ select: ({ state }) => state.skipsDone === true });
+  const done = doneIds(usePlaces(places));
+  const skips = isHydrated && isFromHome && !standsAlone && list === undefined;
+  const wayFrom = ({ id }: Pick<PhraseCard, "id">): WayOn | undefined => {
+    if (!skips) return undefined;
+    const rest = items.slice(items.findIndex((item) => item.id === id) + 1);
+    const isNew = (item: (typeof items)[number]) =>
+      !done.has(item.id) && phraseGate(item, access) === "open";
+    return { nextId: rest.find(isNew)?.id };
+  };
+  const next = skips ? wayFrom(card)?.nextId : beyond;
   const { cardOf } = usePhraseCards(
     content,
-    [previous, next].filter((id) => id !== undefined),
+    [...new Set([previous, beyond, next])].filter((id) => id !== undefined),
     clock,
   );
   return {
     neighbours: {
       previous: previous === undefined ? undefined : cardOf(previous),
-      next: next === undefined ? undefined : cardOf(next),
+      next: beyond === undefined ? undefined : cardOf(beyond),
     },
     nextId: next,
+    following: next === undefined ? undefined : cardOf(next),
+    wayFrom,
     place: at < 0 ? undefined : { at: at + 1, of: items.length },
   };
+}
+
+interface Walk extends Pick<
+  PhraseCardScreenProps,
+  "neighbours" | "nextId" | "following" | "place"
+> {
+  /** What Next leads to from a phrase, where it passes over what is done, or `undefined` elsewhere. */
+  readonly wayFrom: (card: Pick<PhraseCard, "id">) => WayOn | undefined;
 }
 
 const phrase = getRouteApi("/phrases/$id");

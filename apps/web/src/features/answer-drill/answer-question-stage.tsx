@@ -1,5 +1,5 @@
-import type { PhraseLine, Voice } from "@streetthai/content";
-import { useEffect, useId, useRef, useState } from "react";
+import type { PhraseLine } from "@streetthai/content";
+import { useEffect, useId, useRef } from "react";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { CloseIcon } from "../../components/close-icon.tsx";
@@ -7,13 +7,7 @@ import { PlayButton } from "../../components/play-button.tsx";
 import { cn } from "../../lib/utils.ts";
 import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
-import {
-  KeyHint,
-  StageChoice,
-  StagePlayer,
-  StageSlower,
-  voiceOptions,
-} from "../../stage/stage-controls.tsx";
+import { KeyHint, StagePlayer, StageSlower } from "../../stage/stage-controls.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
@@ -49,7 +43,6 @@ export interface AnswerQuestionStageProps {
   own: PhraseLine;
   index: number;
   total: number;
-  onVoiceChange: (voice: Voice) => void;
   audio: AudioPlayer;
   /** What the Learner reads under the words after the pick, such as why the polite word is another one. */
   note?: string | undefined;
@@ -75,7 +68,6 @@ export function AnswerQuestionStage({
   own,
   index,
   total,
-  onVoiceChange,
   audio,
   note,
   pick,
@@ -90,7 +82,6 @@ export function AnswerQuestionStage({
   const { said, meaning, choices, voice } = question;
   const line = lineOf(question);
   const window = useStageWindow();
-  const [plays, setPlays] = useState(playAtOnce);
   const heard = useHeard();
   const isAnswered = pick !== undefined;
   const slow = useSlowReplay();
@@ -98,7 +89,7 @@ export function AnswerQuestionStage({
     audio,
     url: line.clip?.url,
     ...slow.options,
-    autoPlay: plays || slow.options.autoPlay,
+    autoPlay: playAtOnce || slow.options.autoPlay,
     onEnd: heard.hear,
   });
   const sound = useLineSound(playback, motion);
@@ -141,13 +132,6 @@ export function AnswerQuestionStage({
     });
   }
 
-  function changeVoice(next: Voice) {
-    bend.current?.();
-    setPlays(!isAnswered);
-    slow.rest();
-    onVoiceChange(next);
-  }
-
   const pickKeys = mayPick
     ? Object.fromEntries(
         choices.map((choice, place) => [`${place + 1}`, () => choose(choice)] as const),
@@ -188,17 +172,6 @@ export function AnswerQuestionStage({
           total={total}
           done={index}
         />
-        <div className="-mr-3.5 ml-auto flex shrink-0 items-center gap-2.5">
-          <span aria-hidden="true" className="text-ui-sm text-muted-foreground grand:text-ui-md">
-            Their voice
-          </span>
-          <StageChoice
-            label="Their voice"
-            options={voiceOptions}
-            chosen={voice}
-            onChoose={changeVoice}
-          />
-        </div>
       </div>
       <section
         ref={area}

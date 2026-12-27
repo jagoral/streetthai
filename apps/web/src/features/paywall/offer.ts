@@ -55,7 +55,7 @@ export function countOffer(catalog: ContentCatalog): OfferCounts {
     passAnswered: catalog.phrases.filter(({ access, replies }) => access === "pass" && replies > 0)
       .length,
     free: countOf("free"),
-    dishes: catalog.dishes.length,
+    dishes: catalog.dishCount,
     hasPrices: catalog.priceCount > 0,
     hasAnswers: hasAnswers(catalog.phrases),
     hasSoundIntro: catalog.hasSoundIntro,

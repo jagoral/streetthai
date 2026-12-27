@@ -1,8 +1,10 @@
 import { expect, test } from "vitest";
 import {
+  conversationCountries,
   conversationOccupations,
   conversationPhrases,
   conversationReplies,
+  moreConversationCountries,
   parseStudioPack,
   soundIntroScreens,
   setsOfPairs,
@@ -26,17 +28,21 @@ import {
 /**
  * Agreed with the owner on 25 December 2026 (TOM-131). The first six Scenes are a day each. Since
  * TOM-178 the four lines for an emergency stand in one Scene. After the talks of 26 December the Learner has
- * "Please say that again." on the second day and "I can speak a little Thai." on the fourth.
+ * "Please say that again." on the second day and "I can speak a little Thai." on the fourth. The owner
+ * then said yes to "Yes, please.", "Three days." and "Please call the police!": 67 free phrases, and
+ * 23 phrases in two of the Topics. On 27 December they moved "Three days." to directly after "I'm here on
+ * holiday.", whose answer asks for it. The same day they said yes to a 68th free phrase, for this one only:
+ * "How do you say … in Thai?", with which a Learner gets new words from the people around them.
  */
 const firstWeek = {
   greetings: [
     ["hello", "my-name-sam", "whats-your-name", "and-you", "thank-you"],
-    ["sorry", "no-worries", "dont-understand", "speak-slowly", "say-that-again"],
-    ["how-much", "have-this-one", "no-thank-you", "bottle-of-water", "check-bill"],
+    ["sorry", "no-worries", "dont-understand", "speak-slowly", "say-that-again", "how-do-you-say"],
+    ["how-much", "have-this-one", "no-thank-you", "yes-please", "bottle-of-water", "check-bill"],
     ["thats-right", "it-isnt", "ok-can-do", "speak-a-little-thai", "im-off-see-you"],
   ],
   "introducing-yourself": [
-    ["where-from", "from-uk", "live-here", "on-holiday", "nice-to-meet-you"],
+    ["where-from", "from-uk", "live-here", "on-holiday", "three-days", "nice-to-meet-you"],
     ["hows-it-going", "im-good", "do-you-like-thailand", "yes-i-like-it"],
     [
       "eaten-yet",
@@ -51,10 +57,10 @@ const firstWeek = {
   ],
   "first-days": [
     ["sorry-what", "dont-know", "learning-thai", "thank-you-so-much"],
-    ["not-spicy", "no-chili", "less-sweet", "really-really-delicious"],
-    ["takeaway", "pay-by-scan", "pay-cash", "stop-here"],
-    ["slept-well", "where-off-to", "out-for-walk", "take-care", "long-time-no-see", "awesome"],
-    ["im-lost", "help-me", "to-hospital", "call-an-ambulance"],
+    ["eat-here", "not-spicy", "no-chili", "less-sweet"],
+    ["takeaway", "no-bag", "can-i-pay-by-card", "pay-cash", "to-this-place", "stop-here"],
+    ["where-off-to", "out-for-walk", "really-really-delicious", "awesome"],
+    ["im-lost", "help-me", "call-an-ambulance", "to-hospital", "call-the-police"],
   ],
 } as const;
 
@@ -92,10 +98,15 @@ test("the library has the agreed size", () => {
   expect(words.length).toBeLessThanOrEqual(490);
 });
 
-test("the Sound Spelling intro has the words of its screens, and those that left it are proposed as cut", () => {
+test("the Sound Spelling intro has the words of its screens, and those that left it are proposed as cut, or kept without being said", () => {
   const cut = new Set(proposals.filter(({ decision }) => decision === "Cut").map(({ id }) => id));
   const ids = introWords.map(({ id }) => id).filter((id) => !cut.has(id));
-  expect(ids).toEqual(soundIntroScreens.flat());
+  const inWordSets = new Set(wordSets.flatMap(({ words }) => words.map(({ id }) => id)));
+  const said = soundIntroScreens.flat();
+  const ownWords = new Set<string>(said.filter((id) => !inWordSets.has(id)));
+  expect(ids.filter((id) => ownWords.has(id))).toEqual([...ownWords]);
+  expect(ids.filter((id) => !ownWords.has(id))).toEqual(["intro-you-to-a-close-friend"]);
+  expect(said.filter((id) => inWordSets.has(id))).toEqual(["word-do-walk"]);
 });
 
 test("the first conversation finds its phrases and occupations in the library", () => {
@@ -125,12 +136,12 @@ test("the neighbour's lines still say the words that the first conversation expl
   ]);
 });
 
-test("Topics hold 10-22 phrases in Scenes of 4-7", () => {
+test("Topics hold 10-23 phrases in Scenes of 4-7", () => {
   const sizes = topics.map((topic) => ({
     id: topic.id,
     size: topic.scenes.reduce((sum, scene) => sum + scene.phrases.length, 0),
   }));
-  expect(sizes.filter(({ size }) => size < 10 || size > 22)).toEqual([]);
+  expect(sizes.filter(({ size }) => size < 10 || size > 23)).toEqual([]);
   const wrongScenes = scenes.filter(({ phrases: { length } }) => length < 4 || length > 7);
   expect(wrongScenes.map(({ id }) => id)).toEqual([]);
 });
@@ -155,7 +166,7 @@ test("only the first three Topics are free", () => {
   ]);
 });
 
-test("the free Topics hold the 64 phrases of the agreed first week, Scene by Scene", () => {
+test("the free Topics hold the 68 phrases of the agreed first week, Scene by Scene", () => {
   const free = topics
     .slice(0, 3)
     .map(({ id, scenes: own }) => [
@@ -163,12 +174,12 @@ test("the free Topics hold the 64 phrases of the agreed first week, Scene by Sce
       own.map((scene) => scene.phrases.map((phrase) => phrase.id)),
     ]);
   expect(Object.fromEntries(free)).toEqual(firstWeek);
-  expect(Object.values(firstWeek).flat(2)).toHaveLength(64);
+  expect(Object.values(firstWeek).flat(2)).toHaveLength(68);
 });
 
-test("a learner needs 29 phrases for the first conversation, five a day at most", () => {
+test("a learner needs 32 phrases for the first conversation, six a day at most", () => {
   const days = [...firstWeek.greetings, ...firstWeek["introducing-yourself"].slice(0, 2)];
-  expect(days.map(({ length }) => length)).toEqual([5, 5, 5, 5, 5, 4]);
+  expect(days.map(({ length }) => length)).toEqual([5, 6, 6, 5, 6, 4]);
 });
 
 test("a fuller version comes after its simple phrase, which is not a fuller version itself", () => {
@@ -341,6 +352,28 @@ test("each Word Set stands in the Topic it was given", () => {
   `);
 });
 
+/** The owner's choice of 27 December 2026. Germany was left to us. */
+const firstCountries = ["UK", "US", "Poland", "Australia", "Germany"];
+
+test('every list of countries has the five first ones, and then the alphabet without "the"', () => {
+  const { words = [] } = wordSets.find(({ id }) => id === "countries") ?? {};
+  const names = words.map(({ meaning }) => countryIn(meaning));
+  expect(names).toEqual(inOrder(names));
+  expect(names.slice(0, 5)).toEqual(firstCountries);
+
+  const card = phrases.find(({ id }) => id === "from-uk");
+  const lines = new Map([card, ...(card?.variants ?? [])].map((line) => [line?.id, line?.meaning]));
+  const said = (id: string) => countryIn(lines.get(id) ?? "");
+  const shown = conversationCountries.map(said);
+  expect(shown).toEqual(inOrder(shown));
+  expect(shown.slice(0, 5)).toEqual(firstCountries);
+  const further = moreConversationCountries.map(said);
+  expect(further).toEqual(further.toSorted());
+  expect([...shown, ...further].toSorted()).toEqual(
+    [...lines.values()].map((line) => countryIn(line ?? "")).toSorted(),
+  );
+});
+
 test("the set Bigger numbers goes up, from eleven to twelve thousand", () => {
   const { words = [] } = wordSets.find(({ id }) => id === "building-numbers") ?? {};
   expect(words.map(({ meaning }) => meaning)).toEqual([
@@ -410,4 +443,17 @@ function wordSetsInOrder() {
       .filter(({ endsOnPhraseId }) => own.has(endsOnPhraseId))
       .map(({ id, buildsOn }) => ({ id, buildsOn, topicId: topic.id }));
   });
+}
+
+/** The country in "I'm from the Netherlands." or "the Netherlands", as it stands in the alphabet. */
+function countryIn(text: string): string {
+  return text
+    .replace(/^I'm from /u, "")
+    .replace(/^the /u, "")
+    .replace(/\.$/u, "");
+}
+
+function inOrder(names: readonly string[]): readonly string[] {
+  const rest = names.filter((name) => !firstCountries.includes(name));
+  return [...firstCountries, ...rest.toSorted()];
 }

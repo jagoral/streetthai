@@ -1,9 +1,4 @@
-import {
-  phraseGate,
-  type TopicSummary,
-  type Voice,
-  type WordSetSummary,
-} from "@streetthai/content";
+import { phraseGate, type TopicSummary, type Voice, type WholeWordSet } from "@streetthai/content";
 import { Link, linkOptions } from "@tanstack/react-router";
 import { useLayoutEffect, useRef, type RefObject } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -30,10 +25,18 @@ import { countSetWords, wordsOf, wordsTitle } from "./set-words.ts";
 import { closingRowOf, rowsOf, usePlayAll, type PlayAllHere } from "./use-play-all.ts";
 import type { SetWords } from "./use-set-words.ts";
 import { WaitingWordRow } from "./word-row.tsx";
-import { ClosingRow, Hint, LettersLink, SaidLine, SetNote, WordRows } from "./word-set-parts.tsx";
+import {
+  ClosingRow,
+  Hint,
+  LettersLink,
+  SaidLine,
+  SetNote,
+  useWordPictures,
+  WordRows,
+} from "./word-set-parts.tsx";
 
 export interface WordSetScreenProps {
-  set: WordSetSummary;
+  set: WholeWordSet;
   words: SetWords;
   /** Where the set was opened, unless it is the list of Phrases. */
   from: SetOrigin | undefined;
@@ -83,6 +86,7 @@ export function WordSetScreen({
   const hint = useRef<HTMLParagraphElement>(null);
   const page = useRef<HTMLDivElement>(null);
   const smallStop = useRef<HTMLButtonElement>(null);
+  const pictures = useWordPictures({ set });
   const playAll = usePlayAll({
     cards: words.cards,
     voice,
@@ -91,6 +95,7 @@ export function WordSetScreen({
     englishFirst,
     motion,
     page,
+    hasPictures: pictures !== undefined,
   });
   const isOn = playAll.state.at !== undefined;
   const isWaiting = state === "loading";
@@ -204,20 +209,20 @@ export function WordSetScreen({
           )}
         </div>
         {hasPlayAll && (
-          <div className="relative mb-4 @min-[264px]:hidden">
+          <div className="relative -mx-4 mb-4 @min-[264px]:hidden">
             {!isWaiting && <EnglishFirstSwitch setting={englishFirst} />}
             <PlayAllButton
               isOn={false}
               isWaiting={isWaiting}
               isAway={isOn}
               onToggle={playAll.toggle}
-              className="min-h-16 w-full gap-2 px-5 py-2 text-ui-lead-lg"
+              className="min-h-16 w-full gap-1 py-2 pr-2.5 pl-0.5 text-ui-md"
             />
           </div>
         )}
         {state === "ready" || state === "loading" || state === "failed" ? (
           <>
-            <Hint line={hint} state={state} hasSound={playAll.canPlay} />
+            <Hint set={set} line={hint} state={state} hasSound={playAll.canPlay} />
             {(state === "loading" || playAll.canPlay) && <SetNote set={set} />}
           </>
         ) : null}
@@ -226,6 +231,7 @@ export function WordSetScreen({
             <WordRows
               set={set}
               cards={words.cards}
+              pictures={pictures}
               isLate={words.isLate}
               playAll={playAll}
               audio={audio}
@@ -269,7 +275,7 @@ export function WordSetScreen({
               className="scroll-mt-20 scroll-mb-32"
             />
             {hasPrices && (
-              <div className="px-1 [&>a]:scroll-mt-20 [&>a]:scroll-mb-32">
+              <div className="[&>a]:pl-4 [&>a]:scroll-mt-20 [&>a]:scroll-mb-32">
                 <PricesRow
                   access={access}
                   list={wordsOf(set.id)}
@@ -285,8 +291,7 @@ export function WordSetScreen({
   );
 }
 
-const actBarClassName =
-  "pt-11 pr-[max(24px,env(safe-area-inset-right,0px))] pb-[max(24px,env(safe-area-inset-bottom,0px))] pl-[max(24px,env(safe-area-inset-left,0px))]";
+const actBarClassName = "px-2 pt-11 pb-[max(24px,env(safe-area-inset-bottom,0px))]";
 const actClassName =
   "screen-act flex min-h-16 w-full items-center justify-center rounded-full bg-primary px-5 py-2 text-center text-ui-lead-lg font-medium text-primary-foreground transition-[scale] duration-120 ease-settle touch-control active:scale-97 motion-reduce:active:scale-100";
 

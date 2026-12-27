@@ -10,6 +10,7 @@ import { browserMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { StageFrame, headingTop, largestWords } from "../../stage/stage-frame.tsx";
 import { SaidAfterSound } from "../../components/said-after-sound.tsx";
+import { slowerThatPlays } from "../../components/slower-that-plays.ts";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
@@ -23,9 +24,10 @@ import {
   stageLines,
   useTrade,
 } from "../phrases/stage-cards.tsx";
-import { VoiceSwitch } from "../phrases/voice-switch.tsx";
+import { StageMore } from "../phrases/stage-more.tsx";
 import { useWordMeanings } from "../phrases/word-meanings.ts";
 import { SaveMessage, saveSlot, StageSaveWithMessage } from "../saved/save-button.tsx";
+import { howToSayIt } from "./how-to-say-it.ts";
 import { SentenceEnds } from "./sentence-ends.tsx";
 import { fromTheStart } from "../steps/use-open-step.ts";
 import type { BuildUpScreenProps } from "./build-up-screen.tsx";
@@ -185,13 +187,20 @@ export function BuildUpStage({
     style: { visibility: isLast ? undefined : "hidden" },
   } as const;
   const note = previewNote(reply?.line ?? buildUp.line);
+  /** Whether the last line is a longer one that, without room beside Next, stands beside the title. */
+  const isBesideTitle = !hasRoom && howToSayIt[loaded.summary.id] !== undefined;
   const hasEndsRoom = hasRoom || save.message === undefined;
   const ends = isLast && hasEndsRoom && playback.status !== "failed" && (
     <SentenceEnds
+      buildUp={loaded.summary.id}
       following={following}
       hasRoom={hasRoom}
       className={
-        hasRoom ? "ml-2 min-w-0" : "-my-2.5 ml-auto min-w-0 text-right text-ui-sm text-foreground"
+        hasRoom
+          ? "ml-2 min-w-0"
+          : isBesideTitle
+            ? "absolute inset-x-0 top-0 text-right text-foreground"
+            : "-my-2.5 ml-auto min-w-0 text-right text-ui-sm text-foreground"
       }
     />
   );
@@ -222,14 +231,22 @@ export function BuildUpStage({
                 isMessageElsewhere={!isUnderSave}
               />
             </div>
-            <VoiceSwitch
-              of={reply === undefined ? "learner" : "local"}
-              voice={reply === undefined ? voice : voices.replyVoice}
-              onChange={(next) => {
-                setStartUrl(undefined);
-                (reply === undefined ? voices.onVoiceChange : voices.onReplyVoiceChange)(next);
-              }}
-            />
+            <div
+              inert={!isLast}
+              className={cn("transition-opacity duration-300", !isLast && "invisible opacity-0")}
+            >
+              <StageMore
+                audio={audio}
+                card={card}
+                voices={{
+                  ...voices,
+                  onReplyVoiceChange: (next) => {
+                    setStartUrl(undefined);
+                    voices.onReplyVoiceChange(next);
+                  },
+                }}
+              />
+            </div>
           </>
         }
         foot={
@@ -247,7 +264,11 @@ export function BuildUpStage({
               ride={reply === undefined ? buildUp.ride : replyRide}
               onMain={reply === undefined ? buildUp.pressMain : toggle}
               onNext={reply === undefined ? buildUp.pressNext : leaveReply}
-              slower={slower}
+              slower={slowerThatPlays(slower, {
+                audio,
+                isSounding: shownButtons.main === "stop",
+                play: reply === undefined ? buildUp.pressMain : toggle,
+              })}
               main={main}
               {...(isWide && {
                 beside: (
@@ -286,7 +307,10 @@ export function BuildUpStage({
             ) : (
               note !== undefined && <span className="shrink-0">{note}</span>
             )}
-            {!hasRoom && ends}
+            {isBesideTitle && ends && (
+              <div className="relative min-w-0 flex-1 self-stretch">{ends}</div>
+            )}
+            {!hasRoom && !isBesideTitle && ends}
             {!isUnderSave && (
               <SaveMessage
                 save={save}
@@ -302,7 +326,10 @@ export function BuildUpStage({
                   key={index}
                   data-title={index}
                   aria-hidden={index !== step}
-                  className="col-start-1 row-start-1 text-ui-xl font-medium grand:text-ui-xl-wide"
+                  className={cn(
+                    "col-start-1 row-start-1 text-ui-xl font-medium grand:text-ui-xl-wide",
+                    isBesideTitle && index === last && "pr-66",
+                  )}
                   style={{ visibility: index === step ? undefined : "hidden" }}
                 >
                   {index === last && reply !== undefined ? reply.meaning : stepTitle(meaning)}

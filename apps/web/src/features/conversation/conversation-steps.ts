@@ -99,7 +99,7 @@ export interface StepLook {
 
 /** What was kept, without the countries and occupations that this conversation does not have. */
 export function knownChoices(
-  { countries, moreCountries, occupations }: FirstConversation,
+  { countries, moreCountries, occupations, moreOccupations }: FirstConversation,
   { name, country, ownCountry, occupation }: Choices,
 ): Choices {
   return {
@@ -109,7 +109,10 @@ export function knownChoices(
       country === undefined || knows([...countries, ...moreCountries], country)
         ? country
         : "another",
-    occupation: occupation === undefined || knows(occupations, occupation) ? occupation : "none",
+    occupation:
+      occupation === undefined || knows([...occupations, ...moreOccupations], occupation)
+        ? occupation
+        : "none",
   };
 }
 
@@ -147,7 +150,7 @@ function knows(cards: readonly ConversationCard[], id: string): boolean {
 }
 
 function cardOf(
-  { lines, countries, moreCountries, occupations }: FirstConversation,
+  { lines, countries, moreCountries, occupations, moreOccupations }: FirstConversation,
   key: StepKey,
   { country, occupation }: Choices,
 ): ConversationCard {
@@ -170,7 +173,11 @@ function cardOf(
     case "ask-work":
       return lines.askWork;
     case "own-work":
-      return occupations.find(({ id }) => id === occupation) ?? occupations[0] ?? lines.askWork;
+      return (
+        [...occupations, ...moreOccupations].find(({ id }) => id === occupation) ??
+        occupations[0] ??
+        lines.askWork
+      );
     case "nice":
       return lines.niceToMeetYou;
     case "nice-too":

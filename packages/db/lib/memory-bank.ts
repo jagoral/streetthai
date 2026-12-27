@@ -14,6 +14,17 @@ export const savedPhraseSchema = z.object({
 /** One phrase that the Learner saved. */
 export type SavedPhrase = z.infer<typeof savedPhraseSchema>;
 
+/** The document of a phrase, which stays when the phrase is removed. */
+export interface SavedDocument extends SavedPhrase {
+  readonly isRemoved: boolean;
+}
+
+/** What the Memory Bank must change to show what another device did. */
+export interface MemoryBankChanges {
+  readonly save: readonly SavedPhrase[];
+  readonly remove: readonly string[];
+}
+
 /**
  * The Learner's Memory Bank on this device, one document per phrase. Saves, restores and removals take
  * effect in the order of the calls. Each one is on disk when its promise resolves, and one that the
@@ -44,6 +55,16 @@ export interface MemoryBank {
    * is not saved is skipped. One that another tab changes at that moment is removed by a second write.
    */
   remove(ids: readonly string[]): Promise<void>;
+  /**
+   * Every document as it is on the disk, those of removed phrases too. Unlike `phrases`, it needs no `preload`, and
+   * it rejects when the device cannot read.
+   */
+  documents(): Promise<readonly SavedDocument[]>;
+  /**
+   * Shows what another device did: saves each phrase with exactly this time, also in place of another time, and
+   * removes the phrases with these ids. A device that refuses one of both writes rejects, and may have made the other.
+   */
+  change(changes: MemoryBankChanges): Promise<void>;
   /** Waits for the writes that were asked for, and closes. */
   close(): Promise<void>;
 }
@@ -162,6 +183,22 @@ function createMemoryBank(stored: RxCollection<SavedPhrase>, name: string): Memo
         if (error.some(({ status }) => status !== conflict)) throw new DocumentWriteError(error);
       }),
     remove: (ids) => inOrder(() => removeAll(ids)),
+    documents: () =>
+      inOrder(async () => {
+        const query = prepareQuery<SavedPhrase>(storageInstance.schema, {
+          selector: {},
+          sort: [{ id: "asc" }],
+          skip: 0,
+        });
+        const { documents } = await storageInstance.query(query);
+        return documents.map(({ id, savedAt, _deleted }) => ({ id, savedAt, isRemoved: _deleted }));
+      }),
+    change: ({ save, remove }) =>
+      inOrder(async () => {
+        const { error } = await stored.bulkUpsert(save.map(({ id, savedAt }) => ({ id, savedAt })));
+        if (error.length > 0) throw new DocumentWriteError(error);
+        await removeAll(remove);
+      }),
     async close() {
       await inOrder(() => shown.cleanup());
       await stored.close().catch(() => undefined);
@@ -181,6 +218,8 @@ function closedMemoryBank(reason: unknown): MemoryBank {
     save: refuse,
     restore: refuse,
     remove: refuse,
+    documents: refuse,
+    change: refuse,
     close: () => Promise.resolve(),
   };
 }

@@ -10,7 +10,13 @@ import { hasAnswers } from "../features/answer-drill/met-phrases.ts";
 import { countOffer } from "../features/paywall/offer.ts";
 import { PaywallScreen } from "../features/paywall/paywall-screen.tsx";
 import { readListSearch } from "../features/saved/list-search.parse.ts";
-import { listSearch, simpleSearch, type ListSearch } from "../features/saved/list-search.ts";
+import {
+  foundInList,
+  listSearch,
+  simpleSearch,
+  wayToFound,
+  type ListSearch,
+} from "../features/saved/list-search.ts";
 import { useListName, useSimpleBehind } from "../features/saved/use-list-name.ts";
 import { useReturnToRow } from "../features/phrases/also-say.tsx";
 import { SavedProvider, useSavedHere } from "../features/saved/use-saved.tsx";
@@ -95,13 +101,14 @@ function Paywall() {
   const topicId = phrase?.topicId ?? wantedTopic ?? set?.topicId;
   const found = content.topics.find(({ id }) => id === topicId);
   const topic = found && { ...found, title: set?.title ?? found.title };
+  const foundIn = foundInList(saved.list);
   const origin =
     simple !== undefined
       ? ({ to: "/phrases/$id", params: { id: simple.id }, search: simple.search } as const)
       : saved.list === "saved"
         ? ({ to: "/saved" } as const)
-        : saved.list === "words"
-          ? ({ to: "/phrases/words" } as const)
+        : foundIn !== undefined
+          ? ({ to: wayToFound(foundIn).link.to } as const)
           : topic === undefined
             ? ({ to: "/settings" } as const)
             : set !== undefined

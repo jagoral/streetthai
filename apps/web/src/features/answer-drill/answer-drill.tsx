@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
-import { DEFAULT_REPLY_VOICE } from "../phrases/phrase-voices.tsx";
 import { PriceScreenFrame } from "../price-drill/price-question-screen.tsx";
 import type { PricesExit } from "../price-drill/prices-search.ts";
 import { AnswerEndScreen } from "./answer-end-screen.tsx";
@@ -16,7 +15,6 @@ import { whyHighPoliteWord } from "../../lib/high-polite-word.ts";
 import { answerQuestions, type AnswerSource } from "./answer-questions.ts";
 import {
   heardBefore,
-  inVoice,
   keepAsked,
   keepRun,
   keptRun,
@@ -77,9 +75,7 @@ function Drill({
   motion,
 }: LoadedDrillProps) {
   const navigate = useNavigate();
-  const firstVoice = memory.replyVoice ?? DEFAULT_REPLY_VOICE;
-  const [run, setRun] = useState<AnswerRun>(() => openRun() ?? newRun(firstVoice));
-  const [voice, setVoice] = useState<Voice>(openAnswer(run)?.voice ?? firstVoice);
+  const [run, setRun] = useState<AnswerRun>(() => openRun() ?? newRun());
   const [playsNext, setPlaysNext] = useState(false);
   const question = openAnswer(run);
   const { round, questions } = run;
@@ -91,14 +87,13 @@ function Drill({
     const kept = keptRun(memory);
     const open = new Set(source.met.map(({ id }) => id));
     if (kept === undefined || !kept.questions.every(({ id }) => open.has(id))) return undefined;
-    return onStage ? inVoice(kept, openAnswer(kept)?.voice ?? firstVoice) : kept;
+    return kept;
   }
 
-  function newRun(stageVoice: Voice): AnswerRun {
-    const asked = startRun(
+  function newRun(): AnswerRun {
+    return startRun(
       answerQuestions({ ...source, heard: heardBefore(memory, missed.read()) }, random),
     );
-    return onStage ? inVoice(asked, stageVoice) : asked;
   }
 
   /** Keeps it at once, because the end asks which answers were just missed. */
@@ -141,7 +136,7 @@ function Drill({
 
   function startAgain() {
     setPlaysNext(false);
-    setRun(newRun(voice));
+    setRun(newRun());
   }
 
   if (question !== undefined) {
@@ -164,10 +159,6 @@ function Drill({
         key={question.id}
         {...shared}
         index={round.index}
-        onVoiceChange={(chosen) => {
-          setVoice(chosen);
-          setRun(inVoice(run, chosen));
-        }}
         onClose={() => leave("key")}
         playAtOnce={playsNext}
       />
@@ -186,7 +177,7 @@ function Drill({
     ) : (
       <AnswersLater exit={exit} met={source.met.length} />
     );
-  const more = newRun(voice).questions;
+  const more = newRun().questions;
   const asked = heardBefore(memory, missed.read());
   const end = {
     run,
