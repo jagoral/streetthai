@@ -107,6 +107,18 @@ test.each([
   expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(width);
 });
 
+test("the verbs say what lines and colours mean before their own note", async () => {
+  await open({ content: withUses }, actionsId);
+  await expect
+    .element(page.getByText(/^Each line and colour shows how your voice moves\. A Thai verb never/))
+    .toBeVisible();
+});
+
+test("“big” and “small” keep the note they had", async () => {
+  await open({}, setId);
+  await expect.element(page.getByText(/^Say mâi in front/)).toBeVisible();
+});
+
 test("lines that do not load leave the words as they are", async () => {
   const app = await open(
     { content: { ...content, getVerbUses: () => Promise.reject(new Error("no connection")) } },
@@ -179,6 +191,9 @@ test.each([
 
 test.each([
   [1366, 650],
+  [1024, 768],
+  [1024, 800],
+  [1280, 800],
   [1280, 720],
   [1280, 600],
 ])("in a low window of %i by %i px the last line stands above the fade", async (width, height) => {
