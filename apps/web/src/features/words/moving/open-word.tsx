@@ -3,13 +3,15 @@ import { useLayoutEffect, useRef, type ComponentType, type ReactNode } from "rea
 import { ToneSyllables } from "../../../components/tone-syllables.tsx";
 import type { BallRide } from "../../../ride/use-ball-ride.ts";
 import { MovingPicture } from "./moving-picture.tsx";
+import styles from "./open-word.css?inline";
 import { slide } from "./steady-rows.ts";
 import { usePictureStep, type PictureStepOptions } from "./use-picture-step.ts";
 
 export interface OpenWordProps extends PictureStepOptions {
   /** The word that it shows, by which its styles find it. */
   word: string;
-  drawing: ComponentType;
+  /** What the word means, when its set has pictures. */
+  drawing: ComponentType | undefined;
   line: SpokenLine;
   ride: BallRide;
   /** What stands under the word, for everybody. */
@@ -20,7 +22,7 @@ export interface OpenWordProps extends PictureStepOptions {
  * The open part of a word row: a picture as wide as the row, which does what the word means together with the
  * voice, and the word under it, larger. The word glides there from its place in the row, and the picture is uncovered as the rows below make
  * room, so that no word lies over it. Picture and word are
- * only for the eye, because the button of the row says the word.
+ * only for the eye, because the button of the row says the word. A word without a picture opens in the same way.
  */
 export function OpenWord({ word, drawing, line, ride, children, ...options }: OpenWordProps) {
   const state = usePictureStep(options);
@@ -44,13 +46,25 @@ export function OpenWord({ word, drawing, line, ride, children, ...options }: Op
   }, []);
   return (
     <div data-picture={word} className="open-word">
+      <OpenWordStyles />
       <div aria-hidden="true" className="open-word-seen">
-        <MovingPicture drawing={drawing} timing={line.clip?.timing} state={state} />
+        {drawing !== undefined && (
+          <MovingPicture drawing={drawing} timing={line.clip?.timing} state={state} />
+        )}
         <div ref={large} className="open-word-thai">
           <ToneSyllables syllables={line.syllables} size="long" ride={ride} ring={false} />
         </div>
       </div>
       {children}
     </div>
+  );
+}
+
+/** The styles of an open word and of the lines under it, for each place that shows such lines. */
+export function OpenWordStyles() {
+  return (
+    <style href="open-word" precedence="moving">
+      {styles}
+    </style>
   );
 }

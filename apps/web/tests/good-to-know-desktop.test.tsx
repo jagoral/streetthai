@@ -76,11 +76,11 @@ test("another phrase opens with its note closed", async () => {
   await line.click();
   await expect.element(box).toBeVisible();
   await page.getByRole("link", { name: /^It was really delicious/ }).click();
-  await expect.element(heading("It was really delicious.")).toBeVisible();
+  await expect.element(heading("It was really delicious")).toBeVisible();
   await expect.element(line).toBeVisible();
   await expect.element(box).not.toBeInTheDocument();
   await page.getByRole("link", { name: /^I'll take it to go/ }).click();
-  await expect.element(heading("I'll take it to go, please.")).toBeVisible();
+  await expect.element(heading("I'll take it to go, please")).toBeVisible();
   await expect.element(line).not.toBeInTheDocument();
 });
 

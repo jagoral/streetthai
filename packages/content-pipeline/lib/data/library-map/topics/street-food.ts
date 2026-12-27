@@ -15,7 +15,7 @@ export const streetFood: MapTopic = {
   scenes: [
     {
       id: "sit-down-and-choose",
-      title: "Sit down and choose",
+      title: "Sit down and order",
       phrases: [
         {
           id: "menu-please",

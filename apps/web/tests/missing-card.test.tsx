@@ -15,7 +15,7 @@ test("Play on Home says when the card of a paid phrase does not load, and plays 
   const place = placeAt("less-spicy");
   const { audio, local } = await mountOnHome(network, place);
   await expect
-    .element(page.getByRole("heading", { level: 2, name: "Add a fried egg, please." }))
+    .element(page.getByRole("heading", { level: 2, name: "Add a fried egg, please", exact: true }))
     .toBeVisible();
   await userEvent.keyboard(" ");
   await expect.element(page.getByRole("alert")).toBeVisible();
@@ -29,7 +29,11 @@ test("Play on Home says when the card of a paid phrase does not load, and plays 
 });
 
 const lastFree = placeAt("stop-here");
-const firstPaid = page.getByRole("heading", { level: 2, name: "A bit less spicy, please." });
+const firstPaid = page.getByRole("heading", {
+  level: 2,
+  name: "A bit less spicy, please",
+  exact: true,
+});
 const play = page.getByRole("button", { name: /^Play: / });
 const next = page.getByRole("button", { name: "Next phrase" });
 
@@ -78,7 +82,7 @@ test("Next phrase after a Play that failed plays, and does not stop at once", as
 test("Space after a click on Next phrase plays or stops, and does not go on again", async () => {
   await mountOnHome({ isOffline: false }, placeAt("how-much"));
   await page.getByRole("button", { name: "Next phrase" }).click();
-  const title = page.getByRole("heading", { level: 2, name: "Less sweet, please." });
+  const title = page.getByRole("heading", { level: 2, name: "Less sweet, please", exact: true });
   await expect.element(title).toBeVisible();
   await userEvent.keyboard(" ");
   await expect

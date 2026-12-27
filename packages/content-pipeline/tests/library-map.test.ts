@@ -319,11 +319,11 @@ test("a set of pairs is in the library and has no word without its partner", () 
   expect(sets.map((set) => (set?.words.length ?? 1) % 2)).toEqual(setsOfPairs.map(() => 0));
 });
 
-test("each word of the Hobbies has two or three lines, in the order of the set, and every recorded line is there", () => {
+test("each word of the Hobbies has three lines, in the order of the set, and every recorded line is there", () => {
   const set = wordSets.find(({ id }) => id === "free-time-activities");
   expect(Object.keys(hobbyUses)).toEqual(set?.words.map(({ id }) => id));
   const uses = Object.values(hobbyUses);
-  expect(uses.filter(({ length }) => length < 2 || length > 3)).toEqual([]);
+  expect(uses.filter(({ length }) => length !== 3)).toEqual([]);
   const missing = uses.flat().filter((use) => {
     if ("line" in use) return false;
     const phrase = phrases.find(({ id }) => id === ("phrase" in use ? use.phrase : use.to));

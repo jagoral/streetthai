@@ -207,7 +207,7 @@ test("W does nothing in a Build-up and leaves the setting of the phrases alone",
 test("1 trades the sentence for the first reply, which plays, and 1 again brings the sentence back", async () => {
   const { audio, motion, done } = await open("can", { step: 3, isHeard: false });
   await key("1");
-  expect(title()).toBe("You can scan right here.");
+  expect(title()).toBe("You can scan right here");
   expect(audio.started).toHaveLength(1);
   expect(buttons()).toEqual(["Stop, Space", "Next phrase, Enter"]);
   expect(card(0)).toBe("You say: Can I pay by scanning a QR code?");
@@ -219,7 +219,7 @@ test("1 trades the sentence for the first reply, which plays, and 1 again brings
   await sound(audio, motion);
   expect(ride()).toBe("riding");
   await key("2");
-  expect(title()).toBe("I only take cash.");
+  expect(title()).toBe("I only take cash");
   await key("Enter");
   expect(done).toEqual(["done"]);
 });
@@ -227,7 +227,7 @@ test("1 trades the sentence for the first reply, which plays, and 1 again brings
 test("a screen reader hears which reply is large, after its Thai", async () => {
   const { audio } = await open("can", { step: 3, isHeard: true });
   await key("2");
-  expect(title()).toBe("I only take cash.");
+  expect(title()).toBe("I only take cash");
   expect(saidAfterSound()).toBe("");
   await act(() => audio.finish());
   await expect.poll(saidAfterSound).toBe("They may say: I only take cash");
@@ -242,7 +242,7 @@ test("a reply chosen while the sentence is still arriving is not talked over", a
   expect(audio.started).toHaveLength(1);
   await glide(motion, 1000);
   expect(audio.started).toHaveLength(1);
-  expect(title()).toBe("You can scan right here.");
+  expect(title()).toBe("You can scan right here");
 });
 
 test("another polite word in the middle of the glide leaves a player that works", async () => {
@@ -261,7 +261,7 @@ test("another polite word in the middle of the glide leaves a player that works"
 
 test("the step before opens with its own words when a reply stands large", async () => {
   await open("can", { step: 3, isHeard: true }, { startWithReply: 0 });
-  expect(title()).toBe("You can scan right here.");
+  expect(title()).toBe("You can scan right here");
   await key("ArrowLeft");
   expect([title(), said()]).toEqual(["Can I pay?", ["jàai", "dâai", "mái"]]);
   await key("ArrowRight");

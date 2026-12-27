@@ -1114,6 +1114,7 @@
     "ไข้": ["kâi"],
     "ไง": ["ngai"],
     "ไซ": ["sai"],
+    "ไซส์": [],
     "ได้": ["dâai"],
     "ไทย": ["tai", "tai-yá-"],
     "ไป": ["bpai"],
@@ -2193,6 +2194,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "คุณล่ะ": {
+      "whole": 201,
+      "within": 2853,
+      "commonerOrder": null
+    },
     "ค่า": {
       "whole": 217,
       "within": 25888,
@@ -2483,9 +2489,19 @@
       "within": 0,
       "commonerOrder": null
     },
+    "ชอบต่อยมวยไหม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "ชอบถ่ายรูป": {
       "whole": 0,
       "within": 26,
+      "commonerOrder": null
+    },
+    "ชอบถ่ายรูปไหม": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "ชอบทั้งคู่เลย": {
@@ -2543,9 +2559,19 @@
       "within": 55,
       "commonerOrder": null
     },
+    "ชอบร้องเพลงไหม": {
+      "whole": 0,
+      "within": 3,
+      "commonerOrder": null
+    },
     "ชอบวิ่ง": {
       "whole": 0,
       "within": 66,
+      "commonerOrder": null
+    },
+    "ชอบวิ่งไหม": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "ชอบว่ายน้ำ": {
@@ -2578,6 +2604,11 @@
       "within": 53,
       "commonerOrder": null
     },
+    "ชอบอ่านหนังสือไหม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "ชอบเดินตลาด": {
       "whole": 0,
       "within": 0,
@@ -2593,7 +2624,17 @@
       "within": 4,
       "commonerOrder": null
     },
+    "ชอบเดินป่าไหม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "ชอบเตะบอล": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ชอบเตะบอลไหม": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -2629,6 +2670,11 @@
       "commonerOrder": null
     },
     "ชอบเล่นโยคะ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ชอบเล่นโยคะไหม": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -3948,7 +3994,7 @@
       "within": 19508,
       "commonerOrder": null
     },
-    "บิดสะโพกอีก": {
+    "บิดสะโพกอีกหน่อย": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -5073,11 +5119,6 @@
       "within": 0,
       "commonerOrder": null
     },
-    "มีใหญ่กว่านี้ไหม": {
-      "whole": 0,
-      "within": 2,
-      "commonerOrder": null
-    },
     "มีไข้": {
       "whole": 5,
       "within": 407,
@@ -5086,6 +5127,11 @@
     "มีไข้ไหม": {
       "whole": 3,
       "within": 5,
+      "commonerOrder": null
+    },
+    "มีไซส์ใหญ่กว่านี้ไหม": {
+      "whole": 1,
+      "within": 2,
       "commonerOrder": null
     },
     "มือ": {
@@ -8953,11 +8999,6 @@
       "within": 34495,
       "commonerOrder": null
     },
-    "แล้วพี่ล่ะ": {
-      "whole": 61,
-      "within": 104,
-      "commonerOrder": null
-    },
     "แล้วมาใหม่นะ": {
       "whole": 20,
       "within": 37,
@@ -9658,6 +9699,11 @@
       "within": 43,
       "commonerOrder": null
     },
+    "ไปยิมบ้างไหม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "ไปรษณีย์": {
       "whole": 4,
       "within": 508,
@@ -9998,14 +10044,14 @@
       "within": 8,
       "commonerOrder": null
     },
+    "ไม่รู้จัก": {
+      "whole": 62,
+      "within": 6115,
+      "commonerOrder": null
+    },
     "ไม่รู้จักคนนี้": {
       "whole": 0,
       "within": 8,
-      "commonerOrder": null
-    },
-    "ไม่รู้จักที่นี่": {
-      "whole": 0,
-      "within": 12,
       "commonerOrder": null
     },
     "ไม่รู้เหมือนกัน": {

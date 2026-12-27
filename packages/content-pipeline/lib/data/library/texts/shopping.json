@@ -56,7 +56,7 @@
   "can-i-pay-by-card": {
     "meaning": "Can I pay by card?",
     "tip": "Street stalls, markets and taxis usually want cash or a Thai QR payment. Some shops take cards only above a certain amount, so carry cash.",
-    "line": "จ่าย=jàai:l=pay บัตร=bàt:l=card ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "line": "จ่าย=jàai:l=pay บัตร=bàt:l=card ได้=dâai:f=can ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "Yes, you can.",
@@ -73,7 +73,7 @@
   "change-for-thousand": {
     "meaning": "Do you have change?",
     "tip": "Hold up your thousand-baht note and ask before you order, because small stalls often cannot change it.",
-    "line": "มี=mii:m=have ทอน=tɔɔn:m=change ไหม=mái:h=or_not? *",
+    "line": "มี=mii:m=have ทอน=tɔɔn:m=change ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "Yes, I have change.",
@@ -106,8 +106,8 @@
   },
   "have-sunscreen": {
     "meaning": "Do you have sunscreen?",
-    "tip": "Swap kriim-gan-dɛ̀ɛt for anything you need, such as sim (a SIM card). Mái is a neutral question word, not impatient like the English “or not?”.",
-    "line": "มี=mii:m=have ครีมกันแดด=kriim:m-gan:m-dɛ̀ɛt:l=sunscreen ไหม=mái:h=or_not? *",
+    "tip": "Swap kriim-gan-dɛ̀ɛt for anything you need, such as sim (a SIM card).",
+    "line": "มี=mii:m=have ครีมกันแดด=kriim:m-gan:m-dɛ̀ɛt:l=sunscreen ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "Yes, over there.",
@@ -158,7 +158,7 @@
   "lower-the-price": {
     "meaning": "Can you lower the price?",
     "tip": "Ask once, with a smile, and only at markets.",
-    "line": "ลด=lót:h=lower_price ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "line": "ลด=lót:h=lower_price ได้=dâai:f=can ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "I can take off twenty baht.",
@@ -209,7 +209,7 @@
   "pay-by-card": {
     "meaning": "Do you take cards?",
     "tip": "Staff answer ráp (yes) or mâi ráp (no). Mâi with a falling voice means not, while mái with a high voice asks the question.",
-    "line": "รับ=ráp:h=take บัตร=bàt:l=card ไหม=mái:h=or_not? *",
+    "line": "รับ=ráp:h=take บัตร=bàt:l=card ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "Yes, we take them.",
@@ -260,7 +260,7 @@
   "see-that-one": {
     "meaning": "Can I see that one?",
     "tip": "Use this one when several things lie together, and point at the one you want.",
-    "line": "ขอ=kɔ̌ɔ:r=ask_to ดู=duu:m=look_at อัน=an:m=thing นั้น=nán:h=that ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "line": "ขอ=kɔ̌ɔ:r=ask_to ดู=duu:m=look_at อัน=an:m=thing นั้น=nán:h=that ได้=dâai:f=can ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "This one?",
@@ -277,7 +277,7 @@
   "split-bill": {
     "meaning": "Can we pay separately?",
     "tip": "Ask when you call for the bill, before the staff add everything up.",
-    "line": "แยก=yɛ̂ɛk:f=separately จ่าย=jàai:l=pay ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "line": "แยก=yɛ̂ɛk:f=separately จ่าย=jàai:l=pay ได้=dâai:f=can ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "Yes, you can.",

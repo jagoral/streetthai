@@ -361,7 +361,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["there is", "anyone", "at home", "or not?"],
+          "wordMeanings": ["there is", "anyone", "at home", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/visiting/is-anyone-home-male-6b879ef990df.mp3",
             "source": "preview",
@@ -402,7 +402,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["there is", "anyone", "at home", "or not?"],
+          "wordMeanings": ["there is", "anyone", "at home", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/visiting/is-anyone-home-female-b371784fdd6f.mp3",
             "source": "preview",
@@ -1726,7 +1726,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["let me", "help", "or not?"],
+          "wordMeanings": ["let me", "help", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/visiting/can-i-help-male-c1e59c7a326e.mp3",
             "source": "preview",
@@ -1762,7 +1762,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["let me", "help", "or not?"],
+          "wordMeanings": ["let me", "help", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/visiting/can-i-help-female-da1008ecf1e4.mp3",
             "source": "preview",
@@ -2872,7 +2872,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["only", "this", "enough", "or not?"],
+              "wordMeanings": ["only", "this", "enough", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/less-ice-reply-1-male-123927a7e294.mp3",
                 "source": "preview",
@@ -2913,7 +2913,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["only", "this", "enough", "or not?"],
+              "wordMeanings": ["only", "this", "enough", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/less-ice-reply-1-female-2d1ba97602c3.mp3",
                 "source": "preview",
@@ -3538,7 +3538,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["live", "with", "family", "or not?"],
+          "wordMeanings": ["live", "with", "family", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/visiting/live-with-family-male-e99564c26e1d.mp3",
             "source": "preview",
@@ -3584,7 +3584,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["live", "with", "family", "or not?"],
+          "wordMeanings": ["live", "with", "family", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/visiting/live-with-family-female-519becb23dec.mp3",
             "source": "preview",
@@ -3804,7 +3804,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["have", "child", "or not?"],
+          "wordMeanings": ["have", "child", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/visiting/have-any-children-male-638ed3396fd4.mp3",
             "source": "preview",
@@ -3840,7 +3840,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["have", "child", "or not?"],
+          "wordMeanings": ["have", "child", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/visiting/have-any-children-female-d562de4eb6b3.mp3",
             "source": "preview",
@@ -4040,7 +4040,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["keep", "animal", "or not?"],
+          "wordMeanings": ["keep", "animal", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/visiting/have-any-pets-male-01ce7d377938.mp3",
             "source": "preview",
@@ -4076,7 +4076,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["keep", "animal", "or not?"],
+          "wordMeanings": ["keep", "animal", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/visiting/have-any-pets-female-67d31f3d2d40.mp3",
             "source": "preview",

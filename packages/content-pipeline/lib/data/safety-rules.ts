@@ -151,14 +151,14 @@ export const factChecks: readonly FactCheck[] = [
   },
   {
     id: "have-a-helmet",
-    textHash: "f26972c06e5a1f9436bada369e854b6372056142c85d65583d0935e2271ce809",
+    textHash: "5869c290cb61286c500538e66e2c699bc494935a354e3cc12ac65b829a7ade99",
     facts: [
       {
         claim: "The tip says to ask for a helmet before you pay and to try it on. It names no law.",
         source: null,
       },
     ],
-    date: "2026-12-25",
+    date: "2026-12-27",
   },
   {
     id: "brakes-not-right",
@@ -239,7 +239,7 @@ export const factChecks: readonly FactCheck[] = [
   },
   {
     id: "medicine-for-this",
-    textHash: "db0d7c12eb180650b9a1beffbd9985c24c8f7fb3c1a8b4eaf3221ea1ab18ad2f",
+    textHash: "79f6e7a819797358845a11d88c43cb3d406377b368bb36f3a2ba1498b1c3847a",
     facts: [
       {
         claim:
@@ -443,7 +443,7 @@ export const factChecks: readonly FactCheck[] = [
   },
   {
     id: "another-pillow",
-    textHash: "41eb75f4e470f2f099d3a0668d12d83ba98d9c0c850231d4486dc40d84e6bfd3",
+    textHash: "215382a3a8c366ccdb0616f5c2d417e668dbae368dc166b8b916ff5a93bec735",
     facts: [
       {
         claim:
@@ -451,6 +451,6 @@ export const factChecks: readonly FactCheck[] = [
         source: null,
       },
     ],
-    date: "2026-12-26",
+    date: "2026-12-27",
   },
 ];

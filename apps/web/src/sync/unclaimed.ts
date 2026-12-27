@@ -4,14 +4,24 @@ import type { SessionStore } from "../billing/session-store.ts";
 import { sessionKey } from "../billing/session-store.ts";
 import { lastAccessKey } from "../billing/last-access.ts";
 import type { UnclaimedProgress } from "../features/account/claim-sheet.tsx";
+import { missedKey } from "../features/answer-drill/missed-store.ts";
 import { noteKeyPrefix } from "../features/saved/saved-notes.ts";
 import { parsePlaces } from "../features/topics/places.parse.ts";
 import { placesKey } from "../features/topics/places.ts";
-import { areaKey, ownerKey, removedKey, type Area, type AreaStorage } from "../lib/area.ts";
+import {
+  areaKey,
+  keysOf,
+  ownerKey,
+  removedKey,
+  unsureKey,
+  type Area,
+  type AreaStorage,
+} from "../lib/area.ts";
+import { isLearnedIn, keysIn } from "../lib/area-owners.ts";
 import type { InTurn } from "../lib/in-turn.ts";
 import { recordKey, type AreaRecord, type AreaRecordOptions } from "./area-record.ts";
 import { parseClaims, type Claims } from "./claims.parse.ts";
-import { keysIn, keysOf, noteArea, type OldDatabase } from "./delete-old-areas.ts";
+import { noteArea, type OldDatabase } from "./delete-old-areas.ts";
 
 export interface UnclaimedOptions extends Pick<AreaRecordOptions, "today" | "newId"> {
   readonly area: Area;
@@ -24,6 +34,8 @@ export interface UnclaimedOptions extends Pick<AreaRecordOptions, "today" | "new
   /** The turns that taps on Save take too. It must reject where there are none. */
   readonly inSavedTurn: InTurn;
   readonly openDatabase: (name: string) => Promise<OldDatabase>;
+  /** Opens the database of this tab, which can itself wait for the turn of signing in. So it comes before that turn. */
+  readonly openOwn: () => Promise<unknown>;
 }
 
 /** Progress that somebody made here while nobody was signed in, and that nobody has claimed. */
@@ -52,20 +64,23 @@ export async function findUnclaimed(
     const before = claims[prefix];
     const isSame = before?.opened === openedIn(openAll(), prefix);
     if (isSame && isAnswered(before, today())) continue;
-    const question = await questionAbout(options, prefix);
+    const question = await questionAbout(options, prefix).catch(() => undefined);
     if (question !== undefined) return question;
   }
   return undefined;
 }
 
-/** All progress of nobody that the person who is signed in may still claim, also after a no: the way back for Settings. */
+/**
+ * All progress of nobody that the person who is signed in may still claim, also after a no: the way back for Settings.
+ * An area that cannot be read now is left out, and does not hide the others.
+ */
 export async function findAllUnclaimed(
   options: UnclaimedOptions,
 ): Promise<readonly UnclaimedQuestion[]> {
   if (!isTheirs(options)) return [];
   const questions: UnclaimedQuestion[] = [];
   for (const prefix of areasOfNobody(options.openAll())) {
-    const question = await questionAbout(options, prefix);
+    const question = await questionAbout(options, prefix).catch(() => undefined);
     if (question !== undefined) questions.push(question);
   }
   return questions;
@@ -98,7 +113,10 @@ async function questionAbout(
     });
   return {
     found,
-    yes: () => options.inAreaTurn(() => take(options, prefix)),
+    async yes() {
+      await options.openOwn();
+      await options.inAreaTurn(() => take(options, prefix));
+    },
     no: () => answer("no"),
     later: () => answer("later"),
   };
@@ -137,11 +155,8 @@ function areasOfNobody(all: AreaStorage): readonly string[] {
 }
 
 function isOfNobody(all: AreaStorage, prefix: string): boolean {
-  const isLearnedIn = keysIn(all, prefix).some(
-    (key) => key === prefix + placesKey || key.startsWith(prefix + noteKeyPrefix),
-  );
   return (
-    isLearnedIn &&
+    isLearnedIn(all, prefix) &&
     (all.getItem(areaKey) ?? "") !== prefix &&
     all.getItem(prefix + ownerKey) === null &&
     all.getItem(prefix + removedKey) === null
@@ -184,11 +199,16 @@ function copyWhatIsMissing(all: AreaStorage, from: string, to: string): void {
   }
 }
 
-/** What says something about an area or an account and nothing about what somebody learned. */
+/**
+ * What says something about an area or an account and nothing about what somebody learned. The missed answers come
+ * through the record, which knows those that this person has understood since.
+ */
 const ofOneArea: ReadonlySet<string> = new Set([
+  missedKey,
   sessionKey,
   ownerKey,
   removedKey,
+  unsureKey,
   recordKey,
   claimsKey,
   lastAccessKey,

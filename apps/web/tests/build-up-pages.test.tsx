@@ -305,7 +305,7 @@ test("on a desktop the address of the replies shows the last step with the first
   await page.viewport(1280, 800);
   const app = await mountApp("/phrases/build/can/replies", { content });
   await expect
-    .element(page.getByRole("heading", { level: 2, name: "You can scan right here." }))
+    .element(page.getByRole("heading", { level: 2, name: "You can scan right here" }))
     .toBeVisible();
   await expect.poll(app.address).toBe("/phrases/build/can#4");
   press("ArrowLeft");

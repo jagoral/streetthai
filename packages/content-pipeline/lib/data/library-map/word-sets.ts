@@ -522,6 +522,7 @@ export const wordSets: readonly MapWordSet[] = [
       { id: "word-listening-to-music", meaning: "listen to music" },
       { id: "word-watching-films", meaning: "watch a film" },
       { id: "word-watch-series", meaning: "watch a series" },
+      { id: "word-sing", meaning: "sing" },
       { id: "word-football", meaning: "play football" },
       { id: "word-watch-football", meaning: "watch football" },
       { id: "word-do-muay-thai", meaning: "do Muay Thai" },
@@ -535,7 +536,6 @@ export const wordSets: readonly MapWordSet[] = [
       { id: "word-cooking", meaning: "cook" },
       { id: "word-reading", meaning: "read" },
       { id: "word-taking-photos", meaning: "take photos" },
-      { id: "word-sing", meaning: "sing" },
     ],
   },
   {
@@ -732,7 +732,7 @@ export const wordSets: readonly MapWordSet[] = [
     id: "jobs",
     title: "Jobs",
     endsOnPhraseId: "im-a-teacher",
-    note: "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi.",
+    note: "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher.",
     words: [
       { id: "word-teacher", meaning: "teacher" },
       { id: "word-student", meaning: "student (at a university)" },

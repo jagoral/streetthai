@@ -137,7 +137,7 @@
           "kind": "phrase",
           "id": "and-you",
           "situation": "First words, Say hello",
-          "intent": "Return the question just asked. It must work without a cold word for \"you\".",
+          "intent": "Return the question just asked, politely, to somebody whose age the learner does not know.",
           "sentence": "question",
           "replies": 2,
           "notes": [
@@ -147,8 +147,8 @@
             "They may reply: I'm from Chiang Mai.",
             "A word-for-word translation goes wrong here.",
             "The wrong register can offend or mislead here.",
-            "How locals use it: Most people put the other person's nickname or a family word where English says \"you\".",
-            "From an earlier review: Keep the line, the Word Meanings and the first reply. The second reply is maa jàak and Chiang Mai, with the same Thai as the first reply of the card 'Where are you from?', because the learner has met maa jàak and not bpen kon. The tip, in exactly these words: Here lɛ́ɛo means and, not already. Pîi, older brother or sister, is a warm “you” for someone a bit older than you. Not sure? Say kun, polite to most adults."
+            "How locals use it: Kun is polite to most adults. Friends put a nickname or a family word where English says \"you\".",
+            "From an earlier review: The line is kun, you, and lâ, what about, and nothing before them: the shortest way to ask back that is polite to most adults. Keep both replies word for word. The second reply is maa jàak and Chiang Mai, with the same Thai as the first reply of the card 'Where are you from?', because the learner has met maa jàak and not bpen kon. The tip, in exactly these words: With someone a bit older than you, pîi lâ is warmer. Pîi means older brother or sister."
           ]
         },
         {
@@ -951,7 +951,7 @@
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
             "They may reply: Yes, I like it.",
             "They may reply: I really like it.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Mái makes this a yes or no question. It is neutral, not impatient like the English “or not?”. With another place: chɔ̂ɔp chiang-mài mái."
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Mái makes this a yes or no question. With another place: chɔ̂ɔp chiang-mài mái."
           ]
         },
         {
@@ -2547,7 +2547,7 @@
         "scenes": [
           {
             "id": "sit-down-and-choose",
-            "title": "Sit down and choose",
+            "title": "Sit down and order",
             "phrases": [
               "menu-please",
               "can-i-order",
@@ -2595,7 +2595,7 @@
         {
           "kind": "phrase",
           "id": "menu-please",
-          "situation": "Street food and drinks, Sit down and choose",
+          "situation": "Street food and drinks, Sit down and order",
           "intent": "Ask for the menu after you sit down: ask for, menu, a little.",
           "sentence": "statement",
           "replies": 2,
@@ -2609,7 +2609,7 @@
         {
           "kind": "phrase",
           "id": "can-i-order",
-          "situation": "Street food and drinks, Sit down and choose",
+          "situation": "Street food and drinks, Sit down and order",
           "intent": "Tell the stall that you are ready to order, in three short words: order, food, and the softening nɔ̀i.",
           "sentence": "statement",
           "replies": 2,
@@ -2627,7 +2627,7 @@
         {
           "kind": "phrase",
           "id": "whats-good",
-          "situation": "Street food and drinks, Sit down and choose",
+          "situation": "Street food and drinks, Sit down and order",
           "intent": "Ask what the stall is known for.",
           "sentence": "question",
           "replies": 2,
@@ -2642,7 +2642,7 @@
         {
           "kind": "phrase",
           "id": "want-to-try-this",
-          "situation": "Street food and drinks, Sit down and choose",
+          "situation": "Street food and drinks, Sit down and order",
           "intent": "Point at a dish you do not know and say you want to try it.",
           "sentence": "statement",
           "replies": 2,
@@ -2656,7 +2656,7 @@
         {
           "kind": "phrase",
           "id": "one-pad-thai",
-          "situation": "Street food and drinks, Sit down and choose",
+          "situation": "Street food and drinks, Sit down and order",
           "intent": "Order one plate of a dish by its name, the same way as the iced coffee line: pad thai, plate, one. No word for ask for.",
           "sentence": "statement",
           "replies": 2,
@@ -2672,7 +2672,7 @@
         {
           "kind": "phrase",
           "id": "less-oil",
-          "situation": "Street food and drinks, Sit down and choose",
+          "situation": "Street food and drinks, Sit down and order",
           "intent": "Ask for a stir-fry or fried rice with less oil: oil, not much, a little. The same pattern as 'A bit less spicy, please.', with no verb and no opening request word.",
           "sentence": "statement",
           "replies": 2,
@@ -2687,7 +2687,7 @@
         {
           "kind": "phrase",
           "id": "more-vegetables",
-          "situation": "Street food and drinks, Sit down and choose",
+          "situation": "Street food and drinks, Sit down and order",
           "intent": "Ask for plenty of vegetables in noodle soup or stir-fried noodles: may I have, vegetables, a lot, said twice. Not the word for adding, which can mean a paid extra.",
           "sentence": "statement",
           "replies": 2,
@@ -3337,7 +3337,7 @@
             "They may reply: Yes, over there.",
             "They may reply: Sorry, we're out.",
             "What a Learner swaps in: a SIM card, a charger, anything you need",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Swap kriim-gan-dɛ̀ɛt for anything you need, such as sim (a SIM card). Mái is a neutral question word, not impatient like the English “or not?”."
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Swap kriim-gan-dɛ̀ɛt for anything you need, such as sim (a SIM card)."
           ]
         },
         {
@@ -3681,8 +3681,8 @@
             "The line means: Can you point and show me?",
             "Said to: A stranger. Address: Older sibling when you need to get their attention.",
             "They may reply: Here it is.",
-            "They may reply: I don't know this place.",
-            "From an earlier review: In this line hâi duu means let me see. The tip, in exactly these words: Hold out your phone with the map open. The words nɔ̀i and dâai mái both make the request more polite."
+            "They may reply: I don't know it.",
+            "From an earlier review: Keep the line, the Word Meanings and the first reply. The second reply says only that they do not know it, without a word for the place, as people do. In the line hâi duu means let me see. The tip, in exactly these words: Hold out your phone with the map open. The words nɔ̀i and dâai mái both make the request more polite."
           ]
         },
         {
@@ -5395,15 +5395,15 @@
           "kind": "phrase",
           "id": "have-a-bigger-one",
           "situation": "Colours and clothes, Try it on",
-          "intent": "Ask for the next size up.",
+          "intent": "Ask for the next size up: have, size, big, more than this, and the question word.",
           "sentence": "question",
           "replies": 2,
           "notes": [
-            "The line means: Do you have a bigger one?",
+            "The line means: Do you have a bigger size?",
             "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: Yes, just a moment.",
             "They may reply: This is the biggest.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Gwàa níi means more than this. Hold up the one you tried, and swap yài, big, for lék, small, if you need a smaller one."
+            "From an earlier review: Keep the replies. The line names the size with the everyday loanword, because the line without it sounds clipped in a shop. The tip, in exactly these words: Gwàa níi means more than this. Hold up the one you tried, and swap yài, big, for lék, small, if you need a smaller size."
           ]
         },
         {
@@ -8954,8 +8954,8 @@
             "The line means: Like this?",
             "Said to: Your Muay Thai trainer. Address: The word for teacher, which every trainer is called.",
             "They may reply: That's it!",
-            "They may reply: Turn your hip more.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Hold the position while you ask, so that the trainer can correct it. Châi mái together means “is that right?”."
+            "They may reply: Turn your hip a little more.",
+            "From an earlier review: Keep the line, the Word Meanings and the first reply. The trainer says the second reply in a friendly way to a paying beginner: turn, hip, a little more, and the polite word. The tip, in exactly these words: Hold the position while you ask, so that the trainer can correct it. Châi mái together means “is that right?”."
           ]
         },
         {
@@ -12112,6 +12112,16 @@
         },
         {
           "kind": "word",
+          "id": "word-sing",
+          "situation": "The Word Set \"Hobbies\"",
+          "intent": "Say \"sing\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
+        },
+        {
+          "kind": "word",
           "id": "word-football",
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"play football\" on its own.",
@@ -12235,16 +12245,6 @@
           "id": "word-taking-photos",
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"take photos\" on its own.",
-          "sentence": "statement",
-          "notes": [
-            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
-          ]
-        },
-        {
-          "kind": "word",
-          "id": "word-sing",
-          "situation": "The Word Set \"Hobbies\"",
-          "intent": "Say \"sing\" on its own.",
           "sentence": "statement",
           "notes": [
             "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
@@ -13353,9 +13353,7 @@
           "situation": "The Word Set \"Jobs\"",
           "intent": "Say \"teacher\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
-          ]
+          "notes": ["Say bpen, to be, in front of the job: bpen kruu, I'm a teacher."]
         },
         {
           "kind": "word",
@@ -13363,9 +13361,7 @@
           "situation": "The Word Set \"Jobs\"",
           "intent": "Say \"student (at a university)\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
-          ]
+          "notes": ["Say bpen, to be, in front of the job: bpen kruu, I'm a teacher."]
         },
         {
           "kind": "word",
@@ -13373,9 +13369,7 @@
           "situation": "The Word Set \"Jobs\"",
           "intent": "Say \"doctor\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
-          ]
+          "notes": ["Say bpen, to be, in front of the job: bpen kruu, I'm a teacher."]
         },
         {
           "kind": "word",
@@ -13383,9 +13377,7 @@
           "situation": "The Word Set \"Jobs\"",
           "intent": "Say \"nurse\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
-          ]
+          "notes": ["Say bpen, to be, in front of the job: bpen kruu, I'm a teacher."]
         },
         {
           "kind": "word",
@@ -13393,9 +13385,7 @@
           "situation": "The Word Set \"Jobs\"",
           "intent": "Say \"engineer\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
-          ]
+          "notes": ["Say bpen, to be, in front of the job: bpen kruu, I'm a teacher."]
         },
         {
           "kind": "word",
@@ -13403,9 +13393,7 @@
           "situation": "The Word Set \"Jobs\"",
           "intent": "Say \"programmer\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
-          ]
+          "notes": ["Say bpen, to be, in front of the job: bpen kruu, I'm a teacher."]
         },
         {
           "kind": "word",
@@ -13413,9 +13401,7 @@
           "situation": "The Word Set \"Jobs\"",
           "intent": "Say \"designer\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
-          ]
+          "notes": ["Say bpen, to be, in front of the job: bpen kruu, I'm a teacher."]
         },
         {
           "kind": "word",
@@ -13423,9 +13409,7 @@
           "situation": "The Word Set \"Jobs\"",
           "intent": "Say \"cook (in a restaurant)\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
-          ]
+          "notes": ["Say bpen, to be, in front of the job: bpen kruu, I'm a teacher."]
         },
         {
           "kind": "word",
@@ -13433,9 +13417,7 @@
           "situation": "The Word Set \"Jobs\"",
           "intent": "Say \"driver\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
-          ]
+          "notes": ["Say bpen, to be, in front of the job: bpen kruu, I'm a teacher."]
         },
         {
           "kind": "word",
@@ -13443,9 +13425,7 @@
           "situation": "The Word Set \"Jobs\"",
           "intent": "Say \"photographer\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
-          ]
+          "notes": ["Say bpen, to be, in front of the job: bpen kruu, I'm a teacher."]
         },
         {
           "kind": "word",
@@ -13453,9 +13433,7 @@
           "situation": "The Word Set \"Jobs\"",
           "intent": "Say \"company employee\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
-          ]
+          "notes": ["Say bpen, to be, in front of the job: bpen kruu, I'm a teacher."]
         },
         {
           "kind": "word",
@@ -13463,14 +13441,12 @@
           "situation": "The Word Set \"Jobs\"",
           "intent": "Say \"business owner\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
-          ]
+          "notes": ["Say bpen, to be, in front of the job: bpen kruu, I'm a teacher."]
         }
       ],
       "buildUps": [],
       "wordSet": {
-        "note": "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi.",
+        "note": "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher.",
         "endsOn": "im-a-teacher"
       }
     },
@@ -14068,7 +14044,7 @@
           "kind": "word",
           "id": "tone-question-word",
           "situation": "A blind test of the voice, one word at a time",
-          "intent": "Say \"or not? (makes a yes-or-no question)\" on its own.",
+          "intent": "Say \"yes or no? (makes a yes-or-no question)\" on its own.",
           "sentence": "statement",
           "notes": ["Its tone is high.", "Its Sound Spelling is mái."]
         },
@@ -15752,6 +15728,42 @@
         },
         {
           "kind": "word",
+          "id": "hobby-like-singing",
+          "situation": "Somebody you have just met asks what you like to do.",
+          "intent": "Say that you like singing: like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I like singing",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-not-really-singing",
+          "situation": "Somebody you have just met talks about singing. It is not for you, and you say so gently.",
+          "intent": "Say that you do not like singing much: not really, like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't really like singing",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-ask-singing",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: like, sing, song, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you like singing?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
           "id": "hobby-like-football",
           "situation": "Somebody you have just met asks what you like to do.",
           "intent": "Say that you like playing football: like, then the everyday words for the activity, as its word card says them.",
@@ -15771,6 +15783,18 @@
           "notes": [
             "It is a whole sentence. End the line with *.",
             "The line means: I don't really like playing football",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-ask-football",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: like, kick, ball, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you like playing football?",
             "Use only these words. It is the shortest line that people really say here."
           ]
         },
@@ -15836,6 +15860,18 @@
         },
         {
           "kind": "word",
+          "id": "hobby-ask-muay-thai",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: like, do boxing, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you like doing Muay Thai?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
           "id": "hobby-like-watch-muay-thai",
           "situation": "Somebody you have just met asks what you like to do.",
           "intent": "Say that you like watching Muay Thai: like, then the everyday words for the activity, as its word card says them.",
@@ -15896,6 +15932,18 @@
         },
         {
           "kind": "word",
+          "id": "hobby-ask-gym",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: go, gym, at all, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you ever go to the gym?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
           "id": "hobby-like-running",
           "situation": "Somebody you have just met asks what you like to do.",
           "intent": "Say that you like running: like, then the everyday words for the activity, as its word card says them.",
@@ -15915,6 +15963,18 @@
           "notes": [
             "It is a whole sentence. End the line with *.",
             "The line means: I don't really like running",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-ask-running",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: like, run, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you like running?",
             "Use only these words. It is the shortest line that people really say here."
           ]
         },
@@ -15968,6 +16028,18 @@
         },
         {
           "kind": "word",
+          "id": "hobby-ask-yoga",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: like, do, yoga, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you like doing yoga?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
           "id": "hobby-like-hiking",
           "situation": "Somebody you have just met asks what you like to do.",
           "intent": "Say that you like hiking: like, then the everyday words for the activity, as its word card says them.",
@@ -15987,6 +16059,18 @@
           "notes": [
             "It is a whole sentence. End the line with *.",
             "The line means: I don't really like hiking",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-ask-hiking",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: like, hike, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you like hiking?",
             "Use only these words. It is the shortest line that people really say here."
           ]
         },
@@ -16076,6 +16160,18 @@
         },
         {
           "kind": "word",
+          "id": "hobby-ask-reading",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: like, read, book, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you like reading?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
           "id": "hobby-like-photos",
           "situation": "Somebody you have just met asks what you like to do.",
           "intent": "Say that you like taking photos: like, then the everyday words for the activity, as its word card says them.",
@@ -16100,25 +16196,13 @@
         },
         {
           "kind": "word",
-          "id": "hobby-like-singing",
-          "situation": "Somebody you have just met asks what you like to do.",
-          "intent": "Say that you like singing: like, then the everyday words for the activity, as its word card says them.",
-          "sentence": "statement",
+          "id": "hobby-ask-photos",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: like, take, picture, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
           "notes": [
             "It is a whole sentence. End the line with *.",
-            "The line means: I like singing",
-            "Use only these words. It is the shortest line that people really say here."
-          ]
-        },
-        {
-          "kind": "word",
-          "id": "hobby-not-really-singing",
-          "situation": "Somebody you have just met talks about singing. It is not for you, and you say so gently.",
-          "intent": "Say that you do not like singing much: not really, like, then the everyday words for the activity, as its word card says them.",
-          "sentence": "statement",
-          "notes": [
-            "It is a whole sentence. End the line with *.",
-            "The line means: I don't really like singing",
+            "The line means: Do you like taking photos?",
             "Use only these words. It is the shortest line that people really say here."
           ]
         }

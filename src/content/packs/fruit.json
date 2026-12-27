@@ -64,7 +64,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["sweet", "or not?"],
+          "wordMeanings": ["sweet", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/fruit/is-it-sweet-male-2fdd7c6abeb2.mp3",
             "source": "preview",
@@ -95,7 +95,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["sweet", "or not?"],
+          "wordMeanings": ["sweet", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/fruit/is-it-sweet-female-0c8d3e71f474.mp3",
             "source": "preview",
@@ -285,7 +285,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["taste", "can", "or not?"],
+          "wordMeanings": ["taste", "can", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/fruit/try-a-piece-male-a43d5b2d376b.mp3",
             "source": "preview",
@@ -321,7 +321,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["taste", "can", "or not?"],
+          "wordMeanings": ["taste", "can", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/fruit/try-a-piece-female-5eab07c680f1.mp3",
             "source": "preview",
@@ -571,7 +571,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["try", "a little", "or not?"],
+          "wordMeanings": ["try", "a little", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/fruit/want-to-try-some-male-f1f0ce7cca8e.mp3",
             "source": "preview",
@@ -607,7 +607,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["try", "a little", "or not?"],
+          "wordMeanings": ["try", "a little", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/fruit/want-to-try-some-female-3877926d0b95.mp3",
             "source": "preview",
@@ -1640,7 +1640,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["choose", "myself", "can", "or not?"],
+          "wordMeanings": ["choose", "myself", "can", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/fruit/pick-them-myself-male-41ed61f5e766.mp3",
             "source": "preview",
@@ -1681,7 +1681,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["choose", "myself", "can", "or not?"],
+          "wordMeanings": ["choose", "myself", "can", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/fruit/pick-them-myself-female-74903d509a9c.mp3",
             "source": "preview",
@@ -2100,7 +2100,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["over", "kilo", "bit", "one", "can", "or not?"],
+              "wordMeanings": ["over", "kilo", "bit", "one", "can", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/kilo-of-mangoes-reply-2-male-60106047b7d7.mp3",
                 "source": "preview",
@@ -2151,7 +2151,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["over", "kilo", "bit", "one", "can", "or not?"],
+              "wordMeanings": ["over", "kilo", "bit", "one", "can", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/kilo-of-mangoes-reply-2-female-078e6d364b98.mp3",
                 "source": "preview",
@@ -3147,7 +3147,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["put in", "syrup", "or not?"],
+              "wordMeanings": ["put in", "syrup", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/watermelon-shake-reply-1-male-77cf85049ec2.mp3",
                 "source": "preview",
@@ -3188,7 +3188,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["put in", "syrup", "or not?"],
+              "wordMeanings": ["put in", "syrup", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/watermelon-shake-reply-1-female-b168947f9f87.mp3",
                 "source": "preview",

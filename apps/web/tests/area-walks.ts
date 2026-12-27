@@ -11,6 +11,7 @@ import {
 import { array, assert, constantFrom, property, record } from "fast-check";
 import { expect } from "vitest";
 import { politeWordKey } from "../src/db/learner-voice-store.ts";
+import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { talkedKey } from "../src/features/conversation/conversation-store.ts";
 import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
 import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
@@ -50,7 +51,8 @@ export class Device {
     const now = () => new Date(2026, 11, this.#day, 12);
     const metDays = createMetDaysStore(openStorage, { now });
     const places = createPlaceStore(openStorage, metDays);
-    return { metDays, places, sounds: createSoundsMark(openStorage) };
+    const answers = createMissedStore(openStorage);
+    return { answers, metDays, places, sounds: createSoundsMark(openStorage) };
   }
 
   note(): DeviceRecord {
@@ -70,7 +72,7 @@ export class Device {
   }
 
   view() {
-    const { metDays, places, sounds } = this.app();
+    const { answers, metDays, places, sounds } = this.app();
     const { opened, unheard = [], recent, built = [], started = [] } = places.read();
     return {
       opened: opened.toSorted(),
@@ -81,6 +83,10 @@ export class Device {
       lines: [...metDays.read().keys()].toSorted(),
       missed: [...metDays.missed()].toSorted(),
       offer: metDays.offer(),
+      answers: answers
+        .read()
+        .map((answer) => answer.join())
+        .toSorted(),
       sounds: sounds.isSet(),
       talked: this.local.has(talkedKey),
       word: this.local.get(politeWordKey)?.replace("*", ""),
@@ -99,6 +105,8 @@ const steps = array(
       "start",
       "miss",
       "remember",
+      "mishear",
+      "understand",
       "sounds",
       "talk",
       "krap",
@@ -113,11 +121,14 @@ const steps = array(
   { maxLength: 40, size: "max" },
 );
 
+/** With the sign that stands between the two parts of its name. */
+const meaning = "At 9:30, please.";
+
 /** Only a phrase that was heard comes back. */
 const onlyWithOld: ReadonlySet<string> = new Set(["miss", "remember", "offer"]);
 
 export function act(device: Device, what: string, id: string) {
-  const { metDays, places, sounds } = device.app();
+  const { answers, metDays, places, sounds } = device.app();
   const acts: Readonly<Record<string, () => void>> = {
     open: () => places.open({ id }),
     meet: () => places.meet({ id }),
@@ -125,6 +136,8 @@ export function act(device: Device, what: string, id: string) {
     start: () => places.start({ id }),
     miss: () => metDays.miss(id, true),
     remember: () => metDays.repeat(id),
+    mishear: () => answers.record(id, meaning, false),
+    understand: () => answers.record(id, meaning, true),
     sounds: () => sounds.set(),
     talk: () => device.storage.setItem(talkedKey, "lines"),
     krap: () => device.storage.setItem(politeWordKey, "krap"),

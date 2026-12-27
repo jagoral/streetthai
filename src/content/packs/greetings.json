@@ -1043,20 +1043,15 @@
       "id": "and-you",
       "status": "generated",
       "meaning": "And you?",
-      "tip": "Here lɛ́ɛo means and, not already. Pîi, older brother or sister, is a warm “you” for someone a bit older than you. Not sure? Say kun, polite to most adults.",
+      "tip": "With someone a bit older than you, pîi lâ is warmer. Pîi means older brother or sister.",
       "lines": {
         "male": {
-          "thai": "แล้วพี่ล่ะครับ",
+          "thai": "คุณล่ะครับ",
           "particle": "kráp",
           "syllables": [
             {
-              "soundSpelling": "lɛ́ɛo",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "pîi",
-              "tone": "falling",
+              "soundSpelling": "kun",
+              "tone": "mid",
               "joinsNext": false
             },
             {
@@ -1070,29 +1065,24 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["and", "you", "what about"],
+          "wordMeanings": ["you", "what about"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/introducing-yourself/and-you-male-1785d2472241.mp3",
+            "url": "https://audio.streetthai.app/preview/greetings/and-you-male-3fb06cce4953.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.3, 0.88, 1.18, 1.34],
-              "ends": [0.88, 1.18, 1.34, 1.66],
-              "length": 1.8
+              "starts": [0.28, 0.64, 0.82],
+              "ends": [0.62, 0.82, 1.14],
+              "length": 1.46
             }
           }
         },
         "female": {
-          "thai": "แล้วพี่ล่ะคะ",
+          "thai": "คุณล่ะคะ",
           "particle": "ká",
           "syllables": [
             {
-              "soundSpelling": "lɛ́ɛo",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "pîi",
-              "tone": "falling",
+              "soundSpelling": "kun",
+              "tone": "mid",
               "joinsNext": false
             },
             {
@@ -1106,14 +1096,14 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["and", "you", "what about"],
+          "wordMeanings": ["you", "what about"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/introducing-yourself/and-you-female-92aa70df451a.mp3",
+            "url": "https://audio.streetthai.app/preview/greetings/and-you-female-6dadfbe837e7.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.22, 1.08, 1.42, 1.58],
-              "ends": [1.08, 1.42, 1.58, 1.82],
-              "length": 2.04
+              "starts": [0.16, 0.58, 0.8],
+              "ends": [0.56, 0.8, 1.1],
+              "length": 1.38
             }
           }
         }
@@ -3304,7 +3294,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["spicy", "a little", "eat", "can", "or not?"],
+              "wordMeanings": ["spicy", "a little", "eat", "can", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/want-to-try-this-reply-1-male-1d870065a85b.mp3",
                 "source": "preview",
@@ -3350,7 +3340,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["spicy", "a little", "eat", "can", "or not?"],
+              "wordMeanings": ["spicy", "a little", "eat", "can", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/want-to-try-this-reply-1-female-e5fc9b4f7683.mp3",
                 "source": "preview",
@@ -4012,7 +4002,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["take", "ice", "too", "or not?"],
+              "wordMeanings": ["take", "ice", "too", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/bottle-of-water-reply-1-male-dfe80bb3be71.mp3",
                 "source": "preview",
@@ -4058,7 +4048,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["take", "ice", "too", "or not?"],
+              "wordMeanings": ["take", "ice", "too", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/bottle-of-water-reply-1-female-e808b68e0bda.mp3",
                 "source": "preview",

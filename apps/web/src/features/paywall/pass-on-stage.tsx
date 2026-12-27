@@ -9,6 +9,7 @@ import { PassDays } from "./pass-days.tsx";
 import { doesNotRenew, passOnText, passOnTitle, receiptLine } from "./paywall-words.tsx";
 import { StageButton, StageGap, StageTitle } from "./stage-parts.tsx";
 import { useSilentRide } from "./use-silent-ride.ts";
+import { asTitle } from "../../lib/as-title.ts";
 
 export interface PassOnPhraseProps {
   phrase: PhraseCard;
@@ -62,7 +63,7 @@ export function PassOnPhrase({
       <StageHeading
         label="You say"
         note={line.clip?.source === "preview" ? "AI voice" : undefined}
-        title={phrase.meaning}
+        title={asTitle(phrase.meaning)}
       />
       <div data-awake={isAwake} className={isAwake ? "flex flex-1 flex-col" : asleepClassName}>
         <StageWords

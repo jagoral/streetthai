@@ -12,7 +12,7 @@ export const replyWritingRules = `Give every word of these Thai answers its mean
 ${shared}
 
 Answer with one JSON object and nothing else. It has every code below, each with one meaning for each word, in order:
-{ "0123456789": ["wait", "a moment", "or not?"] }`;
+{ "0123456789": ["wait", "a moment", "yes or no?"] }`;
 
 /** What another reader checks before a meaning reaches a pack. */
 export const replyCheckRules = `Somebody else wrote a short English meaning under every word of these Thai answers. Read the Thai first and decide for yourself what each word means there. Then judge the meanings strictly.

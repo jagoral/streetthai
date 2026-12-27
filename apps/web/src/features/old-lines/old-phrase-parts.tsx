@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { asTitle } from "../../lib/as-title.ts";
 import { cn } from "../../lib/utils.ts";
 import { keepFocus } from "../../stage/stage-keys.ts";
+import { oldLinesBefore } from "./offer.ts";
 import type { OldPhrases } from "./use-old-phrases.ts";
 
 /**
@@ -18,6 +19,11 @@ export function useTrail(phrases: readonly PhraseSummary[], voice: Voice) {
     () => phrases.map(({ meaning, tones }) => ({ name: meaning, tone: tones[voice] })),
     [phrases, voice],
   );
+}
+
+/** Whether there are more phrases than come before the new ones, so that their strokes have to be shorter. */
+export function isLongTrail(phrases: readonly PhraseSummary[]): boolean {
+  return phrases.length > oldLinesBefore;
 }
 
 /** What a screen reader hears when another phrase opens. */

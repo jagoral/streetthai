@@ -19,7 +19,7 @@
   "can-you-do-it": {
     "meaning": "Can you do it?",
     "tip": "Point at the thing as you ask. For another skill, change only the first word: kǐan dâai mái, can you write it?",
-    "line": "ทำ=tam:m=do ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "line": "ทำ=tam:m=do ได้=dâai:f=can ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "Yes, I can.",
@@ -36,7 +36,7 @@
   "do-you-understand": {
     "meaning": "Do you understand?",
     "tip": "Ask a friend after you say something in Thai. Do not ask an older person, because it can sound like a teacher checking a pupil.",
-    "line": "เข้าใจ=kâo:f-jai:m=understand ไหม=mái:h=or_not? *",
+    "line": "เข้าใจ=kâo:f-jai:m=understand ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "I understand.",

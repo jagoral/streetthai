@@ -2,8 +2,15 @@ import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { metDaysKey } from "../src/features/old-lines/met-days.ts";
 import { placesKey } from "../src/features/topics/places.ts";
+import { asTitle } from "../src/lib/as-title.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
-import { course, oldPhrasesCatalog, warningCatalog } from "./old-phrases-library.ts";
+import {
+  course,
+  longDayCatalog,
+  oldPhrasesCatalog,
+  secondPartOfALongDay,
+  warningCatalog,
+} from "./old-phrases-library.ts";
 import { boxOf, expectNoHorizontalOverflow } from "./screen-checks.ts";
 
 useAppPage("old-phrases-stage", [1280, 720]);
@@ -80,10 +87,10 @@ test("after the last new phrase the others stand there, then the day is done, an
   if (!row) throw new Error("no row of buttons");
   expectNoHorizontalOverflow(row);
   await userEvent.keyboard("{ArrowRight}");
-  await expect.element(trail(1)).toBeInTheDocument();
+  await expect.element(trail(1, 3)).toBeInTheDocument();
   expect(isHidden()).toBe(true);
   await page.getByRole("button", { name: "Next phrase" }).click();
-  await expect.element(trail(2)).toBeInTheDocument();
+  await expect.element(trail(2, 3)).toBeInTheDocument();
   await page.getByRole("button", { name: "Finish" }).click();
   const done = page.getByRole("heading", { level: 2, name: "That is all for today" });
   await expect.element(done).toHaveFocus();
@@ -94,7 +101,7 @@ test("after the last new phrase the others stand there, then the day is done, an
   expect(app.audio.started).toHaveLength(heard);
   await page.getByRole("button", { name: "Go on to “The Scene way”" }).click();
   await expect
-    .element(page.getByRole("heading", { level: 2, name: "I'm learning Thai." }))
+    .element(page.getByRole("heading", { level: 2, name: "I'm learning Thai" }))
     .toBeVisible();
   await expect.element(page.getByRole("button", { name: "Next phrase" })).toBeVisible();
   expect(app.address()).toBe("/");
@@ -149,6 +156,22 @@ test.each([
   },
 );
 
+test("at 1024 px the 14 strokes of a long second part stand in one row with their title and Finish", async () => {
+  await page.viewport(1024, 640);
+  const local = secondPartOfALongDay("2026-01-25", "2026-01-26");
+  await mountApp("/", { content: longDayCatalog, local });
+  const strokes = page.getByRole("img", { name: "Phrases from earlier days, 1 of 14" });
+  await expect.element(strokes).toBeVisible();
+  const row = boxOf(strokes.element());
+  const finish = boxOf(page.getByRole("button", { name: "Finish" }).element());
+  expect(row.right).toBeLessThanOrEqual(finish.left);
+  expect(finish.top).toBeLessThan(row.bottom);
+  expect(finish.bottom).toBeGreaterThan(row.top);
+  const main = page.getByRole("main").element();
+  expect(main.scrollWidth).toBeLessThanOrEqual(main.clientWidth);
+  expect(main.scrollHeight).toBeLessThanOrEqual(main.clientHeight);
+});
+
 function openHome(met: readonly string[] = firstTwo, content = oldPhrasesCatalog) {
   const last = "2026-01-24";
   const local = new Map([
@@ -160,7 +183,7 @@ function openHome(met: readonly string[] = firstTwo, content = oldPhrasesCatalog
 
 async function goOnFrom(id: string | undefined) {
   const name = oldPhrasesCatalog.phrases.find((phrase) => phrase.id === id)?.meaning ?? "";
-  const heading = page.getByRole("heading", { level: 2, name, exact: true });
+  const heading = page.getByRole("heading", { level: 2, name: asTitle(name), exact: true });
   await expect.element(heading).toBeVisible();
   await page.getByRole("button", { name: "Next phrase" }).click();
   await expect.element(heading).not.toBeInTheDocument();
@@ -171,8 +194,8 @@ function spoken(): string {
   return document.querySelector<HTMLElement>('[data-slot="stage-words"]')?.innerText ?? "";
 }
 
-function trail(at: number) {
-  return page.getByRole("img", { name: `Phrases from earlier days, ${at} of 2` });
+function trail(at: number, of = 2) {
+  return page.getByRole("img", { name: `Phrases from earlier days, ${at} of ${of}` });
 }
 
 /** The names of the buttons in the row of Play. */

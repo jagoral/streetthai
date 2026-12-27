@@ -20,6 +20,8 @@ export type VerbUseSource = (
 ) & {
   /** The word card of the verb that the line says, where it is not the one it stands under. */
   readonly says?: string;
+  /** The Sound Spelling of the word that the line is there for, where no word card says it. */
+  readonly marks?: string;
 };
 
 /**

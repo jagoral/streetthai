@@ -489,6 +489,7 @@ const awaitingNativeVerdict = [
   "เบลเยียม",
   "แล้วก็",
   "โปรแกรมเมอร์",
+  "ไซส์",
 ];
 
 const packsDir = join(import.meta.dirname, "../../../src/content/packs");

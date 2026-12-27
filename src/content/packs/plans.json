@@ -352,7 +352,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["tonight", "free", "or not?"],
+          "wordMeanings": ["tonight", "free", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/plans/free-tonight-male-bf56b85f7001.mp3",
             "source": "preview",
@@ -393,7 +393,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["tonight", "free", "or not?"],
+          "wordMeanings": ["tonight", "free", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/plans/free-tonight-female-90b70c61d2e1.mp3",
             "source": "preview",
@@ -516,7 +516,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["tonight", "not", "free", "tomorrow", "can", "or not?"],
+              "wordMeanings": ["tonight", "not", "free", "tomorrow", "can", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/plans/free-tonight-reply-2-male-32756bb45b1e.mp3",
                 "source": "preview",
@@ -577,7 +577,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["tonight", "not", "free", "tomorrow", "can", "or not?"],
+              "wordMeanings": ["tonight", "not", "free", "tomorrow", "can", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/plans/free-tonight-reply-2-female-dde0d6bb989c.mp3",
                 "source": "preview",
@@ -1921,7 +1921,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["have", "table", "free", "or not?"],
+          "wordMeanings": ["have", "table", "free", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/plans/any-free-table-male-8bbe1bac0d6e.mp3",
             "source": "preview",
@@ -1962,7 +1962,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["have", "table", "free", "or not?"],
+          "wordMeanings": ["have", "table", "free", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/plans/any-free-table-female-9ab5f531da84.mp3",
             "source": "preview",
@@ -2090,7 +2090,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["full", "already", "wait", "can", "or not?"],
+              "wordMeanings": ["full", "already", "wait", "can", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/plans/any-free-table-reply-2-male-367f09fb1fea.mp3",
                 "source": "preview",
@@ -2136,7 +2136,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["full", "already", "wait", "can", "or not?"],
+              "wordMeanings": ["full", "already", "wait", "can", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/plans/any-free-table-reply-2-female-d97365cfa3e7.mp3",
                 "source": "preview",
@@ -2577,7 +2577,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["tonight", "full", "already", "tomorrow", "can", "or not?"],
+              "wordMeanings": ["tonight", "full", "already", "tomorrow", "can", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/plans/for-tonight-reply-2-male-2ee6cb24863e.mp3",
                 "source": "preview",
@@ -2638,7 +2638,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["tonight", "full", "already", "tomorrow", "can", "or not?"],
+              "wordMeanings": ["tonight", "full", "already", "tomorrow", "can", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/plans/for-tonight-reply-2-female-42f2997c1639.mp3",
                 "source": "preview",
@@ -4558,7 +4558,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["delicious", "or not?"],
+              "wordMeanings": ["delicious", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/so-full-reply-2-male-0a9147ccccc6.mp3",
                 "source": "preview",
@@ -4588,7 +4588,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["delicious", "or not?"],
+              "wordMeanings": ["delicious", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/street-food/so-full-reply-2-female-4e12b41a9849.mp3",
                 "source": "preview",
@@ -4905,7 +4905,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["go", "together", "or not?"],
+          "wordMeanings": ["go", "together", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/plans/want-to-come-along-male-e77f430b4751.mp3",
             "source": "preview",
@@ -4946,7 +4946,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["go", "together", "or not?"],
+          "wordMeanings": ["go", "together", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/plans/want-to-come-along-female-ccc3ba7a4ed0.mp3",
             "source": "preview",
@@ -5151,7 +5151,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["may I have", "LINE", "can", "or not?"],
+          "wordMeanings": ["may I have", "LINE", "can", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/plans/add-on-line-male-38b87a1e0705.mp3",
             "source": "preview",
@@ -5192,7 +5192,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["may I have", "LINE", "can", "or not?"],
+          "wordMeanings": ["may I have", "LINE", "can", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/plans/add-on-line-female-53cf6fa21370.mp3",
             "source": "preview",

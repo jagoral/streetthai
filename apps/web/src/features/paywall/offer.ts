@@ -15,6 +15,12 @@ export const passKinds = {
   (catalog: ContentCatalog) => readonly { readonly access: PhraseAccess }[]
 >;
 
+/** What a Learner can say after one Topic of the Pass, such as "Ask the way and rent a scooter". */
+export interface PassAbility {
+  readonly topicId: string;
+  readonly text: string;
+}
+
 export type KindCounts = Readonly<Record<keyof typeof passKinds, number>>;
 
 /** What the Thailand Pass unlocks and what is free, counted from the content of this build. */
@@ -22,6 +28,10 @@ export interface OfferCounts {
   readonly pass: KindCounts;
   /** How many phrases of the Pass come with a reply. Many replies return after other phrases, so they are not counted. */
   readonly passAnswered: number;
+  /** How many Scenes the Topics of the Pass have. */
+  readonly passScenes: number;
+  /** One for every Topic of the Pass whose text says it. */
+  readonly passAbilities: readonly PassAbility[];
   readonly free: KindCounts;
   readonly dishes: number;
   readonly hasPrices: boolean;
@@ -50,10 +60,16 @@ export function countOffer(catalog: ContentCatalog): OfferCounts {
       buildUps: count("buildUps"),
     };
   };
+  const passTopics = catalog.topics.filter(({ access }) => access === "pass");
   return {
     pass: countOf("pass"),
     passAnswered: catalog.phrases.filter(({ access, replies }) => access === "pass" && replies > 0)
       .length,
+    passScenes: passTopics.reduce((sum, { scenes }) => sum + scenes.length, 0),
+    passAbilities: passTopics.flatMap(({ id, canSay }) => {
+      const text = canSay === undefined ? undefined : abilityIn(canSay);
+      return text === undefined ? [] : [{ topicId: id, text }];
+    }),
     free: countOf("free"),
     dishes: catalog.dishCount,
     hasPrices: catalog.priceCount > 0,
@@ -61,4 +77,10 @@ export function countOffer(catalog: ContentCatalog): OfferCounts {
     hasSoundIntro: catalog.hasSoundIntro,
     hasFirstConversation: catalog.hasFirstConversation,
   };
+}
+
+/** The part of "You can ask the way, in Thai." that names the ability, as the start of a line. */
+function abilityIn(canSay: string): string | undefined {
+  const words = /^You can (.+), in Thai\.$/.exec(canSay)?.[1];
+  return words === undefined ? undefined : words.charAt(0).toUpperCase() + words.slice(1);
 }

@@ -2,12 +2,14 @@ import type { MemoryBank } from "@streetthai/db";
 import { isConfirmed, parseDeviceRecord, type DeviceRecord } from "@streetthai/progress";
 import {
   areaKey,
+  keysOf,
   databaseBehind,
   ownerKey,
   removedKey,
   storageBehind,
   type AreaStorage,
 } from "../lib/area.ts";
+import { keysIn } from "../lib/area-owners.ts";
 import type { InTurn } from "../lib/in-turn.ts";
 import { whileUnheld, type AreaLocks } from "./area-hold.ts";
 import { createAreaRecord, recordKey, type AreaRecordOptions } from "./area-record.ts";
@@ -113,29 +115,6 @@ function removeKeys(all: AreaStorage, prefix: string): void {
 /** What stands in front of a key with this name, when it has this name. */
 function prefixOf(key: string, name: string): string | undefined {
   return key.endsWith(name) ? key.slice(0, -name.length) : undefined;
-}
-
-/** The keys of the first area have nothing in front, like those that belong to the device. */
-function isOfFirstArea(key: string): boolean {
-  return key.startsWith("streetthai.") && !ofTheDevice.has(key);
-}
-
-/** What stays on the device, whoever uses it: the pointer, and the settings that the router opens for the device. */
-const ofTheDevice: ReadonlySet<string> = new Set([
-  areaKey,
-  "streetthai.click-sounds.v1",
-  "streetthai.english-first.v1",
-  "streetthai.numbers-first.v1",
-  "streetthai.word-by-word.v1",
-]);
-
-/** The keys of the area with this prefix, without those of the device. */
-export function keysIn(all: AreaStorage, prefix: string): readonly string[] {
-  return keysOf(all).filter((key) => (prefix === "" ? isOfFirstArea(key) : key.startsWith(prefix)));
-}
-
-export function keysOf(all: AreaStorage): readonly string[] {
-  return Array.from({ length: all.length }, (_, index) => all.key(index) ?? "");
 }
 
 /**

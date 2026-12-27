@@ -20,12 +20,14 @@ const rest: SlideStart = { transform: "none" };
 /**
  * Lets the rows of a list make room for the open one. The row `at` that was tapped, or else the one that
  * closes, keeps its place under the finger, or moves only as far as it must to be seen whole. All others
- * slide to their new places.
+ * slide to their new places. Before a tap, as `isTapped` says, a row opens where it is, and the page does
+ * not scroll.
  */
 export function useSteadyRows(
   list: RefObject<HTMLElement | null>,
   open: string | undefined,
   at: string | undefined,
+  isTapped = true,
 ): void {
   const places = useRef<ReadonlyMap<Element, number>>(new Map());
   const scrolled = useRef(0);
@@ -52,6 +54,7 @@ export function useSteadyRows(
     const scroller = scrollerOf(list.current);
     const parts = partsOf(list.current);
     const placeOf = (part: Element) => part.getBoundingClientRect().top + scroller.scrollTop;
+    if (!isTapped) wasOpen.current = open;
     if (wasOpen.current !== open) {
       const before = (part: Element) => (places.current.get(part) ?? placeOf(part)) - from;
       const from = scrolled.current;
@@ -71,6 +74,20 @@ export function useSteadyRows(
     }
     places.current = new Map(parts.map((part) => [part, layoutTop(part) + scroller.scrollTop]));
   });
+}
+
+/**
+ * Brings a row that is open already to the middle, and then as far as it must go to be seen whole. The router
+ * puts back the scroll of a page later, so call it again in the next frame.
+ */
+export function showOpenRow(row: Element): void {
+  row.scrollIntoView({ block: "center", behavior: "instant" });
+  const scroller = scrollerOf(row);
+  scroller.scrollTop += outOfSight(
+    row,
+    row.getBoundingClientRect().top,
+    scroller !== document.scrollingElement,
+  );
 }
 
 /** How far the list must scroll to show the whole row whose top is at `top`. Its top matters most. */
@@ -95,13 +112,13 @@ function layoutTop(part: Element): number {
   return transform === "none" ? top : top - new DOMMatrix(transform).m42;
 }
 
-/** The rows, and what stands around their list on the page. */
+/** The rows and the names of their groups, and what stands around their list on the page. */
 function partsOf(list: HTMLElement): readonly Element[] {
   const around = [...(list.parentElement?.children ?? [])].filter((part) => part !== list);
-  return [...around, ...list.querySelectorAll('[data-slot="word-row"]')];
+  return [...around, ...list.querySelectorAll('[data-slot="word-row"], [data-slot="word-group"]')];
 }
 
-function scrollerOf(list: HTMLElement | null): Element {
+function scrollerOf(list: Element | null): Element {
   return (
     list?.closest("[data-ride-scroller]") ?? document.scrollingElement ?? document.documentElement
   );

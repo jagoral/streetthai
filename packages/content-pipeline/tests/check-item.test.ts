@@ -155,14 +155,14 @@ describe("checkPhrase", () => {
   test("reads a Word Meaning of two words with its question mark", () => {
     const check = checkPhrase(
       questionBrief,
-      generated({ line: "ได้=dâai:f=can ไหม=mái:h=or_not? *" }),
+      generated({ line: "ได้=dâai:f=can ไหม=mái:h=yes_or_no? *" }),
     );
     expect(check).toMatchObject({
       ok: true,
       item: {
         lines: {
-          male: { wordMeanings: ["can", "or not?"] },
-          female: { wordMeanings: ["can", "or not?"] },
+          male: { wordMeanings: ["can", "yes or no?"] },
+          female: { wordMeanings: ["can", "yes or no?"] },
         },
       },
     });
@@ -201,6 +201,14 @@ describe("checkPhrase", () => {
     });
   });
 
+  test("lets a line hand a question back with คุณ, directly before ล่ะ", () => {
+    const line = "คุณ=kun:m=you ล่ะ=lâ:f=what_about *";
+    expect(checkPhrase(questionBrief, generated({ line }))).toMatchObject({
+      ok: true,
+      item: { lines: { male: { thai: "คุณล่ะครับ" }, female: { thai: "คุณล่ะคะ" } } },
+    });
+  });
+
   test.each([
     ["not JSON", "Here is your phrase"],
     ["a missing line", generated({ line: undefined })],
@@ -211,6 +219,10 @@ describe("checkPhrase", () => {
     ["Latin letters in the Thai", generated({ line: withWord("QR=kiu:m") })],
     ["digits in the Thai", generated({ line: withWord("5=hâa:f") })],
     ["a bare คุณ", generated({ line: withWord("คุณ=kun:m") })],
+    [
+      "a bare คุณ in a line that also hands the question back",
+      generated({ line: "คุณ=kun:m=you จอด=jɔ̀ɔt:l=stop คุณ=kun:m=you ล่ะ=lâ:f=what_about *" }),
+    ],
     ["an RTGS spelling", generated({ line: withWord("เผ็ด=phèt:l") })],
     ["a tone that contradicts its mark", generated({ line: withWord("เผ็ด=pèt:h") })],
     [

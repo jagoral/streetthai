@@ -14,6 +14,7 @@ import {
   framesPassed,
   settle,
   swipeToNext,
+  textBoxOf,
 } from "./screen-checks.ts";
 import { catalogOf, clipOf, wordSetCatalog, wordSetPacks } from "./word-set-library.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
@@ -200,20 +201,74 @@ describe("one set", () => {
     }
   });
 
-  test("the way to the sounds names the letters of the set, opens at them, and leads back", async () => {
+  test("the way to the lines and letters opens the first screen, which leads straight to the letters, and back", async () => {
     const local = new Map<string, string>();
     const app = await open("/phrases/words/fruits", { ...withPass, local });
-    const sounds = page.getByRole("link", {
-      name: "How to read ɛ and ɔ, how to read the sounds",
-    });
-    await sounds.click();
+    const way = page.getByRole("link", { name: "How to read the lines and letters", exact: true });
+    await way.click();
+    await expect.element(heading("Tone changes meaning")).toBeVisible();
+    expect(app.address()).toBe("/sounds");
+    await page.getByRole("link", { name: "New letters ʉ ɛ ɔ ə" }).click();
     await expect.element(heading("Four new vowel letters")).toBeVisible();
     expect(app.address()).toBe("/sounds#4");
     await expect.poll(() => document.querySelector('[data-may-end="true"]')).not.toBeNull();
     await page.getByRole("button", { name: "Done" }).click();
     await expect.poll(app.address).toBe("/phrases/words/fruits");
-    await expect.element(sounds).toHaveFocus();
-    expect(local.has(soundsMarkKey), "Home still offers the screens before it").toBe(false);
+    await expect.element(way).toHaveFocus();
+    expect(local.has(soundsMarkKey), "Home still offers the screens between").toBe(false);
+  });
+
+  test.each([
+    [320, 640],
+    [360, 640],
+    [390, 844],
+    [844, 390],
+    [1024, 700],
+    [1440, 900],
+  ])(
+    "at %i by %i px the way to the letters covers nothing of the first screen",
+    async (width, height) => {
+      await page.viewport(width, height);
+      await open("/phrases/words/fruits", withPass);
+      await page.getByRole("link", { name: "How to read the lines and letters" }).click();
+      await expect.element(heading("Tone changes meaning")).toBeVisible();
+      await framesPassed();
+      const parts = [
+        ...document.querySelectorAll(
+          '[data-slot="tone-key"], [data-slot="letters-way"], [data-screen="0"] [data-slot="sound-word"]',
+        ),
+      ];
+      expect(parts).toHaveLength(4);
+      expectNoOverlap(parts);
+      const key = document.querySelector('[data-slot="tone-key"]');
+      const toLetters = document.querySelector('[data-slot="letters-way"]');
+      if (key === null || toLetters === null) throw new Error("no key or no way to the letters");
+      const way = boxOf(toLetters);
+      for (const text of document.querySelectorAll('[data-heading="0"] > :is(h1, p)')) {
+        const words = textBoxOf(text);
+        for (const part of [boxOf(key), way]) {
+          expect(words.right <= part.left || words.bottom <= part.top).toBe(true);
+        }
+      }
+      expect(way.right).toBeLessThanOrEqual(width);
+      expect(way.height).toBeGreaterThanOrEqual(44);
+      expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(width);
+    },
+  );
+
+  test("a set without a note says no sentence under what a tap does", async () => {
+    await open("/phrases/words/fruits", withPass);
+    const hint = page.getByText(/a word to hear it/);
+    await expect.element(hint).toBeVisible();
+    expect(hint.element().nextElementSibling?.querySelector('[data-slot="word-row"]')).toBeTruthy();
+  });
+
+  test("on “How to read the sounds” from Home nothing leads past its screens", async () => {
+    await open("/", {});
+    await page.getByRole("link", { name: /How to read the sounds/ }).click();
+    await expect.element(heading("Tone changes meaning")).toBeVisible();
+    await framesPassed();
+    expect(document.querySelectorAll('[data-slot="letters-way"]')).toHaveLength(0);
   });
 
   test("a colour has a rounded square with an edge beside its name, never a circle", async () => {

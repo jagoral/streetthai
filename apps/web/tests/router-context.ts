@@ -19,6 +19,7 @@ import { createEnglishFirst } from "../src/features/words/english-first.ts";
 import { movingPictures } from "../src/features/words/moving/moving-pictures.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createListScroll } from "../src/lib/list-scroll.ts";
+import { createOpenWords } from "../src/features/words/open-words.ts";
 import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import type { RouterContext } from "../src/routes/__root.tsx";
@@ -60,6 +61,7 @@ export function routerContext(content: ContentCatalog): RouterContext {
     firstSave: createFirstSave(() => window.localStorage),
     focusReturn: createFocusReturn(),
     listScroll: createListScroll(),
+    openWords: createOpenWords(),
     stage: createStageMemory(),
     soundsMark: createSoundsMark(() => window.localStorage),
     highPoliteNote: createHighPoliteNote(() => window.localStorage),

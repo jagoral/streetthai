@@ -37,7 +37,7 @@ test("in the smallest laptop window the list does not cover the switch", async (
 test("on a phone the meanings stand under the words at once, each one under its own row", async () => {
   await page.viewport(390, 844);
   await mountApp(scan, { content: buildUpCatalog });
-  await expect.poll(meanings).toEqual(["scan", "pay", "can", "or not?", "polite word"]);
+  await expect.poll(meanings).toEqual(["scan", "pay", "can", "yes or no?", "polite word"]);
   const drawn = [
     ...document.querySelectorAll('[data-slot="card-strokes"] [data-slot="tone-word"]'),
   ].filter(isOnScreen);
@@ -107,7 +107,7 @@ test("on a phone the row opens in place, a tap on a word plays it, and the next 
   const said = words.getByRole("button");
   await expect.element(said.first()).toBeVisible();
   expect(isClosed()).toBe(false);
-  expect(meaningsIn(words.element())).toEqual(["scan", "pay", "can", "or not?", "polite word"]);
+  expect(meaningsIn(words.element())).toEqual(["scan", "pay", "can", "yes or no?", "polite word"]);
   await said.first().click();
   const { timing } = meantCard("pay-by-scan").lines.male.clip ?? {};
   expect(audio.parts).toEqual([{ from: 0, to: timing?.ends[1] }]);
@@ -144,7 +144,7 @@ test("More explains the large line, also a reply, says whose it is, and has no r
   await more.click();
   await expect.element(hears).toHaveAttribute("aria-expanded", "true");
   const yours = page.getByRole("list", { name: "You say: Can I pay by scanning a QR code?" });
-  expect(meaningsIn(yours.element())).toEqual(["scan", "pay", "can", "or not?", "polite word"]);
+  expect(meaningsIn(yours.element())).toEqual(["scan", "pay", "can", "yes or no?", "polite word"]);
 });
 
 test("with 200% zoom on a small phone a long word goes on in the next line and is not cut off", async () => {
@@ -181,7 +181,7 @@ test("on a desktop the meanings show at first, W takes them away and moves nothi
   const local = new Map<string, string>();
   const { router } = await mountApp(scan, { content: buildUpCatalog, local });
   await expect.element(row).toHaveAttribute("aria-pressed", "true");
-  await expect.poll(meanings).toEqual(["scan", "pay", "can", "or not?", "polite word"]);
+  await expect.poll(meanings).toEqual(["scan", "pay", "can", "yes or no?", "polite word"]);
   const card = page.getByRole("button", { name: /^They may say/ }).first();
   const tops = () => [boxOf(firstWord()).top, boxOf(card.element()).top];
   const before = tops();
@@ -224,7 +224,7 @@ test("a desktop opens without the meanings when the Learner took them away befor
 test("on a desktop a large reply shows its meanings, its card never does, and a line without them has no switch", async () => {
   await page.viewport(1280, 800);
   await mountApp(scan, { content: meantReplyCatalog });
-  await expect.poll(meanings).toEqual(["scan", "pay", "can", "or not?", "polite word"]);
+  await expect.poll(meanings).toEqual(["scan", "pay", "can", "yes or no?", "polite word"]);
   const spoken = page.getByRole("list", { name: "Word meanings" });
   await expect.element(spoken.getByRole("listitem").first()).toHaveTextContent("sà-gɛɛn: scan");
 

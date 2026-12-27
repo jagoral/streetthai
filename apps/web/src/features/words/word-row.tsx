@@ -45,6 +45,8 @@ export interface WordRowProps {
   drawing?: ComponentType | undefined;
   /** How people use the word, which stands under its picture. */
   uses?: readonly VerbUse[] | undefined;
+  /** Whether a Word Meaning stands under each word of those lines. */
+  hasMeanings?: boolean | undefined;
   /** This word and the one that differs from it only by its tone. Both stand under the picture. */
   twins?: readonly RowCard[] | undefined;
   /** The frames in which an opening row waits for its voice. */
@@ -59,9 +61,10 @@ export interface WordRowProps {
 
 /**
  * One word of a Word Set. A tap anywhere on the row plays it, and a second tap stops it. The row that plays
- * has a white fill and a heavier English word. A row with a drawing opens at the tap, and stays open until the
- * Learner closes it or taps another word. No ring waits on it, because every row plays. After each word
- * of Play all the ring stands at the start of its strokes, and the row says that it is the Learner's turn.
+ * has a white fill and a heavier English word. A row with a drawing or with lines opens at the tap, and
+ * stays open until the Learner closes it or taps another word. No ring waits on it, because every row plays.
+ * After each word of Play all the ring stands at the start of its strokes, and the row says that it is the
+ * Learner's turn.
  */
 export const WordRow = memo(function WordRow({
   card: { id, meaning, lines },
@@ -79,6 +82,7 @@ export const WordRow = memo(function WordRow({
   lanes,
   drawing,
   uses = noUses,
+  hasMeanings = false,
   twins,
   openingMotion,
   onClose,
@@ -88,6 +92,7 @@ export const WordRow = memo(function WordRow({
   const errorId = useId();
   const voiced = useVoiced();
   const line = lines[voice];
+  const opensUp = drawing !== undefined || uses.length > 0;
   const [heard, setHeard] = useState(0);
   const countHeard = () => setHeard((times) => times + 1);
   const playback = useClipPlayback({
@@ -95,12 +100,12 @@ export const WordRow = memo(function WordRow({
     url: line.clip?.url,
     autoPlay: step === "sounding",
     turn,
-    onEnd: step !== undefined ? onHeard : drawing === undefined ? undefined : countHeard,
+    onEnd: step !== undefined ? onHeard : opensUp ? countHeard : undefined,
     onBroken: step === undefined ? undefined : onBroken,
   });
   const ride = useBallRide({ playback, line, motion });
   const isPlayable = line.clip !== undefined;
-  const isOpen = isPlayable && isLast && step === undefined && drawing !== undefined;
+  const isOpen = isPlayable && isLast && step === undefined && opensUp;
   const opening = useOpeningWord({
     playback,
     isOpen,
@@ -138,8 +143,8 @@ export const WordRow = memo(function WordRow({
           onClick={({ detail }) => {
             if (onTap(index, id, detail > 0)) return;
             if (isOpen) opening.tap();
-            else if (drawing === undefined) playback.toggle();
-            else opening.open();
+            else if (opensUp) opening.open();
+            else playback.toggle();
           }}
           onMouseDown={keepFocus}
           onKeyDown={ignoreHeldKey}
@@ -199,8 +204,10 @@ export const WordRow = memo(function WordRow({
           <VerbUses
             meaning={meaning}
             uses={uses}
+            hasMeanings={hasMeanings}
             voice={voice}
             audio={audio}
+            motion={motion}
             onPlay={opening.giveWay}
           />
           {twins !== undefined && (

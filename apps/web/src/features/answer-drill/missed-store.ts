@@ -30,12 +30,13 @@ export function createMissedStore(openStorage: () => SettingStorage): MissedStor
     }
   }
 
-  const read = () => (missed ??= readKept() ?? []);
+  /** What the storage holds now, because progress from another device may have come into it. */
+  const read = () => (missed = (isFull ? undefined : readKept()) ?? missed ?? []);
 
   return {
     read,
     record(phraseId, meaning, isUnderstood) {
-      const kept = (isFull ? undefined : readKept()) ?? read();
+      const kept = read();
       const others = kept.filter(([id, one]) => id !== phraseId || one !== meaning);
       if (isUnderstood && others.length === kept.length) return;
       const next: Missed = isUnderstood ? others : [...others, [phraseId, meaning]];

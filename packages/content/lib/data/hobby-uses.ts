@@ -1,10 +1,11 @@
 import type { NewVerbLine, VerbUseSource } from "./verb-uses.ts";
 
 /**
- * Two or three lines for each word of the Word Set "Hobbies", by its word card: "I like …",
- * "I don't really like …" and, for the common ones, a question. It says "like" too, because
- * "Do you watch football?" can also be heard as an invitation. Somebody who has just
- * met the other person says "don't really like", because a plain "don't like" can sound blunt.
+ * Three lines for each word of the Word Set "Hobbies", by its word card: "I like …",
+ * "I don't really like …" and a question. Most questions say "like" too, because
+ * "Do you watch football?" can also be heard as an invitation. The gym is asked about as a
+ * habit, as people do. Somebody who has just met the other person says "don't really like",
+ * because a plain "don't like" can sound blunt.
  */
 export const hobbyUses: Readonly<Record<string, readonly VerbUseSource[]>> = {
   "word-go-to-the-sea": [
@@ -46,9 +47,15 @@ export const hobbyUses: Readonly<Record<string, readonly VerbUseSource[]>> = {
     notReally("series", "watching series"),
     asks("series", "Do you like watching series?", "like, watch, series, and the question word"),
   ],
+  "word-sing": [
+    likes("singing", "singing"),
+    notReally("singing", "singing"),
+    asks("singing", "Do you like singing?", "like, sing, song, and the question word"),
+  ],
   "word-football": [
     likes("football", "playing football"),
     notReally("football", "playing football"),
+    asks("football", "Do you like playing football?", "like, kick, ball, and the question word"),
   ],
   "word-watch-football": [
     likes("watch-football", "watching football"),
@@ -62,6 +69,7 @@ export const hobbyUses: Readonly<Record<string, readonly VerbUseSource[]>> = {
   "word-do-muay-thai": [
     likes("muay-thai", "doing Muay Thai"),
     notReally("muay-thai", "doing Muay Thai"),
+    asks("muay-thai", "Do you like doing Muay Thai?", "like, do boxing, and the question word"),
   ],
   "word-watch-muay-thai": [
     likes("watch-muay-thai", "watching Muay Thai"),
@@ -72,15 +80,31 @@ export const hobbyUses: Readonly<Record<string, readonly VerbUseSource[]>> = {
       "like, watch, boxing, and the question word",
     ),
   ],
-  "word-go-to-the-gym": [likes("gym", "going to the gym"), notReally("gym", "going to the gym")],
-  "word-run": [likes("running", "running"), notReally("running", "running")],
+  "word-go-to-the-gym": [
+    likes("gym", "going to the gym"),
+    notReally("gym", "going to the gym"),
+    asks("gym", "Do you ever go to the gym?", "go, gym, at all, and the question word"),
+  ],
+  "word-run": [
+    likes("running", "running"),
+    notReally("running", "running"),
+    asks("running", "Do you like running?", "like, run, and the question word"),
+  ],
   "word-swim": [
     likes("swimming", "swimming"),
     notReally("swimming", "swimming"),
     { phrase: "can-you-swim" },
   ],
-  "word-yoga": [likes("yoga", "doing yoga"), notReally("yoga", "doing yoga")],
-  "word-hike": [likes("hiking", "hiking"), notReally("hiking", "hiking")],
+  "word-yoga": [
+    likes("yoga", "doing yoga"),
+    notReally("yoga", "doing yoga"),
+    asks("yoga", "Do you like doing yoga?", "like, do, yoga, and the question word"),
+  ],
+  "word-hike": [
+    likes("hiking", "hiking"),
+    notReally("hiking", "hiking"),
+    asks("hiking", "Do you like hiking?", "like, hike, and the question word"),
+  ],
   "word-play-games": [
     likes("games", "playing games"),
     notReally("games", "playing games"),
@@ -91,9 +115,16 @@ export const hobbyUses: Readonly<Record<string, readonly VerbUseSource[]>> = {
     notReally("cooking", "cooking"),
     asks("cook", "Can you cook?", "make food, know how to, and the question word"),
   ],
-  "word-reading": [likes("reading", "reading"), notReally("reading", "reading")],
-  "word-taking-photos": [likes("photos", "taking photos"), notReally("photos", "taking photos")],
-  "word-sing": [likes("singing", "singing"), notReally("singing", "singing")],
+  "word-reading": [
+    likes("reading", "reading"),
+    notReally("reading", "reading"),
+    asks("reading", "Do you like reading?", "like, read, book, and the question word"),
+  ],
+  "word-taking-photos": [
+    likes("photos", "taking photos"),
+    notReally("photos", "taking photos"),
+    asks("photos", "Do you like taking photos?", "like, take, picture, and the question word"),
+  ],
 };
 
 /** The lines that are recorded for the hobbies alone. The app shows none of them before they have sound. */

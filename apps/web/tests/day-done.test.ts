@@ -168,7 +168,7 @@ test("the last new phrase ends nothing on the first day, and nothing where no ne
   last.meet(...course, "use-meter", "turn-left-here");
   last.at(24 + 9);
   last.open();
-  expect(last.end()).toMatchObject({ left: 2 });
+  expect(last.end()).toMatchObject({ left: course.length + 2 - 4 });
   last.leaveOld();
   expect(last.end()).toBeUndefined();
 });

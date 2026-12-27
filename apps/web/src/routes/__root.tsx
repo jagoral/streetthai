@@ -46,6 +46,7 @@ import type { NumbersFirst } from "../features/price-drill/numbers-first.tsx";
 import type { EnglishFirst } from "../features/words/english-first.ts";
 import { hasExchange } from "../lib/area-switch.ts";
 import type { ListScroll } from "../lib/list-scroll.ts";
+import type { OpenWords } from "../features/words/open-words.ts";
 import { loadingScript } from "../lib/watch-loading.ts";
 import type { ProgressSync } from "../sync/lazy-sync.ts";
 import type { StageMemory } from "../stage/stage-memory.ts";
@@ -74,6 +75,7 @@ export interface RouterContext {
   missedAnswers: MissedStore;
   focusReturn: FocusReturn;
   listScroll: ListScroll;
+  openWords: OpenWords;
   stage: StageMemory;
   soundsMark: SoundsMark;
   highPoliteNote: HighPoliteNote;

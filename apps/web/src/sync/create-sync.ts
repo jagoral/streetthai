@@ -9,6 +9,7 @@ import { deleteOldAreas, type OldAreasOptions } from "./delete-old-areas.ts";
 import { createExchange } from "./exchange.ts";
 import { exchangeAtMoments, type Surroundings } from "./exchange-moments.ts";
 import { createLeftProgress } from "./left-progress.ts";
+import { lookIntoFirst } from "./older-saves.ts";
 import {
   findAllUnclaimed,
   findUnclaimed,
@@ -64,11 +65,13 @@ export function createSync(options: SyncOptions): Sync {
     onNews: options.onNews,
   });
   const others = { openAll, inAreaTurn, inSavedTurn, openDatabase, today, newId };
-  const unclaimed: UnclaimedOptions = { ...others, area, session, record };
+  const unclaimed: UnclaimedOptions = { ...others, area, session, record, openOwn: options.openDb };
 
   return {
     async start() {
+      if (session.read() !== null) await options.openDb().catch(() => undefined);
       await exchangeAtMoments({ ...options, exchange });
+      await lookIntoFirst({ ...browser, inTurn: inAreaTurn }, openDatabase).catch(() => undefined);
       await deleteOldAreas({ ...others, openLocks, deleteDatabase: options.deleteDatabase });
     },
     async sendLast() {

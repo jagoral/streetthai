@@ -36,7 +36,7 @@ export const toneItems: readonly ToneItem[] = [
   {
     id: "tone-question-word",
     group: 7,
-    meaning: "or not? (makes a yes-or-no question)",
+    meaning: "yes or no? (makes a yes-or-no question)",
     tone: "high",
     soundSpelling: "mái",
   },

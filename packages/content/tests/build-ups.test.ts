@@ -26,8 +26,8 @@ const ka = { soundSpelling: "ká", tone: "high" } as const;
 
 const steps = [
   word("build-can", "can", [can], ["can"]),
-  word("build-can-i", "Can I?", [can, orNot], ["can", "or not?"]),
-  word("build-can-i-pay", "Can I pay?", [pay, can, orNot], ["pay", "can", "or not?"]),
+  word("build-can-i", "Can I?", [can, orNot], ["can", "yes or no?"]),
+  word("build-can-i-pay", "Can I pay?", [pay, can, orNot], ["pay", "can", "yes or no?"]),
 ];
 
 const payByScan = phraseCard({
@@ -38,14 +38,14 @@ const payByScan = phraseCard({
       thai: "สแกนจ่ายได้ไหมครับ",
       particle: "kráp",
       syllables: [...scan, pay, can, orNot, krap],
-      wordMeanings: ["scan", "pay", "can", "or not?"],
+      wordMeanings: ["scan", "pay", "can", "yes or no?"],
       clip,
     },
     female: {
       thai: "สแกนจ่ายได้ไหมคะ",
       particle: "ká",
       syllables: [...scan, pay, can, orNot, ka],
-      wordMeanings: ["scan", "pay", "can", "or not?"],
+      wordMeanings: ["scan", "pay", "can", "yes or no?"],
       clip,
     },
   },
@@ -181,7 +181,7 @@ describe("the words of a line", () => {
       [0, "sà-gɛɛn", "scan"],
       [2, "jàai", "pay"],
       [3, "dâai", "can"],
-      [4, "mái", "or not?"],
+      [4, "mái", "yes or no?"],
       [5, "kráp", "particle"],
     ]);
     const { wordMeanings: _meanings, ...bare } = line?.male ?? { syllables: [] };

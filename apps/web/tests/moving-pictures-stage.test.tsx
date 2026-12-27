@@ -22,6 +22,7 @@ import {
   wordsIn,
   yourTurn,
 } from "./moving-pictures-harness.tsx";
+import { holdAnimations } from "./stepped-motion.ts";
 
 useMovingPictures("moving-pictures-stage-test");
 
@@ -29,6 +30,7 @@ test("Play all gives each word the whole screen: one voice, one movement, the Le
   await setMotion("no-preference");
   const app = await open();
   await hear(app, "fast");
+  await holdAnimations();
   const clips = app.audio.started.length;
   for (const [index, { meaning }] of wordsIn(setId).entries()) {
     if (index === 0) await playAll().click();

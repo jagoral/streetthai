@@ -16,7 +16,7 @@ const ids = buildUpCatalog.topics.flatMap(({ scenes }) =>
 const large: Phone = { width: 342, largest: 128, meaningHeight: 20, meaningGap: 9, free: 540 };
 const small: Phone = { ...large, width: 312, largest: 104, free: 440 };
 
-test("the sizes of the frames, with “or not?” under mái", async () => {
+test("the sizes of the frames, with “yes or no?” under mái", async () => {
   expect(await sizes("can", "male", large)).toEqual([
     "128",
     "77",
