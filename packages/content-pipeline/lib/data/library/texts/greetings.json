@@ -202,6 +202,23 @@
       }
     ]
   },
+  "it-isnt": {
+    "meaning": "No, it isn't.",
+    "tip": "Use it for a wrong name, order or place. Mâi with a falling voice means not, while mái with a high voice asks the question.",
+    "line": "ไม่=mâi:f=not ใช่=châi:f=right *",
+    "replies": [
+      {
+        "meaning": "Oh, sorry!",
+        "question": false,
+        "line": "อ้าว=âao:f _ ขอโทษ=kɔ̌ɔ:r-tôot:f *"
+      },
+      {
+        "meaning": "Which one, then?",
+        "question": true,
+        "line": "แล้ว=lɛ́ɛo:h อัน=an:m ไหน=nǎi:r ล่ะ=lâ:f *"
+      }
+    ]
+  },
   "long-time-no-see": {
     "meaning": "Long time no see!",
     "tip": "Use it after weeks or months apart, not for someone you saw a few days ago.",
@@ -301,7 +318,7 @@
   },
   "sorry": {
     "meaning": "Sorry!",
-    "tip": "It also works as \"excuse me\", to get past someone or before a question.",
+    "tip": "It also works as \"excuse me\", to get past someone or before a question. It can soften a no to an older person too.",
     "line": "ขอโทษ=kɔ̌ɔ:r-tôot:f=sorry *",
     "replies": [
       {

@@ -173,7 +173,7 @@ export const muayThai: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["See you!", "What time are you coming tomorrow?"],
-          swapIn: "use this line or the one before, whichever is true",
+          swapIn: "use this line or the next one, whichever is true",
         },
         {
           id: "come-again-on-thursday",
