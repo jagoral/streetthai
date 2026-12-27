@@ -84,7 +84,10 @@ export function AnswerWords({ line, largest, ride, ring = true, marked }: Answer
         )}
         style={{
           width: lineWidth(syllables) * size.word,
-          marginRight: index < words.length - 1 ? meaningGap : undefined,
+          marginRight:
+            index < words.length - 1
+              ? spaceAfterMeaning(widths[index] ?? 0, lineWidth(syllables) * size.word)
+              : undefined,
         }}
       >
         {meaning}
@@ -119,6 +122,11 @@ export function AnswerWords({ line, largest, ride, ring = true, marked }: Answer
       <RidingBall ride={ride} size={size} />
     </div>
   );
+}
+
+/** A meaning that is narrower than its word already has free space beside it. */
+function spaceAfterMeaning(meaning: number, word: number): number {
+  return Math.min(meaningGap, Math.max(0, meaning + meaningGap - word));
 }
 
 const gaps: ToneGaps = { word: lineWordGap, join: 0.215 };

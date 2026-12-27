@@ -47,6 +47,7 @@ import { routeTree } from "./routeTree.gen.ts";
 import { focusNewTitles } from "./lib/title-focus.ts";
 import { holdArea } from "./sync/area-hold.ts";
 import { createLazySync, type ProgressSync } from "./sync/lazy-sync.ts";
+import { createStallVisits } from "./features/stall/stall-visits.ts";
 import { createShowNews } from "./sync/show-news.ts";
 import { createStageMemory } from "./stage/stage-memory.ts";
 import type { RouterContext } from "./routes/__root.tsx";
@@ -142,6 +143,7 @@ export function getRouter() {
     soundsMark: createSoundsMark(area.openStorage),
     highPoliteNote: createHighPoliteNote(area.openStorage),
     conversationStore: createConversationStore(area.openStorage),
+    stallVisits: createStallVisits(area.openStorage),
     movingPictures,
   };
   const { audio } = context;

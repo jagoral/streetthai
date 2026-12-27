@@ -19,6 +19,8 @@ export interface FirstHearingOptions {
   stopCounts?: boolean;
   /** Another speed, and a start of the clip by something else than Play. */
   replay?: Pick<ClipPlaybackOptions, "autoPlay" | "turn" | "playbackRate">;
+  /** `onBroken` of `useClipPlayback`. */
+  onBroken?: ClipPlaybackOptions["onBroken"];
   motion: RideMotion;
 }
 
@@ -41,12 +43,13 @@ export function useFirstHearing({
   playsByItself,
   stopCounts = false,
   replay,
+  onBroken,
   motion,
 }: FirstHearingOptions): FirstHearing {
   const heard = useHeard();
   const [waitsToPlay, setWaitsToPlay] = useState(playsByItself);
   const [justStarted, setJustStarted] = useState(false);
-  const playback = useClipPlayback({ audio, url, ...replay, onEnd: heard.hear });
+  const playback = useClipPlayback({ audio, url, ...replay, onEnd: heard.hear, onBroken });
   const sound = useLineSound(playback, motion);
   const { toggle, clipTime } = playback;
   const isStartedElsewhere = replay?.autoPlay === true;
@@ -73,7 +76,7 @@ export function useFirstHearing({
     sound,
     isHeard: heard.isHeard,
     play() {
-      if (justStarted) return;
+      if (justStarted && playback.status === "playing") return;
       setWaitsToPlay(false);
       toggle();
     },

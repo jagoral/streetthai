@@ -120,9 +120,6 @@ describe("line by line", () => {
     expect([keyOf(nurse), nurse.showsMore]).toEqual(["own-work", false]);
     const nice = at({ part: "learn", key: "nice" }, polish);
     expect(conversationRun(nice, { type: "showed-more" })).toBe(nice);
-    const price = at({ part: "stall", key: "price" });
-    expect(isAsking(price)).toBe(true);
-    expect(conversationRun(price, { type: "showed-more" })).toBe(price);
   });
 
   test("“None of these” takes the question back, and Back shows it again", () => {

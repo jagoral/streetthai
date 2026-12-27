@@ -1,7 +1,7 @@
 import type { Voice } from "@streetthai/content";
 
-/** The lines with Bee in the order they are said. */
-const beeKeys = [
+/** The lines in the order they are said. */
+const stepKeys = [
   "own-hello",
   "hello",
   "own-name",
@@ -13,18 +13,6 @@ const beeKeys = [
   "own-work",
   "nice",
   "nice-too",
-] as const;
-
-/** The lines at the stall in the order they are said. */
-const stallKeys = [
-  "own-to-go",
-  "wait",
-  "own-ask-price",
-  "price",
-  "own-ask-to-pay",
-  "only-cash",
-  "own-thanks",
-  "come-again",
 ] as const;
 
 /** What the Learner said about themselves. It stays on this device. */
@@ -39,20 +27,13 @@ export interface Choices {
   readonly occupation: string | undefined;
 }
 
-export type StepKey = BeeKey | StallKey;
+export type StepKey = (typeof stepKeys)[number];
 
-export type BeeKey = (typeof beeKeys)[number];
+/** `learn`: line by line. `talk`: the same conversation from memory, which the Learner begins. */
+export type Part = "learn" | "talk";
 
-export type StallKey = (typeof stallKeys)[number];
-
-/**
- * `learn`: line by line. `talk`: the same conversation from memory, which the Learner begins. `stall`: the talk
- * at the drinks stall, from memory too, because its lines were learned as phrases.
- */
-export type Part = "learn" | "talk" | "stall";
-
-/** A page with the Learner's lines. `lines`: before Talk with Bee. `done`: after it. `paid`: after the stall. */
-export type EndPage = "lines" | "done" | "paid";
+/** A page with the Learner's lines. `lines`: before Talk with Bee. `done`: after it. */
+export type EndPage = "lines" | "done";
 
 /** What the page shows: a line, the Learner's own lines, or the same page after Talk with Bee. */
 export type Place = { readonly part: Part; readonly key: StepKey } | { readonly part: EndPage };
@@ -72,8 +53,7 @@ export function keysOf(
   part: Part,
   { occupation }: Pick<Choices, "occupation">,
 ): readonly StepKey[] {
-  if (part === "stall") return stallKeys;
-  return beeKeys.filter((key) => {
+  return stepKeys.filter((key) => {
     if (key === "own-hello") return part === "talk";
     if (occupation !== "none") return true;
     return key !== "own-work" && (key !== "ask-work" || part === "learn");

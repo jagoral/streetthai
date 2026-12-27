@@ -11,6 +11,7 @@ import { createHighPoliteNote } from "../src/features/learner/high-polite-note.t
 import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createFirstSave } from "../src/features/saved/first-save.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
+import { createStallVisits } from "../src/features/stall/stall-visits.ts";
 import { createSavedStore } from "../src/features/saved/saved-store.ts";
 import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
 import { createNumbersFirst } from "../src/features/price-drill/numbers-first.tsx";
@@ -63,6 +64,7 @@ export function routerContext(content: ContentCatalog): RouterContext {
     soundsMark: createSoundsMark(() => window.localStorage),
     highPoliteNote: createHighPoliteNote(() => window.localStorage),
     conversationStore: createConversationStore(() => window.localStorage),
+    stallVisits: createStallVisits(() => window.localStorage),
     movingPictures,
   };
 }
