@@ -1,5 +1,5 @@
+import { Tick } from "../../components/tick.tsx";
 import { asTitle } from "../../lib/as-title.ts";
-import { Tick } from "../steps/step-player.tsx";
 
 export interface OpenedTitleProps {
   meaning: string;
