@@ -58,12 +58,12 @@ export function DishScreen({
   const { slug, kind, note } = dish;
   const back = dishWayBack(search);
   const said = useDishOrder({ dish, changes, short }, voice);
-  const { chosen, lines, longer, isLongerSame } = said;
+  const { chosen, lines, longer, isUsual } = said;
   const playbackRate = useSlower(slower) ? slowerRate : 1;
   const spoken = useSpokenLines({ audio, urls: clipsOf(lines), playbackRate });
   const sound = useOrderSound({ audio, lines, playbackRate, motion });
   const [isLonger, setIsLonger] = useState(false);
-  if (isLonger && !isLongerSame) setIsLonger(false);
+  if (isLonger && !isUsual) setIsLonger(false);
 
   return (
     <ScreenFrame
@@ -114,7 +114,7 @@ export function DishScreen({
           />
         </div>
       }
-      footerClassName="bg-background before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-4 before:bg-linear-to-t before:from-background before:to-transparent pt-2 pb-[max(20px,env(safe-area-inset-bottom,0px))] compact:pb-[max(12px,env(safe-area-inset-bottom,0px))] short:pt-1.5 short:pb-[max(8px,env(safe-area-inset-bottom,0px))]"
+      footerClassName="z-20 bg-background before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-4 before:bg-linear-to-t before:from-background before:to-transparent pt-2 pb-[max(20px,env(safe-area-inset-bottom,0px))] compact:pb-[max(12px,env(safe-area-inset-bottom,0px))] short:pt-1.5 short:pb-[max(8px,env(safe-area-inset-bottom,0px))]"
       footer={
         <div className="mx-auto flex max-w-[390px] px-2">
           <ShowTheVendor said={said} voice={voice} playback={spoken} onOpen={sound.stop} />
@@ -140,7 +140,7 @@ export function DishScreen({
           <>
             <LongerWayButton
               isOpen={isLonger}
-              isThere={isLongerSame}
+              isThere={isUsual}
               onPress={() => setIsLonger((last) => !last)}
               className="mt-2 min-h-11 self-start"
             />

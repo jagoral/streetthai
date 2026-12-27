@@ -307,13 +307,22 @@ test.each([
   "at %i x %i and zoom %i every meat is in sight above Show the vendor",
   async (width, height, zoom) => {
     await page.viewport(width, height);
-    await mountApp("/food/pad-kra-pao", { content: recorded });
+    const content = { ...frozenCatalog, getShortOrders: todaysCatalog.getShortOrders };
+    await mountApp("/food/pad-kra-pao", { content });
     await expect.element(change("minced pork")).toBeVisible();
     if (zoom > 1) await zoomText(zoom);
     await settle(page.getByRole("main").element());
     await change("minced pork").click();
     await expect.element(meats()).toBeVisible();
     await settle(meats().element());
+    expect(meatsUnderText()).toEqual([]);
+    await meats()
+      .getByRole("button", { name: /Chicken$/ })
+      .click();
+    await change("chicken").click();
+    await settle(meats().element());
+    expect(meatsUnderText()).toEqual([]);
+    expect(meats().getByRole("button").elements()).toHaveLength(5);
     const vendor = boxOf(page.getByRole("button", { name: "Show the vendor" }).element());
     for (const meat of meats().getByRole("button").elements()) {
       const { left, right, top, bottom } = boxOf(meat);
@@ -323,6 +332,84 @@ test.each([
     }
   },
 );
+
+test.each([
+  [320, 568],
+  [390, 844],
+  [1280, 800],
+])(
+  "at %i x %i the frame of the meat touches no other word and no meaning",
+  async (width, height) => {
+    await page.viewport(width, height);
+    const content = { ...frozenCatalog, getShortOrders: todaysCatalog.getShortOrders };
+    await mountApp("/food/pad-kra-pao", { content });
+    const names = ["minced pork", "chicken", "crispy pork", "beef", "shrimp"] as const;
+    const cut: string[] = [];
+    for (const [index, name] of names.entries()) {
+      if (index > 0) {
+        const last = names[index - 1] ?? "";
+        await chooseMeat(last, `${name.charAt(0).toUpperCase()}${name.slice(1)}`);
+      }
+      await expect.element(change(name)).toBeVisible();
+      await settle(page.getByRole("main").element());
+      cut.push(...wordsUnder(change(name).element()).map((text) => `${name}: ${text}`));
+    }
+    expect(cut).toEqual([]);
+  },
+);
+
+test.each([
+  [320, 568],
+  [360, 640],
+])(
+  "at %i x %i a tap on each meat of the second row arrives while the order sounds",
+  async (width, height) => {
+    await page.viewport(width, height);
+    const content = { ...frozenCatalog, getShortOrders: todaysCatalog.getShortOrders };
+    const { audio } = await mountApp("/food/pad-kra-pao", { content });
+    await change("minced pork").click();
+    await settle(meats().element());
+    const buttons = meats().getByRole("button").elements();
+    const firstRow = Math.min(...buttons.map((button) => boxOf(button).top));
+    const secondRow = buttons.filter((button) => boxOf(button).top > firstRow + 10);
+    const names = secondRow.map((button) => button.lastElementChild?.textContent ?? "");
+    expect(names).toContain("Shrimp");
+    await meats()
+      .getByRole("button", { name: /Chicken$/ })
+      .click();
+    let last = "chicken";
+    for (const name of names) {
+      await expect.element(play()).toHaveAttribute("aria-pressed", "true");
+      const before = audio.started.length;
+      await change(last).click();
+      await settle(meats().element());
+      const { x, y } = centreOf(
+        meats()
+          .getByRole("button", { name: new RegExp(`${name}$`) })
+          .element(),
+      );
+      await userEvent.click(document.elementFromPoint(x, y) ?? document.body);
+      last = name.toLowerCase();
+      await expect.element(change(last)).toBeVisible();
+      await expect.poll(() => audio.started.length).toBe(before + 1);
+    }
+  },
+);
+
+test("on a laptop the vendor sees what the dish usually has only beside the usual meat", async () => {
+  await page.viewport(1280, 800);
+  await mountApp("/food/pad-kra-pao", { content: recorded });
+  const vendor = page.getByRole("dialog");
+  const usually = vendor.getByText(/usually with minced pork/);
+  const open = page.getByRole("button", { name: "Show the vendor" });
+  await open.click();
+  await expect.element(usually).toBeVisible();
+  await vendor.getByRole("button", { name: "Close" }).click();
+  await chooseMeat("minced pork", "Chicken");
+  await open.click();
+  await expect.element(vendor.getByText(/with chicken/).first()).toBeVisible();
+  await expect.element(usually).not.toBeInTheDocument();
+});
 
 test("the vendor reads the chosen meat and every extra in Thai", async () => {
   await mountApp("/food/pad-kra-pao", { content: recorded });
@@ -379,6 +466,31 @@ function change(meat: string) {
 function placesOnPage(): readonly number[] {
   const warning = page.getByRole("main").getByText(notEverything).element();
   return [boxOf(warning).top + window.scrollY, boxOf(slot("order-line")).height].map(Math.round);
+}
+
+/** The words and meanings that the edge of `frame` cuts or touches. */
+function wordsUnder(frame: Element): readonly (string | null)[] {
+  const edge = boxOf(frame);
+  const texts = document.querySelectorAll(
+    '[data-slot="order-line"] :is([data-slot="tone-syllable-text"], [data-slot="word-meaning"])',
+  );
+  const cut = [...texts].filter((text) => {
+    const { left, right, top, bottom } = boxOf(text);
+    const isInside = left >= edge.left && right <= edge.right;
+    const isAway = right <= edge.left || left >= edge.right;
+    return bottom > edge.top && top < edge.bottom && !isInside && !isAway;
+  });
+  return cut.map(({ textContent }) => textContent);
+}
+
+/** The meats whose middle cannot be tapped, because something else lies over it. */
+function meatsUnderText(): readonly (string | null)[] {
+  const buttons = meats().getByRole("button").elements();
+  const covered = buttons.filter((button) => {
+    const { x, y } = centreOf(button);
+    return !button.contains(document.elementFromPoint(x, y));
+  });
+  return covered.map(({ textContent }) => textContent);
 }
 
 async function chooseMeat(before: string, meat: string): Promise<void> {
