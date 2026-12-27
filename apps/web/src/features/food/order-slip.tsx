@@ -75,14 +75,13 @@ export function OrderSlip({
         onToggle={() => setIsLonger(false)}
         onChoose={(next: ShortOrder) => {
           choose(next);
-          sound.sayNew(0, next.lines[voice]);
+          sound.stop();
         }}
       />
     );
   return (
     <section
       aria-labelledby="your-order"
-      data-ride-still={isPhone && sound.saysNew ? "" : undefined}
       className={cn(
         "order-slip relative shrink-0 text-card-foreground",
         isPhone
@@ -97,6 +96,7 @@ export function OrderSlip({
             label="Play your order"
             ride={{ home: button, ballIsOut: ride.ballIsOut }}
             size="small"
+            news={newsOf(sound.unheard.flatMap((place) => says[place] ?? []))}
           />
         )}
         <div>
@@ -122,6 +122,9 @@ export function OrderSlip({
           </div>
         )}
       </div>
+      <p role="status" className="sr-only">
+        {[`${said.says}.`, ...says.slice(1)].join(" ")}
+      </p>
       <ClipError playback={play} className="pb-2 text-left" />
       <ol aria-label="Your order, line by line">
         {lines.map((line, index) => (
@@ -190,6 +193,11 @@ export function OrderSlip({
       </ol>
     </section>
   );
+}
+
+/** What Play says first, for somebody who cannot see its mark. */
+function newsOf(lines: readonly string[]): string | undefined {
+  return lines.length === 0 ? undefined : `Says what is new first: ${lines.join(" ")}`;
 }
 
 interface LineNameProps {
