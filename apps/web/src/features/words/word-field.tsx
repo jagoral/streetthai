@@ -82,6 +82,12 @@ export function WordField({ text, onChange, onKeyDown, onEnter, ref }: WordField
 
 const fieldName = "Find a word, phrase or dish";
 
+/** A word that plays leaves the focus where it was, and the keyboard would hide half of the words. */
+export function putKeyboardAway(): void {
+  const { activeElement } = document;
+  if (activeElement instanceof HTMLInputElement) activeElement.blur();
+}
+
 /** What stands in the field of the page from the server, before the app takes it over. */
 function typedBefore(id: string): string {
   if (typeof document === "undefined") return "";

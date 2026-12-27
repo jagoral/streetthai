@@ -1,6 +1,7 @@
 import type { Voice, WordCard } from "@streetthai/content";
 import type { TasteChoice } from "../features/food/taste-choice.ts";
 import type { HomeVisit } from "../features/home/use-next-on-home.ts";
+import type { FoundIn } from "../features/saved/list-search.ts";
 
 /** What a screen leaves for the next one. In memory only, so a reload starts clean. */
 export interface StageMemory {
@@ -22,8 +23,11 @@ export interface StageMemory {
   returnsTo: ReturnPlace | undefined;
   /** Which list the Learner has just left for Phrases, and how, for the moment in which Phrases opens. */
   leftList: LeftList | undefined;
-  /** What the Learner looks for in the field "Find a word". It is empty again in Phrases and in a Topic. */
-  findText: string;
+  /**
+   * What the Learner looks for in the field "Find a word", for the way back from a result. The one of the Word
+   * Sets is empty again in Phrases and in a Topic, and the one of Phrases in a Topic and in another tab.
+   */
+  readonly findText: Record<FoundIn, string>;
   /** The words of the sets that this field has loaded, by the id of the set. */
   readonly foundSets: Map<string, readonly WordCard[]>;
   /** Whether the words of a phrase stand over their meanings. Off when the app opens. */
@@ -73,7 +77,7 @@ export function createStageMemory(): StageMemory {
     visits: new Map(),
     returnsTo: undefined,
     leftList: undefined,
-    findText: "",
+    findText: { words: "", phrases: "" },
     foundSets: new Map(),
     wordByWord: false,
     home: undefined,

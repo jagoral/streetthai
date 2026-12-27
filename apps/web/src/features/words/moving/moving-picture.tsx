@@ -38,7 +38,7 @@ interface VoiceTimes extends CSSProperties {
   "--voice-for": string;
 }
 
-function voiceTimes(timing: ClipTiming | undefined): VoiceTimes | undefined {
+export function voiceTimes(timing: ClipTiming | undefined): VoiceTimes | undefined {
   const [start, end] = [timing?.starts[0], timing?.ends.at(-1)];
   if (start === undefined || end === undefined) return undefined;
   return { "--voice-at": `${start}s`, "--voice-for": `${end - start}s` };

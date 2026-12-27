@@ -7,6 +7,8 @@ export interface PictureStepOptions {
   /** How often the clip of the word sounded to its end. */
   readonly heard: number;
   readonly motion?: RideMotion | undefined;
+  /** Whether the picture stays for the next tap, which then moves it with the first voice. */
+  readonly stays?: boolean;
 }
 
 export interface PictureState {
@@ -26,6 +28,7 @@ export function usePictureStep({
   playback: { status, toggle, stop, clipTime },
   heard,
   motion = browserMotion,
+  stays = false,
 }: PictureStepOptions): PictureState | undefined {
   const [step, setStep] = useState<PictureState["step"]>(0);
   const [place, setPlace] = useState<PicturePlace>("away");
@@ -36,7 +39,7 @@ export function usePictureStep({
   if (isPlaying !== wasPlaying) {
     setWasPlaying(isPlaying);
     if (isPlaying && place !== "says") {
-      setPlace("away");
+      setPlace(stays && place !== "away" ? "says" : "away");
       if (step === 2) setStep(0);
     }
     if (!isPlaying && place === "says") {
@@ -112,7 +115,7 @@ const standsFor = 520;
 const looksFor = 900;
 
 /** Calls `act` on the first frame that is at least `wait` ms later. Returns how to cancel it. */
-function after(motion: RideMotion, wait: number, act: () => void): () => void {
+export function after(motion: RideMotion, wait: number, act: () => void): () => void {
   let since: number | undefined;
   return when(
     motion,
@@ -125,7 +128,11 @@ function after(motion: RideMotion, wait: number, act: () => void): () => void {
 }
 
 /** Calls `act` on the first frame on which `isTime`. Returns how to cancel it. */
-function when(motion: RideMotion, isTime: (time: number) => boolean, act: () => void): () => void {
+export function when(
+  motion: RideMotion,
+  isTime: (time: number) => boolean,
+  act: () => void,
+): () => void {
   const look = (time: number) => {
     if (isTime(time)) act();
     else cancel = motion.nextFrame(look);

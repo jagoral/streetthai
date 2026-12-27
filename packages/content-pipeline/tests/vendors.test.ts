@@ -6,6 +6,7 @@ import {
   createElevenLabsSpeaker,
   createElevenLabsTranscriber,
   createCutter,
+  createSoundReader,
   createMaster,
   ElevenLabsError,
   LoudnessReportError,
@@ -143,4 +144,12 @@ test("cuts away what a clip says before a moment", async () => {
   });
   expect(await cutFrom(new Uint8Array([1]), 0.72)).toEqual(new Uint8Array([7]));
   expect(filters).toEqual(["atrim=start=0.720,asetpts=PTS-STARTPTS"]);
+});
+
+test("reads a clip as uncompressed sound", async () => {
+  const readSound = createSoundReader(async (args) => {
+    expect(args.join(" ")).toBe("-i pipe:0 -f s16le -ar 24000 -ac 1 pipe:1");
+    return { stdout: new Uint8Array([1, 0, 255, 255]), stderr: "" };
+  });
+  expect(await readSound(new Uint8Array([1]))).toEqual(new Int16Array([1, -1]));
 });

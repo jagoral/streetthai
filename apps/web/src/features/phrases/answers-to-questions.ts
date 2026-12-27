@@ -129,7 +129,21 @@ export const answers: readonly KnownAnswer[] = [
     isExample: true,
   },
   {
+    card: "live-here",
+    question: "Have you been here long?",
+    answer: "three-days",
+    meaning: "Three days.",
+    isExample: true,
+  },
+  {
     card: "on-holiday",
+    question: "How many days have you been here?",
+    answer: "three-days",
+    meaning: "Three days.",
+    isExample: true,
+  },
+  {
+    card: "three-days",
     question: "Do you like Thailand?",
     answer: "yes-i-like-it",
     meaning: "Yes, I like it.",

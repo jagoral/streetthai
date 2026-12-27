@@ -1,6 +1,13 @@
 import type { Voice, WordSetSummary } from "@streetthai/content";
 import { getRouteApi, Link } from "@tanstack/react-router";
-import { useCallback, useState, type CSSProperties, type RefObject } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type RefObject,
+} from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { toneText } from "../../components/tone-syllables.tsx";
@@ -10,6 +17,10 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 import type { RowCard } from "../phrases/phrase-row.tsx";
 import { listSearch, originSearch, type SetOrigin } from "../saved/list-search.ts";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
+import biggerStyles from "./bigger/bigger.css?inline";
+import { useSteadyRows } from "./bigger/steady-rows.ts";
+import { biggerWay } from "./bigger/way.ts";
+import { WordStage } from "./bigger/word-stage.tsx";
 import { GLIDE_MS } from "./glide-scroll.ts";
 import { useSetPictures } from "./moving/use-set-pictures.ts";
 import { leadsInCircle } from "./phrase-words.ts";
@@ -19,6 +30,7 @@ import {
   keepWordWhole,
   letterParts,
   noteParts,
+  rowsInTwoColumns,
   wordsOf,
 } from "./set-words.ts";
 import { FADE_MS, type PlayAllHere } from "./use-play-all.ts";
@@ -35,6 +47,7 @@ export function LettersLink({ set }: SetProps) {
   return (
     <SoundsLink
       name={openerIn(wordsOf(set.id), "sounds")}
+      toVowels={letters.length > 0}
       label={
         letters.length === 0
           ? soundsTitle
@@ -159,52 +172,112 @@ export function WordRows({
   const { movingPictures } = root.useRouteContext();
   const pictures = useSetPictures(movingPictures, set.id);
   const [last, setLast] = useState<string | undefined>(undefined);
-  const { state, tapRow, onBroken } = playAll;
+  const way = pictures === undefined ? undefined : biggerWay();
+  const [open, setOpen] = useState<string | undefined>(undefined);
+  const [stage, setStage] = useState<{ start: number; isShow: boolean } | undefined>(undefined);
+  const list = useRef<HTMLDivElement>(null);
+  useSteadyRows(list, open, last);
+  const { state, tapRow, onBroken, toggle } = playAll;
   const { at, turn, failed } = state;
-  if (at !== undefined && last !== undefined) setLast(undefined);
+  if (at !== undefined && last !== undefined) {
+    setLast(undefined);
+    setOpen(undefined);
+  }
+  const isPlayingAll = at !== undefined;
+  useEffect(() => {
+    if (way !== "stage" || !isPlayingAll) return;
+    toggle();
+    setStage({ start: 0, isShow: true });
+  }, [isPlayingAll, toggle, way]);
+  const closeStage = useCallback((id: string | undefined) => {
+    setStage(undefined);
+    list.current
+      ?.querySelector<HTMLElement>(`[data-word="${id}"] button`)
+      ?.focus({ preventScroll: true });
+  }, []);
   const tap = useCallback(
     (index: number, id: string, isPointer: boolean) => {
+      if (way === "stage") {
+        setStage({ start: index, isShow: false });
+        return true;
+      }
       const isDealtWith = tapRow(index, isPointer);
-      if (!isDealtWith) setLast(id);
+      if (!isDealtWith) {
+        setLast(id);
+        setOpen((now) => (now === id ? now : undefined));
+      }
       return isDealtWith;
     },
-    [tapRow],
+    [tapRow, way],
   );
   const lanes = hasLanes(cards);
+  const placed = cards.map((card, index) => ({ card, index }));
+  const half = rowsInTwoColumns(set);
+  const isSplit = way === "row" && style?.gridTemplateRows !== undefined;
+  const columns = isSplit ? [placed.slice(0, half), placed.slice(half)] : [placed];
   return (
     <>
       {pictures !== undefined && (
         <style href={`moving-${set.id}`} precedence="moving">
-          {pictures.styles}
+          {pictures.styles + biggerStyles}
         </style>
       )}
-      <ul
-        aria-label={set.title}
+      {stage !== undefined && pictures !== undefined && (
+        <WordStage
+          cards={cards}
+          pictures={pictures}
+          voice={row.voice}
+          audio={row.audio}
+          start={stage.start}
+          isShowAtStart={stage.isShow}
+          title={set.title}
+          onClose={closeStage}
+        />
+      )}
+      <div
+        ref={list}
         data-ride-still={at === undefined ? undefined : ""}
         data-slides={at?.slides === true ? "" : undefined}
         data-still={isStill ? "" : undefined}
         className={cn("word-rows", className)}
-        style={{ ...fillTimes, ...style }}
+        style={{
+          ...fillTimes,
+          ...style,
+          ...(isSplit && { gridTemplateRows: "none", gridAutoFlow: "row", alignItems: "start" }),
+        }}
       >
-        {cards.map((card, index) => (
-          <WordRow
-            key={card.id}
-            card={card}
-            index={index}
-            isLast={at === undefined ? card.id === last : index === at.index}
-            onTap={tap}
-            step={index === at?.index ? at.step : undefined}
-            turn={index === at?.index ? turn : 0}
-            isPassedOver={failed.includes(card.id)}
-            onHeard={onHeard}
-            onBroken={onBroken}
-            lanes={lanes}
-            drawing={pictures?.drawings[card.id]}
-            pictureMotion={pictures?.motion}
-            {...row}
-          />
+        {columns.map((column, place) => (
+          <ul
+            key={place}
+            aria-label={set.title}
+            className={columns.length > 1 ? "min-w-0" : "contents"}
+          >
+            {column.map(({ card, index }) => (
+              <WordRow
+                key={card.id}
+                card={card}
+                index={index}
+                isLast={at === undefined ? card.id === last : index === at.index}
+                onTap={tap}
+                step={index === at?.index ? at.step : undefined}
+                turn={index === at?.index ? turn : 0}
+                isPassedOver={failed.includes(card.id)}
+                onHeard={onHeard}
+                onBroken={onBroken}
+                lanes={lanes}
+                drawing={pictures?.drawings[card.id]}
+                pictureMotion={pictures?.motion}
+                open={
+                  way === "row"
+                    ? { isOpen: open === card.id, onOpen: () => setOpen(card.id) }
+                    : undefined
+                }
+                {...row}
+              />
+            ))}
+          </ul>
         ))}
-      </ul>
+      </div>
     </>
   );
 }

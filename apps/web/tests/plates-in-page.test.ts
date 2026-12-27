@@ -27,7 +27,7 @@ test.each([
 
 test("the empty plate of each dish is the plate, bowl or neither of its picture", () => {
   const pictures = readdirSync(directory)
-    .filter((name) => name.endsWith(".svg"))
+    .filter((name) => name.endsWith(".svg") && !name.endsWith("-layers.svg"))
     .toSorted();
   const having = (part: string) =>
     pictures

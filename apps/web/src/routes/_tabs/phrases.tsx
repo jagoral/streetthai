@@ -11,11 +11,13 @@ import {
 import { usePhraseCards } from "../../features/phrases/use-phrase-cards.ts";
 import { useSavedRows } from "../../features/saved/use-saved.tsx";
 import { topicOpenedLast } from "../../features/topics/next-phrase.ts";
+import { emergencyPhrases } from "../../features/topics/emergency.ts";
 import { usePlaces } from "../../features/topics/places.ts";
 import { loadRowCards } from "../../features/topics/topic-cards.ts";
 import { topicsList } from "../../features/topics/topic-words.ts";
 import { TopicsDesktop } from "../../features/topics/topics-desktop.tsx";
 import { TopicsTab } from "../../features/topics/topics-tab.tsx";
+import { useFoundWordsSource } from "../../features/words/use-found-words-source.ts";
 import { ByWidth } from "../../stage/by-width.tsx";
 import { pageTitle } from "../../lib/page-title.ts";
 
@@ -32,7 +34,7 @@ export const Route = createFileRoute("/_tabs/phrases")({
 function PhrasesPage() {
   const { stage } = Route.useRouteContext();
   useEffect(() => {
-    stage.findText = "";
+    stage.findText.words = "";
   }, [stage]);
   return <ByWidth phone={<PhrasesOnPhone />} desktop={<PhrasesOnDesktop />} />;
 }
@@ -49,6 +51,7 @@ function PhrasesOnPhone() {
       places={usePlaces(places)}
       focusReturn={focusReturn}
       savedCount={useSavedRows(saved, content.phrases)?.length}
+      source={useFoundWordsSource()}
       sets={content.wordSets}
       hasPrices={content.priceCount > 0}
       hasAnswers={hasAnswers(content.phrases)}
@@ -96,6 +99,8 @@ function PhrasesOnDesktop() {
       topics={content.topics}
       topic={topic}
       opensLast
+      source={useFoundWordsSource()}
+      emergency={topic === undefined ? [] : emergencyPhrases(topic, content.phrases)}
       sets={content.wordSets}
       hasPrices={content.priceCount > 0}
       hasAnswers={hasAnswers(content.phrases)}
