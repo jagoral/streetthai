@@ -557,7 +557,7 @@
       "id": "learning-thai",
       "status": "generated",
       "meaning": "I'm learning Thai.",
-      "tip": "Say it when people switch to English, or when they speak too fast.",
+      "tip": "Say it when somebody praises your Thai, or asks what you do in Thailand.",
       "lines": {
         "male": {
           "thai": "เรียนภาษาไทยอยู่ครับ",
@@ -833,7 +833,7 @@
       "id": "thank-you-so-much",
       "status": "generated",
       "meaning": "Thank you so much.",
-      "tip": "For something small, kɔ̀ɔp-kun is enough without mâak ləəi.",
+      "tip": "Say it when somebody really helped you, such as a stranger who showed you the way. For something small, kɔ̀ɔp-kun is enough.",
       "lines": {
         "male": {
           "thai": "ขอบคุณมากเลยครับ",
@@ -1917,7 +1917,7 @@
       "id": "really-really-delicious",
       "status": "generated",
       "meaning": "Really, really delicious!",
-      "tip": "Keep it for people you already chat with, and put all your energy into sùt sùt.",
+      "tip": "Sùt sùt is stronger than mâak, very. Keep it for people you already chat with; for others, à-rɔ̀i mâak is enough.",
       "lines": {
         "male": {
           "thai": "อร่อยสุดๆ เลยครับ",
@@ -2275,7 +2275,7 @@
       "id": "pay-by-scan",
       "status": "generated",
       "meaning": "Can I scan to pay?",
-      "tip": "Many foreign bank apps cannot pay Thai QR codes, so test yours first and carry cash. Thai often leaves out the word for \"I\".",
+      "tip": "Many foreign bank apps cannot pay Thai QR codes, so test yours first and carry cash. Without cash, ask before you order.",
       "lines": {
         "male": {
           "thai": "สแกนได้ไหมครับ",
@@ -3033,7 +3033,7 @@
       "id": "slept-well",
       "status": "generated",
       "meaning": "Did you sleep well?",
-      "tip": "Ask people you know well. Mái is a neutral question word, not impatient like the English \"or not?\".",
+      "tip": "Ask people you know well, such as a friend you travel with, when you meet in the morning.",
       "lines": {
         "male": {
           "thai": "หลับสบายไหมครับ",
@@ -3821,7 +3821,7 @@
       "id": "take-care",
       "status": "generated",
       "meaning": "Have a safe trip!",
-      "tip": "Say this to someone leaving on a journey. After ná, women say ká, even when it is not a question.",
+      "tip": "Say this to someone leaving on a journey. Ná makes a line softer and friendlier, as in the goodbye bpai gɔ̀ɔn ná.",
       "lines": {
         "male": {
           "thai": "เดินทางปลอดภัยนะครับ",
@@ -4453,7 +4453,7 @@
       "id": "awesome",
       "status": "generated",
       "meaning": "Awesome!",
-      "tip": "Say it when a friend shares good news, and choose something calmer for an official or a much older person.",
+      "tip": "Use it for something impressive, such as great food or a friend's new job. Choose something calmer for an official or a much older person.",
       "lines": {
         "male": {
           "thai": "สุดยอดเลยครับ",
@@ -4771,7 +4771,7 @@
       "id": "help-me",
       "status": "generated",
       "meaning": "Please help me!",
-      "tip": "Only for real danger: shout it again and again, and drop the polite ending if you have no time for it.",
+      "tip": "Only for real danger: chûai dûai alone is a shout for help. Shout it again and again, without the polite word if you must hurry.",
       "lines": {
         "male": {
           "thai": "ช่วยด้วยครับ",
@@ -5007,7 +5007,7 @@
       "id": "to-hospital",
       "status": "generated",
       "meaning": "Please take me to hospital.",
-      "tip": "If they ask which hospital, say tîi glâi tîi-sùt, the nearest. Nɔ̀i means a little, but here it only softens the request.",
+      "tip": "If they ask which hospital, say tîi glâi tîi-sùt, the nearest. If you know which one you want, say its name after roong-pá-yaa-baan.",
       "lines": {
         "male": {
           "thai": "พาไปโรงพยาบาลหน่อยครับ",
@@ -5313,7 +5313,7 @@
       "id": "call-an-ambulance",
       "status": "generated",
       "meaning": "Please call an ambulance!",
-      "tip": "Chûai and dûai both make this a polite request. The ambulance number is 1669, so show it on your phone as you say this.",
+      "tip": "Call 1669 for an ambulance, or show someone the number. Chûai and dûai around a request make it polite, not a shout.",
       "lines": {
         "male": {
           "thai": "ช่วยเรียกรถพยาบาลด้วยครับ",

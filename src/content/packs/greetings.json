@@ -2338,7 +2338,7 @@
       "id": "how-much",
       "status": "generated",
       "meaning": "How much is this?",
-      "tip": "Yîi-sìp is twenty, and baht is the money. The answer is nearly always a number, so learn the numbers early.",
+      "tip": "The answer is nearly always a price, such as yîi-sìp bàat, twenty baht. Learn the set “Numbers”, then practise with “Listen to prices”.",
       "lines": {
         "male": {
           "thai": "อันนี้เท่าไหร่ครับ",
@@ -2574,7 +2574,7 @@
       "id": "have-this-one",
       "status": "generated",
       "meaning": "I'll have this one.",
-      "tip": "If they repeat it to check, say châi, that's right. If you want two plates of it, add sɔ̌ɔng jaan after níi.",
+      "tip": "If they repeat it to check, say châi, that's right. For two plates, add sɔ̌ɔng, two, and jaan, plate, after níi.",
       "lines": {
         "male": {
           "thai": "เอาอันนี้ครับ",
@@ -2810,7 +2810,7 @@
       "id": "no-thank-you",
       "status": "generated",
       "meaning": "No, thank you.",
-      "tip": "Use it to turn down offers. Mâi ao, don't want, sounds rude without the polite word. To accept, say ao and your polite word.",
+      "tip": "Use it to turn down offers. Mâi ao, don't want, sounds rude without the polite word.",
       "lines": {
         "male": {
           "thai": "ไม่เป็นไร ขอบคุณครับ",
@@ -3066,7 +3066,7 @@
       "id": "yes-please",
       "status": "generated",
       "meaning": "Yes, please.",
-      "tip": "Ao means take. Say it when somebody offers you something, such as ice. To confirm that something is right, say châi.",
+      "tip": "Ao means take. Say it when somebody offers you something, such as ice. It isn't a yes to every question.",
       "lines": {
         "male": {
           "thai": "เอาครับ",
@@ -3242,7 +3242,7 @@
       "id": "bottle-of-water",
       "status": "generated",
       "meaning": "One bottle of plain water, please.",
-      "tip": "After the word for bottle, one is nʉng, said lightly; other numbers go before it, so two bottles is sɔ̌ɔng kùat.",
+      "tip": "One usually comes after the bottle and is said lightly: kùat nʉng. Two or more come before it: sɔ̌ɔng kùat, two bottles.",
       "lines": {
         "male": {
           "thai": "ขอน้ำเปล่าขวดนึงครับ",
@@ -3754,7 +3754,7 @@
       "id": "thats-right",
       "status": "generated",
       "meaning": "That's right!",
-      "tip": "You will hear châi mái, right?, at the end of such a question. Asked dâai mái, is that OK?, answer dâai, not châi.",
+      "tip": "Mái makes a question, and châi mái means “right?”. To châi mái, answer châi, as when a seller checks what you want.",
       "lines": {
         "male": {
           "thai": "ใช่ครับ",
@@ -4052,7 +4052,7 @@
       "id": "ok-can-do",
       "status": "generated",
       "meaning": "OK, no problem.",
-      "tip": "Use it to say yes to a plan or a favour, not to say that you are fine.",
+      "tip": "Say it to agree to a plan or a favour, not to say that you are fine. Asked dâai mái, is that OK?, answer dâai.",
       "lines": {
         "male": {
           "thai": "ได้เลยครับ",
@@ -4410,7 +4410,7 @@
       "id": "im-off-see-you",
       "status": "generated",
       "meaning": "I'm off!",
-      "tip": "After ná, women say ká, even when it isn't a question. Say it as you leave, or to leave a talk that gets too hard.",
+      "tip": "Women say ká in a question, and also after ná, as here. Say it only when you leave, also to end a hard talk politely.",
       "lines": {
         "male": {
           "thai": "ไปก่อนนะครับ",

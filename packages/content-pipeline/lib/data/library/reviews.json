@@ -885,6 +885,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "4c7c3fecec2acd90a01b1ae1b53c12b894140e3b79df845daeec45a2dd83d3fe",
+      "backTranslation": {
+        "line": "That's awesome! / Absolutely brilliant!",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "baht-100": [
@@ -1919,6 +1938,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "ccb32c221ea60a048e39fad13f936f4a32da4fd278de5e370e8a59acfa75b061",
+      "backTranslation": {
+        "line": "One bottle of plain water, please.",
+        "replies": ["One bottle, right?", "Would you like ice with that?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "brakes-not-right": [
@@ -2683,6 +2721,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "59b6169c1ef20954e2af7d36cfd5260ede393521dfcafc19622a630bd779a18b",
+      "backTranslation": {
+        "line": "Please call an ambulance.",
+        "replies": ["OK, I'll call for you now.", "The ambulance is on its way."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "call-the-police": [
@@ -4514,6 +4571,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "a6126984ba23eea16327bfec481918d3bc4c965f92ab1714133c6e75a680c873",
+      "backTranslation": {
+        "line": "It's very tasty.",
+        "replies": ["Come again another day.", "Would you like another plate?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "didnt-mean-to": [
@@ -4807,6 +4883,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "7590192fe726d74b99fd2f2a206fd1818b4e6217aa086b3012b8bf066d2ec4a0",
+      "backTranslation": {
+        "line": "Do you like Thailand?",
+        "replies": ["Yes, I do.", "I like it a lot."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "do-you-understand": [
@@ -5519,6 +5614,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "387ea0894f24fff293362c7a514c70d448f60f6e2480a69d78bacb5e7e2fa6ae",
+      "backTranslation": {
+        "line": "I've already eaten.",
+        "replies": ["What did you have?", "That's good."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "eaten-yet": [
@@ -8226,6 +8340,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "d4bc950ba92b4efd70af46358955e12b566db7e771e8ba1b6e66de9076e8217d",
+      "backTranslation": {
+        "line": "I'll take this one.",
+        "replies": ["This one, right?", "Twenty baht."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "have-to-go-now": [
@@ -8527,6 +8660,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "25f6d946706a9bd2a44986b832eae631e1cf36683231120d140b5f7d7bd34c75",
+      "backTranslation": {
+        "line": "Help! / Please help me!",
+        "replies": ["What happened?", "I'm coming! / On my way."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "help-you-carry": [
@@ -9064,6 +9216,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "81de4b20a11cac5c575c7f6b1b091d4b08db0a5f76c5dbe76afcb60b19569c53",
+      "backTranslation": {
+        "line": "How much is this one?",
+        "replies": ["Twenty baht.", "Which one?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "how-much-a-class": [
@@ -9995,6 +10166,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "bb1454c0dcb315db34d57804fa9b3fbe3cbbbb210225deec1bcfd4d202f27e83",
+      "backTranslation": {
+        "line": "I'm off now. / I'll get going, bye.",
+        "replies": ["OK.", "See you later."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The tip says that women say ká after ná, 'as here', but the line on this card ends in the man's polite word, so 'as here' points at nothing the learner can see.",
+        "The end of the tip, 'also to end a hard talk politely', is unclear: it does not say what a hard talk is, and leaving in the middle of a disagreement with this line can still seem abrupt."
+      ],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "im-sleepy": [
@@ -11460,6 +11653,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "3159aaff5030b2dc8203fc208c691d253431afb3bb548ab1d1c72a7f36024a0a",
+      "backTranslation": {
+        "line": "I'm learning Thai.",
+        "replies": ["I'll speak slowly, then.", "You're really good!"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "leave-at-lobby": [
@@ -12537,6 +12749,51 @@
       ],
       "better": "อยู่กรุงเทพครับ",
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "51a8eb1a1788dd202108115a5e0f02392f1ca770a1e0900de3d66edf097aad44",
+      "backTranslation": {
+        "line": "I live here. / I'm staying here. (Without context it can also mean \"I'm here\" or \"It's here\".)",
+        "replies": ["Where are you from?", "Have you been living here long?"]
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Heard alone, the line is ambiguous: it can mean I live here, I'm staying here, I'm here now, or it's here. It says 'I live here, I'm not a tourist' only after a question such as 'Are you on holiday?', and the card does not show that question. The tip admits the second meaning but does not say when the line is clear."
+      ],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "51201e97667f942fb1030be3f62e92d940d126a709e41c7586479ecd14c05e97",
+      "backTranslation": {
+        "line": "I'm here. / I live here. (Said politely by a man. With no context it is ambiguous: it can mean \"I'm right here\", \"I live/stay here\", or \"It's here\".)",
+        "replies": [
+          "Where are you from? / Where have you come from? (polite, male speaker)",
+          "Have you been here long? / Have you lived here long? (polite, male speaker)"
+        ]
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Heard with no context, the line first means \"I'm here\" and only then \"I live here\". It does not by itself say that the speaker is a resident and not a tourist; it depends on a question such as \"Are you here on holiday?\" coming before it. The tip says this honestly, so it is a small weakness, not an error."
+      ],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "live-near-here": [
@@ -13090,6 +13347,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "db0d7c12eb180650b9a1beffbd9985c24c8f7fb3c1a8b4eaf3221ea1ab18ad2f",
+      "backTranslation": {
+        "line": "I've got this (showing the problem). Do you have any medicine for it?",
+        "replies": ["Yes. Take this one.", "You should go and see a doctor."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "medium-spicy": [
@@ -14009,6 +14285,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "ab4c41e2dffec3c9ebc5be847e4a8715673c6b0d91a3924105817ed89e9e17e8",
+      "backTranslation": {
+        "line": "No, that's all right, thank you. (politely declining)",
+        "replies": ["OK.", "You can have a look first. / Feel free to look around."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "no-worries": [
@@ -14567,6 +14862,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "e20a6c88d12ac07435e25302995c0e45f376b7f13d59404e26b1e13c7399f4a7",
+      "backTranslation": {
+        "line": "Not yet. I'm hungry now.",
+        "replies": ["Come and eat, then.", "What would you like to have? / What shall we have?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "of-course": [
@@ -14691,6 +15005,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "a45934f93fbd4a104387e422584fffd54e4eb6a9d4bc4e2e005a4850711aeb4c",
+      "backTranslation": {
+        "line": "Sure, go ahead. / Of course, no problem.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "on-holiday": [
@@ -15586,6 +15919,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "4d046ee8afc6960029e49fa9b8c45c1001df04a78859a950987f8de8d2b03e1d",
+      "backTranslation": {
+        "line": "Can I scan? (to pay by QR code)",
+        "replies": ["You can scan right here.", "We only take cash."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "pay-cash": [
@@ -16276,6 +16628,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "8f9e3bb59dfc3db1b5e0bdcb3a38f338b1ddc74fd95024838f9f7d3f748e5dba",
+      "backTranslation": {
+        "line": "It's absolutely delicious!",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "receipt-please": [
@@ -18413,6 +18784,25 @@
       ],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "6ece095bda7f1a105363df9a2e2a5e7ebe22aa7018cd9add3047c8a5d45f5f32",
+      "backTranslation": {
+        "line": "Did you sleep well?",
+        "replies": ["I slept very well.", "I didn't sleep very soundly."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "smells-so-good": [
@@ -18621,6 +19011,25 @@
       ],
       "better": "วันนี้ร้อนจังเลยครับ",
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "6c5fa8457415ac384cff96383d01e68db1f877bc0c12597b20f48a574a15170a",
+      "backTranslation": {
+        "line": "It's so hot today.",
+        "replies": ["I know, right? It's really hot.", "It'll probably rain soon."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "softer-please": [
@@ -19662,6 +20071,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "c45c3668f2507ca130129220f21123129cb5ddcf4057566ad1e3effdacc5a6c9",
+      "backTranslation": {
+        "line": "I'm studying. / I'm still a student.",
+        "replies": ["What are you studying?", "What year are you in?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "suits-you": [
@@ -19787,6 +20215,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "dffe52bbc6a62c18704c5a0694716455c6881a916eae1d8a2b4ddaf4bc47164f",
+      "backTranslation": {
+        "line": "Two people. / A table for two.",
+        "replies": ["Two people, right?", "Sit anywhere you like."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "take-care": [
@@ -19920,6 +20367,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "a6fb573928152a525cd994d600937495953717ea619c21e3537501843e98f228",
+      "backTranslation": {
+        "line": "Have a safe trip.",
+        "replies": ["See you when you're back.", "Thanks. Take care of yourself too."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "take-my-seat": [
@@ -20373,6 +20839,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "31aaf4c86169e048dcc9e2ea8caa36e2d1dccf8eabf80389407fbc918f880950",
+      "backTranslation": {
+        "line": "Thank you so much.",
+        "replies": ["You're welcome. / No problem.", "If you need anything, just tell me any time."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "that-hurts": [
@@ -20577,6 +21062,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "6fe656e46cd8019111701fe1b084bf39caf3f7112be7b68cb04301e899ccab67",
+      "backTranslation": {
+        "line": "Yes, that's right.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "the-red-one": [
@@ -20755,6 +21259,47 @@
         "consistency": 2
       },
       "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "b49996d94418e5f641e9e4dfd59b6b75596fd9193dcceda284b862215d6a2a19",
+      "backTranslation": {
+        "line": "Three days.",
+        "replies": ["Do you like Thailand?", "You speak really well!"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "81f611290774ba38e823b2f913e5e8d4cb494bacdb3556b4f8105abb0dd96d80",
+      "backTranslation": {
+        "line": "Three days. (polite, male speaker; said alone it is just a length of time, with nothing to say what the three days refer to)",
+        "replies": ["You speak really well!", "Do you like Thailand?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "Reply 1 (You speak really well!) is a common compliment to a foreigner, but it does not pick up the three days. It would fit after almost any line. A reaction to the short stay, such as only three days and you already speak this well, would answer the line better.",
+        "Minor point on the tip: the question how many days can also ask how long somebody will stay in total. The tip does not say that this short answer fits both questions and that only the question makes clear which one is meant."
+      ],
       "better": null,
       "date": "2026-12-27"
     }
@@ -20957,6 +21502,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "3417870688aaa89221479a8797e2884a337c7b6b9ff9fed969d2f31f517fe990",
+      "backTranslation": {
+        "line": "Please take me to the hospital.",
+        "replies": ["Which hospital?", "Quick, get in the car right away."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "to-this-place": [
@@ -24683,6 +25247,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "c01193ed00bdd1b6016f65a118dec2e712fe281bb405bb1d9ee324412cf60852",
+      "backTranslation": {
+        "line": "Where is the toilet?",
+        "replies": [
+          "It's on the second floor. (the floor numbered 2)",
+          "Go straight, then turn right."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "which-bus-old-town": [
@@ -35958,6 +36544,25 @@
       ],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "d26714e59458a9432ff1b56afdb0e64fde1b458aa6946f2ce4c1d20ec2ade0b0",
+      "backTranslation": {
+        "line": "Yes, I'll have it. / Yes, I want it.",
+        "replies": ["Sure. / OK.", "Here you go."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "you-can-do-it": [
