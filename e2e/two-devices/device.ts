@@ -2,6 +2,7 @@ import {
   expect,
   type Browser,
   type BrowserContext,
+  type Locator,
   type Page,
   type Response,
 } from "@playwright/test";
@@ -168,6 +169,17 @@ export class Device {
   async signInAgain(email: string): Promise<void> {
     await this.#load("/settings");
     await this.#enterCode(email);
+  }
+
+  /** Signs in where the app asks about what was learned here before, and says that it is theirs. */
+  async signInAndAdd(email: string): Promise<void> {
+    await this.signInAgain(email);
+    await this.page.getByRole("button", { name: /^Yes, add (it|them) to my account$/ }).click();
+    const answered = this.page.waitForResponse(isExchange);
+    await this.page.getByRole("button", { name: "Go on" }).click();
+    await answered;
+    await expect(this.page.locator("html")).toHaveAttribute("data-hydrated", "true");
+    await this.atRest();
   }
 
   /** Says that the phrases in the question are not theirs, and waits until the app has begun anew without them. */

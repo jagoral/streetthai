@@ -3,7 +3,10 @@ import type { UnclaimedQuestion } from "../../sync/unclaimed.ts";
 import { ClaimSheet, type ClaimSheetProps } from "./claim-sheet.tsx";
 import { answerClassName, QuestionSheet } from "./question-sheet.tsx";
 
-export interface ClaimDialogProps extends Pick<ClaimSheetProps, "isInSettings" | "finalFocus"> {
+export interface ClaimDialogProps extends Pick<
+  ClaimSheetProps,
+  "isInSettings" | "finalFocus" | "meaningOf"
+> {
   readonly question: UnclaimedQuestion;
   readonly open: boolean;
   /** After a no, or closed without an answer. */

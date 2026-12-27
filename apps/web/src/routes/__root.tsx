@@ -180,7 +180,7 @@ function RootDocument({ children }: RootDocumentProps) {
 function RootComponent() {
   const { registerServiceWorker, db, billingApi, clock, clickSounds, clickSoundsSetting, saved } =
     Route.useRouteContext();
-  const { progressSync } = Route.useRouteContext();
+  const { progressSync, content } = Route.useRouteContext();
   const isHydrated = useHydrated();
   useOwnWords();
   useEffect(registerServiceWorker, [registerServiceWorker]);
@@ -207,6 +207,7 @@ function RootComponent() {
           sessionStore={billingApi.session}
           look={progressSync.lookOnce}
           loadAnew={progressSync.loadAnew}
+          meaningOf={(id) => content.phrases.find((phrase) => phrase.id === id)?.meaning}
         />
       )}
       {EndedSession !== undefined && isHydrated && progressSync !== undefined && (

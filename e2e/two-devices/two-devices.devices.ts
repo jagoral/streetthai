@@ -17,9 +17,9 @@ test("what was learned before the sign-in and after it is on both devices", asyn
   const [phone, laptop] = await open(browser);
   await phone.save("hello");
   await phone.save("how-much");
-  await phone.signIn(emailOf("ann"));
+  await phone.signInAndAdd(emailOf("ann"));
   await laptop.save("sorry");
-  await laptop.signIn(emailOf("ann"));
+  await laptop.signInAndAdd(emailOf("ann"));
 
   await laptop.expectSaved("hello", "how-much", "sorry");
   await phone.expectSaved("hello", "how-much", "sorry");
@@ -30,7 +30,7 @@ test("a save and a removal without a signal reach the other device", async ({ br
   const [phone, laptop] = await open(browser);
   await phone.save("hello");
   await phone.save("sorry");
-  await phone.signIn(emailOf("ann"));
+  await phone.signInAndAdd(emailOf("ann"));
   await laptop.signIn(emailOf("ann"));
   await phone.visit("/phrases/hello");
   await laptop.visit("/phrases/where-toilet");
@@ -79,7 +79,7 @@ test("a phrase that was removed on both devices and saved again on one stays sav
 }) => {
   const [phone, laptop] = await open(browser);
   await phone.save("hello");
-  await phone.signIn(emailOf("ann"));
+  await phone.signInAndAdd(emailOf("ann"));
   await laptop.signIn(emailOf("ann"));
   await phone.visit("/phrases/hello");
   await laptop.visit("/phrases/hello");
@@ -104,7 +104,7 @@ test("a sign-out empties the device, and the next sign-in brings everything back
 }) => {
   const phone = await Device.open(browser, "phone");
   await phone.save("hello");
-  await phone.signIn(emailOf("ann"));
+  await phone.signInAndAdd(emailOf("ann"));
   await phone.signOut();
   await phone.start();
   await phone.expectSaved();
@@ -116,7 +116,7 @@ test("a sign-out empties the device, and the next sign-in brings everything back
 test("nobody gets the phrases of somebody else, and a no keeps them apart", async ({ browser }) => {
   const [phone, laptop] = await open(browser);
   await phone.save("hello");
-  await phone.signIn(emailOf("ann"));
+  await phone.signInAndAdd(emailOf("ann"));
   await phone.signOut();
   await phone.start();
   await phone.save("sorry");
@@ -139,7 +139,7 @@ test("nobody gets the phrases of somebody else, and a no keeps them apart", asyn
 test("a yes brings what was learned after a sign-out into the account", async ({ browser }) => {
   const [phone, laptop] = await open(browser);
   await phone.save("hello");
-  await phone.signIn(emailOf("ann"));
+  await phone.signInAndAdd(emailOf("ann"));
   await phone.signOut();
   await phone.start();
   await phone.save("sorry");
@@ -183,7 +183,7 @@ test("after a session has ended the app asks whose account it is, and nothing of
   const [phone, laptop] = await open(browser);
   const ann = emailOf("ann");
   await laptop.save("hello");
-  await laptop.signIn(ann);
+  await laptop.signInAndAdd(ann);
   await laptop.page.request.get("/test/end-sessions", { params: { email: ann } });
 
   const itsCode = /\/ended-session/;
@@ -218,13 +218,13 @@ test("after a session has ended somebody without a signal goes on, and at the ne
   const [phone, laptop] = await open(browser);
   const ann = emailOf("ann");
   await phone.save("hello");
-  await phone.signIn(ann);
+  await phone.signInAndAdd(ann);
   await laptop.signIn(ann);
   await phone.page.request.get("/test/end-sessions", { params: { email: ann } });
   for (const device of [phone, laptop]) {
     await device.page.goto("/settings");
     const question = device.page.getByRole("dialog", { name: "Is this your account?" });
-    await question.getByRole("button", { name: "Close" }).click();
+    await question.getByRole("button", { name: "Go on without signing in" }).click();
     await expect(question).toBeHidden();
     await device.visit("/phrases/sorry");
     await device.signal(false);

@@ -25,10 +25,13 @@ on:
       - apps/web/src/features/account/**
       - apps/web/src/features/settings/**
       - apps/web/src/lib/area*.ts
+      - apps/web/src/lib/reloaded-page.ts
       - apps/web/src/server/**
       - apps/web/src/sync/**
       - apps/web/tests/area-walks.ts
+      - apps/web/tests/exchange-walks.ts
       - apps/web/tests/map-storage.ts
+      - apps/web/tests/people-walks.ts
       - apps/web/tests/progress-server.ts
       - apps/web/tests/saved-device.ts
       - apps/web/tests/saved-walks.ts
@@ -66,10 +69,13 @@ on:
       - apps/web/src/features/account/**
       - apps/web/src/features/settings/**
       - apps/web/src/lib/area*.ts
+      - apps/web/src/lib/reloaded-page.ts
       - apps/web/src/server/**
       - apps/web/src/sync/**
       - apps/web/tests/area-walks.ts
+      - apps/web/tests/exchange-walks.ts
       - apps/web/tests/map-storage.ts
+      - apps/web/tests/people-walks.ts
       - apps/web/tests/progress-server.ts
       - apps/web/tests/saved-device.ts
       - apps/web/tests/saved-walks.ts

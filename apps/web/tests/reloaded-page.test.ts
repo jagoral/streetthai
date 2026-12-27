@@ -11,7 +11,7 @@ test.each([
   ["reload", "https://streetthai.app/phrases/hello?list=saved", true],
   ["reload", "https://streetthai.app/saved", false],
   ["navigate", "https://streetthai.app/phrases/hello", false],
-  ["back_forward", "https://streetthai.app/phrases/hello", false],
+  ["back_forward", "https://streetthai.app/phrases/hello", true],
 ])("a load by %s of %s says %s for the page of that phrase", (type, name, isReloaded) => {
   expect(isReloadOf("/phrases/hello", loaded(type, name))).toBe(isReloaded);
 });

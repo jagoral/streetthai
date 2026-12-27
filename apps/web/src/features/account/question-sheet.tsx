@@ -15,8 +15,8 @@ import { useIsDesktop } from "../../stage/stage-window.ts";
 
 export interface QuestionSheetProps extends Pick<BottomSheetContentProps, "finalFocus"> {
   readonly open: boolean;
-  /** Closed without an answer. */
-  readonly onClose: () => void;
+  /** Closed without an answer. Without it the question stays until it is answered. */
+  readonly onClose?: (() => void) | undefined;
   readonly title: string;
   readonly text: ReactNode;
   /** The answers, one button under the other. */
@@ -36,9 +36,10 @@ export function QuestionSheet({
   children,
 }: QuestionSheetProps) {
   const isDesktop = useIsDesktop();
+  const stays = onClose === undefined;
   const heading = useRef<HTMLHeadingElement>(null);
   const onOpenChange = (isOpen: boolean) => {
-    if (!isOpen) onClose();
+    if (!isOpen) onClose?.();
   };
   const answers = <div className="flex flex-col gap-2.5 pt-6">{children}</div>;
   if (isDesktop)
@@ -50,13 +51,15 @@ export function QuestionSheet({
         finalFocus={finalFocus}
         className="px-8 pt-5 pb-8"
       >
-        <div className="-mr-4.5 flex items-center justify-between gap-3">
+        <div className="-mr-4.5 flex min-h-11 items-center justify-between gap-3">
           <Dialog.Title ref={heading} tabIndex={-1} className="text-ui-heading outline-none">
             {title}
           </Dialog.Title>
-          <Dialog.Close aria-label="Close" className={cn(iconButtonClassName, "hover:bg-muted")}>
-            <CloseIcon className="size-5.5" />
-          </Dialog.Close>
+          {!stays && (
+            <Dialog.Close aria-label="Close" className={cn(iconButtonClassName, "hover:bg-muted")}>
+              <CloseIcon className="size-5.5" />
+            </Dialog.Close>
+          )}
         </div>
         <Dialog.Description className="pt-1 text-ui-lead text-muted-foreground">
           {text}
@@ -66,8 +69,8 @@ export function QuestionSheet({
     );
   return (
     <BottomSheet open={open} onOpenChange={onOpenChange}>
-      <BottomSheetContent finalFocus={finalFocus}>
-        <BottomSheetHeader title={title} />
+      <BottomSheetContent finalFocus={finalFocus} stays={stays}>
+        <BottomSheetHeader title={title} stays={stays} />
         <div className="px-4 @min-[320px]:px-6">
           <BottomSheetDescription className="text-ui-md">{text}</BottomSheetDescription>
           {answers}

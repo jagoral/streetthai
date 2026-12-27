@@ -1,5 +1,7 @@
 import { lazy, Suspense, useRef, useState } from "react";
 import { useLearnerSession } from "../../billing/use-entitlement.ts";
+import { actionClassName } from "../../components/action-class.ts";
+import { cn } from "../../lib/utils.ts";
 import { useIsDesktop } from "../../stage/stage-window.ts";
 import type { LeftProgress } from "../settings/left-progress.ts";
 import { answerClassName, QuestionSheet } from "./question-sheet.tsx";
@@ -51,7 +53,7 @@ export function EndedSession({ left, ...signIn }: EndedSessionProps) {
       open
       onClose={close}
       title="Is this your account?"
-      text={`An account was signed out on this ${device}, and its phrases are still here. If it is not yours, start with an empty app. The owner loses nothing and finds the phrases after signing in here. If you close this question, you can go on, and the owner is asked later whether what you learn here is theirs.`}
+      text={`After 90 days without a visit, the app signs out by itself, but the phrases of the account stay on this ${device}. If they are not yours, start with an empty app. They come back when the owner signs in here. If you go on without signing in, the app asks the owner later whether the new phrases are theirs.`}
     >
       {step === "failed" && (
         <p role="alert" className="pb-1 text-ui-md">
@@ -68,6 +70,9 @@ export function EndedSession({ left, ...signIn }: EndedSessionProps) {
         className={answerClassName}
       >
         No, start with an empty app
+      </button>
+      <button type="button" onClick={close} className={cn(actionClassName, "text-foreground")}>
+        Go on without signing in
       </button>
     </QuestionSheet>
   );

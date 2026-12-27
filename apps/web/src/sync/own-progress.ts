@@ -1,4 +1,4 @@
-import type { DeviceRecord, HeldEntry } from "@streetthai/progress";
+import { writeDeviceRecord, type DeviceRecord, type HeldEntry } from "@streetthai/progress";
 import { sessionKey, type LearnerSession, type SessionStore } from "../billing/session-store.ts";
 import type { UnclaimedProgress } from "../features/account/claim-sheet.tsx";
 import {
@@ -7,14 +7,22 @@ import {
   isVouched,
   offeredToKey,
   ownerKey,
+  removedKey,
   storageBehind,
   unsureKey,
   vouch,
+  type AreaStorage,
 } from "../lib/area.ts";
 import { beforeLearning, type SharedBrowser } from "../lib/area-owners.ts";
 import type { InTurn } from "../lib/in-turn.ts";
-import { createAreaRecord, type AreaRecord, type AreaRecordOptions } from "./area-record.ts";
+import {
+  createAreaRecord,
+  recordKey,
+  type AreaRecord,
+  type AreaRecordOptions,
+} from "./area-record.ts";
 import type { OldDatabase } from "./delete-old-areas.ts";
+import { noteNo } from "./unclaimed.ts";
 
 export interface OwnProgressOptions
   extends
@@ -29,8 +37,8 @@ export interface OwnProgressOptions
 
 /**
  * Whether everything in the area of this tab was learned by the person who is signed in. The app knows it while one
- * sign-in lasts. After another one, somebody else may have learned here meanwhile: after a session had ended, or in a
- * tab with an older version. What is new since the last time that the app knew it is then asked about, and until there
+ * sign-in lasts. Before the first one anybody can have learned here, and so can somebody before another one: after a
+ * session had ended, or in a tab with an older version. What is new since the last time that the app knew it is then asked about, and until there
  * is an answer nothing is sent. ADR-0008, "Each owner has an area in the browser". The steps are `Look`, `SayYes` and
  * `SayNo` of `specs/tla/AccountAreas.tla`.
  */
@@ -46,8 +54,8 @@ export interface OwnQuestion {
   readonly found: UnclaimedProgress;
   yes(): Promise<void>;
   /**
-   * Gives the person a new area with what was known before. The old one stays without an owner, unseen, and only this
-   * person is offered it again. After it the app must load anew.
+   * Gives the person a new area with what was known before. What is new stays in an area of nobody, unseen, until
+   * somebody says that it is theirs. After it the app must load anew.
    */
   no(): Promise<void>;
 }
@@ -91,7 +99,10 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
       no: () =>
         inAreaTurn(async () => {
           const signedIn = stillHere();
-          if (signedIn !== undefined) await partFrom(signedIn);
+          if (signedIn === undefined) return;
+          if (isVouched(area.openStorage(), asked.token))
+            throw new RangeError("another tab has said yes");
+          await partFrom(signedIn);
         }),
     };
   }
@@ -99,20 +110,30 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
   async function partFrom(signedIn: LearnerSession): Promise<void> {
     const all = openAll();
     const from = area.prefix();
-    const { kept } = await record.look();
+    const { kept, now } = await record.look();
     const to = `area-${newName()}:`;
-    all.setItem(to + ownerKey, signedIn.learnerId);
     for (const name of beforeLearning) {
       const value = all.getItem(from + name);
       if (value !== null) all.setItem(to + name, value);
     }
-    if (kept !== undefined) await fill(to, kept);
+    if (kept === undefined) {
+      noteNo(all, from, signedIn.learnerId, today());
+    } else {
+      await fill(to, kept.entries);
+      const share = shareOfOthers(kept.entries, now.entries);
+      if (share.size > 0) {
+        const theirs = `area-${newName()}:`;
+        await fill(theirs, share);
+        noteNo(all, theirs, signedIn.learnerId, today());
+      }
+    }
+    all.setItem(to + ownerKey, signedIn.learnerId);
     vouch(storageBehind(all, to), signedIn.token);
-    all.setItem(from + offeredToKey, signedIn.learnerId);
     all.setItem(to + sessionKey, JSON.stringify(signedIn));
     all.setItem(areaKey, to);
     all.removeItem(from + sessionKey);
     all.removeItem(from + ownerKey);
+    if (kept !== undefined) giveUp(all, from, now, signedIn.learnerId);
   }
 
   return {
@@ -124,7 +145,7 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
     },
   };
 
-  async function fill(prefix: string, known: DeviceRecord): Promise<void> {
+  async function fill(prefix: string, entries: DeviceRecord["entries"]): Promise<void> {
     const { memoryBank, close } = await options.openDatabase(databaseBehind(prefix));
     try {
       const openStorage = () => storageBehind(openAll(), prefix);
@@ -136,11 +157,18 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
         today,
         newId,
       });
-      await next.take(known);
+      await next.take({ entries });
     } finally {
       await close();
     }
   }
+}
+
+/** All of it is in the two new areas. Something that was learned here meanwhile is still found: `isAllTaken`. */
+function giveUp(all: AreaStorage, prefix: string, now: DeviceRecord, learnerId: string): void {
+  all.setItem(prefix + recordKey, writeDeviceRecord(now));
+  all.setItem(prefix + offeredToKey, learnerId);
+  all.setItem(prefix + removedKey, "1");
 }
 
 /**
@@ -155,16 +183,55 @@ export function newSince(
   const saved = new Set<string>();
   let isAnythingNew = false;
   for (const [name, entry] of now.entries) {
-    if (entry.kind === "offer" || entry.kind === "choice") continue;
-    if (JSON.stringify(entry) === JSON.stringify(kept?.entries.get(name))) continue;
+    if (!isLearned(entry) || isSame(entry, kept?.entries.get(name))) continue;
     if (kept === undefined && entry.kind === "save" && entry.isRemoved) continue;
     isAnythingNew = true;
-    if (entry.kind === "save") saved.add(entry.phraseId);
-    else if (isOfPhrase(entry)) opened.add(entry.id);
+    if (entry.kind === "save" && !entry.isRemoved) saved.add(entry.phraseId);
+    else if (entry.kind === "phrase" || entry.kind === "line") opened.add(entry.id);
   }
-  return isAnythingNew ? { opened: opened.size, saved: saved.size } : undefined;
+  if (!isAnythingNew) return undefined;
+  return { opened: opened.size, saved: saved.size, phrases: [...new Set([...saved, ...opened])] };
 }
 
-function isOfPhrase({ kind }: HeldEntry): boolean {
-  return kind === "phrase" || kind === "line";
+/**
+ * What an area of nobody gets after a no: what is new, without what the record knew about the same phrase. What the
+ * other person took away from the owner, such as a save, only goes.
+ */
+export function shareOfOthers(
+  kept: DeviceRecord["entries"],
+  now: DeviceRecord["entries"],
+): DeviceRecord["entries"] {
+  return new Map(
+    [...now].flatMap(([name, entry]): readonly (readonly [string, HeldEntry])[] => {
+      const before = kept.get(name);
+      if (!isLearned(entry) || isSame(entry, before)) return [];
+      const share = without(entry, before);
+      return share === undefined ? [] : [[name, share]];
+    }),
+  );
+}
+
+function without(entry: HeldEntry, before: HeldEntry | undefined): HeldEntry | undefined {
+  if (entry.kind === "save") return entry.isRemoved ? undefined : entry;
+  if (entry.kind === "choice") return entry.value === "no" ? undefined : entry;
+  if (entry.kind === "phrase" && before?.kind === "phrase")
+    return {
+      ...entry,
+      isHeard: entry.isHeard && !before.isHeard,
+      isBuilt: entry.isBuilt && !before.isBuilt,
+      isStarted: entry.isStarted && !before.isStarted,
+    };
+  if (entry.kind === "line" && before?.kind === "line") {
+    const days = entry.days.filter((day) => !before.days.includes(day));
+    return days.length === 0 ? undefined : { ...entry, days, before: [] };
+  }
+  return entry;
+}
+
+function isLearned(entry: HeldEntry): boolean {
+  return entry.kind !== "offer" && !(entry.kind === "choice" && entry.id === "polite-word");
+}
+
+function isSame(entry: HeldEntry, before: HeldEntry | undefined): boolean {
+  return JSON.stringify(entry) === JSON.stringify(before);
 }

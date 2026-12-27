@@ -76,7 +76,7 @@ test.each([
   await expect
     .element(
       question.getByText(
-        `An account was signed out on this ${device}, and its phrases are still here. If it is not yours, start with an empty app. The owner loses nothing and finds the phrases after signing in here. If you close this question, you can go on, and the owner is asked later whether what you learn here is theirs.`,
+        `After 90 days without a visit, the app signs out by itself, but the phrases of the account stay on this ${device}. If they are not yours, start with an empty app. They come back when the owner signs in here. If you go on without signing in, the app asks the owner later whether the new phrases are theirs.`,
       ),
     )
     .toBeVisible();
@@ -85,12 +85,15 @@ test.each([
   expectReadable(question.element());
 });
 
-test("closed it is away for today, and changes nothing", async () => {
-  const { calls } = await open();
-  await button("Close").click();
-  await expect.element(question).not.toBeInTheDocument();
-  expect(calls).toEqual(["asked"]);
-});
+test.each(["Go on without signing in", "Close"])(
+  "%s changes nothing, and the question is away for today",
+  async (name) => {
+    const { calls } = await open();
+    await button(name).click();
+    await expect.element(question).not.toBeInTheDocument();
+    expect(calls).toEqual(["asked"]);
+  },
+);
 
 test("a no leaves the account, and one that failed says so and can be repeated", async () => {
   let tries = 0;

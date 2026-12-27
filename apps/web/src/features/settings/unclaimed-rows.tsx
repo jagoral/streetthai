@@ -63,7 +63,7 @@ function UnclaimedRow({ question, loadAnew, device, className }: UnclaimedRowPro
         className={cn(settingsRowClassName, className)}
       >
         <SettingsRowContent
-          title={isAmongOwn ? "Phrases that wait for your answer" : "Phrases without an account"}
+          title={isAmongOwn ? "Are these phrases yours?" : "Phrases without an account"}
           detail={
             isAmongOwn
               ? `Until you answer, nothing from this ${device} is added to your account`

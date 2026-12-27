@@ -227,11 +227,13 @@ test("closed, it comes once more on another day, and then never again", async ()
   expect(localStorage.getItem(guest + removedKey)).toBeNull();
 });
 
-test("the answer of one person says nothing for the next one", async () => {
+test("the answer of one person says nothing for the next one, and lasts longer than their area", async () => {
   await learnAsGuest(guest, ["hello"], []);
   const tab = await annIsHere();
   await (await tab.find())?.no();
-  localStorage.removeItem(mine + claimsKey);
+  const claims = localStorage.getItem(guest + claimsKey) ?? "";
+  expect(claims).toContain(ann.learnerId);
+  localStorage.setItem(guest + claimsKey, claims.replaceAll(ann.learnerId, "id-of-ben"));
   expect(await tab.find()).toMatchObject({ found: { opened: 1 } });
 });
 

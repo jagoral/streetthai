@@ -63,11 +63,11 @@ export interface UnclaimedQuestion {
 export async function findUnclaimed(
   options: UnclaimedOptions,
 ): Promise<UnclaimedQuestion | undefined> {
-  const { area, openAll, today } = options;
-  if (!isTheirs(options)) return undefined;
-  const claims = parseClaims(area.openStorage().getItem(claimsKey));
+  const { openAll, session, today } = options;
+  const learnerId = session.read()?.learnerId;
+  if (learnerId === undefined || !isTheirs(options)) return undefined;
   for (const prefix of areasToOffer(options)) {
-    const before = claims[prefix];
+    const before = parseClaims(openAll().getItem(prefix + claimsKey))[learnerId];
     const isSame = before?.opened === openedIn(openAll(), prefix).length;
     if (isSame && isAnswered(before, today())) continue;
     const question = await questionAbout(options, prefix).catch(() => undefined);
@@ -96,7 +96,9 @@ async function questionAbout(
   options: UnclaimedOptions,
   prefix: string,
 ): Promise<UnclaimedQuestion | undefined> {
-  const { area, openAll, today } = options;
+  const { openAll, session, today } = options;
+  const signedIn = session.read();
+  if (signedIn === null) return undefined;
   let found: UnclaimedProgress | undefined;
   await options.inAreaTurn(async () => {
     if (!isOfNobody(openAll(), prefix)) return;
@@ -112,18 +114,11 @@ async function questionAbout(
     found = { opened: opened.length, saved: saved.length };
   });
   if (found === undefined || found.opened + found.saved === 0) return undefined;
-  const opened = openedIn(openAll(), prefix).length;
-  const answer = (what: "no" | "later") =>
+  const { learnerId } = signedIn;
+  const answer = (what: Claim["answer"]) =>
     options.inAreaTurn(async () => {
-      if (!isTheirs(options)) return;
-      const claims = parseClaims(area.openStorage().getItem(claimsKey));
-      const before = claims[prefix]?.opened === opened ? claims[prefix] : undefined;
-      const closings = (before?.closings ?? 0) + (what === "later" ? 1 : 0);
-      const next: Claims = {
-        ...claims,
-        [prefix]: { answer: what, day: today(), closings, opened },
-      };
-      area.openStorage().setItem(claimsKey, JSON.stringify(next));
+      if (isTheirs(options) && session.read()?.learnerId === learnerId)
+        noteAnswer(openAll(), prefix, learnerId, what, today());
     });
   return {
     found,
@@ -136,16 +131,30 @@ async function questionAbout(
   };
 }
 
-/**
- * Holds the day on which somebody closed the question about what is new among their own progress. It comes again on
- * another day, and Settings has it all the time.
- */
-export const closedKey = "streetthai.own-question-closed.v1";
-
-/** Holds the answers in the area of the person who gave them. */
+/** Holds the answers in the area that they are about, by account. So they last longer than the area of that person. */
 export const claimsKey = "streetthai.claims.v1";
 
 type Claim = Claims[string];
+
+/** Notes that the progress in an area of nobody is not of this person. */
+export function noteNo(all: AreaStorage, prefix: string, learnerId: string, today: string): void {
+  noteAnswer(all, prefix, learnerId, "no", today);
+}
+
+function noteAnswer(
+  all: AreaStorage,
+  prefix: string,
+  learnerId: string,
+  answer: Claim["answer"],
+  day: string,
+): void {
+  const claims = parseClaims(all.getItem(prefix + claimsKey));
+  const opened = openedIn(all, prefix).length;
+  const before = claims[learnerId]?.opened === opened ? claims[learnerId] : undefined;
+  const closings = (before?.closings ?? 0) + (answer === "later" ? 1 : 0);
+  const next: Claims = { ...claims, [learnerId]: { answer, day, closings, opened } };
+  all.setItem(prefix + claimsKey, JSON.stringify(next));
+}
 
 /** So often the question comes when it is only closed. */
 const mostClosings = 2;
@@ -272,7 +281,6 @@ const ofOneArea: ReadonlySet<string> = new Set([
   unsureKey,
   recordKey,
   claimsKey,
-  closedKey,
   askedOwnerKey,
   lastAccessKey,
 ]);

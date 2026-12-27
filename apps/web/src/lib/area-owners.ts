@@ -46,7 +46,8 @@ export interface SharedBrowser {
 
 /**
  * Keeps the session of somebody whose code was right, in the area that is theirs. The area of this tab becomes
- * theirs only when nobody else can have learned there. Otherwise it stays as it is, unseen. Answers whether the
+ * theirs only when nobody has signed out there or learned after it. Otherwise it stays as it is, unseen. What a guest
+ * learned in it is asked about before anything is sent: `OwnProgress`. Answers whether the
  * tab must load anew, as always when the storage was lost under it. The steps are `ChooseArea` and `FinishSignIn` of `specs/tla/AccountAreas.tla`.
  */
 export async function enterArea(
@@ -76,7 +77,7 @@ export async function enterArea(
 
     const wasTheirs = all.getItem(target + ownerKey) === learnerId;
     all.setItem(target + ownerKey, learnerId);
-    if (!wasTheirs) vouch(storageBehind(all, target), verified.token);
+    if (!wasTheirs && !isLearnedIn(all, target)) vouch(storageBehind(all, target), verified.token);
     mustLoad = isLost || target !== area.prefix();
     if (!mustLoad) {
       session.write(verified);

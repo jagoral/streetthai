@@ -20,7 +20,18 @@ afterEach(() => {
   for (const unmount of unmounts.splice(0)) unmount();
 });
 
-async function ask([width, height]: PageSize, found: UnclaimedProgress, isInSettings = false) {
+const meanings: Readonly<Record<string, string>> = {
+  hello: "Hello",
+  sorry: "Sorry.",
+  toilet: "Where is the toilet?",
+};
+
+async function ask(
+  [width, height]: PageSize,
+  found: UnclaimedProgress,
+  isInSettings = false,
+  isAmongOwn = false,
+) {
   await page.viewport(width, height);
   const answers: string[] = [];
   const host = document.createElement("div");
@@ -35,6 +46,8 @@ async function ask([width, height]: PageSize, found: UnclaimedProgress, isInSett
       open
       found={found}
       isInSettings={isInSettings}
+      isAmongOwn={isAmongOwn}
+      meaningOf={(id) => meanings[id]}
       onAnswer={(isTheirs) => answers.push(isTheirs ? "yes" : "no")}
       onLater={() => answers.push("later")}
     />,
@@ -64,9 +77,9 @@ test.each([
   expectReadable(sheet.element());
 });
 
-const nothingYet = "Until you say yes, nothing is added to your account.";
-const ofOne = `${nothingYet} If it is not yours, it stays on this phone, and the owner can sign in here and add it.`;
-const ofMany = `${nothingYet} If they are not yours, they stay on this phone, and the owner can sign in here and add them.`;
+const ofOne = "Only a yes adds it to yours. If it is not yours, it stays on this phone, unseen.";
+const ofMany =
+  "Only a yes adds them to yours. If they are not yours, they stay on this phone, unseen.";
 
 test.each([
   [
@@ -116,4 +129,53 @@ test("each button gives its answer, and Close and Escape give none", async () =>
   await userEvent.keyboard("{Escape}");
 
   expect(answers).toEqual(["yes", "no", "later", "later"]);
+});
+
+test.each([
+  [
+    ["hello"],
+    "This phrase was opened or saved on this phone, and the app does not know by whom: “Hello”. If it is not yours, it stays on this phone, unseen. You can still add it later in Settings.",
+  ],
+  [
+    ["hello", "sorry"],
+    "These phrases were opened or saved on this phone, and the app does not know by whom: “Hello” and “Sorry”. If they are not yours, they stay on this phone, unseen. You can still add them later in Settings.",
+  ],
+  [
+    ["hello", "sorry", "toilet", "bye", "one", "two"],
+    "by whom: “Hello”, “Sorry”, “Where is the toilet?” and 3 more. If they",
+  ],
+  [
+    [],
+    "Something was learned on this phone, and the app does not know by whom. If it is not yours",
+  ],
+])("among one's own progress it names the first phrases: %o", async (phrases, words) => {
+  const found = { opened: phrases.length, saved: 0, phrases };
+  const { sheet } = await ask(phone, found, false, true);
+  expect(sheet.element().textContent).toContain(words);
+});
+
+test.each([
+  ["a phone", phone],
+  ["a laptop", [1280, 660]],
+] as const)("on %s that question stays until it is answered", async (_, size) => {
+  const found = { opened: 6, saved: 2, phrases: ["hello", "sorry", "toilet", "1", "2", "3"] };
+  const { sheet, answers } = await ask(size, found, false, true);
+  await expect.element(sheet.getByRole("button", { name: "Close" })).not.toBeInTheDocument();
+  await userEvent.keyboard("{Escape}");
+  await expect.element(sheet).toBeVisible();
+  expect(answers).toEqual([]);
+  expectNoHorizontalOverflow(sheet.element());
+  expectTargets(sheet.element());
+  expectReadable(sheet.element());
+});
+
+test("in Settings, where somebody opened it, it can be closed", async () => {
+  const { sheet, answers } = await ask(
+    phone,
+    { opened: 1, saved: 0, phrases: ["hello"] },
+    true,
+    true,
+  );
+  await sheet.getByRole("button", { name: "Close" }).click();
+  expect(answers).toEqual(["later"]);
 });

@@ -3,6 +3,7 @@ import { getRxStorageDexie } from "rxdb/plugins/storage-dexie";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { clearTestDatabases } from "../../../packages/db/tests/clear-test-databases.ts";
 import { createBrowserSessionStore } from "../src/billing/session-store.ts";
+import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import {
   areaKey,
@@ -14,11 +15,10 @@ import {
   unsureKey,
   vouch,
 } from "../src/lib/area.ts";
-import { leaveArea, type SharedBrowser } from "../src/lib/area-owners.ts";
+import { enterArea, leaveArea, type SharedBrowser } from "../src/lib/area-owners.ts";
 import { holdArea } from "../src/sync/area-hold.ts";
 import { onlyInTurn } from "../src/sync/area-record.ts";
 import { createSync } from "../src/sync/create-sync.ts";
-import { closedKey } from "../src/sync/unclaimed.ts";
 import { ProgressServer } from "./progress-server.ts";
 
 const ann = { learnerId: "id-of-ann", email: "ann", token: "token-of-ann" };
@@ -259,21 +259,14 @@ test("after a session has ended learning goes on, and nothing of it is sent befo
   const question = await tab.sync.findUnclaimed();
   expect(question).toMatchObject({ found: { opened: 1, saved: 1 }, isAmongOwn: true });
   await question?.later();
-  expect(await tab.sync.findUnclaimed(), "not again on this day").toBeUndefined();
-  expect(await tab.sync.findAllUnclaimed(), "but in Settings").toMatchObject([
-    { isAmongOwn: true },
-  ]);
-  await tab.sync.sendLast();
-  expect(heldBy(server), "and nothing is sent").toEqual(["hello"]);
-  localStorage.setItem(closedKey, "2026-12-26");
-  expect(await tab.sync.findUnclaimed(), "on another day").toMatchObject({ isAmongOwn: true });
+  expect(await tab.sync.findUnclaimed(), "it comes again").toMatchObject({ isAmongOwn: true });
   await question?.yes();
   await tab.sync.start();
   expect(heldBy(server)).toEqual(["hello", "thank-you"]);
   expect(await tab.sync.findUnclaimed()).toBeUndefined();
 });
 
-test("a no keeps what was known, and what is new is never sent and only offered to the owner", async () => {
+test("a no keeps what was known, and only what is new stays apart, for whoever learned it", async () => {
   const server = new ProgressServer();
   const tab = await learnedAfterTheEnd(server);
   tab.session.write(annAgain);
@@ -286,6 +279,7 @@ test("a no keeps what was known, and what is new is never sent and only offered 
   expect(after.places.read().opened).toEqual(["hello"]);
   expect(after.bank.phrases()).toEqual([]);
   expect(heldBy(server)).toEqual(["hello"]);
+  expect(await after.sync.findUnclaimed(), "she has answered").toBeUndefined();
   expect(await after.sync.findAllUnclaimed()).toMatchObject([{ found: { opened: 1, saved: 1 } }]);
 
   await leaveArea(after.browser, annAgain);
@@ -295,7 +289,13 @@ test("a no keeps what was known, and what is new is never sent and only offered 
   last.area.openStorage().setItem(ownerKey, ben.learnerId);
   vouch(last.area.openStorage(), ben.token);
   last.session.write(ben);
-  expect(await last.sync.findAllUnclaimed(), "nobody else hears of it").toEqual([]);
+  const question = await last.sync.findUnclaimed();
+  expect(question, "only the new phrase").toMatchObject({ found: { opened: 1, saved: 1 } });
+  await question?.yes();
+  await last.sync.start();
+  expect(last.places.read().opened).toEqual(["thank-you"]);
+  expect(last.bank.phrases()?.map(({ id }) => id)).toEqual(["thank-you"]);
+  expect(await last.sync.findAllUnclaimed()).toEqual([]);
 });
 
 test("who comes back and finds nothing new is asked nothing", async () => {
@@ -321,4 +321,48 @@ test("what lies here from a release that did not note who learned is asked about
   expect(heldBy(server)).toEqual([]);
   expect(tab.places.read().opened).toEqual(["hello"]);
   expect(await tab.sync.findUnclaimed()).toMatchObject({ found: { opened: 1, saved: 0 } });
+});
+
+test("missed answers of somebody else are asked about too, although no phrase is new", async () => {
+  const server = new ProgressServer();
+  const tab = await signedIn(server);
+  tab.places.open({ id: "hello" });
+  await tab.sync.start();
+  tab.session.write(null);
+  createMissedStore(tab.area.openStorage).record("hello", "Hello", false);
+  tab.session.write(annAgain);
+  await tab.sync.sendLast();
+  expect([...server.account.entries.keys()].join()).not.toContain("misheard");
+  expect(await tab.sync.findUnclaimed()).toMatchObject({
+    found: { opened: 0, saved: 0 },
+    isAmongOwn: true,
+  });
+});
+
+test("the first person who signs in is asked about what was learned before, by name", async () => {
+  const server = new ProgressServer();
+  const tab = await openTab(server);
+  tab.places.open({ id: "hello" });
+  await enterArea(tab.browser, tab.session, ann);
+  await tab.sync.start();
+  expect(heldBy(server)).toEqual([]);
+  const question = await tab.sync.findUnclaimed();
+  expect(question).toMatchObject({ found: { opened: 1, saved: 0, phrases: ["hello"] } });
+
+  await question?.no();
+  await tab.close();
+  const after = await openTab(server);
+  expect(after.places.read().opened).toEqual([]);
+  expect(await after.sync.findUnclaimed(), "she has answered").toBeUndefined();
+  expect(await after.sync.findAllUnclaimed(), "a wrong no can be undone").toHaveLength(1);
+});
+
+test("a no is refused when another tab has said yes", async () => {
+  const server = new ProgressServer();
+  const tab = await learnedAfterTheEnd(server);
+  tab.session.write(annAgain);
+  const [one, two] = [await tab.sync.findUnclaimed(), await tab.sync.findUnclaimed()];
+  await one?.yes();
+  await expect(two?.no()).rejects.toThrow("another tab has said yes");
+  expect(tab.places.read().opened).toEqual(["hello", "thank-you"]);
 });
