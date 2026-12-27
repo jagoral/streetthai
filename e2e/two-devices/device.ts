@@ -1,4 +1,10 @@
-import { expect, type Browser, type BrowserContext, type Page, type Response } from "@playwright/test";
+import {
+  expect,
+  type Browser,
+  type BrowserContext,
+  type Page,
+  type Response,
+} from "@playwright/test";
 import { guardNetwork } from "../network-guard.ts";
 
 /** The widths of a phone and of a laptop, which show two different layouts. */
@@ -97,8 +103,12 @@ export class Device {
     const rows = this.page.locator('a[href*="list=saved"]');
     await expect
       .poll(async () => {
-        const all = await rows.evaluateAll((links) => links.map((link) => link.getAttribute("href")));
-        return [...new Set(all.map((href) => /^\/phrases\/([^/?]+)/.exec(href ?? "")?.[1]))].toSorted();
+        const all = await rows.evaluateAll((links) =>
+          links.map((link) => link.getAttribute("href")),
+        );
+        return [
+          ...new Set(all.map((href) => /^\/phrases\/([^/?]+)/.exec(href ?? "")?.[1])),
+        ].toSorted();
       })
       .toEqual(phraseIds.toSorted());
   }

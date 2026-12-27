@@ -12,6 +12,8 @@ export interface SavedStoreOptions {
   readonly openStorage: () => NoteStorage;
   /** Lets one tab after another carry out the notes. */
   readonly inTurn: InTurn;
+  /** Whether the saves go to the account of somebody who is signed in. Without it they never do. */
+  readonly isInAccount?: () => boolean;
 }
 
 /** The Memory Bank as the screens show it. */
@@ -44,6 +46,8 @@ export interface SavedStore {
   remove(phrases: readonly SavedPhrase[]): Promise<boolean>;
   /** What the open phrase remembers about Save until another one opens. */
   readonly visit: SavedVisit;
+  /** Whether the saves go to an account. A sign-in on another page can change it. */
+  readonly isInAccount: () => boolean;
 }
 
 /** The view before the device's saves are loaded, and on the server. */
@@ -169,6 +173,7 @@ export function createSavedStore(options: SavedStoreOptions): SavedStore {
 
   return {
     visit: createSavedVisit(),
+    isInAccount: options.isInAccount ?? (() => false),
     read: () => view,
     subscribe(listener) {
       listeners.add(listener);

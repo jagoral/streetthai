@@ -155,6 +155,7 @@ export function getRouter() {
       clock,
       openStorage: area.openStorage,
       inTurn: whileKept(area, inTurnAcrossTabs("streetthai.saved")),
+      isInAccount: () => hasExchange && session.read() !== null,
     }),
     firstSave: createFirstSave(area.openStorage),
     places: createPlaceStore(area.openStorage, metDays),

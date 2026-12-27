@@ -21,7 +21,8 @@
     - apps/web/src/sync/unclaimed.ts: Claim = the yes of findUnclaimed
         The area stays there without its facts, and Delete asks again whether all of it was sent. In the code the
         facts stay in it with a mark, and deleteOldAreas asks whether anything is new since the yes.
-    While hasExchange in apps/web/src/lib/area-switch.ts is off, the app calls only enterArea and holdArea.
+    - apps/web/src/sync/delete-old-areas.ts, firstAreaStaysUntil: until that day the code deletes less than Delete
+        allows, because a tab from before the areas is in the first one without a lock. The model has no such tab.
 
   Last confirmed sync commit:
     the change that notes an area once more after a yes, for the functions above

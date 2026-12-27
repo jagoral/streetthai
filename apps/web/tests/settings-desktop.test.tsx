@@ -51,12 +51,14 @@ afterEach(async () => {
 
 test("Settings opens on the account, and signed out that is where the email goes", async () => {
   const { server } = await mount("/settings");
-  await expect.element(row("Sign in, An account keeps your Thailand Pass, open")).toBeVisible();
+  await expect
+    .element(row("Sign in, An account keeps your Thailand Pass and your progress, open"))
+    .toBeVisible();
   await expect.element(title("Sign in")).toBeVisible();
   await expect
     .element(
       page.getByText(
-        "An account keeps your Thailand Pass, so you can use it on another device. Your saved phrases and your progress stay on this device.",
+        "An account keeps your Thailand Pass, your saved phrases and your progress. You find them on every phone and computer where you sign in.",
       ),
     )
     .toBeVisible();
@@ -151,7 +153,7 @@ test("signed out, the account's own address goes to Settings, where the email go
   await expect.element(title("Sign in")).toBeVisible();
   await expect.poll(() => router.state.location.pathname).toBe("/settings");
   await expect
-    .element(row("Sign in, An account keeps your Thailand Pass, open"))
+    .element(row("Sign in, An account keeps your Thailand Pass and your progress, open"))
     .toHaveAttribute("href", "/settings");
 });
 
@@ -174,7 +176,7 @@ test("signing out stays on the page, which then asks for the email", async () =>
   await expect
     .element(
       page.getByText(
-        "Your pass is saved to your account, so it works on any device. Your saved phrases and your progress stay on this device.",
+        "Your pass, your saved phrases and your progress are in your account. You find them on every phone and computer where you sign in.",
       ),
     )
     .toBeVisible();

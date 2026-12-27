@@ -42,6 +42,8 @@ export interface SavedHere {
    */
   readonly walk: readonly SavedRow[];
   readonly save: PhraseSave;
+  /** Whether the saves go to an account too. */
+  readonly isInAccount?: boolean | undefined;
   /** Whether the open phrase is in Saved, or was until the Learner removed it here. */
   readonly isInWalk: boolean;
 }
@@ -161,6 +163,7 @@ function useSaved({
     rows: isLoaded ? rows : undefined,
     walk,
     isInWalk: walk.some(({ id }) => id === phraseId),
+    isInAccount: store.isInAccount(),
     save: {
       isSaved: row !== undefined,
       moves: tap !== undefined,

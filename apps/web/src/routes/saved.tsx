@@ -33,6 +33,7 @@ function SavedOnPhone() {
   return (
     <SavedScreen
       rows={useSavedRows(saved, content.phrases)}
+      isInAccount={saved.isInAccount()}
       content={content}
       clock={clock}
       audio={audio}
@@ -64,7 +65,7 @@ function SavedOnDesktop() {
       <ListStage
         list={
           <SavedPane
-            saved={{ rows, walk: rows }}
+            saved={{ rows, walk: rows, isInAccount: saved.isInAccount() }}
             openId={undefined}
             access={listAccess}
             memory={stage}

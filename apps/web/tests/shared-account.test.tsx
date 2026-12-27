@@ -53,11 +53,11 @@ test.each([
     await expect
       .element(signOut)
       .toHaveAccessibleDescription(
-        `After you sign out, the app starts empty on this ${device}. Your phrases and your progress come back when you sign in again. You enter your name, your country and your food choices again.`,
+        `After you sign out, the app starts empty on this ${device}. Your phrases and your progress come back when you sign in again. Your name, country, work and food choices do not.`,
       );
     const words = document.body.textContent;
     expect(words).toContain(
-      `To remove it, open Settings there and choose “Remove progress from this ${device}”. If you do not see it there, delete the website data of StreetThai in the browser.`,
+      `After the deletion, open Settings there and choose “Remove progress from this ${device}”. If you do not see it, delete the website data of StreetThai in the browser.`,
     );
     expect(words).not.toContain(`stay on this ${device}`);
     for (const start of [/^After you sign out/, /^When we delete your account/]) {
@@ -94,14 +94,13 @@ test.each([
 test.each([
   ["a phone", [390, 844], "phone"],
   ["a laptop", [1280, 800], "device"],
-] as const)("on %s nothing is said before the switch", async (_, size, device) => {
-  await openAccount(size, false);
-  await expect
-    .element(page.getByRole("button", { name: "Sign out" }))
-    .not.toHaveAccessibleDescription();
+] as const)("on %s it says when the saved phrases cannot be read", async (_, size, device) => {
+  await openAccount(size, true, {}, true);
   const words = document.body.textContent;
-  expect(words).toContain(`Your saved phrases and your progress stay on this ${device}.`);
-  expect(words).not.toContain("a copy of your progress");
+  expect(words).toContain(
+    `This ${device} cannot read your saved phrases right now, so nothing is sent to your account.`,
+  );
+  expect(words).not.toContain("are in your account");
 });
 
 test("the sign-out that the words describe sends what is left, and then leaves the area", async () => {
@@ -112,10 +111,24 @@ test("the sign-out that the words describe sends what is left, and then leaves t
   expect(localStorage.getItem(areaKey)).toBe("area-next:");
 });
 
-test("while the app cannot send, a sign-out empties nothing, and no words say so", async () => {
+test.each([
+  ["a phone", [390, 844]],
+  ["a laptop", [1280, 800]],
+] as const)(
+  "on %s a sign-out leads to no other page before the app loads anew",
+  async (_, size) => {
+    const { loaded, session } = await openAccount(size, true);
+    await page.getByRole("button", { name: "Sign out" }).click();
+    await expect.poll(() => loaded.at(-1)).toBe("/");
+    await expect.poll(() => session.read()).toBeNull();
+    await expect.element(page.getByRole("button", { name: /^Sign/ })).not.toBeInTheDocument();
+    await expect.element(page.getByText("another page")).not.toBeInTheDocument();
+  },
+);
+
+test("while the app cannot send, a sign-out empties nothing", async () => {
   const { loaded, session } = await openAccount([390, 844], true, { sendLast: undefined });
   const signOut = page.getByRole("button", { name: "Sign out" });
-  await expect.element(signOut).not.toHaveAccessibleDescription();
   await signOut.click();
   await expect.poll(() => session.read()).toBeNull();
   expect(loaded).toEqual([]);
@@ -143,6 +156,7 @@ async function openAccount(
   [width, height]: PageSize,
   isShared: boolean,
   change: Pick<SharedBrowser, "sendLast"> = {},
+  cannotReadSaved = false,
 ) {
   await page.viewport(width, height);
   const connection = openTestConnection(dbName);
@@ -153,7 +167,7 @@ async function openAccount(
   const billingApi: BillingApiClient = isShared
     ? { ...api, sharedBrowser: { ...sharedBrowser(loaded), ...change } }
     : api;
-  const parts = { connection, billingApi, clock: new FakeClock() };
+  const parts = { connection, billingApi, clock: new FakeClock(), cannotReadSaved };
   mountPaths({
     initialPath: "/settings/account",
     routes: [
@@ -170,6 +184,7 @@ async function openAccount(
             />
           ),
       },
+      { path: "/settings", component: () => <p>another page</p> },
     ],
   });
   await expect.element(page.getByRole("button", { name: "Sign out" })).toBeVisible();

@@ -40,6 +40,9 @@ export const privacyPolicy: LegalDocument = {
             p(
               "Our servers keep short-lived logs of requests, with your IP address. We do not count page visits.",
             ),
+            p(
+              "What was learned on a device before anybody signed in there goes to the account that signs in first. After somebody has signed out, the app asks the next person who signs in whether the phrases are theirs. That person sees how many phrases there are, but no name and no email address. Only a yes adds them to an account.",
+            ),
           ],
         },
         {
@@ -51,7 +54,16 @@ export const privacyPolicy: LegalDocument = {
               "Your email address, an account ID, your sign-in sessions with the IP address and the browser they came from, and your Thailand Pass: when you bought it, when it ends and when you agreed to start it straight away. Paddle collects your payment details; we never see your card.",
             ),
             p(
-              "Your saved phrases and your progress are not part of your account. They stay on your device, also after you sign out. The device remembers which account they belong to, so another account on the same device starts with its own, empty progress.",
+              "Your saved phrases and your progress. When you are signed in, the app sends them to your account, so that you find them on every device where you sign in. They are: the phrases you saved or removed, and when you saved them; the phrases you opened, heard, built and started, and the day you last opened each of them; the days on which you heard a phrase, at most the last 30; the older phrases that came back on a day, and those that you did not remember; the answers you missed; your polite word; and whether you finished the first conversation and the introduction to the sounds. With them goes a random number for each browser that you use.",
+            ),
+            p(
+              "Your name, your country, your work, your last talk at the drinks stall, your other settings and the recordings stay on your device. If you save a phrase that names a country, we get the phrase as it stands in our list, not the country that you chose.",
+            ),
+            p(
+              "After you sign out, the app starts empty on that device. The device keeps a copy that the app does not show. It deletes the copy at a later visit, once everything in it has reached your account. If something could not be sent, the copy stays until you sign in there again. What stays only on your device, such as your name, is then deleted too.",
+            ),
+            p(
+              "If you do not open the app for 90 days, your session ends. The device goes on showing your progress, and what anybody learns there is added to your account when you sign in again. To remove your progress from the device, open Settings there.",
             ),
           ],
         },
@@ -68,7 +80,7 @@ export const privacyPolicy: LegalDocument = {
       title: "3. How we use it and why",
       blocks: [
         p(
-          "To sign you in, send sign-in codes, and check whether you have a Thailand Pass. We do this to provide the service you asked for (GDPR Art. 6(1)(b)).",
+          "To sign you in, send sign-in codes, check whether you have a Thailand Pass, and give you the same progress on all your devices. We do this to provide the service you asked for (GDPR Art. 6(1)(b)).",
         ),
         p(
           "To keep the service secure, using short-lived server logs. We do this because we have a legitimate interest in a working, safe service (Art. 6(1)(f)).",
@@ -95,15 +107,17 @@ export const privacyPolicy: LegalDocument = {
             [
               ["Railway"],
               ["Hosts the app and its server"],
-              ["IP address, request logs"],
+              ["IP address, request logs, and what the app sends to your account"],
               ["EU (Netherlands)"],
               ["DPF, SCCs"],
               [link("Policy", "https://railway.com/legal/privacy")],
             ],
             [
               ["Neon"],
-              ["Stores accounts and Thailand Passes"],
-              ["Email, account ID, sessions with IP address and browser, Thailand Pass"],
+              ["Stores accounts, progress and Thailand Passes"],
+              [
+                "Email, account ID, sessions with IP address and browser, saved phrases and progress, Thailand Pass",
+              ],
               ["EU (Frankfurt)"],
               ["DPF, SCCs"],
               [link("Policy", "https://neon.com/privacy-policy")],
@@ -150,7 +164,10 @@ export const privacyPolicy: LegalDocument = {
       title: "6. How long we keep it",
       blocks: [
         p(
-          "We keep your account until you ask us to delete it. Deleting it removes it from our database; our database backups expire within 7 days. Server logs are kept only for a short time. Paddle keeps payment records as tax law requires.",
+          "We keep your account, your saved phrases and your progress until you ask us to delete your account. Then we delete them from our database, and our database backups expire within 7 days. The record of a Thailand Pass that you bought stays: when you bought it, when it ends, and Paddle's numbers for you and the purchase, without your email address. Server logs are kept only for a short time. Paddle keeps payment records as tax law requires.",
+        ),
+        p(
+          "We cannot reach your devices. After the deletion, a copy of your progress can stay on phones and computers where you used the app. To remove it, open Settings there and choose “Remove progress from this phone”, or “from this device” on a computer. If you do not see it, delete the website data of StreetThai in the browser.",
         ),
       ],
     },

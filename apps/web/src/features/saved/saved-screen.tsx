@@ -21,6 +21,8 @@ import { nothingSavedHelp, savedNotice, savedTitle } from "./saved-words.ts";
 export interface SavedScreenProps {
   /** `undefined` while the device's saves are not loaded. */
   rows: readonly SavedRow[] | undefined;
+  /** Whether the saves go to an account too. */
+  isInAccount?: boolean;
   /** The library, which loads only the cards of the saved phrases that are open. */
   content: ContentCatalog;
   clock: Pick<Clock, "sleep">;
@@ -73,6 +75,7 @@ interface SavedRowsProps extends Omit<SavedScreenProps, "rows" | "onBack"> {
 
 function SavedRows({
   rows,
+  isInAccount = false,
   content,
   clock,
   audio,
@@ -103,7 +106,11 @@ function SavedRows({
           </h1>
           {isPreview && <p className="text-ui-sm text-muted-foreground">AI voice</p>}
         </div>
-        {rows.length > 0 && <p className="text-ui-sm text-muted-foreground">{savedNotice}</p>}
+        {rows.length > 0 && (
+          <p className="text-ui-sm text-muted-foreground">
+            {isInAccount ? savedNotice.inAccount : savedNotice.onDevice}
+          </p>
+        )}
       </div>
       <ul className="-mx-3 flex flex-col gap-1">
         {shown.map((row) => {

@@ -27,7 +27,7 @@ describe("the account screen", () => {
     await expect
       .element(
         page.getByText(
-          "Your pass is saved to your account, so it works on any phone. Your saved phrases and your progress stay on this phone.",
+          "Your pass, your saved phrases and your progress are in your account. You find them on every phone and computer where you sign in.",
         ),
       )
       .toBeVisible();
