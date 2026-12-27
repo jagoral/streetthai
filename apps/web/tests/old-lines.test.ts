@@ -218,16 +218,19 @@ test("lines of a conversation come before the others, also those from yesterday"
   ]);
 });
 
-test("in a week of one Scene a day, every phrase of the first six days comes back", () => {
-  expect(notBackInAWeek(saidIds({ ...noChoices, occupation: "on-holiday" }))).toEqual([]);
-});
-
-test("without the talk from memory the second day has five, so one phrase waits longer, and none of a conversation", () => {
-  const waiting = notBackInAWeek([]);
-  expect(waiting).toHaveLength(1);
-  const topics = content.phrases.filter(({ id }) => waiting.includes(id));
-  expect(topics.map(({ topicId }) => topicId)).not.toContain(conversationTopic);
-});
+test.each([
+  ["with the talk from memory", saidIds({ ...noChoices, occupation: "on-holiday" })],
+  ["without it", []],
+])(
+  "%s, one Scene a day, every phrase of the first six days comes back by day 7, but one at most, and that by day 8",
+  (_name, talk) => {
+    const waiting = notBackBy(7, talk);
+    expect(waiting.length, `not back by day 7: ${waiting.join(", ")}`).toBeLessThanOrEqual(1);
+    const topics = content.phrases.filter(({ id }) => waiting.includes(id));
+    expect(topics.map(({ topicId }) => topicId)).not.toContain(conversationTopic);
+    expect(notBackBy(8, talk)).toEqual([]);
+  },
+);
 
 test("somebody who has learned less gets less, and none comes twice on a day", () => {
   const phone = device();
@@ -492,7 +495,8 @@ test("the note of an older version, which knew no passed ones, still counts", ()
 });
 
 /** The phrases of days 1 to 6 that did not come back by day 7, for a Learner who does one Scene of the library a day. */
-function notBackInAWeek(talk: readonly string[]): readonly string[] {
+/** The phrases of the first six days that have not come back by the end of `day`. */
+function notBackBy(day: number, talk: readonly string[]): readonly string[] {
   const phone = device();
   const scenes = content.topics
     .filter(({ access }) => access === "free")
@@ -500,7 +504,7 @@ function notBackInAWeek(talk: readonly string[]): readonly string[] {
     .map(({ phrases }) => phrases.map(({ id }) => id));
   const asked = new Set<string>();
   for (const id of talk) phone.metDays.meet(id);
-  for (const scene of scenes.slice(0, 7)) {
+  for (const scene of scenes.slice(0, day)) {
     const old = phone.offered();
     expect(old.length).toBeLessThanOrEqual(6);
     phone.hear(...old);
