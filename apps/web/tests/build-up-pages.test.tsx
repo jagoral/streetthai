@@ -8,7 +8,7 @@ import { slot } from "./ball-ride-harness.tsx";
 import { buildUpCatalog, meantReplyCatalog } from "./build-up-library.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import { courseUpTo, learnedToday } from "./home-source.ts";
-import { boxOf, expectOnTop, textBoxOf } from "./screen-checks.ts";
+import { boxOf, expectOnTopAfterScroll, textBoxOf } from "./screen-checks.ts";
 
 const content = buildUpCatalog;
 
@@ -503,12 +503,10 @@ describe.each([
     );
     expect(said.length).toBeGreaterThan(0);
     for (const word of said) {
-      word.scrollIntoView({ block: "center", behavior: "instant" });
-      await expectOnTop(page.elementLocator(word));
+      await expectOnTopAfterScroll(page.elementLocator(word));
     }
     const back = page.getByRole("link", { name: "Back to First days" });
-    back.element().scrollIntoView({ block: "center", behavior: "instant" });
-    await expectOnTop(back);
+    await expectOnTopAfterScroll(back);
   });
 });
 

@@ -31,12 +31,26 @@ export async function expectInSightByTab(control: Locator): Promise<void> {
   await expectOnTop(control);
 }
 
-/** Checks that nothing lies over the first line or the last line of a control. */
-export async function expectOnTop(control: Locator): Promise<void> {
+/**
+ * Checks that somebody can scroll to an element and that nothing lies over it there. It scrolls again until then,
+ * because a card may still break its words into rows after the first time.
+ */
+export async function expectOnTopAfterScroll(control: Locator): Promise<void> {
+  await expectOnTop(control, (element) =>
+    element.scrollIntoView({ block: "center", behavior: "instant" }),
+  );
+}
+
+/** Checks that nothing lies over the first line or the last line of a control. `before` runs ahead of each look. */
+export async function expectOnTop(
+  control: Locator,
+  before?: (element: Element) => void,
+): Promise<void> {
   await expect
     .poll(() => {
       const element = control.query();
       if (element === null) return false;
+      before?.(element);
       const { left, width, top, bottom } = element.getBoundingClientRect();
       return [top + 4, bottom - 4].every((y) =>
         element.contains(document.elementFromPoint(left + width / 2, y)),
