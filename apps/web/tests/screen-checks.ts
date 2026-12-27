@@ -210,6 +210,16 @@ export async function choosePoliteWord(voice: Voice): Promise<void> {
   await expect.element(word).toBeChecked();
 }
 
+/** Changes the voice of whoever answers in the menu of a desktop, and closes the menu. */
+export async function changeTheirVoice(to: "Male" | "Female"): Promise<void> {
+  await page.getByRole("button", { name: "More" }).click();
+  const row = page.getByRole("button", { name: /^Their voice / });
+  await row.click();
+  await expect.element(row).toHaveTextContent(`Their voice ${to}`);
+  await userEvent.keyboard("{Escape}");
+  await expect.element(row).not.toBeInTheDocument();
+}
+
 export function focusIsInside(): boolean {
   return document.activeElement?.closest('[role="dialog"]') instanceof Element;
 }

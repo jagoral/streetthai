@@ -110,7 +110,7 @@ export function StageSaveWithMessage({
       {!isMessageElsewhere && (
         <SaveMessage
           save={props.save}
-          className="absolute top-full left-3.5 pt-0.5 text-ui-sm font-medium whitespace-nowrap grand:text-ui-md"
+          className="absolute top-full right-3.5 snug:right-auto snug:left-3.5 pt-0.5 text-ui-sm font-medium whitespace-nowrap grand:text-ui-md"
         />
       )}
     </div>
