@@ -110,6 +110,10 @@ _Avoid_: Animation, animated icon, cartoon
 One to three words on what the usual plate of a dish is like, such as "very spicy, sour, light". It decides which dishes stand under "Not spicy", "Spicy" and "Not fried", and never says that an ingredient is missing.
 _Avoid_: trait, tag, dietary label
 
+**Food Likes**:
+What a **Learner** likes to eat and to ask for, chosen once under "What you like". Food and its dishes open with them. They are wishes and never say that something is not in a dish.
+_Avoid_: preferences, diet, dietary profile, filter
+
 **Order Change**:
 A short line that a **Learner** says right after the order to have a dish cooked in another way, such as "A bit less spicy, please."
 _Avoid_: customisation, modifier, option

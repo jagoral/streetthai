@@ -91,9 +91,11 @@ export function useDishOrder(
 ): DishOrder {
   const { slug } = dish;
   const [asked, setAsked] = useState<ReadonlyMap<string, OrderedPlate>>(() => new Map(kept));
-  const plateOf = (other: string) => asked.get(other) ?? likedPlate(other, likes);
+  const choices = choicesOf(slug, short);
+  const liked = offeredOf(likedPlate(slug, likes), choices);
+  const plateOf = (other: string) =>
+    asked.get(other) ?? (other === slug ? liked : likedPlate(other, likes));
   const plate = plateOf(slug);
-  const liked = likedPlate(slug, likes);
   const put = (now: OrderedPlate) => {
     kept?.set(slug, now);
     setAsked((last) => new Map([...last, [slug, now]]));
@@ -101,7 +103,6 @@ export function useDishOrder(
   const chosen = plate.chosen.flatMap((id) => changes.find((change) => change.id === id) ?? []);
   const full = dish.sentences[voice];
   const amount = amountOf(full);
-  const choices = choicesOf(slug, short);
   const ordered = choices.find(({ choice }) => choice?.meat === plate.meat) ?? short?.orders[0];
   const order = ordered?.lines[voice] ?? full;
   const about = choices.length === 0 ? undefined : short;
@@ -140,6 +141,12 @@ export function useDishOrder(
     },
     plateOf,
   };
+}
+
+/** The liked plate without a meat that has no line, because a plate must never show another meat than the order says. */
+function offeredOf(plate: OrderedPlate, choices: readonly ShortOrder[]): OrderedPlate {
+  const isOffered = choices.some(({ choice }) => choice?.meat === plate.meat);
+  return isOffered ? plate : { chosen: plate.chosen };
 }
 
 /** The clips of `lines` in the order they are said. */

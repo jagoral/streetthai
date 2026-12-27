@@ -131,7 +131,7 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
             <button
               type="button"
               onClick={() => shown.onOpenChange(true)}
-              className="-mr-3 min-h-11 rounded-full px-3 text-ui-md font-medium underline underline-offset-4 lg:mr-0 lg:text-ui-lead"
+              className="min-h-11 text-ui-md font-medium underline underline-offset-4 lg:text-ui-lead"
             >
               {foodLikesTitle}
             </button>
