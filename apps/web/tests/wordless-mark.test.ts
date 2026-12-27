@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { politeWordKey, startedKey } from "../src/db/learner-voice-store.ts";
 import { wordlessScript } from "../src/features/landing/landing-marks.tsx";
+import { areaKey } from "../src/lib/area.ts";
 
 const visitors: readonly (readonly [who: string, kept: readonly string[], goesTo: string[]])[] = [
   ["somebody new", [], ["/"]],
@@ -10,6 +11,17 @@ const visitors: readonly (readonly [who: string, kept: readonly string[], goesTo
 
 test.each(visitors)("before the first paint, %s", (_who, kept, goesTo) => {
   expect(ranWith((key) => (kept.includes(key) ? "1" : null))).toEqual(goesTo);
+});
+
+test.each([
+  ["has started", `area-two:${startedKey}`, []],
+  ["is new, though somebody else has started here", startedKey, ["/"]],
+])("in a second area, before the first paint, the person %s", (_who, kept, goesTo) => {
+  const inSecondArea = new Map([
+    [areaKey, "area-two:"],
+    [kept, "1"],
+  ]);
+  expect(ranWith((key) => inSecondArea.get(key) ?? null)).toEqual(goesTo);
 });
 
 test("a browser that blocks its storage stays on the page", () => {

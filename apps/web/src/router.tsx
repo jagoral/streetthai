@@ -32,6 +32,7 @@ import { createMeaningsSetting } from "./features/phrases/meanings-setting.ts";
 import { createNumbersFirst } from "./features/price-drill/numbers-first.tsx";
 import { createEnglishFirst } from "./features/words/english-first.ts";
 import { movingPictures } from "./features/words/moving/moving-pictures.ts";
+import { createArea } from "./lib/area.ts";
 import { changeVersionCalmly, createAsking, createSurroundings } from "./lib/change-version.ts";
 import { createFocusReturn } from "./lib/focus-return.ts";
 import { inTurnAcrossTabs } from "./lib/in-turn.ts";
@@ -47,7 +48,8 @@ import type { RouterContext } from "./routes/__root.tsx";
  * Composition root: builds the router and injects every app-wide dependency through its context.
  */
 export function getRouter() {
-  const session = createBrowserSessionStore();
+  const area = createArea(openDeviceStorage);
+  const session = createBrowserSessionStore(area.openStorage);
   const clock = createSystemClock();
   const connection = createConnection();
   const firstClip = createFirstClip({ sleep: clock.sleep, askWithin: 150, comeWithin: 2_000 });
@@ -57,7 +59,10 @@ export function getRouter() {
   const db = createDbConnection({
     loadStorage: loadDexieStorage,
     whenToLoad: lineIsFree,
-    openStorage: () => window.localStorage,
+    get name() {
+      return area.databaseName();
+    },
+    openStorage: area.openStorage,
     sleep: clock.sleep,
   });
   const billingApi = createHttpBillingApiClient({
@@ -67,7 +72,7 @@ export function getRouter() {
   const parts = createPartPlayer();
   if (typeof window !== "undefined") unlockOnFirstTap(parts, window);
   const access = createAccessStore({ connection: db, billingApi, clock });
-  const metDays = createMetDaysStore(() => window.localStorage, clock);
+  const metDays = createMetDaysStore(area.openStorage, clock);
   const context: RouterContext = {
     db,
     registerServiceWorker: () => void lineIsFree().then(registerServiceWorker),
@@ -79,10 +84,10 @@ export function getRouter() {
         random: () => Math.random(),
       }),
     ),
-    clickSoundsSetting: createClickSoundsSetting(() => window.localStorage),
-    englishFirst: createEnglishFirst(() => window.localStorage),
-    numbersFirst: createNumbersFirst(() => window.localStorage),
-    meaningsSetting: createMeaningsSetting(() => window.localStorage),
+    clickSoundsSetting: createClickSoundsSetting(openDeviceStorage),
+    englishFirst: createEnglishFirst(openDeviceStorage),
+    numbersFirst: createNumbersFirst(openDeviceStorage),
+    meaningsSetting: createMeaningsSetting(openDeviceStorage),
     slower: createSlowerStore(),
     clock,
     billingApi,
@@ -90,25 +95,25 @@ export function getRouter() {
     access,
     lastAccess: createLastAccess({
       access,
-      openStorage: () => window.localStorage,
+      openStorage: area.openStorage,
       session,
       clock,
     }),
     saved: createSavedStore({
       connection: db,
       clock,
-      openStorage: () => window.localStorage,
+      openStorage: area.openStorage,
       inTurn: inTurnAcrossTabs("streetthai.saved"),
     }),
-    firstSave: createFirstSave(() => window.localStorage),
-    places: createPlaceStore(() => window.localStorage, metDays),
+    firstSave: createFirstSave(area.openStorage),
+    places: createPlaceStore(area.openStorage, metDays),
     metDays,
-    missedAnswers: createMissedStore(() => window.localStorage),
+    missedAnswers: createMissedStore(area.openStorage),
     focusReturn: createFocusReturn(),
     listScroll: createListScroll(),
     stage: createStageMemory(),
-    soundsMark: createSoundsMark(() => window.localStorage),
-    conversationStore: createConversationStore(() => window.localStorage),
+    soundsMark: createSoundsMark(area.openStorage),
+    conversationStore: createConversationStore(area.openStorage),
     movingPictures,
   };
   const { audio } = context;
@@ -144,6 +149,9 @@ declare module "@tanstack/react-router" {
     router: ReturnType<typeof getRouter>;
   }
 }
+
+/** For the settings of the device. What belongs to a person goes through the area. */
+const openDeviceStorage = () => window.localStorage;
 
 const loadDexieStorage = createClientOnlyFn(async () => {
   const { getRxStorageDexie } = await import("rxdb/plugins/storage-dexie");

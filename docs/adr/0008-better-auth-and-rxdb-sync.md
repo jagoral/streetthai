@@ -63,6 +63,8 @@ RxDB's replication protocol is not used. In it one side of a conflict wins, but 
 
 Several people can use one browser. An area is a set of storage keys, a database and a session. It belongs to nobody yet, or to one account. A pointer names the current one, and the keys and the database from before areas are the first one.
 
+[`area.ts`](../../apps/web/src/lib/area.ts) hands each store its storage. A tab reads the pointer once, when it loads. Nothing writes the pointer yet, so everybody is in the first area. Theme, sounds, and what a list shows first belong to the device, and are the same in every area.
+
 - **Without an account nothing leaves the device.** On sign-in the owner is written into the area before there is a session, and then its progress is joined with the account. Anonymous server accounts are not created.
 - **Storage that was lost in part is asked about.** A browser can drop `localStorage` and keep the database. When the app finds anything in the database that travels and none of its keys, it first writes a mark that lasts until the question is answered, and only then its other keys. Until somebody signs in, the app shows what is there, as today. When the database cannot be read, a sign-in treats the area as one that somebody may have used.
 - **Sign-in decides under one lock**, and reads the owner again there. Another tab may have signed in meanwhile.
