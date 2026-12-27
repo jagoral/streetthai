@@ -47,6 +47,198 @@
   "baht-95": {
     "line": "เก้าสิบ=gâao:f-sìp:l=ninety ห้า=hâa:f=five บาท=bàat:l=baht *"
   },
+  "hobby-ask-cafes": {
+    "meaning": "Do you like going to cafés?",
+    "line": "ชอบ=chɔ̂ɔp:f=like ไป=bpai:m=go คาเฟ่=kaa:m-fêe:f=café ไหม=mái:h=or_not? *"
+  },
+  "hobby-ask-cook": {
+    "meaning": "Can you cook?",
+    "line": "ทำ=tam:m=make อาหาร=aa:m-hǎan:r=food เป็น=bpen:m=know_how ไหม=mái:h=or_not? *"
+  },
+  "hobby-ask-games": {
+    "meaning": "Do you like playing games?",
+    "line": "ชอบ=chɔ̂ɔp:f=like เล่น=lên:f=play เกม=geem:m=game ไหม=mái:h=or_not? *"
+  },
+  "hobby-ask-markets": {
+    "meaning": "Do you like walking around markets?",
+    "line": "ชอบ=chɔ̂ɔp:f=like เดิน=dəən:m=walk ตลาด=dtà:l-làat:l=market ไหม=mái:h=or_not? *"
+  },
+  "hobby-ask-sea": {
+    "meaning": "Do you like going to the sea?",
+    "line": "ชอบ=chɔ̂ɔp:f=like ไป=bpai:m=go ทะเล=tá:h-lee:m=sea ไหม=mái:h=or_not? *"
+  },
+  "hobby-ask-series": {
+    "meaning": "Do you like watching series?",
+    "line": "ชอบ=chɔ̂ɔp:f=like ดู=duu:m=watch ซีรีส์=sii:m-rîi:f=series ไหม=mái:h=or_not? *"
+  },
+  "hobby-ask-travel": {
+    "meaning": "Do you like going on trips?",
+    "line": "ชอบ=chɔ̂ɔp:f=like ไป=bpai:m=go เที่ยว=tîao:f=sightsee ไหม=mái:h=or_not? *"
+  },
+  "hobby-ask-watch-football": {
+    "meaning": "Do you like watching football?",
+    "line": "ชอบ=chɔ̂ɔp:f=like ดู=duu:m=watch บอล=bɔn:m=ball ไหม=mái:h=or_not? *"
+  },
+  "hobby-ask-watch-muay-thai": {
+    "meaning": "Do you like watching Muay Thai?",
+    "line": "ชอบ=chɔ̂ɔp:f=like ดู=duu:m=watch มวย=muai:m=boxing ไหม=mái:h=or_not? *"
+  },
+  "hobby-like-cafes": {
+    "meaning": "I like going to cafés.",
+    "line": "ชอบ=chɔ̂ɔp:f=like ไป=bpai:m=go คาเฟ่=kaa:m-fêe:f=café *"
+  },
+  "hobby-like-films": {
+    "meaning": "I like watching films.",
+    "line": "ชอบ=chɔ̂ɔp:f=like ดู=duu:m=watch หนัง=nǎng:r=film *"
+  },
+  "hobby-like-football": {
+    "meaning": "I like playing football.",
+    "line": "ชอบ=chɔ̂ɔp:f=like เตะ=dtè:l=kick บอล=bɔn:m=ball *"
+  },
+  "hobby-like-games": {
+    "meaning": "I like playing games.",
+    "line": "ชอบ=chɔ̂ɔp:f=like เล่น=lên:f=play เกม=geem:m=game *"
+  },
+  "hobby-like-gym": {
+    "meaning": "I like going to the gym.",
+    "line": "ชอบ=chɔ̂ɔp:f=like ไป=bpai:m=go ยิม=yim:m=gym *"
+  },
+  "hobby-like-hiking": {
+    "meaning": "I like hiking.",
+    "line": "ชอบ=chɔ̂ɔp:f=like เดิน=dəən:m=walk ป่า=bpàa:l=forest *"
+  },
+  "hobby-like-markets": {
+    "meaning": "I like walking around markets.",
+    "line": "ชอบ=chɔ̂ɔp:f=like เดิน=dəən:m=walk ตลาด=dtà:l-làat:l=market *"
+  },
+  "hobby-like-muay-thai": {
+    "meaning": "I like doing Muay Thai.",
+    "line": "ชอบ=chɔ̂ɔp:f=like ต่อย=dtɔ̀i:l=punch มวย=muai:m=boxing *"
+  },
+  "hobby-like-photos": {
+    "meaning": "I like taking photos.",
+    "line": "ชอบ=chɔ̂ɔp:f=like ถ่าย=tàai:l=take รูป=rûup:f=photo *"
+  },
+  "hobby-like-reading": {
+    "meaning": "I like reading.",
+    "line": "ชอบ=chɔ̂ɔp:f=like อ่าน=àan:l=read หนังสือ=nǎng:r-sʉ̌ʉ:r=book *"
+  },
+  "hobby-like-running": {
+    "meaning": "I like running.",
+    "line": "ชอบ=chɔ̂ɔp:f=like วิ่ง=wîng:f=run *"
+  },
+  "hobby-like-sea": {
+    "meaning": "I like going to the sea.",
+    "line": "ชอบ=chɔ̂ɔp:f=like ไป=bpai:m=go ทะเล=tá:h-lee:m=sea *"
+  },
+  "hobby-like-series": {
+    "meaning": "I like watching series.",
+    "line": "ชอบ=chɔ̂ɔp:f=like ดู=duu:m=watch ซีรีส์=sii:m-rîi:f=series *"
+  },
+  "hobby-like-singing": {
+    "meaning": "I like singing.",
+    "line": "ชอบ=chɔ̂ɔp:f=like ร้อง=rɔ́ɔng:h=sing เพลง=pleeng:m=song *"
+  },
+  "hobby-like-swimming": {
+    "meaning": "I like swimming.",
+    "line": "ชอบ=chɔ̂ɔp:f=like ว่ายน้ำ=wâai:f-náam:h=swim *"
+  },
+  "hobby-like-watch-football": {
+    "meaning": "I like watching football.",
+    "line": "ชอบ=chɔ̂ɔp:f=like ดู=duu:m=watch บอล=bɔn:m=ball *"
+  },
+  "hobby-like-watch-muay-thai": {
+    "meaning": "I like watching Muay Thai.",
+    "line": "ชอบ=chɔ̂ɔp:f=like ดู=duu:m=watch มวย=muai:m=boxing *"
+  },
+  "hobby-like-yoga": {
+    "meaning": "I like doing yoga.",
+    "line": "ชอบ=chɔ̂ɔp:f=like เล่น=lên:f=play โยคะ=yoo:m-ká:h=yoga *"
+  },
+  "hobby-not-really-cafes": {
+    "meaning": "I don't really like going to cafés.",
+    "line": "ไม่ค่อย=mâi:f-kɔ̂i:f=not_very ชอบ=chɔ̂ɔp:f=like ไป=bpai:m=go คาเฟ่=kaa:m-fêe:f=café *"
+  },
+  "hobby-not-really-cooking": {
+    "meaning": "I don't really like cooking.",
+    "line": "ไม่ค่อย=mâi:f-kɔ̂i:f=not_very ชอบ=chɔ̂ɔp:f=like ทำ=tam:m=make อาหาร=aa:m-hǎan:r=food *"
+  },
+  "hobby-not-really-films": {
+    "meaning": "I don't really like watching films.",
+    "line": "ไม่ค่อย=mâi:f-kɔ̂i:f=not_very ชอบ=chɔ̂ɔp:f=like ดู=duu:m=watch หนัง=nǎng:r=film *"
+  },
+  "hobby-not-really-football": {
+    "meaning": "I don't really like playing football.",
+    "line": "ไม่ค่อย=mâi:f-kɔ̂i:f=not_very ชอบ=chɔ̂ɔp:f=like เตะ=dtè:l=kick บอล=bɔn:m=ball *"
+  },
+  "hobby-not-really-games": {
+    "meaning": "I don't really like playing games.",
+    "line": "ไม่ค่อย=mâi:f-kɔ̂i:f=not_very ชอบ=chɔ̂ɔp:f=like เล่น=lên:f=play เกม=geem:m=game *"
+  },
+  "hobby-not-really-gym": {
+    "meaning": "I don't really like going to the gym.",
+    "line": "ไม่ค่อย=mâi:f-kɔ̂i:f=not_very ชอบ=chɔ̂ɔp:f=like ไป=bpai:m=go ยิม=yim:m=gym *"
+  },
+  "hobby-not-really-hiking": {
+    "meaning": "I don't really like hiking.",
+    "line": "ไม่ค่อย=mâi:f-kɔ̂i:f=not_very ชอบ=chɔ̂ɔp:f=like เดิน=dəən:m=walk ป่า=bpàa:l=forest *"
+  },
+  "hobby-not-really-markets": {
+    "meaning": "I don't really like walking around markets.",
+    "line": "ไม่ค่อย=mâi:f-kɔ̂i:f=not_very ชอบ=chɔ̂ɔp:f=like เดิน=dəən:m=walk ตลาด=dtà:l-làat:l=market *"
+  },
+  "hobby-not-really-muay-thai": {
+    "meaning": "I don't really like doing Muay Thai.",
+    "line": "ไม่ค่อย=mâi:f-kɔ̂i:f=not_very ชอบ=chɔ̂ɔp:f=like ต่อย=dtɔ̀i:l=punch มวย=muai:m=boxing *"
+  },
+  "hobby-not-really-music": {
+    "meaning": "I don't really like listening to music.",
+    "line": "ไม่ค่อย=mâi:f-kɔ̂i:f=not_very ชอบ=chɔ̂ɔp:f=like ฟัง=fang:m=listen เพลง=pleeng:m=song *"
+  },
+  "hobby-not-really-photos": {
+    "meaning": "I don't really like taking photos.",
+    "line": "ไม่ค่อย=mâi:f-kɔ̂i:f=not_very ชอบ=chɔ̂ɔp:f=like ถ่าย=tàai:l=take รูป=rûup:f=photo *"
+  },
+  "hobby-not-really-reading": {
+    "meaning": "I don't really like reading.",
+    "line": "ไม่ค่อย=mâi:f-kɔ̂i:f=not_very ชอบ=chɔ̂ɔp:f=like อ่าน=àan:l=read หนังสือ=nǎng:r-sʉ̌ʉ:r=book *"
+  },
+  "hobby-not-really-running": {
+    "meaning": "I don't really like running.",
+    "line": "ไม่ค่อย=mâi:f-kɔ̂i:f=not_very ชอบ=chɔ̂ɔp:f=like วิ่ง=wîng:f=run *"
+  },
+  "hobby-not-really-sea": {
+    "meaning": "I don't really like going to the sea.",
+    "line": "ไม่ค่อย=mâi:f-kɔ̂i:f=not_very ชอบ=chɔ̂ɔp:f=like ไป=bpai:m=go ทะเล=tá:h-lee:m=sea *"
+  },
+  "hobby-not-really-series": {
+    "meaning": "I don't really like watching series.",
+    "line": "ไม่ค่อย=mâi:f-kɔ̂i:f=not_very ชอบ=chɔ̂ɔp:f=like ดู=duu:m=watch ซีรีส์=sii:m-rîi:f=series *"
+  },
+  "hobby-not-really-singing": {
+    "meaning": "I don't really like singing.",
+    "line": "ไม่ค่อย=mâi:f-kɔ̂i:f=not_very ชอบ=chɔ̂ɔp:f=like ร้อง=rɔ́ɔng:h=sing เพลง=pleeng:m=song *"
+  },
+  "hobby-not-really-swimming": {
+    "meaning": "I don't really like swimming.",
+    "line": "ไม่ค่อย=mâi:f-kɔ̂i:f=not_very ชอบ=chɔ̂ɔp:f=like ว่ายน้ำ=wâai:f-náam:h=swim *"
+  },
+  "hobby-not-really-travel": {
+    "meaning": "I don't really like going on trips",
+    "line": "ไม่ค่อย=mâi:f-kɔ̂i:f=not_very ชอบ=chɔ̂ɔp:f=like ไป=bpai:m=go เที่ยว=tîao:f=sightsee *"
+  },
+  "hobby-not-really-watch-football": {
+    "meaning": "I don't really like watching football.",
+    "line": "ไม่ค่อย=mâi:f-kɔ̂i:f=not_very ชอบ=chɔ̂ɔp:f=like ดู=duu:m=watch บอล=bɔn:m=ball *"
+  },
+  "hobby-not-really-watch-muay-thai": {
+    "meaning": "I don't really like watching Muay Thai.",
+    "line": "ไม่ค่อย=mâi:f-kɔ̂i:f=not_very ชอบ=chɔ̂ɔp:f=like ดู=duu:m=watch มวย=muai:m=boxing *"
+  },
+  "hobby-not-really-yoga": {
+    "meaning": "I don't really like doing yoga.",
+    "line": "ไม่ค่อย=mâi:f-kɔ̂i:f=not_very ชอบ=chɔ̂ɔp:f=like เล่น=lên:f=play โยคะ=yoo:m-ká:h=yoga *"
+  },
   "mango-smoothie": {
     "line": "มะม่วง=má:h-mûang:f=mango ปั่น=bpàn:l=blended หนึ่ง=nʉ̀ng:l=one แก้ว=gɛ̂ɛo:f=glass *"
   },
