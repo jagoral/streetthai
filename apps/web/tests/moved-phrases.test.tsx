@@ -49,7 +49,7 @@ test("a Learner who stopped at one of them goes on in First days, and none comes
   await expect.element(page.getByRole("heading", { name: "Friends and neighbours" })).toBeVisible();
   await page.getByRole("link", { name: "Continue: Phrases from earlier days" }).click();
   await expect.poll(app.address).toBe("/earlier");
-  const old = met.slice(moved.length, moved.length + 4);
+  const old = ["hello", "my-name-sam", "whats-your-name", "where-from"];
   for (const [index, id] of old.entries()) {
     await expect
       .element(page.getByRole("heading", { level: 1 }))
