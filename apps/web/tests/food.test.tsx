@@ -27,9 +27,6 @@ import {
 } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
 
-/** Nobody likes anything yet. */
-const likes = createFoodLikes(() => mapStorage());
-
 const outOfScope = /allerg|safe|save|vegetarian|jee/i;
 const sentences = packDishes().flatMap((dish) => Object.values(dish.sentences));
 
@@ -492,6 +489,7 @@ function mountFood(
   initialPath: string,
   { voice = "male" }: DishOptions = {},
 ): MountedDish {
+  const likes = createFoodLikes(() => mapStorage());
   const audio = new FakeAudioPlayer();
   const memory = createStageMemory();
   const slower = createSlowerStore();

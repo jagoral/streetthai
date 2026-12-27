@@ -15,12 +15,7 @@ import type { StageMemory } from "../../stage/stage-memory.ts";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { Added, AddToOrder } from "./add-to-order.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
-import {
-  choiceAfterLikes,
-  createFoodLikes,
-  useFoodLikes,
-  type FoodLikesStore,
-} from "./food-likes.ts";
+import { createFoodLikes, useFoodLikes, type FoodLikesStore } from "./food-likes.ts";
 import { LikesOnDish } from "./likes-on-dish.tsx";
 import { LivingPlate } from "./living-plate.tsx";
 import { LongerWay, LongerWayButton } from "./longer-way.tsx";
@@ -44,7 +39,7 @@ export interface DishScreenProps {
   voice: Voice;
   motion?: RideMotion | undefined;
   /** Keeps the order for the way back from another page. */
-  memory?: Pick<StageMemory, "dishOrders" | "foodChoice">;
+  memory?: Pick<StageMemory, "dishOrders">;
   /** What the Learner likes, which the dish opens with. */
   likes?: FoodLikesStore;
   /** Where the dish was opened. Back leads there. */
@@ -159,8 +154,6 @@ export function DishScreen({
             onChange={(next) => {
               sound.stop();
               said.follow(next);
-              if (memory !== undefined)
-                memory.foodChoice = choiceAfterLikes(memory.foodChoice, likes.get(), next);
               likes.set(next);
             }}
           />

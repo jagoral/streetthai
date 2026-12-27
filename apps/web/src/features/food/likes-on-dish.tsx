@@ -4,7 +4,6 @@ import { useShownInHistory } from "../../lib/shown-in-history.ts";
 import { cn } from "../../lib/utils.ts";
 import { FoodLikesLater } from "./food-likes-later.tsx";
 import {
-  hotForLikes,
   isSamePlate,
   likedPlate,
   likedWithoutLine,
@@ -33,35 +32,16 @@ export function LikesOnDish({ dish, plate, store, onChange, className }: LikesOn
   const [wasOpened, setWasOpened] = useState(false);
   if (!shown.open && !wasOpened && opensWithNothing && missing.length === 0) return null;
   const isSame = isSamePlate(liked, plate);
-  const heat = hotForLikes(dish.slug, likes);
   return (
     <p
       data-slot="likes-on-dish"
       className={cn("px-4 pt-1.5 text-center text-ui-md text-pretty text-[#112d4e]", className)}
     >
       {!(isSame && opensWithNothing) && (
-        <span>
-          {!isSame
-            ? "Changed for this order only."
-            : heat === undefined && "Opened the way you like it."}
-        </span>
-      )}{" "}
-      {heat !== undefined && (
-        <span>
-          Usually {heat}
-          {plate.chosen.includes("less-spicy") && ". You ask for less, but it can still be hot"}.
-        </span>
+        <span>{isSame ? "Opened the way you like it." : "Changed for this dish only."}</span>
       )}{" "}
       {isSame && missing.length > 0 && (
-        <span>
-          There is no Thai sentence here for{" "}
-          {missing.length < 3
-            ? missing.join(" or ")
-            : opensWithNothing
-              ? "what you like"
-              : "the rest"}
-          .
-        </span>
+        <span>There is no Thai sentence here for {missing.join(" or ")}.</span>
       )}{" "}
       <button
         type="button"

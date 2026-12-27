@@ -2,11 +2,8 @@ import { dishTastes, orderChanges } from "@streetthai/content";
 import { expect, test } from "vitest";
 import {
   afterMeat,
-  afterTaste,
   afterWish,
-  choiceAfterLikes,
   createFoodLikes,
-  forNowSays,
   foodLikesKey,
   hasLikes,
   likedMeatFirst,
@@ -17,7 +14,6 @@ import {
   likesInWords,
   meatFirstSays,
   noLikes,
-  hotForLikes,
   ordersAfterLikes,
   orderInWords,
   type FoodLikes,
@@ -35,7 +31,7 @@ const dishes = await Promise.all(
 const mildChicken: FoodLikes = {
   tastes: ["not-spicy"],
   meat: "chicken",
-  wishes: ["fried-egg", "less-oil"],
+  wishes: ["less-spicy", "fried-egg", "less-oil"],
 };
 
 test("dishes that usually have the liked meat come first, and none is left out", () => {
@@ -69,50 +65,33 @@ test.each([
   },
 );
 
-test("a dish names what somebody likes and it has no line for, but a drink does not", () => {
-  const missing = dishes.map((dish) => [dish.slug, likedWithoutLine(dish, mildChicken)]);
+test("a dish names a wish that it has no line for, only where somebody could expect it", () => {
+  const missing = dishes.map((dish) => [
+    dish.slug,
+    likedWithoutLine(dish, { ...noLikes, wishes: likedWishes }),
+  ]);
   expect(Object.fromEntries(missing)).toEqual({
-    "khao-pad": ["chicken"],
-    "khao-man-gai": ["less oil"],
-    "pad-kra-pao": ["less oil"],
+    "khao-pad": ["less rice"],
+    "khao-man-gai": ["less rice"],
+    "pad-kra-pao": ["less oil", "less rice"],
     "thai-iced-tea": [],
   });
 });
 
 test("new likes keep what was changed by hand in an order, and change the rest", () => {
-  const before: FoodLikes = { tastes: ["not-spicy"], meat: "chicken", wishes: ["fried-egg"] };
+  const before: FoodLikes = { ...noLikes, meat: "chicken", wishes: ["less-spicy", "fried-egg"] };
   const orders = new Map([["pad-kra-pao", { chosen: ["less-spicy"], meat: "chicken" } as const]]);
   const after = (next: FoodLikes) => ordersAfterLikes(orders, before, next).get("pad-kra-pao");
-  expect(after({ ...before, wishes: ["fried-egg", "less-oil"] })?.chosen).toEqual(["less-spicy"]);
+  expect(after(afterWish(before, "less-oil"))?.chosen).toEqual(["less-spicy"]);
   expect(after({ ...before, meat: "beef" })).toEqual({ chosen: ["less-spicy"], meat: "beef" });
-  expect(after({ ...before, tastes: [] })).toEqual({ chosen: [], meat: "chicken" });
-  expect(after({ ...before, wishes: [] })).toBeUndefined();
+  expect(after(afterWish(before, "less-spicy"))).toEqual({ chosen: [], meat: "chicken" });
+  expect(after(afterWish(before, "fried-egg"))).toBeUndefined();
 });
 
 test("an order never asks for no chili and for less chili at once", () => {
   const orders = new Map([["som-tam", { chosen: ["no-chili"] } as const]]);
-  const after = ordersAfterLikes(orders, noLikes, { ...noLikes, tastes: ["not-spicy"] });
+  const after = ordersAfterLikes(orders, noLikes, { ...noLikes, wishes: ["less-spicy"] });
   expect(after.get("som-tam")?.chosen).toEqual(["no-chili"]);
-});
-
-test("a hot dish says so to who likes food that is not spicy, and to nobody else", () => {
-  expect(hotForLikes("pad-kra-pao", mildChicken)).toBe("spicy");
-  expect(hotForLikes("khao-soi", mildChicken)).toBe("a little spicy");
-  expect(hotForLikes("khao-pad", mildChicken)).toBeUndefined();
-  expect(hotForLikes("pad-kra-pao", { ...mildChicken, tastes: [] })).toBeUndefined();
-});
-
-test("Food says when it shows something else than the liked tastes", () => {
-  expect(forNowSays([], mildChicken)).toBe("Showing all dishes for now.");
-  expect(forNowSays(["spicy"], mildChicken)).toBe("Showing spicy dishes for now.");
-  expect(forNowSays(["not-spicy"], mildChicken)).toBeUndefined();
-  expect(forNowSays(undefined, mildChicken)).toBeUndefined();
-  expect(forNowSays([], noLikes)).toBeUndefined();
-});
-
-test("what was chosen by hand stays until the liked tastes change", () => {
-  expect(choiceAfterLikes([], mildChicken, { ...mildChicken, wishes: [] })).toEqual([]);
-  expect(choiceAfterLikes([], mildChicken, afterTaste(mildChicken, "spicy"))).toBeUndefined();
 });
 
 test("likes are kept on the device and come back when the app loads again", () => {
@@ -163,35 +142,30 @@ test("without storage the likes last until the app loads again", () => {
   expect(store.get()).toEqual(mildChicken);
 });
 
-test("a second press takes a like back, one meat replaces another, and spicy replaces not spicy", () => {
+test("a second press takes a like back, and one meat replaces another", () => {
   expect(afterMeat(mildChicken, "chicken").meat).toBeUndefined();
   expect(afterMeat(mildChicken, "beef").meat).toBe("beef");
-  expect(afterWish(mildChicken, "less-oil").wishes).toEqual(["fried-egg"]);
+  expect(afterWish(mildChicken, "less-oil").wishes).toEqual(["less-spicy", "fried-egg"]);
   expect(afterWish(noLikes, "less-oil").wishes).toEqual(["less-oil"]);
-  expect(afterTaste(mildChicken, "spicy").tastes).toEqual(["spicy"]);
   expect([hasLikes(mildChicken), hasLikes(noLikes)]).toEqual([true, false]);
+  expect(hasLikes({ ...noLikes, tastes: ["spicy"] })).toBe(false);
 });
 
 test("a dish opens only with what it has a line for, and the meat counts for Pad kra pao alone", () => {
   const everything: FoodLikes = { tastes: ["not-spicy"], meat: "shrimp", wishes: likedWishes };
-  for (const [slug, { changes, heat }] of Object.entries(dishTastes)) {
+  for (const [slug, { changes }] of Object.entries(dishTastes)) {
     const { chosen, meat } = likedPlate(slug, everything);
     expect({ slug, meat, extra: chosen.filter((id) => !changes.includes(id)) }).toEqual({
       slug,
       meat: slug === "pad-kra-pao" ? "shrimp" : undefined,
       extra: [],
     });
-    expect(chosen.includes("less-spicy")).toBe(
-      heat !== "not-spicy" && changes.includes("less-spicy"),
-    );
   }
 });
 
-test("who likes spicy food never asks for less chili", () => {
+test("the taste buttons change no order", () => {
   for (const slug of Object.keys(dishTastes))
-    expect(likedPlate(slug, { ...mildChicken, tastes: ["spicy"] }).chosen).not.toContain(
-      "less-spicy",
-    );
+    expect(likedPlate(slug, { ...noLikes, tastes: ["not-spicy"] })).toEqual({ chosen: [] });
 });
 
 test("without likes every dish opens with its usual plate", () => {
@@ -200,9 +174,9 @@ test("without likes every dish opens with its usual plate", () => {
 });
 
 test("the words say what is asked for, and nothing for the usual plate", () => {
-  expect(likesInWords(mildChicken)).toBe("not spicy, chicken, fried egg, less oil");
+  expect(likesInWords(mildChicken)).toBe("chicken, less spicy, fried egg, less oil");
   expect(orderInWords(likedPlate("pad-kra-pao", mildChicken))).toBe(
-    "chicken, fried egg, less spicy",
+    "chicken, less spicy, fried egg",
   );
   expect(orderInWords({ chosen: [], meat: "minced-pork" })).toBe("");
 });

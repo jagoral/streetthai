@@ -14,7 +14,6 @@ import { useIsDesktop } from "../../stage/stage-window.ts";
 import {
   afterMeat,
   foodLikesTitle,
-  afterTaste,
   afterWish,
   hasLikes,
   likedMeats,
@@ -24,8 +23,6 @@ import {
   type FoodLikes,
 } from "./food-likes.ts";
 import { NotEverything } from "./not-everything.tsx";
-import { tasteChoices } from "./taste-choice.ts";
-import { Chili } from "./taste-marks.tsx";
 
 export interface FoodLikesSheetProps {
   readonly open: boolean;
@@ -35,7 +32,7 @@ export interface FoodLikesSheetProps {
 }
 
 /**
- * What a Learner likes, chosen once: the taste that Food opens with, the meat, and what they ask for
+ * What a Learner likes, chosen once: the meat, and what they ask for
  * with every dish that has the line. A sheet on a phone and a window on a desktop. It asks only what somebody
  * likes, never what they cannot eat. It is closed in its first render, so that it also moves in the first time.
  */
@@ -47,24 +44,11 @@ export function FoodLikesSheet({ open, onOpenChange, likes, onChange }: FoodLike
   const content = (
     <div className="flex flex-col gap-5 px-6 pt-2 max-[359px]:px-4 lg:gap-6">
       <p className="text-ui-md text-pretty">
-        Choose once. Food then opens this way, where a dish allows it. You can still change every
-        order.
+        Choose once, and Food opens this way. You can still change every order.
       </p>
-      <Group title="Which dishes do you like?">
-        {tasteChoices.map(({ id, name }) => (
-          <Choice
-            key={id}
-            isOn={likes.tastes.includes(id)}
-            onPress={() => onChange(afterTaste(likes, id))}
-          >
-            {id === "spicy" && <Chili className="size-4.5" />}
-            {name}
-          </Choice>
-        ))}
-      </Group>
       <Group
-        title="Which meat do you like?"
-        note="Pad kra pao opens with it. If other dishes usually have it, they come first."
+        title="Which meat do you like most?"
+        note="Pad kra pao opens with it, and dishes that usually have it come first."
       >
         {meatIds.map((id) => (
           <Choice key={id} isOn={likes.meat === id} onPress={() => onChange(afterMeat(likes, id))}>
@@ -72,7 +56,10 @@ export function FoodLikesSheet({ open, onOpenChange, likes, onChange }: FoodLike
           </Choice>
         ))}
       </Group>
-      <Group title="What do you like to ask for?">
+      <Group
+        title="What do you like to ask for?"
+        note="It is added to an order when there is a Thai sentence for it."
+      >
         {likedWishes.map((id) => (
           <Choice
             key={id}
@@ -94,7 +81,7 @@ export function FoodLikesSheet({ open, onOpenChange, likes, onChange }: FoodLike
         {hasLikes(likes) && (
           <button
             type="button"
-            onClick={() => onChange(noLikes)}
+            onClick={() => onChange({ ...noLikes, tastes: likes.tastes })}
             className="min-h-13 rounded-full px-4 text-ui-md font-medium underline underline-offset-4"
           >
             Clear all

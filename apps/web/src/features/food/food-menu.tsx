@@ -24,11 +24,8 @@ import {
   foodLikesTitle,
   hasLikes,
   likedPlate,
-  choiceAfterLikes,
-  dishWithMeats,
   likedMeatFirst,
   likesInWords,
-  forNowSays,
   meatFirstSays,
   ordersAfterLikes,
   orderInWords,
@@ -74,17 +71,13 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
   const likes = useFoodLikes(store);
   const groups = useMemo(() => dishGroups(likedMeatFirst(dishes, likes)), [dishes, likes]);
   const shown = useShownInHistory("likes");
-  const [picked, setChosen] = useState(memory.foodChoice);
-  const isOpenedByLikes = picked === undefined && likes.tastes.length > 0;
-  const chosen = picked ?? likes.tastes;
+  const chosen = memory.foodChoice ?? likes.tastes;
   const found = useMemo(
     () => likedMeatFirst(suiting(inMenuOrder(dishes), chosen), likes),
     [dishes, chosen, likes],
   );
   const [lastStop, setStop] = useState(() => memory.lastOpen.get(dishListName));
-  const own = isOpenedByLikes ? ownDish(dishes, found, likes) : undefined;
-  const listed = own === undefined ? found : [own, ...found];
-  const stop = listed.some(({ slug }) => slug === lastStop) ? lastStop : listed[0]?.slug;
+  const stop = found.some(({ slug }) => slug === lastStop) ? lastStop : found[0]?.slug;
 
   useLayoutEffect(() => {
     if (!memory.lastOpen.has(dishListName) || document.activeElement !== document.body) return;
@@ -105,17 +98,14 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
   }
 
   function choose(next: readonly TasteChoice[]) {
-    memory.foodChoice = next;
-    setChosen(next);
+    memory.foodChoice = undefined;
+    store.set({ ...likes, tastes: next });
     const start = (menu.current?.offsetTop ?? 0) - (choices.current?.offsetHeight ?? 0);
     if (window.scrollY > start) window.scrollTo({ top: start, behavior: "instant" });
   }
 
   function like(next: FoodLikes) {
-    const choice = choiceAfterLikes(picked, likes, next);
-    memory.foodChoice = choice;
     keepOrders(memory.dishOrders, ordersAfterLikes(memory.dishOrders, likes, next));
-    setChosen(choice);
     store.set(next);
   }
 
@@ -153,8 +143,9 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
             <button
               type="button"
               onClick={() => shown.onOpenChange(true)}
-              className="min-h-11 text-ui-md font-medium underline underline-offset-4 lg:text-ui-lead"
+              className="flex min-h-11 items-center gap-1.5 rounded-full border-[1.5px] border-border bg-card px-4 text-ui-md font-medium text-card-foreground transition-[scale] duration-120 ease-settle active:scale-97 motion-reduce:active:scale-100 max-[339px]:px-3 lg:px-5 lg:text-ui-lead"
             >
+              {!hasLikes(likes) && <span aria-hidden="true">+</span>}
               {foodLikesTitle}
             </button>
           )}
@@ -168,13 +159,7 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
             )}
           >
             {hasLikes(likes)
-              ? [
-                  `You like: ${likesInWords(likes)}.`,
-                  meatFirstSays(dishes, likes),
-                  forNowSays(picked, likes),
-                ]
-                  .join(" ")
-                  .trim()
+              ? [`You like: ${likesInWords(likes)}.`, meatFirstSays(dishes, likes)].join(" ").trim()
               : "Open a dish to learn how to order it in Thai."}
           </p>
         )}
@@ -204,20 +189,6 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
             />
           )}
           <div ref={menu} onKeyDown={move} className="@container">
-            {own !== undefined && (
-              <section aria-labelledby="own-dish" className="pt-5 lg:pt-7">
-                <h2
-                  id="own-dish"
-                  className="pb-3.5 text-[1.5rem] leading-7.5 tracking-[-0.02em] lg:text-[1.875rem] lg:leading-9 grand:text-[2.375rem] grand:leading-11.5"
-                >
-                  Your pad kra pao
-                </h2>
-                <p className="-mt-2.5 pb-4 text-ui-md text-pretty lg:text-ui-lead">
-                  Usually spicy. It stands here because you can choose its meat.
-                </p>
-                <ul className="menu-plates menu-plates-wide">{itemOf(own, !isDesktop)}</ul>
-              </section>
-            )}
             {chosen.length > 0 ? (
               <ChosenDishes
                 chosen={chosen}
@@ -251,16 +222,6 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
       )}
     </main>
   );
-}
-
-/** Pad kra pao with the meat that somebody likes, when it does not have the taste that Food opens with. */
-function ownDish(
-  dishes: readonly Dish[],
-  found: readonly Dish[],
-  { meat }: FoodLikes,
-): Dish | undefined {
-  if (meat === undefined || found.some(({ slug }) => slug === dishWithMeats)) return undefined;
-  return dishes.find(({ slug }) => slug === dishWithMeats);
 }
 
 interface TasteRowProps {

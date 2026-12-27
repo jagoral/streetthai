@@ -34,9 +34,6 @@ import {
   settle,
 } from "./screen-checks.ts";
 
-/** Nobody likes anything yet. */
-const likes = createFoodLikes(() => mapStorage());
-
 const dishes = packDishes();
 const library = createContentCatalog("internal", committedLibrary);
 const changes = new Map(
@@ -371,6 +368,7 @@ interface MountedFood extends MountedRoutes {
 }
 
 function mount(initialPath: string, shown: readonly Dish[] = dishes): MountedFood {
+  const likes = createFoodLikes(() => mapStorage());
   const audio = new FakeAudioPlayer();
   const motion = new FakeRideMotion();
   const slower = createSlowerStore();

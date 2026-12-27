@@ -42,8 +42,8 @@ export interface StageMemory {
   /** Home on a desktop as the Learner left it for the page of its phrase, until another phrase opens. */
   homeVisit: HomeVisit | undefined;
   /**
-   * What the dishes of Food are chosen by, so that they are the same after a look at one of them. Until a press it is
-   * `undefined`, and Food goes by what the Learner likes.
+   * The taste that Food was opened with from the search, until a press on a taste button. Else Food goes by the
+   * buttons as the Learner left them.
    */
   foodChoice: readonly TasteChoice[] | undefined;
   /** What the Learner chose for each dish, by its slug, so that a look at another page changes no order. */
