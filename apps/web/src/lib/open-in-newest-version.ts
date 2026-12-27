@@ -4,6 +4,8 @@ import type { RouterHistory } from "@tanstack/react-router";
 export interface VersionChange {
   /** Whether a new version has taken over from the one that is open. */
   readonly isWaiting: () => boolean;
+  /** Whether the Learner has touched the page before this part was loaded. */
+  readonly isTouched: boolean;
   /** Whether a clip sounds, a window is open or the Learner is in a text field. */
   readonly isInUse: () => boolean;
   readonly change: () => void;
@@ -13,8 +15,6 @@ export interface VersionChange {
 export interface OpenPage {
   /** The time in ms, which goes on while the phone sleeps. */
   readonly now: () => number;
-  /** Whether the Learner has tapped or pressed a key before anything listened. */
-  readonly hasActed: () => boolean;
   /** Whether any text field on the page holds words, also one the Learner is not in. */
   readonly holdsText: () => boolean;
   /** Tells when the version that took over is ready to answer. Until then a full load would wait for it. */
@@ -52,7 +52,7 @@ export function openInNewestVersion(
 ): void {
   const { now } = page;
   /** When the page was opened, until the Learner touches it. */
-  let openedAt = page.hasActed() ? undefined : now();
+  let openedAt = version.isTouched ? undefined : now();
   let leftAt: number | undefined;
 
   function changeUntouched(): void {
@@ -100,7 +100,6 @@ export interface Workers extends EventTarget {
 /** Listens to the browser. */
 export function createOpenPage(worker: Workers | undefined = navigator.serviceWorker): OpenPage {
   return {
-    hasActed: () => navigator.userActivation?.hasBeenActive ?? false,
     onReady: (tell) => {
       const watch = () => {
         const next = worker?.controller;

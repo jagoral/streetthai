@@ -27,6 +27,8 @@ export interface Surroundings {
   /** The text field the Learner is in, whose text a full load would lose. */
   readonly openField: () => Element | null;
   readonly reload: () => void;
+  /** Tells once of the first tap or key on this page. */
+  readonly onFirstTouch: (tell: () => void) => void;
   /** Loads the part for a page that nobody has touched, once the page has loaded and can be used. */
   readonly loadOpening: () => Promise<typeof openInNewestVersion>;
 }
@@ -96,10 +98,15 @@ export function changeVersionCalmly(history: RouterHistory, surroundings: Surrou
   surroundings.onTakeover(() => {
     isWaiting = true;
   });
+  let isTouched = false;
+  surroundings.onFirstTouch(() => {
+    isTouched = true;
+  });
   void surroundings.loadOpening().then(
     (openInNewest) =>
       openInNewest(history, {
         isWaiting: () => isWaiting,
+        isTouched,
         isInUse: () => isSounding() || openWindow() !== null || openField() !== null,
         change,
       }),
@@ -157,6 +164,11 @@ export function createSurroundings(
         if (tell()) event.preventDefault();
       }),
     reload: () => window.location.reload(),
+    onFirstTouch: (tell) => {
+      for (const type of ["pointerdown", "keydown"]) {
+        window.addEventListener(type, tell, { capture: true, once: true });
+      }
+    },
     loadOpening: async () => {
       if (document.readyState !== "complete") {
         await new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));

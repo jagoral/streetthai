@@ -141,6 +141,7 @@ test("the part for an untouched page learns what waits and what is in use, and c
   });
   await answered();
   const [version] = given;
+  expect(version?.isTouched).toBe(false);
   expect([version?.isWaiting(), version?.isInUse()]).toEqual([false, false]);
   app.takeOver();
   app.isSounding = true;
@@ -152,6 +153,17 @@ test("the part for an untouched page learns what waits and what is in use, and c
   version?.change();
   expect(app.loads).toEqual(["/food"]);
 });
+
+test.each(["pointerdown", "keydown"])(
+  "that part learns of a %s before it was there",
+  async (type) => {
+    const given: VersionChange[] = [];
+    openAt("/food", { opening: Promise.resolve((_history, version) => given.push(version)) });
+    document.body.dispatchEvent(new Event(type, { bubbles: true }));
+    await answered();
+    expect(given.map(({ isTouched }) => isTouched)).toEqual([true]);
+  },
+);
 
 describe("on a first visit, when nothing is stored", () => {
   test("a file that is gone loads the page that the tap leads to, and once", async () => {

@@ -43,7 +43,7 @@ describe("a page that nobody has touched", () => {
   );
 
   test("is touched by a tap before anything listened", () => {
-    expect(openAt("/", { hasActed: true, isWaiting: true }).loads).toEqual([]);
+    expect(openAt("/", { isTouched: true, isWaiting: true }).loads).toEqual([]);
   });
 
   test("is touched by a focus that moves, and not by one that comes back with the window", () => {
@@ -133,7 +133,7 @@ describe("back from the background", () => {
   });
 
   test("after a long absence a version that waits comes at once", () => {
-    const app = openAt("/topics/greetings", { hasActed: true });
+    const app = openAt("/topics/greetings", { isTouched: true });
     app.takeOver();
     app.beAway(299_999);
     expect(app.loads).toEqual([]);
@@ -142,12 +142,12 @@ describe("back from the background", () => {
   });
 
   test("after a long absence a version that comes soon loads, unless the Learner goes on first", () => {
-    const app = openAt("/food", { hasActed: true });
+    const app = openAt("/food", { isTouched: true });
     app.beAway(300_000);
     app.time += 4000;
     app.takeOver();
     expect(app.loads).toEqual(["/food"]);
-    const goesOn = openAt("/food", { hasActed: true });
+    const goesOn = openAt("/food", { isTouched: true });
     goesOn.beAway(300_000);
     touch("pointerdown");
     goesOn.takeOver();
@@ -164,7 +164,7 @@ describe("back from the background", () => {
     "/phrases/words/numbers",
     "/settings/account",
   ])("the progress on %s stays, however long the absence", (path) => {
-    const app = openAt(path, { hasActed: true });
+    const app = openAt(path, { isTouched: true });
     app.takeOver();
     app.beAway(86_400_000);
     expect(app.loads).toEqual([]);
@@ -208,7 +208,10 @@ interface WorkerState {
 const activating: WorkerState = { state: "activating" };
 
 /** Opens a page at a time of 0 ms. `takeOver` lets a new version take over, ready to answer. */
-function openAt(path: string, { hasActed = false, isWaiting = false, notes = createNotes() } = {}) {
+function openAt(
+  path: string,
+  { isTouched = false, isWaiting = false, notes = createNotes() } = {},
+) {
   window.history.replaceState(null, "", path);
   const history = createBrowserHistory();
   const loads: string[] = [];
@@ -235,6 +238,7 @@ function openAt(path: string, { hasActed = false, isWaiting = false, notes = cre
   };
   const version = {
     isWaiting: () => app.isWaiting,
+    isTouched,
     isInUse: () => app.isInUse,
     change: () => {
       history.flush();
@@ -243,7 +247,6 @@ function openAt(path: string, { hasActed = false, isWaiting = false, notes = cre
   };
   openInNewestVersion(history, version, {
     ...createOpenPage(),
-    hasActed: () => hasActed,
     now: () => app.time,
     onReady: (tell) => {
       app.beReady = tell;
