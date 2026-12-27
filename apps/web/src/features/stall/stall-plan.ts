@@ -185,7 +185,7 @@ export function turnAt(plan: StallPlan, step: StallStep, story: StallStory): Sta
     case "pay":
       return {
         goal: "How would you like to pay? You decide.",
-        choices: mixed(["askToPay", "payCash", "thanks"]),
+        choices: mixed(["askToPay", "payCash", "lessSweet"]),
         ways: [
           {
             own: lines.askToPay,
