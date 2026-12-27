@@ -92,8 +92,8 @@ export const answers: readonly KnownAnswer[] = [
   {
     card: "bottle-of-water",
     question: "Would you like ice with that?",
-    answer: "no-thank-you",
-    meaning: "No, thank you.",
+    answer: "yes-please",
+    meaning: "Yes, please.",
   },
   {
     card: "it-isnt",
@@ -227,8 +227,8 @@ export const answers: readonly KnownAnswer[] = [
   {
     card: "takeaway",
     question: "Do you want a spoon and fork?",
-    answer: "no-thank-you",
-    meaning: "No, thank you.",
+    answer: "yes-please",
+    meaning: "Yes, please.",
   },
   {
     card: "stop-here",
