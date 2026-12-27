@@ -20,10 +20,16 @@
     - apps/web/src/sync/area-record.ts
         note     = the tap that waits, then Send
         receive  = the tap that waits, then Receive, Put and Mark, all in one turn of the lock that taps take
-    apps/web/tests/saved-walks.ts walks two devices on the real Memory Bank. Nothing calls area-record.ts yet.
+    apps/web/tests/saved-walks.ts walks two devices on the real Memory Bank.
+    - apps/web/src/sync/exchange.ts
+        Send, Apply, Receive = one round of createExchange. Its lock keeps "request[d] = Nothing" over all tabs.
+        Crash = a request or an answer that is lost, given up, or met by a fault
+    apps/web/tests/exchange-walks.ts walks two devices with two tabs each, with these faults and with requests
+    that reach the account late, which this model does not know. Nothing calls exchange.ts while
+    apps/web/src/lib/area-switch.ts is off.
 
   Last confirmed sync commit:
-    the change that adds apps/web/src/sync/area-record.ts
+    the change that adds apps/web/src/sync/exchange.ts
 
   Bounds: one phrase, because no step reads or writes another one, and two devices. SavedSync.cfg allows
   two saves and one crash; tools/tla/rule-proofs.ts adds a lost database, and, for
