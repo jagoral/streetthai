@@ -45,6 +45,7 @@ export const extraWords: Readonly<Record<string, readonly string[]>> = {
   "work-online": ["job", "remote work", "digital nomad"],
   "what-do-you-do": ["job", "profession"],
   "less-sweet": ["less sugar"],
+  "no-sugar": ["no sugar", "without sugar", "sugar free"],
   "not-spicy": ["not too hot", "too hot", "food too hot", "no spice"],
   "less-spicy": ["not too hot", "too hot", "food too hot", "not too spicy"],
   "more-vegetables": ["more vegetables", "extra vegetables"],

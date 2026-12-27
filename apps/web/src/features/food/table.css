@@ -188,7 +188,7 @@
   }
 }
 
-@container (width < 16rem) {
+@container (width < min(16rem, 312px)) {
   .menu-plates {
     grid-template-columns: minmax(0, 1fr);
   }

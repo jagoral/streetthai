@@ -1362,7 +1362,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["like this", "right", "or not?"],
+          "wordMeanings": ["like this", "right", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/muay-thai/like-this-male-e5b21cc2831b.mp3",
             "source": "preview",
@@ -1403,7 +1403,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["like this", "right", "or not?"],
+          "wordMeanings": ["like this", "right", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/muay-thai/like-this-female-c1ff51692032.mp3",
             "source": "preview",
@@ -1484,10 +1484,11 @@
           }
         },
         {
-          "meaning": "Turn your hip more.",
+          "meaning": "Turn your hip a little more.",
           "lines": {
             "male": {
-              "thai": "บิดสะโพกอีก",
+              "thai": "บิดสะโพกอีกหน่อยครับ",
+              "particle": "kráp",
               "syllables": [
                 {
                   "soundSpelling": "bìt",
@@ -1508,21 +1509,32 @@
                   "soundSpelling": "ìik",
                   "tone": "low",
                   "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
                 }
               ],
-              "wordMeanings": ["twist", "hip", "some more"],
+              "wordMeanings": ["twist", "hip", "some more", "a little"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/muay-thai/like-this-reply-2-male-57e63b32a5d9.mp3",
+                "url": "https://audio.streetthai.app/preview/muay-thai/like-this-reply-2-male-b3f283b67f10.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.26, 0.58, 0.8, 1.44],
-                  "ends": [0.58, 0.8, 1.44, 1.84],
+                  "starts": [0.28, 0.54, 0.74, 1.16, 1.34, 1.64],
+                  "ends": [0.54, 0.74, 1.16, 1.34, 1.64, 1.96],
                   "length": 2.17
                 }
               }
             },
             "female": {
-              "thai": "บิดสะโพกอีก",
+              "thai": "บิดสะโพกอีกหน่อยค่ะ",
+              "particle": "kâ",
               "syllables": [
                 {
                   "soundSpelling": "bìt",
@@ -1543,16 +1555,26 @@
                   "soundSpelling": "ìik",
                   "tone": "low",
                   "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
                 }
               ],
-              "wordMeanings": ["twist", "hip", "some more"],
+              "wordMeanings": ["twist", "hip", "some more", "a little"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/muay-thai/like-this-reply-2-female-ea90fff7acee.mp3",
+                "url": "https://audio.streetthai.app/preview/muay-thai/like-this-reply-2-female-1fc67ed8b1ba.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.26, 0.58, 0.76, 1.4],
-                  "ends": [0.56, 0.76, 1.4, 1.9],
-                  "length": 2.14
+                  "starts": [0.2, 0.46, 0.62, 1.06, 1.26, 1.66],
+                  "ends": [0.46, 0.62, 1.06, 1.24, 1.64, 1.9],
+                  "length": 2.17
                 }
               }
             }

@@ -136,7 +136,7 @@ export const introducingYourself: MapTopic = {
           meaning: "Do you like Thailand?",
           intent:
             "Ask the simple question that everybody asks a visitor: like, Thailand, or not. The learner hears it often and can ask it about another place.",
-          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Mái makes this a yes or no question. It is neutral, not impatient like the English “or not?”. With another place: chɔ̂ɔp chiang-mài mái.",
+          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Mái makes this a yes or no question. With another place: chɔ̂ɔp chiang-mài mái.",
           sentence: "question",
           to: "new-friend",
           verbs: ["like"],

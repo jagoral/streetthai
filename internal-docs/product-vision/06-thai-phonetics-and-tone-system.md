@@ -97,7 +97,7 @@ Doubled letters always signal a long vowel (~2× duration):
 4. **Context-Aware Pronouns & Kinship:**
    - **Pro-drop default** in short street requests.
    - When "I" is needed: teach **`pǒm`** (`ผม` — standard polite male "I") for `kráp` speakers and **`chán` / `nǔu` / own nickname** (`ฉัน` neutral female; `nǔu` younger; own nickname warm/casual) for `kâ` speakers — noting that while adult men sometimes use nicknames among close friends or family, with strangers and service staff they should default to `pǒm` or pro-drop.
-   - Ban robotic bare `คุณ` (`kun`) in street/gym contexts; default to `pîi` (พี่) when unsure of age (`nɔ́ɔng` only if clearly younger; `kruu` for Muay Thai trainers); ban formal `dì-chǎn` (ดิฉัน) unless formal register is explicitly requested.
+   - Ban robotic bare `คุณ` (`kun`) in street/gym contexts, with one exception, the learner's "And you?", which is `kun lâ` (คุณล่ะ) because it is polite to most adults and needs no guess about age; otherwise default to `pîi` (พี่) when unsure of age (`nɔ́ɔng` only if clearly younger; `kruu` for Muay Thai trainers); ban formal `dì-chǎn` (ดิฉัน) unless formal register is explicitly requested.
 
 ---
 

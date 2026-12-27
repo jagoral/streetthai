@@ -143,7 +143,7 @@ export function ConversationScreen({
   const window = useStageWindow();
   const look = conversationLayout(usePageRoom(root, isWide), {
     isWide,
-    scale: isWide ? window.scale : 1,
+    scale: window.scale,
     run,
     step,
   });

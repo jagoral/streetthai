@@ -139,8 +139,8 @@
         "status": "generated",
         "meaning": "And you?",
         "tones": {
-          "male": "high",
-          "female": "high"
+          "male": "mid",
+          "female": "mid"
         },
         "replies": 2
       },
@@ -2240,7 +2240,7 @@
       {
         "id": "no-sugar",
         "status": "generated",
-        "meaning": "No sugar, please.",
+        "meaning": "Don't add sugar, please.",
         "tones": {
           "male": "falling",
           "female": "falling"
@@ -4230,6 +4230,10 @@
             "joinsNext": false
           },
           {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
             "tone": "low",
             "joinsNext": false
           },
@@ -4253,6 +4257,10 @@
         "female": [
           {
             "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
             "joinsNext": false
           },
           {
@@ -4363,7 +4371,7 @@
       {
         "id": "have-a-bigger-one",
         "status": "generated",
-        "meaning": "Do you have a bigger one?",
+        "meaning": "Do you have a bigger size?",
         "tones": {
           "male": "mid",
           "female": "mid"

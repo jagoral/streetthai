@@ -45,12 +45,12 @@ export const gettingAround: MapTopic = {
           meaning: "Can you point and show me?",
           intent:
             "Hold out your phone with a map and ask someone to point, when the spoken answer is too fast. Five short words: point, let me, see, a little, can or not. Leave out the word for map, because the learner holds it out.",
-          hint: "In this line hâi duu means let me see. The tip, in exactly these words: Hold out your phone with the map open. The words nɔ̀i and dâai mái both make the request more polite.",
+          hint: "Keep the line, the Word Meanings and the first reply. The second reply says only that they do not know it, without a word for the place, as people do. In the line hâi duu means let me see. The tip, in exactly these words: Hold out your phone with the map open. The words nɔ̀i and dâai mái both make the request more polite.",
           sentence: "question",
           to: "stranger",
           verbs: ["can"],
           warnings: [],
-          replies: ["Here it is.", "I don't know this place."],
+          replies: ["Here it is.", "I don't know it."],
         },
         {
           id: "is-it-far",

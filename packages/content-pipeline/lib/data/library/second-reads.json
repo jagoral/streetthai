@@ -853,6 +853,50 @@
         }
       ],
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "47f605811e98795415e3a20ae9932461c8444dc607f96a26bb80fde1616664e8",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "แล้วคุณล่ะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "สบายดีครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ก็เรื่อยๆ ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "47f605811e98795415e3a20ae9932461c8444dc607f96a26bb80fde1616664e8",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "And you? / What about you? (polite, with the correct question particle คะ for women; natural everyday spoken Thai).",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "(My) name is Bee. (polite, subject omitted; natural everyday spoken Thai).",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "(I) come from Chiang Mai. / (I'm) from Chiang Mai. (polite, subject omitted; natural everyday spoken Thai).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "another-pillow": [
@@ -6759,6 +6803,50 @@
         }
       ],
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "d2f4c74283790dbc8ae91b777d7d4c5b3b94c96b93f5c84a3a6cdec190335999",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบเมืองไทยไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ชอบมากครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ก็ชอบครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "d2f4c74283790dbc8ae91b777d7d4c5b3b94c96b93f5c84a3a6cdec190335999",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you like Thailand? Natural everyday spoken Thai; question endings ครับ / คะ are right.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Yes, I like it. (Standard verb-echo 'yes' answer.) Natural everyday spoken Thai; endings ครับ / ค่ะ are right.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I like it a lot / very much. Natural everyday spoken Thai; endings ครับ / ค่ะ are right.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "do-you-understand": [
@@ -11175,6 +11263,50 @@
         }
       ],
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "41c6f10f839a43431aa89842adafbea0426adda0d0cbb85b55c637c2f305a9d0",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มีไซส์ใหญ่กว่านี้ไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "มีค่ะ รอแป๊บนะคะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่มีแล้วค่ะ ไซส์นี้ใหญ่สุดแล้ว",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "41c6f10f839a43431aa89842adafbea0426adda0d0cbb85b55c637c2f305a9d0",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you have a size bigger than this? Natural everyday spoken Thai; question endings ครับ / คะ are right.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Yes, wait a sec. Natural casual-polite spoken Thai (แป๊บ is colloquial, often แป๊บนึง in speech); นะ + คะ is paired properly.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "This is already the biggest (one). Natural everyday spoken Thai (ใหญ่สุด is normal spoken shortening of ใหญ่ที่สุด); endings ครับ / ค่ะ are right.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "have-a-booking": [
@@ -12248,6 +12380,50 @@
         },
         {
           "first": "Sorry, it's all out / sold out. (polite; natural spoken Thai)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "47a02c5a8580ac0421dc90f13027cdc5d27b5d28bb48cb58ded4aafc4b866861",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มีครีมกันแดดไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "มีค่ะ อยู่ตรงนั้นค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่มีค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "47a02c5a8580ac0421dc90f13027cdc5d27b5d28bb48cb58ded4aafc4b866861",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you have sunscreen? Natural everyday spoken Thai; question endings ครับ / คะ are right.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Yes, it's right over there. Natural everyday spoken Thai; endings ครับ / ค่ะ are right.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Sorry about that, it's all gone / out of stock. Natural polite spoken Thai (slightly clipped without นะ after ด้วย, though completely idiomatic); endings ครับ / ค่ะ are right.",
           "marks": "22222",
           "problem": null
         }
@@ -21029,6 +21205,50 @@
         }
       ],
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "15814c37941c2eb3f495c35d6d93764177bc8becfe26bcae1005ab2dbec0ae3c",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "แบบนี้ใช่ไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ใช่ครับ แบบนั้นแหละ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ยังครับ ดูอีกทีนะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "15814c37941c2eb3f495c35d6d93764177bc8becfe26bcae1005ab2dbec0ae3c",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Like this, right? / Is it like this? Natural everyday spoken Thai; question endings ครับ / คะ are right.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Yes, exactly! / Spot on. Natural everyday spoken Thai; statement endings ครับ / ค่ะ are right.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Twist your hip(s) a little more. Natural spoken Thai (like a coach or instructor cue); ครับ / ค่ะ is polite and slightly firm (adding นะ before ครับ / คะ would soften it).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "like-this-photo": [
@@ -23855,6 +24075,94 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "3dc568d1f76d6ae6c3c8646126f5e7e13272021446baa9dd396809fdda13a802",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ใส่น้ำตาลนะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "แต่นมข้นหวานอยู่แล้วนะคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "3dc568d1f76d6ae6c3c8646126f5e7e13272021446baa9dd396809fdda13a802",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "No sugar / Don't add sugar (or: doesn't have sugar added), polite. Natural everyday spoken Thai; nothing wrong or odd.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Do (you) add milk? / Does it have milk in it? / Would you like milk added? (polite yes/no question; subjectless, so who adds/wants milk depends on context). Natural everyday spoken Thai; nothing wrong or odd.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "This one is already sweet (polite statement). Natural everyday spoken Thai; nothing wrong or odd.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "9ef1627ccb1e84fc075e2231f272a84830c67825c77e5ad09628e0a8c9009a4c",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ใส่น้ำตาลครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ใส่นมข้นไหมคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "9ef1627ccb1e84fc075e2231f272a84830c67825c77e5ad09628e0a8c9009a4c",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Says \"No sugar\" / \"Don't put sugar in\" (or, depending on context, \"doesn't have sugar in it\"), with polite statement/order endings (ครับ for men, ค่ะ for women). Completely natural, idiomatic everyday spoken Thai; nothing wrong or odd.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Says \"Do you put milk in (it)?\" / \"Does it have milk?\" (if spoken by a customer) or \"Would you like milk in it?\" (if spoken by a vendor), with polite question endings (ครับ for men, คะ for women). Completely natural everyday spoken Thai; nothing wrong or odd, though without a subject it works in both directions depending on who is speaking.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Says \"This one is already sweet\" (i.e. already sweet on its own / as made), with polite statement endings (ครับ for men, ค่ะ for women). Completely natural, idiomatic everyday spoken Thai; nothing wrong or odd.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "no-thank-you": [
@@ -31158,6 +31466,50 @@
         },
         {
           "first": "I don't know this place. Natural when pointing at a map or photo, though slightly ambiguous with 'I don't know here'.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "4a6b2c0bea801ce940095a3fa91d3a531824db659a14530f7cde7c26d6fae0b2",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชี้ให้ดูหน่อยได้ไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ครับ อยู่ตรงนี้",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ขอโทษครับ ผมก็ไม่รู้เหมือนกัน",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "4a6b2c0bea801ce940095a3fa91d3a531824db659a14530f7cde7c26d6fae0b2",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Could you point it out for me? (lit. Could you point to show me a bit?) Natural everyday spoken Thai; question endings ครับ / คะ are right.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "It's right here. Natural everyday spoken Thai; endings ครับ / ค่ะ are right.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I don't know it / I'm not familiar with it (specifically a place, person, or named thing, as opposed to ไม่รู้ for not knowing a fact or where something is). Natural spoken Thai, slightly direct without a softener; endings ครับ / ค่ะ are right.",
           "marks": "22222",
           "problem": null
         }

@@ -10,21 +10,21 @@ export interface SoundsLinkProps {
   name: string;
   /** What a screen reader says, when the words on the link do not say where it leads. */
   label?: string;
-  /** Whether it opens at the screen of the vowel letters that English does not have. */
-  toVowels?: boolean;
+  /** Whether the first screen offers a way straight to the vowel letters that English does not have. */
+  offersLetters?: boolean;
   className: string;
   children: ReactNode;
 }
 
 /** A way in to the Sound Spelling intro. It shows nothing while a clip of the intro is missing. */
-export function SoundsLink({ name, label, toVowels, className, children }: SoundsLinkProps) {
+export function SoundsLink({ name, label, offersLetters, className, children }: SoundsLinkProps) {
   const opener = useSoundsOpener(name);
   return (
     opener && (
       <OpensSounds
         {...opener}
         {...(label === undefined ? {} : { label })}
-        {...(toVowels === undefined ? {} : { toVowels })}
+        {...(offersLetters === undefined ? {} : { offersLetters })}
         className={className}
         children={children}
       />
@@ -36,7 +36,7 @@ export interface OpensSoundsProps {
   ref?: Ref<HTMLAnchorElement>;
   onClick: MouseEventHandler;
   label?: string;
-  toVowels?: boolean;
+  offersLetters?: boolean;
   className: string;
   children: ReactNode;
 }
@@ -46,7 +46,7 @@ export function OpensSounds({
   ref,
   onClick,
   label,
-  toVowels = false,
+  offersLetters = false,
   className,
   children,
 }: OpensSoundsProps) {
@@ -54,11 +54,7 @@ export function OpensSounds({
     <Link
       ref={ref}
       to="/sounds"
-      {...(toVowels && {
-        hash: vowelsAddress,
-        state: { skipsScreens: true },
-        hashScrollIntoView: false,
-      })}
+      {...(offersLetters && { state: { offersLetters } })}
       onClick={onClick}
       aria-label={label}
       className={className}
@@ -75,6 +71,4 @@ export function useSoundsOpener(name: string): Opener | undefined {
   return content?.hasSoundIntro === true ? opener : undefined;
 }
 
-/** The screen of the new vowel letters in the address, which counts from 1. */
-const vowelsAddress = "4";
 const noReturn = createFocusReturn();

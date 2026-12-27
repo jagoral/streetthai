@@ -1,7 +1,8 @@
 import * as z from "zod/mini";
 import { hobbyUses } from "./data/hobby-uses.ts";
+import { notOrQuestionUses } from "./data/not-or-question.ts";
 import { verbUses, type VerbUseSource } from "./data/verb-uses.ts";
-import { lineWords, placeOfWords } from "./line-words.ts";
+import { lineWords, placeOfWords, type LineWord } from "./line-words.ts";
 import {
   reviewStatuses,
   voices,
@@ -67,7 +68,7 @@ export function verbUsesOf(
 }
 
 /**
- * Takes the lines of `verbUses` and `hobbyUses` out of `packs`, each only with a clip in both voices. They
+ * Takes the lines of `verbUses`, `hobbyUses` and `notOrQuestionUses` out of `packs`, each only with a clip in both voices. They
  * have a file of their own, `src/content/verb-lines.json`, so that a free Word Set never brings another
  * card, tip or answer of a paid Topic.
  */
@@ -96,29 +97,37 @@ export function verbLinesOf(packs: readonly StudioPack[]): readonly VerbLine[] {
     return said && { ...found, said, id: `${use.to}-answer-${place + 1}`, isAnswer: true };
   }
 
-  return Object.entries({ ...verbUses, ...hobbyUses }).flatMap(([verb, uses]) =>
-    uses.flatMap((use) => {
-      const source = sourceOf(use);
-      const verbCard = words.get(use.says ?? verb)?.card;
-      const lines = spokenLinesSchema.safeParse(source?.said.lines);
-      if (source === undefined || verbCard === undefined || !lines.success) return [];
-      const marked = lineWords(verbCard.lines.male);
-      const verbAt = placeOfWords(lineWords(lines.data.male), marked);
-      if (verbAt === undefined) return [];
-      const { id, packId, card, said, isAnswer } = source;
-      return [
-        {
-          verb,
-          id,
-          packId,
-          status: card.status,
-          meaning: said.meaning,
-          isAnswer,
-          verbAt,
-          verbLength: marked.length,
-          lines: lines.data,
-        },
-      ];
-    }),
+  return Object.entries({ ...verbUses, ...hobbyUses, ...notOrQuestionUses }).flatMap(
+    ([verb, uses]) =>
+      uses.flatMap((use) => {
+        const source = sourceOf(use);
+        const lines = spokenLinesSchema.safeParse(source?.said.lines);
+        if (source === undefined || !lines.success) return [];
+        const said = lineWords(lines.data.male);
+        const marked =
+          use.marks === undefined
+            ? lineWords(words.get(use.says ?? verb)?.card.lines.male ?? { syllables: [] })
+            : said.filter((word) => isSpelled(word, use.marks)).slice(0, 1);
+        const verbAt = marked.length === 0 ? undefined : placeOfWords(said, marked);
+        if (verbAt === undefined) return [];
+        const { id, packId, card, isAnswer } = source;
+        return [
+          {
+            verb,
+            id,
+            packId,
+            status: card.status,
+            meaning: source.said.meaning,
+            isAnswer,
+            verbAt,
+            verbLength: marked.length,
+            lines: lines.data,
+          },
+        ];
+      }),
   );
+}
+
+function isSpelled({ syllables }: LineWord, spelling: string | undefined): boolean {
+  return syllables.map(({ soundSpelling }) => soundSpelling).join("-") === spelling;
 }

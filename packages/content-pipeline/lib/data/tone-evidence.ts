@@ -4,7 +4,7 @@ import type { ToneException } from "./tone-rules.ts";
 export interface ToneSource {
   readonly name: string;
   readonly url: string;
-  /** How the dictionary says it, in its own Paiboon spelling. */
+  /** How the dictionary says it, in its own spelling. */
   readonly reading: string;
 }
 
@@ -85,6 +85,15 @@ export const toneEvidence: readonly ProvenTone[] = [
   },
   { word: "ซีรีส์", tones: ["mid", "falling"], source: wiktionary("ซีรีส์", "sii-rîi") },
   { word: "สวิตช์", tones: ["low", "high"], source: wiktionary("สวิตช์", "sà-wít") },
+  {
+    word: "ไซส์",
+    tones: ["high"],
+    source: {
+      name: "Collins, 3000 words and phrases, Thai (2019)",
+      url: "https://resources.collins.co.uk/Dictionary/CD%20Resources/Collins_Thai_3000_words_and_phrases.pdf",
+      reading: "sái",
+    },
+  },
 ];
 
 function wiktionary(word: string, reading: string): ToneSource {

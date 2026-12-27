@@ -760,6 +760,30 @@
       ],
       "better": null,
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "47f605811e98795415e3a20ae9932461c8444dc607f96a26bb80fde1616664e8",
+      "backTranslation": {
+        "line": "And you? / How about you? (polite, male speaker; hands back a question that was just asked, so on its own it does not say what is being asked)",
+        "replies": [
+          "My name is Bee. (polite, male speaker)",
+          "I'm from Chiang Mai. (polite, male speaker)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Minor, in the tip only: the version for someone older is shown without the polite particle, so a learner could drop it with the very person who should hear it. The tip could say to keep the polite word at the end."
+      ],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "another-pillow": [
@@ -5421,6 +5445,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "d2f4c74283790dbc8ae91b777d7d4c5b3b94c96b93f5c84a3a6cdec190335999",
+      "backTranslation": {
+        "line": "Do you like Thailand?",
+        "replies": ["Yes, I do.", "Yes, I like it a lot."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "The two replies hardly differ: both say yes, and the second only adds 'a lot'. A second reply with other content, such as liking the food or finding it hot, would teach more."
+      ],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "do-you-understand": [
@@ -8477,6 +8522,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "41c6f10f839a43431aa89842adafbea0426adda0d0cbb85b55c637c2f305a9d0",
+      "backTranslation": {
+        "line": "Do you have a bigger size than this?",
+        "replies": ["Yes, just a moment.", "This is the biggest one already."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "have-a-booking": [
@@ -9152,6 +9216,27 @@
       },
       "problems": [],
       "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "47a02c5a8580ac0421dc90f13027cdc5d27b5d28bb48cb58ded4aafc4b866861",
+      "backTranslation": {
+        "line": "Do you have sunscreen?",
+        "replies": ["Yes, it's over there.", "Sorry, it's sold out."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "In everyday speech the word for cream is often dropped from the word for sunscreen, so a shorter respectful line is common. The full word is still natural and clear."
+      ],
+      "better": "มีกันแดดไหมครับ",
       "date": "2026-12-27"
     }
   ],
@@ -15443,6 +15528,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "15814c37941c2eb3f495c35d6d93764177bc8becfe26bcae1005ab2dbec0ae3c",
+      "backTranslation": {
+        "line": "Like this, right?",
+        "replies": ["Yes, exactly.", "Twist your hips a bit more."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "like-this-photo": [
@@ -17398,6 +17502,44 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "3dc568d1f76d6ae6c3c8646126f5e7e13272021446baa9dd396809fdda13a802",
+      "backTranslation": {
+        "line": "No sugar, please. (Said when ordering: don't put sugar in it.)",
+        "replies": ["Do you want milk in it?", "This one is already sweet."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "9ef1627ccb1e84fc075e2231f272a84830c67825c77e5ad09628e0a8c9009a4c",
+      "backTranslation": {
+        "line": "No sugar, please. (literally: \"Not putting sugar in\"; said by a customer ordering)",
+        "replies": ["Do you want milk in it?", "This one is already sweet."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "no-thank-you": [
@@ -23494,6 +23636,30 @@
       },
       "problems": [
         "The line softens the request twice, with the word for \"a little\" and with \"can you\". A shorter line that keeps only the first softener and the polite particle is common and still respectful."
+      ],
+      "better": "ชี้ให้ดูหน่อยครับ",
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "4a6b2c0bea801ce940095a3fa91d3a531824db659a14530f7cde7c26d6fae0b2",
+      "backTranslation": {
+        "line": "Could you point it out for me, please?",
+        "replies": [
+          "It's right here.",
+          "I don't know it. (I'm not familiar with that place, person or thing.)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "A shorter respectful line is common: the softener already makes the request polite, so the closing question 'can you?' can be left out."
       ],
       "better": "ชี้ให้ดูหน่อยครับ",
       "date": "2026-12-27"

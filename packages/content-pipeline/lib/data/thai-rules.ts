@@ -27,6 +27,9 @@ export const femalePronoun = "ฉัน";
 
 export const bannedWords: readonly string[] = ["คุณ", "ดิฉัน"];
 
+/** Banned words that are right directly before another word: คุณล่ะ, "and you?", is polite to most adults. */
+export const allowedBefore: ReadonlyMap<string, string> = new Map([["คุณ", "ล่ะ"]]);
+
 export const allergyWord = "แพ้";
 
 /** Mai yamok, which says the syllable before it once more. */

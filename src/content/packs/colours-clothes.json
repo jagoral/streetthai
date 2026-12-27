@@ -2191,16 +2191,21 @@
     {
       "id": "have-a-bigger-one",
       "status": "generated",
-      "meaning": "Do you have a bigger one?",
-      "tip": "Gwàa níi means more than this. Hold up the one you tried, and swap yài, big, for lék, small, if you need a smaller one.",
+      "meaning": "Do you have a bigger size?",
+      "tip": "Gwàa níi means more than this. Hold up the one you tried, and swap yài, big, for lék, small, if you need a smaller size.",
       "lines": {
         "male": {
-          "thai": "มีใหญ่กว่านี้ไหมครับ",
+          "thai": "มีไซส์ใหญ่กว่านี้ไหมครับ",
           "particle": "kráp",
           "syllables": [
             {
               "soundSpelling": "mii",
               "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sái",
+              "tone": "high",
               "joinsNext": false
             },
             {
@@ -2229,24 +2234,29 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["have", "big", "more than", "this", "or not?"],
+          "wordMeanings": ["have", "size", "big", "more than", "this", "yes or no?"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/colours-clothes/have-a-bigger-one-male-5dbff32c332f.mp3",
+            "url": "https://audio.streetthai.app/preview/colours-clothes/have-a-bigger-one-male-b4f2ef742480.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.24, 0.58, 0.9, 1.1, 1.34, 1.54],
-              "ends": [0.58, 0.9, 1.1, 1.34, 1.52, 1.86],
-              "length": 1.99
+              "starts": [0.28, 0.5, 1.3, 1.64, 1.82, 1.98, 2.16],
+              "ends": [0.5, 1.3, 1.64, 1.82, 1.98, 2.16, 2.5],
+              "length": 2.64
             }
           }
         },
         "female": {
-          "thai": "มีใหญ่กว่านี้ไหมคะ",
+          "thai": "มีไซส์ใหญ่กว่านี้ไหมคะ",
           "particle": "ká",
           "syllables": [
             {
               "soundSpelling": "mii",
               "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sái",
+              "tone": "high",
               "joinsNext": false
             },
             {
@@ -2275,14 +2285,14 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["have", "big", "more than", "this", "or not?"],
+          "wordMeanings": ["have", "size", "big", "more than", "this", "yes or no?"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/colours-clothes/have-a-bigger-one-female-03f3974a26d1.mp3",
+            "url": "https://audio.streetthai.app/preview/colours-clothes/have-a-bigger-one-female-47825a339de2.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.2, 0.5, 0.82, 1.02, 1.26, 1.46],
-              "ends": [0.5, 0.82, 1.02, 1.26, 1.46, 1.7],
-              "length": 1.96
+              "starts": [0.18, 0.42, 1.04, 1.34, 1.52, 1.7, 1.9],
+              "ends": [0.4, 1.04, 1.34, 1.52, 1.7, 1.9, 2.14],
+              "length": 2.4
             }
           }
         }

@@ -87,14 +87,15 @@ export function LineSign({ isPlaying }: LineSignProps) {
   );
 }
 
-interface VerbLineProps extends Pick<
+export interface VerbLineProps extends Pick<
   VerbUsesProps,
   "hasMeanings" | "voice" | "audio" | "motion" | "onPlay"
 > {
   use: VerbUse;
 }
 
-function VerbLine({ use, hasMeanings, voice, audio, motion, onPlay }: VerbLineProps) {
+/** One line that a tap plays once, with the words of its card marked. */
+export function VerbLine({ use, hasMeanings, voice, audio, motion, onPlay }: VerbLineProps) {
   const errorId = useId();
   const voiced = useVoiced();
   const meaning = asSentence(use.meaning);
