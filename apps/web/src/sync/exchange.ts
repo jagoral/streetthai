@@ -2,7 +2,7 @@ import { isConfirmed } from "@streetthai/progress";
 import type { SessionStore } from "../billing/session-store.ts";
 import { ownerKey, unsureKey, type Area } from "../lib/area.ts";
 import type { AreaLocks } from "./area-hold.ts";
-import { AreaLeft, type AreaRecord } from "./area-record.ts";
+import { AreaLeftError, type AreaRecord } from "./area-record.ts";
 import type { AskAccount, Reply } from "./ask-account.ts";
 
 export interface ExchangeOptions {
@@ -93,6 +93,6 @@ export function createExchange(
 }
 
 function nobodyWhenLeft(error: Error): ExchangeResult {
-  if (error instanceof AreaLeft) return "nobody";
+  if (error instanceof AreaLeftError) return "nobody";
   throw error;
 }

@@ -40,7 +40,7 @@ export type SyncedBank = Pick<MemoryBank, "documents" | "change" | "remove" | "r
 export interface AreaRecord {
   /**
    * Notes what is new in the area, and answers what to send. `mayNote` is asked in the moment of the writing: when it
-   * says no, nothing is noted, and it rejects with `AreaLeft`.
+   * says no, nothing is noted, and it rejects with `AreaLeftError`.
    */
   note(mayNote?: () => boolean): Promise<ProgressRequest>;
   /** The same without writing it down: the record as it was kept, and as it would be now. */
@@ -75,7 +75,9 @@ export function onlyInTurn(name: string, openLocks = () => navigator.locks): InT
 }
 
 /** Whoever began the work is no longer signed in here, so nothing was noted for them. */
-export class AreaLeft extends Error {}
+export class AreaLeftError extends Error {
+  override readonly name = "AreaLeftError";
+}
 
 /** Holds the record of the area. */
 export const recordKey = "streetthai.progress-record.v1";
@@ -113,7 +115,7 @@ export function createAreaRecord(options: AreaRecordOptions): AreaRecord {
     let shown: DeviceRecord | undefined;
     await inTurn(async () => {
       const bank = await bankOf(memoryBank);
-      if (!mayNote()) throw new AreaLeft();
+      if (!mayNote()) throw new AreaLeftError();
       const { storage, day, record } = notedWith(bank);
       const next = join(record, day);
       writeStores(storage, next, day);
@@ -132,7 +134,7 @@ export function createAreaRecord(options: AreaRecordOptions): AreaRecord {
       let request: ProgressRequest | undefined;
       await inTurn(async () => {
         const bank = await bankOf(memoryBank);
-        if (!mayNote()) throw new AreaLeft();
+        if (!mayNote()) throw new AreaLeftError();
         const { record } = notedWith(bank);
         keep(record);
         request = nextRequest(record);

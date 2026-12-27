@@ -85,7 +85,7 @@ test.each(areaSeeds)(
 );
 
 test("an answer of the account that comes after a sign-out in an old tab does not note what the next person learns", async () => {
-  await playInOneBrowser([
+  const { bothServed } = await playInOneBrowser([
     { what: "sign in", actor: "ann", isHurried: true },
     { what: "sign out in the old tab", actor: "ann", isHurried: true },
     { what: "learn", actor: "bo" },
@@ -93,6 +93,7 @@ test("an answer of the account that comes after a sign-out in an old tab does no
     { what: "learn", actor: "ann" },
     { what: "sign out", actor: "ann" },
   ]);
+  expect(bothServed).toBe(false);
 });
 
 test("whatever was shown is there after any close or crash, in its place, with two tabs", async () => {
