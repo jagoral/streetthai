@@ -34,6 +34,8 @@ import { WordSwitch, useWordSwitch } from "../phrases/word-switch.tsx";
 import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
 import type { FocusReturn } from "../../lib/focus-return.ts";
 import { SkippedNote } from "../conversation/skipped-note.tsx";
+import { HomeSave } from "../saved/save-button.tsx";
+import { SavedProvider, useSavedHere, type Saving } from "../saved/use-saved.tsx";
 import { FinishedNote } from "../topics/finished-note.tsx";
 import { PhraseWarning } from "../phrases/phrase-warning.tsx";
 import { TopicPicture } from "../topics/topic-picture.tsx";
@@ -47,7 +49,7 @@ import { TopicFinishedNote } from "./topic-finished-note.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
 
 export interface HomeStageProps extends HomeSource, HomeContent {
-  clock: Pick<Clock, "sleep">;
+  clock: Clock;
   audio: AudioPlayer;
   slower: SlowerStore;
   voice: Voice;
@@ -60,6 +62,8 @@ export interface HomeStageProps extends HomeSource, HomeContent {
   /** Whether the Learner has come to the end of the first conversation. */
   hasSaidLines?: boolean;
   motion?: RideMotion | undefined;
+  /** Lets the Learner save the phrase here, as on its page. */
+  saving?: Saving | undefined;
 }
 
 /**
@@ -69,7 +73,7 @@ export interface HomeStageProps extends HomeSource, HomeContent {
  * plays them, and the way on then leads through the same ones. The line over the phrase says how many of the
  * Scene are done, as Phrases does. One that only stands here is not done yet. The polite word is the learner's
  * saved one. Once the phrase was heard to its end, one answer to it stands over the player and waits to be
- * played. The link beside the title leads to the page of the phrase, with its Tip and replies, and Home
+ * played. The bookmark beside the title saves the phrase, as on its page. The link there leads to the page of the phrase, with its Tip and replies, and Home
  * stands at the same phrase when the Learner comes back. Play, Slower and Word meanings stand on the left, and Next phrase keeps its place on the right margin, also while a sound error shows.
  */
 export function HomeStage({
@@ -88,6 +92,7 @@ export function HomeStage({
   hasSkipped = false,
   hasSaidLines = false,
   motion,
+  saving,
 }: HomeStageProps) {
   const [from] = useState(memory.homeVisit);
   useEffect(() => {
@@ -310,6 +315,17 @@ export function HomeStage({
                 <h2 className="min-w-0 text-ui-title grand:text-ui-title-wide">
                   {next.phrase.meaning}
                 </h2>
+                {saving !== undefined && (
+                  <SavedProvider
+                    {...saving}
+                    clock={clock}
+                    items={content.phrases}
+                    list={undefined}
+                    phraseId={next.phrase.id}
+                  >
+                    <SaveHere />
+                  </SavedProvider>
+                )}
                 {card !== undefined && (
                   <PageLink
                     card={card}
@@ -407,6 +423,10 @@ export function HomeStage({
       </p>
     </main>
   );
+}
+
+function SaveHere() {
+  return <HomeSave save={useSavedHere().save} />;
 }
 
 const noteLook = {
