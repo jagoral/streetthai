@@ -1,5 +1,5 @@
 import { currentPhraseId } from "@streetthai/content";
-import { parseDeviceRecord, type DeviceRecord } from "@streetthai/progress";
+import { noteFacts, parseDeviceRecord, type DeviceRecord } from "@streetthai/progress";
 import type { SessionStore } from "../billing/session-store.ts";
 import { sessionKey } from "../billing/session-store.ts";
 import { lastAccessKey } from "../billing/last-access.ts";
@@ -18,6 +18,7 @@ import {
   vouchedKey,
   type Area,
   type AreaStorage,
+  isVouched,
 } from "../lib/area.ts";
 import { isLearnedIn, keysIn } from "../lib/area-owners.ts";
 import type { InTurn } from "../lib/in-turn.ts";
@@ -99,8 +100,12 @@ async function questionAbout(
   await options.inAreaTurn(async () => {
     if (!isOfNobody(openAll(), prefix)) return;
     const { entries } = await noteArea(options, prefix);
-    const known =
-      openAll().getItem(prefix + offeredToKey) === null ? undefined : knownHere(options);
+    const isOffered = openAll().getItem(prefix + offeredToKey) !== null;
+    if (isOffered && isAllKnown(options, entries)) {
+      openAll().setItem(prefix + removedKey, "1");
+      return;
+    }
+    const known = isOffered ? knownHere(options) : undefined;
     const saved = savedIn(entries).filter((id) => known?.saved.has(id) !== true);
     const opened = openedIn(openAll(), prefix).filter((id) => known?.opened.has(id) !== true);
     found = { opened: opened.length, saved: saved.length };
@@ -147,12 +152,16 @@ function isAnswered(claim: Claim | undefined, today: string): boolean {
   return claim.answer === "no" || claim.closings >= mostClosings || claim.day === today;
 }
 
-/** Whether this tab is in the current area, and that one belongs to whoever is signed in. */
+/**
+ * Whether this tab is in the current area, that one belongs to whoever is signed in, and all in it is known to be
+ * theirs. Before that `OwnProgress` asks, because a yes here also notes what is new in their own area.
+ */
 function isTheirs({ area, openAll, session }: UnclaimedOptions): boolean {
-  const learnerId = session.read()?.learnerId;
+  const signedIn = session.read();
   return (
-    learnerId !== undefined &&
-    area.openStorage().getItem(ownerKey) === learnerId &&
+    signedIn !== null &&
+    area.openStorage().getItem(ownerKey) === signedIn.learnerId &&
+    isVouched(area.openStorage(), signedIn.token) &&
     (openAll().getItem(areaKey) ?? "") === area.prefix()
   );
 }
@@ -186,11 +195,22 @@ function areasToOffer({ openAll, session }: UnclaimedOptions): readonly string[]
 
 function knownHere({ area, openAll }: UnclaimedOptions) {
   const all = openAll();
-  const entries = parseDeviceRecord(all.getItem(area.prefix() + recordKey))?.entries ?? new Map();
   return {
     opened: new Set(openedIn(all, area.prefix())),
-    saved: new Set(savedIn(entries)),
+    saved: new Set(savedIn(recordHere({ area, openAll })?.entries ?? new Map())),
   };
+}
+
+/** Whether the person who is asked has all of it, as after a yes whose deletion stopped half-way. It can go then. */
+function isAllKnown(options: UnclaimedOptions, entries: DeviceRecord["entries"]): boolean {
+  const own = recordHere(options);
+  if (own === undefined) return false;
+  const facts = [...entries.values()].flatMap((entry) => (entry.kind === "choice" ? [] : [entry]));
+  return noteFacts(own, facts, options.today()) === own;
+}
+
+function recordHere({ area, openAll }: Pick<UnclaimedOptions, "area" | "openAll">) {
+  return parseDeviceRecord(openAll().getItem(area.prefix() + recordKey));
 }
 
 function openedIn(all: AreaStorage, prefix: string): readonly string[] {
@@ -213,8 +233,10 @@ async function take(options: UnclaimedOptions, prefix: string): Promise<void> {
   const { area, openAll, record } = options;
   if (!isTheirs(options) || !areasToOffer(options).includes(prefix)) return;
   const noted = await noteArea(options, prefix);
+  if (!isTheirs(options)) return;
   copyWhatIsMissing(openAll(), prefix, area.prefix());
-  await record.take(noted);
+  await record.take(noted, () => isTheirs(options));
+  openAll().setItem(prefix + offeredToKey, area.openStorage().getItem(ownerKey) ?? "");
   openAll().setItem(prefix + removedKey, "1");
 }
 

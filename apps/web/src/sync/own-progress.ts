@@ -1,6 +1,5 @@
 import type { DeviceRecord, HeldEntry } from "@streetthai/progress";
-import type { SessionStore } from "../billing/session-store.ts";
-import { sessionKey } from "../billing/session-store.ts";
+import { sessionKey, type LearnerSession, type SessionStore } from "../billing/session-store.ts";
 import type { UnclaimedProgress } from "../features/account/claim-sheet.tsx";
 import {
   areaKey,
@@ -39,7 +38,12 @@ export interface OwnProgress {
   /** Answers `true` also when nothing is new, and then it is known from now on. */
   isAllTheirs(): Promise<boolean>;
   /** What is new, to ask about. `undefined` when nothing is. */
-  find(): Promise<UnclaimedProgress | undefined>;
+  find(): Promise<OwnQuestion | undefined>;
+}
+
+/** An answer counts only for the sign-in that was asked, because more can be new after another. */
+export interface OwnQuestion {
+  readonly found: UnclaimedProgress;
   yes(): Promise<void>;
   /**
    * Gives the person a new area with what was known before. The old one stays without an owner, unseen, and only this
@@ -64,14 +68,51 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
     return isTheirs ? signedIn : null;
   }
 
-  async function find(): Promise<UnclaimedProgress | undefined> {
-    const signedIn = signedInHere();
-    if (signedIn === null || isVouched(area.openStorage(), signedIn.token)) return undefined;
+  async function find(): Promise<OwnQuestion | undefined> {
+    const asked = signedInHere();
+    if (asked === null || isVouched(area.openStorage(), asked.token)) return undefined;
     const { kept, now } = await record.look();
+    const stillHere = () => {
+      const signedIn = signedInHere();
+      return signedIn?.token === asked.token ? signedIn : undefined;
+    };
     const found = newSince(kept, now);
-    if (found === undefined && session.read()?.token === signedIn.token)
-      vouch(area.openStorage(), signedIn.token);
-    return found;
+    if (found === undefined) {
+      if (stillHere() !== undefined) vouch(area.openStorage(), asked.token);
+      return undefined;
+    }
+    return {
+      found,
+      yes: () =>
+        inAreaTurn(async () => {
+          if (stillHere() === undefined) throw new RangeError("somebody else is signed in now");
+          vouch(area.openStorage(), asked.token);
+        }),
+      no: () =>
+        inAreaTurn(async () => {
+          const signedIn = stillHere();
+          if (signedIn !== undefined) await partFrom(signedIn);
+        }),
+    };
+  }
+
+  async function partFrom(signedIn: LearnerSession): Promise<void> {
+    const all = openAll();
+    const from = area.prefix();
+    const { kept } = await record.look();
+    const to = `area-${newName()}:`;
+    all.setItem(to + ownerKey, signedIn.learnerId);
+    for (const name of beforeLearning) {
+      const value = all.getItem(from + name);
+      if (value !== null) all.setItem(to + name, value);
+    }
+    if (kept !== undefined) await fill(to, kept);
+    vouch(storageBehind(all, to), signedIn.token);
+    all.setItem(from + offeredToKey, signedIn.learnerId);
+    all.setItem(to + sessionKey, JSON.stringify(signedIn));
+    all.setItem(areaKey, to);
+    all.removeItem(from + sessionKey);
+    all.removeItem(from + ownerKey);
   }
 
   return {
@@ -81,33 +122,6 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
       if (signedIn === null) return false;
       return isVouched(area.openStorage(), signedIn.token) || (await find()) === undefined;
     },
-    yes: () =>
-      inAreaTurn(async () => {
-        const signedIn = signedInHere();
-        if (signedIn === null) throw new RangeError("somebody else is signed in now");
-        vouch(area.openStorage(), signedIn.token);
-      }),
-    no: () =>
-      inAreaTurn(async () => {
-        const signedIn = signedInHere();
-        if (signedIn === null) return;
-        const all = openAll();
-        const from = area.prefix();
-        const { kept } = await record.look();
-        const to = `area-${newName()}:`;
-        all.setItem(to + ownerKey, signedIn.learnerId);
-        for (const name of beforeLearning) {
-          const value = all.getItem(from + name);
-          if (value !== null) all.setItem(to + name, value);
-        }
-        if (kept !== undefined) await fill(to, kept);
-        vouch(storageBehind(all, to), signedIn.token);
-        all.setItem(from + offeredToKey, signedIn.learnerId);
-        all.setItem(to + sessionKey, JSON.stringify(signedIn));
-        all.setItem(areaKey, to);
-        all.removeItem(from + sessionKey);
-        all.removeItem(from + ownerKey);
-      }),
   };
 
   async function fill(prefix: string, known: DeviceRecord): Promise<void> {

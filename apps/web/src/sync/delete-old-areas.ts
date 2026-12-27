@@ -54,10 +54,11 @@ export async function deleteOldAreas(options: OldAreasOptions): Promise<void> {
           await options.inSavedTurn(async () => {
             const inThisTurn = { ...options, inSavedTurn: atOnce };
             if (!(await mayGo(inThisTurn, prefix))) return;
-            const owner = openAll().getItem(prefix + ownerKey);
+            const offeredTo =
+              openAll().getItem(prefix + ownerKey) ?? openAll().getItem(prefix + offeredToKey);
             await removeDatabase(options, prefix);
             removeKeys(openAll(), prefix);
-            if (prefix === "" && owner !== null) openAll().setItem(offeredToKey, owner);
+            if (prefix === "" && offeredTo !== null) openAll().setItem(offeredToKey, offeredTo);
           });
         }),
       );

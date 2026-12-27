@@ -119,7 +119,8 @@ function phraseFacts(
   const recent = [...new Set(places.recent.map((id) => currentPhraseId(id)))];
   const known = phrasesIn(record);
   const openings = newOpenings(recent, known, days, today);
-  const ids = new Set([...recent, ...built, ...started]);
+  const opened = places.opened.map((id) => currentPhraseId(id));
+  const ids = new Set([...recent, ...built, ...started, ...opened]);
   return [...ids]
     .filter((id) => !countries.has(id))
     .map((id) => {

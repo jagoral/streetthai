@@ -11,6 +11,7 @@ import { conversationKey } from "../src/features/conversation/conversation-store
 import { askedKey } from "../src/features/saved/ask-to-keep.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import {
+  offeredToKey,
   areaKey,
   createArea,
   databaseBehind,
@@ -19,6 +20,7 @@ import {
   leftFound,
   storageBehind,
   unsureKey,
+  vouch,
 } from "../src/lib/area.ts";
 import { createAreaRecord, onlyInTurn, type AreaRecord } from "../src/sync/area-record.ts";
 import { deleteOldAreas } from "../src/sync/delete-old-areas.ts";
@@ -34,7 +36,6 @@ const ann = { learnerId: "id-of-ann", email: "ann", token: "t" };
 const openDatabase = (name: string) => createDb({ storage: getRxStorageDexie(), name });
 let day = 25;
 let ids = 0;
-/** After the day until which the first area stays. */
 const today = () => `2027-01-${day}`;
 const newId = () => `id-${(ids += 1)}`;
 const open: (() => Promise<void>)[] = [];
@@ -65,6 +66,7 @@ async function annIsHere(
 ) {
   localStorage.setItem(areaKey, mine);
   localStorage.setItem(mine + ownerKey, ann.learnerId);
+  vouch(storageBehind(localStorage, mine), ann.token);
   const area = createArea(openAll);
   const session = createBrowserSessionStore(area.openStorage);
   session.write(ann);
@@ -145,7 +147,7 @@ test.each([
   await startAgain();
   expect(
     Object.keys(localStorage).filter((key) => key !== areaKey && !key.startsWith(mine)),
-  ).toEqual([]);
+  ).toEqual(prefix === "" ? [offeredToKey] : []);
   expect(tab.opened()).toHaveLength(3);
 });
 
@@ -267,6 +269,20 @@ test("a yes that stops half-way loses nothing, and the next yes counts nothing t
   expect(localStorage.getItem(guest + removedKey)).toBe("1");
 });
 
+test("while it is open whether all here is hers, nothing else is asked, and a yes from before takes nothing", async () => {
+  await learnAsGuest(guest, ["hello"], []);
+  const tab = await annIsHere();
+  const question = await tab.find();
+  tab.session.write({ ...ann, token: "of the next sign-in" });
+
+  await question?.yes();
+
+  expect(tab.opened()).toEqual([]);
+  expect(await tab.find()).toBeUndefined();
+  expect(await tab.findAll()).toEqual([]);
+  expect(localStorage.getItem(guest + removedKey)).toBeNull();
+});
+
 test("an answer after the person has signed out changes nothing", async () => {
   await learnAsGuest(guest, ["hello"], []);
   const tab = await annIsHere();
@@ -295,7 +311,7 @@ test.each([
 
     const question = await tab.find();
     expect(question).toMatchObject({
-      found: { opened: 1 + opened.length, saved: 1 + saved.length },
+      found: { opened: opened.length, saved: saved.length },
     });
     await question?.yes();
     expect(tab.opened()).toHaveLength(1 + opened.length);
@@ -327,14 +343,17 @@ test("an area that was taken goes on another day too, also after a deletion that
   expect(Object.keys(localStorage).filter((key) => key.startsWith(guest))).toEqual([]);
 });
 
-test("when the look before a deletion stops, the question comes once more", async () => {
+test("when the look before a deletion stops, it goes on at the next start, because all of it is taken", async () => {
   await learnAsGuest(guest, ["hello"], []);
   const tab = await annIsHere();
   await (await tab.find())?.yes();
 
   await startAgain({ openDatabase: () => Promise.reject(new Error("the app is gone")) });
 
-  expect(await tab.find()).toMatchObject({ found: { opened: 1 } });
+  expect(await tab.find()).toBeUndefined();
+  await startAgain();
+  expect(Object.keys(localStorage).filter((key) => key.startsWith(guest))).toEqual([]);
+  expect(tab.opened()).toEqual(["hello"]);
 });
 
 test("a look at an area waits while somebody signs in, and finds nothing that was taken meanwhile", async () => {

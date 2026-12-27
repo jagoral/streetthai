@@ -80,10 +80,8 @@ export function createSync(options: SyncOptions): Sync {
 
   /** It comes before the others, and at each start until there is an answer, because nothing is sent before that. */
   async function findAmongOwn(): Promise<UnclaimedQuestion | undefined> {
-    const found = await own.find();
-    return (
-      found && { found, isAmongOwn: true, yes: own.yes, no: own.no, later: async () => undefined }
-    );
+    const question = await own.find();
+    return question && { ...question, isAmongOwn: true, later: async () => undefined };
   }
 
   return {
@@ -99,10 +97,7 @@ export function createSync(options: SyncOptions): Sync {
     findUnclaimed: async () => (await findAmongOwn()) ?? findUnclaimed(unclaimed),
     async findAllUnclaimed() {
       const amongOwn = await findAmongOwn();
-      return [
-        ...(amongOwn === undefined ? [] : [amongOwn]),
-        ...(await findAllUnclaimed(unclaimed)),
-      ];
+      return amongOwn === undefined ? findAllUnclaimed(unclaimed) : [amongOwn];
     },
     left: createLeftProgress(browser, session, record),
   };

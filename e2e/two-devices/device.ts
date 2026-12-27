@@ -151,20 +151,30 @@ export class Device {
 
   /** Signs in with the code of the email, as a person does. */
   async signIn(email: string): Promise<void> {
-    const { page } = this;
     await this.visit("/settings");
+    const answered = this.page.waitForResponse(isExchange);
+    await this.#enterCode(email);
+    await answered;
+    await expect(this.page.locator("html")).toHaveAttribute("data-hydrated", "true");
+    await this.atRest();
+  }
+
+  /** Signs in where the app must ask first, so nothing is sent. */
+  async signInAgain(email: string): Promise<void> {
+    await this.#load("/settings");
+    await this.#enterCode(email);
+  }
+
+  async #enterCode(email: string): Promise<void> {
+    const { page } = this;
     if (this.#isPhone) await page.getByRole("button", { name: /^Sign in/ }).click();
     await page.getByRole("textbox", { name: "Email" }).fill(email);
     await page.getByRole("button", { name: "Send 6-digit code" }).click();
     const code = page.locator('input[autocomplete="one-time-code"]');
     await expect(code).toBeAttached();
     const response = await page.request.get("/test/code", { params: { email } });
-    const answered = page.waitForResponse(isExchange);
     await code.fill(await response.text());
     await expect.poll(() => page.evaluate(readEmail).catch(() => "")).toBe(email);
-    await answered;
-    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
-    await this.atRest();
   }
 
   /** Signs out. The app then starts empty, at the landing page. */

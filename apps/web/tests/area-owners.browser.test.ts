@@ -310,7 +310,7 @@ test("a tab that is left open loads anew when another tab signs out", async () =
     { addEventListener: heard.addEventListener.bind(heard) },
     left.area,
     openAll,
-    () => void loads.push("anew"),
+    (address = "here") => void loads.push(address),
   );
   heard.dispatchEvent(new StorageEvent("storage", { key: "streetthai.area.v1" }));
   expect(loads).toEqual([]);
@@ -319,7 +319,7 @@ test("a tab that is left open loads anew when another tab signs out", async () =
   await left.signOut();
   heard.dispatchEvent(new StorageEvent("storage", { key: "streetthai.area.v1" }));
 
-  expect(loads).toEqual(["anew"]);
+  expect(loads).toEqual(["/"]);
   look();
   expect(loads, "also at the next page, when a browser gave up the load").toHaveLength(2);
 });

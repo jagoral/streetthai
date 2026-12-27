@@ -201,6 +201,41 @@ test("after a session has ended the app asks whose account it is, and nothing of
   await phone.expectSaved("hello");
 });
 
+test("after a session has ended somebody without a signal goes on, and at the next sign-in a yes or a no decides", async ({
+  browser,
+}) => {
+  const [phone, laptop] = await open(browser);
+  const ann = emailOf("ann");
+  await phone.save("hello");
+  await phone.signIn(ann);
+  await laptop.signIn(ann);
+  await phone.page.request.get("/test/end-sessions", { params: { email: ann } });
+  for (const device of [phone, laptop]) {
+    await device.page.goto("/phrases/sorry");
+    const question = device.page.getByRole("dialog", { name: "Is this your account?" });
+    await expect(question).toBeVisible();
+    await device.signal(false);
+    await question.getByRole("button", { name: "Close" }).click();
+    await device.tapSave(true);
+    await device.signal(true);
+    await device.expectSaved("hello", "sorry");
+    device.sent.splice(0);
+    await device.signInAgain(ann);
+  }
+
+  const ofLaptop = laptop.page.getByRole("dialog", { name: "Is this phrase yours?" });
+  await ofLaptop.getByRole("button", { name: "No, it is not mine" }).click();
+  await laptop.expectSaved("hello");
+  const ofPhone = phone.page.getByRole("dialog", { name: "Is this phrase yours?" });
+  await expect(ofPhone).toBeVisible();
+  expect([...phone.sent, ...laptop.sent].join()).not.toContain("sorry");
+
+  await ofPhone.getByRole("button", { name: "Yes, add it to my account" }).click();
+  await phone.page.getByRole("button", { name: "Go on" }).click();
+  await phone.expectSaved("hello", "sorry");
+  await laptop.expectSaved("hello", "sorry");
+});
+
 test("two tabs of one laptop save, and after a sign-out in one the other shows nothing of it", async ({
   browser,
 }) => {

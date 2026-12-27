@@ -13,6 +13,7 @@ import { getRxStorageMemory } from "rxdb/plugins/storage-memory";
 import { expect, test } from "vitest";
 import { walkTwoAreas } from "./area-walks.ts";
 import { walkTwoDevicesWithTabs } from "./exchange-walks.ts";
+import { playInOneBrowser, walkOneHousehold } from "./people-walks.ts";
 import { walkTwoSavedLists } from "./saved-walks.ts";
 import { SavedDevice, finish, type Tab } from "./saved-device.ts";
 
@@ -72,6 +73,27 @@ test.each(areaSeeds)(
     await expect(walkTwoDevicesWithTabs(60, areaSeed)).resolves.toBeUndefined();
   },
 );
+
+test.each(areaSeeds)(
+  "in one browser with two people, a guest and an old tab no account gets what somebody else learned, from seed %i",
+  async (areaSeed) => {
+    const seen = await walkOneHousehold(300, areaSeed);
+    expect(seen.questions, "the walks reach the questions").toBeGreaterThan(50);
+    expect(seen.bothServed, "and both accounts").toBeGreaterThan(20);
+  },
+  30_000,
+);
+
+test("an answer of the account that comes after a sign-out in an old tab does not note what the next person learns", async () => {
+  await playInOneBrowser([
+    { what: "sign in", actor: "ann", isHurried: true },
+    { what: "sign out in the old tab", actor: "ann", isHurried: true },
+    { what: "learn", actor: "bo" },
+    { what: "sign in", actor: "ann" },
+    { what: "learn", actor: "ann" },
+    { what: "sign out", actor: "ann" },
+  ]);
+});
 
 test("whatever was shown is there after any close or crash, in its place, with two tabs", async () => {
   let crashes = 0;

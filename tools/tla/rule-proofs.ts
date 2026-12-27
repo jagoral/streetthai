@@ -42,9 +42,13 @@ export const modelProofs: Readonly<Record<string, ModelProofs>> = {
     ],
   },
   AccountAreas: {
-    holdsWithin: [{}, { MAX_FACTS: 1, MAX_SIGN_INS: 3 }],
+    holdsWithin: [
+      {},
+      { MAX_FACTS: 1, MAX_SIGN_INS: 3 },
+      { MAX_OLD_WRITES: 1, MAX_LOST_KEYS: 0, MAX_CRASHES: 0 },
+    ],
     holdsWidely: [{ MAX_SIGN_INS: 3, MAX_REMOVALS: 0 }],
-    reaches: ["NeverBothServed"],
+    reaches: ["NeverBothServed", "NeverJoinsAfterYes"],
     rules: [
       { rule: "each area has its own names", breaks: "OnlyTheirOwn" },
       { rule: "the owner is written before the session", breaks: "OnlyTheirOwn" },
@@ -58,6 +62,14 @@ export const modelProofs: Readonly<Record<string, ModelProofs>> = {
       { rule: "an area is deleted only when no tab holds it", breaks: "NothingIsLost" },
       { rule: "only an area with an owner can be removed", breaks: "OnlyTheirOwnIsGivenUp" },
       { rule: "a removed area is never opened again", breaks: "NothingIsLost" },
+      {
+        rule: "what was learned while nobody was signed in is asked about",
+        breaks: "OnlyTheirOwn",
+      },
+      {
+        rule: "what may be of somebody is offered to nobody else",
+        breaks: "OnlyTheirOwnIsOffered",
+      },
     ],
   },
 };

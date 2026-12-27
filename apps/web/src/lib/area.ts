@@ -237,7 +237,8 @@ export function whileKept(area: Pick<Area, "isLost">, inTurn: InTurn): InTurn {
 }
 
 /**
- * Loads the app anew when another tab has made another area the current one, or when the storage was lost. It looks
+ * Loads the app anew when another tab has made another area the current one, or when the storage was lost. In another
+ * area it goes to the start: a phrase that was left open would count as opened by the next person. It looks
  * when another tab writes, and when somebody comes back to this one, also with the browser's Back. Answers the look, for
  * each new page: WebKit gives up the load after a sign-out when somebody goes to another page in that moment.
  * `whenHere` is called at each look that finds this tab in the current area.
@@ -246,12 +247,13 @@ export function followArea(
   tab: Pick<Window, "addEventListener">,
   area: Area,
   openAll: () => AreaStorage,
-  loadAnew: () => void,
+  loadAnew: (address?: string) => void,
   whenHere: () => void = () => {},
 ): () => void {
   const check = () => {
     try {
-      if (area.isLost() || (openAll().getItem(areaKey) ?? "") !== area.prefix()) loadAnew();
+      if (area.isLost()) loadAnew();
+      else if ((openAll().getItem(areaKey) ?? "") !== area.prefix()) loadAnew("/");
       else whenHere();
     } catch {
       return;

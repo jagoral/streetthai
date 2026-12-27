@@ -2,7 +2,7 @@ import { isConfirmed } from "@streetthai/progress";
 import type { SessionStore } from "../billing/session-store.ts";
 import { ownerKey, unsureKey, type Area } from "../lib/area.ts";
 import type { AreaLocks } from "./area-hold.ts";
-import type { AreaRecord } from "./area-record.ts";
+import { AreaLeft, type AreaRecord } from "./area-record.ts";
 import type { AskAccount, Reply } from "./ask-account.ts";
 
 export interface ExchangeOptions {
@@ -62,16 +62,16 @@ export function createExchange(
       const signedIn = session.read();
       if (signedIn === null || !isAreaOf(signedIn.learnerId)) return "nobody";
       if (!(await isAllTheirs())) return "nobody";
-      const noted = await record.note();
+      const isStillHere = () =>
+        isAreaOf(signedIn.learnerId) && session.read()?.token === signedIn.token;
+      const noted = await record.note(isStillHere);
       if (onlyIfWaiting === true && noted.entries.length === 0)
         return count === 0 ? "nothing" : "done";
       const request = isWhole === true && count === 0 ? { ...noted, since: null } : noted;
       const reply = await ask(signedIn.token, request);
       if (reply.kind === "ended" && session.read()?.token === signedIn.token) session.write(null);
       if (reply.kind !== "answer") return reply.kind;
-      if (!isAreaOf(signedIn.learnerId) || session.read()?.token !== signedIn.token)
-        return "nobody";
-      const after = await record.receive(request, reply.answer);
+      const after = await record.receive(request, reply.answer, isStillHere);
       onNews();
       if (isConfirmed(after) || after.waiting.length >= left) return "done";
       left = after.waiting.length;
@@ -85,9 +85,14 @@ export function createExchange(
       `streetthai.exchange:${area.prefix()}`,
       wish.afterOthers === true ? {} : { ifAvailable: true },
       async (lock) => {
-        if (lock !== null) result = await exchange(wish);
+        if (lock !== null) result = await exchange(wish).catch(nobodyWhenLeft);
       },
     );
     return result;
   };
+}
+
+function nobodyWhenLeft(error: Error): ExchangeResult {
+  if (error instanceof AreaLeft) return "nobody";
+  throw error;
 }
