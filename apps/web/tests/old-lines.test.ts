@@ -202,10 +202,8 @@ test("what came back once comes before what never did, after two days of rest", 
 
 test("in a week of one Scene a day, most phrases of the first four days come back on two later days", () => {
   const phone = device();
-  const scenes = content.topics
-    .filter(({ access }) => access === "free")
-    .flatMap((topic) => topic.scenes.map(({ phrases }) => phrases.map(({ id }) => id)))
-    .slice(0, 7);
+  const starts = [0, 5, 11, 17, 22, 27, 32, 38];
+  const scenes = starts.slice(1).map((end, day) => free.slice(starts[day], end));
   const asked: string[] = [];
   for (const scene of scenes) {
     const old = phone.offered();
