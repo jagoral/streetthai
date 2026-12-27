@@ -160,13 +160,13 @@ test("the Learner orders, wishes, understands and pays, and the seller comes bac
   await press("Again");
   expect(heading()).toBe("It is your turn.");
   expect(text()).toContain("Last time you had a Thai iced tea.");
-  await expect.element(page.getByText("Decide, and say one of these from memory.")).toBeVisible();
+  await expect.element(page.getByText("Say one of these from memory.")).toBeVisible();
   expect(opened.left).toBe(0);
 });
 
 test("from the second talk on the phrases come after the line was said from memory", async () => {
   await open({ last: before });
-  await expect.element(page.getByText("Decide, and say one of these from memory.")).toBeVisible();
+  await expect.element(page.getByText("Say one of these from memory.")).toBeVisible();
   expect(text()).not.toContain("chaa");
   await press("Now find it");
   expect(text()).toContain("chaa");

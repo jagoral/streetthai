@@ -76,7 +76,7 @@ export function FindPage({
           <p role="status" className="pb-2 text-ui-md text-muted-foreground">
             {run.isFromMemory ? (
               isDecision ? (
-                "Decide, and say one of these from memory."
+                "Say one of these from memory."
               ) : (
                 "Say it aloud first, from memory."
               )
