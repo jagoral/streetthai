@@ -129,9 +129,12 @@ test("the row opens at the tap, and the voice moves the picture, a step further 
 
 test("the clip of a row that opens runs without sound inside the tap, and once it sounds it sounds once", async () => {
   const app = await open();
+  clock.until = 0;
   await word("big").click();
   expect(app.audio.prepared).toHaveLength(1);
   await expect.element(word("big")).toHaveAttribute("aria-current", "true");
+  expect(app.audio.started).toHaveLength(0);
+  clock.until = Infinity;
   await hear(app, "big", { taps: 0 });
   await word("big").click();
   expect(app.audio.prepared).toHaveLength(1);
