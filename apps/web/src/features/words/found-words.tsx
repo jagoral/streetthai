@@ -33,7 +33,10 @@ import { WaitingWordRow, WordRow } from "./word-row.tsx";
 
 /** What the words that were found need to show their Thai and to play. */
 export interface FoundWordsSource {
-  readonly content: Pick<ContentCatalog, "loadWordSet" | "phrases" | "topics" | "dishes">;
+  readonly content: Pick<
+    ContentCatalog,
+    "loadWordSet" | "loadLists" | "peekLists" | "phrases" | "topics"
+  >;
   readonly memory: StageMemory;
   readonly focusReturn: FocusReturn;
   readonly clock: Pick<Clock, "sleep">;
@@ -152,7 +155,7 @@ export function FoundWords({
       </ul>
     </FoundPart>
   );
-  const [firstDish] = content.dishes;
+  const [firstDish] = found.allDishes;
   const dishes = (found.dishes.length > 0 || found.leadsToFood) && (
     <FoundPart
       heading={found.dishes.length > 0 ? "How to order" : "Dishes"}
@@ -165,7 +168,7 @@ export function FoundWords({
             way={{ to: "/food" }}
             name="food"
             title="All dishes"
-            from={`${content.dishes.length} in Food`}
+            from={`${found.allDishes.length} in Food`}
             picture={<DishPicture slug={firstDish.slug} />}
             isLocked={false}
             focusReturn={focusReturn}

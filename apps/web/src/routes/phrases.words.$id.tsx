@@ -1,4 +1,4 @@
-import { phraseGate, type WordSetSummary } from "@streetthai/content";
+import { phraseGate, type WholeWordSet } from "@streetthai/content";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect, useMemo } from "react";
 import { useAccess } from "../billing/access-store.ts";
@@ -24,7 +24,11 @@ export const Route = createFileRoute("/phrases/words/$id")({
   loader: async ({ params, context }) => {
     const set = context.content.wordSets.find(({ id }) => id === params.id);
     if (set === undefined) throw notFound();
-    return { words: await loadFirstWords(context, set) };
+    const [{ wordSets }, words] = await Promise.all([
+      context.content.loadLists(),
+      loadFirstWords(context, set),
+    ]);
+    return { set: wordSets.find(({ id }) => id === params.id), words };
   },
   head: ({ params, match }) =>
     pageTitle(match.context.content.wordSets.find(({ id }) => id === params.id)?.title),
@@ -33,8 +37,8 @@ export const Route = createFileRoute("/phrases/words/$id")({
 
 function WordSetPage() {
   const { id } = Route.useParams();
-  const { content, numbersFirst } = Route.useRouteContext();
-  const set = content.wordSets.find((one) => one.id === id);
+  const { numbersFirst } = Route.useRouteContext();
+  const { set } = Route.useLoaderData();
   useEffect(() => {
     if (id === pricesSet) numbersFirst.set(false);
   }, [id, numbersFirst]);
@@ -58,7 +62,7 @@ function OpenOnDesktop({ set }: OpenSetProps) {
 }
 
 interface OpenSetProps {
-  set: WordSetSummary;
+  set: WholeWordSet;
 }
 
 function WordSetOnPhone({ set }: OpenSetProps) {

@@ -8,10 +8,9 @@ const tastes = Object.entries(dishTastes);
 const slugsWhere = (has: (taste: (typeof tastes)[number][1]) => boolean) =>
   tastes.flatMap(([slug, taste]) => (has(taste) ? [slug] : [])).toSorted();
 
-test("every dish of the library has a taste, and no taste is left without its dish", () => {
-  expect(Object.keys(dishTastes).toSorted()).toEqual(
-    catalog.dishes.map(({ slug }) => slug).toSorted(),
-  );
+test("every dish of the library has a taste, and no taste is left without its dish", async () => {
+  const { dishes } = await catalog.loadLists();
+  expect(Object.keys(dishTastes).toSorted()).toEqual(dishes.map(({ slug }) => slug).toSorted());
 });
 
 test("the lists that a Learner chooses by hold the dishes that two models checked", () => {
@@ -81,8 +80,9 @@ test("the words of a dish say the same about chili as its list", () => {
   ).toEqual([]);
 });
 
-test("a description calls no dish mild that can be spicy", () => {
-  const mild = catalog.dishes.filter(({ description }) => /\bmild\b/i.test(description));
+test("a description calls no dish mild that can be spicy", async () => {
+  const { dishes } = await catalog.loadLists();
+  const mild = dishes.filter(({ description }) => /\bmild\b/i.test(description));
   const spicy = mild.filter(({ slug }) => dishTastes[slug]?.heat !== "not-spicy");
   expect(spicy.map(({ slug }) => slug)).toEqual([]);
 });

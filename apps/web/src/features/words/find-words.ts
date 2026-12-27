@@ -2,6 +2,7 @@ import type {
   DishSummary,
   PhraseSummary,
   TopicSummary,
+  WholeWordSet,
   WordSetSummary,
   WordSummary,
 } from "@streetthai/content";
@@ -32,6 +33,8 @@ export interface Found {
   readonly phrasesFirst: boolean;
   readonly phrases: readonly FoundPhrase[];
   readonly dishes: readonly DishSummary[];
+  /** Every dish of Food. */
+  readonly allDishes: readonly DishSummary[];
   /** Whether the page of all dishes is an answer too, as for "menu". Never for a single food. */
   readonly leadsToFood: boolean;
   /** The dishes of Food by a taste, for a text such as "not spicy". */
@@ -44,7 +47,7 @@ type FoundParts = Pick<Found, "words" | "sets" | "phrases" | "dishes" | "leadsTo
 
 /** Where the field "Find a word" looks. */
 export interface FindIn {
-  readonly sets: readonly WordSetSummary[];
+  readonly sets: readonly WholeWordSet[];
   readonly phrases: readonly PhraseSummary[];
   /** The Topics of the phrases. A phrase without its Topic here is not found. */
   readonly topics: readonly Pick<TopicSummary, "id" | "title">[];
@@ -72,7 +75,7 @@ export function findWords(where: FindIn, text: string): Found | undefined {
     taste === undefined &&
     (namesFood(text) || (dishes.length === 0 && !isPlainlyNoFood(text, where)));
   const leadsToFood = where.dishes.length > 0 && asksForAllDishes(text);
-  const rest = { dishes, leadsToFood, taste, saysHowDishesAreFound };
+  const rest = { dishes, allDishes: where.dishes, leadsToFood, taste, saysHowDishesAreFound };
   const looked = look(where, asTyped);
   const answer = answers.get(text.trim().toLowerCase());
   const phrases = looked.phrases.toSorted(

@@ -3,6 +3,7 @@ import {
   libraryFrom,
   parseStudioPack,
   type ContentCatalog,
+  type LibraryLists,
   type SpokenLine,
   type StudioPack,
   type Voice,
@@ -45,14 +46,35 @@ function withClip<Line extends SpokenLine>(line: Line, id: string, voice: Voice)
     : { ...line, clip: { ...line.clip, url: clipOf(id, voice) } };
 }
 
+/** A library whose words of the Word Sets and dishes are changed, in its lists and in what loads. */
+export function withLists(content: ContentCatalog, lists: LibraryLists): ContentCatalog {
+  return {
+    ...content,
+    wordSets: lists.wordSets.map(({ id, title, topicId, access, phrase, words }) => ({
+      id,
+      title,
+      topicId,
+      access,
+      phrase,
+      wordCount: words.length,
+    })),
+    dishCount: lists.dishes.length,
+    loadLists: async () => lists,
+    peekLists: () => lists,
+  };
+}
+
+/** The four Word Sets with their words. */
+export const wholeSets = (await wordSetCatalog.loadLists()).wordSets;
+
 /**
  * The four Word Sets and sixteen more with one word each, which is enough for the names of the Topics and the
  * field "Find a word". The sixteen stand before the free one, and their words have no Thai.
  */
-export const manySetsCatalog: ContentCatalog = {
-  ...wordSetCatalog,
+export const manySetsCatalog = withLists(wordSetCatalog, {
+  dishes: [],
   wordSets: [
-    ...wordSetCatalog.wordSets
+    ...wholeSets
       .filter(({ access }) => access === "pass")
       .slice(0, 1)
       .flatMap((set) =>
@@ -60,9 +82,13 @@ export const manySetsCatalog: ContentCatalog = {
           ...set,
           id: `more-${index}`,
           title: `More ${index}`,
+          wordCount: 1,
           words: [{ id: `more-word-${index}`, meaning: `filler ${index}` }],
         })),
       ),
-    ...wordSetCatalog.wordSets,
+    ...wholeSets,
   ],
-};
+});
+
+/** The same sets with their words. */
+export const manyWholeSets = (await manySetsCatalog.loadLists()).wordSets;

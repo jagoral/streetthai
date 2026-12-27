@@ -12,12 +12,12 @@ import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { phrasesOf } from "../topics/topic-words.ts";
 import { useFindInPane } from "./find-in-pane.tsx";
-import * as finder from "./finder.ts";
 import type { FoundWordsSource } from "./found-words.tsx";
 import type { PhraseBehind } from "./phrase-words.ts";
 import { SetPicture } from "./set-picture.tsx";
 import { countSetWords, wordsList, wordsTitle } from "./set-words.ts";
-import { isPaidSet, wordSections } from "./word-sections.ts";
+import { useFinder } from "./use-finder.ts";
+import { isPaidSet, manySets, wordSections } from "./word-sections.ts";
 
 export interface WordsPaneProps {
   sets: readonly WordSetSummary[];
@@ -58,6 +58,7 @@ export function WordsPane({
 }: WordsPaneProps) {
   const navigate = useNavigate();
   const scroller = useRef<HTMLDivElement>(null);
+  const finder = useFinder(sets.length >= manySets ? source?.content : undefined);
   const { text, found, isFinding, field, onListKey } = useFindInPane({
     list: wordsList,
     first: memory.findText.words,
@@ -162,7 +163,7 @@ export function WordsPane({
     >
       <DeviceMarks />
       <div onKeyDown={onListKey} className={cn("flex shrink-0 flex-col", hiddenForAccess)}>
-        {isFinding && found !== undefined && source !== undefined ? (
+        {isFinding && found !== undefined && source !== undefined && typeof finder === "object" ? (
           <div data-finding={isElsewhere ? "" : undefined} className="-mx-0.5">
             <finder.FoundWords
               found={found}

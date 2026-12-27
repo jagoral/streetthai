@@ -2,7 +2,7 @@ import {
   wordGroups,
   type DishSummary,
   type PhraseSummary,
-  type WordSetSummary,
+  type WholeWordSet,
 } from "@streetthai/content";
 import { extraSetWords, extraWords } from "./extra-words.ts";
 import { asksAboutFood, formsOf, no, smallWords, wordsOf } from "./matching.ts";
@@ -34,7 +34,7 @@ export function asksForAllDishes(text: string): boolean {
 
 /** The texts of the app that can show that a word has nothing to do with food. */
 export interface TextsOfApp {
-  readonly sets: readonly Pick<WordSetSummary, "id" | "title" | "words">[];
+  readonly sets: readonly Pick<WholeWordSet, "id" | "title" | "words">[];
   readonly phrases: readonly Pick<PhraseSummary, "id" | "meaning">[];
   readonly dishes: readonly Pick<DishSummary, "name" | "description">[];
 }

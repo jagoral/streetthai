@@ -1,4 +1,4 @@
-import { phraseGate, type WordSetSummary } from "@streetthai/content";
+import { phraseGate, type WholeWordSet } from "@streetthai/content";
 import { getRouteApi } from "@tanstack/react-router";
 import { useAccess } from "../../billing/access-store.ts";
 import { useListAccess, useTopicAccess } from "../../billing/last-access.ts";
@@ -13,7 +13,7 @@ import { useSetWords } from "./use-set-words.ts";
 import { WordsDesktop } from "./words-desktop.tsx";
 
 export interface WordSetOnDesktopProps {
-  set: WordSetSummary;
+  set: WholeWordSet;
   /** The words that came with the page. */
   first: readonly RowCard[];
 }
