@@ -3,6 +3,7 @@ import {
   conversationTopic,
   conversationTopicTitle,
   moreConversationCountries,
+  moreConversationOccupations,
   createContentCatalog,
   dishKinds,
   indexOf,
@@ -11,6 +12,7 @@ import {
   wordGroups,
   type DishKind,
 } from "../index.ts";
+import { orderLinesOf } from "../order-lines.ts";
 import { committedLibrary } from "../committed.ts";
 import { cardsOf } from "./builders.ts";
 
@@ -122,6 +124,12 @@ test("the index is made from the packs, so run content:topics after a change to 
   expect(index).toEqual(indexOf(packs));
 });
 
+test("the lines for a dish are made from the packs, so run content:topics after a change to one", async () => {
+  const { entries, loadOrderLines } = committedLibrary;
+  const packs = await Promise.all(entries.map(async ({ load }) => parseStudioPack(await load())));
+  expect(await loadOrderLines()).toEqual(orderLinesOf(packs));
+});
+
 test("the first conversation is said to be in a Topic by its real title", () => {
   const topic = catalog.topics.find(({ id }) => id === conversationTopic);
   expect(topic?.title).toBe(conversationTopicTitle);
@@ -133,6 +141,25 @@ test('each country behind "Another country" has its own recorded line in both vo
   expect(recorded?.map(({ id }) => id)).toEqual(
     expect.arrayContaining([...moreConversationCountries]),
   );
+});
+
+test('all seven jobs behind "Another job" stand there with their sound', async () => {
+  const jobs = (await catalog.getFirstConversation())?.moreOccupations;
+  expect(jobs?.map(({ id }) => id)).toEqual([...moreConversationOccupations]);
+  expect(jobs).toHaveLength(7);
+  for (const { lines } of jobs ?? [])
+    for (const voice of voices) expect(lines[voice].clip).toBeDefined();
+});
+
+test("the words that open Listen to prices say only twenty and only sixty", async () => {
+  for (const [set, id, meaning] of [
+    ["numbers", "word-twenty", "twenty"],
+    ["building-numbers", "word-sixty", "sixty"],
+  ] as const) {
+    const word = (await catalog.loadWordSet(set))?.find((card) => card.id === id);
+    const meanings = voices.map((voice) => word?.lines[voice].wordMeanings);
+    expect(meanings).toEqual([[meaning], [meaning]]);
+  }
 });
 
 test("exactly these everyday phrases are free, and the Thailand Pass opens others", () => {
@@ -150,6 +177,7 @@ test("exactly these everyday phrases are free, and the Thailand Pass opens other
       "slept-well",
       "hows-it-going",
       "im-good",
+      "three-days",
       "do-you-like-thailand",
       "yes-i-like-it",
       "table-for-two",
@@ -196,9 +224,11 @@ test("exactly these everyday phrases are free, and the Thailand Pass opens other
       "help-me",
       "to-hospital",
       "call-an-ambulance",
+      "call-the-police",
       "no-worries",
       "have-this-one",
       "no-thank-you",
+      "yes-please",
       "thats-right",
       "it-isnt",
       "dont-know",

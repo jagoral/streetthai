@@ -1,7 +1,7 @@
 import type { PhraseCard, Voice } from "@streetthai/content";
 import { Outlet } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { describe, expect, test } from "vitest";
+import { describe, expect, onTestFinished, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
@@ -36,8 +36,10 @@ import {
   expectNoOverlap,
   expectReadable,
   expectTargets,
+  framesPassed,
   saidAfterSound,
   settle,
+  soundBegins,
 } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
 
@@ -93,6 +95,90 @@ test("a tap makes a line large and plays it, the rows stay in place, and your li
   await expect.element(rows.own).not.toBeInTheDocument();
   expect(audio.started.at(-1)).toBe(card.lines.male.clip?.url);
   expect(places()).toEqual(before);
+});
+
+test("the replies are loaded before a tap, and only once your own line is there", async () => {
+  const audio = new FakeAudioPlayer();
+  const { promise, resolve } = Promise.withResolvers<void>();
+  audio.line = promise;
+  await mount(card, { audio });
+  const own = card.lines.male.clip?.url;
+  expect(new Set(audio.loaded)).toEqual(new Set([own]));
+
+  resolve();
+  const replies = [firstReply, secondReply].map(({ lines }) => lines.male.clip?.url);
+  await expect.poll(() => new Set(audio.loaded)).toEqual(new Set([own, ...replies]));
+  expect(audio.started).toEqual([]);
+});
+
+describe("the phrase that Next phrase leads to", () => {
+  const next = phraseCard("how-much");
+
+  test("loads last: after your line and the replies its own line, and then its replies", async () => {
+    const audio = new SlowAudioPlayer();
+    await mount(card, { audio, next });
+    const [here, after] = [clipsOf(card), clipsOf(next)];
+    const steps = [[here.own], here.replies, [after.own], after.replies];
+    for (const [index, step] of steps.entries()) {
+      await expect
+        .poll(() => new Set(audio.loaded))
+        .toEqual(new Set(steps.slice(0, index + 1).flat()));
+      for (const url of step) audio.arrive(url);
+    }
+    expect(audio.started).toEqual([]);
+  });
+
+  test("does not load when the browser asks to save data", async () => {
+    Object.defineProperty(navigator, "connection", {
+      configurable: true,
+      value: { saveData: true },
+    });
+    onTestFinished(() => void Reflect.deleteProperty(navigator, "connection"));
+    const { audio } = await mount(card, { next });
+    const here = clipsOf(card);
+    await expect.poll(() => new Set(audio.loaded)).toEqual(new Set([here.own, ...here.replies]));
+    await framesPassed();
+    expect(audio.loaded).not.toContain(clipsOf(next).own);
+  });
+});
+
+describe("Next phrase counts the phrase it leaves", () => {
+  const next = phraseCard("how-much");
+  const onward = page.getByRole("link", { name: "Next phrase" });
+
+  test("when nobody played it", async () => {
+    const met: string[] = [];
+    await mount(card, { next, onMeet: (id) => met.push(id) });
+    await onward.click();
+    await expect.element(title).toHaveTextContent(asTitle(next.meaning));
+    expect(met).toEqual([card.id]);
+  });
+
+  test("but not when its clip failed, also with a reply heard since", async () => {
+    const met: string[] = [];
+    const { audio } = await mount(card, { next, onMeet: (id) => met.push(id) });
+    await play().click();
+    audio.fail(new ClipPlaybackError("clip"));
+    await expect.element(page.getByRole("alert")).toBeVisible();
+    await rows.first.click();
+    await soundBegins(audio, 2);
+    audio.finish();
+    await onward.click();
+    await expect.element(title).toHaveTextContent(asTitle(next.meaning));
+    expect(met).toEqual([]);
+  });
+
+  test("and when it was heard at another try", async () => {
+    const met: string[] = [];
+    const { audio } = await mount(card, { next, onMeet: (id) => met.push(id) });
+    await play().click();
+    audio.fail(new ClipPlaybackError("clip"));
+    await expect.element(page.getByRole("alert")).toBeVisible();
+    await play().click();
+    await soundBegins(audio, 2);
+    audio.finish();
+    await expect.poll(() => met).toEqual([card.id]);
+  });
 });
 
 test("a screen reader hears which reply is large, after its Thai and not over it", async () => {
@@ -304,12 +390,43 @@ test("with a page at 150% a reply opens with its title and the start of its stro
   expect(boxOf(slot("tone-word")).bottom).toBeLessThan(boxOf(slot("screen-footer")).top);
 });
 
+/** The clips of a phrase that a page with both male voices plays. */
+function clipsOf({ lines, replyVariants }: PhraseCard) {
+  return {
+    own: lines.male.clip?.url,
+    replies: replyVariants.map((reply) => reply.lines.male.clip?.url),
+  };
+}
+
+/** Each clip arrives when the test says so. */
+class SlowAudioPlayer extends FakeAudioPlayer {
+  override load(url: string): Promise<void> {
+    void super.load(url);
+    return this.#clip(url).promise;
+  }
+
+  arrive(url: string | undefined): void {
+    if (url !== undefined) this.#clip(url).resolve();
+  }
+
+  readonly #clips = new Map<string, PromiseWithResolvers<void>>();
+
+  #clip(url: string): PromiseWithResolvers<void> {
+    const clip = this.#clips.get(url) ?? Promise.withResolvers<void>();
+    this.#clips.set(url, clip);
+    return clip;
+  }
+}
+
 interface MountOptions {
+  audio?: FakeAudioPlayer;
   motion?: FakeRideMotion;
   opensWithReply?: boolean;
   also?: ReactNode;
   /** Another phrase to go on to. With it the page has a way back too. */
   next?: PhraseCard;
+  /** Hears the id of each phrase that was met. */
+  onMeet?: (id: string) => void;
   /** Whether the page has a button that leaves the address of the replies before the page is gone. */
   leaves?: boolean;
 }
@@ -317,14 +434,15 @@ interface MountOptions {
 async function mount(
   phrase: PhraseCard = card,
   {
+    audio = new FakeAudioPlayer(),
     motion = new FakeRideMotion(),
     opensWithReply = false,
     also,
     next,
+    onMeet,
     leaves = false,
   }: MountOptions = {},
 ) {
-  const audio = new FakeAudioPlayer();
   const shared = { audio, motion, slower: createSlowerStore(), memory: createStageMemory() };
   function Page() {
     const [open, setOpen] = useState(phrase);
@@ -341,6 +459,7 @@ async function mount(
           neighbours={{ previous: undefined, next: open === phrase ? next : undefined }}
           nextId={open === phrase ? next?.id : undefined}
           onOpen={setOpen}
+          onMeet={() => onMeet?.(open.id)}
         />
         <div className="fixed top-0 left-1/2 z-50">
           {next !== undefined && <button onClick={() => setOpen(phrase)}>Go back</button>}

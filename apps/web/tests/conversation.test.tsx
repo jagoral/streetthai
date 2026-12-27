@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import type { LandingMotion } from "../src/features/landing/landing-motion.ts";
-import { useRidePage } from "./ball-ride-harness.tsx";
+import { strokeOpacities, useRidePage } from "./ball-ride-harness.tsx";
 import { act, glide, key, press } from "./build-up-harness.tsx";
 import { ball, largeWords, openConversation, title, voice } from "./conversation-harness.tsx";
 import { oneCountry } from "./conversation-library.ts";
@@ -62,10 +62,14 @@ test("the whole way through: ten lines, the Learner's own lines, and Talk with B
     await glide(opened.motion, 800);
   }
   expect(title()).toBe("You can introduce yourself in Thai.");
+  const text = document.querySelector("main")?.textContent;
+  expect(text).toContain(
+    "Say hello to someone today. You will find this conversation again in the Topic “Getting to know people”.",
+  );
   expect(
-    document.querySelector("main")?.textContent,
-    "the lines stand in two Topics",
-  ).not.toContain("Topic");
+    text?.match(/Topic/g),
+    "the lines stand in two Topics, so none is named for them",
+  ).toHaveLength(1);
   await pressText("Go to Home");
   expect(opened.log).toEqual(["home"]);
   expect(opened.kept.at(-1)).toEqual({
@@ -109,6 +113,9 @@ describe("the ball and the voice", () => {
     expect(audio.started, "the ball is in the air").toEqual([]);
     await glide(motion, 250);
     expect(audio.started).toHaveLength(1);
+    const asOnAPhrase = strokeOpacities().map(() => "0.75");
+    expect(asOnAPhrase).not.toEqual([]);
+    await expect.poll(strokeOpacities).toEqual(asOnAPhrase);
     await act(() => audio.finish());
     expect(ball().look, "Bee's ball never opens").toBe("ball");
   });
@@ -497,6 +504,13 @@ describe("the questions", () => {
     expect([title(), audio.stops > 0]).toEqual(["I’m retired.", true]);
   });
 
+  test("whoever finds no answer about work reads what happens before the tap, and goes on", async () => {
+    const { motion } = await openConversation({ part: "learn", key: "ask-work" });
+    await glide(motion, 800);
+    await pressText("None of these. Go on without an answer.");
+    expect(title()).toBe("Nice to meet you.");
+  });
+
   test("while one country has a recording, that one and “Another country” are there", async () => {
     await openConversation({ part: "learn", key: "ask-country" }, { conversation: oneCountry });
     expect(answers()).toEqual(["The UK", "Another country"]);
@@ -562,6 +576,30 @@ describe("what a screen reader hears", () => {
     await openConversation({ part: "talk", key: "own-name" }, { choices: { name: "Kasia" } });
     await pressText("Show the words");
     expect(section()?.textContent).toMatch(/tone, Kasia, /);
+  });
+
+  test.each([
+    ["own-name", { name: "Kasia" }, "Kasia"],
+    ["own-country", { country: "another", ownCountry: "Atlantis" }, "Atlantis"],
+  ] as const)(
+    "the word that the Learner wrote for %s looks as on their card",
+    async (step, choices, own) => {
+      await openConversation({ part: "talk", key: step }, { choices });
+      await pressText("Show the words");
+      const word = section()?.querySelector('[data-word]:has([dir="auto"])');
+      const letters = word?.querySelector('[dir="auto"]');
+      expect(letters?.textContent).toBe(own);
+      expect(letters && getComputedStyle(letters).fontWeight).toBe("500");
+      const line = word?.querySelector('[data-slot="tone-stroke"]');
+      expect(line && getComputedStyle(line).visibility, "a line would claim a tone").toBe("hidden");
+    },
+  );
+
+  test("a gap without a word keeps its line, as a blank", async () => {
+    await openConversation({ part: "talk", key: "own-name" });
+    await pressText("Show the words");
+    const line = section()?.querySelector('[data-word="1"] [data-slot="tone-stroke"]');
+    expect(line && getComputedStyle(line).visibility).toBe("visible");
   });
 });
 

@@ -34,7 +34,7 @@ export interface SignInSheetProps {
   readonly db: StreetThaiDb;
   readonly clock: Clock;
   readonly onSignedIn: (session: LearnerSession, access: EntitlementRefreshResult) => void;
-  /** Takes the focus when the dialog of a desktop closes, instead of what opened it. */
+  /** Takes the focus when it closes. Safari does not focus a button that is tapped, so name it here. */
   readonly finalFocus?: RefObject<HTMLElement | null> | undefined;
 }
 
@@ -90,7 +90,7 @@ export function SignInSteps({ open, onOpenChange, reason, signIn, finalFocus }: 
 
   return (
     <BottomSheet open={open} onOpenChange={handleOpenChange}>
-      <BottomSheetContent>
+      <BottomSheetContent finalFocus={finalFocus}>
         {signIn.step === "email" ? (
           <EmailStep reason={reason} signIn={signIn} />
         ) : (

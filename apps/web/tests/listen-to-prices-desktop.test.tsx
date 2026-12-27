@@ -58,6 +58,25 @@ describe("in the list of Phrases", () => {
   });
 });
 
+test("the first sentence after the bare numbers says so beside Play, and nothing moves for it", async () => {
+  await open("/prices");
+  const line = page.getByText("Now the number is in a sentence.");
+  const tile = page.getByRole("button", { name: /^\d+ baht/ }).first();
+  const topOfTile = () => Math.round(boxOf(tile.element()).top);
+  await expect.element(page.getByText(/^1 of /)).toBeVisible();
+  await expect.element(line).not.toBeInTheDocument();
+  await userEvent.keyboard("1{Enter}");
+  await expect.element(page.getByText(/^2 of /)).toBeVisible();
+  await expect.element(line).toBeVisible();
+  const top = topOfTile();
+  await userEvent.keyboard("1");
+  await expect.element(line).not.toBeInTheDocument();
+  await userEvent.keyboard("{Enter}");
+  await expect.element(page.getByText(/^3 of /)).toBeVisible();
+  await expect.element(line).not.toBeInTheDocument();
+  expect(topOfTile()).toBe(top);
+});
+
 describe.each(["Escape", "the cross"])("%s", (way) => {
   test("leads back to Phrases, to the row in the list", async () => {
     const app = await open("/phrases");

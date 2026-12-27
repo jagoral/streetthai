@@ -29,7 +29,7 @@ export function PageLink({ card, focusReturn, onLeave }: PageLinkProps) {
         if (isPlainClick(event)) onLeave();
         opener.onClick(event);
       }}
-      className="group/way inline-flex h-9 shrink-0 items-center gap-1 rounded-full bg-card pr-3 pl-4.5 text-ui-md font-medium whitespace-nowrap text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 motion-reduce:active:scale-100"
+      className="group/way inline-flex h-9 shrink-0 items-center gap-1 rounded-full text-ui-md font-medium whitespace-nowrap text-muted-foreground underline-offset-4 transition-colors duration-120 ease-settle hover:text-foreground hover:underline"
     >
       {label}
       <Chevron direction="forward" className="size-4" />

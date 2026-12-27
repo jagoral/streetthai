@@ -41,6 +41,8 @@ export interface OldPhraseStageProps {
   audio: AudioPlayer;
   slower: SlowerStore;
   voice: Voice;
+  /** Whether the Learner has never chosen a polite word, so that Home asks for it. */
+  asksVoice: boolean;
   onVoiceChange: (voice: Voice) => void;
   /** Lets the Learner save the phrase here, as on its page. */
   saving: Saving;
@@ -57,7 +59,7 @@ export interface OldPhraseStageProps {
  * the way beside it leaves them. After the last one, Next leads to the new phrases.
  */
 export function OldPhraseStage(props: OldPhraseStageProps) {
-  const { old, content, clock, saving, voice, onVoiceChange } = props;
+  const { old, content, clock, saving, asksVoice, onVoiceChange } = props;
   const phrase = old.at === undefined ? undefined : old.phrases[old.at];
   const goesOn = useRef(false);
   return (
@@ -66,7 +68,7 @@ export function OldPhraseStage(props: OldPhraseStageProps) {
       data-ride-scroller=""
       className="flex h-dvh flex-col overflow-y-auto bg-background px-10 pt-5 pb-9 text-foreground snug:px-14 grand:px-22"
     >
-      <HomeHeader voice={voice} onVoiceChange={onVoiceChange} />
+      <HomeHeader asksVoice={asksVoice} onVoiceChange={onVoiceChange} />
       {phrase !== undefined && (
         <SavedProvider
           {...saving}
@@ -155,7 +157,7 @@ function OpenPhrase({
 
   return (
     <>
-      <div className="mt-[7.5vh] mb-5 flex shrink-0 items-center gap-4">
+      <div className="mt-[3vh] mb-5 flex shrink-0 items-center gap-4">
         {topic !== undefined && (
           <TopicPicture topic={topic.id} drawing="small" className="size-[56px] rounded-[16px]" />
         )}

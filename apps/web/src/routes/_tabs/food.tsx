@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useLayoutEffect } from "react";
-import { dishListName } from "../../features/food/dish-desktop.tsx";
+import { dishListName } from "../../features/food/dish-list-name.ts";
 import { FoodMenu, showFocusedDish } from "../../features/food/food-menu.tsx";
 import { pageTitle } from "../../lib/page-title.ts";
 

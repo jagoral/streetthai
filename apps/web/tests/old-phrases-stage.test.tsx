@@ -74,7 +74,11 @@ test("after the last new phrase the others stand there, and then Home stands at 
   const old = page.getByRole("button", { name: "Phrases from earlier days" });
   await expect.element(old).toBeVisible();
   await expect.element(page.getByRole("button", { name: "New phrases" })).toBeVisible();
-  expectNoHorizontalOverflow(page.getByRole("main").element());
+  const main = page.getByRole("main").element();
+  expect(main.scrollWidth).toBeLessThanOrEqual(main.clientWidth);
+  const row = document.querySelector('[aria-label="Player"]')?.parentElement;
+  if (!row) throw new Error("no row of buttons");
+  expectNoHorizontalOverflow(row);
   await userEvent.keyboard("{ArrowRight}");
   await expect.element(trail(1)).toBeInTheDocument();
   expect(isHidden()).toBe(true);

@@ -30,7 +30,7 @@ export const greetings: MapTopic = {
           id: "hello",
           meaning: "Hello!",
           intent: "The everyday polite hello, said to anyone at any time of day.",
-          hint: "Keep the line and the Word Meanings. Keep the tip in exactly these words: It works at any time of day. Men end a line with kráp, women with kâ. In a question, and after ná, kâ becomes ká. The first reply is only the same hello. The second is the hello and then chʉ̂ʉ à-rai, the question that the card 'What's your name?' teaches.",
+          hint: "Keep the line and the Word Meanings. Keep the tip in exactly these words: It works at any time of day. Men end a line with kráp, women with kâ. In a question, kâ becomes ká. The first reply is only the same hello. The second is the hello and then chʉ̂ʉ à-rai, the question that the card 'What's your name?' teaches.",
           sentence: "statement",
           to: "neighbour",
           verbs: [],
@@ -212,6 +212,18 @@ export const greetings: MapTopic = {
           replies: ["OK!", "Just have a look!"],
           localUse:
             'The Thai is built on "never mind", so it sounds kind and still clear. It works for touts, for more food and for leaving a shop.',
+        },
+        {
+          id: "yes-please",
+          meaning: "Yes, please.",
+          intent:
+            "Accept something that a vendor offers, such as ice. The partner of 'No, thank you.'.",
+          hint: "The line is the first reply of the card 'Do you want to try some?', word for word: ao alone. The first reply is dâai alone, as on the card 'Please say that again.'. The second is nîi alone, as on the card 'Can I have the menu, please?'. The tip, in exactly these words: Ao means take. Say it when somebody offers you something, such as ice. To confirm that something is right, say châi.",
+          sentence: "statement",
+          to: "vendor",
+          verbs: [],
+          warnings: [],
+          replies: ["Sure.", "Here you are."],
         },
         {
           id: "bottle-of-water",

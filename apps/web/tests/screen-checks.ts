@@ -181,6 +181,24 @@ export async function settle(element: Element): Promise<void> {
   await expect.poll(isMoving, { interval: 4 }).toBe(false);
 }
 
+/**
+ * Presses a button without the wait of a real click, which stands still for some frames first. For a test that
+ * measures the same page dozens of times. As a real click does, it fails on a button that something covers.
+ */
+export async function pressButton(button: Locator): Promise<void> {
+  await expect.element(button).toBeEnabled();
+  const element = button.element();
+  if (!(element instanceof HTMLElement)) throw new Error("only a button can be pressed");
+  element.scrollIntoView({ block: "nearest" });
+  const isOnTop = () => {
+    const { left, top, width, height } = element.getBoundingClientRect();
+    return element.contains(document.elementFromPoint(left + width / 2, top + height / 2));
+  };
+  await expect.poll(isOnTop, { interval: 4, message: "something covers the button" }).toBe(true);
+  element.focus();
+  element.click();
+}
+
 export function focusIsInside(): boolean {
   return document.activeElement?.closest('[role="dialog"]') instanceof Element;
 }

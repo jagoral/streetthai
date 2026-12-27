@@ -73,18 +73,18 @@ const largestTopicPage: Readonly<Record<PhraseAccess, number>> = {
 };
 
 /**
- * The most code that a page may ask for before it can be used, compressed, in bytes: up to 2% over the
+ * The most code that a page may ask for before it can be used, compressed, in bytes: 12 kB over the
  * builds of 26 December 2026. On a line of 1.6 Mbit/s each 20 kB take 0.1 s. Code that a page
  * needs only later belongs in a dynamic import, which this does not count.
  */
 const mostCodeBeforeUse = {
-  "/": 334_000,
-  phrases: 337_500,
-  "phrases/hello": 370_000,
-  "topics/greetings": 339_000,
-  food: 350_000,
-  prices: 362_500,
-  answers: 366_000,
+  "/": 286_000,
+  phrases: 290_500,
+  "phrases/hello": 353_500,
+  "topics/greetings": 292_000,
+  food: 250_500,
+  prices: 346_000,
+  answers: 349_500,
 } as const;
 
 /** What a red run says. The list of all phrases is part of this code, so a content PR can be the one. */

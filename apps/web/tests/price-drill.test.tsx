@@ -37,6 +37,11 @@ test("the first price waits silently, dim, and gives nothing about the answer aw
   const main = page.getByRole("main").element();
   expect(main.querySelector('[lang="th"], [data-tone]')).toBeNull();
   expect(tileStates()).toEqual(["dim", "dim", "dim", "dim"]);
+  for (const tile of tiles())
+    expect(
+      Number(getComputedStyle(tile).opacity),
+      "a waiting amount can be read",
+    ).toBeGreaterThanOrEqual(0.65);
   await page.getByRole("button", { name: "20 baht" }).click({ force: true });
   await expect.element(heading(question)).toBeVisible();
 
@@ -194,6 +199,45 @@ test("a clean run says all were heard right, and a double tap on the last Next s
   await page.getByRole("button", { name: "20 baht" }).click();
   await page.getByRole("button", { name: "Next" }).dblClick();
   await expect.element(heading("All 1 heard right")).toBeVisible();
+});
+
+test("closing after an answer shows the result so far, and the run goes on with the next price", async () => {
+  const items = prices.slice(0, 4);
+  const { audio } = mountDrill({ items });
+  await expect.element(close()).toBeVisible();
+  await hear(audio, "female");
+  await page.getByRole("button", { name: "50 baht" }).click();
+  await close().click();
+  await expect.element(heading("0 of 1 heard right")).toHaveFocus();
+  await expect.element(page.getByRole("heading", { name: "One to hear again" })).toBeVisible();
+  await expect
+    .element(page.getByRole("link", { name: "Done" }))
+    .toHaveAttribute("href", "/phrases");
+  await expect.element(page.getByRole("button", { name: /^Try/ })).not.toBeInTheDocument();
+
+  await page.getByRole("button", { name: "Go on with price 2" }).click();
+  await expect.element(page.getByText("2 of 4")).toBeVisible();
+  await expect.element(heading(question)).toBeVisible();
+});
+
+test("a run that was closed early goes on where it was after Done", async () => {
+  const memory = createStageMemory();
+  const { audio } = mountDrill({ items: prices.slice(0, 4), memory });
+  await hear(audio, "female");
+  await page.getByRole("button", { name: "20 baht" }).click();
+  await close().click();
+  await expect.element(heading("All 1 heard right")).toBeVisible();
+  await page.getByRole("link", { name: "Done" }).click();
+  await expect.element(page.getByText("Phrases")).toBeVisible();
+  mountDrill({ items: prices.slice(0, 4), memory });
+  await expect.element(page.getByText("1 of 4")).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "Next" })).toBeVisible();
+});
+
+test("before the first answer the cross leaves at once", async () => {
+  mountDrill();
+  await close().click();
+  await expect.element(page.getByText("Phrases")).toBeVisible();
 });
 
 test("without a playable price the screen says so and can be closed", async () => {
@@ -357,6 +401,10 @@ function mountDrill({
 
 function heading(name: string) {
   return page.getByRole("heading", { level: 1, name, exact: true });
+}
+
+function close() {
+  return page.getByRole("link", { name: "Close" });
 }
 
 function play(voice: "male" | "female") {

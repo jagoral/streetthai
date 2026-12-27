@@ -126,7 +126,14 @@
       const [a, b, c] = [
         ["hello", "my-name-sam", "whats-your-name", "and-you", "thank-you"],
         ["sorry", "no-worries", "dont-understand", "speak-slowly", "say-that-again"],
-        ["how-much", "have-this-one", "no-thank-you", "bottle-of-water", "check-bill"],
+        [
+          "how-much",
+          "have-this-one",
+          "no-thank-you",
+          "yes-please",
+          "bottle-of-water",
+          "check-bill",
+        ],
       ];
       const daysAgo = (n) => {
         const t = new Date();
@@ -148,7 +155,7 @@
         },
       };
       const evening = {
-        opened: [...a, ...b, ...c.slice(0, 4)],
+        opened: [...a, ...b, ...c.slice(0, 5)],
         days: {
           last: daysAgo(0),
           before: daysAgo(1),
@@ -157,7 +164,7 @@
             ...met(a.slice(4), 2, 2),
             ...met(b, 1, 2),
             ...met(c.slice(0, 2), 1, 1),
-            ...met(c.slice(2, 4), 1, 0),
+            ...met(c.slice(2, 5), 1, 0),
           ],
           offer: {
             day: daysAgo(0),

@@ -64,6 +64,15 @@ test("a page without its styles loads again once, and the sentence can be read w
   expect(box?.width).toBeLessThanOrEqual(390 - 24);
 });
 
+test("styles that failed before the page could listen for it are noticed too", async ({ page }) => {
+  await page.addInitScript(() => {
+    addEventListener("error", (event) => event.stopImmediatePropagation(), true);
+  });
+  const pages = await openWithout(page, styles, { pages: 99, isAppHeld: true });
+  await expect(alert(page)).toBeVisible();
+  expect(pages()).toBe(2);
+});
+
 test("styles that come late, as on a slow line, bring no reload and no sentence", async ({
   page,
 }) => {
@@ -116,6 +125,29 @@ test("a tap on Play before the app runs brings one line, which goes when Play wo
   );
   await play.click();
   await plays;
+});
+
+test("a tap on More before the app runs opens its window as soon as the app runs", async ({
+  page,
+}) => {
+  const app = Promise.withResolvers<void>();
+  await page.route(/\/assets\/[^/]+\.js$/, async (route) => {
+    await app.promise;
+    await route.fallback();
+  });
+  await page.goto("/phrases/hello", { waitUntil: "commit" });
+  const more = page.getByRole("button", { name: "More", exact: true });
+  const sheet = page.getByRole("dialog", { name: "More" });
+  await more.click();
+  await expect(page.locator("html")).not.toHaveAttribute("data-hydrated", "true");
+  app.resolve();
+  await expect(sheet).toBeVisible();
+  await sheet.getByRole("button", { name: "Close" }).click();
+  await expect(sheet).toBeHidden();
+  await expect(more).toBeFocused();
+  await page.getByRole("link", { name: "Next phrase" }).click();
+  await expect(page).toHaveURL("/phrases/my-name-sam");
+  await expect(sheet).toBeHidden();
 });
 
 test.describe("with the app stored on the phone", () => {

@@ -2,6 +2,8 @@ import { describe, expect, test } from "vitest";
 import {
   fitLine,
   fitLineBySentence,
+  lineWordGap,
+  placeMeanings,
   stageWindows,
   toneStrokePoint,
   widthWithMeanings,
@@ -32,6 +34,17 @@ describe("a word under which a meaning stands", () => {
     expect(moved[3]).toBe(214);
   });
 
+  test("takes a second row for wide meanings only where the line may break for them", () => {
+    const meanings = { widths: wide.map((width) => width * 2), gap: 14, height: 32 };
+    const options = { ...stage, syllables: scan, smallest: 20, meanings };
+    expect(fitLine(options).rows).toHaveLength(1);
+    expect(fitLine({ ...options, breaksForMeanings: true }).rows).toHaveLength(2);
+    const fitting = { ...meanings, widths: short };
+    expect(fitLine({ ...options, meanings: fitting, breaksForMeanings: true }).rows).toHaveLength(
+      1,
+    );
+  });
+
   test("makes all words of the line smaller when the line would be too long", () => {
     const without = fitLine({ ...stage, syllables: scan });
     const meanings = { widths: wide, gap: 14, height: 32 };
@@ -39,9 +52,10 @@ describe("a word under which a meaning stands", () => {
     const word = small.rows[0]?.size.word ?? 0;
     expect(small.rows).toHaveLength(1);
     expect(word).toBeLessThan(without.rows[0]?.size.word ?? 0);
-    expect(widthWithMeanings(scan, word, meanings)).toBeLessThanOrEqual(stage.width);
+    expect(small.rows[0]?.places?.width).toBeLessThanOrEqual(stage.width);
     const fitting = { ...meanings, widths: short };
-    expect(fitLine({ ...stage, syllables: scan, meanings: fitting }).rows).toEqual(without.rows);
+    const same = fitLine({ ...stage, syllables: scan, meanings: fitting });
+    expect(same.rows).toMatchObject(without.rows);
   });
 
   test("counts its height in a low window", () => {
@@ -59,6 +73,38 @@ describe("a word under which a meaning stands", () => {
     const ends = ({ rows }: typeof small) => rows.map(({ to }) => to);
     expect(ends(small)).toEqual(ends(without));
     expect(small.height).toBeLessThanOrEqual(options.room);
+  });
+});
+
+describe("the places of the meanings in a row", () => {
+  const below = { widths: [30, 90, 26, 200, 72], gap: 14 };
+  const roomy = widthWithMeanings(scan, 50, below);
+
+  test("start with the words while the row has the width for it", () => {
+    const { advances, lefts, width } = placeMeanings(scan, 50, below, roomy);
+    expect(advances).toEqual(wordAdvances(scan, 50, below));
+    expect(lefts.every((left) => left >= 0)).toBe(true);
+    expect(width).toBe(roomy);
+  });
+
+  test("use the free space beside their neighbours in a narrower row, and stay apart and under their words", () => {
+    const { advances, lefts, width } = placeMeanings(scan, 50, below, roomy - 1);
+    expect(width).toBeLessThan(roomy);
+    expect(lefts.some((left) => left < 0)).toBe(true);
+    const usual = wordAdvances(scan, 50, { widths: [], gap: 0 });
+    let x = 0;
+    let free = 0;
+    for (const [index, text] of below.widths.entries()) {
+      const isLast = index === below.widths.length - 1;
+      const box = (usual[index] ?? 0) - (isLast ? 0 : lineWordGap * 50);
+      const left = lefts[index] ?? 0;
+      expect(x + left).toBeGreaterThanOrEqual(free - 0.001);
+      expect(Math.min(left + text, box) - Math.max(left, 0)).toBeCloseTo(Math.min(text, box));
+      expect(x + left + text).toBeLessThanOrEqual(width + 0.001);
+      free = x + left + text + below.gap;
+      x += advances[index] ?? 0;
+      expect(advances[index]).toBeGreaterThanOrEqual((usual[index] ?? 0) - 0.001);
+    }
   });
 });
 

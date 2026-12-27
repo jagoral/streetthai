@@ -1,4 +1,4 @@
-import { voices, type Dish, type Voice } from "@streetthai/content";
+import { voices, type Dish, type OrderChange, type Voice } from "@streetthai/content";
 import { Link, linkOptions, useNavigate } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -20,16 +20,25 @@ import { useStageWindow, type StageWindow } from "../../stage/stage-window.ts";
 import { ThaiWindow, thaiRowSize } from "../../stage/thai-window.tsx";
 import { StageClipError } from "../phrases/phrase-stage.tsx";
 import { dishGroups, inMenuOrder, kindTitles } from "./dish-groups.ts";
+import { dishListName } from "./dish-list-name.ts";
 import { DishPlate } from "./dish-plate.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import { notEverything, whatTheLinesAre } from "./dish-words.ts";
+import { NotEverything } from "./not-everything.tsx";
 import { orderParts } from "./order-parts.ts";
 import { OrderWords } from "./order-words.tsx";
+import { OrderChanges, SaidAfter } from "./order-changes.tsx";
+import { adviceFor, TasteAdvice, TasteLine } from "./taste-line.tsx";
+import { playWith } from "./show-the-vendor.tsx";
+import { useDishOrder, type DishOrder } from "./use-dish-order.ts";
+import { useSpokenLines } from "./use-spoken-lines.ts";
 import { WhoSaysWhich } from "./who-says-which.tsx";
 
 export interface DishDesktopProps {
   dishes: readonly Dish[];
   dish: Dish;
+  /** What the Learner can ask for after the order. */
+  changes?: readonly OrderChange[];
   audio: AudioPlayer;
   slower: SlowerStore;
   voice: Voice;
@@ -41,9 +50,6 @@ export interface DishDesktopProps {
   /** Hears that the way back is taken. */
   onBack?: () => void;
 }
-
-/** What the scroll and the open dish of the menu are remembered under. */
-export const dishListName = "Food";
 
 /**
  * An open dish on a desktop: left the dish on its tablecloth over the other dishes of its kind, right the
@@ -209,53 +215,94 @@ function SameKind({ dishes, dish, search, memory }: SameKindProps) {
 type OrderProps = Omit<DishDesktopProps, "dishes" | "search" | "onBack">;
 
 /** What the learner says, as large as the window allows, the same in Thai for the vendor, and Play. */
-function Order({ dish, audio, slower, voice, onVoiceChange, memory, motion }: OrderProps) {
+function Order({
+  dish,
+  changes = noChanges,
+  audio,
+  slower,
+  voice,
+  onVoiceChange,
+  memory,
+  motion,
+}: OrderProps) {
   const window = useStageWindow();
-  const isSlower = useSlower(slower);
-  const sentence = dish.sentences[voice];
+  const playbackRate = useSlower(slower) ? slowerRate : 1;
+  const said = useDishOrder(dish, changes, voice);
+  const { order, after } = said;
+  const change = said.chosen.at(-1);
+  const sentence = after.at(-1) ?? order;
   const url = sentence.clip?.url;
   const [startUrl, setStartUrl] = useState(() => (memory.takePlay(dish.slug) ? url : undefined));
   const playback = useClipPlayback({
     audio,
     url,
     autoPlay: url !== undefined && url === startUrl,
-    playbackRate: isSlower ? slowerRate : 1,
+    playbackRate,
   });
+  const spokenLines = useSpokenLines({ audio, urls: said.urls, playbackRate });
   const ride = useBallRide({ playback, line: sentence, motion, carry: audio });
   useStageKeys({ " ": url === undefined ? undefined : playback.toggle });
   const note = sentence.clip?.source === "preview" ? "AI voice" : undefined;
+  const advice = adviceFor(dish.slug);
+  const hasMore = changes.length > 0 || advice.length > 0;
 
   return (
     <div
       data-ride-scroller=""
-      className="flex min-w-0 flex-1 flex-col overflow-y-auto px-10 pt-5 pb-4 max-snug:pt-3 snug:px-14 tall:pt-8 tall:pb-6 grand:px-20 grand:pt-12"
+      className="flex min-w-0 flex-1 flex-col overflow-y-auto px-10 pt-3 pb-3 snug:px-14 tall:pt-8 tall:pb-6 grand:px-20 grand:pt-12"
     >
-      <h1 className="text-[2.75rem] leading-12 max-snug:text-[2.375rem] max-snug:leading-10 font-medium tracking-[-0.03em] text-balance wrap-anywhere tall:text-[3.75rem] tall:leading-16 grand:text-[5.5rem] grand:leading-23">
+      <h1 className="text-[2.25rem] leading-9 font-medium tracking-[-0.03em] text-balance wrap-anywhere tall:text-[3.75rem] tall:leading-16 grand:text-[5.5rem] grand:leading-23">
         {dish.name}
       </h1>
-      <p className="pt-1 text-ui-lead-lg text-pretty tall:pt-2 tall:text-[1.3125rem] tall:leading-7.25 grand:text-[1.6875rem] grand:leading-9">
-        {dish.description}
-      </p>
+      <div className="flex flex-wrap gap-x-5 pt-1 text-ui-lead-lg tall:block tall:pt-2 tall:text-[1.3125rem] tall:leading-7.25 grand:text-[1.6875rem] grand:leading-9">
+        <p className="text-pretty">{dish.description}</p>
+        <TasteLine slug={dish.slug} className="tall:pt-1.5" />
+      </div>
       {dish.note !== undefined && (
         <p className="pt-2 text-ui-md text-pretty grand:text-[1.1875rem] grand:leading-6.75">
           {dish.note}
         </p>
       )}
-      <p className="pt-2 text-ui-md text-pretty tall:pt-3 grand:text-[1.1875rem] grand:leading-6.75">
-        {notEverything}
-      </p>
-      <div className="flex flex-1 shrink-0 flex-col justify-center py-3 tall:py-6">
-        <div className="flex flex-wrap justify-between gap-x-4 pb-1 text-ui-sm text-muted-foreground tall:pb-2 grand:text-ui-md">
-          <p>{whatTheLinesAre}</p>
+      <div className="flex flex-1 shrink-0 flex-col justify-center py-0.5 tall:py-3">
+        <div className="flex flex-wrap justify-between gap-x-4 text-ui-sm text-muted-foreground tall:pb-2 grand:text-ui-md">
+          {change === undefined ? (
+            <p>{whatTheLinesAre}</p>
+          ) : (
+            <SaidAfter first={[order, ...after.slice(0, -1)]} change={change} />
+          )}
           {note !== undefined && <p>{note}</p>}
         </div>
         <OrderWords
           sentence={sentence}
-          largest={largestWord(window)}
+          isOneRow={after.length > 0}
+          largest={
+            largestWord(window) - (hasMore ? moreHeight : 0) - (after.length > 1 ? longFirst : 0)
+          }
           ride={url === undefined ? undefined : ride}
         />
+        {hasMore && (
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 pt-1.5 tall:gap-y-2 tall:pt-3">
+            <OrderChanges
+              changes={changes}
+              chosen={said.chosen}
+              onToggle={(id) => {
+                setStartUrl(undefined);
+                said.toggle(id);
+              }}
+            />
+            <TasteAdvice
+              sentences={advice}
+              className="min-w-0 flex-1 basis-64 text-ui-md grand:text-ui-lead-lg"
+            />
+          </div>
+        )}
       </div>
-      <ForTheVendor dish={dish} voice={voice} playback={playback} note={note} />
+      <ForTheVendor
+        dish={dish}
+        said={said}
+        playback={after.length === 0 ? playback : spokenLines}
+        note={note}
+      />
       <div className="flex shrink-0 flex-wrap items-center gap-4 pt-2.5 max-snug:gap-2 max-roomy:[&_kbd]:hidden tall:pt-4.5">
         <StagePlayer
           play={
@@ -269,7 +316,7 @@ function Order({ dish, audio, slower, voice, onVoiceChange, memory, motion }: Or
             )
           }
         >
-          <StageSlower slower={isSlower} onSlowerChange={slower.set} />
+          <StageSlower slower={playbackRate !== 1} onSlowerChange={slower.set} />
         </StagePlayer>
         <div className="-mr-2 ml-auto flex items-center gap-2.5">
           <WhoSaysWhich className="w-36 text-right text-ui-sm text-balance text-muted-foreground max-[1279px]:hidden grand:w-44 grand:text-ui-md" />
@@ -286,15 +333,25 @@ function Order({ dish, audio, slower, voice, onVoiceChange, memory, motion }: Or
         </div>
       </div>
       <StageClipError playback={playback} />
+      <NotEverything className="shrink-0 pt-2 tall:pt-4 grand:text-ui-md" />
     </div>
   );
 }
 
 const politeLabel = "Polite word";
+const noChanges: readonly OrderChange[] = [];
+/** How much smaller the words are, in frame px, where changes or advice stand under them. */
+const moreHeight = 14;
+/** How much smaller they are, in frame px, where the order and a change before them stand over them. */
+const longFirst = 4;
+/** Under this height, in frame px, the words are smaller by `lowHeight`, so that Play stays in sight. */
+const lowWindow = 780;
+const lowHeight = 5;
 
 function largestWord({ width, height }: StageWindow): number {
   if (width >= 1800 && height >= 900) return 88;
-  return Math.min(66, Math.round(height * 0.069), Math.round(width * 0.042));
+  const low = height < lowWindow ? lowHeight : 0;
+  return Math.min(66, Math.round(height * 0.069) - low, Math.round(width * 0.042));
 }
 
 /** The size of the Thai beside "Show the vendor", in frame px, in one row where the window allows it. */
@@ -308,28 +365,35 @@ const railWidth = 96;
 
 interface ForTheVendorProps {
   readonly dish: Dish;
-  readonly voice: Voice;
+  readonly said: DishOrder;
   readonly playback: ClipPlayback;
   readonly note: string | undefined;
 }
 
 /** The order as the vendor reads it. The whole card fills the window with it. */
-function ForTheVendor({ dish, voice, playback, note }: ForTheVendorProps) {
+function ForTheVendor({ dish, said: { order, after, chosen }, playback, note }: ForTheVendorProps) {
   const voiced = useVoiced();
   const shown = useShownInHistory("vendor");
   const window = useStageWindow();
-  const sentence = dish.sentences[voice];
+  const lines = [order.thai, ...after.map(({ thai }) => thai)];
+  const together = after.map(({ thai }) => thai).join("  ");
+  const longest = together.length > order.thai.length ? together : order.thai;
   return (
     <ThaiWindow
       {...shown}
       label="In Thai (for the vendor)"
-      thai={sentence.thai}
-      rows={orderParts(sentence).thaiRows}
+      thai={lines.join(" ")}
+      rows={after.length === 0 ? orderParts(order).thaiRows : lines}
       nameLabel="Your order (for you)"
-      name={dish.name}
+      name={
+        chosen.length === 0
+          ? dish.name
+          : `${dish.name}. ${chosen.map(({ meaning }) => meaning).join(" ")}`
+      }
       detail={dish.description}
       remark={notEverything}
-      playback={sentence.clip && playback}
+      playback={order.clip && playback}
+      {...(after.length > 0 && { playLabel: playWith(after.length) })}
       note={note}
       trigger={
         <button
@@ -341,9 +405,16 @@ function ForTheVendor({ dish, voice, playback, note }: ForTheVendorProps) {
             {...voiced}
             lang="th"
             className="min-w-0 flex-1 basis-40 font-thai leading-[1.7] wrap-anywhere"
-            style={{ fontSize: `${vendorSize(sentence.thai, window) / 16}rem` }}
+            style={{ fontSize: `${vendorSize(longest, window) / 16}rem` }}
           >
-            {sentence.thai}
+            {order.thai}
+            {after.length > 0 && (
+              <span className="flex flex-wrap gap-x-4">
+                {after.map(({ thai }) => (
+                  <span key={thai}>{thai}</span>
+                ))}
+              </span>
+            )}
           </span>
           <span className="flex shrink-0 items-center gap-2 text-ui-md font-medium">
             Show the vendor

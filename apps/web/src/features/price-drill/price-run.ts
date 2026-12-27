@@ -1,6 +1,7 @@
 import type { PriceItem, VendorLine, Voice } from "@streetthai/content";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import type { Random } from "../../lib/shuffled.ts";
+import { noteRunEnd, type DrillPrice } from "./bare-numbers.ts";
 import { askedAnew, priceQuestions, type PriceQuestion } from "./price-questions.ts";
 
 /** Prices asked one after another. */
@@ -23,7 +24,7 @@ export interface MissedPrice {
   readonly picked: number;
 }
 
-export function startRun(prices: readonly PriceItem[], voice: Voice, random: Random): PriceRun {
+export function startRun(prices: readonly DrillPrice[], voice: Voice, random: Random): PriceRun {
   return { questions: priceQuestions(prices, voice, random), voice, index: 0, picks: [] };
 }
 
@@ -44,6 +45,12 @@ export function missedPrices({ questions, picks }: PriceRound): readonly MissedP
   });
 }
 
+/** The run as far as it was answered, for the result of a Learner who stops before its end. */
+export function answeredRun(run: PriceRun): PriceRun {
+  const { length } = run.picks;
+  return { ...run, questions: run.questions.slice(0, length), index: length };
+}
+
 /** Asks only the missed prices again, in the other voice, in another order and beside other amounts. */
 export function retryRun(run: PriceRun, prices: readonly PriceItem[], random: Random): PriceRun {
   const missed = missedPrices(run).map(({ question }) => question);
@@ -55,10 +62,22 @@ export function retryRun(run: PriceRun, prices: readonly PriceItem[], random: Ra
   };
 }
 
+/**
+ * Whether closing shows a result first: some prices of the round were answered, and some were not. After the
+ * last answer the round ends by itself.
+ */
+export function canStop({ questions, picks }: PriceRound): boolean {
+  return picks.length > 0 && picks.length < questions.length;
+}
+
 /** Keeps an unfinished run for this visit. A finished one is forgotten, so the next starts at 1. */
 export function keepRun(memory: StageMemory, run: PriceRun): void {
-  if (run.index < run.questions.length) keptRuns.set(memory, run);
-  else keptRuns.delete(memory);
+  if (run.index < run.questions.length) {
+    keptRuns.set(memory, run);
+    return;
+  }
+  keptRuns.delete(memory);
+  noteRunEnd(memory, missedPrices(run));
 }
 
 export function keptRun(memory: StageMemory): PriceRun | undefined {

@@ -1,28 +1,29 @@
-import { voices, type Dish, type Voice } from "@streetthai/content";
+import type { Dish, OrderChange, OrderChangeId, Voice } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
+import { Fragment, useRef } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
-import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
-import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
-import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
-import { StageChoice, StageSlower } from "../../stage/stage-controls.tsx";
-import { useStageWindow } from "../../stage/stage-window.ts";
+import { politeOptions, StageChoice } from "../../stage/stage-controls.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
-import { DishPlate } from "./dish-plate.tsx";
-import { notEverything, whatTheLinesAre } from "./dish-words.ts";
-import { OrderWords } from "./order-words.tsx";
-import { ShowTheVendor } from "./show-the-vendor.tsx";
-import { WhoSaysWhich } from "./who-says-which.tsx";
+import { goToLesson, LearnSection, useIsInLesson } from "./learn-section.tsx";
+import { LivingPlate } from "./living-plate.tsx";
+import { NotEverything } from "./not-everything.tsx";
+import { ShowTheVendor, wayOnClassName } from "./show-the-vendor.tsx";
+import { adviceFor, TasteLine } from "./taste-line.tsx";
+import { useDishOrder } from "./use-dish-order.ts";
+import { useSpokenLines } from "./use-spoken-lines.ts";
 
 export interface DishScreenProps {
   dish: Dish;
+  /** What the Learner can ask for after the order. */
+  changes?: readonly OrderChange[];
   audio: AudioPlayer;
   slower: SlowerStore;
   voice: Voice;
@@ -35,14 +36,15 @@ export interface DishScreenProps {
 }
 
 /**
- * The core dish page, a pushed screen: the picture and the name of the dish with what it is, the order as tone syllables, the polite word
- * choice (kráp or kâ), which is saved for the whole app, Slower, and at the bottom Show the vendor, the main
- * button, with a quiet Play beside it, whose ball rides the strokes.
- * Each polite word has its own stored sentence and clip; the page never splices a particle onto a
- * shared stem. The Thai script is only in Show the vendor.
+ * The dish page on a phone, a pushed screen. The plate is the order: a button under it adds what somebody asks
+ * for, and the plate shows it. Below stand what the dish is and is like and the note, one scroll further the
+ * lesson, and at the end the small line on allergies. At the bottom always Show the vendor, the main button, and
+ * until the lesson is in sight a way to it. The polite word is saved for the whole app, and each one has its own
+ * stored sentence and clip.
  */
 export function DishScreen({
   dish,
+  changes = noChanges,
   audio,
   slower,
   voice,
@@ -52,121 +54,171 @@ export function DishScreen({
   onBack,
 }: DishScreenProps) {
   const back = dishWayBack(search);
-  const sentence = dish.sentences[voice];
-  const isSlower = useSlower(slower);
-  const playback = useClipPlayback({
-    audio,
-    url: sentence.clip?.url,
-    playbackRate: isSlower ? slowerRate : 1,
-  });
-  const ride = useBallRide({ playback, line: sentence, motion, carry: audio });
-  const { height } = useStageWindow();
+  const { chosen, toggle, order, urls } = useDishOrder(dish, changes, voice);
+  const playbackRate = useSlower(slower) ? slowerRate : 1;
+  const spoken = useSpokenLines({ audio, urls, playbackRate });
+  const running = useRef<(() => void) | undefined>(undefined);
+  const isInLesson = useIsInLesson();
+  const open = changes.filter((change) => !chosen.includes(change));
 
   return (
     <ScreenFrame
       slot="dish-page"
-      headerClassName="relative z-1 px-3 text-[#112d4e]"
+      headerClassName="dish-cloth block pr-0 pl-0"
       header={
-        <Link
-          {...back.link}
-          onClick={(event) => {
-            if (isPlainClick(event)) onBack?.();
-          }}
-          aria-label={`Back to ${back.name}`}
-          className={cn(iconButtonClassName, "outline-[#112d4e]")}
+        <div
+          data-kind={dish.kind}
+          data-cloth={dish.slug}
+          className="tablecloth @container flex flex-col items-center rounded-b-4xl pt-2 pb-3 compact:pt-1.5 short:pb-2"
         >
-          <Chevron direction="back" className="size-5.5" />
-        </Link>
+          <div className="flex w-full flex-wrap items-center gap-y-1 pr-2.5 pl-1">
+            <Link
+              {...back.link}
+              onClick={(event) => {
+                if (isPlainClick(event)) onBack?.();
+              }}
+              aria-label={`Back to ${back.name}`}
+              className={cn(iconButtonClassName, "text-[#112d4e] outline-[#112d4e]")}
+            >
+              <Chevron direction="back" className="size-5.5" />
+            </Link>
+            <div className="min-w-0 flex-1 @max-[18rem]:order-last @max-[18rem]:basis-full @max-[18rem]:px-2.5">
+              <h1
+                tabIndex={-1}
+                className={cn(
+                  "text-[1.5rem] leading-7 font-medium tracking-[-0.02em] text-balance wrap-anywhere outline-none transition-[translate] duration-200 ease-settle compact:text-[1.375rem] short:text-[1.25rem] motion-reduce:transition-none",
+                  chosen.length === 0 && "@min-[18rem]:translate-y-2.5",
+                )}
+              >
+                {dish.name}
+              </h1>
+              <p
+                aria-live="polite"
+                data-slot="added"
+                className="min-h-5 text-ui-md leading-5 font-medium compact:text-ui-sm compact:leading-5 compact:tracking-[-0.01em]"
+              >
+                {chosen.map(({ id, name }, index) => (
+                  <Fragment key={id}>
+                    <span className="added-word inline-block">
+                      {name.charAt(0).toLowerCase() + name.slice(1)}
+                      {index < chosen.length - 1 && ","}
+                    </span>{" "}
+                  </Fragment>
+                ))}
+              </p>
+            </div>
+            <div className="polite-on-cloth @container ml-auto w-28 shrink-0 self-start rounded-full">
+              <StageChoice
+                label="Your polite word"
+                options={politeOptions}
+                chosen={voice}
+                onChoose={onVoiceChange}
+                sound
+              />
+            </div>
+          </div>
+          <LivingPlate dish={dish} chosen={chosen} className="dish-plate-phone" />
+          <AddToOrder changes={changes} chosen={chosen} onToggle={toggle} />
+        </div>
       }
-      footerClassName="bg-background pt-3.5 pb-[max(34px,env(safe-area-inset-bottom,0px))] compact:pt-2.5 compact:pb-[max(16px,env(safe-area-inset-bottom,0px))] short:pt-1.5 short:pb-[max(10px,env(safe-area-inset-bottom,0px))]"
+      footerClassName="bg-background before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-4 before:bg-linear-to-t before:from-background before:to-transparent pt-2 pb-[max(20px,env(safe-area-inset-bottom,0px))] compact:pb-[max(12px,env(safe-area-inset-bottom,0px))] short:pt-1.5 short:pb-[max(8px,env(safe-area-inset-bottom,0px))]"
       footer={
         <div className="@container mx-auto max-w-[390px]">
-          <div className="flex flex-col gap-3 px-3 @min-[320px]:px-6">
-            <ClipError playback={playback} />
-            <div className="flex items-center gap-2 @min-[320px]:gap-3">
-              <ShowTheVendor
-                name={dish.name}
-                description={dish.description}
-                sentence={sentence}
-                playback={playback}
-              />
-              {sentence.clip && (
-                <PlayButton
-                  playback={playback}
-                  label="Play your order"
-                  ride={ride}
-                  size="compact"
-                  quiet
-                />
-              )}
-            </div>
+          <div className="flex flex-wrap gap-2.5 px-3 @min-[320px]:px-4">
+            <ShowTheVendor
+              dish={dish}
+              order={order}
+              chosen={chosen}
+              voice={voice}
+              onVoiceChange={onVoiceChange}
+              playback={spoken}
+              onOpen={() => {
+                running.current?.();
+                running.current = undefined;
+              }}
+            />
+            {!isInLesson && (
+              <button
+                type="button"
+                onClick={goToLesson}
+                className={cn(
+                  wayOnClassName,
+                  "border-2 border-primary bg-card text-card-foreground @max-[17rem]:hidden",
+                )}
+              >
+                Say it yourself
+              </button>
+            )}
           </div>
         </div>
       }
     >
-      <div className="dish-body flex flex-1 flex-col px-6 short:px-4">
-        <div data-kind={dish.kind} className="dish-head rounded-b-4xl -mx-6 -mt-13 short:-mx-4">
-          <div
-            data-kind={dish.kind}
-            data-cloth={dish.slug}
-            className="tablecloth dish-band rounded-b-4xl"
-          >
-            <DishPlate dish={dish} className="dish-plate-phone" />
-          </div>
-          <h1
-            tabIndex={-1}
-            className="dish-title px-6 text-[2rem] leading-[1.1875] font-medium tracking-[-0.025em] text-balance wrap-anywhere outline-none short:px-4"
-          >
-            {dish.name}
-          </h1>
-        </div>
-        <p
-          data-slot="dish-description"
-          className="pt-0.5 text-ui-lead text-pretty wrap-anywhere compact:text-ui-md"
-        >
+      <div className="dish-body flex flex-1 flex-col px-6 pt-3 max-[359px]:px-4 compact:pt-2">
+        <p data-slot="dish-description" className="text-ui-md text-pretty">
           {dish.description}
         </p>
-        {dish.note !== undefined && (
-          <p className="pt-2 text-ui-md text-pretty compact:pt-1 short:order-1 short:pb-3">
-            {dish.note}
-          </p>
-        )}
-        <p className="pt-2 text-ui-md text-pretty compact:pt-1">{notEverything}</p>
-        <div className="flex flex-1 flex-col justify-center py-1.5 short:pt-1">
-          <p className="pb-1 text-ui-sm text-muted-foreground [@media(height<50rem)]:hidden">
-            {whatTheLinesAre}
-          </p>
-          <OrderWords
-            sentence={sentence}
-            largest={largestWord(height)}
-            ride={sentence.clip === undefined ? undefined : ride}
-          />
-        </div>
-        <div className="@container flex flex-col gap-2 pb-1 short:order-2">
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-            <StageChoice
-              label="Your polite word"
-              options={voices.map((value) => ({ value, text: dish.sentences[value].particle }))}
-              chosen={voice}
-              onChoose={onVoiceChange}
-              sound
-            />
-            {sentence.clip !== undefined && (
-              <StageSlower slower={isSlower} onSlowerChange={slower.set} />
-            )}
-          </div>
-          <WhoSaysWhich className="text-ui-md text-pretty" />
-          <p className="text-ui-md text-pretty [@media(height>=50rem)]:hidden">{whatTheLinesAre}</p>
-          {sentence.clip?.source === "preview" && (
-            <p className="text-ui-sm text-muted-foreground">AI voice</p>
-          )}
-        </div>
+        <TasteLine slug={dish.slug} className="text-ui-md" />
+        {dish.note !== undefined && <p className="pt-1 text-ui-md text-pretty">{dish.note}</p>}
+        <LearnSection
+          dish={dish}
+          changes={[...chosen, ...open]}
+          voice={voice}
+          onVoiceChange={onVoiceChange}
+          slower={slower}
+          audio={audio}
+          running={running}
+          motion={motion}
+          advice={adviceFor(dish.slug)}
+        />
+        <NotEverything className="border-t border-border pt-4 pb-6" />
       </div>
     </ScreenFrame>
   );
 }
 
-/** The largest word in frame px, so that the whole order stands above the buttons on a phone of this height. */
-function largestWord(height: number): number {
-  return Math.max(24, Math.min(42, Math.round(height * 0.043)));
+interface AddToOrderProps {
+  readonly changes: readonly OrderChange[];
+  readonly chosen: readonly OrderChange[];
+  readonly onToggle: (id: OrderChangeId) => void;
 }
+
+/** What somebody can ask for. A press adds it to the plate, and a second press takes the same thing back. */
+function AddToOrder({ changes, chosen, onToggle }: AddToOrderProps) {
+  if (changes.length === 0) return null;
+  return (
+    <div
+      role="group"
+      aria-label="Change your order"
+      className="flex w-full flex-wrap justify-center gap-2 px-3 pt-3 compact:pt-2 short:pt-1.5"
+    >
+      {changes.map((change) => {
+        const isOn = chosen.includes(change);
+        return (
+          <button
+            key={change.id}
+            type="button"
+            aria-pressed={isOn}
+            onClick={() => onToggle(change.id)}
+            className="flex min-h-12 items-center gap-2 rounded-full bg-[#fff] px-4.5 text-ui-lead font-medium text-[#112d4e] shadow-[0_2px_6px_rgb(20_30_50/0.18)] outline-[#112d4e] transition-[scale,background-color,color] duration-120 ease-settle active:scale-97 aria-pressed:bg-[#112d4e] aria-pressed:text-[#fff] compact:gap-1.5 compact:px-3.5 compact:text-ui-md motion-reduce:active:scale-100 forced-colors:border forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText]"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="size-5 shrink-0"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2.5}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d={isOn ? "M5 12.5l4.5 4.5L19 7.5" : "M12 5v14M5 12h14"} />
+            </svg>
+            {change.name}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+const noChanges: readonly OrderChange[] = [];

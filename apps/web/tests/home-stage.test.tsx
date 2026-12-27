@@ -11,6 +11,7 @@ import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { loadHomeContent } from "../src/features/home/home-content.ts";
 import { HomeStage } from "../src/features/home/home-stage.tsx";
+import { nextOnHome } from "../src/features/topics/next-phrase.ts";
 import type { PlaceStore } from "../src/features/topics/places.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { StageWords } from "../src/stage/stage-words.tsx";
@@ -30,12 +31,12 @@ import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { courseUpTo, homeSource } from "./home-source.ts";
 import { frozenCatalog, frozenPack } from "./frozen-pack.ts";
+import { DEFAULT_REPLY_VOICE } from "../src/features/phrases/phrase-voices.tsx";
 import { asTitle } from "../src/lib/as-title.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import { boxOf, expectReadable, saidAfterSound, settle, soundBegins } from "./screen-checks.ts";
 
 const content = await loadHomeContent(frozenCatalog);
-const wordSwitch = page.getByRole("button", { name: "Word meanings" });
 
 useRidePage([1280, 800]);
 
@@ -266,6 +267,34 @@ test("Next phrase counts the phrase it leaves, also one that never played", asyn
   expect(places.read().opened).toEqual([...opened, left.id]);
 });
 
+test("without a signal Next phrase goes on and on, and the phrases that failed are new again in the next visit", async () => {
+  const { audio, places } = mountHome();
+  const [first, second, third] = freeTopicPhrases();
+  if (!first || !second || !third) throw new Error("the Topic is too short");
+  await expect.element(phrase(first.meaning)).toBeVisible();
+  await userEvent.keyboard(" ");
+  for (const { meaning } of [second, third]) {
+    audio.fail(new ClipPlaybackError("clip"));
+    await expect.element(page.getByRole("alert")).toBeVisible();
+    await nextPhrase().click();
+    await expect.element(phrase(meaning)).toBeVisible();
+  }
+  expect(places.read().opened).toEqual([]);
+  expect(nextOnHome(frozenCatalog.topics, places.read(), false)?.phrase.id).toBe(first.id);
+});
+
+test("on Home the replies load after the phrase, and the phrase of Next phrase after them", async () => {
+  const { audio } = mountHome();
+  const [first, second] = freeTopicPhrases().map(({ id }) => phraseCard(id));
+  if (!first || !second) throw new Error("the Topic is too short");
+  const clips = [first, second].flatMap(({ lines, replyVariants }) => [
+    lines.male.clip?.url,
+    ...replyVariants.map((reply) => reply.lines[DEFAULT_REPLY_VOICE].clip?.url),
+  ]);
+  await expect.poll(() => [...new Set(audio.loaded)]).toEqual(clips);
+  expect(audio.started).toEqual([]);
+});
+
 test("Home goes on where the Learner was, with colour for the opened phrases only", async () => {
   mountHome({ opened: courseUpTo(frozenCatalog, "takeaway") });
   await expect.element(phrase("Less sweet, please.")).toBeVisible();
@@ -283,9 +312,9 @@ test("a phrase opened ahead has its colour, and Home stays before it with the fi
 });
 
 test("the polite word changes the words without playing, and a click on it keeps Space for Play", async () => {
-  const { audio } = mountHome();
+  const { audio } = mountHome({ asksVoice: true });
   await page.getByRole("button", { name: "kâ" }).click();
-  await expect.element(page.getByRole("button", { name: "kâ", pressed: true })).toBeVisible();
+  await expect.poll(() => slot("stage-words").textContent).toContain("kâ");
   expect(audio.started).toEqual([]);
   await userEvent.keyboard(" ");
   expect(audio.started).toEqual([firstPhrase().lines.female.clip?.url]);
@@ -394,20 +423,19 @@ test("at 1024 px the link stands beside or under the longest title, and inside t
   expect(way.right).toBeLessThanOrEqual(boxOf(nextPhrase().element()).right);
 });
 
-test("Word meanings shows what each word means, by click and by key, and stays on for the next phrase", async () => {
+test("what each word means stands under it, and the key W hides it, also for the next phrase", async () => {
   const { audio } = mountHome({ catalog: withMeanings });
-  await expect.element(wordSwitch).toHaveAttribute("aria-pressed", "false");
   const meanings = page.getByRole("list", { name: "Word meanings" });
-  expect(meanings.query()).toBeNull();
-  await wordSwitch.click();
   await expect.element(meanings).toBeInTheDocument();
+  expect(page.getByRole("button", { name: "Word meanings" }).query()).toBeNull();
+  await userEvent.keyboard("w");
+  await expect.element(meanings).not.toBeInTheDocument();
   expect(audio.started).toEqual([]);
   await userEvent.keyboard("{ArrowRight}");
   await expect.element(phrase("Not spicy, please.")).not.toBeInTheDocument();
-  await expect.element(meanings).toBeInTheDocument();
-  await userEvent.keyboard("w");
-  await expect.element(wordSwitch).toHaveAttribute("aria-pressed", "false");
   expect(meanings.query()).toBeNull();
+  await userEvent.keyboard("w");
+  await expect.element(meanings).toBeInTheDocument();
 });
 
 test.each([1024, 1280, 1920])(
@@ -417,8 +445,9 @@ test.each([1024, 1280, 1920])(
     const { audio } = mountHome();
     await expect.element(nextPhrase()).toBeVisible();
     const before = boxOf(nextPhrase().element());
-    const margin = page.getByRole("group", { name: "Polite word" }).element();
-    expect(before.right).toBeCloseTo(boxOf(margin).right, 0);
+    const main = page.getByRole("main").element();
+    const margin = Number.parseFloat(getComputedStyle(main).paddingRight);
+    expect(before.right).toBeCloseTo(boxOf(main).right - margin, 0);
     await userEvent.keyboard(" ");
     audio.fail(new ClipPlaybackError("clip"));
     const error = page.getByRole("alert");
@@ -430,15 +459,13 @@ test.each([1024, 1280, 1920])(
   },
 );
 
-test("Tab goes from Play to Slower to Word meanings to Next phrase", async () => {
+test("Tab goes from Play to Slower to Next phrase", async () => {
   mountHome({ catalog: withMeanings });
   await expect.element(phrase("Not spicy, please.")).toBeVisible();
   const stop = play("Not spicy, please.").element();
   if (stop instanceof HTMLElement) stop.focus();
   await userEvent.keyboard("{Tab}");
   await expect.element(page.getByRole("button", { name: "Slower" })).toHaveFocus();
-  await userEvent.keyboard("{Tab}");
-  await expect.element(wordSwitch).toHaveFocus();
   await userEvent.keyboard("{Tab}");
   await expect.element(nextPhrase()).toHaveFocus();
 });
@@ -475,9 +502,15 @@ interface HomeSetup {
   /** The phrases the Learner has opened, the last one last. */
   opened?: readonly string[];
   catalog?: ContentCatalog;
+  /** Whether the Learner has never chosen a polite word. */
+  asksVoice?: boolean;
 }
 
-function mountHome({ opened = [], catalog = frozenCatalog }: HomeSetup = {}): MountedHome {
+function mountHome({
+  opened = [],
+  catalog = frozenCatalog,
+  asksVoice = false,
+}: HomeSetup = {}): MountedHome {
   const source = homeSource(catalog, opened);
   const audio = new FakeAudioPlayer();
   const motion = new FakeRideMotion();
@@ -497,6 +530,7 @@ function mountHome({ opened = [], catalog = frozenCatalog }: HomeSetup = {}): Mo
               audio={audio}
               slower={slower}
               voice={voice}
+              asksVoice={asksVoice}
               onVoiceChange={setVoice}
               focusReturn={focusReturn}
               memory={createStageMemory()}

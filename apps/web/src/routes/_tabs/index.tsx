@@ -13,7 +13,11 @@ import { useNextOnHome } from "../../features/home/use-next-on-home.ts";
 import { loadLandingContent, type LandingContent } from "../../features/landing/landing-content.ts";
 import { LandingMarks, takeEarlyPress } from "../../features/landing/landing-marks.tsx";
 import { LandingPage } from "../../features/landing/landing-page.tsx";
-import { useLearner, useLearnerVoiceChoice } from "../../features/learner/use-learner-voice.ts";
+import {
+  useLacksPoliteWord,
+  useLearner,
+  useLearnerVoiceChoice,
+} from "../../features/learner/use-learner-voice.ts";
 import { nameOfNext } from "../../features/old-lines/old-phrase-parts.tsx";
 import { OldPhraseStage } from "../../features/old-lines/old-phrase-stage.tsx";
 import { endOfDay, useOldPhrases } from "../../features/old-lines/use-old-phrases.ts";
@@ -188,6 +192,7 @@ function HomePage() {
   const { home } = Route.useLoaderData();
   const access = useAccess(context.access);
   const { voice, choose } = useLearnerVoiceChoice(db);
+  const asksVoice = useLacksPoliteWord(db);
   const [hasSkipped] = useState(() => conversationStore.left() === "skipped");
   const [hasSaidLines] = useState(() => conversationStore.hasSaidLines());
   useEffect(() => conversationStore.forgetLeft(), [conversationStore]);
@@ -235,6 +240,7 @@ function HomePage() {
             audio={audio}
             slower={slower}
             voice={voice}
+            asksVoice={asksVoice}
             onVoiceChange={choose}
             saving={saving}
             after={nameOfNext(next)}
@@ -255,6 +261,7 @@ function HomePage() {
             audio={audio}
             slower={slower}
             voice={voice}
+            asksVoice={asksVoice}
             onVoiceChange={choose}
             focusReturn={focusReturn}
             memory={stage}

@@ -3,7 +3,7 @@ import { Link, linkOptions } from "@tanstack/react-router";
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { SlowerStore } from "../../audio/slower-store.ts";
-import { useHeard } from "../../audio/use-heard.ts";
+import { useHasFailed, useHeard } from "../../audio/use-heard.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
@@ -20,11 +20,12 @@ import {
   originSearch,
   type SetBehind,
   type SimpleBehind,
+  foundInList,
+  wayToFound,
 } from "../saved/list-search.ts";
 import { SaveButton, SaveMessage } from "../saved/save-button.tsx";
 import type { SavedHere } from "../saved/use-saved.tsx";
 import { TrailBar } from "../steps/trail-bar.tsx";
-import { wordsTitle } from "../words/set-words.ts";
 import { CardBody } from "./card-body.tsx";
 import { noMeanings, type MeaningsSetting } from "./meanings-setting.ts";
 import type { NotedPhrase } from "./good-to-know.tsx";
@@ -75,9 +76,11 @@ export interface PhraseCardScreenProps {
   foot?: ((card: PhraseCard) => ReactNode) | undefined;
   /** What stands at the end of the line over the title of a card. */
   aside?: ((card: PhraseCard) => ReactNode) | undefined;
+  /** What the Learner can say to a reply of a card, such as an `AnswerRow`. */
+  answerTo?: ((card: PhraseCard, reply: string) => ReactNode) | undefined;
   /** Hears a tap on the arrow back to the list. */
   onBack?: () => void;
-  /** Hears that the learner has met the phrase: they heard their own line, or went on with Next or Done. */
+  /** Hears that the learner has met the phrase: they heard their own line, or went on with Next or Done, unless its clip failed. */
   onMeet?: (() => void) | undefined;
   /** Hears a tap on Done, which leads to the list too. */
   onDone?: () => void;
@@ -123,6 +126,7 @@ export function PhraseCardScreen({
   also,
   foot,
   aside,
+  answerTo,
   onBack,
   onMeet,
   onDone,
@@ -147,13 +151,19 @@ export function PhraseCardScreen({
     slower,
     motion,
     opensWithReply,
+    next: neighbours.next,
   });
   const large = reply === undefined ? undefined : card.replyVariants[reply];
   const ownPlayback = useClipPlayback({
     audio,
     url: large === undefined ? undefined : card.lines[voices.voice].clip?.url,
   });
-  useHeard(large === undefined ? playback : ownPlayback, onMeet);
+  const heard = large === undefined ? playback : ownPlayback;
+  useHeard(heard, onMeet);
+  const hasFailed = useHasFailed(heard, card.lines[voices.voice].clip?.url);
+  const leave = () => {
+    if (!hasFailed) onMeet?.();
+  };
   const back = wayBack({ list, topic, set, simple });
   const isEnd = nextId === undefined && !endsDay;
   const onward = (
@@ -168,7 +178,7 @@ export function PhraseCardScreen({
       }
       onGo={endsDay || neighbours.next === undefined ? undefined : () => swipe.current?.goOn()}
       onDone={() => {
-        onMeet?.();
+        leave();
         if (isEnd) onDone?.();
       }}
     />
@@ -256,7 +266,7 @@ export function PhraseCardScreen({
         neighbours={neighbours}
         list={list}
         onOpen={(other) => {
-          if (other.id === nextId) onMeet?.();
+          if (other.id === nextId) leave();
           onOpen(other);
         }}
         onLeave={() => {
@@ -288,6 +298,7 @@ export function PhraseCardScreen({
           also={also?.(card)}
           foot={foot?.(card)}
           aside={aside?.(card)}
+          answer={large && answerTo?.(card, large.meaning)}
         />
       </PhraseSwipe>
       <SaidAfterSound
@@ -352,8 +363,10 @@ function wayBack({ list, topic, set, simple }: BackProps) {
     };
   }
   if (list === "saved") return { name: "Saved", link: linkOptions({ to: "/saved" }) };
-  if (list === "words") {
-    return { name: wordsTitle, link: linkOptions({ to: "/phrases/words" }) };
+  const found = foundInList(list);
+  if (found !== undefined) {
+    const { name, link } = wayToFound(found);
+    return { name, link: linkOptions({ to: link.to }) };
   }
   if (set === undefined) {
     return {

@@ -58,12 +58,12 @@ export function isWithoutPicture({ slug }: Dish): boolean {
   return dishPictureFiles[slug] === undefined;
 }
 
-interface EmptyPlateProps {
+export interface EmptyPlateProps {
   readonly slug: string;
 }
 
 /** The plate or bowl of the picture without the food, in its place until it has come, and pale, so that nobody takes it for the picture. */
-function EmptyPlate({ slug }: EmptyPlateProps) {
+export function EmptyPlate({ slug }: EmptyPlateProps) {
   if (inOwnThing.has(slug)) return null;
   return (
     <svg data-slot="empty-plate" viewBox="0 0 200 200" overflow="visible" opacity="0.4">

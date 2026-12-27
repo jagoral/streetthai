@@ -300,7 +300,7 @@ export const factChecks: readonly FactCheck[] = [
   },
   {
     id: "get-well-soon",
-    textHash: "5afaf1fb1624240dadbf75e91175f5efe5d76cfdfb69f42760b6872f4d83cef4",
+    textHash: "13b8d88f3b10c9221acce606c802b5b8e936344df1a8389520b5bbe17f39cfcf",
     facts: [
       {
         claim:
@@ -308,7 +308,7 @@ export const factChecks: readonly FactCheck[] = [
         source: null,
       },
     ],
-    date: "2026-12-25",
+    date: "2026-12-26",
   },
   {
     id: "word-doctor",

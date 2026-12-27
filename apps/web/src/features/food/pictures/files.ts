@@ -1,4 +1,4 @@
-/** Written by tools/food-art/app.py: the file of each dish that has a picture. */
+/** Written by tools/food-art/app.py: the file of each dish that has a picture, and of each plate that follows the order. */
 import boatNoodles from "./boat-noodles.svg?url&no-inline";
 import gaiYang from "./gai-yang.svg?url&no-inline";
 import greenCurry from "./green-curry.svg?url&no-inline";
@@ -29,6 +29,8 @@ import thaiIcedTea from "./thai-iced-tea.svg?url&no-inline";
 import tomKhaGai from "./tom-kha-gai.svg?url&no-inline";
 import tomYumGoong from "./tom-yum-goong.svg?url&no-inline";
 import tomYumNoodles from "./tom-yum-noodles.svg?url&no-inline";
+import padKraPaoLayers from "./pad-kra-pao-layers.svg?url&no-inline";
+import somTamLayers from "./som-tam-layers.svg?url&no-inline";
 
 export const dishPictureFiles: Readonly<Record<string, string>> = {
   "boat-noodles": boatNoodles,
@@ -61,4 +63,9 @@ export const dishPictureFiles: Readonly<Record<string, string>> = {
   "tom-kha-gai": tomKhaGai,
   "tom-yum-goong": tomYumGoong,
   "tom-yum-noodles": tomYumNoodles,
+};
+
+export const livingPlateFiles: Readonly<Record<string, string>> = {
+  "pad-kra-pao": padKraPaoLayers,
+  "som-tam": somTamLayers,
 };

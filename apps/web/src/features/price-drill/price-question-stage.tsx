@@ -20,6 +20,8 @@ import { StageWords } from "../../stage/stage-words.tsx";
 import { useSlowerEnd, useSlowReplay } from "../answer-drill/use-slow-replay.ts";
 import { StageClipError } from "../phrases/phrase-stage.tsx";
 import { meantWords } from "../phrases/word-meanings.ts";
+import { nowInSentence } from "./bare-numbers.ts";
+import { NumbersFirstLink, type NumbersFirst } from "./numbers-first.tsx";
 import { ExitLink } from "./exit-link.tsx";
 import type { PricesExit } from "./prices-search.ts";
 import { numberSum } from "./number-sum.ts";
@@ -46,10 +48,16 @@ export interface PriceQuestionStageProps {
   onPick: (amount: number) => void;
   onNext: () => void;
   exit: PricesExit;
-  /** Leaves as `exit` does, for Escape. */
+  /** Shows the result so far when the Learner closes. Without it, closing leaves. */
+  onStop?: (() => void) | undefined;
+  /** Closes as the cross does, for Escape. */
   onClose: () => void;
+  /** Offers the Word Set Numbers before the first price. */
+  numbersFirst?: NumbersFirst | undefined;
   /** Plays the clip as soon as the question opens. */
   playAtOnce: boolean;
+  /** Whether the numbers before it stood alone, so that one line says what is new. */
+  isFirstSentence?: boolean;
   motion?: RideMotion | undefined;
 }
 
@@ -71,8 +79,11 @@ export function PriceQuestionStage({
   onPick,
   onNext,
   exit,
+  onStop,
   onClose,
+  numbersFirst,
   playAtOnce,
+  isFirstSentence = false,
   motion = browserMotion,
 }: PriceQuestionStageProps) {
   const window = useStageWindow();
@@ -149,6 +160,7 @@ export function PriceQuestionStage({
       <div className="flex h-11 w-full max-w-415 shrink-0 items-center">
         <ExitLink
           exit={exit}
+          onStop={onStop}
           aria-label="Close"
           aria-keyshortcuts="Escape"
           className="-ml-3.5 flex size-11 shrink-0 items-center justify-center rounded-full transition-colors duration-120 hover:bg-muted"
@@ -187,8 +199,9 @@ export function PriceQuestionStage({
         aria-labelledby={titleId}
         className="flex w-full max-w-415 flex-1 shrink-0 flex-col pt-4.5 outline-none snug:pt-5.5 roomy:pt-8.5 grand:pt-13"
       >
-        <p className="min-h-5 shrink-0 text-ui-sm text-muted-foreground grand:text-ui-md">
-          {line.clip?.source === "preview" && "AI voice"}
+        <p className="flex min-h-5 shrink-0 gap-x-4 text-ui-sm text-muted-foreground grand:text-ui-md">
+          {line.clip?.source === "preview" && <span>AI voice</span>}
+          {numbersFirst && index === 0 && !isAnswered && <NumbersFirstLink offer={numbersFirst} />}
         </p>
         <h1
           ref={title}
@@ -285,6 +298,8 @@ export function PriceQuestionStage({
               <div className="max-w-110 snug:max-w-120 grand:max-w-130">
                 <StageClipError playback={playback} />
               </div>
+            ) : isFirstSentence && !isAnswered ? (
+              <p className="text-ui-md">{nowInSentence}</p>
             ) : (
               index === 0 &&
               !isAnswered &&

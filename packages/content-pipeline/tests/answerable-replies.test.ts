@@ -30,7 +30,9 @@ const ways: Readonly<Record<string, Way>> = {
   "from-uk: You live here, right?": { line: "live-here" },
   "live-here: Where are you from?": { line: "from-uk" },
   "on-holiday: Where are you from?": { line: "from-uk" },
-  "on-holiday: Do you like Thailand?": { line: "yes-i-like-it" },
+  "live-here: Have you been here long?": { line: "three-days" },
+  "on-holiday: How many days have you been here?": { line: "three-days" },
+  "three-days: Do you like Thailand?": { line: "yes-i-like-it" },
   "nice-to-meet-you: What do you do?": { open: firstConversation },
   "im-good: Have you eaten yet?": { line: "eaten-already" },
   "eaten-yet: Not yet. Have you?": { line: "eaten-already" },
@@ -57,6 +59,9 @@ const ways: Readonly<Record<string, Way>> = {
   "out-for-walk: Have you eaten yet?": { line: "eaten-already" },
   "im-lost: Where do you want to go?": { tip: "im-lost", says: "to show next" },
   "help-me: What happened?": { line: "call-an-ambulance" },
+  "call-the-police: What happened?": {
+    open: "It depends on what happened. The tip has the numbers to call.",
+  },
   "to-hospital: Which hospital?": { tip: "to-hospital", says: "which hospital" },
 };
 

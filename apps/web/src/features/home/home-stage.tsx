@@ -3,7 +3,8 @@ import { useHydrated } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
-import { useHeard } from "../../audio/use-heard.ts";
+import { useRepliesAhead } from "../../audio/use-clips-ahead.ts";
+import { useHasFailed, useHeard } from "../../audio/use-heard.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import type { Clock } from "../../billing/clock.ts";
 import { Chevron } from "../../components/chevron.tsx";
@@ -24,7 +25,6 @@ import { StageWords } from "../../stage/stage-words.tsx";
 import { DEFAULT_REPLY_VOICE } from "../phrases/phrase-voices.tsx";
 import { useCardPlayback } from "../phrases/use-card-playback.ts";
 import { useWordMeanings } from "../phrases/word-meanings.ts";
-import { WordSwitch, useWordSwitch } from "../phrases/word-switch.tsx";
 import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
 import type { FocusReturn } from "../../lib/focus-return.ts";
 import { SkippedNote } from "../conversation/skipped-note.tsx";
@@ -33,6 +33,7 @@ import type { EndOfDay } from "../old-lines/use-old-phrases.ts";
 import { HomeSave } from "../saved/save-button.tsx";
 import { SavedProvider, useSavedHere, type Saving } from "../saved/use-saved.tsx";
 import { FinishedNote } from "../topics/finished-note.tsx";
+import { PhraseWarning } from "../phrases/phrase-warning.tsx";
 import { TopicPicture } from "../topics/topic-picture.tsx";
 import type { HomeContent } from "./home-content.ts";
 import { HomeHeader } from "./home-header.tsx";
@@ -49,10 +50,12 @@ export interface HomeStageProps extends HomeSource, HomeContent {
   audio: AudioPlayer;
   slower: SlowerStore;
   voice: Voice;
+  /** Whether the Learner has never chosen a polite word, so that Home asks for it. */
+  asksVoice?: boolean;
   onVoiceChange: (voice: Voice) => void;
   focusReturn: FocusReturn;
-  /** Keeps whether Word meanings is on, the voice of the replies, and the phrase that the Learner leaves for its page. */
-  memory: Pick<StageMemory, "wordByWord" | "homeVisit" | "replyVoice">;
+  /** Keeps whether the meanings show, the voice of the replies, and the phrase that the Learner leaves for its page. */
+  memory: Pick<StageMemory, "homeMeanings" | "homeVisit" | "replyVoice">;
   /** Whether the Learner has just skipped the first conversation. */
   hasSkipped?: boolean;
   /** Whether the Learner has come to the end of the first conversation. */
@@ -70,9 +73,10 @@ export interface HomeStageProps extends HomeSource, HomeContent {
  * and plays it, on into the next Scene and Topic. Previous phrase goes back through the phrases of this visit and
  * plays them, and the way on then leads through the same ones. The line over the phrase says how many of the
  * Scene are done, as Phrases does. One that only stands here is not done yet. The polite word is the learner's
- * saved one. Once the phrase was heard to its end, one answer to it stands over the player and waits to be
+ * saved one, and Home asks for it only while there is none. Once the phrase was heard to its end, one answer to it stands over the player and waits to be
  * played. The bookmark beside the title saves the phrase, as on its page. The link there leads to the page of the phrase, with its Tip and replies, and Home
- * stands at the same phrase when the Learner comes back. Play, Slower and Word meanings stand on the left, and Next phrase keeps its place on the right margin, also while a sound error shows.
+ * stands at the same phrase when the Learner comes back. The meaning of each word stands under it, and the
+ * key W hides and shows them. Play and Slower stand on the left, and Next phrase keeps its place on the right margin, also while a sound error shows.
  */
 export function HomeStage({
   content,
@@ -84,6 +88,7 @@ export function HomeStage({
   audio,
   slower,
   voice,
+  asksVoice = false,
   onVoiceChange,
   focusReturn,
   memory,
@@ -131,7 +136,8 @@ export function HomeStage({
   const line: SpokenLine = card?.lines[voice] ?? noLine;
   const url = line.clip?.url;
   const stage = useRef<HTMLDivElement>(null);
-  const words = useWordSwitch(memory, useGlide(stage, '[data-slot="stage-syllable"]'));
+  const glide = useGlide(stage, '[data-slot="stage-syllable"]');
+  const [showsMeanings, setShowsMeanings] = useState(memory.homeMeanings);
   const meanings = useWordMeanings(card?.lines[voice]);
   const hasMeanings = meanings !== undefined;
   const replyVoice = memory.replyVoice ?? DEFAULT_REPLY_VOICE;
@@ -157,6 +163,13 @@ export function HomeStage({
   });
   const ride = useBallRide({ playback, line, motion });
   useHeard(playback, meet);
+  const hasFailed = useHasFailed(playback, url);
+  useRepliesAhead(
+    audio,
+    card,
+    { voice, replyVoice },
+    following && cards.cardOf(following.phrase.id),
+  );
   const openAndPlay = useCardPlayback({
     playback: {
       ...playback,
@@ -180,8 +193,8 @@ export function HomeStage({
   const isSilent = card !== undefined && url === undefined;
   useStageKeys({
     " ": isSilent ? undefined : player.toggle,
-    w: hasMeanings ? words.onSwitch : undefined,
-    W: hasMeanings ? words.onSwitch : undefined,
+    w: hasMeanings ? switchMeanings : undefined,
+    W: hasMeanings ? switchMeanings : undefined,
     ArrowLeft: previous && openPrevious,
     ArrowRight: endsDay === undefined ? following && openNext : openOld,
   });
@@ -193,9 +206,15 @@ export function HomeStage({
     endsDay?.onOpen();
   }
 
+  function switchMeanings() {
+    glide();
+    memory.homeMeanings = !showsMeanings;
+    setShowsMeanings(!showsMeanings);
+  }
+
   function openNext() {
     if (isWaiting) return;
-    goOn();
+    goOn(hasFailed);
     setHeardHere(undefined);
     setStartId(following?.phrase.id);
     setArrivedId(following?.phrase.id);
@@ -220,17 +239,18 @@ export function HomeStage({
       className="flex h-dvh flex-col overflow-y-auto bg-background px-10 pt-5 pb-9 text-foreground snug:px-14 grand:px-22"
     >
       <HomeHeader
-        voice={voice}
+        asksVoice={asksVoice}
         onVoiceChange={(chosen) => {
           setStartId(undefined);
           onVoiceChange(chosen);
         }}
-      />
-      {hasSkipped ? (
-        <SkippedNote />
-      ) : (
-        <KnownNote next={next} done={done} hasSaidLines={hasSaidLines} />
-      )}
+      >
+        {hasSkipped ? (
+          <SkippedNote />
+        ) : (
+          <KnownNote next={next} done={done} hasSaidLines={hasSaidLines} />
+        )}
+      </HomeHeader>
       {isFinished && (
         <div data-settled={settled} className={cn("shrink-0 pt-6", hiddenForPlace)}>
           <FinishedNote
@@ -264,7 +284,7 @@ export function HomeStage({
             data-settled={settled}
             className={cn(
               "mb-5 flex shrink-0 items-center gap-4",
-              isFinished ? "mt-[4vh]" : "mt-[7.5vh]",
+              isFinished ? "mt-[4vh]" : "mt-[3vh]",
               finishedTopic !== undefined && "mt-[4.5vh]",
               hiddenForPlace,
             )}
@@ -320,6 +340,7 @@ export function HomeStage({
                   />
                 )}
               </div>
+              <PhraseWarning phrase={next.phrase} />
             </div>
           </div>
           <div
@@ -327,7 +348,7 @@ export function HomeStage({
             ref={stage}
             className={cn(
               "flex w-full max-w-375 shrink-0 grow flex-col",
-              words.isOn && hasMeanings ? "pb-5" : "pb-3",
+              showsMeanings && hasMeanings ? "pb-10" : "pb-3",
               hiddenForPlace,
             )}
           >
@@ -342,7 +363,7 @@ export function HomeStage({
                 )}
                 largestInTwoRows={window.height > 800 ? 60 : 46}
                 look="home"
-                meanings={words.isOn ? meanings : undefined}
+                meanings={showsMeanings ? meanings : undefined}
                 ride={line.clip === undefined ? undefined : ride}
               />
             )}
@@ -360,6 +381,7 @@ export function HomeStage({
       {next !== undefined && (
         <div className="flex shrink-0 items-center justify-between gap-4">
           <StagePlayer
+            isCalm
             play={
               <PlayButton
                 playback={player}
@@ -370,7 +392,6 @@ export function HomeStage({
             }
           >
             <StageSlower slower={isSlower} onSlowerChange={slower.set} />
-            {(card === undefined || hasMeanings) && <WordSwitch {...words} />}
             <ClipError
               playback={answerPlayback.status === "failed" ? answerPlayback : openAndPlay}
               className="max-w-60 text-left"
@@ -463,10 +484,10 @@ function PreviousKey({ onPress, onLeave }: PreviousKeyProps) {
       onKeyDown={ignoreHeldKey}
       onMouseDown={keepFocus}
       onClick={onPress}
-      className={cn(wayClassName, "pr-5 pl-4 text-foreground")}
+      title="Previous phrase"
+      className={cn(wayClassName, "w-13 justify-center text-foreground")}
     >
       <Chevron direction="back" className="size-4.5" />
-      Previous
     </button>
   );
 }

@@ -1,0 +1,1092 @@
+[
+  {
+    "id": "less-spicy",
+    "packId": "street-food",
+    "status": "generated",
+    "meaning": "A bit less spicy, please.",
+    "lines": {
+      "male": {
+        "thai": "เผ็ดน้อยหน่อยครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "pèt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nɔ́ɔi",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nɔ̀i",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["spicy", "not much", "a little"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/less-spicy-male-1a2926ee1095.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.08, 0.56, 0.88, 1.2],
+            "ends": [0.52, 0.88, 1.18, 1.54],
+            "length": 1.75
+          }
+        }
+      },
+      "female": {
+        "thai": "เผ็ดน้อยหน่อยค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "pèt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nɔ́ɔi",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nɔ̀i",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["spicy", "not much", "a little"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/less-spicy-female-03a1d87a7ed6.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.08, 0.52, 0.84, 1.2],
+            "ends": [0.48, 0.84, 1.2, 1.5],
+            "length": 1.75
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "no-chili",
+    "packId": "first-days",
+    "status": "generated",
+    "meaning": "No chili, please.",
+    "lines": {
+      "male": {
+        "thai": "ไม่ใส่พริกครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "mâi",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "sài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "prík",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["not", "put in", "chili"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/no-chili-male-1ef7117e9c75.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.24, 0.54, 0.94, 1.32],
+            "ends": [0.54, 0.94, 1.32, 1.66],
+            "length": 1.83
+          }
+        }
+      },
+      "female": {
+        "thai": "ไม่ใส่พริกค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "mâi",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "sài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "prík",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["not", "put in", "chili"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/no-chili-female-7a9faa47dc93.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.46, 0.82, 1.22],
+            "ends": [0.46, 0.82, 1.22, 1.52],
+            "length": 1.78
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "no-pepper",
+    "packId": "street-food",
+    "status": "generated",
+    "meaning": "No pepper, please.",
+    "lines": {
+      "male": {
+        "thai": "ไม่ใส่พริกไทยครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "mâi",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "sài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "prík",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "tai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["not", "put in", "pepper"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/street-food/no-pepper-male-d89f45c31562.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.38, 0.6, 0.76, 1.12],
+            "ends": [0.38, 0.6, 0.76, 1.12, 1.32],
+            "length": 1.54
+          }
+        }
+      },
+      "female": {
+        "thai": "ไม่ใส่พริกไทยค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "mâi",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "sài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "prík",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "tai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["not", "put in", "pepper"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/street-food/no-pepper-female-aff7ff6e673a.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.16, 0.38, 0.64, 0.84, 1.22],
+            "ends": [0.38, 0.64, 0.84, 1.22, 1.44],
+            "length": 1.59
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "less-oil",
+    "packId": "street-food",
+    "status": "generated",
+    "meaning": "A bit less oil, please.",
+    "lines": {
+      "male": {
+        "thai": "น้ำมันน้อยหน่อยครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "nám",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "man",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nɔ́ɔi",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nɔ̀i",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["oil", "not much", "a little"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/street-food/less-oil-male-de7a137e3ddf.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.34, 0.54, 0.76, 1],
+            "ends": [0.34, 0.54, 0.76, 0.98, 1.22],
+            "length": 1.33
+          }
+        }
+      },
+      "female": {
+        "thai": "น้ำมันน้อยหน่อยค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "nám",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "man",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nɔ́ɔi",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nɔ̀i",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["oil", "not much", "a little"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/street-food/less-oil-female-b2bcae986654.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.16, 0.36, 0.58, 0.84, 1.14],
+            "ends": [0.36, 0.56, 0.84, 1.14, 1.38],
+            "length": 1.54
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "more-vegetables",
+    "packId": "street-food",
+    "status": "generated",
+    "meaning": "Lots of vegetables, please.",
+    "lines": {
+      "male": {
+        "thai": "ขอผักเยอะๆ ครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "kɔ̌ɔ",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "pàk",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "yə́",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "yə́",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["may I have", "vegetables", "a lot", "a lot"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/street-food/more-vegetables-male-ca5d35b07178.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.16, 0.52, 0.7, 0.88, 1.16],
+            "ends": [0.38, 0.7, 0.88, 1.1, 1.4],
+            "length": 1.57
+          }
+        }
+      },
+      "female": {
+        "thai": "ขอผักเยอะๆ ค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "kɔ̌ɔ",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "pàk",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "yə́",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "yə́",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["may I have", "vegetables", "a lot", "a lot"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/street-food/more-vegetables-female-db5cd3605455.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.16, 0.46, 0.68, 0.9, 1.28],
+            "ends": [0.46, 0.68, 0.9, 1.22, 1.54],
+            "length": 1.75
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "less-rice",
+    "packId": "street-food",
+    "status": "generated",
+    "meaning": "A bit less rice, please.",
+    "lines": {
+      "male": {
+        "thai": "ข้าวน้อยหน่อยครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nɔ́ɔi",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nɔ̀i",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rice", "not much", "a little"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/street-food/less-rice-male-ddf43e141180.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.48, 0.7, 0.92],
+            "ends": [0.48, 0.7, 0.92, 1.16],
+            "length": 1.36
+          }
+        }
+      },
+      "female": {
+        "thai": "ข้าวน้อยหน่อยค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nɔ́ɔi",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nɔ̀i",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rice", "not much", "a little"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/street-food/less-rice-female-59639c256a6a.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.16, 0.44, 0.66, 0.94],
+            "ends": [0.42, 0.66, 0.94, 1.2],
+            "length": 1.36
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "no-skin",
+    "packId": "street-food",
+    "status": "generated",
+    "meaning": "No skin, please.",
+    "lines": {
+      "male": {
+        "thai": "ไม่เอาหนังครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "mâi",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ao",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nǎng",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["not", "take", "skin"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/street-food/no-skin-male-708131a92c3a.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.34, 0.48, 0.88],
+            "ends": [0.32, 0.46, 0.88, 1.08],
+            "length": 1.23
+          }
+        }
+      },
+      "female": {
+        "thai": "ไม่เอาหนังค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "mâi",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ao",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nǎng",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["not", "take", "skin"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/street-food/no-skin-female-f3b2c95b80af.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.16, 0.32, 0.52, 0.88],
+            "ends": [0.3, 0.48, 0.88, 1.16],
+            "length": 1.33
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "no-coriander",
+    "packId": "street-food",
+    "status": "generated",
+    "meaning": "No coriander, please.",
+    "lines": {
+      "male": {
+        "thai": "ไม่ใส่ผักชีครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "mâi",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "sài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "pàk",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "chii",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["not", "put in", "coriander"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/no-coriander-male-a321f495c840.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.22, 0.5, 0.84, 1.12, 1.5],
+            "ends": [0.5, 0.84, 1.12, 1.5, 1.84],
+            "length": 2.01
+          }
+        }
+      },
+      "female": {
+        "thai": "ไม่ใส่ผักชีค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "mâi",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "sài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "pàk",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "chii",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["not", "put in", "coriander"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/no-coriander-female-157c3a8b2438.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.22, 0.5, 0.86, 1.18, 1.58],
+            "ends": [0.5, 0.86, 1.18, 1.58, 1.86],
+            "length": 2.06
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "less-sweet",
+    "packId": "first-days",
+    "status": "generated",
+    "meaning": "Less sweet, please.",
+    "lines": {
+      "male": {
+        "thai": "หวานน้อยนะครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "wǎan",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nɔ́ɔi",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ná",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["sweet", "not much", "okay?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/less-sweet-male-707da6922740.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.24, 0.62, 0.92, 1.08],
+            "ends": [0.58, 0.92, 1.08, 1.36],
+            "length": 1.49
+          }
+        }
+      },
+      "female": {
+        "thai": "หวานน้อยนะคะ",
+        "particle": "ká",
+        "syllables": [
+          {
+            "soundSpelling": "wǎan",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nɔ́ɔi",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ná",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["sweet", "not much", "okay?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/less-sweet-female-743907318be2.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.16, 0.52, 0.86, 1.02],
+            "ends": [0.52, 0.86, 1.02, 1.38],
+            "length": 1.65
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "no-sugar",
+    "packId": "street-food",
+    "status": "generated",
+    "meaning": "No sugar, please.",
+    "lines": {
+      "male": {
+        "thai": "ไม่ใส่น้ำตาลครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "mâi",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "sài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nám",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "dtaan",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["not", "put in", "sugar"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/no-sugar-male-3e57c733f659.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.3, 0.58, 0.84, 1.14, 1.52],
+            "ends": [0.58, 0.84, 1.14, 1.52, 1.82],
+            "length": 1.96
+          }
+        }
+      },
+      "female": {
+        "thai": "ไม่ใส่น้ำตาลค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "mâi",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "sài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nám",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "dtaan",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["not", "put in", "sugar"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/no-sugar-female-b319acbc4350.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.44, 0.72, 1.02, 1.44],
+            "ends": [0.44, 0.72, 1.02, 1.44, 1.72],
+            "length": 1.96
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "less-ice",
+    "packId": "street-food",
+    "status": "generated",
+    "meaning": "Less ice, please.",
+    "lines": {
+      "male": {
+        "thai": "น้ำแข็งน้อยครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "nám",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "kɛ̌ng",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nɔ́ɔi",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["ice", "not much"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/less-ice-male-565105ab0a56.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.22, 0.44, 0.94, 1.32],
+            "ends": [0.44, 0.88, 1.32, 1.6],
+            "length": 1.88
+          }
+        }
+      },
+      "female": {
+        "thai": "น้ำแข็งน้อยค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "nám",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "kɛ̌ng",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nɔ́ɔi",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["ice", "not much"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/less-ice-female-f3bd8e4a4a04.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.16, 0.36, 0.82, 1.26],
+            "ends": [0.36, 0.78, 1.26, 1.52],
+            "length": 1.75
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "fried-egg",
+    "packId": "street-food",
+    "status": "generated",
+    "meaning": "Add a fried egg, please.",
+    "lines": {
+      "male": {
+        "thai": "เพิ่มไข่ดาวครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "pə̂əm",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kài",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "daao",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["add", "fried egg"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/fried-egg-male-b4f50b4eed6f.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.12, 0.6, 0.98, 1.38],
+            "ends": [0.6, 0.98, 1.38, 1.7],
+            "length": 1.88
+          }
+        }
+      },
+      "female": {
+        "thai": "เพิ่มไข่ดาวค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "pə̂əm",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kài",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "daao",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["add", "fried egg"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/fried-egg-female-1a8ef8bab2a0.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.12, 0.5, 0.86, 1.24],
+            "ends": [0.5, 0.84, 1.24, 1.5],
+            "length": 1.7
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "sauce-on-the-side",
+    "packId": "street-food",
+    "status": "generated",
+    "meaning": "Sauce on the side, please.",
+    "lines": {
+      "male": {
+        "thai": "แยกน้ำจิ้มครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "yɛ̂ɛk",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nám",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "jîm",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["separate", "dipping sauce"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/street-food/sauce-on-the-side-male-8bc2463a9ee8.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.44, 0.68, 0.96],
+            "ends": [0.44, 0.68, 0.96, 1.18],
+            "length": 1.28
+          }
+        }
+      },
+      "female": {
+        "thai": "แยกน้ำจิ้มค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "yɛ̂ɛk",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nám",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "jîm",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["separate", "dipping sauce"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/street-food/sauce-on-the-side-female-1b6e5c6c6b9e.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.14, 0.44, 0.68, 1.02],
+            "ends": [0.42, 0.68, 1, 1.22],
+            "length": 1.36
+          }
+        }
+      }
+    }
+  }
+]

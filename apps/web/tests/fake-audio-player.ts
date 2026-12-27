@@ -18,10 +18,12 @@ export class FakeAudioPlayer implements AudioPlayer {
   stops = 0;
   speed = 1;
   isHeld = false;
+  /** What every `load` waits for, as on a slow line. */
+  line: Promise<void> = Promise.resolve();
 
   load(url: string): Promise<void> {
     this.loaded.push(url);
-    return Promise.resolve();
+    return this.line;
   }
 
   /** Settles a few steps after the clip is over, as the real player does, and not at once. */

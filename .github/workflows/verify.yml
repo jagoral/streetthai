@@ -8,6 +8,13 @@ on:
       - packages/entitlements/**
       - packages/db/**
       - packages/api/**
+      - apps/web/src/features/saved/**
+      - apps/web/src/db/use-street-thai-db.ts
+      - apps/web/src/lib/in-turn.ts
+      - apps/web/src/router.tsx
+      - apps/web/tests/map-storage.ts
+      - apps/web/tests/saved-device.ts
+      - apps/web/tests/sync.verify.test.ts
       - vitest.config.ts
       - package.json
       - bun.lock
@@ -20,6 +27,13 @@ on:
       - packages/entitlements/**
       - packages/db/**
       - packages/api/**
+      - apps/web/src/features/saved/**
+      - apps/web/src/db/use-street-thai-db.ts
+      - apps/web/src/lib/in-turn.ts
+      - apps/web/src/router.tsx
+      - apps/web/tests/map-storage.ts
+      - apps/web/tests/saved-device.ts
+      - apps/web/tests/sync.verify.test.ts
       - vitest.config.ts
       - package.json
       - bun.lock
@@ -61,3 +75,31 @@ jobs:
           key: tla-${{ runner.os }}-${{ hashFiles('tools/tla/ensure-tla-jar.ts') }}
       - run: bun install --frozen-lockfile
       - run: bun run verify:entitlements
+
+  verify-sync:
+    name: bun run verify:sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/streetthai/tla
+          key: tla-${{ runner.os }}-${{ hashFiles('tools/tla/ensure-tla-jar.ts') }}
+      - run: bun install --frozen-lockfile
+      - run: bun run verify:sync

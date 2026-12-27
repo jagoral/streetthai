@@ -28,6 +28,7 @@ import type { DbConnection } from "../db/use-street-thai-db.ts";
 import { RailAccount } from "../features/account/rail-account.tsx";
 import { landingPhrases } from "../features/landing/landing-content.ts";
 import { landingPaths } from "../features/landing/landing-marks.tsx";
+import { useOwnWords } from "../features/conversation/own-words.ts";
 import type { ConversationStore } from "../features/conversation/conversation-store.ts";
 import { useLearner } from "../features/learner/use-learner-voice.ts";
 import type { FirstSave } from "../features/saved/first-save.ts";
@@ -40,6 +41,7 @@ import type { FocusReturn } from "../lib/focus-return.ts";
 import type { MeaningsSetting } from "../features/phrases/meanings-setting.ts";
 import type { MovingPictures } from "../features/words/moving/moving-pictures.ts";
 import type { SeenPictures } from "../features/words/moving/seen-pictures.ts";
+import type { NumbersFirst } from "../features/price-drill/numbers-first.tsx";
 import type { EnglishFirst } from "../features/words/english-first.ts";
 import { offerLaunchImages } from "../lib/launch-image.ts";
 import type { ListScroll } from "../lib/list-scroll.ts";
@@ -55,6 +57,7 @@ export interface RouterContext {
   clickSounds: ClickSounds;
   clickSoundsSetting: ClickSoundsSetting;
   englishFirst: EnglishFirst;
+  numbersFirst: NumbersFirst;
   meaningsSetting: MeaningsSetting;
   slower: SlowerStore;
   clock: Clock;
@@ -153,6 +156,7 @@ function RootDocument({ children }: RootDocumentProps) {
 function RootComponent() {
   const { registerServiceWorker, db, billingApi, clock, clickSounds, clickSoundsSetting, saved } =
     Route.useRouteContext();
+  useOwnWords();
   useEffect(registerServiceWorker, [registerServiceWorker]);
   useEffect(() => offerLaunchImages(window), []);
   useEffect(() => void saved.load(), [saved]);

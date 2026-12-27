@@ -5,7 +5,15 @@ import {
   MAX_BANKED_PASS_DAYS,
   THAILAND_PASS_DAYS,
 } from "@streetthai/entitlements/client";
-import { useEffect, useEffectEvent, useId, useRef, useState, type RefObject } from "react";
+import {
+  useEffect,
+  useEffectEvent,
+  useId,
+  useRef,
+  useState,
+  type MouseEvent,
+  type RefObject,
+} from "react";
 import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
 import {
@@ -83,9 +91,11 @@ export interface Paywall {
   readonly consentBox: RefObject<HTMLInputElement | null>;
   readonly hint: RefObject<HTMLParagraphElement | null>;
   readonly buyButton: RefObject<HTMLButtonElement | null>;
+  /** The button that opened the sign-in, which gets the focus back. */
+  readonly signInOpener: RefObject<HTMLButtonElement | null>;
   consent(isTicked: boolean): void;
   buy(): void;
-  restore(): void;
+  restore(event: MouseEvent<HTMLButtonElement>): void;
   closeSignIn(): void;
   finishSignIn(buyer: LearnerSession, answer: EntitlementRefreshResult): void;
   /** Leaves the news that the Pass is on. */
@@ -119,6 +129,7 @@ export function usePaywall({
   const consentBox = useRef<HTMLInputElement>(null);
   const hint = useRef<HTMLParagraphElement>(null);
   const buyButton = useRef<HTMLButtonElement>(null);
+  const signInOpener = useRef<HTMLButtonElement>(null);
   const hintId = useId();
 
   const isBusy =
@@ -214,6 +225,7 @@ export function usePaywall({
     consentBox,
     hint,
     buyButton,
+    signInOpener,
     consent(isTicked) {
       setConsentedAt(isTicked ? clock.now().toISOString() : null);
       setTickMissing(false);
@@ -227,12 +239,16 @@ export function usePaywall({
       }
       if (session === null) {
         buyAfterSignIn.current = true;
+        signInOpener.current = buyButton.current;
         setSignIn("paywall");
         return;
       }
       startCheckout(session);
     },
-    restore: () => setSignIn("restore"),
+    restore({ currentTarget }) {
+      signInOpener.current = currentTarget;
+      setSignIn("restore");
+    },
     closeSignIn() {
       setSignIn(null);
       buyAfterSignIn.current = false;

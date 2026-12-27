@@ -12,6 +12,7 @@ import { createFirstSave } from "../src/features/saved/first-save.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { createSavedStore } from "../src/features/saved/saved-store.ts";
 import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
+import { createNumbersFirst } from "../src/features/price-drill/numbers-first.tsx";
 import { createEnglishFirst } from "../src/features/words/english-first.ts";
 import { movingPictures } from "../src/features/words/moving/moving-pictures.ts";
 import { createSeenPictures } from "../src/features/words/moving/seen-pictures.ts";
@@ -23,6 +24,7 @@ import type { RouterContext } from "../src/routes/__root.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeClickSounds, clickSoundsSetting } from "./fake-click-sounds.ts";
 import { placeStore } from "./home-source.ts";
+import { mapStorage } from "./map-storage.ts";
 
 /** What the loaders and titles of the pages need, on a device without a network or storage. */
 export function routerContext(content: ContentCatalog): RouterContext {
@@ -37,6 +39,7 @@ export function routerContext(content: ContentCatalog): RouterContext {
     clickSounds: new FakeClickSounds(),
     clickSoundsSetting: clickSoundsSetting(),
     englishFirst: createEnglishFirst(() => window.localStorage),
+    numbersFirst: createNumbersFirst(() => window.localStorage),
     meaningsSetting: createMeaningsSetting(() => window.localStorage),
     slower: createSlowerStore(),
     clock,
@@ -44,7 +47,12 @@ export function routerContext(content: ContentCatalog): RouterContext {
     paddle: createBrowserPaddleAdapter(),
     access: createAccessStore({ connection: db, billingApi, clock }),
     lastAccess: { read: () => undefined },
-    saved: createSavedStore({ connection: db, clock }),
+    saved: createSavedStore({
+      connection: db,
+      clock,
+      openStorage: () => mapStorage(),
+      inTurn: (work) => work(),
+    }),
     places: placeStore(),
     metDays: createMetDaysStore(() => window.localStorage, clock),
     missedAnswers: createMissedStore(() => window.localStorage),

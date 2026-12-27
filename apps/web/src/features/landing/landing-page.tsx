@@ -58,7 +58,7 @@ export interface LandingPageProps {
 }
 
 export interface Resume {
-  /** What the button says, such as "Go on from line 3". */
+  /** What the button says, such as "Go on to your lines". */
   readonly label: string;
   /** What the quiet button under it says, which opens the first line or goes on with a practice. */
   readonly startAgain: string;
@@ -439,7 +439,7 @@ function LandingStart({ state, hasSounds, onStart, resume, startRef }: LandingSt
           type="button"
           data-early="start"
           onClick={resume?.onResume ?? onStart}
-          className="flex min-h-16 w-full items-center justify-center rounded-full bg-primary px-5 text-[1.125rem] leading-[1.625rem] font-medium text-primary-foreground transition-[scale] duration-120 ease-settle active:scale-97 data-pressed:scale-97 motion-reduce:scale-100! lg:min-h-17 lg:w-auto lg:min-w-45 lg:px-8"
+          className="flex min-h-16 w-full items-center justify-center rounded-[34px] bg-primary px-3 py-2 text-center text-[1.125rem] leading-[1.625rem] font-medium text-primary-foreground transition-[scale] duration-120 ease-settle active:scale-97 data-pressed:scale-97 motion-reduce:scale-100! lg:min-h-17 lg:w-auto lg:min-w-45 lg:px-8"
         >
           {resume?.label ?? "Start"}
         </button>

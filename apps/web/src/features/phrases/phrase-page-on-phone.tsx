@@ -4,7 +4,8 @@ import { useEffect, useRef } from "react";
 import { useAccess } from "../../billing/access-store.ts";
 import { forgetListStart } from "../../lib/list-start.ts";
 import { endOfDay } from "../old-lines/use-old-phrases.ts";
-import { listSearch } from "../saved/list-search.ts";
+import { useOwnHint } from "../conversation/own-words.ts";
+import { foundInList, listSearch } from "../saved/list-search.ts";
 import { openRowBeside } from "../saved/saved-rows.ts";
 import { useSetBehind, useSimpleBehind } from "../saved/use-list-name.ts";
 import { useSavedHere } from "../saved/use-saved.tsx";
@@ -14,6 +15,8 @@ import { placesAfter, usePlaces } from "../topics/places.ts";
 import { phrasesOf } from "../topics/topic-words.ts";
 import { wordsOf } from "../words/set-words.ts";
 import { wordsOfPhrase } from "../words/phrase-words.ts";
+import { AnswerRow } from "./answer-row.tsx";
+import { answerTo } from "./answers-to-questions.ts";
 import { AlsoSayRow } from "./also-say-row.tsx";
 import { useReturnToRow } from "./also-say.tsx";
 import { PhraseCardScreen, type PhraseCardScreenProps } from "./phrase-card-screen.tsx";
@@ -43,6 +46,7 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
     places,
     metDays,
     meaningsSetting,
+    conversationStore,
   } = phrase.useRouteContext();
   const here = usePlaces(places);
   const { built = [] } = here;
@@ -52,6 +56,7 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
   const { list } = saved;
   const navigate = useNavigate();
   const opensWithReply = useAtReplies();
+  const ownHint = useOwnHint();
   const set = useSetBehind(content.wordSets);
   const simple = useSimpleBehind(content, card.id);
   useReturnToRow(simple, stage);
@@ -60,7 +65,7 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
     (() => {
       stage.returnsTo = { id: simple.id, step: undefined };
     });
-  const standsAlone = list === "words" || set !== undefined || simple !== undefined;
+  const standsAlone = foundInList(list) !== undefined || set !== undefined || simple !== undefined;
   const isHydrated = useHydrated();
   const isDay = useLocation({ select: ({ state }) => state.isDay === true });
   const walk = useWalk(standsAlone);
@@ -93,7 +98,15 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
     if (scene !== undefined || next === undefined || next.isRepeat) return undefined;
     return { id: next.phrase.id, name: `“${next.topic.title}”` };
   };
-  const stepByStep = ({ id }: Pick<PhraseCard, "id">) => {
+  const aside = ({ id }: Pick<PhraseCard, "id">) => {
+    const hint = ownHint(id);
+    if (hint !== undefined)
+      return (
+        <p data-slot="own-hint" className="text-ui-md text-muted-foreground">
+          {hint}
+        </p>
+      );
+    if (!isInTopic) return undefined;
     const buildUp = topic.scenes
       .flatMap(({ buildUps }) => buildUps)
       .find(({ phrase: end }) => end.id === id);
@@ -132,7 +145,12 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
           : undefined
       }
       endsDay={endsDay !== undefined}
-      aside={isInTopic ? stepByStep : undefined}
+      aside={aside}
+      answerTo={({ id }, question) => {
+        const answer = answerTo(content, conversationStore.read(), id, question);
+        if (answer === undefined || phraseGate(answer.phrase, access) !== "open") return undefined;
+        return <AnswerRow key={`${id} ${question}`} answer={answer} voice={voices.voice} />;
+      }}
       card={card}
       topic={topic}
       set={set}
@@ -157,7 +175,7 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
       also={({ id }) => {
         const version = content.fullerVersion(id);
         if (version === undefined) {
-          const words = isInTopic ? wordsOfPhrase(content, id) : undefined;
+          const words = isInTopic ? wordsOfPhrase(content, id, ownHint(id)) : undefined;
           return (
             words && (
               <WordsRow words={words} phrase={id} memory={id === card.id ? stage : undefined} />
@@ -183,7 +201,7 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
           toRow();
           return;
         }
-        if (list === "words" || (list === undefined && set !== undefined)) {
+        if (foundInList(list) !== undefined || (list === undefined && set !== undefined)) {
           listScroll.returnTo(listName);
           return;
         }

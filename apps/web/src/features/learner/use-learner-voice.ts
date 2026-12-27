@@ -33,6 +33,12 @@ export function useLearner(connection: DbConnection | undefined): LearnerVoice {
   return useSyncExternalStore(subscribe, read, () => unknownLearner);
 }
 
+/** Whether the device knows that no polite word was ever chosen. Only then may a screen ask for it. */
+export function useLacksPoliteWord(connection: DbConnection | undefined): boolean {
+  const { voice, isKnown } = useLearner(connection);
+  return isKnown && voice === undefined;
+}
+
 const nobody = {
   subscribe: () => () => {},
   read: () => unknownLearner,

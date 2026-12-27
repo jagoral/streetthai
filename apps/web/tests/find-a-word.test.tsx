@@ -169,7 +169,7 @@ test("on a small phone with large text the line about allergies stands in full o
   const dish = page.getByRole("link", { name: /curry/ }).first().element();
   expect(line.compareDocumentPosition(dish)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   expect(boxOf(line).bottom).toBeLessThanOrEqual(boxOf(dish).top);
-  expect(getComputedStyle(line).color, "it is no grey print").toBe(getComputedStyle(main).color);
+  expectReadable(main);
   expectNoHorizontalOverflow(main);
 });
 
@@ -188,6 +188,29 @@ test.each([390, 1280])(
     await expect.element(page.getByText("all dishes in Food", { exact: true })).toBeInTheDocument();
     await all.click();
     await expect.poll(app.address).toBe("/food");
+  },
+);
+
+test.each([390, 1280])(
+  "at %i px a taste leads to Food with that choice made, under the warning",
+  async (width) => {
+    await page.viewport(width, 844);
+    const app = await open({ ...withPass, content: withDishes });
+    await field().fill("not spicy");
+    const row = page.getByRole("link", { name: /^Not spicy, \d+ dishes in Food$/ });
+    await expect.element(row).toBeVisible();
+    expect(headings()[0]).toBe("Dishes");
+    const warning = page.getByText(notEverything, { exact: true });
+    expect(boxOf(warning.element()).bottom).toBeLessThanOrEqual(boxOf(row.element()).top);
+    await expect.element(page.getByText(/^Dishes are found by name/)).not.toBeInTheDocument();
+    await row.click();
+    await expect.poll(app.address).toBe("/food");
+    await expect
+      .element(page.getByRole("button", { name: "Not spicy" }))
+      .toHaveAttribute("aria-pressed", "true");
+    await expect
+      .element(page.getByRole("heading", { level: 2, name: /^Not spicy: \d+ dishes$/ }))
+      .toBeVisible();
   },
 );
 

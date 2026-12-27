@@ -39,6 +39,10 @@
     "characters": 108,
     "credits": 48
   },
+  "animals 2026-12-27T03:20:58.113Z": {
+    "characters": 43,
+    "credits": 23
+  },
   "building-numbers 2026-12-25T16:30:18.803Z": {
     "characters": 554,
     "credits": 284
@@ -166,6 +170,10 @@
   "first-days 2026-12-25T17:10:00.066Z": {
     "characters": 192,
     "credits": 100
+  },
+  "first-days 2026-12-26T06:20:45.524Z": {
+    "characters": 57,
+    "credits": 27
   },
   "foods 2026-12-25T09:45:20.687Z": {
     "characters": 508,
@@ -338,6 +346,30 @@
   "introducing-yourself 2026-12-26T02:44:34.986Z": {
     "characters": 1347,
     "credits": 650
+  },
+  "introducing-yourself 2026-12-27T03:08:26.124Z": {
+    "characters": 0,
+    "credits": 0
+  },
+  "introducing-yourself 2026-12-27T03:11:56.208Z": {
+    "characters": 107,
+    "credits": 53
+  },
+  "introducing-yourself 2026-12-27T03:12:12.693Z": {
+    "characters": 201,
+    "credits": 99
+  },
+  "introducing-yourself 2026-12-27T03:18:02.802Z": {
+    "characters": 65,
+    "credits": 32
+  },
+  "introducing-yourself 2026-12-27T03:18:07.577Z": {
+    "characters": 75,
+    "credits": 36
+  },
+  "introducing-yourself 2026-12-27T03:20:01.641Z": {
+    "characters": 33,
+    "credits": 16
   },
   "jobs 2026-12-25T10:30:58.864Z": {
     "characters": 638,
@@ -543,6 +575,10 @@
     "characters": 23,
     "credits": 12
   },
+  "size-weight-age-speed 2026-12-27T03:21:28.595Z": {
+    "characters": 23,
+    "credits": 12
+  },
   "sound-spelling-intro 2026-12-25T07:57:42.380Z": {
     "characters": 686,
     "credits": 342
@@ -675,6 +711,10 @@
     "characters": 285,
     "credits": 151
   },
+  "useful-verbs 2026-12-27T03:21:20.808Z": {
+    "characters": 63,
+    "credits": 29
+  },
   "visiting 2026-12-25T09:30:09.153Z": {
     "characters": 1874,
     "credits": 895
@@ -719,8 +759,8 @@
     "characters": 63,
     "credits": 30
   },
-  "first-days 2026-12-26T06:20:45.524Z": {
-    "characters": 57,
-    "credits": 27
+  "toiletries 2026-12-27T03:21:32.634Z": {
+    "characters": 23,
+    "credits": 12
   }
 }
