@@ -1330,6 +1330,16 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
       transition-duration: 0s !important;
     }
 
+    /* A window opens at its size and in its place, also for the one frame before it counts as open. */
+    [data-starting-style] {
+      scale: none !important;
+      transform: none !important;
+    }
+
+    [data-side][data-starting-style] {
+      translate: none !important;
+    }
+
     [data-moves="true"] > .bookmark-ink {
       transition-duration: 120ms !important;
     }
