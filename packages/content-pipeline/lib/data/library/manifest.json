@@ -15776,6 +15776,18 @@
         },
         {
           "kind": "word",
+          "id": "hobby-ask-singing",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: like, sing, song, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you like singing?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
           "id": "hobby-like-football",
           "situation": "Somebody you have just met asks what you like to do.",
           "intent": "Say that you like playing football: like, then the everyday words for the activity, as its word card says them.",
@@ -15795,6 +15807,18 @@
           "notes": [
             "It is a whole sentence. End the line with *.",
             "The line means: I don't really like playing football",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-ask-football",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: like, kick, ball, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you like playing football?",
             "Use only these words. It is the shortest line that people really say here."
           ]
         },
@@ -15860,6 +15884,18 @@
         },
         {
           "kind": "word",
+          "id": "hobby-ask-muay-thai",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: like, do boxing, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you like doing Muay Thai?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
           "id": "hobby-like-watch-muay-thai",
           "situation": "Somebody you have just met asks what you like to do.",
           "intent": "Say that you like watching Muay Thai: like, then the everyday words for the activity, as its word card says them.",
@@ -15920,6 +15956,18 @@
         },
         {
           "kind": "word",
+          "id": "hobby-ask-gym",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: go, gym, at all, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you ever go to the gym?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
           "id": "hobby-like-running",
           "situation": "Somebody you have just met asks what you like to do.",
           "intent": "Say that you like running: like, then the everyday words for the activity, as its word card says them.",
@@ -15939,6 +15987,18 @@
           "notes": [
             "It is a whole sentence. End the line with *.",
             "The line means: I don't really like running",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-ask-running",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: like, run, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you like running?",
             "Use only these words. It is the shortest line that people really say here."
           ]
         },
@@ -15992,6 +16052,18 @@
         },
         {
           "kind": "word",
+          "id": "hobby-ask-yoga",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: like, do, yoga, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you like doing yoga?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
           "id": "hobby-like-hiking",
           "situation": "Somebody you have just met asks what you like to do.",
           "intent": "Say that you like hiking: like, then the everyday words for the activity, as its word card says them.",
@@ -16011,6 +16083,18 @@
           "notes": [
             "It is a whole sentence. End the line with *.",
             "The line means: I don't really like hiking",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-ask-hiking",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: like, hike, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you like hiking?",
             "Use only these words. It is the shortest line that people really say here."
           ]
         },
@@ -16100,6 +16184,18 @@
         },
         {
           "kind": "word",
+          "id": "hobby-ask-reading",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: like, read, book, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you like reading?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
           "id": "hobby-like-photos",
           "situation": "Somebody you have just met asks what you like to do.",
           "intent": "Say that you like taking photos: like, then the everyday words for the activity, as its word card says them.",
@@ -16119,6 +16215,18 @@
           "notes": [
             "It is a whole sentence. End the line with *.",
             "The line means: I don't really like taking photos",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-ask-photos",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: like, take, picture, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you like taking photos?",
             "Use only these words. It is the shortest line that people really say here."
           ]
         }

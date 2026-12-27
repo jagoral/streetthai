@@ -20,12 +20,12 @@ test('each verb of "Go, eat, sleep, buy" has two or three uses, in the order of 
   expect(counts.filter((count) => count < 2 || count > 3)).toEqual([]);
 });
 
-test('each word of "Hobbies" that has its sound has two or three uses, in the order of the set', () => {
+test('each word of "Hobbies" that has its sound has three uses, in the order of the set', () => {
   const set = packs.find(({ id }) => id === "free-time-activities");
   const ids = Object.keys(hobbyUses).filter((id) => voiced.has(id));
   expect(ids).toEqual(set?.words.map(({ id }) => id));
   const counts = Object.values(hobbyUses).map((uses) => uses.length);
-  expect(counts.filter((count) => count < 2 || count > 3)).toEqual([]);
+  expect(counts.filter((count) => count !== 3)).toEqual([]);
 });
 
 test.each([
