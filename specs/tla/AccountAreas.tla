@@ -15,7 +15,7 @@
     - apps/web/src/lib/area-owners.ts: ChooseArea and FinishSignIn = enterArea, SignOut = leaveArea and leaveEndedArea,
         Remove = removeLeftProgress
     - apps/web/src/sync/exchange.ts: Send, Apply and Receive. The model lets two tabs do it at once, which the lock there
-        forbids, and lets an answer come after a sign-out, which the code does too.
+        forbids. An answer that comes after the sign-in has ended is thrown away, as in the code.
     - apps/web/src/sync/own-progress.ts: Look = find, SayYes and SayNo = its answers. vouched is vouchedKey, known is
         what the kept record holds, and offered is offeredToKey (apps/web/src/lib/area.ts)
     - apps/web/src/sync/delete-old-areas.ts: Delete = deleteOldAreas
@@ -61,8 +61,8 @@
       apps/web/src/sync/older-saves.ts. A browser that cannot list its databases does not find them; the model has
       only browsers that can. What localStorage alone held is gone. The model keeps it, because more facts can only do
       more harm.
-    - After a loss that left nothing in the first area, the browser counts as new: what a guest learns there then
-      goes to whoever signs in first. So signedOut begins again, although a later area can show that somebody signed out.
+    - After a loss that left nothing in the first area, the browser counts as new: whoever signs in first gets that area
+      and is asked about what a guest learned there. So signedOut begins again, although a later area can show that somebody signed out.
     - A sign-in that cannot read the database keeps the person in the area, and nothing is sent from it. At the next
       start with a readable database they get an area of their own before a page sees it: partBeforeUse. The model
       goes there at once.
@@ -81,7 +81,6 @@ Rules == {
   "signing in reads the owner again under the lock",
   "what nobody claimed is joined only after a yes",
   "signing out opens an empty area",
-  "storage that was lost in part is asked about",
   "a tab that stayed open during a loss writes nothing",
   "after a loss the databases of later areas are looked for",
   "an area is deleted only when all of it was sent",
@@ -89,7 +88,8 @@ Rules == {
   "only an area with an owner can be removed",
   "a removed area is never opened again",
   "what was learned while nobody was signed in is asked about",
-  "what may be of somebody is offered to nobody else"
+  "what may be of somebody is offered to nobody else",
+  "an answer counts only while the sign-in that asked lasts"
 }
 ASSUME WITHOUT \subseteq Rules
 Has(rule) == rule \notin WITHOUT
@@ -226,13 +226,17 @@ Apply(t) ==
   /\ request' = [request EXCEPT ![t] = [r EXCEPT !.facts = account'[r.who], !.isBack = TRUE]]
   /\ UNCHANGED <<browser, contents, tabArea, writing, signIn, learned, mayGo, needsYes, old, signedOut, removal, counts, trust, oldTab>>
 
+\* After the sign-in that asked has ended, the answer is thrown away: mayNote in area-record.ts.
 Receive(t) ==
   LET r == request[t]
-      place == PlaceOf(r.area) IN
+      place == PlaceOf(r.area)
+      isWanted == place \in exists
+                     /\ (Has("an answer counts only while the sign-in that asked lasts")
+                         => session[r.area] = r.who /\ vouched[r.area]) IN
   /\ r # NoRequest /\ r.isBack /\ IsKept(t)
-  /\ facts' = IF place \in exists THEN [facts EXCEPT ![place] = @ \cup r.facts] ELSE facts
-  /\ sent' = IF place \in exists THEN [sent EXCEPT ![place] = @ \cup r.facts] ELSE sent
-  /\ known' = IF place \in exists THEN [known EXCEPT ![place] = @ \cup r.facts] ELSE known
+  /\ facts' = IF isWanted THEN [facts EXCEPT ![place] = @ \cup r.facts] ELSE facts
+  /\ sent' = IF isWanted THEN [sent EXCEPT ![place] = @ \cup r.facts] ELSE sent
+  /\ known' = IF isWanted THEN [known EXCEPT ![place] = @ \cup r.facts] ELSE known
   /\ request' = [request EXCEPT ![t] = NoRequest]
   /\ UNCHANGED <<browser, tabArea, writing, signIn, truth, counts, vouched, offered, oldTab>>
 
@@ -430,7 +434,7 @@ LoseKeys ==
   /\ exists' = IF Has("after a loss the databases of later areas are looked for") THEN exists \cup {1} ELSE {1}
   /\ old' = {}
   /\ signedOut' = (facts[1] # {})
-  /\ isFirst' = [isFirst EXCEPT ![1] = facts[1] = {} \/ ~Has("storage that was lost in part is asked about")]
+  /\ isFirst' = [isFirst EXCEPT ![1] = facts[1] = {}]
   /\ owner' = [a \in Areas |-> NOBODY]
   /\ session' = [a \in Areas |-> NOBODY]
   /\ facts' = [a \in Areas |-> IF a \in exists' THEN facts[a] ELSE {}]

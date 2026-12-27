@@ -53,7 +53,7 @@ test.each([
     await expect
       .element(signOut)
       .toHaveAccessibleDescription(
-        `After you sign out, the app starts empty. Your progress is removed from this ${device} once all of it is in your account. Until then it waits here, unseen. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again.`,
+        `After you sign out, the app starts empty. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again. Your progress leaves this ${device} as soon as all of it is in your account.`,
       );
     const words = document.body.textContent;
     expect(words).toContain(

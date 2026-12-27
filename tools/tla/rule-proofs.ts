@@ -55,7 +55,6 @@ export const modelProofs: Readonly<Record<string, ModelProofs>> = {
       { rule: "signing in reads the owner again under the lock", breaks: "OnlyTheirOwn" },
       { rule: "what nobody claimed is joined only after a yes", breaks: "OnlyTheirOwn" },
       { rule: "signing out opens an empty area", breaks: "StartsEmpty" },
-      { rule: "storage that was lost in part is asked about", breaks: "OnlyTheirOwn" },
       { rule: "a tab that stayed open during a loss writes nothing", breaks: "OnlyTheirOwn" },
       { rule: "after a loss the databases of later areas are looked for", breaks: "NothingIsLost" },
       { rule: "an area is deleted only when all of it was sent", breaks: "NothingIsLost" },
@@ -68,6 +67,11 @@ export const modelProofs: Readonly<Record<string, ModelProofs>> = {
       },
       {
         rule: "what may be of somebody is offered to nobody else",
+        breaks: "OnlyTheirOwnIsOffered",
+        bounds: { MAX_OLD_WRITES: 1, MAX_LOST_KEYS: 0, MAX_CRASHES: 0 },
+      },
+      {
+        rule: "an answer counts only while the sign-in that asked lasts",
         breaks: "OnlyTheirOwnIsOffered",
       },
     ],

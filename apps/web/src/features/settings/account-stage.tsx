@@ -1,5 +1,5 @@
 import { Navigate } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, useId, useRef, type RefObject } from "react";
+import { lazy, Suspense, useEffect, useId, useRef, type ReactNode, type RefObject } from "react";
 import { refreshEntitlementFromServer } from "../../billing/entitlement-sync.ts";
 import type { LearnerSession } from "../../billing/session-store.ts";
 import { useLearnerSession } from "../../billing/use-entitlement.ts";
@@ -82,19 +82,13 @@ function Account({
 
   if (session !== null) {
     return (
-      <>
-        <SignedIn
-          title={title}
-          session={session}
-          leaving={leaving}
-          cannotReadSaved={cannotReadSaved}
-        />
+      <SignedIn title={title} session={session} leaving={leaving} cannotReadSaved={cannotReadSaved}>
         {unclaimed !== undefined && (
           <Suspense fallback={null}>
             <UnclaimedRows offer={unclaimed} device="device" className="mt-6 -ml-3 max-w-190" />
           </Suspense>
         )}
-      </>
+      </SignedIn>
     );
   }
   if (leaving.isLoadingAnew) return null;
@@ -128,9 +122,11 @@ interface SignedInProps {
   session: LearnerSession;
   leaving: ReturnType<typeof useSignOut>;
   cannotReadSaved: boolean;
+  /** Stands before the rights, where it is seen without a scroll. */
+  children: ReactNode;
 }
 
-function SignedIn({ title, session, leaving, cannotReadSaved }: SignedInProps) {
+function SignedIn({ title, session, leaving, cannotReadSaved, children }: SignedInProps) {
   const signOutNoteId = useId();
   return (
     <>
@@ -156,6 +152,7 @@ function SignedIn({ title, session, leaving, cannotReadSaved }: SignedInProps) {
       >
         {leaving.words}
       </button>
+      {children}
       <h3
         className={cn(
           settingsLabelClassName,
