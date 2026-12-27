@@ -43,7 +43,7 @@ import {
   stageLines,
   useTrade,
 } from "./stage-cards.tsx";
-import { VoiceSwitch } from "./voice-switch.tsx";
+import { StageMore } from "./stage-more.tsx";
 import { meantWords, useWordMeanings } from "./word-meanings.ts";
 import { WordSwitch, useWordSwitch } from "./word-switch.tsx";
 import { inWholeNames } from "../../lib/in-whole-names.ts";
@@ -180,6 +180,17 @@ export function PhraseStage({
     </>
   );
 
+  const quietVoices: PhraseVoices = {
+    ...chosen,
+    onVoiceChange: (voice) => {
+      setStartUrl(undefined);
+      chosen.onVoiceChange(voice);
+    },
+    onReplyVoiceChange: (voice) => {
+      setStartUrl(undefined);
+      chosen.onReplyVoiceChange(voice);
+    },
+  };
   const place = { memory, isLow };
   const row = [
     fuller && <AlsoSay fuller={fuller} simple={card.id} {...place} />,
@@ -233,14 +244,7 @@ export function PhraseStage({
             />
           )}
           {save !== undefined && <StageSaveWithMessage save={save} isAway={reply !== undefined} />}
-          <VoiceSwitch
-            of={reply === undefined ? "learner" : "local"}
-            voice={reply === undefined ? chosen.voice : chosen.replyVoice}
-            onChange={(voice) => {
-              setStartUrl(undefined);
-              (reply === undefined ? chosen.onVoiceChange : chosen.onReplyVoiceChange)(voice);
-            }}
-          />
+          <StageMore audio={audio} card={card} voices={quietVoices} />
         </>
       }
       foot={

@@ -27,7 +27,7 @@ test("the first price waits silently, and gives nothing about the answer away", 
   expect(tileNames()).toEqual(["20 baht", "40 baht", "50 baht", "60 baht"]);
 
   await userEvent.keyboard(" ");
-  expect(audio.started).toEqual([clipOf(0, "male")]);
+  expect(audio.started).toEqual([clipOf(0, "female")]);
 });
 
 test("the ball hops over equal dashes at an even speed, whatever the vendor says", async () => {
@@ -68,7 +68,7 @@ test("a number key picks, Enter goes on, and the next price plays by itself", as
   await expect.element(heading("Right. It was 20 baht.")).toHaveFocus();
   expect(tileNames()).toEqual(["20 baht, correct answer", "40 baht", "50 baht", "60 baht"]);
   expect(page.getByRole("main").element().querySelector('p[lang="th"]')?.textContent).toBe(
-    priceAt(0).lines.male?.thai,
+    priceAt(0).lines.female?.thai,
   );
   expect(audio.started).toEqual([]);
   await userEvent.keyboard("2");
@@ -135,18 +135,15 @@ test("a pick during the clip lets it play to its end, on the strokes", async () 
   await expect.poll(() => document.querySelector('[data-slot="resting-ball"]')).not.toBeNull();
 });
 
-test("another voice says the same price at once before the pick, and waits after it", async () => {
+test("no switch for the voice stands on the page, and the voices take turns", async () => {
   const { audio } = mountDrill();
-  await page.getByRole("button", { name: "Female" }).click();
-  await expect.poll(() => audio.started).toEqual([clipOf(0, "female")]);
-  await userEvent.keyboard("1");
-  await expect.element(heading("Right. It was 20 baht.")).toBeInTheDocument();
-  await page.getByRole("button", { name: "Male", exact: true }).click();
-  await expect
-    .poll(() => page.getByRole("main").element().querySelector('p[lang="th"]')?.textContent)
-    .toBe(priceAt(0).lines.male?.thai);
-  expect(audio.started).toEqual([clipOf(0, "female")]);
-  await expect.element(page.getByText("1 of 15")).toBeVisible();
+  await expect.element(asks()).toBeVisible();
+  expect(page.getByText("Their voice").query()).toBeNull();
+  await userEvent.keyboard(" ");
+  await answer(0);
+  await expect.poll(() => audio.started).toEqual([clipOf(0, "female"), clipOf(1, "male")]);
+  await answer(1);
+  await expect.poll(() => audio.started.at(-1)).toBe(clipOf(2, "female"));
 });
 
 test("a clip that cannot load says so, the prices stay, and Space tries again", async () => {

@@ -14,7 +14,7 @@ import { HomeStage } from "../src/features/home/home-stage.tsx";
 import { PhraseVoicesProvider, usePhraseVoices } from "../src/features/phrases/phrase-voices.tsx";
 import { PhrasesDesktop } from "../src/features/phrases/phrases-desktop.tsx";
 import { PriceDrillStage } from "../src/features/price-drill/price-drill-stage.tsx";
-import { StageChoice, StageSlower, voiceOptions } from "../src/stage/stage-controls.tsx";
+import { StageChoice, StageSlower } from "../src/stage/stage-controls.tsx";
 import { useStageKeys } from "../src/stage/stage-keys.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
@@ -432,3 +432,8 @@ function focus(element: Element): void {
 async function settle(): Promise<void> {
   for (let frame = 0; frame < 4; frame += 1) await new Promise(requestAnimationFrame);
 }
+
+const voiceOptions = [
+  { value: "male", text: "Male" },
+  { value: "female", text: "Female" },
+] as const;

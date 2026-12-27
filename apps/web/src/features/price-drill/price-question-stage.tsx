@@ -1,4 +1,4 @@
-import { numberWords, type PriceItem, type VendorLine, type Voice } from "@streetthai/content";
+import { numberWords, type PriceItem } from "@streetthai/content";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
@@ -7,13 +7,7 @@ import { PlayButton } from "../../components/play-button.tsx";
 import { cn } from "../../lib/utils.ts";
 import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide, type BallRide } from "../../ride/use-ball-ride.ts";
-import {
-  KeyHint,
-  StageChoice,
-  StagePlayer,
-  StageSlower,
-  voiceOptions,
-} from "../../stage/stage-controls.tsx";
+import { KeyHint, StagePlayer, StageSlower } from "../../stage/stage-controls.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
@@ -37,12 +31,8 @@ export interface PriceQuestionStageProps {
   /** Every price, which gives the full form of a number that was said short. */
   prices: readonly PriceItem[];
   question: PriceQuestion;
-  /** What the vendor says in `voice`. */
-  line: VendorLine;
   index: number;
   total: number;
-  voice: Voice;
-  onVoiceChange: (voice: Voice) => void;
   audio: AudioPlayer;
   pick: number | undefined;
   onPick: (amount: number) => void;
@@ -69,11 +59,8 @@ export interface PriceQuestionStageProps {
 export function PriceQuestionStage({
   prices,
   question,
-  line,
   index,
   total,
-  voice,
-  onVoiceChange,
   audio,
   pick,
   onPick,
@@ -86,18 +73,17 @@ export function PriceQuestionStage({
   isFirstSentence = false,
   motion = browserMotion,
 }: PriceQuestionStageProps) {
+  const { amount: answer, line } = question;
   const window = useStageWindow();
-  const [plays, setPlays] = useState(playAtOnce);
   const [isFresh, setIsFresh] = useState(false);
   const slow = useSlowReplay();
   const playback = useClipPlayback({
     audio,
     url: line.clip?.url,
     ...slow.options,
-    autoPlay: plays || slow.options.autoPlay,
+    autoPlay: playAtOnce || slow.options.autoPlay,
   });
   useSlowerEnd(slow, playback.status);
-  const { amount: answer } = question;
   const sum = useMemo(() => numberSum(line, answer, prices), [answer, line, prices]);
   const words = useMemo(() => meantWords(line), [line]);
   const numbers = useMemo(() => {
@@ -131,13 +117,6 @@ export function PriceQuestionStage({
       scale: window.scale,
       motion,
     });
-  }
-
-  function changeVoice(next: Voice) {
-    bend.current?.();
-    setPlays(!isAnswered);
-    slow.rest();
-    onVoiceChange(next);
   }
 
   const pickKeys = isAnswered
@@ -181,17 +160,6 @@ export function PriceQuestionStage({
           total={total}
           done={index}
         />
-        <div className="-mr-3.5 ml-auto flex shrink-0 items-center gap-2.5">
-          <span aria-hidden="true" className="text-ui-sm text-muted-foreground grand:text-ui-md">
-            Their voice
-          </span>
-          <StageChoice
-            label="Their voice"
-            options={voiceOptions}
-            chosen={voice}
-            onChoose={changeVoice}
-          />
-        </div>
       </div>
       <section
         ref={area}

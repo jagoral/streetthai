@@ -91,12 +91,6 @@ export const politeOptions = voices.map((value) => ({
   text: politeWords[value].syllable.soundSpelling,
 }));
 
-/** The `options` of the voice of whoever is not the learner. */
-export const voiceOptions = [
-  { value: "male", text: "Male" },
-  { value: "female", text: "Female" },
-] as const;
-
 export interface StageSlowerProps {
   slower: boolean;
   onSlowerChange: (slower: boolean) => void;

@@ -1,11 +1,7 @@
 import type { PriceItem } from "@streetthai/content";
 import { expect, test } from "vitest";
 import { drillPrices, pricesForRun } from "../src/features/price-drill/bare-numbers.ts";
-import {
-  drillLength,
-  priceQuestions,
-  questionsInTurns,
-} from "../src/features/price-drill/price-questions.ts";
+import { drillLength, questionsInTurns } from "../src/features/price-drill/price-questions.ts";
 import {
   answerPrice,
   keepTurns,
@@ -25,7 +21,7 @@ test("a run opens with the bare numbers 20 and 60, then says them in a sentence,
   for (let seed = 1; seed <= 100; seed += 1) {
     const random = () => randomFrom(seed * 20_000_003);
     for (const run of [
-      priceQuestions(committedDrillPrices, "male", random()),
+      questionsInTurns(committedDrillPrices, "male", random()),
       questionsInTurns(committedDrillPrices, "female", random()),
     ]) {
       const ids = run.map(({ id }) => id);
@@ -43,7 +39,9 @@ test("a bare number is the word of its Word Set in both voices, with the amounts
   const twentyWord = await wordOf("numbers", "word-twenty");
   const sixtyWord = await wordOf("building-numbers", "word-sixty");
   for (const voice of ["female", "male"] as const) {
-    const [twenty, sixty] = priceQuestions(committedDrillPrices, voice, randomFrom(3));
+    const other = voice === "male" ? "female" : "male";
+    const [twenty] = questionsInTurns(committedDrillPrices, voice, randomFrom(3));
+    const [, sixty] = questionsInTurns(committedDrillPrices, other, randomFrom(3));
     for (const [question, word, amount] of [
       [twenty, twentyWord, 20],
       [sixty, sixtyWord, 60],

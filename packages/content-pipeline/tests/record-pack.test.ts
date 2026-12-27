@@ -413,6 +413,16 @@ test("limited runs no more than its limit at once and still finishes every call"
 });
 
 describe("saysTheSame", () => {
+  test("takes the English spelling of the one loanword a card asks about, and no other word there", () => {
+    const line = "เฟรนด์ภาษาไทยพูดว่ายังไงครับ";
+    expect(saysTheSame(line, "Friend ภาษาไทยพูดว่ายังไงครับ")).toBe(true);
+    for (const heard of ["แฟน", "เพื่อน", "Fan", "Friends", "Money", "Fresh", ""]) {
+      expect(saysTheSame(line, `${heard} ภาษาไทยพูดว่ายังไงครับ`)).toBe(false);
+    }
+    expect(saysTheSame(line, "Friend ภาษาไทยพูดว่ายังไงคะ")).toBe(false);
+    expect(saysTheSame("เพื่อนครับ", "Friend ครับ")).toBe(false);
+  });
+
   test("ignores spaces and punctuation, and accepts other spellings of the same sound", () => {
     expect(saysTheSame("เช็กบิลหน่อยครับ", "เช็คบิลหน่อยครับ")).toBe(true);
     expect(saysTheSame("เปิดแอร์ ได้ไหมคะ", "เปิดแอร์ได้มั้ยคะ?")).toBe(true);
