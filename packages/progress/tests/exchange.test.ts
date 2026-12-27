@@ -37,7 +37,7 @@ const send = (
 
 const stored = ({ version, entries, others }: AccountProgress): AccountProgress => ({
   version,
-  ...parseHeldProgress(JSON.stringify([...entries.values(), ...others])),
+  ...parseHeldProgress(JSON.stringify([...entries.values(), ...others.values()])),
 });
 
 const ids = constantFrom("one", "two");
@@ -91,6 +91,7 @@ describe("an exchange", () => {
     expect(laptop.answer).toEqual({
       version: 2,
       entries: [phrase("hello", { isHeard: true, isBuilt: true }), phrase("bye")],
+      others: [],
       refused: 0,
       isFull: false,
     });
@@ -204,7 +205,7 @@ describe("what cannot be right", () => {
     const full: AccountProgress = {
       version: 1,
       entries: new Map(names.map((name) => [`phrase:${name}`, phrase(name)])),
-      others: [],
+      others: new Map(),
     };
 
     const { answer } = send(full, [phrase("new"), phrase("phrase-0", { isHeard: true })]);
@@ -212,6 +213,7 @@ describe("what cannot be right", () => {
     expect(answer).toEqual({
       version: 2,
       entries: [phrase("phrase-0", { isHeard: true })],
+      others: [],
       refused: 1,
       isFull: true,
     });
@@ -223,6 +225,6 @@ describe("what cannot be right", () => {
 
     const { account } = send(held, [phrase("hello", { isHeard: true })]);
 
-    expect(account.others).toEqual([newer]);
+    expect([...account.others.values()]).toEqual([newer]);
   });
 });
