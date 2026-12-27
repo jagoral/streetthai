@@ -6399,6 +6399,42 @@
       "date": "2026-12-25"
     }
   ],
+  "dont-know-this-person": [
+    {
+      "textHash": "e94a7348374cc4404dbe6ac9d237d3a83b3884fe9fe90cdd5ef1c62a13edfc03",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่รู้จักคนนี้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่ต้องกลัวนะครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "e94a7348374cc4404dbe6ac9d237d3a83b3884fe9fe90cdd5ef1c62a13edfc03",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "(I) don't know this person [polite statement: male / female]. Completely natural everyday spoken Thai; omitting the subject pronoun is standard and the polite statement particles are correct.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "What happened? / What's going on? [polite question: male / female]. Completely natural everyday spoken Thai; the polite question particles (including female คะ) are used correctly.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
   "dont-like-running": [
     {
       "textHash": "f97ee18141f1f94bb6783fb3b6717fc6a79ec3eaf079e76e30e8890f870462d5",

@@ -80,6 +80,21 @@ export const factChecks: readonly FactCheck[] = [
     date: "2026-12-27",
   },
   {
+    id: "dont-know-this-person",
+    textHash: "e94a7348374cc4404dbe6ac9d237d3a83b3884fe9fe90cdd5ef1c62a13edfc03",
+    facts: [
+      {
+        claim: "Somebody who is followed goes to the nearest people or to an open shop.",
+        source: "https://rcmp.ca/en/bc/safety-tips/personal-safety/be-street-smart",
+      },
+      {
+        claim: "Somebody in danger draws attention and shouts for help.",
+        source: "https://travel.gc.ca/assistance/emergency-info/sexual-assault-abroad",
+      },
+    ],
+    date: "2026-12-27",
+  },
+  {
     id: "to-hospital",
     textHash: "3417870688aaa89221479a8797e2884a337c7b6b9ff9fed969d2f31f517fe990",
     facts: [
