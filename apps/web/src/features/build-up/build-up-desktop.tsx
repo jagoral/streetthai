@@ -8,6 +8,7 @@ import { WaitingStage } from "../phrases/phrases-desktop.tsx";
 import { TopicPane, type TopicPaneProps } from "../topics/topic-pane.tsx";
 import { buildUpKey } from "../topics/topic-words.ts";
 import { BuildUpStage, type BuildUpStageProps } from "./build-up-stage.tsx";
+import { asTitle } from "../../lib/as-title.ts";
 
 export interface BuildUpDesktopProps extends Omit<BuildUpStageProps, "onPlayback"> {
   topic: TopicSummary;
@@ -47,7 +48,7 @@ export function BuildUpDesktop({
       {isOpen ? (
         <BuildUpStage onPlayback={setPlayback} {...stage} />
       ) : (
-        <WaitingStage title={summary.meaning} />
+        <WaitingStage title={asTitle(summary.meaning)} />
       )}
     </ListStage>
   );

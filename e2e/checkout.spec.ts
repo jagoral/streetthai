@@ -48,7 +48,7 @@ test("a locked phrase opens the Paywall, and buying the Thailand Pass opens the 
   expect(openedPayloads[0]?.customData?.art16mConsentedAt).toEqual(expect.any(String));
   await page.getByRole("button", { name: "Done" }).click();
 
-  await expect(page.getByRole("heading", { level: 2, name: locked.meaning })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: title, exact: true })).toBeVisible();
   expect(new URL(page.url()).pathname).toBe(`/phrases/${locked.id}`);
   await expect(page.getByRole("link", { name: `${title}, open` })).toBeVisible();
   await expect(page.getByRole("link", { name: /, locked$/ })).toHaveCount(0);

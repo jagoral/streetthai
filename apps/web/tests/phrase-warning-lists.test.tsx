@@ -88,7 +88,7 @@ test.each([
       learnedToday(opened),
     ]);
     await mountApp("/", { content, local });
-    const heading = page.getByRole("heading", { level: 2, name: `${title}.` });
+    const heading = page.getByRole("heading", { level: 2, name: title });
     const words = page.getByText(warning, { exact: true });
     await expect.element(words).toBeVisible();
     await expect.poll(() => syllables().length).toBeGreaterThan(0);

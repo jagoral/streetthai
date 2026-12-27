@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { metDaysKey } from "../src/features/old-lines/met-days.ts";
 import { placesKey } from "../src/features/topics/places.ts";
+import { asTitle } from "../src/lib/as-title.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { course, oldPhrasesCatalog, warningCatalog } from "./old-phrases-library.ts";
 import { boxOf, expectNoHorizontalOverflow } from "./screen-checks.ts";
@@ -94,7 +95,7 @@ test("after the last new phrase the others stand there, then the day is done, an
   expect(app.audio.started).toHaveLength(heard);
   await page.getByRole("button", { name: "Go on to “The Scene way”" }).click();
   await expect
-    .element(page.getByRole("heading", { level: 2, name: "I'm learning Thai." }))
+    .element(page.getByRole("heading", { level: 2, name: "I'm learning Thai" }))
     .toBeVisible();
   await expect.element(page.getByRole("button", { name: "Next phrase" })).toBeVisible();
   expect(app.address()).toBe("/");
@@ -160,7 +161,7 @@ function openHome(met: readonly string[] = firstTwo, content = oldPhrasesCatalog
 
 async function goOnFrom(id: string | undefined) {
   const name = oldPhrasesCatalog.phrases.find((phrase) => phrase.id === id)?.meaning ?? "";
-  const heading = page.getByRole("heading", { level: 2, name, exact: true });
+  const heading = page.getByRole("heading", { level: 2, name: asTitle(name), exact: true });
   await expect.element(heading).toBeVisible();
   await page.getByRole("button", { name: "Next phrase" }).click();
   await expect.element(heading).not.toBeInTheDocument();

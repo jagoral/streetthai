@@ -320,7 +320,7 @@ export function HomeStage({
               </p>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
                 <h2 className="min-w-0 text-ui-title grand:text-ui-title-wide">
-                  {next.phrase.meaning}
+                  {asTitle(next.phrase.meaning)}
                 </h2>
                 {saving !== undefined && (
                   <SavedProvider
