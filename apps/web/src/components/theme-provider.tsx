@@ -62,7 +62,9 @@ export function ThemeProvider({
 
   return (
     <ThemeContext value={{ theme, setTheme, isRead: mounted }}>
-      <ScriptOnce>{themeScript(storageKey, defaultTheme) + beforePaint}</ScriptOnce>
+      {import.meta.env.SSR && (
+        <ScriptOnce>{themeScript(storageKey, defaultTheme) + beforePaint}</ScriptOnce>
+      )}
       {children}
     </ThemeContext>
   );
