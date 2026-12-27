@@ -301,7 +301,7 @@ export const streetFood: MapTopic = {
           id: "no-sugar",
           meaning: "Don't add sugar, please.",
           intent: "Ordering an iced coffee or tea. Ask the seller not to put sugar in.",
-          hint: "Keep the line, the Word Meanings, the replies and the tip.",
+          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Say it as you order. Milky iced coffee and tea often have sweet condensed milk, and sellers may still add it.",
           sentence: "statement",
           to: "vendor",
           verbs: ["put-in"],
