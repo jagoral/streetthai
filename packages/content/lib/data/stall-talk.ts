@@ -15,13 +15,13 @@ export const stallDrinks = [
     slug: "thai-iced-tea",
     name: "A Thai iced tea",
     meaning: "One Thai iced tea, please.",
-    baht: [20, 50],
+    baht: [20, 30],
   },
   {
     slug: "mango-smoothie",
     name: "A mango smoothie",
     meaning: "One mango smoothie, please.",
-    baht: [50, 100],
+    baht: [30, 50],
   },
 ] as const;
 
@@ -82,8 +82,8 @@ export const stallReplies = {
 /** What a drink can cost, in baht. The seller names one price in each talk, so the Learner has to listen. */
 export const stallPrices = [
   { baht: 20, to: "how-much", meaning: "Twenty baht." },
+  { baht: 30, to: "check-bill", meaning: "Thirty baht." },
   { baht: 50, to: "one-mat", meaning: "Fifty baht." },
-  { baht: 100, to: "sorry-what", meaning: "It's one hundred baht." },
 ] as const;
 
 /**

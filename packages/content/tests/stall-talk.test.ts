@@ -59,8 +59,8 @@ describe("the talk at the drinks stall", () => {
     const prices = talk?.prices ?? [];
     expect(prices.map((price) => [price.baht, price.card.meaning])).toEqual([
       [20, "Twenty baht."],
+      [30, "Thirty baht."],
       [50, "Fifty baht."],
-      [100, "It's one hundred baht."],
     ]);
     const drinks = talk?.drinks ?? [];
     expect(drinks.map(({ slug, card: { meaning } }) => [slug, meaning])).toEqual([
@@ -158,6 +158,7 @@ const replies = {
   "thank-you": ["Come again!", "Thank you!"],
   "speak-slowly": ["I'll speak slower.", "Sure."],
   "sorry-what": ["It's one hundred baht.", "Where are you going?"],
+  "check-bill": ["Thirty baht.", "Just a moment, please."],
   "one-mat": ["Fifty baht.", "Would you like an umbrella too?"],
   "less-sweet": ["Sure, got it.", "How sweet, in percent?"],
   "no-bag": ["Sure, okay.", "Would you like a receipt?"],
@@ -199,6 +200,7 @@ function catalogOf({ checked = [], mode = "user-testing", ...setup }: Setup = {}
       "greetings",
       [
         "how-much",
+        "check-bill",
         "thank-you",
         "speak-slowly",
         "yes-please",

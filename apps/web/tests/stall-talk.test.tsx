@@ -57,7 +57,7 @@ test("the Learner orders, wishes, understands and pays, and the seller comes bac
     .element(page.getByRole("heading", { name: "The seller will say one of these prices." }))
     .toHaveFocus();
   expect(opened.audio.started).toEqual([]);
-  await press("Play 50 baht");
+  await press("Play 30 baht");
   expect(opened.audio.started).toEqual([prices[1]?.card.lines.female.clip?.url]);
   await press("Go to the stall");
   expect(heading()).toBe("It is your turn.");

@@ -158,7 +158,7 @@ describe("the talk", () => {
   test("a drink costs what fits it, and something else than the last one", () => {
     const costs = new Set<string>();
     assert(
-      property(talks, constantFrom(20, 50, 100), (setup, baht) => {
+      property(talks, constantFrom(20, 30, 50, 100), (setup, baht) => {
         const { run, plan: of } = played({ ...setup, last: { ...last, baht } });
         const price = priceOf(of, run.story).baht;
         expect(price).not.toBe(baht);
@@ -167,10 +167,10 @@ describe("the talk", () => {
       seeded,
     );
     expect([...costs].toSorted()).toEqual([
-      "mango-smoothie 100",
+      "mango-smoothie 30",
       "mango-smoothie 50",
       "thai-iced-tea 20",
-      "thai-iced-tea 50",
+      "thai-iced-tea 30",
     ]);
   });
 
@@ -323,6 +323,14 @@ describe("the last talk on the device", () => {
     expect(visits.last()).toBeUndefined();
     visits.finished(visit);
     expect(createStallVisits(() => storage).last()).toEqual(visit);
+  });
+
+  test("a talk from before, with a price that is gone and without its lines, is still read", () => {
+    const storage = mapStorage();
+    storage.setItem(stallVisitKey, '{"visits":2,"drink":"A mango smoothie","baht":100}');
+    const kept = createStallVisits(() => storage).last();
+    expect(kept).toEqual({ visits: 2, drink: "A mango smoothie", baht: 100, said: [] });
+    expect(played({ last: kept }).run.page).toBe("paid");
   });
 
   test("belongs to one account, and another one on the same device begins with its first talk", () => {
