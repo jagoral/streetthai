@@ -40,6 +40,7 @@ import { OrderSlip } from "./order-slip.tsx";
 import { adviceOf, TasteAdvice, TasteLine } from "./taste-line.tsx";
 import { playWith, useStopOnClose } from "./show-the-vendor.tsx";
 import { clipsOf, useDishOrder, type DishOrder } from "./use-dish-order.ts";
+import { useFromMemory } from "./use-from-memory.ts";
 import { useOrderSound, type OrderSound } from "./use-order-sound.ts";
 import { useSpokenLines } from "./use-spoken-lines.ts";
 
@@ -295,6 +296,7 @@ function Order({ dish, said, sound: handle, audio, slower, voice, motion, food }
     playbackRate,
     motion,
   });
+  const memory = useFromMemory(said.lineNames, sound);
   useImperativeHandle(handle, () => sound);
   useStageKeys({ " ": said.order.clip === undefined ? undefined : sound.play.toggle });
   return (
@@ -332,6 +334,7 @@ function Order({ dish, said, sound: handle, audio, slower, voice, motion, food }
       <OrderSlip
         dish={dish}
         food={food}
+        memory={memory}
         said={said}
         sound={sound}
         voice={voice}

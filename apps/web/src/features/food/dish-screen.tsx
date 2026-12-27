@@ -8,7 +8,6 @@ import { Chevron } from "../../components/chevron.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import { hiddenForFood, hiddenUnderHeadForFood } from "../../components/device-marks.tsx";
-import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
@@ -25,6 +24,7 @@ import { ShowTheVendor } from "./show-the-vendor.tsx";
 import { adviceOf, TasteAdvice, TasteLine } from "./taste-line.tsx";
 import { clipsOf, useDishOrder } from "./use-dish-order.ts";
 import { useEndedWish } from "./use-ended-wish.ts";
+import { FromMemoryLink } from "./from-memory-link.tsx";
 import { useFromMemory } from "./use-from-memory.ts";
 import { useOrderSound } from "./use-order-sound.ts";
 import { useSpokenLines } from "./use-spoken-lines.ts";
@@ -193,18 +193,11 @@ export function DishScreen({
             />
           )}
           {said.order.clip !== undefined && (
-            <button
-              type="button"
-              data-slot="from-memory"
-              onClick={() => {
-                setIsLonger(false);
-                memory.toggle();
-                if (!memory.isAsking) showWhatToDo();
-              }}
-              className="ml-auto min-h-11 text-ui-md text-muted-foreground underline underline-offset-4 hover:text-foreground"
-            >
-              {memory.isAsking ? "Show the words" : "Say it from memory"}
-            </button>
+            <FromMemoryLink
+              memory={memory}
+              onPress={() => setIsLonger(false)}
+              className="min-h-11"
+            />
           )}
         </div>
         {isLonger && longer !== undefined && (
@@ -233,13 +226,6 @@ export function DishScreen({
       </div>
     </ScreenFrame>
   );
-}
-
-/** The head of the slip says what to do. A long order may have pushed it out of sight. */
-function showWhatToDo(): void {
-  document
-    .querySelector('[data-slot="order-head"]')
-    ?.scrollIntoView({ block: "nearest", behavior: prefersReducedMotion() ? "instant" : "smooth" });
 }
 
 const noChanges: readonly OrderChange[] = [];

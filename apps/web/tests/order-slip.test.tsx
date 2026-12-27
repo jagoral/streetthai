@@ -263,25 +263,53 @@ test("the hint of a new line leaves when the choice is taken back, and when the 
   await expect.element(hint).not.toBeInTheDocument();
 });
 
-test("an order is said from memory: its words come back sentence by sentence, each after one voice", async () => {
-  await page.viewport(390, 844);
-  const { audio } = await mountApp("/food/pad-kra-pao", { content: recorded });
-  await page.getByRole("button", { name: "Fried egg" }).click();
-  await page.getByRole("button", { name: "Say it from memory" }).click();
-  await expect.element(page.getByText("Say it aloud in Thai, then press Play.")).toBeVisible();
-  expect(shownWords()).toEqual([false, false]);
-  const height = boxOf(slot("order-line")).height;
-  await page.getByRole("button", { name: "Play: Add a fried egg, please." }).click();
-  await expect.poll(shownWords).toEqual([false, true]);
-  await expect.poll(() => audio.started).toHaveLength(1);
-  audio.finish();
-  await expect.element(yourTurn()).not.toBeInTheDocument();
-  expect(audio.started).toHaveLength(1);
-  await page.getByRole("button", { name: "Play your order" }).click();
-  await expect.poll(shownWords).toEqual([true, true]);
-  expect(boxOf(slot("order-line")).height).toBe(height);
-  await expect.element(page.getByRole("button", { name: "Say it from memory" })).toBeVisible();
-});
+test.each([
+  [390, 844],
+  [1024, 768],
+  [1280, 720],
+  [1440, 900],
+])(
+  "at %i x %i an order is said from memory: its words come back sentence by sentence, each after one voice",
+  async (width, height) => {
+    await page.viewport(width, height);
+    const { audio } = await mountApp("/food/pad-kra-pao", { content: recorded });
+    await page.getByRole("button", { name: "Fried egg" }).click();
+    await page.getByRole("button", { name: "Say it from memory" }).click();
+    await expect.element(page.getByText("Say it aloud in Thai, then press Play.")).toBeVisible();
+    expect(shownWords()).toEqual([false, false]);
+    const lineHeight = boxOf(slot("order-line")).height;
+    await page.getByRole("button", { name: "Play: Add a fried egg, please." }).click();
+    await expect.poll(shownWords).toEqual([false, true]);
+    await expect.poll(() => audio.started).toHaveLength(1);
+    audio.finish();
+    await expect.element(yourTurn()).not.toBeInTheDocument();
+    expect(audio.started).toHaveLength(1);
+    await page.getByRole("button", { name: "Play your order" }).click();
+    await expect.poll(shownWords).toEqual([true, true]);
+    expect(boxOf(slot("order-line")).height).toBe(lineHeight);
+    await expect.element(page.getByRole("button", { name: "Say it from memory" })).toBeVisible();
+  },
+);
+
+test.each([
+  [1024, 768],
+  [1280, 720],
+])(
+  "at %i x %i the slip keeps its places when the words go and come back",
+  async (width, height) => {
+    await page.viewport(width, height);
+    await mountApp("/food/pad-kra-pao", { content: recorded });
+    await page.getByRole("button", { name: "Fried egg" }).click();
+    await settle(page.getByRole("main").element());
+    const before = slipPlaces();
+    await page.getByRole("button", { name: "Say it from memory" }).click();
+    const back = page.getByRole("button", { name: "Show the words" });
+    await expect.element(back).toBeVisible();
+    expect(slipPlaces()).toEqual(before);
+    await back.click();
+    expect(slipPlaces()).toEqual(before);
+  },
+);
 
 test("each sentence of a long order comes into sight when it is said, until somebody scrolls", async () => {
   await page.viewport(390, 664);
@@ -951,4 +979,11 @@ test("on a laptop the arrows go on to the next dish after a click on a wish", as
 function focusOn(button: Locator): void {
   const element = button.element();
   if (element instanceof HTMLElement) element.focus();
+}
+
+function slipPlaces() {
+  return ["order-head", "order-line", "from-memory"].map((name) => {
+    const { top, height: tall } = boxOf(slot(name));
+    return [name, Math.round(top), Math.round(tall)];
+  });
 }

@@ -15,6 +15,7 @@ import { useStageWindow, type StageWindow } from "../../stage/stage-window.ts";
 import type { WordsBox } from "../../stage/stage-words.tsx";
 import { everywhereWishes, type FoodMemoryStore } from "./food-memory.ts";
 import { InEveryDishToo, NotInThisOrder, useHowItStays } from "./in-every-dish.tsx";
+import { FromMemoryLink } from "./from-memory-link.tsx";
 import { LongerWay, LongerWayButton } from "./longer-way.tsx";
 import { MeatChoice } from "./meat-choice.tsx";
 import { OrderWords } from "./order-words.tsx";
@@ -93,6 +94,7 @@ export function OrderSlip({
   const isTwoRows = isPhone && longer === undefined;
   const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
   const isAsking = memory?.isAsking === true;
+  const isFull = chosen.length > 1;
   const everyDishWish = (index: number) =>
     isAsking || (sound.isYourTurn && at === index)
       ? []
@@ -119,7 +121,7 @@ export function OrderSlip({
         "order-slip relative shrink-0 text-card-foreground",
         isPhone
           ? "z-10 -mx-4 px-4.5 pt-3 pb-5 max-[359px]:-mx-2 max-[359px]:px-1.5"
-          : "-mx-6 px-6 pt-2 pb-3 tall:pt-4 tall:pb-4",
+          : cn("-mx-6 px-6 pt-2 tall:pt-4", isFull ? "pb-1 tall:pb-2" : "pb-3 tall:pb-4"),
       )}
     >
       <div
@@ -135,8 +137,13 @@ export function OrderSlip({
           />
         )}
         <div className={cn("min-w-0 flex-1 basis-32", isPhone && "min-h-16")}>
-          <div className="flex flex-wrap items-center gap-x-3.5">
-            <div>
+          <div
+            className={cn(
+              "flex items-center gap-x-3.5",
+              isPhone ? "flex-wrap" : "max-[1199px]:gap-x-2",
+            )}
+          >
+            <div className={cn(!isPhone && "shrink-0")}>
               <h2 id="your-order" className="text-ui-lead-lg leading-6 font-medium">
                 Your order
               </h2>
@@ -144,8 +151,15 @@ export function OrderSlip({
                 <p className="text-ui-sm leading-5 text-muted-foreground">AI voice</p>
               )}
             </div>
+            {isAsking && !isPhone && (
+              <p className="ml-auto text-ui-md text-balance text-muted-foreground max-[1199px]:text-ui-sm max-[1199px]:leading-4">
+                {sayItAloud}
+              </p>
+            )}
             {canPlay && (
-              <div className={cn("ml-auto", isPhone && "-my-1")}>
+              <div
+                className={cn(isAsking && !isPhone ? "shrink-0" : "ml-auto", isPhone && "-my-1")}
+              >
                 <StageSlower
                   slower={playbackRate !== 1}
                   onSlowerChange={
@@ -173,6 +187,7 @@ export function OrderSlip({
       <ClipError playback={play} className="pb-2 text-left" />
       <ol
         ref={list}
+        data-slot="order-lines"
         data-ride-still={isPhone ? "" : undefined}
         aria-label="Your order, line by line"
       >
@@ -261,6 +276,18 @@ export function OrderSlip({
         ))}
       </ol>
       {food !== undefined && <NotInThisOrder key={slug} dish={dish} said={said} store={food} />}
+      {!isPhone && memory !== undefined && canPlay && (
+        <div
+          className={cn(
+            "flex",
+            isFull
+              ? "[[data-slot=order-lines]+&]:-mt-2 tall:[[data-slot=order-lines]+&]:-mt-0.5"
+              : "pt-1",
+          )}
+        >
+          <FromMemoryLink memory={memory} onPress={() => setIsLonger(false)} className="min-h-6" />
+        </div>
+      )}
     </section>
   );
 }
