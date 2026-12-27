@@ -13,7 +13,7 @@ type Way =
   | { readonly open: string };
 
 const firstConversation = "The first conversation teaches the answer before the lessons.";
-const yes = { tip: "no-thank-you", says: "To accept, say ao" };
+const yes = { line: "yes-please" };
 const right = { tip: "have-this-one", says: "say châi" };
 
 /** Every question that a reply of the free Topics asks: `card: reply` and what answers it. */
@@ -47,7 +47,7 @@ const ways: Readonly<Record<string, Way>> = {
   },
   "work-at-a-company: What kind of work?": { tip: "work-online", says: "name your job" },
   "studying: What are you studying?": { line: "learning-thai" },
-  "studying: Which year are you in?": { tip: "studying", says: "which year" },
+  "studying: Which year are you in?": { tip: "studying", says: "second year" },
   "retired: What did you do before?": { tip: "retired", says: "your old job" },
   "sorry-what: What's your name?": { line: "my-name-sam" },
   "not-spicy: No chili at all, right?": { line: "thats-right" },

@@ -1504,7 +1504,7 @@
       "id": "medicine-for-this",
       "status": "generated",
       "meaning": "Do you have medicine for this?",
-      "tip": "Show the sore spot while you say it, or name the problem first and then ask mii yaa mái.",
+      "tip": "Show a photo and say pʉ̂an, friend, before the line. Or say pʉ̂an bpùat hǔa, my friend has a headache, then mii yaa mái.",
       "lines": {
         "male": {
           "thai": "เป็นแบบนี้ มียาไหมครับ",
