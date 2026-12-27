@@ -3,6 +3,7 @@ import { spokenWords } from "@streetthai/ui";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "../../lib/utils.ts";
 import type { WordsBox } from "../../stage/stage-words.tsx";
+import { arrowSteps, moveFocus } from "./arrow-focus.ts";
 
 export interface MeatChoiceProps {
   /** The word that it stands round, over its meaning. Without it the button stands under the line, with its name. */
@@ -50,7 +51,7 @@ export function MeatChoice({
       target instanceof Node && place.current?.contains(target) === true;
     const press = (event: KeyboardEvent) => {
       if (event.key === " " && !isInside(event)) return setIsOpen(false);
-      const step = steps.get(event.key);
+      const step = arrowSteps.get(event.key);
       if (event.key !== "Escape" && (step === undefined || !isInside(event))) return;
       event.preventDefault();
       event.stopImmediatePropagation();
@@ -200,17 +201,5 @@ function MeatSound({ order: { choice, lines }, voice, className }: MeatSoundProp
   );
 }
 
-function moveFocus(place: HTMLElement | null, step: number): void {
-  const buttons = [...(place?.querySelectorAll("button") ?? [])];
-  const from = buttons.findIndex((button) => button === document.activeElement);
-  buttons[(from + step + buttons.length) % buttons.length]?.focus();
-}
-
-const steps: ReadonlyMap<string, number> = new Map([
-  ["ArrowDown", 1],
-  ["ArrowRight", 1],
-  ["ArrowUp", -1],
-  ["ArrowLeft", -1],
-]);
 /** The list begins no further right, in px, so that it stays on the slip. */
 const furthestLeft = 90;
