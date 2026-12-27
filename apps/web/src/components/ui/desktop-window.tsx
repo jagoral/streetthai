@@ -1,6 +1,7 @@
 import { Dialog } from "@base-ui/react/dialog";
 import type { ReactNode } from "react";
 import { cn } from "../../lib/utils.ts";
+import { holdFocus } from "./hold-focus.ts";
 import { ModalBackdrop } from "./modal-backdrop.tsx";
 
 export interface DesktopWindowProps
@@ -21,7 +22,7 @@ export function DesktopWindow({
 }: DesktopWindowProps) {
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
-      <Dialog.Portal>
+      <Dialog.Portal onMouseDown={holdFocus}>
         <ModalBackdrop />
         <Dialog.Popup
           {...focus}

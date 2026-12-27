@@ -9,6 +9,7 @@ import {
   BottomSheetTitle,
   TallBottomSheetContent,
 } from "../../components/ui/bottom-sheet.tsx";
+import { holdFocus } from "../../components/ui/hold-focus.ts";
 import { ModalBackdrop } from "../../components/ui/modal-backdrop.tsx";
 import { cn } from "../../lib/utils.ts";
 import { useIsDesktop } from "../../stage/stage-window.ts";
@@ -65,7 +66,7 @@ function OpenedPopup({ paywall, form }: OpenedPopupProps) {
 
   return wasDesktop ? (
     <Dialog.Root {...root}>
-      <Dialog.Portal>
+      <Dialog.Portal onMouseDown={holdFocus}>
         <ModalBackdrop />
         <Dialog.Popup
           finalFocus={finalFocus}
