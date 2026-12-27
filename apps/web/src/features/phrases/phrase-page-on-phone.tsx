@@ -3,7 +3,7 @@ import { getRouteApi, useHydrated, useLocation, useNavigate } from "@tanstack/re
 import { useEffect, useRef } from "react";
 import { useAccess } from "../../billing/access-store.ts";
 import { forgetListStart } from "../../lib/list-start.ts";
-import { endOfDay } from "../old-lines/use-old-phrases.ts";
+import { endOfDay } from "../old-lines/end-of-day.ts";
 import { useOwnHint } from "../conversation/own-words.ts";
 import { foundInList, listSearch } from "../saved/list-search.ts";
 import { openRowBeside } from "../saved/saved-rows.ts";

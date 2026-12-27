@@ -24,10 +24,10 @@ import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
 import { SaveButton, SaveMessage } from "../saved/save-button.tsx";
 import { SavedProvider, useSavedHere, type Saving } from "../saved/use-saved.tsx";
 import { TrailBar } from "../steps/trail-bar.tsx";
+import { earlierTitle } from "./names.ts";
 import {
   MissedKey,
   WhatToDo,
-  earlierTitle,
   hiddenWordsClassName,
   placeText,
   useTrail,

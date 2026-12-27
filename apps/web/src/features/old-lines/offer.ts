@@ -1,11 +1,9 @@
+import { oldLinesBefore } from "./end-of-day.ts";
 import type { LocalDay, Offer } from "./met-days.ts";
 import type { OldLine } from "./old-lines.ts";
 
 /** How many old lines come back on one day, at most. */
 export const oldLinesADay = 6;
-
-/** How many of them come before the new phrases, at most. The others come after the Scene of the day. */
-export const oldLinesBefore = 4;
 
 /**
  * The lines that come back today, out of `due`: those that came back once and have rested for two days, so that

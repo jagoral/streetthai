@@ -1,6 +1,6 @@
 import type { Voice } from "@streetthai/content";
 import { createFileRoute, useHydrated, useRouter } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type Ref } from "react";
+import { Suspense, lazy, useEffect, useRef, useState, type Ref } from "react";
 import { useAccess } from "../../billing/access-store.ts";
 import { useAwaitsPaidAccess } from "../../billing/last-access.ts";
 import { addressOf, openPlace } from "../../features/conversation/conversation-address.ts";
@@ -18,9 +18,9 @@ import {
   useLearner,
   useLearnerVoiceChoice,
 } from "../../features/learner/use-learner-voice.ts";
-import { nameOfNext } from "../../features/old-lines/old-phrase-parts.tsx";
-import { OldPhraseStage } from "../../features/old-lines/old-phrase-stage.tsx";
-import { endOfDay, useOldPhrases } from "../../features/old-lines/use-old-phrases.ts";
+import { nameOfNext } from "../../features/old-lines/names.ts";
+import { endOfDay } from "../../features/old-lines/end-of-day.ts";
+import { useOldPhrases } from "../../features/old-lines/use-old-phrases.ts";
 import { useOpener } from "../../lib/focus-return.ts";
 import { ByWidth } from "../../stage/by-width.tsx";
 
@@ -171,6 +171,12 @@ function LandingStates({ content, startRef, onStart, onResume }: LandingStatesPr
 
 const states: readonly (Voice | undefined)[] = [undefined, "male", "female"];
 
+/** Only a desktop shows it, and only on a day with old phrases, so nobody else loads it. */
+const OldPhraseStage = lazy(async () => {
+  const { OldPhraseStage: stage } = await import("../../features/old-lines/old-phrase-stage.tsx");
+  return { default: stage };
+});
+
 function HomePage() {
   const {
     audio,
@@ -233,23 +239,25 @@ function HomePage() {
       }
       desktop={
         oldLeft > 0 ? (
-          <OldPhraseStage
-            old={old}
-            content={content}
-            clock={clock}
-            audio={audio}
-            slower={slower}
-            voice={voice}
-            asksVoice={asksVoice}
-            onVoiceChange={choose}
-            saving={saving}
-            after={nameOfNext(next)}
-            onEnd={() => {
-              hasBegun.current = true;
-              old.leave();
-              old.close();
-            }}
-          />
+          <Suspense fallback={<main aria-busy="true" className="h-dvh bg-background" />}>
+            <OldPhraseStage
+              old={old}
+              content={content}
+              clock={clock}
+              audio={audio}
+              slower={slower}
+              voice={voice}
+              asksVoice={asksVoice}
+              onVoiceChange={choose}
+              saving={saving}
+              after={nameOfNext(next)}
+              onEnd={() => {
+                hasBegun.current = true;
+                old.leave();
+                old.close();
+              }}
+            />
+          </Suspense>
         ) : (
           <HomeStage
             {...source}

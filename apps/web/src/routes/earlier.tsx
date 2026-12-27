@@ -3,7 +3,7 @@ import { useAccess } from "../billing/access-store.ts";
 import { useAwaitsPaidAccess } from "../billing/last-access.ts";
 import { useNextOnHome } from "../features/home/use-next-on-home.ts";
 import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
-import { earlierTitle, nameOfNext } from "../features/old-lines/old-phrase-parts.tsx";
+import { earlierTitle, nameOfNext } from "../features/old-lines/names.ts";
 import { EmptyScreen, OldPhraseScreen } from "../features/old-lines/old-phrase-screen.tsx";
 import { useOldPhrases } from "../features/old-lines/use-old-phrases.ts";
 import { PhraseVoicesProvider, usePhraseVoices } from "../features/phrases/phrase-voices.tsx";

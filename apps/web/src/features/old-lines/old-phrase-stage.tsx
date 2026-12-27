@@ -24,10 +24,10 @@ import { HomeSave } from "../saved/save-button.tsx";
 import { SavedProvider, useSavedHere, type Saving } from "../saved/use-saved.tsx";
 import { TrailBar } from "../steps/trail-bar.tsx";
 import { TopicPicture } from "../topics/topic-picture.tsx";
+import { earlierTitle } from "./names.ts";
 import {
   MissedKey,
   WhatToDo,
-  earlierTitle,
   hiddenWordsClassName,
   placeText,
   useTrail,

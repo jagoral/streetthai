@@ -12,7 +12,7 @@ import type { SceneSeen, StageMemory } from "../../stage/stage-memory.ts";
 import { SkippedNote } from "../conversation/skipped-note.tsx";
 import type { SoundsMark } from "../sounds/sounds-mark.ts";
 import { SoundsRow } from "../sounds/sounds-row.tsx";
-import { earlierTitle } from "../old-lines/old-phrase-parts.tsx";
+import { earlierTitle } from "../old-lines/names.ts";
 import { FinishedNote } from "../topics/finished-note.tsx";
 import type { NextPhrase } from "../topics/next-phrase.ts";
 import { TopicPicture } from "../topics/topic-picture.tsx";

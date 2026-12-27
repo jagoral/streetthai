@@ -3,11 +3,7 @@ import { useMemo, useState } from "react";
 import { asTitle } from "../../lib/as-title.ts";
 import { cn } from "../../lib/utils.ts";
 import { keepFocus } from "../../stage/stage-keys.ts";
-import type { NextPhrase } from "../topics/next-phrase.ts";
 import type { OldPhrases } from "./use-old-phrases.ts";
-
-/** What the page of the old phrases, and their place on Home, is called. */
-export const earlierTitle = "Phrases from earlier days";
 
 /**
  * Hides the Thai of the large line and what each word means, also from a screen reader, and leaves the strokes.
@@ -15,11 +11,6 @@ export const earlierTitle = "Phrases from earlier days";
  */
 export const hiddenWordsClassName =
   "[&_[data-slot=tone-syllable-text]]:invisible [&_[data-slot=word-meaning]]:invisible [&_[data-slot=stage-words]_.sr-only]:invisible [&_[data-slot=tone-syllables]_.sr-only]:invisible";
-
-/** What the way out of the old phrases is called. Somebody who has done every phrase has no new ones. */
-export function nameOfNext(next: Pick<NextPhrase, "isRepeat"> | undefined): string {
-  return next?.isRepeat === false ? "New phrases" : "Go on";
-}
 
 /** One stroke for each phrase, the same as in its Scene. */
 export function useTrail(phrases: readonly PhraseSummary[], voice: Voice) {
