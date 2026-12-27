@@ -67,6 +67,10 @@
     "characters": 155,
     "credits": 83
   },
+  "colours-clothes 2026-12-27T13:05:43.215Z": {
+    "characters": 64,
+    "credits": 29
+  },
   "counting-words 2026-12-25T09:39:25.056Z": {
     "characters": 507,
     "credits": 253
@@ -283,6 +287,10 @@
     "characters": 72,
     "credits": 35
   },
+  "greetings 2026-12-27T12:49:45.257Z": {
+    "characters": 36,
+    "credits": 19
+  },
   "health 2026-12-25T08:39:02.207Z": {
     "characters": 1489,
     "credits": 720
@@ -438,6 +446,10 @@
   "muay-thai 2026-12-25T10:23:52.935Z": {
     "characters": 66,
     "credits": 31
+  },
+  "muay-thai 2026-12-27T13:05:49.825Z": {
+    "characters": 57,
+    "credits": 27
   },
   "numbers 2026-12-25T09:12:54.002Z": {
     "characters": 860,
@@ -1032,8 +1044,8 @@
     "characters": 63,
     "credits": 30
   },
-  "greetings 2026-12-27T12:49:45.257Z": {
-    "characters": 36,
-    "credits": 19
+  "getting-around 2026-12-27T13:05:55.774Z": {
+    "characters": 43,
+    "credits": 21
   }
 }
