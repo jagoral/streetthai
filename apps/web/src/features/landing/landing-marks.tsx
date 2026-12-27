@@ -21,12 +21,12 @@ export const landingPaths: ReadonlySet<string> = new Set([
  * It also remembers the last press on a control that waits for the app (`data-early`).
  */
 export function LandingMarks() {
-  return <ScriptOnce>{`${startedMark}${chosenMark}`}</ScriptOnce>;
+  return import.meta.env.SSR && <ScriptOnce>{`${startedMark}${chosenMark}`}</ScriptOnce>;
 }
 
 /** For a legal page: brings back the rail for somebody who has pressed Start. */
 export function StartedMark() {
-  return <ScriptOnce>{startedMark}</ScriptOnce>;
+  return import.meta.env.SSR && <ScriptOnce>{startedMark}</ScriptOnce>;
 }
 
 /** What `WordlessMark` runs before the first paint. */
@@ -37,7 +37,7 @@ export const wordlessScript = `try{var l=localStorage;if(!l.getItem(${JSON.strin
  * because that asks for the polite word. A direct link would have them speak as a man without asking.
  */
 export function WordlessMark() {
-  return <ScriptOnce>{wordlessScript}</ScriptOnce>;
+  return import.meta.env.SSR && <ScriptOnce>{wordlessScript}</ScriptOnce>;
 }
 
 /** What was pressed before the app ran. It also takes the mark of the press away. */

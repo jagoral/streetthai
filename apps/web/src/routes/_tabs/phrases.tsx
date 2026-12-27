@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect } from "react";
 import { useAccess } from "../../billing/access-store.ts";
 import { useListAccess, useTopicAccess } from "../../billing/last-access.ts";
 import { hasAnswers } from "../../features/answer-drill/met-phrases.ts";
+import { AskPoliteWord } from "../../features/learner/ask-polite-word.tsx";
 import {
   useLearnerVoice,
   useLearnerVoiceChoice,
@@ -95,31 +96,34 @@ function PhrasesOnDesktop() {
   const loads = topic !== undefined && phraseGate(topic, access) === "open";
   const loaded = usePhraseCards(content, loads ? [topic.bestKnown.id] : [], clock);
   return (
-    <TopicsDesktop
-      topics={content.topics}
-      topic={topic}
-      opensLast
-      source={useFoundWordsSource()}
-      emergency={topic === undefined ? [] : emergencyPhrases(topic, content.phrases)}
-      sets={content.wordSets}
-      hasPrices={content.priceCount > 0}
-      hasAnswers={hasAnswers(content.phrases)}
-      savedCount={useSavedRows(saved, content.phrases)?.length}
-      listAccess={useListAccess(access, lastAccess)}
-      access={useTopicAccess(access, lastAccess)}
-      best={
-        cards.find(({ id }) => id === best) ??
-        (best === undefined ? undefined : loaded.cardOf(best))
-      }
-      cardOf={loaded.cardOf}
-      cards={loaded}
-      places={here}
-      audio={audio}
-      voice={voice}
-      onVoiceChange={choose}
-      onStart={places.start}
-      memory={stage}
-      focusReturn={focusReturn}
-    />
+    <>
+      <AskPoliteWord />
+      <TopicsDesktop
+        topics={content.topics}
+        topic={topic}
+        opensLast
+        source={useFoundWordsSource()}
+        emergency={topic === undefined ? [] : emergencyPhrases(topic, content.phrases)}
+        sets={content.wordSets}
+        hasPrices={content.priceCount > 0}
+        hasAnswers={hasAnswers(content.phrases)}
+        savedCount={useSavedRows(saved, content.phrases)?.length}
+        listAccess={useListAccess(access, lastAccess)}
+        access={useTopicAccess(access, lastAccess)}
+        best={
+          cards.find(({ id }) => id === best) ??
+          (best === undefined ? undefined : loaded.cardOf(best))
+        }
+        cardOf={loaded.cardOf}
+        cards={loaded}
+        places={here}
+        audio={audio}
+        voice={voice}
+        onVoiceChange={choose}
+        onStart={places.start}
+        memory={stage}
+        focusReturn={focusReturn}
+      />
+    </>
   );
 }

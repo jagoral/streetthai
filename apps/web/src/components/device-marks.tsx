@@ -11,7 +11,7 @@ import { placesKey } from "../features/topics/places.ts";
  * app has put it right. Give `useHydrated()` to `data-settled` on the element with one of the classes.
  */
 export function DeviceMarks() {
-  return <ScriptOnce>{marks}</ScriptOnce>;
+  return import.meta.env.SSR && <ScriptOnce>{marks}</ScriptOnce>;
 }
 
 /**

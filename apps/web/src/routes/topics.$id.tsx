@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useMemo } from "react";
 import { useAccess } from "../billing/access-store.ts";
 import { useListAccess, useTopicAccess } from "../billing/last-access.ts";
 import { hasAnswers } from "../features/answer-drill/met-phrases.ts";
+import { AskPoliteWord } from "../features/learner/ask-polite-word.tsx";
 import { useLearnerVoice, useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
 import type { RowCard } from "../features/phrases/phrase-row.tsx";
 import { usePhraseCards } from "../features/phrases/use-phrase-cards.ts";
@@ -39,7 +40,12 @@ function TopicPage() {
     stage.findText.words = "";
     stage.findText.phrases = "";
   }, [stage]);
-  return <ByWidth phone={<TopicOnPhone />} desktop={<TopicOnDesktop />} />;
+  return (
+    <>
+      <AskPoliteWord />
+      <ByWidth phone={<TopicOnPhone />} desktop={<TopicOnDesktop />} />
+    </>
+  );
 }
 
 function useTopic() {

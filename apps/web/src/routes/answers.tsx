@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useAccess } from "../billing/access-store.ts";
 import { AnswerDrill } from "../features/answer-drill/answer-drill.tsx";
 import { useAnswerSource } from "../features/answer-drill/use-answer-source.ts";
+import { AskPoliteWord } from "../features/learner/ask-polite-word.tsx";
 import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
 import { pricesBack } from "../features/price-drill/prices-search.ts";
 import { ByWidth } from "../stage/by-width.tsx";
@@ -27,18 +28,21 @@ function AnswersPage() {
     missed: missedAnswers,
   };
   return (
-    <ByWidth
-      phone={
-        <AnswerDrill {...shared} exit={{ link, onLeave: () => listScroll.returnTo("phrases") }} />
-      }
-      desktop={
-        <AnswerDrill
-          {...shared}
-          exit={{ link, onLeave: (by) => (stage.leftList = { name: "answers", by }) }}
-          onStage
-        />
-      }
-    />
+    <>
+      <AskPoliteWord />
+      <ByWidth
+        phone={
+          <AnswerDrill {...shared} exit={{ link, onLeave: () => listScroll.returnTo("phrases") }} />
+        }
+        desktop={
+          <AnswerDrill
+            {...shared}
+            exit={{ link, onLeave: (by) => (stage.leftList = { name: "answers", by }) }}
+            onStage
+          />
+        }
+      />
+    </>
   );
 }
 
