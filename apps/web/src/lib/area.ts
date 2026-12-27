@@ -19,6 +19,9 @@ export const areaKey = "streetthai.area.v1";
 /** Holds the id of the account that an area belongs to. Without it, the area belongs to nobody yet. */
 export const ownerKey = "streetthai.owner.v1";
 
+/** Stands in an area whose owner removed their progress from this device. It is deleted and never opened again. */
+export const removedKey = "streetthai.removed.v1";
+
 /**
  * The area that is the current one when this tab first asks. The tab stays in it until it loads anew, so what
  * it still remembers of one owner never reaches the area of the next.

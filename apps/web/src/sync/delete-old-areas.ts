@@ -1,6 +1,13 @@
 import type { MemoryBank } from "@streetthai/db";
 import { isConfirmed, parseDeviceRecord } from "@streetthai/progress";
-import { areaKey, databaseBehind, ownerKey, storageBehind, type AreaStorage } from "../lib/area.ts";
+import {
+  areaKey,
+  databaseBehind,
+  ownerKey,
+  removedKey,
+  storageBehind,
+  type AreaStorage,
+} from "../lib/area.ts";
 import type { InTurn } from "../lib/in-turn.ts";
 import { whileUnheld, type AreaLocks } from "./area-hold.ts";
 import { createAreaRecord, recordKey, type AreaRecordOptions } from "./area-record.ts";
@@ -23,7 +30,7 @@ export interface OldDatabase {
 
 /**
  * Deletes the areas that somebody has signed out of, each once their account holds everything in it that travels and
- * no tab is in it. An area without an owner and the current one always stay. The step is `Delete` of
+ * no tab is in it. One whose progress was removed with a confirmed tap goes without the first of the two. An area without an owner and the current one always stay. The step is `Delete` of
  * `specs/tla/AccountAreas.tla`. An area that cannot be read or deleted stays for the next start.
  */
 export async function deleteOldAreas(options: OldAreasOptions): Promise<void> {
@@ -32,7 +39,8 @@ export async function deleteOldAreas(options: OldAreasOptions): Promise<void> {
     try {
       await whileUnheld(prefix, openLocks, () =>
         inAreaTurn(async () => {
-          if (!isOld(openAll(), prefix) || !(await isAllSent(options, prefix))) return;
+          if (!isOld(openAll(), prefix)) return;
+          if (!isGivenUp(openAll(), prefix) && !(await isAllSent(options, prefix))) return;
           await options.deleteDatabase(databaseBehind(prefix));
           removeKeys(openAll(), prefix);
         }),
@@ -47,11 +55,16 @@ function oldAreasIn(all: AreaStorage): readonly string[] {
   return keysOf(all)
     .filter((key) => key.endsWith(ownerKey))
     .map((key) => key.slice(0, -ownerKey.length))
-    .filter((prefix) => isOld(all, prefix) && isRecordConfirmed(all, prefix));
+    .filter((prefix) => isOld(all, prefix))
+    .filter((prefix) => isGivenUp(all, prefix) || isRecordConfirmed(all, prefix));
 }
 
 function isOld(all: AreaStorage, prefix: string): boolean {
   return (all.getItem(areaKey) ?? "") !== prefix && all.getItem(prefix + ownerKey) !== null;
+}
+
+function isGivenUp(all: AreaStorage, prefix: string): boolean {
+  return all.getItem(prefix + removedKey) !== null;
 }
 
 function isRecordConfirmed(all: AreaStorage, prefix: string): boolean {
@@ -79,14 +92,14 @@ async function isAllSent(options: OldAreasOptions, prefix: string): Promise<bool
 }
 
 /**
- * The record and the owner go last. When the app stops in between, the area still counts as confirmed, and the next
- * start deletes the rest.
+ * The record, the mark of a removal and the owner go last. When the app stops in between, the area still counts as one
+ * that may go, and the next start deletes the rest.
  */
 function removeKeys(all: AreaStorage, prefix: string): void {
   const keys = keysOf(all).filter((key) =>
     prefix === "" ? isOfFirstArea(key) : key.startsWith(prefix),
   );
-  const last = [prefix + recordKey, prefix + ownerKey];
+  const last = [prefix + recordKey, prefix + removedKey, prefix + ownerKey];
   for (const key of keys) if (!last.includes(key)) all.removeItem(key);
   for (const key of last) all.removeItem(key);
 }
