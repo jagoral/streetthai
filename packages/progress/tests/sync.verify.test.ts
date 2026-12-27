@@ -10,6 +10,7 @@ import {
   type BankPhrase,
   type KnownSave,
 } from "@streetthai/progress";
+import { confirmOnlyStored, endAlike, keepWhatNewerNoted, noteTwice } from "./device-walks.ts";
 
 /**
  * Walks two devices of one account through the steps of `specs/tla/SavedSync.tla`, on the real functions, and
@@ -32,6 +33,15 @@ const steps = [
 type Step = (typeof steps)[number];
 
 const phraseId = "hello";
+
+test.each([
+  ["a fact that is noted again is not new", noteTwice],
+  ["two devices end with the same progress, and nothing is missing", endAlike],
+  ["what is confirmed is in the account, at every moment", confirmOnlyStored],
+  ["what a newer version noted is never lost while older ones write", keepWhatNewerNoted],
+])("%s", (_, walk) => {
+  expect(() => walk(3_000)).not.toThrow();
+});
 
 test("no save is lost and no removed one returns, in any order of the steps", () => {
   assert(
