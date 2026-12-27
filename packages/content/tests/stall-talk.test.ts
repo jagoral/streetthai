@@ -3,6 +3,8 @@ import {
   createContentCatalog,
   libraryFrom,
   parseStudioPack,
+  stallHelp,
+  stallOthers,
   stallPhrases,
   type BuildMode,
 } from "../index.ts";
@@ -19,9 +21,14 @@ describe("the talk at the drinks stall", () => {
       "How much is this?",
       "Can I pay by card?",
       "Thank you.",
+      "Sorry, what was that?",
+      "Please speak a bit slower.",
       "Wait a moment, please.",
       "I only take cash.",
+      "Yes, you can.",
       "Come again!",
+      "Thank you!",
+      "I'll speak slower.",
     ]);
     const prices = talk?.prices ?? [];
     expect(prices.map((price) => [price.baht, price.card.meaning])).toEqual([
@@ -36,12 +43,35 @@ describe("the talk at the drinks stall", () => {
     }
   });
 
-  test("asks only for phrases that are free, because its row waits until all of them were opened", () => {
+  test("shows only phrases that are free, because everybody can open it", () => {
     const { topics } = createContentCatalog("user-testing", committedLibrary);
     const free = topics
       .filter(({ access }) => access === "free")
       .flatMap(({ scenes }) => scenes.flatMap(({ phrases }) => phrases.map(({ id }) => id)));
-    expect(Object.values(stallPhrases).filter((id) => !free.includes(id))).toEqual([]);
+    const shown = [stallPhrases, stallHelp].flatMap((ids) => Object.values(ids));
+    expect(shown.filter((id) => !free.includes(id))).toEqual([]);
+    expect(
+      Object.values(stallOthers)
+        .flat()
+        .filter((id) => !free.includes(id)),
+    ).toEqual([]);
+  });
+
+  test("has every wrong choice in the library, and never the line itself or the one just before it", async () => {
+    const talk = await createContentCatalog("user-testing", committedLibrary).getStallTalk();
+    const order = ["toGo", "askPrice", "askToPay", "thanks"] as const;
+    for (const [at, own] of order.entries()) {
+      const ids = talk?.others[own].map(({ id }) => id);
+      expect(ids).toEqual(stallOthers[own]);
+      expect(ids).not.toContain(stallPhrases[own]);
+      const before = order.slice(Math.max(0, at - 1), at).map((line) => stallPhrases[line]);
+      expect(ids?.filter((id) => before.some((one) => one === id))).toEqual([]);
+    }
+  });
+
+  test("goes on without a wrong choice that the library lost", async () => {
+    const talk = await catalogOf().getStallTalk();
+    expect(talk?.others.thanks.map(({ id }) => id)).toEqual(["takeaway", "how-much"]);
   });
 
   test("finds the seller's lines wherever they stand among the replies", async () => {
@@ -84,7 +114,8 @@ const replies = {
   takeaway: ["Wait a moment, please.", "Do you want a spoon and fork?"],
   "can-i-pay-by-card": ["Yes, you can.", "I only take cash."],
   "how-much": ["Twenty baht.", "Which one?"],
-  "thank-you": ["Come again!", "It's nothing."],
+  "thank-you": ["Come again!", "Thank you!"],
+  "speak-slowly": ["I'll speak slower.", "Sure."],
   "sorry-what": ["It's one hundred baht.", "Where are you going?"],
   "one-mat": ["Fifty baht.", "Would you like an umbrella too?"],
 } as const;
@@ -92,7 +123,7 @@ const replies = {
 function catalogOf({ checked = [], mode = "user-testing", ...setup }: Setup = {}) {
   const packs = [
     ["first-days", ["takeaway", "can-i-pay-by-card", "sorry-what"]],
-    ["greetings", ["how-much", "thank-you"]],
+    ["greetings", ["how-much", "thank-you", "speak-slowly"]],
     ["sea", ["one-mat"]],
   ] as const;
   return createContentCatalog(

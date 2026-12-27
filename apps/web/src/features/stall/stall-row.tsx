@@ -1,9 +1,8 @@
-import { Link, useRouteContext } from "@tanstack/react-router";
+import { Link, useHydrated, useRouteContext } from "@tanstack/react-router";
 import { Chevron } from "../../components/chevron.tsx";
 import { cn } from "../../lib/utils.ts";
 import { createFocusReturn, useOpener } from "../../lib/focus-return.ts";
-import { stallTitle } from "../conversation/conversation-title.ts";
-import { missingLines, stallDetail, waitsFor } from "./stall-lines.ts";
+import { missingLines, stallDetail, stallDoneDetail, stallTitle, waitsFor } from "./stall-lines.ts";
 
 export interface StallRowProps {
   /** Names the row, so that it takes the focus back. */
@@ -17,7 +16,8 @@ export interface StallRowProps {
  * lines of the talk it opens nothing and names the ones that are missing.
  */
 export function StallRow({ name, met }: StallRowProps) {
-  const { content, focusReturn = noReturn } = useRouteContext({ strict: false });
+  const { content, focusReturn = noReturn, stallVisits } = useRouteContext({ strict: false });
+  const isHydrated = useHydrated();
   const opener = useOpener(focusReturn, name);
   if (content?.hasStallTalk !== true) return null;
   const missing = missingLines(met, content.phrases);
@@ -27,18 +27,20 @@ export function StallRow({ name, met }: StallRowProps) {
         <RowWords detail={waitsFor(missing)} />
       </div>
     );
+  const isDone = isHydrated && stallVisits?.last() !== undefined;
+  const detail = isDone ? stallDoneDetail : stallDetail;
   return (
     <Link
       to="/stall"
       {...opener}
       data-slot="stall-row"
-      aria-label={`${stallTitle}. ${stallDetail}`}
+      aria-label={`${stallTitle}. ${detail}`}
       className={cn(
         rowClassName,
         "transition-colors duration-120 ease-settle touch-control hover:bg-muted active:bg-muted",
       )}
     >
-      <RowWords detail={stallDetail} />
+      <RowWords detail={detail} />
       <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
     </Link>
   );

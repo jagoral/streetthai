@@ -1,0 +1,115 @@
+import type { StallTalk as Talk, Voice } from "@streetthai/content";
+import { useCallback, useReducer, useState, type Dispatch } from "react";
+import type { AudioPlayer } from "../../audio/audio-player.ts";
+import type { Random } from "../../lib/shuffled.ts";
+import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
+import { FindPage } from "./find-page.tsx";
+import { GoodbyePage } from "./goodbye-page.tsx";
+import { ListenPage } from "./listen-page.tsx";
+import { PaidPage } from "./paid-page.tsx";
+import { PricesPage } from "./prices-page.tsx";
+import { SayPage } from "./say-page.tsx";
+import { planVisit, type StallPlan } from "./stall-plan.ts";
+import {
+  stallRun,
+  startStall,
+  type StallEvent,
+  type StallPage,
+  type StallRun,
+} from "./stall-run.ts";
+import type { StallVisits } from "./stall-visits.ts";
+
+export interface StallTalkProps {
+  talk: Talk;
+  /** The ids of the phrases that the Learner met. */
+  met: ReadonlySet<string>;
+  /** Keeps the last talk, so that the next one differs from it. */
+  visits: StallVisits;
+  /** The voice of the Learner. The seller has the other one. */
+  voice: Voice;
+  random: Random;
+  audio: AudioPlayer;
+  isWide: boolean;
+  onLeave: () => void;
+  motion?: RideMotion | undefined;
+}
+
+/** What each page of the talk needs. */
+export interface StallPageProps {
+  talk: Talk;
+  plan: StallPlan;
+  run: StallRun;
+  send: Dispatch<StallEvent>;
+  voice: Voice;
+  audio: AudioPlayer;
+  motion: RideMotion;
+  isWide: boolean;
+  onLeave: () => void;
+}
+
+/**
+ * The talk at the drinks stall. The Learner reads what they want, finds the phrase of theirs that says it, says it,
+ * and understands the answer of the seller by ear. Mount it in the browser only, because every talk is another
+ * one.
+ */
+export function StallTalk({ talk, met, visits, random, ...page }: StallTalkProps) {
+  const planNext = () => planVisit({ talk, met, last: visits.last(), random });
+  const [plan, setPlan] = useState(planNext);
+  return (
+    <OneVisit
+      key={plan.visits}
+      {...page}
+      talk={talk}
+      plan={plan}
+      visits={visits}
+      onAgain={() => setPlan(planNext())}
+    />
+  );
+}
+
+interface OneVisitProps extends Pick<
+  StallTalkProps,
+  "talk" | "visits" | "voice" | "audio" | "isWide" | "onLeave" | "motion"
+> {
+  plan: StallPlan;
+  onAgain: () => void;
+}
+
+function OneVisit({ plan, visits, onAgain, motion = browserMotion, ...shared }: OneVisitProps) {
+  const [run, change] = useReducer(
+    (last: StallRun, event: StallEvent) => stallRun(plan, last, event),
+    plan,
+    startStall,
+  );
+  const send = useCallback(
+    (event: StallEvent) => {
+      if (event.type === "heard-goodbye") visits.finished(plan);
+      change(event);
+    },
+    [plan, visits],
+  );
+  const Page = pages[run.page];
+  return (
+    <Page
+      key={`${run.page} ${run.at}`}
+      {...shared}
+      plan={plan}
+      run={run}
+      send={send}
+      motion={motion}
+      onAgain={onAgain}
+    />
+  );
+}
+
+const pages: Record<
+  StallPage,
+  (props: StallPageProps & { onAgain: () => void }) => React.ReactNode
+> = {
+  prices: PricesPage,
+  find: FindPage,
+  say: SayPage,
+  listen: ListenPage,
+  goodbye: GoodbyePage,
+  paid: PaidPage,
+};

@@ -1,4 +1,4 @@
-import type { FirstConversation, StallTalk, Voice } from "@streetthai/content";
+import type { FirstConversation, Voice } from "@streetthai/content";
 import type { SoundStart } from "../src/audio/sound-start.ts";
 import {
   noChoices,
@@ -22,10 +22,7 @@ export interface OpenOptions {
   readonly voice?: Voice;
   readonly choices?: Partial<Choices>;
   readonly conversation?: FirstConversation;
-  /** The talk at the stall, in the place of the first conversation. */
-  readonly talk?: StallTalk;
   readonly isWide?: boolean;
-  readonly firstRound?: number;
   readonly isGreeted?: boolean;
 }
 
@@ -34,16 +31,6 @@ export interface Opened {
   readonly motion: FakeRideMotion;
   readonly log: readonly string[];
   readonly kept: readonly Choices[];
-}
-
-/** Opens the talk at the drinks stall. */
-export function openTalk(
-  place: Place,
-  talk: StallTalk | undefined,
-  options: OpenOptions = {},
-): Promise<Opened> {
-  if (talk === undefined) throw new Error("the library has no talk at the stall");
-  return openConversation(place, { ...options, talk });
 }
 
 /** Opens the conversation at a place, with the ball at rest. After that nothing moves until the test draws the frames. */
@@ -55,9 +42,7 @@ export async function openConversation(place: Place, options: OpenOptions = {}):
     voice: learner = "male",
     choices = {},
     conversation = whole,
-    talk,
     isWide = false,
-    firstRound = 0,
     isGreeted = false,
   } = options;
   const audio = new FakeAudioPlayer();
@@ -71,14 +56,13 @@ export async function openConversation(place: Place, options: OpenOptions = {}):
         path: "/",
         component: () => (
           <ConversationScreen
-            conversation={talk ?? conversation}
+            conversation={conversation}
             voice={learner}
             audio={audio}
             motion={motion}
             wordMotion={wordMotion}
             soundStarts={soundStarts}
             firstPlace={place}
-            firstRound={firstRound}
             firstChoices={firstChoices}
             isWide={isWide}
             isGreeted={isGreeted}

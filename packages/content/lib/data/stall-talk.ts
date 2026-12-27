@@ -1,12 +1,18 @@
 /** The Topic whose page opens the talk at the drinks stall. */
 export const stallTopic = "first-days";
 
-/** The phrases that the Learner says at the stall, by what they do there. */
+/** The phrases that the Learner says at the stall, by what they do there, in the order of the talk. */
 export const stallPhrases = {
   toGo: "takeaway",
   askPrice: "how-much",
   askToPay: "can-i-pay-by-card",
   thanks: "thank-you",
+} as const;
+
+/** The phrases that help the Learner when they did not understand the seller. */
+export const stallHelp = {
+  again: "sorry-what",
+  slowly: "speak-slowly",
 } as const;
 
 /**
@@ -16,12 +22,27 @@ export const stallPhrases = {
 export const stallReplies = {
   wait: { to: "takeaway", meaning: "Wait a moment, please." },
   onlyCash: { to: "can-i-pay-by-card", meaning: "I only take cash." },
+  cardIsFine: { to: "can-i-pay-by-card", meaning: "Yes, you can." },
   comeAgain: { to: "thank-you", meaning: "Come again!" },
+  thanksToo: { to: "thank-you", meaning: "Thank you!" },
+  moreSlowly: { to: "speak-slowly", meaning: "I'll speak slower." },
 } as const;
 
-/** What an iced tea can cost, in baht. The seller names one price in each talk, so the Learner has to listen. */
+/** What a drink can cost, in baht. The seller names one price in each talk, so the Learner has to listen. */
 export const stallPrices = [
   { baht: 20, to: "how-much", meaning: "Twenty baht." },
   { baht: 50, to: "one-mat", meaning: "Fifty baht." },
   { baht: 100, to: "sorry-what", meaning: "It's one hundred baht." },
 ] as const;
+
+/**
+ * The phrases that may stand beside the right one, for each line of the Learner. People say all of them at a
+ * stall, and at that moment none of them does what the Learner wants. Some are as long as the right one, so
+ * that its length does not give it away.
+ */
+export const stallOthers = {
+  toGo: ["how-much", "can-i-pay-by-card", "thank-you", "less-sweet", "have-this-one"],
+  askPrice: ["can-i-pay-by-card", "thank-you", "thank-you-so-much", "no-bag", "less-sweet"],
+  askToPay: ["takeaway", "thank-you", "thank-you-so-much", "speak-slowly", "pay-cash"],
+  thanks: ["takeaway", "how-much", "sorry", "no-bag", "hello"],
+} as const satisfies Record<keyof typeof stallPhrases, readonly string[]>;
