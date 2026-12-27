@@ -2,6 +2,7 @@ import {
   conversationCountries,
   conversationPhrases,
   conversationTopic,
+  helloTopic,
   currentPhraseId,
   moreConversationCountries,
   moreConversationOccupations,
@@ -99,16 +100,12 @@ interface KnownLine {
 }
 
 function linesOf({ phrases, topics }: OldLinesQuestion["content"]): Map<string, KnownLine> {
-  const words = topics
-    .filter(({ id }) => id === conversationTopic)
-    .flatMap(({ id: topicId, access }) =>
-      [...conversationCountries, ...moreConversationCountries, ...moreConversationOccupations].map(
-        (id): [string, KnownLine] => [
-          id,
-          { line: { kind: "word", id, topicId, isConversation: true }, access },
-        ],
-      ),
-    );
+  const words = topics.flatMap(({ id: topicId, access }) =>
+    (wordsOfTalk.get(topicId) ?? []).map((id): [string, KnownLine] => [
+      id,
+      { line: { kind: "word", id, topicId, isConversation: true }, access },
+    ]),
+  );
   const inConversation = new Set<string>(Object.values(conversationPhrases));
   const said = phrases.map(({ id, meaning, access, topicId }): [string, KnownLine] => {
     const isConversation = topicId === conversationTopic || inConversation.has(id);
@@ -116,6 +113,12 @@ function linesOf({ phrases, topics }: OldLinesQuestion["content"]): Map<string, 
   });
   return new Map([...words, ...said]);
 }
+
+/** The lines of the talk with Bee that are words of a Topic and have no page. */
+const wordsOfTalk = new Map<string, readonly string[]>([
+  [helloTopic, [...conversationCountries, ...moreConversationCountries]],
+  [conversationTopic, moreConversationOccupations],
+]);
 
 function compare(one: string, other: string): number {
   if (one === other) return 0;

@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import {
   conversationTopic,
   conversationTopicTitle,
+  helloTopic,
   moreConversationCountries,
   moreConversationOccupations,
   createContentCatalog,
@@ -154,7 +155,7 @@ test("the first conversation is said to be in a Topic by its real title", () => 
 });
 
 test('each country behind "Another country" has its own recorded line in both voices', async () => {
-  const topic = await catalog.loadTopic(conversationTopic);
+  const topic = await catalog.loadTopic(helloTopic);
   const recorded = topic?.words.filter(({ lines }) => voices.every((voice) => lines[voice].clip));
   expect(recorded?.map(({ id }) => id)).toEqual(
     expect.arrayContaining([...moreConversationCountries]),

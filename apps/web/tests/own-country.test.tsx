@@ -23,7 +23,7 @@ test("the saved phrases, the list of the Topic and the end of the Countries say 
     local: chosen("from-canada"),
   });
   await expect.element(page.getByText("I'm from Canada")).toBeVisible();
-  await app.router.navigate({ to: "/topics/$id", params: { id: "introducing-yourself" } });
+  await app.router.navigate({ to: "/topics/$id", params: { id: "greetings" } });
   await expect.element(page.getByText("I'm from Canada")).toBeVisible();
   await app.router.navigate({ to: "/phrases/words/$id", params: { id: "countries" } });
   await expect.element(page.getByRole("link", { name: /I'm from Canada/u })).toBeVisible();

@@ -220,6 +220,7 @@ describe("the ways in", () => {
 
   test("on a desktop the note after Skip goes with the first phrase", async () => {
     await page.viewport(1280, 800);
+    const [, second] = content.phrases;
     const { app } = await landed();
     await start.click();
     await seen("Hello!");
@@ -227,7 +228,7 @@ describe("the ways in", () => {
     await expect.element(page.getByRole("status").filter({ hasText: note })).toBeInTheDocument();
     expect(app.address()).toBe("/");
     await page.getByRole("button", { name: /^Next phrase/ }).click();
-    await expect.element(page.getByRole("heading", { name: "My name's Sam." })).toBeVisible();
+    await expect.element(page.getByRole("heading", { name: second?.meaning ?? "" })).toBeVisible();
     expect(page.getByText(note).elements()).toEqual([]);
   });
 
