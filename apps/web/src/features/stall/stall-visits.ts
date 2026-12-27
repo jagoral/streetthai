@@ -8,6 +8,8 @@ export interface LastVisit {
   /** With its article, such as "an iced tea". */
   readonly drink: string;
   readonly baht: number;
+  /** The ids of the lines that they have said at the stall so far, so that the next talk asks for them from memory. */
+  readonly said: readonly string[];
 }
 
 /**
@@ -33,8 +35,8 @@ export function createStallVisits(openStorage: () => SettingStorage): StallVisit
         return latest;
       }
     },
-    finished({ visits, drink, baht }) {
-      latest = { visits, drink, baht };
+    finished({ visits, drink, baht, said }) {
+      latest = { visits, drink, baht, said };
       try {
         openStorage().setItem(stallVisitKey, JSON.stringify(latest));
       } catch {

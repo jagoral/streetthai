@@ -1,25 +1,50 @@
-import type { StallPlan, StallTurn } from "./stall-plan.ts";
+import type { ConversationCard } from "@streetthai/content";
+import type { StallCount } from "./stall-frame.tsx";
+import {
+  isTriedFromMemory,
+  turnAt,
+  type StallAnswer,
+  type StallPlan,
+  type StallStep,
+  type StallStory,
+  type StallTurn,
+  type StallWay,
+} from "./stall-plan.ts";
 
 /**
- * `prices`: the three prices before the first talk. `find`: the Learner finds their line. `say`: they say it.
- * `listen`: the seller answers, and the answer decides something. `goodbye`: the last answer. `paid`: the end.
+ * `prices`: the three prices before the first talk. `find`: the Learner finds or decides what they say. `say`: they
+ * say it. `listen`: the seller says something that the Learner has to understand. `reply`: an answer of the seller
+ * that nothing follows at once. `paid`: the end.
  */
-export type StallPage = "prices" | "find" | "say" | "listen" | "goodbye" | "paid";
+export type StallPage = "prices" | "find" | "say" | "listen" | "reply" | "paid";
 
 export interface StallRun {
   readonly page: StallPage;
-  /** Which turn is open, from 0. */
-  readonly at: number;
+  readonly step: StallStep;
+  /** Counts the pages, so that each one opens anew. */
+  readonly opened: number;
+  readonly story: StallStory;
   /** Whether the Learner says the line from memory before the choices show. */
   readonly isFromMemory: boolean;
-  /** The ids of the wrong choices of this turn. */
+  /** The ids of the wrong choices of this step. */
   readonly ruledOut: readonly string[];
-  /** What the Learner picked for the last answer. `undefined` when it asked for nothing, or did not play. */
-  readonly picked: string | undefined;
-  /** How many phrases were found at the first try. */
-  readonly found: number;
-  /** How many answers were picked right. */
+  /** The line that the Learner found for this step. */
+  readonly way: StallWay | undefined;
+  /** What the Learner has to understand on the page `listen`. */
+  readonly listensTo: StallAnswer | undefined;
+  /** What the seller said last, with what the Learner picked for it. */
+  readonly heard: StallHeard | undefined;
+  /** The lines that the Learner said, in their order. */
+  readonly said: readonly ConversationCard[];
+  /** How many answers the Learner picked something for. */
+  readonly asked: number;
+  /** How many of them were right. */
   readonly understood: number;
+}
+
+export interface StallHeard extends StallAnswer {
+  /** `undefined` when the answer asked for nothing, or did not play. */
+  readonly picked: string | undefined;
 }
 
 export type StallEvent =
@@ -30,63 +55,128 @@ export type StallEvent =
   | { readonly type: "picked"; readonly option: string }
   /** The answer could not play, so the talk goes on without a pick. */
   | { readonly type: "skipped" }
-  | { readonly type: "heard-goodbye" };
+  | { readonly type: "went-on" };
 
-export function startStall({ isFirst }: StallPlan): StallRun {
+export function startStall(plan: StallPlan): StallRun {
   return {
-    page: isFirst ? "prices" : "find",
-    at: 0,
-    isFromMemory: !isFirst,
+    page: plan.isFirst ? "prices" : "find",
+    step: "order",
+    opened: 0,
+    story: {},
+    isFromMemory: isTriedFromMemory(plan, turnAt(plan, "order", {})),
     ruledOut: [],
-    picked: undefined,
-    found: 0,
+    way: undefined,
+    listensTo: undefined,
+    heard: undefined,
+    said: [],
+    asked: 0,
     understood: 0,
   };
 }
 
-export function turnOf({ turns }: StallPlan, { at }: Pick<StallRun, "at">): StallTurn {
-  return turns[at] ?? turns[0];
+export function turnOf(plan: StallPlan, { step, story }: StallRun): StallTurn {
+  return turnAt(plan, step, story);
+}
+
+/** How many lines the talk has, as short as it can still be. A decision can make it longer. */
+export function linesIn(plan: StallPlan, run: StallRun): number {
+  const isSaid = run.way !== undefined && run.said.includes(run.way.own);
+  let story = isSaid ? { ...run.story, ...run.way?.decides } : run.story;
+  let step = isSaid ? run.way?.next : run.step;
+  let left = 0;
+  while (step !== undefined) {
+    const way: StallWay | undefined = turnAt(plan, step, story).ways.at(-1);
+    left += 1;
+    story = { ...story, ...way?.decides };
+    step = way?.next;
+  }
+  return run.said.length + left;
+}
+
+/** How far the talk is, for the dashes. */
+export function countOf(plan: StallPlan, run: StallRun): StallCount {
+  const total = linesIn(plan, run);
+  const isAnswered = run.page === "listen" && run.way !== undefined;
+  return {
+    line: Math.min(run.said.length + (isAnswered ? 0 : 1), total),
+    said: run.said.length,
+    total,
+  };
 }
 
 /** The next state of the talk. An event that does not belong to the open page changes nothing. */
 export function stallRun(plan: StallPlan, run: StallRun, event: StallEvent): StallRun {
-  const turn = turnOf(plan, run);
+  const next = stateAfter(plan, run, event);
+  return next.page === run.page && next.step === run.step
+    ? next
+    : { ...next, opened: run.opened + 1 };
+}
+
+function stateAfter(plan: StallPlan, run: StallRun, event: StallEvent): StallRun {
   switch (event.type) {
     case "went-to-stall":
       return run.page === "prices" ? { ...run, page: "find" } : run;
     case "showed-choices":
       return run.page === "find" ? { ...run, isFromMemory: false } : run;
-    case "chose-line":
+    case "chose-line": {
       if (run.page !== "find" || run.ruledOut.includes(event.id)) return run;
-      return event.id === turn.own.id
-        ? { ...run, page: "say", found: run.found + (run.ruledOut.length === 0 ? 1 : 0) }
-        : { ...run, ruledOut: [...run.ruledOut, event.id] };
-    case "said-line":
-      if (run.page !== "say") return run;
-      if (turn.question !== undefined) return { ...run, page: "listen" };
-      return answered(plan, run, undefined);
-    case "picked":
-      if (run.page !== "listen" || turn.question === undefined) return run;
-      return answered(
+      const way = turnOf(plan, run).ways.find(({ own }) => own.id === event.id);
+      return way === undefined
+        ? { ...run, ruledOut: [...run.ruledOut, event.id] }
+        : { ...run, page: "say", way };
+    }
+    case "said-line": {
+      if (run.page !== "say" || run.way === undefined) return run;
+      const { own, answer } = run.way;
+      const said = { ...run, said: [...run.said, own] };
+      return answer.question === undefined
+        ? understood(plan, said, answer, undefined)
+        : { ...said, page: "listen", listensTo: answer };
+    }
+    case "picked": {
+      if (run.page !== "listen" || run.listensTo === undefined) return run;
+      const isRight = event.option === run.listensTo.question?.right;
+      return understood(
         plan,
-        { ...run, understood: run.understood + (event.option === turn.question.right ? 1 : 0) },
+        { ...run, asked: run.asked + 1, understood: run.understood + (isRight ? 1 : 0) },
+        run.listensTo,
         event.option,
       );
+    }
     case "skipped":
-      return run.page === "listen" ? answered(plan, run, undefined) : run;
-    case "heard-goodbye":
-      return run.page === "goodbye" ? { ...run, page: "paid" } : run;
+      return run.page === "listen" && run.listensTo !== undefined
+        ? understood(plan, run, run.listensTo, undefined)
+        : run;
+    case "went-on": {
+      if (run.page !== "reply") return run;
+      const { opens } = turnOf(plan, run);
+      return opens === undefined ? run : { ...run, page: "listen", listensTo: opens };
+    }
   }
 }
 
-function answered(plan: StallPlan, run: StallRun, picked: string | undefined): StallRun {
-  if (run.at === plan.turns.length - 1) return { ...run, page: "goodbye", picked };
+/** The words of the seller show now, and the next line of the Learner follows. */
+function understood(
+  plan: StallPlan,
+  run: StallRun,
+  answer: StallAnswer,
+  picked: string | undefined,
+): StallRun {
+  const { way } = run;
+  const heard = { ...answer, picked };
+  if (way === undefined) return { ...run, page: "find", listensTo: undefined, heard };
+  if (way.next === undefined) return { ...run, page: "paid", heard };
+  const story = { ...run.story, ...way.decides };
+  const turn = turnAt(plan, way.next, story);
   return {
     ...run,
-    page: "find",
-    at: run.at + 1,
-    isFromMemory: !plan.isFirst,
+    page: turn.opens === undefined ? "find" : "reply",
+    step: way.next,
+    story,
+    heard,
+    way: undefined,
+    listensTo: undefined,
+    isFromMemory: isTriedFromMemory(plan, turn),
     ruledOut: [],
-    picked,
   };
 }

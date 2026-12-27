@@ -5,7 +5,8 @@ import type { LastVisit } from "./stall-visits.ts";
 export function parseLastVisit(kept: string | null): LastVisit | undefined {
   if (kept === null) return undefined;
   try {
-    return lastVisitSchema.parse(JSON.parse(kept));
+    const visit = lastVisitSchema.parse(JSON.parse(kept));
+    return { ...visit, said: visit.said ?? [] };
   } catch {
     return undefined;
   }
@@ -15,4 +16,5 @@ const lastVisitSchema = z.object({
   visits: z.int().check(z.positive()),
   drink: z.string(),
   baht: z.number(),
+  said: z.optional(z.array(z.string())),
 });

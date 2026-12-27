@@ -31,7 +31,7 @@ export const privacyPolicy: LegalDocument = {
           title: "2.1 Without an account",
           blocks: [
             p(
-              "What you do in the app stays on your device: your saved phrases, the phrases you have opened, your settings, your place in each Topic, the days on which you heard a phrase, the answers you missed, your last talk at the drinks stall, and the name, country and work you give in the first conversation. Clearing your browser data removes it, and Safari can remove it after seven days without a visit.",
+              "What you do in the app stays on your device: your saved phrases, the phrases you have opened, your settings, your place in each Topic, the days on which you heard a phrase, the answers you missed, your last talk at the drinks stall with the lines you have chosen there, and the name, country and work you give in the first conversation. Clearing your browser data removes it, and Safari can remove it after seven days without a visit.",
             ),
             p(
               "Your device also keeps the recordings that it has downloaded, up to 20 MB, so that they play without a signal. When you clear your browser data, they go too.",

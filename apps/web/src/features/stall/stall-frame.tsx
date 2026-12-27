@@ -6,11 +6,17 @@ import { cn } from "../../lib/utils.ts";
 import { KeyHint } from "../../stage/stage-controls.tsx";
 import { useStageKeys, type StageKeys } from "../../stage/stage-keys.ts";
 import { unlessDoubleTap } from "../answer-drill/missed-answers.tsx";
+import { DishPicture } from "../food/dish-picture.tsx";
+import { StallPicture } from "./stall-picture.tsx";
 import { pillLook, quietLook } from "../price-drill/price-question-screen.tsx";
 
 export interface StallFrameProps {
   /** How many of the lines were said, and of how many. Nothing before and after the talk. */
   count?: StallCount | undefined;
+  /** The dish whose picture stands over the page: the drink that the Learner ordered. A low page has no room for it. */
+  picture?: string | undefined;
+  /** The drinks on the stall, whose picture stands over the page in place of a drink. */
+  stall?: readonly string[] | undefined;
   isWide: boolean;
   /** What the keys do on this page. Escape always leaves. */
   keys?: StageKeys;
@@ -34,6 +40,8 @@ const noKeys: StageKeys = {};
 /** A page of the talk at the drinks stall: what was just said stands over the next move. */
 export function StallFrame({
   count,
+  picture,
+  stall,
   isWide,
   keys = noKeys,
   onLeave,
@@ -69,6 +77,18 @@ export function StallFrame({
         )}
       >
         <section className="flex flex-1 flex-col justify-center [@media(height<39rem)]:justify-start">
+          {picture !== undefined && (
+            <DishPicture
+              slug={picture}
+              className="mb-4 -ml-2 size-28 max-[374px]:size-28 lg:mb-1 lg:size-20 [@media(height<46rem)]:hidden"
+            />
+          )}
+          {stall !== undefined && (
+            <StallPicture
+              drinks={stall}
+              className="mb-4 size-44 rounded-3xl lg:mb-3 lg:size-32 @max-[16rem]:hidden [@media(height<46rem)]:hidden"
+            />
+          )}
           {children}
         </section>
         <section className="flex shrink-0 flex-col">{next}</section>
@@ -169,7 +189,7 @@ function useOpenedHere(): RefObject<HTMLHeadingElement | null> {
 
 function Dashes({ line, said, total }: StallCount) {
   return (
-    <p className="flex gap-1.5 pr-3">
+    <p className="flex min-w-0 gap-1.5 pr-3 @max-[12rem]:gap-0.5">
       <span className="sr-only">
         Line {line} of {total}
       </span>
@@ -178,7 +198,7 @@ function Dashes({ line, said, total }: StallCount) {
           key={index}
           aria-hidden="true"
           className={cn(
-            "h-1 w-3.5 rounded-full",
+            "h-1 w-3.5 min-w-1 shrink rounded-full",
             index < said ? "bg-foreground" : "bg-stroke-link",
           )}
         />
