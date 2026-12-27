@@ -11136,6 +11136,216 @@
         "status": "generated",
         "meaning": "Grilled chicken",
         "isVoiced": true
+      },
+      {
+        "id": "order-khao-kha-moo",
+        "status": "generated",
+        "meaning": "Khao kha moo",
+        "isVoiced": true
+      },
+      {
+        "id": "order-khao-mok-gai",
+        "status": "generated",
+        "meaning": "Khao mok gai",
+        "isVoiced": true
+      },
+      {
+        "id": "order-khao-kai-jiao-plain",
+        "status": "generated",
+        "meaning": "Plain khao kai jiao",
+        "isVoiced": true
+      },
+      {
+        "id": "order-khao-kai-jiao-minced-pork",
+        "status": "generated",
+        "meaning": "Khao kai jiao with minced pork",
+        "isVoiced": true
+      },
+      {
+        "id": "order-khao-kai-jiao-chopped-shrimp",
+        "status": "generated",
+        "meaning": "Khao kai jiao with chopped shrimp",
+        "isVoiced": true
+      },
+      {
+        "id": "order-jok-pork",
+        "status": "generated",
+        "meaning": "Jok with pork",
+        "isVoiced": true
+      },
+      {
+        "id": "order-jok-chicken",
+        "status": "generated",
+        "meaning": "Jok with chicken",
+        "isVoiced": true
+      },
+      {
+        "id": "order-boat-noodles-pork",
+        "status": "generated",
+        "meaning": "Thin noodles in nam tok soup with pork",
+        "isVoiced": true
+      },
+      {
+        "id": "order-boat-noodles-beef",
+        "status": "generated",
+        "meaning": "Thin noodles in nam tok soup with beef",
+        "isVoiced": true
+      },
+      {
+        "id": "order-tom-yum-noodles-pork",
+        "status": "generated",
+        "meaning": "Thin tom yum noodles with pork",
+        "isVoiced": true
+      },
+      {
+        "id": "order-tom-yum-noodles-seafood",
+        "status": "generated",
+        "meaning": "Thin tom yum noodles with seafood",
+        "isVoiced": true
+      },
+      {
+        "id": "order-rad-na-pork",
+        "status": "generated",
+        "meaning": "Rad na with pork",
+        "isVoiced": true
+      },
+      {
+        "id": "order-rad-na-chicken",
+        "status": "generated",
+        "meaning": "Rad na with chicken",
+        "isVoiced": true
+      },
+      {
+        "id": "order-rad-na-shrimp",
+        "status": "generated",
+        "meaning": "Rad na with shrimp",
+        "isVoiced": true
+      },
+      {
+        "id": "order-rad-na-seafood",
+        "status": "generated",
+        "meaning": "Rad na with seafood",
+        "isVoiced": true
+      },
+      {
+        "id": "order-massaman-curry-chicken",
+        "status": "generated",
+        "meaning": "Massaman curry with chicken",
+        "isVoiced": true
+      },
+      {
+        "id": "order-massaman-curry-beef",
+        "status": "generated",
+        "meaning": "Massaman curry with beef",
+        "isVoiced": true
+      },
+      {
+        "id": "order-tom-kha-chicken",
+        "status": "generated",
+        "meaning": "Tom kha with chicken",
+        "isVoiced": true
+      },
+      {
+        "id": "order-tom-kha-shrimp",
+        "status": "generated",
+        "meaning": "Tom kha with shrimp",
+        "isVoiced": true
+      },
+      {
+        "id": "order-tom-kha-seafood",
+        "status": "generated",
+        "meaning": "Tom kha with seafood",
+        "isVoiced": true
+      },
+      {
+        "id": "order-panang-curry-pork",
+        "status": "generated",
+        "meaning": "Panang curry with pork",
+        "isVoiced": true
+      },
+      {
+        "id": "order-panang-curry-chicken",
+        "status": "generated",
+        "meaning": "Panang curry with chicken",
+        "isVoiced": true
+      },
+      {
+        "id": "order-panang-curry-beef",
+        "status": "generated",
+        "meaning": "Panang curry with beef",
+        "isVoiced": true
+      },
+      {
+        "id": "order-larb-pork",
+        "status": "generated",
+        "meaning": "Larb with pork",
+        "isVoiced": true
+      },
+      {
+        "id": "order-larb-chicken",
+        "status": "generated",
+        "meaning": "Larb with chicken",
+        "isVoiced": true
+      },
+      {
+        "id": "order-larb-duck",
+        "status": "generated",
+        "meaning": "Larb with duck",
+        "isVoiced": true
+      },
+      {
+        "id": "order-nam-tok-pork",
+        "status": "generated",
+        "meaning": "Nam tok with pork",
+        "isVoiced": true
+      },
+      {
+        "id": "order-nam-tok-beef",
+        "status": "generated",
+        "meaning": "Nam tok with beef",
+        "isVoiced": true
+      },
+      {
+        "id": "order-hoi-tod",
+        "status": "generated",
+        "meaning": "Hoi tod",
+        "isVoiced": true
+      },
+      {
+        "id": "order-pad-pak-boong",
+        "status": "generated",
+        "meaning": "Pad pak boong",
+        "isVoiced": true
+      },
+      {
+        "id": "order-kana-crispy-pork",
+        "status": "generated",
+        "meaning": "Kana with crispy pork",
+        "isVoiced": true
+      },
+      {
+        "id": "order-kana-salted-fish",
+        "status": "generated",
+        "meaning": "Kana with salted fish",
+        "isVoiced": true
+      },
+      {
+        "id": "order-mango-sticky-rice",
+        "status": "generated",
+        "meaning": "Mango sticky rice",
+        "isVoiced": true
+      },
+      {
+        "id": "order-thai-iced-tea",
+        "status": "generated",
+        "meaning": "Thai iced tea",
+        "isVoiced": true
+      },
+      {
+        "id": "order-mango-smoothie",
+        "status": "generated",
+        "meaning": "Mango smoothie",
+        "isVoiced": true
       }
     ],
     "prices": [
