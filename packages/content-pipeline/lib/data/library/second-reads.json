@@ -11653,6 +11653,1254 @@
       "date": "2026-12-25"
     }
   ],
+  "hobby-ask-cafes": [
+    {
+      "textHash": "ba9d69a55e976f6c5e7c5f0c10b162f7ca3203d36f7bcff6f4b437ad47609299",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบไปคาเฟ่ไหมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "ba9d69a55e976f6c5e7c5f0c10b162f7ca3203d36f7bcff6f4b437ad47609299",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you like going to cafes? (polite)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-ask-cook": [
+    {
+      "textHash": "d509e9ee5c9e86320968b8b4c215b135934a9e3391a901592883d052c30c5d68",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ทำกับข้าวเป็นไหมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "d509e9ee5c9e86320968b8b4c215b135934a9e3391a901592883d052c30c5d68",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Can you cook? / Do you know how to cook? (polite)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-ask-games": [
+    {
+      "textHash": "ed050db02617b110c8c847d63e7294433ef72f542883a066b7320a23d0826cdf",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบเล่นเกมไหมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "ed050db02617b110c8c847d63e7294433ef72f542883a066b7320a23d0826cdf",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you like playing video games / games? (polite)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-ask-markets": [
+    {
+      "textHash": "d407a7bd9bb1f6b3cc006f1cbfdf8c9b58fbbbb26707764cb23ee862eaecdf09",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบเดินตลาดไหมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "d407a7bd9bb1f6b3cc006f1cbfdf8c9b58fbbbb26707764cb23ee862eaecdf09",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you like walking around markets? (polite)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-ask-sea": [
+    {
+      "textHash": "49b2cc420ddaf2e6b6dffab0b4d8276410465da9b0082fa152d7805f6dd92582",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบไปทะเลไหมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "49b2cc420ddaf2e6b6dffab0b4d8276410465da9b0082fa152d7805f6dd92582",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you like going to the beach / the sea? (polite)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-ask-series": [
+    {
+      "textHash": "603d6eaf66d8d96ab1f5fd2451eafcbf5a0f6297dd69f7a4e90e9ebf1610c604",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบดูซีรีส์ไหมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "603d6eaf66d8d96ab1f5fd2451eafcbf5a0f6297dd69f7a4e90e9ebf1610c604",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you like watching TV series? (polite)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-ask-travel": [
+    {
+      "textHash": "0a36dd0499d87daaa0a179f6ff17138c9012fe156fb0845fe5184f760fa9b5de",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบไปเที่ยวไหมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "0a36dd0499d87daaa0a179f6ff17138c9012fe156fb0845fe5184f760fa9b5de",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you like going on trips / traveling / going out for fun? (Polite; natural everyday spoken Thai, with the right question endings ครับ/คะ.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-ask-watch-football": [
+    {
+      "textHash": "48641563b004f28cdfbd4e476288023d30d85cf70a12c45031dade6f0377759b",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบดูบอลไหมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "48641563b004f28cdfbd4e476288023d30d85cf70a12c45031dade6f0377759b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you like watching football (soccer)? (polite)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-ask-watch-muay-thai": [
+    {
+      "textHash": "cdff6e738e95d06729b492fe04ca6de463e6425d13742fde35a829d128101734",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบดูมวยไหมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "cdff6e738e95d06729b492fe04ca6de463e6425d13742fde35a829d128101734",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you like watching boxing / Muay Thai? (polite)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-like-cafes": [
+    {
+      "textHash": "c5ecfd4037a1ec5f593422b7baa73d40aae73f151e265d1ba84db2b7833eb767",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบเข้าคาเฟ่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "c5ecfd4037a1ec5f593422b7baa73d40aae73f151e265d1ba84db2b7833eb767",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I like going to cafes (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-like-films": [
+    {
+      "textHash": "497bf95bfd90129edeffb5933d6ca8a434028943c5eb1308d0c717a3cef8b810",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบดูหนังครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "497bf95bfd90129edeffb5933d6ca8a434028943c5eb1308d0c717a3cef8b810",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I like watching movies (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-like-football": [
+    {
+      "textHash": "f8863591825a82cbc776ca5cc84b720b7e55fed23955a5e09b935db4d9d9dd27",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบเตะบอลครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "f8863591825a82cbc776ca5cc84b720b7e55fed23955a5e09b935db4d9d9dd27",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I like playing football (soccer) (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-like-games": [
+    {
+      "textHash": "7e1deeb10906037f2bd7cc5b89449ec4c3514c0523f539206577bd2201d9330b",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบเล่นเกมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "7e1deeb10906037f2bd7cc5b89449ec4c3514c0523f539206577bd2201d9330b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I like playing video games / games (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-like-gym": [
+    {
+      "textHash": "6ebfe7be6c5d0dab8839f72a3cab2d4c46a9feee6b7aee16710d6c44b2ce223e",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบเข้ายิมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "6ebfe7be6c5d0dab8839f72a3cab2d4c46a9feee6b7aee16710d6c44b2ce223e",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I like going to the gym (subject omitted, polite); natural spoken Thai, though 'ฟิตเนส' is also very common for gym.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-like-hiking": [
+    {
+      "textHash": "ffe14559dc5f2f5504442dd0cadd12a69dc6119ce29470cad327e27e193d4d86",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบเดินป่าครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "ffe14559dc5f2f5504442dd0cadd12a69dc6119ce29470cad327e27e193d4d86",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I like hiking / trekking in the forest (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-like-markets": [
+    {
+      "textHash": "3f24253fec80f021be80d229a72060c766d761c47a9cdcba4db155e08110c4e6",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบเดินตลาดครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "3f24253fec80f021be80d229a72060c766d761c47a9cdcba4db155e08110c4e6",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I like walking around markets (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-like-muay-thai": [
+    {
+      "textHash": "a7263294b0ff017ba6fe898d90280b943b0d2e600f8b843318f241ea97de68ef",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบต่อยมวยครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "a7263294b0ff017ba6fe898d90280b943b0d2e600f8b843318f241ea97de68ef",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I like boxing / doing Muay Thai (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-like-photos": [
+    {
+      "textHash": "e781ee2c612f971e54eb0706263cbf9caa047a4c426cae86efeb05ff33f71aff",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบถ่ายรูปครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "e781ee2c612f971e54eb0706263cbf9caa047a4c426cae86efeb05ff33f71aff",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I like taking photos (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-like-reading": [
+    {
+      "textHash": "c9bcdcdeb1552783124983181466ff1bc625eeaf1d1fb76b9d707d9a53895dbf",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบอ่านหนังสือครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "c9bcdcdeb1552783124983181466ff1bc625eeaf1d1fb76b9d707d9a53895dbf",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I like reading books (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-like-running": [
+    {
+      "textHash": "d8a093998e92691e090756690eec6cd4cf9271a1fa4e55cf6a6c65d020fa4eea",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบวิ่งครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "d8a093998e92691e090756690eec6cd4cf9271a1fa4e55cf6a6c65d020fa4eea",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I like running (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-like-sea": [
+    {
+      "textHash": "1e3d5ee4484ba719550ff3ab221c7b7114b1a973533a3519fdde7c42b38e07a8",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบไปทะเลครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "1e3d5ee4484ba719550ff3ab221c7b7114b1a973533a3519fdde7c42b38e07a8",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I like going to the beach / the sea (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-like-series": [
+    {
+      "textHash": "fa601da08907dbf35bba97cc99d8e18ff1b97be650a3dbedb5ac0cc77dc14776",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบดูซีรีส์ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "fa601da08907dbf35bba97cc99d8e18ff1b97be650a3dbedb5ac0cc77dc14776",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I like watching TV series (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-like-singing": [
+    {
+      "textHash": "cc4a5a89c3d1892fa23e9dbf94ba50de2bfb1143db730806768ab468408f4652",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบร้องเพลงครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "cc4a5a89c3d1892fa23e9dbf94ba50de2bfb1143db730806768ab468408f4652",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I like singing (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-like-swimming": [
+    {
+      "textHash": "9f1d9d3cc382520dc322533c15f1f0994f6ea1d48e53314aadf322354287961d",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบว่ายน้ำครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "9f1d9d3cc382520dc322533c15f1f0994f6ea1d48e53314aadf322354287961d",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I like swimming (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-like-watch-football": [
+    {
+      "textHash": "9081a305d25506f764506319a9e350d89ef0d107361c189d1e8a77c0867ef7bf",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบดูบอลครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "9081a305d25506f764506319a9e350d89ef0d107361c189d1e8a77c0867ef7bf",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I like watching football (soccer) (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-like-watch-muay-thai": [
+    {
+      "textHash": "ddc536243ccf69a3e83470a6ce2504fde0ad679b4acec7b0118f72365e2e92a4",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบดูมวยครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "ddc536243ccf69a3e83470a6ce2504fde0ad679b4acec7b0118f72365e2e92a4",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I like watching boxing / Muay Thai (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-like-yoga": [
+    {
+      "textHash": "1599e1e652efc5534fa51c331dcd68dcaf5c6ac6df63cb2a894e4b73515b019e",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบเล่นโยคะครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "1599e1e652efc5534fa51c331dcd68dcaf5c6ac6df63cb2a894e4b73515b019e",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I like doing yoga (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-not-really-cafes": [
+    {
+      "textHash": "1550982c8a6029e7b37862fdf2db4f678fe941c16599ea23b0617283773c6bf2",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ค่อยชอบเข้าคาเฟ่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "1550982c8a6029e7b37862fdf2db4f678fe941c16599ea23b0617283773c6bf2",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't really like going to cafes (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-not-really-cooking": [
+    {
+      "textHash": "8517b7b2843d46570bdefe7cc1dd01d3373088025ea783db51b91ec638918b9a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ค่อยชอบทำอาหารครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "8517b7b2843d46570bdefe7cc1dd01d3373088025ea783db51b91ec638918b9a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't really like cooking (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-not-really-films": [
+    {
+      "textHash": "2e3ffbb933f5aa851b3a89c13596fd1bccd2123ec79f34660fe8113a5426185a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ค่อยชอบดูหนังครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "2e3ffbb933f5aa851b3a89c13596fd1bccd2123ec79f34660fe8113a5426185a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't really like watching movies (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-not-really-football": [
+    {
+      "textHash": "90fa63ce7fc5c8930fb43d07cfa68d3b1a4504d40fd3c95b2ab244418611a2d1",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ค่อยชอบเตะบอลครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "90fa63ce7fc5c8930fb43d07cfa68d3b1a4504d40fd3c95b2ab244418611a2d1",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't really like playing football (soccer) (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-not-really-games": [
+    {
+      "textHash": "163de2ee02e696f50bd86251dc348cc6455289bcc67e1d30d6a45625c48a366e",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ค่อยชอบเล่นเกมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "163de2ee02e696f50bd86251dc348cc6455289bcc67e1d30d6a45625c48a366e",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't really like playing video games / games (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-not-really-gym": [
+    {
+      "textHash": "dc5b1acb9a5a963bdc6081c30de7b280f270021735553cf1520453e30a52355d",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ค่อยชอบเข้ายิมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "dc5b1acb9a5a963bdc6081c30de7b280f270021735553cf1520453e30a52355d",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't really like going to the gym (subject omitted, polite); natural softened dislike in everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-not-really-hiking": [
+    {
+      "textHash": "44b7491027e3afda100b5eafb5c610572dab9882c46e61b239976ae64ac79064",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ค่อยชอบเดินป่าครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "44b7491027e3afda100b5eafb5c610572dab9882c46e61b239976ae64ac79064",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't really like hiking / trekking in the forest (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-not-really-markets": [
+    {
+      "textHash": "10bcb714ad9344d98105a100b27598cbc6352c6940e1b8d7702bba056b7e8832",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ค่อยชอบเดินตลาดครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "10bcb714ad9344d98105a100b27598cbc6352c6940e1b8d7702bba056b7e8832",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't really like walking around markets (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-not-really-muay-thai": [
+    {
+      "textHash": "df40fb79a95cffcc80feb71aa72f1fd95cb7976819ef8b739cf0e4659042a64a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ค่อยชอบต่อยมวยครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "df40fb79a95cffcc80feb71aa72f1fd95cb7976819ef8b739cf0e4659042a64a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't really like boxing / doing Muay Thai (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-not-really-music": [
+    {
+      "textHash": "07ef991d35ca91e664f0302eba31b5a041dfb26d2a8875a60bffb043502df7e6",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ค่อยชอบฟังเพลงครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "07ef991d35ca91e664f0302eba31b5a041dfb26d2a8875a60bffb043502df7e6",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't really like listening to music (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-not-really-photos": [
+    {
+      "textHash": "506f17aaa7c43587bd1960b8428ced35e8d3edd55753a7971994fcfdc3eedea0",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ค่อยชอบถ่ายรูปครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "506f17aaa7c43587bd1960b8428ced35e8d3edd55753a7971994fcfdc3eedea0",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't really like taking photos (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-not-really-reading": [
+    {
+      "textHash": "3aecbfa1e20701df60d8cff181889206edfd9e60e9b3b91641bafb698afeb10a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ค่อยชอบอ่านหนังสือครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "3aecbfa1e20701df60d8cff181889206edfd9e60e9b3b91641bafb698afeb10a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't really like reading books (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-not-really-running": [
+    {
+      "textHash": "e0691dee109639cfe325870ca022c77116f5361ce51fb6a2efbd631dadf9c096",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ค่อยชอบวิ่งครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "e0691dee109639cfe325870ca022c77116f5361ce51fb6a2efbd631dadf9c096",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't really like running (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-not-really-sea": [
+    {
+      "textHash": "3fa36dcf718e1f28c275955559f056dc1f0fddcc36e46c5995be636601f1b7f8",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ค่อยชอบไปทะเลครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "3fa36dcf718e1f28c275955559f056dc1f0fddcc36e46c5995be636601f1b7f8",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't really like going to the beach / the sea (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-not-really-series": [
+    {
+      "textHash": "a9346b5bb3178f4724352a82c532ab9ed094aa9f878c3cfb3b824db1dbede1a0",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ค่อยชอบดูซีรีส์ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "a9346b5bb3178f4724352a82c532ab9ed094aa9f878c3cfb3b824db1dbede1a0",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't really like watching TV series (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-not-really-singing": [
+    {
+      "textHash": "80cc2397d93739208c41e76f4ae09ed11b7e151dad4336b8dccc17756735e4c3",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ค่อยชอบร้องเพลงครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "80cc2397d93739208c41e76f4ae09ed11b7e151dad4336b8dccc17756735e4c3",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't really like singing (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-not-really-swimming": [
+    {
+      "textHash": "fc8ecefdb02b57fea1e8823a9b2db48c38b0b7336d41befbde6079c5765cdb28",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ค่อยชอบว่ายน้ำครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "fc8ecefdb02b57fea1e8823a9b2db48c38b0b7336d41befbde6079c5765cdb28",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't really like swimming (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-not-really-travel": [
+    {
+      "textHash": "ada4a10d01f6e6495d6e273f2ad01b4652d42accfe9ec51ccb6bafc974906da5",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ค่อยชอบไปเที่ยวครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "ada4a10d01f6e6495d6e273f2ad01b4652d42accfe9ec51ccb6bafc974906da5",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't really like going on trips / traveling / going out for fun. (Polite; natural everyday spoken Thai, with the right statement endings ครับ/ค่ะ.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-not-really-watch-football": [
+    {
+      "textHash": "b404d6b1468c900c63add76e75d48875e2b692bbc2d3b7cac8ba8b97f9713e6b",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ค่อยชอบดูบอลครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "b404d6b1468c900c63add76e75d48875e2b692bbc2d3b7cac8ba8b97f9713e6b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't really like watching football (soccer) (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-not-really-watch-muay-thai": [
+    {
+      "textHash": "a577f6acbc03b47fae96147d7bdaccaa4b22aeb61d6dd441364371dd55ce8992",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ค่อยชอบดูมวยครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "a577f6acbc03b47fae96147d7bdaccaa4b22aeb61d6dd441364371dd55ce8992",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't really like watching boxing / Muay Thai (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "hobby-not-really-yoga": [
+    {
+      "textHash": "bc932690b5cf61bf33c3c9c6f92056e55417fc54a16434391b41181780cb92dd",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ค่อยชอบเล่นโยคะครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "bc932690b5cf61bf33c3c9c6f92056e55417fc54a16434391b41181780cb92dd",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't really like doing yoga (polite).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
   "holy-basil-and-egg": [
     {
       "textHash": "6b0cf1f729a1e58252edf7bb7bf0aca9a0d16ff0919554bf211c821fa67d47ed",
@@ -37879,6 +39127,32 @@
       "date": "2026-12-26"
     }
   ],
+  "word-do-muay-thai": [
+    {
+      "textHash": "ecad0bdaf8f270c10ea21935dd14c7137ec48fbacdbbeddc911f7af41a94abd4",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ต่อยมวยครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "ecad0bdaf8f270c10ea21935dd14c7137ec48fbacdbbeddc911f7af41a94abd4",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Box / do Muay Thai",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
   "word-do-open": [
     {
       "textHash": "3c99d87e7a2ca8c5992836708565ac484ea19ac5b10e9d205d8011943125e968",
@@ -39871,6 +41145,84 @@
       "date": "2026-12-25"
     }
   ],
+  "word-go-to-cafes": [
+    {
+      "textHash": "63cb78452d053813b757fd1ee9167ac23d700fb39647e30e145c183400e63e60",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เข้าคาเฟ่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "63cb78452d053813b757fd1ee9167ac23d700fb39647e30e145c183400e63e60",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Go to cafes / go to a cafe",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "word-go-to-the-gym": [
+    {
+      "textHash": "7fd519b3044142a976ab60fbaf99a1a30424adf74d6890819aa7c76007103d32",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เข้ายิมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "7fd519b3044142a976ab60fbaf99a1a30424adf74d6890819aa7c76007103d32",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Go to the gym / Going to the gym (bare verb phrase, casual, no subject or polite particle).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "word-go-to-the-sea": [
+    {
+      "textHash": "b659a679baf11d15e7035b37260553cfce4b18b9dcc25675425f9f76019d2b6a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไปทะเลครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "b659a679baf11d15e7035b37260553cfce4b18b9dcc25675425f9f76019d2b6a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Go to the beach / go to the sea",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
   "word-good": [
     {
       "textHash": "ed3762cda9d93d66f1a8651ed7ec72e56812a30b6b1cac4171ac301444cfcd96",
@@ -40335,6 +41687,32 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "word-hike": [
+    {
+      "textHash": "560e5caa5f2f3ba8ff16c56b6aedee36feb3565ede3f486ecc1f713d25f7a276",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เดินป่าครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "560e5caa5f2f3ba8ff16c56b6aedee36feb3565ede3f486ecc1f713d25f7a276",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Hike / trek in the forest",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "word-hospital": [
@@ -43575,6 +44953,32 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "word-play-games": [
+    {
+      "textHash": "85847e08d57a0c797ec1dcce828ac29abe9dcdd1e47a3ef6ccea15ae90c22df8",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เล่นเกมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "85847e08d57a0c797ec1dcce828ac29abe9dcdd1e47a3ef6ccea15ae90c22df8",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Play video games / play games",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "word-poland": [
@@ -46939,6 +48343,110 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "word-walk-around-markets": [
+    {
+      "textHash": "e6e8a28b4756e8a149cafac27d4976d5c38eabb80ecdc6f9d9144db0ba305964",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เดินตลาดครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "e6e8a28b4756e8a149cafac27d4976d5c38eabb80ecdc6f9d9144db0ba305964",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Walk around markets / stroll a market",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "word-watch-football": [
+    {
+      "textHash": "07dd8d913e87cc2eaf63ee548b861c15da8bbcad19095c3bff5e5d8e8d99eb02",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ดูบอลครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "07dd8d913e87cc2eaf63ee548b861c15da8bbcad19095c3bff5e5d8e8d99eb02",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Watch football (soccer)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "word-watch-muay-thai": [
+    {
+      "textHash": "0ba72ec2ecfc0e56e3ab85a17a4bc9bcd89efe49d328f5d61ba9c02c79501110",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ดูมวยครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "0ba72ec2ecfc0e56e3ab85a17a4bc9bcd89efe49d328f5d61ba9c02c79501110",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Watch boxing / Muay Thai",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "word-watch-series": [
+    {
+      "textHash": "0ccab8f2293915fe9f8e9200b9f56cf53f9170ef3daa8be75a38693e7ce96564",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ดูซีรีส์ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "0ccab8f2293915fe9f8e9200b9f56cf53f9170ef3daa8be75a38693e7ce96564",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Watch TV series",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "word-watching-films": [

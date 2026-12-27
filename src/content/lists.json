@@ -1759,10 +1759,46 @@
     },
     {
       "id": "free-time-activities",
+      "note": "Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like.",
       "saidWordId": "word-cooking",
       "hasPreviewAudio": true,
       "specialLetters": ["ʉ", "ɔ"],
       "words": [
+        {
+          "id": "word-travel",
+          "status": "generated",
+          "meaning": "go out, go on a trip"
+        },
+        {
+          "id": "word-listening-to-music",
+          "status": "generated",
+          "meaning": "listen to music"
+        },
+        {
+          "id": "word-watching-films",
+          "status": "generated",
+          "meaning": "watch a film"
+        },
+        {
+          "id": "word-football",
+          "status": "generated",
+          "meaning": "play football"
+        },
+        {
+          "id": "word-run",
+          "status": "generated",
+          "meaning": "run"
+        },
+        {
+          "id": "word-swim",
+          "status": "generated",
+          "meaning": "swim"
+        },
+        {
+          "id": "word-yoga",
+          "status": "generated",
+          "meaning": "do yoga"
+        },
         {
           "id": "word-cooking",
           "status": "generated",
@@ -1774,49 +1810,14 @@
           "meaning": "read"
         },
         {
-          "id": "word-swim",
-          "status": "generated",
-          "meaning": "swim"
-        },
-        {
-          "id": "word-run",
-          "status": "generated",
-          "meaning": "run"
-        },
-        {
-          "id": "word-football",
-          "status": "generated",
-          "meaning": "play football"
-        },
-        {
-          "id": "word-watching-films",
-          "status": "generated",
-          "meaning": "watch a film"
-        },
-        {
-          "id": "word-listening-to-music",
-          "status": "generated",
-          "meaning": "listen to music"
-        },
-        {
           "id": "word-taking-photos",
           "status": "generated",
           "meaning": "take photos"
         },
         {
-          "id": "word-travel",
-          "status": "generated",
-          "meaning": "go out, go on a trip"
-        },
-        {
           "id": "word-sing",
           "status": "generated",
           "meaning": "sing"
-        },
-        {
-          "id": "word-yoga",
-          "status": "generated",
-          "meaning": "do yoga"
         }
       ]
     },

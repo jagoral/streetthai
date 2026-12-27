@@ -83,6 +83,7 @@ export const toneEvidence: readonly ProvenTone[] = [
     tones: ["mid", "falling", "mid"],
     source: wiktionary("เนเธอร์แลนด์", "nee-tə̂ə-lɛɛn"),
   },
+  { word: "ซีรีส์", tones: ["mid", "falling"], source: wiktionary("ซีรีส์", "sii-rîi") },
   { word: "สวิตช์", tones: ["low", "high"], source: wiktionary("สวิตช์", "sà-wít") },
 ];
 
