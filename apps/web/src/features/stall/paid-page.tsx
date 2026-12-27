@@ -1,3 +1,4 @@
+import type { ConversationCard } from "@streetthai/content";
 import { useState } from "react";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { ClipError } from "../../components/play-button.tsx";
@@ -25,8 +26,7 @@ export function PaidPage({
   onLeave,
   onAgain,
 }: PaidPageProps) {
-  /** Without the order of the drink that was gone, so that the longest talk fits too. */
-  const own = run.said.filter(({ id }) => id !== run.story.missed?.card.id);
+  const own = linesToHear(plan, run);
   const [asked, setAsked] = useState({ id: run.heard?.card.id ?? "", turn: 1 });
   const line =
     asked.id === run.heard?.card.id
@@ -104,6 +104,15 @@ export function PaidPage({
       <ClipError playback={playback} className="text-left" />
     </StallFrame>
   );
+}
+
+/**
+ * The lines of the Learner without the order of the drink that was gone. The lowest phone has room for seven, so the
+ * longest talk leaves out "No worries!".
+ */
+function linesToHear({ talk }: StallPlan, { said, story }: StallRun): readonly ConversationCard[] {
+  const lines = said.filter(({ id }) => id !== story.missed?.card.id);
+  return lines.length > 7 ? lines.filter(({ id }) => id !== talk.lines.noWorries.id) : lines;
 }
 
 /** What the decisions led to, such as "A Thai iced tea, to go, without a bag, 50 baht, in cash." */

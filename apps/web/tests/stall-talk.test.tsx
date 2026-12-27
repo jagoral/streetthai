@@ -454,14 +454,16 @@ test.for([
   { width: 390, height: 844, zoom: 1, voice: "female" },
   { width: 1024, height: 600, zoom: 1, voice: "male" },
   { width: 1280, height: 800, zoom: 1, voice: "female" },
+  { width: 320, height: 568, zoom: 1, voice: "female", last: before, number: 0.7 },
+  { width: 1280, height: 800, zoom: 1, voice: "female", last: before, number: 0.7 },
   { width: 320, height: 640, zoom: 2, voice: "female" },
   { width: 1280, height: 800, zoom: 2, voice: "male" },
 ] as const)(
-  "at $width x $height with text at $zoom every page of the talk of a $voice after $last.visits talks fits",
-  async ({ width, height, zoom, voice, last }) => {
+  "at $width x $height with text at $zoom every page of the talk of a $voice after $last.visits talks with $number fits",
+  async ({ width, height, zoom, voice, last, number }) => {
     await page.viewport(width, height);
     if (zoom > 1) await zoomText(zoom);
-    const opened = await open({ voice, isWide: width >= 1024, last });
+    const opened = await open({ voice, isWide: width >= 1024, last, number });
     const seen: (string | undefined)[] = [];
     for (let step = 0; step < 60; step += 1) {
       const main = page.getByRole("main").element();
@@ -488,6 +490,8 @@ interface Setup {
   readonly countryId?: string;
   readonly isWide?: boolean;
   readonly motion?: FakeRideMotion;
+  /** The number that mixes the choices. With a high one the seller takes no cards in a later talk. */
+  readonly number?: number | undefined;
 }
 
 interface Opened {
@@ -503,6 +507,7 @@ async function open({
   countryId,
   isWide = false,
   motion = new FakeRideMotion(),
+  number = 0.35,
 }: Setup = {}): Promise<Opened> {
   const audio = new FakeAudioPlayer();
   const storage = mapStorage();
@@ -521,7 +526,7 @@ async function open({
             countryId={countryId}
             visits={visits}
             voice={voice}
-            random={random}
+            random={() => number}
             audio={audio}
             motion={motion}
             isWide={isWide}
@@ -747,9 +752,4 @@ function text(): string {
 
 async function expectGoal(goal: string): Promise<void> {
   await expect.element(page.getByRole("group", { name: goal })).toBeVisible();
-}
-
-/** Always the same numbers, which mix the choices. */
-function random(): number {
-  return 0.35;
 }
