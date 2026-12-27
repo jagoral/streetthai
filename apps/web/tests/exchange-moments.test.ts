@@ -168,3 +168,15 @@ test("a request that the server cannot read is not repeated before the next star
   for (const again of [app.leave, app.comeBack, app.signalBack, app.arrive]) await again();
   expect(app.wishes).toHaveLength(2);
 });
+
+test("a sign-in that succeeds after a refused request ends the stop", async () => {
+  const app = await start();
+  app.phone.waits = true;
+  app.results.push("refused");
+  await app.leave();
+  await app.write(null);
+  expect(await app.write(ann)).toBe(3);
+
+  app.phone.waits = true;
+  expect(await app.leave()).toBe(4);
+});

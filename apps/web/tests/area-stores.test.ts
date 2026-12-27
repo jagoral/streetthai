@@ -129,3 +129,30 @@ test("a retired id counts for the phrase that took its place, and stays as it wa
   expect(server.account.entries.has(`phrase:${current}`)).toBe(true);
   expect(device.app().places.read().opened).toEqual([retired]);
 });
+
+test("a missed answer comes back on the other device, until it was understood on one of them", () => {
+  const [phone, laptop] = [new Device("phone"), new Device("laptop")];
+  const server = new ProgressServer();
+  act(phone, "mishear", "hello");
+  phone.exchange(server);
+  laptop.exchange(server);
+  expect(laptop.app().answers.read()).toEqual([["hello", "At 9:30, please."]]);
+
+  act(laptop, "understand", "hello");
+  laptop.exchange(server);
+  phone.exchange(server);
+
+  expect([phone.view().answers, laptop.view().answers]).toEqual([[], []]);
+});
+
+test("a missed answer with a name that is too long for the account stays, and stops nothing", () => {
+  const device = new Device("phone");
+  const server = new ProgressServer();
+  const long = "a".repeat(100);
+  device.app().answers.record("hello", long, false);
+
+  device.exchange(server);
+
+  expect(isConfirmed(device.record)).toBe(true);
+  expect(device.app().answers.read()).toEqual([["hello", long]]);
+});

@@ -156,7 +156,7 @@ export function createHttpBillingApiClient({
         method: "GET",
         headers: { authorization: `Bearer ${current.token}` },
       });
-      if (response.status === 401) {
+      if (response.status === 401 && session.read()?.token === current.token) {
         session.write(null);
       }
       await assertOk(response, "Could not refresh your access.");

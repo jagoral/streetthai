@@ -4,7 +4,7 @@ import { afterEach, beforeEach, expect, test } from "vitest";
 import { clearTestDatabases } from "../../../packages/db/tests/clear-test-databases.ts";
 import { createBrowserSessionStore } from "../src/billing/session-store.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
-import { areaKey, createArea, ownerKey } from "../src/lib/area.ts";
+import { areaKey, createArea, leftFound, notLooked, ownerKey, unsureKey } from "../src/lib/area.ts";
 import { leaveArea, type SharedBrowser } from "../src/lib/area-owners.ts";
 import { holdArea } from "../src/sync/area-hold.ts";
 import { onlyInTurn } from "../src/sync/area-record.ts";
@@ -201,4 +201,20 @@ test("the app takes the lock that the deletion asks for", async () => {
     request: async (name: string) => void locks.push(name),
   }));
   expect(locks).toEqual(["streetthai.in-area:"]);
+});
+
+test("from an area that holds phrases from before a loss, or was not looked into, nothing is sent", async () => {
+  const server = new ProgressServer();
+  const tab = await signedIn(server);
+  await tab.bank.save("hello", new Date(`${today}T09:00:00.000Z`));
+
+  for (const mark of [leftFound, notLooked]) {
+    localStorage.setItem(unsureKey, mark);
+    await tab.sync.start();
+    await tab.sync.sendLast();
+    expect(server.asked).toEqual([]);
+  }
+  localStorage.removeItem(unsureKey);
+  await tab.sync.sendLast();
+  expect(server.asked).not.toEqual([]);
 });

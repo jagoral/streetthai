@@ -22,6 +22,7 @@ export interface SessionStorage {
  * Reactive session store compatible with `useSyncExternalStore`.
  */
 export interface SessionStore {
+  /** The same object until the storage holds another session, which can also be one from another tab. */
   read(): LearnerSession | null;
   write(session: LearnerSession | null): void;
   subscribe(listener: () => void): () => void;
@@ -36,10 +37,16 @@ export const sessionKey = "streetthai.session.v1";
 export function createSessionStore(storage?: SessionStorage): SessionStore {
   const backing = storage ?? createMemoryStorage();
   const listeners = new Set<() => void>();
-  let cached: LearnerSession | null = parseStoredSession(backing.getItem(sessionKey));
+  let text = backing.getItem(sessionKey);
+  let cached: LearnerSession | null = parseStoredSession(text);
 
   return {
     read() {
+      const now = backing.getItem(sessionKey);
+      if (now !== text) {
+        text = now;
+        cached = parseStoredSession(now);
+      }
       return cached;
     },
     write(session) {
@@ -49,6 +56,7 @@ export function createSessionStore(storage?: SessionStorage): SessionStore {
       } else {
         backing.setItem(sessionKey, JSON.stringify(session));
       }
+      text = backing.getItem(sessionKey);
       for (const listener of listeners) {
         listener();
       }

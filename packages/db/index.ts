@@ -12,11 +12,12 @@ export {
   type LearnerSettings,
   type PoliteParticle,
 } from "./lib/learner-settings.ts";
-export type {
-  MemoryBank,
-  MemoryBankChanges,
-  SavedDocument,
-  SavedPhrase,
+export {
+  closedMemoryBank,
+  type MemoryBank,
+  type MemoryBankChanges,
+  type SavedDocument,
+  type SavedPhrase,
 } from "./lib/memory-bank.ts";
 export {
   createDb,
