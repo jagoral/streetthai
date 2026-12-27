@@ -7,7 +7,7 @@ import { defineConfig, devices } from "@playwright/test";
 const host = "127.0.0.1";
 /** The port that the app server printed. Playwright reads this file again in each worker, with the port set. */
 const baseURL = `http://${host}:${process.env["E2E_APP_PORT"]}`;
-// PLATFORM: nitro@3.0.261103-rc turns port 0 of a dev server, any free one, into 3000.
+// PLATFORM: nitro@3.0.261103-rc turns port 0 of a dev server, any free one, into 3000. Repaired in 3.0.26122300.
 const devPort = (process.env["E2E_DEV_PORT"] ??= await freePort());
 const devBaseURL = `http://${host}:${devPort}`;
 const devOnlySpecs = "*.dev.spec.ts";
