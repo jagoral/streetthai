@@ -112,7 +112,12 @@ export function ListPane({
   return (
     <div className="relative flex w-70 shrink-0 flex-col pl-5 snug:w-80.5 roomy:w-84 grand:w-96">
       <div className="flex min-h-20 shrink-0 items-start px-3.5 pt-5">
-        <div className={cn("flex min-h-11 items-center gap-1", back !== undefined && "-ml-3.5")}>
+        <div
+          className={cn(
+            "flex min-h-11 items-center gap-1",
+            back !== undefined && "-ml-3.5 [&>a]:-outline-offset-2",
+          )}
+        >
           {back}
           <h1
             className={

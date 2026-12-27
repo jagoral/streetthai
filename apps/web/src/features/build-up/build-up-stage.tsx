@@ -222,17 +222,22 @@ export function BuildUpStage({
                 isMessageElsewhere={!isUnderSave}
               />
             </div>
-            <StageMore
-              audio={audio}
-              card={card}
-              voices={{
-                ...voices,
-                onReplyVoiceChange: (next) => {
-                  setStartUrl(undefined);
-                  voices.onReplyVoiceChange(next);
-                },
-              }}
-            />
+            <div
+              inert={!isLast}
+              className={cn("transition-opacity duration-300", !isLast && "invisible opacity-0")}
+            >
+              <StageMore
+                audio={audio}
+                card={card}
+                voices={{
+                  ...voices,
+                  onReplyVoiceChange: (next) => {
+                    setStartUrl(undefined);
+                    voices.onReplyVoiceChange(next);
+                  },
+                }}
+              />
+            </div>
           </>
         }
         foot={
