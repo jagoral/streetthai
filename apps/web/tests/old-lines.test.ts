@@ -218,15 +218,27 @@ test("lines of a conversation come before the others, also those from yesterday"
 });
 
 test("in a week of one Scene a day, every phrase of the first six days comes back", () => {
-  expect(notBackInAWeek(saidIds({ ...noChoices, occupation: "on-holiday" }))).toEqual([]);
+  expect(neverBack(daysTo(7), talk)).toEqual([]);
 });
 
 test("without the talk from memory the second day has five, so one phrase waits longer, and none of a conversation", () => {
-  const waiting = notBackInAWeek([]);
+  const waiting = neverBack(daysTo(7), []);
   expect(waiting).toHaveLength(1);
   const topics = content.phrases.filter(({ id }) => waiting.includes(id));
   expect(topics.map(({ topicId }) => topicId)).not.toContain(conversationTopic);
 });
+
+test("after two weeks every free phrase but one has come back", () => {
+  expect(neverBack(daysTo(14), talk).length).toBeLessThanOrEqual(1);
+});
+
+test.each([7, 14])(
+  "who skips days 3 and 4 has at most three that never came back by day %i",
+  (last) => {
+    const days = daysTo(last).filter((day) => day !== 3 && day !== 4);
+    expect(neverBack(days, talk).length).toBeLessThanOrEqual(3);
+  },
+);
 
 test("somebody who has learned less gets less, and none comes twice on a day", () => {
   const phone = device();
@@ -490,25 +502,34 @@ test("the note of an older version, which knew no passed ones, still counts", ()
   expect(phone.metDays.missed().size).toBe(0);
 });
 
-/** The phrases of days 1 to 6 that did not come back by day 7, for a Learner who does one Scene of the library a day. */
-function notBackInAWeek(talk: readonly string[]): readonly string[] {
+const talk = saidIds({ ...noChoices, occupation: "on-holiday" });
+
+function daysTo(last: number): readonly number[] {
+  return Array.from({ length: last }, (_, index) => index + 1);
+}
+
+/**
+ * The phrases that never came back by the last of `days`, without those that are new on it, for a Learner who does
+ * one free Scene of the library on each of them, as long as there are any.
+ */
+function neverBack(days: readonly number[], said: readonly string[]): readonly string[] {
   const phone = device();
   const scenes = content.topics
     .filter(({ access }) => access === "free")
     .flatMap((topic) => topic.scenes)
     .map(({ phrases }) => phrases.map(({ id }) => id));
   const asked = new Set<string>();
-  for (const id of talk) phone.metDays.meet(id);
-  for (const scene of scenes.slice(0, 7)) {
+  for (const id of said) phone.metDays.meet(id);
+  for (const [turn, day] of days.entries()) {
     const old = phone.offered();
     expect(old.length).toBeLessThanOrEqual(6);
     phone.hear(...old);
     for (const id of old) asked.add(id);
-    phone.meet(...scene);
-    phone.sleepOver();
+    phone.meet(...(scenes[turn] ?? []));
+    phone.sleepOver((days[turn + 1] ?? day + 1) - day);
   }
   return scenes
-    .slice(0, 6)
+    .slice(0, days.length - 1)
     .flat()
     .filter((id) => !asked.has(id));
 }
