@@ -11,6 +11,7 @@ import {
   settle,
   type Box,
 } from "./screen-checks.ts";
+import { holdAnimations } from "./stepped-motion.ts";
 import { touch } from "./touch.ts";
 import { clipOf, wordSetCatalog } from "./word-set-library.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
@@ -313,13 +314,12 @@ test("the fill slides to a neighbour, and fades to a row that a tap chose", asyn
   await setMotion("no-preference");
   const { audio } = await openFruit();
   await button("Play all words").click();
+  await holdAnimations();
   audio.finish();
   await expect.poll(() => audio.started.length).toBe(2);
   expect(fillsThatSlide()).toEqual(["banana"]);
   const [slide] = markedFill().getAnimations();
   expect(slide?.effect?.getTiming().duration).toBe(220);
-  slide?.pause();
-  if (slide) slide.currentTime = 0;
   expect(Math.abs(boxOf(markedFill()).top - boxOf(firstFill()).top)).toBeLessThan(1);
   await word(/^coconut/).click();
   expect(fillsThatSlide()).toEqual([]);

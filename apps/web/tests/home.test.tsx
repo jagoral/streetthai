@@ -19,6 +19,7 @@ import {
   expectTargets,
   loadFonts,
 } from "./screen-checks.ts";
+import { holdAnimations } from "./stepped-motion.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
 
 const wayOn = { name: "Start: Not spicy, please", path: "/phrases/not-spicy" };
@@ -130,6 +131,7 @@ test.each([
   "back on Home the ball rides over the stroke just done, $name",
   async ({ opened, from, leaves }) => {
     await setReducedMotion("no-preference");
+    await holdAnimations();
     const memory = createStageMemory();
     memory.home = { scene: "first-days/first-breakfast", index: from };
     mountHome({ opened, memory });
@@ -139,7 +141,7 @@ test.each([
     const riding = ridingParts();
     expect(riding).toContain("path-stroke-done");
     expect(riding).toContain(leaves === 1 ? "path-ball-leaving" : "path-ball");
-    await Promise.all(document.getAnimations().map(({ finished }) => finished));
+    for (const animation of document.getAnimations()) animation.finish();
     expectBallAt(from + 1);
     expect(memory.home).toEqual({ scene: "first-days/first-breakfast", index: from + 1 });
   },

@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { boxOf, expectNoOverlap, framesPassed } from "./screen-checks.ts";
+import { holdAnimations } from "./stepped-motion.ts";
 import { zoomText } from "./zoom-text.ts";
 import {
   actionsId,
@@ -179,12 +180,9 @@ test.each([
     const row = rowOf("wake up");
     row.scrollIntoView({ block: "center" });
     const tappedAt = boxOf(row).top;
+    await holdAnimations();
     clickWithoutScroll(row);
     await expect.poll(() => row.querySelectorAll(picture).length).toBe(1);
-    for (const slide of row.getAnimations()) {
-      slide.pause();
-      slide.currentTime = 0;
-    }
     expect(boxOf(row).top).toBeCloseTo(tappedAt, 0);
   },
 );
