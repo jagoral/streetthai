@@ -1,3 +1,4 @@
+import { committedLibrary } from "@streetthai/content/committed";
 import { createContentCatalog, libraryFrom, type StudioPack } from "@streetthai/content";
 import { beforeEach, describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
@@ -100,6 +101,36 @@ describe("a Topic on a phone", () => {
     expect(app.address()).toBe("/phrases/how-much");
     expect(app.audio.started).toEqual([]);
   });
+
+  test.each([360, 390])(
+    "at %s px the button is as wide as the card of a Build-up, in a free Topic and in a locked one",
+    async (width) => {
+      await page.viewport(width, 844);
+      const content = createContentCatalog("user-testing", committedLibrary);
+      const withCard = content.topics.filter(({ scenes }) =>
+        scenes.some(({ buildUps }) => buildUps.length > 0),
+      );
+      const { router } = await open("/phrases", { content });
+      for (const [access, name] of [
+        ["free", /^Start: /],
+        ["pass", /^See the Thailand Pass$/],
+      ] as const) {
+        const topic = withCard.find((one) => one.access === access);
+        if (topic === undefined) throw new Error("no such Topic has a Build-up");
+        await router.navigate({ to: "/topics/$id", params: { id: topic.id } });
+        await expect
+          .element(page.getByRole("heading", { level: 1, name: topic.title }))
+          .toBeVisible();
+        const act = page.getByRole("link", { name });
+        await expect.element(act).toBeVisible();
+        const card = page.getByRole("list", { name: "Build a sentence" }).getByRole("link").first();
+        for (const box of [boxOf(card.element()), boxOf(act.element())]) {
+          expect(box.left).toBeCloseTo(8, 0);
+          expect(box.right).toBeCloseTo(width - 8, 0);
+        }
+      }
+    },
+  );
 
   test("Start becomes Continue, which opens the first phrase that is new, and once all are known the button leads on to the next Topic", async () => {
     const app = await open("/topics/greetings");

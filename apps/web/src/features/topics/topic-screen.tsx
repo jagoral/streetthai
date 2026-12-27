@@ -173,7 +173,7 @@ export function TopicScreen({
           Phrases
         </Link>
       }
-      footerClassName="pointer-events-none bg-linear-to-b from-transparent to-background to-30% pt-11 pr-[max(24px,env(safe-area-inset-right,0px))] pb-[max(24px,env(safe-area-inset-bottom,0px))] pl-[max(24px,env(safe-area-inset-left,0px))]"
+      footerClassName="pointer-events-none bg-linear-to-b from-transparent to-background to-30% px-2 pt-11 pb-[max(24px,env(safe-area-inset-bottom,0px))]"
       footer={
         <div className="flex min-h-16 *:pointer-events-auto">
           <TopicButton
