@@ -37,9 +37,8 @@ export interface WordRowProps {
   onBroken: PlayAllHere["onBroken"];
   /** Whether the English and the Thai stand side by side where the screen has room for it. */
   lanes: boolean;
-  /** The drawing that does what the word means, once the word has played. */
+  /** The drawing that does what the word means, together with the voice. */
   drawing?: ComponentType | undefined;
-  pictureMotion?: RideMotion | undefined;
   /** Whether the Thai came after the page. It fades in then, and the English stays. */
   isLate: boolean;
   /** The name of its set, on a list of words from several sets. */
@@ -66,7 +65,6 @@ export const WordRow = memo(function WordRow({
   onBroken,
   lanes,
   drawing,
-  pictureMotion,
   isLate,
   from,
 }: WordRowProps) {
@@ -142,7 +140,7 @@ export const WordRow = memo(function WordRow({
             heard={heard}
             timing={line.clip?.timing}
             playback={playback}
-            motion={pictureMotion}
+            motion={motion}
           />
         )}
         {from === undefined ? (

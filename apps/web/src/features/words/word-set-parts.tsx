@@ -201,7 +201,6 @@ export function WordRows({
             onBroken={onBroken}
             lanes={lanes}
             drawing={pictures?.drawings[card.id]}
-            pictureMotion={pictures?.motion}
             {...row}
           />
         ))}
