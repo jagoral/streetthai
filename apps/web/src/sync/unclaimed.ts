@@ -1,5 +1,5 @@
 import { currentPhraseId } from "@streetthai/content";
-import type { DeviceRecord } from "@streetthai/progress";
+import { parseDeviceRecord, type DeviceRecord } from "@streetthai/progress";
 import type { SessionStore } from "../billing/session-store.ts";
 import { sessionKey } from "../billing/session-store.ts";
 import { lastAccessKey } from "../billing/last-access.ts";
@@ -11,9 +11,11 @@ import { placesKey } from "../features/topics/places.ts";
 import {
   areaKey,
   keysOf,
+  offeredToKey,
   ownerKey,
   removedKey,
   unsureKey,
+  vouchedKey,
   type Area,
   type AreaStorage,
 } from "../lib/area.ts";
@@ -41,6 +43,8 @@ export interface UnclaimedOptions extends Pick<AreaRecordOptions, "today" | "new
 /** Progress that somebody made here while nobody was signed in, and that nobody has claimed. */
 export interface UnclaimedQuestion {
   readonly found: UnclaimedProgress;
+  /** Whether it lies among the progress of the person who is asked, as after their session had ended. */
+  readonly isAmongOwn?: boolean;
   /** Takes it into the account of whoever is signed in. After it the app must load anew. */
   readonly yes: () => Promise<void>;
   /** It is not theirs. They are never asked about it again, unless more is there, but Settings still offers it. */
@@ -60,9 +64,9 @@ export async function findUnclaimed(
   const { area, openAll, today } = options;
   if (!isTheirs(options)) return undefined;
   const claims = parseClaims(area.openStorage().getItem(claimsKey));
-  for (const prefix of areasOfNobody(openAll())) {
+  for (const prefix of areasToOffer(options)) {
     const before = claims[prefix];
-    const isSame = before?.opened === openedIn(openAll(), prefix);
+    const isSame = before?.opened === openedIn(openAll(), prefix).length;
     if (isSame && isAnswered(before, today())) continue;
     const question = await questionAbout(options, prefix).catch(() => undefined);
     if (question !== undefined) return question;
@@ -79,7 +83,7 @@ export async function findAllUnclaimed(
 ): Promise<readonly UnclaimedQuestion[]> {
   if (!isTheirs(options)) return [];
   const questions: UnclaimedQuestion[] = [];
-  for (const prefix of areasOfNobody(options.openAll())) {
+  for (const prefix of areasToOffer(options)) {
     const question = await questionAbout(options, prefix).catch(() => undefined);
     if (question !== undefined) questions.push(question);
   }
@@ -94,11 +98,15 @@ async function questionAbout(
   let found: UnclaimedProgress | undefined;
   await options.inAreaTurn(async () => {
     if (!isOfNobody(openAll(), prefix)) return;
-    const saved = savedIn(await noteArea(options, prefix));
-    found = { opened: openedIn(openAll(), prefix), saved };
+    const { entries } = await noteArea(options, prefix);
+    const known =
+      openAll().getItem(prefix + offeredToKey) === null ? undefined : knownHere(options);
+    const saved = savedIn(entries).filter((id) => known?.saved.has(id) !== true);
+    const opened = openedIn(openAll(), prefix).filter((id) => known?.opened.has(id) !== true);
+    found = { opened: opened.length, saved: saved.length };
   });
   if (found === undefined || found.opened + found.saved === 0) return undefined;
-  const { opened } = found;
+  const opened = openedIn(openAll(), prefix).length;
   const answer = (what: "no" | "later") =>
     options.inAreaTurn(async () => {
       if (!isTheirs(options)) return;
@@ -163,16 +171,38 @@ function isOfNobody(all: AreaStorage, prefix: string): boolean {
   );
 }
 
-function openedIn(all: AreaStorage, prefix: string): number {
-  const ids = parsePlaces(all.getItem(prefix + placesKey))?.opened ?? [];
-  return new Set(ids.map((id) => currentPhraseId(id))).size;
+/**
+ * Without those that only somebody else is asked about, because they may hold their progress. The person who is asked
+ * about such an area hears only of what they do not have yet.
+ */
+function areasToOffer({ openAll, session }: UnclaimedOptions): readonly string[] {
+  const all = openAll();
+  const learnerId = session.read()?.learnerId;
+  return areasOfNobody(all).filter((prefix) => {
+    const offeredTo = all.getItem(prefix + offeredToKey);
+    return offeredTo === null || offeredTo === learnerId;
+  });
 }
 
-function savedIn({ entries }: DeviceRecord): number {
+function knownHere({ area, openAll }: UnclaimedOptions) {
+  const all = openAll();
+  const entries = parseDeviceRecord(all.getItem(area.prefix() + recordKey))?.entries ?? new Map();
+  return {
+    opened: new Set(openedIn(all, area.prefix())),
+    saved: new Set(savedIn(entries)),
+  };
+}
+
+function openedIn(all: AreaStorage, prefix: string): readonly string[] {
+  const ids = parsePlaces(all.getItem(prefix + placesKey))?.opened ?? [];
+  return [...new Set(ids.map((id) => currentPhraseId(id)))];
+}
+
+function savedIn(entries: DeviceRecord["entries"]): readonly string[] {
   const ids = [...entries.values()].flatMap((entry) =>
     entry.kind === "save" && !entry.isRemoved ? currentPhraseId(entry.phraseId) : [],
   );
-  return new Set(ids).size;
+  return [...new Set(ids)];
 }
 
 /**
@@ -181,7 +211,7 @@ function savedIn({ entries }: DeviceRecord): number {
  */
 async function take(options: UnclaimedOptions, prefix: string): Promise<void> {
   const { area, openAll, record } = options;
-  if (!isTheirs(options) || !isOfNobody(openAll(), prefix)) return;
+  if (!isTheirs(options) || !areasToOffer(options).includes(prefix)) return;
   const noted = await noteArea(options, prefix);
   copyWhatIsMissing(openAll(), prefix, area.prefix());
   await record.take(noted);
@@ -207,6 +237,8 @@ const ofOneArea: ReadonlySet<string> = new Set([
   missedKey,
   sessionKey,
   ownerKey,
+  offeredToKey,
+  vouchedKey,
   removedKey,
   unsureKey,
   recordKey,

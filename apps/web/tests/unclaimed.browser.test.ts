@@ -113,7 +113,7 @@ function startAgain(changed: Partial<Parameters<typeof deleteOldAreas>[0]> = {})
     inSavedTurn,
     openDatabase,
     deleteDatabase: (name) => deleteDb({ storage: getRxStorageDexie(), name }),
-    emptyDatabase: (name) => emptyDb({ name }),
+    emptyDatabase: (name) => emptyDb({ storage: getRxStorageDexie(), name }),
     today,
     newId,
     ...changed,

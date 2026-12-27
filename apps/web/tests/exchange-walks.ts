@@ -89,6 +89,7 @@ export function tabOf(device: Device, locks: AreaLocks, ask: AskAccount) {
   session.write(ann);
   const news: string[] = [];
   const exchange = createExchange({
+    isAllTheirs: async () => true,
     area,
     session,
     record: device.area,

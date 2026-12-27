@@ -73,7 +73,7 @@ test("a yes that failed says so, and the next one can work", async () => {
   await button("Yes, add them to my account").click();
   await expect
     .element(question.getByRole("alert"))
-    .toHaveTextContent("Nothing was added. Please try again.");
+    .toHaveTextContent("Nothing was changed. Please try again.");
   await button("Yes, add them to my account").click();
   await expect.element(done).toBeVisible();
   expect(calls).toEqual([]);

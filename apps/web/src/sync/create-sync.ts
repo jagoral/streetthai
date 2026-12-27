@@ -8,6 +8,7 @@ import { deleteOldAreas, type OldAreasOptions } from "./delete-old-areas.ts";
 import { createExchange } from "./exchange.ts";
 import { exchangeAtMoments, type Surroundings } from "./exchange-moments.ts";
 import { createLeftProgress } from "./left-progress.ts";
+import { createOwnProgress } from "./own-progress.ts";
 import { lookIntoFirst } from "./older-saves.ts";
 import {
   findAllUnclaimed,
@@ -57,16 +58,33 @@ export function createSync(options: SyncOptions): Sync {
     today,
     newId,
   });
+  const own = createOwnProgress({
+    ...options,
+    ...browser,
+    session,
+    record,
+    inAreaTurn,
+    inSavedTurn,
+  });
   const exchange = createExchange({
     area,
     session,
     record,
+    isAllTheirs: own.isAllTheirs,
     ask: createAskAccount(options),
     openLocks,
     onNews: options.onNews,
   });
   const others = { openAll, inAreaTurn, inSavedTurn, openDatabase, today, newId };
   const unclaimed: UnclaimedOptions = { ...others, area, session, record, openOwn: options.openDb };
+
+  /** It comes before the others, and at each start until there is an answer, because nothing is sent before that. */
+  async function findAmongOwn(): Promise<UnclaimedQuestion | undefined> {
+    const found = await own.find();
+    return (
+      found && { found, isAmongOwn: true, yes: own.yes, no: own.no, later: async () => undefined }
+    );
+  }
 
   return {
     async start() {
@@ -78,8 +96,14 @@ export function createSync(options: SyncOptions): Sync {
     async sendLast() {
       await exchange({ onlyIfWaiting: true, afterOthers: true }).catch(() => undefined);
     },
-    findUnclaimed: () => findUnclaimed(unclaimed),
-    findAllUnclaimed: () => findAllUnclaimed(unclaimed),
+    findUnclaimed: async () => (await findAmongOwn()) ?? findUnclaimed(unclaimed),
+    async findAllUnclaimed() {
+      const amongOwn = await findAmongOwn();
+      return [
+        ...(amongOwn === undefined ? [] : [amongOwn]),
+        ...(await findAllUnclaimed(unclaimed)),
+      ];
+    },
     left: createLeftProgress(browser, session, record),
   };
 }

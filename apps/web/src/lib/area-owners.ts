@@ -1,5 +1,5 @@
 import type { LearnerSession, SessionStore } from "../billing/session-store.ts";
-import { sessionKey } from "../billing/session-store.ts";
+import { parseStoredSession, sessionKey } from "../billing/session-store.ts";
 import { politeWordKey, startedKey } from "../db/learner-voice-store.ts";
 import {
   areaKey,
@@ -10,9 +10,12 @@ import {
   keysOf,
   nameIn,
   leftFound,
+  offeredToKey,
   ownerKey,
   removedKey,
+  storageBehind,
   unsureKey,
+  vouch,
   type Area,
   type AreaStorage,
 } from "./area.ts";
@@ -71,7 +74,9 @@ export async function enterArea(
     const stays = owner === learnerId || (isFree && own.length === 0);
     const target = stays ? current : (own[0] ?? `area-${newName()}:`);
 
+    const wasTheirs = all.getItem(target + ownerKey) === learnerId;
     all.setItem(target + ownerKey, learnerId);
+    if (!wasTheirs) vouch(storageBehind(all, target), verified.token);
     mustLoad = isLost || target !== area.prefix();
     if (!mustLoad) {
       session.write(verified);
@@ -127,6 +132,8 @@ export async function partFromUnsure({
       const target = other ?? `area-${newName()}:`;
       try {
         all.setItem(target + ownerKey, learnerId);
+        const token = parseStoredSession(kept)?.token;
+        if (other === undefined && token !== undefined) vouch(storageBehind(all, target), token);
         all.setItem(target + sessionKey, kept);
         all.removeItem(ownerKey);
         all.setItem(areaKey, target);
@@ -211,14 +218,17 @@ function areasOf(all: AreaStorage, learnerId: string): readonly string[] {
 }
 
 /** What somebody has before they learn anything. It may go to whoever signs in. */
-const beforeLearning: ReadonlySet<string> = new Set([startedKey, politeWordKey]);
+export const beforeLearning: ReadonlySet<string> = new Set([startedKey, politeWordKey]);
 
 /**
  * Whether an area holds more than that. Then a sign-in leaves it alone, and the app looks into it for something to ask
  * about. Both must ask here: what only one of them saw could never be reached again.
  */
 export function isLearnedIn(all: AreaStorage, prefix: string): boolean {
-  return keysIn(all, prefix).some((key) => !beforeLearning.has(key.slice(prefix.length)));
+  return keysIn(all, prefix).some((key) => {
+    const name = key.slice(prefix.length);
+    return !beforeLearning.has(name) && name !== offeredToKey;
+  });
 }
 
 /** The keys of the area with this prefix, without those of the device. */

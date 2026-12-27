@@ -3,6 +3,7 @@ import { isConfirmed, parseDeviceRecord, type DeviceRecord } from "@streetthai/p
 import {
   areaKey,
   keysOf,
+  offeredToKey,
   databaseBehind,
   ownerKey,
   removedKey,
@@ -12,7 +13,12 @@ import {
 import { keysIn } from "../lib/area-owners.ts";
 import type { InTurn } from "../lib/in-turn.ts";
 import { whileUnheld, type AreaLocks } from "./area-hold.ts";
-import { createAreaRecord, recordKey, type AreaRecordOptions } from "./area-record.ts";
+import {
+  createAreaRecord,
+  recordKey,
+  type AreaRecord,
+  type AreaRecordOptions,
+} from "./area-record.ts";
 
 export interface OldAreasOptions extends Pick<AreaRecordOptions, "today" | "newId"> {
   readonly openAll: () => AreaStorage;
@@ -45,9 +51,14 @@ export async function deleteOldAreas(options: OldAreasOptions): Promise<void> {
       await whileUnheld(prefix, openLocks, () =>
         inAreaTurn(async () => {
           if (!isOld(openAll(), prefix)) return;
-          if (!(await mayGo(options, prefix))) return;
-          await removeDatabase(options, prefix);
-          removeKeys(openAll(), prefix);
+          await options.inSavedTurn(async () => {
+            const inThisTurn = { ...options, inSavedTurn: atOnce };
+            if (!(await mayGo(inThisTurn, prefix))) return;
+            const owner = openAll().getItem(prefix + ownerKey);
+            await removeDatabase(options, prefix);
+            removeKeys(openAll(), prefix);
+            if (prefix === "" && owner !== null) openAll().setItem(offeredToKey, owner);
+          });
         }),
       );
     } catch {
@@ -59,7 +70,8 @@ export async function deleteOldAreas(options: OldAreasOptions): Promise<void> {
 /**
  * The database of the first area is only emptied. A tab with a version from before 27 December 2026 knows no other area
  * and holds no lock on it. What somebody saves in such a tab after a deletion would be lost. In an empty database it
- * stays, as progress of nobody.
+ * stays. Such a tab can also write back from its memory what the owner had learned, so only the owner is asked about
+ * what is found there later.
  */
 function removeDatabase(options: OldAreasOptions, prefix: string): Promise<void> {
   const remove = prefix === "" ? options.emptyDatabase : options.deleteDatabase;
@@ -93,7 +105,7 @@ async function mayGo(options: OldAreasOptions, prefix: string): Promise<boolean>
   const isRemoved = isGivenUp(all, prefix);
   if (isRemoved && all.getItem(prefix + ownerKey) !== null) return true;
   if (isRemoved && !(await isAllTaken(options, prefix))) return false;
-  return isRemoved || isConfirmed(await noteArea(options, prefix));
+  return isRemoved || isConfirmed((await inArea(options, prefix, (area) => area.look())).now);
 }
 
 /**
@@ -131,29 +143,38 @@ function prefixOf(key: string, name: string): string | undefined {
 }
 
 /**
- * Notes everything in an area that is not the current one in the record of that area, because something may have been
- * tapped after the last time. The ids stay the same when it is noted again.
+ * Notes everything in an area of nobody in the record of that area, because something may have been tapped after the
+ * last time. The ids stay the same when it is noted again.
  */
-export async function noteArea(
-  options: Pick<OldAreasOptions, "openAll" | "inSavedTurn" | "openDatabase" | "today" | "newId">,
-  prefix: string,
-): Promise<DeviceRecord> {
-  const { openAll, inSavedTurn, today, newId } = options;
-  const openStorage = () => storageBehind(openAll(), prefix);
-  const database = await options.openDatabase(databaseBehind(prefix));
-  try {
-    const area = createAreaRecord({
-      openStorage,
-      openMemoryBank: async () => database.memoryBank,
-      inTurn: inSavedTurn,
-      today,
-      newId,
-    });
-    await area.note();
-  } finally {
-    await database.close();
-  }
-  const noted = parseDeviceRecord(openStorage().getItem(recordKey));
+export async function noteArea(options: InAreaOptions, prefix: string): Promise<DeviceRecord> {
+  await inArea(options, prefix, (area) => area.note());
+  const noted = parseDeviceRecord(options.openAll().getItem(prefix + recordKey));
   if (noted === undefined) throw new RangeError("the area has no record after it was noted");
   return noted;
 }
+
+type InAreaOptions = Pick<
+  OldAreasOptions,
+  "openAll" | "inSavedTurn" | "openDatabase" | "today" | "newId"
+>;
+
+/** Opens an area that is not the current one. */
+async function inArea<T>(
+  { openAll, inSavedTurn, openDatabase, today, newId }: InAreaOptions,
+  prefix: string,
+  work: (area: AreaRecord) => Promise<T>,
+): Promise<T> {
+  const { memoryBank, close } = await openDatabase(databaseBehind(prefix));
+  try {
+    const openStorage = () => storageBehind(openAll(), prefix);
+    const openMemoryBank = async () => memoryBank;
+    return await work(
+      createAreaRecord({ openStorage, openMemoryBank, inTurn: inSavedTurn, today, newId }),
+    );
+  } finally {
+    await close();
+  }
+}
+
+/** For work inside a turn that has begun. */
+const atOnce: InTurn = (work) => work();

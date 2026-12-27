@@ -9,6 +9,8 @@ export interface ExchangeOptions {
   readonly area: Area;
   readonly session: Pick<SessionStore, "read" | "write">;
   readonly record: Pick<AreaRecord, "note" | "receive">;
+  /** Whether everything here is known to be of whoever is signed in. */
+  readonly isAllTheirs: () => Promise<boolean>;
   readonly ask: AskAccount;
   readonly openLocks: () => AreaLocks;
   /** Called after each answer that the area shows. */
@@ -30,7 +32,7 @@ export type ExchangeResult =
   | "nothing"
   /** Another tab exchanges for this area already. */
   | "busy"
-  /** Nobody is signed in, or the area is not theirs. */
+  /** Nobody is signed in, or the area is not theirs, or they must first say whether all of it is. */
   | "nobody"
   | Exclude<Reply["kind"], "answer">;
 
@@ -46,7 +48,7 @@ export const mostRequests = 11;
 export function createExchange(
   options: ExchangeOptions,
 ): (wish?: ExchangeWish) => Promise<ExchangeResult> {
-  const { area, session, record, ask, openLocks, onNews } = options;
+  const { area, session, record, isAllTheirs, ask, openLocks, onNews } = options;
 
   /** Not one with phrases from before a loss: `partFromUnsure` comes first. */
   function isAreaOf(learnerId: string): boolean {
@@ -59,6 +61,7 @@ export function createExchange(
     for (let count = 0; count < mostRequests; count += 1) {
       const signedIn = session.read();
       if (signedIn === null || !isAreaOf(signedIn.learnerId)) return "nobody";
+      if (!(await isAllTheirs())) return "nobody";
       const noted = await record.note();
       if (onlyIfWaiting === true && noted.entries.length === 0)
         return count === 0 ? "nothing" : "done";
@@ -66,7 +69,8 @@ export function createExchange(
       const reply = await ask(signedIn.token, request);
       if (reply.kind === "ended" && session.read()?.token === signedIn.token) session.write(null);
       if (reply.kind !== "answer") return reply.kind;
-      if (!isAreaOf(signedIn.learnerId)) return "nobody";
+      if (!isAreaOf(signedIn.learnerId) || session.read()?.token !== signedIn.token)
+        return "nobody";
       const after = await record.receive(request, reply.answer);
       onNews();
       if (isConfirmed(after) || after.waiting.length >= left) return "done";

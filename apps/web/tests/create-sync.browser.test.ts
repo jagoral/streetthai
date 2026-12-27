@@ -4,7 +4,16 @@ import { afterEach, beforeEach, expect, test } from "vitest";
 import { clearTestDatabases } from "../../../packages/db/tests/clear-test-databases.ts";
 import { createBrowserSessionStore } from "../src/billing/session-store.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
-import { areaKey, createArea, leftFound, notLooked, ownerKey, unsureKey } from "../src/lib/area.ts";
+import {
+  areaKey,
+  createArea,
+  leftFound,
+  notLooked,
+  ownerKey,
+  offeredToKey,
+  unsureKey,
+  vouch,
+} from "../src/lib/area.ts";
 import { leaveArea, type SharedBrowser } from "../src/lib/area-owners.ts";
 import { holdArea } from "../src/sync/area-hold.ts";
 import { onlyInTurn } from "../src/sync/area-record.ts";
@@ -49,7 +58,7 @@ async function openTab(server: ProgressServer) {
     openDb: async () => db,
     openDatabase,
     deleteDatabase: (name) => deleteDb({ storage, name }),
-    emptyDatabase: (name) => emptyDb({ name }),
+    emptyDatabase: (name) => emptyDb({ storage, name }),
     openLocks: () => navigator.locks,
     fetch: async (_, { body }) => {
       if (!line.isThere) throw new TypeError("offline");
@@ -83,6 +92,7 @@ async function openTab(server: ProgressServer) {
 
 async function signedIn(server: ProgressServer) {
   localStorage.setItem(ownerKey, ann.learnerId);
+  vouch(localStorage, ann.token);
   const tab = await openTab(server);
   tab.session.write(ann);
   return tab;
@@ -136,12 +146,13 @@ test("after a sign-out the device is empty, the account has all, and the next si
   await next.sync.start();
 
   const left = Object.keys(localStorage).filter((key) => key !== areaKey);
-  expect(left.filter((key) => !key.startsWith(next.area.prefix()))).toEqual([]);
+  expect(left.filter((key) => !key.startsWith(next.area.prefix()))).toEqual([offeredToKey]);
   const first = await createDb({ storage: getRxStorageDexie(), name: "streetthai" });
   expect(await first.memoryBank.documents()).toEqual([]);
   await first.close();
 
   next.area.openStorage().setItem(ownerKey, ann.learnerId);
+  vouch(next.area.openStorage(), ann.token);
   next.session.write(ann);
   await expect.poll(() => next.places.read().opened).toEqual(["hello"]);
   expect(next.bank.phrases()?.map(({ id }) => id)).toEqual(["hello"]);
@@ -216,4 +227,90 @@ test("from an area that holds phrases from before a loss, or was not looked into
   localStorage.removeItem(unsureKey);
   await tab.sync.sendLast();
   expect(server.asked).not.toEqual([]);
+});
+
+/** Ann learned `hello` here, and her session ended by itself. She or somebody else goes on: `thank-you`, and a save. */
+async function learnedAfterTheEnd(server: ProgressServer) {
+  const tab = await signedIn(server);
+  tab.places.open({ id: "hello" });
+  await tab.sync.start();
+  tab.session.write(null);
+  tab.places.open({ id: "thank-you" });
+  await tab.bank.save("thank-you", new Date(`${today}T10:00:00.000Z`));
+  return tab;
+}
+
+const annAgain = { ...ann, token: "the next token of ann" };
+const heldBy = (server: ProgressServer) =>
+  [...server.account.entries.values()]
+    .flatMap((entry) => (entry.kind === "phrase" ? entry.id : []))
+    .toSorted();
+
+test("after a session has ended learning goes on, and nothing of it is sent before a yes", async () => {
+  const server = new ProgressServer();
+  const tab = await learnedAfterTheEnd(server);
+  expect(tab.places.read().opened, "nobody is locked out").toEqual(["hello", "thank-you"]);
+  tab.session.write(annAgain);
+  await tab.sync.sendLast();
+  await tab.sync.start();
+  expect(heldBy(server)).toEqual(["hello"]);
+
+  const question = await tab.sync.findUnclaimed();
+  expect(question).toMatchObject({ found: { opened: 1, saved: 1 }, isAmongOwn: true });
+  await question?.later();
+  expect(await tab.sync.findUnclaimed(), "it comes again").toMatchObject({ isAmongOwn: true });
+  await question?.yes();
+  await tab.sync.start();
+  expect(heldBy(server)).toEqual(["hello", "thank-you"]);
+  expect(await tab.sync.findUnclaimed()).toBeUndefined();
+});
+
+test("a no keeps what was known, and what is new is never sent and only offered to the owner", async () => {
+  const server = new ProgressServer();
+  const tab = await learnedAfterTheEnd(server);
+  tab.session.write(annAgain);
+  await (await tab.sync.findUnclaimed())?.no();
+  await tab.close();
+
+  const after = await openTab(server);
+  await after.sync.start();
+  expect(after.session.read()).toEqual(annAgain);
+  expect(after.places.read().opened).toEqual(["hello"]);
+  expect(after.bank.phrases()).toEqual([]);
+  expect(heldBy(server)).toEqual(["hello"]);
+  expect(await after.sync.findAllUnclaimed()).toMatchObject([{ found: { opened: 1, saved: 1 } }]);
+
+  await leaveArea(after.browser, annAgain);
+  await after.close();
+  const ben = { learnerId: "id-of-ben", email: "ben", token: "token-of-ben" };
+  const last = await openTab(new ProgressServer());
+  last.area.openStorage().setItem(ownerKey, ben.learnerId);
+  vouch(last.area.openStorage(), ben.token);
+  last.session.write(ben);
+  expect(await last.sync.findAllUnclaimed(), "nobody else hears of it").toEqual([]);
+});
+
+test("who comes back and finds nothing new is asked nothing", async () => {
+  const server = new ProgressServer();
+  const tab = await signedIn(server);
+  tab.places.open({ id: "hello" });
+  await tab.sync.start();
+  tab.session.write(null);
+  tab.session.write(annAgain);
+  expect(await tab.sync.findUnclaimed()).toBeUndefined();
+  tab.places.open({ id: "thank-you" });
+  await tab.sync.sendLast();
+  expect(heldBy(server)).toEqual(["hello", "thank-you"]);
+});
+
+test("what lies here from a release that did not note who learned is asked about, and stays on the screen", async () => {
+  localStorage.setItem(ownerKey, ann.learnerId);
+  const server = new ProgressServer();
+  const tab = await openTab(server);
+  tab.session.write(ann);
+  tab.places.open({ id: "hello" });
+  await tab.sync.start();
+  expect(heldBy(server)).toEqual([]);
+  expect(tab.places.read().opened).toEqual(["hello"]);
+  expect(await tab.sync.findUnclaimed()).toMatchObject({ found: { opened: 1, saved: 0 } });
 });

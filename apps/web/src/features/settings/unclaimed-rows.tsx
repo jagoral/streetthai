@@ -49,6 +49,7 @@ function UnclaimedRow({ question, loadAnew, device, className }: UnclaimedRowPro
   const row = useRef<HTMLButtonElement>(null);
   const [isOpen, setOpen] = useState(false);
   const { opened, saved } = question.found;
+  const isAmongOwn = question.isAmongOwn === true;
   const counts = [
     ...(opened > 0 ? [`${opened} opened`] : []),
     ...(saved > 0 ? [`${saved} saved`] : []),
@@ -62,8 +63,12 @@ function UnclaimedRow({ question, loadAnew, device, className }: UnclaimedRowPro
         className={cn(settingsRowClassName, className)}
       >
         <SettingsRowContent
-          title="Phrases without an account"
-          detail={`${counts} on this ${device}`}
+          title={isAmongOwn ? "Phrases that wait for your answer" : "Phrases without an account"}
+          detail={
+            isAmongOwn
+              ? `Until you answer, nothing from this ${device} is added to your account`
+              : `${counts} on this ${device}`
+          }
         />
       </button>
       <ClaimDialog

@@ -76,7 +76,7 @@ test.each([
   await expect
     .element(
       question.getByText(
-        `The app has signed out an account on this ${device}, and its phrases are still here. If it is not yours, they wait for the owner. If you close this question, what you learn here is added to that account.`,
+        `An account was signed out on this ${device}, and its phrases are still here. If it is not yours, start with an empty app. The owner loses nothing and finds the phrases after signing in here. If you close this question, you can go on, and the owner is asked later whether what you learn here is theirs.`,
       ),
     )
     .toBeVisible();

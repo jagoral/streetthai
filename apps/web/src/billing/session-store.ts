@@ -93,7 +93,7 @@ const learnerSessionSchema = z.object({
   token: z.string().check(z.minLength(1)),
 });
 
-function parseStoredSession(raw: string | null): LearnerSession | null {
+export function parseStoredSession(raw: string | null): LearnerSession | null {
   if (raw === null) {
     return null;
   }

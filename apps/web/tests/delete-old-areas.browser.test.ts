@@ -8,7 +8,14 @@ import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.
 import { createNumbersFirst } from "../src/features/price-drill/numbers-first.tsx";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { createEnglishFirst } from "../src/features/words/english-first.ts";
-import { areaKey, createArea, databaseBehind, ownerKey, removedKey } from "../src/lib/area.ts";
+import {
+  offeredToKey,
+  areaKey,
+  createArea,
+  databaseBehind,
+  ownerKey,
+  removedKey,
+} from "../src/lib/area.ts";
 import {
   enterArea,
   removeLeftProgress,
@@ -43,7 +50,7 @@ function deleteAll(changed: Partial<Parameters<typeof deleteOldAreas>[0]> = {}) 
     inSavedTurn,
     openDatabase,
     deleteDatabase: (name) => deleteDb({ storage: getRxStorageDexie(), name }),
-    emptyDatabase: (name) => emptyDb({ name }),
+    emptyDatabase: (name) => emptyDb({ storage: getRxStorageDexie(), name }),
     today: () => today,
     newId,
     ...changed,
@@ -171,7 +178,7 @@ test("the first area goes without the settings of the device and without another
 
   await deleteAll();
 
-  expect(Object.keys(localStorage).toSorted()).toEqual(before);
+  expect(Object.keys(localStorage).toSorted()).toEqual([...before, offeredToKey].toSorted());
   expect(await savedInFirst()).toEqual([]);
   const other = await openDatabase(databaseBehind(next));
   expect(await other.memoryBank.documents()).toHaveLength(1);
@@ -362,7 +369,7 @@ test("somebody who signs in after the removal and before the deletion gets a new
   expect(await leftOf(old)).toEqual(nothing);
 });
 
-test("what a tab from before the areas learns after the deletion stays, as progress of nobody", async () => {
+test("what a tab from before the areas learns after the deletion stays, and only the owner is asked about it", async () => {
   await leaveBehind("");
   const oldTab = createPlaceStore(openAll);
   oldTab.read();
@@ -372,11 +379,14 @@ test("what a tab from before the areas learns after the deletion stays, as progr
   oldTab.open({ id: "bye" });
   await deleteAll();
 
-  expect(createPlaceStore(openAll).read().opened).toContain("bye");
+  expect(createPlaceStore(openAll).read().opened).toEqual(["hello", "bye"]);
   expect(localStorage.getItem(ownerKey)).toBeNull();
+  expect(localStorage.getItem(offeredToKey), "it wrote back what Ann had learned").toBe(
+    "id-of-ann",
+  );
 });
 
-test("the first area is emptied, and what a tab from before the areas saves in it later stays, as progress of nobody", async () => {
+test("the first area is emptied, and what a tab from before the areas saves in it later stays, and only the owner is asked about it", async () => {
   await leaveBehind("");
   const oldTab = await holdOpen("rxdb-dexie-streetthai--0--memory_bank");
   await deleteAll();

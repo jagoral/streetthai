@@ -27,11 +27,27 @@ export function ClaimDialog({ question, open, onClose, loadAnew, ...sheet }: Cla
     }
   }
 
-  function close(isAnswered: boolean) {
+  function close() {
     if (step === "adding") return;
     setStep("asking");
-    onClose(isAnswered);
-    if (isAnswered) question.no().catch(() => {});
+    onClose(false);
+  }
+
+  async function refuse() {
+    if (step === "adding") return;
+    if (question.isAmongOwn !== true) {
+      setStep("asking");
+      onClose(true);
+      question.no().catch(() => {});
+      return;
+    }
+    setStep("adding");
+    try {
+      await question.no();
+      loadAnew();
+    } catch {
+      setStep("failed");
+    }
   }
 
   if (step === "added")
@@ -53,10 +69,11 @@ export function ClaimDialog({ question, open, onClose, loadAnew, ...sheet }: Cla
     <ClaimSheet
       open={open}
       found={question.found}
+      isAmongOwn={question.isAmongOwn === true}
       hasFailed={step === "failed"}
       isAdding={step === "adding"}
-      onAnswer={(isTheirs) => (isTheirs ? void add() : close(true))}
-      onLater={() => close(false)}
+      onAnswer={(isTheirs) => void (isTheirs ? add() : refuse())}
+      onLater={close}
       {...sheet}
     />
   );

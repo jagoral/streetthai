@@ -13,8 +13,9 @@ export interface EndedSessionProps extends Pick<
 }
 
 /**
- * Asks whose account it is when a session has ended by itself and its phrases are still here. Without the question,
- * what another person learns here would join that account unseen. It comes once a day until somebody answers.
+ * Asks whose account it is when a session has ended by itself and its phrases are still here. It comes once a day until
+ * somebody answers. Nobody has to: without a signal nobody can sign in, and learning goes on. What is learned then is
+ * asked about at the next sign-in.
  */
 export function EndedSession({ left, ...signIn }: EndedSessionProps) {
   const session = useLearnerSession(signIn.billingApi.session);
@@ -50,7 +51,7 @@ export function EndedSession({ left, ...signIn }: EndedSessionProps) {
       open
       onClose={close}
       title="Is this your account?"
-      text={`The app has signed out an account on this ${device}, and its phrases are still here. If it is not yours, they wait for the owner. If you close this question, what you learn here is added to that account.`}
+      text={`An account was signed out on this ${device}, and its phrases are still here. If it is not yours, start with an empty app. The owner loses nothing and finds the phrases after signing in here. If you close this question, you can go on, and the owner is asked later whether what you learn here is theirs.`}
     >
       {step === "failed" && (
         <p role="alert" className="pb-1 text-ui-md">

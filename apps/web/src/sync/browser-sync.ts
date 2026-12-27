@@ -15,6 +15,6 @@ export function createBrowserSync(options: BrowserSyncOptions): Sync {
     openLocks: () => navigator.locks,
     openDatabase: (name) => createDb({ storage, name }),
     deleteDatabase: (name) => deleteDb({ storage, name }),
-    emptyDatabase: (name) => emptyDb({ name }),
+    emptyDatabase: (name) => emptyDb({ storage, name }),
   });
 }

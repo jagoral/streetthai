@@ -40,6 +40,8 @@ export type SyncedBank = Pick<MemoryBank, "documents" | "change" | "remove" | "r
 export interface AreaRecord {
   /** Notes what is new in the area, and answers what to send. */
   note(): Promise<ProgressRequest>;
+  /** The same without writing it down: the record as it was kept, and as it would be now. */
+  look(): Promise<LookedAt>;
   /** Joins the answer to a request of `note`, and shows it in the area. Answers the record as it is now. */
   receive(sent: ProgressRequest, answer: DeviceAnswer): Promise<DeviceRecord>;
   /**
@@ -47,6 +49,12 @@ export interface AreaRecord {
    * made here stays.
    */
   take(other: Pick<DeviceRecord, "entries">): Promise<DeviceRecord>;
+}
+
+export interface LookedAt {
+  /** `undefined` when nothing was ever noted here. */
+  readonly kept: DeviceRecord | undefined;
+  readonly now: DeviceRecord;
 }
 
 /**
@@ -111,6 +119,18 @@ export function createAreaRecord(options: AreaRecordOptions): AreaRecord {
       });
       if (request === undefined) throw new RangeError("the turn ended before the area was noted");
       return request;
+    },
+    async look() {
+      const memoryBank = await options.openMemoryBank();
+      let looked: LookedAt | undefined;
+      await inTurn(async () => {
+        const kept = parseDeviceRecord(openStorage().getItem(recordKey));
+        const { record } = await noted(memoryBank);
+        looked = { kept, now: record };
+      });
+      if (looked === undefined)
+        throw new RangeError("the turn ended before the area was looked at");
+      return looked;
     },
     receive: ({ entries }, answer) =>
       joined((record, day) => receiveAnswer(record, entries, answer, day)),

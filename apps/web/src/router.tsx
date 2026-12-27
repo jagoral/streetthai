@@ -110,10 +110,14 @@ export function getRouter() {
   });
   let stayInArea: (() => void) | undefined;
   if (hasOwnedAreas && typeof window !== "undefined") {
-    const keepToOwner = () => endForeignSession(area, session);
+    const hold = holdArea(window, area, () => navigator.locks);
+    const keepToOwner = () => {
+      endForeignSession(area, session);
+      hold();
+    };
     keepToOwner();
     stayInArea = followArea(window, area, openDeviceStorage, loadAnew, keepToOwner);
-    session.subscribe(holdArea(window, area, () => navigator.locks));
+    session.subscribe(hold);
   }
   const clips = createKeptClips({
     address: soundAddress,

@@ -16,19 +16,18 @@ export async function deleteDb<TInternals, TInstanceCreationOptions>({
 
 /**
  * Takes everything out of the database with this name and leaves it there. A tab that has it open can go on writing
- * into it. Rejects where the browser cannot list its databases.
+ * into it. Where the browser cannot list its databases, RxDB empties it, and such a tab must open it again.
  */
-export async function emptyDb({ name }: { readonly name: string }): Promise<void> {
-  if (indexedDB.databases === undefined) throw new DatabasesUnlistedError();
+export async function emptyDb<TInternals, TInstanceCreationOptions>({
+  storage,
+  name,
+}: Required<CreateDbOptions<TInternals, TInstanceCreationOptions>>): Promise<void> {
+  if (indexedDB.databases === undefined) {
+    await removeRxDatabase(name, storage);
+    return;
+  }
   const names = await namesBehind(name);
   await Promise.all(names.filter((one) => !one.endsWith(ofRxDb)).map(emptyOne));
-}
-
-class DatabasesUnlistedError extends Error {
-  constructor() {
-    super("This browser cannot list its databases");
-    this.name = "DatabasesUnlistedError";
-  }
 }
 
 /** What RxDB notes about its own collections. A tab that has them open needs it. */

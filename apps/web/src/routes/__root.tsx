@@ -26,7 +26,10 @@ import { AppFrame } from "../components/app-shell.tsx";
 import { politeMark } from "../components/device-marks.tsx";
 import { ThemeProvider } from "../components/theme-provider.tsx";
 import type { DbConnection } from "../db/use-street-thai-db.ts";
+import { ErrorFallback } from "../components/error-fallback.tsx";
+import type { SessionStore } from "../billing/session-store.ts";
 import { useLearnerSession } from "../billing/use-entitlement.ts";
+import type { ClaimQuestionProps } from "../features/account/claim-question.tsx";
 import type { EndedSessionProps } from "../features/account/ended-session.tsx";
 import { RailAccount } from "../features/account/rail-account.tsx";
 import { landingPhrases } from "../features/landing/landing-content.ts";
@@ -200,9 +203,11 @@ function RootComponent() {
     >
       <Outlet />
       {ClaimQuestion !== undefined && isHydrated && progressSync !== undefined && (
-        <Suspense fallback={null}>
-          <ClaimQuestion look={progressSync.lookOnce} loadAnew={progressSync.loadAnew} />
-        </Suspense>
+        <ClaimQuestion
+          sessionStore={billingApi.session}
+          look={progressSync.lookOnce}
+          loadAnew={progressSync.loadAnew}
+        />
       )}
       {EndedSession !== undefined && isHydrated && progressSync !== undefined && (
         <EndedSession
@@ -216,6 +221,31 @@ function RootComponent() {
   );
 }
 
+interface ClaimQuestionWhenSignedInProps extends ClaimQuestionProps {
+  readonly sessionStore: SessionStore;
+}
+
+/**
+ * Looks once after each sign-in. When the code of a question does not come, the page stays as it is, and the next start
+ * asks.
+ */
+function ClaimQuestionWhenSignedIn({ sessionStore, ...props }: ClaimQuestionWhenSignedInProps) {
+  const session = useLearnerSession(sessionStore);
+  return (
+    session !== null && (
+      <ErrorFallback key={session.token} fallback={null}>
+        <Suspense fallback={null}>
+          <PhraseQuestion {...props} />
+        </Suspense>
+      </ErrorFallback>
+    )
+  );
+}
+
+const PhraseQuestion = lazy(async () => ({
+  default: (await import("../features/account/claim-question.tsx")).ClaimQuestion,
+}));
+
 /** Loads the question when a session has ended. It stays until the next load, so that a sign-in in it can finish. */
 function EndedSessionWhenLeft(props: EndedSessionProps) {
   const session = useLearnerSession(props.billingApi.session);
@@ -223,9 +253,11 @@ function EndedSessionWhenLeft(props: EndedSessionProps) {
   if (!hasEnded && session === null && props.left.isToAsk()) setHasEnded(true);
   return (
     hasEnded && (
-      <Suspense fallback={null}>
-        <EndedSessionQuestion {...props} />
-      </Suspense>
+      <ErrorFallback fallback={null}>
+        <Suspense fallback={null}>
+          <EndedSessionQuestion {...props} />
+        </Suspense>
+      </ErrorFallback>
     )
   );
 }
@@ -236,8 +268,4 @@ const EndedSessionQuestion = lazy(async () => ({
 
 /** While the switch is off, the build leaves its code out. */
 const EndedSession = hasExchange ? EndedSessionWhenLeft : undefined;
-const ClaimQuestion = hasExchange
-  ? lazy(async () => ({
-      default: (await import("../features/account/claim-question.tsx")).ClaimQuestion,
-    }))
-  : undefined;
+const ClaimQuestion = hasExchange ? ClaimQuestionWhenSignedIn : undefined;

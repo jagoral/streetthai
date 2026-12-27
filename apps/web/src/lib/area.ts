@@ -28,6 +28,34 @@ export const ownerKey = "streetthai.owner.v1";
 export const removedKey = "streetthai.removed.v1";
 
 /**
+ * Says with which sign-in the record of an area goes on. After any other sign-in, also one in a tab with an older
+ * version, the app cannot know who learned here meanwhile, and asks before it sends anything.
+ */
+export const vouchedKey = "streetthai.vouched.v1";
+
+/**
+ * Stands in an area without an owner and holds the id of the only account that is asked about it, because it may hold
+ * progress of that account.
+ */
+export const offeredToKey = "streetthai.offered-to.v1";
+
+/** Notes that everything in this area is of the person who has just signed in with this token. */
+export function vouch(storage: Pick<AreaStorage, "setItem">, token: string): void {
+  storage.setItem(vouchedKey, markOf(token));
+}
+
+export function isVouched(storage: Pick<AreaStorage, "getItem">, token: string): boolean {
+  return storage.getItem(vouchedKey) === markOf(token);
+}
+
+/** Tells two tokens apart. The mark outlives the session, so it must not hold the token. */
+function markOf(token: string): string {
+  let mark = 0x811c9dc5;
+  for (const letter of token) mark = Math.imul(mark ^ (letter.codePointAt(0) ?? 0), 0x01000193);
+  return (mark >>> 0).toString(36);
+}
+
+/**
  * Stands in front of a random name, and the key says that this is still the same storage. A browser that drops
  * `localStorage` drops it too, so a tab that knew it notices. Two tabs that start at once can each write one. Neither
  * replaces the other, or that would look like a loss.
