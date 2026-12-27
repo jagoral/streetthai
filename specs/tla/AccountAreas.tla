@@ -332,11 +332,12 @@ SessionEnds ==
 
 ----------------------------------------------------------------------------
 
-\* What was learned here since the app last knew whose it was. A tap is noted at once, so none is on its way.
+\* What was learned here since the app last knew whose it was. A tap is noted at once, so none is on its way. Nothing is
+\* known of a tab that stayed open during a loss.
 NewHere == facts[current] \ known[current]
 MayAnswer(t) ==
   /\ tabArea[t] = current /\ session[current] # NOBODY /\ ~vouched[current] /\ LockIsFree /\ IsKept(t)
-  /\ \A u \in TABS : writing[u] # NoWrite => writing[u].area # current
+  /\ \A u \in TABS \ stale : writing[u] # NoWrite => writing[u].area # current
 
 \* Nothing is new, so nobody is asked.
 Look(t) ==
