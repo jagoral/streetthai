@@ -29,9 +29,12 @@ test.each([
   await expect.poll(app.address).toBe("/stall");
 });
 
-test("the row waits until the last of the Learner's four lines was heard, in whatever Topic", async () => {
+test("the row names the line that is missing and opens nothing, until that line was heard", async () => {
   const app = await open("/topics/first-days", others);
   await expect.element(page.getByRole("heading", { name: "First days", level: 1 })).toBeVisible();
+  await expect
+    .element(page.getByText("First listen to “I’ll take it to go, please”", { exact: true }))
+    .toBeVisible();
   await expect.element(row()).not.toBeInTheDocument();
   await app.router.navigate({ to: "/phrases/$id", params: { id: lastMet } });
   await expect.poll(app.address).toBe(`/phrases/${lastMet}`);
@@ -40,6 +43,27 @@ test("the row waits until the last of the Learner's four lines was heard, in wha
   await app.router.navigate({ to: "/topics/$id", params: { id: "first-days" } });
   await expect.element(row()).toBeVisible();
 });
+
+test.each([
+  [390, 844],
+  [320, 568],
+  [1280, 800],
+])(
+  "at %i x %i the row stands there from the start and names all four lines",
+  async (width, height) => {
+    await page.viewport(width, height);
+    await open("/topics/first-days", []);
+    const waits = page.getByText(
+      "First listen to “I’ll take it to go, please”, “How much is this?”, “Can I pay by card?” and “Thank you”",
+    );
+    await expect.element(waits).toBeVisible();
+    const element = waits.element().closest('[data-slot="stall-row"]');
+    if (element === null) throw new Error("the words stand in no row");
+    expectNoHorizontalOverflow(element);
+    expectReadable(element);
+    expect(element.matches("a, button")).toBe(false);
+  },
+);
 
 test("no other Topic has the row", async () => {
   await open("/topics/greetings", own);

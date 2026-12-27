@@ -1,14 +1,26 @@
-import { stallPhrases } from "@streetthai/content";
+import { stallPhrases, type PhraseSummary } from "@streetthai/content";
 
 const ownLines = Object.values(stallPhrases);
 
-/** What the row says under the name. */
+/** What the row says under the name once the talk is open. */
 export const stallDetail = `Say “How much is this?” and ${ownLines.length - 1} more phrases you know.`;
 
 /**
- * Whether the Learner met every line that they say at the stall, in whatever Topic it stands. Before
- * that the talk would ask for a line from memory that they never met.
+ * The lines that the Learner says at the stall and did not meet yet, by their meanings, in the order of the talk
+ * and in whatever Topic they stand. The talk would ask for them from memory, so it waits for them.
  */
-export function knowsOwnLines(met: ReadonlySet<string>): boolean {
-  return ownLines.every((id) => met.has(id));
+export function missingLines(
+  met: ReadonlySet<string>,
+  phrases: readonly Pick<PhraseSummary, "id" | "meaning">[],
+): readonly string[] {
+  return ownLines
+    .filter((id) => !met.has(id))
+    .map((id) => phrases.find((phrase) => phrase.id === id)?.meaning ?? id);
 }
+
+/** What the row says while lines are missing, such as: First listen to “How much is this?” and “Thank you” */
+export function waitsFor(missing: readonly string[]): string {
+  return `First listen to ${inOneLine.format(missing.map((meaning) => `“${meaning.replace(/\.$/u, "").replaceAll("'", "’")}”`))}`;
+}
+
+const inOneLine = new Intl.ListFormat("en-GB", { type: "conjunction" });
