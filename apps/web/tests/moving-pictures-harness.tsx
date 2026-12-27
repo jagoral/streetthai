@@ -7,10 +7,12 @@ import {
 import { afterEach, beforeEach, expect } from "vitest";
 import { cdp, page } from "vitest/browser";
 import frozenActions from "../../../src/content/fixtures/everyday-actions.json";
+import frozenPairs from "../../../src/content/fixtures/opposites.json";
 import frozenSet from "../../../src/content/fixtures/size-weight-age-speed.json";
 import frozenPlaces from "../../../src/content/fixtures/where-things-are.json";
 import { everydayActions } from "../src/features/words/moving/everyday-actions.tsx";
 import { type MovingPictures } from "../src/features/words/moving/moving-pictures.ts";
+import { nearCheapQuietStrong } from "../src/features/words/moving/near-cheap-quiet-strong.tsx";
 import { sizeWeightAgeSpeed } from "../src/features/words/moving/size-weight-age-speed.tsx";
 import { whereThingsAre } from "../src/features/words/moving/where-things-are.tsx";
 import { browserMotion, type RideMotion } from "../src/ride/ride-motion.ts";
@@ -23,6 +25,7 @@ import { resetZoom } from "./zoom-text.ts";
 export const setId = "size-weight-age-speed";
 export const actionsId = "everyday-actions";
 export const placesId = "where-things-are";
+export const pairsId = "opposites";
 /** The sets as the checked library had them on 26 and 27 December 2026. */
 export const content: ContentCatalog = {
   ...catalogOf([
@@ -30,6 +33,7 @@ export const content: ContentCatalog = {
     endingOn(parseStudioPack(frozenSet), "see-you-at-seven"),
     endingOn(parseStudioPack(frozenActions), "see-you-at-seven"),
     endingOn(parseStudioPack(frozenPlaces), "see-you-at-seven"),
+    endingOn(parseStudioPack(frozenPairs), "see-you-at-seven"),
   ]),
   getVerbUses: () => Promise.resolve([]),
 };
@@ -38,6 +42,7 @@ export const drawnSets = new Map([
   [setId, sizeWeightAgeSpeed],
   [actionsId, everydayActions],
   [placesId, whereThingsAre],
+  [pairsId, nearCheapQuietStrong],
 ]);
 /** Three lines for "go", "work" and "wait", with the sound of other words. */
 export const uses: readonly VerbUse[] = parseStudioPack(frozenActions)

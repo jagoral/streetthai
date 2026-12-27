@@ -18,7 +18,7 @@ import {
   signInButtonClassName,
 } from "../account/sign-in-parts.tsx";
 import type { SignIn } from "../account/use-sign-in.ts";
-import { browserToLeave, signOut } from "./account-screen.tsx";
+import { browserToLeave, useSignOut } from "./account-screen.tsx";
 import type { LeftProgress } from "./left-progress.ts";
 import type { UnclaimedOffer } from "./unclaimed-rows.tsx";
 import { SettingsDesktop, type SettingsListProps } from "./settings-desktop.tsx";
@@ -120,6 +120,7 @@ interface SignedInProps {
 
 function SignedIn({ title, session, billingApi, db, clock }: SignedInProps) {
   const signOutNoteId = useId();
+  const leaving = useSignOut(billingApi, db, clock);
   const isShared = browserToLeave(billingApi) !== undefined;
   return (
     <>
@@ -137,14 +138,15 @@ function SignedIn({ title, session, billingApi, db, clock }: SignedInProps) {
       )}
       <button
         type="button"
-        onClick={() => void signOut(billingApi, db, clock)}
+        onClick={leaving.leave}
+        aria-busy={leaving.isLeaving}
         aria-describedby={isShared ? signOutNoteId : undefined}
         className={cn(
           settingsButtonClassName,
           "mt-6 h-13 self-start bg-secondary text-ui-lead text-secondary-foreground roomy:mt-7 grand:mt-8",
         )}
       >
-        Sign out
+        {leaving.words}
       </button>
       <h3
         className={cn(

@@ -1,0 +1,146 @@
+[data-picture="word-is-weak"] {
+  .cat-asleep,
+  [data-step="0"] :is(.weak-brows, .falling-leaf) {
+    opacity: 0;
+  }
+
+  :is(.weak-cat, .weak-shadow) {
+    transform-origin: 83px -1px;
+  }
+
+  .standing-head {
+    transform-box: view-box;
+    transform-origin: 0 0;
+  }
+
+  :is([data-step="1"], [data-step="2"]) {
+    & .weak-cat {
+      transform: translate(-22px, -7px) rotate(82deg);
+    }
+
+    & .weak-shadow {
+      transform: translateX(18px) scaleX(1.4);
+    }
+
+    & .standing-head {
+      transform: rotate(-6deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-step="1"]:not([data-next]) {
+      & .falling-leaf {
+        animation: leaf-fall 900ms ease-in-out var(--voice-at) backwards;
+      }
+
+      & .standing-legs {
+        animation: weak-legs 130ms ease-in-out var(--voice-at) 8 alternate;
+      }
+
+      & .weak-brows {
+        transition: opacity 120ms linear calc(var(--voice-at) + 300ms);
+      }
+
+      & .weak-cat {
+        animation: weak-tip 1700ms linear var(--voice-at) backwards;
+      }
+
+      & :is(.weak-shadow, .standing-head) {
+        transition: transform 500ms ease-in calc(var(--voice-at) + 1050ms);
+      }
+    }
+
+    [data-step="2"]:not([data-next]) .weak-cat {
+      animation: weak-try 1500ms linear var(--voice-at);
+    }
+  }
+}
+
+@keyframes weak-tip {
+  from {
+    transform: none;
+    animation-timing-function: ease-in-out;
+  }
+
+  18% {
+    transform: rotate(-7deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  40% {
+    transform: rotate(7deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  58% {
+    transform: rotate(-3deg);
+    animation-timing-function: ease-in;
+  }
+
+  88% {
+    transform: translate(-22px, -7px) rotate(85deg);
+    animation-timing-function: ease-out;
+  }
+
+  94% {
+    transform: translate(-22px, -8px) rotate(78deg);
+    animation-timing-function: ease-in;
+  }
+}
+
+@keyframes weak-try {
+  from,
+  to {
+    transform: translate(-22px, -7px) rotate(82deg);
+    animation-timing-function: ease-out;
+  }
+
+  45% {
+    transform: translate(-16px, -5px) rotate(52deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  52% {
+    transform: translate(-16px, -5px) rotate(56deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  60% {
+    transform: translate(-16px, -5px) rotate(50deg);
+    animation-timing-function: ease-in;
+  }
+
+  82% {
+    transform: translate(-22px, -7px) rotate(84deg);
+    animation-timing-function: ease-out;
+  }
+
+  90% {
+    transform: translate(-22px, -8px) rotate(77deg);
+    animation-timing-function: ease-in;
+  }
+}
+
+@keyframes weak-legs {
+  from {
+    transform: skewX(-9deg);
+  }
+
+  to {
+    transform: skewX(9deg);
+  }
+}
+
+@keyframes leaf-fall {
+  from {
+    transform: translate(-14px, -50px) rotate(-30deg);
+  }
+
+  35% {
+    transform: translate(10px, -34px) rotate(20deg);
+  }
+
+  70% {
+    transform: translate(-8px, -14px) rotate(-16deg);
+  }
+}

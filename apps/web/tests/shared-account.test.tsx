@@ -104,15 +104,46 @@ test.each([
   expect(words).not.toContain("a copy of your progress");
 });
 
-test("the sign-out that the words describe leaves the area", async () => {
+test("the sign-out that the words describe sends what is left, and then leaves the area", async () => {
   const { loaded } = await openAccount([390, 844], true);
   await page.getByRole("button", { name: "Sign out" }).click();
-  await expect.poll(() => loaded).toEqual(["/"]);
+  await expect.poll(() => loaded).toEqual(["sent from here", "/"]);
   expect(localStorage.getItem(ownerKey)).toBe(learner.learnerId);
   expect(localStorage.getItem(areaKey)).toBe("area-next:");
 });
 
-async function openAccount([width, height]: PageSize, isShared: boolean) {
+test("while the app cannot send, a sign-out empties nothing, and no words say so", async () => {
+  const { loaded, session } = await openAccount([390, 844], true, { sendLast: undefined });
+  const signOut = page.getByRole("button", { name: "Sign out" });
+  await expect.element(signOut).not.toHaveAccessibleDescription();
+  await signOut.click();
+  await expect.poll(() => session.read()).toBeNull();
+  expect(loaded).toEqual([]);
+  expect(localStorage.getItem(areaKey)).toBeNull();
+});
+
+test("the button says that it is signing out, and a second tap does nothing", async () => {
+  const { promise, resolve } = Promise.withResolvers<void>();
+  let asked = 0;
+  const sendLast = () => {
+    asked += 1;
+    return promise;
+  };
+  const { loaded } = await openAccount([390, 844], true, { sendLast });
+  await page.getByRole("button", { name: "Sign out" }).click();
+  const busy = page.getByRole("button", { name: "Signing out..." });
+  await expect.element(busy).toHaveAttribute("aria-busy", "true");
+  await busy.click();
+  resolve();
+  await expect.poll(() => loaded).toEqual(["/"]);
+  expect(asked).toBe(1);
+});
+
+async function openAccount(
+  [width, height]: PageSize,
+  isShared: boolean,
+  change: Pick<SharedBrowser, "sendLast"> = {},
+) {
   await page.viewport(width, height);
   const connection = openTestConnection(dbName);
   connections.push(connection);
@@ -120,7 +151,7 @@ async function openAccount([width, height]: PageSize, isShared: boolean) {
   const loaded: (string | undefined)[] = [];
   const { api } = new FakeBillingServer(learner);
   const billingApi: BillingApiClient = isShared
-    ? { ...api, sharedBrowser: sharedBrowser(loaded) }
+    ? { ...api, sharedBrowser: { ...sharedBrowser(loaded), ...change } }
     : api;
   const parts = { connection, billingApi, clock: new FakeClock() };
   mountPaths({
@@ -142,7 +173,7 @@ async function openAccount([width, height]: PageSize, isShared: boolean) {
     ],
   });
   await expect.element(page.getByRole("button", { name: "Sign out" })).toBeVisible();
-  return { loaded };
+  return { loaded, session: api.session };
 }
 
 function sharedBrowser(loaded: (string | undefined)[]): SharedBrowser {
@@ -152,5 +183,6 @@ function sharedBrowser(loaded: (string | undefined)[]): SharedBrowser {
     inTurn: onlyInTurn("shared-account-test"),
     newName: () => "next",
     loadAnew: (address) => void loaded.push(address),
+    sendLast: async () => void loaded.push(`sent from ${localStorage.getItem(areaKey) ?? "here"}`),
   };
 }

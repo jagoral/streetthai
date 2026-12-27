@@ -9,7 +9,7 @@ import {
   useHydrated,
   useRouterState,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, type ReactNode } from "react";
 import type { ContentCatalog } from "@streetthai/content";
 import type { AudioPlayer } from "../audio/audio-player.ts";
 import { watchPresses } from "../audio/presses.ts";
@@ -43,8 +43,10 @@ import type { MeaningsSetting } from "../features/phrases/meanings-setting.ts";
 import type { MovingPictures } from "../features/words/moving/moving-pictures.ts";
 import type { NumbersFirst } from "../features/price-drill/numbers-first.tsx";
 import type { EnglishFirst } from "../features/words/english-first.ts";
+import { hasExchange } from "../lib/area-switch.ts";
 import type { ListScroll } from "../lib/list-scroll.ts";
 import { loadingScript } from "../lib/watch-loading.ts";
+import type { ProgressSync } from "../sync/lazy-sync.ts";
 import type { StageMemory } from "../stage/stage-memory.ts";
 import stylesHref from "../styles.css?url";
 
@@ -76,6 +78,8 @@ export interface RouterContext {
   highPoliteNote: HighPoliteNote;
   conversationStore: ConversationStore;
   movingPictures: MovingPictures;
+  /** Only while the exchange with the account is switched on. */
+  progressSync?: ProgressSync | undefined;
 }
 
 export const Route = createRootRouteWithContext<RouterContext>()({
@@ -167,8 +171,11 @@ function RootDocument({ children }: RootDocumentProps) {
 function RootComponent() {
   const { registerServiceWorker, db, billingApi, clock, clickSounds, clickSoundsSetting, saved } =
     Route.useRouteContext();
+  const { progressSync } = Route.useRouteContext();
+  const isHydrated = useHydrated();
   useOwnWords();
   useEffect(registerServiceWorker, [registerServiceWorker]);
+  useEffect(() => progressSync?.start(), [progressSync]);
   useEffect(offerLaunchImagesOnIos, []);
   useEffect(() => void saved.load(), [saved]);
   useEffect(() => refreshWhenBack(window, db.learner.refresh), [db]);
@@ -186,6 +193,18 @@ function RootComponent() {
       foot={<RailAccount connection={db} billingApi={billingApi} clock={clock} />}
     >
       <Outlet />
+      {ClaimQuestion !== undefined && isHydrated && progressSync !== undefined && (
+        <Suspense fallback={null}>
+          <ClaimQuestion look={progressSync.lookOnce} loadAnew={progressSync.loadAnew} />
+        </Suspense>
+      )}
     </AppFrame>
   );
 }
+
+/** While the switch is off, the build leaves its code out. */
+const ClaimQuestion = hasExchange
+  ? lazy(async () => ({
+      default: (await import("../features/account/claim-question.tsx")).ClaimQuestion,
+    }))
+  : undefined;

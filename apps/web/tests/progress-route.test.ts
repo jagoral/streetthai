@@ -13,6 +13,7 @@ import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
 import { fileURLToPath } from "node:url";
+import { createAskAccount } from "../src/sync/ask-account.ts";
 import { beforeAll, beforeEach, describe, expect, test } from "vitest";
 
 const morning = () => new Date("2026-12-27T09:00:00.000Z");
@@ -86,6 +87,22 @@ beforeEach(async () => {
 });
 
 describe("progress of one account", () => {
+  test("the app's own request goes through the route and the database, and its answer is read", async () => {
+    const { app, signIn } = startApi();
+    const [phone, laptop] = [await signIn("ann@example.com"), await signIn("ann@example.com")];
+    const ask = createAskAccount({
+      fetch: (path, init) =>
+        Promise.resolve(app.handle(new Request(`http://localhost${path}`, init))),
+      sleep: () => new Promise(() => {}),
+    });
+    const sent = { since: null, entries: [{ kind: "mark" as const, id: "sounds" as const }] };
+
+    expect(await ask(phone, sent)).toMatchObject({ kind: "answer", answer: { version: 1 } });
+    const reply = await ask(laptop, { since: null, entries: [] });
+    expect(reply.kind === "answer" && [...reply.answer.entries.keys()]).toEqual(["mark:sounds"]);
+    expect(await ask("no-session", sent)).toEqual({ kind: "ended" });
+  });
+
   test("goes from the phone to the laptop", async () => {
     const { signIn, exchange } = startApi();
     const phone = await signIn("ann@example.com");

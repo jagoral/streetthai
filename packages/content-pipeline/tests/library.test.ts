@@ -67,7 +67,7 @@ afterEach(async () => {
 const wordsNeverTaughtFirst = {
   prices: ["ยี่สิบ", "สามสิบ", "บาท"],
   names: ["บี", "เชียงใหม่"],
-  sameInEnglish: ["โอเค", "อ้าว"],
+  sameInEnglish: ["โอเค", "อ้าว", "ออนไลน์"],
   firstConversation: ["เช่นกัน"],
 };
 
@@ -232,7 +232,7 @@ describe("the committed library", () => {
       const words = first === undefined ? [] : wordsOf(first.lines.male);
       return words.filter((word) => !met.has(word)).map((word) => `${meaning} ${word}`);
     });
-    expect(cards).toHaveLength(32);
+    expect(cards).toHaveLength(33);
     expect(unknown).toEqual([]);
   });
 

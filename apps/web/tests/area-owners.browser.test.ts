@@ -51,6 +51,7 @@ function openTab() {
       inTurn: inTurnAcrossTabs("area-owners-test"),
       newName: () => `test-${(names += 1)}`,
       loadAnew,
+      sendLast: async () => {},
     },
     fetch: async (url, init) => {
       asked.push(url);

@@ -1,0 +1,204 @@
+import { createDb, deleteDb } from "@streetthai/db";
+import { getRxStorageDexie } from "rxdb/plugins/storage-dexie";
+import { afterEach, beforeEach, expect, test } from "vitest";
+import { clearTestDatabases } from "../../../packages/db/tests/clear-test-databases.ts";
+import { createBrowserSessionStore } from "../src/billing/session-store.ts";
+import { createPlaceStore } from "../src/features/topics/places.ts";
+import { areaKey, createArea, ownerKey } from "../src/lib/area.ts";
+import { leaveArea, type SharedBrowser } from "../src/lib/area-owners.ts";
+import { holdArea } from "../src/sync/area-hold.ts";
+import { onlyInTurn } from "../src/sync/area-record.ts";
+import { createSync } from "../src/sync/create-sync.ts";
+import { ProgressServer } from "./progress-server.ts";
+
+const ann = { learnerId: "id-of-ann", email: "ann", token: "token-of-ann" };
+const today = "2026-12-27";
+const openAll = () => window.localStorage;
+const storage = getRxStorageDexie();
+const openDatabase = (name: string) => createDb({ storage, name });
+const open: (() => Promise<void>)[] = [];
+let ids = 0;
+let areas = 0;
+
+async function clear() {
+  await Promise.all(open.splice(0).map((close) => close()));
+  await clearTestDatabases("streetthai");
+  localStorage.clear();
+}
+beforeEach(clear);
+afterEach(clear);
+
+/** One load of the app, on the storage, the databases and the locks of the browser. */
+async function openTab(server: ProgressServer) {
+  const area = createArea(openAll);
+  const session = createBrowserSessionStore(area.openStorage);
+  const browser: SharedBrowser = {
+    area,
+    openAll,
+    inTurn: onlyInTurn("streetthai.area"),
+    newName: () => `test-${(areas += 1)}`,
+    loadAnew: () => {},
+  };
+  const places = createPlaceStore(area.openStorage);
+  const db = await openDatabase(area.databaseName());
+  await db.memoryBank.preload();
+  const line = { isThere: true };
+  const sync = createSync({
+    browser,
+    session,
+    openDb: async () => db,
+    openDatabase,
+    deleteDatabase: (name) => deleteDb({ storage, name }),
+    openLocks: () => navigator.locks,
+    fetch: async (_, { body }) => {
+      if (!line.isThere) throw new TypeError("offline");
+      const { version, entries, others, refused, isFull } = server.answer(
+        JSON.parse(String(body)),
+        today,
+      );
+      return Response.json({
+        version,
+        entries: [...entries.values()],
+        others: [...others.values()],
+        refused,
+        isFull,
+      });
+    },
+    sleep: () => new Promise(() => {}),
+    surroundings: { onSight: () => {}, onSignal: () => {}, onArrival: () => {} },
+    now: () => 0,
+    today: () => today,
+    newId: () => `id-${(ids += 1)}`,
+    onNews: places.refresh,
+  });
+  let isClosed = false;
+  const close = async () => {
+    if (!isClosed) await db.close();
+    isClosed = true;
+  };
+  open.push(close);
+  return { area, browser, session, places, bank: db.memoryBank, sync, line, close };
+}
+
+async function signedIn(server: ProgressServer) {
+  localStorage.setItem(ownerKey, ann.learnerId);
+  const tab = await openTab(server);
+  tab.session.write(ann);
+  return tab;
+}
+
+const databases = async () => (await indexedDB.databases()).map(({ name }) => name ?? "");
+
+test("a start sends what is here and shows what another device did", async () => {
+  const server = new ProgressServer();
+  server.answer(
+    {
+      since: null,
+      entries: [
+        {
+          kind: "phrase",
+          id: "thank-you",
+          isHeard: true,
+          isBuilt: false,
+          isStarted: false,
+          openedOn: today,
+          turn: 1,
+        },
+      ],
+    },
+    today,
+  );
+  const tab = await signedIn(server);
+  tab.places.open({ id: "hello" });
+  await tab.bank.save("hello", new Date(`${today}T09:00:00.000Z`));
+
+  await tab.sync.start();
+
+  expect(tab.places.read().opened.toSorted()).toEqual(["hello", "thank-you"]);
+  expect(server.account.entries.has("phrase:hello")).toBe(true);
+  expect([...server.account.entries.values()].filter(({ kind }) => kind === "save")).toHaveLength(
+    1,
+  );
+});
+
+test("after a sign-out the device is empty, the account has all, and the next sign-in brings it back", async () => {
+  const server = new ProgressServer();
+  const tab = await signedIn(server);
+  await tab.sync.start();
+  tab.places.open({ id: "hello" });
+  await tab.bank.save("hello", new Date(`${today}T09:00:00.000Z`));
+
+  await tab.sync.sendLast();
+  await leaveArea(tab.browser, ann);
+  tab.session.write(null);
+  await tab.close();
+  const next = await openTab(server);
+  expect(next.places.read().opened).toEqual([]);
+  await next.sync.start();
+
+  const left = Object.keys(localStorage).filter((key) => key !== areaKey);
+  expect(left.filter((key) => !key.startsWith(next.area.prefix()))).toEqual([]);
+  expect((await databases()).filter((name) => name.startsWith("rxdb-dexie-streetthai--"))).toEqual(
+    [],
+  );
+
+  next.area.openStorage().setItem(ownerKey, ann.learnerId);
+  next.session.write(ann);
+  await expect.poll(() => next.places.read().opened).toEqual(["hello"]);
+  expect(next.bank.phrases()?.map(({ id }) => id)).toEqual(["hello"]);
+});
+
+test("after a sign-out without a signal nothing is deleted, and it is sent when the same person is back", async () => {
+  const server = new ProgressServer();
+  const tab = await signedIn(server);
+  await tab.sync.start();
+  tab.line.isThere = false;
+  tab.places.open({ id: "hello" });
+  await tab.sync.sendLast();
+  await leaveArea(tab.browser, ann);
+  tab.session.write(null);
+  await tab.close();
+
+  const next = await openTab(server);
+  await next.sync.start();
+  expect(localStorage.getItem(ownerKey)).toBe(ann.learnerId);
+  expect(server.account.entries.has("phrase:hello")).toBe(false);
+  await next.close();
+
+  localStorage.setItem(areaKey, "");
+  const back = await signedIn(server);
+  await back.sync.start();
+  expect(back.places.read().opened).toEqual(["hello"]);
+  expect(server.account.entries.has("phrase:hello")).toBe(true);
+});
+
+test("an area that another tab still holds stays, although all of it was sent", async () => {
+  const server = new ProgressServer();
+  const tab = await signedIn(server);
+  tab.places.open({ id: "hello" });
+  await tab.sync.start();
+  const hold = Promise.withResolvers<void>();
+  const isHeld = Promise.withResolvers<void>();
+  void navigator.locks.request("streetthai.in-area:", { mode: "shared" }, () => {
+    isHeld.resolve();
+    return hold.promise;
+  });
+  await isHeld.promise;
+  await leaveArea(tab.browser, ann);
+  tab.session.write(null);
+  await tab.close();
+
+  const next = await openTab(server);
+  await next.sync.start();
+  expect(localStorage.getItem(ownerKey)).toBe(ann.learnerId);
+  hold.resolve();
+});
+
+test("the app takes the lock that the deletion asks for", async () => {
+  localStorage.setItem(ownerKey, ann.learnerId);
+  const locks: string[] = [];
+  holdArea(window, createArea(openAll), () => ({
+    request: async (name: string) => void locks.push(name),
+  }));
+  expect(locks).toEqual(["streetthai.in-area:"]);
+});
