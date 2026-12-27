@@ -94,6 +94,7 @@ test("a dish says why a wish for every dish is not in its order", async () => {
   await expect.element(everyDish("less spicy")).toBeChecked();
   await wish("Less spicy").click();
   await expect.element(page.getByText("You turned off “Less spicy” for this dish.")).toBeVisible();
+  await expect.element(everyDish("less spicy")).toBeChecked();
   await backToFood();
   await dish("Green curry").click();
   await expect
@@ -114,6 +115,39 @@ test("a wish that was chosen by hand stays when it is no longer asked for in eve
   expect(cardOf("pad-kra-pao")).toContain("You ask for: less oil");
   expect(cardOf("khao-pad")).toContain("You ask for: less oil");
   expect(cardOf("pad-see-ew")).not.toContain("You ask for");
+});
+
+test("a wish that was turned off in one dish can be ended in every dish from there", async () => {
+  await openDish("Pad kra pao");
+  await wish("Less spicy").click();
+  await everyDish("less spicy").click();
+  await wish("Less spicy").click();
+  await everyDish("less spicy").click();
+  await expect.element(page.getByRole("checkbox")).not.toBeInTheDocument();
+  await backToFood();
+  expect(cardOf("som-tam")).not.toContain("You ask for");
+});
+
+test("the keyboard reaches a line of the order without a hint or the vendor button over it", async () => {
+  await page.viewport(320, 568);
+  await openDish("Pad kra pao");
+  await wish("Less spicy").click();
+  const hint = page.getByRole("button", { name: "Show the new line: A bit less spicy, please." });
+  await expect.element(hint).toBeVisible();
+  for (
+    let tabs = 0;
+    tabs < 12 && document.activeElement !== everyDish("less spicy").element();
+    tabs++
+  )
+    await userEvent.keyboard("{Tab}");
+  await expect.element(everyDish("less spicy")).toHaveFocus();
+  expect(document.querySelector('[data-slot="new-line-below"]')?.checkVisibility() ?? false).toBe(
+    false,
+  );
+  const foot = document.querySelector('[data-slot="screen-footer"]')?.getBoundingClientRect().top;
+  expect(everyDish("less spicy").element().getBoundingClientRect().bottom).toBeLessThanOrEqual(
+    foot ?? 0,
+  );
 });
 
 test("less spicy comes back after no chili was tried, and no chili needs no reason", async () => {

@@ -33,7 +33,8 @@ export function InEveryDish({ dish, said, store, pressed, onPress }: InEveryDish
       said.changes.some((change) => change.id === id) &&
       (chosen.includes(id) || memory.everywhere.includes(id) || id === pressed),
   );
-  const why = whyMissing(dish, said, memory);
+  const { without, turnedOff } = missingIn(dish, said, memory);
+  const why = [...withoutSentence(without), ...turnedOffHere(turnedOff)];
   const stays = howItStays(said, memory, dish.slug);
   if (said.changes.length === 0 && why.length === 0) return null;
   return (
@@ -78,19 +79,48 @@ export interface NotInThisOrderProps {
   readonly store: FoodMemoryStore;
 }
 
-/** At the end of the slip on a phone: what somebody asks for in every dish, but not in this order, and why. */
+/**
+ * At the end of the slip on a phone: what somebody asks for in every dish, but not in this order, and why. A wish that
+ * was turned off here keeps its tick box, so that it can be ended in every dish from here too.
+ */
 export function NotInThisOrder({ dish, said, store }: NotInThisOrderProps) {
-  const why = whyMissing(dish, said, useFoodMemory(store));
-  if (why.length === 0) return null;
+  const { without, turnedOff } = missingIn(dish, said, useFoodMemory(store));
+  if (without.length + turnedOff.length === 0) return null;
   return (
     <div
       data-slot="not-in-this-order"
       className="mt-3 flex flex-col gap-1 border-t-2 border-dashed border-border pt-2.5 text-ui-md text-pretty text-muted-foreground"
     >
-      {why.map((sentence) => (
+      {withoutSentence(without).map((sentence) => (
         <p key={sentence}>{sentence}</p>
       ))}
+      {turnedOff.map((id) => (
+        <div key={id} className="flex flex-wrap items-center gap-x-3">
+          <p>{turnedOffHere([id])}</p>
+          <InEveryDishToo slug={dish.slug} id={id} store={store} />
+        </div>
+      ))}
     </div>
+  );
+}
+
+export interface InEveryDishTooProps {
+  readonly slug: string;
+  readonly id: OrderChangeId;
+  readonly store: FoodMemoryStore;
+}
+
+/** On the slip, beside a line that can be asked for in every dish: the tick box for it. */
+export function InEveryDishToo({ slug, id, store }: InEveryDishTooProps) {
+  return (
+    <EveryDishTick
+      slug={slug}
+      id={id}
+      store={store}
+      className="-my-2 ml-auto min-h-11 pr-0 [--tick-paper:var(--card)] text-ui-md text-card-foreground before:hidden max-[389px]:gap-1 max-[389px]:pl-0.5 max-[389px]:text-ui-sm"
+    >
+      In every dish
+    </EveryDishTick>
   );
 }
 
@@ -148,20 +178,33 @@ export function EveryDishTick({
   );
 }
 
-/** Why a wish for every dish is not in an order. It says that there is no sentence, and never that a cook cannot do it. */
-function whyMissing(dish: Dish, said: DishOrder, memory: FoodMemory): readonly string[] {
+interface MissingWishes {
+  /** What this dish has no sentence for. */
+  readonly without: readonly OrderChangeId[];
+  /** What the Learner took out of this dish. */
+  readonly turnedOff: readonly OrderChangeId[];
+}
+
+function missingIn(dish: Dish, said: DishOrder, memory: FoodMemory): MissingWishes {
   const missing = missingHere(
     dish,
     memory,
     said.chosen.map(({ id }) => id),
   );
   const hasSentence = (id: OrderChangeId) => said.changes.some((change) => change.id === id);
-  const without = missing.filter((id) => !hasSentence(id));
-  const turnedOff = missing.filter(hasSentence);
-  return [
-    ...(without.length > 0 ? [`We have no sentence for ${quoted(without)} with this dish.`] : []),
-    ...(turnedOff.length > 0 ? [`You turned off ${quoted(turnedOff)} for this dish.`] : []),
-  ];
+  return {
+    without: missing.filter((id) => !hasSentence(id)),
+    turnedOff: missing.filter(hasSentence),
+  };
+}
+
+/** Says that there is no sentence, and never that a cook cannot do it. */
+function withoutSentence(wishes: readonly OrderChangeId[]): readonly string[] {
+  return wishes.length === 0 ? [] : [`We have no sentence for ${quoted(wishes)} with this dish.`];
+}
+
+function turnedOffHere(wishes: readonly OrderChangeId[]): readonly string[] {
+  return wishes.length === 0 ? [] : [`You turned off ${quoted(wishes)} for this dish.`];
 }
 
 function quoted(wishes: readonly OrderChangeId[]): string {

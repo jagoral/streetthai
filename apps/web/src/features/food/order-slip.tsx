@@ -1,4 +1,4 @@
-import type { Dish, OrderChange, OrderChangeId, ShortOrder, Voice } from "@streetthai/content";
+import type { Dish, OrderChange, ShortOrder, Voice } from "@streetthai/content";
 import { useEffect, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
@@ -14,7 +14,7 @@ import { keepFocus } from "../../stage/stage-keys.ts";
 import { useStageWindow, type StageWindow } from "../../stage/stage-window.ts";
 import type { WordsBox } from "../../stage/stage-words.tsx";
 import { everywhereWishes, useFoodMemory, type FoodMemoryStore } from "./food-memory.ts";
-import { EveryDishTick, howItStays, NotInThisOrder } from "./in-every-dish.tsx";
+import { howItStays, InEveryDishToo, NotInThisOrder } from "./in-every-dish.tsx";
 import { LongerWay, LongerWayButton } from "./longer-way.tsx";
 import { MeatChoice } from "./meat-choice.tsx";
 import { OrderWords } from "./order-words.tsx";
@@ -82,10 +82,10 @@ export function OrderSlip({
   const { large, extra } = isPhone ? phoneWords : largestWords(window, chosen.length);
   const isTwoRows = isPhone && longer === undefined;
   const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
-  const wishFor = (index: number) =>
+  const everyDishWish = (index: number) =>
     sound.isYourTurn && at === index
-      ? undefined
-      : everywhereWishes.find((id) => id === chosen[index - 1]?.id);
+      ? []
+      : everywhereWishes.filter((id) => id === chosen[index - 1]?.id);
   const meats = (box: WordsBox | undefined) =>
     choice && (
       <MeatChoice
@@ -107,7 +107,7 @@ export function OrderSlip({
       className={cn(
         "order-slip relative shrink-0 text-card-foreground",
         isPhone
-          ? "z-10 -mx-4 px-4.5 pt-3 pb-5 max-[359px]:-mx-2 max-[359px]:px-1.5"
+          ? "z-10 -mx-4 px-4.5 pt-3 pb-5 [&_:is(button,input)]:scroll-mb-28 max-[359px]:-mx-2 max-[359px]:px-1.5"
           : "-mx-6 px-6 pt-2 pb-3 tall:pt-4 tall:pb-4",
       )}
     >
@@ -189,9 +189,10 @@ export function OrderSlip({
                 >
                   {sound.isYourTurn && at === index && "Your turn: say it"}
                 </p>
-                {food !== undefined && (
-                  <InEveryDishToo slug={slug} id={wishFor(index)} store={food} />
-                )}
+                {food !== undefined &&
+                  everyDishWish(index).map((id) => (
+                    <InEveryDishToo key={id} slug={slug} id={id} store={food} />
+                  ))}
                 {index === 0 && longer !== undefined && !isPhone && (
                   <LongerWayButton
                     isOpen={isLonger}
@@ -255,27 +256,6 @@ function HowItStays({ said, slug, store }: HowItStaysProps) {
   const says = howItStays(said, useFoodMemory(store), slug);
   if (says === undefined) return null;
   return <p className="text-ui-sm leading-5 text-pretty text-muted-foreground">{says}</p>;
-}
-
-interface InEveryDishTooProps {
-  readonly slug: string;
-  readonly id: OrderChangeId | undefined;
-  readonly store: FoodMemoryStore;
-}
-
-/** Beside a line that can be asked for in every dish: the tick box for it. */
-function InEveryDishToo({ slug, id, store }: InEveryDishTooProps) {
-  if (id === undefined) return null;
-  return (
-    <EveryDishTick
-      slug={slug}
-      id={id}
-      store={store}
-      className="-my-2 ml-auto min-h-11 pr-0 [--tick-paper:var(--card)] text-ui-md text-card-foreground before:hidden max-[389px]:gap-1 max-[389px]:pl-0.5 max-[389px]:text-ui-sm"
-    >
-      In every dish
-    </EveryDishTick>
-  );
 }
 
 interface ChangeNoteProps {
