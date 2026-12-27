@@ -167,13 +167,6 @@ test("the names of the groups keep their place above their words when a hobby op
   expectNoOverlap(parts);
 });
 
-test("the page says what lines and colours mean before its own note", async () => {
-  await open();
-  await expect
-    .element(page.getByText(/^Each line and colour shows how your voice moves\. /))
-    .toBeVisible();
-});
-
 test("the page says what a tap brings, and ends without a phrase of its own", async () => {
   await open();
   const hint = page.getByText(/a word to hear it/);

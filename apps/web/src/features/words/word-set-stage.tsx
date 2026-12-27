@@ -26,19 +26,13 @@ import { EnglishFirstSwitch } from "./english-first-switch.tsx";
 import { stageFade } from "./moving/steady-rows.ts";
 import { NotOrQuestion } from "./not-or-question.tsx";
 import { PlayAllButton } from "./play-all-button.tsx";
-import {
-  countSetWords,
-  explainsStrokes,
-  rowsInTwoColumns,
-  wordsOf,
-  wordsTitle,
-} from "./set-words.ts";
+import { countSetWords, rowsInTwoColumns, wordsOf, wordsTitle } from "./set-words.ts";
 import { rowsOf, usePlayAll, type PlayAllHere } from "./use-play-all.ts";
 import { WaitingWordRow } from "./word-row.tsx";
 import {
   ClosingRow,
   Hint,
-  LettersLink,
+  ReadingLink,
   SaidLine,
   SetNote,
   useWordPictures,
@@ -118,7 +112,7 @@ export function WordSetStage({
   });
 
   const isTall = window.height >= 900 && window.width >= 1366;
-  const headStays = window.height >= (explainsStrokes(set.id) ? 800 : 700);
+  const headStays = window.height >= 700;
   const twoColumns = window.width >= 1240;
   const columns = {
     className: cn("-mx-4", twoColumns && "grid grid-flow-col grid-cols-2 gap-x-2"),
@@ -182,7 +176,7 @@ export function WordSetStage({
                 className="text-ui-md grand:text-ui-lead"
               />
             )}
-            {(state === "ready" || isWaiting) && <LettersLink set={set} />}
+            {(state === "ready" || isWaiting) && <ReadingLink set={set} />}
           </div>
           {(isWaiting || (state === "ready" && playAll.canPlay)) && (
             <div

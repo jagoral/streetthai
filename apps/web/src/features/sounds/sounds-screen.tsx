@@ -19,6 +19,7 @@ import { TrailBar } from "../steps/trail-bar.tsx";
 import { useSwipe } from "../steps/use-swipe.ts";
 import { hiddenForRoom } from "./room-mark.tsx";
 import { layOutPhoneScreens } from "./intro-layout.ts";
+import { LettersWay } from "./letters-way.tsx";
 import { Copy, SoundWord } from "./sound-word.tsx";
 import { labelOf, screenTrail, soundScreens, spokenScreen } from "./sound-screens.ts";
 import { ToneKey } from "./tone-key.tsx";
@@ -256,11 +257,16 @@ export function SoundsScreen({
                     );
                   })}
                   {index === 0 && (
-                    <ToneKey
-                      className="gap-x-6 gap-y-2 max-[19rem]:order-first max-[19rem]:grid max-[19rem]:w-full max-[19rem]:grid-cols-2 max-[19rem]:pb-6 min-[19rem]:absolute min-[19rem]:right-0 min-[19rem]:flex-col sideways:gap-0"
+                    <div
+                      className="flex flex-col gap-5 max-[19rem]:order-first max-[19rem]:w-full max-[19rem]:pb-6 min-[19rem]:absolute min-[19rem]:right-0 sideways:flex-row-reverse"
                       style={{ top: look?.top }}
-                      itemClassName="items-center gap-3 text-[0.875rem]"
-                    />
+                    >
+                      <ToneKey
+                        className="gap-x-6 gap-y-2 max-[19rem]:grid max-[19rem]:grid-cols-2 min-[19rem]:flex-col sideways:gap-0"
+                        itemClassName="items-center gap-3 text-[0.875rem]"
+                      />
+                      <LettersWay className="self-start" />
+                    </div>
                   )}
                 </div>
               );

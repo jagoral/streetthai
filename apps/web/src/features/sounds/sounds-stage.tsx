@@ -16,6 +16,7 @@ import { TrailBar } from "../steps/trail-bar.tsx";
 import { StageClipError } from "../phrases/phrase-stage.tsx";
 import { layOutDesktopScreens, widestRow } from "./intro-layout.ts";
 import { hiddenForRoom } from "./room-mark.tsx";
+import { LettersWay } from "./letters-way.tsx";
 import { Copy, SoundWord } from "./sound-word.tsx";
 import { labelOf, screenTrail, soundScreens, spokenScreen } from "./sound-screens.ts";
 import { ToneKey } from "./tone-key.tsx";
@@ -145,10 +146,13 @@ export function SoundsStage({
                     <Copy parts={text} />
                   </p>
                   {index === 0 && (
-                    <ToneKey
-                      className="absolute top-3 right-0 gap-5"
-                      itemClassName="min-w-12 flex-col items-center gap-2 text-[1rem]"
-                    />
+                    <div className="absolute top-3 right-0 flex flex-col items-end gap-4">
+                      <ToneKey
+                        className="gap-5"
+                        itemClassName="min-w-12 flex-col items-center gap-2 text-[1rem]"
+                      />
+                      <LettersWay className="z-10 rounded-xl hover:bg-muted" />
+                    </div>
                   )}
                 </div>
               );

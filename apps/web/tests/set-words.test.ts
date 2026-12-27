@@ -9,7 +9,6 @@ import {
   hasLanes,
   hasVerbUses,
   keepWordWhole,
-  letterParts,
   isInsideThai,
   noteParts,
   rowsInTwoColumns,
@@ -54,12 +53,6 @@ test("the count of sets says how many are free, unless all or none are or the Le
   expect(countSetsAndFree([free, paid, paid], { ...noPass, hasPaidAccess: true })).toBe("3 sets");
   expect(countSetsAndFree([free, free], undefined)).toBe("2 sets");
   expect(countSetsAndFree([paid], undefined)).toBe("1 set");
-});
-
-test("the special letters stand in one sentence", () => {
-  expect(joined(["ɛ"])).toBe("ɛ");
-  expect(joined(["ɛ", "ɔ"])).toBe("ɛ and ɔ");
-  expect(joined(["ʉ", "ɛ", "ə"])).toBe("ʉ, ɛ and ə");
 });
 
 test("a screen reader hears the English of a word and each syllable with its tone", () => {
@@ -184,12 +177,6 @@ test("every colour of the set Colours has a swatch, and no other word has one", 
   expect(words.filter(({ id }) => id in swatches).map(({ id }) => id)).toEqual(colours);
   expect(Object.keys(swatches).toSorted()).toEqual(colours.toSorted());
 });
-
-function joined(letters: Parameters<typeof letterParts>[0]): string {
-  return letterParts(letters)
-    .map(({ before, letter }) => before + letter)
-    .join("");
-}
 
 async function committedSet(id: string) {
   const { wordSets } = await createContentCatalog("internal", committedLibrary).loadLists();
