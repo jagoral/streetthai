@@ -311,6 +311,8 @@
     "ท้องเสีย": ["tɔ́ɔng-sǐia"],
     "ธ": ["tɔɔ", "tɔɔ-tong", "tá"],
     "ธนาคาร": ["tá-naa-kaan"],
+    "ธรรม": ["tam", "tam-má-"],
+    "ธรรมดา": ["tam-má-daa"],
     "ธันวา": ["tan-waa"],
     "ธันวาคม": ["tan-waa-kom"],
     "ธาร": ["taan"],
@@ -829,6 +831,7 @@
     "เขา": ["kǎo", "káo"],
     "เขียน": ["kǐian"],
     "เขียว": ["kǐao"],
+    "เขียวหวาน": ["kǐao-wǎan"],
     "เข็ม": ["kěm"],
     "เข็มขัด": ["kěm-kàt"],
     "เข่า": ["kào"],
@@ -1216,12 +1219,37 @@
       "within": 8,
       "commonerOrder": null
     },
+    "กะเพรากุ้ง": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "กะเพราหมูกรอบ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "กะเพราหมูสับ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "กะเพราหมูสับราดข้าวหนึ่งจาน": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
     },
     "กะเพราหมูสับไข่ดาว": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "กะเพราเนื้อ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "กะเพราไก่": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -1876,6 +1904,16 @@
       "within": 0,
       "commonerOrder": null
     },
+    "ข้าวซอยเนื้อ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ข้าวซอยไก่": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "ข้าวซอยไก่หนึ่งชาม": {
       "whole": 0,
       "within": 0,
@@ -1891,9 +1929,34 @@
       "within": 116,
       "commonerOrder": null
     },
+    "ข้าวผัดกุ้ง": {
+      "whole": 0,
+      "within": 1,
+      "commonerOrder": null
+    },
+    "ข้าวผัดทะเล": {
+      "whole": 0,
+      "within": 3,
+      "commonerOrder": null
+    },
+    "ข้าวผัดหมู": {
+      "whole": 0,
+      "within": 1,
+      "commonerOrder": null
+    },
     "ข้าวผัดหมูหนึ่งจาน": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "ข้าวผัดไก่": {
+      "whole": 0,
+      "within": 1,
+      "commonerOrder": null
+    },
+    "ข้าวมันไก่": {
+      "whole": 0,
+      "within": 13,
       "commonerOrder": null
     },
     "ข้าวมันไก่หนึ่งจาน": {
@@ -3006,7 +3069,22 @@
       "within": 33,
       "commonerOrder": null
     },
+    "ต้มยำกุ้ง": {
+      "whole": 5,
+      "within": 11,
+      "commonerOrder": null
+    },
     "ต้มยำกุ้งหนึ่งถ้วย": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ต้มยำทะเล": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ต้มยำไก่": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -3791,7 +3869,27 @@
       "within": 0,
       "commonerOrder": null
     },
+    "ผัดซีอิ๊วกุ้ง": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ผัดซีอิ๊วหมู": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "ผัดซีอิ๊วหมูหนึ่งจาน": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ผัดซีอิ๊วเนื้อ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ผัดซีอิ๊วไก่": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -3806,12 +3904,32 @@
       "within": 6,
       "commonerOrder": null
     },
+    "ผัดไทยกุ้งสด": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "ผัดไทยกุ้งสดหนึ่งจาน": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
     },
     "ผัดไทยจานหนึ่ง": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ผัดไทยทะเล": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ผัดไทยธรรมดา": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ผัดไทยไก่": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -5911,6 +6029,11 @@
       "within": 1,
       "commonerOrder": null
     },
+    "ส้มตำไทย": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "ส้มตำไทยหนึ่งจาน": {
       "whole": 0,
       "within": 0,
@@ -6884,6 +7007,21 @@
     "เขียนให้หน่อย": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "เขียวหวานหมู": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "เขียวหวานเนื้อ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "เขียวหวานไก่": {
+      "whole": 0,
+      "within": 1,
       "commonerOrder": null
     },
     "เข็มขัด": {
