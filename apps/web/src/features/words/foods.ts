@@ -56,9 +56,10 @@ export function isPlainlyNoFood(text: string, where: TextsOfApp): boolean {
   const ofDishes = textOfDishes(where);
   return meant.every((word) => {
     const forms = [...formsOf(word), ...(isOtherWord(word) ? otherWordsFor(word) : [])];
-    if (forms.some((form) => ofDishes.includes(` ${form} `))) return false;
-    const having = texts.filter((said) => forms.some((form) => said.includes(` ${form} `)));
-    return having.length > 0 && !having.some((said) => said.trim().split(" ").some(isAboutEating));
+    const parts = forms.map((form) => ` ${form} `);
+    if (parts.some((part) => ofDishes.includes(part))) return false;
+    const having = texts.filter(({ said }) => parts.some((part) => said.includes(part)));
+    return having.length > 0 && !having.some(({ isOfEating }) => isOfEating);
   });
 }
 
@@ -146,7 +147,14 @@ function isAboutEating(word: string): boolean {
   return formsOf(word).some((form) => aroundFood.has(form) || known.has(form));
 }
 
-const textsBefore = new WeakMap<TextsOfApp["phrases"], readonly string[]>();
+interface SaidInApp {
+  /** In single words, with a space at both ends. */
+  readonly said: string;
+  /** Whether one of its words is about eating. */
+  readonly isOfEating: boolean;
+}
+
+const textsBefore = new WeakMap<TextsOfApp["phrases"], readonly SaidInApp[]>();
 const dishesBefore = new WeakMap<TextsOfApp["dishes"], string>();
 
 /** The names and descriptions of all dishes in single words, with a space at both ends. */
@@ -163,7 +171,7 @@ function textOfDishes({ dishes }: TextsOfApp): string {
  * Every phrase with its extra words, and every word of a Word Set with the name of its set, in single words
  * with a space at both ends. They are kept, because each letter that the Learner types asks for them.
  */
-function textsOf({ sets, phrases }: TextsOfApp): readonly string[] {
+function textsOf({ sets, phrases }: TextsOfApp): readonly SaidInApp[] {
   const before = textsBefore.get(phrases);
   if (before !== undefined) return before;
   const texts = [
@@ -174,7 +182,10 @@ function textsOf({ sets, phrases }: TextsOfApp): readonly string[] {
         : [...wordsOf(title), ...words.map(({ meaning }) => meaning)]),
       ...(extraSetWords[id] ?? []),
     ]),
-  ].map((said) => ` ${wordsOf(said).join(" ")} `);
+  ].map((text) => {
+    const words = wordsOf(text);
+    return { said: ` ${words.join(" ")} `, isOfEating: words.some(isAboutEating) };
+  });
   textsBefore.set(phrases, texts);
   return texts;
 }
