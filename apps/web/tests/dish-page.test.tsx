@@ -293,7 +293,7 @@ test.each([
     await mountApp("/food/pad-kra-pao", { content: today });
     const extras = page.getByRole("group", { name: "Change your order" }).getByRole("button");
     await expect.element(extras.first()).toBeVisible();
-    for (const extra of extras.elements()) await userEvent.click(extra);
+    for (const extra of extras.elements().slice(0, 2)) await userEvent.click(extra);
     await page.getByRole("button", { name: "Show the vendor" }).click();
     await expect.poll(moreBelow).toBe(words);
   },

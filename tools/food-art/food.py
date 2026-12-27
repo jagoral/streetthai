@@ -60,6 +60,7 @@ def slices(L,p,lo,n):
     for i,(x,y,a) in enumerate(L[:n]):o+=T(x,y,a,P('M-8 -3.500C-3 -6 4 -5.500 8 -2C9 1 7 4 3 4C-2 5 -7 4 -8.500 1Z',p['chili'])+('' if lo else S('M-4 -1.500Q0 -3 4 -1.500',p['chili2'],1.8)),1.7 if lo else 1.15)
     return G('Chili',o) if n else ''
 HEAT=(0,2,4,7);FEW=(0,2,3,5);SMALL=76   # chili pieces per spice level; FEW at small sizes, never two levels alike
+PORTION=set()   # what an order changes in the size of a part: 'less-rice', 'fewer' noodles, 'more' of the meat. Every part stays on the plate
 ONE={'basil','papaya'}   # the plates that follow the order: with less spicy one chili stays, because two still look hot to somebody who sees only this plate
 def chilies(d,lo,spice):return 1 if d in ONE and spice==1 else (FEW if lo else HEAT)[spice]
 def fried_egg(p,lo,x,y,s=1):
@@ -120,7 +121,7 @@ def birdseye(x,y,a,p,lo,s=1):
     "a small red chili, whole and thin, with its green stem; a short slice reads as a tomato or a bean"
     d='M-13 -2.800C-7 -6.200 5 -5 17 3.500C6 5.400 -7 5.200 -13 2.200Z'
     return T(x,y,a,P(d,p['tom3'],' transform="translate(.6 2)"')+P(d,p['chili'])+('' if lo else S('M-8 -1.800Q0 -2.600 7 .600',p['chili2'],1.500))+S('M-14 -.400Q-18 -1 -20 -4',p['bas3'],2.600)+P('M-10.500 -4.200L-15.500 -2.600V2.200L-10.500 3.200L-12 -.400Z',p['bas3']),s*(1 if not lo else 1.6))
-def mince(p,lo,cx,cy):
+def mince(p,lo,cx,cy,wide=0):
     "fried mince: small rough crumbs that stick together, each colour one path; one smooth oval reads as a bean. Six shapes come again in whole numbers at half the size, so that the file stays small"
     R=random.Random(11);k=2 if not lo else 3.8;c=('mince','minced','pork','mpork4');o=''
     def shape(q):
@@ -128,7 +129,7 @@ def mince(p,lo,cx,cy):
         return L[0],'l'+' '.join(f'{m-u} {n-v}' for (u,v),(m,n) in zip(L,L[1:])).replace(' -','-')+'z'
     big=[shape(3.700*k) for _ in range(6)];tip=shape(1.300*k)
     def put(x,y,s):(u,v),d=s;return f'M{round(x*2)+u} {round(y*2)+v}{d}'
-    L=sorted(spread(3,cx,cy,37,54,6.400 if not lo else 13,120 if not lo else 26),key=lambda q:q[1]);band=30 if not lo else 9
+    L=sorted(spread(3,cx,cy,37+wide,54+wide*.3,6.400 if not lo else 13,(120 if not wide else 165) if not lo else 26),key=lambda q:q[1]);band=30 if not lo else 9
     for i in range(0,len(L),band):
         by={};tips=''
         for j,(x,y) in enumerate(L[i:i+band]):
@@ -147,14 +148,16 @@ def basil_rice(p,lo,meat,spice,egg,omelette):
     from more import belly,clove,pal2
     p={**pal2(p),'minced':'#c68872'}
     cx,cy=134,103
-    m=P(wob(cx,cy+2,41,59,6,15,.07,.06),'#b5745c' if meat=='beef' else p['pmd'])   # dark meat needs a lighter sauce, or both run together
-    if meat=='minced pork':m+=mince(p,lo,cx,cy)
+    more='more' in PORTION;wide=11 if more else 0
+    m=P(wob(cx-wide*.9,cy+2,41+wide,59+wide*.3,6,15,.07,.06),'#b5745c' if meat=='beef' else p['pmd'])   # dark meat needs a lighter sauce, or both run together
+    if meat=='minced pork':m+=mince(p,lo,cx-wide*.9,cy,wide)
     else:
         m+=S('M104 128Q110 148 126 155M160 74Q169 90 167 108',p['pp2'] if meat!='beef' else '#cf957a',5)
         few=dict(shrimp=[(120,68,-24),(151,78,38),(125,98,8),(152,113,64),(117,126,-34),(144,144,16)],beef=[(133,60,10),(115,79,-24),(150,80,30),(131,99,-12),(155,106,64),(113,116,20),(142,125,-22),(121,145,-8),(148,150,34)])
         few['crispy pork']=[(130,60,-16),(153,82,26),(116,88,-34),(140,104,10),(114,122,18),(153,124,-24),(132,146,-8)]
         few['chicken']=[(134,58,14),(114,78,-26),(150,80,34),(130,98,-10),(158,106,68),(112,116,24),(142,124,-20),(120,144,-8),(149,148,30)]
         L=few[meat] if not lo and meat in few else [(134,62,8),(116,80,-18),(152,84,20),(132,102,-14),(112,122,14),(156,116,-12),(136,134,12),(120,152,-10),(150,148,24)] if not lo else [(132,68,-10),(148,104,16),(118,122,-12),(142,146,12)]
+        if more:L=[(96,64,20),(92,92,-24),(95,120,16),(101,146,-14)]+L
         for i,(x,y,a) in enumerate(L):
             y-=5
             if lo or meat not in few:m+=piece(p,lo,meat,i,x-(7 if meat in('shrimp','seafood') and x>130 else 0),y,a,.86 if not lo else 1.2)
@@ -166,7 +169,7 @@ def basil_rice(p,lo,meat,spice,egg,omelette):
     lv=G('Basil',*(leaf(x,y-5,a,p,lo,.86 if not lo else 1.4) for x,y,a in ([(112,64,-30),(159,70,44),(150,99,-16),(104,102,70),(162,130,-60),(112,150,36),(140,162,-8)] if not lo else [(118,86,-40),(156,84,50),(134,128,8)])))
     ch=G('Chili',*(birdseye(x,y-5,a,p,lo,.88 if not lo else 1) for x,y,a in([(124,94,24),(143,122,-28),(136,60,-12),(126,142,30),(156,106,70),(150,146,-40),(116,82,-60)] if not lo else [(136,96,-20),(126,150,20),(154,126,60),(136,66,10),(114,112,70)])[:chilies('basil',lo,spice)])) if spice else ''
     om=G('Omelette',T(66 if not egg else 60,98 if not egg else 132,-10,'<g transform="'+('scale(.58) ' if not egg else 'scale(.46) ')+'translate(-106 -88)">'+P(sheet_(1.02,lo),p['egg2'])+P(sheet_(1,lo,seed=3,fr=.03,grow=-5.5,ph=2.6),p['egg'])+''.join(T(x,y,r,P(wob(0,0,u,v,x,9,.2),p['egg3'])) for x,y,u,v,r in((66,76,15,8,-30),(118,60,18,7,8),(142,108,18,8,-18),(92,112,18,7,14)))+''.join(blister(x,y,r,p,x) for x,y,r in((86,86,8),(112,82,7),(132,86,7),(108,106,8)))+'</g>')) if omelette else ''
-    return plate(p)+mound(p,lo,70,103,43,57,lambda x,y:((x-cx)/38)**2+((y-cy)/56)**2<1 or egg and not omelette and ((x-63)/33)**2+((y-98)/31)**2<1)+G('Meat',m)+ga+lv+ch+(fried_egg(p,lo,64,98 if not omelette else 80,.86 if not omelette else .74) if egg else '')+om
+    return plate(p)+mound(p,lo,*((70,103,43,57) if 'less-rice' not in PORTION else (76,104,31,40)),lambda x,y:((x-cx+wide)/(38+wide))**2+((y-cy)/56)**2<1 or egg and not omelette and ((x-63)/33)**2+((y-98)/31)**2<1)+G('Meat',m)+ga+lv+ch+(fried_egg(p,lo,64,98 if not omelette else 80,.86 if not omelette else .74) if egg else '')+om
 def basil(p,lo,meat='minced pork',spice=1,egg=1,on_rice=1,omelette=0):
     if on_rice:return basil_rice(p,lo,meat,spice,egg,omelette)
     cx,cy=(100,102) if not on_rice else (108,92)
@@ -258,7 +261,9 @@ def padthai(p,lo,shrimp=0,egg=1,nuts=1):
         a=R_(i,-55,35);sp+=T(x,y,a,S('M-14 3Q0 -7 14 1',p['spr2'],6 if not lo else 9.5)+S('M-14 2Q0 -8 14 0',p['spr'],4.2 if not lo else 7)+(C(-15,2.500,3,p['sprh']) if not lo else ''))
     pts=sorted(spread(6,58,140,17,13,4.6 if not lo else 11,34 if not lo else 6),key=lambda t:t[1])+([(80,130),(40,150),(74,158)] if not lo else [])
     pn=G('Peanuts',P(wob(58,141,17,12,4,12,.12),p['nut2']),*(P(wob(x+.6,y+1,r,r*.8,i,6,.22),p['nut2'])+P(wob(x,y,r,r*.78,i,6,.22),p['nut']) for i,(x,y) in enumerate(pts) for r in[2.5+(i%3)*.7 if not lo else 6.5])) if nuts else ''
-    return plate(p)+G('Noodles',n)+eg+tf+cv+(G('Shrimp',prawn(108,92,-10,p,1.15 if not lo else 1.5),prawn(134,124,40,p,1.1 if not lo else 1.4)) if shrimp else '')+G('Bean sprouts',sp)+pn+G('Lime',lime(122,44,14,p,1.05 if not lo else 1.35))
+    if 'fewer' in PORTION:n=T(17,18,0,n,.85)
+    pr=[prawn(108,92,-10,p,1.15 if not lo else 1.5),prawn(134,124,40,p,1.1 if not lo else 1.4)]+([prawn(146,86,70,p,1.05),prawn(100,130,-40,p,1.05)] if 'more' in PORTION else [])
+    return plate(p)+G('Noodles',n)+eg+tf+cv+(G('Shrimp',*pr) if shrimp else '')+G('Bean sprouts',sp)+pn+G('Lime',lime(122,44,14,p,1.05 if not lo else 1.35))
 def R_(i,a,b):return random.Random(i*7+1).uniform(a,b)
 def chicken(p,lo):
     "half a leg quarter, flattened, grilled and chopped across: it still reads as a chicken leg"

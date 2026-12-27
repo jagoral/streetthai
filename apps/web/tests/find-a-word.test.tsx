@@ -4,7 +4,7 @@ import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { beforeEach, expect, onTestFinished, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { foodLikesKey } from "../src/features/food/food-likes.ts";
+import { foodMemoryKey } from "../src/features/food/food-memory.ts";
 import { notEverything } from "../src/features/food/dish-words.ts";
 import { placesKey } from "../src/features/topics/places.ts";
 import { WordField } from "../src/features/words/word-field.tsx";
@@ -228,14 +228,14 @@ test.each([
 ])(
   "for this visit the search for %s wins over the remembered taste, and does not change it",
   async (searched, name, pressed) => {
-    const local = new Map([[foodLikesKey, "not-spicy chicken"]]);
+    const local = new Map([[foodMemoryKey, "not-spicy less-oil"]]);
     const app = await open({ ...withPass, content: withDishes, local });
     await field().fill(searched);
     await page.getByRole("link", { name }).click();
     await expect.poll(app.address).toBe("/food");
     await expect.poll(pressedTastes).toEqual(pressed);
-    await expect.element(page.getByText(/^You like: chicken\./)).toBeVisible();
-    expect(local.get(foodLikesKey)).toBe("not-spicy chicken");
+    await expect.element(page.getByText(/^In every dish you ask for less oil\./)).toBeVisible();
+    expect(local.get(foodMemoryKey)).toBe("not-spicy less-oil");
   },
 );
 

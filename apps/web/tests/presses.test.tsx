@@ -1,4 +1,4 @@
-import { createFoodLikes } from "../src/features/food/food-likes.ts";
+import { createFoodMemory } from "../src/features/food/food-memory.ts";
 import { mapStorage } from "./map-storage.ts";
 import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
 import { noPlaces } from "../src/features/topics/places.ts";
@@ -33,8 +33,8 @@ import { topicCatalog } from "./topic-library.ts";
 import { topicOfCards } from "./topic-page.tsx";
 import { unmixed } from "./random-from.ts";
 
-/** Nobody likes anything yet. */
-const likes = createFoodLikes(() => mapStorage());
+/** Nobody has chosen anything yet. */
+const food = createFoodMemory(() => mapStorage());
 
 const cleanups: (() => void)[] = [];
 
@@ -249,14 +249,14 @@ const screens: readonly Screen[] = [
   {
     name: "Food",
     path: "/food",
-    show: ({ memory }) => <FoodMenu dishes={dishes} likes={likes} memory={memory} />,
+    show: ({ memory }) => <FoodMenu dishes={dishes} food={food} memory={memory} />,
   },
   {
     name: "a dish",
     path: `/food/${dish.slug}`,
     show: ({ id, ...stage }) => (
       <DishDesktop
-        likes={likes}
+        food={food}
         dishes={dishes}
         dish={dishes.find(({ slug }) => slug === id) ?? dish}
         {...stage}

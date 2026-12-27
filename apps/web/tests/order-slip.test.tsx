@@ -4,6 +4,8 @@ import { expect, test } from "vitest";
 import { page, userEvent, type Locator } from "vitest/browser";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { notEverything } from "../src/features/food/dish-words.ts";
+import { changesWith } from "../src/features/food/more-of-meat.ts";
+import { createFoodMemory } from "../src/features/food/food-memory.ts";
 import { DishScreen } from "../src/features/food/dish-screen.tsx";
 import { repeatTimeOf } from "../src/features/sounds/sounds-run.ts";
 import { act } from "./build-up-harness.tsx";
@@ -26,6 +28,7 @@ import { packDish, todaysCatalog, todaysDish } from "./dish-content.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
+import { mapStorage } from "./map-storage.ts";
 import { shortOrdersOf } from "./short-orders.ts";
 import { boxOf, settle } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
@@ -625,7 +628,8 @@ test("the vendor reads the chosen meat and every extra in Thai", async () => {
   await page.getByRole("button", { name: "Show the vendor" }).click();
   const [, , crispy] = shortOrdersOf("pad-kra-pao")?.orders ?? [];
   const changes = await recorded.getOrderChanges("pad-kra-pao");
-  const lines = [crispy, ...changes].map((line) => line?.lines.male.thai);
+  const asked = changesWith(changes, "crispy-pork");
+  const lines = [crispy, ...asked].map((line) => line?.lines.male.thai);
   const vendor = page.getByRole("dialog");
   await expect.element(vendor).toBeVisible();
   const shown = [...vendor.element().querySelectorAll('[lang="th"]')].map((row) => row.textContent);
@@ -802,6 +806,7 @@ function yourTurn() {
 function mountSlip(dish: Dish, motion?: FakeRideMotion, short?: ShortOrders) {
   const audio = new FakeAudioPlayer();
   const slower = createSlowerStore();
+  const food = createFoodMemory(() => mapStorage());
   mountScreen(function OpenDish() {
     const [voice, setVoice] = useState<"male" | "female">("male");
     useEffect(() => {
@@ -810,6 +815,7 @@ function mountSlip(dish: Dish, motion?: FakeRideMotion, short?: ShortOrders) {
     return (
       <DishScreen
         dish={dish}
+        food={food}
         changes={dish.slug === "som-tam" ? extras : []}
         audio={audio}
         slower={slower}

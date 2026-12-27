@@ -33,12 +33,12 @@ export function InEveryDish({ dish, said, store, pressed, onPress }: InEveryDish
   return (
     <div
       data-slot="in-every-dish"
-      className="flex min-h-8 flex-wrap items-center justify-center gap-x-4 px-4 pt-1 text-center text-ui-md text-pretty text-[#112d4e] tall:min-h-9"
+      className="flex min-h-8 flex-wrap items-center justify-center gap-x-4 px-4 pt-1 text-center text-ui-md text-pretty text-[#112d4e]"
     >
       {offered.map((id) => (
         <label
           key={id}
-          className="added-word relative flex min-h-8 cursor-pointer items-center gap-2 font-medium before:absolute before:-inset-1.5"
+          className="added-word relative flex min-h-8 cursor-pointer items-center gap-2 font-medium before:absolute before:inset-x-0 before:-inset-y-1.5"
         >
           <input
             type="checkbox"

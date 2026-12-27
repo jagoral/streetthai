@@ -20,9 +20,11 @@ import {
   startedKey,
 } from "../src/db/learner-voice-store.ts";
 import type { DbConnection } from "../src/db/use-street-thai-db.ts";
+import { createFoodMemory } from "../src/features/food/food-memory.ts";
 import { DishScreen } from "../src/features/food/dish-screen.tsx";
 import { useLearnerVoiceChoice } from "../src/features/learner/use-learner-voice.ts";
 import globalCss from "../src/styles.css?inline";
+import { mapStorage } from "./map-storage.ts";
 import { packDish } from "./dish-content.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { PhraseCardPage } from "./phrase-card-page.tsx";
@@ -148,9 +150,19 @@ function PhraseOf({ connection }: PageProps) {
   );
 }
 
+const food = createFoodMemory(() => mapStorage());
+
 function DishOf({ connection }: PageProps) {
   const { voice } = useLearnerVoiceChoice(connection);
-  return <DishScreen dish={packDish("pad-thai")} audio={audio} slower={slower} voice={voice} />;
+  return (
+    <DishScreen
+      food={food}
+      dish={packDish("pad-thai")}
+      audio={audio}
+      slower={slower}
+      voice={voice}
+    />
+  );
 }
 
 const audio = new FakeAudioPlayer();

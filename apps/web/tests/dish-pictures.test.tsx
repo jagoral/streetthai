@@ -1,4 +1,4 @@
-import { createFoodLikes } from "../src/features/food/food-likes.ts";
+import { createFoodMemory } from "../src/features/food/food-memory.ts";
 import { mapStorage } from "./map-storage.ts";
 import type { Dish } from "@streetthai/content";
 import { expect, test } from "vitest";
@@ -11,8 +11,8 @@ import { channelsOf, paintedAt, shownUse } from "./painted-picture.ts";
 import { boxOf, expectNoHorizontalOverflow, settle } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
 
-/** Nobody likes anything yet. */
-const likes = createFoodLikes(() => mapStorage());
+/** Nobody has chosen anything yet. */
+const food = createFoodMemory(() => mapStorage());
 
 useRidePage([390, 844]);
 
@@ -84,7 +84,7 @@ test("with very large text the dishes stand one under the other", async () => {
 async function open(dishes: readonly Dish[]) {
   const memory = createStageMemory();
   mountScreen(() => (
-    <FoodMenu dishes={dishes} likes={likes} connection={undefined} memory={memory} />
+    <FoodMenu dishes={dishes} food={food} connection={undefined} memory={memory} />
   ));
   await expect.element(page.getByRole("list")).toBeVisible();
 }

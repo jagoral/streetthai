@@ -2,6 +2,7 @@ import type { OrderChange } from "@streetthai/content";
 import { dishLinesOf } from "@streetthai/content/order-lines";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { changesWith } from "../src/features/food/more-of-meat.ts";
 import { notEverything } from "../src/features/food/dish-words.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { changesOf, packDish, todaysCatalog } from "./dish-content.ts";
@@ -257,10 +258,12 @@ test("taking one change back leaves the other in the order", async () => {
   await expect.poll(added).toBe("fried egg");
 });
 
-test("no dish offers more extras than stand beside each other under its plate", () => {
+test("no dish offers more than five wishes, which stand in two rows under its plate on a phone", () => {
   expect(
-    Math.max(...frozenPack.dishes.map(({ slug }) => changesOf(slug).length)),
-  ).toBeLessThanOrEqual(2);
+    Math.max(
+      ...frozenPack.dishes.map(({ slug }) => changesWith(changesOf(slug), undefined).length),
+    ),
+  ).toBeLessThanOrEqual(5);
 });
 
 test.each(sizes)(

@@ -17,7 +17,7 @@ export function AddToOrder({ changes, chosen, onToggle }: AddToOrderProps) {
       role="group"
       aria-label="Change your order"
       onKeyDown={moveWithArrows}
-      className="flex w-full flex-wrap justify-center gap-x-1.5 gap-y-2 px-2 pt-3 max-[374px]:px-1 compact:pt-2 short:pt-1.5"
+      className="flex w-full flex-wrap justify-center gap-x-1.5 gap-y-1.5 px-2 pt-2.5 max-[374px]:px-1 compact:pt-2 short:pt-1.5"
     >
       {changes.map((change) => {
         const isOn = chosen.includes(change);

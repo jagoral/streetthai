@@ -1,18 +1,22 @@
-import { dishTastes, orderChanges, type Dish, type OrderChangeId } from "@streetthai/content";
-import { dishMeats, type DishMeat } from "@streetthai/content/dish-orders";
+import {
+  dishTastes,
+  moreOfMeat,
+  orderChanges,
+  type Dish,
+  type OrderChangeId,
+} from "@streetthai/content";
+import type { DishMeat } from "@streetthai/content/dish-orders";
 import { useSyncExternalStore } from "react";
 import type { SettingStorage } from "../../lib/device-switch.ts";
-import { hasLine } from "./lighter.ts";
 import { tasteChoices, type TasteChoice } from "./taste-choice.ts";
 import type { OrderedPlate } from "./use-dish-order.ts";
 
 /**
  * What a Learner can ask for in every dish that has the line. None of them says that something is not in the food:
- * asked for everywhere, "no sugar" or "no skin" would sound like a diet, or like an answer to an allergy.
+ * asked for everywhere, "no chili" or "no skin" would sound like a diet, or like an answer to an allergy.
  */
 export const everywhereWishes = [
   "less-spicy",
-  "no-chili",
   "less-oil",
   "more-vegetables",
   "less-rice",
@@ -111,6 +115,10 @@ export function afterEverywhere(memory: FoodMemory, id: OrderChangeId, slug: str
   );
 }
 
+function hasLine(slug: string, id: OrderChangeId): boolean {
+  return dishTastes[slug]?.changes.includes(id) === true;
+}
+
 /** Whether `id` says something else about the chili than an order does. */
 function clashes(id: OrderChangeId, chosen: readonly OrderChangeId[]): boolean {
   const other = insteadOf.get(id);
@@ -129,10 +137,8 @@ export function missingHere(
 ): readonly string[] {
   const taste = dishTastes[slug];
   if (taste === undefined) return [];
-  const isHot = taste.heat !== "not-spicy";
   const isExpected: Partial<Record<OrderChangeId, boolean>> = {
-    "less-spicy": isHot,
-    "no-chili": isHot,
+    "less-spicy": taste.heat !== "not-spicy",
     "less-oil": taste.words.some((word) => word.includes("fried")),
     "more-vegetables": kind === "noodles",
     "fewer-noodles": kind === "noodles",
@@ -172,11 +178,14 @@ export const insteadOf: ReadonlyMap<OrderChangeId, OrderChangeId> = new Map([
   ["no-chili", "less-spicy"],
 ]);
 
+/** The meats that somebody can choose. Each of them has a "more". */
+const chosenMeats = Object.keys(moreOfMeat).filter(
+  (id): id is keyof typeof moreOfMeat => id in moreOfMeat,
+);
 const usualMeat: DishMeat = "minced-pork";
 
 function everywherePlate(slug: string, everywhere: readonly OrderChangeId[]): OrderedPlate {
-  const chosen = everywhere.filter((id) => hasLine(slug, id));
-  return { chosen: chosen.filter((id) => id !== "less-spicy" || !chosen.includes("no-chili")) };
+  return { chosen: everywhere.filter((id) => hasLine(slug, id)) };
 }
 
 function namesOf({ tastes, everywhere, orders }: FoodMemory): readonly string[] {
@@ -193,7 +202,7 @@ function memoryOf(names: readonly string[]): FoodMemory {
     const [slug = "", order] = name.split(":");
     if (order === undefined || dishTastes[slug] === undefined) return [];
     const asked = order.split(",");
-    const meat = dishMeats.find((id) => asked.includes(id));
+    const meat = chosenMeats.find((id) => asked.includes(id));
     const chosen = asked.flatMap((id) => wishIds.find((wish) => wish === id) ?? []);
     return [[slug, { chosen, ...(meat !== undefined && { meat }) }] as const];
   });

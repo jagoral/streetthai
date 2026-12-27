@@ -2,8 +2,9 @@ import type { Dish, OrderChangeId } from "@streetthai/content";
 import type { DishMeat } from "@streetthai/content/dish-orders";
 import { cn } from "../../lib/utils.ts";
 import { DishPlate, EmptyPlate } from "./dish-plate.tsx";
-import { isMoreMeat } from "./lighter.ts";
-import { livingPlateFiles, meatPlateFiles } from "./pictures/files.ts";
+import { isMoreMeat } from "./more-of-meat.ts";
+import { livingPlateFiles, meatPlateFiles, portionPlateFiles } from "./pictures/files.ts";
+import type { OrderedPlate } from "./use-dish-order.ts";
 
 export interface LivingPlateProps {
   readonly dish: Dish;
@@ -14,15 +15,12 @@ export interface LivingPlateProps {
 }
 
 /**
- * The plate as it is ordered, with the meat that was chosen. An egg comes only when somebody asks for one. With less spicy one
+ * The plate as it is ordered, with the meat that was chosen, less rice or fewer noodles, and more of the meat. An egg comes only when somebody asks for one. With less spicy one
  * chili stays, and with no chili every loose slice leaves. Nothing else that belongs to the dish ever leaves
  * the plate. A dish without a drawing in layers shows its picture.
  */
 export function LivingPlate({ dish, chosen, meat, className }: LivingPlateProps) {
-  const file =
-    sketchPlate(dish.slug, chosen, meat) ??
-    meatPlateFiles[dish.slug]?.[meat ?? ""] ??
-    livingPlateFiles[dish.slug];
+  const file = plateFile(dish.slug, { chosen, meat });
   if (file === undefined) return <DishPlate dish={dish} className={cn(className)} />;
   const asksFor = (...ids: readonly OrderChangeId[]) => chosen.some((id) => ids.includes(id));
   return (
@@ -64,25 +62,20 @@ export function hasPlateWith(slug: string, meat: DishMeat): boolean {
   return meatPlateFiles[slug]?.[meat] !== undefined;
 }
 
-const sketches = import.meta.glob<string>("./pictures/sketch/*.svg", {
-  query: "?url&no-inline",
-  import: "default",
-  eager: true,
-});
-
-function sketchPlate(
-  slug: string,
-  chosen: readonly OrderChangeId[],
-  meat = "minced-pork",
-): string | undefined {
-  if (slug !== "pad-kra-pao" && slug !== "pad-thai") return undefined;
-  const on = [
-    ...(chosen.includes("fewer-noodles") ? ["fewer"] : []),
+/** The file of the plate with this order, or `undefined` where the plate of the dish does not follow it. */
+function plateFile(slug: string, { chosen, meat }: OrderedPlate): string | undefined {
+  const meats = meatPlateFiles[slug] ?? {};
+  const other = meat === undefined || meats[meat] === undefined ? [] : [meat];
+  const portions = [
     ...(chosen.includes("less-rice") ? ["less-rice"] : []),
+    ...(chosen.includes("fewer-noodles") ? ["fewer"] : []),
     ...(chosen.some(isMoreMeat) ? ["more"] : []),
   ];
-  const parts = [slug, ...(slug === "pad-kra-pao" ? [meat] : []), ...on];
-  return sketches[`./pictures/sketch/${parts.join("-")}.svg`];
+  return (
+    portionPlateFiles[slug]?.[[...other, ...portions].join(" ")] ??
+    meats[other[0] ?? ""] ??
+    livingPlateFiles[slug]
+  );
 }
 
 const withEgg: ReadonlySet<string> = new Set(["pad-kra-pao"]);

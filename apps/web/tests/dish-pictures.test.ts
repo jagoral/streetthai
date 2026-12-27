@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { createContentCatalog } from "@streetthai/content";
+import { createContentCatalog, dishTastes } from "@streetthai/content";
 import { dishOrders } from "@streetthai/content/dish-orders";
 import { committedLibrary } from "@streetthai/content/committed";
 import { describe, expect, test } from "vitest";
@@ -19,6 +19,11 @@ const pictures = files
 const plates = files
   .filter((name) => name.endsWith(layersEnd))
   .map((name) => ({ slug: name.replace(layersEnd, ""), svg: read(name) }));
+
+/** What a plate with other portions has in its name, after the dish and its meat. */
+const portions = /-(?:less-rice|fewer|more|less-rice-more|fewer-more)$/;
+/** Pad thai has no loose chili, so its plate has only one layer. */
+const withChili = plates.filter(({ slug }) => !slug.startsWith("pad-thai"));
 
 const css = readFileSync(join(directory, "colours.css"), "utf8");
 const index = readFileSync(join(directory, "files.ts"), "utf8");
@@ -46,16 +51,40 @@ test("each plate with another meat is one that somebody can order", () => {
       },
     ]) => others.flatMap(({ choice }) => (choice === undefined ? [] : [`${slug}-${choice.meat}`])),
   );
-  const withMeat = plates.map(({ slug }) => slug).filter((slug) => !usual.has(slug));
+  const withMeat = plates
+    .map(({ slug }) => slug.replace(portions, ""))
+    .filter((slug) => !usual.has(slug));
   expect(withMeat.length).toBeGreaterThan(0);
   expect(withMeat.filter((slug) => !orders.includes(slug))).toEqual([]);
 });
+
+test("a plate changes only the portions that the dish can be asked for", () => {
+  const asked = plates.filter(({ slug }) => portions.test(slug)).map(({ slug }) => slug);
+  expect(asked).toHaveLength(18);
+  const wrong = asked.filter((slug) => {
+    const { changes } = dishTastes[slug.startsWith("pad-thai") ? "pad-thai" : "pad-kra-pao"] ?? {};
+    return (
+      (slug.includes("less-rice") && changes?.includes("less-rice") !== true) ||
+      (slug.includes("fewer") && changes?.includes("fewer-noodles") !== true)
+    );
+  });
+  expect(wrong).toEqual([]);
+});
+
+test.each(plates.filter(({ slug }) => portions.test(slug)))(
+  "the food of the plate of $slug is still all there",
+  ({ slug, svg }) => {
+    const whole = plates.find((plate) => plate.slug === slug.replace(portions, ""));
+    expect(coloursOf(svg)).toEqual(coloursOf(whole?.svg ?? ""));
+  },
+);
 
 describe.each([...pictures, ...plates])("the picture of $slug", ({ svg }) => {
   test("holds the large and the small drawing and nothing that needs another file", () => {
     const ids = [...svg.matchAll(/ id="([^"]*)"/g)].map(([, id]) => id);
     expect([
       ["large", "small"],
+      ["always"],
       ["always", "last-chili", "more-chili"],
       ["always", "last-chili", "more-chili", "fried-egg"],
     ]).toContainEqual(ids);
@@ -73,10 +102,13 @@ describe.each([...pictures, ...plates])("the picture of $slug", ({ svg }) => {
   });
 });
 
-test.each(plates)(
+test.each(withChili)(
   "the plate of $slug holds the food of its picture, one chili for less spicy and none for no chili",
   ({ slug, svg }) => {
-    const large = drawingOf(pictures.find((picture) => picture.slug === slug)?.svg ?? "", "large");
+    const large = drawingOf(
+      pictures.find((picture) => picture.slug === slug.replace(portions, ""))?.svg ?? "",
+      "large",
+    );
     const [always = "", lastChili = "", moreChili = ""] = [
       "always",
       "last-chili",
@@ -100,6 +132,10 @@ function drawingOf(svg: string, id: string): string {
 
 function piecesOfChili(drawing: string): number {
   return drawing.split('fill="#ee3b2f"').length - 1;
+}
+
+function coloursOf(svg: string): readonly string[] {
+  return [...colourCounts(svg).keys()].toSorted();
 }
 
 function colourCounts(drawing: string): ReadonlyMap<string, number> {

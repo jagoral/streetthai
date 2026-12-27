@@ -30,11 +30,30 @@ import tomKhaGai from "./tom-kha-gai.svg?url&no-inline";
 import tomYumGoong from "./tom-yum-goong.svg?url&no-inline";
 import tomYumNoodles from "./tom-yum-noodles.svg?url&no-inline";
 import padKraPaoLayers from "./pad-kra-pao-layers.svg?url&no-inline";
+import padThaiLayers from "./pad-thai-layers.svg?url&no-inline";
 import somTamLayers from "./som-tam-layers.svg?url&no-inline";
 import padKraPaoBeefLayers from "./pad-kra-pao-beef-layers.svg?url&no-inline";
 import padKraPaoChickenLayers from "./pad-kra-pao-chicken-layers.svg?url&no-inline";
 import padKraPaoCrispyPorkLayers from "./pad-kra-pao-crispy-pork-layers.svg?url&no-inline";
 import padKraPaoShrimpLayers from "./pad-kra-pao-shrimp-layers.svg?url&no-inline";
+import padKraPaoBeefLessRiceLayers from "./pad-kra-pao-beef-less-rice-layers.svg?url&no-inline";
+import padKraPaoBeefLessRiceMoreLayers from "./pad-kra-pao-beef-less-rice-more-layers.svg?url&no-inline";
+import padKraPaoBeefMoreLayers from "./pad-kra-pao-beef-more-layers.svg?url&no-inline";
+import padKraPaoChickenLessRiceLayers from "./pad-kra-pao-chicken-less-rice-layers.svg?url&no-inline";
+import padKraPaoChickenLessRiceMoreLayers from "./pad-kra-pao-chicken-less-rice-more-layers.svg?url&no-inline";
+import padKraPaoChickenMoreLayers from "./pad-kra-pao-chicken-more-layers.svg?url&no-inline";
+import padKraPaoCrispyPorkLessRiceLayers from "./pad-kra-pao-crispy-pork-less-rice-layers.svg?url&no-inline";
+import padKraPaoCrispyPorkLessRiceMoreLayers from "./pad-kra-pao-crispy-pork-less-rice-more-layers.svg?url&no-inline";
+import padKraPaoCrispyPorkMoreLayers from "./pad-kra-pao-crispy-pork-more-layers.svg?url&no-inline";
+import padKraPaoLessRiceLayers from "./pad-kra-pao-less-rice-layers.svg?url&no-inline";
+import padKraPaoLessRiceMoreLayers from "./pad-kra-pao-less-rice-more-layers.svg?url&no-inline";
+import padKraPaoMoreLayers from "./pad-kra-pao-more-layers.svg?url&no-inline";
+import padKraPaoShrimpLessRiceLayers from "./pad-kra-pao-shrimp-less-rice-layers.svg?url&no-inline";
+import padKraPaoShrimpLessRiceMoreLayers from "./pad-kra-pao-shrimp-less-rice-more-layers.svg?url&no-inline";
+import padKraPaoShrimpMoreLayers from "./pad-kra-pao-shrimp-more-layers.svg?url&no-inline";
+import padThaiFewerLayers from "./pad-thai-fewer-layers.svg?url&no-inline";
+import padThaiFewerMoreLayers from "./pad-thai-fewer-more-layers.svg?url&no-inline";
+import padThaiMoreLayers from "./pad-thai-more-layers.svg?url&no-inline";
 
 export const dishPictureFiles: Readonly<Record<string, string>> = {
   "boat-noodles": boatNoodles,
@@ -71,6 +90,7 @@ export const dishPictureFiles: Readonly<Record<string, string>> = {
 
 export const livingPlateFiles: Readonly<Record<string, string>> = {
   "pad-kra-pao": padKraPaoLayers,
+  "pad-thai": padThaiLayers,
   "som-tam": somTamLayers,
 };
 
@@ -81,5 +101,31 @@ export const meatPlateFiles: Readonly<Record<string, Readonly<Record<string, str
     chicken: padKraPaoChickenLayers,
     "crispy-pork": padKraPaoCrispyPorkLayers,
     shrimp: padKraPaoShrimpLayers,
+  },
+};
+
+/** The plates of a dish with other portions, by its meat, when it is not the usual one, and the portions. */
+export const portionPlateFiles: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  "pad-kra-pao": {
+    "less-rice": padKraPaoLessRiceLayers,
+    more: padKraPaoMoreLayers,
+    "less-rice more": padKraPaoLessRiceMoreLayers,
+    "chicken less-rice": padKraPaoChickenLessRiceLayers,
+    "chicken more": padKraPaoChickenMoreLayers,
+    "chicken less-rice more": padKraPaoChickenLessRiceMoreLayers,
+    "crispy-pork less-rice": padKraPaoCrispyPorkLessRiceLayers,
+    "crispy-pork more": padKraPaoCrispyPorkMoreLayers,
+    "crispy-pork less-rice more": padKraPaoCrispyPorkLessRiceMoreLayers,
+    "beef less-rice": padKraPaoBeefLessRiceLayers,
+    "beef more": padKraPaoBeefMoreLayers,
+    "beef less-rice more": padKraPaoBeefLessRiceMoreLayers,
+    "shrimp less-rice": padKraPaoShrimpLessRiceLayers,
+    "shrimp more": padKraPaoShrimpMoreLayers,
+    "shrimp less-rice more": padKraPaoShrimpLessRiceMoreLayers,
+  },
+  "pad-thai": {
+    fewer: padThaiFewerLayers,
+    more: padThaiMoreLayers,
+    "fewer more": padThaiFewerMoreLayers,
   },
 };

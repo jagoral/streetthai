@@ -1,4 +1,5 @@
-import { createFoodLikes } from "../src/features/food/food-likes.ts";
+import { changesWith } from "../src/features/food/more-of-meat.ts";
+import { createFoodMemory } from "../src/features/food/food-memory.ts";
 import { mapStorage } from "./map-storage.ts";
 import {
   createContentCatalog,
@@ -290,9 +291,9 @@ test("without dishes the menu says so", async () => {
 test.each([
   [1024, 768, "the order alone", "every dish"],
   [1280, 660, "the order alone", "every dish"],
-  [1280, 720, "every extra", "the longest orders"],
-  [1440, 900, "every extra", "the longest orders"],
-  [1920, 1080, "every extra", "the longest orders"],
+  [1280, 720, "two wishes", "the longest orders"],
+  [1440, 900, "two wishes", "the longest orders"],
+  [1920, 1080, "two wishes", "the longest orders"],
 ])(
   "at %ix%i the menu fits the width, the slip always fits the window, and with %s so does the warning, for %s of the library",
   async (width, height, fitsWith, which) => {
@@ -319,13 +320,18 @@ test.each([
       expect(stage.scrollWidth, `${slug}`).toBeLessThanOrEqual(stage.clientWidth);
       expect(stage.scrollHeight, `${slug}`).toBeLessThanOrEqual(stage.clientHeight);
       expect(rowsOfWords(), `${slug}`).toBeLessThanOrEqual(width < 1280 ? 2 : 1);
-      for (const change of await library.getOrderChanges(slug)) {
-        await pressButton(extras.getByRole("button", { name: change.name }));
-        await expect.element(page.getByText(change.meaning)).toBeVisible();
+      const wishes = changesWith(await library.getOrderChanges(slug), undefined);
+      for (const { name: wish, meaning } of wishes.slice(0, 2)) {
+        await pressButton(extras.getByRole("button", { name: wish }));
+        await expect.element(page.getByText(meaning)).toBeVisible();
       }
-      const seen = fitsWith === "every extra" ? stage.scrollHeight : endOfSlip();
-      expect(seen, `${slug} with every extra`).toBeLessThanOrEqual(stage.clientHeight);
-      expect(stage.scrollWidth, `${slug} with every extra`).toBeLessThanOrEqual(stage.clientWidth);
+      const seen = fitsWith === "two wishes" ? stage.scrollHeight : endOfSlip();
+      expect(seen, `${slug} with two wishes`).toBeLessThanOrEqual(stage.clientHeight);
+      for (const { name: wish, meaning } of wishes.slice(2)) {
+        await pressButton(extras.getByRole("button", { name: wish }));
+        await expect.element(page.getByText(meaning)).toBeInViewport({ ratio: 1 });
+      }
+      expect(stage.scrollWidth, `${slug} with every wish`).toBeLessThanOrEqual(stage.clientWidth);
     }
   },
 );
@@ -368,7 +374,7 @@ interface MountedFood extends MountedRoutes {
 }
 
 function mount(initialPath: string, shown: readonly Dish[] = dishes): MountedFood {
-  const likes = createFoodLikes(() => mapStorage());
+  const food = createFoodMemory(() => mapStorage());
   const audio = new FakeAudioPlayer();
   const motion = new FakeRideMotion();
   const slower = createSlowerStore();
@@ -385,7 +391,7 @@ function mount(initialPath: string, shown: readonly Dish[] = dishes): MountedFoo
     if (dish === undefined) return null;
     return (
       <DishDesktop
-        likes={likes}
+        food={food}
         dishes={shown}
         dish={dish}
         changes={changes.get(dish.slug) ?? []}
@@ -403,7 +409,7 @@ function mount(initialPath: string, shown: readonly Dish[] = dishes): MountedFoo
     routes: [
       {
         path: "/food",
-        component: () => <FoodMenu dishes={shown} likes={likes} memory={memory} />,
+        component: () => <FoodMenu dishes={shown} food={food} memory={memory} />,
       },
       { path: "/food/$slug", component: OpenDish },
     ],

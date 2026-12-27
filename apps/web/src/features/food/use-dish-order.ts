@@ -17,7 +17,7 @@ import {
   useFoodMemory,
   type FoodMemoryStore,
 } from "./food-memory.ts";
-import { changesOf, isMoreMeat, moreOf } from "./lighter.ts";
+import { changesWith, moreInstead } from "./more-of-meat.ts";
 import { orderParts } from "./order-parts.ts";
 import { hasPlateWith } from "./living-plate.tsx";
 
@@ -102,7 +102,10 @@ export function useDishOrder(
     return other === slug ? offeredOf(plate, choices) : plate;
   };
   const plate = plateOf(slug);
-  const changes = changesOf(slug, plate.meat, usual);
+  const changes = changesWith(
+    usual,
+    choices.length === 0 ? undefined : (plate.meat ?? choices[0]?.choice?.meat),
+  );
   const [brought, setBrought] = useState<Brought>({ slug, names: [] });
   const isNew = (name: string) => brought.slug === slug && brought.names.includes(name);
   const put = (now: OrderedPlate, name: string | undefined) => {
@@ -132,16 +135,15 @@ export function useDishOrder(
     choice: choices.length === 0 ? undefined : ordered,
     choose({ choice, id }) {
       const meat = choice === choices[0]?.choice ? undefined : choice?.meat;
-      const more = moreOf(meat);
-      put({ chosen: plate.chosen.map((one) => (isMoreMeat(one) ? more : one)), meat }, id);
+      put({ chosen: moreInstead(plate.chosen, choice?.meat), meat }, id);
     },
     changes,
     chosen,
     toggle(id) {
       const isIn = plate.chosen.includes(id);
       const others = plate.chosen.filter((other) => other !== id && other !== insteadOf.get(id));
-      const chosen = isIn ? plate.chosen.filter((other) => other !== id) : [...others, id];
-      put({ ...plate, chosen }, isIn ? undefined : id);
+      const asked = isIn ? others : [...others, id];
+      put({ ...plate, chosen: asked }, isIn ? undefined : id);
     },
     lines: [order, ...chosen.map(({ lines }) => lines[voice])],
     lineNames,

@@ -82,7 +82,7 @@ export function DishDesktop({
 }: DishDesktopProps) {
   const said = useDishOrder({ dish, changes, short }, voice, food);
   const settled = useHydrated();
-  const [pressed, setPressed] = useState<{ slug: string; id: OrderChangeId }>();
+  const [pressed, setPressed] = useState<PressedWish>();
   const sound = useRef<OrderSound>(null);
   const back = dishWayBack(search);
   const navigate = useNavigate();
@@ -177,6 +177,12 @@ export function DishDesktop({
       <Order key={slug} dish={dish} said={said} sound={sound} voice={voice} {...rest} />
     </main>
   );
+}
+
+/** The wish that was pressed last, on the dish `slug`. */
+interface PressedWish {
+  readonly slug: string;
+  readonly id: OrderChangeId;
 }
 
 function linkTo({ slug }: Dish, search: DishSearch) {

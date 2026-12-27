@@ -1,10 +1,11 @@
-import type { ShortOrder, Voice } from "@streetthai/content";
+import type { OrderChange, ShortOrder, Voice } from "@streetthai/content";
 import { useEffect, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
+import { changeNote } from "./change-note.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import type { SlowerStore } from "../../audio/slower-store.ts";
 import { slowerThatPlays } from "../../components/slower-that-plays.ts";
@@ -12,7 +13,6 @@ import { StageSlower } from "../../stage/stage-controls.tsx";
 import { keepFocus } from "../../stage/stage-keys.ts";
 import { useStageWindow, type StageWindow } from "../../stage/stage-window.ts";
 import type { WordsBox } from "../../stage/stage-words.tsx";
-import { noteOf } from "./lighter.ts";
 import { LongerWay, LongerWayButton } from "./longer-way.tsx";
 import { MeatChoice } from "./meat-choice.tsx";
 import { OrderWords } from "./order-words.tsx";
@@ -190,11 +190,7 @@ export function OrderSlip({
                 }}
               />
             </div>
-            {index > 0 && noteOf(slug, chosen[index - 1]?.id) !== undefined && (
-              <p className="pt-1 pb-3 text-ui-md text-pretty text-muted-foreground">
-                {noteOf(slug, chosen[index - 1]?.id)}
-              </p>
-            )}
+            <ChangeNote slug={slug} change={chosen[index - 1]} />
             {index === 0 && isLonger && longer !== undefined && !isPhone && (
               <LongerWay
                 slug={slug}
@@ -220,6 +216,17 @@ function scrollBehavior(): ScrollBehavior {
 /** What Play says first, for somebody who cannot see its mark. */
 function newsOf(lines: readonly string[]): string | undefined {
   return lines.length === 0 ? undefined : `Says what is new first: ${lines.join(" ")}`;
+}
+
+interface ChangeNoteProps {
+  readonly slug: string;
+  readonly change: OrderChange | undefined;
+}
+
+function ChangeNote({ slug, change }: ChangeNoteProps) {
+  const note = change && changeNote(slug, change.id);
+  if (note === undefined) return null;
+  return <p className="pt-1 pb-3 text-ui-md text-pretty text-muted-foreground">{note}</p>;
 }
 
 interface LineNameProps {

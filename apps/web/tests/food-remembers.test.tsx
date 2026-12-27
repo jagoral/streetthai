@@ -1,0 +1,191 @@
+import { afterEach, expect, test } from "vitest";
+import { page } from "vitest/browser";
+import { notEverything } from "../src/features/food/dish-words.ts";
+import { mountApp, useAppPage } from "./app-harness.tsx";
+import { todaysCatalog } from "./dish-content.ts";
+import { frozenCatalog } from "./frozen-pack.ts";
+import { expectNoHorizontalOverflow, expectReadable, settle } from "./screen-checks.ts";
+import { shortOrdersOf } from "./short-orders.ts";
+import { resetZoom, zoomText } from "./zoom-text.ts";
+
+useAppPage("food-remembers-test", [390, 844]);
+
+afterEach(resetZoom);
+
+const content = {
+  ...frozenCatalog,
+  listDishes: todaysCatalog.listDishes,
+  getDish: todaysCatalog.getDish,
+  getOrderChanges: todaysCatalog.getOrderChanges,
+  getShortOrders: async (slug: string) => shortOrdersOf(slug),
+};
+
+test.each([
+  [390, 844],
+  [1280, 800],
+])(
+  "at %i x %i a wish is asked for in every dish only after a press on its tick, which also takes it back",
+  async (width, height) => {
+    await page.viewport(width, height);
+    const { audio } = await openDish("Pad kra pao");
+    await expect.element(page.getByText("Each button adds a Thai sentence.")).toBeVisible();
+    await wish("Less oil").click();
+    await expect.element(everyDish("less oil")).not.toBeChecked();
+    await everyDish("less oil").click();
+    await expect.element(everyDish("less oil")).toBeChecked();
+
+    await backToFood();
+    await expect
+      .element(page.getByText("In every dish you ask for less oil. Open a dish to change it."))
+      .toBeVisible();
+    expect(cardOf("khao-pad")).toContain("You ask for: less oil");
+    expect(cardOf("khao-man-gai")).not.toContain("You ask for");
+
+    await dish("Khao pad").click();
+    await expect.element(wish("Less oil")).toHaveAttribute("aria-pressed", "true");
+    await expect.element(page.getByRole("button", { name: /^Play: A bit less oil/ })).toBeVisible();
+    expect(document.querySelector('[data-slot="play-news"]')).toBeNull();
+    await everyDish("less oil").click();
+    await expect.element(everyDish("less oil")).not.toBeChecked();
+    await expect.element(wish("Less oil")).toHaveAttribute("aria-pressed", "true");
+    await backToFood();
+    expect(cardOf("pad-see-ew")).not.toContain("You ask for");
+    expect(audio.started).toEqual([]);
+  },
+);
+
+test("a dish keeps its order when the app loads again, and it is no news on Play", async () => {
+  const local = new Map<string, string>();
+  const first = await openDish("Pad kra pao", local);
+  await wish("Fried egg").click();
+  await wish("More meat").click();
+  await expect.poll(() => document.querySelector('[data-slot="play-news"]')).not.toBeNull();
+  await first.close();
+  await mountApp("/food/pad-kra-pao", { content, local });
+  for (const name of ["Fried egg", "More meat"])
+    await expect.element(wish(name)).toHaveAttribute("aria-pressed", "true");
+  await expect.element(wish("Less oil")).toHaveAttribute("aria-pressed", "false");
+  expect(document.querySelector('[data-slot="play-news"]')).toBeNull();
+});
+
+test("a dish without a sentence for it says that a wish for every dish is not in its order", async () => {
+  await openDish("Pad kra pao");
+  await wish("Less spicy").click();
+  await everyDish("less spicy").click();
+  await expect.element(everyDish("less spicy")).toBeChecked();
+  await wish("Less spicy").click();
+  await expect.element(page.getByText("Not in this order: less spicy.")).toBeVisible();
+  await backToFood();
+  await dish("Green curry").click();
+  await expect.element(page.getByText("Not in this order: less spicy.")).toBeVisible();
+  await expect.element(page.getByText(notEverything)).toBeInTheDocument();
+});
+
+test("a wish that would sound like a diet is not offered for every dish", async () => {
+  await openDish("Pad Thai");
+  await wish("No sugar").click();
+  await expect
+    .element(page.getByText(/^The sauce is usually mixed in advance/))
+    .toBeInTheDocument();
+  await expect.element(page.getByRole("checkbox")).not.toBeInTheDocument();
+});
+
+test("more of the meat follows the meat that is ordered, and says that it costs more", async () => {
+  await openDish("Pad kra pao");
+  await wish("More meat").click();
+  await expect
+    .element(page.getByRole("button", { name: "Play: More minced pork, please." }))
+    .toBeInTheDocument();
+  await expect.element(page.getByText("It costs a little more.")).toBeInTheDocument();
+  await page.getByRole("button", { name: "Change minced pork", exact: true }).click();
+  await page
+    .getByRole("list", { name: "Choose the meat" })
+    .getByRole("button", { name: /Chicken$/ })
+    .click();
+  await expect
+    .element(page.getByRole("button", { name: "Play: More chicken, please." }))
+    .toBeInTheDocument();
+  await expect.element(wish("More meat")).toHaveAttribute("aria-pressed", "true");
+});
+
+test("the taste buttons are left as they were pressed", async () => {
+  const local = new Map<string, string>();
+  const first = await mountApp("/food", { content, local });
+  await taste("Not spicy").click();
+  await expect.element(page.getByRole("heading", { name: "Not spicy: 17 dishes" })).toBeVisible();
+  await first.close();
+  await mountApp("/food", { content, local });
+  await expect.element(taste("Not spicy")).toHaveAttribute("aria-pressed", "true");
+  await expect.element(page.getByRole("heading", { name: "Not spicy: 17 dishes" })).toBeVisible();
+  await page.getByRole("button", { name: "Show all dishes" }).click();
+  await expect.element(taste("Not spicy")).toHaveAttribute("aria-pressed", "false");
+});
+
+test.each([
+  [320, 568, 1],
+  [390, 844, 2],
+  [1024, 768, 1],
+  [1280, 660, 1],
+])(
+  "at %i x %i and zoom %i the wishes, their tick and the new line fit",
+  async (width, height, zoom) => {
+    await page.viewport(width, height);
+    await openDish("Pad kra pao");
+    if (zoom > 1) await zoomText(zoom);
+    for (const name of ["Less oil", "More meat", "Less rice"]) await wish(name).click();
+    await expect.element(everyDish("less rice")).toBeInTheDocument();
+    const main = page.getByRole("main").element();
+    await settle(main);
+    const group = page.getByRole("group", { name: "Change your order" }).element();
+    expectNoHorizontalOverflow(group);
+    expectReadable(group);
+    for (const button of group.querySelectorAll("button"))
+      expect(button.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
+    expect(document.documentElement.scrollWidth).toBe(width);
+  },
+);
+
+test("on a laptop the line of a new wish comes into sight", async () => {
+  await page.viewport(1280, 720);
+  await openDish("Pad kra pao");
+  for (const name of ["Less oil", "More meat", "Less rice"]) await wish(name).click();
+  await expect
+    .element(page.getByRole("button", { name: "Play: A bit less rice, please." }))
+    .toBeInViewport({ ratio: 1 });
+});
+
+async function openDish(name: string, local?: Map<string, string>) {
+  const app = await mountApp("/food", { content, ...(local !== undefined && { local }) });
+  await dish(name).click();
+  await expect.element(page.getByRole("heading", { name, level: 1 })).toBeVisible();
+  return app;
+}
+
+async function backToFood(): Promise<void> {
+  await page.getByRole("link", { name: "Back to Food" }).click();
+  await expect.element(page.getByRole("heading", { name: "Food", level: 1 })).toBeVisible();
+}
+
+function dish(name: string) {
+  return page.getByRole("link", { name, exact: true });
+}
+
+function wish(name: string) {
+  return page
+    .getByRole("group", { name: "Change your order" })
+    .getByRole("button", { name, exact: true });
+}
+
+function everyDish(name: string) {
+  return page.getByRole("checkbox", { name: `Ask for ${name} in every dish` });
+}
+
+function taste(name: string) {
+  return page
+    .getByRole("group", { name: "Choose by taste" })
+    .getByRole("button", { name, exact: true });
+}
+
+function cardOf(slug: string): string {
+  return document.querySelector(`a[data-dish="${slug}"]`)?.textContent ?? "";
+}

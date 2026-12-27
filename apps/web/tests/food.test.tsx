@@ -1,4 +1,4 @@
-import { createFoodLikes } from "../src/features/food/food-likes.ts";
+import { createFoodMemory } from "../src/features/food/food-memory.ts";
 import { mapStorage } from "./map-storage.ts";
 import { voices, type Dish, type DishSentence, type Voice } from "@streetthai/content";
 import { designTokens } from "@streetthai/ui";
@@ -489,7 +489,7 @@ function mountFood(
   initialPath: string,
   { voice = "male" }: DishOptions = {},
 ): MountedDish {
-  const likes = createFoodLikes(() => mapStorage());
+  const food = createFoodMemory(() => mapStorage());
   const audio = new FakeAudioPlayer();
   const memory = createStageMemory();
   const slower = createSlowerStore();
@@ -498,7 +498,7 @@ function mountFood(
     routes: [
       {
         path: "/food",
-        component: () => <FoodMenu dishes={dishes} likes={likes} memory={memory} />,
+        component: () => <FoodMenu dishes={dishes} food={food} memory={memory} />,
       },
       {
         path: "/food/$slug",
@@ -506,7 +506,7 @@ function mountFood(
           const { slug } = useParams({ strict: false });
           const dish = dishes.find((candidate) => candidate.slug === slug);
           return dish === undefined ? null : (
-            <DishScreen dish={dish} audio={audio} slower={slower} voice={voice} />
+            <DishScreen dish={dish} food={food} audio={audio} slower={slower} voice={voice} />
           );
         },
       },

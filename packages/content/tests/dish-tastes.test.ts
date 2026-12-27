@@ -1,6 +1,14 @@
 import { expect, test } from "vitest";
 import { committedLibrary } from "../committed.ts";
-import { createContentCatalog, dishTastes, orderChanges, parseStudioPack } from "../index.ts";
+import { dishOrders } from "../dish-orders.ts";
+import {
+  createContentCatalog,
+  dishTastes,
+  moreOfMeat,
+  orderChanges,
+  parseStudioPack,
+  type DishTaste,
+} from "../index.ts";
 import { orderLinesOf } from "../order-lines.ts";
 
 const catalog = createContentCatalog("internal", committedLibrary);
@@ -116,9 +124,33 @@ test("a change stays out of the app until both voices have its sound", async () 
   }
 });
 
-test("a dish has at most two changes, and each only once", () => {
-  expect(slugsWhere(({ changes }) => changes.length > 2)).toEqual([]);
+test("a dish shows at most five changes, of which one asks for more of its meat, and has each only once", () => {
+  expect(slugsWhere((taste) => buttonsOf(taste) > 5)).toEqual([]);
   expect(slugsWhere(({ changes }) => new Set(changes).size < changes.length)).toEqual([]);
+});
+
+test("a dish asks for more only of a meat that it is ordered with", () => {
+  const wrong = tastes.flatMap(([slug, { changes }]) => {
+    const usual = dishOrders[slug]?.orders.flatMap(({ choice }) => choice?.meat ?? []) ?? [];
+    return Object.entries(moreOfMeat)
+      .filter(([meat, id]) => changes.includes(id) && !usual.some((one) => one === meat))
+      .map(([meat]) => `${slug} ${meat}`);
+  });
+  expect(wrong).toEqual([]);
+});
+
+test("a note on a change belongs to a change of the dish and never promises that something is not in it", () => {
+  const notes = tastes.flatMap(([slug, { changes, changeNotes = {} }]) =>
+    Object.entries(changeNotes).map(([id, note]) => ({
+      slug,
+      isAsked: changes.some((change) => change === id),
+      promises: /\b(free|without|safe|healthy)\b/iu.test(note),
+    })),
+  );
+  expect(notes).toEqual([
+    { slug: "pad-thai", isAsked: true, promises: false },
+    { slug: "som-tam", isAsked: true, promises: false },
+  ]);
 });
 
 test("a dish that is always hot can be asked for with less, or says why not", () => {
@@ -180,13 +212,22 @@ test("without the Pass a dish says these lines of a paid Topic and no others, an
   const open = new Set<string>(said.flat().map(({ id }) => id));
   const paidAndOpen = lines.filter(({ id, packId }) => open.has(id) && paid.has(packId));
   expect(paidAndOpen.map(({ id }) => id).toSorted()).toEqual([
+    "boiled-egg",
+    "chicken-breast",
+    "fewer-noodles",
     "fried-egg",
     "less-ice",
     "less-oil",
     "less-rice",
     "less-spicy",
+    "more-beef",
+    "more-chicken",
+    "more-crispy-pork",
+    "more-minced-pork",
+    "more-shrimp",
     "more-vegetables",
     "no-coriander",
+    "no-fat",
     "no-pepper",
     "no-skin",
     "no-sugar",
@@ -194,3 +235,11 @@ test("without the Pass a dish says these lines of a paid Topic and no others, an
   ]);
   expect([...loaded].filter((id) => paid.has(id))).toEqual([]);
 });
+
+const mores: ReadonlySet<string> = new Set(Object.values(moreOfMeat));
+
+/** How many buttons a dish has, of which one asks for more of the meat that is ordered. */
+function buttonsOf({ changes }: DishTaste): number {
+  const others = changes.filter((id) => !mores.has(id));
+  return others.length + Number(others.length < changes.length);
+}
