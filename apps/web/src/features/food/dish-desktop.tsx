@@ -159,7 +159,9 @@ export function DishDesktop({
             changes={said.changes}
             chosen={said.chosen}
             onToggle={(change) => {
-              setPressed({ slug, id: change.id });
+              const isOnSlipNow =
+                said.chosen.includes(change) && food.get().everywhere.includes(change.id);
+              setPressed(isOnSlipNow ? undefined : { slug, id: change.id });
               said.toggle(change.id);
               sound.current?.stop();
             }}
@@ -169,7 +171,9 @@ export function DishDesktop({
             said={said}
             store={food}
             pressed={pressed?.slug === slug ? pressed.id : undefined}
-            onPress={(id) => setPressed({ slug, id })}
+            onPress={(id) =>
+              setPressed(said.chosen.some((change) => change.id === id) ? { slug, id } : undefined)
+            }
           />
         </div>
         <SameKind dishes={dishes} dish={dish} plateOf={said.plateOf} search={search} />

@@ -257,7 +257,7 @@ export function OrderSlip({
           </li>
         ))}
       </ol>
-      {food !== undefined && <NotInThisOrder dish={dish} said={said} store={food} />}
+      {food !== undefined && <NotInThisOrder key={slug} dish={dish} said={said} store={food} />}
     </section>
   );
 }

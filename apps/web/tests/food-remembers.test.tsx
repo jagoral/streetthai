@@ -92,7 +92,7 @@ test("a dish says why a wish for every dish is not in its order", async () => {
   await everyDish("less spicy").click();
   await expect.element(everyDish("less spicy")).toBeChecked();
   await wish("Less spicy").click();
-  await expect.element(page.getByText("You turned off “Less spicy” for this dish.")).toBeVisible();
+  await expect.element(page.getByText("Less spicy in every other dish")).toBeVisible();
   await expect.element(everyDish("less spicy", "other ")).toBeChecked();
   await backToFood();
   await dish("Green curry").click();
@@ -145,7 +145,7 @@ test.each([
     await settle(page.getByRole("main").element());
     const before = wish("Less oil").element().getBoundingClientRect().top;
     await wish("Less oil").click();
-    await expect.element(slip.getByText("You turned off “Less oil” for this dish.")).toBeVisible();
+    await expect.element(slip.getByText("Less oil in every other dish")).toBeVisible();
     await settle(page.getByRole("main").element());
     expect(wish("Less oil").element().getBoundingClientRect().top).toBeCloseTo(before, 0);
   },
@@ -165,16 +165,37 @@ test("a wish that was chosen by hand stays when it is no longer asked for in eve
   expect(cardOf("pad-see-ew")).not.toContain("You ask for");
 });
 
-test("a wish that was turned off in one dish can be ended in every dish from there", async () => {
-  await openDish("Pad kra pao");
-  await wish("Less spicy").click();
-  await everyDish("less spicy").click();
-  await wish("Less spicy").click();
-  await everyDish("less spicy", "other ").click();
-  await expect.element(page.getByRole("checkbox")).not.toBeInTheDocument();
-  await backToFood();
-  expect(cardOf("som-tam")).not.toContain("You ask for");
-});
+test.each([
+  [390, 844],
+  [1280, 800],
+])(
+  "at %i x %i a wish that is off in one dish ends in the others from there, and its box stays to take that back",
+  async (width, height) => {
+    await page.viewport(width, height);
+    await openDish("Pad kra pao");
+    await wish("Less spicy").click();
+    await everyDish("less spicy").click();
+    await wish("Less spicy").click();
+    const others = everyDish("less spicy", "other ");
+    await others.click();
+    await expect.element(others).not.toBeChecked();
+    await expect.element(page.getByText("No longer in every dish.")).toBeVisible();
+    await expect.element(page.getByRole("checkbox")).toBeVisible();
+    await others.click();
+    await expect.element(others).toBeChecked();
+    await expect.element(wish("Less spicy")).toHaveAttribute("aria-pressed", "false");
+    await others.click();
+    await wish("Less spicy").click();
+    await expect.element(others).not.toBeInTheDocument();
+    await expect.element(everyDish("less spicy")).not.toBeChecked();
+    await wish("Less spicy").click();
+    await backToFood();
+    expect(cardOf("som-tam")).not.toContain("You ask for");
+    await dish("Pad kra pao").click();
+    await expect.element(wish("Less spicy")).toHaveAttribute("aria-pressed", "false");
+    await expect.element(page.getByRole("checkbox")).not.toBeInTheDocument();
+  },
+);
 
 test.each([
   [320, 568],

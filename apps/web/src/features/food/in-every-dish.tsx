@@ -1,5 +1,5 @@
 import { orderChanges, type Dish, type OrderChangeId } from "@streetthai/content";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { cn } from "../../lib/utils.ts";
 import {
   afterEverywhere,
@@ -87,11 +87,18 @@ export interface NotInThisOrderProps {
 
 /**
  * At the end of the slip: what somebody asks for in every dish, but not in this order, and why. A wish that
- * was turned off here keeps its tick box, so that it can be ended in every dish from here too.
+ * was turned off here keeps its tick box, so that it can be ended in every dish from here too. The box then stays
+ * empty until the Learner leaves the dish or asks for the wish here again, so that a press can be taken back.
  */
 export function NotInThisOrder({ dish, said, store }: NotInThisOrderProps) {
   const { without, turnedOff } = missingIn(dish, said, useFoodMemory(store));
-  if (without.length + turnedOff.length === 0) return null;
+  const [pressed, setPressed] = useState<readonly OrderChangeId[]>([]);
+  const isInOrder = (id: OrderChangeId) => said.chosen.some((change) => change.id === id);
+  if (pressed.some(isInOrder)) setPressed(pressed.filter((id) => !isInOrder(id)));
+  const offHere = everywhereWishes.filter(
+    (id) => turnedOff.includes(id) || (pressed.includes(id) && !isInOrder(id)),
+  );
+  if (without.length + offHere.length === 0) return null;
   return (
     <div
       data-slot="not-in-this-order"
@@ -100,11 +107,18 @@ export function NotInThisOrder({ dish, said, store }: NotInThisOrderProps) {
       {whyWithout(dish.slug, without).map((sentence) => (
         <p key={sentence}>{sentence}</p>
       ))}
-      {turnedOff.map((id) => (
-        <div key={id} className="flex flex-wrap items-center gap-x-3">
-          <p>{turnedOffHere(id)}</p>
-          <InEveryDishToo slug={dish.slug} id={id} store={store} isOffHere />
-        </div>
+      {offHere.map((id) => (
+        <EveryDishTick
+          key={id}
+          slug={dish.slug}
+          id={id}
+          store={store}
+          isOffHere
+          onPress={(one) => setPressed((last) => [...last.filter((other) => other !== one), one])}
+          className={cn(slipTickClassName, "-my-1 self-start pl-0")}
+        >
+          {orderChanges[id]} in every other dish
+        </EveryDishTick>
       ))}
     </div>
   );
@@ -114,21 +128,21 @@ export interface InEveryDishTooProps {
   readonly slug: string;
   readonly id: OrderChangeId;
   readonly store: FoodMemoryStore;
-  /** Whether the Learner turned the wish off in this dish, so that it counts for the others. */
-  readonly isOffHere?: boolean;
 }
 
 /** On the slip, beside a line that can be asked for in every dish: the tick box for it. */
-export function InEveryDishToo({ slug, id, store, isOffHere = false }: InEveryDishTooProps) {
+export function InEveryDishToo({ slug, id, store }: InEveryDishTooProps) {
   return (
     <EveryDishTick
       slug={slug}
       id={id}
       store={store}
-      isOffHere={isOffHere}
-      className="-my-2 ml-auto min-h-11 pr-0 [--tick-paper:var(--card)] text-ui-md text-card-foreground before:hidden max-[389px]:gap-1 max-[389px]:pl-0.5 max-[389px]:text-ui-sm"
+      className={cn(
+        slipTickClassName,
+        "-my-2 ml-auto pr-0 max-[389px]:gap-1 max-[389px]:pl-0.5 max-[389px]:text-ui-sm",
+      )}
     >
-      {isOffHere ? inOthers : "In every dish"}
+      In every dish
     </EveryDishTick>
   );
 }
@@ -230,11 +244,8 @@ function askedFor(wishes: readonly OrderChangeId[]): string {
   return `You ask for ${quoted(wishes)} in every dish.`;
 }
 
-function turnedOffHere(wish: OrderChangeId): string {
-  return `You turned off ${quoted([wish])} for this dish.`;
-}
-
-const inOthers = "In every other dish";
+const slipTickClassName =
+  "min-h-11 [--tick-paper:var(--card)] text-ui-md text-card-foreground before:hidden";
 
 function quoted(wishes: readonly OrderChangeId[]): string {
   return new Intl.ListFormat("en").format(wishes.map((id) => `“${orderChanges[id]}”`));
