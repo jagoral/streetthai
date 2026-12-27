@@ -341,7 +341,7 @@ export function HomeStage({
             ref={stage}
             className={cn(
               "flex w-full max-w-375 shrink-0 grow flex-col",
-              showsMeanings && hasMeanings ? "pb-5" : "pb-3",
+              showsMeanings && hasMeanings ? "pb-10" : "pb-3",
               hiddenForPlace,
             )}
           >

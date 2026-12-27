@@ -27,9 +27,9 @@ const windows = [
 
 /** The space that Home has for its words, measured on its page with every free phrase. */
 const homes = [
-  { name: "Home, 1024 x 768", width: 848, room: 271, largest: 130, largestInTwoRows: 46 },
-  { name: "Home, 1280 x 720", width: 1072, room: 226, largest: 122, largestInTwoRows: 46 },
-  { name: "Home, 1440 x 900", width: 1232, room: 386, largest: 153, largestInTwoRows: 60 },
+  { name: "Home, 1024 x 768", width: 848, room: 251, largest: 130, largestInTwoRows: 46 },
+  { name: "Home, 1280 x 720", width: 1072, room: 206, largest: 122, largestInTwoRows: 46 },
+  { name: "Home, 1440 x 900", width: 1232, room: 366, largest: 153, largestInTwoRows: 60 },
 ];
 
 /** The part of the empty space beside a stage that a drawn line may use, because its letters are only estimated. */
