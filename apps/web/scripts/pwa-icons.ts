@@ -212,16 +212,27 @@ function inSharePicture([x, y]: Point): Point {
   ];
 }
 
+/** The edges are kept by the rows that they cross, because most of them are far from the row that is drawn. */
 function polygonSpans(points: readonly Point[]): Layer["spans"] {
-  return (y) => {
-    const crossings: number[] = [];
-    let from = points.at(-1);
-    for (const to of points) {
-      if (from !== undefined && from[1] <= y !== to[1] <= y) {
-        crossings.push(from[0] + ((y - from[1]) / (to[1] - from[1])) * (to[0] - from[0]));
+  const edgesInRow = new Map<number, (readonly [from: Point, to: Point])[]>();
+  let from = points.at(-1);
+  for (const to of points) {
+    if (from !== undefined) {
+      const lastRow = Math.floor(Math.max(from[1], to[1]));
+      for (let row = Math.floor(Math.min(from[1], to[1])); row <= lastRow; row += 1) {
+        const edges = edgesInRow.get(row) ?? [];
+        edges.push([from, to]);
+        edgesInRow.set(row, edges);
       }
-      from = to;
     }
+    from = to;
+  }
+  return (y) => {
+    const crossings = (edgesInRow.get(Math.floor(y)) ?? []).flatMap(([start, end]) =>
+      start[1] <= y !== end[1] <= y
+        ? [start[0] + ((y - start[1]) / (end[1] - start[1])) * (end[0] - start[0])]
+        : [],
+    );
     crossings.sort((first, second) => first - second);
     return crossings.flatMap((start, index) =>
       index % 2 === 0 ? [[start, crossings[index + 1] ?? start] as const] : [],

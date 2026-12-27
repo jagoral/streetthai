@@ -203,7 +203,10 @@ function questionFor({
   const others = shuffled(
     pool.filter(({ phraseId }) => phraseId !== phrase.id),
     random,
-  ).toSorted((one, other) => fitness(other) - fitness(one));
+  )
+    .map((other) => ({ other, fits: fitness(other) }))
+    .toSorted((one, next) => next.fits - one.fits)
+    .map(({ other }) => other);
   const choices = [answer];
   for (const other of [...answers, ...others]) {
     if (choices.length === choiceCount) break;

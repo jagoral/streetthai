@@ -29,9 +29,9 @@ export function matchText(text: string): Matching | undefined {
   const forms = formsOf(wanted);
   const named = [...forms, ...others.flatMap(withPlurals)];
   const inFull = wanted.includes(" ") ? wordsOf(text).join(" ") : undefined;
-  const begins = [wanted, ...others].map((part) => ` ${part}`);
-  const wholes = forms.filter((form) => !form.startsWith(wanted)).map(asWhole);
-  const names = named.map(asWhole);
+  const begins = leastOf([wanted, ...others].map((part) => ` ${part}`));
+  const wholes = leastOf(forms.filter((form) => !form.startsWith(wanted)).map(asWhole));
+  const names = leastOf(named.map(asWhole));
   const fits = (english: string) => {
     const said = spaced(english);
     return (
@@ -80,10 +80,12 @@ export function matchWords(text: string): Matching | undefined {
   const refused = new Set(
     hasMeaning && looked.includes(no) && behind.length === 0 ? looked : behind,
   );
-  const partsFor = remembered((word) => [
-    ...[...formsOf(word), ...otherWordsFor(word).flatMap(withPlurals)].map(asWhole),
-    ...(word === last && word.length > 2 ? [` ${word}`] : []),
-  ]);
+  const partsFor = remembered((word) =>
+    leastOf([
+      ...[...formsOf(word), ...otherWordsFor(word).flatMap(withPlurals)].map(asWhole),
+      ...(word === last && word.length > 2 ? [` ${word}`] : []),
+    ]),
+  );
   const fits = (english: string, extra: readonly string[] = []) => {
     if (extra.includes(whole)) return true;
     const pieces = looked.length > 1 ? extra : extra.filter((part) => !part.includes(" "));
@@ -207,6 +209,12 @@ export const smallWords: ReadonlySet<string> = new Set(
 /** Whether a text with a space at both ends has one of `parts`, which begin with a space too. */
 function hasOne(said: string, parts: readonly string[]): boolean {
   return parts.some((part) => said.includes(part));
+}
+
+/** `parts` without those that hold another one, because a text with the longer part has the shorter one too. */
+function leastOf(parts: readonly string[]): readonly string[] {
+  const single = [...new Set(parts)];
+  return single.filter((part) => !single.some((other) => other !== part && part.includes(other)));
 }
 
 function asWhole(word: string): string {
