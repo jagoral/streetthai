@@ -64,8 +64,8 @@ export interface ToneSyllablesProps {
   /** What the line belongs to, by which it travels to the next screen (`tuneOf`). */
   tune?: string | undefined;
   /**
-   * The meaning of each word, under the middle of its strokes, so that it belongs to all its syllables. One
-   * wider than its word starts where the word starts. It needs `fitted`, which knows their widths.
+   * The meaning of each word, under the middle of its strokes, so that it belongs to all its syllables. It needs
+   * `fitted`, which knows their widths.
    */
   meanings?: MeaningsUnder | undefined;
 }
@@ -81,12 +81,21 @@ export interface MeantRow {
 
 export interface MeaningsUnder {
   readonly texts: readonly string[];
-  /** The least width of each word in px, so that its meaning keeps its space to the next one. */
-  readonly widths: readonly (number | undefined)[];
+  /** Where each word and its meaning stand. */
+  readonly places: readonly MeaningPlace[];
   /** The row of each word. */
   readonly rows: readonly MeantRow[];
   /** The type of the texts. */
   readonly className: string;
+}
+
+export interface MeaningPlace {
+  /** The least width of the word in px, so that its meaning keeps its space to the next one. */
+  readonly minWidth?: number;
+  /** Where the meaning starts from the start of its word, in px. Without it, it stands under the middle. */
+  readonly left?: number;
+  /** The width of a meaning in two rows, in px. */
+  readonly width?: number;
 }
 
 export interface FittedPhrase {
@@ -156,6 +165,7 @@ export function ToneSyllables({
     >
       {phrase.map((word, wordIndex) => {
         const row = meanings?.rows.find(({ to }) => wordIndex < to);
+        const { minWidth, left, width } = meanings?.places[wordIndex] ?? {};
         return (
           <Fragment key={wordIndex}>
             {wordIndex > 0 &&
@@ -167,7 +177,7 @@ export function ToneSyllables({
               className={row && "relative"}
               style={
                 row && {
-                  minWidth: meanings?.widths[wordIndex],
+                  minWidth,
                   marginBottom: row.height - size.rowHeight,
                 }
               }
@@ -187,10 +197,12 @@ export function ToneSyllables({
                 <span
                   data-slot="word-meaning"
                   className={cn(
-                    "absolute inset-x-0 text-center font-interface font-normal whitespace-nowrap text-foreground",
+                    "absolute text-center font-interface font-normal text-foreground",
+                    left === undefined && "inset-x-0",
                     meanings?.className,
+                    width === undefined ? "whitespace-nowrap" : "leading-4.5 short:leading-4.5",
                   )}
-                  style={{ top: `calc(100% - ${size.rowHeight - row.meaningTop}px)` }}
+                  style={{ top: `calc(100% - ${size.rowHeight - row.meaningTop}px)`, left, width }}
                 >
                   {meanings?.texts[wordIndex]}
                 </span>
