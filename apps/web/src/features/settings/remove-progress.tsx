@@ -55,7 +55,7 @@ export function RemoveProgressRow({ leftProgress, device, className }: RemovePro
         title={`Remove progress from this ${device}?`}
         text={
           <>
-            {`The phrases that were opened and saved, the name, the country and the food choices are removed from this ${device}. ${sent === "all" ? allComesBack : someComesBack} ${unlessDeleted}`}
+            {`The phrases that were opened and saved are removed from this ${device}. The name, the country, the work and the last talk at the drinks stall are removed too, and do not come back. ${sent === "all" ? allComesBack : someComesBack} ${unlessDeleted}`}
             {sent !== "all" && (
               <strong className="mt-3 block font-medium text-foreground">
                 {sent === "some"

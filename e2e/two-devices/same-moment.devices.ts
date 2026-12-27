@@ -47,6 +47,24 @@ test("an account that was deleted takes no more progress, and its session is ove
   expect(await exchange(request, await signIn(request, email), [])).toEqual([]);
 });
 
+test("a deletion at the very same moment as an exchange leaves nothing behind", async ({
+  request,
+}) => {
+  const email = "deleted-meanwhile@example.com";
+  const token = await signIn(request, email);
+  await exchange(request, token, ["hello"]);
+
+  await request.get("/test/hold", { params: { email, until: 2 } });
+  const [response] = await Promise.all([
+    send(request, token, ["bye"]),
+    request.get("/test/delete-account", { params: { email } }),
+  ]);
+
+  expect([200, 401]).toContain(response.status());
+  expect((await send(request, token, ["bye"])).status()).toBe(401);
+  expect(await exchange(request, await signIn(request, email), [])).toEqual([]);
+});
+
 async function signIn(request: APIRequestContext, email: string): Promise<string> {
   const path = "/api/v1/auth";
   await request.post(`${path}/email-otp/send-verification-otp`, {

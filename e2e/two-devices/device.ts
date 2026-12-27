@@ -5,7 +5,7 @@ import {
   type Page,
   type Response,
 } from "@playwright/test";
-import { guardNetwork } from "../network-guard.ts";
+import { guardNetwork, type NetworkGuard } from "../network-guard.ts";
 
 /** The widths of a phone and of a laptop, which show two different layouts. */
 const sizes = {
@@ -18,6 +18,7 @@ export class Device {
   readonly page: Page;
   /** The bodies of all requests that this device sent to an account. */
   readonly sent: string[] = [];
+  static readonly #opened: { device: Device; guard: NetworkGuard }[] = [];
   readonly #context: BrowserContext;
   readonly #isPhone: boolean;
 
@@ -33,7 +34,7 @@ export class Device {
   /** A new device, on which somebody has pressed Start and chosen a polite word. */
   static async open(browser: Browser, size: keyof typeof sizes): Promise<Device> {
     const context = await browser.newContext({ viewport: sizes[size] });
-    await guardNetwork(context);
+    const guard = await guardNetwork(context);
     // PLATFORM: vite@8.3.8 loads the page anew, again and again, when its socket does not get through a proxy.
     await context.routeWebSocket(/.*/, () => {});
     await context.addInitScript(() => {
@@ -45,12 +46,16 @@ export class Device {
       });
     });
     const device = new Device(context, await context.newPage(), size === "phone");
+    Device.#opened.push({ device, guard });
     await device.start();
     return device;
   }
 
-  close(): Promise<void> {
-    return this.#context.close();
+  /** Closes all devices of a test. It throws when one of them asked an address outside this computer. */
+  static async closeAll(): Promise<void> {
+    const opened = Device.#opened.splice(0);
+    await Promise.all(opened.map(({ device }) => device.#context.close()));
+    for (const { guard } of opened) guard.assertNoBlockedRequests();
   }
 
   /** What Start and the choice of the polite word leave in the area that is the current one. */

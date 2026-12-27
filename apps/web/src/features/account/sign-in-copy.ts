@@ -24,7 +24,7 @@ export const accountCopy = {
     cannotRead:
       "This phone cannot read your saved phrases right now, so nothing is sent to your account. What you have saved stays on this phone. Close the app and open it again.",
     signOut:
-      "After you sign out, the app starts empty on this phone. A hidden copy can stay here for some time, but the app shows it to nobody else. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again.",
+      "After you sign out, the app starts empty on this phone. A hidden copy can stay here for some time, but the app shows it to nobody else. Your phrases, progress and pass come back when you sign in here again. You may have to enter your name, country, work and food choices again.",
     deletion:
       "When we delete your account, you also lose your saved phrases, your progress and your Thailand Pass. A copy of your progress can stay on phones and computers where you used the app. After the deletion, open Settings there and choose “Remove progress from this phone”, or delete the website data of StreetThai in the browser.",
   },
@@ -33,7 +33,7 @@ export const accountCopy = {
     cannotRead:
       "This device cannot read your saved phrases right now, so nothing is sent to your account. What you have saved stays on this device. Close the app and open it again.",
     signOut:
-      "After you sign out, the app starts empty on this device. A hidden copy can stay here for some time, but the app shows it to nobody else. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again.",
+      "After you sign out, the app starts empty on this device. A hidden copy can stay here for some time, but the app shows it to nobody else. Your phrases, progress and pass come back when you sign in here again. You may have to enter your name, country, work and food choices again.",
     deletion:
       "When we delete your account, you also lose your saved phrases, your progress and your Thailand Pass. A copy of your progress can stay on phones and computers where you used the app. After the deletion, open Settings there and choose “Remove progress from this device”, or delete the website data of StreetThai in the browser.",
   },
@@ -45,20 +45,22 @@ const keepsForYou =
 /** Somebody who shares a device must know this before they sign in. */
 const isAdded = {
   phone:
-    "What was learned on this phone without an account is added to yours. If somebody has signed out here before, the app asks you first.",
+    "What was learned on this phone before anybody signed in is added to your account. After a sign-out, the app asks you first.",
   device:
-    "What was learned on this device without an account is added to yours. If somebody has signed out here before, the app asks you first.",
+    "What was learned on this device before anybody signed in is added to your account. After a sign-out, the app asks you first.",
 } as const;
+
+const paidEmail = "Use the email you paid with.";
 
 /** What signing in says on a phone, by what the Learner wanted. */
 export const signInCopy: Record<SignInReason, SignInCopy> = {
   paywall: {
     title: "Sign in to continue",
-    description: passWorks.phone,
+    description: `${passWorks.phone} ${isAdded.phone}`,
   },
   restore: {
     title: "Sign in to your pass",
-    description: "Use the email you paid with.",
+    description: `${paidEmail} ${isAdded.phone}`,
   },
   settings: {
     title: "Sign in",
@@ -70,9 +72,12 @@ export const signInCopy: Record<SignInReason, SignInCopy> = {
 export const desktopSignInCopy: Record<SignInReason, SignInCopy> = {
   paywall: {
     title: signInCopy.paywall.title,
-    description: passWorks.device,
+    description: `${passWorks.device} ${isAdded.device}`,
   },
-  restore: signInCopy.restore,
+  restore: {
+    title: signInCopy.restore.title,
+    description: `${paidEmail} ${isAdded.device}`,
+  },
   settings: {
     title: signInCopy.settings.title,
     description: `${keepsForYou} ${isAdded.device}`,

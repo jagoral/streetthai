@@ -39,8 +39,8 @@ import { hasExchange, hasOwnedAreas } from "./lib/area-switch.ts";
 import {
   createArea,
   isLeftHere,
+  endForeignSession,
   followArea,
-  nameOwner,
   noteStorage,
   whileKept,
   type Area,
@@ -110,8 +110,9 @@ export function getRouter() {
   });
   let stayInArea: (() => void) | undefined;
   if (hasOwnedAreas && typeof window !== "undefined") {
-    if (nameOwner(area, session.read()?.learnerId)) session.write(null);
-    stayInArea = followArea(window, area, openDeviceStorage, loadAnew);
+    const keepToOwner = () => endForeignSession(area, session);
+    keepToOwner();
+    stayInArea = followArea(window, area, openDeviceStorage, loadAnew, keepToOwner);
     session.subscribe(holdArea(window, area, () => navigator.locks));
   }
   const clips = createKeptClips({

@@ -40,6 +40,7 @@ export async function exchangeAtMoments(options: ExchangeMomentsOptions): Promis
   let lookedAt = -Infinity;
   let faults = 0;
   let isRefused = false;
+  let isReturning = false;
   let learnerId = session.read()?.learnerId;
 
   async function run(wish: ExchangeWish): Promise<void> {
@@ -69,7 +70,9 @@ export async function exchangeAtMoments(options: ExchangeMomentsOptions): Promis
 
   surroundings.onSight((isInSight) => {
     if (!isInSight && mayRun(0)) void run({ onlyIfWaiting: true });
-    if (isInSight && mayRun(pauseBeforeReturn)) void run({ afterOthers: true });
+    if (!isInSight || isReturning || !mayRun(pauseBeforeReturn)) return;
+    isReturning = true;
+    void run({ afterOthers: true }).finally(() => (isReturning = false));
   });
   surroundings.onSignal(() => {
     if (mayRun()) void run({});

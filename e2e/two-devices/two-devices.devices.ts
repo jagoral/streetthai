@@ -1,6 +1,8 @@
 import { expect, test, type Browser } from "@playwright/test";
 import { Device } from "./device.ts";
 
+test.afterEach(() => Device.closeAll());
+
 /** Two devices that somebody signs in on. */
 const open = (browser: Browser) =>
   Promise.all([Device.open(browser, "phone"), Device.open(browser, "laptop")]);

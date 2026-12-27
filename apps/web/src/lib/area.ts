@@ -1,3 +1,4 @@
+import type { SessionStore } from "../billing/session-store.ts";
 import type { InTurn } from "./in-turn.ts";
 
 /** The part of `localStorage` that an area has for itself. */
@@ -181,6 +182,14 @@ export function nameOwner(area: Area, learnerId: string | undefined): boolean {
   }
 }
 
+/**
+ * Ends a session that is not the owner's. A tab from before the areas shares the session with the tabs of the first
+ * area, so somebody can sign in there while the area belongs to somebody else.
+ */
+export function endForeignSession(area: Area, session: Pick<SessionStore, "read" | "write">): void {
+  if (nameOwner(area, session.read()?.learnerId)) session.write(null);
+}
+
 /** Whether the progress here belongs to an account. When nobody is signed in then, its session has ended. */
 export function isLeftHere(area: Area): boolean {
   try {
@@ -203,16 +212,19 @@ export function whileKept(area: Pick<Area, "isLost">, inTurn: InTurn): InTurn {
  * Loads the app anew when another tab has made another area the current one, or when the storage was lost. It looks
  * when another tab writes, and when somebody comes back to this one, also with the browser's Back. Answers the look, for
  * each new page: WebKit gives up the load after a sign-out when somebody goes to another page in that moment.
+ * `whenHere` is called at each look that finds this tab in the current area.
  */
 export function followArea(
   tab: Pick<Window, "addEventListener">,
   area: Area,
   openAll: () => AreaStorage,
   loadAnew: () => void,
+  whenHere: () => void = () => {},
 ): () => void {
   const check = () => {
     try {
       if (area.isLost() || (openAll().getItem(areaKey) ?? "") !== area.prefix()) loadAnew();
+      else whenHere();
     } catch {
       return;
     }

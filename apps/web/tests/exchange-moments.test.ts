@@ -12,13 +12,20 @@ interface Listeners {
   arrive?: () => void;
 }
 
+interface Phone {
+  minutes: number;
+  waits: boolean;
+  /** Until it is over, no exchange gets an answer. */
+  stuck?: Promise<void>;
+}
+
 /** The app with a clock that stands. `waits` says whether something waits, and `results` what comes of the next ones. */
 async function start(signedIn = true) {
   const session = createSessionStore();
   if (signedIn) session.write(ann);
   const wishes: ExchangeWish[] = [];
   const results: ExchangeResult[] = [];
-  const phone = { minutes: 0, waits: false };
+  const phone: Phone = { minutes: 0, waits: false };
   const tell: Listeners = {};
   const looks: ExchangeWish[] = [];
   await exchangeAtMoments({
@@ -28,6 +35,7 @@ async function start(signedIn = true) {
       looks.push(wish);
       if (wish.onlyIfWaiting === true && !phone.waits) return "nothing";
       wishes.push(wish);
+      await phone.stuck;
       const result = results.shift() ?? "done";
       if (result === "done") phone.waits = false;
       return result;
@@ -178,4 +186,22 @@ test("a sign-in that succeeds after a refused request ends the stop", async () =
 
   app.phone.waits = true;
   expect(await app.leave()).toBe(4);
+});
+
+test("while one return waits for a tab that the browser has stopped, no other one queues behind it", async () => {
+  const app = await start();
+  const { promise, resolve } = Promise.withResolvers<void>();
+  app.phone.stuck = promise;
+  app.phone.minutes = 1;
+  expect(await app.comeBack()).toBe(2);
+  app.phone.minutes = 2;
+  expect(await app.comeBack()).toBe(2);
+
+  resolve();
+  await promise;
+  app.phone.minutes = 3;
+  await app.signalBack();
+  app.phone.minutes = 4;
+  expect(app.wishes.length).toBe(3);
+  expect(await app.comeBack()).toBe(4);
 });

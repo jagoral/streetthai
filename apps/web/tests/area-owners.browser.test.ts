@@ -12,6 +12,7 @@ import { signOut } from "../src/features/settings/account-screen.tsx";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import {
   createArea,
+  endForeignSession,
   followArea,
   leftFound,
   nameOwner,
@@ -23,7 +24,12 @@ import {
   unsureKey,
   whileKept,
 } from "../src/lib/area.ts";
-import { enterArea, partFromUnsure, removeLeftProgress } from "../src/lib/area-owners.ts";
+import {
+  enterArea,
+  leaveArea,
+  partFromUnsure,
+  removeLeftProgress,
+} from "../src/lib/area-owners.ts";
 import { inTurnAcrossTabs } from "../src/lib/in-turn.ts";
 import { holdArea } from "../src/sync/area-hold.ts";
 import {
@@ -908,4 +914,40 @@ test("a session that is not the owner's, as an old tab can leave it, has to end"
   expect(nameOwner(area, "id-of-ann")).toBe(false);
   expect(nameOwner(area, "id-of-ben")).toBe(true);
   expect(localStorage.getItem("streetthai.owner.v1")).toBe("id-of-ann");
+});
+
+test("Ben, who signed in through an old tab in the area of Ann, never gets that area", async () => {
+  const area = createArea(openAll);
+  nameOwner(area, "id-of-ann");
+  const inTurn = inTurnAcrossTabs("area-owners-test");
+  const browser = { area, openAll, inTurn, newName: () => "of-nobody", loadAnew: () => {} };
+
+  await leaveArea(browser, { learnerId: "id-of-ben" });
+
+  expect(localStorage.getItem("streetthai.owner.v1")).toBe("id-of-ann");
+  expect(localStorage.getItem("streetthai.area.v1")).toBe("area-of-nobody:");
+});
+
+test("an open tab notices a session that is not the owner's as soon as somebody comes back to it", () => {
+  const area = createArea(openAll);
+  const session = createBrowserSessionStore(area.openStorage);
+  nameOwner(area, "id-of-ann");
+  const heard = new EventTarget();
+  const tab = { addEventListener: heard.addEventListener.bind(heard) };
+  const loads: string[] = [];
+  followArea(
+    tab,
+    area,
+    openAll,
+    () => void loads.push("anew"),
+    () => endForeignSession(area, session),
+  );
+  session.write({ learnerId: "id-of-ann", email: "ann", token: "t" });
+  heard.dispatchEvent(new Event("focus"));
+  expect(session.read()?.learnerId).toBe("id-of-ann");
+
+  session.write({ learnerId: "id-of-ben", email: "ben", token: "t" });
+  heard.dispatchEvent(new Event("focus"));
+  expect(session.read()).toBeNull();
+  expect(loads).toEqual([]);
 });

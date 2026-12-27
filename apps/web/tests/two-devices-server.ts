@@ -14,6 +14,10 @@ const host = "127.0.0.1";
 const web = join(import.meta.dirname, "..");
 const { DATABASE_URL: url } = process.env;
 assert(url !== undefined, "DATABASE_URL must name a Postgres database that may be thrown away.");
+assert(
+  ["127.0.0.1", "localhost"].includes(new URL(url).hostname),
+  "DATABASE_URL must be on this computer: the tests write accounts into it and delete some.",
+);
 
 const db = drizzle({ connection: { url, max: 1 } });
 await migrate(db, { migrationsFolder: join(web, "drizzle") });
@@ -95,7 +99,7 @@ async function hold(email: string, until: number): Promise<Response> {
 async function waitingNow(): Promise<number> {
   const [row] = await sql`select count(*)::int as count from pg_stat_activity
     where datname = current_database() and wait_event_type = 'Lock'
-      and query like '%learner_progress%'`;
+      and (query like '%learner_progress%' or query like 'delete from "user"%')`;
   return row.count;
 }
 

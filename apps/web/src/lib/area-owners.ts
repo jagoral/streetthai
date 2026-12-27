@@ -87,7 +87,8 @@ export async function enterArea(
 /**
  * Makes a new, empty area the current one. What the owner of this one learned stays in theirs, and they find it
  * after the next sign-in. When the storage was lost, this tab no longer knows whose area it is in, and changes nothing:
- * the session is gone with the storage. The step is `SignOut` of the model.
+ * the session is gone with the storage. An owner stays the owner, whoever signs out: a tab from before the areas can
+ * leave the session of somebody else there. The step is `SignOut` of the model.
  */
 export function leaveArea(
   { area, openAll, inTurn, newName }: SharedBrowser,
@@ -97,7 +98,7 @@ export function leaveArea(
     if (area.isLost()) return;
     const all = openAll();
     const prefix = area.prefix();
-    all.setItem(prefix + ownerKey, learnerId);
+    if (all.getItem(prefix + ownerKey) === null) all.setItem(prefix + ownerKey, learnerId);
     if ((all.getItem(areaKey) ?? "") === prefix) all.setItem(areaKey, `area-${newName()}:`);
   });
 }

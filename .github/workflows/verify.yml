@@ -15,6 +15,11 @@ on:
       - apps/web/src/db/use-street-thai-db.ts
       - apps/web/src/lib/in-turn.ts
       - apps/web/src/router.tsx
+      - apps/web/src/routes/__root.tsx
+      - apps/web/src/routes/phrases.$id.tsx
+      - apps/web/src/routes/saved.tsx
+      - apps/web/src/routes/settings.account.tsx
+      - apps/web/src/routes/_tabs/settings.tsx
       - apps/web/drizzle/**
       - apps/web/src/billing/**
       - apps/web/src/features/account/**
@@ -51,6 +56,11 @@ on:
       - apps/web/src/db/use-street-thai-db.ts
       - apps/web/src/lib/in-turn.ts
       - apps/web/src/router.tsx
+      - apps/web/src/routes/__root.tsx
+      - apps/web/src/routes/phrases.$id.tsx
+      - apps/web/src/routes/saved.tsx
+      - apps/web/src/routes/settings.account.tsx
+      - apps/web/src/routes/_tabs/settings.tsx
       - apps/web/drizzle/**
       - apps/web/src/billing/**
       - apps/web/src/features/account/**
@@ -139,9 +149,17 @@ jobs:
       - run: bun run verify:sync
 
   verify-two-devices:
-    name: bun run verify:two-devices
+    name: bun run verify:two-devices (${{ matrix.browser }})
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: chromium
+            projects: --project=api --project=chromium
+          - browser: webkit
+            projects: --project=webkit
     services:
       postgres:
         image: postgres:18
@@ -166,5 +184,5 @@ jobs:
           key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
           restore-keys: bun-${{ runner.os }}-
       - run: bun install --frozen-lockfile
-      - run: bun x playwright install --with-deps --only-shell chromium webkit
-      - run: bun run verify:two-devices
+      - run: bun x playwright install --with-deps --only-shell ${{ matrix.browser }}
+      - run: bun run verify:two-devices ${{ matrix.projects }}

@@ -74,7 +74,7 @@
     "test:e2e": "playwright test",
     "verify:entitlements": "bun tools/tla/run-tlc.ts specs/tla/Entitlements.tla && vitest run --project verify entitlements.verify.test.ts",
     "verify:sync": "bun tools/tla/run-tlc.ts specs/tla/SavedNotes.tla && vitest run --project verify sync.verify.test.ts",
-    "verify:two-devices": "playwright test --config playwright.two-devices.config.ts",
+    "verify:two-devices": "turbo run build --filter=@streetthai/web && playwright test --config playwright.two-devices.config.ts",
     "verify:sync-models": "bun tools/tla/check-rules.ts specs/tla/SavedSync.tla && bun tools/tla/check-rules.ts specs/tla/AccountAreas.tla",
     "verify:sync-wide": "bun tools/tla/check-rules.ts specs/tla/SavedSync.tla --wide && bun tools/tla/check-rules.ts specs/tla/AccountAreas.tla --wide",
     "verify:g2p": "vitest run --project verify g2p.verify.test.ts",

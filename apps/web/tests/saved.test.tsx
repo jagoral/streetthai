@@ -564,7 +564,7 @@ test("with reduced motion the ink fades at once, without a ball, and a saved phr
 const save = page.getByRole("button", { name: "Save phrase", exact: true });
 const status = page.getByRole("status");
 const notice =
-  "Saved on this device only. Clearing your browser data removes them, and Safari can remove them after seven days without a visit. When you sign in, they are saved to your account too.";
+  "Saved on this device only. Clearing your browser data removes them, and Safari can remove them after seven days without a visit. When you sign in, you can have them in your account too.";
 
 function heading(name: string) {
   return page.getByRole("heading", { name, exact: true });
