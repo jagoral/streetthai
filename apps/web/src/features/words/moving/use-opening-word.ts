@@ -17,6 +17,8 @@ export interface OpeningWord {
   readonly open: () => void;
   /** Plays the word of an open row once more, or stops it. */
   readonly tap: () => void;
+  /** Lets the word stay silent when its voice has not come yet, because something else plays. */
+  readonly giveWay: () => void;
 }
 
 /**
@@ -59,14 +61,12 @@ export function useOpeningWord({
       setIsStarting(true);
     }
   }, [prepare, toggle, wait]);
-  const tap = () => {
-    if (!isStarting) toggle();
-    else {
-      setIsStarting(false);
-      stop();
-    }
+  const giveWay = () => {
+    if (!isStarting) return;
+    setIsStarting(false);
+    stop();
   };
-  return { isWaiting: isStarting, open, tap };
+  return { isWaiting: isStarting, open, tap: isStarting ? giveWay : toggle, giveWay };
 }
 
 /** The shortest time from the tap to the voice, in ms. The row takes `OPENING_MS` to open. */

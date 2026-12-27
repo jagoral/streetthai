@@ -3085,6 +3085,7 @@
               "have-sunscreen",
               "heat-it-up",
               "no-bag",
+              "can-i-pay-by-card",
               "pay-with-qr",
               "paid-already",
               "receipt-please"
@@ -3268,6 +3269,21 @@
             "They may reply: Sure, okay.",
             "They may reply: Would you like a receipt?",
             "From an earlier review: The owner asked for exactly this line: mâi ao tǔng, not want bag. Not mâi ráp tǔng. Keep both replies word for word. The tip, in exactly these words: Say it while your things are being scanned. Keep the polite word: mâi ao without it sounds blunt."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "can-i-pay-by-card",
+          "situation": "Paying and shopping, At the 7-Eleven",
+          "intent": "At the till of a shop or restaurant, with a foreign bank card in your hand. Ask whether you can pay with it: pay, card, can, or not.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Can I pay by card?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Yes, you can.",
+            "They may reply: I only take cash.",
+            "From an earlier review: The tip, in exactly these words: Street stalls, markets and taxis usually want cash or a Thai QR payment. Some shops take cards only above a certain amount, so carry cash."
           ]
         },
         {

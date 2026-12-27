@@ -1,5 +1,5 @@
 import type { SpokenLine } from "@streetthai/content";
-import { useLayoutEffect, useRef, type ComponentType } from "react";
+import { useLayoutEffect, useRef, type ComponentType, type ReactNode } from "react";
 import { ToneSyllables } from "../../../components/tone-syllables.tsx";
 import type { BallRide } from "../../../ride/use-ball-ride.ts";
 import { MovingPicture } from "./moving-picture.tsx";
@@ -12,15 +12,17 @@ export interface OpenWordProps extends PictureStepOptions {
   drawing: ComponentType;
   line: SpokenLine;
   ride: BallRide;
+  /** What stands under the word, for everybody. */
+  children?: ReactNode;
 }
 
 /**
  * The open part of a word row: a picture as wide as the row, which does what the word means together with the
  * voice, and the word under it, larger. The word glides there from its place in the row, and the picture is uncovered as the rows below make
- * room, so that no word lies over it. All of it is only for
- * the eye, because the button of the row says the word.
+ * room, so that no word lies over it. Picture and word are
+ * only for the eye, because the button of the row says the word.
  */
-export function OpenWord({ word, drawing, line, ride, ...options }: OpenWordProps) {
+export function OpenWord({ word, drawing, line, ride, children, ...options }: OpenWordProps) {
   const state = usePictureStep(options);
   const large = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
@@ -38,14 +40,17 @@ export function OpenWord({ word, drawing, line, ride, ...options }: OpenWordProp
     const ground = (by: number) => ({ clipPath: `inset(0 0 ${by}px 0 round 20px)` });
     slide(row.querySelector(".word-row-fill"), ground(hidden), ground(0));
     const uncovered = (by: number) => ({ clipPath: `inset(-200px -20px ${by}px)` });
-    slide(element.parentElement, uncovered(hidden), uncovered(0));
+    slide(element.closest(".open-word"), uncovered(hidden), uncovered(0));
   }, []);
   return (
-    <div aria-hidden="true" data-picture={word} className="open-word">
-      <MovingPicture drawing={drawing} timing={line.clip?.timing} state={state} />
-      <div ref={large} className="open-word-thai">
-        <ToneSyllables syllables={line.syllables} size="long" ride={ride} ring={false} />
+    <div data-picture={word} className="open-word">
+      <div aria-hidden="true" className="open-word-seen">
+        <MovingPicture drawing={drawing} timing={line.clip?.timing} state={state} />
+        <div ref={large} className="open-word-thai">
+          <ToneSyllables syllables={line.syllables} size="long" ride={ride} ring={false} />
+        </div>
       </div>
+      {children}
     </div>
   );
 }

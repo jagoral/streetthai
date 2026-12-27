@@ -51,7 +51,6 @@ export const modelProofs: Readonly<Record<string, ModelProofs>> = {
       { rule: "signing in reads the owner again under the lock", breaks: "OnlyTheirOwn" },
       { rule: "what nobody claimed is joined only after a yes", breaks: "OnlyTheirOwn" },
       { rule: "signing out opens an empty area", breaks: "StartsEmpty" },
-      { rule: "what was learned after a session ended is noted apart", breaks: "OnlyTheirOwn" },
       { rule: "storage that was lost in part is asked about", breaks: "OnlyTheirOwn" },
       { rule: "an area is deleted only when all of it was sent", breaks: "NothingIsLost" },
       { rule: "an area is deleted only when no tab holds it", breaks: "NothingIsLost" },

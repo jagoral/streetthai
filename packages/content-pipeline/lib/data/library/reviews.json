@@ -3279,6 +3279,29 @@
       "date": "2026-12-26"
     }
   ],
+  "can-i-pay-by-card": [
+    {
+      "textHash": "caf674f8049f62615eed0e636a41b188b2dec798105c5b4f3387e977e1360f18",
+      "backTranslation": {
+        "line": "Can I pay by card?",
+        "replies": ["Yes, you can.", "We only take cash."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Brevity: at a till, people also commonly ask the slightly shorter question 'accept card, or not?', which does the same job and is just as polite. The line on the card is also correct, natural and common, and it uses the pattern 'can I ...?'."
+      ],
+      "better": "รับบัตรไหมครับ",
+      "date": "2026-12-27"
+    }
+  ],
   "can-i-sit-here": [
     {
       "textHash": "76df918b4a2f3d490a7e77751b873b50957da6705859b0e452a0ad52c1c461c3",
