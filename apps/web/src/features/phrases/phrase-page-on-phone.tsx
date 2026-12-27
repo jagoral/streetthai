@@ -3,20 +3,19 @@ import { getRouteApi, useHydrated, useLocation, useNavigate } from "@tanstack/re
 import { useEffect, useRef } from "react";
 import { useAccess } from "../../billing/access-store.ts";
 import { forgetListStart } from "../../lib/list-start.ts";
-import { endOfDay } from "../old-lines/end-of-day.ts";
 import { useOwnHint } from "../conversation/own-words.ts";
 import { foundInList, listSearch } from "../saved/list-search.ts";
 import { openRowBeside } from "../saved/saved-rows.ts";
 import { useSetBehind, useSimpleBehind } from "../saved/use-list-name.ts";
 import { useSavedHere } from "../saved/use-saved.tsx";
 import { doneIds } from "../topics/opened-phrases.ts";
-import { nextOnHome } from "../topics/next-phrase.ts";
-import { placesAfter, usePlaces } from "../topics/places.ts";
+import { usePlaces } from "../topics/places.ts";
 import { phrasesOf } from "../topics/topic-words.ts";
 import { wordsOf } from "../words/set-words.ts";
 import { wordsOfPhrase } from "../words/phrase-words.ts";
 import { AnswerRow } from "./answer-row.tsx";
 import { answerTo } from "./answers-to-questions.ts";
+import type { DayEnd } from "../old-lines/met-days.ts";
 import { AlsoSayRow } from "./also-say-row.tsx";
 import { useReturnToRow } from "./also-say.tsx";
 import { PhraseCardScreen, type PhraseCardScreenProps } from "./phrase-card-screen.tsx";
@@ -67,7 +66,7 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
     });
   const standsAlone = foundInList(list) !== undefined || set !== undefined || simple !== undefined;
   const isHydrated = useHydrated();
-  const isDay = useLocation({ select: ({ state }) => state.isDay === true });
+  const dayEnd = useLocation({ select: ({ state }) => state.dayEnd });
   const walk = useWalk(standsAlone);
   const topic = content.topics.find(({ id }) => id === card.topicId);
   const listName = list ?? (set === undefined ? phrasesOf(card.topicId) : wordsOf(set.id));
@@ -85,19 +84,11 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
   }, [card.id, focusReturn, listName, stage, standsAlone]);
   if (topic === undefined) return null;
   const isInTopic = !standsAlone && list !== "saved";
-  const day =
-    isHydrated && isDay && isInTopic
-      ? endOfDay({ content, metDays, hasPaidAccess: access?.hasPaidAccess })
-      : undefined;
-  const endsDay = day?.until === card.id ? day : undefined;
-  const afterDay = () => {
-    const scene = sceneNews(topic, card)?.next;
-    if (scene !== undefined && walk.nextId !== undefined) return { id: walk.nextId, name: scene };
-    const isPaid = access?.hasPaidAccess === true;
-    const next = nextOnHome(content.topics, placesAfter(here, card), isPaid);
-    if (scene !== undefined || next === undefined || next.isRepeat) return undefined;
-    return { id: next.phrase.id, name: `“${next.topic.title}”` };
-  };
+  const offer = metDays.offer();
+  const hasOldLeft =
+    offer?.day === metDays.today() && offer.lines.some((id) => !offer.passed.includes(id));
+  const endsDay =
+    isHydrated && isInTopic && hasOldLeft && dayEnd?.until === card.id ? dayEnd : undefined;
   const aside = ({ id }: Pick<PhraseCard, "id">) => {
     const hint = ownHint(id);
     if (hint !== undefined)
@@ -132,11 +123,10 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
                 <DayEndLine
                   topic={topic}
                   card={other}
-                  next={afterDay()}
-                  isOne={endsDay.isOne}
+                  end={endsDay}
                   onSkip={() => {
                     onMeet?.();
-                    endsDay.skip();
+                    if (offer) metDays.keepOffer({ ...offer, passed: offer.lines });
                   }}
                 />
               ) : (
@@ -215,8 +205,8 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
 
 declare module "@tanstack/react-router" {
   interface HistoryState {
-    /** Whether Home opened this phrase, or one before it, so that the Scene of the day may end with it. */
-    isDay?: boolean;
+    /** Set where Home opened this phrase, or one before it, and the Scene of the day may end with it. */
+    dayEnd?: DayEnd | undefined;
   }
 }
 

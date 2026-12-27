@@ -3,6 +3,7 @@ import { useAccess } from "../billing/access-store.ts";
 import { useAwaitsPaidAccess } from "../billing/last-access.ts";
 import { useNextOnHome } from "../features/home/use-next-on-home.ts";
 import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
+import { endOfDay } from "../features/old-lines/end-of-day.ts";
 import { earlierTitle, nameOfNext } from "../features/old-lines/names.ts";
 import { EmptyScreen, OldPhraseScreen } from "../features/old-lines/old-phrase-screen.tsx";
 import { useOldPhrases } from "../features/old-lines/use-old-phrases.ts";
@@ -70,12 +71,14 @@ function EarlierOnPhone() {
       after={old.isAfter ? "Home" : nameOfNext(next)}
       onEnd={() => {
         old.leave();
+        const end = endOfDay({ ...source, metDays, places: places.read() });
+        const dayEnd = end && { until: end.until, isOne: end.isOne, next: end.next };
         if (old.isAfter || next === undefined) {
           void navigate({ to: "/", replace: true });
           return;
         }
         const params = { id: next.phrase.id };
-        void navigate({ to: "/phrases/$id", params, state: { isDay: true }, replace: true });
+        void navigate({ to: "/phrases/$id", params, state: { dayEnd }, replace: true });
       }}
     />
   );

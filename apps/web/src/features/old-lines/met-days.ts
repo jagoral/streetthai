@@ -35,6 +35,19 @@ export interface Offer {
 }
 
 /**
+ * What ends the day after the last phrase of its Scene. Home hands it on from phrase to phrase in the history,
+ * so that the page of a phrase does not choose old phrases itself.
+ */
+export interface DayEnd {
+  /** The last phrase of the Scene that the day began with. */
+  readonly until: string;
+  /** Whether only one old phrase is left for it. */
+  readonly isOne: boolean;
+  /** The first phrase of what follows, and the name of its Scene or Topic. */
+  readonly next: { readonly id: string; readonly name: string } | undefined;
+}
+
+/**
  * Keeps on this device on how many days the Learner has met each line, so that old ones can come back. It never
  * leaves the device. `oldLines` reads it. Injected from the composition root (`router.tsx`) through the router
  * context key `metDays`.

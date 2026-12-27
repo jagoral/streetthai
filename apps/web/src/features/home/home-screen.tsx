@@ -12,6 +12,7 @@ import type { SceneSeen, StageMemory } from "../../stage/stage-memory.ts";
 import { SkippedNote } from "../conversation/skipped-note.tsx";
 import type { SoundsMark } from "../sounds/sounds-mark.ts";
 import { SoundsRow } from "../sounds/sounds-row.tsx";
+import type { DayEnd } from "../old-lines/met-days.ts";
 import { earlierTitle } from "../old-lines/names.ts";
 import { FinishedNote } from "../topics/finished-note.tsx";
 import type { NextPhrase } from "../topics/next-phrase.ts";
@@ -34,6 +35,8 @@ export interface HomeScreenProps extends HomeSource {
   hasSaidLines?: boolean;
   /** How many phrases from earlier days are left for today. They come before the next one. */
   oldPhrases?: number;
+  /** What ends the day, which the pages of the phrases hand on. */
+  dayEnd?: DayEnd | undefined;
 }
 
 /**
@@ -48,6 +51,7 @@ export function HomeScreen({
   soundsMark,
   hasSkipped = false,
   oldPhrases = 0,
+  dayEnd,
   hasSaidLines = false,
   ...source
 }: HomeScreenProps) {
@@ -81,6 +85,7 @@ export function HomeScreen({
           hasPaidAccess={source.hasPaidAccess}
           isWaiting={source.isWaiting}
           oldPhrases={oldPhrases}
+          dayEnd={dayEnd}
         />
       )}
     </main>
@@ -98,6 +103,7 @@ interface SceneOnHomeProps extends Pick<HomeSource, "isWaiting" | "hasPaidAccess
   focusReturn: FocusReturn;
   soundsMark: SoundsMark;
   oldPhrases: number;
+  dayEnd: DayEnd | undefined;
 }
 
 function SceneOnHome({
@@ -113,6 +119,7 @@ function SceneOnHome({
   soundsMark,
   isWaiting,
   oldPhrases,
+  dayEnd,
 }: SceneOnHomeProps) {
   const { topic, scene, phrase, index, isRepeat } = next;
   const [seen] = useState<SceneSeen | undefined>(memory.home);
@@ -265,7 +272,7 @@ function SceneOnHome({
             : linkOptions({
                 to: "/phrases/$id",
                 params: { id: phrase.id },
-                state: { isDay: true },
+                state: { dayEnd },
               }))}
           viewTransition={carryChange}
           ref={startRef}

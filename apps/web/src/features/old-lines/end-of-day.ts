@@ -1,5 +1,7 @@
 import type { ContentCatalog, PhraseSummary } from "@streetthai/content";
-import type { MetDaysStore } from "./met-days.ts";
+import { nextOnHome } from "../topics/next-phrase.ts";
+import type { Places } from "../topics/places.ts";
+import type { DayEnd, MetDaysStore } from "./met-days.ts";
 
 /** How many old lines come before the new phrases, at most. The others come after the Scene of the day. */
 export const oldLinesBefore = 4;
@@ -7,15 +9,12 @@ export const oldLinesBefore = 4;
 export interface EndOfDaySource {
   readonly content: ContentCatalog;
   readonly metDays: MetDaysStore;
+  readonly places: Places;
   readonly hasPaidAccess: boolean | undefined;
 }
 
 /** The end of the day: what comes after the last phrase of its Scene. */
-export interface EndOfDay {
-  /** The last phrase of the Scene that the day began with. */
-  readonly until: string;
-  /** Whether only one old phrase is left for it. */
-  readonly isOne: boolean;
+export interface EndOfDay extends DayEnd {
   /** Leaves the old phrases that would come after it for today. */
   readonly skip: () => void;
 }
@@ -24,6 +23,7 @@ export interface EndOfDay {
 export function endOfDay({
   content,
   metDays,
+  places,
   hasPaidAccess,
 }: EndOfDaySource): EndOfDay | undefined {
   const offer = metDays.offer();
@@ -37,7 +37,28 @@ export function endOfDay({
       metDays,
       phrases.map(({ id }) => id),
     );
-  return { until: offer.until, isOne, skip };
+  const next = whatFollows(content, offer.until, places, hasPaidAccess === true);
+  return { until: offer.until, isOne, next, skip };
+}
+
+/** The Scene after the one that ends with `until` or, where the Topic ends too, the next new Topic. */
+function whatFollows(
+  { topics }: ContentCatalog,
+  until: string,
+  places: Places,
+  hasPaidAccess: boolean,
+): DayEnd["next"] {
+  const topic = topics.find(({ scenes }) =>
+    scenes.some(({ phrases }) => phrases.some(({ id }) => id === until)),
+  );
+  const at = topic?.scenes.findIndex(({ phrases }) => phrases.at(-1)?.id === until) ?? -1;
+  const scene = at === -1 ? undefined : topic?.scenes[at + 1];
+  const first = scene?.phrases[0];
+  if (scene !== undefined && first !== undefined) return { id: first.id, name: scene.title };
+  const others = topics.filter((one) => one !== topic);
+  const next = nextOnHome(others, places, hasPaidAccess);
+  if (next === undefined || next.isRepeat) return undefined;
+  return { id: next.phrase.id, name: next.topic.title };
 }
 
 /** Leaves phrases behind for today. */

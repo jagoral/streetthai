@@ -200,7 +200,9 @@
           !isPhone || start === "home" ? "/" : start === "old" ? "/earlier" : "/phrases/check-bill";
         await removeOldCopy(address);
         if (address === "/phrases/check-bill") {
-          const state = { isDay: true, key: "try", __TSR_key: "try", __TSR_index: 0 };
+          const next = { id: "thats-right", name: "Answer, and say goodbye" };
+          const dayEnd = { until: "check-bill", isOne: false, next };
+          const state = { dayEnd, key: "try", __TSR_key: "try", __TSR_index: 0 };
           history.replaceState(state, "", address);
           location.reload();
         } else location.assign(address);
