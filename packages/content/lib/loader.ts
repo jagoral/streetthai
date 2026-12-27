@@ -431,7 +431,7 @@ export function createContentCatalog(
   async function getStallTalk(): Promise<StallTalk | undefined> {
     if (!hasStallTalk) return undefined;
     const packs = await Promise.all(stallTalkPacks.map((id) => load(id)));
-    return stallTalkFrom(packs.flatMap(({ phrases: said }) => said));
+    return stallTalkFrom(packs);
   }
 
   let dishLines: Promise<DishLines> | undefined;

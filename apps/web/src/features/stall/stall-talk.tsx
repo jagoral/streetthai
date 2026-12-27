@@ -4,12 +4,12 @@ import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { Random } from "../../lib/shuffled.ts";
 import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
 import { FindPage } from "./find-page.tsx";
-import { GoodbyePage } from "./goodbye-page.tsx";
 import { ListenPage } from "./listen-page.tsx";
 import { PaidPage } from "./paid-page.tsx";
 import { PricesPage } from "./prices-page.tsx";
+import { ReplyPage } from "./reply-page.tsx";
 import { SayPage } from "./say-page.tsx";
-import { planVisit, type StallPlan } from "./stall-plan.ts";
+import { planVisit, priceOf, type StallPlan } from "./stall-plan.ts";
 import {
   stallRun,
   startStall,
@@ -23,6 +23,8 @@ export interface StallTalkProps {
   talk: Talk;
   /** The ids of the phrases that the Learner met. */
   met: ReadonlySet<string>;
+  /** The id of the country that the Learner chose in the first conversation. */
+  countryId?: string | undefined;
   /** Keeps the last talk, so that the next one differs from it. */
   visits: StallVisits;
   /** The voice of the Learner. The seller has the other one. */
@@ -48,12 +50,12 @@ export interface StallPageProps {
 }
 
 /**
- * The talk at the drinks stall. The Learner reads what they want, finds the phrase of theirs that says it, says it,
- * and understands the answer of the seller by ear. Mount it in the browser only, because every talk is another
+ * The talk at the drinks stall. The Learner orders a drink and decides what else to say. The seller answers that,
+ * comes back to it at the end, and the Learner understands them by ear. Mount it in the browser only, because every talk is another
  * one.
  */
-export function StallTalk({ talk, met, visits, random, ...page }: StallTalkProps) {
-  const planNext = () => planVisit({ talk, met, last: visits.last(), random });
+export function StallTalk({ talk, met, countryId, visits, random, ...page }: StallTalkProps) {
+  const planNext = () => planVisit({ talk, met, last: visits.last(), countryId, random });
   const [visit, setVisit] = useState(() => ({ number: 0, plan: planNext() }));
   return (
     <OneVisit
@@ -83,15 +85,26 @@ function OneVisit({ plan, visits, onAgain, motion = browserMotion, ...shared }: 
   );
   const send = useCallback(
     (event: StallEvent) => {
-      if (event.type === "heard-goodbye") visits.finished(plan);
+      if (event.type === "said-line" && run.way !== undefined && run.way.next === undefined)
+        visits.finished({
+          visits: plan.visits,
+          drink: run.story.drink?.name ?? "",
+          baht: priceOf(plan, run.story).baht,
+          said: [
+            ...new Set([
+              ...(visits.last()?.said ?? []),
+              ...[...run.said, run.way.own].map(({ id }) => id),
+            ]),
+          ],
+        });
       change(event);
     },
-    [plan, visits],
+    [plan, run, visits],
   );
   const Page = pages[run.page];
   return (
     <Page
-      key={`${run.page} ${run.at}`}
+      key={run.opened}
       {...shared}
       plan={plan}
       run={run}
@@ -110,6 +123,6 @@ const pages: Record<
   find: FindPage,
   say: SayPage,
   listen: ListenPage,
-  goodbye: GoodbyePage,
+  reply: ReplyPage,
   paid: PaidPage,
 };

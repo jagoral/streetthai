@@ -3,7 +3,7 @@ import { conversationTopic, helloTopic } from "./data/first-conversation.ts";
 import { stallTopic } from "./data/stall-talk.ts";
 import { isSoundIntroWord } from "./data/sound-intro.ts";
 import { firstConversationFrom } from "./first-conversation.ts";
-import { stallPhraseIds, stallTalkFrom } from "./stall-talk.ts";
+import { holdsStallLine, stallTalkFrom } from "./stall-talk.ts";
 import { lineWords, matchWords, type LineWord } from "./line-words.ts";
 import {
   buildUpSchema,
@@ -181,10 +181,8 @@ function holdsConversation(packs: readonly StudioPack[]): boolean {
 
 /** The packs whose phrases the talk at the stall needs, or `undefined` while one of its lines is missing. */
 function holdersOfStallTalk(packs: readonly StudioPack[]): string[] | undefined {
-  const holders = packs.filter(({ phrases }) =>
-    phrases.some((card) => stallPhraseIds.includes(card.id)),
-  );
-  const isWhole = stallTalkFrom(holders.flatMap(({ phrases }) => phrases)) !== undefined;
+  const holders = packs.filter(holdsStallLine);
+  const isWhole = stallTalkFrom(holders) !== undefined;
   return isWhole ? holders.map((pack) => pack.id) : undefined;
 }
 

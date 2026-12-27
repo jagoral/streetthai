@@ -1,215 +1,327 @@
 import {
   createContentCatalog,
+  stallChat,
   stallOthers,
+  stallCountries,
   stallPhrases,
+  stallWishes,
   type ConversationCard,
 } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
-import { array, assert, double, property, subarray } from "fast-check";
+import { array, assert, constantFrom, double, property, record, subarray } from "fast-check";
 import { describe, expect, test } from "vitest";
-import { planVisit, type StallPlan } from "../src/features/stall/stall-plan.ts";
-import { stallRun, startStall, turnOf, type StallRun } from "../src/features/stall/stall-run.ts";
+import {
+  planVisit,
+  priceOf,
+  type StallPlan,
+  type StallTurn,
+} from "../src/features/stall/stall-plan.ts";
+import {
+  countOf,
+  stallRun,
+  startStall,
+  turnOf,
+  type StallEvent,
+  type StallRun,
+} from "../src/features/stall/stall-run.ts";
 import {
   createStallVisits,
   stallVisitKey,
   type LastVisit,
 } from "../src/features/stall/stall-visits.ts";
 import { areaKey, createArea } from "../src/lib/area.ts";
+import { leaveArea } from "../src/lib/area-owners.ts";
 import { mapStorage } from "./map-storage.ts";
 
 const talk = await createContentCatalog("user-testing", committedLibrary).getStallTalk();
 if (talk === undefined) throw new Error("the library has no talk at the stall");
+const { lines, drinks, countries } = talk;
 
-const own = new Set<string>(Object.values(stallPhrases));
+const own = new Set<string>([...Object.values(stallPhrases), ...Object.values(stallWishes)]);
 const everything = new Set<string>([...own, ...Object.values(stallOthers).flat()]);
 const numbers = array(double({ min: 0, max: 1, maxExcluded: true, noNaN: true }), {
-  minLength: 30,
-  maxLength: 30,
+  minLength: 70,
+  maxLength: 70,
 });
+const last: LastVisit = {
+  visits: 1,
+  drink: "A Thai iced tea",
+  baht: 20,
+  said: ["dish: thai-iced-tea"],
+};
+/** Any talk, with what the Learner decides in it. */
+const talks = record({
+  values: numbers,
+  last: constantFrom(undefined, last, { ...last, visits: 2 }),
+  countryId: constantFrom(undefined, "from-germany"),
+  chat: constantFrom(...Object.values(stallChat)),
+  drink: constantFrom(...drinks.map(({ card }) => card.id)),
+  wish: constantFrom(stallWishes.lessSweet, stallPhrases.toGo, stallWishes.noBag),
+  pay: constantFrom(stallPhrases.askToPay, stallWishes.payCash),
+  offer: constantFrom(stallWishes.yes, "no" as const),
+});
+const seeded = { seed: 20261227 };
 
 describe("the plan of a talk", () => {
-  test("every turn has three choices: the line, and two others that do not belong there now", () => {
+  test("every way to say a line is one of the choices, and one choice is wrong wherever the Learner is not free to say all", () => {
     assert(
-      property(numbers, subarray([...everything]), (values, met) => {
-        const { turns } = plan({ values, met: new Set([...own, ...met]) });
-        const phrases = Object.values(stallPhrases);
-        for (const [at, turn] of turns.entries()) {
+      property(talks, (setup) => {
+        for (const { turn, run } of played(setup).turns) {
           const ids = turn.choices.map(({ id }) => id);
-          expect(new Set(ids).size).toBe(3);
-          expect(ids).toContain(phrases[at]);
-          expect(ids).not.toContain(phrases[at - 1]);
+          const isOpen =
+            ["order", "wish", "chat"].includes(run.step) ||
+            (run.step === "country" && setup.countryId === undefined);
+          expect(new Set(ids).size).toBe(["order", "reorder", "like"].includes(run.step) ? 2 : 3);
+          expect(turn.ways.map((way) => way.own.id).every((id) => ids.includes(id))).toBe(true);
+          expect(turn.ways.length === ids.length).toBe(isOpen);
         }
       }),
-      { seed: 20261227 },
+      seeded,
     );
   });
 
   test("a phrase that the Learner did not meet is no choice, except one that the talk itself holds", () => {
     assert(
-      property(numbers, (values) => {
-        const { turns } = plan({ values, met: own });
-        const shown = turns.flatMap(({ choices }) => choices.map(({ id }) => id));
-        expect(shown.filter((id) => !own.has(id) && id !== "speak-slowly")).toEqual([]);
+      property(talks, subarray([...everything]), (setup, met) => {
+        const inTalk = new Set(Object.values(lines).map(({ id }) => id));
+        const known = new Set([
+          ...met,
+          ...[...drinks.map(({ card }) => card), ...countries].map(({ id }) => id),
+          ...inTalk,
+        ]);
+        const shown = played({ ...setup, met: new Set(met) }).turns.flatMap(
+          ({ turn }) => turn.choices,
+        );
+        expect(shown.filter(({ id }) => !known.has(id))).toEqual([]);
       }),
-      { seed: 20261227 },
+      seeded,
     );
   });
 
-  test("with enough phrases the right one never stands out by its length", () => {
+  test("with enough phrases the only right one never stands out by its length when nothing else fixes the choices", () => {
     assert(
-      property(numbers, (values) => {
-        for (const { own: right, choices } of plan({ values, met: everything }).turns) {
-          const lengths = choices.filter((card) => card !== right).map(syllables);
-          expect(Math.max(...lengths)).toBeGreaterThanOrEqual(syllables(right));
-          expect(Math.min(...lengths)).toBeLessThanOrEqual(syllables(right));
+      property(talks, (setup) => {
+        const { turns } = played(setup);
+        for (const { turn } of turns.filter(({ run }) => ["price", "thanks"].includes(run.step))) {
+          const [right] = turn.ways.map((way) => syllables(way.own));
+          const others = turn.choices
+            .filter(({ id }) => id !== turn.ways[0]?.own.id)
+            .map(syllables);
+          expect(Math.max(...others)).toBeGreaterThanOrEqual(right ?? 0);
+          expect(Math.min(...others)).toBeLessThanOrEqual(right ?? 0);
         }
       }),
-      { seed: 20261227 },
+      seeded,
     );
   });
 
-  test("never two ways to say thank you as the wrong choices", () => {
+  test("the choices of a page stay where they are each time the page asks for them", () => {
     assert(
-      property(numbers, (values) => {
-        const { turns } = plan({ values });
-        for (const { own: right, choices } of turns) {
-          const wrong = choices.filter((card) => card !== right).map(({ id }) => id);
-          expect(wrong.filter((id) => id.startsWith("thank-you")).length).toBeLessThan(2);
-        }
+      property(talks, (setup) => {
+        const { turns, plan: of } = played(setup);
+        for (const { turn, run } of turns) expect(turnOf(of, run)).toEqual(turn);
       }),
-      { seed: 20261227 },
+      seeded,
     );
-  });
-
-  test("the right phrase can stand in each of the three places", () => {
-    const places = new Set<number>();
-    assert(
-      property(numbers, (values) => {
-        const [first] = plan({ values }).turns;
-        places.add(first.choices.indexOf(first.own));
-      }),
-      { seed: 20261227 },
-    );
-    expect([...places].toSorted()).toEqual([0, 1, 2]);
   });
 
   test.each([
     ["male", ["kráp"]],
     ["female", ["kâ", "ká"]],
-  ] as const)("every line and every choice of a %s Learner ends in %j", (voice, words) => {
+  ] as const)("every choice of a %s Learner ends in %j", (voice, words) => {
     assert(
-      property(numbers, (values) => {
-        const { turns } = plan({ values });
-        for (const { lines } of turns.flatMap(({ own: right, choices }) => [right, ...choices]))
-          expect(words).toContain(lines[voice].syllables.at(-1)?.soundSpelling);
+      property(talks, (setup) => {
+        for (const card of played(setup).turns.flatMap(({ turn }) => turn.choices))
+          expect(words).toContain(card.lines[voice].syllables.at(-1)?.soundSpelling);
       }),
-      { seed: 20261227 },
+      seeded,
     );
   });
 
-  test("the first seller takes only cash, and the next talk has another drink and price", () => {
+  test("the first seller takes only cash, and a later one sometimes takes cards", () => {
     const later = new Set<boolean>();
     assert(
       property(numbers, (values) => {
         const first = plan({ values });
-        const second = plan({ values, last: first });
-        expect([first.isFirst, first.visits, first.paysByCard]).toEqual([true, 1, false]);
+        const second = plan({ values, last });
+        expect([first.isFirst, first.visits, first.takesCards]).toEqual([true, 1, false]);
         expect([second.isFirst, second.visits]).toEqual([false, 2]);
-        later.add(second.paysByCard);
-        expect(second.drink).not.toBe(first.drink);
-        expect(second.baht).not.toBe(first.baht);
-        expect(first.turns[2]?.answer.meaning).toBe("I only take cash.");
-        expect(second.turns[2]?.answer.meaning).toBe(
-          second.paysByCard ? "Yes, you can." : "I only take cash.",
-        );
+        later.add(second.takesCards);
       }),
-      { seed: 20261227 },
+      seeded,
     );
     expect(later.size).toBe(2);
   });
 });
 
 describe("the talk", () => {
-  const first = plan({});
-  const later = plan({ last: first });
-
-  test("goes from the prices over four lines to the end", () => {
-    let run = startStall(first);
-    const pages = [run.page];
-    for (let step = 0; step < 20 && run.page !== "paid"; step += 1) {
-      run = goOn(first, run);
-      pages.push(run.page);
-    }
-    expect(pages).toEqual([
-      "prices",
-      "find",
-      "say",
-      "find",
-      "say",
-      "listen",
-      "find",
-      "say",
-      "listen",
-      "find",
-      "say",
-      "goodbye",
-      "paid",
+  test("a drink costs what fits it, and something else than the last one", () => {
+    const costs = new Set<string>();
+    assert(
+      property(talks, constantFrom(20, 50, 100), (setup, baht) => {
+        const { run, plan: of } = played({ ...setup, last: { ...last, baht } });
+        const price = priceOf(of, run.story).baht;
+        expect(price).not.toBe(baht);
+        costs.add(`${run.story.drink?.slug} ${price}`);
+      }),
+      seeded,
+    );
+    expect([...costs].toSorted()).toEqual([
+      "mango-smoothie 100",
+      "mango-smoothie 50",
+      "thai-iced-tea 20",
+      "thai-iced-tea 50",
     ]);
-    expect([run.found, run.understood]).toEqual([4, 2]);
+  });
+
+  test("comes to its end from every decision, and the dashes know its length at the end", () => {
+    assert(
+      property(talks, (setup) => {
+        const { run, plan: of } = played(setup);
+        const isRefused = setup.pay === stallPhrases.askToPay && !of.takesCards;
+        const isAskedWhereFrom = of.event === "chat" && setup.chat === stallChat.onHoliday;
+        const extra = [
+          of.event === "sold-out",
+          isRefused,
+          isAskedWhereFrom,
+          isAskedWhereFrom,
+        ].filter(Boolean);
+        expect(run.page).toBe("paid");
+        expect(run.said).toHaveLength((of.event === "chat" ? 5 : 6) + extra.length);
+        expect(countOf(of, run).total).toBe(run.said.length);
+        expect(run.understood).toBe(run.asked);
+        expect(run.story.pays).toBe(
+          setup.pay === stallPhrases.askToPay && of.takesCards ? "by card" : "in cash",
+        );
+      }),
+      seeded,
+    );
+  });
+
+  test("the first three visits are three different talks", () => {
+    const events = [undefined, last, { ...last, visits: 2 }].map((before) => {
+      const { plan: of, turns } = played({ last: before });
+      return [of.event, turns.map(({ run }) => run.step).join(" ")];
+    });
+    expect(events).toEqual([
+      ["none", "order wish price pay reply thanks"],
+      ["chat", "order chat price pay thanks"],
+      ["sold-out", "order reorder wish price pay reply thanks"],
+    ]);
+  });
+
+  test("the Learner says the country of their first conversation, or chooses one", () => {
+    expect(countriesAfter("from-germany")).toEqual(["from-germany"]);
+    expect(countriesAfter("another")).toEqual([...stallCountries]);
+  });
+
+  test("a drink that is gone is never the one that the Learner gets", () => {
+    assert(
+      property(talks, (setup) => {
+        const { run, plan: of } = played({ ...setup, last: { ...last, visits: 2 } });
+        expect(of.event).toBe("sold-out");
+        expect(run.story.missed?.card.id).toBe(setup.drink);
+        expect(run.story.drink?.card.id).not.toBe(setup.drink);
+      }),
+      seeded,
+    );
+  });
+
+  test("the seller asks about the sugar at once, before they make the drink", () => {
+    const { turns } = played({ wish: stallWishes.lessSweet });
+    expect(turns.map(({ run }) => run.step).join(" ")).toBe("order wish reply price pay thanks");
+  });
+
+  test("after a wish for the packing the seller comes back to it, and asks about a receipt only where they take cards", () => {
+    assert(
+      property(talks, (setup) => {
+        const { turns, plan: of } = played(setup);
+        const asked = turns.find(({ run }) => run.step === "reply")?.turn.opens;
+        const expected = {
+          [stallWishes.lessSweet]: undefined,
+          [stallPhrases.toGo]: "Would you like a bag?",
+          [stallWishes.noBag]: of.takesCards
+            ? "Would you like a receipt?"
+            : "Would you like a bag?",
+        }[setup.wish];
+        expect(asked?.card.meaning).toBe(of.event === "chat" ? undefined : expected);
+      }),
+      seeded,
+    );
   });
 
   test("a later talk begins at the stall, and each line is said from memory first", () => {
+    const later = plan({ last, met: new Set(Object.values(stallChat)) });
     const run = startStall(later);
     expect([run.page, run.isFromMemory]).toEqual(["find", true]);
     const open = stallRun(later, run, { type: "showed-choices" });
     expect(open.isFromMemory).toBe(false);
-    expect(goOn(later, goOn(later, open))).toMatchObject({ at: 1, isFromMemory: true });
+    const next = play(later, open, [
+      { type: "chose-line", id: drinks[0].card.id },
+      { type: "said-line" },
+    ]);
+    expect(next).toMatchObject({ step: "chat", isFromMemory: true });
   });
 
-  test("a wrong phrase is ruled out once and stays on the page of its turn", () => {
-    const run = goOn(first, startStall(first));
-    const { choices, own: right } = turnOf(first, run);
-    const wrong = choices.find((card) => card !== right)?.id ?? "";
-    const next = stallRun(first, run, { type: "chose-line", id: wrong });
-    expect([next.page, next.ruledOut]).toEqual(["find", [wrong]]);
-    expect(stallRun(first, next, { type: "chose-line", id: wrong })).toBe(next);
-    expect(goOn(first, goOn(first, next))).toMatchObject({ ruledOut: [], found: 0 });
+  test("asks from memory only for a line that the Learner has met or said here before", () => {
+    const { turns } = played({
+      last,
+      met: new Set(["how-much"]),
+      wish: "takeaway",
+      offer: "yes-please",
+    });
+    const tried = turns.filter(({ run }) => run.isFromMemory).map(({ run }) => run.step);
+    expect(tried).toEqual(["order", "price"]);
+  });
+
+  test("a wrong phrase is ruled out once and stays on the page of its line", () => {
+    const { turns, plan: of } = played({});
+    const run = turns.find((one) => one.run.step === "price")?.run ?? startStall(of);
+    const wrong = turnOf(of, run).choices.find(({ id }) => id !== "how-much")?.id ?? "";
+    const next = stallRun(of, run, { type: "chose-line", id: wrong });
+    expect([next.page, next.ruledOut, next.opened]).toEqual(["find", [wrong], run.opened]);
+    expect(stallRun(of, next, { type: "chose-line", id: wrong })).toBe(next);
   });
 
   test("a wrong answer counts and goes along to the next page, and a silent one counts nothing", () => {
-    let run = startStall(first);
-    while (run.page !== "listen") run = goOn(first, run);
-    expect(stallRun(first, run, { type: "picked", option: "7 baht" })).toMatchObject({
-      page: "find",
-      at: 2,
-      picked: "7 baht",
-      understood: 0,
-    });
-    expect(stallRun(first, run, { type: "skipped" })).toMatchObject({
-      page: "find",
-      at: 2,
-      picked: undefined,
-      understood: 0,
-    });
+    const { turns, plan: of } = played({});
+    const price = turns.find((one) => one.run.step === "price")?.run ?? startStall(of);
+    const listens = play(of, price, [
+      { type: "chose-line", id: "how-much" },
+      { type: "said-line" },
+    ]);
+    expect(listens.page).toBe("listen");
+    const wrong = stallRun(of, listens, { type: "picked", option: "7 baht" });
+    expect(wrong).toMatchObject({ page: "find", step: "pay", asked: 1, understood: 0 });
+    expect(wrong.heard?.picked).toBe("7 baht");
+    const silent = stallRun(of, listens, { type: "skipped" });
+    expect(silent).toMatchObject({ page: "find", step: "pay", asked: 0 });
+    expect(silent.heard?.picked).toBeUndefined();
   });
 
   test("an event of another page changes nothing", () => {
-    const run = startStall(first);
-    for (const type of ["showed-choices", "said-line", "skipped", "heard-goodbye"] as const)
-      expect(stallRun(first, run, { type })).toBe(run);
-    expect(stallRun(first, run, { type: "picked", option: "20 baht" })).toBe(run);
-    expect(stallRun(first, run, { type: "chose-line", id: "takeaway" })).toBe(run);
+    const of = plan({});
+    const run = startStall(of);
+    const events: StallEvent[] = [
+      { type: "showed-choices" },
+      { type: "said-line" },
+      { type: "skipped" },
+      { type: "went-on" },
+      { type: "picked", option: "20 baht" },
+      { type: "chose-line", id: "takeaway" },
+    ];
+    for (const event of events) expect(stallRun(of, run, event)).toBe(run);
   });
 });
 
 describe("the last talk on the device", () => {
-  const visit: LastVisit = { visits: 3, drink: "a lime juice", baht: 50 };
+  const visit: LastVisit = { visits: 3, drink: "A mango smoothie", baht: 50, said: ["how-much"] };
 
-  test("comes back after a reload, without the rest of the plan", () => {
+  test("comes back after a reload", () => {
     const storage = mapStorage();
     const visits = createStallVisits(() => storage);
     expect(visits.last()).toBeUndefined();
-    visits.finished({ ...plan({}), ...visit });
+    visits.finished(visit);
     expect(createStallVisits(() => storage).last()).toEqual(visit);
   });
 
@@ -222,6 +334,16 @@ describe("the last talk on the device", () => {
     visitsIn("area-ann:").finished(visit);
     expect(visitsIn("area-ben:").last()).toBeUndefined();
     expect(visitsIn("area-ann:").last()).toEqual(visit);
+  });
+
+  test("is gone for the next person after a sign-out", async () => {
+    const all = mapStorage(new Map());
+    const area = createArea(() => all);
+    createStallVisits(area.openStorage).finished(visit);
+    const browser = { area, openAll: () => all, inTurn, newName: () => "next", loadAnew: () => {} };
+    await leaveArea(browser, { learnerId: "ann" });
+    const next = createStallVisits(createArea(() => all).openStorage);
+    expect(next.last()).toBeUndefined();
   });
 
   test("something else in its place counts as no talk", () => {
@@ -241,38 +363,91 @@ describe("the last talk on the device", () => {
   });
 });
 
+/** One tab alone has every turn. */
+function inTurn<Result>(work: () => Promise<Result>): Promise<Result> {
+  return work();
+}
+
 interface PlanSetup {
   readonly values?: readonly number[];
   readonly met?: ReadonlySet<string>;
-  readonly last?: LastVisit;
+  readonly last?: LastVisit | undefined;
+  readonly countryId?: string | undefined;
 }
 
-function plan({ values = [0.5], met = everything, last }: PlanSetup): StallPlan {
+interface Decisions extends PlanSetup {
+  readonly drink?: string;
+  readonly wish?: string;
+  readonly pay?: string;
+  readonly offer?: string;
+  readonly chat?: string;
+}
+
+interface Played {
+  readonly plan: StallPlan;
+  readonly run: StallRun;
+  /** Each page where the Learner found or decided a line. */
+  readonly turns: readonly PlayedTurn[];
+}
+
+interface PlayedTurn {
+  readonly turn: StallTurn;
+  readonly run: StallRun;
+}
+
+function plan({ values = [0.5], met = everything, last: before, countryId }: PlanSetup): StallPlan {
   if (talk === undefined) throw new Error("the library has no talk at the stall");
   let at = 0;
   const random = () => values[at++ % values.length] ?? 0;
-  return planVisit({ talk, met, last, random });
+  return planVisit({ talk, met, last: before, countryId, random });
 }
 
-function syllables({ lines }: ConversationCard): number {
-  return lines.male.syllables.length;
+function play(of: StallPlan, run: StallRun, events: readonly StallEvent[]): StallRun {
+  return events.reduce((before, event) => stallRun(of, before, event), run);
 }
 
-/** Does the right thing on the open page. */
-function goOn(of: StallPlan, run: StallRun): StallRun {
-  const { own: right, question } = turnOf(of, run);
+/** Plays a talk to its end with these decisions, and does the right thing on every other page. */
+function played({ drink, wish, pay, offer, chat, ...setup }: Decisions): Played {
+  const of = plan(setup);
+  const wants = [drink, wish, pay, offer, chat];
+  const turns: PlayedTurn[] = [];
+  let run = startStall(of);
+  for (let step = 0; step < 60 && run.page !== "paid"; step += 1) {
+    if (run.page === "find") turns.push({ turn: turnOf(of, run), run });
+    run = stallRun(of, run, nextEvent(of, run, wants));
+  }
+  return { plan: of, run, turns };
+}
+
+function nextEvent(
+  of: StallPlan,
+  run: StallRun,
+  wants: readonly (string | undefined)[],
+): StallEvent {
   switch (run.page) {
     case "prices":
-      return stallRun(of, run, { type: "went-to-stall" });
-    case "find":
-      return stallRun(of, run, { type: "chose-line", id: right.id });
+      return { type: "went-to-stall" };
+    case "find": {
+      const { ways } = turnOf(of, run);
+      const way = ways.find((one) => wants.includes(one.own.id)) ?? ways.at(-1);
+      return { type: "chose-line", id: way?.own.id ?? "" };
+    }
     case "say":
-      return stallRun(of, run, { type: "said-line" });
+      return { type: "said-line" };
     case "listen":
-      return stallRun(of, run, { type: "picked", option: question?.right ?? "" });
-    case "goodbye":
-      return stallRun(of, run, { type: "heard-goodbye" });
+      return { type: "picked", option: run.listensTo?.question?.right ?? "" };
+    case "reply":
     case "paid":
-      return run;
+      return { type: "went-on" };
   }
+}
+
+function syllables({ lines: spoken }: ConversationCard): number {
+  return spoken.male.syllables.length;
+}
+
+/** The countries that the Learner can say when the seller asks for theirs. */
+function countriesAfter(countryId: string | undefined): readonly string[] | undefined {
+  const { turns } = played({ last, chat: stallChat.onHoliday, countryId });
+  return turns.find(({ run }) => run.step === "country")?.turn.ways.map((way) => way.own.id);
 }
