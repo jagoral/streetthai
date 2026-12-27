@@ -52,7 +52,7 @@ export function SaidLine({
       <StallHeading over={who} isPreview={line.clip?.source === "preview"}>
         {meaning}
       </StallHeading>
-      <div className="pt-5 [@media(height<39rem)]:pt-2">
+      <div className="pt-5 [@media(height<39rem)]:pt-1">
         <AnswerWords line={line} largest={largestWord(isWide)} ride={ride} />
       </div>
       {children}

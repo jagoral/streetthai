@@ -216,7 +216,7 @@ test("in the second talk the Learner chats, and the seller asks where they come 
   expect(choices()).toHaveLength(3);
   await choose(germany.lines.male);
   await press("I said it");
-  expect(heading()).toBe("You speak really well!");
+  expect(heading()).toBe("Your Thai is good already!");
   await hear(opened);
   expect(text()).toContain("Your drink is ready. Ask the price.");
 });

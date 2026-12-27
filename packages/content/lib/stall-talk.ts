@@ -111,10 +111,9 @@ export function stallTalkFrom(packs: readonly StallSource[]): StallTalk | undefi
     wantsReceipt: reply(stallReplies.wantsReceipt),
     hereYouAre: reply(stallReplies.hereYouAre),
     hotToo: reply(stallReplies.hotToo),
-    willRain: reply(stallReplies.willRain),
     youAreGood: reply(stallReplies.youAreGood),
     whereFrom: reply(stallReplies.whereFrom),
-    speakWell: reply(stallReplies.speakWell),
+    goodThai: reply(stallReplies.goodThai),
     soldOut: reply(stallReplies.soldOut),
     moreSlowly: reply(stallReplies.moreSlowly),
   };

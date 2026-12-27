@@ -49,10 +49,9 @@ describe("the talk at the drinks stall", () => {
       "Would you like a receipt?",
       "Here you are.",
       "It really is!",
-      "I think it'll rain later.",
       "You're really good!",
       "Where are you from?",
-      "You speak really well!",
+      "Your Thai is good already!",
       "Sorry, we're out.",
       "I'll speak slower.",
     ]);
@@ -132,7 +131,7 @@ describe("the talk at the drinks stall", () => {
     expect(
       catalogOf({
         mode: "live",
-        checked: ["first-days", "greetings", "street-food", "shopping", "sea", "food"],
+        checked: ["first-days", "greetings", "street-food", "about-me", "shopping", "sea", "food"],
       }).hasStallTalk,
     ).toBe(true);
     expect(catalogOf({ mode: "live", checked: ["first-days", "greetings"] }).hasStallTalk).toBe(
@@ -171,7 +170,7 @@ const replies = {
   "so-hot-today": ["It really is!", "I think it'll rain later."],
   "learning-thai": ["I'll speak slowly.", "You're really good!"],
   "on-holiday": ["Where are you from?", "How many days have you been here?"],
-  "speak-a-little-thai": ["I'll speak slowly.", "You speak really well!"],
+  "here-a-week": ["Do you like it here?", "Your Thai is good already!"],
   "have-sunscreen": ["Yes, over here.", "Sorry, we're out."],
   "take-two": ["Same colour?", "Would you like a bag?"],
 } as const;
@@ -190,7 +189,6 @@ function catalogOf({ checked = [], mode = "user-testing", ...setup }: Setup = {}
         "learning-thai",
         "so-hot-today",
         "on-holiday",
-        "speak-a-little-thai",
       ],
     ],
     [
@@ -207,6 +205,7 @@ function catalogOf({ checked = [], mode = "user-testing", ...setup }: Setup = {}
       ],
     ],
     ["street-food", ["same-again"]],
+    ["about-me", ["here-a-week"]],
     ["shopping", ["take-two", "have-sunscreen"]],
     ["sea", ["one-mat"]],
     ["food", []],

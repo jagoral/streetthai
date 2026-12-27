@@ -5,7 +5,7 @@ import { SpelledLine } from "../../components/spelled-line.tsx";
 import { useLateEnter } from "../price-drill/use-late-enter.ts";
 import { PlayGlyph } from "../steps/step-player.tsx";
 import { otherVoice } from "../conversation/conversation-places.ts";
-import { isLowScreen, StallButton, StallFrame, StallHeading } from "./stall-frame.tsx";
+import { StallButton, StallFrame, StallHeading } from "./stall-frame.tsx";
 import { inBaht, type StallPlan } from "./stall-plan.ts";
 import type { StallRun } from "./stall-run.ts";
 import type { StallPageProps } from "./stall-talk.tsx";
@@ -25,7 +25,8 @@ export function PaidPage({
   onLeave,
   onAgain,
 }: PaidPageProps) {
-  const own = run.said;
+  /** Without the order of the drink that was gone, so that the longest talk fits too. */
+  const own = run.said.filter(({ id }) => id !== run.story.missed?.card.id);
   const [asked, setAsked] = useState({ id: run.heard?.card.id ?? "", turn: 1 });
   const line =
     asked.id === run.heard?.card.id
@@ -38,7 +39,6 @@ export function PaidPage({
     turn: asked.turn,
   });
   const isLate = useLateEnter(motion);
-  const hasRoom = !isLowScreen() || own.length < 8;
 
   return (
     <StallFrame
@@ -73,7 +73,7 @@ export function PaidPage({
         Your drink is paid for.
       </StallHeading>
       <p className="pt-2 text-ui-md text-muted-foreground [@media(height<39rem)]:pt-0.5">
-        {bought(plan, run)} {hasRoom && howItWent(run)}
+        {bought(plan, run)} {howItWent(run)}
       </p>
       <ul className="flex flex-col gap-1.5 pt-4 [@media(height<39rem)]:gap-0.5 [@media(height<39rem)]:pt-1.5">
         {own.map(({ id, meaning, lines }) => {

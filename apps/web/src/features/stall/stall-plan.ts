@@ -21,8 +21,6 @@ export interface StallPlan {
   readonly price: StallPrice;
   readonly takesCards: boolean;
   readonly event: StallEventOfVisit;
-  /** Whether the seller speaks of rain when the Learner speaks of the heat. */
-  readonly expectsRain: boolean;
   /** Where the Learner said that they come from, in the first conversation. */
   readonly country: ConversationCard | undefined;
   /** The ids of the phrases that the Learner met, and of the lines that they said here before. */
@@ -121,7 +119,6 @@ export function planVisit({ talk, met, last, countryId, random }: StallPlanOptio
     known: new Set([...met, ...(last?.said ?? [])]),
     visits,
     event: visits === 1 ? "none" : visits % 2 === 0 ? "chat" : "sold-out",
-    expectsRain: random() < 0.5,
     country: talk.countries.find(({ id }) => id === countryId),
     isFirst: last === undefined,
     lastDrink: last?.drink,
@@ -221,9 +218,7 @@ export function turnAt(plan: StallPlan, step: StallStep, story: StallStory): Sta
           { own: lines.learning, answer: small(lines.youAreGood, "You are good"), next: "price" },
           {
             own: lines.isHot,
-            answer: plan.expectsRain
-              ? small(lines.willRain, "It will rain")
-              : small(lines.hotToo, "It is very hot"),
+            answer: small(lines.hotToo, "It is very hot"),
             next: "price",
           },
         ],
@@ -242,7 +237,7 @@ export function turnAt(plan: StallPlan, step: StallStep, story: StallStory): Sta
         ),
         ways: cards.map((own) => ({
           own,
-          answer: { card: lines.speakWell, after: "That is praise for your Thai." },
+          answer: { card: lines.goodThai, after: "That is praise for your Thai." },
           next: "price",
         })),
       };

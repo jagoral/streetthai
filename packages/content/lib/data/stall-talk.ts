@@ -61,10 +61,9 @@ export const stallReplies = {
   wantsReceipt: { to: "no-bag", meaning: "Would you like a receipt?" },
   hereYouAre: { to: "yes-please", meaning: "Here you are." },
   hotToo: { to: "so-hot-today", meaning: "It really is!" },
-  willRain: { to: "so-hot-today", meaning: "I think it'll rain later." },
   youAreGood: { to: "learning-thai", meaning: "You're really good!" },
   whereFrom: { to: "on-holiday", meaning: "Where are you from?" },
-  speakWell: { to: "speak-a-little-thai", meaning: "You speak really well!" },
+  goodThai: { to: "here-a-week", meaning: "Your Thai is good already!" },
   soldOut: { to: "have-sunscreen", meaning: "Sorry, we're out." },
   moreSlowly: { to: "speak-slowly", meaning: "I'll speak slower." },
 } as const;

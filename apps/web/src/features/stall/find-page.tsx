@@ -73,7 +73,10 @@ export function FindPage({
           )}
         >
           <StallGoal takesFocus={isShown}>{goal}</StallGoal>
-          <p role="status" className="pb-2 text-ui-md text-muted-foreground">
+          <p
+            role="status"
+            className="pb-2 text-ui-md text-muted-foreground [@media(height<39rem)]:pb-1"
+          >
             {run.isFromMemory ? (
               isDecision ? (
                 "Say one of these from memory."
