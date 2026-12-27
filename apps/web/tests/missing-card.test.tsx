@@ -5,7 +5,7 @@ import { placesKey, type Places } from "../src/features/topics/places.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
 import { frozenCatalog, frozenPacks } from "./frozen-pack.ts";
-import { courseUpTo } from "./home-source.ts";
+import { courseUpTo, learnedToday } from "./home-source.ts";
 import { framesPassed, saidAfterSound } from "./screen-checks.ts";
 
 useAppPage("streetthai-missing-card-test", [1280, 800]);
@@ -99,7 +99,7 @@ interface Network {
 
 /** Home on a desktop of a Learner with the Pass. Only free packs load while the network is offline. */
 async function mountOnHome(network: Network, place: Places) {
-  const local = new Map([[placesKey, JSON.stringify(place)]]);
+  const local = new Map([[placesKey, JSON.stringify(place)], learnedToday(place.opened)]);
   const content = createContentCatalog("internal", {
     loadOrderLines: async () => [],
     index: libraryFrom(frozenPacks).index,
