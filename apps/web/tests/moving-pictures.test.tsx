@@ -53,6 +53,7 @@ useAppPage("moving-words-test", [390, 844]);
 
 beforeEach(async () => {
   Object.assign(clock, { now: 0, until: Infinity });
+  localStorage.removeItem(englishFirstKey);
   await resetZoom();
 });
 afterEach(() => setMotion("reduce"));
@@ -287,14 +288,147 @@ test.each([...drawnSets.keys()])(
   },
 );
 
-test("Play all closes the open word and opens none", async () => {
+test("Play all gives each word the whole screen: one voice, one movement, the Learner's turn, the next word", async () => {
+  await setMotion("no-preference");
   const app = await open();
   await hear(app, "fast");
-  await page.getByRole("button", { name: "Play all", exact: true }).click();
-  await expect.element(word("big")).toHaveAttribute("aria-current", "true");
-  await framesPassed();
-  expect(shown()).toHaveLength(0);
+  const clips = app.audio.started.length;
+  for (const [index, { meaning }] of wordsIn(setId).entries()) {
+    if (index === 0) await playAll().click();
+    await expect.poll(() => app.audio.started.length).toBe(clips + index + 1);
+    const release = app.clock.hold();
+    await expect.element(wordNumber(index + 1)).toBeVisible();
+    expect(shown()).toHaveLength(1);
+    expect(stageWord().element().textContent).toContain(meaning);
+    expect([step(), next()]).toEqual(["0", "1"]);
+    app.audio.setClipTime({ position: 0.02, length: 0.8 });
+    await expect.poll(step).toBe("1");
+    expect(movements()).not.toEqual([]);
+    app.audio.finish();
+    await expect.element(yourTurn()).toBeVisible();
+    expect(step()).toBe("1");
+    expect(app.audio.started).toHaveLength(clips + index + 1);
+    release();
+  }
+  await expect.element(stage()).not.toBeInTheDocument();
+  expect(app.audio.started).toHaveLength(clips + wordsIn(setId).length);
+  await expect.element(playAll()).toHaveFocus();
 });
+
+test("the picture of the first word is there before its voice, which starts without sound inside the tap", async () => {
+  const app = await open();
+  const release = app.clock.hold();
+  await playAll().click();
+  await expect.element(stage()).toBeVisible();
+  expect(shown()).toHaveLength(1);
+  expect(app.audio.prepared).toHaveLength(1);
+  expect(app.audio.started).toHaveLength(0);
+  await expect.element(stage().getByRole("button", { name: "Stop" })).toHaveFocus();
+  release();
+  await expect.poll(() => app.audio.started).toEqual(app.audio.prepared);
+});
+
+test("a tap on the word of the stage plays it once more with the second step, and not while it sounds", async () => {
+  await setMotion("no-preference");
+  const app = await open();
+  await playAll().click();
+  await expect.poll(() => app.audio.started.length).toBe(1);
+  app.clock.hold();
+  await stageWord().click();
+  expect(app.audio.started).toHaveLength(1);
+  for (const [taps, wanted] of ["1", "2", "1"].entries()) {
+    if (taps > 0) await stageWord().click();
+    await expect.poll(() => app.audio.started.length).toBe(taps + 1);
+    app.audio.setClipTime({ position: 0.02, length: 0.8 });
+    await expect.poll(step).toBe(wanted);
+    app.audio.finish();
+    await expect.element(yourTurn()).toBeVisible();
+  }
+  await expect.element(wordNumber(1)).toBeVisible();
+});
+
+test("the arrows of the stage lead to the word before and after, and end at the first and the last", async () => {
+  const app = await open();
+  await playAll().click();
+  await expect.poll(() => app.audio.started.length).toBe(1);
+  await expect.element(arrow("Word before")).toHaveAttribute("aria-disabled", "true");
+  await arrow("Next word").click();
+  await expect.poll(() => app.audio.started.length).toBe(2);
+  await expect.element(wordNumber(2)).toBeVisible();
+  await userEvent.keyboard("{ArrowRight}");
+  await expect.poll(() => app.audio.started.length).toBe(3);
+  await expect.element(wordNumber(3)).toBeVisible();
+  await userEvent.keyboard("{ArrowLeft}");
+  await expect.element(wordNumber(2)).toBeVisible();
+  for (const at of [3, 4, 5, 6, 7, 8, 9, 10, 10]) {
+    await userEvent.keyboard("{ArrowRight}");
+    await expect.element(wordNumber(at)).toBeVisible();
+  }
+  await expect.element(arrow("Next word")).toHaveAttribute("aria-disabled", "true");
+});
+
+test.each([
+  ["Stop", 390],
+  ["Escape", 390],
+  ["Escape", 1280],
+])("%s at %s px stops the word and leads back to the list", async (way, width) => {
+  await page.viewport(width, 800);
+  const app = await open();
+  await playAll().click();
+  await expect.poll(() => app.audio.started.length).toBe(1);
+  await (way === "Stop"
+    ? stage().getByRole("button", { name: "Stop" }).click()
+    : userEvent.keyboard("{Escape}"));
+  await expect.element(stage()).not.toBeInTheDocument();
+  expect(app.audio.stops).toBe(1);
+  expect(app.router.state.location.pathname).toBe(`/phrases/words/${setId}`);
+  await expect.element(playAll()).toHaveFocus();
+});
+
+test("a word that does not play on the stage is passed over, and the list says so in the end", async () => {
+  const app = await open();
+  await playAll().click();
+  for (const [index] of wordsIn(setId).entries()) {
+    await expect.poll(() => app.audio.started.length).toBe(index + 1);
+    if (index === 1) app.audio.fail(new ClipPlaybackError("the clip"));
+    else app.audio.finish();
+  }
+  await expect.element(stage()).not.toBeInTheDocument();
+  await expect.element(page.getByText("1 word did not play.")).toBeVisible();
+});
+
+test("a Learner whose screen reader names the words hears them in the list", async () => {
+  localStorage.setItem(englishFirstKey, "on");
+  const app = await open();
+  await playAll().click();
+  await expect.poll(() => app.audio.started.length).toBe(1);
+  await expect.element(word("big")).toHaveAttribute("aria-current", "true");
+  await expect.element(stage()).not.toBeInTheDocument();
+});
+
+test.each(
+  [...drawnSets.keys()].flatMap((id) => [
+    { id, width: 320, height: 640 },
+    { id, width: 390, height: 844 },
+    { id, width: 1024, height: 600 },
+    { id, width: 1440, height: 900 },
+  ]),
+)(
+  "in $id at $width px every word of the stage is whole, with nothing to scroll",
+  async ({ id, width, height }) => {
+    await page.viewport(width, height);
+    const app = await open({}, id);
+    await playAll().click();
+    for (const [index] of wordsIn(id).entries()) {
+      await expect.poll(() => app.audio.started.length).toBe(index + 1);
+      await expect.element(wordNumber(index + 1, wordsIn(id).length)).toBeVisible();
+      const popup = stage().element();
+      expect(popup.scrollHeight).toBeLessThanOrEqual(popup.clientHeight);
+      expect(popup.scrollWidth).toBeLessThanOrEqual(popup.clientWidth);
+      app.audio.finish();
+    }
+  },
+);
 
 test.each(
   [...drawnSets.keys()].flatMap((id) => [
@@ -354,6 +488,27 @@ test.each([
   },
 );
 
+test("while a row opens, its picture is uncovered only as far as the next word has made room", async () => {
+  const app = await open();
+  await setMotion("no-preference");
+  await word("big").click();
+  await expect.poll(() => app.audio.started.length).toBe(1);
+  const row = rowOf("big");
+  const uncovered = row.querySelector(".open-word");
+  const slides = document
+    .getAnimations()
+    .filter(({ effect }) => effect?.getTiming().duration === 300);
+  expect(slides.length).toBeGreaterThan(2);
+  for (const slide of slides) slide.pause();
+  for (const time of [0, 60, 150, 299]) {
+    for (const slide of slides) slide.currentTime = time;
+    if (uncovered === null) throw new Error("no open row");
+    const hidden = Number(/ ([\d.]+)px\)$/.exec(getComputedStyle(uncovered).clipPath)?.[1] ?? 0);
+    const edge = boxOf(uncovered).bottom - hidden;
+    expect(edge).toBeLessThanOrEqual(boxOf(rowOf("small")).top + 1);
+  }
+});
+
 test("on a desktop only the words of the same column make room", async () => {
   await page.viewport(1440, 900);
   const app = await open();
@@ -385,6 +540,7 @@ function endingOn(pack: StudioPack, endsOn: string): StudioPack {
 }
 
 const picture = '[data-slot="moving-picture"]';
+const englishFirstKey = "streetthai.english-first.v1";
 
 async function open(setup: AppSetup = {}, id: string = setId): Promise<MountedApp> {
   const app = await mountApp(`/phrases/words/${id}`, {
@@ -415,6 +571,30 @@ async function hear(app: MountedApp, meaning: string, { taps = 1 } = {}): Promis
 
 function word(meaning: string) {
   return page.getByRole("button", { name: new RegExp(`^${RegExp.escape(meaning)},`) });
+}
+
+function stage() {
+  return page.getByRole("dialog");
+}
+
+function stageWord() {
+  return stage().getByRole("button", { name: /, / });
+}
+
+function wordNumber(at: number, of = wordsIn(setId).length) {
+  return stage().getByText(`${at} of ${of}`, { exact: true });
+}
+
+function yourTurn() {
+  return stage().getByText("Your turn: say it");
+}
+
+function arrow(name: string) {
+  return stage().getByRole("button", { name });
+}
+
+function playAll() {
+  return page.getByRole("button", { name: "Play all", exact: true });
 }
 
 function rowOf(meaning: string): Element {

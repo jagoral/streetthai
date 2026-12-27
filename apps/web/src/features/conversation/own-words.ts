@@ -6,6 +6,7 @@ import {
 } from "@streetthai/content";
 import { useHydrated, useRouteContext, useRouter, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
+import { readInArea } from "../../lib/area.ts";
 import type { Choices } from "./conversation-places.ts";
 import { conversationKey } from "./conversation-store.ts";
 import { contentWithCountry, hasNoCountryLine } from "./own-country.ts";
@@ -81,7 +82,7 @@ export function ownMark({ id }: Pick<PhraseCard, "id">): string | undefined {
   const sign = signs.get(id);
   return sign === undefined
     ? undefined
-    : `try{if(${sign}.test(localStorage.getItem(${JSON.stringify(conversationKey)})))document.documentElement.dataset.own=""}catch(e){}`;
+    : `try{if(${sign}.test(${readInArea(conversationKey)}))document.documentElement.dataset.own=""}catch(e){}`;
 }
 
 function dropMark(): void {

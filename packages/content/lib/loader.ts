@@ -10,6 +10,7 @@ import { indexOf, isVoiced, stepId, type IndexedPack, type Stroke } from "./libr
 import type { SpecialLetter, StoredLists } from "./library-lists.ts";
 import { isLiveReady } from "./live-ready.ts";
 import type { DishLines, OrderChange, ShortOrders } from "./order-lines.ts";
+import type { VerbUse } from "./verb-lines.ts";
 import type { PackEntry, PackLibrary } from "./packs.ts";
 import { parseStudioPack } from "./parse/studio-pack.ts";
 import type {
@@ -222,6 +223,8 @@ export interface ContentCatalog {
   getOrderChanges(this: void, slug: string): Promise<readonly OrderChange[]>;
   /** The shortest ways to order a dish, only with sound. Nothing when its usual one has none yet. */
   getShortOrders(this: void, slug: string): Promise<ShortOrders | undefined>;
+  /** How people use a verb of a Word Set, by its word card: up to three lines, only with sound. Often nothing. */
+  getVerbUses(this: void, wordId: string): Promise<readonly VerbUse[]>;
 }
 
 /**
@@ -230,7 +233,7 @@ export interface ContentCatalog {
  */
 export function createContentCatalog(
   mode: BuildMode,
-  { index, entries, loadOrderLines, loadLists: loadStoredLists }: PackLibrary,
+  { index, entries, loadOrderLines, loadVerbLines, loadLists: loadStoredLists }: PackLibrary,
   waiting: readonly string[] = notYetLive,
   retired: ReadonlyMap<string, string> = retiredPhrases,
 ): ContentCatalog {
@@ -436,6 +439,24 @@ export function createContentCatalog(
     return dishLines;
   }
 
+  let usesOfVerbs: Promise<(wordId: string) => readonly VerbUse[]> | undefined;
+
+  async function loadVerbUses() {
+    const [{ verbUsesOf }, lines] = await Promise.all([import("./verb-lines.ts"), loadVerbLines()]);
+    return verbUsesOf(
+      lines,
+      (line) => shows(line) && admitted.some(({ id }) => id === line.packId),
+    );
+  }
+
+  async function getVerbUses(wordId: string): Promise<readonly VerbUse[]> {
+    usesOfVerbs ??= loadVerbUses().catch((error: unknown) => {
+      usesOfVerbs = undefined;
+      throw error;
+    });
+    return (await usesOfVerbs)(wordId);
+  }
+
   const listDishes = () =>
     loadAll(
       ({ dishes }) => dishes,
@@ -474,6 +495,7 @@ export function createContentCatalog(
     },
     getOrderChanges: async (slug) => (await openDishLines()).changes(slug),
     getShortOrders: async (slug) => (await openDishLines()).shortOrders(slug),
+    getVerbUses,
   };
 }
 
@@ -485,6 +507,10 @@ export function libraryFrom(packs: readonly StudioPack[]): PackLibrary {
     async loadOrderLines() {
       const { orderLinesOf } = await import("./order-lines.ts");
       return orderLinesOf(packs);
+    },
+    async loadVerbLines() {
+      const { verbLinesOf } = await import("./verb-lines.ts");
+      return verbLinesOf(packs);
     },
     async loadLists() {
       const { listsOf } = await import("./library-lists.ts");

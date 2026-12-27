@@ -4,7 +4,7 @@ import { useAwaitsPaidAccess } from "../billing/last-access.ts";
 import { useNextOnHome } from "../features/home/use-next-on-home.ts";
 import { AskPoliteWord } from "../features/learner/ask-polite-word.tsx";
 import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
-import { endOfDay } from "../features/old-lines/end-of-day.ts";
+import { endOfDay } from "../features/old-lines/day-done.ts";
 import { earlierTitle, finishName, nameOfNext } from "../features/old-lines/names.ts";
 import { EmptyScreen, OldPhraseScreen } from "../features/old-lines/old-phrase-screen.tsx";
 import { useOldPhrases } from "../features/old-lines/use-old-phrases.ts";
@@ -73,7 +73,7 @@ function EarlierOnPhone() {
         after={old.isAfter ? finishName : nameOfNext(next)}
         onEnd={() => {
           old.leave();
-          const dayEnd = endOfDay({ ...source, metDays });
+          const dayEnd = endOfDay({ ...source, metDays, places: places.read() });
           if (old.isAfter || next === undefined) {
             void navigate({ to: "/", replace: true });
             return;

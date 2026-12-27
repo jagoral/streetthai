@@ -85,12 +85,12 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
   if (topic === undefined) return null;
   const isInTopic = !standsAlone && list !== "saved";
   const offer = metDays.offer();
-  const hasOldLeft =
+  const canEnd =
     offer !== undefined &&
     metDays.isToday(offer.day) &&
-    offer.lines.some((id) => !offer.passed.includes(id));
+    (dayEnd?.left === 0 || offer.lines.some((id) => !offer.passed.includes(id)));
   const endsDay =
-    isHydrated && isInTopic && hasOldLeft && dayEnd?.until === card.id ? dayEnd : undefined;
+    isHydrated && isInTopic && canEnd && dayEnd?.until === card.id ? dayEnd : undefined;
   const aside = ({ id }: Pick<PhraseCard, "id">) => {
     const hint = ownHint(id);
     if (hint !== undefined)
@@ -128,7 +128,7 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
               )
           : undefined
       }
-      endsDay={endsDay !== undefined}
+      endsDay={endsDay}
       aside={aside}
       answerTo={({ id }, question) => {
         const { occupation } = conversationStore.read();

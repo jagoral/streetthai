@@ -4,6 +4,7 @@ import { lastAccessKey } from "../billing/last-access.ts";
 import { politeWordKey } from "../db/learner-voice-store.ts";
 import { soundsMarkKey } from "../features/sounds/sounds-mark.ts";
 import { placesKey } from "../features/topics/places.ts";
+import { readInArea } from "../lib/area.ts";
 
 /**
  * The HTML of a page is the same for everybody, because only the browser knows the Learner. This marks the
@@ -18,7 +19,7 @@ export function DeviceMarks() {
  * Marks the page of a Learner who says kâ, before it is painted. The HTML of every page speaks with kráp,
  * so what depends on the voice stays hidden, in its place, until the app has put it right (`useVoiced`).
  */
-export const politeMark = `try{if(/^ka/.test(localStorage.getItem(${JSON.stringify(politeWordKey)})))document.documentElement.dataset.polite="ka"}catch(e){}`;
+export const politeMark = `try{if(/^ka/.test(${readInArea(politeWordKey)}))document.documentElement.dataset.polite="ka"}catch(e){}`;
 
 /** Spread it on an element whose words, sound or state depend on the Learner's voice. */
 export function useVoiced(): VoicedMark {
@@ -52,4 +53,4 @@ function dropPoliteMark(): void {
 const settledVoice: VoicedMark = {};
 const waitingVoice: VoicedMark = { "data-voiced": "" };
 
-const marks = `try{var d=document.documentElement.dataset;if(localStorage.getItem(${JSON.stringify(placesKey)}))d.place="";if(localStorage.getItem(${JSON.stringify(soundsMarkKey)}))d.sounds="";if(/"(paidUntil|endedAt)":"/.test(localStorage.getItem(${JSON.stringify(lastAccessKey)})||""))d.hadPass=""}catch(e){}`;
+const marks = `try{var d=document.documentElement.dataset;if(${readInArea(placesKey)})d.place="";if(${readInArea(soundsMarkKey)})d.sounds="";if(/"(paidUntil|endedAt)":"/.test(${readInArea(lastAccessKey)}||""))d.hadPass=""}catch(e){}`;

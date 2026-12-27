@@ -255,7 +255,7 @@ function HomePage() {
             focusReturn={focusReturn}
             soundsMark={soundsMark}
             oldPhrases={day?.left ?? 0}
-            dayEnd={day?.end && { until: day.end.until, isOne: day.end.isOne }}
+            dayEnd={day?.end && { until: day.end.until, left: day.end.left }}
           />
         }
         desktop={
@@ -276,7 +276,13 @@ function HomePage() {
   if (!asked.hasEarlier) return show();
   return (
     <Suspense fallback={show(undefined, true)}>
-      <WithOldPhrases key={today} source={{ ...source, metDays }} stage={shared}>
+      <WithOldPhrases
+        key={today}
+        source={{ ...source, metDays }}
+        stage={shared}
+        focusReturn={focusReturn}
+        memory={stage}
+      >
         {show}
       </WithOldPhrases>
     </Suspense>

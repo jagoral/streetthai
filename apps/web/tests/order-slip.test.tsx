@@ -257,23 +257,6 @@ test("on a laptop the arrows move through the open meats, and Escape closes only
   await expect.poll(address).toBe("/food");
 });
 
-test("an order without a word for its choice has the choice under the line", async () => {
-  const short = shortOrdersOf("pad-kra-pao");
-  if (short === undefined) throw new Error("the dish has no short order");
-  const [usual, ...others] = short.orders;
-  const plain = { ...usual, choice: { meat: "plain", name: "Plain", from: 2, to: 2 } } as const;
-  mountSlip(packDish("pad-kra-pao"), undefined, { ...short, orders: [plain, ...others] });
-  const button = change("plain");
-  await expect.element(button).toBeVisible();
-  expect(boxOf(button.element()).top).toBeGreaterThanOrEqual(boxOf(slot("tone-syllables")).bottom);
-  await button.click();
-  await meats()
-    .getByRole("button", { name: /Chicken$/ })
-    .click();
-  await expect.element(change("chicken")).toBeVisible();
-  expect(boxOf(change("chicken").element()).top).toBeLessThan(boxOf(slot("tone-syllables")).bottom);
-});
-
 test("a dish offers no meat whose plate is not drawn, and keeps its own description", async () => {
   const { description } = packDish("khao-pad");
   await mountApp("/food/khao-pad", { content: recorded });

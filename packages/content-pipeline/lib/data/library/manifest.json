@@ -107,7 +107,7 @@
             "They may reply: I'm Bee. And you?",
             "The wrong register can offend or mislead here.",
             "How locals use it: People give a nickname. Asking an older person works better after you have said your own name.",
-            "From an earlier review: Keep the line, the tip and the Word Meanings. The nickname in both replies is Bee, bii, which men and women both have."
+            "From an earlier review: Keep the line and the Word Meanings. The tip, in exactly these words: À-rai, what, stands where the name will stand in the answer. With someone older, say your own name first and then ask. The nickname in both replies is Bee, bii, which men and women both have."
           ]
         },
         {
@@ -15148,6 +15148,114 @@
             "The line means: Mango smoothie",
             "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
             "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "use-dont-drink",
+          "situation": "A new friend offers you a beer at dinner. You never drink alcohol.",
+          "intent": "Say that you do not drink alcohol, with nothing but the word for not and the verb for drink.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't drink",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "use-can-i-walk-there",
+          "situation": "You ask a local whether a place can be reached on foot.",
+          "intent": "Ask whether you can get there on foot: walk, go, can, and the question word.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Can I walk there?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "use-cant-walk-there",
+          "situation": "A local answers a visitor who asked whether they can walk there. The way is closed.",
+          "intent": "Say that it is not possible to get there on foot: walk, go, not, can.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: You can't walk there",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "use-off-to-bed",
+          "situation": "It is late. You say good night to friends you travel with.",
+          "intent": "Say that you are going to bed now: go, sleep, already, and the softening ná.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm off to bed",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "use-slept-little",
+          "situation": "A friend asks in the morning why you look tired.",
+          "intent": "Say that you slept little last night: last night, sleep, little.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I didn't sleep much last night",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "use-awake-yet",
+          "situation": "In the morning you write to a friend you travel with.",
+          "intent": "Ask whether your friend is awake yet: wake up, or, not yet.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Are you awake yet?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "use-just-woke-up",
+          "situation": "A friend writes to you in the morning, and you were asleep until now.",
+          "intent": "Say that you have only just woken up: just now, wake up.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I've just woken up",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "use-getting-up-tomorrow",
+          "situation": "You plan the next morning with a friend you travel with.",
+          "intent": "Ask what time your friend gets up tomorrow: tomorrow, wake up, what time.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: What time are you getting up tomorrow?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "use-long-wait",
+          "situation": "You ask the staff at the door of a full restaurant.",
+          "intent": "Ask whether the wait is long: wait, long time, and the question word.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Is it a long wait?",
+            "Use only these words. It is the shortest line that people really say here."
           ]
         }
       ],

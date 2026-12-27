@@ -14,6 +14,7 @@ import {
 } from "../../packages/content/index.ts";
 import { listsOf } from "../../packages/content/lists.ts";
 import { orderLinesOf } from "../../packages/content/order-lines.ts";
+import { verbLinesOf } from "../../packages/content/verb-lines.ts";
 import {
   buildUps,
   fullerVersionsOf,
@@ -41,7 +42,7 @@ class WorkingCopyError extends Error {
  * will have. Each phrase of the map, each step of its Build-ups, and each line that belongs to a phrase, as
  * "Less oil" belongs to "Less spicy", gets its own id, meaning and clip addresses and the lines of a published
  * card, its own if it has one, so nothing here is new Thai. So does each word of the Sound Spelling intro and
- * of each Word Set. A line without Word Meanings gets some of
+ * of each Word Set, which keeps its own card too. A line without Word Meanings gets some of
  * usual length. The result is measured and never committed.
  */
 const repoRoot = resolve(import.meta.dirname, "../..");
@@ -57,6 +58,7 @@ const published = await Promise.all(
   ),
 );
 const cards = published.flatMap(({ phrases }) => phrases);
+const wordCards = published.flatMap(({ words }) => words);
 const made = [...topics.map(packOf), ...wordSets.map(setPack), introPack()];
 const filled = [...made, ...published.filter(({ id }) => made.every((pack) => pack.id !== id))];
 
@@ -67,6 +69,7 @@ for (const pack of filled) {
 await writeFile(join(root, "src/content/index.json"), JSON.stringify(indexOf(filled)));
 await writeFile(join(root, "src/content/lists.json"), JSON.stringify(listsOf(filled)));
 await writeFile(join(root, "src/content/order-lines.json"), JSON.stringify(orderLinesOf(filled)));
+await writeFile(join(root, "src/content/verb-lines.json"), JSON.stringify(verbLinesOf(filled)));
 await fillRegistry(filled.map(({ id }) => id));
 console.log(
   `Filled ${root} with ${filled.length} packs and ${topics.flatMap(({ scenes }) => scenes.flatMap(({ phrases }) => phrases)).length} phrases.`,
@@ -157,6 +160,8 @@ function variantOf(phrase: MapPhrase) {
 }
 
 function wordOf({ id, meaning }: Pick<MapWord, "id" | "meaning">, index: number): WordCard {
+  const own = wordCards.find((card) => card.id === id);
+  if (own !== undefined) return { ...own, lines: linesOf(own.lines, id) };
   const model = cards[(id.length + index) % cards.length];
   if (model === undefined) throw new TypeError("the packs have no phrase");
   return { id, status: "generated", meaning, lines: withMeanings(linesOf(model.lines, id)) };

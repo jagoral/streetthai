@@ -355,6 +355,41 @@ describe.each([
   });
 });
 
+test.each([320, 390, 430])(
+  "at %s px every box of a set stands on the same two edges, and its text starts on one line",
+  async (width) => {
+    await page.viewport(width, 844);
+    await open("/phrases/words/numbers", withPass);
+    const act = page.getByRole("button", { name: "Play all", exact: true });
+    await expect.element(act).toBeVisible();
+    const main = page.getByRole("main").element();
+    const boxes = [
+      act.element(),
+      ...main.querySelectorAll(
+        '.word-row-fill, [data-slot="closing-row"], [data-slot="practice-row"]',
+      ),
+    ];
+    expect(boxes.length).toBeGreaterThan(3);
+    for (const box of boxes) {
+      expect(boxOf(box).left).toBeCloseTo(8, 0);
+      expect(boxOf(box).right).toBeCloseTo(width - 8, 0);
+    }
+    const texts = main.querySelectorAll(
+      'h1, .word-lanes-english, [data-slot="closing-row"] > span:first-child',
+    );
+    for (const text of texts) expect(boxOf(text).left).toBeCloseTo(24, 0);
+  },
+);
+
+test("the button of a locked set is as wide as its boxes would be", async () => {
+  await page.viewport(390, 844);
+  await open("/phrases/words/fruits");
+  const act = link("See the Thailand Pass");
+  await expect.element(act).toBeVisible();
+  expect(boxOf(act.element()).left).toBeCloseTo(8, 0);
+  expect(boxOf(act.element()).right).toBeCloseTo(382, 0);
+});
+
 describe.each([
   ["/phrases", 360, 2],
   ["/phrases", 320, 2],

@@ -1,4 +1,4 @@
-import { authSchema } from "@streetthai/api";
+import { authSchema, progressSchema } from "@streetthai/api";
 import { entitlementsSchema } from "@streetthai/entitlements";
 import { getTableConfig } from "drizzle-orm/pg-core";
 import { readFileSync } from "node:fs";
@@ -19,15 +19,18 @@ const migrationSql = (): string => {
     .join("\n");
 };
 
-test("the journaled migrations create every auth and entitlement table and column, snake_case", () => {
+test("the journaled migrations create every auth, progress and entitlement table and column, snake_case", () => {
   const sql = migrationSql();
-  const tables = [...Object.values(authSchema), ...Object.values(entitlementsSchema)].map((table) =>
-    getTableConfig(table),
-  );
+  const tables = [
+    ...Object.values(authSchema),
+    ...Object.values(progressSchema),
+    ...Object.values(entitlementsSchema),
+  ].map((table) => getTableConfig(table));
 
   expect(tables.map(({ name }) => name).toSorted()).toEqual([
     "account",
     "learner_entitlements",
+    "learner_progress",
     "paddle_webhook_events",
     "session",
     "user",

@@ -75,8 +75,6 @@ export function OrderSlip({
         }}
       />
     );
-  const { from = 0, to = 0 } = choice?.choice ?? {};
-  const hasWord = from < to;
   return (
     <section
       aria-labelledby="your-order"
@@ -148,13 +146,14 @@ export function OrderSlip({
                 isOneRow={index > 0 || !isTwoRows}
                 largest={index > 0 ? extra : isTwoRows ? phoneWords.inTwoRows : large}
                 ride={at === index && canPlay ? ride : undefined}
-                over={index === 0 && hasWord ? { from, to, render: meats } : undefined}
+                over={
+                  index === 0 && choice?.choice ? { ...choice.choice, render: meats } : undefined
+                }
                 onPart={(part) => {
                   sound.stop();
                   if (line.clip !== undefined) audio.playPart(line.clip.url, part);
                 }}
               />
-              {index === 0 && !hasWord && <div className="relative">{meats(undefined)}</div>}
             </div>
             {index === 0 && isLonger && longer !== undefined && !isPhone && (
               <LongerWay

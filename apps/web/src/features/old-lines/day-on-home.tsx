@@ -1,9 +1,13 @@
 import { lazy, useEffect, useRef, useState, type ReactNode } from "react";
 import { useIsDesktop } from "../../stage/stage-window.ts";
+import { forgetListStart } from "../../lib/list-start.ts";
+import type { FocusReturn } from "../../lib/focus-return.ts";
+import type { StageMemory } from "../../stage/stage-memory.ts";
+import { stagePlace } from "../../stage/stage-scroll.ts";
 import { useNextOnHome } from "../home/use-next-on-home.ts";
-import { doneDay, type DoneDay } from "./day-done.ts";
+import { phrasesOf } from "../topics/topic-words.ts";
+import { doneDay, endOfDay, type DoneDay } from "./day-done.ts";
 import { DayDoneScreen, DayDoneStage } from "./day-done-parts.tsx";
-import { endOfDay } from "./end-of-day.ts";
 import type { DayEnd } from "./met-days.ts";
 import { finishName, nameOfNext } from "./names.ts";
 import type { OldPhraseStageProps } from "./old-phrase-stage.tsx";
@@ -22,6 +26,8 @@ export interface DayOnHome {
 export interface DayOnHomeProps {
   source: OldPhrasesSource;
   stage: Omit<OldPhraseStageProps, "old" | "content" | "after" | "onEnd">;
+  focusReturn: FocusReturn;
+  memory: Pick<StageMemory, "backTo" | "lastOpen" | "scrolled">;
   children: (day: DayOnHome) => ReactNode;
 }
 
@@ -33,12 +39,12 @@ interface AskedDone {
  * Home for somebody who has met phrases on an earlier day. It is a part of its own, because nobody needs it on
  * their first day.
  */
-export function WithOldPhrases({ source, stage, children }: DayOnHomeProps) {
+export function WithOldPhrases({ source, stage, focusReturn, memory, children }: DayOnHomeProps) {
   const old = useOldPhrases(source);
   const isDesktop = useIsDesktop();
   const { next } = useNextOnHome(source);
   const left = old.at === undefined ? 0 : old.phrases.length - old.at;
-  const end = old.isKnown ? endOfDay(source) : undefined;
+  const end = old.isKnown ? endOfDay({ ...source, places: source.places.read() }) : undefined;
   const askDone = () => doneDay({ ...source, places: source.places.read() });
   /** Asked only when Home opens and when the last old phrase goes, so that nothing changes under a sound. */
   const [done, setDone] = useState<AskedDone | undefined>(undefined);
@@ -51,9 +57,26 @@ export function WithOldPhrases({ source, stage, children }: DayOnHomeProps) {
     const heading = '[data-slot="day-done"] h2, main:not([data-slot="day-done"]) h1';
     document.querySelector<HTMLElement>(heading)?.focus({ preventScroll: true });
   }, [left, day]);
+  /** The list of the Topic opens at the Scene of the day, as on the way back from its first phrase. */
+  const openScene = ({ topic, scene }: DoneDay) => {
+    const [first] = scene.phrases;
+    if (first === undefined) return;
+    const list = phrasesOf(topic.id);
+    memory.lastOpen.set(list, first.id);
+    forgetListStart(list);
+    if (isDesktop) {
+      memory.backTo = list;
+      memory.scrolled.delete(stagePlace(list));
+    }
+    focusReturn.leftFrom(list, first.id);
+  };
+  const showEnd = () => {
+    hasBegun.current = true;
+    setDone({ day: askDone() });
+  };
   return children({
     left,
-    end: end && { ...end, onOpen: old.refresh },
+    end: end && { ...end, onOpen: end.left > 0 ? old.refresh : showEnd },
     instead:
       left > 0 && isDesktop ? (
         <OldPhraseStage
@@ -62,10 +85,9 @@ export function WithOldPhrases({ source, stage, children }: DayOnHomeProps) {
           content={source.content}
           after={old.isAfter ? finishName : nameOfNext(next)}
           onEnd={() => {
-            hasBegun.current = true;
             old.leave();
             old.close();
-            setDone({ day: askDone() });
+            showEnd();
           }}
         />
       ) : (
@@ -76,13 +98,14 @@ export function WithOldPhrases({ source, stage, children }: DayOnHomeProps) {
             voice={stage.voice}
             asksVoice={stage.asksVoice}
             onVoiceChange={stage.onVoiceChange}
+            onOpenScene={() => openScene(day)}
             onGoOn={() => {
               hasBegun.current = true;
               setDone({ day: undefined });
             }}
           />
         ) : (
-          <DayDoneScreen day={day} voice={stage.voice} />
+          <DayDoneScreen day={day} voice={stage.voice} onOpenScene={() => openScene(day)} />
         ))
       ),
   });

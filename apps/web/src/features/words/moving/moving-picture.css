@@ -93,3 +93,34 @@
     transform: rotate(18deg);
   }
 }
+
+/* A word that has the whole screen. The picture leaves room for the word, the head and the buttons. */
+.stage-word {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  outline-offset: -6px;
+  touch-action: manipulation;
+  transition: opacity 140ms linear;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  & .moving-picture {
+    width: min(100%, max(14rem, (100dvh - 26rem) * 1.93));
+    border-radius: 0;
+
+    @media (min-width: 640px) {
+      border-radius: 28px;
+    }
+  }
+
+  & .tone-line {
+    width: 100%;
+    justify-content: center;
+  }
+}

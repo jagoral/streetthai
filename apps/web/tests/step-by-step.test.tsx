@@ -62,7 +62,7 @@ test("once its last step was seen it has a tick, also after a visit from the Top
   await app.router.navigate({ to: "/phrases/$id", params: { id: "pay-by-scan" } });
   await expect.element(way).toBeVisible();
   await app.router.navigate({ to: "/phrases/build/$id", params: { id: "can" }, hash: "4" });
-  await expect.element(page.getByText(/^The sentence is complete/)).toBeVisible();
+  await expect.element(page.getByText(/^After a verb, /)).toBeVisible();
   await app.router.navigate({ to: "/phrases/$id", params: { id: "pay-by-scan" } });
   await expect.element(page.getByRole("link", { name: "Learn it in 4 steps, done" })).toBeVisible();
 });

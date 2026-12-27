@@ -114,6 +114,7 @@ export function createAuth(adapters: AuthDependencies) {
     baseURL: adapters.baseURL,
     secret: adapters.secret,
     database: adapters.database,
+    session: { expiresIn: sessionDays * 24 * 60 * 60 },
     advanced: { database: { generateId: () => adapters.generateId() } },
     plugins: [
       bearer(),
@@ -157,6 +158,8 @@ export function createAuth(adapters: AuthDependencies) {
   };
 }
 
+/** Counted from the last visit, because each day of use renews it. As long as a Thailand Pass. */
+const sessionDays = 90;
 const emailCodeLength = 6;
 const emailCodeTtlMinutes = 10;
 

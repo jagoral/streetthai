@@ -27,7 +27,15 @@ import { PlayAllButton } from "./play-all-button.tsx";
 import { countSetWords, rowsInTwoColumns, wordsOf, wordsTitle } from "./set-words.ts";
 import { rowsOf, usePlayAll, type PlayAllHere } from "./use-play-all.ts";
 import { WaitingWordRow } from "./word-row.tsx";
-import { ClosingRow, Hint, LettersLink, SaidLine, SetNote, WordRows } from "./word-set-parts.tsx";
+import {
+  ClosingRow,
+  Hint,
+  LettersLink,
+  SaidLine,
+  SetNote,
+  useWordPictures,
+  WordRows,
+} from "./word-set-parts.tsx";
 import type { WordSetScreenProps } from "./word-set-screen.tsx";
 
 export interface WordSetStageProps extends Omit<WordSetScreenProps, "topic" | "onBack"> {
@@ -62,6 +70,7 @@ export function WordSetStage({
   const hint = useRef<HTMLParagraphElement>(null);
   const act = useRef<HTMLButtonElement>(null);
   const edges = useScrollEdges(scroller, words.cards);
+  const pictures = useWordPictures({ set });
   const playAll = usePlayAll({
     cards: words.cards,
     voice,
@@ -71,6 +80,7 @@ export function WordSetStage({
     motion,
     page,
     scroller,
+    hasPictures: pictures !== undefined,
   });
   const isOn = playAll.state.at !== undefined;
   const isWaiting = state === "loading";
@@ -194,6 +204,7 @@ export function WordSetStage({
           <WordRows
             set={set}
             cards={words.cards}
+            pictures={pictures}
             isLate={words.isLate}
             playAll={playAll}
             onHeard={onHeard}

@@ -1,4 +1,4 @@
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
@@ -11,6 +11,10 @@ interface CliArgs {
   configPath: string;
   extraArgs: string[];
 }
+
+/** TLC may take a whole machine in CI. Elsewhere somebody works on it. */
+const isCi = process.env["CI"] !== undefined;
+const longestLocalRun = 5 * 60_000;
 
 try {
   const cli = parseCliArgs(process.argv.slice(2));
@@ -49,30 +53,22 @@ try {
 
   const metadir = await mkdtemp(join(tmpdir(), "streetthai-tlc-"));
   try {
-    const result = spawnSync(
-      java.javaBin,
-      [
-        "-XX:+UseParallelGC",
-        "-cp",
-        jar.jarPath,
-        "tlc2.TLC",
-        "-workers",
-        "auto",
-        "-cleanup",
-        "-noGenerateSpecTE",
-        "-metadir",
-        metadir,
-        "-config",
-        cli.configPath,
-        ...cli.extraArgs,
-        cli.specPath,
-      ],
-      { stdio: "inherit" },
-    );
-    if (result.error) {
-      throw result.error;
-    }
-    process.exitCode = result.status ?? 1;
+    process.exitCode = await runGently(java.javaBin, [
+      "-XX:+UseParallelGC",
+      "-cp",
+      jar.jarPath,
+      "tlc2.TLC",
+      "-workers",
+      isCi ? "auto" : "2",
+      "-cleanup",
+      "-noGenerateSpecTE",
+      "-metadir",
+      metadir,
+      "-config",
+      cli.configPath,
+      ...cli.extraArgs,
+      cli.specPath,
+    ]);
   } finally {
     await rm(metadir, { recursive: true, force: true });
   }
@@ -115,6 +111,22 @@ function parseCliArgs(argv: readonly string[]): CliArgs {
     configArg !== undefined ? resolve(configArg) : specPath.replace(/\.tla$/, ".cfg");
 
   return { specPath, configPath, extraArgs };
+}
+
+/** Runs TLC until it ends, and ends it when this process is told to stop, so that none is left behind. */
+async function runGently(command: string, args: readonly string[]): Promise<number> {
+  const child = isCi
+    ? spawn(command, args, { stdio: "inherit" })
+    : spawn("nice", ["-n", "15", command, ...args], { stdio: "inherit", timeout: longestLocalRun });
+  const stop = () => child.kill();
+  for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"] as const) process.once(signal, stop);
+  return new Promise((resolveExit, reject) => {
+    child.once("error", reject);
+    child.once("exit", (code) => {
+      if (code === null) console.error("TLC was stopped before it had checked everything.");
+      resolveExit(code ?? 1);
+    });
+  });
 }
 
 function runCommandSync(command: string, args: readonly string[]): CommandOutput {
