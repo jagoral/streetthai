@@ -373,7 +373,9 @@ export function HomeStage({
       {next?.isRepeat === true ? (
         <div className="h-7 shrink-0" />
       ) : (
-        <HomeRow answer={answer} voice={replyVoice} playback={answerPlayback} />
+        <div data-settled={settled} className={cn("shrink-0", hiddenForPlace)}>
+          <HomeRow answer={answer} voice={replyVoice} playback={answerPlayback} />
+        </div>
       )}
       <p aria-live="polite" data-slot="said-answer" className="sr-only">
         {answer !== undefined && phrase?.id === heardHere && `They may say: ${answer.meaning}`}

@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useRef, type ReactNode } from "react";
+import { lazy, useEffect, useRef, type ReactNode } from "react";
 import { useIsDesktop } from "../../stage/stage-window.ts";
 import { useNextOnHome } from "../home/use-next-on-home.ts";
 import { endOfDay, type EndOfDay } from "./end-of-day.ts";
@@ -42,24 +42,22 @@ export function WithOldPhrases({ source, stage, children }: DayOnHomeProps) {
     left,
     end: end && { ...end, onOpen: old.refresh },
     stage: left > 0 && isDesktop && (
-      <Suspense fallback={<main aria-busy="true" className="h-dvh bg-background" />}>
-        <OldPhraseStage
-          {...stage}
-          old={old}
-          content={source.content}
-          after={nameOfNext(next)}
-          onEnd={() => {
-            hasBegun.current = true;
-            old.leave();
-            old.close();
-          }}
-        />
-      </Suspense>
+      <OldPhraseStage
+        {...stage}
+        old={old}
+        content={source.content}
+        after={nameOfNext(next)}
+        onEnd={() => {
+          hasBegun.current = true;
+          old.leave();
+          old.close();
+        }}
+      />
     ),
   });
 }
 
-/** Only a desktop loads it. */
+/** Only a desktop loads it. Home waits for it as it waits for this part, so that nothing goes away in between. */
 const OldPhraseStage = lazy(async () => {
   const { OldPhraseStage: component } = await import("./old-phrase-stage.tsx");
   return { default: component };

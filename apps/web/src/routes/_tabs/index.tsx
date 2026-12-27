@@ -17,9 +17,10 @@ import {
   useLearner,
   useLearnerVoiceChoice,
 } from "../../features/learner/use-learner-voice.ts";
-import type { DayOnHome } from "../../features/old-lines/day-on-home.tsx";
+import type { DayOnHome, DayOnHomeProps } from "../../features/old-lines/day-on-home.tsx";
 import { useOpener } from "../../lib/focus-return.ts";
 import { ByWidth } from "../../stage/by-width.tsx";
+import { isDesktopWindow } from "../../stage/stage-window.ts";
 
 export const Route = createFileRoute("/_tabs/")({
   loader: async ({ context: { content } }) => {
@@ -168,11 +169,23 @@ function LandingStates({ content, startRef, onStart, onResume }: LandingStatesPr
 
 const states: readonly (Voice | undefined)[] = [undefined, "male", "female"];
 
-/** Only a day after the first one needs it, so it is not in the code that Home starts with. */
+/**
+ * Only a day after the first one needs it, so it is not in the code that Home starts with. Where it does not
+ * load, Home goes on with the new phrases.
+ */
 const WithOldPhrases = lazy(async () => {
-  const { WithOldPhrases: component } = await import("../../features/old-lines/day-on-home.tsx");
-  return { default: component };
+  try {
+    const [part] = await Promise.all([
+      import("../../features/old-lines/day-on-home.tsx"),
+      isDesktopWindow() && import("../../features/old-lines/old-phrase-stage.tsx"),
+    ]);
+    return { default: part.WithOldPhrases };
+  } catch {
+    return { default: ({ children }: DayOnHomeProps) => children(dayWithoutOldPhrases) };
+  }
 });
+
+const dayWithoutOldPhrases: DayOnHome = { left: 0, stage: undefined, end: undefined };
 
 function HomePage() {
   const {
