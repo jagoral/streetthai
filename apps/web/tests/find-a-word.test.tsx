@@ -89,7 +89,7 @@ test("nothing found says so, and Clear and Escape bring the list back", async ()
   await expect
     .element(page.getByRole("status"))
     .toHaveTextContent(
-      "Nothing found for “elephant”. Try another word. Dishes are found by name, such as Pad thai, or by words such as soup and noodles, not by what is in them.",
+      "Nothing found for “elephant”. Try another word. Dishes are found by name, such as Pad Thai, or by words such as soup and noodles, not by what is in them.",
     );
   expect(headings().length).toBeGreaterThan(1);
   await page.getByRole("button", { name: "Clear" }).click();
@@ -133,7 +133,7 @@ test("a food finds its word, and no dish that has it in its description", async 
   await field().fill("coconut");
   await expect.poll(headings).toEqual(["Words"]);
   const howFound = page.getByText(
-    "Dishes are found by name, such as Pad thai, or by words such as soup and noodles, not by what is in them.",
+    "Dishes are found by name, such as Pad Thai, or by words such as soup and noodles, not by what is in them.",
   );
   await expect.element(ofFoods()).toBeVisible();
   await expect.element(page.getByText(notEverything, { exact: true })).toBeVisible();
@@ -142,7 +142,7 @@ test("a food finds its word, and no dish that has it in its description", async 
   await expect
     .element(page.getByRole("status"))
     .toHaveTextContent(
-      `Nothing found for “coconut curry”. Try another word. This search cannot tell you what is in a dish. It finds dishes by name, such as Pad thai, or by words such as soup and noodles. ${notEverything}`,
+      `Nothing found for “coconut curry”. Try another word. This search cannot tell you what is in a dish. It finds dishes by name, such as Pad Thai, or by words such as soup and noodles. ${notEverything}`,
     );
   await field().fill("curry");
   await expect.poll(headings).toEqual(["How to order"]);
@@ -252,7 +252,7 @@ test("a food that finds only phrases says how dishes are found", async () => {
   await expect
     .element(
       page.getByText(
-        "This search cannot tell you what is in a dish. It finds dishes by name, such as Pad thai, or by words such as soup and noodles.",
+        "This search cannot tell you what is in a dish. It finds dishes by name, such as Pad Thai, or by words such as soup and noodles.",
       ),
     )
     .toBeVisible();
@@ -734,7 +734,7 @@ async function open(setup: AppSetup): Promise<MountedApp> {
 /** The line that stands first when somebody looks for a food. */
 function ofFoods() {
   return page.getByText(
-    "This search cannot tell you what is in a dish. It finds dishes by name, such as Pad thai, or by words such as soup and noodles.",
+    "This search cannot tell you what is in a dish. It finds dishes by name, such as Pad Thai, or by words such as soup and noodles.",
   );
 }
 
