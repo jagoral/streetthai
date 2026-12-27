@@ -58,9 +58,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+          key: playwright-shell-${{ runner.os }}-${{ steps.playwright.outputs.version }}
       - if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: bun x playwright install chromium
+        run: bun x playwright install --only-shell chromium
       - run: bun tools/library-size/fill-library.ts
       - run: echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - run: bun x turbo run typecheck lint build
@@ -107,8 +107,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+          key: playwright-shell-${{ runner.os }}-${{ steps.playwright.outputs.version }}
       - if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: bun x playwright install chromium
+        run: bun x playwright install --only-shell chromium
       - run: bun tools/library-size/fill-library.ts
       - run: bun run test:browser --shard=${{ matrix.part }}/4

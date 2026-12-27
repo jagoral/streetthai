@@ -280,6 +280,7 @@ test.each([...drawnSets.keys()])(
         await expect.poll(step).toBe(wanted);
         expect(movements(), `${meaning}, step ${wanted}`).not.toEqual([]);
         finishMovements();
+        for (const slide of slides()) slide.finish();
         await framesPassed();
         expect(movements(), `${meaning}, step ${wanted}`).toEqual([]);
         await say(app, meaning);
@@ -495,13 +496,11 @@ test("while a row opens, its picture is uncovered only as far as the next word h
   await expect.poll(() => app.audio.started.length).toBe(1);
   const row = rowOf("big");
   const uncovered = row.querySelector(".open-word");
-  const slides = document
-    .getAnimations()
-    .filter(({ effect }) => effect?.getTiming().duration === 300);
-  expect(slides.length).toBeGreaterThan(2);
-  for (const slide of slides) slide.pause();
+  const sliding = slides();
+  expect(sliding.length).toBeGreaterThan(2);
+  for (const slide of sliding) slide.pause();
   for (const time of [0, 60, 150, 299]) {
-    for (const slide of slides) slide.currentTime = time;
+    for (const slide of sliding) slide.currentTime = time;
     if (uncovered === null) throw new Error("no open row");
     const hidden = Number(/ ([\d.]+)px\)$/.exec(getComputedStyle(uncovered).clipPath)?.[1] ?? 0);
     const edge = boxOf(uncovered).bottom - hidden;
@@ -632,6 +631,11 @@ function finishMovements(): void {
   for (const one of document.querySelector(picture)?.getAnimations({ subtree: true }) ?? []) {
     one.finish();
   }
+}
+
+/** The movements that make room for an open row. A click waits until its row stands still. */
+function slides(): readonly Animation[] {
+  return document.getAnimations().filter(({ effect }) => effect?.getTiming().duration === 300);
 }
 
 async function setMotion(value: "reduce" | "no-preference"): Promise<void> {

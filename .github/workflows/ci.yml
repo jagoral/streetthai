@@ -38,9 +38,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+          key: playwright-shell-${{ runner.os }}-${{ steps.playwright.outputs.version }}
       - if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: bun x playwright install chromium
+        run: bun x playwright install --only-shell chromium
       - run: bun run check:no-browser
       - run: bun run test:e2e
 
@@ -76,9 +76,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+          key: playwright-shell-${{ runner.os }}-${{ steps.playwright.outputs.version }}
       - if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: bun x playwright install chromium
+        run: bun x playwright install --only-shell chromium
       - run: bun run test:browser --shard=${{ matrix.part }}/4
 
   # Not `always()`: in a cancelled run it would wait for a machine, and the next run waits for this one to end.
