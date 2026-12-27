@@ -1,14 +1,16 @@
-import { expect, test } from "vitest";
+import { expect, onTestFinished, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import type { UnclaimedQuestion } from "../src/sync/unclaimed.ts";
 import { daysAfter } from "./billing-harness.ts";
 import {
   expectNoHorizontalOverflow,
+  expectOnTop,
   expectReadable,
   expectTargets,
   settle,
   type PageSize,
 } from "./screen-checks.ts";
+import { resetZoom, zoomText } from "./zoom-text.ts";
 import { mountSettings, row, useSettingsPage } from "./settings-harness.tsx";
 
 useSettingsPage("streetthai-unclaimed-rows");
@@ -51,6 +53,33 @@ test.each([
   expectTargets(question.element());
   expectReadable(question.element());
 });
+
+test.each([
+  ["a phone", phone],
+  ["a laptop", [1280, 800]],
+] as const)(
+  "on %s the row and the question are whole in the dark with text at 200%%",
+  async (_, size) => {
+    document.documentElement.classList.add("dark");
+    onTestFinished(async () => {
+      document.documentElement.classList.remove("dark");
+      await resetZoom();
+    });
+    await openSettings(size, [[12, 3]]);
+    await zoomText(2);
+    await expect.element(rows).toBeVisible();
+    expectNoHorizontalOverflow(rows.element());
+    expectReadable(rows.element());
+    await rows.click();
+    await expect.element(question).toBeVisible();
+    await settle(question.element());
+    expectNoHorizontalOverflow(question.element());
+    expectReadable(question.element());
+    const no = page.getByRole("button", { name: "No, they are not mine" });
+    no.element().scrollIntoView({ block: "nearest" });
+    await expectOnTop(no);
+  },
+);
 
 test("a yes there adds the phrases and loads the app anew", async () => {
   const calls = await openSettings(phone, [[12, 3]]);
