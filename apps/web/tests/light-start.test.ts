@@ -20,11 +20,10 @@ test.each([
 });
 
 test("no phone loads the Word Sets or the dishes at its start, and one other file has them all", () => {
-  const texts = [
-    ...lists.dishes.map(({ description }) => description),
-    ...lists.wordSets.flatMap(({ note }) => note ?? []),
-  ].map((text) => text.slice(0, 40));
-  expect(texts.length).toBeGreaterThan(60);
+  const dishes = lists.dishes.map(({ description }) => description);
+  const notes = lists.wordSets.flatMap(({ note }) => note ?? []);
+  expect(Math.min(dishes.length, notes.length)).toBeGreaterThan(10);
+  const texts = [...dishes, ...notes].map((text) => text.slice(0, 40));
   const start = scripts.map(built);
   expect(texts.filter((text) => start.some((code) => code.includes(text)))).toEqual([]);
   const later = readdirSync(join(publicDir, "assets"))

@@ -1,5 +1,6 @@
 import * as z from "zod/mini";
 import { conversationTopic, helloTopic } from "./data/first-conversation.ts";
+import { soundIntroPack } from "./data/sound-intro.ts";
 import { firstConversationFrom } from "./first-conversation.ts";
 import { lineWords, matchWords, type LineWord } from "./line-words.ts";
 import {
@@ -69,8 +70,9 @@ const indexedPackSchema = z.strictObject({
   ),
   phrases: z.array(indexedPhraseSchema),
   /**
-   * `isVoiced` says that both voices have a clip of the word. A Word Set has only words here that a Build-up
-   * says; all of them are in `lists.json`.
+   * `isVoiced` says that both voices have a clip of the word. Only the words of a Topic and of the Sound
+   * Spelling intro are here, and those that a Build-up says. The words of a Word Set are in `lists.json`, and
+   * others, such as the short orders of a dish, load with their pack.
    */
   words: z.array(
     z.strictObject({
@@ -136,7 +138,9 @@ export function indexOf(packs: readonly StudioPack[]): LibraryIndex {
         ...(card.cue === undefined ? {} : { cue: card.cue }),
       })),
       words: words
-        .filter(({ id: word }) => wordSet === undefined || steps.has(word))
+        .filter(
+          ({ id: word }) => topic !== undefined || pack.id === soundIntroPack || steps.has(word),
+        )
         .map((word) => ({
           id: word.id,
           status: word.status,

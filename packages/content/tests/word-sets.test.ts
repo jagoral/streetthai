@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import {
   createContentCatalog,
+  indexOf,
   libraryFrom,
   parseStudioPack,
   StudioPackError,
@@ -50,6 +51,15 @@ describe("the Word Sets of a build", () => {
       ...catalog.wordSets[0],
       words: [{ meaning: "mango" }],
     });
+  });
+
+  test("the index has the words of a Topic, and none of a Word Set or of a pack with dishes", () => {
+    const orders = parseStudioPack({
+      ...pack({ id: "orders", phrases: [], prices: [], dishes: [] }),
+      words: [word("order-mango", "Mango", mango)],
+    });
+    const index = indexOf([{ ...topicPack(), words: orders.words }, fruitSet(), orders]);
+    expect(index.map(({ words }) => words.map(({ id }) => id))).toEqual([["order-mango"], [], []]);
   });
 
   test("lists that did not load are asked for again", async () => {
