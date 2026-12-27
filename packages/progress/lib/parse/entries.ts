@@ -49,7 +49,7 @@ const choice = {
   number: count,
 };
 
-const heldEntrySchema = z.discriminatedUnion("kind", [
+export const heldEntrySchema = z.discriminatedUnion("kind", [
   phraseSchema,
   lineSchema,
   saveSchema,
@@ -107,6 +107,11 @@ export interface ReadRequest extends ProgressRequest {
   readonly unreadable: number;
 }
 
+/** The part of an entry that names it. */
+export type NamedEntry =
+  | Pick<Extract<HeldEntry, Record<"kind", "offer">>, "kind">
+  | Pick<Exclude<HeldEntry, Record<"kind", "offer">>, "kind" | "id">;
+
 /** What an account holds, by the names of the entries. */
 export interface HeldProgress {
   readonly entries: ReadonlyMap<string, HeldEntry>;
@@ -138,6 +143,6 @@ export function parseHeldProgress(stored: string): HeldProgress {
 }
 
 /** What an entry is known by. An account has one offer, the one of the newest day. */
-export function nameOf(entry: HeldEntry | SentEntry): string {
+export function nameOf(entry: NamedEntry): string {
   return entry.kind === "offer" ? entry.kind : `${entry.kind}:${entry.id}`;
 }

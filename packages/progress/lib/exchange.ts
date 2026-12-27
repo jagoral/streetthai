@@ -76,7 +76,7 @@ export function exchangeProgress(
 }
 
 /** The entry that holds both, or `undefined` when nothing of the sent one can be taken. */
-function joinEntry(
+export function joinEntry(
   held: HeldEntry | undefined,
   sent: SentEntry,
   today: Day,
