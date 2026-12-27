@@ -19,6 +19,7 @@ import { hasPicture, TopicPicture } from "../topics/topic-picture.tsx";
 import { seePass } from "../topics/topic-words.ts";
 import { EnglishFirstSwitch } from "./english-first-switch.tsx";
 import type { EnglishFirst } from "./english-first.ts";
+import { NotOrQuestion } from "./not-or-question.tsx";
 import { PlayAllButton } from "./play-all-button.tsx";
 import type { PhraseBehind } from "./phrase-words.ts";
 import { countSetWords, wordsOf, wordsTitle } from "./set-words.ts";
@@ -243,6 +244,14 @@ export function WordSetScreen({
               {playAll.message}
             </p>
             <SaidLine playAll={playAll} />
+            <NotOrQuestion
+              set={set}
+              playAll={playAll}
+              audio={audio}
+              voice={voice}
+              motion={motion}
+              className="-mx-4 mt-4"
+            />
           </>
         ) : state === "loading" ? (
           <ul aria-label={wordsTitle} className="-mx-4 pt-3">
