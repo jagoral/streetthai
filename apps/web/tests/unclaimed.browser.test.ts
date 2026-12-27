@@ -94,6 +94,21 @@ async function annIsHere(change: (record: AreaRecord) => Partial<AreaRecord> = (
   };
 }
 
+/** The next start of the app, which deletes old areas. */
+function startAgain(changed: Partial<Parameters<typeof deleteOldAreas>[0]> = {}) {
+  return deleteOldAreas({
+    openAll,
+    openLocks: () => navigator.locks,
+    inAreaTurn,
+    inSavedTurn,
+    openDatabase,
+    deleteDatabase: (name) => deleteDb({ storage: getRxStorageDexie(), name }),
+    today,
+    newId,
+    ...changed,
+  });
+}
+
 test.each([
   ["the first area", ""],
   ["a later area", guest],
@@ -116,16 +131,7 @@ test.each([
   expect(server.account.entries.has("phrase:thank-you")).toBe(true);
   expect(await tab.find()).toBeUndefined();
 
-  await deleteOldAreas({
-    openAll,
-    openLocks: () => navigator.locks,
-    inAreaTurn,
-    inSavedTurn,
-    openDatabase,
-    deleteDatabase: (name) => deleteDb({ storage: getRxStorageDexie(), name }),
-    today,
-    newId,
-  });
+  await startAgain();
   expect(
     Object.keys(localStorage).filter((key) => key !== areaKey && !key.startsWith(mine)),
   ).toEqual([]);
@@ -258,4 +264,89 @@ test("an answer after the person has signed out changes nothing", async () => {
   await question?.yes();
   expect(tab.opened()).toEqual([]);
   expect(localStorage.getItem(guest + removedKey)).toBeNull();
+});
+
+test.each([
+  ["opened", "", ["bye"], []],
+  ["saved", "", [], ["bye"]],
+  ["opened", guest, ["bye"], []],
+  ["saved", guest, [], ["bye"]],
+])(
+  "a phrase that a forgotten tab %s after the yes, in the area '%s', is asked about and not lost",
+  async (_, prefix, opened, saved) => {
+    await learnAsGuest(prefix, ["hello"], ["hello"]);
+    const tab = await annIsHere();
+    await (await tab.find())?.yes();
+    await learnAsGuest(prefix, opened, saved);
+
+    await startAgain();
+    await startAgain();
+
+    const question = await tab.find();
+    expect(question).toMatchObject({
+      found: { opened: 1 + opened.length, saved: 1 + saved.length },
+    });
+    await question?.yes();
+    expect(tab.opened()).toHaveLength(1 + opened.length);
+    expect(tab.saved()).toHaveLength(1 + saved.length);
+    const { entries } = await tab.record.note();
+    expect(entries.filter(({ kind }) => kind === "save")).toHaveLength(1 + saved.length);
+
+    await startAgain();
+    expect(localStorage.getItem(prefix + removedKey)).toBeNull();
+    expect(await tab.findAll()).toEqual([]);
+  },
+);
+
+test("an area that was taken goes on another day too, also after a deletion that stopped half-way", async () => {
+  await learnAsGuest(guest, ["hello"], ["hello"]);
+  const tab = await annIsHere();
+  await (await tab.find())?.yes();
+  day += 1;
+
+  await startAgain({
+    deleteDatabase: async (name) => {
+      await deleteDb({ storage: getRxStorageDexie(), name });
+      throw new Error("the app is gone");
+    },
+  });
+  expect(await tab.find()).toBeUndefined();
+  await startAgain();
+
+  expect(Object.keys(localStorage).filter((key) => key.startsWith(guest))).toEqual([]);
+});
+
+test("when the look before a deletion stops, the question comes once more", async () => {
+  await learnAsGuest(guest, ["hello"], []);
+  const tab = await annIsHere();
+  await (await tab.find())?.yes();
+
+  await startAgain({ openDatabase: () => Promise.reject(new Error("the app is gone")) });
+
+  expect(await tab.find()).toMatchObject({ found: { opened: 1 } });
+});
+
+test("a look at an area waits while somebody signs in, and finds nothing that was taken meanwhile", async () => {
+  await learnAsGuest(guest, ["hello"], []);
+  const tab = await annIsHere();
+  let look: Promise<unknown> | undefined;
+  await inAreaTurn(async () => {
+    look = tab.find();
+    localStorage.setItem(guest + removedKey, "1");
+  });
+  expect(await look).toBeUndefined();
+});
+
+test("a save that a forgotten tab only removes after the yes brings no question", async () => {
+  await learnAsGuest(guest, ["hello"], ["hello", "bye"]);
+  const tab = await annIsHere();
+  await (await tab.find())?.yes();
+  const { memoryBank, close } = await openDatabase(databaseBehind(guest));
+  await memoryBank.remove(["bye"]);
+  await close();
+
+  await startAgain();
+
+  expect(Object.keys(localStorage).filter((key) => key.startsWith(guest))).toEqual([]);
+  expect(tab.saved()).toHaveLength(2);
 });
