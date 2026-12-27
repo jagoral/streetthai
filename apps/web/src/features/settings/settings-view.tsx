@@ -23,6 +23,7 @@ import { SignInSteps } from "../account/sign-in-sheet.tsx";
 import type { SignIn } from "../account/use-sign-in.ts";
 import { useLearner } from "../learner/use-learner-voice.ts";
 import type { LeftProgress } from "./left-progress.ts";
+import type { UnclaimedOffer } from "./unclaimed-rows.tsx";
 import { PoliteWordRow } from "./polite-word-sheet.tsx";
 import { ThemeChoice } from "./theme-choice.tsx";
 import {
@@ -45,6 +46,7 @@ export interface SettingsViewProps {
   readonly isSignInOpen: boolean;
   readonly onSignInOpenChange: (open: boolean) => void;
   readonly leftProgress?: LeftProgress | undefined;
+  readonly unclaimed?: UnclaimedOffer | undefined;
 }
 
 /**
@@ -73,6 +75,7 @@ function SettingsRows({
   isSignInOpen,
   onSignInOpenChange,
   leftProgress,
+  unclaimed,
 }: SettingsViewProps) {
   const { db } = useStreetThaiDb(connection);
   const session = useLearnerSession(billingApi.session);
@@ -114,6 +117,13 @@ function SettingsRows({
             </Suspense>
           </li>
         )}
+        {session !== null && unclaimed !== undefined && (
+          <li>
+            <Suspense fallback={null}>
+              <UnclaimedRows offer={unclaimed} device="phone" />
+            </Suspense>
+          </li>
+        )}
         <li>
           <AccessRow access={access} now={clock.now()} focusReturn={focusReturn} />
         </li>
@@ -152,6 +162,10 @@ function SettingsRows({
     </>
   );
 }
+
+const UnclaimedRows = lazy(async () => ({
+  default: (await import("./unclaimed-rows.tsx")).UnclaimedRows,
+}));
 
 const RemoveProgressRow = lazy(async () => ({
   default: (await import("./remove-progress.tsx")).RemoveProgressRow,

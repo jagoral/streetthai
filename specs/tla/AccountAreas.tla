@@ -16,7 +16,8 @@
         Remove = removeLeftProgress
     - apps/web/src/sync/delete-old-areas.ts: Delete = deleteOldAreas
     - apps/web/src/sync/area-hold.ts: tabArea, as other tabs see it
-    Claim has no code yet, and nothing calls these functions while apps/web/src/lib/area-switch.ts is off.
+    - apps/web/src/sync/unclaimed.ts: Claim = the yes of findUnclaimed
+    Nothing calls these functions while apps/web/src/lib/area-switch.ts is off.
 
   Last confirmed sync commit:
     the change that adds apps/web/src/sync/delete-old-areas.ts, for the functions above

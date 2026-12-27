@@ -127,7 +127,9 @@ export function createSavedNotes(openStorage: () => NoteStorage): SavedNotes {
   };
 }
 
-const prefix = "streetthai.saved-note.v1:";
+/** Stands in front of the key of each note. */
+export const noteKeyPrefix = "streetthai.saved-note.v1:";
+const prefix = noteKeyPrefix;
 
 /** Stands after every time. */
 const later = "~";
