@@ -106,12 +106,12 @@ export const sea: MapTopic = {
           meaning: "One coconut, please.",
           intent:
             "Order a whole young coconut to drink from: ask for or take, coconut, one, with the right counting word.",
-          hint: "The tip explains the counting word for fruit, or the swap for two.",
+          hint: "Keep the line, the Word Meanings, the tip and the first reply. The second reply is only the price, in the form of the reply Fifty baht on the card One mat, please: sixty and baht.",
           sentence: "statement",
           to: "vendor",
           verbs: ["ask-for"],
           warnings: [],
-          replies: ["Would you like it cold?", "Fifty baht."],
+          replies: ["Would you like it cold?", "Sixty baht."],
           swapIn: "two coconuts",
         },
         {
