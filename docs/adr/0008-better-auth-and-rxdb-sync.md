@@ -104,6 +104,7 @@ So that old lines can come back, [`met-days.ts`](../../apps/web/src/features/old
 - **A phrase counts as met** when it was heard or left with Next, where it also becomes the Learner's place in a Topic. The Learner's own lines in the first conversation count at its end, the country only when it has a line.
 - **A day begins at local midnight.** A day that is one ahead, after a flight to the west, counts as today. A day further ahead comes from a wrong clock and is ignored once the line is met again.
 - **[`oldLines`](../../apps/web/src/features/old-lines/old-lines.ts) decides the order:** the lines met on the fewest days first, then those met the longest ago. How many of them a screen shows is up to the screen.
+- **[`offerFrom`](../../apps/web/src/features/old-lines/offer.ts) chooses six of them for a day,** four before the new phrases and two after. Up to three that the Learner forgot come first. One place goes to a phrase that came back before and has rested, two days after the first time and four after a later one. The other places go to phrases that never came back, and in both groups those of a conversation come first: the Topic "Getting to know people" and the lines of the first talk. So every phrase of days 1 to 6 comes back by day 7, at one Scene a day. The price is that fewer come back twice, because six places cannot do both. The tests in [`old-lines.test.ts`](../../apps/web/tests/old-lines.test.ts) hold the promises for one week, two weeks and two skipped days.
 
 ## The Memory Bank is one document per saved phrase
 
