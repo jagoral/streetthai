@@ -89,7 +89,10 @@ export class ClipPlaybackError extends Error {
 export function createHtmlAudioPlayer(
   createElement: () => HTMLAudioElement = () => new Audio(),
   parts: PartPlayer = createPartPlayer(),
-  fetchClip: FetchClip = (url, init) => fetch(url, init),
+  fetchClip: FetchClip = async (url, init) => {
+    await new Promise((resolve) => setTimeout(resolve, 3000));
+    return fetch(url, init);
+  },
 ): AudioPlayer {
   let element: HTMLAudioElement | undefined;
   let finishCurrent: (() => void) | undefined;
