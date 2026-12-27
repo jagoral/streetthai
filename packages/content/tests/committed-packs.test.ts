@@ -201,6 +201,7 @@ test("exactly these everyday phrases are free, and the Thailand Pass opens other
       "whats-your-name",
       "sorry-what",
       "say-that-again",
+      "how-do-you-say",
       "nice-to-meet-you",
       "where-from",
       "from-uk",
