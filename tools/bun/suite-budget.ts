@@ -34,12 +34,16 @@ export function judgeRun({ exitCode, output, budgetMs }: FinishedRun): Verdict {
 /**
  * How `bun test` runs the suite: in one process for each of the four cores of a CI machine, because alone it uses
  * one. The files of a process share their modules, as all files do without `--parallel`, so that each process
- * reads the library once. A fresh start for every file costs as much as the cores bring.
+ * reads the library once. A fresh start for every file costs as much as the cores bring. The slowest files start
+ * first, so that no process works on a long one alone at the end. `test-times.json` says which they are. A file
+ * that is missing there still runs, and old times only make the end less even. To measure them again:
+ * `bun run test:bun --update-timings`.
  */
 export function bunTestArgs(args: readonly string[]): readonly string[] {
-  return ["test", "--parallel=4", "--no-isolate", ...args];
+  return ["test", "--parallel=4", "--no-isolate", `--timings=${testTimes}`, ...args];
 }
 
+const testTimes = "tools/bun/test-times.json";
 const suiteBudgetMs = 15_000;
 const totalLine = /^Ran \d+ tests? across \d+ files?\. \[([\d.]+)(ms|s)\]$/m;
 

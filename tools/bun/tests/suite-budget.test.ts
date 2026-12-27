@@ -40,11 +40,12 @@ test("a passing run that reports no total fails, so the budget cannot switch its
   expect(verdict.message).toContain("reported no total time");
 });
 
-test("the suite runs on all four cores of a CI machine, loads a module once in each, and keeps the arguments it was given", () => {
+test("the suite runs on all four cores of a CI machine, loads a module once in each, starts the slowest files first, and keeps the arguments it was given", () => {
   expect(bunTestArgs(["--test-name-pattern", "^a"])).toEqual([
     "test",
     "--parallel=4",
     "--no-isolate",
+    "--timings=tools/bun/test-times.json",
     "--test-name-pattern",
     "^a",
   ]);
