@@ -1177,10 +1177,10 @@
       "id": "this-is-my-friend",
       "status": "generated",
       "meaning": "This is my friend.",
-      "tip": "You can add the name at the end: nîi pʉ̂an rao chʉ̂ʉ bii, this is my friend Bee.",
+      "tip": "Thai needs no word for “my” here. You can add the name at the end: chʉ̂ʉ bii, called Bee.",
       "lines": {
         "male": {
-          "thai": "นี่เพื่อนเราครับ",
+          "thai": "นี่เพื่อนครับ",
           "particle": "kráp",
           "syllables": [
             {
@@ -1194,29 +1194,24 @@
               "joinsNext": false
             },
             {
-              "soundSpelling": "rao",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
               "soundSpelling": "kráp",
               "tone": "high",
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["this", "friend", "my"],
+          "wordMeanings": ["this", "friend"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/visiting/this-is-my-friend-male-cedd44f36b84.mp3",
+            "url": "https://audio.streetthai.app/preview/visiting/this-is-my-friend-male-22235fdb01d5.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.24, 0.52, 1.18, 1.48],
-              "ends": [0.52, 1.18, 1.48, 1.76],
-              "length": 1.93
+              "starts": [0.24, 0.6, 1.26],
+              "ends": [0.6, 1.26, 1.58],
+              "length": 1.83
             }
           }
         },
         "female": {
-          "thai": "นี่เพื่อนเราค่ะ",
+          "thai": "นี่เพื่อนค่ะ",
           "particle": "kâ",
           "syllables": [
             {
@@ -1230,51 +1225,31 @@
               "joinsNext": false
             },
             {
-              "soundSpelling": "rao",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
               "soundSpelling": "kâ",
               "tone": "falling",
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["this", "friend", "my"],
+          "wordMeanings": ["this", "friend"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/visiting/this-is-my-friend-female-46d4b82e1e7b.mp3",
+            "url": "https://audio.streetthai.app/preview/visiting/this-is-my-friend-female-3e0618e2d4d8.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.2, 0.62, 1.36, 1.72],
-              "ends": [0.6, 1.34, 1.72, 1.98],
-              "length": 2.19
+              "starts": [0.24, 0.62, 1.42],
+              "ends": [0.62, 1.36, 1.76],
+              "length": 1.96
             }
           }
         }
       },
       "replyVariants": [
         {
-          "meaning": "Hello! Come in.",
+          "meaning": "Come in!",
           "lines": {
             "male": {
-              "thai": "สวัสดี เข้ามาเลยครับ",
+              "thai": "เข้ามาเลยครับ",
               "particle": "kráp",
               "syllables": [
-                {
-                  "soundSpelling": "sà",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "wàt",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "dii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
                 {
                   "soundSpelling": "kâo",
                   "tone": "falling",
@@ -1296,36 +1271,21 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["hello", "enter", "come", "really"],
+              "wordMeanings": ["enter", "come", "right away"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/visiting/this-is-my-friend-reply-1-male-9a0b9bc65e6a.mp3",
+                "url": "https://audio.streetthai.app/preview/visiting/this-is-my-friend-reply-1-male-af832c22c4b2.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.28, 0.48, 0.74, 1.8, 2.04, 2.16, 2.34],
-                  "ends": [0.38, 0.72, 1.16, 2.04, 2.16, 2.34, 2.64],
-                  "length": 2.69
+                  "starts": [0.16, 0.62, 0.76, 0.98],
+                  "ends": [0.62, 0.76, 0.98, 1.38],
+                  "length": 1.65
                 }
               }
             },
             "female": {
-              "thai": "สวัสดี เข้ามาเลยค่ะ",
+              "thai": "เข้ามาเลยค่ะ",
               "particle": "kâ",
               "syllables": [
-                {
-                  "soundSpelling": "sà",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "wàt",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "dii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
                 {
                   "soundSpelling": "kâo",
                   "tone": "falling",
@@ -1347,14 +1307,14 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["hello", "enter", "come", "really"],
+              "wordMeanings": ["enter", "come", "right away"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/visiting/this-is-my-friend-reply-1-female-749d799ecd65.mp3",
+                "url": "https://audio.streetthai.app/preview/visiting/this-is-my-friend-reply-1-female-255d3473e686.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.24, 0.34, 0.68, 1.74, 2.02, 2.14, 2.38],
-                  "ends": [0.34, 0.66, 1.16, 2.02, 2.14, 2.38, 2.72],
-                  "length": 2.87
+                  "starts": [0.1, 0.54, 0.68, 1],
+                  "ends": [0.54, 0.68, 1, 1.3],
+                  "length": 1.52
                 }
               }
             }
@@ -5130,7 +5090,7 @@
       "tip": "Say it to your friend. Bâang here means that it is their turn to visit you.",
       "lines": {
         "male": {
-          "thai": "มาเที่ยวบ้านเราบ้างนะครับ",
+          "thai": "มาเที่ยวบ้านผมบ้างนะครับ",
           "particle": "kráp",
           "syllables": [
             {
@@ -5149,8 +5109,8 @@
               "joinsNext": false
             },
             {
-              "soundSpelling": "rao",
-              "tone": "mid",
+              "soundSpelling": "pǒm",
+              "tone": "rising",
               "joinsNext": false
             },
             {
@@ -5171,12 +5131,12 @@
           ],
           "wordMeanings": ["come", "visit", "home", "my", "in turn", "okay?"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/visiting/come-and-visit-me-male-ecbb126a8d99.mp3",
+            "url": "https://audio.streetthai.app/preview/visiting/come-and-visit-me-male-6600d1815689.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.26, 0.42, 0.84, 1.06, 1.32, 1.56, 1.7],
-              "ends": [0.42, 0.84, 1.06, 1.32, 1.56, 1.7, 1.96],
-              "length": 2.06
+              "starts": [0.28, 0.4, 0.76, 1.06, 1.32, 1.54, 1.68],
+              "ends": [0.4, 0.76, 1.06, 1.32, 1.54, 1.68, 1.96],
+              "length": 2.14
             }
           }
         },
