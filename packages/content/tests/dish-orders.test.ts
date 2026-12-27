@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { committedLibrary } from "../committed.ts";
-import { createContentCatalog, dishMeats, dishOrders } from "../index.ts";
+import { createContentCatalog, dishMeats, dishOrders, parseStudioPack } from "../index.ts";
+import { orderLinesOf } from "../order-lines.ts";
 
 const catalog = createContentCatalog("internal", committedLibrary);
 const dishes = Object.entries(dishOrders);
@@ -43,3 +44,52 @@ test("no text of a short order promises that something is missing, and plain pad
   expect(plain).toHaveLength(2);
   expect(plain.filter((text) => !text.includes("usually with dried shrimp"))).toEqual([]);
 });
+
+const usualSom = "order-som-tam";
+const usualKra = "order-pad-kra-pao-minced-pork";
+const beefKra = "order-pad-kra-pao-beef";
+
+test("a dish offers only the short orders that have their sound, the usual one first", async () => {
+  const { getShortOrders } = await catalogWith([beefKra, usualKra]);
+  const kra = await getShortOrders("pad-kra-pao");
+  expect(kra?.orders.map(({ id }) => id)).toEqual([usualKra, beefKra]);
+  expect(kra?.description).toBe(dishOrders["pad-kra-pao"]?.description);
+  expect(kra?.orders[1]?.choice).toEqual({ meat: "beef", name: "Beef", from: 1, to: 2 });
+  expect(kra?.orders[1]?.lines.female.clip).toBeDefined();
+});
+
+test("a dish has no short order while its usual one has no sound", async () => {
+  const { getShortOrders } = await catalogWith([beefKra, usualSom]);
+  expect(await getShortOrders("pad-kra-pao")).toBeUndefined();
+  expect((await getShortOrders("som-tam"))?.orders).toHaveLength(1);
+  expect(await getShortOrders("a-new-dish")).toBeUndefined();
+});
+
+test("a short order without a clip does not reach the browser", async () => {
+  const { pack, line } = await sliceWith([usualSom]);
+  const { clip: _clip, ...silent } = line.male;
+  const words = pack.words.map((word) =>
+    word.id === usualSom ? { ...word, lines: { ...word.lines, male: silent } } : word,
+  );
+  expect(orderLinesOf([pack]).map(({ id }) => id)).toEqual([usualSom]);
+  expect(orderLinesOf([{ ...pack, words }])).toEqual([]);
+});
+
+/** The catalogue as it is once the orders of `ids` are recorded. */
+async function catalogWith(ids: readonly string[]) {
+  const { pack } = await sliceWith(ids);
+  return createContentCatalog("internal", {
+    ...committedLibrary,
+    loadOrderLines: async () => orderLinesOf([pack]),
+  });
+}
+
+/** The pack of the dishes with cards for `ids`, which say the line of a dish in place of their own. */
+async function sliceWith(ids: readonly string[]) {
+  const entry = committedLibrary.entries.find(({ id }) => id === "thin-slice");
+  const pack = parseStudioPack(await entry?.load());
+  const line = pack.dishes[0]?.sentences;
+  if (line === undefined) throw new Error("the pack has no dishes");
+  const words = ids.map((id) => ({ id, status: "generated" as const, meaning: id, lines: line }));
+  return { pack: { ...pack, words }, line };
+}
