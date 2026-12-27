@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { doneDay } from "../src/features/old-lines/day-done.ts";
+import { doneDay, endOfDay } from "../src/features/old-lines/day-done.ts";
 import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
 import { offerFrom, offerToday } from "../src/features/old-lines/offer.ts";
 import { oldLines } from "../src/features/old-lines/old-lines.ts";
@@ -126,6 +126,55 @@ test("where nothing new follows, the day does not end so, because nothing waits 
   expect(phone.done()).toBeUndefined();
 });
 
+test("with few old phrases the last new one ends the day, before it is heard and after it", () => {
+  const phone = shortDay();
+  phone.leaveOld();
+  const until = breakfast.at(-1);
+  expect(phone.end()).toEqual({ until, left: 0 });
+  phone.meet(...breakfast.slice(3));
+  expect(phone.end()).toEqual({ until, left: 0 });
+  expect(phone.done()).toMatchObject({ scene: { id: "breakfast" } });
+  phone.openPage(snack[0] ?? "");
+  expect(phone.end()).toBeUndefined();
+});
+
+test("with more of them they end the day, and it says how many are left", () => {
+  const phone = secondDay();
+  phone.leaveOld();
+  expect(phone.end()).toMatchObject({ left: 0 });
+  const longer = device();
+  longer.open();
+  longer.meet(...breakfast, ...snack.slice(0, 1));
+  longer.at(24 + 9);
+  longer.open();
+  expect(longer.end()).toEqual({ until: snack.at(-1), left: 2 });
+});
+
+test("the last new phrase ends nothing on the first day, and nothing where no new one follows", () => {
+  const phone = device();
+  phone.open();
+  phone.meet(...breakfast.slice(0, 4));
+  expect(phone.end()).toBeUndefined();
+  const last = device();
+  last.open();
+  last.meet(...course, "use-meter", "turn-left-here");
+  last.at(24 + 9);
+  last.open();
+  expect(last.end()).toMatchObject({ left: 2 });
+  last.leaveOld();
+  expect(last.end()).toBeUndefined();
+});
+
+/** A phone on the second day of somebody who learned only three phrases on the first one. */
+function shortDay() {
+  const phone = device();
+  phone.open();
+  phone.meet(...breakfast.slice(0, 3));
+  phone.at(24 + 9);
+  phone.open();
+  return phone;
+}
+
 /** A phone on whose second day Home has just opened. The first Scene was learned the day before. */
 function secondDay() {
   const phone = device();
@@ -194,6 +243,7 @@ function device() {
     leaveOld(...others: readonly string[]) {
       passed([...others, ...(metDays.offer()?.lines ?? [])]);
     },
+    end: () => endOfDay({ content, metDays, places: places.read(), hasPaidAccess: false }),
     done: () => doneDay({ content, metDays, places: places.read(), hasPaidAccess: false }),
   };
 }

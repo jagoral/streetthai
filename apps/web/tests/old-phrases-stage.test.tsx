@@ -16,7 +16,7 @@ test("on a laptop they stand on Home itself, and after the last one Home stands 
   expect(isHidden()).toBe(true);
   expect(spoken()).not.toMatch(/[\u0E00-\u0E7F]| tone/);
   await expect
-    .element(page.getByRole("button", { name: "I didn't remember it" }))
+    .element(page.getByRole("button", { name: "I forgot it. Show it again another day" }))
     .not.toBeInTheDocument();
   const main = page.getByRole("main").element();
   expect(main.scrollHeight).toBeLessThanOrEqual(main.clientHeight);
@@ -32,9 +32,11 @@ test("on a laptop they stand on Home itself, and after the last one Home stands 
   await expect.poll(() => app.audio.started).toHaveLength(1);
   await expect.poll(isHidden).toBe(false);
   expect(spoken()).toMatch(/[\u0E00-\u0E7F].*low tone/s);
-  await expect.element(page.getByRole("button", { name: "I didn't remember it" })).toBeVisible();
+  await expect
+    .element(page.getByRole("button", { name: "I forgot it. Show it again another day" }))
+    .toBeVisible();
 
-  const missed = page.getByRole("button", { name: "I didn't remember it" });
+  const missed = page.getByRole("button", { name: "I forgot it. Show it again another day" });
   expect(missed.element().getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
   expect(buttonsBelow()).toEqual(["Slower", "Next phrase"]);
   await page.getByRole("button", { name: "Save phrase" }).click();
@@ -93,6 +95,31 @@ test("after the last new phrase the others stand there, then the day is done, an
     .toBeVisible();
   await expect.element(page.getByRole("button", { name: "Next phrase" })).toBeVisible();
   expect(app.address()).toBe("/");
+});
+
+test("with few old phrases Finish stands on the last new one, and the Scene leads to its list", async () => {
+  const app = await openHome(course.slice(0, 4));
+  await page.getByRole("button", { name: "New phrases" }).click();
+  const finish = page.getByRole("button", { name: "Finish" });
+  await expect.element(finish).toBeVisible();
+  await userEvent.keyboard(" ");
+  await expect.poll(() => app.audio.started).toHaveLength(1);
+  app.audio.setClipTime({ position: 0.4, length: 1 });
+  app.audio.finish();
+  await expect.element(finish).toBeVisible();
+  await userEvent.keyboard("{ArrowRight}");
+  await expect
+    .element(page.getByRole("heading", { level: 2, name: "That is all for today" }))
+    .toHaveFocus();
+  await page.getByRole("link", { name: "Today The Scene breakfast" }).click();
+  await expect.poll(app.address).toBe("/topics/first-days");
+  await expect
+    .element(page.getByRole("heading", { level: 3, name: "The Scene breakfast" }))
+    .toBeInViewport();
+  await expect
+    .poll(() => document.activeElement?.closest('[data-slot="topic-stage"], main')?.textContent)
+    .toContain("The Scene breakfast");
+  expect(document.activeElement?.tagName).toBe("A");
 });
 
 test.each([

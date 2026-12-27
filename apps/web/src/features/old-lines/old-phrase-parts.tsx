@@ -76,7 +76,7 @@ export function MissedKey({ isHeard, onMiss, className }: MissedKeyProps) {
     <button
       type="button"
       data-practice=""
-      aria-label="I didn't remember it"
+      aria-label={forgotten}
       aria-pressed={isMissed}
       onMouseDown={keepFocus}
       onClick={() => {
@@ -89,11 +89,9 @@ export function MissedKey({ isHeard, onMiss, className }: MissedKeyProps) {
         className,
       )}
     >
-      <OneOfTwo
-        isSecond={isMissed}
-        first="I didn't remember it"
-        second="You'll see it again another day"
-      />
+      <OneOfTwo isSecond={isMissed} first={forgotten} second="You'll see it again another day" />
     </button>
   );
 }
+
+const forgotten = "I forgot it. Show it again another day";
