@@ -168,6 +168,7 @@ export function WordSetStage({
           >
             {(state === "ready" || isWaiting || state === "failed") && (
               <Hint
+                set={set}
                 line={hint}
                 state={state}
                 hasSound={playAll.canPlay}
