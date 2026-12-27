@@ -2696,14 +2696,6 @@
     },
     {
       "packId": "thin-slice",
-      "slug": "rad-na",
-      "status": "generated",
-      "name": "Rad na",
-      "kind": "noodles",
-      "description": "Wide noodles in thick gravy with pork"
-    },
-    {
-      "packId": "thin-slice",
       "slug": "tom-yum-goong",
       "status": "generated",
       "name": "Tom yum goong",

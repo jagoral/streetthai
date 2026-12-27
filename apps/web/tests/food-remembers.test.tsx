@@ -360,11 +360,11 @@ test("the taste buttons are left as they were pressed", async () => {
   const local = new Map<string, string>();
   const first = await mountApp("/food", { content, local });
   await taste("Not spicy").click();
-  await expect.element(page.getByRole("heading", { name: "Not spicy: 17 dishes" })).toBeVisible();
+  await expect.element(page.getByRole("heading", { name: "Not spicy: 16 dishes" })).toBeVisible();
   await first.close();
   await mountApp("/food", { content, local });
   await expect.element(taste("Not spicy")).toHaveAttribute("aria-pressed", "true");
-  await expect.element(page.getByRole("heading", { name: "Not spicy: 17 dishes" })).toBeVisible();
+  await expect.element(page.getByRole("heading", { name: "Not spicy: 16 dishes" })).toBeVisible();
   await page.getByRole("button", { name: "Show all dishes" }).click();
   await expect.element(taste("Not spicy")).toHaveAttribute("aria-pressed", "false");
 });

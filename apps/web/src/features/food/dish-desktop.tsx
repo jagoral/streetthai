@@ -304,12 +304,12 @@ function Order({ dish, said, sound: handle, audio, slower, voice, motion, food }
       data-ride-scroller=""
       data-settled={useHydrated()}
       className={cn(
-        "flex min-w-0 flex-1 flex-col overflow-y-auto px-10 pt-2 pb-2.5 tall:snug:px-14 tall:pt-7 tall:pb-6 grand:px-20 grand:pt-12",
+        "dish-words flex min-w-0 flex-1 flex-col overflow-y-auto px-10 pt-[calc(0.5rem+8*var(--air))] pb-[calc(0.625rem+4*var(--air))] tall:snug:px-14 grand:px-20 grand:pt-12",
         hiddenUnderHeadForFood,
       )}
     >
       <div className="flex shrink-0 flex-wrap items-baseline justify-between gap-x-4">
-        <h1 className="text-[2.25rem] leading-10 font-medium tracking-[-0.03em] text-balance wrap-anywhere tall:text-[2.75rem] tall:leading-13 grand:text-[5.5rem] grand:leading-23">
+        <h1 className="text-[2.25rem] leading-10 font-medium tracking-[-0.03em] text-balance wrap-anywhere tall:text-[2.75rem] tall:leading-13 tall:grand:text-[3.25rem] tall:grand:leading-15">
           {said.name}
         </h1>
         <Added
@@ -323,13 +323,13 @@ function Order({ dish, said, sound: handle, audio, slower, voice, motion, food }
           {soundsTitle}
         </SoundsLink>
       </div>
-      <p className="text-ui-lead-lg text-pretty tall:pt-1 grand:text-[1.6875rem] grand:leading-9">
+      <p className="pt-[calc(3*var(--air))] text-ui-lead-lg text-pretty grand:text-[1.375rem] grand:leading-8">
         {said.description}
       </p>
-      <div className="flex shrink-0 flex-wrap items-baseline gap-x-5 pb-1.5 tall:pt-1 tall:pb-4 grand:text-ui-lead-lg">
-        <TasteLine slug={slug} className="text-ui-lead" />
-        {note !== undefined && <p className="text-ui-sm text-pretty">{note}</p>}
-        <TasteAdvice sentences={adviceOf(slug, said)} className="text-ui-sm" />
+      <div className="flex shrink-0 flex-wrap items-baseline gap-x-5 pt-[calc(5*var(--air))] pb-[calc(0.5rem+8*var(--air))]">
+        <TasteLine slug={slug} className="text-ui-md grand:text-ui-lead-lg" />
+        {note !== undefined && <p className={adviceType}>{note}</p>}
+        <TasteAdvice sentences={adviceOf(slug, said)} className={adviceType} />
       </div>
       <OrderSlip
         dish={dish}
@@ -343,11 +343,12 @@ function Order({ dish, said, sound: handle, audio, slower, voice, motion, food }
         slower={slower}
         motion={motion}
       />
-      <NotEverything className="mt-auto -mr-6 shrink-0 pt-1.5 tall:pt-4 grand:text-ui-md" />
+      <NotEverything className="mt-auto -mr-6 shrink-0 pt-[calc(0.375rem+4*var(--air))] grand:text-ui-md" />
     </div>
   );
 }
 
+const adviceType = "text-ui-sm text-pretty text-muted-foreground grand:text-ui-md";
 const smallPlate = "w-11 max-w-full snug:w-12.5 roomy:w-15 grand:w-21";
 const noChanges: readonly OrderChange[] = [];
 

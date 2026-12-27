@@ -6,7 +6,7 @@ APP=pathlib.Path(__file__).resolve().parents[2]/'apps/web/src/features/food/pict
 # The dish of the app, the drawing, and what the order of the app names. The app orders boat noodles with pork, so it does not use the older drawing with beef (boat-noodles).
 # Larb moo, nam tok moo and pad pak boong are below the bar (average 9.0, no score below 8.5) and are here on the owner's word, 2026-12-25: averages 8.83, 8.82 and 8.70, newcomers 8.2, 8.15 and 8.1.
 # So are sticky rice, joke and hoi tod, on the owner's word of the same day: averages 8.79, 8.76 and 8.75, newcomers 8.08, 7.98 and 8.25.
-# Rad na is drawn but missing: average 8.47, newcomers 7.42, because its noodles read as onion or squid at 72 px. The owner agreed that it stays in the list without a picture.
+# Rad na is drawn but missing: average 8.47, newcomers 7.42, because its noodles read as onion or squid at 72 px. The owner took the dish off the list on 27 December 2026.
 # The bar stays the same for every later picture.
 # Pad kra pao is the usual plate, which has no egg.
 DISHES={'pad-kra-pao':('holy-basil',{'spice':'medium spicy','extras':[]}),'khao-soi':('khao-soi',{}),'som-tam':('papaya-salad',{}),'pad-thai':('pad-thai',{'shrimp':True}),'tom-yum-goong':('tom-yum',{}),'tom-kha-gai':('tom-kha',{}),

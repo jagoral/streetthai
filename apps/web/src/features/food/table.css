@@ -503,6 +503,19 @@ html:active-view-transition-type(dish) {
   }
 }
 
+/**
+ * The words of an open dish on a desktop. A low window needs its height for the order with every wish, and a higher
+ * one gives all that it has more to the space between the parts. `--air` is one share of it.
+ */
+.dish-words {
+  --air: clamp(0px, (100dvh - 43.75rem) / 80, 2px);
+
+  /* The texts over the slip take more rows there. */
+  @media (width < 1200px) {
+    --air: clamp(0px, (100dvh - 43.75rem) / 160, 1px);
+  }
+}
+
 /** A slip of paper with a torn lower edge. The mask stands behind it, so that it cuts off no list on the slip. */
 .order-slip {
   --background: var(--card);

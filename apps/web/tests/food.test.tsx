@@ -186,9 +186,6 @@ test("a mild dish with something hot beside it or on it stands under Not spicy, 
     .element(page.getByRole("link", { name: "Pad Thai" }))
     .toHaveAccessibleDescription(/^not spicy · sweet and sour Chili powder beside it/i);
   await expect
-    .element(page.getByRole("link", { name: "Rad na" }))
-    .toHaveAccessibleDescription(/^not spicy · thick gravy Often peppery/i);
-  await expect
     .element(page.getByRole("link", { name: "Hoi tod" }))
     .toHaveAccessibleDescription(/^not spicy · fried until crisp Spicy side sauce Often peppery/i);
 });

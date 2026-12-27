@@ -139,9 +139,9 @@ describe("what the owner cut in a chat", () => {
     expect(topic?.items.map(({ id }) => id)).not.toContain("stop-here");
   });
 
-  test("can be nothing but a cut, of a phrase of the library", () => {
-    expect(() => chatCuts(ready, file({ cut: ["joke"] }))).toThrow(/joke is no phrase/);
-    expect(() => chatCuts(ready, file({ cut: ["nobody-knows"] }))).toThrow(/is no phrase/);
+  test("can be nothing but a cut, of a phrase or a dish of the library", () => {
+    expect(chatCuts(ready, file({ cut: ["joke"] }))).toMatchObject({ joke: record });
+    expect(() => chatCuts(ready, file({ cut: ["nobody-knows"] }))).toThrow(/is no phrase or dish/);
     expect(() => chatCuts(ready, file({ decision: "approve" }))).toThrow(ExportRefusedError);
     expect(() => chatCuts(ready, file({ answer: " " }))).toThrow(ExportRefusedError);
     expect(() => chatCuts(ready, JSON.stringify(decisionFile(ready, "cut")))).toThrow(

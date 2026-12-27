@@ -227,7 +227,6 @@ export const extraDishWords: Readonly<Record<string, readonly string[]>> = {
     "phad see ew",
     "phat si io",
   ],
-  "rad-na": ["lad na", "raad na", "rat na", "lard na"],
   "boat-noodles": [
     "kuay tiao",
     "kuay tiew",

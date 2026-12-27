@@ -14575,6 +14575,58 @@
         },
         {
           "kind": "word",
+          "id": "order-rad-na-pork",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Rad na with pork.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Rad na with pork",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-rad-na-chicken",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Rad na with chicken.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Rad na with chicken",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-rad-na-shrimp",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Rad na with shrimp.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Rad na with shrimp",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-rad-na-seafood",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Rad na with seafood.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Rad na with seafood",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
           "id": "order-pad-kra-pao-minced-pork",
           "situation": "Ordering food at an ordinary stall",
           "intent": "Order in the shortest way that people really use at a stall: Pad kra pao with minced pork.",
@@ -15076,58 +15128,6 @@
           "notes": [
             "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
             "The line means: Thin tom yum noodles with seafood",
-            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
-            "It is a wish. It says nothing about what else is in the dish."
-          ]
-        },
-        {
-          "kind": "word",
-          "id": "order-rad-na-pork",
-          "situation": "Ordering food at an ordinary stall",
-          "intent": "Order in the shortest way that people really use at a stall: Rad na with pork.",
-          "sentence": "statement",
-          "notes": [
-            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
-            "The line means: Rad na with pork",
-            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
-            "It is a wish. It says nothing about what else is in the dish."
-          ]
-        },
-        {
-          "kind": "word",
-          "id": "order-rad-na-chicken",
-          "situation": "Ordering food at an ordinary stall",
-          "intent": "Order in the shortest way that people really use at a stall: Rad na with chicken.",
-          "sentence": "statement",
-          "notes": [
-            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
-            "The line means: Rad na with chicken",
-            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
-            "It is a wish. It says nothing about what else is in the dish."
-          ]
-        },
-        {
-          "kind": "word",
-          "id": "order-rad-na-shrimp",
-          "situation": "Ordering food at an ordinary stall",
-          "intent": "Order in the shortest way that people really use at a stall: Rad na with shrimp.",
-          "sentence": "statement",
-          "notes": [
-            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
-            "The line means: Rad na with shrimp",
-            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
-            "It is a wish. It says nothing about what else is in the dish."
-          ]
-        },
-        {
-          "kind": "word",
-          "id": "order-rad-na-seafood",
-          "situation": "Ordering food at an ordinary stall",
-          "intent": "Order in the shortest way that people really use at a stall: Rad na with seafood.",
-          "sentence": "statement",
-          "notes": [
-            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
-            "The line means: Rad na with seafood",
             "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
             "It is a wish. It says nothing about what else is in the dish."
           ]

@@ -754,6 +754,33 @@ test.each([
   );
 });
 
+test.each([
+  [1280, 720],
+  [1350, 770],
+  [1440, 900],
+  [1920, 1080],
+])(
+  "at %i x %i every sentence of an order stands closer to its own words than to the sentence before",
+  async (width, height) => {
+    await page.viewport(width, height);
+    await mountApp("/food/pad-kra-pao", { content: recorded });
+    const wishes = page.getByRole("group", { name: "Change your order" }).getByRole("button");
+    await expect.element(wishes.first()).toBeVisible();
+    for (const wish of wishes.elements()) await userEvent.click(wish);
+    await settle(page.getByRole("main").element());
+    const lines = [...document.querySelectorAll('[data-slot="order-line"]')];
+    expect(lines).toHaveLength(wishes.elements().length + 1);
+    for (const [index, line] of lines.entries()) {
+      const before = lines[index - 1];
+      if (before === undefined) continue;
+      const name = boxOf(line.querySelector("button") ?? line);
+      const above = name.top - lowest(before, "word-meaning");
+      const below = highest(line, "tone-syllable-text") - name.bottom;
+      expect(above).toBeGreaterThan(below);
+    }
+  },
+);
+
 test("a dish without a recorded short order has its full line on the slip, and no longer way", async () => {
   mountSlip(quick);
   await expect.element(play()).toBeVisible();
@@ -762,6 +789,18 @@ test("a dish without a recorded short order has its full line on the slip, and n
     order.thai,
   );
 });
+
+function lowest(line: Element, part: string): number {
+  return Math.max(...partsOf(line, part).map(({ bottom }) => bottom));
+}
+
+function highest(line: Element, part: string): number {
+  return Math.min(...partsOf(line, part).map(({ top }) => top));
+}
+
+function partsOf(line: Element, part: string) {
+  return [...line.querySelectorAll(`[data-slot="${part}"]`)].map(boxOf);
+}
 
 function clipOf(id: string): string | undefined {
   return extras.find((extra) => extra.id === id)?.lines.male.clip?.url;

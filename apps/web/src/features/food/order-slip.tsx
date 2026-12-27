@@ -90,7 +90,7 @@ export function OrderSlip({
   }, [count, isPhone, lines.length]);
   useLineInSight({ list, at, isSounding: isPhone && play.status === "playing" });
   const canPlay = order.clip !== undefined;
-  const { large, extra } = isPhone ? phoneWords : largestWords(window, chosen.length);
+  const { large, extra } = isPhone ? phoneWords : largestWords(window);
   const isTwoRows = isPhone && longer === undefined;
   const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
   const isAsking = memory?.isAsking === true;
@@ -121,12 +121,17 @@ export function OrderSlip({
         "order-slip relative shrink-0 text-card-foreground",
         isPhone
           ? "z-10 -mx-4 px-4.5 pt-3 pb-5 max-[359px]:-mx-2 max-[359px]:px-1.5"
-          : cn("-mx-6 px-6 pt-2 tall:pt-4", isFull ? "pb-1 tall:pb-2" : "pb-3 tall:pb-4"),
+          : "-mx-6 px-6 pt-[calc(0.5rem+4*var(--air))] pb-[calc(0.5rem+4*var(--air))]",
       )}
     >
       <div
         data-slot="order-head"
-        className="mb-1 scroll-mt-4 flex flex-wrap items-center gap-x-3.5 gap-y-2 border-b-2 border-dashed border-border pb-2 tall:mb-3 tall:pb-3.5"
+        className={cn(
+          "scroll-mt-4 flex flex-wrap items-center gap-x-3.5 gap-y-2 border-b-2 border-dashed border-border",
+          isPhone
+            ? "mb-1 pb-2 tall:mb-3 tall:pb-3.5"
+            : "mb-[calc(0.25rem+5*var(--air))] pb-[calc(0.5rem+4*var(--air))]",
+        )}
       >
         {canPlay && (
           <PlayButton
@@ -158,7 +163,10 @@ export function OrderSlip({
             )}
             {canPlay && (
               <div
-                className={cn(isAsking && !isPhone ? "shrink-0" : "ml-auto", isPhone && "-my-1")}
+                className={cn(
+                  isAsking && !isPhone ? "shrink-0" : "ml-auto",
+                  isPhone ? "-my-1" : "-mr-4.5",
+                )}
               >
                 <StageSlower
                   slower={playbackRate !== 1}
@@ -197,8 +205,11 @@ export function OrderSlip({
             data-slot="order-line"
             className={cn(
               "relative scroll-mb-8",
-              index > 0 && "added-word pt-1.5",
-              index === 1 && choice !== undefined && "pt-4",
+              index > 0 && "added-word",
+              index > 0 && (isPhone ? "pt-1.5" : "pt-[calc(8*var(--air))]"),
+              index === 1 &&
+                choice !== undefined &&
+                (isPhone ? "pt-4" : "pt-[calc(12*var(--air))]"),
             )}
           >
             <div
@@ -210,8 +221,9 @@ export function OrderSlip({
               <div
                 data-slot="order-line-name"
                 className={cn(
-                  "flex flex-wrap items-center gap-x-3 max-[429px]:gap-x-1 tall:mb-1",
-                  index === 0 && choice !== undefined && !isPhone && "max-[1199px]:mb-3",
+                  "flex flex-wrap items-center gap-x-3 max-[429px]:gap-x-1",
+                  isPhone && "tall:mb-1",
+                  !isPhone && index === 0 && "mb-1 max-[1199px]:mb-3",
                 )}
               >
                 <LineName
@@ -281,7 +293,7 @@ export function OrderSlip({
           className={cn(
             "flex",
             isFull
-              ? "[[data-slot=order-lines]+&]:-mt-2 tall:[[data-slot=order-lines]+&]:-mt-0.5"
+              ? "max-[1199px]:-mb-1 [[data-slot=order-lines]+&]:-mt-2.5 min-[1200px]:[[data-slot=order-lines]+&]:-mt-5"
               : "pt-1",
           )}
         >
@@ -374,8 +386,7 @@ interface LargestWords {
 const phoneWords = { large: 36, extra: 25, inTwoRows: 32 } as const;
 
 /** The largest words on a desktop, so that a dish with two changes stands in the window without a scroll. */
-function largestWords({ width, height }: StageWindow, wishes: number): LargestWords {
-  if (width >= 1800 && height >= 900) return { large: 88, extra: 48 };
-  if (height <= 800) return { large: 48, extra: 22 };
-  return wishes > 2 ? { large: 54, extra: 22 } : { large: 62, extra: 32 };
+function largestWords({ width, height }: StageWindow): LargestWords {
+  if (width >= 1800 && height >= 900) return { large: 84, extra: 44 };
+  return height > 800 ? { large: 60, extra: 26 } : { large: 48, extra: 22 };
 }

@@ -179,14 +179,6 @@ export const dishTastes: Readonly<Record<string, DishTaste>> = {
     isFried: true,
     changes: ["less-spicy", "more-vegetables", "fewer-noodles"],
   },
-  "rad-na": {
-    heat: "not-spicy",
-    words: ["not spicy", "thick gravy"],
-    isPeppery: true,
-    isFried: true,
-    changes: ["more-vegetables", "fewer-noodles"],
-    advice: [whitePepper],
-  },
   "tom-yum-goong": {
     heat: "spicy",
     words: ["spicy", "sour"],

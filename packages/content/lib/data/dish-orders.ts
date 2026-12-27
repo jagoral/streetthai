@@ -191,15 +191,6 @@ export const dishOrders: Readonly<Record<string, DishOrders>> = {
       "Thin tom yum noodles",
     ),
   },
-  "rad-na": {
-    description: "Noodles in thick gravy",
-    orders: withMeats("Rad na", 1, [
-      { meat: "pork", name: "Pork" },
-      { meat: "chicken", name: "Chicken" },
-      { meat: "shrimp", name: "Shrimp" },
-      { meat: "seafood", name: "Seafood" },
-    ]),
-  },
   "massaman-curry": {
     description: "Rich coconut curry with peanuts",
     advice: cookedInAdvance,

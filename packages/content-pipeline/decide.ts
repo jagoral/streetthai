@@ -20,7 +20,7 @@ if (file === undefined) {
   throw new PipelineSetupError(
     [
       "Give the file the owner exported: bun run content:decide <file>",
-      "Or phrases the owner cut in a chat: bun run content:decide --chat <file>, with",
+      "Or phrases and dishes the owner cut in a chat: bun run content:decide --chat <file>, with",
       '{"kind":"owner-chat","date","thread","question","answer","cut":["<id>"]}',
     ].join("\n"),
   );
