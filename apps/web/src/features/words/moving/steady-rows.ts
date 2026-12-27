@@ -38,8 +38,13 @@ export function useSteadyRows(
     };
     note();
     const page = scroller === document.scrollingElement ? window : scroller;
+    const rows = list.current;
     page.addEventListener("scroll", note, { passive: true });
-    return () => page.removeEventListener("scroll", note);
+    rows?.addEventListener("click", note, { capture: true });
+    return () => {
+      page.removeEventListener("scroll", note);
+      rows?.removeEventListener("click", note, { capture: true });
+    };
   }, [list]);
 
   useLayoutEffect(() => {

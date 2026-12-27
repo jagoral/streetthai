@@ -671,6 +671,28 @@ test.each([
 });
 
 test.each([
+  [1024, 600],
+  [390, 640],
+])(
+  "at %i px a row that is tapped right after a scroll opens from its place",
+  async (width, height) => {
+    await page.viewport(width, height);
+    await setMotion("no-preference");
+    await open({ content: withUses }, actionsId);
+    const row = rowOf("wake up");
+    row.scrollIntoView({ block: "center" });
+    const tappedAt = boxOf(row).top;
+    clickWithoutScroll(row);
+    await expect.poll(() => row.querySelectorAll(picture).length).toBe(1);
+    for (const slide of row.getAnimations()) {
+      slide.pause();
+      slide.currentTime = 0;
+    }
+    expect(boxOf(row).top).toBeCloseTo(tappedAt, 0);
+  },
+);
+
+test.each([
   [1366, 650],
   [1280, 720],
   [1280, 600],
