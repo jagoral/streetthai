@@ -38,7 +38,11 @@ export function FindPage({
   /** The very first choice comes before the Learner knows how the talk works, so its words help. */
   const showsMeanings = plan.isFirst && run.at === 0;
   const showsChoices = isHeard && !run.isFromMemory;
-  const showChoices = () => send({ type: "showed-choices" });
+  const [isShown, setIsShown] = useState(false);
+  const showChoices = () => {
+    setIsShown(true);
+    send({ type: "showed-choices" });
+  };
   const choose = ({ id }: ConversationCard) => {
     stop();
     send({ type: "chose-line", id });
@@ -46,7 +50,7 @@ export function FindPage({
 
   return (
     <StallFrame
-      count={{ said: run.at, total: plan.turns.length }}
+      count={{ line: run.at + 1, said: run.at, total: plan.turns.length }}
       isWide={isWide}
       onLeave={onLeave}
       keys={{
@@ -63,7 +67,7 @@ export function FindPage({
               : "invisible",
           )}
         >
-          <StallGoal>{goal}</StallGoal>
+          <StallGoal takesFocus={isShown}>{goal}</StallGoal>
           <p role="status" className="pb-2 text-ui-md text-muted-foreground">
             {run.isFromMemory ? (
               "Say it aloud first, from memory."

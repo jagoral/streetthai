@@ -20,7 +20,7 @@ export function GoodbyePage({
 
   return (
     <StallFrame
-      count={{ said: plan.turns.length, total: plan.turns.length }}
+      count={{ line: plan.turns.length, said: plan.turns.length, total: plan.turns.length }}
       isWide={isWide}
       onLeave={onLeave}
       keys={{ Enter: goOn }}

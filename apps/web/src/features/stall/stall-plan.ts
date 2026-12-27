@@ -32,7 +32,7 @@ export interface StallPlan extends LastVisit {
 
 export interface StallPlanOptions {
   readonly talk: StallTalk;
-  /** The ids of the phrases that the Learner met. Only those may stand beside the right one. */
+  /** The ids of the phrases that the Learner met. Beside the right one stand only those and the phrases of the talk itself. */
   readonly met: ReadonlySet<string>;
   /** `undefined` before the first talk. */
   readonly last: LastVisit | undefined;

@@ -38,11 +38,14 @@ export function ListenPage({
   const line = answer.lines[sellerVoice];
   const [asking, setAsking] = useState<Asking | undefined>();
   const [replay, setReplay] = useState({ turn: 0, playbackRate: 1 });
+  const [isCutOff, setIsCutOff] = useState(false);
+  const [isRetried, setIsRetried] = useState(false);
   const { playback, sound, isHeard, play } = useFirstHearing({
     audio,
     url: line.clip?.url ?? "",
     playsByItself: true,
     replay: { autoPlay: replay.turn > 0, ...replay },
+    onBroken: (reason) => setIsCutOff(reason === "stopped"),
     motion,
   });
   const said = asking && helpLines[asking](talk.lines);
@@ -54,8 +57,11 @@ export function ListenPage({
     onEnd: goOnAsking,
     onBroken: goOnAsking,
   });
-  const isFailed = playback.status === "failed" && asking === undefined;
-  const mayPick = isHeard && asking === undefined && playback.status !== "playing";
+  const isWaiting = asking === undefined && playback.status !== "playing";
+  const isFailed = isWaiting && playback.status === "failed";
+  /** Such as by a call. Without a way on the choices would stay closed for good. */
+  const isStopped = isWaiting && !isFailed && isCutOff && !isHeard;
+  const mayPick = isWaiting && !isFailed && isHeard;
   const pick = (option: string) => send({ type: "picked", option });
 
   function goOnAsking() {
@@ -71,20 +77,26 @@ export function ListenPage({
     if (asking === undefined && playback.status !== "playing") play();
   }
 
+  function tryAgain() {
+    setIsRetried(true);
+    play();
+  }
+
   return (
     <StallFrame
-      count={{ said: run.at + 1, total: plan.turns.length }}
+      count={{ line: run.at + 1, said: run.at + 1, total: plan.turns.length }}
       isWide={isWide}
       onLeave={onLeave}
       keys={{
         " ": hearAgain,
+        ...((isFailed || isStopped) && { Enter: tryAgain }),
         ...(mayPick &&
           Object.fromEntries(options.map((option, at) => [`${at + 1}`, () => pick(option)]))),
       }}
       next={
-        isFailed ? (
+        isFailed || isStopped ? (
           <>
-            <StallButton isWide={isWide} onClick={play}>
+            <StallButton isWide={isWide} onClick={tryAgain}>
               Try again
             </StallButton>
             <StallButton isWide={false} isQuiet onClick={() => send({ type: "skipped" })}>
@@ -93,7 +105,7 @@ export function ListenPage({
           </>
         ) : (
           <>
-            <StallGoal>{asks}</StallGoal>
+            <StallGoal takesFocus={isRetried}>{asks}</StallGoal>
             <div
               role="group"
               aria-label={asks}
@@ -148,6 +160,11 @@ export function ListenPage({
         <SoundLine isWaiting={playback.status === "playing" && !sound.isSounding} sound={sound} />
       </div>
       {isFailed && <ClipError playback={playback} className="text-left" />}
+      {isStopped && (
+        <p role="alert" className="text-ui-md text-muted-foreground">
+          The sound stopped before the end.
+        </p>
+      )}
     </StallFrame>
   );
 }

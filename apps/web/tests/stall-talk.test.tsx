@@ -244,6 +244,79 @@ test("without a sound the talk goes on, and an answer that nobody heard is no mi
   await expectGoal("You would like to pay by card. Ask first.");
 });
 
+test("an answer that a call cuts off can be heard again or left out", async () => {
+  const opened = await openAt("askPrice");
+  await press("I said it");
+  await startSound(opened);
+  await cutOff(opened);
+  await expect.element(page.getByText("The sound stopped before the end.")).toBeVisible();
+  expect(choices()).toEqual([]);
+  await press("Try again");
+  expect(hasButton("Try again")).toBe(false);
+  await expect.element(page.getByText("What does it cost?")).toHaveFocus();
+  await cutOff(opened);
+  await press("Go on without it");
+  expect(text()).not.toMatch(/Right\.|Not quite/);
+});
+
+test("an answer that was heard once stays open to pick when a call cuts off the next time", async () => {
+  const opened = await openAt("askPrice");
+  await press("I said it");
+  await startSound(opened);
+  const { baht, card } = priceThatSounds(opened);
+  await hear(opened);
+  await press(/Sorry, what was that/);
+  await hear(opened);
+  await cutOff(opened);
+  await press(`${baht} baht`);
+  expect(heading()).toBe(card.meaning);
+});
+
+test("without a sound Enter tries again, and no key picks an answer", async () => {
+  await page.viewport(1280, 800);
+  const opened = await openAt("askPrice", { isWide: true });
+  await press("I said it");
+  await startSound(opened);
+  await hear(opened);
+  await press(/Sorry, what was that/);
+  await hear(opened);
+  await fail(opened);
+  await key("1");
+  expect(heading()).toBe("Listen.");
+  const sounded = opened.audio.started.length;
+  await key("Enter");
+  expect(opened.audio.started).toHaveLength(sounded + 1);
+});
+
+test("the second tap of a double tap presses nothing on the next page", async () => {
+  await open({ last: before });
+  await press("Now find it", 2);
+  expect(hasButton("Now find it")).toBe(true);
+  await press("Now find it");
+  await choose(lines.toGo.lines.male, 2);
+  expect(hasButton("I said it")).toBe(false);
+  await choose(lines.toGo.lines.male);
+  await press("I said it", 2);
+  expect(hasButton("I said it")).toBe(true);
+});
+
+test("the focus goes to the goal once the phrases show", async () => {
+  await open({ last: before });
+  await press("Now find it");
+  await expect.element(page.getByText("You want to take it with you.")).toHaveFocus();
+});
+
+test("each page names the line that the talk is at", async () => {
+  const opened = await openAt("askPrice");
+  expect(document.body.textContent).toContain("Line 2 of 4");
+  await press("I said it");
+  expect(document.body.textContent).toContain("Line 2 of 4");
+  await startSound(opened);
+  await hear(opened);
+  await press("20 baht");
+  expect(document.body.textContent).toContain("Line 3 of 4");
+});
+
 test("on a desktop the whole talk works with the keys", async () => {
   await page.viewport(1280, 800);
   const opened = await open({ isWide: true });
@@ -413,6 +486,11 @@ async function fail({ audio }: Opened): Promise<void> {
   await act(() => audio.fail(new ClipPlaybackError("no signal")));
 }
 
+/** Something outside the app stops the clip. */
+async function cutOff({ audio }: Opened): Promise<void> {
+  await act(() => audio.fail(new Error("stopped")));
+}
+
 function priceThatSounds({ audio }: Opened): StallPrice {
   const played = audio.started.toReversed();
   const price = played
@@ -424,8 +502,13 @@ function priceThatSounds({ audio }: Opened): StallPrice {
   return price;
 }
 
-async function press(name: string | RegExp): Promise<void> {
-  await act(() => button(name).click());
+async function press(name: string | RegExp, tap = 1): Promise<void> {
+  await act(() => tapOn(button(name), tap));
+}
+
+/** `tap` is 2 for the second tap of a double tap. */
+function tapOn(one: HTMLElement, tap: number): void {
+  one.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, detail: tap }));
 }
 
 function button(name: string | RegExp): HTMLElement {
@@ -460,10 +543,10 @@ function choices(): HTMLElement[] {
   );
 }
 
-async function choose(line: WordLine): Promise<void> {
+async function choose(line: WordLine, tap = 1): Promise<void> {
   const found = choices().find((one) => spelled(one) === spelling(line));
   if (found === undefined) throw new Error(`no choice ${spelling(line)}`);
-  await act(() => found.click());
+  await act(() => tapOn(found, tap));
 }
 
 /** The key that picks the line. */

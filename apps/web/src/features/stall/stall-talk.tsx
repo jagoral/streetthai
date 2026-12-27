@@ -54,15 +54,15 @@ export interface StallPageProps {
  */
 export function StallTalk({ talk, met, visits, random, ...page }: StallTalkProps) {
   const planNext = () => planVisit({ talk, met, last: visits.last(), random });
-  const [plan, setPlan] = useState(planNext);
+  const [visit, setVisit] = useState(() => ({ number: 0, plan: planNext() }));
   return (
     <OneVisit
-      key={plan.visits}
+      key={visit.number}
       {...page}
       talk={talk}
-      plan={plan}
+      plan={visit.plan}
       visits={visits}
-      onAgain={() => setPlan(planNext())}
+      onAgain={() => setVisit({ number: visit.number + 1, plan: planNext() })}
     />
   );
 }

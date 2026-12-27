@@ -22,7 +22,7 @@ export function SayPage({
 
   return (
     <StallFrame
-      count={{ said: run.at, total: plan.turns.length }}
+      count={{ line: run.at + 1, said: run.at, total: plan.turns.length }}
       isWide={isWide}
       onLeave={onLeave}
       keys={{ Enter: goOn }}

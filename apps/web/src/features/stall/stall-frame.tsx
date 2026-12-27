@@ -5,6 +5,7 @@ import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { cn } from "../../lib/utils.ts";
 import { KeyHint } from "../../stage/stage-controls.tsx";
 import { useStageKeys, type StageKeys } from "../../stage/stage-keys.ts";
+import { unlessDoubleTap } from "../answer-drill/missed-answers.tsx";
 import { pillLook, quietLook } from "../price-drill/price-question-screen.tsx";
 
 export interface StallFrameProps {
@@ -17,10 +18,13 @@ export interface StallFrameProps {
   /** What was just said. */
   children: ReactNode;
   /** The next move. */
-  next?: ReactNode;
+  next: ReactNode;
 }
 
 export interface StallCount {
+  /** The line that the talk is at, from 1. */
+  readonly line: number;
+  /** How many lines the Learner has said, which are filled. */
   readonly said: number;
   readonly total: number;
 }
@@ -67,7 +71,7 @@ export function StallFrame({
         <section className="flex flex-1 flex-col justify-center [@media(height<39rem)]:justify-start">
           {children}
         </section>
-        {next !== undefined && <section className="flex shrink-0 flex-col">{next}</section>}
+        <section className="flex shrink-0 flex-col">{next}</section>
       </div>
     </ScreenFrame>
   );
@@ -102,15 +106,25 @@ export function StallHeading({ over, isPreview = false, children }: StallHeading
 }
 
 /** What the Learner wants, or has to do, over the controls for it. */
-export function StallGoal({ children }: StallGoalProps) {
+export function StallGoal({ takesFocus = false, children }: StallGoalProps) {
+  const goal = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (takesFocus) goal.current?.focus({ preventScroll: true });
+  }, [takesFocus]);
   return (
-    <p className="pb-1 text-ui-lead-lg font-medium text-balance [@media(height<39rem)]:text-ui-lead">
+    <p
+      ref={goal}
+      tabIndex={-1}
+      className="pb-1 outline-none text-ui-lead-lg font-medium text-balance [@media(height<39rem)]:text-ui-lead"
+    >
       {children}
     </p>
   );
 }
 
 export interface StallGoalProps {
+  /** Whether the button that had the focus made way for the controls under this. */
+  takesFocus?: boolean;
   children: ReactNode;
 }
 
@@ -122,12 +136,12 @@ export interface StallButtonProps {
   children: string;
 }
 
-/** The button that leads on, which Enter presses too. */
+/** The button that leads on, which Enter presses too. The second tap of a double tap belongs to the page before. */
 export function StallButton({ onClick, isQuiet = false, isWide, children }: StallButtonProps) {
   return (
     <button
       type="button"
-      onClick={onClick}
+      onClick={unlessDoubleTap(onClick)}
       className={cn(
         isQuiet ? cn(quietLook, "bg-card") : pillLook,
         "mt-1.5 w-full gap-2.5 [@media(height<39rem)]:min-h-12.5",
@@ -153,11 +167,11 @@ function useOpenedHere(): RefObject<HTMLHeadingElement | null> {
   return heading;
 }
 
-function Dashes({ said, total }: StallCount) {
+function Dashes({ line, said, total }: StallCount) {
   return (
     <p className="flex gap-1.5 pr-3">
       <span className="sr-only">
-        Line {Math.min(said + 1, total)} of {total}
+        Line {line} of {total}
       </span>
       {Array.from({ length: total }, (_, index) => (
         <span
