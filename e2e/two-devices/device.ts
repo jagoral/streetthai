@@ -89,13 +89,18 @@ export class Device {
 
   /** Taps the bookmark of the open phrase, and waits until the database of the device holds the change. */
   async tapSave(isSaved: boolean, page = this.page): Promise<void> {
+    await this.tapBookmark(isSaved, page);
+    await expect
+      .poll(() => page.evaluate(() => Object.keys(localStorage).join()))
+      .not.toContain("saved-note");
+  }
+
+  /** The same without the wait: without a signal the code of the database may be missing, and a note keeps the tap. */
+  async tapBookmark(isSaved: boolean, page = this.page): Promise<void> {
     const button = page.getByRole("button", { name: "Save phrase" });
     await expect(button).toHaveAttribute("aria-pressed", String(!isSaved));
     await button.click();
     await expect(button).toHaveAttribute("aria-pressed", String(isSaved));
-    await expect
-      .poll(() => page.evaluate(() => Object.keys(localStorage).join()))
-      .not.toContain("saved-note");
   }
 
   /** The phrases in Saved after the app was opened again. */
@@ -163,6 +168,15 @@ export class Device {
   async signInAgain(email: string): Promise<void> {
     await this.#load("/settings");
     await this.#enterCode(email);
+  }
+
+  /** Says that the phrases in the question are not theirs, and waits until the app has begun anew without them. */
+  async partFrom(question: Locator): Promise<void> {
+    const answered = this.page.waitForResponse(isExchange);
+    await question.getByRole("button", { name: "No, it is not mine" }).click();
+    await answered;
+    await expect(this.page.locator("html")).toHaveAttribute("data-hydrated", "true");
+    await this.atRest();
   }
 
   async #enterCode(email: string): Promise<void> {

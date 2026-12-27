@@ -211,12 +211,13 @@ test("after a session has ended somebody without a signal goes on, and at the ne
   await laptop.signIn(ann);
   await phone.page.request.get("/test/end-sessions", { params: { email: ann } });
   for (const device of [phone, laptop]) {
-    await device.page.goto("/phrases/sorry");
+    await device.page.goto("/settings");
     const question = device.page.getByRole("dialog", { name: "Is this your account?" });
-    await expect(question).toBeVisible();
-    await device.signal(false);
     await question.getByRole("button", { name: "Close" }).click();
-    await device.tapSave(true);
+    await expect(question).toBeHidden();
+    await device.visit("/phrases/sorry");
+    await device.signal(false);
+    await device.tapBookmark(true);
     await device.signal(true);
     await device.expectSaved("hello", "sorry");
     device.sent.splice(0);
@@ -224,7 +225,7 @@ test("after a session has ended somebody without a signal goes on, and at the ne
   }
 
   const ofLaptop = laptop.page.getByRole("dialog", { name: "Is this phrase yours?" });
-  await ofLaptop.getByRole("button", { name: "No, it is not mine" }).click();
+  await laptop.partFrom(ofLaptop);
   await laptop.expectSaved("hello");
   const ofPhone = phone.page.getByRole("dialog", { name: "Is this phrase yours?" });
   await expect(ofPhone).toBeVisible();
