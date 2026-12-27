@@ -2,6 +2,7 @@ import {
   setsOfPairs,
   type SpecialLetter,
   type Syllable,
+  type WholeWordSet,
   type WordSetSummary,
 } from "@streetthai/content";
 import { lineWidth, phraseSizes, spokenWords, type Tone } from "@streetthai/ui";
@@ -22,13 +23,16 @@ export function wordsOf(setId: string): string {
 }
 
 /** "11 words" */
-export function countSetWords({ words }: Pick<WordSetSummary, "words">): string {
-  return `${words.length} ${words.length === 1 ? "word" : "words"}`;
+export function countSetWords({ wordCount }: Pick<WordSetSummary, "wordCount">): string {
+  return `${wordCount} ${wordCount === 1 ? "word" : "words"}`;
 }
 
 /** How many words stand in the first of two columns. Where the words are pairs, no pair is parted. */
-export function rowsInTwoColumns({ id, words }: Pick<WordSetSummary, "id" | "words">): number {
-  const half = Math.ceil(words.length / 2);
+export function rowsInTwoColumns({
+  id,
+  wordCount,
+}: Pick<WordSetSummary, "id" | "wordCount">): number {
+  const half = Math.ceil(wordCount / 2);
   return setsOfPairs.includes(id) ? half + (half % 2) : half;
 }
 
@@ -52,7 +56,10 @@ export function countSetsAndFree(
  * The row at the end of a set. It names the word that the phrase says, when there is one. The note in brackets
  * after a word, as in "bottle (of a drink)", is only for the list.
  */
-export function closingTitle({ words, saidWordId }: WordSetSummary): string {
+export function closingTitle({
+  words,
+  saidWordId,
+}: Pick<WholeWordSet, "words" | "saidWordId">): string {
   const said = words.find(({ id }) => id === saidWordId);
   if (said === undefined) return "A phrase for these words";
   return `Use “${said.meaning.replace(/ \([^()]*\)$/, "")}” in a phrase`;

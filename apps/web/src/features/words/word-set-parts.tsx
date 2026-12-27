@@ -1,4 +1,4 @@
-import type { Voice, WordSetSummary } from "@streetthai/content";
+import type { Voice, WholeWordSet } from "@streetthai/content";
 import { getRouteApi, Link } from "@tanstack/react-router";
 import { useCallback, useState, type CSSProperties, type RefObject } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -26,7 +26,7 @@ import type { SetWords } from "./use-set-words.ts";
 import { WordRow } from "./word-row.tsx";
 
 export interface SetProps {
-  set: WordSetSummary;
+  set: WholeWordSet;
 }
 
 /** The way to the Sound Spelling intro. It names the letters of this set that a beginner cannot guess. */

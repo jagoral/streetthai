@@ -1,10 +1,9 @@
 import * as z from "zod/mini";
 import { conversationTopic, helloTopic } from "./data/first-conversation.ts";
 import { firstConversationFrom } from "./first-conversation.ts";
-import { lineWords, matchWords, saysWords, type LineWord } from "./line-words.ts";
+import { lineWords, matchWords, type LineWord } from "./line-words.ts";
 import {
   buildUpSchema,
-  dishSchema,
   mostReplies,
   packTopicSchema,
   packWordSetSchema,
@@ -19,6 +18,7 @@ import {
   type StudioPack,
   type Syllable,
   type Voice,
+  type WordCard,
   type WordLine,
 } from "./schema.ts";
 
@@ -45,10 +45,7 @@ const indexedBuildUpSchema = z.extend(buildUpSchema, {
   tones: z.record(z.enum(voices), z.array(syllableSchema.shape.tone)),
 });
 
-/** The letters of Sound Spelling that a beginner cannot guess, in the order the intro shows them. */
-export const specialLetters = ["ʉ", "ɛ", "ɔ", "ə"] as const;
-
-export type SpecialLetter = (typeof specialLetters)[number];
+const countedSchema = z.strictObject({ status });
 
 const indexedPackSchema = z.strictObject({
   id,
@@ -63,18 +60,18 @@ const indexedPackSchema = z.strictObject({
       hasPreviewAudio: z.boolean(),
     }),
   ),
+  /** The words, the note and the letters of a Word Set are in `lists.json`. */
   wordSet: z.optional(
-    z.extend(packWordSetSchema, {
-      /** A word with sound that the phrase says as it is, best one that its English has too. */
-      saidWordId: z.optional(id),
-      /** Whether a word is Preview Audio, which its screen says. */
-      hasPreviewAudio: z.boolean(),
-      /** The letters of its Sound Spelling that English does not have. */
-      specialLetters: z.array(z.enum(specialLetters)),
+    z.extend(z.omit(packWordSetSchema, { note: true }), {
+      /** The review of each word with a clip in both voices, so a list counts them without the words. */
+      voiced: z.array(status),
     }),
   ),
   phrases: z.array(indexedPhraseSchema),
-  /** `isVoiced` says that both voices have a clip of the word. */
+  /**
+   * `isVoiced` says that both voices have a clip of the word. A Word Set has only words here that a Build-up
+   * says; all of them are in `lists.json`.
+   */
   words: z.array(
     z.strictObject({
       id,
@@ -83,11 +80,9 @@ const indexedPackSchema = z.strictObject({
       isVoiced: z.boolean(),
     }),
   ),
-  prices: z.array(z.strictObject({ id, status })),
-  /** The English of a dish, so that a search finds it without its pack. */
-  dishes: z.array(
-    z.pick(dishSchema, { slug: true, status: true, name: true, kind: true, description: true }),
-  ),
+  /** One entry for each price and each dish, which a list only counts. */
+  prices: z.array(countedSchema),
+  dishes: z.array(countedSchema),
   /** Whether both voices have a clip of every line that the first conversation needs. */
   holdsFirstConversation: z.optional(z.literal(true)),
   /** Only those whose every step is published with a clip in both voices. */
@@ -111,6 +106,7 @@ export function parseLibraryIndex(input: unknown): LibraryIndex {
 export function indexOf(packs: readonly StudioPack[]): LibraryIndex {
   const said = new Map(packs.flatMap(({ words, phrases }) => [...words, ...phrases].map(spoken)));
   const isWholeConversation = holdsConversation(packs);
+  const steps = new Set(packs.flatMap(({ buildUps }) => buildUps.flatMap(stepIds)));
   return packs.map(({ topic, wordSet, phrases, words, prices, dishes, buildUps, ...pack }) => {
     const best = phrases.find((card) => card.id === topic?.bestKnown);
     return {
@@ -127,7 +123,7 @@ export function indexOf(packs: readonly StudioPack[]): LibraryIndex {
               hasPreviewAudio: hasPreviewClip(phrases),
             },
           }),
-      ...(wordSet === undefined ? {} : { wordSet: indexedWordSet(wordSet, words, said) }),
+      ...(wordSet === undefined ? {} : { wordSet: indexedWordSet(wordSet, words) }),
       phrases: phrases.map((card) => ({
         id: card.id,
         status: card.status,
@@ -139,20 +135,16 @@ export function indexOf(packs: readonly StudioPack[]): LibraryIndex {
         replies: card.replyVariants.length,
         ...(card.cue === undefined ? {} : { cue: card.cue }),
       })),
-      words: words.map((word) => ({
-        id: word.id,
-        status: word.status,
-        meaning: word.meaning,
-        isVoiced: isVoiced(word),
-      })),
-      prices: prices.map((price) => ({ id: price.id, status: price.status })),
-      dishes: dishes.map(({ slug, status: review, name, kind, description }) => ({
-        slug,
-        status: review,
-        name,
-        kind,
-        description,
-      })),
+      words: words
+        .filter(({ id: word }) => wordSet === undefined || steps.has(word))
+        .map((word) => ({
+          id: word.id,
+          status: word.status,
+          meaning: word.meaning,
+          isVoiced: isVoiced(word),
+        })),
+      prices: prices.map(counted),
+      dishes: dishes.map(counted),
       ...(pack.id === conversationTopic && isWholeConversation
         ? { holdsFirstConversation: true as const }
         : {}),
@@ -184,13 +176,15 @@ export function stepId(step: BuildUpStep): string {
   return "word" in step ? step.word : step.phrase;
 }
 
-interface SpokenCard {
+/** A card that both voices say. */
+export interface SpokenCard {
   readonly id: string;
   readonly meaning: string;
   readonly lines: Readonly<Record<Voice, WordLine>>;
 }
 
-function spoken(card: SpokenCard): readonly [string, SpokenCard] {
+/** A card beside its id, for a map. */
+export function spoken(card: SpokenCard): readonly [string, SpokenCard] {
   return [card.id, card];
 }
 
@@ -207,47 +201,27 @@ function indexedBuildUp(
 }
 
 function indexedWordSet(
-  wordSet: PackWordSet,
-  words: readonly SpokenCard[],
-  said: ReadonlyMap<string, SpokenCard>,
+  { title, endsOn }: PackWordSet,
+  words: readonly WordCard[],
 ): NonNullable<IndexedPack["wordSet"]> {
-  const phrase = said.get(wordSet.endsOn);
-  const voiced = words.filter(isVoiced);
-  const inPhrase = voiced.filter(
-    ({ lines }) =>
-      phrase !== undefined && voices.every((voice) => saysWords(phrase.lines[voice], lines[voice])),
-  );
-  const saidWord =
-    inPhrase.find(({ meaning }) => plain(phrase?.meaning ?? "").includes(plain(meaning))) ??
-    inPhrase[0];
-  return {
-    ...wordSet,
-    ...(saidWord === undefined ? {} : { saidWordId: saidWord.id }),
-    hasPreviewAudio: hasPreviewClip(voiced),
-    specialLetters: specialLetters.filter((letter) =>
-      voiced.some(({ lines }) =>
-        voices.some((voice) =>
-          lines[voice].syllables.some(({ soundSpelling }) => soundSpelling.includes(letter)),
-        ),
-      ),
-    ),
-  };
+  return { title, endsOn, voiced: words.filter(isVoiced).map((word) => word.status) };
 }
 
-function plain(english: string): string {
-  return ` ${
-    english
-      .toLowerCase()
-      .match(/[a-z0-9’'-]+/g)
-      ?.join(" ") ?? ""
-  } `;
+function counted({ status: review }: z.infer<typeof countedSchema>): z.infer<typeof countedSchema> {
+  return { status: review };
 }
 
-function isVoiced({ lines }: SpokenCard): boolean {
+function stepIds({ steps }: BuildUp): readonly string[] {
+  return steps.map(stepId);
+}
+
+/** Whether both voices have a clip of the card. */
+export function isVoiced({ lines }: SpokenCard): boolean {
   return voices.every((voice) => lines[voice].clip !== undefined);
 }
 
-function hasPreviewClip(cards: readonly SpokenCard[]): boolean {
+/** Whether a line of the cards is Preview Audio. */
+export function hasPreviewClip(cards: readonly SpokenCard[]): boolean {
   return cards.some(({ lines }) => voices.some((voice) => lines[voice].clip?.source === "preview"));
 }
 

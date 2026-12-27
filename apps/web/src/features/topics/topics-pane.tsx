@@ -88,7 +88,7 @@ export function TopicsPane({
 }: TopicsPaneProps) {
   const navigate = useNavigate();
   const scroller = useRef<HTMLDivElement>(null);
-  const finder = useFinder(source !== undefined && sets.length >= manySets);
+  const finder = useFinder(sets.length >= manySets ? source?.content : undefined);
   const { text, found, isFinding, field, onListKey } = useFindInPane({
     list: "phrases",
     first: keepsText ? memory.findText.phrases : "",

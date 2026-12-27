@@ -6,8 +6,8 @@ const catalog = createContentCatalog("internal", committedLibrary);
 const dishes = Object.entries(dishOrders);
 const orders = dishes.flatMap(([, dish]) => dish.orders);
 
-test("short orders belong to a dish of the library, and each has its own id", () => {
-  const slugs = new Set(catalog.dishes.map(({ slug }) => slug));
+test("short orders belong to a dish of the library, and each has its own id", async () => {
+  const slugs = new Set((await catalog.loadLists()).dishes.map(({ slug }) => slug));
   expect(Object.keys(dishOrders).filter((slug) => !slugs.has(slug))).toEqual([]);
   expect(new Set(orders.map(({ id }) => id)).size).toBe(orders.length);
 });

@@ -5,6 +5,7 @@
   "exports": {
     ".": "./index.ts",
     "./committed": "./committed.ts",
+    "./lists": "./lists.ts",
     "./order-lines": "./order-lines.ts"
   },
   "scripts": {

@@ -9,7 +9,10 @@ useAppPage("living-plate-test", [390, 844]);
 
 const content = todaysCatalog;
 const dishes = await Promise.all(
-  content.dishes.map(async ({ slug }) => ({ slug, changes: await content.getOrderChanges(slug) })),
+  (await content.loadLists()).dishes.map(async ({ slug }) => ({
+    slug,
+    changes: await content.getOrderChanges(slug),
+  })),
 );
 
 const orders = Object.keys(livingPlateFiles).flatMap((slug) =>

@@ -4,6 +4,9 @@ import {
   conversationTopic,
   moreConversationCountries,
   type ContentCatalog,
+  type LibraryLists,
+  type WholeWordSet,
+  type WordSetSummary,
 } from "@streetthai/content";
 import { withOwnCards } from "./own-card.ts";
 
@@ -21,13 +24,11 @@ export function contentWithCountry(
     library: shown,
     country: undefined,
   };
-  const countrySet = content.wordSets.find(({ phrase }) => phrase.id === exampleCountry);
-  const word = countrySet?.words.find(({ id }) => id === country?.replace(/^from-/u, "word-"));
-  if (country === undefined || word === undefined) return content;
-  if (country === exampleCountry || !countries.has(country)) return content;
+  const meaning = country === undefined ? undefined : content.wordMeaning(country);
+  if (country === undefined || meaning === undefined) return content;
+  if (country === exampleCountry || !knownCountries.has(country)) return content;
   if (country === now) return shown;
 
-  const meaning = `I'm from ${word.meaning}.`;
   const own = withOwnCards(
     content,
     conversationTopic,
@@ -36,14 +37,16 @@ export function contentWithCountry(
         exampleCountry,
         {
           meaning,
-          change(card, topic) {
+          async change(card, topic) {
             const line = topic.words.find(({ id }) => id === country);
             if (line === undefined) return card;
             const { male, female } = line.lines;
+            const { wordSets } = await content.loadLists();
+            const countries = wordSets.find(({ phrase }) => phrase.id === exampleCountry);
             return {
               ...card,
               meaning: line.meaning,
-              tip: countrySet?.note ?? card.tip,
+              tip: countries?.note ?? card.tip,
               lines: {
                 male: { ...male, particle: male.particle ?? card.lines.male.particle },
                 female: { ...female, particle: female.particle ?? card.lines.female.particle },
@@ -54,13 +57,17 @@ export function contentWithCountry(
       ],
     ]),
   );
+  const ownPhrase = <Set extends WordSetSummary>(set: Set): Set =>
+    set.phrase.id === exampleCountry ? { ...set, phrase: { ...set.phrase, meaning } } : set;
+  const ownLists = listsWith(ownPhrase, country.replace(/^from-/u, "word-"));
   const withOwn: ContentCatalog = {
     ...own,
-    wordSets: content.wordSets.map((set) =>
-      set.phrase.id === exampleCountry
-        ? { ...set, phrase: { ...set.phrase, meaning }, saidWordId: word.id }
-        : set,
-    ),
+    wordSets: content.wordSets.map(ownPhrase),
+    loadLists: async () => ownLists(await content.loadLists()),
+    peekLists: () => {
+      const lists = content.peekLists();
+      return lists && ownLists(lists);
+    },
   };
   owns.set(withOwn, { library: content, country });
   return withOwn;
@@ -79,6 +86,23 @@ export function hasNoCountryLine(content: ContentCatalog, country: string | unde
   );
 }
 
+/** The lists with the word of the own country at the end of the Countries, the same ones each time. */
+function listsWith(
+  ownPhrase: (set: WholeWordSet) => WholeWordSet,
+  wordId: string,
+): (lists: LibraryLists) => LibraryLists {
+  const made = new WeakMap<LibraryLists, LibraryLists>();
+  return (lists) => {
+    const wordSets = lists.wordSets.map((set) => {
+      const isSaid = set.phrase.id === exampleCountry && set.words.some(({ id }) => id === wordId);
+      return isSaid ? { ...ownPhrase(set), saidWordId: wordId } : ownPhrase(set);
+    });
+    const own = made.get(lists) ?? { ...lists, wordSets };
+    made.set(lists, own);
+    return own;
+  };
+}
+
 interface OwnLibrary {
   readonly library: ContentCatalog;
   readonly country: string;
@@ -89,7 +113,7 @@ const owns = new WeakMap<ContentCatalog, OwnLibrary>();
 
 const { exampleCountry } = conversationPhrases;
 
-const countries: ReadonlySet<string> = new Set([
+const knownCountries: ReadonlySet<string> = new Set([
   ...conversationCountries,
   ...moreConversationCountries,
 ]);

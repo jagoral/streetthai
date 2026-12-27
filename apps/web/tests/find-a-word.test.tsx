@@ -17,7 +17,13 @@ import {
   expectTargets,
   settle,
 } from "./screen-checks.ts";
-import { clipOf, manySetsCatalog, wordSetCatalog } from "./word-set-library.ts";
+import {
+  clipOf,
+  manySetsCatalog,
+  manyWholeSets,
+  withLists,
+  wordSetCatalog,
+} from "./word-set-library.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
 
 const withPass: AppSetup = {
@@ -26,9 +32,10 @@ const withPass: AppSetup = {
   serve: (server) => server.passUntil(daysAfter(30)),
 };
 
+const { dishes: frozenDishes } = await frozenCatalog.loadLists();
+
 const withDishes: ContentCatalog = {
-  ...manySetsCatalog,
-  dishes: frozenCatalog.dishes,
+  ...withLists(manySetsCatalog, { wordSets: manyWholeSets, dishes: frozenDishes }),
   getDish: frozenCatalog.getDish,
   listDishes: frozenCatalog.listDishes,
 };
@@ -112,8 +119,8 @@ test.each([
   ["over locked words", {}, ["How to order", "Words"]],
   ["under words that are open", withPass, ["Words", "How to order"]],
 ])("dishes stand %s", async (_where, setup, order) => {
-  const dishes = withDishes.dishes.slice(0, 1).map((dish) => ({ ...dish, name: "Coconut" }));
-  await open({ ...setup, content: { ...withDishes, dishes } });
+  const dishes = frozenDishes.slice(0, 1).map((dish) => ({ ...dish, name: "Coconut" }));
+  await open({ ...setup, content: withLists(withDishes, { wordSets: manyWholeSets, dishes }) });
   await field().fill("coconut");
   await expect.poll(headings).toEqual(order);
 });
@@ -178,7 +185,7 @@ test.each([390, 1280])(
   async (width) => {
     await page.viewport(width, 844);
     const app = await open({ ...withPass, content: withDishes });
-    const all = page.getByRole("link", { name: `All dishes, ${withDishes.dishes.length} in Food` });
+    const all = page.getByRole("link", { name: `All dishes, ${frozenDishes.length} in Food` });
     await field().fill("coconut");
     await expect.element(page.getByText("1 word", { exact: true })).toBeInTheDocument();
     await expect.element(all).not.toBeInTheDocument();
@@ -215,8 +222,8 @@ test.each([390, 1280])(
 );
 
 test("a food that finds a dish has the warning once, over the dish", async () => {
-  const dishes = withDishes.dishes.slice(0, 1).map((dish) => ({ ...dish, name: "Coconut" }));
-  await open({ ...withPass, content: { ...withDishes, dishes } });
+  const dishes = frozenDishes.slice(0, 1).map((dish) => ({ ...dish, name: "Coconut" }));
+  await open({ ...withPass, content: withLists(withDishes, { wordSets: manyWholeSets, dishes }) });
   await field().fill("coconut");
   await expect.poll(headings).toEqual(["Words", "How to order"]);
   await expect.element(ofFoods()).toBeVisible();
@@ -249,7 +256,7 @@ test("a food that finds only phrases says how dishes are found", async () => {
 });
 
 test("for “no” the phrase that says it stands over the words, also when they are open", async () => {
-  const wordSets = manySetsCatalog.wordSets.map((set) => ({
+  const wordSets = manyWholeSets.map((set) => ({
     ...set,
     words: set.words.map((word) => ({ ...word, meaning: `${word.meaning} (not this)` })),
   }));
@@ -257,7 +264,8 @@ test("for “no” the phrase that says it stands over the words, also when they
     .slice(0, 1)
     .map((phrase) => ({ ...phrase, id: "it-isnt", meaning: "No, not this." }));
   const { topics } = frozenCatalog;
-  await open({ ...withPass, content: { ...manySetsCatalog, wordSets, phrases, topics } });
+  const library = withLists(manySetsCatalog, { wordSets, dishes: [] });
+  await open({ ...withPass, content: { ...library, phrases, topics } });
   await field().fill("not");
   await expect.poll(headings).toEqual(["Words", "Phrases"]);
   await field().fill("no");

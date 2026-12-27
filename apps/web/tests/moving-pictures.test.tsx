@@ -24,7 +24,7 @@ const content = catalogOf([
 const pictures: MovingPictures = {
   load: (id) => Promise.resolve(id === setId ? sizeWeightAgeSpeed : undefined),
 };
-const moving = content.wordSets
+const moving = (await content.loadLists()).wordSets
   .filter(({ id }) => id === setId)
   .flatMap(({ words }) => words.filter(({ id }) => Object.hasOwn(sizeWeightAgeSpeed.drawings, id)));
 
@@ -36,7 +36,7 @@ beforeEach(async () => {
 afterEach(() => setMotion("reduce"));
 
 test("a set has a picture for each of its words or for none, and the page is empty before a tap", async () => {
-  const { wordSets } = createContentCatalog("internal", committedLibrary);
+  const { wordSets } = await createContentCatalog("internal", committedLibrary).loadLists();
   const sets = await Promise.all(
     wordSets.map(async ({ id, words }) => ({
       words: words.map((each) => each.id),

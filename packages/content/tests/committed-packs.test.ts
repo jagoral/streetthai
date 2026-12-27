@@ -12,6 +12,7 @@ import {
   wordGroups,
   type DishKind,
 } from "../index.ts";
+import { listsOf } from "../lists.ts";
 import { orderLinesOf } from "../order-lines.ts";
 import { committedLibrary } from "../committed.ts";
 import { cardsOf } from "./builders.ts";
@@ -44,7 +45,10 @@ test("invited testers get phrases, prices and dishes, each generated and under i
   expect(new Set(statuses)).toEqual(new Set(["generated"]));
 });
 
-test("the dishes stand like a menu: kind after kind, the best known first", () => {
+test("the dishes stand like a menu: kind after kind, the best known first", async () => {
+  const { dishes: listed } = await catalog.loadLists();
+  const slugsOf = (wanted: DishKind) =>
+    listed.filter(({ kind }) => kind === wanted).map(({ slug }) => slug);
   const menu = dishKinds.map((kind) => [kind, slugsOf(kind)] as const);
   expect(Object.fromEntries(menu)).toMatchInlineSnapshot(`
     {
@@ -95,8 +99,9 @@ test("the dishes stand like a menu: kind after kind, the best known first", () =
       ],
     }
   `);
-  expect(catalog.dishes.map(({ slug }) => slug)).toEqual(menu.flatMap(([, slugs]) => slugs));
-  expect(dishes.map(({ slug }) => slug)).toEqual(catalog.dishes.map(({ slug }) => slug));
+  expect(listed.map(({ slug }) => slug)).toEqual(menu.flatMap(([, slugs]) => slugs));
+  expect(dishes.map(({ slug }) => slug)).toEqual(listed.map(({ slug }) => slug));
+  expect(catalog.dishCount).toBe(listed.length);
 });
 
 test("a simple phrase leads to its longer or more polite version, in another Topic too", () => {
@@ -122,6 +127,12 @@ test("the index is made from the packs, so run content:topics after a change to 
   const { index, entries } = committedLibrary;
   const packs = await Promise.all(entries.map(async ({ load }) => parseStudioPack(await load())));
   expect(index).toEqual(indexOf(packs));
+});
+
+test("the lists are made from the packs, so run content:topics after a change to one", async () => {
+  const { entries, loadLists } = committedLibrary;
+  const packs = await Promise.all(entries.map(async ({ load }) => parseStudioPack(await load())));
+  expect(await loadLists()).toEqual(listsOf(packs));
 });
 
 test("the lines for a dish are made from the packs, so run content:topics after a change to one", async () => {
@@ -241,8 +252,9 @@ test("exactly these everyday phrases are free, and the Thailand Pass opens other
 
 test("a live build loads nothing until a native spot-check passes", async () => {
   const live = createContentCatalog("live", committedLibrary);
-  expect([live.topics, live.phrases, live.dishes, live.priceCount]).toEqual([[], [], [], 0]);
+  expect([live.topics, live.phrases, live.dishCount, live.priceCount]).toEqual([[], [], 0, 0]);
   expect(await live.listPrices()).toEqual([]);
+  expect(await live.loadLists()).toEqual({ wordSets: [], dishes: [] });
 });
 
 test("every line, replies included, has a Preview Audio clip on R2 in both voices, and no clip says two things", () => {
@@ -299,7 +311,3 @@ test("every phrase has Reply Variants or a Cue, so a Learner knows when it is sa
   const alone = phrases.filter((card) => card.replyVariants.length === 0 && card.cue === undefined);
   expect(alone.map(({ id }) => id)).toEqual([]);
 });
-
-function slugsOf(wanted: DishKind): readonly string[] {
-  return catalog.dishes.filter(({ kind }) => kind === wanted).map(({ slug }) => slug);
-}

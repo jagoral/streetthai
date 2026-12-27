@@ -4,7 +4,7 @@ import type { ContentCatalog, LoadedTopic, PhraseSummary, TopicPhrase } from "@s
 export interface OwnCard {
   /** What it means in every list, when that changes too. */
   readonly meaning?: string;
-  readonly change: (card: TopicPhrase, topic: LoadedTopic) => TopicPhrase;
+  readonly change: (card: TopicPhrase, topic: LoadedTopic) => TopicPhrase | Promise<TopicPhrase>;
 }
 
 /** The library with some cards of one Topic changed, by their ids, in every list and on their pages. */
@@ -26,19 +26,30 @@ export function withOwnCards(
       : topic,
   );
   let opened: OpenedTopic | undefined;
+  let opening: OpeningTopic | undefined;
 
   async function loadTopic(id: string): Promise<LoadedTopic | undefined> {
     const from = await content.loadTopic(id);
     if (from === undefined || id !== topicId) return from;
-    if (opened?.from !== from) opened = { from, own: withCards(from) };
-    return opened.own;
+    if (opening?.from !== from) opening = { from, own: withCards(from) };
+    const { own: coming } = opening;
+    try {
+      const topic = await coming;
+      if (opened?.from !== from) opened = { from, own: topic };
+      return topic;
+    } catch (error) {
+      if (opening.own === coming) opening = undefined;
+      throw error;
+    }
   }
 
-  function withCards(topic: LoadedTopic): LoadedTopic {
+  async function withCards(topic: LoadedTopic): Promise<LoadedTopic> {
     return {
       ...topic,
       summary: topics.find(({ id }) => id === topicId) ?? topic.summary,
-      phrases: topic.phrases.map((card) => cards.get(card.id)?.change(card, topic) ?? card),
+      phrases: await Promise.all(
+        topic.phrases.map((card) => cards.get(card.id)?.change(card, topic) ?? card),
+      ),
     };
   }
 
@@ -61,4 +72,10 @@ function cardIn(topic: LoadedTopic | undefined, id: string): TopicPhrase | undef
 interface OpenedTopic {
   readonly from: LoadedTopic;
   readonly own: LoadedTopic;
+}
+
+/** The same while the cards of the Learner are still being made, so that two requests make them once. */
+interface OpeningTopic {
+  readonly from: LoadedTopic;
+  readonly own: Promise<LoadedTopic>;
 }

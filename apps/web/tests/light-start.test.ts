@@ -1,6 +1,7 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "vitest";
+import lists from "../../../src/content/lists.json" with { type: "json" };
 
 const publicDir = join(import.meta.dirname, "../.output/public");
 const built = (file: string) => readFileSync(join(publicDir, file), "utf8");
@@ -16,6 +17,21 @@ test.each([
 ])("no phone %s at its start", (_name, words) => {
   expect(scripts.length).toBeGreaterThan(10);
   expect(scripts.filter((file) => built(file).includes(words))).toEqual([]);
+});
+
+test("no phone loads the Word Sets or the dishes at its start, and one other file has them all", () => {
+  const texts = [
+    ...lists.dishes.map(({ description }) => description),
+    ...lists.wordSets.flatMap(({ note }) => note ?? []),
+  ].map((text) => text.slice(0, 40));
+  expect(texts.length).toBeGreaterThan(60);
+  const start = scripts.map(built);
+  expect(texts.filter((text) => start.some((code) => code.includes(text)))).toEqual([]);
+  const later = readdirSync(join(publicDir, "assets"))
+    .map((file) => `assets/${file}`)
+    .filter((file) => file.endsWith(".js") && !scripts.includes(file))
+    .map(built);
+  expect(later.filter((code) => texts.every((text) => code.includes(text)))).toHaveLength(1);
 });
 
 test("the HTML still has the script that watches the loading", () => {
