@@ -9562,10 +9562,10 @@
     "date": "2026-12-26"
   },
   "no-sugar": {
-    "textHash": "b93430f29dde48f7536c51ed8dd89bc60cd7309ec69f4c1d6ea54339240c0af4",
+    "textHash": "3dc568d1f76d6ae6c3c8646126f5e7e13272021446baa9dd396809fdda13a802",
     "verdict": "approve",
-    "risk": "low",
-    "reasons": [],
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ไม่ใส่น้ำตาลนะครับ\"."],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -9579,10 +9579,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   "no-thank-you": {
     "textHash": "ab4c41e2dffec3c9ebc5be847e4a8715673c6b0d91a3924105817ed89e9e17e8",

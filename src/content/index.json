@@ -2240,7 +2240,7 @@
       {
         "id": "no-sugar",
         "status": "generated",
-        "meaning": "No sugar, please.",
+        "meaning": "Don't add sugar, please.",
         "tones": {
           "male": "falling",
           "female": "falling"
