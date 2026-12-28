@@ -452,10 +452,10 @@ test.each([
     await page.viewport(width, height);
     await mountApp("/food/pad-kra-pao", { content: recorded });
     await expect.element(change("minced pork")).toBeVisible();
-    expect(added()).toBe("");
+    expect(otherMeat()).toBe("");
     const before = boxOf(slot("order-line")).top;
     await chooseMeat("minced pork", "Crispy pork");
-    await expect.poll(added).toBe("crispy pork");
+    await expect.poll(otherMeat).toBe("crispy pork");
     await settle(page.getByRole("main").element());
     expect(boxOf(slot("order-line")).top).toBe(before);
   },
@@ -636,8 +636,8 @@ test.each([
       const before = lines[index - 1];
       if (before === undefined) continue;
       const name = boxOf(line.querySelector("button") ?? line);
-      const above = name.top - lowest(before, "word-meaning");
-      const below = highest(line, "tone-syllable-text") - name.bottom;
+      const above = name.top - lowest(before, index === 1 ? "word-meaning" : "quiet-words");
+      const below = highest(line, "quiet-words") - name.bottom;
       expect(above).toBeGreaterThan(below);
     }
   },
@@ -676,6 +676,11 @@ function paleLines(): readonly boolean[] {
   return [...document.querySelectorAll('[data-slot="order-line"] > div:first-child')].map(
     (line) => getComputedStyle(line).opacity !== "1",
   );
+}
+
+/** What stands after the name of the dish in the title. */
+function otherMeat(): string {
+  return slot("added").textContent;
 }
 
 /** What each sentence of the order means. */

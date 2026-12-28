@@ -25,8 +25,8 @@ export function EveryDishWishes({ store }: EveryDishWishesProps) {
   const opens = isOpen ? "Close" : hasNone ? "Choose" : "Change";
   return (
     <div data-slot="every-dish-wishes" className="lg:max-w-240 lg:pt-1">
-      <div className="flex items-start justify-between gap-x-3 lg:justify-start lg:gap-x-5">
-        <p className="py-2.5 text-ui-lead text-pretty lg:text-ui-lead-lg grand:text-[1.4375rem] grand:leading-7.75">
+      <div className="flex flex-wrap items-start justify-between gap-x-3 lg:justify-start lg:gap-x-5">
+        <p className="min-w-0 flex-1 basis-40 py-2.5 text-ui-lead text-pretty wrap-anywhere lg:flex-initial lg:basis-auto lg:text-ui-lead-lg grand:text-[1.4375rem] grand:leading-7.75">
           {hasNone ? (
             "Something you want in every dish?"
           ) : (
@@ -41,7 +41,7 @@ export function EveryDishWishes({ store }: EveryDishWishesProps) {
           aria-expanded={isOpen}
           aria-label={`${opens} the wishes for every dish`}
           onClick={() => setIsOpen((last) => !last)}
-          className="min-h-11 shrink-0 text-ui-md font-medium underline underline-offset-4 touch-control lg:text-ui-lead"
+          className="min-h-11 min-w-11 shrink-0 text-ui-md font-medium underline underline-offset-4 touch-control lg:text-ui-lead"
         >
           {opens}
         </button>

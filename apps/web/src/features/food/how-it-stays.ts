@@ -1,4 +1,4 @@
-import { useFoodMemory, type FoodMemory, type FoodMemoryStore } from "./food-memory.ts";
+import { keepsNothing, useFoodMemory, type FoodMemoryStore } from "./food-memory.ts";
 import type { DishOrder } from "./use-dish-order.ts";
 
 /** That a changed order stays with its dish, and before the very first press what the buttons do. */
@@ -12,8 +12,4 @@ export function useHowItStays(
   return changes.length > 0 && keepsNothing(memory)
     ? "Each button adds a Thai sentence."
     : undefined;
-}
-
-function keepsNothing({ everywhere, orders }: FoodMemory): boolean {
-  return everywhere.length === 0 && orders.size === 0;
 }

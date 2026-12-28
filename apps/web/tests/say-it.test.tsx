@@ -95,6 +95,34 @@ test.each(phoneAndLaptop)(
   },
 );
 
+test.each([
+  [320, 568, ["Less oil"]],
+  [1280, 720, wishesOfFive],
+] as const)(
+  "at %i x %i the end of a long order says in sight that the Learner can order",
+  async (width, height, wishes) => {
+    const audio = await learn(width, height, wishes);
+    await tab("Whole order").click();
+    const hearOrder = async () => {
+      const before = audio.started.length;
+      await button("Play your whole order").click();
+      for (let line = 1; line <= wishes.length + 1; line += 1) {
+        await expect.poll(() => audio.started).toHaveLength(before + line);
+        audio.finish();
+      }
+    };
+    await hearOrder();
+    await button(withoutWords).click();
+    await hearOrder();
+    await button("Now from English alone").click();
+    await hearOrder();
+    const ready = page.getByRole("heading", { name: "You can order now." });
+    await expect.element(ready).toBeInViewport({ ratio: 1 });
+    await expect.element(button("Done")).toBeInViewport({ ratio: 1 });
+    expect(boxOf(ready.element()).top).toBeGreaterThanOrEqual(boxOf(slot("say-it-tabs")).bottom);
+  },
+);
+
 test("Show the words brings them back in one tap, and Play then leaves them there", async () => {
   const audio = await learn(390, 844, ["Less oil"]);
   await hearAll(audio, "Play this sentence");

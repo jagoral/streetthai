@@ -198,12 +198,12 @@ export function DishScreen({
           hiddenForFood,
         )}
       >
-        <div role="status">
+        <div aria-live="polite" className="-mx-2">
           {notes.map((one) => (
             <p
               key={one}
               data-slot="change-note"
-              className="added-word -mx-2 mb-3 rounded-2xl bg-card px-3.5 py-2.5 text-ui-md text-pretty text-card-foreground max-[359px]:mb-2 max-[359px]:py-2"
+              className="added-word mb-3 rounded-2xl bg-card px-3.5 py-2.5 text-ui-md text-pretty text-card-foreground max-[359px]:mb-2 max-[359px]:py-2"
             >
               {one}
             </p>

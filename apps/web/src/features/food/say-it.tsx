@@ -3,6 +3,7 @@ import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { SlowerStore } from "../../audio/slower-store.ts";
 import { slowerThatPlays } from "../../components/slower-that-plays.ts";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
+import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import { cn } from "../../lib/utils.ts";
 import { StageSlower } from "../../stage/stage-controls.tsx";
 import { SoundsLink } from "../sounds/sounds-link.tsx";
@@ -47,6 +48,14 @@ export function SayItWords({ said, sayIt, audio, sizes, isPhone = false }: SayIt
     if (isPhone || !isWhole || !isSounding) return;
     list.current?.children[line]?.scrollIntoView({ block: "nearest" });
   }, [isPhone, isSounding, isWhole, line]);
+  const title = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (!isReady) return;
+    title.current?.scrollIntoView({
+      block: "nearest",
+      behavior: prefersReducedMotion() ? "instant" : "smooth",
+    });
+  }, [isReady]);
   const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
   const goal = isReady
     ? "You can order now."
@@ -81,9 +90,10 @@ export function SayItWords({ said, sayIt, audio, sizes, isPhone = false }: SayIt
   return (
     <div data-slot="say-it-words" className="flex flex-col gap-5 compact:gap-3">
       <h1
+        ref={title}
         tabIndex={-1}
         className={cn(
-          "font-medium text-balance outline-none",
+          "scroll-mt-20 font-medium text-balance outline-none",
           isWhole ? "text-ui-xl" : "text-[1.5rem] leading-7.5",
         )}
       >

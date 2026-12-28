@@ -70,6 +70,11 @@ export function useFoodMemory(store: FoodMemoryStore): FoodMemory {
   return useSyncExternalStore(store.subscribe, store.get, () => emptyMemory);
 }
 
+/** Whether somebody has not asked for anything yet, in any dish. */
+export function keepsNothing({ everywhere, orders }: FoodMemory): boolean {
+  return everywhere.length === 0 && orders.size === 0;
+}
+
 /** The order of a dish: as the Learner left it, or else with what they ask for in every dish. */
 export function plateIn(memory: FoodMemory, slug: string): OrderedPlate {
   const { chosen, meat } = orderIn(memory, slug);

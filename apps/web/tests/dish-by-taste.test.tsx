@@ -283,11 +283,11 @@ test.each(sizes)(
     expect(words).toContain(order.thai);
     expect(words.indexOf(after.thai)).toBeGreaterThan(words.indexOf(order.thai));
     await expect.element(vendor.getByText(/A bit less spicy, please\.$/)).toBeVisible();
-    const [said, asked] = [order.clip?.url, after.clip?.url];
+    const [first, second] = [order.clip?.url, after.clip?.url];
     await vendor.getByRole("button", { name: /^Play both out loud/ }).click();
-    await expect.poll(() => audio.started).toEqual([said]);
+    await expect.poll(() => audio.started).toEqual([first]);
     audio.finish();
-    await expect.poll(() => audio.started).toEqual([said, asked]);
+    await expect.poll(() => audio.started).toEqual([first, second]);
     audio.finish();
     await expect.element(vendor.getByRole("button", { name: /^Play/ })).toBeVisible();
     expect(audio.started).toHaveLength(2);
@@ -391,16 +391,21 @@ test("without the Pass a dish says a line of a paid Topic, and its Phrase Card s
 test.each([
   ["pad-see-ew", "Lots of vegetables"],
   ["khao-pad", "Less oil"],
-])("on a phone the meanings of %s, %s, stay on the screen", async (slug, name) => {
-  await page.viewport(360, 740);
-  await mountApp(`/food/${slug}`, {
-    content: { ...frozenCatalog, getOrderChanges: async (dish) => wideChanges(dish) },
-  });
-  await changeButton(name).click();
-  await expect.element(changeButton(name)).toHaveAttribute("aria-pressed", "true");
-  await expect.poll(() => endsOfMeanings().length).toBeGreaterThan(3);
-  await expect.poll(() => Math.max(...endsOfMeanings())).toBeLessThanOrEqual(360 - 16);
-});
+])(
+  "on a phone the meanings of %s, %s, stay on the screen where somebody learns them",
+  async (slug, name) => {
+    await page.viewport(360, 740);
+    await mountApp(`/food/${slug}`, {
+      content: { ...frozenCatalog, getOrderChanges: async (dish) => wideChanges(dish) },
+    });
+    await changeButton(name).click();
+    await expect.element(changeButton(name)).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("button", { name: "Learn to say it" }).click();
+    await page.getByRole("button", { name: "Whole order" }).click();
+    await expect.poll(() => endsOfMeanings().length).toBeGreaterThan(3);
+    await expect.poll(() => Math.max(...endsOfMeanings())).toBeLessThanOrEqual(360 - 16);
+  },
+);
 
 function tasteWords(): readonly Element[] {
   return [...document.querySelectorAll('[data-slot="taste"] > span > span > span')];

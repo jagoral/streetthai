@@ -20,7 +20,13 @@ import { dishListName } from "./dish-list-name.ts";
 import { dishGroups, inMenuOrder, type DishGroup } from "./dish-groups.ts";
 import { DishPlate, isWithoutPicture } from "./dish-plate.tsx";
 import { EveryDishWishes } from "./every-dish-wishes.tsx";
-import { orderInWords, plateIn, useFoodMemory, type FoodMemoryStore } from "./food-memory.ts";
+import {
+  keepsNothing,
+  orderInWords,
+  plateIn,
+  useFoodMemory,
+  type FoodMemoryStore,
+} from "./food-memory.ts";
 import type { OrderedPlate } from "./use-dish-order.ts";
 import { LivingPlate } from "./living-plate.tsx";
 import { livingPlateFiles } from "./pictures/files.ts";
@@ -120,6 +126,11 @@ export function FoodMenu({ dishes, memory, food }: FoodMenuProps) {
         </div>
         {dishes.length > 0 && (
           <div data-settled={settled} className={hiddenForFood}>
+            {keepsNothing(kept) && (
+              <p className="text-ui-lead text-pretty lg:pt-1 lg:text-ui-lead-lg grand:text-[1.4375rem] grand:leading-7.75">
+                Open a dish to learn how to order it in Thai.
+              </p>
+            )}
             <EveryDishWishes store={food} />
           </div>
         )}
