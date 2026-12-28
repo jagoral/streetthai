@@ -1,0 +1,254 @@
+import { afterEach, expect, test } from "vitest";
+import { page, userEvent } from "vitest/browser";
+import { notEverything } from "../src/features/food/dish-words.ts";
+import { mountApp } from "./app-harness.tsx";
+import { slot, useRidePage } from "./ball-ride-harness.tsx";
+import { todaysCatalog } from "./dish-content.ts";
+import { frozenCatalog } from "./frozen-pack.ts";
+import { boxOf, loadFonts, settle } from "./screen-checks.ts";
+import { shortOrdersOf } from "./short-orders.ts";
+import { growText, resetText } from "./zoom-text.ts";
+
+afterEach(resetText);
+
+useRidePage([390, 844]);
+
+let app: Awaited<ReturnType<typeof mountApp>>;
+
+/** The app once the short orders of pad kra pao are recorded. */
+const content = {
+  ...frozenCatalog,
+  getOrderChanges: todaysCatalog.getOrderChanges,
+  getShortOrders: async (slug: string) => shortOrdersOf(slug),
+};
+
+const wishesOfFive = ["Less spicy", "Fried egg", "Less oil", "Less rice", "More meat"];
+
+const phoneAndLaptop = [
+  [390, 844],
+  [1280, 800],
+] as const;
+
+test.each(phoneAndLaptop)(
+  "at %i x %i a sentence is heard, said without its words, and compared, and then the whole order",
+  async (width, height) => {
+    const audio = await learn(width, height, ["Less oil"]);
+    for (const [index, name] of ["The dish", "Less oil"].entries()) {
+      await isOpen(name);
+      expect(now()).toBe("Listen, and say it with the voice.");
+      expect(wordsShow()).toBe(true);
+      expect(audio.started).toHaveLength(2 * index);
+      await button("Play this sentence").click();
+      await expect.poll(() => audio.started).toHaveLength(2 * index + 1);
+      audio.finish();
+      await expect.poll(now).toBe("Now you: say it aloud. Then press Play and compare.");
+      expect(wordsShow()).toBe(false);
+      expect(button("Go on").elements()).toEqual([]);
+      await button("Play this sentence").click();
+      await expect.poll(wordsShow).toBe(true);
+      audio.finish();
+      await expect.poll(now).toBe("Compare yours with the voice.");
+      expect(wordsShow()).toBe(true);
+      await button("Go on").click();
+    }
+    await isOpen("Whole order");
+    await expect
+      .element(page.getByRole("heading", { name: "You are at the stall. Say your whole order." }))
+      .toBeVisible();
+    await expect.element(page.getByText("A bit less oil, please.")).toBeVisible();
+    expect(slots("tone-syllable-text")).toHaveLength(0);
+    await button("Play your whole order").click();
+    await expect.poll(() => slots("tone-syllable-text").length).toBeGreaterThan(3);
+    await expect.poll(() => audio.started).toHaveLength(5);
+    audio.finish();
+    await expect.poll(() => audio.started).toHaveLength(6);
+    audio.finish();
+    await expect
+      .element(page.getByRole("heading", { name: "This is your whole order." }))
+      .toBeVisible();
+    await expect.element(button("Once more")).toBeVisible();
+    expect(audio.started).toHaveLength(6);
+  },
+);
+
+test.each([[320, 568], [360, 740], ...phoneAndLaptop, [1024, 768]] as const)(
+  "at %i x %i only the words go, and everything else stays in its place",
+  async (width, height) => {
+    const audio = await learn(width, height, ["Less oil"]);
+    const before = places();
+    await button("Play this sentence").click();
+    await expect.poll(() => audio.started).toHaveLength(1);
+    audio.finish();
+    await expect.poll(wordsShow).toBe(false);
+    expect(places()).toEqual(before);
+    expect(getComputedStyle(slot("word-meaning")).visibility).toBe("visible");
+  },
+);
+
+test("Once more hides the words again, and Play keeps the focus", async () => {
+  const audio = await learn(390, 844, []);
+  expect(button("Whole order").elements()).toEqual([]);
+  for (const played of [1, 2]) {
+    await button("Play this sentence").click();
+    await expect.element(button("Play this sentence")).toHaveAttribute("aria-pressed", "true");
+    await expect.poll(() => audio.started).toHaveLength(played);
+    audio.finish();
+    await expect.element(button("Play this sentence")).toHaveAttribute("aria-pressed", "false");
+  }
+  await expect.element(button("Show the vendor")).toBeVisible();
+  await button("Once more").click();
+  await expect.poll(wordsShow).toBe(false);
+  await expect.element(button("Play this sentence")).toHaveFocus();
+});
+
+test("a voice that is stopped does not lead on, and another sentence ends it", async () => {
+  const audio = await learn(390, 844, ["Less oil"]);
+  await button("Play this sentence").click();
+  await button("Play this sentence").click();
+  expect(now()).toBe("Listen, and say it with the voice.");
+  await button("Play this sentence").click();
+  const { stops } = audio;
+  await button("Less oil").click();
+  await expect.poll(() => audio.stops).toBeGreaterThan(stops);
+  await expect.element(button("Play this sentence")).toHaveAttribute("aria-pressed", "false");
+});
+
+test("on a phone Back leads from the vendor to the end of the practice, and then to the order where it was", async () => {
+  const audio = await learn(390, 664, [], 120);
+  for (const played of [1, 2]) {
+    await button("Play this sentence").click();
+    await expect.poll(() => audio.started).toHaveLength(played);
+    audio.finish();
+  }
+  await button("Show the vendor").click();
+  await expect.element(page.getByRole("dialog")).toBeVisible();
+  app.router.history.back();
+  await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
+  await expect.element(button("Once more")).toBeVisible();
+  app.router.history.back();
+  await expect.element(button("Learn to say it")).toHaveFocus();
+  expect(window.scrollY).toBe(120);
+});
+
+test("on a laptop one Show the vendor stays, and Escape closes the practice before it leads to Food", async () => {
+  await learn(1280, 800, ["Less oil"]);
+  expect(button("Show the vendor").elements()).toHaveLength(1);
+  await tab("Less oil").click();
+  await button("Show the vendor").click();
+  await expect.element(page.getByRole("dialog")).toBeVisible();
+  await userEvent.keyboard("{Escape}");
+  await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
+  await expect.element(tab("Less oil")).toHaveAttribute("aria-current", "true");
+  await userEvent.keyboard("{Escape}");
+  await expect.element(button("Learn to say it")).toHaveFocus();
+  await userEvent.keyboard("{Escape}");
+  await expect.element(page.getByRole("heading", { level: 1, name: "Food" })).toBeVisible();
+});
+
+test.each([
+  [320, 568, 1],
+  [390, 844, 1],
+  [390, 844, 1.3],
+  [1280, 720, 1],
+])(
+  "at %i x %i with text times %f every one of six sentences is in sight when it opens",
+  async (width, height, text) => {
+    if (text !== 1) growText(text);
+    await learn(width, height, wishesOfFive);
+    const row = slot("say-it-tabs");
+    const tabs = [...row.querySelectorAll("button")];
+    expect(tabs).toHaveLength(7);
+    for (const one of tabs) {
+      await userEvent.click(one);
+      await expect.poll(() => one.getAttribute("aria-current")).toBe("true");
+      await settle(row);
+      const [box, around] = [boxOf(one), boxOf(row)];
+      expect(box.left).toBeGreaterThanOrEqual(around.left);
+      expect(box.right).toBeLessThanOrEqual(around.right);
+    }
+    expect(document.documentElement.scrollWidth).toBe(width);
+    expect(slot("say-it").textContent.split(notEverything)).toHaveLength(2);
+  },
+);
+
+test("on a laptop Play and the ways on stay in sight under a long order", async () => {
+  const audio = await learn(1280, 720, wishesOfFive);
+  await tab("Whole order").click();
+  await button("Play your whole order").click();
+  for (let line = 0; line < 6; line += 1) {
+    await expect.poll(() => audio.started).toHaveLength(line + 1);
+    await settle(slot("say-it"));
+    const foot = boxOf(slot("say-it-keys"));
+    expect(foot.bottom).toBeLessThanOrEqual(720);
+    const sounding = slots("say-it-line")[line];
+    if (sounding === undefined) throw new Error("the sentence is not there");
+    expect(boxOf(sounding).top).toBeGreaterThanOrEqual(0);
+    expect(boxOf(sounding).bottom).toBeLessThanOrEqual(foot.top);
+    audio.finish();
+  }
+  await expect.element(button("Done")).toBeInViewport({ ratio: 1 });
+});
+
+test("a new letter opens the help of the sound intro, in place", async () => {
+  await learn(390, 844, ["Less oil"]);
+  await button("Less oil").click();
+  const letters = button(/^New letters/);
+  await letters.click();
+  await expect
+    .element(page.getByText("with your lips a little round.", { exact: false }))
+    .toBeVisible();
+  await expect.element(letters).toHaveAttribute("aria-expanded", "true");
+});
+
+function button(name: string | RegExp) {
+  return page.getByRole("button", { name, exact: true });
+}
+
+function isOpen(name: string) {
+  return expect.element(tab(name)).toHaveAttribute("aria-current", "true");
+}
+
+function tab(name: string) {
+  return page
+    .getByRole("group", { name: "Your sentences" })
+    .getByRole("button", { name, exact: true });
+}
+
+async function learn(width: number, height: number, wishes: readonly string[], scrolled = 0) {
+  await page.viewport(width, height);
+  app = await mountApp("/food", { content });
+  await loadFonts();
+  await page.getByRole("link", { name: /^Pad kra pao/ }).click();
+  for (const name of wishes) await button(name).click();
+  const start = button("Learn to say it");
+  await expect.element(start).toBeVisible();
+  await settle(page.getByRole("main").element());
+  if (scrolled > 0) window.scrollTo({ top: scrolled, behavior: "instant" });
+  await start.click();
+  await expect.element(page.elementLocator(slot("say-it"))).toBeVisible();
+  await settle(slot("say-it"));
+  return app.audio;
+}
+
+/** What a screen reader hears that there is to do. */
+function now(): string {
+  return slot("say-it").querySelector('[role="status"]')?.textContent ?? "";
+}
+
+function slots(name: string): readonly Element[] {
+  return [...document.querySelectorAll(`[data-slot="say-it"] [data-slot="${name}"]`)];
+}
+
+function wordsShow(): boolean {
+  const words = slots("tone-syllable-text");
+  return words.length > 0 && words.every((one) => getComputedStyle(one).visibility === "visible");
+}
+
+function places() {
+  return ["tone-syllable-text", "word-meaning", "what-to-do", "say-it-keys"].flatMap((name) =>
+    slots(name).map((one) => {
+      const { top, left, height } = boxOf(one);
+      return [name, top, left, height];
+    }),
+  );
+}

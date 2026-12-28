@@ -77,8 +77,7 @@ export function InEveryDish({ dish, said, store, pressed, onPress }: InEveryDish
 }
 
 /**
- * What the buttons do, and after the first press that the order stays. Both are for somebody who has never used them:
- * nothing once Food keeps something when the dish opens. Give the component the dish as its key.
+ * What stays, once the order of a dish is another one than usual, and before the very first press what the buttons do.
  */
 export function useHowItStays(
   said: DishOrder,
@@ -86,9 +85,8 @@ export function useHowItStays(
   slug: string,
 ): string | undefined {
   const memory = useFoodMemory(store);
-  const [isFirst] = useState(() => keepsNothing(store.get()));
-  if (isFirst && (said.chosen.length > 0 || memory.orders.has(slug)))
-    return "This order stays until you change it.";
+  if (said.chosen.length > 0 || memory.orders.has(slug))
+    return "This dish stays like this, also next time.";
   return said.changes.length > 0 && keepsNothing(memory)
     ? "Each button adds a Thai sentence."
     : undefined;

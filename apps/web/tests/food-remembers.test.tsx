@@ -62,7 +62,7 @@ test("two wishes have their tick boxes side by side, and each box stays when the
   const local = new Map<string, string>();
   const first = await openDish("Pad kra pao", local);
   await wish("Fried egg").click();
-  await expect.element(page.getByText("This order stays until you change it.")).toBeVisible();
+  await expect.element(page.getByText("This dish stays like this, also next time.")).toBeVisible();
   await expect.element(page.getByRole("checkbox")).not.toBeInTheDocument();
   await wish("Less spicy").click();
   await wish("Less oil").click();
@@ -148,7 +148,9 @@ test.each([
     const news = page.getByText("Now in every dish where it fits.");
     await expect.element(news).toBeInViewport({ ratio: 1 });
     await expect.element(news).toHaveAttribute("aria-live", "polite");
-    await expect.element(page.getByText("This order stays until you change it.")).toBeVisible();
+    await expect
+      .element(page.getByText("This dish stays like this, also next time."))
+      .toBeVisible();
     await settle(main);
     expect(places()).toEqual(before);
     await first.close();
@@ -235,7 +237,7 @@ test.each([
   await openDish("Pad kra pao");
   await wish("Less spicy").click();
   await expect.element(page.getByRole("button", { name: /^Show the new line/ })).toBeVisible();
-  const last = page.getByRole("button", { name: "A longer way to say it" }).element();
+  const last = page.getByRole("button", { name: "Show the vendor" }).element();
   const covered: string[] = [];
   let reached = 0;
   while (document.activeElement !== last && reached < 20) {
@@ -321,12 +323,12 @@ test.each([
   [390, 844],
   [1280, 800],
 ])(
-  "at %i x %i the lines about the buttons are only for somebody who has never used them",
+  "at %i x %i what the buttons do is only for somebody who has never used them, and what stays is always said",
   async (width, height) => {
     await page.viewport(width, height);
     await openDish("Pad kra pao");
     const what = page.getByText("Each button adds a Thai sentence.");
-    const stays = page.getByText("This order stays until you change it.");
+    const stays = page.getByText("This dish stays like this, also next time.");
     await expect.element(what).toBeVisible();
     await wish("Less spicy").click();
     await expect.element(stays).toBeVisible();
@@ -335,7 +337,7 @@ test.each([
     await wish("Less oil").click();
     await expect.element(wish("Less oil")).toHaveAttribute("aria-pressed", "true");
     await expect.element(what).not.toBeInTheDocument();
-    await expect.element(stays).not.toBeInTheDocument();
+    await expect.element(stays).toBeVisible();
   },
 );
 
@@ -396,12 +398,12 @@ test.each([
   [1280, 720],
   [1440, 900],
 ])(
-  "at %i x %i nothing lies over Say it from memory, on any dish with any number of wishes",
+  "at %i x %i nothing lies over Learn to say it, on any dish with any number of wishes",
   async (width, height) => {
     await page.viewport(width, height);
     const { dishes } = await todaysCatalog.loadLists();
     const { router } = await mountApp("/food", { content });
-    const link = page.getByRole("button", { name: "Say it from memory" });
+    const link = page.getByRole("button", { name: "Learn to say it" });
     const covered: string[] = [];
     let states = 0;
     for (const { slug, name } of dishes) {
@@ -431,26 +433,6 @@ test.each([
     }
     expect(states).toBeGreaterThan(60);
     expect(covered).toEqual([]);
-  },
-);
-
-test.each([
-  [1280, 720],
-  [1440, 900],
-])(
-  "at %i x %i a click on either end or the middle of the link hides the words",
-  async (width, height) => {
-    await page.viewport(width, height);
-    await openDish("Pad Thai");
-    for (const name of ["Don't add sugar", "Less oil"]) await wish(name).click();
-    await settle(page.getByRole("main").element());
-    for (const part of [0.03, 0.5, 0.97]) {
-      const link = page.getByRole("button", { name: "Say it from memory" });
-      const box = link.element().getBoundingClientRect();
-      await link.click({ position: { x: box.width * part, y: box.height / 2 } });
-      await page.getByRole("button", { name: "Show the words" }).click();
-      await expect.element(link).toBeVisible();
-    }
   },
 );
 

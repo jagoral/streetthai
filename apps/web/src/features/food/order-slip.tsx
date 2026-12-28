@@ -1,5 +1,5 @@
 import type { Dish, OrderChange, ShortOrder, Voice } from "@streetthai/content";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type Ref } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
@@ -15,14 +15,10 @@ import { useStageWindow, type StageWindow } from "../../stage/stage-window.ts";
 import type { WordsBox } from "../../stage/stage-words.tsx";
 import { everywhereWishes, type FoodMemoryStore } from "./food-memory.ts";
 import { InEveryDishToo, NotInThisOrder, useHowItStays } from "./in-every-dish.tsx";
-import { FromMemoryLink } from "./from-memory-link.tsx";
-import { LongerWay, LongerWayButton } from "./longer-way.tsx";
 import { MeatChoice } from "./meat-choice.tsx";
 import { OrderWords } from "./order-words.tsx";
 import type { DishOrder } from "./use-dish-order.ts";
 import { useLineInSight } from "./use-line-in-sight.ts";
-import type { FromMemory } from "./use-from-memory.ts";
-import { hiddenWordsClassName, sayItAloud } from "../old-lines/old-phrase-parts.tsx";
 import type { OrderSound } from "./use-order-sound.ts";
 
 export interface OrderSlipProps {
@@ -40,8 +36,10 @@ export interface OrderSlipProps {
    */
   readonly food?: FoodMemoryStore;
   readonly isPhone?: boolean;
-  /** Hides the words of the sentences that the Learner says from memory. */
-  readonly memory?: FromMemory;
+  /** Opens the pages on which somebody learns to say it. Without it the button stands elsewhere. */
+  readonly onLearn?: () => void;
+  /** The button for that. */
+  readonly learn?: Ref<HTMLButtonElement>;
 }
 
 /**
@@ -63,13 +61,12 @@ export function OrderSlip({
   motion,
   food,
   isPhone = false,
-  memory,
+  onLearn,
+  learn,
 }: OrderSlipProps) {
   const { slug } = dish;
   const window = useStageWindow();
-  const { order, lines, chosen, choices, choice, choose, longer, isUsual } = said;
-  const [isLonger, setIsLonger] = useState(false);
-  if (isLonger && !isUsual) setIsLonger(false);
+  const { order, lines, chosen, choices, choice, choose } = said;
   const current = lines[sound.at] ?? order;
   const ride = useBallRide({ playback: sound.clip, line: current, motion, carry: audio });
   const { play, at, rest } = sound;
@@ -91,14 +88,10 @@ export function OrderSlip({
   useLineInSight({ list, at, isSounding: isPhone && play.status === "playing" });
   const canPlay = order.clip !== undefined;
   const { large, extra } = isPhone ? phoneWords : largestWords(window);
-  const isTwoRows = isPhone && longer === undefined;
+  const isTwoRows = isPhone && !said.hasShortOrder;
   const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
-  const isAsking = memory?.isAsking === true;
-  const isFull = chosen.length > 1;
   const everyDishWish = (index: number) =>
-    isAsking || (sound.isYourTurn && at === index)
-      ? []
-      : everywhereWishes.filter((id) => id === chosen[index - 1]?.id);
+    everywhereWishes.filter((id) => id === chosen[index - 1]?.id);
   const meats = (box: WordsBox | undefined) =>
     choice && (
       <MeatChoice
@@ -107,7 +100,6 @@ export function OrderSlip({
         choice={choice}
         voice={voice}
         isFlat={isPhone}
-        onToggle={() => setIsLonger(false)}
         onChoose={(next: ShortOrder) => {
           choose(next);
           sound.stop();
@@ -156,18 +148,8 @@ export function OrderSlip({
                 <p className="text-ui-sm leading-5 text-muted-foreground">AI voice</p>
               )}
             </div>
-            {isAsking && !isPhone && (
-              <p className="ml-auto text-ui-md text-balance text-muted-foreground max-[1199px]:text-ui-sm max-[1199px]:leading-4">
-                {sayItAloud}
-              </p>
-            )}
             {canPlay && (
-              <div
-                className={cn(
-                  isAsking && !isPhone ? "shrink-0" : "ml-auto",
-                  isPhone ? "-my-1" : "-mr-4.5",
-                )}
-              >
+              <div className={cn("ml-auto", isPhone ? "-my-1" : "-mr-4.5")}>
                 <StageSlower
                   slower={playbackRate !== 1}
                   onSlowerChange={
@@ -182,7 +164,7 @@ export function OrderSlip({
             )}
           </div>
           {isPhone && food !== undefined && (
-            <HowItStays key={slug} said={said} slug={slug} store={food} isAsking={isAsking} />
+            <HowItStays key={slug} said={said} slug={slug} store={food} />
           )}
         </div>
       </div>
@@ -230,85 +212,49 @@ export function OrderSlip({
                   says={says[index] ?? ""}
                   canPlay={line.clip !== undefined}
                   isPhone={isPhone}
-                  onPress={() => (isAsking ? sound.sayOnce(index) : sound.practise(index))}
+                  onPress={() => sound.sayOnce(index)}
                 />
-                <p
-                  aria-live="polite"
-                  className="text-ui-md font-medium empty:-mr-3 max-[429px]:empty:-mr-1"
-                >
-                  {sound.isYourTurn && at === index && "Your turn: say it"}
-                </p>
                 {isPhone &&
                   food !== undefined &&
                   everyDishWish(index).map((id) => (
                     <InEveryDishToo key={id} slug={slug} id={id} store={food} />
                   ))}
-                {index === 0 && longer !== undefined && !isPhone && (
-                  <LongerWayButton
-                    isOpen={isLonger}
-                    isThere={isUsual}
-                    onPress={() => setIsLonger((last) => !last)}
-                    className="ml-auto min-h-7"
-                  />
-                )}
               </div>
-              <div className={cn(memory?.isHidden(index) === true && hiddenOrderClassName)}>
-                <OrderWords
-                  sentence={line}
-                  isOneRow={index > 0 || !isTwoRows}
-                  largest={index > 0 ? extra : isTwoRows ? phoneWords.inTwoRows : large}
-                  ride={at === index && canPlay ? ride : undefined}
-                  over={
-                    index === 0 && choice?.choice ? { ...choice.choice, render: meats } : undefined
-                  }
-                  onPart={
-                    memory?.isHidden(index) === true
-                      ? undefined
-                      : (part) => {
-                          sound.stop();
-                          if (line.clip !== undefined) audio.playPart(line.clip.url, part);
-                        }
-                  }
-                />
-              </div>
+              <OrderWords
+                sentence={line}
+                isOneRow={index > 0 || !isTwoRows}
+                largest={index > 0 ? extra : isTwoRows ? phoneWords.inTwoRows : large}
+                ride={at === index && canPlay ? ride : undefined}
+                over={
+                  index === 0 && choice?.choice ? { ...choice.choice, render: meats } : undefined
+                }
+                onPart={(part) => {
+                  sound.stop();
+                  if (line.clip !== undefined) audio.playPart(line.clip.url, part);
+                }}
+              />
             </div>
             <ChangeNote slug={slug} change={chosen[index - 1]} />
-            {index === 0 && isLonger && longer !== undefined && !isPhone && (
-              <LongerWay
-                slug={slug}
-                longer={longer}
-                audio={audio}
-                playbackRate={playbackRate}
-                onSound={sound.stop}
-                isOneRow
-                className="added-word absolute top-full right-0 z-30 mt-1 w-full rounded-2xl border border-border bg-card px-4 py-2 shadow-[0_12px_32px_rgb(20_30_50/0.22)]"
-              />
-            )}
           </li>
         ))}
       </ol>
       {food !== undefined && <NotInThisOrder key={slug} dish={dish} said={said} store={food} />}
-      {!isPhone && memory !== undefined && canPlay && (
-        <div
+      {onLearn !== undefined && (
+        <button
+          ref={learn}
+          type="button"
+          onClick={onLearn}
           className={cn(
-            "pointer-events-none relative z-10 flex",
-            isFull
-              ? "max-[1199px]:-mb-1 [[data-slot=order-lines]+&]:-mt-2.5 min-[1200px]:[[data-slot=order-lines]+&]:-mt-5"
-              : "pt-1",
+            "sticky bottom-0 z-10 mt-3 mb-2 block min-h-13 w-fit rounded-full bg-primary px-7 text-ui-md font-medium text-primary-foreground transition-[scale] duration-120 ease-settle active:scale-97 motion-reduce:active:scale-100 forced-colors:border",
+            chosen.length > 2 && "ml-auto",
           )}
         >
-          <FromMemoryLink
-            memory={memory}
-            onPress={() => setIsLonger(false)}
-            className="pointer-events-auto min-h-6"
-          />
-        </div>
+          Learn to say it
+        </button>
       )}
     </section>
   );
 }
-
-const hiddenOrderClassName = cn(hiddenWordsClassName, "[&_[data-slot=meat-choice]]:invisible");
 
 function scrollBehavior(): ScrollBehavior {
   return prefersReducedMotion() ? "instant" : "smooth";
@@ -318,13 +264,11 @@ interface HowItStaysProps {
   readonly said: DishOrder;
   readonly slug: string;
   readonly store: FoodMemoryStore;
-  readonly isAsking: boolean;
 }
 
-/** In the head of the slip: what the buttons do, after a change that the order stays, and what to do from memory. */
-function HowItStays({ said, slug, store, isAsking }: HowItStaysProps) {
-  const stays = useHowItStays(said, store, slug);
-  const says = isAsking ? sayItAloud : stays;
+/** In the head of the slip: what the buttons do, and after a change that the dish stays like this. */
+function HowItStays({ said, slug, store }: HowItStaysProps) {
+  const says = useHowItStays(said, store, slug);
   if (says === undefined) return null;
   return <p className="text-ui-sm leading-5 text-pretty text-muted-foreground">{says}</p>;
 }

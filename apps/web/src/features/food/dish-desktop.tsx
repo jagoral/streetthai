@@ -38,10 +38,11 @@ import { NotEverything } from "./not-everything.tsx";
 import { LivingPlate } from "./living-plate.tsx";
 import { OrderSlip } from "./order-slip.tsx";
 import { adviceOf, TasteAdvice, TasteLine } from "./taste-line.tsx";
+import { SayItStage } from "./say-it-stage.tsx";
 import { playWith, useStopOnClose } from "./show-the-vendor.tsx";
-import { clipsOf, useDishOrder, type DishOrder } from "./use-dish-order.ts";
-import { useFromMemory } from "./use-from-memory.ts";
+import { canLearn, clipsOf, useDishOrder, type DishOrder } from "./use-dish-order.ts";
 import { useOrderSound, type OrderSound } from "./use-order-sound.ts";
+import { useSaying, type Saying } from "./use-saying.ts";
 import { useSpokenLines } from "./use-spoken-lines.ts";
 
 export interface DishDesktopProps {
@@ -86,6 +87,8 @@ export function DishDesktop({
   const [pressed, setPressed] = useState<PressedWish>();
   const sound = useRef<OrderSound>(null);
   const back = dishWayBack(search);
+  const saying = useSaying();
+  const isLearning = saying.isOpen && canLearn(said);
   const navigate = useNavigate();
   const { slug, kind } = dish;
   const menu = useMemo(() => inMenuOrder(dishes), [dishes]);
@@ -98,11 +101,14 @@ export function DishDesktop({
     (next) => void navigate({ ...linkTo(next, search), replace: true, resetScroll: false }),
   );
   useStageKeys({
-    ArrowDown: () => step(1),
-    ArrowRight: () => step(1),
-    ArrowUp: () => step(-1),
-    ArrowLeft: () => step(-1),
+    ...(!isLearning && {
+      ArrowDown: () => step(1),
+      ArrowRight: () => step(1),
+      ArrowUp: () => step(-1),
+      ArrowLeft: () => step(-1),
+    }),
     Escape: () => {
+      if (isLearning) return saying.close();
       onBack?.();
       void navigate(back.link);
     },
@@ -126,15 +132,17 @@ export function DishDesktop({
               if (isPlainClick(event)) onBack?.();
             }}
             aria-label={`Back to ${back.name}`}
-            aria-keyshortcuts="Escape"
+            aria-keyshortcuts={isLearning ? undefined : "Escape"}
             className="flex h-11 items-center gap-2 rounded-full pr-4 pl-3 text-ui-xl outline-[#112d4e] transition-colors duration-120 hover:bg-[#ffffff59] grand:text-ui-xl-wide"
           >
             <Chevron direction="back" className="size-5.5" />
             {back.name}
           </Link>
-          <span className="on-cloth">
-            <KeyHint>Esc</KeyHint>
-          </span>
+          {!isLearning && (
+            <span className="on-cloth">
+              <KeyHint>Esc</KeyHint>
+            </span>
+          )}
           <ForTheVendor
             key={slug}
             said={said}
@@ -142,6 +150,7 @@ export function DishDesktop({
             slower={rest.slower}
             onOpen={() => sound.current?.stop()}
             onHeard={() => sound.current?.heardAll()}
+            step={saying.vendorStep}
           />
         </div>
         <div
@@ -180,7 +189,16 @@ export function DishDesktop({
         </div>
         <SameKind dishes={dishes} dish={dish} plateOf={said.plateOf} search={search} />
       </div>
-      <Order key={slug} dish={dish} said={said} sound={sound} voice={voice} food={food} {...rest} />
+      <Order
+        key={slug}
+        dish={dish}
+        said={said}
+        sound={sound}
+        voice={voice}
+        food={food}
+        saying={saying}
+        {...rest}
+      />
     </main>
   );
 }
@@ -282,10 +300,21 @@ interface OrderProps extends Pick<
   readonly said: DishOrder;
   /** Lets the buttons on the cloth say a line, or end the one that is said. */
   readonly sound: Ref<OrderSound>;
+  readonly saying: Saying;
 }
 
 /** The dish in words, and its order on a slip of paper. */
-function Order({ dish, said, sound: handle, audio, slower, voice, motion, food }: OrderProps) {
+function Order({
+  dish,
+  said,
+  sound: handle,
+  audio,
+  slower,
+  voice,
+  motion,
+  food,
+  saying,
+}: OrderProps) {
   const { slug, note } = dish;
   const playbackRate = useSlower(slower) ? slowerRate : 1;
   const sound = useOrderSound({
@@ -294,11 +323,18 @@ function Order({ dish, said, sound: handle, audio, slower, voice, motion, food }
     names: said.lineNames,
     opensWith: said.opensWith,
     playbackRate,
-    motion,
   });
-  const memory = useFromMemory(said.lineNames, sound);
+  const isLearning = saying.isOpen && canLearn(said);
+  const learn = useRef<HTMLButtonElement>(null);
+  const wasLearning = useRef(false);
+  useEffect(() => {
+    if (wasLearning.current && !isLearning) learn.current?.focus({ preventScroll: true });
+    wasLearning.current = isLearning;
+  }, [isLearning]);
   useImperativeHandle(handle, () => sound);
-  useStageKeys({ " ": said.order.clip === undefined ? undefined : sound.play.toggle });
+  useStageKeys({
+    " ": isLearning || said.order.clip === undefined ? undefined : sound.play.toggle,
+  });
   return (
     <div
       data-ride-scroller=""
@@ -308,42 +344,62 @@ function Order({ dish, said, sound: handle, audio, slower, voice, motion, food }
         hiddenUnderHeadForFood,
       )}
     >
-      <div className="flex shrink-0 flex-wrap items-baseline justify-between gap-x-4">
-        <h1 className="text-[2.25rem] leading-10 font-medium tracking-[-0.03em] text-balance wrap-anywhere tall:text-[2.75rem] tall:leading-13 tall:grand:text-[3.25rem] tall:grand:leading-15">
-          {said.name}
-        </h1>
-        <Added
-          meat={said.otherMeat}
-          className="mr-auto text-ui-lead-lg font-medium max-[1199px]:w-min max-[1199px]:self-center max-[1199px]:text-ui-md max-[1199px]:leading-4.5 grand:text-[2.5rem]"
+      {isLearning ? (
+        <SayItStage
+          key={`${voice} ${said.lineNames.join(" ")}`}
+          said={said}
+          audio={audio}
+          slower={slower}
+          playbackRate={playbackRate}
+          motion={motion}
+          onClose={saying.close}
         />
-        <SoundsLink
-          name="dish-sounds"
-          className="text-ui-sm whitespace-nowrap text-muted-foreground underline underline-offset-4 hover:text-foreground grand:text-ui-md"
-        >
-          {soundsTitle}
-        </SoundsLink>
-      </div>
-      <p className="pt-[calc(3*var(--air))] text-ui-lead-lg text-pretty grand:text-[1.375rem] grand:leading-8">
-        {said.description}
-      </p>
-      <div className="flex shrink-0 flex-wrap items-baseline gap-x-5 pt-[calc(5*var(--air))] pb-[calc(0.5rem+8*var(--air))]">
-        <TasteLine slug={slug} className="text-ui-md grand:text-ui-lead-lg" />
-        {note !== undefined && <p className={adviceType}>{note}</p>}
-        <TasteAdvice sentences={adviceOf(slug, said)} className={adviceType} />
-      </div>
-      <OrderSlip
-        dish={dish}
-        food={food}
-        memory={memory}
-        said={said}
-        sound={sound}
-        voice={voice}
-        audio={audio}
-        playbackRate={playbackRate}
-        slower={slower}
-        motion={motion}
-      />
-      <NotEverything className="mt-auto -mr-6 shrink-0 pt-[calc(0.375rem+4*var(--air))] grand:text-ui-md" />
+      ) : (
+        <>
+          <div className="flex shrink-0 flex-wrap items-baseline justify-between gap-x-4">
+            <h1 className="text-[2.25rem] leading-10 font-medium tracking-[-0.03em] text-balance wrap-anywhere tall:text-[2.75rem] tall:leading-13 tall:grand:text-[3.25rem] tall:grand:leading-15">
+              {said.name}
+            </h1>
+            <Added
+              meat={said.otherMeat}
+              className="mr-auto text-ui-lead-lg font-medium max-[1199px]:w-min max-[1199px]:self-center max-[1199px]:text-ui-md max-[1199px]:leading-4.5 grand:text-[2.5rem]"
+            />
+            <SoundsLink
+              name="dish-sounds"
+              className="text-ui-sm whitespace-nowrap text-muted-foreground underline underline-offset-4 hover:text-foreground grand:text-ui-md"
+            >
+              {soundsTitle}
+            </SoundsLink>
+          </div>
+          <p className="pt-[calc(3*var(--air))] text-ui-lead-lg text-pretty grand:text-[1.375rem] grand:leading-8">
+            {said.description}
+          </p>
+          <div className="flex shrink-0 flex-wrap items-baseline gap-x-5 pt-[calc(5*var(--air))] pb-[calc(0.5rem+8*var(--air))]">
+            <TasteLine slug={slug} className="text-ui-md grand:text-ui-lead-lg" />
+            {note !== undefined && <p className={adviceType}>{note}</p>}
+            <TasteAdvice sentences={adviceOf(slug, said)} className={adviceType} />
+          </div>
+          <OrderSlip
+            dish={dish}
+            food={food}
+            said={said}
+            sound={sound}
+            voice={voice}
+            audio={audio}
+            playbackRate={playbackRate}
+            slower={slower}
+            motion={motion}
+            {...(canLearn(said) && {
+              learn,
+              onLearn: () => {
+                sound.stop();
+                saying.open();
+              },
+            })}
+          />
+          <NotEverything className="mt-auto -mr-6 shrink-0 pt-[calc(0.375rem+4*var(--air))] grand:text-ui-md" />
+        </>
+      )}
     </div>
   );
 }
@@ -357,6 +413,8 @@ interface ForTheVendorProps extends Pick<DishDesktopProps, "audio" | "slower"> {
   readonly onOpen: () => void;
   /** Hears that every line was said to the end. */
   readonly onHeard: () => void;
+  /** The name of its step in the history. */
+  readonly step: string;
 }
 
 /** Fills the window with the order as the vendor reads it. The description names the usual meat, so it is not beside another. */
@@ -366,8 +424,9 @@ function ForTheVendor({
   slower,
   onOpen,
   onHeard,
+  step,
 }: ForTheVendorProps) {
-  const shown = useShownInHistory("vendor");
+  const shown = useShownInHistory(step);
   const playbackRate = useSlower(slower) ? slowerRate : 1;
   const playback = useSpokenLines({ audio, urls: clipsOf(lines), playbackRate, onHeard });
   useStopOnClose(shown.open, playback);

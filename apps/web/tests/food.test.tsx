@@ -290,7 +290,7 @@ test("the dish page shows the name, the order and Show the vendor, and nothing o
     "Play your order",
     "Slower",
     expect.stringMatching(new RegExp(`^Play: ${dish.name}, `)),
-    "Say it from memory",
+    "Learn to say it",
     "Show the vendor",
   ]);
   expect(main.querySelector('[lang="th"]:not(.sr-only)')).toBeNull();
@@ -457,7 +457,7 @@ test.each([
 );
 
 test.each(["light", "dark"] as const)(
-  "in %s, Show the vendor is the only ink button at the bottom of the dish page, and Play of the vendor screen",
+  "in %s, Learn to say it is the only ink button at the bottom of the dish page, and Play of the vendor screen",
   async (theme) => {
     document.documentElement.classList.toggle("dark", theme === "dark");
     mountDish(longestDish());
@@ -465,7 +465,7 @@ test.each(["light", "dark"] as const)(
     const { primary } = designTokens[theme].color;
     const footer = document.querySelector('main [data-slot="screen-footer"]');
     if (footer === null) throw new Error("the dish page has no footer");
-    expect(inkButtons(footer, primary)).toEqual(["Show the vendor"]);
+    expect(inkButtons(footer, primary)).toEqual(["Learn to say it"]);
 
     await openVendor();
     expect(inkButtons(page.getByRole("dialog").element(), primary)).toEqual([

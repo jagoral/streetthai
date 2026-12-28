@@ -42,8 +42,8 @@ export interface DishOrder {
   readonly order: DishSentence;
   /** The rows of its Thai for the vendor, where the sense breaks. */
   readonly rows: readonly ThaiRow[];
-  /** The full line of the dish, when the order is a shorter one. */
-  readonly longer: LongerOrder | undefined;
+  /** Whether the order is shorter than the full line of the dish, so that it stands in one row. */
+  readonly hasShortOrder: boolean;
   /** Whether the order asks for the usual meat, which the description and the full line name, so that neither stands beside another one where it could be taken for the order. */
   readonly isUsual: boolean;
   /** The short orders that differ in the meat, or none when there is nothing to choose. */
@@ -77,13 +77,6 @@ export interface OrderedPlate {
 }
 
 export type ThaiRow = Pick<DishSentence, "thai" | "syllables">;
-
-export interface LongerOrder {
-  readonly line: DishSentence;
-  readonly amount: string | undefined;
-  /** The short order that asks for the same. */
-  readonly usual: string;
-}
 
 /**
  * What a Learner says for a dish: the order, and every change after it. `store` keeps the order of each dish, and a dish
@@ -129,7 +122,7 @@ export function useDishOrder(
     says: ordered?.meaning ?? [dish.name, amount].filter(Boolean).join(", "),
     order,
     rows: ordered === undefined ? rowsOf(full) : [order],
-    longer: short && { line: full, amount, usual: short.orders[0].meaning },
+    hasShortOrder: short !== undefined,
     isUsual,
     otherMeat: isUsual ? undefined : ordered.choice?.name,
     choices,
@@ -184,6 +177,11 @@ function offeredOf(plate: OrderedPlate, choices: readonly ShortOrder[]): Ordered
 /** The clips of `lines` in the order they are said. */
 export function clipsOf(lines: readonly DishSentence[]): readonly string[] {
   return lines.flatMap(({ clip }) => clip?.url ?? []);
+}
+
+/** Whether every sentence of the order has a voice, so that somebody can learn to say it. */
+export function canLearn({ lines }: Pick<DishOrder, "lines">): boolean {
+  return lines.every(({ clip }) => clip !== undefined);
 }
 
 /** A choice stands there only when its plate is drawn, because a plate with the wrong meat is a lie. */

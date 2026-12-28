@@ -1,0 +1,231 @@
+import { useEffect, useRef, type ReactNode } from "react";
+import type { AudioPlayer } from "../../audio/audio-player.ts";
+import type { SlowerStore } from "../../audio/slower-store.ts";
+import { slowerThatPlays } from "../../components/slower-that-plays.ts";
+import { ClipError, PlayButton } from "../../components/play-button.tsx";
+import { cn } from "../../lib/utils.ts";
+import { StageSlower } from "../../stage/stage-controls.tsx";
+import { NewLetters } from "./new-letters.tsx";
+import { OrderWords } from "./order-words.tsx";
+import type { DishOrder } from "./use-dish-order.ts";
+import { useLineInSight } from "./use-line-in-sight.ts";
+import type { SayIt, SayStep } from "./use-say-it.ts";
+
+/** Short names of the sentences to practise, and at the end of the whole order when it has more than one. */
+export function sayItNames({ chosen }: Pick<DishOrder, "chosen">): readonly string[] {
+  if (chosen.length === 0) return ["The dish"];
+  return ["The dish", ...chosen.map(({ name }) => name), "Whole order"];
+}
+
+export interface SayItWordsProps {
+  readonly said: DishOrder;
+  readonly sayIt: SayIt;
+  readonly audio: AudioPlayer;
+  /** The largest words, in frame px, of a sentence alone and of one in the whole order. */
+  readonly sizes: SayItSizes;
+  readonly isPhone?: boolean;
+}
+
+export interface SayItSizes {
+  readonly alone: number;
+  readonly inOrder: number;
+}
+
+/**
+ * What somebody says now: its English, its words, and what to do. While they say it from memory only the words go, and
+ * the strokes and the meanings stay in their places. The whole order is said from its English alone.
+ */
+export function SayItWords({ said, sayIt, audio, sizes, isPhone = false }: SayItWordsProps) {
+  const { lines, chosen, hasShortOrder } = said;
+  const { at, isWhole, isHidden, step, playback, line, ride } = sayIt;
+  const list = useRef<HTMLOListElement>(null);
+  const isSounding = playback.status === "playing";
+  useLineInSight({ list, at: line, isSounding: isPhone && isWhole && isSounding });
+  useEffect(() => {
+    if (isPhone || !isWhole || !isSounding) return;
+    list.current?.children[line]?.scrollIntoView({ block: "nearest" });
+  }, [isPhone, isSounding, isWhole, line]);
+  const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
+  const goal = isWhole
+    ? step === "compare"
+      ? "This is your whole order."
+      : "You are at the stall. Say your whole order."
+    : (says[at] ?? "");
+  const wordsOf = (index: number, largest: number) => {
+    const sentence = lines[index];
+    if (sentence === undefined) return null;
+    const url = sentence.clip?.url;
+    return (
+      <OrderWords
+        sentence={sentence}
+        isOneRow={index > 0 || hasShortOrder}
+        largest={largest}
+        ride={index === line ? ride : undefined}
+        onPart={
+          isHidden || url === undefined
+            ? undefined
+            : (part) => {
+                playback.stop();
+                audio.playPart(url, part);
+              }
+        }
+      />
+    );
+  };
+  const open = lines[at];
+  return (
+    <div data-slot="say-it-words" className="flex flex-col gap-5 compact:gap-3">
+      <h1
+        tabIndex={-1}
+        className={cn(
+          "font-medium text-balance outline-none",
+          isWhole ? "text-ui-xl" : "text-[1.5rem] leading-7.5",
+        )}
+      >
+        {goal}
+      </h1>
+      <div
+        className={cn(
+          "rounded-3xl bg-card py-4 text-card-foreground max-[359px]:-mx-2 max-[359px]:px-2",
+          isWhole && isPhone ? "-mx-2 px-2.5" : "px-4",
+        )}
+      >
+        {isWhole ? (
+          <ol ref={list} aria-label="Your whole order" className="flex flex-col gap-3">
+            {lines.map((_, index) => (
+              <li
+                key={said.lineNames[index]}
+                data-slot="say-it-line"
+                className={cn(
+                  isPhone ? "scroll-my-8" : "scroll-mt-8 scroll-mb-44",
+                  "transition-opacity duration-200",
+                  isSounding && index !== line && "opacity-40",
+                )}
+              >
+                <p className="text-ui-md font-medium">{says[index]}</p>
+                {isHidden ? (
+                  <div className="mt-2.5 h-3 border-b-2 border-dashed border-border" />
+                ) : (
+                  <div className="pt-1">{wordsOf(index, sizes.inOrder)}</div>
+                )}
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <div className={cn("py-1", isHidden && withoutWords)}>{wordsOf(at, sizes.alone)}</div>
+        )}
+      </div>
+      <p role="status" className="sr-only">
+        {isSounding ? "" : whatToDo[step].join(" ")}
+      </p>
+      <div
+        aria-hidden="true"
+        data-slot="what-to-do"
+        className="grid text-center *:col-start-1 *:row-start-1"
+      >
+        {steps.map((one) => (
+          <p key={one} className={cn(one !== step && "invisible")}>
+            <span className={one === "try" ? "text-ui-xl font-semibold" : "text-ui-lead-lg"}>
+              {whatToDo[one][0]}
+            </span>
+            <span className="block text-ui-md text-muted-foreground">{whatToDo[one][1]}</span>
+          </p>
+        ))}
+      </div>
+      {!isWhole && open !== undefined && <NewLetters key={at} sentence={open} />}
+    </div>
+  );
+}
+
+export interface SayItKeysProps {
+  readonly said: DishOrder;
+  readonly sayIt: SayIt;
+  readonly audio: AudioPlayer;
+  readonly slower: SlowerStore;
+  readonly playbackRate: number;
+  /** What comes after the last page, beside Once more. */
+  readonly atTheEnd: ReactNode;
+}
+
+/** Play, and once the voice was heard after the Learner spoke, the ways on beside it. */
+export function SayItKeys({ said, sayIt, audio, slower, playbackRate, atTheEnd }: SayItKeysProps) {
+  const { at, step, playback, ride, again, goOn } = sayIt;
+  const isLast = at === sayItNames(said).length - 1;
+  const focusPlay = () => ride.home.current?.focus({ preventScroll: true });
+  return (
+    <div data-slot="say-it-keys" className="flex flex-col items-center gap-1">
+      <ClipError playback={playback} />
+      <div className="flex min-h-11 items-center justify-center gap-2">
+        {said.order.clip?.source === "preview" && (
+          <p className="text-ui-sm text-muted-foreground">AI voice</p>
+        )}
+        <StageSlower
+          slower={playbackRate !== 1}
+          onSlowerChange={
+            slowerThatPlays(slower, {
+              audio,
+              isSounding: playback.status === "playing",
+              play: playback.toggle,
+            }).set
+          }
+        />
+      </div>
+      <div className="flex w-full items-center justify-center gap-2">
+        <PlayButton
+          playback={playback}
+          label={sayIt.isWhole ? "Play your whole order" : "Play this sentence"}
+          ride={ride}
+          size="compact"
+          quiet={step === "compare"}
+        />
+        {step === "compare" && (
+          <>
+            <button
+              type="button"
+              onClick={() => {
+                focusPlay();
+                again();
+              }}
+              className={cn(wayOnClassName, quietClassName)}
+            >
+              Once more
+            </button>
+            {isLast ? (
+              atTheEnd
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  focusPlay();
+                  goOn();
+                }}
+                className={cn(wayOnClassName, "bg-primary text-primary-foreground")}
+              >
+                Go on
+              </button>
+            )}
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** A button that leads on, as wide as its row allows. */
+export const wayOnClassName =
+  "min-h-15 min-w-0 flex-1 basis-0 rounded-full px-2 py-0.5 text-ui-md leading-4.5 font-medium max-[359px]:px-1 transition-[scale] duration-120 ease-settle select-none active:scale-96 motion-reduce:active:scale-100 forced-colors:border";
+
+/** A way on that is not the main one. */
+export const quietClassName = "bg-card text-card-foreground inset-ring-2 inset-ring-border";
+
+const steps = ["listen", "try", "compare"] as const;
+
+const whatToDo = {
+  listen: ["Listen, and say it with the voice."],
+  try: ["Now you: say it aloud.", "Then press Play and compare."],
+  compare: ["Compare yours with the voice."],
+} satisfies Record<SayStep, readonly string[]>;
+
+/** Hides the words, also from a screen reader. The strokes and the meanings stay. */
+const withoutWords =
+  "[&_[data-slot=tone-syllable-text]]:invisible [&_[data-slot=stage-words]_.sr-only]:invisible [&_[data-slot=tone-syllables]_.sr-only]:invisible";

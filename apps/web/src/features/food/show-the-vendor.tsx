@@ -7,6 +7,7 @@ import { Sheet, SheetTrigger } from "../../components/ui/sheet.tsx";
 import { useShownInHistory } from "../../lib/shown-in-history.ts";
 import { cn } from "../../lib/utils.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
+import { quietClassName, wayOnClassName } from "./say-it.tsx";
 import { NotEverything } from "./not-everything.tsx";
 import type { DishOrder } from "./use-dish-order.ts";
 
@@ -18,6 +19,10 @@ export interface ShowTheVendorProps {
   readonly playback: ClipPlayback;
   /** Hears that the screen opens, before anything on it can sound. */
   readonly onOpen: () => void;
+  /** The name of its step in the history. */
+  readonly step?: string;
+  /** Leaves the strongest fill to the button beside it. */
+  readonly isQuiet?: boolean;
 }
 
 /**
@@ -29,15 +34,23 @@ export function ShowTheVendor({
   voice,
   playback,
   onOpen,
+  step = "vendor",
+  isQuiet = false,
 }: ShowTheVendorProps) {
-  const shown = useShownInHistory("vendor");
+  const shown = useShownInHistory(step);
   useStopOnClose(shown.open, playback);
   const { height } = useStageWindow();
   const isOneOfMany = chosen.length > 1 && height < tallPhone;
 
   return (
     <Sheet {...shown}>
-      <SheetTrigger onClick={onOpen} className={vendorButtonClassName}>
+      <SheetTrigger
+        onClick={onOpen}
+        className={cn(
+          wayOnClassName,
+          isQuiet ? quietClassName : "bg-primary text-primary-foreground",
+        )}
+      >
         Show the vendor
       </SheetTrigger>
       <ShowThaiSheet
@@ -158,9 +171,6 @@ export function useStopOnClose(isOpen: boolean, { stop }: Pick<ClipPlayback, "st
 export function playWith(changes: number): string {
   return changes > 1 ? "Play all out loud" : "Play both out loud";
 }
-
-const vendorButtonClassName =
-  "min-h-15 min-w-0 flex-1 basis-32 rounded-full px-2 py-2 max-[359px]:px-1 text-ui-md font-medium transition-[scale] duration-120 ease-settle select-none active:scale-96 motion-reduce:active:scale-100 forced-colors:border bg-primary text-primary-foreground";
 
 /** From this height, in px, three lines stand whole at their full size. */
 const tallPhone = 780;

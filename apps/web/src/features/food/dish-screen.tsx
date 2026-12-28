@@ -1,6 +1,6 @@
 import type { Dish, OrderChange, ShortOrders, Voice } from "@streetthai/content";
 import { Link, useHydrated } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
@@ -16,16 +16,16 @@ import { Added, AddToOrder } from "./add-to-order.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import type { FoodMemoryStore } from "./food-memory.ts";
 import { LivingPlate } from "./living-plate.tsx";
-import { LongerWay, LongerWayButton } from "./longer-way.tsx";
 import { NewLineBelow } from "./new-line-below.tsx";
 import { NotEverything } from "./not-everything.tsx";
 import { OrderSlip } from "./order-slip.tsx";
+import { SayItScreen } from "./say-it-screen.tsx";
+import { wayOnClassName } from "./say-it.tsx";
 import { ShowTheVendor } from "./show-the-vendor.tsx";
 import { adviceOf, TasteAdvice, TasteLine } from "./taste-line.tsx";
-import { clipsOf, useDishOrder } from "./use-dish-order.ts";
-import { FromMemoryLink } from "./from-memory-link.tsx";
-import { useFromMemory } from "./use-from-memory.ts";
+import { canLearn, clipsOf, useDishOrder } from "./use-dish-order.ts";
 import { useOrderSound } from "./use-order-sound.ts";
+import { useSaying } from "./use-saying.ts";
 import { useSpokenLines } from "./use-spoken-lines.ts";
 import { useWishNews } from "./use-wish-news.ts";
 
@@ -50,7 +50,7 @@ export interface DishScreenProps {
 /**
  * The dish page on a phone, a pushed screen. The plate shows the order, and the buttons under it add what somebody
  * asks for. Right below stands the order on a slip of paper, which says it, then what the dish is like, and at the
- * end the small line on allergies. At the bottom always Show the vendor, the main button.
+ * end the small line on allergies. At the bottom always Learn to say it and Show the vendor.
  */
 export function DishScreen({
   dish,
@@ -67,7 +67,7 @@ export function DishScreen({
   const { slug, kind, note } = dish;
   const back = dishWayBack(search);
   const said = useDishOrder({ dish, changes, short }, voice, food);
-  const { chosen, lines, longer, isUsual } = said;
+  const { chosen, lines } = said;
   const playbackRate = useSlower(slower) ? slowerRate : 1;
   const sound = useOrderSound({
     audio,
@@ -75,9 +75,7 @@ export function DishScreen({
     names: said.lineNames,
     opensWith: said.opensWith,
     playbackRate,
-    motion,
   });
-  const memory = useFromMemory(said.lineNames, sound);
   const spoken = useSpokenLines({
     audio,
     urls: clipsOf(lines),
@@ -88,8 +86,33 @@ export function DishScreen({
   const newest = sound.unheard.at(-1);
   const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
   const settled = useHydrated();
-  const [isLonger, setIsLonger] = useState(false);
-  if (isLonger && !isUsual) setIsLonger(false);
+  const saying = useSaying();
+  const learn = useRef<HTMLButtonElement>(null);
+  const place = useRef<number | undefined>(undefined);
+  useLayoutEffect(() => {
+    if (saying.isOpen || place.current === undefined) return;
+    window.scrollTo({ top: place.current, behavior: "instant" });
+  }, [saying.isOpen]);
+  useEffect(() => {
+    if (saying.isOpen || place.current === undefined) return;
+    place.current = undefined;
+    learn.current?.focus({ preventScroll: true });
+  }, [saying.isOpen]);
+
+  if (saying.isOpen && canLearn(said))
+    return (
+      <SayItScreen
+        dish={dish}
+        said={said}
+        voice={voice}
+        audio={audio}
+        slower={slower}
+        playbackRate={playbackRate}
+        motion={motion}
+        onClose={saying.close}
+        vendorStep={saying.vendorStep}
+      />
+    );
 
   return (
     <ScreenFrame
@@ -148,7 +171,7 @@ export function DishScreen({
       }
       footerClassName="z-20 bg-background before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-4 before:bg-linear-to-t before:from-background before:to-transparent pt-2 pb-[max(20px,env(safe-area-inset-bottom,0px))] compact:pb-[max(12px,env(safe-area-inset-bottom,0px))] short:pt-1.5 short:pb-[max(8px,env(safe-area-inset-bottom,0px))]"
       footer={
-        <div className="relative mx-auto flex max-w-[390px] px-2">
+        <div className="relative mx-auto flex max-w-[390px] gap-2 px-2">
           <div className="absolute inset-x-0 bottom-full z-10">
             <p
               aria-live="polite"
@@ -158,7 +181,27 @@ export function DishScreen({
             </p>
             <NewLineBelow place={newest} says={newest === undefined ? undefined : says[newest]} />
           </div>
-          <ShowTheVendor said={said} voice={voice} playback={spoken} onOpen={sound.stop} />
+          {canLearn(said) && (
+            <button
+              ref={learn}
+              type="button"
+              onClick={() => {
+                place.current = window.scrollY;
+                sound.stop();
+                saying.open();
+              }}
+              className={cn(wayOnClassName, "bg-primary text-primary-foreground")}
+            >
+              Learn to say it
+            </button>
+          )}
+          <ShowTheVendor
+            said={said}
+            voice={voice}
+            playback={spoken}
+            onOpen={sound.stop}
+            isQuiet={canLearn(said)}
+          />
         </div>
       }
     >
@@ -182,37 +225,8 @@ export function DishScreen({
           slower={slower}
           motion={motion}
           food={food}
-          memory={memory}
           isPhone
         />
-        <div className="mt-2 flex flex-wrap items-center gap-x-4">
-          {longer !== undefined && (
-            <LongerWayButton
-              isOpen={isLonger}
-              isThere={isUsual}
-              onPress={() => setIsLonger((last) => !last)}
-              className="min-h-11"
-            />
-          )}
-          {said.order.clip !== undefined && (
-            <FromMemoryLink
-              memory={memory}
-              onPress={() => setIsLonger(false)}
-              className="min-h-11"
-            />
-          )}
-        </div>
-        {isLonger && longer !== undefined && (
-          <LongerWay
-            slug={slug}
-            longer={longer}
-            audio={audio}
-            playbackRate={playbackRate}
-            onSound={sound.stop}
-            isOneRow={false}
-            className="added-word pb-3"
-          />
-        )}
         <div className="flex flex-col gap-1 pt-3">
           <TasteLine slug={slug} className="text-ui-md" />
           {note !== undefined && <p className="text-ui-md text-pretty">{note}</p>}
