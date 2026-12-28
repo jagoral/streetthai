@@ -5,7 +5,12 @@ import { PaymentOpenError } from "../../lib/payment-hold.ts";
 import { cn } from "../../lib/utils.ts";
 import { useIsDesktop } from "../../stage/stage-window.ts";
 import type { LeftProgress } from "../settings/left-progress.ts";
-import { answerClassName, QuestionSheet, type QuestionSheetProps } from "./question-sheet.tsx";
+import {
+  answerClassName,
+  hintClassName,
+  QuestionSheet,
+  type QuestionSheetProps,
+} from "./question-sheet.tsx";
 import type { RailSignInProps } from "./rail-sign-in.tsx";
 
 export interface EndedSessionProps extends Pick<
@@ -71,9 +76,9 @@ export function EndedSession({ left, ...signIn }: EndedSessionProps) {
         text={
           <>
             {"You are signed in, but the phrases that are hidden here belong to another account, "}
-            <strong className="font-medium wrap-anywhere text-foreground">{wanted}</strong>
+            <strong className={cn(hintClassName, "font-medium text-foreground")}>{wanted}.</strong>
             {
-              ". If you have used another email address before, sign out and sign in with that one. If that account was deleted, its phrases do not come back."
+              " If you have used another email address before, sign out and sign in with that one. If that account was deleted, its phrases do not come back."
             }
           </>
         }
@@ -162,7 +167,7 @@ const notAllSent = (device: DeviceWord) =>
 function Hidden({ account, device }: Record<"account", string> & Record<"device", DeviceWord>) {
   return (
     <>
-      <strong className="font-medium wrap-anywhere text-foreground">{account}</strong>
+      <strong className={cn(hintClassName, "font-medium text-foreground")}>{account}</strong>
       {` is signed out on this ${device}, for example because it had no contact with our server for 90 days. Nothing was deleted on this ${device}. The phrases of this account are only hidden.`}
       <span className="mt-3 block">
         {

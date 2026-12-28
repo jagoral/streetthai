@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { PaymentOpenError } from "../../lib/payment-hold.ts";
 import { cn } from "../../lib/utils.ts";
-import { answerClassName, QuestionSheet } from "../account/question-sheet.tsx";
+import { answerClassName, hintClassName, QuestionSheet } from "../account/question-sheet.tsx";
 import type { RemovableProgress } from "./left-progress.ts";
 import { SettingsRowContent, settingsRowClassName } from "./settings-row.tsx";
 
@@ -17,10 +17,7 @@ export interface RemoveProgressRowProps {
  */
 export function RemoveProgressRow({ leftProgress, device, className }: RemoveProgressRowProps) {
   const row = useRef<HTMLButtonElement>(null);
-  const account =
-    leftProgress.hint === undefined
-      ? "the account that was signed out here"
-      : `the account ${leftProgress.hint}`;
+  const { hint } = leftProgress;
   const [step, setStep] = useState<Step>("closed");
   const [sent, setSent] = useState<Sent>("unknown");
 
@@ -51,7 +48,7 @@ export function RemoveProgressRow({ leftProgress, device, className }: RemovePro
       >
         <SettingsRowContent
           title={`Remove progress from this ${device}`}
-          detail={`From ${account}`}
+          detail={`From the account ${hint ?? "that was signed out here"}`}
         />
       </button>
       <QuestionSheet
@@ -60,7 +57,13 @@ export function RemoveProgressRow({ leftProgress, device, className }: RemovePro
         title={`Remove progress from this ${device}?`}
         text={
           <>
-            {`The phrases and the progress of ${account} are removed from this ${device}. ${sent === "all" ? allComesBack : someComesBack} ${unlessDeleted}`}
+            {"The phrases and the progress of the account "}
+            {hint === undefined ? (
+              "that was signed out here"
+            ) : (
+              <span className={hintClassName}>{hint}</span>
+            )}
+            {` are removed from this ${device}. ${sent === "all" ? allComesBack : someComesBack} ${unlessDeleted}`}
             <span className="mt-3 block">
               {`The name, the country, the work and the last talk at the drinks stall that were entered on this ${device} are removed too, and do not come back.`}
             </span>

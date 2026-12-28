@@ -26,6 +26,9 @@ export interface QuestionSheetProps extends Pick<BottomSheetContentProps, "final
 /** The answers look the same, so that none is suggested. */
 export const answerClassName = cn(actionClassName, "bg-secondary text-secondary-foreground");
 
+/** The hint of an account stays on one line, and only one that is longer than the line breaks. */
+export const hintClassName = "inline-block max-w-full wrap-anywhere";
+
 /** A question about somebody's progress: a sheet on a phone and a window on a desktop. */
 export function QuestionSheet({
   open,
