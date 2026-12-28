@@ -20,7 +20,7 @@ export function useNamesInOneRow(names: readonly string[]): NamesInOneRow {
 
   useLayoutEffect(() => {
     const parts = [...(row.current?.children ?? [])];
-    const top = parts[0]?.getBoundingClientRect().top ?? 0;
+    const top = row.current?.getBoundingClientRect().top ?? 0;
     const isOneRow = parts.every((part) => part.getBoundingClientRect().top < top + 8);
     if (!isOneRow && shown > 1) setFit((last) => ({ ...last, shown: shown - 1 }));
   }, [all, width, shown]);
