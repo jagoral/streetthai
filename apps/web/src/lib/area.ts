@@ -39,6 +39,12 @@ export const vouchedKey = "streetthai.vouched.v1";
  */
 export const offeredToKey = "streetthai.offered-to.v1";
 
+/**
+ * Stands in an area of an account that somebody left while the app did not know who had learned there last, as after its
+ * session had ended. `partLeftAreas` then looks for what is not of the owner.
+ */
+export const toPartKey = "streetthai.to-part.v1";
+
 /** Notes that everything in this area is of the person who has just signed in with this token. */
 export function vouch(storage: Pick<AreaStorage, "setItem">, token: string): void {
   storage.setItem(vouchedKey, markOf(token));

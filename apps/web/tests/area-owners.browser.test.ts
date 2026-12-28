@@ -706,7 +706,7 @@ test("Ben, who signed in through an old tab in the area of Ann, never gets that 
   const inTurn = inTurnAcrossTabs("area-owners-test");
   const browser = { area, openAll, inTurn, newName: () => "of-nobody", loadAnew: () => {} };
 
-  await leaveArea(browser, { learnerId: "id-of-ben" });
+  await leaveArea(browser, { learnerId: "id-of-ben", token: "a-token" });
 
   expect(localStorage.getItem("streetthai.owner.v1")).toBe("id-of-ann");
   expect(localStorage.getItem("streetthai.area.v1")).toBe("area-of-nobody:");

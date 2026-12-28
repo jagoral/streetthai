@@ -10,6 +10,7 @@ import { createExchange } from "./exchange.ts";
 import { exchangeAtMoments, type Surroundings } from "./exchange-moments.ts";
 import { createLeftProgress } from "./left-progress.ts";
 import { createOwnProgress, type OwnProgressOptions } from "./own-progress.ts";
+import { partLeftAreas } from "./part-left-areas.ts";
 import {
   findAllUnclaimed,
   findUnclaimed,
@@ -89,10 +90,17 @@ export function createSync(options: SyncOptions): Sync {
     async sendLast() {
       await exchange({ onlyIfWaiting: true, afterOthers: true }).catch(() => undefined);
     },
-    findUnclaimed: async () => (await own.find()) ?? findUnclaimed(unclaimed),
+    async findUnclaimed() {
+      const question = await own.find();
+      if (question !== undefined) return question;
+      if (session.read() !== null) await partLeftAreas({ ...others, newName: browser.newName });
+      return findUnclaimed(unclaimed);
+    },
     async findAllUnclaimed() {
       const question = await own.find();
-      return question === undefined ? findAllUnclaimed(unclaimed) : [question];
+      if (question !== undefined) return [question];
+      if (session.read() !== null) await partLeftAreas({ ...others, newName: browser.newName });
+      return findAllUnclaimed(unclaimed);
     },
     left: createLeftProgress(browser, session, record),
   };

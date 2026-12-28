@@ -192,7 +192,11 @@ class Household {
       const signedIn = this.tab.session.read();
       const person = people.find((one) => one === signedIn?.email);
       const question = await this.tab.sync.findUnclaimed();
-      if (question === undefined || person === undefined || signedIn === null) return;
+      if (person === undefined || signedIn === null) return;
+      if (question === undefined) {
+        await this.#expectNothingHiddenFrom(person, signedIn.token);
+        return;
+      }
       this.asked += 1;
       const isInPlace = !isVouched(this.tab.area.openStorage(), signedIn.token);
       const prefix = isInPlace ? this.tab.area.prefix() : prefixOf(this.#lastOpened);
@@ -214,6 +218,28 @@ class Household {
     },
     start: () => this.start(),
   };
+
+  /**
+   * Whoever is not asked finds what they learned here in their account, or in Settings after a no. It holds while they
+   * are signed in in their own area. The session that an old tab leaves in the area of somebody else ends at the next load.
+   */
+  async #expectNothingHiddenFrom(person: Person, token: string): Promise<void> {
+    const offered = await this.tab.sync.findAllUnclaimed();
+    const { area, session } = this.tab;
+    const isTheirs = area.openStorage().getItem(ownerKey) === `id-of-${person}`;
+    if (!isTheirs || session.read()?.token !== token) return;
+    const known = new Set([
+      ...this.#heldBy(person),
+      ...this.#idsIn(this.tab.area.prefix()),
+      ...offered.flatMap(({ found }) => found.phrases),
+      ...this.inOldTab,
+      ...this.givenUp,
+    ]);
+    const hidden = [...this.author].flatMap(([id, author]) =>
+      author === person && id.startsWith("phrase-") && !known.has(id) ? id : [],
+    );
+    this.#blame(`${person} is not asked about what they learned`, hidden);
+  }
 
   #idsIn(prefix: string): readonly string[] {
     const storage = storageBehind(this.all, prefix);

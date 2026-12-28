@@ -84,6 +84,19 @@ test.each(areaSeeds)(
   30_000,
 );
 
+test("somebody who learned after the session of another person had ended is asked about it at their own sign-in", async () => {
+  const { questions } = await playInOneBrowser([
+    { what: "sign in", actor: "ann" },
+    { what: "learn", actor: "ann" },
+    { what: "the session ends", actor: "ann" },
+    { what: "learn", actor: "bo" },
+    { what: "sign in", actor: "bo" },
+    { what: "answer", actor: "bo" },
+    { what: "answer", actor: "bo" },
+  ]);
+  expect(questions).toBe(1);
+});
+
 test("an answer of the account that comes after a sign-out in an old tab does not note what the next person learns", async () => {
   const { questions } = await playInOneBrowser([
     { what: "sign in", actor: "ann", isHurried: true },

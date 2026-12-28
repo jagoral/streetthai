@@ -6,12 +6,14 @@ import {
   beginStorage,
   isLeftHere,
   isOfFirstArea,
+  isVouched,
   keysOf,
   nameIn,
   offeredToKey,
   ownerKey,
   removedKey,
   storageBehind,
+  toPartKey,
   vouch,
   type Area,
   type AreaStorage,
@@ -64,7 +66,9 @@ export async function enterArea(
     const found = stays ? current : own[0];
     const target = found ?? `area-${newName()}:`;
     if (target !== current) await refuseWhilePaying();
+    if (target !== current && owner !== null) all.setItem(current + toPartKey, "1");
     all.setItem(target + ownerKey, learnerId);
+    all.removeItem(target + toPartKey);
     if (found === undefined) vouch(storageBehind(all, target), verified.token);
     mustLoad = isLost || target !== area.prefix();
     if (!mustLoad) {
@@ -86,13 +90,14 @@ export async function enterArea(
  */
 export function leaveArea(
   { area, openAll, inTurn, newName }: SharedBrowser,
-  { learnerId }: Pick<LearnerSession, "learnerId">,
+  { learnerId, token }: Pick<LearnerSession, "learnerId" | "token">,
 ): Promise<void> {
   return inTurn(async () => {
     if (area.isLost()) return;
     const all = openAll();
     const prefix = area.prefix();
     if (all.getItem(prefix + ownerKey) === null) all.setItem(prefix + ownerKey, learnerId);
+    if (!isVouched(storageBehind(all, prefix), token)) all.setItem(prefix + toPartKey, "1");
     if ((all.getItem(areaKey) ?? "") === prefix) all.setItem(areaKey, `area-${newName()}:`);
   });
 }
@@ -122,6 +127,7 @@ export async function leaveEndedArea(
   await browser.inTurn(async () => {
     if (!showsLeftProgress(browser, session)) return;
     await refuseWhilePaying();
+    browser.openAll().setItem(browser.area.prefix() + toPartKey, "1");
     browser.openAll().setItem(areaKey, `area-${browser.newName()}:`);
     isLeft = true;
   });

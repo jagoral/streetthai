@@ -65,7 +65,10 @@ export function createExchange(
         return count === 0 ? "nothing" : "done";
       const request = isWhole === true && count === 0 ? { ...noted, since: null } : noted;
       const reply = await ask(signedIn.token, request);
-      if (reply.kind === "ended" && session.read()?.token === signedIn.token) session.write(null);
+      if (reply.kind === "ended" && session.read()?.token === signedIn.token) {
+        await record.note(isStillHere).catch(() => undefined);
+        if (session.read()?.token === signedIn.token) session.write(null);
+      }
       if (reply.kind !== "answer") return reply.kind;
       const after = await record.receive(request, reply.answer, isStillHere);
       onNews();

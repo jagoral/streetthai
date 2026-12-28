@@ -160,7 +160,7 @@ type InAreaOptions = Pick<
 >;
 
 /** Opens an area that is not the current one. */
-async function inArea<T>(
+export async function inArea<T>(
   { openAll, inSavedTurn, openDatabase, today, newId }: InAreaOptions,
   prefix: string,
   work: (area: AreaRecord) => Promise<T>,

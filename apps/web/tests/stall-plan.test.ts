@@ -377,7 +377,7 @@ describe("the last talk on the device", () => {
     const area = createArea(() => all);
     createStallVisits(area.openStorage).finished(visit);
     const browser = { area, openAll: () => all, inTurn, newName: () => "next", loadAnew: () => {} };
-    await leaveArea(browser, { learnerId: "ann" });
+    await leaveArea(browser, { learnerId: "ann", token: "a-token" });
     const next = createStallVisits(createArea(() => all).openStorage);
     expect(next.last()).toBeUndefined();
   });

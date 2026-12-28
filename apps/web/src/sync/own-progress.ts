@@ -14,13 +14,9 @@ import {
 import { beforeLearning, type SharedBrowser } from "../lib/area-owners.ts";
 import type { InTurn } from "../lib/in-turn.ts";
 import { PaymentOpenError } from "../lib/payment-hold.ts";
-import {
-  createAreaRecord,
-  recordKey,
-  type AreaRecord,
-  type AreaRecordOptions,
-} from "./area-record.ts";
+import { recordKey, type AreaRecord, type AreaRecordOptions } from "./area-record.ts";
 import type { OldDatabase } from "./delete-old-areas.ts";
+import { beginArea, fillArea } from "./new-area.ts";
 import { newSince, shareOfOthers } from "./new-since.ts";
 import { noteNo, type UnclaimedQuestion } from "./unclaimed.ts";
 
@@ -58,8 +54,7 @@ export interface OwnProgress {
 }
 
 export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
-  const { area, openAll, newName, session, record, inAreaTurn, inSavedTurn, today, newId } =
-    options;
+  const { area, openAll, session, record, inAreaTurn } = options;
 
   /** The person who is signed in in the current area, when it is theirs. */
   function signedInHere() {
@@ -109,7 +104,7 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
     const all = openAll();
     const from = area.prefix();
     const { kept, now } = await record.look();
-    const to = begin(signedIn.learnerId);
+    const to = beginArea(options, signedIn.learnerId);
     let theirs: string | undefined;
     for (const name of beforeLearning) {
       const value = all.getItem(from + name);
@@ -118,11 +113,11 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
     if (kept === undefined) {
       noteNo(all, from, signedIn.learnerId);
     } else {
-      await fill(to, kept.entries);
+      await fillArea(options, to, kept.entries);
       const share = shareOfOthers(kept.entries, now.entries);
       if (share.size > 0) {
-        theirs = begin(signedIn.learnerId);
-        await fill(theirs, share);
+        theirs = beginArea(options, signedIn.learnerId);
+        await fillArea(options, theirs, share);
         noteNo(all, theirs, signedIn.learnerId);
       }
     }
@@ -146,35 +141,15 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
       return isVouched(area.openStorage(), signedIn.token) || (await find()) === undefined;
     },
   };
-
-  function begin(learnerId: string): string {
-    const prefix = `area-${newName()}:`;
-    openAll().setItem(prefix + removedKey, "1");
-    openAll().setItem(prefix + ownerKey, learnerId);
-    return prefix;
-  }
-
-  async function fill(prefix: string, entries: DeviceRecord["entries"]): Promise<void> {
-    const { memoryBank, close } = await options.openDatabase(databaseBehind(prefix));
-    try {
-      const openStorage = () => storageBehind(openAll(), prefix);
-      const openMemoryBank = async () => memoryBank;
-      const next = createAreaRecord({
-        openStorage,
-        openMemoryBank,
-        inTurn: inSavedTurn,
-        today,
-        newId,
-      });
-      await next.take({ entries });
-    } finally {
-      await close();
-    }
-  }
 }
 
-/** All of it is in the two new areas. Something that was learned here meanwhile is still found: `isAllTaken`. */
-function giveUp(all: AreaStorage, prefix: string, now: DeviceRecord, learnerId: string): void {
+/** All of it is in new areas. Something that was learned here meanwhile is still found: `isAllTaken`. */
+export function giveUp(
+  all: AreaStorage,
+  prefix: string,
+  now: DeviceRecord,
+  learnerId: string,
+): void {
   all.setItem(prefix + recordKey, writeDeviceRecord(now));
   all.setItem(prefix + offeredToKey, learnerId);
   all.setItem(prefix + removedKey, "1");
