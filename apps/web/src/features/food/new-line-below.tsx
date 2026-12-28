@@ -9,16 +9,18 @@ export interface NewLineBelowProps {
 }
 
 /**
- * Names the new line of an order over the button at the foot of a phone, while that button hides the line. A choice
- * is silent, so without it nobody would see what a tap did. A press brings the line into the middle. It makes room for the open list of meats.
+ * Names the new line of an order over the button at the foot of a phone, while its name cannot be seen. A choice
+ * is silent, so without it nobody would see what a tap did. A press brings the line into the middle. It stands on the paper of the
+ * page, so that no word looks out from under it, and makes room for the open list of meats and for
+ * whoever goes through the order with the keyboard.
  */
 export function NewLineBelow({ place, says }: NewLineBelowProps) {
   const root = useRef<HTMLDivElement>(null);
   const [isHidden, setIsHidden] = useState(false);
 
   useEffect(() => {
-    const line = lineAt(place);
-    if (line === undefined) return setIsHidden(false);
+    const name = lineAt(place)?.querySelector('[data-slot="order-line-name"]');
+    if (name === null || name === undefined) return setIsHidden(false);
     const foot = Math.ceil(
       root.current?.closest('[data-slot="screen-footer"]')?.getBoundingClientRect().height ?? 0,
     );
@@ -26,14 +28,14 @@ export function NewLineBelow({ place, says }: NewLineBelowProps) {
       ([entry]) => setIsHidden(entry !== undefined && entry.intersectionRatio < 0.9),
       { rootMargin: `100000px 0px -${foot}px 0px`, threshold: [0, 0.9] },
     );
-    observer.observe(line);
+    observer.observe(name);
     return () => observer.disconnect();
   }, [place, says]);
 
   return (
     <div
       ref={root}
-      className="absolute inset-x-0 bottom-full z-10 flex justify-center in-[main:has([data-slot=meat-choice]>[aria-expanded=true])]:hidden"
+      className="relative flex justify-center has-[button]:bg-background has-[button]:before:absolute has-[button]:before:inset-x-0 has-[button]:before:bottom-full has-[button]:before:h-4 has-[button]:before:bg-linear-to-t has-[button]:before:from-background has-[button]:before:to-transparent in-[main:has(.order-slip_:focus-visible)]:hidden in-[main:has([data-slot=meat-choice]>[aria-expanded=true])]:hidden"
     >
       {isHidden && says !== undefined && (
         <button
@@ -46,7 +48,7 @@ export function NewLineBelow({ place, says }: NewLineBelowProps) {
               behavior: prefersReducedMotion() ? "instant" : "smooth",
             })
           }
-          className="added-word mx-3 mb-1 flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-card px-4 text-left text-ui-md leading-5 font-medium text-card-foreground shadow-[0_4px_14px_rgb(20_30_50/0.22)]"
+          className="added-word mx-3 mb-1 flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-card px-4 py-1.5 text-left text-ui-md leading-5 font-medium text-card-foreground shadow-[0_4px_14px_rgb(20_30_50/0.22)]"
         >
           {says}
           <svg

@@ -42,6 +42,7 @@ export type {
 } from "./lib/stall-talk.ts";
 export {
   dishTastes,
+  moreOfMeat,
   orderChanges,
   type DishHeat,
   type DishTaste,

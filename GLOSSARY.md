@@ -116,7 +116,7 @@ _Avoid_: trait, tag, dietary label
 
 **Order Change**:
 A short line that a **Learner** says right after the order to have a dish cooked in another way, such as "A bit less spicy, please."
-_Avoid_: customisation, modifier, option
+_Avoid_: customisation, modifier, option, like, preference
 
 **Verb Use**:
 One of the two or three short lines under a verb or a hobby of a **Word Set** that show how people use it, such as "Have you eaten yet?" under "eat" and "I like going to the sea." under "go to the sea".

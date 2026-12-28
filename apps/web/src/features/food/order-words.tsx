@@ -1,11 +1,20 @@
 import { lineWords, type DishSentence, type Syllable } from "@streetthai/content";
-import { fitLine, spokenWords, type FitLineOptions, type FittedLine } from "@streetthai/ui";
+import {
+  fitLine,
+  lineSize,
+  lineWidth,
+  placeMeanings,
+  spokenWords,
+  type FitLineOptions,
+  type FittedLine,
+  type FittedRow,
+} from "@streetthai/ui";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ClipPart } from "../../audio/part-player.ts";
 import { useVoiced } from "../../components/device-marks.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import type { BallRide } from "../../ride/use-ball-ride.ts";
-import { useStageWindow } from "../../stage/stage-window.ts";
+import { textScale, useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords, type WordsOver } from "../../stage/stage-words.tsx";
 import { useLitWord } from "../phrases/use-lit-word.ts";
 import { useWordMeanings } from "../phrases/word-meanings.ts";
@@ -27,8 +36,9 @@ export interface OrderWordsProps {
 }
 
 /**
- * An order with its tone strokes, and under each word what it means, when the content says it. Where a row would
- * be too small to read, as with very large text on a phone, the words wrap instead.
+ * An order with its tone strokes, and under each word what it means, when the content says it. For somebody who
+ * reads larger text the line takes as many rows as it needs, so that no word is small or cut. In a very narrow
+ * place the words wrap without their meanings.
  */
 export function OrderWords({
   isOneRow = false,
@@ -40,6 +50,7 @@ export function OrderWords({
 }: OrderWordsProps) {
   const place = useRef<HTMLDivElement>(null);
   const [isNarrow, setIsNarrow] = useState(false);
+  const [, setSeenScale] = useState(1);
   const { syllables, thai } = sentence;
   const meanings = useWordMeanings(sentence);
   const { lit, light } = useLitWord();
@@ -65,12 +76,15 @@ export function OrderWords({
   useLayoutEffect(() => {
     const element = place.current;
     if (element === null) return;
-    const look = () => setIsNarrow(element.clientWidth < leastWidth);
+    const look = () => {
+      setIsNarrow(scale === 1 && element.clientWidth < leastWidth);
+      setSeenScale(textScale());
+    };
     look();
     const size = new ResizeObserver(look);
     size.observe(element);
     return () => size.disconnect();
-  }, []);
+  }, [scale]);
 
   return (
     <div
@@ -161,14 +175,59 @@ function WordKeys({ words, meanings, onPlay, onFocus }: WordKeysProps) {
   );
 }
 
-/** Keeps a line in one row whenever its words and meanings, where they really stand, fit at the `smallest` size. */
+/**
+ * Keeps a line in one row whenever its words and meanings, where they really stand, fit at the `smallest` size, then in
+ * two, and then in as many as it needs.
+ */
 function fitLargeText(options: FitLineOptions): FittedLine {
-  const { largest, smallest = largest, width } = options;
-  const line = fitLine({ ...options, breaksForMeanings: false });
-  const fits = line.rows.every(
-    ({ size, places }) => size.word >= smallest && (places?.width ?? 0) <= width,
+  const { largest, smallest = largest, largestInTwoRows, width } = options;
+  const least = Math.max(Math.min(smallest, largestInTwoRows), largestInTwoRows * leastOfUsual);
+  const fits = ({ rows }: FittedLine) =>
+    rows.every(({ size, places }) => size.word >= least && (places?.width ?? 0) <= width);
+  const inOneRow = fitLine({ ...options, breaksForMeanings: false });
+  if (fits(inOneRow)) return inOneRow;
+  const inTwoRows = fitLine({ ...options, smallest: largest + 1 });
+  return fits(inTwoRows) ? inTwoRows : inManyRows(options);
+}
+
+/** Breaks a line between its words, at the largest size that takes the fewest rows. */
+function inManyRows(options: FitLineOptions): FittedLine {
+  const { largestInTwoRows, meanings } = options;
+  let best = rowsAt(options, largestInTwoRows);
+  for (let word = largestInTwoRows - 1; word >= largestInTwoRows * leastOfUsual; word -= 1) {
+    const rows = rowsAt(options, word);
+    if (rows.length < best.length) best = rows;
+  }
+  const gap = Math.round((best[0]?.size.word ?? 0) * gapOfRows);
+  const height = best.reduce(
+    (total, { size }) => total + size.rowHeight + (meanings?.height ?? 0),
+    gap * (best.length - 1),
   );
-  return fits ? line : fitLine({ ...options, smallest: largest + 1 });
+  return { rows: best, gap, height };
+}
+
+/** Fills each row with the words that fit. A word that is wider than a row makes all of them smaller. */
+function rowsAt(
+  { syllables, width, meanings }: FitLineOptions,
+  largest: number,
+): readonly FittedRow[] {
+  const words = spokenWords(syllables);
+  const word = Math.floor(Math.min(largest, width / Math.max(...words.map(lineWidth))));
+  const size = lineSize(word);
+  const rowOf = (start: number, end: number): FittedRow => {
+    const from = words.slice(0, start).flat().length;
+    const to = words.slice(0, end).flat().length;
+    const below = { widths: meanings?.widths.slice(start, end) ?? [], gap: meanings?.gap ?? 0 };
+    return { from, to, size, places: placeMeanings(syllables.slice(from, to), word, below) };
+  };
+  const rows: FittedRow[] = [];
+  let start = 0;
+  for (let end = 2; end <= words.length; end += 1) {
+    if (end - start === 1 || (rowOf(start, end).places?.width ?? 0) <= width) continue;
+    rows.push(rowOf(start, end - 1));
+    start = end - 1;
+  }
+  return [...rows, rowOf(start, words.length)];
 }
 
 /** The height of a row of words with their strokes, for each px of the word. */
@@ -182,6 +241,10 @@ const largestBroken = 22;
  * where its words would become smaller than this, and in two rows they grow with the text.
  */
 const usualOnPhone = 29;
+/** The least share of their size that the words of a line keep so that it takes fewer rows. */
+const leastOfUsual = 0.75;
+/** The space between two of many rows, for each px of the word. */
+const gapOfRows = 0.35;
 /** Below this size of the words, in frame px, a line breaks into two rows. */
 const smallestInOneRow = 20;
 /** The narrowest place for a dish of six syllables in one row, in px. */

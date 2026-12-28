@@ -12,6 +12,7 @@ import { browserFreeSpace, createKeptClips, soundAddress } from "./audio/kept-cl
 import { createPartPlayer, unlockOnFirstTap } from "./audio/part-player.ts";
 import { createSlowerStore } from "./audio/slower-store.ts";
 import { putThaiFirst } from "./audio/thai-first.ts";
+import { createFoodText } from "./features/food/food-text.ts";
 import { createAccessStore } from "./billing/access-store.ts";
 import { createHttpBillingApiClient } from "./billing/api-client.ts";
 import { createSystemClock } from "./billing/clock.ts";
@@ -147,6 +148,7 @@ export function getRouter() {
     clickSoundsSetting: createClickSoundsSetting(openDeviceStorage),
     englishFirst: createEnglishFirst(openDeviceStorage),
     numbersFirst: createNumbersFirst(openDeviceStorage),
+    food: createFoodText(area.openStorage, hearOtherTabs),
     meaningsSetting: createMeaningsSetting(openDeviceStorage),
     slower: createSlowerStore(),
     clock,
@@ -295,3 +297,8 @@ const registerServiceWorker = createClientOnlyFn(() => {
     registerSW({ immediate: true, onNeedReload: () => {} }),
   );
 });
+
+/** Tells of each key that another tab changes. On the server there are no other tabs. */
+function hearOtherTabs(hear: (key: string | null) => void): void {
+  if (typeof window !== "undefined") window.addEventListener("storage", ({ key }) => hear(key));
+}

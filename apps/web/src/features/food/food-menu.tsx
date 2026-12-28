@@ -1,5 +1,5 @@
 import { dishTastes, type Dish, type DishTaste } from "@streetthai/content";
-import { Link } from "@tanstack/react-router";
+import { Link, useHydrated } from "@tanstack/react-router";
 import {
   useEffect,
   useLayoutEffect,
@@ -12,12 +12,17 @@ import {
 } from "react";
 import { NavGlyph, navItems } from "../../components/nav-items.tsx";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
+import { hiddenUnderHeadForFood } from "../../components/device-marks.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useIsDesktop } from "../../stage/stage-window.ts";
 import { dishListName } from "./dish-list-name.ts";
 import { dishGroups, inMenuOrder, type DishGroup } from "./dish-groups.ts";
 import { DishPlate, isWithoutPicture } from "./dish-plate.tsx";
+import { orderInWords, plateIn, useFoodMemory, type FoodMemoryStore } from "./food-memory.ts";
+import type { OrderedPlate } from "./ordered-plate.ts";
+import { LivingPlate } from "./living-plate.tsx";
+import { livingPlateFiles } from "./pictures/files.ts";
 import { DottedWords } from "./dotted-words.tsx";
 import { nearestDish } from "./nearest-dish.ts";
 import { NotEverything } from "./not-everything.tsx";
@@ -35,6 +40,8 @@ import { Chili, SideDish } from "./taste-marks.tsx";
 export interface FoodMenuProps {
   dishes: readonly Dish[];
   memory: StageMemory;
+  /** Keeps the taste buttons, and what the Learner asks for. */
+  food: FoodMemoryStore;
 }
 
 /**
@@ -42,12 +49,14 @@ export interface FoodMenuProps {
  * plates around it. Above them a Learner chooses by taste, and then only the dishes that suit stand there, all
  * alike and with their taste. On a desktop the menu is one stop for Tab, which the arrow keys move, and coming back the focus is on the dish that was open.
  */
-export function FoodMenu({ dishes, memory }: FoodMenuProps) {
+export function FoodMenu({ dishes, memory, food }: FoodMenuProps) {
+  const settled = useHydrated();
   const isDesktop = useIsDesktop();
   const menu = useRef<HTMLDivElement>(null);
   const choices = useRef<HTMLDivElement>(null);
+  const kept = useFoodMemory(food);
   const groups = useMemo(() => dishGroups(dishes), [dishes]);
-  const [chosen, setChosen] = useState(memory.foodChoice);
+  const chosen = memory.foodChoice ?? kept.tastes;
   const found = useMemo(() => suiting(inMenuOrder(dishes), chosen), [dishes, chosen]);
   const [lastStop, setStop] = useState(() => memory.lastOpen.get(dishListName));
   const stop = found.some(({ slug }) => slug === lastStop) ? lastStop : found[0]?.slug;
@@ -71,8 +80,8 @@ export function FoodMenu({ dishes, memory }: FoodMenuProps) {
   }
 
   function choose(next: readonly TasteChoice[]) {
-    memory.foodChoice = next;
-    setChosen(next);
+    memory.foodChoice = undefined;
+    food.set({ ...kept, tastes: next });
     const start = (menu.current?.offsetTop ?? 0) - (choices.current?.offsetHeight ?? 0);
     if (window.scrollY > start) window.scrollTo({ top: start, behavior: "instant" });
   }
@@ -84,6 +93,7 @@ export function FoodMenu({ dishes, memory }: FoodMenuProps) {
       isStar={isStar}
       isStop={!isDesktop || dish.slug === stop}
       withTaste={chosen.length > 0}
+      order={plateIn(kept, dish.slug)}
       onFocus={() => setStop(dish.slug)}
     />
   );
@@ -91,7 +101,13 @@ export function FoodMenu({ dishes, memory }: FoodMenuProps) {
   const small = groups.filter(({ kind }) => smallKinds.has(kind));
 
   return (
-    <main className="min-h-dvh bg-background px-6 pt-[env(safe-area-inset-top,0px)] pb-(--tab-clear) text-foreground max-[359px]:px-4 lg:px-10 lg:pt-8 snug:px-14 grand:px-22 grand:pt-11">
+    <main
+      data-settled={settled}
+      className={cn(
+        "min-h-dvh bg-background px-6 pt-[env(safe-area-inset-top,0px)] pb-(--tab-clear) text-foreground max-[359px]:px-4 lg:px-10 lg:pt-8 snug:px-14 grand:px-22 grand:pt-11",
+        hiddenUnderHeadForFood,
+      )}
+    >
       <header>
         <h1
           tabIndex={-1}
@@ -411,6 +427,8 @@ interface MenuItemProps {
   readonly isStop: boolean;
   /** Whether all words of its taste stand under its name. Else only what can be hot stands there. */
   readonly withTaste: boolean;
+  /** What its order asks for now, from what the Learner chose for it. */
+  readonly order: OrderedPlate;
   readonly onFocus: () => void;
 }
 
@@ -421,7 +439,7 @@ interface TasteWordsProps {
 
 /** What a dish is like. A row breaks only between two words. What is hot beside a mild dish has its own row. */
 function TasteWords({ id, taste }: TasteWordsProps) {
-  const [first, ...others] = taste.words;
+  const [first = "", ...others] = taste.words;
   return (
     <span id={id} className="block pt-0.5 text-ui-md font-medium grand:text-ui-lead">
       <DottedWords words={[first.charAt(0).toUpperCase() + first.slice(1), ...others]} />
@@ -472,17 +490,24 @@ const hotOnTheSide = {
 } as const;
 
 /** A dish that opens. Under the pointer its plate turns a little. One without a true picture is a card of words. */
-function MenuItem({ dish, isStar, isStop, withTaste, onFocus }: MenuItemProps) {
+function MenuItem({ dish, isStar, isStop, withTaste, order, onFocus }: MenuItemProps) {
   const { slug, kind, name, description } = dish;
   const hasPlate = !isWithoutPicture(dish);
   const taste = dishTastes[slug];
+  const asks = orderInWords(order);
+  const plate =
+    asks === "" || !(slug in livingPlateFiles) ? (
+      <DishPlate dish={dish} className="menu-plate" />
+    ) : (
+      <LivingPlate dish={dish} {...order} className="menu-plate" />
+    );
   return (
     <li className={cn(isStar && "menu-star", !hasPlate && "menu-text")}>
       <Link
         to="/food/$slug"
         params={{ slug }}
         aria-label={name}
-        aria-describedby={`taste-${slug} dish-${slug}`}
+        aria-describedby={`taste-${slug} dish-${slug} asks-${slug}`}
         data-dish={slug}
         data-kind={isStar ? kind : undefined}
         tabIndex={isStop ? 0 : -1}
@@ -491,10 +516,10 @@ function MenuItem({ dish, isStar, isStop, withTaste, onFocus }: MenuItemProps) {
       >
         {isStar ? (
           <span data-kind={kind} data-cloth={slug} className="tablecloth menu-cloth">
-            <DishPlate dish={dish} className="menu-plate" />
+            {plate}
           </span>
         ) : (
-          hasPlate && <DishPlate dish={dish} className="menu-plate" />
+          hasPlate && plate
         )}
         <span className="menu-words">
           <span className="menu-name">{name}</span>
@@ -507,6 +532,14 @@ function MenuItem({ dish, isStar, isStop, withTaste, onFocus }: MenuItemProps) {
           <span id={`dish-${slug}`} className="menu-description">
             {description}
           </span>
+          {asks !== "" && (
+            <span
+              id={`asks-${slug}`}
+              className="block pt-1 text-ui-md font-medium text-pretty grand:text-ui-lead"
+            >
+              You ask for: {asks}
+            </span>
+          )}
         </span>
       </Link>
     </li>

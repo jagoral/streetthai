@@ -12,8 +12,6 @@ export interface MeatChoiceProps {
   readonly choice: ShortOrder;
   readonly voice: Voice;
   readonly onChoose: (order: ShortOrder) => void;
-  /** Hears that the list opens or closes, so that nothing else stands open over it. */
-  readonly onToggle: () => void;
   /** Whether the choices stand side by side over the width of the line, as on a phone, where the page moves up when the
    * button at its foot would cover them. */
   readonly isFlat: boolean;
@@ -24,15 +22,7 @@ export interface MeatChoiceProps {
  * the whole order is in sight while it sounds, and with a press beside it, with Escape, or with a second press on the
  * word.
  */
-export function MeatChoice({
-  box,
-  choices,
-  choice,
-  voice,
-  onChoose,
-  onToggle,
-  isFlat,
-}: MeatChoiceProps) {
+export function MeatChoice({ box, choices, choice, voice, onChoose, isFlat }: MeatChoiceProps) {
   const place = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -76,10 +66,7 @@ export function MeatChoice({
         type="button"
         aria-label={`Change ${name.toLowerCase()}`}
         aria-expanded={isOpen}
-        onClick={() => {
-          setIsOpen((last) => !last);
-          onToggle();
-        }}
+        onClick={() => setIsOpen((last) => !last)}
         className={cn(
           "z-20 border-2 border-dashed border-foreground/35 transition-colors duration-120 hover:border-foreground/70 aria-expanded:border-solid aria-expanded:border-foreground",
           isFlat ? "rounded-xl" : "rounded-2xl",

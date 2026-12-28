@@ -3,6 +3,7 @@ import { EarlyTapSound, useEarlyTap } from "../audio/early-tap-sound.tsx";
 import { DishDesktop } from "../features/food/dish-desktop.tsx";
 import { dishListName } from "../features/food/dish-list-name.ts";
 import { DishScreen } from "../features/food/dish-screen.tsx";
+import { foodMemoryOf } from "../features/food/food-memory.ts";
 import { readDishSearch } from "../features/food/dish-search.parse.ts";
 import { AskPoliteWord } from "../features/learner/ask-polite-word.tsx";
 import { useLearner, useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
@@ -27,10 +28,11 @@ export const Route = createFileRoute("/food/$slug")({
 
 function DishPage() {
   const { dish, changes, short, dishes } = Route.useLoaderData();
-  const { audio, db, listScroll, slower, stage } = Route.useRouteContext();
+  const { audio, db, food, listScroll, slower, stage } = Route.useRouteContext();
   const { voice } = useLearnerVoiceChoice(db);
   const learner = useLearner(db);
   useEarlyTap(learner.isKnown ? learner.voice !== undefined : undefined);
+  const memory = foodMemoryOf(food);
   const search = readDishSearch({ ...Route.useSearch() });
   const onBack = () => listScroll.returnTo(search.list ?? dishListName);
   const order = { search, dish, changes, short, audio, slower, voice, onBack };
@@ -39,8 +41,8 @@ function DishPage() {
       <EarlyTapSound />
       <AskPoliteWord />
       <ByWidth
-        phone={<DishScreen key={dish.slug} {...order} memory={stage} />}
-        desktop={<DishDesktop {...order} dishes={dishes} memory={stage} />}
+        phone={<DishScreen key={dish.slug} {...order} food={memory} />}
+        desktop={<DishDesktop {...order} dishes={dishes} memory={stage} food={memory} />}
       />
     </>
   );

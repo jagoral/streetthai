@@ -1,6 +1,7 @@
 import type { LearnerSession, SessionStore } from "../billing/session-store.ts";
 import { parseStoredSession, sessionKey } from "../billing/session-store.ts";
 import { politeWordKey, startedKey } from "../db/learner-voice-store.ts";
+import { foodMemoryKey } from "../features/food/food-text.ts";
 import {
   areaKey,
   beginStorage,
@@ -211,11 +212,14 @@ function areasOf(all: AreaStorage, learnerId: string): readonly string[] {
 /** What somebody has before they learn anything. It may go to whoever signs in. */
 export const beforeLearning: ReadonlySet<string> = new Set([startedKey, politeWordKey]);
 
-/** Whether an area holds more than that. Then the app looks into it for something to ask about. */
+/**
+ * Whether an area holds more than that. Then the app looks into it for something to ask about. What Food keeps is never
+ * asked about alone.
+ */
 export function isLearnedIn(all: AreaStorage, prefix: string): boolean {
   return keysIn(all, prefix).some((key) => {
     const name = key.slice(prefix.length);
-    return !beforeLearning.has(name) && name !== offeredToKey;
+    return !beforeLearning.has(name) && name !== offeredToKey && name !== foodMemoryKey;
   });
 }
 

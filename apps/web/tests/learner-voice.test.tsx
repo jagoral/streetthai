@@ -1,3 +1,5 @@
+import { createFoodMemory } from "../src/features/food/food-memory.ts";
+import { mapStorage } from "./map-storage.ts";
 import { designTokensCss } from "@streetthai/ui";
 import { createRoot } from "react-dom/client";
 import { getRxStorageDexie } from "rxdb/plugins/storage-dexie";
@@ -21,6 +23,9 @@ import { seedPhrases } from "./phrase-content.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
 import { choosePoliteWord } from "./screen-checks.ts";
 import { TopicPage } from "./topic-page.tsx";
+
+/** Nobody has chosen anything yet. */
+const food = createFoodMemory(() => mapStorage());
 
 const TEST_DB_NAME = "streetthai-learner-voice-test";
 
@@ -150,13 +155,15 @@ test("a dish opened from a menu that was loaded directly plays in the saved voic
     routes: [
       {
         path: "/food",
-        component: () => <FoodMenu dishes={[dish]} memory={memory} />,
+        component: () => <FoodMenu dishes={[dish]} food={food} memory={memory} />,
       },
       {
         path: "/food/$slug",
         component: function OpenDish() {
           const voice = useLearnerVoice(connection);
-          return <DishDesktop {...{ dish, audio, slower, voice, memory }} dishes={[dish]} />;
+          return (
+            <DishDesktop food={food} {...{ dish, audio, slower, voice, memory }} dishes={[dish]} />
+          );
         },
       },
     ],

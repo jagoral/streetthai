@@ -216,6 +216,9 @@ export function FoundWords({
             isLocked={false}
             focusReturn={focusReturn}
             hasArrow
+            onOpen={() => {
+              memory.foodChoice = [];
+            }}
           />
         )}
         {found.dishes.map(({ slug, name, description }) => (

@@ -5,6 +5,7 @@ import { clearTestDatabases } from "../../../packages/db/tests/clear-test-databa
 import { createPaymentNotes } from "../src/billing/payment-note.ts";
 import { createBrowserSessionStore } from "../src/billing/session-store.ts";
 import { conversationKey } from "../src/features/conversation/conversation-store.ts";
+import { foodMemoryKey } from "../src/features/food/food-text.ts";
 import { stallVisitKey } from "../src/features/stall/stall-visits.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
@@ -720,6 +721,32 @@ test("a talk at the drinks stall alone is asked about too, and after a no nobody
   expect(await bens.sync.findAllUnclaimed()).toEqual([]);
 });
 
+test("food choices alone are not asked about, and whoever signs in there first goes on with them", async () => {
+  const guest = await openTab(new ProgressServer());
+  guest.area.openStorage().setItem(foodMemoryKey, "of a guest");
+  await enterArea(guest.browser, guest.session, ben);
+  expect(await guest.sync.findUnclaimed()).toBeUndefined();
+  expect(guest.area.openStorage().getItem(foodMemoryKey)).toBe("of a guest");
+  await leaveArea(guest.browser, ben);
+  await guest.close();
+  const next = await openTab(new ProgressServer());
+  expect(next.area.openStorage().getItem(foodMemoryKey), "after the sign-out").toBeNull();
+});
+
+test.each([
+  ["yes", "of a guest"],
+  ["no", null],
+] as const)("after a %s to the phrases of a guest, Food holds %s", async (answer, left) => {
+  const guest = await openTab(new ProgressServer());
+  guest.area.openStorage().setItem(foodMemoryKey, "of a guest");
+  guest.places.open({ id: "hello" });
+  await enterArea(guest.browser, guest.session, ben);
+  await (await guest.sync.findUnclaimed())?.[answer]();
+  await guest.close();
+  const bens = await openTab(new ProgressServer());
+  expect(bens.area.openStorage().getItem(foodMemoryKey)).toBe(left);
+});
+
 test("the question about phrases says when a name comes along, before a sign-in and in Settings after a no", async () => {
   const guest = await openTab(new ProgressServer());
   guest.area.openStorage().setItem(conversationKey, JSON.stringify({ name: "Guest" }));
@@ -757,6 +784,7 @@ test("a yes that stops half-way is finished by the next one, and nobody else is 
   await guest.bank.save("hello", new Date(`${today}T10:00:00.000Z`));
   guest.places.open({ id: "hello" });
   guest.area.openStorage().setItem(conversationKey, JSON.stringify({ name: "Guest" }));
+  guest.area.openStorage().setItem(foodMemoryKey, "of a guest");
   await enterArea(guest.browser, guest.session, ben);
   await (await guest.sync.findUnclaimed())?.no();
   await guest.close();
@@ -771,6 +799,7 @@ test("a yes that stops half-way is finished by the next one, and nobody else is 
   bens.db.memoryBank.change = change;
   const left = JSON.parse(bens.area.openStorage().getItem(conversationKey) ?? "{}");
   expect(left.name, "no later question would name it").toBe("Guest");
+  expect(bens.area.openStorage().getItem(foodMemoryKey)).toBe("of a guest");
   await offered?.yes();
   expect((await bens.bank.documents()).map(({ id }) => id)).toEqual(["hello"]);
   expect(await bens.sync.findAllUnclaimed()).toEqual([]);

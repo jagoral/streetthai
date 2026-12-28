@@ -1,6 +1,5 @@
 import type { Voice, WordCard } from "@streetthai/content";
 import type { TasteChoice } from "../features/food/taste-choice.ts";
-import type { OrderedPlate } from "../features/food/use-dish-order.ts";
 import type { HomeVisit } from "../features/home/use-next-on-home.ts";
 import type { FoundIn } from "../features/saved/list-search.ts";
 
@@ -41,10 +40,11 @@ export interface StageMemory {
   home: SceneSeen | undefined;
   /** Home on a desktop as the Learner left it for the page of its phrase, until another phrase opens. */
   homeVisit: HomeVisit | undefined;
-  /** What the dishes of Food are chosen by, so that they are the same after a look at one of them. */
-  foodChoice: readonly TasteChoice[];
-  /** What the Learner chose for each dish, by its slug, so that a look at another page changes no order. */
-  readonly dishOrders: Map<string, OrderedPlate>;
+  /**
+   * The taste that Food was opened with from the search, until a press on a taste button. Else Food goes by the
+   * buttons as the Learner left them.
+   */
+  foodChoice: readonly TasteChoice[] | undefined;
 }
 
 export interface LeftList {
@@ -91,7 +91,6 @@ export function createStageMemory(): StageMemory {
     homeMeanings: true,
     home: undefined,
     homeVisit: undefined,
-    foodChoice: [],
-    dishOrders: new Map(),
+    foodChoice: undefined,
   };
 }

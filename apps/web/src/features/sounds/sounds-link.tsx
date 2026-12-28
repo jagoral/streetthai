@@ -5,6 +5,9 @@ import { createFocusReturn, useOpener, type Opener } from "../../lib/focus-retur
 /** What every way in to the Sound Spelling intro is called. */
 export const soundsTitle = "How to read the sounds";
 
+/** What a link to the intro says right beside the tone strokes of a line. */
+export const strokesTitle = "What the lines and colours mean";
+
 export interface SoundsLinkProps {
   /** Names the link, so that it takes the focus back when the intro closes. */
   name: string;

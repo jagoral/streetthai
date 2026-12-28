@@ -5,6 +5,7 @@ import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { beforeEach, expect, onTestFinished, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { foodMemoryKey } from "../src/features/food/food-text.ts";
 import { notEverything } from "../src/features/food/dish-words.ts";
 import { placesKey } from "../src/features/topics/places.ts";
 import { WordField } from "../src/features/words/word-field.tsx";
@@ -216,6 +217,22 @@ test("on a small phone with large text the line about allergies stands in full o
   expectReadable(main);
   expectNoHorizontalOverflow(main);
 });
+
+test.each([
+  ["spicy food", /^Spicy, \d+ dishes in Food$/, ["spicy"]],
+  ["menu", /^All dishes, \d+ in Food$/, []],
+])(
+  "for this visit the search for %s wins over the remembered taste, and does not change it",
+  async (searched, name, pressed) => {
+    const local = new Map([[foodMemoryKey, "not-spicy pad-thai:less-oil"]]);
+    const app = await open({ ...withPass, content: withDishes, local });
+    await field().fill(searched);
+    await page.getByRole("link", { name }).click();
+    await expect.poll(app.address).toBe("/food");
+    await expect.poll(pressedTastes).toEqual(pressed);
+    expect(local.get(foodMemoryKey)).toBe("not-spicy pad-thai:less-oil");
+  },
+);
 
 test("while the access is unknown a paid phrase that was found has no arrow", async () => {
   const { topics } = frozenCatalog;
@@ -722,4 +739,9 @@ function foundHeights(): number[] {
   return [...document.querySelectorAll('button[aria-label$=", Fruit"]')].map(
     (word) => boxOf(word.closest("li") ?? word).height,
   );
+}
+
+function pressedTastes(): readonly string[] {
+  const pressed = document.querySelectorAll('[data-taste-choice][aria-pressed="true"]');
+  return [...pressed].map((button) => button.textContent.replace("×", "").trim().toLowerCase());
 }

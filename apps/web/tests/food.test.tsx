@@ -1,3 +1,5 @@
+import { createFoodMemory } from "../src/features/food/food-memory.ts";
+import { mapStorage } from "./map-storage.ts";
 import { voices, type Dish, type DishSentence, type Voice } from "@streetthai/content";
 import { designTokens } from "@streetthai/ui";
 import { useParams } from "@tanstack/react-router";
@@ -22,6 +24,7 @@ import {
   focusIsInside,
   rgb,
   settle,
+  pressButton,
 } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
 
@@ -150,7 +153,7 @@ test.each([
   ],
 ])("after %j the line under the list names what else suits", async (choices, reason, names) => {
   mountFood(packDishes(), "/food");
-  for (const choice of choices) await tasteButton(choice).click();
+  for (const choice of choices) await pressButton(tasteButton(choice));
   const list = page.getByRole("list", { name: `Not in this list, ${reason}` });
   await expect.element(list).toBeVisible();
   const named = list.getByRole("link").elements();
@@ -295,6 +298,7 @@ test("the dish page shows the name, the order and Show the vendor, and nothing o
     "Hear nʉ̀ng: one",
     "Hear jaan: plate",
     "Hear kráp: polite word",
+    "Learn to say it",
     "Show the vendor",
   ]);
   expect(main.querySelector('[lang="th"]:not(.sr-only)')).toBeNull();
@@ -461,7 +465,7 @@ test.each([
 );
 
 test.each(["light", "dark"] as const)(
-  "in %s, Show the vendor is the only ink button at the bottom of the dish page, and Play of the vendor screen",
+  "in %s, Learn to say it is the only ink button at the bottom of the dish page, and Play of the vendor screen",
   async (theme) => {
     document.documentElement.classList.toggle("dark", theme === "dark");
     mountDish(longestDish());
@@ -469,7 +473,7 @@ test.each(["light", "dark"] as const)(
     const { primary } = designTokens[theme].color;
     const footer = document.querySelector('main [data-slot="screen-footer"]');
     if (footer === null) throw new Error("the dish page has no footer");
-    expect(inkButtons(footer, primary)).toEqual(["Show the vendor"]);
+    expect(inkButtons(footer, primary)).toEqual(["Learn to say it"]);
 
     await openVendor();
     expect(inkButtons(page.getByRole("dialog").element(), primary)).toEqual([
@@ -491,6 +495,7 @@ function mountFood(
   initialPath: string,
   { voice = "male" }: DishOptions = {},
 ): MountedDish {
+  const food = createFoodMemory(() => mapStorage());
   const audio = new FakeAudioPlayer();
   const memory = createStageMemory();
   const slower = createSlowerStore();
@@ -499,7 +504,7 @@ function mountFood(
     routes: [
       {
         path: "/food",
-        component: () => <FoodMenu dishes={dishes} memory={memory} />,
+        component: () => <FoodMenu dishes={dishes} food={food} memory={memory} />,
       },
       {
         path: "/food/$slug",
@@ -507,7 +512,7 @@ function mountFood(
           const { slug } = useParams({ strict: false });
           const dish = dishes.find((candidate) => candidate.slug === slug);
           return dish === undefined ? null : (
-            <DishScreen dish={dish} audio={audio} slower={slower} voice={voice} />
+            <DishScreen dish={dish} food={food} audio={audio} slower={slower} voice={voice} />
           );
         },
       },

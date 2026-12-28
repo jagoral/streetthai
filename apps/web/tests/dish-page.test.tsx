@@ -11,6 +11,7 @@ import {
   expectNoOverlap,
   expectReadable,
   settle,
+  pressButton,
 } from "./screen-checks.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
 import { manySetsCatalog } from "./word-set-library.ts";
@@ -293,7 +294,8 @@ test.each([
     await mountApp("/food/pad-kra-pao", { content: today });
     const extras = page.getByRole("group", { name: "Change your order" }).getByRole("button");
     await expect.element(extras.first()).toBeVisible();
-    for (const extra of extras.elements()) await userEvent.click(extra);
+    for (const extra of extras.elements().slice(0, 2))
+      await pressButton(page.elementLocator(extra));
     await page.getByRole("button", { name: "Show the vendor" }).click();
     await expect.poll(moreBelow).toBe(words);
   },
@@ -326,7 +328,7 @@ test.each([
     const warning = page.getByText(notEverything);
     await expect.element(warning).toBeVisible();
     const extras = page.getByRole("group", { name: "Change your order" }).getByRole("button");
-    for (const extra of extras.elements()) await userEvent.click(extra);
+    for (const extra of extras.elements()) await pressButton(page.elementLocator(extra));
     await settle(page.getByRole("main").element());
     const lines = [...document.querySelectorAll('main [data-slot="order-line"]')];
     expect(lines).toHaveLength(1 + extras.elements().length);
@@ -355,11 +357,11 @@ test.each([
     const place = boxOf(egg.element());
     expect(place.bottom).toBeLessThanOrEqual(boxOf(footerOfPage()).top);
     await egg.click();
-    await expect.element(added()).toHaveTextContent("You ask for: fried egg");
+    await expect.element(egg).toHaveAttribute("aria-pressed", "true");
     await settle(main);
     expect(boxOf(egg.element()), "the button stays under the finger").toEqual(place);
     await egg.click();
-    await expect.element(added()).toHaveTextContent("");
+    await expect.element(egg).toHaveAttribute("aria-pressed", "false");
   },
 );
 
@@ -378,13 +380,12 @@ test.each([
     if (zoom > 1) await zoomText(zoom);
     const extras = page.getByRole("group", { name: "Change your order" }).getByRole("button");
     await expect.element(extras.first()).toBeInTheDocument();
-    for (const extra of extras.elements()) await userEvent.click(extra);
+    for (const extra of extras.elements()) await pressButton(page.elementLocator(extra));
     const main = page.getByRole("main").element();
     await settle(main);
-    expect(added().element().textContent).toMatch(/, |and \d more$/);
     const back = page.getByRole("link", { name: "Back to Food", exact: true });
     const name = page.getByRole("heading", { level: 1 });
-    expectNoOverlap([back.element(), name.element(), added().element()]);
+    expectNoOverlap([back.element(), name.element()]);
     expectNoHorizontalOverflow(main);
   },
 );
@@ -434,9 +435,21 @@ test.each([
   },
 );
 
-function added() {
-  return page.elementLocator(slotOf("added"));
-}
+test.each([
+  [320, 568],
+  [390, 844],
+  [640, 400],
+])("at %i x %i the way back stays in sight at the end of the page", async (width, height) => {
+  await page.viewport(width, height);
+  const { address } = await mountApp("/food/pad-kra-pao", { content: today });
+  const back = page.getByRole("link", { name: "Back to Food", exact: true });
+  await expect.element(back).toBeVisible();
+  window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" });
+  expect(window.scrollY).toBeGreaterThan(50);
+  await expect.element(back).toBeInViewport({ ratio: 1 });
+  await back.click();
+  await expect.poll(address).toBe("/food");
+});
 
 function footerOfPage(): Element {
   return slotOf("screen-footer");
