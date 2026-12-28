@@ -22,7 +22,7 @@ export function SayPage({
   const { own } = run.way;
   const turn = turnOf(plan, run);
   const isDecision = turn.ways.length > 1;
-  const wasTried = isTriedFromMemory(plan, turn) && plan.known.has(own.id);
+  const wasTried = isTriedFromMemory(plan, turn);
   const goOn = () => send({ type: "said-line" });
 
   return (

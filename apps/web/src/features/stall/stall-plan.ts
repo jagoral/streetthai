@@ -28,6 +28,8 @@ export interface StallPlan {
   readonly country: ConversationCard | undefined;
   /** The ids of the phrases that the Learner met, and of the lines that they said here before. */
   readonly known: ReadonlySet<string>;
+  /** The ids of the lines that they said here before. */
+  readonly said: ReadonlySet<string>;
   /** Mixes the choices of each step in the same way each time the page asks for them. */
   readonly mix: Readonly<Record<StallStep, readonly number[]>>;
 }
@@ -122,6 +124,7 @@ export function planVisit({ talk, met, last, countryId, random }: StallPlanOptio
   return {
     talk,
     known: new Set([...met, ...(last?.said ?? [])]),
+    said: new Set(last?.said),
     visits,
     event: visits === 1 ? "none" : visits % 2 === 0 ? "chat" : "sold-out",
     country: talk.countries.find(({ id }) => id === countryId),
@@ -376,9 +379,9 @@ export function turnAt(plan: StallPlan, step: StallStep, story: StallStory): Sta
   }
 }
 
-/** Whether the Learner tries the line from memory first. Nobody can remember a line that they never met. */
-export function isTriedFromMemory({ isFirst, known }: StallPlan, { ways }: StallTurn): boolean {
-  return !isFirst && ways.some(({ own }) => known.has(own.id));
+/** Whether the Learner tries the line from memory first: only when they have said every line that fits here before. */
+export function isTriedFromMemory({ said }: StallPlan, { ways }: StallTurn): boolean {
+  return ways.every(({ own }) => said.has(own.id));
 }
 
 /**

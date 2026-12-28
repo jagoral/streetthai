@@ -10,14 +10,14 @@ import { PickResult } from "./pick-result.tsx";
 import { SaidLine } from "./said-line.tsx";
 import { StallChoice } from "./stall-choice.tsx";
 import { isLowScreen, StallButton, StallFrame, StallGoal, StallHeading } from "./stall-frame.tsx";
-import { isSaidAtOnce, type StallPlan } from "./stall-plan.ts";
+import { isSaidAtOnce, isTriedFromMemory, type StallPlan } from "./stall-plan.ts";
 import { countOf, turnOf } from "./stall-run.ts";
 import type { StallPageProps } from "./stall-talk.tsx";
 
 /**
  * The move of the Learner: under what the seller has just said stands what they want, and they find their phrase
- * for it, or decide between phrases that all fit. From the second talk on they say it from memory before the phrases show. A wrong one says what it
- * means and leaves the others open.
+ * for it, or decide between phrases that all fit. What they have said here before they say from memory before the phrases show.
+ * A wrong one says what it means and leaves the others open.
  */
 export function FindPage({
   plan,
@@ -42,7 +42,8 @@ export function FindPage({
     autoPlay: wrong !== undefined,
   });
   /** Nobody can decide between words that they don't understand. */
-  const showsMeaning = (id: string) => (plan.isFirst && isDecision) || !plan.known.has(id);
+  const needsMeanings = isDecision && !isTriedFromMemory(plan, turn);
+  const showsMeaning = (id: string) => needsMeanings || !plan.known.has(id);
   const showsChoices = isHeard && !run.isFromMemory;
   const [isShown, setIsShown] = useState(false);
   const goOn = () => {

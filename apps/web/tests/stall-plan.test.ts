@@ -281,7 +281,8 @@ describe("the talk", () => {
   });
 
   test("a later talk begins at the stall, and each line is said from memory first", () => {
-    const later = plan({ last, met: new Set(Object.values(stallChat)) });
+    const said = [...drinks.map(({ card }) => card.id), ...Object.values(stallChat)];
+    const later = plan({ last: { ...last, said } });
     const run = startStall(later);
     expect([run.page, run.isFromMemory]).toEqual(["find", true]);
     const open = stallRun(later, run, { type: "showed-choices" });
@@ -293,15 +294,29 @@ describe("the talk", () => {
     expect(next).toMatchObject({ step: "chat", isFromMemory: true });
   });
 
-  test("asks from memory only for a line that the Learner has met or said here before", () => {
-    const { turns } = played({
-      last,
-      met: new Set(["how-much"]),
-      wish: "takeaway",
-      offer: "yes-please",
-    });
-    const tried = turns.filter(({ run }) => run.isFromMemory).map(({ run }) => run.step);
-    expect(tried).toEqual(["order", "price"]);
+  test.each([
+    { said: ["dish: thai-iced-tea", "how-much"], tried: ["price"] },
+    { said: ["how-much", "can-i-pay-by-card", "thank-you"], tried: ["price", "thanks"] },
+    { said: [...drinks.map(({ card }) => card.id), "how-much"], tried: ["order", "price"] },
+    { said: [], tried: [] },
+  ])("after $said only $tried are asked from memory, whatever else was met", ({ said, tried }) => {
+    const { turns } = played({ last: { ...last, said } });
+    const asked = turns.filter(({ run }) => run.isFromMemory).map(({ run }) => run.step);
+    expect(asked).toEqual(tried);
+  });
+
+  test("no talk asks from memory for a line that the Learner has not said at the stall", () => {
+    assert(
+      property(talks, subarray([...everything]), (setup, said) => {
+        const before = setup.last && { ...setup.last, said };
+        const asked = played({ ...setup, last: before }).turns.filter(
+          ({ run }) => run.isFromMemory,
+        );
+        const ids = asked.flatMap(({ turn }) => turn.ways.map((way) => way.own.id));
+        expect(ids.filter((id) => !said.includes(id))).toEqual([]);
+      }),
+      seeded,
+    );
   });
 
   test("nobody hears of sugar where the Learner decides how to pay or answers about a bag", () => {
@@ -334,7 +349,8 @@ describe("the talk", () => {
         turns.find(({ run }) => run.step === step)?.run ?? startStall(of);
       return ["price", "thanks"].map((step) => stallRun(of, at(step), { type: "recalled" }).page);
     };
-    expect(thanks(last)).toEqual(["find", "say"]);
+    expect(thanks({ ...last, said: ["thank-you", "how-much"] })).toEqual(["find", "say"]);
+    expect(thanks(last)).toEqual(["find", "find"]);
     expect(thanks(undefined)).toEqual(["find", "find"]);
   });
 
