@@ -79,7 +79,7 @@ test("New phrases leaves them for the rest of the day, and Back goes on where th
   await pressButton(wayOn());
   await page.getByRole("button", { name: "Next phrase" }).click();
   await expect.element(title()).toHaveTextContent(meaningOf(met[1]));
-  await page.getByRole("link", { name: "Back to Home" }).click();
+  await page.getByRole("link", { name: "Back to Learn" }).click();
   await pressButton(wayOn());
   await expect.element(title()).toHaveTextContent(meaningOf(met[1]));
   await expect.element(trail(2, 4)).toBeInTheDocument();
@@ -338,7 +338,7 @@ test("two old phrases are two strokes, and they stay one step until both are don
   await pressButton(wayOn());
   await expect.element(trail(1, 2)).toBeInTheDocument();
   await pressButton(page.getByRole("button", { name: "Next phrase" }));
-  await pressButton(page.getByRole("link", { name: "Back to Home" }));
+  await pressButton(page.getByRole("link", { name: "Back to Learn" }));
   await expect.poll(stepOfNow).toContain("Repeat 2 phrases");
 });
 
@@ -403,7 +403,7 @@ async function openSecondPart(width: number) {
 
 function expectBetweenButtons(element: Element) {
   const { left, right } = boxOf(element);
-  const back = boxOf(page.getByRole("link", { name: "Back to Home" }).element());
+  const back = boxOf(page.getByRole("link", { name: "Back to Learn" }).element());
   const finish = boxOf(page.getByRole("button", { name: "Finish" }).element());
   expect(left).toBeGreaterThanOrEqual(back.right);
   expect(right).toBeLessThanOrEqual(finish.left);

@@ -39,7 +39,7 @@ The server stores only the SHA-256 of the handoff ID, and a claim deletes the ro
 
 The rules are pure functions in [`@streetthai/progress`](../../packages/progress/index.ts). The route and the device call the same ones. Without an account all progress stays on the device.
 
-RxDB's replication protocol is not used. In it one side of a conflict wins, but progress made on two devices must be added together. Most of the progress is also not in RxDB: Home needs it before the database opens, so it is in `localStorage`.
+RxDB's replication protocol is not used. In it one side of a conflict wins, but progress made on two devices must be added together. Most of the progress is also not in RxDB: Learn needs it before the database opens, so it is in `localStorage`.
 
 | Kind | Rule when two devices differ |
 | :-- | :-- |

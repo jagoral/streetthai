@@ -169,7 +169,7 @@ describe("the way from Home to the page of its phrase, on a desktop", () => {
 
   test("the key Home leads to the same phrase, and the next visit goes on", async () => {
     const { router, address } = await hearAndOpen();
-    await page.getByRole("link", { name: "Home", exact: true }).click();
+    await page.getByRole("link", { name: "Learn", exact: true }).click();
     await expect.poll(address).toBe("/");
     await expect.element(heading("Not spicy, please")).toBeVisible();
     await router.navigate({ to: "/settings" });

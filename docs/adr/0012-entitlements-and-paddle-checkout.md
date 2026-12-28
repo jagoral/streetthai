@@ -125,5 +125,5 @@ Paddle reports a declined card as `checkout.payment.failed`, and its form says s
 
 - **No RevenueCat in Phase 1:** Neon Postgres alone holds **Entitlement** truth for the PWA; RevenueCat REST sync waits for the Phase 2 NitroUI mobile app.
 - **Legal pages promise only what works:** Terms, Refund and Privacy drop Google sign-in, in-app account deletion and the 24-month deletion email. Deletion is by email request, and a lawyer confirms that wording before live payments.
-- **No offline claim:** Home drops "Works offline" and the Paywall drops "offline practice", because the phone keeps only the **Audio Clips** it has loaded before ([ADR-0009](0009-ai-generated-content-and-preview-audio.md)). **Offline Allowance** still applies but is not advertised.
+- **No offline claim:** Learn drops "Works offline" and the Paywall drops "offline practice", because the phone keeps only the **Audio Clips** it has loaded before ([ADR-0009](0009-ai-generated-content-and-preview-audio.md)). **Offline Allowance** still applies but is not advertised.
 - **Deferred lifecycle controls:** Deleting an account inside the app and any dedicated EU C-234/25 withdrawal flow wait until after Gate 4.

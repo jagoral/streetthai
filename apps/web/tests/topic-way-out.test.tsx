@@ -41,7 +41,7 @@ test.each([
 ])("at %i x %i the finished message leads to Home, clear of the button", async (width, height) => {
   await page.viewport(width, height);
   const app = await finishTopic();
-  const home = page.getByRole("link", { name: "Go to Home" });
+  const home = page.getByRole("link", { name: "Go to Learn" });
   const foot = document.querySelector('[data-slot="screen-footer"] a');
   if (foot === null) throw new Error("the Topic has no button");
   await expect.poll(() => boxOf(foot).top - boxOf(home.element()).bottom).toBeGreaterThanOrEqual(0);

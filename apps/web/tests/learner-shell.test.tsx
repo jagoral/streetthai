@@ -8,7 +8,7 @@ import { loadFonts, rgb } from "./screen-checks.ts";
 import { holdAnimations } from "./stepped-motion.ts";
 
 const tabs = [
-  { name: "Home", path: "/" },
+  { name: "Learn", path: "/" },
   { name: "Phrases", path: "/phrases" },
   { name: "Food", path: "/food" },
   { name: "Settings", path: "/settings" },
@@ -50,7 +50,7 @@ test("the tab bar links Home, Phrases, Food and Settings and fills the current t
   const food = nav.getByRole("link", { name: "Food" });
   await expect.element(food).toHaveAttribute("aria-current", "page");
   await expectLensOver(food.element());
-  for (const name of ["Home", "Phrases", "Settings"]) {
+  for (const name of ["Learn", "Phrases", "Settings"]) {
     const link = nav.getByRole("link", { name });
     await expect.element(link).not.toHaveAttribute("aria-current");
     expectUnfilledTab(link.element());
@@ -61,7 +61,7 @@ test("tapping a tab navigates to its screen and moves the fill to that tab", asy
   const { router } = mountShell("/");
   const nav = page.getByRole("navigation", { name: "Main" });
   await expect
-    .element(nav.getByRole("link", { name: "Home" }))
+    .element(nav.getByRole("link", { name: "Learn" }))
     .toHaveAttribute("aria-current", "page");
 
   await nav.getByRole("link", { name: "Phrases" }).click();
@@ -71,9 +71,11 @@ test("tapping a tab navigates to its screen and moves the fill to that tab", asy
   await expect
     .element(nav.getByRole("link", { name: "Phrases" }))
     .toHaveAttribute("aria-current", "page");
-  await expect.element(nav.getByRole("link", { name: "Home" })).not.toHaveAttribute("aria-current");
+  await expect
+    .element(nav.getByRole("link", { name: "Learn" }))
+    .not.toHaveAttribute("aria-current");
   await expectLensOver(nav.getByRole("link", { name: "Phrases" }).element());
-  expectUnfilledTab(nav.getByRole("link", { name: "Home" }).element());
+  expectUnfilledTab(nav.getByRole("link", { name: "Learn" }).element());
 });
 
 test("a tap on a tab starts its icon at once, while the lens lifts and travels there", async () => {
@@ -137,10 +139,10 @@ test("a tap on the open tab starts its act again, and a tab opened without a tap
   await expect.element(nav).toBeVisible();
   await holdAnimations();
 
-  await nav.getByRole("link", { name: "Home" }).click();
+  await nav.getByRole("link", { name: "Learn" }).click();
   await expect.poll(actingIcon).not.toBeNull();
   const first = actingIcon();
-  await nav.getByRole("link", { name: "Home" }).click();
+  await nav.getByRole("link", { name: "Learn" }).click();
   await expect.poll(() => actingIcon() !== null && actingIcon() !== first).toBe(true);
   for (const animation of nav.element().getAnimations({ subtree: true })) animation.finish();
   await expect.poll(actingIcon).toBeNull();
@@ -156,15 +158,15 @@ test("tapping away and back before the first frame keeps the lens on the current
   const nav = page.getByRole("navigation", { name: "Main" });
   await expect.element(nav).toBeVisible();
 
-  for (const name of ["Settings", "Home"]) {
+  for (const name of ["Settings", "Learn"]) {
     const link = nav.getByRole("link", { name }).element();
     if (link instanceof HTMLElement) link.click();
   }
 
   await expect.poll(() => router.state.location.pathname).toBe("/");
-  await expectLensOver(nav.getByRole("link", { name: "Home" }).element());
+  await expectLensOver(nav.getByRole("link", { name: "Learn" }).element());
   await expect.poll(() => lensElement().getAnimations({ subtree: true }).length).toBe(0);
-  await expectLensOver(nav.getByRole("link", { name: "Home" }).element());
+  await expectLensOver(nav.getByRole("link", { name: "Learn" }).element());
 });
 
 test.each([
@@ -254,7 +256,7 @@ test("from 1024px the rail replaces the tab bar, fills the current tab and plays
   const pill = rgb(designTokens.light.color.tabPill);
   await expect.poll(() => pillColor(food.element())).toBe(pill);
   await expect
-    .poll(() => pillColor(nav.getByRole("link", { name: "Home" }).element()))
+    .poll(() => pillColor(nav.getByRole("link", { name: "Learn" }).element()))
     .toBe("rgba(0, 0, 0, 0)");
   await expect
     .poll(() => new Set(played))

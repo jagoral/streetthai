@@ -52,6 +52,20 @@ _Avoid_: free week, test period, no-card trial
 The 7 days after a paid month during which an offline device retains paid **Entitlement** before requiring online revalidation. A **Free Trial** has none.
 _Avoid_: buffer, cache window, offline grace
 
+## Places in the App
+
+**Learn**:
+The first tab. It holds the **Steps of Today** and leads the **Learner** through them, and teaches nothing outside them.
+_Avoid_: Home, dashboard, lesson tab
+
+**Steps of Today**:
+What the **Learner** does on one day, in this order: some phrases from earlier days, the new phrases of one **Scene**, and more phrases from earlier days. They stand under the heading "Today", and the day ends when all are done.
+_Avoid_: plan, goals, tasks, streak, lesson
+
+**Phrases**:
+The tab where the **Learner** looks something up: the **Topics**, the **Word Sets**, the prices, the answers and the phrases of the **Memory Bank**.
+_Avoid_: library, catalog, courses
+
 ## Curated Content & Safety
 
 **Topic**:

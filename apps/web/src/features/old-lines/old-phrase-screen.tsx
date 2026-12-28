@@ -8,6 +8,7 @@ import type { Clock } from "../../billing/clock.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { KeyCaption } from "../../components/key-caption.tsx";
+import { learnName } from "../../components/learn-name.ts";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
@@ -223,7 +224,7 @@ function Header({ old, voices, after, onEnd, isHeard = false }: HeaderProps) {
   const isLong = isLongTrail(phrases);
   return (
     <>
-      <Link to="/" aria-label="Back to Home" className={iconButtonClassName}>
+      <Link to="/" aria-label={`Back to ${learnName}`} className={iconButtonClassName}>
         <Chevron direction="back" className="size-5.5" />
       </Link>
       <div className="@container flex min-w-0 flex-1 justify-center">

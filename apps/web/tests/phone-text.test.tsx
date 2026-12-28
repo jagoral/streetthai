@@ -66,7 +66,7 @@ test.each([360, 320])("at %spx and 130% the tab bar still names every tab", asyn
   growText(1.3);
   await mountApp("/food", { content: todaysCatalog });
   const bar = page.getByRole("navigation", { name: "Main" });
-  for (const name of ["Home", "Phrases", "Food", "Settings"]) {
+  for (const name of ["Learn", "Phrases", "Food", "Settings"]) {
     const words = bar.getByRole("link", { name }).getByText(name).element();
     expect(boxOf(words).width).toBeGreaterThan(20);
     expect(words.scrollWidth).toBeLessThanOrEqual(words.clientWidth);
