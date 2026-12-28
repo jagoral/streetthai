@@ -1,15 +1,12 @@
-import type { StreetThaiDb } from "@streetthai/db";
 import { Navigate } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, useId, useRef, type RefObject } from "react";
-import type { BillingApiClient } from "../../billing/api-client.ts";
-import type { Clock } from "../../billing/clock.ts";
+import { lazy, Suspense, useEffect, useId, useRef, type ReactNode, type RefObject } from "react";
 import { refreshEntitlementFromServer } from "../../billing/entitlement-sync.ts";
 import type { LearnerSession } from "../../billing/session-store.ts";
 import { useLearnerSession } from "../../billing/use-entitlement.ts";
 import { useStreetThaiDb } from "../../db/use-street-thai-db.ts";
 import { supportEmail } from "../../legal/refund.ts";
 import { cn } from "../../lib/utils.ts";
-import { accountKeeps, desktopSignInCopy, sharedAccountCopy } from "../account/sign-in-copy.ts";
+import { accountCopy, desktopSignInCopy } from "../account/sign-in-copy.ts";
 import { SignInDialog } from "../account/sign-in-dialog.tsx";
 import {
   EmailField,
@@ -18,9 +15,9 @@ import {
   signInButtonClassName,
 } from "../account/sign-in-parts.tsx";
 import type { SignIn } from "../account/use-sign-in.ts";
-import { browserToLeave, useSignOut } from "./account-screen.tsx";
-import type { LeftProgress } from "./left-progress.ts";
-import type { UnclaimedOffer } from "./unclaimed-rows.tsx";
+import { useSignOut } from "./account-screen.tsx";
+import type { SettingsProgress } from "./left-progress.ts";
+import type { UnclaimedOffer } from "./unclaimed-row.tsx";
 import { SettingsDesktop, type SettingsListProps } from "./settings-desktop.tsx";
 import {
   ExternalCard,
@@ -31,17 +28,26 @@ import {
   settingsLabelClassName,
   settingsTextClassName,
 } from "./settings-stage.tsx";
+import { signedInDetail, useProgressHere } from "./use-progress-here.ts";
 
 export interface AccountStageProps extends SettingsListProps {
   /** Signing in, on the same place while nobody is signed in. Without it the page goes to Settings. */
   signIn?: SignIn;
-  leftProgress?: LeftProgress | undefined;
+  leftProgress?: SettingsProgress | undefined;
   unclaimed?: UnclaimedOffer | undefined;
+  /** Whether this device cannot read the saved phrases, so that nothing reaches the account. */
+  cannotReadSaved?: boolean;
 }
 
 /** The account on a desktop. */
 export function AccountStage(props: AccountStageProps) {
-  const { signIn: _, leftProgress: _left, unclaimed: _unclaimed, ...list } = props;
+  const {
+    signIn: _,
+    leftProgress: _left,
+    unclaimed: _unclaimed,
+    cannotReadSaved: _cannotReadSaved,
+    ...list
+  } = props;
   return (
     <SettingsDesktop open="account" {...list}>
       <Account {...props} />
@@ -56,10 +62,14 @@ function Account({
   signIn,
   leftProgress,
   unclaimed,
+  cannotReadSaved = false,
 }: AccountStageProps) {
   const { db } = useStreetThaiDb(connection);
   const session = useLearnerSession(billingApi.session);
+  const leaving = useSignOut(billingApi, db, clock);
   const title = useRef<HTMLHeadingElement>(null);
+  const emailField = useRef<HTMLInputElement>(null);
+  const here = useProgressHere(leftProgress, session?.token);
   const isSignedIn = session !== null;
   const wasSignedIn = useRef(isSignedIn);
 
@@ -73,74 +83,74 @@ function Account({
     if (document.activeElement === document.body) title.current?.focus({ preventScroll: true });
   }, [isSignedIn]);
 
+  const alsoHere = (
+    <Suspense fallback={null}>
+      <AlsoHere
+        key={session?.token}
+        isSignedIn={isSignedIn}
+        left={leftProgress}
+        unclaimed={unclaimed}
+        others={here.others}
+        ofNobody={here.ofNobody}
+        device="device"
+        onSignIn={() => emailField.current}
+        className="mt-6 -ml-3 max-w-190"
+      />
+    </Suspense>
+  );
   if (session !== null) {
     return (
-      <>
-        <SignedIn title={title} session={session} billingApi={billingApi} db={db} clock={clock} />
-        {unclaimed !== undefined && (
-          <Suspense fallback={null}>
-            <UnclaimedRows offer={unclaimed} device="device" className="mt-6 -ml-3 max-w-190" />
-          </Suspense>
-        )}
-      </>
+      <SignedIn
+        title={title}
+        session={session}
+        detail={signedInDetail(here)}
+        leaving={leaving}
+        cannotReadSaved={cannotReadSaved}
+      >
+        {alsoHere}
+      </SignedIn>
     );
   }
+  if (leaving.isLoadingAnew) return null;
   if (signIn === undefined) return <Navigate to="/settings" replace />;
   return (
     <>
-      <SigningIn title={title} signIn={signIn} />
-      {leftProgress?.isThere() === true && (
-        <Suspense fallback={null}>
-          <RemoveProgressRow
-            leftProgress={leftProgress}
-            device="device"
-            className="mt-9 -ml-3 max-w-190"
-          />
-        </Suspense>
-      )}
+      <SigningIn title={title} email={emailField} signIn={signIn} />
+      {alsoHere}
     </>
   );
 }
 
-const RemoveProgressRow = lazy(async () => ({
-  default: (await import("./remove-progress.tsx")).RemoveProgressRow,
-}));
-
-const UnclaimedRows = lazy(async () => ({
-  default: (await import("./unclaimed-rows.tsx")).UnclaimedRows,
-}));
+const AlsoHere = lazy(async () => ({ default: (await import("./also-here.tsx")).AlsoHere }));
 
 interface SignedInProps {
   title: RefObject<HTMLHeadingElement | null>;
   session: LearnerSession;
-  billingApi: BillingApiClient;
-  db: StreetThaiDb;
-  clock: Clock;
+  /** Whether everything of theirs is in the account. */
+  detail: string;
+  leaving: ReturnType<typeof useSignOut>;
+  cannotReadSaved: boolean;
+  /** Stands before the rights, where it is seen without a scroll. */
+  children: ReactNode;
 }
 
-function SignedIn({ title, session, billingApi, db, clock }: SignedInProps) {
+function SignedIn({ title, session, detail, leaving, cannotReadSaved, children }: SignedInProps) {
   const signOutNoteId = useId();
-  const leaving = useSignOut(billingApi, db, clock);
-  const isShared = browserToLeave(billingApi) !== undefined;
   return (
     <>
       <SettingsTitle title={title}>{session.email}</SettingsTitle>
-      <p className={cn(settingsTextClassName, "pt-1.5 text-muted-foreground")}>
-        Signed in with email
-      </p>
+      <p className={cn(settingsTextClassName, "pt-1.5 text-muted-foreground")}>{detail}</p>
       <p className={cn(settingsTextClassName, "pt-5 snug:pt-6 roomy:pt-7 grand:pt-8")}>
-        {isShared ? sharedAccountCopy.device.keeps : accountKeeps.device}
+        {cannotReadSaved ? accountCopy.device.cannotRead : accountCopy.device.keeps}
       </p>
-      {isShared && (
-        <p id={signOutNoteId} className={cn(settingsTextClassName, "pt-3")}>
-          {sharedAccountCopy.device.signOut}
-        </p>
-      )}
+      <p id={signOutNoteId} className={cn(settingsTextClassName, "pt-3")}>
+        {accountCopy.device.signOut}
+      </p>
       <button
         type="button"
         onClick={leaving.leave}
         aria-busy={leaving.isLeaving}
-        aria-describedby={isShared ? signOutNoteId : undefined}
+        aria-describedby={signOutNoteId}
         className={cn(
           settingsButtonClassName,
           "mt-6 h-13 self-start bg-secondary text-ui-lead text-secondary-foreground roomy:mt-7 grand:mt-8",
@@ -153,10 +163,11 @@ function SignedIn({ title, session, billingApi, db, clock }: SignedInProps) {
           {leaving.problem}
         </p>
       )}
+      {children}
       <h3
         className={cn(
           settingsLabelClassName,
-          "pt-10 pb-2.5 font-medium text-muted-foreground snug:pt-11 roomy:pt-13 grand:pt-15 [@media(height<43.75rem)]:pt-6",
+          "pt-10 pb-2.5 font-medium text-muted-foreground snug:pt-11 roomy:pt-13 grand:pt-15 [@media(height<49rem)]:pt-5",
         )}
       >
         Your rights
@@ -173,23 +184,26 @@ function SignedIn({ title, session, billingApi, db, clock }: SignedInProps) {
           detail={`Email ${supportEmail}`}
         />
       </WaysOn>
-      {isShared && (
-        <p className={cn(settingsLabelClassName, "max-w-190 pt-4 text-muted-foreground")}>
-          {sharedAccountCopy.device.deletion}
-        </p>
-      )}
+      <p
+        className={cn(
+          settingsLabelClassName,
+          "max-w-190 pt-4 text-muted-foreground [@media(height<49rem)]:pt-2",
+        )}
+      >
+        {accountCopy.device.deletion}
+      </p>
     </>
   );
 }
 
 interface SigningInProps {
   title: RefObject<HTMLHeadingElement | null>;
+  email: RefObject<HTMLInputElement | null>;
   signIn: SignIn;
 }
 
 /** The email on the stage. The code is asked for in a dialog over it. */
-function SigningIn({ title, signIn }: SigningInProps) {
-  const email = useRef<HTMLInputElement>(null);
+function SigningIn({ title, email, signIn }: SigningInProps) {
   const errorId = useId();
   const { title: heading, description } = desktopSignInCopy.settings;
 

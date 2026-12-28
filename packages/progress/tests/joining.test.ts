@@ -18,6 +18,7 @@ import {
   acceptedDays,
   acceptedOffer,
   acceptedPhrases,
+  areaWithMoves,
   byLastOpening,
   countMetDays,
   daysBefore,
@@ -28,6 +29,7 @@ import {
   joinSaves,
   markShown,
   maxKeptDays,
+  movesIn,
   openPhrase,
   receiveSaves,
   settleSaves,
@@ -92,18 +94,20 @@ const saves: Arbitrary<readonly AccountSave[]> = dictionary(
   })),
 );
 
-/** What three areas chose for two days, each in one of two tabs. */
+/** What three areas chose for two days, each in one of two tabs: with and without old phrases, and with an end that had moved. */
 const offer: Arbitrary<DayOffer> = record({
   area: constantFrom("a", "b", "c"),
   day: constantFrom(dayOf(1), dayOf(2)),
   passed: subarray(["hello", "thanks", "water"]),
   tab: constantFrom("1", "2"),
-}).map(({ area, day: chosenOn, passed, tab }) => ({
-  area,
+  moves: constantFrom(0, 1, 2),
+  isEmpty: boolean(),
+}).map(({ area, day: chosenOn, passed, tab, moves, isEmpty }) => ({
+  area: areaWithMoves(area, moves),
   day: chosenOn,
   passed,
-  lines: [`line-${area}-${chosenOn}-${tab}`],
-  until: `until-${area}-${chosenOn}-${tab}`,
+  lines: isEmpty ? [] : [`line-${area}-${chosenOn}-${tab}`],
+  until: `until-${area}-${chosenOn}-${tab}-${moves}`,
 }));
 
 describe("joining is adding: order and repeats change nothing", () => {
@@ -211,6 +215,30 @@ describe("the old phrases of a day", () => {
       sampled,
     );
   });
+});
+
+test("on one day old phrases win over none, and then the end that has moved more often", () => {
+  const chosen = { day: dayOf(1), passed: [] };
+  const empty = { ...chosen, area: areaWithMoves("a", 3), lines: [], until: "a" };
+  const old = { ...chosen, area: "b", lines: ["hello"], until: "a" };
+  const moved = { ...old, area: areaWithMoves("c", 1), until: "z" };
+  const movedAgain = { ...old, area: areaWithMoves("d", 12), until: "y" };
+  for (const [first, second] of [
+    [old, empty],
+    [moved, old],
+    [movedAgain, moved],
+  ] as const) {
+    expect(joinOffers(first, second)).toEqual(first);
+    expect(joinOffers(second, first)).toEqual(first);
+  }
+});
+
+test("the name of an area tells its moves, and fits into an entry", () => {
+  const area = "5f1cbb27-8a55-4a0e-9d3b-0e2f7c1a9b10";
+  expect(areaWithMoves(area, 0)).toBe(area);
+  for (const moves of [0, 1, 40, 99]) expect(movesIn(areaWithMoves(area, moves))).toBe(moves);
+  expect(movesIn(areaWithMoves(area, 500))).toBe(99);
+  expect(areaWithMoves(area, 500)).toHaveLength(40);
 });
 
 test("an offer from a wrong clock never wins over a real one", () => {

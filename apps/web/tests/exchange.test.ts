@@ -72,6 +72,17 @@ test("a session that the server no longer knows ends here, but not one that bega
   });
 });
 
+test("the last exchange before a sign-out leaves an ended session to the sign-out", async () => {
+  await withDevices(async (phone) => {
+    phone.places.open({ id: "hello" });
+    const tab = tabOf(phone, fakeLocks(), async () => ({ kind: "ended" }));
+    const before = tab.session.read();
+    expect(before).not.toBeNull();
+    expect(await tab.exchange({ onlyIfWaiting: true, isGoodbye: true })).toBe("ended");
+    expect(tab.session.read()).toEqual(before);
+  });
+});
+
 test("a whole read asks for everything once, and more than one request goes when more waits", async () => {
   await withDevices(async (phone, _, server) => {
     const tab = tabOf(phone, fakeLocks(), new Line(server).from());

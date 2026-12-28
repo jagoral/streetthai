@@ -6,7 +6,7 @@ export interface RuleProof {
 }
 
 /** Constants of a model that differ from its `.cfg`, by name. */
-export type Bounds = Readonly<Record<string, number>>;
+export type Bounds = Readonly<Record<string, number | string>>;
 
 /** One model: the bounds within which it must hold, and one proof for each of its rules. */
 export interface ModelProofs {
@@ -48,22 +48,59 @@ export const modelProofs: Readonly<Record<string, ModelProofs>> = {
     ],
   },
   AccountAreas: {
-    holdsWithin: [{}, { MAX_FACTS: 1, MAX_SIGN_INS: 3 }],
-    holdsWidely: [{ MAX_SIGN_INS: 3, MAX_REMOVALS: 0 }],
-    reaches: ["NeverBothServed"],
+    holdsWithin: [
+      {},
+      { MAX_FACTS: 1, MAX_SIGN_INS: 3 },
+      { MAX_OLD_WRITES: 1, MAX_LOST_KEYS: 0, MAX_CRASHES: 0 },
+      { OLD_RELEASE: 1, MAX_LOST_KEYS: 0, MAX_CRASHES: 0 },
+    ],
+    holdsWidely: ["{}", "{1}", "{2}", "{1, 2}"].map((GUEST_LEARNS) => ({
+      MAX_SIGN_INS: 3,
+      MAX_REMOVALS: 0,
+      GUEST_LEARNS,
+    })),
+    reaches: ["NeverBothServed", "NeverJoinsAfterYes"],
     rules: [
       { rule: "each area has its own names", breaks: "OnlyTheirOwn" },
       { rule: "the owner is written before the session", breaks: "OnlyTheirOwn" },
       { rule: "signing in reads the owner again under the lock", breaks: "OnlyTheirOwn" },
-      { rule: "what nobody claimed is joined only after a yes", breaks: "OnlyTheirOwn" },
       { rule: "signing out opens an empty area", breaks: "StartsEmpty" },
-      { rule: "storage that was lost in part is asked about", breaks: "OnlyTheirOwn" },
       { rule: "a tab that stayed open during a loss writes nothing", breaks: "OnlyTheirOwn" },
       { rule: "after a loss the databases of later areas are looked for", breaks: "NothingIsLost" },
       { rule: "an area is deleted only when all of it was sent", breaks: "NothingIsLost" },
       { rule: "an area is deleted only when no tab holds it", breaks: "NothingIsLost" },
       { rule: "only an area with an owner can be removed", breaks: "OnlyTheirOwnIsGivenUp" },
       { rule: "a removed area is never opened again", breaks: "NothingIsLost" },
+      {
+        rule: "what was learned while nobody was signed in is asked about",
+        breaks: "OnlyTheirOwn",
+      },
+      {
+        rule: "what may be of somebody is offered to nobody else",
+        breaks: "OnlyTheirOwnIsOffered",
+        bounds: { MAX_OLD_WRITES: 1, MAX_LOST_KEYS: 0, MAX_CRASHES: 0 },
+      },
+      {
+        rule: "an answer counts only while the sign-in that asked lasts",
+        breaks: "OnlyTheirOwnIsOffered",
+      },
+      {
+        rule: "an area that was left after a session had ended is looked into",
+        breaks: "AllGetsHome",
+      },
+      {
+        rule: "what the owner had learned is noted when their session ends",
+        breaks: "OnlyTheirOwnIsOffered",
+      },
+      {
+        rule: "an area of which something could not be noted is offered only to its owner",
+        breaks: "OnlyTheirOwnIsOffered",
+        bounds: { OLD_RELEASE: 1, MAX_LOST_KEYS: 0, MAX_CRASHES: 0 },
+      },
+      {
+        rule: "what an account has learned is hidden once its session has ended",
+        breaks: "HiddenWithoutSignIn",
+      },
     ],
   },
   PassMonthly: {
@@ -91,6 +128,19 @@ export const modelProofs: Readonly<Record<string, ModelProofs>> = {
     ],
   },
 };
+
+/**
+ * Which checks belong to the part that `--part 2/4` names. It counts on over all lists that it is given, so that each check
+ * is in exactly one part. Without `--part` that is all of them.
+ */
+export function partOf(args: readonly string[]): <T>(checks: readonly T[]) => readonly T[] {
+  const at = args.indexOf("--part");
+  const [, part, parts] = /^(\d+)\/(\d+)$/.exec(at < 0 ? "1/1" : (args[at + 1] ?? "")) ?? [];
+  const [own, all] = [Number(part), Number(parts)];
+  if (!(own >= 1 && own <= all)) throw new RuleProofError("--part needs a number such as 2/4.");
+  let count = 0;
+  return (checks) => checks.filter(() => count++ % all === own - 1);
+}
 
 /** The rules that a model names in its set `Rules`. */
 export function rulesIn(spec: string): readonly string[] {

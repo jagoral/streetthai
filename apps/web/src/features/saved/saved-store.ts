@@ -3,6 +3,7 @@ import type { Clock } from "../../billing/clock.ts";
 import { DbCodeMissingError, type DbConnection } from "../../db/use-street-thai-db.ts";
 import type { InTurn } from "../../lib/in-turn.ts";
 import { createSavedNotes, type NoteStorage, type SavedNote } from "./saved-notes.ts";
+import type { SavedPlace } from "./saved-words.ts";
 import { createSavedVisit, type SavedVisit } from "./saved-visit.ts";
 
 export interface SavedStoreOptions {
@@ -12,6 +13,8 @@ export interface SavedStoreOptions {
   readonly openStorage: () => NoteStorage;
   /** Lets one tab after another carry out the notes. */
   readonly inTurn: InTurn;
+  /** Where the saves live now. Without it that is this device. */
+  readonly place?: () => SavedPlace;
 }
 
 /** The Memory Bank as the screens show it. */
@@ -45,6 +48,8 @@ export interface SavedStore {
   remove(phrases: readonly SavedPhrase[], tell?: TellRefusal): Promise<boolean>;
   /** What the open phrase remembers about Save until another one opens. */
   readonly visit: SavedVisit;
+  /** Where the saves live. A sign-in on another page can change it. */
+  readonly place: () => SavedPlace;
 }
 
 /** Tells the Learner that the device refused a tap. Answers whether they have seen it, once they have. */
@@ -177,6 +182,7 @@ export function createSavedStore(options: SavedStoreOptions): SavedStore {
 
   return {
     visit: createSavedVisit(),
+    place: options.place ?? (() => "onDevice"),
     read: () => view,
     subscribe(listener) {
       listeners.add(listener);

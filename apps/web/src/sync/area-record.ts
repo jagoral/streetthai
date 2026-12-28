@@ -1,4 +1,4 @@
-import type { MemoryBank } from "@streetthai/db";
+import type { MemoryBank, SavedDocument } from "@streetthai/db";
 import {
   markSavesShown,
   newDeviceRecord,
@@ -18,7 +18,8 @@ import type { SettingStorage } from "../audio/click-sounds-setting.ts";
 import { createSavedNotes, type NoteStorage } from "../features/saved/saved-notes.ts";
 import { settle } from "../features/saved/saved-store.ts";
 import type { InTurn } from "../lib/in-turn.ts";
-import { readFacts, writeStores } from "./area-stores.ts";
+import { openedIn, readFacts, writeStores } from "./area-stores.ts";
+import { underTodaysIds } from "./todays-ids.ts";
 
 export interface AreaRecordOptions {
   readonly openStorage: () => SettingStorage & NoteStorage;
@@ -38,15 +39,31 @@ export type SyncedBank = Pick<MemoryBank, "documents" | "change" | "remove" | "r
  * "Progress follows the account", has the order of the steps, and `specs/tla/SavedSync.tla` is the model.
  */
 export interface AreaRecord {
-  /** Notes what is new in the area, and answers what to send. */
-  note(): Promise<ProgressRequest>;
+  /**
+   * Notes what is new in the area, and answers what to send. `mayNote` is asked in the moment of the writing: when it
+   * says no, nothing is noted, and it rejects with `AreaLeftError`. `whenNoted` is called in the same moment, so that
+   * nothing can be learned in between.
+   */
+  note(mayNote?: () => boolean, whenNoted?: () => void): Promise<ProgressRequest>;
+  /** The same without writing it down: the record as it was kept, with the ids of today, and as it would be now. */
+  look(): Promise<LookedAt>;
   /** Joins the answer to a request of `note`, and shows it in the area. Answers the record as it is now. */
-  receive(sent: ProgressRequest, answer: DeviceAnswer): Promise<DeviceRecord>;
+  receive(
+    sent: ProgressRequest,
+    answer: DeviceAnswer,
+    mayNote?: () => boolean,
+  ): Promise<DeviceRecord>;
   /**
    * Notes what another area knows as learned in this one, and shows it here. It waits to be sent. A choice that was
    * made here stays.
    */
-  take(other: Pick<DeviceRecord, "entries">): Promise<DeviceRecord>;
+  take(other: Pick<DeviceRecord, "entries">, mayNote?: () => boolean): Promise<DeviceRecord>;
+}
+
+export interface LookedAt {
+  /** `undefined` when nothing was ever noted here. */
+  readonly kept: DeviceRecord | undefined;
+  readonly now: DeviceRecord;
 }
 
 /**
@@ -57,6 +74,11 @@ export function onlyInTurn(name: string, openLocks = () => navigator.locks): InT
   return async (work) => {
     await openLocks().request(name, work);
   };
+}
+
+/** Whoever began the work is no longer signed in here, so nothing was noted for them. */
+export class AreaLeftError extends Error {
+  override readonly name = "AreaLeftError";
 }
 
 /** Holds the record of the area. */
@@ -70,25 +92,37 @@ export function createAreaRecord(options: AreaRecordOptions): AreaRecord {
     openStorage().setItem(recordKey, writeDeviceRecord(record));
   }
 
-  /** Everything after the Memory Bank was read happens in one go, so that no tap changes a store in between. */
-  async function noted(memoryBank: SyncedBank) {
-    const waiting = notes.left();
-    await settle(memoryBank, waiting);
-    notes.drop(waiting);
-    const bank = await memoryBank.documents();
+  /** Reads the Memory Bank, and again when somebody has tapped Save meanwhile. What follows must happen in one go, without an `await`: nothing may change a store then. */
+  async function bankOf(memoryBank: SyncedBank): Promise<readonly SavedDocument[]> {
+    let documents: readonly SavedDocument[] = [];
+    do {
+      const waiting = notes.left();
+      await settle(memoryBank, waiting);
+      notes.drop(waiting);
+      documents = await memoryBank.documents();
+    } while (notes.left().length > 0);
+    return documents;
+  }
+
+  function notedWith(bank: readonly SavedDocument[], known?: DeviceRecord) {
     const storage = openStorage();
     const day = today();
-    const kept = parseDeviceRecord(storage.getItem(recordKey)) ?? newDeviceRecord(newId());
+    const kept = known ?? parseDeviceRecord(storage.getItem(recordKey)) ?? newDeviceRecord(newId());
     const withSaves = noteSaves(kept, bank, newId, day);
-    return { bank, storage, day, record: noteFacts(withSaves, readFacts(storage, kept, day), day) };
+    return { storage, day, record: noteFacts(withSaves, readFacts(storage, kept, day), day) };
   }
 
   /** Joins something with the area as it is now, and shows the result in it. */
-  async function joined(join: (record: DeviceRecord, day: string) => DeviceRecord) {
+  async function joined(
+    join: (record: DeviceRecord, day: string) => DeviceRecord,
+    mayNote = always,
+  ): Promise<DeviceRecord> {
     const memoryBank = await options.openMemoryBank();
     let shown: DeviceRecord | undefined;
     await inTurn(async () => {
-      const { bank, storage, day, record } = await noted(memoryBank);
+      const bank = await bankOf(memoryBank);
+      if (!mayNote()) throw new AreaLeftError();
+      const { storage, day, record } = notedWith(bank);
       const next = join(record, day);
       writeStores(storage, next, day);
       keep(next);
@@ -101,25 +135,44 @@ export function createAreaRecord(options: AreaRecordOptions): AreaRecord {
   }
 
   return {
-    async note() {
+    async note(mayNote = always, whenNoted = () => {}) {
       const memoryBank = await options.openMemoryBank();
       let request: ProgressRequest | undefined;
       await inTurn(async () => {
-        const { record } = await noted(memoryBank);
+        const bank = await bankOf(memoryBank);
+        if (!mayNote()) throw new AreaLeftError();
+        const { record } = notedWith(bank);
         keep(record);
+        whenNoted();
         request = nextRequest(record);
       });
       if (request === undefined) throw new RangeError("the turn ended before the area was noted");
       return request;
     },
-    receive: ({ entries }, answer) =>
-      joined((record, day) => receiveAnswer(record, entries, answer, day)),
-    take: (other) =>
+    async look() {
+      const memoryBank = await options.openMemoryBank();
+      let looked: LookedAt | undefined;
+      await inTurn(async () => {
+        const bank = await bankOf(memoryBank);
+        const known = parseDeviceRecord(openStorage().getItem(recordKey));
+        const kept = known && underTodaysIds(known, openedIn(openStorage()), today());
+        const { record } = notedWith(bank, kept);
+        looked = { kept, now: record };
+      });
+      if (looked === undefined)
+        throw new RangeError("the turn ended before the area was looked at");
+      return looked;
+    },
+    receive: ({ entries }, answer, mayNote) =>
+      joined((record, day) => receiveAnswer(record, entries, answer, day), mayNote),
+    take: (other, mayNote) =>
       joined((record, day) => {
         const facts = [...other.entries].flatMap(([name, entry]): readonly DeviceFact[] =>
           entry.kind === "choice" && record.entries.has(name) ? [] : [entry],
         );
         return noteFacts(record, facts, day);
-      }),
+      }, mayNote),
   };
 }
+
+const always = () => true;

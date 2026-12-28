@@ -7,6 +7,7 @@ import { AccountStage } from "../src/features/settings/account-stage.tsx";
 import { areaKey, createArea, ownerKey } from "../src/lib/area.ts";
 import type { SharedBrowser } from "../src/lib/area-owners.ts";
 import { holdPayment, isPaying } from "../src/lib/payment-hold.ts";
+import { forgetSignOut, readSignOut } from "../src/lib/signed-out.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import { onlyInTurn } from "../src/sync/area-record.ts";
 import { mountPaths, useRidePage } from "./ball-ride-harness.tsx";
@@ -40,34 +41,31 @@ afterEach(async () => {
   for (const connection of connections.splice(0)) await (await connection.open()).db.close();
   await clearTestDatabases(dbName);
   localStorage.clear();
+  forgetSignOut();
 });
 
 test.each([
-  ["a phone", [390, 844], "phone"],
-  ["a narrow phone", [320, 640], "phone"],
-  ["a laptop", [1280, 800], "device"],
-] as const)(
-  "on %s the account page says what a sign-out and a deletion leave",
-  async (_, size, device) => {
-    await openAccount(size, true);
-    const signOut = page.getByRole("button", { name: "Sign out" });
-    await expect
-      .element(signOut)
-      .toHaveAccessibleDescription(
-        `After you sign out, the app starts empty on this ${device}. Your phrases and your progress come back when you sign in again. You enter your name, your country and your food choices again.`,
-      );
-    const words = document.body.textContent;
-    expect(words).toContain(
-      `To remove it, open Settings there and choose “Remove progress from this ${device}”. If you do not see it there, delete the website data of StreetThai in the browser.`,
+  ["a phone", [390, 844]],
+  ["a narrow phone", [320, 640]],
+  ["a laptop", [1280, 800]],
+] as const)("on %s the account page says what a sign-out and a deletion leave", async (_, size) => {
+  await openAccount(size, true);
+  const signOut = page.getByRole("button", { name: "Sign out" });
+  await expect
+    .element(signOut)
+    .toHaveAccessibleDescription(
+      `After you sign out, the app starts empty. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again. If the app cannot send everything first, it tells you and keeps your progress here, hidden.`,
     );
-    expect(words).not.toContain(`stay on this ${device}`);
-    for (const start of [/^After you sign out/, /^When we delete your account/]) {
-      expectNoHorizontalOverflow(page.getByText(start).element());
-    }
-    expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(size[0]);
-    expectReadable(document.body);
-  },
-);
+  const words = document.body.textContent;
+  expect(words).toContain(
+    `To remove it, delete the website data of StreetThai in the browser there. We answer within one month.`,
+  );
+  for (const start of [/^After you sign out/, /^When we delete your account/]) {
+    expectNoHorizontalOverflow(page.getByText(start).element());
+  }
+  expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(size[0]);
+  expectReadable(document.body);
+});
 
 test.each([
   ["a phone", [390, 844]],
@@ -95,14 +93,13 @@ test.each([
 test.each([
   ["a phone", [390, 844], "phone"],
   ["a laptop", [1280, 800], "device"],
-] as const)("on %s nothing is said before the switch", async (_, size, device) => {
-  await openAccount(size, false);
-  await expect
-    .element(page.getByRole("button", { name: "Sign out" }))
-    .not.toHaveAccessibleDescription();
+] as const)("on %s it says when the saved phrases cannot be read", async (_, size, device) => {
+  await openAccount(size, true, {}, true);
   const words = document.body.textContent;
-  expect(words).toContain(`Your saved phrases and your progress stay on this ${device}.`);
-  expect(words).not.toContain("a copy of your progress");
+  expect(words).toContain(
+    `This ${device} cannot read your saved phrases right now, so nothing is sent to your account.`,
+  );
+  expect(words).not.toContain("are in your account");
 });
 
 test("the sign-out that the words describe sends what is left, and then leaves the area", async () => {
@@ -113,10 +110,49 @@ test("the sign-out that the words describe sends what is left, and then leaves t
   expect(localStorage.getItem(areaKey)).toBe("area-next:");
 });
 
-test("while the app cannot send, a sign-out empties nothing, and no words say so", async () => {
+test.each([
+  ["a phone", [390, 844]],
+  ["a laptop", [1280, 800]],
+] as const)(
+  "on %s a sign-out leads to no other page before the app loads anew",
+  async (_, size) => {
+    const { loaded, session } = await openAccount(size, true);
+    await page.getByRole("button", { name: "Sign out" }).click();
+    await expect.poll(() => loaded.at(-1)).toBe("/");
+    await expect.poll(() => session.read()).toBeNull();
+    await expect.element(page.getByRole("button", { name: /^Sign/ })).not.toBeInTheDocument();
+    await expect.element(page.getByText("another page")).not.toBeInTheDocument();
+  },
+);
+
+const refusesToWrite = () => Promise.reject(new Error("the storage is full"));
+
+test("a sign-out that the browser refuses to write says that they are still signed in", async () => {
+  const { loaded, session } = await openAccount([390, 844], true, {
+    inTurn: refusesToWrite,
+  });
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect
+    .element(page.getByRole("alert"))
+    .toHaveTextContent("Signing out did not work, so you are still signed in. Please try again.");
+  expect(session.read()?.email).toBe(learner.email);
+  expect(loaded).not.toContain("/");
+});
+
+test.each<[string, () => Promise<boolean>]>([
+  ["all", async () => true],
+  ["some", async () => false],
+  ["some", () => Promise.reject(new Error("no answer"))],
+])("the empty area hears that %s was sent", async (said, sendLast) => {
+  const { loaded } = await openAccount([390, 844], true, { sendLast });
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect.poll(() => loaded).toEqual(["/"]);
+  expect(readSignOut("area-next:")).toBe(said);
+});
+
+test("while the app cannot send, a sign-out empties nothing", async () => {
   const { loaded, session } = await openAccount([390, 844], true, { sendLast: undefined });
   const signOut = page.getByRole("button", { name: "Sign out" });
-  await expect.element(signOut).not.toHaveAccessibleDescription();
   await signOut.click();
   await expect.poll(() => session.read()).toBeNull();
   expect(loaded).toEqual([]);
@@ -124,7 +160,7 @@ test("while the app cannot send, a sign-out empties nothing, and no words say so
 });
 
 test("the button says that it is signing out, and a second tap does nothing", async () => {
-  const { promise, resolve } = Promise.withResolvers<void>();
+  const { promise, resolve } = Promise.withResolvers<boolean>();
   let asked = 0;
   const sendLast = () => {
     asked += 1;
@@ -135,7 +171,7 @@ test("the button says that it is signing out, and a second tap does nothing", as
   const busy = page.getByRole("button", { name: "Signing out..." });
   await expect.element(busy).toHaveAttribute("aria-busy", "true");
   await busy.click();
-  resolve();
+  resolve(true);
   await expect.poll(() => loaded).toEqual(["/"]);
   expect(asked).toBe(1);
 });
@@ -192,7 +228,8 @@ async function payInAnotherTab(): Promise<() => void> {
 async function openAccount(
   [width, height]: PageSize,
   isShared: boolean,
-  change: Pick<SharedBrowser, "sendLast"> = {},
+  change: Partial<SharedBrowser> = {},
+  cannotReadSaved = false,
 ) {
   await page.viewport(width, height);
   const connection = openTestConnection(dbName);
@@ -203,7 +240,7 @@ async function openAccount(
   const billingApi: BillingApiClient = isShared
     ? { ...api, sharedBrowser: { ...sharedBrowser(loaded), ...change } }
     : api;
-  const parts = { connection, billingApi, clock: new FakeClock() };
+  const parts = { connection, billingApi, clock: new FakeClock(), cannotReadSaved };
   mountPaths({
     initialPath: "/settings/account",
     routes: [
@@ -220,6 +257,7 @@ async function openAccount(
             />
           ),
       },
+      { path: "/settings", component: () => <p>another page</p> },
     ],
   });
   await expect.element(page.getByRole("button", { name: "Sign out" })).toBeVisible();
@@ -233,6 +271,9 @@ function sharedBrowser(loaded: (string | undefined)[]): SharedBrowser {
     inTurn: onlyInTurn("shared-account-test"),
     newName: () => "next",
     loadAnew: (address) => void loaded.push(address),
-    sendLast: async () => void loaded.push(`sent from ${localStorage.getItem(areaKey) ?? "here"}`),
+    async sendLast() {
+      loaded.push(`sent from ${localStorage.getItem(areaKey) ?? "here"}`);
+      return true;
+    },
   };
 }

@@ -1,15 +1,18 @@
 import type { StreetThaiDb } from "@streetthai/db";
-import type { SessionStore } from "../billing/session-store.ts";
-import type { LeftProgress } from "../features/settings/left-progress.ts";
+import { isConfirmed } from "@streetthai/progress";
+import type { NoteLast, SessionStore } from "../billing/session-store.ts";
 import type { SharedBrowser } from "../lib/area-owners.ts";
+import { endAndHide } from "../lib/ended-area.ts";
+import { isPaying } from "../lib/payment-hold.ts";
 import type { AreaLocks } from "./area-hold.ts";
 import { createAreaRecord, onlyInTurn } from "./area-record.ts";
 import { createAskAccount, type AskAccountOptions } from "./ask-account.ts";
-import { deleteOldAreas, type OldAreasOptions } from "./delete-old-areas.ts";
+import { deleteOldAreas, inArea, type OldAreasOptions } from "./delete-old-areas.ts";
 import { createExchange } from "./exchange.ts";
 import { exchangeAtMoments, type Surroundings } from "./exchange-moments.ts";
 import { createLeftProgress } from "./left-progress.ts";
-import { lookIntoFirst } from "./older-saves.ts";
+import { createOwnProgress, type OwnProgressOptions } from "./own-progress.ts";
+import { partLeftAreas } from "./part-left-areas.ts";
 import {
   findAllUnclaimed,
   findUnclaimed,
@@ -18,12 +21,15 @@ import {
 } from "./unclaimed.ts";
 
 export interface SyncOptions
-  extends AskAccountOptions, Pick<OldAreasOptions, "openDatabase" | "deleteDatabase"> {
+  extends
+    AskAccountOptions,
+    Pick<OldAreasOptions, "openDatabase" | "deleteDatabase" | "emptyDatabase"> {
   readonly browser: SharedBrowser;
   readonly session: SessionStore;
   /** The database of the area of this tab. */
   readonly openDb: () => Promise<Pick<StreetThaiDb, "memoryBank">>;
   readonly openLocks: () => AreaLocks & LockManager;
+  readonly copyPass: OwnProgressOptions["copyPass"];
   readonly surroundings: Surroundings;
   readonly now: () => number;
   readonly today: () => string;
@@ -36,11 +42,12 @@ export interface SyncOptions
 export interface Sync {
   /** Exchanges now and at every later moment, and deletes what somebody signed out of. Call it once. */
   start(): Promise<void>;
-  /** The last exchange before a sign-out. It never rejects. */
-  sendLast(): Promise<void>;
+  /** The last exchange before a sign-out. It answers whether the account holds everything now, and never rejects. */
+  sendLast(): Promise<boolean>;
+  readonly noteLast: NoteLast;
   findUnclaimed(): Promise<UnclaimedQuestion | undefined>;
   findAllUnclaimed(): Promise<readonly UnclaimedQuestion[]>;
-  readonly left: LeftProgress;
+  readonly left: ReturnType<typeof createLeftProgress>;
 }
 
 /** Connects the parts. It has the names of the locks that the taps on Save and the sign-in take too. */
@@ -56,10 +63,22 @@ export function createSync(options: SyncOptions): Sync {
     today,
     newId,
   });
+  const own = createOwnProgress({
+    ...options,
+    ...browser,
+    isPaying: () => isPaying(openLocks),
+    session,
+    record,
+    inAreaTurn,
+    inSavedTurn,
+  });
   const exchange = createExchange({
     area,
     session,
     record,
+    isAllTheirs: own.isAllTheirs,
+    endSession: (token) =>
+      browser.endSession?.(token) ?? endAndHide(browser, session, token, own.noteLast),
     ask: createAskAccount(options),
     openLocks,
     onNews: options.onNews,
@@ -71,14 +90,33 @@ export function createSync(options: SyncOptions): Sync {
     async start() {
       if (session.read() !== null) await options.openDb().catch(() => undefined);
       await exchangeAtMoments({ ...options, exchange });
-      await lookIntoFirst({ ...browser, inTurn: inAreaTurn }, openDatabase).catch(() => undefined);
-      await deleteOldAreas({ ...others, openLocks, deleteDatabase: options.deleteDatabase });
+      await deleteOldAreas({ ...options, ...others });
     },
     async sendLast() {
-      await exchange({ onlyIfWaiting: true, afterOthers: true }).catch(() => undefined);
+      await own.noteLast(() => {}).catch(() => undefined);
+      await exchange({ onlyIfWaiting: true, afterOthers: true, isGoodbye: true }).catch(
+        () => undefined,
+      );
+      return record.look().then(
+        ({ now }) => isConfirmed(now),
+        () => false,
+      );
     },
-    findUnclaimed: () => findUnclaimed(unclaimed),
-    findAllUnclaimed: () => findAllUnclaimed(unclaimed),
-    left: createLeftProgress(browser, session, record),
+    noteLast: own.noteLast,
+    async findUnclaimed() {
+      const question = await own.find();
+      if (question !== undefined) return question;
+      if (session.read() !== null) await partLeftAreas({ ...others, newName: browser.newName });
+      return findUnclaimed(unclaimed);
+    },
+    async findAllUnclaimed() {
+      const question = await own.find();
+      if (question !== undefined) return [question];
+      if (session.read() !== null) await partLeftAreas({ ...others, newName: browser.newName });
+      return findAllUnclaimed(unclaimed);
+    },
+    left: createLeftProgress(browser, session, record, (prefix) =>
+      inArea(others, prefix, (one) => one.look()),
+    ),
   };
 }

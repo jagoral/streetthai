@@ -4,6 +4,7 @@ import { describe, expect, test } from "vitest";
 import {
   isBroken,
   modelProofs,
+  partOf,
   RuleProofError,
   rulesIn,
   withBounds,
@@ -38,6 +39,26 @@ INVARIANTS
 
 CHECK_DEADLOCK FALSE
 `);
+  });
+
+  test("each check is in exactly one part, also over several lists", () => {
+    const lists = [
+      ["a", "b", "c"],
+      ["d", "e"],
+      ["f", "g", "h", "i"],
+    ];
+    const parts = ["1/4", "2/4", "3/4", "4/4"].map((part) =>
+      lists.flatMap(partOf(["--part", part])),
+    );
+    expect(parts).toEqual([
+      ["a", "e", "i"],
+      ["b", "f"],
+      ["c", "g"],
+      ["d", "h"],
+    ]);
+    expect(lists.flatMap(partOf([]))).toEqual(lists.flat());
+    for (const wrong of ["0/4", "5/4", "two"])
+      expect(() => partOf(["--part", wrong])).toThrow(RuleProofError);
   });
 
   test("refuses a promise or a bound that the configuration does not have", () => {

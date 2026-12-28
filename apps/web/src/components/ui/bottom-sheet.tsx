@@ -88,14 +88,16 @@ export function TallBottomSheetContent({
 
 export interface BottomSheetHeaderProps {
   title: string;
+  /** Whether the sheet stays until something in it is chosen, so that it has no Close. */
+  stays?: boolean;
 }
 
 /** The title of a bottom sheet, with Close at its right. */
-export function BottomSheetHeader({ title }: BottomSheetHeaderProps) {
+export function BottomSheetHeader({ title, stays = false }: BottomSheetHeaderProps) {
   return (
     <div className="flex shrink-0 items-center justify-between gap-3 pt-1 pr-3 pb-2 pl-4 @min-[320px]:pl-6">
       <BottomSheetTitle className="text-ui-lg">{title}</BottomSheetTitle>
-      <BottomSheetClose />
+      {!stays && <BottomSheetClose />}
     </div>
   );
 }

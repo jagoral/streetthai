@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { loadSampleCard } from "../../features/phrases/phrase-cards.ts";
+import { useSavedView } from "../../features/saved/use-saved.tsx";
 import { SettingsHome } from "../../features/settings/settings-home.tsx";
 import { pageTitle } from "../../lib/page-title.ts";
 
@@ -12,8 +13,18 @@ export const Route = createFileRoute("/_tabs/settings")({
 
 function SettingsPage() {
   const sample = Route.useLoaderData();
-  const { db, billingApi, clock, audio, focusReturn, stage, clickSoundsSetting, progressSync } =
-    Route.useRouteContext();
+  const {
+    db,
+    billingApi,
+    clock,
+    audio,
+    focusReturn,
+    stage,
+    clickSoundsSetting,
+    progressSync,
+    saved,
+  } = Route.useRouteContext();
+  const { hasFailed } = useSavedView(saved);
   return (
     <SettingsHome
       connection={db}
@@ -26,6 +37,7 @@ function SettingsPage() {
       sample={sample}
       leftProgress={progressSync?.left}
       unclaimed={progressSync?.unclaimed}
+      cannotReadSaved={hasFailed}
     />
   );
 }

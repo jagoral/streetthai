@@ -18,7 +18,7 @@ import { Elysia } from "elysia";
 import { z } from "zod";
 import { createAuth, type AuthAdapters } from "./auth.ts";
 import { apiBoundary } from "./boundary.ts";
-import { ApiError, apiErrorBodySchema } from "./errors.ts";
+import { ApiError, apiErrorBodySchema, sessionEnded } from "./errors.ts";
 import {
   handlePaddleWebhook,
   paddleWebhookAckSchema,
@@ -131,6 +131,8 @@ export function createApi({
         async derive({ request, wideEvent }) {
           const learner = await auth.learnerFor(request.headers);
           if (learner === null) {
+            if (/^Bearer \S/i.test(request.headers.get("authorization") ?? ""))
+              throw sessionEnded();
             throw new ApiError("unauthorized", "Sign in to continue.");
           }
           wideEvent.set({ learnerId: learner.learnerId });

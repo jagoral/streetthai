@@ -40,7 +40,7 @@ Pin `elysia`, `@elysia/eden` and `@elysia/openapi` exactly through `workspaces.c
 
 ## Auth is a bearer session that Better Auth checks directly
 
-A route opts in with `{ auth: true }`. The `auth` macro passes the request headers to Better Auth's `auth.api.getSession`, derives `learner` (`{ learnerId, email }`), sets `learnerId` on the request's wide event and declares the 401 response. There is no verifier port: Better Auth already takes its storage through the injected `auth.database`, so tests run real Better Auth on `memoryAuthDatabase()` through `app.handle` and still need no mocks ([ADR-0008](0008-better-auth-and-rxdb-sync.md)). A missing, expired or unknown token answers 401 `unauthorized` in the error shape.
+A route opts in with `{ auth: true }`. The `auth` macro passes the request headers to Better Auth's `auth.api.getSession`, derives `learner` (`{ learnerId, email }`), sets `learnerId` on the request's wide event and declares the 401 response. There is no verifier port: Better Auth already takes its storage through the injected `auth.database`, so tests run real Better Auth on `memoryAuthDatabase()` through `app.handle` and still need no mocks ([ADR-0008](0008-better-auth-and-rxdb-sync.md)). A request without a token answers 401 `unauthorized` in the error shape, and one with an expired or unknown token 401 `session-ended`, after which a device hides the progress of the account ([ADR-0008](0008-better-auth-and-rxdb-sync.md)).
 
 ## Every error has the shape `{ error: { code, message, issues } }`
 

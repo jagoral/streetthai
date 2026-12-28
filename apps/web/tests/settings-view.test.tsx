@@ -21,7 +21,9 @@ describe("the list", () => {
   test("signed out and Free, it shows only what exists, one row each", async () => {
     await mountSettings();
 
-    await expect.element(row("Sign in An account keeps your Thailand Pass")).toBeVisible();
+    await expect
+      .element(row("Sign in An account keeps your Thailand Pass and your progress"))
+      .toBeVisible();
     await expect.element(row("Free See the Thailand Pass")).toHaveAttribute("href", "/plans");
     await expect.element(row("Polite word Not set")).toBeVisible();
     await expect.element(row("Help and legal")).toHaveAttribute("href", "/settings/help");
@@ -35,7 +37,7 @@ describe("the list", () => {
 
   test("closing the sign-in sheet gives the focus back to its row, also where a tap focuses nothing, as in Safari", async () => {
     await mountSettings();
-    const signIn = row("Sign in An account keeps your Thailand Pass");
+    const signIn = row("Sign in An account keeps your Thailand Pass and your progress");
     await expect.element(signIn).toBeVisible();
     row("Polite word Not set").element().focus();
     await clickLikeSafari(signIn);
@@ -45,11 +47,11 @@ describe("the list", () => {
 
   test("signing in on the row replaces it with the account", async () => {
     await mountSettings();
-    await row("Sign in An account keeps your Thailand Pass").click();
+    await row("Sign in An account keeps your Thailand Pass and your progress").click();
     await expect
       .element(
         page.getByText(
-          "An account keeps your Thailand Pass, so you can use it on another phone. Your saved phrases and your progress stay on this phone.",
+          "An account keeps your Thailand Pass, your saved phrases and your progress. You find them on every phone and computer where you sign in. What somebody has learned on this phone without an account is added only if you say that it is yours.",
         ),
       )
       .toBeVisible();

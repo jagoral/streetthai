@@ -1,3 +1,4 @@
+import { savedWords, type SavedPlace } from "./saved-words.ts";
 import type { SavedPhrase } from "@streetthai/db";
 import {
   createContext,
@@ -52,6 +53,8 @@ export interface SavedHere {
    */
   readonly walk: readonly SavedRow[];
   readonly save: PhraseSave;
+  /** Where the saves live. */
+  readonly place?: SavedPlace | undefined;
   /** Whether the open phrase is in Saved, or was until the Learner removed it here. */
   readonly isInWalk: boolean;
 }
@@ -164,7 +167,7 @@ function useSaved({
       const isThere = await (removed.length > 0
         ? store.restore(removed, tellIn(own, notSaved))
         : store.save(id, tellIn(own, notSaved)));
-      if (isThere && visit.read().tap === own && firstSave.take()) say("Saved on this device");
+      if (isThere && visit.read().tap === own && firstSave.take()) say(savedWords[store.place()]);
     } catch {
       if (visit.read().tap === own) say(notSaved);
     }
@@ -185,6 +188,7 @@ function useSaved({
     rows: isLoaded ? rows : undefined,
     walk,
     isInWalk: walk.some(({ id }) => id === phraseId),
+    place: store.place(),
     save: {
       isSaved: row !== undefined,
       moves: tap !== undefined,

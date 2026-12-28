@@ -1,8 +1,8 @@
-/** Whether an area has an owner, so that another account gets its own. A sign-out empties nothing yet. */
+/** Whether an area has an owner, so that another account gets its own. */
 export const hasOwnedAreas: boolean = true;
 
 /**
- * Whether progress is exchanged with the account, and a sign-out leaves an empty area. It needs `hasOwnedAreas`, and goes
- * on in a later release than that: ADR-0008, "The switch goes on in two releases".
+ * Whether progress is exchanged with the account, and a sign-out leaves an empty area. It needs `hasOwnedAreas`. ADR-0008,
+ * "The way back is to repair", says what switching it off means.
  */
-export const hasExchange: boolean = false;
+export const hasExchange: boolean = true;

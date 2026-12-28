@@ -6,8 +6,8 @@ import { page } from "vitest/browser";
 import type { LearnerSession } from "../src/billing/session-store.ts";
 import type { DbConnection } from "../src/db/use-street-thai-db.ts";
 import { AccountScreen } from "../src/features/settings/account-screen.tsx";
-import type { LeftProgress } from "../src/features/settings/left-progress.ts";
-import type { UnclaimedOffer } from "../src/features/settings/unclaimed-rows.tsx";
+import type { SettingsProgress } from "../src/features/settings/left-progress.ts";
+import type { UnclaimedOffer } from "../src/features/settings/unclaimed-row.tsx";
 import { HelpScreen } from "../src/features/settings/help-screen.tsx";
 import { PassScreen } from "../src/features/settings/pass-screen.tsx";
 import { SettingsHome } from "../src/features/settings/settings-home.tsx";
@@ -52,7 +52,7 @@ export interface SettingsSetup {
   passEndedAt?: Date | undefined;
   /** What the server answers, for a Pass that is not simply paid. */
   serve?: ((server: FakeBillingServer) => void) | undefined;
-  leftProgress?: LeftProgress | undefined;
+  leftProgress?: SettingsProgress | undefined;
   unclaimed?: UnclaimedOffer | undefined;
 }
 
@@ -103,7 +103,7 @@ export function mountRoutesFor(
   signedInAs: LearnerSession | null,
   path: string,
   serve?: (server: FakeBillingServer) => void,
-  leftProgress?: LeftProgress,
+  leftProgress?: SettingsProgress,
   unclaimed?: UnclaimedOffer,
 ): MountedRoutesFor {
   const server = new FakeBillingServer(signedInAs);

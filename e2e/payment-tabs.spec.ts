@@ -32,6 +32,9 @@ test("a payment in one tab holds back a sign-out in another, and a lost tab lead
   await expect(paying.getByRole("button", { name: "Starting your free days..." })).toBeVisible();
   await paying.close();
   await signOut.click();
+  await other.getByRole("button", { name: "Go on" }).click();
+  await expect(other.getByRole("heading", { name: "Speak everyday Thai" })).toBeVisible();
+  await other.evaluate(() => location.assign("/settings"));
   await other.getByRole("button", { name: /^Sign in/ }).click();
   await signIn(other);
   await other.getByRole("link", { name: /Thailand Pass/ }).click();

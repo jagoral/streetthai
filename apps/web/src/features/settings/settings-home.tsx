@@ -12,13 +12,19 @@ export interface SettingsHomeProps extends Omit<
 > {
   memory: StageMemory;
   clickSoundsSetting: ClickSoundsSetting;
+  cannotReadSaved?: boolean;
 }
 
 /**
  * Settings itself: the list of rows on a phone, and the account beside the list on a desktop. Both show
  * the same sign-in, so a window that changes its width keeps the email and the code step.
  */
-export function SettingsHome({ memory, clickSoundsSetting, ...view }: SettingsHomeProps) {
+export function SettingsHome({
+  memory,
+  clickSoundsSetting,
+  cannotReadSaved = false,
+  ...view
+}: SettingsHomeProps) {
   const { connection, billingApi, clock } = view;
   const [isSignInOpen, setIsSignInOpen] = useState(false);
   const signIn = useSignIn({
@@ -48,6 +54,7 @@ export function SettingsHome({ memory, clickSoundsSetting, ...view }: SettingsHo
           signIn={signIn}
           leftProgress={view.leftProgress}
           unclaimed={view.unclaimed}
+          cannotReadSaved={cannotReadSaved}
         />
       }
     />

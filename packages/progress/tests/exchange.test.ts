@@ -129,6 +129,24 @@ describe("an exchange", () => {
     expect(send(account, [offer]).account).toBe(account);
   });
 
+  test("keeps what six devices left behind of twenty old phrases each", () => {
+    const left = Array.from({ length: 6 }, (_, device) =>
+      Array.from({ length: 20 }, (_line, index) => `phrase-${device}-${index}`),
+    );
+    const offers = left.map((passed, device) => ({
+      kind: "offer",
+      day: today,
+      area: `device-${device}`,
+      lines: passed,
+      until: null,
+      passed,
+    }));
+    const { account, answer } = send(emptyAccount, offers);
+
+    expect(answer.refused).toBe(0);
+    expect(account.entries.get("offer")).toMatchObject({ passed: left.flat().toSorted() });
+  });
+
   test("leads to the same progress in whatever order the devices arrive", () => {
     assert(
       property(

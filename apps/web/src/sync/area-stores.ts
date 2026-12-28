@@ -5,10 +5,12 @@ import {
   moreConversationCountries,
 } from "@streetthai/content";
 import {
+  areaWithMoves,
   byLastOpening,
   countMetDays,
   daysBefore,
   isAcceptedDay,
+  movesIn,
   type DeviceFact,
   type DeviceRecord,
   type HeldEntry,
@@ -46,6 +48,11 @@ export function readFacts(
     ...politeWordFact(storage.getItem(politeWordKey)),
     ...answerFacts(parseMissed(storage.getItem(missedKey)), record),
   ];
+}
+
+/** The ids in the list of the opened phrases, as they stand there: also those that a release has renamed since. */
+export function openedIn(storage: Pick<SettingStorage, "getItem">): ReadonlySet<string> {
+  return new Set(parsePlaces(storage.getItem(placesKey))?.recent);
 }
 
 /**
@@ -119,7 +126,8 @@ function phraseFacts(
   const recent = [...new Set(places.recent.map((id) => currentPhraseId(id)))];
   const known = phrasesIn(record);
   const openings = newOpenings(recent, known, days, today);
-  const ids = new Set([...recent, ...built, ...started]);
+  const opened = places.opened.map((id) => currentPhraseId(id));
+  const ids = new Set([...recent, ...built, ...started, ...opened]);
   return [...ids]
     .filter((id) => !countries.has(id))
     .map((id) => {
@@ -262,18 +270,21 @@ function lineFact(
 }
 
 function offerFact(
-  { day, lines, passed, until }: Offer,
+  { day, lines, passed, until, moved = 0 }: Offer,
   record: DeviceRecord,
   mayGo: (id: string) => boolean,
 ): DeviceFact {
   const known = record.entries.get("offer");
   const shared = lines.filter(mayGo);
   const isKnown =
-    known?.kind === "offer" && known.day === day && known.lines.join(" ") === shared.join(" ");
+    known?.kind === "offer" &&
+    known.day === day &&
+    known.until === (until ?? null) &&
+    known.lines.join(" ") === shared.join(" ");
   return {
     kind: "offer",
     day,
-    area: isKnown ? known.area : record.name,
+    area: isKnown ? known.area : areaWithMoves(record.name, moved),
     lines: shared,
     until: until ?? null,
     passed: passed.filter(mayGo),
@@ -363,12 +374,13 @@ function daysWith(
       last: before !== undefined && before.last > met.last ? before.last : met.last,
     });
   }
-  const [last, before] = [...seen]
+  const offer = offerWith(kept?.offer, entries.get("offer"));
+  const [newest, before] = [...seen]
     .flatMap((day) => (day !== undefined && isAcceptedDay(day, today) ? day : []))
     .toSorted()
     .toReversed();
+  const last = newest ?? offer?.day;
   if (last === undefined) return kept;
-  const offer = offerWith(kept?.offer, entries.get("offer"));
   const missed = missedWith(kept?.missed, record);
   return {
     last,
@@ -391,11 +403,13 @@ function offerWith(kept: Offer | undefined, known: HeldEntry | undefined): Offer
     (kept.until ?? null) === until &&
     kept.lines.filter((id) => travelled.has(id)).join(" ") === lines.join(" ");
   const passed = kept?.day === day ? kept.passed : [];
+  const moved = movesIn(known.area);
   return {
     day,
     lines: isSame ? kept.lines : lines,
     passed: [...new Set([...passed, ...known.passed])],
     ...(until !== null && { until }),
+    ...(moved > 0 && { moved }),
   };
 }
 

@@ -1,6 +1,6 @@
 import type { WideEventFields } from "@streetthai/logging";
 import { parseProgressRequest, type ProgressAnswer } from "@streetthai/progress";
-import { ApiError } from "./errors.ts";
+import { ApiError, sessionEnded } from "./errors.ts";
 import type { ProgressStore } from "./progress-store.ts";
 
 /** So large may the body of one exchange be. */
@@ -36,7 +36,7 @@ export async function handleProgress({
     throw new ApiError("bad-request", "The request body is not an exchange of progress.");
   }
   const answer = await progress.exchange(learnerId, sent, now());
-  if (answer === undefined) throw new ApiError("unauthorized", "Sign in to continue.");
+  if (answer === undefined) throw sessionEnded();
 
   wideEvent.set({
     sentCount: sent.entries.length + sent.unreadable,

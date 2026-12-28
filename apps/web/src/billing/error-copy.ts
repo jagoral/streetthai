@@ -23,7 +23,9 @@ export type BillingErrorContext = (typeof billingErrorContexts)[number];
  */
 export function toBillingErrorCopy(caught: unknown, context: BillingErrorContext): string {
   if (caught instanceof PaymentOpenError) {
-    return "A payment is open in another tab. Finish it or close it first, and then buy here.";
+    return context === "verify-code"
+      ? "Your code was right, but a payment is open in another tab, and signing in now would interrupt it. Finish the payment or close it. Then choose “Resend code” here, because this code is used up."
+      : "A payment is open in another tab. Finish it or close it first, and then try again here.";
   }
   if (caught instanceof PaddleLoadError) {
     return "Could not open checkout. Check your connection and try again.";
@@ -42,11 +44,13 @@ export function toBillingErrorCopy(caught: unknown, context: BillingErrorContext
     if (caught.code === "service-unavailable" || caught.status === 503) {
       return "StreetThai is temporarily unavailable. Try again in a moment.";
     }
-    if (caught.code === "unauthorized" || caught.status === 401) {
-      return context === "verify-code"
-        ? "That code isn't right or expired. Check the newest email."
-        : "Your session expired. Sign in again to continue.";
+    if (caught.status === 401 && context === "verify-code") {
+      return "That code isn't right or expired. Check the newest email.";
     }
+    if (caught.code === "unauthorized" || caught.code === "session-ended") {
+      return "Your session expired. Sign in again to continue.";
+    }
+    if (caught.status === 401) return "Could not check your account. Try again.";
     if (
       caught.code === "bad-request" ||
       caught.code === "validation" ||
