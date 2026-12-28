@@ -45,6 +45,7 @@ on:
       - apps/web/tests/sync.verify.test.ts
       - apps/web/tests/two-devices-server.ts
       - e2e/fake-checkout.ts
+      - e2e/first-phrase.ts
       - e2e/network-guard.ts
       - e2e/two-devices/**
       - playwright.two-devices.config.ts
@@ -97,6 +98,7 @@ on:
       - apps/web/tests/sync.verify.test.ts
       - apps/web/tests/two-devices-server.ts
       - e2e/fake-checkout.ts
+      - e2e/first-phrase.ts
       - e2e/network-guard.ts
       - e2e/two-devices/**
       - playwright.two-devices.config.ts

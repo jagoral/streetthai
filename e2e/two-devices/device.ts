@@ -42,6 +42,13 @@ export class Device {
 
   /** A new device, on which somebody has pressed Start and chosen a polite word. */
   static async open(browser: Browser, size: keyof typeof sizes): Promise<Device> {
+    const device = await Device.openNew(browser, size);
+    await device.start();
+    return device;
+  }
+
+  /** A new device, on which nobody has opened the app yet. */
+  static async openNew(browser: Browser, size: keyof typeof sizes): Promise<Device> {
     const context = await browser.newContext({ viewport: sizes[size] });
     const guard = await guardNetwork(context);
     // PLATFORM: vite@8.3.8 loads the page anew, again and again, when its socket does not get through a proxy.
@@ -56,7 +63,6 @@ export class Device {
     });
     const device = new Device(context, await context.newPage(), size === "phone");
     Device.#opened.push({ device, guard });
-    await device.start();
     return device;
   }
 
@@ -288,6 +294,14 @@ export class Device {
     await expect(this.goodbye).toContainText("are in your account");
     await this.goodbye.getByRole("button", { name: "Go on" }).click();
     await this.expectEmptyStart();
+  }
+
+  /** The polite word in the area that is the current one now. A star behind it means that the database waits for it. */
+  politeWord(): Promise<string | undefined> {
+    return this.page.evaluate(() => {
+      const area = localStorage.getItem("streetthai.area.v1") ?? "";
+      return localStorage.getItem(`${area}streetthai.polite-word.v1`)?.replace("*", "");
+    });
   }
 
   /** The landing page of somebody who has learned nothing here. */
