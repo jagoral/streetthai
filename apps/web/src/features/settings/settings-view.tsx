@@ -113,7 +113,7 @@ function SettingsRows({
                 onSignInOpenChange(true);
                 return null;
               }}
-              className="pt-3.5 pb-2.5"
+              className="pt-3.5 pb-8"
             />
           </Suspense>
         </li>
