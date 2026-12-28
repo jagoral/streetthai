@@ -4,6 +4,7 @@ import type { UnclaimedOffer } from "../features/settings/unclaimed-rows.tsx";
 import { endedKey, leaveToOwner } from "../lib/area.ts";
 import { endAndHide, endedAreas, followEnd, hiddenAccount, startEmpty } from "../lib/ended-area.ts";
 import { showsLeftProgress, type SharedBrowser } from "../lib/area-owners.ts";
+import { forgetSignOut, readSignOut } from "../lib/signed-out.ts";
 import type { Sync } from "./create-sync.ts";
 import type { UnclaimedQuestion } from "./unclaimed.ts";
 
@@ -11,8 +12,11 @@ import type { UnclaimedQuestion } from "./unclaimed.ts";
 export interface ProgressSync {
   /** Call it when the page can be used. A second call does nothing. */
   start(): void;
-  /** The last exchange before a sign-out. It never rejects, and takes three seconds at most. */
-  sendLast(): Promise<void>;
+  /**
+   * The last exchange before a sign-out. It answers whether the account holds everything now, never rejects, and takes three
+   * seconds at most. When it takes longer, nobody knows.
+   */
+  sendLast(): Promise<boolean>;
   /**
    * Ends the session with this token, which the server does not know any more, after three seconds at most, and hides what
    * its owner has learned.
@@ -42,6 +46,7 @@ export function createLazySync(
   whenToStart: () => Promise<void>,
   today: () => string,
   meaningOf: UnclaimedOffer["meaningOf"],
+  openTabStorage?: Parameters<typeof forgetSignOut>[0],
 ): ProgressSync {
   let loading: Promise<Sync> | undefined;
   let hasStarted = false;
@@ -114,6 +119,16 @@ export function createLazySync(
     }
   };
 
+  const signedOut = () => {
+    try {
+      return session.read() === null
+        ? readSignOut(browser.area.prefix(), openTabStorage)
+        : undefined;
+    } catch {
+      return undefined;
+    }
+  };
+
   return {
     start() {
       if (hasStarted) return;
@@ -127,9 +142,9 @@ export function createLazySync(
     sendLast() {
       const sent = sync().then(
         (one) => one.sendLast(),
-        () => undefined,
+        () => false,
       );
-      return Promise.race([sent, sleep(longestGoodbye)]);
+      return Promise.race([sent, sleep(longestGoodbye).then(() => false)]);
     },
     endSession: (token) => endAndHide(browser, session, token, noteLast),
     followEnd: () => followEnd(browser, session),
@@ -144,7 +159,9 @@ export function createLazySync(
       leave: async () => (await sync()).left.leave(),
       hidden,
       startEmpty: () => startEmpty(browser.openAll()),
-      isToAsk: () => hidden() !== undefined || isInSightToAsk(),
+      signedOut,
+      forgetSignOut: () => forgetSignOut(openTabStorage),
+      isToAsk: () => signedOut() !== undefined || hidden() !== undefined || isInSightToAsk(),
       noteAsked() {
         try {
           browser.area.openStorage().setItem(askedOwnerKey, today());

@@ -7,6 +7,7 @@ import { AccountStage } from "../src/features/settings/account-stage.tsx";
 import { areaKey, createArea, ownerKey } from "../src/lib/area.ts";
 import type { SharedBrowser } from "../src/lib/area-owners.ts";
 import { holdPayment, isPaying } from "../src/lib/payment-hold.ts";
+import { forgetSignOut, readSignOut } from "../src/lib/signed-out.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import { onlyInTurn } from "../src/sync/area-record.ts";
 import { mountPaths, useRidePage } from "./ball-ride-harness.tsx";
@@ -40,6 +41,7 @@ afterEach(async () => {
   for (const connection of connections.splice(0)) await (await connection.open()).db.close();
   await clearTestDatabases(dbName);
   localStorage.clear();
+  forgetSignOut();
 });
 
 test.each([
@@ -54,13 +56,12 @@ test.each([
     await expect
       .element(signOut)
       .toHaveAccessibleDescription(
-        `After you sign out, the app starts empty. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again. If something is not in your account yet, everything stays on this ${device}, hidden, until you sign in.`,
+        `After you sign out, the app starts empty. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again. If the app cannot send everything first, it tells you and keeps your progress here, hidden.`,
       );
     const words = document.body.textContent;
     expect(words).toContain(
-      `After the deletion, open Settings there and choose “Remove progress from this ${device}”, or delete the website data of StreetThai in the browser.`,
+      `After the deletion, choose “Remove progress from this ${device}” in Settings there, or delete the website data of StreetThai in the browser. We answer within one month.`,
     );
-    expect(words).not.toContain(`stay on this ${device}`);
     for (const start of [/^After you sign out/, /^When we delete your account/]) {
       expectNoHorizontalOverflow(page.getByText(start).element());
     }
@@ -141,6 +142,17 @@ test("a sign-out that the browser refuses to write says that they are still sign
   expect(loaded).not.toContain("/");
 });
 
+test.each<[string, () => Promise<boolean>]>([
+  ["all", async () => true],
+  ["some", async () => false],
+  ["some", () => Promise.reject(new Error("no answer"))],
+])("the empty area hears that %s was sent", async (said, sendLast) => {
+  const { loaded } = await openAccount([390, 844], true, { sendLast });
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect.poll(() => loaded).toEqual(["/"]);
+  expect(readSignOut("area-next:")).toBe(said);
+});
+
 test("while the app cannot send, a sign-out empties nothing", async () => {
   const { loaded, session } = await openAccount([390, 844], true, { sendLast: undefined });
   const signOut = page.getByRole("button", { name: "Sign out" });
@@ -151,7 +163,7 @@ test("while the app cannot send, a sign-out empties nothing", async () => {
 });
 
 test("the button says that it is signing out, and a second tap does nothing", async () => {
-  const { promise, resolve } = Promise.withResolvers<void>();
+  const { promise, resolve } = Promise.withResolvers<boolean>();
   let asked = 0;
   const sendLast = () => {
     asked += 1;
@@ -162,7 +174,7 @@ test("the button says that it is signing out, and a second tap does nothing", as
   const busy = page.getByRole("button", { name: "Signing out..." });
   await expect.element(busy).toHaveAttribute("aria-busy", "true");
   await busy.click();
-  resolve();
+  resolve(true);
   await expect.poll(() => loaded).toEqual(["/"]);
   expect(asked).toBe(1);
 });
@@ -262,6 +274,9 @@ function sharedBrowser(loaded: (string | undefined)[]): SharedBrowser {
     inTurn: onlyInTurn("shared-account-test"),
     newName: () => "next",
     loadAnew: (address) => void loaded.push(address),
-    sendLast: async () => void loaded.push(`sent from ${localStorage.getItem(areaKey) ?? "here"}`),
+    async sendLast() {
+      loaded.push(`sent from ${localStorage.getItem(areaKey) ?? "here"}`);
+      return true;
+    },
   };
 }

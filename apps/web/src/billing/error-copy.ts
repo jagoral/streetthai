@@ -21,7 +21,7 @@ export type BillingErrorContext = (typeof billingErrorContexts)[number];
 export function toBillingErrorCopy(caught: unknown, context: BillingErrorContext): string {
   if (caught instanceof PaymentOpenError) {
     return context === "verify-code"
-      ? "Your code was right, but a payment is open in another tab, and signing in now would interrupt it. Finish the payment or close it. Then choose “Resend code” here."
+      ? "Your code was right, but a payment is open in another tab, and signing in now would interrupt it. Finish the payment or close it. Then choose “Resend code” here, because this code is used up."
       : "A payment is open in another tab. Finish it or close it first, and then buy here.";
   }
   if (caught instanceof PaddleLoadError) {

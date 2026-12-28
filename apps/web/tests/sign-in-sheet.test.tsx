@@ -124,7 +124,7 @@ test("email-code Sign-In sheet validates input, rejects a wrong code, and verifi
   await expect
     .element(page.getByRole("alert"))
     .toHaveTextContent(
-      "Your code was right, but a payment is open in another tab, and signing in now would interrupt it. Finish the payment or close it. Then choose “Resend code” here.",
+      "Your code was right, but a payment is open in another tab, and signing in now would interrupt it. Finish the payment or close it. Then choose “Resend code” here, because this code is used up.",
     );
   await expect.element(code).toHaveValue("");
   await expect.element(page.getByRole("button", { name: "Continue" })).toBeDisabled();

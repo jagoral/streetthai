@@ -31,6 +31,7 @@ import { askedOwnerKey } from "./lazy-sync.ts";
 import { recordKey, type AreaRecord, type AreaRecordOptions } from "./area-record.ts";
 import { parseClaims, type Claims } from "./claims.parse.ts";
 import { noteArea, type OldDatabase } from "./delete-old-areas.ts";
+import { isNamedIn } from "./entered.ts";
 import { newSince } from "./new-since.ts";
 
 export interface UnclaimedOptions extends Pick<AreaRecordOptions, "today" | "newId"> {
@@ -106,7 +107,12 @@ async function questionAbout(
     const { entries } = await noteArea(options, prefix);
     const isTheirOld = openAll().getItem(prefix + offeredToKey) !== null;
     const unknown = newSince(undefined, isTheirOld ? unknownHere(options, entries) : entries);
-    found = unknown && { ...unknown, ...(isTheirOld && { isAskedOfThemAlone: true }) };
+    const comesAlong = isNamedIn(openAll(), prefix) && !isNamedIn(openAll(), options.area.prefix());
+    found = unknown && {
+      ...unknown,
+      ...(isTheirOld && { isAskedOfThemAlone: true }),
+      ...(comesAlong && { hasNameToo: true }),
+    };
     if (isTheirOld && found === undefined) openAll().setItem(prefix + removedKey, "1");
   });
   return (

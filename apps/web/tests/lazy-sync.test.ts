@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { createSessionStore } from "../src/billing/session-store.ts";
 import { createArea } from "../src/lib/area.ts";
+import { noteSignOut } from "../src/lib/signed-out.ts";
 import type { Sync } from "../src/sync/create-sync.ts";
 import { createLazySync, longestGoodbye } from "../src/sync/lazy-sync.ts";
 import { mapStorage } from "./map-storage.ts";
@@ -17,7 +18,10 @@ function open(change: Partial<Sync> = {}, sleep: (ms: number) => Promise<void> =
   const say = (what: string) => async () => void calls.push(what);
   const sync: Sync = {
     start: say("start"),
-    sendLast: say("send last"),
+    async sendLast() {
+      calls.push("send last");
+      return true;
+    },
     noteLast: say("note last"),
     findUnclaimed: async () => question,
     findAllUnclaimed: async () => [question],
@@ -27,6 +31,7 @@ function open(change: Partial<Sync> = {}, sleep: (ms: number) => Promise<void> =
   const session = createSessionStore();
   session.write({ learnerId: "id", email: "ann", token: "t" });
   const all = mapStorage();
+  const tab = mapStorage();
   const line = { isBlocked: false };
   const openAll = () => {
     if (line.isBlocked) throw new DOMException("blocked", "SecurityError");
@@ -53,8 +58,9 @@ function open(change: Partial<Sync> = {}, sleep: (ms: number) => Promise<void> =
     () => isFree.promise,
     () => phone.today,
     () => undefined,
+    () => tab,
   );
-  return { lazy, calls, loads, session, all, line, phone, isFree: isFree.resolve };
+  return { lazy, tab, calls, loads, session, all, line, phone, isFree: isFree.resolve };
 }
 
 test("nothing loads before the page is ready, and a second start does nothing", async () => {
@@ -93,7 +99,7 @@ test("a sign-out waits three seconds at most, and no fault stops it", async () =
 
   const broken = open();
   broken.loads.failures = 1;
-  await expect(broken.lazy.sendLast()).resolves.toBeUndefined();
+  await expect(broken.lazy.sendLast()).resolves.toBe(false);
 });
 
 test("after a session has ended the app asks once a day whose account it is, and never a guest", () => {
@@ -122,6 +128,28 @@ test("in a browser that blocks the storage nobody is asked, and there is nothing
   expect(lazy.left.hidden()).toBeUndefined();
   expect(lazy.left.toRemove()).toEqual([]);
   expect(() => lazy.left.noteAsked()).not.toThrow();
+});
+
+test("after a sign-out the tab says once whether everything was sent, and only in the area that began then", () => {
+  const { lazy, session, tab } = open();
+  noteSignOut("", false, () => tab);
+  expect(lazy.left.signedOut(), "while somebody is signed in").toBeUndefined();
+  session.write(null);
+  expect([lazy.left.signedOut(), lazy.left.isToAsk()]).toEqual(["some", true]);
+  noteSignOut("area-later:", true, () => tab);
+  expect(lazy.left.signedOut(), "in another area").toBeUndefined();
+  noteSignOut("", true, () => tab);
+  expect(lazy.left.signedOut()).toBe("all");
+  lazy.left.forgetSignOut();
+  expect([lazy.left.signedOut(), lazy.left.isToAsk()]).toEqual([undefined, false]);
+});
+
+test("a sign-out knows that everything was sent only from the account, and not after a wait", async () => {
+  expect(await open().lazy.sendLast()).toBe(true);
+  expect(await open({ sendLast: never }, async () => {}).lazy.sendLast()).toBe(false);
+  const broken = open();
+  broken.loads.failures = 1;
+  expect(await broken.lazy.sendLast()).toBe(false);
 });
 
 test("a session ends and hides, also when the note takes too long or its code does not load", async () => {

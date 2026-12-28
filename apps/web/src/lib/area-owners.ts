@@ -35,10 +35,10 @@ export interface SharedBrowser {
   /** Loads the app anew, so that the tab opens the current area: at `address`, or where it is. */
   readonly loadAnew: (address?: string) => void;
   /**
-   * Sends once more what the account does not have, before a sign-out. It never rejects, and takes a few seconds at
-   * most. Without it a sign-out empties nothing, because this device may hold the only copy.
+   * Sends once more what the account does not have, before a sign-out, and answers whether the account holds everything
+   * now. It never rejects, and takes a few seconds at most. Without it a sign-out empties nothing, because this device may hold the only copy.
    */
-  readonly sendLast?: (() => Promise<void>) | undefined;
+  readonly sendLast?: (() => Promise<boolean>) | undefined;
   /**
    * Ends the session with this token after the server has said that it does not know it. Without it the progress of its
    * owner stays in sight.
@@ -123,8 +123,8 @@ export function leaveArea(
     if (all.getItem(prefix + ownerKey) !== null && !isVouched(storageBehind(all, prefix), token))
       all.setItem(prefix + toPartKey, "1");
     forgetEnd(all, prefix);
-    if (current === prefix) all.setItem(areaKey, `area-${newName()}:`);
     if (isMoved) all.removeItem(prefix + sessionKey);
+    if (current === prefix) all.setItem(areaKey, `area-${newName()}:`);
   });
 }
 

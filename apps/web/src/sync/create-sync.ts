@@ -1,4 +1,5 @@
 import type { StreetThaiDb } from "@streetthai/db";
+import { isConfirmed } from "@streetthai/progress";
 import type { NoteLast, SessionStore } from "../billing/session-store.ts";
 import type { SharedBrowser } from "../lib/area-owners.ts";
 import { endAndHide } from "../lib/ended-area.ts";
@@ -41,8 +42,8 @@ export interface SyncOptions
 export interface Sync {
   /** Exchanges now and at every later moment, and deletes what somebody signed out of. Call it once. */
   start(): Promise<void>;
-  /** The last exchange before a sign-out. It never rejects. */
-  sendLast(): Promise<void>;
+  /** The last exchange before a sign-out. It answers whether the account holds everything now, and never rejects. */
+  sendLast(): Promise<boolean>;
   readonly noteLast: NoteLast;
   findUnclaimed(): Promise<UnclaimedQuestion | undefined>;
   findAllUnclaimed(): Promise<readonly UnclaimedQuestion[]>;
@@ -95,6 +96,10 @@ export function createSync(options: SyncOptions): Sync {
       await own.noteLast(() => {}).catch(() => undefined);
       await exchange({ onlyIfWaiting: true, afterOthers: true, isGoodbye: true }).catch(
         () => undefined,
+      );
+      return record.look().then(
+        ({ now }) => isConfirmed(now),
+        () => false,
       );
     },
     noteLast: own.noteLast,

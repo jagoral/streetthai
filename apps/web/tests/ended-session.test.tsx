@@ -27,6 +27,7 @@ const dbName = "streetthai-ended-session-test";
 const phone: PageSize = [390, 844];
 const ends: (() => Promise<void>)[] = [];
 const question = page.getByRole("dialog", { name: "Is this your account?" });
+const goodbye = page.getByRole("dialog", { name: "You are signed out" });
 const button = (name: string) => page.getByRole("button", { name, exact: true });
 
 beforeEach(() => clearTestDatabases(dbName));
@@ -41,6 +42,7 @@ async function open(
   [width, height]: PageSize = phone,
   leave?: () => Promise<void>,
   account?: string,
+  signedOut?: "all" | "some",
 ) {
   await page.viewport(width, height);
   const calls: string[] = [];
@@ -63,14 +65,17 @@ async function open(
         isToAsk: () => !calls.includes("asked"),
         noteAsked: () => void calls.push("asked"),
         leave: leave ?? (async () => void calls.push("leave")),
+        signedOut: () => (calls.includes("read") ? undefined : signedOut),
+        forgetSignOut: () => void calls.push("read"),
       }}
       connection={connection}
       billingApi={api}
       clock={new FakeClock()}
     />,
   );
-  await expect.element(question).toBeVisible();
-  await settle(question.element());
+  const shown = signedOut === undefined ? question : goodbye;
+  await expect.element(shown).toBeVisible();
+  await settle(shown.element());
   return { calls, api };
 }
 
@@ -148,7 +153,7 @@ test.each([
   async (_, size, device) => {
     const { calls } = await open(size, undefined, account);
     expect(question.element().textContent).toContain(
-      `${account} is signed out on this ${device}. The phrases of this account are safe. They are hidden now, and they come back when you sign in again.`,
+      `${account} is signed out on this ${device}, for example because it had no contact with our server for 90 days. Nothing was deleted on this ${device}. The phrases of this account are only hidden.If it is your account, sign in to it, and they come back. If you say no, they stay hidden here for their owner.`,
     );
     await expect.element(button("Close")).not.toBeInTheDocument();
     await expect.element(button("Go on without signing in")).not.toBeInTheDocument();
@@ -162,6 +167,46 @@ test.each([
     expect(calls).toEqual(["start empty"]);
   },
 );
+
+test("whoever signs in and is not the owner hears that the hidden phrases are in another account", async () => {
+  const { api } = await open(phone, undefined, account);
+  await button("Yes, sign in").click();
+  await page.getByRole("textbox", { name: "Email" }).fill(learner.email);
+  await button("Send 6-digit code").click();
+  await page.getByLabelText("6-digit code").fill(signInCode);
+  await expect.poll(() => api.session.read()?.email).toBe(learner.email);
+
+  const other = page.getByRole("dialog", { name: "The hidden phrases did not come back" });
+  await expect.element(other).toBeVisible();
+  expect(other.element().textContent).toContain(
+    `the phrases that are hidden here belong to another account, ${account}. If you have used another email address before, sign out and sign in with that one. If that account was deleted, its phrases do not come back.`,
+  );
+  await button("Go on").click();
+  await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
+});
+
+test.each([
+  [
+    "all",
+    phone,
+    "Your phrases and your progress are in your account. The app removes them from this phone, and they come back when you sign in again.",
+  ],
+  [
+    "some",
+    [1280, 800],
+    "The app could not make sure that everything is in your account. So it keeps your progress on this device, hidden. Sign in here again when you have a signal, and the app sends the rest.",
+  ],
+  ["some", [320, 640], "So it keeps your progress on this phone, hidden."],
+] as const)("after a sign-out with %s sent it says so once", async (sent, size, words) => {
+  const { calls } = await open(size, undefined, undefined, sent);
+  expect(goodbye.element().textContent).toContain(words);
+  expectNoHorizontalOverflow(goodbye.element());
+  expectTargets(goodbye.element());
+  expectReadable(goodbye.element());
+  await button("Go on").click();
+  await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
+  expect(calls).toEqual(["read"]);
+});
 
 test("a very long address fits", async () => {
   const long = `t…@${"very-long-name-of-a-company".repeat(4)}.example`;

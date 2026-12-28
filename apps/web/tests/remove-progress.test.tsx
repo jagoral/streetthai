@@ -55,7 +55,7 @@ test.each([
     const { question } = await ask(size, { isAllSent: async () => false });
     const words = question.element().textContent;
     expect(words).toContain(
-      `The phrases of the account that was signed out here are removed from this ${device}. Its name, country, work and last talk at the drinks stall are removed too, and do not come back. What is in the account comes back when you sign in again. If you deleted the account, nothing comes back.`,
+      `The phrases and the progress of the account that was signed out here are removed from this ${device}. What is in the account comes back when you sign in again. If you deleted the account, nothing comes back.The name, the country, the work and the last talk at the drinks stall that were entered on this ${device} are removed too, and do not come back.`,
     );
     expect(words).toContain(
       `Some progress is only on this ${device}. If you remove it, it is lost for good. To keep it, sign in to the same account first.`,
@@ -69,7 +69,7 @@ test.each([
 test("it speaks of a loss only when there is one, or when the phone cannot check", async () => {
   const { question } = await ask(phone);
   expect(question.element().textContent).toContain(
-    "All the phrases are also in the account and come back when you sign in again. If you deleted the account, nothing comes back.",
+    "All of it is also in the account and comes back when you sign in again. If you deleted the account, nothing comes back.",
   );
   expect(question.element().textContent).not.toContain("lost");
 });
@@ -134,7 +134,7 @@ test.each([
   const question = page.getByRole("dialog");
   await expect.element(question).toBeVisible();
   expect(question.element().textContent).toContain(
-    `The phrases of the account b…@s….com are removed from this ${device}.`,
+    `The phrases and the progress of the account b…@s….com are removed from this ${device}.`,
   );
   await question.getByRole("button", { name: "Remove the progress" }).click();
   await expect.poll(() => removals).toEqual(["b…@s….com"]);

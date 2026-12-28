@@ -274,10 +274,17 @@ export class Device {
     return this.page.evaluate(readOpened);
   }
 
+  /** What the empty app says after a sign-out. */
+  get goodbye(): Locator {
+    return this.page.getByRole("dialog", { name: "You are signed out" });
+  }
+
   /** Signs out. The app then starts empty, at the landing page. */
   async signOut(): Promise<void> {
     await this.visit("/settings/account");
     await this.page.getByRole("button", { name: "Sign out" }).click();
+    await expect(this.goodbye).toContainText("are in your account");
+    await this.goodbye.getByRole("button", { name: "Go on" }).click();
     await this.expectEmptyStart();
   }
 

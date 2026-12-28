@@ -20,9 +20,6 @@ import {
   type AreaStorage,
 } from "../lib/area.ts";
 import type { UnclaimedProgress } from "../features/account/claim-sheet.tsx";
-import { parseChoices } from "../features/conversation/choices.parse.ts";
-import { noChoices, type Choices } from "../features/conversation/conversation-places.ts";
-import { conversationKey } from "../features/conversation/conversation-store.ts";
 import { AnsweredElsewhereError } from "../features/account/answered-elsewhere.ts";
 import { beforeLearning, type SharedBrowser } from "../lib/area-owners.ts";
 import type { InTurn } from "../lib/in-turn.ts";
@@ -34,6 +31,7 @@ import {
   type AreaRecordOptions,
 } from "./area-record.ts";
 import type { OldDatabase } from "./delete-old-areas.ts";
+import { hasTalkedIn, isNamedIn } from "./entered.ts";
 import { beginArea, fillArea } from "./new-area.ts";
 import { newSince, shareOfOthers } from "./new-since.ts";
 import { noteNo, type UnclaimedQuestion } from "./unclaimed.ts";
@@ -98,8 +96,10 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
       const signedIn = signedInHere();
       return signedIn?.token === asked.token ? signedIn : undefined;
     };
+    const learned = newSince(kept?.entries, now.entries);
+    const comesAlong = kept === undefined && isNamedIn(area.openStorage(), "");
     const found =
-      newSince(kept?.entries, now.entries) ??
+      (learned && { ...learned, ...(comesAlong && { hasNameToo: true }) }) ??
       (kept === undefined ? enteredBefore(area.openStorage()) : undefined);
     if (found === undefined) {
       if (stillHere() !== undefined) {
@@ -192,22 +192,13 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
 }
 
 /**
- * A name, a country or a work that somebody entered before the first sign-in here. It never travels, but whoever signs in
- * would see it as their own.
+ * A name, a country, a work or a talk at the drinks stall that somebody left before the first sign-in here. It never
+ * travels, but whoever signs in would see it as their own.
  */
 function enteredBefore(storage: AreaStorage): UnclaimedProgress | undefined {
   if (storage.getItem(guestsFirstKey) === null) return undefined;
-  const { name, country, ownCountry, occupation } = choicesIn(storage.getItem(conversationKey));
-  const isAnything = [name, country, ownCountry, occupation].some((one) => (one ?? "") !== "");
+  const isAnything = isNamedIn(storage, "") || hasTalkedIn(storage, "");
   return isAnything ? { opened: 0, saved: 0, phrases: [], isOnlyAboutThem: true } : undefined;
-}
-
-function choicesIn(kept: string | null): Choices {
-  try {
-    return parseChoices(kept);
-  } catch {
-    return noChoices;
-  }
 }
 
 /** What could not be noted now is noted at the next exchange, but not in an area that was left meanwhile. */

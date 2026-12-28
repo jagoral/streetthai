@@ -159,6 +159,8 @@ test("a sign-out without a signal keeps what was not sent, and sends it after th
   await phone.tapSave(true);
   await phone.page.goto("/settings/account");
   await phone.page.getByRole("button", { name: "Sign out" }).click();
+  await expect(phone.goodbye).toContainText("it keeps your progress on this phone, hidden");
+  await phone.goodbye.getByRole("button", { name: "Go on" }).click();
   await phone.expectEmptyStart();
   await phone.page.unroute(isApi);
   await phone.start();
@@ -289,6 +291,7 @@ test("two tabs of one laptop save, and after a sign-out in one the other shows n
   await phone.expectSaved("hello", "sorry");
 
   await laptop.signOut();
+  await expect(second.getByRole("dialog"), "only the tab that signed out says so").toHaveCount(0);
   await laptop.start();
   await expect(second.getByRole("button", { name: "Save phrase" })).toHaveAttribute(
     "aria-pressed",
@@ -315,6 +318,7 @@ test("somebody who comes back and signs in while buying loads the page once, bef
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
   await page.goto("/settings/account");
   await page.getByRole("button", { name: "Sign out" }).click();
+  await page.getByRole("button", { name: "Go on" }).click();
   await expect(page.getByRole("heading", { name: "Speak everyday Thai" })).toBeVisible();
 
   await page.goto("/plans");

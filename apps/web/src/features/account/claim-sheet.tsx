@@ -10,7 +10,9 @@ export interface UnclaimedProgress {
   readonly phrases: readonly string[];
   /** Somebody also removed a saved phrase here. A yes removes it from the account too. */
   readonly isAnythingRemoved?: boolean;
-  /** Only a name, a country or a work was entered here. It stays on this device, whatever the answer is. */
+  /** Somebody also entered a name, a country or a work here, and a yes shows it to this person. */
+  readonly hasNameToo?: boolean;
+  /** Only a name, a country, a work or a talk at the drinks stall is here. It stays on this device, whatever the answer is. */
   readonly isOnlyAboutThem?: boolean;
   /** Only the person who is asked is ever asked about it, because it may hold progress of theirs. */
   readonly isAskedOfThemAlone?: boolean;
@@ -54,7 +56,7 @@ export function ClaimSheet({
           {words.text}
           {words.afterNo !== "" && (
             <span className="mt-3 block">
-              {onClose === undefined ? `${words.afterNo}${words.wayBack}` : words.afterNo}
+              {`${words.afterNo}${onClose === undefined ? words.wayBack : words.wayBackHere}`}
             </span>
           )}
         </>
@@ -88,28 +90,41 @@ type DeviceWord = "phone" | "device";
  * yes does, and then what a no does.
  */
 function wordsFor(
-  { phrases, isAnythingRemoved, isAskedOfThemAlone, isOnlyAboutThem }: UnclaimedProgress,
+  {
+    phrases,
+    isAnythingRemoved,
+    isAskedOfThemAlone,
+    isOnlyAboutThem,
+    hasNameToo,
+  }: UnclaimedProgress,
   device: DeviceWord,
   meaningOf: ClaimSheetProps["meaningOf"],
 ) {
   if (isOnlyAboutThem)
     return {
       title: "Was this you?",
-      text: `Somebody has entered a name, a country or their work on this ${device} for the first conversation. If it was you, the app goes on using it here. If it was not you, you start without it. It is not sent to your account.`,
-      afterNo: "",
+      text: `Somebody has entered a name, a country or their work on this ${device}, or has talked at the drinks stall. If it was you, the app goes on using it here. It is not sent to your account.`,
+      afterNo: "If you say no, you start without it, and the app shows it to nobody.",
       wayBack: "",
+      wayBackHere: "",
       yes: "Yes, it was me",
       no: "No, it was not me",
     };
-  const removed = isAnythingRemoved
-    ? " If you say yes, what was removed here is removed from your account too."
-    : "";
+  const removed = [
+    isAnythingRemoved
+      ? " If you say yes, what was removed here is removed from your account too."
+      : "",
+    hasNameToo
+      ? ` If you say yes, the app also uses the name, the country or the work that was entered on this ${device}.`
+      : "",
+  ].join("");
   if (phrases.length === 0)
     return {
       title: "Is this progress yours?",
       text: `Something was learned or changed on this ${device}, and the app does not know by whom.${removed}${noWayBack}`,
       afterNo: "If you say no, your account stays as it was.",
       wayBack: "",
+      wayBackHere: "",
       yes: "Yes, it was me",
       no: "No, it was not me",
     };
@@ -124,6 +139,7 @@ function wordsFor(
     text: `${was} on this ${device}, and the app does not know by whom${names}.${removed}${noWayBack}`,
     afterNo: `If you say no, ${stay} on this ${device}${next}.`,
     wayBack: ` You can still add ${them} later in Settings.`,
+    wayBackHere: ` You can still add ${them} here later.`,
     yes: `Yes, add ${them} to my account`,
     no: `No, ${these} not mine`,
   };

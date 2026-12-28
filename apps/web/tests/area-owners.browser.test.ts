@@ -76,7 +76,7 @@ function openTab(release: Release = "second") {
     openStorage: area.openStorage,
     sleep: clock.sleep,
   });
-  const second = { sendLast: async () => {} };
+  const second = { sendLast: async () => true };
   const billingApi = createHttpBillingApiClient({
     session,
     sharedBrowser:

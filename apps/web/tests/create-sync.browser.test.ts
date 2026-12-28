@@ -5,6 +5,7 @@ import { clearTestDatabases } from "../../../packages/db/tests/clear-test-databa
 import { createPaymentNotes } from "../src/billing/payment-note.ts";
 import { createBrowserSessionStore } from "../src/billing/session-store.ts";
 import { conversationKey } from "../src/features/conversation/conversation-store.ts";
+import { stallVisitKey } from "../src/features/stall/stall-visits.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import {
@@ -664,6 +665,49 @@ test.each([
     expect(await bens.sync.findUnclaimed(), "it is asked once").toBeUndefined();
   },
 );
+
+test("a talk at the drinks stall alone is asked about too, and after a no nobody sees it", async () => {
+  const guest = await openTab(new ProgressServer());
+  const talk = JSON.stringify({ visits: 1, drink: "an iced tea", baht: 40, said: [] });
+  guest.area.openStorage().setItem(stallVisitKey, talk);
+  await enterArea(guest.browser, guest.session, ben);
+  const question = await guest.sync.findUnclaimed();
+  expect(question?.found).toMatchObject({ phrases: [], isOnlyAboutThem: true });
+  await question?.no();
+  await guest.close();
+  const bens = await openTab(new ProgressServer());
+  expect(bens.area.openStorage().getItem(stallVisitKey)).toBeNull();
+  expect(await bens.sync.findAllUnclaimed()).toEqual([]);
+});
+
+test("the question about phrases says when a name comes along, before a sign-in and in Settings after a no", async () => {
+  const guest = await openTab(new ProgressServer());
+  guest.area.openStorage().setItem(conversationKey, JSON.stringify({ name: "Guest" }));
+  guest.places.open({ id: "hello" });
+  await enterArea(guest.browser, guest.session, ben);
+  const question = await guest.sync.findUnclaimed();
+  expect(question?.found).toMatchObject({ opened: 1, hasNameToo: true });
+  await question?.no();
+  await guest.close();
+  const bens = await openTab(new ProgressServer());
+  const [offered] = await bens.sync.findAllUnclaimed();
+  expect(offered?.found).toMatchObject({ opened: 1, hasNameToo: true });
+  bens.area.openStorage().setItem(conversationKey, JSON.stringify({ name: "Ben" }));
+  const [again] = await bens.sync.findAllUnclaimed();
+  expect(again?.found, "Ben has a name of his own here").not.toHaveProperty("hasNameToo");
+});
+
+test("a sign-out knows whether the account holds everything", async () => {
+  const server = new ProgressServer();
+  const tab = await openTab(server);
+  await enterArea(tab.browser, tab.session, ann);
+  expect(await tab.sync.findUnclaimed()).toBeUndefined();
+  tab.places.open({ id: "hello" });
+  expect(await tab.sync.sendLast()).toBe(true);
+  tab.places.open({ id: "sorry" });
+  tab.line.isThere = false;
+  expect(await tab.sync.sendLast()).toBe(false);
+});
 
 test("a no is refused when somebody opens a payment while it is carried out", async () => {
   const server = new ProgressServer();

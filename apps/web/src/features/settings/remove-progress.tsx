@@ -60,7 +60,10 @@ export function RemoveProgressRow({ leftProgress, device, className }: RemovePro
         title={`Remove progress from this ${device}?`}
         text={
           <>
-            {`The phrases of ${account} are removed from this ${device}. Its name, country, work and last talk at the drinks stall are removed too, and do not come back. ${sent === "all" ? allComesBack : someComesBack} ${unlessDeleted}`}
+            {`The phrases and the progress of ${account} are removed from this ${device}. ${sent === "all" ? allComesBack : someComesBack} ${unlessDeleted}`}
+            <span className="mt-3 block">
+              {`The name, the country, the work and the last talk at the drinks stall that were entered on this ${device} are removed too, and do not come back.`}
+            </span>
             {sent !== "all" && (
               <strong className="mt-3 block font-medium text-foreground">
                 {sent === "some"
@@ -99,8 +102,7 @@ export function RemoveProgressRow({ leftProgress, device, className }: RemovePro
 type Step = "closed" | "looking" | "asking" | "removing" | "failed" | "paying";
 type Sent = "all" | "some" | "unknown";
 
-const allComesBack =
-  "All the phrases are also in the account and come back when you sign in again.";
+const allComesBack = "All of it is also in the account and comes back when you sign in again.";
 const someComesBack = "What is in the account comes back when you sign in again.";
 /** This device often cannot know that an account was deleted. */
 const unlessDeleted = "If you deleted the account, nothing comes back.";

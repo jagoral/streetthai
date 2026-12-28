@@ -7,7 +7,9 @@ import { useLearnerSession } from "../../billing/use-entitlement.ts";
 import { actionClassName } from "../../components/action-class.ts";
 import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.ts";
 import { supportEmail } from "../../legal/refund.ts";
+import { areaKey } from "../../lib/area.ts";
 import { leaveArea, type SharedBrowser } from "../../lib/area-owners.ts";
+import { noteSignOut } from "../../lib/signed-out.ts";
 import { isPaying, PaymentOpenError } from "../../lib/payment-hold.ts";
 import { cn } from "../../lib/utils.ts";
 import { accountCopy } from "../account/sign-in-copy.ts";
@@ -116,8 +118,9 @@ export async function signOut(
   const sharedBrowser = browserToLeave(billingApi);
   const signedIn = session.read();
   if (sharedBrowser !== undefined && signedIn !== null) {
-    await runBestEffort(() => sharedBrowser.sendLast?.());
+    const isAllSent = await sharedBrowser.sendLast?.().catch(() => false);
     await leaveArea(sharedBrowser, signedIn);
+    noteSignOut(sharedBrowser.openAll().getItem(areaKey) ?? "", isAllSent === true);
     void runBestEffort(() => billingApi.signOut());
     sharedBrowser.loadAnew("/");
     return true;

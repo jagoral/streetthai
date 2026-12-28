@@ -22,7 +22,13 @@ export interface LeftProgress extends RemovableOffer {
   readonly hidden: () => string | undefined;
   /** It is not theirs, so the app is empty from now on. What is hidden stays for its owner. */
   readonly startEmpty: () => void;
-  /** Whether there is a question whose it is: until an answer when it is hidden, and otherwise once a day. */
+  /** After a sign-out, until somebody has read it: whether the account held everything then. */
+  readonly signedOut: () => "all" | "some" | undefined;
+  readonly forgetSignOut: () => void;
+  /**
+   * Whether there is something to say: a sign-out that nobody has read about, or the question whose progress it is, until an
+   * answer when it is hidden, and otherwise once a day.
+   */
   readonly isToAsk: () => boolean;
   /** Notes that the question was closed today. */
   readonly noteAsked: () => void;

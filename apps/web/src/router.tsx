@@ -94,7 +94,7 @@ export function getRouter() {
     browser && hasExchange
       ? {
           ...browser,
-          sendLast: async () => progressSync?.sendLast(),
+          sendLast: async () => (await progressSync?.sendLast()) ?? false,
           endSession: async (token: string) => progressSync?.endSession(token),
         }
       : browser;

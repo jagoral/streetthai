@@ -115,16 +115,27 @@ test.each([["hello"], []].map((phrases) => [phrases] as const))(
   },
 );
 
+test.each([
+  ["with a name it says that a yes brings it along", true],
+  ["without one it does not", false],
+])("%s", async (_, hasNameToo) => {
+  const { sheet } = await ask(phone, ["hello"], false, { hasNameToo });
+  const words =
+    "If you say yes, the app also uses the name, the country or the work that was entered on this phone.";
+  expect(sheet.element().textContent.includes(words)).toBe(hasNameToo);
+});
+
 test("only a name is asked about in words of its own", async () => {
   const { sheet } = await ask(phone, [], false, { isOnlyAboutThem: true });
   expect(sheet.element().textContent).toContain(
-    "Somebody has entered a name, a country or their work on this phone for the first conversation. If it was you, the app goes on using it here. If it was not you, you start without it. It is not sent to your account.",
+    "Somebody has entered a name, a country or their work on this phone, or has talked at the drinks stall. If it was you, the app goes on using it here. It is not sent to your account.If you say no, you start without it, and the app shows it to nobody.",
   );
 });
 
 test("opened from Settings it can be closed, and sends nobody there", async () => {
   const { sheet, answers } = await ask(phone, many, true);
   expect(sheet.element().textContent).not.toContain("Settings");
+  expect(sheet.element().textContent).toContain("You can still add them here later.");
   await sheet.getByRole("button", { name: "Close" }).click();
   await userEvent.keyboard("{Escape}");
   expect(answers).toEqual(["closed", "closed"]);

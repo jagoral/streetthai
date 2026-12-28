@@ -5,20 +5,21 @@ import { PaymentOpenError } from "../../lib/payment-hold.ts";
 import { cn } from "../../lib/utils.ts";
 import { useIsDesktop } from "../../stage/stage-window.ts";
 import type { LeftProgress } from "../settings/left-progress.ts";
-import { answerClassName, QuestionSheet } from "./question-sheet.tsx";
+import { answerClassName, QuestionSheet, type QuestionSheetProps } from "./question-sheet.tsx";
 import type { RailSignInProps } from "./rail-sign-in.tsx";
 
 export interface EndedSessionProps extends Pick<
   RailSignInProps,
   "connection" | "billingApi" | "clock"
 > {
-  readonly left: Pick<LeftProgress, "hidden" | "startEmpty" | "isToAsk" | "noteAsked" | "leave">;
+  readonly left: Omit<LeftProgress, "toRemove">;
 }
 
 /**
  * Asks whose account it is after a session has ended by itself. The app has hidden its phrases, so the question stays until
  * somebody signs in or starts empty. An older version left the phrases in sight. Then it comes once a day, and nobody has to
- * answer: what is learned meanwhile is asked about at the next sign-in.
+ * answer: what is learned meanwhile is asked about at the next sign-in. After a sign-out it says instead what became of the
+ * progress.
  */
 export function EndedSession({ left, ...signIn }: EndedSessionProps) {
   const session = useLearnerSession(signIn.billingApi.session);
@@ -27,12 +28,16 @@ export function EndedSession({ left, ...signIn }: EndedSessionProps) {
   const nothing = useRef<HTMLElement>(null);
 
   const account = left.hidden();
+  const signedOut = left.signedOut();
+  /** The account that somebody wanted to sign in to. Its owner never sees the end of it, because the app loads anew. */
+  const [wanted, setWanted] = useState<string>();
 
   async function leave() {
     if (step === "leaving") return;
     if (account !== undefined) {
       try {
         left.startEmpty();
+        setWanted(undefined);
         setStep("closed");
       } catch {
         setStep("failed");
@@ -59,6 +64,33 @@ export function EndedSession({ left, ...signIn }: EndedSessionProps) {
         <SignIn {...signIn} open onOpenChange={() => setStep("asking")} item={nothing} />
       </Suspense>
     );
+  if (session !== null && wanted !== undefined)
+    return (
+      <Notice
+        title="The hidden phrases did not come back"
+        text={
+          <>
+            {"You are signed in, but the phrases that are hidden here belong to another account, "}
+            <strong className="font-medium wrap-anywhere text-foreground">{wanted}</strong>
+            {
+              ". If you have used another email address before, sign out and sign in with that one. If that account was deleted, its phrases do not come back."
+            }
+          </>
+        }
+        onRead={() => setWanted(undefined)}
+      />
+    );
+  if (session === null && signedOut !== undefined && step === "asking")
+    return (
+      <Notice
+        title="You are signed out"
+        text={signedOut === "all" ? allSent(device) : notAllSent(device)}
+        onRead={() => {
+          left.forgetSignOut();
+          setStep("closed");
+        }}
+      />
+    );
   if (session !== null || step === "closed" || (step === "asking" && !left.isToAsk())) return null;
   return (
     <QuestionSheet
@@ -74,7 +106,14 @@ export function EndedSession({ left, ...signIn }: EndedSessionProps) {
             : "A payment is open in another tab. Finish it or close it first, and then answer here."}
         </p>
       )}
-      <button type="button" onClick={() => setStep("signing in")} className={answerClassName}>
+      <button
+        type="button"
+        onClick={() => {
+          setWanted(account);
+          setStep("signing in");
+        }}
+        className={answerClassName}
+      >
         Yes, sign in
       </button>
       <button
@@ -96,14 +135,39 @@ export function EndedSession({ left, ...signIn }: EndedSessionProps) {
 
 type DeviceWord = "phone" | "device";
 
-/** First that nothing is lost, then why, and last the one case in which nothing comes back. */
+interface NoticeProps extends Pick<QuestionSheetProps, "title" | "text"> {
+  readonly onRead: () => void;
+}
+
+function Notice({ title, text, onRead }: NoticeProps) {
+  return (
+    <QuestionSheet open onClose={onRead} title={title} text={text}>
+      <button type="button" onClick={onRead} className={answerClassName}>
+        Go on
+      </button>
+    </QuestionSheet>
+  );
+}
+
+const allSent = (device: DeviceWord) =>
+  `Your phrases and your progress are in your account. The app removes them from this ${device}, and they come back when you sign in again.`;
+
+const notAllSent = (device: DeviceWord) =>
+  `The app could not make sure that everything is in your account. So it keeps your progress on this ${device}, hidden. Sign in here again when you have a signal, and the app sends the rest.`;
+
+/**
+ * What happened, and then what each answer does. The server cannot tell an account that was deleted from one that was away
+ * for long, so every sentence is true for both, and that case is named only after a sign-in that did not bring the phrases back.
+ */
 function Hidden({ account, device }: Record<"account", string> & Record<"device", DeviceWord>) {
   return (
     <>
       <strong className="font-medium wrap-anywhere text-foreground">{account}</strong>
-      {` is signed out on this ${device}. The phrases of this account are safe. They are hidden now, and they come back when you sign in again.`}
+      {` is signed out on this ${device}, for example because it had no contact with our server for 90 days. Nothing was deleted on this ${device}. The phrases of this account are only hidden.`}
       <span className="mt-3 block">
-        {`This happens when the app has had no contact with our server for 90 days, or when the account was deleted. The phrases of a deleted account do not come back.`}
+        {
+          "If it is your account, sign in to it, and they come back. If you say no, they stay hidden here for their owner."
+        }
       </span>
     </>
   );
