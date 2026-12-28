@@ -6,7 +6,7 @@ export interface RuleProof {
 }
 
 /** Constants of a model that differ from its `.cfg`, by name. */
-export type Bounds = Readonly<Record<string, number>>;
+export type Bounds = Readonly<Record<string, number | string>>;
 
 /** One model: the bounds within which it must hold, and one proof for each of its rules. */
 export interface ModelProofs {
@@ -54,7 +54,11 @@ export const modelProofs: Readonly<Record<string, ModelProofs>> = {
       { MAX_OLD_WRITES: 1, MAX_LOST_KEYS: 0, MAX_CRASHES: 0 },
       { OLD_RELEASE: 1, MAX_LOST_KEYS: 0, MAX_CRASHES: 0 },
     ],
-    holdsWidely: [{ MAX_SIGN_INS: 3, MAX_REMOVALS: 0 }],
+    holdsWidely: ["{}", "{1}", "{2}", "{1, 2}"].map((GUEST_LEARNS) => ({
+      MAX_SIGN_INS: 3,
+      MAX_REMOVALS: 0,
+      GUEST_LEARNS,
+    })),
     reaches: ["NeverBothServed", "NeverJoinsAfterYes"],
     rules: [
       { rule: "each area has its own names", breaks: "OnlyTheirOwn" },

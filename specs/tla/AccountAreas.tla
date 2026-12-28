@@ -33,11 +33,11 @@
         what the first area held, and can write it back after the area was emptied.
 
   Last confirmed sync commit:
-    the commit that adds endSession, for the functions above
+    75ef68b47, for the functions above
 
   Bounds: two tabs, two accounts, four areas, one crash, one loss of localStorage and one removal. AccountAreas.cfg
   allows two facts and two sign-ins; tools/tla/rule-proofs.ts adds one fact with three sign-ins, and, for
-  `bun run verify:sync-wide`, two facts with three sign-ins and no removal. One more run lets an old tab write once, and one
+  `bun run verify:sync-wide`, two facts with three sign-ins and no removal, in four parts that together are the whole (GUEST_LEARNS). One more run lets an old tab write once, and one
   begins with the area of an earlier release that kept no record, both without a crash or a loss.
 
   Rules: WITHOUT takes rules out. AccountAreas.cfg takes none. tools/tla/check-rules.ts takes out one after
@@ -69,7 +69,7 @@
 
 EXTENDS Integers, FiniteSets, TLC
 
-CONSTANTS TABS, ACCOUNTS, NOBODY, MAX_FACTS, MAX_AREAS, MAX_SIGN_INS, MAX_CRASHES, MAX_LOST_KEYS, MAX_REMOVALS, MAX_OLD_WRITES, OLD_RELEASE, WITHOUT
+CONSTANTS TABS, ACCOUNTS, NOBODY, MAX_FACTS, MAX_AREAS, MAX_SIGN_INS, MAX_CRASHES, MAX_LOST_KEYS, MAX_REMOVALS, MAX_OLD_WRITES, OLD_RELEASE, GUEST_LEARNS, WITHOUT
 
 Rules == {
   "each area has its own names",
@@ -194,9 +194,13 @@ Learn(t) ==
 \* What a tab does that notices that the storage it opened is gone.
 IsKept(t) == Has("a tab that stayed open during a loss writes nothing") => t \notin stale
 
+\* Each fact reaches the disk once, and a guest has learned it or somebody who is signed in. So the runs with all sets of
+\* facts in GUEST_LEARNS together check everything that one run without this split does. {0} means no split.
+IsInThisPart(f) == 0 \in GUEST_LEARNS \/ ((f \in GUEST_LEARNS) <=> (f \in needsYes))
+
 \* The write reaches the disk, whatever happened meanwhile.
 Write(t) ==
-  /\ writing[t] # NoWrite /\ IsKept(t)
+  /\ writing[t] # NoWrite /\ IsKept(t) /\ IsInThisPart(writing[t].fact)
   /\ LET w == writing[t]
          place == PlaceOf(w.area) IN
      /\ facts' = IF place \in exists THEN [facts EXCEPT ![place] = @ \cup {w.fact}] ELSE facts
