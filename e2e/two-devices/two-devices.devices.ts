@@ -180,7 +180,7 @@ test("after a session has ended nobody sees the phrases, in no tab, until their 
   const second = await laptop.secondTab();
   await laptop.visit("/phrases/hello", second);
   await laptop.askApi((route) => route.fulfill({ status: 401, body: "Sign in to the hotel" }));
-  await laptop.visit("/phrases/sorry");
+  await laptop.page.goto("/phrases/sorry");
   await laptop.tapSave(true);
   await laptop.endSessionsOf(ann);
   await laptop.page.reload();
@@ -265,7 +265,7 @@ test("what somebody learns in the empty app after an ended session joins the acc
   expect([...phone.sent, ...laptop.sent].join()).not.toContain("sorry");
 
   await ofPhone.getByRole("button", { name: "Yes, add it to my account" }).click();
-  await phone.page.getByRole("button", { name: "Go on" }).click();
+  await phone.loadAnewBy(phone.page.getByRole("button", { name: "Go on" }));
   await phone.expectSaved("hello", "sorry");
   await laptop.expectSaved("hello", "sorry");
 });

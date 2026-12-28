@@ -107,6 +107,7 @@ describe("GET /api/v1/checkout/config", () => {
         monthly: "pri_mo_2",
         annual: "pri_yr_3",
       },
+      isMonthlyPassOffered: false,
     });
     expect(text).not.toContain("pdl_ntfset_super_secret");
   });
@@ -150,6 +151,8 @@ describe("GET /api/v1/learner/entitlement", () => {
       checkedAt: fixedNow.toISOString(),
       subscriptionActive: false,
       offlineAllowanceDays: 7,
+      pass: null,
+      freeDays: 7,
     });
   });
 });
@@ -248,6 +251,8 @@ describe("POST /api/v1/webhooks/paddle", () => {
       checkedAt: fixedNow.toISOString(),
       subscriptionActive: false,
       offlineAllowanceDays: 7,
+      pass: null,
+      freeDays: 90,
     });
 
     const retry = await app.handle(signedWebhookRequest(payload));
@@ -368,7 +373,7 @@ describe("POST /api/v1/webhooks/paddle", () => {
     ]);
   });
 
-  test("emits concurrentAnomaly and preserves longer expiry when subscription.updated renews over an active Thailand Pass", async () => {
+  test("the monthly Pass takes over a 90-day Pass that still runs, with its days as free days", async () => {
     const { logger, events } = recordingLogger();
     const store = memoryEntitlementStore({ knownLearnerIds: new Set(["learner-1"]) });
     const app = createTestApi({
@@ -402,12 +407,16 @@ describe("POST /api/v1/webhooks/paddle", () => {
     const renewal = await app.handle(
       signedWebhookRequest({
         event_id: "evt_sub_renew",
-        event_type: "subscription.updated",
+        event_type: "subscription.trialing",
         occurred_at: new Date(fixedNow.getTime() + 1000).toISOString(),
         data: {
           id: "sub_1",
-          status: "active",
-          current_billing_period: { ends_at: day(30).toISOString() },
+          status: "trialing",
+          updated_at: new Date(fixedNow.getTime() + 1000).toISOString(),
+          current_billing_period: {
+            starts_at: fixedNow.toISOString(),
+            ends_at: day(90).toISOString(),
+          },
           custom_data: { learnerId: "learner-1" },
         },
       }),
@@ -424,8 +433,8 @@ describe("POST /api/v1/webhooks/paddle", () => {
       previousEntitlement: "thailand_pass",
       newEntitlement: "subscription",
       newExpiresAt: day(90).toISOString(),
-      concurrentAnomaly: true,
-      webhookAnomaly: true,
+      concurrentAnomaly: false,
+      webhookAnomaly: false,
     });
   });
 
@@ -454,7 +463,11 @@ describe("POST /api/v1/webhooks/paddle", () => {
         data: {
           id: "sub_annual",
           status: "active",
-          current_billing_period: { ends_at: day(365).toISOString() },
+          updated_at: fixedNow.toISOString(),
+          current_billing_period: {
+            starts_at: fixedNow.toISOString(),
+            ends_at: day(365).toISOString(),
+          },
           custom_data: { learnerId: "learner-1" },
         },
       }),
@@ -496,7 +509,7 @@ describe("POST /api/v1/webhooks/paddle", () => {
   test("returns 500 internal error so Paddle retries when the database store fails", async () => {
     const { logger, events } = recordingLogger();
     const failingStore: EntitlementStore = {
-      getByLearnerId: async () => null,
+      ...memoryEntitlementStore(),
       ingestPaddleWebhook: async () => {
         throw new TypeError("connection refused to neon.tech");
       },
@@ -694,7 +707,11 @@ describe("POST /api/v1/webhooks/paddle", () => {
         data: {
           id: "sub_2",
           status: "active",
-          current_billing_period: { ends_at: day(30).toISOString() },
+          updated_at: day(1).toISOString(),
+          current_billing_period: {
+            starts_at: day(1).toISOString(),
+            ends_at: day(30).toISOString(),
+          },
           custom_data: { learnerId: "learner-2" },
         },
       }),
@@ -707,6 +724,8 @@ describe("POST /api/v1/webhooks/paddle", () => {
         data: {
           id: "sub_2",
           status: "canceled",
+          updated_at: day(5).toISOString(),
+          current_billing_period: null,
           custom_data: { learnerId: "learner-2" },
         },
       }),
@@ -719,7 +738,11 @@ describe("POST /api/v1/webhooks/paddle", () => {
         data: {
           id: "sub_2",
           status: "active",
-          current_billing_period: { ends_at: day(60).toISOString() },
+          updated_at: day(3).toISOString(),
+          current_billing_period: {
+            starts_at: day(3).toISOString(),
+            ends_at: day(60).toISOString(),
+          },
           custom_data: { learnerId: "learner-2" },
         },
       }),

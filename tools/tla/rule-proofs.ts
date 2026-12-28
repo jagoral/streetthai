@@ -103,6 +103,30 @@ export const modelProofs: Readonly<Record<string, ModelProofs>> = {
       },
     ],
   },
+  PassMonthly: {
+    holdsWithin: [{}],
+    holdsWidely: [{ MAX_TIME: 6, MAX_CHANGES: 9 }],
+    reaches: ["NeverTwoMonths", "NeverGivenBack", "NeverOnAgain"],
+    rules: [
+      { rule: "the newest message wins", breaks: "TheRowNeverGoesBack" },
+      { rule: "a refused payment opens nothing", breaks: "OpenIsPaid" },
+      { rule: "a cancel is written down before Paddle is asked", breaks: "NothingAfterACancel" },
+      { rule: "a payment after a cancel goes back", breaks: "NothingAfterACancel" },
+      { rule: "a payment goes back before its subscription ends", breaks: "NothingAfterACancel" },
+      { rule: "the row is brought up to date before a subscription ends", breaks: "OpenIsPaid" },
+      { rule: "a cancel that Paddle refused is asked again", breaks: "CancelInTimeTakesNothing" },
+      { rule: "one subscription for one account", breaks: "OnePaymentForEachMonth" },
+      { rule: "free days are given once", breaks: "FreeDaysOnce" },
+      { rule: "a deleted account pays nothing", breaks: "NothingAfterADeletion" },
+      { rule: "the server looks at Paddle by itself", breaks: "PaidIsOpen" },
+      { rule: "an unknown account is not a deleted one", breaks: "NobodyIsEndedByMistake" },
+      { rule: "only one place ends subscriptions", breaks: "NobodyIsEndedByMistake" },
+      {
+        rule: "one hour more while the payment is on its way",
+        breaks: "NoLockInThePaymentHour",
+      },
+    ],
+  },
 };
 
 /**

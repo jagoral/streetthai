@@ -12,7 +12,7 @@ import {
   type Box,
 } from "./screen-checks.ts";
 import { holdAnimations } from "./stepped-motion.ts";
-import { touch } from "./touch.ts";
+import { mouse, touch } from "./touch.ts";
 import { clipOf, wordSetCatalog } from "./word-set-library.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
 
@@ -159,30 +159,49 @@ test("the list follows the words until the Learner moves it, and again after a t
   }
 });
 
-test("a finger stops the list where it is, also on its last way", async () => {
-  await setMotion("no-preference");
+test("a mouse that is down on a row still chooses it when the next word comes meanwhile", async () => {
   await page.viewport(390, 640);
   const { audio } = await openFruit();
   await button("Play all words").click();
-  await word(/^orange/).click();
+  await word(/^pineapple/).click();
   window.scrollTo(0, 0);
-  await twoFrames();
-  const place = new Promise<number>((resolve) => {
-    window.addEventListener(
-      "scroll",
-      () => {
-        window.dispatchEvent(new Event("touchstart"));
-        resolve(window.scrollY);
-      },
-      { once: true },
-    );
-  });
-  audio.finish();
-  expect(await place).toBeGreaterThan(0);
-  await twoFrames();
-  await twoFrames();
-  expect(window.scrollY).toBe(await place);
+  const row = boxOf(word(/^mango,/).element());
+  await mouse("mousePressed", row);
+  await playThrough(audio, audio.started.length + 1);
+  await mouse("mouseReleased", row);
+  await expect.poll(marked).toEqual(["mango, má high tone, mûang falling tone"]);
+  expect(audio.started.at(-1)).toBe(clipOf("word-mango"));
+  await playThrough(audio, audio.started.length + 1);
+  expect(audio.started.at(-1)).toBe(clipOf("word-banana"));
 });
+
+test.each(["touchstart", "pointerdown"])(
+  "%s stops the list where it is, also on its last way",
+  async (press) => {
+    await setMotion("no-preference");
+    await page.viewport(390, 640);
+    const { audio } = await openFruit();
+    await button("Play all words").click();
+    await word(/^orange/).click();
+    window.scrollTo(0, 0);
+    await twoFrames();
+    const place = new Promise<number>((resolve) => {
+      window.addEventListener(
+        "scroll",
+        () => {
+          window.dispatchEvent(new Event(press));
+          resolve(window.scrollY);
+        },
+        { once: true },
+      );
+    });
+    audio.finish();
+    expect(await place).toBeGreaterThan(0);
+    await twoFrames();
+    await twoFrames();
+    expect(window.scrollY).toBe(await place);
+  },
+);
 
 test("a finger on Stop that lifts after the last word starts nothing, and Enter then plays", async () => {
   const { audio } = await openFruit();

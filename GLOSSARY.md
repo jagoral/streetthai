@@ -9,8 +9,8 @@ classDiagram
     direction TB
 
     Learner "1" *-- "1" Entitlement : holds
-    ThailandPass ..> Entitlement : grants 90-day non-renewing
-    Subscription ..> Entitlement : grants recurring
+    ThailandPass ..> Entitlement : grants monthly, renews until cancelled
+    FreeTrial ..> ThailandPass : its first 7 days
     Learner "1" *-- "1" MemoryBank : owns
     MemoryBank "1" *-- "*" PhraseCard : saves
     Topic "1" *-- "1" StudioPack : ships as
@@ -37,19 +37,19 @@ An English-speaking long-stay visitor or traveler in Thailand using StreetThai.
 _Avoid_: user, student, customer
 
 **Entitlement**:
-The **Learner**'s current access state (Free, or paid via a **Thailand Pass** or **Subscription**), including any active **Offline Allowance** window.
+The **Learner**'s current access state (Free, or open through a **Thailand Pass**), including any active **Offline Allowance** window.
 _Avoid_: plan, license, tier
 
 **Thailand Pass**:
-A one-time, tax-inclusive, non-renewing 90-day purchase that grants paid **Entitlement** and stacks on remaining days when extended early.
-_Avoid_: Pro, plan, 90-Day Pass, 90-day subscription, pass renewal
+The only thing that StreetThai sells: $9.99 a month, tax included, taken again every month until the **Learner** cancels. It grants paid **Entitlement**.
+_Avoid_: subscription, Pro, plan, membership, 90-Day Pass, monthly pass
 
-**Subscription**:
-A recurring monthly or yearly plan that grants paid **Entitlement**, with an optional 7-day no-card trial.
-_Avoid_: pass
+**Free Trial**:
+The first 7 days of a **Thailand Pass**, once per account. The **Learner** gives a card and pays $0; the first $9.99 is taken when the days end, unless they cancelled before.
+_Avoid_: free week, test period, no-card trial
 
 **Offline Allowance**:
-The bounded post-expiry window (7 days) during which an offline device retains paid **Entitlement** before requiring online revalidation.
+The 7 days after a paid month during which an offline device retains paid **Entitlement** before requiring online revalidation. A **Free Trial** has none.
 _Avoid_: buffer, cache window, offline grace
 
 ## Curated Content & Safety

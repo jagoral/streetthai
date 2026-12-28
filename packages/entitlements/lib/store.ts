@@ -1,6 +1,12 @@
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, inArray, sql } from "drizzle-orm";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import { learnerEntitlements, paddleWebhookEvents } from "../schema.ts";
+import {
+  isRunning,
+  paddleSubscriptionStatuses,
+  rowAfterMessage,
+  type PaddleSubscriptionStatus,
+} from "./monthly-pass.ts";
 import type { PaddleWebhookIgnoreReason, ParsedPaddleWebhook } from "./parse/paddle-webhook.ts";
 import {
   entitlementStatusSchema,
@@ -12,6 +18,14 @@ import {
   type EntitlementStatus,
   type EntitlementTransitionEvent,
 } from "./state-machine.ts";
+
+/** The row that a transaction has just made is not there. */
+export class MissingRowError extends Error {
+  constructor(learnerId: string) {
+    super(`No Entitlement row for ${learnerId}`);
+    this.name = "MissingRowError";
+  }
+}
 
 export type PaddleWebhookOutcome =
   | "applied"
@@ -37,7 +51,25 @@ export interface StoredEntitlement {
   lastEventOccurredAt: Date | null;
   art16mConsentedAt: Date | null;
   legalTextDate: string | null;
+  /** What Paddle last said about the subscription, or `null` without one. */
+  paddleStatus: PaddleSubscriptionStatus | null;
+  /** When the Learner cancelled. It stays until they turn the Pass on again. */
+  cancelAskedAt: Date | null;
+  /** When the email before the first payment went out. */
+  remindedAt: Date | null;
+  /** The Learner's time zone at the checkout, for the hours in our emails. */
+  timeZone: string | null;
 }
+
+/** What our database knows about an account at one moment. */
+export interface AccountSight {
+  readonly learnerId: string;
+  readonly row: StoredEntitlement | null;
+  readonly isAccountThere: boolean;
+}
+
+/** Returns the row as it should become, or `null` to leave it alone. */
+export type RowChange = (row: StoredEntitlement) => StoredEntitlement | null;
 
 /**
  * Outcome returned by `EntitlementStore.ingestPaddleWebhook` for wide-event instrumentation.
@@ -53,6 +85,8 @@ export type WebhookIngestionResult =
       readonly entitlementChanged: boolean;
       readonly concurrentAnomaly: boolean;
       readonly hasArt16mConsent: boolean;
+      /** The subscription that became the one of this account with this message. */
+      readonly startedSubscriptionId: string | null;
     }
   | {
       readonly result: "duplicate";
@@ -74,6 +108,14 @@ export type WebhookIngestionResult =
 export interface EntitlementStore {
   getByLearnerId(learnerId: string): Promise<StoredEntitlement | null>;
   ingestPaddleWebhook(event: ParsedPaddleWebhook, now: Date): Promise<WebhookIngestionResult>;
+  /** Makes the row of an account that is there, so that a later deletion can be told from an unknown account. */
+  openRow(learnerId: string, timeZone: string, now: Date): Promise<StoredEntitlement | null>;
+  /** Changes one row while nobody else can. Answers the row as it is afterwards, or `null` without one. */
+  changeRow(learnerId: string, change: RowChange, now: Date): Promise<StoredEntitlement | null>;
+  /** The rows and the accounts of these Learners, read at one moment. */
+  lookAt(learnerIds: readonly string[]): Promise<readonly AccountSight[]>;
+  /** The Learners whose subscription still runs, as far as our rows know. */
+  listSubscribed(): Promise<readonly string[]>;
 }
 
 /**
@@ -114,17 +156,7 @@ export function drizzleEntitlementStore(
         .from(learnerEntitlements)
         .where(eq(learnerEntitlements.learnerId, learnerId))
         .limit(1);
-      if (row === undefined) return null;
-      return {
-        status: entitlementStatusSchema.parse(row.status),
-        expiresAt: row.expiresAt,
-        subscriptionActive: row.subscriptionActive,
-        paddleCustomerId: row.paddleCustomerId,
-        paddleSubscriptionId: row.paddleSubscriptionId,
-        lastEventOccurredAt: row.lastEventOccurredAt,
-        art16mConsentedAt: row.art16mConsentedAt,
-        legalTextDate: row.legalTextDate,
-      };
+      return row === undefined ? null : fromDrizzleRow(row);
     },
 
     async ingestPaddleWebhook(
@@ -169,15 +201,20 @@ export function drizzleEntitlementStore(
           .for("update")
           .limit(1);
 
-        if (
-          isSubscriptionWebhook(event) &&
-          currentRow?.lastEventOccurredAt !== null &&
-          currentRow?.lastEventOccurredAt !== undefined &&
-          event.occurredAt.getTime() < currentRow.lastEventOccurredAt.getTime()
-        ) {
-          const inserted = await insertWebhookEvent(tx, event, learnerId, "stale", now);
+        if (currentRow === undefined) throw new MissingRowError(learnerId);
+        const current = fromDrizzleRow(currentRow);
+        if (event.kind === "subscription.changed") {
+          const next = rowAfterMessage(current, event.subscription);
+          const outcome = next === null ? "stale" : "applied";
+          const inserted = await insertWebhookEvent(tx, event, learnerId, outcome, now);
           if (!inserted) return duplicateResult("duplicate_event_id");
-          return ignoredResult("stale_webhook", null, false);
+          if (next === null) return ignoredResult("stale_webhook", null, false);
+          const agreed = withAgreement(next, event);
+          await tx
+            .update(learnerEntitlements)
+            .set({ ...agreed, updatedAt: now })
+            .where(eq(learnerEntitlements.learnerId, learnerId));
+          return subscriptionResult(learnerId, current, agreed, event, now);
         }
 
         const inserted = await insertWebhookEvent(tx, event, learnerId, "applied", now);
@@ -209,33 +246,28 @@ export function drizzleEntitlementStore(
           return duplicateResult("duplicate_event_id");
         }
 
-        const currentState: EntitlementState =
-          currentRow === undefined
-            ? INITIAL_ENTITLEMENT_STATE
-            : {
-                status: entitlementStatusSchema.parse(currentRow.status),
-                expiresAt: currentRow.expiresAt,
-                subscriptionActive: currentRow.subscriptionActive,
-              };
-
+        const currentState: EntitlementState = current;
         const previousEffective = resolveEffectiveEntitlement(currentState, now);
-        const transition = reduceEntitlement(currentState, toTransitionEvent(event), now);
-        const nextEffective = resolveEffectiveEntitlement(transition.state, now);
+        const isBesideSubscription = isRunning(current.paddleStatus);
+        const nextState = isBesideSubscription
+          ? currentState
+          : reduceEntitlement(currentState, toTransitionEvent(event), now);
+        const nextEffective = resolveEffectiveEntitlement(nextState, now);
 
-        const nextCustomerId = event.customerId ?? currentRow?.paddleCustomerId ?? null;
-        const nextSubscriptionId = event.subscriptionId ?? currentRow?.paddleSubscriptionId ?? null;
-        const nextLastEventOccurredAt = maxDate(currentRow?.lastEventOccurredAt, event.occurredAt);
+        const nextCustomerId = event.customerId ?? currentRow.paddleCustomerId ?? null;
+        const nextSubscriptionId = event.subscriptionId ?? currentRow.paddleSubscriptionId ?? null;
+        const nextLastEventOccurredAt = maxDate(currentRow.lastEventOccurredAt, event.occurredAt);
         const nextArt16mConsentedAt =
-          event.customData.art16mConsentedAt ?? currentRow?.art16mConsentedAt ?? null;
+          event.customData.art16mConsentedAt ?? currentRow.art16mConsentedAt ?? null;
         const nextLegalTextDate =
-          event.customData.legalTextDate ?? currentRow?.legalTextDate ?? null;
+          event.customData.legalTextDate ?? currentRow.legalTextDate ?? null;
 
         await tx
           .update(learnerEntitlements)
           .set({
-            status: transition.state.status,
-            expiresAt: transition.state.expiresAt,
-            subscriptionActive: transition.state.subscriptionActive,
+            status: nextState.status,
+            expiresAt: nextState.expiresAt,
+            subscriptionActive: nextState.subscriptionActive,
             paddleCustomerId: nextCustomerId,
             paddleSubscriptionId: nextSubscriptionId,
             lastEventOccurredAt: nextLastEventOccurredAt,
@@ -255,13 +287,77 @@ export function drizzleEntitlementStore(
           entitlementChanged: didEntitlementChange(
             currentState,
             previousEffective,
-            transition.state,
+            nextState,
             nextEffective,
           ),
-          concurrentAnomaly: transition.concurrentAnomaly,
+          concurrentAnomaly: isBesideSubscription,
           hasArt16mConsent: event.customData.art16mConsentedAt !== null,
+          startedSubscriptionId: null,
         };
       });
+    },
+
+    async openRow(learnerId, timeZone, now) {
+      return db.transaction(async (tx) => {
+        if (!(await checkLearnerExists(tx, learnerId))) return null;
+        const [row] = await tx
+          .insert(learnerEntitlements)
+          .values({ learnerId, status: "free", timeZone, createdAt: now, updatedAt: now })
+          .onConflictDoUpdate({
+            target: learnerEntitlements.learnerId,
+            set: { timeZone, updatedAt: now },
+          })
+          .returning();
+        return row === undefined ? null : fromDrizzleRow(row);
+      });
+    },
+
+    async changeRow(learnerId, change, now) {
+      return db.transaction(async (tx) => {
+        const [row] = await tx
+          .select()
+          .from(learnerEntitlements)
+          .where(eq(learnerEntitlements.learnerId, learnerId))
+          .for("update")
+          .limit(1);
+        if (row === undefined) return null;
+        const current = fromDrizzleRow(row);
+        const next = change(current);
+        if (next === null) return current;
+        await tx
+          .update(learnerEntitlements)
+          .set({ ...next, updatedAt: now })
+          .where(eq(learnerEntitlements.learnerId, learnerId));
+        return next;
+      });
+    },
+
+    async lookAt(learnerIds) {
+      if (learnerIds.length === 0) return [];
+      return db.transaction(async (tx) => {
+        const rows = await tx
+          .select()
+          .from(learnerEntitlements)
+          .where(inArray(learnerEntitlements.learnerId, [...learnerIds]));
+        const sights: AccountSight[] = [];
+        for (const learnerId of learnerIds) {
+          const row = rows.find((found) => found.learnerId === learnerId);
+          sights.push({
+            learnerId,
+            row: row === undefined ? null : fromDrizzleRow(row),
+            isAccountThere: await checkLearnerExists(tx, learnerId),
+          });
+        }
+        return sights;
+      });
+    },
+
+    async listSubscribed() {
+      const rows = await db
+        .select({ learnerId: learnerEntitlements.learnerId })
+        .from(learnerEntitlements)
+        .where(eq(learnerEntitlements.subscriptionActive, true));
+      return rows.map(({ learnerId }) => learnerId);
     },
   };
 }
@@ -329,28 +425,25 @@ export function memoryEntitlementStore(
       }
 
       const existing = entitlements.get(learnerId);
-      if (
-        isSubscriptionWebhook(event) &&
-        existing?.lastEventOccurredAt !== null &&
-        existing?.lastEventOccurredAt !== undefined &&
-        event.occurredAt.getTime() < existing.lastEventOccurredAt.getTime()
-      ) {
-        eventsById.set(event.eventId, toMemoryRecord(event, learnerId, "stale", now));
-        return ignoredResult("stale_webhook", null, false);
+      if (event.kind === "subscription.changed") {
+        const current = existing ?? emptyRow;
+        const next = rowAfterMessage(current, event.subscription);
+        const outcome = next === null ? "stale" : "applied";
+        eventsById.set(event.eventId, toMemoryRecord(event, learnerId, outcome, now));
+        if (next === null) return ignoredResult("stale_webhook", null, false);
+        const agreed = withAgreement(next, event);
+        entitlements.set(learnerId, agreed);
+        return subscriptionResult(learnerId, current, agreed, event, now);
       }
 
-      const currentState: EntitlementState =
-        existing === undefined
-          ? INITIAL_ENTITLEMENT_STATE
-          : {
-              status: existing.status,
-              expiresAt: existing.expiresAt,
-              subscriptionActive: existing.subscriptionActive,
-            };
-
+      const current = existing ?? emptyRow;
+      const currentState: EntitlementState = current;
       const previousEffective = resolveEffectiveEntitlement(currentState, now);
-      const transition = reduceEntitlement(currentState, toTransitionEvent(event), now);
-      const nextEffective = resolveEffectiveEntitlement(transition.state, now);
+      const isBesideSubscription = isRunning(current.paddleStatus);
+      const nextState = isBesideSubscription
+        ? currentState
+        : reduceEntitlement(currentState, toTransitionEvent(event), now);
+      const nextEffective = resolveEffectiveEntitlement(nextState, now);
 
       eventsById.set(event.eventId, toMemoryRecord(event, learnerId, "applied", now));
       if (event.kind === "thailand_pass.activated") {
@@ -360,9 +453,10 @@ export function memoryEntitlementStore(
       }
 
       entitlements.set(learnerId, {
-        status: transition.state.status,
-        expiresAt: transition.state.expiresAt,
-        subscriptionActive: transition.state.subscriptionActive,
+        ...(existing ?? emptyRow),
+        status: nextState.status,
+        expiresAt: nextState.expiresAt,
+        subscriptionActive: nextState.subscriptionActive,
         paddleCustomerId: event.customerId ?? existing?.paddleCustomerId ?? null,
         paddleSubscriptionId: event.subscriptionId ?? existing?.paddleSubscriptionId ?? null,
         lastEventOccurredAt: maxDate(existing?.lastEventOccurredAt, event.occurredAt),
@@ -381,15 +475,60 @@ export function memoryEntitlementStore(
         entitlementChanged: didEntitlementChange(
           currentState,
           previousEffective,
-          transition.state,
+          nextState,
           nextEffective,
         ),
-        concurrentAnomaly: transition.concurrentAnomaly,
+        concurrentAnomaly: isBesideSubscription,
         hasArt16mConsent: event.customData.art16mConsentedAt !== null,
+        startedSubscriptionId: null,
       };
+    },
+
+    async openRow(learnerId, timeZone) {
+      if (!(await checkLearnerExists(learnerId))) return null;
+      const row = { ...(entitlements.get(learnerId) ?? emptyRow), timeZone };
+      entitlements.set(learnerId, row);
+      return row;
+    },
+
+    async changeRow(learnerId, change) {
+      const row = entitlements.get(learnerId);
+      if (row === undefined) return null;
+      const next = change(row) ?? row;
+      entitlements.set(learnerId, next);
+      return next;
+    },
+
+    async lookAt(learnerIds) {
+      return Promise.all(
+        learnerIds.map(async (learnerId) => ({
+          learnerId,
+          row: entitlements.get(learnerId) ?? null,
+          isAccountThere: await checkLearnerExists(learnerId),
+        })),
+      );
+    },
+
+    async listSubscribed() {
+      return [...entitlements]
+        .filter(([, { subscriptionActive }]) => subscriptionActive)
+        .map(([learnerId]) => learnerId);
     },
   };
 }
+
+const emptyRow: StoredEntitlement = {
+  ...INITIAL_ENTITLEMENT_STATE,
+  paddleCustomerId: null,
+  paddleSubscriptionId: null,
+  lastEventOccurredAt: null,
+  art16mConsentedAt: null,
+  legalTextDate: null,
+  paddleStatus: null,
+  cancelAskedAt: null,
+  remindedAt: null,
+  timeZone: null,
+};
 
 interface MemoryWebhookRecord {
   eventId: string;
@@ -403,6 +542,11 @@ interface MemoryWebhookRecord {
   outcome: PaddleWebhookOutcome;
   processedAt: Date;
 }
+
+type PassWebhook = Extract<
+  ParsedPaddleWebhook,
+  { readonly kind: "thailand_pass.activated" | "thailand_pass.refunded" }
+>;
 
 type ActionablePaddleWebhook = Exclude<ParsedPaddleWebhook, { readonly kind: "ignored" }>;
 
@@ -424,12 +568,58 @@ function ignoredResult(
   };
 }
 
-function isSubscriptionWebhook(event: ActionablePaddleWebhook): boolean {
-  return (
-    event.kind === "subscription.activated" ||
-    event.kind === "subscription.renewed" ||
-    event.kind === "subscription.canceled"
-  );
+function fromDrizzleRow(row: typeof learnerEntitlements.$inferSelect): StoredEntitlement {
+  return {
+    status: entitlementStatusSchema.parse(row.status),
+    expiresAt: row.expiresAt,
+    subscriptionActive: row.subscriptionActive,
+    paddleCustomerId: row.paddleCustomerId,
+    paddleSubscriptionId: row.paddleSubscriptionId,
+    lastEventOccurredAt: row.lastEventOccurredAt,
+    art16mConsentedAt: row.art16mConsentedAt,
+    legalTextDate: row.legalTextDate,
+    paddleStatus: paddleSubscriptionStatuses.find((status) => status === row.paddleStatus) ?? null,
+    cancelAskedAt: row.cancelAskedAt,
+    remindedAt: row.remindedAt,
+    timeZone: row.timeZone,
+  };
+}
+
+/** Keeps what the Learner agreed to at the checkout, which every message of Paddle repeats. */
+function withAgreement(
+  row: StoredEntitlement,
+  { customData }: ParsedPaddleWebhook,
+): StoredEntitlement {
+  return {
+    ...row,
+    art16mConsentedAt: customData.art16mConsentedAt ?? row.art16mConsentedAt,
+    legalTextDate: customData.legalTextDate ?? row.legalTextDate,
+    timeZone: customData.timeZone ?? row.timeZone,
+  };
+}
+
+function subscriptionResult(
+  learnerId: string,
+  before: StoredEntitlement,
+  after: StoredEntitlement,
+  { customData }: ParsedPaddleWebhook,
+  now: Date,
+): WebhookIngestionResult {
+  const previous = resolveEffectiveEntitlement(before, now);
+  const next = resolveEffectiveEntitlement(after, now);
+  const isNew = before.paddleSubscriptionId !== after.paddleSubscriptionId;
+  return {
+    result: "applied",
+    learnerId,
+    previousEntitlement: previous.status,
+    newEntitlement: next.status,
+    previousExpiresAt: previous.expiresAt,
+    newExpiresAt: next.expiresAt,
+    entitlementChanged: didEntitlementChange(before, previous, after, next),
+    concurrentAnomaly: false,
+    hasArt16mConsent: customData.art16mConsentedAt !== null,
+    startedSubscriptionId: isNew ? after.paddleSubscriptionId : null,
+  };
 }
 
 function maxDate(a: Date | null | undefined, b: Date): Date {
@@ -438,21 +628,15 @@ function maxDate(a: Date | null | undefined, b: Date): Date {
 }
 
 function isIgnoredAnomaly(reason: PaddleWebhookIgnoreReason): boolean {
-  return reason === "irrelevant_event" || reason === "missing_billing_period";
+  return reason === "irrelevant_event";
 }
 
-function toTransitionEvent(event: ActionablePaddleWebhook): EntitlementTransitionEvent {
+function toTransitionEvent(event: PassWebhook): EntitlementTransitionEvent {
   switch (event.kind) {
     case "thailand_pass.activated":
       return { type: "thailand_pass.activated" };
     case "thailand_pass.refunded":
       return { type: "thailand_pass.refunded" };
-    case "subscription.activated":
-      return { type: "subscription.activated", periodEndsAt: event.periodEndsAt };
-    case "subscription.renewed":
-      return { type: "subscription.renewed", periodEndsAt: event.periodEndsAt };
-    case "subscription.canceled":
-      return { type: "subscription.canceled" };
   }
 }
 
@@ -498,7 +682,7 @@ function resolveMemoryLearnerId(
   if (event.kind === "thailand_pass.refunded") {
     return appliedPassGrantByTxn.get(event.transactionId) ?? null;
   }
-  if (event.kind === "subscription.renewed" || event.kind === "subscription.canceled") {
+  if (event.kind === "subscription.changed") {
     for (const [learnerId, stored] of entitlements) {
       if (stored.paddleSubscriptionId === event.subscriptionId) return learnerId;
     }
@@ -525,7 +709,7 @@ async function resolveDrizzleLearnerId(
       .limit(1);
     return grant?.learnerId ?? null;
   }
-  if (event.kind === "subscription.renewed" || event.kind === "subscription.canceled") {
+  if (event.kind === "subscription.changed") {
     const [row] = await tx
       .select({ learnerId: learnerEntitlements.learnerId })
       .from(learnerEntitlements)

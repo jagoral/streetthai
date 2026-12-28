@@ -17,7 +17,6 @@
   Scaled model bounds (Entitlements.cfg):
     - PASS_DURATION = 2        (production: 90 days)
     - MAX_BANKED_DURATION = 5  (production: 365 days; 2*PASS < MAX_BANKED < 3*PASS exercises stacking and cap)
-    - SUB_DURATIONS = {1, 3}   (production: 30d Monthly < 90d Pass, 365d Annual > 90d Pass)
     - OFFLINE_ALLOWANCE = 1    (production: 7 days)
     - MAX_PASS_TXNS = 3        (enough distinct Thailand Pass purchases to stack past the cap and refund)
     - MAX_TIME = 5             (covers purchase, stacking, expiry, Offline Allowance window, and post-cutoff rollback)
@@ -37,8 +36,8 @@
       by the API boundary; only accepted, authenticated deliveries enter the reducer.
     - Multi-device concurrent offline caches are excluded (each device maintains
       its own monotonic highWaterAt and reconciles to server truth on reconnect).
-    - Opt-in 7-day no-card trial (TOM-75) and Early Access deferred-start pass
-      are out of scope for Gate 3 (ADR-0012).
+    - The monthly Thailand Pass has its own model, PassMonthly.tla. An account
+      whose subscription runs takes no more 90-day Passes.
     - Two rules hold on the TypeScript code only, in
       packages/entitlements/tests/entitlements.verify.test.ts: the app sells an
       extension only while all 90 days fit under the cap (the server grants any
@@ -51,7 +50,6 @@ EXTENDS Integers
 CONSTANTS
   PASS_DURATION,
   MAX_BANKED_DURATION,
-  SUB_DURATIONS,
   OFFLINE_ALLOWANCE,
   MAX_PASS_TXNS,
   MAX_TIME
@@ -61,9 +59,8 @@ ASSUME MAX_BANKED_DURATION >= PASS_DURATION
 ASSUME OFFLINE_ALLOWANCE \in Nat \ {0}
 ASSUME MAX_PASS_TXNS \in Nat \ {0}
 ASSUME MAX_TIME \in Nat \ {0}
-ASSUME \A d \in SUB_DURATIONS : d \in 1..MAX_BANKED_DURATION
 
-Statuses == {"free", "thailand_pass", "subscription"}
+Statuses == {"free", "thailand_pass"}
 PassCountDomain == 0..MAX_PASS_TXNS
 TimeDomain == 0..MAX_TIME
 ExpiryDomain == 0..(MAX_TIME + MAX_BANKED_DURATION)
@@ -79,10 +76,6 @@ VARIABLES
   pendingPasses,
   processedPasses,
   refundedPasses,
-  subPending,
-  subActiveInPaddle,
-  hasEverSubscribed,
-  concurrentAnomaly,
   isOnline,
   deviceNow,
   cachedStatus,
@@ -95,11 +88,7 @@ serverVars == <<
   expiresAt,
   pendingPasses,
   processedPasses,
-  refundedPasses,
-  subPending,
-  subActiveInPaddle,
-  hasEverSubscribed,
-  concurrentAnomaly
+  refundedPasses
 >>
 
 clientVars == <<
@@ -125,12 +114,12 @@ EffectiveDeviceNow ==
   Max(deviceNow, highWaterAt)
 
 OfflineHasPaidAccess ==
-  cachedStatus \in {"thailand_pass", "subscription"}
+  cachedStatus = "thailand_pass"
   /\ EffectiveDeviceNow < cachedExpiresAt + OFFLINE_ALLOWANCE
 
 ClientHasPaidAccess ==
   IF isOnline
-  THEN cachedStatus \in {"thailand_pass", "subscription"} /\ serverNow < cachedExpiresAt
+  THEN cachedStatus = "thailand_pass" /\ serverNow < cachedExpiresAt
   ELSE OfflineHasPaidAccess
 
 Init ==
@@ -140,10 +129,6 @@ Init ==
   /\ pendingPasses = 0
   /\ processedPasses = 0
   /\ refundedPasses = 0
-  /\ subPending = FALSE
-  /\ subActiveInPaddle = FALSE
-  /\ hasEverSubscribed = FALSE
-  /\ concurrentAnomaly = FALSE
   /\ isOnline = TRUE
   /\ deviceNow = 0
   /\ cachedStatus = "free"
@@ -155,9 +140,7 @@ PurchaseThailandPass ==
   /\ pendingPasses + processedPasses < MAX_PASS_TXNS
   /\ pendingPasses' = pendingPasses + 1
   /\ UNCHANGED <<
-       serverNow, status, expiresAt, processedPasses, refundedPasses,
-       subPending, subActiveInPaddle, hasEverSubscribed,
-       concurrentAnomaly, clientVars
+       serverNow, status, expiresAt, processedPasses, refundedPasses, clientVars
      >>
 
 (* Server processes Paddle transaction.completed webhook for a Thailand Pass. *)
@@ -165,18 +148,10 @@ ActivateThailandPass ==
   /\ pendingPasses > 0
   /\ pendingPasses' = pendingPasses - 1
   /\ processedPasses' = processedPasses + 1
-  /\ IF status = "subscription" /\ serverNow < expiresAt
-     THEN
-       /\ concurrentAnomaly' = TRUE
-       /\ expiresAt' = Max(expiresAt, serverNow + PASS_DURATION)
-       /\ status' = IF subActiveInPaddle THEN "subscription" ELSE "thailand_pass"
-     ELSE
-       /\ concurrentAnomaly' = concurrentAnomaly
-       /\ expiresAt' = Min(serverNow + MAX_BANKED_DURATION, Max(serverNow, expiresAt) + PASS_DURATION)
-       /\ status' = "thailand_pass"
+  /\ expiresAt' = Min(serverNow + MAX_BANKED_DURATION, Max(serverNow, expiresAt) + PASS_DURATION)
+  /\ status' = "thailand_pass"
   /\ UNCHANGED <<
-       serverNow, refundedPasses,
-       subPending, subActiveInPaddle, hasEverSubscribed, clientVars
+       serverNow, refundedPasses, clientVars
      >>
 
 (* Paddle retries a webhook for an already-processed Thailand Pass transaction_id (idempotent no-op). *)
@@ -203,61 +178,8 @@ RefundThailandPass ==
        /\ expiresAt' = 0
        /\ status' = "free"
   /\ UNCHANGED <<
-       serverNow, pendingPasses, processedPasses,
-       subPending, subActiveInPaddle, hasEverSubscribed, concurrentAnomaly, clientVars
+       serverNow, pendingPasses, processedPasses, clientVars
      >>
-
-(* Learner completes Paddle checkout for a Monthly or Annual Subscription; webhook is in flight. *)
-PurchaseSubscription ==
-  /\ ~subPending
-  /\ ~subActiveInPaddle
-  /\ subPending' = TRUE
-  /\ hasEverSubscribed' = TRUE
-  /\ UNCHANGED <<
-       serverNow, status, expiresAt,
-       pendingPasses, processedPasses, refundedPasses,
-       subActiveInPaddle, concurrentAnomaly, clientVars
-     >>
-
-(* Server processes Paddle subscription.activated webhook. *)
-ActivateSubscription(d) ==
-  /\ subPending
-  /\ subPending' = FALSE
-  /\ subActiveInPaddle' = TRUE
-  /\ concurrentAnomaly' = IF status = "thailand_pass" /\ serverNow < expiresAt THEN TRUE ELSE concurrentAnomaly
-  /\ expiresAt' = Max(expiresAt, serverNow + d)
-  /\ status' = "subscription"
-  /\ UNCHANGED <<
-       serverNow, pendingPasses, processedPasses,
-       refundedPasses, hasEverSubscribed, clientVars
-     >>
-
-(* Server processes Paddle subscription.updated renewal webhook (only for active Subscriptions). *)
-RenewSubscription(d) ==
-  /\ subActiveInPaddle
-  /\ concurrentAnomaly' = IF status = "thailand_pass" /\ serverNow < expiresAt THEN TRUE ELSE concurrentAnomaly
-  /\ expiresAt' = Max(expiresAt, serverNow + d)
-  /\ status' = "subscription"
-  /\ UNCHANGED <<
-       serverNow, pendingPasses, processedPasses,
-       refundedPasses, subPending, subActiveInPaddle, hasEverSubscribed,
-       clientVars
-     >>
-
-(* Server processes Paddle subscription.canceled webhook; preserves paid period until expiresAt. *)
-CancelSubscription ==
-  /\ subActiveInPaddle
-  /\ subActiveInPaddle' = FALSE
-  /\ UNCHANGED <<
-       serverNow, status, expiresAt,
-       pendingPasses, processedPasses, refundedPasses,
-       subPending, hasEverSubscribed, concurrentAnomaly, clientVars
-     >>
-
-(* Out-of-order subscription webhook with occurred_at < watermark is ignored without regressing state. *)
-DeliverStaleWebhook ==
-  /\ hasEverSubscribed
-  /\ UNCHANGED vars
 
 (* Authoritative server wall-clock ticks forward by one unit; expires access when serverNow' >= expiresAt. *)
 AdvanceServerTime ==
@@ -271,9 +193,7 @@ AdvanceServerTime ==
        /\ status' = "free"
        /\ expiresAt' = 0
   /\ UNCHANGED <<
-       pendingPasses, processedPasses, refundedPasses,
-       subPending, subActiveInPaddle, hasEverSubscribed,
-       concurrentAnomaly, clientVars
+       pendingPasses, processedPasses, refundedPasses, clientVars
      >>
 
 (* Device loses connectivity and falls back to RxDB snapshot + Offline Allowance. *)
@@ -309,11 +229,6 @@ Next ==
   \/ ActivateThailandPass
   \/ RetryPassWebhook
   \/ RefundThailandPass
-  \/ PurchaseSubscription
-  \/ \E d \in SUB_DURATIONS : ActivateSubscription(d)
-  \/ \E d \in SUB_DURATIONS : RenewSubscription(d)
-  \/ CancelSubscription
-  \/ DeliverStaleWebhook
   \/ AdvanceServerTime
   \/ GoOffline
   \/ SyncWithServer
@@ -333,10 +248,6 @@ TypeOK ==
   /\ refundedPasses \in PassCountDomain
   /\ pendingPasses + processedPasses <= MAX_PASS_TXNS
   /\ refundedPasses <= processedPasses
-  /\ subPending \in BOOLEAN
-  /\ subActiveInPaddle \in BOOLEAN
-  /\ hasEverSubscribed \in BOOLEAN
-  /\ concurrentAnomaly \in BOOLEAN
   /\ isOnline \in BOOLEAN
   /\ deviceNow \in TimeDomain
   /\ cachedStatus \in Statuses
@@ -352,33 +263,21 @@ FreeIffZeroExpiry ==
 NoFreeWithFutureExpiry ==
   status = "free" => expiresAt <= serverNow
 
-PassOnlyNeverSubscribes ==
-  ~hasEverSubscribed => (status # "subscription" /\ ~subActiveInPaddle)
-
 OfflineAllowanceBounded ==
   OfflineHasPaidAccess =>
-    /\ cachedStatus \in {"thailand_pass", "subscription"}
+    /\ cachedStatus = "thailand_pass"
     /\ EffectiveDeviceNow < cachedExpiresAt + OFFLINE_ALLOWANCE
 
 (* ---------- Action Properties ---------- *)
 
 PassNeverAutoRenews ==
-  [][(~hasEverSubscribed /\ processedPasses' = processedPasses) => expiresAt' <= expiresAt]_vars
+  [][(processedPasses' = processedPasses) => expiresAt' <= expiresAt]_vars
 
 HighWaterMonotonic ==
   [][highWaterAt' >= highWaterAt]_vars
 
 ClockRollbackCannotReviveOfflineAccess ==
   [][(~isOnline /\ ~isOnline' /\ ~OfflineHasPaidAccess) => ~OfflineHasPaidAccess']_vars
-
-ConcurrentConflictPreservesExpiry ==
-  [][
-    (
-      (status = "thailand_pass" /\ serverNow < expiresAt /\ status' = "subscription")
-      \/ (status = "subscription" /\ serverNow < expiresAt /\ processedPasses' > processedPasses)
-    )
-    => (expiresAt' >= expiresAt /\ concurrentAnomaly')
-  ]_vars
 
 RefundClampsToNowAndNeverExtends ==
   [][

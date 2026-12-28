@@ -221,11 +221,16 @@ export class Device {
 
   /** Says that the phrases in the question are not theirs, and waits until the app has begun anew without them. */
   async partFrom(question: Locator): Promise<void> {
-    const answered = this.page.waitForResponse(isExchange);
-    await question.getByRole("button", { name: "No, it is not mine" }).click();
-    await answered;
-    await expect(this.page.locator("html")).toHaveAttribute("data-hydrated", "true");
+    await this.loadAnewBy(question.getByRole("button", { name: "No, it is not mine" }));
     await this.atRest();
+  }
+
+  /** Taps something that loads the app anew, and waits until it has. */
+  async loadAnewBy(button: Locator): Promise<void> {
+    const loaded = this.page.waitForEvent("load");
+    await button.click();
+    await loaded;
+    await expect(this.page.locator("html")).toHaveAttribute("data-hydrated", "true");
   }
 
   async #enterCode(email: string): Promise<void> {

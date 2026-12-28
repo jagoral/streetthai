@@ -6,6 +6,7 @@ import {
 } from "@streetthai/entitlements";
 import type { WideEventFields } from "@streetthai/logging";
 import { z } from "zod";
+import type { PassAdapters } from "./create-api.ts";
 import { ApiError } from "./errors.ts";
 
 /**
@@ -34,6 +35,7 @@ export interface PaddleWebhookHandlerContext {
   now: () => Date;
   paddle: PaddleAdapters;
   entitlements: EntitlementStore;
+  keeper: PassAdapters["keeper"];
   wideEvent: { set: (fields: WideEventFields) => void };
 }
 
@@ -49,6 +51,7 @@ export async function handlePaddleWebhook({
   now,
   paddle,
   entitlements,
+  keeper,
   wideEvent,
 }: PaddleWebhookHandlerContext): Promise<PaddleWebhookAck> {
   wideEvent.set({ op: "webhook.paddle" });
@@ -101,6 +104,11 @@ export async function handlePaddleWebhook({
       webhookAnomaly: outcome.concurrentAnomaly,
       hasArt16mConsent: outcome.hasArt16mConsent,
     });
+    const isOurCheckout = keeper !== null && parsed.customData.place === keeper.place;
+    if (outcome.startedSubscriptionId !== null && isOurCheckout) {
+      await keeper.pass.welcome(outcome.learnerId);
+    }
+    if (parsed.kind === "subscription.changed") keeper?.wake();
   } else if (outcome.result === "duplicate") {
     wideEvent.set({
       result: outcome.result,
@@ -115,6 +123,14 @@ export async function handlePaddleWebhook({
       ...(outcome.ignoreReason !== null ? { ignoreReason: outcome.ignoreReason } : {}),
       ...(outcome.rejectionReason !== null ? { rejectionReason: outcome.rejectionReason } : {}),
     });
+  }
+
+  if (parsed.kind === "ignored" && parsed.ignoreReason === "rejected_refund") {
+    wideEvent.set({ alarm: true });
+    await keeper?.pass.tellUs(
+      "Paddle rejected a refund",
+      `Transaction ${parsed.transactionId ?? "unknown"}. Nobody owed this payment, so it must go back by hand.`,
+    );
   }
 
   return { received: true, result: outcome.result };
