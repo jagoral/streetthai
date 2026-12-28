@@ -87,7 +87,7 @@
   "apps/web/tests/old-phrases-stage.test.tsx": 3.2,
   "apps/web/tests/old-phrases.test.tsx": 10.7,
   "apps/web/tests/open-in-newest-version.browser.test.ts": 0,
-  "apps/web/tests/order-slip.test.tsx": 24.8,
+  "apps/web/tests/order-slip.test.tsx": 16,
   "apps/web/tests/order-words.test.tsx": 4.0,
   "apps/web/tests/own-country.test.tsx": 2.2,
   "apps/web/tests/own-name-desktop.test.tsx": 1.1,
