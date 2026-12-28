@@ -88,6 +88,17 @@ test.each([
   await expect.element(page.getByText(/There is no Thai sentence/)).not.toBeInTheDocument();
 });
 
+test("Food names the dishes that get a wish, and no longer one where it was taken out", async () => {
+  const local = new Map([[foodMemoryKey, "less-oil"]]);
+  await openDish("Khao pad", local);
+  await wish("Less oil").click();
+  await backToFood();
+  await page.getByRole("button", { name: "Change the wishes for every dish" }).click();
+  await expect
+    .poll(() => document.querySelector('[data-slot="wish-dishes"]')?.textContent)
+    .toBe("Less oil: Pad kra pao, Pad Thai, Pad see ew, Pad pak boong, Kana moo krob");
+});
+
 test("a wish that was chosen by hand stays when it is no longer asked for in every dish", async () => {
   await openDish("Pad kra pao");
   await wish("Less oil").click();
