@@ -77,7 +77,7 @@ test.each([
   await page.viewport(width, height);
   const local = new Map([[foodMemoryKey, "less-oil"]]);
   const { router } = await mountApp("/food/khao-man-gai", { content, local });
-  const one = page.getByText("There is no Thai sentence for less oil here.");
+  const one = page.getByText("Less oil is not in this order.");
   await expect.element(one).toBeInViewport({ ratio: 1 });
   expect(Number(getComputedStyle(one.element()).fontWeight)).toBeGreaterThanOrEqual(600);
   const foot = document.querySelector('[data-slot="screen-footer"]');
@@ -85,7 +85,7 @@ test.each([
   expect(one.element().getBoundingClientRect().bottom).toBeLessThanOrEqual(lowest);
   await router.navigate({ to: "/food/$slug", params: { slug: "thai-iced-tea" } });
   await expect.element(page.getByRole("heading", { level: 1, name: /tea/i })).toBeVisible();
-  await expect.element(page.getByText(/There is no Thai sentence/)).not.toBeInTheDocument();
+  await expect.element(page.getByText(/not in this order/)).not.toBeInTheDocument();
 });
 
 test("Food names the dishes that get a wish, and no longer one where it was taken out", async () => {

@@ -32,7 +32,7 @@ export function useHowItStays(
 /**
  * One short sentence on why the order is as it is: a wish for every dish that this one has no sentence for, one that came
  * from Food or was taken out here, or that the order is kept. Before the very first press it says what the buttons do. It
- * speaks of our sentences, and never of what is in the food.
+ * speaks of the order, and never of what is in the food.
  */
 export function howItStays(
   { changes, chosen }: Said,
@@ -42,8 +42,8 @@ export function howItStays(
   const [missing, ...more] = withoutSentence(dish, memory.everywhere);
   if (missing !== undefined)
     return more.length > 0
-      ? `There is no Thai sentence here for ${more.length + 1} of your wishes.`
-      : `There is no Thai sentence for ${orderChanges[missing].toLowerCase()} here.`;
+      ? `${more.length + 1} of your wishes are not in this order.`
+      : `${orderChanges[missing]} is not in this order.`;
   const [off, ...alsoOff] = changes.filter(
     (change) => memory.everywhere.includes(change.id) && !chosen.includes(change),
   );
