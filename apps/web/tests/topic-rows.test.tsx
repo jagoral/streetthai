@@ -155,6 +155,7 @@ test("row A, then B, then A again leaves one clip, one ball and one playing row"
   expect(audio.started).toEqual([first, second, first].map(({ lines }) => lines.male.clip?.url));
 
   audio.finish();
+  await expectPhase("returning");
   await expect.element(play(first)).toHaveAttribute("aria-pressed", "false");
   motion.advance();
   motion.advance(growth);
@@ -172,8 +173,8 @@ test("taps on several rows before a frame leave only the last one playing", asyn
   await expectPhase("waiting");
   tapNow(longest);
   await expect.poll(pressed).toEqual([]);
-  motion.advance();
   await expectPhase("home");
+  motion.advance();
   expectAtRest(motion);
   expect([audio.started.length, audio.stops]).toEqual([5, 1]);
 });
