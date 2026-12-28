@@ -44,9 +44,11 @@ const before: LastVisit = {
   visits: 1,
   drink: "A Thai iced tea",
   baht: 20,
-  said: drinks.map(({ card }) => card.id),
+  said: [...drinks.map(({ card }) => card.id), ...everything],
 };
 const third: LastVisit = { ...before, visits: 2 };
+/** After a talk in which only the tea was ordered, so that the next one shows the phrases with their words. */
+const onlyTea: LastVisit = { ...before, said: [tea.card.id] };
 
 useRidePage([390, 844]);
 afterEach(resetText);
@@ -160,7 +162,10 @@ test("the Learner orders, wishes, understands and pays, and the seller comes bac
   await press("Again");
   expect(heading()).toBe("It is your turn.");
   expect(text()).toContain("Last time you had a Thai iced tea.");
-  await expect.element(page.getByText("Say one of these from memory.")).toBeVisible();
+  await expect.element(page.getByText("Which phrase says what you want?")).toBeVisible();
+  expect(hasButton("Now find it"), "the smoothie was never ordered").toBe(false);
+  expect(text()).toContain("tea, iced, one, glass");
+  expect(choices().map(({ textContent }) => textContent.includes(", "))).toEqual([true, true]);
   expect(opened.left).toBe(0);
 });
 
@@ -472,6 +477,7 @@ test.for([
   { width: 320, height: 568, zoom: 1, voice: "male" },
   { width: 320, height: 568, zoom: 1, voice: "male", last: before },
   { width: 320, height: 568, zoom: 1, voice: "female", last: third },
+  { width: 320, height: 568, zoom: 1, voice: "male", last: onlyTea },
   { width: 1280, height: 800, zoom: 1, voice: "male", last: before },
   { width: 1280, height: 800, zoom: 1, voice: "male", last: third },
   { width: 320, height: 568, zoom: 1, voice: "female" },
