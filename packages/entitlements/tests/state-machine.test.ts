@@ -1,6 +1,5 @@
 import { describe, expect, test } from "vitest";
 import {
-  canExtendThailandPass,
   evaluateOfflineEntitlement,
   INITIAL_ENTITLEMENT_STATE,
   MS_PER_DAY,
@@ -166,19 +165,6 @@ describe("When the last Thailand Pass ended", () => {
   });
 });
 
-describe("Extending a Thailand Pass", () => {
-  test.each([
-    { daysLeft: 1, sold: true },
-    { daysLeft: 274, sold: true },
-    { daysLeft: 275, sold: true },
-    { daysLeft: 275.001, sold: false },
-    { daysLeft: 276, sold: false },
-    { daysLeft: 365, sold: false },
-  ])("with $daysLeft days left it is sold: $sold", ({ daysLeft, sold }) => {
-    expect(canExtendThailandPass(day(daysLeft), day(0))).toBe(sold);
-  });
-});
-
 describe("Offline Allowance and monotonic highWaterAt", () => {
   test("retains paid access up to expiresAt + 7 days offline and cuts off at +7d", () => {
     const cache = reconcileOfflineEntitlement(
@@ -236,7 +222,49 @@ describe("Offline Allowance and monotonic highWaterAt", () => {
       passEndedAt: null,
       checkedAt: day(91),
       highWaterAt: day(95),
+      pass: null,
+      freeDays: null,
+      offlineAllowanceDays: 7,
     });
     expect(evaluateOfflineEntitlement(reconciled, day(50)).hasPaidAccess).toBe(false);
   });
 });
+
+describe("the monthly Thailand Pass without a signal", () => {
+  test("the free days have no Offline Allowance, so a phone that stays offline gets no longer trial", () => {
+    const cache = cacheOf("free_days", 0);
+    expect(evaluateOfflineEntitlement(cache, day(6.99)).hasPaidAccess).toBe(true);
+    expect(evaluateOfflineEntitlement(cache, day(7)).hasPaidAccess).toBe(false);
+  });
+
+  test("a paid month stays open for 7 days more, and keeps what the pages say about it", () => {
+    const evaluation = evaluateOfflineEntitlement(cacheOf("paid", 7), day(13));
+    expect(evaluation.inOfflineAllowance).toBe(true);
+    expect(evaluation.pass?.phase).toBe("paid");
+    expect(evaluation.freeDays).toBe(0);
+    expect(evaluateOfflineEntitlement(cacheOf("paid", 7), day(14)).hasPaidAccess).toBe(false);
+  });
+
+  test("only a cancelled Pass is known to have ended when no server has said so", () => {
+    expect(evaluateOfflineEntitlement(cacheOf("paid", 7), day(20)).passEndedAt).toBeNull();
+    expect(evaluateOfflineEntitlement(cacheOf("paid", 7, true), day(20)).passEndedAt).toEqual(
+      day(7),
+    );
+  });
+});
+
+function cacheOf(phase: "free_days" | "paid", offlineAllowanceDays: number, isCancelled = false) {
+  return reconcileOfflineEntitlement(
+    null,
+    {
+      status: "subscription",
+      expiresAt: day(7),
+      passEndedAt: null,
+      checkedAt: day(0),
+      pass: { phase, endsAt: day(7), isCancelled },
+      freeDays: 0,
+      offlineAllowanceDays,
+    },
+    day(0),
+  );
+}

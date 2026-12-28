@@ -41,7 +41,7 @@ export async function expectOnTopAfterScroll(control: Locator): Promise<void> {
   );
 }
 
-/** Checks that nothing lies over the first line or the last line of a control. `before` runs ahead of each look. */
+/** Checks that nothing lies over any line of a control. `before` runs ahead of each look. */
 export async function expectOnTop(
   control: Locator,
   before?: (element: Element) => void,
@@ -51,9 +51,10 @@ export async function expectOnTop(
       const element = control.query();
       if (element === null) return false;
       before?.(element);
-      const { left, width, top, bottom } = element.getBoundingClientRect();
-      return [top + 4, bottom - 4].every((y) =>
-        element.contains(document.elementFromPoint(left + width / 2, y)),
+      return linesOf(element).every(({ left, width, top, bottom }) =>
+        [top + 4, bottom - 4].every((y) =>
+          element.contains(document.elementFromPoint(left + width / 2, y)),
+        ),
       );
     })
     .toBe(true);
@@ -107,6 +108,24 @@ export async function loadFonts(): Promise<void> {
 }
 
 /** Everything stays on the screen, and in its own box, except a word of a large line, whose meaning and tint reach out of it. */
+/** No word or price goes on in the next line, except an address, which may be longer than a line. */
+export function expectWordsWhole(container: Element): void {
+  const broken: string[] = [];
+  const texts = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+  while (texts.nextNode() !== null) {
+    const { currentNode: node } = texts;
+    if (node.parentElement?.closest(".sr-only") != null) continue;
+    for (const { 0: word, index } of (node.textContent ?? "").matchAll(/[^\s\u00a0-]+/g)) {
+      const range = document.createRange();
+      range.setStart(node, index);
+      range.setEnd(node, index + word.length);
+      const lines = new Set([...range.getClientRects()].map(({ top }) => Math.round(top)));
+      if (lines.size > 1 && !word.includes("@")) broken.push(word);
+    }
+  }
+  expect(broken).toEqual([]);
+}
+
 export function expectNoHorizontalOverflow(container: Element): void {
   expectStill(container);
   expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
@@ -374,4 +393,9 @@ export function textBoxOf(element: Element): DOMRect {
   const text = document.createRange();
   text.selectNodeContents(element);
   return text.getBoundingClientRect();
+}
+
+/** One box for each line of an element. A link in a text can begin at the end of a line and go on in the next one. */
+function linesOf(element: Element): readonly DOMRect[] {
+  return [...element.getClientRects()].filter(({ width, height }) => width > 0 && height > 0);
 }

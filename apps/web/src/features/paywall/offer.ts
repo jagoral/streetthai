@@ -1,4 +1,5 @@
 import type { ContentCatalog, PhraseAccess } from "@streetthai/content";
+import { FREE_TRIAL_DAYS, MONTHLY_PASS_PRICE } from "@streetthai/entitlements/client";
 import { hasAnswers } from "../answer-drill/met-phrases.ts";
 
 /**
@@ -28,8 +29,6 @@ export interface OfferCounts {
   readonly pass: KindCounts;
   /** How many phrases of the Pass come with a reply. Many replies return after other phrases, so they are not counted. */
   readonly passAnswered: number;
-  /** How many Scenes the Topics of the Pass have. */
-  readonly passScenes: number;
   /** One for every Topic of the Pass whose text says it. */
   readonly passAbilities: readonly PassAbility[];
   readonly free: KindCounts;
@@ -40,10 +39,18 @@ export interface OfferCounts {
   readonly hasFirstConversation: boolean;
 }
 
-/** The only price StreetThai sells (ADR-0012). */
-export const PASS_PRICE = "$19.99";
+/** The only price StreetThai sells (ADR-0012), such as "$9.99". It is taken each month. */
+export const PASS_PRICE = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: MONTHLY_PASS_PRICE.currency,
+}).format(MONTHLY_PASS_PRICE.cents / 100);
 
-/** Statement descriptor shown on the Paywall and in the Refund Policy. */
+/** The free days that a page offers. Somebody who is not signed in sees those of a new account. */
+export function offeredFreeDays(freeDays: number | null): number {
+  return freeDays ?? FREE_TRIAL_DAYS;
+}
+
+/** The name on a bank statement, shown on the Paywall and in the Refund Policy. */
 export const STATEMENT_DESCRIPTOR = "PADDLE.NET* STREETTHAI";
 
 /** Mandatory EU Art. 16(m) Commission model waiver copy. */
@@ -65,7 +72,6 @@ export function countOffer(catalog: ContentCatalog): OfferCounts {
     pass: countOf("pass"),
     passAnswered: catalog.phrases.filter(({ access, replies }) => access === "pass" && replies > 0)
       .length,
-    passScenes: passTopics.reduce((sum, { scenes }) => sum + scenes.length, 0),
     passAbilities: passTopics.flatMap(({ id, canSay }) => {
       const text = canSay === undefined ? undefined : abilityIn(canSay);
       return text === undefined ? [] : [{ topicId: id, text }];

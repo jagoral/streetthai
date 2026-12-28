@@ -5,14 +5,7 @@ import { useNavigate, type LinkProps } from "@tanstack/react-router";
 import type { ClickSoundsSetting } from "../../audio/click-sounds-setting.ts";
 import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
-import {
-  accessDates,
-  formatCalendarDate,
-  remainingCalendarDays,
-  useLearnerSession,
-  useOfflineEntitlement,
-  type EntitlementView,
-} from "../../billing/use-entitlement.ts";
+import { useLearnerSession, useOfflineEntitlement } from "../../billing/use-entitlement.ts";
 import { SwitchTrack } from "../../components/switch-track.tsx";
 import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.ts";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
@@ -22,6 +15,7 @@ import { keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { signInRowDetail } from "../account/sign-in-copy.ts";
 import { useLearner } from "../learner/use-learner-voice.ts";
+import { accessRow } from "./access-row.ts";
 import { ThemeChoice } from "./theme-choice.tsx";
 
 export type SettingsPage = "account" | "pass" | "polite" | "help";
@@ -55,6 +49,7 @@ export function SettingsPane({
   const access = useOfflineEntitlement(db, clock);
   const { voice } = useLearner(connection);
   const navigate = useNavigate();
+  const pass = accessRow(access, clock.now());
   const rows: readonly SettingsRow[] = [
     {
       page: "account",
@@ -62,7 +57,7 @@ export function SettingsPane({
       title: session?.email ?? "Sign in",
       detail: session === null ? signInRowDetail : "Signed in with email",
     },
-    { page: "pass", ...accessRow(access, clock.now()) },
+    { page: "pass", link: { to: pass.to }, title: pass.title, detail: pass.detail },
     {
       page: "polite",
       link: { to: "/settings/polite" },
@@ -131,27 +126,4 @@ interface SettingsRow {
   readonly link: LinkProps;
   readonly title: string;
   readonly detail?: string;
-}
-
-function accessRow(access: EntitlementView, now: Date): Omit<SettingsRow, "page"> {
-  const { activeUntil, endedAt } = accessDates(access);
-  if (activeUntil !== null) {
-    const until = formatCalendarDate(activeUntil);
-    if (access.status === "subscription") {
-      return { link: { to: "/plans" }, title: "Subscription", detail: `Active until ${until}` };
-    }
-    const daysLeft = remainingCalendarDays(activeUntil, now);
-    return {
-      link: { to: "/settings/pass" },
-      title: "Thailand Pass",
-      detail: `${daysLeft} ${daysLeft === 1 ? "day" : "days"} left - until ${until}`,
-    };
-  }
-  return endedAt === null
-    ? { link: { to: "/plans" }, title: "Free", detail: "See the Thailand Pass" }
-    : {
-        link: { to: "/plans" },
-        title: "Thailand Pass",
-        detail: `Ended on ${formatCalendarDate(endedAt)}`,
-      };
 }

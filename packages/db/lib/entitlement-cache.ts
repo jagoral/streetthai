@@ -3,6 +3,7 @@ import {
   offlineEntitlementCacheSchema,
   type OfflineEntitlementCache,
 } from "@streetthai/entitlements/client";
+import { readPassDetails, type PassDetails, type PassDetailsDocument } from "./pass-details.ts";
 import type { MigrationStrategies, RxJsonSchema } from "rxdb";
 import * as z from "zod/mini";
 
@@ -52,20 +53,27 @@ export const entitlementCacheMigrations: MigrationStrategies<EntitlementCacheDoc
   1: (document) => ({ ...document, passEndedAt: null }),
 };
 
-/** Decodes an RxDB Entitlement cache document into domain `Date` fields. */
-export function toOfflineEntitlementCache(doc: EntitlementCacheDocument): OfflineEntitlementCache {
+/**
+ * Decodes an RxDB Entitlement cache document into domain `Date` fields. Without its details, as after a write of an
+ * older version of the app in another tab, it says what that version would say.
+ */
+export function toOfflineEntitlementCache(
+  doc: EntitlementCacheDocument,
+  details?: PassDetailsDocument,
+): OfflineEntitlementCache {
   return {
     status: doc.status,
     expiresAt: doc.expiresAt === null ? null : new Date(doc.expiresAt),
     passEndedAt: doc.passEndedAt === null ? null : new Date(doc.passEndedAt),
     checkedAt: new Date(doc.checkedAt),
     highWaterAt: new Date(doc.highWaterAt),
+    ...readPassDetails(details),
   };
 }
 
 /** Encodes domain `OfflineEntitlementCache` into an RxDB Entitlement cache document. */
 export function toEntitlementCacheDocument(
-  cache: OfflineEntitlementCache,
+  cache: Omit<OfflineEntitlementCache, keyof PassDetails>,
 ): EntitlementCacheDocument {
   return {
     id: ENTITLEMENT_CACHE_ID,

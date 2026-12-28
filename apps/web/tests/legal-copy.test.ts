@@ -5,7 +5,7 @@ import { privacyPolicy } from "../src/legal/privacy.ts";
 import { termsOfService } from "../src/legal/terms.ts";
 
 const notSoldOrBuilt =
-  /\bplans?\b|\bpro\b|monthly|annual|subscription|early access|coming soon|trial|google|one[ -]tap|in settings|offline|24 months|7-day/i;
+  /\bplans?\b|\bpro\b|annual|a year|early access|coming soon|google|offline|24 months|19\.99/i;
 
 const notCollected =
   /plausible|push|pictures you|reminder email|synced|review history|across phones|your recording|record yourself|some practice audio|google|mozilla/i;
@@ -17,14 +17,17 @@ test.each([termsOfService, refundPolicy])(
   },
 );
 
-test("the Terms sell one 90-Day Thailand Pass, once, without renewal, and delete accounts by email", () => {
+test("the Terms sell one monthly Thailand Pass with 7 free days, and say how to stop it", () => {
   const text = documentText(termsOfService);
 
-  expect(text).toContain("The 90-Day Thailand Pass costs $19.99 once, tax included.");
-  expect(text).toContain("It never renews");
+  expect(text).toContain("The Thailand Pass costs $9.99 a month, tax included.");
+  expect(text).toContain("A new account has 7 free days first.");
+  expect(text).toContain("then $9.99 every month until you cancel");
+  expect(text).toContain("You can cancel at any time in Settings, with one tap.");
   expect(text).toContain("To delete your account, email support@streetthai.app");
-  expect(text.match(/\$\d+\.\d+/g)).toEqual(["$19.99"]);
-  expect(text.match(/(?<!90-Day )Thailand Pass|90-Day Pass/g)).toBeNull();
+  expect(new Set(text.match(/\$\d+\.\d+/g))).toEqual(new Set(["$9.99"]));
+  expect(text.match(/90-day/gi)).toHaveLength(2);
+  expect(text).toContain("We no longer sell the 90-day Pass.");
 });
 
 test("the Privacy Policy names nothing StreetThai does not do today, and deletes accounts by email", () => {
@@ -38,10 +41,10 @@ test("the Privacy Policy names nothing StreetThai does not do today, and deletes
 test("the Refund Policy keeps the 14-day right, the statement name and the consumer rights line", () => {
   const text = documentText(refundPolicy);
 
-  expect(text).toContain("you may withdraw from a purchase within 14 days");
+  expect(text).toContain("you may normally withdraw from a purchase within 14 days");
   expect(text).toContain("PADDLE.NET* STREETTHAI");
-  expect(text).toContain("Your local consumer rights still apply.");
-  expect(text).toContain("It never renews.");
+  expect(text).toContain("your local consumer rights still apply");
+  expect(text).toContain("If you cancel in the free days, you pay nothing.");
 });
 
 test.each([termsOfService, refundPolicy, privacyPolicy])(

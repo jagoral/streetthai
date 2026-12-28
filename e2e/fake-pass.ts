@@ -18,17 +18,21 @@ export async function signInWithPass(page: Page): Promise<void> {
     route.fulfill({ json: { version: 0, entries: [], others: [], refused: 0, isFull: false } }),
   );
   await page.route("**/api/v1/learner/entitlement", (route) =>
-    route.fulfill({
-      json: {
-        status: "thailand_pass",
-        expiresAt: new Date(Date.now() + 60 * dayMs).toISOString(),
-        passEndedAt: null,
-        checkedAt: new Date().toISOString(),
-        subscriptionActive: false,
-        offlineAllowanceDays: 7,
-      },
-    }),
+    route.fulfill({ json: paidMonth(new Date(Date.now() + 20 * dayMs).toISOString()) }),
   );
+}
+
+function paidMonth(endsAt: string) {
+  return {
+    status: "subscription",
+    expiresAt: endsAt,
+    passEndedAt: null,
+    checkedAt: new Date().toISOString(),
+    subscriptionActive: true,
+    offlineAllowanceDays: 7,
+    pass: { phase: "paid", endsAt, isCancelled: false },
+    freeDays: 0,
+  };
 }
 
 const dayMs = 86_400_000;

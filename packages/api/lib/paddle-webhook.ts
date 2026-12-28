@@ -3,6 +3,7 @@ import {
   verifyPaddleSignature,
   type CheckoutConfig,
   type EntitlementStore,
+  type PaddlePriceIds,
 } from "@streetthai/entitlements";
 import type { WideEventFields } from "@streetthai/logging";
 import { z } from "zod";
@@ -15,6 +16,7 @@ import { ApiError } from "./errors.ts";
 export interface PaddleAdapters {
   webhookSecret: string;
   checkoutConfig: CheckoutConfig;
+  prices: PaddlePriceIds;
 }
 
 /**
@@ -70,7 +72,7 @@ export async function handlePaddleWebhook({
     throw new ApiError("unauthorized", "Invalid Paddle webhook signature.");
   }
 
-  const parsed = parsePaddleWebhook(rawBody, paddle.checkoutConfig.prices);
+  const parsed = parsePaddleWebhook(rawBody, paddle.prices);
   if (parsed.kind === "malformed") {
     wideEvent.set({
       result: "ignored",

@@ -1,24 +1,27 @@
-import { THAILAND_PASS_DAYS } from "@streetthai/entitlements/client";
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
+import { actionClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
-import { LockIcon } from "../../components/lock-icon.tsx";
 import { SaidOnArrival } from "../../components/said-after-sound.tsx";
 import { cn } from "../../lib/utils.ts";
-import { StageFrame, headingTop, largestWords, stageWidth } from "../../stage/stage-frame.tsx";
 import { KeyHint } from "../../stage/stage-controls.tsx";
+import { StageFrame, headingTop } from "../../stage/stage-frame.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
-import { passHeading } from "../phrases/pass-heading.ts";
 import { SaveMessage, StageSave } from "../saved/save-button.tsx";
 import type { PhraseSave } from "../saved/use-saved.tsx";
-import { DayLine } from "./day-line.tsx";
-import { LargeLockedTune } from "./large-locked-tune.tsx";
 import type { OfferLead } from "./offer-lead.ts";
-import { abilitiesTitle, offeredAbilities, passLines, passPlan } from "./offer-words.ts";
+import { CheckoutNote, OfferLists, OfferTop, PaymentTerms, PriceLine } from "./offer-parts.tsx";
 import type { OfferCounts } from "./offer.ts";
-import { PayCard, SmallPrint, offerColumns } from "./pay-card.tsx";
-import { AfterThePass, AlwaysFree, endedWords, offerIcons, passName } from "./paywall-words.tsx";
-import { StageGap, StageTitle, isCompact, rem } from "./stage-parts.tsx";
+import {
+  activatingDetail,
+  AlwaysFree,
+  checkingLabel,
+  endedLine,
+  passName,
+  RefundWords,
+  whatYouGive,
+} from "./paywall-words.tsx";
+import { StageGap, StageTitle, forWindow, rem } from "./stage-parts.tsx";
 import type { Paywall } from "./use-paywall.ts";
 
 export interface OfferStageProps {
@@ -35,74 +38,35 @@ export interface OfferStageProps {
 }
 
 /**
- * The offer of a Pass on a desktop stage. On top stands what led here, a locked phrase or Topic, or
- * the 90 days as outlines. Under it stands what the Learner gets, beside the act of paying.
+ * The offer on a desktop stage: what led here and what the Learner gets, beside a card with the price, the days
+ * of the payments and the button. Under 1200 the card stands above what the Learner gets.
  */
 export function OfferStage({ paywall, counts, lead, topicId, onBack, save }: OfferStageProps) {
   const window = useStageWindow();
-  const { session, message, phase, endedAt, now } = paywall;
-  const compact = isCompact(window);
+  const leadId = useId();
+  const { session, endedAt, offer } = paywall;
   const isWide = window.width >= 1200;
-  const { height } = window;
-  const isLowError = height < 700 && (message?.kind === "declined" || message?.kind === "unclear");
-  const { gap, right } = offerColumns(window);
-  const ended = lead === undefined && endedAt !== null ? endedWords(endedAt, now) : undefined;
-
-  const abilities = offeredAbilities(counts, topicId);
-  const plan = passPlan(counts);
-
-  const youLearn = abilities.length > 0 && (
-    <>
-      <section className={compact ? "flex flex-col gap-1.5" : "flex flex-col gap-2"}>
-        <h3 className="text-ui-lead font-medium roomy:text-ui-lead-lg grand:text-[1.1875rem]">
-          {abilitiesTitle}
-        </h3>
-        <ul className={compact ? "flex flex-col gap-1.5" : "flex flex-col gap-2"}>
-          {abilities.map(({ topicId: id, text }) => (
-            <OfferRow key={id} icon={offerIcons.ability}>
-              {text}
-            </OfferRow>
-          ))}
-        </ul>
-        {plan !== undefined && (
-          <p className="pt-1 text-ui-md leading-6 text-pretty roomy:text-ui-lead grand:text-ui-lead-lg">
-            {plan}
-          </p>
-        )}
-      </section>
-      <StageGap size={height < 900 ? 16 : 26} />
-    </>
-  );
-  const youGet = (
-    <section className={compact ? "flex flex-col gap-1.5" : "flex flex-col gap-2"}>
-      <h3 className="text-ui-lead font-medium roomy:text-ui-lead-lg grand:text-[1.1875rem]">
-        You get
-      </h3>
-      <ul className={compact ? "flex flex-col gap-1.5" : "flex flex-col gap-2"}>
-        {passLines(counts).map(({ icon, text }) => (
-          <OfferRow key={icon} icon={offerIcons[icon]}>
-            {text}
-          </OfferRow>
-        ))}
-      </ul>
-    </section>
-  );
-  const afterwards = (
-    <div
-      className={`flex shrink-0 flex-col text-ui-xs leading-4.5 text-muted-foreground snug:text-ui-note snug:leading-5.25 grand:text-ui-md grand:leading-6 ${compact ? "gap-1.5" : "gap-2.5"}`}
-    >
-      <p>
+  const top = endedAt === null ? lead?.title : endedLine(endedAt);
+  const lists = (
+    <div className="flex flex-col gap-5 text-ui-md leading-5.5">
+      <OfferLists counts={counts} topicId={topicId} />
+      <div className="flex flex-col gap-4 text-ui-sm text-muted-foreground">
         <AlwaysFree counts={counts} />
-      </p>
-      <p>
-        <AfterThePass />
-      </p>
+        <RefundWords offer={offer} />
+      </div>
     </div>
+  );
+  const heading = (
+    <>
+      <OfferTop lead={lead} endedAt={endedAt} id={leadId} />
+      <StageTitle>{passName}</StageTitle>
+      <SaidOnArrival text={top === undefined ? passName : `${passName}. ${top}`} />
+    </>
   );
 
   return (
     <StageFrame
-      className="pb-3"
+      className="pb-6"
       controls={
         <>
           {onBack !== undefined && <OfferBack waiting={paywall.isBusy} onBack={onBack} />}
@@ -122,72 +86,72 @@ export function OfferStage({ paywall, counts, lead, topicId, onBack, save }: Off
         </>
       }
     >
-      <StageGap size={headingTop(window)} />
-      {lead !== undefined && (
-        <>
-          <LockedLead lead={lead} hidesTune={isLowError} />
-          <StageGap size={isLowError ? 28 : compact ? 20 : height < 1000 ? 44 : 60} />
-        </>
-      )}
-      {ended !== undefined && (
-        <div className="mb-4 shrink-0 text-ui-lead text-muted-foreground">
-          <p>{ended.ended}</p>
-          <p>{ended.renewal.join(" ")}</p>
-        </div>
-      )}
-      <StageTitle>{passName}</StageTitle>
-      <SaidOnArrival text={lead === undefined ? passName : `${passName}. ${lead.title}`} />
-      {lead === undefined && (
-        <>
-          <StageGap size={compact ? 14 : 22} />
-          <DayLine
-            days={0}
-            added={THAILAND_PASS_DAYS}
-            width={stageWidth(window)}
-            mark={compact ? 16 : window.width >= 1800 ? 30 : 22}
-          />
-          <StageGap size={compact ? 10 : 16} />
-        </>
-      )}
-      <StageGap size={compact ? 10 : height < 900 ? 14 : 24} />
+      <StageGap size={Math.min(headingTop(window), 28)} />
       {isWide ? (
         <div
           className="grid shrink-0 items-start"
-          style={{ gridTemplateColumns: `minmax(0, 1fr) ${rem(right)}`, columnGap: rem(gap) }}
+          style={{
+            gridTemplateColumns: `minmax(0, 1fr) ${rem(forWindow(window, [0, 392, 428, 468]))}`,
+            columnGap: rem(forWindow(window, [0, 32, 44, 60])),
+          }}
         >
-          <div className={lead === undefined ? undefined : "pt-1"}>
-            {youLearn}
-            {youGet}
-            <StageGap size={height < 900 ? 16 : 26} />
-            {afterwards}
+          <div className="flex flex-col gap-5">
+            {heading}
+            {lists}
           </div>
-          <PayCard paywall={paywall} />
+          <OfferCard paywall={paywall} />
         </div>
       ) : (
-        <>
-          {youLearn}
-          {youGet}
-          <StageGap size={16} />
-          <PayCard paywall={paywall} />
-          <StageGap size={16} />
-          {afterwards}
-        </>
+        <div className="flex max-w-150 shrink-0 flex-col gap-5">
+          {heading}
+          <OfferCard paywall={paywall} />
+          {lists}
+        </div>
       )}
-      <StageGap
-        size={
-          !isWide
-            ? 10
-            : height >= 900
-              ? 28
-              : message !== null || phase.kind === "activating" || phase.kind === "timed_out"
-                ? 12
-                : compact
-                  ? 16
-                  : 26
-        }
-      />
-      <SmallPrint />
     </StageFrame>
+  );
+}
+
+interface OfferCardProps {
+  paywall: Paywall;
+}
+
+/** The price, when it is taken, and the button, on one white surface. */
+function OfferCard({ paywall }: OfferCardProps) {
+  const { phase, message, now, offer, hadNoFreeDays, isBusy, session } = paywall;
+  let news: ReactNode = null;
+  if (phase.kind === "checking") news = checkingLabel;
+  if (phase.kind === "activating") news = `${paywall.buttonLabel} ${activatingDetail}`;
+  return (
+    <div
+      data-slot="pay-card"
+      className="flex flex-col rounded-4xl bg-card p-6 text-card-foreground roomy:p-7"
+    >
+      <PriceLine />
+      <div className="pt-5 text-ui-md">
+        <PaymentTerms offer={offer} now={now} hadNoFreeDays={hadNoFreeDays} />
+      </div>
+      {message !== null && <CheckoutNote message={message} className="pt-5" />}
+      <p role="status" className="sr-only">
+        {news}
+      </p>
+      <button
+        ref={paywall.buyButton}
+        type="button"
+        aria-disabled={isBusy}
+        aria-busy={isBusy}
+        onClick={paywall.buy}
+        className={cn(
+          actionClassName,
+          "mt-6 shrink-0 bg-primary text-ui-md text-primary-foreground select-none",
+        )}
+      >
+        {paywall.buttonLabel}
+      </button>
+      <p className="pt-2.5 text-center text-ui-xs text-pretty text-muted-foreground">
+        {whatYouGive(offer, session !== null, true)}
+      </p>
+    </div>
   );
 }
 
@@ -213,88 +177,5 @@ function OfferBack({ waiting, onBack }: OfferBackProps) {
       Back
       <KeyHint>Esc</KeyHint>
     </button>
-  );
-}
-
-interface LockedLeadProps {
-  lead: OfferLead;
-  /** Leaves out the strokes, where a message needs their room. */
-  hidesTune: boolean;
-}
-
-/** The locked phrase or Topic that led here: its title, and its strokes in grey without words or sound. */
-function LockedLead({ lead: { title, strokes }, hidesTune }: LockedLeadProps) {
-  const window = useStageWindow();
-  const width = stageWidth(window);
-  const compact = isCompact(window);
-  const count = strokes.length;
-  const textWidth = title.length * averageLetter * (window.width >= 1800 ? 34 : 28);
-  const isLong = textWidth > width;
-  const isBeside = compact && textWidth + 40 + 34 * count <= width;
-  const largest = largestWords(window).largest;
-  const height = compact ? 36 : isLong && window.height <= 800 ? 56 : Math.round(largest * 1.12);
-  const line = Math.min(Math.round(largest * (count <= 8 ? 0.3 : 0.24)), height / 2);
-  const space = isLong && window.height <= 800 ? 16 : window.height >= 900 ? 28 : 20;
-
-  const words = (
-    <div className={cn("flex flex-col gap-1", isBeside ? "shrink-0 whitespace-nowrap" : "min-w-0")}>
-      <p className="flex h-5 items-center gap-1.5 text-ui-sm text-muted-foreground grand:text-ui-md">
-        <LockIcon className="relative -left-0.5 size-4 shrink-0" />
-        {passHeading}
-      </p>
-      <p className="text-ui-xl font-medium text-balance grand:text-ui-xl-wide">{title}</p>
-    </div>
-  );
-  if (hidesTune) return words;
-  return isBeside ? (
-    <div className="flex shrink-0 items-end justify-between gap-10">
-      {words}
-      <LargeLockedTune
-        strokes={strokes}
-        width={Math.min(300, width - textWidth - 40)}
-        height={40}
-        line={12}
-        gap={window.width < 1200 ? 10 : 16}
-      />
-    </div>
-  ) : (
-    <div className="flex shrink-0 flex-col" style={{ gap: rem(space) }}>
-      {words}
-      <LargeLockedTune
-        strokes={strokes}
-        width={width}
-        height={height}
-        line={line}
-        gap={(width / count) * 0.17}
-        widest={width / 4.6}
-      />
-    </div>
-  );
-}
-
-const averageLetter = 0.485;
-
-interface OfferRowProps {
-  icon: ReactNode;
-  children: ReactNode;
-}
-
-function OfferRow({ icon, children }: OfferRowProps) {
-  return (
-    <li className="flex items-start gap-3 text-ui-md leading-6 roomy:text-ui-lead grand:text-ui-lead-lg">
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-        className="size-5.5 shrink-0 text-muted-foreground"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={2}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        {icon}
-      </svg>
-      <span className="min-w-0 flex-1 text-pretty">{children}</span>
-    </li>
   );
 }

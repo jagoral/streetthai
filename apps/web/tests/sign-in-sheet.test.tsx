@@ -60,6 +60,18 @@ test("email-code Sign-In sheet validates input, rejects a wrong code, and verifi
     async getLearnerEntitlement() {
       throw new Error("unused");
     },
+    async startPass() {
+      throw new Error("unused");
+    },
+    async cancelPass() {
+      throw new Error("unused");
+    },
+    async turnPassOnAgain() {
+      throw new Error("unused");
+    },
+    async changeCard() {
+      throw new Error("unused");
+    },
   };
 
   const { db } = await connection.open();

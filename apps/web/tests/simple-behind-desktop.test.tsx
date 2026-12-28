@@ -4,6 +4,7 @@ import { placesKey } from "../src/features/topics/places.ts";
 import { alsoSayCatalog } from "./also-say-library.ts";
 import { mountApp, useAppPage, type AppSetup } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
+import { startFreeDays } from "./start-free-days.ts";
 
 const content = alsoSayCatalog;
 const withPass: AppSetup = {
@@ -54,12 +55,11 @@ test("after the Pass was bought, Back still leads to the simple phrase beside Sa
     serve: (server) => server.free(),
   });
   await expect.poll(app.address).toContain("/plans?phrase=pay-by-card");
-  await page.getByRole("checkbox").click();
-  await page.getByRole("button", { name: /^Get the Pass/ }).click();
+  await startFreeDays();
   await expect.poll(() => app.paddle.opened).toHaveLength(1);
-  app.server.passUntil(daysAfter(90));
+  app.server.freeDaysUntil(daysAfter(7));
   app.paddle.emit("checkout.completed", "checkout.closed");
-  await page.getByRole("button", { name: "Done" }).click();
+  await page.getByRole("button", { name: "Open the phrase" }).click();
   await expect.element(backToSimple).toBeVisible();
   await expect.element(heading("The Topic shopping")).toBeVisible();
   await backToSimple.click();

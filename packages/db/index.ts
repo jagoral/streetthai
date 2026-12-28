@@ -24,6 +24,7 @@ export {
   type CreateDbOptions,
   type EntitlementCacheCollection,
   type LearnerSettingsCollection,
+  type PassDetailsCollection,
   type StreetThaiDb,
 } from "./lib/create-db.ts";
 export { deleteDb } from "./lib/delete-db.ts";

@@ -57,7 +57,7 @@ export const signInCopy: Record<SignInReason, SignInCopy> = {
   },
   restore: {
     title: "Sign in to your pass",
-    description: "Use the email you paid with.",
+    description: "Use the email that you started it with.",
   },
   settings: {
     title: "Sign in",

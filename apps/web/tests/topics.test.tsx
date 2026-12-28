@@ -22,6 +22,7 @@ import { frozenCatalog } from "./frozen-pack.ts";
 import { asTitle } from "../src/lib/as-title.ts";
 import { topicCatalog, topicLibrary, topicOf } from "./topic-library.ts";
 import { zoomText } from "./zoom-text.ts";
+import { startFreeDays } from "./start-free-days.ts";
 
 const withPass: AppSetup = {
   signedInAs: learner,
@@ -59,14 +60,31 @@ describe("the list on a phone", () => {
   test("with a Pass all Topics are one list without headings and locks", async () => {
     await open("/phrases", withPass);
     await expect.element(link("The Topic shopping, 2 phrases")).toBeVisible();
-    expect(headings(2)).toEqual([]);
+    await expect.poll(() => headings(2)).toEqual([]);
     expect(document.querySelectorAll('[data-slot="topic-row"]')).toHaveLength(3);
   });
 
   test("after a Pass ended it says when, and the locks are back", async () => {
     await open("/phrases", afterPass);
     await expect.element(page.getByText("Your Thailand Pass ended on 6 Jan")).toBeVisible();
-    await expect.element(link("Extend")).toHaveAttribute("href", "/plans");
+    await expect.element(link("Get it again")).toHaveAttribute("href", "/plans");
+    await expect.element(link("The Topic shopping, 2 phrases, locked")).toBeVisible();
+  });
+
+  test("after a refused payment it says so and leads to the Pass, not to the offer", async () => {
+    await open("/phrases", {
+      signedInAs: learner,
+      serve: (server) => server.refusedAt(daysAfter(-1)),
+    });
+    await expect
+      .element(
+        page.getByText(
+          "Your last payment did not go through. Everything with a lock is closed until it is paid.",
+        ),
+      )
+      .toBeVisible();
+    await expect.element(link("See what to do")).toHaveAttribute("href", "/settings/pass");
+    expect(link("Get it again").query()).toBeNull();
     await expect.element(link("The Topic shopping, 2 phrases, locked")).toBeVisible();
   });
 
@@ -209,13 +227,12 @@ describe("a Topic on a phone", () => {
       signedInAs: learner,
       serve: (server) => server.free(),
     });
-    const title = page.getByRole("heading", { level: 1, name: "90-Day Thailand Pass" });
+    const title = page.getByRole("heading", { level: 1, name: "Thailand Pass" });
     await expect.element(title).toHaveFocus();
     await expect.element(title).toHaveAccessibleDescription("The Topic shopping");
-    await page.getByRole("checkbox").click();
-    await page.getByRole("button", { name: /^Get the Pass/ }).click();
+    await startFreeDays();
     await expect.poll(() => app.paddle.opened).toHaveLength(1);
-    app.server.passUntil(daysAfter(90));
+    app.server.freeDaysUntil(daysAfter(7));
     app.paddle.emit("checkout.completed", "checkout.closed");
     await button("Open The Topic shopping").click();
     await expect.poll(app.address).toBe("/topics/shopping");
@@ -230,10 +247,9 @@ describe("a Topic on a phone", () => {
     });
     await pressButton(link("The Topic shopping, 2 phrases, locked"));
     await link("See the Thailand Pass").click();
-    await pressButton(page.getByRole("checkbox"));
-    await page.getByRole("button", { name: /^Get the Pass/ }).click();
+    await startFreeDays();
     await expect.poll(() => app.paddle.opened).toHaveLength(1);
-    app.server.passUntil(daysAfter(90));
+    app.server.freeDaysUntil(daysAfter(7));
     app.paddle.emit("checkout.completed", "checkout.closed");
     await pressButton(button("Open The Topic shopping"));
     await expect.poll(app.address).toBe("/topics/shopping");
@@ -758,13 +774,19 @@ describe("on a desktop", () => {
     },
   );
 
-  test("Escape on the consent box of the Pass page returns too, and Space still ticks the box", async () => {
-    const app = await open("/plans?topic=shopping");
+  test("Escape in the popup of the agreement closes only the popup, and the next one goes back", async () => {
+    const app = await open("/plans?topic=shopping", {
+      signedInAs: learner,
+      serve: (server) => server.free(),
+    });
+    await button("Try free for 7 days").click();
     const consent = page.getByRole("checkbox");
     await consent.click();
-    await expect.element(consent).toHaveFocus();
     await userEvent.keyboard(" ");
     await expect.element(consent).not.toBeChecked();
+    await userEvent.keyboard("{Escape}");
+    await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
+    expect(app.address()).toBe("/plans?topic=shopping");
     await userEvent.keyboard("{Escape}");
     await expect.poll(app.address).toBe("/topics/shopping");
   });
@@ -775,10 +797,9 @@ describe("on a desktop", () => {
       signedInAs: learner,
       serve: (server) => server.free(),
     });
-    await pressButton(page.getByRole("checkbox"));
-    await page.getByRole("button", { name: /^Get the Pass/ }).click();
+    await startFreeDays();
     await expect.poll(() => app.paddle.opened).toHaveLength(1);
-    app.server.passUntil(daysAfter(90));
+    app.server.freeDaysUntil(daysAfter(7));
     app.paddle.emit("checkout.completed", "checkout.closed");
     await pressButton(button("Open The Topic shopping"));
     await expect.poll(app.address).toBe("/phrases");

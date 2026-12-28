@@ -73,5 +73,42 @@ export function reminderMail({ from, to, paysAt, timeZone, appUrl }: PassMailFac
   };
 }
 
+export interface CancelMailFacts extends Omit<PassMailFacts, "paysAt"> {
+  /** Until when everything stays open, or `null` after a cancel of a payment that did not go through. */
+  readonly openUntil: Date | null;
+  /** Whether the cancel came in the free days, so that nothing was ever taken. */
+  readonly isInFreeDays: boolean;
+}
+
+/** The email that confirms a cancel. */
+export function cancelMail({
+  from,
+  to,
+  openUntil,
+  isInFreeDays,
+  timeZone,
+  appUrl,
+}: CancelMailFacts): OutgoingEmail {
+  const until = openUntil === null ? null : formatInTimeZone(openUntil, timeZone);
+  return {
+    from,
+    to,
+    subject: "Your Thailand Pass is cancelled",
+    text: [
+      `Your Thailand Pass is cancelled. ${isInFreeDays ? "You pay nothing." : "No more payments are taken."}`,
+      until === null
+        ? "You owe nothing. The free part of StreetThai stays open."
+        : `Everything stays open until ${until.day}, ${until.hour}. After that, only the free part is open.`,
+      "Your progress and your saved phrases stay.",
+      ...(until === null
+        ? []
+        : [
+            `If you want to keep it, you can turn it on again in Settings: ${appUrl}/settings/pass`,
+          ]),
+      soldByPaddle,
+    ].join("\n\n"),
+  };
+}
+
 const soldByPaddle =
   "Paddle sells the Thailand Pass for us. Its emails and your bank statement can show the name Paddle.";

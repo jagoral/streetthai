@@ -1,6 +1,5 @@
 import { describe, expect, test } from "vitest";
 import {
-  canExtendThailandPass,
   DEFAULT_ENTITLEMENT_CONFIG,
   evaluateOfflineEntitlement,
   INITIAL_ENTITLEMENT_STATE,
@@ -74,6 +73,9 @@ function toOfflineCache(s: ModelState): OfflineEntitlementCache {
     passEndedAt: null,
     checkedAt: toDate(0),
     highWaterAt: toDate(s.highWaterAt),
+    pass: null,
+    freeDays: null,
+    offlineAllowanceDays: OFFLINE_ALLOWANCE_DAYS,
   };
 }
 
@@ -447,40 +449,6 @@ describe("Entitlements TLA+ formal correspondence", () => {
     expect(visited.size).toBeGreaterThan(10_000);
     expect(transitionsChecked).toBeGreaterThan(50_000);
     expect(rollbackAfterCutoffSeen).toBe(true);
-  });
-
-  test("a Thailand Pass is sold exactly when it adds all of its 90 days, however late its webhook lands", () => {
-    const now = Date.UTC(2026, 5, 1, 12, 0, 0);
-    const hour = MS_PER_DAY / 24;
-    const pass = THAILAND_PASS_DAYS * MS_PER_DAY;
-    const boundary = (MAX_BANKED_PASS_DAYS - THAILAND_PASS_DAYS) * MS_PER_DAY;
-    const hourly = Array.from({ length: MAX_BANKED_PASS_DAYS * 24 }, (_, i) => (i + 1) * hour);
-    let sold = 0;
-
-    for (const left of [...hourly, boundary - 1, boundary, boundary + 1]) {
-      const expiresAt = new Date(now + left);
-      const active = { status: "thailand_pass", expiresAt, subscriptionActive: false } as const;
-      const addedAfter = (delay: number) => {
-        const landsAt = now + delay;
-        const state = reduceEntitlement(
-          active,
-          { type: "thailand_pass.activated" },
-          new Date(landsAt),
-        );
-        return toTick(state.expiresAt) - Math.max(landsAt, expiresAt.getTime());
-      };
-
-      const isSold = canExtendThailandPass(expiresAt, new Date(now));
-      check(isSold === (addedAfter(0) === pass), `sold=${isSold} with ${left} ms left`);
-      if (isSold) {
-        sold += 1;
-        for (const delay of [1, hour, 3 * MS_PER_DAY, 400 * MS_PER_DAY]) {
-          check(addedAfter(delay) === pass, `a webhook ${delay} ms late lost paid days`);
-        }
-      }
-    }
-
-    expect(sold).toBe(275 * 24 + 2);
   });
 
   test("production-scale constants (90d pass, 365d cap, 7d Offline Allowance) preserve exact boundaries", () => {

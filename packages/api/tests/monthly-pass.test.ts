@@ -15,7 +15,7 @@ import {
 
 const start = Date.UTC(2026, 11, 27, 11, 45);
 const hourMs = 60 * 60_000;
-const prices = { pass90d: "pri_pass", monthly: "pri_month", annual: "pri_year" };
+const prices = { pass90d: "pri_pass" };
 
 /** `toMatchObject` in Bun 1.4.5 takes any two dates for equal, so dates are compared as text. */
 const plain = (value: unknown): unknown => JSON.parse(JSON.stringify(value));
@@ -120,7 +120,12 @@ test("a cancel in the free days sends no reminder, and nothing is taken", async 
   paddle.bill();
   await keeper.look();
 
-  expect(mails()).toHaveLength(1);
+  expect(mails().map(({ subject }) => subject)).toEqual([
+    "Your free days have started. The first $9.99 is taken on Sunday 3 January",
+    "Your Thailand Pass is cancelled",
+  ]);
+  expect(mails()[1]?.text).toContain("You pay nothing.");
+  expect(mails()[1]?.text).toContain("Everything stays open until Sunday 3 January, 18:45");
   expect(paddle.payments).toEqual([]);
   expect(plain(await row())).toMatchObject({
     paddleStatus: "canceled",
@@ -162,7 +167,7 @@ test("a cancel in the last 30 minutes counts: the payment goes back and the Pass
 });
 
 test("a cancel that Paddle refuses never looks like one, and we are told", async () => {
-  const { paddle, keeper, subscribe, row, alarms } = openShop();
+  const { paddle, keeper, subscribe, row, alarms, mails } = openShop();
   await subscribe();
   await keeper.look();
   paddle.refuseWith("forbidden");
@@ -172,6 +177,7 @@ test("a cancel that Paddle refuses never looks like one, and we are told", async
   expect(alarms().map(({ subject }) => subject)).toEqual([
     'StreetThai alarm: Paddle did not do "cancel"',
   ]);
+  expect(mails()).toHaveLength(1);
 });
 
 test("a cancelled Pass can be turned on again, and an old message does not cancel it once more", async () => {
@@ -224,13 +230,16 @@ test("a refused card locks the Pass, and the money opens it again", async () => 
 });
 
 test("a cancel after a refused card ends it at once, and nothing is taken later", async () => {
-  const { paddle, keeper, subscribe, goTo } = openShop();
+  const { paddle, keeper, subscribe, goTo, mails } = openShop();
   const subscriptionId = await subscribe("sam", 7, true);
   await keeper.look();
   goTo(start + 7 * MS_PER_DAY);
   paddle.bill();
   await keeper.look();
   expect(await keeper.cancel("sam")).toBe("done");
+  expect(await keeper.cancel("sam")).toBe("not_running");
+  expect(mails().at(-1)?.text).toContain("You owe nothing.");
+  expect(mails()).toHaveLength(2);
   paddle.payLate(subscriptionId);
 
   expect(paddle.statusOf(subscriptionId)).toBe("canceled");

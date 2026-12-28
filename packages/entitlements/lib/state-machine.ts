@@ -26,15 +26,11 @@ export type PaddleEnvironment = (typeof paddleEnvironments)[number];
 export const paddleEnvironmentSchema = z.enum(paddleEnvironments);
 
 /**
- * Public Paddle price IDs for the three Gate 3 offerings.
+ * The Paddle price of the 90-day Pass, which is no longer sold. Its messages, such as a refund, still count.
  */
-export const paddlePriceIdsSchema = z.object({
-  pass90d: z.string().check(z.minLength(1)),
-  monthly: z.string().check(z.minLength(1)),
-  annual: z.string().check(z.minLength(1)),
-});
-
-export type PaddlePriceIds = z.infer<typeof paddlePriceIdsSchema>;
+export interface PaddlePriceIds {
+  readonly pass90d: string;
+}
 
 /**
  * Runtime public Paddle configuration returned by `GET /api/v1/checkout/config`.
@@ -42,7 +38,6 @@ export type PaddlePriceIds = z.infer<typeof paddlePriceIdsSchema>;
 export const checkoutConfigSchema = z.object({
   environment: paddleEnvironmentSchema,
   clientToken: z.string().check(z.minLength(1)),
-  prices: paddlePriceIdsSchema,
   isMonthlyPassOffered: z.optional(z.boolean()),
 });
 
@@ -57,6 +52,14 @@ export const passSnapshotSchema = z.object({
 });
 
 export type PassSnapshot = z.infer<typeof passSnapshotSchema>;
+
+/** The monthly Thailand Pass as the server last told it. */
+export interface PassView {
+  readonly phase: PassSnapshot["phase"];
+  /** The end of the free days or of the paid month, and the hour of the next payment without a cancel. */
+  readonly endsAt: Date | null;
+  readonly isCancelled: boolean;
+}
 
 /**
  * Wire response shape for `GET /api/v1/learner/entitlement`.
@@ -145,6 +148,9 @@ export interface EntitlementSnapshotInput {
   expiresAt: Date | null;
   passEndedAt: Date | null;
   checkedAt: Date;
+  pass?: PassView | null;
+  freeDays?: number | null;
+  offlineAllowanceDays?: number;
 }
 
 /**
@@ -156,6 +162,11 @@ export interface OfflineEntitlementCache {
   passEndedAt: Date | null;
   checkedAt: Date;
   highWaterAt: Date;
+  pass: PassView | null;
+  /** How many days a new checkout has free, or `null` when no server has said it. */
+  freeDays: number | null;
+  /** How long the Pass stays open without a signal after its end. The free days have none. */
+  offlineAllowanceDays: number;
 }
 
 /**
@@ -170,18 +181,8 @@ export interface OfflineEntitlementEvaluation {
   /** When the last Thailand Pass ended. It stays `null` while the Offline Allowance keeps access. */
   passEndedAt: Date | null;
   highWaterAt: Date;
-}
-
-/**
- * Whether one more Thailand Pass is for sale: only while all of its days fit under the banked
- * maximum, so nobody pays for days that the cap in `reduceEntitlement` cuts off.
- */
-export function canExtendThailandPass(
-  expiresAt: Date,
-  now: Date,
-  config: EntitlementConfig = DEFAULT_ENTITLEMENT_CONFIG,
-): boolean {
-  return expiresAt.getTime() + config.passDurationMs <= now.getTime() + config.maxBankedDurationMs;
+  pass: PassView | null;
+  freeDays: number | null;
 }
 
 /**
@@ -277,6 +278,9 @@ export function reconcileOfflineEntitlement(
     passEndedAt: effective.hasPaidAccess ? null : (effective.passEndedAt ?? snapshot.passEndedAt),
     checkedAt: snapshot.checkedAt,
     highWaterAt: new Date(highWaterMs),
+    pass: snapshot.pass ?? null,
+    freeDays: snapshot.freeDays ?? null,
+    offlineAllowanceDays: snapshot.offlineAllowanceDays ?? OFFLINE_ALLOWANCE_DAYS,
   };
 }
 
@@ -295,7 +299,11 @@ export function evaluateOfflineEntitlement(
     cache.checkedAt.getTime(),
     deviceNow.getTime(),
   );
-  const highWaterAt = new Date(highWaterMs);
+  const kept = {
+    highWaterAt: new Date(highWaterMs),
+    pass: cache.pass,
+    freeDays: cache.freeDays,
+  };
 
   if (cache.status === "free" || cache.expiresAt === null) {
     return {
@@ -305,12 +313,13 @@ export function evaluateOfflineEntitlement(
       expiresAt: null,
       offlineAllowanceEndsAt: null,
       passEndedAt: cache.passEndedAt,
-      highWaterAt,
+      ...kept,
     };
   }
 
   const expiryMs = cache.expiresAt.getTime();
-  const allowanceEndMs = expiryMs + config.offlineAllowanceMs;
+  const allowanceMs = Math.min(config.offlineAllowanceMs, cache.offlineAllowanceDays * MS_PER_DAY);
+  const allowanceEndMs = expiryMs + allowanceMs;
 
   if (highWaterMs < expiryMs) {
     return {
@@ -320,7 +329,7 @@ export function evaluateOfflineEntitlement(
       expiresAt: cache.expiresAt,
       offlineAllowanceEndsAt: new Date(allowanceEndMs),
       passEndedAt: null,
-      highWaterAt,
+      ...kept,
     };
   }
 
@@ -332,7 +341,7 @@ export function evaluateOfflineEntitlement(
       expiresAt: cache.expiresAt,
       offlineAllowanceEndsAt: new Date(allowanceEndMs),
       passEndedAt: null,
-      highWaterAt,
+      ...kept,
     };
   }
 
@@ -342,7 +351,13 @@ export function evaluateOfflineEntitlement(
     inOfflineAllowance: false,
     expiresAt: null,
     offlineAllowanceEndsAt: null,
-    passEndedAt: cache.status === "thailand_pass" ? cache.expiresAt : null,
-    highWaterAt,
+    passEndedAt: endKnownOffline(cache),
+    ...kept,
   };
+}
+
+/** The end of a Pass that nobody can have paid for since, although no server said that it is over. */
+function endKnownOffline({ status, expiresAt, pass }: OfflineEntitlementCache): Date | null {
+  if (status === "thailand_pass") return expiresAt;
+  return pass?.isCancelled === true ? pass.endsAt : null;
 }

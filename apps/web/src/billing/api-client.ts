@@ -30,6 +30,14 @@ export function toError(caught: unknown): Error {
     : new BillingApiError("internal", 500, "Threw a value that is not an Error.");
 }
 
+/** What the Learner saw and agreed to before a checkout. */
+export interface PassAgreement {
+  /** How many free days the page named. The server refuses any other number. */
+  readonly freeDays: number;
+  readonly legalTextDate: string;
+  readonly timeZone: string;
+}
+
 /**
  * Client-side seam for email-code sign-in, runtime Paddle checkout config, and Entitlement reads.
  */
@@ -42,6 +50,14 @@ export interface BillingApiClient {
   signOut(): Promise<void>;
   getCheckoutConfig(): Promise<CheckoutConfig>;
   getLearnerEntitlement(): Promise<EntitlementSnapshot>;
+  /** Makes the checkout of the Thailand Pass. Answers its transaction id for Paddle.js. */
+  startPass(agreement: PassAgreement): Promise<string>;
+  /** Cancels the Thailand Pass. It answers only when the cancel counts. */
+  cancelPass(): Promise<EntitlementSnapshot>;
+  /** Takes the cancel back. */
+  turnPassOnAgain(): Promise<EntitlementSnapshot>;
+  /** Makes the checkout that saves another card. Answers its transaction id for Paddle.js. */
+  changeCard(): Promise<string>;
 }
 
 /**
@@ -56,7 +72,7 @@ export interface CreateHttpBillingApiClientOptions {
 
 /**
  * Creates the HTTP client talking to Better Auth `/api/v1/auth/*`, `/api/v1/checkout/config`,
- * `/api/v1/learner/me`, and `/api/v1/learner/entitlement`.
+ * `/api/v1/learner/me`, `/api/v1/learner/entitlement`, and `/api/v1/learner/pass/*`.
  */
 export function createHttpBillingApiClient({
   fetch: fetchImpl,
@@ -64,6 +80,18 @@ export function createHttpBillingApiClient({
   sharedBrowser,
   basePath = "/api/v1",
 }: CreateHttpBillingApiClientOptions): BillingApiClient {
+  async function post(path: string, body: object, fallbackMessage: string): Promise<unknown> {
+    const current = session.read();
+    if (current === null) throw new BillingApiError("unauthorized", 401, "Sign in to continue.");
+    const response = await requestJson(fetchImpl, `${basePath}${path}`, {
+      method: "POST",
+      headers: { authorization: `Bearer ${current.token}`, "content-type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    await assertOk(response, fallbackMessage);
+    return response.json();
+  }
+
   return {
     session,
     sharedBrowser,
@@ -162,6 +190,29 @@ export function createHttpBillingApiClient({
       await assertOk(response, "Could not refresh your access.");
       return entitlementSnapshotSchema.parse(await response.json());
     },
+
+    async startPass(agreement) {
+      const body = { hasAgreed: true, ...agreement };
+      const answer = await post("/learner/pass/checkout", body, "Could not start checkout.");
+      return checkoutSchema.parse(answer).transactionId;
+    },
+
+    async cancelPass() {
+      return entitlementSnapshotSchema.parse(
+        await post("/learner/pass/cancel", {}, "Could not cancel the Thailand Pass."),
+      );
+    },
+
+    async turnPassOnAgain() {
+      return entitlementSnapshotSchema.parse(
+        await post("/learner/pass/turn-on-again", {}, "Could not turn the Thailand Pass on."),
+      );
+    },
+
+    async changeCard() {
+      const answer = await post("/learner/pass/card", {}, "Could not start the change of card.");
+      return checkoutSchema.parse(answer).transactionId;
+    },
   };
 }
 
@@ -171,6 +222,8 @@ const apiErrorSchema = z.object({
     message: z.string(),
   }),
 });
+
+const checkoutSchema = z.object({ transactionId: z.string().check(z.minLength(1)) });
 
 const learnerMeSchema = z.object({
   learnerId: z.string().check(z.minLength(1)),
