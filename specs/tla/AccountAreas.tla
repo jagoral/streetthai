@@ -18,6 +18,8 @@
         forbids. An answer that comes after the sign-in has ended is thrown away, as in the code.
     - apps/web/src/sync/own-progress.ts: Look = find, SayYes and SayNo = its answers. vouched is vouchedKey, known is
         what the kept record holds, and offered is offeredToKey (apps/web/src/lib/area.ts)
+    - apps/web/src/sync/part-left-areas.ts: Part = partLeftAreas, and toPart is toPartKey. Split = the two new areas there and
+        in partFrom of own-progress.ts. The code makes no area for the owner when their account holds all of it already.
     - apps/web/src/sync/delete-old-areas.ts: Delete = deleteOldAreas
     - apps/web/src/sync/area-hold.ts: tabArea, as other tabs see it
     - apps/web/src/sync/unclaimed.ts: Claim = the yes of findUnclaimed
@@ -28,7 +30,7 @@
         what the first area held, and can write it back after the area was emptied.
 
   Last confirmed sync commit:
-    the change that asks about everything that was learned while nobody was signed in, for the functions above
+    df427e739, for the functions above
 
   Bounds: two tabs, two accounts, four areas, one crash, one loss of localStorage and one removal. AccountAreas.cfg
   allows two facts and two sign-ins; tools/tla/rule-proofs.ts adds one fact with three sign-ins, and, for
