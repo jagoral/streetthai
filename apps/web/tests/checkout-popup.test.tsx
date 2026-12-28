@@ -11,6 +11,7 @@ import {
   mountDesktopPaywall,
   mountPaywall,
   paysByCard,
+  pressAgree,
   usePaywallPage,
   type PaywallSetup,
 } from "./paywall-harness.tsx";
@@ -19,6 +20,7 @@ import {
   expectNoHorizontalOverflow,
   expectReadable,
   expectWordsWhole,
+  pressButton,
   settle,
 } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
@@ -171,65 +173,39 @@ describe("a payment", () => {
   });
 });
 
-test("the focus goes to the title when the card comes", async () => {
-  await openCheckout();
-  await expect.element(checkout.getByRole("heading", { level: 2 })).toHaveFocus();
-});
-
-test("with large text the card opens at the top, where it says what is paid", async () => {
-  await openCheckout({ size: { width: 360, height: 640 }, zoom: 2, signedInAs: learner });
-  await expect.element(checkout.getByRole("heading", { level: 2 })).toHaveFocus();
-  const popup = checkout.element();
-  await settle(popup);
-  const room = document.querySelector('[data-slot="checkout"]')?.parentElement;
-  expect(room?.scrollHeight).toBeGreaterThan(room?.clientHeight ?? 0);
-  expect(room?.scrollTop).toBe(0);
-});
-
 describe.each(["light", "dark"] as const)("in %s", (theme) => {
   test.each([
-    { size: [360, 640], zoom: 2 },
-    { size: [390, 844], zoom: 1 },
-    { size: [1280, 800], zoom: 1 },
-  ] as const)("at $size and zoom $zoom the agreement fits and reads", async ({ size, zoom }) => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
-    const [width, height] = size;
-    if (width < 1024) await page.viewport(width, height);
-    if (zoom !== 1) await zoomText(zoom);
-    await (width < 1024
-      ? mountPaywall({ signedInAs: learner })
-      : mountDesktopPaywall({ signedInAs: learner }, { width, height }));
-    await page.getByRole("button", { name: buyWords }).click();
-    await goOn.click();
-    const popup = checkout.element();
-    await settle(popup);
-    expectNoHorizontalOverflow(popup);
-    expectWordsWhole(popup);
-    expectReadable(popup);
-    const body = document.querySelector('[data-slot="checkout"]') ?? popup;
-    const room = width < 1024 ? (body.parentElement ?? popup) : popup;
-    expect(boxOf(room).height).toBeGreaterThan(height * 0.4);
-    goOn.element().scrollIntoView({ block: "end" });
-    expect(boxOf(goOn.element()).bottom).toBeLessThanOrEqual(height);
-  });
-
-  test.each([
     { size: [320, 568], zoom: 1 },
-    { size: [360, 780], zoom: 2 },
+    { size: [360, 640], zoom: 2 },
     { size: [390, 844], zoom: 1 },
     { size: [1024, 600], zoom: 1 },
     { size: [1280, 800], zoom: 1 },
   ] as const)(
-    "at $size and zoom $zoom it fits, reads, and Close stays in view",
+    "at $size and zoom $zoom the agreement and the card fit and read, and Close stays in view",
     async ({ size, zoom }) => {
       document.documentElement.classList.toggle("dark", theme === "dark");
       const [width, height] = size;
-      const { paddle } = await openCheckout({
+      const { paddle } = await openAgreement({
         width: width < 1024 ? "phone" : "desktop",
         size: { width, height },
         zoom,
         signedInAs: { ...learner, email: `${"long".repeat(14)}@example.com` },
       });
+      const popup = checkout.element();
+      await settle(popup);
+      expectNoHorizontalOverflow(popup);
+      expectWordsWhole(popup);
+      expectReadable(popup);
+      expect(boxOf(width < 1024 ? roomOf(popup) : popup).height).toBeGreaterThan(height * 0.4);
+      goOn.element().scrollIntoView({ block: "end" });
+      expect(boxOf(goOn.element()).bottom).toBeLessThanOrEqual(height);
+
+      await pressAgree(paddle);
+      await expect.element(checkout.getByRole("heading", { level: 2 })).toHaveFocus();
+      await settle(popup);
+      const room = roomOf(popup);
+      expect(room.scrollTop).toBe(0);
+      expect(zoom === 1 || room.scrollHeight > room.clientHeight).toBe(true);
       paddle.emit({ type: "checkout.totals", totals: vat });
       const frame = await paddle.opened[0]?.frame;
       const form = document.createElement("div");
@@ -238,8 +214,6 @@ describe.each(["light", "dark"] as const)("in %s", (theme) => {
       await expect
         .poll(() => status.element().textContent)
         .toMatch(/Includes \$1\.87 VAT\. \$8\.12 before VAT\./);
-
-      const popup = checkout.element();
       await settle(popup);
       expectNoHorizontalOverflow(popup);
       expectReadable(popup);
@@ -261,7 +235,15 @@ interface CheckoutSetup extends PaywallSetup {
   holdsForm?: boolean;
 }
 
-async function openCheckout({
+/** Opens the popup as far as the card. */
+async function openCheckout(setup: CheckoutSetup = {}) {
+  const mounted = await openAgreement(setup);
+  await pressAgree(mounted.paddle);
+  return mounted;
+}
+
+/** Opens the popup at its first step. The real clicks on its way are in "Close and Escape". */
+async function openAgreement({
   width = "phone",
   size,
   zoom = 1,
@@ -275,8 +257,12 @@ async function openCheckout({
     width === "phone" ? await mountPaywall(buyer) : await mountDesktopPaywall(buyer, size);
   mounted.paddle.loadsAtOnce = !holdsForm;
   const letGo = holdsForm ? mounted.clock.hold() : () => {};
-  await page.getByRole("button", { name: buyWords }).click();
-  await agree();
-  await expect.poll(() => mounted.paddle.opened.length).toBe(1);
+  await pressButton(page.getByRole("button", { name: buyWords }));
+  await expect.element(checkout).toBeVisible();
   return { ...mounted, letGo };
+}
+
+/** What scrolls in the popup of a phone. */
+function roomOf(popup: Element): Element {
+  return document.querySelector('[data-slot="checkout"]')?.parentElement ?? popup;
 }

@@ -15,6 +15,7 @@ import {
   goOn,
   mountPaywall,
   paysByCard,
+  pressToCard,
   usePaywallPage,
 } from "./paywall-harness.tsx";
 import {
@@ -430,9 +431,7 @@ describe("starting", () => {
 
 async function openCard() {
   const mounted = await mountPaywall({ signedInAs: learner });
-  await page.getByRole("button", { name: buyWords }).click();
-  await agree();
-  await expect.poll(() => mounted.paddle.opened.length).toBe(1);
+  await pressToCard(mounted);
   return mounted;
 }
 

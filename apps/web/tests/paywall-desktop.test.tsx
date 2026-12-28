@@ -11,6 +11,7 @@ import {
   consent,
   mountDesktopPaywall,
   paysByCard,
+  pressToCard,
   usePaywallPage,
   type MountedDesktopPaywall,
   type PaywallSetup,
@@ -229,45 +230,48 @@ describe("beside the Settings list", () => {
   });
 });
 
-describe.each(["light", "dark"] as const)("in %s", (theme) => {
-  describe.each([
-    [1024, 768],
-    [1280, 660],
-    [1280, 800],
-    [1920, 1080],
-  ])("at %ix%i", (width, height) => {
-    test.each([
-      { what: "the longest phrase", phrase: phraseCard("order-holy-basil") },
-      { what: "a Topic", topic: "home" },
-      { what: "a second time", hadPass: true },
-    ])("$what fits and reads", async ({ phrase, topic, hadPass }) => {
-      document.documentElement.classList.toggle("dark", theme === "dark");
-      await mountDesktopPaywall(
-        {
-          phrase,
-          topic,
-          signedInAs: learner,
-          serve: (billing) => {
-            if (hadPass) billing.free(daysAfter(-20));
-          },
+describe.each([
+  [1024, 768],
+  [1280, 660],
+  [1280, 800],
+  [1920, 1080],
+])("at %ix%i", (width, height) => {
+  test.each([
+    { what: "the longest phrase", phrase: phraseCard("order-holy-basil") },
+    { what: "a Topic", topic: "home" },
+    { what: "a second time", hadPass: true },
+  ])("$what fits and reads, in light and in dark", async ({ phrase, topic, hadPass }) => {
+    await mountDesktopPaywall(
+      {
+        phrase,
+        topic,
+        signedInAs: learner,
+        serve: (billing) => {
+          if (hadPass) billing.free(daysAfter(-20));
         },
-        { width, height },
-      );
-      await expect.element(page.getByText(hadPass ? againWords : buyWords)).toBeVisible();
-      const stage = document.querySelector("[data-ride-scroller]");
-      if (stage === null) throw new Error("no stage");
+      },
+      { width, height },
+    );
+    await expect.element(page.getByText(hadPass ? againWords : buyWords)).toBeVisible();
+    const stage = document.querySelector("[data-ride-scroller]");
+    if (stage === null) throw new Error("no stage");
+    const colours = new Set<string>();
+    for (const theme of ["light", "dark"]) {
+      document.documentElement.classList.toggle("dark", theme === "dark");
       await settle(stage);
       await expect
         .poll(() => stage.scrollWidth - stage.clientWidth, { interval: 4 })
         .toBeLessThanOrEqual(0);
       expectReadable(stage);
-    });
+      colours.add(getComputedStyle(stage).color);
+    }
+    expect(colours.size).toBe(2);
   });
 });
 
 async function openCheckout(setup: PaywallSetup = {}): Promise<MountedDesktopPaywall> {
   const mounted = await mountDesktopPaywall({ signedInAs: learner, ...setup });
-  await buy(mounted);
+  await pressToCard(mounted);
   return mounted;
 }
 

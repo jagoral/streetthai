@@ -227,31 +227,28 @@ test("its own address opens it on a device that does not know the Pass yet", asy
 });
 
 describe("a change that did not work", () => {
-  test.each([
-    {
-      why: "offline",
-      error: new BillingApiError("offline", 0, "raw"),
-      says: "The Thailand Pass is not cancelled yet. Connect to the internet and try again.",
-    },
-    {
-      why: "Paddle does not answer",
-      error: new BillingApiError("service-unavailable", 503, "raw"),
-      says: "The Thailand Pass is not cancelled yet. Try again in a moment. If it does not work, write to support@streetthai.app.",
-    },
-    {
-      why: "the session is over",
-      error: new BillingApiError("unauthorized", 401, "raw"),
-      says: "The Thailand Pass is not cancelled yet. Sign in again first.",
-    },
-  ])("says that it is not cancelled when $why", async ({ error, says }) => {
-    await mountPass((server) => {
-      server.passUntil(daysAfter(20));
+  test("says that it is not cancelled, why, and what helps", async () => {
+    const { server } = await mountPass((billing) => billing.passUntil(daysAfter(20)));
+    for (const [error, says] of [
+      [
+        new BillingApiError("offline", 0, "raw"),
+        "The Thailand Pass is not cancelled yet. Connect to the internet and try again.",
+      ],
+      [
+        new BillingApiError("service-unavailable", 503, "raw"),
+        "The Thailand Pass is not cancelled yet. Try again in a moment. If it does not work, write to support@streetthai.app.",
+      ],
+      [
+        new BillingApiError("unauthorized", 401, "raw"),
+        "The Thailand Pass is not cancelled yet. Sign in again first.",
+      ],
+    ] as const) {
       server.change = () => Promise.reject(error);
-    });
-    await cancel.click();
-    await expect.element(alert).toHaveTextContent(says);
-    await expect.element(title("Thailand Pass")).toBeVisible();
-    await expect.element(cancel).toHaveAttribute("aria-disabled", "false");
+      await cancel.click();
+      await expect.element(alert).toHaveTextContent(says);
+      await expect.element(title("Thailand Pass")).toBeVisible();
+      await expect.element(cancel).toHaveAttribute("aria-disabled", "false");
+    }
   });
 
   test("two taps ask the server once", async () => {

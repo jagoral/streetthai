@@ -1,5 +1,5 @@
 import { noPlaces } from "../src/features/topics/places.ts";
-import { loadFonts, type PageSize } from "./screen-checks.ts";
+import { loadFonts, pressButton, type PageSize } from "./screen-checks.ts";
 import { resetZoom } from "./zoom-text.ts";
 import type { PhraseCard, TopicSummary } from "@streetthai/content";
 import { designTokensCss } from "@streetthai/ui";
@@ -227,6 +227,23 @@ async function preparePaywall({
 export async function agree(): Promise<void> {
   await consent.click();
   await goOn.click();
+}
+
+/**
+ * From the offer to the card without the wait of real clicks, for the tests that begin at the card. The real ones
+ * are in `buyButton.click()` and `agree()`.
+ */
+export async function pressToCard({ paddle }: Pick<MountedPaywall, "paddle">): Promise<void> {
+  await pressButton(page.getByRole("button", { name: buyWords }));
+  await pressAgree(paddle);
+}
+
+/** The tick and the button after it, without the wait of real clicks. */
+export async function pressAgree(paddle: MountedPaywall["paddle"]): Promise<void> {
+  const before = paddle.opened.length;
+  await pressButton(consent);
+  await pressButton(goOn);
+  await expect.poll(() => paddle.opened.length, { interval: 4 }).toBe(before + 1);
 }
 
 /** The notes of a device that has none yet. */
