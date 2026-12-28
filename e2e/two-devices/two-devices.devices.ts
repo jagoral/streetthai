@@ -238,6 +238,32 @@ test("after a session has ended somebody without a signal goes on, and at the ne
   await laptop.expectSaved("hello", "sorry");
 });
 
+test("who learns after the session of somebody else has ended is asked at their own sign-in, only about that", async ({
+  browser,
+}) => {
+  const [phone, laptop] = await open(browser);
+  const ann = emailOf("ann");
+  await phone.save("hello");
+  await phone.signInAndAdd(ann);
+  await phone.page.request.get("/test/end-sessions", { params: { email: ann } });
+  await phone.page.goto("/settings");
+  const ended = phone.page.getByRole("dialog", { name: "Is this your account?" });
+  await ended.getByRole("button", { name: "Go on without signing in" }).click();
+  await phone.save("sorry");
+
+  phone.sent.splice(0);
+  await phone.signInAndAdd(emailOf("ben"));
+  expect(phone.sent.join()).not.toContain("hello");
+  await phone.expectSaved("sorry");
+  await laptop.signIn(emailOf("ben"));
+  await laptop.expectSaved("sorry");
+
+  await phone.signOut();
+  await phone.start();
+  await phone.signIn(ann);
+  await phone.expectSaved("hello");
+});
+
 test("two tabs of one laptop save, and after a sign-out in one the other shows nothing of it", async ({
   browser,
 }) => {
