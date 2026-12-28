@@ -16,7 +16,9 @@ import { mountSettings, row, useSettingsPage } from "./settings-harness.tsx";
 useSettingsPage("streetthai-unclaimed-rows");
 
 const phone: PageSize = [390, 844];
-const rows = page.getByRole("button", { name: /^Phrases without an account/ });
+const meaningOf = (id: string) => ({ hello: "Hello", bye: "Goodbye" })[id];
+const ids = ["hello", "bye", ...Array.from({ length: 10 }, (_, index) => `phrase-${index}`)];
+const rows = page.getByRole("button", { name: / without an account/ });
 const question = page.getByRole("dialog", { name: "Are these phrases yours?" });
 
 async function openSettings([width, height]: PageSize, counts: readonly (readonly number[])[]) {
@@ -24,12 +26,16 @@ async function openSettings([width, height]: PageSize, counts: readonly (readonl
   const calls: string[] = [];
   const say = (what: string) => async () => void calls.push(what);
   const all: readonly UnclaimedQuestion[] = counts.map(([opened = 0, saved = 0]) => ({
-    found: { opened, saved },
+    found: { opened, saved, phrases: ids.slice(0, Math.max(opened, saved)) },
+    account: "ann@example.com",
     yes: say("yes"),
     no: say("no"),
-    later: say("later"),
   }));
-  const unclaimed = { look: async () => all, loadAnew: () => void calls.push("load anew") };
+  const unclaimed = {
+    look: async () => all,
+    loadAnew: () => void calls.push("load anew"),
+    meaningOf,
+  };
   await mountSettings({ passUntil: daysAfter(62), unclaimed });
   await expect.element(page.getByRole("heading", { name: "Settings", level: 1 })).toBeVisible();
   return calls;
@@ -42,8 +48,9 @@ test.each([
 ] as const)("on %s the row says what is there and opens the question", async (_, size, device) => {
   await openSettings(size, [[12, 3]]);
   await expect
-    .element(row(`Phrases without an account 12 opened and 3 saved on this ${device}`))
+    .element(row("12 phrases without an account If they are yours, add them to your account."))
     .toBeVisible();
+  await expect.element(page.getByRole("region", { name: `Also on this ${device}` })).toBeVisible();
   expectNoHorizontalOverflow(rows.element());
   await rows.click();
   await expect.element(question).toBeVisible();
@@ -84,8 +91,9 @@ test.each([
 test("a yes there adds the phrases and loads the app anew", async () => {
   const calls = await openSettings(phone, [[12, 3]]);
   await rows.click();
-  await page.getByRole("button", { name: "Yes, add them to my account" }).click();
-  await page.getByRole("button", { name: "Go on" }).click();
+  await page.getByRole("button", { name: "Yes, they are mine" }).click();
+  expect(calls, "nothing before the second tap").toEqual([]);
+  await page.getByRole("button", { name: "Put them into my account" }).click();
   expect(calls).toEqual(["yes", "load anew"]);
 });
 
@@ -104,16 +112,30 @@ test("each progress has its row, and without any there is none", async () => {
     [2, 0],
     [0, 4],
   ]);
-  await expect.element(row("Phrases without an account 2 opened on this phone")).toBeVisible();
-  await expect.element(row("Phrases without an account 4 saved on this phone")).toBeVisible();
+  await expect
+    .element(row("2 phrases without an account If they are yours, add them to your account."))
+    .toBeVisible();
+  await expect
+    .element(row("4 phrases without an account If they are yours, add them to your account."))
+    .toBeVisible();
 });
 
-test("without such progress Settings has no row", async () => {
+const nameAlone: UnclaimedQuestion = {
+  found: { opened: 0, saved: 0, phrases: [], isOnlyAboutThem: true },
+  account: "ann@example.com",
+  yes: async () => {},
+  no: async () => {},
+};
+
+test.each([
+  ["such progress", []],
+  ["more than a name", [nameAlone]],
+] as const)("without %s Settings has no row", async (_, all) => {
   const looks: string[] = [];
   await page.viewport(...phone);
   await mountSettings({
     passUntil: daysAfter(62),
-    unclaimed: { look: async () => (looks.push("looked"), []), loadAnew: () => {} },
+    unclaimed: { look: async () => (looks.push("looked"), all), loadAnew: () => {}, meaningOf },
   });
   await expect.poll(() => looks).toEqual(["looked"]);
   await expect.element(rows).not.toBeInTheDocument();

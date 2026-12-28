@@ -13,6 +13,7 @@ import { getRxStorageMemory } from "rxdb/plugins/storage-memory";
 import { expect, test } from "vitest";
 import { walkTwoAreas } from "./area-walks.ts";
 import { walkTwoDevicesWithTabs } from "./exchange-walks.ts";
+import { playInOneBrowser, walkOneHousehold } from "./people-walks.ts";
 import { walkTwoSavedLists } from "./saved-walks.ts";
 import { SavedDevice, finish, type Tab } from "./saved-device.ts";
 
@@ -78,6 +79,79 @@ test.each(areaSeeds)(
     await expect(walkTwoDevicesWithTabs(60, areaSeed)).resolves.toBeUndefined();
   },
 );
+
+test.each(areaSeeds)(
+  "in one browser with two people, a guest and an old tab no account gets what somebody else learned, from seed %i",
+  async (areaSeed) => {
+    const seen = await walkOneHousehold(300, areaSeed);
+    expect(seen.questions, "the walks reach the questions").toBeGreaterThan(50);
+    expect(seen.bothServed, "and both accounts").toBeGreaterThan(20);
+  },
+  30_000,
+);
+
+test("somebody who learned after the session of another person had ended is asked about it at their own sign-in", async () => {
+  const { questions } = await playInOneBrowser([
+    { what: "sign in", actor: "ann" },
+    { what: "learn", actor: "ann" },
+    { what: "the session ends", actor: "ann" },
+    { what: "learn", actor: "bo" },
+    { what: "sign in", actor: "bo" },
+    { what: "answer", actor: "bo" },
+    { what: "answer", actor: "bo" },
+  ]);
+  expect(questions).toBe(1);
+});
+
+test("nobody is asked about the last phrase of the owner when the Pass was the first to hear that the session has ended", async () => {
+  const { questions } = await playInOneBrowser([
+    { what: "sign in", actor: "ann" },
+    { what: "learn", actor: "ann" },
+    { what: "the Pass hears that the session has ended", actor: "ann" },
+    { what: "sign in", actor: "bo" },
+    { what: "answer", actor: "bo" },
+  ]);
+  expect(questions).toBe(0);
+});
+
+test("nobody but the owner is asked about an area in which their last phrase could not be noted", async () => {
+  const { questions } = await playInOneBrowser([
+    { what: "sign in", actor: "ann" },
+    { what: "learn", actor: "ann" },
+    { what: "start", actor: "ann" },
+    { what: "learn", actor: "ann" },
+    { what: "the session ends and nothing can be noted", actor: "ann" },
+    { what: "sign in", actor: "bo" },
+    { what: "answer", actor: "bo" },
+    { what: "sign out", actor: "bo" },
+    { what: "sign in", actor: "ann" },
+    { what: "answer", actor: "ann" },
+  ]);
+  expect(questions).toBe(1);
+});
+
+test("a guest whose phrases somebody left unanswered is still asked about them", async () => {
+  const { questions } = await playInOneBrowser([
+    { what: "learn", actor: "bo" },
+    { what: "sign in", actor: "ann" },
+    { what: "sign out", actor: "ann" },
+    { what: "sign in", actor: "bo" },
+    { what: "answer", actor: "bo" },
+  ]);
+  expect(questions).toBe(1);
+});
+
+test("an answer of the account that comes after a sign-out in an old tab does not note what the next person learns", async () => {
+  const { questions } = await playInOneBrowser([
+    { what: "sign in", actor: "ann", isHurried: true },
+    { what: "sign out in the old tab", actor: "ann", isHurried: true },
+    { what: "learn", actor: "bo" },
+    { what: "sign in", actor: "ann" },
+    { what: "learn", actor: "ann" },
+    { what: "sign out", actor: "ann" },
+  ]);
+  expect(questions).toBe(0);
+});
 
 test("whatever was shown is there after any close, crash or page that is left, in its place, with two tabs", async () => {
   let crashes = 0;

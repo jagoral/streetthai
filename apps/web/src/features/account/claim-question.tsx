@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { UnclaimedQuestion } from "../../sync/unclaimed.ts";
-import { ClaimDialog } from "./claim-dialog.tsx";
+import { ClaimDialog, type ClaimDialogProps } from "./claim-dialog.tsx";
 
-export interface ClaimQuestionProps {
+export interface ClaimQuestionProps extends Pick<ClaimDialogProps, "meaningOf"> {
   /** Looks once for progress to ask about. */
   readonly look: () => Promise<UnclaimedQuestion | undefined>;
   /** Loads the app anew, so that every screen shows what was added. */
@@ -13,9 +13,8 @@ export interface ClaimQuestionProps {
  * Asks "Are these phrases yours?" when there is something to ask about. When this device cannot look, it asks nothing,
  * and the next start looks again.
  */
-export function ClaimQuestion({ look, loadAnew }: ClaimQuestionProps) {
+export function ClaimQuestion({ look, loadAnew, meaningOf }: ClaimQuestionProps) {
   const [question, setQuestion] = useState<UnclaimedQuestion>();
-  const [isOpen, setOpen] = useState(true);
   const hasLooked = useRef(false);
 
   useEffect(() => {
@@ -25,15 +24,5 @@ export function ClaimQuestion({ look, loadAnew }: ClaimQuestionProps) {
   }, [look]);
 
   if (question === undefined) return null;
-  return (
-    <ClaimDialog
-      question={question}
-      open={isOpen}
-      onClose={(isAnswered) => {
-        setOpen(false);
-        if (!isAnswered) question.later().catch(() => {});
-      }}
-      loadAnew={loadAnew}
-    />
-  );
+  return <ClaimDialog open question={question} loadAnew={loadAnew} meaningOf={meaningOf} />;
 }

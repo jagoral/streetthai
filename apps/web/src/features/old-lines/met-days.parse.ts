@@ -33,6 +33,7 @@ const recordSchema = z.object({
         lines: z.array(z.string()),
         passed: z.optional(z.array(z.string())),
         until: z.optional(z.string()),
+        moved: z.optional(z.int().check(z.positive())),
       }),
     ),
     undefined,

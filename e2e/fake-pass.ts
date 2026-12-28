@@ -1,8 +1,9 @@
 import type { Page } from "@playwright/test";
+import { vouch } from "../apps/web/src/lib/area.ts";
 
 /**
  * Signs a Learner in on a page, with a fake API that says they have an active Thailand Pass and an account without
- * progress. The server of these tests has no database that knows them.
+ * progress. All that the page has learned counts as theirs, as after a sign-in in an empty app. The server of these tests has no database that knows them.
  */
 export async function signInWithPass(page: Page): Promise<void> {
   const session = {
@@ -14,6 +15,11 @@ export async function signInWithPass(page: Page): Promise<void> {
     (stored) => localStorage.setItem("streetthai.session.v1", JSON.stringify(stored)),
     session,
   );
+  const marks: (readonly [string, string])[] = [];
+  vouch({ setItem: (key, value) => void marks.push([key, value]) }, session.token);
+  await page.addInitScript((all) => {
+    for (const [key, value] of all) localStorage.setItem(key, value);
+  }, marks);
   await page.route("**/api/v1/learner/progress", (route) =>
     route.fulfill({ json: { version: 0, entries: [], others: [], refused: 0, isFull: false } }),
   );

@@ -32,6 +32,8 @@ export interface Offer {
   readonly passed: readonly string[];
   /** The last new phrase of the Scene that the day ends with. Once it is met, the second part comes. */
   readonly until?: string | undefined;
+  /** How often `until` has moved today. Of two devices, the one that has moved it more often is right. */
+  readonly moved?: number | undefined;
 }
 
 /**

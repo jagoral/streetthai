@@ -8,6 +8,7 @@ import {
 } from "../../billing/entitlement-sync.ts";
 import { toBillingErrorCopy } from "../../billing/error-copy.ts";
 import type { LearnerSession } from "../../billing/session-store.ts";
+import { PaymentOpenError } from "../../lib/payment-hold.ts";
 
 export type SignInStep = "email" | "code";
 
@@ -163,6 +164,7 @@ export function useSignIn({
       reset();
       onDone();
     } catch (caught) {
+      if (caught instanceof PaymentOpenError) setCode("");
       setErrorMessage(toBillingErrorCopy(caught, "verify-code"));
     } finally {
       setBusy(false);

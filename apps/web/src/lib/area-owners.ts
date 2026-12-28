@@ -1,21 +1,28 @@
 import type { LearnerSession, SessionStore } from "../billing/session-store.ts";
-import { sessionKey } from "../billing/session-store.ts";
+import { parseStoredSession, sessionKey } from "../billing/session-store.ts";
 import { politeWordKey, startedKey } from "../db/learner-voice-store.ts";
 import {
   areaKey,
   beginStorage,
+  guestsFirstKey,
+  isLeftHere,
   isOfFirstArea,
-  isLeftOwned,
+  isVouched,
   keysOf,
   nameIn,
-  leftFound,
+  ofOwner,
+  offeredToKey,
   ownerKey,
   removedKey,
-  unsureKey,
+  storageBehind,
+  toPartKey,
+  vouch,
   type Area,
   type AreaStorage,
 } from "./area.ts";
+import { forgetEnd } from "./ended-area.ts";
 import type { InTurn } from "./in-turn.ts";
+import { isPaying, PaymentOpenError } from "./payment-hold.ts";
 
 /** A browser in which each owner has an area. */
 export interface SharedBrowser {
@@ -28,25 +35,25 @@ export interface SharedBrowser {
   /** Loads the app anew, so that the tab opens the current area: at `address`, or where it is. */
   readonly loadAnew: (address?: string) => void;
   /**
-   * Sends once more what the account does not have, before a sign-out. It never rejects, and takes a few seconds at
-   * most. Without it a sign-out empties nothing, because this device may hold the only copy.
+   * Sends once more what the account does not have, before a sign-out, and answers whether the account holds everything
+   * now. It never rejects, and takes a few seconds at most. Without it a sign-out empties nothing, because this device may hold the only copy.
    */
-  readonly sendLast?: (() => Promise<void>) | undefined;
+  readonly sendLast?: (() => Promise<boolean>) | undefined;
   /**
-   * Waits for the look for phrases from before a loss, after which `unsureKey` is right. It never rejects, and gives up
-   * after some seconds. The person then stays in the area, from which nothing is sent before that look. Without it
-   * nobody is asked about them yet, so a sign-in does not part from them.
+   * Ends the session with this token after the server has said that it does not know it. Without it the progress of its
+   * owner stays in sight.
    */
-  readonly lookForLeft?: (() => Promise<void>) | undefined;
+  readonly endSession?: ((token: string) => Promise<void>) | undefined;
 }
 
 /**
- * Keeps the session of somebody whose code was right, in the area that is theirs. The area of this tab becomes
- * theirs only when nobody else can have learned there. Otherwise it stays as it is, unseen. Answers whether the
- * tab must load anew, as always when the storage was lost under it. The steps are `ChooseArea` and `FinishSignIn` of `specs/tla/AccountAreas.tla`.
+ * Keeps the session of somebody whose code was right, in the area that is theirs. The area of this tab becomes theirs
+ * when it has no owner and they have none here. What was learned in it before is asked about before anything is sent:
+ * `OwnProgress`. Answers whether the tab must load anew, as always when the storage was lost under it. The steps are
+ * `ChooseArea` and `FinishSignIn` of `specs/tla/AccountAreas.tla`.
  */
 export async function enterArea(
-  { area, openAll, inTurn, newName, lookForLeft }: SharedBrowser,
+  { area, openAll, inTurn, newName }: SharedBrowser,
   session: Pick<SessionStore, "write">,
   verified: LearnerSession,
 ): Promise<boolean> {
@@ -59,18 +66,26 @@ export async function enterArea(
     }
     const { learnerId } = verified;
     const isLost = area.isLost();
-    if (isLost && nameIn(all) === null) beginStorage(all, leftFound, newName);
+    if (isLost && nameIn(all) === null) beginStorage(all, newName);
     const current = all.getItem(areaKey) ?? "";
     const owner = all.getItem(current + ownerKey);
-    const mayBeUnsure = current === "" && owner === null && lookForLeft !== undefined;
-    if (mayBeUnsure && all.getItem(unsureKey) !== null) await lookForLeft();
-    const isUnsure = mayBeUnsure && all.getItem(unsureKey) === leftFound;
     const own = areasOf(all, learnerId);
-    const isFree = owner === null && (current === "" ? !isUnsure : !isLearnedIn(all, current));
-    const stays = owner === learnerId || (isFree && own.length === 0);
-    const target = stays ? current : (own[0] ?? `area-${newName()}:`);
-
+    const stays = owner === learnerId || (owner === null && own.length === 0);
+    const found = stays ? current : own[0];
+    const target = found ?? `area-${newName()}:`;
+    if (target !== current) await refuseWhilePaying();
+    const isAllKnown = isKnown(all, current);
+    if (target !== current && owner !== null)
+      all.setItem(current + toPartKey, isAllKnown ? ofOwner : "1");
+    const isStillTheirs =
+      target === current
+        ? isAllKnown && owner === learnerId
+        : all.getItem(target + toPartKey) === ofOwner;
+    if (target === current && owner === null) all.setItem(target + guestsFirstKey, "1");
     all.setItem(target + ownerKey, learnerId);
+    all.removeItem(target + toPartKey);
+    forgetEnd(all, target);
+    if (found === undefined || isStillTheirs) vouch(storageBehind(all, target), verified.token);
     mustLoad = isLost || target !== area.prefix();
     if (!mustLoad) {
       session.write(verified);
@@ -86,66 +101,63 @@ export async function enterArea(
 /**
  * Makes a new, empty area the current one. What the owner of this one learned stays in theirs, and they find it
  * after the next sign-in. When the storage was lost, this tab no longer knows whose area it is in, and changes nothing:
- * the session is gone with the storage. The step is `SignOut` of the model.
+ * the session is gone with the storage. An owner stays the owner, whoever signs out: a tab from before the areas can
+ * leave the session of somebody else there. When a no in another tab has just moved this session to a new area, it leaves
+ * that one. When the session ended on the server meanwhile, nobody is asked whose it was. It rejects with a `PaymentOpenError`, and changes nothing, while a payment is
+ * open in any tab. The step is `SignOut` of the model.
  */
 export function leaveArea(
   { area, openAll, inTurn, newName }: SharedBrowser,
-  { learnerId }: Pick<LearnerSession, "learnerId">,
+  { learnerId, token }: Pick<LearnerSession, "learnerId" | "token">,
+  isPayingNow: () => Promise<boolean> = isPaying,
 ): Promise<void> {
   return inTurn(async () => {
+    await refuseWhilePaying(isPayingNow);
     if (area.isLost()) return;
     const all = openAll();
-    const prefix = area.prefix();
-    all.setItem(prefix + ownerKey, learnerId);
-    if ((all.getItem(areaKey) ?? "") === prefix) all.setItem(areaKey, `area-${newName()}:`);
+    const current = all.getItem(areaKey) ?? "";
+    const isMoved = current !== area.prefix() && tokenIn(all, current) === token;
+    const prefix = isMoved ? current : area.prefix();
+    if (current === prefix && all.getItem(prefix + ownerKey) === null)
+      all.setItem(prefix + ownerKey, learnerId);
+    if (all.getItem(prefix + ownerKey) !== null && !isVouched(storageBehind(all, prefix), token))
+      all.setItem(prefix + toPartKey, "1");
+    forgetEnd(all, prefix);
+    if (isMoved) all.removeItem(prefix + sessionKey);
+    if (current === prefix) all.setItem(areaKey, `area-${newName()}:`);
   });
 }
 
 /**
- * Takes the owner from the first area when it holds phrases from before a loss. That person signed in while a release
- * without the exchange could not ask yet, and the phrases may be of somebody else. The area belongs to nobody then, and
- * the app asks about it. When they are signed in there now, they get an area of their own. When the browser refuses to
- * keep one, they are signed out, because removing needs no room. Answers whether the tab must load anew. Stopped at any
- * step, it begins again at the next start.
+ * Whether this tab shows the progress of an account although nobody is signed in, as after a session has ended. In the
+ * moment between a sign-out and the load after it, another area is the current one already.
  */
-export async function partFromUnsure({
-  openAll,
-  inTurn,
-  newName,
-}: Pick<SharedBrowser, "openAll" | "inTurn" | "newName">): Promise<boolean> {
-  let mustLoad = false;
-  await inTurn(async () => {
-    const all = openAll();
-    const learnerId = all.getItem(ownerKey);
-    if (learnerId === null || !isLeftOwned(all)) return;
-    const kept = all.getItem(sessionKey);
-    mustLoad = kept !== null && (all.getItem(areaKey) ?? "") === "";
-    if (mustLoad && kept !== null) {
-      const other = areasOf(all, learnerId).find((prefix) => prefix !== "");
-      const target = other ?? `area-${newName()}:`;
-      try {
-        all.setItem(target + ownerKey, learnerId);
-        all.setItem(target + sessionKey, kept);
-        all.removeItem(ownerKey);
-        all.setItem(areaKey, target);
-      } catch {
-        if (other === undefined) all.removeItem(target + ownerKey);
-        all.removeItem(target + sessionKey);
-      }
-    }
-    all.removeItem(ownerKey);
-    all.removeItem(sessionKey);
-  });
-  return mustLoad;
+export function showsLeftProgress(
+  { area, openAll }: Pick<SharedBrowser, "area" | "openAll">,
+  session: Pick<SessionStore, "read">,
+): boolean {
+  if (session.read() !== null || !isLeftHere(area)) return false;
+  return (openAll().getItem(areaKey) ?? "") === area.prefix();
 }
 
-/** Whether this tab shows the progress of an account although nobody is signed in, as after a session has ended. */
-export function showsLeftProgress(area: Area, session: Pick<SessionStore, "read">): boolean {
-  try {
-    return session.read() === null && area.openStorage().getItem(ownerKey) !== null;
-  } catch {
-    return false;
-  }
+/**
+ * Makes a new, empty area the current one, when somebody says that the progress of an ended session is not theirs. It
+ * stays for its owner, as after a sign-out. Answers whether it was done: not when somebody has signed in meanwhile.
+ * The step is `SignOut` of the model.
+ */
+export async function leaveEndedArea(
+  browser: SharedBrowser,
+  session: Pick<SessionStore, "read">,
+): Promise<boolean> {
+  let isLeft = false;
+  await browser.inTurn(async () => {
+    if (!showsLeftProgress(browser, session)) return;
+    await refuseWhilePaying();
+    browser.openAll().setItem(browser.area.prefix() + toPartKey, "1");
+    browser.openAll().setItem(areaKey, `area-${browser.newName()}:`);
+    isLeft = true;
+  });
+  return isLeft;
 }
 
 /**
@@ -156,15 +168,17 @@ export function showsLeftProgress(area: Area, session: Pick<SessionStore, "read"
  * model.
  */
 export async function removeLeftProgress(
-  { area, openAll, inTurn, newName }: SharedBrowser,
+  browser: SharedBrowser,
   session: Pick<SessionStore, "read">,
 ): Promise<boolean> {
+  const { area, openAll, inTurn, newName } = browser;
   let isRemoved = false;
   await inTurn(async () => {
     const all = openAll();
     const prefix = area.prefix();
     const before = all.getItem(areaKey);
-    if ((before ?? "") !== prefix || !showsLeftProgress(area, session)) return;
+    if (!showsLeftProgress(browser, session)) return;
+    await refuseWhilePaying();
     all.setItem(areaKey, `area-${newName()}:`);
     try {
       all.setItem(prefix + removedKey, "1");
@@ -178,6 +192,14 @@ export async function removeLeftProgress(
   return isRemoved;
 }
 
+/**
+ * Another area loads all other tabs anew. A tab with an open payment could then not show whether it went through. Where
+ * the browser cannot tell, nobody is held up.
+ */
+async function refuseWhilePaying(isPayingNow: () => Promise<boolean> = isPaying): Promise<void> {
+  if (await isPayingNow().catch(() => false)) throw new PaymentOpenError();
+}
+
 /** The areas of an account in this browser, without one that its owner removed. */
 function areasOf(all: AreaStorage, learnerId: string): readonly string[] {
   return keysOf(all)
@@ -187,19 +209,29 @@ function areasOf(all: AreaStorage, learnerId: string): readonly string[] {
 }
 
 /** What somebody has before they learn anything. It may go to whoever signs in. */
-const beforeLearning: ReadonlySet<string> = new Set([startedKey, politeWordKey]);
+export const beforeLearning: ReadonlySet<string> = new Set([startedKey, politeWordKey]);
 
-/**
- * Whether an area holds more than that. Then a sign-in leaves it alone, and the app looks into it for something to ask
- * about. Both must ask here: what only one of them saw could never be reached again.
- */
+/** Whether an area holds more than that. Then the app looks into it for something to ask about. */
 export function isLearnedIn(all: AreaStorage, prefix: string): boolean {
-  return keysIn(all, prefix).some((key) => !beforeLearning.has(key.slice(prefix.length)));
+  return keysIn(all, prefix).some((key) => {
+    const name = key.slice(prefix.length);
+    return !beforeLearning.has(name) && name !== offeredToKey;
+  });
 }
 
 /** The keys of the area with this prefix, without those of the device. */
 export function keysIn(all: AreaStorage, prefix: string): readonly string[] {
   return keysOf(all).filter((key) => (prefix === "" ? isOfFirstArea(key) : key.startsWith(prefix)));
+}
+
+/** Whether somebody is signed in there, and everything in it is known to be theirs. */
+function isKnown(all: AreaStorage, prefix: string): boolean {
+  const token = tokenIn(all, prefix);
+  return token !== undefined && isVouched(storageBehind(all, prefix), token);
+}
+
+function tokenIn(all: AreaStorage, prefix: string): string | undefined {
+  return parseStoredSession(all.getItem(prefix + sessionKey))?.token;
 }
 
 function open(openAll: () => AreaStorage): AreaStorage | undefined {

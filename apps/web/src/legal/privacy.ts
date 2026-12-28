@@ -31,7 +31,7 @@ export const privacyPolicy: LegalDocument = {
           title: "2.1 Without an account",
           blocks: [
             p(
-              "What you do in the app stays on your device: your saved phrases, the phrases you have opened, your settings, your place in each Topic, the days on which you heard a phrase, the answers you missed, your last talk at the drinks stall with the lines you have chosen there, and the name, country and work you give in the first conversation. Clearing your browser data removes it, and Safari can remove it after seven days without a visit.",
+              "What you do in the app stays on your device: your saved phrases, the phrases you have opened, your settings, your place in each Topic, the days on which you heard a phrase, left it with Next or said it in the first conversation, the answers you missed, your last talk at the drinks stall with the lines you have chosen there, and the name, country and work you give in the first conversation. Clearing your browser data removes it, and Safari can remove it after seven days without a visit.",
             ),
             p(
               "Your device also keeps the recordings that it has downloaded, up to 20 MB, so that they play without a signal. When you clear your browser data, they go too.",
@@ -39,6 +39,12 @@ export const privacyPolicy: LegalDocument = {
             p("What you choose in Food is kept only until the page loads again."),
             p(
               "Our servers keep short-lived logs of requests, with your IP address. We do not count page visits.",
+            ),
+            p(
+              "What is learned on a device while nobody is signed in belongs to nobody yet. At the next sign-in, the app asks whose it is, and only a yes that is confirmed once more adds it to that person's account. The question names the first phrases, so whoever signs in there can read them. It never says who learned them. After a no, the phrases stay on that device until somebody says that they are theirs or the website data is deleted, and the app asks the next person who signs in there. The polite word is a setting: it is sent without this question. After a yes, the name, the country, the work and the last talk at the drinks stall that were given there also show in the app on that device, if that person has given none.",
+            ),
+            p(
+              "Sometimes a person left no phrases there, but only a name, a country, a work or a talk at the drinks stall. Then the app asks the next person who signs in whether it was them. It does not ask a person who already has progress on that device. After a no, it stays on the device, and nobody sees it, until the website data is deleted. None of this is sent to an account.",
             ),
           ],
         },
@@ -48,13 +54,43 @@ export const privacyPolicy: LegalDocument = {
           title: "2.2 When you sign in or pay",
           blocks: [
             p(
-              "Your email address, an account ID, your sign-in sessions with the IP address and the browser they came from, and your Thailand Pass: when it started, whether it is paid or cancelled, when the next payment is, when we reminded you, your time zone for the hours in our emails, and when you agreed to start it straight away. Paddle collects your payment details; we never see your card.",
+              "When you ask for a sign-in code, we keep it, in a scrambled form, with your email address until a later sign-in clears it. We also keep your email address, an account ID, and your sign-in sessions with the IP address and the browser they came from, and the times of these.",
             ),
             p(
-              "When you start a payment, your device keeps a note of it, so that you do not pay twice: your account ID, the time, whether Paddle said that it is paid, and the end of your current Pass, if you have one. The app removes the note when it sees that your new Pass is on or that you were not charged. If it sees neither, for example because you closed it, it uses the note for three days at most. The note then stays on your device, also after you sign out, until you buy again or clear your browser data.",
+              "Your Thailand Pass: we keep when it started, whether it is paid or cancelled, when you cancelled it, when the next payment is or when it ends, when we reminded you, your time zone for the hours in our emails, when you agreed to start it straight away, the date of the terms that you agreed to, Paddle's numbers for you, your subscription and your payments, and the messages from Paddle about it, such as a refund, with their times. Paddle collects your payment details; we never see your card.",
             ),
             p(
-              "Your saved phrases and your progress are not part of your account. They stay on your device, also after you sign out. The device remembers which account they belong to, so another account on the same device starts with its own, empty progress.",
+              "When you are signed in, our server logs also hold your account ID, the status of your Thailand Pass, what you ask us to do with it, such as a cancel, how often your progress has changed, how many entries were sent, refused and received, and whether your account is full, but not which phrases. Paddle sends us messages about your Pass, and our server compares your Pass with Paddle. Then the logs also hold the number and kind of the message, your account ID, Paddle's number for your subscription, the status and the end of your Pass before and after it, whether you agreed to start the Pass straight away, and whether we reminded you.",
+            ),
+            p(
+              "When you start a payment, your device keeps a note of it, so that you do not pay twice: your account ID, the time, and whether Paddle said that it is paid. The app removes the note when it sees that your Pass is on or that you were not charged, or when our server hears of no payment shortly after you close the payment window. If it sees neither, for example because you closed it, it uses the note for three days at most. The note then stays on your device, also after you sign out, until you buy again or clear your browser data.",
+            ),
+            p(
+              "Your saved phrases and your progress. What you learn while you are signed in goes to your account, so that you find it on every device where you sign in. The app sends what the next four paragraphs name.",
+            ),
+            p(
+              "Your phrases: the phrases you saved or removed, and when you saved them; the phrases you opened, in which order, and the day you last opened each of them; which of them you heard or left with Next; the phrases that you built word by word to the end; and the phrases at which you started a Topic.",
+            ),
+            p(
+              "Your days: for each phrase, the days on which you heard it, left it with Next or said it in the first conversation, at most the last 30. The app may not have noted the single days before your first sign-in on a device. Then it sends only how many days there were, and which was the last one.",
+            ),
+            p(
+              "Your practice: the older phrases that the app showed you again each day, after which new phrase they came, and which of them you finished or did not remember; and the answers you missed.",
+            ),
+            p(
+              "Your settings: your polite word, whether you finished the first conversation, and whether you finished or hid the introduction to the sounds. With all of this go random numbers, which tell the browsers and the saved phrases apart.",
+            ),
+            p(
+              "Your name, your country, your work, your last talk at the drinks stall with the lines you have chosen there, your other settings and the recordings stay on your device. If you open or save a phrase that names a country, we get the phrase as it stands in our list, not the country that you chose. If you open or save a phrase about work, we get that phrase, but not that it is your work.",
+            ),
+            p(
+              "After you sign out, the app starts empty on that device. If you sign out without a signal, our server keeps the sign-in, with the IP address and the browser, for up to 90 days, and deletes it when somebody signs in to the app after that. The recordings, and settings such as the theme and the sounds, stay there for whoever uses it next. Everything else of yours is removed from the device once all of your progress has reached your account, also what was only on the device, such as your name. This happens when the app opens there again, which is usually at once. The app tells you after the sign-out whether everything was sent. If something could not be sent, all of it stays on the device until you sign in there again, and the app shows it to nobody else. In rare cases a browser loses only a part of its data. Then the app may not know any more whose the saved phrases are, and can show them to whoever opens it. To remove it earlier, delete the website data of StreetThai in the browser. What was not sent is then lost. Only your account ID, a random number, and the note about a payment can stay on the device. With the account ID, the app remembers that you have said no to some phrases, and does not ask you again. The app also uses it to ask only you about a copy that may hold your own progress.",
+            ),
+            p(
+              "The app signs you out by itself on a device when the app was not opened there with a signal for 90 days, or when your account is deleted. The app learns of it the next time that it has a signal. Until then nothing changes, and what is learned there counts as yours. After that the app hides your progress on that device, starts empty, and asks whose account it was. The question and Settings there show a part of your email address: the first two letters and the last one before the @, or only the first letter of a short name. After the @ they show the name of a large email service such as gmail.com, or else only the first letter and the ending. If a payment is open in another tab, the app waits until it is over. Your progress stays on the device, also what was not sent, until you sign in there again, or until somebody opens Settings there and removes it. By itself, the app never deletes phrases that were not sent.",
+            ),
+            p(
+              "What is learned there after that is added to an account only after somebody signs in there and says that it is theirs. In rare cases the app does not know whose a phrase is. Then it asks you, or the next person who signs in there. After a no, or after another person has signed in there, you may have to enter your name, country and work again, and your last talk at the drinks stall may be gone.",
             ),
           ],
         },
@@ -71,13 +107,13 @@ export const privacyPolicy: LegalDocument = {
       title: "3. How we use it and why",
       blocks: [
         p(
-          "To sign you in, send sign-in codes, and check whether you have a Thailand Pass. We do this to provide the service you asked for (GDPR Art. 6(1)(b)).",
+          "To sign you in, send sign-in codes, check whether you have a Thailand Pass, and give you the same progress on all your devices. We do this to provide the service you asked for (GDPR Art. 6(1)(b)).",
         ),
         p(
           "To keep the service secure, using short-lived server logs. We do this because we have a legitimate interest in a working, safe service (Art. 6(1)(f)).",
         ),
         p(
-          "We write to you by email when your free days start, two days before the first payment, and when you cancel. We send no other reminders. We use no advertising trackers and never sell your data.",
+          "We write to you by email when your Thailand Pass starts, two days before the first payment after free days, and when you cancel. We send no other reminders. We use no advertising trackers and never sell your data.",
         ),
         p(
           "You need an email address to create an account; everything else is optional. We make no decisions about you by automated means alone.",
@@ -100,15 +136,19 @@ export const privacyPolicy: LegalDocument = {
             [
               ["Railway"],
               ["Hosts the app and its server"],
-              ["IP address, request logs"],
+              [
+                "IP address, request logs, email address, messages from Paddle, and what the app sends to your account",
+              ],
               ["EU (Netherlands)"],
               ["DPF, SCCs"],
               [link("Policy", "https://railway.com/legal/privacy")],
             ],
             [
               ["Neon"],
-              ["Stores accounts and Thailand Passes"],
-              ["Email, account ID, sessions with IP address and browser, Thailand Pass"],
+              ["Stores accounts, progress and Thailand Passes"],
+              [
+                "Email, account ID, sessions with IP address and browser, saved phrases and progress, Thailand Pass",
+              ],
               ["EU (Frankfurt)"],
               ["DPF, SCCs"],
               [link("Policy", "https://neon.com/privacy-policy")],
@@ -116,7 +156,7 @@ export const privacyPolicy: LegalDocument = {
             [
               ["Resend"],
               ["Sends sign-in codes and emails about your Thailand Pass"],
-              ["Email address"],
+              ["Email address, the text of these emails, and Paddle's numbers in alarms to us"],
               ["EU (Ireland)"],
               ["DPF, SCCs"],
               [link("Policy", "https://resend.com/legal/privacy-policy")],
@@ -132,7 +172,9 @@ export const privacyPolicy: LegalDocument = {
             [
               ["Paddle"],
               ["Payments, receipts and VAT (independent controller)"],
-              ["Name, email, billing country, payment details"],
+              [
+                "Name, email, account ID, billing country, payment details, time zone, when you agreed to start the Thailand Pass straight away, and the date of the terms",
+              ],
               ["UK"],
               ["UK adequacy"],
               [link("Policy", "https://www.paddle.com/legal/privacy")],
@@ -155,7 +197,10 @@ export const privacyPolicy: LegalDocument = {
       title: "6. How long we keep it",
       blocks: [
         p(
-          "We keep your account until you ask us to delete it. Deleting it ends your Thailand Pass at Paddle and removes your email address and your progress from our database. A record of the Pass without your email address stays there for a while, so that a late payment can be given back. Our database backups expire within 7 days. Server logs are kept only for a short time. Paddle keeps payment records as tax law requires.",
+          "We keep your account, your saved phrases and your progress until you ask us to delete your account. Then we end your Thailand Pass at Paddle and delete your email address, your saved phrases and your progress from our database. Our database backups expire within 7 days. If you had a Thailand Pass or opened its payment form, a record of it stays, without your email address, so that a late payment can be given back: your account ID, when the Pass started, was cancelled and ended, when we reminded you, your time zone, when you agreed to start it straight away, the date of the terms that you agreed to, Paddle's numbers for you, your subscription and your payments, and the messages from Paddle about it with their times. Server logs are kept only for a short time. Paddle keeps payment records as tax law requires.",
+        ),
+        p(
+          "We cannot reach your devices. After the deletion, a copy of your progress can stay on phones and computers where you used the app. To remove it, open Settings there while nobody is signed in, and look under “Also on this phone”, or “Also on this device” on a computer. If Settings does not offer to remove it, delete the website data of StreetThai in the browser.",
         ),
       ],
     },

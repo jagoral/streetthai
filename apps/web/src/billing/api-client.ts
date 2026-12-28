@@ -6,7 +6,8 @@ import {
 } from "@streetthai/entitlements/client";
 import * as z from "zod/mini";
 import type { SharedBrowser } from "../lib/area-owners.ts";
-import type { LearnerSession, SessionStore } from "./session-store.ts";
+import { isSessionUnknown } from "./session-unknown.ts";
+import { endSession, type LearnerSession, type SessionStore } from "./session-store.ts";
 
 /**
  * Error raised when a `/api/v1` auth, checkout-config, or entitlement call fails.
@@ -47,7 +48,8 @@ export interface BillingApiClient {
   readonly sharedBrowser?: SharedBrowser | undefined;
   sendEmailOtp(email: string): Promise<void>;
   verifyEmailOtp(email: string, otp: string): Promise<LearnerSession>;
-  signOut(): Promise<void>;
+  /** Tells the server too. `signedIn` is needed when another tab has moved the session to another area. */
+  signOut(signedIn?: LearnerSession | null): Promise<void>;
   getCheckoutConfig(): Promise<CheckoutConfig>;
   getLearnerEntitlement(): Promise<EntitlementSnapshot>;
   /** Makes the checkout of the Thailand Pass. Answers its transaction id for Paddle.js. */
@@ -80,6 +82,13 @@ export function createHttpBillingApiClient({
   sharedBrowser,
   basePath = "/api/v1",
 }: CreateHttpBillingApiClientOptions): BillingApiClient {
+  /** Hides what the account learned once our server says that this session has ended, whichever request hears of it. */
+  async function hearEnd(response: Response, token: string): Promise<void> {
+    if (!(await isSessionUnknown(response))) return;
+    if (sharedBrowser?.endSession === undefined) await endSession(session, token);
+    else await sharedBrowser.endSession(token);
+  }
+
   async function post(path: string, body: object, fallbackMessage: string): Promise<unknown> {
     const current = session.read();
     if (current === null) throw new BillingApiError("unauthorized", 401, "Sign in to continue.");
@@ -88,6 +97,7 @@ export function createHttpBillingApiClient({
       headers: { authorization: `Bearer ${current.token}`, "content-type": "application/json" },
       body: JSON.stringify(body),
     });
+    await hearEnd(response, current.token);
     await assertOk(response, fallbackMessage);
     return response.json();
   }
@@ -146,8 +156,7 @@ export function createHttpBillingApiClient({
       return verified;
     },
 
-    async signOut() {
-      const current = session.read();
+    async signOut(current = session.read()) {
       session.write(null);
       if (current === null) {
         return;
@@ -184,9 +193,7 @@ export function createHttpBillingApiClient({
         method: "GET",
         headers: { authorization: `Bearer ${current.token}` },
       });
-      if (response.status === 401 && session.read()?.token === current.token) {
-        session.write(null);
-      }
+      await hearEnd(response, current.token);
       await assertOk(response, "Could not refresh your access.");
       return entitlementSnapshotSchema.parse(await response.json());
     },

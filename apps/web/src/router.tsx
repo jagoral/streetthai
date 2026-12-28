@@ -18,7 +18,7 @@ import { createSystemClock } from "./billing/clock.ts";
 import { createLastAccess } from "./billing/last-access.ts";
 import { createBrowserPaddleAdapter } from "./billing/paddle-adapter.ts";
 import { createPaymentNotes } from "./billing/payment-note.ts";
-import { createBrowserSessionStore } from "./billing/session-store.ts";
+import { createBrowserSessionStore, sessionKey } from "./billing/session-store.ts";
 import { BUILD_MODE } from "./build-mode.ts";
 import { AppErrorView } from "./components/app-error-view.tsx";
 import { PageNotFound } from "./components/page-problem.tsx";
@@ -39,8 +39,9 @@ import type { SharedBrowser } from "./lib/area-owners.ts";
 import { hasExchange, hasOwnedAreas } from "./lib/area-switch.ts";
 import {
   createArea,
+  isLeftHere,
+  endForeignSession,
   followArea,
-  nameOwner,
   noteStorage,
   whileKept,
   type Area,
@@ -57,7 +58,7 @@ import { focusNewTitles } from "./lib/title-focus.ts";
 import { holdArea } from "./sync/area-hold.ts";
 import { createLazySync, type ProgressSync } from "./sync/lazy-sync.ts";
 import { createStallVisits } from "./features/stall/stall-visits.ts";
-import { createLook, findLaterAreas, lookForLeft, partBeforeUse } from "./sync/older-saves.ts";
+import { findLaterAreas } from "./sync/later-areas.ts";
 import { createShowNews } from "./sync/show-news.ts";
 import { createStageMemory } from "./stage/stage-memory.ts";
 import type { RouterContext } from "./routes/__root.tsx";
@@ -85,12 +86,6 @@ export function getRouter() {
       return area.databaseName();
     },
     openStorage: area.openStorage,
-    async onOpen({ memoryBank }) {
-      const inSavedTurn = inTurnAcrossTabs("streetthai.saved");
-      const mayUse = await lookForLeft(area, memoryBank, inSavedTurn, clock.sleep);
-      if (hasExchange) await partBeforeUse(createSharedBrowser(area));
-      return mayUse;
-    },
     sleep: clock.sleep,
   });
   let progressSync: ProgressSync | undefined;
@@ -99,8 +94,8 @@ export function getRouter() {
     browser && hasExchange
       ? {
           ...browser,
-          sendLast: async () => progressSync?.sendLast(),
-          lookForLeft: createLook(db, clock.sleep),
+          sendLast: async () => (await progressSync?.sendLast()) ?? false,
+          endSession: async (token: string) => progressSync?.endSession(token),
         }
       : browser;
   const billingApi = createHttpBillingApiClient({
@@ -108,10 +103,23 @@ export function getRouter() {
     session,
     sharedBrowser,
   });
+  let stayInArea: (() => void) | undefined;
   if (hasOwnedAreas && typeof window !== "undefined") {
-    nameOwner(area, session.read()?.learnerId);
-    followArea(window, area, openDeviceStorage, loadAnew);
-    session.subscribe(holdArea(window, area, () => navigator.locks));
+    const hold = holdArea(window, area, () => navigator.locks);
+    const keepToOwner = () => {
+      endForeignSession(area, session);
+      hold();
+      void progressSync?.followEnd().catch(() => undefined);
+    };
+    keepToOwner();
+    stayInArea = followArea(window, area, openDeviceStorage, loadAnew, keepToOwner);
+    session.subscribe(hold);
+    window.addEventListener("storage", ({ key }) => {
+      if (key?.endsWith(sessionKey)) session.refresh();
+    });
+    window.addEventListener("pageshow", ({ persisted }) => {
+      if (persisted) session.refresh();
+    });
   }
   const clips = createKeptClips({
     address: soundAddress,
@@ -157,6 +165,11 @@ export function getRouter() {
       clock,
       openStorage: area.openStorage,
       inTurn: whileKept(area, inTurnAcrossTabs("streetthai.saved")),
+      place() {
+        if (!hasExchange) return "onDevice";
+        if (session.read() !== null) return "inAccount";
+        return isLeftHere(area) ? "ofLastAccount" : "onDevice";
+      },
     }),
     firstSave: createFirstSave(area.openStorage),
     places: createPlaceStore(area.openStorage, metDays),
@@ -184,6 +197,7 @@ export function getRouter() {
     defaultNotFoundComponent: PageNotFound,
   });
   if (screenChange) router.subscribe("onRendered", landScreen);
+  if (stayInArea) router.subscribe("onResolved", stayInArea);
   if (hasExchange && sharedBrowser !== undefined && typeof window !== "undefined") {
     const onArrival = (tell: () => void) => void router.subscribe("onResolved", tell);
     const onNews = createShowNews({
@@ -207,11 +221,15 @@ export function getRouter() {
           fetch: (input, init) => fetch(input, init),
           sleep: clock.sleep,
           surroundings: {
-            onArrival,
-            onSight: (tell) =>
+            onTap: (tell) => {
+              for (const name of ["pointerup", "keyup"]) window.addEventListener(name, tell);
+            },
+            onSight: (tell) => {
               document.addEventListener("visibilitychange", () =>
                 tell(document.visibilityState === "visible"),
-              ),
+              );
+              window.addEventListener("focus", () => tell(true));
+            },
             onSignal: (tell) => window.addEventListener("online", tell),
           },
           now: () => clock.now().getTime(),
@@ -222,8 +240,11 @@ export function getRouter() {
       },
       clock.sleep,
       lineIsFree,
+      metDays.today,
+      (id) => context.content.phrases.find((phrase) => phrase.id === id)?.meaning,
     );
     router.update({ context: { ...router.options.context, progressSync } });
+    void progressSync.followEnd().catch(() => undefined);
   }
   if (typeof window !== "undefined") {
     focusNewTitles(router);

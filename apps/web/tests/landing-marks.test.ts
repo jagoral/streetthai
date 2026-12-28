@@ -22,7 +22,7 @@ test("a second visit of somebody who chose nothing shows the landing page at onc
     () => mapStorage(local),
     () => "one",
   );
-  expect(local.size).toBe(3);
+  expect(local.size).toBe(2);
   expect(firstPaint(Object.fromEntries(local))).toBe("");
   expect(firstPaint({})).toBe("");
 });

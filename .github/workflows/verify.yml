@@ -9,20 +9,46 @@ on:
       - packages/db/**
       - packages/progress/**
       - packages/api/**
+      - apps/web/src/features/conversation/choices.parse.ts
+      - apps/web/src/features/conversation/conversation-store.ts
       - apps/web/src/features/old-lines/met-days*.ts
       - apps/web/src/features/saved/**
+      - apps/web/src/features/stall/stall-visits.ts
       - apps/web/src/features/topics/places*.ts
       - apps/web/src/db/use-street-thai-db.ts
       - apps/web/src/lib/in-turn.ts
       - apps/web/src/lib/when-shown.ts
       - apps/web/src/router.tsx
+      - apps/web/src/routes/__root.tsx
+      - apps/web/src/routes/phrases.$id.tsx
+      - apps/web/src/routes/saved.tsx
+      - apps/web/src/routes/settings.account.tsx
+      - apps/web/src/routes/_tabs/settings.tsx
+      - apps/web/drizzle/**
+      - apps/web/src/billing/**
+      - apps/web/src/features/account/**
+      - apps/web/src/features/paywall/**
+      - apps/web/src/features/settings/**
+      - apps/web/src/lib/*area*.ts
+      - apps/web/src/lib/payment-hold.ts
+      - apps/web/src/lib/reloaded-page.ts
+      - apps/web/src/lib/signed-out.ts
+      - apps/web/src/server/**
       - apps/web/src/sync/**
       - apps/web/tests/area-walks.ts
+      - apps/web/tests/exchange-walks.ts
       - apps/web/tests/map-storage.ts
+      - apps/web/tests/people-walks.ts
       - apps/web/tests/progress-server.ts
       - apps/web/tests/saved-device.ts
       - apps/web/tests/saved-walks.ts
       - apps/web/tests/sync.verify.test.ts
+      - apps/web/tests/two-devices-server.ts
+      - e2e/fake-checkout.ts
+      - e2e/first-phrase.ts
+      - e2e/network-guard.ts
+      - e2e/two-devices/**
+      - playwright.two-devices.config.ts
       - vitest.config.ts
       - package.json
       - bun.lock
@@ -36,20 +62,46 @@ on:
       - packages/db/**
       - packages/progress/**
       - packages/api/**
+      - apps/web/src/features/conversation/choices.parse.ts
+      - apps/web/src/features/conversation/conversation-store.ts
       - apps/web/src/features/old-lines/met-days*.ts
       - apps/web/src/features/saved/**
+      - apps/web/src/features/stall/stall-visits.ts
       - apps/web/src/features/topics/places*.ts
       - apps/web/src/db/use-street-thai-db.ts
       - apps/web/src/lib/in-turn.ts
       - apps/web/src/lib/when-shown.ts
       - apps/web/src/router.tsx
+      - apps/web/src/routes/__root.tsx
+      - apps/web/src/routes/phrases.$id.tsx
+      - apps/web/src/routes/saved.tsx
+      - apps/web/src/routes/settings.account.tsx
+      - apps/web/src/routes/_tabs/settings.tsx
+      - apps/web/drizzle/**
+      - apps/web/src/billing/**
+      - apps/web/src/features/account/**
+      - apps/web/src/features/paywall/**
+      - apps/web/src/features/settings/**
+      - apps/web/src/lib/*area*.ts
+      - apps/web/src/lib/payment-hold.ts
+      - apps/web/src/lib/reloaded-page.ts
+      - apps/web/src/lib/signed-out.ts
+      - apps/web/src/server/**
       - apps/web/src/sync/**
       - apps/web/tests/area-walks.ts
+      - apps/web/tests/exchange-walks.ts
       - apps/web/tests/map-storage.ts
+      - apps/web/tests/people-walks.ts
       - apps/web/tests/progress-server.ts
       - apps/web/tests/saved-device.ts
       - apps/web/tests/saved-walks.ts
       - apps/web/tests/sync.verify.test.ts
+      - apps/web/tests/two-devices-server.ts
+      - e2e/fake-checkout.ts
+      - e2e/first-phrase.ts
+      - e2e/network-guard.ts
+      - e2e/two-devices/**
+      - playwright.two-devices.config.ts
       - vitest.config.ts
       - package.json
       - bun.lock
@@ -119,3 +171,42 @@ jobs:
           key: tla-${{ runner.os }}-${{ hashFiles('tools/tla/ensure-tla-jar.ts') }}
       - run: bun install --frozen-lockfile
       - run: bun run verify:sync
+
+  verify-two-devices:
+    name: bun run verify:two-devices (${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: chromium
+            projects: --project=api --project=chromium
+          - browser: webkit
+            projects: --project=webkit
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: thrown-away
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 2s --health-timeout 5s --health-retries 20
+    env:
+      DATABASE_URL: postgres://postgres:thrown-away@127.0.0.1:5432/postgres
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - run: bun install --frozen-lockfile
+      - run: bun x playwright install --with-deps --only-shell ${{ matrix.browser }}
+      - run: bun run verify:two-devices ${{ matrix.projects }}

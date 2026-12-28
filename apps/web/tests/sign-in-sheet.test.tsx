@@ -6,6 +6,7 @@ import { BillingApiError, type BillingApiClient } from "../src/billing/api-clien
 import { createSessionStore, type LearnerSession } from "../src/billing/session-store.ts";
 import { SignInSheet } from "../src/features/account/sign-in-sheet.tsx";
 import globalCss from "../src/styles.css?inline";
+import { PaymentOpenError } from "../src/lib/payment-hold.ts";
 import { FakeClock, clearTestDatabases, openTestConnection } from "./billing-harness.ts";
 import { expectNoHorizontalOverflow, expectTargets, settle } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
@@ -33,6 +34,7 @@ test("email-code Sign-In sheet validates input, rejects a wrong code, and verifi
   const sentTo: string[] = [];
   const triedCodes: string[] = [];
   let serverIsDown = false;
+  let isPayingElsewhere = false;
   const signedIn: LearnerSession[] = [];
   const sessionStore = createSessionStore();
 
@@ -43,6 +45,7 @@ test("email-code Sign-In sheet validates input, rejects a wrong code, and verifi
     },
     async verifyEmailOtp(email, otp) {
       triedCodes.push(otp);
+      if (isPayingElsewhere) throw new PaymentOpenError();
       if (serverIsDown) throw new BillingApiError("internal", 500, "Down");
       if (otp !== "482913") {
         throw new BillingApiError("bad-request", 400, "Invalid OTP");
@@ -128,8 +131,18 @@ test("email-code Sign-In sheet validates input, rejects a wrong code, and verifi
 
   await userEvent.keyboard("111111");
   await expect.element(page.getByRole("alert")).toBeVisible();
+  isPayingElsewhere = true;
+  await pasteInto(code.element(), "482 913");
+  await expect
+    .element(page.getByRole("alert"))
+    .toHaveTextContent(
+      "Your code was right, but a payment is open in another tab, and signing in now would interrupt it. Finish the payment or close it. Then choose “Resend code” here, because this code is used up.",
+    );
+  await expect.element(code).toHaveValue("");
+  await expect.element(page.getByRole("button", { name: "Continue" })).toBeDisabled();
+  isPayingElsewhere = false;
   serverIsDown = true;
-  for (const tried of [3, 4]) {
+  for (const tried of [4, 5]) {
     await pasteInto(code.element(), "482 913");
     await expect.poll(() => triedCodes.length).toBe(tried);
     await expect.element(code).toHaveValue("482913");
@@ -141,7 +154,7 @@ test("email-code Sign-In sheet validates input, rejects a wrong code, and verifi
   await expect
     .poll(() => signedIn)
     .toEqual([{ learnerId: "learner-42", email: "maya@example.com", token: "tok-42" }]);
-  expect(triedCodes).toEqual(["000000", "111111", "482913", "482913", "482913"]);
+  expect(triedCodes).toEqual(["000000", "111111", ...Array.from({ length: 4 }, () => "482913")]);
   expect(open).toBe(false);
 });
 

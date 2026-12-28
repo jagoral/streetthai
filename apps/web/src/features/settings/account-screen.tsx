@@ -7,10 +7,12 @@ import { useLearnerSession } from "../../billing/use-entitlement.ts";
 import { actionClassName } from "../../components/action-class.ts";
 import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.ts";
 import { supportEmail } from "../../legal/refund.ts";
+import { areaKey } from "../../lib/area.ts";
 import { leaveArea, type SharedBrowser } from "../../lib/area-owners.ts";
+import { noteSignOut } from "../../lib/signed-out.ts";
 import { isPaying, PaymentOpenError } from "../../lib/payment-hold.ts";
 import { cn } from "../../lib/utils.ts";
-import { accountKeeps, sharedAccountCopy } from "../account/sign-in-copy.ts";
+import { accountCopy } from "../account/sign-in-copy.ts";
 import { SettingsExternalRow, SettingsLegalRow } from "./settings-row.tsx";
 import { SettingsScreen } from "./settings-screen.tsx";
 
@@ -18,6 +20,8 @@ export interface AccountScreenProps {
   connection: DbConnection;
   billingApi: BillingApiClient;
   clock: Clock;
+  /** Whether this device cannot read the saved phrases, so that nothing reaches the account. */
+  cannotReadSaved?: boolean;
 }
 
 /**
@@ -34,13 +38,11 @@ export function AccountScreen(props: AccountScreenProps) {
 
 const signOutNoteId = "sign-out-note";
 
-function Account({ connection, billingApi, clock }: AccountScreenProps) {
+function Account({ connection, billingApi, clock, cannotReadSaved = false }: AccountScreenProps) {
   const { db } = useStreetThaiDb(connection);
   const session = useLearnerSession(billingApi.session);
   const leaving = useSignOut(billingApi, db, clock);
-  if (session === null) return <Navigate to="/settings" replace />;
-  const isShared = browserToLeave(billingApi) !== undefined;
-
+  if (session === null) return leaving.isLoadingAnew ? null : <Navigate to="/settings" replace />;
   return (
     <SettingsScreen
       slot="settings-account"
@@ -55,7 +57,7 @@ function Account({ connection, billingApi, clock }: AccountScreenProps) {
             type="button"
             onClick={leaving.leave}
             aria-busy={leaving.isLeaving}
-            aria-describedby={isShared ? signOutNoteId : undefined}
+            aria-describedby={signOutNoteId}
             className={cn(actionClassName, "bg-secondary text-secondary-foreground")}
           >
             {leaving.words}
@@ -67,12 +69,12 @@ function Account({ connection, billingApi, clock }: AccountScreenProps) {
         {session.email}
       </h1>
       <p className="pt-1.5 text-muted-foreground">Signed in with email</p>
-      <p className="pt-6">{isShared ? sharedAccountCopy.phone.keeps : accountKeeps.phone}</p>
-      {isShared && (
-        <p id={signOutNoteId} className="pt-3">
-          {sharedAccountCopy.phone.signOut}
-        </p>
-      )}
+      <p className="pt-6">
+        {cannotReadSaved ? accountCopy.phone.cannotRead : accountCopy.phone.keeps}
+      </p>
+      <p id={signOutNoteId} className="pt-3">
+        {accountCopy.phone.signOut}
+      </p>
       <h2 className="pt-13 pb-1 text-ui-sm font-medium text-muted-foreground">Your rights</h2>
       <div className="-mx-3">
         <SettingsLegalRow
@@ -86,14 +88,12 @@ function Account({ connection, billingApi, clock }: AccountScreenProps) {
           detail={`Email ${supportEmail}`}
         />
       </div>
-      {isShared && (
-        <p className="pt-1 text-ui-sm text-muted-foreground">{sharedAccountCopy.phone.deletion}</p>
-      )}
+      <p className="pt-1 text-ui-sm text-muted-foreground">{accountCopy.phone.deletion}</p>
     </SettingsScreen>
   );
 }
 
-/** The browser whose area a sign-out leaves, so that this device starts empty. The words about it are shown only then. */
+/** The browser whose area a sign-out leaves, so that this device starts empty. */
 export function browserToLeave({
   sharedBrowser,
 }: Pick<BillingApiClient, "sharedBrowser">): SharedBrowser | undefined {
@@ -102,30 +102,34 @@ export function browserToLeave({
 
 /**
  * Signs out at once, and tells the server without waiting for it. In a shared browser it first sends what the account
- * does not have, for a few seconds at most, and the next person starts empty: the app loads anew in another area.
- * While a payment is open in any tab it rejects with a `PaymentOpenError` and changes nothing, because that tab could
- * no longer see whether the payment went through. The browser ends this when the tab is closed or gone.
+ * does not have, for a few seconds at most, and the next person starts empty: the app loads anew in another area. Then
+ * it answers `true`. While a payment is open in any tab it rejects with a `PaymentOpenError` and changes nothing,
+ * because that tab could no longer see whether the payment went through. It also rejects when the browser refuses to write,
+ * because the next person would then see the progress. The browser ends this when the tab is closed
+ * or gone.
  */
 export async function signOut(
   billingApi: BillingApiClient,
   db: StreetThaiDb,
   clock: Clock,
-): Promise<void> {
+): Promise<boolean> {
   if (await isPaying().catch(() => false)) throw new PaymentOpenError();
   const { session } = billingApi;
   const sharedBrowser = browserToLeave(billingApi);
   const signedIn = session.read();
   if (sharedBrowser !== undefined && signedIn !== null) {
-    await runBestEffort(() => sharedBrowser.sendLast?.());
-    await runBestEffort(() => leaveArea(sharedBrowser, signedIn));
-    void runBestEffort(() => billingApi.signOut());
+    const isAllSent = await sharedBrowser.sendLast?.().catch(() => false);
+    await leaveArea(sharedBrowser, signedIn);
+    noteSignOut(sharedBrowser.openAll().getItem(areaKey) ?? "", isAllSent === true);
+    void runBestEffort(() => billingApi.signOut(signedIn));
     sharedBrowser.loadAnew("/");
-    return;
+    return true;
   }
   const request = runBestEffort(() => billingApi.signOut());
   session.write(null);
   await runBestEffort(() => db.clearEntitlement(clock.now()));
   await request;
+  return false;
 }
 
 /** The words on the button, and what a tap does. A second tap while it runs does nothing. */
@@ -136,17 +140,26 @@ export function useSignOut(billingApi: BillingApiClient, db: StreetThaiDb, clock
     isLeaving,
     /** Why the last tap did not sign out. */
     problem,
+    /** The app is about to load anew. Until then no page may lead elsewhere, because WebKit gives up the load for that. */
+    isLoadingAnew: isLeaving && browserToLeave(billingApi) !== undefined,
     words: isLeaving ? "Signing out..." : "Sign out",
     leave() {
       if (isLeaving) return;
       setLeaving(true);
       setProblem(undefined);
       void signOut(billingApi, db, clock)
-        .catch(() => setProblem(paymentIsOpen))
-        .finally(() => setLeaving(false));
+        .then((isLoadingAnew) => {
+          if (!isLoadingAnew) setLeaving(false);
+        })
+        .catch((error: unknown) => {
+          setProblem(error instanceof PaymentOpenError ? paymentIsOpen : stillSignedIn);
+          setLeaving(false);
+        });
     },
   };
 }
+
+const stillSignedIn = "Signing out did not work, so you are still signed in. Please try again.";
 
 const paymentIsOpen =
   "A payment is open in another tab. Finish it or close it first, and then sign out here.";

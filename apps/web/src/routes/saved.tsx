@@ -33,6 +33,7 @@ function SavedOnPhone() {
   return (
     <SavedScreen
       rows={useSavedRows(saved, content.phrases)}
+      place={saved.place()}
       content={content}
       clock={clock}
       audio={audio}
@@ -64,7 +65,7 @@ function SavedOnDesktop() {
       <ListStage
         list={
           <SavedPane
-            saved={{ rows, walk: rows }}
+            saved={{ rows, walk: rows, place: saved.place() }}
             openId={undefined}
             access={listAccess}
             memory={stage}

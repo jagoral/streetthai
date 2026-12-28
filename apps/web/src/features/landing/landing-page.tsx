@@ -20,8 +20,23 @@ export interface LandingPageProps {
   startRef?: Ref<HTMLButtonElement>;
   /** Whether the app has taken the page over. */
   isLive?: boolean;
+  /** The way in for somebody who has an account. */
+  account?: LandingAccountWay | undefined;
   /** Tells whether Start was pressed before the app ran. The page asks once, as soon as it is live. */
   takeEarly?: (() => boolean) | undefined;
+}
+
+export interface LandingAccountWay {
+  readonly onSignIn: () => void;
+  readonly ref: Ref<HTMLButtonElement>;
+  /** Where the progress is, for somebody who has signed out here or in. It takes the place of what the app is. */
+  readonly status?: LandingStatus | undefined;
+}
+
+export interface LandingStatus {
+  readonly text: string;
+  /** What stands after the link "Sign in". Without it there is no link, because somebody is signed in. */
+  readonly afterLink?: string;
 }
 
 export interface Resume {
@@ -40,6 +55,7 @@ export function LandingPage({
   resume,
   startRef,
   isLive = true,
+  account,
   takeEarly,
 }: LandingPageProps) {
   const hasTakenEarly = useRef(false);
@@ -51,8 +67,8 @@ export function LandingPage({
 
   return (
     <main data-slot="landing" className={landingClassName}>
-      <LandingBar />
-      <Welcome freePhrases={freePhrases} />
+      <LandingBar account={account} />
+      <Welcome freePhrases={freePhrases} account={account} />
       <span className="min-h-3 flex-1 lg:min-h-7" />
       <FirstWord phrase={phrase} />
       <span className="min-h-3 flex-1 lg:min-h-7" />
@@ -61,6 +77,7 @@ export function LandingPage({
         onStart={onStart}
         resume={resume}
         startRef={startRef}
+        isNew={account?.status === undefined}
       />
       <span className="hidden flex-1 lg:block" />
     </main>
@@ -71,7 +88,7 @@ export function LandingPage({
 export const landingClassName =
   "isolate mx-auto flex min-h-dvh w-full max-w-120 flex-col bg-background px-6 pt-[env(safe-area-inset-top,0px)] pb-[max(8px,env(safe-area-inset-bottom,0px))] text-foreground lg:max-w-354 lg:px-12 lg:pb-6 lg:[@media(height<45rem)]:pb-2 snug:px-22";
 
-export function LandingBar() {
+export function LandingBar({ account }: Pick<LandingPageProps, "account">) {
   return (
     <header className="flex h-13 shrink-0 items-center justify-between lg:h-22">
       <div className="flex items-center gap-2.5 lg:gap-3">
@@ -80,7 +97,19 @@ export function LandingBar() {
           StreetThai
         </p>
       </div>
-      <LegalLinks className="hidden gap-6 text-[0.9375rem] leading-[1.375rem] lg:flex" />
+      <div className="flex items-center gap-6 text-ui-md lg:text-[0.9375rem] lg:leading-[1.375rem]">
+        <LegalLinks className="hidden gap-6 lg:flex" />
+        {account !== undefined && account.status === undefined && (
+          <button
+            ref={account.ref}
+            type="button"
+            onClick={account.onSignIn}
+            className="touch-control min-h-11 min-w-11 whitespace-nowrap underline-offset-4 hover:underline max-lg:active:opacity-60"
+          >
+            Sign in
+          </button>
+        )}
+      </div>
     </header>
   );
 }
@@ -105,19 +134,47 @@ function LegalLinks({ className }: LegalLinksProps) {
   );
 }
 
-type WelcomeProps = Pick<LandingContent, "freePhrases">;
+type WelcomeProps = Pick<LandingContent, "freePhrases"> & Pick<LandingPageProps, "account">;
 
-function Welcome({ freePhrases }: WelcomeProps) {
+function Welcome({ freePhrases, account }: WelcomeProps) {
   return (
     <div className="@container shrink-0 pt-3.5 max-[22.5rem]:pt-1 lg:pt-4">
       <h1 className="text-[min(2.3125rem,10.8cqi)] leading-[1.135] tracking-[-0.03em] lg:text-[4rem] lg:leading-[4.375rem] lg:tracking-[-0.035em]">
         Speak everyday Thai
       </h1>
       <p className="pt-2 text-ui-lead leading-6 text-muted-foreground lg:text-[1.25rem] lg:leading-[1.75rem]">
-        Listen to short phrases and repeat them.{" "}
-        <span className="inline-block">{`The first ${freePhrases} are free.`}</span>
+        {account?.status === undefined ? (
+          <>
+            Listen to short phrases and repeat them.{" "}
+            <span className="inline-block">{`The first ${freePhrases} are free.`}</span>
+          </>
+        ) : (
+          <Status {...account.status} account={account} />
+        )}
       </p>
     </div>
+  );
+}
+
+interface StatusProps extends LandingStatus {
+  account: LandingAccountWay;
+}
+
+function Status({ text, afterLink, account }: StatusProps) {
+  if (afterLink === undefined) return text;
+  return (
+    <>
+      {text}{" "}
+      <button
+        ref={account.ref}
+        type="button"
+        onClick={account.onSignIn}
+        className="relative inline-block text-foreground underline decoration-1 underline-offset-4 after:absolute after:-inset-x-2 after:-inset-y-2.5 touch-control max-lg:active:opacity-60"
+      >
+        Sign in
+      </button>{" "}
+      {afterLink}
+    </>
   );
 }
 
@@ -149,15 +206,19 @@ function FirstWord({ phrase }: FirstWordProps) {
   );
 }
 
+const noAccount = "No account is needed.";
+
 interface LandingStartProps {
   hasConversation: boolean;
   onStart: () => void;
   resume: Resume | undefined;
   startRef: Ref<HTMLButtonElement> | undefined;
+  /** Whether nobody has just signed out here or in, so that it helps to know that no account is needed. */
+  isNew: boolean;
 }
 
 /** Says what Start opens. Without the conversation it leads to Home, and the way to Sound Spelling is here. */
-function LandingStart({ hasConversation, onStart, resume, startRef }: LandingStartProps) {
+function LandingStart({ hasConversation, onStart, resume, startRef, isNew }: LandingStartProps) {
   const hasIntroduction = hasConversation && resume === undefined;
   return (
     <div className="shrink-0">
@@ -177,7 +238,8 @@ function LandingStart({ hasConversation, onStart, resume, startRef }: LandingSta
               {introductionCopy.title}
             </h2>
             <p className="pt-1 text-ui-md text-muted-foreground lg:pt-0.5">
-              {introductionCopy.text} <span className="hidden lg:inline">{noAccountText}</span>
+              {introductionCopy.text}
+              {isNew && <span className="hidden lg:inline"> {noAccount}</span>}
             </p>
           </div>
         )}
@@ -194,14 +256,16 @@ function LandingStart({ hasConversation, onStart, resume, startRef }: LandingSta
           {resume?.label ?? "Start"}
         </button>
         {resume === undefined ? (
-          <p
-            className={cn(
-              "pt-3.5 text-center text-ui-sm text-muted-foreground lg:pt-0 lg:text-ui-md",
-              hasIntroduction && "lg:hidden",
-            )}
-          >
-            {noAccountText}
-          </p>
+          isNew && (
+            <p
+              className={cn(
+                "pt-3.5 text-center text-ui-sm text-muted-foreground lg:pt-0 lg:text-ui-md",
+                hasIntroduction && "lg:hidden",
+              )}
+            >
+              {noAccount}
+            </p>
+          )
         ) : (
           <button
             type="button"
@@ -232,8 +296,6 @@ function LandingStart({ hasConversation, onStart, resume, startRef }: LandingSta
 /** The one large button of a page before Home. */
 export const actClassName =
   "flex min-h-16 items-center justify-center rounded-[34px] px-3 py-2 text-center text-[1.125rem] leading-[1.625rem] font-medium transition-[scale,background-color,color] duration-120 ease-settle active:scale-97 data-pressed:scale-97 motion-reduce:scale-100! lg:min-h-17 lg:px-8";
-
-const noAccountText = "No account is needed.";
 
 const legalLinks = [
   { to: "/terms", label: "Terms" },

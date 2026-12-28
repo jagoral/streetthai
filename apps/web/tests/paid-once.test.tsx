@@ -106,7 +106,7 @@ test("while a payment is open in another tab, a second one does not open", async
   await expect
     .element(alert)
     .toHaveTextContent(
-      "A payment is open in another tab. Finish it or close it first, and then buy here.",
+      "A payment is open in another tab. Finish it or close it first, and then try again here.",
     );
   expect(paddle.opened).toHaveLength(0);
   end();

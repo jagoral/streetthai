@@ -7,14 +7,19 @@ import {
   settle,
   type PageSize,
 } from "./screen-checks.ts";
+import { PaymentOpenError } from "../src/lib/payment-hold.ts";
 import { mountSettings, useSettingsPage } from "./settings-harness.tsx";
 
 useSettingsPage("streetthai-remove-progress");
 
 const phone: PageSize = [390, 844];
 
+const removeIt = page.getByRole("button", { name: /^Remove it from this/ });
+
+const look = async () => ({ isAllSent: undefined, others: [], ofNobody: 0 });
+
 interface Left {
-  readonly isThere?: boolean;
+  readonly hints?: readonly (string | undefined)[];
   readonly isAllSent?: () => Promise<boolean>;
   readonly remove?: () => Promise<void>;
 }
@@ -22,16 +27,23 @@ interface Left {
 async function openSettings([width, height]: PageSize, left: Left = {}) {
   await page.viewport(width, height);
   const removals: string[] = [];
-  const { isThere = true, isAllSent = async () => true } = left;
-  const remove = left.remove ?? (async () => void removals.push("removed"));
-  await mountSettings({ leftProgress: { isThere: () => isThere, isAllSent, remove } });
+  const { hints = [undefined], isAllSent = async () => true } = left;
+  const toRemove = () =>
+    hints.map((hint, index) => ({
+      id: String(index),
+      hint,
+      isAllSent,
+      remove: left.remove ?? (async () => void removals.push(hint ?? "removed")),
+    }));
+  await mountSettings({ leftProgress: { toRemove, look } });
   await expect.element(page.getByRole("heading", { name: "Settings", level: 1 })).toBeVisible();
-  return { removals, row: page.getByRole("button", { name: /^Remove progress from this/ }) };
+  return { removals, row: page.getByRole("button", { name: /^Progress of/ }) };
 }
 
 async function ask(size: PageSize, left?: Left) {
   const { removals, row } = await openSettings(size, left);
   await row.click();
+  await removeIt.click();
   const question = page.getByRole("dialog", { name: /^Remove progress from this .*\?$/ });
   await expect.element(question).toBeVisible();
   await settle(question.element());
@@ -48,7 +60,7 @@ test.each([
     const { question } = await ask(size, { isAllSent: async () => false });
     const words = question.element().textContent;
     expect(words).toContain(
-      `The phrases that were opened and saved, the name, the country and the food choices are removed from this ${device}. What is in the account comes back when you sign in again. If you deleted the account, nothing comes back.`,
+      `The phrases and the progress of the account that was signed out here are removed from this ${device}. What is in the account comes back when you sign in again. If you deleted the account, nothing comes back.The name, the country, the work and the last talk at the drinks stall that were entered on this ${device} are removed too, and do not come back.`,
     );
     expect(words).toContain(
       `Some progress is only on this ${device}. If you remove it, it is lost for good. To keep it, sign in to the same account first.`,
@@ -62,7 +74,7 @@ test.each([
 test("it speaks of a loss only when there is one, or when the phone cannot check", async () => {
   const { question } = await ask(phone);
   expect(question.element().textContent).toContain(
-    "All the phrases are also in the account and come back when you sign in again. If you deleted the account, nothing comes back.",
+    "All of it is also in the account and comes back when you sign in again. If you deleted the account, nothing comes back.",
   );
   expect(question.element().textContent).not.toContain("lost");
 });
@@ -79,15 +91,18 @@ test("only the answer removes: not Keep, not Close and not Escape", async () => 
   await question.getByRole("button", { name: "Keep the progress" }).click();
   await expect.element(question).not.toBeInTheDocument();
   await row.click();
+  await removeIt.click();
   await question.getByRole("button", { name: "Close" }).click();
   await expect.element(question).not.toBeInTheDocument();
   await row.click();
+  await removeIt.click();
   await expect.element(question).toBeVisible();
   await userEvent.keyboard("{Escape}");
   await expect.element(question).not.toBeInTheDocument();
   expect(removals).toEqual([]);
 
   await row.click();
+  await removeIt.click();
   await question.getByRole("button", { name: "Remove the progress" }).click();
   await expect.poll(() => removals).toEqual(["removed"]);
 });
@@ -112,7 +127,34 @@ test.each([
   ["a phone", phone],
   ["a laptop", [1280, 800]],
 ] as const)("somebody without an account sees no such row on %s", async (_, size) => {
-  const { row } = await openSettings(size, { isThere: false });
+  const { row } = await openSettings(size, { hints: [] });
   await expect.element(page.getByText("Sign in").first()).toBeVisible();
   await expect.element(row).not.toBeInTheDocument();
+});
+
+test.each([
+  ["a phone", phone, "phone"],
+  ["a laptop", [1280, 800], "device"],
+] as const)("two accounts have a row each on %s, and one goes alone", async (_, size, device) => {
+  const { removals, row } = await openSettings(size, { hints: ["a…@gmail.com", "b…@s….com"] });
+  await expect.poll(() => row.elements().length).toBe(2);
+  await row.filter({ hasText: "Progress of b…@s….com" }).click();
+  await removeIt.click();
+  const question = page.getByRole("dialog", { name: /^Remove progress from this .*\?$/ });
+  await expect.element(question).toBeVisible();
+  expect(question.element().textContent).toContain(
+    `The phrases and the progress of the account b…@s….com are removed from this ${device}.`,
+  );
+  await question.getByRole("button", { name: "Remove the progress" }).click();
+  await expect.poll(() => removals).toEqual(["b…@s….com"]);
+});
+
+test("a removal while a payment is open in another tab says what to do first", async () => {
+  const { question } = await ask(phone, { remove: () => Promise.reject(new PaymentOpenError()) });
+  await question.getByRole("button", { name: "Remove the progress" }).click();
+  await expect
+    .element(question.getByRole("alert"))
+    .toHaveTextContent(
+      "A payment is open in another tab. Finish it or close it first, and then remove the progress here.",
+    );
 });

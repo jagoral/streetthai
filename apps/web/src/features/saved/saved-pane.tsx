@@ -28,7 +28,7 @@ import type { SavedRow } from "./saved-rows.ts";
 import type { SavedHere } from "./use-saved.tsx";
 
 export interface SavedPaneProps {
-  saved: Pick<SavedHere, "rows" | "walk">;
+  saved: Pick<SavedHere, "rows" | "walk" | "place">;
   /** `undefined` when no phrase is open. Then the stage says that nothing is saved, and the list does not. */
   openId: string | undefined;
   /** The Learner's access, or `undefined` while the app does not know it: then no row has a lock. */
@@ -49,7 +49,7 @@ export interface SavedPaneProps {
  * Escape and the arrow go back to Phrases.
  */
 export function SavedPane({
-  saved: { rows, walk },
+  saved: { rows, walk, place = "onDevice" },
   openId,
   access,
   memory,
@@ -119,7 +119,7 @@ export function SavedPane({
       hint={<KeyHint>Esc</KeyHint>}
       notice={
         hasRows && (
-          <p className="text-ui-sm text-muted-foreground grand:text-ui-md">{savedNotice}</p>
+          <p className="text-ui-sm text-muted-foreground grand:text-ui-md">{savedNotice[place]}</p>
         )
       }
       openId={rows === undefined ? undefined : openId}

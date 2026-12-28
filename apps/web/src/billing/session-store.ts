@@ -25,6 +25,8 @@ export interface SessionStore {
   /** The same object until the storage holds another session, which can also be one from another tab. */
   read(): LearnerSession | null;
   write(session: LearnerSession | null): void;
+  /** Tells everybody who listens that another tab may have written. */
+  refresh(): void;
   subscribe(listener: () => void): () => void;
 }
 
@@ -39,6 +41,9 @@ export function createSessionStore(storage?: SessionStorage): SessionStore {
   const listeners = new Set<() => void>();
   let text = backing.getItem(sessionKey);
   let cached: LearnerSession | null = parseStoredSession(text);
+  const tell = () => {
+    for (const listener of listeners) listener();
+  };
 
   return {
     read() {
@@ -57,10 +62,9 @@ export function createSessionStore(storage?: SessionStorage): SessionStore {
         backing.setItem(sessionKey, JSON.stringify(session));
       }
       text = backing.getItem(sessionKey);
-      for (const listener of listeners) {
-        listener();
-      }
+      tell();
     },
+    refresh: tell,
     subscribe(listener) {
       listeners.add(listener);
       return () => {
@@ -87,13 +91,44 @@ export function createBrowserSessionStore(
   }
 }
 
+/**
+ * Notes what the owner has learned, and calls `end` in the same moment. A tap in another tab could otherwise come in
+ * between. When it cannot note anything, it notes that only the owner may be asked about the area, and then calls `end`.
+ */
+export type NoteLast = (end: () => void) => Promise<void>;
+
+/**
+ * Ends a session that the server no longer knows. All requests that hear of it come here, because `noteLast` must note
+ * what its owner has learned: later, nobody could tell that from what the next person learns. Where the browser refuses
+ * every note, the session stays, and the next request that hears of it tries again. One that began meanwhile stays too.
+ * `mark` is called with the session in the same moment, before it goes.
+ */
+export async function endSession(
+  session: Pick<SessionStore, "read" | "write">,
+  token: string,
+  noteLast: NoteLast = async (end) => end(),
+  mark: (ended: LearnerSession) => void = () => {},
+): Promise<void> {
+  const lasting = () => {
+    const now = session.read();
+    return now?.token === token ? now : undefined;
+  };
+  if (lasting() === undefined) return;
+  await noteLast(() => {
+    const ended = lasting();
+    if (ended === undefined) return;
+    mark(ended);
+    session.write(null);
+  }).catch(() => undefined);
+}
+
 const learnerSessionSchema = z.object({
   learnerId: z.string().check(z.minLength(1)),
   email: z.string().check(z.minLength(1)),
   token: z.string().check(z.minLength(1)),
 });
 
-function parseStoredSession(raw: string | null): LearnerSession | null {
+export function parseStoredSession(raw: string | null): LearnerSession | null {
   if (raw === null) {
     return null;
   }

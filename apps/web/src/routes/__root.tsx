@@ -9,7 +9,7 @@ import {
   useHydrated,
   useRouterState,
 } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, type ReactNode, useState } from "react";
 import type { StallVisits } from "../features/stall/stall-visits.ts";
 import type { ContentCatalog } from "@streetthai/content";
 import type { AudioPlayer } from "../audio/audio-player.ts";
@@ -27,6 +27,11 @@ import { AppFrame } from "../components/app-shell.tsx";
 import { politeMark } from "../components/device-marks.tsx";
 import { ThemeProvider } from "../components/theme-provider.tsx";
 import type { DbConnection } from "../db/use-street-thai-db.ts";
+import { ErrorFallback } from "../components/error-fallback.tsx";
+import type { SessionStore } from "../billing/session-store.ts";
+import { useLearnerSession } from "../billing/use-entitlement.ts";
+import type { ClaimQuestionProps } from "../features/account/claim-question.tsx";
+import type { EndedSessionProps } from "../features/account/ended-session.tsx";
 import { RailAccount } from "../features/account/rail-account.tsx";
 import { landingPhrases } from "../features/landing/landing-content.ts";
 import { landingPaths } from "../features/landing/landing-marks.tsx";
@@ -190,6 +195,11 @@ function RootComponent() {
     () => watchPresses(window, { sounds: clickSounds, setting: clickSoundsSetting }),
     [clickSounds, clickSoundsSetting],
   );
+  /** No question stands in the way of paying. It comes on the next page. */
+  const isPaying = useChildMatches({
+    select: (matches) =>
+      matches.some(({ routeId }) => routeId === "/plans" || routeId === "/settings/pass"),
+  });
   const isWhole = useChildMatches({
     select: (matches) =>
       matches.some(
@@ -203,18 +213,71 @@ function RootComponent() {
       foot={<RailAccount connection={db} billingApi={billingApi} clock={clock} />}
     >
       <Outlet />
-      {ClaimQuestion !== undefined && isHydrated && progressSync !== undefined && (
-        <Suspense fallback={null}>
-          <ClaimQuestion look={progressSync.lookOnce} loadAnew={progressSync.loadAnew} />
-        </Suspense>
+      {ClaimQuestion !== undefined && isHydrated && !isPaying && progressSync !== undefined && (
+        <ClaimQuestion
+          sessionStore={billingApi.session}
+          look={progressSync.lookOnce}
+          loadAnew={progressSync.loadAnew}
+          meaningOf={progressSync.unclaimed.meaningOf}
+        />
+      )}
+      {EndedSession !== undefined && isHydrated && !isPaying && progressSync !== undefined && (
+        <EndedSession
+          left={progressSync.left}
+          connection={db}
+          billingApi={billingApi}
+          clock={clock}
+        />
       )}
     </AppFrame>
   );
 }
 
+interface ClaimQuestionWhenSignedInProps extends ClaimQuestionProps {
+  readonly sessionStore: SessionStore;
+}
+
+/**
+ * Looks once after each sign-in. When the code of a question does not come, the page stays as it is, and the next start
+ * asks.
+ */
+function ClaimQuestionWhenSignedIn({ sessionStore, ...props }: ClaimQuestionWhenSignedInProps) {
+  const session = useLearnerSession(sessionStore);
+  return (
+    session !== null && (
+      <ErrorFallback key={session.token} fallback={null}>
+        <Suspense fallback={null}>
+          <PhraseQuestion {...props} />
+        </Suspense>
+      </ErrorFallback>
+    )
+  );
+}
+
+const PhraseQuestion = lazy(async () => ({
+  default: (await import("../features/account/claim-question.tsx")).ClaimQuestion,
+}));
+
+/** Loads the question when a session has ended. It stays until the next load, so that a sign-in in it can finish. */
+function EndedSessionWhenLeft(props: EndedSessionProps) {
+  const session = useLearnerSession(props.billingApi.session);
+  const [hasEnded, setHasEnded] = useState(false);
+  if (!hasEnded && session === null && props.left.isToAsk()) setHasEnded(true);
+  return (
+    hasEnded && (
+      <ErrorFallback fallback={null}>
+        <Suspense fallback={null}>
+          <EndedSessionQuestion {...props} />
+        </Suspense>
+      </ErrorFallback>
+    )
+  );
+}
+
+const EndedSessionQuestion = lazy(async () => ({
+  default: (await import("../features/account/ended-session.tsx")).EndedSession,
+}));
+
 /** While the switch is off, the build leaves its code out. */
-const ClaimQuestion = hasExchange
-  ? lazy(async () => ({
-      default: (await import("../features/account/claim-question.tsx")).ClaimQuestion,
-    }))
-  : undefined;
+const EndedSession = hasExchange ? EndedSessionWhenLeft : undefined;
+const ClaimQuestion = hasExchange ? ClaimQuestionWhenSignedIn : undefined;

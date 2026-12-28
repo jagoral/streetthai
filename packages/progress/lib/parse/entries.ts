@@ -38,9 +38,9 @@ const offerSchema = z.strictObject({
   kind: z.literal("offer"),
   day,
   area,
-  lines: z.array(id).check(z.maxLength(20)),
+  lines: z.array(id).check(z.maxLength(60)),
   until: z.nullable(id),
-  passed: z.array(id).check(z.maxLength(80)),
+  passed: z.array(id).check(z.maxLength(240)),
 });
 
 const markSchema = z.strictObject({ kind: z.literal("mark"), id });
