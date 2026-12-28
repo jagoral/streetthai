@@ -98,8 +98,12 @@ test("a no after a yes in another tab says that the phrases are in the account, 
   await button("No, they are not mine").click();
   const answered = page.getByRole("dialog", { name: "You have already answered" });
   await expect
-    .element(answered)
-    .toHaveTextContent("somebody has answered yes. The phrases are in your account now.");
+    .element(
+      answered.getByText(
+        "In another tab of the app, somebody has answered yes. The phrases are in your account now.",
+      ),
+    )
+    .toBeVisible();
   await button("Go on").click();
   expect(calls).toEqual(["load anew"]);
 });
