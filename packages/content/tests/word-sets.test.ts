@@ -39,6 +39,11 @@ describe("the Word Sets of a build", () => {
     });
   });
 
+  test("a set with its own label is free, although its phrase needs the Thailand Pass", async () => {
+    const [set] = await wholeSets([topicPack({ access: "pass" }), fruitSet({ access: "free" })]);
+    expect(set).toMatchObject({ topicId: "fruit", access: "free", phrase: { access: "pass" } });
+  });
+
   test("a list has the count of the words at once, and the words once they are loaded", async () => {
     const silent = word("word-banana", "banana", banana, {});
     const catalog = catalogOf([topicPack(), fruitSet({ words: [silent, fruitWords[1]] })]);
@@ -182,6 +187,7 @@ function word(id: string, meaning: string, syllables: readonly object[], sound: 
 interface BuiltSet {
   readonly id?: string;
   readonly endsOn?: string;
+  readonly access?: "free";
   readonly note?: string;
   readonly words?: readonly unknown[];
   readonly spotCheck?: typeof passed | null;
@@ -190,13 +196,19 @@ interface BuiltSet {
 function fruitSet({
   id = "fruits",
   endsOn = "like-mango",
+  access,
   note,
   words = fruitWords,
   spotCheck = null,
 }: BuiltSet = {}): StudioPack {
   return parseStudioPack({
     ...pack({ id, phrases: [], prices: [], dishes: [], words, spotCheck }),
-    wordSet: { title: "Fruit", endsOn, ...(note === undefined ? {} : { note }) },
+    wordSet: {
+      title: "Fruit",
+      endsOn,
+      ...(access === undefined ? {} : { access }),
+      ...(note === undefined ? {} : { note }),
+    },
   });
 }
 

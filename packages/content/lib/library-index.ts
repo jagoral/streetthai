@@ -63,7 +63,7 @@ const indexedPackSchema = z.strictObject({
       hasPreviewAudio: z.boolean(),
     }),
   ),
-  /** The words, the note and the letters of a Word Set are in `lists.json`. */
+  /** The words and the note of a Word Set are in `lists.json`. */
   wordSet: z.optional(
     z.extend(z.omit(packWordSetSchema, { note: true }), {
       /** The review of each word with a clip in both voices, so a list counts them without the words. */
@@ -216,10 +216,10 @@ function indexedBuildUp(
 }
 
 function indexedWordSet(
-  { title, endsOn }: PackWordSet,
+  { note: _note, ...wordSet }: PackWordSet,
   words: readonly WordCard[],
 ): NonNullable<IndexedPack["wordSet"]> {
-  return { title, endsOn, voiced: words.filter(isVoiced).map((word) => word.status) };
+  return { ...wordSet, voiced: words.filter(isVoiced).map((word) => word.status) };
 }
 
 function counted({ status: review }: z.infer<typeof countedSchema>): z.infer<typeof countedSchema> {
