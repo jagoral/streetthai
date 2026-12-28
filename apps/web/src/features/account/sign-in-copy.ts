@@ -15,7 +15,7 @@ const passWorks = {
 
 /** What an account keeps, for somebody who is signed in. */
 const keeps =
-  "Your pass, your saved phrases and your progress are in your account. You find them on every phone and computer where you sign in.";
+  "Your pass is in your account. Your saved phrases and your progress go there when you have a signal. You find them on every phone and computer where you sign in.";
 
 /** What the account page says. It is true without a signal too. */
 export const accountCopy = {

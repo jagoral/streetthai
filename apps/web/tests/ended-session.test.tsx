@@ -77,7 +77,7 @@ test.each([
   await expect
     .element(
       question.getByText(
-        `After 90 days without a visit, the app signs out by itself, but the phrases of the account stay on this ${device}. If they are not yours, start with an empty app. They come back when the owner signs in here. If you go on without signing in, the app asks the owner later whether the new phrases are theirs.`,
+        `The app has signed out by itself, as it does after 90 days without a visit. The phrases of the account are still on this ${device}. If they are not yours, start with an empty app. They come back when the owner signs in here, unless the account was deleted. If you go on without signing in, the app asks at the next sign-in whose the new phrases are.`,
       ),
     )
     .toBeVisible();

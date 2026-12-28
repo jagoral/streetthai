@@ -115,6 +115,7 @@ export function createAuth(adapters: AuthDependencies) {
     secret: adapters.secret,
     database: adapters.database,
     session: { expiresIn: sessionDays * 24 * 60 * 60 },
+    databaseHooks: { session: { create: { after: deleteEndedSessions } } },
     advanced: { database: { generateId: () => adapters.generateId() } },
     plugins: [
       bearer(),
@@ -157,6 +158,20 @@ export function createAuth(adapters: AuthDependencies) {
     },
   };
 }
+
+type SessionHooks = NonNullable<NonNullable<BetterAuthOptions["databaseHooks"]>["session"]>;
+type SessionHook = NonNullable<NonNullable<SessionHooks["create"]>["after"]>;
+
+/**
+ * Each sign-in deletes the sessions of everybody that have ended by then, with their IP address and browser. Nothing else
+ * does it: after a sign-out without a signal the device no longer knows the token.
+ */
+const deleteEndedSessions: SessionHook = async ({ createdAt }, context) => {
+  await context?.context.adapter.deleteMany({
+    model: "session",
+    where: [{ field: "expiresAt", operator: "lt", value: createdAt }],
+  });
+};
 
 /** Counted from the last visit, because each day of use renews it. As long as a Thailand Pass. */
 const sessionDays = 90;

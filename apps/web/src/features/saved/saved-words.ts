@@ -11,7 +11,7 @@ export const savedNotice = {
     "Saved on this device and, when you have a signal, in your account. You find them on every phone and computer where you sign in.",
   /** The session of an account has ended by itself, and its progress is still here. */
   ofLastAccount:
-    "These phrases belong to the account that was last signed in on this device. What is learned here now is added to it only if its owner signs in here and says yes.",
+    "These phrases belong to the account that was last signed in on this device. What is learned here now is added to an account only when somebody signs in here and says that it is theirs.",
 } as const;
 
 export type SavedPlace = keyof typeof savedNotice;

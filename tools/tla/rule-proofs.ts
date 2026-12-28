@@ -85,6 +85,19 @@ export const modelProofs: Readonly<Record<string, ModelProofs>> = {
   },
 };
 
+/**
+ * Which checks belong to the part that `--part 2/4` names. It counts on over all lists that it is given, so that each check
+ * is in exactly one part. Without `--part` that is all of them.
+ */
+export function partOf(args: readonly string[]): <T>(checks: readonly T[]) => readonly T[] {
+  const at = args.indexOf("--part");
+  const [, part, parts] = /^(\d+)\/(\d+)$/.exec(at < 0 ? "1/1" : (args[at + 1] ?? "")) ?? [];
+  const [own, all] = [Number(part), Number(parts)];
+  if (!(own >= 1 && own <= all)) throw new RuleProofError("--part needs a number such as 2/4.");
+  let count = 0;
+  return (checks) => checks.filter(() => count++ % all === own - 1);
+}
+
 /** The rules that a model names in its set `Rules`. */
 export function rulesIn(spec: string): readonly string[] {
   const set = /^Rules == \{([^}]*)\}/m.exec(spec)?.[1];

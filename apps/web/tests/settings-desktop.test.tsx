@@ -176,7 +176,7 @@ test("signing out stays on the page, which then asks for the email", async () =>
   await expect
     .element(
       page.getByText(
-        "Your pass, your saved phrases and your progress are in your account. You find them on every phone and computer where you sign in.",
+        "Your pass is in your account. Your saved phrases and your progress go there when you have a signal. You find them on every phone and computer where you sign in.",
       ),
     )
     .toBeVisible();

@@ -125,6 +125,28 @@ describe("email code sign-in", () => {
     expect(await daysLeft()).toBe(90);
   });
 
+  test("a sign-in deletes the sessions that have ended, and no other", async () => {
+    const store: MemoryAuthStore = { user: [], session: [], account: [], verification: [] };
+    const { emailSender, sent } = fakeEmailSender();
+    const app = createTestApi({
+      auth: { emailFrom, emailSender, database: memoryAuthDatabase(store) },
+    });
+    const signIn = async (email: string) => {
+      await requestCode(app, email);
+      await app.handle(postJson("/auth/sign-in/email-otp", { email, otp: sentCode(sent.at(-1)) }));
+    };
+    await signIn("ann@example.com");
+    await signIn("bo@example.com");
+    const [ended, lasting] = store.session;
+    Object.assign(ended ?? {}, { expiresAt: new Date(0) });
+
+    await signIn("cy@example.com");
+
+    const ids = store.session.map(({ id }) => id);
+    expect(ids).toHaveLength(2);
+    expect(ids).toContain(lasting?.id);
+  });
+
   test("a wrong code is refused in the error shape", async () => {
     const { app, sent } = signInApi();
     await requestCode(app, "ann@example.com");

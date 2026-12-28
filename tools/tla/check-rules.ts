@@ -6,6 +6,7 @@ import {
   isBroken,
   modelProofs,
   onlyInvariant,
+  partOf,
   rulesIn,
   withBounds,
   withoutRule,
@@ -14,6 +15,8 @@ import {
 const specPath = resolve(process.argv[2] ?? "");
 const model = basename(specPath, ".tla");
 const isWide = process.argv.includes("--wide");
+/** `--part 2/4` does every fourth check from the second one on, so that jobs can share them. */
+const inPart = partOf(process.argv);
 const proofs = modelProofs[model];
 if (proofs === undefined) {
   console.error(
@@ -37,10 +40,10 @@ try {
     failures.push(`The model has no rule "${rule}".`);
   }
 
-  for (const bounds of isWide ? proofs.holdsWidely : proofs.holdsWithin) {
+  for (const bounds of inPart(isWide ? proofs.holdsWidely : proofs.holdsWithin)) {
     const { exitCode, output } = await runTlc(withBounds(config, bounds));
     const label = `${model} holds within ${JSON.stringify(bounds)}`;
-    const states = /(\d+) distinct states found, 0 states left/.exec(output)?.[1];
+    const states = /([\d,]+) distinct states found, 0 states left/.exec(output)?.[1];
     if (exitCode === 0 && states !== undefined) {
       console.log(`ok    ${label}: ${states} states`);
     } else {
@@ -49,7 +52,7 @@ try {
     }
   }
 
-  for (const never of isWide ? [] : proofs.reaches) {
+  for (const never of inPart(isWide ? [] : proofs.reaches)) {
     const { exitCode, output } = await runTlc(onlyInvariant(config, never));
     const label = `${model} breaks ${never}, so this end can be reached`;
     if (isBroken(exitCode, output, never)) {
@@ -60,7 +63,7 @@ try {
     }
   }
 
-  for (const proof of isWide ? [] : proofs.rules) {
+  for (const proof of inPart(isWide ? [] : proofs.rules)) {
     const { exitCode, output } = await runTlc(withoutRule(config, proof));
     const label = `${model} without "${proof.rule}" breaks ${proof.breaks}`;
     if (isBroken(exitCode, output, proof.breaks)) {
