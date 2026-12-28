@@ -80,12 +80,7 @@ export function Added({ meat, chosen, className }: AddedProps) {
           </span>{" "}
         </Fragment>
       ))}
-      {others > 0 && (
-        <span className="inline-block">
-          <span aria-hidden="true">+{others}</span>
-          <span className="sr-only">and {others} more</span>
-        </span>
-      )}
+      {others > 0 && <span className="inline-block">+{others} more</span>}
     </p>
   );
 }

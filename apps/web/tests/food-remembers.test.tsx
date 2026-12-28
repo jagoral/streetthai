@@ -1,5 +1,6 @@
 import { afterEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { changeNote } from "../src/features/food/change-note.ts";
 import { notEverything } from "../src/features/food/dish-words.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { todaysCatalog } from "./dish-content.ts";
@@ -62,7 +63,9 @@ test("two wishes have their tick boxes side by side, and each box stays when the
   const local = new Map<string, string>();
   const first = await openDish("Pad kra pao", local);
   await wish("Fried egg").click();
-  await expect.element(page.getByText("This dish stays like this, also next time.")).toBeVisible();
+  await expect
+    .element(page.getByText("Kept for next time. Tap a button again to take it out."))
+    .toBeVisible();
   await expect.element(page.getByRole("checkbox")).not.toBeInTheDocument();
   await wish("Less spicy").click();
   await wish("Less oil").click();
@@ -151,7 +154,7 @@ test.each([
     await expect.element(news).toBeInViewport({ ratio: 1 });
     await expect.element(news).toHaveAttribute("aria-live", "polite");
     await expect
-      .element(page.getByText("This dish stays like this, also next time."))
+      .element(page.getByText("Kept for next time. Tap a button again to take it out."))
       .toBeVisible();
     await settle(main);
     expect(places()).toEqual(before);
@@ -330,7 +333,7 @@ test.each([
     await page.viewport(width, height);
     await openDish("Pad kra pao");
     const what = page.getByText("Each button adds a Thai sentence.");
-    const stays = page.getByText("This dish stays like this, also next time.");
+    const stays = page.getByText("Kept for next time. Tap a button again to take it out.");
     await expect.element(what).toBeVisible();
     await wish("Less spicy").click();
     await expect.element(stays).toBeVisible();
@@ -587,4 +590,55 @@ function taste(name: string) {
 
 function cardOf(slug: string): string {
   return document.querySelector(`a[data-dish="${slug}"]`)?.textContent ?? "";
+}
+
+test.each([
+  [320, 568, 1],
+  [360, 740, 1],
+  [390, 664, 1],
+  [390, 844, 1],
+  [390, 844, 1.3],
+])(
+  "at %i x %i with text times %f the note of every wish is in sight as soon as it is chosen",
+  async (width, height, text) => {
+    await page.viewport(width, height);
+    if (text !== 1) growText(text);
+    const { dishes } = await todaysCatalog.loadLists();
+    const { router } = await mountApp("/food", { content });
+    let notes = 0;
+    for (const { slug, name } of dishes) {
+      const changes = await todaysCatalog.getOrderChanges(slug);
+      for (const change of changes) {
+        const note = changeNote(slug, change.id);
+        if (note === undefined) continue;
+        notes += 1;
+        await router.navigate({ to: "/food/$slug", params: { slug } });
+        await expect.element(page.getByRole("heading", { name, level: 1 })).toBeVisible();
+        window.scrollTo({ top: 0, behavior: "instant" });
+        await wish(change.name).click();
+        await expect
+          .poll(() => isNoteInSight(note), { message: `${slug}: ${change.name}` })
+          .toBe(true);
+        await router.navigate({ to: "/food" });
+      }
+    }
+    expect(notes).toBeGreaterThan(3);
+  },
+);
+
+/** Whether the whole text stands in the window with nothing over it, on the slip or over the buttons at the foot. */
+function isNoteInSight(note: string): boolean {
+  const places = [
+    ...document.querySelectorAll(
+      '[data-slot="change-note"], [data-slot="new-line-below"] span span',
+    ),
+  ];
+  return places.some((place) => {
+    if (place.textContent !== note) return false;
+    const { left, right, top, bottom } = place.getBoundingClientRect();
+    return [top + 2, bottom - 2].every((y) => {
+      const over = document.elementFromPoint((left + right) / 2, y);
+      return over !== null && (place.contains(over) || over.contains(place));
+    });
+  });
 }

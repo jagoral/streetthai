@@ -13,6 +13,7 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { Added, AddToOrder } from "./add-to-order.tsx";
+import { changeNote } from "./change-note.ts";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import type { FoodMemoryStore } from "./food-memory.ts";
 import { LivingPlate } from "./living-plate.tsx";
@@ -84,6 +85,7 @@ export function DishScreen({
   });
   const news = useWishNews(food, slug);
   const newest = sound.unheard.at(-1);
+  const newWish = newest === undefined ? undefined : chosen[newest - 1];
   const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
   const settled = useHydrated();
   const saying = useSaying();
@@ -179,7 +181,11 @@ export function DishScreen({
             >
               {news}
             </p>
-            <NewLineBelow place={newest} says={newest === undefined ? undefined : says[newest]} />
+            <NewLineBelow
+              place={newest}
+              says={newest === undefined ? undefined : says[newest]}
+              note={newWish && changeNote(slug, newWish.id)}
+            />
           </div>
           {canLearn(said) && (
             <button

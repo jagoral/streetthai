@@ -133,14 +133,20 @@ export function OrderSlip({
             size="small"
           />
         )}
-        <div className={cn("min-w-0 flex-1 basis-32", isPhone && "min-h-16")}>
+        <div className={cn("min-w-0 flex-1 basis-32", isPhone && "min-h-16 max-[374px]:min-h-21")}>
           <div
             className={cn(
               "flex items-center gap-x-3.5",
               isPhone ? "flex-wrap" : "max-[1199px]:gap-x-2",
             )}
           >
-            <div className={cn(!isPhone && "shrink-0")}>
+            <div
+              className={
+                isPhone
+                  ? "min-[375px]:flex min-[375px]:items-baseline min-[375px]:gap-2"
+                  : "shrink-0"
+              }
+            >
               <h2 id="your-order" className="text-ui-lead-lg leading-6 font-medium">
                 Your order
               </h2>
@@ -280,7 +286,11 @@ interface ChangeNoteProps {
 function ChangeNote({ slug, change }: ChangeNoteProps) {
   const note = change && changeNote(slug, change.id);
   if (note === undefined) return null;
-  return <p className="pt-1 pb-3 text-ui-md text-pretty">{note}</p>;
+  return (
+    <p data-slot="change-note" className="pt-1 pb-3 text-ui-md text-pretty">
+      {note}
+    </p>
+  );
 }
 
 interface LineNameProps {
