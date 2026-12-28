@@ -224,14 +224,13 @@ test.each([
 ])(
   "for this visit the search for %s wins over the remembered taste, and does not change it",
   async (searched, name, pressed) => {
-    const local = new Map([[foodMemoryKey, "not-spicy less-oil"]]);
+    const local = new Map([[foodMemoryKey, "not-spicy pad-thai:less-oil"]]);
     const app = await open({ ...withPass, content: withDishes, local });
     await field().fill(searched);
     await page.getByRole("link", { name }).click();
     await expect.poll(app.address).toBe("/food");
     await expect.poll(pressedTastes).toEqual(pressed);
-    await expect.element(page.getByText(/^You ask for: less oil in \d+ dish/)).toBeVisible();
-    expect(local.get(foodMemoryKey)).toBe("not-spicy less-oil");
+    expect(local.get(foodMemoryKey)).toBe("not-spicy pad-thai:less-oil");
   },
 );
 

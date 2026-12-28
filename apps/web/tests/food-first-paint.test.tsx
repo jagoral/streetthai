@@ -116,9 +116,9 @@ function buttonsInSight(container: HTMLElement): readonly HTMLElement[] {
   );
 }
 
-/** Whether the page is marked when somebody in the first area asks for less oil and `area` is the current one. */
+/** Whether the page is marked when somebody in the first area wants what is not spicy and `area` is the current one. */
 function isMarked(area: string): boolean {
-  localStorage.setItem(foodMemoryKey, "less-oil");
+  localStorage.setItem(foodMemoryKey, "not-spicy");
   localStorage.setItem(areaKey, area);
   delete document.documentElement.dataset["food"];
   new Function(foodMark)();

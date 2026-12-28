@@ -83,7 +83,7 @@ export function DishDesktop({
 }: DishDesktopProps) {
   const said = useDishOrder({ dish, changes, short }, voice, food);
   const settled = useHydrated();
-  const stays = useHowItStays(said, food, dish);
+  const stays = useHowItStays(said, food, dish.slug);
   const sound = useRef<OrderSound>(null);
   const back = dishWayBack(search);
   const saying = useSaying();
@@ -174,9 +174,7 @@ export function DishDesktop({
           />
           {(said.changes.length > 0 || stays !== undefined) && (
             <p className="min-h-[calc(0.5rem+1lh)] pt-2 text-center text-ui-md text-[#112d4e]">
-              <span className={cn(stays?.isMissing === true && "font-semibold")}>
-                {stays?.says}
-              </span>
+              {stays}
             </p>
           )}
         </div>

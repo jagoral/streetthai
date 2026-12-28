@@ -3,20 +3,17 @@ import type { DishMeat } from "@streetthai/content/dish-orders";
 import { useSyncExternalStore } from "react";
 import { createFoodText, type FoodStorage, type FoodText } from "./food-text.ts";
 import { tasteChoices, type TasteChoice } from "./taste-choice.ts";
-import { afterWish, everywhereOrder, everywhereWishes, type KeptOrder } from "./every-dish.ts";
 import type { OrderedPlate } from "./use-dish-order.ts";
 
 /** What Food keeps for a Learner. Its wishes are what they ask for, and never a promise about what is in a dish. */
 export interface FoodMemory {
   /** The taste buttons of Food as they were left. */
   readonly tastes: readonly TasteChoice[];
-  /** What they ask for in every dish that has the line. */
-  readonly everywhere: readonly OrderChangeId[];
   /** The orders that they changed, by the slug of the dish. */
-  readonly orders: ReadonlyMap<string, KeptOrder>;
+  readonly orders: ReadonlyMap<string, OrderedPlate>;
 }
 
-export const emptyMemory: FoodMemory = { tastes: [], everywhere: [], orders: new Map() };
+export const emptyMemory: FoodMemory = { tastes: [], orders: new Map() };
 
 /** Keeps the Food of one person on the device, in the storage of their area. */
 export interface FoodMemoryStore {
@@ -54,75 +51,31 @@ export function useFoodMemory(store: FoodMemoryStore): FoodMemory {
 }
 
 /** Whether somebody has not asked for anything yet, in any dish. */
-export function keepsNothing({ everywhere, orders }: FoodMemory): boolean {
-  return everywhere.length === 0 && orders.size === 0;
+export function keepsNothing({ orders }: FoodMemory): boolean {
+  return orders.size === 0;
 }
 
-/** The order of a dish: as the Learner left it, or else with what they ask for in every dish. */
-export function plateIn(memory: FoodMemory, slug: string): OrderedPlate {
-  const { chosen, meat } = orderIn(memory, slug);
-  return meat === undefined ? { chosen } : { chosen, meat };
+/** The order of a dish as the Learner left it. */
+export function plateIn({ orders }: FoodMemory, slug: string): OrderedPlate {
+  return orders.get(slug) ?? usualPlate;
 }
 
-/** What is kept after the order of a dish became `plate`. An order that the dish opens with anyway is not kept. */
+/** What is kept after the order of a dish became `plate`. The usual plate is not kept, because the dish opens with it. */
 export function afterOrder(
   memory: FoodMemory,
   slug: string,
   { chosen, meat }: OrderedPlate,
 ): FoodMemory {
-  const last = orderIn(memory, slug);
-  const came = chosen.filter((id) =>
-    last.chosen.includes(id) ? last.came?.includes(id) : memory.everywhere.includes(id),
-  );
-  return keep(memory, slug, { chosen, came, ...(meat !== undefined && { meat }) });
-}
-
-/**
- * What is kept after a press on a wish for every dish. It comes into each dish that has the sentence, or goes again where
- * it had come this way. Where somebody chose it by hand, it stays, and so does whatever else they changed there.
- */
-export function afterEverywhere(memory: FoodMemory, id: OrderChangeId): FoodMemory {
-  const isOn = memory.everywhere.includes(id);
-  const everywhere = everywhereWishes.filter((one) =>
-    one === id ? !isOn : memory.everywhere.includes(one),
-  );
-  return [...memory.orders].reduce<FoodMemory>(
-    (kept, [slug, order]) => keep(kept, slug, afterWish(order, { slug, id, isOn })),
-    { ...memory, everywhere },
-  );
-}
-
-function orderIn({ orders, everywhere }: FoodMemory, slug: string): KeptOrder {
-  return orders.get(slug) ?? everywhereOrder(slug, everywhere);
-}
-
-function keep(memory: FoodMemory, slug: string, { came = [], ...plate }: KeptOrder): FoodMemory {
   const orders = new Map(memory.orders);
-  const isByHand = plate.chosen.some((id) => !came.includes(id));
-  if (!isByHand && isSamePlate(plate, everywhereOrder(slug, memory.everywhere)))
-    orders.delete(slug);
-  else orders.set(slug, came.length === 0 ? plate : { ...plate, came });
+  if (chosen.length === 0 && meat === undefined) orders.delete(slug);
+  else orders.set(slug, meat === undefined ? { chosen } : { chosen, meat });
   return { ...memory, orders };
-}
-
-/** Wishes in a few words, such as "less spicy, less oil". */
-export function inWords(wishes: readonly OrderChangeId[]): string {
-  return wishes.map((id) => orderChanges[id].toLowerCase()).join(", ");
 }
 
 /** What an order asks for in place of the usual plate, such as "chicken, less oil". Empty for the usual one. */
 export function orderInWords({ chosen, meat }: OrderedPlate): string {
   const other = meat === undefined || meat === usualMeat ? [] : [meat.replace("-", " ")];
-  return [...other, ...(chosen.length === 0 ? [] : [inWords(chosen)])].join(", ");
-}
-
-/** Whether two orders say the same, sentence by sentence. In another order they differ, so that no sentence changes its place. */
-export function isSamePlate(one: OrderedPlate, other: OrderedPlate): boolean {
-  return (
-    one.meat === other.meat &&
-    one.chosen.length === other.chosen.length &&
-    one.chosen.every((id, place) => other.chosen[place] === id)
-  );
+  return [...other, ...chosen.map((id) => orderChanges[id].toLowerCase())].join(", ");
 }
 
 /** The meats that somebody can choose. Each of them has a "more". */
@@ -131,41 +84,32 @@ const chosenMeats = Object.keys(moreOfMeat).filter(
 );
 const usualMeat: DishMeat = "minced-pork";
 
-/** Names such as `not-spicy`, `less-oil`, and `pad-kra-pao:beef,fried-egg,~less-oil` for the order of a dish. */
-function namesOf({ tastes, everywhere, orders }: FoodMemory): readonly string[] {
+/** Names such as `not-spicy`, and `pad-kra-pao:beef,fried-egg,less-oil` for the order of a dish. */
+function namesOf({ tastes, orders }: FoodMemory): readonly string[] {
   const kept = [...orders].map(
-    ([slug, { chosen, meat, came }]) =>
-      `${slug}:${[...(meat === undefined ? [] : [meat]), ...chosen.map((id) => (came?.includes(id) === true ? `${cameMark}${id}` : id))].join(",")}`,
+    ([slug, { chosen, meat }]) =>
+      `${slug}:${[...(meat === undefined ? [] : [meat]), ...chosen].join(",")}`,
   );
-  return [...tastes, ...everywhere, ...kept];
+  return [...tastes, ...kept];
 }
 
 /** What is kept under these names. A name that the app does not know any more is left out. */
 function memoryOf(names: readonly string[]): FoodMemory {
-  const orders = names.flatMap((name) => {
-    const [slug = "", order] = name.split(":");
-    if (order === undefined || dishTastes[slug] === undefined) return [];
-    const marked = order.split(",");
-    const asked = marked.map((id) => id.replace(cameMark, ""));
-    const meat = chosenMeats.find((id) => asked.includes(id));
-    const chosen = asked.flatMap((id) => wishIds.find((wish) => wish === id) ?? []);
-    const came = chosen.filter((id) => marked.includes(`${cameMark}${id}`));
-    return [
-      [
-        slug,
-        { chosen, ...(meat !== undefined && { meat }), ...(came.length > 0 && { came }) },
-      ] as const,
-    ];
-  });
-  return {
-    tastes: tasteChoices.map(({ id }) => id).filter((id) => names.includes(id)),
-    everywhere: everywhereWishes.filter((id) => names.includes(id)),
-    orders: new Map(orders),
-  };
+  const tastes = tasteChoices.map(({ id }) => id).filter((id) => names.includes(id));
+  return names.reduce<FoodMemory>(
+    (memory, name) => {
+      const [slug = "", order] = name.split(":");
+      if (order === undefined || dishTastes[slug] === undefined) return memory;
+      const asked = order.split(",");
+      const meat = chosenMeats.find((id) => asked.includes(id));
+      const chosen = asked.flatMap((id) => wishIds.find((wish) => wish === id) ?? []);
+      return afterOrder(memory, slug, { chosen, meat });
+    },
+    { ...emptyMemory, tastes },
+  );
 }
 
-/** Stands before a wish that came into an order because it is asked for in every dish. */
-const cameMark = "~";
+const usualPlate: OrderedPlate = { chosen: [] };
 
 const wishIds = Object.keys(orderChanges).filter((id): id is OrderChangeId => id in orderChanges);
 

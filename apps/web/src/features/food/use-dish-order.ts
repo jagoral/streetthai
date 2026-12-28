@@ -11,7 +11,6 @@ import type { DishMeat } from "@streetthai/content/dish-orders";
 import { useState } from "react";
 import { amountOf } from "./order-amount.ts";
 import { afterOrder, plateIn, useFoodMemory, type FoodMemoryStore } from "./food-memory.ts";
-import { insteadOf } from "./instead-of.ts";
 import { changesWith, moreInstead } from "./more-of-meat.ts";
 import { orderParts } from "./order-parts.ts";
 import { hasPlateWith } from "./living-plate.tsx";
@@ -74,8 +73,7 @@ export interface OrderedPlate {
 export type ThaiRow = Pick<DishSentence, "thai" | "syllables">;
 
 /**
- * What a Learner says for a dish: the order, and every change after it. `store` keeps the order of each dish, and a dish
- * that nobody has changed has what they ask for in every dish.
+ * What a Learner says for a dish: the order, and every change after it. `store` keeps the order of each dish.
  */
 export function useDishOrder(
   { dish, changes: usual = noChanges, short }: DishSpeech,
@@ -136,7 +134,7 @@ export function useDishOrder(
       const comesBack =
         isIn &&
         other !== undefined &&
-        (tried?.wasThere ?? memory.everywhere.includes(other)) &&
+        tried?.wasThere === true &&
         usual.some((change) => change.id === other);
       const back = comesBack ? [other] : [];
       if (other !== undefined)
@@ -150,6 +148,12 @@ export function useDishOrder(
     plateOf,
   };
 }
+
+/** Wishes that say two different things about the chili, so that one takes the place of the other. */
+const insteadOf: ReadonlyMap<OrderChangeId, OrderChangeId> = new Map([
+  ["less-spicy", "no-chili"],
+  ["no-chili", "less-spicy"],
+]);
 
 /** The wish on the dish `slug` that was tried last in place of the one that says something else about the chili. */
 interface Replaced {

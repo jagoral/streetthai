@@ -82,7 +82,7 @@ export function DishScreen({
     playbackRate,
     onHeard: sound.heardAll,
   });
-  const stays = useHowItStays(said, food, dish);
+  const stays = useHowItStays(said, food, slug);
   const newest = sound.unheard.at(-1);
   const notes = chosen.flatMap(({ id }) => changeNote(slug, id) ?? []);
   const says = [said.says, ...chosen.map(({ meaning }) => meaning)];

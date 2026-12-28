@@ -12,21 +12,14 @@ import {
 } from "react";
 import { NavGlyph, navItems } from "../../components/nav-items.tsx";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
-import { hiddenForFood, hiddenUnderHeadForFood } from "../../components/device-marks.tsx";
+import { hiddenUnderHeadForFood } from "../../components/device-marks.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useIsDesktop } from "../../stage/stage-window.ts";
 import { dishListName } from "./dish-list-name.ts";
 import { dishGroups, inMenuOrder, type DishGroup } from "./dish-groups.ts";
 import { DishPlate, isWithoutPicture } from "./dish-plate.tsx";
-import { EveryDishWishes } from "./every-dish-wishes.tsx";
-import {
-  keepsNothing,
-  orderInWords,
-  plateIn,
-  useFoodMemory,
-  type FoodMemoryStore,
-} from "./food-memory.ts";
+import { orderInWords, plateIn, useFoodMemory, type FoodMemoryStore } from "./food-memory.ts";
 import type { OrderedPlate } from "./use-dish-order.ts";
 import { LivingPlate } from "./living-plate.tsx";
 import { livingPlateFiles } from "./pictures/files.ts";
@@ -116,23 +109,16 @@ export function FoodMenu({ dishes, memory, food }: FoodMenuProps) {
       )}
     >
       <header>
-        <div className="flex flex-wrap items-center justify-between gap-x-4">
-          <h1
-            tabIndex={-1}
-            className="flex min-h-13 items-center text-ui-xl outline-none lg:min-h-0 lg:text-[3.5rem] lg:leading-15 lg:tracking-[-0.035em] grand:text-[4.75rem] grand:leading-20.5"
-          >
-            Food
-          </h1>
-        </div>
+        <h1
+          tabIndex={-1}
+          className="flex min-h-13 items-center text-ui-xl outline-none lg:min-h-0 lg:text-[3.5rem] lg:leading-15 lg:tracking-[-0.035em] grand:text-[4.75rem] grand:leading-20.5"
+        >
+          Food
+        </h1>
         {dishes.length > 0 && (
-          <div data-settled={settled} className={hiddenForFood}>
-            {keepsNothing(kept) && (
-              <p className="text-ui-lead text-pretty lg:pt-1 lg:text-ui-lead-lg grand:text-[1.4375rem] grand:leading-7.75">
-                Open a dish to learn how to order it in Thai.
-              </p>
-            )}
-            <EveryDishWishes dishes={dishes} store={food} />
-          </div>
+          <p className="pb-2 text-ui-lead text-pretty lg:pt-1 lg:pb-0 lg:text-ui-lead-lg grand:text-[1.4375rem] grand:leading-7.75">
+            Open a dish to learn how to order it in Thai.
+          </p>
         )}
       </header>
       {dishes.length === 0 ? (
@@ -144,9 +130,6 @@ export function FoodMenu({ dishes, memory, food }: FoodMenuProps) {
         </div>
       ) : (
         <>
-          <p id="choose-by-taste" className="pt-2 text-ui-md text-muted-foreground lg:text-ui-lead">
-            Show only dishes that are:
-          </p>
           <TasteRow row={choices} chosen={chosen} onChoose={choose} />
           {chosen.length === 0 && groups.length > 1 && (
             <KindLinks
@@ -214,7 +197,7 @@ function TasteRow({ row, chosen, onChoose }: TasteRowProps) {
       role="group"
       aria-label="Choose by taste"
       className={cn(
-        "-mx-6 flex flex-wrap items-center gap-2 bg-background px-6 pt-2 pb-2 max-[429px]:gap-1.5 max-[359px]:-mx-4 max-[359px]:px-4 max-[339px]:gap-1 lg:mx-0 lg:px-0 lg:pt-3",
+        "-mx-6 flex flex-wrap items-center gap-2 bg-background px-6 pt-3 pb-2 max-[429px]:gap-1.5 max-[359px]:-mx-4 max-[359px]:px-4 max-[339px]:gap-1 lg:mx-0 lg:px-0 lg:pt-5",
         chosen.length > 0 && "sticky top-[env(safe-area-inset-top,0px)] z-10",
       )}
     >
@@ -444,7 +427,7 @@ interface MenuItemProps {
   readonly isStop: boolean;
   /** Whether all words of its taste stand under its name. Else only what can be hot stands there. */
   readonly withTaste: boolean;
-  /** What its order asks for now, from what the Learner chose for it or for every dish. */
+  /** What its order asks for now, from what the Learner chose for it. */
   readonly order: OrderedPlate;
   readonly onFocus: () => void;
 }
