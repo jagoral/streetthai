@@ -102,7 +102,8 @@ export async function enterArea(
  * Makes a new, empty area the current one. What the owner of this one learned stays in theirs, and they find it
  * after the next sign-in. When the storage was lost, this tab no longer knows whose area it is in, and changes nothing:
  * the session is gone with the storage. An owner stays the owner, whoever signs out: a tab from before the areas can
- * leave the session of somebody else there. It rejects with a `PaymentOpenError`, and changes nothing, while a payment is
+ * leave the session of somebody else there. When a no in another tab has just moved this session to a new area, it leaves
+ * that one. When the session ended on the server meanwhile, nobody is asked whose it was. It rejects with a `PaymentOpenError`, and changes nothing, while a payment is
  * open in any tab. The step is `SignOut` of the model.
  */
 export function leaveArea(
@@ -114,10 +115,16 @@ export function leaveArea(
     await refuseWhilePaying(isPayingNow);
     if (area.isLost()) return;
     const all = openAll();
-    const prefix = area.prefix();
-    if (all.getItem(prefix + ownerKey) === null) all.setItem(prefix + ownerKey, learnerId);
-    if (!isVouched(storageBehind(all, prefix), token)) all.setItem(prefix + toPartKey, "1");
-    if ((all.getItem(areaKey) ?? "") === prefix) all.setItem(areaKey, `area-${newName()}:`);
+    const current = all.getItem(areaKey) ?? "";
+    const isMoved = current !== area.prefix() && tokenIn(all, current) === token;
+    const prefix = isMoved ? current : area.prefix();
+    if (current === prefix && all.getItem(prefix + ownerKey) === null)
+      all.setItem(prefix + ownerKey, learnerId);
+    if (all.getItem(prefix + ownerKey) !== null && !isVouched(storageBehind(all, prefix), token))
+      all.setItem(prefix + toPartKey, "1");
+    forgetEnd(all, prefix);
+    if (current === prefix) all.setItem(areaKey, `area-${newName()}:`);
+    if (isMoved) all.removeItem(prefix + sessionKey);
   });
 }
 
@@ -219,8 +226,12 @@ export function keysIn(all: AreaStorage, prefix: string): readonly string[] {
 
 /** Whether somebody is signed in there, and everything in it is known to be theirs. */
 function isKnown(all: AreaStorage, prefix: string): boolean {
-  const signedIn = parseStoredSession(all.getItem(prefix + sessionKey));
-  return signedIn !== null && isVouched(storageBehind(all, prefix), signedIn.token);
+  const token = tokenIn(all, prefix);
+  return token !== undefined && isVouched(storageBehind(all, prefix), token);
+}
+
+function tokenIn(all: AreaStorage, prefix: string): string | undefined {
+  return parseStoredSession(all.getItem(prefix + sessionKey))?.token;
 }
 
 function open(openAll: () => AreaStorage): AreaStorage | undefined {

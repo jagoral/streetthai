@@ -115,7 +115,7 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
           if (stillHere() === undefined) throw new RangeError("somebody else is signed in now");
           vouch(area.openStorage(), asked.token);
           for (const key of [guestsFirstKey, onlyOwnerKey]) area.openStorage().removeItem(key);
-          await record.note(() => stillHere() !== undefined).catch(() => undefined);
+          await record.note(() => stillHere() !== undefined).catch(onlyWhenLeft);
         }),
       no: () =>
         inAreaTurn(async () => {
@@ -208,6 +208,11 @@ function choicesIn(kept: string | null): Choices {
   } catch {
     return noChoices;
   }
+}
+
+/** What could not be noted now is noted at the next exchange, but not in an area that was left meanwhile. */
+function onlyWhenLeft(error: unknown): void {
+  if (error instanceof AreaLeftError) throw error;
 }
 
 /** All of it is in new areas. The owner goes after this, so that a full storage never offers it to anybody. Something that was learned here meanwhile is still found: `isAllTaken`. */

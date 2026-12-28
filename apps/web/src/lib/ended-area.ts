@@ -110,8 +110,28 @@ export function startEmpty(all: AreaStorage): void {
   for (const prefix of endedAreas(all)) all.removeItem(prefix + asksInKey);
 }
 
-/** `t…@example.com`: enough for its owner to know it, and too little for anybody else. */
+/**
+ * `t…@gmail.com`, or `t…@e….com` where the address is not from a service that everybody uses: a domain can be the name of its
+ * owner. Enough for them to know it, and too little for anybody else.
+ */
 function hintOf(email: string): string {
-  const at = email.lastIndexOf("@");
-  return `${email.slice(0, 1)}…${at < 0 ? "" : email.slice(at)}`;
+  const [name = "", domain = ""] = email.toLowerCase().split("@");
+  const ending = domain.lastIndexOf(".");
+  const shown =
+    sharedDomains.has(domain) || ending < 1
+      ? domain
+      : `${domain.slice(0, 1)}…${domain.slice(ending)}`;
+  return `${name.slice(0, 1)}…@${shown}`;
 }
+
+const sharedDomains: ReadonlySet<string> = new Set([
+  "gmail.com",
+  "googlemail.com",
+  "hotmail.com",
+  "icloud.com",
+  "live.com",
+  "me.com",
+  "outlook.com",
+  "proton.me",
+  "yahoo.com",
+]);

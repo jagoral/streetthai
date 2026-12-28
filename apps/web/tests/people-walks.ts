@@ -249,12 +249,14 @@ class Household {
       await this.start();
     },
     remove: async () => {
-      const areas = [this.all.getItem(areaKey) ?? "", ...endedAreas(this.all)];
-      const before = areas.map((prefix) => [prefix, this.#idsIn(prefix)] as const);
-      await this.tab.sync.left.remove();
-      for (const [prefix, ids] of before)
-        if (this.all.getItem(prefix + removedKey) !== null)
-          for (const id of ids) this.givenUp.add(id);
+      const prefix = endedAreas(this.all)[0] ?? this.all.getItem(areaKey) ?? "";
+      const others = endedAreas(this.all).filter((one) => one !== prefix);
+      const ids = this.#idsIn(prefix);
+      await this.tab.sync.left.remove(prefix);
+      if (this.all.getItem(prefix + removedKey) !== null)
+        for (const id of ids) this.givenUp.add(id);
+      if (others.some((one) => this.all.getItem(one + removedKey) !== null))
+        throw new Error("the removal took the progress of another account too");
       await this.start();
     },
     answer: async () => {
@@ -416,7 +418,7 @@ class Household {
 /** What our server says about a session that it does not know. */
 const sessionUnknown = () =>
   Response.json(
-    { error: { code: "unauthorized", message: "Sign in to continue." } },
+    { error: { code: "session-ended", message: "This session has ended." } },
     { status: 401 },
   );
 

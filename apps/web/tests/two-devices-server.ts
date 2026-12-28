@@ -80,6 +80,7 @@ function makeApi() {
       AUDIO_PUBLIC_BASE_URL: `http://${host}`,
     },
     {
+      setTimer: () => () => {},
       write: () => {},
       fetch: async (_, { body }) => {
         const { to, text } = JSON.parse(String(body));

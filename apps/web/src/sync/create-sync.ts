@@ -76,7 +76,8 @@ export function createSync(options: SyncOptions): Sync {
     session,
     record,
     isAllTheirs: own.isAllTheirs,
-    endSession: (token) => endAndHide(browser, session, token, own.noteLast),
+    endSession: (token) =>
+      browser.endSession?.(token) ?? endAndHide(browser, session, token, own.noteLast),
     ask: createAskAccount(options),
     openLocks,
     onNews: options.onNews,
@@ -92,7 +93,9 @@ export function createSync(options: SyncOptions): Sync {
     },
     async sendLast() {
       await own.noteLast(() => {}).catch(() => undefined);
-      await exchange({ onlyIfWaiting: true, afterOthers: true }).catch(() => undefined);
+      await exchange({ onlyIfWaiting: true, afterOthers: true, isGoodbye: true }).catch(
+        () => undefined,
+      );
     },
     noteLast: own.noteLast,
     async findUnclaimed() {

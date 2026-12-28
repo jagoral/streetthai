@@ -201,23 +201,23 @@ describe("email code sign-in", () => {
   });
 });
 
-describe("learner/me", () => {
-  const unauthorized = {
-    error: { code: "unauthorized", message: expect.any(String), issues: [] },
-  };
+const refusal = (code: string) => ({
+  error: { code, message: expect.any(String), issues: [] },
+});
 
+describe("learner/me", () => {
   test("no token is unauthorized", async () => {
     const response = await signInApi().app.handle(learnerMe());
 
     expect(response.status).toBe(401);
-    expect(await response.json()).toEqual(unauthorized);
+    expect(await response.json()).toEqual(refusal("unauthorized"));
   });
 
-  test("an invalid token is unauthorized", async () => {
+  test("a token that the server does not know belongs to an ended session", async () => {
     const response = await signInApi().app.handle(learnerMe("Bearer not-a-session"));
 
     expect(response.status).toBe(401);
-    expect(await response.json()).toEqual(unauthorized);
+    expect(await response.json()).toEqual(refusal("session-ended"));
   });
 
   test("a signed-in request records the learner on its wide event", async () => {

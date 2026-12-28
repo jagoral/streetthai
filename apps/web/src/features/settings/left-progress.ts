@@ -1,14 +1,21 @@
-/** The progress of an account whose session has ended, hidden or still in sight, as Settings needs it. */
+/** The progress of one account whose session has ended, hidden or still in sight, as Settings needs it. */
 export interface RemovableProgress {
-  /** Whether there is any. Without it Settings shows no row, so somebody without an account never sees one. */
-  readonly isThere: () => boolean;
+  /** Tells it apart from the others here. */
+  readonly id: string;
+  /** A hint of the account, such as `t…@gmail.com`. `undefined` where the session ended before the app kept one. */
+  readonly hint: string | undefined;
   /** Whether the account holds all of it. It rejects when the device cannot tell. */
   readonly isAllSent: () => Promise<boolean>;
   /** Removes it, and loads the app anew, empty. It rejects when nothing was removed. */
   readonly remove: () => Promise<void>;
 }
 
-export interface LeftProgress extends RemovableProgress {
+export interface RemovableOffer {
+  /** One for each account. Where there is none, Settings shows no row, so somebody without an account never sees one. */
+  readonly toRemove: () => readonly RemovableProgress[];
+}
+
+export interface LeftProgress extends RemovableOffer {
   /** Keeps it for its owner, unseen, and loads the app anew, empty. */
   readonly leave: () => Promise<void>;
   /** A hint of the account whose phrases the app has just hidden, until somebody has answered or signed in. */

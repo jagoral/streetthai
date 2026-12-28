@@ -195,6 +195,12 @@ export class Device {
   /** Signs in with the code of the email, as a person does. */
   async signIn(email: string): Promise<void> {
     await this.visit("/settings");
+    if (this.#isPhone) await this.page.getByRole("button", { name: /^Sign in/ }).click();
+    await this.signInHere(email);
+  }
+
+  /** Signs in where the sign-in is open already, and waits until the device has exchanged. No other tab may be open. */
+  async signInHere(email: string): Promise<void> {
     const answered = this.page.waitForResponse(isExchange);
     await this.#enterCode(email);
     await answered;
@@ -205,6 +211,7 @@ export class Device {
   /** Signs in where the app must ask first, so nothing is sent. */
   async signInAgain(email: string): Promise<void> {
     await this.#load("/settings");
+    if (this.#isPhone) await this.page.getByRole("button", { name: /^Sign in/ }).click();
     await this.#enterCode(email);
   }
 
@@ -221,25 +228,21 @@ export class Device {
 
   /** Says that the phrases in the question are not theirs, and waits until the app has begun anew without them. */
   async partFrom(question: Locator): Promise<void> {
+    await expect(question).toBeVisible();
     await this.loadAnewBy(question.getByRole("button", { name: "No, it is not mine" }));
     await this.atRest();
   }
 
-  /** Taps something that loads the app anew, and waits until it has. */
+  /** Taps something that loads the app anew, and waits until it has. The page that goes carries a mark. */
   async loadAnewBy(button: Locator): Promise<void> {
-    const loaded = this.page.waitForEvent("load");
+    const html = this.page.locator("html");
+    await html.evaluate((element) => element.setAttribute("data-goes", ""));
     await button.click();
-    await loaded;
+    await expect(html).not.toHaveAttribute("data-goes");
     await expect(this.page.locator("html")).toHaveAttribute("data-hydrated", "true");
   }
 
   async #enterCode(email: string): Promise<void> {
-    if (this.#isPhone) await this.page.getByRole("button", { name: /^Sign in/ }).click();
-    await this.enterCodeHere(email);
-  }
-
-  /** Fills in the sign-in that is open. */
-  async enterCodeHere(email: string): Promise<void> {
     const { page } = this;
     await page.getByRole("textbox", { name: "Email" }).fill(email);
     await page.getByRole("button", { name: "Send 6-digit code" }).click();

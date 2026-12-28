@@ -343,8 +343,8 @@ test.each([
   session.write(null);
 
   expect(showsLeftProgress(browser, session)).toBe(true);
-  expect(await left.isAllSent()).toBe(isAllSent);
-  await left.remove();
+  expect(await left.isAllSent(browser.area.prefix())).toBe(isAllSent);
+  await left.remove(browser.area.prefix());
   await close();
 
   expect(loads).toEqual(["/"]);

@@ -42,7 +42,7 @@ test.each([
 });
 
 test("only our own words about a session that is not known end it", async () => {
-  const error = { code: "unauthorized", message: "Sign in to continue." };
+  const error = { code: "session-ended", message: "Sign in to continue." };
   const answer = async () => Response.json({ error }, { status: 401 });
   expect(await asking(answer)).toEqual({ kind: "ended" });
 });

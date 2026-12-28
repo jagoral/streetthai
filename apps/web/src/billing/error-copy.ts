@@ -37,11 +37,13 @@ export function toBillingErrorCopy(caught: unknown, context: BillingErrorContext
     if (caught.code === "service-unavailable" || caught.status === 503) {
       return "StreetThai is temporarily unavailable. Try again in a moment.";
     }
-    if (caught.code === "unauthorized" || caught.status === 401) {
-      return context === "verify-code"
-        ? "That code isn't right or expired. Check the newest email."
-        : "Your session expired. Sign in again to continue.";
+    if (caught.status === 401 && context === "verify-code") {
+      return "That code isn't right or expired. Check the newest email.";
     }
+    if (caught.code === "unauthorized" || caught.code === "session-ended") {
+      return "Your session expired. Sign in again to continue.";
+    }
+    if (caught.status === 401) return "Could not check your account. Try again.";
     if (
       caught.code === "bad-request" ||
       caught.code === "validation" ||

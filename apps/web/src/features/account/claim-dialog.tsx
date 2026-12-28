@@ -75,7 +75,10 @@ const problems: Partial<Record<Step, string>> = {
 
 /** By the number of phrases: none, one, and more. */
 const addedWords = [
-  ["Your account is up to date", "What was learned or changed here now counts in your account."],
+  [
+    "The progress is yours",
+    "What was learned or changed here goes to your account when you have a signal.",
+  ],
   ["The phrase is added", "This phrase now belongs to your account."],
   ["The phrases are added", "These phrases now belong to your account."],
 ] as const;

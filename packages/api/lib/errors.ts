@@ -6,6 +6,7 @@ import { z } from "zod";
  */
 export const apiErrorCodes = [
   "unauthorized",
+  "session-ended",
   "not-found",
   "conflict",
   "validation",
@@ -21,6 +22,7 @@ export type ApiErrorCode = (typeof apiErrorCodes)[number];
  */
 export const apiErrorStatus = {
   unauthorized: 401,
+  "session-ended": 401,
   "not-found": 404,
   conflict: 409,
   validation: 422,
@@ -48,6 +50,14 @@ export const apiErrorBodySchema = z.object({
 });
 
 export type ApiErrorBody = z.infer<typeof apiErrorBodySchema>;
+
+/**
+ * The refusal of a request that brought a session which this server does not know. A device hides the progress of the
+ * account after it, so a request without a session, or one that lost it on the way, never gets this answer.
+ */
+export function sessionEnded(): ApiError {
+  return new ApiError("session-ended", "This session has ended. Sign in to continue.");
+}
 
 /**
  * Optional `issues` for the response body and a `cause` kept server-side only.

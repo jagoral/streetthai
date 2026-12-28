@@ -92,7 +92,7 @@ export async function fakeCheckout(
           status: 401,
           contentType: "application/json",
           body: JSON.stringify({
-            error: { code: "unauthorized", message: "Sign in to continue.", issues: [] },
+            error: { code: "session-ended", message: "Sign in to continue.", issues: [] },
           }),
         });
         return;
@@ -111,7 +111,7 @@ export async function fakeCheckout(
           status: 401,
           contentType: "application/json",
           body: JSON.stringify({
-            error: { code: "unauthorized", message: "Sign in to continue.", issues: [] },
+            error: { code: "session-ended", message: "Sign in to continue.", issues: [] },
           }),
         });
         return;

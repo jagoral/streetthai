@@ -17,6 +17,10 @@ export interface RemoveProgressRowProps {
  */
 export function RemoveProgressRow({ leftProgress, device, className }: RemoveProgressRowProps) {
   const row = useRef<HTMLButtonElement>(null);
+  const account =
+    leftProgress.hint === undefined
+      ? "the account that was signed out here"
+      : `the account ${leftProgress.hint}`;
   const [step, setStep] = useState<Step>("closed");
   const [sent, setSent] = useState<Sent>("unknown");
 
@@ -47,7 +51,7 @@ export function RemoveProgressRow({ leftProgress, device, className }: RemovePro
       >
         <SettingsRowContent
           title={`Remove progress from this ${device}`}
-          detail="From an account that was signed out here"
+          detail={`From ${account}`}
         />
       </button>
       <QuestionSheet
@@ -56,7 +60,7 @@ export function RemoveProgressRow({ leftProgress, device, className }: RemovePro
         title={`Remove progress from this ${device}?`}
         text={
           <>
-            {`The phrases of the account that was signed out here are removed from this ${device}. Its name, country, work and last talk at the drinks stall are removed too, and do not come back. ${sent === "all" ? allComesBack : someComesBack} ${unlessDeleted}`}
+            {`The phrases of ${account} are removed from this ${device}. Its name, country, work and last talk at the drinks stall are removed too, and do not come back. ${sent === "all" ? allComesBack : someComesBack} ${unlessDeleted}`}
             {sent !== "all" && (
               <strong className="mt-3 block font-medium text-foreground">
                 {sent === "some"

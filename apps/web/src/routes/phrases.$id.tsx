@@ -27,7 +27,7 @@ import { usePlaces } from "../features/topics/places.ts";
 import { ByWidth } from "../stage/by-width.tsx";
 import { asTitle } from "../lib/as-title.ts";
 import { pageTitle } from "../lib/page-title.ts";
-import { isReloadOf } from "../lib/reloaded-page.ts";
+import { isReloadOf, leaveLoadedPage } from "../lib/reloaded-page.ts";
 
 export const Route = createFileRoute("/phrases/$id")({
   validateSearch: readListSearch,
@@ -100,6 +100,7 @@ function useRememberPlace(card: TopicPhrase, isInTopic: boolean): (() => void) |
   useEffect(() => {
     if (counts && !isReloadOf(`/phrases/${card.id}`)) places.open(card);
   }, [card, counts, places]);
+  useEffect(() => leaveLoadedPage, [card.id]);
   return counts ? () => places.meet(card) : undefined;
 }
 

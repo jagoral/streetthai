@@ -7,12 +7,20 @@ import { createBrowserSessionStore } from "../src/billing/session-store.ts";
 import { conversationKey } from "../src/features/conversation/conversation-store.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
-import { areaKey, createArea, ownerKey, offeredToKey, removedKey, vouch } from "../src/lib/area.ts";
+import {
+  areaKey,
+  createArea,
+  isVouched,
+  ownerKey,
+  offeredToKey,
+  removedKey,
+  vouch,
+} from "../src/lib/area.ts";
 import { enterArea, leaveArea, type SharedBrowser } from "../src/lib/area-owners.ts";
 import { endAndHide, endedAreas } from "../src/lib/ended-area.ts";
 import { holdPayment, isPaying, PaymentOpenError } from "../src/lib/payment-hold.ts";
 import { holdArea } from "../src/sync/area-hold.ts";
-import { onlyInTurn, recordKey } from "../src/sync/area-record.ts";
+import { AreaLeftError, onlyInTurn, recordKey } from "../src/sync/area-record.ts";
 import { copyPass } from "../src/sync/browser-sync.ts";
 import { createSync } from "../src/sync/create-sync.ts";
 import { ProgressServer } from "./progress-server.ts";
@@ -260,6 +268,28 @@ test("after a session has ended learning goes on, and nothing of it is sent befo
   await tab.sync.start();
   expect(heldBy(server)).toEqual(["hello", "thank-you"]);
   expect(await tab.sync.findUnclaimed()).toBeUndefined();
+});
+
+test("a yes says that it did not work when another tab leaves the area in that moment", async () => {
+  const tab = await learnedAfterTheEnd(new ProgressServer());
+  tab.session.write(annAgain);
+  const question = await tab.sync.findUnclaimed();
+  const isFree = Promise.withResolvers<void>();
+  const isHeld = Promise.withResolvers<void>();
+  const other = navigator.locks.request("streetthai.saved", () => {
+    isHeld.resolve();
+    return isFree.promise;
+  });
+  await isHeld.promise;
+  const answer = question?.yes().then(
+    () => "added",
+    (error: unknown) => error,
+  );
+  await expect.poll(() => isVouched(tab.area.openStorage(), annAgain.token)).toBe(true);
+  localStorage.setItem(areaKey, "area-of-another-tab:");
+  isFree.resolve();
+  expect(await answer).toBeInstanceOf(AreaLeftError);
+  await other;
 });
 
 test("a no keeps what was known, and only what is new stays apart, for whoever learned it", async () => {
@@ -550,7 +580,7 @@ test("the note of a payment outlives a sign-out with the deletion of the area, a
   expect(isNoted(), "after the no").toBe(true);
 
   back.session.write(null);
-  await back.sync.left.remove();
+  await back.sync.left.remove(back.browser.area.prefix());
   await back.close();
   const last = await openTab(server);
   await last.sync.start();
@@ -598,9 +628,9 @@ test("the phrases of an ended session stay on the device also when all were sent
   const guest = await openTab(server);
   await guest.sync.start();
   expect(endedAreas(openAll())).toEqual([""]);
-  expect(await guest.sync.left.isAllSent()).toBe(true);
+  expect(await guest.sync.left.isAllSent("")).toBe(true);
 
-  await guest.sync.left.remove();
+  await guest.sync.left.remove("");
   await guest.sync.start();
   await guest.close();
   const after = await openTab(server);
@@ -611,7 +641,7 @@ test("the phrases of an ended session stay on the device also when all were sent
 
 test("before a removal Settings knows that something hidden was not sent", async () => {
   const guest = await endedWithSomethingUnsent(new ProgressServer());
-  expect(await guest.sync.left.isAllSent()).toBe(false);
+  expect(await guest.sync.left.isAllSent("")).toBe(false);
 });
 
 test.each([

@@ -1,6 +1,10 @@
 import { expect, test } from "vitest";
 import { createHttpBillingApiClient } from "../src/billing/api-client.ts";
-import { createSessionStore, type LearnerSession } from "../src/billing/session-store.ts";
+import {
+  createSessionStore,
+  sessionKey,
+  type LearnerSession,
+} from "../src/billing/session-store.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { areaKey, createArea, endedKey, ownerKey, vouch } from "../src/lib/area.ts";
 import { enterArea, leaveArea, type SharedBrowser } from "../src/lib/area-owners.ts";
@@ -43,7 +47,9 @@ function browserOfAnn() {
 }
 
 const refusal = (body: BodyInit | null, status = 401) => new Response(body, { status });
-const ofOurServer = () => refusal(JSON.stringify({ error: { code: "unauthorized", message: "" } }));
+const inOurWords = (code: string, status = 401) =>
+  refusal(JSON.stringify({ error: { code, message: "" } }), status);
+const ofOurServer = () => inOurWords("session-ended");
 
 /** Each request of the app that can hear of the end of a session. */
 const requests = {
@@ -80,7 +86,7 @@ test.each(Object.entries(requests))(
     const after = load();
     expect(after.session.read()).toBeNull();
     expect(after.opened()).toEqual([]);
-    expect(hiddenAccount(after.browser, after.session)).toBe("a…@example.com");
+    expect(hiddenAccount(after.browser, after.session)).toBe("a…@e….com");
 
     expect(await enterArea(after.browser, after.session, { ...ann, token: "t3" })).toBe(true);
     const back = load();
@@ -94,9 +100,9 @@ const noWordOfOurs: Record<string, Answer> = {
   "a network that wants a login": () => refusal("<html>Sign in to the hotel</html>"),
   "a proxy with an answer of its own": () => refusal(JSON.stringify({ message: "no" })),
   "an empty refusal": () => refusal(null),
-  "another refusal of our server": () =>
-    refusal(JSON.stringify({ error: { code: "unauthorized", message: "" } }), 403),
-  "a fault of our server": () => refusal(JSON.stringify({ error: { code: "internal" } }), 500),
+  "a request that lost its session on the way": () => inOurWords("unauthorized"),
+  "another refusal of our server": () => inOurWords("session-ended", 403),
+  "a fault of our server": () => inOurWords("internal", 500),
   "no signal": () => {
     throw new TypeError("Failed to fetch");
   },
@@ -151,7 +157,7 @@ test("while a payment is open the phrases stay, and the next look hides them", a
   const { local, loads, load } = browserOfAnn();
   const { browser, session } = load();
   session.write(null);
-  local.set(endedKey, "a…@example.com");
+  local.set(endedKey, "a…@e….com");
   await followEnd(browser, session, async () => true);
   expect(loads).toEqual([]);
   expect(load().opened()).toEqual(["hello"]);
@@ -163,7 +169,7 @@ test("while a payment is open the phrases stay, and the next look hides them", a
 
 test("a mark that an older version left beside a new sign-in goes, and hides nothing", async () => {
   const { local, loads, load } = browserOfAnn();
-  local.set(endedKey, "a…@example.com");
+  local.set(endedKey, "a…@e….com");
   const { browser, session } = load();
   await followEnd(browser, session, async () => false);
   expect([local.has(endedKey), local.has(areaKey), loads]).toEqual([false, false, []]);
@@ -193,4 +199,47 @@ test("a session that began meanwhile stays, with everything in sight", async () 
   const { browser, session, opened } = load();
   await endAndHide(browser, session, "an older token");
   expect([session.read(), opened(), loads]).toEqual([ann, ["hello"], []]);
+});
+
+test.each([
+  ["Tom@Gmail.com", "t…@gmail.com"],
+  ["ann@smith-family.co.uk", "a…@s….uk"],
+  ["ann@localhost", "a…@localhost"],
+])("the hint of %s is %s, without the name of a domain that may be theirs", async (email, hint) => {
+  const { load } = browserOfAnn();
+  const { browser, session } = load();
+  session.write({ ...ann, email });
+  await endAndHide(browser, session, ann.token);
+  const next = load();
+  expect(hiddenAccount(next.browser, next.session)).toBe(hint);
+});
+
+test("a sign-out during which the session has ended leaves an empty app, and no question", async () => {
+  const { load } = browserOfAnn();
+  const { browser, session, opened } = load();
+  await endAndHide(browser, session, ann.token);
+  await leaveArea(browser, ann, async () => false);
+  const next = load();
+  expect(next.opened()).toEqual([]);
+  expect(hiddenAccount(next.browser, next.session)).toBeUndefined();
+  expect(endedAreas(browser.openAll())).toEqual([]);
+  await enterArea(next.browser, next.session, { ...ann, token: "t3" });
+  expect(load().opened()).toEqual(opened());
+});
+
+test("a sign-out signs out also when a no in another tab has just moved the session, and gives nobody's area no owner", async () => {
+  const { local, load } = browserOfAnn();
+  const { browser, session } = load();
+  local.delete(ownerKey);
+  local.delete(sessionKey);
+  const moved = "area-moved:";
+  local.set(areaKey, moved);
+  local.set(moved + ownerKey, ann.learnerId);
+  local.set(moved + sessionKey, JSON.stringify(ann));
+  await leaveArea(browser, ann, async () => false);
+  const next = load();
+  expect(next.browser.area.prefix()).not.toBe(moved);
+  expect([session.read(), next.session.read()]).toEqual([null, null]);
+  expect([local.has(ownerKey), local.has(moved + sessionKey)]).toEqual([false, false]);
+  expect(local.get(moved + ownerKey)).toBe(ann.learnerId);
 });

@@ -127,11 +127,12 @@ test.each([
   },
 );
 
+const refusesToWrite = () => Promise.reject(new Error("the storage is full"));
+
 test("a sign-out that the browser refuses to write says that they are still signed in", async () => {
-  const refuses = async () => {
-    throw new Error("the storage is full");
-  };
-  const { loaded, session } = await openAccount([390, 844], true, { inTurn: refuses });
+  const { loaded, session } = await openAccount([390, 844], true, {
+    inTurn: refusesToWrite,
+  });
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect
     .element(page.getByRole("alert"))

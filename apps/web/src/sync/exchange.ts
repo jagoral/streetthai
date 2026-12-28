@@ -26,6 +26,8 @@ export interface ExchangeWish {
   readonly onlyIfWaiting?: boolean;
   /** Waits until another tab has finished, and does not leave it to that tab. */
   readonly afterOthers?: boolean;
+  /** The last one before a sign-out. When the session has ended, the sign-out does what follows, and nobody is asked. */
+  readonly isGoodbye?: boolean;
 }
 
 export type ExchangeResult =
@@ -54,7 +56,11 @@ export function createExchange(
 
   const isAreaOf = (learnerId: string) => area.openStorage().getItem(ownerKey) === learnerId;
 
-  async function exchange({ isWhole, onlyIfWaiting }: ExchangeWish): Promise<ExchangeResult> {
+  async function exchange({
+    isWhole,
+    onlyIfWaiting,
+    isGoodbye,
+  }: ExchangeWish): Promise<ExchangeResult> {
     let left = Infinity;
     for (let count = 0; count < mostRequests; count += 1) {
       const signedIn = session.read();
@@ -67,7 +73,7 @@ export function createExchange(
         return count === 0 ? "nothing" : "done";
       const request = isWhole === true && count === 0 ? { ...noted, since: null } : noted;
       const reply = await ask(signedIn.token, request);
-      if (reply.kind === "ended") await endSession(signedIn.token);
+      if (reply.kind === "ended" && isGoodbye !== true) await endSession(signedIn.token);
       if (reply.kind !== "answer") return reply.kind;
       const after = await record.receive(request, reply.answer, isStillHere);
       onNews();

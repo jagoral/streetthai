@@ -22,7 +22,7 @@ import { signInRowDetail } from "../account/sign-in-copy.ts";
 import { SignInSteps } from "../account/sign-in-sheet.tsx";
 import type { SignIn } from "../account/use-sign-in.ts";
 import { useLearner } from "../learner/use-learner-voice.ts";
-import type { RemovableProgress } from "./left-progress.ts";
+import type { RemovableOffer } from "./left-progress.ts";
 import type { UnclaimedOffer } from "./unclaimed-rows.tsx";
 import { PoliteWordRow } from "./polite-word-sheet.tsx";
 import { ThemeChoice } from "./theme-choice.tsx";
@@ -45,7 +45,7 @@ export interface SettingsViewProps {
   readonly signIn: SignIn;
   readonly isSignInOpen: boolean;
   readonly onSignInOpenChange: (open: boolean) => void;
-  readonly leftProgress?: RemovableProgress | undefined;
+  readonly leftProgress?: RemovableOffer | undefined;
   readonly unclaimed?: UnclaimedOffer | undefined;
 }
 
@@ -110,13 +110,14 @@ function SettingsRows({
             />
           )}
         </li>
-        {session === null && leftProgress?.isThere() === true && (
-          <li>
-            <Suspense fallback={<div className="min-h-14" />}>
-              <RemoveProgressRow leftProgress={leftProgress} device="phone" />
-            </Suspense>
-          </li>
-        )}
+        {session === null &&
+          leftProgress?.toRemove().map((one) => (
+            <li key={one.id}>
+              <Suspense fallback={<div className="min-h-14" />}>
+                <RemoveProgressRow leftProgress={one} device="phone" />
+              </Suspense>
+            </li>
+          ))}
         {session !== null && unclaimed !== undefined && (
           <li>
             <Suspense fallback={null}>

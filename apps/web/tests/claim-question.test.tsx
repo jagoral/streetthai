@@ -109,11 +109,13 @@ test("a no while a payment is open in another tab says what to do first", async 
 test("a yes to progress without phrases speaks of no phrases", async () => {
   const host = await openWithout();
   await button("Yes, it was me").click();
+  await expect.element(page.getByRole("dialog", { name: "The progress is yours" })).toBeVisible();
   await expect
-    .element(page.getByRole("dialog", { name: "Your account is up to date" }))
-    .toBeVisible();
-  await expect
-    .element(page.getByText("What was learned or changed here now counts in your account."))
+    .element(
+      page.getByText(
+        "What was learned or changed here goes to your account when you have a signal.",
+      ),
+    )
     .toBeVisible();
   expect(host).toEqual(["yes"]);
 });

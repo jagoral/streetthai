@@ -164,6 +164,8 @@ test.each([
 );
 
 test("a very long address fits", async () => {
-  await open([320, 640], undefined, `t…@${"very-long-name-of-a-company".repeat(4)}.example`);
+  const long = `t…@${"very-long-name-of-a-company".repeat(4)}.example`;
+  await open([320, 640], undefined, long);
+  expect(question.element().textContent).toContain(long);
   expectNoHorizontalOverflow(question.element());
 });

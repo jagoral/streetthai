@@ -15,7 +15,7 @@ useSettingsPage("streetthai-remove-progress");
 const phone: PageSize = [390, 844];
 
 interface Left {
-  readonly isThere?: boolean;
+  readonly hints?: readonly (string | undefined)[];
   readonly isAllSent?: () => Promise<boolean>;
   readonly remove?: () => Promise<void>;
 }
@@ -23,9 +23,15 @@ interface Left {
 async function openSettings([width, height]: PageSize, left: Left = {}) {
   await page.viewport(width, height);
   const removals: string[] = [];
-  const { isThere = true, isAllSent = async () => true } = left;
-  const remove = left.remove ?? (async () => void removals.push("removed"));
-  await mountSettings({ leftProgress: { isThere: () => isThere, isAllSent, remove } });
+  const { hints = [undefined], isAllSent = async () => true } = left;
+  const toRemove = () =>
+    hints.map((hint, index) => ({
+      id: String(index),
+      hint,
+      isAllSent,
+      remove: left.remove ?? (async () => void removals.push(hint ?? "removed")),
+    }));
+  await mountSettings({ leftProgress: { toRemove } });
   await expect.element(page.getByRole("heading", { name: "Settings", level: 1 })).toBeVisible();
   return { removals, row: page.getByRole("button", { name: /^Remove progress from this/ }) };
 }
@@ -113,9 +119,25 @@ test.each([
   ["a phone", phone],
   ["a laptop", [1280, 800]],
 ] as const)("somebody without an account sees no such row on %s", async (_, size) => {
-  const { row } = await openSettings(size, { isThere: false });
+  const { row } = await openSettings(size, { hints: [] });
   await expect.element(page.getByText("Sign in").first()).toBeVisible();
   await expect.element(row).not.toBeInTheDocument();
+});
+
+test.each([
+  ["a phone", phone, "phone"],
+  ["a laptop", [1280, 800], "device"],
+] as const)("two accounts have a row each on %s, and one goes alone", async (_, size, device) => {
+  const { removals, row } = await openSettings(size, { hints: ["a…@gmail.com", "b…@s….com"] });
+  await expect.poll(() => row.elements().length).toBe(2);
+  await row.filter({ hasText: "From the account b…@s….com" }).click();
+  const question = page.getByRole("dialog");
+  await expect.element(question).toBeVisible();
+  expect(question.element().textContent).toContain(
+    `The phrases of the account b…@s….com are removed from this ${device}.`,
+  );
+  await question.getByRole("button", { name: "Remove the progress" }).click();
+  await expect.poll(() => removals).toEqual(["b…@s….com"]);
 });
 
 test("a removal while a payment is open in another tab says what to do first", async () => {

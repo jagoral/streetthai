@@ -183,8 +183,12 @@ describe("toBillingErrorCopy", () => {
       toBillingErrorCopy(new BillingApiError("unauthorized", 401, rawSecret), "verify-code"),
     ).toBe("That code isn't right or expired. Check the newest email.");
     expect(
-      toBillingErrorCopy(new BillingApiError("unauthorized", 401, rawSecret), "checkout"),
+      toBillingErrorCopy(new BillingApiError("session-ended", 401, rawSecret), "checkout"),
     ).toBe("Your session expired. Sign in again to continue.");
+    expect(
+      toBillingErrorCopy(new BillingApiError("http-error", 401, rawSecret), "checkout"),
+      "a hotel network",
+    ).toBe("Could not check your account. Try again.");
     expect(
       toBillingErrorCopy(new BillingApiError("bad-request", 400, rawSecret), "verify-code"),
     ).toBe("That code isn't right. Check the newest email.");

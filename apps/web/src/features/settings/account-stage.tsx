@@ -16,7 +16,7 @@ import {
 } from "../account/sign-in-parts.tsx";
 import type { SignIn } from "../account/use-sign-in.ts";
 import { useSignOut } from "./account-screen.tsx";
-import type { RemovableProgress } from "./left-progress.ts";
+import type { RemovableOffer } from "./left-progress.ts";
 import type { UnclaimedOffer } from "./unclaimed-rows.tsx";
 import { SettingsDesktop, type SettingsListProps } from "./settings-desktop.tsx";
 import {
@@ -32,7 +32,7 @@ import {
 export interface AccountStageProps extends SettingsListProps {
   /** Signing in, on the same place while nobody is signed in. Without it the page goes to Settings. */
   signIn?: SignIn;
-  leftProgress?: RemovableProgress | undefined;
+  leftProgress?: RemovableOffer | undefined;
   unclaimed?: UnclaimedOffer | undefined;
   /** Whether this device cannot read the saved phrases, so that nothing reaches the account. */
   cannotReadSaved?: boolean;
@@ -93,17 +93,18 @@ function Account({
   }
   if (leaving.isLoadingAnew) return null;
   if (signIn === undefined) return <Navigate to="/settings" replace />;
+  const toRemove = leftProgress?.toRemove() ?? [];
   return (
     <>
       <SigningIn title={title} signIn={signIn} />
-      {leftProgress?.isThere() === true && (
-        <Suspense fallback={null}>
-          <RemoveProgressRow
-            leftProgress={leftProgress}
-            device="device"
-            className="mt-9 -ml-3 max-w-190"
-          />
-        </Suspense>
+      {toRemove.length > 0 && (
+        <div className="mt-9 -ml-3 max-w-190">
+          <Suspense fallback={null}>
+            {toRemove.map((one) => (
+              <RemoveProgressRow key={one.id} leftProgress={one} device="device" />
+            ))}
+          </Suspense>
+        </div>
       )}
     </>
   );

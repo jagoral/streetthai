@@ -1,5 +1,5 @@
 import type { NoteLast, SessionStore } from "../billing/session-store.ts";
-import type { LeftProgress } from "../features/settings/left-progress.ts";
+import type { LeftProgress, RemovableProgress } from "../features/settings/left-progress.ts";
 import type { UnclaimedOffer } from "../features/settings/unclaimed-rows.tsx";
 import { endedKey, leaveToOwner } from "../lib/area.ts";
 import { endAndHide, endedAreas, followEnd, hiddenAccount, startEmpty } from "../lib/ended-area.ts";
@@ -63,11 +63,23 @@ export function createLazySync(
     );
   };
 
-  function isAnythingHidden(): boolean {
+  const removable = (prefix: string, hint: string | null): RemovableProgress => ({
+    id: prefix,
+    hint: hint ?? undefined,
+    isAllSent: async () => (await sync()).left.isAllSent(prefix),
+    remove: async () => (await sync()).left.remove(prefix),
+  });
+
+  function toRemove(): readonly RemovableProgress[] {
     try {
-      return session.read() === null && endedAreas(browser.openAll()).length > 0;
+      if (session.read() !== null) return [];
+      const all = browser.openAll();
+      const here = browser.area.prefix();
+      return [...(isThere() ? [here] : []), ...endedAreas(all)].map((prefix) =>
+        removable(prefix, all.getItem(prefix + endedKey)),
+      );
     } catch {
-      return false;
+      return [];
     }
   }
 
@@ -129,9 +141,7 @@ export function createLazySync(
     },
     loadAnew,
     left: {
-      isThere: () => isThere() || isAnythingHidden(),
-      isAllSent: async () => (await sync()).left.isAllSent(),
-      remove: async () => (await sync()).left.remove(),
+      toRemove,
       leave: async () => (await sync()).left.leave(),
       hidden,
       startEmpty: () => startEmpty(browser.openAll()),
