@@ -291,13 +291,17 @@ export function OrderSlip({
       {!isPhone && memory !== undefined && canPlay && (
         <div
           className={cn(
-            "flex",
+            "pointer-events-none relative z-10 flex",
             isFull
               ? "max-[1199px]:-mb-1 [[data-slot=order-lines]+&]:-mt-2.5 min-[1200px]:[[data-slot=order-lines]+&]:-mt-5"
               : "pt-1",
           )}
         >
-          <FromMemoryLink memory={memory} onPress={() => setIsLonger(false)} className="min-h-6" />
+          <FromMemoryLink
+            memory={memory}
+            onPress={() => setIsLonger(false)}
+            className="pointer-events-auto min-h-6"
+          />
         </div>
       )}
     </section>

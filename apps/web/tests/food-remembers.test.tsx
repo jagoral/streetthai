@@ -391,6 +391,68 @@ test.each([
   },
 );
 
+test.each([
+  [1280, 720],
+  [1440, 900],
+])(
+  "at %i x %i nothing lies over Say it from memory, on any dish with any number of wishes",
+  async (width, height) => {
+    await page.viewport(width, height);
+    const { dishes } = await todaysCatalog.loadLists();
+    const { router } = await mountApp("/food", { content });
+    const link = page.getByRole("button", { name: "Say it from memory" });
+    const covered: string[] = [];
+    let states = 0;
+    for (const { slug, name } of dishes) {
+      await router.navigate({ to: "/food/$slug", params: { slug } });
+      await expect.element(page.getByRole("heading", { name, level: 1 })).toBeVisible();
+      const wishes = document.querySelectorAll<HTMLElement>(
+        '[aria-label="Change your order"] button',
+      );
+      for (let count = 0; count <= wishes.length; count += 1) {
+        if (count > 0) wishes[count - 1]?.click();
+        await expect
+          .poll(() => document.querySelectorAll('[data-slot="order-line"]').length)
+          .toBeGreaterThan(0);
+        await settle(page.getByRole("main").element());
+        const element = link.element();
+        element.scrollIntoView({ block: "nearest" });
+        const box = element.getBoundingClientRect();
+        for (const part of [0.03, 0.5, 0.97]) {
+          const hit = document.elementFromPoint(
+            box.left + box.width * part,
+            box.top + box.height / 2,
+          );
+          if (hit !== element) covered.push(`${slug}, ${count} wishes, at ${part}`);
+        }
+        states += 1;
+      }
+    }
+    expect(states).toBeGreaterThan(60);
+    expect(covered).toEqual([]);
+  },
+);
+
+test.each([
+  [1280, 720],
+  [1440, 900],
+])(
+  "at %i x %i a click on either end or the middle of the link hides the words",
+  async (width, height) => {
+    await page.viewport(width, height);
+    await openDish("Pad Thai");
+    for (const name of ["Don't add sugar", "Less oil"]) await wish(name).click();
+    await settle(page.getByRole("main").element());
+    for (const part of [0.03, 0.5, 0.97]) {
+      const link = page.getByRole("button", { name: "Say it from memory" });
+      const box = link.element().getBoundingClientRect();
+      await link.click({ position: { x: box.width * part, y: box.height / 2 } });
+      await page.getByRole("button", { name: "Show the words" }).click();
+      await expect.element(link).toBeVisible();
+    }
+  },
+);
+
 test("a wish that would sound like a diet is not offered for every dish", async () => {
   await openDish("Pad Thai");
   await wish("Don't add sugar").click();
