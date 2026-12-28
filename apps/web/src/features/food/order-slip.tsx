@@ -1,4 +1,4 @@
-import type { Dish, OrderChange, ShortOrder, Voice } from "@streetthai/content";
+import type { OrderChange, ShortOrder, Voice } from "@streetthai/content";
 import { useEffect, useRef, useState, type Ref } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
@@ -13,16 +13,17 @@ import { StageSlower } from "../../stage/stage-controls.tsx";
 import { keepFocus } from "../../stage/stage-keys.ts";
 import { useStageWindow, type StageWindow } from "../../stage/stage-window.ts";
 import type { WordsBox } from "../../stage/stage-words.tsx";
-import { everywhereWishes, type FoodMemoryStore } from "./food-memory.ts";
-import { InEveryDishToo, NotInThisOrder, useHowItStays } from "./in-every-dish.tsx";
+import type { FoodMemoryStore } from "./food-memory.ts";
+import { useHowItStays } from "./how-it-stays.ts";
 import { MeatChoice } from "./meat-choice.tsx";
 import { OrderWords } from "./order-words.tsx";
+import { QuietWords } from "./quiet-words.tsx";
 import type { DishOrder } from "./use-dish-order.ts";
 import { useLineInSight } from "./use-line-in-sight.ts";
 import type { OrderSound } from "./use-order-sound.ts";
 
 export interface OrderSlipProps {
-  readonly dish: Dish;
+  readonly slug: string;
   readonly said: DishOrder;
   readonly sound: OrderSound;
   readonly voice: Voice;
@@ -30,10 +31,7 @@ export interface OrderSlipProps {
   readonly playbackRate: number;
   readonly slower: SlowerStore;
   readonly motion: RideMotion | undefined;
-  /**
-   * Where Food keeps orders. With it, the slip ends with the wishes for every dish that are not in this order. On a
-   * phone each line that can be asked for in every dish has a tick box too.
-   */
+  /** Where Food keeps orders. With it, the head of the slip says that this one stays. */
   readonly food?: FoodMemoryStore;
   readonly isPhone?: boolean;
   /** Opens the pages on which somebody learns to say it. Without it the button stands elsewhere. */
@@ -43,15 +41,15 @@ export interface OrderSlipProps {
 }
 
 /**
- * The order as a slip of paper: the dish large, and under it every change that was added, with its strokes and
- * meanings. Nothing on it ever leaves its place, so that somebody can read all of it while it sounds. Play says
+ * The order as a slip of paper: the dish large, with its strokes and meanings, and under it every change that was added,
+ * as its words alone. Nothing on it ever leaves its place, so that somebody can read all of it while it sounds. Play says
  * the whole order and the ball goes from line to line. It fades at the end of a line, because a flight back to Play
  * would take it over the letters. The name of a line says that line, and a word itself. The
  * word for the meat opens what else the dish can be ordered with. A plain omelette has no such word, so there its
  * name stands under the line and opens the same list.
  */
 export function OrderSlip({
-  dish,
+  slug,
   said,
   sound,
   voice,
@@ -64,7 +62,6 @@ export function OrderSlip({
   onLearn,
   learn,
 }: OrderSlipProps) {
-  const { slug } = dish;
   const window = useStageWindow();
   const { order, lines, chosen, choices, choice, choose } = said;
   const current = lines[sound.at] ?? order;
@@ -87,11 +84,9 @@ export function OrderSlip({
   }, [count, isPhone, lines.length]);
   useLineInSight({ list, at, isSounding: isPhone && play.status === "playing" });
   const canPlay = order.clip !== undefined;
-  const { large, extra } = isPhone ? phoneWords : largestWords(window);
+  const large = largestWord(window);
   const isTwoRows = isPhone && !said.hasShortOrder;
   const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
-  const everyDishWish = (index: number) =>
-    everywhereWishes.filter((id) => id === chosen[index - 1]?.id);
   const meats = (box: WordsBox | undefined) =>
     choice && (
       <MeatChoice
@@ -226,31 +221,27 @@ export function OrderSlip({
                   isPhone={isPhone}
                   onPress={() => sound.sayOnce(index)}
                 />
-                {isPhone &&
-                  food !== undefined &&
-                  everyDishWish(index).map((id) => (
-                    <InEveryDishToo key={id} slug={slug} id={id} store={food} />
-                  ))}
               </div>
-              <OrderWords
-                sentence={line}
-                isOneRow={index > 0 || !isTwoRows}
-                largest={index > 0 ? extra : isTwoRows ? phoneWords.inTwoRows : large}
-                ride={at === index && canPlay ? ride : undefined}
-                over={
-                  index === 0 && choice?.choice ? { ...choice.choice, render: meats } : undefined
-                }
-                onPart={(part) => {
-                  sound.stop();
-                  if (line.clip !== undefined) audio.playPart(line.clip.url, part);
-                }}
-              />
+              {index > 0 ? (
+                <QuietWords sentence={line} />
+              ) : (
+                <OrderWords
+                  sentence={line}
+                  isOneRow={!isTwoRows}
+                  largest={isTwoRows ? phoneWords.inTwoRows : isPhone ? phoneWords.large : large}
+                  ride={at === 0 && canPlay ? ride : undefined}
+                  over={choice?.choice && { ...choice.choice, render: meats }}
+                  onPart={(part) => {
+                    sound.stop();
+                    if (line.clip !== undefined) audio.playPart(line.clip.url, part);
+                  }}
+                />
+              )}
             </div>
-            <ChangeNote slug={slug} change={chosen[index - 1]} />
+            {!isPhone && <ChangeNote slug={slug} change={chosen[index - 1]} />}
           </li>
         ))}
       </ol>
-      {food !== undefined && <NotInThisOrder key={slug} dish={dish} said={said} store={food} />}
     </section>
   );
 }
@@ -328,16 +319,11 @@ function LineName({ says, canPlay, isPhone, onPress }: LineNameProps) {
   );
 }
 
-interface LargestWords {
-  readonly large: number;
-  readonly extra: number;
-}
+/** The largest words of a dish on a phone, in frame px, in one row and over how many. */
+const phoneWords = { large: 36, inTwoRows: 32 } as const;
 
-/** The largest words on a phone, in frame px: the dish, a change, and a dish that stands over how many. */
-const phoneWords = { large: 36, extra: 25, inTwoRows: 32 } as const;
-
-/** The largest words on a desktop, so that a dish with two changes stands in the window without a scroll. */
-function largestWords({ width, height }: StageWindow): LargestWords {
-  if (width >= 1800 && height >= 900) return { large: 84, extra: 44 };
-  return height > 800 ? { large: 60, extra: 26 } : { large: 48, extra: 22 };
+/** The largest words of a dish on a desktop, so that an order with several changes stands in the window without a scroll. */
+function largestWord({ width, height }: StageWindow): number {
+  if (width >= 1800 && height >= 900) return 84;
+  return height > 800 ? 60 : 48;
 }

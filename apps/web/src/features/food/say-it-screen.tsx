@@ -29,7 +29,7 @@ export interface SayItScreenProps {
   readonly vendorStep: string;
 }
 
-/** Learning to say an order on a phone, a screen over the page of the dish. It ends at Show the vendor. */
+/** Learning to say an order on a phone, a screen over the page of the dish. It ends when the Learner can order, and offers Show the vendor only beside that. */
 export function SayItScreen({
   dish,
   said,
@@ -77,13 +77,15 @@ export function SayItScreen({
           audio={audio}
           slower={slower}
           playbackRate={playbackRate}
-          atTheEnd={
+          onDone={onClose}
+          vendor={
             <ShowTheVendor
               said={said}
               voice={voice}
               playback={forVendor}
               onOpen={sayIt.playback.stop}
               step={vendorStep}
+              look="link"
             />
           }
         />

@@ -35,6 +35,8 @@ export interface SayIt {
   /** Whether the whole order is said from its English alone, the last thing to learn. Before that its strokes and meanings help. */
   readonly isEnglishOnly: boolean;
   readonly onlyEnglish: () => void;
+  /** Whether the Learner said everything from memory and heard it again, so that they can order. */
+  readonly isReady: boolean;
   readonly goOn: () => void;
 }
 
@@ -107,6 +109,7 @@ export function useSayIt({
     isWhole,
     step,
     isEnglishOnly,
+    isReady: step === "compare" && (isWhole ? isEnglishOnly : lines.length === 1),
     canTry: step === "listen" && isHeard,
     isHidden: step === "try" && playback.status !== "playing",
     playback,

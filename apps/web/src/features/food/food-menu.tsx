@@ -19,13 +19,8 @@ import { useIsDesktop } from "../../stage/stage-window.ts";
 import { dishListName } from "./dish-list-name.ts";
 import { dishGroups, inMenuOrder, type DishGroup } from "./dish-groups.ts";
 import { DishPlate, isWithoutPicture } from "./dish-plate.tsx";
-import {
-  inWords,
-  orderInWords,
-  plateIn,
-  useFoodMemory,
-  type FoodMemoryStore,
-} from "./food-memory.ts";
+import { EveryDishWishes } from "./every-dish-wishes.tsx";
+import { orderInWords, plateIn, useFoodMemory, type FoodMemoryStore } from "./food-memory.ts";
 import type { OrderedPlate } from "./use-dish-order.ts";
 import { LivingPlate } from "./living-plate.tsx";
 import { livingPlateFiles } from "./pictures/files.ts";
@@ -124,17 +119,9 @@ export function FoodMenu({ dishes, memory, food }: FoodMenuProps) {
           </h1>
         </div>
         {dishes.length > 0 && (
-          <p
-            data-settled={settled}
-            className={cn(
-              "pb-2 text-ui-lead text-pretty lg:pt-1 lg:pb-0 lg:text-ui-lead-lg grand:text-[1.4375rem] grand:leading-7.75",
-              hiddenForFood,
-            )}
-          >
-            {kept.everywhere.length > 0
-              ? `Where it fits, you ask for: ${inWords(kept.everywhere)}. To change it, open a dish that has it.`
-              : "Open a dish to learn how to order it in Thai."}
-          </p>
+          <div data-settled={settled} className={hiddenForFood}>
+            <EveryDishWishes store={food} />
+          </div>
         )}
       </header>
       {dishes.length === 0 ? (

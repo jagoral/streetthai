@@ -12,7 +12,7 @@ import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
-import { Added, AddToOrder } from "./add-to-order.tsx";
+import { AddToOrder } from "./add-to-order.tsx";
 import { changeNote } from "./change-note.ts";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import type { FoodMemoryStore } from "./food-memory.ts";
@@ -28,7 +28,6 @@ import { canLearn, clipsOf, useDishOrder } from "./use-dish-order.ts";
 import { useOrderSound } from "./use-order-sound.ts";
 import { useSaying } from "./use-saying.ts";
 import { useSpokenLines } from "./use-spoken-lines.ts";
-import { useWishNews } from "./use-wish-news.ts";
 
 export interface DishScreenProps {
   dish: Dish;
@@ -83,9 +82,8 @@ export function DishScreen({
     playbackRate,
     onHeard: sound.heardAll,
   });
-  const news = useWishNews(food, slug);
   const newest = sound.unheard.at(-1);
-  const newWish = newest === undefined ? undefined : chosen[newest - 1];
+  const notes = chosen.flatMap(({ id }) => changeNote(slug, id) ?? []);
   const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
   const settled = useHydrated();
   const saying = useSaying();
@@ -144,18 +142,10 @@ export function DishScreen({
             <div className="min-w-0 flex-1 @max-[15rem]:order-last @max-[15rem]:basis-full @max-[15rem]:px-2.5">
               <h1
                 tabIndex={-1}
-                className={cn(
-                  "text-[1.5rem] leading-7 font-medium tracking-[-0.02em] text-balance wrap-anywhere outline-none transition-[translate] duration-200 ease-settle compact:text-[1.375rem] short:text-[1.25rem] motion-reduce:transition-none",
-                  chosen.length === 0 && said.isUsual && "@min-[15rem]:translate-y-2.5",
-                )}
+                className="text-[1.5rem] leading-7 font-medium tracking-[-0.02em] text-balance wrap-anywhere outline-none compact:text-[1.375rem] short:text-[1.25rem]"
               >
                 {said.name}
               </h1>
-              <Added
-                meat={said.otherMeat}
-                chosen={chosen}
-                className="min-h-lh text-ui-md leading-5 font-medium tracking-[-0.01em] max-[389px]:text-ui-sm max-[389px]:leading-5 compact:text-ui-sm compact:leading-5"
-              />
             </div>
           </div>
           <LivingPlate dish={dish} {...said.plateOf(slug)} className="dish-plate-phone" />
@@ -175,17 +165,7 @@ export function DishScreen({
       footer={
         <div className="relative mx-auto flex max-w-[390px] gap-2 px-2">
           <div className="absolute inset-x-0 bottom-full z-10">
-            <p
-              aria-live="polite"
-              className="relative bg-background text-center text-ui-md leading-5 text-muted-foreground not-empty:before:absolute not-empty:before:inset-x-0 not-empty:before:bottom-full not-empty:before:h-4 not-empty:before:bg-linear-to-t not-empty:before:from-background not-empty:before:to-transparent"
-            >
-              {news}
-            </p>
-            <NewLineBelow
-              place={newest}
-              says={newest === undefined ? undefined : says[newest]}
-              note={newWish && changeNote(slug, newWish.id)}
-            />
+            <NewLineBelow place={newest} says={newest === undefined ? undefined : says[newest]} />
           </div>
           {canLearn(said) && (
             <button
@@ -206,7 +186,7 @@ export function DishScreen({
             voice={voice}
             playback={spoken}
             onOpen={sound.stop}
-            isQuiet={canLearn(said)}
+            look={canLearn(said) ? "quiet" : "main"}
           />
         </div>
       }
@@ -218,11 +198,22 @@ export function DishScreen({
           hiddenForFood,
         )}
       >
+        <div role="status">
+          {notes.map((one) => (
+            <p
+              key={one}
+              data-slot="change-note"
+              className="added-word -mx-2 mb-3 rounded-2xl bg-card px-3.5 py-2.5 text-ui-md text-pretty text-card-foreground max-[359px]:mb-2 max-[359px]:py-2"
+            >
+              {one}
+            </p>
+          ))}
+        </div>
         <p data-slot="dish-description" className="pb-3 text-ui-md text-pretty">
           {said.description}
         </p>
         <OrderSlip
-          dish={dish}
+          slug={slug}
           said={said}
           sound={sound}
           voice={voice}

@@ -3,13 +3,12 @@ import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { SlowerStore } from "../../audio/slower-store.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
-import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { NotEverything } from "./not-everything.tsx";
 import { SayItTabs } from "./say-it-tabs.tsx";
-import { SayItKeys, sayItNames, SayItWords, wayOnClassName } from "./say-it.tsx";
+import { SayItKeys, sayItNames, SayItWords } from "./say-it.tsx";
 import type { DishOrder } from "./use-dish-order.ts";
 import { useSayIt } from "./use-say-it.ts";
 
@@ -70,15 +69,7 @@ export function SayItStage({
               audio={audio}
               slower={slower}
               playbackRate={playbackRate}
-              atTheEnd={
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className={cn(wayOnClassName, "bg-primary text-primary-foreground")}
-                >
-                  Done
-                </button>
-              }
+              onDone={onClose}
             />
           </div>
         </div>

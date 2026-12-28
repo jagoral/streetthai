@@ -1,4 +1,4 @@
-import type { Dish, OrderChange, OrderChangeId, ShortOrders, Voice } from "@streetthai/content";
+import type { Dish, OrderChange, ShortOrders, Voice } from "@streetthai/content";
 import { Link, linkOptions, useHydrated, useNavigate } from "@tanstack/react-router";
 import { cn } from "../../lib/utils.ts";
 import { hiddenUnderHeadForFood } from "../../components/device-marks.tsx";
@@ -26,14 +26,14 @@ import type { StageMemory } from "../../stage/stage-memory.ts";
 import { ThaiWindow } from "../../stage/thai-window.tsx";
 import { livingPlateFiles } from "./pictures/files.ts";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
-import { Added, AddToOrder } from "./add-to-order.tsx";
+import { AddToOrder } from "./add-to-order.tsx";
 import { dishGroups, inMenuOrder, kindTitles } from "./dish-groups.ts";
 import { dishListName } from "./dish-list-name.ts";
 import { DishPlate } from "./dish-plate.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import { notEverything } from "./dish-words.ts";
 import type { FoodMemoryStore } from "./food-memory.ts";
-import { InEveryDish } from "./in-every-dish.tsx";
+import { useHowItStays } from "./how-it-stays.ts";
 import { NotEverything } from "./not-everything.tsx";
 import { LivingPlate } from "./living-plate.tsx";
 import { OrderSlip } from "./order-slip.tsx";
@@ -84,7 +84,7 @@ export function DishDesktop({
 }: DishDesktopProps) {
   const said = useDishOrder({ dish, changes, short }, voice, food);
   const settled = useHydrated();
-  const [pressed, setPressed] = useState<PressedWish>();
+  const stays = useHowItStays(said, food, dish.slug);
   const sound = useRef<OrderSound>(null);
   const back = dishWayBack(search);
   const saying = useSaying();
@@ -169,23 +169,15 @@ export function DishDesktop({
             changes={said.changes}
             chosen={said.chosen}
             onToggle={(change) => {
-              const isOnSlipNow =
-                said.chosen.includes(change) && food.get().everywhere.includes(change.id);
-              setPressed(isOnSlipNow ? undefined : { slug, id: change.id });
               said.toggle(change.id);
               sound.current?.stop();
             }}
           />
-          <InEveryDish
-            key={slug}
-            dish={dish}
-            said={said}
-            store={food}
-            pressed={pressed?.slug === slug ? pressed.id : undefined}
-            onPress={(id) =>
-              setPressed(said.chosen.some((change) => change.id === id) ? { slug, id } : undefined)
-            }
-          />
+          {said.changes.length > 0 && (
+            <p className="min-h-[calc(0.5rem+1lh)] pt-2 text-center text-ui-md text-[#112d4e]">
+              {stays}
+            </p>
+          )}
         </div>
         <SameKind dishes={dishes} dish={dish} plateOf={said.plateOf} search={search} />
       </div>
@@ -195,18 +187,11 @@ export function DishDesktop({
         said={said}
         sound={sound}
         voice={voice}
-        food={food}
         saying={saying}
         {...rest}
       />
     </main>
   );
-}
-
-/** The wish that was pressed last, on the dish `slug`. */
-interface PressedWish {
-  readonly slug: string;
-  readonly id: OrderChangeId;
 }
 
 function linkTo({ slug }: Dish, search: DishSearch) {
@@ -295,7 +280,7 @@ function SameKind({ dishes, dish, plateOf, search }: SameKindProps) {
 
 interface OrderProps extends Pick<
   DishDesktopProps,
-  "dish" | "audio" | "slower" | "voice" | "motion" | "food"
+  "dish" | "audio" | "slower" | "voice" | "motion"
 > {
   readonly said: DishOrder;
   /** Lets the buttons on the cloth say a line, or end the one that is said. */
@@ -304,17 +289,7 @@ interface OrderProps extends Pick<
 }
 
 /** The dish in words, and its order on a slip of paper. */
-function Order({
-  dish,
-  said,
-  sound: handle,
-  audio,
-  slower,
-  voice,
-  motion,
-  food,
-  saying,
-}: OrderProps) {
+function Order({ dish, said, sound: handle, audio, slower, voice, motion, saying }: OrderProps) {
   const { slug, note } = dish;
   const playbackRate = useSlower(slower) ? slowerRate : 1;
   const sound = useOrderSound({
@@ -360,10 +335,13 @@ function Order({
             <h1 className="text-[2.25rem] leading-10 font-medium tracking-[-0.03em] text-balance wrap-anywhere tall:text-[2.75rem] tall:leading-13 tall:grand:text-[3.25rem] tall:grand:leading-15">
               {said.name}
             </h1>
-            <Added
-              meat={said.otherMeat}
+            <p
+              data-slot="added"
               className="mr-auto text-ui-lead-lg font-medium max-[1199px]:w-min max-[1199px]:self-center max-[1199px]:text-ui-md max-[1199px]:leading-4.5 grand:text-[2.5rem]"
-            />
+            >
+              {said.otherMeat !== undefined &&
+                said.otherMeat.charAt(0).toLowerCase() + said.otherMeat.slice(1)}
+            </p>
             <SoundsLink
               name="dish-sounds"
               className="text-ui-sm whitespace-nowrap text-muted-foreground underline underline-offset-4 hover:text-foreground grand:text-ui-md"
@@ -380,8 +358,7 @@ function Order({
             <TasteAdvice sentences={adviceOf(slug, said)} className={adviceType} />
           </div>
           <OrderSlip
-            dish={dish}
-            food={food}
+            slug={slug}
             said={said}
             sound={sound}
             voice={voice}

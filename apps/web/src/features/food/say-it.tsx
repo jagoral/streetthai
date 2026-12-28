@@ -39,7 +39,7 @@ export interface SayItSizes {
  */
 export function SayItWords({ said, sayIt, audio, sizes, isPhone = false }: SayItWordsProps) {
   const { lines, chosen, hasShortOrder } = said;
-  const { at, isWhole, isEnglishOnly, isHidden, step, playback, line, ride } = sayIt;
+  const { at, isWhole, isEnglishOnly, isReady, isHidden, step, playback, line, ride } = sayIt;
   const list = useRef<HTMLOListElement>(null);
   const isSounding = playback.status === "playing";
   useLineInSight({ list, at: line, isSounding: isPhone && isWhole && isSounding });
@@ -48,11 +48,13 @@ export function SayItWords({ said, sayIt, audio, sizes, isPhone = false }: SayIt
     list.current?.children[line]?.scrollIntoView({ block: "nearest" });
   }, [isPhone, isSounding, isWhole, line]);
   const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
-  const goal = isWhole
-    ? step === "try"
-      ? "You are at the stall. Say your whole order."
-      : "This is your whole order."
-    : (says[at] ?? "");
+  const goal = isReady
+    ? "You can order now."
+    : isWhole
+      ? step === "try"
+        ? "You are at the stall. Say your whole order."
+        : "This is your whole order."
+      : (says[at] ?? "");
   const wordsOf = (index: number, largest: number) => {
     const sentence = lines[index];
     if (sentence === undefined) return null;
@@ -121,7 +123,7 @@ export function SayItWords({ said, sayIt, audio, sizes, isPhone = false }: SayIt
         )}
       </div>
       <p role="status" className="sr-only">
-        {!isSounding && whatToDo[step].join(" ")}
+        {!isSounding && (isReady ? goal : whatToDo[step].join(" "))}
         {!isSounding && step === "compare" && hint !== undefined && (
           <> {`Listen for ${hint.sound}: ${hint.tone}`}</>
         )}
@@ -134,7 +136,7 @@ export function SayItWords({ said, sayIt, audio, sizes, isPhone = false }: SayIt
         {steps.map((one) => (
           <p key={one} className={cn(one !== step && "invisible")}>
             <span className={one === "try" ? "text-ui-xl font-semibold" : "text-ui-lead-lg"}>
-              {whatToDo[one][0]}
+              {!(isReady && one === "compare") && whatToDo[one][0]}
             </span>
             <span className="block text-ui-md text-muted-foreground">
               {whatToDo[one][1]}
@@ -168,14 +170,23 @@ export interface SayItKeysProps {
   readonly audio: AudioPlayer;
   readonly slower: SlowerStore;
   readonly playbackRate: number;
-  /** What comes after the last page, beside Once more. */
-  readonly atTheEnd: ReactNode;
+  /** Ends the practice. */
+  readonly onDone: () => void;
+  /** Show the vendor, for the end of the practice on a phone. */
+  readonly vendor?: ReactNode;
 }
 
-/** Play, and beside it what the Learner can do next: hide the words, show them, or go on. */
-export function SayItKeys({ said, sayIt, audio, slower, playbackRate, atTheEnd }: SayItKeysProps) {
+/** Play, and beside it what the Learner can do next: hide the words, show them, go on, or at the end be done. */
+export function SayItKeys({
+  said,
+  sayIt,
+  audio,
+  slower,
+  playbackRate,
+  onDone,
+  vendor,
+}: SayItKeysProps) {
   const {
-    at,
     step,
     canTry,
     playback,
@@ -185,9 +196,8 @@ export function SayItKeys({ said, sayIt, audio, slower, playbackRate, atTheEnd }
     goOn,
     onlyEnglish,
     isWhole,
-    isEnglishOnly,
+    isReady,
   } = sayIt;
-  const isLast = at === sayItNames(said).length - 1;
   const focusPlay = () => ride.home.current?.focus({ preventScroll: true });
   return (
     <div data-slot="say-it-keys" className="flex flex-col items-center gap-1">
@@ -251,8 +261,14 @@ export function SayItKeys({ said, sayIt, audio, slower, playbackRate, atTheEnd }
             >
               Once more
             </button>
-            {isLast && (!isWhole || isEnglishOnly) ? (
-              atTheEnd
+            {isReady ? (
+              <button
+                type="button"
+                onClick={onDone}
+                className={cn(wayOnClassName, "bg-primary text-primary-foreground")}
+              >
+                Done
+              </button>
             ) : (
               <button
                 type="button"
@@ -268,6 +284,7 @@ export function SayItKeys({ said, sayIt, audio, slower, playbackRate, atTheEnd }
           </>
         )}
       </div>
+      {isReady && vendor}
     </div>
   );
 }
