@@ -47,7 +47,7 @@ RxDB's replication protocol is not used. In it one side of a conflict wins, but 
 | Order of the phrases | The day of the last opening, then its turn: one more than the highest turn that the device knew. |
 | Days on which a line was met | All days together, each once, at most the latest 30. A count from before days were kept stays beside them, one per area, and the largest total wins. |
 | Saved phrases | One entry per save, with a random id. "Removed" only ever becomes true. |
-| Old phrases offered on a day | The newer day wins. For one day, the lines and the end come from one device, the same one everywhere, and what was left behind on either counts. |
+| Old phrases offered on a day | The newer day wins. For one day, the lines and the end come from one device, the same one everywhere, and what was left behind on either counts. A day with old phrases goes before one without, and then the day whose end has moved more often, so that no older copy brings a finished day back. How often it moved stands in front of the name of the area (`areaWithMoves`), which every version compares, so there is no new field. |
 | Polite word, old phrases not remembered, missed answers | The account wins when both sides changed. The next change of the device that made the last one is never a conflict. |
 | First conversation said to its end, sound intro done | A mark only ever becomes true. |
 
