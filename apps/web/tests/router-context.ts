@@ -1,4 +1,4 @@
-import { createFoodMemory } from "../src/features/food/food-memory.ts";
+import { createFoodText } from "../src/features/food/food-text.ts";
 import type { ContentCatalog } from "@streetthai/content";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { createAccessStore } from "../src/billing/access-store.ts";
@@ -44,7 +44,7 @@ export function routerContext(content: ContentCatalog): RouterContext {
     clickSoundsSetting: clickSoundsSetting(),
     englishFirst: createEnglishFirst(() => window.localStorage),
     numbersFirst: createNumbersFirst(() => window.localStorage),
-    food: createFoodMemory(() => window.localStorage),
+    food: createFoodText(() => window.localStorage),
     meaningsSetting: createMeaningsSetting(() => window.localStorage),
     slower: createSlowerStore(),
     clock,

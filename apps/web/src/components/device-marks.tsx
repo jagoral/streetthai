@@ -2,7 +2,7 @@ import { ScriptOnce, useHydrated } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { lastAccessKey } from "../billing/last-access.ts";
 import { politeWordKey } from "../db/learner-voice-store.ts";
-import { foodMemoryKey } from "../features/food/food-memory.ts";
+import { foodMemoryKey } from "../features/food/food-text.ts";
 import { soundsMarkKey } from "../features/sounds/sounds-mark.ts";
 import { placesKey } from "../features/topics/places.ts";
 import { readInArea } from "../lib/area.ts";

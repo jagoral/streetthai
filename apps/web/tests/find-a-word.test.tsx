@@ -5,7 +5,7 @@ import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { beforeEach, expect, onTestFinished, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { foodMemoryKey } from "../src/features/food/food-memory.ts";
+import { foodMemoryKey } from "../src/features/food/food-text.ts";
 import { notEverything } from "../src/features/food/dish-words.ts";
 import { placesKey } from "../src/features/topics/places.ts";
 import { WordField } from "../src/features/words/word-field.tsx";

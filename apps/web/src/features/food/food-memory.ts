@@ -7,6 +7,7 @@ import {
 } from "@streetthai/content";
 import type { DishMeat } from "@streetthai/content/dish-orders";
 import { useSyncExternalStore } from "react";
+import { createFoodText, type FoodStorage, type FoodText } from "./food-text.ts";
 import { tasteChoices, type TasteChoice } from "./taste-choice.ts";
 import type { OrderedPlate } from "./use-dish-order.ts";
 
@@ -48,43 +49,26 @@ export interface FoodMemoryStore {
   subscribe(listener: () => void): () => void;
 }
 
-type FoodStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
-
-/**
- * When the browser blocks storage, it lasts until the app loads again. The key is there only while something is kept,
- * because a key without anything would say that this person already has a Food of their own.
- */
+/** A Food of its own in this storage. The app itself uses `foodMemoryOf`. */
 export function createFoodMemory(openStorage: () => FoodStorage): FoodMemoryStore {
-  const listeners = new Set<() => void>();
+  return foodMemoryOf(createFoodText(openStorage));
+}
+
+/** What the kept text means. The same text always gives the same store, so that every page of Food sees each change. */
+export function foodMemoryOf(text: FoodText): FoodMemoryStore {
+  const known = stores.get(text);
+  if (known !== undefined) return known;
   let memory: FoodMemory | undefined;
-
-  function readSaved(): FoodMemory {
-    try {
-      return memoryOf((openStorage().getItem(foodMemoryKey) ?? "").split(" "));
-    } catch {
-      return emptyMemory;
-    }
-  }
-
-  return {
-    get: () => (memory ??= readSaved()),
+  const store: FoodMemoryStore = {
+    get: () => (memory ??= memoryOf(text.get().split(" "))),
     set(next) {
       memory = next;
-      const names = namesOf(next);
-      try {
-        const storage = openStorage();
-        if (names.length === 0) storage.removeItem(foodMemoryKey);
-        else storage.setItem(foodMemoryKey, names.join(" "));
-      } catch {
-        memory = next;
-      }
-      for (const listener of listeners) listener();
+      text.set(namesOf(next).join(" "));
     },
-    subscribe(listener) {
-      listeners.add(listener);
-      return () => listeners.delete(listener);
-    },
+    subscribe: text.subscribe,
   };
+  stores.set(text, store);
+  return store;
 }
 
 /** What Food keeps now. The server and the first render know nothing of it. */
@@ -210,9 +194,6 @@ export function isSamePlate(one: OrderedPlate, other: OrderedPlate): boolean {
   );
 }
 
-/** Holds what is kept as names: `not-spicy`, `less-oil`, and `pad-kra-pao:beef,fried-egg,~less-oil` for the order of a dish. */
-export const foodMemoryKey = "streetthai.food.v1";
-
 /** Wishes that say two different things about the chili, so that one takes the place of the other. */
 export const insteadOf: ReadonlyMap<OrderChangeId, OrderChangeId> = new Map([
   ["less-spicy", "no-chili"],
@@ -230,6 +211,7 @@ function everywhereOrder(slug: string, everywhere: readonly OrderChangeId[]): Ke
   return { chosen, came: chosen };
 }
 
+/** Names such as `not-spicy`, `less-oil`, and `pad-kra-pao:beef,fried-egg,~less-oil` for the order of a dish. */
 function namesOf({ tastes, everywhere, orders }: FoodMemory): readonly string[] {
   const kept = [...orders].map(
     ([slug, { chosen, meat, came }]) =>
@@ -266,3 +248,5 @@ function memoryOf(names: readonly string[]): FoodMemory {
 const cameMark = "~";
 
 const wishIds = Object.keys(orderChanges).filter((id): id is OrderChangeId => id in orderChanges);
+
+const stores = new WeakMap<FoodText, FoodMemoryStore>();

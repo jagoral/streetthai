@@ -6,12 +6,12 @@ import {
   createFoodMemory,
   emptyMemory,
   everywhereWishes,
-  foodMemoryKey,
   missingHere,
   orderInWords,
   plateIn,
   type FoodMemory,
 } from "../src/features/food/food-memory.ts";
+import { foodMemoryKey } from "../src/features/food/food-text.ts";
 import { createArea } from "../src/lib/area.ts";
 import { enterArea } from "../src/lib/area-owners.ts";
 import { todaysDish } from "./dish-content.ts";

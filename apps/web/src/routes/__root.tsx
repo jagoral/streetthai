@@ -1,4 +1,4 @@
-import type { FoodMemoryStore } from "../features/food/food-memory.ts";
+import type { FoodText } from "../features/food/food-text.ts";
 import { designTokens } from "@streetthai/ui";
 import {
   HeadContent,
@@ -64,7 +64,7 @@ export interface RouterContext {
   clickSoundsSetting: ClickSoundsSetting;
   englishFirst: EnglishFirst;
   numbersFirst: NumbersFirst;
-  food: FoodMemoryStore;
+  food: FoodText;
   meaningsSetting: MeaningsSetting;
   slower: SlowerStore;
   clock: Clock;

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useLayoutEffect } from "react";
 import { dishListName } from "../../features/food/dish-list-name.ts";
+import { foodMemoryOf } from "../../features/food/food-memory.ts";
 import { FoodMenu, showFocusedDish } from "../../features/food/food-menu.tsx";
 import { pageTitle } from "../../lib/page-title.ts";
 
@@ -17,5 +18,5 @@ function FoodPage() {
     showFocusedDish();
     return unfollow;
   }, [listScroll]);
-  return <FoodMenu dishes={Route.useLoaderData()} memory={stage} food={food} />;
+  return <FoodMenu dishes={Route.useLoaderData()} memory={stage} food={foodMemoryOf(food)} />;
 }
