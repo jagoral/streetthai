@@ -185,6 +185,7 @@ export function usePlayAll({
     if (!mayMove) return;
     const listening = new AbortController();
     const { signal } = listening;
+    window.addEventListener("pointerdown", letGo, { signal });
     window.addEventListener("touchstart", letGo, { passive: true, signal });
     window.addEventListener("wheel", letGo, { passive: true, signal });
     window.addEventListener(
