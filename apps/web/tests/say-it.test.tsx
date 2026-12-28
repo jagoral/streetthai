@@ -89,9 +89,9 @@ test.each(phoneAndLaptop)(
       await expect.element(button(next)).toBeVisible();
       if (round === 0) await button(next).click();
     }
-    await expect
-      .element(page.getByRole("heading", { name: "This is your whole order." }))
-      .toBeVisible();
+    await expect.element(page.getByRole("heading", { name: "You can order now." })).toBeVisible();
+    await button("Done").click();
+    await expect.element(button("Learn to say it")).toHaveFocus();
   },
 );
 

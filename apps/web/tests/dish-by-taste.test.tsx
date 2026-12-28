@@ -62,10 +62,10 @@ test("on a phone a second press takes an extra back, from the page and from what
   const { audio } = await mountApp("/food/som-tam");
   const { change, order } = orderOf("som-tam", "less-spicy");
   await changeButton("Less spicy").click();
-  await expect.poll(added).toBe("You ask for: less spicy");
+  await expect.poll(asked).toEqual(["A bit less spicy, please."]);
   await changeButton("Less spicy").click();
   await expect.element(changeButton("Less spicy")).toHaveAttribute("aria-pressed", "false");
-  await expect.poll(added).toBe("");
+  await expect.poll(asked).toEqual([]);
   await page.getByRole("button", { name: "Show the vendor" }).click();
   const vendor = page.getByRole("dialog");
   await vendor.getByRole("button", { name: /^Play it out loud/ }).click();
@@ -258,7 +258,7 @@ test("taking one change back leaves the other in the order", async () => {
   await changeButton("Less spicy").click();
   await changeButton("Less spicy").click();
   await expect.element(changeButton("Fried egg")).toHaveAttribute("aria-pressed", "true");
-  await expect.poll(added).toBe("You ask for: fried egg");
+  await expect.poll(asked).toEqual(["Add a fried egg, please."]);
 });
 
 test("no dish offers more than five wishes, which stand in two rows under its plate on a phone", () => {
@@ -383,7 +383,7 @@ test.each([
 test("without the Pass a dish says a line of a paid Topic, and its Phrase Card stays behind the Pass", async () => {
   const { address, router } = await mountApp("/food/som-tam");
   await changeButton("Less spicy").click();
-  await expect.poll(added).toBe("You ask for: less spicy");
+  await expect.poll(asked).toEqual(["A bit less spicy, please."]);
   await router.navigate({ to: "/phrases/$id", params: { id: "less-spicy" } });
   await expect.poll(address).toBe("/plans?phrase=less-spicy");
 });
@@ -406,8 +406,10 @@ function tasteWords(): readonly Element[] {
   return [...document.querySelectorAll('[data-slot="taste"] > span > span > span')];
 }
 
-function added(): string {
-  return document.querySelector('[data-slot="added"]')?.textContent.trim() ?? "no line for it";
+/** What the order asks for after the dish. */
+function asked(): readonly string[] {
+  const names = document.querySelectorAll('[data-slot="order-line-name"]');
+  return [...names].slice(1).map((name) => name.textContent.trim());
 }
 
 /** The buttons that would choose a polite word. The one that only says the word of the order is not one of them. */

@@ -355,11 +355,11 @@ test.each([
     const place = boxOf(egg.element());
     expect(place.bottom).toBeLessThanOrEqual(boxOf(footerOfPage()).top);
     await egg.click();
-    await expect.element(added()).toHaveTextContent("You ask for: fried egg");
+    await expect.element(egg).toHaveAttribute("aria-pressed", "true");
     await settle(main);
     expect(boxOf(egg.element()), "the button stays under the finger").toEqual(place);
     await egg.click();
-    await expect.element(added()).toHaveTextContent("");
+    await expect.element(egg).toHaveAttribute("aria-pressed", "false");
   },
 );
 
@@ -433,10 +433,6 @@ test.each([
       .not.toBeInTheDocument();
   },
 );
-
-function added() {
-  return page.elementLocator(slotOf("added"));
-}
 
 function footerOfPage(): Element {
   return slotOf("screen-footer");

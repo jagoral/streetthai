@@ -22,6 +22,9 @@ import type { DishOrder } from "./use-dish-order.ts";
 import { useLineInSight } from "./use-line-in-sight.ts";
 import type { OrderSound } from "./use-order-sound.ts";
 
+/** The largest words of a dish on a phone, in frame px, in one row and over how many. */
+export const phoneWords = { large: 36, inTwoRows: 32 } as const;
+
 export interface OrderSlipProps {
   readonly slug: string;
   readonly said: DishOrder;
@@ -318,9 +321,6 @@ function LineName({ says, canPlay, isPhone, onPress }: LineNameProps) {
     </button>
   );
 }
-
-/** The largest words of a dish on a phone, in frame px, in one row and over how many. */
-const phoneWords = { large: 36, inTwoRows: 32 } as const;
 
 /** The largest words of a dish on a desktop, so that an order with several changes stands in the window without a scroll. */
 function largestWord({ width, height }: StageWindow): number {
