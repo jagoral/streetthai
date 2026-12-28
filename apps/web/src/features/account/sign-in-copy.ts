@@ -15,7 +15,7 @@ const passWorks = {
 
 /** What an account keeps, for somebody who is signed in. */
 const keeps =
-  "If you have a Thailand Pass, it is in your account. Your saved phrases and your progress go there when you have a signal, and you find them wherever you sign in.";
+  "If you have a Thailand Pass, it is in your account. Your saved phrases and your progress go there when you have a signal. On other devices, sign in, and you find them there.";
 
 /** What the account page says. It is true without a signal too. */
 export const accountCopy = {

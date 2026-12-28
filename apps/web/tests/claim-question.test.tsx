@@ -83,18 +83,16 @@ test("a yes shows first what goes into which account, and only the second tap ad
   await expect.poll(() => calls).toEqual(["yes", "load anew"]);
 });
 
-test.each(["Go back", "Close"])(
-  "%s after a yes leads to the question, and then a no is a no",
-  async (name) => {
-    const calls = await open();
-    await button("Yes, they are mine").click();
-    await confirm.getByRole("button", { name }).click();
-    await expect.element(question).toBeVisible();
-    expect(calls).toEqual([]);
-    await button("No, they are not mine").click();
-    await expect.poll(() => calls).toEqual(["no", "load anew"]);
-  },
-);
+test("after a yes there is a way back to the question, and then a no is a no", async () => {
+  const calls = await open();
+  await button("Yes, they are mine").click();
+  await expect.element(button("Close")).not.toBeInTheDocument();
+  await button("Go back to the question").click();
+  await expect.element(question).toBeVisible();
+  expect(calls).toEqual([]);
+  await button("No, they are not mine").click();
+  await expect.poll(() => calls).toEqual(["no", "load anew"]);
+});
 
 test.each([
   ["a phone", [390, 844], "phone"],

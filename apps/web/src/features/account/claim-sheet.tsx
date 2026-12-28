@@ -103,7 +103,7 @@ function wordsFor(
     return {
       title: "Was this you?",
       text: `Somebody has entered a name, a country or their work on this ${device}, or has talked at the drinks stall. If it was you, the app goes on using it here. It is not sent to your account.`,
-      afterNo: `If you say no, it stays on this ${device}, but the app shows it to nobody. You can enter your own.`,
+      afterNo: `If you say no, the app hides it for good and shows it to nobody. You can enter your own.`,
       wayBack: "",
       wayBackHere: "",
       yes: "Yes, it was me",
@@ -125,7 +125,7 @@ function wordsFor(
   return {
     title: ask,
     text: `${was} on this ${device}, and the app does not know by whom${names === "" ? "" : `: ${names}`}.${checkFirst}`,
-    afterNo: `If you say no, ${stay} on this ${device}${next}.`,
+    afterNo: `If you say no, ${stay} hidden on this ${device}${next}.`,
     wayBack: ` You can still add ${them} later in Settings.`,
     wayBackHere: ` You can still add ${them} here later.`,
     yes: `Yes, ${these} mine`,

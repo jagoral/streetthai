@@ -111,8 +111,9 @@ export function startEmpty(all: AreaStorage): void {
 }
 
 /**
- * `t…@gmail.com`, or `t…@e….com` where the address is not from a service that everybody uses: a domain can be the name of its
- * owner. Enough for them to know it, and too little for anybody else.
+ * `to…n@gmail.com`, or `to…n@e….com` where the address is not from a service that everybody uses: a domain can be the name of
+ * its owner. Enough for them to tell two of their addresses apart, and too little for anybody else. Of a short name it is only
+ * the first letter.
  */
 function hintOf(email: string): string {
   const [name = "", domain = ""] = email.toLowerCase().split("@");
@@ -121,7 +122,8 @@ function hintOf(email: string): string {
     sharedDomains.has(domain) || ending < 1
       ? domain
       : `${domain.slice(0, 1)}…${domain.slice(ending)}`;
-  return `${name.slice(0, 1)}…@${shown}`;
+  const known = name.length < 6 ? `${name.slice(0, 1)}…` : `${name.slice(0, 2)}…${name.slice(-1)}`;
+  return `${known}@${shown}`;
 }
 
 const sharedDomains: ReadonlySet<string> = new Set([

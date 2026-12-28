@@ -8,7 +8,7 @@ export const savedNotice = {
   onDevice:
     "Saved on this device only. Clearing your browser data removes them, and Safari can remove them after seven days without a visit. When you sign in, you can have them in your account too.",
   inAccount:
-    "Saved on this device and, when you have a signal, in your account. You find them on every phone and computer where you sign in.",
+    "Saved on this device and, when you have a signal, in your account. You find them when you open the app on another phone or computer and sign in there.",
   /** The session of an account has ended by itself, and its progress is still here. */
   ofLastAccount:
     "This list is from the account that was last signed in on this device. What is learned here now is added to an account only when somebody signs in here and says that it is theirs.",

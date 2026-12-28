@@ -194,7 +194,9 @@ test("after a session has ended nobody sees the phrases, in no tab, until their 
 
   await laptop.askApi((route) => route.continue());
   await laptop.page.reload();
-  await expect(laptop.endedQuestion).toContainText(`${ann.slice(0, 1)}…@e….com`);
+  await expect(laptop.endedQuestion).toContainText(
+    `${ann.slice(0, 2)}…${ann.split("@")[0]?.slice(-1)}@e….com`,
+  );
   await expect(second.getByRole("dialog", { name: "Is this your account?" })).toBeVisible();
   expect(await laptop.opened()).toEqual([]);
   await laptop.askApi((route) => route.abort());

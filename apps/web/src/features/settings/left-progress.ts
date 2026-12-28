@@ -2,7 +2,7 @@
 export interface RemovableProgress {
   /** Tells it apart from the others here. */
   readonly id: string;
-  /** A hint of the account, such as `t…@gmail.com`. `undefined` where the session ended before the app kept one. */
+  /** A hint of the account, such as `to…n@gmail.com`. `undefined` where the session ended before the app kept one. */
   readonly hint: string | undefined;
   /** Whether the account holds all of it. It rejects when the device cannot tell. */
   readonly isAllSent: () => Promise<boolean>;

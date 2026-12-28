@@ -203,6 +203,7 @@ test("a session that began meanwhile stays, with everything in sight", async () 
 
 test.each([
   ["Tom@Gmail.com", "t…@gmail.com"],
+  ["tomson@gmail.com", "to…n@gmail.com"],
   ["ann@smith-family.co.uk", "a…@s….uk"],
   ["ann@localhost", "a…@localhost"],
 ])("the hint of %s is %s, without the name of a domain that may be theirs", async (email, hint) => {

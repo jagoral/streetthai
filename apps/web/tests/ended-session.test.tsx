@@ -155,7 +155,7 @@ test.each([
   async (_, size, device) => {
     const { calls } = await open(size, undefined, account);
     expect(question.element().textContent).toContain(
-      `${account} is signed out on this ${device}, for example because it had no contact with our server for 90 days. Nothing was deleted on this ${device}. The phrases of this account are only hidden.If it is your account, sign in to it, and they come back. If you say no, they stay hidden here for their owner. You can still sign in later in Settings.`,
+      `${account} was signed out on this ${device}. This happens after 90 days without contact with our server, or when an account is deleted. Nothing was deleted on this ${device}: the phrases of this account are only hidden.If it is your account, sign in to it, and they come back, unless you deleted it. If you say no, they stay hidden here for their owner. You can still sign in later in Settings.`,
     );
     await expect.element(button("Close")).not.toBeInTheDocument();
     await expect.element(button("Go on without signing in")).not.toBeInTheDocument();

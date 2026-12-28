@@ -48,7 +48,7 @@ export function RemoveProgressRow({ leftProgress, device, className }: RemovePro
       >
         <SettingsRowContent
           title={`Remove progress from this ${device}`}
-          detail={`From the account ${hint ?? "that was signed out here"}`}
+          detail={`The progress of ${hint ?? "the account that was signed out"} is hidden here. Sign in to that account to see it again.`}
         />
       </button>
       <QuestionSheet

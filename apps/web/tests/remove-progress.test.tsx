@@ -130,7 +130,11 @@ test.each([
 ] as const)("two accounts have a row each on %s, and one goes alone", async (_, size, device) => {
   const { removals, row } = await openSettings(size, { hints: ["a…@gmail.com", "b…@s….com"] });
   await expect.poll(() => row.elements().length).toBe(2);
-  await row.filter({ hasText: "From the account b…@s….com" }).click();
+  await row
+    .filter({
+      hasText: "The progress of b…@s….com is hidden here. Sign in to that account to see it again.",
+    })
+    .click();
   const question = page.getByRole("dialog");
   await expect.element(question).toBeVisible();
   expect(question.element().textContent).toContain(

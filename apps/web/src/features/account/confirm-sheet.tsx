@@ -40,7 +40,6 @@ export function ConfirmSheet({
   return (
     <QuestionSheet
       open
-      onClose={onBack}
       title={`Add ${whatOf(count)} to your account?`}
       text={
         <>
@@ -68,7 +67,7 @@ export function ConfirmSheet({
         {`Put ${them} into my account`}
       </button>
       <button type="button" onClick={onBack} className={answerClassName}>
-        Go back
+        Go back to the question
       </button>
     </QuestionSheet>
   );

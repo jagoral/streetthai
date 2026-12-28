@@ -64,12 +64,12 @@ test.each([
   [
     ["hello"],
     "Is this phrase yours?",
-    `This phrase was opened or saved ${phoneText}: “Hello”. If you say yes, you can check it once more before anything is added.If you say no, it stays on this phone, and the app asks the next person who signs in. You can still add it later in Settings.`,
+    `This phrase was opened or saved ${phoneText}: “Hello”. If you say yes, you can check it once more before anything is added.If you say no, it stays hidden on this phone, and the app asks the next person who signs in. You can still add it later in Settings.`,
   ],
   [
     ["hello", "sorry"],
     "Are these phrases yours?",
-    `These phrases were opened or saved ${phoneText}: “Hello” and “Sorry”. If you say yes, you can check it once more before anything is added.If you say no, they stay on this phone, and the app asks the next person who signs in. You can still add them later in Settings.`,
+    `These phrases were opened or saved ${phoneText}: “Hello” and “Sorry”. If you say yes, you can check it once more before anything is added.If you say no, they stay hidden on this phone, and the app asks the next person who signs in. You can still add them later in Settings.`,
   ],
   [
     many,
@@ -108,7 +108,7 @@ test.each([
 test("only a name is asked about in words of its own", async () => {
   const { sheet } = await ask(phone, [], false, { isOnlyAboutThem: true });
   expect(sheet.element().textContent).toContain(
-    "Somebody has entered a name, a country or their work on this phone, or has talked at the drinks stall. If it was you, the app goes on using it here. It is not sent to your account.If you say no, it stays on this phone, but the app shows it to nobody. You can enter your own.",
+    "Somebody has entered a name, a country or their work on this phone, or has talked at the drinks stall. If it was you, the app goes on using it here. It is not sent to your account.If you say no, the app hides it for good and shows it to nobody. You can enter your own.",
   );
 });
 

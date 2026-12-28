@@ -166,16 +166,16 @@ const notAllSent = (device: DeviceWord) =>
 
 /**
  * What happened, and then what each answer does. The server cannot tell an account that was deleted from one that was away
- * for long, so every sentence is true for both, and that case is named only after a sign-in that did not bring the phrases back.
+ * for long, so the text names both.
  */
 function Hidden({ account, device }: Record<"account", string> & Record<"device", DeviceWord>) {
   return (
     <>
       <strong className={cn(hintClassName, "font-medium text-foreground")}>{account}</strong>
-      {` is signed out on this ${device}, for example because it had no contact with our server for 90 days. Nothing was deleted on this ${device}. The phrases of this account are only hidden.`}
+      {` was signed out on this ${device}. This happens after 90 days without contact with our server, or when an account is deleted. Nothing was deleted on this ${device}: the phrases of this account are only hidden.`}
       <span className="mt-3 block">
         {
-          "If it is your account, sign in to it, and they come back. If you say no, they stay hidden here for their owner. You can still sign in later in Settings."
+          "If it is your account, sign in to it, and they come back, unless you deleted it. If you say no, they stay hidden here for their owner. You can still sign in later in Settings."
         }
       </span>
     </>
