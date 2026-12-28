@@ -8,7 +8,7 @@ import { retiredPhrases } from "./data/retired-phrases.ts";
 import { firstConversationFrom, type FirstConversation } from "./first-conversation.ts";
 import { stallTalkFrom, type StallTalk } from "./stall-talk.ts";
 import { indexOf, isVoiced, stepId, type IndexedPack, type Stroke } from "./library-index.ts";
-import type { SpecialLetter, StoredLists } from "./library-lists.ts";
+import type { StoredLists } from "./library-lists.ts";
 import { isLiveReady } from "./live-ready.ts";
 import type { DishLines, OrderChange, ShortOrders } from "./order-lines.ts";
 import type { VerbUse } from "./verb-lines.ts";
@@ -113,8 +113,6 @@ export interface WholeWordSet extends WordSetSummary {
   readonly saidWordId?: string;
   /** Whether a word is Preview Audio. */
   readonly hasPreviewAudio: boolean;
-  /** The letters of its Sound Spelling that English does not have. */
-  readonly specialLetters: readonly SpecialLetter[];
 }
 
 /** The part of the lists that loads on demand. */
@@ -633,7 +631,7 @@ function wordSetOf(
 /** A Word Set with its stored words, without those that this build hides. */
 function wholeSet(
   set: WordSetSummary,
-  { note, saidWordId, hasPreviewAudio, specialLetters, words }: StoredLists["wordSets"][number],
+  { note, saidWordId, hasPreviewAudio, words }: StoredLists["wordSets"][number],
   shows: ShowsItem,
 ): WholeWordSet {
   const shown = words.filter(shows).map(({ id, meaning }) => ({ id, meaning }));
@@ -645,7 +643,6 @@ function wholeSet(
       ? { saidWordId }
       : {}),
     hasPreviewAudio,
-    specialLetters,
   };
 }
 

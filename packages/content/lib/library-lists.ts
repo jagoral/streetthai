@@ -14,11 +14,6 @@ import {
 const id = z.string().check(z.minLength(1));
 const status = z.enum(reviewStatuses);
 
-/** The letters of Sound Spelling that a beginner cannot guess, in the order the intro shows them. */
-export const specialLetters = ["ʉ", "ɛ", "ɔ", "ə"] as const;
-
-export type SpecialLetter = (typeof specialLetters)[number];
-
 const listedSetSchema = z.strictObject({
   id,
   note: packWordSetSchema.shape.note,
@@ -26,8 +21,6 @@ const listedSetSchema = z.strictObject({
   saidWordId: z.optional(id),
   /** Whether a word is Preview Audio, which its screen says. */
   hasPreviewAudio: z.boolean(),
-  /** The letters of its Sound Spelling that English does not have. */
-  specialLetters: z.array(z.enum(specialLetters)),
   /** Its words with a clip in both voices, in the order they are said. */
   words: z.array(z.strictObject({ id, status, meaning: z.string().check(z.minLength(1)) })),
 });
@@ -91,13 +84,6 @@ function listedSet(
     ...(note === undefined ? {} : { note }),
     ...(saidWord === undefined ? {} : { saidWordId: saidWord.id }),
     hasPreviewAudio: hasPreviewClip(voiced),
-    specialLetters: specialLetters.filter((letter) =>
-      voiced.some(({ lines }) =>
-        voices.some((voice) =>
-          lines[voice].syllables.some(({ soundSpelling }) => soundSpelling.includes(letter)),
-        ),
-      ),
-    ),
     words: voiced.map((word) => ({ id: word.id, status: word.status, meaning: word.meaning })),
   };
 }

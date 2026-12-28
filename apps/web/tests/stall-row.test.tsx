@@ -72,7 +72,7 @@ test("once a talk was finished, the row says so", async () => {
   await expect
     .element(
       page.getByRole("link", {
-        name: "Talk at the drinks stall. You have done this talk. Next time you say each phrase from memory first.",
+        name: "Talk at the drinks stall. You have done this talk. Next time you say some phrases from memory first.",
       }),
     )
     .toBeVisible();
