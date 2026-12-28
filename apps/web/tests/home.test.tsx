@@ -49,8 +49,8 @@ test("a first visit shows the first Scene in grey, names its first phrase and ha
   mountHome();
 
   await expect.element(page.getByRole("heading", { level: 1, name: "StreetThai" })).toBeVisible();
-  await expect.element(scene("Breakfast at Lek's")).toBeVisible();
-  await expect.element(page.getByText("First days")).toBeVisible();
+  await expect.element(page.getByRole("heading", { level: 2, name: "Today" })).toBeVisible();
+  expect(steps()).toEqual(["now: Learn “Breakfast at Lek's”5 phrasesFirst days"]);
   await expect.element(page.getByText("Next: Not spicy, please. 1 of 5.")).toBeInTheDocument();
   expect(all("path-stroke")).toHaveLength(5);
   expect(all("path-stroke-done")).toHaveLength(0);
@@ -62,9 +62,8 @@ test("a first visit shows the first Scene in grey, names its first phrase and ha
 
 test("the title of the Scene cannot break inside a name with a hyphen, which Safari does", async () => {
   mountHome({ content: withFirstScene("At the 7-Eleven") });
-  const title = page.getByRole("heading", { level: 2 });
-  await expect.element(title).toBeVisible();
-  expect(title.element().textContent).toBe("At the 7-\u2060Eleven");
+  await expect.element(page.getByRole("list", { name: "Today" })).toBeVisible();
+  expect(steps()).toEqual(["now: Learn “At the 7-\u2060Eleven”5 phrasesFirst days"]);
 });
 
 test("one line says what the drawing is until a phrase is done, and not on a low screen", async () => {
@@ -114,7 +113,7 @@ test("a sentence that a Build-up ended in has its colour further on, and the bal
 test("after the last phrase of a Scene, Home shows the next Scene in grey", async () => {
   mountHome({ opened: courseUpTo(frozenCatalog, "check-bill") });
 
-  await expect.element(scene("Iced tea and a snack")).toBeVisible();
+  await expect.element(page.getByText("Learn “Iced tea and a snack”")).toBeVisible();
   expect(all("path-stroke-done")).toHaveLength(0);
   expectBallAt(0);
 });
@@ -175,7 +174,7 @@ test.each([
     expectReadable(main.element());
     const path = document.querySelector('[data-slot="scene-path"]');
     if (path === null) throw new Error("Home has no path");
-    expectNoOverlap([...main.element().querySelectorAll("p, h2, a"), path]);
+    expectNoOverlap([...main.element().querySelectorAll("p, h2, li, a"), path]);
   },
 );
 
@@ -207,7 +206,7 @@ test("the strokes take the room up to 112 px, with as much space above them as b
 });
 
 test("on a small phone the rows come closer before the strokes get lower", async () => {
-  await page.viewport(320, 568);
+  await page.viewport(320, 500);
   mountHome();
   await expect.element(page.getByRole("link", { name: wayOn.name })).toBeVisible();
   const strokes = all("path-stroke").map(boxOf);
@@ -315,8 +314,12 @@ function mountHome({
   return routes;
 }
 
-function scene(name: string) {
-  return page.getByRole("heading", { level: 2, name });
+/** The program of today, each step with its state. */
+function steps(): string[] {
+  return [...document.querySelectorAll('[data-slot="day-steps"] li')].map((step) => {
+    const [, ...words] = [...step.children].map(({ textContent }) => textContent);
+    return `${step.getAttribute("aria-current") === "step" ? "now" : "other"}: ${words.join(" ")}`;
+  });
 }
 
 function all(slot: string): Element[] {

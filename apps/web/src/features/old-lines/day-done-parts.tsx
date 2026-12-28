@@ -2,14 +2,12 @@ import type { Voice } from "@streetthai/content";
 import { toneStrokePath, toneStrokePoint } from "@streetthai/ui";
 import { Link } from "@tanstack/react-router";
 import { Fragment } from "react";
-import { textPressClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
-import { inWholeNames } from "../../lib/in-whole-names.ts";
 import { carryChange } from "../../lib/screen-change.ts";
-import { cn } from "../../lib/utils.ts";
-import { isPlainClick } from "../../stage/list-stage.tsx";
 import { keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
 import { toneStroke } from "../../stage/tone-stroke.ts";
+import type { DayStep } from "../home/day-step.ts";
+import { DayStepsList } from "../home/day-steps-list.tsx";
 import { HomeFrame } from "../home/home-frame.tsx";
 import { HomeHeader } from "../home/home-header.tsx";
 import { ScenePath } from "../home/scene-path.tsx";
@@ -19,12 +17,12 @@ import type { DoneDay } from "./day-done.ts";
 export interface DayDoneProps {
   day: DoneDay;
   voice: Voice;
-  /** Hears that the Learner opens the Scene of the day in the list of its Topic. */
-  onOpenScene: () => void;
+  /** The program of today, all of it done. */
+  steps: readonly DayStep[];
 }
 
-/** Home on a phone, once the day is done. It says so, shows what was learned today, and leaves the rest open. */
-export function DayDoneScreen({ day: { topic, scene, next }, voice, onOpenScene }: DayDoneProps) {
+/** Home on a phone, once the day is done. It says so, shows the steps of today, and leaves the rest open. */
+export function DayDoneScreen({ day: { topic, scene, next }, steps, voice }: DayDoneProps) {
   return (
     <HomeFrame>
       <section
@@ -32,26 +30,23 @@ export function DayDoneScreen({ day: { topic, scene, next }, voice, onOpenScene 
         data-slot="day-done"
         className="flex flex-1 flex-col pb-4"
       >
-        <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 pt-2 tall:pt-4">
+        <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 pt-2 sideways:pt-0 tall:pt-4">
           <TopicPicture
             topic={topic.id}
             drawing="large"
             className="size-[80px] rounded-[20px] sideways:size-[56px] sideways:rounded-[16px] tall:size-[112px] tall:rounded-[28px]"
           />
           <div className="min-w-[min(100%,10rem)] flex-1">
-            <p className="text-ui-lead text-muted-foreground short:hidden">{topic.title}</p>
+            <p className="text-ui-lead text-muted-foreground compact:hidden">{topic.title}</p>
             <h2 id="day-done" className="mt-0.5 text-ui-scene text-balance wrap-anywhere">
               {title}
             </h2>
           </div>
         </div>
-        <p className="shrink-0 pt-3 text-ui-lead text-pretty tall:pt-5">{text}</p>
-        <FinishedToday
-          topic={topic}
-          scene={scene}
-          onOpen={onOpenScene}
-          className="pt-1 text-ui-sm tall:pt-3"
-        />
+        <p className="shrink-0 pt-3 text-ui-lead text-pretty compact:pt-2 compact:text-ui-md tall:pt-5">
+          {textBefore(next)}
+        </p>
+        <DayStepsList steps={steps} className="pt-1 tall:pt-3" />
         <div data-slot="day-path" className="flex flex-1 flex-col pb-4 short:pb-2 sideways:hidden">
           <ScenePath
             scene={scene}
@@ -85,11 +80,11 @@ export interface DayDoneStageProps extends DayDoneProps {
 /** The same on a desktop. */
 export function DayDoneStage({
   day: { topic, scene, next },
+  steps,
   voice,
   asksVoice,
   onVoiceChange,
   onGoOn,
-  onOpenScene,
 }: DayDoneStageProps) {
   useStageKeys({ ArrowRight: onGoOn });
   return (
@@ -97,7 +92,7 @@ export function DayDoneStage({
       data-slot="day-done"
       className="flex h-dvh flex-col overflow-y-auto bg-background px-10 pt-5 pb-9 text-foreground snug:px-14 grand:px-22"
     >
-      <HomeHeader asksVoice={asksVoice} onVoiceChange={onVoiceChange} />
+      <HomeHeader steps={steps} asksVoice={asksVoice} onVoiceChange={onVoiceChange} />
       <div className="mt-[3vh] flex shrink-0 items-center gap-4">
         <TopicPicture topic={topic.id} drawing="small" className="size-[56px] rounded-[16px]" />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -107,13 +102,7 @@ export function DayDoneStage({
           </h2>
         </div>
       </div>
-      <p className="mt-5 shrink-0 text-ui-lead-lg">{text}</p>
-      <FinishedToday
-        topic={topic}
-        scene={scene}
-        onOpen={onOpenScene}
-        className="mt-[5vh] text-ui-md"
-      />
+      <p className="mt-5 shrink-0 text-ui-lead-lg">{textBefore(next)}</p>
       <div className="flex flex-1 items-center py-10">
         <LargeMark scene={scene} voice={voice} />
       </div>
@@ -129,37 +118,6 @@ export function DayDoneStage({
         <Chevron direction="forward" className="size-4.5 shrink-0" />
       </button>
     </main>
-  );
-}
-
-interface FinishedTodayProps extends Pick<DoneDay, "topic" | "scene"> {
-  onOpen: () => void;
-  className: string;
-}
-
-/** Names the Scene that was finished today, and leads to it, so that the Learner can repeat it. */
-function FinishedToday({ topic, scene, onOpen, className }: FinishedTodayProps) {
-  return (
-    <p className={`shrink-0 ${className}`}>
-      <Link
-        to="/topics/$id"
-        params={{ id: topic.id }}
-        onClick={(event) => {
-          if (isPlainClick(event)) onOpen();
-        }}
-        className={cn(
-          textPressClassName,
-          "inline-block min-h-11 max-w-full touch-control py-3 text-pretty wrap-anywhere",
-        )}
-      >
-        <span className="text-muted-foreground">You finished</span>{" "}
-        <span className="font-medium">“{inWholeNames(scene.title)}”</span>{" "}
-        <span className="whitespace-nowrap">
-          <span className="text-muted-foreground">today</span>
-          <Chevron direction="forward" className="ml-1 inline size-4.5 align-[-0.25rem]" />
-        </span>
-      </Link>
-    </p>
   );
 }
 
@@ -214,7 +172,10 @@ function LargeMark({ scene, voice }: LargeMarkProps) {
 }
 
 const title = "That is all for today";
-const text = "The next phrases can wait until tomorrow, or you can go on now.";
+const textBefore = ({ name, isNewTopic }: DoneDay["next"]) =>
+  isNewTopic
+    ? `The Topic “${name}” comes next. It can wait until tomorrow, or you can go on now.`
+    : "The next phrases can wait until tomorrow, or you can go on now.";
 const wayOnTo = (name: string) => `Go on to “${name}”`;
 const noIds: ReadonlySet<string> = new Set();
 const stroke = 130;

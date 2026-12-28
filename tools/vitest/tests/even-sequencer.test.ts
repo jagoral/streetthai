@@ -9,7 +9,7 @@ const browserTests = globSync("{apps/*/,packages/*/,}tests/**/*.{test.tsx,browse
   cwd: root,
 }).map((name) => weigh(name, statSync(join(root, name)).size));
 
-test.each([1, 2, 3, 4])("every browser test file runs in exactly one of %i parts", (count) => {
+test.each([1, 2, 3, 4, 5])("every browser test file runs in exactly one of %i parts", (count) => {
   expect(browserTests.length).toBeGreaterThan(90);
   const parts = splitEvenly(browserTests, count);
   expect(parts).toHaveLength(count);

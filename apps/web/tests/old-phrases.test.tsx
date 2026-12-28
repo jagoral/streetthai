@@ -25,11 +25,15 @@ const next = course[7] ?? "";
 /** The last phrase of the Scene that holds the first new one, and the first of the Scene after it. */
 const [lastNew = "", nextScene = ""] = course.slice(9);
 
-test("Home says that phrases from earlier days come first, and nothing else is new on it", async () => {
+test("Home shows the program of today, and the phrases from earlier days are the step of now", async () => {
   await openHome();
-  await expect.element(page.getByText("Phrases from earlier days come first")).toBeVisible();
-  const line = boxOf(page.getByText("Phrases from earlier days come first").element());
-  expect(line.height).toBeLessThan(30);
+  await expect.poll(stepOfNow).toContain("Repeat 4 phrases");
+  expect(steps()).toEqual([
+    "Repeat 4 phrases",
+    "Learn “The Scene snack”2 of 5 doneThe Topic first-days",
+    "Repeat more phrasesup to 3",
+  ]);
+  expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(window.innerHeight);
   await expect
     .element(page.getByRole("link", { name: "Continue: Phrases from earlier days" }))
     .toBeVisible();
@@ -56,9 +60,7 @@ test("Continue leads through four of them, and then to the first new phrase", as
   expect(app.address()).toBe(`/phrases/${next}`);
   await app.router.navigate({ to: "/" });
   await expect.element(page.getByRole("link", { name: /^Continue: / })).toBeVisible();
-  await expect
-    .element(page.getByText("Phrases from earlier days come first"))
-    .not.toBeInTheDocument();
+  await expect.poll(stepOfNow).toContain("Learn “The Scene snack”2 of 5 done");
 });
 
 test("somebody who has never chosen a polite word is asked over the first old phrase", async () => {
@@ -93,7 +95,7 @@ test("after the last new phrase of the Scene Next leads to the other three, and 
   await leaveFirstPart();
   await goToTheLastNewOne(app);
   const old = page.getByRole("link", { name: "Next phrase" });
-  await expect.element(page.getByText("Next: phrases from earlier days")).toBeVisible();
+  await expect.element(page.getByText("Next: up to 3 phrases from earlier days")).toBeVisible();
   await expect.element(page.getByRole("link", { name: /^Go on to / })).not.toBeInTheDocument();
   for (const caption of document.querySelectorAll('[data-slot="key-caption"]')) {
     expect(boxOf(caption).right).toBeLessThanOrEqual(window.innerWidth);
@@ -108,7 +110,7 @@ test("after the last new phrase of the Scene Next leads to the other three, and 
   await page.getByRole("button", { name: "Finish" }).click();
   await expect.poll(app.address).toBe("/");
   await expect.element(page.getByText("That is all for today")).toBeVisible();
-  await expect.element(page.getByText(/come first/)).not.toBeInTheDocument();
+  await expect.poll(stepOfNow).toBeUndefined();
 });
 
 test("then Home says that the day is done, shows its Scene, and leads on, also after a visit elsewhere", async () => {
@@ -119,9 +121,12 @@ test("then Home says that the day is done, shows its Scene, and leads on, also a
   await expect
     .element(page.getByText("The next phrases can wait until tomorrow, or you can go on now."))
     .toBeVisible();
-  await expect.element(page.getByText("You finished “The Scene snack” today")).toBeVisible();
+  expect(steps()).toEqual([
+    "Repeat 4 phrases, done",
+    "Learn “The Scene snack”, done5 phrases",
+    "Repeat more phrases, done",
+  ]);
   expect(document.querySelectorAll('[data-slot="path-stroke-done"]')).toHaveLength(5);
-  await expect.element(page.getByText(/\d/)).not.toBeInTheDocument();
   expectTargets(page.getByRole("main").element());
   expectDoneFits();
   expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(window.innerHeight);
@@ -142,29 +147,13 @@ test("then Home says that the day is done, shows its Scene, and leads on, also a
   await expect.element(heading).not.toBeInTheDocument();
 });
 
-test.each([
-  ["a short name", content, 1],
-  ["the longest one", longNameCatalog, 2],
-])(
-  "with %s the arrow stands right behind the line, and the room under it is the same",
-  async (_, catalog, rows) => {
-    const app = await openHome(met, 1, met, false, catalog);
-    await finishTheDay(app);
-    const link = page.getByRole("link", { name: /^You finished “.+” today$/ });
-    await expect.element(link).toBeVisible();
-    const box = boxOf(link.element());
-    const [start] = [...link.element().children].map(boxOf);
-    const today = boxOf(only('[data-slot="day-done"] a[href^="/topics/"] > :last-child > span'));
-    const arrow = boxOf(only('[data-slot="day-done"] a[href^="/topics/"] svg'));
-    if (start === undefined) throw new Error("no line");
-    expect(Math.round((today.top - start.top) / start.height)).toBe(rows - 1);
-    expect(arrow.left - today.right).toBeLessThan(8);
-    expect(arrow.top).toBeLessThan(today.bottom);
-    expect(arrow.bottom).toBeGreaterThan(today.top);
-    expect(Math.abs(box.bottom - today.bottom - 12)).toBeLessThan(3);
-    expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(window.innerHeight);
-  },
-);
+test("with the longest name of a Scene the end of the day still fits a small phone", async () => {
+  const app = await openHome(met, 1, met, false, longNameCatalog);
+  await finishTheDay(app);
+  await expect.element(page.getByText(/Learn “When something goes wrong”/)).toBeVisible();
+  expectDoneFits();
+  expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(window.innerHeight);
+});
 
 test("a phone that was closed overnight starts the next day when it is opened again", async () => {
   const app = await openHome();
@@ -173,7 +162,7 @@ test("a phone that was closed overnight starts the next day when it is opened ag
   await app.clock.sleep(24 * 60 * 60 * 1000);
   document.dispatchEvent(new Event("visibilitychange"));
   await expect.element(page.getByText("That is all for today")).not.toBeInTheDocument();
-  await expect.element(page.getByText(/come(s)? first/)).toBeVisible();
+  await expect.poll(stepOfNow).toContain("Repeat 4 phrases");
 });
 
 test("Finish over the first of the three leaves them all, and no old phrase comes any more today", async () => {
@@ -189,7 +178,7 @@ test("Finish over the first of the three leaves them all, and no old phrase come
   expect(app.address()).toBe(`/phrases/${nextScene}`);
   await app.router.navigate({ to: "/" });
   await expect.element(page.getByRole("link", { name: /^Continue: / })).toBeVisible();
-  await expect.element(page.getByText(/come first/)).not.toBeInTheDocument();
+  await expect.poll(stepOfNow).toContain("Learn “The Scene way”");
 });
 
 test("where the Topic ends too, the end of the day leads to the next new Topic", async () => {
@@ -210,7 +199,9 @@ test("the same phrase opened from Phrases, a link or Saved leads on as always", 
   await app.router.navigate({ to: "/phrases/$id", params: { id: lastNew } });
   await expect.element(title()).toHaveTextContent(meaningOf(lastNew));
   await expect.element(page.getByRole("link", { name: "Next phrase" })).toBeVisible();
-  await expect.element(page.getByText("Next: phrases from earlier days")).not.toBeInTheDocument();
+  await expect
+    .element(page.getByText("Next: up to 3 phrases from earlier days"))
+    .not.toBeInTheDocument();
   await expect.element(page.getByRole("link", { name: /^Go on to / })).not.toBeInTheDocument();
 });
 
@@ -292,27 +283,14 @@ test("somebody who hears every old phrase again and the new ones sees that the d
   await expect.element(heading).toBeVisible();
 });
 
-test("on the first day the last phrase of a Scene leads on as always", async () => {
+test("the first day ends after its Scene too", async () => {
   const app = await openHome(met, 0);
   await pressButton(page.getByRole("link", { name: /^Continue: / }));
   await goToTheLastNewOne(app);
-  await expect.element(page.getByRole("link", { name: "Next phrase" })).toBeVisible();
-  await expect.element(page.getByRole("link", { name: "Finish" })).not.toBeInTheDocument();
-});
-
-test("the Scene of the day leads to its phrases in the list of the Topic", async () => {
-  const app = await openHome();
-  await finishTheDay(app);
-  await page.getByRole("link", { name: "You finished “The Scene snack” today" }).click();
-  await expect.poll(app.address).toBe("/topics/first-days");
-  const heading = page.getByRole("heading", { level: 2, name: "The Scene snack" });
-  await expect.element(heading).toBeInViewport();
-  expect(window.scrollY).toBeGreaterThan(0);
-  await expect
-    .poll(() => document.activeElement?.closest("section")?.textContent)
-    .toContain("The Scene snack");
-  await app.router.navigate({ to: "/" });
+  await pressButton(page.getByRole("link", { name: "Finish" }));
+  await expect.poll(app.address).toBe("/");
   await expect.element(page.getByText("That is all for today")).toBeVisible();
+  expect(steps()).toEqual(["Learn “The Scene snack”, done5 phrases"]);
 });
 
 test("one that the Learner did not remember is kept, also when they say so before the sound ends", async () => {
@@ -355,13 +333,13 @@ test("the warning of a phrase stands on its page before Play and after it", asyn
   expect(boxOf(warning.element())).toEqual(before);
 });
 
-test("two old phrases are two strokes, and one is said in the singular", async () => {
+test("two old phrases are two strokes, and they stay one step until both are done", async () => {
   await openHome(met.slice(0, 2));
   await pressButton(wayOn());
   await expect.element(trail(1, 2)).toBeInTheDocument();
   await pressButton(page.getByRole("button", { name: "Next phrase" }));
   await pressButton(page.getByRole("link", { name: "Back to Home" }));
-  await expect.element(page.getByText("A phrase from an earlier day comes first")).toBeVisible();
+  await expect.poll(stepOfNow).toContain("Repeat 2 phrases");
 });
 
 test("the page fits a small phone, and with text twice as large nothing stands outside of it", async () => {
@@ -396,8 +374,19 @@ test("at 320 px, where the 14 strokes have no room, a number says how far the Le
 test("somebody who learned everything today sees Home as always", async () => {
   await openHome(met, 0);
   await expect.element(page.getByRole("link", { name: /^Continue: / })).toBeVisible();
-  await expect.element(page.getByText(/come first/)).not.toBeInTheDocument();
+  expect(steps()).toEqual(["Learn “The Scene snack”2 of 5 doneThe Topic first-days"]);
 });
+
+/** The program of today, step by step. */
+function steps(): string[] {
+  return [...document.querySelectorAll('[data-slot="day-steps"] li')].map(
+    ({ textContent }) => textContent,
+  );
+}
+
+function stepOfNow(): string | undefined {
+  return document.querySelector('[data-slot="day-steps"] [aria-current="step"]')?.textContent;
+}
 
 /** Those of this phrase and of the ones beside it, which a swipe shows. */
 function endLines(): string[] {

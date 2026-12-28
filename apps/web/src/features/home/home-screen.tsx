@@ -14,14 +14,13 @@ import type { DayEnd } from "../old-lines/met-days.ts";
 import { earlierTitle } from "../old-lines/names.ts";
 import { FinishedNote } from "../topics/finished-note.tsx";
 import type { NextPhrase } from "../topics/next-phrase.ts";
-import { TopicPicture } from "../topics/topic-picture.tsx";
 import { HomeFrame } from "./home-frame.tsx";
-import { howManyDone } from "./how-many-done.ts";
+import { dayTitle, firstSteps, type DayStep } from "./day-step.ts";
+import { DayStepsList } from "./day-steps-list.tsx";
 import { KnownNote } from "./known-note.tsx";
 import { ScenePath } from "./scene-path.tsx";
 import { TopicFinishedNote } from "./topic-finished-note.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
-import { inWholeNames } from "../../lib/in-whole-names.ts";
 
 export interface HomeScreenProps extends HomeSource {
   voice: Voice;
@@ -34,13 +33,15 @@ export interface HomeScreenProps extends HomeSource {
   hasSaidLines?: boolean;
   /** How many phrases from earlier days are left for today. They come before the next one. */
   oldPhrases?: number;
+  /** The program of today. Without it only the new phrases are known. */
+  steps?: readonly DayStep[] | undefined;
   /** What ends the day, which the pages of the phrases hand on. */
   dayEnd?: DayEnd | undefined;
 }
 
 /**
- * The Home tab on a phone: the Scene the Learner is in, as a path of strokes with the ball at the next
- * phrase, and one button that opens this phrase. Nothing else to choose, and no Review, hands-free, days
+ * The Home tab on a phone: the program of today, its new phrases as a path of strokes with the ball at the next
+ * one, and one button that goes on with it. Nothing else to choose, and no Review, hands-free, days
  * left or time of day (ch.07 §1B).
  */
 export function HomeScreen({
@@ -50,6 +51,7 @@ export function HomeScreen({
   soundsMark,
   hasSkipped = false,
   oldPhrases = 0,
+  steps,
   dayEnd,
   hasSaidLines = false,
   ...source
@@ -77,6 +79,7 @@ export function HomeScreen({
           hasPaidAccess={source.hasPaidAccess}
           isWaiting={source.isWaiting}
           oldPhrases={oldPhrases}
+          steps={steps ?? firstSteps(next, done)}
           dayEnd={dayEnd}
         />
       )}
@@ -95,6 +98,7 @@ interface SceneOnHomeProps extends Pick<HomeSource, "isWaiting" | "hasPaidAccess
   focusReturn: FocusReturn;
   soundsMark: SoundsMark;
   oldPhrases: number;
+  steps: readonly DayStep[];
   dayEnd: DayEnd | undefined;
 }
 
@@ -111,6 +115,7 @@ function SceneOnHome({
   soundsMark,
   isWaiting,
   oldPhrases,
+  steps,
   dayEnd,
 }: SceneOnHomeProps) {
   const { topic, scene, phrase, index, isRepeat } = next;
@@ -126,8 +131,7 @@ function SceneOnHome({
   const isBegun = topic.scenes.some(({ phrases }) => phrases.some(({ id }) => done.has(id)));
   const goOn = isBegun ? "Continue" : "Start";
   const act = isRepeat ? "Repeat" : goOn;
-  const first =
-    oldPhrases === 1 ? "A phrase from an earlier day comes first" : `${earlierTitle} come first`;
+  const isNoteFirst = isFinished || finishedTopic !== undefined;
   const opener = useOpener(focusReturn, openerIn("home", "start"));
   const start = useRef<HTMLAnchorElement>(null);
   const { ref: openerRef } = opener;
@@ -153,80 +157,38 @@ function SceneOnHome({
         seen !== undefined && seen.scene !== name && "motion-safe:animate-home-scene",
       )}
     >
-      {isRepeat || finishedTopic !== undefined ? (
-        <div className="shrink-0 sideways:flex sideways:gap-4">
-          {isFinished && (
-            <FinishedNote
-              title="h2"
-              topics={topics}
-              hasPaidAccess={hasPaidAccess}
-              wayToTopics={{ from: "home", focusReturn }}
-              {...noteLook}
-            />
-          )}
-          {finishedTopic !== undefined && <TopicFinishedNote topic={finishedTopic} {...noteLook} />}
-          <div
-            className={cn(
-              "flex items-center gap-x-3 pt-5 short:pt-4 sideways:flex-3 sideways:pt-0 tall:pt-8",
-              finishedTopic !== undefined && "pt-8 tall:pt-12",
-            )}
-          >
-            <TopicPicture
-              topic={topic.id}
-              drawing="small"
-              className="size-[48px] rounded-[14px] tall:size-[64px] tall:rounded-[18px]"
-            />
-            <div className="min-w-0 flex-1">
-              <p className="text-ui-sm text-muted-foreground">
-                {finishedTopic === undefined ? topic.title : "New Topic"}
-              </p>
-              <p
-                id={isFinished || finishedTopic !== undefined ? undefined : "home-scene"}
-                className="text-[1.25rem] leading-7 tracking-[-0.01em] wrap-anywhere short:text-ui-lead-lg"
-              >
-                {finishedTopic === undefined ? inWholeNames(scene.title) : topic.title}
-              </p>
-            </div>
-          </div>
-        </div>
-      ) : (
-        <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 pt-2 tall:pt-4">
-          <TopicPicture
-            topic={topic.id}
-            drawing="large"
-            className="size-[80px] rounded-[20px] sideways:size-[56px] sideways:rounded-[16px] tall:size-[112px] tall:rounded-[28px]"
-          />
-          <div className="min-w-[min(100%,10rem)] flex-1">
-            <p className="text-ui-lead text-muted-foreground">{topic.title}</p>
-            <h2 id="home-scene" className="mt-0.5 text-ui-scene text-balance wrap-anywhere">
-              {inWholeNames(scene.title)}
-            </h2>
-          </div>
-        </div>
+      {isFinished && (
+        <FinishedNote
+          title="h2"
+          topics={topics}
+          hasPaidAccess={hasPaidAccess}
+          wayToTopics={{ from: "home", focusReturn }}
+          {...noteLook}
+        />
       )}
-      <p
+      {finishedTopic !== undefined && <TopicFinishedNote topic={finishedTopic} {...noteLook} />}
+      <h2
+        id={isNoteFirst ? undefined : "home-scene"}
         className={cn(
-          "flex shrink-0 flex-wrap justify-between gap-x-4 pt-3 text-ui-sm sideways:pt-1 tall:pt-5",
-          isRepeat && "short:pt-2 sideways:pt-3",
+          "shrink-0 text-ui-xl short:text-ui-lead-lg sideways:text-ui-lead-lg",
+          isNoteFirst ? "pt-5 text-ui-lead-lg short:pt-3" : "pt-1 tall:pt-3",
+          steps.length === 0 && "sr-only",
         )}
       >
-        {oldPhrases > 0 ? (
-          <span>{first}</span>
-        ) : (
-          <span aria-hidden="true">
-            <span className="text-muted-foreground">{lead}</span> {meaning}
-          </span>
-        )}
-        {!isRepeat && oldPhrases === 0 && (
-          <span aria-hidden="true" className="whitespace-nowrap text-muted-foreground">
-            {howManyDone(doneHere, scene.phrases.length)}
-          </span>
-        )}
-        <span className="sr-only">
-          {`${oldPhrases > 0 ? ". " : ""}${lead}: ${phrase.meaning} ${index + 1} of ${scene.phrases.length}.${count}`}
-        </span>
+        {dayTitle}
+      </h2>
+      <DayStepsList steps={steps} className="pt-1" />
+      {isRepeat && (
+        <p aria-hidden="true" className="shrink-0 pt-3 text-ui-sm short:hidden sideways:hidden">
+          <span className="text-muted-foreground">{lead}</span> {meaning}
+        </p>
+      )}
+      <p className="sr-only">
+        {`${lead}: ${phrase.meaning} ${index + 1} of ${scene.phrases.length}.${count}`}
       </p>
-      <div className="flex flex-1 flex-col">
+      <div
+        className={cn("flex flex-1 flex-col", finishedTopic !== undefined && "compact:*:hidden")}
+      >
         <ScenePath
           scene={scene}
           voice={voice}

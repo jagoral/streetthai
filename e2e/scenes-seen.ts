@@ -1,16 +1,15 @@
 import type { Page } from "@playwright/test";
 
-/** Notes on every frame which Scene titles can be seen, from the next load of a page on. */
+/** Notes on every frame which Scenes the steps of today name, from the next load of a page on. */
 export async function recordScenes(page: Page): Promise<void> {
   await page.addInitScript(() => {
     const seen: string[] = [];
     Object.assign(window, { scenesSeen: seen });
     const look = () => {
-      for (const title of document.querySelectorAll("h2")) {
-        const text = title.textContent ?? "";
-        if (title.checkVisibility({ visibilityProperty: true }) && !seen.includes(text)) {
-          seen.push(text);
-        }
+      for (const step of document.querySelectorAll('[data-slot="day-steps"] li')) {
+        const title = /Learn “(.+)”/.exec(step.textContent ?? "")?.[1];
+        if (title === undefined || seen.includes(title)) continue;
+        if (step.checkVisibility({ visibilityProperty: true })) seen.push(title);
       }
       requestAnimationFrame(look);
     };

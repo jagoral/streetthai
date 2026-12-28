@@ -7,9 +7,8 @@ import {
 import { expect, test } from "vitest";
 import { doneDay, endOfDay } from "../src/features/old-lines/day-done.ts";
 import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
-import { offerFrom, offerToday } from "../src/features/old-lines/offer.ts";
-import { oldLines } from "../src/features/old-lines/old-lines.ts";
-import { untilOf } from "../src/features/old-lines/end-of-day.ts";
+import { daySteps } from "../src/features/old-lines/day-steps.ts";
+import { chooseDay } from "../src/features/old-lines/end-of-day.ts";
 import { nextOnHome } from "../src/features/topics/next-phrase.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { course, oldPhrasesCatalog as content } from "./old-phrases-library.ts";
@@ -28,12 +27,120 @@ test("a day is done after its old phrases and its Scene, and what follows has a 
   });
 });
 
-test("the first day is never done, however much was learned", () => {
+test("the first day ends after its Scene too, and Next on its last phrase leads there", () => {
   const phone = device();
   phone.open();
-  phone.meet(...breakfast);
-  phone.open();
+  expect(phone.offered()).toEqual([]);
+  phone.meet(...breakfast.slice(0, -1));
   expect(phone.done()).toBeUndefined();
+  expect(phone.end()).toEqual({ until: breakfast.at(-1), left: 0 });
+  phone.meet(...breakfast.slice(-1));
+  phone.open();
+  expect(phone.done()).toMatchObject({ scene: { id: "breakfast" }, next: { id: snack[0] } });
+  phone.openPage(snack[0] ?? "");
+  expect(phone.done()).toBeUndefined();
+});
+
+test("a Learner who goes on in another Topic ends the day there", () => {
+  const phone = secondDay();
+  phone.hearOld();
+  phone.meet(...snack.slice(0, 1));
+  phone.learnNext("use-meter");
+  phone.open();
+  expect(phone.until()).toBe("stop-here");
+  phone.meet("use-meter", "turn-left-here", "stop-here");
+  expect(phone.done()).toMatchObject({ scene: { id: "taxi" }, next: { id: snack[1] } });
+});
+
+test("a Topic that is chosen after the new phrases of today waits until the old ones are done", () => {
+  const phone = longerDay();
+  phone.meet(...snack.slice(1));
+  phone.learnNext("use-meter");
+  phone.open();
+  expect(phone.until()).toBe(snack.at(-1));
+  expect(phone.steps()).toEqual([
+    "done: Repeat 4 phrases",
+    "done: Learn “The Scene snack” 5 phrases",
+    "now: Repeat more phrases up to 2",
+  ]);
+  phone.hearOld();
+  expect(phone.steps().at(-1)).toBe("done: Repeat more phrases");
+  expect(phone.done()?.next.name).toBe("The Topic getting-around");
+});
+
+test("a Topic that is chosen after the end changes what comes next, and the day stays done", () => {
+  const phone = doneToday();
+  phone.learnNext("use-meter");
+  phone.open();
+  expect(phone.done()?.next).toEqual({
+    id: "use-meter",
+    name: "The Topic getting-around",
+    isNewTopic: true,
+  });
+  expect(phone.steps().every((step) => step.startsWith("done"))).toBe(true);
+  phone.meet("use-meter");
+  expect(phone.done()).toBeUndefined();
+  expect(phone.steps().at(-1)).toBe("now: Learn “The Scene taxi” 1 of 3 done");
+});
+
+test("the steps of a day: old phrases, the new ones with how many are done, and the other old ones", () => {
+  const phone = longerDay({ hasLeftOld: false });
+  expect(phone.steps()).toEqual([
+    "now: Repeat 4 phrases",
+    "later: Learn “The Scene snack” 1 of 5 done",
+    "later: Repeat more phrases up to 2",
+  ]);
+  phone.leaveBefore();
+  phone.meet(...snack.slice(1, 3));
+  expect(phone.steps()).toEqual([
+    "done: Repeat 4 phrases",
+    "now: Learn “The Scene snack” 3 of 5 done",
+    "later: Repeat more phrases up to 2",
+  ]);
+  phone.meet(...snack.slice(3));
+  expect(phone.steps().at(-1)).toBe("now: Repeat more phrases up to 2");
+  phone.hearOld();
+  expect(phone.steps().map((step) => step.split(":")[0])).toEqual(["done", "done", "done"]);
+});
+
+test("the first day has the conversation as its first step, and only the new phrases without it", () => {
+  const phone = device();
+  phone.open();
+  expect(phone.steps(true)).toEqual([
+    "done: Your first conversation",
+    "now: Learn “The Scene breakfast” 5 phrases",
+  ]);
+  expect(phone.steps()).toEqual(["now: Learn “The Scene breakfast” 5 phrases"]);
+});
+
+test("whoever goes on after the end sees what they learn then, and somebody who knows everything only repeats", () => {
+  const phone = doneToday();
+  phone.openPage(course[10] ?? "");
+  expect(phone.steps().at(-1)).toBe("now: Learn “The Scene way” 4 phrases");
+  const all = device();
+  all.open();
+  all.meet(...course, "use-meter", "turn-left-here", "stop-here");
+  all.at(24 + 9);
+  all.open();
+  expect(all.steps()).toEqual(["now: Repeat 4 phrases"]);
+  all.leaveOld();
+  expect(all.steps()).toEqual(["done: Repeat 4 phrases"]);
+});
+
+test("the Pass brings new phrases to somebody who knew everything, also after a repeat today", () => {
+  const catalog = library({ pay }, { access: "pass", scenes: { way } });
+  const sameDay = device(catalog);
+  sameDay.meet(...pay);
+  const nextDay = dayAfterLearning(pay, catalog);
+  nextDay.open();
+  nextDay.hearOld();
+  for (const phone of [sameDay, nextDay]) {
+    phone.open();
+    phone.buyPass();
+    phone.open();
+    expect(phone.until()).toBe(way.at(-1));
+    expect(phone.steps().at(-1)).toBe("now: Learn “The Scene way” 3 phrases");
+  }
 });
 
 test("a part of a day is not a day: neither the old phrases alone, nor the Scene without its last one, nor the Scene alone", () => {
@@ -158,11 +265,7 @@ test("with more of them they end the day, and it says how many are left", () => 
   expect(longer.end()).toEqual({ until: snack.at(-1), left: 2 });
 });
 
-test("the last new phrase ends nothing on the first day, and nothing where no new one follows", () => {
-  const phone = device();
-  phone.open();
-  phone.meet(...breakfast.slice(0, 4));
-  expect(phone.end()).toBeUndefined();
+test("the last new phrase ends nothing where no new one follows", () => {
   const last = device();
   last.open();
   last.meet(...course, "use-meter", "turn-left-here");
@@ -322,6 +425,17 @@ function secondDay() {
   return phone;
 }
 
+/** The second day of somebody who learned six phrases on the first one, so two old ones come after the new ones. */
+function longerDay({ hasLeftOld = true } = {}) {
+  const phone = device();
+  phone.open();
+  phone.meet(...breakfast, ...snack.slice(0, 1));
+  phone.at(24 + 9);
+  phone.open();
+  if (hasLeftOld) phone.leaveBefore();
+  return phone;
+}
+
 function doneToday() {
   const phone = secondDay();
   phone.hearOld();
@@ -371,13 +485,9 @@ function device(first: ContentCatalog = content) {
     reload() {
       ({ metDays, places } = create());
     },
-    /** What Home does when it opens: it chooses the old phrases of a new day. */
+    /** What Home does when it opens: it chooses what today brings. */
     open() {
-      if (offerToday(metDays) !== undefined) return;
-      const { due } = oldLines({ ...source(), hasPaidAccess });
-      const offer = offerFrom(due, metDays.missed(), metDays.today());
-      const until = untilOf(catalog.topics, places.read(), hasPaidAccess);
-      if (offer.lines.length > 0) metDays.keepOffer({ ...offer, until });
+      chooseDay(source());
     },
     meet(...ids: readonly string[]) {
       for (const id of ids) places.meet({ id });
@@ -392,6 +502,20 @@ function device(first: ContentCatalog = content) {
     leaveOld(...others: readonly string[]) {
       passed([...others, ...(metDays.offer()?.lines ?? [])]);
     },
+    /** Leaves the old phrases that come before the new ones. */
+    leaveBefore() {
+      passed(metDays.offer()?.lines.slice(0, 4) ?? []);
+    },
+    /** What "Learn this next" remembers in the Topic of this phrase. */
+    learnNext(id: string) {
+      places.open({ id });
+      places.start({ id });
+    },
+    /** The program of today as Home shows it. */
+    steps: (hadConversation = false) =>
+      daySteps({ ...source(), hadConversation }).map(({ state, text, detail }) =>
+        [`${state}: ${text}`, detail].filter((part) => part !== undefined).join(" "),
+      ),
     end: () => endOfDay(source()),
     done: () => doneDay(source()),
   };

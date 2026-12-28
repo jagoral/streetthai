@@ -4,8 +4,10 @@ import {
   lazy,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
+  type ComponentType,
   type ReactNode,
   type Ref,
 } from "react";
@@ -38,6 +40,7 @@ import { offerToday } from "../../features/old-lines/offer.ts";
 import { useToday } from "../../features/old-lines/use-today.ts";
 import { ErrorFallback } from "../../components/error-fallback.tsx";
 import { hasExchange } from "../../lib/area-switch.ts";
+import { FocusHandover, takeFocus, type LeftFocus } from "../../lib/focus-handover.tsx";
 import { useOpener } from "../../lib/focus-return.ts";
 import type { SentBefore } from "../../lib/signed-out.ts";
 import { ByWidth } from "../../stage/by-width.tsx";
@@ -264,22 +267,64 @@ function isMissing(matches: Preloaded): boolean {
 }
 
 /**
- * Only a day after the first one needs it, so it is not in the code that Home starts with. Where it does not
- * load, Home goes on with the new phrases.
+ * The program of today. It is not in the code that Home starts with. Where it does not load, Home goes on with
+ * the new phrases.
  */
-const WithOldPhrases = lazy(async () => {
+async function loadProgram(): Promise<Program> {
+  if (loadedProgram !== undefined) return loadedProgram;
   try {
     const [part] = await Promise.all([
       import("../../features/old-lines/day-on-home.tsx"),
       isDesktopWindow() && import("../../features/old-lines/old-phrase-stage.tsx"),
     ]);
-    return { default: part.WithOldPhrases };
+    loadedProgram = part.WithOldPhrases;
+    return loadedProgram;
   } catch {
-    return { default: ({ children }: DayOnHomeProps) => children(dayWithoutOldPhrases) };
+    return ProgramWithoutOldPhrases;
   }
-});
+}
 
-const dayWithoutOldPhrases: DayOnHome = { left: 0, instead: undefined, end: undefined };
+type Program = ComponentType<DayOnHomeProps>;
+
+let loadedProgram: Program | undefined;
+
+function ProgramWithoutOldPhrases({ children }: DayOnHomeProps) {
+  return children(dayWithoutOldPhrases);
+}
+
+/**
+ * The program, once it is loaded. It builds the page again, so it waits for the end of a sound, and of a press on Play
+ * whose sound is still to come. Nobody loses a phrase that they have just started.
+ */
+function useProgram(isAsked: boolean, isSounding: boolean): Program | undefined {
+  const [loaded, setLoaded] = useState<LoadedProgram>({ program: loadedProgram });
+  const [shown, setShown] = useState<LoadedProgram>({ program: undefined });
+  const { program } = loaded;
+  if (isAsked && !isSounding && program !== undefined && shown.program === undefined)
+    setShown(loaded);
+  useEffect(() => {
+    if (!isAsked || program !== undefined) return undefined;
+    let isHere = true;
+    void loadProgram().then((next) => {
+      if (isHere) setLoaded({ program: next });
+    });
+    return () => {
+      isHere = false;
+    };
+  }, [isAsked, program]);
+  return shown.program;
+}
+
+interface LoadedProgram {
+  readonly program: Program | undefined;
+}
+
+const dayWithoutOldPhrases: DayOnHome = {
+  left: 0,
+  instead: undefined,
+  steps: undefined,
+  end: undefined,
+};
 
 interface AskedDay {
   readonly on: LocalDay | undefined;
@@ -329,10 +374,20 @@ function HomePage() {
   if (hydrated && today !== undefined && asked.on !== today) {
     const met = metDays.read();
     const isOld = [...met.values()].some(({ last }) => last < today);
-    const hasUnknown = places.read().opened.some((id) => !met.has(id));
-    const hasEarlier = isOld || hasUnknown || offerToday(metDays) !== undefined;
+    const { opened, unheard = [] } = places.read();
+    const hasUnknown = opened.some((id) => !met.has(id) && !unheard.includes(id));
+    const hasReturned = (offerToday(metDays)?.lines.length ?? 0) > 0;
+    const hasEarlier = isOld || hasUnknown || hasReturned;
     setAsked({ on: today, hasEarlier });
   }
+  const [isSounding, setSounding] = useState(false);
+  const Program = useProgram(asked.on !== undefined, isSounding);
+  const leftFocus = useRef<LeftFocus>(undefined);
+  useLayoutEffect(() => {
+    if (Program === undefined || leftFocus.current === undefined) return;
+    takeFocus(leftFocus.current);
+    leftFocus.current = undefined;
+  }, [Program]);
   const shared = { clock, audio, slower, voice, asksVoice, onVoiceChange: choose, saving };
   const show = (day?: DayOnHome, isWaiting = source.isWaiting) =>
     day?.instead || (
@@ -348,6 +403,7 @@ function HomePage() {
             focusReturn={focusReturn}
             soundsMark={soundsMark}
             oldPhrases={day?.left ?? 0}
+            steps={day?.steps}
             dayEnd={day?.end && { until: day.end.until, left: day.end.left }}
           />
         }
@@ -360,24 +416,29 @@ function HomePage() {
             hasSkipped={hasSkipped}
             hasSaidLines={hasSaidLines}
             endOfDay={day?.end}
+            steps={day?.steps}
+            isBeforeProgram={day === undefined}
+            onSound={day === undefined ? setSounding : undefined}
             focusReturn={focusReturn}
             memory={stage}
           />
         }
       />
     );
-  if (!asked.hasEarlier) return show();
+  if (Program === undefined) {
+    const isWaiting = (asked.on !== undefined && asked.hasEarlier) || source.isWaiting;
+    return <FocusHandover left={leftFocus}>{show(undefined, isWaiting)}</FocusHandover>;
+  }
   return (
-    <Suspense fallback={show(undefined, true)}>
-      <WithOldPhrases
+    <Suspense fallback={show(undefined, asked.hasEarlier || source.isWaiting)}>
+      <Program
         key={today}
         source={{ ...source, metDays }}
         stage={shared}
-        focusReturn={focusReturn}
-        memory={stage}
+        hadConversation={hasSaidLines && !asked.hasEarlier}
       >
         {show}
-      </WithOldPhrases>
+      </Program>
     </Suspense>
   );
 }

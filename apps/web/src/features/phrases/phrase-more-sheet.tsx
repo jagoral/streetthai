@@ -4,16 +4,14 @@ import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
-import { ShowThaiSheet, showThaiGutter } from "../../components/show-thai-sheet.tsx";
-import { ThaiToShow } from "../../components/thai-to-show.tsx";
 import {
   BottomSheet,
   BottomSheetContent,
   BottomSheetHeader,
   BottomSheetTrigger,
 } from "../../components/ui/bottom-sheet.tsx";
-import { Sheet } from "../../components/ui/sheet.tsx";
 import { SwitchTrack } from "../../components/switch-track.tsx";
+import { useLate } from "../../lib/use-late.ts";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import { asTitle } from "../../lib/as-title.ts";
 import { takeEarlyTap } from "../../lib/early-tap.ts";
@@ -75,6 +73,7 @@ export function PhraseMoreSheet({
 }: PhraseMoreSheetProps) {
   const [open, setOpen] = useState<"more" | "local" | "polite" | undefined>(undefined);
   const button = useRef<HTMLButtonElement>(null);
+  const LineSheet = useLate(loadLineSheet, open === "more" || open === "local");
   const line = card.lines[voice];
   const large = explained?.line ?? line;
   const sounds = useSoundsOpener(openerIn("more", card.id));
@@ -178,29 +177,22 @@ export function PhraseMoreSheet({
         onChoose={onVoiceChange}
         sample={card}
       />
-      <Sheet open={open === "local"} onOpenChange={(next) => setOpen(next ? "local" : undefined)}>
-        <ShowThaiSheet
-          title={asTitle(card.meaning)}
+      {LineSheet !== undefined && (
+        <LineSheet
+          open={open === "local"}
+          onOpenChange={(next) => setOpen(next ? "local" : undefined)}
+          meaning={asTitle(card.meaning)}
+          line={line}
           playback={playback}
-          clipSource={line.clip?.source}
           finalFocus={button}
-        >
-          <div
-            className={cn(
-              showThaiGutter,
-              "flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain pt-4 wrap-anywhere",
-            )}
-          >
-            <p className="text-ui-md text-muted-foreground">{asTitle(card.meaning)}</p>
-            <div className="my-auto py-6">
-              <ThaiToShow line={line} />
-            </div>
-          </div>
-        </ShowThaiSheet>
-      </Sheet>
+        />
+      )}
     </>
   );
 }
+
+/** Show to a local. Its code loads with the menu, because a page of a phrase has to open fast. */
+const loadLineSheet = () => import("./show-line-sheet.tsx").then((part) => part.ShowLineSheet);
 
 interface MeaningsSwitchProps {
   setting: MeaningsSetting;

@@ -74,7 +74,9 @@ export interface MetDaysStore {
   miss(id: string, isMissed: boolean): void;
   /** The lines that came back last. */
   offer(): Offer | undefined;
-  /** Keeps the lines that come back today. Once there are some for today they stay, and only `passed` grows. */
+  /** Moves the end of today to another phrase. */
+  moveEnd(until: string): void;
+  /** Keeps what today brings. Once there are lines and an end for today they stay, and only `passed` grows. */
   keepOffer(offer: Offer): void;
 }
 
@@ -168,11 +170,19 @@ export function createMetDaysStore(
     missed: () => new Set(record()?.missed),
     miss,
     offer: () => record()?.offer,
+    moveEnd(until) {
+      const kept = record();
+      if (kept?.offer !== undefined && isNow(kept.offer.day))
+        keep({ ...kept, offer: { ...kept.offer, until } });
+    },
     keepOffer(offer) {
       const kept = record();
       const made = kept?.offer !== undefined && isNow(kept.offer.day) ? kept.offer : offer;
+      const lines = made.lines.length > 0 ? made.lines : offer.lines;
       const passed = [...new Set([...made.passed, ...offer.passed])];
-      keep({ ...(kept ?? { last: today(), lines: new Map() }), offer: { ...made, passed } });
+      const until = made.until ?? offer.until;
+      const next = { day: made.day, lines, passed, ...(until !== undefined && { until }) };
+      keep({ ...(kept ?? { last: today(), lines: new Map() }), offer: next });
     },
   };
 }

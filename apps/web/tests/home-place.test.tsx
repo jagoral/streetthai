@@ -96,7 +96,7 @@ test.each([
     await expect.poll(address).toBe("/phrases/how-much");
     await router.navigate({ to: "/" });
     const home = page.getByRole("main");
-    await expect.element(home.getByText("Iced tea and a snack")).toBeVisible();
+    await expect.element(home.getByText("Learn “Iced tea and a snack”")).toBeVisible();
     await expect.element(home.getByText(/How much is this/).first()).toBeVisible();
   },
 );
@@ -117,7 +117,7 @@ test("a clip that never sounded does not count as heard", async () => {
 test("on a desktop Enter goes on and is done with the phrase, and Down only looks", async () => {
   await page.viewport(1280, 800);
   const { address, router } = await mountApp("/phrases/not-spicy");
-  const count = page.getByText(/^\d of 5 phrases done$/);
+  const count = page.getByText(/^\d of 5 done$/);
   await expect.element(page.getByRole("link", { name: /^Not spicy, please/ })).toBeVisible();
   await userEvent.keyboard("{ArrowDown}");
   await expect.poll(address).toBe("/phrases/no-chili");
@@ -133,7 +133,7 @@ test("on a desktop Enter goes on and is done with the phrase, and Down only look
   await userEvent.keyboard("{Enter}");
   await expect.poll(address).toBe("/phrases/no-chili");
   await router.navigate({ to: "/" });
-  await expect.element(count).toHaveTextContent("1 of 5 phrases done");
+  await expect.element(count).toHaveTextContent("1 of 5 done");
 });
 
 const heading = (name: string) => page.getByRole("heading", { level: 2, name });
@@ -149,7 +149,7 @@ describe("the way from Home to the page of its phrase, on a desktop", () => {
     await page.getByRole("button", { name: "Play: Not spicy, please." }).click();
     await soundBegins(app.audio);
     app.audio.finish();
-    await expect.element(page.getByText("1 of 5 phrases done")).toBeVisible();
+    await expect.element(page.getByText("1 of 5 done")).toBeVisible();
     await toPage.click();
     await expect.poll(app.address).toBe("/phrases/not-spicy");
     await expect.element(page.getByRole("button", { name: /^They may say/ }).first()).toBeVisible();
@@ -200,14 +200,14 @@ test.each([
       learnedToday(opened),
     ]);
     const { router } = await mountApp("/", { local });
-    await expect.element(page.getByText("Iced tea and a snack")).toBeVisible();
+    await expect.element(page.getByText("Learn “Iced tea and a snack”")).toBeVisible();
     await router.navigate({ to: "/phrases/$id", params: { id: "not-spicy" } });
     await expect
       .poll(() => JSON.parse(local.get(placesKey) ?? ""))
       .toEqual({ opened, recent: [...opened.slice(1), "not-spicy"] });
     await router.navigate({ to: "/" });
-    await expect.element(page.getByText("Iced tea and a snack")).toBeVisible();
-    await expect.element(page.getByText("Breakfast at Lek's")).not.toBeInTheDocument();
+    await expect.element(page.getByText("Learn “Iced tea and a snack”")).toBeVisible();
+    await expect.element(page.getByText(/Breakfast at Lek's/)).not.toBeInTheDocument();
   },
 );
 
@@ -229,7 +229,7 @@ test("with the Pass, Home goes on in a paid Topic", async () => {
     signedInAs: learner,
     serve: (server) => server.passUntil(daysAfter(40)),
   });
-  await expect.element(page.getByRole("heading", { name: "Order it your way" })).toBeVisible();
+  await expect.element(page.getByText("Learn “Order it your way”")).toBeVisible();
 });
 
 test("when the Pass has ended or access is not known, Home goes on in the last free Topic", async () => {
@@ -238,9 +238,7 @@ test("when the Pass has ended or access is not known, Home goes on in the last f
     signedInAs: learner,
     neverAnswers: true,
   });
-  await expect
-    .element(page.getByRole("heading", { level: 2, name: "Iced tea and a snack" }))
-    .toBeVisible();
+  await expect.element(page.getByText("Learn “Iced tea and a snack”")).toBeVisible();
 });
 
 test("while Home waits for the access of a Learner who had the Pass, Play and Next phrase rest", async () => {
@@ -283,7 +281,7 @@ test("an answer about access that comes after a touch does not change Home", asy
       server.answer = () => held.promise.then(pass);
     },
   });
-  const free = page.getByRole("heading", { level: 2, name: "Iced tea and a snack" });
+  const free = page.getByText("Learn “Iced tea and a snack”");
   await expect.element(free).toBeVisible();
   await userEvent.keyboard("{Tab}");
   held.resolve();
@@ -297,13 +295,11 @@ test("when the Pass ends while Home is open, a paid phrase leaves it, also after
     signedInAs: learner,
     serve: (fake) => fake.passUntil(daysAfter(40)),
   });
-  await expect.element(page.getByRole("heading", { name: "Order it your way" })).toBeVisible();
+  await expect.element(page.getByText("Learn “Order it your way”")).toBeVisible();
   await userEvent.keyboard("{Tab}");
   server.free(daysAfter(-1));
   document.dispatchEvent(new Event("visibilitychange"));
-  await expect
-    .element(page.getByRole("heading", { level: 2, name: "Iced tea and a snack" }))
-    .toBeVisible();
+  await expect.element(page.getByText("Learn “Iced tea and a snack”")).toBeVisible();
 });
 
 test("when the Pass ends on a desktop, Previous leads back to no paid phrase", async () => {
@@ -361,14 +357,14 @@ describe("Start of a later Topic", () => {
       await router.navigate({ to: "/phrases/$id", params: { id: "dont-understand" } });
       await expect.poll(address).toBe("/phrases/dont-understand");
       await router.navigate({ to: "/" });
-      await expect.element(home.getByText("The Scene meet", { exact: true })).toBeVisible();
+      await expect.element(home.getByText("Learn “The Scene meet”")).toBeVisible();
 
       await router.navigate({ to: "/topics/$id", params: { id: "city" } });
       await expect.element(startOfCity()).toBeVisible();
       await press();
       await expect.poll(address).toBe("/phrases/pay-cash");
       await router.navigate({ to: "/" });
-      await expect.element(home.getByText("The Scene pay", { exact: true })).toBeVisible();
+      await expect.element(home.getByText("Learn “The Scene pay”")).toBeVisible();
       await expect.element(home.getByText(/I'll pay in cash/).first()).toBeVisible();
     },
   );

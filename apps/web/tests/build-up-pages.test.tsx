@@ -233,7 +233,7 @@ test("a sentence that was built has its tick in the Topic, and Home counts it an
   const ticked = page.getByRole("link", { name: `${name} Done before.`, exact: true });
   const homeText = async () => {
     await app.router.navigate({ to: "/" });
-    await expect.element(page.getByText(/^Next .*take it to go, please$/)).toBeVisible();
+    await expect.element(page.getByText(/^Next: .*take it to go, please/)).toBeVisible();
     return page.getByRole("main").element().textContent;
   };
   const home = await homeText();
@@ -245,9 +245,7 @@ test("a sentence that was built has its tick in the Topic, and Home counts it an
   await app.router.navigate({ to: "/topics/$id", params: { id: "first-days" } });
   await expect.element(ticked).toBeVisible();
   expect(await homeText()).toBe(
-    home
-      .replace("1 of 5 phrases done", "2 of 5 phrases done")
-      .replace(" 2 of 5.", " 2 of 5. 2 so far."),
+    home.replace("1 of 5 done", "2 of 5 done").replace(" 2 of 5.", " 2 of 5. 2 so far."),
   );
 });
 

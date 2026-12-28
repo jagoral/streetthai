@@ -33,13 +33,13 @@ test("a Topic whose picture is not drawn yet has a plain coloured square", async
   expect(getComputedStyle(picture).backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
 });
 
-test("a Topic and Home show the large drawing on a phone", async () => {
+test("a Topic shows the large drawing on a phone, and Home the steps of today in its place", async () => {
   const app = await open("/topics/greetings");
   expect(pictures().map(sizeOf)).toEqual([112]);
   expect(pictures().map(drawingOf)).toEqual(["large"]);
   await app.router.navigate({ to: "/" });
-  await expect.element(page.getByRole("heading", { name: "The Scene meet" })).toBeVisible();
-  expect(pictures().map(drawingOf)).toEqual(["large"]);
+  await expect.element(page.getByText("Learn “The Scene meet”")).toBeVisible();
+  expect(pictures()).toEqual([]);
 });
 
 test("on a desktop the list has small pictures and the open Topic a large one", async () => {

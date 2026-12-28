@@ -22,6 +22,12 @@ export interface HomeSource {
 export interface NextOnHomeOptions extends HomeSource {
   /** The visit to go on with, when the Learner comes back from the page of its phrase. */
   readonly from?: HomeVisit | undefined;
+  /** Keeps the visit once the Learner has touched Home, for a Home that takes the place of this one. */
+  readonly keeper?: VisitKeeper | undefined;
+}
+
+export interface VisitKeeper {
+  homeVisit: HomeVisit | undefined;
 }
 
 export interface NextOnHome {
@@ -68,6 +74,8 @@ export interface HomeVisit {
   readonly after: readonly NextPhrase[];
   /** Those that were heard to their end, the last one last. */
   readonly heard: readonly HeardPhrase[];
+  /** The phrase whose answer has just come, for a Home that takes the place of this one. */
+  readonly said?: string | undefined;
 }
 
 export interface HeardPhrase {
@@ -86,6 +94,7 @@ export function useNextOnHome({
   hasPaidAccess: access,
   isWaiting,
   from = { before: [], held: undefined, after: [], heard: [] },
+  keeper,
 }: NextOnHomeOptions): NextOnHome {
   const hasPaidAccess = access === true;
   const [visit, setVisit] = useState(from);
@@ -104,8 +113,18 @@ export function useNextOnHome({
   const previous =
     before.at(-1) ?? (next && openedBefore(content.topics, known, hasPaidAccess, next));
 
+  useEffect(() => {
+    if (keeper !== undefined && visit.held !== undefined) keeper.homeVisit = visit;
+  }, [keeper, visit]);
+
+  /** Keeps the visit at once, because the Home that takes the place of this one can be drawn right after a press. */
+  function change(turn: (last: HomeVisit) => HomeVisit) {
+    if (keeper !== undefined) keeper.homeVisit = turn(keeper.homeVisit ?? visit);
+    setVisit(turn);
+  }
+
   const hold = useEffectEvent(() => {
-    if (!isWaiting) setVisit(({ heard }) => ({ before, held: next, after, heard }));
+    if (!isWaiting) change((last) => ({ ...last, before, held: next, after }));
   });
   useEffect(() => {
     const onTouch = () => hold();
@@ -118,7 +137,7 @@ export function useNextOnHome({
 
   function keep() {
     if (next === undefined || isWaiting) return;
-    setVisit(({ heard }) => ({ before, held: next, after, heard }));
+    change((last) => ({ ...last, before, held: next, after }));
   }
 
   function meet() {
@@ -128,7 +147,7 @@ export function useNextOnHome({
   function hearOut(answers: readonly string[]) {
     const id = next?.phrase.id;
     if (id === undefined || isWaiting) return;
-    setVisit((last) => {
+    change((last) => {
       if (last.heard.some((heard) => heard.id === id)) return last;
       const lastAnswer = last.heard.at(-1)?.answer;
       const answer = answers.find((each) => each !== lastAnswer) ?? answers[0];
@@ -139,7 +158,7 @@ export function useNextOnHome({
   function goOn(hasFailed: boolean) {
     if (next === undefined || following === undefined || isWaiting) return;
     if (!hasFailed) places.meet(next.phrase);
-    setVisit(({ heard }) => ({
+    change(({ heard }) => ({
       before: [...before, next],
       held: following,
       after: after.slice(1),
@@ -150,7 +169,7 @@ export function useNextOnHome({
   function goBack() {
     if (next === undefined || previous === undefined || isWaiting) return;
     const back = { ...previous, isRepeat: previous.isRepeat || isFinished };
-    setVisit(({ heard }) => ({
+    change(({ heard }) => ({
       before: before.slice(0, -1),
       held: back,
       after: [next, ...after],

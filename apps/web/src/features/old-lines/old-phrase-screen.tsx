@@ -133,6 +133,7 @@ interface OpenPhraseProps extends OldPhraseScreenProps {
 
 function OpenPhrase(props: OpenPhraseProps) {
   const { old, card, audio, slower, voices, meanings, after, onEnd, motion, goesOn } = props;
+  const { at = 0 } = old;
   const next = useRef<HTMLButtonElement>(null);
   const [isHeard, setHeard] = useState(false);
   const { playback, ride, line } = useLargeLine({
@@ -197,7 +198,7 @@ function OpenPhrase(props: OpenPhraseProps) {
           ride={ride}
           aside={
             <p className="absolute top-3 right-0 text-ui-sm leading-6 text-muted-foreground @max-[260px]:static">
-              From earlier days
+              {`${at + 1} of ${old.phrases.length} from earlier days`}
             </p>
           }
           also={<WhatToDo isHeard={isHeard} note={whyHigh(card)} className="pt-1 text-ui-md" />}

@@ -269,9 +269,10 @@ describe("the ways in", () => {
     await seen("StreetThai");
     expect([local.has(startedKey), page.getByText(note).elements()]).toEqual([true, []]);
     await expect.element(known).toBeVisible();
+    await expect.element(page.getByText("Your first conversation, done")).toBeVisible();
   });
 
-  test("a day later Home says only that phrases from earlier days come first, and the note comes with the new phrase", async () => {
+  test("a day later Home begins with the phrases from earlier days, and the note comes with the new phrase", async () => {
     const drawing = page.getByText(/^Each line is one phrase\./);
     const yesterday = { days: 1, last: "2026-01-25" };
     const lines = ["hello", "my-name-sam", "whats-your-name"].map((id) => [id, yesterday]);
@@ -282,7 +283,7 @@ describe("the ways in", () => {
       [metDaysKey, JSON.stringify({ last: yesterday.last, lines })],
     ]);
     const app = await mountApp("/", { content, local });
-    await expect.element(page.getByText("Phrases from earlier days come first")).toBeVisible();
+    await expect.element(page.getByText("Repeat 3 phrases")).toBeVisible();
     expect([...known.elements(), ...drawing.elements()]).toEqual([]);
     await page.getByRole("link", { name: "Start: Phrases from earlier days" }).click();
     await page.getByRole("button", { name: "New phrases" }).click();

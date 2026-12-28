@@ -1,12 +1,22 @@
 import { Link, useRouteContext } from "@tanstack/react-router";
 import type { MouseEventHandler, ReactNode, Ref } from "react";
 import { createFocusReturn, useOpener, type Opener } from "../../lib/focus-return.ts";
+import { vowelHelp } from "./vowel-help.ts";
 
 /** What every way in to the Sound Spelling intro is called. */
 export const soundsTitle = "How to read the sounds";
 
 /** What a link to the intro says right beside the tone strokes of a line. */
 export const strokesTitle = "What the lines and colours mean";
+
+/** The vowel letters that the intro explains, beside its name, where the Learner first meets them. */
+export function NewLetters() {
+  return (
+    <span aria-hidden="true" className="font-sound font-semibold [word-spacing:0.15em]">
+      {Object.keys(vowelHelp).join(" ")}
+    </span>
+  );
+}
 
 export interface SoundsLinkProps {
   /** Names the link, so that it takes the focus back when the intro closes. */

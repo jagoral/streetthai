@@ -12,8 +12,8 @@ test("Start and Play on Home lead to a clip, and Home goes on after the last phr
   if (first === undefined || second === undefined) throw new Error("Home needs two Scenes");
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
-  const scene = page.getByRole("heading", { level: 2 });
-  await expect(scene).toHaveText(first.title);
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText("Today");
+  await expect(page.getByText(`Learn “${first.title}”`)).toBeVisible();
   await page.getByRole("link", { name: `Start: ${titleOf(first.phrases[0])}` }).click();
   await expect(
     page.getByRole("heading", { level: 1, name: titleOf(first.phrases[0]) }),
