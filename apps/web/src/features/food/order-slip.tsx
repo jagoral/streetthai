@@ -148,8 +148,20 @@ export function OrderSlip({
                 <p className="text-ui-sm leading-5 text-muted-foreground">AI voice</p>
               )}
             </div>
+            {onLearn !== undefined && (
+              <button
+                ref={learn}
+                type="button"
+                onClick={onLearn}
+                className="ml-auto min-h-11 shrink-0 rounded-full bg-primary px-5 text-ui-md font-medium text-primary-foreground transition-[scale] duration-120 ease-settle active:scale-97 max-[1199px]:px-3.5 motion-reduce:active:scale-100 forced-colors:border"
+              >
+                Learn to say it
+              </button>
+            )}
             {canPlay && (
-              <div className={cn("ml-auto", isPhone ? "-my-1" : "-mr-4.5")}>
+              <div
+                className={cn(onLearn === undefined && "ml-auto", isPhone ? "-my-1" : "-mr-4.5")}
+              >
                 <StageSlower
                   slower={playbackRate !== 1}
                   onSlowerChange={
@@ -239,19 +251,6 @@ export function OrderSlip({
         ))}
       </ol>
       {food !== undefined && <NotInThisOrder key={slug} dish={dish} said={said} store={food} />}
-      {onLearn !== undefined && (
-        <button
-          ref={learn}
-          type="button"
-          onClick={onLearn}
-          className={cn(
-            "sticky bottom-0 z-10 mt-3 mb-2 block min-h-13 w-fit rounded-full bg-primary px-7 text-ui-md font-medium text-primary-foreground transition-[scale] duration-120 ease-settle active:scale-97 motion-reduce:active:scale-100 forced-colors:border",
-            chosen.length > 2 && "ml-auto",
-          )}
-        >
-          Learn to say it
-        </button>
-      )}
     </section>
   );
 }
