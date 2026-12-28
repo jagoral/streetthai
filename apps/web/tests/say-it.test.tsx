@@ -43,7 +43,6 @@ test.each(phoneAndLaptop)(
       expect(audio.started).toHaveLength(2 * index);
       await button("Play this sentence").click();
       await expect.poll(() => audio.started).toHaveLength(2 * index + 1);
-      expect(button(withoutWords).elements()).toEqual([]);
       audio.finish();
       await expect.element(button(withoutWords)).toBeVisible();
       expect(wordsShow()).toBe(true);

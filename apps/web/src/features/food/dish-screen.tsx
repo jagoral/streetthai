@@ -11,11 +11,12 @@ import { hiddenForFood, hiddenUnderHeadForFood } from "../../components/device-m
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
-import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
+import { SoundsLink, strokesTitle } from "../sounds/sounds-link.tsx";
 import { AddToOrder } from "./add-to-order.tsx";
 import { changeNote } from "./change-note.ts";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import type { FoodMemoryStore } from "./food-memory.ts";
+import { useHowItStays } from "./how-it-stays.ts";
 import { LivingPlate } from "./living-plate.tsx";
 import { NewLineBelow } from "./new-line-below.tsx";
 import { NotEverything } from "./not-everything.tsx";
@@ -82,6 +83,7 @@ export function DishScreen({
     playbackRate,
     onHeard: sound.heardAll,
   });
+  const stays = useHowItStays(said, food, dish);
   const newest = sound.unheard.at(-1);
   const notes = chosen.flatMap(({ id }) => changeNote(slug, id) ?? []);
   const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
@@ -221,7 +223,7 @@ export function DishScreen({
           playbackRate={playbackRate}
           slower={slower}
           motion={motion}
-          food={food}
+          stays={stays}
           isPhone
         />
         <div className="flex flex-col gap-1 pt-3">
@@ -233,7 +235,7 @@ export function DishScreen({
           name="dish-sounds"
           className="my-1 flex min-h-11 items-center self-start text-ui-md font-medium underline underline-offset-4"
         >
-          {soundsTitle}
+          {strokesTitle}
         </SoundsLink>
         <NotEverything className="border-t border-border pt-4 pb-6" />
       </div>

@@ -1,15 +1,17 @@
-import { orderChanges } from "@streetthai/content";
-import { useState } from "react";
+import { orderChanges, type Dish } from "@streetthai/content";
+import { Fragment, useState } from "react";
 import {
   afterEverywhere,
   everywhereWishes,
   inWords,
+  plateIn,
   useFoodMemory,
   type FoodMemoryStore,
 } from "./food-memory.ts";
 import { WishButton } from "./wish-button.tsx";
 
 export interface EveryDishWishesProps {
+  readonly dishes: readonly Pick<Dish, "slug">[];
   readonly store: FoodMemoryStore;
 }
 
@@ -17,7 +19,7 @@ export interface EveryDishWishesProps {
  * On Food, and nowhere else: what somebody asks for in every dish that has the sentence. It is one line, whose button
  * opens the wishes. A wish is what the Learner says, and never a promise about the food.
  */
-export function EveryDishWishes({ store }: EveryDishWishesProps) {
+export function EveryDishWishes({ dishes, store }: EveryDishWishesProps) {
   const memory = useFoodMemory(store);
   const [isOpen, setIsOpen] = useState(false);
   const { everywhere } = memory;
@@ -31,8 +33,19 @@ export function EveryDishWishes({ store }: EveryDishWishesProps) {
             "Something you want in every dish?"
           ) : (
             <>
-              Where it fits, you ask for:{" "}
-              <span className="font-semibold">{inWords(everywhere)}</span>
+              You ask for:{" "}
+              {everywhere.map((id, index) => {
+                const count = dishes.filter(({ slug }) =>
+                  plateIn(memory, slug).chosen.includes(id),
+                ).length;
+                return (
+                  <Fragment key={id}>
+                    {index > 0 && ", "}
+                    <span className="font-semibold">{inWords([id])}</span> in {count}
+                    {index === 0 && (count === 1 ? " dish" : " dishes")}
+                  </Fragment>
+                );
+              })}
             </>
           )}
         </p>
@@ -47,7 +60,7 @@ export function EveryDishWishes({ store }: EveryDishWishesProps) {
         </button>
       </div>
       {isOpen && (
-        <div className="added-word pt-1 pb-2">
+        <div className="added-word mb-3 rounded-3xl bg-card p-3.5 max-[359px]:p-2.5 lg:w-fit lg:p-5">
           <div
             role="group"
             aria-label="Ask for it in every dish"
@@ -59,13 +72,13 @@ export function EveryDishWishes({ store }: EveryDishWishesProps) {
                 name={orderChanges[id]}
                 isOn={everywhere.includes(id)}
                 onPress={() => store.set(afterEverywhere(store.get(), id))}
-                className="border-[1.5px] border-border bg-card text-card-foreground aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+                className="border-[1.5px] border-border bg-background text-foreground aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
               />
             ))}
           </div>
           <p className="max-w-150 pt-2.5 text-ui-sm text-pretty text-muted-foreground lg:text-ui-md">
-            Each dish has them on when you open it, where a sentence fits. You can take one out of a
-            single dish there.
+            Only dishes with a Thai sentence for it get the wish. To leave it out of one dish, open
+            that dish.
           </p>
         </div>
       )}

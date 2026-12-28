@@ -13,8 +13,6 @@ import { StageSlower } from "../../stage/stage-controls.tsx";
 import { keepFocus } from "../../stage/stage-keys.ts";
 import { useStageWindow, type StageWindow } from "../../stage/stage-window.ts";
 import type { WordsBox } from "../../stage/stage-words.tsx";
-import type { FoodMemoryStore } from "./food-memory.ts";
-import { useHowItStays } from "./how-it-stays.ts";
 import { MeatChoice } from "./meat-choice.tsx";
 import { OrderWords } from "./order-words.tsx";
 import { QuietWords } from "./quiet-words.tsx";
@@ -34,8 +32,8 @@ export interface OrderSlipProps {
   readonly playbackRate: number;
   readonly slower: SlowerStore;
   readonly motion: RideMotion | undefined;
-  /** Where Food keeps orders. With it, the head of the slip says that this one stays. */
-  readonly food?: FoodMemoryStore;
+  /** Why the order is as it is, in the head of the slip. */
+  readonly stays?: string | undefined;
   readonly isPhone?: boolean;
   /** Opens the pages on which somebody learns to say it. Without it the button stands elsewhere. */
   readonly onLearn?: () => void;
@@ -60,7 +58,7 @@ export function OrderSlip({
   playbackRate,
   slower,
   motion,
-  food,
+  stays,
   isPhone = false,
   onLearn,
   learn,
@@ -173,8 +171,8 @@ export function OrderSlip({
               </div>
             )}
           </div>
-          {isPhone && food !== undefined && (
-            <HowItStays key={slug} said={said} slug={slug} store={food} />
+          {stays !== undefined && (
+            <p className="text-ui-sm leading-5 text-pretty text-muted-foreground">{stays}</p>
           )}
         </div>
       </div>
@@ -251,19 +249,6 @@ export function OrderSlip({
 
 function scrollBehavior(): ScrollBehavior {
   return prefersReducedMotion() ? "instant" : "smooth";
-}
-
-interface HowItStaysProps {
-  readonly said: DishOrder;
-  readonly slug: string;
-  readonly store: FoodMemoryStore;
-}
-
-/** In the head of the slip: what the buttons do, and after a change that the dish stays like this. */
-function HowItStays({ said, slug, store }: HowItStaysProps) {
-  const says = useHowItStays(said, store, slug);
-  if (says === undefined) return null;
-  return <p className="text-ui-sm leading-5 text-pretty text-muted-foreground">{says}</p>;
 }
 
 interface ChangeNoteProps {

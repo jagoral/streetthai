@@ -25,7 +25,7 @@ import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { ThaiWindow } from "../../stage/thai-window.tsx";
 import { livingPlateFiles } from "./pictures/files.ts";
-import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
+import { SoundsLink, strokesTitle } from "../sounds/sounds-link.tsx";
 import { AddToOrder } from "./add-to-order.tsx";
 import { dishGroups, inMenuOrder, kindTitles } from "./dish-groups.ts";
 import { dishListName } from "./dish-list-name.ts";
@@ -84,7 +84,7 @@ export function DishDesktop({
 }: DishDesktopProps) {
   const said = useDishOrder({ dish, changes, short }, voice, food);
   const settled = useHydrated();
-  const stays = useHowItStays(said, food, dish.slug);
+  const stays = useHowItStays(said, food, dish);
   const sound = useRef<OrderSound>(null);
   const back = dishWayBack(search);
   const saying = useSaying();
@@ -173,7 +173,7 @@ export function DishDesktop({
               sound.current?.stop();
             }}
           />
-          {said.changes.length > 0 && (
+          {(said.changes.length > 0 || stays !== undefined) && (
             <p className="min-h-[calc(0.5rem+1lh)] pt-2 text-center text-ui-md text-[#112d4e]">
               {stays}
             </p>
@@ -346,7 +346,7 @@ function Order({ dish, said, sound: handle, audio, slower, voice, motion, saying
               name="dish-sounds"
               className="text-ui-sm whitespace-nowrap text-muted-foreground underline underline-offset-4 hover:text-foreground grand:text-ui-md"
             >
-              {soundsTitle}
+              {strokesTitle}
             </SoundsLink>
           </div>
           <p className="pt-[calc(3*var(--air))] text-ui-lead-lg text-pretty grand:text-[1.375rem] grand:leading-8">

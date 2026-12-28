@@ -1,4 +1,4 @@
-import { dishTastes, orderChanges } from "@streetthai/content";
+import { dishTastes, orderChanges, type Dish } from "@streetthai/content";
 import { expect, test } from "vitest";
 import {
   afterEverywhere,
@@ -10,6 +10,7 @@ import {
   plateIn,
   type FoodMemory,
 } from "../src/features/food/food-memory.ts";
+import { howItStays } from "../src/features/food/how-it-stays.ts";
 import { foodMemoryKey } from "../src/features/food/food-text.ts";
 import { createArea } from "../src/lib/area.ts";
 import { enterArea } from "../src/lib/area-owners.ts";
@@ -147,6 +148,16 @@ test("an order never asks for no chili and for less chili at once", () => {
   expect(plateIn(on, "som-tam").chosen).toEqual(["no-chili"]);
 });
 
+test("a dish without the sentence says so in one short line, only where somebody could expect the wish", () => {
+  expect(says("khao-man-gai", "rice", ["less-oil"])).toBe(
+    "There is no Thai sentence for less oil here.",
+  );
+  expect(says("khao-man-gai", "rice", ["less-spicy", "less-oil"])).toBe(
+    "There is no Thai sentence here for 2 of your wishes.",
+  );
+  expect(says("mango-smoothie", "drinks", ["less-spicy", "less-oil"])).toBeUndefined();
+});
+
 test("the words say what is asked for, and nothing for the usual plate", () => {
   expect(orderInWords({ chosen: ["fried-egg", "less-oil"], meat: "crispy-pork" })).toBe(
     "crispy pork, fried egg, less oil",
@@ -159,6 +170,11 @@ test("nothing that is asked for in every dish says that something is not in the 
   const names = everywhereWishes.map((id) => orderChanges[id]);
   expect(names.filter((name) => /\b(no|not|without|free|never)\b/iu.test(name))).toEqual([]);
 });
+
+/** The quiet line of a dish whose order nobody changed. */
+function says(slug: string, kind: Dish["kind"], everywhere: FoodMemory["everywhere"]) {
+  return howItStays({ changes: [], chosen: [] }, { ...emptyMemory, everywhere }, { slug, kind });
+}
 
 function blocked(): never {
   throw new Error("The browser blocks storage");

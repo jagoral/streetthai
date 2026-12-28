@@ -39,15 +39,16 @@ test.each([
     const { audio } = await mountApp("/food", { content });
     await expect.element(page.getByText("Something you want in every dish?")).toBeVisible();
     await everyDish("Less oil");
-    await expect.element(page.getByText("Where it fits, you ask for: less oil")).toBeVisible();
+    await expect.element(everywhereLine("less oil in 6 dishes")).toBeVisible();
     expect(cardOf("khao-pad")).toContain("You ask for: less oil");
     expect(cardOf("khao-man-gai")).not.toContain("You ask for");
 
     await dish("Khao pad").click();
     await expect.element(wish("Less oil")).toHaveAttribute("aria-pressed", "true");
     await expect.element(page.getByRole("button", { name: /^Play: A bit less oil/ })).toBeVisible();
-    await expect.element(page.getByText(/every dish/)).not.toBeInTheDocument();
+    await expect.element(page.getByText("Less oil: your wish for every dish.")).toBeVisible();
     await wish("Less oil").click();
+    await expect.element(page.getByText("Kept for next time.")).toBeVisible();
     await backToFood();
     expect(cardOf("khao-pad")).not.toContain("You ask for");
     expect(cardOf("pad-see-ew")).toContain("You ask for: less oil");
@@ -62,11 +63,28 @@ test.each([
 test("what somebody asked for in every dish before is there on Food and in its dishes", async () => {
   const kept = "less-spicy less-oil pad-kra-pao:fried-egg,~less-oil";
   await mountApp("/food", { content, local: new Map([[foodMemoryKey, kept]]) });
-  await expect
-    .element(page.getByText("Where it fits, you ask for: less spicy, less oil"))
-    .toBeVisible();
+  await expect.element(everywhereLine("less spicy in 9 dishes, less oil in 6")).toBeVisible();
   expect(cardOf("pad-kra-pao")).toContain("You ask for: fried egg, less oil");
   expect(cardOf("som-tam")).toContain("You ask for: less spicy");
+});
+
+test.each([
+  [320, 568],
+  [390, 844],
+  [1024, 768],
+  [1280, 720],
+])("at %i x %i a dish says in sight that it has no sentence for a wish", async (width, height) => {
+  await page.viewport(width, height);
+  const local = new Map([[foodMemoryKey, "less-oil"]]);
+  const { router } = await mountApp("/food/khao-man-gai", { content, local });
+  const one = page.getByText("There is no Thai sentence for less oil here.");
+  await expect.element(one).toBeInViewport({ ratio: 1 });
+  const foot = document.querySelector('[data-slot="screen-footer"]');
+  const lowest = foot?.getBoundingClientRect().top ?? height;
+  expect(one.element().getBoundingClientRect().bottom).toBeLessThanOrEqual(lowest);
+  await router.navigate({ to: "/food/$slug", params: { slug: "thai-iced-tea" } });
+  await expect.element(page.getByRole("heading", { level: 1, name: /tea/i })).toBeVisible();
+  await expect.element(page.getByText(/There is no Thai sentence/)).not.toBeInTheDocument();
 });
 
 test("a wish that was chosen by hand stays when it is no longer asked for in every dish", async () => {
@@ -433,6 +451,10 @@ function wish(name: string) {
   return page
     .getByRole("group", { name: "Change your order" })
     .getByRole("button", { name, exact: true });
+}
+
+function everywhereLine(wishes: string) {
+  return page.getByText(`You ask for: ${wishes}`, { exact: true });
 }
 
 /** Asks for a wish in every dish, or no longer, on Food. */

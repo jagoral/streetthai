@@ -27,8 +27,8 @@ export interface SayIt {
   readonly line: number;
   readonly ride: BallRide;
   readonly open: (at: number) => void;
-  /** Whether the voice was heard with the words, so that the Learner can go on without them when they want. */
-  readonly canTry: boolean;
+  /** Whether the voice was heard to the end, so that going on without the words is the next thing to do. */
+  readonly isHeard: boolean;
   readonly hideWords: () => void;
   /** Goes back to listening, with the words. */
   readonly showWords: () => void;
@@ -110,7 +110,7 @@ export function useSayIt({
     step,
     isEnglishOnly,
     isReady: step === "compare" && (isWhole ? isEnglishOnly : lines.length === 1),
-    canTry: step === "listen" && isHeard,
+    isHeard,
     isHidden: step === "try" && playback.status !== "playing",
     playback,
     line,

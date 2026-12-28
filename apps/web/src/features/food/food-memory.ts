@@ -1,4 +1,10 @@
-import { dishTastes, moreOfMeat, orderChanges, type OrderChangeId } from "@streetthai/content";
+import {
+  dishTastes,
+  moreOfMeat,
+  orderChanges,
+  type Dish,
+  type OrderChangeId,
+} from "@streetthai/content";
 import type { DishMeat } from "@streetthai/content/dish-orders";
 import { useSyncExternalStore } from "react";
 import { createFoodText, type FoodStorage, type FoodText } from "./food-text.ts";
@@ -143,6 +149,29 @@ function clashes(id: OrderChangeId, chosen: readonly OrderChangeId[]): boolean {
   const other = insteadOf.get(id);
   return other !== undefined && chosen.includes(other);
 }
+
+/**
+ * What somebody asks for in every dish and has no sentence for in this one. Only what they could expect there counts:
+ * less oil and less chili in a meal, less rice with rice.
+ */
+export function withoutSentence(
+  { slug, kind }: Pick<Dish, "slug" | "kind">,
+  everywhere: readonly OrderChangeId[],
+): readonly OrderChangeId[] {
+  const taste = dishTastes[slug];
+  if (taste === undefined) return [];
+  const isMeal = meals.has(kind);
+  const isExpected: Partial<Record<OrderChangeId, boolean>> = {
+    "less-spicy": isMeal || taste.heat !== "not-spicy",
+    "less-oil": isMeal || taste.words.some((word) => word.includes("fried")),
+    "more-vegetables": kind === "noodles",
+    "fewer-noodles": kind === "noodles",
+    "less-rice": kind === "rice",
+  };
+  return everywhere.filter((id) => isExpected[id] === true && !hasLine(slug, id));
+}
+
+const meals: ReadonlySet<Dish["kind"]> = new Set(["rice", "noodles", "curries-soups"]);
 
 /** Wishes in a few words, such as "less spicy, less oil". */
 export function inWords(wishes: readonly OrderChangeId[]): string {

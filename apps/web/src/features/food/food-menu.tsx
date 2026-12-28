@@ -131,7 +131,7 @@ export function FoodMenu({ dishes, memory, food }: FoodMenuProps) {
                 Open a dish to learn how to order it in Thai.
               </p>
             )}
-            <EveryDishWishes store={food} />
+            <EveryDishWishes dishes={dishes} store={food} />
           </div>
         )}
       </header>
@@ -144,6 +144,9 @@ export function FoodMenu({ dishes, memory, food }: FoodMenuProps) {
         </div>
       ) : (
         <>
+          <p id="choose-by-taste" className="pt-2 text-ui-md text-muted-foreground lg:text-ui-lead">
+            Show only dishes that are:
+          </p>
           <TasteRow row={choices} chosen={chosen} onChoose={choose} />
           {chosen.length === 0 && groups.length > 1 && (
             <KindLinks
@@ -211,7 +214,7 @@ function TasteRow({ row, chosen, onChoose }: TasteRowProps) {
       role="group"
       aria-label="Choose by taste"
       className={cn(
-        "-mx-6 flex flex-wrap items-center gap-2 bg-background px-6 pt-3 pb-2 max-[429px]:gap-1.5 max-[359px]:-mx-4 max-[359px]:px-4 max-[339px]:gap-1 lg:mx-0 lg:px-0 lg:pt-5",
+        "-mx-6 flex flex-wrap items-center gap-2 bg-background px-6 pt-2 pb-2 max-[429px]:gap-1.5 max-[359px]:-mx-4 max-[359px]:px-4 max-[339px]:gap-1 lg:mx-0 lg:px-0 lg:pt-3",
         chosen.length > 0 && "sticky top-[env(safe-area-inset-top,0px)] z-10",
       )}
     >

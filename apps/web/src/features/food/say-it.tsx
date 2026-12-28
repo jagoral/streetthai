@@ -6,7 +6,7 @@ import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import { cn } from "../../lib/utils.ts";
 import { StageSlower } from "../../stage/stage-controls.tsx";
-import { SoundsLink } from "../sounds/sounds-link.tsx";
+import { SoundsLink, strokesTitle } from "../sounds/sounds-link.tsx";
 import { listenFor } from "./listen-for.ts";
 import { NewLetters } from "./new-letters.tsx";
 import { OrderWords } from "./order-words.tsx";
@@ -166,7 +166,7 @@ export function SayItWords({ said, sayIt, audio, sizes, isPhone = false }: SayIt
           name="say-it-sounds"
           className="flex min-h-11 items-center self-center text-ui-md text-muted-foreground underline underline-offset-4 hover:text-foreground"
         >
-          What the lines and colours mean
+          {strokesTitle}
         </SoundsLink>
       )}
       {!isWhole && open !== undefined && <NewLetters key={at} sentence={open} />}
@@ -198,7 +198,7 @@ export function SayItKeys({
 }: SayItKeysProps) {
   const {
     step,
-    canTry,
+    isHeard,
     playback,
     ride,
     hideWords,
@@ -233,16 +233,19 @@ export function SayItKeys({
           label={isWhole ? "Play your whole order" : "Play this sentence"}
           ride={ride}
           size="compact"
-          quiet={step === "compare" || canTry}
+          quiet={step === "compare" || (step === "listen" && isHeard)}
         />
-        {canTry && (
+        {step === "listen" && (
           <button
             type="button"
             onClick={() => {
               focusPlay();
               hideWords();
             }}
-            className={cn(wayOnClassName, "bg-primary text-primary-foreground")}
+            className={cn(
+              wayOnClassName,
+              isHeard ? "bg-primary text-primary-foreground" : quietClassName,
+            )}
           >
             Try it without the words
           </button>
