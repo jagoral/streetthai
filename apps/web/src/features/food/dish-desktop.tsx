@@ -174,7 +174,9 @@ export function DishDesktop({
           />
           {(said.changes.length > 0 || stays !== undefined) && (
             <p className="min-h-[calc(0.5rem+1lh)] pt-2 text-center text-ui-md text-[#112d4e]">
-              {stays}
+              <span className={cn(stays?.isMissing === true && "font-semibold")}>
+                {stays?.says}
+              </span>
             </p>
           )}
         </div>

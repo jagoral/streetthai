@@ -48,7 +48,7 @@ test.each([
     await expect.element(page.getByRole("button", { name: /^Play: A bit less oil/ })).toBeVisible();
     await expect.element(page.getByText("Less oil: your wish for every dish.")).toBeVisible();
     await wish("Less oil").click();
-    await expect.element(page.getByText("Kept for this dish.")).toBeVisible();
+    await expect.element(page.getByText("Less oil: off for this dish only.")).toBeVisible();
     await backToFood();
     expect(cardOf("khao-pad")).not.toContain("You ask for");
     expect(cardOf("pad-see-ew")).toContain("You ask for: less oil");
@@ -79,6 +79,7 @@ test.each([
   const { router } = await mountApp("/food/khao-man-gai", { content, local });
   const one = page.getByText("There is no Thai sentence for less oil here.");
   await expect.element(one).toBeInViewport({ ratio: 1 });
+  expect(Number(getComputedStyle(one.element()).fontWeight)).toBeGreaterThanOrEqual(600);
   const foot = document.querySelector('[data-slot="screen-footer"]');
   const lowest = foot?.getBoundingClientRect().top ?? height;
   expect(one.element().getBoundingClientRect().bottom).toBeLessThanOrEqual(lowest);

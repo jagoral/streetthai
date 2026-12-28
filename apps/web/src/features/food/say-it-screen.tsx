@@ -1,5 +1,5 @@
 import type { Dish, Voice } from "@streetthai/content";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { SlowerStore } from "../../audio/slower-store.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
@@ -43,11 +43,11 @@ export function SayItScreen({
 }: SayItScreenProps) {
   const sayIt = useSayIt({ said, audio, playbackRate, motion });
   const forVendor = useSpokenLines({ audio, urls: clipsOf(said.lines), playbackRate });
-  const back = useRef<HTMLButtonElement>(null);
+  const { home } = sayIt.ride;
   const names = sayItNames(said);
   useEffect(() => {
-    if (document.activeElement === document.body) back.current?.focus({ preventScroll: true });
-  }, []);
+    if (document.activeElement === document.body) home.current?.focus({ preventScroll: true });
+  }, [home]);
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [sayIt.at]);
@@ -58,7 +58,6 @@ export function SayItScreen({
       header={
         <>
           <button
-            ref={back}
             type="button"
             onClick={onClose}
             aria-label={`Back to ${said.name}`}

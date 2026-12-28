@@ -343,10 +343,14 @@ function heightOf(sizes: readonly PhraseSize[]): number {
   return sizes.reduce((total, { rowHeight }) => total + rowHeight, 0);
 }
 
+/** The break between two words that makes the rows most even. A row of one syllable is only for a line that has no other. */
 function middleBreak(syllables: readonly LineSyllable[]): number {
+  const breaks = syllables.flatMap(({ joinsNext }, index) =>
+    joinsNext || index === syllables.length - 1 ? [] : [index + 1],
+  );
+  const usual = breaks.filter((cut) => cut >= 2 && cut < syllables.length - 1);
   let best = { cut: Math.ceil(syllables.length / 2), uneven: Number.POSITIVE_INFINITY };
-  for (let cut = 2; cut < syllables.length - 1; cut += 1) {
-    if (syllables[cut - 1]?.joinsNext === true) continue;
+  for (const cut of usual.length > 0 ? usual : breaks) {
     const uneven = Math.abs(wordsWidth(syllables.slice(0, cut)) - wordsWidth(syllables.slice(cut)));
     if (uneven < best.uneven) best = { cut, uneven };
   }

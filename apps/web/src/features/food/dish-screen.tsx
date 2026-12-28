@@ -206,7 +206,7 @@ export function DishScreen({
           hiddenForFood,
         )}
       >
-        <div aria-live="polite" className="-mx-2">
+        <div className="-mx-2">
           {notes.map((one) => (
             <p
               key={one}

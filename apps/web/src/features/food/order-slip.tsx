@@ -14,6 +14,7 @@ import { keepFocus } from "../../stage/stage-keys.ts";
 import { useStageWindow, type StageWindow } from "../../stage/stage-window.ts";
 import type { WordsBox } from "../../stage/stage-words.tsx";
 import { SoundsLink, strokesTitle } from "../sounds/sounds-link.tsx";
+import type { Stays } from "./how-it-stays.ts";
 import { MeatChoice } from "./meat-choice.tsx";
 import { OrderWords } from "./order-words.tsx";
 import { QuietWords } from "./quiet-words.tsx";
@@ -34,7 +35,7 @@ export interface OrderSlipProps {
   readonly slower: SlowerStore;
   readonly motion: RideMotion | undefined;
   /** Why the order is as it is, in the head of the slip. */
-  readonly stays?: string | undefined;
+  readonly stays?: Stays | undefined;
   readonly isPhone?: boolean;
   /** Opens the pages on which somebody learns to say it. Without it the button stands elsewhere. */
   readonly onLearn?: () => void;
@@ -173,14 +174,23 @@ export function OrderSlip({
             )}
           </div>
           {stays !== undefined && (
-            <p className="text-ui-sm leading-5 text-pretty text-muted-foreground">{stays}</p>
+            <p
+              className={cn(
+                "text-pretty",
+                stays.isMissing
+                  ? "text-ui-md leading-5.5 font-semibold"
+                  : "text-ui-sm leading-5 text-muted-foreground",
+              )}
+            >
+              {stays.says}
+            </p>
           )}
         </div>
       </div>
       <p role="status" aria-atomic="false" className="sr-only">
         <span>{said.says}.</span>
         {chosen.map(({ id, meaning }) => (
-          <span key={id}> {meaning}</span>
+          <span key={id}> {[meaning, changeNote(slug, id)].filter(Boolean).join(" ")}</span>
         ))}
       </p>
       <ClipError playback={play} className="pb-2 text-left" />

@@ -1,3 +1,4 @@
+import type { DishSentence } from "@streetthai/content";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test } from "vitest";
@@ -7,7 +8,7 @@ import { phoneWords } from "../src/features/food/order-slip.tsx";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { todaysCatalog, todaysDish } from "./dish-content.ts";
 import { boxOf } from "./screen-checks.ts";
-import { growText, resetText } from "./zoom-text.ts";
+import { forceText, growText, resetText } from "./zoom-text.ts";
 
 useAppPage("order-words");
 
@@ -33,35 +34,57 @@ test("larger text on a phone never makes the Thai words of an order smaller, and
   for (const { phone, scale, width } of sizes) {
     await page.viewport(phone, 740);
     growText(scale);
-    const place = document.createElement("div");
-    place.style.width = `${width}px`;
-    document.body.append(place);
-    const root = createRoot(place);
-    flushSync(() =>
-      root.render(
-        orders.map(({ slug, sentence, isOneRow }) => (
-          <section key={slug} data-order={slug}>
-            <OrderWords
-              sentence={sentence}
-              isOneRow={isOneRow}
-              largest={isOneRow ? phoneWords.large : phoneWords.inTwoRows}
-            />
-          </section>
-        )),
-      ),
+    const { place, remove } = draw(orders, width, (isOneRow) =>
+      isOneRow ? phoneWords.large : phoneWords.inTwoRows,
     );
     for (const order of place.children) {
-      const { order: slug = "" } = order instanceof HTMLElement ? order.dataset : {};
-      const [name, size] = [`${slug} at ${phone} px`, smallestSound(order)];
+      const [name, size] = [`${nameOf(order)} at ${phone} px`, smallestSound(order)];
       if (scale === 1) usual.set(name, size);
       if (size < (usual.get(name) ?? 0)) wrong.push(`${name}, text ${scale}: ${size} px`);
-      wrong.push(...cutMeanings(order).map((cut) => `${name}, text ${scale}: ${cut}`));
+      wrong.push(...cutWords(order).map((cut) => `${name}, text ${scale}: ${cut}`));
     }
-    root.unmount();
-    place.remove();
+    remove();
   }
   expect(usual.size).toBe(3 * orders.length);
   expect(orders.length).toBeGreaterThan(25);
+  expect(wrong).toEqual([]);
+});
+
+test("with text twice as large no word is cut or smaller than its meaning, on the page and in the lesson", async () => {
+  await page.viewport(320, 640);
+  const orders = await ordersOfEveryDish();
+  const { dishes } = await todaysCatalog.loadLists();
+  const wishes = new Map<string, OrderShown>();
+  for (const { slug } of dishes)
+    for (const { id, lines } of (await todaysCatalog.getOrderChanges(slug)) ?? [])
+      wishes.set(lines.male.thai, { slug: `${slug} ${id}`, sentence: lines.male, isOneRow: true });
+  const shown = [...orders, ...wishes.values()];
+  expect(shown.length).toBeGreaterThan(orders.length + 10);
+
+  const { close } = await mountApp("/food/khao-pad", { content: todaysCatalog });
+  forceText(2);
+  await page.getByRole("button", { name: "Learn to say it" }).click();
+  await expect.element(page.getByRole("button", { name: "Play this sentence" })).toBeVisible();
+  const lesson = document.querySelector('[data-slot="say-it-words"] [data-slot="stage-words"]');
+  const width = lesson?.clientWidth ?? 0;
+  expect(width).toBeGreaterThan(200);
+  await close();
+
+  forceText(2);
+  const wrong: string[] = [];
+  for (const largest of [phoneWords.large, inWholeOrder]) {
+    const { place, remove } = draw(shown, width, () => largest);
+    for (const order of place.children) {
+      const name = `${nameOf(order)} at ${largest}`;
+      const size = smallestSound(order);
+      const [meaning] = order.querySelectorAll('[data-slot="word-meaning"]');
+      const english = meaning ? Number.parseFloat(getComputedStyle(meaning).fontSize) : 32;
+      if (size <= english) wrong.push(`${name}: ${size} px`);
+      wrong.push(...cutWords(order).map((cut) => `${name}: ${cut}`));
+      if (order.querySelector(brokenWord) !== null) wrong.push(`${name}: a broken word`);
+    }
+    remove();
+  }
   expect(wrong).toEqual([]);
 });
 
@@ -121,8 +144,50 @@ interface OrderSpace {
   readonly width: number;
 }
 
+interface OrderShown {
+  readonly slug: string;
+  readonly sentence: DishSentence;
+  readonly isOneRow: boolean;
+}
+
+/** A row that ends inside a word. */
+const brokenWord = '[data-slot="stage-syllable"]:last-child > [data-joins]';
+
+/** The largest words of a sentence in the whole order of the lesson, on a phone. */
+const inWholeOrder = 25;
+
+/** Draws all the orders at once in a place of this width. */
+function draw(
+  orders: readonly OrderShown[],
+  width: number,
+  largest: (isOneRow: boolean) => number,
+) {
+  const place = document.createElement("div");
+  place.style.width = `${width}px`;
+  document.body.append(place);
+  const root = createRoot(place);
+  flushSync(() =>
+    root.render(
+      orders.map(({ slug, sentence, isOneRow }) => (
+        <section key={slug} data-order={slug}>
+          <OrderWords sentence={sentence} isOneRow={isOneRow} largest={largest(isOneRow)} />
+        </section>
+      )),
+    ),
+  );
+  const remove = () => {
+    root.unmount();
+    place.remove();
+  };
+  return { place, remove };
+}
+
+function nameOf(order: Element): string {
+  return order instanceof HTMLElement ? (order.dataset.order ?? "") : "";
+}
+
 /** What the page of each dish says first, as its slip shows it. */
-async function ordersOfEveryDish() {
+async function ordersOfEveryDish(): Promise<readonly OrderShown[]> {
   const { dishes } = await todaysCatalog.loadLists();
   return Promise.all(
     dishes.map(async ({ slug }) => {
@@ -144,9 +209,9 @@ function smallestSound(order: Element): number {
   );
 }
 
-function cutMeanings(order: Element): readonly string[] {
+function cutWords(order: Element): readonly string[] {
   const { right } = boxOf(order);
-  return [...order.querySelectorAll('[data-slot="word-meaning"]')]
-    .filter((meaning) => boxOf(meaning).right > right)
+  return [...order.querySelectorAll('[data-slot="word-meaning"], [data-slot="tone-syllable-text"]')]
+    .filter((word) => boxOf(word).right > right)
     .map(({ textContent }) => textContent);
 }

@@ -315,6 +315,7 @@ async function learn(width: number, height: number, wishes: readonly string[], s
   if (scrolled > 0) window.scrollTo({ top: scrolled, behavior: "instant" });
   await start.click();
   await expect.element(page.elementLocator(slot("say-it"))).toBeVisible();
+  await expect.element(button("Play this sentence")).toHaveFocus();
   await settle(slot("say-it"));
   return app.audio;
 }

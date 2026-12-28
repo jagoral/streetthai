@@ -27,6 +27,12 @@ export function growText(scale: number): void {
   document.documentElement.style.setProperty("--text-scale", String(scale));
 }
 
+/** Makes the text of the page larger than a phone does on its own, as some browsers and tools for low vision can. */
+export function forceText(scale: number): void {
+  document.documentElement.style.fontSize = `${scale * 100}%`;
+}
+
 export function resetText(): void {
+  document.documentElement.style.removeProperty("font-size");
   document.documentElement.style.removeProperty("--text-scale");
 }

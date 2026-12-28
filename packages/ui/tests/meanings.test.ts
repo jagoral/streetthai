@@ -108,6 +108,16 @@ describe("the places of the meanings in a row", () => {
   });
 });
 
+test("a line breaks between two words, also when one of its rows then has a single syllable", () => {
+  const { rows } = fitLine({
+    ...stage,
+    width: 200,
+    smallest: stage.largest,
+    syllables: line("pə̂əm mǔu-sàp kráp"),
+  });
+  expect(rows.map(({ from }) => from)).toEqual([0, 1]);
+});
+
 describe("a line of two sentences in two rows", () => {
   const syllables = line("gʉ̀ap lɛ́ɛo pûut bɛ̀ɛp-níi ná kráp");
   const options = { ...stage, syllables };

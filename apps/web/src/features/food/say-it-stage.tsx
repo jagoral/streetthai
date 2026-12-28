@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { SlowerStore } from "../../audio/slower-store.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
@@ -31,18 +31,17 @@ export function SayItStage({
   onClose,
 }: SayItStageProps) {
   const sayIt = useSayIt({ said, audio, playbackRate, motion });
-  const back = useRef<HTMLButtonElement>(null);
+  const { home } = sayIt.ride;
   const { width } = useStageWindow();
   const names = sayItNames(said);
   useStageKeys({ " ": sayIt.playback.toggle });
   useEffect(() => {
-    if (document.activeElement === document.body) back.current?.focus({ preventScroll: true });
-  }, []);
+    if (document.activeElement === document.body) home.current?.focus({ preventScroll: true });
+  }, [home]);
   return (
     <div data-slot="say-it" className="mx-auto flex w-full max-w-[44rem] flex-1 flex-col">
       <div className="-ml-3 flex min-h-13 shrink-0 items-center gap-1">
         <button
-          ref={back}
           type="button"
           data-stage-space=""
           onClick={onClose}
