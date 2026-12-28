@@ -12,6 +12,7 @@ import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ListAccess } from "../../billing/last-access.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { DeviceMarks, hiddenForPlace } from "../../components/device-marks.tsx";
+import { learnName } from "../../components/learn-name.ts";
 import { ScreenFrame, stayingHeaderClassName } from "../../components/screen-frame.tsx";
 import { Tick } from "../../components/tick.tsx";
 import { useListStart } from "../../lib/list-start.ts";
@@ -323,7 +324,7 @@ export function TopicScreen({
                   <RepeatLink repeat={act.repeat} list={list} focusReturn={focusReturn} />
                 )}
                 <Link to="/" className={quietLinkClassName}>
-                  Go to Home
+                  Go to {learnName}
                 </Link>
               </div>
             </div>

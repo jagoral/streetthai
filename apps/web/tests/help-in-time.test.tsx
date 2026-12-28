@@ -100,7 +100,7 @@ test("after another tab Phrases shows all Topics again", async () => {
   await open("/phrases");
   await field().fill("help");
   await expect.element(page.getByRole("link", { name: /^Please help me!/ })).toBeVisible();
-  await page.getByRole("link", { name: "Home" }).click();
+  await page.getByRole("link", { name: "Learn" }).click();
   await page.getByRole("link", { name: "Phrases" }).click();
   await expect.element(field()).toHaveValue("");
 });

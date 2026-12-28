@@ -85,7 +85,7 @@ test("Go to Home after a few lines leaves no line behind Home", async () => {
   await playerOpen();
   await page.getByRole("button", { name: "Next line", exact: true }).click();
   await seen("What’s your name?");
-  await page.getByRole("button", { name: "Go to Home" }).click();
+  await page.getByRole("button", { name: "Go to Learn" }).click();
   await expect.poll(app.address).toBe("/");
   app.router.history.back();
   await expect.poll(app.address).toBe("/settings/help");
@@ -95,7 +95,7 @@ test("whoever knows the app goes to Home, and skips no introduction", async () =
   const app = await mountApp("/hello#4", { content });
   await seen("My name’s Bee.");
   await expect.element(page.getByText("Introduction, 4 of 10")).toBeVisible();
-  await page.getByRole("button", { name: "Go to Home" }).click();
+  await page.getByRole("button", { name: "Go to Learn" }).click();
   await expect.poll(app.address).toBe("/");
 });
 
@@ -260,12 +260,12 @@ describe("the ways in", () => {
 
   const known = page.getByText(/^You have already said the first lines to Bee\./);
 
-  test("Go to Home after the lines ends it too, and Home says that its first lines are known", async () => {
+  test("Go to Learn after the lines ends it too, and Home says that its first lines are known", async () => {
     const { app, local } = await landed();
     local.set(conversationKey, spoken);
     await app.router.navigate({ to: "/hello", hash: "11" });
     await seen("These are your lines.");
-    await page.getByRole("button", { name: "Go to Home" }).click();
+    await page.getByRole("button", { name: "Go to Learn" }).click();
     await seen("StreetThai");
     expect([local.has(startedKey), page.getByText(note).elements()]).toEqual([true, []]);
     await expect.element(known).toBeVisible();
@@ -337,7 +337,7 @@ describe("the ways in", () => {
     await page.getByRole("button", { name: /^Next/ }).click();
     await seen("You can introduce yourself in Thai.");
     await expect.poll(() => [local.has(startedKey), local.get(placeKey)]).toEqual([true, ""]);
-    await page.getByRole("button", { name: "Go to Home" }).click();
+    await page.getByRole("button", { name: "Go to Learn" }).click();
     await seen("StreetThai");
     expect([app.address(), app.router.history.canGoBack()]).toEqual(["/", false]);
     expect(page.getByText(note).elements()).toEqual([]);

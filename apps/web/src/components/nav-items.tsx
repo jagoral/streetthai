@@ -1,6 +1,7 @@
 import { useLocation } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { cn } from "../lib/utils.ts";
+import { learnName } from "./learn-name.ts";
 
 export interface NavItem {
   readonly label: string;
@@ -58,7 +59,10 @@ const settingsPages = new Set(["/privacy", "/terms", "/refund"]);
 
 const solid = { fill: "currentColor", strokeWidth: 1.5 } as const;
 
-const house = "M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z";
+const rightPage = "M12 7c2-1.6 5-2.3 9-2.3v13c-4 0-7 .7-9 2.3z";
+const openBook =
+  "M12 7C10 5.4 7 4.7 3 4.7v13c4 0 7 .7 9 2.3c2-1.6 5-2.3 9-2.3v-13c-4 0-7 .7-9 2.3z";
+const spine = "M12 7v13";
 
 const settingsGear =
   "M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z";
@@ -68,17 +72,19 @@ const settingsGear =
  */
 export const navItems = [
   {
-    label: "Home",
+    label: learnName,
     to: "/",
-    outline: <path d={house} />,
+    outline: <path d={`${openBook}${spine}`} />,
     filled: (playing: boolean): ReactNode => (
-      <g className={cn("origin-[12px_21px]", playing && "motion-safe:animate-tab-hop")}>
-        <path {...solid} d={house} />
+      <g className={cn("origin-[12px_20px]", playing && "motion-safe:animate-tab-hop")}>
+        <path {...solid} d={openBook} />
+        <path d={spine} className="stroke-tab-pill dark:stroke-muted" />
         <path
-          fill="currentColor"
-          stroke="none"
-          d="M9.5 15h5v6.75h-5z"
-          className={cn("origin-[9.5px_18px] scale-x-0", playing && "motion-safe:animate-tab-door")}
+          d={rightPage}
+          className={cn(
+            "origin-[12px_12px] stroke-tab-pill opacity-0 dark:stroke-muted",
+            playing && "motion-safe:animate-tab-page",
+          )}
         />
       </g>
     ),

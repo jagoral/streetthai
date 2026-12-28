@@ -281,7 +281,7 @@ describe("a finished Topic on a phone", () => {
     await expect.element(page.getByText(topicDone)).toBeVisible();
     expect(link("Open: How much is this? Done before.").elements()).toHaveLength(1);
     await expect.element(link("Next: The Topic first-days")).toBeVisible();
-    await link("Go to Home").click();
+    await link("Go to Learn").click();
     await expect.element(link("Start: I'll pay in cash")).toBeVisible();
     await expect.element(heading(topicDone)).toBeVisible();
   });
@@ -305,7 +305,7 @@ describe("a finished Topic on a phone", () => {
       }
       const foot = document.querySelector('[data-slot="screen-footer"] a');
       if (foot === null) throw new Error("the Topic has no button");
-      const home = link("Go to Home");
+      const home = link("Go to Learn");
       for (const way of [repeat, home]) {
         await expect
           .poll(() => boxOf(foot).top - boxOf(way.element()).bottom)

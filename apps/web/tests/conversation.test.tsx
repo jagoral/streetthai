@@ -73,7 +73,7 @@ test("the whole way through: ten lines, the Learner's own lines, and Talk with B
     text?.match(/Topic/g),
     "the lines stand in two Topics, so none is named for them",
   ).toHaveLength(1);
-  await pressText("Go to Home");
+  await pressText("Go to Learn");
   expect(opened.log).toEqual(["home"]);
   expect(opened.kept.at(-1)).toEqual({
     name: "",

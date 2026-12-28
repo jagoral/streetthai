@@ -23,7 +23,7 @@ test("a page that is not here says so, takes the focus and offers only Home", as
   await expect.element(title).toHaveFocus();
   expect(page.getByRole("button").elements()).toHaveLength(0);
   await expect.element(page.getByRole("link")).toHaveAttribute("href", "/");
-  await page.getByRole("link", { name: "Go to Home" }).click();
+  await page.getByRole("link", { name: "Go to Learn" }).click();
   await expect.element(page.getByText("the Home tab")).toBeVisible();
 });
 
@@ -50,7 +50,7 @@ test.each(["light", "dark"] as const)(
     document.documentElement.classList.toggle("dark", theme === "dark");
     await zoomText(2);
     mountProblem(() => <PageNotLoaded onTryAgain={() => {}} />, LearnerShell);
-    const home = page.getByRole("link", { name: "Go to Home" });
+    const home = page.getByRole("link", { name: "Go to Learn" });
     await expect.element(home).toBeInTheDocument();
     const main = page.getByRole("main").element();
     expectNoHorizontalOverflow(main);
@@ -64,7 +64,7 @@ test.each(["light", "dark"] as const)(
 test("from 1024px the page stands beside the rail with a button as wide as its words", async () => {
   await page.viewport(1280, 800);
   mountProblem(() => <PageNotFound />);
-  const home = page.getByRole("link", { name: "Go to Home" });
+  const home = page.getByRole("link", { name: "Go to Learn" });
   await expect.element(home).toBeVisible();
   expect(boxOf(home.element()).width).toBeLessThan(240);
 });
