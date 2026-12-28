@@ -23,7 +23,7 @@ export interface SayIt {
   /** Whether the Learner says it from memory now. The words come back with the voice. */
   readonly isHidden: boolean;
   readonly playback: SpokenLines;
-  /** The sentence that sounds, or sounded last. */
+  /** The sentence that sounds, or the one that Play starts with. */
   readonly line: number;
   readonly ride: BallRide;
   readonly open: (at: number) => void;
@@ -93,6 +93,10 @@ export function useSayIt({
     motion,
     carry: audio,
   });
+  const isResting = last !== 0 && playback.status === "idle" && ride.phase === "home";
+  useEffect(() => {
+    if (isResting) setLast(0);
+  }, [isResting]);
   const open = (next: number) => {
     playback.stop();
     ride.endNow();

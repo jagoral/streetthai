@@ -57,7 +57,7 @@ export function SayItWords({ said, sayIt, audio, sizes, isPhone = false }: SayIt
     });
   }, [isReady]);
   const goal = isReady
-    ? "You can order now."
+    ? "That was your whole order."
     : isWhole
       ? step === "try"
         ? "You are at the stall. Say your whole order."
@@ -84,6 +84,7 @@ export function SayItWords({ said, sayIt, audio, sizes, isPhone = false }: SayIt
       />
     );
   };
+  const shown = step === "try" && !isHidden ? "compare" : step;
   const open = lines[at];
   const hint = open === undefined ? undefined : listenFor(open);
   return (
@@ -143,7 +144,7 @@ export function SayItWords({ said, sayIt, audio, sizes, isPhone = false }: SayIt
         className="grid text-center *:col-start-1 *:row-start-1"
       >
         {steps.map((one) => (
-          <p key={one} className={cn(one !== step && "invisible")}>
+          <p key={one} className={cn(one !== shown && "invisible")}>
             <span className={one === "try" ? "text-ui-xl font-semibold" : "text-ui-lead-lg"}>
               {!(isReady && one === "compare") && whatToDo[one][0]}
             </span>
@@ -257,9 +258,9 @@ export function SayItKeys({
               focusPlay();
               showWords();
             }}
-            className={cn(wayOnClassName, quietClassName, !isHidden && "invisible")}
+            className={cn(wayOnClassName, quietClassName)}
           >
-            Show the words
+            {isHidden ? "Show the words" : "Keep the words"}
           </button>
         )}
         {step === "compare" && (

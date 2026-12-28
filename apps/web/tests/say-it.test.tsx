@@ -88,7 +88,9 @@ test.each(phoneAndLaptop)(
       await expect.element(button(next)).toBeVisible();
       if (round === 0) await button(next).click();
     }
-    await expect.element(page.getByRole("heading", { name: "You can order now." })).toBeVisible();
+    await expect
+      .element(page.getByRole("heading", { name: "That was your whole order." }))
+      .toBeVisible();
     await button("Done").click();
     await expect.element(button("Learn to say it")).toHaveFocus();
   },
@@ -115,22 +117,83 @@ test.each([
     await hearOrder();
     await button("Now from English alone").click();
     await hearOrder();
-    const ready = page.getByRole("heading", { name: "You can order now." });
+    const ready = page.getByRole("heading", { name: "That was your whole order." });
     await expect.element(ready).toBeInViewport({ ratio: 1 });
     await expect.element(button("Done")).toBeInViewport({ ratio: 1 });
     expect(boxOf(ready.element()).top).toBeGreaterThanOrEqual(boxOf(slot("say-it-tabs")).bottom);
   },
 );
 
-test("while the voice brings the words back, no button offers to show them", async () => {
+test("while the voice brings the words back, the button keeps them, and stays in its place", async () => {
   const audio = await learn(390, 844, []);
   await button(withoutWords).click();
-  await expect.element(button("Show the words")).toBeVisible();
+  const { left, top, width } = boxOf(button("Show the words").element());
   await button("Play this sentence").click();
   await expect.poll(wordsShow).toBe(true);
-  await expect.element(page.getByText("Show the words")).not.toBeVisible();
+  await expect.element(button("Show the words")).not.toBeInTheDocument();
+  expect(boxOf(button("Keep the words").element())).toMatchObject({ left, top, width });
+  await expect.element(page.getByText("Now you: say it aloud.")).not.toBeVisible();
+  await expect.element(page.getByText("Compare yours with the voice.").last()).toBeVisible();
+  await button("Keep the words").click();
   audio.finish();
-  await expect.element(button("Once more")).toBeVisible();
+  await expect.element(button(withoutWords)).toBeVisible();
+  expect(wordsShow()).toBe(true);
+});
+
+test.each([
+  [320, 568, 1],
+  [390, 844, 1],
+  [390, 844, 1.3],
+  [640, 400, 1],
+  [1024, 768, 1],
+  [1280, 720, 1],
+])(
+  "at %i x %i with text times %f nothing covers the warning on allergies at any step",
+  async (width, height, text) => {
+    if (text !== 1) growText(text);
+    const audio = await learn(width, height, ["Less oil"]);
+    const covered: Record<string, readonly string[]> = {};
+    const look = (step: string) => {
+      covered[step] = coveredRows(warningOnAllergies());
+    };
+    look("listen");
+    await button(withoutWords).click();
+    look("try");
+    await tab("Less oil").click();
+    await button(/^New letters/).click();
+    look("new letters");
+    await tab("Whole order").click();
+    look("whole order");
+    await button(withoutWords).click();
+    for (const next of ["Now from English alone", "Once more"]) {
+      const before = audio.started.length;
+      await button("Play your whole order").click();
+      for (const played of [1, 2]) {
+        await expect.poll(() => audio.started).toHaveLength(before + played);
+        audio.finish();
+      }
+      await expect.element(button(next)).toBeVisible();
+      look(next);
+      if (next !== "Once more") await button(next).click();
+    }
+    expect(Object.keys(covered)).toHaveLength(6);
+    expect(Object.values(covered).flat()).toEqual([]);
+  },
+);
+
+test("after the whole order the ring waits where Play starts, on the first line", async () => {
+  const audio = await learn(390, 844, ["Less oil"]);
+  await tab("Whole order").click();
+  await button("Play your whole order").click();
+  for (const played of [1, 2]) {
+    await expect.poll(() => audio.started).toHaveLength(played);
+    audio.finish();
+  }
+  await expect
+    .poll(() =>
+      slots("say-it-line").map((line) => line.querySelector('[data-slot="ring"]') !== null),
+    )
+    .toEqual([true, false]);
 });
 
 test("Show the words brings them back in one tap, and Play then leaves them there", async () => {
@@ -391,4 +454,27 @@ function brokenWords(place: Element): readonly string[] {
     }
   }
   return broken;
+}
+
+function warningOnAllergies(): Element {
+  const warning = [...slot("say-it").querySelectorAll("p")].find(
+    ({ textContent }) => textContent === notEverything,
+  );
+  if (warning === undefined) throw new Error("The lesson has no warning on allergies");
+  return warning;
+}
+
+/** The rows of a text that something lies over, or that the window cuts, once everything is scrolled to its end. */
+function coveredRows(text: Element): readonly string[] {
+  for (let around = text.parentElement; around !== null; around = around.parentElement)
+    around.scrollTop = around.scrollHeight;
+  const range = document.createRange();
+  range.selectNodeContents(text);
+  return [...range.getClientRects()].flatMap(({ left, right, top, bottom }) =>
+    [left + 2, (left + right) / 2, right - 2].some((x) =>
+      [top + 2, bottom - 2].some((y) => document.elementFromPoint(x, y) !== text),
+    )
+      ? [`${top} to ${bottom} of ${window.innerHeight} px`]
+      : [],
+  );
 }
