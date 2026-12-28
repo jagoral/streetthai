@@ -130,8 +130,8 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
     all.removeItem(to + removedKey);
     all.setItem(areaKey, to);
     all.removeItem(from + sessionKey);
-    all.removeItem(from + ownerKey);
     if (kept !== undefined) giveUp(all, from, now, signedIn.learnerId);
+    all.removeItem(from + ownerKey);
   }
 
   return {
@@ -144,14 +144,14 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
   };
 }
 
-/** All of it is in new areas. Something that was learned here meanwhile is still found: `isAllTaken`. */
+/** All of it is in new areas. The owner goes after this, so that a full storage never offers it to anybody. Something that was learned here meanwhile is still found: `isAllTaken`. */
 export function giveUp(
   all: AreaStorage,
   prefix: string,
   now: DeviceRecord,
   learnerId: string,
 ): void {
-  all.setItem(prefix + recordKey, writeDeviceRecord(now));
   all.setItem(prefix + offeredToKey, learnerId);
   all.setItem(prefix + removedKey, "1");
+  all.setItem(prefix + recordKey, writeDeviceRecord(now));
 }

@@ -112,8 +112,8 @@ async function questionAbout(
       },
       no: () =>
         options.inAreaTurn(async () => {
-          if (isTheirs(options) && session.read()?.learnerId === learnerId)
-            noteNo(openAll(), prefix, learnerId);
+          const isAsked = isTheirs(options) && session.read()?.learnerId === learnerId;
+          if (isAsked && isOfNobody(openAll(), prefix)) noteNo(openAll(), prefix, learnerId);
         }),
     }
   );
