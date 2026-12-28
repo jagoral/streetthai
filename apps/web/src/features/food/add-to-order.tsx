@@ -1,8 +1,8 @@
 import type { OrderChange } from "@streetthai/content";
 import { Fragment } from "react";
-import { cn } from "../../lib/utils.ts";
 import { keepFocus } from "../../stage/stage-keys.ts";
 import { moveWithArrows } from "./arrow-focus.ts";
+import { useNamesInOneRow } from "./use-names-in-one-row.ts";
 
 export interface AddToOrderProps {
   readonly changes: readonly OrderChange[];
@@ -62,22 +62,30 @@ export interface AddedProps {
 
 /**
  * What is not as usual in the order, in a few words that go on after the name of the dish. The meat stands first, so that
- * nobody orders pork without noticing. On a phone it is one row that ends with "…" after the last name that fits, because
- * a second row would push the buttons away from under the finger.
+ * nobody orders pork without noticing. It is one row that counts the names that do not fit, because a second row would push
+ * the buttons away from under the finger.
  */
 export function Added({ meat, chosen, className }: AddedProps) {
   const names = [...(meat === undefined ? [] : [meat]), ...(chosen ?? []).map(({ name }) => name)];
+  const { row, shown } = useNamesInOneRow(names);
+  const others = names.length - shown;
   return (
-    <p data-slot="added" className={cn(chosen !== undefined && "truncate", className)}>
+    <p ref={row} data-slot="added" className={className}>
       {chosen !== undefined && names.length > 0 && "You ask for: "}
-      {names.map((name, index) => (
+      {names.slice(0, shown).map((name, index) => (
         <Fragment key={name}>
           <span className="added-word inline-block">
             {name.charAt(0).toLowerCase() + name.slice(1)}
-            {index < names.length - 1 && ","}
+            {index < shown - 1 && ","}
           </span>{" "}
         </Fragment>
       ))}
+      {others > 0 && (
+        <span className="inline-block">
+          <span aria-hidden="true">+{others}</span>
+          <span className="sr-only">and {others} more</span>
+        </span>
+      )}
     </p>
   );
 }

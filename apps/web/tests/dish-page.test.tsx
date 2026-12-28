@@ -381,7 +381,7 @@ test.each([
     for (const extra of extras.elements()) await userEvent.click(extra);
     const main = page.getByRole("main").element();
     await settle(main);
-    expect(added().element().textContent).toContain(",");
+    expect(added().element().textContent).toMatch(/, |and \d more$/);
     const back = page.getByRole("link", { name: "Back to Food", exact: true });
     const name = page.getByRole("heading", { level: 1 });
     expectNoOverlap([back.element(), name.element(), added().element()]);
