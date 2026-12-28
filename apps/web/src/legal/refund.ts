@@ -8,10 +8,8 @@ export { supportEmail };
  */
 export const paddleBuyerPortalUrl = "https://paddle.net";
 
-/**
- * The paywall refund line (TOM-43), shown word for word as the Refund Policy summary.
- */
-export const paywallRefundLine = "Your local consumer rights still apply.";
+/** The words of the offer that lead to the Refund Policy, which begins with them too. */
+export const rightsStillApply = "your local consumer rights still apply";
 
 /**
  * Interim Refund Policy text (TOM-68 R2).
@@ -21,7 +19,7 @@ export const refundPolicy: LegalDocument = {
   title: legalTitles.refund,
   lastUpdated: legalTextDate,
   effective: legalTextDate,
-  summary: paywallRefundLine,
+  summary: `If you cancel in the free days, you pay nothing. If a payment is taken after you cancelled, we give it back without being asked. For any other payment we do not promise a refund, but ${rightsStillApply}, and you can write to ${supportEmail}.`,
   sections: [
     {
       id: "who-refunds",
@@ -50,14 +48,22 @@ export const refundPolicy: LegalDocument = {
       title: "3. Your 14-day right to withdraw (EU and UK)",
       blocks: [
         p(
-          "If you live in the EU or the UK, you may withdraw from a purchase within 14 days. If you asked us at checkout to start your Thailand Pass straight away and agreed that this ends the right to withdraw, the right ends when the Thailand Pass starts.",
+          "If you live in the EU or the UK, you may normally withdraw from a purchase within 14 days. The Thailand Pass opens everything at once. If you asked us for that before you gave your card, and agreed that it ends the right to withdraw, the right ends when the Thailand Pass starts. You can still cancel in the free days, and then you pay nothing.",
         ),
       ],
     },
     {
       id: "thailand-pass",
       title: "4. Thailand Pass",
-      blocks: [p("You pay for the Thailand Pass once. It never renews.")],
+      blocks: [
+        p(
+          "A new account has 7 free days. If you cancel in these days, nothing is taken. After that, the Thailand Pass costs $9.99 a month until you cancel. When you cancel later, no more payments are taken, and everything stays open to the end of the month that you paid for. We do not promise a refund for the days that are left.",
+        ),
+        p(
+          "If a payment is taken after you cancelled or after we deleted your account, we give it back without being asked.",
+        ),
+        p("A 90-day Pass that you bought before ends after its 90 days. It does not renew."),
+      ],
     },
   ],
   contact: { title: "Questions about a refund?" },

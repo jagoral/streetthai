@@ -40,7 +40,7 @@ const pages: Readonly<Record<string, readonly [address: string, name: string]>> 
   "/sounds": ["/sounds", "How to read the sounds"],
   "/hello": ["/hello", "Your first conversation"],
   "/stall": ["/stall", "Talk at the drinks stall"],
-  "/plans": ["/plans", "90-Day Thailand Pass"],
+  "/plans": ["/plans", "Thailand Pass"],
   "/settings/account": ["/settings/account", "Account"],
   "/settings/help": ["/settings/help", "Help and legal"],
   "/settings/pass": ["/settings/pass", "Thailand Pass"],

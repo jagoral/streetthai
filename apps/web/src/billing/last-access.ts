@@ -8,7 +8,8 @@ import { parseKeptAccess } from "./last-access.parse.ts";
 import type { EntitlementView } from "./use-entitlement.ts";
 
 /** The part of the Learner's access that the list of Topics shows. */
-export type ListAccess = Pick<EntitlementView, "hasPaidAccess" | "passEndedAt">;
+export type ListAccess = Pick<EntitlementView, "hasPaidAccess" | "passEndedAt"> &
+  Partial<Pick<EntitlementView, "pass">>;
 
 /**
  * The last access that this device knew, for the first moment of Home and of the list of Topics. It only

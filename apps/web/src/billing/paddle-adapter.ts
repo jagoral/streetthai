@@ -3,15 +3,6 @@ import type { PaintedTheme } from "../components/theme-provider.tsx";
 import { readCheckoutTotals, type CheckoutTotals, type PaddleMoney } from "./checkout-totals.ts";
 
 /**
- * Learner identity and EU Art. 16(m) waiver metadata forwarded in Paddle `custom_data`.
- */
-export interface PaddleCustomData {
-  readonly learnerId: string;
-  readonly art16mConsentedAt: string;
-  readonly legalTextDate: string;
-}
-
-/**
  * Checkout lifecycle events surfaced by `PaddleCheckoutAdapter`. After `checkout.payment_failed` the
  * Learner was not charged; after `checkout.error` nobody knows.
  */
@@ -34,9 +25,10 @@ export type PaddleCheckoutEvent =
  */
 export interface PaddleCheckoutOpenOptions {
   readonly config: CheckoutConfig;
-  readonly priceId: string;
-  readonly customerEmail: string;
-  readonly customData: PaddleCustomData;
+  /** The checkout that our server made. It holds the price, so this page cannot change it. */
+  readonly transactionId: string;
+  /** Fills in the email of a new buyer. Paddle refuses one for a change of card, whose buyer it knows. */
+  readonly customerEmail: string | null;
   /** The empty element that Paddle fills with its form, once it is in the page. */
   readonly frame: Promise<HTMLElement>;
   /** The form keeps the theme it opened with. */
@@ -80,9 +72,8 @@ export interface PaddleGlobal {
   }): void;
   readonly Checkout: {
     open(options: {
-      readonly items: ReadonlyArray<{ readonly priceId: string; readonly quantity: number }>;
+      readonly transactionId: string;
       readonly customer?: { readonly email: string };
-      readonly customData?: PaddleCustomData;
       readonly settings: PaddleFormSettings;
     }): void;
     close(): void;
@@ -132,16 +123,7 @@ export function createBrowserPaddleAdapter(
   let activeListener: ((event: PaddleRawEvent) => void) | null = null;
 
   return {
-    async openCheckout({
-      config,
-      priceId,
-      customerEmail,
-      customData,
-      frame,
-      theme,
-      onEvent,
-      signal,
-    }) {
+    async openCheckout({ config, transactionId, customerEmail, frame, theme, onEvent, signal }) {
       const [paddle, target] = await Promise.all([loadGlobal(), frame]);
       if (signal.aborted) return;
       const read = createEventReader();
@@ -163,9 +145,8 @@ export function createBrowserPaddleAdapter(
 
       target.classList.add(frameTarget);
       paddle.Checkout.open({
-        items: [{ priceId, quantity: 1 }],
-        customer: { email: customerEmail },
-        customData,
+        transactionId,
+        ...(customerEmail === null ? {} : { customer: { email: customerEmail } }),
         settings: {
           displayMode: "inline",
           variant: "one-page",

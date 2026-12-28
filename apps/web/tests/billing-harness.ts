@@ -2,9 +2,14 @@ import {
   MS_PER_DAY,
   type CheckoutConfig,
   type EntitlementSnapshot,
+  type PassSnapshot,
 } from "@streetthai/entitlements/client";
 import { getRxStorageDexie } from "rxdb/plugins/storage-dexie";
-import { BillingApiError, type BillingApiClient } from "../src/billing/api-client.ts";
+import {
+  BillingApiError,
+  type BillingApiClient,
+  type PassAgreement,
+} from "../src/billing/api-client.ts";
 import type { SettingStorage } from "../src/audio/click-sounds-setting.ts";
 import type { Clock } from "../src/billing/clock.ts";
 import type {
@@ -51,11 +56,14 @@ export class FakeBillingServer {
   readonly checkoutConfig: CheckoutConfig = {
     environment: "sandbox",
     clientToken: "test_client_token",
-    prices: { pass90d: "pri_pass_90d", monthly: "pri_monthly", annual: "pri_annual" },
   };
   readonly api: BillingApiClient;
   answer: () => Promise<EntitlementSnapshot> = async () => snapshotOf("free");
   asked = 0;
+  /** What the Learner agreed to, once for each checkout that was made. */
+  readonly started: PassAgreement[] = [];
+  /** What the server does when it is asked for a change. */
+  change: () => Promise<void> = async () => {};
 
   constructor(signedInAs: LearnerSession | null) {
     const session = createSessionStore();
@@ -75,6 +83,29 @@ export class FakeBillingServer {
         this.asked += 1;
         return this.answer();
       },
+      startPass: async (agreement) => {
+        await this.change();
+        this.started.push(agreement);
+        return `txn_${this.started.length}`;
+      },
+      cancelPass: async () => {
+        await this.change();
+        await this.#edit(({ phase, endsAt }) =>
+          phase === "payment_refused"
+            ? { phase: "ended", endsAt, isCancelled: true }
+            : { phase, endsAt, isCancelled: true },
+        );
+        return this.answer();
+      },
+      turnPassOnAgain: async () => {
+        await this.change();
+        await this.#edit((pass) => ({ ...pass, isCancelled: false }));
+        return this.answer();
+      },
+      changeCard: async () => {
+        await this.change();
+        return "txn_card";
+      },
     };
   }
 
@@ -82,12 +113,31 @@ export class FakeBillingServer {
     this.answer = async () => snapshotOf("free", null, passEndedAt);
   }
 
-  passUntil(expiresAt: Date): void {
-    this.answer = async () => snapshotOf("thailand_pass", expiresAt);
+  /** A paid month, whose next payment is at `endsAt`. */
+  passUntil(endsAt: Date, isCancelled = false): void {
+    this.answer = async () => monthlySnapshot("paid", endsAt, isCancelled);
   }
 
-  subscriptionUntil(expiresAt: Date): void {
-    this.answer = async () => snapshotOf("subscription", expiresAt);
+  freeDaysUntil(endsAt: Date, isCancelled = false): void {
+    this.answer = async () => monthlySnapshot("free_days", endsAt, isCancelled);
+  }
+
+  /** The payment at `endsAt` did not go through. */
+  refusedAt(endsAt: Date): void {
+    this.answer = async () => monthlySnapshot("payment_refused", endsAt, false);
+  }
+
+  /** A 90-day Pass from before the monthly one. */
+  oldPassUntil(expiresAt: Date): void {
+    this.answer = async () => ({ ...snapshotOf("thailand_pass", expiresAt), freeDays: 1 });
+  }
+
+  async #edit(change: (pass: PassSnapshot) => PassSnapshot): Promise<void> {
+    const { pass } = await this.answer();
+    if (pass === null || pass === undefined || pass.endsAt === null) return;
+    const { phase, endsAt, isCancelled } = change(pass);
+    const at = new Date(endsAt ?? day0);
+    this.answer = async () => monthlySnapshot(phase, at, isCancelled);
   }
 
   offline(): void {
@@ -154,6 +204,31 @@ function snapshotOf(
     checkedAt: day0.toISOString(),
     subscriptionActive: status === "subscription",
     offlineAllowanceDays: 7,
+    pass:
+      passEndedAt === null
+        ? null
+        : { phase: "ended", endsAt: passEndedAt.toISOString(), isCancelled: true },
+    freeDays: passEndedAt === null ? 7 : 0,
+  };
+}
+
+/** The server's answer about a monthly Pass, which stays open for an hour more while a payment is expected. */
+export function monthlySnapshot(
+  phase: PassSnapshot["phase"],
+  endsAt: Date,
+  isCancelled: boolean,
+): EntitlementSnapshot {
+  const isOpen = phase === "free_days" || phase === "paid";
+  const openUntil = isCancelled ? endsAt : new Date(endsAt.getTime() + 60 * 60_000);
+  return {
+    ...snapshotOf(
+      isOpen ? "subscription" : "free",
+      isOpen ? openUntil : null,
+      isOpen ? null : endsAt,
+    ),
+    offlineAllowanceDays: phase === "free_days" ? 0 : 7,
+    pass: { phase, endsAt: endsAt.toISOString(), isCancelled },
+    freeDays: 0,
   };
 }
 

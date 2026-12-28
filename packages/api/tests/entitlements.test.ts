@@ -79,19 +79,15 @@ const signedWebhookRequest = (payload: unknown, options: SignedWebhookOptions = 
 };
 
 describe("GET /api/v1/checkout/config", () => {
-  test("returns runtime public Paddle environment, client token, and price IDs without secrets", async () => {
+  test("returns runtime public Paddle environment and client token without secrets", async () => {
     const app = createTestApi({
       paddle: {
         webhookSecret: "pdl_ntfset_super_secret",
         checkoutConfig: {
           environment: "sandbox",
           clientToken: "test_client_123",
-          prices: {
-            pass90d: "pri_pass_1",
-            monthly: "pri_mo_2",
-            annual: "pri_yr_3",
-          },
         },
+        prices: { pass90d: "pri_pass_1" },
       },
     });
 
@@ -102,11 +98,6 @@ describe("GET /api/v1/checkout/config", () => {
     expect(JSON.parse(text)).toEqual({
       environment: "sandbox",
       clientToken: "test_client_123",
-      prices: {
-        pass90d: "pri_pass_1",
-        monthly: "pri_mo_2",
-        annual: "pri_yr_3",
-      },
       isMonthlyPassOffered: false,
     });
     expect(text).not.toContain("pdl_ntfset_super_secret");
@@ -211,8 +202,8 @@ describe("POST /api/v1/webhooks/paddle", () => {
         checkoutConfig: {
           environment: "sandbox",
           clientToken: "test_token",
-          prices: { pass90d: "pri_pass", monthly: "pri_mo", annual: "pri_yr" },
         },
+        prices: { pass90d: "pri_pass" },
       },
     });
     const { token, learnerId } = await signInLearner(app, sent);
@@ -322,8 +313,8 @@ describe("POST /api/v1/webhooks/paddle", () => {
         checkoutConfig: {
           environment: "sandbox",
           clientToken: "test_token",
-          prices: { pass90d: "pri_pass", monthly: "pri_mo", annual: "pri_yr" },
         },
+        prices: { pass90d: "pri_pass" },
       },
     });
 
@@ -385,8 +376,8 @@ describe("POST /api/v1/webhooks/paddle", () => {
         checkoutConfig: {
           environment: "sandbox",
           clientToken: "test_token",
-          prices: { pass90d: "pri_pass", monthly: "pri_mo", annual: "pri_yr" },
         },
+        prices: { pass90d: "pri_pass" },
       },
     });
 
@@ -450,8 +441,8 @@ describe("POST /api/v1/webhooks/paddle", () => {
         checkoutConfig: {
           environment: "sandbox",
           clientToken: "test_token",
-          prices: { pass90d: "pri_pass", monthly: "pri_mo", annual: "pri_yr" },
         },
+        prices: { pass90d: "pri_pass" },
       },
     });
 
@@ -523,8 +514,8 @@ describe("POST /api/v1/webhooks/paddle", () => {
         checkoutConfig: {
           environment: "sandbox",
           clientToken: "test_token",
-          prices: { pass90d: "pri_pass", monthly: "pri_mo", annual: "pri_yr" },
         },
+        prices: { pass90d: "pri_pass" },
       },
     });
 
@@ -626,8 +617,8 @@ describe("POST /api/v1/webhooks/paddle", () => {
         checkoutConfig: {
           environment: "sandbox",
           clientToken: "test_token",
-          prices: { pass90d: "pri_pass", monthly: "pri_mo", annual: "pri_yr" },
         },
+        prices: { pass90d: "pri_pass" },
       },
     });
 

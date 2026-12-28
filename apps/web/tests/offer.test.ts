@@ -1,13 +1,7 @@
 import { createContentCatalog, type ContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
-import {
-  afterThePass,
-  alwaysFree,
-  offeredAbilities,
-  passLines,
-  passPlan,
-} from "../src/features/paywall/offer-words.ts";
+import { alwaysFree, offeredAbilities, passLines } from "../src/features/paywall/offer-words.ts";
 import { countOffer, passKinds, type OfferCounts } from "../src/features/paywall/offer.ts";
 import { frozenCatalog, frozenPack as pack } from "./frozen-pack.ts";
 import { topicCatalog, topicLibrary } from "./topic-library.ts";
@@ -17,7 +11,6 @@ const committed = createContentCatalog("internal", committedLibrary);
 const all: OfferCounts = {
   pass: { phrases: 328, wordSets: 20, buildUps: 5 },
   passAnswered: 310,
-  passScenes: 70,
   passAbilities: [
     { topicId: "weather", text: "Talk about the rain" },
     { topicId: "health", text: "Say where it hurts" },
@@ -37,7 +30,6 @@ test("the frozen pack offers 34 phrases, all with replies, beside 15 free phrase
   expect(countOffer(frozenCatalog)).toEqual({
     pass: { phrases: 34, wordSets: 0, buildUps: 0 },
     passAnswered: 34,
-    passScenes: 14,
     passAbilities: [],
     free: { phrases: 15, wordSets: 0, buildUps: 0 },
     dishes: pack.dishes.length,
@@ -85,9 +77,6 @@ test("the offer says all of it, and names only what is there", () => {
   expect(alwaysFree(all)).toBe(
     "54 phrases with their replies, 7 sets of words, 3 sentences to build, 30 dishes, “Listen to prices”, “Listen to answers” with the free phrases, “How to read the sounds” and the first conversation.",
   );
-  expect(afterThePass).toBe(
-    "everything under “You get” locks. Nothing else changes, and you can extend before it ends or get a new one later.",
-  );
   const few: OfferCounts = {
     ...all,
     pass: { phrases: 1, wordSets: 0, buildUps: 1 },
@@ -113,22 +102,12 @@ test("the offer leads with three things to say, and with the Topic that led ther
   expect(offeredAbilities({ ...all, passAbilities: [] }, "plans")).toEqual([]);
 });
 
-test("the offer says how long the scenes take, unless one a day does not fit into the Pass", () => {
-  expect(passPlan(all)).toBe(
-    "There are 70 short scenes from everyday life. With one a day, you finish in 70 days.",
-  );
-  expect(passPlan({ ...all, passScenes: 90 })).toContain("in 90 days");
-  expect(passPlan({ ...all, passScenes: 91 })).toBeUndefined();
-  expect(passPlan({ ...all, passScenes: 0 })).toBeUndefined();
-});
-
 test("every Topic of the Pass says what a Learner can say after it, so that the offer can name it", () => {
-  const { passAbilities, passScenes } = countOffer(committed);
+  const { passAbilities } = countOffer(committed);
   const topics = committed.topics.filter(({ access }) => access === "pass");
   expect(passAbilities.map(({ topicId }) => topicId)).toEqual(topics.map(({ id }) => id));
   for (const { text } of passAbilities) expect(text).toMatch(/^[A-Z][^.]+[^.,]$/);
   expect(offeredAbilities(countOffer(committed), undefined)).toHaveLength(3);
-  expect(passPlan(countOffer(committed))).toContain(`${passScenes} short scenes`);
 });
 
 /** The kinds of content in the catalog that have something with the label "pass", by the name of their list. */

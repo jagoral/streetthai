@@ -10,6 +10,9 @@ export const billingErrorContexts = [
   "resend-code",
   "verify-code",
   "checkout",
+  "cancel-pass",
+  "turn-pass-on",
+  "change-card",
 ] as const;
 
 export type BillingErrorContext = (typeof billingErrorContexts)[number];
@@ -28,6 +31,10 @@ export function toBillingErrorCopy(caught: unknown, context: BillingErrorContext
     return "Could not open checkout. Check your connection and try again.";
   }
   if (caught instanceof BillingApiError) {
+    if (context === "cancel-pass" || context === "turn-pass-on") return changeCopy(caught, context);
+    if (context === "checkout" && caught.code === "not-found") {
+      return "The Thailand Pass is not for sale here yet.";
+    }
     if (caught.code === "offline" || caught.code === "network" || caught.status === 0) {
       return "You appear to be offline. Check your connection and try again.";
     }
@@ -60,11 +67,27 @@ export function toBillingErrorCopy(caught: unknown, context: BillingErrorContext
   return fallbackCopy[context];
 }
 
+/** Says first that nothing was changed, whatever the reason was. */
+function changeCopy(
+  { code, status }: BillingApiError,
+  context: "cancel-pass" | "turn-pass-on",
+): string {
+  if (status === 401) return `${fallbackCopy[context]} Sign in again first.`;
+  if (status === 409 && context === "turn-pass-on") {
+    return "It ends in less than 30 minutes, so it cannot be turned on again now. You can get the Thailand Pass again after that.";
+  }
+  const isOffline = code === "offline" || status === 0;
+  return `${fallbackCopy[context]} ${isOffline ? "Connect to the internet and try again." : "Try again in a moment. If it does not work, write to support@streetthai.app."}`;
+}
+
 const invalidInputCopy: Record<BillingErrorContext, string> = {
   "send-code": "Enter a valid email address.",
   "resend-code": "Could not resend the code. Check your email address and try again.",
   "verify-code": "That code isn't right. Check the newest email.",
   checkout: "Could not start checkout. Refresh the page and try again.",
+  "cancel-pass": "The Thailand Pass is not cancelled yet.",
+  "turn-pass-on": "The Thailand Pass is still cancelled.",
+  "change-card": "Could not open the form for a new card. Refresh the page and try again.",
 };
 
 const fallbackCopy: Record<BillingErrorContext, string> = {
@@ -72,4 +95,7 @@ const fallbackCopy: Record<BillingErrorContext, string> = {
   "resend-code": "Could not resend the code. Try again.",
   "verify-code": "Could not verify that code. Try again.",
   checkout: "Could not open checkout. Check your connection and try again.",
+  "cancel-pass": "The Thailand Pass is not cancelled yet.",
+  "turn-pass-on": "The Thailand Pass is still cancelled.",
+  "change-card": "Could not open the form for a new card. Check your connection and try again.",
 };

@@ -1,15 +1,15 @@
 import shopping from "../src/content/packs/shopping.json" with { type: "json" };
-import { fakeCheckout, issuedCode, passPayload } from "./fake-checkout.ts";
+import { agreedToFreeDays, fakeCheckout, issuedCode, passPayload } from "./fake-checkout.ts";
 import { expect, test } from "./network-guard.ts";
 
 test.use({ serviceWorkers: "block", viewport: { width: 390, height: 844 } });
 
-test("on a phone a locked Topic leads to the Paywall, and buying the Thailand Pass opens it before the app asks whose the first phrases are", async ({
+test("on a phone a locked Topic leads to the Paywall, and starting the free days opens it before the app asks whose the first phrases are", async ({
   page,
 }) => {
   const [locked] = shopping.phrases;
   if (locked === undefined) throw new Error("the committed pack has no phrase");
-  const openedPayloads = await fakeCheckout(page);
+  const { opened, agreements } = await fakeCheckout(page);
 
   await page.goto("/phrases/hello");
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
@@ -19,34 +19,33 @@ test("on a phone a locked Topic leads to the Paywall, and buying the Thailand Pa
   await page.getByRole("link", { name: /^Paying and shopping, .*, locked$/ }).click();
   await page.getByRole("link", { name: "See the Thailand Pass" }).click();
 
-  const title = page.getByRole("heading", { level: 1, name: "90-Day Thailand Pass" });
+  const title = page.getByRole("heading", { level: 1, name: "Thailand Pass" });
   await expect(title).toBeFocused();
   await expect(title).toHaveAccessibleDescription("Paying and shopping");
   await expect(page.getByText("PADDLE.NET* STREETTHAI")).toBeVisible();
 
-  const buyButton = page.getByRole("button", { name: "Get the Pass - $19.99" });
-  await buyButton.click();
-  await expect(page.getByText("Tick the box above to continue")).toBeVisible();
-  const consent = page.getByRole("checkbox", {
-    name: /I hereby consent to the immediate performance of the contract/i,
-  });
-  await expect(consent).toBeFocused();
-  await consent.check();
-  await buyButton.click();
+  await page.getByRole("button", { name: "Try free for 7 days" }).click();
 
   await expect(page.getByText("Sign in to continue")).toBeVisible();
   await page.getByLabel("Email").fill("buyer@example.com");
   await page.getByRole("button", { name: "Send 6-digit code" }).click();
   await page.getByLabel("6-digit code").fill(issuedCode);
 
-  const checkout = page.getByRole("dialog", { name: "90-Day Thailand Pass" });
+  const checkout = page.getByRole("dialog", { name: "Start your free trial" });
+  const goOn = checkout.getByRole("button", { name: "Go on to the card" });
+  await goOn.click();
+  await expect(checkout.getByText("Tick this box to go on")).toBeVisible();
+  const consent = checkout.getByRole("checkbox", { name: /^I hereby consent/ });
+  await expect(consent).toBeFocused();
+  expect(agreements).toHaveLength(0);
+  await consent.check();
+  await goOn.click();
   await expect(checkout.getByText("Your account is buyer@example.com.")).toBeVisible();
-  await checkout.getByRole("button", { name: "Pay $19.99" }).click();
+  await checkout.getByRole("button", { name: "Start free trial" }).click();
 
-  await expect(page.getByText("Your 90-Day Thailand Pass is on")).toBeVisible();
-  expect(openedPayloads).toHaveLength(1);
-  expect(openedPayloads[0]).toMatchObject(passPayload("buyer@example.com"));
-  expect(openedPayloads[0]?.customData?.art16mConsentedAt).toEqual(expect.any(String));
+  await expect(page.getByText("Your 7 free days have started")).toBeVisible();
+  expect(opened).toEqual([expect.objectContaining(passPayload("buyer@example.com"))]);
+  expect(agreements).toEqual([expect.objectContaining(agreedToFreeDays)]);
   const question = page.getByRole("dialog", { name: "Is this phrase yours?" });
   await expect(question).toHaveCount(0);
   await page.getByRole("button", { name: "Open Paying and shopping" }).click();

@@ -17,6 +17,7 @@ import {
   expectBeside,
   swipeToNext,
 } from "./screen-checks.ts";
+import { startFreeDays } from "./start-free-days.ts";
 
 useAppPage("saved-phone-test", [360, 740]);
 
@@ -406,12 +407,11 @@ test("buying the Pass from a locked phrase of Saved opens that phrase, still ins
     signedInAs: learner,
     serve: (server) => server.free(),
   });
-  await page.getByRole("checkbox").click();
-  await page.getByRole("button", { name: /^Get the Pass/ }).click();
+  await startFreeDays();
   await expect.poll(() => app.paddle.opened).toHaveLength(1);
-  app.server.passUntil(daysAfter(90));
+  app.server.freeDaysUntil(daysAfter(7));
   app.paddle.emit("checkout.completed", "checkout.closed");
-  await page.getByRole("button", { name: "Done" }).click();
+  await page.getByRole("button", { name: "Open the phrase" }).click();
   await expect.element(page.getByRole("link", { name: "Back to Saved" })).toBeVisible();
   expect(app.address()).toBe("/phrases/less-spicy?list=saved");
 });
@@ -472,8 +472,7 @@ test("the bookmark rests while a payment runs", async () => {
     signedInAs: learner,
   });
   await expect.element(save).toHaveAttribute("aria-disabled", "false");
-  await page.getByRole("checkbox").click();
-  await page.getByRole("button", { name: /^Get the Pass/ }).click();
+  await startFreeDays();
   await expect.poll(() => app.paddle.opened).toHaveLength(1);
   app.clock.hold();
   app.paddle.emit("checkout.completed");

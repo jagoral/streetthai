@@ -18,6 +18,7 @@ import { mountPaths, phraseCard, useRidePage } from "./ball-ride-harness.tsx";
 import {
   FakeBillingServer,
   FakeClock,
+  FakePaddle,
   clearTestDatabases,
   daysAfter,
   learner,
@@ -347,15 +348,20 @@ test("a click on a polite word plays it and saves it for the whole app", async (
   expect(audio.started).toHaveLength(2);
 });
 
-test("the Pass shows its days as a number and as marks of ten, and Extend", async () => {
-  const connection = await withPass(62);
-  await mount("/settings/pass", learner, connection);
+test("the Pass stands beside the list with its next payment, and Cancel changes both", async () => {
+  await mount("/settings/pass", learner);
   await expect.element(title("Thailand Pass")).toBeVisible();
-  await expect.element(page.getByText("62", { exact: true })).toBeVisible();
-  expect(document.querySelectorAll('[data-slot="day-line"] [data-mark="left"]')).toHaveLength(7);
   await expect
-    .element(page.getByRole("link", { name: "Extend by 90 days" }))
-    .toHaveAttribute("href", "/plans");
+    .element(
+      page.getByText(
+        "The next $9.99 is taken on Sunday 29 March at 00:00, and then every month until you cancel.",
+      ),
+    )
+    .toBeVisible();
+  await expect.element(row("Thailand Pass, Next payment on 29 March, open")).toBeVisible();
+  await page.getByRole("button", { name: "Cancel the Thailand Pass" }).click();
+  await expect.element(title("Your Thailand Pass is cancelled")).toHaveFocus();
+  await expect.element(row("Thailand Pass, Open until 29 March, open")).toBeVisible();
 });
 
 test("the Pass page is not there without a Pass", async () => {
@@ -372,7 +378,7 @@ test.each([
 ])("at %ix%i nothing is cut and every word reads, light and dark", async (width, height) => {
   await page.viewport(width, height);
   const long = "alexandra.konstantinopoulou-wojciechowska@longstay.example.com";
-  const connection = await withPass(62);
+  const connection = testConnection();
   for (const [path, name] of [
     ["/settings", long],
     ["/settings/pass", "Thailand Pass"],
@@ -381,7 +387,7 @@ test.each([
   ] as const) {
     const { unmount } = await mount(path, { ...learner, email: long }, connection);
     await expect.element(title(name)).toBeVisible();
-    await expect.element(row(/^Thailand Pass, 62 days left/)).toBeVisible();
+    await expect.element(row(/^Thailand Pass, Next payment on 29 March/)).toBeVisible();
     const stage = document.querySelector("[data-ride-scroller]");
     if (stage === null) throw new Error("no stage");
     expect(stage.scrollHeight, `${name} fits`).toBeLessThanOrEqual(stage.clientHeight);
@@ -420,6 +426,7 @@ async function mount(
   if (signedInAs !== null) server.passUntil(daysAfter(62));
   const audio = new FakeAudioPlayer();
   const clock = new FakeClock();
+  const paddle = new FakePaddle();
   const setting = clickSoundsSetting();
   const list = {
     connection,
@@ -441,7 +448,7 @@ async function mount(
       { path: "/settings/account", component: () => <AccountStage {...list} /> },
       {
         path: "/settings/pass",
-        component: () => <PassStage focusReturn={focusReturn} {...list} />,
+        component: () => <PassStage paddle={paddle} {...list} />,
       },
       {
         path: "/settings/polite",
@@ -478,22 +485,6 @@ async function mount(
 function testConnection(): DbConnection {
   const connection = openTestConnection(dbName);
   connections.push(connection);
-  return connection;
-}
-
-async function withPass(days: number): Promise<DbConnection> {
-  const connection = testConnection();
-  const { db } = await connection.open();
-  const now = new FakeClock().now();
-  await db.reconcileEntitlement(
-    {
-      status: "thailand_pass",
-      expiresAt: daysAfter(days),
-      passEndedAt: null,
-      checkedAt: now,
-    },
-    now,
-  );
   return connection;
 }
 

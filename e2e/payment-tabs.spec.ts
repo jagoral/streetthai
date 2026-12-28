@@ -9,16 +9,18 @@ test("a payment in one tab holds back a sign-out in another, and a lost tab lead
   page: paying,
 }) => {
   const message = { isLate: true };
-  const paid = await fakeCheckout(context, message);
+  const { opened: paid } = await fakeCheckout(context, message);
   await paying.goto("/plans");
   await order(paying);
   await signIn(paying);
-  const pay = paying.getByRole("button", { name: "Pay $19.99" });
+  await paying.getByRole("checkbox", { name: /^I hereby consent/ }).check();
+  await paying.getByRole("button", { name: "Go on to the card" }).click();
+  const pay = paying.getByRole("button", { name: "Start free trial" });
   await expect(pay).toBeVisible();
 
-  const opened = context.waitForEvent("page");
+  const nextTab = context.waitForEvent("page");
   await paying.evaluate(() => void window.open("/settings/account"));
-  const other = await opened;
+  const other = await nextTab;
   const signOut = other.getByRole("button", { name: "Sign out" });
   await signOut.click();
   await expect(other.getByRole("alert")).toHaveText(
@@ -27,7 +29,7 @@ test("a payment in one tab holds back a sign-out in another, and a lost tab lead
   await expect(pay).toBeVisible();
 
   await pay.click();
-  await expect(paying.getByRole("button", { name: "Activating your pass..." })).toBeVisible();
+  await expect(paying.getByRole("button", { name: "Starting your free days..." })).toBeVisible();
   await paying.close();
   await signOut.click();
   await other.getByRole("button", { name: "Go on" }).click();
@@ -37,18 +39,15 @@ test("a payment in one tab holds back a sign-out in another, and a lost tab lead
   await signIn(other);
   await other.getByRole("link", { name: /Thailand Pass/ }).click();
   await order(other);
-  await expect(other.getByRole("button", { name: "Activating your pass..." })).toBeVisible();
+  await expect(other.getByRole("button", { name: "Starting your free days..." })).toBeVisible();
   message.isLate = false;
-  await expect(
-    other.getByRole("heading", { name: "Your 90-Day Thailand Pass is on" }),
-  ).toBeVisible();
+  await expect(other.getByRole("dialog", { name: "Your 7 free days have started" })).toBeVisible();
   expect(paid).toHaveLength(1);
 });
 
 async function order(page: Page): Promise<void> {
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
-  await page.getByRole("checkbox", { name: /^I hereby consent/ }).check();
-  await page.getByRole("button", { name: "Get the Pass - $19.99" }).click();
+  await page.getByRole("button", { name: "Try free for 7 days" }).click();
 }
 
 async function signIn(page: Page): Promise<void> {

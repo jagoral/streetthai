@@ -310,7 +310,7 @@ test("somebody who comes back and signs in while buying loads the page once, bef
   browser,
 }) => {
   const { page } = await Device.open(browser, "phone");
-  const payments = await fakeCheckout(page);
+  const { opened: payments } = await fakeCheckout(page);
   await page.route("**/api/v1/learner/progress", (route) => route.abort());
   const enterCode = async () => {
     await page.getByRole("textbox", { name: "Email" }).fill("buyer@example.com");
@@ -329,22 +329,22 @@ test("somebody who comes back and signs in while buying loads the page once, bef
   await expect(page.getByRole("heading", { name: "Speak everyday Thai" })).toBeVisible();
 
   await page.goto("/plans");
-  const buy = page.getByRole("button", { name: "Get the Pass - $19.99" });
-  const pay = page.getByRole("button", { name: "Pay $19.99" });
-  await page.getByRole("checkbox").check();
+  const buy = page.getByRole("button", { name: "Try free for 7 days" });
+  const goOn = page.getByRole("button", { name: "Go on to the card" });
   await buy.click();
   const isLoadedAnew = page.waitForEvent("load");
   await enterCode();
   await isLoadedAnew;
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
-  await expect(pay, "no payment was open when the page loaded anew").toHaveCount(0);
+  await expect(goOn, "nothing was open when the page loaded anew").toHaveCount(0);
 
   let loads = 0;
   page.on("load", () => (loads += 1));
-  await page.getByRole("checkbox").check();
   await buy.click();
-  await pay.click();
-  await expect(page.getByText("Your 90-Day Thailand Pass is on")).toBeVisible();
+  await page.getByRole("checkbox", { name: /^I hereby consent/ }).check();
+  await goOn.click();
+  await page.getByRole("button", { name: "Start free trial" }).click();
+  await expect(page.getByText("Your 7 free days have started")).toBeVisible();
   expect(loads).toBe(0);
   expect(payments).toHaveLength(1);
 });

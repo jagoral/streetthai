@@ -1,7 +1,6 @@
 import { answersTitle } from "../answer-drill/answers-words.ts";
 import { pricesTitle } from "../price-drill/prices-words.ts";
 import { soundsTitle } from "../sounds/sounds-link.tsx";
-import { THAILAND_PASS_DAYS } from "@streetthai/entitlements/client";
 import type { OfferCounts, PassAbility } from "./offer.ts";
 
 export const abilitiesTitle = "In Thai, you learn to";
@@ -18,13 +17,6 @@ export function offeredAbilities(
   return [...wanted]
     .flatMap((id) => passAbilities.filter(({ topicId }) => topicId === id))
     .slice(0, mostNeeded.length);
-}
-
-/** How long the Scenes of the Pass take. It is left out when one a day does not fit into the Pass. */
-export function passPlan({ passScenes }: OfferCounts): string | undefined {
-  return passScenes < 2 || passScenes > THAILAND_PASS_DAYS
-    ? undefined
-    : `There are ${passScenes} short scenes from everyday life. With one a day, you finish in ${passScenes} days.`;
 }
 
 /** One line under "You get". */
@@ -68,10 +60,6 @@ export function alwaysFree(counts: OfferCounts): string {
   ].filter((part) => part !== undefined);
   return `${inOneLine.format(parts)}.`;
 }
-
-/** What ends with the Pass. It points at the list, so that the two never differ. */
-export const afterThePass =
-  "everything under “You get” locks. Nothing else changes, and you can extend before it ends or get a new one later.";
 
 const mostNeeded = ["getting-around", "home", "plans"];
 

@@ -2,13 +2,13 @@ import type { TopicSummary, Voice, WordSetSummary } from "@streetthai/content";
 import { Link, useHydrated } from "@tanstack/react-router";
 import { useId, useState } from "react";
 import type { ListAccess } from "../../billing/last-access.ts";
-import { formatCalendarDate } from "../../billing/use-entitlement.ts";
 import { textPressClassName } from "../../components/action-class.ts";
 import { AppShell, BodyText } from "../../components/app-shell.tsx";
 import { Chevron } from "../../components/chevron.tsx";
 import { DeviceMarks, hiddenForAccess } from "../../components/device-marks.tsx";
 import { LockIcon } from "../../components/lock-icon.tsx";
 import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
+import { WarningIcon } from "../../components/warning-icon.tsx";
 import { cn } from "../../lib/utils.ts";
 import { AnswersRow } from "../answer-drill/answers-row.tsx";
 import { PricesRow } from "../price-drill/prices-row.tsx";
@@ -19,6 +19,7 @@ import { SetRow } from "../words/set-row.tsx";
 import { WordField, putKeyboardAway } from "../words/word-field.tsx";
 import { isPaidSet, manySets } from "../words/word-sections.ts";
 import { WordsLink } from "../words/words-link.tsx";
+import { passNotice } from "./pass-notice.ts";
 import { accessSections } from "./access-sections.ts";
 import { isBegun, metIds, progressIn, rowWords } from "./opened-phrases.ts";
 import type { Places } from "./places.ts";
@@ -64,7 +65,7 @@ export function TopicsTab({
   hasAnswers = false,
   source,
 }: TopicsTabProps) {
-  const endedAt = access?.passEndedAt ?? null;
+  const notice = passNotice(access);
   const [text, setText] = useState(() => source?.memory.findText.phrases ?? "");
   const canFind = source !== undefined && sets.length >= manySets;
   const loaded = useFinder(canFind ? source.content : undefined);
@@ -114,21 +115,27 @@ export function TopicsTab({
           </div>
         ) : (
           <>
-            {endedAt !== null && (
-              <div className="flex min-h-11 items-center gap-3 pb-3 text-ui-sm">
-                <p className="min-w-0 flex-1">
-                  Your Thailand Pass ended on {formatCalendarDate(endedAt)}
+            {notice !== null && (
+              <div className="flex min-h-11 flex-wrap items-center gap-x-3 pb-3 text-ui-sm">
+                <p
+                  className={cn(
+                    "flex min-w-0 flex-1 basis-[14em] items-start gap-2.5",
+                    notice.isWarning && "text-ui-md font-medium",
+                  )}
+                >
+                  {notice.isWarning && <WarningIcon className="size-6 shrink-0" />}
+                  <span className="min-w-0 flex-1">{notice.text}</span>
                 </p>
                 <Link
-                  to="/plans"
-                  ref={(element) => focusReturn.returnFocus("extend", element)}
-                  onClick={() => focusReturn.opened("extend")}
+                  to={notice.to}
+                  ref={(element) => focusReturn.returnFocus("pass-notice", element)}
+                  onClick={() => focusReturn.opened("pass-notice")}
                   className={cn(
                     textPressClassName,
                     "touch-control flex min-h-11 min-w-11 items-center justify-end font-medium underline underline-offset-4",
                   )}
                 >
-                  Extend
+                  {notice.action}
                 </Link>
               </div>
             )}

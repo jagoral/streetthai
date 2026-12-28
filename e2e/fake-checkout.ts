@@ -5,17 +5,18 @@ export const issuedCode = "482913";
 
 /**
  * Gives a page, or all tabs of a browser, a fake API, which signs anyone in with `issuedCode`, and a fake
- * Paddle, whose form is one button that pays. The list it returns fills with what was paid. The server knows of a
+ * Paddle, whose form is one button that pays. What it returns fills with what was agreed and paid. The server knows of a
  * payment at once, or only when `message.isLate` is no longer set.
  */
 export async function fakeCheckout(
   page: Page | BrowserContext,
   message: PaddleMessage = { isLate: false },
-): Promise<readonly FakePaddleOpenPayload[]> {
+): Promise<FakeCheckout> {
   const openedPayloads: FakePaddleOpenPayload[] = [];
   const sessionToken = "e2e-session-token";
   let signedInEmail: string | null = null;
-  let entitlementExpiresAt: string | null = null;
+  const agreements: unknown[] = [];
+  let freeDaysEndAt: string | null = null;
 
   await page.route("**/api/v1/**", async (route) => {
     const req = route.request();
@@ -29,11 +30,6 @@ export async function fakeCheckout(
         body: JSON.stringify({
           environment: "sandbox",
           clientToken: "test_client_token",
-          prices: {
-            pass90d: "pri_pass_90d",
-            monthly: "pri_monthly",
-            annual: "pri_annual",
-          },
         }),
       });
       return;
@@ -116,18 +112,30 @@ export async function fakeCheckout(
         });
         return;
       }
-      const expiresAt = message.isLate ? null : entitlementExpiresAt;
+      const endsAt = message.isLate ? null : freeDaysEndAt;
       await route.fulfill({
         status: 200,
         contentType: "application/json",
         body: JSON.stringify({
-          status: expiresAt === null ? "free" : "thailand_pass",
-          expiresAt,
+          status: endsAt === null ? "free" : "subscription",
+          expiresAt: endsAt,
           passEndedAt: null,
           checkedAt: new Date().toISOString(),
-          subscriptionActive: false,
-          offlineAllowanceDays: 7,
+          subscriptionActive: endsAt !== null,
+          offlineAllowanceDays: endsAt === null ? 7 : 0,
+          pass: endsAt === null ? null : { phase: "free_days", endsAt, isCancelled: false },
+          freeDays: endsAt === null ? 7 : 0,
         }),
+      });
+      return;
+    }
+
+    if (pathname === "/api/v1/learner/pass/checkout" && req.method() === "POST") {
+      agreements.push(req.postDataJSON());
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ transactionId }),
       });
       return;
     }
@@ -143,7 +151,7 @@ export async function fakeCheckout(
     "__e2eCompletePaddleCheckout",
     async (payload: FakePaddleOpenPayload) => {
       openedPayloads.push(payload);
-      entitlementExpiresAt = new Date(Date.now() + 90 * MS_PER_DAY).toISOString();
+      freeDaysEndAt = new Date(Date.now() + 7 * MS_PER_DAY).toISOString();
     },
   );
 
@@ -160,14 +168,14 @@ export async function fakeCheckout(
           open: (payload: FakePaddleOpenPayload) => {
             const [frame] = document.getElementsByClassName(payload.settings.frameTarget);
             const pay = document.createElement("button");
-            pay.textContent = "Pay $19.99";
+            pay.textContent = "Start free trial";
             pay.addEventListener("click", () => {
               const complete: unknown = Reflect.get(window, "__e2eCompletePaddleCheckout");
               if (typeof complete !== "function") return;
               void Promise.resolve(complete(payload)).then(() => {
                 callback?.({
                   name: "checkout.completed",
-                  data: { transaction_id: "txn_e2e_pass_1" },
+                  data: { transaction_id: payload.transactionId },
                 });
               });
             });
@@ -179,16 +187,25 @@ export async function fakeCheckout(
     });
   });
 
-  return openedPayloads;
+  return { opened: openedPayloads, agreements };
 }
 
-/** What Paddle has to be asked for when `email` buys one Thailand Pass. */
+/** What Paddle has to be asked for when `email` starts one Thailand Pass. */
 export function passPayload(email: string) {
   return {
-    items: [{ priceId: "pri_pass_90d", quantity: 1 }],
+    transactionId,
     customer: { email },
-    customData: { learnerId, legalTextDate: "27 Dec 2026" },
   };
+}
+
+/** What the Learner has agreed to before the server makes a checkout. */
+export const agreedToFreeDays = { hasAgreed: true, freeDays: 7, legalTextDate: "28 Dec 2026" };
+
+export interface FakeCheckout {
+  /** What Paddle was asked to open and was then paid. */
+  readonly opened: readonly FakePaddleOpenPayload[];
+  /** What our server was asked for, once for each checkout. */
+  readonly agreements: readonly unknown[];
 }
 
 /** Paddle's message to the server about a payment. */
@@ -197,13 +214,8 @@ export interface PaddleMessage {
 }
 
 export interface FakePaddleOpenPayload {
-  readonly items: ReadonlyArray<{ readonly priceId: string; readonly quantity: number }>;
+  readonly transactionId: string;
   readonly customer?: { readonly email: string };
-  readonly customData?: {
-    readonly learnerId: string;
-    readonly art16mConsentedAt: string;
-    readonly legalTextDate: string;
-  };
   readonly settings: { readonly frameTarget: string };
 }
 
@@ -218,4 +230,5 @@ interface FakePaddleInitOptions {
 }
 
 const learnerId = "e2e-learner-1";
+const transactionId = "txn_e2e_pass_1";
 const MS_PER_DAY = 86_400_000;

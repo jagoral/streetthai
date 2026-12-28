@@ -61,7 +61,7 @@ export function createAccessStore({
   async function open() {
     try {
       ({ db } = await connection.open({ canWait: true }));
-      db.entitlement.subscribeChanges(notify);
+      db.onEntitlementChange(notify);
     } catch {
       storageFailed = true;
     }
@@ -150,6 +150,8 @@ const freeAccess: EntitlementView = {
   expiresAt: null,
   offlineAllowanceEndsAt: null,
   passEndedAt: null,
+  pass: null,
+  freeDays: null,
 };
 
 function unknownAccess(): undefined {

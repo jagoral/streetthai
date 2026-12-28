@@ -64,8 +64,14 @@ async function leaveBehind(prefix: string, afterExchange?: "open" | "save") {
   openStorage().setItem(ownerKey, "id-of-ann");
   openStorage().setItem("streetthai.session.v1", JSON.stringify(annSession));
   createPlaceStore(openStorage).open({ id: "hello" });
-  const { memoryBank, close } = await openDatabase(databaseName());
-  await memoryBank.save("hello", new Date(`${today}T09:00:00.000Z`));
+  const { memoryBank, reconcileEntitlement, close } = await openDatabase(databaseName());
+  const at = new Date(`${today}T09:00:00.000Z`);
+  await memoryBank.save("hello", at);
+  const pass = { phase: "free_days", endsAt: at, isCancelled: false } as const;
+  await reconcileEntitlement(
+    { status: "free", expiresAt: null, passEndedAt: null, checkedAt: at, pass },
+    at,
+  );
   const area = createAreaRecord({
     openStorage,
     openMemoryBank: async () => memoryBank,
@@ -138,6 +144,15 @@ async function savedInFirst(): Promise<readonly string[]> {
   return documents.map(({ id }) => id).toSorted();
 }
 
+/** What the first area still knows of a Pass, and of its details. */
+async function passesInFirst(): Promise<number> {
+  const { entitlement, passDetails, close } = await openDatabase(databaseBehind(""));
+  await Promise.all([entitlement.preload(), passDetails.preload()]);
+  const count = entitlement.size + passDetails.size;
+  await close();
+  return count;
+}
+
 async function clear() {
   await clearTestDatabases("streetthai");
   localStorage.clear();
@@ -172,6 +187,7 @@ test("the first area goes without the settings of the device and without another
   const before = [areaKey, ...Object.keys(localStorage)].toSorted();
   expect(before).toHaveLength(7);
   await leaveBehind("");
+  expect(await passesInFirst()).toBe(2);
   const { memoryBank, close } = await openDatabase(databaseBehind(next));
   await memoryBank.save("bye", new Date(`${today}T09:00:00.000Z`));
   await close();
@@ -180,6 +196,7 @@ test("the first area goes without the settings of the device and without another
 
   expect(Object.keys(localStorage).toSorted()).toEqual([...before, offeredToKey].toSorted());
   expect(await savedInFirst()).toEqual([]);
+  expect(await passesInFirst(), "the next person sees no Pass of hers").toBe(0);
   const other = await openDatabase(databaseBehind(next));
   expect(await other.memoryBank.documents()).toHaveLength(1);
   await other.close();

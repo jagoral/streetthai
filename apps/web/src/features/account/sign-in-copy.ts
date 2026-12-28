@@ -50,7 +50,7 @@ const isAdded = {
     "What was learned on this device without an account is added only if you say that it is yours.",
 } as const;
 
-const paidEmail = "Use the email you paid with.";
+const paidEmail = "Use the email that you started it with.";
 
 /** What signing in says on a phone, by what the Learner wanted. */
 export const signInCopy: Record<SignInReason, SignInCopy> = {

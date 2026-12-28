@@ -1,33 +1,21 @@
-import { THAILAND_PASS_DAYS } from "@streetthai/entitlements/client";
-import { Link, Navigate } from "@tanstack/react-router";
+import { Navigate } from "@tanstack/react-router";
 import { Suspense } from "react";
-import type { Clock } from "../../billing/clock.ts";
 import {
-  accessDates,
-  formatCalendarDate,
-  remainingCalendarDays,
-  useOfflineEntitlement,
-} from "../../billing/use-entitlement.ts";
-import { actionClassName } from "../../components/action-class.ts";
-import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.ts";
-import { paddleBuyerPortalUrl } from "../../legal/refund.ts";
-import type { FocusReturn } from "../../lib/focus-return.ts";
-import { cn } from "../../lib/utils.ts";
-import { DaysAhead } from "../paywall/days-ahead.tsx";
-import { SettingsExternalRow, SettingsLegalRow } from "./settings-row.tsx";
+  OtherCardPopup,
+  PassButtons,
+  PassNews,
+  PassNotes,
+  useFocusOnNewTitle,
+} from "./pass-parts.tsx";
+import { passPageWords } from "./pass-words.tsx";
 import { SettingsScreen } from "./settings-screen.tsx";
-
-export interface PassScreenProps {
-  connection: DbConnection;
-  clock: Clock;
-  focusReturn: FocusReturn;
-}
+import { usePassPage, type PassPageOptions } from "./use-pass-page.ts";
 
 /**
- * The active Thailand Pass: the days left as marks of ten days, when it ends, and Extend. It
- * goes back to Settings when no Pass is active.
+ * The Learner's own Thailand Pass on a phone: what is taken next and when, or that it is cancelled or not paid. It
+ * goes back to Settings when the account has none.
  */
-export function PassScreen(props: PassScreenProps) {
+export function PassScreen(props: PassPageOptions) {
   return (
     <Suspense fallback={<SettingsScreen slot="settings-pass">{null}</SettingsScreen>}>
       <Pass {...props} />
@@ -35,48 +23,34 @@ export function PassScreen(props: PassScreenProps) {
   );
 }
 
-function Pass({ connection, clock, focusReturn }: PassScreenProps) {
-  const { db } = useStreetThaiDb(connection);
-  const access = useOfflineEntitlement(db, clock);
-  const { activeUntil } = accessDates(access);
-  if (activeUntil === null || access.status !== "thailand_pass")
-    return <Navigate to="/settings" replace />;
-  const daysLeft = remainingCalendarDays(activeUntil, clock.now());
-
+function Pass(props: PassPageOptions) {
+  const page = usePassPage(props);
+  const words = passPageWords(page);
+  const title = useFocusOnNewTitle(words?.title);
+  if (words === null) {
+    return page.isAsking ? (
+      <SettingsScreen slot="settings-pass">{null}</SettingsScreen>
+    ) : (
+      <Navigate to="/settings" replace />
+    );
+  }
   return (
-    <SettingsScreen
-      slot="settings-pass"
-      action={
-        <Link
-          to="/plans"
-          ref={(element) => focusReturn.returnFocus("pass-extend", element)}
-          onClick={() => focusReturn.opened("pass-extend")}
-          className={cn(actionClassName, "bg-primary text-primary-foreground")}
-        >
-          Extend by {THAILAND_PASS_DAYS} days
-        </Link>
-      }
-    >
-      <h1 tabIndex={-1} className="pt-4 text-muted-foreground outline-none">
-        Thailand Pass
-      </h1>
-      <p className="flex flex-wrap items-baseline gap-x-3 pt-2">
-        <span className="text-ui-number">{daysLeft}</span>{" "}
-        <span className="text-muted-foreground">{daysLeft === 1 ? "day" : "days"} left</span>
-      </p>
-      <div className="py-4">
-        <DaysAhead daysLeft={daysLeft} extended={false} leftColor="ink" />
-      </div>
-      <p className="text-ui-lead">Until {formatCalendarDate(activeUntil)}</p>
-      <p className="pt-1.5 text-muted-foreground">Your pass does not renew.</p>
-      <div className="-mx-3 mt-auto pt-9">
-        <SettingsExternalRow
-          href={paddleBuyerPortalUrl}
-          title="Receipts and invoices"
-          detail="Opens Paddle"
-        />
-        <SettingsLegalRow page="refund" title="Refunds" />
-      </div>
-    </SettingsScreen>
+    <>
+      <SettingsScreen
+        slot="settings-pass"
+        keepsAction
+        action={words.canCancel ? <PassButtons page={page} words={words} /> : undefined}
+      >
+        <div className="flex flex-1 flex-col gap-4 pt-4 pb-2">
+          <h1 ref={title} tabIndex={-1} className="text-ui-xl text-balance outline-none">
+            {words.title}
+          </h1>
+          <PassNews page={page} />
+          {words.body}
+          <PassNotes page={page} words={words} />
+        </div>
+      </SettingsScreen>
+      <OtherCardPopup page={page} />
+    </>
   );
 }

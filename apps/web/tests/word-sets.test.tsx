@@ -49,7 +49,7 @@ describe("the list of sets", () => {
   test("with a Pass all sets are one list without headings and locks", async () => {
     await open("/phrases/words", withPass);
     await expect.element(link("Fruit, 11 words", true)).toBeVisible();
-    expect(headings(2)).toEqual([]);
+    await expect.poll(() => headings(2)).toEqual([]);
   });
 
   test("a build without sets has no such page", async () => {

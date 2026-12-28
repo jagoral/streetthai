@@ -2,20 +2,21 @@ import type { TopicSummary, WordSetSummary } from "@streetthai/content";
 import { Suspense } from "react";
 import type { ClickSoundsSetting } from "../../audio/click-sounds-setting.ts";
 import type { AccessStore } from "../../billing/access-store.ts";
-import type { RideMotion } from "../../ride/ride-motion.ts";
 import { ByWidth } from "../../stage/by-width.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { SignInSheet } from "../account/sign-in-sheet.tsx";
 import type { PhraseSave, SavedHere } from "../saved/use-saved.tsx";
-import { CheckoutPopup } from "./checkout-popup.tsx";
 import type { Places } from "../topics/places.ts";
+import { offerLead } from "./offer-lead.ts";
 import type { OfferCounts } from "./offer.ts";
 import { PaywallDesktop, PaywallDesktopFrame } from "./paywall-desktop.tsx";
 import { PaywallPhone, PaywallPhoneFrame } from "./paywall-phone.tsx";
+import { PaywallPopups } from "./paywall-popups.tsx";
 import { usePaywall, type PaywallOptions } from "./use-paywall.ts";
 
 export interface PaywallScreenProps extends PaywallOptions {
   readonly counts: OfferCounts;
+  readonly onClose: () => void;
   /** The Topics that stand beside the offer on a desktop, unless Settings led there. */
   readonly topics: readonly TopicSummary[];
   /** All Word Sets, and the locked one that led here. */
@@ -30,16 +31,15 @@ export interface PaywallScreenProps extends PaywallOptions {
   readonly accessStore: AccessStore;
   readonly memory: StageMemory;
   readonly clickSoundsSetting: ClickSoundsSetting;
-  readonly motion?: RideMotion | undefined;
   /** What Save shows and does, and the list that led here. Without it there is no Save. */
   readonly saved?: SavedHere | undefined;
 }
 
 /**
- * The Paywall sells one thing, the 90-Day Thailand Pass (ADR-0012), in three forms: from a locked
- * phrase or Topic, which stands on top with its strokes in grey; after a Pass ended, with the end date on top;
- * and while a Pass is active, as an extension with the days ahead. On a desktop it stands on the stage,
- * beside the list that led there. Key it by what led there, so that leaving an offer empties the box.
+ * The Paywall sells one thing, the monthly Thailand Pass (ADR-0012), with 7 free days for a new account and with a
+ * payment today for one that had a Pass. On top stands the locked phrase or Topic that led there, or the end of
+ * the last Pass. It leaves when the account has a Pass already. On a desktop it stands on the stage, beside the
+ * list that led there. Key it by what led there.
  */
 export function PaywallScreen(props: PaywallScreenProps) {
   return (
@@ -58,8 +58,8 @@ export function PaywallScreen(props: PaywallScreenProps) {
 
 function PaywallContent(props: PaywallScreenProps) {
   const paywall = usePaywall(props);
-  const { connection, billingApi, clock, counts, phrase, topic, onClose, onGoToSettings, saved } =
-    props;
+  const { billingApi, clock, counts, phrase, topic, set, onClose, saved } = props;
+  const lead = offerLead(phrase, topic, set);
 
   return (
     <>
@@ -67,16 +67,16 @@ function PaywallContent(props: PaywallScreenProps) {
         phone={
           <PaywallPhone
             paywall={paywall}
-            connection={connection}
             counts={counts}
-            phrase={phrase}
-            topic={topic}
+            lead={lead}
+            topicId={topic?.id}
             onClose={onClose}
-            onGoToSettings={onGoToSettings}
             save={offeredSave(saved)}
           />
         }
-        desktop={<PaywallDesktop paywall={paywall} save={offeredSave(saved)} {...props} />}
+        desktop={
+          <PaywallDesktop {...props} paywall={paywall} lead={lead} save={offeredSave(saved)} />
+        }
       />
       <SignInSheet
         open={paywall.signIn !== null}
@@ -90,7 +90,13 @@ function PaywallContent(props: PaywallScreenProps) {
         onSignedIn={paywall.finishSignIn}
         finalFocus={paywall.signInOpener}
       />
-      <CheckoutPopup paywall={paywall} />
+      <PaywallPopups
+        paywall={paywall}
+        phrase={phrase}
+        topic={topic}
+        picture={lead?.picture}
+        onSeePass={props.onSeePass}
+      />
     </>
   );
 }

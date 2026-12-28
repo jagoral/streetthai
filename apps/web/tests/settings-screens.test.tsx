@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { page } from "vitest/browser";
-import { paddleBuyerPortalUrl, supportEmail } from "../src/legal/refund.ts";
+import { supportEmail } from "../src/legal/refund.ts";
 import { day0, daysAfter, learner } from "./billing-harness.ts";
 import {
   boxOf,
@@ -53,27 +53,6 @@ describe("the account screen", () => {
   });
 });
 
-describe("the Pass screen", () => {
-  test("shows the days left in marks of ten, the end, receipts and Extend", async () => {
-    await mountSettings({ passUntil: daysAfter(62) });
-    await row(/^Thailand Pass 62/).click();
-
-    await expect.element(page.getByText("62", { exact: true })).toBeVisible();
-    expect(document.querySelectorAll('[data-slot="days-ahead"] > *')).toHaveLength(7);
-    await expect.element(page.getByText("Until 29 Mar")).toBeVisible();
-    await expect.element(page.getByText("Your pass does not renew.")).toBeVisible();
-    await expect
-      .element(row(/^Receipts and invoices/))
-      .toHaveAttribute("href", paddleBuyerPortalUrl);
-    await expect.element(row("Extend by 90 days")).toHaveAttribute("href", "/plans");
-  });
-
-  test.each([undefined, daysAfter(30)])("is not for a Subscription until %s", async (until) => {
-    await mountSettings({ path: "/settings/pass", subscriptionUntil: until });
-    await expect.element(page.getByRole("heading", { level: 1, name: "Settings" })).toBeVisible();
-  });
-});
-
 test("Help and legal links to support, receipts and the legal pages", async () => {
   await mountSettings({ path: "/settings/help" });
   await expect
@@ -100,7 +79,7 @@ describe.each(["light", "dark"] as const)("in %s at 360px", (theme) => {
     });
     await db.savePoliteParticle("krap");
     const main = page.getByRole("main").element();
-    await expect.element(row(/^Thailand Pass 62/)).toBeVisible();
+    await expect.element(row("Thailand Pass Next payment on 29 March")).toBeVisible();
     await expectWhole(main);
 
     await row(/^Polite word/).click();
@@ -113,8 +92,14 @@ describe.each(["light", "dark"] as const)("in %s at 360px", (theme) => {
     expect(boxOf(sheet.element()).top).toBeGreaterThanOrEqual(0);
     await page.getByRole("button", { name: "Close" }).click();
 
-    await row(/^Thailand Pass 62/).click();
-    await expect.element(page.getByText("Until 29 Mar")).toBeVisible();
+    await row("Thailand Pass Next payment on 29 March").click();
+    await expect
+      .element(
+        page.getByText(
+          "The next $9.99 is taken on Sunday 29 March at 00:00, and then every month until you cancel.",
+        ),
+      )
+      .toBeVisible();
     await expectWhole(page.getByRole("main").element());
   });
 });

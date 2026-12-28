@@ -57,7 +57,7 @@ async function openTab(server: ProgressServer, openOther = openDatabase) {
   };
   const places = createPlaceStore(area.openStorage);
   const db = await openDatabase(area.databaseName());
-  await Promise.all([db.memoryBank.preload(), db.entitlement.preload()]);
+  await Promise.all([db.memoryBank.preload(), db.entitlement.preload(), db.passDetails.preload()]);
   const line = { isThere: true };
   const sync = createSync({
     browser,
@@ -299,8 +299,9 @@ test("a no keeps what was known, and only what is new stays apart, for whoever l
   tab.session.write(annAgain);
   const at = new Date(`${today}T10:00:00.000Z`);
   const expiresAt = new Date(at.getTime() + 60 * 86_400_000);
+  const pass = { phase: "paid", endsAt: expiresAt, isCancelled: true } as const;
   await tab.db.reconcileEntitlement(
-    { status: "thailand_pass", expiresAt, passEndedAt: null, checkedAt: at },
+    { status: "subscription", expiresAt, passEndedAt: null, checkedAt: at, freeDays: 0, pass },
     at,
   );
   await (await tab.sync.findUnclaimed())?.no();
@@ -308,6 +309,7 @@ test("a no keeps what was known, and only what is new stays apart, for whoever l
 
   const after = await openTab(server);
   expect(after.db.readOfflineEntitlement(at).hasPaidAccess, "the Pass comes along").toBe(true);
+  expect(after.db.entitlementCache(), "with its details").toMatchObject({ pass, freeDays: 0 });
   await after.sync.start();
   expect(after.session.read()).toEqual(annAgain);
   expect(after.places.read().opened).toEqual(["hello"]);
@@ -319,6 +321,8 @@ test("a no keeps what was known, and only what is new stays apart, for whoever l
   await leaveArea(after.browser, annAgain);
   await after.close();
   const last = await openTab(new ProgressServer());
+  expect(last.db.entitlementCache(), "no Pass of hers for the next person").toBeUndefined();
+  expect(last.db.passDetails.size).toBe(0);
   last.area.openStorage().setItem(ownerKey, ben.learnerId);
   vouch(last.area.openStorage(), ben.token);
   last.session.write(ben);

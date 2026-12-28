@@ -2,8 +2,8 @@ import type { TopicSummary, Voice, WordSetSummary } from "@streetthai/content";
 import { Link, useHydrated, useNavigate } from "@tanstack/react-router";
 import { Fragment, useLayoutEffect, useRef, type RefObject } from "react";
 import type { ListAccess } from "../../billing/last-access.ts";
-import { formatCalendarDate } from "../../billing/use-entitlement.ts";
 import { DeviceMarks, hiddenForAccess } from "../../components/device-marks.tsx";
+import { WarningIcon } from "../../components/warning-icon.tsx";
 import { cn } from "../../lib/utils.ts";
 import { ListPane, ListRow, useRowSteps } from "../../stage/list-stage.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
@@ -30,6 +30,7 @@ import type { FoundWordsSource } from "../words/found-words.tsx";
 import { useFinder } from "../words/use-finder.ts";
 import { isPaidSet, manySets } from "../words/word-sections.ts";
 import { countSetWords, countSetsAndFree, wordsTitle } from "../words/set-words.ts";
+import { passNotice } from "./pass-notice.ts";
 import { accessSections } from "./access-sections.ts";
 import { isBegun, metIds, progressIn, rowWords } from "./opened-phrases.ts";
 import type { Places } from "./places.ts";
@@ -102,7 +103,7 @@ export function TopicsPane({
   const ways = useWaysPlace(scroller, savedCount > 0, memory);
   const sections = accessSections(topics, access);
   const rows = sections.flatMap((section) => section.items);
-  const endedAt = access?.passEndedAt ?? null;
+  const notice = passNotice(access);
   const settled = useHydrated();
 
   const step = useRowSteps(
@@ -122,16 +123,29 @@ export function TopicsPane({
       memory={memory}
       scroller={scroller}
       notice={
-        endedAt === null ? undefined : (
-          <div className="flex min-h-11 items-center justify-between gap-2">
-            <p className="max-w-46 text-ui-sm snug:text-ui-note grand:max-w-none">
-              Your Thailand Pass ended on {formatCalendarDate(endedAt)}
+        notice === null ? undefined : (
+          <div
+            className={cn(
+              "flex min-h-11 justify-between gap-x-2",
+              notice.isWarning ? "flex-col items-start" : "items-center",
+            )}
+          >
+            <p
+              className={cn(
+                "flex items-start gap-2.5",
+                notice.isWarning
+                  ? "text-ui-note font-medium"
+                  : "max-w-46 text-ui-sm snug:text-ui-note grand:max-w-none",
+              )}
+            >
+              {notice.isWarning && <WarningIcon className="size-5 shrink-0" />}
+              <span className="min-w-0 flex-1">{notice.text}</span>
             </p>
             <Link
-              to="/plans"
-              className="flex min-h-11 items-center text-ui-note font-medium underline underline-offset-4"
+              to={notice.to}
+              className="flex min-h-11 shrink-0 items-center text-ui-note font-medium underline underline-offset-4"
             >
-              Extend
+              {notice.action}
             </Link>
           </div>
         )

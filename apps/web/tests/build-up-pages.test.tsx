@@ -82,8 +82,10 @@ test("a Thailand Pass opens it, and when the Pass ends the clip stops and the Pa
   await expect.element(play).toBeVisible();
   click(play.element());
   expect(app.audio.started).toHaveLength(1);
+  const { access } = app.router.options.context;
+  await access.refresh();
   app.server.free(daysAfter(-1));
-  await app.router.options.context.access.refresh();
+  await access.refresh();
   await expect.poll(app.address).toBe("/plans?topic=street-food");
   expect(app.audio.stops).toBeGreaterThan(0);
 });

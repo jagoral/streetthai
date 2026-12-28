@@ -16,6 +16,7 @@ import {
   swipeToNext,
 } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
+import { startFreeDays } from "./start-free-days.ts";
 
 const withPass: AppSetup = {
   content,
@@ -144,12 +145,11 @@ test("after the Pass was bought, Done still leads to the simple phrase inside Sa
     serve: (server) => server.free(),
   });
   await expect.poll(app.address).toBe("/plans?phrase=pay-by-card&list=saved&simple=how-much");
-  await page.getByRole("checkbox").click();
-  await page.getByRole("button", { name: /^Get the Pass/ }).click();
+  await startFreeDays();
   await expect.poll(() => app.paddle.opened).toHaveLength(1);
-  app.server.passUntil(daysAfter(90));
+  app.server.freeDaysUntil(daysAfter(7));
   app.paddle.emit("checkout.completed", "checkout.closed");
-  await page.getByRole("button", { name: "Done" }).click();
+  await page.getByRole("button", { name: "Open the phrase" }).click();
   await expect.element(heading("Do you take cards?")).toBeVisible();
   await link("Done").click();
   await expect.element(open).toHaveFocus();

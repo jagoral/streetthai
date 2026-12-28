@@ -51,10 +51,16 @@ export const privacyPolicy: LegalDocument = {
           title: "2.2 When you sign in or pay",
           blocks: [
             p(
-              "When you ask for a sign-in code, we keep it, in a form that nobody can read, with your email address until a later sign-in clears it. We also keep your email address, an account ID, your sign-in sessions with the IP address and the browser they came from, and your Thailand Pass: when you bought it, when it ends, when you agreed to start it straight away, the date of the terms that you agreed to, Paddle's numbers for you and the purchase, and the messages from Paddle about it, such as a refund, with their times. When you are signed in, our server logs also hold your account ID, the status of your Thailand Pass and how many entries were sent, refused and received, but not which phrases. When Paddle sends us a message about your purchase, the logs also hold the number and kind of the message, your account ID, the status and the end of your Thailand Pass before and after it, and whether you agreed to start the Pass straight away. Paddle collects your payment details; we never see your card.",
+              "When you ask for a sign-in code, we keep it, in a form that nobody can read, with your email address until a later sign-in clears it. We also keep your email address, an account ID, and your sign-in sessions with the IP address and the browser they came from.",
             ),
             p(
-              "When you start a payment, your device keeps a note of it, so that you do not pay twice: your account ID, the time, whether Paddle said that it is paid, and the end of your current Pass, if you have one. The app removes the note when it sees that your new Pass is on or that you were not charged, or when our server hears of no payment shortly after you close the payment window. If it sees neither, for example because you closed it, it uses the note for three days at most. The note then stays on your device, also after you sign out, until you buy again or clear your browser data.",
+              "Your Thailand Pass: we keep when it started, whether it is paid or cancelled, when you cancelled it, when the next payment is or when it ends, when we reminded you, your time zone for the hours in our emails, when you agreed to start it straight away, the date of the terms that you agreed to, Paddle's numbers for you, your subscription and your payments, and the messages from Paddle about it, such as a refund, with their times. Paddle collects your payment details; we never see your card.",
+            ),
+            p(
+              "When you are signed in, our server logs also hold your account ID, the status of your Thailand Pass, what you ask us to do with it, such as a cancel, and how many entries were sent, refused and received, but not which phrases. When Paddle sends us a message about your Pass, or our server compares your Pass with Paddle, the logs also hold the number and kind of the message, your account ID, Paddle's number for your subscription, the status and the end of your Pass before and after it, whether you agreed to start the Pass straight away, and whether we reminded you.",
+            ),
+            p(
+              "When you start a payment, your device keeps a note of it, so that you do not pay twice: your account ID, the time, and whether Paddle said that it is paid. The app removes the note when it sees that your Pass is on or that you were not charged, or when our server hears of no payment shortly after you close the payment window. If it sees neither, for example because you closed it, it uses the note for three days at most. The note then stays on your device, also after you sign out, until you buy again or clear your browser data.",
             ),
             p(
               "Your saved phrases and your progress. What you learn while you are signed in goes to your account, so that you find it on every device where you sign in. The app sends what the next four paragraphs name.",
@@ -103,7 +109,9 @@ export const privacyPolicy: LegalDocument = {
         p(
           "To keep the service secure, using short-lived server logs. We do this because we have a legitimate interest in a working, safe service (Art. 6(1)(f)).",
         ),
-        p("We send no reminders. We use no advertising trackers and never sell your data."),
+        p(
+          "We write to you by email when your free days start, two days before the first payment, and when you cancel. We send no other reminders. We use no advertising trackers and never sell your data.",
+        ),
         p(
           "You need an email address to create an account; everything else is optional. We make no decisions about you by automated means alone.",
         ),
@@ -144,7 +152,7 @@ export const privacyPolicy: LegalDocument = {
             ],
             [
               ["Resend"],
-              ["Sends sign-in codes"],
+              ["Sends sign-in codes and emails about your Thailand Pass"],
               ["Email address"],
               ["EU (Ireland)"],
               ["DPF, SCCs"],
@@ -186,7 +194,7 @@ export const privacyPolicy: LegalDocument = {
       title: "6. How long we keep it",
       blocks: [
         p(
-          "We keep your account, your saved phrases and your progress until you ask us to delete your account. Then we delete them from our database, and our database backups expire within 7 days. The record of a Thailand Pass that you bought stays, without your email address: your account ID, when you bought it, when it ends, when you agreed to start it straight away, the date of the terms that you agreed to, Paddle's numbers for you and the purchase, and the messages from Paddle about it with their times. Server logs are kept only for a short time. Paddle keeps payment records as tax law requires.",
+          "We keep your account, your saved phrases and your progress until you ask us to delete your account. Then we end your Thailand Pass at Paddle and delete your email address, your saved phrases and your progress from our database. Our database backups expire within 7 days. If you had a Thailand Pass, a record of it stays, without your email address, so that a late payment can be given back: your account ID, when the Pass started, was cancelled and ended, when we reminded you, your time zone, when you agreed to start it straight away, the date of the terms that you agreed to, Paddle's numbers for you, your subscription and your payments, and the messages from Paddle about it with their times. Server logs are kept only for a short time. Paddle keeps payment records as tax law requires.",
         ),
         p(
           "We cannot reach your devices. After the deletion, a copy of your progress can stay on phones and computers where you used the app. To remove it, open Settings there and choose “Remove progress from this phone”, or “from this device” on a computer. If you do not see it, delete the website data of StreetThai in the browser.",

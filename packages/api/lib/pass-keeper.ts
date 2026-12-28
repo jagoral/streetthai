@@ -11,7 +11,13 @@ import {
 import type { WideEvent, WideEventLogger } from "@streetthai/logging";
 import type { EmailSender, OutgoingEmail } from "./auth.ts";
 import { isLockedBeforePayment, type PaddleSubscriptions } from "./paddle-subscriptions.ts";
-import { paidStartMail, reminderMail, trialStartMail, type PassMailFacts } from "./pass-mail.ts";
+import {
+  cancelMail,
+  paidStartMail,
+  reminderMail,
+  trialStartMail,
+  type PassMailFacts,
+} from "./pass-mail.ts";
 
 export interface PassKeeperOptions {
   readonly now: () => Date;
@@ -256,17 +262,21 @@ export function createPassKeeper(options: PassKeeperOptions): PassKeeper {
       (current) => (current.cancelAskedAt === null ? { ...current, cancelAskedAt: askedAt } : null),
       askedAt,
     );
+    const confirm = async () => {
+      if (row !== null) await confirmCancel(learnerId, row);
+      return "done" as const;
+    };
     try {
       if (row?.paddleStatus === "past_due") await settle(learnerId);
       else await paddle.planEnd(subscriptionId);
-      return "done";
+      return await confirm();
     } catch (error) {
-      if (isLockedBeforePayment(error)) return "done";
+      if (isLockedBeforePayment(error)) return confirm();
       const { subscription } = await paddle
         .read(subscriptionId)
         .catch(() => ({ subscription: null }));
       if (subscription !== null && (subscription.isEndPlanned || !isRunning(subscription.status))) {
-        return "done";
+        return confirm();
       }
       await store.changeRow(
         learnerId,
@@ -279,6 +289,24 @@ export function createPassKeeper(options: PassKeeperOptions): PassKeeper {
       await reportRefusal("cancel", subscriptionId, error);
       return "refused";
     }
+  }
+
+  /** The cancel counts already, so an email that is lost takes nothing away. */
+  async function confirmCancel(learnerId: string, row: StoredEntitlement) {
+    await withEvent("pass.cancel_mail", { learnerId }, async () => {
+      const to = await emailOf(learnerId);
+      if (to === null) return;
+      await emailSender.send(
+        cancelMail({
+          from: emailFrom,
+          to,
+          openUntil: row.paddleStatus === "past_due" ? null : row.expiresAt,
+          isInFreeDays: row.paddleStatus === "trialing",
+          timeZone: row.timeZone,
+          appUrl,
+        }),
+      );
+    });
   }
 
   async function turnOnAgain(learnerId: string): Promise<PassChangeOutcome> {

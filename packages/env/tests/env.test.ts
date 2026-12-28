@@ -15,8 +15,6 @@ const valid: EnvSource = {
   PADDLE_CLIENT_TOKEN: "test_123",
   PADDLE_WEBHOOK_SECRET: "pdl_ntfset_123",
   PADDLE_PRICE_PASS_90D: "pri_1",
-  PADDLE_PRICE_MONTHLY: "pri_2",
-  PADDLE_PRICE_ANNUAL: "pri_3",
   AUDIO_PUBLIC_BASE_URL: "https://audio.streetthai.app",
 };
 
@@ -66,7 +64,7 @@ test("the error message never contains a value", () => {
   const leaky = {
     ...valid,
     DATABASE_URL: `mysql://${SECRET}@host/db`,
-    PADDLE_PRICE_ANNUAL: SECRET,
+    PADDLE_PRICE_PASS_90D: SECRET,
   };
   expect(() => parseEnv(leaky)).toThrow(EnvError);
   expect(problemsOf(leaky).join("\n")).not.toContain(SECRET);

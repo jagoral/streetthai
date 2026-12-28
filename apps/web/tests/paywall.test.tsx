@@ -6,65 +6,77 @@ import { phraseCard } from "./ball-ride-harness.tsx";
 import { day0, daysAfter, learner, openTestConnection, signInCode } from "./billing-harness.ts";
 import { clickLikeSafari } from "./like-safari.ts";
 import {
+  agree,
+  againWords,
   alert,
   buyWords,
   checkout,
   consent,
+  goOn,
   mountPaywall,
   paysByCard,
+  pressToCard,
   usePaywallPage,
 } from "./paywall-harness.tsx";
-import { boxOf, expectInSightByTab } from "./screen-checks.ts";
+import {
+  boxOf,
+  expectInSightByTab,
+  expectNoHorizontalOverflow,
+  expectWordsWhole,
+} from "./screen-checks.ts";
+import { zoomText } from "./zoom-text.ts";
 
 const DB_NAME = "streetthai-paywall-test";
 const lockedPhrase = phraseCard("less-spicy");
+const main = () => page.getByRole("main").element().textContent;
 
 usePaywallPage(DB_NAME);
 
 describe("the offer", () => {
-  test("puts the locked phrase on top, with silent grey strokes under its meaning", async () => {
+  test("puts the locked phrase on top, beside the picture of its Topic", async () => {
     await mountPaywall({ phrase: lockedPhrase });
 
-    const meaning = page.getByText(lockedPhrase.meaning, { exact: true });
-    const title = page.getByRole("heading", { level: 1, name: "90-Day Thailand Pass" });
+    const title = page.getByRole("heading", { level: 1, name: "Thailand Pass" });
     await expect.element(title).toHaveFocus();
     await expect.element(title).toHaveAccessibleDescription(lockedPhrase.meaning);
-    const tune = document.querySelector('[data-slot="locked-tune"]');
-    expect(tune?.getAttribute("aria-hidden")).toBe("true");
-    expect(tune?.children).toHaveLength(lockedPhrase.lines.male.syllables.length);
-    expect(tune?.textContent).toBe("");
-    for (const mark of tune?.children ?? []) expect(boxOf(mark).width).toBeLessThanOrEqual(44);
-    expect(boxOf(meaning.element()).bottom).toBeLessThanOrEqual(boxOf(tune ?? document.body).top);
+    const meaning = page.getByText(lockedPhrase.meaning, { exact: true });
+    expect(boxOf(meaning.element()).bottom).toBeLessThan(boxOf(title.element()).top);
   });
 
-  test("sells one 90-Day Thailand Pass with counts from the content, and nothing else", async () => {
+  test("names every payment before it says what the Learner gets, and sells nothing else", async () => {
     await mountPaywall();
-
     await expect
-      .element(page.getByRole("heading", { level: 1, name: "90-Day Thailand Pass" }))
+      .element(page.getByRole("heading", { level: 1, name: "Thailand Pass" }))
       .toHaveFocus();
-    const words = page.getByRole("main").element().textContent;
-    for (const line of [
-      "$19.99 once, tax included. Never renews.",
+    const words = main();
+    const inOrder = [
+      "$9.99 a month, tax included",
+      "TodayYou pay $0",
+      "Monday 2 FebruaryYou pay $9.99",
+      "The first $9.99 is taken on Monday 2 February at 00:00, and then every month until you cancel.",
+      "You sign in with your email and give a card or PayPal. You pay $0 today.",
+      "We remind you by email on Saturday 31\u00a0January.",
+      "You can cancel any time in Settings, with one tap.",
+      "If you cancel in the free days, you pay nothing, and everything stays open until Monday 2 February. If you cancel later, everything stays open to the end of the month that you paid for, and we do not promise a refund for that month.",
       "In Thai, you learn to",
       "Ask the way, guide a taxi driver and rent a scooter",
-      "There are 70 short scenes from everyday life. With one a day, you finish in 70 days.",
       "34 more phrases, in a male and a female voice. Both are AI voices for now.",
       "Replies you may hear back to 34 of them",
       "Some of these phrases come back for practice, as the free ones do.",
       "20 more sets of words, and 5 more sentences to build",
       "Always free: 15 phrases with their replies, 7 sets of words, 3 sentences to build, 6 dishes, “Listen to prices”, “Listen to answers” with the free phrases, “How to read the sounds” and the first conversation.",
-      "After 90 days: everything under “You get” locks. Nothing else changes, and you can extend before it ends or get a new one later.",
-      "Charged once by Paddle. Shows on your statement as PADDLE.NET* STREETTHAI.",
-    ]) {
-      expect(words).toContain(line);
+      "Refunds: if you cancel in the free days, you pay nothing. If a payment is taken after you cancelled, we give it back without being asked. For any other payment we do not promise a refund, but your local consumer rights still apply, and you can write to support@streetthai.app. Payments are taken by Paddle and show on your statement as PADDLE.NET* STREETTHAI.",
+    ];
+    const places = inOrder.map((line) => words?.indexOf(line));
+    for (const [index, place] of places.entries()) {
+      if (place === -1) throw new Error(`The page does not say: ${inOrder[index]}`);
     }
-    expect(words).not.toMatch(
-      /\bPro\b|\bplans?\b|monthly|annual|subscription|early access|coming soon|offline|7[- ]day/i,
-    );
+    expect(places).toEqual(places.toSorted((a, b) => Number(a) - Number(b)));
+    expect(words).not.toMatch(/19\.99|90[- ]day|never renews|extend|annual|a year|\bPro\b/i);
     expect(page.getByRole("radio").elements()).toHaveLength(0);
+    expect(page.getByRole("checkbox").elements()).toHaveLength(0);
     await expect
-      .element(page.getByRole("link", { name: "Your local consumer rights still apply." }))
+      .element(page.getByRole("link", { name: "your local consumer rights still apply" }))
       .toHaveAttribute("href", "/refund");
   });
 
@@ -72,41 +84,54 @@ describe("the offer", () => {
     [390, 664],
     [640, 360],
     [960, 540],
-  ])(
-    "at %ix%i a keyboard finds the consent box and the link over it above the button",
-    async (width, height) => {
-      await page.viewport(width, height);
-      await mountPaywall();
-      await expectInSightByTab(page.getByRole("link", { name: /^Your local consumer rights/ }));
-      await expectInSightByTab(consent);
-      await expect.element(consent).toHaveFocus();
-    },
-  );
+  ])("at %ix%i a keyboard finds the refund link above the button", async (width, height) => {
+    await page.viewport(width, height);
+    await mountPaywall();
+    const link = page.getByRole("link", { name: /^your local consumer rights/ });
+    await expectInSightByTab(link);
+    await expect.element(link).toHaveFocus();
+  });
 
-  test("says when the last Pass ended and when a new one would end", async () => {
+  test("with large text nothing is cut, and the price stands above the button", async () => {
+    await zoomText(2);
+    await mountPaywall({ phrase: lockedPhrase });
+    await expect.element(page.getByRole("button", { name: buyWords })).toBeVisible();
+    expectNoHorizontalOverflow(page.getByRole("main").element());
+    expectWordsWhole(page.getByRole("main").element());
+  });
+
+  test("after a Pass ended it says when, promises no free days, and names today's payment", async () => {
     const { server } = await mountPaywall({
+      phrase: lockedPhrase,
       signedInAs: learner,
       serve: (billing) => billing.free(daysAfter(-1)),
     });
     await expect
-      .element(page.getByText("Your Thailand Pass ended on 25 Jan", { exact: true }))
+      .element(page.getByText("Your Thailand Pass ended on 25 January", { exact: true }))
       .toBeVisible();
     expect(server.asked).toBeGreaterThan(0);
-    expect(page.getByRole("main").element().textContent).toContain(
-      "Get a new one todayand it ends on 26 Apr.",
+    const words = main();
+    expect(words).toContain("Your progress and your saved phrases are still here.");
+    expect(words).toContain(
+      "You had your free days already, so $9.99 is taken today, Monday 26 January. The next $9.99 is taken on Thursday 26 February, and then every month until you cancel.",
     );
-    await expect.element(page.getByRole("button", { name: buyWords })).toBeVisible();
+    expect(words).toContain("You give a card or PayPal.");
+    expect(words).not.toMatch(/\$0|try free/i);
+    await expect.element(page.getByRole("button", { name: againWords })).toBeVisible();
   });
 
-  test("offers a new Pass, not an extension, during the Offline Allowance", async () => {
-    const connection = openTestConnection(DB_NAME);
-    const { db } = await connection.open();
-    await db.reconcileEntitlement(passUntil(daysAfter(-2), daysAfter(-20)), daysAfter(-20));
-    await mountPaywall({ connection, signedInAs: learner, serve: (billing) => billing.offline() });
-
-    await expect.element(page.getByText("Your Thailand Pass ended on 24 Jan")).toBeVisible();
-    await expect.element(page.getByRole("button", { name: buyWords })).toBeVisible();
-    expect(page.getByRole("main").element().textContent).not.toMatch(/offline/i);
+  test("an old Pass that ended had no free days, and the page does not say so", async () => {
+    await mountPaywall({
+      signedInAs: learner,
+      serve(billing) {
+        billing.free(daysAfter(-1));
+        const { answer } = billing;
+        billing.answer = async () => ({ ...(await answer()), pass: null });
+      },
+    });
+    await expect
+      .element(page.getByText(/You had a Thailand Pass before, so \$9\.99/))
+      .toBeVisible();
   });
 
   test("offers sign-in to Learners who already have a Pass only while signed out", async () => {
@@ -125,24 +150,32 @@ describe("the offer", () => {
     await clickLikeSafari(restore);
     await close.click();
     await expect.element(restore).toHaveFocus();
-
-    await consent.click();
     await clickLikeSafari(buy);
     await close.click();
     await expect.element(buy).toHaveFocus();
   });
 
-  test("sells nothing while a Subscription is active", async () => {
+  test.each([
+    { what: "free days", serve: "freeDaysUntil" },
+    { what: "a paid month", serve: "passUntil" },
+    { what: "a payment that did not go through", serve: "refusedAt" },
+    { what: "an old Pass", serve: "oldPassUntil" },
+  ] as const)("sells nothing to an account with $what, and shows its Pass", async ({ serve }) => {
     const { calls } = await mountPaywall({
       signedInAs: learner,
-      serve: (billing) => billing.subscriptionUntil(daysAfter(30)),
+      serve: (billing) => billing[serve](daysAfter(5)),
     });
-    await expect
-      .element(page.getByRole("heading", { level: 1, name: "Your Subscription is active" }))
-      .toBeVisible();
-    await expect.element(page.getByRole("button", { name: buyWords })).not.toBeInTheDocument();
-    await page.getByRole("button", { name: "Back to Settings" }).click();
-    expect(calls).toEqual(["settings"]);
+    await expect.poll(() => calls).toEqual(["pass"]);
+    expect(page.getByRole("button", { name: /free|Get/ }).elements()).toHaveLength(0);
+  });
+
+  test("a refused payment leads to the Pass also from a locked phrase", async () => {
+    const { calls } = await mountPaywall({
+      phrase: lockedPhrase,
+      signedInAs: learner,
+      serve: (billing) => billing.refusedAt(daysAfter(-1)),
+    });
+    await expect.poll(() => calls).toEqual(["pass"]);
   });
 });
 
@@ -150,7 +183,6 @@ describe("leaving", () => {
   test("while the code is checked starts no checkout and goes nowhere else", async () => {
     const connection = openTestConnection(DB_NAME);
     const { server, paddle, calls, leave } = await mountPaywall({ connection });
-    await consent.click();
     await page.getByRole("button", { name: buyWords }).click();
     server.passUntil(daysAfter(40));
     const { answer } = server;
@@ -174,77 +206,146 @@ describe("leaving", () => {
   });
 
   test("closes the Paddle checkout that is open", async () => {
-    const { paddle, leave } = await mountPaywall({ signedInAs: learner });
-    await consent.click();
-    await page.getByRole("button", { name: buyWords }).click();
-    await expect.poll(() => paddle.opened.length).toBe(1);
+    const { paddle, leave } = await openCard();
     expect(paddle.opened[0]?.signal.aborted).toBe(false);
     leave();
     await expect.poll(() => paddle.opened[0]?.signal.aborted).toBe(true);
   });
 });
 
-describe("buying", () => {
-  test("a tap without the tick points at the box, and the tick clears the hint", async () => {
-    const { paddle } = await mountPaywall({ signedInAs: learner });
-    const button = page.getByRole("button", { name: buyWords });
+describe("the step before the card", () => {
+  test("without the tick nothing is made, the box has the focus, and the tick clears the hint", async () => {
+    const { server, paddle } = await mountPaywall({ signedInAs: learner });
+    await page.getByRole("button", { name: buyWords }).click();
     await expect.element(consent).not.toBeChecked();
-    await expect.element(button).toHaveAttribute("aria-disabled", "false");
+    const words = checkout.element().textContent;
+    expect(words).toContain("You pay today $0.00");
+    expect(words).toContain(
+      "From Monday 2 February, 00:00: $9.99 a month. Cancel any time in Settings.",
+    );
+    expect(words).toContain("You can still cancel for free until Monday 2 February, 00:00.");
 
-    await button.click();
-
+    await goOn.click();
     await expect.element(consent).toHaveFocus();
     await expect.element(consent).toHaveAttribute("aria-invalid", "true");
-    await expect.element(consent).toHaveAccessibleDescription("Tick the box above to continue");
-    expect(paddle.opened).toHaveLength(0);
+    await expect.element(consent).toHaveAccessibleDescription("Tick this box to go on");
+    expect(server.started).toEqual([]);
 
     await consent.click();
     await expect.element(consent).toHaveAttribute("aria-invalid", "false");
-    await expect.element(page.getByText("Tick the box above to continue")).not.toBeInTheDocument();
+    await goOn.click();
+    await expect.poll(() => paddle.opened.length).toBe(1);
   });
 
-  test("signs the Learner in, opens one checkout, turns the Pass on and opens the phrase", async () => {
-    const { server, paddle, calls } = await mountPaywall({ phrase: lockedPhrase });
+  test("each checkout asks for a new tick", async () => {
+    await mountPaywall({ signedInAs: learner });
+    await page.getByRole("button", { name: buyWords }).click();
     await consent.click();
+    await checkout.getByRole("button", { name: "Close" }).click();
+    await page.getByRole("button", { name: buyWords }).click();
+    await expect.element(consent).not.toBeChecked();
+  });
+
+  test("somebody who pays today reads $9.99 there, and no word of free days", async () => {
+    await mountPaywall({
+      signedInAs: learner,
+      serve: (billing) => billing.free(daysAfter(-1)),
+    });
+    await page.getByRole("button", { name: againWords }).click();
+    const popup = page.getByRole("dialog", { name: "Get the Thailand Pass" });
+    await expect.element(popup).toBeVisible();
+    const words = popup.element().textContent;
+    expect(words).toContain("You pay today $9.99");
+    expect(words).toContain("From Thursday 26 February: $9.99 a month.");
+    expect(words).not.toMatch(/free/i);
+  });
+});
+
+describe("starting", () => {
+  test("signs the Learner in, makes one checkout, starts the free days and opens the phrase", async () => {
+    const { server, paddle, calls } = await mountPaywall({ phrase: lockedPhrase });
+    await page.getByRole("button", { name: buyWords }).click();
+    await signIn();
+    await agree();
+
+    await expect.poll(() => paddle.opened.length).toBe(1);
+    expect(server.started).toEqual([{ freeDays: 7, legalTextDate, timeZone: "UTC" }]);
+    expect(paddle.opened[0]).toMatchObject({
+      config: server.checkoutConfig,
+      transactionId: "txn_1",
+      customerEmail: learner.email,
+    });
+    server.freeDaysUntil(daysAfter(7));
+    paddle.emit("checkout.completed");
+
+    const news = page.getByRole("dialog", { name: "Your 7 free days have started" });
+    await expect.element(news).toBeVisible();
+    expect(news.element().textContent).toContain(
+      "On Monday 2 February at 00:00, the first $9.99 is taken, and then every month until you cancel. We remind you by email on Saturday 31\u00a0January.",
+    );
+    expect(calls).toEqual([]);
+    await news.getByRole("button", { name: "Open the phrase" }).click();
+    expect(calls).toEqual(["phrase"]);
+  });
+
+  test("the news leads to the place where one can cancel", async () => {
+    const { server, paddle, calls } = await openCard();
+    server.freeDaysUntil(daysAfter(7));
+    paddle.emit("checkout.completed");
+    await page.getByRole("button", { name: "How to cancel" }).click();
+    expect(calls).toEqual(["pass"]);
+  });
+
+  test("a paid start names the next payment and no free days", async () => {
+    const { server, paddle } = await mountPaywall({
+      signedInAs: learner,
+      serve: (billing) => billing.free(daysAfter(-1)),
+    });
+    await page.getByRole("button", { name: againWords }).click();
+    await agree();
+    await expect.poll(() => paddle.opened.length).toBe(1);
+    expect(server.started[0]?.freeDays).toBe(0);
+    server.passUntil(daysAfter(31));
+    paddle.emit("checkout.completed");
+    const news = page.getByRole("dialog", { name: "Your Thailand Pass is on" });
+    await expect.element(news).toBeVisible();
+    expect(news.element().textContent).toMatch(
+      /The next \$9\.99 is taken on Thursday 26 February,/,
+    );
+    expect(news.element().textContent).not.toMatch(/free/i);
+  });
+
+  test("an account that had its free days before reads that first, and nothing is taken by surprise", async () => {
+    const { server, paddle } = await mountPaywall({
+      serve: (billing) => billing.free(daysAfter(-1)),
+    });
     await page.getByRole("button", { name: buyWords }).click();
     await signIn();
 
-    await expect.poll(() => paddle.opened.length).toBe(1);
-    expect(paddle.opened[0]).toMatchObject({
-      config: server.checkoutConfig,
-      priceId: "pri_pass_90d",
-      customerEmail: learner.email,
-      customData: {
-        learnerId: learner.learnerId,
-        art16mConsentedAt: day0.toISOString(),
-        legalTextDate,
-      },
-    });
-    server.passUntil(daysAfter(90));
-    paddle.emit("checkout.completed");
-
-    await expect.element(page.getByText("Your 90-Day Thailand Pass is on")).toBeVisible();
-    await expect.element(page.getByText(/90 days left - until 26 Apr\./)).toBeVisible();
-    expect(calls).toEqual([]);
-    await page.getByRole("button", { name: "Done" }).click();
-    expect(calls).toEqual(["phrase"]);
+    await expect.element(alert).toBeVisible();
+    expect(alert.element().textContent).toMatch(
+      /This account has had a Thailand Pass before, so it has no free days now\./,
+    );
+    await expect.element(page.getByRole("button", { name: againWords })).toBeVisible();
+    expect(server.started).toEqual([]);
+    expect(paddle.opened).toHaveLength(0);
   });
 
   test.each([
     { from: "a phrase", phrase: lockedPhrase, leads: "phrase" },
-    { from: "nowhere", phrase: undefined, leads: "close" },
+    { from: "nowhere", phrase: undefined, leads: "pass" },
   ])(
     "never opens Paddle when signing in finds an active Pass (from $from)",
     async ({ phrase, leads }) => {
-      const { paddle, calls } = await mountPaywall({
+      const { server, paddle, calls } = await mountPaywall({
         phrase,
-        serve: (billing) => billing.passUntil(daysAfter(40)),
+        serve: (billing) => billing.passUntil(daysAfter(20)),
       });
-      await consent.click();
       await page.getByRole("button", { name: buyWords }).click();
       await signIn();
 
       await expect.poll(() => calls).toEqual([leads]);
+      expect(server.started).toEqual([]);
       expect(paddle.opened).toHaveLength(0);
     },
   );
@@ -252,7 +353,7 @@ describe("buying", () => {
   test("'Already have a pass?' opens the phrase when the account has one", async () => {
     const { paddle, calls } = await mountPaywall({
       phrase: lockedPhrase,
-      serve: (billing) => billing.passUntil(daysAfter(40)),
+      serve: (billing) => billing.passUntil(daysAfter(20)),
     });
     await page.getByRole("button", { name: "Already have a pass?" }).click();
     await signIn();
@@ -266,99 +367,73 @@ describe("buying", () => {
       signedInAs: learner,
       serve: (billing) => billing.offline(),
     });
-    await consent.click();
     await page.getByRole("button", { name: buyWords }).click();
-
     await expect
       .element(alert)
       .toHaveTextContent("You appear to be offline. Check your connection and try again.");
     expect(paddle.opened).toHaveLength(0);
-    await expect.element(consent).toBeChecked();
     await expect.element(page.getByRole("button", { name: buyWords })).toBeVisible();
   });
 
-  test("a declined card stays in the form, and after Close the focus is on Try again", async () => {
-    const { paddle } = await mountPaywall({ signedInAs: learner });
-    await consent.click();
-    await page.getByRole("button", { name: buyWords }).click();
-    await expect.element(checkout).toBeVisible();
+  test("a declined card stays in the form, and after Close the focus is on the button", async () => {
+    const { paddle } = await openCard();
     paddle.emit(paysByCard, "checkout.payment_failed");
-    await expect.element(checkout.getByRole("status")).toHaveTextContent("Tax included.");
     await checkout.getByRole("button", { name: "Close" }).click();
-
     await expect
       .element(alert)
       .toHaveTextContent(
-        "Payment didn't go through.You weren't charged.You can also use another card.",
+        "The card did not work, and nothing was taken.You can also use another card, or PayPal.",
       );
-    const again = page.getByRole("button", { name: "Try again - $19.99" });
+    const again = page.getByRole("button", { name: buyWords });
     await expect.element(again).toHaveFocus();
-    await expect.element(consent).toBeChecked();
-
     await again.click();
-    await expect.poll(() => paddle.opened.length).toBe(2);
     await expect.element(checkout).toBeVisible();
     await expect.element(alert).not.toBeInTheDocument();
   });
 
-  test("after a Paddle error it asks the server, then never claims nothing was charged", async () => {
-    const { paddle, clock } = await mountPaywall({ signedInAs: learner });
-    await consent.click();
-    await page.getByRole("button", { name: buyWords }).click();
-    await expect.poll(() => paddle.opened.length).toBe(1);
+  test("after a Paddle error it asks the server, then never claims that nothing was taken", async () => {
+    const { paddle, clock } = await openCard();
     const letGo = clock.hold();
     paddle.emit("checkout.error", "checkout.closed");
 
-    await expect.element(page.getByRole("status")).toHaveTextContent("Checking your payment...");
-    await expect
-      .element(page.getByRole("button", { name: "Checking your payment..." }))
-      .toHaveAttribute("aria-disabled", "true");
+    const checking = page.getByRole("button", { name: "Checking with Paddle..." });
+    await expect.element(checking).toHaveAttribute("aria-disabled", "true");
     letGo();
 
+    await expect.element(alert).toBeVisible();
+    expect(alert.element().textContent).toMatch(/We could not see yet whether it worked\./);
     await expect
-      .element(alert)
-      .toHaveTextContent(
-        "We couldn't confirm your payment. Check your email for a Paddle receipt before trying again. If you have one, contact us.",
-      );
-    await expect
-      .element(page.getByRole("link", { name: "contact us" }))
+      .element(page.getByRole("link", { name: "write to us" }))
       .toHaveAttribute("href", `mailto:${supportEmail}`);
-    expect(document.body.textContent).not.toContain("You weren't charged");
-    await expect.element(consent).not.toBeChecked();
-    await page.getByRole("button", { name: buyWords }).click();
-    await expect.element(page.getByText("Tick the box above to continue")).toBeVisible();
-    expect(paddle.opened).toHaveLength(1);
+    expect(document.body.textContent).not.toMatch(/nothing was taken/i);
   });
 
-  test("a payment that went through in spite of a Paddle error turns the Pass on", async () => {
-    const { server, paddle } = await mountPaywall({ signedInAs: learner });
-    await consent.click();
-    await page.getByRole("button", { name: buyWords }).click();
-    await expect.poll(() => paddle.opened.length).toBe(1);
-    server.passUntil(daysAfter(90));
+  test("a checkout that went through in spite of a Paddle error starts the free days", async () => {
+    const { server, paddle } = await openCard();
+    server.freeDaysUntil(daysAfter(7));
     paddle.emit("checkout.error");
-
-    await expect.element(page.getByText("Your 90-Day Thailand Pass is on")).toBeVisible();
+    await expect.element(page.getByText("Your 7 free days have started")).toBeVisible();
   });
 
-  test("a paid Pass that is slow to turn on says so and leads to Settings", async () => {
-    const { paddle, clock, calls } = await mountPaywall({ signedInAs: learner });
-    await consent.click();
-    await page.getByRole("button", { name: buyWords }).click();
-    await expect.poll(() => paddle.opened.length).toBe(1);
+  test("a start that is slow says so and leads to Settings", async () => {
+    const { paddle, clock, calls } = await openCard();
     const letGo = clock.hold();
     paddle.emit("checkout.completed");
     await expect
-      .element(page.getByRole("button", { name: "Activating your pass..." }))
+      .element(page.getByRole("button", { name: "Starting your free days..." }))
       .toBeVisible();
     letGo();
-
-    await expect.element(page.getByText("Payment received", { exact: true })).toBeVisible();
-    await expect.element(page.getByText(/you don't need to buy again/)).toBeVisible();
-    await page.getByRole("button", { name: "OK" }).click();
-    expect(calls).toEqual(["settings"]);
+    await expect.element(page.getByText(/you don't need to do this again/)).toBeVisible();
+    await page.getByRole("button", { name: "Go to Settings" }).click();
+    expect(calls).toEqual(["pass"]);
   });
 });
+
+async function openCard() {
+  const mounted = await mountPaywall({ signedInAs: learner });
+  await pressToCard(mounted);
+  return mounted;
+}
 
 async function signIn(): Promise<void> {
   await page.getByLabelText("Email").fill(learner.email);
@@ -374,8 +449,4 @@ function nextTask(): Promise<void> {
     port1.start();
     port2.postMessage(null);
   });
-}
-
-function passUntil(expiresAt: Date, checkedAt: Date) {
-  return { status: "thailand_pass", expiresAt, passEndedAt: null, checkedAt } as const;
 }
