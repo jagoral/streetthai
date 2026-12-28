@@ -11,6 +11,7 @@ import {
   storeLibraryTexts,
   takeAnswers,
 } from "../index.ts";
+import { committed } from "./committed-library.ts";
 import {
   explain,
   fortyBaht,
@@ -51,6 +52,17 @@ describe("the writer desk", () => {
     expect(request).toContain(statementBrief.intent);
     expect(request).toContain("rules/phrase.md");
     expect(request).not.toContain("Earlier versions");
+  });
+
+  test("the rules name every meaning that the committed phrases give เลย", async () => {
+    const folder = await emptyFolder();
+    await askWriters({ folder, items }, all);
+    const rules = (await read(folder, "rules/phrase.md")).split("\n");
+    const rule = rules.find((line) => line.trimStart().startsWith("- เลย="));
+    const said = JSON.stringify([...committed.texts]).matchAll(/เลย=ləəi:m=(\w+)/g);
+    const meanings = new Set([...said].flatMap(([, meaning]) => meaning ?? []));
+    expect(meanings).toContain("at_all");
+    expect([...meanings].filter((meaning) => !rule?.includes(meaning))).toEqual([]);
   });
 
   test("a good answer is accepted as it was written, and leaves the desk once it is stored", async () => {
