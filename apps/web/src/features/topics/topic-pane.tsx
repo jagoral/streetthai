@@ -3,8 +3,10 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { Fragment, useEffect } from "react";
 import type { ListAccess } from "../../billing/last-access.ts";
 import { Chevron } from "../../components/chevron.tsx";
+import { learnName } from "../../components/learn-name.ts";
 import { asTitle } from "../../lib/as-title.ts";
 import type { FocusReturn } from "../../lib/focus-return.ts";
+import { useIsFromLearn } from "../../lib/from-learn.ts";
 import { cn } from "../../lib/utils.ts";
 import {
   ListPane,
@@ -88,10 +90,17 @@ export function TopicPane({
     })),
     ...phrases.map(({ id }) => ({ key: id, link: phraseLink(id, locked) })),
   ]);
-  const back = wayBack({ topic, set, simple, foundIn });
+  const leadsToTopic = set === undefined && simple === undefined && foundIn === undefined;
+  const isFromLearn = useIsFromLearn() && leadsToTopic;
+  const back = isFromLearn ? toLearn : wayBack({ topic, set, simple, foundIn });
   const placeBehind = foundIn === undefined ? (set ?? topic).title : wayToFound(foundIn).name;
-  const behind = simple === undefined ? placeBehind : asTitle(simple.meaning);
+  const behindOne = simple === undefined ? placeBehind : asTitle(simple.meaning);
+  const isFound = foundIn !== undefined && !isFromLearn;
+  const nameBehind = isFromLearn ? learnName : behindOne;
+  const behind = isFound ? "your search" : nameBehind;
+  const shown = isFound ? "Your search" : isFromLearn && learnName;
   const goBack = () => {
+    if (isFromLearn) return;
     if (simple !== undefined) {
       memory.returnsTo = { id: simple.id, step: undefined };
       return;
@@ -107,7 +116,6 @@ export function TopicPane({
       memory.scrolled.delete(stagePlace(list));
     }
   };
-  const leadsToTopic = set === undefined && simple === undefined && foundIn === undefined;
   useEffect(() => {
     if (leadsToTopic && openId !== undefined) focusReturn.follow(phrasesOf(topic.id), openId);
   }, [focusReturn, leadsToTopic, openId, topic.id]);
@@ -117,8 +125,8 @@ export function TopicPane({
     ({ link }) => void navigate({ ...link, replace: true, resetScroll: false }),
   );
   useEffect(() => {
-    memory.lastOpen.set(topicsList, topic.id);
-  }, [memory, topic.id]);
+    if (foundIn === undefined) memory.lastOpen.set(topicsList, topic.id);
+  }, [foundIn, memory, topic.id]);
   const isPhrase = topic.scenes.some(({ phrases }) => phrases.some(({ id }) => id === openId));
   useStageKeys(
     {
@@ -151,9 +159,13 @@ export function TopicPane({
           activeOptions={{ exact: true }}
           aria-label={`Back to ${behind}`}
           aria-keyshortcuts="Escape"
-          className="flex size-11 shrink-0 items-center justify-center rounded-full transition-colors duration-120 ease-settle hover:bg-muted active:bg-tab-pill"
+          className={cn(
+            "flex h-11 min-w-11 shrink-0 items-center justify-center gap-1 rounded-full transition-colors duration-120 ease-settle hover:bg-muted active:bg-tab-pill",
+            shown !== false && "pr-4 pl-2.75 text-ui-lead font-medium",
+          )}
         >
           <Chevron direction="back" className="size-5.5" />
+          {shown}
         </Link>
       }
       hint={<KeyHint>Esc</KeyHint>}
@@ -222,6 +234,8 @@ export function TopicPane({
     </ListPane>
   );
 }
+
+const toLearn = { to: "/" } as const;
 
 function wayBack({
   topic,

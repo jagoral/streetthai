@@ -73,18 +73,22 @@ export function WhatToDo({ isHeard, note, className }: WhatToDoProps) {
 export interface MissedKeyProps {
   /** Whether the phrase was heard. Before that the button is not there, but keeps its place. */
   isHeard: boolean;
+  /** Whether a forgotten phrase comes back on the next day already. */
+  comesTomorrow: boolean;
   onMiss: (isMissed: boolean) => void;
   className?: string;
 }
 
 /** Lets the Learner say that they did not remember the phrase, so that it comes back soon. Quiet, because nobody has to. */
-export function MissedKey({ isHeard, onMiss, className }: MissedKeyProps) {
+export function MissedKey({ isHeard, comesTomorrow, onMiss, className }: MissedKeyProps) {
   const [isMissed, setMissed] = useState(false);
+  const when = comesTomorrow ? "tomorrow" : "in a few days";
+  const first = `I forgot it. Show it again ${when}`;
   return (
     <button
       type="button"
       data-practice=""
-      aria-label={forgotten}
+      aria-label={first}
       aria-pressed={isMissed}
       onMouseDown={keepFocus}
       onClick={() => {
@@ -92,14 +96,12 @@ export function MissedKey({ isHeard, onMiss, className }: MissedKeyProps) {
         setMissed(!isMissed);
       }}
       className={cn(
-        "min-h-11 touch-control rounded-full px-5 text-center text-ui-md font-medium text-muted-foreground transition-colors duration-120 ease-settle hover:text-foreground active:text-foreground aria-pressed:text-foreground",
+        "min-h-11 touch-control rounded-full px-5 text-center text-ui-md font-medium bg-card text-card-foreground transition-colors duration-120 ease-settle hover:bg-muted active:bg-tab-pill",
         !isHeard && "invisible",
         className,
       )}
     >
-      <OneOfTwo isSecond={isMissed} first={forgotten} second="You'll see it again another day" />
+      <OneOfTwo isSecond={isMissed} first={first} second={`You'll see it again ${when}`} />
     </button>
   );
 }
-
-const forgotten = "I forgot it. Show it again another day";

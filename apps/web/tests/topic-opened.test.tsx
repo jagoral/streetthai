@@ -48,7 +48,7 @@ describe("on a phone", () => {
 
   test("a Topic names the first gap, opens it, and says nothing more once no gap is left", async () => {
     const { audio } = await open("/topics/greetings", ["takeaway"]);
-    await expect.element(link("Start: How much is this?")).toBeVisible();
+    await expect.element(link("Go to Learn. Next: How much is this?")).toBeVisible();
     await link("Still new: How much is this? and 1 more").click();
     await page.getByRole("button", { name: "Play your line" }).click();
     await soundBegins(audio);
@@ -110,7 +110,7 @@ test.each([
     const next = document.querySelector('[data-slot="topic-act-next"]');
     const button = next?.closest("a");
     if (!next || !button) throw new Error("the button names no phrase");
-    expect(next.textContent).toBe(asTitle(phrase));
+    expect(next.textContent).toBe(`Next: ${asTitle(phrase)}`);
     expectReadable(button);
     expect(boxOf(next).left).toBeGreaterThanOrEqual(boxOf(button).left);
     expect(boxOf(next).right).toBeLessThanOrEqual(boxOf(button).right);
@@ -189,7 +189,7 @@ describe("on a desktop", () => {
     await open("/topics/greetings", begun);
     await expect.element(link("The Topic greetings, 3 phrases, 2 so far, open")).toBeVisible();
     await expect.element(page.getByText("2 of 3 phrases so far")).toBeVisible();
-    await expect.element(link("Continue: It was really delicious")).toBeVisible();
+    await expect.element(link("Go to Learn. Next: It was really delicious")).toBeVisible();
     await expect.element(link("How much is this? Done before.")).toBeVisible();
     await expect.element(link("It was really delicious")).toBeVisible();
   });

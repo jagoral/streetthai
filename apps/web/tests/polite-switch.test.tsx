@@ -31,6 +31,7 @@ import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { homeSource } from "./home-source.ts";
 import { changeTheirVoice, choosePoliteWord } from "./screen-checks.ts";
 import { topicCatalog } from "./topic-library.ts";
+import { noWays } from "./no-ways.ts";
 
 /** Nobody has chosen anything yet. */
 const food = createFoodMemory(() => mapStorage());
@@ -206,6 +207,7 @@ function Home({ audio, motion }: ScreenProps) {
   const [focusReturn] = useState(createFocusReturn);
   return (
     <HomeStage
+      ways={noWays}
       {...homeSource(topicCatalog)}
       first={howMuch}
       audio={audio}

@@ -40,54 +40,33 @@ describe.each<[string, PageSize]>([
     await page.viewport(...size);
   });
 
-  test("the row stands right under Listen to prices", async () => {
-    await mountApp("/phrases", { local: deviceThatMet(...enoughIds) });
-    await expect.element(row()).toBeVisible();
-    expect(row().element().querySelector(".chevron")).not.toBeNull();
-    const names = [...(row().element().closest("ul")?.querySelectorAll("a") ?? [])].map((one) =>
-      one.getAttribute("aria-label"),
-    );
-    expect(names.slice(-2)).toEqual(["Listen to prices. Free. Pick the price you hear", freeName]);
+  test("the way on Learn opens the exercise, and the cross leads back to it", async () => {
+    const app = await mountApp("/", { ...withPass, local: deviceThatMet(...enoughIds) });
+    const way = page.getByRole("link", { name: "Listen to answers. Pick what it means" });
+    await way.click();
+    await expect.element(play()).toBeVisible();
+    expect(app.address()).toBe("/answers");
+    await page.getByRole("link", { name: "Close" }).click();
+    await expect.poll(app.address).toBe("/");
+    await expect.element(way).toHaveFocus();
   });
 
-  test("with a Pass the row does not speak of what is free", async () => {
-    await mountApp("/phrases", { ...withPass, local: deviceThatMet(...enoughIds) });
-    await expect
-      .element(page.getByRole("link", { name: "Listen to answers. Pick what it means" }))
-      .toBeVisible();
-  });
-
-  test("before the eighth phrase the row says when the exercise opens, and has no arrow", async () => {
-    await mountApp("/phrases", { local: deviceThatMet(...askedIds.slice(0, 5)) });
+  test("until six phrases are met the way says when the exercise opens, and phrases that were only opened do not count", async () => {
+    const opened = [...enoughIds];
+    const places = { opened, recent: opened, unheard: opened.slice(5) };
+    const local = new Map([["streetthai.places.v2", JSON.stringify(places)]]);
+    await mountApp("/", { local });
     const later = page.getByRole("link", { name: `${laterName}. Five done` });
     await expect.element(later).toBeVisible();
-    expect(later.element().querySelector(".chevron")).toBeNull();
-  });
-
-  test("phrases that were only opened do not open the exercise", async () => {
-    const opened = askedIds;
-    const places = { opened, recent: opened, unheard: opened };
-    const local = new Map([["streetthai.places.v2", JSON.stringify(places)]]);
-    await mountApp("/phrases", { local });
-    await expect.element(page.getByRole("link", { name: laterName })).toBeVisible();
+    await expect.element(later.getByText("after six phrases")).toBeVisible();
   });
 
   test("a build without answers does not show it", async () => {
-    await mountApp("/phrases", { content: silent });
+    await mountApp("/", { content: silent });
     await expect.element(page.getByRole("link", { name: /^Listen to prices/ })).toBeVisible();
     await expect
       .element(page.getByRole("link", { name: /^Listen to answers/ }))
       .not.toBeInTheDocument();
-  });
-
-  test("the cross leads back to Phrases, and the row has the focus", async () => {
-    const app = await mountApp("/phrases", { local: deviceThatMet(...enoughIds) });
-    await row().click();
-    await expect.element(play()).toBeVisible();
-    expect(app.address()).toBe("/answers");
-    await page.getByRole("link", { name: "Close" }).click();
-    await expect.poll(app.address).toBe("/phrases");
-    await expect.element(row()).toHaveFocus();
   });
 
   test("a Learner who met nothing yet is led to their next phrase", async () => {
@@ -152,35 +131,32 @@ test("Enter on a desktop leads a new Learner to their next phrase", async () => 
   await expect.poll(app.address).toBe("/");
 });
 
-test("Escape on a desktop leads back to the row in the list", async () => {
+test("Escape on a desktop leads back to Learn", async () => {
   await page.viewport(...desktop);
-  const app = await mountApp("/phrases", { local: deviceThatMet(...enoughIds) });
+  const app = await mountApp("/", { local: deviceThatMet(...enoughIds) });
   await row().click();
   await expect.element(play()).toBeVisible();
   await userEvent.keyboard("{Escape}");
-  await expect.poll(app.address).toBe("/phrases");
+  await expect.poll(app.address).toBe("/");
   await expect.element(row()).toHaveFocus();
 });
 
 test.each([
   [360, 1],
   [320, 2],
-])(
-  "at %s px and zoom %s the row is not cut, and can be read in both themes",
-  async (width, zoom) => {
-    await page.viewport(width, 640);
-    await zoomText(zoom);
-    await mountApp("/phrases");
-    await expect.element(page.getByRole("link", { name: laterName })).toBeInTheDocument();
-    const main = page.getByRole("main").element();
-    await settle(main);
-    expectNoHorizontalOverflow(main);
-    expectTargets(main);
-    expectReadable(main);
-    document.documentElement.classList.add("dark");
-    expectReadable(main);
-  },
-);
+])("at %s px and zoom %s Learn is not cut, and can be read in both themes", async (width, zoom) => {
+  await page.viewport(width, 640);
+  await zoomText(zoom);
+  await mountApp("/");
+  await expect.element(page.getByRole("link", { name: laterName })).toBeInTheDocument();
+  const main = page.getByRole("main").element();
+  await settle(main);
+  expectNoHorizontalOverflow(main);
+  expectTargets(main);
+  expectReadable(main);
+  document.documentElement.classList.add("dark");
+  expectReadable(main);
+});
 
 const silent = catalogOf(
   frozenPacks.map((pack) => ({

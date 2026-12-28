@@ -171,9 +171,25 @@ const nothing = {
   dishes: [],
   leadsToFood: false,
   leadsToSounds: false,
+  leadsToPrices: false,
   taste: undefined,
 };
 
 function count(text: string): string {
   return countFound(findWords({ sets, phrases: [], topics, dishes: [] }, text) ?? nothing);
+}
+
+test("a search for prices or numbers leads to Listen to prices, and one for a phrase about them does not", () => {
+  expect(
+    ["prices", "Price", "numbers", "the money"].filter((text) => !leadsToPrices(text)),
+  ).toEqual([]);
+  expect(
+    ["price of shrimp", "phone number", "hello"].filter((text) => leadsToPrices(text)),
+  ).toEqual([]);
+  expect(leadsToPrices("prices", false)).toBe(false);
+});
+
+function leadsToPrices(text: string, hasPrices = true): boolean {
+  const found = findWords({ sets, phrases: [], topics, dishes: [], hasPrices }, text);
+  return found?.leadsToPrices ?? false;
 }

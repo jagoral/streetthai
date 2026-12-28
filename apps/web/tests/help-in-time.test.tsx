@@ -87,7 +87,12 @@ describe.each([390, 1280])("the field on Phrases at %i px", (width) => {
     expect(document.querySelector("main section h2")?.textContent).toBe("Phrases");
     await phrase.click();
     await expect.poll(app.address).toBe("/phrases/help-me?list=phrases");
-    await page.getByRole("link", { name: "Back to Phrases", exact: true }).click();
+    await page
+      .getByRole("link", {
+        name: width === 1280 ? "Back to your search" : "Back to Phrases",
+        exact: true,
+      })
+      .click();
     await expect.poll(app.address).toBe("/phrases");
     await expect.element(field()).toHaveValue("help");
     await expect.element(phrase).toHaveFocus();

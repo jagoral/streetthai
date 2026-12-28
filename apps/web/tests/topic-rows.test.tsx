@@ -75,7 +75,7 @@ test("each row shows its meaning and list-size strokes, with no Thai, search or 
   ).toEqual([
     "Back to Phrases",
     ...shortList.flatMap(({ meaning }) => [`Play: ${meaning}`, `Open: ${meaning}`]),
-    `Start: ${asTitle(first.meaning)}`,
+    `Go to Learn. Next: ${asTitle(first.meaning)}`,
   ]);
   await expect.element(page.getByText("AI voice")).toBeVisible();
 });
@@ -242,10 +242,10 @@ test("a row without a clip has no Play, and the whole row opens its card", async
   await expect.element(page.getByText(`card ${silent.id}`)).toBeVisible();
 });
 
-test("a second line that Start covers scrolls into view when its row plays", async () => {
+test("a second line that the button covers scrolls into view when its row plays", async () => {
   const { audio, motion } = await mountList(shortList, new FakeRideMotion(true));
   const row = play(longest).element();
-  const bar = page.getByRole("link", { name: /^Start/ }).element();
+  const bar = page.getByRole("link", { name: /^(Go to Learn|Learn this next)/ }).element();
   window.scrollBy(0, boxOf(row).top - (boxOf(bar).top - 60));
   tapNow(longest);
   await expectPhase("waiting");

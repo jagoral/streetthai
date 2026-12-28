@@ -47,7 +47,6 @@ describe("the list on a phone", () => {
     await expect.element(link("The Topic shopping, 2 phrases, locked")).toBeVisible();
     expect(headings(2)).toEqual(["Free", "With the Thailand Pass"]);
     expect(rowNames()).toEqual([
-      "Listen to answers. Opens after six phrases",
       "The Topic greetings, 3 phrases",
       "The Topic first-days, 1 phrase",
       "The Topic shopping, 2 phrases, locked",
@@ -110,14 +109,14 @@ describe("the list on a phone", () => {
 });
 
 describe("a Topic on a phone", () => {
-  test("has its line, story, note and Scenes, and Start opens the first phrase", async () => {
+  test("has its line, story, note and Scenes, and its button leads to Learn", async () => {
     const app = await open("/topics/greetings");
     await expect.element(heading("The Topic greetings")).toBeVisible();
     await expect.element(page.getByText("A day with greetings.")).toBeVisible();
     expect(headings(2)).toEqual(["Sounding polite", "The Scene meet", "The Scene react"]);
-    await link("Start: How much is this?").click();
-    await expect.element(page.getByRole("button", { name: "Play your line" })).toBeVisible();
-    expect(app.address()).toBe("/phrases/how-much");
+    await link("Go to Learn. Next: How much is this?").click();
+    await expect.element(link("Start: How much is this?")).toBeVisible();
+    expect(app.address()).toBe("/");
     expect(app.audio.started).toEqual([]);
   });
 
@@ -131,7 +130,7 @@ describe("a Topic on a phone", () => {
       );
       const { router } = await open("/phrases", { content });
       for (const [access, name] of [
-        ["free", /^Start: /],
+        ["free", /^(Go to Learn|Learn this next)/],
         ["pass", /^See the Thailand Pass$/],
       ] as const) {
         const topic = withCard.find((one) => one.access === access);
@@ -151,13 +150,13 @@ describe("a Topic on a phone", () => {
     },
   );
 
-  test("Start becomes Continue, which opens the first phrase that is new, and once all are known the button leads on to the next Topic", async () => {
+  test("the button names the first phrase that is new, and once all are known the Topic that Learn goes on with", async () => {
     const app = await open("/topics/greetings");
     for (const [index, [opened, next]] of (
       [
-        ["how-much", "Continue: I'll take it to go, please"],
-        ["takeaway", "Continue: It was really delicious"],
-        ["delicious", "Next: The Topic first-days"],
+        ["how-much", "Go to Learn. Next: I'll take it to go, please"],
+        ["takeaway", "Go to Learn. Next: It was really delicious"],
+        ["delicious", "Go to Learn. Next: The Topic first-days"],
       ] as const
     ).entries()) {
       await app.router.navigate({ to: "/phrases/$id", params: { id: opened } });
@@ -298,7 +297,7 @@ describe("a Topic on a phone", () => {
       .toHaveAttribute("href", "/phrases/pay-by-card");
   });
 
-  test("the way back from a phrase finds the row that opened it, with its arrow, and Start too", async () => {
+  test("the way back from a phrase finds the row that opened it, with its arrow", async () => {
     await open("/topics/greetings");
     const arrow = page.getByRole("link", { name: /^Open: It was really delicious\./ });
     const row = button("Play: It was really delicious.");
@@ -308,9 +307,6 @@ describe("a Topic on a phone", () => {
     await back.click();
     await expect.element(arrow).toHaveFocus();
     expect(getComputedStyle(arrow.element()).opacity).toBe("1");
-    await page.getByRole("link", { name: /^(Start|Continue): / }).click();
-    await pressButton(back);
-    await expect.element(page.getByRole("link", { name: /^(Start|Continue): / })).toHaveFocus();
   });
 
   test.each(["the arrow", "the browser"])(
@@ -342,19 +338,14 @@ describe("a Topic on a phone", () => {
     },
   );
 
-  test("Next phrase and the way back to the first one keep Start as the place to go back to", async () => {
-    const app = await mountApp("/topics/first-days");
-    await page.getByRole("link", { name: /^Start: / }).click();
-    await expect.poll(app.address).toBe(`/phrases/${free[0]?.id}`);
-    await pressButton(link("Back to First days"));
-    await expect.element(page.getByRole("link", { name: /^Start: / })).toHaveFocus();
-    await page.getByRole("link", { name: /^Start: / }).click();
-    await pressButton(link("Next phrase"));
-    await expect.poll(app.address).toBe(`/phrases/${free[1]?.id}`);
-    await pressButton(link("Back to First days"));
-    await expect
-      .poll(() => document.activeElement?.getAttribute("aria-label"))
-      .toMatch(new RegExp(`^Open: ${free[1]?.title}`));
+  test("“Learn this next” makes Learn go on with the Topic, and Back leads to the button", async () => {
+    const app = await open("/topics/first-days");
+    await link("Learn this next: The Topic first-days").click();
+    await expect.poll(app.address).toBe("/");
+    await expect.element(link("Start “The Topic first-days”: I'll pay in cash")).toBeVisible();
+    app.router.history.back();
+    await expect.element(link("Go to Learn. Next: I'll pay in cash")).toHaveFocus();
+    expect(app.audio.started).toEqual([]);
   });
 
   test("a swipe goes on in the Topic, and after its last phrase nothing opens", async () => {
@@ -484,10 +475,10 @@ describe("on a desktop", () => {
     expect([app.router.history.length, app.audio.started]).toEqual([before, []]);
   });
 
-  test("at the end of the scroll the last phrases stand clear of the fade above Start", async () => {
+  test("at the end of the scroll the last phrases stand clear of the fade above the button", async () => {
     await page.viewport(1024, 500);
     await open("/topics/greetings");
-    await expect.element(link("Start: How much is this?")).toBeVisible();
+    await expect.element(link("Go to Learn. Next: How much is this?")).toBeVisible();
     const foot = document.querySelector('[data-slot="screen-footer"]') ?? document.body;
     const stage = foot.closest("[data-ride-scroller]");
     stage?.scrollTo({ top: stage.scrollHeight, behavior: "instant" });
@@ -503,7 +494,7 @@ describe("on a desktop", () => {
     async (way) => {
       await page.viewport(1024, 500);
       const app = await open("/topics/greetings");
-      await expect.element(link("Start: How much is this?")).toBeVisible();
+      await expect.element(link("Go to Learn. Next: How much is this?")).toBeVisible();
       openStage().scrollTo({ top: 40, behavior: "instant" });
       await framesPassed();
       expect(openStage().scrollTop).toBe(40);
@@ -544,25 +535,22 @@ describe("on a desktop", () => {
     },
   );
 
-  test("the way back from Start leads to the button, by mouse and by Enter", async () => {
+  test("the button leads to Learn by mouse and by Enter, and Back to the button", async () => {
     const app = await open("/topics/greetings");
-    for (const [name, press] of [
-      ["Start: How much is this?", () => link("Start: How much is this?").click()],
-      ["Start: How much is this?", () => userEvent.keyboard("{Enter}")],
-    ] as const) {
-      await expect.element(page.getByRole("link", { name })).toBeVisible();
+    const act = link("Go to Learn. Next: How much is this?");
+    for (const press of [() => act.click(), () => userEvent.keyboard("{Enter}")]) {
+      await expect.element(act).toBeVisible();
       await press();
-      await expect.element(link("Back to The Topic greetings")).toBeVisible();
-      await userEvent.keyboard("{Escape}");
-      await expect.element(link(name)).toHaveFocus();
-      expect(app.address()).toBe("/topics/greetings");
+      await expect.poll(app.address).toBe("/");
+      app.router.history.back();
+      await expect.element(act).toHaveFocus();
     }
   });
 
   test("after Down the way back leads to the phrase that is open now, and brings it into sight", async () => {
     await page.viewport(1024, 500);
     const app = await open("/topics/greetings");
-    await pressButton(link("Start: How much is this?"));
+    await pressButton(link("How much is this?"));
     await expect.poll(app.address).toBe("/phrases/how-much");
     await userEvent.keyboard("{ArrowDown}{ArrowDown}");
     await expect.poll(app.address).toBe("/phrases/delicious");
@@ -587,26 +575,25 @@ describe("on a desktop", () => {
     expect(app.address()).toBe("/topics/greetings");
   });
 
-  test.each([
-    ["Escape", 0],
-    ["the browser", 60],
-  ])("the way back by %s to Start leaves the page where it stood", async (by, place) => {
-    await page.viewport(1280, 380);
-    const app = await mountApp("/topics/first-days");
-    const start = page.getByRole("link", { name: /^Start: / });
-    await expect.element(start).toBeVisible();
-    if (place > 0) openStage().scrollTo({ top: place, behavior: "instant" });
-    await framesPassed();
-    const startLink = start.element();
-    if (startLink instanceof HTMLElement) startLink.click();
-    await expect.poll(app.address).toMatch(/^\/phrases\//);
-    await framesPassed();
-    if (by === "Escape") await userEvent.keyboard("{Escape}");
-    else app.router.history.back();
-    await expect.element(start).toHaveFocus();
-    await framesPassed();
-    expect(openStage().scrollTop).toBe(place);
-  });
+  test.each([0, 60])(
+    "the way back from Learn leaves the page %s px down, where it stood",
+    async (place) => {
+      await page.viewport(1280, 380);
+      const app = await mountApp("/topics/first-days");
+      const start = page.getByRole("link", { name: /^(Go to Learn|Learn this next)/ });
+      await expect.element(start).toBeVisible();
+      if (place > 0) openStage().scrollTo({ top: place, behavior: "instant" });
+      await framesPassed();
+      const startLink = start.element();
+      if (startLink instanceof HTMLElement) startLink.click();
+      await expect.poll(app.address).toBe("/");
+      await framesPassed();
+      app.router.history.back();
+      await expect.element(start).toHaveFocus();
+      await framesPassed();
+      expect(openStage().scrollTop).toBe(place);
+    },
+  );
 
   test("the browser's way back brings a phrase far down the Topic into sight", async () => {
     await page.viewport(1280, 380);
@@ -716,13 +703,13 @@ describe("on a desktop", () => {
     await expect.poll(() => app.audio.started).toHaveLength(1);
   });
 
-  test("Space plays the best-known line, and Enter opens the next phrase in silence", async () => {
+  test("Space plays the best-known line, and Enter leads to Learn in silence", async () => {
     const app = await open("/topics/greetings");
     await expect.element(button("Play: I'll take it to go, please")).toBeVisible();
     await userEvent.keyboard(" ");
     await expect.element(button("Stop: I'll take it to go, please")).toBeVisible();
     await userEvent.keyboard("{Enter}");
-    await expect.poll(app.address).toBe("/phrases/how-much");
+    await expect.poll(app.address).toBe("/");
     expect(app.audio.started).toHaveLength(1);
   });
 
@@ -740,7 +727,7 @@ describe("on a desktop", () => {
     "Enter on the row %s opens that Topic, and Space still plays the open one",
     async (name, path) => {
       const app = await open("/topics/greetings");
-      await expect.element(link("Start: How much is this?")).toBeVisible();
+      await expect.element(link("Go to Learn. Next: How much is this?")).toBeVisible();
       focus(link(name).element());
       await userEvent.keyboard(" ");
       await expect.poll(() => app.audio.started).toHaveLength(1);

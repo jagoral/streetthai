@@ -1,4 +1,10 @@
-import { createFileRoute, useHydrated, useNavigate, useRouter } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  useHydrated,
+  useLocation,
+  useNavigate,
+  useRouter,
+} from "@tanstack/react-router";
 import {
   Suspense,
   lazy,
@@ -14,7 +20,8 @@ import {
 import { soundAddress } from "../../audio/kept-clips.ts";
 import { useAccess } from "../../billing/access-store.ts";
 import { useLearnerSession } from "../../billing/use-entitlement.ts";
-import { useAwaitsPaidAccess } from "../../billing/last-access.ts";
+import { useAwaitsPaidAccess, useListAccess } from "../../billing/last-access.ts";
+import { hasAnswers } from "../../features/answer-drill/met-phrases.ts";
 import { addressOf, openPlace } from "../../features/conversation/conversation-address.ts";
 import { goOnLabel, startAgainLabel } from "../../features/conversation/conversation-labels.ts";
 import type { Place } from "../../features/conversation/conversation-places.ts";
@@ -22,6 +29,8 @@ import { useOpenConversation } from "../../features/conversation/use-open-conver
 import { loadHomeContent } from "../../features/home/home-content.ts";
 import { HomeScreen } from "../../features/home/home-screen.tsx";
 import { HomeStage } from "../../features/home/home-stage.tsx";
+import type { LearnWays } from "../../features/home/learn-ways.ts";
+import { PracticeWays } from "../../features/home/practice-ways.tsx";
 import { loadLandingContent, type LandingContent } from "../../features/landing/landing-content.ts";
 import { LandingMarks, takeEarlyPress } from "../../features/landing/landing-marks.tsx";
 import {
@@ -37,9 +46,14 @@ import {
 import type { DayOnHome, DayOnHomeProps } from "../../features/old-lines/day-on-home.tsx";
 import type { LocalDay } from "../../features/old-lines/met-days.ts";
 import { offerToday } from "../../features/old-lines/offer.ts";
+import { useDayPart } from "../../features/old-lines/use-day-part.ts";
 import { useToday } from "../../features/old-lines/use-today.ts";
 import { ErrorFallback } from "../../components/error-fallback.tsx";
 import { hasExchange } from "../../lib/area-switch.ts";
+import { learnPlace } from "../../lib/list-scroll.ts";
+import { ChooseTopic } from "../../features/topics/choose-topic.tsx";
+import { metIds } from "../../features/topics/opened-phrases.ts";
+import { usePlaces } from "../../features/topics/places.ts";
 import { FocusHandover, takeFocus, type LeftFocus } from "../../lib/focus-handover.tsx";
 import { useOpener } from "../../lib/focus-return.ts";
 import type { SentBefore } from "../../lib/signed-out.ts";
@@ -320,11 +334,33 @@ interface LoadedProgram {
 }
 
 const dayWithoutOldPhrases: DayOnHome = {
-  left: 0,
+  repeats: undefined,
   instead: undefined,
   steps: undefined,
   end: undefined,
+  more: undefined,
+  goesOn: false,
 };
+
+/** Learn, which begins again when the Learner has chosen another Topic, so that it shows the changed plan. */
+function HomePage() {
+  const { chosen, key } = useLocation({
+    select: ({ state }) => ({ chosen: state.chosen, key: state.chosen && state.key }),
+    structuralSharing: true,
+  });
+  const lastKey = useRef(key);
+  useEffect(() => {
+    if (lastKey.current === key) return;
+    lastKey.current = key;
+    const heading = '[data-slot="day-done"] h2, main:not([data-slot="day-done"]) h1';
+    document.querySelector<HTMLElement>(heading)?.focus({ preventScroll: true });
+  }, [key]);
+  return <LearnPage key={key} chosen={chosen} />;
+}
+
+interface LearnPageProps {
+  chosen: string | undefined;
+}
 
 interface AskedDay {
   readonly on: LocalDay | undefined;
@@ -332,7 +368,7 @@ interface AskedDay {
   readonly hasEarlier: boolean;
 }
 
-function HomePage() {
+function LearnPage({ chosen }: LearnPageProps) {
   const {
     audio,
     slower,
@@ -351,6 +387,7 @@ function HomePage() {
     ...context
   } = Route.useRouteContext();
   const { home } = Route.useLoaderData();
+  useLayoutEffect(() => listScroll.follow(learnPlace), [listScroll]);
   const access = useAccess(context.access);
   const { voice, choose } = useLearnerVoiceChoice(db);
   const asksVoice = useLacksPoliteWord(db);
@@ -388,13 +425,46 @@ function HomePage() {
     takeFocus(leftFocus.current);
     leftFocus.current = undefined;
   }, [Program]);
-  const shared = { clock, audio, slower, voice, asksVoice, onVoiceChange: choose, saving };
+  const listAccess = useListAccess(access, context.lastAccess);
+  const ways: LearnWays = {
+    chooseTopic: (
+      <ChooseTopic
+        topics={content.topics}
+        places={places}
+        access={listAccess}
+        dayPart={useDayPart(metDays, stage)}
+        memory={stage}
+      />
+    ),
+    practice: (
+      <PracticeWays
+        hasPrices={content.priceCount > 0}
+        hasAnswers={hasAnswers(content.phrases)}
+        access={listAccess}
+        met={metIds(usePlaces(places)).size}
+        focusReturn={focusReturn}
+      />
+    ),
+  };
+  const shared = {
+    clock,
+    audio,
+    slower,
+    voice,
+    asksVoice,
+    onVoiceChange: choose,
+    saving,
+    ways,
+    chosen,
+  };
   const show = (day?: DayOnHome, isWaiting = source.isWaiting) =>
     day?.instead || (
       <ByWidth
         phone={
           <HomeScreen
             {...source}
+            ways={ways}
+            chosen={chosen}
             isWaiting={isWaiting}
             hasSkipped={hasSkipped}
             hasSaidLines={hasSaidLines}
@@ -402,9 +472,10 @@ function HomePage() {
             memory={stage}
             focusReturn={focusReturn}
             soundsMark={soundsMark}
-            oldPhrases={day?.left ?? 0}
+            repeats={day?.repeats}
+            more={day?.more}
             steps={day?.steps}
-            dayEnd={day?.end && { until: day.end.until, left: day.end.left }}
+            dayEnd={day?.end && { until: day.end.until }}
           />
         }
         desktop={
@@ -412,10 +483,12 @@ function HomePage() {
             {...source}
             {...home}
             {...shared}
+            {...(day?.goesOn && { chosen: undefined })}
             isWaiting={isWaiting}
             hasSkipped={hasSkipped}
             hasSaidLines={hasSaidLines}
             endOfDay={day?.end}
+            more={day?.more}
             steps={day?.steps}
             isBeforeProgram={day === undefined}
             onSound={day === undefined ? setSounding : undefined}
@@ -435,6 +508,7 @@ function HomePage() {
         key={today}
         source={{ ...source, metDays }}
         stage={shared}
+        memory={stage}
         hadConversation={hasSaidLines && !asked.hasEarlier}
       >
         {show}

@@ -3,62 +3,59 @@ import { conversationStep, learnStep, type DayStep } from "../home/day-step.ts";
 import { nextOnHome, type NextPhrase } from "../topics/next-phrase.ts";
 import { doneIds } from "../topics/opened-phrases.ts";
 import { firstLeft, phrasesOf, type EndOfDaySource } from "./end-of-day.ts";
-import { moreText } from "./names.ts";
+import { moreText, repeatText } from "./names.ts";
+import type { AfterTheEnd } from "./after-the-end.ts";
 import { offerToday, oldLinesBefore } from "./offer.ts";
 
 export interface DayStepsSource extends EndOfDaySource {
   /** Whether the Learner has had the first conversation today. */
   readonly hadConversation: boolean;
-  /** Whether the Learner has just gone on after the end of the day, on this screen. */
-  readonly goesOn?: boolean;
+  /** What the Learner has taken up on a desktop after the end of the day. */
+  readonly takesUp?: AfterTheEnd | undefined;
 }
 
 /**
- * The program of today, in the order in which Home leads through it: some old phrases, the new ones, and the other old
- * ones. The first day begins with the conversation in place of old phrases. Whoever goes on after the end sees
- * what they learn then as one more step. Exactly one step is the one of now, until all are done.
+ * The program of today, in the order in which Learn leads through it: some old phrases, and the new ones. The first day
+ * begins with the conversation in place of old phrases. The other old phrases are an offer after the end, and a step
+ * only for as many as the Learner has repeated, or while they do. Whoever goes on to new phrases after the end sees them
+ * as one more step.
  */
 export function daySteps(source: DayStepsSource): readonly DayStep[] {
-  const { content, metDays, places, hasPaidAccess, hadConversation, goesOn = false } = source;
+  const { content, metDays, places, hasPaidAccess, hadConversation, takesUp } = source;
   const offer = offerToday(metDays);
   const old = phrasesOf(content, offer?.lines ?? [], hasPaidAccess);
   const kept = new Set(offer?.lines.slice(0, oldLinesBefore));
   const before = old.filter(({ id }) => kept.has(id));
   const after = old.filter(({ id }) => !kept.has(id));
-  const isLeft = (phrases: typeof old) => firstLeft(metDays, phrases, 0) !== undefined;
+  const isMetToday = (id: string | undefined) =>
+    metDays.isToday(metDays.read().get(id ?? "")?.last ?? "");
+  const repeated = after.filter(({ id }) => isMetToday(id));
 
   const done = doneIds(places);
   const next = nextOnHome(content.topics, places, hasPaidAccess === true);
   const day = placeOf(content.topics, offer?.until);
   const ofDay = day?.scene;
-  const isEndMet =
-    offer?.until !== undefined && metDays.isToday(metDays.read().get(offer.until)?.last ?? "");
   const isLearned = ofDay !== undefined && ofDay.phrases.every(({ id }) => done.has(id));
   const hasNew = next?.isRepeat === false;
-  const isOver = isEndMet && isLearned;
-  const stage = isLeft(before) ? "before" : isEndMet && isLeft(after) ? "after" : "learn";
-  const stateOf = (part: typeof stage, isDone: boolean): DayStep["state"] => {
-    if (stage === part) return "now";
-    return isDone ? "done" : "later";
-  };
+  const isOver = isMetToday(offer?.until) && isLearned;
+  const repeatsBefore = firstLeft(metDays, before, 0) !== undefined;
+  const learning = repeatsBefore ? "later" : "now";
 
   const steps: DayStep[] = [];
   if (hadConversation) steps.push(conversationStep);
   if (before.length > 0) {
-    steps.push({ state: stateOf("before", true), text: repeatText(before.length) });
+    steps.push({ state: repeatsBefore ? "now" : "done", text: repeatText(before.length) });
   }
   if (!isOver && hasNew && next.scene !== ofDay) {
-    steps.push(learnStep(next, done, stateOf("learn", false)));
+    steps.push(learnStep(next, done, learning));
     if (day !== undefined && !isLearned) steps.push(learnStep(day, done, "later"));
   } else if (day !== undefined && (isOver || hasNew)) {
-    steps.push(learnStep(day, done, isOver ? "done" : stateOf("learn", false)));
+    steps.push(learnStep(day, done, isOver ? "done" : learning));
   }
-  if (after.length > 0 && (isOver || hasNew)) {
-    const state = stateOf("after", isEndMet && !isLeft(after));
-    const detail = state === "done" ? {} : { detail: `up to ${after.length}` };
-    steps.push({ state, text: moreText, ...detail });
-  }
-  if (isOver && stage === "learn" && hasNew && (goesOn || hasGoneOn(source, next))) {
+  if (!isOver) return steps;
+  if (takesUp === "more") steps.push({ state: "now", text: moreText(after.length) });
+  else if (repeated.length > 0) steps.push({ state: "done", text: moreText(repeated.length) });
+  if (hasNew && takesUp !== "more" && (takesUp === "next" || hasGoneOn(source, next))) {
     steps.push(learnStep(next, done, "now"));
   }
   return steps;
@@ -91,8 +88,4 @@ export function placeOf(
     if (scene !== undefined) return { topic, scene };
   }
   return undefined;
-}
-
-function repeatText(count: number): string {
-  return count === 1 ? "Repeat one phrase" : `Repeat ${count} phrases`;
 }

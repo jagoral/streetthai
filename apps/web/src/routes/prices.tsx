@@ -13,6 +13,7 @@ import { phrasesOf } from "../features/topics/topic-words.ts";
 import { wordsOf } from "../features/words/set-words.ts";
 import { ByWidth } from "../stage/by-width.tsx";
 import { pricesSet, pricesTitle } from "../features/price-drill/prices-words.ts";
+import { learnPlace } from "../lib/list-scroll.ts";
 import { pageTitle } from "../lib/page-title.ts";
 import { createStageMemory } from "../stage/stage-memory.ts";
 
@@ -29,12 +30,12 @@ function PriceDrillPage() {
   const opened = useOpenedIn();
   const link = pricesBack(opened);
   const list = listOf(opened);
-  const onPhone: PricesExit = { link, onLeave: () => listScroll.returnTo(list) };
+  const place = list ?? (opened.list === undefined ? learnPlace : undefined);
+  const onPhone: PricesExit = { link, onLeave: () => place && listScroll.returnTo(place) };
   const onDesktop: PricesExit = {
     link,
-    onLeave: (by) => {
-      if (list === "phrases") stage.leftList = { name: "prices", by };
-      else stage.backTo = list;
+    onLeave: () => {
+      if (list !== undefined) stage.backTo = list;
     },
   };
   const isRunning = useHydrated();
@@ -81,10 +82,12 @@ function useOpenedIn(): PricesSearch {
   if (!hydrated) return {};
   if (content.wordSets.some(({ id }) => id === search.set)) return search;
   const topic = content.topics.find(({ id }) => id === search.topic);
-  return topic === undefined ? {} : { topic: topic.id };
+  if (topic !== undefined) return { topic: topic.id };
+  return search.list === undefined ? {} : { list: search.list };
 }
 
-function listOf({ set, topic }: PricesSearch): string {
+/** The list that led there. Learn has none. */
+function listOf({ set, topic }: PricesSearch): string | undefined {
   if (set !== undefined) return wordsOf(set);
-  return topic === undefined ? "phrases" : phrasesOf(topic);
+  return topic === undefined ? undefined : phrasesOf(topic);
 }

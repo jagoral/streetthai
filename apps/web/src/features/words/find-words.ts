@@ -12,6 +12,7 @@ import { answers, extraSetWords, extraWords } from "./extra-words.ts";
 import { asksForAllDishes, isPlainlyNoFood, namesFood } from "./foods.ts";
 import { latinThaiFor } from "./latin-thai.ts";
 import { endsInNo, exact, matchText, matchWords, type Matching } from "./matching.ts";
+import { asksForPrices } from "./prices-search.ts";
 import { asksForSounds } from "./sounds-search.ts";
 import { findTaste, type FoundTaste } from "./taste-search.ts";
 import { findTopics, type FoundTopics, type SearchedTopic } from "./topic-search.ts";
@@ -44,6 +45,8 @@ export interface Found extends FoundTopics {
   readonly leadsToFood: boolean;
   /** Whether the page "How to read the sounds" is an answer, as for "tones". */
   readonly leadsToSounds: boolean;
+  /** Whether the text asks for prices or numbers, which Listen to prices trains. */
+  readonly leadsToPrices: boolean;
   /** The dishes of Food by a taste, for a text such as "not spicy". */
   readonly taste: FoundTaste | undefined;
   /** Whether the page says how dishes are found: for a food, and without a dish here unless the text is plainly no food. */
@@ -52,7 +55,15 @@ export interface Found extends FoundTopics {
 
 type FoundParts = Pick<
   Found,
-  "words" | "sets" | "topics" | "phrases" | "dishes" | "leadsToFood" | "leadsToSounds" | "taste"
+  | "words"
+  | "sets"
+  | "topics"
+  | "phrases"
+  | "dishes"
+  | "leadsToFood"
+  | "leadsToSounds"
+  | "leadsToPrices"
+  | "taste"
 >;
 
 /** Where the field "Find a word" looks. */
@@ -64,6 +75,8 @@ export interface FindIn {
   readonly dishes: readonly DishSummary[];
   /** Whether the app has the page "How to read the sounds". */
   readonly hasSoundIntro?: boolean;
+  /** Whether the app has Listen to prices. */
+  readonly hasPrices?: boolean;
 }
 
 /**
@@ -90,9 +103,11 @@ export function isNothing(found: Found): boolean {
 
 /** "1 word, 4 sets, 1 topic, 2 phrases, 1 dish", and nothing for a part without a result. */
 export function countFound(found: FoundParts): string {
-  const { words, sets, topics, phrases, dishes, leadsToFood, leadsToSounds, taste } = found;
+  const { words, sets, topics, phrases, dishes, leadsToFood, leadsToSounds, leadsToPrices, taste } =
+    found;
   return [
     ...(leadsToSounds ? ["how to read the sounds"] : []),
+    ...(leadsToPrices ? ["listen to prices"] : []),
     ...count(words, "word"),
     ...count(sets, "set"),
     ...count(topics, "topic"),
@@ -110,9 +125,11 @@ function findInEnglish(where: FindIn, text: string): Found | undefined {
   const dishes = findDishes(where.dishes, text);
   const taste = findTaste(where.dishes, text);
   const leadsToSounds = where.hasSoundIntro === true && asksForSounds(text);
+  const leadsToPrices = where.hasPrices === true && asksForPrices(text);
   const saysHowDishesAreFound =
     taste === undefined &&
     !leadsToSounds &&
+    !leadsToPrices &&
     (namesFood(text) || (dishes.length === 0 && !isPlainlyNoFood(text, where)));
   const leadsToFood = where.dishes.length > 0 && asksForAllDishes(text);
   const rest = {
@@ -121,6 +138,7 @@ function findInEnglish(where: FindIn, text: string): Found | undefined {
     allDishes: where.dishes,
     leadsToFood,
     leadsToSounds,
+    leadsToPrices,
     taste,
     saysHowDishesAreFound,
   };
@@ -140,6 +158,7 @@ function findInEnglish(where: FindIn, text: string): Found | undefined {
       dishes: [],
       leadsToFood: false,
       leadsToSounds: false,
+      leadsToPrices: false,
       taste: undefined,
     })
     ? {

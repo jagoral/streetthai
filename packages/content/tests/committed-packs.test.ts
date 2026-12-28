@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import {
   conversationTopic,
   conversationTopicTitle,
+  helloTopicTitle,
   helloTopic,
   moreConversationCountries,
   moreConversationOccupations,
@@ -148,9 +149,9 @@ test("the lines for a dish are made from the packs, so run content:topics after 
   expect(await loadOrderLines()).toEqual(orderLinesOf(packs));
 });
 
-test("the first conversation is said to be in a Topic by its real title", () => {
-  const topic = catalog.topics.find(({ id }) => id === conversationTopic);
-  expect(topic?.title).toBe(conversationTopicTitle);
+test("the first conversation is said to be in Topics by their real titles", () => {
+  expect(titleOf(conversationTopic)).toBe(conversationTopicTitle);
+  expect(titleOf(helloTopic)).toBe(helloTopicTitle);
 });
 
 test('each country behind "Another country" has its own recorded line in both voices', async () => {
@@ -319,3 +320,7 @@ test("every phrase has Reply Variants or a Cue, so a Learner knows when it is sa
   const alone = phrases.filter((card) => card.replyVariants.length === 0 && card.cue === undefined);
   expect(alone.map(({ id }) => id)).toEqual([]);
 });
+
+function titleOf(topic: string): string | undefined {
+  return catalog.topics.find(({ id }) => id === topic)?.title;
+}

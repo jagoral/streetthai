@@ -19,6 +19,8 @@ import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
 import { useHighPoliteNote } from "../learner/high-polite-note.ts";
 import type { DayStep } from "../home/day-step.ts";
+import type { LearnWays } from "../home/learn-ways.ts";
+import { ChosenNote } from "../home/chosen-note.tsx";
 import { HomeHeader } from "../home/home-header.tsx";
 import { useCardPlayback } from "../phrases/use-card-playback.ts";
 import { PhraseWarning } from "../phrases/phrase-warning.tsx";
@@ -28,7 +30,7 @@ import { HomeSave } from "../saved/save-button.tsx";
 import { SavedProvider, useSavedHere, type Saving } from "../saved/use-saved.tsx";
 import { TrailBar } from "../steps/trail-bar.tsx";
 import { TopicPicture } from "../topics/topic-picture.tsx";
-import { earlierTitle } from "./names.ts";
+import { earlierTitle, newPhrasesName, skipName } from "./names.ts";
 import {
   MissedKey,
   WhatToDo,
@@ -38,6 +40,8 @@ import {
   useTrail,
 } from "./old-phrase-parts.tsx";
 import type { OldPhrases } from "./use-old-phrases.ts";
+import { openerIn } from "../../lib/focus-return.ts";
+import { LettersHelp } from "../sounds/letters-help.tsx";
 
 export interface OldPhraseStageProps {
   old: OldPhrases;
@@ -53,6 +57,9 @@ export interface OldPhraseStageProps {
   saving: Saving;
   /** The program of today. */
   steps: readonly DayStep[];
+  ways: LearnWays;
+  /** What Learn says right after the Learner has chosen another Topic. */
+  chosen: string | undefined;
   /** What comes after them, such as “New phrases”. */
   after: string;
   /** Goes there. */
@@ -66,7 +73,7 @@ export interface OldPhraseStageProps {
  * the way beside it leaves them. After the last one, Next leads to the new phrases.
  */
 export function OldPhraseStage(props: OldPhraseStageProps) {
-  const { old, content, clock, saving, steps, asksVoice, onVoiceChange } = props;
+  const { old, content, clock, saving, steps, ways, chosen, asksVoice, onVoiceChange } = props;
   const phrase = old.at === undefined ? undefined : old.phrases[old.at];
   const goesOn = useRef(false);
   return (
@@ -75,7 +82,13 @@ export function OldPhraseStage(props: OldPhraseStageProps) {
       data-ride-scroller=""
       className="flex h-dvh flex-col overflow-y-auto bg-background px-10 pt-5 pb-9 text-foreground snug:px-14 grand:px-22"
     >
-      <HomeHeader steps={steps} asksVoice={asksVoice} onVoiceChange={onVoiceChange} />
+      <HomeHeader
+        steps={steps}
+        chooseTopic={ways.chooseTopic}
+        asksVoice={asksVoice}
+        onVoiceChange={onVoiceChange}
+      />
+      {chosen !== undefined && <ChosenNote text={chosen} />}
       {phrase !== undefined && (
         <SavedProvider
           {...saving}
@@ -87,6 +100,7 @@ export function OldPhraseStage(props: OldPhraseStageProps) {
           <OpenPhrase key={phrase.id} {...props} phrase={phrase} goesOn={goesOn} />
         </SavedProvider>
       )}
+      {ways.practice}
       <p aria-live="polite" className="sr-only">
         {placeText(old)}
       </p>
@@ -113,7 +127,7 @@ function OpenPhrase({
   phrase,
   goesOn,
 }: OpenPhraseProps) {
-  const { phrases, at = 0, isLast } = old;
+  const { phrases, at = 0, isLast, comesTomorrow } = old;
   const [isHeard, setHeard] = useState(false);
   const isSlower = useSlower(slower);
   const window = useStageWindow();
@@ -189,7 +203,7 @@ function OpenPhrase({
                 onClick={onEnd}
                 className="-my-3 flex min-h-11 items-center gap-1 rounded-full px-2.5 font-medium underline-offset-4 hover:underline"
               >
-                {after}
+                {after === newPhrasesName ? skipName : after}
                 <Chevron direction="forward" className="size-4" />
               </button>
             )}
@@ -225,11 +239,27 @@ function OpenPhrase({
           />
         )}
       </div>
-      <MissedKey
-        isHeard={isHeard}
-        onMiss={old.miss}
-        className="mb-3 -ml-4 self-start px-4 text-left text-ui-lead"
-      />
+      <div className="mb-3 flex shrink-0 items-center gap-x-4 *:shrink-0">
+        {isHeard ? (
+          <>
+            <MissedKey
+              isHeard
+              comesTomorrow={comesTomorrow}
+              onMiss={old.miss}
+              className="text-left text-ui-lead"
+            />
+            <LettersHelp
+              name={openerIn("home", "letters")}
+              syllables={line.syllables}
+              onOpen={old.keep}
+            />
+          </>
+        ) : (
+          <p className="flex min-h-11 items-center text-ui-md text-muted-foreground">
+            Each line shows how your voice moves. Each colour is one of the five tones.
+          </p>
+        )}
+      </div>
       <div className="flex shrink-0 items-center justify-between gap-4">
         <StagePlayer
           isCalm

@@ -1,6 +1,6 @@
 import type { SpokenLine, Voice } from "@streetthai/content";
 import { useHydrated } from "@tanstack/react-router";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { useRepliesAhead } from "../../audio/use-clips-ahead.ts";
@@ -29,7 +29,7 @@ import { useWordMeanings } from "../phrases/word-meanings.ts";
 import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
 import type { FocusReturn } from "../../lib/focus-return.ts";
 import { SkippedNote } from "../conversation/skipped-note.tsx";
-import { finishName, moreText } from "../old-lines/names.ts";
+import { finishName } from "../old-lines/names.ts";
 import type { DayEnd } from "../old-lines/met-days.ts";
 import { HomeSave } from "../saved/save-button.tsx";
 import { SavedProvider, useSavedHere, type Saving } from "../saved/use-saved.tsx";
@@ -41,7 +41,9 @@ import { HomeHeader } from "./home-header.tsx";
 import { useHighPoliteNote } from "../learner/high-polite-note.ts";
 import { HomeRow } from "./home-row.tsx";
 import { firstSteps, type DayStep } from "./day-step.ts";
+import { ChosenNote } from "./chosen-note.tsx";
 import { KnownNote } from "./known-note.tsx";
+import type { LearnWays } from "./learn-ways.ts";
 import { PageLink } from "./page-link.tsx";
 import { SceneMark } from "./scene-mark.tsx";
 import { TopicFinishedNote } from "./topic-finished-note.tsx";
@@ -69,6 +71,11 @@ export interface HomeStageProps extends HomeSource, HomeContent {
   steps?: readonly DayStep[] | undefined;
   /** Lets the Learner save the phrase here, as on its page. */
   saving?: Saving | undefined;
+  ways: LearnWays;
+  /** Says that the Topic changed, right after the Learner chose another one. */
+  chosen?: string | undefined;
+  /** The offer to repeat more old phrases, while everything is finished and some are left. */
+  more?: ReactNode;
   /** Hears whether a clip sounds here, or a press on Play still waits for its sound or has just failed. */
   onSound?: ((isSounding: boolean) => void) | undefined;
   /** Whether the program of today is still to come. It builds this page again, which then goes on with the same visit. */
@@ -108,6 +115,9 @@ export function HomeStage({
   saving,
   isBeforeProgram = false,
   onSound,
+  ways,
+  chosen,
+  more,
 }: HomeStageProps) {
   const [from] = useState(memory.homeVisit);
   useEffect(() => {
@@ -272,10 +282,11 @@ export function HomeStage({
     >
       <HomeHeader
         steps={steps ?? firstSteps(next, done)}
+        chooseTopic={ways.chooseTopic}
         asksVoice={asksVoice}
-        onVoiceChange={(chosen) => {
+        onVoiceChange={(picked) => {
           setStartId(undefined);
-          onVoiceChange(chosen);
+          onVoiceChange(picked);
         }}
       >
         {hasSkipped ? (
@@ -284,6 +295,7 @@ export function HomeStage({
           <KnownNote next={next} done={done} hasSaidLines={hasSaidLines} />
         )}
       </HomeHeader>
+      {chosen !== undefined && visit.before.length === 0 && <ChosenNote text={chosen} />}
       {isFinished && (
         <div data-settled={settled} className={cn("shrink-0 pt-6", hiddenForPlace)}>
           <FinishedNote
@@ -293,6 +305,7 @@ export function HomeStage({
             title="h2"
             {...noteLook}
           />
+          {more && <div className="flex pt-4">{more}</div>}
         </div>
       )}
       {finishedTopic !== undefined && (
@@ -338,7 +351,7 @@ export function HomeStage({
                   <span className="text-ui-lead font-medium">New Topic: {next.topic.title}</span>
                 )}
                 <SceneMark scene={next.scene} voice={voice} next={next.index} done={done} />
-                <span className="sr-only">{`${next.index + 1} of ${next.scene.phrases.length}`}</span>
+                <span className="text-muted-foreground tabular-nums">{`${next.index + 1} of ${next.scene.phrases.length}`}</span>
                 {line.clip?.source === "preview" && (
                   <span className="ml-auto text-muted-foreground">AI voice</span>
                 )}
@@ -461,12 +474,13 @@ export function HomeStage({
               onClick={endsDay === undefined ? openNext : endDay}
               className={cn(wayClassName, "bg-card pr-4 pl-5 text-card-foreground")}
             >
-              {endsDay === undefined ? "Next phrase" : endsDay.left === 0 ? finishName : moreText}
+              {endsDay === undefined ? "Next phrase" : finishName}
               <Chevron direction="forward" className="size-4.5" />
             </button>
           </div>
         </div>
       )}
+      {ways.practice}
       <SaidAfterSound
         text={arrived}
         hasSound={card === undefined ? cards.isWaiting : !isSilent}

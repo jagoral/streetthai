@@ -112,6 +112,9 @@ const steps = array(
       "krap",
       "ka",
       "offer",
+      "empty offer",
+      "move the end",
+      "move the end",
       "sleep",
       "exchange",
       "exchange",
@@ -144,6 +147,11 @@ export function act(device: Device, what: string, id: string) {
     ka: () => device.storage.setItem(politeWordKey, "ka*"),
     offer: () =>
       metDays.keepOffer({ day: metDays.today(), lines: [id], passed: [], until: "hello" }),
+    "empty offer": () =>
+      metDays.keepOffer({ day: metDays.today(), lines: [], passed: [], until: "thank-you" }),
+    "move the end": () => {
+      if (metDays.offer()?.until !== id) metDays.moveEnd(id);
+    },
     sleep: () => device.sleep(),
   };
   const { opened, unheard = [] } = places.read();

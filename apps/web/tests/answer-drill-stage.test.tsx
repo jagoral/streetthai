@@ -142,7 +142,7 @@ test("Escape closes, and the exercise opens again at the same answer, silently",
   await expect.element(page.getByText("2 of 6")).toBeVisible();
   await expect.poll(() => audio.started).toHaveLength(2);
   await userEvent.keyboard("{Escape}");
-  await expect.element(page.getByText("Phrases", { exact: true })).toBeVisible();
+  await expect.element(page.getByText("Learn", { exact: true })).toBeVisible();
   routes.router.history.push("/answers");
   await expect.element(page.getByText("2 of 6")).toBeVisible();
   expect(audio.started).toHaveLength(2);
@@ -185,7 +185,7 @@ test("skipping every answer leaves, and the next visit starts a new run", async 
     audio.fail(new ClipPlaybackError("clip"));
     await page.getByRole("button", { name: "Skip" }).click();
   }
-  await expect.element(page.getByText("Phrases", { exact: true })).toBeVisible();
+  await expect.element(page.getByText("Learn", { exact: true })).toBeVisible();
   routes.router.history.push("/answers");
   await expect.element(page.getByText("1 of 3")).toBeVisible();
 });

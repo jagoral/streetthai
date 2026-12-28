@@ -11,6 +11,9 @@ export interface ListScroll {
   follow(name: string): () => void;
 }
 
+/** The name under which Learn keeps its place, for the way back from an exercise. */
+export const learnPlace = "learn";
+
 export function createListScroll(): ListScroll {
   const places = new Map<string, number>();
   let returning: string | undefined;

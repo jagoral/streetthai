@@ -16,6 +16,9 @@ export function lockedWords(topic: TopicSummary): string {
   return `${countWords(topic)} with the Thailand Pass`;
 }
 
+/** What Phrases is for, under its name. */
+export const phrasesPurpose = "Look up a phrase or a word.";
+
 export const seePass = "See the Thailand Pass";
 
 /** The name under which `StageMemory.lastOpen` keeps the open Topic. */

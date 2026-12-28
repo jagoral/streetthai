@@ -24,7 +24,8 @@ export function KnownNote({ next, done, hasSaidLines }: KnownNoteProps) {
   if (id === undefined || shownFor !== id) return undefined;
   return (
     <p className="shrink-0 pt-2 text-ui-sm text-pretty text-muted-foreground sideways:hidden lg:text-ui-md">
-      You have already said the first lines to Bee. Now listen and say them one by one.
+      You have already said the first lines to Bee. Here you learn them one by one. Under Phrases
+      you can look up any phrase or word.
     </p>
   );
 }

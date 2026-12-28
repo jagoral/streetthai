@@ -48,7 +48,7 @@ export interface PlaceStore {
   meet(phrase: OpenedPhrase): void;
   /** Remembers a phrase that stood whole at the end of its Build-up. */
   build(phrase: OpenedPhrase): void;
-  /** Remembers that Start of a Topic leads to this phrase, so that Home goes on there once it is open. */
+  /** Remembers that the Learner began a Topic with this phrase, so that Learn goes on there once it is open. */
   start(phrase: OpenedPhrase): void;
   /** Shows what another part of the app has written into the storage, such as progress from another device. */
   refresh(): void;
@@ -126,6 +126,12 @@ export function createPlaceStore(
       return () => listeners.delete(listener);
     },
   };
+}
+
+/** Makes Learn go on with the Topic of this phrase, from this phrase on. It is not done by that. */
+export function learnNext(places: Pick<PlaceStore, "start" | "open">, phrase: OpenedPhrase): void {
+  places.start(phrase);
+  places.open(phrase);
 }
 
 /** Follows the places. The server and the first render in the browser know none. */

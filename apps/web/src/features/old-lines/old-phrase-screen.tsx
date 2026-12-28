@@ -27,7 +27,7 @@ import { SaveButton, SaveMessage } from "../saved/save-button.tsx";
 import { SavedProvider, useSavedHere, type Saving } from "../saved/use-saved.tsx";
 import { TrailBar } from "../steps/trail-bar.tsx";
 import type { TrailSize } from "../steps/trail.ts";
-import { earlierTitle } from "./names.ts";
+import { earlierTitle, newPhrasesName, skipName } from "./names.ts";
 import {
   MissedKey,
   WhatToDo,
@@ -37,6 +37,8 @@ import {
   useTrail,
 } from "./old-phrase-parts.tsx";
 import type { OldPhrases } from "./use-old-phrases.ts";
+import { openerIn } from "../../lib/focus-return.ts";
+import { LettersHelp } from "../sounds/letters-help.tsx";
 
 export interface OldPhraseScreenProps {
   old: OldPhrases;
@@ -203,7 +205,17 @@ function OpenPhrase(props: OpenPhraseProps) {
             </p>
           }
           also={<WhatToDo isHeard={isHeard} note={whyHigh(card)} className="pt-1 text-ui-md" />}
-          foot={<MissedKey isHeard={isHeard} onMiss={old.miss} />}
+          foot={
+            <div className="flex flex-col items-center">
+              <MissedKey isHeard={isHeard} comesTomorrow={old.comesTomorrow} onMiss={old.miss} />
+              <LettersHelp
+                name={openerIn("earlier", "letters")}
+                syllables={line.syllables}
+                onOpen={old.keep}
+                {...(!isHeard && { className: "invisible" })}
+              />
+            </div>
+          }
         />
       </div>
     </ScreenFrame>
@@ -251,12 +263,13 @@ function Header({ old, voices, after, onEnd, isHeard = false }: HeaderProps) {
       <button
         type="button"
         onClick={onEnd}
+        aria-label={after === newPhrasesName ? skipName : undefined}
         className={cn(
-          "min-h-11 min-w-11 touch-control rounded-full px-2.5 text-right text-ui-md transition-colors duration-120 ease-settle active:bg-muted",
+          "min-h-11 min-w-11 touch-control rounded-full bg-card px-4 text-center text-ui-md font-medium text-card-foreground transition-colors duration-120 ease-settle active:bg-tab-pill",
           old.isLast && "invisible",
         )}
       >
-        {after}
+        {after === newPhrasesName ? "Skip" : after}
       </button>
       <SaveButton save={save} />
     </>

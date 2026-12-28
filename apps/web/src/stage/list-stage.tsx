@@ -43,6 +43,8 @@ export interface ListPaneProps {
   field?: ReactNode;
   /** One quiet line under the title. */
   notice?: ReactNode;
+  /** One sentence under the title that says what the list is for. A very low window has no room for it. */
+  purpose?: string;
   /** The id of the open row. It scrolls into view and takes the focus from a row, the rail or nowhere. */
   openId: string | undefined;
   memory: StageMemory;
@@ -65,6 +67,7 @@ export function ListPane({
   hint,
   field,
   notice,
+  purpose,
   openId,
   memory,
   scroller,
@@ -129,6 +132,11 @@ export function ListPane({
           {hint !== undefined && <span className="ml-2.5">{hint}</span>}
         </div>
       </div>
+      {purpose !== undefined && (
+        <p className="-mt-3 shrink-0 px-3.5 pb-3 text-ui-sm text-pretty text-muted-foreground [@media(max-height:30rem)]:hidden">
+          {purpose}
+        </p>
+      )}
       {field !== undefined && field !== false && (
         <div
           className={cn(

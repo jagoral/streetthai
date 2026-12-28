@@ -67,7 +67,7 @@ test("the whole way through: ten lines, the Learner's own lines, and Talk with B
   expect(title()).toBe("You can introduce yourself in Thai.");
   const text = document.querySelector("main")?.textContent;
   expect(text).toContain(
-    "Say hello to someone today. You will find the introduction again under Phrases, in the Topic “Getting to know people”.",
+    "Say hello to someone today. You will find the introduction again under Phrases, in the Topic “First words”.",
   );
   expect(
     text?.match(/Topic/g),

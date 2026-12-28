@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { mountApp, useAppPage, type AppSetup } from "./app-harness.tsx";
-import { daysAfter, learner } from "./billing-harness.ts";
 import { frozenPacks } from "./frozen-pack.ts";
 import { boxOf, expectReadable, settle } from "./screen-checks.ts";
 import { catalogOf, wordSetPacks } from "./word-set-library.ts";
@@ -21,41 +20,13 @@ beforeEach(async () => {
   await resetZoom();
 });
 
-describe("in the list of Phrases", () => {
-  test("Saved, Words and both listening exercises are one list above the Topics", async () => {
-    await open("/phrases", { saved: ["change-for-thousand"] });
-    await expect.element(link("Saved, 1 phrase")).toBeVisible();
-    const names = [...(inList().element().closest("ul")?.querySelectorAll("a") ?? [])].map((one) =>
-      one.getAttribute("aria-label"),
-    );
-    expect(names).toEqual(["Saved, 1 phrase", "Words. 4 sets, 1 free", freeName, answersName]);
-  });
-
-  test("with a Pass the row does not speak of what is free", async () => {
-    await open("/phrases", {
-      signedInAs: learner,
-      serve: (server) => server.passUntil(daysAfter(30)),
-    });
-    await expect.element(link("Listen to prices. Pick the price you hear").first()).toBeVisible();
-  });
-
-  test("a build without prices does not show it", async () => {
-    await open("/phrases", { content: catalogOf(wordSetPacks) });
-    await expect.element(link("Words. 4 sets, 1 free")).toBeVisible();
-    await expect.element(link(freeName)).not.toBeInTheDocument();
-  });
-
-  test("Up and Down pass it by", async () => {
-    const app = await open("/topics/greetings");
-    await link(/^Greetings and small talk, .*open$/).click();
-    await userEvent.keyboard("{ArrowUp}");
-    expect(app.address()).toBe("/topics/greetings");
-  });
-
-  test("it stands beside the offer of the Thailand Pass too", async () => {
-    await open("/plans?topic=shopping");
-    await expect.element(inList()).toBeVisible();
-  });
+test("Learn has both exercises in one line under the player, and the list of Phrases has neither", async () => {
+  const app = await open("/");
+  await expect.element(link(freeName)).toBeVisible();
+  expect(boxOf(link(answersName).element()).top).toBe(boxOf(link(freeName).element()).top);
+  await app.router.navigate({ to: "/phrases" });
+  await expect.element(link("Words. 4 sets, 1 free")).toBeVisible();
+  await expect.element(link(answersName)).not.toBeInTheDocument();
 });
 
 test("the first sentence after the bare numbers says so beside Play, and nothing moves for it", async () => {
@@ -78,12 +49,12 @@ test("the first sentence after the bare numbers says so beside Play, and nothing
 });
 
 describe.each(["Escape", "the cross"])("%s", (way) => {
-  test("leads back to Phrases, to the row in the list", async () => {
-    const app = await open("/phrases");
-    await inList().click();
+  test("leads back to Learn, to the way there", async () => {
+    const app = await open("/");
+    await link(freeName).click();
     await leave(way);
-    await expect.poll(app.address).toBe("/phrases");
-    await expect.element(inList()).toHaveFocus();
+    await expect.poll(app.address).toBe("/");
+    await expect.element(link(freeName)).toHaveFocus();
   });
 
   test.each(["/topics/shopping", numbers, `${numbers}?from=topic`])(
@@ -101,20 +72,6 @@ describe.each(["Escape", "the cross"])("%s", (way) => {
       expect(Math.abs(stage().scrollTop - place)).toBeLessThan(2);
     },
   );
-});
-
-test("the cross leaves the list where it was, also when the open Topic is far down", async () => {
-  await page.viewport(1280, 300);
-  await open("/topics/shopping");
-  await expect.element(inList()).toBeInTheDocument();
-  const list = inList().element().closest(".overflow-y-auto");
-  if (list === null) throw new Error("the list does not scroll");
-  expect(list.scrollTop).toBeGreaterThan(0);
-  await scrollTo(list, 0);
-  await inList().click();
-  await leave("the cross");
-  await expect.element(inList()).toHaveFocus();
-  expect(inList().element().closest(".overflow-y-auto")?.scrollTop).toBe(0);
 });
 
 test("a click for a new tab does not call the focus back later", async () => {
@@ -164,10 +121,10 @@ test("in the Topic it is one line without a picture between the story and the fi
   expect(line.compareDocumentPosition(scene)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
 });
 
-test("no other Topic and no other set leads to the exercise from the stage", async () => {
+test("no other Topic and no other set leads to the exercise", async () => {
   const app = await open("/topics/greetings");
-  await expect.element(inList()).toBeVisible();
-  expect(link(freeName).elements()).toHaveLength(1);
+  await expect.element(link("Numbers, 14 words")).toBeVisible();
+  await expect.element(link(freeName)).not.toBeInTheDocument();
   await app.router.navigate({ to: "/phrases/words/$id", params: { id: "fruits" } });
   await expect.element(page.getByRole("heading", { name: "Fruit" })).toBeVisible();
   await expect.element(link(freeName)).not.toBeInTheDocument();
@@ -188,7 +145,7 @@ test("after Play all the row at the end of the words is in sight, over the butto
 });
 
 test.each([
-  ["/phrases", 1280, 1],
+  ["/", 1280, 1],
   ["/topics/shopping", 1024, 1.5],
   [numbers, 1024, 1.5],
 ] as const)(
@@ -217,10 +174,6 @@ function link(name: string | RegExp) {
 }
 
 /** The row in the list left of the stage, which comes first. */
-function inList() {
-  return link(freeName).first();
-}
-
 /** The link on the stage. */
 function onStage() {
   return link(freeName).last();

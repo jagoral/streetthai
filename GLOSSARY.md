@@ -59,7 +59,7 @@ The first tab. It holds the **Steps of Today** and leads the **Learner** through
 _Avoid_: Home, dashboard, lesson tab
 
 **Steps of Today**:
-What the **Learner** does on one day, in this order: some phrases from earlier days, the new phrases of one **Scene**, and more phrases from earlier days. They stand under the heading "Today", and the day ends when all are done.
+What the **Learner** does on one day, in this order: some phrases from earlier days, and the new phrases of one **Scene**. They stand under the heading "Today", and the day ends when both are done. More phrases from earlier days are an offer after that.
 _Avoid_: plan, goals, tasks, streak, lesson
 
 **Phrases**:

@@ -10,11 +10,33 @@ export function offerToday(metDays: Pick<MetDaysStore, "offer" | "isToday">): Of
   return offer !== undefined && metDays.isToday(offer.day) ? offer : undefined;
 }
 
+/** Whether the phrase that ends the new part of today was met. What Learn takes up now comes after today. */
+export function isLearnedToday(metDays: Pick<MetDaysStore, "offer" | "isToday" | "read">): boolean {
+  const until = offerToday(metDays)?.until;
+  return until !== undefined && metDays.isToday(metDays.read().get(until)?.last ?? "");
+}
+
+/** Where the Learner is in the program of today: at its first old phrases, at the new ones, or after them. */
+export type DayPart = "repeat" | "learn" | "after";
+
+/** What a Topic that is chosen now comes after. */
+export function dayPart(metDays: Pick<MetDaysStore, "offer" | "isToday" | "read">): DayPart {
+  if (isLearnedToday(metDays)) return "after";
+  const offer = offerToday(metDays);
+  const met = metDays.read();
+  const isLeft = (id: string) =>
+    offer?.passed.includes(id) === false && !metDays.isToday(met.get(id)?.last ?? "");
+  return offer?.lines.slice(0, oldLinesBefore).some(isLeft) === true ? "repeat" : "learn";
+}
+
 /**
  * How many old lines come back on one day, at most. The exchange with the account takes no more than 20 in one offer
  * (`packages/progress/lib/parse/entries.ts`).
  */
 export const oldLinesADay = 18;
+
+/** How many of them the Learner did not remember the last time, at most. */
+export const missedADay = oldLinesADay / 2;
 
 /**
  * The lines that come back today, out of `due`. Up to half of the places go to those that the Learner did not
@@ -70,7 +92,6 @@ function conversationFirst(lines: readonly OldLine[]): readonly OldLine[] {
 }
 
 const longestRest = 16;
-const missedADay = oldLinesADay / 2;
 const missedBefore = 2;
 /** After how many days without a first return a line no longer lets those of a conversation go first. */
 const longestWait = 3;

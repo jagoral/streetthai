@@ -118,13 +118,12 @@ test.each([
   [320, 568],
   [844, 390],
   [667, 375],
-])("at %i x %i Repeat stands above the tab bar, without scrolling", async (width, height) => {
+])("at %i x %i Repeat stands above the tab bar before any scrolling", async (width, height) => {
   await page.viewport(width, height);
   await open("/", freeIds(frozenCatalog), { content: frozenCatalog });
   const repeat = page.getByRole("link", { name: /^Repeat: / });
   await expect.element(repeat).toBeVisible();
   expect(slots("path-stroke")).toBeGreaterThan(3);
-  expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(height);
   const bar = page.getByRole("navigation").element().getBoundingClientRect();
   expect(boxOf(repeat.element()).bottom).toBeLessThanOrEqual(bar.top);
 });
@@ -204,14 +203,14 @@ describe("Home between two Topics", () => {
     ),
   };
 
-  test("says what is finished and what the Learner can say now, and has one way on", async () => {
+  test("says what is finished and what the Learner can say now, and has one way on over the exercise", async () => {
     await open("/", greetings, { content });
     await expect.element(heading(topicDone)).toBeVisible();
     await expect.element(page.getByText(canSay)).toBeVisible();
     await expect.element(page.getByText(/^Learn “The Scene .+”$/)).toBeVisible();
     await expect.element(page.getByText(/^Each line is one phrase/)).toBeVisible();
     const links = page.getByRole("main").getByRole("link").elements();
-    expect(links.map((one) => one.getAttribute("href"))).toEqual(["/phrases/pay-cash"]);
+    expect(links.map((one) => one.getAttribute("href"))).toEqual(["/phrases/pay-cash", "/answers"]);
   });
 
   test("says only what is finished while the Topic has no sentence", async () => {
@@ -228,17 +227,23 @@ describe("Home between two Topics", () => {
     [1024, 768],
     [1280, 660],
     [1280, 800],
-  ])("at %i x %i it fits without scrolling", async (width, height) => {
-    await page.viewport(width, height);
-    await open("/", greetings, { content });
-    await expect.element(heading(topicDone)).toBeVisible();
-    const main = page.getByRole("main").element();
-    await settle(main);
-    expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(height);
-    expect(main.scrollHeight).toBeLessThanOrEqual(main.clientHeight);
-    expectNoHorizontalOverflow(main);
-    expectReadable(main, '[data-slot="tone-syllable-text"], h2, p:not(.sr-only)');
-  });
+  ])(
+    "at %i x %i the way on is in sight before any scrolling, and a desktop holds all of it",
+    async (width, height) => {
+      await page.viewport(width, height);
+      await open("/", greetings, { content });
+      await expect.element(heading(topicDone)).toBeVisible();
+      const main = page.getByRole("main").element();
+      await settle(main);
+      const wayOn = page.getByRole(width < 1024 ? "link" : "button", { name: /^(Start|Play): / });
+      const { bottom } = boxOf(wayOn.element());
+      const bar = boxOf(page.getByRole("navigation").element());
+      expect(bottom).toBeLessThanOrEqual(width < 1024 ? bar.top : height);
+      expect(main.scrollHeight).toBeLessThanOrEqual(main.clientHeight);
+      expectNoHorizontalOverflow(main);
+      expectReadable(main, '[data-slot="tone-syllable-text"], h2, p:not(.sr-only)');
+    },
+  );
 
   test("on a desktop it stays while the first phrase plays, and goes with Next phrase", async () => {
     await page.viewport(1280, 800);
@@ -257,13 +262,13 @@ describe("Home between two Topics", () => {
 });
 
 describe("a finished Topic on a phone", () => {
-  test("says so, keeps its rows quiet and leads on to the next Topic", async () => {
+  test("says so, keeps its rows quiet and leads to Learn, which goes on with the next Topic", async () => {
     const app = await open("/topics/greetings", greetings);
     await expect.element(page.getByText(topicDone)).toBeVisible();
     await expect.element(page.getByText("Finished", { exact: true })).toBeVisible();
-    await link("Next: The Topic first-days").click();
-    await expect.element(page.getByRole("button", { name: "Play your line" })).toBeVisible();
-    expect(app.address()).toBe("/phrases/pay-cash");
+    await link("Go to Learn. Next: The Topic first-days").click();
+    await expect.element(link("Start: I'll pay in cash")).toBeVisible();
+    expect(app.address()).toBe("/");
   });
 
   test("repeats from its first phrase, and neither its ticks nor the way on of Home change", async () => {
@@ -280,8 +285,7 @@ describe("a finished Topic on a phone", () => {
     await page.getByRole("link", { name: /^Done/ }).click();
     await expect.element(page.getByText(topicDone)).toBeVisible();
     expect(link("Open: How much is this? Done before.").elements()).toHaveLength(1);
-    await expect.element(link("Next: The Topic first-days")).toBeVisible();
-    await link("Go to Learn").click();
+    await link("Go to Learn. Next: The Topic first-days").click();
     await expect.element(link("Start: I'll pay in cash")).toBeVisible();
     await expect.element(heading(topicDone)).toBeVisible();
   });
@@ -305,14 +309,10 @@ describe("a finished Topic on a phone", () => {
       }
       const foot = document.querySelector('[data-slot="screen-footer"] a');
       if (foot === null) throw new Error("the Topic has no button");
-      const home = link("Go to Learn");
-      for (const way of [repeat, home]) {
-        await expect
-          .poll(() => boxOf(foot).top - boxOf(way.element()).bottom)
-          .toBeGreaterThanOrEqual(0);
-        expect(boxOf(way.element()).height).toBeGreaterThanOrEqual(44);
-      }
-      expectNoOverlap([repeat.element(), home.element()]);
+      await expect
+        .poll(() => boxOf(foot).top - boxOf(repeat.element()).bottom)
+        .toBeGreaterThanOrEqual(0);
+      expect(boxOf(repeat.element()).height).toBeGreaterThanOrEqual(44);
       expectNoHorizontalOverflow(page.getByRole("main").element());
     },
   );
@@ -352,7 +352,7 @@ describe("a finished Topic on a phone", () => {
 
   test("a Topic with a new phrase says nothing of the kind", async () => {
     await open("/topics/greetings", ["how-much", "takeaway"]);
-    await expect.element(link("Continue: It was really delicious")).toBeVisible();
+    await expect.element(link("Go to Learn. Next: It was really delicious")).toBeVisible();
     expect(page.getByText(topicDone).elements()).toEqual([]);
     expect(page.getByText("Finished", { exact: true }).elements()).toEqual([]);
   });
@@ -418,12 +418,12 @@ describe("on a desktop", () => {
     expect(count.elements()).toEqual([]);
   });
 
-  test("a finished Topic says so and leads on to the next one", async () => {
+  test("a finished Topic says so and leads to Learn", async () => {
     await page.viewport(1280, 800);
     await open("/topics/greetings", greetings);
     await expect.element(link("The Topic greetings, 3 phrases, finished, open")).toBeVisible();
     await expect.poll(() => page.getByText("Finished", { exact: true }).elements()).toHaveLength(2);
-    const next = link("Next: The Topic first-days");
+    const next = link("Go to Learn. Next: The Topic first-days");
     await expect.element(next).toBeVisible();
     expect(boxOf(next.element()).height).toBe(64);
     const key = page.getByText("Enter", { exact: true }).element();
@@ -439,7 +439,7 @@ describe("on a desktop", () => {
     const app = await open("/topics/greetings", greetings);
     const repeat = link("Repeat this Topic: How much is this?");
     await expect.element(repeat).toBeVisible();
-    expectNoOverlap([link("Next: The Topic first-days").element(), repeat.element()]);
+    expectNoOverlap([link("Go to Learn. Next: The Topic first-days").element(), repeat.element()]);
     expect(boxOf(repeat.element()).right).toBeLessThanOrEqual(room.width);
     await repeat.click();
     await expect.element(heading("How much is this?")).toBeVisible();

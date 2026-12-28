@@ -7,6 +7,7 @@ import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
 import { pricesBack } from "../features/price-drill/prices-search.ts";
 import { ByWidth } from "../stage/by-width.tsx";
 import { answersTitle } from "../features/answer-drill/answers-words.ts";
+import { learnPlace } from "../lib/list-scroll.ts";
 import { pageTitle } from "../lib/page-title.ts";
 
 export const Route = createFileRoute("/answers")({
@@ -32,15 +33,12 @@ function AnswersPage() {
       <AskPoliteWord />
       <ByWidth
         phone={
-          <AnswerDrill {...shared} exit={{ link, onLeave: () => listScroll.returnTo("phrases") }} />
-        }
-        desktop={
           <AnswerDrill
             {...shared}
-            exit={{ link, onLeave: (by) => (stage.leftList = { name: "answers", by }) }}
-            onStage
+            exit={{ link, onLeave: () => listScroll.returnTo(learnPlace) }}
           />
         }
+        desktop={<AnswerDrill {...shared} exit={{ link, onLeave() {} }} onStage />}
       />
     </>
   );

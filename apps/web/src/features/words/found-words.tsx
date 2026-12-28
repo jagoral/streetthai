@@ -25,6 +25,7 @@ import { notEverything } from "../food/dish-words.ts";
 import { chosenName } from "../food/taste-choice.ts";
 import { phraseLink } from "../phrases/phrase-link.ts";
 import { warningOf } from "../phrases/phrase-warnings.ts";
+import { pricesDetail, pricesPicture, pricesTitle } from "../price-drill/prices-words.ts";
 import { soundsTitle } from "../sounds/sounds-link.tsx";
 import { TopicPicture } from "../topics/topic-picture.tsx";
 import { countWords } from "../topics/topic-words.ts";
@@ -38,7 +39,13 @@ import { WaitingWordRow, WordRow } from "./word-row.tsx";
 export interface FoundWordsSource {
   readonly content: Pick<
     ContentCatalog,
-    "hasSoundIntro" | "loadWordSet" | "loadLists" | "peekLists" | "phrases" | "topics"
+    | "hasSoundIntro"
+    | "priceCount"
+    | "loadWordSet"
+    | "loadLists"
+    | "peekLists"
+    | "phrases"
+    | "topics"
   >;
   readonly memory: StageMemory;
   readonly focusReturn: FocusReturn;
@@ -71,7 +78,7 @@ export interface FoundWordsProps {
  * first and then the dishes, which are all free. What is locked shows no Thai and leads to the Thailand Pass,
  * and a line under the first part with a lock says so. For "food" or "menu" the page of all dishes goes
  * first, and for "spicy" the same page with that choice made. For "tones" the way to "How to read the sounds"
- * goes first.
+ * goes first, and for "prices" or "numbers" the way to "Listen to prices".
  */
 export function FoundWords({
   found,
@@ -254,6 +261,25 @@ export function FoundWords({
       </ul>
     </FoundPart>
   );
+  const prices = found.leadsToPrices && (
+    <FoundPart heading="Practise listening">
+      <ul className="@container">
+        <SilentRow
+          list={list}
+          way={{ to: "/prices", search: { list } }}
+          name="prices"
+          title={pricesTitle}
+          from={pricesDetail(access)}
+          picture={
+            <TopicPicture topic={pricesPicture} drawing="small" className="size-14 rounded-2xl" />
+          }
+          isLocked={false}
+          focusReturn={focusReturn}
+          hasArrow
+        />
+      </ul>
+    </FoundPart>
+  );
   const sets = found.sets.length > 0 && (
     <FoundPart heading="Sets" note={firstLocked === "sets" ? lockLine : undefined}>
       {children}
@@ -276,6 +302,7 @@ export function FoundWords({
   return (
     <>
       {sounds}
+      {prices}
       {lineFirst && line}
       {byTaste}
       {found.leadsToFood && dishes}

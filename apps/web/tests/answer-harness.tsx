@@ -10,7 +10,7 @@ import { mountPaths } from "./ball-ride-harness.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { frozenPack } from "./frozen-pack.ts";
-import { toPhrases } from "./prices-exit.ts";
+import { toLearn } from "./prices-exit.ts";
 import type { MountedRoutes } from "./router-harness.tsx";
 import { pressButton } from "./screen-checks.ts";
 
@@ -41,7 +41,7 @@ export interface MountAnswersOptions {
   motion?: FakeRideMotion;
 }
 
-/** Opens Listen to answers over a page that stands for Phrases. */
+/** Opens Listen to answers over a page that stands for Learn. */
 export function mountAnswers({
   onStage = false,
   source = { met: cardsOf(askedIds), starters: [] },
@@ -54,7 +54,7 @@ export function mountAnswers({
   const routes = mountPaths({
     initialPath: "/answers",
     routes: [
-      { path: "/phrases", component: () => <p>Phrases</p> },
+      { path: "/", component: () => <p>Learn</p> },
       {
         path: "/answers",
         component: () => (
@@ -63,7 +63,7 @@ export function mountAnswers({
             ownVoice="male"
             random={random}
             audio={audio}
-            exit={toPhrases}
+            exit={toLearn}
             memory={memory}
             missed={missed}
             onStage={onStage}

@@ -431,6 +431,34 @@ test.each([
   },
 );
 
+test.each([390, 1280])(
+  "at %i px “prices” leads to Listen to prices, and Close to the search",
+  async (width) => {
+    await page.viewport(width, 844);
+    const app = await mountApp("/phrases", { content: wholeLibrary });
+    await field().fill("prices");
+    const prices = page.getByRole("link", { name: /^Listen to prices/ });
+    await prices.click();
+    await expect.poll(app.address).toMatch(/^\/prices\?list=/);
+    await page.getByRole("link", { name: "Close" }).click();
+    await expect.element(field()).toHaveValue("prices");
+    await expect.element(prices).toHaveFocus();
+  },
+);
+
+test("on a desktop the Topic of a found phrase does not take the place of the one that was open", async () => {
+  await page.viewport(1280, 800);
+  const app = await mountApp("/topics/first-days", { content: wholeLibrary });
+  const topic = page.getByRole("heading", { level: 2, name: "First days" });
+  await expect.element(topic.first()).toBeVisible();
+  await app.router.navigate({ to: "/phrases" });
+  await field().fill("sawatdee");
+  await page.getByRole("link", { name: /^Hello!, / }).click();
+  await expect.poll(app.address).toMatch(/^\/phrases\/hello/);
+  await app.router.navigate({ to: "/phrases" });
+  await expect.element(topic.first()).toBeVisible();
+});
+
 test("a locked phrase or word opens the Thailand Pass page, and Back and Close give the focus to it", async () => {
   const app = await open({ content: manySetsCatalog });
   await field().fill("mango best");
@@ -565,7 +593,7 @@ test("on a desktop a found phrase plays beside its Topic, and Escape leads back 
   await userEvent.keyboard("{Enter}");
   await expect.poll(address).toBe("/phrases/table-for-two?list=words");
   await expect.poll(() => audio.started).toHaveLength(1);
-  await expect.element(page.getByRole("link", { name: "Back to Words" })).toBeVisible();
+  await expect.element(page.getByRole("link", { name: "Back to your search" })).toBeVisible();
   await userEvent.keyboard("{Escape}");
   await expect.poll(address).toBe("/phrases/words");
   await expect.element(field()).toHaveValue("two of");

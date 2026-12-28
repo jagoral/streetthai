@@ -24,6 +24,7 @@ export function PageLink({ card, focusReturn, onLeave }: PageLinkProps) {
       ref={opener.ref}
       to="/phrases/$id"
       params={{ id: card.id }}
+      state={{ fromLearn: true }}
       aria-label={`${label}: ${card.meaning}`}
       onClick={(event) => {
         if (isPlainClick(event)) onLeave();

@@ -1,6 +1,7 @@
 import { Link, useRouteContext } from "@tanstack/react-router";
 import type { MouseEventHandler, ReactNode, Ref } from "react";
 import { createFocusReturn, useOpener, type Opener } from "../../lib/focus-return.ts";
+import { isPlainClick } from "../../stage/list-stage.tsx";
 import { vowelHelp } from "./vowel-help.ts";
 
 /** What every way in to the Sound Spelling intro is called. */
@@ -25,17 +26,30 @@ export interface SoundsLinkProps {
   label?: string;
   /** Whether the first screen offers a way straight to the vowel letters that English does not have. */
   offersLetters?: boolean;
+  /** Hears a tap that opens the intro here. */
+  onOpen?: (() => void) | undefined;
   className: string;
   children: ReactNode;
 }
 
 /** A way in to the Sound Spelling intro. It shows nothing while a clip of the intro is missing. */
-export function SoundsLink({ name, label, offersLetters, className, children }: SoundsLinkProps) {
+export function SoundsLink({
+  name,
+  label,
+  offersLetters,
+  onOpen,
+  className,
+  children,
+}: SoundsLinkProps) {
   const opener = useSoundsOpener(name);
   return (
     opener && (
       <OpensSounds
         {...opener}
+        onClick={(event) => {
+          opener.onClick(event);
+          if (isPlainClick(event)) onOpen?.();
+        }}
         {...(label === undefined ? {} : { label })}
         {...(offersLetters === undefined ? {} : { offersLetters })}
         className={className}
