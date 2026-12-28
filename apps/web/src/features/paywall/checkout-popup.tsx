@@ -241,13 +241,17 @@ function useStartOfCard(isAgreeing: boolean): StartOfCard {
   return { heading, content };
 }
 
-/** With large text the money would leave no room for the rest of a phone, so it scrolls with it then. */
+/**
+ * With large text the money would leave no room for the rest of a phone, so it scrolls with it then. It is measured before
+ * the first frame, because an observer answers only after it.
+ */
 function useScrollsWhenTall(): ScrollingMoney {
   const [scrolls, setScrolls] = useState(false);
   const box = useCallback((element: HTMLElement | null) => {
     if (element === null) return;
     const measure = () =>
       setScrolls(element.getBoundingClientRect().height > window.innerHeight * MONEY_SHARE);
+    measure();
     const observer = new ResizeObserver(measure);
     observer.observe(element);
     window.addEventListener("resize", measure);
