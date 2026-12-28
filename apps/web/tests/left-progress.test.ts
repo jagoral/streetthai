@@ -1,0 +1,81 @@
+import { newDeviceRecord, nextRequest, receiveAnswer } from "@streetthai/progress";
+import { expect, test } from "vitest";
+import { createSessionStore } from "../src/billing/session-store.ts";
+import { areaKey, createArea, endedKey, ownerKey, removedKey } from "../src/lib/area.ts";
+import { createLeftProgress } from "../src/sync/left-progress.ts";
+import { mapStorage } from "./map-storage.ts";
+import { ProgressServer } from "./progress-server.ts";
+
+const places = "streetthai.places.v2";
+const ann = { learnerId: "id-of-ann", email: "ann@example.com", token: "t" };
+
+const today = "2026-12-27";
+const fresh = newDeviceRecord("now");
+const request = nextRequest(fresh);
+const sent = receiveAnswer(
+  fresh,
+  request.entries,
+  new ProgressServer().answer(request, today),
+  today,
+);
+
+/** A browser whose current area is an empty one, with these other areas and whose they are. */
+function browserWith(
+  areas: Readonly<Record<string, Readonly<Record<string, string>>>>,
+  now = sent,
+) {
+  const all = mapStorage();
+  for (const [prefix, keys] of Object.entries(areas))
+    for (const [name, value] of Object.entries(keys)) all.setItem(prefix + name, value);
+  all.setItem(areaKey, "area-now:");
+  const session = createSessionStore();
+  const openAll = () => all;
+  const { look } = createLeftProgress(
+    {
+      area: createArea(openAll),
+      openAll,
+      inTurn: (work) => work(),
+      newName: () => "new",
+      loadAnew: () => {},
+    },
+    session,
+    { look: async () => ({ kept: now, now }) },
+    async () => ({ kept: now, now }),
+  );
+  return { look, session };
+}
+
+const areas = {
+  "area-ended:": { [ownerKey]: "id-of-ben", [places]: "x", [endedKey]: "be…n@gmail.com" },
+  "area-out:": { [ownerKey]: "id-of-cat", [places]: "x" },
+  "area-removed:": { [ownerKey]: "id-of-dan", [places]: "x", [removedKey]: "1" },
+  "area-empty:": { [ownerKey]: "id-of-eve" },
+  "area-nobody:": { [places]: "x" },
+  "area-ann:": { [ownerKey]: ann.learnerId, [places]: "x" },
+  "area-now:": { [ownerKey]: ann.learnerId, [places]: "x" },
+};
+
+test("whoever is signed in hears of the hidden progress of others, and not of their own", async () => {
+  const { look, session } = browserWith(areas);
+  session.write(ann);
+  expect(await look()).toEqual({
+    isAllSent: true,
+    others: [
+      { id: "area-ended:", hint: "be…n@gmail.com" },
+      { id: "area-out:", hint: undefined },
+    ],
+  });
+});
+
+test("before an exchange not everything is in the account", async () => {
+  const { look, session } = browserWith(areas, fresh);
+  session.write(ann);
+  expect((await look()).isAllSent).toBe(false);
+});
+
+test("while nobody is signed in, what can be removed is not said twice", async () => {
+  const { look } = browserWith(areas);
+  const { isAllSent, others } = await look();
+  expect(isAllSent).toBeUndefined();
+  expect(others.map(({ id }) => id)).toEqual(["area-out:", "area-ann:"]);
+});

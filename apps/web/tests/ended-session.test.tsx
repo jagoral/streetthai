@@ -155,7 +155,7 @@ test.each([
   async (_, size, device) => {
     const { calls } = await open(size, undefined, account);
     expect(question.element().textContent).toContain(
-      `${account} was signed out on this ${device}. This happens after 90 days without contact with our server, or when an account is deleted. Nothing was deleted on this ${device}: the phrases of this account are only hidden.If it is your account, sign in to it, and they come back, unless you deleted it. If you say no, they stay hidden here for their owner. You can still sign in later in Settings.`,
+      `${account} was signed out, because the app was not opened here with a signal for 90 days, or because the account was deleted. Its phrases are still on this ${device}, but hidden.If it is your account, sign in to it, and they come back. Only if you deleted the account, they do not. If you say no, they stay hidden here for their owner. You can still sign in later in Settings.`,
     );
     await expect.element(button("Close")).not.toBeInTheDocument();
     await expect.element(button("Go on without signing in")).not.toBeInTheDocument();
@@ -196,9 +196,13 @@ test.each([
   [
     "some",
     [1280, 800],
-    "You are signed out, but the app could not make sure that everything is in your account. So it keeps your progress here and shows it to nobody. Sign in on this device again when you have a signal, and the app sends the rest. If you delete the data of this website before that, the rest is lost.",
+    "You are signed out, but the app could not make sure that everything is in your account. So it keeps your phrases and your progress here, hidden, and shows them to nobody. Sign in on this device again when you have a signal, and the app sends the rest. If you delete the data of this website before that, the rest is lost.",
   ],
-  ["some", [320, 640], "So it keeps your progress here and shows it to nobody."],
+  [
+    "some",
+    [320, 640],
+    "So it keeps your phrases and your progress here, hidden, and shows them to nobody.",
+  ],
 ] as const)("after a sign-out with %s sent it says so once", async (sent, size, words) => {
   const { calls } = await open(size, undefined, undefined, sent);
   expect(goodbye.element().textContent).toContain(words);

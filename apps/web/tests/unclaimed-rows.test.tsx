@@ -18,7 +18,7 @@ useSettingsPage("streetthai-unclaimed-rows");
 const phone: PageSize = [390, 844];
 const meaningOf = (id: string) => ({ hello: "Hello", bye: "Goodbye" })[id];
 const ids = ["hello", "bye", ...Array.from({ length: 10 }, (_, index) => `phrase-${index}`)];
-const rows = page.getByRole("button", { name: /^Add (?:phrases|progress) from this/ });
+const rows = page.getByRole("button", { name: / without an account/ });
 const question = page.getByRole("dialog", { name: "Are these phrases yours?" });
 
 async function openSettings([width, height]: PageSize, counts: readonly (readonly number[])[]) {
@@ -48,8 +48,9 @@ test.each([
 ] as const)("on %s the row says what is there and opens the question", async (_, size, device) => {
   await openSettings(size, [[12, 3]]);
   await expect
-    .element(row(`Add phrases from this ${device} 12 phrases are not in an account yet`))
+    .element(row("12 phrases without an account If they are yours, add them to your account."))
     .toBeVisible();
+  await expect.element(page.getByRole("region", { name: `Also on this ${device}` })).toBeVisible();
   expectNoHorizontalOverflow(rows.element());
   await rows.click();
   await expect.element(question).toBeVisible();
@@ -112,10 +113,10 @@ test("each progress has its row, and without any there is none", async () => {
     [0, 4],
   ]);
   await expect
-    .element(row("Add phrases from this phone 2 phrases are not in an account yet"))
+    .element(row("2 phrases without an account If they are yours, add them to your account."))
     .toBeVisible();
   await expect
-    .element(row("Add phrases from this phone 4 phrases are not in an account yet"))
+    .element(row("4 phrases without an account If they are yours, add them to your account."))
     .toBeVisible();
 });
 

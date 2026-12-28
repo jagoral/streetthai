@@ -14,6 +14,10 @@ useSettingsPage("streetthai-remove-progress");
 
 const phone: PageSize = [390, 844];
 
+const removeIt = page.getByRole("button", { name: /^Remove it from this/ });
+
+const look = async () => ({ isAllSent: undefined, others: [] });
+
 interface Left {
   readonly hints?: readonly (string | undefined)[];
   readonly isAllSent?: () => Promise<boolean>;
@@ -31,14 +35,15 @@ async function openSettings([width, height]: PageSize, left: Left = {}) {
       isAllSent,
       remove: left.remove ?? (async () => void removals.push(hint ?? "removed")),
     }));
-  await mountSettings({ leftProgress: { toRemove } });
+  await mountSettings({ leftProgress: { toRemove, look } });
   await expect.element(page.getByRole("heading", { name: "Settings", level: 1 })).toBeVisible();
-  return { removals, row: page.getByRole("button", { name: /^Remove progress from this/ }) };
+  return { removals, row: page.getByRole("button", { name: /^Progress of/ }) };
 }
 
 async function ask(size: PageSize, left?: Left) {
   const { removals, row } = await openSettings(size, left);
   await row.click();
+  await removeIt.click();
   const question = page.getByRole("dialog", { name: /^Remove progress from this .*\?$/ });
   await expect.element(question).toBeVisible();
   await settle(question.element());
@@ -86,15 +91,18 @@ test("only the answer removes: not Keep, not Close and not Escape", async () => 
   await question.getByRole("button", { name: "Keep the progress" }).click();
   await expect.element(question).not.toBeInTheDocument();
   await row.click();
+  await removeIt.click();
   await question.getByRole("button", { name: "Close" }).click();
   await expect.element(question).not.toBeInTheDocument();
   await row.click();
+  await removeIt.click();
   await expect.element(question).toBeVisible();
   await userEvent.keyboard("{Escape}");
   await expect.element(question).not.toBeInTheDocument();
   expect(removals).toEqual([]);
 
   await row.click();
+  await removeIt.click();
   await question.getByRole("button", { name: "Remove the progress" }).click();
   await expect.poll(() => removals).toEqual(["removed"]);
 });
@@ -130,12 +138,9 @@ test.each([
 ] as const)("two accounts have a row each on %s, and one goes alone", async (_, size, device) => {
   const { removals, row } = await openSettings(size, { hints: ["a…@gmail.com", "b…@s….com"] });
   await expect.poll(() => row.elements().length).toBe(2);
-  await row
-    .filter({
-      hasText: "The progress of b…@s….com is hidden here. Sign in to that account to see it again.",
-    })
-    .click();
-  const question = page.getByRole("dialog");
+  await row.filter({ hasText: "Progress of b…@s….com" }).click();
+  await removeIt.click();
+  const question = page.getByRole("dialog", { name: /^Remove progress from this .*\?$/ });
   await expect.element(question).toBeVisible();
   expect(question.element().textContent).toContain(
     `The phrases and the progress of the account b…@s….com are removed from this ${device}.`,

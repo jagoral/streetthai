@@ -1,6 +1,6 @@
 import type { NoteLast, SessionStore } from "../billing/session-store.ts";
 import type { LeftProgress, RemovableProgress } from "../features/settings/left-progress.ts";
-import type { UnclaimedOffer } from "../features/settings/unclaimed-rows.tsx";
+import type { UnclaimedOffer } from "../features/settings/unclaimed-row.tsx";
 import { endedKey, leaveToOwner } from "../lib/area.ts";
 import { endAndHide, endedAreas, followEnd, hiddenAccount, startEmpty } from "../lib/ended-area.ts";
 import { showsLeftProgress, type SharedBrowser } from "../lib/area-owners.ts";
@@ -156,6 +156,7 @@ export function createLazySync(
     loadAnew,
     left: {
       toRemove,
+      look: async () => (await sync()).left.look(),
       leave: async () => (await sync()).left.leave(),
       hidden,
       startEmpty: () => startEmpty(browser.openAll()),

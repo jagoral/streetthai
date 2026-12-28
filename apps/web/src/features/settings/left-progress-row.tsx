@@ -1,22 +1,29 @@
 import { useRef, useState } from "react";
 import { PaymentOpenError } from "../../lib/payment-hold.ts";
-import { cn } from "../../lib/utils.ts";
-import { answerClassName, hintClassName, QuestionSheet } from "../account/question-sheet.tsx";
+import {
+  answerClassName,
+  hintClassName,
+  otherAnswerClassName,
+  QuestionSheet,
+} from "../account/question-sheet.tsx";
 import type { RemovableProgress } from "./left-progress.ts";
 import { SettingsRowContent, settingsRowClassName } from "./settings-row.tsx";
 
-export interface RemoveProgressRowProps {
+export interface LeftProgressRowProps {
   readonly leftProgress: RemovableProgress;
   readonly device: "phone" | "device";
-  readonly className?: string;
+  /** Leads to the sign-in, and answers what gets the focus there. A sheet takes it itself. */
+  readonly onSignIn: () => HTMLElement | null;
 }
 
 /**
- * Offers to remove the progress that a signed-out account left here, and asks first. It says that progress is lost
- * for good when some of it has not reached the account, or when this device cannot tell.
+ * The progress of an account whose session has ended. A tap says how it comes back, and only then offers to remove it. Before
+ * that it asks once more, and says that progress is lost for good when some of it has not reached the account, or when
+ * this device cannot tell.
  */
-export function RemoveProgressRow({ leftProgress, device, className }: RemoveProgressRowProps) {
+export function LeftProgressRow({ leftProgress, device, onSignIn }: LeftProgressRowProps) {
   const row = useRef<HTMLButtonElement>(null);
+  const next = useRef<HTMLElement | null>(null);
   const { hint } = leftProgress;
   const [step, setStep] = useState<Step>("closed");
   const [sent, setSent] = useState<Sent>("unknown");
@@ -43,16 +50,53 @@ export function RemoveProgressRow({ leftProgress, device, className }: RemovePro
       <button
         ref={row}
         type="button"
-        onClick={() => void ask()}
-        className={cn(settingsRowClassName, className)}
+        onClick={() => {
+          next.current = row.current;
+          setStep("choosing");
+        }}
+        className={settingsRowClassName}
       >
         <SettingsRowContent
-          title={`Remove progress from this ${device}`}
-          detail={`The progress of ${hint ?? "the account that was signed out"} is hidden here. Sign in to that account to see it again.`}
+          title={progressOf(hint)}
+          detail={
+            hint === undefined
+              ? `Still on this ${device}, although the account was signed out.`
+              : "Hidden. It comes back when its owner signs in."
+          }
         />
       </button>
       <QuestionSheet
-        open={step !== "closed" && step !== "looking"}
+        open={step === "choosing" || step === "looking"}
+        onClose={() => setStep("closed")}
+        title={progressOf(hint)}
+        text={
+          hint === undefined
+            ? `This account was signed out, and its progress is still on this ${device}. If it is your account, sign in to it.`
+            : `This progress is hidden on this ${device}, and the app shows it to nobody. If it is your account, sign in to it, and the progress comes back.`
+        }
+        finalFocus={next}
+      >
+        <button
+          type="button"
+          onClick={() => {
+            next.current = onSignIn();
+            setStep("closed");
+          }}
+          className={answerClassName}
+        >
+          Sign in
+        </button>
+        <button
+          type="button"
+          onClick={() => void ask()}
+          aria-busy={step === "looking"}
+          className={otherAnswerClassName}
+        >
+          {`Remove it from this ${device}`}
+        </button>
+      </QuestionSheet>
+      <QuestionSheet
+        open={step !== "closed" && step !== "choosing" && step !== "looking"}
         onClose={() => setStep("closed")}
         title={`Remove progress from this ${device}?`}
         text={
@@ -102,7 +146,12 @@ export function RemoveProgressRow({ leftProgress, device, className }: RemovePro
   );
 }
 
-type Step = "closed" | "looking" | "asking" | "removing" | "failed" | "paying";
+/** What a row and its window call it. */
+export function progressOf(hint: string | undefined): string {
+  return hint === undefined ? "Progress of another account" : `Progress of ${hint}`;
+}
+
+type Step = "closed" | "choosing" | "looking" | "asking" | "removing" | "failed" | "paying";
 type Sent = "all" | "some" | "unknown";
 
 const allComesBack = "All of it is also in the account and comes back when you sign in again.";

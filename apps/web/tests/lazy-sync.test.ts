@@ -26,7 +26,12 @@ function open(change: Partial<Sync> = {}, sleep: (ms: number) => Promise<void> =
     noteLast: say("note last"),
     findUnclaimed: async () => question,
     findAllUnclaimed: async () => [question],
-    left: { isAllSent: async () => true, remove: say("remove"), leave: say("leave") },
+    left: {
+      isAllSent: async () => true,
+      remove: say("remove"),
+      leave: say("leave"),
+      look: async () => ({ isAllSent: true, others: [] }),
+    },
     ...change,
   };
   const session = createSessionStore();

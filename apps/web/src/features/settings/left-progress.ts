@@ -15,7 +15,25 @@ export interface RemovableOffer {
   readonly toRemove: () => readonly RemovableProgress[];
 }
 
+/** Progress of an account that its owner has left here, unseen. */
+export interface HiddenProgress {
+  readonly id: string;
+  /** `undefined` after a sign-out, because the app then keeps nothing of the address. */
+  readonly hint: string | undefined;
+}
+
+export interface ProgressHere {
+  /** Whether the account of whoever is signed in holds everything. `undefined` when nobody is, or nobody can tell. */
+  readonly isAllSent: boolean | undefined;
+  /** Hidden progress of others, without what `toRemove` has. */
+  readonly others: readonly HiddenProgress[];
+}
+
+/** What Settings shows of it. */
+export type SettingsProgress = Pick<LeftProgress, "toRemove" | "look">;
+
 export interface LeftProgress extends RemovableOffer {
+  readonly look: () => Promise<ProgressHere>;
   /** Keeps it for its owner, unseen, and loads the app anew, empty. */
   readonly leave: () => Promise<void>;
   /** A hint of the account whose phrases the app has just hidden, until somebody has answered or signed in. */

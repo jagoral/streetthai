@@ -16,8 +16,8 @@ import {
 } from "../account/sign-in-parts.tsx";
 import type { SignIn } from "../account/use-sign-in.ts";
 import { useSignOut } from "./account-screen.tsx";
-import type { RemovableOffer } from "./left-progress.ts";
-import type { UnclaimedOffer } from "./unclaimed-rows.tsx";
+import type { SettingsProgress } from "./left-progress.ts";
+import type { UnclaimedOffer } from "./unclaimed-row.tsx";
 import { SettingsDesktop, type SettingsListProps } from "./settings-desktop.tsx";
 import {
   ExternalCard,
@@ -28,11 +28,12 @@ import {
   settingsLabelClassName,
   settingsTextClassName,
 } from "./settings-stage.tsx";
+import { signedInDetail, useProgressHere } from "./use-progress-here.ts";
 
 export interface AccountStageProps extends SettingsListProps {
   /** Signing in, on the same place while nobody is signed in. Without it the page goes to Settings. */
   signIn?: SignIn;
-  leftProgress?: RemovableOffer | undefined;
+  leftProgress?: SettingsProgress | undefined;
   unclaimed?: UnclaimedOffer | undefined;
   /** Whether this device cannot read the saved phrases, so that nothing reaches the account. */
   cannotReadSaved?: boolean;
@@ -67,6 +68,8 @@ function Account({
   const session = useLearnerSession(billingApi.session);
   const leaving = useSignOut(billingApi, db, clock);
   const title = useRef<HTMLHeadingElement>(null);
+  const emailField = useRef<HTMLInputElement>(null);
+  const here = useProgressHere(leftProgress, session?.token);
   const isSignedIn = session !== null;
   const wasSignedIn = useRef(isSignedIn);
 
@@ -80,61 +83,62 @@ function Account({
     if (document.activeElement === document.body) title.current?.focus({ preventScroll: true });
   }, [isSignedIn]);
 
+  const alsoHere = (
+    <Suspense fallback={null}>
+      <AlsoHere
+        key={session?.token}
+        isSignedIn={isSignedIn}
+        left={leftProgress}
+        unclaimed={unclaimed}
+        others={here.others}
+        device="device"
+        onSignIn={() => emailField.current}
+        className="mt-6 -ml-3 max-w-190"
+      />
+    </Suspense>
+  );
   if (session !== null) {
     return (
-      <SignedIn title={title} session={session} leaving={leaving} cannotReadSaved={cannotReadSaved}>
-        {unclaimed !== undefined && (
-          <Suspense fallback={null}>
-            <UnclaimedRows offer={unclaimed} device="device" className="mt-6 -ml-3 max-w-190" />
-          </Suspense>
-        )}
+      <SignedIn
+        title={title}
+        session={session}
+        detail={signedInDetail(here)}
+        leaving={leaving}
+        cannotReadSaved={cannotReadSaved}
+      >
+        {alsoHere}
       </SignedIn>
     );
   }
   if (leaving.isLoadingAnew) return null;
   if (signIn === undefined) return <Navigate to="/settings" replace />;
-  const toRemove = leftProgress?.toRemove() ?? [];
   return (
     <>
-      <SigningIn title={title} signIn={signIn} />
-      {toRemove.length > 0 && (
-        <div className="mt-9 -ml-3 max-w-190">
-          <Suspense fallback={null}>
-            {toRemove.map((one) => (
-              <RemoveProgressRow key={one.id} leftProgress={one} device="device" />
-            ))}
-          </Suspense>
-        </div>
-      )}
+      <SigningIn title={title} email={emailField} signIn={signIn} />
+      {alsoHere}
     </>
   );
 }
 
-const RemoveProgressRow = lazy(async () => ({
-  default: (await import("./remove-progress.tsx")).RemoveProgressRow,
-}));
-
-const UnclaimedRows = lazy(async () => ({
-  default: (await import("./unclaimed-rows.tsx")).UnclaimedRows,
-}));
+const AlsoHere = lazy(async () => ({ default: (await import("./also-here.tsx")).AlsoHere }));
 
 interface SignedInProps {
   title: RefObject<HTMLHeadingElement | null>;
   session: LearnerSession;
+  /** Whether everything of theirs is in the account. */
+  detail: string;
   leaving: ReturnType<typeof useSignOut>;
   cannotReadSaved: boolean;
   /** Stands before the rights, where it is seen without a scroll. */
   children: ReactNode;
 }
 
-function SignedIn({ title, session, leaving, cannotReadSaved, children }: SignedInProps) {
+function SignedIn({ title, session, detail, leaving, cannotReadSaved, children }: SignedInProps) {
   const signOutNoteId = useId();
   return (
     <>
       <SettingsTitle title={title}>{session.email}</SettingsTitle>
-      <p className={cn(settingsTextClassName, "pt-1.5 text-muted-foreground")}>
-        Signed in with email
-      </p>
+      <p className={cn(settingsTextClassName, "pt-1.5 text-muted-foreground")}>{detail}</p>
       <p className={cn(settingsTextClassName, "pt-5 snug:pt-6 roomy:pt-7 grand:pt-8")}>
         {cannotReadSaved ? accountCopy.device.cannotRead : accountCopy.device.keeps}
       </p>
@@ -193,12 +197,12 @@ function SignedIn({ title, session, leaving, cannotReadSaved, children }: Signed
 
 interface SigningInProps {
   title: RefObject<HTMLHeadingElement | null>;
+  email: RefObject<HTMLInputElement | null>;
   signIn: SignIn;
 }
 
 /** The email on the stage. The code is asked for in a dialog over it. */
-function SigningIn({ title, signIn }: SigningInProps) {
-  const email = useRef<HTMLInputElement>(null);
+function SigningIn({ title, email, signIn }: SigningInProps) {
   const errorId = useId();
   const { title: heading, description } = desktopSignInCopy.settings;
 

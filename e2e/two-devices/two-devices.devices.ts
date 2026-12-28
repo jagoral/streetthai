@@ -159,7 +159,7 @@ test("a sign-out without a signal keeps what was not sent, and sends it after th
   await phone.tapSave(true);
   await phone.page.goto("/settings/account");
   await phone.page.getByRole("button", { name: "Sign out" }).click();
-  await expect(phone.goodbye).toContainText("keeps your progress here and shows it to nobody");
+  await expect(phone.goodbye).toContainText("hidden, and shows them to nobody");
   await phone.goodbye.getByRole("button", { name: "Go on" }).click();
   await phone.expectEmptyStart();
   await phone.page.unroute(isApi);

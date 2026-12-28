@@ -60,7 +60,7 @@ test.each([
       );
     const words = document.body.textContent;
     expect(words).toContain(
-      `After the deletion, choose “Remove progress from this ${device}” in Settings there, or delete the website data of StreetThai in the browser. We answer within one month.`,
+      `After the deletion, remove it in Settings there, under “Also on this ${device}”, or delete the website data of StreetThai in the browser. We answer within one month.`,
     );
     for (const start of [/^After you sign out/, /^When we delete your account/]) {
       expectNoHorizontalOverflow(page.getByText(start).element());

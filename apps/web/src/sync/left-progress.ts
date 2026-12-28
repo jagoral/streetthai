@@ -1,6 +1,8 @@
 import { isConfirmed } from "@streetthai/progress";
+import { placesKey } from "../features/topics/places.ts";
+import type { ProgressHere } from "../features/settings/left-progress.ts";
 import type { SessionStore } from "../billing/session-store.ts";
-import { removedKey } from "../lib/area.ts";
+import { areaKey, endedKey, keysOf, ownerKey, removedKey, type AreaStorage } from "../lib/area.ts";
 import { leaveEndedArea, removeLeftProgress, type SharedBrowser } from "../lib/area-owners.ts";
 import { endedAreas } from "../lib/ended-area.ts";
 import type { AreaRecord, LookedAt } from "./area-record.ts";
@@ -12,6 +14,7 @@ export interface LeftAreas {
   /** Removes the progress in this area and in no other one, and loads the app anew. */
   remove(prefix: string): Promise<void>;
   leave(): Promise<void>;
+  look(): Promise<ProgressHere>;
 }
 
 export function createLeftProgress(
@@ -22,6 +25,23 @@ export function createLeftProgress(
 ): LeftAreas {
   const { area, openAll, inTurn, loadAnew } = browser;
   return {
+    async look() {
+      const all = openAll();
+      const signedIn = session.read();
+      const known = signedIn === null ? endedAreas(all) : [];
+      return {
+        isAllSent:
+          signedIn === null
+            ? undefined
+            : await record.look().then(
+                ({ now }) => isConfirmed(now),
+                () => undefined,
+              ),
+        others: areasOfOthers(all, signedIn?.learnerId)
+          .filter((prefix) => !known.includes(prefix))
+          .map((id) => ({ id, hint: all.getItem(id + endedKey) ?? undefined })),
+      };
+    },
     async isAllSent(prefix) {
       const { now } = await (prefix === area.prefix() ? record.look() : lookInto(prefix));
       return isConfirmed(now);
@@ -42,4 +62,15 @@ export function createLeftProgress(
       loadAnew(isLeft ? "/" : undefined);
     },
   };
+}
+
+/** The areas of accounts in which a phrase was opened and that nobody sees now, without that of the person who is signed in. */
+function areasOfOthers(all: AreaStorage, learnerId: string | undefined): readonly string[] {
+  return keysOf(all)
+    .filter((key) => key.endsWith(ownerKey))
+    .map((key) => key.slice(0, -ownerKey.length))
+    .filter((prefix) => (all.getItem(areaKey) ?? "") !== prefix)
+    .filter((prefix) => all.getItem(prefix + ownerKey) !== learnerId)
+    .filter((prefix) => all.getItem(prefix + removedKey) === null)
+    .filter((prefix) => all.getItem(prefix + placesKey) !== null);
 }

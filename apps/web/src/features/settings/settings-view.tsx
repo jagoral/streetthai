@@ -14,8 +14,9 @@ import { signInRowDetail } from "../account/sign-in-copy.ts";
 import { SignInSteps } from "../account/sign-in-sheet.tsx";
 import type { SignIn } from "../account/use-sign-in.ts";
 import { useLearner } from "../learner/use-learner-voice.ts";
-import type { RemovableOffer } from "./left-progress.ts";
-import type { UnclaimedOffer } from "./unclaimed-rows.tsx";
+import type { SettingsProgress } from "./left-progress.ts";
+import type { UnclaimedOffer } from "./unclaimed-row.tsx";
+import { signedInDetail, useProgressHere } from "./use-progress-here.ts";
 import { PoliteWordRow } from "./polite-word-sheet.tsx";
 import { accessRow } from "./access-row.ts";
 import { ThemeChoice } from "./theme-choice.tsx";
@@ -33,7 +34,7 @@ export interface SettingsViewProps {
   readonly signIn: SignIn;
   readonly isSignInOpen: boolean;
   readonly onSignInOpenChange: (open: boolean) => void;
-  readonly leftProgress?: RemovableOffer | undefined;
+  readonly leftProgress?: SettingsProgress | undefined;
   readonly unclaimed?: UnclaimedOffer | undefined;
 }
 
@@ -70,6 +71,7 @@ function SettingsRows({
   const access = useOfflineEntitlement(db, clock);
   const { voice } = useLearner(connection);
   const signInRow = useRef<HTMLButtonElement>(null);
+  const here = useProgressHere(leftProgress, session?.token);
 
   useEffect(() => {
     void refreshEntitlementFromServer(billingApi, db, clock);
@@ -94,25 +96,27 @@ function SettingsRows({
               focusReturn={focusReturn}
               name="account"
               title={session.email}
-              detail="Signed in with email"
+              detail={signedInDetail(here)}
             />
           )}
         </li>
-        {session === null &&
-          leftProgress?.toRemove().map((one) => (
-            <li key={one.id}>
-              <Suspense fallback={<div className="min-h-14" />}>
-                <RemoveProgressRow leftProgress={one} device="phone" />
-              </Suspense>
-            </li>
-          ))}
-        {session !== null && unclaimed !== undefined && (
-          <li>
-            <Suspense fallback={null}>
-              <UnclaimedRows offer={unclaimed} device="phone" />
-            </Suspense>
-          </li>
-        )}
+        <li>
+          <Suspense fallback={null}>
+            <AlsoHere
+              key={session?.token}
+              isSignedIn={session !== null}
+              left={leftProgress}
+              unclaimed={unclaimed}
+              others={here.others}
+              device="phone"
+              onSignIn={() => {
+                onSignInOpenChange(true);
+                return null;
+              }}
+              className="pt-3.5 pb-2.5"
+            />
+          </Suspense>
+        </li>
         <li>
           <SettingsLinkRow
             focusReturn={focusReturn}
@@ -156,10 +160,4 @@ function SettingsRows({
   );
 }
 
-const UnclaimedRows = lazy(async () => ({
-  default: (await import("./unclaimed-rows.tsx")).UnclaimedRows,
-}));
-
-const RemoveProgressRow = lazy(async () => ({
-  default: (await import("./remove-progress.tsx")).RemoveProgressRow,
-}));
+const AlsoHere = lazy(async () => ({ default: (await import("./also-here.tsx")).AlsoHere }));
