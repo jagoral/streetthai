@@ -199,7 +199,7 @@ function CodeStep({ signIn }: CodeStepProps) {
           6-digit code
         </label>
         <CodeField id={codeId} errorId={errorId} signIn={signIn} />
-        <SignInMessage id={errorId} signIn={signIn} />
+        <SignInMessage id={errorId} signIn={signIn} className="py-3" />
         <button
           type="submit"
           disabled={busy || signIn.code.length < codeLength}
