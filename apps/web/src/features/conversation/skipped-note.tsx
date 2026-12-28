@@ -31,4 +31,4 @@ export function SkippedNote({ nextId }: SkippedNoteProps) {
   );
 }
 
-const skippedText = `You find the first conversation in the Topic “${conversationTopicTitle}”.`;
+const skippedText = `You find the introduction under Phrases, in the Topic “${conversationTopicTitle}”.`;

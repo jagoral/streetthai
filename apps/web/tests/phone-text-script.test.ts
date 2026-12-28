@@ -26,7 +26,7 @@ test("a browser that is not Safari on iOS, or does not know the font, keeps its 
   expect(ranOn({ fonts: [17], knowsFont: false }).scales).toEqual([]);
 });
 
-/** A size in px would stay small on a phone with larger text. Only the large sample on the landing page may. */
+/** A size in px would stay small on a phone with larger text. The large samples before Home follow the height of the window instead. */
 test("no text of the app has a size or a line height in px", () => {
   const source = new URL("../src", import.meta.url).pathname;
   const inPx = readdirSync(source, { recursive: true, encoding: "utf8" })
@@ -38,9 +38,7 @@ test("no text of the app has a size or a line height in px", () => {
         ),
       ].map(([size]) => `${file} ${size}`),
     );
-  expect(inPx).toEqual(
-    [43, 54, 66].map((size) => `features/landing/landing-page.tsx text-[${size}px]`),
-  );
+  expect(inPx).toEqual([]);
 });
 
 interface FakePhone {

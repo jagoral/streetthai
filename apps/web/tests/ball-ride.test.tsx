@@ -520,13 +520,11 @@ describe("the ball never crosses a word and the words never move", () => {
   test.each([1, 1.5, 2])("at zoom %s, on every way from tone to tone", async (zoom) => {
     await zoomText(zoom);
     const shown = new Set<string>();
+    const { audio, motion, change } = await mountCard(shortCard());
     for (const card of longestFirst) {
-      const { audio, motion, line, unmount } = await mountCard(card);
+      const line = change(card);
       const ways = waysOfBall(line);
-      if (ways.every((way) => shown.has(way))) {
-        unmount();
-        continue;
-      }
+      if (ways.every((way) => shown.has(way))) continue;
       for (const way of ways) shown.add(way);
       window.scrollTo(0, document.documentElement.scrollHeight);
       playButton().click();
@@ -568,7 +566,8 @@ describe("the ball never crosses a word and the words never move", () => {
       }
       expect(covered).toEqual([]);
       expect(wordOffsets()).toEqual(layout);
-      unmount();
+      motion.advance(flight);
+      await expectPhase("home");
     }
   });
 });

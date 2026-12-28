@@ -73,6 +73,11 @@ export function stopsAtGap(key: StepKey, { country }: Pick<Choices, "country">):
   return key === "own-country" && country === "another";
 }
 
+/** Whether the word of the Learner stays in the gap while the recording says its example, or nothing, there. */
+export function keepsOwnWord(key: StepKey, choices: Pick<Choices, "country" | "name">): boolean {
+  return stopsAtGap(key, choices) || (key === "own-name" && choices.name !== "");
+}
+
 /** The line behind a key. The neighbour has the other voice than the Learner. */
 export function stepOf(
   conversation: FirstConversation,

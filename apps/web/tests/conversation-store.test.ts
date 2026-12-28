@@ -153,10 +153,10 @@ test("the button back names the conversation, and in the talk from memory the li
     label({ part: "learn", key: "own-work" }, "none"),
     label({ part: "talk", key: "own-work" }, "none"),
   ]).toEqual([
-    "Go on with your first conversation",
+    "Go on with the introduction",
     "Go on with Bee, line 3",
     "Go on to your lines",
-    "Go on with your first conversation",
+    "Go on with the introduction",
     "Go on with Bee",
   ]);
 });

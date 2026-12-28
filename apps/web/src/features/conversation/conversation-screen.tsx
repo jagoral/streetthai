@@ -27,6 +27,7 @@ import {
   gapHint,
   gapWord,
   ownWord,
+  headerCopy,
   hiddenLine,
   hintsOf,
   noteId,
@@ -46,7 +47,7 @@ import {
   isSlowed,
   type ConversationRun,
 } from "./conversation-run.ts";
-import { stopsAtGap, talkParts } from "./conversation-steps.ts";
+import { keepsOwnWord, talkParts } from "./conversation-steps.ts";
 import { fitConversationLine } from "./line-fit.ts";
 import { OwnWordButtons, OwnWordField } from "./own-word-field.tsx";
 import { writtenCountry } from "./written-country.ts";
@@ -73,6 +74,8 @@ export interface ConversationScreenProps {
   isGreeted?: boolean;
   /** Whether Back leaves from the page with the lines, because a row opened that page. */
   leavesFromLines?: boolean;
+  /** Whether somebody new goes through it before anything else in the app. */
+  isIntroduction?: boolean;
   /** Changes when the browser itself has gone to `firstPlace`. */
   visit?: string;
   /** Whether the app knows which line the address asks for. The page from the server does not. */
@@ -106,6 +109,7 @@ export function ConversationScreen({
   firstChoices = noChoices,
   isGreeted = false,
   leavesFromLines = false,
+  isIntroduction = false,
   visit = "",
   isSettled = true,
   isWide = false,
@@ -164,7 +168,7 @@ export function ConversationScreen({
         ? own.map((one, row) =>
             fitConversationLine(
               one,
-              { choices, isOpen: row !== saidRow || stopsAtGap(one.key, choices) },
+              { choices, isOpen: row !== saidRow || keepsOwnWord(one.key, choices) },
               look.ownLine,
               ruler,
             ),
@@ -239,6 +243,12 @@ export function ConversationScreen({
 
   const status = saying === undefined ? statusNow({ run, step, voice }) : "";
   const tune = place.part === "learn" && place.key === "hello" ? "hello" : undefined;
+  const header =
+    "key" in place
+      ? headerCopy(place.part, { line: openAt + 1, lines: all.length, isIntroduction })
+      : undefined;
+  const onward = openAt + 1 < all.length ? "Next line" : "Next";
+  const playerNames = { ...names, next: names.next.replace("Next", onward) };
   const placeName = "key" in place ? `${place.part}-${place.key}` : place.part;
 
   const isHelpOver = !isWide && look.isLow && hidesWords(run);
@@ -278,8 +288,8 @@ export function ConversationScreen({
       >
         <header
           className={cn(
-            "grid shrink-0 grid-cols-[1fr_auto_1fr] items-center",
-            "-mx-3",
+            "-mx-3 shrink-0 items-center",
+            isWide ? "grid grid-cols-[1fr_auto_1fr]" : "flex flex-wrap justify-between",
             isWide ? (look.isLow ? "min-h-16" : "min-h-22") : "min-h-13",
           )}
         >
@@ -292,19 +302,42 @@ export function ConversationScreen({
           >
             <Chevron direction="back" className="size-5.5" />
           </button>
-          {step === undefined || look.trail === undefined ? (
+          {header === undefined ? (
             <span />
           ) : (
-            <Trail run={run} all={all} at={openAt} size={look.trail} isSettled={isSettled} />
+            <div
+              className={cn(
+                "relative z-2 flex flex-col items-center",
+                look.hasNameBelow && "order-last basis-full pb-2",
+              )}
+            >
+              {look.trail !== undefined && (
+                <Trail
+                  label={header.place}
+                  run={run}
+                  all={all}
+                  at={openAt}
+                  size={look.trail}
+                  isSettled={isSettled}
+                />
+              )}
+              <p
+                aria-hidden={look.trail !== undefined}
+                data-slot="conversation-place"
+                className="text-center text-ui-sm text-muted-foreground"
+              >
+                {header.place}
+              </p>
+            </div>
           )}
-          {step !== undefined && (
+          {header !== undefined && (
             <button
               type="button"
               aria-keyshortcuts={isWide ? "Escape" : undefined}
               onClick={onSkip}
-              className="relative z-2 flex min-h-11 touch-control items-center gap-3 justify-self-end px-3 text-ui-md text-muted-foreground transition-colors duration-120 hover:text-foreground max-lg:active:opacity-60"
+              className="relative z-2 flex min-h-11 touch-control items-center gap-3 justify-self-end px-3 text-right text-ui-md text-muted-foreground transition-colors duration-120 hover:text-foreground max-lg:active:opacity-60 max-[23.75rem]:w-min"
             >
-              Skip
+              {header.wayOut}
               {isWide && <KeyHint>Esc</KeyHint>}
             </button>
           )}
@@ -442,7 +475,6 @@ export function ConversationScreen({
                   isWide && look.isLow ? "flex flex-wrap items-baseline gap-x-6" : "contents"
                 }
               >
-                {!isWide && !run.isOpen && letterHelp}
                 {!isHelpOver && note}
                 {!isHelpOver && showWords}
                 {step.words.some(({ isGap }) => isGap) &&
@@ -457,7 +489,7 @@ export function ConversationScreen({
                       {ownWordOf.written === "" ? "Write" : "Change"} {gapHint(step.key)}
                     </TextButton>
                   )}
-                {!isWide && run.isOpen && letterHelp}
+                {!isWide && letterHelp}
               </div>
             </section>
             <span className="min-h-3 flex-1" />
@@ -495,7 +527,8 @@ export function ConversationScreen({
                 {isWide ? (
                   <StepStagePlayer
                     buttons={buttons}
-                    names={names}
+                    names={playerNames}
+                    onward={onward}
                     ride={{ ballIsOut: false, home: main }}
                     onMain={talk.pressMain}
                     onNext={talk.pressNext}
@@ -507,7 +540,8 @@ export function ConversationScreen({
                   <div>
                     <StepPlayer
                       buttons={buttons}
-                      names={names}
+                      names={playerNames}
+                      onward={onward}
                       ride={{ ballIsOut: false, home: main }}
                       onMain={talk.pressMain}
                       onNext={talk.pressNext}
@@ -598,12 +632,13 @@ function goalOf({ run, step, fitted, own, ownFits }: GoalOptions): BallGoal | un
 }
 
 interface TrailProps extends Pick<ReturnType<typeof useConversation>, "run" | "all"> {
+  label: string;
   at: number;
   size: TrailSize;
   isSettled: boolean;
 }
 
-function Trail({ run, all, at, size, isSettled }: TrailProps) {
+function Trail({ label, run, all, at, size, isSettled }: TrailProps) {
   const steps = useMemo(
     () =>
       all.map(({ words, card }, index) => ({
@@ -614,13 +649,13 @@ function Trail({ run, all, at, size, isSettled }: TrailProps) {
   );
   return (
     <TrailBar
-      label={`Line ${at + 1} of ${all.length}`}
+      label={label}
       steps={steps}
       size={size}
       step={at}
       isHeard={run.isHeard}
       isSettled={isSettled}
-      className="relative z-2 shrink-0"
+      className="relative h-6 shrink-0"
     />
   );
 }
@@ -709,7 +744,14 @@ function LetterHelpText({ help, name, isWide, isOwn }: LetterHelpTextProps) {
       >
         {help.letter}
       </span>
-      <span>{help.text}</span>
+      <span>
+        {help.text}
+        {help.other !== undefined && (
+          <span className="block pt-1">
+            <span className="font-sound font-semibold">{help.other.letter}</span> {help.other.text}
+          </span>
+        )}
+      </span>
     </p>
   );
 }

@@ -283,22 +283,28 @@ test.each(screens)("on $name Enter sounds on every control that plays Thai", asy
   const { sounds } = watch();
   const wrong: string[] = [];
   let playing = 0;
-  for (let index = 0, total = 1; index < total; index += 1) {
-    const { audio, unmount } = mountOne(screen);
-    await expect.poll(() => controls().length).toBeGreaterThan(0);
-    total = controls().length;
-    const control = controls()[index];
+  let visit = await openNew(screen);
+  const { length: count } = controls();
+  for (let index = 0; index < count; index += 1) {
+    const before = controls();
+    const control = before[index];
     if (control === undefined) throw new Error(`${screen.name} lost a control`);
     sounds.heard.length = 0;
     const name = control.getAttribute("aria-label") ?? control.textContent;
     const expected = control.matches("[data-option]") ? "option" : "key";
     control.focus();
+    if (document.activeElement !== control) throw new Error(`${name} takes no focus`);
     await userEvent.keyboard("{Enter}");
-    await settle();
-    if (audio.started.length > 0) playing += 1;
-    if (audio.started.length > 0 && sounds.heard.join() !== expected) wrong.push(name);
-    unmount();
+    const hasPlayed = () => visit.audio.started.length > 0;
+    await settle(hasPlayed, control.matches("a") ? 4 : 2);
+    if (hasPlayed()) playing += 1;
+    if (hasPlayed() && sounds.heard.join() !== expected) wrong.push(name);
+    if (hasPlayed() || !isUnchanged(before)) {
+      visit.unmount();
+      visit = await openNew(screen);
+    }
   }
+  visit.unmount();
   expect(playing > 0, "Food opens dishes, which wait for Play").toBe(screen.name !== "Food");
   expect(wrong).toEqual([]);
 });
@@ -311,19 +317,29 @@ const heardShortcuts = {
   Prices: { " ": ["key"], 1: ["option"], 2: ["option"] },
 };
 
+/** A price takes one answer, so the second one has a visit of its own. */
+const keysOfOneVisit = [
+  ["ArrowDown", "ArrowUp", "1"],
+  ["2", " ", "Escape"],
+];
+
 test.each(screens)(
   "on $name each shortcut has its sound, and moving around has none",
   async (screen) => {
     const { sounds } = watch();
     const heard: [string, string[]][] = [];
-    for (const key of ["ArrowDown", "ArrowUp", "1", "2", " ", "Escape"]) {
+    for (const keys of keysOfOneVisit) {
       const { unmount } = mountOne(screen);
       await expect.poll(() => controls().length).toBeGreaterThan(0);
       if (screen.path === "/food") controls()[0]?.focus();
       sounds.heard.length = 0;
-      await userEvent.keyboard(`{${key}}`);
+      for (const key of keys) {
+        await userEvent.keyboard(`{${key}}`);
+        await new Promise(requestAnimationFrame);
+        if (sounds.heard.length > 0) heard.push([key, sounds.heard.splice(0)]);
+      }
       await settle();
-      if (sounds.heard.length > 0) heard.push([key, [...sounds.heard]]);
+      expect(sounds.heard, "a sound that came late").toEqual([]);
       unmount();
     }
     expect(Object.fromEntries(heard)).toEqual(heardShortcuts[screen.name]);
@@ -337,13 +353,14 @@ test("a run of prices by keys thumps on each answer and sounds on each Next, the
   mountOne(drill);
   await expect.element(page.getByRole("button", { name: /baht$/ }).first()).toBeVisible();
   const done = page.getByRole("button", { name: /^(Go|Try \d+) again/ });
+  const next = page.getByRole("button", { name: /^Next/ });
   let answers = 0;
   while (done.query() === null) {
     await userEvent.keyboard("1");
-    await expect.element(page.getByRole("button", { name: /^Next/ })).toBeVisible();
+    await expect.element(next).toBeVisible();
     await userEvent.keyboard("{Enter}");
     answers += 1;
-    await settle();
+    await expect.element(next).not.toBeInTheDocument();
     expect(sounds.heard.splice(0)).toEqual(["option", "key"]);
   }
   expect(answers).toBeGreaterThan(1);
@@ -436,9 +453,25 @@ function focus(element: Element): void {
   if (element instanceof HTMLElement) element.focus();
 }
 
-/** Lets a screen that has just opened start its clip. */
-async function settle(): Promise<void> {
-  for (let frame = 0; frame < 4; frame += 1) await new Promise(requestAnimationFrame);
+/** Opens a screen as nobody has touched it, and waits for its controls. */
+async function openNew(screen: Screen) {
+  const visit = mountOne(screen);
+  await expect.poll(() => controls().length).toBeGreaterThan(0);
+  return visit;
+}
+
+/** Whether a press has left the same controls on the page, with nothing over them. */
+function isUnchanged(before: readonly HTMLElement[]): boolean {
+  const now = controls();
+  const isSame = now.length === before.length && now.every((one, index) => one === before[index]);
+  return isSame && document.querySelector('[role="dialog"]') === null;
+}
+
+/** Lets a screen that has just opened start its clip, for as long as nothing `hasPlayed`. */
+async function settle(hasPlayed = () => false, frames = 4): Promise<void> {
+  for (let frame = 0; frame < frames && !hasPlayed(); frame += 1) {
+    await new Promise(requestAnimationFrame);
+  }
 }
 
 const voiceOptions = [

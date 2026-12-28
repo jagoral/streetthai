@@ -37,8 +37,11 @@ export interface ConversationStore {
   forgetLeft(): void;
 }
 
-/** `resume` is the button of the landing page that leads back to the kept place. */
-export type WayIn = "start" | "resume" | "row";
+/**
+ * `choice`: Go on after the polite word, with the landing page under that page. `resume` is the button of the
+ * landing page that leads back to the kept place.
+ */
+export type WayIn = "start" | "choice" | "resume" | "row";
 
 export type WayOut = "skipped" | "finished";
 

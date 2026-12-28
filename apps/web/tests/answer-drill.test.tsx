@@ -28,9 +28,13 @@ import {
   expectTargets,
   framesPassed,
   pressButton,
+  changeSize,
   settle,
 } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
+
+/** A shorter round, for what does not depend on its length. */
+const threeIds = ["takeaway", "check-bill", "pay-cash"];
 
 useRidePage();
 
@@ -304,13 +308,12 @@ test.each([false, true])(
 );
 
 test("the next visit after a bad run asks the other answers, and the missed ones stay on the list", async () => {
-  const mounted = mountAnswers({ source: { met: cardsOf(askedIds), starters: [] } });
+  const mounted = mountAnswers({ source: { met: cardsOf(threeIds), starters: [] } });
   const { audio, missed, routes } = mounted;
-  const all = [0, 1, 2, 3, 4, 5];
-  const first = await finishRound(mounted, 6, new Set(all));
-  await page.getByRole("button", { name: "Try 6 again" }).click();
-  await finishRound(mounted, 6);
-  await expect.element(heading("You got all six after another try")).toHaveFocus();
+  const first = await finishRound(mounted, 3, new Set([0, 1, 2]));
+  await page.getByRole("button", { name: "Try 3 again" }).click();
+  await finishRound(mounted, 3);
+  await expect.element(heading("You got all three after another try")).toHaveFocus();
   const started = audio.started.length;
   await expect
     .element(page.getByRole("link", { name: "Go to your next phrase" }))
@@ -319,11 +322,11 @@ test("the next visit after a bad run asks the other answers, and the missed ones
   await page.getByRole("link", { name: "Done" }).click();
   await expect.element(page.getByText("Phrases", { exact: true })).toBeVisible();
   routes.router.history.push("/answers");
-  await expect.element(page.getByText("1 of 6")).toBeVisible();
+  await expect.element(page.getByText("1 of 3")).toBeVisible();
   expect(audio.started).toHaveLength(started);
-  const second = await finishRound(mounted, 6);
+  const second = await finishRound(mounted, 3);
   expect(second.filter((meaning) => first.includes(meaning))).toEqual([]);
-  await expect.element(heading("All six were right")).toHaveFocus();
+  await expect.element(heading("All three were right")).toHaveFocus();
   expect(
     missed
       .read()
@@ -333,15 +336,15 @@ test("the next visit after a bad run asks the other answers, and the missed ones
 });
 
 test("a double tap on the last Next stays at the end", async () => {
-  const mounted = mountAnswers();
-  for (let index = 0; index < 5; index += 1) {
+  const mounted = mountAnswers({ source: { met: cardsOf(threeIds), starters: [] } });
+  for (const place of [2, 3]) {
     await answer(mounted);
     await pressButton(next());
-    await expect.element(page.getByText(`${index + 2} of 6`)).toBeVisible();
+    await expect.element(page.getByText(`${place} of 3`)).toBeVisible();
   }
   await answer(mounted);
   await next().dblClick();
-  await expect.element(heading("All six were right")).toBeVisible();
+  await expect.element(heading("All three were right")).toBeVisible();
   expect(mounted.routes.router.state.location.pathname).toBe("/answers");
 });
 
@@ -357,7 +360,7 @@ test("with reduced motion the ball stays on Play", async () => {
 
 test("an exercise that was left goes on at the same answer, silently, and a finished one starts again", async () => {
   const mounted = mountAnswers({
-    source: { met: cardsOf(["takeaway", "check-bill", "pay-cash"]), starters: [] },
+    source: { met: cardsOf(threeIds), starters: [] },
   });
   const { audio, routes } = mounted;
   await answer(mounted);
@@ -442,28 +445,33 @@ test("an answer with ká says why, once in a run, over the buttons on a low phon
   expect(Math.min(...room)).toBeGreaterThanOrEqual(0);
 });
 
-test.each([
-  [195, 422],
-  [180, 360],
-  [160, 320],
-])(
-  "at 200%% zoom, %ix%i, the result is still in sight once the page is quiet, with motion",
-  async (width, height) => {
-    await setMotion("no-preference");
-    await page.viewport(width, height);
-    const mounted = mountAnswers();
-    for (const place of [1, 2]) {
+test("at 200% zoom the result is still in sight once the page is quiet, with motion", async () => {
+  await setMotion("no-preference");
+  await page.viewport(195, 422);
+  const mounted = mountAnswers();
+  let place = 0;
+  for (const [width, height] of [
+    [195, 422],
+    [180, 360],
+    [160, 320],
+  ] as const) {
+    await changeSize(width, height);
+    for (const isWrong of [false, true]) {
+      place += 1;
       await expect.element(page.getByText(`${place} of 6`)).toBeVisible();
-      await answer(mounted, place === 2);
+      await answer(mounted, isWrong);
+      for (const movement of mainOf().getAnimations({ subtree: true })) movement.finish();
       await settle(mainOf());
       await framesPassed();
       const result = boxOf(slot("large-result"));
-      expect(result.top).toBeGreaterThanOrEqual(0);
-      expect(result.bottom).toBeLessThanOrEqual(boxOf(slot("screen-footer")).top);
+      expect(result.top, `${width} x ${height}`).toBeGreaterThanOrEqual(0);
+      expect(result.bottom, `${width} x ${height}`).toBeLessThanOrEqual(
+        boxOf(slot("screen-footer")).top,
+      );
       await pressButton(next());
     }
-  },
-);
+  }
+});
 
 test("with large text the page goes to the result in one movement", async () => {
   await page.viewport(320, 640);

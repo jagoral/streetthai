@@ -1,4 +1,4 @@
-import { firstPhraseTitle } from "./first-phrase.ts";
+import { firstPhraseTitle, startWith } from "./first-phrase.ts";
 import { expect, test } from "./network-guard.ts";
 
 test.use({ viewport: { width: 390, height: 844 }, isNew: true });
@@ -20,26 +20,27 @@ test("a stranger chooses their polite word, says a line to their neighbour, and 
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
   await expect(page.getByRole("navigation", { name: "Main" })).toHaveCount(0);
 
-  await page.getByRole("button", { name: "kâ", exact: true }).click();
-  await clip;
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(firstPhraseTitle());
-
   await page.getByRole("link", { name: "Privacy" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Privacy" })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Main" })).toHaveCount(0);
   await page.goBack();
-  await page.getByRole("button", { name: "Start" }).click();
+  await startWith(page, "Women");
+  await clip;
   const title = page.getByRole("heading", { level: 1 });
   await expect(title).toHaveText("Hello!");
-  await expect(page.getByRole("button", { name: "Next", exact: true })).toBeFocused();
+  await expect(page.getByRole("button", { name: "Next line", exact: true })).toBeFocused();
   const player = page.locator('[data-slot="conversation-player"]');
   await expect(player).toHaveAttribute("data-guarded", "false");
-  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await page.getByRole("button", { name: "Next line", exact: true }).click();
   await expect(title).toHaveText("My name’s Sam.");
   await expect(player).toHaveAttribute("data-guarded", "false");
   await page.getByRole("button", { name: "Play", exact: true }).click();
   await expect(title).toHaveText("My name’s …");
   await page.goBack();
+  await expect(title).toHaveText("Hello!");
+  await page.goBack();
+  await expect(title).toHaveText(`Choose your polite “${firstPhraseTitle()}”`);
+  await page.getByRole("button", { name: "Go on" }).click();
   await expect(title).toHaveText("Hello!");
   await page.getByRole("button", { name: "Skip" }).click();
   await expect(page.getByRole("navigation", { name: "Main" })).toBeVisible();

@@ -48,7 +48,7 @@ import {
 } from "./library-builders.ts";
 
 /** What a Learner can open by its name and that is neither a Topic, a Scene nor a Word Set. */
-const drills = ["Your first conversation", "Listen to prices", "Listen to answers"];
+const drills = ["Introduction: your first conversation", "Listen to prices", "Listen to answers"];
 
 const pack = parseStudioPack(textPack());
 const start = libraryOf(explainedPack());

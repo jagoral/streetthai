@@ -806,13 +806,10 @@ html[data-act-alone] {
   padding-left: calc(--spacing(--value(integer)) + env(safe-area-inset-left, 0px));
 }
 
-/* The one state of the first page that is painted, of all that its HTML holds. */
+/* The one of Home and the landing page that is painted. The HTML of `/` holds both. */
 html[data-hydrated="false"] {
   &[data-landing] [data-first="home"],
-  &:not([data-landing]) [data-first]:not([data-first="home"]),
-  &:not([data-chosen]) :is([data-first="male"], [data-first="female"]),
-  &[data-chosen="male"] :is([data-first="none"], [data-first="female"]),
-  &[data-chosen="female"] :is([data-first="none"], [data-first="male"]) {
+  &:not([data-landing]) [data-first="landing"] {
     display: none;
   }
 }

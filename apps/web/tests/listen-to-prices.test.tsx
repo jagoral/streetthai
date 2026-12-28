@@ -11,6 +11,7 @@ import {
   expectReadable,
   expectInSightByTab,
   expectTargets,
+  pressButton,
   settle,
 } from "./screen-checks.ts";
 import { catalogOf, wordSetPacks } from "./word-set-library.ts";
@@ -106,7 +107,7 @@ describe.each(waysIn)("from $from", ({ from, back }) => {
     await row.click();
     await expect.element(question()).toBeVisible();
     expect(app.router.state.location.pathname).toBe("/prices");
-    await link("Close").click();
+    await pressButton(link("Close"));
     await expect.poll(app.address).toBe(back);
     await expect.element(row).toHaveFocus();
     await expect.poll(() => Math.abs(window.scrollY - place)).toBeLessThan(2);
@@ -118,7 +119,7 @@ test.each(["/prices", "/prices?set=gone", "/prices?topic=gone"])(
   async (address) => {
     const app = await open(address);
     await expect.element(question()).toBeVisible();
-    await link("Close").click();
+    await pressButton(link("Close"));
     await expect.poll(app.address).toBe("/phrases");
     await expect.element(title("Phrases")).toHaveFocus();
   },
@@ -166,7 +167,7 @@ describe("the way to Numbers before the first price", () => {
 test("a page that was loaded again still knows its way back", async () => {
   const app = await open("/prices?set=numbers&from=topic");
   await expect.element(question()).toBeVisible();
-  await link("Close").click();
+  await pressButton(link("Close"));
   await expect.poll(app.address).toBe("/phrases/words/numbers?from=topic");
   await expect.element(title("Numbers")).toHaveFocus();
   await link("Back to Greetings and small talk").click();
@@ -202,18 +203,18 @@ test("the first sentence after the bare numbers says so, and nothing moves for i
   const tile = page.getByRole("button", { name: /^\d+ baht/ }).first();
   const topOfTile = () => Math.round(boxOf(tile.element()).top);
   const hear = async () => {
+    await pressButton(page.getByRole("button", { name: /^Play the price/ }));
     await expect
       .element(page.getByRole("button", { name: /^Play the price/ }))
       .toHaveAttribute("aria-pressed", "true");
     app.audio.finish();
     await expect.element(tile).toHaveAttribute("data-result", "live");
   };
-  await page.getByRole("button", { name: /^Play the price/ }).click();
   await hear();
   await expect.element(line).not.toBeInTheDocument();
   const top = topOfTile();
-  await tile.click();
-  await page.getByRole("button", { name: "Next" }).click();
+  await pressButton(tile);
+  await pressButton(page.getByRole("button", { name: "Next" }));
   await expect.element(page.getByText("2 of 2")).toBeVisible();
   await expect.element(line).toBeVisible();
   expect(topOfTile()).toBe(top);

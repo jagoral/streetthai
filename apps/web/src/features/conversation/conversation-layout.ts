@@ -13,6 +13,8 @@ export interface ConversationLayout {
   /** The room of a line on the page with the Learner's lines. */
   readonly ownLine: LineRoom;
   readonly meaningSize: number;
+  /** Whether the name of the open line stands under the two buttons of the header, because all three do not fit beside each other. */
+  readonly hasNameBelow: boolean;
   /** `undefined` where the page is too narrow for the strokes. */
   readonly trail: TrailSize | undefined;
   /** Whether the player, and the buttons under the Learner's lines, stay at the bottom while the page scrolls. */
@@ -46,6 +48,7 @@ export function conversationLayout(
   const pad = width < 360 ? 20 : 24;
   const column = width - 2 * pad;
   const isLow = height < 640;
+  const headerRoom = column + 24 - 44 - (width < 380 ? 104 : 146) * scale - 16;
   const lineRoom =
     height -
     (isLow ? besidesLine - 34 : besidesLine) -
@@ -77,7 +80,8 @@ export function conversationLayout(
     },
     ownLine: ownRoom(column, 19),
     meaningSize: 15 * scale,
-    trail: trailFor(column + 24 - 2 * 58 - 24),
+    hasNameBelow: headerRoom < 100 * scale,
+    trail: trailFor(headerRoom),
     hasFixedButtons: height >= 540,
     isLow,
   };
@@ -146,6 +150,7 @@ function wideLayout({ width, height, scale, asks, run, step }: WideOptions): Con
       isLow ? Math.min(27, Math.max(17, (height - 108 * scale) / 5 / 2.95 - 16.5 * scale)) : 27,
     ),
     meaningSize: 20 * scale,
+    hasNameBelow: false,
     trail: wideTrail,
     hasFixedButtons: height >= 420 * scale,
     isLow,

@@ -10,6 +10,8 @@ import {
 } from "@streetthai/content";
 import { designTokensCss, toneStrokePoint, tones } from "@streetthai/ui";
 import { useParams } from "@tanstack/react-router";
+import { useState } from "react";
+import { flushSync } from "react-dom";
 import { afterEach, beforeAll, beforeEach, expect } from "vitest";
 import { page } from "vitest/browser";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
@@ -66,7 +68,8 @@ export interface MountedCard {
   audio: FakeAudioPlayer;
   motion: FakeRideMotion;
   line: PhraseLine;
-  unmount: () => void;
+  /** Puts another phrase on the open card at once, as a swipe does, and returns its line. */
+  change: (card: TopicPhrase) => PhraseLine;
 }
 
 export async function mountCard(
@@ -76,6 +79,7 @@ export async function mountCard(
 ): Promise<MountedCard> {
   const injected: RideMotion | undefined = arguments.length === 3 ? undefined : motion;
   const slowerStore = createSlowerStore();
+  let open: ((card: TopicPhrase) => void) | undefined;
   const routes = mountRoutes({
     initialPath: "/phrases/card",
     routes: [
@@ -84,8 +88,10 @@ export async function mountCard(
         path: "/phrases/$id",
         component: function Card() {
           useParams({ strict: false });
+          const [shown, setShown] = useState(card);
+          open = setShown;
           return (
-            <PhraseCardPage card={card} audio={audio} slower={slowerStore} motion={injected} />
+            <PhraseCardPage card={shown} audio={audio} slower={slowerStore} motion={injected} />
           );
         },
       },
@@ -94,7 +100,11 @@ export async function mountCard(
   mounted.push(routes);
   await pageReady(() => document.querySelector('[data-slot="tone-syllables"]') !== null);
   slot("tone-syllables");
-  return { audio, motion, line: card.lines.male, unmount: routes.unmount };
+  const change = (next: TopicPhrase) => {
+    flushSync(() => open?.(next));
+    return next.lines.male;
+  };
+  return { audio, motion, line: card.lines.male, change };
 }
 
 export function mountScreen(component: () => React.ReactNode): void {
