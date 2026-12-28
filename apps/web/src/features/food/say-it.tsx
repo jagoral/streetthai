@@ -304,7 +304,7 @@ export function SayItKeys({
 
 /** A button that leads on, as wide as its row allows. */
 export const wayOnClassName =
-  "min-h-15 min-w-min wrap-normal flex-1 basis-0 rounded-[1.875rem] px-2 py-0.5 text-ui-md leading-4.5 font-medium max-[359px]:px-1 transition-[scale] duration-120 ease-settle select-none active:scale-96 motion-reduce:active:scale-100 forced-colors:border";
+  "min-h-15 min-w-min wrap-normal flex-1 basis-0 rounded-[30px] px-2 py-0.5 text-ui-md leading-4.5 font-medium max-[359px]:px-1 transition-[scale] duration-120 ease-settle select-none active:scale-96 motion-reduce:active:scale-100 forced-colors:border";
 
 /** A way on that is not the main one. */
 export const quietClassName = "bg-card text-card-foreground inset-ring-2 inset-ring-border";
