@@ -318,7 +318,13 @@ export function WordSetStage({
             )}
           </div>
           {(state === "ready" || isWaiting) && (
-            <ClosingRow set={set} from={from} focusReturn={focusReturn} className="col-start-2" />
+            <ClosingRow
+              set={set}
+              access={access}
+              from={from}
+              focusReturn={focusReturn}
+              className="col-start-2"
+            />
           )}
         </div>
       </div>

@@ -678,6 +678,12 @@ export const wordSets: readonly MapWordSet[] = [
     id: "thai-dishes",
     title: "Thai dishes",
     endsOnPhraseId: "one-pad-thai",
+    freeBy: {
+      date: "2026-12-28",
+      thread: "Orchestrator: a small conversation after one week",
+      question: 'May the Word Set "Thai dishes" be free?',
+      answer: "1.. Yes",
+    },
     words: [
       { id: "word-pad-thai", meaning: "pad thai" },
       { id: "word-papaya-salad", meaning: "papaya salad" },

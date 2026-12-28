@@ -279,6 +279,7 @@ export function WordSetScreen({
           <div data-slot="ways-on" className="@container -mx-4 mt-4 flex flex-col gap-2">
             <ClosingRow
               set={set}
+              access={access}
               from={from}
               focusReturn={focusReturn}
               className="scroll-mt-20 scroll-mb-32"

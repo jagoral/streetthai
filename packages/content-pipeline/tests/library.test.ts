@@ -104,11 +104,12 @@ describe("the committed library", () => {
     const sets = library.manifest.topics.flatMap(({ id, title, wordSet }) =>
       wordSet === undefined ? [] : [{ id, title, ...wordSet }],
     );
-    const onTheMap = wordSets.map(({ id, title, note, endsOnPhraseId }) => ({
+    const onTheMap = wordSets.map(({ id, title, note, endsOnPhraseId, freeBy }) => ({
       id,
       title,
       ...(note === undefined ? {} : { note }),
       endsOn: endsOnPhraseId,
+      ...(freeBy === undefined ? {} : { access: "free" }),
     }));
     expect(sets).toEqual(onTheMap);
   });

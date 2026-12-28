@@ -31,6 +31,7 @@ import { PhraseRow, PlainRow, lockedLabel, type RowCard } from "../phrases/phras
 import { PricesRow } from "../price-drill/prices-row.tsx";
 import { SetRow } from "../words/set-row.tsx";
 import { wordsTitle } from "../words/set-words.ts";
+import { isPaidSet } from "../words/word-sections.ts";
 import { BestLine, useBestLine, type BestLineSource } from "./best-line.tsx";
 import { CultureNotes } from "./culture-notes.tsx";
 import { emergencyNote, emergencyTitle } from "./emergency.ts";
@@ -251,8 +252,8 @@ export function TopicScreen({
               <SetRow
                 key={set.id}
                 set={set}
-                isPaid={gate !== "open"}
-                isLocked={gate === "locked"}
+                isPaid={isPaidSet(set, access)}
+                isLocked={phraseGate(set, access) === "locked"}
                 list={list}
                 from="topic"
                 focusReturn={focusReturn}
