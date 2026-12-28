@@ -40,10 +40,15 @@ export function InEveryDish({ dish, said, store, pressed, onPress }: InEveryDish
   const news = useWishNews(store, dish.slug);
   const stays = useHowItStays(said, store, dish.slug);
   if (said.changes.length === 0) return null;
+  const hasManyBoxes =
+    everywhereWishes.filter((id) => said.changes.some((one) => one.id === id)).length > 2;
   return (
     <div
       data-slot="in-every-dish"
-      className="flex min-h-23 flex-col items-center px-4 pt-1 text-center text-ui-md text-pretty text-[#112d4e]"
+      className={cn(
+        "flex min-h-23 flex-col items-center px-4 pt-1 text-center text-ui-md text-pretty text-[#112d4e]",
+        hasManyBoxes && "max-[1199px]:min-h-31",
+      )}
     >
       {offered.length > 0 && (
         <div

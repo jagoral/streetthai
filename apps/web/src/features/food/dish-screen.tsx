@@ -152,7 +152,7 @@ export function DishScreen({
           <div className="absolute inset-x-0 bottom-full z-10">
             <p
               aria-live="polite"
-              className="relative bg-background text-center text-ui-md leading-5 text-muted-foreground not-empty:before:absolute not-empty:before:inset-x-0 not-empty:before:bottom-full not-empty:before:h-4 not-empty:before:bg-linear-to-t not-empty:before:from-background not-empty:before:to-transparent not-has-[+div>button]:-mb-1"
+              className="relative bg-background text-center text-ui-md leading-5 text-muted-foreground not-empty:before:absolute not-empty:before:inset-x-0 not-empty:before:bottom-full not-empty:before:h-4 not-empty:before:bg-linear-to-t not-empty:before:from-background not-empty:before:to-transparent"
             >
               {news}
             </p>

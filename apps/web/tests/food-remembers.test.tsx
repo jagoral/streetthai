@@ -368,6 +368,29 @@ test.each([
   }
 });
 
+test.each([
+  [320, 640, "Pad kra pao", ["Fried egg", "Less spicy", "Less oil", "Less rice"]],
+  [390, 844, "Pad kra pao", ["Fried egg", "Less spicy", "Less oil", "Less rice"]],
+  [640, 400, "Pad kra pao", ["Fried egg", "Less spicy", "Less oil", "Less rice"]],
+  [1024, 768, "Pad see ew", ["Lots of vegetables", "Less oil", "Fewer noodles"]],
+] as const)(
+  "at %i x %i the wishes of %s stay under the finger",
+  async (width, height, name, all) => {
+    await page.viewport(width, height);
+    await openDish(name);
+    const main = page.getByRole("main").element();
+    const group = page.getByRole("group", { name: "Change your order" }).element();
+    await settle(main);
+    const place = () => group.getBoundingClientRect().top + window.scrollY;
+    const before = place();
+    for (const one of all) {
+      await wish(one).click();
+      await settle(main);
+      expect(place()).toBeCloseTo(before, 0);
+    }
+  },
+);
+
 test("a wish that would sound like a diet is not offered for every dish", async () => {
   await openDish("Pad Thai");
   await wish("Don't add sugar").click();

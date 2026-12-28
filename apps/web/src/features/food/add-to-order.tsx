@@ -1,5 +1,6 @@
 import type { OrderChange } from "@streetthai/content";
 import { Fragment } from "react";
+import { cn } from "../../lib/utils.ts";
 import { keepFocus } from "../../stage/stage-keys.ts";
 import { moveWithArrows } from "./arrow-focus.ts";
 
@@ -59,11 +60,15 @@ export interface AddedProps {
   readonly className: string;
 }
 
-/** What is not as usual in the order, in a few words that go on after the name of the dish. The meat stands first, so that nobody orders pork without noticing. */
+/**
+ * What is not as usual in the order, in a few words that go on after the name of the dish. The meat stands first, so that
+ * nobody orders pork without noticing. On a phone it is one row that ends with "…" after the last name that fits, because
+ * a second row would push the buttons away from under the finger.
+ */
 export function Added({ meat, chosen, className }: AddedProps) {
   const names = [...(meat === undefined ? [] : [meat]), ...(chosen ?? []).map(({ name }) => name)];
   return (
-    <p data-slot="added" className={className}>
+    <p data-slot="added" className={cn(chosen !== undefined && "truncate", className)}>
       {chosen !== undefined && names.length > 0 && "You ask for: "}
       {names.map((name, index) => (
         <Fragment key={name}>
