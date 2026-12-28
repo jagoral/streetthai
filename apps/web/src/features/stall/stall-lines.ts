@@ -10,11 +10,11 @@ export const stallDetail = `Say “How much is this?” and ${ownLines.length - 
 
 /** What the row says once the Learner has finished a talk. */
 export const stallDoneDetail =
-  "You have done this talk. Next time you say each phrase from memory first.";
+  "You have done this talk. Next time you say some phrases from memory first.";
 
 /**
  * The lines that the Learner says at the stall and did not meet yet, by their meanings, in the order of the talk
- * and in whatever Topic they stand. The talk would ask for them from memory, so it waits for them.
+ * and in whatever Topic they stand. The talk asks for them, so it waits for them.
  */
 export function missingLines(
   met: ReadonlySet<string>,

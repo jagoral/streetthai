@@ -30,7 +30,7 @@ import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import { mapStorage } from "./map-storage.ts";
 import { shortOrdersOf } from "./short-orders.ts";
-import { boxOf, settle } from "./screen-checks.ts";
+import { boxOf, loadFonts, settle } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
 
 useRidePage([390, 844]);
@@ -504,6 +504,27 @@ test.each([
     await page.getByRole("link", { name: /^Pad kra pao/ }).click();
     await expect.element(change("chicken")).toBeVisible();
     await expect.element(egg).toHaveAttribute("aria-pressed", "true");
+  },
+);
+
+test.each([
+  [360, 740],
+  [375, 667],
+  [390, 844],
+])(
+  "at %i x %i another meat and both extras fit in one row under the name, so no button moves",
+  async (width, height) => {
+    await page.viewport(width, height);
+    await mountApp("/food/pad-kra-pao", { content: recorded });
+    await loadFonts();
+    await chooseMeat("minced pork", "Crispy pork");
+    await expect.poll(added).toBe("You ask for: crispy pork");
+    const line = document.querySelector('[data-slot="added"]') ?? document.body;
+    const oneRow = line.getBoundingClientRect().height;
+    await page.getByRole("button", { name: "Fried egg" }).click();
+    await page.getByRole("button", { name: "Less spicy" }).click();
+    await expect.poll(added).toBe("You ask for: crispy pork, fried egg, less spicy");
+    expect(line.getBoundingClientRect().height).toBe(oneRow);
   },
 );
 
