@@ -39,7 +39,7 @@
         what the first area held, and can write it back after the area was emptied.
 
   Last confirmed sync commit:
-    42dd230cd, for the functions above
+    580f4800e, for the functions above
 
   Bounds: two tabs, two accounts, four areas, one crash, one loss of localStorage and one removal. AccountAreas.cfg
   allows two facts and two sign-ins; tools/tla/rule-proofs.ts adds one fact with three sign-ins, and, for
