@@ -19,6 +19,7 @@ import { createSavedNotes, type NoteStorage } from "../features/saved/saved-note
 import { settle } from "../features/saved/saved-store.ts";
 import type { InTurn } from "../lib/in-turn.ts";
 import { readFacts, writeStores } from "./area-stores.ts";
+import { underTodaysIds } from "./todays-ids.ts";
 
 export interface AreaRecordOptions {
   readonly openStorage: () => SettingStorage & NoteStorage;
@@ -44,7 +45,7 @@ export interface AreaRecord {
    * nothing can be learned in between.
    */
   note(mayNote?: () => boolean, whenNoted?: () => void): Promise<ProgressRequest>;
-  /** The same without writing it down: the record as it was kept, and as it would be now. */
+  /** The same without writing it down: the record as it was kept, with the ids of today, and as it would be now. */
   look(): Promise<LookedAt>;
   /** Joins the answer to a request of `note`, and shows it in the area. Answers the record as it is now. */
   receive(
@@ -91,18 +92,22 @@ export function createAreaRecord(options: AreaRecordOptions): AreaRecord {
     openStorage().setItem(recordKey, writeDeviceRecord(record));
   }
 
-  /** Reads the Memory Bank. What follows must happen in one go, without an `await`: nothing may change a store then. */
+  /** Reads the Memory Bank, and again when somebody has tapped Save meanwhile. What follows must happen in one go, without an `await`: nothing may change a store then. */
   async function bankOf(memoryBank: SyncedBank): Promise<readonly SavedDocument[]> {
-    const waiting = notes.left();
-    await settle(memoryBank, waiting);
-    notes.drop(waiting);
-    return memoryBank.documents();
+    let documents: readonly SavedDocument[] = [];
+    do {
+      const waiting = notes.left();
+      await settle(memoryBank, waiting);
+      notes.drop(waiting);
+      documents = await memoryBank.documents();
+    } while (notes.left().length > 0);
+    return documents;
   }
 
-  function notedWith(bank: readonly SavedDocument[]) {
+  function notedWith(bank: readonly SavedDocument[], known?: DeviceRecord) {
     const storage = openStorage();
     const day = today();
-    const kept = parseDeviceRecord(storage.getItem(recordKey)) ?? newDeviceRecord(newId());
+    const kept = known ?? parseDeviceRecord(storage.getItem(recordKey)) ?? newDeviceRecord(newId());
     const withSaves = noteSaves(kept, bank, newId, day);
     return { storage, day, record: noteFacts(withSaves, readFacts(storage, kept, day), day) };
   }
@@ -149,8 +154,9 @@ export function createAreaRecord(options: AreaRecordOptions): AreaRecord {
       let looked: LookedAt | undefined;
       await inTurn(async () => {
         const bank = await bankOf(memoryBank);
-        const kept = parseDeviceRecord(openStorage().getItem(recordKey));
-        const { record } = notedWith(bank);
+        const known = parseDeviceRecord(openStorage().getItem(recordKey));
+        const kept = known && underTodaysIds(known, today());
+        const { record } = notedWith(bank, kept);
         looked = { kept, now: record };
       });
       if (looked === undefined)

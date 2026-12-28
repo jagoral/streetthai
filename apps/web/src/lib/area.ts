@@ -54,6 +54,21 @@ export const ofOwner = "owner";
  */
 export const guestsFirstKey = "streetthai.guests-first.v1";
 
+/**
+ * Stands in an area whose owner has learned something there that could not be noted before their session ended. Nobody can
+ * tell it from what is learned there later, so only the owner is asked about the area.
+ */
+export const onlyOwnerKey = "streetthai.only-owner.v1";
+
+/** Notes that, when everything here is known to be of whoever is signed in. */
+export function leaveToOwner(area: Area, session: Pick<SessionStore, "read">): void {
+  const signedIn = session.read();
+  if (signedIn === null) return;
+  const storage = area.openStorage();
+  const isTheirs = storage.getItem(ownerKey) === signedIn.learnerId;
+  if (isTheirs && isVouched(storage, signedIn.token)) storage.setItem(onlyOwnerKey, "1");
+}
+
 /** Notes that everything in this area is of the person who has just signed in with this token. */
 export function vouch(storage: Pick<AreaStorage, "setItem">, token: string): void {
   storage.setItem(vouchedKey, markOf(token));

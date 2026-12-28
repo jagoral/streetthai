@@ -362,6 +362,19 @@ test("somebody who only took a save away from the owner leaves no area behind", 
   expect(ofNobody).toEqual([]);
 });
 
+test("the question names a removal, because a yes carries it into the account", async () => {
+  const server = new ProgressServer();
+  const tab = await signedIn(server);
+  await tab.bank.save("hello", new Date(`${today}T10:00:00.000Z`));
+  await tab.sync.start();
+  tab.session.write(null);
+  await tab.bank.remove(["hello"]);
+  tab.session.write(annAgain);
+  expect(await tab.sync.findUnclaimed()).toMatchObject({
+    found: { phrases: [], isAnythingRemoved: true },
+  });
+});
+
 test("missed answers of somebody else are asked about too, although no phrase is new", async () => {
   const server = new ProgressServer();
   const tab = await signedIn(server);

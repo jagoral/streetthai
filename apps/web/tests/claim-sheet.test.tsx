@@ -71,7 +71,11 @@ test.each([
     "Are these phrases yours?",
     "by whom: “Hello”, “Sorry”, “Where is the toilet?” and 3 more. If they",
   ],
-  [[], "Is this progress yours?", `Something was learned ${phoneText}. If it is not yours`],
+  [
+    [],
+    "Is this progress yours?",
+    `Something was learned or changed ${phoneText}. If it was not you, your account stays as it was.`,
+  ],
 ])("it names the first phrases: %o", async (phrases, title, words) => {
   const { sheet } = await ask(phone, phrases);
   expect(sheet.getByRole("heading").element().textContent).toBe(title);

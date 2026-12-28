@@ -89,14 +89,14 @@ export function createBrowserSessionStore(
 
 /**
  * Notes what the owner has learned, and calls `end` in the same moment. A tap in another tab could otherwise come in
- * between. When it cannot note anything, it rejects and does not call it.
+ * between. When it cannot note anything, it notes that only the owner may be asked about the area, and then calls `end`.
  */
 export type NoteLast = (end: () => void) => Promise<void>;
 
 /**
  * Ends a session that the server no longer knows. All requests that hear of it come here, because `noteLast` must note
- * what its owner has learned: later, nobody could tell that from what the next person learns. When it cannot be noted,
- * the session stays, and the next request that hears of it tries again. A session that began meanwhile stays too.
+ * what its owner has learned: later, nobody could tell that from what the next person learns. Where the browser refuses
+ * every note, the session stays, and the next request that hears of it tries again. One that began meanwhile stays too.
  */
 export async function endSession(
   session: Pick<SessionStore, "read" | "write">,

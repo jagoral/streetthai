@@ -3,6 +3,7 @@ import {
   areaKey,
   keysOf,
   ofOwner,
+  onlyOwnerKey,
   guestsFirstKey,
   ownerKey,
   removedKey,
@@ -24,8 +25,8 @@ export interface PartOptions extends NewAreaOptions {
 /**
  * Looks into each area of an account that somebody left while the app did not know who had learned there last. What is
  * new since it knew goes into an area of nobody, so that whoever learned it is asked at their own sign-in. What the
- * owner had learned stays theirs, and nobody else is asked about it. So does an area whose release kept no record: nobody
- * can tell there who learned what, so only its owner is asked. An area that cannot be read now waits for the next
+ * owner had learned stays theirs, and nobody else is asked about it. So does an area without a record, or
+ * with one that misses something: nobody can tell there who learned what, so only its owner is asked. An area that cannot be read now waits for the next
  * time. The step is `Part` of `specs/tla/AccountAreas.tla`.
  */
 export async function partLeftAreas(options: PartOptions): Promise<void> {
@@ -49,6 +50,10 @@ function areasToPart(all: AreaStorage): readonly string[] {
 /** The mark goes before anybody can be asked. A stop after that leads to a question for the owner, and to no loss. */
 async function part(options: PartOptions, prefix: string): Promise<void> {
   const all = options.openAll();
+  if (all.getItem(prefix + onlyOwnerKey) !== null) {
+    all.removeItem(prefix + toPartKey);
+    return;
+  }
   const owner = all.getItem(prefix + ownerKey) ?? "";
   if (all.getItem(prefix + toPartKey) === ofOwner) {
     await inArea(options, prefix, (area) => area.note());

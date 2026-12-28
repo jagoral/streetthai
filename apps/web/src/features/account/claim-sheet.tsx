@@ -8,6 +8,10 @@ export interface UnclaimedProgress {
   readonly saved: number;
   /** The ids of all of them. */
   readonly phrases: readonly string[];
+  /** Somebody also removed a saved phrase here. A yes removes it from the account too. */
+  readonly isAnythingRemoved?: boolean;
+  /** Only the person who is asked is ever asked about it, because it may hold progress of theirs. */
+  readonly isAskedOfThemAlone?: boolean;
 }
 
 export interface ClaimSheetProps extends Pick<QuestionSheetProps, "finalFocus"> {
@@ -43,7 +47,7 @@ export function ClaimSheet({
       open={open}
       onClose={onClose}
       title={words.title}
-      text={onClose === undefined ? `${words.text} ${words.wayBack}` : words.text}
+      text={onClose === undefined ? `${words.text}${words.wayBack}` : words.text}
       finalFocus={finalFocus}
     >
       {problem !== undefined && (
@@ -70,19 +74,31 @@ type DeviceWord = "phone" | "device";
 
 /** It speaks of the phrases, not of a somebody, who would sound like a stranger on the phone. */
 function wordsFor(
-  { phrases }: UnclaimedProgress,
+  { phrases, isAnythingRemoved, isAskedOfThemAlone }: UnclaimedProgress,
   device: DeviceWord,
   meaningOf: ClaimSheetProps["meaningOf"],
 ) {
+  if (phrases.length === 0)
+    return {
+      title: "Is this progress yours?",
+      text: `Something was learned or changed on this ${device}, and the app does not know by whom. If it was not you, your account stays as it was.`,
+      wayBack: "",
+      yes: "Yes, it was me",
+      no: "No, it was not me",
+    };
   const [ask, these, they, stay, was] = asksOf(phrases.length);
+  const next = isAskedOfThemAlone ? "" : ", and the app asks the next person who signs in";
+  const removed = isAnythingRemoved
+    ? " If you say yes, what was removed here is removed from your account too."
+    : "";
   const names = namesOf(
     phrases.flatMap((id) => meaningOf(id) ?? []),
     phrases.length,
   );
   return {
     title: ask,
-    text: `${was} on this ${device}, and the app does not know by whom${names}. If ${these} not yours, ${stay} on this ${device}, and the app asks the next person who signs in.`,
-    wayBack: `You can still add ${they} later in Settings.`,
+    text: `${was} on this ${device}, and the app does not know by whom${names}. If ${these} not yours, ${stay} on this ${device}${next}.${removed}`,
+    wayBack: ` You can still add ${they} later in Settings.`,
     yes: `Yes, add ${they} to my account`,
     no: `No, ${these} not mine`,
   };
@@ -101,8 +117,6 @@ function namesOf(meanings: readonly string[], count: number): string {
 }
 
 function asksOf(count: number) {
-  if (count === 0)
-    return ["Is this progress yours?", "it is", "it", "it stays", "Something was learned"] as const;
   if (count === 1)
     return [
       "Is this phrase yours?",

@@ -93,7 +93,7 @@ export const modelProofs: Readonly<Record<string, ModelProofs>> = {
         breaks: "OnlyTheirOwnIsOffered",
       },
       {
-        rule: "what a release left without a record is offered only to its owner",
+        rule: "an area of which something could not be noted is offered only to its owner",
         breaks: "OnlyTheirOwnIsOffered",
         bounds: { OLD_RELEASE: 1, MAX_LOST_KEYS: 0, MAX_CRASHES: 0 },
       },

@@ -90,6 +90,7 @@ export function createSync(options: SyncOptions): Sync {
       await deleteOldAreas({ ...options, ...others });
     },
     async sendLast() {
+      await own.noteLast(() => {}).catch(() => undefined);
       await exchange({ onlyIfWaiting: true, afterOthers: true }).catch(() => undefined);
     },
     noteLast: own.noteLast,

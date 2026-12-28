@@ -39,8 +39,7 @@ export interface SharedBrowser {
    */
   readonly sendLast?: (() => Promise<void>) | undefined;
   /**
-   * Notes what the owner has learned here, and ends their session in the same moment. It rejects when that was not
-   * possible within a few seconds.
+   * Notes what the owner has learned here, and ends their session in the same moment, after a few seconds at most.
    */
   readonly noteLast?: NoteLast | undefined;
 }
@@ -100,13 +99,16 @@ export async function enterArea(
  * Makes a new, empty area the current one. What the owner of this one learned stays in theirs, and they find it
  * after the next sign-in. When the storage was lost, this tab no longer knows whose area it is in, and changes nothing:
  * the session is gone with the storage. An owner stays the owner, whoever signs out: a tab from before the areas can
- * leave the session of somebody else there. The step is `SignOut` of the model.
+ * leave the session of somebody else there. It rejects with a `PaymentOpenError`, and changes nothing, while a payment is
+ * open in any tab. The step is `SignOut` of the model.
  */
 export function leaveArea(
   { area, openAll, inTurn, newName }: SharedBrowser,
   { learnerId, token }: Pick<LearnerSession, "learnerId" | "token">,
+  isPayingNow: () => Promise<boolean> = isPaying,
 ): Promise<void> {
   return inTurn(async () => {
+    await refuseWhilePaying(isPayingNow);
     if (area.isLost()) return;
     const all = openAll();
     const prefix = area.prefix();
@@ -184,8 +186,8 @@ export async function removeLeftProgress(
  * Another area loads all other tabs anew. A tab with an open payment could then not show whether it went through. Where
  * the browser cannot tell, nobody is held up.
  */
-async function refuseWhilePaying(): Promise<void> {
-  if (await isPaying().catch(() => false)) throw new PaymentOpenError();
+async function refuseWhilePaying(isPayingNow: () => Promise<boolean> = isPaying): Promise<void> {
+  if (await isPayingNow().catch(() => false)) throw new PaymentOpenError();
 }
 
 /** The areas of an account in this browser, without one that its owner removed. */

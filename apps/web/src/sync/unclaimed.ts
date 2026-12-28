@@ -2,6 +2,7 @@ import { noteFacts, parseDeviceRecord, type DeviceRecord } from "@streetthai/pro
 import type { SessionStore } from "../billing/session-store.ts";
 import { sessionKey } from "../billing/session-store.ts";
 import { lastAccessKey } from "../billing/last-access.ts";
+import { AnsweredElsewhereError } from "../features/account/answered-elsewhere.ts";
 import type { UnclaimedProgress } from "../features/account/claim-sheet.tsx";
 import { missedKey } from "../features/answer-drill/missed-store.ts";
 import { noteKeyPrefix } from "../features/saved/saved-notes.ts";
@@ -12,6 +13,7 @@ import {
   guestsFirstKey,
   keysOf,
   offeredToKey,
+  onlyOwnerKey,
   ownerKey,
   removedKey,
   toPartKey,
@@ -101,7 +103,8 @@ async function questionAbout(
     if (!isOfNobody(openAll(), prefix)) return;
     const { entries } = await noteArea(options, prefix);
     const isTheirOld = openAll().getItem(prefix + offeredToKey) !== null;
-    found = newSince(undefined, isTheirOld ? unknownHere(options, entries) : entries);
+    const unknown = newSince(undefined, isTheirOld ? unknownHere(options, entries) : entries);
+    found = unknown && { ...unknown, ...(isTheirOld && { isAskedOfThemAlone: true }) };
     if (isTheirOld && found === undefined) openAll().setItem(prefix + removedKey, "1");
   });
   return (
@@ -114,7 +117,10 @@ async function questionAbout(
       no: () =>
         options.inAreaTurn(async () => {
           const isAsked = isTheirs(options) && session.read()?.learnerId === learnerId;
-          if (isAsked && isOfNobody(openAll(), prefix)) noteNo(openAll(), prefix, learnerId);
+          if (!isAsked) return;
+          if (!isOfNobody(openAll(), prefix))
+            throw new AnsweredElsewhereError("it is taken already");
+          noteNo(openAll(), prefix, learnerId);
         }),
     }
   );
@@ -229,6 +235,7 @@ const ofOneArea: ReadonlySet<string> = new Set([
   removedKey,
   toPartKey,
   guestsFirstKey,
+  onlyOwnerKey,
   foundKey,
   recordKey,
   claimsKey,

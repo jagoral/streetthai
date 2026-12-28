@@ -20,7 +20,8 @@
         what the kept record holds, and offered is offeredToKey (apps/web/src/lib/area.ts)
     - apps/web/src/sync/part-left-areas.ts: Part = partLeftAreas, and toPart is toPartKey. Split = the two new areas there and
         in partFrom of own-progress.ts. The code makes no area for the owner when their account holds all of it already.
-        noRecord: an area with an owner, and with neither recordKey nor guestsFirstKey.
+        noRecord: an area with an owner, and with neither recordKey nor guestsFirstKey, or with onlyOwnerKey. With
+        OLD_RELEASE = 1 a run also begins with such an area, and a note can fail when a session ends.
     - apps/web/src/billing/session-store.ts: SessionEnds = endSession, which the exchange and the request about the Pass
         call. noteLast of own-progress.ts is the note there.
     - apps/web/src/sync/delete-old-areas.ts: Delete = deleteOldAreas
@@ -87,7 +88,7 @@ Rules == {
   "an answer counts only while the sign-in that asked lasts",
   "an area that was left after a session had ended is looked into",
   "what the owner had learned is noted when their session ends",
-  "what a release left without a record is offered only to its owner"
+  "an area of which something could not be noted is offered only to its owner"
 }
 ASSUME WITHOUT \subseteq Rules
 Has(rule) == rule \notin WITHOUT
@@ -368,9 +369,13 @@ SessionEnds ==
   /\ session' = [session EXCEPT ![current] = NOBODY]
   /\ vouched' = [vouched EXCEPT ![current] = FALSE]
   /\ NoneIsOnItsWay
-  /\ known' = IF vouched[current] /\ Has("what the owner had learned is noted when their session ends")
-              THEN [known EXCEPT ![current] = facts[current]] ELSE known
-  /\ UNCHANGED <<current, made, exists, owner, contents, tabArea, writing, request, signIn, truth, counts, offered, oldTab, parting>>
+  /\ \/ /\ known' = IF vouched[current] /\ Has("what the owner had learned is noted when their session ends")
+                    THEN [known EXCEPT ![current] = facts[current]] ELSE known
+        /\ UNCHANGED noRecord
+     \/ /\ OLD_RELEASE = 1 /\ vouched[current]
+        /\ noRecord' = noRecord \cup {current}
+        /\ UNCHANGED known
+  /\ UNCHANGED <<current, made, exists, owner, contents, tabArea, writing, request, signIn, truth, counts, offered, oldTab, toPart, late>>
 
 ----------------------------------------------------------------------------
 
@@ -385,7 +390,8 @@ MayAnswer(t) ==
 Look(t) ==
   /\ MayAnswer(t) /\ NewHere = {}
   /\ vouched' = [vouched EXCEPT ![current] = TRUE]
-  /\ UNCHANGED <<browser, contents, tabArea, writing, request, signIn, truth, counts, known, offered, oldTab, parting>>
+  /\ noRecord' = noRecord \ {current}
+  /\ UNCHANGED <<browser, contents, tabArea, writing, request, signIn, truth, counts, known, offered, oldTab, toPart, late>>
 
 \* A truthful yes.
 SayYes(t) ==
@@ -394,7 +400,8 @@ SayYes(t) ==
   /\ mayGo' = [f \in Facts |-> IF f \in NewHere THEN x ELSE mayGo[f]]
   /\ vouched' = [vouched EXCEPT ![current] = TRUE]
   /\ known' = [known EXCEPT ![current] = facts[current]]
-  /\ UNCHANGED <<browser, contents, tabArea, writing, request, signIn, account, learned, needsYes, old, removal, counts, offered, oldTab, parting>>
+  /\ noRecord' = noRecord \ {current}
+  /\ UNCHANGED <<browser, contents, tabArea, writing, request, signIn, account, learned, needsYes, old, removal, counts, offered, oldTab, toPart, late>>
 
 \* What was known goes into a new area of its owner, and what is new into another one, of nobody. The old area holds nothing
 \* any more, and whatever a tab still writes there is offered only to that owner: giveUp.
@@ -436,7 +443,7 @@ Part(t) ==
        /\ owner[a] # NOBODY
        /\ toPart' = toPart \ {a}
        /\ IF facts[a] \ known[a] = {} THEN UNCHANGED <<browser, contents, known, offered>>
-          ELSE IF known[a] = {} /\ a \in noRecord /\ Has("what a release left without a record is offered only to its owner")
+          ELSE IF a \in noRecord /\ Has("an area of which something could not be noted is offered only to its owner")
                THEN UNCHANGED <<browser, contents, known, offered>>
           ELSE IF known[a] = {} THEN owner' = [owner EXCEPT ![a] = NOBODY]
                                      /\ UNCHANGED <<current, made, exists, session, contents, known, offered>>

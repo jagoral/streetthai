@@ -114,6 +114,22 @@ test("nobody is asked about the last phrase of the owner when the Pass was the f
   expect(questions).toBe(0);
 });
 
+test("nobody but the owner is asked about an area in which their last phrase could not be noted", async () => {
+  const { questions } = await playInOneBrowser([
+    { what: "sign in", actor: "ann" },
+    { what: "learn", actor: "ann" },
+    { what: "start", actor: "ann" },
+    { what: "learn", actor: "ann" },
+    { what: "the session ends and nothing can be noted", actor: "ann" },
+    { what: "sign in", actor: "bo" },
+    { what: "answer", actor: "bo" },
+    { what: "sign out", actor: "bo" },
+    { what: "sign in", actor: "ann" },
+    { what: "answer", actor: "ann" },
+  ]);
+  expect(questions).toBe(1);
+});
+
 test("a guest whose phrases somebody left unanswered is still asked about them", async () => {
   const { questions } = await playInOneBrowser([
     { what: "learn", actor: "bo" },

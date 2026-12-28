@@ -164,13 +164,19 @@ type SessionHook = NonNullable<NonNullable<SessionHooks["create"]>["after"]>;
 
 /**
  * Each sign-in deletes the sessions of everybody that have ended by then, with their IP address and browser. Nothing else
- * does it: after a sign-out without a signal the device no longer knows the token.
+ * does it: after a sign-out without a signal the device no longer knows the token. When it fails, the next sign-in does it.
  */
 const deleteEndedSessions: SessionHook = async ({ createdAt }, context) => {
-  await context?.context.adapter.deleteMany({
-    model: "session",
-    where: [{ field: "expiresAt", operator: "lt", value: createdAt }],
-  });
+  if (!context) return;
+  const { adapter, logger } = context.context;
+  try {
+    await adapter.deleteMany({
+      model: "session",
+      where: [{ field: "expiresAt", operator: "lt", value: createdAt }],
+    });
+  } catch (error) {
+    logger.error("the ended sessions could not be deleted", error);
+  }
 };
 
 /** Counted from the last visit, because each day of use renews it. As long as a Thailand Pass. */

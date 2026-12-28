@@ -4,6 +4,7 @@ import { getRxStorageDexie } from "rxdb/plugins/storage-dexie";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { clearTestDatabases } from "../../../packages/db/tests/clear-test-databases.ts";
 import { lastAccessKey } from "../src/billing/last-access.ts";
+import { AnsweredElsewhereError } from "../src/features/account/answered-elsewhere.ts";
 import { createBrowserSessionStore } from "../src/billing/session-store.ts";
 import { politeWordKey, startedKey } from "../src/db/learner-voice-store.ts";
 import { createMissedStore, missedKey } from "../src/features/answer-drill/missed-store.ts";
@@ -165,6 +166,15 @@ test("a name comes along where there is none here, and a choice that was made he
   expect(tab.storage.getItem(politeWordKey)).toBe("ka");
   expect(tab.storage.getItem(lastAccessKey)).toBeNull();
   expect(tab.session.read()).toEqual(ann);
+});
+
+test("a no after another tab has said yes is refused, because it would change nothing", async () => {
+  await learnAsGuest(guest, ["hello"], []);
+  const tab = await annIsHere();
+  const [one, two] = [await tab.find(), await tab.find()];
+  await one?.yes();
+  await expect(two?.no()).rejects.toThrow(AnsweredElsewhereError);
+  expect(tab.opened()).toEqual(["hello"]);
 });
 
 test("a no is final for this progress, and more progress is asked about anew", async () => {

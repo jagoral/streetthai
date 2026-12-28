@@ -11,15 +11,22 @@ export function newSince(kept: Entries | undefined, now: Entries): UnclaimedProg
   const opened = new Set<string>();
   const saved = new Set<string>();
   let isAnythingNew = false;
+  let isAnythingRemoved = false;
   for (const [name, entry] of now) {
     if (!isLearned(entry) || isSame(entry, kept?.get(name))) continue;
     if (kept === undefined && entry.kind === "save" && entry.isRemoved) continue;
     isAnythingNew = true;
-    if (entry.kind === "save" && !entry.isRemoved) saved.add(entry.phraseId);
+    if (entry.kind === "save" && entry.isRemoved) isAnythingRemoved = true;
+    else if (entry.kind === "save") saved.add(entry.phraseId);
     else if (entry.kind === "phrase" || entry.kind === "line") opened.add(entry.id);
   }
   if (!isAnythingNew) return undefined;
-  return { opened: opened.size, saved: saved.size, phrases: [...new Set([...saved, ...opened])] };
+  return {
+    opened: opened.size,
+    saved: saved.size,
+    phrases: [...new Set([...saved, ...opened])],
+    ...(isAnythingRemoved && { isAnythingRemoved }),
+  };
 }
 
 /**

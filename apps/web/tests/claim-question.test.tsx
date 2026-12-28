@@ -33,6 +33,17 @@ async function open(changed: Partial<UnclaimedQuestion> = {}) {
   return calls;
 }
 
+/** Something else than phrases was learned or changed. */
+async function openWithout() {
+  await page.viewport(390, 844);
+  const calls: string[] = [];
+  const say = (what: string) => async () => void calls.push(what);
+  const found = { opened: 0, saved: 0, phrases: [] };
+  render(async () => ({ found, yes: say("yes"), no: say("no") }), calls);
+  await expect.element(page.getByRole("dialog", { name: "Is this progress yours?" })).toBeVisible();
+  return calls;
+}
+
 function render(look: () => Promise<UnclaimedQuestion | undefined>, calls: string[]) {
   const host = document.createElement("div");
   document.body.append(host);
@@ -53,7 +64,7 @@ function render(look: () => Promise<UnclaimedQuestion | undefined>, calls: strin
 test("a yes says that it is done, and only then the app loads anew", async () => {
   const calls = await open();
   await button("Yes, add them to my account").click();
-  await expect.element(done.getByText("They now belong to your account.")).toBeVisible();
+  await expect.element(done.getByText("These phrases now belong to your account.")).toBeVisible();
   expect(calls).toEqual(["yes"]);
   await button("Go on").click();
   expect(calls).toEqual(["yes", "load anew"]);
@@ -93,6 +104,14 @@ test("a no while a payment is open in another tab says what to do first", async 
   expect(calls).toEqual([]);
 });
 
+test("a yes to progress without phrases speaks of no phrases", async () => {
+  const host = await openWithout();
+  await button("Yes, it was me").click();
+  await expect.element(page.getByRole("dialog", { name: "The progress is added" })).toBeVisible();
+  await expect.element(page.getByText("This progress now belongs to your account.")).toBeVisible();
+  expect(host).toEqual(["yes"]);
+});
+
 test("a no after a yes in another tab says that the phrases are in the account, and leads on", async () => {
   const calls = await open({ no: () => Promise.reject(new AnsweredElsewhereError()) });
   await button("No, they are not mine").click();
@@ -100,7 +119,7 @@ test("a no after a yes in another tab says that the phrases are in the account, 
   await expect
     .element(
       answered.getByText(
-        "In another tab of the app, somebody has answered yes. The phrases are in your account now.",
+        "In another tab of the app, somebody has answered yes. These phrases now belong to your account.",
       ),
     )
     .toBeVisible();

@@ -107,14 +107,18 @@ test("after a session has ended the app asks once a day whose account it is, and
   expect(guest.lazy.left.isToAsk()).toBe(false);
 });
 
-test("a note that takes too long, or whose code does not load, rejects, so that the session stays", async () => {
+test("a session ends once, also when the note takes too long or its code does not load", async () => {
   const waits: number[] = [];
+  const ends: string[] = [];
+  const end = () => void ends.push("end");
   const slow = open({ noteLast: never }, async (ms) => void waits.push(ms));
-  await expect(slow.lazy.noteLast(() => {})).rejects.toThrow("not noted in time");
-  expect(waits).toEqual([longestGoodbye]);
+  await slow.lazy.noteLast(end);
+  expect([waits, ends]).toEqual([[longestGoodbye], ["end"]]);
   const broken = open();
   broken.loads.failures = 1;
-  await expect(broken.lazy.noteLast(() => {})).rejects.toThrow("no signal");
-  await expect(broken.lazy.noteLast(() => {})).resolves.toBeUndefined();
-  expect(broken.calls).toEqual(["note last"]);
+  await broken.lazy.noteLast(end);
+  expect(ends).toEqual(["end", "end"]);
+  const both = open({ noteLast: async (done) => done() }, async () => {});
+  await both.lazy.noteLast(end);
+  expect(ends).toHaveLength(3);
 });

@@ -19,6 +19,7 @@ import {
   guestsFirstKey,
   isVouched,
   offeredToKey,
+  onlyOwnerKey,
   ownerKey,
   removedKey,
   storageBehind,
@@ -53,7 +54,10 @@ class Household {
   readonly unknowable = new Set<string>();
   /** Such a tab remembers what two people learned in it, and can write both back: `IsMixed` in `AccountAreas.tla`. */
   readonly #inOldTab = new Set<string>();
-  /** What somebody learned while the app knew that everything in the area was theirs. */
+  /**
+   * What somebody learned while the app knew that everything in the area was theirs, and what they have not said no to: a
+   * question is about everything that is new in an area together.
+   */
   readonly #knownOf = new Map<string, Person>();
   readonly faults: string[] = [];
   readonly #tokens = new Map<string, Person>();
@@ -61,6 +65,7 @@ class Household {
   /** The old tab remembers the first area as it was when somebody used the tab last. */
   readonly #oldPlaces = createPlaceStore(() => this.all);
   hasSignal = true;
+  canRead = true;
   asked = 0;
   #names = 0;
   #lastOpened = "";
@@ -90,7 +95,10 @@ class Household {
     const sync = createSync({
       browser,
       session,
-      openDb: async () => ({ memoryBank: emptyBank }),
+      openDb: async () => {
+        if (!this.canRead) throw new Error("the saved phrases cannot be read");
+        return { memoryBank: emptyBank };
+      },
       openDatabase,
       deleteDatabase: async () => {},
       emptyDatabase: async () => {},
@@ -208,6 +216,11 @@ class Household {
       this.#tokens.delete(token);
       await this.tab.billing.getLearnerEntitlement().catch(() => undefined);
     },
+    "the session ends and nothing can be noted": async (actor) => {
+      this.canRead = false;
+      await this.steps["the Pass hears that the session has ended"]?.(actor);
+      this.canRead = true;
+    },
     "start empty": async () => {
       if (this.tab.session.read() !== null) return;
       await this.tab.sync.left.leave();
@@ -243,6 +256,7 @@ class Household {
       }
       const isTheirs = unknown.every((id) => this.author.get(id) === person);
       await (isTheirs ? question.yes() : question.no());
+      if (!isTheirs) for (const id of unknown) this.#knownOf.delete(id);
       await this.start();
     },
     "the signal goes": async () => {
@@ -319,11 +333,12 @@ class Household {
     this.#blame("lost", lost);
   }
 
-  /** Whether the area got its owner from an old tab or an earlier release, and nothing says what they had learned. */
+  /** Whether nothing says what the owner had learned: they are from an old tab, or something could not be noted. */
   #isOnlyOfOwner(prefix: string): boolean {
     const [owner, ...notes] = [ownerKey, recordKey, guestsFirstKey].map((key) =>
       this.all.getItem(prefix + key),
     );
+    if (this.all.getItem(prefix + onlyOwnerKey) !== null) return true;
     return owner !== null && notes.every((note) => note === null);
   }
 
@@ -407,6 +422,7 @@ export async function walkOneHousehold(numRuns: number, seed: number) {
       "sign out in the old tab",
       "the session ends",
       "the Pass hears that the session has ended",
+      "the session ends and nothing can be noted",
     ),
     isHurried,
   }).map(({ actor: one, first, second, end, isHurried: hurried }) =>

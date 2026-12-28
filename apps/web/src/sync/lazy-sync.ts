@@ -1,6 +1,7 @@
 import type { NoteLast, SessionStore } from "../billing/session-store.ts";
 import type { LeftProgress } from "../features/settings/left-progress.ts";
 import type { UnclaimedOffer } from "../features/settings/unclaimed-rows.tsx";
+import { leaveToOwner } from "../lib/area.ts";
 import { showsLeftProgress, type SharedBrowser } from "../lib/area-owners.ts";
 import type { Sync } from "./create-sync.ts";
 import type { UnclaimedQuestion } from "./unclaimed.ts";
@@ -11,7 +12,7 @@ export interface ProgressSync {
   start(): void;
   /** The last exchange before a sign-out. It never rejects, and takes three seconds at most. */
   sendLast(): Promise<void>;
-  /** It rejects when it takes longer than that. */
+  /** It ends the session after three seconds at most. */
   readonly noteLast: NoteLast;
   /** Looks for progress to ask about, once the first exchange is over. */
   lookOnce(): Promise<UnclaimedQuestion | undefined>;
@@ -74,10 +75,19 @@ export function createLazySync(
       return Promise.race([sent, sleep(longestGoodbye)]);
     },
     async noteLast(end) {
-      const tooLate = sleep(longestGoodbye).then(() => {
-        throw new RangeError("it was not noted in time");
-      });
-      await Promise.race([sync().then((one) => one.noteLast(end)), tooLate]);
+      let isOver = false;
+      const endOnce = () => {
+        if (isOver) return;
+        isOver = true;
+        end();
+      };
+      const withoutNote = () => {
+        if (isOver) return;
+        leaveToOwner(browser.area, session);
+        endOnce();
+      };
+      const noted = sync().then((one) => one.noteLast(endOnce), withoutNote);
+      await Promise.race([noted, sleep(longestGoodbye).then(withoutNote)]);
     },
     async lookOnce() {
       await started.promise;

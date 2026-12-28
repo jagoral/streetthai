@@ -24,6 +24,7 @@ on:
       - apps/web/drizzle/**
       - apps/web/src/billing/**
       - apps/web/src/features/account/**
+      - apps/web/src/features/paywall/**
       - apps/web/src/features/settings/**
       - apps/web/src/lib/area*.ts
       - apps/web/src/lib/payment-hold.ts
@@ -39,6 +40,7 @@ on:
       - apps/web/tests/saved-walks.ts
       - apps/web/tests/sync.verify.test.ts
       - apps/web/tests/two-devices-server.ts
+      - e2e/fake-checkout.ts
       - e2e/network-guard.ts
       - e2e/two-devices/**
       - playwright.two-devices.config.ts
@@ -70,6 +72,7 @@ on:
       - apps/web/drizzle/**
       - apps/web/src/billing/**
       - apps/web/src/features/account/**
+      - apps/web/src/features/paywall/**
       - apps/web/src/features/settings/**
       - apps/web/src/lib/area*.ts
       - apps/web/src/lib/payment-hold.ts
@@ -85,6 +88,7 @@ on:
       - apps/web/tests/saved-walks.ts
       - apps/web/tests/sync.verify.test.ts
       - apps/web/tests/two-devices-server.ts
+      - e2e/fake-checkout.ts
       - e2e/network-guard.ts
       - e2e/two-devices/**
       - playwright.two-devices.config.ts

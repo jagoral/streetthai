@@ -38,8 +38,8 @@ export function ClaimDialog({ question, onClose, loadAnew, ...sheet }: ClaimDial
   }
 
   if (step === "added" || step === "answered elsewhere") {
-    const one = isOne(question);
-    const title = one ? "The phrase is added" : "The phrases are added";
+    const [title, it, belongs] =
+      addedWords[Math.min(question.found.phrases.length, 2)] ?? addedWords[0];
     return (
       <QuestionSheet
         open
@@ -47,8 +47,8 @@ export function ClaimDialog({ question, onClose, loadAnew, ...sheet }: ClaimDial
         title={step === "added" ? title : "You have already answered"}
         text={
           step === "added"
-            ? `${one ? "It now belongs" : "They now belong"} to your account.`
-            : `In another tab of the app, somebody has answered yes. ${one ? "The phrase is" : "The phrases are"} in your account now.`
+            ? `${it} now ${belongs} to your account.`
+            : `In another tab of the app, somebody has answered yes. ${it} now ${belongs} to your account.`
         }
       >
         <button type="button" onClick={loadAnew} className={answerClassName}>
@@ -76,6 +76,9 @@ const problems: Partial<Record<Step, string>> = {
   paying: "A payment is open in another tab. Finish it or close it first, and then answer here.",
 };
 
-function isOne({ found: { phrases } }: UnclaimedQuestion): boolean {
-  return phrases.length === 1;
-}
+/** By the number of phrases: none, one, and more. */
+const addedWords = [
+  ["The progress is added", "This progress", "belongs"],
+  ["The phrase is added", "This phrase", "belongs"],
+  ["The phrases are added", "These phrases", "belong"],
+] as const;

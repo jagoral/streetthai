@@ -10,6 +10,8 @@ import {
   databaseBehind,
   guestsFirstKey,
   isVouched,
+  leaveToOwner,
+  onlyOwnerKey,
   offeredToKey,
   ownerKey,
   removedKey,
@@ -21,7 +23,12 @@ import { AnsweredElsewhereError } from "../features/account/answered-elsewhere.t
 import { beforeLearning, type SharedBrowser } from "../lib/area-owners.ts";
 import type { InTurn } from "../lib/in-turn.ts";
 import { PaymentOpenError } from "../lib/payment-hold.ts";
-import { recordKey, type AreaRecord, type AreaRecordOptions } from "./area-record.ts";
+import {
+  AreaLeftError,
+  recordKey,
+  type AreaRecord,
+  type AreaRecordOptions,
+} from "./area-record.ts";
 import type { OldDatabase } from "./delete-old-areas.ts";
 import { beginArea, fillArea } from "./new-area.ts";
 import { newSince, shareOfOthers } from "./new-since.ts";
@@ -89,7 +96,10 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
     };
     const found = newSince(kept?.entries, now.entries);
     if (found === undefined) {
-      if (stillHere() !== undefined) vouch(area.openStorage(), asked.token);
+      if (stillHere() !== undefined) {
+        vouch(area.openStorage(), asked.token);
+        area.openStorage().removeItem(onlyOwnerKey);
+      }
       return undefined;
     }
     return {
@@ -98,7 +108,7 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
         inAreaTurn(async () => {
           if (stillHere() === undefined) throw new RangeError("somebody else is signed in now");
           vouch(area.openStorage(), asked.token);
-          area.openStorage().removeItem(guestsFirstKey);
+          for (const key of [guestsFirstKey, onlyOwnerKey]) area.openStorage().removeItem(key);
           await record.note(() => stillHere() !== undefined).catch(() => undefined);
         }),
       no: () =>
@@ -144,7 +154,7 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
     all.setItem(areaKey, to);
     all.removeItem(from + sessionKey);
     if (kept !== undefined) giveUp(all, from, now, signedIn.learnerId);
-    all.removeItem(from + guestsFirstKey);
+    for (const key of [guestsFirstKey, onlyOwnerKey]) all.removeItem(from + key);
     all.removeItem(from + ownerKey);
   }
 
@@ -153,7 +163,13 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
     async noteLast(end) {
       const signedIn = signedInHere();
       if (signedIn === null || !isVouched(area.openStorage(), signedIn.token)) return end();
-      await record.note(() => signedInHere()?.token === signedIn.token, end);
+      await record
+        .note(() => signedInHere()?.token === signedIn.token, end)
+        .catch((error: unknown) => {
+          if (error instanceof AreaLeftError) return;
+          leaveToOwner(area, session);
+          end();
+        });
     },
     async isAllTheirs() {
       const signedIn = signedInHere();

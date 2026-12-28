@@ -116,7 +116,9 @@ export async function signOut(
   const signedIn = session.read();
   if (sharedBrowser !== undefined && signedIn !== null) {
     await runBestEffort(() => sharedBrowser.sendLast?.());
-    await runBestEffort(() => leaveArea(sharedBrowser, signedIn));
+    await leaveArea(sharedBrowser, signedIn).catch((error: unknown) => {
+      if (error instanceof PaymentOpenError) throw error;
+    });
     void runBestEffort(() => billingApi.signOut());
     sharedBrowser.loadAnew("/");
     return true;
