@@ -25,7 +25,6 @@ import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { ThaiWindow } from "../../stage/thai-window.tsx";
 import { livingPlateFiles } from "./pictures/files.ts";
-import { SoundsLink, strokesTitle } from "../sounds/sounds-link.tsx";
 import { AddToOrder } from "./add-to-order.tsx";
 import { dishGroups, inMenuOrder, kindTitles } from "./dish-groups.ts";
 import { dishListName } from "./dish-list-name.ts";
@@ -342,12 +341,6 @@ function Order({ dish, said, sound: handle, audio, slower, voice, motion, saying
               {said.otherMeat !== undefined &&
                 said.otherMeat.charAt(0).toLowerCase() + said.otherMeat.slice(1)}
             </p>
-            <SoundsLink
-              name="dish-sounds"
-              className="text-ui-sm whitespace-nowrap text-muted-foreground underline underline-offset-4 hover:text-foreground grand:text-ui-md"
-            >
-              {strokesTitle}
-            </SoundsLink>
           </div>
           <p className="pt-[calc(3*var(--air))] text-ui-lead-lg text-pretty grand:text-[1.375rem] grand:leading-8">
             {said.description}

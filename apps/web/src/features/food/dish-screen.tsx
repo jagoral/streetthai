@@ -11,7 +11,6 @@ import { hiddenForFood, hiddenUnderHeadForFood } from "../../components/device-m
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
-import { SoundsLink, strokesTitle } from "../sounds/sounds-link.tsx";
 import { AddToOrder } from "./add-to-order.tsx";
 import { changeNote } from "./change-note.ts";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
@@ -119,49 +118,56 @@ export function DishScreen({
   return (
     <ScreenFrame
       slot="dish-page"
-      headerClassName="dish-cloth block pr-0 pl-0"
+      headerClassName="dish-cloth contents"
       header={
-        <div
-          data-kind={kind}
-          data-cloth={slug}
-          data-settled={settled}
-          className={cn(
-            "tablecloth @container flex flex-col items-center rounded-b-4xl pt-2 pb-3 compact:pt-1.5 short:pb-2",
-            hiddenUnderHeadForFood,
-          )}
-        >
-          <div className="flex w-full flex-wrap items-center gap-y-1 pr-2.5 pl-1">
+        <>
+          <div className="sticky top-[calc(env(safe-area-inset-top,0px)+0.375rem)] z-20 h-0">
             <Link
               {...back.link}
               onClick={(event) => {
                 if (isPlainClick(event)) onBack?.();
               }}
               aria-label={`Back to ${back.name}`}
-              className={cn(iconButtonClassName, "text-[#112d4e] outline-[#112d4e]")}
+              className={cn(
+                iconButtonClassName,
+                "ml-1 bg-[#fffffff2] text-[#112d4e] shadow-[0_2px_6px_rgb(20_30_50/0.18)] outline-[#112d4e]",
+              )}
             >
               <Chevron direction="back" className="size-5.5" />
             </Link>
-            <div className="min-w-0 flex-1 @max-[15rem]:order-last @max-[15rem]:basis-full @max-[15rem]:px-2.5">
-              <h1
-                tabIndex={-1}
-                className="text-[1.5rem] leading-7 font-medium tracking-[-0.02em] text-balance wrap-anywhere outline-none compact:text-[1.375rem] short:text-[1.25rem]"
-              >
-                {said.name}
-              </h1>
+          </div>
+          <div
+            data-kind={kind}
+            data-cloth={slug}
+            data-settled={settled}
+            className={cn(
+              "tablecloth @container flex flex-col items-center rounded-b-4xl pt-2 pb-3 compact:pt-1.5 short:pb-2",
+              hiddenUnderHeadForFood,
+            )}
+          >
+            <div className="flex min-h-11 w-full items-center pr-2.5 pl-14">
+              <div className="min-w-0 flex-1">
+                <h1
+                  tabIndex={-1}
+                  className="text-[1.5rem] leading-7 font-medium tracking-[-0.02em] text-balance wrap-anywhere outline-none compact:text-[1.375rem] short:text-[1.25rem]"
+                >
+                  {said.name}
+                </h1>
+              </div>
+            </div>
+            <LivingPlate dish={dish} {...said.plateOf(slug)} className="dish-plate-phone" />
+            <div className="[&_button]:scroll-mb-36">
+              <AddToOrder
+                changes={said.changes}
+                chosen={chosen}
+                onToggle={(change) => {
+                  said.toggle(change.id);
+                  sound.stop();
+                }}
+              />
             </div>
           </div>
-          <LivingPlate dish={dish} {...said.plateOf(slug)} className="dish-plate-phone" />
-          <div className="[&_button]:scroll-mb-36">
-            <AddToOrder
-              changes={said.changes}
-              chosen={chosen}
-              onToggle={(change) => {
-                said.toggle(change.id);
-                sound.stop();
-              }}
-            />
-          </div>
-        </div>
+        </>
       }
       footerClassName="z-20 bg-background before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-4 before:bg-linear-to-t before:from-background before:to-transparent pt-2 pb-[max(20px,env(safe-area-inset-bottom,0px))] compact:pb-[max(12px,env(safe-area-inset-bottom,0px))] short:pt-1.5 short:pb-[max(8px,env(safe-area-inset-bottom,0px))]"
       footer={
@@ -231,12 +237,6 @@ export function DishScreen({
           {note !== undefined && <p className="text-ui-md text-pretty">{note}</p>}
           <TasteAdvice sentences={adviceOf(slug, said)} className="text-ui-md" />
         </div>
-        <SoundsLink
-          name="dish-sounds"
-          className="my-1 flex min-h-11 items-center self-start text-ui-md font-medium underline underline-offset-4"
-        >
-          {strokesTitle}
-        </SoundsLink>
         <NotEverything className="border-t border-border pt-4 pb-6" />
       </div>
     </ScreenFrame>

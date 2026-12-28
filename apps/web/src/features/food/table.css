@@ -608,6 +608,7 @@ html:active-view-transition-type(dish) {
 /* A phone on its side: the cloth with the plate and its buttons on the left, the words on the right. */
 @media (height < 28rem) and (width >= 40rem) and (width < 1024px) {
   .dish-cloth {
+    display: block;
     position: fixed;
     inset: 0 auto 0 env(safe-area-inset-left, 0px);
     width: 42%;

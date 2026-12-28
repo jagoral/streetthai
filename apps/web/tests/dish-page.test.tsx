@@ -433,6 +433,22 @@ test.each([
   },
 );
 
+test.each([
+  [320, 568],
+  [390, 844],
+  [640, 400],
+])("at %i x %i the way back stays in sight at the end of the page", async (width, height) => {
+  await page.viewport(width, height);
+  const { address } = await mountApp("/food/pad-kra-pao", { content: today });
+  const back = page.getByRole("link", { name: "Back to Food", exact: true });
+  await expect.element(back).toBeVisible();
+  window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" });
+  expect(window.scrollY).toBeGreaterThan(50);
+  await expect.element(back).toBeInViewport({ ratio: 1 });
+  await back.click();
+  await expect.poll(address).toBe("/food");
+});
+
 function footerOfPage(): Element {
   return slotOf("screen-footer");
 }

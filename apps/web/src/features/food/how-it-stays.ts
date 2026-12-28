@@ -34,7 +34,7 @@ export function howItStays(
     return more.length > 0
       ? `There is no Thai sentence here for ${more.length + 1} of your wishes.`
       : `There is no Thai sentence for ${orderChanges[missing].toLowerCase()} here.`;
-  if (memory.orders.has(dish.slug)) return "Kept for next time.";
+  if (memory.orders.has(dish.slug)) return "Kept for this dish.";
   const [first, ...others] = chosen;
   if (first !== undefined)
     return others.length > 0

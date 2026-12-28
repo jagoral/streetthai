@@ -13,6 +13,7 @@ import { StageSlower } from "../../stage/stage-controls.tsx";
 import { keepFocus } from "../../stage/stage-keys.ts";
 import { useStageWindow, type StageWindow } from "../../stage/stage-window.ts";
 import type { WordsBox } from "../../stage/stage-words.tsx";
+import { SoundsLink, strokesTitle } from "../sounds/sounds-link.tsx";
 import { MeatChoice } from "./meat-choice.tsx";
 import { OrderWords } from "./order-words.tsx";
 import { QuietWords } from "./quiet-words.tsx";
@@ -239,6 +240,17 @@ export function OrderSlip({
                 />
               )}
             </div>
+            {index === 0 && (
+              <SoundsLink
+                name="dish-sounds"
+                className={cn(
+                  "flex w-fit items-center text-ui-sm text-muted-foreground underline underline-offset-4 hover:text-foreground grand:text-ui-md",
+                  isPhone ? "-mt-1 -mb-2 min-h-11" : "min-h-7",
+                )}
+              >
+                {strokesTitle}
+              </SoundsLink>
+            )}
             {!isPhone && <ChangeNote slug={slug} change={chosen[index - 1]} />}
           </li>
         ))}

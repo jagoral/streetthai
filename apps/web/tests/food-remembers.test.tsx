@@ -48,7 +48,7 @@ test.each([
     await expect.element(page.getByRole("button", { name: /^Play: A bit less oil/ })).toBeVisible();
     await expect.element(page.getByText("Less oil: your wish for every dish.")).toBeVisible();
     await wish("Less oil").click();
-    await expect.element(page.getByText("Kept for next time.")).toBeVisible();
+    await expect.element(page.getByText("Kept for this dish.")).toBeVisible();
     await backToFood();
     expect(cardOf("khao-pad")).not.toContain("You ask for");
     expect(cardOf("pad-see-ew")).toContain("You ask for: less oil");
@@ -209,7 +209,7 @@ test.each([
     await page.viewport(width, height);
     await openDish("Pad kra pao");
     const what = page.getByText("Each button adds a Thai sentence.");
-    const stays = page.getByText("Kept for next time.");
+    const stays = page.getByText("Kept for this dish.");
     await expect.element(what).toBeVisible();
     await wish("Less spicy").click();
     await expect.element(stays).toBeVisible();
