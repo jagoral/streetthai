@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test";
+import { startWith } from "./first-phrase.ts";
 import { expect, test } from "./network-guard.ts";
 
 test.use({ viewport: { width: 390, height: 844 }, isNew: true });
@@ -8,11 +9,10 @@ test("a new version waits through the first conversation and opens with the next
 }) => {
   await page.goto("/");
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
-  await page.getByRole("button", { name: "kâ", exact: true }).click();
-  await page.getByRole("button", { name: "Start" }).click();
+  await startWith(page, "Women");
   const title = page.getByRole("heading", { level: 1 });
   await expect(title).toHaveText("Hello!");
-  const next = page.getByRole("button", { name: "Next", exact: true });
+  const next = page.getByRole("button", { name: "Next line", exact: true });
   await expect(next).toBeFocused();
   await expect(page.locator('[data-slot="conversation-player"]')).toHaveAttribute(
     "data-guarded",

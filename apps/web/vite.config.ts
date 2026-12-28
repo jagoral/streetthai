@@ -30,7 +30,7 @@ const appShell = "phrases/app-shell";
  * Routes prerendered to static HTML, which the service worker precaches except for `pagesLeftOut`:
  * the root tabs, the Settings screens, one page per Topic, one Phrase Card per phrase, one page per
  * Build-up, the list of Word Sets and one page per set, the Sound
- * Spelling intro and the First Conversation when they are complete, Saved, and one dish page per dish this
+ * Spelling intro, the choice of the polite word, and the First Conversation when they are complete, Saved, and one dish page per dish this
  * build loads, the price drill, the phrases from earlier days, and the legal pages.
  */
 export const prerenderedRoutes: readonly string[] = [
@@ -43,6 +43,7 @@ export const prerenderedRoutes: readonly string[] = [
   ...(wordSets.length === 0 ? [] : ["/phrases/words"]),
   ...wordSets.map(({ id }) => `/phrases/words/${id}`),
   ...(catalog.hasSoundIntro ? ["/sounds"] : []),
+  "/polite-word",
   ...(catalog.hasFirstConversation ? ["/hello"] : []),
   ...(catalog.hasStallTalk ? ["/stall"] : []),
   "/saved",

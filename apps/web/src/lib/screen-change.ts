@@ -126,6 +126,7 @@ function depthOf(path: string): number {
   if (at === "/prices" || at === "/answers" || at === "/stall") return 1.75;
   if (at === "/earlier") return 1.9;
   if (isPhrase(at)) return 2;
+  if (at === "/polite-word") return 3;
   if (at === "/plans" || at === "/sounds" || at === "/hello") return 4;
   if (/^\/(privacy|terms|refund)$/.test(at)) return 5;
   return 1;

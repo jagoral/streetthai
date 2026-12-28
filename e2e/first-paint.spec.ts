@@ -13,25 +13,25 @@ test("before the app runs, the HTML already shows the right page, and remembers 
   );
   const heading = page.getByRole("heading", { level: 1 });
   const rail = page.getByRole("navigation", { name: "Main" });
-  const word = (name: string) => page.getByRole("button", { name, exact: true });
   const release = await holdTheApp(page);
 
   await page.goto("/", { waitUntil: "commit" });
   await expect(heading).toHaveText("Speak everyday Thai");
   await expect(rail).toHaveCount(0);
-  await word("kâ").click();
+  await page.getByRole("button", { name: "Start" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "false");
   await release();
-  await expect(heading).toHaveText(firstPhraseTitle());
+  await expect(heading).toHaveText(`Choose your polite “${firstPhraseTitle()}”`);
+  await page.getByRole("radio", { name: /^Women usually say/ }).click();
   await expect.poll(() => markOf(page, "streetthai.polite-word.v1")).toBe("ka");
   expect(await markOf(page, "streetthai.started.v1")).toBeNull();
 
   const releaseChosen = await holdTheApp(page);
   await page.reload({ waitUntil: "commit" });
-  await expect(heading).toHaveText(firstPhraseTitle());
-  await expect(word("kâ")).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("button", { name: "Start" }).click();
+  await expect(heading).toHaveText(`Choose your polite “${firstPhraseTitle()}”`);
   await releaseChosen();
+  await expect(page.getByRole("radio", { checked: true })).toHaveAccessibleName(/^Women/);
+  await page.getByRole("button", { name: "Go on" }).click();
   await page.getByRole("button", { name: "Skip" }).click();
   await expect(rail).toBeVisible();
 

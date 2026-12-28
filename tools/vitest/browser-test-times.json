@@ -55,7 +55,7 @@
   "apps/web/tests/home.test.tsx": 1,
   "apps/web/tests/in-turn.browser.test.ts": 0,
   "apps/web/tests/kept-clips.browser.test.ts": 0.3,
-  "apps/web/tests/landing.test.tsx": 7.4,
+  "apps/web/tests/landing.test.tsx": 4.5,
   "apps/web/tests/launch-image.browser.test.ts": 0.2,
   "apps/web/tests/learner-shell.test.tsx": 5.2,
   "apps/web/tests/learner-voice.test.tsx": 1.2,

@@ -24,6 +24,8 @@ export interface OpenOptions {
   readonly conversation?: FirstConversation;
   readonly isWide?: boolean;
   readonly isGreeted?: boolean;
+  /** Whether somebody new goes through it. The words of the header are then the longest. */
+  readonly isIntroduction?: boolean;
 }
 
 export interface Opened {
@@ -44,6 +46,7 @@ export async function openConversation(place: Place, options: OpenOptions = {}):
     conversation = whole,
     isWide = false,
     isGreeted = false,
+    isIntroduction = true,
   } = options;
   const audio = new FakeAudioPlayer();
   const log: string[] = [];
@@ -66,6 +69,7 @@ export async function openConversation(place: Place, options: OpenOptions = {}):
             firstChoices={firstChoices}
             isWide={isWide}
             isGreeted={isGreeted}
+            isIntroduction={isIntroduction}
             onChoices={keepIn(kept)}
             onLeave={() => log.push("left")}
             onSkip={() => log.push("skipped")}

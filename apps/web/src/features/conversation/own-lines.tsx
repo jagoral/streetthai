@@ -5,7 +5,7 @@ import { ConversationLine } from "./conversation-line.tsx";
 import type { EndPage } from "./conversation-places.ts";
 import { endPageCopy, failedText, saidMeaning, spokenLine } from "./conversation-copy.ts";
 import type { ConversationRun } from "./conversation-run.ts";
-import { stopsAtGap, type ConversationStep } from "./conversation-steps.ts";
+import { keepsOwnWord, type ConversationStep } from "./conversation-steps.ts";
 import type { FittedConversationLine } from "./line-fit.ts";
 
 export interface OwnLinesProps {
@@ -99,7 +99,7 @@ export function OwnLines({
         const line = fits[index];
         const isPlaying = run.saying?.what === index;
         const look = {
-          isOpen: !isPlaying || stopsAtGap(step.key, run.choices),
+          isOpen: !isPlaying || keepsOwnWord(step.key, run.choices),
           choices: run.choices,
         };
         const meaning = saidMeaning(step, run.choices, isPlaying);

@@ -16,14 +16,14 @@ const landing = 600;
 test("the whole way through: ten lines, the Learner's own lines, and Talk with Bee", async () => {
   const opened = await openConversation({ part: "learn", key: "hello" });
   const titles = [title()];
-  const goOn = async (name = "Next, without playing") => {
+  const goOn = async (name = "Next line, without playing") => {
     await pressText(name);
     await glide(opened.motion, 800);
     titles.push(title());
   };
   await goOn();
   await goOn();
-  await goOn("Next");
+  await goOn("Next line");
   await goOn();
   await goOn();
   await goOn("Poland");
@@ -31,7 +31,8 @@ test("the whole way through: ten lines, the Learner's own lines, and Talk with B
   await goOn("I’m studying.");
   await goOn();
   await goOn();
-  await goOn();
+  expect(place()).toBe("Introduction, 10 of 10");
+  await goOn("Next, without playing");
   expect(titles).toEqual([
     "Hello!",
     "My name’s Sam.",
@@ -58,13 +59,15 @@ test("the whole way through: ten lines, the Learner's own lines, and Talk with B
   await glide(opened.motion, 800);
   for (let line = 0; line < 11; line += 1) {
     const isBee = document.querySelector('[aria-label="Stop"]') !== null;
-    await pressText(isBee ? "Next, without playing" : "Next");
+    expect(place()).toBe(`Talk with Bee, ${line + 1} of 11`);
+    const next = line === 10 ? "Next" : "Next line";
+    await pressText(isBee ? `${next}, without playing` : next);
     await glide(opened.motion, 800);
   }
   expect(title()).toBe("You can introduce yourself in Thai.");
   const text = document.querySelector("main")?.textContent;
   expect(text).toContain(
-    "Say hello to someone today. You will find this conversation again in the Topic “Getting to know people”.",
+    "Say hello to someone today. You will find the introduction again under Phrases, in the Topic “Getting to know people”.",
   );
   expect(
     text?.match(/Topic/g),
@@ -107,7 +110,7 @@ test.each([360, 390])(
 describe("the ball and the voice", () => {
   test("Bee speaks once the ball has landed, and the clip was started in the tap", async () => {
     const { audio, motion } = await openConversation({ part: "learn", key: "ask-name" });
-    await press("Next, without playing");
+    await press("Next line, without playing");
     expect([audio.prepared.length, audio.started.length]).toEqual([1, 0]);
     await glide(motion, 400);
     expect(audio.started, "the ball is in the air").toEqual([]);
@@ -125,13 +128,13 @@ describe("the ball and the voice", () => {
       { part: "learn", key: "ask-name" },
       { soundStarts: "in-the-tap" },
     );
-    await press("Next, without playing");
+    await press("Next line, without playing");
     expect(audio.started).toHaveLength(1);
   });
 
   test("on the Learner's turn the ball lands as a ring at the start of the line", async () => {
     const { motion } = await openConversation({ part: "learn", key: "hello" });
-    await press("Next, without playing");
+    await press("Next line, without playing");
     await glide(motion, landing);
     const { look, x, y } = ball();
     const stroke = document.querySelector('[data-stroke="0"]')?.getBoundingClientRect();
@@ -162,11 +165,11 @@ describe("the ball and the voice", () => {
       await act(() => audio.setClipTime({ position: 0.02 + time / 25, length: 1.2 }));
       await watch(40);
     }
-    await press("Next, without playing");
+    await press("Next line, without playing");
     await watch(120);
     await press("Back");
     await watch(100);
-    await press("Next");
+    await press("Next line");
     await watch(700);
     expect(Math.max(...steps)).toBeLessThan(26);
     expect(Math.max(...steps), "it did move").toBeGreaterThan(5);
@@ -231,7 +234,7 @@ describe("the ball and the voice", () => {
   test("with less motion the ball is there at once, and Bee speaks a moment later", async () => {
     const motion = new FakeRideMotion(true);
     const { audio } = await openConversation({ part: "learn", key: "ask-name" }, { motion });
-    await press("Next, without playing");
+    await press("Next line, without playing");
     await act(() => motion.advance(10));
     const stroke = document.querySelector('[data-stroke="0"]')?.getBoundingClientRect();
     expect(ball().x).toBeCloseTo(stroke?.left ?? 0, 0);
@@ -244,7 +247,7 @@ describe("the ball and the voice", () => {
   test("on a slow phone, with a frame only every 100 ms, Bee does not speak later", async () => {
     const motion = new FakeRideMotion(true);
     const { audio } = await openConversation({ part: "learn", key: "ask-name" }, { motion });
-    await press("Next, without playing");
+    await press("Next line, without playing");
     const heard: number[] = [];
     for (let frame = 0; frame < 5; frame += 1) {
       await act(() => motion.advance(100));
@@ -277,7 +280,7 @@ test("after Start the neighbour says hello by themselves, once the page is there
   await glide(motion, 200);
   expect(audio.started).toHaveLength(1);
   await act(() => audio.finish());
-  expect(document.activeElement?.ariaLabel).toBe("Next");
+  expect(document.activeElement?.ariaLabel).toBe("Next line");
 });
 
 test("the ball does not jump at the end of a row, nor when a scrolled page goes to the next line", async () => {
@@ -309,7 +312,7 @@ test("on a usual desktop no line has to be scrolled", async () => {
   const { motion } = await openConversation({ part: "learn", key: "hello" }, { isWide: true });
   const { scrollHeight } = document.documentElement;
   expect(scrollHeight).toBeLessThanOrEqual(900);
-  await press("Next, without playing");
+  await press("Next line, without playing");
   await glide(motion, 350);
   expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(900);
 });
@@ -317,13 +320,13 @@ test("on a usual desktop no line has to be scrolled", async () => {
 describe("the name", () => {
   test("is written, stands in the line, and can be changed and removed", async () => {
     const { kept, motion } = await openConversation({ part: "learn", key: "own-name" });
-    await press("Next, without playing");
-    await press("Next");
+    await press("Next line, without playing");
+    await press("Next line");
     expect(title(), "a second tap at once does nothing").toBe("My name’s …");
     expect(guard()).toBe("true");
     await glide(motion, 350);
     expect(guard()).toBe("false");
-    expect(document.activeElement?.ariaLabel, "the main button goes on").toBe("Next");
+    expect(document.activeElement?.ariaLabel, "the main button goes on").toBe("Next line");
     expect(largeWords()).toEqual(["chʉ̂ʉ", "", "kráp"]);
     await pressText("Write your name");
     expect(document.activeElement).toBe(field());
@@ -331,7 +334,7 @@ describe("the name", () => {
     expect([title(), largeWords()]).toEqual(["My name’s Jo.", ["chʉ̂ʉ", "Jo", "kráp"]]);
     expect(document.activeElement?.textContent).toBe("Change your name");
     expect(kept.at(-1)?.name).toBe("Jo");
-    await press("Next");
+    await press("Next line");
     expect(document.querySelector("[data-small]")?.textContent).toContain("You: My name’s Jo.");
     await press("Back");
     await pressText("Change your name");
@@ -341,7 +344,7 @@ describe("the name", () => {
 
   test("Esc and Cancel leave the field as it was", async () => {
     await openConversation({ part: "learn", key: "own-name" });
-    await press("Next, without playing");
+    await press("Next line, without playing");
     await pressText("Write your name");
     await key("Escape");
     expect([field(), document.activeElement?.textContent]).toEqual([null, "Write your name"]);
@@ -354,25 +357,30 @@ describe("the name", () => {
     const { motion } = await openConversation({ part: "learn", key: "own-name" });
     await press("Play");
     await glide(motion, 50);
-    await press("Next, without playing");
-    expect([title(), document.activeElement?.ariaLabel]).toEqual(["My name’s …", "Next"]);
+    await press("Next line, without playing");
+    expect([title(), document.activeElement?.ariaLabel]).toEqual(["My name’s …", "Next line"]);
   });
 
-  test("no recording sounds under it: Play brings Sam back", async () => {
+  test("the written name stays while the recording says Sam, and the note says so", async () => {
     const { audio, motion } = await openConversation(
       { part: "learn", key: "own-name" },
       { choices: { name: "Jo" } },
     );
-    await press("Next, without playing");
+    await press("Next line, without playing");
+    await glide(motion, 350);
     await press("Play");
     await glide(motion, 300);
     expect(audio.started).toHaveLength(1);
-    expect([title(), largeWords()[1]]).toEqual(["My name’s Sam.", "sɛɛm"]);
+    expect([title(), largeWords()[1]]).toEqual(["My name’s Jo.", "Jo"]);
+    expect(document.querySelector("main")?.textContent).toContain(
+      "The recording says “Sam”. Say your own name.",
+    );
     await act(() => audio.finish());
-    expect(largeWords()[1]).toBe("Jo");
+    expect([title(), largeWords()[1]]).toEqual(["My name’s Jo.", "Jo"]);
+    expect(document.querySelector("main")?.textContent).not.toContain("“Sam”");
   });
 
-  test("the small line says Sam too while it sounds", async () => {
+  test("the small line keeps the name too, and says what sounds", async () => {
     const { audio } = await openConversation(
       { part: "learn", key: "ask-name" },
       { choices: { name: "Jo" } },
@@ -380,13 +388,12 @@ describe("the name", () => {
     expect(small()?.textContent).toContain("Jo");
     await act(() => small()?.click());
     expect(audio.started).toHaveLength(1);
-    expect(small()?.textContent).toContain("You: My name’s Sam.");
-    expect(small()?.textContent).toContain("sɛɛm");
+    expect(small()?.textContent).toBe("You: The recording says “Sam”.chʉ̂ʉJokráp");
     await act(() => audio.finish());
-    expect(small()?.textContent).not.toContain("sɛɛm");
+    expect(small()?.textContent).toBe("You: My name’s Jo.chʉ̂ʉJokráp");
   });
 
-  test("no recording sounds under it on the page of lines either", async () => {
+  test("the page of lines keeps it as well", async () => {
     const { audio, motion } = await openConversation(
       { part: "lines" },
       { choices: { name: "Jo", country: "another" } },
@@ -395,7 +402,7 @@ describe("the name", () => {
     await act(() => document.querySelectorAll<HTMLElement>("ol button")[1]?.click());
     await glide(motion, 350);
     expect(audio.started).toHaveLength(1);
-    expect(rowText(1)).toBe("My name’s Sam.chʉ̂ʉsɛɛmkráp");
+    expect(rowText(1)).toBe("The recording says “Sam”.chʉ̂ʉJokráp");
     await act(() => document.querySelectorAll<HTMLElement>("ol button")[3]?.click());
     expect([rowText(1), rowText(3)]).toEqual(["My name’s Jo.chʉ̂ʉJokráp", "I’m from …maajàakkráp"]);
     await glide(motion, 350);
@@ -426,7 +433,7 @@ describe("the name", () => {
 
 test("while Bee speaks from memory only “Listen to Bee.” is there, and then who speaks", async () => {
   const { audio, motion } = await openConversation({ part: "talk", key: "own-hello" });
-  await press("Next");
+  await press("Next line");
   expect(title()).toBe("Listen to Bee.");
   expect(speakerLabel()?.checkVisibility({ visibilityProperty: true })).toBe(false);
   await glide(motion, landing);
@@ -439,19 +446,19 @@ test("while Bee speaks from memory only “Listen to Bee.” is there, and then 
 describe("the questions", () => {
   test("a double tap on the arrow skips no line", async () => {
     const { motion } = await openConversation({ part: "learn", key: "hello" });
-    await press("Next, without playing");
+    await press("Next line, without playing");
     const line = title();
     await glide(motion, 280);
-    await press("Next, without playing");
+    await press("Next line, without playing");
     expect(title()).toBe(line);
     await glide(motion, 200);
-    await press("Next, without playing");
+    await press("Next line, without playing");
     expect(title()).not.toBe(line);
   });
 
   test("a double tap on Next does not answer for the Learner", async () => {
     const { motion } = await openConversation({ part: "learn", key: "name" });
-    await press("Next, without playing");
+    await press("Next line, without playing");
     await glide(motion, 700);
     await pressText("India");
     expect(title()).toBe("Where are you from?");
@@ -463,7 +470,7 @@ describe("the questions", () => {
   test("every word that the first line shares with the small one over the second keeps its name", async () => {
     await openConversation({ part: "learn", key: "hello" });
     const large = glides("section");
-    await press("Next, without playing");
+    await press("Next line, without playing");
     expect(glides("[data-small]")).toEqual(large);
   });
 
@@ -480,7 +487,7 @@ describe("the questions", () => {
       { part: "learn", key: "name" },
       { wordMotion },
     );
-    await press("Next, without playing");
+    await press("Next line, without playing");
     const group = document.querySelector('[role="group"][data-question]');
     expect(faded, "they come in once").toContain(group);
     await glide(motion, landing);
@@ -491,7 +498,7 @@ describe("the questions", () => {
 
   test("wait for an answer, and the focus goes from Play to the title", async () => {
     const { audio, motion } = await openConversation({ part: "learn", key: "name" });
-    await press("Next, without playing");
+    await press("Next line, without playing");
     expect(document.activeElement?.ariaLabel).toBe("Stop");
     await glide(motion, landing);
     await act(() => audio.finish());
@@ -508,7 +515,7 @@ describe("the questions", () => {
 
   test("the answers can be chosen while Bee still speaks", async () => {
     const { audio, motion } = await openConversation({ part: "learn", key: "own-country" });
-    await press("Next, without playing");
+    await press("Next line, without playing");
     await glide(motion, landing);
     expect(audio.started).toHaveLength(1);
     await glide(motion, 800);
@@ -532,7 +539,7 @@ describe("the questions", () => {
 describe("what a screen reader hears", () => {
   test("nothing while a clip plays, and one sentence after it", async () => {
     const { audio, motion } = await openConversation({ part: "learn", key: "ask-name" });
-    await press("Next, without playing");
+    await press("Next line, without playing");
     expect(voice()).toBe("");
     await glide(motion, landing);
     expect(voice()).toBe("");
@@ -549,7 +556,7 @@ describe("what a screen reader hears", () => {
     const url = audio.started[0] ?? "";
     await act(() => audio.fail(new ClipPlaybackError(url)));
     expect(voice()).toContain("This recording did not load.");
-    await press("Next, without playing");
+    await press("Next line, without playing");
     expect(title()).toBe("My name’s Bee.");
   });
 
@@ -670,7 +677,7 @@ describe("on a desktop", () => {
 
   test("while Next has the focus, Space still says the line of the Learner and skips nothing", async () => {
     const { audio, motion } = await openConversation({ part: "talk", key: "own-hello" }, wide);
-    expect(document.activeElement?.ariaLabel).toBe("Next");
+    expect(document.activeElement?.ariaLabel).toBe("Next line");
     await userEvent.keyboard(" ");
     await glide(motion, 700);
     expect(title()).toBe("Hello!");
@@ -682,7 +689,7 @@ describe("on a desktop", () => {
     blur();
     await userEvent.keyboard("{Enter}{Enter}");
     expect(title()).toBe("Listen to Bee.");
-    expect(document.activeElement?.ariaLabel).toBe("Next, without playing");
+    expect(document.activeElement?.ariaLabel).toBe("Next line, without playing");
     await key("ArrowRight");
     expect(title()).toBe("Listen to Bee.");
     await glide(motion, 450);
@@ -754,4 +761,9 @@ function glides(line: string): readonly (string | undefined)[] {
 /** The words over the title that say who speaks. */
 function speakerLabel(): HTMLElement | null {
   return document.querySelector<HTMLElement>("main section p");
+}
+
+/** What the header says about the open line. */
+function place(): string | null | undefined {
+  return document.querySelector('[data-slot="conversation-place"]')?.textContent;
 }
