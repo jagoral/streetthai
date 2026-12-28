@@ -23,11 +23,11 @@ import { OrderSlip } from "./order-slip.tsx";
 import { ShowTheVendor } from "./show-the-vendor.tsx";
 import { adviceOf, TasteAdvice, TasteLine } from "./taste-line.tsx";
 import { clipsOf, useDishOrder } from "./use-dish-order.ts";
-import { useEndedWish } from "./use-ended-wish.ts";
 import { FromMemoryLink } from "./from-memory-link.tsx";
 import { useFromMemory } from "./use-from-memory.ts";
 import { useOrderSound } from "./use-order-sound.ts";
 import { useSpokenLines } from "./use-spoken-lines.ts";
+import { useWishNews } from "./use-wish-news.ts";
 
 export interface DishScreenProps {
   dish: Dish;
@@ -84,8 +84,8 @@ export function DishScreen({
     playbackRate,
     onHeard: sound.heardAll,
   });
-  const news = useEndedWish(food, slug);
-  const newest = news === undefined ? sound.unheard.at(-1) : undefined;
+  const news = useWishNews(food, slug);
+  const newest = sound.unheard.at(-1);
   const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
   const settled = useHydrated();
   const [isLonger, setIsLonger] = useState(false);
@@ -149,13 +149,15 @@ export function DishScreen({
       footerClassName="z-20 bg-background before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-4 before:bg-linear-to-t before:from-background before:to-transparent pt-2 pb-[max(20px,env(safe-area-inset-bottom,0px))] compact:pb-[max(12px,env(safe-area-inset-bottom,0px))] short:pt-1.5 short:pb-[max(8px,env(safe-area-inset-bottom,0px))]"
       footer={
         <div className="relative mx-auto flex max-w-[390px] px-2">
-          <NewLineBelow place={newest} says={newest === undefined ? undefined : says[newest]} />
-          <p
-            aria-live="polite"
-            className="absolute inset-x-0 bottom-full z-10 bg-background pt-2 pb-3 text-center text-ui-md not-empty:before:absolute not-empty:before:inset-x-0 not-empty:before:bottom-full not-empty:before:h-4 not-empty:before:bg-linear-to-t not-empty:before:from-background not-empty:before:to-transparent empty:py-0"
-          >
-            {news}
-          </p>
+          <div className="absolute inset-x-0 bottom-full z-10">
+            <p
+              aria-live="polite"
+              className="relative bg-background text-center text-ui-md leading-5 text-muted-foreground not-empty:before:absolute not-empty:before:inset-x-0 not-empty:before:bottom-full not-empty:before:h-4 not-empty:before:bg-linear-to-t not-empty:before:from-background not-empty:before:to-transparent not-has-[+div>button]:-mb-1"
+            >
+              {news}
+            </p>
+            <NewLineBelow place={newest} says={newest === undefined ? undefined : says[newest]} />
+          </div>
           <ShowTheVendor said={said} voice={voice} playback={spoken} onOpen={sound.stop} />
         </div>
       }

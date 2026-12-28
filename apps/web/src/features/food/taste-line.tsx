@@ -41,19 +41,6 @@ export function adviceOf(slug: string, { advice }: Pick<DishOrder, "advice">): r
   return [...(dishTastes[slug]?.advice ?? []), ...advice];
 }
 
-/**
- * That a dish is usually not spicy, in a whole sentence with what can taste hot with it all the same. Nothing for a
- * dish whose line does not say so.
- */
-export function mildSentence(slug: string): string | undefined {
-  const taste = dishTastes[slug];
-  if (taste?.words[0] !== "not spicy") return undefined;
-  const { hotBeside, isPeppery = false } = taste;
-  const beside = hotBeside === undefined ? "" : butHot[hotBeside];
-  const pepper = beside === "" ? ", but often peppery" : ", and the dish is often peppery";
-  return `This dish is usually not spicy${beside}${isPeppery ? pepper : ""}.`;
-}
-
 /** The words in the order of a sentence: what can taste hot with a mild dish stands last, right after "not spicy". */
 function wordsOf({ words, hotBeside, isPeppery }: DishTaste): readonly string[] {
   const [first, ...others] = words;

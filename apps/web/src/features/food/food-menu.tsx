@@ -132,7 +132,7 @@ export function FoodMenu({ dishes, memory, food }: FoodMenuProps) {
             )}
           >
             {kept.everywhere.length > 0
-              ? `Where it fits, you ask for: ${inWords(kept.everywhere)}. Open a dish to change it.`
+              ? `Where it fits, you ask for: ${inWords(kept.everywhere)}. To change it, open a dish that has it.`
               : "Open a dish to learn how to order it in Thai."}
           </p>
         )}

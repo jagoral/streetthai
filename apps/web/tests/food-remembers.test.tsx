@@ -37,7 +37,11 @@ test.each([
 
     await backToFood();
     await expect
-      .element(page.getByText("Where it fits, you ask for: less oil. Open a dish to change it."))
+      .element(
+        page.getByText(
+          "Where it fits, you ask for: less oil. To change it, open a dish that has it.",
+        ),
+      )
       .toBeVisible();
     expect(cardOf("khao-pad")).toContain("You ask for: less oil");
     expect(cardOf("khao-man-gai")).not.toContain("You ask for");
@@ -99,15 +103,13 @@ test("a dish says why a wish for every dish is not in its order", async () => {
   await dish("Green curry").click();
   await expect
     .element(
-      page.getByText(
-        "You ask for “Less spicy” in every dish. We have no sentence for it with this dish.",
-      ),
+      page.getByText("Not in this order: less spicy. We have no sentence for it with this dish."),
     )
     .toBeVisible();
   await expect.element(page.getByText(notEverything)).toBeInTheDocument();
 });
 
-test("a dish that is not spicy anyway says so, with what is hot beside it", async () => {
+test("two wishes that a dish has no sentence for share one line", async () => {
   await openDish("Pad kra pao");
   for (const name of ["Less spicy", "Less oil"]) await wish(name).click();
   for (const name of ["less spicy", "less oil"]) await everyDish(name).click();
@@ -116,18 +118,44 @@ test("a dish that is not spicy anyway says so, with what is hot beside it", asyn
   await expect
     .element(
       page.getByText(
-        "You ask for “Less spicy” in every dish. This dish is usually not spicy, but the sauce is.",
-      ),
-    )
-    .toBeVisible();
-  await expect
-    .element(
-      page.getByText(
-        "You ask for “Less oil” in every dish. We have no sentence for it with this dish.",
+        "Not in this order: less spicy, less oil. We have no sentence for them with this dish.",
       ),
     )
     .toBeVisible();
 });
+
+test.each([
+  [390, 844],
+  [1280, 800],
+])(
+  "at %i x %i a press on the box says where the wish counts, and nothing else moves or goes",
+  async (width, height) => {
+    await page.viewport(width, height);
+    const local = new Map<string, string>();
+    const first = await openDish("Pad kra pao", local);
+    for (const name of ["Less oil", "Less spicy"]) await wish(name).click();
+    const main = page.getByRole("main").element();
+    const box = everyDish("less oil").element();
+    box.scrollIntoView({ block: "center" });
+    await settle(main);
+    const places = () =>
+      [...main.querySelectorAll("button, input, h1, h2, li")]
+        .filter((one) => one.checkVisibility())
+        .map((one) => one.getBoundingClientRect().top);
+    const before = places();
+    await userEvent.click(box);
+    const news = page.getByText("Now in every dish where it fits.");
+    await expect.element(news).toBeInViewport({ ratio: 1 });
+    await expect.element(news).toHaveAttribute("aria-live", "polite");
+    await expect.element(page.getByText("This order stays until you change it.")).toBeVisible();
+    await settle(main);
+    expect(places()).toEqual(before);
+    await first.close();
+    await mountApp("/food/pad-kra-pao", { content, local });
+    await expect.element(everyDish("less oil")).toBeChecked();
+    await expect.element(news).not.toBeInTheDocument();
+  },
+);
 
 test.each([
   [1280, 720],
@@ -142,7 +170,7 @@ test.each([
     await backToFood();
     await dish("Khao pad").click();
     const slip = page.getByRole("region", { name: "Your order" });
-    await expect.element(slip.getByText(/^You ask for “Less spicy” in every dish\./)).toBeVisible();
+    await expect.element(slip.getByText(/^Not in this order: less spicy\./)).toBeVisible();
     await settle(page.getByRole("main").element());
     const before = wish("Less oil").element().getBoundingClientRect().top;
     await wish("Less oil").click();
@@ -248,7 +276,7 @@ test.each([
     await dish("Khao pad").click();
     await everyDish("less oil").click();
     await expect
-      .element(page.getByText("No longer in every dish, but still in this one."))
+      .element(page.getByText("No longer in every dish. It stays in this one."))
       .toBeVisible();
   },
 );
@@ -318,7 +346,7 @@ test("less spicy comes back after no chili was tried, and no chili needs no reas
   await dish("Som tam").click();
   await wish("No chili").click();
   await expect.element(wish("Less spicy")).toHaveAttribute("aria-pressed", "false");
-  await expect.element(page.getByText(/“Less spicy”/u)).not.toBeInTheDocument();
+  await expect.element(page.getByText(/^Not in this order/)).not.toBeInTheDocument();
   await wish("No chili").click();
   await expect.element(wish("Less spicy")).toHaveAttribute("aria-pressed", "true");
 });

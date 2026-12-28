@@ -4,13 +4,13 @@ import { cn } from "../../lib/utils.ts";
 import {
   afterEverywhere,
   everywhereWishes,
+  inWords,
   missingHere,
   useFoodMemory,
   type FoodMemory,
   type FoodMemoryStore,
 } from "./food-memory.ts";
-import { mildSentence } from "./taste-line.tsx";
-import { useEndedWish } from "./use-ended-wish.ts";
+import { useWishNews } from "./use-wish-news.ts";
 import type { DishOrder } from "./use-dish-order.ts";
 
 export interface InEveryDishProps {
@@ -37,7 +37,7 @@ export function InEveryDish({ dish, said, store, pressed, onPress }: InEveryDish
       !turnedOff.includes(id) &&
       (chosen.includes(id) || memory.everywhere.includes(id) || id === pressed),
   );
-  const news = useEndedWish(store, dish.slug);
+  const news = useWishNews(store, dish.slug);
   const stays = useHowItStays(said, store, dish.slug);
   if (said.changes.length === 0) return null;
   return (
@@ -61,8 +61,12 @@ export function InEveryDish({ dish, said, store, pressed, onPress }: InEveryDish
           ))}
         </div>
       )}
-      <p aria-live="polite">{news}</p>
-      {news === undefined && stays !== undefined && <p>{stays}</p>}
+      <div className="relative w-full">
+        {stays !== undefined && <p>{stays}</p>}
+        <p aria-live="polite" className="absolute inset-x-0 top-full">
+          {news}
+        </p>
+      </div>
     </div>
   );
 }
@@ -112,11 +116,9 @@ export function NotInThisOrder({ dish, said, store }: NotInThisOrderProps) {
   return (
     <div
       data-slot="not-in-this-order"
-      className="mt-3 flex flex-col gap-1 border-t-2 border-dashed border-border pt-2.5 text-ui-md text-pretty text-muted-foreground"
+      className="flex flex-col gap-1 pt-2.5 text-ui-md text-pretty text-muted-foreground"
     >
-      {whyWithout(dish.slug, without).map((sentence) => (
-        <p key={sentence}>{sentence}</p>
-      ))}
+      {without.length > 0 && <p>{whyWithout(without)}</p>}
       {offHere.map((id) => (
         <EveryDishTick
           key={id}
@@ -234,29 +236,11 @@ function missingIn(dish: Dish, said: DishOrder, memory: FoodMemory): MissingWish
   };
 }
 
-/**
- * Says whose wishes they are and why they are not in the order: that the dish is not spicy anyway, or that there is no
- * sentence, and never that a cook cannot do it.
- */
-function whyWithout(slug: string, wishes: readonly OrderChangeId[]): readonly string[] {
-  const mild = wishes.includes("less-spicy") ? mildSentence(slug) : undefined;
-  const others = mild === undefined ? wishes : wishes.filter((id) => id !== "less-spicy");
-  const them = others.length === 1 ? "it" : "them";
-  return [
-    ...(mild === undefined ? [] : [`${askedFor(["less-spicy"])} ${mild}`]),
-    ...(others.length === 0
-      ? []
-      : [`${askedFor(others)} We have no sentence for ${them} with this dish.`]),
-  ];
-}
-
-function askedFor(wishes: readonly OrderChangeId[]): string {
-  return `You ask for ${quoted(wishes)} in every dish.`;
+/** One sentence for all of them. It says that there is no sentence, and never that a cook cannot do it. */
+function whyWithout(wishes: readonly OrderChangeId[]): string {
+  const them = wishes.length === 1 ? "it" : "them";
+  return `Not in this order: ${inWords(wishes)}. We have no sentence for ${them} with this dish.`;
 }
 
 const slipTickClassName =
   "min-h-11 [--tick-paper:var(--card)] text-ui-md text-card-foreground before:hidden";
-
-function quoted(wishes: readonly OrderChangeId[]): string {
-  return new Intl.ListFormat("en").format(wishes.map((id) => `“${orderChanges[id]}”`));
-}
