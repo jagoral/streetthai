@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
+import { expect, onTestFinished, test } from "vitest";
 import { page } from "vitest/browser";
 import {
   finishMovements,
-  hear,
   movements,
   open,
   picture,
@@ -18,7 +17,13 @@ import {
   wordNumber,
   wordsIn,
 } from "./moving-pictures-harness.tsx";
-import { boxOf, expectNoOverlap, framesPassed, type PageSize } from "./screen-checks.ts";
+import {
+  boxOf,
+  expectNoOverlap,
+  framesPassed,
+  pressButton,
+  type PageSize,
+} from "./screen-checks.ts";
 import { holdAnimations } from "./stepped-motion.ts";
 
 /** The smallest phone, the usual phone and the smallest laptop, where a row has the least room. */
@@ -56,7 +61,8 @@ export function checkMovingSet(id: string, more: MoreChecks = {}): void {
     for (const { meaning } of wordsIn(id)) {
       for (const wanted of ["1", "2"]) {
         const clips = app.audio.started.length;
-        await word(meaning).click();
+        if (wanted === "1") await word(meaning).click();
+        else await pressButton(word(meaning));
         await expect.poll(() => app.audio.started.length).toBe(clips + 1);
         app.audio.setClipTime({ position: 0.02, length: 0.8 });
         await expect.poll(step).toBe(wanted);
@@ -98,20 +104,43 @@ export function checkMovingSet(id: string, more: MoreChecks = {}): void {
     async (width, height) => {
       await page.viewport(width, height);
       const app = await open({}, id);
-      const sizes: string[] = [];
+      const sizes: (string | null | undefined)[] = [];
+      const changes = keepSizeChanges();
       for (const { meaning } of wordsIn(id)) {
-        await hear(app, meaning);
+        await pressButton(word(meaning));
+        await expect.poll(() => app.audio.started.length).toBe(sizes.length + 1);
+        await say(app, meaning);
         expectWhole(meaning, [width, height]);
-        for (let look = 0; look < 4; look += 1) {
-          await new Promise(requestAnimationFrame);
-          const thai = rowOf(meaning).querySelector('.open-word-thai [data-slot="tone-syllables"]');
-          sizes.push(`${meaning}: ${thai?.getAttribute("data-size")}`);
-        }
+        sizes.push(rowOf(meaning).querySelector(openLine)?.getAttribute("data-size"));
+        await new Promise(requestAnimationFrame);
       }
-      expect([...new Set(sizes)]).toEqual(wordsIn(id).map(({ meaning }) => `${meaning}: long`));
+      await framesPassed();
+      expect(sizes).toEqual(wordsIn(id).map(() => "long"));
+      expect(changes).toEqual([]);
       expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(width);
     },
   );
+}
+
+const openLine = '.open-word-thai [data-slot="tone-syllables"]';
+
+/** Keeps each size that the word of an open row gives up, however short it had it, until the test ends. */
+function keepSizeChanges(): readonly string[] {
+  const changes: string[] = [];
+  const observer = new MutationObserver((records) => {
+    for (const { target, oldValue } of records) {
+      if (target instanceof Element && target.matches(openLine)) {
+        changes.push(`${target.textContent}: ${oldValue}`);
+      }
+    }
+  });
+  observer.observe(document.body, {
+    subtree: true,
+    attributeFilter: ["data-size"],
+    attributeOldValue: true,
+  });
+  onTestFinished(() => observer.disconnect());
+  return changes;
 }
 
 /** The shapes that the left or the right edge of the picture cuts. The ground may go on past both. */

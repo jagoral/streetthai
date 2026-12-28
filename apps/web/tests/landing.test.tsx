@@ -10,7 +10,14 @@ import {
   mountLanding,
   useLandingStyles,
 } from "./landing-harness.tsx";
-import { boxOf, expectReadable, expectTargets, framesPassed, type Box } from "./screen-checks.ts";
+import {
+  boxOf,
+  expectReadable,
+  expectTargets,
+  framesPassed,
+  pressButton,
+  type Box,
+} from "./screen-checks.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
 
 useLandingStyles();
@@ -48,11 +55,11 @@ for (const { size, ...words } of windows) {
     await expect.element(kráp).toBeVisible();
     expect(wordSize()).toBeCloseTo(words.before, -0.3);
     expectWholePage();
-    await kráp.click();
+    await pressButton(kráp);
     await time.pass(1000);
     expect(wordSize()).toBeCloseTo(words.kráp, -0.3);
     expectWholePage();
-    await kâ.click();
+    await pressButton(kâ);
     await time.pass(1000);
     expect(wordSize()).toBeCloseTo(words.kâ, -0.3);
     expectWholePage();
@@ -137,14 +144,14 @@ test("Play before the clip starts shows Stop, that Stop cancels it, and a third 
 test("a clip that was cancelled stays silent, and the words finish their way", async () => {
   await page.viewport(390, 844);
   const { audio, time } = mountLanding();
-  await kráp.click();
+  await pressButton(kráp);
   await time.pass(300);
-  await play.click();
-  await play.click();
+  await pressButton(play);
+  await pressButton(play);
   await time.pass(1000);
   expect(audio.started).toEqual([]);
   expect(ring()).not.toBeNull();
-  await play.click();
+  await pressButton(play);
   expect(audio.started).toEqual([male.clip?.url]);
 });
 
@@ -176,9 +183,9 @@ test("a press on the switch away from the first one counts at once", async () =>
 test("a change stops the clip and hides the ring at once, and plays the other word at 400 ms", async () => {
   await page.viewport(390, 844);
   const { audio, time } = mountLanding();
-  await kráp.click();
+  await pressButton(kráp);
   await time.pass(1000);
-  await kâ.click();
+  await pressButton(kâ);
   expect(audio.silent).toBe(female.clip?.url);
   await expect.poll(ring).toBeNull();
   await time.pass(399);
@@ -191,9 +198,9 @@ test("a change stops the clip and hides the ring at once, and plays the other wo
 test("a change does not move the time of Start, and only the last word plays", async () => {
   await page.viewport(390, 844);
   const { audio, time } = mountLanding();
-  await kráp.click();
+  await pressButton(kráp);
   await time.pass(450);
-  await kâ.click();
+  await pressButton(kâ);
   await time.pass(290);
   expect(startBlock().inert).toBe(false);
   await time.pass(110);
@@ -203,7 +210,7 @@ test("a change does not move the time of Start, and only the last word plays", a
 test("a choice that waits for the device moves nothing, and then counts from its answer", async () => {
   await page.viewport(390, 844);
   const { answer, audio, chosen, time } = mountLanding({ waits: true });
-  await kâ.click();
+  await pressButton(kâ);
   expect(chosen).toEqual(["female"]);
   expect(audio.silent).toBe(female.clip?.url);
   await time.pass(700);
@@ -243,14 +250,14 @@ test("a page that opens with a chosen word stands still and silent, and Start wo
     .toBeVisible();
   expect(ring()).not.toBeNull();
   expect(audio.prepared).toEqual([]);
-  await start.click();
+  await pressButton(start);
   expect(started).toHaveLength(1);
 });
 
 test("when the browser refuses the sound, Play stands ready", async () => {
   await page.viewport(390, 844);
   const { audio, time } = mountLanding();
-  await kráp.click();
+  await pressButton(kráp);
   await time.pass(1000);
   audio.fail(new DOMException("no", "NotAllowedError"));
   await expect.element(play).toHaveAttribute("aria-pressed", "false");
@@ -260,25 +267,25 @@ test("when the browser refuses the sound, Play stands ready", async () => {
 test("when the clip does not load, the page says so and Start works", async () => {
   await page.viewport(390, 844);
   const { audio, started, time } = mountLanding();
-  await kráp.click();
+  await pressButton(kráp);
   await time.pass(1000);
   audio.fail(new ClipPlaybackError("clip"));
   await expect.element(page.getByRole("alert")).toBeVisible();
   expect(page.getByRole("status").element().textContent).toBe("");
-  await start.click();
+  await pressButton(start);
   expect(started).toHaveLength(1);
 });
 
 test("the line is read aloud after the clip, not over it", async () => {
   await page.viewport(390, 844);
   const { audio, time } = mountLanding();
-  await kráp.click();
+  await pressButton(kráp);
   await time.pass(1000);
   const status = page.getByRole("status");
   expect(status.element().textContent).toBe("");
   audio.finish();
   await expect.element(status).toHaveTextContent("Not spicy, please. mâi pèt kráp.");
-  await kâ.click();
+  await pressButton(kâ);
   await time.pass(399);
   expect(status.element().textContent).toBe("");
   await time.pass(1);
@@ -330,7 +337,7 @@ test("Space on the chosen word of the switch plays the line", async () => {
 test("with reduced motion everything stands at once, and Start is seen at 440 ms", async () => {
   await page.viewport(390, 844);
   const { audio, time } = mountLanding({ isReduced: true });
-  await kráp.click();
+  await pressButton(kráp);
   await time.pass(0);
   expect(audio.started).toEqual([male.clip?.url]);
   expect(ring()).not.toBeNull();
@@ -345,7 +352,7 @@ test("with reduced motion everything stands at once, and Start is seen at 440 ms
 test("in-the-tap: the clip sounds at once, and the ball waits until the words stand still", async () => {
   await page.viewport(390, 844);
   const { audio, time } = mountLanding({ soundStarts: "in-the-tap" });
-  await kráp.click();
+  await pressButton(kráp);
   await expect.element(play).toHaveAttribute("aria-pressed", "true");
   expect(audio.started).toEqual([male.clip?.url]);
   audio.setClipTime({ position: 0.2, length: 2 });
@@ -369,7 +376,7 @@ for (const theme of ["light", "dark"] as const) {
       await expect.element(kráp).toBeVisible();
       expectReadable(landing(), "h1, [data-glide]");
       expectVisibleTargets();
-      await kráp.click();
+      await pressButton(kráp);
       await time.pass(1000);
       expectReadable(landing(), "h1, [data-glide]");
       expectVisibleTargets();
@@ -383,7 +390,7 @@ test("at 200% text nothing is cut off at the sides", async () => {
   await expect.element(kráp).toBeVisible();
   await zoomText(2);
   expectInsideWindow();
-  await kráp.click();
+  await pressButton(kráp);
   await time.pass(1000);
   expectInsideWindow();
 });
@@ -394,7 +401,7 @@ test("the chosen word leaves its card sideways, goes up from 100 ms, and stands 
   await expect.element(kráp).toBeVisible();
   const from = seenAt("polite-male");
   const line = seenAt("word-0");
-  await kráp.click();
+  await pressButton(kráp);
   await time.pass(0);
   expect(seenAt("polite-male").x).toBeCloseTo(from.x, 0);
   expect(seenAt("polite-male").y).toBeCloseTo(from.y, 0);
@@ -416,7 +423,7 @@ test("the chosen word leaves its card sideways, goes up from 100 ms, and stands 
 test("the chosen word is there once while its card fades, and the copies go away", async () => {
   await page.viewport(390, 844);
   const { time } = mountLanding();
-  await kráp.click();
+  await pressButton(kráp);
   await time.pass(45);
   const seen = [...landing().querySelectorAll<HTMLElement>('[data-glide="polite-male"]')];
   expect(seen.filter((word) => getComputedStyle(word).visibility === "visible")).toHaveLength(1);
@@ -429,12 +436,12 @@ test("the chosen word is there once while its card fades, and the copies go away
 test("a change in the middle of a glide goes on from the places things have", async () => {
   await page.viewport(390, 844);
   const { time } = mountLanding();
-  await kráp.click();
+  await pressButton(kráp);
   await time.pass(1000);
-  await kâ.click();
+  await pressButton(kâ);
   await time.pass(150);
   const before = seenAt("word-1");
-  await kráp.click();
+  await pressButton(kráp);
   await time.pass(0);
   const after = seenAt("word-1");
   expect(jumpBetween(before, after)).toBeLessThan(1);
@@ -445,7 +452,7 @@ test("a change in the middle of a glide goes on from the places things have", as
 test("a word that is replaced while it moves fades where it is", async () => {
   await page.viewport(390, 844);
   const { time } = mountLanding();
-  await kráp.click();
+  await pressButton(kráp);
   await time.pass(190);
   const before = seenAt("polite-male");
   const other = page.getByRole("group", { name: "Your polite word" }).getByRole("button");
@@ -476,11 +483,11 @@ test("a second choice while the first page still fades does not bring that page 
 test("a word that is replaced while it appears does not flash", async () => {
   await page.viewport(390, 844);
   const { time } = mountLanding({ voice: "male" });
-  await kâ.click();
+  await pressButton(kâ);
   await time.pass(170);
   const before = strengthOf("polite-female");
   expect(before).toBeLessThan(0.5);
-  await kráp.click();
+  await pressButton(kráp);
   await time.pass(0);
   expect(strengthOf("polite-female")).toBeCloseTo(before, 2);
 });
@@ -488,7 +495,7 @@ test("a word that is replaced while it appears does not flash", async () => {
 test("a change before 400 ms does not move the fade of polite word", async () => {
   await page.viewport(390, 844);
   const { time } = mountLanding();
-  await kráp.click();
+  await pressButton(kráp);
   await time.pass(300);
   expect(strengthOf("meaning-polite")).toBe(0);
   await page.getByRole("group", { name: "Your polite word" }).getByRole("button").nth(1).click();
@@ -520,7 +527,7 @@ test("the content's own meanings stand under the words, in both states", async (
   const { time } = mountLanding({ content: explainedContent });
   await expect.element(page.getByText("spicy", { exact: true })).toBeVisible();
   expect(seenAt("meaning-1").x).toBeCloseTo(seenAt("word-1").x, 0);
-  await kâ.click();
+  await pressButton(kâ);
   await time.pass(1000);
   expect(seenAt("meaning-polite").x).toBeCloseTo(seenAt("polite-female").x, 0);
   expect(seenAt("meaning-1").y).toBeCloseTo(seenAt("meaning-polite").y, 0);

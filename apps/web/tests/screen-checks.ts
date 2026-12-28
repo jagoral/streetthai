@@ -100,6 +100,15 @@ export async function framesPassed(): Promise<void> {
 }
 
 /**
+ * Gives the open page another size. The app hears of it with the next frame, so a test that measures at once would
+ * still see the parts that the app itself lays out for the old size.
+ */
+export async function changeSize(width: number, height: number): Promise<void> {
+  await page.viewport(width, height);
+  await framesPassed();
+}
+
+/**
  * Loads every font of the page. A browser asks for a font only when text needs it, so
  * `document.fonts.ready` can answer before that, and a test would measure the fallback font.
  */
