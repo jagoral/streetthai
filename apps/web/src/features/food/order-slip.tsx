@@ -140,13 +140,7 @@ export function OrderSlip({
               isPhone ? "flex-wrap" : "max-[1199px]:gap-x-2",
             )}
           >
-            <div
-              className={
-                isPhone
-                  ? "min-[375px]:flex min-[375px]:items-baseline min-[375px]:gap-2"
-                  : "shrink-0"
-              }
-            >
+            <div className={cn(!isPhone && "shrink-0")}>
               <h2 id="your-order" className="text-ui-lead-lg leading-6 font-medium">
                 Your order
               </h2>

@@ -46,8 +46,8 @@ export function InEveryDish({ dish, said, store, pressed, onPress }: InEveryDish
     <div
       data-slot="in-every-dish"
       className={cn(
-        "flex min-h-23 flex-col items-center px-4 pt-1 text-center text-ui-md text-pretty text-[#112d4e]",
-        hasManyBoxes && "max-[1199px]:min-h-31",
+        "flex min-h-23 max-[1199px]:min-h-28 flex-col items-center px-4 pt-1 text-center text-ui-md text-pretty text-[#112d4e]",
+        hasManyBoxes && "max-[1199px]:min-h-36",
       )}
     >
       {offered.length > 0 && (
@@ -86,7 +86,7 @@ export function useHowItStays(
 ): string | undefined {
   const memory = useFoodMemory(store);
   if (said.chosen.length > 0 || memory.orders.has(slug))
-    return "Kept for next time. Tap a button again to take it out.";
+    return "Kept for next time. Tap it again to undo.";
   return said.changes.length > 0 && keepsNothing(memory)
     ? "Each button adds a Thai sentence."
     : undefined;

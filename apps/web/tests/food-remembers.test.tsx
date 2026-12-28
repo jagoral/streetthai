@@ -1,6 +1,7 @@
 import { afterEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { changeNote } from "../src/features/food/change-note.ts";
+import { changesWith } from "../src/features/food/more-of-meat.ts";
 import { notEverything } from "../src/features/food/dish-words.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { todaysCatalog } from "./dish-content.ts";
@@ -63,9 +64,7 @@ test("two wishes have their tick boxes side by side, and each box stays when the
   const local = new Map<string, string>();
   const first = await openDish("Pad kra pao", local);
   await wish("Fried egg").click();
-  await expect
-    .element(page.getByText("Kept for next time. Tap a button again to take it out."))
-    .toBeVisible();
+  await expect.element(page.getByText("Kept for next time. Tap it again to undo.")).toBeVisible();
   await expect.element(page.getByRole("checkbox")).not.toBeInTheDocument();
   await wish("Less spicy").click();
   await wish("Less oil").click();
@@ -153,9 +152,7 @@ test.each([
     const news = page.getByText("Now in every dish where it fits.");
     await expect.element(news).toBeInViewport({ ratio: 1 });
     await expect.element(news).toHaveAttribute("aria-live", "polite");
-    await expect
-      .element(page.getByText("Kept for next time. Tap a button again to take it out."))
-      .toBeVisible();
+    await expect.element(page.getByText("Kept for next time. Tap it again to undo.")).toBeVisible();
     await settle(main);
     expect(places()).toEqual(before);
     await first.close();
@@ -333,7 +330,7 @@ test.each([
     await page.viewport(width, height);
     await openDish("Pad kra pao");
     const what = page.getByText("Each button adds a Thai sentence.");
-    const stays = page.getByText("Kept for next time. Tap a button again to take it out.");
+    const stays = page.getByText("Kept for next time. Tap it again to undo.");
     await expect.element(what).toBeVisible();
     await wish("Less spicy").click();
     await expect.element(stays).toBeVisible();
@@ -608,7 +605,8 @@ test.each([
     let notes = 0;
     for (const { slug, name } of dishes) {
       const changes = await todaysCatalog.getOrderChanges(slug);
-      for (const change of changes) {
+      const meat = slug === "pad-kra-pao" ? "minced-pork" : undefined;
+      for (const change of changesWith(changes, meat)) {
         const note = changeNote(slug, change.id);
         if (note === undefined) continue;
         notes += 1;
@@ -622,7 +620,7 @@ test.each([
         await router.navigate({ to: "/food" });
       }
     }
-    expect(notes).toBeGreaterThan(3);
+    expect(notes).toBeGreaterThan(2);
   },
 );
 

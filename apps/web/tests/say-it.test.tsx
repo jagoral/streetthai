@@ -202,7 +202,7 @@ test("on a laptop Play and the ways on stay in sight under a long order", async 
     expect(boxOf(sounding).bottom).toBeLessThanOrEqual(foot.top);
     audio.finish();
   }
-  await expect.element(button("Done")).toBeInViewport({ ratio: 1 });
+  await expect.element(button("Now from English alone")).toBeInViewport({ ratio: 1 });
 });
 
 test("a new letter opens the help of the sound intro, in place", async () => {
