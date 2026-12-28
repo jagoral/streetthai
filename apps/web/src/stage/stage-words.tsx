@@ -62,6 +62,10 @@ export interface StageWordsProps {
   /** The word that sounds alone. */
   litWord?: number | undefined;
   over?: WordsOver | undefined;
+  /** Lets the line take the height it needs when somebody reads larger text than usual, where the page scrolls. */
+  growsWithText?: boolean;
+  /** The word that the keyboard is on. */
+  focusedWord?: number | undefined;
   /** Brings the meanings closer to the strokes, so that they stand apart from what follows. */
   isClose?: boolean;
 }
@@ -109,6 +113,8 @@ export function StageWords({
   litWord,
   over,
   isClose = false,
+  growsWithText = false,
+  focusedWord,
 }: StageWordsProps) {
   const { scale } = useStageWindow();
   const voiced = useVoiced();
@@ -148,7 +154,9 @@ export function StageWords({
         height: meaningHeight * scale,
       },
     });
-  const line = measured && fitted(measured.room, measured.width);
+  const line =
+    measured &&
+    fitted(growsWithText && scale > 1 ? Number.POSITIVE_INFINITY : measured.room, measured.width);
   const isShown = line !== undefined;
   const openings = openingParts(shown, syllables);
 
@@ -168,7 +176,10 @@ export function StageWords({
       ref={space}
       data-slot="stage-words"
       className="relative min-w-0 flex-1"
-      style={{ minHeight: measured && fitted(0, measured.width).height }}
+      style={{
+        minHeight:
+          growsWithText && scale > 1 ? line?.height : measured && fitted(0, measured.width).height,
+      }}
     >
       <p lang="th" className="sr-only">
         {thai}
@@ -211,6 +222,7 @@ export function StageWords({
               firstWord={spokenWords(syllables.slice(0, from)).length}
               onWord={onWord}
               litWord={litWord}
+              focusedWord={focusedWord}
               meanings={
                 meanings &&
                 places && {
@@ -254,6 +266,7 @@ export interface WordRowProps {
   firstWord?: number;
   onWord?: ((word: number) => void) | undefined;
   litWord?: number | undefined;
+  focusedWord?: number | undefined;
 }
 
 export interface RowMeanings {
@@ -280,6 +293,7 @@ export function WordRow({
   firstWord = 0,
   onWord,
   litWord,
+  focusedWord,
 }: WordRowProps) {
   const starts = wordStarts(syllables);
   const words = spokenWords(syllables);
@@ -323,6 +337,7 @@ export function WordRow({
           {onWord !== undefined && starts.includes(index) && (
             <WordButton
               isLit={litWord === firstWord + starts.indexOf(index)}
+              isFocused={focusedWord === firstWord + starts.indexOf(index)}
               onClick={() => onWord(firstWord + starts.indexOf(index))}
               width={lineWidth(words[starts.indexOf(index)] ?? []) * size.word}
               height={
@@ -355,6 +370,7 @@ export function WordRow({
 
 interface WordButtonProps {
   readonly isLit: boolean;
+  readonly isFocused: boolean;
   readonly onClick: () => void;
   /** The size of the word with its meaning, in px. */
   readonly width: number;
@@ -362,7 +378,7 @@ interface WordButtonProps {
 }
 
 /** Lies over a word and says it. Its tint stands behind the letters, which keep their colours. */
-function WordButton({ isLit, onClick, width, height }: WordButtonProps) {
+function WordButton({ isLit, isFocused, onClick, width, height }: WordButtonProps) {
   const style = { width: width + 12, height: height + 8 };
   return (
     <>
@@ -377,7 +393,10 @@ function WordButton({ isLit, onClick, width, height }: WordButtonProps) {
         style={style}
       />
       <span
-        className="absolute -top-1 -left-1.5 -z-10 rounded-xl transition-colors duration-120 peer-hover/word:bg-foreground/6 peer-data-[lit=true]/word:bg-secondary"
+        className={cn(
+          "absolute -top-1 -left-1.5 -z-10 rounded-xl transition-colors duration-120 peer-hover/word:bg-foreground/6 peer-data-[lit=true]/word:bg-secondary",
+          isFocused && "outline-3 outline-ring",
+        )}
         style={style}
       />
     </>
