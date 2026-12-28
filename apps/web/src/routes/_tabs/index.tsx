@@ -237,11 +237,17 @@ function useLandingAccount(hydrated: boolean): LandingAccountHere {
 
 const isOpening = { text: "You are signed in. The app is looking for your progress." };
 
-/** The app says "safe in your account" only when the account has confirmed everything before the sign-out. */
+/**
+ * Somebody else may read it, so it speaks to nobody. The app says "safe in the account" only when the account has confirmed
+ * everything before the sign-out.
+ */
 const afterSignOut = (sent: SentBefore, device: string): LandingStatus =>
   sent === "all"
-    ? { text: "Your progress is safe in your account.", afterLink: "to see it." }
-    : { text: `Your progress is still on this ${device}.`, afterLink: "here again to see it." };
+    ? { text: "Signed out. The progress is safe in the account.", afterLink: "to see it." }
+    : {
+        text: `Signed out. The progress is still on this ${device}.`,
+        afterLink: "to see it.",
+      };
 
 /** While the exchange is switched off, the build leaves its code out. */
 const SignInHere = hasExchange

@@ -41,10 +41,14 @@ async function open([width, height]: PageSize, here: Here = {}) {
 }
 
 test("whoever is signed in reads whether the account has everything, also when an exchange ends meanwhile", async () => {
-  const state = await open(phone, { isSignedIn: true, isAllSent: false });
+  const state = await open(phone, { isSignedIn: true, isAllSent: "asked" });
+  await expect.element(row(`${learner.email} Signed in with email`)).toBeVisible();
+  state.isAllSent = false;
   await expect
-    .element(row(`${learner.email} Signed in. Your newest progress is not in your account yet.`))
-    .toBeVisible();
+    .poll(() => row(/Signed in/).element().textContent, { timeout: 4_000 })
+    .toContain(
+      "Signed in. Your newest progress is not in your account yet. The app tries again by itself.",
+    );
   state.isAllSent = true;
   await expect
     .poll(() => row(/Signed in/).element().textContent, { timeout: 4_000 })

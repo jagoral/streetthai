@@ -99,12 +99,12 @@ test.each([
     await page.viewport(width, height);
     const asked: number[] = [];
     const status = {
-      text: "Your progress is still on this device.",
-      afterLink: "here again to see it.",
+      text: "Signed out. The progress is still on this device.",
+      afterLink: "to see it.",
     };
     mountLanding({ account: { ...account, onSignIn: () => asked.push(1), status } });
     const words = page.getByText(
-      "Your progress is still on this device. Sign in here again to see it.",
+      "Signed out. The progress is still on this device. Sign in to see it.",
     );
     await expect.element(words).toBeVisible();
     const { lineHeight, paddingTop } = getComputedStyle(words.element());

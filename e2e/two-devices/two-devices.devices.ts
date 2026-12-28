@@ -130,7 +130,9 @@ test("whoever has an account signs in on the first page of a new device, and goe
   await laptop.expectSaved("hello");
 
   await phone.signOut();
-  await expect(phone.page.getByText(/^Your progress is safe in your account\./)).toBeVisible();
+  await expect(
+    phone.page.getByText(/^Signed out\. The progress is safe in the account\./),
+  ).toBeVisible();
   await phone.signInOnFirstPage(ann);
   await expect(phone.page.getByRole("heading", { name: "StreetThai", level: 1 })).toBeVisible();
   await phone.expectSaved("hello");
@@ -262,8 +264,10 @@ test("a sign-out without a signal keeps what was not sent, and sends it after th
   await expect(phone.goodbye).toContainText("hidden, and shows them to nobody");
   await phone.goodbye.getByRole("button", { name: "Go on" }).click();
   await phone.expectEmptyStart();
-  await expect(phone.page.getByText(/^Your progress is still on this phone\./)).toBeVisible();
-  await expect(phone.page.getByText(/safe in your account/)).toBeHidden();
+  await expect(
+    phone.page.getByText(/^Signed out\. The progress is still on this phone\./),
+  ).toBeVisible();
+  await expect(phone.page.getByText(/safe in the account/)).toBeHidden();
   await phone.page.unroute(isApi);
   await phone.start();
   await phone.expectSaved();

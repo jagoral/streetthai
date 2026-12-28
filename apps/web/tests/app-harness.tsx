@@ -18,6 +18,7 @@ import type { LearnerSession } from "../src/billing/session-store.ts";
 import { politeWordKey, startedKey } from "../src/db/learner-voice-store.ts";
 import type { DbConnection } from "../src/db/use-street-thai-db.ts";
 import { createFirstSave } from "../src/features/saved/first-save.ts";
+import type { SavedPlace } from "../src/features/saved/saved-words.ts";
 import { createSavedStore } from "../src/features/saved/saved-store.ts";
 import { createConversationStore } from "../src/features/conversation/conversation-store.ts";
 import { createHighPoliteNote } from "../src/features/learner/high-polite-note.ts";
@@ -107,6 +108,8 @@ export interface AppSetup {
   /** The ids that are saved on the device, the last one last. */
   saved?: readonly string[];
   signedInAs?: LearnerSession | null;
+  /** Where the saves live, as the words after a save say. */
+  savedPlace?: SavedPlace;
   serve?: (server: FakeBillingServer) => void;
   /** Changes the device's storage before the app opens it. */
   device?: (connection: DbConnection) => DbConnection;
@@ -149,6 +152,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
   const {
     saved = [],
     signedInAs = null,
+    savedPlace,
     serve,
     device,
     before = [],
@@ -202,6 +206,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
       clock,
     }),
     saved: createSavedStore({
+      ...(savedPlace !== undefined && { place: () => savedPlace }),
       connection,
       clock,
       openStorage: () => localStorage,
