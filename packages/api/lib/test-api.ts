@@ -8,7 +8,8 @@ import { memoryProgressStore } from "./progress-store.ts";
 /**
  * Adapters `createTestApi` accepts: any top-level adapter, and any part of `auth` or `paddle`.
  */
-export type TestApiOverrides = Partial<Omit<ApiAdapters, "auth" | "paddle">> & {
+export type TestApiOverrides = Partial<Omit<ApiAdapters, "auth" | "paddle" | "pass">> & {
+  pass?: Partial<ApiAdapters["pass"]>;
   auth?: Partial<AuthAdapters>;
   paddle?: Partial<PaddleAdapters>;
 };
@@ -45,6 +46,15 @@ export function createTestApi(overrides: TestApiOverrides = {}) {
     },
     entitlements: overrides.entitlements ?? memoryEntitlementStore({ learnerExists }),
     progress: overrides.progress ?? memoryProgressStore({ learnerExists }),
+    pass: {
+      isOffered: false,
+      paddle: {
+        createCheckout: async () => "txn_checkout",
+        createCardChange: async () => "txn_card",
+      },
+      keeper: null,
+      ...overrides.pass,
+    },
     paddle: {
       webhookSecret: testPaddleWebhookSecret,
       checkoutConfig: {

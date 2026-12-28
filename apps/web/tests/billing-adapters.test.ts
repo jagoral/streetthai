@@ -70,6 +70,7 @@ describe("createHttpBillingApiClient", () => {
       environment: "sandbox",
       clientToken: "test_client_token",
       prices: { pass90d: "pri_pass_90d", monthly: "pri_monthly", annual: "pri_annual" },
+      isMonthlyPassOffered: false,
     });
 
     await client.sendEmailOtp("maya@example.com");

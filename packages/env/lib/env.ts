@@ -56,6 +56,8 @@ const envShape = {
   PADDLE_PRICE_MONTHLY: required("pri_"),
   PADDLE_PRICE_ANNUAL: required("pri_"),
   AUDIO_PUBLIC_BASE_URL: url(),
+  /** Railway writes it itself. Only `staging` and `production` work on subscriptions, never a preview. */
+  RAILWAY_ENVIRONMENT_NAME: z.string().optional(),
 };
 
 const PADDLE_PREFIXES = {

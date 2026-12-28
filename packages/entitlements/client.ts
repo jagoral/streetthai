@@ -26,7 +26,6 @@ export {
   type EntitlementState,
   type EntitlementStatus,
   type EntitlementTransitionEvent,
-  type EntitlementTransitionResult,
   type OfflineEntitlementCache,
   type OfflineEntitlementEvaluation,
   type PaddleEnvironment,
