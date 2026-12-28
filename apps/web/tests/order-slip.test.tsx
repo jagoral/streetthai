@@ -1,6 +1,6 @@
 import type { Dish, PhraseLine, ShortOrders } from "@streetthai/content";
 import { useEffect, useState } from "react";
-import { expect, test } from "vitest";
+import { afterEach, expect, test } from "vitest";
 import { page, userEvent, type Locator } from "vitest/browser";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { notEverything } from "../src/features/food/dish-words.ts";
@@ -28,7 +28,9 @@ import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import { shortOrdersOf } from "./short-orders.ts";
 import { boxOf, loadFonts, settle } from "./screen-checks.ts";
-import { zoomText } from "./zoom-text.ts";
+import { growText, resetText, zoomText } from "./zoom-text.ts";
+
+afterEach(resetText);
 
 useRidePage([390, 844]);
 
@@ -400,6 +402,33 @@ test.each([
     await page.getByRole("button", { name: "Less spicy" }).click();
     await expect.poll(added).toBe("You ask for: crispy pork, fried egg, less spicy");
     expect(line.getBoundingClientRect().height).toBe(oneRow);
+  },
+);
+
+test.each([
+  [320, 640, 1],
+  [390, 844, 1.3],
+])(
+  "at %i x %i and text at %s no wish moves the buttons, with another meat too",
+  async (width, height, text) => {
+    await page.viewport(width, height);
+    growText(text);
+    await mountApp("/food/pad-kra-pao", { content: recorded });
+    await loadFonts();
+    const group = page.getByRole("group", { name: "Change your order" });
+    await expect.element(group).toBeVisible();
+    await settle(page.getByRole("main").element());
+    const place = () => group.element().getBoundingClientRect().top + window.scrollY;
+    const before = place();
+    await chooseMeat("minced pork", "Crispy pork");
+    await settle(page.getByRole("main").element());
+    expect(place()).toBeCloseTo(before, 0);
+    for (const name of ["Fried egg", "Less spicy"]) {
+      await group.getByRole("button", { name }).click();
+      await settle(page.getByRole("main").element());
+      expect(place()).toBeCloseTo(before, 0);
+    }
+    await expect.poll(added).toMatch(/^You ask for: crispy pork/);
   },
 );
 
