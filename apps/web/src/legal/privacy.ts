@@ -37,7 +37,7 @@ export const privacyPolicy: LegalDocument = {
               "Your device also keeps the recordings that it has downloaded, up to 20 MB, so that they play without a signal. When you clear your browser data, they go too.",
             ),
             p(
-              "What Food remembers stays on your device: the taste buttons that you leave pressed, and the changes that you make to an order. It is not sent to us. Clearing your browser data removes it, and Safari can remove it after seven days without a visit. If you sign in, it is also removed after you sign out, as section 2.2 says.",
+              "What Food remembers stays on your device: the taste buttons that you leave pressed, and the changes that you make to an order. It is not sent to us. Clearing your browser data removes it, and Safari can remove it after seven days without a visit. What Food remembers while you are signed in is also removed after you sign out, as section 2.2 says.",
             ),
             p(
               "Our servers keep short-lived logs of requests, with your IP address. We do not count page visits.",
@@ -46,7 +46,7 @@ export const privacyPolicy: LegalDocument = {
               "What is learned on a device while nobody is signed in belongs to nobody yet. At the next sign-in, the app asks whose it is, and only a yes that is confirmed once more adds it to that person's account. The question names the first phrases, so whoever signs in there can read them. It never says who learned them. After a no, the phrases stay on that device until somebody says that they are theirs or the website data is deleted, and the app asks the next person who signs in there. The polite word is a setting: it is sent without this question. After a yes, the name, the country, the work, the last talk at the drinks stall and the food choices that were given there also show in the app on that device, if that person has given none.",
             ),
             p(
-              "Sometimes a person left no phrases there, but only a name, a country, a work or a talk at the drinks stall. Then the app asks the next person who signs in whether it was them. It does not ask a person who already has progress on that device. After a no, it stays on the device, and nobody sees it, until the website data is deleted. The app does not ask about food choices alone: a person who signs in there for the first time finds them in Food. None of this is sent to an account.",
+              "Sometimes a person left no phrases there, but only a name, a country, a work or a talk at the drinks stall. Then the app asks the next person who signs in whether it was them. It does not ask a person who already has progress on that device. After a no, it stays on the device, and nobody sees it, until the website data is deleted. The app does not ask about food choices alone: a person who signs in there and has no progress on that device finds them in Food. If the person has progress there already, the choices stay on the device, and nobody sees them, until the website data is deleted. None of this is sent to an account.",
             ),
           ],
         },
