@@ -314,6 +314,13 @@ test("each Word Set has its place in one group of the list, and no group names a
   expect(new Set(titles).size).toBe(titles.length);
 });
 
+test("one Word Set of a paid Topic is free, on the word of the owner, and stands first in its group", () => {
+  const free = wordSets.filter(({ freeBy }) => freeBy !== undefined);
+  expect(free.map(({ id, freeBy }) => [id, freeBy?.answer])).toEqual([["thai-dishes", "1.. Yes"]]);
+  const group = wordGroups.find(({ setIds }) => setIds.includes("thai-dishes"));
+  expect(group?.setIds[0]).toBe("thai-dishes");
+});
+
 test("a set of pairs is in the library and has no word without its partner", () => {
   const sets = setsOfPairs.map((id) => wordSets.find((set) => set.id === id));
   expect(sets.map((set) => (set?.words.length ?? 1) % 2)).toEqual(setsOfPairs.map(() => 0));

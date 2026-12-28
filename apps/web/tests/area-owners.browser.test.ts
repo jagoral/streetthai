@@ -846,7 +846,7 @@ test.each(["first", "second"] as const)(
       await db.savePoliteParticle("ka");
       expect(db.politeParticle()).toBe("ka");
 
-      await expect(tab.saved.save("hello")).rejects.toThrow("could not be read");
+      await expect(tab.saved.save("hello", async () => true)).rejects.toThrow("could not be read");
       expect(localStorage.getItem(unsureKey)).toBe(notLooked);
       await tab.close();
     }

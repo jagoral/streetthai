@@ -129,13 +129,18 @@ function packOf(topic: (typeof topics)[number]) {
   });
 }
 
-function setPack({ id, title, note, words, endsOnPhraseId }: MapWordSet) {
+function setPack({ id, title, note, words, endsOnPhraseId, freeBy }: MapWordSet) {
   return parseStudioPack({
     id,
     isWhole: true,
     automatedChecksPassed: true,
     spotCheck: null,
-    wordSet: { title, ...(note === undefined ? {} : { note }), endsOn: endsOnPhraseId },
+    wordSet: {
+      title,
+      ...(note === undefined ? {} : { note }),
+      endsOn: endsOnPhraseId,
+      ...(freeBy === undefined ? {} : { access: "free" as const }),
+    },
     phrases: [],
     prices: [],
     dishes: [],

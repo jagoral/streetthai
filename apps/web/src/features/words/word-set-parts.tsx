@@ -1,4 +1,5 @@
-import type { Voice, WholeWordSet } from "@streetthai/content";
+import { phraseGate, type Voice, type WholeWordSet } from "@streetthai/content";
+import type { ListAccess } from "../../billing/last-access.ts";
 import { getRouteApi, Link, useLocation } from "@tanstack/react-router";
 import {
   Fragment,
@@ -14,6 +15,7 @@ import {
 } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { Chevron } from "../../components/chevron.tsx";
+import { LockIcon } from "../../components/lock-icon.tsx";
 import { toneText } from "../../components/tone-syllables.tsx";
 import { openerIn, useOpener, type FocusReturn } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
@@ -345,6 +347,7 @@ const fillTimes: FillTimes = { "--fill-slide": `${GLIDE_MS}ms`, "--fill-fade": `
 type FillTimes = CSSProperties & Readonly<Record<`--fill-${string}`, string>>;
 
 export interface ClosingRowProps extends SetProps {
+  access: ListAccess | undefined;
   from: SetOrigin | undefined;
   focusReturn: FocusReturn;
   className: string;
@@ -352,16 +355,24 @@ export interface ClosingRowProps extends SetProps {
 
 /**
  * The phrase that uses a word of the set. It is not there for a Learner who came from that phrase,
- * and not where each word shows its own lines.
+ * and not where each word shows its own lines. In a free set its phrase can still need the Thailand Pass: the
+ * row then has a lock and leads there.
  */
-export function ClosingRow({ set, from, focusReturn, className }: ClosingRowProps) {
+export function ClosingRow({ set, access, from, focusReturn, className }: ClosingRowProps) {
   const opener = useOpener(focusReturn, openerIn(wordsOf(set.id), "phrase"));
   if (hasVerbUses(set.id) || leadsInCircle(set, from)) return null;
+  const gate = phraseGate(set.phrase, access);
+  const way =
+    gate === "locked"
+      ? ({ to: "/plans", search: { phrase: set.phrase.id } } as const)
+      : ({
+          to: "/phrases/$id",
+          params: { id: set.phrase.id },
+          search: listSearch(undefined, { id: set.id, ...originSearch(from) }),
+        } as const);
   return (
     <Link
-      to="/phrases/$id"
-      params={{ id: set.phrase.id }}
-      search={listSearch(undefined, { id: set.id, ...originSearch(from) })}
+      {...way}
       {...opener}
       data-slot="closing-row"
       className={cn(
@@ -372,9 +383,17 @@ export function ClosingRow({ set, from, focusReturn, className }: ClosingRowProp
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="text-ui-lead font-medium text-balance">{closingTitle(set)}</span>{" "}
         <span className="text-ui-sm text-muted-foreground">“{set.phrase.meaning}”</span>
+        {gate === "locked" && <span className="sr-only"> Needs the Thailand Pass.</span>}
       </span>
       <span className="flex w-9 shrink-0 items-center justify-center text-muted-foreground">
-        <Chevron direction="forward" className="size-5.5" />
+        {gate === "locked" ? (
+          <LockIcon className="size-4.5" />
+        ) : (
+          <Chevron
+            direction="forward"
+            className={cn("size-5.5", gate === "unknown" && "invisible")}
+          />
+        )}
       </span>
     </Link>
   );

@@ -226,7 +226,7 @@ export function PhraseStage({
         <p data-slot="own-hint" className="text-ui-md text-muted-foreground grand:text-ui-lead">
           {hint}
         </p>
-        {!isLow && row}
+        {(!isLow || (isWide && card.goodToKnow !== undefined)) && row}
       </div>
     );
 
