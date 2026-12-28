@@ -64,22 +64,22 @@ test.each([
   [
     ["hello"],
     "Is this phrase yours?",
-    `This phrase was opened or saved ${phoneText}: “Hello”. If it is not yours, it stays on this phone, and the app asks the next person who signs in. A yes cannot be undone. If you say no, you can still add it later in Settings.`,
+    `This phrase was opened or saved ${phoneText}: “Hello”. A yes cannot be undone.If you say no, it stays on this phone, and the app asks the next person who signs in. You can still add it later in Settings.`,
   ],
   [
     ["hello", "sorry"],
     "Are these phrases yours?",
-    `These phrases were opened or saved ${phoneText}: “Hello” and “Sorry”. If they are not yours, they stay on this phone, and the app asks the next person who signs in. A yes cannot be undone. If you say no, you can still add them later in Settings.`,
+    `These phrases were opened or saved ${phoneText}: “Hello” and “Sorry”. A yes cannot be undone.If you say no, they stay on this phone, and the app asks the next person who signs in. You can still add them later in Settings.`,
   ],
   [
     many,
     "Are these phrases yours?",
-    "by whom: “Hello”, “Sorry”, “Where is the toilet?” and 3 more. If they",
+    "by whom: “Hello”, “Sorry”, “Where is the toilet?” and 3 more. A yes",
   ],
   [
     [],
     "Is this progress yours?",
-    `Something was learned or changed ${phoneText}. If it was not you, your account stays as it was. A yes cannot be undone.`,
+    `Something was learned or changed ${phoneText}. A yes cannot be undone.If you say no, your account stays as it was.`,
   ],
 ])("it names the first phrases: %o", async (phrases, title, words) => {
   const { sheet } = await ask(phone, phrases);

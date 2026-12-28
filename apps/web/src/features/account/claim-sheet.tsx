@@ -49,7 +49,16 @@ export function ClaimSheet({
       open={open}
       onClose={onClose}
       title={words.title}
-      text={onClose === undefined ? `${words.text}${words.wayBack}` : words.text}
+      text={
+        <>
+          {words.text}
+          {words.afterNo !== "" && (
+            <span className="mt-3 block">
+              {onClose === undefined ? `${words.afterNo}${words.wayBack}` : words.afterNo}
+            </span>
+          )}
+        </>
+      }
       finalFocus={finalFocus}
     >
       {problem !== undefined && (
@@ -74,7 +83,10 @@ export function ClaimSheet({
 
 type DeviceWord = "phone" | "device";
 
-/** It speaks of the phrases, not of a somebody, who would sound like a stranger on the phone. */
+/**
+ * It speaks of the phrases, not of a somebody, who would sound like a stranger on the phone. First what was found and what a
+ * yes does, and then what a no does.
+ */
 function wordsFor(
   { phrases, isAnythingRemoved, isAskedOfThemAlone, isOnlyAboutThem }: UnclaimedProgress,
   device: DeviceWord,
@@ -84,6 +96,7 @@ function wordsFor(
     return {
       title: "Was this you?",
       text: `Somebody has entered a name, a country or their work on this ${device} for the first conversation. If it was you, the app goes on using it here. If it was not you, you start without it. It is not sent to your account.`,
+      afterNo: "",
       wayBack: "",
       yes: "Yes, it was me",
       no: "No, it was not me",
@@ -94,12 +107,13 @@ function wordsFor(
   if (phrases.length === 0)
     return {
       title: "Is this progress yours?",
-      text: `Something was learned or changed on this ${device}, and the app does not know by whom. If it was not you, your account stays as it was.${removed}${noWayBack}`,
+      text: `Something was learned or changed on this ${device}, and the app does not know by whom.${removed}${noWayBack}`,
+      afterNo: "If you say no, your account stays as it was.",
       wayBack: "",
       yes: "Yes, it was me",
       no: "No, it was not me",
     };
-  const [ask, these, they, stay, was] = asksOf(phrases.length);
+  const [ask, these, them, stay, was] = asksOf(phrases.length);
   const next = isAskedOfThemAlone ? "" : ", and the app asks the next person who signs in";
   const names = namesOf(
     phrases.flatMap((id) => meaningOf(id) ?? []),
@@ -107,9 +121,10 @@ function wordsFor(
   );
   return {
     title: ask,
-    text: `${was} on this ${device}, and the app does not know by whom${names}. If ${these} not yours, ${stay} on this ${device}${next}.${removed}${noWayBack}`,
-    wayBack: ` If you say no, you can still add ${they} later in Settings.`,
-    yes: `Yes, add ${they} to my account`,
+    text: `${was} on this ${device}, and the app does not know by whom${names}.${removed}${noWayBack}`,
+    afterNo: `If you say no, ${stay} on this ${device}${next}.`,
+    wayBack: ` You can still add ${them} later in Settings.`,
+    yes: `Yes, add ${them} to my account`,
     no: `No, ${these} not mine`,
   };
 }
