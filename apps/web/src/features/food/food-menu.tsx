@@ -20,7 +20,7 @@ import { dishListName } from "./dish-list-name.ts";
 import { dishGroups, inMenuOrder, type DishGroup } from "./dish-groups.ts";
 import { DishPlate, isWithoutPicture } from "./dish-plate.tsx";
 import { orderInWords, plateIn, useFoodMemory, type FoodMemoryStore } from "./food-memory.ts";
-import type { OrderedPlate } from "./use-dish-order.ts";
+import type { OrderedPlate } from "./ordered-plate.ts";
 import { LivingPlate } from "./living-plate.tsx";
 import { livingPlateFiles } from "./pictures/files.ts";
 import { DottedWords } from "./dotted-words.tsx";
@@ -489,22 +489,18 @@ const hotOnTheSide = {
   "chili-powder": "Chili powder beside it",
 } as const;
 
-function asksNothing({ chosen, meat }: OrderedPlate): boolean {
-  return chosen.length === 0 && meat === undefined;
-}
-
 /** A dish that opens. Under the pointer its plate turns a little. One without a true picture is a card of words. */
 function MenuItem({ dish, isStar, isStop, withTaste, order, onFocus }: MenuItemProps) {
   const { slug, kind, name, description } = dish;
   const hasPlate = !isWithoutPicture(dish);
   const taste = dishTastes[slug];
+  const asks = orderInWords(order);
   const plate =
-    asksNothing(order) || !(slug in livingPlateFiles) ? (
+    asks === "" || !(slug in livingPlateFiles) ? (
       <DishPlate dish={dish} className="menu-plate" />
     ) : (
       <LivingPlate dish={dish} {...order} className="menu-plate" />
     );
-  const asks = orderInWords(order);
   return (
     <li className={cn(isStar && "menu-star", !hasPlate && "menu-text")}>
       <Link

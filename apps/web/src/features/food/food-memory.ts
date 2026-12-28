@@ -3,7 +3,7 @@ import type { DishMeat } from "@streetthai/content/dish-orders";
 import { useSyncExternalStore } from "react";
 import { createFoodText, type FoodStorage, type FoodText } from "./food-text.ts";
 import { tasteChoices, type TasteChoice } from "./taste-choice.ts";
-import type { OrderedPlate } from "./use-dish-order.ts";
+import type { OrderedPlate } from "./ordered-plate.ts";
 
 /** What Food keeps for a Learner. Its wishes are what they ask for, and never a promise about what is in a dish. */
 export interface FoodMemory {
@@ -32,13 +32,15 @@ export function createFoodMemory(openStorage: () => FoodStorage): FoodMemoryStor
 export function foodMemoryOf(text: FoodText): FoodMemoryStore {
   const known = stores.get(text);
   if (known !== undefined) return known;
-  let memory: FoodMemory | undefined;
+  let read = "";
+  let memory = emptyMemory;
   const store: FoodMemoryStore = {
-    get: () => (memory ??= memoryOf(text.get().split(" "))),
-    set(next) {
-      memory = next;
-      text.set(namesOf(next).join(" "));
+    get() {
+      const now = text.get();
+      if (now !== read) [read, memory] = [now, memoryOf(now.split(" "))];
+      return memory;
     },
+    set: (next) => text.set(namesOf(next).join(" ")),
     subscribe: text.subscribe,
   };
   stores.set(text, store);

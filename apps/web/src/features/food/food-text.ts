@@ -12,13 +12,17 @@ export interface FoodText {
   subscribe(listener: () => void): () => void;
 }
 
+/** Calls `hear` when another tab of the same browser changes a key of the storage, or with `null` all of them. */
+export type OtherTabs = (hear: (key: string | null) => void) => void;
+
 export type FoodStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
 /**
  * When the browser blocks storage, it lasts until the app loads again. The key is there only while something is kept,
- * because a key without anything would say that this person already has a Food of their own.
+ * because a key without anything would say that this person already has a Food of their own. A change that
+ * `otherTabs` tells of is read again, so that the next one here does not take it back.
  */
-export function createFoodText(openStorage: () => FoodStorage): FoodText {
+export function createFoodText(openStorage: () => FoodStorage, otherTabs?: OtherTabs): FoodText {
   const listeners = new Set<() => void>();
   let text: string | undefined;
 
@@ -29,6 +33,15 @@ export function createFoodText(openStorage: () => FoodStorage): FoodText {
       return "";
     }
   }
+
+  const tell = () => {
+    for (const listener of listeners) listener();
+  };
+  otherTabs?.((key) => {
+    if (key !== null && !key.endsWith(foodMemoryKey)) return;
+    text = undefined;
+    tell();
+  });
 
   return {
     get: () => (text ??= readSaved()),
@@ -41,7 +54,7 @@ export function createFoodText(openStorage: () => FoodStorage): FoodText {
       } catch {
         text = next;
       }
-      for (const listener of listeners) listener();
+      tell();
     },
     subscribe(listener) {
       listeners.add(listener);

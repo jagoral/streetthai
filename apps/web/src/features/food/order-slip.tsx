@@ -33,7 +33,7 @@ export interface OrderSlipProps {
   readonly playbackRate: number;
   readonly slower: SlowerStore;
   readonly motion: RideMotion | undefined;
-  /** Why the order is as it is, in the head of the slip. */
+  /** The quiet line in the head of the slip, as `useHowItStays` says it. */
   readonly stays?: string | undefined;
   readonly isPhone?: boolean;
   /** Opens the pages on which somebody learns to say it. Without it the button stands elsewhere. */
@@ -88,7 +88,6 @@ export function OrderSlip({
   const canPlay = order.clip !== undefined;
   const large = largestWord(window);
   const isTwoRows = isPhone && !said.hasShortOrder;
-  const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
   const meats = (box: WordsBox | undefined) =>
     choice && (
       <MeatChoice
@@ -218,7 +217,7 @@ export function OrderSlip({
                 )}
               >
                 <LineName
-                  says={says[index] ?? ""}
+                  says={said.meanings[index] ?? ""}
                   canPlay={line.clip !== undefined}
                   isPhone={isPhone}
                   onPress={() => sound.sayOnce(index)}

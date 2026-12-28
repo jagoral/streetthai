@@ -4,7 +4,7 @@ import { cn } from "../../lib/utils.ts";
 import { DishPlate, EmptyPlate } from "./dish-plate.tsx";
 import { isMoreMeat } from "./more-of-meat.ts";
 import { livingPlateFiles, meatPlateFiles, portionPlateFiles } from "./pictures/files.ts";
-import type { OrderedPlate } from "./use-dish-order.ts";
+import type { OrderedPlate } from "./ordered-plate.ts";
 
 export interface LivingPlateProps {
   readonly dish: Dish;

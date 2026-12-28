@@ -8,7 +8,7 @@ import type { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import { boxOf, loadFonts, settle } from "./screen-checks.ts";
 import { shortOrdersOf } from "./short-orders.ts";
-import { growText, resetText } from "./zoom-text.ts";
+import { forceText, growText, resetText } from "./zoom-text.ts";
 
 afterEach(resetText);
 
@@ -122,6 +122,17 @@ test.each([
   },
 );
 
+test("while the voice brings the words back, no button offers to show them", async () => {
+  const audio = await learn(390, 844, []);
+  await button(withoutWords).click();
+  await expect.element(button("Show the words")).toBeVisible();
+  await button("Play this sentence").click();
+  await expect.poll(wordsShow).toBe(true);
+  await expect.element(page.getByText("Show the words")).not.toBeVisible();
+  audio.finish();
+  await expect.element(button("Once more")).toBeVisible();
+});
+
 test("Show the words brings them back in one tap, and Play then leaves them there", async () => {
   const audio = await learn(390, 844, ["Less oil"]);
   await hearAll(audio, "Play this sentence");
@@ -223,6 +234,21 @@ test.each([
     expect(slot("say-it").textContent.split(notEverything)).toHaveLength(2);
   },
 );
+
+test("with text twice as large no word on the buttons of the practice breaks", async () => {
+  const audio = await learn(320, 640, ["Less oil"]);
+  forceText(2);
+  expect(brokenOnKeys()).toEqual([]);
+  await tab("Whole order").click();
+  await button(withoutWords).click();
+  await button("Play your whole order").click();
+  for (const played of [1, 2]) {
+    await expect.poll(() => audio.started).toHaveLength(played);
+    audio.finish();
+  }
+  await expect.element(button("Now from English alone")).toBeVisible();
+  expect(brokenOnKeys()).toEqual([]);
+});
 
 test("on a laptop Play and the ways on stay in sight under a long order", async () => {
   const audio = await learn(1280, 720, wishesOfFive);
@@ -341,4 +367,28 @@ function places() {
       return [name, top, left, height];
     }),
   );
+}
+
+function brokenOnKeys(): readonly string[] {
+  return [...slot("say-it-keys").querySelectorAll("button")].flatMap((one) =>
+    brokenWords(one).map((word) => `${one.textContent}: ${word}`),
+  );
+}
+
+/** The words that stand on more than one row or reach over the edge of their button. */
+function brokenWords(place: Element): readonly string[] {
+  const { right } = boxOf(place);
+  const texts = document.createTreeWalker(place, NodeFilter.SHOW_TEXT);
+  const broken: string[] = [];
+  while (texts.nextNode()) {
+    const { currentNode } = texts;
+    for (const { 0: word, index } of (currentNode.textContent ?? "").matchAll(/\S+/g)) {
+      const range = document.createRange();
+      range.setStart(currentNode, index);
+      range.setEnd(currentNode, index + word.length);
+      const rows = [...range.getClientRects()];
+      if (rows.length > 1 || rows.some((row) => row.right > right)) broken.push(word);
+    }
+  }
+  return broken;
 }

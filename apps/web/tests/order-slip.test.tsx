@@ -282,7 +282,7 @@ test.each([
     if (name === undefined) throw new Error("The choice has no line");
     expect(boxOf(name).bottom).toBeLessThanOrEqual(boxOf(slot("screen-footer")).top);
     await whatIsInSight(name);
-    expect(document.querySelector('[data-slot="new-line-below"]')).toBeNull();
+    await expect.poll(() => document.querySelector('[data-slot="new-line-below"]')).toBeNull();
   },
 );
 
@@ -824,12 +824,12 @@ function mountSlip(dish: Dish, motion?: FakeRideMotion, short?: ShortOrders) {
   return { audio };
 }
 
-/** Waits until the browser has told every observer from before what is in sight, and React has shown it. */
+/** Waits until the browser has told every observer from before what is in sight. */
 async function whatIsInSight(element: Element): Promise<void> {
   await new Promise<void>((done) => {
     const observer = new IntersectionObserver(() => {
       observer.disconnect();
-      requestAnimationFrame(() => requestAnimationFrame(() => done()));
+      done();
     });
     observer.observe(element);
   });

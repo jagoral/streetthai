@@ -3,11 +3,12 @@ import {
   afterOrder,
   createFoodMemory,
   emptyMemory,
+  foodMemoryOf,
   orderInWords,
   plateIn,
   type FoodMemory,
 } from "../src/features/food/food-memory.ts";
-import { foodMemoryKey } from "../src/features/food/food-text.ts";
+import { createFoodText, foodMemoryKey } from "../src/features/food/food-text.ts";
 import { createArea } from "../src/lib/area.ts";
 import { enterArea } from "../src/lib/area-owners.ts";
 import { mapStorage } from "./map-storage.ts";
@@ -54,6 +55,26 @@ test("without storage it lasts until the app loads again", () => {
   expect(store.get()).toEqual(emptyMemory);
   store.set(everything);
   expect(store.get()).toEqual(everything);
+});
+
+test("a change in another tab is kept when this one changes another dish", () => {
+  const values = new Map<string, string>();
+  const tabs: (() => void)[] = [];
+  const openTab = () =>
+    foodMemoryOf(
+      createFoodText(
+        () => mapStorage(values),
+        (hear) => tabs.push(() => hear(foodMemoryKey)),
+      ),
+    );
+  const [one, other] = [openTab(), openTab()];
+  expect([one.get(), other.get()]).toEqual([emptyMemory, emptyMemory]);
+  one.set(afterOrder(one.get(), "pad-thai", { chosen: ["less-oil"] }));
+  tabs[1]?.();
+  other.set(afterOrder(other.get(), "pad-see-ew", { chosen: ["less-oil"] }));
+  tabs[0]?.();
+  for (const food of [one, other])
+    expect([...food.get().orders.keys()]).toEqual(["pad-thai", "pad-see-ew"]);
 });
 
 test("a second account on the same device starts with nothing, and the first one finds its own again", async () => {

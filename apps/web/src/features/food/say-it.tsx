@@ -39,7 +39,7 @@ export interface SayItSizes {
  * the strokes and the meanings stay in their places. The whole order comes last: with its words, then with its strokes and meanings, and then from its English alone.
  */
 export function SayItWords({ said, sayIt, audio, sizes, isPhone = false }: SayItWordsProps) {
-  const { lines, chosen, hasShortOrder } = said;
+  const { lines, hasShortOrder } = said;
   const { at, isWhole, isEnglishOnly, isReady, isHidden, step, playback, line, ride } = sayIt;
   const list = useRef<HTMLOListElement>(null);
   const isSounding = playback.status === "playing";
@@ -56,14 +56,13 @@ export function SayItWords({ said, sayIt, audio, sizes, isPhone = false }: SayIt
       behavior: prefersReducedMotion() ? "instant" : "smooth",
     });
   }, [isReady]);
-  const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
   const goal = isReady
     ? "You can order now."
     : isWhole
       ? step === "try"
         ? "You are at the stall. Say your whole order."
         : "This is your whole order."
-      : (says[at] ?? "");
+      : (said.meanings[at] ?? "");
   const wordsOf = (index: number, largest: number) => {
     const sentence = lines[index];
     if (sentence === undefined) return null;
@@ -117,7 +116,7 @@ export function SayItWords({ said, sayIt, audio, sizes, isPhone = false }: SayIt
                   isSounding && index !== line && "opacity-40",
                 )}
               >
-                <p className="text-ui-md font-medium">{says[index]}</p>
+                <p className="text-ui-md font-medium">{said.meanings[index]}</p>
                 {isHidden && isEnglishOnly ? (
                   <div className="mt-2.5 h-3 border-b-2 border-dashed border-border" />
                 ) : (
@@ -199,6 +198,7 @@ export function SayItKeys({
   const {
     step,
     isHeard,
+    isHidden,
     playback,
     ride,
     hideWords,
@@ -227,7 +227,7 @@ export function SayItKeys({
           }
         />
       </div>
-      <div className="flex w-full items-center justify-center gap-2">
+      <div className="flex w-full flex-wrap items-center justify-center gap-2">
         <PlayButton
           playback={playback}
           label={isWhole ? "Play your whole order" : "Play this sentence"}
@@ -257,7 +257,7 @@ export function SayItKeys({
               focusPlay();
               showWords();
             }}
-            className={cn(wayOnClassName, quietClassName)}
+            className={cn(wayOnClassName, quietClassName, !isHidden && "invisible")}
           >
             Show the words
           </button>
@@ -304,7 +304,7 @@ export function SayItKeys({
 
 /** A button that leads on, as wide as its row allows. */
 export const wayOnClassName =
-  "min-h-15 min-w-0 flex-1 basis-0 rounded-full px-2 py-0.5 text-ui-md leading-4.5 font-medium max-[359px]:px-1 transition-[scale] duration-120 ease-settle select-none active:scale-96 motion-reduce:active:scale-100 forced-colors:border";
+  "min-h-15 min-w-min wrap-normal flex-1 basis-0 rounded-[1.875rem] px-2 py-0.5 text-ui-md leading-4.5 font-medium max-[359px]:px-1 transition-[scale] duration-120 ease-settle select-none active:scale-96 motion-reduce:active:scale-100 forced-colors:border";
 
 /** A way on that is not the main one. */
 export const quietClassName = "bg-card text-card-foreground inset-ring-2 inset-ring-border";

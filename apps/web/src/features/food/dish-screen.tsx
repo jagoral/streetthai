@@ -39,7 +39,7 @@ export interface DishScreenProps {
   slower: SlowerStore;
   voice: Voice;
   motion?: RideMotion | undefined;
-  /** Keeps the order of each dish, and what the Learner asks for in every one. */
+  /** Keeps the order of each dish. */
   food: FoodMemoryStore;
   /** Where the dish was opened. Back leads there. */
   search?: DishSearch;
@@ -85,7 +85,6 @@ export function DishScreen({
   const stays = useHowItStays(said, food, slug);
   const newest = sound.unheard.at(-1);
   const notes = chosen.flatMap(({ id }) => changeNote(slug, id) ?? []);
-  const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
   const settled = useHydrated();
   const saying = useSaying();
   const learn = useRef<HTMLButtonElement>(null);
@@ -173,7 +172,10 @@ export function DishScreen({
       footer={
         <div className="relative mx-auto flex max-w-[390px] gap-2 px-2">
           <div className="absolute inset-x-0 bottom-full z-10">
-            <NewLineBelow place={newest} says={newest === undefined ? undefined : says[newest]} />
+            <NewLineBelow
+              place={newest}
+              says={newest === undefined ? undefined : said.meanings[newest]}
+            />
           </div>
           {canLearn(said) && (
             <button

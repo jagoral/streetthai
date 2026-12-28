@@ -55,7 +55,7 @@ export interface DishDesktopProps {
   slower: SlowerStore;
   voice: Voice;
   memory: StageMemory;
-  /** Keeps the order of each dish, and what the Learner asks for in every one. */
+  /** Keeps the order of each dish. */
   food: FoodMemoryStore;
   motion?: RideMotion | undefined;
   /** Where the dish was opened. Back leads there, also from the next dish. */

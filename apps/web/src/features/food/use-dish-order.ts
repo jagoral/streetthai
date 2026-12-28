@@ -7,11 +7,11 @@ import type {
   ShortOrders,
   Voice,
 } from "@streetthai/content";
-import type { DishMeat } from "@streetthai/content/dish-orders";
 import { useState } from "react";
 import { amountOf } from "./order-amount.ts";
 import { afterOrder, plateIn, useFoodMemory, type FoodMemoryStore } from "./food-memory.ts";
 import { changesWith, moreInstead } from "./more-of-meat.ts";
+import type { OrderedPlate } from "./ordered-plate.ts";
 import { orderParts } from "./order-parts.ts";
 import { hasPlateWith } from "./living-plate.tsx";
 
@@ -55,19 +55,14 @@ export interface DishOrder {
   readonly toggle: (id: OrderChangeId) => void;
   /** The order and what the changes say, one after the other. */
   readonly lines: readonly DishSentence[];
+  /** What each of `lines` means in English. */
+  readonly meanings: readonly string[];
   /** What each of `lines` is, whoever says it. */
   readonly lineNames: readonly string[];
   /** The names of the lines that the dish opened with, and not those that a press brought in since. */
   readonly opensWith: readonly string[];
   /** What was chosen for a dish, also for one that is not open. */
   readonly plateOf: (slug: string) => OrderedPlate;
-}
-
-/** What an order changes on the plate. */
-export interface OrderedPlate {
-  readonly chosen: readonly OrderChangeId[];
-  /** Missing until somebody chooses one. */
-  readonly meat?: DishMeat | undefined;
 }
 
 export type ThaiRow = Pick<DishSentence, "thai" | "syllables">;
@@ -108,11 +103,12 @@ export function useDishOrder(
   const about = choices.length === 0 ? undefined : short;
   const isUsual = ordered === undefined || ordered === short?.orders[0];
   const lineNames = [ordered?.id ?? slug, ...chosen.map(({ id }) => id)];
+  const says = ordered?.meaning ?? [dish.name, amount].filter(Boolean).join(", ");
   return {
     name: about?.name ?? dish.name,
     description: about?.description ?? dish.description,
     advice: [short?.aboutLine, about?.advice].flatMap((sentence) => sentence ?? []),
-    says: ordered?.meaning ?? [dish.name, amount].filter(Boolean).join(", "),
+    says,
     order,
     rows: ordered === undefined ? rowsOf(full) : [order],
     hasShortOrder: short !== undefined,
@@ -143,6 +139,7 @@ export function useDishOrder(
       put({ ...plate, chosen: asked }, isIn ? undefined : id);
     },
     lines: [order, ...chosen.map(({ lines }) => lines[voice])],
+    meanings: [says, ...chosen.map(({ meaning }) => meaning)],
     lineNames,
     opensWith: lineNames.filter((name) => !isNew(name)),
     plateOf,
