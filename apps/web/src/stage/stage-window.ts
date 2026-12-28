@@ -24,14 +24,18 @@ export function isDesktopWindow(): boolean {
   return matchMedia(desktopQuery).matches;
 }
 
+/** How much larger than usual the text of the page is right now. */
+export function textScale(): number {
+  return Number.parseFloat(getComputedStyle(document.documentElement).fontSize) / defaultFontSize;
+}
+
 const desktopQuery = "(width >= 1024px)";
 const defaultFontSize = 16;
 const assumed: StageWindow = { width: 1280, height: 800, scale: 1 };
 let last = assumed;
 
 function readWindow(): StageWindow {
-  const scale =
-    Number.parseFloat(getComputedStyle(document.documentElement).fontSize) / defaultFontSize;
+  const scale = textScale();
   const width = window.innerWidth / scale;
   const height = window.innerHeight / scale;
   if (last.width !== width || last.height !== height || last.scale !== scale) {

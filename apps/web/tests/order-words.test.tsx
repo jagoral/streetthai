@@ -88,6 +88,26 @@ test("with text twice as large no word is cut or smaller than its meaning, on th
   expect(wrong).toEqual([]);
 });
 
+test.each([
+  ["pad-kra-pao", "Pad kra pao"],
+  ["khao-man-gai", "Khao man gai"],
+])(
+  "in %s the words follow when the text becomes larger while the page is open",
+  async (slug, name) => {
+    await page.viewport(320, 640);
+    await mountApp(`/food/${slug}`, { content: todaysCatalog });
+    await expect.element(page.getByRole("heading", { name, level: 1 })).toBeVisible();
+    const line = document.querySelector('.order-slip [data-slot="order-line"]');
+    if (line === null) throw new Error("The dish has no line");
+    const usual = smallestSound(line);
+    forceText(2);
+    await expect.poll(() => smallestSound(line)).toBeGreaterThan(usual);
+    await expect.poll(() => cutWords(line)).toEqual([]);
+    resetText();
+    await expect.poll(() => smallestSound(line)).toBe(usual);
+  },
+);
+
 test("an order that fits in one row at its usual size stays in one row with larger text", async () => {
   await page.viewport(390, 844);
   growText(1.3);

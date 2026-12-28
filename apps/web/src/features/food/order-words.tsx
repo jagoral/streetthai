@@ -14,7 +14,7 @@ import type { ClipPart } from "../../audio/part-player.ts";
 import { useVoiced } from "../../components/device-marks.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import type { BallRide } from "../../ride/use-ball-ride.ts";
-import { useStageWindow } from "../../stage/stage-window.ts";
+import { textScale, useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords, type WordsOver } from "../../stage/stage-words.tsx";
 import { useLitWord } from "../phrases/use-lit-word.ts";
 import { useWordMeanings } from "../phrases/word-meanings.ts";
@@ -50,6 +50,7 @@ export function OrderWords({
 }: OrderWordsProps) {
   const place = useRef<HTMLDivElement>(null);
   const [isNarrow, setIsNarrow] = useState(false);
+  const [, setSeenScale] = useState(1);
   const { syllables, thai } = sentence;
   const meanings = useWordMeanings(sentence);
   const { lit, light } = useLitWord();
@@ -75,7 +76,10 @@ export function OrderWords({
   useLayoutEffect(() => {
     const element = place.current;
     if (element === null) return;
-    const look = () => setIsNarrow(scale === 1 && element.clientWidth < leastWidth);
+    const look = () => {
+      setIsNarrow(scale === 1 && element.clientWidth < leastWidth);
+      setSeenScale(textScale());
+    };
     look();
     const size = new ResizeObserver(look);
     size.observe(element);

@@ -151,7 +151,10 @@ test("an order never asks for no chili and for less chili at once", () => {
 test("a dish without the sentence says so in one short line, only where somebody could expect the wish", () => {
   expect(says("khao-man-gai", "rice", ["less-oil"])).toBe("Less oil is not in this order.");
   expect(says("khao-man-gai", "rice", ["less-spicy", "less-oil"])).toBe(
-    "2 of your wishes are not in this order.",
+    "Not in this order: less spicy, less oil.",
+  );
+  expect(says("som-tam", "salads-grilled", ["less-sweet"])).toBe(
+    "Less sweet is not in this order.",
   );
   expect(says("mango-smoothie", "drinks", ["less-spicy", "less-oil"])).toBeUndefined();
 });

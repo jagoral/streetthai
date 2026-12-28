@@ -59,7 +59,7 @@ export function everyDishSays(
     return {
       says:
         more.length > 0
-          ? `${more.length + 1} of your wishes are not in this order.`
+          ? `Not in this order: ${[missing, ...more].map((id) => orderChanges[id].toLowerCase()).join(", ")}.`
           : `${orderChanges[missing]} is not in this order.`,
       isMissing: true,
     };
@@ -83,7 +83,7 @@ export function cameFromFood([first, ...others]: readonly NamedChange[]): string
 
 /**
  * What somebody asks for in every dish and has no sentence for in this one. Only what they could expect there counts:
- * less oil and less chili in a meal, less rice with rice.
+ * less oil and less chili in a meal, less rice with rice, less sweet where it is sweet.
  */
 function withoutSentence(
   { slug, kind }: Pick<Dish, "slug" | "kind">,
@@ -98,6 +98,7 @@ function withoutSentence(
     "more-vegetables": kind === "noodles",
     "fewer-noodles": kind === "noodles",
     "less-rice": kind === "rice",
+    "less-sweet": taste.words.some((word) => word.includes("sweet")),
   };
   return everywhere.filter((id) => isExpected[id] === true && !hasLine(slug, id));
 }
