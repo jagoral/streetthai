@@ -27,7 +27,7 @@ import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import { mapStorage } from "./map-storage.ts";
 import { shortOrdersOf } from "./short-orders.ts";
-import { boxOf, loadFonts, settle, pressButton } from "./screen-checks.ts";
+import { boxOf, changeSize, loadFonts, pressButton, settle } from "./screen-checks.ts";
 import { growText, resetText, zoomText } from "./zoom-text.ts";
 
 afterEach(resetText);
@@ -46,8 +46,15 @@ const recorded = {
   getShortOrders: async (slug: string) => shortOrdersOf(slug),
 };
 
-test("a press on the name of a line says it once", async () => {
+/** The dishes of the frozen library with every meat that is recorded today. */
+const allMeats = { ...frozenCatalog, getShortOrders: todaysCatalog.getShortOrders };
+
+test("a dish without a recorded short order has its full line on the slip, and a press on its name says it once", async () => {
   const { audio } = mountSlip(quick);
+  await expect.element(play()).toBeVisible();
+  expect(document.querySelector('[data-slot="order-line"] [lang="th"]')?.textContent).toBe(
+    order.thai,
+  );
   await nameOfOrder().click();
   await expect.poll(() => audio.started).toEqual([order.clip?.url]);
   await expect.element(play()).toHaveAttribute("aria-pressed", "true");
@@ -65,14 +72,21 @@ const waysOut = {
   "Show the vendor": () => page.getByRole("button", { name: "Show the vendor" }).click(),
 };
 
-test.each(Object.entries(waysOut))("%s stops the line while it sounds", async (_, leave) => {
+test("the line stops while it sounds with a second press, with Play, a word, another line and Show the vendor", async () => {
   const { audio } = mountSlip(quick);
   await page.getByRole("button", { name: "Less spicy" }).click();
-  await nameOfOrder().click();
-  await expect.poll(() => audio.started.at(-1)).toBe(order.clip?.url);
-  const { stops } = audio;
-  await leave();
-  await expect.poll(() => audio.stops).toBeGreaterThan(stops);
+  for (const [name, leave] of Object.entries(waysOut)) {
+    const before = audio.started.length;
+    await pressButton(nameOfOrder());
+    await expect
+      .poll(() => audio.started.slice(before), { message: name })
+      .toEqual([order.clip?.url]);
+    const { stops } = audio;
+    await leave();
+    await expect.poll(() => audio.stops, { message: name }).toBeGreaterThan(stops);
+    if (play().query()?.getAttribute("aria-pressed") === "true") await pressButton(play());
+  }
+  expect(Object.keys(waysOut)).toHaveLength(5);
 });
 
 test("with reduced motion the ball stands on each syllable of the order and is home at once", async () => {
@@ -286,12 +300,6 @@ test.each([
   },
 );
 
-test("a tap on a choice before the app runs counts, as one on Play does", async () => {
-  await mountApp("/food/pad-kra-pao", { content: recorded });
-  for (const name of ["Fried egg", "Less spicy", "Play your order"])
-    expect(page.getByRole("button", { name }).element().matches("main [data-practice]")).toBe(true);
-});
-
 test("a screen reader hears the order after each choice", async () => {
   mountSlip(quick);
   const status = page.getByRole("status");
@@ -318,7 +326,7 @@ test.each([
   [390, 844],
   [1280, 800],
 ])(
-  "at %i x %i another meat changes the line and the plate in silence, closes the list, and Play says the order with it",
+  "at %i x %i another meat changes the line and the plate in silence, closes the list, and Play and the vendor have the order with it",
   async (width, height) => {
     await page.viewport(width, height);
     const { audio } = await mountApp("/food/pad-kra-pao", { content: recorded });
@@ -340,7 +348,7 @@ test.each([
       expect(plate()).not.toBe(usual);
     }
     expect(audio.started).toEqual([]);
-    await play().click();
+    await pressButton(play());
     await expect.poll(() => audio.started).toEqual([crispy?.lines.male.clip?.url]);
     await page.getByRole("button", { name: "Show the vendor" }).click();
     await expect
@@ -349,12 +357,19 @@ test.each([
   },
 );
 
-test("on a laptop the arrows move through the open meats, and Escape closes only them", async () => {
+test("on a laptop the meat under the mouse does not look like the chosen one, the arrows move through the open meats, and Escape closes only them", async () => {
   await page.viewport(1280, 800);
   const { address } = await mountApp("/food/pad-kra-pao", { content: recorded });
   await change("minced pork").click();
+  const chosen = meats().getByRole("button", { name: /Minced pork$/ });
+  const other = meats().getByRole("button", { name: /Chicken$/ });
+  await other.hover();
+  await settle(meats().element());
+  expect(ground(other.element())).not.toBe(ground(chosen.element()));
+  const marked = [...meats().element().querySelectorAll('[data-slot="chosen-mark"]')];
+  expect(marked.map((mark) => mark.closest("button"))).toEqual([chosen.element()]);
   await userEvent.keyboard("{ArrowDown}{ArrowDown}");
-  await expect.element(meats().getByRole("button", { name: /Chicken$/ })).toHaveFocus();
+  await expect.element(other).toHaveFocus();
   expect(address()).toBe("/food/pad-kra-pao");
   await userEvent.keyboard("{Escape}");
   await expect.element(meats()).not.toBeInTheDocument();
@@ -397,81 +412,80 @@ test.each([
   },
 );
 
-test.each([
-  [320, 640, 1],
-  [360, 740, 1],
-  [390, 844, 1],
-  [390, 844, 1.3],
-])(
-  "at %i x %i and text at %s no wish moves the buttons, with another meat too",
-  async (width, height, text) => {
-    await page.viewport(width, height);
+test("on a phone no wish moves the buttons at any size, with another meat too, and the first sentence names the meat", async () => {
+  await page.viewport(320, 640);
+  await mountApp("/food/pad-kra-pao", { content: recorded });
+  await loadFonts();
+  const main = page.getByRole("main").element();
+  const group = page.getByRole("group", { name: "Change your order" });
+  const place = () => group.element().getBoundingClientRect().top + window.scrollY;
+  for (const [width, height, text] of [
+    [320, 640, 1],
+    [360, 740, 1],
+    [390, 844, 1],
+    [390, 844, 1.3],
+  ] as const) {
+    const size = `${width} x ${height}, text ${text}`;
     growText(text);
-    await mountApp("/food/pad-kra-pao", { content: recorded });
-    await loadFonts();
-    const group = page.getByRole("group", { name: "Change your order" });
-    await expect.element(group).toBeVisible();
-    await settle(page.getByRole("main").element());
-    const place = () => group.element().getBoundingClientRect().top + window.scrollY;
+    await changeSize(width, height);
+    await settle(main);
     const before = place();
+    const moved: string[] = [];
+    const look = async (step: string) => {
+      await settle(main);
+      if (Math.abs(place() - before) >= 0.5) moved.push(`${step} at ${size}`);
+    };
     await chooseMeat("minced pork", "Crispy pork");
-    await settle(page.getByRole("main").element());
-    expect(place()).toBeCloseTo(before, 0);
+    await look("another meat");
     for (const name of ["Fried egg", "Less spicy"]) {
-      await group.getByRole("button", { name }).click();
-      await settle(page.getByRole("main").element());
-      expect(place()).toBeCloseTo(before, 0);
+      await pressButton(group.getByRole("button", { name }));
+      await look(name);
     }
     expect(namesOfLines()).toEqual([
       "Pad kra pao with crispy pork",
       "Add a fried egg, please.",
       "A bit less spicy, please.",
     ]);
-  },
-);
-
-test("on a phone the first sentence names the meat that is ordered, whatever is asked for after it", async () => {
-  await mountApp("/food/pad-kra-pao", { content: recorded });
-  await page.getByRole("button", { name: "Fried egg" }).click();
-  await chooseMeat("minced pork", "Crispy pork");
-  await expect
-    .poll(namesOfLines)
-    .toEqual(["Pad kra pao with crispy pork", "Add a fried egg, please."]);
-  await chooseMeat("crispy pork", "Minced pork");
-  await expect
-    .poll(namesOfLines)
-    .toEqual(["Pad kra pao with minced pork", "Add a fried egg, please."]);
+    await pressButton(group.getByRole("button", { name: "Less spicy" }));
+    await chooseMeat("crispy pork", "Minced pork");
+    await expect
+      .poll(namesOfLines)
+      .toEqual(["Pad kra pao with minced pork", "Add a fried egg, please."]);
+    await pressButton(group.getByRole("button", { name: "Fried egg" }));
+    await look("the usual order again");
+    expect(moved).toEqual([]);
+  }
 });
 
-test.each([
-  [1024, 768],
-  [1280, 800],
-])(
-  "at %i x %i the title names another meat and moves nothing, and says nothing of the usual one",
-  async (width, height) => {
-    await page.viewport(width, height);
-    await mountApp("/food/pad-kra-pao", { content: recorded });
+test("on a laptop the title names another meat and moves nothing, and it and the vendor say what is usual only beside the usual meat", async () => {
+  await page.viewport(1024, 768);
+  await mountApp("/food/pad-kra-pao", { content: recorded });
+  for (const [width, height] of [
+    [1024, 768],
+    [1280, 800],
+  ] as const) {
+    await changeSize(width, height);
     await expect.element(change("minced pork")).toBeVisible();
+    await settle(page.getByRole("main").element());
     expect(otherMeat()).toBe("");
     const before = boxOf(slot("order-line")).top;
     await chooseMeat("minced pork", "Crispy pork");
     await expect.poll(otherMeat).toBe("crispy pork");
+    await expect.element(page.elementLocator(slot("added"))).toBeVisible();
     await settle(page.getByRole("main").element());
     expect(boxOf(slot("order-line")).top).toBe(before);
-  },
-);
-
-test("on a laptop the meat under the mouse does not look like the chosen one", async () => {
-  await page.viewport(1280, 800);
-  await mountApp("/food/pad-kra-pao", { content: recorded });
-  await change("minced pork").click();
-  const chosen = meats().getByRole("button", { name: /Minced pork$/ });
-  const other = meats().getByRole("button", { name: /Chicken$/ });
-  await other.hover();
-  await settle(meats().element());
-  expect(ground(other.element())).not.toBe(ground(chosen.element()));
-  const marked = [...meats().element().querySelectorAll('[data-slot="chosen-mark"]')];
-  expect(marked.map((mark) => mark.closest("button"))).toEqual([chosen.element()]);
+    await chooseMeat("crispy pork", "Minced pork");
+  }
+  const vendor = page.getByRole("dialog");
+  const usually = vendor.getByText(/usually with minced pork/);
+  const open = page.getByRole("button", { name: "Show the vendor" });
+  await open.click();
+  await expect.element(usually).toBeVisible();
+  await vendor.getByRole("button", { name: "Close" }).click();
+  await chooseMeat("minced pork", "Chicken");
+  await pressButton(open);
+  await expect.element(vendor.getByText(/with chicken/).first()).toBeVisible();
+  await expect.element(usually).not.toBeInTheDocument();
 });
 
 test("a dish offers no meat whose plate is not drawn, and keeps its own description", async () => {
@@ -484,77 +498,86 @@ test("a dish offers no meat whose plate is not drawn, and keeps its own descript
   expect(page.getByRole("button", { name: /^Change / }).elements()).toEqual([]);
 });
 
-test.each([
-  [320, 568, 1],
-  [320, 568, 2],
-  [360, 640, 1],
-  [390, 664, 1],
-  [390, 844, 1],
-])(
-  "at %i x %i and zoom %i every meat is in sight above Show the vendor",
-  async (width, height, zoom) => {
-    await page.viewport(width, height);
-    const content = { ...frozenCatalog, getShortOrders: todaysCatalog.getShortOrders };
-    await mountApp("/food/pad-kra-pao", { content });
-    await expect.element(change("minced pork")).toBeVisible();
+test("on a phone every meat is in sight above Show the vendor, at every size and with the text twice as large", async () => {
+  await page.viewport(360, 640);
+  await mountApp("/food/pad-kra-pao", { content: allMeats });
+  await expect.element(change("minced pork")).toBeVisible();
+  for (const [width, height, zoom] of [
+    [360, 640, 1],
+    [390, 664, 1],
+    [390, 844, 1],
+    [320, 568, 1],
+    [320, 568, 2],
+  ] as const) {
+    const size = `${width} x ${height}, zoom ${zoom}`;
+    await changeSize(width, height);
     if (zoom > 1) await zoomText(zoom);
+    window.scrollTo({ top: 0, behavior: "instant" });
     await settle(page.getByRole("main").element());
-    await change("minced pork").click();
+    await pressButton(change("minced pork"));
     await expect.element(meats()).toBeVisible();
     await settle(meats().element());
-    expect(meatsUnderText()).toEqual([]);
-    await meats()
-      .getByRole("button", { name: /Chicken$/ })
-      .click();
-    await change("chicken").click();
+    const covered = [...meatsUnderText()];
+    await pressButton(meats().getByRole("button", { name: /Chicken$/ }));
+    await pressButton(change("chicken"));
     await settle(meats().element());
-    expect(meatsUnderText()).toEqual([]);
-    expect(meats().getByRole("button").elements()).toHaveLength(5);
+    covered.push(...meatsUnderText());
+    const all = meats().getByRole("button").elements();
+    expect(all).toHaveLength(5);
     const vendor = boxOf(page.getByRole("button", { name: "Show the vendor" }).element());
-    for (const meat of meats().getByRole("button").elements()) {
+    const outside = all.filter((meat) => {
       const { left, right, top, bottom } = boxOf(meat);
-      expect(Math.min(left, top)).toBeGreaterThanOrEqual(0);
-      expect(right).toBeLessThanOrEqual(width);
-      expect(bottom).toBeLessThanOrEqual(vendor.top);
-    }
-  },
-);
+      return Math.min(left, top) < 0 || right > width || bottom > vendor.top;
+    });
+    expect({ size, covered, outside }).toEqual({ size, covered: [], outside: [] });
+    await pressButton(meats().getByRole("button", { name: /Minced pork$/ }));
+    await expect.element(change("minced pork")).toBeVisible();
+  }
+});
 
 test.each([
-  [320, 568],
-  [390, 844],
-  [1280, 800],
-])(
-  "at %i x %i the frame of the meat touches no other word and no meaning",
-  async (width, height) => {
-    await page.viewport(width, height);
-    const content = { ...frozenCatalog, getShortOrders: todaysCatalog.getShortOrders };
-    await mountApp("/food/pad-kra-pao", { content });
+  [
+    "phone",
+    [
+      [320, 568],
+      [390, 844],
+    ],
+  ],
+  ["laptop", [[1280, 800]]],
+] as const)(
+  "on a %s the frame of the meat touches no other word and no meaning",
+  async (_, sizes) => {
+    const [[firstWidth, firstHeight]] = sizes;
+    await page.viewport(firstWidth, firstHeight);
+    await mountApp("/food/pad-kra-pao", { content: allMeats });
     const names = ["minced pork", "chicken", "crispy pork", "beef", "shrimp"] as const;
     const cut: string[] = [];
-    for (const [index, name] of names.entries()) {
-      if (index > 0) {
-        const last = names[index - 1] ?? "";
-        await chooseMeat(last, `${name.charAt(0).toUpperCase()}${name.slice(1)}`);
+    let last: string = names[0];
+    for (const [width, height] of sizes) {
+      await changeSize(width, height);
+      for (const name of names) {
+        if (name !== last)
+          await chooseMeat(last, `${name.charAt(0).toUpperCase()}${name.slice(1)}`);
+        last = name;
+        await expect.element(change(name)).toBeVisible();
+        await settle(page.getByRole("main").element());
+        cut.push(...wordsUnder(change(name).element()).map((text) => `${width}, ${name}: ${text}`));
       }
-      await expect.element(change(name)).toBeVisible();
-      await settle(page.getByRole("main").element());
-      cut.push(...wordsUnder(change(name).element()).map((text) => `${name}: ${text}`));
     }
     expect(cut).toEqual([]);
   },
 );
 
-test.each([
-  [320, 568],
-  [360, 640],
-])(
-  "at %i x %i a tap on each meat of the second row arrives while the order sounds",
-  async (width, height) => {
-    await page.viewport(width, height);
-    const content = { ...frozenCatalog, getShortOrders: todaysCatalog.getShortOrders };
-    const { audio } = await mountApp("/food/pad-kra-pao", { content });
-    await change("minced pork").click();
+test("on a small phone a tap on each meat of the second row arrives while the order sounds", async () => {
+  await page.viewport(320, 568);
+  const { audio } = await mountApp("/food/pad-kra-pao", { content: allMeats });
+  let last = "minced pork";
+  for (const [width, height] of [
+    [320, 568],
+    [360, 640],
+  ] as const) {
+    await changeSize(width, height);
+    await change(last).click();
     await settle(meats().element());
     const buttons = meats().getByRole("button").elements();
     const firstRow = Math.min(...buttons.map((button) => boxOf(button).top));
@@ -564,7 +587,7 @@ test.each([
     await meats()
       .getByRole("button", { name: /Chicken$/ })
       .click();
-    let last = "chicken";
+    last = "chicken";
     for (const name of names) {
       await play().click();
       await expect.element(play()).toHaveAttribute("aria-pressed", "true");
@@ -582,26 +605,13 @@ test.each([
       await expect.element(play()).toHaveAttribute("aria-pressed", "false");
       expect(audio.started).toHaveLength(before);
     }
-  },
-);
-
-test("on a laptop the vendor sees what the dish usually has only beside the usual meat", async () => {
-  await page.viewport(1280, 800);
-  await mountApp("/food/pad-kra-pao", { content: recorded });
-  const vendor = page.getByRole("dialog");
-  const usually = vendor.getByText(/usually with minced pork/);
-  const open = page.getByRole("button", { name: "Show the vendor" });
-  await open.click();
-  await expect.element(usually).toBeVisible();
-  await vendor.getByRole("button", { name: "Close" }).click();
-  await chooseMeat("minced pork", "Chicken");
-  await open.click();
-  await expect.element(vendor.getByText(/with chicken/).first()).toBeVisible();
-  await expect.element(usually).not.toBeInTheDocument();
+  }
 });
 
-test("the vendor reads the chosen meat and every extra in Thai", async () => {
+test("a tap on a choice before the app runs counts, as one on Play does, and the vendor reads the chosen meat and every extra in Thai", async () => {
   await mountApp("/food/pad-kra-pao", { content: recorded });
+  for (const name of ["Fried egg", "Less spicy", "Play your order"])
+    expect(page.getByRole("button", { name }).element().matches("main [data-practice]")).toBe(true);
   await chooseMeat("minced pork", "Crispy pork");
   const buttons = page.getByRole("group", { name: "Change your order" }).getByRole("button");
   for (const extra of buttons.elements()) await pressButton(page.elementLocator(extra));
@@ -616,39 +626,32 @@ test("the vendor reads the chosen meat and every extra in Thai", async () => {
   expect(shown.join("")).toBe(lines.join(""));
 });
 
-test.each([
-  [1280, 720],
-  [1350, 770],
-  [1440, 900],
-  [1920, 1080],
-])(
-  "at %i x %i every sentence of an order stands closer to its own words than to the sentence before",
-  async (width, height) => {
-    await page.viewport(width, height);
-    await mountApp("/food/pad-kra-pao", { content: recorded });
-    const wishes = page.getByRole("group", { name: "Change your order" }).getByRole("button");
-    await expect.element(wishes.first()).toBeVisible();
-    for (const wish of wishes.elements()) await pressButton(page.elementLocator(wish));
+test("on a laptop every sentence of an order stands closer to its own words than to the sentence before, at every size", async () => {
+  await page.viewport(1280, 720);
+  await mountApp("/food/pad-kra-pao", { content: recorded });
+  const wishes = page.getByRole("group", { name: "Change your order" }).getByRole("button");
+  await expect.element(wishes.first()).toBeVisible();
+  for (const wish of wishes.elements()) await pressButton(page.elementLocator(wish));
+  for (const [width, height] of [
+    [1280, 720],
+    [1350, 770],
+    [1440, 900],
+    [1920, 1080],
+  ] as const) {
+    await changeSize(width, height);
     await settle(page.getByRole("main").element());
     const lines = [...document.querySelectorAll('[data-slot="order-line"]')];
     expect(lines).toHaveLength(wishes.elements().length + 1);
-    for (const [index, line] of lines.entries()) {
+    const tooFar = lines.flatMap((line, index) => {
       const before = lines[index - 1];
-      if (before === undefined) continue;
+      if (before === undefined) return [];
       const name = boxOf(line.querySelector("button") ?? line);
       const above = name.top - lowest(before, index === 1 ? "word-meaning" : "quiet-words");
       const below = highest(line, "quiet-words") - name.bottom;
-      expect(above).toBeGreaterThan(below);
-    }
-  },
-);
-
-test("a dish without a recorded short order has its full line on the slip", async () => {
-  mountSlip(quick);
-  await expect.element(play()).toBeVisible();
-  expect(document.querySelector('[data-slot="order-line"] [lang="th"]')?.textContent).toBe(
-    order.thai,
-  );
+      return above > below ? [] : [`line ${index} at ${width} x ${height}`];
+    });
+    expect(tooFar).toEqual([]);
+  }
 });
 
 function lowest(line: Element, part: string): number {
@@ -720,10 +723,9 @@ function meatsUnderText(): readonly (string | null)[] {
 }
 
 async function chooseMeat(before: string, meat: string): Promise<void> {
-  await change(before).click();
-  await meats()
-    .getByRole("button", { name: new RegExp(`${meat}$`) })
-    .click();
+  await pressButton(change(before));
+  await pressButton(meats().getByRole("button", { name: new RegExp(`${meat}$`) }));
+  await expect.element(change(meat.toLowerCase())).toBeVisible();
 }
 
 function meats() {
