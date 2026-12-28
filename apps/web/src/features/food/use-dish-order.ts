@@ -10,13 +10,8 @@ import type {
 import type { DishMeat } from "@streetthai/content/dish-orders";
 import { useState } from "react";
 import { amountOf } from "./order-amount.ts";
-import {
-  afterOrder,
-  insteadOf,
-  plateIn,
-  useFoodMemory,
-  type FoodMemoryStore,
-} from "./food-memory.ts";
+import { afterOrder, plateIn, useFoodMemory, type FoodMemoryStore } from "./food-memory.ts";
+import { insteadOf } from "./instead-of.ts";
 import { changesWith, moreInstead } from "./more-of-meat.ts";
 import { orderParts } from "./order-parts.ts";
 import { hasPlateWith } from "./living-plate.tsx";

@@ -1,28 +1,10 @@
-import {
-  dishTastes,
-  moreOfMeat,
-  orderChanges,
-  type Dish,
-  type OrderChangeId,
-} from "@streetthai/content";
+import { dishTastes, moreOfMeat, orderChanges, type OrderChangeId } from "@streetthai/content";
 import type { DishMeat } from "@streetthai/content/dish-orders";
 import { useSyncExternalStore } from "react";
 import { createFoodText, type FoodStorage, type FoodText } from "./food-text.ts";
 import { tasteChoices, type TasteChoice } from "./taste-choice.ts";
+import { afterWish, everywhereOrder, everywhereWishes, type KeptOrder } from "./every-dish.ts";
 import type { OrderedPlate } from "./use-dish-order.ts";
-
-/**
- * What a Learner can ask for in every dish that has the line. None of them says that something is not in the food:
- * asked for everywhere, "no chili" or "no skin" would sound like a diet, or like an answer to an allergy.
- */
-export const everywhereWishes = [
-  "less-spicy",
-  "less-oil",
-  "more-vegetables",
-  "less-rice",
-  "fewer-noodles",
-  "less-sweet",
-] as const satisfies readonly OrderChangeId[];
 
 /** What Food keeps for a Learner. Its wishes are what they ask for, and never a promise about what is in a dish. */
 export interface FoodMemory {
@@ -32,11 +14,6 @@ export interface FoodMemory {
   readonly everywhere: readonly OrderChangeId[];
   /** The orders that they changed, by the slug of the dish. */
   readonly orders: ReadonlyMap<string, KeptOrder>;
-}
-
-export interface KeptOrder extends OrderedPlate {
-  /** Which of its wishes came because they are asked for in every dish. The others were chosen by hand. */
-  readonly came?: readonly OrderChangeId[];
 }
 
 export const emptyMemory: FoodMemory = { tastes: [], everywhere: [], orders: new Map() };
@@ -109,20 +86,8 @@ export function afterEverywhere(memory: FoodMemory, id: OrderChangeId): FoodMemo
   const everywhere = everywhereWishes.filter((one) =>
     one === id ? !isOn : memory.everywhere.includes(one),
   );
-  const change = (slug: string, order: KeptOrder): KeptOrder => {
-    const came = order.came ?? [];
-    if (isOn && came.includes(id))
-      return {
-        ...order,
-        chosen: order.chosen.filter((one) => one !== id),
-        came: came.filter((one) => one !== id),
-      };
-    const comes =
-      !isOn && !order.chosen.includes(id) && hasLine(slug, id) && !clashes(id, order.chosen);
-    return comes ? { ...order, chosen: [...order.chosen, id], came: [...came, id] } : order;
-  };
   return [...memory.orders].reduce<FoodMemory>(
-    (kept, [slug, order]) => keep(kept, slug, change(slug, order)),
+    (kept, [slug, order]) => keep(kept, slug, afterWish(order, { slug, id, isOn })),
     { ...memory, everywhere },
   );
 }
@@ -139,39 +104,6 @@ function keep(memory: FoodMemory, slug: string, { came = [], ...plate }: KeptOrd
   else orders.set(slug, came.length === 0 ? plate : { ...plate, came });
   return { ...memory, orders };
 }
-
-function hasLine(slug: string, id: OrderChangeId): boolean {
-  return dishTastes[slug]?.changes.includes(id) === true;
-}
-
-/** Whether `id` says something else about the chili than an order does. */
-function clashes(id: OrderChangeId, chosen: readonly OrderChangeId[]): boolean {
-  const other = insteadOf.get(id);
-  return other !== undefined && chosen.includes(other);
-}
-
-/**
- * What somebody asks for in every dish and has no sentence for in this one. Only what they could expect there counts:
- * less oil and less chili in a meal, less rice with rice.
- */
-export function withoutSentence(
-  { slug, kind }: Pick<Dish, "slug" | "kind">,
-  everywhere: readonly OrderChangeId[],
-): readonly OrderChangeId[] {
-  const taste = dishTastes[slug];
-  if (taste === undefined) return [];
-  const isMeal = meals.has(kind);
-  const isExpected: Partial<Record<OrderChangeId, boolean>> = {
-    "less-spicy": isMeal || taste.heat !== "not-spicy",
-    "less-oil": isMeal || taste.words.some((word) => word.includes("fried")),
-    "more-vegetables": kind === "noodles",
-    "fewer-noodles": kind === "noodles",
-    "less-rice": kind === "rice",
-  };
-  return everywhere.filter((id) => isExpected[id] === true && !hasLine(slug, id));
-}
-
-const meals: ReadonlySet<Dish["kind"]> = new Set(["rice", "noodles", "curries-soups"]);
 
 /** Wishes in a few words, such as "less spicy, less oil". */
 export function inWords(wishes: readonly OrderChangeId[]): string {
@@ -193,22 +125,11 @@ export function isSamePlate(one: OrderedPlate, other: OrderedPlate): boolean {
   );
 }
 
-/** Wishes that say two different things about the chili, so that one takes the place of the other. */
-export const insteadOf: ReadonlyMap<OrderChangeId, OrderChangeId> = new Map([
-  ["less-spicy", "no-chili"],
-  ["no-chili", "less-spicy"],
-]);
-
 /** The meats that somebody can choose. Each of them has a "more". */
 const chosenMeats = Object.keys(moreOfMeat).filter(
   (id): id is keyof typeof moreOfMeat => id in moreOfMeat,
 );
 const usualMeat: DishMeat = "minced-pork";
-
-function everywhereOrder(slug: string, everywhere: readonly OrderChangeId[]): KeptOrder {
-  const chosen = everywhere.filter((id) => hasLine(slug, id));
-  return { chosen, came: chosen };
-}
 
 /** Names such as `not-spicy`, `less-oil`, and `pad-kra-pao:beef,fried-egg,~less-oil` for the order of a dish. */
 function namesOf({ tastes, everywhere, orders }: FoodMemory): readonly string[] {

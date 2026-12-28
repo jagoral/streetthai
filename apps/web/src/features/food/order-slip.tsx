@@ -14,7 +14,7 @@ import { keepFocus } from "../../stage/stage-keys.ts";
 import { useStageWindow, type StageWindow } from "../../stage/stage-window.ts";
 import type { WordsBox } from "../../stage/stage-words.tsx";
 import { SoundsLink, strokesTitle } from "../sounds/sounds-link.tsx";
-import type { Stays } from "./how-it-stays.ts";
+import type { Stays } from "./stays.ts";
 import { MeatChoice } from "./meat-choice.tsx";
 import { OrderWords } from "./order-words.tsx";
 import { QuietWords } from "./quiet-words.tsx";

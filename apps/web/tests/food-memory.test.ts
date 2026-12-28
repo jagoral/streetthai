@@ -5,11 +5,11 @@ import {
   afterOrder,
   createFoodMemory,
   emptyMemory,
-  everywhereWishes,
   orderInWords,
   plateIn,
   type FoodMemory,
 } from "../src/features/food/food-memory.ts";
+import { everywhereWishes } from "../src/features/food/every-dish.ts";
 import { howItStays } from "../src/features/food/how-it-stays.ts";
 import { foodMemoryKey } from "../src/features/food/food-text.ts";
 import { createArea } from "../src/lib/area.ts";
@@ -171,7 +171,8 @@ test("nothing that is asked for in every dish says that something is not in the 
 
 /** The quiet line of a dish whose order nobody changed. */
 function says(slug: string, kind: Dish["kind"], everywhere: FoodMemory["everywhere"]) {
-  return howItStays({ changes: [], chosen: [] }, { ...emptyMemory, everywhere }, { slug, kind });
+  return howItStays({ changes: [], chosen: [] }, { ...emptyMemory, everywhere }, { slug, kind })
+    ?.says;
 }
 
 function blocked(): never {

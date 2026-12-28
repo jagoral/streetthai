@@ -2,12 +2,12 @@ import { orderChanges, type Dish, type OrderChangeId } from "@streetthai/content
 import { Fragment, useState } from "react";
 import {
   afterEverywhere,
-  everywhereWishes,
   inWords,
   plateIn,
   useFoodMemory,
   type FoodMemoryStore,
 } from "./food-memory.ts";
+import { everywhereWishes } from "./every-dish.ts";
 import { WishButton } from "./wish-button.tsx";
 
 export interface EveryDishWishesProps {
