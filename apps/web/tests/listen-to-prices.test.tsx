@@ -7,6 +7,7 @@ import { frozenPacks } from "./frozen-pack.ts";
 import {
   boxOf,
   expectNoHorizontalOverflow,
+  expectNoOverlap,
   expectReadable,
   expectInSightByTab,
   expectTargets,
@@ -291,6 +292,25 @@ describe.each([
     expectReadable(main);
   });
 });
+
+test.each([
+  [195, 1],
+  [390, 2],
+])(
+  "at %i px and zoom %i the way to the numbers stands clear of the line over it",
+  async (...at) => {
+    const [width, zoom] = at;
+    await page.viewport(width, 640);
+    await zoomText(zoom);
+    await open("/prices");
+    await expect.element(numbersFirst()).toBeVisible();
+    await settle(page.getByRole("main").element());
+    expectNoOverlap([
+      page.getByText("AI voice", { exact: true }).element(),
+      numbersFirst().element(),
+    ]);
+  },
+);
 
 async function open(path: string, setup: AppSetup = {}) {
   return mountApp(path, { content, ...setup });
