@@ -45,9 +45,11 @@ export async function exchangeAtMoments(options: ExchangeMomentsOptions): Promis
 
   async function run(wish: ExchangeWish): Promise<void> {
     if (session.read() === null) return;
+    const isLook = wish.onlyIfWaiting === true;
     const before = triedAt;
-    triedAt = now();
+    if (!isLook) triedAt = now();
     const result = await exchange(wish).catch((): ExchangeResult => "failed");
+    if (isLook && result !== "nothing" && result !== "busy" && result !== "nobody") triedAt = now();
     if (result === "done") {
       newsAt = now();
       faults = 0;
@@ -56,8 +58,10 @@ export async function exchangeAtMoments(options: ExchangeMomentsOptions): Promis
       faults += 1;
     } else if (result === "refused") {
       isRefused = true;
-    } else {
-      triedAt = result === "offline" ? -Infinity : before;
+    } else if (result === "offline") {
+      triedAt = -Infinity;
+    } else if (!isLook) {
+      triedAt = before;
     }
   }
 

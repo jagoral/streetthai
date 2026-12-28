@@ -66,8 +66,7 @@ test("who comes back to an open laptop finds what was just saved on the phone", 
   await expect
     .poll(
       async () => {
-        await laptop.leave();
-        await laptop.comeBack();
+        await laptop.glanceAway();
         return save.getAttribute("aria-pressed");
       },
       { timeout: 20_000, intervals: [1_000] },

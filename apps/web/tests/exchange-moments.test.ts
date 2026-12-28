@@ -17,6 +17,8 @@ interface Phone {
   waits: boolean;
   /** Until it is over, no exchange gets an answer. */
   stuck?: Promise<void>;
+  /** Until it is over, nobody knows whether something waits. */
+  looking?: Promise<void>;
 }
 
 /** The app with a clock that stands. `waits` says whether something waits, and `results` what comes of the next ones. */
@@ -33,6 +35,7 @@ async function start(signedIn = true) {
     now: () => phone.minutes * 60_000,
     exchange: async (wish = {}) => {
       looks.push(wish);
+      if (wish.onlyIfWaiting === true) await phone.looking;
       if (wish.onlyIfWaiting === true && !phone.waits) return "nothing";
       wishes.push(wish);
       await phone.stuck;
@@ -98,6 +101,19 @@ test("who comes back gets news, but not twice in ten seconds", async () => {
   expect(await app.comeBack()).toBe(2);
   expect(app.wishes.at(-1)).toEqual({ afterOthers: true });
   app.phone.minutes = 0.3;
+  expect(await app.comeBack()).toBe(2);
+});
+
+test("who comes back while the app still looks for what waits gets news", async () => {
+  const app = await start();
+  const { promise, resolve } = Promise.withResolvers<void>();
+  app.phone.looking = promise;
+  app.phone.minutes = 1;
+  await app.leave();
+  expect(await app.comeBack()).toBe(2);
+  resolve();
+  await promise;
+  app.phone.minutes = 1.1;
   expect(await app.comeBack()).toBe(2);
 });
 

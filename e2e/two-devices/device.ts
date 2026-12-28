@@ -180,6 +180,14 @@ export class Device {
     );
   }
 
+  /** Somebody switches away and back so fast that the app has not finished what it does in the background. */
+  async glanceAway(): Promise<void> {
+    await this.page.evaluate(() => {
+      for (const detail of ["hidden", "visible"])
+        window.dispatchEvent(new CustomEvent("test-sight", { detail }));
+    });
+  }
+
   async signal(isThere: boolean): Promise<void> {
     await this.#context.setOffline(!isThere);
   }
