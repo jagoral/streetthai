@@ -12,6 +12,8 @@ import {
   expectReadable,
   expectTargets,
   framesPassed,
+  pressButton,
+  changeSize,
   settle,
   swipeToNext,
   textBoxOf,
@@ -64,13 +66,13 @@ describe("the ways in", () => {
   test("Phrases has a row with the number of sets, and Back leads there again", async () => {
     const app = await open("/phrases");
     const row = link("Words. 4 sets, 1 free", true);
-    await row.click();
+    await pressButton(row);
     await expect.poll(app.address).toBe("/phrases/words");
-    await link("Numbers, 14 words").click();
-    await page.getByRole("link", { name: /in a phrase/ }).click();
-    await link("Back to Numbers").click();
-    await link("Back to Words").click();
-    await link("Back to Phrases").click();
+    await pressButton(link("Numbers, 14 words"));
+    await pressButton(page.getByRole("link", { name: /in a phrase/ }));
+    await pressButton(link("Back to Numbers"));
+    await pressButton(link("Back to Words"));
+    await pressButton(link("Back to Phrases"));
     await expect.element(row).toHaveFocus();
   });
 
@@ -85,10 +87,10 @@ describe("the ways in", () => {
     await expect.poll(() => window.scrollY).toBeGreaterThan(20);
     const place = window.scrollY;
     await numbers.click();
-    await page.getByRole("link", { name: /in a phrase/ }).click();
-    await page.getByRole("button", { name: /^They may say: / }).click();
-    await link("Back to Numbers").click();
-    await link(`Back to ${title}`).click();
+    await pressButton(page.getByRole("link", { name: /in a phrase/ }));
+    await pressButton(page.getByRole("button", { name: /^They may say: / }));
+    await pressButton(link("Back to Numbers"));
+    await pressButton(link(`Back to ${title}`));
     await expect.poll(app.address).toBe(`/topics/${id}`);
     await expect.element(numbers).toHaveFocus();
     await expect.poll(() => Math.abs(window.scrollY - place)).toBeLessThan(2);
@@ -144,21 +146,19 @@ describe("one set", () => {
     expect(audio.stops).toBe(1);
   });
 
-  test("no ring waits on a word, and the row that plays moves nothing", async () => {
+  test("no ring waits on a word, and the row that plays moves nothing, by tap or by key", async () => {
     const { audio } = await open("/phrases/words/fruits", withPass);
     const mango = word("mango, má high tone, mûang falling tone");
+    const banana = word("banana, glûai falling tone");
     await expect.element(mango).toBeVisible();
     const before = rowBoxes();
-    await mango.click();
-    await word("banana, glûai falling tone").click();
-    await expect
-      .element(word("banana, glûai falling tone"))
-      .toHaveAttribute("aria-current", "true");
+    await pressButton(mango);
+    await userEvent.keyboard("{Tab}{Enter}");
+    expect(document.activeElement).toBe(banana.element());
+    await expect.element(banana).toHaveAttribute("aria-current", "true");
     await expect.element(mango).not.toHaveAttribute("aria-current");
     const balls = [...document.querySelectorAll('[data-slot="ball"]')];
-    expect(balls.map((ball) => ball.closest("li"))).toEqual([
-      word("banana, glûai falling tone").element().closest("li"),
-    ]);
+    expect(balls.map((ball) => ball.closest("li"))).toEqual([banana.element().closest("li")]);
     expect(document.querySelector('[data-slot="ring"]')).toBeNull();
     expect(rowBoxes()).toEqual(before);
     expect(audio.started).toEqual([clipOf("word-mango"), clipOf("word-banana")]);
@@ -186,13 +186,13 @@ describe("one set", () => {
     const place = window.scrollY;
     await last.click();
     await expect.element(heading("I like mango best")).toBeVisible();
-    await page.getByRole("button", { name: /^They may say: / }).click();
+    await pressButton(page.getByRole("button", { name: /^They may say: / }));
     for (const way of ["Back to Fruit", "Done"]) {
       const title = page.getByRole("heading", { level: 1 }).element().textContent;
       swipeToNext();
       await framesPassed();
       await expect.element(heading(title ?? "")).toBeVisible();
-      await page.getByRole("link", { name: way, exact: true }).click();
+      await pressButton(page.getByRole("link", { name: way, exact: true }));
       await expect.element(heading("Fruit")).toBeInTheDocument();
       expect(app.address()).toBe("/phrases/words/fruits");
       await expect.poll(() => Math.abs(window.scrollY - place)).toBeLessThan(2);
@@ -218,21 +218,19 @@ describe("one set", () => {
     expect(local.has(soundsMarkKey), "Home still offers the screens between").toBe(false);
   });
 
-  test.each([
-    [320, 640],
-    [360, 640],
-    [390, 844],
-    [844, 390],
-    [1024, 700],
-    [1440, 900],
-  ])(
-    "at %i by %i px the way to the letters covers nothing of the first screen",
-    async (width, height) => {
-      await page.viewport(width, height);
-      await open("/phrases/words/fruits", withPass);
-      await page.getByRole("link", { name: "How to read the lines and letters" }).click();
-      await expect.element(heading("Tone changes meaning")).toBeVisible();
-      await framesPassed();
+  test("the way to the letters covers nothing of the first screen, on a page of any size", async () => {
+    await open("/phrases/words/fruits", withPass);
+    await pressButton(page.getByRole("link", { name: "How to read the lines and letters" }));
+    await expect.element(heading("Tone changes meaning")).toBeVisible();
+    for (const [width, height] of [
+      [390, 844],
+      [360, 640],
+      [320, 640],
+      [844, 390],
+      [1024, 700],
+      [1440, 900],
+    ] as const) {
+      await changeSize(width, height);
       const parts = [
         ...document.querySelectorAll(
           '[data-slot="tone-key"], [data-slot="letters-way"], [data-screen="0"] [data-slot="sound-word"]',
@@ -253,8 +251,8 @@ describe("one set", () => {
       expect(way.right).toBeLessThanOrEqual(width);
       expect(way.height).toBeGreaterThanOrEqual(44);
       expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(width);
-    },
-  );
+    }
+  });
 
   test("a set without a note says no sentence under what a tap does", async () => {
     await open("/phrases/words/fruits", withPass);
@@ -367,16 +365,6 @@ describe("one set", () => {
     await expect.element(word(first)).toBeVisible();
     expect(document.activeElement).toBe(status.element());
   });
-
-  test("the keyboard goes from word to word and plays with Enter", async () => {
-    const { audio } = await open("/phrases/words/fruits", withPass);
-    const mango = word("mango, má high tone, mûang falling tone");
-    await expect.element(mango).toBeVisible();
-    mango.element().focus();
-    await userEvent.keyboard("{Tab}{Enter}");
-    expect(document.activeElement).toBe(word("banana, glûai falling tone").element());
-    expect(audio.started).toEqual([clipOf("word-banana")]);
-  });
 });
 
 describe.each([
@@ -410,14 +398,13 @@ describe.each([
   });
 });
 
-test.each([320, 390, 430])(
-  "at %s px every box of a set stands on the same two edges, and its text starts on one line",
-  async (width) => {
-    await page.viewport(width, 844);
-    await open("/phrases/words/numbers", withPass);
-    const act = page.getByRole("button", { name: "Play all words", exact: true });
-    await expect.element(act).toBeVisible();
-    const main = page.getByRole("main").element();
+test("every box of a set stands on the same two edges, and its text starts on one line", async () => {
+  await open("/phrases/words/numbers", withPass);
+  const act = page.getByRole("button", { name: "Play all words", exact: true });
+  await expect.element(act).toBeVisible();
+  const main = page.getByRole("main").element();
+  for (const width of [320, 390, 430]) {
+    await changeSize(width, 844);
     const boxes = [
       act.element(),
       ...main.querySelectorAll(
@@ -433,31 +420,44 @@ test.each([320, 390, 430])(
       'h1, .word-lanes-english, [data-slot="closing-row"] > span:first-child',
     );
     for (const text of texts) expect(boxOf(text).left).toBeCloseTo(24, 0);
-  },
-);
+  }
+});
 
 test.each([
-  [320, 640, 1],
-  [320, 640, 2],
-  [390, 844, 1],
-  [1024, 768, 1],
-  [640, 400, 1],
-  [1280, 800, 1],
-])("at %i x %i with text %ix as large, “Play all words” is whole on one row", async (...size) => {
-  const [width, height, zoom] = size;
-  await page.viewport(width, height);
-  await zoomText(zoom);
+  {
+    device: "a phone",
+    sizes: [
+      [390, 844, 1],
+      [320, 640, 1],
+      [640, 400, 1],
+      [320, 640, 2],
+    ],
+  },
+  {
+    device: "a desktop",
+    sizes: [
+      [1024, 768, 1],
+      [1280, 800, 1],
+    ],
+  },
+] as const)("on $device “Play all words” is whole on one row, at any size", async ({ sizes }) => {
+  const [[firstWidth, firstHeight]] = sizes;
+  await page.viewport(firstWidth, firstHeight);
   await open("/phrases/words/numbers", withPass);
   const act = page.getByRole("button", { name: "Play all words", exact: true });
   await expect.element(act).toBeVisible();
-  await settle(act.element());
-  const label = document.createRange();
-  label.selectNodeContents(act.element());
-  const [words, box] = [label.getBoundingClientRect(), boxOf(act.element())];
-  expect(label.getClientRects().length).toBe(2);
-  expect(words.left).toBeGreaterThan(box.left);
-  expect(words.right).toBeLessThan(box.right);
-  expect(box.right).toBeLessThanOrEqual(width);
+  for (const [width, height, zoom] of sizes) {
+    await changeSize(width, height);
+    await zoomText(zoom);
+    await settle(act.element());
+    const label = document.createRange();
+    label.selectNodeContents(act.element());
+    const [words, box] = [label.getBoundingClientRect(), boxOf(act.element())];
+    expect(label.getClientRects().length, `${width} x ${height}, text ${zoom}x`).toBe(2);
+    expect(words.left).toBeGreaterThan(box.left);
+    expect(words.right).toBeLessThan(box.right);
+    expect(box.right).toBeLessThanOrEqual(width);
+  }
 });
 
 test("the button of a locked set is as wide as its boxes would be", async () => {
