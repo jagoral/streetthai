@@ -5,6 +5,8 @@ import { slowerThatPlays } from "../../components/slower-that-plays.ts";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { cn } from "../../lib/utils.ts";
 import { StageSlower } from "../../stage/stage-controls.tsx";
+import { SoundsLink } from "../sounds/sounds-link.tsx";
+import { listenFor } from "./listen-for.ts";
 import { NewLetters } from "./new-letters.tsx";
 import { OrderWords } from "./order-words.tsx";
 import type { DishOrder } from "./use-dish-order.ts";
@@ -33,11 +35,11 @@ export interface SayItSizes {
 
 /**
  * What somebody says now: its English, its words, and what to do. While they say it from memory only the words go, and
- * the strokes and the meanings stay in their places. The whole order is said from its English alone.
+ * the strokes and the meanings stay in their places. The whole order comes last, first with its strokes and meanings and then from its English alone.
  */
 export function SayItWords({ said, sayIt, audio, sizes, isPhone = false }: SayItWordsProps) {
   const { lines, chosen, hasShortOrder } = said;
-  const { at, isWhole, isHidden, step, playback, line, ride } = sayIt;
+  const { at, isWhole, isEnglishOnly, isHidden, step, playback, line, ride } = sayIt;
   const list = useRef<HTMLOListElement>(null);
   const isSounding = playback.status === "playing";
   useLineInSight({ list, at: line, isSounding: isPhone && isWhole && isSounding });
@@ -47,7 +49,7 @@ export function SayItWords({ said, sayIt, audio, sizes, isPhone = false }: SayIt
   }, [isPhone, isSounding, isWhole, line]);
   const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
   const goal = isWhole
-    ? step === "compare"
+    ? step === "compare" && isEnglishOnly
       ? "This is your whole order."
       : "You are at the stall. Say your whole order."
     : (says[at] ?? "");
@@ -73,6 +75,7 @@ export function SayItWords({ said, sayIt, audio, sizes, isPhone = false }: SayIt
     );
   };
   const open = lines[at];
+  const hint = open === undefined ? undefined : listenFor(open);
   return (
     <div data-slot="say-it-words" className="flex flex-col gap-5 compact:gap-3">
       <h1
@@ -103,10 +106,12 @@ export function SayItWords({ said, sayIt, audio, sizes, isPhone = false }: SayIt
                 )}
               >
                 <p className="text-ui-md font-medium">{says[index]}</p>
-                {isHidden ? (
+                {isHidden && isEnglishOnly ? (
                   <div className="mt-2.5 h-3 border-b-2 border-dashed border-border" />
                 ) : (
-                  <div className="pt-1">{wordsOf(index, sizes.inOrder)}</div>
+                  <div className={cn("pt-1", isHidden && withoutWords)}>
+                    {wordsOf(index, sizes.inOrder)}
+                  </div>
                 )}
               </li>
             ))}
@@ -116,7 +121,10 @@ export function SayItWords({ said, sayIt, audio, sizes, isPhone = false }: SayIt
         )}
       </div>
       <p role="status" className="sr-only">
-        {isSounding ? "" : whatToDo[step].join(" ")}
+        {!isSounding && whatToDo[step].join(" ")}
+        {!isSounding && step === "compare" && hint !== undefined && (
+          <> {`Listen for ${hint.sound}: ${hint.tone}`}</>
+        )}
       </p>
       <div
         aria-hidden="true"
@@ -128,10 +136,27 @@ export function SayItWords({ said, sayIt, audio, sizes, isPhone = false }: SayIt
             <span className={one === "try" ? "text-ui-xl font-semibold" : "text-ui-lead-lg"}>
               {whatToDo[one][0]}
             </span>
-            <span className="block text-ui-md text-muted-foreground">{whatToDo[one][1]}</span>
+            <span className="block text-ui-md text-muted-foreground">
+              {whatToDo[one][1]}
+              {one === "compare" && hint !== undefined && (
+                <>
+                  Listen for{" "}
+                  <span className="font-sound font-semibold text-foreground">{hint.sound}</span>:{" "}
+                  {hint.tone}
+                </>
+              )}
+            </span>
           </p>
         ))}
       </div>
+      {at === 0 && !isWhole && (
+        <SoundsLink
+          name="say-it-sounds"
+          className="flex min-h-11 items-center self-center text-ui-md text-muted-foreground underline underline-offset-4 hover:text-foreground"
+        >
+          What the lines and colours mean
+        </SoundsLink>
+      )}
       {!isWhole && open !== undefined && <NewLetters key={at} sentence={open} />}
     </div>
   );
@@ -147,9 +172,21 @@ export interface SayItKeysProps {
   readonly atTheEnd: ReactNode;
 }
 
-/** Play, and once the voice was heard after the Learner spoke, the ways on beside it. */
+/** Play, and beside it what the Learner can do next: hide the words, show them, or go on. */
 export function SayItKeys({ said, sayIt, audio, slower, playbackRate, atTheEnd }: SayItKeysProps) {
-  const { at, step, playback, ride, again, goOn } = sayIt;
+  const {
+    at,
+    step,
+    canTry,
+    playback,
+    ride,
+    hideWords,
+    showWords,
+    goOn,
+    onlyEnglish,
+    isWhole,
+    isEnglishOnly,
+  } = sayIt;
   const isLast = at === sayItNames(said).length - 1;
   const focusPlay = () => ride.home.current?.focus({ preventScroll: true });
   return (
@@ -173,35 +210,59 @@ export function SayItKeys({ said, sayIt, audio, slower, playbackRate, atTheEnd }
       <div className="flex w-full items-center justify-center gap-2">
         <PlayButton
           playback={playback}
-          label={sayIt.isWhole ? "Play your whole order" : "Play this sentence"}
+          label={isWhole ? "Play your whole order" : "Play this sentence"}
           ride={ride}
           size="compact"
-          quiet={step === "compare"}
+          quiet={step === "compare" || canTry}
         />
+        {canTry && (
+          <button
+            type="button"
+            onClick={() => {
+              focusPlay();
+              hideWords();
+            }}
+            className={cn(wayOnClassName, "bg-primary text-primary-foreground")}
+          >
+            Try it without the words
+          </button>
+        )}
+        {step === "try" && (
+          <button
+            type="button"
+            onClick={() => {
+              focusPlay();
+              showWords();
+            }}
+            className={cn(wayOnClassName, quietClassName)}
+          >
+            Show the words
+          </button>
+        )}
         {step === "compare" && (
           <>
             <button
               type="button"
               onClick={() => {
                 focusPlay();
-                again();
+                hideWords();
               }}
               className={cn(wayOnClassName, quietClassName)}
             >
               Once more
             </button>
-            {isLast ? (
+            {isLast && (!isWhole || isEnglishOnly) ? (
               atTheEnd
             ) : (
               <button
                 type="button"
                 onClick={() => {
                   focusPlay();
-                  goOn();
+                  (isWhole ? onlyEnglish : goOn)();
                 }}
                 className={cn(wayOnClassName, "bg-primary text-primary-foreground")}
               >
-                Go on
+                {isWhole ? "Now from English alone" : "Go on"}
               </button>
             )}
           </>

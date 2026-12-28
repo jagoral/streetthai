@@ -46,7 +46,7 @@ export function SayItScreen({
   const back = useRef<HTMLButtonElement>(null);
   const names = sayItNames(said);
   useEffect(() => {
-    back.current?.focus({ preventScroll: true });
+    if (document.activeElement === document.body) back.current?.focus({ preventScroll: true });
   }, []);
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -90,7 +90,7 @@ export function SayItScreen({
       }
     >
       <div className="flex flex-1 flex-col px-5 pt-3 max-[359px]:px-4 [&_:is(a,button)]:scroll-mb-44">
-        {(!sayIt.isWhole || said.lines.length <= mostUnderPlate) && (
+        {!sayIt.isWhole && (
           <LivingPlate
             dish={dish}
             {...said.plateOf(dish.slug)}
@@ -105,5 +105,3 @@ export function SayItScreen({
 }
 
 const sizes = { alone: 36, inOrder: 25 } as const;
-/** How many sentences of a whole order leave room for the plate over them. */
-const mostUnderPlate = 3;

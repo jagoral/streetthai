@@ -4,6 +4,7 @@ import { notEverything } from "../src/features/food/dish-words.ts";
 import { mountApp } from "./app-harness.tsx";
 import { slot, useRidePage } from "./ball-ride-harness.tsx";
 import { todaysCatalog } from "./dish-content.ts";
+import type { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import { boxOf, loadFonts, settle } from "./screen-checks.ts";
 import { shortOrdersOf } from "./short-orders.ts";
@@ -24,6 +25,8 @@ const content = {
 
 const wishesOfFive = ["Less spicy", "Fried egg", "Less oil", "Less rice", "More meat"];
 
+const withoutWords = "Try it without the words";
+
 const phoneAndLaptop = [
   [390, 844],
   [1280, 800],
@@ -40,14 +43,22 @@ test.each(phoneAndLaptop)(
       expect(audio.started).toHaveLength(2 * index);
       await button("Play this sentence").click();
       await expect.poll(() => audio.started).toHaveLength(2 * index + 1);
+      expect(button(withoutWords).elements()).toEqual([]);
       audio.finish();
+      await expect.element(button(withoutWords)).toBeVisible();
+      expect(wordsShow()).toBe(true);
+      await button(withoutWords).click();
       await expect.poll(now).toBe("Now you: say it aloud. Then press Play and compare.");
       expect(wordsShow()).toBe(false);
       expect(button("Go on").elements()).toEqual([]);
       await button("Play this sentence").click();
       await expect.poll(wordsShow).toBe(true);
       audio.finish();
-      await expect.poll(now).toBe("Compare yours with the voice.");
+      await expect
+        .poll(now)
+        .toBe(
+          `Compare yours with the voice. Listen for ${["mǔu: a rising tone. It dips first.", "nɔ̀i: a low tone."][index]}`,
+        );
       expect(wordsShow()).toBe(true);
       await button("Go on").click();
     }
@@ -55,30 +66,45 @@ test.each(phoneAndLaptop)(
     await expect
       .element(page.getByRole("heading", { name: "You are at the stall. Say your whole order." }))
       .toBeVisible();
-    await expect.element(page.getByText("A bit less oil, please.")).toBeVisible();
-    expect(slots("tone-syllable-text")).toHaveLength(0);
-    await button("Play your whole order").click();
-    await expect.poll(() => slots("tone-syllable-text").length).toBeGreaterThan(3);
-    await expect.poll(() => audio.started).toHaveLength(5);
-    audio.finish();
-    await expect.poll(() => audio.started).toHaveLength(6);
-    audio.finish();
+    for (const [round, next] of ["Now from English alone", "Once more"].entries()) {
+      await expect.element(page.getByText("A bit less oil, please.")).toBeVisible();
+      expect(wordsShow()).toBe(false);
+      expect(slots("word-meaning").length > 0).toBe(round === 0);
+      await button("Play your whole order").click();
+      await expect.poll(wordsShow).toBe(true);
+      for (const played of [5, 6]) {
+        await expect.poll(() => audio.started).toHaveLength(played + 2 * round);
+        audio.finish();
+      }
+      await expect.element(button(next)).toBeVisible();
+      if (round === 0) await button(next).click();
+    }
     await expect
       .element(page.getByRole("heading", { name: "This is your whole order." }))
       .toBeVisible();
-    await expect.element(button("Once more")).toBeVisible();
-    expect(audio.started).toHaveLength(6);
   },
 );
+
+test("Show the words brings them back in one tap, and Play then leaves them there", async () => {
+  const audio = await learn(390, 844, ["Less oil"]);
+  await hearAll(audio, "Play this sentence");
+  await button(withoutWords).click();
+  await expect.poll(wordsShow).toBe(false);
+  await button("Show the words").click();
+  await expect.poll(wordsShow).toBe(true);
+  await isOpen("The dish");
+  await hearAll(audio, "Play this sentence");
+  expect(wordsShow()).toBe(true);
+  await expect.element(button(withoutWords)).toBeVisible();
+});
 
 test.each([[320, 568], [360, 740], ...phoneAndLaptop, [1024, 768]] as const)(
   "at %i x %i only the words go, and everything else stays in its place",
   async (width, height) => {
     const audio = await learn(width, height, ["Less oil"]);
     const before = places();
-    await button("Play this sentence").click();
-    await expect.poll(() => audio.started).toHaveLength(1);
-    audio.finish();
+    await hearAll(audio, "Play this sentence");
+    await button(withoutWords).click();
     await expect.poll(wordsShow).toBe(false);
     expect(places()).toEqual(before);
     expect(getComputedStyle(slot("word-meaning")).visibility).toBe("visible");
@@ -88,13 +114,7 @@ test.each([[320, 568], [360, 740], ...phoneAndLaptop, [1024, 768]] as const)(
 test("Once more hides the words again, and Play keeps the focus", async () => {
   const audio = await learn(390, 844, []);
   expect(button("Whole order").elements()).toEqual([]);
-  for (const played of [1, 2]) {
-    await button("Play this sentence").click();
-    await expect.element(button("Play this sentence")).toHaveAttribute("aria-pressed", "true");
-    await expect.poll(() => audio.started).toHaveLength(played);
-    audio.finish();
-    await expect.element(button("Play this sentence")).toHaveAttribute("aria-pressed", "false");
-  }
+  await sayAlone(audio);
   await expect.element(button("Show the vendor")).toBeVisible();
   await button("Once more").click();
   await expect.poll(wordsShow).toBe(false);
@@ -115,11 +135,7 @@ test("a voice that is stopped does not lead on, and another sentence ends it", a
 
 test("on a phone Back leads from the vendor to the end of the practice, and then to the order where it was", async () => {
   const audio = await learn(390, 664, [], 120);
-  for (const played of [1, 2]) {
-    await button("Play this sentence").click();
-    await expect.poll(() => audio.started).toHaveLength(played);
-    audio.finish();
-  }
+  await sayAlone(audio);
   await button("Show the vendor").click();
   await expect.element(page.getByRole("dialog")).toBeVisible();
   app.router.history.back();
@@ -206,6 +222,22 @@ function button(name: string | RegExp) {
 
 function isOpen(name: string) {
   return expect.element(tab(name)).toHaveAttribute("aria-current", "true");
+}
+
+/** Presses Play and lets the voice end. */
+async function hearAll(audio: FakeAudioPlayer, play: string): Promise<void> {
+  const before = audio.started.length;
+  await button(play).click();
+  await expect.poll(() => audio.started).toHaveLength(before + 1);
+  audio.finish();
+  await expect.element(button(play)).toHaveAttribute("aria-pressed", "false");
+}
+
+/** Goes through one sentence to its end. */
+async function sayAlone(audio: FakeAudioPlayer): Promise<void> {
+  await hearAll(audio, "Play this sentence");
+  await button(withoutWords).click();
+  await hearAll(audio, "Play this sentence");
 }
 
 function tab(name: string) {

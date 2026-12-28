@@ -103,7 +103,9 @@ test("a dish says why a wish for every dish is not in its order", async () => {
   await dish("Green curry").click();
   await expect
     .element(
-      page.getByText("Not in this order: less spicy. We have no sentence for it with this dish."),
+      page.getByText(
+        "Not in this order: less spicy. You ask for it in every dish where a sentence fits.",
+      ),
     )
     .toBeVisible();
   await expect.element(page.getByText(notEverything)).toBeInTheDocument();
@@ -118,7 +120,7 @@ test("two wishes that a dish has no sentence for share one line", async () => {
   await expect
     .element(
       page.getByText(
-        "Not in this order: less spicy, less oil. We have no sentence for them with this dish.",
+        "Not in this order: less spicy, less oil. You ask for them in every dish where a sentence fits.",
       ),
     )
     .toBeVisible();

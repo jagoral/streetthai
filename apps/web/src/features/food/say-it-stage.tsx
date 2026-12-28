@@ -37,7 +37,7 @@ export function SayItStage({
   const names = sayItNames(said);
   useStageKeys({ " ": sayIt.playback.toggle });
   useEffect(() => {
-    back.current?.focus({ preventScroll: true });
+    if (document.activeElement === document.body) back.current?.focus({ preventScroll: true });
   }, []);
   return (
     <div data-slot="say-it" className="mx-auto flex w-full max-w-[44rem] flex-1 flex-col">

@@ -239,10 +239,10 @@ function missingIn(dish: Dish, said: DishOrder, memory: FoodMemory): MissingWish
   };
 }
 
-/** One sentence for all of them. It says that there is no sentence, and never that a cook cannot do it. */
+/** One sentence for all of them. It says that the wish does not fit here, and never that a cook cannot do it. */
 function whyWithout(wishes: readonly OrderChangeId[]): string {
   const them = wishes.length === 1 ? "it" : "them";
-  return `Not in this order: ${inWords(wishes)}. We have no sentence for ${them} with this dish.`;
+  return `Not in this order: ${inWords(wishes)}. You ask for ${them} in every dish where a sentence fits.`;
 }
 
 const slipTickClassName =

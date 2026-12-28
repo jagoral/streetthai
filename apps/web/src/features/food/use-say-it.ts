@@ -27,24 +27,35 @@ export interface SayIt {
   readonly line: number;
   readonly ride: BallRide;
   readonly open: (at: number) => void;
-  /** Hides the words again. */
-  readonly again: () => void;
+  /** Whether the voice was heard with the words, so that the Learner can go on without them when they want. */
+  readonly canTry: boolean;
+  readonly hideWords: () => void;
+  /** Goes back to listening, with the words. */
+  readonly showWords: () => void;
+  /** Whether the whole order is said from its English alone, the last thing to learn. Before that its strokes and meanings help. */
+  readonly isEnglishOnly: boolean;
+  readonly onlyEnglish: () => void;
   readonly goOn: () => void;
 }
 
 /**
  * Learning to say an order: each sentence alone, and then the whole order from its English. The voice speaks only on
- * Play, and only a voice that was heard to the end leads to the next step.
+ * Play, and the words go only when the Learner hides them.
  */
 export function useSayIt({ said: { lines }, audio, playbackRate, motion }: SayItOptions): SayIt {
-  const [{ at, step }, setPlace] = useState<Place>(start);
+  const [{ at, step, isHeard, isEnglishOnly }, setPlace] = useState<Place>(start);
   const isWhole = at === lines.length;
   const [last, setLast] = useState(0);
   const playback = useSpokenLines({
     audio,
     urls: clipsOf(isWhole ? lines : lines.slice(at, at + 1)),
     playbackRate,
-    onHeard: () => setPlace((now) => ({ ...now, step: now.step === "listen" ? "try" : "compare" })),
+    onHeard: () =>
+      setPlace((now) => ({
+        ...now,
+        isHeard: true,
+        step: now.step === "listen" ? "listen" : "compare",
+      })),
   });
   if (playback.at !== undefined && playback.at !== last) setLast(playback.at);
   const line = isWhole ? last : at;
@@ -59,18 +70,30 @@ export function useSayIt({ said: { lines }, audio, playbackRate, motion }: SayIt
     playback.stop();
     ride.endNow();
     setLast(0);
-    setPlace({ at: next, step: next === lines.length ? "try" : "listen" });
+    setPlace({
+      at: next,
+      step: next === lines.length ? "try" : "listen",
+      isHeard: false,
+      isEnglishOnly: false,
+    });
   };
   return {
     at,
     isWhole,
     step,
+    isEnglishOnly,
+    canTry: step === "listen" && isHeard,
     isHidden: step === "try" && playback.status !== "playing",
     playback,
     line,
     ride,
     open,
-    again: () => setPlace({ at, step: "try" }),
+    hideWords() {
+      playback.stop();
+      setPlace((now) => ({ ...now, step: "try" }));
+    },
+    showWords: () => setPlace((now) => ({ ...now, step: "listen", isHeard: true })),
+    onlyEnglish: () => setPlace((now) => ({ ...now, step: "try", isEnglishOnly: true })),
     goOn: () => open(at + 1),
   };
 }
@@ -78,7 +101,10 @@ export function useSayIt({ said: { lines }, audio, playbackRate, motion }: SayIt
 interface Place {
   readonly at: number;
   readonly step: SayStep;
+  /** Whether the voice was heard to the end on this page. */
+  readonly isHeard: boolean;
+  readonly isEnglishOnly: boolean;
 }
 
-const start: Place = { at: 0, step: "listen" };
+const start: Place = { at: 0, step: "listen", isHeard: false, isEnglishOnly: false };
 const silence = { syllables: [] };
