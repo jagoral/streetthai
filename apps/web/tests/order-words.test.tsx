@@ -1,39 +1,69 @@
+import { flushSync } from "react-dom";
+import { createRoot } from "react-dom/client";
 import { afterEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { OrderWords } from "../src/features/food/order-words.tsx";
+import { phoneWords } from "../src/features/food/order-slip.tsx";
 import { mountApp, useAppPage } from "./app-harness.tsx";
-import { todaysCatalog } from "./dish-content.ts";
-import { boxOf, loadFonts } from "./screen-checks.ts";
+import { todaysCatalog, todaysDish } from "./dish-content.ts";
+import { boxOf } from "./screen-checks.ts";
 import { growText, resetText } from "./zoom-text.ts";
 
 useAppPage("order-words");
 
 afterEach(resetText);
 
-test.each([320, 360, 390])(
-  "at %i px larger text never makes the Thai words of an order smaller, and cuts nothing",
-  async (width) => {
+test("larger text on a phone never makes the Thai words of an order smaller, and cuts nothing", async () => {
+  const orders = await ordersOfEveryDish();
+  const { close } = await mountApp("/food/khao-pad", { content: todaysCatalog });
+  await expect.element(page.getByRole("heading", { name: "Khao pad", level: 1 })).toBeVisible();
+  const sizes: OrderSpace[] = [];
+  for (const width of [320, 360, 390]) {
     await page.viewport(width, 740);
-    const { dishes } = await todaysCatalog.loadLists();
-    const { router } = await mountApp("/food", { content: todaysCatalog });
-    await loadFonts();
-    const usual = new Map<string, number>();
-    const wrong: string[] = [];
     for (const scale of [1, 1.15, 1.3]) {
       growText(scale);
-      window.dispatchEvent(new Event("resize"));
-      for (const { slug, name } of dishes) {
-        await router.navigate({ to: "/food/$slug", params: { slug } });
-        await expect.element(page.getByRole("heading", { name, level: 1 })).toBeVisible();
-        const size = smallestSound();
-        if (scale === 1) usual.set(slug, size);
-        if (size < (usual.get(slug) ?? 0)) wrong.push(`${slug} at ${scale}: ${size} px`);
-        wrong.push(...cutMeanings().map((meaning) => `${slug} at ${scale}: ${meaning}`));
-      }
-      await router.navigate({ to: "/food" });
+      const line = document.querySelector('.order-slip [data-slot="order-line"]');
+      sizes.push({ phone: width, scale, width: line?.clientWidth ?? 0 });
     }
-    expect(wrong).toEqual([]);
-  },
-);
+  }
+  await close();
+
+  const usual = new Map<string, number>();
+  const wrong: string[] = [];
+  for (const { phone, scale, width } of sizes) {
+    await page.viewport(phone, 740);
+    growText(scale);
+    const place = document.createElement("div");
+    place.style.width = `${width}px`;
+    document.body.append(place);
+    const root = createRoot(place);
+    flushSync(() =>
+      root.render(
+        orders.map(({ slug, sentence, isOneRow }) => (
+          <section key={slug} data-order={slug}>
+            <OrderWords
+              sentence={sentence}
+              isOneRow={isOneRow}
+              largest={isOneRow ? phoneWords.large : phoneWords.inTwoRows}
+            />
+          </section>
+        )),
+      ),
+    );
+    for (const order of place.children) {
+      const { order: slug = "" } = order instanceof HTMLElement ? order.dataset : {};
+      const [name, size] = [`${slug} at ${phone} px`, smallestSound(order)];
+      if (scale === 1) usual.set(name, size);
+      if (size < (usual.get(name) ?? 0)) wrong.push(`${name}, text ${scale}: ${size} px`);
+      wrong.push(...cutMeanings(order).map((cut) => `${name}, text ${scale}: ${cut}`));
+    }
+    root.unmount();
+    place.remove();
+  }
+  expect(usual.size).toBe(3 * orders.length);
+  expect(orders.length).toBeGreaterThan(25);
+  expect(wrong).toEqual([]);
+});
 
 test("an order that fits in one row at its usual size stays in one row with larger text", async () => {
   await page.viewport(390, 844);
@@ -41,7 +71,7 @@ test("an order that fits in one row at its usual size stays in one row with larg
   await mountApp("/food/khao-pad", { content: todaysCatalog });
   await expect.element(page.getByRole("heading", { name: "Khao pad", level: 1 })).toBeVisible();
   expect(document.querySelectorAll('.order-slip [data-slot="stage-row"]')).toHaveLength(1);
-  expect(smallestSound()).toBeGreaterThanOrEqual(29);
+  expect(smallestSound(document.body)).toBeGreaterThanOrEqual(29);
 });
 
 test.each([
@@ -84,16 +114,39 @@ function outlined(): readonly number[] {
   );
 }
 
-function smallestSound(): number {
-  const sounds = document.querySelectorAll('.order-slip [data-slot="tone-syllable-text"]');
+interface OrderSpace {
+  readonly phone: number;
+  readonly scale: number;
+  /** The width of a line on the slip, in px. */
+  readonly width: number;
+}
+
+/** What the page of each dish says first, as its slip shows it. */
+async function ordersOfEveryDish() {
+  const { dishes } = await todaysCatalog.loadLists();
+  return Promise.all(
+    dishes.map(async ({ slug }) => {
+      const { sentences } = await todaysDish(slug);
+      const short = await todaysCatalog.getShortOrders(slug);
+      return {
+        slug,
+        sentence: short?.orders[0]?.lines.male ?? sentences.male,
+        isOneRow: short !== undefined,
+      };
+    }),
+  );
+}
+
+function smallestSound(order: Element): number {
+  const sounds = order.querySelectorAll('[data-slot="tone-syllable-text"]');
   return Math.min(
     ...[...sounds].map((sound) => Number.parseFloat(getComputedStyle(sound).fontSize)),
   );
 }
 
-function cutMeanings(): readonly string[] {
-  const { right } = boxOf(document.querySelector(".order-slip") ?? document.body);
-  return [...document.querySelectorAll('.order-slip [data-slot="word-meaning"]')]
+function cutMeanings(order: Element): readonly string[] {
+  const { right } = boxOf(order);
+  return [...order.querySelectorAll('[data-slot="word-meaning"]')]
     .filter((meaning) => boxOf(meaning).right > right)
     .map(({ textContent }) => textContent);
 }
