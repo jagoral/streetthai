@@ -9,8 +9,7 @@ test("a second area starts at the landing page, and the first one keeps its poli
 }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
-  await page.getByRole("button", { name: "kâ", exact: true }).click();
-  await startAndSkip(page);
+  await startAndSkip(page, "Women");
   await page.getByRole("link", { name: /^Start: / }).click();
   const save = page.getByRole("button", { name: "Save phrase" });
   await save.click();
@@ -22,8 +21,7 @@ test("a second area starts at the landing page, and the first one keeps its poli
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Speak everyday Thai");
   await expect(page.getByRole("navigation", { name: "Main" })).toHaveCount(0);
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
-  await page.getByRole("button", { name: "kráp", exact: true }).click();
-  await startAndSkip(page);
+  await startAndSkip(page, "Men");
   await page.getByRole("link", { name: /^Start: / }).click();
   await expect(page).toHaveURL(address);
   await expect(save).toHaveAttribute("aria-pressed", "false");

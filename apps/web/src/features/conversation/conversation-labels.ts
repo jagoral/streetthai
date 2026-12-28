@@ -6,7 +6,7 @@ import { keysOf, type Choices, type Place } from "./conversation-places.ts";
  */
 export function goOnLabel(place: Place, choices: Pick<Choices, "occupation">): string {
   if (!("key" in place)) return "Go on to your lines";
-  if (place.part === "learn") return "Go on with your first conversation";
+  if (place.part === "learn") return "Go on with the introduction";
   const line = keysOf(place.part, choices).indexOf(place.key) + 1;
   return line === 0 ? "Go on with Bee" : `Go on with Bee, line ${line}`;
 }

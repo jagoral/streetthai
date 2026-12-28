@@ -42,6 +42,7 @@ import { Route as foodRoute } from "../src/routes/_tabs/food.tsx";
 import { Route as homeRoute } from "../src/routes/_tabs/index.tsx";
 import { Route as dishRoute } from "../src/routes/food.$slug.tsx";
 import { Route as helloRoute } from "../src/routes/hello.tsx";
+import { Route as politeWordRoute } from "../src/routes/polite-word.tsx";
 import { Route as stallRoute } from "../src/routes/stall.tsx";
 import { Route as phrasesRoute } from "../src/routes/_tabs/phrases.tsx";
 import { Route as buildUpRepliesRoute } from "../src/routes/phrases.build.$id.replies.tsx";
@@ -286,6 +287,7 @@ function joinRoutes() {
   place(helpRoute, rootRoute, { id: "/settings/help", path: "/settings/help" });
   place(soundsRoute, rootRoute, { id: "/sounds", path: "/sounds" });
   place(helloRoute, rootRoute, { id: "/hello", path: "/hello" });
+  place(politeWordRoute, rootRoute, { id: "/polite-word", path: "/polite-word" });
   place(stallRoute, rootRoute, { id: "/stall", path: "/stall" });
   place(topicRoute, rootRoute, { id: "/topics/$id", path: "/topics/$id" });
   return rootRoute.addChildren([
@@ -303,6 +305,7 @@ function joinRoutes() {
     helpRoute,
     soundsRoute,
     topicRoute,
+    politeWordRoute,
     helloRoute,
     stallRoute,
   ]);

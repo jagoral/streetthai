@@ -14,6 +14,7 @@ import { Route as AnswersRouteImport } from './routes/answers'
 import { Route as EarlierRouteImport } from './routes/earlier'
 import { Route as HelloRouteImport } from './routes/hello'
 import { Route as PlansRouteImport } from './routes/plans'
+import { Route as PoliteWordRouteImport } from './routes/polite-word'
 import { Route as PricesRouteImport } from './routes/prices'
 import { Route as SavedRouteImport } from './routes/saved'
 import { Route as SoundsRouteImport } from './routes/sounds'
@@ -62,6 +63,11 @@ const HelloRoute = HelloRouteImport.update({
 const PlansRoute = PlansRouteImport.update({
   id: '/plans',
   path: '/plans',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoliteWordRoute = PoliteWordRouteImport.update({
+  id: '/polite-word',
+  path: '/polite-word',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricesRoute = PricesRouteImport.update({
@@ -196,6 +202,7 @@ export interface FileRoutesByFullPath {
   '/earlier': typeof EarlierRoute
   '/hello': typeof HelloRoute
   '/plans': typeof PlansRoute
+  '/polite-word': typeof PoliteWordRoute
   '/prices': typeof PricesRoute
   '/saved': typeof SavedRoute
   '/sounds': typeof SoundsRoute
@@ -226,6 +233,7 @@ export interface FileRoutesByTo {
   '/earlier': typeof EarlierRoute
   '/hello': typeof HelloRoute
   '/plans': typeof PlansRoute
+  '/polite-word': typeof PoliteWordRoute
   '/prices': typeof PricesRoute
   '/saved': typeof SavedRoute
   '/sounds': typeof SoundsRoute
@@ -259,6 +267,7 @@ export interface FileRoutesById {
   '/earlier': typeof EarlierRoute
   '/hello': typeof HelloRoute
   '/plans': typeof PlansRoute
+  '/polite-word': typeof PoliteWordRoute
   '/prices': typeof PricesRoute
   '/saved': typeof SavedRoute
   '/sounds': typeof SoundsRoute
@@ -293,6 +302,7 @@ export interface FileRouteTypes {
     | '/earlier'
     | '/hello'
     | '/plans'
+    | '/polite-word'
     | '/prices'
     | '/saved'
     | '/sounds'
@@ -323,6 +333,7 @@ export interface FileRouteTypes {
     | '/earlier'
     | '/hello'
     | '/plans'
+    | '/polite-word'
     | '/prices'
     | '/saved'
     | '/sounds'
@@ -355,6 +366,7 @@ export interface FileRouteTypes {
     | '/earlier'
     | '/hello'
     | '/plans'
+    | '/polite-word'
     | '/prices'
     | '/saved'
     | '/sounds'
@@ -388,6 +400,7 @@ export interface RootRouteChildren {
   EarlierRoute: typeof EarlierRoute
   HelloRoute: typeof HelloRoute
   PlansRoute: typeof PlansRoute
+  PoliteWordRoute: typeof PoliteWordRoute
   PricesRoute: typeof PricesRoute
   SavedRoute: typeof SavedRoute
   SoundsRoute: typeof SoundsRoute
@@ -444,6 +457,13 @@ declare module '@tanstack/react-router' {
       path: '/plans'
       fullPath: '/plans'
       preLoaderRoute: typeof PlansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/polite-word': {
+      id: '/polite-word'
+      path: '/polite-word'
+      fullPath: '/polite-word'
+      preLoaderRoute: typeof PoliteWordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/prices': {
@@ -670,6 +690,7 @@ const rootRouteChildren: RootRouteChildren = {
   EarlierRoute: EarlierRoute,
   HelloRoute: HelloRoute,
   PlansRoute: PlansRoute,
+  PoliteWordRoute: PoliteWordRoute,
   PricesRoute: PricesRoute,
   SavedRoute: SavedRoute,
   SoundsRoute: SoundsRoute,

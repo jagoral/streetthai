@@ -1,5 +1,5 @@
 import type { Syllable } from "@streetthai/content";
-import { lineJoinGap, toneStrokePath, toneStrokePoint } from "@streetthai/ui";
+import { lineJoinGap, toneStrokePath } from "@streetthai/ui";
 import type { CSSProperties } from "react";
 import { LineHyphen, strokeAhead, toneText } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
@@ -8,31 +8,18 @@ import type { BallRide } from "../../ride/use-ball-ride.ts";
 export interface LandingWordProps {
   /** The syllables of one word. */
   syllables: readonly Syllable[];
-  /** The name under which it glides. */
-  name: string;
   /** The ball that rides the line, for a word of the line that plays. */
   ride?: BallRide | undefined;
-  /** Whether the ring waits at its start. */
-  hasRing?: boolean;
-  className?: string;
 }
 
 /**
- * A word over its tone strokes. Every length is in em, so the HTML of the server is right at every width,
- * and a glide can scale the word as one piece.
+ * A word over its tone strokes. Every length is in em, so the HTML of the server is right at every width.
  */
-export function LandingWord({
-  syllables,
-  name,
-  ride,
-  hasRing = false,
-  className,
-}: LandingWordProps) {
+export function LandingWord({ syllables, ride }: LandingWordProps) {
   const filling = ride?.phase === "leaving" || ride?.phase === "riding";
   return (
     <span
-      data-glide={name}
-      className={cn("flex w-fit font-sound font-semibold whitespace-nowrap", className)}
+      className="flex w-fit font-sound font-semibold whitespace-nowrap"
       style={{ gap: `${lineJoinGap}em` }}
     >
       {syllables.map(({ tone, soundSpelling, joinsNext }, index) => (
@@ -72,50 +59,8 @@ export function LandingWord({
               />
             )}
           </svg>
-          {hasRing && index === 0 && (
-            <span
-              className="absolute left-0 size-[0.7em] -translate-1/2"
-              style={{ top: `calc(1.35em + 9px + ${toneStrokePoint(tone, 0).y * strokeHeight}em)` }}
-            >
-              {ride?.phase === "waiting" && (
-                <span className="absolute inset-0 rounded-full border-2 border-muted-foreground opacity-0 motion-safe:animate-ring-pulse" />
-              )}
-              <span
-                data-slot="ring"
-                className="absolute inset-0 rounded-full border-[0.118em] border-foreground bg-background"
-              />
-            </span>
-          )}
         </span>
       ))}
-    </span>
-  );
-}
-
-export interface WaitingStrokeProps {
-  /** The width of the longer polite word, in em. */
-  width: number;
-}
-
-/** The pale stroke where the polite word belongs. */
-export function WaitingStroke({ width }: WaitingStrokeProps) {
-  return (
-    <span
-      data-leaves=""
-      className="relative block text-stroke-locked"
-      style={{ ...wordBox, width: `${width}em` }}
-    >
-      <svg
-        viewBox="0 0 1 1"
-        preserveAspectRatio="none"
-        className={strokeClassName}
-        style={strokeBox}
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-      >
-        <path d={toneStrokePath("mid")} vectorEffect="non-scaling-stroke" />
-      </svg>
     </span>
   );
 }

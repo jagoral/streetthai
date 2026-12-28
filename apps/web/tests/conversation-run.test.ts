@@ -57,7 +57,21 @@ describe("line by line", () => {
       expect(keyOf(after(run, "next"))).toBe("ask-name");
     }
     const again = after(heard, "pressed");
-    expect(again.isOpen, "the recording says Sam").toBe(false);
+    expect(again.isOpen, "nobody wrote a name, so the example comes back").toBe(false);
+  });
+
+  test("a written name never leaves the line, and the note says what the recording says", () => {
+    const opened = after(first(), "next", "next");
+    const wrote = conversationRun(after(opened, "writes"), { type: "wrote", text: "Jo" });
+    const sounds = after(wrote, "pressed", "landed");
+    expect(status(sounds)).toMatch(
+      /^Your turn: My name’s Jo\. chʉ̂ʉ Jo kráp\. The recording says “Sam”\. Say your own name\./,
+    );
+    expect(said(sounds)).toMatchObject({ isOpen: true, isHeard: true });
+    const talks = at({ part: "talk", key: "own-name" }, { ...noChoices, name: "Jo" });
+    expect(plain(after(talks, "pressed", "landed"))).toBe(
+      "The recording says “Sam”. Say your own name.",
+    );
   });
 
   test("a question goes on only with an answer", () => {
@@ -200,9 +214,9 @@ describe("line by line", () => {
     );
   });
 
-  test("the first note says what a line and its colour show, and that a tone can change a word", () => {
+  test("the first note says what the colour of a line shows, and that a tone can change a word", () => {
     expect(plain(first())).toContain(
-      "The line and its colour show the tone of each syllable. Another tone can make another word.",
+      "The colour shows the tone of each syllable. Another tone can make another word.",
     );
   });
 

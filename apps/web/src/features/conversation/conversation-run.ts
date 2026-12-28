@@ -8,7 +8,14 @@ import {
   type Place,
   type StepKey,
 } from "./conversation-places.ts";
-import { endPages, gapAt, speakerOf, stopsAtGap, talkParts } from "./conversation-steps.ts";
+import {
+  endPages,
+  gapAt,
+  keepsOwnWord,
+  speakerOf,
+  stopsAtGap,
+  talkParts,
+} from "./conversation-steps.ts";
 
 /** Where the Learner is in the first conversation, and what is said. */
 export interface ConversationRun {
@@ -258,7 +265,7 @@ function started(run: ConversationRun, isSlow: boolean): ConversationRun {
   return stayed({
     ...run,
     isHeard: false,
-    isOpen: keepsGap(run),
+    isOpen: keepsGap(run) || (run.isOpen && isOwnKept(run)),
     hasFailed: false,
     turn: run.turn + 1,
     saying: { what: "line", part: "waits", ...(isSlow && { isSlow }) },
@@ -301,6 +308,12 @@ function wrote(run: ConversationRun, text: string, country: string | undefined):
 function keepsGap(run: ConversationRun): boolean {
   const key = keyOf(run);
   return key !== undefined && stopsAtGap(key, run.choices);
+}
+
+/** Whether the word that the Learner wrote stays when Play is pressed. */
+function isOwnKept(run: ConversationRun): boolean {
+  const key = keyOf(run);
+  return key !== undefined && keepsOwnWord(key, run.choices);
 }
 
 function nextPlace({ place, choices }: ConversationRun): Place | undefined {

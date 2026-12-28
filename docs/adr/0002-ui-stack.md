@@ -33,7 +33,7 @@ Use `cva` for components with real variants (size, intent, state) and `clsx` wit
 
 For any frontend need beyond components and styling, use the library that [`pick-ui-library`](../../.agents/skills/pick-ui-library/SKILL.md) names for it, such as motion for animation, zustand for state, Virtuoso for long lists and dnd kit for drag and drop. That skill is the source of truth, so do not copy its table here. Libraries leave the list only through a new ADR.
 
-The landing page moves its words without `motion`. It is the first page a stranger loads, on a phone connection, and it needs one spring that keeps its speed when a choice changes in the middle. [`glide.ts`](../../apps/web/src/features/landing/glide.ts) gives that to the browser as keyframes.
+The first conversation moves its words without `motion`. It is among the first pages a stranger loads, on a phone connection, and it needs one spring that keeps its speed when a line changes in the middle. [`glide.ts`](../../apps/web/src/features/landing/glide.ts) gives that to the browser as keyframes.
 
 Where shadcn/ui already wraps a library on the list, add it through shadcn/ui so it inherits the token theme: Vaul (drawer), Sonner (toast), cmdk (command), input-otp (OTP input) and recharts (chart).
 
