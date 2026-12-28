@@ -33,7 +33,7 @@ export function LandingAccount({
 }: LandingAccountProps) {
   const { connection, billingApi } = signIn;
   useStartWhenSignedIn(billingApi.session, connection, sync, onNewest, onWordless);
-  return <RailSignIn {...signIn} open={isSigningIn} onOpenChange={onSigningInChange} />;
+  return isSigningIn && <RailSignIn {...signIn} open onOpenChange={onSigningInChange} />;
 }
 
 function useStartWhenSignedIn(

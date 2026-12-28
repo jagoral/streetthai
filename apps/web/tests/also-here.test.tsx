@@ -43,7 +43,7 @@ async function open([width, height]: PageSize, here: Here = {}) {
 test("whoever is signed in reads whether the account has everything, also when an exchange ends meanwhile", async () => {
   const state = await open(phone, { isSignedIn: true, isAllSent: false });
   await expect
-    .element(row(`${learner.email} Signed in. Your newest progress is on its way to your account.`))
+    .element(row(`${learner.email} Signed in. Your newest progress is not in your account yet.`))
     .toBeVisible();
   state.isAllSent = true;
   await expect
@@ -119,7 +119,7 @@ test.each([
     await open(size, { ofNobody });
     await expect.element(section).toBeVisible();
     expect(section.element().textContent).toContain(
-      `${title}Hidden. Sign in, and the app asks if they are yours.`,
+      `${title}Hidden. If they are yours, sign in to add them.`,
     );
     await expect.element(section.getByRole("button")).not.toBeInTheDocument();
     expectNoHorizontalOverflow(section.element());

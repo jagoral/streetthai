@@ -172,7 +172,7 @@ test("Settings says that the progress is in the account only after the server ha
   await phone.visit("/settings");
   const inAccount = phone.page.getByText("Signed in. Your progress is in your account.");
   const onItsWay = phone.page.getByText(
-    "Signed in. Your newest progress is on its way to your account.",
+    "Signed in. Your newest progress is not in your account yet.",
   );
   await expect(inAccount).toBeVisible();
 

@@ -39,5 +39,5 @@ export function signedInDetail({ isAllSent }: ProgressHere): string {
   if (isAllSent === undefined) return "Signed in with email";
   return isAllSent
     ? "Signed in. Your progress is in your account."
-    : "Signed in. Your newest progress is on its way to your account.";
+    : "Signed in. Your newest progress is not in your account yet.";
 }

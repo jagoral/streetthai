@@ -47,7 +47,7 @@ export function AlsoHere({
       {ofNobody > 0 && (
         <PlainRow
           title={`${ofNobody === 1 ? "1 phrase" : `${ofNobody} phrases`} without an account`}
-          detail="Hidden. Sign in, and the app asks if they are yours."
+          detail="Hidden. If they are yours, sign in to add them."
         />
       )}
       {others.map(({ id, hint }) => (

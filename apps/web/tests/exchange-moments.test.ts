@@ -157,7 +157,7 @@ test("a tap that leaves nothing to send asks the server nothing", async () => {
   expect(app.looks).toHaveLength(2);
 });
 
-test("while what waits after a tap is on its way, no other tap queues behind it", async () => {
+test("after a slow request the app looks once more, for all that was tapped meanwhile", async () => {
   const app = await start();
   const { promise, resolve } = Promise.withResolvers<void>();
   app.phone.stuck = promise;
@@ -165,12 +165,23 @@ test("while what waits after a tap is on its way, no other tap queues behind it"
   await app.tap();
   expect(await app.rest(0)).toBe(2);
   await app.tap();
-  expect(await app.rest(1)).toBe(2);
-  resolve();
-  await promise;
-  app.phone.waits = true;
+  await app.rest(1);
   await app.tap();
-  expect(await app.rest(2)).toBe(3);
+  await app.rest(2);
+  expect(app.looks, "nothing queues behind the slow request").toHaveLength(2);
+  resolve();
+  await app.leave();
+  expect(app.looks.filter(({ afterOthers }) => afterOthers === true)).toHaveLength(2);
+});
+
+test("without a signal the taps of one minute ask for news once", async () => {
+  const app = await start();
+  app.results.push("offline", "offline", "offline");
+  app.phone.minutes = 1;
+  for (let tap = 0; tap < 5; tap += 1) await app.tap();
+  expect(app.wishes).toHaveLength(2);
+  app.phone.minutes = 2;
+  expect(await app.tap()).toBe(3);
 });
 
 test("within a minute the signal does not ask twice", async () => {

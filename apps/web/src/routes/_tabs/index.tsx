@@ -235,7 +235,7 @@ function useLandingAccount(hydrated: boolean): LandingAccountHere {
   };
 }
 
-const isOpening = { text: "You are signed in. Your progress is on its way." };
+const isOpening = { text: "You are signed in. The app is looking for your progress." };
 
 /** The app says "safe in your account" only when the account has confirmed everything before the sign-out. */
 const afterSignOut = (sent: SentBefore, device: string): LandingStatus =>

@@ -41,7 +41,9 @@ export async function exchangeAtMoments(options: ExchangeMomentsOptions): Promis
   let isRefused = false;
   let isReturning = false;
   let isSending = false;
+  let isAnotherDue = false;
   let taps = 0;
+  let newsAskedAt = -Infinity;
   let learnerId = session.read()?.learnerId;
 
   async function run(wish: ExchangeWish): Promise<void> {
@@ -84,13 +86,21 @@ export async function exchangeAtMoments(options: ExchangeMomentsOptions): Promis
     if (mayRun()) void run({});
   });
   surroundings.onTap(async () => {
-    if (now() - triedAt >= minute) comeBack();
+    if (now() - Math.max(triedAt, newsAskedAt) >= minute) {
+      newsAskedAt = now();
+      comeBack();
+    }
     taps += 1;
     const last = taps;
     await sleep(restAfterTaps);
-    if (last !== taps || isSending || !mayRun(0)) return;
+    if (last !== taps) return;
+    isAnotherDue = true;
+    if (isSending) return;
     isSending = true;
-    await run({ onlyIfWaiting: true, afterOthers: true });
+    while (isAnotherDue && mayRun(0)) {
+      isAnotherDue = false;
+      await run({ onlyIfWaiting: true, afterOthers: true });
+    }
     isSending = false;
   });
   session.subscribe(() => {
