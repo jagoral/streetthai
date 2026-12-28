@@ -96,7 +96,7 @@ export function ChoicePage({
 
   return (
     <main data-slot="landing" className={landingClassName}>
-      <LandingBar />
+      <LandingBar account={undefined} />
       <span className="flex-1" />
       <div className="flex shrink-0 flex-col lg:flex-row lg:items-center lg:justify-between lg:gap-16">
         <div className="lg:max-w-110">

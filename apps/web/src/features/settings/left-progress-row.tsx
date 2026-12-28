@@ -134,7 +134,7 @@ export function LeftProgressRow({ leftProgress, device, onSignIn }: LeftProgress
           type="button"
           onClick={() => void remove()}
           aria-busy={step === "removing"}
-          className={answerClassName}
+          className={otherAnswerClassName}
         >
           Remove the progress
         </button>

@@ -221,6 +221,12 @@ export class Device {
     await this.#enterCode(email);
   }
 
+  /** Signs in with the link at the top of the first page. */
+  async signInOnFirstPage(email: string): Promise<void> {
+    await this.page.getByRole("button", { name: "Sign in", exact: true }).click();
+    await this.#enterCode(email);
+  }
+
   /** Signs in where the app asks about what was learned here before, and says that it is theirs. */
   async signInAndAdd(email: string): Promise<void> {
     await this.signInAgain(email);

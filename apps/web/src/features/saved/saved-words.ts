@@ -14,6 +14,13 @@ export const savedNotice = {
     "This list is from the account that was last signed in on this device. What is learned here now is added to an account only when somebody signs in here and says that it is theirs.",
 } as const;
 
+/** What the first save says. */
+export const savedWords = {
+  onDevice: "Saved on this device",
+  inAccount: "Saved. It goes to your account too.",
+  ofLastAccount: "Saved on this device",
+} as const;
+
 export type SavedPlace = keyof typeof savedNotice;
 
 export const nothingSavedTitle = "Nothing saved yet.";

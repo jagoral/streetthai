@@ -178,6 +178,13 @@ function isTheirs({ area, openAll, session }: UnclaimedOptions): boolean {
   );
 }
 
+/** How many phrases wait here for anybody who signs in. */
+export function phrasesOfNobody(all: AreaStorage): number {
+  return areasOfNobody(all)
+    .filter((prefix) => all.getItem(prefix + offeredToKey) === null)
+    .reduce((count, prefix) => count + openedIn(all, prefix), 0);
+}
+
 function areasOfNobody(all: AreaStorage): readonly string[] {
   const prefixes = new Set(keysOf(all).map((key) => /^area-[^:]+:/.exec(key)?.[0] ?? ""));
   return [...prefixes].filter((prefix) => isOfNobody(all, prefix));

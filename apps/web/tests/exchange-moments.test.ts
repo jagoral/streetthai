@@ -139,6 +139,17 @@ test("five seconds after the last tap what waits is sent, also right after a sta
   expect(app.pauses).toEqual([5_000, 5_000]);
 });
 
+test("whoever taps gets news once a minute, also in a window that was never left", async () => {
+  const app = await start();
+  app.phone.minutes = 0.9;
+  expect(await app.tap()).toBe(1);
+  app.phone.minutes = 1;
+  expect(await app.tap()).toBe(2);
+  expect(app.wishes.at(-1)).toEqual({ afterOthers: true });
+  app.phone.minutes = 1.9;
+  expect(await app.tap()).toBe(2);
+});
+
 test("a tap that leaves nothing to send asks the server nothing", async () => {
   const app = await start();
   await app.tap();

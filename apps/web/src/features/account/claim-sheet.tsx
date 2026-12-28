@@ -95,7 +95,7 @@ type DeviceWord = "phone" | "device";
  * then what a no does. What a yes does stands where it is carried out.
  */
 function wordsFor(
-  { phrases, isAskedOfThemAlone, isOnlyAboutThem }: UnclaimedProgress,
+  { phrases, saved, isAskedOfThemAlone, isOnlyAboutThem }: UnclaimedProgress,
   device: DeviceWord,
   meaningOf: ClaimSheetProps["meaningOf"],
 ) {
@@ -119,18 +119,43 @@ function wordsFor(
       yes: "Yes, it was me",
       no: "No, it was not me",
     };
-  const [ask, these, them, stay, was] = asksOf(phrases.length);
+  const [ask, these, them, stay] = asksOf(phrases.length);
   const next = isAskedOfThemAlone ? "" : ", and the app asks the next person who signs in";
-  const names = namesOf(phrases, meaningOf);
   return {
     title: ask,
-    text: `${was} on this ${device}, and the app does not know by whom${names === "" ? "" : `: ${names}`}.${checkFirst}`,
+    text: `${whatWasDone(phrases, saved, device, meaningOf)} The app does not know by whom.${checkFirst}`,
     afterNo: `If you say no, ${stay} hidden on this ${device}${next}.`,
     wayBack: ` You can still add ${them} later in Settings.`,
     wayBackHere: ` You can still add ${them} here later.`,
     yes: `Yes, ${these} mine`,
     no: `No, ${these} not mine`,
   };
+}
+
+/**
+ * Whoever only passed a phrase on the way to another one does not remember it, so it says which ones were saved. Those
+ * come first in `phrases`.
+ */
+function whatWasDone(
+  phrases: readonly string[],
+  saved: number,
+  device: DeviceWord,
+  meaningOf: ClaimSheetProps["meaningOf"],
+): string {
+  const kept = phrases.slice(0, saved);
+  const passed = phrases.slice(saved);
+  if (kept.length === 0) return `${subjectOf(passed, meaningOf)} opened on this ${device}.`;
+  const first = `${subjectOf(kept, meaningOf)} saved on this ${device}`;
+  if (passed.length === 0) return `${first}.`;
+  const names = namesOf(passed, meaningOf);
+  const others = passed.length === 1 ? "1 other phrase was" : `${passed.length} others were`;
+  return `${first}, and ${others} only opened${names === "" ? "" : `: ${names}`}.`;
+}
+
+function subjectOf(phrases: readonly string[], meaningOf: ClaimSheetProps["meaningOf"]): string {
+  const names = namesOf(phrases, meaningOf);
+  const verb = phrases.length === 1 ? "was" : "were";
+  return `${names || (phrases.length === 1 ? "1 phrase" : `${phrases.length} phrases`)} ${verb}`;
 }
 
 /** A yes is only the first of two steps. */
@@ -153,19 +178,6 @@ export function namesOf(
 }
 
 function asksOf(count: number) {
-  if (count === 1)
-    return [
-      "Is this phrase yours?",
-      "it is",
-      "it",
-      "it stays",
-      "This phrase was opened or saved",
-    ] as const;
-  return [
-    "Are these phrases yours?",
-    "they are",
-    "them",
-    "they stay",
-    "These phrases were opened or saved",
-  ] as const;
+  if (count === 1) return ["Is this phrase yours?", "it is", "it", "it stays"] as const;
+  return ["Are these phrases yours?", "they are", "them", "they stay"] as const;
 }

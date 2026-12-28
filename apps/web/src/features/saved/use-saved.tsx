@@ -1,4 +1,4 @@
-import type { SavedPlace } from "./saved-words.ts";
+import { savedWords, type SavedPlace } from "./saved-words.ts";
 import type { SavedPhrase } from "@streetthai/db";
 import {
   createContext,
@@ -167,7 +167,7 @@ function useSaved({
       const isThere = await (removed.length > 0
         ? store.restore(removed, tellIn(own, notSaved))
         : store.save(id, tellIn(own, notSaved)));
-      if (isThere && visit.read().tap === own && firstSave.take()) say("Saved on this device");
+      if (isThere && visit.read().tap === own && firstSave.take()) say(savedWords[store.place()]);
     } catch {
       if (visit.read().tap === own) say(notSaved);
     }

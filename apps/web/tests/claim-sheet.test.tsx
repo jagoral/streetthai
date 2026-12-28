@@ -57,33 +57,51 @@ async function ask(
   return { sheet, answers };
 }
 
-const phoneText = "on this phone, and the app does not know by whom";
+const phoneText = "on this phone. The app does not know by whom";
 const many = ["hello", "sorry", "toilet", "1", "2", "3"];
 
 test.each([
   [
     ["hello"],
     "Is this phrase yours?",
-    `This phrase was opened or saved ${phoneText}: “Hello”. If you say yes, you can check it once more before anything is added.If you say no, it stays hidden on this phone, and the app asks the next person who signs in. You can still add it later in Settings.`,
+    `“Hello” was opened ${phoneText}. If you say yes, you can check it once more before anything is added.If you say no, it stays hidden on this phone, and the app asks the next person who signs in. You can still add it later in Settings.`,
   ],
   [
     ["hello", "sorry"],
     "Are these phrases yours?",
-    `These phrases were opened or saved ${phoneText}: “Hello” and “Sorry”. If you say yes, you can check it once more before anything is added.If you say no, they stay hidden on this phone, and the app asks the next person who signs in. You can still add them later in Settings.`,
+    `“Hello” and “Sorry” were opened ${phoneText}. If you say yes, you can check it once more before anything is added.If you say no, they stay hidden on this phone, and the app asks the next person who signs in. You can still add them later in Settings.`,
   ],
   [
     many,
     "Are these phrases yours?",
-    "by whom: “Hello”, “Sorry”, “Where is the toilet?” and 3 more. If you say yes, you can check it once more before anything is added.",
+    "“Hello”, “Sorry”, “Where is the toilet?” and 3 more were opened on this phone. The app does not know by whom. If you say yes, you can check it once more before anything is added.",
   ],
   [
     [],
     "Is this progress yours?",
-    `Something was learned or changed ${phoneText}. If you say yes, you can check it once more before anything is added.If you say no, your account stays as it was.`,
+    `Something was learned or changed on this phone, and the app does not know by whom. If you say yes, you can check it once more before anything is added.If you say no, your account stays as it was.`,
   ],
 ])("it names the first phrases: %o", async (phrases, title, words) => {
   const { sheet } = await ask(phone, phrases);
   expect(sheet.getByRole("heading").element().textContent).toBe(title);
+  expect(sheet.element().textContent).toContain(words);
+});
+
+test.each([
+  [["hello"], 1, "“Hello” was saved on this phone. The app does not know by whom."],
+  [
+    ["toilet", "hello", "sorry"],
+    1,
+    "“Where is the toilet?” was saved on this phone, and 2 others were only opened: “Hello” and “Sorry”. The app does not know by whom.",
+  ],
+  [
+    ["toilet", "hello"],
+    1,
+    "“Where is the toilet?” was saved on this phone, and 1 other phrase was only opened: “Hello”. The app",
+  ],
+  [["1", "2"], 2, "2 phrases were saved on this phone. The app does not know by whom."],
+])("of %o it says that the first %i were saved", async (phrases, saved, words) => {
+  const { sheet } = await ask(phone, phrases, false, { saved });
   expect(sheet.element().textContent).toContain(words);
 });
 
@@ -93,7 +111,7 @@ test.each([
   ["a laptop", [1280, 660], "device"],
 ] as const)("on %s it fits, and stays until it is answered", async (_, size, device) => {
   const { sheet, answers } = await ask(size, many);
-  expect(sheet.element().textContent).toContain(`opened or saved on this ${device}, and`);
+  expect(sheet.element().textContent).toContain(`opened on this ${device}. The app`);
   await expect.element(sheet.getByRole("button", { name: "Close" })).not.toBeInTheDocument();
   await userEvent.keyboard("{Escape}");
   await expect.element(sheet).toBeVisible();

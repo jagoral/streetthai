@@ -114,6 +114,41 @@ test("a sign-out empties the device, and the next sign-in brings everything back
   await phone.expectSaved("hello");
 });
 
+test("whoever has an account signs in on the first page of a new device, and goes to Home and not into the introduction", async ({
+  browser,
+}) => {
+  const ann = emailOf("ann");
+  const phone = await Device.open(browser, "phone");
+  await phone.save("hello");
+  await phone.signInAndAdd(ann);
+  const laptop = await Device.openNew(browser, "laptop");
+  const home = laptop.page.getByRole("heading", { name: "StreetThai", level: 1 });
+  await laptop.page.goto("/");
+  await laptop.signInOnFirstPage(ann);
+  await expect(home).toBeVisible();
+  expect(await laptop.politeWord()).toBe("krap");
+  await laptop.expectSaved("hello");
+
+  await phone.signOut();
+  await expect(phone.page.getByText(/^Your progress is safe in your account\./)).toBeVisible();
+  await phone.signInOnFirstPage(ann);
+  await expect(phone.page.getByRole("heading", { name: "StreetThai", level: 1 })).toBeVisible();
+  await phone.expectSaved("hello");
+});
+
+test("somebody who signs in on the first page without a word in the account chooses it, and goes to Home", async ({
+  browser,
+}) => {
+  const phone = await Device.openNew(browser, "phone");
+  await phone.page.goto("/");
+  await phone.signInOnFirstPage(emailOf("new"));
+  await expect(phone.page).toHaveURL(/\/polite-word$/);
+  await phone.page.getByRole("radio", { name: /^Women usually say/ }).click();
+  await phone.page.getByRole("button", { name: "Go on" }).click();
+  await expect(phone.page.getByRole("heading", { name: "StreetThai", level: 1 })).toBeVisible();
+  expect(await phone.politeWord()).toBe("ka");
+});
+
 test("a save on a laptop that stays open arrives without a change of the window", async ({
   browser,
 }) => {
@@ -126,6 +161,37 @@ test("a save on a laptop that stays open arrives without a change of the window"
   await laptop.tapSave(true);
   await sent;
   await phone.expectSaved("sorry");
+});
+
+test("Settings says that the progress is in the account only after the server has confirmed it", async ({
+  browser,
+}) => {
+  const phone = await Device.open(browser, "phone");
+  await phone.save("hello");
+  await phone.signInAndAdd(emailOf("ann"));
+  await phone.visit("/settings");
+  const inAccount = phone.page.getByText("Signed in. Your progress is in your account.");
+  const onItsWay = phone.page.getByText(
+    "Signed in. Your newest progress is on its way to your account.",
+  );
+  await expect(inAccount).toBeVisible();
+
+  const { promise: mayAnswer, resolve: letAnswer } = Promise.withResolvers<void>();
+  await phone.visit("/phrases/sorry");
+  await phone.askApi(async (route) => {
+    const response = await route.fetch();
+    await mayAnswer;
+    await route.fulfill({ response }).catch(() => undefined);
+  });
+  const asked = phone.page.waitForRequest((request) => request.url().endsWith("/progress"));
+  await phone.tapSave(true);
+  await asked;
+  await phone.page.goto("/settings");
+  await expect(onItsWay).toBeVisible();
+  await expect(inAccount).toBeHidden();
+
+  letAnswer();
+  await expect(inAccount).toBeVisible();
 });
 
 test("on a new device the polite word of the account counts, and nobody is asked for it again", async ({
@@ -196,6 +262,8 @@ test("a sign-out without a signal keeps what was not sent, and sends it after th
   await expect(phone.goodbye).toContainText("hidden, and shows them to nobody");
   await phone.goodbye.getByRole("button", { name: "Go on" }).click();
   await phone.expectEmptyStart();
+  await expect(phone.page.getByText(/^Your progress is still on this phone\./)).toBeVisible();
+  await expect(phone.page.getByText(/safe in your account/)).toBeHidden();
   await phone.page.unroute(isApi);
   await phone.start();
   await phone.expectSaved();

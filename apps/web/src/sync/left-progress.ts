@@ -6,6 +6,7 @@ import { areaKey, endedKey, keysOf, ownerKey, removedKey, type AreaStorage } fro
 import { leaveEndedArea, removeLeftProgress, type SharedBrowser } from "../lib/area-owners.ts";
 import { endedAreas } from "../lib/ended-area.ts";
 import type { AreaRecord, LookedAt } from "./area-record.ts";
+import { phrasesOfNobody } from "./unclaimed.ts";
 
 /** What Settings can do with the progress of an ended session: in the area of this tab, or in a hidden one. */
 export interface LeftAreas {
@@ -40,6 +41,7 @@ export function createLeftProgress(
         others: areasOfOthers(all, signedIn?.learnerId)
           .filter((prefix) => !known.includes(prefix))
           .map((id) => ({ id, hint: all.getItem(id + endedKey) ?? undefined })),
+        ofNobody: signedIn === null ? phrasesOfNobody(all) : 0,
       };
     },
     async isAllSent(prefix) {

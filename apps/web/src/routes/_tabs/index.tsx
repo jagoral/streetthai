@@ -1,7 +1,17 @@
-import { createFileRoute, useHydrated, useRouter } from "@tanstack/react-router";
-import { Suspense, lazy, useEffect, useRef, useState, type Ref } from "react";
+import { createFileRoute, useHydrated, useNavigate, useRouter } from "@tanstack/react-router";
+import {
+  Suspense,
+  lazy,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type Ref,
+} from "react";
 import { soundAddress } from "../../audio/kept-clips.ts";
 import { useAccess } from "../../billing/access-store.ts";
+import { useLearnerSession } from "../../billing/use-entitlement.ts";
 import { useAwaitsPaidAccess } from "../../billing/last-access.ts";
 import { addressOf, openPlace } from "../../features/conversation/conversation-address.ts";
 import { goOnLabel, startAgainLabel } from "../../features/conversation/conversation-labels.ts";
@@ -12,7 +22,11 @@ import { HomeScreen } from "../../features/home/home-screen.tsx";
 import { HomeStage } from "../../features/home/home-stage.tsx";
 import { loadLandingContent, type LandingContent } from "../../features/landing/landing-content.ts";
 import { LandingMarks, takeEarlyPress } from "../../features/landing/landing-marks.tsx";
-import { LandingPage } from "../../features/landing/landing-page.tsx";
+import {
+  LandingPage,
+  type LandingAccountWay,
+  type LandingStatus,
+} from "../../features/landing/landing-page.tsx";
 import {
   useLacksPoliteWord,
   useLearner,
@@ -22,9 +36,12 @@ import type { DayOnHome, DayOnHomeProps } from "../../features/old-lines/day-on-
 import type { LocalDay } from "../../features/old-lines/met-days.ts";
 import { offerToday } from "../../features/old-lines/offer.ts";
 import { useToday } from "../../features/old-lines/use-today.ts";
+import { ErrorFallback } from "../../components/error-fallback.tsx";
+import { hasExchange } from "../../lib/area-switch.ts";
 import { useOpener } from "../../lib/focus-return.ts";
+import type { SentBefore } from "../../lib/signed-out.ts";
 import { ByWidth } from "../../stage/by-width.tsx";
-import { isDesktopWindow } from "../../stage/stage-window.ts";
+import { isDesktopWindow, useIsDesktop } from "../../stage/stage-window.ts";
 
 export const Route = createFileRoute("/_tabs/")({
   loader: async ({ context: { content } }) => {
@@ -132,6 +149,7 @@ function Landing({ content, startRef, onStart, onResume }: LandingProps) {
   const left = kept && openPlace(kept, choices);
   const practice = left?.part === "learn" ? undefined : conversationStore.readPractice();
   const { isKnown } = useLearner(db);
+  const { way, window } = useLandingAccount(hydrated);
 
   useEffect(() => {
     const { dataset } = document.documentElement;
@@ -153,12 +171,84 @@ function Landing({ content, startRef, onStart, onResume }: LandingProps) {
           }
         }
         startRef={startRef}
+        account={way}
         isLive={hydrated}
         takeEarly={takeEarlyPress}
       />
+      {window}
     </div>
   );
 }
+
+interface LandingAccountHere {
+  readonly way: LandingAccountWay | undefined;
+  /** The sign-in itself, and what follows it. */
+  readonly window: ReactNode;
+}
+
+/** Sign in on the first page, which only the exchange makes useful: without it an account brings no progress. */
+function useLandingAccount(hydrated: boolean): LandingAccountHere {
+  const { db, billingApi, clock, progressSync, places, soundsMark } = Route.useRouteContext();
+  const navigate = useNavigate();
+  const session = useLearnerSession(billingApi.session);
+  const [isSigningIn, setSigningIn] = useState(false);
+  const [signedOut] = useState(() => progressSync?.left.signedOut());
+  const item = useRef<HTMLButtonElement>(null);
+  const device = useIsDesktop() ? "device" : "phone";
+  const showNewest = useCallback(() => {
+    places.refresh();
+    soundsMark.refresh();
+  }, [places, soundsMark]);
+  const chooseWord = useCallback(
+    () => void navigate({ to: "/polite-word", replace: true }),
+    [navigate],
+  );
+  if (SignInHere === undefined) return { way: undefined, window: null };
+  const isSignedIn = hydrated && session !== null;
+  return {
+    way: {
+      onSignIn: () => setSigningIn(true),
+      ref: item,
+      status: isSignedIn
+        ? isOpening
+        : signedOut && hydrated
+          ? afterSignOut(signedOut, device)
+          : undefined,
+    },
+    window: progressSync !== undefined && (isSigningIn || isSignedIn) && (
+      <ErrorFallback fallback={null}>
+        <Suspense fallback={null}>
+          <SignInHere
+            connection={db}
+            billingApi={billingApi}
+            clock={clock}
+            isSigningIn={isSigningIn}
+            onSigningInChange={setSigningIn}
+            item={item}
+            sync={progressSync}
+            onNewest={showNewest}
+            onWordless={chooseWord}
+          />
+        </Suspense>
+      </ErrorFallback>
+    ),
+  };
+}
+
+const isOpening = { text: "You are signed in. Your progress is on its way." };
+
+/** The app says "safe in your account" only when the account has confirmed everything before the sign-out. */
+const afterSignOut = (sent: SentBefore, device: string): LandingStatus =>
+  sent === "all"
+    ? { text: "Your progress is safe in your account.", afterLink: "to see it." }
+    : { text: `Your progress is still on this ${device}.`, afterLink: "here again to see it." };
+
+/** While the exchange is switched off, the build leaves its code out. */
+const SignInHere = hasExchange
+  ? lazy(async () => ({
+      default: (await import("../../features/landing/landing-account.tsx")).LandingAccount,
+    }))
+  : undefined;
 
 type Preloaded = Awaited<ReturnType<ReturnType<typeof useRouter>["preloadRoute"]>>;
 

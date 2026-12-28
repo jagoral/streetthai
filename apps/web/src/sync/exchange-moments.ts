@@ -23,7 +23,7 @@ const minute = 60_000;
 
 /** Between two exchanges, but for a start, a sign-in, a return, and what waits after a tap or in the background. */
 const shortestPause = minute;
-/** Somebody who comes back may have learned on another device a moment ago. */
+/** Somebody who comes back may have learned on another device a moment ago. A tap counts as that once a minute. */
 const pauseBeforeReturn = 10_000;
 /** So long after the last tap what waits is sent. A laptop that stays open beside the phone never goes to the background. */
 const restAfterTaps = 5_000;
@@ -70,16 +70,21 @@ export async function exchangeAtMoments(options: ExchangeMomentsOptions): Promis
     return !isRefused && now() - triedAt >= pauseNow;
   }
 
-  surroundings.onSight((isInSight) => {
-    if (!isInSight && mayRun(0)) void run({ onlyIfWaiting: true });
-    if (!isInSight || isReturning || !mayRun(pauseBeforeReturn)) return;
+  function comeBack(): void {
+    if (isReturning || !mayRun(pauseBeforeReturn)) return;
     isReturning = true;
     void run({ afterOthers: true }).finally(() => (isReturning = false));
+  }
+
+  surroundings.onSight((isInSight) => {
+    if (isInSight) comeBack();
+    else if (mayRun(0)) void run({ onlyIfWaiting: true });
   });
   surroundings.onSignal(() => {
     if (mayRun()) void run({});
   });
   surroundings.onTap(async () => {
+    if (now() - triedAt >= minute) comeBack();
     taps += 1;
     const last = taps;
     await sleep(restAfterTaps);

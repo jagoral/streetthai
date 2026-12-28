@@ -108,6 +108,7 @@ function SettingsRows({
               left={leftProgress}
               unclaimed={unclaimed}
               others={here.others}
+              ofNobody={here.ofNobody}
               device="phone"
               onSignIn={() => {
                 onSignInOpenChange(true);

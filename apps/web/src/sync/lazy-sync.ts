@@ -26,6 +26,11 @@ export interface ProgressSync {
   followEnd(): Promise<void>;
   /** Looks for progress to ask about, once the first exchange is over. */
   lookOnce(): Promise<UnclaimedQuestion | undefined>;
+  /**
+   * Resolves once the exchange of a start or a sign-in is over, so that this device knows what the account holds. It never
+   * rejects, and takes five seconds at most.
+   */
+  whenNewest(): Promise<void>;
   readonly loadAnew: () => void;
   readonly left: LeftProgress;
   readonly unclaimed: UnclaimedOffer;
@@ -36,6 +41,9 @@ export const askedOwnerKey = "streetthai.asked-owner.v1";
 
 /** So long a sign-out waits for the account, and for the code that sends. */
 export const longestGoodbye = 3_000;
+
+/** So long somebody who signs in on the first page waits for the account. */
+const longestWelcome = 5_000;
 
 /** `load` is called at most once at a time, and again after it failed. */
 export function createLazySync(
@@ -152,6 +160,10 @@ export function createLazySync(
       await started.promise;
       if (session.read() === null) return undefined;
       return (await sync()).findUnclaimed();
+    },
+    async whenNewest() {
+      const over = started.promise.then(sync).then((one) => one.sendLast());
+      await Promise.race([over.catch(() => false), sleep(longestWelcome)]);
     },
     loadAnew,
     left: {

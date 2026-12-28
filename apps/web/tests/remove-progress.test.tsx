@@ -16,7 +16,7 @@ const phone: PageSize = [390, 844];
 
 const removeIt = page.getByRole("button", { name: /^Remove it from this/ });
 
-const look = async () => ({ isAllSent: undefined, others: [] });
+const look = async () => ({ isAllSent: undefined, others: [], ofNobody: 0 });
 
 interface Left {
   readonly hints?: readonly (string | undefined)[];

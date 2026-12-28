@@ -91,6 +91,7 @@ function Account({
         left={leftProgress}
         unclaimed={unclaimed}
         others={here.others}
+        ofNobody={here.ofNobody}
         device="device"
         onSignIn={() => emailField.current}
         className="mt-6 -ml-3 max-w-190"

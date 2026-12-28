@@ -155,7 +155,7 @@ test.each([
   async (_, size, device) => {
     const { calls } = await open(size, undefined, account);
     expect(question.element().textContent).toContain(
-      `${account} was signed out, because the app was not opened here with a signal for 90 days, or because the account was deleted. Its phrases are still on this ${device}, but hidden.If it is your account, sign in to it, and they come back. Only if you deleted the account, they do not. If you say no, they stay hidden here for their owner. You can still sign in later in Settings.`,
+      `${account} was signed out, because the app was not opened here with a signal for 90 days, or because the account was deleted. Its phrases are still on this ${device}, but hidden.If it is your account, sign in to it, and they come back. Only if you deleted the account, they do not. If you say no, they stay hidden here for their owner. You can still sign in later.`,
     );
     await expect.element(button("Close")).not.toBeInTheDocument();
     await expect.element(button("Go on without signing in")).not.toBeInTheDocument();
@@ -178,7 +178,7 @@ test("whoever signs in and is not the owner hears that the hidden phrases are in
   await page.getByLabelText("6-digit code").fill(signInCode);
   await expect.poll(() => api.session.read()?.email).toBe(learner.email);
 
-  const other = page.getByRole("dialog", { name: "The hidden phrases did not come back" });
+  const other = page.getByRole("dialog", { name: "The hidden phrases are from another account" });
   await expect.element(other).toBeVisible();
   expect(other.element().textContent).toContain(
     `You are signed in as ${learner.email}, but the phrases that are hidden here belong to another account, ${account}. If that account is yours too, sign out in Settings and sign in with that address. If it was deleted, its phrases do not come back.`,
@@ -191,7 +191,7 @@ test.each([
   [
     "all",
     phone,
-    "Your phrases and your progress are in your account. The app removes them from this phone, and they come back when you sign in again.",
+    "Your phrases and your progress are in your account. The app removes them from this phone, and they come back when you sign in again. “Sign in” is at the top of this page.",
   ],
   [
     "some",

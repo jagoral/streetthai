@@ -21,7 +21,7 @@ export interface ConfirmSheetProps extends Pick<
 }
 
 /**
- * After a yes it shows what goes into which account. Nothing is written before the tap here, so a wrong yes costs nothing,
+ * The way back stands first, where the yes was, so a quick second tap adds nothing. After a yes it shows what goes into which account. Nothing is written before the tap here, so a wrong yes costs nothing,
  * and after a stop the question comes again.
  */
 export function ConfirmSheet({
@@ -58,6 +58,9 @@ export function ConfirmSheet({
           {problem}
         </p>
       )}
+      <button type="button" onClick={onBack} className={answerClassName}>
+        Go back to the question
+      </button>
       <button
         type="button"
         onClick={onConfirm}
@@ -65,9 +68,6 @@ export function ConfirmSheet({
         className={mainAnswerClassName}
       >
         {`Put ${them} into my account`}
-      </button>
-      <button type="button" onClick={onBack} className={answerClassName}>
-        Go back to the question
       </button>
     </QuestionSheet>
   );

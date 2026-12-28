@@ -31,10 +31,13 @@ export const Route = createFileRoute("/polite-word")({
   component: PoliteWordPage,
 });
 
-/** The question between the landing page and the first conversation. Whoever has started changes it in Settings. */
+/**
+ * The question between the landing page and the first conversation. Whoever has started changes it in Settings. Whoever
+ * signed in on the landing page goes to Home from here, because they are not new.
+ */
 function PoliteWordPage() {
   const { landing } = Route.useLoaderData();
-  const { audio, db, focusReturn } = Route.useRouteContext();
+  const { audio, billingApi, db, focusReturn } = Route.useRouteContext();
   const navigate = useNavigate();
   const isFromLanding = useRouterState({
     select: ({ location }) => location.state.fromLanding === true,
@@ -56,6 +59,7 @@ function PoliteWordPage() {
       onChoose={db.learner.chooseFirst}
       onGoOn={async (chosen) => {
         const isOpen =
+          billingApi.session.read() === null &&
           landing.hasConversation &&
           (await openConversation({
             phrase: landing.phrase,

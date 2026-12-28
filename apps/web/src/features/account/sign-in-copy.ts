@@ -46,9 +46,9 @@ const keepsForYou =
 /** Somebody who shares a device must know this before they sign in. */
 const isAdded = {
   phone:
-    "What was learned on this phone without an account is added only if you say that it is yours.",
+    "If somebody has learned on this phone without an account, the app first asks if it was you.",
   device:
-    "What was learned on this device without an account is added only if you say that it is yours.",
+    "If somebody has learned on this device without an account, the app first asks if it was you.",
 } as const;
 
 const paidEmail = "Use the email that you started it with.";

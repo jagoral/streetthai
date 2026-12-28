@@ -29,9 +29,9 @@ interface Here extends Partial<ProgressHere> {
 }
 
 async function open([width, height]: PageSize, here: Here = {}) {
-  const { toRemove = [], isSignedIn = false, isAllSent, others = [] } = here;
+  const { toRemove = [], isSignedIn = false, isAllSent, others = [], ofNobody = 0 } = here;
   await page.viewport(width, height);
-  const state = { isAllSent, others };
+  const state = { isAllSent, others, ofNobody };
   await mountSettings({
     ...(isSignedIn && { passUntil: daysAfter(20) }),
     leftProgress: { toRemove: () => toRemove, look: async () => ({ ...state }) },
@@ -43,7 +43,7 @@ async function open([width, height]: PageSize, here: Here = {}) {
 test("whoever is signed in reads whether the account has everything, also when an exchange ends meanwhile", async () => {
   const state = await open(phone, { isSignedIn: true, isAllSent: false });
   await expect
-    .element(row(`${learner.email} Signed in. Not all of your progress is in your account yet.`))
+    .element(row(`${learner.email} Signed in. Your newest progress is on its way to your account.`))
     .toBeVisible();
   state.isAllSent = true;
   await expect
@@ -106,5 +106,23 @@ test.each([
       /^Also on this (?:phone|device)Progress of mi…e@gmail.comHidden until its owner signs in.Progress of another accountHidden until its owner signs in.$/,
     );
     await expect.element(section.getByRole("button")).not.toBeInTheDocument();
+  },
+);
+
+test.each([
+  ["a phone", phone, 3, "3 phrases without an account"],
+  ["a narrow phone", [320, 640], 1, "1 phrase without an account"],
+  ["a laptop", laptop, 3, "3 phrases without an account"],
+] as const)(
+  "on %s somebody without an account reads that their phrases wait for a sign-in",
+  async (_, size, ofNobody, title) => {
+    await open(size, { ofNobody });
+    await expect.element(section).toBeVisible();
+    expect(section.element().textContent).toContain(
+      `${title}Hidden. Sign in, and the app asks if they are yours.`,
+    );
+    await expect.element(section.getByRole("button")).not.toBeInTheDocument();
+    expectNoHorizontalOverflow(section.element());
+    expectReadable(section.element());
   },
 );

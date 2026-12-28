@@ -72,7 +72,7 @@ export function EndedSession({ left, ...signIn }: EndedSessionProps) {
   if (session !== null && wanted !== undefined)
     return (
       <Notice
-        title="The hidden phrases did not come back"
+        title="The hidden phrases are from another account"
         text={
           <>
             {"You are signed in as "}
@@ -159,7 +159,7 @@ function Notice({ title, text, onRead }: NoticeProps) {
 }
 
 const allSent = (device: DeviceWord) =>
-  `Your phrases and your progress are in your account. The app removes them from this ${device}, and they come back when you sign in again.`;
+  `Your phrases and your progress are in your account. The app removes them from this ${device}, and they come back when you sign in again. “Sign in” is at the top of this page.`;
 
 const notAllSent = (device: DeviceWord) =>
   `You are signed out, but the app could not make sure that everything is in your account. So it keeps your phrases and your progress here, hidden, and shows them to nobody. Sign in on this ${device} again when you have a signal, and the app sends the rest. If you delete the data of this website before that, the rest is lost.`;
@@ -175,7 +175,7 @@ function Hidden({ account, device }: Record<"account", string> & Record<"device"
       {` was signed out, because the app was not opened here with a signal for 90 days, or because the account was deleted. Its phrases are still on this ${device}, but hidden.`}
       <span className="mt-3 block">
         {
-          "If it is your account, sign in to it, and they come back. Only if you deleted the account, they do not. If you say no, they stay hidden here for their owner. You can still sign in later in Settings."
+          "If it is your account, sign in to it, and they come back. Only if you deleted the account, they do not. If you say no, they stay hidden here for their owner. You can still sign in later."
         }
       </span>
     </>

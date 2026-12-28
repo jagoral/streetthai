@@ -1,12 +1,20 @@
 import { newDeviceRecord, nextRequest, receiveAnswer } from "@streetthai/progress";
 import { expect, test } from "vitest";
 import { createSessionStore } from "../src/billing/session-store.ts";
-import { areaKey, createArea, endedKey, ownerKey, removedKey } from "../src/lib/area.ts";
+import {
+  areaKey,
+  createArea,
+  endedKey,
+  offeredToKey,
+  ownerKey,
+  removedKey,
+} from "../src/lib/area.ts";
 import { createLeftProgress } from "../src/sync/left-progress.ts";
 import { mapStorage } from "./map-storage.ts";
 import { ProgressServer } from "./progress-server.ts";
 
 const places = "streetthai.places.v2";
+const twoOpened = JSON.stringify({ opened: ["hello", "sorry"], topics: {}, recent: [] });
 const ann = { learnerId: "id-of-ann", email: "ann@example.com", token: "t" };
 
 const today = "2026-12-27";
@@ -50,7 +58,8 @@ const areas = {
   "area-out:": { [ownerKey]: "id-of-cat", [places]: "x" },
   "area-removed:": { [ownerKey]: "id-of-dan", [places]: "x", [removedKey]: "1" },
   "area-empty:": { [ownerKey]: "id-of-eve" },
-  "area-nobody:": { [places]: "x" },
+  "area-nobody:": { [places]: twoOpened },
+  "area-asked:": { [places]: twoOpened, [offeredToKey]: "id-of-ben" },
   "area-ann:": { [ownerKey]: ann.learnerId, [places]: "x" },
   "area-now:": { [ownerKey]: ann.learnerId, [places]: "x" },
 };
@@ -64,6 +73,7 @@ test("whoever is signed in hears of the hidden progress of others, and not of th
       { id: "area-ended:", hint: "be…n@gmail.com" },
       { id: "area-out:", hint: undefined },
     ],
+    ofNobody: 0,
   });
 });
 
@@ -75,7 +85,8 @@ test("before an exchange not everything is in the account", async () => {
 
 test("while nobody is signed in, what can be removed is not said twice", async () => {
   const { look } = browserWith(areas);
-  const { isAllSent, others } = await look();
+  const { isAllSent, others, ofNobody } = await look();
   expect(isAllSent).toBeUndefined();
   expect(others.map(({ id }) => id)).toEqual(["area-out:", "area-ann:"]);
+  expect(ofNobody, "what only one person is asked about is not offered to everybody").toBe(2);
 });

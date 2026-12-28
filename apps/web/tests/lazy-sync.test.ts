@@ -30,7 +30,7 @@ function open(change: Partial<Sync> = {}, sleep: (ms: number) => Promise<void> =
       isAllSent: async () => true,
       remove: say("remove"),
       leave: say("leave"),
-      look: async () => ({ isAllSent: true, others: [] }),
+      look: async () => ({ isAllSent: true, others: [], ofNobody: 0 }),
     },
     ...change,
   };
@@ -172,4 +172,22 @@ test("a session ends and hides, also when the note takes too long or its code do
     expect(calls).toEqual(["load anew"]);
   }
   expect(waits).toEqual([longestGoodbye]);
+});
+
+test("whoever waits for what the account brings waits for the first exchange, and five seconds at most", async () => {
+  const { lazy, calls, isFree } = open();
+  let isNewest = false;
+  const newest = lazy.whenNewest().then(() => (isNewest = true));
+  await new Promise((resolve) => setTimeout(resolve));
+  expect(isNewest, "nothing has started").toBe(false);
+  lazy.start();
+  isFree();
+  await newest;
+  expect(calls).toContain("start");
+  const waits: number[] = [];
+  const slow = open({ start: never }, async (ms) => void waits.push(ms));
+  slow.lazy.start();
+  slow.isFree();
+  await slow.lazy.whenNewest();
+  expect(waits).toContain(5_000);
 });

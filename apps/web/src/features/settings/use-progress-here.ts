@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { LeftProgress, ProgressHere } from "./left-progress.ts";
 
 /** Before the device has answered, and when it cannot. */
-const nothingKnown: ProgressHere = { isAllSent: undefined, others: [] };
+const nothingKnown: ProgressHere = { isAllSent: undefined, others: [], ofNobody: 0 };
 
 /** So long after a look it looks again, until the account holds everything. */
 const lookAgainMs = 1_000;
@@ -39,5 +39,5 @@ export function signedInDetail({ isAllSent }: ProgressHere): string {
   if (isAllSent === undefined) return "Signed in with email";
   return isAllSent
     ? "Signed in. Your progress is in your account."
-    : "Signed in. Not all of your progress is in your account yet.";
+    : "Signed in. Your newest progress is on its way to your account.";
 }

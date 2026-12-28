@@ -27,6 +27,8 @@ export interface ProgressHere {
   readonly isAllSent: boolean | undefined;
   /** Hidden progress of others, without what `toRemove` has. */
   readonly others: readonly HiddenProgress[];
+  /** How many phrases of nobody wait here, unseen, for a sign-in. 0 while somebody is signed in, who is asked instead. */
+  readonly ofNobody: number;
 }
 
 /** What Settings shows of it. */
