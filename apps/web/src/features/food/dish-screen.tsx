@@ -111,7 +111,7 @@ export function DishScreen({
               <Added
                 meat={said.otherMeat}
                 chosen={chosen}
-                className="min-h-5 text-ui-md leading-5 font-medium tracking-[-0.01em] max-[389px]:text-ui-sm max-[389px]:leading-5 compact:text-ui-sm compact:leading-5"
+                className="min-h-lh text-ui-md leading-5 font-medium tracking-[-0.01em] max-[389px]:text-ui-sm max-[389px]:leading-5 compact:text-ui-sm compact:leading-5"
               />
             </div>
           </div>
