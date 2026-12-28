@@ -44,7 +44,7 @@ export const settledMeanings = `- The same word with the same job has the same m
   - ขอ=ask_to before an action, may_I_have before a thing.
   - กว่า=more_than before what it compares with, otherwise more. ให้=for_me, or for_us when the request is for two people, but let_me before what the learner does, as in "let me watch".
   - อัน=thing. The numbers หนึ่ง and นึง are one.
-  - เลย=really; after ได้ go_ahead; after แล้วแต่ completely; just for a plan that settles things, as in "just pay together"; after ไม่ or ยัง at_all.
+  - เลย=really; after ได้ go_ahead; after แล้วแต่ completely; just for a plan that settles things, as in "just pay together"; right_away in an invitation to come or go, as in "come in", "get on" or "let's go"; after ไม่ or ยัง at_all.
   - ยัง=still before ไม่, otherwise not_yet. แล้ว=already, now for a new state such as being hungry, and then between two actions.
   - อยู่=right_now after a verb, is_at as the only verb. กำลัง=in_the_middle_of, the one meaning with four words.
   - ไป=too_much after a describing word such as expensive, otherwise go, as in "go straight". ใน=in, รถ=vehicle, หาย=missing, ผ้า=laundry at a laundry shop, เป็น=be, and เที่ยว=sightsee on a holiday. กี่โมง=what_time, โมง=o'clock, ไม่เป็นไร=never_mind, อยาก=want_to. In กิน ข้าว, ข้าว=meal.`;
