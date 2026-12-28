@@ -23,6 +23,12 @@ export interface ModelProofs {
 
 /** The proofs by the name of the model in `specs/tla/`. */
 export const modelProofs: Readonly<Record<string, ModelProofs>> = {
+  SavedNotes: {
+    holdsWithin: [{}],
+    holdsWidely: [],
+    reaches: [],
+    rules: [{ rule: "a refusal that nobody was told of keeps the note", breaks: "ShownIsThere" }],
+  },
   SavedSync: {
     holdsWithin: [{}, { MAX_CRASHES: 0, MAX_LOST_BANKS: 1 }],
     holdsWidely: [

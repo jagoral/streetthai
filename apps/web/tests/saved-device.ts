@@ -1,7 +1,11 @@
 import type { MemoryBank, StreetThaiDb } from "@streetthai/db";
 import { unknownLearner } from "../src/db/learner-voice-store.ts";
 import { DbCodeMissingError } from "../src/db/use-street-thai-db.ts";
-import { createSavedStore, type SavedStore } from "../src/features/saved/saved-store.ts";
+import {
+  createSavedStore,
+  type SavedStore,
+  type TellRefusal,
+} from "../src/features/saved/saved-store.ts";
 import { mapStorage } from "./map-storage.ts";
 
 /** One tab of the app. It goes on only when the test says so. */
@@ -11,6 +15,13 @@ export interface Tab {
   step(): Promise<boolean>;
   /** The tab is gone at the step it has reached. Another tab may take its turn. */
   crash(): void;
+  /**
+   * The page is left, but its code runs on for a moment, as in WebKit. The browser ends everything that it asked of the
+   * database, and nobody sees the page any more.
+   */
+  leave(): void;
+  /** Tells whoever looks at the page. After it was left nobody does, and it never answers. */
+  readonly tell: TellRefusal;
 }
 
 /** A device with a real Memory Bank, whose tabs close and crash between any two steps. */
@@ -23,6 +34,8 @@ export class SavedDevice {
   isDiskFull = false;
   /** Whether a tab that asks for the database gets no code. Such a tab never gets it. */
   isCodeMissing = false;
+  /** How many writes it has refused. */
+  refusals = 0;
   readonly #db: StreetThaiDb;
   readonly #turns: Turn[] = [];
   #running = 0;
@@ -37,11 +50,14 @@ export class SavedDevice {
   }
 
   open(): Tab {
-    const gates: (() => void)[] = [];
+    const gates: Gate[] = [];
     let isGone = false;
+    let isLeft = false;
     const gate = () =>
-      new Promise<void>((resolve) => {
-        if (!isGone) gates.push(resolve);
+      new Promise<void>((open, reject) => {
+        const end = () => reject(new DOMException("the page was left", "AbortError"));
+        if (isLeft) end();
+        else if (!isGone) gates.push({ open, end });
       });
     const storage = mapStorage(this.local);
     const setItem = (key: string, value: string) => {
@@ -92,7 +108,7 @@ export class SavedDevice {
       step: async () => {
         await this.#settle();
         const next = gates.shift();
-        next?.();
+        next?.open();
         await this.#settle();
         return next !== undefined;
       },
@@ -101,6 +117,11 @@ export class SavedDevice {
         gates.length = 0;
         this.#end(({ owner }) => owner === gates);
       },
+      leave: () => {
+        isLeft = true;
+        for (const { end } of gates.splice(0)) end();
+      },
+      tell: () => (isLeft ? new Promise(() => {}) : Promise.resolve(true)),
     };
   }
 
@@ -113,7 +134,10 @@ export class SavedDevice {
     const listeners = new Set<() => void>();
     const write = async (work: () => Promise<void>) => {
       await gate();
-      if (this.isDiskFull) throw new Error("the disk is full");
+      if (this.isDiskFull) {
+        this.refusals += 1;
+        throw new Error("the disk is full");
+      }
       await this.#track(work());
       await gate();
     };
@@ -157,8 +181,14 @@ export class SavedDevice {
   }
 }
 
+/** A step at the database that waits for the test. */
+interface Gate {
+  readonly open: () => void;
+  readonly end: () => void;
+}
+
 interface Turn {
-  readonly owner: readonly (() => void)[];
+  readonly owner: readonly Gate[];
   start: () => void;
 }
 

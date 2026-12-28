@@ -40,7 +40,7 @@ try {
   for (const bounds of isWide ? proofs.holdsWidely : proofs.holdsWithin) {
     const { exitCode, output } = await runTlc(withBounds(config, bounds));
     const label = `${model} holds within ${JSON.stringify(bounds)}`;
-    const states = /(\d+) distinct states found, 0 states left/.exec(output)?.[1];
+    const states = /([\d,]+) distinct states found, 0 states left/.exec(output)?.[1];
     if (exitCode === 0 && states !== undefined) {
       console.log(`ok    ${label}: ${states} states`);
     } else {
