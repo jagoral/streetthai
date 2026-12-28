@@ -29,7 +29,7 @@ import { useWordMeanings } from "../phrases/word-meanings.ts";
 import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
 import type { FocusReturn } from "../../lib/focus-return.ts";
 import { SkippedNote } from "../conversation/skipped-note.tsx";
-import { earlierTitle, finishName } from "../old-lines/names.ts";
+import { finishName, moreText } from "../old-lines/names.ts";
 import type { DayEnd } from "../old-lines/met-days.ts";
 import { HomeSave } from "../saved/save-button.tsx";
 import { SavedProvider, useSavedHere, type Saving } from "../saved/use-saved.tsx";
@@ -40,7 +40,7 @@ import type { HomeContent } from "./home-content.ts";
 import { HomeHeader } from "./home-header.tsx";
 import { useHighPoliteNote } from "../learner/high-polite-note.ts";
 import { HomeRow } from "./home-row.tsx";
-import { howManyDone } from "./how-many-done.ts";
+import { firstSteps, type DayStep } from "./day-step.ts";
 import { KnownNote } from "./known-note.tsx";
 import { PageLink } from "./page-link.tsx";
 import { SceneMark } from "./scene-mark.tsx";
@@ -65,16 +65,22 @@ export interface HomeStageProps extends HomeSource, HomeContent {
   motion?: RideMotion | undefined;
   /** What ends the day after the last phrase of its Scene: phrases from earlier days, or that it is done. `onOpen` shows it here. */
   endOfDay?: (DayEnd & { readonly onOpen: () => void }) | undefined;
+  /** The program of today. Without it only the new phrases are known. */
+  steps?: readonly DayStep[] | undefined;
   /** Lets the Learner save the phrase here, as on its page. */
   saving?: Saving | undefined;
+  /** Hears whether a clip sounds here, or a press on Play still waits for its sound or has just failed. */
+  onSound?: ((isSounding: boolean) => void) | undefined;
+  /** Whether the program of today is still to come. It builds this page again, which then goes on with the same visit. */
+  isBeforeProgram?: boolean;
 }
 
 /**
  * Home on a desktop: the next phrase of the Learner's Scene as large as the window allows, ready to play.
  * It is done once it was heard, or once the Learner goes on from it. Next phrase opens the one after it
  * and plays it, on into the next Scene and Topic. Previous phrase goes back through the phrases of this visit and
- * plays them, and the way on then leads through the same ones. The line over the phrase says how many of the
- * Scene are done, as Phrases does. One that only stands here is not done yet. The polite word is the learner's
+ * plays them, and the way on then leads through the same ones. The top line is the program of today, and it
+ * says how many of the Scene are done. One that only stands here is not done yet. The polite word is the learner's
  * saved one, and Home asks for it only while there is none. Once the phrase was heard to its end, one answer to it stands over the player and waits to be
  * played. The bookmark beside the title saves the phrase, as on its page. The link there leads to the page of the phrase, with its Tip and replies, and Home
  * stands at the same phrase when the Learner comes back. The meaning of each word stands under it, and the
@@ -98,7 +104,10 @@ export function HomeStage({
   hasSaidLines = false,
   motion,
   endOfDay,
+  steps,
   saving,
+  isBeforeProgram = false,
+  onSound,
 }: HomeStageProps) {
   const [from] = useState(memory.homeVisit);
   useEffect(() => {
@@ -118,14 +127,26 @@ export function HomeStage({
     hearOut,
     goOn,
     goBack,
-  } = useNextOnHome({ content, places, hasPaidAccess, isWaiting, from });
+  } = useNextOnHome({
+    content,
+    places,
+    hasPaidAccess,
+    isWaiting,
+    from,
+    keeper: isBeforeProgram ? memory : undefined,
+  });
   const phrase = next?.phrase;
   const endsDay = endOfDay?.until === phrase?.id ? endOfDay : undefined;
   const [startId, setStartId] = useState<string | undefined>(undefined);
   /** The phrase that Next or Previous brought. */
   const [arrivedId, setArrivedId] = useState<string | undefined>(undefined);
   /** The phrase whose answer has just come, which a screen reader says once. */
-  const [heardHere, setHeardHere] = useState<string | undefined>(undefined);
+  const [heardHere, setHeardHere] = useState<string | undefined>(from?.said);
+  useEffect(() => {
+    if (isBeforeProgram && memory.homeVisit !== undefined) {
+      memory.homeVisit = { ...memory.homeVisit, said: heardHere };
+    }
+  });
   const isSlower = useSlower(slower);
   const window = useStageWindow();
   const nextKey = useRef<HTMLButtonElement>(null);
@@ -164,6 +185,13 @@ export function HomeStage({
     url: answer?.lines[replyVoice].clip?.url,
     playbackRate: isSlower ? slowerRate : 1,
   });
+  /** The phrase whose card was missing when the Learner pressed Play, until it plays. */
+  const [askedId, setAskedId] = useState<string | undefined>(undefined);
+  const isSounding =
+    (askedId !== undefined && askedId === phrase?.id) ||
+    playback.status !== "idle" ||
+    answerPlayback.status !== "idle";
+  useEffect(() => onSound?.(isSounding), [isSounding, onSound]);
   const ride = useBallRide({ playback, line, motion });
   useHeard(playback, meet);
   const hasFailed = useHasFailed(playback, url);
@@ -177,6 +205,7 @@ export function HomeStage({
     playback: {
       ...playback,
       toggle() {
+        setAskedId(undefined);
         keep();
         playback.toggle();
       },
@@ -187,11 +216,11 @@ export function HomeStage({
       isWaiting: cards.isWaiting,
       retry() {
         setStartId(undefined);
+        setAskedId(phrase?.id);
         cards.retry();
       },
     },
   });
-  const doneHere = next?.scene.phrases.filter(({ id }) => done.has(id)).length ?? 0;
   const player = isWaiting ? { ...openAndPlay, toggle() {} } : openAndPlay;
   const isSilent = card !== undefined && url === undefined;
   useStageKeys({
@@ -242,6 +271,7 @@ export function HomeStage({
       className="flex h-dvh flex-col overflow-y-auto bg-background px-10 pt-5 pb-9 text-foreground snug:px-14 grand:px-22"
     >
       <HomeHeader
+        steps={steps ?? firstSteps(next, done)}
         asksVoice={asksVoice}
         onVoiceChange={(chosen) => {
           setStartId(undefined);
@@ -309,11 +339,6 @@ export function HomeStage({
                 )}
                 <SceneMark scene={next.scene} voice={voice} next={next.index} done={done} />
                 <span className="sr-only">{`${next.index + 1} of ${next.scene.phrases.length}`}</span>
-                {!isFinished && (
-                  <span className="text-muted-foreground">
-                    {howManyDone(doneHere, next.scene.phrases.length)}
-                  </span>
-                )}
                 {line.clip?.source === "preview" && (
                   <span className="ml-auto text-muted-foreground">AI voice</span>
                 )}
@@ -382,6 +407,9 @@ export function HomeStage({
             voice={replyVoice}
             playback={answerPlayback}
             note={whyHigh(card)}
+            onLeave={() => {
+              memory.homeVisit = visit;
+            }}
           />
         </div>
       )}
@@ -433,11 +461,7 @@ export function HomeStage({
               onClick={endsDay === undefined ? openNext : endDay}
               className={cn(wayClassName, "bg-card pr-4 pl-5 text-card-foreground")}
             >
-              {endsDay === undefined
-                ? "Next phrase"
-                : endsDay.left === 0
-                  ? finishName
-                  : earlierTitle}
+              {endsDay === undefined ? "Next phrase" : endsDay.left === 0 ? finishName : moreText}
               <Chevron direction="forward" className="size-4.5" />
             </button>
           </div>

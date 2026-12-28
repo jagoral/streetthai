@@ -6,7 +6,7 @@ import { SpelledLine } from "../../components/spelled-line.tsx";
 import { openerIn } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
 import { keepFocus } from "../../stage/stage-keys.ts";
-import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
+import { NewLetters, SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { PlayGlyph } from "../steps/step-player.tsx";
 
 export interface HomeRowProps {
@@ -16,6 +16,8 @@ export interface HomeRowProps {
   playback: Pick<ClipPlayback, "status" | "toggle">;
   /** What the Learner has to know about this phrase before the answer, in place of the sentence about the lines. */
   note?: string | undefined;
+  /** Hears that the Learner leaves for the intro, so that the way back leads to the same phrase. */
+  onLeave?: () => void;
 }
 
 /**
@@ -23,7 +25,7 @@ export interface HomeRowProps {
  * heard. Then one answer stands there, ready to play, and nothing around it moves. The way to the Sound
  * Spelling intro goes to the right end of the row, and steps back where the answer needs the room.
  */
-export function HomeRow({ answer, voice, playback, note }: HomeRowProps) {
+export function HomeRow({ answer, voice, playback, note, onLeave }: HomeRowProps) {
   const row = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const way = useRef<HTMLSpanElement>(null);
@@ -87,6 +89,7 @@ export function HomeRow({ answer, voice, playback, note }: HomeRowProps) {
       )}
       <span
         ref={way}
+        onClickCapture={onLeave}
         className={cn(
           "ml-2 shrink-0",
           answer !== undefined && "relative -top-1 ml-auto",
@@ -95,6 +98,7 @@ export function HomeRow({ answer, voice, playback, note }: HomeRowProps) {
       >
         <SoundsLink name={openerIn("home", "sounds")} className={soundsClassName}>
           {soundsTitle}
+          <NewLetters />
           <Chevron direction="forward" className="size-4" />
         </SoundsLink>
       </span>
@@ -105,4 +109,4 @@ export function HomeRow({ answer, voice, playback, note }: HomeRowProps) {
 /** The least room between the answer and the way beside it, in px. */
 const gap = 24;
 const soundsClassName =
-  "group/way inline-flex min-h-6 items-center gap-1 rounded-full font-medium whitespace-nowrap text-foreground hover:underline underline-offset-4";
+  "group/way inline-flex min-h-6 items-center gap-1.5 rounded-full font-medium whitespace-nowrap text-foreground hover:underline underline-offset-4";

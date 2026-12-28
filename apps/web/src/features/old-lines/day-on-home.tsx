@@ -1,11 +1,8 @@
 import { lazy, useEffect, useRef, useState, type ReactNode } from "react";
 import { useIsDesktop } from "../../stage/stage-window.ts";
-import { forgetListStart } from "../../lib/list-start.ts";
-import type { FocusReturn } from "../../lib/focus-return.ts";
-import type { StageMemory } from "../../stage/stage-memory.ts";
-import { stagePlace } from "../../stage/stage-scroll.ts";
 import { useNextOnHome } from "../home/use-next-on-home.ts";
-import { phrasesOf } from "../topics/topic-words.ts";
+import type { DayStep } from "../home/day-step.ts";
+import { daySteps } from "./day-steps.ts";
 import { doneDay, endOfDay, type DoneDay } from "./day-done.ts";
 import { DayDoneScreen, DayDoneStage } from "./day-done-parts.tsx";
 import type { DayEnd } from "./met-days.ts";
@@ -19,15 +16,17 @@ export interface DayOnHome {
   readonly left: number;
   /** What stands there in place of Home: an old phrase on a desktop, or the end of the day. */
   readonly instead: ReactNode;
+  /** The program of today, or `undefined` while it is not known. */
+  readonly steps: readonly DayStep[] | undefined;
   /** What ends the day, and `onOpen` shows it on a desktop. */
   readonly end: (DayEnd & { readonly onOpen: () => void }) | undefined;
 }
 
 export interface DayOnHomeProps {
   source: OldPhrasesSource;
-  stage: Omit<OldPhraseStageProps, "old" | "content" | "after" | "onEnd">;
-  focusReturn: FocusReturn;
-  memory: Pick<StageMemory, "backTo" | "lastOpen" | "scrolled">;
+  stage: Omit<OldPhraseStageProps, "old" | "content" | "after" | "onEnd" | "steps">;
+  /** Whether the Learner has had the first conversation today. */
+  hadConversation: boolean;
   children: (day: DayOnHome) => ReactNode;
 }
 
@@ -36,10 +35,10 @@ interface AskedDone {
 }
 
 /**
- * Home for somebody who has met phrases on an earlier day. It is a part of its own, because nobody needs it on
- * their first day.
+ * Home with the program of today: its steps, the phrases from earlier days, and the end. It is a part of its own,
+ * because Home can be read before it is there.
  */
-export function WithOldPhrases({ source, stage, focusReturn, memory, children }: DayOnHomeProps) {
+export function WithOldPhrases({ source, stage, hadConversation, children }: DayOnHomeProps) {
   const old = useOldPhrases(source);
   const isDesktop = useIsDesktop();
   const { next } = useNextOnHome(source);
@@ -50,6 +49,10 @@ export function WithOldPhrases({ source, stage, focusReturn, memory, children }:
   const [done, setDone] = useState<AskedDone | undefined>(undefined);
   if (old.isKnown && done === undefined) setDone({ day: left === 0 ? askDone() : undefined });
   const day = left === 0 ? done?.day : undefined;
+  const goesOn = isDesktop && left === 0 && done !== undefined && day === undefined;
+  const steps = old.isKnown
+    ? daySteps({ ...source, places: source.places.read(), hadConversation, goesOn })
+    : undefined;
   const hasBegun = useRef(false);
   useEffect(() => {
     if (left > 0 || !hasBegun.current) return;
@@ -57,30 +60,19 @@ export function WithOldPhrases({ source, stage, focusReturn, memory, children }:
     const heading = '[data-slot="day-done"] h2, main:not([data-slot="day-done"]) h1';
     document.querySelector<HTMLElement>(heading)?.focus({ preventScroll: true });
   }, [left, day]);
-  /** The list of the Topic opens at the Scene of the day, as on the way back from its first phrase. */
-  const openScene = ({ topic, scene }: DoneDay) => {
-    const [first] = scene.phrases;
-    if (first === undefined) return;
-    const list = phrasesOf(topic.id);
-    memory.lastOpen.set(list, first.id);
-    forgetListStart(list);
-    if (isDesktop) {
-      memory.backTo = list;
-      memory.scrolled.delete(stagePlace(list));
-    }
-    focusReturn.leftFrom(list, first.id);
-  };
   const showEnd = () => {
     hasBegun.current = true;
     setDone({ day: askDone() });
   };
   return children({
     left,
+    steps,
     end: end && { ...end, onOpen: end.left > 0 ? old.refresh : showEnd },
     instead:
       left > 0 && isDesktop ? (
         <OldPhraseStage
           {...stage}
+          steps={steps ?? []}
           old={old}
           content={source.content}
           after={old.isAfter ? finishName : nameOfNext(next)}
@@ -95,17 +87,17 @@ export function WithOldPhrases({ source, stage, focusReturn, memory, children }:
         (isDesktop ? (
           <DayDoneStage
             day={day}
+            steps={steps ?? []}
             voice={stage.voice}
             asksVoice={stage.asksVoice}
             onVoiceChange={stage.onVoiceChange}
-            onOpenScene={() => openScene(day)}
             onGoOn={() => {
               hasBegun.current = true;
               setDone({ day: undefined });
             }}
           />
         ) : (
-          <DayDoneScreen day={day} voice={stage.voice} onOpenScene={() => openScene(day)} />
+          <DayDoneScreen day={day} steps={steps ?? []} voice={stage.voice} />
         ))
       ),
   });

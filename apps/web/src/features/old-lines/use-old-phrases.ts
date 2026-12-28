@@ -3,9 +3,8 @@ import { useHydrated } from "@tanstack/react-router";
 import { useState } from "react";
 import type { PlaceStore } from "../topics/places.ts";
 import type { MetDaysStore } from "./met-days.ts";
-import { firstLeft, isOpenWith, pass, phrasesOf, untilOf } from "./end-of-day.ts";
-import { offerFrom, offerToday, oldLinesBefore } from "./offer.ts";
-import { oldLines } from "./old-lines.ts";
+import { chooseDay, firstLeft, isOpenWith, pass, phrasesOf } from "./end-of-day.ts";
+import { oldLinesBefore } from "./offer.ts";
 
 export interface OldPhrasesSource {
   readonly content: ContentCatalog;
@@ -99,14 +98,7 @@ function isOutdated({ phrases, hadPass }: Run, { hasPaidAccess }: OldPhrasesSour
 
 function runFrom({ content, places, metDays, hasPaidAccess }: OldPhrasesSource): Run {
   const isOpen = hasPaidAccess === true;
-  const { due } = oldLines({ content, metDays, places: places.read(), hasPaidAccess: isOpen });
-  const old = due.filter(({ kind }) => kind === "phrase");
-  const kept = offerToday(metDays);
-  let offer = kept ?? offerFrom(old, metDays.missed(), metDays.today());
-  if (offer !== kept && offer.lines.length > 0) {
-    offer = { ...offer, until: untilOf(content.topics, places.read(), isOpen) };
-    metDays.keepOffer(offer);
-  }
+  const offer = chooseDay({ content, metDays, places: places.read(), hasPaidAccess });
   const before = phrasesOf(content, offer.lines.slice(0, oldLinesBefore), hasPaidAccess);
   const first = { isAfter: false, phrases: before, at: firstLeft(metDays, before, 0) };
   const isEnd =

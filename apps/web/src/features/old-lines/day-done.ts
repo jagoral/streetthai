@@ -2,6 +2,7 @@ import type { SceneSummary, TopicSummary } from "@streetthai/content";
 import { nextOnHome } from "../topics/next-phrase.ts";
 import { doneIds } from "../topics/opened-phrases.ts";
 import { placesAfter, type Places } from "../topics/places.ts";
+import { hasGoneOn, placeOf } from "./day-steps.ts";
 import type { DayEnd } from "./met-days.ts";
 import { offerToday, oldLinesBefore } from "./offer.ts";
 import { firstLeft, isOpenWith, phrasesOf, type EndOfDaySource } from "./end-of-day.ts";
@@ -12,13 +13,18 @@ export interface DoneDay {
   /** The Scene that the day ends with. All its phrases are done. */
   readonly scene: SceneSummary;
   /** The first phrase of what follows, and the name of its Scene or of its Topic. */
-  readonly next: { readonly id: string; readonly name: string };
+  readonly next: {
+    readonly id: string;
+    readonly name: string;
+    /** Whether another Topic follows, as after the end of one, or because the Learner chose it. */
+    readonly isNewTopic: boolean;
+  };
 }
 
 /**
  * Whether the Learner has done all of today: the phrases from earlier days, and the Scene that the day ends
- * with. It is worked out from what the device keeps anyway, so it is true again after a reload. The first day has
- * no phrases from earlier days, so it never ends. It is over once the Learner has opened what follows.
+ * with. It is worked out from what the device keeps anyway, so it is true again after a reload. It is over once the
+ * Learner has opened what follows.
  */
 export function doneDay({
   content,
@@ -36,7 +42,7 @@ export function doneDay({
 
 /**
  * What ends the day after the last phrase of its Scene: the old phrases that are left for it, or nothing more.
- * Nothing on the first day, and nothing where Home would not say that the day is done.
+ * Nothing where Home would not say that the day is done.
  */
 export function endOfDay(source: EndOfDaySource): DayEnd | undefined {
   const { content, metDays, places, hasPaidAccess } = source;
@@ -64,25 +70,10 @@ function dayAfter(
   if (place === undefined || !isOpenWith(hasPaidAccess, place.topic)) return undefined;
   const { topic, scene } = place;
   if (next === undefined || next.isRepeat || next.scene === scene) return undefined;
-  const old = offerToday(metDays)?.lines ?? [];
-  const isMetToday = (id: string) => metDays.isToday(metDays.read().get(id)?.last ?? "");
-  const hasGoneOn =
-    places.opened.includes(next.phrase.id) ||
-    next.scene.phrases.some(({ id }) => isMetToday(id) && !old.includes(id));
-  if (hasGoneOn) return undefined;
-  const name = next.topic === topic ? next.scene.title : next.topic.title;
-  return { topic, scene, next: { id: next.phrase.id, name } };
-}
-
-function placeOf(
-  topics: readonly TopicSummary[],
-  id: string,
-): Pick<DoneDay, "topic" | "scene"> | undefined {
-  for (const topic of topics) {
-    const scene = topic.scenes.find(({ phrases }) => phrases.some((phrase) => phrase.id === id));
-    if (scene !== undefined) return { topic, scene };
-  }
-  return undefined;
+  if (hasGoneOn({ metDays, places }, next)) return undefined;
+  const isNewTopic = next.topic !== topic;
+  const name = isNewTopic ? next.topic.title : next.scene.title;
+  return { topic, scene, next: { id: next.phrase.id, name, isNewTopic } };
 }
 
 function isDone(places: Places, id: string): boolean {

@@ -24,7 +24,11 @@ export function DayEndLine({ topic, card, way, end: { left } }: DayEndLineProps)
   const news = sceneNews(topic, card, way);
   if (news === undefined) return null;
   return (
-    <EndLine next={left === 0 ? undefined : left === 1 ? onePhrase : "phrases from earlier days"}>
+    <EndLine
+      next={
+        left === 0 ? undefined : left === 1 ? onePhrase : `up to ${left} phrases from earlier days`
+      }
+    >
       {news.text}
     </EndLine>
   );

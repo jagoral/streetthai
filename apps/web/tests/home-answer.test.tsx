@@ -133,7 +133,7 @@ test("the same answer does not come twice in a row, and stays the same on the wa
 test("a phrase without an answer keeps the row as it was", async () => {
   const { audio } = await openHome({ change: (card) => ({ ...card, replyVariants: [] }) });
   await hear(audio);
-  await expect.element(page.getByText("1 of 5 phrases done", { exact: true })).toBeVisible();
+  await expect.element(page.getByText("1 of 5 done", { exact: true })).toBeVisible();
   await expect.element(sentence).toBeVisible();
   expect(answer.query()).toBeNull();
 });

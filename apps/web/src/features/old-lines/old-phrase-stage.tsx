@@ -18,6 +18,7 @@ import { ignoreHeldKey, keepFocus, useStageKeys } from "../../stage/stage-keys.t
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
 import { useHighPoliteNote } from "../learner/high-polite-note.ts";
+import type { DayStep } from "../home/day-step.ts";
 import { HomeHeader } from "../home/home-header.tsx";
 import { useCardPlayback } from "../phrases/use-card-playback.ts";
 import { PhraseWarning } from "../phrases/phrase-warning.tsx";
@@ -50,6 +51,8 @@ export interface OldPhraseStageProps {
   onVoiceChange: (voice: Voice) => void;
   /** Lets the Learner save the phrase here, as on its page. */
   saving: Saving;
+  /** The program of today. */
+  steps: readonly DayStep[];
   /** What comes after them, such as “New phrases”. */
   after: string;
   /** Goes there. */
@@ -63,7 +66,7 @@ export interface OldPhraseStageProps {
  * the way beside it leaves them. After the last one, Next leads to the new phrases.
  */
 export function OldPhraseStage(props: OldPhraseStageProps) {
-  const { old, content, clock, saving, asksVoice, onVoiceChange } = props;
+  const { old, content, clock, saving, steps, asksVoice, onVoiceChange } = props;
   const phrase = old.at === undefined ? undefined : old.phrases[old.at];
   const goesOn = useRef(false);
   return (
@@ -72,7 +75,7 @@ export function OldPhraseStage(props: OldPhraseStageProps) {
       data-ride-scroller=""
       className="flex h-dvh flex-col overflow-y-auto bg-background px-10 pt-5 pb-9 text-foreground snug:px-14 grand:px-22"
     >
-      <HomeHeader asksVoice={asksVoice} onVoiceChange={onVoiceChange} />
+      <HomeHeader steps={steps} asksVoice={asksVoice} onVoiceChange={onVoiceChange} />
       {phrase !== undefined && (
         <SavedProvider
           {...saving}
@@ -177,6 +180,7 @@ function OpenPhrase({
               isHeard={isHeard}
               className="relative -my-3 shrink-0"
             />
+            <span aria-hidden="true">{`${at + 1} of ${phrases.length}`}</span>
             {!isLast && (
               <button
                 type="button"

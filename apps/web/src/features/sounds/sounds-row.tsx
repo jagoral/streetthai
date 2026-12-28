@@ -4,7 +4,7 @@ import { hiddenForSounds } from "../../components/device-marks.tsx";
 import { CloseIcon } from "../../components/close-icon.tsx";
 import { openerIn } from "../../lib/focus-return.ts";
 import { helpTitle } from "../settings/help-title.ts";
-import { SoundsLink, soundsTitle, useSoundsOpener } from "./sounds-link.tsx";
+import { NewLetters, SoundsLink, soundsTitle, useSoundsOpener } from "./sounds-link.tsx";
 import { useSoundsMark, type SoundsMark } from "./sounds-mark.ts";
 
 export interface SoundsRowProps {
@@ -79,8 +79,7 @@ function OfferRow({ mark, start, onHide }: OfferRowProps) {
           <path d="M3.5 15c2.5-7 5.5-7 8.5-1.5s5.5 5 8.5-3.5" />
         </svg>
         <span className="flex min-w-0 flex-wrap items-baseline gap-x-2 min-[390px]:gap-x-2.5">
-          <span className="text-ui-md">{soundsTitle}</span>{" "}
-          <span className="text-ui-sm text-muted-foreground">1 min</span>
+          <span className="text-ui-md">{soundsTitle}</span> <NewLetters />
         </span>
       </SoundsLink>
       <button

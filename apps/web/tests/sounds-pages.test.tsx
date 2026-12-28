@@ -17,7 +17,7 @@ useAppPage("sounds-pages-test", [390, 844]);
 test("the row on Home opens the intro, the cross on it closes it, and the row takes the focus back", async () => {
   const local = new Map<string, string>();
   const app = await mountApp("/", { content, local });
-  expect((await seen(way)).textContent).toContain("1 min");
+  expect((await seen(way)).textContent).toContain("ʉ ɛ ɔ ə");
   click(way.element());
   await opened("Tone changes meaning");
   expect(app.address()).toBe("/sounds");

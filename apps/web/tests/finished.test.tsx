@@ -86,7 +86,7 @@ describe("Home on a phone, once every phrase was opened", () => {
 
   test("shows the first paid phrase to a Learner who has just got the Pass", async () => {
     await open("/", everyFree, withPass);
-    await expect.element(page.getByText("The Topic shopping", { exact: true })).toBeVisible();
+    await expect.element(page.getByText("Learn “The Scene stall”")).toBeVisible();
     await expect.element(heading("You have finished “The Topic first-days”")).toBeVisible();
     await expect.element(link("Start: Do you take cards?")).toBeVisible();
     expect(heading(allFree).elements()).toEqual([]);
@@ -208,8 +208,7 @@ describe("Home between two Topics", () => {
     await open("/", greetings, { content });
     await expect.element(heading(topicDone)).toBeVisible();
     await expect.element(page.getByText(canSay)).toBeVisible();
-    await expect.element(page.getByText("New Topic", { exact: true })).toBeVisible();
-    await expect.element(page.getByText("The Topic first-days", { exact: true })).toBeVisible();
+    await expect.element(page.getByText(/^Learn “The Scene .+”$/)).toBeVisible();
     await expect.element(page.getByText(/^Each line is one phrase/)).toBeVisible();
     const links = page.getByRole("main").getByRole("link").elements();
     expect(links.map((one) => one.getAttribute("href"))).toEqual(["/phrases/pay-cash"]);

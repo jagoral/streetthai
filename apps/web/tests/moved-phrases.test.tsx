@@ -46,7 +46,7 @@ test("a Learner who stopped at one of them goes on in First days, and none comes
     [metDaysKey, JSON.stringify({ last: yesterday, lines: met.map(metYesterday) })],
   ]);
   const app = await mountApp("/", { content, local });
-  await expect.element(page.getByRole("heading", { name: "Friends and neighbours" })).toBeVisible();
+  await expect.element(page.getByText("Learn “Friends and neighbours”")).toBeVisible();
   await page.getByRole("link", { name: "Continue: Phrases from earlier days" }).click();
   await expect.poll(app.address).toBe("/earlier");
   const old = ["hello", "my-name-sam", "from-uk", "whats-your-name"];

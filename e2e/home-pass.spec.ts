@@ -18,7 +18,7 @@ test("a Learner with the Pass never sees another Scene first", async ({ page }) 
   }, topicUpTo("use-meter"));
   await recordScenes(page);
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 2, name: "In the taxi" })).toBeVisible();
+  await expect(page.getByText("Learn “In the taxi”")).toBeVisible();
   await expect.poll(() => scenesSeen(page)).toEqual(["In the taxi"]);
 });
 
