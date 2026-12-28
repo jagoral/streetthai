@@ -86,7 +86,6 @@ test("the dishes stand like a menu: kind after kind, the best known first", asyn
         "boat-noodles",
         "pad-see-ew",
         "tom-yum-noodles",
-        "rad-na",
       ],
       "rice": [
         "pad-kra-pao",

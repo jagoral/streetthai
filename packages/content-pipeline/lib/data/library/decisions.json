@@ -70,5 +70,17 @@
       "question": "May the five old phrases go, and may we record such decisions from the chat?",
       "answer": "Ok"
     }
+  },
+  "rad-na": {
+    "decision": "cut",
+    "textHash": null,
+    "note": null,
+    "said": null,
+    "date": "2026-12-27",
+    "chat": {
+      "thread": "Dish page spacing and hierarchy (t3-3d2bb9bd)",
+      "question": "None: the owner asked for it unprompted, during work on the dish page.",
+      "answer": "and remove Rad na from the food list"
+    }
   }
 }

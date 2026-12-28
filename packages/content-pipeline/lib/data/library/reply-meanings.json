@@ -529,11 +529,6 @@
     "wordMeanings": ["OK", "rest", "a lot", "a lot", "okay?"],
     "date": "2026-12-25"
   },
-  "2625d9fac001f7bb89f23c5823a858626832cbeddd10a2cf91869cf038d932c2": {
-    "thai": "ร้อยบาทครับ",
-    "wordMeanings": ["hundred", "baht"],
-    "date": "2026-12-25"
-  },
   "264667afb1d5a29a7c9b2b0ffd1e5c977bedf759c9df07e7912ecc1465387634": {
     "thai": "แก้วนี้น้ำแข็งน้อยครับ",
     "wordMeanings": ["glass", "this", "ice", "not much"],
@@ -832,11 +827,6 @@
   "36964b1dc33c246e17c85b21a17f15fec55a4cbbcc79c9392f1dbb4357c884d3": {
     "thai": "พัดลมหรือแอร์ครับ",
     "wordMeanings": ["fan", "or", "air conditioner"],
-    "date": "2026-12-25"
-  },
-  "36b74ea816e791e76e2c79c3c307af0084511899616e0abe1dd5f4379335ef35": {
-    "thai": "งั้นก็อายุมากกว่าเราครับ",
-    "wordMeanings": ["in that case", "then", "age", "much", "more than", "me"],
     "date": "2026-12-25"
   },
   "36f51b73d674d3757ebc4cdfd623a31206d62fa9bfda15b63eaa8bb2a0ae4d6b": {
@@ -1908,11 +1898,6 @@
     "thai": "เพิ่มห้าบาทนะครับ",
     "wordMeanings": ["add", "five", "baht", "okay?"],
     "date": "2026-12-27"
-  },
-  "80784fba47a5043c3a668dadedc2b8593cefd7468bb72ff79835e736df46772e": {
-    "thai": "สวัสดี เข้ามาเลยครับ",
-    "wordMeanings": ["hello", "enter", "come", "really"],
-    "date": "2026-12-25"
   },
   "808d446d9882e6192718d567d04c706758cb0c51da523cef0d30827e21defafb": {
     "thai": "สู้ต่อ",

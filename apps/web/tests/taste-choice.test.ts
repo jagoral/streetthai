@@ -24,8 +24,8 @@ test("spicy and not spicy take each other's place, and the other choice stays", 
 });
 
 test("the choices lead to the checked dishes, and two of them to those that have both", () => {
-  expect(suiting()).toHaveLength(31);
-  expect(suiting("not-spicy")).toHaveLength(17);
+  expect(suiting()).toHaveLength(30);
+  expect(suiting("not-spicy")).toHaveLength(16);
   expect(suiting("spicy")).toHaveLength(9);
   expect(suiting("not-fried")).toHaveLength(16);
   const both = suiting("not-spicy", "not-fried");

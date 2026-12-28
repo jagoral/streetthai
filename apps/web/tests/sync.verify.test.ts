@@ -33,7 +33,7 @@ interface WeightedEvent {
 
 type Event =
   | { readonly kind: "tap"; readonly tab: number; readonly id: string }
-  | { readonly kind: "step" | "crash"; readonly tab: number }
+  | { readonly kind: "step" | "crash" | "leave"; readonly tab: number }
   | { readonly kind: "storage" | "disk"; readonly isFull: boolean }
   | { readonly kind: "code"; readonly isMissing: boolean };
 
@@ -44,16 +44,22 @@ const tap = {
 };
 const step = { weight: 6, arbitrary: record({ kind: constant("step"), tab: tabs }) };
 const crash = { weight: 1, arbitrary: record({ kind: constant("crash"), tab: tabs }) };
+const leave = { weight: 1, arbitrary: record({ kind: constant("leave"), tab: tabs }) };
 const isFull = constantFrom(true, false);
 const fullStorage = { weight: 1, arbitrary: record({ kind: constant("storage"), isFull }) };
 const fullDisk = { weight: 1, arbitrary: record({ kind: constant("disk"), isFull }) };
+const mostlyFullDisk = {
+  weight: 3,
+  arbitrary: record({ kind: constant("disk"), isFull: constantFrom(true, true, true, false) }),
+};
 
 const code = {
   weight: 1,
   arbitrary: record({ kind: constant("code"), isMissing: isFull }),
 };
 
-const withCrashes = events([tap, step, crash, code]);
+const withCrashes = events([tap, step, crash, leave, code]);
+const withUntoldRefusals = events([tap, step, crash, leave, mostlyFullDisk, code], 30);
 const withoutNotes = events([tap, step, fullStorage]).map(inOneTab);
 const withRefusals = events([tap, step, crash, fullStorage, fullDisk, code]);
 
@@ -109,7 +115,7 @@ test("an answer of the account that comes after a sign-out in an old tab does no
   expect(questions).toBe(0);
 });
 
-test("whatever was shown is there after any close or crash, in its place, with two tabs", async () => {
+test("whatever was shown is there after any close, crash or page that is left, in its place, with two tabs", async () => {
   let crashes = 0;
   await assert(
     asyncProperty(withCrashes, async (all) => {
@@ -130,6 +136,30 @@ test("whatever was shown is there after any close or crash, in its place, with t
     { seed, numRuns, examples: [[lateWriteOfAnotherTab]] },
   );
   expect(crashes).toBeGreaterThan(numRuns / 2);
+}, 60_000);
+
+test("whatever was shown is there after a refusal that nobody was told of", async () => {
+  let refused = 0;
+  await assert(
+    asyncProperty(withUntoldRefusals, async (all) => {
+      await withDevice(async (db, device) => {
+        const { open, shown } = await play(device, all, { isTold: false });
+        refused += device.refusals;
+        for (const { tab } of open) tab.crash();
+        device.isCodeMissing = false;
+        device.isDiskFull = false;
+
+        const { tab } = new Learner(device);
+        await finish(tab);
+
+        expect(tab.store.read().phrases).toEqual(shown.phrases);
+        expect(db.memoryBank.phrases()).toEqual(shown.phrases);
+        expect([...device.local]).toEqual([]);
+      });
+    }),
+    { seed, numRuns: refusals },
+  );
+  expect(refused).toBeGreaterThan(refusals / 2);
 }, 60_000);
 
 test("a browser that refuses notes at any time changes nothing for somebody who stays", async () => {
@@ -173,8 +203,8 @@ test("a tap says that it is done only when the database holds it, whatever the d
   expect(answers).toBeGreaterThan(refusals);
 }, 60_000);
 
-function events(kinds: readonly WeightedEvent[]): Arbitrary<Event[]> {
-  return array(oneof(...kinds), { minLength: 4, maxLength: 40 });
+function events(kinds: readonly WeightedEvent[], minLength = 4): Arbitrary<Event[]> {
+  return array(oneof(...kinds), { minLength, maxLength: 40 });
 }
 
 function inOneTab(all: Event[]): Event[] {
@@ -196,8 +226,9 @@ async function withDevice(
 }
 
 /** Plays the events on a device with two tabs. */
-async function play(device: SavedDevice, all: readonly Event[]) {
-  const open: [Learner, Learner] = [new Learner(device), new Learner(device)];
+async function play(device: SavedDevice, all: readonly Event[], { isTold } = { isTold: true }) {
+  const start = () => new Learner(device, isTold);
+  const open: [Learner, Learner] = [start(), start()];
   const shown = new Shown();
   for (const next of all) {
     if (next.kind === "code") {
@@ -212,8 +243,8 @@ async function play(device: SavedDevice, all: readonly Event[]) {
       } else if (next.kind === "step") {
         await open[at].tab.step();
       } else {
-        open[at].tab.crash();
-        open[at] = new Learner(device);
+        open[at].tab[next.kind]();
+        open[at] = start();
       }
     }
   }
@@ -239,29 +270,32 @@ class Learner {
   /** The taps that the app called done although the database holds something else. */
   readonly untrue: string[] = [];
   readonly #device: SavedDevice;
+  readonly #isTold: boolean;
   readonly #removed = new Map<string, Phrase>();
 
-  constructor(device: SavedDevice) {
+  constructor(device: SavedDevice, isTold = true) {
     this.#device = device;
+    this.#isTold = isTold;
     this.tab = device.open();
     void this.tab.store.load();
   }
 
   tap(id: string, savedAt: string, shown: Shown): void {
     const { store } = this.tab;
+    const tell = this.#isTold ? this.tab.tell : undefined;
     const row = store.read().phrases.find((phrase) => phrase.id === id);
     const removed = this.#removed.get(id);
     if (row !== undefined) {
       this.#removed.set(id, row);
       shown.remove(id);
-      this.#follow(store.remove([row]), id, false);
+      this.#follow(store.remove([row], tell), id, false);
     } else if (removed === undefined) {
       shown.put({ id, savedAt });
-      this.#follow(store.save(id), id, true);
+      this.#follow(store.save(id, tell), id, true);
     } else {
       this.#removed.delete(id);
       shown.put(removed);
-      this.#follow(store.restore([removed]), id, true);
+      this.#follow(store.restore([removed], tell), id, true);
     }
   }
 

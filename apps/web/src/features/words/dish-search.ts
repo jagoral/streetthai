@@ -10,10 +10,10 @@ import { asksAboutFood, formsOf, no, smallWords, wordsOf } from "./matching.ts";
 export const dishKinds: readonly DishKind[] = [
   {
     said: ["noodle"],
-    slugs: ["boat-noodles", "tom-yum-noodles", "pad-thai", "pad-see-ew", "rad-na", "khao-soi"],
+    slugs: ["boat-noodles", "tom-yum-noodles", "pad-thai", "pad-see-ew", "khao-soi"],
   },
   { said: ["fried noodle", "stir fried noodle"], slugs: ["pad-thai", "pad-see-ew"] },
-  { said: ["wide noodle"], slugs: ["pad-see-ew", "rad-na"] },
+  { said: ["wide noodle"], slugs: ["pad-see-ew"] },
   { said: ["noodle soup", "noodles soup"], slugs: ["boat-noodles", "tom-yum-noodles", "khao-soi"] },
   {
     said: ["soup"],

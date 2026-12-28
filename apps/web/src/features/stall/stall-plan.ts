@@ -159,9 +159,11 @@ export function turnAt(plan: StallPlan, step: StallStep, story: StallStory): Sta
   /** The seller asks about the sugar right away, and after small talk they have nothing to ask. */
   const hasNoMoreQuestion = isChat || story.wish === "lessSweet";
   const afterPaying = hasNoMoreQuestion ? "thanks" : "reply";
-  const takesMoney: StallAnswer = hasNoMoreQuestion
-    ? { card: lines.allRight, after: "The seller gives you your drink." }
-    : { card: lines.thanksToo };
+  /** The seller says thank you only at the very end, because after it nobody expects one more question. */
+  const takesMoney: StallAnswer = {
+    card: lines.allRight,
+    ...(hasNoMoreQuestion && { after: "The seller gives you your drink." }),
+  };
   const price = priceOf(plan, story);
   switch (step) {
     case "order": {
@@ -318,7 +320,7 @@ export function turnAt(plan: StallPlan, step: StallStep, story: StallStory): Sta
     case "pay":
       return {
         goal: "How would you like to pay? You decide.",
-        choices: mixed(["askToPay", "payCash", "lessSweet"]),
+        choices: mixed(["askToPay", "payCash"]),
         ways: [
           {
             own: lines.askToPay,
@@ -416,6 +418,11 @@ function pricesToHear(
   return prices.filter((one) => three.includes(one));
 }
 
+/** Whether the Learner says the line without finding it first: "Thank you." is too short to look for once they know it. */
+export function isSaidAtOnce(plan: StallPlan, step: StallStep, turn: StallTurn): boolean {
+  return step === "thanks" && isTriedFromMemory(plan, turn);
+}
+
 export function inBaht({ baht }: Pick<StallPrice, "baht">): string {
   return `${baht} baht`;
 }
@@ -453,7 +460,7 @@ function replyTo(
           after: "You said that you take it with you.",
         },
         goal: "Do you want a bag? You decide.",
-        choices: mixed(["yes", "noBag", "lessSweet"]),
+        choices: mixed(["yes", "noBag", "notRight"]),
         ways: [
           takes,
           {
@@ -469,7 +476,7 @@ function replyTo(
         return {
           opens: { ...asksAbout(lines.wantsBag, "A bag"), after: "The seller forgot." },
           goal: "You do not want a bag. Say it again.",
-          choices: mixed(["yes", "noBag", "lessSweet"]),
+          choices: mixed(["yes", "noBag", "notRight"]),
           ways: [{ own: lines.noBag, answer: { card: lines.allRight }, next: "thanks" }],
         };
       return {
@@ -478,7 +485,7 @@ function replyTo(
           after: "No bag, as you said.",
         },
         goal: "Do you want a receipt? You decide.",
-        choices: mixed(["yes", "no", "lessSweet"]),
+        choices: mixed(["yes", "no", "notRight"]),
         ways: [
           takes,
           {

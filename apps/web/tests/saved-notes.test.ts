@@ -50,7 +50,7 @@ test("a save that the device refused says so, and does not come back at the next
   await withDevice("refused", async (device) => {
     device.isDiskFull = true;
     const tab = device.open();
-    const answer = tab.store.save("how-much").then(
+    const answer = tab.store.save("how-much", tab.tell).then(
       () => "saved",
       (error) => String(error),
     );
@@ -60,6 +60,67 @@ test("a save that the device refused says so, and does not come back at the next
     expect(ids(tab)).toEqual([]);
     device.isDiskFull = false;
     expect(await afterRestart(device)).toEqual([]);
+  });
+});
+
+/** Before each step at the database, and after the last one. */
+const moments = [0, 1, 2, 3, 4, 5, 6];
+
+test.each(moments)(
+  "a phrase saved on a page that is left after %i steps is there at the next start",
+  async (steps) => {
+    await withDevice(`left-${steps}`, async (device) => {
+      const tab = device.open();
+      void tab.store.save("how-much", tab.tell);
+      for (let step = 0; step < steps; step += 1) await tab.step();
+      tab.leave();
+      await finish(tab);
+
+      expect(await afterRestart(device)).toEqual(["how-much"]);
+      expect(device.local.size).toBe(0);
+    });
+  },
+);
+
+test.each(moments)(
+  "a phrase removed on a page that is left after %i steps is gone at the next start",
+  async (steps) => {
+    await withDevice(`left-removed-${steps}`, async (device) => {
+      const early = device.open();
+      void early.store.save("how-much");
+      await finish(early);
+      early.crash();
+      device.now += 1000;
+
+      const tab = device.open();
+      void tab.store.load();
+      await finish(tab);
+      void tab.store.remove(tab.store.read().phrases, tab.tell);
+      for (let step = 0; step < steps; step += 1) await tab.step();
+      tab.leave();
+      await finish(tab);
+
+      expect(await afterRestart(device)).toEqual([]);
+      expect(device.local.size).toBe(0);
+    });
+  },
+);
+
+test("a save that the device refused after the Learner had gone on stays noted, and the next start stores it", async () => {
+  await withDevice("refused-unseen", async (device) => {
+    device.isDiskFull = true;
+    const tab = device.open();
+    const saving = tab.store.save("how-much", async () => false);
+    await finish(tab);
+
+    expect(await saving).toBe(false);
+    expect(ids(tab)).toEqual(["how-much"]);
+    expect(device.local.size).toBe(1);
+    tab.crash();
+
+    device.isDiskFull = false;
+    expect(await afterRestart(device)).toEqual(["how-much"]);
+    expect(device.local.size).toBe(0);
   });
 });
 
@@ -107,14 +168,15 @@ test("no tap is called done when the device refused all of them", async () => {
   await withDevice("refused-chain", async (device) => {
     device.isDiskFull = true;
     const { store, ...tab } = device.open();
-    const saving = store.save("how-much");
+    const { tell } = tab;
+    const saving = store.save("how-much", tell);
     const phrases = store.read().phrases;
     const taps = [
       saving,
-      store.remove(phrases),
-      store.restore(phrases),
-      store.remove(phrases),
-      store.restore(phrases),
+      store.remove(phrases, tell),
+      store.restore(phrases, tell),
+      store.remove(phrases, tell),
+      store.restore(phrases, tell),
     ];
     const answers = Promise.all(taps.map((done) => done.catch(() => "refused")));
     await finish({ store, ...tab });
@@ -151,7 +213,7 @@ test("a removal that the device refused leaves the phrase that an earlier visit 
 
     const next = device.open();
     void next.store.load();
-    const answer = next.store.remove(next.store.read().phrases).catch(() => "refused");
+    const answer = next.store.remove(next.store.read().phrases, next.tell).catch(() => "refused");
     await finish(next);
     expect(await answer).toBe("refused");
     expect(ids(next)).toEqual(["how-much"]);
@@ -167,7 +229,7 @@ test("a save that one tab could not store is still stored by the other tab that 
     const [one, other] = [device.open(), device.open()];
     const saving = one.store.save("how-much");
     device.now += 1000;
-    const refused = other.store.save("how-much").catch(() => "refused");
+    const refused = other.store.save("how-much", other.tell).catch(() => "refused");
     device.isDiskFull = true;
     await finish(other);
     expect(await refused).toBe("refused");
