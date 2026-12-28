@@ -72,7 +72,7 @@ export function LeftProgressRow({ leftProgress, device, onSignIn }: LeftProgress
         text={
           hint === undefined
             ? `This account was signed out, and its progress is still on this ${device}. If it is your account, sign in to it.`
-            : `This progress is hidden on this ${device}, and the app shows it to nobody. If it is your account, sign in to it, and the progress comes back.`
+            : `This progress is hidden on this ${device}, and the app shows it to nobody. If it is your account, sign in to it, and the progress comes back. If the account was deleted, it does not.`
         }
         finalFocus={next}
       >

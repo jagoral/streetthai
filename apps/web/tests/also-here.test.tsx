@@ -43,12 +43,12 @@ async function open([width, height]: PageSize, here: Here = {}) {
 test("whoever is signed in reads whether the account has everything, also when an exchange ends meanwhile", async () => {
   const state = await open(phone, { isSignedIn: true, isAllSent: false });
   await expect
-    .element(row(`${learner.email} Signed in. Not everything is in your account yet.`))
+    .element(row(`${learner.email} Signed in. Not all of your progress is in your account yet.`))
     .toBeVisible();
   state.isAllSent = true;
   await expect
     .poll(() => row(/Signed in/).element().textContent, { timeout: 4_000 })
-    .toContain("Signed in. Everything is in your account.");
+    .toContain("Signed in. Your progress is in your account.");
   await expect.element(section).not.toBeInTheDocument();
 });
 
@@ -69,7 +69,7 @@ test.each([
     await expect.element(about).toBeVisible();
     await settle(about.element());
     expect(about.element().textContent).toContain(
-      `This progress is hidden on this ${device}, and the app shows it to nobody. If it is your account, sign in to it, and the progress comes back.`,
+      `This progress is hidden on this ${device}, and the app shows it to nobody. If it is your account, sign in to it, and the progress comes back. If the account was deleted, it does not.`,
     );
     expectNoHorizontalOverflow(about.element());
     expectTargets(about.element());

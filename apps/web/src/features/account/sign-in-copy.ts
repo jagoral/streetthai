@@ -26,7 +26,7 @@ export const accountCopy = {
     signOut:
       "After you sign out, the app starts empty. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again. If the app cannot send everything first, it tells you and keeps your progress here, hidden.",
     deletion:
-      "When we delete your account, you also lose your saved phrases, progress and Thailand Pass. A copy of your progress can stay on devices where you used the app. After the deletion, remove it in Settings there, under “Also on this phone”, or delete the website data of StreetThai in the browser. We answer within one month.",
+      "When we delete your account, you also lose your saved phrases, progress and Thailand Pass. A copy of your progress can stay on devices where you used the app. To remove it, sign out there and look under “Also on this phone” in Settings, or delete the website data of StreetThai in the browser. We answer within one month.",
   },
   device: {
     keeps,
@@ -35,7 +35,7 @@ export const accountCopy = {
     signOut:
       "After you sign out, the app starts empty. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again. If the app cannot send everything first, it tells you and keeps your progress here, hidden.",
     deletion:
-      "When we delete your account, you also lose your saved phrases, progress and Thailand Pass. A copy of your progress can stay on devices where you used the app. After the deletion, remove it in Settings there, under “Also on this device”, or delete the website data of StreetThai in the browser. We answer within one month.",
+      "When we delete your account, you also lose your saved phrases, progress and Thailand Pass. A copy of your progress can stay on devices where you used the app. To remove it, sign out there and look under “Also on this device” in Settings, or delete the website data of StreetThai in the browser. We answer within one month.",
   },
 } as const;
 
