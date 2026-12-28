@@ -1,5 +1,13 @@
 import { isConfirmed } from "@streetthai/progress";
-import { areaKey, keysOf, ownerKey, removedKey, toPartKey, type AreaStorage } from "../lib/area.ts";
+import {
+  areaKey,
+  keysOf,
+  ofOwner,
+  ownerKey,
+  removedKey,
+  toPartKey,
+  type AreaStorage,
+} from "../lib/area.ts";
 import { beforeLearning } from "../lib/area-owners.ts";
 import type { InTurn } from "../lib/in-turn.ts";
 import { inArea } from "./delete-old-areas.ts";
@@ -40,6 +48,11 @@ function areasToPart(all: AreaStorage): readonly string[] {
 async function part(options: PartOptions, prefix: string): Promise<void> {
   const all = options.openAll();
   const owner = all.getItem(prefix + ownerKey) ?? "";
+  if (all.getItem(prefix + toPartKey) === ofOwner) {
+    await inArea(options, prefix, (area) => area.note());
+    all.removeItem(prefix + toPartKey);
+    return;
+  }
   const { kept, now } = await inArea(options, prefix, (area) => area.look());
   if (kept === undefined || newSince(kept.entries, now.entries) === undefined) {
     all.removeItem(prefix + toPartKey);
@@ -48,18 +61,18 @@ async function part(options: PartOptions, prefix: string): Promise<void> {
   }
   const ofNobody = beginArea(options, owner);
   await fillArea(options, ofNobody, shareOfOthers(kept.entries, now.entries));
-  let ofOwner: string | undefined;
+  let ofTheOwner: string | undefined;
   if (!isConfirmed(kept)) {
-    ofOwner = beginArea(options, owner);
+    ofTheOwner = beginArea(options, owner);
     for (const name of beforeLearning) {
       const value = all.getItem(prefix + name);
-      if (value !== null) all.setItem(ofOwner + name, value);
+      if (value !== null) all.setItem(ofTheOwner + name, value);
     }
-    await fillArea(options, ofOwner, kept.entries);
+    await fillArea(options, ofTheOwner, kept.entries);
   }
   all.removeItem(prefix + toPartKey);
   for (const mark of [ownerKey, removedKey]) all.removeItem(ofNobody + mark);
-  if (ofOwner !== undefined) all.removeItem(ofOwner + removedKey);
+  if (ofTheOwner !== undefined) all.removeItem(ofTheOwner + removedKey);
   giveUp(all, prefix, now, owner);
   all.removeItem(prefix + ownerKey);
 }

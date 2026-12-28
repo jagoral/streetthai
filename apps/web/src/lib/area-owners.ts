@@ -1,5 +1,5 @@
 import type { LearnerSession, SessionStore } from "../billing/session-store.ts";
-import { sessionKey } from "../billing/session-store.ts";
+import { parseStoredSession, sessionKey } from "../billing/session-store.ts";
 import { politeWordKey, startedKey } from "../db/learner-voice-store.ts";
 import {
   areaKey,
@@ -9,6 +9,7 @@ import {
   isVouched,
   keysOf,
   nameIn,
+  ofOwner,
   offeredToKey,
   ownerKey,
   removedKey,
@@ -66,10 +67,16 @@ export async function enterArea(
     const found = stays ? current : own[0];
     const target = found ?? `area-${newName()}:`;
     if (target !== current) await refuseWhilePaying();
-    if (target !== current && owner !== null) all.setItem(current + toPartKey, "1");
+    const isAllKnown = isKnown(all, current);
+    if (target !== current && owner !== null)
+      all.setItem(current + toPartKey, isAllKnown ? ofOwner : "1");
+    const isStillTheirs =
+      target === current
+        ? isAllKnown && owner === learnerId
+        : all.getItem(target + toPartKey) === ofOwner;
     all.setItem(target + ownerKey, learnerId);
     all.removeItem(target + toPartKey);
-    if (found === undefined) vouch(storageBehind(all, target), verified.token);
+    if (found === undefined || isStillTheirs) vouch(storageBehind(all, target), verified.token);
     mustLoad = isLost || target !== area.prefix();
     if (!mustLoad) {
       session.write(verified);
@@ -196,6 +203,12 @@ export function isLearnedIn(all: AreaStorage, prefix: string): boolean {
 /** The keys of the area with this prefix, without those of the device. */
 export function keysIn(all: AreaStorage, prefix: string): readonly string[] {
   return keysOf(all).filter((key) => (prefix === "" ? isOfFirstArea(key) : key.startsWith(prefix)));
+}
+
+/** Whether somebody is signed in there, and everything in it is known to be theirs. */
+function isKnown(all: AreaStorage, prefix: string): boolean {
+  const signedIn = parseStoredSession(all.getItem(prefix + sessionKey));
+  return signedIn !== null && isVouched(storageBehind(all, prefix), signedIn.token);
 }
 
 function open(openAll: () => AreaStorage): AreaStorage | undefined {

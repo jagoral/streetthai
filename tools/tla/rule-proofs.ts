@@ -73,6 +73,14 @@ export const modelProofs: Readonly<Record<string, ModelProofs>> = {
         rule: "an answer counts only while the sign-in that asked lasts",
         breaks: "OnlyTheirOwnIsOffered",
       },
+      {
+        rule: "an area that was left after a session had ended is looked into",
+        breaks: "AllGetsHome",
+      },
+      {
+        rule: "what the owner had learned is noted when their session ends",
+        breaks: "OnlyTheirOwnIsOffered",
+      },
     ],
   },
 };

@@ -25,7 +25,7 @@ export interface OwnProgressOptions
     Pick<SharedBrowser, "area" | "openAll" | "newName">,
     Pick<AreaRecordOptions, "today" | "newId"> {
   readonly session: Pick<SessionStore, "read">;
-  readonly record: Pick<AreaRecord, "look">;
+  readonly record: Pick<AreaRecord, "look" | "note">;
   readonly inAreaTurn: InTurn;
   readonly inSavedTurn: InTurn;
   readonly openDatabase: (name: string) => Promise<OldDatabase>;
@@ -86,6 +86,7 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
         inAreaTurn(async () => {
           if (stillHere() === undefined) throw new RangeError("somebody else is signed in now");
           vouch(area.openStorage(), asked.token);
+          await record.note(() => stillHere() !== undefined).catch(() => undefined);
         }),
       no: () =>
         inAreaTurn(async () => {
