@@ -27,7 +27,7 @@ describe("the account screen", () => {
     await expect
       .element(
         page.getByText(
-          "Your pass is in your account. Your saved phrases and your progress go there when you have a signal. You find them on every phone and computer where you sign in.",
+          "If you have a Thailand Pass, it is in your account. Your saved phrases and your progress go there when you have a signal, and you find them wherever you sign in.",
         ),
       )
       .toBeVisible();

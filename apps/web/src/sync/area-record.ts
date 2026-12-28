@@ -18,7 +18,7 @@ import type { SettingStorage } from "../audio/click-sounds-setting.ts";
 import { createSavedNotes, type NoteStorage } from "../features/saved/saved-notes.ts";
 import { settle } from "../features/saved/saved-store.ts";
 import type { InTurn } from "../lib/in-turn.ts";
-import { readFacts, writeStores } from "./area-stores.ts";
+import { openedIn, readFacts, writeStores } from "./area-stores.ts";
 import { underTodaysIds } from "./todays-ids.ts";
 
 export interface AreaRecordOptions {
@@ -155,7 +155,7 @@ export function createAreaRecord(options: AreaRecordOptions): AreaRecord {
       await inTurn(async () => {
         const bank = await bankOf(memoryBank);
         const known = parseDeviceRecord(openStorage().getItem(recordKey));
-        const kept = known && underTodaysIds(known, today());
+        const kept = known && underTodaysIds(known, openedIn(openStorage()), today());
         const { record } = notedWith(bank, kept);
         looked = { kept, now: record };
       });

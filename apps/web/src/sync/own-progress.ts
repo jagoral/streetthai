@@ -19,6 +19,10 @@ import {
   vouch,
   type AreaStorage,
 } from "../lib/area.ts";
+import type { UnclaimedProgress } from "../features/account/claim-sheet.tsx";
+import { parseChoices } from "../features/conversation/choices.parse.ts";
+import { noChoices, type Choices } from "../features/conversation/conversation-places.ts";
+import { conversationKey } from "../features/conversation/conversation-store.ts";
 import { AnsweredElsewhereError } from "../features/account/answered-elsewhere.ts";
 import { beforeLearning, type SharedBrowser } from "../lib/area-owners.ts";
 import type { InTurn } from "../lib/in-turn.ts";
@@ -94,7 +98,9 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
       const signedIn = signedInHere();
       return signedIn?.token === asked.token ? signedIn : undefined;
     };
-    const found = newSince(kept?.entries, now.entries);
+    const found =
+      newSince(kept?.entries, now.entries) ??
+      (kept === undefined ? enteredBefore(area.openStorage()) : undefined);
     if (found === undefined) {
       if (stillHere() !== undefined) {
         vouch(area.openStorage(), asked.token);
@@ -134,9 +140,7 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
       const value = all.getItem(from + name);
       if (value !== null) all.setItem(to + name, value);
     }
-    if (kept === undefined) {
-      noteNo(all, from, signedIn.learnerId);
-    } else {
+    if (kept !== undefined) {
       await fillArea(options, to, kept.entries);
       const share = shareOfOthers(kept.entries, now.entries);
       if (share.size > 0) {
@@ -146,6 +150,8 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
       }
     }
     await options.copyPass(databaseBehind(to)).catch(() => undefined);
+    if (await options.isPaying()) throw new PaymentOpenError();
+    if (kept === undefined) noteNo(all, from, signedIn.learnerId);
     vouch(storageBehind(all, to), signedIn.token);
     all.setItem(to + sessionKey, JSON.stringify(signedIn));
     for (const mark of [ownerKey, removedKey])
@@ -164,7 +170,13 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
       const signedIn = signedInHere();
       if (signedIn === null || !isVouched(area.openStorage(), signedIn.token)) return end();
       await record
-        .note(() => signedInHere()?.token === signedIn.token, end)
+        .note(
+          () => signedInHere()?.token === signedIn.token,
+          () => {
+            area.openStorage().removeItem(onlyOwnerKey);
+            end();
+          },
+        )
         .catch((error: unknown) => {
           if (error instanceof AreaLeftError) return;
           leaveToOwner(area, session);
@@ -177,6 +189,25 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
       return isVouched(area.openStorage(), signedIn.token) || (await find()) === undefined;
     },
   };
+}
+
+/**
+ * A name, a country or a work that somebody entered before the first sign-in here. It never travels, but whoever signs in
+ * would see it as their own.
+ */
+function enteredBefore(storage: AreaStorage): UnclaimedProgress | undefined {
+  if (storage.getItem(guestsFirstKey) === null) return undefined;
+  const { name, country, ownCountry, occupation } = choicesIn(storage.getItem(conversationKey));
+  const isAnything = [name, country, ownCountry, occupation].some((one) => (one ?? "") !== "");
+  return isAnything ? { opened: 0, saved: 0, phrases: [], isOnlyAboutThem: true } : undefined;
+}
+
+function choicesIn(kept: string | null): Choices {
+  try {
+    return parseChoices(kept);
+  } catch {
+    return noChoices;
+  }
 }
 
 /** All of it is in new areas. The owner goes after this, so that a full storage never offers it to anybody. Something that was learned here meanwhile is still found: `isAllTaken`. */

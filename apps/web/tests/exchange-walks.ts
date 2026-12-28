@@ -1,7 +1,7 @@
 import type { DeviceAnswer, ProgressRequest } from "@streetthai/progress";
 import { array, assert, asyncProperty, constantFrom, record } from "fast-check";
 import { expect } from "vitest";
-import { createSessionStore } from "../src/billing/session-store.ts";
+import { createSessionStore, endSession } from "../src/billing/session-store.ts";
 import { politeWordKey } from "../src/db/learner-voice-store.ts";
 import { createArea, ownerKey } from "../src/lib/area.ts";
 import type { AreaLocks } from "../src/sync/area-hold.ts";
@@ -90,7 +90,8 @@ export function tabOf(device: Device, locks: AreaLocks, ask: AskAccount) {
   const news: string[] = [];
   const exchange = createExchange({
     isAllTheirs: async () => true,
-    noteLast: async (end) => void (await device.area.note(undefined, end)),
+    endSession: (token) =>
+      endSession(session, token, async (end) => void (await device.area.note(undefined, end))),
     area,
     session,
     record: device.area,

@@ -48,6 +48,11 @@ export function readFacts(
   ];
 }
 
+/** The ids in the list of the opened phrases, as they stand there: also those that a release has renamed since. */
+export function openedIn(storage: Pick<SettingStorage, "getItem">): ReadonlySet<string> {
+  return new Set(parsePlaces(storage.getItem(placesKey))?.recent);
+}
+
 /**
  * Writes what the record knows into the stores. Call it right after the facts were read and noted, without a
  * pause, so that no tap comes in between, and before the record itself is written: after a crash in between, the

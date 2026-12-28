@@ -97,16 +97,24 @@ export type NoteLast = (end: () => void) => Promise<void>;
  * Ends a session that the server no longer knows. All requests that hear of it come here, because `noteLast` must note
  * what its owner has learned: later, nobody could tell that from what the next person learns. Where the browser refuses
  * every note, the session stays, and the next request that hears of it tries again. One that began meanwhile stays too.
+ * `mark` is called with the session in the same moment, before it goes.
  */
 export async function endSession(
   session: Pick<SessionStore, "read" | "write">,
   token: string,
   noteLast: NoteLast = async (end) => end(),
+  mark: (ended: LearnerSession) => void = () => {},
 ): Promise<void> {
-  const lasts = () => session.read()?.token === token;
-  if (!lasts()) return;
+  const lasting = () => {
+    const now = session.read();
+    return now?.token === token ? now : undefined;
+  };
+  if (lasting() === undefined) return;
   await noteLast(() => {
-    if (lasts()) session.write(null);
+    const ended = lasting();
+    if (ended === undefined) return;
+    mark(ended);
+    session.write(null);
   }).catch(() => undefined);
 }
 

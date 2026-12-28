@@ -6,6 +6,7 @@ import {
 } from "@streetthai/entitlements/client";
 import * as z from "zod/mini";
 import type { SharedBrowser } from "../lib/area-owners.ts";
+import { isSessionUnknown } from "./session-unknown.ts";
 import { endSession, type LearnerSession, type SessionStore } from "./session-store.ts";
 
 /**
@@ -156,8 +157,9 @@ export function createHttpBillingApiClient({
         method: "GET",
         headers: { authorization: `Bearer ${current.token}` },
       });
-      if (response.status === 401) {
-        await endSession(session, current.token, sharedBrowser?.noteLast);
+      if (await isSessionUnknown(response)) {
+        if (sharedBrowser?.endSession === undefined) await endSession(session, current.token);
+        else await sharedBrowser.endSession(current.token);
       }
       await assertOk(response, "Could not refresh your access.");
       return entitlementSnapshotSchema.parse(await response.json());

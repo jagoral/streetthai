@@ -95,7 +95,7 @@ export function getRouter() {
       ? {
           ...browser,
           sendLast: async () => progressSync?.sendLast(),
-          noteLast: async (end: () => void) => progressSync?.noteLast(end),
+          endSession: async (token: string) => progressSync?.endSession(token),
         }
       : browser;
   const billingApi = createHttpBillingApiClient({
@@ -109,6 +109,7 @@ export function getRouter() {
     const keepToOwner = () => {
       endForeignSession(area, session);
       hold();
+      void progressSync?.followEnd().catch(() => undefined);
     };
     keepToOwner();
     stayInArea = followArea(window, area, openDeviceStorage, loadAnew, keepToOwner);
@@ -235,6 +236,7 @@ export function getRouter() {
       (id) => context.content.phrases.find((phrase) => phrase.id === id)?.meaning,
     );
     router.update({ context: { ...router.options.context, progressSync } });
+    void progressSync.followEnd().catch(() => undefined);
   }
   if (typeof window !== "undefined") {
     focusNewTitles(router);

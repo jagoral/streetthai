@@ -37,7 +37,7 @@ test.each([
     session,
     fetch: async () => {
       createSessionStore(storage).write(signedInWith(kept));
-      return Response.json({}, { status: 401 });
+      return Response.json({ error: { code: "unauthorized", message: "" } }, { status: 401 });
     },
   });
 

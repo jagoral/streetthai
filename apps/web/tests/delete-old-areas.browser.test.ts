@@ -337,6 +337,7 @@ test.each([
     { ...browser, loadAnew: (address) => void loads.push(address) },
     session,
     record,
+    () => Promise.reject(new Error("nothing is hidden")),
   );
   expect(showsLeftProgress(browser, session)).toBe(false);
   session.write(null);

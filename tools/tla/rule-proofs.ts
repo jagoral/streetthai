@@ -97,6 +97,10 @@ export const modelProofs: Readonly<Record<string, ModelProofs>> = {
         breaks: "OnlyTheirOwnIsOffered",
         bounds: { OLD_RELEASE: 1, MAX_LOST_KEYS: 0, MAX_CRASHES: 0 },
       },
+      {
+        rule: "what an account has learned is hidden once its session has ended",
+        breaks: "HiddenWithoutSignIn",
+      },
     ],
   },
 };

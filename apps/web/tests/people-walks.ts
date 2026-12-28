@@ -15,6 +15,7 @@ import { createPlaceStore, placesKey } from "../src/features/topics/places.ts";
 import {
   areaKey,
   createArea,
+  endedKey,
   endForeignSession,
   guestsFirstKey,
   isVouched,
@@ -25,6 +26,7 @@ import {
   storageBehind,
 } from "../src/lib/area.ts";
 import { enterArea, leaveArea, type SharedBrowser } from "../src/lib/area-owners.ts";
+import { endAndHide, endedAreas, followEnd, startEmpty } from "../src/lib/ended-area.ts";
 import { recordKey } from "../src/sync/area-record.ts";
 import { createSync } from "../src/sync/create-sync.ts";
 import type { OldDatabase } from "../src/sync/delete-old-areas.ts";
@@ -59,6 +61,9 @@ class Household {
    * question is about everything that is new in an area together.
    */
   readonly #knownOf = new Map<string, Person>();
+  /** A tab from before the areas ends a session without a word, so the phrases of the owner stay in sight. */
+  #isLeftInSight = false;
+  #mustLoad = false;
   readonly faults: string[] = [];
   readonly #tokens = new Map<string, Person>();
   readonly #locks = fakeLocks();
@@ -84,7 +89,9 @@ class Household {
       openAll: () => this.all,
       inTurn,
       newName: () => `walk-${(this.#names += 1)}`,
-      loadAnew: () => {},
+      loadAnew: () => {
+        this.#mustLoad = true;
+      },
     };
     const places = createPlaceStore(area.openStorage);
     const missed = createMissedStore(area.openStorage);
@@ -117,7 +124,10 @@ class Household {
       fetch: async (_, init) =>
         this.#answer(new Headers(init?.headers).get("authorization") ?? "", ""),
       session,
-      sharedBrowser: { ...browser, noteLast: sync.noteLast },
+      sharedBrowser: {
+        ...browser,
+        endSession: (token) => endAndHide(browser, session, token, sync.noteLast),
+      },
     });
     return { area, session, browser, places, missed, sync, billing };
   }
@@ -125,7 +135,7 @@ class Household {
   #answer(authorization: string, body: string): Response {
     if (!this.hasSignal) throw new TypeError("offline");
     const person = this.#tokens.get(authorization.replace("Bearer ", ""));
-    if (person === undefined) return new Response(null, { status: 401 });
+    if (person === undefined) return sessionUnknown();
     const answer = this.servers[person].answer(JSON.parse(body), today);
     const { version, entries, others, refused, isFull } = answer;
     return Response.json({
@@ -137,10 +147,19 @@ class Household {
     });
   }
 
-  /** A start of the app, with everything that it does by itself. */
+  /** A start of the app, with everything that it does by itself. It can lead to another one, as after a session has ended. */
   async start(): Promise<void> {
-    this.tab = this.#load();
-    await this.tab.sync.start();
+    do {
+      this.#mustLoad = false;
+      this.tab = this.#load();
+      await followEnd(this.tab.browser, this.tab.session);
+      await this.tab.sync.start();
+    } while (this.#mustLoad);
+  }
+
+  /** A tab that finds that its area is hidden loads anew by itself. */
+  async loadWhenAsked(): Promise<void> {
+    if (this.#mustLoad) await this.start();
   }
 
   #newSession(person: Person): LearnerSession {
@@ -189,6 +208,7 @@ class Household {
     "sign in in the old tab": async (actor) => {
       if (actor === "guest" || this.local.has(sessionKey) || !this.hasSignal) return;
       this.local.set(sessionKey, JSON.stringify(this.#newSession(actor)));
+      this.#isLeftInSight = true;
     },
     "sign out": async () => {
       const { browser, session, sync } = this.tab;
@@ -204,6 +224,7 @@ class Household {
       const ids = new Set([...noted].flatMap((entry) => ("id" in entry ? entry.id : [])));
       for (const id of this.#idsIn("")) if (!ids.has(id)) this.#knownOf.delete(id);
       this.local.delete(sessionKey);
+      this.#isLeftInSight = true;
     },
     "the session ends": async () => {
       const token = this.tab.session.read()?.token;
@@ -224,13 +245,16 @@ class Household {
     "start empty": async () => {
       if (this.tab.session.read() !== null) return;
       await this.tab.sync.left.leave();
+      startEmpty(this.all);
       await this.start();
     },
     remove: async () => {
-      const before = this.#idsIn(this.all.getItem(areaKey) ?? "");
-      const pointer = this.all.getItem(areaKey);
+      const areas = [this.all.getItem(areaKey) ?? "", ...endedAreas(this.all)];
+      const before = areas.map((prefix) => [prefix, this.#idsIn(prefix)] as const);
       await this.tab.sync.left.remove();
-      if (this.all.getItem(areaKey) !== pointer) for (const id of before) this.givenUp.add(id);
+      for (const [prefix, ids] of before)
+        if (this.all.getItem(prefix + removedKey) !== null)
+          for (const id of ids) this.givenUp.add(id);
       await this.start();
     },
     answer: async () => {
@@ -310,12 +334,23 @@ class Household {
     if (ids.length > 0) this.faults.push(`${what}: ${ids.join()}`);
   }
 
+  /** What must be true once the app has started again and nothing is on its way. */
+  async checkAtRest(): Promise<void> {
+    for (let turn = 0; turn < 3; turn += 1) {
+      await new Promise((resolve) => setImmediate(resolve));
+      await this.start();
+    }
+    this.check();
+    this.#checkNobodySees(true);
+  }
+
   /** What must be true after every step. */
   check(): void {
     for (const person of people) {
       const foreign = this.#heldBy(person).filter((id) => this.author.get(id) !== person);
       this.#blame(`${person} has what somebody else learned`, foreign);
     }
+    this.#checkNobodySees();
     const prefixes = new Set(
       [...this.local.keys()].flatMap((key) =>
         [placesKey, missedKey].flatMap((end) =>
@@ -331,6 +366,19 @@ class Household {
       for (const id of this.#idsIn(prefix)) if (this.#isInReach(prefix, id)) kept.add(id);
     const lost = [...this.author.keys()].filter((id) => !kept.has(id));
     this.#blame("lost", lost);
+  }
+
+  /**
+   * Whoever opens the app without a sign-in sees nothing that is known to be of an account. An area with the mark of an end
+   * is hidden a moment later, and at the latest by the next start.
+   */
+  #checkNobodySees(isAfterStart = false): void {
+    const current = this.all.getItem(areaKey) ?? "";
+    const isSignedIn = this.all.getItem(current + sessionKey) !== null;
+    if (isSignedIn || (current === "" && this.#isLeftInSight)) return;
+    if (!isAfterStart && this.all.getItem(current + endedKey) !== null) return;
+    const seen = this.#idsIn(current).filter((id) => this.#knownOf.has(id));
+    this.#blame("in sight without a sign-in", seen);
   }
 
   /** Whether nothing says what the owner had learned: they are from an old tab, or something could not be noted. */
@@ -358,6 +406,13 @@ class Household {
     return people.every((person) => this.#heldBy(person).length > 0);
   }
 }
+
+/** What our server says about a session that it does not know. */
+const sessionUnknown = () =>
+  Response.json(
+    { error: { code: "unauthorized", message: "Sign in to continue." } },
+    { status: 401 },
+  );
 
 function missedIn(entry: HeldEntry): string | undefined {
   if (entry.kind !== "choice" || entry.value !== "yes") return undefined;
@@ -394,10 +449,13 @@ export async function playInOneBrowser(steps: readonly HouseholdStep[]) {
   await household.start();
   for (const { what, actor, isHurried } of steps) {
     await household.steps[what]?.(actor);
+    await household.loadWhenAsked();
     if (isHurried !== true) await new Promise((resolve) => setImmediate(resolve));
     household.check();
     expect(household.faults.join("; "), `after ${what}`).toBe("");
   }
+  await household.checkAtRest();
+  expect(household.faults.join("; "), "at rest").toBe("");
   return { questions: household.asked, bothServed: household.sentToBoth };
 }
 

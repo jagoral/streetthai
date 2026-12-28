@@ -102,7 +102,8 @@ export function browserToLeave({
  * Signs out at once, and tells the server without waiting for it. In a shared browser it first sends what the account
  * does not have, for a few seconds at most, and the next person starts empty: the app loads anew in another area. Then
  * it answers `true`. While a payment is open in any tab it rejects with a `PaymentOpenError` and changes nothing,
- * because that tab could no longer see whether the payment went through. The browser ends this when the tab is closed
+ * because that tab could no longer see whether the payment went through. It also rejects when the browser refuses to write,
+ * because the next person would then see the progress. The browser ends this when the tab is closed
  * or gone.
  */
 export async function signOut(
@@ -116,9 +117,7 @@ export async function signOut(
   const signedIn = session.read();
   if (sharedBrowser !== undefined && signedIn !== null) {
     await runBestEffort(() => sharedBrowser.sendLast?.());
-    await leaveArea(sharedBrowser, signedIn).catch((error: unknown) => {
-      if (error instanceof PaymentOpenError) throw error;
-    });
+    await leaveArea(sharedBrowser, signedIn);
     void runBestEffort(() => billingApi.signOut());
     sharedBrowser.loadAnew("/");
     return true;
@@ -149,13 +148,15 @@ export function useSignOut(billingApi: BillingApiClient, db: StreetThaiDb, clock
         .then((isLoadingAnew) => {
           if (!isLoadingAnew) setLeaving(false);
         })
-        .catch(() => {
-          setProblem(paymentIsOpen);
+        .catch((error: unknown) => {
+          setProblem(error instanceof PaymentOpenError ? paymentIsOpen : stillSignedIn);
           setLeaving(false);
         });
     },
   };
 }
+
+const stillSignedIn = "Signing out did not work, so you are still signed in. Please try again.";
 
 const paymentIsOpen =
   "A payment is open in another tab. Finish it or close it first, and then sign out here.";

@@ -1,4 +1,4 @@
-import type { LearnerSession, NoteLast, SessionStore } from "../billing/session-store.ts";
+import type { LearnerSession, SessionStore } from "../billing/session-store.ts";
 import { parseStoredSession, sessionKey } from "../billing/session-store.ts";
 import { politeWordKey, startedKey } from "../db/learner-voice-store.ts";
 import {
@@ -20,6 +20,7 @@ import {
   type Area,
   type AreaStorage,
 } from "./area.ts";
+import { forgetEnd } from "./ended-area.ts";
 import type { InTurn } from "./in-turn.ts";
 import { isPaying, PaymentOpenError } from "./payment-hold.ts";
 
@@ -39,9 +40,10 @@ export interface SharedBrowser {
    */
   readonly sendLast?: (() => Promise<void>) | undefined;
   /**
-   * Notes what the owner has learned here, and ends their session in the same moment, after a few seconds at most.
+   * Ends the session with this token after the server has said that it does not know it. Without it the progress of its
+   * owner stays in sight.
    */
-  readonly noteLast?: NoteLast | undefined;
+  readonly endSession?: ((token: string) => Promise<void>) | undefined;
 }
 
 /**
@@ -82,6 +84,7 @@ export async function enterArea(
     if (target === current && owner === null) all.setItem(target + guestsFirstKey, "1");
     all.setItem(target + ownerKey, learnerId);
     all.removeItem(target + toPartKey);
+    forgetEnd(all, target);
     if (found === undefined || isStillTheirs) vouch(storageBehind(all, target), verified.token);
     mustLoad = isLost || target !== area.prefix();
     if (!mustLoad) {

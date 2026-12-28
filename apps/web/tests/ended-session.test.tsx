@@ -1,6 +1,6 @@
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, test } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { EndedSession } from "../src/features/account/ended-session.tsx";
 import {
   clearTestDatabases,
@@ -37,7 +37,11 @@ afterEach(async () => {
 });
 
 /** The app after the session has ended. `calls` says what the question asked it to do. */
-async function open([width, height]: PageSize = phone, leave?: () => Promise<void>) {
+async function open(
+  [width, height]: PageSize = phone,
+  leave?: () => Promise<void>,
+  account?: string,
+) {
   await page.viewport(width, height);
   const calls: string[] = [];
   const { api } = new FakeBillingServer(null);
@@ -54,6 +58,8 @@ async function open([width, height]: PageSize = phone, leave?: () => Promise<voi
   root.render(
     <EndedSession
       left={{
+        hidden: () => account,
+        startEmpty: () => void calls.push("start empty"),
         isToAsk: () => !calls.includes("asked"),
         noteAsked: () => void calls.push("asked"),
         leave: leave ?? (async () => void calls.push("leave")),
@@ -103,7 +109,7 @@ test("a no leaves the account, and one that failed says so and can be repeated",
     if (tries === 1) throw new Error("the disk is full");
   });
   await button("No, start with an empty app").click();
-  await expect.element(question.getByText("Nothing was changed. Please try again.")).toBeVisible();
+  await expect.element(question.getByText("That did not work. Please try again.")).toBeVisible();
   await button("No, start with an empty app").click();
   await expect.element(question.getByRole("alert")).not.toBeInTheDocument();
   expect(tries).toBe(2);
@@ -129,4 +135,35 @@ test("a no while a payment is open in another tab says what to do first", async 
     .toHaveTextContent(
       "A payment is open in another tab. Finish it or close it first, and then answer here.",
     );
+});
+
+const account = "t…@example.com";
+
+test.each([
+  ["a phone", phone, "phone"],
+  ["a narrow phone", [320, 640], "phone"],
+  ["a laptop", [1280, 800], "device"],
+] as const)(
+  "on %s hidden phrases are said to be safe, with two answers and no way around them",
+  async (_, size, device) => {
+    const { calls } = await open(size, undefined, account);
+    expect(question.element().textContent).toContain(
+      `${account} is signed out on this ${device}. The phrases of this account are safe. They are hidden now, and they come back when you sign in again.`,
+    );
+    await expect.element(button("Close")).not.toBeInTheDocument();
+    await expect.element(button("Go on without signing in")).not.toBeInTheDocument();
+    await userEvent.keyboard("{Escape}");
+    await expect.element(question).toBeVisible();
+    expectNoHorizontalOverflow(question.element());
+    expectTargets(question.element());
+    expectReadable(question.element());
+    await button("No, start with an empty app").click();
+    await expect.element(question).not.toBeInTheDocument();
+    expect(calls).toEqual(["start empty"]);
+  },
+);
+
+test("a very long address fits", async () => {
+  await open([320, 640], undefined, `t…@${"very-long-name-of-a-company".repeat(4)}.example`);
+  expectNoHorizontalOverflow(question.element());
 });

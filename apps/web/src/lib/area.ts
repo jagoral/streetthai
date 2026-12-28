@@ -60,6 +60,15 @@ export const guestsFirstKey = "streetthai.guests-first.v1";
  */
 export const onlyOwnerKey = "streetthai.only-owner.v1";
 
+/**
+ * Stands in an area whose session the server has ended, with a hint of the address of its owner. Nobody sees the area until
+ * they sign in again, and it is deleted only when somebody removes it in Settings: `ended-area.ts`.
+ */
+export const endedKey = "streetthai.ended.v1";
+
+/** Stands beside `endedKey` and holds the empty area in which the app asks whose account it was, until there is an answer. */
+export const asksInKey = "streetthai.asks-in.v1";
+
 /** Notes that, when everything here is known to be of whoever is signed in. */
 export function leaveToOwner(area: Area, session: Pick<SessionStore, "read">): void {
   const signedIn = session.read();

@@ -58,7 +58,7 @@ test("Settings opens on the account, and signed out that is where the email goes
   await expect
     .element(
       page.getByText(
-        "An account keeps your Thailand Pass, your saved phrases and your progress. You find them on every phone and computer where you sign in. What was learned on this device before is added only if you say that it is yours.",
+        "An account keeps your Thailand Pass, your saved phrases and your progress. You find them on every phone and computer where you sign in. What was learned on this device without an account is added only if you say that it is yours.",
       ),
     )
     .toBeVisible();
@@ -176,7 +176,7 @@ test("signing out stays on the page, which then asks for the email", async () =>
   await expect
     .element(
       page.getByText(
-        "Your pass is in your account. Your saved phrases and your progress go there when you have a signal. You find them on every phone and computer where you sign in.",
+        "If you have a Thailand Pass, it is in your account. Your saved phrases and your progress go there when you have a signal, and you find them wherever you sign in.",
       ),
     )
     .toBeVisible();

@@ -229,8 +229,13 @@ export class Device {
   }
 
   async #enterCode(email: string): Promise<void> {
+    if (this.#isPhone) await this.page.getByRole("button", { name: /^Sign in/ }).click();
+    await this.enterCodeHere(email);
+  }
+
+  /** Fills in the sign-in that is open. */
+  async enterCodeHere(email: string): Promise<void> {
     const { page } = this;
-    if (this.#isPhone) await page.getByRole("button", { name: /^Sign in/ }).click();
     await page.getByRole("textbox", { name: "Email" }).fill(email);
     await page.getByRole("button", { name: "Send 6-digit code" }).click();
     const code = page.locator('input[autocomplete="one-time-code"]');
@@ -238,6 +243,27 @@ export class Device {
     const response = await page.request.get("/test/code", { params: { email } });
     await code.fill(await response.text());
     await expect.poll(() => page.evaluate(readEmail).catch(() => "")).toBe(email);
+  }
+
+  /** Lets something on the way answer instead of the API from now on, in all tabs. */
+  async askApi(answer: (route: Route) => Promise<void>): Promise<void> {
+    await this.#context.unroute(apiPaths);
+    await this.#context.route(apiPaths, answer);
+  }
+
+  /** What 90 days without a visit do on the server. The device hears of it at its next request. */
+  async endSessionsOf(email: string): Promise<void> {
+    await this.page.request.get("/test/end-sessions", { params: { email } });
+  }
+
+  /** The question after a session has ended. */
+  get endedQuestion(): Locator {
+    return this.page.getByRole("dialog", { name: "Is this your account?" });
+  }
+
+  /** The phrases that count as opened in the area that is the current one now. */
+  opened(): Promise<readonly string[]> {
+    return this.page.evaluate(readOpened);
   }
 
   /** Signs out. The app then starts empty, at the landing page. */
@@ -264,6 +290,7 @@ export class Device {
   }
 }
 
+const apiPaths = "**/api/v1/**";
 const progressPath = "/api/v1/learner/progress";
 const isExchange = (response: Response) => response.url().endsWith(progressPath);
 

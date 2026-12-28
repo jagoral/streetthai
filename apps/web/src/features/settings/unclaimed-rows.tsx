@@ -51,11 +51,11 @@ interface UnclaimedRowProps {
 function UnclaimedRow({ question, loadAnew, meaningOf, device, className }: UnclaimedRowProps) {
   const row = useRef<HTMLButtonElement>(null);
   const [isOpen, setOpen] = useState(false);
-  const { opened, saved } = question.found;
-  const counts = [
-    ...(opened > 0 ? [`${opened} opened`] : []),
-    ...(saved > 0 ? [`${saved} saved`] : []),
-  ].join(" and ");
+  const count = question.found.phrases.length;
+  const [what, detail] =
+    count === 0
+      ? ["progress", "Not in an account yet"]
+      : ["phrases", `${count} ${count === 1 ? "phrase is" : "phrases are"} not in an account yet`];
   return (
     <>
       <button
@@ -64,12 +64,7 @@ function UnclaimedRow({ question, loadAnew, meaningOf, device, className }: Uncl
         onClick={() => setOpen(true)}
         className={cn(settingsRowClassName, className)}
       >
-        <SettingsRowContent
-          title="Phrases without an account"
-          detail={
-            counts === "" ? `Other progress on this ${device}` : `${counts} on this ${device}`
-          }
-        />
+        <SettingsRowContent title={`Add ${what} from this ${device}`} detail={detail} />
       </button>
       <ClaimDialog
         question={question}

@@ -4,16 +4,27 @@ import { noteFacts, type DeviceRecord, type HeldEntry } from "@streetthai/progre
 /**
  * The record as the app would have noted it if all phrases had had their ids of today. Without it, each phrase of the owner
  * that a release has renamed would look like something new that somebody else learned. The saved phrases keep their ids.
+ * `listed` are the ids in the list of the phone, as they stand there.
  */
-export function underTodaysIds(record: DeviceRecord, today: string): DeviceRecord {
+export function underTodaysIds(
+  record: DeviceRecord,
+  listed: ReadonlySet<string>,
+  today: string,
+): DeviceRecord {
   const entries = new Map<string, HeldEntry>();
+  const inPlace = new Set<string>();
   let isRenamed = false;
   for (const entry of record.entries.values()) {
     const next = renamed(entry);
     if (next !== entry) isRenamed = true;
     const name = "id" in next ? `${next.kind}:${next.id}` : next.kind;
     const other = entries.get(name);
-    entries.set(name, other === undefined ? next : joined(record, name, other, next, today));
+    const isListed = "id" in entry && listed.has(entry.id);
+    if (other === undefined) entries.set(name, next);
+    else if (isListed === inPlace.has(name) || next.kind !== "phrase")
+      entries.set(name, joined(record, name, other, next, today));
+    else entries.set(name, withMarks(isListed ? next : other, isListed ? other : next));
+    if (isListed) inPlace.add(name);
   }
   return isRenamed ? { ...record, entries } : record;
 }
@@ -35,7 +46,10 @@ function choiceOfToday(id: string): string {
   return phrase === undefined ? id : [what, currentPhraseId(phrase), ...meaning].join(":");
 }
 
-/** The list of the phone keeps the first place of two phrases that became one, so the earlier opening counts here too. */
+/**
+ * The list of the phone keeps the first place of two phrases that became one, so the earlier opening counts here too. When
+ * only one of the two ids still stands there, because the phrase was opened again since, the opening of that one counts.
+ */
 function joined(
   record: DeviceRecord,
   name: string,
@@ -45,15 +59,20 @@ function joined(
 ): HeldEntry {
   if (one.kind === "phrase" && other.kind === "phrase") {
     const first = one.turn <= other.turn ? one : other;
-    return {
-      ...first,
-      isHeard: one.isHeard || other.isHeard,
-      isBuilt: one.isBuilt || other.isBuilt,
-      isStarted: one.isStarted || other.isStarted,
-    };
+    return withMarks(first, first === one ? other : one);
   }
   if (one.kind === "choice" || other.kind === "choice")
     return one.kind === "choice" && one.value === "yes" ? one : other;
   const known = { ...record, entries: new Map([[name, one]]) };
   return noteFacts(known, [other], today).entries.get(name) ?? other;
+}
+
+function withMarks(first: HeldEntry, other: HeldEntry): HeldEntry {
+  if (first.kind !== "phrase" || other.kind !== "phrase") return first;
+  return {
+    ...first,
+    isHeard: first.isHeard || other.isHeard,
+    isBuilt: first.isBuilt || other.isBuilt,
+    isStarted: first.isStarted || other.isStarted,
+  };
 }

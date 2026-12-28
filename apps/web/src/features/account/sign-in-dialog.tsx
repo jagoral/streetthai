@@ -13,7 +13,7 @@ import {
   SignInMessage,
   signInButtonClassName,
 } from "./sign-in-parts.tsx";
-import type { SignIn } from "./use-sign-in.ts";
+import { codeLength, type SignIn } from "./use-sign-in.ts";
 
 export interface SignInDialogProps {
   readonly open: boolean;
@@ -200,7 +200,12 @@ function CodeStep({ signIn }: CodeStepProps) {
         </label>
         <CodeField id={codeId} errorId={errorId} signIn={signIn} />
         <SignInMessage id={errorId} signIn={signIn} />
-        <button type="submit" disabled={busy} aria-busy={busy} className={signInButtonClassName}>
+        <button
+          type="submit"
+          disabled={busy || signIn.code.length < codeLength}
+          aria-busy={busy}
+          className={signInButtonClassName}
+        >
           {busy ? "Signing in..." : "Continue"}
         </button>
         <button

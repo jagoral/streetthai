@@ -17,7 +17,8 @@ useSettingsPage("streetthai-unclaimed-rows");
 
 const phone: PageSize = [390, 844];
 const meaningOf = (id: string) => ({ hello: "Hello", bye: "Goodbye" })[id];
-const rows = page.getByRole("button", { name: /^Phrases without an account/ });
+const ids = ["hello", "bye", ...Array.from({ length: 10 }, (_, index) => `phrase-${index}`)];
+const rows = page.getByRole("button", { name: /^Add (?:phrases|progress) from this/ });
 const question = page.getByRole("dialog", { name: "Are these phrases yours?" });
 
 async function openSettings([width, height]: PageSize, counts: readonly (readonly number[])[]) {
@@ -25,7 +26,7 @@ async function openSettings([width, height]: PageSize, counts: readonly (readonl
   const calls: string[] = [];
   const say = (what: string) => async () => void calls.push(what);
   const all: readonly UnclaimedQuestion[] = counts.map(([opened = 0, saved = 0]) => ({
-    found: { opened, saved, phrases: ["hello", "bye"] },
+    found: { opened, saved, phrases: ids.slice(0, Math.max(opened, saved)) },
     yes: say("yes"),
     no: say("no"),
   }));
@@ -46,7 +47,7 @@ test.each([
 ] as const)("on %s the row says what is there and opens the question", async (_, size, device) => {
   await openSettings(size, [[12, 3]]);
   await expect
-    .element(row(`Phrases without an account 12 opened and 3 saved on this ${device}`))
+    .element(row(`Add phrases from this ${device} 12 phrases are not in an account yet`))
     .toBeVisible();
   expectNoHorizontalOverflow(rows.element());
   await rows.click();
@@ -108,8 +109,12 @@ test("each progress has its row, and without any there is none", async () => {
     [2, 0],
     [0, 4],
   ]);
-  await expect.element(row("Phrases without an account 2 opened on this phone")).toBeVisible();
-  await expect.element(row("Phrases without an account 4 saved on this phone")).toBeVisible();
+  await expect
+    .element(row("Add phrases from this phone 2 phrases are not in an account yet"))
+    .toBeVisible();
+  await expect
+    .element(row("Add phrases from this phone 4 phrases are not in an account yet"))
+    .toBeVisible();
 });
 
 test("without such progress Settings has no row", async () => {

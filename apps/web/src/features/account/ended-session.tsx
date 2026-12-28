@@ -12,13 +12,13 @@ export interface EndedSessionProps extends Pick<
   RailSignInProps,
   "connection" | "billingApi" | "clock"
 > {
-  readonly left: Pick<LeftProgress, "isToAsk" | "noteAsked" | "leave">;
+  readonly left: Pick<LeftProgress, "hidden" | "startEmpty" | "isToAsk" | "noteAsked" | "leave">;
 }
 
 /**
- * Asks whose account it is when a session has ended by itself and its phrases are still here. It comes once a day until
- * somebody answers. Nobody has to: without a signal nobody can sign in, and learning goes on. What is learned then is
- * asked about at the next sign-in.
+ * Asks whose account it is after a session has ended by itself. The app has hidden its phrases, so the question stays until
+ * somebody signs in or starts empty. An older version left the phrases in sight. Then it comes once a day, and nobody has to
+ * answer: what is learned meanwhile is asked about at the next sign-in.
  */
 export function EndedSession({ left, ...signIn }: EndedSessionProps) {
   const session = useLearnerSession(signIn.billingApi.session);
@@ -26,8 +26,19 @@ export function EndedSession({ left, ...signIn }: EndedSessionProps) {
   const [step, setStep] = useState<Step>("asking");
   const nothing = useRef<HTMLElement>(null);
 
+  const account = left.hidden();
+
   async function leave() {
     if (step === "leaving") return;
+    if (account !== undefined) {
+      try {
+        left.startEmpty();
+        setStep("closed");
+      } catch {
+        setStep("failed");
+      }
+      return;
+    }
     setStep("leaving");
     try {
       await left.leave();
@@ -52,14 +63,14 @@ export function EndedSession({ left, ...signIn }: EndedSessionProps) {
   return (
     <QuestionSheet
       open
-      onClose={close}
+      onClose={account === undefined ? close : undefined}
       title="Is this your account?"
-      text={`Nobody is signed in, but the phrases of an account are still on this ${device}. If they are not yours, start with an empty app. They come back when the owner signs in here, unless the account was deleted. If you go on without signing in, the app asks at the next sign-in whose the new phrases are.`}
+      text={account === undefined ? inSight(device) : <Hidden account={account} device={device} />}
     >
       {(step === "failed" || step === "paying") && (
         <p role="alert" className="pb-1 text-ui-md">
           {step === "failed"
-            ? "Nothing was changed. Please try again."
+            ? "That did not work. Please try again."
             : "A payment is open in another tab. Finish it or close it first, and then answer here."}
         </p>
       )}
@@ -74,12 +85,32 @@ export function EndedSession({ left, ...signIn }: EndedSessionProps) {
       >
         No, start with an empty app
       </button>
-      <button type="button" onClick={close} className={cn(actionClassName, "text-foreground")}>
-        Go on without signing in
-      </button>
+      {account === undefined && (
+        <button type="button" onClick={close} className={cn(actionClassName, "text-foreground")}>
+          Go on without signing in
+        </button>
+      )}
     </QuestionSheet>
   );
 }
+
+type DeviceWord = "phone" | "device";
+
+/** First that nothing is lost, then why, and last the one case in which nothing comes back. */
+function Hidden({ account, device }: Record<"account", string> & Record<"device", DeviceWord>) {
+  return (
+    <>
+      <strong className="font-medium wrap-anywhere text-foreground">{account}</strong>
+      {` is signed out on this ${device}. The phrases of this account are safe. They are hidden now, and they come back when you sign in again.`}
+      <span className="mt-3 block">
+        {`This happens when the app has had no contact with our server for 90 days, or when the account was deleted. The phrases of a deleted account do not come back.`}
+      </span>
+    </>
+  );
+}
+
+const inSight = (device: DeviceWord) =>
+  `Nobody is signed in, but the phrases of an account are still on this ${device}. If they are not yours, start with an empty app. They come back when the owner signs in here, unless the account was deleted. If you go on without signing in, the app asks at the next sign-in whose the new phrases are.`;
 
 type Step = "asking" | "closed" | "signing in" | "leaving" | "failed" | "paying";
 

@@ -10,6 +10,8 @@ import { parsePlaces } from "../features/topics/places.parse.ts";
 import { placesKey } from "../features/topics/places.ts";
 import {
   areaKey,
+  asksInKey,
+  endedKey,
   guestsFirstKey,
   keysOf,
   offeredToKey,
@@ -202,13 +204,23 @@ function openedIn(all: AreaStorage, prefix: string): number {
  */
 async function take(options: UnclaimedOptions, prefix: string): Promise<void> {
   const { area, openAll, record } = options;
-  if (!isTheirs(options) || !areasToOffer(options).includes(prefix)) return;
-  const noted = await noteArea(options, prefix);
-  if (!isTheirs(options)) return;
+  const check = () => {
+    if (!isTheirs(options)) throw new RangeError("somebody else is signed in now");
+  };
+  check();
+  if (!areasToOffer(options).includes(prefix))
+    throw new AnsweredElsewhereError("another tab has said yes");
+  const { entries } = await noteArea(options, prefix);
+  await record.take({ entries: withoutRemovals(entries) }, () => isTheirs(options));
+  check();
   copyWhatIsMissing(openAll(), prefix, area.prefix());
-  await record.take(noted, () => isTheirs(options));
   openAll().setItem(prefix + offeredToKey, area.openStorage().getItem(ownerKey) ?? "");
   openAll().setItem(prefix + removedKey, "1");
+}
+
+/** The question names only what is added. A save that was removed there would leave the account without a word. */
+function withoutRemovals(entries: DeviceRecord["entries"]): DeviceRecord["entries"] {
+  return new Map([...entries].filter(([, entry]) => entry.kind !== "save" || !entry.isRemoved));
 }
 
 /** What never travels, such as the name, comes along where this person has none here. */
@@ -236,6 +248,8 @@ const ofOneArea: ReadonlySet<string> = new Set([
   toPartKey,
   guestsFirstKey,
   onlyOwnerKey,
+  endedKey,
+  asksInKey,
   foundKey,
   recordKey,
   claimsKey,

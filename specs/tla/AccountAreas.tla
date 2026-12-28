@@ -22,9 +22,10 @@
         in partFrom of own-progress.ts. The code makes no area for the owner when their account holds all of it already.
         noRecord: an area with an owner, and with neither recordKey nor guestsFirstKey, or with onlyOwnerKey. With
         OLD_RELEASE = 1 a run also begins with such an area, and a note can fail when a session ends.
-    - apps/web/src/billing/session-store.ts: SessionEnds = endSession, which the exchange and the request about the Pass
-        call. noteLast of own-progress.ts is the note there.
-    - apps/web/src/sync/delete-old-areas.ts: Delete = deleteOldAreas
+    - apps/web/src/lib/ended-area.ts: SessionEnds = endAndHide, which the exchange and the request about the Pass call.
+        noteLast of own-progress.ts is the note there, and followEnd changes the pointer a moment later. While a payment is
+        open it waits. RemoveHidden = remove of apps/web/src/sync/left-progress.ts.
+    - apps/web/src/sync/delete-old-areas.ts: Delete = deleteOldAreas. The code keeps a hidden area until somebody removes it.
     - apps/web/src/sync/area-hold.ts: tabArea, as other tabs see it
     - apps/web/src/sync/unclaimed.ts: Claim = the yes of findUnclaimed
         The area stays there without its facts, and Delete asks again whether all of it was sent. In the code the
@@ -88,7 +89,8 @@ Rules == {
   "an answer counts only while the sign-in that asked lasts",
   "an area that was left after a session had ended is looked into",
   "what the owner had learned is noted when their session ends",
-  "an area of which something could not be noted is offered only to its owner"
+  "an area of which something could not be noted is offered only to its owner",
+  "what an account has learned is hidden once its session has ended"
 }
 ASSUME WITHOUT \subseteq Rules
 Has(rule) == rule \notin WITHOUT
@@ -364,8 +366,30 @@ Remove(t) ==
   /\ exists' = exists \cup {next}
   /\ UNCHANGED <<owner, session, contents, tabArea, writing, request, signIn, account, learned, mayGo, needsYes, denied, counts, trust, oldTab, parting>>
 
+\* The same tap for an area that was hidden after its session had ended. Nothing is opened, because an empty area is the
+\* current one already. The model offers it for each area of an account that is not in sight, which is more than the app does.
+RemoveHidden(t) ==
+  /\ tabArea[t] = current /\ session[current] = NOBODY /\ LockIsFree /\ IsKept(t)
+  /\ Cardinality(removed) < MAX_REMOVALS
+  /\ \E a \in exists \ ({current} \cup removed) :
+       /\ owner[a] # NOBODY
+       /\ removed' = removed \cup {a}
+       /\ givenUp' = givenUp \cup facts[a]
+  /\ UNCHANGED <<browser, contents, tabArea, writing, request, signIn, account, learned, mayGo, needsYes, old, ofGuests, denied, counts, trust, oldTab, parting>>
+
+\* The server has said that it does not know the session. The app hides what its owner has learned in a new, empty area:
+\* endAndHide. While a payment is open that waits; the model has no payments.
 SessionEnds ==
+  LET hides == Has("what an account has learned is hidden once its session has ended")
+      next == made + 1 IN
   /\ session[current] # NOBODY /\ LockIsFree
+  /\ hides => next \in Areas
+  /\ current' = IF hides THEN next ELSE current
+  /\ made' = IF hides THEN next ELSE made
+  /\ exists' = IF hides THEN exists \cup {next} ELSE exists
+  /\ old' = IF hides THEN learned ELSE old
+  /\ toPart' = IF hides /\ Has("an area that was left after a session had ended is looked into")
+               THEN toPart \cup {current} ELSE toPart
   /\ session' = [session EXCEPT ![current] = NOBODY]
   /\ vouched' = [vouched EXCEPT ![current] = FALSE]
   /\ NoneIsOnItsWay
@@ -375,7 +399,7 @@ SessionEnds ==
      \/ /\ OLD_RELEASE = 1 /\ vouched[current]
         /\ noRecord' = noRecord \cup {current}
         /\ UNCHANGED known
-  /\ UNCHANGED <<current, made, exists, owner, contents, tabArea, writing, request, signIn, truth, counts, offered, oldTab, toPart, late>>
+  /\ UNCHANGED <<owner, contents, tabArea, writing, request, signIn, account, learned, mayGo, needsYes, removal, counts, offered, oldTab, late>>
 
 ----------------------------------------------------------------------------
 
@@ -511,7 +535,7 @@ Next ==
   \/ \E t \in TABS :
        \/ Learn(t) \/ Write(t) \/ Load(t) \/ Send(t) \/ Apply(t) \/ Receive(t)
        \/ Look(t) \/ SayYes(t) \/ SayNo(t) \/ Part(t)
-       \/ StartSignIn(t) \/ ChooseArea(t) \/ Claim(t) \/ FinishSignIn(t) \/ SignOut(t) \/ Remove(t) \/ Crash(t)
+       \/ StartSignIn(t) \/ ChooseArea(t) \/ Claim(t) \/ FinishSignIn(t) \/ SignOut(t) \/ Remove(t) \/ RemoveHidden(t) \/ Crash(t)
   \/ SessionEnds \/ OldTabRemembers \/ OldTabWritesBack
   \/ \E a \in Areas : Delete(a)
   \/ LoseKeys
@@ -543,6 +567,10 @@ OnlyTheirOwnIsOffered ==
 
 \* Whoever is signed out after a sign-out sees only what was learned since.
 StartsEmpty == owner[current] = NOBODY => facts[current] \cap old = {}
+
+\* Without a sign-in nobody sees what an account is known to have learned. An area from a release that did not hide it, and
+\* kept no record, still shows it.
+HiddenWithoutSignIn == session[current] = NOBODY => known[current] = {}
 
 NothingIsLost ==
   \A f \in learned :

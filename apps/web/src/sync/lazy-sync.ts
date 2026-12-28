@@ -1,7 +1,8 @@
 import type { NoteLast, SessionStore } from "../billing/session-store.ts";
 import type { LeftProgress } from "../features/settings/left-progress.ts";
 import type { UnclaimedOffer } from "../features/settings/unclaimed-rows.tsx";
-import { leaveToOwner } from "../lib/area.ts";
+import { endedKey, leaveToOwner } from "../lib/area.ts";
+import { endAndHide, endedAreas, followEnd, hiddenAccount, startEmpty } from "../lib/ended-area.ts";
 import { showsLeftProgress, type SharedBrowser } from "../lib/area-owners.ts";
 import type { Sync } from "./create-sync.ts";
 import type { UnclaimedQuestion } from "./unclaimed.ts";
@@ -12,8 +13,13 @@ export interface ProgressSync {
   start(): void;
   /** The last exchange before a sign-out. It never rejects, and takes three seconds at most. */
   sendLast(): Promise<void>;
-  /** It ends the session after three seconds at most. */
-  readonly noteLast: NoteLast;
+  /**
+   * Ends the session with this token, which the server does not know any more, after three seconds at most, and hides what
+   * its owner has learned.
+   */
+  endSession(token: string): Promise<void>;
+  /** Hides what an ended session has left in sight, once no payment is open. Call it at each look. */
+  followEnd(): Promise<void>;
   /** Looks for progress to ask about, once the first exchange is over. */
   lookOnce(): Promise<UnclaimedQuestion | undefined>;
   readonly loadAnew: () => void;
@@ -29,8 +35,8 @@ export const longestGoodbye = 3_000;
 
 /** `load` is called at most once at a time, and again after it failed. */
 export function createLazySync(
-  browser: Pick<SharedBrowser, "area" | "openAll" | "loadAnew">,
-  session: Pick<SessionStore, "read">,
+  browser: Pick<SharedBrowser, "area" | "openAll" | "inTurn" | "newName" | "loadAnew">,
+  session: Pick<SessionStore, "read" | "write">,
   load: () => Promise<Sync>,
   sleep: (ms: number) => Promise<void>,
   whenToStart: () => Promise<void>,
@@ -49,6 +55,22 @@ export function createLazySync(
     }
   }
 
+  /** An area with the mark of an end is about to be hidden, or waits for that until a payment is over. */
+  const isInSightToAsk = () => {
+    const storage = browser.area.openStorage();
+    return (
+      isThere() && storage.getItem(endedKey) === null && storage.getItem(askedOwnerKey) !== today()
+    );
+  };
+
+  function isAnythingHidden(): boolean {
+    try {
+      return session.read() === null && endedAreas(browser.openAll()).length > 0;
+    } catch {
+      return false;
+    }
+  }
+
   function sync(): Promise<Sync> {
     loading ??= load().catch((error: unknown) => {
       loading = undefined;
@@ -56,6 +78,30 @@ export function createLazySync(
     });
     return loading;
   }
+
+  const noteLast: NoteLast = async (end) => {
+    let isOver = false;
+    const endOnce = () => {
+      if (isOver) return;
+      end();
+      isOver = true;
+    };
+    const withoutNote = () => {
+      if (isOver) return;
+      leaveToOwner(browser.area, session);
+      endOnce();
+    };
+    const noted = sync().then((one) => one.noteLast(endOnce), withoutNote);
+    await Promise.race([noted, sleep(longestGoodbye).then(withoutNote)]);
+  };
+
+  const hidden = () => {
+    try {
+      return hiddenAccount(browser, session);
+    } catch {
+      return undefined;
+    }
+  };
 
   return {
     start() {
@@ -74,21 +120,8 @@ export function createLazySync(
       );
       return Promise.race([sent, sleep(longestGoodbye)]);
     },
-    async noteLast(end) {
-      let isOver = false;
-      const endOnce = () => {
-        if (isOver) return;
-        isOver = true;
-        end();
-      };
-      const withoutNote = () => {
-        if (isOver) return;
-        leaveToOwner(browser.area, session);
-        endOnce();
-      };
-      const noted = sync().then((one) => one.noteLast(endOnce), withoutNote);
-      await Promise.race([noted, sleep(longestGoodbye).then(withoutNote)]);
-    },
+    endSession: (token) => endAndHide(browser, session, token, noteLast),
+    followEnd: () => followEnd(browser, session),
     async lookOnce() {
       await started.promise;
       if (session.read() === null) return undefined;
@@ -96,11 +129,13 @@ export function createLazySync(
     },
     loadAnew,
     left: {
-      isThere,
+      isThere: () => isThere() || isAnythingHidden(),
       isAllSent: async () => (await sync()).left.isAllSent(),
       remove: async () => (await sync()).left.remove(),
       leave: async () => (await sync()).left.leave(),
-      isToAsk: () => isThere() && browser.area.openStorage().getItem(askedOwnerKey) !== today(),
+      hidden,
+      startEmpty: () => startEmpty(browser.openAll()),
+      isToAsk: () => hidden() !== undefined || isInSightToAsk(),
       noteAsked() {
         try {
           browser.area.openStorage().setItem(askedOwnerKey, today());

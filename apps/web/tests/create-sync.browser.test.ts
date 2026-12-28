@@ -4,10 +4,12 @@ import { afterEach, beforeEach, expect, test } from "vitest";
 import { clearTestDatabases } from "../../../packages/db/tests/clear-test-databases.ts";
 import { createPaymentNotes } from "../src/billing/payment-note.ts";
 import { createBrowserSessionStore } from "../src/billing/session-store.ts";
+import { conversationKey } from "../src/features/conversation/conversation-store.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { areaKey, createArea, ownerKey, offeredToKey, removedKey, vouch } from "../src/lib/area.ts";
 import { enterArea, leaveArea, type SharedBrowser } from "../src/lib/area-owners.ts";
+import { endAndHide, endedAreas } from "../src/lib/ended-area.ts";
 import { holdPayment, isPaying, PaymentOpenError } from "../src/lib/payment-hold.ts";
 import { holdArea } from "../src/sync/area-hold.ts";
 import { onlyInTurn, recordKey } from "../src/sync/area-record.ts";
@@ -554,4 +556,102 @@ test("the note of a payment outlives a sign-out with the deletion of the area, a
   await last.sync.start();
   expect(isNoted(), "after the removal").toBe(true);
   expect(server.asked.join()).not.toContain("streetthai.payment");
+});
+
+/** What Ann learned after the last exchange is only here when her session ends. */
+async function endedWithSomethingUnsent(server: ProgressServer) {
+  const tab = await signedIn(server);
+  tab.places.open({ id: "hello" });
+  await tab.sync.start();
+  tab.line.isThere = false;
+  tab.places.open({ id: "thank-you" });
+  await tab.bank.save("thank-you", new Date(`${today}T10:00:00.000Z`));
+  await endAndHide(tab.browser, tab.session, ann.token, tab.sync.noteLast);
+  await tab.close();
+  return openTab(server);
+}
+
+test("what was not sent before a session ended waits unseen, and is sent after the sign-in without a question", async () => {
+  const server = new ProgressServer();
+  const empty = await endedWithSomethingUnsent(server);
+  await empty.sync.start();
+  expect(empty.places.read().opened).toEqual([]);
+  expect(await empty.bank.documents()).toEqual([]);
+  expect([...server.account.entries.keys()]).not.toContain("phrase:thank-you");
+  await enterArea(empty.browser, empty.session, annAgain);
+  await empty.close();
+
+  const back = await openTab(server);
+  expect(await back.sync.findUnclaimed()).toBeUndefined();
+  await back.sync.start();
+  expect(back.places.read().opened).toEqual(["hello", "thank-you"]);
+  expect([...server.account.entries.keys()]).toContain("phrase:thank-you");
+});
+
+test("the phrases of an ended session stay on the device also when all were sent, until somebody removes them", async () => {
+  const server = new ProgressServer();
+  const tab = await signedIn(server);
+  tab.places.open({ id: "hello" });
+  await tab.sync.start();
+  await endAndHide(tab.browser, tab.session, ann.token, tab.sync.noteLast);
+  await tab.close();
+  const guest = await openTab(server);
+  await guest.sync.start();
+  expect(endedAreas(openAll())).toEqual([""]);
+  expect(await guest.sync.left.isAllSent()).toBe(true);
+
+  await guest.sync.left.remove();
+  await guest.sync.start();
+  await guest.close();
+  const after = await openTab(server);
+  await after.sync.start();
+  expect(Object.keys(localStorage).join()).not.toContain("hello");
+  expect(localStorage.getItem("streetthai.places.v2")).toBeNull();
+});
+
+test("before a removal Settings knows that something hidden was not sent", async () => {
+  const guest = await endedWithSomethingUnsent(new ProgressServer());
+  expect(await guest.sync.left.isAllSent()).toBe(false);
+});
+
+test.each([
+  ["yes", "Guest"],
+  ["no", undefined],
+] as const)(
+  "a name that was entered before the sign-in is asked about, and after a %s it is %s",
+  async (answer, left) => {
+    const guest = await openTab(new ProgressServer());
+    guest.area.openStorage().setItem(conversationKey, JSON.stringify({ name: "Guest" }));
+    await enterArea(guest.browser, guest.session, ben);
+    const question = await guest.sync.findUnclaimed();
+    expect(question?.found).toMatchObject({ phrases: [], isOnlyAboutThem: true });
+    await question?.[answer]();
+    await guest.close();
+
+    const bens = await openTab(new ProgressServer());
+    const kept = JSON.parse(bens.area.openStorage().getItem(conversationKey) ?? "{}");
+    expect(kept.name).toBe(left);
+    expect(await bens.sync.findUnclaimed(), "it is asked once").toBeUndefined();
+  },
+);
+
+test("a no is refused when somebody opens a payment while it is carried out", async () => {
+  const server = new ProgressServer();
+  const tab = await learnedAfterTheEnd(server);
+  await tab.close();
+  const pays: (() => void)[] = [];
+  const back = await openTab(server, async (name) => {
+    pays.push(holdPayment());
+    return openDatabase(name);
+  });
+  back.session.write(annAgain);
+  const question = await back.sync.findUnclaimed();
+  expect(question).toBeDefined();
+  const pointer = localStorage.getItem(areaKey);
+
+  await expect(question?.no()).rejects.toThrow(PaymentOpenError);
+  expect(pays.length).toBeGreaterThan(0);
+  for (const end of pays) end();
+  expect(localStorage.getItem(areaKey)).toBe(pointer);
+  expect(back.places.read().opened).toEqual(["hello", "thank-you"]);
 });

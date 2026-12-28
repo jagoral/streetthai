@@ -23,7 +23,7 @@ export function ClaimDialog({ question, onClose, loadAnew, ...sheet }: ClaimDial
     setStep("answering");
     try {
       await (isTheirs ? question.yes() : question.no());
-      if (isTheirs) setStep("added");
+      if (isTheirs && question.found.isOnlyAboutThem !== true) setStep("added");
       else loadAnew();
     } catch (error) {
       if (error instanceof AnsweredElsewhereError) setStep("answered elsewhere");
@@ -38,17 +38,14 @@ export function ClaimDialog({ question, onClose, loadAnew, ...sheet }: ClaimDial
   }
 
   if (step === "added" || step === "answered elsewhere") {
-    const [title, it, belongs] =
-      addedWords[Math.min(question.found.phrases.length, 2)] ?? addedWords[0];
+    const [title, text] = addedWords[Math.min(question.found.phrases.length, 2)] ?? addedWords[0];
     return (
       <QuestionSheet
         open
         onClose={loadAnew}
         title={step === "added" ? title : "You have already answered"}
         text={
-          step === "added"
-            ? `${it} now ${belongs} to your account.`
-            : `In another tab of the app, somebody has answered yes. ${it} now ${belongs} to your account.`
+          step === "added" ? text : `In another tab of the app, somebody has answered yes. ${text}`
         }
       >
         <button type="button" onClick={loadAnew} className={answerClassName}>
@@ -72,13 +69,13 @@ export function ClaimDialog({ question, onClose, loadAnew, ...sheet }: ClaimDial
 type Step = "asking" | "answering" | "added" | "answered elsewhere" | "failed" | "paying";
 
 const problems: Partial<Record<Step, string>> = {
-  failed: "Nothing was changed. Please try again.",
+  failed: "That did not work. Please try again.",
   paying: "A payment is open in another tab. Finish it or close it first, and then answer here.",
 };
 
 /** By the number of phrases: none, one, and more. */
 const addedWords = [
-  ["The progress is added", "This progress", "belongs"],
-  ["The phrase is added", "This phrase", "belongs"],
-  ["The phrases are added", "These phrases", "belong"],
+  ["Your account is up to date", "What was learned or changed here now counts in your account."],
+  ["The phrase is added", "This phrase now belongs to your account."],
+  ["The phrases are added", "These phrases now belong to your account."],
 ] as const;

@@ -2,6 +2,7 @@ import type { MemoryBank } from "@streetthai/db";
 import { isConfirmed, parseDeviceRecord, type DeviceRecord } from "@streetthai/progress";
 import {
   areaKey,
+  endedKey,
   keysOf,
   offeredToKey,
   databaseBehind,
@@ -41,8 +42,8 @@ export interface OldDatabase {
 /**
  * Deletes the areas that somebody has signed out of, each once their account holds everything in it that travels and
  * no tab is in it. One whose owner removed their progress goes without the first of the two. One of nobody goes after
- * somebody took it into their account, unless something was learned in it since. Any other area without an owner and
- * the current one always stay. The step is `Delete` of `specs/tla/AccountAreas.tla`. An area that cannot be read or deleted stays for the next start.
+ * somebody took it into their account, unless something was learned in it since. Any other area without an owner, one whose
+ * session the server has ended, and the current one always stay. The step is `Delete` of `specs/tla/AccountAreas.tla`. An area that cannot be read or deleted stays for the next start.
  */
 export async function deleteOldAreas(options: OldAreasOptions): Promise<void> {
   const { openAll, openLocks, inAreaTurn } = options;
@@ -88,7 +89,9 @@ function oldAreasIn(all: AreaStorage): readonly string[] {
 }
 
 function isOld(all: AreaStorage, prefix: string): boolean {
-  const isLeft = all.getItem(prefix + ownerKey) !== null || isGivenUp(all, prefix);
+  const isLeft =
+    (all.getItem(prefix + ownerKey) !== null && all.getItem(prefix + endedKey) === null) ||
+    isGivenUp(all, prefix);
   return (all.getItem(areaKey) ?? "") !== prefix && isLeft;
 }
 

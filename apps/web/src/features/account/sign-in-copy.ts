@@ -15,7 +15,7 @@ const passWorks = {
 
 /** What an account keeps, for somebody who is signed in. */
 const keeps =
-  "Your pass is in your account. Your saved phrases and your progress go there when you have a signal. You find them on every phone and computer where you sign in.";
+  "If you have a Thailand Pass, it is in your account. Your saved phrases and your progress go there when you have a signal, and you find them wherever you sign in.";
 
 /** What the account page says. It is true without a signal too. */
 export const accountCopy = {
@@ -24,7 +24,7 @@ export const accountCopy = {
     cannotRead:
       "This phone cannot read your saved phrases right now, so nothing is sent to your account. What you have saved stays on this phone. Close the app and open it again.",
     signOut:
-      "After you sign out, the app starts empty. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again. What is not in your account yet stays on this phone, hidden, until you sign in here again.",
+      "After you sign out, the app starts empty. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again. If something is not in your account yet, everything stays on this phone, hidden, until then.",
     deletion:
       "When we delete your account, you also lose your saved phrases, your progress and your Thailand Pass. A copy of your progress can stay on phones and computers where you used the app. After the deletion, open Settings there and choose “Remove progress from this phone”, or delete the website data of StreetThai in the browser.",
   },
@@ -33,7 +33,7 @@ export const accountCopy = {
     cannotRead:
       "This device cannot read your saved phrases right now, so nothing is sent to your account. What you have saved stays on this device. Close the app and open it again.",
     signOut:
-      "After you sign out, the app starts empty. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again. What is not in your account yet stays on this device, hidden, until you sign in here again.",
+      "After you sign out, the app starts empty. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again. If something is not in your account yet, everything stays on this device, hidden, until then.",
     deletion:
       "When we delete your account, you also lose your saved phrases, your progress and your Thailand Pass. A copy of your progress can stay on phones and computers where you used the app. After the deletion, open Settings there and choose “Remove progress from this device”, or delete the website data of StreetThai in the browser.",
   },
@@ -44,8 +44,10 @@ const keepsForYou =
 
 /** Somebody who shares a device must know this before they sign in. */
 const isAdded = {
-  phone: "What was learned on this phone before is added only if you say that it is yours.",
-  device: "What was learned on this device before is added only if you say that it is yours.",
+  phone:
+    "What was learned on this phone without an account is added only if you say that it is yours.",
+  device:
+    "What was learned on this device without an account is added only if you say that it is yours.",
 } as const;
 
 const paidEmail = "Use the email you paid with.";

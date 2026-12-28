@@ -1,3 +1,4 @@
+import { isSessionUnknown } from "../billing/session-unknown.ts";
 import { parseProgressAnswer, type DeviceAnswer, type ProgressRequest } from "@streetthai/progress";
 
 /** What came back from the account. */
@@ -48,7 +49,7 @@ export function createAskAccount({ fetch, sleep }: AskAccountOptions): AskAccoun
     } catch {
       return { kind: "offline" };
     }
-    if (response.status === 401) return { kind: "ended" };
+    if (await isSessionUnknown(response)) return { kind: "ended" };
     if (unreadable.has(response.status)) return { kind: "refused" };
     if (!response.ok) return { kind: "failed" };
     try {

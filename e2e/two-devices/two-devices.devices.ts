@@ -170,37 +170,76 @@ test("a sign-out without a signal keeps what was not sent, and sends it after th
   await laptop.expectSaved("hello");
 });
 
-test("after a session has ended the app asks whose account it is, and nothing of somebody else joins it", async ({
+test("after a session has ended nobody sees the phrases, in no tab, until their owner signs in", async ({
+  browser,
+}) => {
+  const laptop = await Device.open(browser, "laptop");
+  const ann = emailOf("ann");
+  await laptop.save("hello");
+  await laptop.signInAndAdd(ann);
+  const second = await laptop.secondTab();
+  await laptop.visit("/phrases/hello", second);
+  await laptop.askApi((route) => route.fulfill({ status: 401, body: "Sign in to the hotel" }));
+  await laptop.visit("/phrases/sorry");
+  await laptop.tapSave(true);
+  await laptop.endSessionsOf(ann);
+  await laptop.page.reload();
+  await expect(laptop.page.getByRole("button", { name: "Save phrase" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(laptop.endedQuestion).toBeHidden();
+
+  await laptop.askApi((route) => route.continue());
+  await laptop.page.reload();
+  await expect(laptop.endedQuestion).toContainText(`${ann.slice(0, 1)}…@example.com`);
+  await expect(second.getByRole("dialog", { name: "Is this your account?" })).toBeVisible();
+  expect(await laptop.opened()).toEqual([]);
+  await laptop.askApi((route) => route.abort());
+  await laptop.page.reload();
+  await expect(laptop.endedQuestion).toBeVisible();
+  expect(await laptop.opened()).toEqual([]);
+
+  await laptop.askApi((route) => route.continue());
+  await laptop.endedQuestion.getByRole("button", { name: "Yes, sign in" }).click();
+  await laptop.enterCodeHere(ann);
+  await laptop.expectSaved("hello", "sorry");
+  const phone = await Device.open(browser, "phone");
+  await phone.signIn(ann);
+  await phone.expectSaved("hello", "sorry");
+});
+
+test("after a session has ended somebody else starts empty, and nothing of one joins the other", async ({
   browser,
 }) => {
   const [phone, laptop] = await open(browser);
   const ann = emailOf("ann");
-  await laptop.save("hello");
-  await laptop.signInAndAdd(ann);
-  await laptop.page.request.get("/test/end-sessions", { params: { email: ann } });
+  const ben = emailOf("ben");
+  await phone.save("hello");
+  await phone.signInAndAdd(ann);
+  await phone.endSessionsOf(ann);
+  await phone.page.goto("/settings");
+  await phone.endedQuestion.getByRole("button", { name: "No, start with an empty app" }).click();
+  await expect(phone.endedQuestion).toBeHidden();
+  await phone.start();
+  await phone.expectSaved();
+  await phone.save("sorry");
 
-  const itsCode = await laptop.stopScript("Is this your account?");
-  await laptop.page.goto("/saved");
-  await itsCode.stopped;
-  const bookmark = laptop.page.getByRole("button", { name: "Save phrase" });
-  await expect(bookmark).toHaveAttribute("aria-pressed", "true");
-  await itsCode.letGo();
+  phone.sent.splice(0);
+  await phone.signInAndAdd(ben);
+  expect(phone.sent.join()).not.toContain("hello");
+  await phone.expectSaved("sorry");
+  await laptop.signIn(ben);
+  await laptop.expectSaved("sorry");
 
-  await laptop.page.goto("/saved");
-  const question = laptop.page.getByRole("dialog", { name: "Is this your account?" });
-  await question.getByRole("button", { name: "No, start with an empty app" }).click();
-  await laptop.expectEmptyStart();
-  await laptop.start();
-  await laptop.save("sorry");
-
-  await laptop.signInAgain(ann);
-  await laptop.partFrom(laptop.page.getByRole("dialog", { name: "Is this phrase yours?" }));
-  await laptop.expectSaved("hello");
+  await phone.signOut();
+  await expect(phone.endedQuestion).toBeHidden();
+  await phone.start();
   await phone.signIn(ann);
   await phone.expectSaved("hello");
 });
 
-test("after a session has ended somebody without a signal goes on, and at the next sign-in a yes or a no decides", async ({
+test("what somebody learns in the empty app after an ended session joins the account only after a yes", async ({
   browser,
 }) => {
   const [phone, laptop] = await open(browser);
@@ -208,18 +247,12 @@ test("after a session has ended somebody without a signal goes on, and at the ne
   await phone.save("hello");
   await phone.signInAndAdd(ann);
   await laptop.signIn(ann);
-  await phone.page.request.get("/test/end-sessions", { params: { email: ann } });
   for (const device of [phone, laptop]) {
+    await device.endSessionsOf(ann);
     await device.page.goto("/settings");
-    const question = device.page.getByRole("dialog", { name: "Is this your account?" });
-    await question.getByRole("button", { name: "Go on without signing in" }).click();
-    await expect(question).toBeHidden();
-    await device.visit("/phrases/sorry");
-    await device.signal(false);
-    await device.tapBookmark(true);
-    await device.expectHeld("sorry");
-    await device.signal(true);
-    await device.expectSaved("hello", "sorry");
+    await device.endedQuestion.getByRole("button", { name: "No, start with an empty app" }).click();
+    await device.start();
+    await device.save("sorry");
     device.sent.splice(0);
     await device.signInAgain(ann);
   }
@@ -235,32 +268,6 @@ test("after a session has ended somebody without a signal goes on, and at the ne
   await phone.page.getByRole("button", { name: "Go on" }).click();
   await phone.expectSaved("hello", "sorry");
   await laptop.expectSaved("hello", "sorry");
-});
-
-test("who learns after the session of somebody else has ended is asked at their own sign-in, only about that", async ({
-  browser,
-}) => {
-  const [phone, laptop] = await open(browser);
-  const ann = emailOf("ann");
-  await phone.save("hello");
-  await phone.signInAndAdd(ann);
-  await phone.page.request.get("/test/end-sessions", { params: { email: ann } });
-  await phone.page.goto("/settings");
-  const ended = phone.page.getByRole("dialog", { name: "Is this your account?" });
-  await ended.getByRole("button", { name: "Go on without signing in" }).click();
-  await phone.save("sorry");
-
-  phone.sent.splice(0);
-  await phone.signInAndAdd(emailOf("ben"));
-  expect(phone.sent.join()).not.toContain("hello");
-  await phone.expectSaved("sorry");
-  await laptop.signIn(emailOf("ben"));
-  await laptop.expectSaved("sorry");
-
-  await phone.signOut();
-  await phone.start();
-  await phone.signIn(ann);
-  await phone.expectSaved("hello");
 });
 
 test("two tabs of one laptop save, and after a sign-out in one the other shows nothing of it", async ({

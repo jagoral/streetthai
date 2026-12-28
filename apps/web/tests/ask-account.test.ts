@@ -30,7 +30,7 @@ test("it sends the request with the session of the Learner, and reads the answer
 });
 
 test.each([
-  [401, "ended"],
+  [401, "failed"],
   [400, "refused"],
   [413, "refused"],
   [403, "failed"],
@@ -39,6 +39,12 @@ test.each([
   [503, "failed"],
 ])("a status %i means %s", async (status, kind) => {
   expect(await asking(async () => new Response("{}", { status }))).toEqual({ kind });
+});
+
+test("only our own words about a session that is not known end it", async () => {
+  const error = { code: "unauthorized", message: "Sign in to continue." };
+  const answer = async () => Response.json({ error }, { status: 401 });
+  expect(await asking(answer)).toEqual({ kind: "ended" });
 });
 
 test("an answer that is no answer, as from the page of a hotel network, is a fault", async () => {

@@ -34,6 +34,8 @@ function open(change: Partial<Sync> = {}, sleep: (ms: number) => Promise<void> =
     {
       area: createArea(() => all),
       openAll: () => all,
+      inTurn: (work) => work(),
+      newName: () => "new",
       loadAnew: () => void calls.push("load anew"),
     },
     session,
@@ -107,18 +109,18 @@ test("after a session has ended the app asks once a day whose account it is, and
   expect(guest.lazy.left.isToAsk()).toBe(false);
 });
 
-test("a session ends once, also when the note takes too long or its code does not load", async () => {
+test("a session ends and hides, also when the note takes too long or its code does not load", async () => {
   const waits: number[] = [];
-  const ends: string[] = [];
-  const end = () => void ends.push("end");
   const slow = open({ noteLast: never }, async (ms) => void waits.push(ms));
-  await slow.lazy.noteLast(end);
-  expect([waits, ends]).toEqual([[longestGoodbye], ["end"]]);
   const broken = open();
   broken.loads.failures = 1;
-  await broken.lazy.noteLast(end);
-  expect(ends).toEqual(["end", "end"]);
-  const both = open({ noteLast: async (done) => done() }, async () => {});
-  await both.lazy.noteLast(end);
-  expect(ends).toHaveLength(3);
+  const quick = open({ noteLast: async (done) => done() }, async () => {});
+  for (const { lazy, session, all, calls } of [slow, broken, quick]) {
+    all.setItem("streetthai.owner.v1", "id");
+    await lazy.endSession("t");
+    expect(session.read()).toBeNull();
+    expect(all.getItem("streetthai.area.v1")).toBe("area-new:");
+    expect(calls).toEqual(["load anew"]);
+  }
+  expect(waits).toEqual([longestGoodbye]);
 });

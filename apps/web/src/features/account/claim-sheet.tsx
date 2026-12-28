@@ -10,6 +10,8 @@ export interface UnclaimedProgress {
   readonly phrases: readonly string[];
   /** Somebody also removed a saved phrase here. A yes removes it from the account too. */
   readonly isAnythingRemoved?: boolean;
+  /** Only a name, a country or a work was entered here. It stays on this device, whatever the answer is. */
+  readonly isOnlyAboutThem?: boolean;
   /** Only the person who is asked is ever asked about it, because it may hold progress of theirs. */
   readonly isAskedOfThemAlone?: boolean;
 }
@@ -74,35 +76,46 @@ type DeviceWord = "phone" | "device";
 
 /** It speaks of the phrases, not of a somebody, who would sound like a stranger on the phone. */
 function wordsFor(
-  { phrases, isAnythingRemoved, isAskedOfThemAlone }: UnclaimedProgress,
+  { phrases, isAnythingRemoved, isAskedOfThemAlone, isOnlyAboutThem }: UnclaimedProgress,
   device: DeviceWord,
   meaningOf: ClaimSheetProps["meaningOf"],
 ) {
+  if (isOnlyAboutThem)
+    return {
+      title: "Was this you?",
+      text: `Somebody has entered a name, a country or their work on this ${device} for the first conversation. If it was you, the app goes on using it here. If it was not you, you start without it. It is not sent to your account.`,
+      wayBack: "",
+      yes: "Yes, it was me",
+      no: "No, it was not me",
+    };
+  const removed = isAnythingRemoved
+    ? " If you say yes, what was removed here is removed from your account too."
+    : "";
   if (phrases.length === 0)
     return {
       title: "Is this progress yours?",
-      text: `Something was learned or changed on this ${device}, and the app does not know by whom. If it was not you, your account stays as it was.`,
+      text: `Something was learned or changed on this ${device}, and the app does not know by whom. If it was not you, your account stays as it was.${removed}${noWayBack}`,
       wayBack: "",
       yes: "Yes, it was me",
       no: "No, it was not me",
     };
   const [ask, these, they, stay, was] = asksOf(phrases.length);
   const next = isAskedOfThemAlone ? "" : ", and the app asks the next person who signs in";
-  const removed = isAnythingRemoved
-    ? " If you say yes, what was removed here is removed from your account too."
-    : "";
   const names = namesOf(
     phrases.flatMap((id) => meaningOf(id) ?? []),
     phrases.length,
   );
   return {
     title: ask,
-    text: `${was} on this ${device}, and the app does not know by whom${names}. If ${these} not yours, ${stay} on this ${device}${next}.${removed}`,
-    wayBack: ` You can still add ${they} later in Settings.`,
+    text: `${was} on this ${device}, and the app does not know by whom${names}. If ${these} not yours, ${stay} on this ${device}${next}.${removed}${noWayBack}`,
+    wayBack: ` If you say no, you can still add ${they} later in Settings.`,
     yes: `Yes, add ${they} to my account`,
     no: `No, ${these} not mine`,
   };
 }
+
+/** Said before the tap, because what is added mixes with everything else in the account. */
+const noWayBack = " A yes cannot be undone.";
 
 const mostNames = 3;
 

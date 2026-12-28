@@ -54,7 +54,7 @@ test.each([
     await expect
       .element(signOut)
       .toHaveAccessibleDescription(
-        `After you sign out, the app starts empty. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again. What is not in your account yet stays on this ${device}, hidden, until you sign in here again.`,
+        `After you sign out, the app starts empty. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again. If something is not in your account yet, everything stays on this ${device}, hidden, until then.`,
       );
     const words = document.body.textContent;
     expect(words).toContain(
@@ -126,6 +126,19 @@ test.each([
     await expect.element(page.getByText("another page")).not.toBeInTheDocument();
   },
 );
+
+test("a sign-out that the browser refuses to write says that they are still signed in", async () => {
+  const refuses = async () => {
+    throw new Error("the storage is full");
+  };
+  const { loaded, session } = await openAccount([390, 844], true, { inTurn: refuses });
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect
+    .element(page.getByRole("alert"))
+    .toHaveTextContent("Signing out did not work, so you are still signed in. Please try again.");
+  expect(session.read()?.email).toBe(learner.email);
+  expect(loaded).not.toContain("/");
+});
 
 test("while the app cannot send, a sign-out empties nothing", async () => {
   const { loaded, session } = await openAccount([390, 844], true, { sendLast: undefined });
@@ -205,7 +218,7 @@ async function payInAnotherTab(): Promise<() => void> {
 async function openAccount(
   [width, height]: PageSize,
   isShared: boolean,
-  change: Pick<SharedBrowser, "sendLast"> = {},
+  change: Partial<SharedBrowser> = {},
   cannotReadSaved = false,
 ) {
   await page.viewport(width, height);

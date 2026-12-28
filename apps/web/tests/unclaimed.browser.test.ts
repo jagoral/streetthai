@@ -273,7 +273,7 @@ test("while it is open whether all here is hers, nothing else is asked, and a ye
   const question = await tab.find();
   tab.session.write({ ...ann, token: "of the next sign-in" });
 
-  await question?.yes();
+  await expect(question?.yes()).rejects.toThrow("somebody else is signed in now");
 
   expect(tab.opened()).toEqual([]);
   expect(await tab.find()).toBeUndefined();
@@ -286,7 +286,7 @@ test("an answer after the person has signed out changes nothing", async () => {
   const tab = await annIsHere();
   const question = await tab.find();
   tab.session.write(null);
-  await question?.yes();
+  await expect(question?.yes()).rejects.toThrow("somebody else is signed in now");
   expect(tab.opened()).toEqual([]);
   expect(localStorage.getItem(guest + removedKey)).toBeNull();
 });

@@ -1,11 +1,12 @@
 import type { StreetThaiDb } from "@streetthai/db";
 import type { NoteLast, SessionStore } from "../billing/session-store.ts";
 import type { SharedBrowser } from "../lib/area-owners.ts";
+import { endAndHide } from "../lib/ended-area.ts";
 import { isPaying } from "../lib/payment-hold.ts";
 import type { AreaLocks } from "./area-hold.ts";
 import { createAreaRecord, onlyInTurn } from "./area-record.ts";
 import { createAskAccount, type AskAccountOptions } from "./ask-account.ts";
-import { deleteOldAreas, type OldAreasOptions } from "./delete-old-areas.ts";
+import { deleteOldAreas, inArea, type OldAreasOptions } from "./delete-old-areas.ts";
 import { createExchange } from "./exchange.ts";
 import { exchangeAtMoments, type Surroundings } from "./exchange-moments.ts";
 import { createLeftProgress } from "./left-progress.ts";
@@ -75,7 +76,7 @@ export function createSync(options: SyncOptions): Sync {
     session,
     record,
     isAllTheirs: own.isAllTheirs,
-    noteLast: own.noteLast,
+    endSession: (token) => endAndHide(browser, session, token, own.noteLast),
     ask: createAskAccount(options),
     openLocks,
     onNews: options.onNews,
@@ -106,6 +107,8 @@ export function createSync(options: SyncOptions): Sync {
       if (session.read() !== null) await partLeftAreas({ ...others, newName: browser.newName });
       return findAllUnclaimed(unclaimed);
     },
-    left: createLeftProgress(browser, session, record),
+    left: createLeftProgress(browser, session, record, (prefix) =>
+      inArea(others, prefix, (one) => one.look()),
+    ),
   };
 }

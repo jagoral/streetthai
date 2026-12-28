@@ -42,7 +42,11 @@ function appOn(local: Map<string, string>) {
 }
 
 /** What is new after a release gave `was` the id of a phrase that took the place of `no-ice`: `less-ice`. */
-async function newAfterRename(ids: readonly string[], later: readonly string[] = []) {
+async function newAfterRename(
+  ids: readonly string[],
+  later: readonly string[] = [],
+  noted: readonly string[] = [],
+) {
   const local = new Map<string, string>();
   const { openStorage, metDays, places, missed } = appOn(local);
   const db = await openBank();
@@ -61,6 +65,8 @@ async function newAfterRename(ids: readonly string[], later: readonly string[] =
   }
   await record.note();
   for (const [key, value] of local) local.set(key, value.replaceAll("was", "no-ice"));
+  for (const id of noted) appOn(local).places.open({ id });
+  if (noted.length > 0) await record.note();
   for (const id of later) appOn(local).places.open({ id });
   const { kept, now } = await record.look();
   await db.close();
@@ -74,6 +80,13 @@ test.each([
   ["beside the one that took its place, opened before", ["less-ice", "how-much", "was", "bye"]],
 ])("a phrase of the owner that a release renamed is not new, %s", async (_, ids) => {
   expect(await newAfterRename(ids)).toBeUndefined();
+});
+
+test("a renamed phrase that its owner opened again, and that was noted then, is not new", async () => {
+  expect(await newAfterRename(["hello", "was", "how-much"], [], ["less-ice"])).toBeUndefined();
+  expect(await newAfterRename(["was", "hello"], [], ["less-ice", "bye"])).toBeUndefined();
+  const found = await newAfterRename(["hello", "was", "bye"], ["thank-you"], ["less-ice"]);
+  expect(found?.phrases).toEqual(["thank-you"]);
 });
 
 test("after a rename only what somebody opened later is new", async () => {
