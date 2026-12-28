@@ -51,14 +51,18 @@ export function manifestOfMap(
     );
   const mapped = [
     ...topics.map((topic) => phraseTopic(topic, replacedIn)),
-    ...wordSets.map(({ id, title, note, words, endsOnPhraseId }) => ({
+    ...wordSets.map(({ id, title, note, words, endsOnPhraseId, freeBy }) => ({
       ...wordTopic(
         { id, title },
         words.map((word) =>
           wordItem(word, `The Word Set "${title}"`, note === undefined ? [] : [note]),
         ),
       ),
-      wordSet: { ...(note === undefined ? {} : { note }), endsOn: endsOnPhraseId },
+      wordSet: {
+        ...(note === undefined ? {} : { note }),
+        endsOn: endsOnPhraseId,
+        ...(freeBy === undefined ? {} : { access: "free" as const }),
+      },
     })),
     wordTopic(
       { id: "sound-spelling-intro", title: "Sound Spelling intro" },

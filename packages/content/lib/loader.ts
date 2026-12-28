@@ -95,8 +95,9 @@ export interface WordSummary {
 export interface WordSetSummary {
   readonly id: string;
   readonly title: string;
-  /** The Topic of its phrase, which also decides its access. */
+  /** The Topic of its phrase. */
   readonly topicId: string;
+  /** The access of that Topic, unless the set has a label of its own. */
   readonly access: PhraseAccess;
   /** The Phrase Card it ends on. */
   readonly phrase: PhraseSummary;
@@ -622,10 +623,10 @@ function wordSetOf(
 ): readonly WordSetSummary[] {
   const phrase = phrases.get(wordSet?.endsOn ?? "");
   if (wordSet === undefined || phrase === undefined) return [];
-  const { title, voiced } = wordSet;
+  const { title, voiced, access = phrase.access } = wordSet;
   const wordCount = voiced.filter((status) => shows({ status })).length;
   if (wordCount === 0) return [];
-  return [{ id, title, topicId: phrase.topicId, access: phrase.access, phrase, wordCount }];
+  return [{ id, title, topicId: phrase.topicId, access, phrase, wordCount }];
 }
 
 /** A Word Set with its stored words, without those that this build hides. */

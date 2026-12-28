@@ -287,6 +287,8 @@ export const packWordSetSchema = z.strictObject({
   ),
   /** The id of the phrase it ends on. The set belongs to the Topic of that phrase. */
   endsOn: filled,
+  /** Only for a set that is free although its Topic needs the Thailand Pass (ADR-0012). */
+  access: z.optional(z.literal("free")),
 });
 
 /** One Topic with its phrases, one Word Set, or the prices and dishes, which belong to none and are free. */

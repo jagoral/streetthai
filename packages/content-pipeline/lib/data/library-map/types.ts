@@ -139,8 +139,18 @@ export interface MapWordSet {
   readonly endsOnPhraseId: string;
   /** The id of the easier set whose words this one puts together. Learners must meet that one first. */
   readonly buildsOn?: string;
+  /** Why the set is free although its phrase needs the Thailand Pass: the word of the owner. */
+  readonly freeBy?: OwnerAnswer;
   readonly note?: string;
   readonly words: readonly MapWord[];
+}
+
+/** What the owner answered in a chat, in their exact words. */
+export interface OwnerAnswer {
+  readonly date: string;
+  readonly thread: string;
+  readonly question: string;
+  readonly answer: string;
 }
 
 export interface IntroWord extends MapWord {

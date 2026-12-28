@@ -358,8 +358,8 @@ export function TopicStage({
               <SetRow
                 key={set.id}
                 set={set}
-                isPaid={gate === "locked"}
-                isLocked={gate === "locked"}
+                isPaid={phraseGate(set, access) === "locked"}
+                isLocked={phraseGate(set, access) === "locked"}
                 list={phrasesOf(topic.id)}
                 from="topic"
                 focusReturn={focusReturn}

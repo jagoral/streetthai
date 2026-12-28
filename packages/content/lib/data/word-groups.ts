@@ -33,8 +33,8 @@ export const wordGroups: readonly WordGroup[] = [
   {
     title: "Food and drink",
     setIds: [
-      "foods",
       "thai-dishes",
+      "foods",
       "fried-grilled-boiled",
       "fruits",
       "drinks",

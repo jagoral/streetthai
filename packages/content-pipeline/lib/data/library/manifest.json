@@ -13106,7 +13106,8 @@
       ],
       "buildUps": [],
       "wordSet": {
-        "endsOn": "one-pad-thai"
+        "endsOn": "one-pad-thai",
+        "access": "free"
       }
     },
     {
