@@ -17,7 +17,7 @@ export interface UnclaimedRowsProps {
   readonly className?: string;
 }
 
-/** A row for each progress that was made here without an account. Without any, or when this device cannot look, none. */
+/** A row for each progress that was made here without an account. Without any, or when this device cannot look, none. A name alone has none, because it is never added. */
 export function UnclaimedRows({ offer, device, className }: UnclaimedRowsProps) {
   const [questions, setQuestions] = useState<readonly UnclaimedQuestion[]>([]);
   const hasLooked = useRef(false);
@@ -25,7 +25,10 @@ export function UnclaimedRows({ offer, device, className }: UnclaimedRowsProps) 
   useEffect(() => {
     if (hasLooked.current) return;
     hasLooked.current = true;
-    offer.look().then(setQuestions, () => {});
+    offer.look().then(
+      (all) => setQuestions(all.filter(({ found }) => found.isOnlyAboutThem !== true)),
+      () => {},
+    );
   }, [offer]);
 
   return questions.map((question, index) => (

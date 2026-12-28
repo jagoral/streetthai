@@ -279,7 +279,13 @@ class Household {
         this.#blame(`${person} is asked about what ${other} has learned`, known);
       }
       const isTheirs = unknown.every((id) => this.author.get(id) === person);
-      await (isTheirs ? question.yes() : question.no());
+      try {
+        await (isTheirs ? question.yes() : question.no());
+      } catch (error) {
+        if (this.tab.session.read()?.token === signedIn.token) throw error;
+        await this.start();
+        return;
+      }
       if (!isTheirs) for (const id of unknown) this.#knownOf.delete(id);
       await this.start();
     },

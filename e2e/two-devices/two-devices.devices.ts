@@ -247,8 +247,8 @@ test("what somebody learns in the empty app after an ended session joins the acc
   await phone.save("hello");
   await phone.signInAndAdd(ann);
   await laptop.signIn(ann);
+  await phone.endSessionsOf(ann);
   for (const device of [phone, laptop]) {
-    await device.endSessionsOf(ann);
     await device.page.goto("/settings");
     await device.endedQuestion.getByRole("button", { name: "No, start with an empty app" }).click();
     await device.start();

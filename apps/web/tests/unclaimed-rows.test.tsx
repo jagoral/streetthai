@@ -117,12 +117,21 @@ test("each progress has its row, and without any there is none", async () => {
     .toBeVisible();
 });
 
-test("without such progress Settings has no row", async () => {
+const nameAlone: UnclaimedQuestion = {
+  found: { opened: 0, saved: 0, phrases: [], isOnlyAboutThem: true },
+  yes: async () => {},
+  no: async () => {},
+};
+
+test.each([
+  ["such progress", []],
+  ["more than a name", [nameAlone]],
+] as const)("without %s Settings has no row", async (_, all) => {
   const looks: string[] = [];
   await page.viewport(...phone);
   await mountSettings({
     passUntil: daysAfter(62),
-    unclaimed: { look: async () => (looks.push("looked"), []), loadAnew: () => {}, meaningOf },
+    unclaimed: { look: async () => (looks.push("looked"), all), loadAnew: () => {}, meaningOf },
   });
   await expect.poll(() => looks).toEqual(["looked"]);
   await expect.element(rows).not.toBeInTheDocument();

@@ -49,7 +49,7 @@ test.each([
     const { question } = await ask(size, { isAllSent: async () => false });
     const words = question.element().textContent;
     expect(words).toContain(
-      `The phrases that were opened and saved are removed from this ${device}. The name, the country, the work and the last talk at the drinks stall are removed too, and do not come back. What is in the account comes back when you sign in again. If you deleted the account, nothing comes back.`,
+      `The phrases of the account that was signed out here are removed from this ${device}. Its name, country, work and last talk at the drinks stall are removed too, and do not come back. What is in the account comes back when you sign in again. If you deleted the account, nothing comes back.`,
     );
     expect(words).toContain(
       `Some progress is only on this ${device}. If you remove it, it is lost for good. To keep it, sign in to the same account first.`,
