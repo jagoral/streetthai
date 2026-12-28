@@ -5,6 +5,7 @@ import { changesWith } from "../src/features/food/more-of-meat.ts";
 import { livingPlateFiles } from "../src/features/food/pictures/files.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { todaysCatalog } from "./dish-content.ts";
+import { pressButton } from "./screen-checks.ts";
 
 useAppPage("living-plate-test", [390, 844]);
 
@@ -24,39 +25,37 @@ const dishes = await Promise.all(
   })),
 );
 
-const orders = Object.keys(livingPlateFiles).flatMap((slug) =>
-  everyOrder(slug).map((names) => ({ slug, names, order: names.join(" and ") || "nothing" })),
-);
-
-test.each(orders)(
-  "the plate of $slug with $order, and as usual after a second press on it",
-  async ({ slug, names }) => {
+test.each(Object.keys(livingPlateFiles))(
+  "the plate of %s shows every order, and is as usual after a second press on it",
+  async (slug) => {
     await mountApp(`/food/${slug}`, { content });
     await expect.poll(layers).toContain("always");
     const usual = [layers(), picture()];
-    for (const name of names) await extra(name).click();
-    const wantsNoChili = names.includes("No chili");
-    const wantsLessChili = wantsNoChili || names.includes("Less spicy");
     const hasChili = slug !== "pad-thai";
-    await expect
-      .poll(layers)
-      .toEqual([
-        "always",
-        ...(wantsNoChili || !hasChili ? [] : ["last-chili"]),
-        ...(wantsLessChili || !hasChili ? [] : ["more-chili"]),
-        ...(names.includes("Fried egg") ? ["fried-egg"] : []),
-      ]);
-    expect(picture() !== usual[1]).toBe(
-      names.some(
+    for (const names of everyOrder(slug)) {
+      const order = names.join(" and ") || "nothing";
+      for (const name of names) await pressButton(extra(name));
+      const wantsNoChili = names.includes("No chili");
+      const wantsLessChili = wantsNoChili || names.includes("Less spicy");
+      await expect
+        .poll(layers, { message: order })
+        .toEqual([
+          "always",
+          ...(wantsNoChili || !hasChili ? [] : ["last-chili"]),
+          ...(wantsLessChili || !hasChili ? [] : ["more-chili"]),
+          ...(names.includes("Fried egg") ? ["fried-egg"] : []),
+        ]);
+      const isSeen = names.some(
         (name) => name in portions || name === "Fried egg" || (hasChili && wantsLessChili),
-      ),
-    );
-    const drawn = Object.entries(portions).flatMap(([name, part]) =>
-      names.includes(name) ? [part] : [],
-    );
-    expect(picture()).toContain(`${[slug, ...drawn].join("-")}-layers`);
-    for (const name of names) await extra(name).click();
-    await expect.poll(() => [layers(), picture()]).toEqual(usual);
+      );
+      expect({ order, isSeen: picture() !== usual[1] }).toEqual({ order, isSeen });
+      const drawn = Object.entries(portions).flatMap(([name, part]) =>
+        names.includes(name) ? [part] : [],
+      );
+      expect(picture()).toContain(`${[slug, ...drawn].join("-")}-layers`);
+      for (const name of names) await pressButton(extra(name));
+      await expect.poll(() => [layers(), picture()], { message: order }).toEqual(usual);
+    }
   },
 );
 

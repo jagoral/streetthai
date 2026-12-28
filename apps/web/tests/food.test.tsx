@@ -24,6 +24,7 @@ import {
   focusIsInside,
   rgb,
   settle,
+  pressButton,
 } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
 
@@ -152,7 +153,7 @@ test.each([
   ],
 ])("after %j the line under the list names what else suits", async (choices, reason, names) => {
   mountFood(packDishes(), "/food");
-  for (const choice of choices) await tasteButton(choice).click();
+  for (const choice of choices) await pressButton(tasteButton(choice));
   const list = page.getByRole("list", { name: `Not in this list, ${reason}` });
   await expect.element(list).toBeVisible();
   const named = list.getByRole("link").elements();

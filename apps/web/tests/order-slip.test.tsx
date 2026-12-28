@@ -27,7 +27,7 @@ import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import { mapStorage } from "./map-storage.ts";
 import { shortOrdersOf } from "./short-orders.ts";
-import { boxOf, loadFonts, settle } from "./screen-checks.ts";
+import { boxOf, loadFonts, settle, pressButton } from "./screen-checks.ts";
 import { growText, resetText, zoomText } from "./zoom-text.ts";
 
 afterEach(resetText);
@@ -604,7 +604,7 @@ test("the vendor reads the chosen meat and every extra in Thai", async () => {
   await mountApp("/food/pad-kra-pao", { content: recorded });
   await chooseMeat("minced pork", "Crispy pork");
   const buttons = page.getByRole("group", { name: "Change your order" }).getByRole("button");
-  for (const extra of buttons.elements()) await userEvent.click(extra);
+  for (const extra of buttons.elements()) await pressButton(page.elementLocator(extra));
   await page.getByRole("button", { name: "Show the vendor" }).click();
   const [, , crispy] = shortOrdersOf("pad-kra-pao")?.orders ?? [];
   const changes = await recorded.getOrderChanges("pad-kra-pao");
@@ -628,7 +628,7 @@ test.each([
     await mountApp("/food/pad-kra-pao", { content: recorded });
     const wishes = page.getByRole("group", { name: "Change your order" }).getByRole("button");
     await expect.element(wishes.first()).toBeVisible();
-    for (const wish of wishes.elements()) await userEvent.click(wish);
+    for (const wish of wishes.elements()) await pressButton(page.elementLocator(wish));
     await settle(page.getByRole("main").element());
     const lines = [...document.querySelectorAll('[data-slot="order-line"]')];
     expect(lines).toHaveLength(wishes.elements().length + 1);

@@ -8,7 +8,13 @@ import { mountApp, useAppPage } from "./app-harness.tsx";
 import { changesOf, packDish, todaysCatalog } from "./dish-content.ts";
 import wideLines from "../../../src/content/fixtures/order-lines.json";
 import { frozenCatalog, frozenPack } from "./frozen-pack.ts";
-import { boxOf, expectNoHorizontalOverflow, expectReadable, settle } from "./screen-checks.ts";
+import {
+  boxOf,
+  expectNoHorizontalOverflow,
+  expectReadable,
+  settle,
+  pressButton,
+} from "./screen-checks.ts";
 
 /** Two lines with long word meanings, as they were on 26 December 2026. */
 const wideChanges = dishLinesOf(wideLines, () => true).changes;
@@ -133,7 +139,7 @@ test.each(
   async ({ width, height, names }) => {
     await page.viewport(width, height);
     const { audio } = await mountApp("/food/pad-kra-pao");
-    for (const name of names) await changeButton(name).click();
+    for (const name of names) await pressButton(changeButton(name));
     for (const name of names)
       await expect.element(changeButton(name)).toHaveAttribute("aria-pressed", "true");
     const lines = [

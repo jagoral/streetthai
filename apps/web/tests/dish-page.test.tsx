@@ -11,6 +11,7 @@ import {
   expectNoOverlap,
   expectReadable,
   settle,
+  pressButton,
 } from "./screen-checks.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
 import { manySetsCatalog } from "./word-set-library.ts";
@@ -293,7 +294,8 @@ test.each([
     await mountApp("/food/pad-kra-pao", { content: today });
     const extras = page.getByRole("group", { name: "Change your order" }).getByRole("button");
     await expect.element(extras.first()).toBeVisible();
-    for (const extra of extras.elements().slice(0, 2)) await userEvent.click(extra);
+    for (const extra of extras.elements().slice(0, 2))
+      await pressButton(page.elementLocator(extra));
     await page.getByRole("button", { name: "Show the vendor" }).click();
     await expect.poll(moreBelow).toBe(words);
   },
@@ -326,7 +328,7 @@ test.each([
     const warning = page.getByText(notEverything);
     await expect.element(warning).toBeVisible();
     const extras = page.getByRole("group", { name: "Change your order" }).getByRole("button");
-    for (const extra of extras.elements()) await userEvent.click(extra);
+    for (const extra of extras.elements()) await pressButton(page.elementLocator(extra));
     await settle(page.getByRole("main").element());
     const lines = [...document.querySelectorAll('main [data-slot="order-line"]')];
     expect(lines).toHaveLength(1 + extras.elements().length);
@@ -378,7 +380,7 @@ test.each([
     if (zoom > 1) await zoomText(zoom);
     const extras = page.getByRole("group", { name: "Change your order" }).getByRole("button");
     await expect.element(extras.first()).toBeInTheDocument();
-    for (const extra of extras.elements()) await userEvent.click(extra);
+    for (const extra of extras.elements()) await pressButton(page.elementLocator(extra));
     const main = page.getByRole("main").element();
     await settle(main);
     const back = page.getByRole("link", { name: "Back to Food", exact: true });

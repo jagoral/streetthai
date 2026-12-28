@@ -1,12 +1,13 @@
 import { afterEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { notEverything } from "../src/features/food/dish-words.ts";
+import { foodMemoryKey } from "../src/features/food/food-text.ts";
 import { mountApp } from "./app-harness.tsx";
 import { slot, useRidePage } from "./ball-ride-harness.tsx";
 import { todaysCatalog } from "./dish-content.ts";
 import type { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
-import { boxOf, loadFonts, settle } from "./screen-checks.ts";
+import { boxOf, changeSize, loadFonts, pressButton, settle } from "./screen-checks.ts";
 import { shortOrdersOf } from "./short-orders.ts";
 import { forceText, growText, resetText } from "./zoom-text.ts";
 
@@ -23,19 +24,20 @@ const content = {
   getShortOrders: async (slug: string) => shortOrdersOf(slug),
 };
 
-const wishesOfFive = ["Less spicy", "Fried egg", "Less oil", "Less rice", "More meat"];
+/** Orders as Food keeps them. */
+const usualOrder = "";
+const lessOil = "pad-kra-pao:less-oil";
+const longOrder = "pad-kra-pao:less-spicy,fried-egg,less-oil,less-rice,more-minced-pork";
 
 const withoutWords = "Try it without the words";
 
-const phoneAndLaptop = [
+test.each([
   [390, 844],
   [1280, 800],
-] as const;
-
-test.each(phoneAndLaptop)(
+])(
   "at %i x %i a sentence is heard, said without its words, and compared, and then the whole order",
   async (width, height) => {
-    const audio = await learn(width, height, ["Less oil"]);
+    const audio = await learn(width, height, lessOil);
     for (const [index, name] of ["The dish", "Less oil"].entries()) {
       await isOpen(name);
       expect(now()).toBe("Listen, and say it with the voice.");
@@ -50,7 +52,7 @@ test.each(phoneAndLaptop)(
       await expect.poll(now).toBe("Now you: say it aloud. Then press Play and compare.");
       expect(wordsShow()).toBe(false);
       expect(button("Go on").elements()).toEqual([]);
-      await button("Play this sentence").click();
+      await pressButton(button("Play this sentence"));
       await expect.poll(wordsShow).toBe(true);
       audio.finish();
       await expect
@@ -67,11 +69,9 @@ test.each(phoneAndLaptop)(
       .toBeVisible();
     expect(wordsShow()).toBe(true);
     await button("Play your whole order").click();
-    for (const played of [5, 6]) {
-      await expect.poll(() => audio.started).toHaveLength(played);
-      audio.finish();
-    }
-    await button(withoutWords).click();
+    await linesEnd(audio, 4, 2);
+    await expect.poll(linesWithRing).toEqual([true, false]);
+    await pressButton(button(withoutWords));
     await expect
       .element(page.getByRole("heading", { name: "You are at the stall. Say your whole order." }))
       .toBeVisible();
@@ -79,12 +79,9 @@ test.each(phoneAndLaptop)(
       await expect.element(page.getByText("A bit less oil, please.")).toBeVisible();
       expect(wordsShow()).toBe(false);
       expect(slots("word-meaning").length > 0).toBe(round === 0);
-      await button("Play your whole order").click();
+      await pressButton(button("Play your whole order"));
       await expect.poll(wordsShow).toBe(true);
-      for (const played of [7, 8]) {
-        await expect.poll(() => audio.started).toHaveLength(played + 2 * round);
-        audio.finish();
-      }
+      await linesEnd(audio, 6 + 2 * round, 2);
       await expect.element(button(next)).toBeVisible();
       if (round === 0) await button(next).click();
     }
@@ -96,39 +93,159 @@ test.each(phoneAndLaptop)(
   },
 );
 
+test("on a phone nothing covers the warning on allergies at any step, no word on a button breaks, and the end is in sight", async () => {
+  const audio = await learn(320, 568, lessOil);
+  const covered: string[] = [];
+  const broken: string[] = [];
+  let looks = 0;
+  const look = async (step: string) => {
+    for (const [width, height, text] of [
+      [390, 844, 1],
+      [390, 844, 1.3],
+      [640, 400, 1],
+      [320, 568, 1],
+    ] as const) {
+      if (text !== 1) growText(text);
+      await changeSize(width, height);
+      for (const row of coveredRows(warningOnAllergies()))
+        covered.push(`${step} at ${width} x ${height}, text ${text}: ${row}`);
+      resetText();
+      looks += 1;
+    }
+    forceText(2);
+    await changeSize(320, 640);
+    broken.push(...brokenOnKeys().map((word) => `${step}: ${word}`));
+    resetText();
+    await changeSize(320, 568);
+  };
+  await look("listen");
+  await pressButton(button(withoutWords));
+  await look("try");
+  await pressButton(tab("Less oil"));
+  const letters = button(/^New letters/);
+  await letters.click();
+  await expect
+    .element(page.getByText("with your lips a little round.", { exact: false }))
+    .toBeVisible();
+  await expect.element(letters).toHaveAttribute("aria-expanded", "true");
+  await look("new letters");
+  await pressButton(tab("Whole order"));
+  await look("whole order");
+  await pressButton(button(withoutWords));
+  for (const next of ["Now from English alone", "Once more"]) {
+    await hearOrder(audio, 2);
+    await expect.element(button(next)).toBeVisible();
+    if (next === "Once more") await expectEndInSight();
+    await look(next);
+    if (next !== "Once more") await pressButton(button(next));
+  }
+  expect(looks).toBe(24);
+  expect(covered).toEqual([]);
+  expect(broken).toEqual([]);
+});
+
+test("on a laptop nothing covers the warning on allergies at any step", async () => {
+  const audio = await learn(1280, 720, lessOil);
+  const covered: string[] = [];
+  let looks = 0;
+  const look = async (step: string) => {
+    for (const [width, height] of [
+      [1024, 768],
+      [1280, 720],
+    ] as const) {
+      await changeSize(width, height);
+      for (const row of coveredRows(warningOnAllergies()))
+        covered.push(`${step} at ${width} x ${height}: ${row}`);
+      looks += 1;
+    }
+  };
+  await look("listen");
+  await pressButton(button(withoutWords));
+  await look("try");
+  await pressButton(tab("Less oil"));
+  await pressButton(button(/^New letters/));
+  await look("new letters");
+  await pressButton(tab("Whole order"));
+  await look("whole order");
+  await pressButton(button(withoutWords));
+  for (const next of ["Now from English alone", "Once more"]) {
+    await hearOrder(audio, 2);
+    await expect.element(button(next)).toBeVisible();
+    await look(next);
+    if (next !== "Once more") await pressButton(button(next));
+  }
+  expect(looks).toBe(12);
+  expect(covered).toEqual([]);
+});
+
 test.each([
-  [320, 568, ["Less oil"]],
-  [1280, 720, wishesOfFive],
+  [
+    "phone",
+    [
+      [320, 568],
+      [360, 740],
+      [390, 844],
+    ],
+  ],
+  [
+    "laptop",
+    [
+      [1024, 768],
+      [1280, 800],
+    ],
+  ],
 ] as const)(
-  "at %i x %i the end of a long order says in sight that the Learner can order",
-  async (width, height, wishes) => {
-    const audio = await learn(width, height, wishes);
-    await tab("Whole order").click();
-    const hearOrder = async () => {
-      const before = audio.started.length;
-      await button("Play your whole order").click();
-      for (let line = 1; line <= wishes.length + 1; line += 1) {
-        await expect.poll(() => audio.started).toHaveLength(before + line);
-        audio.finish();
-      }
-    };
-    await hearOrder();
-    await button(withoutWords).click();
-    await hearOrder();
-    await button("Now from English alone").click();
-    await hearOrder();
-    const ready = page.getByRole("heading", { name: "That was your whole order." });
-    await expect.element(ready).toBeInViewport({ ratio: 1 });
-    await expect.element(button("Done")).toBeInViewport({ ratio: 1 });
-    expect(boxOf(ready.element()).top).toBeGreaterThanOrEqual(boxOf(slot("say-it-tabs")).bottom);
+  "on a %s only the words go, and everything else stays in its place",
+  async (_, sizes) => {
+    const [[firstWidth, firstHeight]] = sizes;
+    const audio = await learn(firstWidth, firstHeight, lessOil);
+    for (const [width, height] of sizes) {
+      await changeSize(width, height);
+      await settle(slot("say-it"));
+      const before = places();
+      expect(wordsShow()).toBe(true);
+      await hearAll(audio, "Play this sentence");
+      await pressButton(button(withoutWords));
+      await expect.poll(wordsShow).toBe(false);
+      expect(places(), `${width} x ${height}`).toEqual(before);
+      expect(getComputedStyle(slot("word-meaning")).visibility).toBe("visible");
+      await pressButton(button("Show the words"));
+      await expect.poll(wordsShow).toBe(true);
+      await pressButton(tab("Less oil"));
+      await isOpen("Less oil");
+      await pressButton(tab("The dish"));
+      await isOpen("The dish");
+    }
   },
 );
 
-test("while the voice brings the words back, the button keeps them, and stays in its place", async () => {
-  const audio = await learn(390, 844, []);
-  await button(withoutWords).click();
+test("the words come back in one tap and stay, and a voice that is stopped does not lead on", async () => {
+  const audio = await learn(390, 844, lessOil);
+  await pressButton(button("Play this sentence"));
+  await pressButton(button("Play this sentence"));
+  expect(now()).toBe("Listen, and say it with the voice.");
+  await hearAll(audio, "Play this sentence");
+  await pressButton(button(withoutWords));
+  await expect.poll(wordsShow).toBe(false);
+  await button("Show the words").click();
+  await expect.poll(wordsShow).toBe(true);
+  await isOpen("The dish");
+  await hearAll(audio, "Play this sentence");
+  expect(wordsShow()).toBe(true);
+  await expect.element(button(withoutWords)).toBeVisible();
+  await pressButton(button("Play this sentence"));
+  const { stops } = audio;
+  await tab("Less oil").click();
+  await expect.poll(() => audio.stops).toBeGreaterThan(stops);
+  await expect.element(button("Play this sentence")).toHaveAttribute("aria-pressed", "false");
+});
+
+test("with one sentence the button keeps the words in its place, Once more hides them, and Back leads from the vendor to the end and to the order where it was", async () => {
+  const audio = await learn(390, 664, usualOrder, 120);
+  expect(button("Whole order").elements()).toEqual([]);
+  await pressButton(button(withoutWords));
   const { left, top, width } = boxOf(button("Show the words").element());
-  await button("Play this sentence").click();
+  await pressButton(button("Play this sentence"));
   await expect.poll(wordsShow).toBe(true);
   await expect.element(button("Show the words")).not.toBeInTheDocument();
   expect(boxOf(button("Keep the words").element())).toMatchObject({ left, top, width });
@@ -138,185 +255,71 @@ test("while the voice brings the words back, the button keeps them, and stays in
   audio.finish();
   await expect.element(button(withoutWords)).toBeVisible();
   expect(wordsShow()).toBe(true);
-});
-
-test.each([
-  [320, 568, 1],
-  [390, 844, 1],
-  [390, 844, 1.3],
-  [640, 400, 1],
-  [1024, 768, 1],
-  [1280, 720, 1],
-])(
-  "at %i x %i with text times %f nothing covers the warning on allergies at any step",
-  async (width, height, text) => {
-    if (text !== 1) growText(text);
-    const audio = await learn(width, height, ["Less oil"]);
-    const covered: Record<string, readonly string[]> = {};
-    const look = (step: string) => {
-      covered[step] = coveredRows(warningOnAllergies());
-    };
-    look("listen");
-    await button(withoutWords).click();
-    look("try");
-    await tab("Less oil").click();
-    await button(/^New letters/).click();
-    look("new letters");
-    await tab("Whole order").click();
-    look("whole order");
-    await button(withoutWords).click();
-    for (const next of ["Now from English alone", "Once more"]) {
-      const before = audio.started.length;
-      await button("Play your whole order").click();
-      for (const played of [1, 2]) {
-        await expect.poll(() => audio.started).toHaveLength(before + played);
-        audio.finish();
-      }
-      await expect.element(button(next)).toBeVisible();
-      look(next);
-      if (next !== "Once more") await button(next).click();
-    }
-    expect(Object.keys(covered)).toHaveLength(6);
-    expect(Object.values(covered).flat()).toEqual([]);
-  },
-);
-
-test("after the whole order the ring waits where Play starts, on the first line", async () => {
-  const audio = await learn(390, 844, ["Less oil"]);
-  await tab("Whole order").click();
-  await button("Play your whole order").click();
-  for (const played of [1, 2]) {
-    await expect.poll(() => audio.started).toHaveLength(played);
-    audio.finish();
-  }
-  await expect
-    .poll(() =>
-      slots("say-it-line").map((line) => line.querySelector('[data-slot="ring"]') !== null),
-    )
-    .toEqual([true, false]);
-});
-
-test("Show the words brings them back in one tap, and Play then leaves them there", async () => {
-  const audio = await learn(390, 844, ["Less oil"]);
+  await pressButton(button(withoutWords));
   await hearAll(audio, "Play this sentence");
-  await button(withoutWords).click();
-  await expect.poll(wordsShow).toBe(false);
-  await button("Show the words").click();
-  await expect.poll(wordsShow).toBe(true);
-  await isOpen("The dish");
-  await hearAll(audio, "Play this sentence");
-  expect(wordsShow()).toBe(true);
-  await expect.element(button(withoutWords)).toBeVisible();
-});
-
-test.each([[320, 568], [360, 740], ...phoneAndLaptop, [1024, 768]] as const)(
-  "at %i x %i only the words go, and everything else stays in its place",
-  async (width, height) => {
-    const audio = await learn(width, height, ["Less oil"]);
-    const before = places();
-    await hearAll(audio, "Play this sentence");
-    await button(withoutWords).click();
-    await expect.poll(wordsShow).toBe(false);
-    expect(places()).toEqual(before);
-    expect(getComputedStyle(slot("word-meaning")).visibility).toBe("visible");
-  },
-);
-
-test("Once more hides the words again, and Play keeps the focus", async () => {
-  const audio = await learn(390, 844, []);
-  expect(button("Whole order").elements()).toEqual([]);
-  await sayAlone(audio);
-  await expect.element(button("Show the vendor")).toBeVisible();
-  await button("Once more").click();
-  await expect.poll(wordsShow).toBe(false);
-  await expect.element(button("Play this sentence")).toHaveFocus();
-});
-
-test("a voice that is stopped does not lead on, and another sentence ends it", async () => {
-  const audio = await learn(390, 844, ["Less oil"]);
-  await button("Play this sentence").click();
-  await button("Play this sentence").click();
-  expect(now()).toBe("Listen, and say it with the voice.");
-  await button("Play this sentence").click();
-  const { stops } = audio;
-  await button("Less oil").click();
-  await expect.poll(() => audio.stops).toBeGreaterThan(stops);
-  await expect.element(button("Play this sentence")).toHaveAttribute("aria-pressed", "false");
-});
-
-test("on a phone Back leads from the vendor to the end of the practice, and then to the order where it was", async () => {
-  const audio = await learn(390, 664, [], 120);
-  await sayAlone(audio);
   await button("Show the vendor").click();
   await expect.element(page.getByRole("dialog")).toBeVisible();
   app.router.history.back();
   await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
-  await expect.element(button("Once more")).toBeVisible();
+  await button("Once more").click();
+  await expect.poll(wordsShow).toBe(false);
+  await expect.element(button("Play this sentence")).toHaveFocus();
   app.router.history.back();
   await expect.element(button("Learn to say it")).toHaveFocus();
   expect(window.scrollY).toBe(120);
 });
 
-test("on a laptop one Show the vendor stays, and Escape closes the practice before it leads to Food", async () => {
-  await learn(1280, 800, ["Less oil"]);
+test("on a laptop a wish that is added or taken out leaves the Learner in place, and Escape closes the practice before it leads to Food", async () => {
+  const audio = await learn(1280, 800, lessOil);
   expect(button("Show the vendor").elements()).toHaveLength(1);
-  await tab("Less oil").click();
+  await pressButton(tab("Less oil"));
   await button("Show the vendor").click();
   await expect.element(page.getByRole("dialog")).toBeVisible();
   await userEvent.keyboard("{Escape}");
   await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
   await expect.element(tab("Less oil")).toHaveAttribute("aria-current", "true");
+  await hearAll(audio, "Play this sentence");
+  await pressButton(button(withoutWords));
+  await button("Fried egg").click();
+  await expect.element(tab("Fried egg")).toBeVisible();
+  await isOpen("Less oil");
+  expect(wordsShow()).toBe(false);
+  await pressButton(tab("Whole order"));
+  await pressButton(button("Fried egg").first());
+  await expect.element(tab("Fried egg")).not.toBeInTheDocument();
+  await isOpen("Whole order");
+  await pressButton(tab("Less oil"));
+  await pressButton(button("Less oil").first());
+  await expect
+    .element(page.getByRole("heading", { name: "Pad kra pao with minced pork" }))
+    .toBeVisible();
+  await expect.element(page.elementLocator(slot("say-it"))).toBeVisible();
   await userEvent.keyboard("{Escape}");
   await expect.element(button("Learn to say it")).toHaveFocus();
   await userEvent.keyboard("{Escape}");
   await expect.element(page.getByRole("heading", { level: 1, name: "Food" })).toBeVisible();
 });
 
-test.each([
-  [320, 568, 1],
-  [390, 844, 1],
-  [390, 844, 1.3],
-  [1280, 720, 1],
-])(
-  "at %i x %i with text times %f every one of six sentences is in sight when it opens",
-  async (width, height, text) => {
+test("on a phone every one of six sentences is in sight when it opens, at every size", async () => {
+  await learn(320, 568, longOrder);
+  for (const [width, height, text] of [
+    [320, 568, 1],
+    [390, 844, 1],
+    [390, 844, 1.3],
+  ] as const) {
     if (text !== 1) growText(text);
-    await learn(width, height, wishesOfFive);
-    const row = slot("say-it-tabs");
-    const tabs = [...row.querySelectorAll("button")];
-    expect(tabs).toHaveLength(7);
-    for (const one of tabs) {
-      await userEvent.click(one);
-      await expect.poll(() => one.getAttribute("aria-current")).toBe("true");
-      await settle(row);
-      const [box, around] = [boxOf(one), boxOf(row)];
-      expect(box.left).toBeGreaterThanOrEqual(around.left);
-      expect(box.right).toBeLessThanOrEqual(around.right);
-    }
+    await changeSize(width, height);
+    await expectTabsInSight();
     expect(document.documentElement.scrollWidth).toBe(width);
-    expect(slot("say-it").textContent.split(notEverything)).toHaveLength(2);
-  },
-);
-
-test("with text twice as large no word on the buttons of the practice breaks", async () => {
-  const audio = await learn(320, 640, ["Less oil"]);
-  forceText(2);
-  expect(brokenOnKeys()).toEqual([]);
-  await tab("Whole order").click();
-  await button(withoutWords).click();
-  await button("Play your whole order").click();
-  for (const played of [1, 2]) {
-    await expect.poll(() => audio.started).toHaveLength(played);
-    audio.finish();
   }
-  await expect.element(button("Now from English alone")).toBeVisible();
-  expect(brokenOnKeys()).toEqual([]);
 });
 
-test("on a laptop Play and the ways on stay in sight under a long order", async () => {
-  const audio = await learn(1280, 720, wishesOfFive);
-  await tab("Whole order").click();
-  await button("Play your whole order").click();
+test("on a laptop every sentence of a long order, Play and the ways on stay in sight up to the end", async () => {
+  const audio = await learn(1280, 720, longOrder);
+  await expectTabsInSight();
+  expect(document.documentElement.scrollWidth).toBe(1280);
+  await isOpen("Whole order");
+  await pressButton(button("Play your whole order"));
   for (let line = 0; line < 6; line += 1) {
     await expect.poll(() => audio.started).toHaveLength(line + 1);
     await settle(slot("say-it"));
@@ -329,37 +332,11 @@ test("on a laptop Play and the ways on stay in sight under a long order", async 
     audio.finish();
   }
   await expect.element(button(withoutWords)).toBeInViewport({ ratio: 1 });
-});
-
-test("on a laptop a wish that is added or taken out during the practice leaves the Learner in place", async () => {
-  const audio = await learn(1280, 800, ["Less oil"]);
-  await tab("Less oil").click();
-  await hearAll(audio, "Play this sentence");
-  await button(withoutWords).click();
-  await button("Fried egg").click();
-  await expect.element(tab("Fried egg")).toBeVisible();
-  await isOpen("Less oil");
-  expect(wordsShow()).toBe(false);
-  await tab("Whole order").click();
-  await button("Fried egg").first().click();
-  await expect.element(tab("Fried egg")).not.toBeInTheDocument();
-  await isOpen("Whole order");
-  await tab("Less oil").click();
-  await button("Less oil").first().click();
-  await expect
-    .element(page.getByRole("heading", { name: "Pad kra pao with minced pork" }))
-    .toBeVisible();
-});
-
-test("a new letter opens the help of the sound intro, in place", async () => {
-  await learn(390, 844, ["Less oil"]);
-  await button("Less oil").click();
-  const letters = button(/^New letters/);
-  await letters.click();
-  await expect
-    .element(page.getByText("with your lips a little round.", { exact: false }))
-    .toBeVisible();
-  await expect.element(letters).toHaveAttribute("aria-expanded", "true");
+  await pressButton(button(withoutWords));
+  await hearOrder(audio, 6);
+  await pressButton(button("Now from English alone"));
+  await hearOrder(audio, 6);
+  await expectEndInSight();
 });
 
 function button(name: string | RegExp) {
@@ -373,17 +350,52 @@ function isOpen(name: string) {
 /** Presses Play and lets the voice end. */
 async function hearAll(audio: FakeAudioPlayer, play: string): Promise<void> {
   const before = audio.started.length;
-  await button(play).click();
+  await pressButton(button(play));
   await expect.poll(() => audio.started).toHaveLength(before + 1);
   audio.finish();
   await expect.element(button(play)).toHaveAttribute("aria-pressed", "false");
 }
 
-/** Goes through one sentence to its end. */
-async function sayAlone(audio: FakeAudioPlayer): Promise<void> {
-  await hearAll(audio, "Play this sentence");
-  await button(withoutWords).click();
-  await hearAll(audio, "Play this sentence");
+/** Plays the whole order to its end. */
+async function hearOrder(audio: FakeAudioPlayer, lines: number): Promise<void> {
+  const before = audio.started.length;
+  await pressButton(button("Play your whole order"));
+  await linesEnd(audio, before, lines);
+}
+
+/** Lets the voice say this many lines, one after the other, after those that it has started `before`. */
+async function linesEnd(audio: FakeAudioPlayer, before: number, lines: number): Promise<void> {
+  for (let line = 1; line <= lines; line += 1) {
+    await expect.poll(() => audio.started).toHaveLength(before + line);
+    audio.finish();
+  }
+}
+
+function linesWithRing(): readonly boolean[] {
+  return slots("say-it-line").map((line) => line.querySelector('[data-slot="ring"]') !== null);
+}
+
+async function expectEndInSight(): Promise<void> {
+  const ready = page.getByRole("heading", { name: "That was your whole order." });
+  await expect.element(ready).toBeInViewport({ ratio: 1 });
+  await expect.element(button("Done")).toBeInViewport({ ratio: 1 });
+  expect(boxOf(ready.element()).top).toBeGreaterThanOrEqual(boxOf(slot("say-it-tabs")).bottom);
+}
+
+/** Opens each of six sentences and the whole order, and looks whether its name is in sight then. */
+async function expectTabsInSight(): Promise<void> {
+  const row = slot("say-it-tabs");
+  const tabs = [...row.querySelectorAll("button")];
+  expect(tabs).toHaveLength(7);
+  for (const one of tabs) {
+    one.click();
+    await expect.poll(() => one.getAttribute("aria-current"), { interval: 4 }).toBe("true");
+    await settle(row);
+    const [box, around] = [boxOf(one), boxOf(row)];
+    expect(box.left).toBeGreaterThanOrEqual(around.left);
+    expect(box.right).toBeLessThanOrEqual(around.right);
+  }
+  expect(slot("say-it").textContent.split(notEverything)).toHaveLength(2);
 }
 
 function tab(name: string) {
@@ -392,12 +404,12 @@ function tab(name: string) {
     .getByRole("button", { name, exact: true });
 }
 
-async function learn(width: number, height: number, wishes: readonly string[], scrolled = 0) {
+/** Opens the lesson for an order that Food has kept. */
+async function learn(width: number, height: number, order: string, scrolled = 0) {
   await page.viewport(width, height);
-  app = await mountApp("/food", { content });
+  const local = new Map(order === usualOrder ? [] : [[foodMemoryKey, order]]);
+  app = await mountApp("/food/pad-kra-pao", { content, local, before: ["/food"] });
   await loadFonts();
-  await page.getByRole("link", { name: /^Pad kra pao/ }).click();
-  for (const name of wishes) await button(name).click();
   const start = button("Learn to say it");
   await expect.element(start).toBeVisible();
   await settle(page.getByRole("main").element());
