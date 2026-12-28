@@ -15,6 +15,16 @@ export function isNamedIn(all: Pick<AreaStorage, "getItem">, prefix: string): bo
   }
 }
 
+/**
+ * Whether something that never travels comes along from one area to another, because nothing of its kind is there yet.
+ * Without `to` it is there already, and only becomes theirs.
+ */
+export function comesAlong(all: Pick<AreaStorage, "getItem">, from: string, to?: string): boolean {
+  return [isNamedIn, hasTalkedIn].some(
+    (isIn) => isIn(all, from) && (to === undefined || !isIn(all, to)),
+  );
+}
+
 /** Whether somebody talked at the drinks stall there. It never travels either. */
 export function hasTalkedIn(all: Pick<AreaStorage, "getItem">, prefix: string): boolean {
   return all.getItem(prefix + stallVisitKey) !== null;

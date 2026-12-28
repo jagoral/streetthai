@@ -2,7 +2,10 @@ import { noteFacts, parseDeviceRecord, type DeviceRecord } from "@streetthai/pro
 import type { SessionStore } from "../billing/session-store.ts";
 import { sessionKey } from "../billing/session-store.ts";
 import { lastAccessKey } from "../billing/last-access.ts";
-import { AnsweredElsewhereError } from "../features/account/answered-elsewhere.ts";
+import {
+  AnsweredElsewhereError,
+  MoreLearnedError,
+} from "../features/account/answered-elsewhere.ts";
 import type { UnclaimedProgress } from "../features/account/claim-sheet.tsx";
 import { missedKey } from "../features/answer-drill/missed-store.ts";
 import { noteKeyPrefix } from "../features/saved/saved-notes.ts";
@@ -31,8 +34,8 @@ import { askedOwnerKey } from "./lazy-sync.ts";
 import { recordKey, type AreaRecord, type AreaRecordOptions } from "./area-record.ts";
 import { parseClaims, type Claims } from "./claims.parse.ts";
 import { noteArea, type OldDatabase } from "./delete-old-areas.ts";
-import { isNamedIn } from "./entered.ts";
-import { newSince } from "./new-since.ts";
+import { comesAlong } from "./entered.ts";
+import { isMoreThan, newSince } from "./new-since.ts";
 
 export interface UnclaimedOptions extends Pick<AreaRecordOptions, "today" | "newId"> {
   readonly area: Area;
@@ -108,22 +111,17 @@ async function questionAbout(
     if (!isOfNobody(openAll(), prefix)) return;
     const { entries } = await noteArea(options, prefix);
     const isTheirOld = openAll().getItem(prefix + offeredToKey) !== null;
-    const unknown = newSince(undefined, isTheirOld ? unknownHere(options, entries) : entries);
-    const comesAlong = isNamedIn(openAll(), prefix) && !isNamedIn(openAll(), options.area.prefix());
-    found = unknown && {
-      ...unknown,
-      ...(isTheirOld && { isAskedOfThemAlone: true }),
-      ...(comesAlong && { hasNameToo: true }),
-    };
+    found = foundIn(options, prefix, entries);
     if (isTheirOld && found === undefined) openAll().setItem(prefix + removedKey, "1");
   });
+  const shown = found;
   return (
-    found && {
-      found,
+    shown && {
+      found: shown,
       account: session.read()?.email ?? "",
       async yes() {
         await options.openOwn();
-        await options.inAreaTurn(() => take(options, prefix));
+        await options.inAreaTurn(() => take(options, prefix, shown));
       },
       no: () =>
         options.inAreaTurn(async () => {
@@ -133,6 +131,23 @@ async function questionAbout(
             throw new AnsweredElsewhereError("it is taken already");
           noteNo(openAll(), prefix, learnerId);
         }),
+    }
+  );
+}
+
+function foundIn(
+  options: UnclaimedOptions,
+  prefix: string,
+  entries: DeviceRecord["entries"],
+): UnclaimedProgress | undefined {
+  const all = options.openAll();
+  const isTheirOld = all.getItem(prefix + offeredToKey) !== null;
+  const unknown = newSince(undefined, isTheirOld ? unknownHere(options, entries) : entries);
+  return (
+    unknown && {
+      ...unknown,
+      ...(isTheirOld && { isAskedOfThemAlone: true }),
+      ...(comesAlong(all, prefix, options.area.prefix()) && { hasNameToo: true }),
     }
   );
 }
@@ -209,9 +224,13 @@ function openedIn(all: AreaStorage, prefix: string): number {
 
 /**
  * Copies first and marks the other area only then, so that a stop in between loses nothing: the question comes once
- * more, and what was copied is known by its ids.
+ * more, and what was copied is known by its ids. From the first copy on nobody else is asked about that area.
  */
-async function take(options: UnclaimedOptions, prefix: string): Promise<void> {
+async function take(
+  options: UnclaimedOptions,
+  prefix: string,
+  shown: UnclaimedProgress,
+): Promise<void> {
   const { area, openAll, record } = options;
   const check = () => {
     if (!isTheirs(options)) throw new RangeError("somebody else is signed in now");
@@ -220,10 +239,15 @@ async function take(options: UnclaimedOptions, prefix: string): Promise<void> {
   if (!areasToOffer(options).includes(prefix))
     throw new AnsweredElsewhereError("another tab has said yes");
   const { entries } = await noteArea(options, prefix);
-  await record.take({ entries: withoutRemovals(entries) }, () => isTheirs(options));
+  if (isMoreThan(shown, foundIn(options, prefix, entries)))
+    throw new MoreLearnedError("more was learned there");
+  await record.take({ entries: withoutRemovals(entries) }, () => {
+    if (!isTheirs(options)) return false;
+    openAll().setItem(prefix + offeredToKey, area.openStorage().getItem(ownerKey) ?? "");
+    return true;
+  });
   check();
   copyWhatIsMissing(openAll(), prefix, area.prefix());
-  openAll().setItem(prefix + offeredToKey, area.openStorage().getItem(ownerKey) ?? "");
   openAll().setItem(prefix + removedKey, "1");
 }
 

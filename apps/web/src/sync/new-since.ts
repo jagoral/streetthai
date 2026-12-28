@@ -29,6 +29,16 @@ export function newSince(kept: Entries | undefined, now: Entries): UnclaimedProg
   };
 }
 
+/** Whether more is new now than somebody was shown. */
+export function isMoreThan(shown: UnclaimedProgress, now: UnclaimedProgress | undefined): boolean {
+  if (now === undefined) return false;
+  return (
+    now.phrases.some((id) => !shown.phrases.includes(id)) ||
+    (now.isAnythingRemoved === true && shown.isAnythingRemoved !== true) ||
+    (now.hasNameToo === true && shown.hasNameToo !== true)
+  );
+}
+
 /**
  * What an area of nobody gets after a no: what is new, without what the record knew about the same phrase. What the
  * other person took away from the owner, such as a save, only goes.

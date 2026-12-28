@@ -197,7 +197,8 @@ function RootComponent() {
   );
   /** No question stands in the way of paying. It comes on the next page. */
   const isPaying = useChildMatches({
-    select: (matches) => matches.some(({ routeId }) => routeId === "/plans"),
+    select: (matches) =>
+      matches.some(({ routeId }) => routeId === "/plans" || routeId === "/settings/pass"),
   });
   const isWhole = useChildMatches({
     select: (matches) =>

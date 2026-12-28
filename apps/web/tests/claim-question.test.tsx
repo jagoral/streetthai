@@ -2,7 +2,10 @@ import { createRoot } from "react-dom/client";
 import { afterEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { ClaimQuestion } from "../src/features/account/claim-question.tsx";
-import { AnsweredElsewhereError } from "../src/features/account/answered-elsewhere.ts";
+import {
+  AnsweredElsewhereError,
+  MoreLearnedError,
+} from "../src/features/account/answered-elsewhere.ts";
 import { PaymentOpenError } from "../src/lib/payment-hold.ts";
 import type { UnclaimedQuestion } from "../src/sync/unclaimed.ts";
 import {
@@ -116,7 +119,7 @@ test.each([
     await expect.element(confirm).toBeVisible();
     await settle(confirm.element());
     expect(confirm.element().textContent).toContain(
-      `What was removed here is removed from your account too. The app also uses the name, the country or the work that was entered on this ${device}.`,
+      `What was removed here is removed from your account too. The app then also uses the name, the country, the work or the last talk at the drinks stall from this ${device}.`,
     );
     expectNoHorizontalOverflow(confirm.element());
     expectTargets(confirm.element());
@@ -142,11 +145,23 @@ test("a yes that failed says so, and the next one can work", async () => {
   await button("Put them into my account").click();
   await expect
     .element(confirm.getByRole("alert"))
-    .toHaveTextContent("That did not work. Please try again.");
+    .toHaveTextContent("Not everything was added. Please try again.");
   expect(calls).toEqual([]);
   await button("Put them into my account").click();
   await expect.poll(() => calls).toEqual(["load anew"]);
 });
+
+test.each([
+  ["yes", ["Yes, they are mine", "Put them into my account"]],
+  ["no", ["No, they are not mine"]],
+] as const)(
+  "after a %s, when another tab has learned more, the app loads anew, so that the whole list is shown",
+  async (answer, taps) => {
+    const calls = await open({ [answer]: () => Promise.reject(new MoreLearnedError()) });
+    for (const name of taps) await button(name).click();
+    await expect.poll(() => calls).toEqual(["load anew"]);
+  },
+);
 
 test("a no while a payment is open in another tab says what to do first", async () => {
   const calls = await open({ no: () => Promise.reject(new PaymentOpenError()) });

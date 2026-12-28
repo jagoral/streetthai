@@ -46,6 +46,45 @@ test.each([
   expect(session.read()).toEqual(left);
 });
 
+test("each request that hears of the end ends the session, also one about the Pass", async () => {
+  const session = createSessionStore(mapStorage());
+  const api = createHttpBillingApiClient({
+    session,
+    fetch: async () =>
+      Response.json({ error: { code: "session-ended", message: "" } }, { status: 401 }),
+  });
+  for (const ask of [api.cancelPass, api.turnPassOnAgain, api.changeCard]) {
+    session.write(signedInWith("t1"));
+    await expect(ask()).rejects.toMatchObject({ code: "session-ended" });
+    expect(session.read()).toBeNull();
+  }
+});
+
+test("a sign-out tells the server also when another tab has moved the session", async () => {
+  const session = createSessionStore(mapStorage());
+  const told: unknown[] = [];
+  const api = createHttpBillingApiClient({
+    session,
+    fetch: async (_, init) => {
+      told.push(new Headers(init?.headers).get("authorization"));
+      return Response.json({});
+    },
+  });
+  await api.signOut(signedInWith("t1"));
+  expect(told).toEqual(["Bearer t1"]);
+});
+
+test("whoever listens hears of a session that another tab wrote", () => {
+  const storage = mapStorage();
+  const here = createSessionStore(storage);
+  const heard: unknown[] = [];
+  here.subscribe(() => heard.push(here.read()?.token));
+  createSessionStore(storage).write(signedInWith("t1"));
+  expect(heard).toEqual([]);
+  here.refresh();
+  expect(heard).toEqual(["t1"]);
+});
+
 test.each([
   ["what the owner learned is noted first, and then the session ends", true, null],
   ["a session of which nothing could be noted stays for the next request", false, "t1"],

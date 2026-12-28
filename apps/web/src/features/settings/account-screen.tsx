@@ -121,7 +121,7 @@ export async function signOut(
     const isAllSent = await sharedBrowser.sendLast?.().catch(() => false);
     await leaveArea(sharedBrowser, signedIn);
     noteSignOut(sharedBrowser.openAll().getItem(areaKey) ?? "", isAllSent === true);
-    void runBestEffort(() => billingApi.signOut());
+    void runBestEffort(() => billingApi.signOut(signedIn));
     sharedBrowser.loadAnew("/");
     return true;
   }

@@ -12,6 +12,7 @@ import {
   areaKey,
   createArea,
   isVouched,
+  keysOf,
   ownerKey,
   offeredToKey,
   removedKey,
@@ -21,9 +22,11 @@ import { enterArea, leaveArea, type SharedBrowser } from "../src/lib/area-owners
 import { endAndHide, endedAreas } from "../src/lib/ended-area.ts";
 import { holdPayment, isPaying, PaymentOpenError } from "../src/lib/payment-hold.ts";
 import { holdArea } from "../src/sync/area-hold.ts";
+import { MoreLearnedError } from "../src/features/account/answered-elsewhere.ts";
 import { AreaLeftError, onlyInTurn, recordKey } from "../src/sync/area-record.ts";
 import { copyPass } from "../src/sync/browser-sync.ts";
 import { createSync } from "../src/sync/create-sync.ts";
+import { claimsKey } from "../src/sync/unclaimed.ts";
 import { ProgressServer } from "./progress-server.ts";
 
 const ann = { learnerId: "id-of-ann", email: "ann", token: "token-of-ann" };
@@ -271,27 +274,60 @@ test("after a session has ended learning goes on, and nothing of it is sent befo
   expect(await tab.sync.findUnclaimed()).toBeUndefined();
 });
 
+test.each(["yes", "no"] as const)(
+  "a %s is refused when another tab has learned something since the question, and the next question names it",
+  async (answer) => {
+    const server = new ProgressServer();
+    const tab = await learnedAfterTheEnd(server);
+    tab.session.write(annAgain);
+    const question = await tab.sync.findUnclaimed();
+    createPlaceStore(tab.area.openStorage).open({ id: "sorry" });
+
+    await expect(question?.[answer]()).rejects.toThrow(MoreLearnedError);
+    expect(isVouched(tab.area.openStorage(), annAgain.token)).toBe(false);
+    expect(localStorage.getItem(areaKey) ?? "").toBe(tab.area.prefix());
+    const next = await tab.sync.findUnclaimed();
+    expect(next?.found.phrases.toSorted()).toEqual(["sorry", "thank-you"]);
+    await next?.yes();
+    await tab.sync.sendLast();
+    expect(heldBy(server)).toEqual(["hello", "sorry", "thank-you"]);
+  },
+);
+
 test("a yes says that it did not work when another tab leaves the area in that moment", async () => {
   const tab = await learnedAfterTheEnd(new ProgressServer());
   tab.session.write(annAgain);
   const question = await tab.sync.findUnclaimed();
-  const isFree = Promise.withResolvers<void>();
-  const isHeld = Promise.withResolvers<void>();
-  const other = navigator.locks.request("streetthai.saved", () => {
-    isHeld.resolve();
-    return isFree.promise;
-  });
-  await isHeld.promise;
+  const beforeTheLook = holdSaves();
+  await beforeTheLook.isHeld;
   const answer = question?.yes().then(
     () => "added",
     (error: unknown) => error,
   );
+  await expect.poll(async () => (await navigator.locks.query()).pending?.length).toBe(1);
+  const beforeTheNote = holdSaves();
+  await beforeTheLook.free();
   await expect.poll(() => isVouched(tab.area.openStorage(), annAgain.token)).toBe(true);
   localStorage.setItem(areaKey, "area-of-another-tab:");
-  isFree.resolve();
+  await beforeTheNote.free();
   expect(await answer).toBeInstanceOf(AreaLeftError);
-  await other;
 });
+
+/** Holds the turns of Save, as a tap in another tab does. */
+function holdSaves() {
+  const isFree = Promise.withResolvers<void>();
+  const isHeld = Promise.withResolvers<void>();
+  const turn = navigator.locks.request("streetthai.saved", () => {
+    isHeld.resolve();
+    return isFree.promise;
+  });
+  const free = async () => {
+    isFree.resolve();
+    await turn;
+  };
+  open.push(free);
+  return { isHeld: isHeld.promise, free };
+}
 
 test("a no keeps what was known, and only what is new stays apart, for whoever learned it", async () => {
   const server = new ProgressServer();
@@ -699,6 +735,42 @@ test("the question about phrases says when a name comes along, before a sign-in 
   bens.area.openStorage().setItem(conversationKey, JSON.stringify({ name: "Ben" }));
   const [again] = await bens.sync.findAllUnclaimed();
   expect(again?.found, "Ben has a name of his own here").not.toHaveProperty("hasNameToo");
+});
+
+test("the question about phrases says when a talk at the drinks stall comes along", async () => {
+  const guest = await openTab(new ProgressServer());
+  const talk = JSON.stringify({ visits: 1, drink: "an iced tea", baht: 40, said: [] });
+  guest.area.openStorage().setItem(stallVisitKey, talk);
+  guest.places.open({ id: "hello" });
+  await enterArea(guest.browser, guest.session, ben);
+  const question = await guest.sync.findUnclaimed();
+  expect(question?.found).toMatchObject({ opened: 1, hasNameToo: true });
+  await question?.no();
+  await guest.close();
+  const bens = await openTab(new ProgressServer());
+  const [offered] = await bens.sync.findAllUnclaimed();
+  expect(offered?.found).toMatchObject({ opened: 1, hasNameToo: true });
+});
+
+test("a yes that stops half-way is finished by the next one, and nobody else is asked meanwhile", async () => {
+  const guest = await openTab(new ProgressServer());
+  await guest.bank.save("hello", new Date(`${today}T10:00:00.000Z`));
+  guest.places.open({ id: "hello" });
+  await enterArea(guest.browser, guest.session, ben);
+  await (await guest.sync.findUnclaimed())?.no();
+  await guest.close();
+  const bens = await openTab(new ProgressServer());
+  const [offered] = await bens.sync.findAllUnclaimed();
+  const refused = keysOf(localStorage).find((key) => key.endsWith(claimsKey)) ?? "";
+  const prefix = refused.slice(0, -claimsKey.length);
+  const change = bens.db.memoryBank.change;
+  bens.db.memoryBank.change = () => Promise.reject(new Error("the disk is full"));
+  await expect(offered?.yes()).rejects.toThrow("the disk is full");
+  expect(localStorage.getItem(prefix + offeredToKey)).toBe(ben.learnerId);
+  bens.db.memoryBank.change = change;
+  await offered?.yes();
+  expect((await bens.bank.documents()).map(({ id }) => id)).toEqual(["hello"]);
+  expect(await bens.sync.findAllUnclaimed()).toEqual([]);
 });
 
 test("a sign-out knows whether the account holds everything", async () => {

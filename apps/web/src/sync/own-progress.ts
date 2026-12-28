@@ -20,7 +20,10 @@ import {
   type AreaStorage,
 } from "../lib/area.ts";
 import type { UnclaimedProgress } from "../features/account/claim-sheet.tsx";
-import { AnsweredElsewhereError } from "../features/account/answered-elsewhere.ts";
+import {
+  AnsweredElsewhereError,
+  MoreLearnedError,
+} from "../features/account/answered-elsewhere.ts";
 import { beforeLearning, type SharedBrowser } from "../lib/area-owners.ts";
 import type { InTurn } from "../lib/in-turn.ts";
 import { PaymentOpenError } from "../lib/payment-hold.ts";
@@ -31,9 +34,9 @@ import {
   type AreaRecordOptions,
 } from "./area-record.ts";
 import type { OldDatabase } from "./delete-old-areas.ts";
-import { hasTalkedIn, isNamedIn } from "./entered.ts";
+import { comesAlong } from "./entered.ts";
 import { beginArea, fillArea } from "./new-area.ts";
-import { newSince, shareOfOthers } from "./new-since.ts";
+import { isMoreThan, newSince, shareOfOthers } from "./new-since.ts";
 import { noteNo, type UnclaimedQuestion } from "./unclaimed.ts";
 
 export interface OwnProgressOptions
@@ -88,19 +91,28 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
     return isTheirs ? signedIn : null;
   }
 
+  /** What is new since it was last known that all of it is theirs. */
+  async function lookForNew(): Promise<UnclaimedProgress | undefined> {
+    const { kept, now } = await record.look();
+    const learned = newSince(kept?.entries, now.entries);
+    if (kept !== undefined) return learned;
+    if (learned === undefined) return enteredBefore(area.openStorage());
+    return { ...learned, ...(comesAlong(area.openStorage(), "") && { hasNameToo: true }) };
+  }
+
+  async function refuseWhenMore(shown: UnclaimedProgress): Promise<void> {
+    if (isMoreThan(shown, await lookForNew()))
+      throw new MoreLearnedError("another tab has learned something");
+  }
+
   async function find(): Promise<UnclaimedQuestion | undefined> {
     const asked = signedInHere();
     if (asked === null || isVouched(area.openStorage(), asked.token)) return undefined;
-    const { kept, now } = await record.look();
     const stillHere = () => {
       const signedIn = signedInHere();
       return signedIn?.token === asked.token ? signedIn : undefined;
     };
-    const learned = newSince(kept?.entries, now.entries);
-    const comesAlong = kept === undefined && isNamedIn(area.openStorage(), "");
-    const found =
-      (learned && { ...learned, ...(comesAlong && { hasNameToo: true }) }) ??
-      (kept === undefined ? enteredBefore(area.openStorage()) : undefined);
+    const found = await lookForNew();
     if (found === undefined) {
       if (stillHere() !== undefined) {
         vouch(area.openStorage(), asked.token);
@@ -114,6 +126,8 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
       yes: () =>
         inAreaTurn(async () => {
           if (stillHere() === undefined) throw new RangeError("somebody else is signed in now");
+          if (!isVouched(area.openStorage(), asked.token)) await refuseWhenMore(found);
+          if (stillHere() === undefined) throw new RangeError("somebody else is signed in now");
           vouch(area.openStorage(), asked.token);
           for (const key of [guestsFirstKey, onlyOwnerKey]) area.openStorage().removeItem(key);
           await record.note(() => stillHere() !== undefined).catch(onlyWhenLeft);
@@ -125,6 +139,7 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
           if (isVouched(area.openStorage(), asked.token))
             throw new AnsweredElsewhereError("another tab has said yes");
           if (await options.isPaying()) throw new PaymentOpenError();
+          await refuseWhenMore(found);
           await partFrom(signedIn);
         }),
     };
@@ -198,8 +213,9 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
  */
 function enteredBefore(storage: AreaStorage): UnclaimedProgress | undefined {
   if (storage.getItem(guestsFirstKey) === null) return undefined;
-  const isAnything = isNamedIn(storage, "") || hasTalkedIn(storage, "");
-  return isAnything ? { opened: 0, saved: 0, phrases: [], isOnlyAboutThem: true } : undefined;
+  return comesAlong(storage, "")
+    ? { opened: 0, saved: 0, phrases: [], isOnlyAboutThem: true }
+    : undefined;
 }
 
 /** What could not be noted now is noted at the next exchange, but not in an area that was left meanwhile. */

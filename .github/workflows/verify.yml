@@ -29,6 +29,7 @@ on:
       - apps/web/src/lib/*area*.ts
       - apps/web/src/lib/payment-hold.ts
       - apps/web/src/lib/reloaded-page.ts
+      - apps/web/src/lib/signed-out.ts
       - apps/web/src/server/**
       - apps/web/src/sync/**
       - apps/web/tests/area-walks.ts
@@ -77,6 +78,7 @@ on:
       - apps/web/src/lib/*area*.ts
       - apps/web/src/lib/payment-hold.ts
       - apps/web/src/lib/reloaded-page.ts
+      - apps/web/src/lib/signed-out.ts
       - apps/web/src/server/**
       - apps/web/src/sync/**
       - apps/web/tests/area-walks.ts

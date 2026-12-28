@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PaymentOpenError } from "../../lib/payment-hold.ts";
 import type { UnclaimedQuestion } from "../../sync/unclaimed.ts";
-import { AnsweredElsewhereError } from "./answered-elsewhere.ts";
+import { AnsweredElsewhereError, MoreLearnedError } from "./answered-elsewhere.ts";
 import { ClaimSheet, type ClaimSheetProps } from "./claim-sheet.tsx";
 import { ConfirmSheet } from "./confirm-sheet.tsx";
 import { answerClassName, QuestionSheet } from "./question-sheet.tsx";
@@ -28,7 +28,8 @@ export function ClaimDialog({ question, onClose, loadAnew, ...sheet }: ClaimDial
       await says();
       loadAnew();
     } catch (error) {
-      if (error instanceof AnsweredElsewhereError) setStep("answered elsewhere");
+      if (error instanceof MoreLearnedError) loadAnew();
+      else if (error instanceof AnsweredElsewhereError) setStep("answered elsewhere");
       else setStep(error instanceof PaymentOpenError ? "paying" : "failed");
     }
   }
@@ -65,7 +66,7 @@ export function ClaimDialog({ question, onClose, loadAnew, ...sheet }: ClaimDial
         found={found}
         account={account}
         meaningOf={sheet.meaningOf}
-        problem={problems[step]}
+        problem={step === "failed" ? notAllAdded : problems[step]}
         isAdding={step === "busy"}
         onConfirm={() => void carryOut(question.yes)}
         onBack={() => show(false)}
@@ -97,6 +98,9 @@ const problems: Partial<Record<Step, string>> = {
   failed: "That did not work. Please try again.",
   paying: "A payment is open in another tab. Finish it or close it first, and then answer here.",
 };
+
+/** A yes that stopped half-way can have added some of it. The next one adds the rest. */
+const notAllAdded = "Not everything was added. Please try again.";
 
 /** By the number of phrases: none, one, and more. */
 const addedWords = [

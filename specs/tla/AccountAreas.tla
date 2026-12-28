@@ -28,8 +28,10 @@
     - apps/web/src/sync/delete-old-areas.ts: Delete = deleteOldAreas. The code keeps a hidden area until somebody removes it.
     - apps/web/src/sync/area-hold.ts: tabArea, as other tabs see it
     - apps/web/src/features/account/claim-dialog.tsx: SayYes and Claim are the tap in ConfirmSheet. The yes before it writes
-        nothing, so a stop between the two is a stop before the step.
-    - apps/web/src/sync/unclaimed.ts: Claim = the yes of findUnclaimed
+        nothing, so a stop between the two is a stop before the step. An answer that is refused, because another tab has
+        learned something since the question, changes nothing either.
+    - apps/web/src/sync/unclaimed.ts: Claim = the yes of findUnclaimed. The code names the account in offeredToKey with the
+        first write, so a stop inside the step asks only the same person again.
         The area stays there without its facts, and Delete asks again whether all of it was sent. In the code the
         facts stay in it with a mark, and deleteOldAreas asks whether anything is new since the yes.
     - packages/db/lib/delete-db.ts, emptyDb: the first area is emptied and its database stays, because a tab from before

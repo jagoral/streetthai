@@ -172,6 +172,18 @@ test("a sign-out without a signal keeps what was not sent, and sends it after th
   await laptop.expectSaved("hello");
 });
 
+test("a second tab asks too when somebody signs in in the first", async ({ browser }) => {
+  const laptop = await Device.open(browser, "laptop");
+  await laptop.save("hello");
+  const second = await laptop.secondTab();
+  await laptop.visit("/phrases/sorry", second);
+  await laptop.signInAgain(emailOf("ann"));
+  await expect(
+    laptop.page.getByRole("button", { name: /^Yes, (it is|they are) mine$/ }),
+  ).toBeVisible();
+  await expect(second.getByRole("button", { name: /^Yes, (it is|they are) mine$/ })).toBeVisible();
+});
+
 test("after a session has ended nobody sees the phrases, in no tab, until their owner signs in", async ({
   browser,
 }) => {
@@ -185,7 +197,9 @@ test("after a session has ended nobody sees the phrases, in no tab, until their 
   await laptop.page.goto("/phrases/sorry");
   await laptop.tapSave(true);
   await laptop.endSessionsOf(ann);
+  const refused = laptop.page.waitForResponse((response) => response.status() === 401);
   await laptop.page.reload();
+  await refused;
   await expect(laptop.page.getByRole("button", { name: "Save phrase" })).toHaveAttribute(
     "aria-pressed",
     "true",

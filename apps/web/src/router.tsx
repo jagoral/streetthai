@@ -18,7 +18,7 @@ import { createSystemClock } from "./billing/clock.ts";
 import { createLastAccess } from "./billing/last-access.ts";
 import { createBrowserPaddleAdapter } from "./billing/paddle-adapter.ts";
 import { createPaymentNotes } from "./billing/payment-note.ts";
-import { createBrowserSessionStore } from "./billing/session-store.ts";
+import { createBrowserSessionStore, sessionKey } from "./billing/session-store.ts";
 import { BUILD_MODE } from "./build-mode.ts";
 import { AppErrorView } from "./components/app-error-view.tsx";
 import { PageNotFound } from "./components/page-problem.tsx";
@@ -114,6 +114,9 @@ export function getRouter() {
     keepToOwner();
     stayInArea = followArea(window, area, openDeviceStorage, loadAnew, keepToOwner);
     session.subscribe(hold);
+    window.addEventListener("storage", ({ key }) => {
+      if (key?.endsWith(sessionKey)) session.refresh();
+    });
   }
   const clips = createKeptClips({
     address: soundAddress,
