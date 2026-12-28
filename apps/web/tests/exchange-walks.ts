@@ -90,6 +90,7 @@ export function tabOf(device: Device, locks: AreaLocks, ask: AskAccount) {
   const news: string[] = [];
   const exchange = createExchange({
     isAllTheirs: async () => true,
+    noteLast: async (end) => void (await device.area.note(undefined, end)),
     area,
     session,
     record: device.area,

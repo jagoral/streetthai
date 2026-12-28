@@ -8,7 +8,7 @@ import { createProductionApi } from "../src/server/api.ts";
 /**
  * The built app and the production API on a real Postgres, at one address. Only the sender of the emails is another one:
  * it keeps the codes, and `/test/code` answers them. `/test/hold` keeps the row of an account locked until so many
- * requests wait for it, so that they all meet at the very same moment. `/test/end-sessions` does what 90 days without a visit do.
+ * requests wait for it, so that they all meet at the very same moment. `/test/waiting` answers once so many wait. `/test/end-sessions` does what 90 days without a visit do.
  */
 const host = "127.0.0.1";
 const web = join(import.meta.dirname, "..");
@@ -28,6 +28,8 @@ const appAddress = process.env["TWO_DEVICES_APP"] ?? (await startBuiltApp());
 
 const sql = new SQL(url);
 const codes = new Map<string, string>();
+/** The process of the database that holds the row of an account, by email. */
+const holders = new Map<string, number>();
 let api: ReturnType<typeof createProductionApi> | undefined;
 
 const server = Bun.serve({
@@ -38,6 +40,10 @@ const server = Bun.serve({
     const email = searchParams.get("email") ?? "";
     if (pathname === "/test/code") return new Response(codes.get(email) ?? "");
     if (pathname === "/test/hold") return hold(email, Number(searchParams.get("until")));
+    if (pathname === "/test/waiting") {
+      await untilWaiting(email, Number(searchParams.get("count")));
+      return new Response();
+    }
     if (pathname === "/test/delete-account") {
       await sql`delete from "user" where email = ${email}`;
       return new Response();
@@ -92,19 +98,28 @@ async function hold(email: string, until: number): Promise<Response> {
     .begin(async (tx) => {
       await tx`select 1 from learner_progress p join "user" u on u.id = p.learner_id
         where u.email = ${email} for update of p`;
+      const [own] = await tx`select pg_backend_pid() as pid`;
+      holders.set(email, own.pid);
       isHeld.resolve();
-      while ((await waitingNow()) < until) await Bun.sleep(5);
+      await untilWaiting(email, until);
     })
     .catch(isHeld.reject);
   await isHeld.promise;
   return new Response();
 }
 
-async function waitingNow(): Promise<number> {
-  const [row] = await sql`select count(*)::int as count from pg_stat_activity
-    where datname = current_database() and wait_event_type = 'Lock'
-      and (query like '%learner_progress%' or query like '%"user"%')`;
-  return row.count;
+/** Counts who waits for the holder of this account, also behind somebody else who waits. Other accounts do not count. */
+async function untilWaiting(email: string, count: number): Promise<void> {
+  const holder = holders.get(email) ?? 0;
+  while (true) {
+    const [row] = await sql`with recursive waiting(pid) as (
+        select pid from pg_stat_activity where ${holder}::int = any(pg_blocking_pids(pid))
+        union
+        select a.pid from pg_stat_activity a join waiting w on w.pid = any(pg_blocking_pids(a.pid))
+      ) select count(*)::int as count from waiting`;
+    if (row.count >= count) return;
+    await Bun.sleep(5);
+  }
 }
 
 async function startBuiltApp(): Promise<string> {

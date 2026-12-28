@@ -40,9 +40,10 @@ export type SyncedBank = Pick<MemoryBank, "documents" | "change" | "remove" | "r
 export interface AreaRecord {
   /**
    * Notes what is new in the area, and answers what to send. `mayNote` is asked in the moment of the writing: when it
-   * says no, nothing is noted, and it rejects with `AreaLeftError`.
+   * says no, nothing is noted, and it rejects with `AreaLeftError`. `whenNoted` is called in the same moment, so that
+   * nothing can be learned in between.
    */
-  note(mayNote?: () => boolean): Promise<ProgressRequest>;
+  note(mayNote?: () => boolean, whenNoted?: () => void): Promise<ProgressRequest>;
   /** The same without writing it down: the record as it was kept, and as it would be now. */
   look(): Promise<LookedAt>;
   /** Joins the answer to a request of `note`, and shows it in the area. Answers the record as it is now. */
@@ -129,7 +130,7 @@ export function createAreaRecord(options: AreaRecordOptions): AreaRecord {
   }
 
   return {
-    async note(mayNote = always) {
+    async note(mayNote = always, whenNoted = () => {}) {
       const memoryBank = await options.openMemoryBank();
       let request: ProgressRequest | undefined;
       await inTurn(async () => {
@@ -137,6 +138,7 @@ export function createAreaRecord(options: AreaRecordOptions): AreaRecord {
         if (!mayNote()) throw new AreaLeftError();
         const { record } = notedWith(bank);
         keep(record);
+        whenNoted();
         request = nextRequest(record);
       });
       if (request === undefined) throw new RangeError("the turn ended before the area was noted");

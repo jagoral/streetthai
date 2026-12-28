@@ -130,3 +130,30 @@ test("without turns nothing is read, written or sent", async () => {
 function never(): Promise<never> {
   return Promise.reject(new Error("the Memory Bank was asked"));
 }
+
+test("whoever waits for the note hears of it before anything else can happen, so a session ends without a gap", async () => {
+  const order: string[] = [];
+  const storage = mapStorage();
+  const record = createAreaRecord({
+    openStorage: () => ({
+      ...storage,
+      setItem(key, value) {
+        storage.setItem(key, value);
+        if (key !== recordKey) return;
+        order.push("noted");
+        queueMicrotask(() => order.push("a tap"));
+      },
+    }),
+    openMemoryBank: async () => ({
+      documents: async () => [],
+      change: async () => {},
+      remove: async () => {},
+      restore: async () => {},
+    }),
+    inTurn: (work) => work(),
+    today: () => today,
+    newId: () => "id",
+  });
+  await record.note(undefined, () => order.push("the session ends"));
+  expect(order).toEqual(["noted", "the session ends", "a tap"]);
+});

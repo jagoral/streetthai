@@ -6,16 +6,17 @@ import { createPaymentNotes } from "../src/billing/payment-note.ts";
 import { createBrowserSessionStore } from "../src/billing/session-store.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
-import { areaKey, createArea, ownerKey, offeredToKey, vouch } from "../src/lib/area.ts";
+import { areaKey, createArea, ownerKey, offeredToKey, removedKey, vouch } from "../src/lib/area.ts";
 import { enterArea, leaveArea, type SharedBrowser } from "../src/lib/area-owners.ts";
 import { holdPayment, isPaying, PaymentOpenError } from "../src/lib/payment-hold.ts";
 import { holdArea } from "../src/sync/area-hold.ts";
-import { onlyInTurn } from "../src/sync/area-record.ts";
+import { onlyInTurn, recordKey } from "../src/sync/area-record.ts";
 import { copyPass } from "../src/sync/browser-sync.ts";
 import { createSync } from "../src/sync/create-sync.ts";
 import { ProgressServer } from "./progress-server.ts";
 
 const ann = { learnerId: "id-of-ann", email: "ann", token: "token-of-ann" };
+const ben = { learnerId: "id-of-ben", email: "ben", token: "token-of-ben" };
 const today = "2026-12-27";
 const openAll = () => window.localStorage;
 const storage = getRxStorageDexie();
@@ -284,7 +285,6 @@ test("a no keeps what was known, and only what is new stays apart, for whoever l
 
   await leaveArea(after.browser, annAgain);
   await after.close();
-  const ben = { learnerId: "id-of-ben", email: "ben", token: "token-of-ben" };
   const last = await openTab(new ProgressServer());
   last.area.openStorage().setItem(ownerKey, ben.learnerId);
   vouch(last.area.openStorage(), ben.token);
@@ -321,6 +321,45 @@ test("what lies here from a release that did not note who learned is asked about
   expect(heldBy(server)).toEqual([]);
   expect(tab.places.read().opened).toEqual(["hello"]);
   expect(await tab.sync.findUnclaimed()).toMatchObject({ found: { opened: 1, saved: 0 } });
+});
+
+test("what lies here from a release that kept no record is offered to its owner, and to nobody else", async () => {
+  localStorage.setItem(ownerKey, ann.learnerId);
+  const before = await openTab(new ProgressServer());
+  before.places.open({ id: "hello" });
+  await enterArea(before.browser, before.session, ben);
+  await before.close();
+
+  const bens = await openTab(new ProgressServer());
+  expect(await bens.sync.findUnclaimed()).toBeUndefined();
+  expect(await bens.sync.findAllUnclaimed()).toEqual([]);
+  await leaveArea(bens.browser, ben);
+  bens.session.write(null);
+  await enterArea(bens.browser, bens.session, ann);
+  await bens.close();
+
+  const anns = await openTab(new ProgressServer());
+  expect(await anns.sync.findUnclaimed()).toMatchObject({ found: { phrases: ["hello"] } });
+});
+
+test("somebody who only took a save away from the owner leaves no area behind", async () => {
+  const tab = await signedIn(new ProgressServer());
+  await tab.bank.save("hello", new Date(`${today}T10:00:00.000Z`));
+  await tab.sync.start();
+  tab.session.write(null);
+  await tab.bank.remove(["hello"]);
+  await enterArea(tab.browser, tab.session, ben);
+  await tab.close();
+
+  const bens = await openTab(new ProgressServer());
+  expect(await bens.sync.findUnclaimed()).toBeUndefined();
+  const areasWithRecord = Object.keys(localStorage).filter((key) => key.endsWith(recordKey));
+  const ofNobody = areasWithRecord
+    .map((key) => key.slice(0, -recordKey.length))
+    .filter((prefix) => prefix !== bens.area.prefix())
+    .filter((prefix) => localStorage.getItem(prefix + ownerKey) === null)
+    .filter((prefix) => localStorage.getItem(prefix + removedKey) === null);
+  expect(ofNobody).toEqual([]);
 });
 
 test("missed answers of somebody else are asked about too, although no phrase is new", async () => {

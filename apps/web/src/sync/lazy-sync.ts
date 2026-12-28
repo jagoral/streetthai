@@ -1,4 +1,4 @@
-import type { SessionStore } from "../billing/session-store.ts";
+import type { NoteLast, SessionStore } from "../billing/session-store.ts";
 import type { LeftProgress } from "../features/settings/left-progress.ts";
 import type { UnclaimedOffer } from "../features/settings/unclaimed-rows.tsx";
 import { showsLeftProgress, type SharedBrowser } from "../lib/area-owners.ts";
@@ -11,6 +11,8 @@ export interface ProgressSync {
   start(): void;
   /** The last exchange before a sign-out. It never rejects, and takes three seconds at most. */
   sendLast(): Promise<void>;
+  /** It rejects when it takes longer than that. */
+  readonly noteLast: NoteLast;
   /** Looks for progress to ask about, once the first exchange is over. */
   lookOnce(): Promise<UnclaimedQuestion | undefined>;
   readonly loadAnew: () => void;
@@ -70,6 +72,12 @@ export function createLazySync(
         () => undefined,
       );
       return Promise.race([sent, sleep(longestGoodbye)]);
+    },
+    async noteLast(end) {
+      const tooLate = sleep(longestGoodbye).then(() => {
+        throw new RangeError("it was not noted in time");
+      });
+      await Promise.race([sync().then((one) => one.noteLast(end)), tooLate]);
     },
     async lookOnce() {
       await started.promise;

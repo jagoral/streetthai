@@ -59,12 +59,12 @@ test.each([
   [
     ["hello"],
     "Is this phrase yours?",
-    `This phrase was opened or saved ${phoneText}: “Hello”. If it is not yours, it stays on this phone, unseen. You can still add it later in Settings.`,
+    `This phrase was opened or saved ${phoneText}: “Hello”. If it is not yours, it stays on this phone, and the app asks the next person who signs in. You can still add it later in Settings.`,
   ],
   [
     ["hello", "sorry"],
     "Are these phrases yours?",
-    `These phrases were opened or saved ${phoneText}: “Hello” and “Sorry”. If they are not yours, they stay on this phone, unseen. You can still add them later in Settings.`,
+    `These phrases were opened or saved ${phoneText}: “Hello” and “Sorry”. If they are not yours, they stay on this phone, and the app asks the next person who signs in. You can still add them later in Settings.`,
   ],
   [
     many,

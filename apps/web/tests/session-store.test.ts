@@ -1,6 +1,10 @@
 import { expect, test } from "vitest";
 import { createHttpBillingApiClient } from "../src/billing/api-client.ts";
-import { createSessionStore, type LearnerSession } from "../src/billing/session-store.ts";
+import {
+  createSessionStore,
+  endSession,
+  type LearnerSession,
+} from "../src/billing/session-store.ts";
 import { mapStorage } from "./map-storage.ts";
 
 const signedInWith = (token: string): LearnerSession => ({
@@ -40,4 +44,30 @@ test.each([
   await expect(api.getLearnerEntitlement()).rejects.toMatchObject({ status: 401 });
 
   expect(session.read()).toEqual(left);
+});
+
+test.each([
+  ["what the owner learned is noted first, and then the session ends", true, null],
+  ["a session of which nothing could be noted stays for the next request", false, "t1"],
+] as const)("%s", async (_, canNote, left) => {
+  const session = createSessionStore(mapStorage());
+  session.write(signedInWith("t1"));
+  const whileNoting: unknown[] = [];
+  await endSession(session, "t1", async (end) => {
+    whileNoting.push(session.read()?.token);
+    if (!canNote) throw new Error("the database does not open");
+    end();
+  });
+  expect(whileNoting).toEqual(["t1"]);
+  expect(session.read()?.token ?? null).toBe(left);
+});
+
+test("a session that began while the last one was noted stays", async () => {
+  const session = createSessionStore(mapStorage());
+  session.write(signedInWith("t1"));
+  await endSession(session, "t1", async (end) => {
+    session.write(signedInWith("t2"));
+    end();
+  });
+  expect(session.read()).toEqual(signedInWith("t2"));
 });

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { PaymentOpenError } from "../../lib/payment-hold.ts";
 import type { UnclaimedQuestion } from "../../sync/unclaimed.ts";
+import { AnsweredElsewhereError } from "./answered-elsewhere.ts";
 import { ClaimSheet, type ClaimSheetProps } from "./claim-sheet.tsx";
 import { answerClassName, QuestionSheet } from "./question-sheet.tsx";
 
@@ -25,7 +26,8 @@ export function ClaimDialog({ question, onClose, loadAnew, ...sheet }: ClaimDial
       if (isTheirs) setStep("added");
       else loadAnew();
     } catch (error) {
-      setStep(error instanceof PaymentOpenError ? "paying" : "failed");
+      if (error instanceof AnsweredElsewhereError) setStep("answered elsewhere");
+      else setStep(error instanceof PaymentOpenError ? "paying" : "failed");
     }
   }
 
@@ -35,14 +37,18 @@ export function ClaimDialog({ question, onClose, loadAnew, ...sheet }: ClaimDial
     onClose?.();
   }
 
-  if (step === "added")
+  if (step === "added" || step === "answered elsewhere") {
+    const one = isOne(question);
+    const title = one ? "The phrase is added" : "The phrases are added";
     return (
       <QuestionSheet
         open
         onClose={loadAnew}
-        title={isOne(question) ? "The phrase is added" : "The phrases are added"}
+        title={step === "added" ? title : "You have already answered"}
         text={
-          isOne(question) ? "It now belongs to your account." : "They now belong to your account."
+          step === "added"
+            ? `${one ? "It now belongs" : "They now belong"} to your account.`
+            : `In another tab of the app, somebody has answered yes. ${one ? "The phrase is" : "The phrases are"} in your account now.`
         }
       >
         <button type="button" onClick={loadAnew} className={answerClassName}>
@@ -50,6 +56,7 @@ export function ClaimDialog({ question, onClose, loadAnew, ...sheet }: ClaimDial
         </button>
       </QuestionSheet>
     );
+  }
   return (
     <ClaimSheet
       found={question.found}
@@ -62,7 +69,7 @@ export function ClaimDialog({ question, onClose, loadAnew, ...sheet }: ClaimDial
   );
 }
 
-type Step = "asking" | "answering" | "added" | "failed" | "paying";
+type Step = "asking" | "answering" | "added" | "answered elsewhere" | "failed" | "paying";
 
 const problems: Partial<Record<Step, string>> = {
   failed: "Nothing was changed. Please try again.",

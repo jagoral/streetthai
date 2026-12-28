@@ -3,6 +3,7 @@ import {
   areaKey,
   keysOf,
   ofOwner,
+  guestsFirstKey,
   ownerKey,
   removedKey,
   toPartKey,
@@ -23,7 +24,8 @@ export interface PartOptions extends NewAreaOptions {
 /**
  * Looks into each area of an account that somebody left while the app did not know who had learned there last. What is
  * new since it knew goes into an area of nobody, so that whoever learned it is asked at their own sign-in. What the
- * owner had learned stays theirs, and nobody else is asked about it. An area that cannot be read now waits for the next
+ * owner had learned stays theirs, and nobody else is asked about it. So does an area whose release kept no record: nobody
+ * can tell there who learned what, so only its owner is asked. An area that cannot be read now waits for the next
  * time. The step is `Part` of `specs/tla/AccountAreas.tla`.
  */
 export async function partLeftAreas(options: PartOptions): Promise<void> {
@@ -56,11 +58,18 @@ async function part(options: PartOptions, prefix: string): Promise<void> {
   const { kept, now } = await inArea(options, prefix, (area) => area.look());
   if (kept === undefined || newSince(kept.entries, now.entries) === undefined) {
     all.removeItem(prefix + toPartKey);
-    if (kept === undefined) all.removeItem(prefix + ownerKey);
+    if (kept === undefined && all.getItem(prefix + guestsFirstKey) !== null) {
+      all.removeItem(prefix + guestsFirstKey);
+      all.removeItem(prefix + ownerKey);
+    }
     return;
   }
-  const ofNobody = beginArea(options, owner);
-  await fillArea(options, ofNobody, shareOfOthers(kept.entries, now.entries));
+  const share = shareOfOthers(kept.entries, now.entries);
+  let ofNobody: string | undefined;
+  if (share.size > 0) {
+    ofNobody = beginArea(options, owner);
+    await fillArea(options, ofNobody, share);
+  }
   let ofTheOwner: string | undefined;
   if (!isConfirmed(kept)) {
     ofTheOwner = beginArea(options, owner);
@@ -71,7 +80,8 @@ async function part(options: PartOptions, prefix: string): Promise<void> {
     await fillArea(options, ofTheOwner, kept.entries);
   }
   all.removeItem(prefix + toPartKey);
-  for (const mark of [ownerKey, removedKey]) all.removeItem(ofNobody + mark);
+  if (ofNobody !== undefined)
+    for (const mark of [ownerKey, removedKey]) all.removeItem(ofNobody + mark);
   if (ofTheOwner !== undefined) all.removeItem(ofTheOwner + removedKey);
   giveUp(all, prefix, now, owner);
   all.removeItem(prefix + ownerKey);

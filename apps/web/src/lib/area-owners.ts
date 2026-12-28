@@ -1,9 +1,10 @@
-import type { LearnerSession, SessionStore } from "../billing/session-store.ts";
+import type { LearnerSession, NoteLast, SessionStore } from "../billing/session-store.ts";
 import { parseStoredSession, sessionKey } from "../billing/session-store.ts";
 import { politeWordKey, startedKey } from "../db/learner-voice-store.ts";
 import {
   areaKey,
   beginStorage,
+  guestsFirstKey,
   isLeftHere,
   isOfFirstArea,
   isVouched,
@@ -37,6 +38,11 @@ export interface SharedBrowser {
    * most. Without it a sign-out empties nothing, because this device may hold the only copy.
    */
   readonly sendLast?: (() => Promise<void>) | undefined;
+  /**
+   * Notes what the owner has learned here, and ends their session in the same moment. It rejects when that was not
+   * possible within a few seconds.
+   */
+  readonly noteLast?: NoteLast | undefined;
 }
 
 /**
@@ -74,6 +80,7 @@ export async function enterArea(
       target === current
         ? isAllKnown && owner === learnerId
         : all.getItem(target + toPartKey) === ofOwner;
+    if (target === current && owner === null) all.setItem(target + guestsFirstKey, "1");
     all.setItem(target + ownerKey, learnerId);
     all.removeItem(target + toPartKey);
     if (found === undefined || isStillTheirs) vouch(storageBehind(all, target), verified.token);

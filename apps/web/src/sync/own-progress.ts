@@ -1,8 +1,14 @@
 import { writeDeviceRecord, type DeviceRecord } from "@streetthai/progress";
-import { sessionKey, type LearnerSession, type SessionStore } from "../billing/session-store.ts";
+import {
+  sessionKey,
+  type LearnerSession,
+  type NoteLast,
+  type SessionStore,
+} from "../billing/session-store.ts";
 import {
   areaKey,
   databaseBehind,
+  guestsFirstKey,
   isVouched,
   offeredToKey,
   ownerKey,
@@ -11,6 +17,7 @@ import {
   vouch,
   type AreaStorage,
 } from "../lib/area.ts";
+import { AnsweredElsewhereError } from "../features/account/answered-elsewhere.ts";
 import { beforeLearning, type SharedBrowser } from "../lib/area-owners.ts";
 import type { InTurn } from "../lib/in-turn.ts";
 import { PaymentOpenError } from "../lib/payment-hold.ts";
@@ -51,6 +58,11 @@ export interface OwnProgress {
    * area of nobody, unseen, until somebody says that it is theirs.
    */
   find(): Promise<UnclaimedQuestion | undefined>;
+  /**
+   * Before it calls `end`, it notes what the person who is signed in has learned here, when it is known that all of it is
+   * theirs. Otherwise it only calls it, because then it is asked about.
+   */
+  readonly noteLast: NoteLast;
 }
 
 export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
@@ -86,6 +98,7 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
         inAreaTurn(async () => {
           if (stillHere() === undefined) throw new RangeError("somebody else is signed in now");
           vouch(area.openStorage(), asked.token);
+          area.openStorage().removeItem(guestsFirstKey);
           await record.note(() => stillHere() !== undefined).catch(() => undefined);
         }),
       no: () =>
@@ -93,7 +106,7 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
           const signedIn = stillHere();
           if (signedIn === undefined) return;
           if (isVouched(area.openStorage(), asked.token))
-            throw new RangeError("another tab has said yes");
+            throw new AnsweredElsewhereError("another tab has said yes");
           if (await options.isPaying()) throw new PaymentOpenError();
           await partFrom(signedIn);
         }),
@@ -131,11 +144,17 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
     all.setItem(areaKey, to);
     all.removeItem(from + sessionKey);
     if (kept !== undefined) giveUp(all, from, now, signedIn.learnerId);
+    all.removeItem(from + guestsFirstKey);
     all.removeItem(from + ownerKey);
   }
 
   return {
     find,
+    async noteLast(end) {
+      const signedIn = signedInHere();
+      if (signedIn === null || !isVouched(area.openStorage(), signedIn.token)) return end();
+      await record.note(() => signedInHere()?.token === signedIn.token, end);
+    },
     async isAllTheirs() {
       const signedIn = signedInHere();
       if (signedIn === null) return false;

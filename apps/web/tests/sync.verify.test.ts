@@ -103,6 +103,28 @@ test("somebody who learned after the session of another person had ended is aske
   expect(questions).toBe(1);
 });
 
+test("nobody is asked about the last phrase of the owner when the Pass was the first to hear that the session has ended", async () => {
+  const { questions } = await playInOneBrowser([
+    { what: "sign in", actor: "ann" },
+    { what: "learn", actor: "ann" },
+    { what: "the Pass hears that the session has ended", actor: "ann" },
+    { what: "sign in", actor: "bo" },
+    { what: "answer", actor: "bo" },
+  ]);
+  expect(questions).toBe(0);
+});
+
+test("a guest whose phrases somebody left unanswered is still asked about them", async () => {
+  const { questions } = await playInOneBrowser([
+    { what: "learn", actor: "bo" },
+    { what: "sign in", actor: "ann" },
+    { what: "sign out", actor: "ann" },
+    { what: "sign in", actor: "bo" },
+    { what: "answer", actor: "bo" },
+  ]);
+  expect(questions).toBe(1);
+});
+
 test("an answer of the account that comes after a sign-out in an old tab does not note what the next person learns", async () => {
   const { questions } = await playInOneBrowser([
     { what: "sign in", actor: "ann", isHurried: true },

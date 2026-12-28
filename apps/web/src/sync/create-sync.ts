@@ -1,5 +1,5 @@
 import type { StreetThaiDb } from "@streetthai/db";
-import type { SessionStore } from "../billing/session-store.ts";
+import type { NoteLast, SessionStore } from "../billing/session-store.ts";
 import type { SharedBrowser } from "../lib/area-owners.ts";
 import { isPaying } from "../lib/payment-hold.ts";
 import type { AreaLocks } from "./area-hold.ts";
@@ -42,6 +42,7 @@ export interface Sync {
   start(): Promise<void>;
   /** The last exchange before a sign-out. It never rejects. */
   sendLast(): Promise<void>;
+  readonly noteLast: NoteLast;
   findUnclaimed(): Promise<UnclaimedQuestion | undefined>;
   findAllUnclaimed(): Promise<readonly UnclaimedQuestion[]>;
   readonly left: ReturnType<typeof createLeftProgress>;
@@ -74,6 +75,7 @@ export function createSync(options: SyncOptions): Sync {
     session,
     record,
     isAllTheirs: own.isAllTheirs,
+    noteLast: own.noteLast,
     ask: createAskAccount(options),
     openLocks,
     onNews: options.onNews,
@@ -90,6 +92,7 @@ export function createSync(options: SyncOptions): Sync {
     async sendLast() {
       await exchange({ onlyIfWaiting: true, afterOthers: true }).catch(() => undefined);
     },
+    noteLast: own.noteLast,
     async findUnclaimed() {
       const question = await own.find();
       if (question !== undefined) return question;

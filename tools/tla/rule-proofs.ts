@@ -52,6 +52,7 @@ export const modelProofs: Readonly<Record<string, ModelProofs>> = {
       {},
       { MAX_FACTS: 1, MAX_SIGN_INS: 3 },
       { MAX_OLD_WRITES: 1, MAX_LOST_KEYS: 0, MAX_CRASHES: 0 },
+      { OLD_RELEASE: 1, MAX_LOST_KEYS: 0, MAX_CRASHES: 0 },
     ],
     holdsWidely: [{ MAX_SIGN_INS: 3, MAX_REMOVALS: 0 }],
     reaches: ["NeverBothServed", "NeverJoinsAfterYes"],
@@ -86,6 +87,11 @@ export const modelProofs: Readonly<Record<string, ModelProofs>> = {
       {
         rule: "what the owner had learned is noted when their session ends",
         breaks: "OnlyTheirOwnIsOffered",
+      },
+      {
+        rule: "what a release left without a record is offered only to its owner",
+        breaks: "OnlyTheirOwnIsOffered",
+        bounds: { OLD_RELEASE: 1, MAX_LOST_KEYS: 0, MAX_CRASHES: 0 },
       },
     ],
   },

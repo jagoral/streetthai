@@ -1,5 +1,5 @@
 import { isConfirmed } from "@streetthai/progress";
-import type { SessionStore } from "../billing/session-store.ts";
+import { endSession, type NoteLast, type SessionStore } from "../billing/session-store.ts";
 import { ownerKey, type Area } from "../lib/area.ts";
 import type { AreaLocks } from "./area-hold.ts";
 import { AreaLeftError, type AreaRecord } from "./area-record.ts";
@@ -11,6 +11,7 @@ export interface ExchangeOptions {
   readonly record: Pick<AreaRecord, "note" | "receive">;
   /** Whether everything here is known to be of whoever is signed in. */
   readonly isAllTheirs: () => Promise<boolean>;
+  readonly noteLast: NoteLast;
   readonly ask: AskAccount;
   readonly openLocks: () => AreaLocks;
   /** Called after each answer that the area shows. */
@@ -48,7 +49,7 @@ export const mostRequests = 11;
 export function createExchange(
   options: ExchangeOptions,
 ): (wish?: ExchangeWish) => Promise<ExchangeResult> {
-  const { area, session, record, isAllTheirs, ask, openLocks, onNews } = options;
+  const { area, session, record, isAllTheirs, noteLast, ask, openLocks, onNews } = options;
 
   const isAreaOf = (learnerId: string) => area.openStorage().getItem(ownerKey) === learnerId;
 
@@ -65,10 +66,7 @@ export function createExchange(
         return count === 0 ? "nothing" : "done";
       const request = isWhole === true && count === 0 ? { ...noted, since: null } : noted;
       const reply = await ask(signedIn.token, request);
-      if (reply.kind === "ended" && session.read()?.token === signedIn.token) {
-        await record.note(isStillHere).catch(() => undefined);
-        if (session.read()?.token === signedIn.token) session.write(null);
-      }
+      if (reply.kind === "ended") await endSession(session, signedIn.token, noteLast);
       if (reply.kind !== "answer") return reply.kind;
       const after = await record.receive(request, reply.answer, isStillHere);
       onNews();

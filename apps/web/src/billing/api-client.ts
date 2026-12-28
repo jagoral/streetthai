@@ -6,7 +6,7 @@ import {
 } from "@streetthai/entitlements/client";
 import * as z from "zod/mini";
 import type { SharedBrowser } from "../lib/area-owners.ts";
-import type { LearnerSession, SessionStore } from "./session-store.ts";
+import { endSession, type LearnerSession, type SessionStore } from "./session-store.ts";
 
 /**
  * Error raised when a `/api/v1` auth, checkout-config, or entitlement call fails.
@@ -156,8 +156,8 @@ export function createHttpBillingApiClient({
         method: "GET",
         headers: { authorization: `Bearer ${current.token}` },
       });
-      if (response.status === 401 && session.read()?.token === current.token) {
-        session.write(null);
+      if (response.status === 401) {
+        await endSession(session, current.token, sharedBrowser?.noteLast);
       }
       await assertOk(response, "Could not refresh your access.");
       return entitlementSnapshotSchema.parse(await response.json());

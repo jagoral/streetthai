@@ -81,7 +81,7 @@ function wordsFor(
   );
   return {
     title: ask,
-    text: `${was} on this ${device}, and the app does not know by whom${names}. If ${these} not yours, ${stay} on this ${device}, unseen.`,
+    text: `${was} on this ${device}, and the app does not know by whom${names}. If ${these} not yours, ${stay} on this ${device}, and the app asks the next person who signs in.`,
     wayBack: `You can still add ${they} later in Settings.`,
     yes: `Yes, add ${they} to my account`,
     no: `No, ${these} not mine`,

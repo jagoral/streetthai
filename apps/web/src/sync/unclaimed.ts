@@ -9,6 +9,7 @@ import { parsePlaces } from "../features/topics/places.parse.ts";
 import { placesKey } from "../features/topics/places.ts";
 import {
   areaKey,
+  guestsFirstKey,
   keysOf,
   offeredToKey,
   ownerKey,
@@ -227,6 +228,7 @@ const ofOneArea: ReadonlySet<string> = new Set([
   vouchedKey,
   removedKey,
   toPartKey,
+  guestsFirstKey,
   foundKey,
   recordKey,
   claimsKey,

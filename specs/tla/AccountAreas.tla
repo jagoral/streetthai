@@ -20,6 +20,9 @@
         what the kept record holds, and offered is offeredToKey (apps/web/src/lib/area.ts)
     - apps/web/src/sync/part-left-areas.ts: Part = partLeftAreas, and toPart is toPartKey. Split = the two new areas there and
         in partFrom of own-progress.ts. The code makes no area for the owner when their account holds all of it already.
+        noRecord: an area with an owner, and with neither recordKey nor guestsFirstKey.
+    - apps/web/src/billing/session-store.ts: SessionEnds = endSession, which the exchange and the request about the Pass
+        call. noteLast of own-progress.ts is the note there.
     - apps/web/src/sync/delete-old-areas.ts: Delete = deleteOldAreas
     - apps/web/src/sync/area-hold.ts: tabArea, as other tabs see it
     - apps/web/src/sync/unclaimed.ts: Claim = the yes of findUnclaimed
@@ -30,11 +33,12 @@
         what the first area held, and can write it back after the area was emptied.
 
   Last confirmed sync commit:
-    df427e739, for the functions above
+    the commit that adds endSession, for the functions above
 
   Bounds: two tabs, two accounts, four areas, one crash, one loss of localStorage and one removal. AccountAreas.cfg
   allows two facts and two sign-ins; tools/tla/rule-proofs.ts adds one fact with three sign-ins, and, for
-  `bun run verify:sync-wide`, two facts with three sign-ins and no removal. One more run lets an old tab write once, without a crash or a loss.
+  `bun run verify:sync-wide`, two facts with three sign-ins and no removal. One more run lets an old tab write once, and one
+  begins with the area of an earlier release that kept no record, both without a crash or a loss.
 
   Rules: WITHOUT takes rules out. AccountAreas.cfg takes none. tools/tla/check-rules.ts takes out one after
   the other and demands that the model then breaks the promise that the rule keeps.
@@ -65,7 +69,7 @@
 
 EXTENDS Integers, FiniteSets, TLC
 
-CONSTANTS TABS, ACCOUNTS, NOBODY, MAX_FACTS, MAX_AREAS, MAX_SIGN_INS, MAX_CRASHES, MAX_LOST_KEYS, MAX_REMOVALS, MAX_OLD_WRITES, WITHOUT
+CONSTANTS TABS, ACCOUNTS, NOBODY, MAX_FACTS, MAX_AREAS, MAX_SIGN_INS, MAX_CRASHES, MAX_LOST_KEYS, MAX_REMOVALS, MAX_OLD_WRITES, OLD_RELEASE, WITHOUT
 
 Rules == {
   "each area has its own names",
@@ -82,7 +86,8 @@ Rules == {
   "what may be of somebody is offered to nobody else",
   "an answer counts only while the sign-in that asked lasts",
   "an area that was left after a session had ended is looked into",
-  "what the owner had learned is noted when their session ends"
+  "what the owner had learned is noted when their session ends",
+  "what a release left without a record is offered only to its owner"
 }
 ASSUME WITHOUT \subseteq Rules
 Has(rule) == rule \notin WITHOUT
@@ -123,6 +128,7 @@ VARIABLES
   offered,   \* per area without an owner: the only account that is asked about it, or NOBODY for everybody
   memory,    \* what a tab from before the areas remembers of the first one
   oldWrites, \* how often that tab wrote it back
+  noRecord,  \* the areas of an owner from a release that did not note what they had learned
   toPart,    \* the areas that somebody left while the app did not know who had learned there last
   late       \* the facts that a tab wrote into an area after it was left; no rule reads it
 
@@ -133,7 +139,7 @@ truth == <<account, learned, mayGo, needsYes, old, removal>>
 counts == <<signIns, crashes, lostKeys, stale>>
 trust == <<vouched, known, offered>>
 oldTab == <<memory, oldWrites>>
-parting == <<toPart, late>>
+parting == <<toPart, late, noRecord>>
 vars == <<browser, contents, tabArea, writing, request, signIn, truth, counts, trust, oldTab, parting>>
 
 \* Where a tab writes. Without names of their own all areas share one place.
@@ -141,16 +147,23 @@ PlaceOf(a) == IF Has("each area has its own names") THEN a ELSE current
 
 Init ==
   /\ current = 1 /\ made = 1 /\ exists = {1}
-  /\ owner = [a \in Areas |-> NOBODY]
   /\ session = [a \in Areas |-> NOBODY]
-  /\ facts = [a \in Areas |-> {}] /\ sent = [a \in Areas |-> {}]
+  /\ sent = [a \in Areas |-> {}]
   /\ tabArea = [t \in TABS |-> 1]
   /\ writing = [t \in TABS |-> NoWrite]
   /\ request = [t \in TABS |-> NoRequest]
   /\ signIn = [t \in TABS |-> NoSignIn]
   /\ account = [x \in ACCOUNTS |-> {}]
-  /\ learned = {}
-  /\ mayGo = [f \in Facts |-> NOBODY] /\ needsYes = {} /\ old = {}
+  /\ \/ /\ OLD_RELEASE = 0
+        /\ owner = [a \in Areas |-> NOBODY] /\ facts = [a \in Areas |-> {}]
+        /\ learned = {} /\ mayGo = [f \in Facts |-> NOBODY] /\ noRecord = {}
+     \/ /\ OLD_RELEASE = 1
+        /\ \E x \in ACCOUNTS :
+             /\ owner = [a \in Areas |-> IF a = 1 THEN x ELSE NOBODY]
+             /\ mayGo = [f \in Facts |-> IF f = 1 THEN x ELSE NOBODY]
+        /\ facts = [a \in Areas |-> IF a = 1 THEN {1} ELSE {}]
+        /\ learned = {1} /\ noRecord = {1}
+  /\ needsYes = {} /\ old = {}
   /\ removed = {} /\ givenUp = {} /\ ofGuests = {} /\ denied = [f \in Facts |-> {}]
   /\ signIns = 0 /\ crashes = 0 /\ lostKeys = 0 /\ stale = {}
   /\ vouched = [a \in Areas |-> FALSE] /\ known = [a \in Areas |-> {}] /\ offered = [a \in Areas |-> NOBODY]
@@ -191,7 +204,7 @@ Write(t) ==
      /\ learned' = learned \cup {w.fact}
   /\ writing' = [writing EXCEPT ![t] = NoWrite]
   /\ late' = IF writing[t].area # current THEN late \cup {writing[t].fact} ELSE late
-  /\ UNCHANGED <<browser, sent, tabArea, request, signIn, account, mayGo, needsYes, old, removed, ofGuests, denied, counts, trust, oldTab, toPart>>
+  /\ UNCHANGED <<browser, sent, tabArea, request, signIn, account, mayGo, needsYes, old, removed, ofGuests, denied, counts, trust, oldTab, toPart, noRecord>>
 
 \* A tab whose area is no longer current loads the current one, and so does one that lost its storage. What that
 \* one had not written is gone with it.
@@ -308,7 +321,7 @@ FinishSignIn(t) ==
   /\ toPart' = (toPart \cup (IF /\ target # current /\ owner[current] # NOBODY /\ ~vouched[current]
                                 /\ Has("an area that was left after a session had ended is looked into")
                              THEN {current} ELSE {})) \ {target}
-  /\ UNCHANGED <<made, exists, contents, tabArea, writing, request, truth, counts, offered, oldTab, late>>
+  /\ UNCHANGED <<made, exists, contents, tabArea, writing, request, truth, counts, offered, oldTab, late, noRecord>>
 
 \* Somebody signs out, or says that the progress of an ended session is not theirs.
 \* The next person sees nothing of this one, and nothing of what somebody left unclaimed before.
@@ -327,7 +340,7 @@ SignOut(t) ==
   /\ known' = IF vouched[current] THEN [known EXCEPT ![current] = facts[current]] ELSE known
   /\ toPart' = IF ~vouched[current] /\ Has("an area that was left after a session had ended is looked into")
                THEN toPart \cup {current} ELSE toPart
-  /\ UNCHANGED <<owner, contents, tabArea, writing, request, signIn, account, learned, mayGo, needsYes, removal, counts, offered, oldTab, late>>
+  /\ UNCHANGED <<owner, contents, tabArea, writing, request, signIn, account, learned, mayGo, needsYes, removal, counts, offered, oldTab, late, noRecord>>
 
 \* A confirmed tap on "Remove progress from this device". Only while nobody is signed in and the area has an owner.
 \* The old area goes later, because this tab still holds it.
@@ -408,7 +421,8 @@ SayNo(t) ==
   /\ current' = theirs
   /\ session' = [session EXCEPT ![a] = NOBODY, ![theirs] = x]
   /\ vouched' = [vouched EXCEPT ![theirs] = TRUE]
-  /\ UNCHANGED <<tabArea, writing, request, signIn, account, learned, mayGo, needsYes, old, removed, givenUp, ofGuests, counts, oldTab, parting>>
+  /\ noRecord' = noRecord \ {a}
+  /\ UNCHANGED <<tabArea, writing, request, signIn, account, learned, mayGo, needsYes, old, removed, givenUp, ofGuests, counts, oldTab, toPart, late>>
 
 \* Somebody is signed in, and an area of somebody else was left after its session had ended. What is new in it goes into
 \* an area of nobody, and what was known stays with its owner: partLeftAreas. As in SayNo, it is one step.
@@ -418,10 +432,12 @@ Part(t) ==
        /\ owner[a] # NOBODY
        /\ toPart' = toPart \ {a}
        /\ IF facts[a] \ known[a] = {} THEN UNCHANGED <<browser, contents, known, offered>>
+          ELSE IF known[a] = {} /\ a \in noRecord /\ Has("what a release left without a record is offered only to its owner")
+               THEN UNCHANGED <<browser, contents, known, offered>>
           ELSE IF known[a] = {} THEN owner' = [owner EXCEPT ![a] = NOBODY]
                                      /\ UNCHANGED <<current, made, exists, session, contents, known, offered>>
           ELSE Split(a, owner[a]) /\ UNCHANGED <<current, session>>
-  /\ UNCHANGED <<tabArea, writing, request, signIn, truth, counts, vouched, oldTab, late>>
+  /\ UNCHANGED <<tabArea, writing, request, signIn, truth, counts, vouched, oldTab, late, noRecord>>
 
 \* A tab from before the areas knows only the first one, holds no lock on it, and writes back all that it remembers.
 OldTabRemembers ==
@@ -447,7 +463,7 @@ Delete(a) ==
   /\ offered' = [offered EXCEPT ![a] = IF owner[a] # NOBODY /\ Has("what may be of somebody is offered to nobody else")
                                              THEN owner[a] ELSE @]
   /\ removed' = removed \ {a}
-  /\ toPart' = toPart \ {a}
+  /\ toPart' = toPart \ {a} /\ noRecord' = noRecord \ {a}
   /\ UNCHANGED <<current, made, session, tabArea, writing, request, signIn, account, learned, mayGo, needsYes, old, givenUp, ofGuests, denied, counts, vouched, oldTab, late>>
 
 \* The tab is gone at any step, and opens again. What was not on disk yet does not count as learned.
@@ -477,7 +493,7 @@ LoseKeys ==
   /\ signIn' = [t \in TABS |-> NoSignIn]
   /\ removed' = {}
   /\ vouched' = [a \in Areas |-> FALSE] /\ known' = [a \in Areas |-> {}] /\ offered' = [a \in Areas |-> NOBODY]
-  /\ toPart' = {}
+  /\ toPart' = {} /\ noRecord' = {}
   /\ UNCHANGED <<made, tabArea, writing, request, account, learned, givenUp, ofGuests, denied, mayGo, needsYes, signIns, crashes, oldTab, late>>
 
 Next ==
@@ -528,13 +544,14 @@ NothingIsLost ==
 OnlyTheirOwnIsGivenUp == ofGuests = {}
 
 \* What is not in its account yet lies in the area of that account, or where whoever learned it is asked: in the current
-\* area, in one of nobody, or in one that is looked into at the next sign-in. After a loss of localStorage an owner can be
+\* area, in one of nobody, or in one that is looked into at the next sign-in. Where a release kept no record, only the owner is asked. After a loss of localStorage an owner can be
 \* asked about phrases of somebody else too. Named exception: what a tab writes into an area after it was left there.
 AllGetsHome ==
   \A f \in learned :
     \/ mayGo[f] # NOBODY /\ f \in account[mayGo[f]]
     \/ \E a \in exists : f \in facts[a] /\ (\/ owner[a] \in {mayGo[f], NOBODY}
                                             \/ mayGo[f] = NOBODY /\ (a = current \/ a \in toPart \/ f \in late)
+                                            \/ mayGo[f] = NOBODY /\ a \in noRecord
                                             \/ lostKeys > 0 /\ ~vouched[a] /\ f \notin known[a])
     \/ f \in givenUp
 

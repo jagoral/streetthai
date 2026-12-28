@@ -2,6 +2,7 @@ import type { MemoryBank } from "@streetthai/db";
 import { parseDeviceRecord, type HeldEntry } from "@streetthai/progress";
 import { array, assert, asyncProperty, constantFrom, oneof, record } from "fast-check";
 import { expect } from "vitest";
+import { createHttpBillingApiClient } from "../src/billing/api-client.ts";
 import {
   createSessionStore,
   sessionKey,
@@ -15,6 +16,7 @@ import {
   areaKey,
   createArea,
   endForeignSession,
+  guestsFirstKey,
   isVouched,
   offeredToKey,
   ownerKey,
@@ -44,8 +46,15 @@ class Household {
   readonly servers = { ann: new ProgressServer(), bo: new ProgressServer() };
   readonly author = new Map<string, Actor>();
   readonly givenUp = new Set<string>();
-  /** Such a tab writes into the first area, about which only its last owner is asked. */
-  readonly inOldTab = new Set<string>();
+  /**
+   * What was learned in a tab from before the areas, or in an area that got its owner from such a tab, without a record.
+   * Only that owner is asked about it, because nobody can know who learned it.
+   */
+  readonly unknowable = new Set<string>();
+  /** Such a tab remembers what two people learned in it, and can write both back: `IsMixed` in `AccountAreas.tla`. */
+  readonly #inOldTab = new Set<string>();
+  /** What somebody learned while the app knew that everything in the area was theirs. */
+  readonly #knownOf = new Map<string, Person>();
   readonly faults: string[] = [];
   readonly #tokens = new Map<string, Person>();
   readonly #locks = fakeLocks();
@@ -96,7 +105,13 @@ class Household {
       newId: () => `id-${(this.#names += 1)}`,
       onNews: places.refresh,
     });
-    return { area, session, browser, places, missed, sync };
+    const billing = createHttpBillingApiClient({
+      fetch: async (_, init) =>
+        this.#answer(new Headers(init?.headers).get("authorization") ?? "", ""),
+      session,
+      sharedBrowser: { ...browser, noteLast: sync.noteLast },
+    });
+    return { area, session, browser, places, missed, sync, billing };
   }
 
   #answer(authorization: string, body: string): Response {
@@ -132,22 +147,30 @@ class Household {
     return id;
   }
 
+  #learnHere(actor: Actor, what?: string): string {
+    const storage = this.tab.area.openStorage();
+    const signedIn = this.tab.session.read();
+    const id = this.#learn(actor, signedIn?.email, what);
+    const person = people.find((one) => one === signedIn?.email);
+    const isTheirs = storage.getItem(ownerKey) === signedIn?.learnerId;
+    if (person !== undefined && isTheirs && isVouched(storage, signedIn?.token ?? ""))
+      this.#knownOf.set(id, person);
+    return id;
+  }
+
   readonly steps: Readonly<Record<string, (actor: Actor) => Promise<void>>> = {
     learn: async (actor) => {
-      this.tab.places.open({ id: this.#learn(actor, this.tab.session.read()?.email) });
+      this.tab.places.open({ id: this.#learnHere(actor) });
     },
     "learn in the old tab": async (actor) => {
       const signedIn = JSON.parse(this.local.get(sessionKey) ?? "{}").email;
       const id = this.#learn(actor, signedIn);
-      this.inOldTab.add(id);
+      this.unknowable.add(id);
+      this.#inOldTab.add(id);
       this.#oldPlaces.open({ id });
     },
     "miss an answer": async (actor) => {
-      this.tab.missed.record(
-        this.#learn(actor, this.tab.session.read()?.email, "answer"),
-        "x",
-        false,
-      );
+      this.tab.missed.record(this.#learnHere(actor, "answer"), "x", false);
     },
     "sign in": async (actor) => {
       if (actor === "guest" || this.tab.session.read() !== null || !this.hasSignal) return;
@@ -169,12 +192,21 @@ class Household {
       await this.start();
     },
     "sign out in the old tab": async () => {
+      const noted = parseDeviceRecord(this.local.get(recordKey) ?? null)?.entries.values() ?? [];
+      const ids = new Set([...noted].flatMap((entry) => ("id" in entry ? entry.id : [])));
+      for (const id of this.#idsIn("")) if (!ids.has(id)) this.#knownOf.delete(id);
       this.local.delete(sessionKey);
     },
     "the session ends": async () => {
       const token = this.tab.session.read()?.token;
       if (token !== undefined) this.#tokens.delete(token);
       await this.start();
+    },
+    "the Pass hears that the session has ended": async () => {
+      const token = this.tab.session.read()?.token;
+      if (token === undefined || !this.hasSignal) return;
+      this.#tokens.delete(token);
+      await this.tab.billing.getLearnerEntitlement().catch(() => undefined);
     },
     "start empty": async () => {
       if (this.tab.session.read() !== null) return;
@@ -202,8 +234,12 @@ class Household {
       const prefix = isInPlace ? this.tab.area.prefix() : prefixOf(this.#lastOpened);
       const unknown = this.#idsIn(prefix).filter((id) => !this.#heldBy(person).includes(id));
       for (const other of people.filter((one) => one !== person)) {
-        const known = unknown.filter((id) => this.#heldBy(other).includes(id));
-        this.#blame(`${person} is asked about what ${other} has`, known);
+        const known = unknown.filter(
+          (id) =>
+            !this.#inOldTab.has(id) &&
+            (this.#heldBy(other).includes(id) || this.#knownOf.get(id) === other),
+        );
+        this.#blame(`${person} is asked about what ${other} has learned`, known);
       }
       const isTheirs = unknown.every((id) => this.author.get(id) === person);
       await (isTheirs ? question.yes() : question.no());
@@ -232,7 +268,7 @@ class Household {
       ...this.#heldBy(person),
       ...this.#idsIn(this.tab.area.prefix()),
       ...offered.flatMap(({ found }) => found.phrases),
-      ...this.inOldTab,
+      ...this.unknowable,
       ...this.givenUp,
     ]);
     const hidden = [...this.author].flatMap(([id, author]) =>
@@ -273,6 +309,9 @@ class Household {
         ),
       ),
     );
+    for (const prefix of prefixes)
+      if (this.#isOnlyOfOwner(prefix))
+        for (const id of this.#idsIn(prefix)) this.unknowable.add(id);
     const kept = new Set([...people.flatMap((one) => this.#heldBy(one)), ...this.givenUp]);
     for (const prefix of prefixes)
       for (const id of this.#idsIn(prefix)) if (this.#isInReach(prefix, id)) kept.add(id);
@@ -280,11 +319,19 @@ class Household {
     this.#blame("lost", lost);
   }
 
+  /** Whether the area got its owner from an old tab or an earlier release, and nothing says what they had learned. */
+  #isOnlyOfOwner(prefix: string): boolean {
+    const [owner, ...notes] = [ownerKey, recordKey, guestsFirstKey].map((key) =>
+      this.all.getItem(prefix + key),
+    );
+    return owner !== null && notes.every((note) => note === null);
+  }
+
   /** Whether whoever learned it finds it on the screen or after a sign-in, also with a question. */
   #isInReach(prefix: string, id: string): boolean {
     const storage = storageBehind(this.all, prefix);
     const author = this.author.get(id);
-    if (this.inOldTab.has(id) || author === "guest") return true;
+    if (this.unknowable.has(id) || author === "guest") return true;
     if (storage.getItem(removedKey) !== null) return false;
     const owner = storage.getItem(ownerKey) ?? storage.getItem(offeredToKey);
     if (owner === null || owner === `id-of-${author}`) return true;
@@ -341,7 +388,7 @@ export async function playInOneBrowser(steps: readonly HouseholdStep[]) {
 
 /**
  * Random days in one browser. What somebody learns while another person is signed in counts as theirs. Whoever is asked answers truthfully. No
- * account ever holds what somebody else learned, nobody is asked about what another account has, and nothing is lost.
+ * account ever holds what somebody else learned, nobody is asked about what is known to be of another one, and nothing is lost.
  * Answers how much of it happened.
  */
 export async function walkOneHousehold(numRuns: number, seed: number) {
@@ -354,7 +401,13 @@ export async function walkOneHousehold(numRuns: number, seed: number) {
     actor,
     first: constantFrom("sign in", "sign in", "sign in in the old tab"),
     second: constantFrom("learn", "miss an answer", "answer", "answer"),
-    end: constantFrom("start", "sign out", "sign out in the old tab", "the session ends"),
+    end: constantFrom(
+      "start",
+      "sign out",
+      "sign out in the old tab",
+      "the session ends",
+      "the Pass hears that the session has ended",
+    ),
     isHurried,
   }).map(({ actor: one, first, second, end, isHurried: hurried }) =>
     [first, second, "learn", end].map((what) => ({ what, actor: one, isHurried: hurried })),

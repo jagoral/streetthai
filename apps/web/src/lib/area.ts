@@ -47,6 +47,13 @@ export const offeredToKey = "streetthai.offered-to.v1";
 export const toPartKey = "streetthai.to-part.v1";
 export const ofOwner = "owner";
 
+/**
+ * Stands in an area that belonged to nobody until its owner signed in there. So before the app notes anything for them, it
+ * is known that they did not learn it while they were signed in. Where this is missing, and a record too, the area is from
+ * a release that noted neither, and what lies there is the owner's as far as anybody can know.
+ */
+export const guestsFirstKey = "streetthai.guests-first.v1";
+
 /** Notes that everything in this area is of the person who has just signed in with this token. */
 export function vouch(storage: Pick<AreaStorage, "setItem">, token: string): void {
   storage.setItem(vouchedKey, markOf(token));

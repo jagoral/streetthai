@@ -18,6 +18,7 @@ function open(change: Partial<Sync> = {}, sleep: (ms: number) => Promise<void> =
   const sync: Sync = {
     start: say("start"),
     sendLast: say("send last"),
+    noteLast: say("note last"),
     findUnclaimed: async () => question,
     findAllUnclaimed: async () => [question],
     left: { isAllSent: async () => true, remove: say("remove"), leave: say("leave") },
@@ -104,4 +105,16 @@ test("after a session has ended the app asks once a day whose account it is, and
   const guest = open();
   guest.session.write(null);
   expect(guest.lazy.left.isToAsk()).toBe(false);
+});
+
+test("a note that takes too long, or whose code does not load, rejects, so that the session stays", async () => {
+  const waits: number[] = [];
+  const slow = open({ noteLast: never }, async (ms) => void waits.push(ms));
+  await expect(slow.lazy.noteLast(() => {})).rejects.toThrow("not noted in time");
+  expect(waits).toEqual([longestGoodbye]);
+  const broken = open();
+  broken.loads.failures = 1;
+  await expect(broken.lazy.noteLast(() => {})).rejects.toThrow("no signal");
+  await expect(broken.lazy.noteLast(() => {})).resolves.toBeUndefined();
+  expect(broken.calls).toEqual(["note last"]);
 });

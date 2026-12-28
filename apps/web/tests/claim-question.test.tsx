@@ -2,6 +2,7 @@ import { createRoot } from "react-dom/client";
 import { afterEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { ClaimQuestion } from "../src/features/account/claim-question.tsx";
+import { AnsweredElsewhereError } from "../src/features/account/answered-elsewhere.ts";
 import { PaymentOpenError } from "../src/lib/payment-hold.ts";
 import type { UnclaimedQuestion } from "../src/sync/unclaimed.ts";
 import { useSettingsPage } from "./settings-harness.tsx";
@@ -90,6 +91,17 @@ test("a no while a payment is open in another tab says what to do first", async 
       "A payment is open in another tab. Finish it or close it first, and then answer here.",
     );
   expect(calls).toEqual([]);
+});
+
+test("a no after a yes in another tab says that the phrases are in the account, and leads on", async () => {
+  const calls = await open({ no: () => Promise.reject(new AnsweredElsewhereError()) });
+  await button("No, they are not mine").click();
+  const answered = page.getByRole("dialog", { name: "You have already answered" });
+  await expect
+    .element(answered)
+    .toHaveTextContent("somebody has answered yes. The phrases are in your account now.");
+  await button("Go on").click();
+  expect(calls).toEqual(["load anew"]);
 });
 
 test("without anything to ask about, or when the device cannot look, nothing opens", async () => {

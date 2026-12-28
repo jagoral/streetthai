@@ -95,6 +95,7 @@ export function getRouter() {
       ? {
           ...browser,
           sendLast: async () => progressSync?.sendLast(),
+          noteLast: async (end: () => void) => progressSync?.noteLast(end),
         }
       : browser;
   const billingApi = createHttpBillingApiClient({

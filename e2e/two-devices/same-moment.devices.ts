@@ -47,23 +47,32 @@ test("an account that was deleted takes no more progress, and its session is ove
   expect(await exchange(request, await signIn(request, email), [])).toEqual([]);
 });
 
-test("a deletion at the very same moment as an exchange leaves nothing behind", async ({
-  request,
-}) => {
-  const email = "deleted-meanwhile@example.com";
-  const token = await signIn(request, email);
-  await exchange(request, token, ["hello"]);
+for (const [first, status] of [
+  ["exchange", 200],
+  ["deletion", 401],
+] as const) {
+  test(`a deletion and an exchange at the very same moment leave nothing behind, with the ${first} first`, async ({
+    request,
+  }) => {
+    const email = `${first}-first@example.com`;
+    const token = await signIn(request, email);
+    await exchange(request, token, ["hello"]);
 
-  await request.get("/test/hold", { params: { email, until: 2 } });
-  const [response] = await Promise.all([
-    send(request, token, ["bye"]),
-    request.get("/test/delete-account", { params: { email } }),
-  ]);
+    await request.get("/test/hold", { params: { email, until: 2 } });
+    const sending = () => send(request, token, ["bye"]);
+    const deleting = () => request.get("/test/delete-account", { params: { email } });
+    const waiting = () => request.get("/test/waiting", { params: { email, count: 1 } });
+    const answers = { exchange: sending, deletion: deleting };
+    const one = answers[first]();
+    await waiting();
+    const other = first === "exchange" ? deleting() : sending();
+    const [response] = first === "exchange" ? [await one, await other] : [await other, await one];
 
-  expect([200, 401]).toContain(response.status());
-  expect((await send(request, token, ["bye"])).status()).toBe(401);
-  expect(await exchange(request, await signIn(request, email), [])).toEqual([]);
-});
+    expect(response.status()).toBe(status);
+    expect((await sending()).status()).toBe(401);
+    expect(await exchange(request, await signIn(request, email), [])).toEqual([]);
+  });
+}
 
 async function signIn(request: APIRequestContext, email: string): Promise<string> {
   const path = "/api/v1/auth";
