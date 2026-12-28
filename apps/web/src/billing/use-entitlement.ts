@@ -18,28 +18,16 @@ export function sameEvaluation(a: EntitlementView, b: EntitlementView): boolean 
     a.inOfflineAllowance === b.inOfflineAllowance &&
     a.expiresAt?.getTime() === b.expiresAt?.getTime() &&
     a.passEndedAt?.getTime() === b.passEndedAt?.getTime() &&
-    a.offlineAllowanceEndsAt?.getTime() === b.offlineAllowanceEndsAt?.getTime()
+    a.offlineAllowanceEndsAt?.getTime() === b.offlineAllowanceEndsAt?.getTime() &&
+    a.freeDays === b.freeDays &&
+    a.pass?.phase === b.pass?.phase &&
+    a.pass?.isCancelled === b.pass?.isCancelled &&
+    a.pass?.endsAt?.getTime() === b.pass?.endsAt?.getTime()
   );
 }
 
-/** The dates of the paid access that a screen shows. */
-export interface AccessDates {
-  /** When the active paid access ends, or `null` when none is active. */
-  readonly activeUntil: Date | null;
-  /** When the last Thailand Pass ended, also while the Offline Allowance still keeps it open. */
-  readonly endedAt: Date | null;
-}
-
-export function accessDates(access: EntitlementView): AccessDates {
-  const { status, inOfflineAllowance, expiresAt, passEndedAt } = access;
-  return {
-    activeUntil: inOfflineAllowance ? null : expiresAt,
-    endedAt: inOfflineAllowance && status === "thailand_pass" ? expiresAt : passEndedAt,
-  };
-}
-
 /**
- * Formats an instant in UTC as a concise day + short month label matching Paper (for example `"6 Feb"`).
+ * Formats a day by the clock of this device, as a short label for a list (for example `"6 Feb"`).
  */
 export function formatCalendarDate(date: Date): string {
   return calendarDateFormatter.format(date);
@@ -75,13 +63,7 @@ export function useLearnerSession(sessionStore: SessionStore): LearnerSession | 
  */
 export function useOfflineEntitlement(db: StreetThaiDb, clock: Clock): EntitlementView {
   const cachedRef = useRef<EntitlementView | null>(null);
-  const subscribe = useCallback(
-    (onChange: () => void) => {
-      const subscription = db.entitlement.subscribeChanges(onChange);
-      return () => subscription.unsubscribe();
-    },
-    [db],
-  );
+  const subscribe = useCallback((onChange: () => void) => db.onEntitlementChange(onChange), [db]);
   const read = useCallback(() => {
     const { highWaterAt: _, ...next } = db.readOfflineEntitlement(clock.now());
     const prev = cachedRef.current;
@@ -106,5 +88,4 @@ function signedOut(): null {
 const calendarDateFormatter = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "short",
-  timeZone: "UTC",
 });

@@ -177,7 +177,6 @@ function Paywall() {
           replace: true,
         });
       }}
-      onGoToSettings={() => void navigate({ to: "/settings", replace: true })}
       onSeePass={() => void navigate({ to: "/settings/pass", replace: true })}
     />
   );

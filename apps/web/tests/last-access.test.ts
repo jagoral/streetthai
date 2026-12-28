@@ -12,6 +12,8 @@ const none: EntitlementView = {
   expiresAt: null,
   offlineAllowanceEndsAt: null,
   passEndedAt: null,
+  pass: null,
+  freeDays: null,
 };
 const active: EntitlementView = {
   ...none,

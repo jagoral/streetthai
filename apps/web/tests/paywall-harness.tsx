@@ -13,7 +13,6 @@ import type { LearnerSession } from "../src/billing/session-store.ts";
 import type { DbConnection } from "../src/db/use-street-thai-db.ts";
 import { EU_ART_16M_CONSENT_LABEL } from "../src/features/paywall/offer.ts";
 import { PaywallScreen } from "../src/features/paywall/paywall-screen.tsx";
-import type { RideMotion } from "../src/ride/ride-motion.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import globalCss from "../src/styles.css?inline";
 import { phrases } from "./ball-ride-harness.tsx";
@@ -31,15 +30,20 @@ import { frozenCatalog } from "./frozen-pack.ts";
 import { mapStorage } from "./map-storage.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
 
-export const buyWords = "Get the Pass - $19.99";
-export const consent = page.getByRole("checkbox", { name: EU_ART_16M_CONSENT_LABEL });
+export const buyWords = "Try free for 7 days";
+/** The button of an account that had its free days. */
+export const againWords = "Get the Thailand Pass - $9.99 a month";
+/** The button under the tick. */
+export const goOn = page.getByRole("button", { name: "Go on to the card" });
+export const consent = page.getByRole("checkbox", {
+  name: new RegExp(`^${EU_ART_16M_CONSENT_LABEL}`),
+});
 export const alert = page.getByRole("alert");
-/** The popup with Paddle's form. */
-export const checkout = page.getByRole("dialog", { name: "90-Day Thailand Pass" });
+/** The popup with the agreement, and then with Paddle's form. */
+export const checkout = page.getByRole("dialog", { name: "Start your free trial" });
 export const paysByCard = { type: "checkout.payment_started", inOwnWindow: false } as const;
 
 const counts = {
-  passScenes: 70,
   passAbilities: [
     { topicId: "getting-around", text: "Ask the way, guide a taxi driver and rent a scooter" },
     {
@@ -96,8 +100,6 @@ export interface PaywallSetup {
   serve?: (server: FakeBillingServer) => void;
   /** The server answers about access only after this, and the clock stands still until then. */
   holdsAnswer?: Promise<void>;
-  /** Steps the ball by hand, when the phrase wakes up on a desktop. */
-  motion?: RideMotion | undefined;
 }
 
 export interface MountedPaywall {
@@ -152,7 +154,7 @@ export async function mountDesktopPaywall(
     ],
   });
   unmounted(unmount);
-  await expect.poll(() => document.querySelector("main h2")).not.toBeNull();
+  await expect.poll(() => document.querySelector("main h1, main h2")).not.toBeNull();
   return { ...mounted, router };
 }
 
@@ -168,7 +170,6 @@ async function preparePaywall({
   payments = memoryNotes(),
   serve,
   holdsAnswer,
-  motion,
   topic,
 }: PaywallSetup): Promise<PreparedPaywall> {
   await openFirst(connection);
@@ -208,10 +209,8 @@ async function preparePaywall({
         accessStore={accessStore}
         memory={memory}
         clickSoundsSetting={clickSoundsSetting()}
-        motion={motion}
         onClose={() => calls.push("close")}
         onOpenLead={() => calls.push(phrase === undefined ? "topic" : "phrase")}
-        onGoToSettings={() => calls.push("settings")}
         onSeePass={() => calls.push("pass")}
       />
     ),
@@ -222,6 +221,12 @@ async function preparePaywall({
         await db.close();
       }),
   };
+}
+
+/** Ticks the box and goes on to Paddle's form, from the popup that the buy button opened. */
+export async function agree(): Promise<void> {
+  await consent.click();
+  await goOn.click();
 }
 
 /** The notes of a device that has none yet. */

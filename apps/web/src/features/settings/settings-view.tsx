@@ -5,17 +5,9 @@ import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
 import { refreshEntitlementFromServer } from "../../billing/entitlement-sync.ts";
-import {
-  accessDates,
-  formatCalendarDate,
-  remainingCalendarDays,
-  useLearnerSession,
-  useOfflineEntitlement,
-  type EntitlementView,
-} from "../../billing/use-entitlement.ts";
+import { useLearnerSession, useOfflineEntitlement } from "../../billing/use-entitlement.ts";
 import { AppShell } from "../../components/app-shell.tsx";
 import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.ts";
-import { paddleBuyerPortalUrl } from "../../legal/refund.ts";
 import type { FocusReturn } from "../../lib/focus-return.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { signInRowDetail } from "../account/sign-in-copy.ts";
@@ -25,13 +17,9 @@ import { useLearner } from "../learner/use-learner-voice.ts";
 import type { LeftProgress } from "./left-progress.ts";
 import type { UnclaimedOffer } from "./unclaimed-rows.tsx";
 import { PoliteWordRow } from "./polite-word-sheet.tsx";
+import { accessRow } from "./access-row.ts";
 import { ThemeChoice } from "./theme-choice.tsx";
-import {
-  SettingsExternalRow,
-  SettingsLinkRow,
-  SettingsRowContent,
-  settingsRowClassName,
-} from "./settings-row.tsx";
+import { SettingsLinkRow, SettingsRowContent, settingsRowClassName } from "./settings-row.tsx";
 
 export interface SettingsViewProps {
   readonly connection: DbConnection;
@@ -125,7 +113,11 @@ function SettingsRows({
           </li>
         )}
         <li>
-          <AccessRow access={access} now={clock.now()} focusReturn={focusReturn} />
+          <SettingsLinkRow
+            focusReturn={focusReturn}
+            name="access"
+            {...accessRow(access, clock.now())}
+          />
         </li>
         <li className="flex flex-col pt-4.5">
           <PoliteWordRow
@@ -170,52 +162,3 @@ const UnclaimedRows = lazy(async () => ({
 const RemoveProgressRow = lazy(async () => ({
   default: (await import("./remove-progress.tsx")).RemoveProgressRow,
 }));
-
-interface AccessRowProps {
-  readonly access: EntitlementView;
-  readonly now: Date;
-  readonly focusReturn: FocusReturn;
-}
-
-function AccessRow({ access, now, focusReturn }: AccessRowProps) {
-  const { activeUntil, endedAt } = accessDates(access);
-  if (activeUntil !== null) {
-    const until = formatCalendarDate(activeUntil);
-    if (access.status === "subscription") {
-      return (
-        <SettingsExternalRow
-          href={paddleBuyerPortalUrl}
-          title="Subscription"
-          detail={`Active until ${until}`}
-        />
-      );
-    }
-    const daysLeft = remainingCalendarDays(activeUntil, now);
-    return (
-      <SettingsLinkRow
-        to="/settings/pass"
-        focusReturn={focusReturn}
-        name="access"
-        title="Thailand Pass"
-        detail={`${daysLeft} ${daysLeft === 1 ? "day" : "days"} left - until ${until}`}
-      />
-    );
-  }
-  return endedAt === null ? (
-    <SettingsLinkRow
-      to="/plans"
-      focusReturn={focusReturn}
-      name="access"
-      title="Free"
-      detail="See the Thailand Pass"
-    />
-  ) : (
-    <SettingsLinkRow
-      to="/plans"
-      focusReturn={focusReturn}
-      name="access"
-      title="Thailand Pass"
-      detail={`Ended on ${formatCalendarDate(endedAt)}`}
-    />
-  );
-}

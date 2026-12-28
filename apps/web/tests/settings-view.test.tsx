@@ -2,8 +2,7 @@ import { politeWords } from "@streetthai/content";
 import { describe, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { createDbConnection } from "../src/db/use-street-thai-db.ts";
-import { paddleBuyerPortalUrl } from "../src/legal/refund.ts";
-import { daysAfter, learner, signInCode } from "./billing-harness.ts";
+import { daysAfter, learner, signInCode, type FakeBillingServer } from "./billing-harness.ts";
 import { clickLikeSafari } from "./like-safari.ts";
 import {
   choice,
@@ -62,23 +61,45 @@ describe("the list", () => {
       .toHaveAttribute("href", "/settings/account");
   });
 
-  test("an active Pass shows its days and end and opens its screen", async () => {
-    await mountSettings({ passUntil: daysAfter(62) });
-    await expect
-      .element(row("Thailand Pass 62 days left - until 29 Mar"))
-      .toHaveAttribute("href", "/settings/pass");
-  });
+  test.each([
+    {
+      what: "free days",
+      serve: (server) => server.freeDaysUntil(daysAfter(5)),
+      name: "Free trial 5 days left, then $9.99 a month",
+    },
+    {
+      what: "cancelled free days",
+      serve: (server) => server.freeDaysUntil(daysAfter(5), true),
+      name: "Thailand Pass Open until 31 January",
+    },
+    {
+      what: "a paid month",
+      serve: (server) => server.passUntil(daysAfter(5)),
+      name: "Thailand Pass Next payment on 31 January",
+    },
+    {
+      what: "a cancelled month",
+      serve: (server) => server.passUntil(daysAfter(5), true),
+      name: "Thailand Pass Open until 31 January",
+    },
+    {
+      what: "a refused payment",
+      serve: (server) => server.refusedAt(daysAfter(-1)),
+      name: "Thailand Pass The payment did not go through",
+    },
+  ] satisfies RowCase[])(
+    "$what have their own row, which opens the Pass",
+    async ({ serve, name }) => {
+      await mountSettings({ serve });
+      await expect.element(row(name)).toHaveAttribute("href", "/settings/pass");
+    },
+  );
 
   test("an ended Pass shows when it ended and opens the Paywall", async () => {
     await mountSettings({ passEndedAt: daysAfter(-1) });
-    await expect.element(row("Thailand Pass Ended on 25 Jan")).toHaveAttribute("href", "/plans");
-  });
-
-  test("a Subscription bought earlier shows its end", async () => {
-    await mountSettings({ subscriptionUntil: daysAfter(30) });
     await expect
-      .element(row("Subscription Active until 25 Feb"))
-      .toHaveAttribute("href", paddleBuyerPortalUrl);
+      .element(row("Thailand Pass Ended on 25 January"))
+      .toHaveAttribute("href", "/plans");
   });
 
   test("with the database already open the rows are there at once, without an empty page first", async () => {
@@ -129,3 +150,9 @@ describe("the polite word", () => {
       .toBe("kráp");
   });
 });
+
+interface RowCase {
+  readonly what: string;
+  readonly serve: (server: FakeBillingServer) => void;
+  readonly name: string;
+}

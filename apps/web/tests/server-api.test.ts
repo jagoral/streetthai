@@ -19,8 +19,6 @@ const validEnv: EnvSource = {
   PADDLE_CLIENT_TOKEN: "test_123",
   PADDLE_WEBHOOK_SECRET: "pdl_ntfset_123",
   PADDLE_PRICE_PASS_90D: "pri_1",
-  PADDLE_PRICE_MONTHLY: "pri_2",
-  PADDLE_PRICE_ANNUAL: "pri_3",
   AUDIO_PUBLIC_BASE_URL: "https://audio.streetthai.test",
 };
 
@@ -160,7 +158,6 @@ test("the production API serves /api/v1/checkout/config from env and guards webh
   expect(JSON.parse(configText)).toEqual({
     environment: "sandbox",
     clientToken: "test_123",
-    prices: { pass90d: "pri_1", monthly: "pri_2", annual: "pri_3" },
     isMonthlyPassOffered: false,
   });
   expect(configText).not.toContain("pdl_sdbx_apikey_123");

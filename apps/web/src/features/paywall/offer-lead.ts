@@ -1,22 +1,23 @@
-import type { PhraseCard, Stroke, TopicSummary, Voice } from "@streetthai/content";
+import type { PhraseCard, TopicSummary, WordSetSummary } from "@streetthai/content";
+import { hasPicture } from "../topics/topic-picture.tsx";
 
 /** What led a Learner to the offer, and stands on top of it. */
 export interface OfferLead {
   readonly title: string;
-  /** Its tones, which stand as grey strokes. */
-  readonly strokes: readonly Pick<Stroke, "tone">[];
+  /** The Topic or the Word Set whose picture stands beside the title. */
+  readonly picture: string | undefined;
 }
 
-/** The locked phrase, or else the locked Topic with the line it is best known by. */
+/** The locked phrase, the locked Word Set or the locked Topic. A Word Set comes with its own title as `topic`. */
 export function offerLead(
   phrase: PhraseCard | undefined,
   topic: TopicSummary | undefined,
-  voice: Voice,
+  set: WordSetSummary | undefined,
 ): OfferLead | undefined {
-  if (phrase !== undefined) {
-    return { title: phrase.meaning, strokes: phrase.lines[voice].syllables };
-  }
-  return topic === undefined
-    ? undefined
-    : { title: topic.title, strokes: topic.bestKnown.strokes[voice] };
+  const title = phrase?.meaning ?? set?.title ?? topic?.title;
+  if (title === undefined) return undefined;
+  const picture = [phrase === undefined ? set?.id : undefined, topic?.id].find(
+    (id) => id !== undefined && hasPicture(id),
+  );
+  return { title, picture };
 }

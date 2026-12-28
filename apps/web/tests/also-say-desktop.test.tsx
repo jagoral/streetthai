@@ -77,7 +77,7 @@ test("a locked one has a lock and opens the offer, and Back returns to the row b
   const app = await mountApp("/phrases/how-much?list=saved", { content, saved: ["how-much"] });
   await expect.element(locked).toBeVisible();
   await locked.click();
-  await expect.element(heading("90-Day Thailand Pass")).toBeVisible();
+  await expect.element(heading("Thailand Pass")).toBeVisible();
   expect(app.address()).toBe("/plans?phrase=pay-by-card&list=saved&simple=how-much");
   await page.getByRole("button", { name: "Back", exact: true }).click();
   await expect.element(heading("Saved")).toBeVisible();
@@ -170,7 +170,7 @@ test("a locked one opens the offer, also when a free Word Set had opened the sim
     content: { ...content, wordSets: wordSetCatalog.wordSets },
   });
   await locked.click();
-  await expect.element(heading("90-Day Thailand Pass")).toBeVisible();
+  await expect.element(heading("Thailand Pass")).toBeVisible();
   expect(app.address()).toBe("/plans?phrase=pay-by-card&set=numbers&simple=how-much");
 });
 

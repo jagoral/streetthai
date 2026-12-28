@@ -1,29 +1,24 @@
-import { cn } from "../../lib/utils.ts";
-import type { Paywall } from "./use-paywall.ts";
+import type { RefObject } from "react";
+import type { Consent } from "./use-paywall.ts";
 
 export interface ConsentBoxProps {
-  paywall: Paywall;
-  /** The colours of an empty box. */
-  className: string;
+  consent: Consent;
+  box: RefObject<HTMLInputElement | null>;
 }
 
 /** The box a Learner ticks to waive the right of withdrawal. Nothing is sold without the tick. */
-export function ConsentBox({ paywall, className }: ConsentBoxProps) {
-  const { consentBox, consentedAt, isBusy, tickMissing, hintId, consent } = paywall;
+export function ConsentBox({ consent, box }: ConsentBoxProps) {
+  const { isGiven, isMissing, hintId, set } = consent;
   return (
     <span className="relative size-6.5 shrink-0">
       <input
-        ref={consentBox}
+        ref={box}
         type="checkbox"
-        checked={consentedAt !== null}
-        disabled={isBusy}
-        aria-invalid={tickMissing}
-        aria-describedby={tickMissing ? hintId : undefined}
-        onChange={(event) => consent(event.target.checked)}
-        className={cn(
-          "peer size-6.5 cursor-pointer appearance-none rounded-sm checked:bg-primary checked:shadow-none aria-invalid:outline-none",
-          className,
-        )}
+        checked={isGiven}
+        aria-invalid={isMissing}
+        aria-describedby={isMissing ? hintId : undefined}
+        onChange={(event) => set(event.target.checked)}
+        className="peer size-6.5 cursor-pointer appearance-none rounded-sm shadow-[inset_0_0_0_2px_var(--muted-foreground)] transition-colors duration-120 ease-settle checked:bg-primary checked:shadow-none not-checked:in-[label:active]:bg-muted aria-invalid:shadow-[inset_0_0_0_2px_var(--foreground),0_0_0_3px_var(--popover),0_0_0_5px_var(--foreground)] aria-invalid:outline-none"
       />
       <svg
         aria-hidden="true"

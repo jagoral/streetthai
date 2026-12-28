@@ -5,6 +5,7 @@ import { mountApp, useAppPage } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
 import { buildUpCatalog } from "./build-up-library.ts";
 import { boxOf, expectNoOverlap, expectReadable, settle } from "./screen-checks.ts";
+import { startFreeDays } from "./start-free-days.ts";
 
 useAppPage("saved-desktop-test", [1280, 800]);
 
@@ -199,7 +200,7 @@ test("Saved opens the last saved phrase, goes through locked rows, and Escape re
   ]);
 
   await userEvent.keyboard("{ArrowDown}");
-  await expect.element(page.getByRole("heading", { name: "90-Day Thailand Pass" })).toBeVisible();
+  await expect.element(page.getByRole("heading", { name: "Thailand Pass" })).toBeVisible();
   expect(app.address()).toBe("/plans?phrase=less-spicy&list=saved");
   await expect.element(save).toHaveAttribute("aria-pressed", "true");
   await userEvent.keyboard("{ArrowDown}");
@@ -386,7 +387,7 @@ test("without a Pass Saved opens the last saved phrase that is open, in the same
 
 test("when every saved phrase is locked, Saved opens the offer for the last one", async () => {
   const app = await mountApp("/saved", { saved: ["less-spicy"] });
-  await expect.element(page.getByRole("heading", { name: "90-Day Thailand Pass" })).toBeVisible();
+  await expect.element(page.getByRole("heading", { name: "Thailand Pass" })).toBeVisible();
   expect(app.address()).toBe("/plans?phrase=less-spicy&list=saved");
 });
 
@@ -416,8 +417,7 @@ test("Save and Escape rest while a payment runs", async () => {
     signedInAs: learner,
   });
   await expect.element(save).toHaveAttribute("aria-disabled", "false");
-  await page.getByRole("checkbox").click();
-  await page.getByRole("button", { name: /^Get the Pass/ }).click();
+  await startFreeDays();
   await expect.poll(() => app.paddle.opened).toHaveLength(1);
   app.clock.hold();
   app.paddle.emit("checkout.completed");

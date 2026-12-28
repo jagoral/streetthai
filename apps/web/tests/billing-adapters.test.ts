@@ -69,7 +69,6 @@ describe("createHttpBillingApiClient", () => {
     expect(config).toEqual({
       environment: "sandbox",
       clientToken: "test_client_token",
-      prices: { pass90d: "pri_pass_90d", monthly: "pri_monthly", annual: "pri_annual" },
       isMonthlyPassOffered: false,
     });
 
@@ -97,7 +96,7 @@ describe("createHttpBillingApiClient", () => {
           art16mConsentedAt: now.toISOString(),
           legalTextDate: "6 Dec 2026",
         },
-        items: [{ price: { id: config.prices.pass90d } }],
+        items: [{ price: { id: "pri_pass_90d" } }],
       },
     });
     const signature = signPaddleWebhook({

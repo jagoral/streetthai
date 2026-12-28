@@ -11,6 +11,8 @@ const withPass: EntitlementView = {
   expiresAt: null,
   offlineAllowanceEndsAt: null,
   passEndedAt: null,
+  pass: null,
+  freeDays: null,
 };
 
 test("with the Pass a paid Topic opens once its own pack is loaded, so going back finds it whole", async () => {

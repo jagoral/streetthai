@@ -4,7 +4,7 @@ import { afterEach, beforeAll, expect, test } from "vitest";
 import { cdp, page } from "vitest/browser";
 import { Sheet, SheetContent, SheetTitle } from "../src/components/ui/sheet.tsx";
 import { SignInFailedDialog } from "../src/features/account/sign-in-dialog.tsx";
-import { DelayedDialog } from "../src/features/paywall/delayed-dialog.tsx";
+import { NewsPopup } from "../src/features/paywall/news-popup.tsx";
 import globalCss from "../src/styles.css?inline";
 import { rgb } from "./screen-checks.ts";
 
@@ -23,12 +23,17 @@ const modals = [
   },
   { name: "the sign-in dialog", modal: <SignInFailedDialog open onOpenChange={() => {}} /> },
   {
-    name: "the delayed Pass dialog",
-    modal: <DelayedDialog open isExtending={false} onDone={() => {}} />,
+    name: "the news after a checkout",
+    modal: (
+      <NewsPopup open title="Your Thailand Pass is on" action="Done" onAction={() => {}}>
+        <p>Everything is open.</p>
+      </NewsPopup>
+    ),
   },
 ];
 
-beforeAll(() => {
+beforeAll(async () => {
+  await page.viewport(1280, 800);
   const style = document.createElement("style");
   style.textContent = `${designTokensCss}${globalCss}`;
   document.head.append(style);

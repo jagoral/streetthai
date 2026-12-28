@@ -50,7 +50,7 @@ test("a signed-in Learner without a cached Pass stays unknown until the server a
   await asked.promise;
   expect(store.read()).toBeUndefined();
 
-  server.passUntil(daysAfter(40));
+  server.passUntil(daysAfter(40), true);
   answer.resolve(await server.answer());
   await refreshed;
 

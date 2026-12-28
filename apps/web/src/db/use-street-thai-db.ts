@@ -117,7 +117,11 @@ async function openStreetThaiDb<TInternals, TInstanceCreationOptions>(
     storage,
     ...(options.name === undefined ? {} : { name: options.name }),
   });
-  await Promise.all([db.learnerSettings.preload(), db.entitlement.preload()]);
+  await Promise.all([
+    db.learnerSettings.preload(),
+    db.entitlement.preload(),
+    db.passDetails.preload(),
+  ]);
   const mayUse = (await options.onOpen?.(db)) ?? true;
   if (mayUse) return { db, politeParticles };
   return {

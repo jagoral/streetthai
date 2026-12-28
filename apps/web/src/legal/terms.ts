@@ -2,14 +2,14 @@ import { legalTitles, link, p, type LegalDocument } from "./legal-document.ts";
 import { legalTextDate, merchantOfRecord, sellerLine, supportEmail } from "./seller.ts";
 
 /**
- * Interim Terms of Service text (TOM-68 R2), with the one offer decided in TOM-105.
+ * Interim Terms of Service text (TOM-68 R2), with the one offer decided in TOM-203.
  */
 export const termsOfService: LegalDocument = {
   slug: "terms",
   title: legalTitles.terms,
   lastUpdated: legalTextDate,
   effective: legalTextDate,
-  summary: `These terms cover using StreetThai and buying the 90-Day Thailand Pass. Payments go through Paddle, our merchant of record.`,
+  summary: `These terms cover using StreetThai and the Thailand Pass, a monthly subscription. Payments go through Paddle, our merchant of record.`,
   sections: [
     {
       id: "who-we-are",
@@ -38,31 +38,61 @@ export const termsOfService: LegalDocument = {
     },
     {
       id: "thailand-pass",
-      title: "4. 90-Day Thailand Pass",
+      title: "4. Thailand Pass",
       blocks: [
         {
           kind: "subsection",
           id: "price",
           title: "4.1 Price",
-          blocks: [p("The 90-Day Thailand Pass costs $19.99 once, tax included.")],
+          blocks: [
+            p(
+              "The Thailand Pass costs $9.99 a month, tax included. A new account has 7 free days first. You give a card or PayPal at the start, and you pay $0 on that day.",
+            ),
+            p(
+              "At the end of the free days, the first $9.99 is taken, and then $9.99 every month until you cancel. We remind you by email two days before the first payment. An account that had a Pass before has no free days, so its first payment is taken at once.",
+            ),
+          ],
         },
         {
           kind: "subsection",
-          id: "duration",
-          title: "4.2 How long it lasts",
+          id: "cancel",
+          title: "4.2 How to cancel",
           blocks: [
             p(
-              "The 90-Day Thailand Pass starts when you buy it and ends after 90 days. It never renews, so you are not charged again.",
+              "You can cancel at any time in Settings, with one tap. If you cancel in the free days, you pay nothing, and everything stays open until they end. If you cancel later, no more payments are taken, and everything stays open to the end of the month that you paid for.",
+            ),
+            p(
+              "If a payment does not go through, everything that needs the Thailand Pass closes until it is paid. Paddle tries again for up to 30 days. If it does not go through, the Thailand Pass ends by itself, and you owe nothing.",
+            ),
+          ],
+        },
+        {
+          kind: "subsection",
+          id: "price-changes",
+          title: "4.3 If the price changes",
+          blocks: [
+            p(
+              "We tell you by email at least 30 days before a new price counts for you. You can cancel before then.",
+            ),
+          ],
+        },
+        {
+          kind: "subsection",
+          id: "earlier-pass",
+          title: "4.4 A 90-day Pass from before",
+          blocks: [
+            p(
+              "We no longer sell the 90-day Pass. One that you already have runs to its end and does not renew.",
             ),
           ],
         },
         {
           kind: "subsection",
           id: "who-sells",
-          title: "4.3 Who sells",
+          title: "4.5 Who sells",
           blocks: [
             p(
-              `${merchantOfRecord} sells the 90-Day Thailand Pass as our merchant of record and handles payment, receipts and tax. Paddle's `,
+              `${merchantOfRecord} sells the Thailand Pass as our merchant of record and handles payment, receipts and tax. Paddle's `,
               link("buyer terms", "https://www.paddle.com/legal/checkout-buyer-terms"),
               " also apply to your purchase.",
             ),
