@@ -17,6 +17,9 @@ import { OrderWords } from "./order-words.tsx";
 import type { DishOrder } from "./use-dish-order.ts";
 import type { OrderSound } from "./use-order-sound.ts";
 
+/** The largest words on a phone, in frame px: the dish, a change, and a dish that stands over how many. */
+export const phoneWords = { large: 36, extra: 25, inTwoRows: 32 } as const;
+
 export interface OrderSlipProps {
   readonly slug: string;
   readonly said: DishOrder;
@@ -246,9 +249,6 @@ interface LargestWords {
   readonly large: number;
   readonly extra: number;
 }
-
-/** The largest words on a phone, in frame px: the dish, a change, and a dish that stands over how many. */
-const phoneWords = { large: 36, extra: 25, inTwoRows: 32 } as const;
 
 /** The largest words on a desktop, so that a dish with two changes stands in the window without a scroll. */
 function largestWords({ width, height }: StageWindow): LargestWords {
