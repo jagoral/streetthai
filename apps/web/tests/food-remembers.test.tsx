@@ -137,6 +137,7 @@ test.each([
     const main = page.getByRole("main").element();
     const box = everyDish("less oil").element();
     box.scrollIntoView({ block: "center" });
+    await expect.element(newLineHint()).not.toBeInTheDocument();
     await settle(main);
     const places = () =>
       [...main.querySelectorAll("button, input, h1, h2, li")]
