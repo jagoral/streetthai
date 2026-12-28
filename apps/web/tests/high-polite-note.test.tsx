@@ -58,6 +58,20 @@ test("on a very short phone the note about names leaves its room, so that nothin
   await expect.poll(scrolls).toBe(0);
 });
 
+test.each<PageSize>([
+  [1200, 640],
+  [1280, 720],
+])("in a low laptop window of %i x %i the note about names stands beside it", async (...size) => {
+  await page.viewport(...size);
+  await mountApp(asksName, { content, local: woman() });
+  await expect.poll(shown).toEqual([inQuestion]);
+  const goodToKnow = page.getByRole("button", { name: /^Good to know/ });
+  await expect.element(goodToKnow).toBeVisible();
+  const [why, names] = [note(), goodToKnow.element()].map((one) => one?.getBoundingClientRect());
+  expect(names?.left).toBeGreaterThan(why?.right ?? Infinity);
+  expect(names?.top).toBeLessThan(why?.bottom ?? 0);
+});
+
 test("it does not come back when the app opens again", async () => {
   await mountApp(asksName, { content, local: woman([[highPoliteNoteKey, "told"]]) });
   await heading("What's your name?");
