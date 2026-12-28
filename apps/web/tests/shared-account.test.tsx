@@ -45,30 +45,27 @@ afterEach(async () => {
 });
 
 test.each([
-  ["a phone", [390, 844], "phone"],
-  ["a narrow phone", [320, 640], "phone"],
-  ["a laptop", [1280, 800], "device"],
-] as const)(
-  "on %s the account page says what a sign-out and a deletion leave",
-  async (_, size, device) => {
-    await openAccount(size, true);
-    const signOut = page.getByRole("button", { name: "Sign out" });
-    await expect
-      .element(signOut)
-      .toHaveAccessibleDescription(
-        `After you sign out, the app starts empty. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again. If the app cannot send everything first, it tells you and keeps your progress here, hidden.`,
-      );
-    const words = document.body.textContent;
-    expect(words).toContain(
-      `To remove it, sign out there and look under “Also on this ${device}” in Settings, or delete the website data of StreetThai in the browser. We answer within one month.`,
+  ["a phone", [390, 844]],
+  ["a narrow phone", [320, 640]],
+  ["a laptop", [1280, 800]],
+] as const)("on %s the account page says what a sign-out and a deletion leave", async (_, size) => {
+  await openAccount(size, true);
+  const signOut = page.getByRole("button", { name: "Sign out" });
+  await expect
+    .element(signOut)
+    .toHaveAccessibleDescription(
+      `After you sign out, the app starts empty. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again. If the app cannot send everything first, it tells you and keeps your progress here, hidden.`,
     );
-    for (const start of [/^After you sign out/, /^When we delete your account/]) {
-      expectNoHorizontalOverflow(page.getByText(start).element());
-    }
-    expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(size[0]);
-    expectReadable(document.body);
-  },
-);
+  const words = document.body.textContent;
+  expect(words).toContain(
+    `To remove it, delete the website data of StreetThai in the browser there. We answer within one month.`,
+  );
+  for (const start of [/^After you sign out/, /^When we delete your account/]) {
+    expectNoHorizontalOverflow(page.getByText(start).element());
+  }
+  expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(size[0]);
+  expectReadable(document.body);
+});
 
 test.each([
   ["a phone", [390, 844]],

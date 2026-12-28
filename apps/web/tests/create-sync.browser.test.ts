@@ -756,6 +756,7 @@ test("a yes that stops half-way is finished by the next one, and nobody else is 
   const guest = await openTab(new ProgressServer());
   await guest.bank.save("hello", new Date(`${today}T10:00:00.000Z`));
   guest.places.open({ id: "hello" });
+  guest.area.openStorage().setItem(conversationKey, JSON.stringify({ name: "Guest" }));
   await enterArea(guest.browser, guest.session, ben);
   await (await guest.sync.findUnclaimed())?.no();
   await guest.close();
@@ -768,9 +769,32 @@ test("a yes that stops half-way is finished by the next one, and nobody else is 
   await expect(offered?.yes()).rejects.toThrow("the disk is full");
   expect(localStorage.getItem(prefix + offeredToKey)).toBe(ben.learnerId);
   bens.db.memoryBank.change = change;
+  const left = JSON.parse(bens.area.openStorage().getItem(conversationKey) ?? "{}");
+  expect(left.name, "no later question would name it").toBe("Guest");
   await offered?.yes();
   expect((await bens.bank.documents()).map(({ id }) => id)).toEqual(["hello"]);
   expect(await bens.sync.findAllUnclaimed()).toEqual([]);
+});
+
+test("a no after a yes that failed lets the next person be asked", async () => {
+  const guest = await openTab(new ProgressServer());
+  guest.places.open({ id: "hello" });
+  await enterArea(guest.browser, guest.session, ben);
+  await (await guest.sync.findUnclaimed())?.no();
+  await guest.close();
+  const bens = await openTab(new ProgressServer());
+  const [offered] = await bens.sync.findAllUnclaimed();
+  bens.db.memoryBank.change = () => Promise.reject(new Error("the disk is full"));
+  await expect(offered?.yes()).rejects.toThrow("the disk is full");
+  await offered?.no();
+  await leaveArea(bens.browser, ben);
+  bens.session.write(null);
+  await bens.close();
+  const next = await openTab(new ProgressServer());
+  await enterArea(next.browser, next.session, ann);
+  await next.close();
+  const anns = await openTab(new ProgressServer());
+  expect((await anns.sync.findUnclaimed())?.found.phrases).toEqual(["hello"]);
 });
 
 test("a sign-out knows whether the account holds everything", async () => {

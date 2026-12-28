@@ -25,6 +25,14 @@ export function comesAlong(all: Pick<AreaStorage, "getItem">, from: string, to?:
   );
 }
 
+/** Copies what never travels, where nothing of its kind is there yet. */
+export function copyEntered(all: AreaStorage, from: string, to: string): void {
+  for (const key of [conversationKey, stallVisitKey]) {
+    const value = all.getItem(from + key);
+    if (value !== null && all.getItem(to + key) === null) all.setItem(to + key, value);
+  }
+}
+
 /** Whether somebody talked at the drinks stall there. It never travels either. */
 export function hasTalkedIn(all: Pick<AreaStorage, "getItem">, prefix: string): boolean {
   return all.getItem(prefix + stallVisitKey) !== null;

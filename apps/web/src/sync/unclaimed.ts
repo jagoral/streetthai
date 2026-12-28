@@ -34,7 +34,7 @@ import { askedOwnerKey } from "./lazy-sync.ts";
 import { recordKey, type AreaRecord, type AreaRecordOptions } from "./area-record.ts";
 import { parseClaims, type Claims } from "./claims.parse.ts";
 import { noteArea, type OldDatabase } from "./delete-old-areas.ts";
-import { comesAlong } from "./entered.ts";
+import { comesAlong, copyEntered } from "./entered.ts";
 import { isMoreThan, newSince } from "./new-since.ts";
 
 export interface UnclaimedOptions extends Pick<AreaRecordOptions, "today" | "newId"> {
@@ -107,10 +107,11 @@ async function questionAbout(
 ): Promise<UnclaimedQuestion | undefined> {
   const { openAll, session } = options;
   let found: UnclaimedProgress | undefined;
+  let isTheirOld = false;
   await options.inAreaTurn(async () => {
     if (!isOfNobody(openAll(), prefix)) return;
     const { entries } = await noteArea(options, prefix);
-    const isTheirOld = openAll().getItem(prefix + offeredToKey) !== null;
+    isTheirOld = openAll().getItem(prefix + offeredToKey) !== null;
     found = foundIn(options, prefix, entries);
     if (isTheirOld && found === undefined) openAll().setItem(prefix + removedKey, "1");
   });
@@ -130,6 +131,7 @@ async function questionAbout(
           if (!isOfNobody(openAll(), prefix))
             throw new AnsweredElsewhereError("it is taken already");
           noteNo(openAll(), prefix, learnerId);
+          if (!isTheirOld) openAll().removeItem(prefix + offeredToKey);
         }),
     }
   );
@@ -224,7 +226,8 @@ function openedIn(all: AreaStorage, prefix: string): number {
 
 /**
  * Copies first and marks the other area only then, so that a stop in between loses nothing: the question comes once
- * more, and what was copied is known by its ids. From the first copy on nobody else is asked about that area.
+ * more, and what was copied is known by its ids. From the first copy on nobody else is asked about that area,
+ * unless this person says no after all. What never travels is copied first, because no later question would name it.
  */
 async function take(
   options: UnclaimedOptions,
@@ -244,6 +247,7 @@ async function take(
   await record.take({ entries: withoutRemovals(entries) }, () => {
     if (!isTheirs(options)) return false;
     openAll().setItem(prefix + offeredToKey, area.openStorage().getItem(ownerKey) ?? "");
+    copyEntered(openAll(), prefix, area.prefix());
     return true;
   });
   check();

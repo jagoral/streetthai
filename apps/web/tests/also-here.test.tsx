@@ -60,7 +60,7 @@ test.each([
   "on %s hidden progress says whose it is and how it comes back, and leads to the sign-in",
   async (_, size, device) => {
     await open(size, { toRemove: [hidden] });
-    const one = row("Progress of mi…e@gmail.com Hidden. It comes back when its owner signs in.");
+    const one = row("Progress of mi…e@gmail.com Hidden until its owner signs in.");
     await expect.element(one).toBeVisible();
     expectNoHorizontalOverflow(section.element());
     expectReadable(section.element());
@@ -103,7 +103,7 @@ test.each([
     });
     await expect.element(section).toBeVisible();
     expect(section.element().textContent).toMatch(
-      /^Also on this (?:phone|device)Progress of mi…e@gmail.comHidden. It comes back when its owner signs in.Progress of another accountHidden. It comes back when its owner signs in.$/,
+      /^Also on this (?:phone|device)Progress of mi…e@gmail.comHidden until its owner signs in.Progress of another accountHidden until its owner signs in.$/,
     );
     await expect.element(section.getByRole("button")).not.toBeInTheDocument();
   },

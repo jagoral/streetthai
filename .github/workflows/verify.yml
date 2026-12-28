@@ -9,8 +9,11 @@ on:
       - packages/db/**
       - packages/progress/**
       - packages/api/**
+      - apps/web/src/features/conversation/choices.parse.ts
+      - apps/web/src/features/conversation/conversation-store.ts
       - apps/web/src/features/old-lines/met-days*.ts
       - apps/web/src/features/saved/**
+      - apps/web/src/features/stall/stall-visits.ts
       - apps/web/src/features/topics/places*.ts
       - apps/web/src/db/use-street-thai-db.ts
       - apps/web/src/lib/in-turn.ts
@@ -58,8 +61,11 @@ on:
       - packages/db/**
       - packages/progress/**
       - packages/api/**
+      - apps/web/src/features/conversation/choices.parse.ts
+      - apps/web/src/features/conversation/conversation-store.ts
       - apps/web/src/features/old-lines/met-days*.ts
       - apps/web/src/features/saved/**
+      - apps/web/src/features/stall/stall-visits.ts
       - apps/web/src/features/topics/places*.ts
       - apps/web/src/db/use-street-thai-db.ts
       - apps/web/src/lib/in-turn.ts

@@ -54,7 +54,7 @@ export function AlsoHere({
   );
 }
 
-const hiddenDetail = "Hidden. It comes back when its owner signs in.";
+const hiddenDetail = "Hidden until its owner signs in.";
 
 /** Without any, or when this device cannot look, none. A name alone has no row, because it is never added. */
 function useUnclaimed(offer: UnclaimedOffer | undefined): readonly UnclaimedQuestion[] {

@@ -61,7 +61,7 @@ export function LeftProgressRow({ leftProgress, device, onSignIn }: LeftProgress
           detail={
             hint === undefined
               ? `Still on this ${device}, although the account was signed out.`
-              : "Hidden. It comes back when its owner signs in."
+              : "Hidden until its owner signs in."
           }
         />
       </button>

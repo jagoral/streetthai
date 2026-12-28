@@ -117,6 +117,9 @@ export function getRouter() {
     window.addEventListener("storage", ({ key }) => {
       if (key?.endsWith(sessionKey)) session.refresh();
     });
+    window.addEventListener("pageshow", ({ persisted }) => {
+      if (persisted) session.refresh();
+    });
   }
   const clips = createKeptClips({
     address: soundAddress,
