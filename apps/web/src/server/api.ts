@@ -1,6 +1,8 @@
 import {
   authSchema,
   createApi,
+  createPaddleSubscriptions,
+  createPassKeeper,
   drizzleAuthDatabase,
   drizzleProgressStore,
   toApiError,
@@ -9,8 +11,10 @@ import {
 import { drizzleEntitlementStore } from "@streetthai/entitlements";
 import { parseEnv, type EnvSource } from "@streetthai/env";
 import { createWideEventLogger } from "@streetthai/logging";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/bun-sql";
+import { supportEmail } from "../legal/seller.ts";
+import { keepLooking } from "./keep-looking.ts";
 
 /**
  * Side effects the production API reaches outside the process: `fetch` for Resend, `write` for
@@ -19,6 +23,8 @@ import { drizzle } from "drizzle-orm/bun-sql";
 export interface ServerIo {
   fetch: (input: string, init: RequestInit) => Promise<Response>;
   write: (line: string) => void;
+  /** Calls back later, without keeping the process alive. */
+  setTimer: (act: () => void, waitMs: number) => () => void;
 }
 
 /**
@@ -37,6 +43,11 @@ export interface ResendEmailSenderOptions {
 export const handleApiRequest = createApiRequestHandler(process.env, {
   fetch: (input, init) => fetch(input, init),
   write: (line) => process.stdout.write(`${line}\n`),
+  setTimer(act, waitMs) {
+    const timer = setTimeout(act, waitMs);
+    timer.unref();
+    return () => clearTimeout(timer);
+  },
 });
 
 /**
@@ -68,28 +79,78 @@ export function createApiRequestHandler(source: EnvSource, io: ServerIo) {
 export function createProductionApi(source: EnvSource, io: ServerIo) {
   const env = parseEnv(source);
   const db = drizzle({ connection: { url: env.DATABASE_URL, max: databasePoolSize } });
+  const logger = createWideEventLogger({ now, write: io.write });
+  const emailSender = createResendEmailSender({ apiKey: env.RESEND_API_KEY, fetch: io.fetch });
+  const entitlements = drizzleEntitlementStore(db, {
+    learnerExists: async (tx, learnerId) => {
+      const rows = await tx
+        .select({ id: authSchema.user.id })
+        .from(authSchema.user)
+        .where(eq(authSchema.user.id, learnerId))
+        .limit(1);
+      return rows.length > 0;
+    },
+  });
+  const paddle = createPaddleSubscriptions({
+    environment: env.PADDLE_ENVIRONMENT,
+    apiKey: env.PADDLE_API_KEY,
+    productPriceId: env.PADDLE_PRICE_PASS_90D,
+    fetch: io.fetch,
+  });
+  const place = placesThatSell.find((name) => name === env.RAILWAY_ENVIRONMENT_NAME);
+
+  function createKeeper(name: string) {
+    const pass = createPassKeeper({
+      now,
+      logger,
+      store: entitlements,
+      paddle,
+      place: name,
+      emailSender,
+      emailFrom: env.EMAIL_FROM,
+      alarmTo: supportEmail,
+      appUrl: env.BETTER_AUTH_URL,
+      emailOf: async (learnerId) => {
+        const [user] = await db
+          .select({ email: authSchema.user.email })
+          .from(authSchema.user)
+          .where(eq(authSchema.user.id, learnerId))
+          .limit(1);
+        return user?.email ?? null;
+      },
+    });
+    const wake = keepLooking(
+      () =>
+        db.transaction(async (tx) => {
+          const [lock] = await tx
+            .select({ isOurs: sql<boolean>`pg_try_advisory_xact_lock(${lookLockId})` })
+            .from(sql`(select 1) as one`);
+          return lock?.isOurs === true ? pass.look() : null;
+        }),
+      { now, setTimer: io.setTimer, logger },
+    );
+    wake();
+    return { place: name, pass, wake };
+  }
+
   return createApi({
     now,
     generateId: () => crypto.randomUUID(),
-    logger: createWideEventLogger({ now, write: io.write }),
+    logger,
     auth: {
       database: drizzleAuthDatabase(db),
-      emailSender: createResendEmailSender({ apiKey: env.RESEND_API_KEY, fetch: io.fetch }),
+      emailSender,
       emailFrom: env.EMAIL_FROM,
       secret: env.BETTER_AUTH_SECRET,
       baseURL: env.BETTER_AUTH_URL,
     },
-    entitlements: drizzleEntitlementStore(db, {
-      learnerExists: async (tx, learnerId) => {
-        const rows = await tx
-          .select({ id: authSchema.user.id })
-          .from(authSchema.user)
-          .where(eq(authSchema.user.id, learnerId))
-          .limit(1);
-        return rows.length > 0;
-      },
-    }),
+    entitlements,
     progress: drizzleProgressStore(db),
+    pass: {
+      isOffered: isMonthlyPassReady && env.PADDLE_ENVIRONMENT === "sandbox",
+      paddle,
+      keeper: place === undefined ? null : createKeeper(place),
+    },
     paddle: {
       webhookSecret: env.PADDLE_WEBHOOK_SECRET,
       checkoutConfig: {
@@ -157,5 +218,13 @@ function answerBuildFailure(request: Request, error: unknown, write: ServerIo["w
 }
 
 const now = () => new Date();
+/**
+ * The pages that sell the monthly Pass turn this on together with taking the old offer away. Live payments
+ * stay off as long as the offer also asks for the sandbox, until Paddle and a lawyer have answered (TOM-203).
+ */
+const isMonthlyPassReady: boolean = false;
+/** The Railway environments that sell. A preview shares the database of staging, so it never looks. */
+const placesThatSell = ["staging", "production"] as const;
+const lookLockId = 203;
 const resendEmailsUrl = "https://api.resend.com/emails";
 const databasePoolSize = 5;

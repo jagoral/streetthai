@@ -96,6 +96,8 @@ describe("Paddle webhook parser", () => {
       customerId: "ctm_1",
       customData: {
         learnerId: "learner-1",
+        timeZone: null,
+        place: null,
         art16mConsentedAt: new Date("2026-06-01T09:59:30.000Z"),
         legalTextDate: "6 Dec 2026",
       },
@@ -178,6 +180,9 @@ describe("Paddle webhook parser", () => {
   });
 });
 
+/** `toMatchObject` in Bun 1.4.5 takes any two dates for equal, so dates are compared as text. */
+const plain = (value: unknown): unknown => JSON.parse(JSON.stringify(value));
+
 function mustParse(payload: unknown): ParsedPaddleWebhook {
   const parsed = parsePaddleWebhook(JSON.stringify(payload), prices);
   if (parsed.kind === "malformed") {
@@ -224,7 +229,11 @@ const subActivatedEvent = (
       id: subscriptionId,
       customer_id: "ctm_1",
       status: "active",
-      current_billing_period: { ends_at: periodEndsAt.toISOString() },
+      updated_at: occurredAt.toISOString(),
+      current_billing_period: {
+        starts_at: occurredAt.toISOString(),
+        ends_at: periodEndsAt.toISOString(),
+      },
       custom_data: { learnerId },
     },
   });
@@ -243,6 +252,8 @@ const subCanceledEvent = (
       id: subscriptionId,
       customer_id: "ctm_1",
       status: "canceled",
+      updated_at: occurredAt.toISOString(),
+      current_billing_period: null,
       custom_data: { learnerId },
     },
   });
@@ -252,25 +263,25 @@ describe("memoryEntitlementStore webhook ingestion", () => {
     const store = memoryEntitlementStore({ knownLearnerIds: new Set(["learner-1"]) });
 
     const passB = await store.ingestPaddleWebhook(passEvent("evt_b", "txn_b", day(11)), day(11));
-    expect(passB).toMatchObject({
+    expect(plain(passB)).toMatchObject({
       result: "applied",
       learnerId: "learner-1",
       previousEntitlement: "free",
       newEntitlement: "thailand_pass",
-      newExpiresAt: day(101),
+      newExpiresAt: day(101).toISOString(),
       entitlementChanged: true,
       concurrentAnomaly: false,
       hasArt16mConsent: true,
     });
 
     const passA = await store.ingestPaddleWebhook(passEvent("evt_a", "txn_a", day(10)), day(11));
-    expect(passA).toMatchObject({
+    expect(plain(passA)).toMatchObject({
       result: "applied",
       learnerId: "learner-1",
       previousEntitlement: "thailand_pass",
       newEntitlement: "thailand_pass",
-      previousExpiresAt: day(101),
-      newExpiresAt: day(191),
+      previousExpiresAt: day(101).toISOString(),
+      newExpiresAt: day(191).toISOString(),
       entitlementChanged: true,
       concurrentAnomaly: false,
     });
@@ -340,11 +351,11 @@ describe("memoryEntitlementStore webhook ingestion", () => {
     });
 
     const applied = await store.ingestPaddleWebhook(refund1, day(5));
-    expect(applied).toMatchObject({
+    expect(plain(applied)).toMatchObject({
       result: "applied",
       learnerId: "learner-1",
       newEntitlement: "thailand_pass",
-      newExpiresAt: day(90),
+      newExpiresAt: day(90).toISOString(),
     });
 
     const duplicateRefund = await store.ingestPaddleWebhook(refund2, day(5));

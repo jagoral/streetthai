@@ -23,10 +23,6 @@ interface ModelState {
   pendingPasses: number;
   processedPasses: number;
   refundedPasses: number;
-  subPending: boolean;
-  subActiveInPaddle: boolean;
-  hasEverSubscribed: boolean;
-  concurrentAnomaly: boolean;
   isOnline: boolean;
   deviceNow: number;
   cachedStatus: EntitlementStatus;
@@ -41,21 +37,15 @@ interface ServerOnlyState {
   pendingPasses: number;
   processedPasses: number;
   refundedPasses: number;
-  subPending: boolean;
-  subActiveInPaddle: boolean;
-  hasEverSubscribed: boolean;
-  concurrentAnomaly: boolean;
 }
 
 interface TransitionStep<S> {
   action: string;
   next: S;
-  stepConcurrentAnomaly: boolean;
 }
 
 const SCALED_PASS_DURATION = 2;
 const SCALED_MAX_BANKED = 5;
-const SCALED_SUB_DURATIONS = [1, 3] as const;
 const SCALED_OFFLINE_ALLOWANCE = 1;
 const SCALED_MAX_PASS_TXNS = 3;
 
@@ -73,7 +63,7 @@ function toReducerState(s: ServerOnlyState) {
   return {
     status: s.status,
     expiresAt: toNullableDate(s.expiresAt),
-    subscriptionActive: s.subActiveInPaddle,
+    subscriptionActive: false,
   };
 }
 
@@ -88,7 +78,7 @@ function toOfflineCache(s: ModelState): OfflineEntitlementCache {
 }
 
 function encodeServer(s: ServerOnlyState): string {
-  return `${s.serverNow}|${s.status}|${s.expiresAt}|${s.pendingPasses}|${s.processedPasses}|${s.refundedPasses}|${s.subPending ? 1 : 0}|${s.subActiveInPaddle ? 1 : 0}|${s.hasEverSubscribed ? 1 : 0}|${s.concurrentAnomaly ? 1 : 0}`;
+  return `${s.serverNow}|${s.status}|${s.expiresAt}|${s.pendingPasses}|${s.processedPasses}|${s.refundedPasses}`;
 }
 
 function encodeCoupled(s: ModelState): string {
@@ -106,7 +96,7 @@ function clientPaid(s: ModelState): boolean {
       {
         status: s.cachedStatus,
         expiresAt: toNullableDate(s.cachedExpiresAt),
-        subscriptionActive: s.cachedStatus === "subscription",
+        subscriptionActive: false,
       },
       toDate(s.serverNow),
     ).hasPaidAccess;
@@ -135,10 +125,6 @@ function assertServerInvariants(s: ServerOnlyState, context: string) {
     s.status !== "free" || s.expiresAt <= s.serverNow,
     `NoFreeWithFutureExpiry violated (${context}): status=${s.status}, expiresAt=${s.expiresAt}`,
   );
-  check(
-    s.hasEverSubscribed || (s.status !== "subscription" && !s.subActiveInPaddle),
-    `PassOnlyNeverSubscribes violated (${context}): status=${s.status}, subActive=${s.subActiveInPaddle}`,
-  );
 }
 
 function assertEndedPass(ended: ServerOnlyState, expiresAt: number, context: string) {
@@ -158,9 +144,9 @@ function assertServerActionProperties(
   prev: ServerOnlyState,
   step: TransitionStep<ServerOnlyState>,
 ) {
-  const { next, action, stepConcurrentAnomaly } = step;
+  const { next, action } = step;
 
-  if (!prev.hasEverSubscribed && next.processedPasses === prev.processedPasses) {
+  if (next.processedPasses === prev.processedPasses) {
     check(
       next.expiresAt <= prev.expiresAt,
       `PassNeverAutoRenews violated on ${action}: ${prev.expiresAt} -> ${next.expiresAt}`,
@@ -169,21 +155,6 @@ function assertServerActionProperties(
 
   if (action === "AdvanceServerTime" && prev.status === "thailand_pass" && next.status === "free") {
     assertEndedPass(next, prev.expiresAt, action);
-  }
-
-  const passThenSub =
-    prev.status === "thailand_pass" &&
-    prev.serverNow < prev.expiresAt &&
-    next.status === "subscription";
-  const subThenPass =
-    prev.status === "subscription" &&
-    prev.serverNow < prev.expiresAt &&
-    next.processedPasses > prev.processedPasses;
-  if (passThenSub || subThenPass) {
-    check(
-      next.expiresAt >= prev.expiresAt && stepConcurrentAnomaly && next.concurrentAnomaly,
-      `ConcurrentConflictPreservesExpiry violated on ${action}: expiresAt ${prev.expiresAt} -> ${next.expiresAt}, anomaly=${stepConcurrentAnomaly}`,
-    );
   }
 
   if (next.refundedPasses > prev.refundedPasses) {
@@ -257,7 +228,6 @@ function serverSteps<S extends ServerOnlyState>(s: S, maxTime: number): Transiti
     steps.push({
       action: "PurchaseThailandPass",
       next: { ...s, pendingPasses: s.pendingPasses + 1 },
-      stepConcurrentAnomaly: false,
     });
   }
 
@@ -274,12 +244,9 @@ function serverSteps<S extends ServerOnlyState>(s: S, maxTime: number): Transiti
         ...s,
         pendingPasses: s.pendingPasses - 1,
         processedPasses: s.processedPasses + 1,
-        status: res.state.status,
-        expiresAt: toTick(res.state.expiresAt),
-        subActiveInPaddle: res.state.subscriptionActive,
-        concurrentAnomaly: s.concurrentAnomaly || res.concurrentAnomaly,
+        status: res.status,
+        expiresAt: toTick(res.expiresAt),
       },
-      stepConcurrentAnomaly: res.concurrentAnomaly,
     });
   }
 
@@ -295,81 +262,9 @@ function serverSteps<S extends ServerOnlyState>(s: S, maxTime: number): Transiti
       next: {
         ...s,
         refundedPasses: s.refundedPasses + 1,
-        status: res.state.status,
-        expiresAt: toTick(res.state.expiresAt),
-        subActiveInPaddle: res.state.subscriptionActive,
+        status: res.status,
+        expiresAt: toTick(res.expiresAt),
       },
-      stepConcurrentAnomaly: res.concurrentAnomaly,
-    });
-  }
-
-  if (!s.subPending && !s.subActiveInPaddle) {
-    steps.push({
-      action: "PurchaseSubscription",
-      next: { ...s, subPending: true, hasEverSubscribed: true },
-      stepConcurrentAnomaly: false,
-    });
-  }
-
-  if (s.subPending) {
-    for (const d of SCALED_SUB_DURATIONS) {
-      const res = reduceEntitlement(
-        reducerState,
-        { type: "subscription.activated", periodEndsAt: toDate(s.serverNow + d) },
-        toDate(s.serverNow),
-        scaledConfig,
-      );
-      steps.push({
-        action: `ActivateSubscription(${d})`,
-        next: {
-          ...s,
-          subPending: false,
-          subActiveInPaddle: res.state.subscriptionActive,
-          status: res.state.status,
-          expiresAt: toTick(res.state.expiresAt),
-          concurrentAnomaly: s.concurrentAnomaly || res.concurrentAnomaly,
-        },
-        stepConcurrentAnomaly: res.concurrentAnomaly,
-      });
-    }
-  }
-
-  if (s.subActiveInPaddle) {
-    for (const d of SCALED_SUB_DURATIONS) {
-      const res = reduceEntitlement(
-        reducerState,
-        { type: "subscription.renewed", periodEndsAt: toDate(s.serverNow + d) },
-        toDate(s.serverNow),
-        scaledConfig,
-      );
-      steps.push({
-        action: `RenewSubscription(${d})`,
-        next: {
-          ...s,
-          subActiveInPaddle: res.state.subscriptionActive,
-          status: res.state.status,
-          expiresAt: toTick(res.state.expiresAt),
-          concurrentAnomaly: s.concurrentAnomaly || res.concurrentAnomaly,
-        },
-        stepConcurrentAnomaly: res.concurrentAnomaly,
-      });
-    }
-
-    const canceled = reduceEntitlement(
-      reducerState,
-      { type: "subscription.canceled" },
-      toDate(s.serverNow),
-      scaledConfig,
-    );
-    steps.push({
-      action: "CancelSubscription",
-      next: {
-        ...s,
-        subActiveInPaddle: canceled.state.subscriptionActive,
-        status: canceled.state.status,
-        expiresAt: toTick(canceled.state.expiresAt),
-      },
-      stepConcurrentAnomaly: canceled.concurrentAnomaly,
     });
   }
 
@@ -386,11 +281,9 @@ function serverSteps<S extends ServerOnlyState>(s: S, maxTime: number): Transiti
       next: {
         ...s,
         serverNow: nextNow,
-        status: advanced.state.status,
-        expiresAt: toTick(advanced.state.expiresAt),
-        subActiveInPaddle: advanced.state.subscriptionActive,
+        status: advanced.status,
+        expiresAt: toTick(advanced.expiresAt),
       },
-      stepConcurrentAnomaly: false,
     });
   }
 
@@ -404,7 +297,6 @@ function coupledSteps(s: ModelState, maxTime: number): TransitionStep<ModelState
     steps.push({
       action: "GoOffline",
       next: { ...s, isOnline: false },
-      stepConcurrentAnomaly: false,
     });
   }
 
@@ -428,7 +320,6 @@ function coupledSteps(s: ModelState, maxTime: number): TransitionStep<ModelState
       cachedExpiresAt: toTick(reconciled.expiresAt),
       highWaterAt: toTick(reconciled.highWaterAt),
     },
-    stepConcurrentAnomaly: false,
   });
 
   if (s.highWaterAt < maxTime) {
@@ -445,7 +336,6 @@ function coupledSteps(s: ModelState, maxTime: number): TransitionStep<ModelState
         deviceNow: nextDeviceNow,
         highWaterAt: toTick(evaluated.highWaterAt),
       },
-      stepConcurrentAnomaly: false,
     });
   }
 
@@ -458,7 +348,6 @@ function coupledSteps(s: ModelState, maxTime: number): TransitionStep<ModelState
         deviceNow: 0,
         highWaterAt: toTick(rolled.highWaterAt),
       },
-      stepConcurrentAnomaly: false,
     });
   }
 
@@ -474,19 +363,12 @@ describe("Entitlements TLA+ formal correspondence", () => {
       pendingPasses: 0,
       processedPasses: 0,
       refundedPasses: 0,
-      subPending: false,
-      subActiveInPaddle: INITIAL_ENTITLEMENT_STATE.subscriptionActive,
-      hasEverSubscribed: false,
-      concurrentAnomaly: false,
     };
 
     const visited = new Set<string>([encodeServer(initial)]);
     const queue: ServerOnlyState[] = [initial];
     let head = 0;
     let transitionsChecked = 0;
-    let concurrentPassOverSubSeen = false;
-    let concurrentSubOverPassSeen = false;
-    let concurrentRenewOverPassSeen = false;
 
     assertServerInvariants(initial, "Init");
 
@@ -500,28 +382,6 @@ describe("Entitlements TLA+ formal correspondence", () => {
         assertServerInvariants(step.next, step.action);
         assertServerActionProperties(current, step);
 
-        if (
-          step.action === "ActivateThailandPass" &&
-          current.status === "subscription" &&
-          current.serverNow < current.expiresAt
-        ) {
-          concurrentPassOverSubSeen = true;
-        }
-        if (
-          step.action.startsWith("ActivateSubscription") &&
-          current.status === "thailand_pass" &&
-          current.serverNow < current.expiresAt
-        ) {
-          concurrentSubOverPassSeen = true;
-        }
-        if (
-          step.action.startsWith("RenewSubscription") &&
-          current.status === "thailand_pass" &&
-          current.serverNow < current.expiresAt
-        ) {
-          concurrentRenewOverPassSeen = true;
-        }
-
         const key = encodeServer(step.next);
         if (!visited.has(key)) {
           visited.add(key);
@@ -530,14 +390,11 @@ describe("Entitlements TLA+ formal correspondence", () => {
       }
     }
 
-    expect(visited.size).toBeGreaterThan(2_000);
-    expect(transitionsChecked).toBeGreaterThan(10_000);
-    expect(concurrentPassOverSubSeen).toBe(true);
-    expect(concurrentSubOverPassSeen).toBe(true);
-    expect(concurrentRenewOverPassSeen).toBe(true);
+    expect(visited.size).toBeGreaterThan(200);
+    expect(transitionsChecked).toBeGreaterThan(500);
   });
 
-  test("exhaustive coupled server + offline device BFS (MAX_TIME=3) satisfies all offline allowance, rollback, and reconnect properties", () => {
+  test("exhaustive coupled server + offline device BFS (MAX_TIME=4) satisfies all offline allowance, rollback, and reconnect properties", () => {
     const initial: ModelState = {
       serverNow: 0,
       status: INITIAL_ENTITLEMENT_STATE.status,
@@ -545,10 +402,6 @@ describe("Entitlements TLA+ formal correspondence", () => {
       pendingPasses: 0,
       processedPasses: 0,
       refundedPasses: 0,
-      subPending: false,
-      subActiveInPaddle: INITIAL_ENTITLEMENT_STATE.subscriptionActive,
-      hasEverSubscribed: false,
-      concurrentAnomaly: false,
       isOnline: true,
       deviceNow: 0,
       cachedStatus: "free",
@@ -569,7 +422,7 @@ describe("Entitlements TLA+ formal correspondence", () => {
       head += 1;
       if (current === undefined) break;
 
-      for (const step of coupledSteps(current, 3)) {
+      for (const step of coupledSteps(current, 4)) {
         transitionsChecked += 1;
         assertCoupledInvariants(step.next, step.action);
         assertCoupledActionProperties(current, step);
@@ -609,7 +462,7 @@ describe("Entitlements TLA+ formal correspondence", () => {
       const active = { status: "thailand_pass", expiresAt, subscriptionActive: false } as const;
       const addedAfter = (delay: number) => {
         const landsAt = now + delay;
-        const { state } = reduceEntitlement(
+        const state = reduceEntitlement(
           active,
           { type: "thailand_pass.activated" },
           new Date(landsAt),
@@ -643,7 +496,7 @@ describe("Entitlements TLA+ formal correspondence", () => {
     let state = INITIAL_ENTITLEMENT_STATE;
     for (let i = 0; i < 6; i += 1) {
       const next = reduceEntitlement(state, { type: "thailand_pass.activated" }, at(0));
-      state = next.state;
+      state = next;
       expect(state.expiresAt?.getTime()).toBeLessThanOrEqual(epochMs + 365 * MS_PER_DAY);
     }
     expect(state.expiresAt).toEqual(at(365 * MS_PER_DAY));

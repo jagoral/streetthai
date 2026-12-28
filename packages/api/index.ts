@@ -11,7 +11,7 @@ export {
   type MemoryAuthStore,
   type OutgoingEmail,
 } from "./lib/auth.ts";
-export { createApi, type ApiAdapters, type App } from "./lib/create-api.ts";
+export { createApi, type ApiAdapters, type App, type PassAdapters } from "./lib/create-api.ts";
 export {
   ApiError,
   apiErrorBodySchema,
@@ -35,4 +35,13 @@ export {
   type ProgressStore,
 } from "./lib/progress-store.ts";
 export { maxProgressBytes } from "./lib/progress.ts";
+export {
+  createPaddleSubscriptions,
+  PaddleRefusalError,
+  type CheckoutAgreement,
+  type PaddleSight,
+  type PaddleSubscriptions,
+} from "./lib/paddle-subscriptions.ts";
+export { createPassKeeper, type PassChangeOutcome, type PassKeeper } from "./lib/pass-keeper.ts";
+export { createFakePaddle, type FakePaddle, type FakePayment } from "./lib/test-paddle.ts";
 export { createTestApi, type TestApiOverrides } from "./lib/test-api.ts";

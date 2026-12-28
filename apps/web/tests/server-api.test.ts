@@ -31,6 +31,8 @@ interface RecordedCall {
   init: RequestInit;
 }
 
+const setTimer: ServerIo["setTimer"] = () => () => {};
+
 const recordingFetch = (status: number) => {
   const calls: RecordedCall[] = [];
   const fetch: ServerIo["fetch"] = async (input, init) => {
@@ -79,7 +81,11 @@ test("a Resend refusal throws EmailNotSentError with the status and no recipient
 test("the production API serves /api/v1/health and writes one api.request wide event", async () => {
   const lines: string[] = [];
   const { fetch, calls } = recordingFetch(200);
-  const api = createProductionApi(validEnv, { fetch, write: (line) => lines.push(line) });
+  const api = createProductionApi(validEnv, {
+    fetch,
+    write: (line) => lines.push(line),
+    setTimer,
+  });
 
   const response = await api.handle(new Request("http://localhost:3000/api/v1/health"));
 
@@ -98,6 +104,7 @@ test("a bad environment answers the first request with the masked internal error
   const handle = createApiRequestHandler(source, {
     fetch: recordingFetch(200).fetch,
     write: (line) => lines.push(line),
+    setTimer,
   });
 
   const refused = await handle(new Request("http://localhost:3000/api/v1/health"));
@@ -136,12 +143,14 @@ test("the production API refuses to build without a valid environment", () => {
   const { fetch } = recordingFetch(200);
   const { RESEND_API_KEY: _resendApiKey, ...withoutResend } = validEnv;
 
-  expect(() => createProductionApi(withoutResend, { fetch, write: () => {} })).toThrow(EnvError);
+  expect(() => createProductionApi(withoutResend, { fetch, write: () => {}, setTimer })).toThrow(
+    EnvError,
+  );
 });
 
 test("the production API serves /api/v1/checkout/config from env and guards webhooks and entitlement routes", async () => {
   const { fetch } = recordingFetch(200);
-  const api = createProductionApi(validEnv, { fetch, write: () => {} });
+  const api = createProductionApi(validEnv, { fetch, write: () => {}, setTimer });
 
   const configResponse = await api.handle(
     new Request("http://localhost:3000/api/v1/checkout/config"),
@@ -152,6 +161,7 @@ test("the production API serves /api/v1/checkout/config from env and guards webh
     environment: "sandbox",
     clientToken: "test_123",
     prices: { pass90d: "pri_1", monthly: "pri_2", annual: "pri_3" },
+    isMonthlyPassOffered: false,
   });
   expect(configText).not.toContain("pdl_sdbx_apikey_123");
   expect(configText).not.toContain("pdl_ntfset_123");
@@ -168,4 +178,26 @@ test("the production API serves /api/v1/checkout/config from env and guards webh
     new Request("http://localhost:3000/api/v1/learner/entitlement"),
   );
   expect(unauthEntitlement.status).toBe(401);
+});
+
+test("only staging and production look after subscriptions, never a preview or a computer at home", async () => {
+  const placesThatLook: string[] = [];
+  for (const place of ["staging", "production", "thai-app-pr-12", "Staging", "", undefined]) {
+    const looked = await new Promise<boolean>((resolve) => {
+      createProductionApi(
+        { ...validEnv, RAILWAY_ENVIRONMENT_NAME: place },
+        {
+          fetch: recordingFetch(200).fetch,
+          write: (line) => {
+            if (line.includes("pass.look")) resolve(true);
+          },
+          setTimer: () => () => {},
+        },
+      );
+      setTimeout(() => resolve(false), 200);
+    });
+    if (looked) placesThatLook.push(place ?? "none");
+  }
+
+  expect(placesThatLook).toEqual(["staging", "production"]);
 });

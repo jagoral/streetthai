@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { paddleSubscriptionStatuses, type PassSubscription } from "../monthly-pass.ts";
 import type { PaddlePriceIds } from "../state-machine.ts";
 
 export type PaddleWebhookParseFailure = "invalid_json" | "invalid_envelope" | "invalid_payload";
@@ -18,8 +19,7 @@ export type PaddleWebhookIgnoreReason =
   | "irrelevant_event"
   | "non_pass_transaction"
   | "irrelevant_adjustment"
-  | "irrelevant_subscription_status"
-  | "missing_billing_period";
+  | "rejected_refund";
 
 /**
  * Learner identity and EU Art. 16(m) waiver metadata forwarded in Paddle `custom_data`.
@@ -28,6 +28,9 @@ export interface PaddleWebhookCustomData {
   learnerId: string | null;
   art16mConsentedAt: Date | null;
   legalTextDate: string | null;
+  timeZone: string | null;
+  /** Where our server made the checkout, or `null` when it did not make it. */
+  place: string | null;
 }
 
 export interface PaddleWebhookBase {
@@ -53,18 +56,9 @@ export type ParsedPaddleWebhook =
       readonly transactionId: string;
     })
   | (PaddleWebhookBase & {
-      readonly kind: "subscription.activated";
+      readonly kind: "subscription.changed";
       readonly subscriptionId: string;
-      readonly periodEndsAt: Date;
-    })
-  | (PaddleWebhookBase & {
-      readonly kind: "subscription.renewed";
-      readonly subscriptionId: string;
-      readonly periodEndsAt: Date;
-    })
-  | (PaddleWebhookBase & {
-      readonly kind: "subscription.canceled";
-      readonly subscriptionId: string;
+      readonly subscription: PassSubscription;
     })
   | (PaddleWebhookBase & {
       readonly kind: "ignored";
@@ -180,7 +174,10 @@ export function parsePaddleWebhook(
         transactionId: adj.transaction_id,
         subscriptionId: adj.subscription_id ?? null,
         kind: "ignored",
-        ignoreReason: "irrelevant_adjustment",
+        ignoreReason:
+          adj.action === "refund" && adj.status === "rejected"
+            ? "rejected_refund"
+            : "irrelevant_adjustment",
       };
     }
     return {
@@ -191,71 +188,9 @@ export function parsePaddleWebhook(
     };
   }
 
-  if (eventType === "subscription.activated") {
-    const parsed = subscriptionSchema.safeParse(data);
-    if (!parsed.success) {
-      return {
-        kind: "malformed",
-        parseReason: "invalid_payload",
-        eventId,
-        eventType,
-      };
-    }
-    const sub = parsed.data;
-    const endsAt = sub.current_billing_period?.ends_at;
-    if (endsAt === undefined) {
-      return {
-        ...base,
-        subscriptionId: sub.id,
-        kind: "ignored",
-        ignoreReason: "missing_billing_period",
-      };
-    }
-    return {
-      ...base,
-      subscriptionId: sub.id,
-      kind: "subscription.activated",
-      periodEndsAt: new Date(endsAt),
-    };
-  }
-
-  if (eventType === "subscription.updated") {
-    const parsed = subscriptionSchema.safeParse(data);
-    if (!parsed.success) {
-      return {
-        kind: "malformed",
-        parseReason: "invalid_payload",
-        eventId,
-        eventType,
-      };
-    }
-    const sub = parsed.data;
-    if (sub.status === "canceled") {
-      return {
-        ...base,
-        subscriptionId: sub.id,
-        kind: "subscription.canceled",
-      };
-    }
-    if (sub.status === "active" && sub.current_billing_period?.ends_at !== undefined) {
-      return {
-        ...base,
-        subscriptionId: sub.id,
-        kind: "subscription.renewed",
-        periodEndsAt: new Date(sub.current_billing_period.ends_at),
-      };
-    }
-    return {
-      ...base,
-      subscriptionId: sub.id,
-      kind: "ignored",
-      ignoreReason: "irrelevant_subscription_status",
-    };
-  }
-
-  if (eventType === "subscription.canceled") {
-    const parsed = subscriptionSchema.safeParse(data);
-    if (!parsed.success) {
+  if (eventType.startsWith("subscription.")) {
+    const subscription = parsePassSubscription(data);
+    if (subscription === null) {
       return {
         kind: "malformed",
         parseReason: "invalid_payload",
@@ -265,8 +200,9 @@ export function parsePaddleWebhook(
     }
     return {
       ...base,
-      subscriptionId: parsed.data.id,
-      kind: "subscription.canceled",
+      subscriptionId: subscription.subscriptionId,
+      kind: "subscription.changed",
+      subscription,
     };
   }
 
@@ -274,6 +210,27 @@ export function parsePaddleWebhook(
     ...base,
     kind: "ignored",
     ignoreReason: "irrelevant_event",
+  };
+}
+
+/** Reads the whole state of a subscription from a message or an answer of Paddle, or `null` when it has none. */
+export function parsePassSubscription(data: unknown): PassSubscription | null {
+  const parsed = subscriptionSchema.safeParse(data);
+  if (!parsed.success) return null;
+  const { id, status, customer_id, updated_at, current_billing_period, scheduled_change } =
+    parsed.data;
+  return {
+    subscriptionId: id,
+    customerId: customer_id ?? null,
+    status,
+    period: current_billing_period
+      ? {
+          startsAt: new Date(current_billing_period.starts_at),
+          endsAt: new Date(current_billing_period.ends_at),
+        }
+      : null,
+    isEndPlanned: scheduled_change?.action === "cancel",
+    changedAt: new Date(updated_at),
   };
 }
 
@@ -296,6 +253,8 @@ const customDataSchema = z
     learnerId: z.string().min(1).optional().catch(undefined),
     art16mConsentedAt: z.iso.datetime().optional().catch(undefined),
     legalTextDate: z.string().min(1).optional().catch(undefined),
+    timeZone: z.string().min(1).optional().catch(undefined),
+    place: z.string().min(1).optional().catch(undefined),
   })
   .catch({});
 
@@ -331,14 +290,13 @@ const adjustmentSchema = z.object({
 
 const subscriptionSchema = z.object({
   id: z.string().min(1),
-  status: z.string().min(1).optional(),
-  customer_id: z.string().min(1).nullable().optional(),
+  status: z.enum(paddleSubscriptionStatuses),
+  customer_id: z.string().min(1).nullish(),
+  updated_at: z.iso.datetime(),
   current_billing_period: z
-    .object({
-      ends_at: z.iso.datetime(),
-    })
-    .nullable()
-    .optional(),
+    .object({ starts_at: z.iso.datetime(), ends_at: z.iso.datetime() })
+    .nullish(),
+  scheduled_change: z.object({ action: z.string() }).nullish(),
 });
 
 interface CommonFields {
@@ -360,6 +318,8 @@ function extractCommonFields(data: Record<string, unknown>): CommonFields {
       art16mConsentedAt:
         custom.art16mConsentedAt === undefined ? null : new Date(custom.art16mConsentedAt),
       legalTextDate: custom.legalTextDate ?? null,
+      timeZone: custom.timeZone ?? null,
+      place: custom.place ?? null,
     },
   };
 }

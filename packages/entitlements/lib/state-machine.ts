@@ -43,9 +43,20 @@ export const checkoutConfigSchema = z.object({
   environment: paddleEnvironmentSchema,
   clientToken: z.string().check(z.minLength(1)),
   prices: paddlePriceIdsSchema,
+  isMonthlyPassOffered: z.optional(z.boolean()),
 });
 
 export type CheckoutConfig = z.infer<typeof checkoutConfigSchema>;
+
+/** What the pages say about the monthly Thailand Pass. */
+export const passSnapshotSchema = z.object({
+  phase: z.enum(["free_days", "paid", "payment_refused", "ended"]),
+  /** The end of the free days or of the paid month, and the hour of the next payment without a cancel. */
+  endsAt: z.nullable(z.iso.datetime()),
+  isCancelled: z.boolean(),
+});
+
+export type PassSnapshot = z.infer<typeof passSnapshotSchema>;
 
 /**
  * Wire response shape for `GET /api/v1/learner/entitlement`.
@@ -56,7 +67,10 @@ export const entitlementSnapshotSchema = z.object({
   passEndedAt: z.nullable(z.iso.datetime()),
   checkedAt: z.iso.datetime(),
   subscriptionActive: z.boolean(),
-  offlineAllowanceDays: z.int().check(z.positive()),
+  offlineAllowanceDays: z.int().check(z.nonnegative()),
+  pass: z.optional(z.nullable(passSnapshotSchema)),
+  /** How many days a new checkout of the monthly Pass has free. */
+  freeDays: z.optional(z.int().check(z.nonnegative())),
 });
 
 export type EntitlementSnapshot = z.infer<typeof entitlementSnapshotSchema>;
@@ -121,18 +135,7 @@ export interface EffectiveEntitlement {
 export type EntitlementTransitionEvent =
   | { readonly type: "thailand_pass.activated" }
   | { readonly type: "thailand_pass.refunded" }
-  | { readonly type: "subscription.activated"; readonly periodEndsAt: Date }
-  | { readonly type: "subscription.renewed"; readonly periodEndsAt: Date }
-  | { readonly type: "subscription.canceled" }
   | { readonly type: "time.advanced" };
-
-/**
- * Outcome of one pure Entitlement reducer transition.
- */
-export interface EntitlementTransitionResult {
-  state: EntitlementState;
-  concurrentAnomaly: boolean;
-}
 
 /**
  * Server snapshot handed to `reconcileOfflineEntitlement` on reconnect or poll.
@@ -205,126 +208,43 @@ export function resolveEffectiveEntitlement(
     status: "free",
     expiresAt: null,
     hasPaidAccess: false,
-    passEndedAt: state.status === "thailand_pass" ? state.expiresAt : null,
+    passEndedAt: state.status === "free" ? null : state.expiresAt,
   };
 }
 
 /**
- * Pure Entitlement state-machine reducer corresponding to `specs/tla/Entitlements.tla`.
- * Handles `+90d` Thailand Pass stacking capped at 365 banked days, `-90d` refund clamped to `now`,
- * Subscription activation/renewal/cancellation, and concurrent Pass + Subscription expiry
- * preservation with anomaly signaling.
+ * Pure state machine of the 90-day Thailand Pass, corresponding to `specs/tla/Entitlements.tla`: `+90d`
+ * stacking capped at 365 banked days, and a `-90d` refund clamped to `now`. The monthly Pass follows Paddle
+ * instead, by the rules in `monthly-pass.ts`.
  */
 export function reduceEntitlement(
   state: EntitlementState,
   event: EntitlementTransitionEvent,
   now: Date,
   config: EntitlementConfig = DEFAULT_ENTITLEMENT_CONFIG,
-): EntitlementTransitionResult {
+): EntitlementState {
   const nowMs = now.getTime();
-  const effective = resolveEffectiveEntitlement(state, now);
-  const currentExpiryMs = effective.expiresAt?.getTime() ?? 0;
+  const { status, expiresAt } = resolveEffectiveEntitlement(state, now);
+  const { subscriptionActive } = state;
+  const currentExpiryMs = expiresAt?.getTime() ?? 0;
 
   switch (event.type) {
-    case "time.advanced": {
-      return {
-        state: {
-          status: effective.status,
-          expiresAt: effective.expiresAt,
-          subscriptionActive: state.subscriptionActive,
-        },
-        concurrentAnomaly: false,
-      };
-    }
+    case "time.advanced":
+      return { status, expiresAt, subscriptionActive };
 
     case "thailand_pass.activated": {
-      if (effective.status === "subscription" && currentExpiryMs > nowMs) {
-        const nextExpiryMs = Math.max(currentExpiryMs, nowMs + config.passDurationMs);
-        const nextStatus: EntitlementStatus = state.subscriptionActive
-          ? "subscription"
-          : "thailand_pass";
-        return {
-          state: {
-            status: nextStatus,
-            expiresAt: new Date(nextExpiryMs),
-            subscriptionActive: state.subscriptionActive,
-          },
-          concurrentAnomaly: true,
-        };
-      }
-
-      const baseMs = Math.max(nowMs, currentExpiryMs);
       const stackedMs = Math.min(
         nowMs + config.maxBankedDurationMs,
-        baseMs + config.passDurationMs,
+        Math.max(nowMs, currentExpiryMs) + config.passDurationMs,
       );
-      return {
-        state: {
-          status: "thailand_pass",
-          expiresAt: new Date(stackedMs),
-          subscriptionActive: state.subscriptionActive,
-        },
-        concurrentAnomaly: false,
-      };
+      return { status: "thailand_pass", expiresAt: new Date(stackedMs), subscriptionActive };
     }
 
     case "thailand_pass.refunded": {
-      if (effective.hasPaidAccess && currentExpiryMs > nowMs) {
-        const reducedMs = Math.max(nowMs, currentExpiryMs - config.passDurationMs);
-        if (reducedMs > nowMs) {
-          return {
-            state: {
-              status: effective.status,
-              expiresAt: new Date(reducedMs),
-              subscriptionActive: state.subscriptionActive,
-            },
-            concurrentAnomaly: false,
-          };
-        }
-      }
-      return {
-        state: {
-          status: "free",
-          expiresAt: null,
-          subscriptionActive: state.subscriptionActive,
-        },
-        concurrentAnomaly: false,
-      };
-    }
-
-    case "subscription.activated":
-    case "subscription.renewed": {
-      const isActivePass = effective.status === "thailand_pass" && currentExpiryMs > nowMs;
-      const nextExpiryMs = Math.max(currentExpiryMs, event.periodEndsAt.getTime());
-      if (nextExpiryMs <= nowMs) {
-        return {
-          state: {
-            status: "free",
-            expiresAt: null,
-            subscriptionActive: true,
-          },
-          concurrentAnomaly: isActivePass,
-        };
-      }
-      return {
-        state: {
-          status: "subscription",
-          expiresAt: new Date(nextExpiryMs),
-          subscriptionActive: true,
-        },
-        concurrentAnomaly: isActivePass,
-      };
-    }
-
-    case "subscription.canceled": {
-      return {
-        state: {
-          status: effective.status,
-          expiresAt: effective.expiresAt,
-          subscriptionActive: false,
-        },
-        concurrentAnomaly: false,
-      };
+      const reducedMs = currentExpiryMs - config.passDurationMs;
+      return reducedMs > nowMs
+        ? { status, expiresAt: new Date(reducedMs), subscriptionActive }
+        : { status: "free", expiresAt: null, subscriptionActive };
     }
   }
 }
