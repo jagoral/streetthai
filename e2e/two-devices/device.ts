@@ -5,6 +5,7 @@ import {
   type Locator,
   type Page,
   type Response,
+  type Route,
 } from "@playwright/test";
 import { guardNetwork, type NetworkGuard } from "../network-guard.ts";
 
@@ -13,6 +14,13 @@ const sizes = {
   phone: { width: 390, height: 844 },
   laptop: { width: 1280, height: 800 },
 } as const;
+
+/** A script that does not reach the page. */
+export interface StoppedScript {
+  /** Resolves once the page has asked for it in vain. */
+  readonly stopped: Promise<void>;
+  readonly letGo: () => Promise<void>;
+}
 
 /** One browser of one device, in which somebody learns. It has no storage in common with another one. */
 export class Device {
@@ -102,6 +110,27 @@ export class Device {
     await expect(button).toHaveAttribute("aria-pressed", String(!isSaved));
     await button.click();
     await expect(button).toHaveAttribute("aria-pressed", String(isSaved));
+  }
+
+  /** Whether the device itself holds a save now: in the database, or in a note that the next start carries out. */
+  async expectHeld(phraseId: string): Promise<void> {
+    await expect.poll(() => this.page.evaluate(readHeld)).toContain(phraseId);
+  }
+
+  /**
+   * Stops the script that holds these words. A build gives it only a hash as its name, so it is known by what is in it.
+   */
+  async stopScript(words: string): Promise<StoppedScript> {
+    const { promise: stopped, resolve: tell } = Promise.withResolvers<void>();
+    const scripts = /\.(?:js|tsx?)(?:\?|$)/;
+    const stop = async (route: Route) => {
+      const response = await route.fetch();
+      if (!(await response.text()).includes(words)) return route.fulfill({ response });
+      await route.abort();
+      tell();
+    };
+    await this.page.route(scripts, stop);
+    return { stopped, letGo: () => this.page.unroute(scripts, stop) };
   }
 
   /** The phrases in Saved after the app was opened again. */
@@ -234,6 +263,37 @@ const isExchange = (response: Response) => response.url().endsWith(progressPath)
 function readEmail(): string {
   const area = localStorage.getItem("streetthai.area.v1") ?? "";
   return JSON.parse(localStorage.getItem(`${area}streetthai.session.v1`) ?? "{}").email ?? "";
+}
+
+interface StoredRow {
+  readonly id: string;
+  readonly _deleted: string;
+}
+
+/** Runs in the page: the phrases of the current area that a note or the database holds. */
+async function readHeld(): Promise<readonly string[]> {
+  const area = localStorage.getItem("streetthai.area.v1") ?? "";
+  const note = `${area}streetthai.saved-note.v1:`;
+  const noted = Object.keys(localStorage)
+    .filter((key) => key.startsWith(note))
+    .map((key) => key.slice(note.length));
+  const bank = `rxdb-dexie-streetthai${area.replace(/^(.+):$/, "-$1")}--0--memory_bank`;
+  const all = await indexedDB.databases();
+  if (!all.some(({ name }) => name === bank)) return noted;
+  const rows = await new Promise<readonly StoredRow[]>((resolve, reject) => {
+    const opening = indexedDB.open(bank);
+    opening.addEventListener("error", () => reject(opening.error));
+    opening.addEventListener("success", () => {
+      const database = opening.result;
+      const reading = database.transaction("docs").objectStore("docs").getAll();
+      reading.addEventListener("error", () => reject(reading.error));
+      reading.addEventListener("success", () => {
+        database.close();
+        resolve(reading.result);
+      });
+    });
+  });
+  return [...noted, ...rows.flatMap(({ id, _deleted }) => (_deleted === "1" ? [] : id))];
 }
 
 /** Runs in the page. */

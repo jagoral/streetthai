@@ -180,16 +180,12 @@ test("after a session has ended the app asks whose account it is, and nothing of
   await laptop.signInAndAdd(ann);
   await laptop.page.request.get("/test/end-sessions", { params: { email: ann } });
 
-  const itsCode = /\/ended-session/;
-  await laptop.page.route(itsCode, (route) => route.abort());
-  const isMissing = laptop.page.waitForEvent("requestfailed", (request) =>
-    itsCode.test(request.url()),
-  );
+  const itsCode = await laptop.stopScript("Is this your account?");
   await laptop.page.goto("/saved");
-  await isMissing;
+  await itsCode.stopped;
   const bookmark = laptop.page.getByRole("button", { name: "Save phrase" });
   await expect(bookmark).toHaveAttribute("aria-pressed", "true");
-  await laptop.page.unroute(itsCode);
+  await itsCode.letGo();
 
   await laptop.page.goto("/saved");
   const question = laptop.page.getByRole("dialog", { name: "Is this your account?" });
@@ -222,6 +218,7 @@ test("after a session has ended somebody without a signal goes on, and at the ne
     await device.visit("/phrases/sorry");
     await device.signal(false);
     await device.tapBookmark(true);
+    await device.expectHeld("sorry");
     await device.signal(true);
     await device.expectSaved("hello", "sorry");
     device.sent.splice(0);
