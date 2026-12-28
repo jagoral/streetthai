@@ -27,10 +27,11 @@ export interface SavedView {
 /**
  * The Memory Bank, shared by every screen. A tap shows at once, is noted on the device in the same moment, and
  * is written to the database behind it. So it outlives a close or a crash, unless the browser keeps no notes.
- * When the database refuses, the screens go back to what is stored, and the promise rejects. Otherwise it
- * resolves with whether the database now holds what the tap asked for, which a later tap may have changed.
- * When the code of the database is missing in this visit, the screens go on showing every tap that has its
- * note, and the next start stores it.
+ * A note goes only when the database holds the row, or when the Learner was told that the device refused. After that
+ * the screens go back to what is stored, and the promise rejects. Without it, as on a page that was left, and also when
+ * the code of the database is missing in this visit, the screens go on showing the tap, and each next start tries again.
+ * Otherwise the promise resolves with whether the database now holds what the tap asked for, which a later tap may have
+ * changed.
  */
 export interface SavedStore {
   /** Returns the same object until something changes. */
@@ -38,13 +39,16 @@ export interface SavedStore {
   subscribe(listener: () => void): () => void;
   /** Opens the device's storage, and carries out the notes that an earlier visit left behind it. */
   load(): Promise<void>;
-  save(id: string): Promise<boolean>;
+  save(id: string, tell?: TellRefusal): Promise<boolean>;
   /** Puts phrases that were just removed back in their old places. */
-  restore(phrases: readonly SavedPhrase[]): Promise<boolean>;
-  remove(phrases: readonly SavedPhrase[]): Promise<boolean>;
+  restore(phrases: readonly SavedPhrase[], tell?: TellRefusal): Promise<boolean>;
+  remove(phrases: readonly SavedPhrase[], tell?: TellRefusal): Promise<boolean>;
   /** What the open phrase remembers about Save until another one opens. */
   readonly visit: SavedVisit;
 }
+
+/** Tells the Learner that the device refused a tap. Answers whether they have seen it, once they have. */
+export type TellRefusal = () => Promise<boolean>;
 
 /** The view before the device's saves are loaded, and on the server. */
 export const nothingLoaded: SavedView = { isLoaded: false, hasFailed: false, phrases: [] };
@@ -131,7 +135,10 @@ export function createSavedStore(options: SavedStoreOptions): SavedStore {
   }
 
   /** `savedAt` is `null` for phrases that go. */
-  async function write(phrases: readonly SavedWish[]): Promise<boolean> {
+  async function write(
+    phrases: readonly SavedWish[],
+    tell: TellRefusal = nobodyIsTold,
+  ): Promise<boolean> {
     const tappedAt = tapTime();
     const wishes = phrases.map((phrase) => ({ ...phrase, tappedAt, isAfterRemoval: false }));
     const ids = phrases.map(({ id }) => id);
@@ -151,7 +158,8 @@ export function createSavedStore(options: SavedStoreOptions): SavedStore {
         ({ id, savedAt }) => held.some((phrase) => phrase.id === id) === (savedAt !== null),
       );
     } catch (error) {
-      isLeft = error instanceof DbCodeMissingError && notes.leave(ids);
+      const isTold = !(error instanceof DbCodeMissingError) && (await tell());
+      isLeft = !isTold && notes.leave(ids);
       if (isLeft) return false;
       notes.takeBack(ids, tappedAt);
       throw error;
@@ -177,9 +185,13 @@ export function createSavedStore(options: SavedStoreOptions): SavedStore {
       };
     },
     load,
-    save: (id) => write([{ id, savedAt: tapTime() }]),
+    save: (id, tell) => write([{ id, savedAt: tapTime() }], tell),
     restore: write,
-    remove: (phrases) => write(phrases.map(({ id }) => ({ id, savedAt: null }))),
+    remove: (phrases, tell) =>
+      write(
+        phrases.map(({ id }) => ({ id, savedAt: null })),
+        tell,
+      ),
   };
 }
 
@@ -228,6 +240,8 @@ function goneIn(notes: readonly SavedNote[]): readonly string[] {
 function savedIn(notes: readonly SavedNote[]): readonly SavedPhrase[] {
   return notes.flatMap(({ id, savedAt }) => (savedAt === null ? [] : { id, savedAt }));
 }
+
+const nobodyIsTold: TellRefusal = async () => false;
 
 type SavedWish = Pick<SavedNote, "id" | "savedAt">;
 

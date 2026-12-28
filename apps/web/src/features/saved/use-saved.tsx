@@ -10,15 +10,25 @@ import {
   type ReactNode,
 } from "react";
 import type { Clock } from "../../billing/clock.ts";
+import { whenShown } from "../../lib/when-shown.ts";
 import type { PhraseListItem } from "../phrases/phrase-rows.ts";
 import type { FirstSave } from "./first-save.ts";
 import type { PhraseListName } from "./list-search.ts";
 import { savedRows, type SavedRow } from "./saved-rows.ts";
 import { newVisit } from "./saved-visit.ts";
-import { nothingLoaded, withPhrases, type SavedStore, type SavedView } from "./saved-store.ts";
+import {
+  nothingLoaded,
+  withPhrases,
+  type SavedStore,
+  type SavedView,
+  type TellRefusal,
+} from "./saved-store.ts";
 
 /** How long a line about a save stands, unless a tap or another phrase ends it. */
 export const SAVE_MESSAGE_MS = 4_000;
+
+const notSaved = "Couldn't save. Try again.";
+const notRemoved = "Couldn't remove. Try again.";
 
 /** What the Save button of one phrase shows and does. */
 export interface PhraseSave {
@@ -134,25 +144,39 @@ function useSaved({
     visit.set({ ...visit.read(), message: words });
   }
 
+  /** Tells only while the tap is the last one here, and is done once the words were on the screen. */
+  function tellIn(own: symbol, words: string): TellRefusal {
+    const isLast = () => visit.read().tap === own;
+    return async () => {
+      await whenShown();
+      if (!isLast()) return false;
+      say(words);
+      await whenShown();
+      return isLast();
+    };
+  }
+
   async function keep(id: string) {
     const own = begin(id, removed);
     if (!firstSave.isTold()) onFirstSave?.();
     void firstSave.askToKeep();
     try {
-      const isThere = await (removed.length > 0 ? store.restore(removed) : store.save(id));
+      const isThere = await (removed.length > 0
+        ? store.restore(removed, tellIn(own, notSaved))
+        : store.save(id, tellIn(own, notSaved)));
       if (isThere && visit.read().tap === own && firstSave.take()) say("Saved on this device");
     } catch {
-      if (visit.read().tap === own) say("Couldn't save. Try again.");
+      if (visit.read().tap === own) say(notSaved);
     }
   }
 
   async function drop({ id, stored }: SavedRow) {
     const own = begin(id, stored);
     try {
-      const isGone = await store.remove(stored);
+      const isGone = await store.remove(stored, tellIn(own, notRemoved));
       if (isGone && visit.read().tap === own) say("Removed from Saved");
     } catch {
-      if (visit.read().tap === own) say("Couldn't remove. Try again.");
+      if (visit.read().tap === own) say(notRemoved);
     }
   }
 
