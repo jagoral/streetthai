@@ -1,6 +1,6 @@
-# Paddle webhooks are the sole Entitlement truth, bounded by a TLA+-verified state machine and monotonic Offline Allowance
+# Paddle is the truth about who has paid, and our database keeps its newest word
 
-`packages/entitlements` owns the pure **Entitlement** state machine and Drizzle Postgres schema, verified by `specs/tla/Entitlements.tla` (`bun run verify:entitlements`) before any checkout or webhook code lands. Verified Paddle webhooks at `POST /api/v1/webhooks/paddle` are the only path that writes paid **Entitlement** state to Neon Postgres; the PWA reads server-provided checkout config at runtime, polls `GET /api/v1/learner/entitlement` after checkout, and caches **Offline Allowance** in RxDB behind a monotonic clock floor. One write path keeps TLA+ correspondence tight, prevents webhook-vs-REST double grants, and guarantees a **Thailand Pass** never auto-renews or miscomputes expiry.
+`packages/entitlements` owns the **Entitlement** rules and the Drizzle Postgres schema. Two offers exist: the 90-day **Thailand Pass**, which is on sale, and the monthly one, which is built on the server and switched off until its pages replace the old offer in one step (TOM-203). Signed Paddle webhooks at `POST /api/v1/webhooks/paddle` write to Neon Postgres. For the monthly Pass our server also reads Paddle itself, so a lost message repairs itself. The PWA reads the checkout config at runtime, polls `GET /api/v1/learner/entitlement` after a checkout, and keeps an **Offline Allowance** behind a clock that never runs backwards.
 
 ```mermaid
 flowchart LR
@@ -13,11 +13,46 @@ flowchart LR
   ME -->|"snapshot + checkedAt"| RX["RxDB entitlement cache + highWaterAt (packages/db)"]
 ```
 
-## Thailand Pass stacks up to 365 days and stays mutually exclusive with Subscription in the UI
+## The 90-day Thailand Pass stacks up to 365 days
 
-Each **Thailand Pass** purchase adds 90 days to `max(now, currentExpiresAt)`, capped at 365 total banked days (at most four stacked passes) so repeated taps or accidental re-purchases cannot create multi-year liabilities. Refunding a stacked pass subtracts 90 days from `expiresAt` clamped to `now`, preserving earlier unrefunded days instead of wiping the whole pass. The Paywall blocks purchasing a **Subscription** while a **Thailand Pass** is active (offering pass extension instead) and blocks purchasing a **Thailand Pass** while a **Subscription** is active. If concurrent checkouts or out-of-order webhooks still deliver both for the same **Learner**, the server reducer preserves the longer paid expiry so a paying **Learner** is never silently locked out and emits a wide-event anomaly for manual resolution.
+Each **Thailand Pass** purchase adds 90 days to `max(now, currentExpiresAt)`, capped at 365 total banked days (at most four stacked passes) so repeated taps or accidental re-purchases cannot create multi-year liabilities. Refunding a stacked pass subtracts 90 days from `expiresAt` clamped to `now`, preserving earlier unrefunded days instead of wiping the whole pass. A 90-day Pass bought while a monthly one runs changes nothing and is logged as an anomaly.
 
 **An extension is sold only while all 90 days fit under the 365-day total**, so with 275 days left or fewer (`canExtendThailandPass` in `packages/entitlements`). Above that the button is off, because the cap would cut off days the **Learner** paid for. The limit holds in the app and not on the server: Paddle takes the money before the webhook arrives, so a server that refused the grant would leave a **Learner** charged and without a pass. The app instead reads the **Entitlement** from the server right before it opens Paddle, and opens it only when the answer matches what the screen shows. Two phones that pay at the same moment can still pass the limit; the server then grants up to 365 days, and the webhook's wide event shows the short grant in `previousExpiresAt` and `newExpiresAt`.
+
+## The monthly Thailand Pass: 7 free days, then $9.99 a month until somebody cancels
+
+Each message about a subscription carries its whole state, so we store the newest one and count nothing ourselves. `paddle_status`, `cancel_asked_at`, `reminded_at` and `time_zone` on `learner_entitlements` hold what the 90-day Pass did not need. Everything about "newer" uses Paddle's own `updated_at`.
+
+| Paddle says | The app |
+| :-- | :-- |
+| `trialing` | open until the stated hour, without an **Offline Allowance** |
+| `active` | open until the end of the paid month |
+| cancel planned | open until that same end, then locked |
+| `past_due` | locked, until Paddle has the money |
+| `canceled`, `paused` | locked at the end that was paid for |
+
+- **Our server makes the price for each checkout.** The amount, the currency and the month are one constant, `MONTHLY_PASS_PRICE`. Only the free days differ: 7 for an account that never had a Pass, the days left of a 90-day Pass that runs, and none otherwise. A page only says which number it showed, and a wrong one is refused. A row that has seen any payment message means no free days, also after a refund.
+- **"Active" does not prove a payment.** On a payment day Paddle first says `active` with the new month, and two or three seconds later `past_due` when the card is refused. It moves the period on all the same. So a refused month ends where it began, and each look reads the state again.
+- **The Pass stays open one hour longer while a payment is on its way,** because Paddle takes it a minute or two after its hour. That holds only while no refusal is known and nobody cancelled. The pages name the true hour. After that hour the server asks Paddle before it answers that somebody is locked out.
+- **A cancel is written down first, and Paddle is asked after that.** A payment taken after the wish goes back. In the last 30 minutes before a payment Paddle refuses every change; the cancel counts all the same, and that payment goes back. When Paddle refuses for any other reason, such as a missing permission, the wish is taken out again, the **Learner** hears that nothing was changed, and we get an email.
+- **"Turn it on again" asks Paddle first.** Only after its yes the wish is taken out of the row.
+- **A look compares our rows with Paddle's list every hour,** and five minutes after each payment hour. It does one step at a time and looks again after each: first our row, then the money, then the end. A crash between two steps therefore leaves nothing half done, and Paddle refuses a second refund of the same payment.
+- **One subscription for each account.** Of two checkouts in two tabs the first counts. The second is ended, and what it took goes back.
+- **Only one place ends subscriptions.** The look runs where Railway's own `RAILWAY_ENVIRONMENT_NAME` is `staging` or `production`, and touches only checkouts that were made there. A preview shares the database of staging and neither sells nor looks. A Postgres advisory lock keeps two servers of one place from looking at the same time.
+- **Two emails:** at the start, and two days before the first payment. Paddle sends the receipts. It also tries a refused card again, up to seven times within 30 days, and then ends the subscription (from its documentation).
+- **Live payments stay off** in `apps/web/src/server/api.ts` until Paddle and a lawyer have answered.
+
+`specs/tla/PassMonthly.tla` models late, repeated and lost messages, crashes, two tabs, the 30 minutes, the unpaid "active" and a second place. `bun run verify:entitlements` takes out each of its rules, and the model must then fail. `packages/api/tests/monthly-pass.entitlements.verify.test.ts` plays 5,000 random stories against the real rules with a pretend Paddle that does what the sandbox showed.
+
+### Deleting an account by hand
+
+The row in `learner_entitlements` is the only proof that a subscription belonged to an account that is gone. A subscription without a row is not ended, because it could belong to another database, and Paddle would go on taking money. So the order matters:
+
+1. Delete the account (the row in `user`). Leave `learner_entitlements` and `paddle_webhook_events` alone.
+2. Wait for the next look, at most an hour. It ends the subscription at Paddle and gives back a payment that was taken after the deletion.
+3. See in Paddle that the subscription is `canceled`. Only then delete the rows of this account in `learner_entitlements` and `paddle_webhook_events`.
+
+A subscription without a row raises an alarm with its name. More than three deleted accounts with a running Pass at once also raise one, and nothing is ended for them, because that looks like the wrong database.
 
 ## The Thailand Pass unlocks the Topics labelled `pass`, and everything else stays free
 
@@ -38,20 +73,20 @@ Every **Topic** carries one access label, `free` or `pass`, so a **Learner** can
 The Paywall and the lock follow these rules:
 
 - **Only what exists is sold.** The Paywall counts phrases, **Reply Variants**, **Word Sets** and **Build-ups** from the loaded content and lists nothing planned, because a **Learner** would treat a "coming soon" line as a promise.
-- **Only the Thailand Pass is offered.** A **Subscription** needs a one-tap cancel, which the app does not have, so no screen offers one. Its server and state-machine paths stay, with their tests.
+- **Only one offer is on sale at a time.** No page shows the 90-day and the monthly Pass together.
 - **The lock runs in the app only.** Phrase text ships in the bundle and clips have public URLs, so a technical person can bypass it. Gate 4 measures whether strangers pay, so server-side protection waits until after it.
 - **A locked Topic can be read, and leads to the Paywall.** The Phrases list shows it after the free ones with a lock. Its page has its title, story, Scenes and meanings, with grey strokes and no audio or Sound Spelling, so a **Learner** sees what the **Thailand Pass** holds before paying. Its rows and its one button open the Paywall, and closing returns to the **Topic**. The direct link of a locked phrase, and its row in Saved, open the Paywall with that phrase on top; buying opens the phrase. No other screen prompts for payment.
 - **Expiry returns the Learner to Free.** Phrases, **Word Sets** and **Build-ups** labelled `pass` lock again, free content is untouched, and the Phrases list shows the end date with an Extend action. The API sends that date as `passEndedAt` and the phone caches it, because the effective **Entitlement** after expiry is Free with no expiry of its own. A full refund clears it. While the cached **Entitlement** loads, the list shows the last access this device knew (`apps/web/src/billing/last-access.ts`), and no locks when it knows none, so a paying **Learner** never sees them flash. That note never opens or plays anything.
 
-## Offline Allowance extends both paid states by seven days behind a monotonic clock floor
+## Offline Allowance extends paid access by seven days behind a monotonic clock floor
 
-While offline, both **Thailand Pass** and **Subscription** retain paid **Entitlement** up to `expiresAt + 7 days` (**Offline Allowance**), so an offline device is not locked out during a **Subscription** renewal or a **Thailand Pass** extended on another device. `packages/db` persists the latest server snapshot (`status`, `expiresAt`, `checkedAt`) alongside a monotonic `highWaterAt` (`max(storedHighWaterAt, checkedAt, deviceNow)`), and offline checks evaluate against `max(deviceNow, highWaterAt)` so rolling the phone clock backward cannot extend access or revive an expired pass. Reconnecting replaces local state immediately with server truth from `GET /api/v1/learner/entitlement`.
+While offline, a paid **Thailand Pass** keeps its **Entitlement** up to `expiresAt + 7 days` (**Offline Allowance**), so an offline device is not locked out while a month is paid. Free days have none. `packages/db` persists the latest server snapshot (`status`, `expiresAt`, `checkedAt`) alongside a monotonic `highWaterAt` (`max(storedHighWaterAt, checkedAt, deviceNow)`), and offline checks evaluate against `max(deviceNow, highWaterAt)` so rolling the phone clock backward cannot extend access or revive an expired pass. Reconnecting replaces local state immediately with server truth from `GET /api/v1/learner/entitlement`.
 
-## Webhook ingestion is strictly idempotent, ordered by occurred_at, and sole truth
+## Webhook ingestion is strictly idempotent, and older messages never win
 
 `POST /api/v1/webhooks/paddle` mounts with `{ parse: "none" }` in `packages/api` (matching `/auth/*` in [ADR-0005](0005-elysia-api-layer.md)) so HMAC verification reads the exact raw body before Zod parsing. Every accepted delivery runs inside one Postgres transaction that records `event_id` (unique key) and deduplicates **Thailand Pass** grants by `transaction_id`, ignoring events older than the stored `occurred_at` watermark so retries or out-of-order deliveries never double-stack `+90d` or regress state. Invalid HMAC signatures return `401`, transient database errors return `500` so Paddle retries, and valid signatures with an unknown `custom_data.learnerId` or irrelevant event type record the `event_id`, emit a wide-event anomaly, and return `200` to stop retry storms.
 
-After `checkout.completed`, the client shows the *"Activating your pass"* state while polling `GET /api/v1/learner/entitlement` for about 15 seconds, then falls back to *"This can take a few minutes. Check Settings."* if the webhook is still in flight, because the app sends no email other than sign-in codes.
+After `checkout.completed`, the client shows the *"Activating your pass"* state while polling `GET /api/v1/learner/entitlement` for about 15 seconds, then falls back to *"This can take a few minutes. Check Settings."* if the webhook is still in flight, because the app sends no email about a 90-day Pass.
 
 ## One payment at a time on a device
 
@@ -81,7 +116,7 @@ Paddle reports a declined card as `checkout.payment.failed`, and its form says s
 
 ## TLA+ and CI verification gate entitlement code
 
-`specs/tla/Entitlements.tla` models purchase, activation, `+90d` stacking up to 365 days, refund subtraction, expiry, **Offline Allowance**, and untrusted device-clock steps; `bun run verify:entitlements` runs TLC (JDK 17+ against a pinned `tla2tools.jar`) alongside `packages/entitlements/tests/entitlements.verify.test.ts` in the Vitest `verify` project, enforced on entitlement-path PRs by `.github/workflows/verify.yml`. `apps/web/drizzle.config.ts` expands from a single schema string to an array covering both `packages/api/auth-schema.ts` and `packages/entitlements/schema.ts` so the existing boot migrator applies entitlement migrations automatically.
+`specs/tla/Entitlements.tla` models the 90-day Pass: purchase, activation, `+90d` stacking up to 365 days, refund subtraction, expiry, **Offline Allowance**, and untrusted device-clock steps; `bun run verify:entitlements` runs TLC (JDK 17+ against a pinned `tla2tools.jar`) alongside `packages/entitlements/tests/entitlements.verify.test.ts` in the Vitest `verify` project, enforced on entitlement-path PRs by `.github/workflows/verify.yml`. `apps/web/drizzle.config.ts` expands from a single schema string to an array covering both `packages/api/auth-schema.ts` and `packages/entitlements/schema.ts` so the existing boot migrator applies entitlement migrations automatically.
 
 ## Consequences
 
@@ -89,5 +124,5 @@ Paddle reports a declined card as `checkout.payment.failed`, and its form says s
 - **No Early Access deferred start:** Checkout sells the standard **Thailand Pass** (`$19.99`), whose 90 days start at purchase. A later start date would need new **Entitlement** states and would sell content that does not exist yet.
 - **Legal pages promise only what works:** Terms, Refund and Privacy drop Google sign-in, the trial, one-tap cancel, in-app account deletion and the 24-month deletion email. Deletion is by email request, and a lawyer confirms that wording before live payments.
 - **No offline claim:** Home drops "Works offline" and the Paywall drops "offline practice", because the phone keeps only the **Audio Clips** it has loaded before ([ADR-0009](0009-ai-generated-content-and-preview-audio.md)). **Offline Allowance** still applies but is not advertised.
-- **Deferred lifecycle controls:** The opt-in 7-day trial, 1-click Cancel, Day-80/358 reminder emails, the `Delete Account` cascade and any dedicated EU C-234/25 withdrawal flow wait until after Gate 4. One-click Cancel must exist before any screen offers a **Subscription**.
+- **Deferred lifecycle controls:** Deleting an account inside the app and any dedicated EU C-234/25 withdrawal flow wait until after Gate 4.
 - **Two-PR delivery for `TOM-71`:** PR 1 lands `specs/tla/Entitlements.tla`, `verify:entitlements`, `.github/workflows/verify.yml`, `packages/entitlements`, multi-schema Drizzle migrations, and the three `/api/v1` routes; PR 2 lands the RxDB **Offline Allowance** cache, minimal email-code Sign-In sheet, Paywall + Paddle.js checkout, Settings status, and Playwright checkout flow with an injected fake Paddle adapter.

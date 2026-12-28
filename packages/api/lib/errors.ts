@@ -10,6 +10,7 @@ export const apiErrorCodes = [
   "conflict",
   "validation",
   "bad-request",
+  "payment-service",
   "internal",
 ] as const;
 
@@ -24,6 +25,7 @@ export const apiErrorStatus = {
   conflict: 409,
   validation: 422,
   "bad-request": 400,
+  "payment-service": 502,
   internal: 500,
 } as const satisfies Record<ApiErrorCode, number>;
 

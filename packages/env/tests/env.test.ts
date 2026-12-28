@@ -44,10 +44,11 @@ test("a complete environment parses", () => {
   expect(parseEnv(valid).PADDLE_ENVIRONMENT).toBe("sandbox");
 });
 
-test("every missing key is named in one error", () => {
+test("every missing key is named in one error, but for the one that Railway writes itself", () => {
   const problems = problemsOf({});
-  expect(problems).toHaveLength(envKeys().length);
-  for (const key of envKeys()) {
+  const requiredKeys = envKeys().filter((key) => key !== "RAILWAY_ENVIRONMENT_NAME");
+  expect(problems).toHaveLength(requiredKeys.length);
+  for (const key of requiredKeys) {
     expect(problems.some((p) => p.startsWith(`${key} `))).toBe(true);
   }
 });

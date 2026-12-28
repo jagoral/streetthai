@@ -39,10 +39,13 @@ test("the journaled migrations create every auth, progress and entitlement table
   for (const { name, columns } of tables) {
     const created = new RegExp(`CREATE TABLE "${name}" \\(([^;]+)\\);`).exec(sql)?.[1] ?? "";
     expect(created, `CREATE TABLE "${name}"`).not.toBe("");
-    for (const column of columns) {
-      expect(column.name).toMatch(/^[a-z][a-z0-9]*(_[a-z0-9]+)*$/);
-      expect(created).toContain(`"${column.name}"`);
-    }
+    for (const column of columns) expect(column.name).toMatch(/^[a-z][a-z0-9]*(_[a-z0-9]+)*$/);
+    const missing = columns.filter(
+      (column) =>
+        !created.includes(`"${column.name}"`) &&
+        !sql.includes(`ALTER TABLE "${name}" ADD COLUMN "${column.name}" `),
+    );
+    expect(missing.map((column) => `${name}.${column.name}`)).toEqual([]);
   }
   expect(sql).toContain('CREATE UNIQUE INDEX "paddle_webhook_events_pass_grant_txn_unique"');
   expect(sql).toContain('CREATE UNIQUE INDEX "paddle_webhook_events_pass_refund_txn_unique"');
