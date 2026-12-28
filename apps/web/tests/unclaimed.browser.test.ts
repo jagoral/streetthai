@@ -428,8 +428,13 @@ test("nobody is asked about an area where only Start was pressed and Food was us
   localStorage.setItem(guest + startedKey, "1");
   localStorage.setItem(guest + politeWordKey, "ka");
   localStorage.setItem(guest + foodMemoryKey, "of a guest");
-  const tab = await annIsHere();
-  expect(await tab.findWithoutDatabase()).toBeUndefined();
+  const opened: string[] = [];
+  const tab = await annIsHere(undefined, (name) => {
+    opened.push(name);
+    return openDatabase(name);
+  });
+  expect(await tab.find()).toBeUndefined();
+  expect(opened).toEqual([]);
 });
 
 test.each(["area-a", "area-b"])(
