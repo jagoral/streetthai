@@ -8,7 +8,7 @@ import { createStageMemory, type StageMemory } from "../src/stage/stage-memory.t
 import { centreOf, expectNear, mountPaths, slot, useRidePage } from "./ball-ride-harness.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
-import { toPhrases } from "./prices-exit.ts";
+import { toLearn } from "./prices-exit.ts";
 import { packPricesAsAsked, seedPrices } from "./price-content.ts";
 import {
   boxOf,
@@ -180,9 +180,7 @@ test("the results play a missed price, and Try again asks it in the other voice 
   expect(audio.started.at(-1)).toBe(clipOf(1, "female"));
   await expect.element(heading("1 of 1 heard right")).toBeVisible();
   expect(heardRight()).toEqual([true, true, true, true]);
-  await expect
-    .element(page.getByRole("link", { name: "Done" }))
-    .toHaveAttribute("href", "/phrases");
+  await expect.element(page.getByRole("link", { name: "Done" })).toHaveAttribute("href", "/");
 
   const started = audio.started.length;
   await page.getByRole("button", { name: "Go again" }).click();
@@ -210,9 +208,7 @@ test("closing after an answer shows the result so far, and the run goes on with 
   await close().click();
   await expect.element(heading("0 of 1 heard right")).toHaveFocus();
   await expect.element(page.getByRole("heading", { name: "One to hear again" })).toBeVisible();
-  await expect
-    .element(page.getByRole("link", { name: "Done" }))
-    .toHaveAttribute("href", "/phrases");
+  await expect.element(page.getByRole("link", { name: "Done" })).toHaveAttribute("href", "/");
   await expect.element(page.getByRole("button", { name: /^Try/ })).not.toBeInTheDocument();
 
   await page.getByRole("button", { name: "Go on with price 2" }).click();
@@ -228,7 +224,7 @@ test("a run that was closed early goes on where it was after Done", async () => 
   await close().click();
   await expect.element(heading("All 1 heard right")).toBeVisible();
   await page.getByRole("link", { name: "Done" }).click();
-  await expect.element(page.getByText("Phrases")).toBeVisible();
+  await expect.element(page.getByText("Learn", { exact: true })).toBeVisible();
   mountDrill({ items: prices.slice(0, 4), memory });
   await expect.element(page.getByText("1 of 4")).toBeVisible();
   await expect.element(page.getByRole("button", { name: "Next" })).toBeVisible();
@@ -237,15 +233,13 @@ test("a run that was closed early goes on where it was after Done", async () => 
 test("before the first answer the cross leaves at once", async () => {
   mountDrill();
   await close().click();
-  await expect.element(page.getByText("Phrases")).toBeVisible();
+  await expect.element(page.getByText("Learn", { exact: true })).toBeVisible();
 });
 
 test("without a playable price the screen says so and can be closed", async () => {
   mountDrill({ items: seedPrices() });
   await expect.element(page.getByText("No prices to practise in this voice yet.")).toBeVisible();
-  await expect
-    .element(page.getByRole("link", { name: "Close" }))
-    .toHaveAttribute("href", "/phrases");
+  await expect.element(page.getByRole("link", { name: "Close" })).toHaveAttribute("href", "/");
 });
 
 test.each([
@@ -382,14 +376,14 @@ function mountDrill({
       audio={audio}
       memory={memory}
       random={unmixed}
-      exit={toPhrases}
+      exit={toLearn}
       motion={motion}
     />
   );
   mountPaths({
     initialPath: "/prices",
     routes: [
-      { path: "/phrases", component: () => <p>Phrases</p> },
+      { path: "/", component: () => <p>Learn</p> },
       {
         path: "/prices",
         component: () => (isStrict ? <StrictMode>{drill}</StrictMode> : drill),

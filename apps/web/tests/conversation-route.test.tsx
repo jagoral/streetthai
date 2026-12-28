@@ -74,7 +74,7 @@ test("Back on the page and Back of the browser go through the same lines", async
   expect(app.router.history.canGoBack()).toBe(false);
 });
 
-test("Go to Home after a few lines leaves no line behind Home", async () => {
+test("Go to Learn after a few lines leaves no line behind Home", async () => {
   const app = await mountApp("/hello", { content, before: ["/settings/help"] });
   await seen("Hello!");
   await next.click();
@@ -269,7 +269,9 @@ describe("the ways in", () => {
     await seen("StreetThai");
     expect([local.has(startedKey), page.getByText(note).elements()]).toEqual([true, []]);
     await expect.element(known).toBeVisible();
-    await expect.element(page.getByText("Your first conversation, done")).toBeVisible();
+    await expect
+      .element(page.getByText("Introduction: your first conversation, done"))
+      .toBeVisible();
   });
 
   test("a day later Home begins with the phrases from earlier days, and the note comes with the new phrase", async () => {
@@ -283,10 +285,11 @@ describe("the ways in", () => {
       [metDaysKey, JSON.stringify({ last: yesterday.last, lines })],
     ]);
     const app = await mountApp("/", { content, local });
-    await expect.element(page.getByText("Repeat 3 phrases")).toBeVisible();
-    expect([...known.elements(), ...drawing.elements()]).toEqual([]);
-    await page.getByRole("link", { name: "Start: Phrases from earlier days" }).click();
-    await page.getByRole("button", { name: "New phrases" }).click();
+    await expect.element(page.getByText("Repeat 3 phrases").first()).toBeVisible();
+    expect(known.elements()).toEqual([]);
+    await expect.element(drawing).toBeVisible();
+    await page.getByRole("link", { name: "Repeat 3 phrases" }).click();
+    await page.getByRole("button", { name: /new phrases$/i }).click();
     await expect.poll(app.address).toMatch(/^\/phrases\//);
     await app.router.navigate({ to: "/" });
     await expect.element(known).toBeVisible();

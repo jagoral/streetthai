@@ -7,6 +7,9 @@ export const conversationTopicTitle = "Getting to know people";
 /** The Topic that holds "Hello!" and the lines about names and countries. */
 export const helloTopic = "greetings";
 
+/** The title of `helloTopic`. After the conversation its page has the way back to it, and a Learner looks there first. */
+export const helloTopicTitle = "First words";
+
 /** The phrases that the first conversation cannot do without. */
 export const conversationPhrases = {
   hello: "hello",

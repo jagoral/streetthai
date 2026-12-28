@@ -266,9 +266,7 @@ test("the end lists the missed answers, plays them, and asks only them again in 
   await expect.element(page.getByText("You will hear these two again later.")).toBeVisible();
   expect(answerStates()).toEqual(statesWith("later"));
   expect(missed.read().length).toBe(2);
-  await expect
-    .element(page.getByRole("link", { name: "Done" }))
-    .toHaveAttribute("href", "/phrases");
+  await expect.element(page.getByRole("link", { name: "Done" })).toHaveAttribute("href", "/");
 
   expect(document.querySelectorAll('[data-slot="missed-answer"]')).toHaveLength(2);
 });
@@ -320,7 +318,7 @@ test("the next visit after a bad run asks the other answers, and the missed ones
     .toHaveAttribute("href", "/");
   await expect.element(page.getByRole("button", { name: "More answers" })).not.toBeInTheDocument();
   await page.getByRole("link", { name: "Done" }).click();
-  await expect.element(page.getByText("Phrases", { exact: true })).toBeVisible();
+  await expect.element(page.getByText("Learn", { exact: true })).toBeVisible();
   routes.router.history.push("/answers");
   await expect.element(page.getByText("1 of 3")).toBeVisible();
   expect(audio.started).toHaveLength(started);
@@ -368,8 +366,8 @@ test("an exercise that was left goes on at the same answer, silently, and a fini
   await expect.element(page.getByText("2 of 3")).toBeVisible();
   const asked = page.getByRole("heading", { level: 1 }).element().textContent;
   const started = audio.started.length;
-  routes.router.history.push("/phrases");
-  await expect.element(page.getByText("Phrases", { exact: true })).toBeVisible();
+  routes.router.history.push("/");
+  await expect.element(page.getByText("Learn", { exact: true })).toBeVisible();
   routes.router.history.push("/answers");
   await expect.element(page.getByText("2 of 3")).toBeVisible();
   await expect.element(heading(asked)).toBeVisible();
@@ -382,8 +380,8 @@ test("an exercise that was left goes on at the same answer, silently, and a fini
   await expect.element(page.getByText("3 of 3")).toBeVisible();
   await answer(mounted);
   await pressButton(next());
-  routes.router.history.push("/phrases");
-  await expect.element(page.getByText("Phrases", { exact: true })).toBeVisible();
+  routes.router.history.push("/");
+  await expect.element(page.getByText("Learn", { exact: true })).toBeVisible();
   routes.router.history.push("/answers");
   await expect.element(page.getByText("1 of 3")).toBeVisible();
 });
@@ -394,9 +392,7 @@ test("a Learner who met too few phrases reads what to do first, and can go there
   await expect
     .element(page.getByRole("link", { name: "Go to your next phrase" }))
     .toHaveAttribute("href", "/");
-  await expect
-    .element(page.getByRole("link", { name: "Close" }))
-    .toHaveAttribute("href", "/phrases");
+  await expect.element(page.getByRole("link", { name: "Close" })).toHaveAttribute("href", "/");
 });
 
 test.each([

@@ -3,7 +3,6 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect, useMemo } from "react";
 import { useAccess } from "../billing/access-store.ts";
 import { useListAccess, useTopicAccess } from "../billing/last-access.ts";
-import { hasAnswers } from "../features/answer-drill/met-phrases.ts";
 import { AskPoliteWord } from "../features/learner/ask-polite-word.tsx";
 import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
 import type { RowCard } from "../features/phrases/phrase-row.tsx";
@@ -13,7 +12,8 @@ import { pricesTopic } from "../features/price-drill/prices-words.ts";
 import { useEmergencyClips } from "../features/topics/use-emergency-clips.ts";
 import { emergencyPhrases } from "../features/topics/emergency.ts";
 import { packCard, unpackCard } from "../features/topics/packed-cards.ts";
-import { usePlaces } from "../features/topics/places.ts";
+import { useDayPart } from "../features/old-lines/use-day-part.ts";
+import { learnNext, usePlaces } from "../features/topics/places.ts";
 import { loadTopicCards, phraseIds } from "../features/topics/topic-cards.ts";
 import { TopicScreen } from "../features/topics/topic-screen.tsx";
 import { phrasesOf } from "../features/topics/topic-words.ts";
@@ -77,6 +77,7 @@ function TopicOnPhone() {
     focusReturn,
     lastAccess,
     listScroll,
+    metDays,
     places,
     stage,
   } = Route.useRouteContext();
@@ -105,7 +106,8 @@ function TopicOnPhone() {
       voice={useLearnerVoice(db)}
       focusReturn={focusReturn}
       memory={stage}
-      onStart={places.start}
+      dayPart={useDayPart(metDays, stage)}
+      onStart={(phrase) => learnNext(places, phrase)}
       onBack={() => listScroll.returnTo("phrases")}
     />
   );
@@ -122,6 +124,7 @@ function TopicOnDesktop() {
     db,
     focusReturn,
     lastAccess,
+    metDays,
     places,
     saved,
     stage,
@@ -139,7 +142,6 @@ function TopicOnDesktop() {
       emergency={emergencyPhrases(topic, content.phrases)}
       sets={content.wordSets}
       hasPrices={content.priceCount > 0}
-      hasAnswers={hasAnswers(content.phrases)}
       savedCount={useSavedRows(saved, content.phrases)?.length}
       listAccess={useListAccess(access, lastAccess)}
       access={useTopicAccess(access, lastAccess)}
@@ -149,7 +151,8 @@ function TopicOnDesktop() {
       places={usePlaces(places)}
       audio={audio}
       voice={voice}
-      onStart={places.start}
+      dayPart={useDayPart(metDays, stage)}
+      onStart={(phrase) => learnNext(places, phrase)}
       memory={stage}
       focusReturn={focusReturn}
     />

@@ -1,3 +1,4 @@
+import { conversationTitle } from "../conversation/conversation-title.ts";
 import { inWholeNames } from "../../lib/in-whole-names.ts";
 import type { NextPhrase } from "../topics/next-phrase.ts";
 import { howManyDone } from "./how-many-done.ts";
@@ -16,7 +17,7 @@ export interface DayStep {
 }
 
 /** The first step of a first day, for a Learner who has not skipped it. */
-export const conversationStep: DayStep = { state: "done", text: "Your first conversation" };
+export const conversationStep: DayStep = { state: "done", text: conversationTitle };
 
 /** The step of the new phrases, which every day has. */
 export function learnStep(

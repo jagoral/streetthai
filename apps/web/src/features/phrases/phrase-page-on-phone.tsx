@@ -2,11 +2,14 @@ import { phraseGate, type PhraseCard } from "@streetthai/content";
 import { getRouteApi, useHydrated, useLocation, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { useAccess } from "../../billing/access-store.ts";
+import { useIsFromLearn } from "../../lib/from-learn.ts";
+import { openerIn } from "../../lib/focus-return.ts";
 import { forgetListStart } from "../../lib/list-start.ts";
 import { useHighPoliteNote } from "../learner/high-polite-note.ts";
 import { useOwnHint } from "../conversation/own-words.ts";
 import { foundInList, listSearch } from "../saved/list-search.ts";
 import { openRowBeside } from "../saved/saved-rows.ts";
+import { LettersHelp } from "../sounds/letters-help.tsx";
 import { useSetBehind, useSimpleBehind } from "../saved/use-list-name.ts";
 import { useSavedHere } from "../saved/use-saved.tsx";
 import { doneIds } from "../topics/opened-phrases.ts";
@@ -86,18 +89,22 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
   }, [card.id, focusReturn, listName, stage, standsAlone]);
   if (topic === undefined) return null;
   const isInTopic = !standsAlone && list !== "saved";
+  const isFromLearn = useIsFromLearn() && isInTopic;
   const offer = metDays.offer();
-  const canEnd =
-    offer !== undefined &&
-    metDays.isToday(offer.day) &&
-    (dayEnd?.left === 0 || offer.lines.some((id) => !offer.passed.includes(id)));
-  const endsDay =
-    isHydrated && isInTopic && canEnd && dayEnd?.until === card.id ? dayEnd : undefined;
+  const canEnd = offer !== undefined && metDays.isToday(offer.day);
+  const endsDay = isHydrated && isInTopic && canEnd && dayEnd?.until === card.id;
   const aside = (one: PhraseCard) => {
     const own = ownHint(one.id);
     const hint = own ?? whyHigh(one);
+    const scene = topic.scenes.find(({ phrases }) => phrases.some(({ id }) => id === one.id));
+    const at = scene?.phrases.findIndex(({ id }) => id === one.id) ?? 0;
     return (
       <>
+        {isFromLearn && scene !== undefined && (
+          <p className="absolute top-3 right-0 text-ui-sm leading-6 text-muted-foreground tabular-nums @max-[260px]:static">
+            {`${at + 1} of ${scene.phrases.length}`}
+          </p>
+        )}
         {hint !== undefined && (
           <p
             data-slot={own === undefined ? "high-polite-note" : "own-hint"}
@@ -130,16 +137,22 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
       scenePlace={isInTopic ? scenePlaceOf(topic, card) : undefined}
       isDone={doneIds(here).has(card.id)}
       sceneText={isInTopic ? sceneNews(topic, card, wayFrom(card))?.text : undefined}
-      foot={
-        isInTopic
-          ? (other) =>
-              endsDay !== undefined && other.id === card.id ? (
-                <DayEndLine topic={topic} card={other} way={wayFrom(other)} end={endsDay} />
-              ) : (
-                <SceneLine topic={topic} card={other} way={wayFrom(other)} />
-              )
-          : undefined
-      }
+      foot={(other, isReply) => (
+        <>
+          {isInTopic &&
+            (endsDay && other.id === card.id ? (
+              <DayEndLine topic={topic} card={other} way={wayFrom(other)} />
+            ) : (
+              <SceneLine topic={topic} card={other} way={wayFrom(other)} />
+            ))}
+          {!isReply && (
+            <LettersHelp
+              name={openerIn("letters", other.id)}
+              syllables={other.lines[voices.voice].syllables}
+            />
+          )}
+        </>
+      )}
       endsDay={endsDay}
       aside={aside}
       answerTo={({ id }, question) => {
@@ -151,6 +164,7 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
       }}
       card={card}
       topic={topic}
+      isFromLearn={isFromLearn}
       set={set}
       simple={simple}
       audio={audio}
@@ -217,6 +231,8 @@ declare module "@tanstack/react-router" {
     dayEnd?: DayEnd | undefined;
     /** Whether Home opened this phrase, or one before it, so that Next leads to the next one that is not done. */
     skipsDone?: boolean | undefined;
+    /** Whether Learn opened this phrase, or one before it, so that the way back leads there. */
+    fromLearn?: boolean | undefined;
   }
 }
 

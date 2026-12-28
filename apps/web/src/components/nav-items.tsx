@@ -1,5 +1,6 @@
 import { useLocation } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { useIsFromLearn } from "../lib/from-learn.ts";
 import { cn } from "../lib/utils.ts";
 import { learnName } from "./learn-name.ts";
 
@@ -17,13 +18,18 @@ export interface NavGlyphProps {
 }
 
 /**
- * Index in `navItems` of the root tab that owns the current route: Listen to prices, Listen to answers,
- * Saved and a Topic belong to Phrases, the Paywall to Phrases when a Topic or a phrase led there, and it and the legal
- * pages to Settings otherwise.
+ * Index in `navItems` of the root tab that owns the current route: Listen to prices and Listen to
+ * answers belong to Learn, unless a Topic or a Word Set led there. Saved and a Topic belong to Phrases, the Paywall to Phrases when a Topic or a phrase led there, and it and the legal
+ * pages to Settings otherwise. A phrase that Learn opened belongs to Learn.
  */
 export function useCurrentNavIndex(): number {
+  const isFromLearn = useIsFromLearn();
   const owner = useLocation({
     select: ({ pathname, search }) => {
+      if (isFromLearn) return "/";
+      if (practicePages.has(pathname)) {
+        return "set" in search || "topic" in search || "list" in search ? "/phrases" : "/";
+      }
       if (phrasesPages.has(pathname) || pathname.startsWith("/topics/")) {
         return "/phrases";
       }
@@ -54,7 +60,8 @@ export function NavGlyph({ className, strokeWidth = 1.8, children }: NavGlyphPro
   );
 }
 
-const phrasesPages = new Set(["/prices", "/answers", "/saved"]);
+const practicePages = new Set(["/prices", "/answers"]);
+const phrasesPages = new Set(["/saved"]);
 const settingsPages = new Set(["/privacy", "/terms", "/refund"]);
 
 const solid = { fill: "currentColor", strokeWidth: 1.5 } as const;

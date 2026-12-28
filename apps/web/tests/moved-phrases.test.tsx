@@ -47,7 +47,7 @@ test("a Learner who stopped at one of them goes on in First days, and none comes
   ]);
   const app = await mountApp("/", { content, local });
   await expect.element(page.getByText("Learn “Friends and neighbours”")).toBeVisible();
-  await page.getByRole("link", { name: "Continue: Phrases from earlier days" }).click();
+  await page.getByRole("link", { name: /^Repeat \d+ phrases$/ }).click();
   await expect.poll(app.address).toBe("/earlier");
   const old = ["hello", "my-name-sam", "from-uk", "whats-your-name"];
   for (const [index, id] of old.entries()) {

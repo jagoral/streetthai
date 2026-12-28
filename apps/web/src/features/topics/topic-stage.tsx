@@ -1,3 +1,4 @@
+import type { DayPart } from "../old-lines/offer.ts";
 import {
   phraseGate,
   type PhraseSummary,
@@ -43,6 +44,7 @@ import type { Places } from "./places.ts";
 import { RepeatLink } from "./repeat-link.tsx";
 import { pressAct, topicAct } from "./topic-act.ts";
 import { NotOpenedLine } from "./not-opened-line.tsx";
+import { linkOf, quietActClassName } from "./topic-act-link.ts";
 import { TopicActWords } from "./topic-act-words.tsx";
 import { TopicPicture } from "./topic-picture.tsx";
 import { TopicSize } from "./topic-size.tsx";
@@ -68,7 +70,9 @@ export interface TopicStageProps {
   places: Places;
   audio: AudioPlayer;
   voice: Voice;
-  /** Hears that Start or Continue opens a phrase of the Topic, so that Home goes on there. */
+  /** Where the Learner is in the program of today, which says when this Topic comes. */
+  dayPart?: DayPart;
+  /** Hears that Learn goes on with the Topic, from this phrase. */
   onStart: (phrase: PhraseSummary) => void;
   memory: StageMemory;
   focusReturn: FocusReturn;
@@ -77,7 +81,7 @@ export interface TopicStageProps {
 
 /**
  * A Topic on a desktop stage: its story beside the line it is best known by, its culture notes, and its
- * Scenes side by side. Space plays the best-known line, Enter opens the next phrase in silence, and a
+ * Scenes side by side. Space plays the best-known line, Enter makes Learn go on with this Topic, and a
  * click on a phrase opens it and plays it. In a locked Topic nothing plays, and every way on leads to the
  * Thailand Pass. On the way back the focus is on what led away, and on any other way here nowhere on the
  * stage. Key it by the Topic.
@@ -95,6 +99,7 @@ export function TopicStage({
   places,
   audio,
   voice,
+  dayPart,
   onStart,
   memory,
   focusReturn,
@@ -107,12 +112,12 @@ export function TopicStage({
   const settled = useHydrated();
   const line = gate === "open" ? card?.lines[voice] : undefined;
   const best = useBestLine({ audio, line, cards, motion });
-  const open = topicAct({ topic, topics, gate, access, places });
+  const open = topicAct({ topic, topics, gate, access, places, dayPart });
   const act =
     gate === "locked"
       ? ({ to: "/plans", search: { topic: topic.id } } as const)
       : open !== undefined
-        ? ({ to: "/phrases/$id", params: { id: open.phrase.id } } as const)
+        ? linkOf(open)
         : undefined;
   const opened = doneIds(places);
   const list = phrasesOf(topic.id);
@@ -123,8 +128,7 @@ export function TopicStage({
     memory.visits.set(list, visit);
   });
   const actName = openerIn(list, gate === "locked" ? "pass" : "start");
-  const leadsTo =
-    gate === "open" && open !== undefined ? openerIn(list, open.phrase.id) : undefined;
+  const leadsTo = open?.leadsTo === "phrase" ? openerIn(list, open.phrase.id) : undefined;
   const actOpener = useOpener(focusReturn, actName, leadsTo);
   useStageKeys({
     " ": gate === "open" ? best?.playback.toggle : undefined,
@@ -184,7 +188,12 @@ export function TopicStage({
                 }}
                 aria-label={open?.name}
                 aria-keyshortcuts="Enter"
-                className="flex min-h-16 items-center rounded-full bg-primary px-10 text-ui-lead-lg font-medium text-primary-foreground transition-[scale] duration-120 ease-settle active:scale-98 motion-reduce:active:scale-100"
+                className={cn(
+                  "flex min-h-16 items-center rounded-full px-10 text-ui-lead-lg font-medium transition-[scale,background-color] duration-120 ease-settle active:scale-98 motion-reduce:active:scale-100",
+                  open === undefined
+                    ? "bg-primary text-primary-foreground"
+                    : `${quietActClassName} hover:bg-muted`,
+                )}
               >
                 {open === undefined ? seePass : <TopicActWords act={open} />}
               </Link>

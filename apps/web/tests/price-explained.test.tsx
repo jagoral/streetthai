@@ -8,7 +8,7 @@ import { mountPaths, slot, useRidePage } from "./ball-ride-harness.tsx";
 import { committedPrices, pricesOf } from "./committed-prices.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
-import { toPhrases } from "./prices-exit.ts";
+import { toLearn } from "./prices-exit.ts";
 import {
   boxOf,
   expectNoHorizontalOverflow,
@@ -119,7 +119,7 @@ test("a phone goes on at the same price after another screen", async () => {
   await expect.element(page.getByText("2 of 4")).toBeVisible();
   await page.getByRole("link", { name: "Close" }).click();
   await page.getByRole("link", { name: "Done" }).click();
-  await expect.element(page.getByText("Phrases")).toBeVisible();
+  await expect.element(page.getByText("Learn", { exact: true })).toBeVisible();
   const started = audio.started.length;
   routes.router.history.push("/prices");
   await expect.element(page.getByText("2 of 4")).toBeVisible();
@@ -199,13 +199,13 @@ function mount(amount = 1500, length = 1, onStage = false, given?: readonly Pric
     audio,
     memory: createStageMemory(),
     random: unmixed,
-    exit: toPhrases,
+    exit: toLearn,
     motion: new FakeRideMotion(),
   };
   const routes = mountPaths({
     initialPath: "/prices",
     routes: [
-      { path: "/phrases", component: () => <p>Phrases</p> },
+      { path: "/", component: () => <p>Learn</p> },
       {
         path: "/prices",
         component: () =>

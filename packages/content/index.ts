@@ -15,6 +15,7 @@ export {
   conversationTopic,
   conversationTopicTitle,
   helloTopic,
+  helloTopicTitle,
   moreConversationCountries,
   moreConversationOccupations,
 } from "./lib/data/first-conversation.ts";

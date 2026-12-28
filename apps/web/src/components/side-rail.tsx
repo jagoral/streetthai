@@ -98,6 +98,7 @@ function RailTab({ item: { label, to, outline, filled }, active }: RailTabProps)
     <Link
       ref={tab}
       to={to}
+      activeOptions={{ exact: true }}
       aria-current={active ? "page" : undefined}
       activeProps={{}}
       onMouseDown={keepFocus}

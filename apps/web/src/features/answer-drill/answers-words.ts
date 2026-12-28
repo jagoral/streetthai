@@ -4,6 +4,9 @@ import type { AnswerQuestion } from "./answer-questions.ts";
 /** What the screens call the exercise. */
 export const answersTitle = "Listen to answers";
 
+/** What the Learner does there. */
+export const answersTask = "Pick what it means";
+
 /** The id of its picture. */
 export const answersPicture = "answers-by-ear";
 
@@ -29,8 +32,7 @@ export function answersDetail(access: ListAccess | undefined, met: number): stri
     const opens = `Opens after ${inWords(firstPhrases)} phrases`;
     return met === 0 ? opens : `${opens}. ${asTitle(inWords(met))} done`;
   }
-  const task = "Pick what it means";
-  return access?.hasPaidAccess === true ? task : `Free. ${task}`;
+  return access?.hasPaidAccess === true ? answersTask : `Free. ${answersTask}`;
 }
 
 /** Whether the exercise is still closed for a Learner who met this many phrases. Its row then has no arrow. */

@@ -12,7 +12,7 @@ test("Start and Play on Home lead to a clip, and Home goes on after the last phr
   if (first === undefined || second === undefined) throw new Error("Home needs two Scenes");
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
-  await expect(page.getByRole("heading", { level: 2 })).toHaveText("Today");
+  await expect(page.getByRole("heading", { level: 2, name: "Today" })).toBeVisible();
   await expect(page.getByText(`Learn “${first.title}”`)).toBeVisible();
   await page.getByRole("link", { name: `Start: ${titleOf(first.phrases[0])}` }).click();
   await expect(
@@ -56,7 +56,7 @@ test("Start and Play on Home lead to a clip, and Home goes on after the last phr
     localStorage.setItem("streetthai.met-days.v1", JSON.stringify({ last, lines }));
   }, opened);
   await page.reload();
-  await page.getByRole("link", { name: "Continue: Phrases from earlier days" }).click();
+  await page.getByRole("link", { name: /^Repeat \d+ phrases$/ }).click();
   const old = page.getByRole("heading", { name: titleOf(first.phrases[0]) });
   await expect(old).toBeVisible();
   await page.reload();

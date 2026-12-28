@@ -1,6 +1,6 @@
 import { learnName } from "../../components/learn-name.ts";
 import { spokenTones } from "../../lib/spoken-tones.ts";
-import { conversationTopicTitle, type Voice } from "@streetthai/content";
+import { helloTopicTitle, type Voice } from "@streetthai/content";
 import {
   keysOf,
   noChoices,
@@ -78,7 +78,7 @@ export const endPageCopy: Readonly<Record<EndPage, EndPageCopy>> = {
   },
   done: {
     title: "You can introduce yourself in Thai.",
-    text: `Say hello to someone today. You will find the introduction again under Phrases, in the Topic “${conversationTopicTitle}”.`,
+    text: `Say hello to someone today. You will find the introduction again under Phrases, in the Topic “${helloTopicTitle}”.`,
     buttons: [
       { leads: "away", label: `Go to ${learnName}` },
       { leads: "to-talk", label: "Talk with Bee again" },

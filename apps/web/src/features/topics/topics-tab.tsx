@@ -10,8 +10,6 @@ import { LockIcon } from "../../components/lock-icon.tsx";
 import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
 import { WarningIcon } from "../../components/warning-icon.tsx";
 import { cn } from "../../lib/utils.ts";
-import { AnswersRow } from "../answer-drill/answers-row.tsx";
-import { PricesRow } from "../price-drill/prices-row.tsx";
 import { SavedLink } from "../saved/saved-link.tsx";
 import type { FoundWordsSource } from "../words/found-words.tsx";
 import { useFinder } from "../words/use-finder.ts";
@@ -21,11 +19,11 @@ import { isPaidSet, manySets } from "../words/word-sections.ts";
 import { WordsLink } from "../words/words-link.tsx";
 import { passNotice } from "./pass-notice.ts";
 import { accessSections } from "./access-sections.ts";
-import { isBegun, metIds, progressIn, rowWords } from "./opened-phrases.ts";
+import { isBegun, progressIn, rowWords } from "./opened-phrases.ts";
 import type { Places } from "./places.ts";
 import { TopicPicture } from "./topic-picture.tsx";
 import { TopicRowLine } from "./topic-row-line.tsx";
-import { countWords, phrasesIn } from "./topic-words.ts";
+import { countWords, phrasesIn, phrasesPurpose } from "./topic-words.ts";
 
 export interface TopicsTabProps {
   topics: readonly TopicSummary[];
@@ -40,10 +38,6 @@ export interface TopicsTabProps {
   sets?: readonly WordSetSummary[];
   /** What the field over the list needs. Without it there is no field. */
   source?: FoundWordsSource | undefined;
-  /** Whether there are prices to listen to. */
-  hasPrices?: boolean;
-  /** Whether there are answers to listen to. */
-  hasAnswers?: boolean;
 }
 
 /**
@@ -61,8 +55,6 @@ export function TopicsTab({
   focusReturn,
   savedCount = 0,
   sets = [],
-  hasPrices = false,
-  hasAnswers = false,
   source,
 }: TopicsTabProps) {
   const notice = passNotice(access);
@@ -80,8 +72,9 @@ export function TopicsTab({
     >
       <DeviceMarks />
       <div data-settled={useHydrated()} className={cn("contents", hiddenForAccess)}>
+        <p className="text-ui-md text-pretty text-muted-foreground">{phrasesPurpose}</p>
         {hasField && (
-          <div className="pt-1 pb-3">
+          <div className="py-3">
             <WordField
               text={text}
               onChange={(next) => {
@@ -139,7 +132,7 @@ export function TopicsTab({
                 </Link>
               </div>
             )}
-            {(savedCount > 0 || sets.length > 0 || hasPrices || hasAnswers) && (
+            {(savedCount > 0 || sets.length > 0) && (
               <ul className="@container -mx-3">
                 {savedCount > 0 && (
                   <li>
@@ -149,21 +142,6 @@ export function TopicsTab({
                 {sets.length > 0 && (
                   <li>
                     <WordsLink sets={sets} access={access} focusReturn={focusReturn} />
-                  </li>
-                )}
-                {hasPrices && (
-                  <li>
-                    <PricesRow access={access} list="topics" focusReturn={focusReturn} />
-                  </li>
-                )}
-                {hasAnswers && (
-                  <li>
-                    <AnswersRow
-                      access={access}
-                      met={metIds(places).size}
-                      list="topics"
-                      focusReturn={focusReturn}
-                    />
                   </li>
                 )}
               </ul>

@@ -1,10 +1,9 @@
 import { politeWords, voices } from "@streetthai/content";
-import type { ReactNode } from "react";
+import type { KeyboardEvent, ReactNode } from "react";
 import { useVoiced } from "../components/device-marks.tsx";
 import { slowerRate } from "../components/slower-toggle.tsx";
 import { SelectionPill } from "../components/selection-pill.tsx";
-import { Toggle } from "../components/ui/toggle.tsx";
-import { ToggleGroup, ToggleGroupItem } from "../components/ui/toggle-group.tsx";
+import { Toggle, toggleLook } from "../components/ui/toggle.tsx";
 import { cn } from "../lib/utils.ts";
 import { keepFocus } from "./stage-keys.ts";
 
@@ -39,7 +38,7 @@ export interface StageOption<Option extends string> {
   readonly shortcut?: string;
 }
 
-/** A few choices side by side; the chosen one is a soft pill. One is always chosen. */
+/** A few choices side by side; the chosen one is a soft pill. One is always chosen. It is one stop for Tab, and the arrows move inside it. */
 export function StageChoice<Option extends string>({
   label,
   options,
@@ -50,15 +49,11 @@ export function StageChoice<Option extends string>({
 }: StageChoiceProps<Option>) {
   const voiced = useVoiced();
   return (
-    <ToggleGroup
+    <div
+      role="group"
       {...(sound && !isRightInHtml && voiced)}
       aria-label={label}
-      value={[chosen]}
-      onValueChange={(next) => {
-        const picked = options.find(({ value }) => next.includes(value));
-        if (picked !== undefined) onChoose(picked.value);
-      }}
-      className="relative grid shrink-0 auto-cols-fr grid-flow-col gap-0"
+      className="relative grid w-fit shrink-0 items-center rounded-lg auto-cols-fr grid-flow-col gap-0"
     >
       <SelectionPill
         current={options.findIndex(({ value }) => value === chosen)}
@@ -66,22 +61,29 @@ export function StageChoice<Option extends string>({
         className="bg-secondary"
       />
       {options.map(({ value, text, shortcut }) => (
-        <ToggleGroupItem
+        <button
           key={value}
-          value={value}
+          type="button"
+          aria-pressed={value === chosen}
+          tabIndex={value === chosen ? 0 : -1}
           data-option={value === chosen ? undefined : ""}
           data-chosen-word={sound && value === chosen ? "" : undefined}
           aria-keyshortcuts={shortcut}
           onMouseDown={keepFocus}
+          onKeyDown={moveFocus}
+          onClick={() => {
+            if (value !== chosen) onChoose(value);
+          }}
           className={cn(
-            "relative h-11 min-w-17.5 @max-[200px]:min-w-14 rounded-full px-3.5 text-ui-md font-medium text-muted-foreground transition-colors duration-120 max-lg:transition-[scale,background-color,color] max-lg:ease-settle max-lg:active:scale-96 max-lg:motion-reduce:active:scale-100 hover:bg-transparent aria-pressed:bg-transparent aria-pressed:font-semibold aria-pressed:text-foreground",
+            toggleLook,
+            "relative shrink-0 focus:z-10 focus-visible:z-10 h-11 min-w-17.5 @max-[200px]:min-w-14 rounded-full px-3.5 text-ui-md font-medium text-muted-foreground transition-colors duration-120 max-lg:transition-[scale,background-color,color] max-lg:ease-settle max-lg:active:scale-96 max-lg:motion-reduce:active:scale-100 hover:bg-transparent aria-pressed:bg-transparent aria-pressed:font-semibold aria-pressed:text-foreground",
             sound && "font-sound",
           )}
         >
           {text}
-        </ToggleGroupItem>
+        </button>
       ))}
-    </ToggleGroup>
+    </div>
   );
 }
 
@@ -153,4 +155,13 @@ export function StagePlayer({ play, isCalm = false, children }: StagePlayerProps
       {children}
     </section>
   );
+}
+
+function moveFocus(event: KeyboardEvent<HTMLButtonElement>): void {
+  const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+  if (step === 0) return;
+  event.preventDefault();
+  const button = event.currentTarget;
+  const all = [...(button.parentElement?.querySelectorAll("button") ?? [])];
+  all.at((all.indexOf(button) + step) % all.length)?.focus();
 }

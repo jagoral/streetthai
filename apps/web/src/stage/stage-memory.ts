@@ -1,3 +1,5 @@
+import type { TakenUp } from "../features/old-lines/after-the-end.ts";
+import type { LocalDay } from "../features/old-lines/met-days.ts";
 import type { Voice, WordCard } from "@streetthai/content";
 import type { TasteChoice } from "../features/food/taste-choice.ts";
 import type { HomeVisit } from "../features/home/use-next-on-home.ts";
@@ -40,6 +42,10 @@ export interface StageMemory {
   home: SceneSeen | undefined;
   /** Home on a desktop as the Learner left it for the page of its phrase, until another phrase opens. */
   homeVisit: HomeVisit | undefined;
+  /** What the Learner took up on Learn of a desktop after the end of the day. */
+  takenUp: TakenUp | undefined;
+  /** The phrase from an earlier day that the Learner left for "How to read the sounds", for the way back to it. */
+  oldPhrase: LeftOldPhrase | undefined;
   /**
    * The taste that Food was opened with from the search, until a press on a taste button. Else Food goes by the
    * buttons as the Learner left them.
@@ -47,8 +53,13 @@ export interface StageMemory {
   foodChoice: readonly TasteChoice[] | undefined;
 }
 
+export interface LeftOldPhrase {
+  readonly id: string;
+  readonly on: LocalDay;
+}
+
 export interface LeftList {
-  readonly name: "saved" | "words" | "prices" | "answers";
+  readonly name: "saved" | "words";
   readonly by: "key" | "click";
 }
 
@@ -91,6 +102,8 @@ export function createStageMemory(): StageMemory {
     homeMeanings: true,
     home: undefined,
     homeVisit: undefined,
+    takenUp: undefined,
+    oldPhrase: undefined,
     foodChoice: undefined,
   };
 }

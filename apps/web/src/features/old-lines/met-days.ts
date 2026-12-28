@@ -43,8 +43,6 @@ export interface Offer {
 export interface DayEnd {
   /** The last new phrase of the Scene that the day ends with. */
   readonly until: string;
-  /** How many old phrases come after it. Where none does, the day ends right there. */
-  readonly left: number;
 }
 
 /**
@@ -172,8 +170,9 @@ export function createMetDaysStore(
     offer: () => record()?.offer,
     moveEnd(until) {
       const kept = record();
-      if (kept?.offer !== undefined && isNow(kept.offer.day))
-        keep({ ...kept, offer: { ...kept.offer, until } });
+      if (kept?.offer === undefined || !isNow(kept.offer.day)) return;
+      const moved = (kept.offer.moved ?? 0) + 1;
+      keep({ ...kept, offer: { ...kept.offer, until, moved } });
     },
     keepOffer(offer) {
       const kept = record();
@@ -181,7 +180,7 @@ export function createMetDaysStore(
       const lines = made.lines.length > 0 ? made.lines : offer.lines;
       const passed = [...new Set([...made.passed, ...offer.passed])];
       const until = made.until ?? offer.until;
-      const next = { day: made.day, lines, passed, ...(until !== undefined && { until }) };
+      const next = { ...made, lines, passed, ...(until !== undefined && { until }) };
       keep({ ...(kept ?? { last: today(), lines: new Map() }), offer: next });
     },
   };

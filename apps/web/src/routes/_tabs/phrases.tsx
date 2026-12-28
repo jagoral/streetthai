@@ -3,14 +3,14 @@ import { createFileRoute, useLocation } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect } from "react";
 import { useAccess } from "../../billing/access-store.ts";
 import { useListAccess, useTopicAccess } from "../../billing/last-access.ts";
-import { hasAnswers } from "../../features/answer-drill/met-phrases.ts";
 import { AskPoliteWord } from "../../features/learner/ask-polite-word.tsx";
 import { useLearnerVoice } from "../../features/learner/use-learner-voice.ts";
 import { usePhraseCards } from "../../features/phrases/use-phrase-cards.ts";
 import { useSavedRows } from "../../features/saved/use-saved.tsx";
 import { topicOpenedLast } from "../../features/topics/next-phrase.ts";
 import { emergencyPhrases } from "../../features/topics/emergency.ts";
-import { usePlaces } from "../../features/topics/places.ts";
+import { useDayPart } from "../../features/old-lines/use-day-part.ts";
+import { learnNext, usePlaces } from "../../features/topics/places.ts";
 import { loadRowCards } from "../../features/topics/topic-cards.ts";
 import { topicsList } from "../../features/topics/topic-words.ts";
 import { TopicsDesktop } from "../../features/topics/topics-desktop.tsx";
@@ -51,8 +51,6 @@ function PhrasesOnPhone() {
       savedCount={useSavedRows(saved, content.phrases)?.length}
       source={useFoundWordsSource()}
       sets={content.wordSets}
-      hasPrices={content.priceCount > 0}
-      hasAnswers={hasAnswers(content.phrases)}
     />
   );
 }
@@ -71,6 +69,7 @@ function PhrasesOnDesktop() {
     db,
     focusReturn,
     lastAccess,
+    metDays,
     places,
     saved,
     stage,
@@ -103,7 +102,6 @@ function PhrasesOnDesktop() {
         emergency={topic === undefined ? [] : emergencyPhrases(topic, content.phrases)}
         sets={content.wordSets}
         hasPrices={content.priceCount > 0}
-        hasAnswers={hasAnswers(content.phrases)}
         savedCount={useSavedRows(saved, content.phrases)?.length}
         listAccess={useListAccess(access, lastAccess)}
         access={useTopicAccess(access, lastAccess)}
@@ -116,7 +114,8 @@ function PhrasesOnDesktop() {
         places={here}
         audio={audio}
         voice={voice}
-        onStart={places.start}
+        dayPart={useDayPart(metDays, stage)}
+        onStart={(phrase) => learnNext(places, phrase)}
         memory={stage}
         focusReturn={focusReturn}
       />

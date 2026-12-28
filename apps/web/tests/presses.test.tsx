@@ -27,11 +27,12 @@ import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeClickSounds, clickSoundsSetting } from "./fake-click-sounds.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { homeSource } from "./home-source.ts";
-import { toPhrases } from "./prices-exit.ts";
+import { toLearn } from "./prices-exit.ts";
 import { packPrices } from "./price-content.ts";
 import { topicCatalog } from "./topic-library.ts";
 import { topicOfCards } from "./topic-page.tsx";
 import { unmixed } from "./random-from.ts";
+import { noWays } from "./no-ways.ts";
 
 /** Nobody has chosen anything yet. */
 const food = createFoodMemory(() => mapStorage());
@@ -230,6 +231,7 @@ const screens: readonly Screen[] = [
     show: ({ audio, slower, voice, onVoiceChange, motion }) => (
       <HomeStage
         {...homeSource(topicCatalog)}
+        ways={noWays}
         first={undefined}
         focusReturn={createFocusReturn()}
         memory={createStageMemory()}
@@ -272,7 +274,7 @@ const screens: readonly Screen[] = [
         audio={audio}
         memory={memory}
         random={unmixed}
-        exit={toPhrases}
+        exit={toLearn}
         motion={motion}
       />
     ),

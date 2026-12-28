@@ -7,6 +7,7 @@ import { useHasFailed, useHeard } from "../../audio/use-heard.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
+import { learnName } from "../../components/learn-name.ts";
 import { SaidAfterSound } from "../../components/said-after-sound.tsx";
 import { saidLine } from "./stage-cards.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
@@ -23,7 +24,6 @@ import {
   foundInList,
   wayToFound,
 } from "../saved/list-search.ts";
-import type { DayEnd } from "../old-lines/met-days.ts";
 import { SaveButton, SaveMessage } from "../saved/save-button.tsx";
 import type { SavedHere } from "../saved/use-saved.tsx";
 import { TrailBar } from "../steps/trail-bar.tsx";
@@ -67,6 +67,8 @@ export interface PhraseCardScreenProps {
   saved?: SavedHere | undefined;
   /** The Topic of the phrase, where Back leads unless the phrase was opened from Saved. */
   topic: Pick<TopicSummary, "id" | "title">;
+  /** Whether Learn opened the phrase. Back and Done then lead there. */
+  isFromLearn?: boolean;
   /** The Word Set that opened the phrase, where Back leads then. */
   set?: (SetBehind & Pick<WordSetSummary, "title">) | undefined;
   /** The simple phrase that opened its Fuller Version, where Back and Done lead then. */
@@ -75,8 +77,8 @@ export interface PhraseCardScreenProps {
   opensWithReply?: boolean;
   /** What stands under the title of a card while the learner's own line is large, such as a `LineRowParts`. */
   also?: ((card: PhraseCard) => ReactNode) | undefined;
-  /** What stands at the foot of a card, such as the name of the Scene that ends with it. */
-  foot?: ((card: PhraseCard) => ReactNode) | undefined;
+  /** What stands at the foot of a card, such as the name of the Scene that ends with it. `isReply`: a reply is large. */
+  foot?: ((card: PhraseCard, isReply: boolean) => ReactNode) | undefined;
   /** What stands at the end of the line over the title of a card. */
   aside?: ((card: PhraseCard) => ReactNode) | undefined;
   /** What the Learner can say to a reply of a card, such as an `AnswerRow`. */
@@ -88,10 +90,9 @@ export interface PhraseCardScreenProps {
   /** Hears a tap on Done, which leads to the list too. */
   onDone?: () => void;
   /**
-   * Set where Next leads to the phrases from earlier days that end the day, or, where none is left, is Finish and
-   * leads Home. A swipe still opens the next phrase.
+   * Whether the day ends here, so that Next is Finish and leads to Learn. A swipe still opens the next phrase.
    */
-  endsDay?: Pick<DayEnd, "left"> | undefined;
+  endsDay?: boolean;
 }
 
 export interface PhrasePlace {
@@ -127,6 +128,7 @@ export function PhraseCardScreen({
   onOpen = () => {},
   saved,
   topic,
+  isFromLearn = false,
   set,
   simple,
   opensWithReply = false,
@@ -137,7 +139,7 @@ export function PhraseCardScreen({
   onBack,
   onMeet,
   onDone,
-  endsDay,
+  endsDay = false,
 }: PhraseCardScreenProps) {
   const leavingId = useRef<string | undefined>(undefined);
   const swipe = useRef<PhraseSwipeHand>(null);
@@ -171,16 +173,16 @@ export function PhraseCardScreen({
   const leave = () => {
     if (!hasFailed) onMeet?.();
   };
-  const back = wayBack({ list, topic, set, simple });
-  const isEnd = nextId === undefined && endsDay === undefined;
-  const slides = endsDay === undefined && nextId !== undefined && nextId === neighbours.next?.id;
+  const back = isFromLearn ? toLearn : wayBack({ list, topic, set, simple });
+  const isEnd = nextId === undefined && !endsDay;
+  const slides = !endsDay && nextId !== undefined && nextId === neighbours.next?.id;
   const onward = (
     <OnwardKey
       isEnd={isEnd}
-      isFinish={endsDay?.left === 0}
+      isFinish={endsDay}
       way={
-        endsDay !== undefined
-          ? { to: endsDay.left === 0 ? "/" : "/earlier" }
+        endsDay
+          ? { to: "/" }
           : nextId === undefined
             ? { ...back.link, resetScroll: false }
             : { to: "/phrases/$id", params: { id: nextId }, search: listSearch(list), state: true }
@@ -291,7 +293,7 @@ export function PhraseCardScreen({
             voices={voices}
             showsMeanings={showsMeanings}
             also={also?.(other)}
-            foot={foot?.(other)}
+            foot={foot?.(other, false)}
             aside={aside?.(other)}
           />
         )}
@@ -306,7 +308,7 @@ export function PhraseCardScreen({
           ride={ride}
           onChoose={choose}
           also={also?.(card)}
-          foot={foot?.(card)}
+          foot={foot?.(card, reply !== undefined)}
           aside={aside?.(card)}
           answer={large && answerTo?.(card, large.meaning)}
         />
@@ -363,7 +365,9 @@ function SceneTrail({ scene, at, voice, isDone }: SceneTrailProps) {
 
 type BackProps = Pick<PhraseCardScreenProps, "topic" | "set" | "simple"> & Pick<SavedHere, "list">;
 
-/** Where Back and Done lead, and its name. */
+const toLearn = { name: learnName, link: linkOptions({ to: "/" }) };
+
+/** Where Back and Done lead, and its name, unless Learn opened the phrase. */
 function wayBack({ list, topic, set, simple }: BackProps) {
   if (simple !== undefined) {
     const { id, meaning, search } = simple;

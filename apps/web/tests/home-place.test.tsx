@@ -20,17 +20,15 @@ const untilStreetFood = [
 ];
 const inStreetFood: Places = { opened: untilStreetFood, recent: untilStreetFood };
 
-const twoTopics = createContentCatalog(
-  "internal",
-  libraryFrom([
-    topicOf({ id: "greetings", access: "free", scenes: { meet: ["how-much", "takeaway"] } }),
-    topicOf({
-      id: "city",
-      access: "free",
-      scenes: { pay: ["pay-cash", "less-sweet"], help: ["dont-understand"] },
-    }),
-  ]),
-);
+const twoTopicPacks = [
+  topicOf({ id: "greetings", access: "free", scenes: { meet: ["how-much", "takeaway"] } }),
+  topicOf({
+    id: "city",
+    access: "free",
+    scenes: { pay: ["pay-cash", "less-sweet"], help: ["dont-understand"] },
+  }),
+];
+const twoTopics = createContentCatalog("internal", libraryFrom(twoTopicPacks));
 
 test("a phrase that was only opened stays the next one on Home, until it was heard", async () => {
   const local = new Map<string, string>();
@@ -178,6 +176,17 @@ describe("the way from Home to the page of its phrase, on a desktop", () => {
     await expect.element(heading("No chili, please")).toBeVisible();
   });
 
+  test("the arrow and Escape lead back to Learn, and the rail says so", async () => {
+    const { address } = await hearAndOpen();
+    const tab = page.getByRole("link", { name: "Learn", exact: true });
+    await expect.element(tab).toHaveAttribute("aria-current", "page");
+    expect(document.querySelectorAll('nav [aria-current="page"]')).toHaveLength(1);
+    await expect.element(page.getByRole("link", { name: "Back to Learn" })).toBeVisible();
+    await userEvent.keyboard("{Escape}");
+    await expect.poll(address).toBe("/");
+    await expect.element(heading("Not spicy, please")).toBeVisible();
+  });
+
   test("once the Learner has opened another phrase, Home goes on", async () => {
     const { router, address } = await hearAndOpen();
     await userEvent.keyboard("{ArrowDown}");
@@ -259,7 +268,7 @@ test("while Home waits for the access of a Learner who had the Pass, Play and Ne
     signedInAs: learner,
     neverAnswers: true,
   });
-  const title = page.getByRole("heading", { level: 2 });
+  const title = page.getByRole("heading", { level: 2 }).first();
   const before = title.element().textContent;
   await page.getByRole("button", { name: /^Play: / }).click();
   await page.getByRole("button", { name: "Next phrase" }).click();
@@ -285,7 +294,7 @@ test("an answer about access that comes after a touch does not change Home", asy
   await expect.element(free).toBeVisible();
   await userEvent.keyboard("{Tab}");
   held.resolve();
-  await page.getByRole("link", { name: /^Continue: / }).hover();
+  await page.getByRole("link", { name: "Repeat 4 phrases" }).hover();
   await expect.element(free).toBeVisible();
 });
 
@@ -309,7 +318,7 @@ test("when the Pass ends on a desktop, Previous leads back to no paid phrase", a
     signedInAs: learner,
     serve: (fake) => fake.passUntil(daysAfter(40)),
   });
-  const title = page.getByRole("main").getByRole("heading", { level: 2 });
+  const title = page.getByRole("main").getByRole("heading", { level: 2 }).first();
   const previous = page.getByRole("button", { name: "Previous phrase" });
   await expect.element(page.getByText("Order it your way", { exact: true })).toBeVisible();
   const paid = title.element().textContent;
@@ -343,13 +352,13 @@ test("when the Pass ends, no paid phrase from an earlier day stays on a desktop"
   await expect.element(trail).not.toBeInTheDocument();
 });
 
-describe("Start of a later Topic", () => {
+describe("“Learn this next” on a later Topic", () => {
   test.each([
     { how: "a tap on a phone", width: 390, press: () => startOfCity().click() },
     { how: "a click on a desktop", width: 1280, press: () => startOfCity().click() },
     { how: "Enter on a desktop", width: 1280, press: () => userEvent.keyboard("{Enter}") },
   ])(
-    "$how takes Home there from the first phrase, and one phrase from further on does not",
+    "$how takes Learn there from the first phrase, and one phrase from further on does not",
     async ({ width, press }) => {
       await page.viewport(width, 844);
       const { address, router } = await mountApp("/topics/city", { content: twoTopics });
@@ -362,12 +371,64 @@ describe("Start of a later Topic", () => {
       await router.navigate({ to: "/topics/$id", params: { id: "city" } });
       await expect.element(startOfCity()).toBeVisible();
       await press();
-      await expect.poll(address).toBe("/phrases/pay-cash");
-      await router.navigate({ to: "/" });
+      await expect.poll(address).toBe("/");
       await expect.element(home.getByText("Learn “The Scene pay”")).toBeVisible();
       await expect.element(home.getByText(/I'll pay in cash/).first()).toBeVisible();
     },
   );
+});
+
+test.each([390, 1280])(
+  "at %i px “Choose a Topic” asks one question, and one press changes the steps and says where the Topic before waits",
+  async (width) => {
+    await page.viewport(width, 844);
+    const app = await mountApp("/", { content: twoTopics });
+    const choose = page.getByRole("button", { name: "Choose a Topic" });
+    await choose.click();
+    const list = page.getByRole("dialog", { name: "What do you want to learn next?" });
+    const current = list.getByRole("button", { name: /^The Topic greetings/ });
+    await expect.element(current).toHaveAttribute("aria-current", "true");
+    await list.getByRole("button", { name: /^The Topic city/ }).click();
+    await expect.element(list).not.toBeInTheDocument();
+    const main = page.getByRole("main");
+    await expect.element(main.getByText("Learn “The Scene pay”")).toBeVisible();
+    await expect
+      .element(
+        main.getByText("You learn “The Topic city” now. “The Topic greetings” comes after that."),
+      )
+      .toBeVisible();
+    expect(app.address()).toBe("/");
+  },
+);
+
+test("in “Choose a Topic” one with a lock leads to the Thailand Pass, and a finished one to its page", async () => {
+  const finished =
+    twoTopics.topics[0]?.scenes.flatMap(({ phrases }) => phrases.map(({ id }) => id)) ?? [];
+  const paid = topicOf({ id: "shopping", access: "pass", scenes: { stall: ["pay-by-card"] } });
+  const app = await mountApp("/", {
+    content: createContentCatalog("internal", libraryFrom([...twoTopicPacks, paid])),
+    local: new Map([[placesKey, JSON.stringify({ opened: finished, recent: finished })]]),
+  });
+  await page.getByRole("button", { name: "Choose a Topic" }).click();
+  const list = page.getByRole("dialog");
+  await expect
+    .element(list.getByRole("link", { name: /^The Topic greetings.*Finished/ }))
+    .toHaveAttribute("href", "/topics/greetings");
+  await list.getByRole("link", { name: /^The Topic shopping.*locked/ }).click();
+  await expect.poll(app.address).toBe("/plans?topic=shopping");
+});
+
+test("on a phone the arrow leads back to Learn from a phrase that Learn opened, also after Next phrase", async () => {
+  const { address, router } = await mountApp("/");
+  await page.getByRole("link", { name: "Start: Not spicy, please" }).click();
+  const back = page.getByRole("link", { name: "Back to Learn" });
+  await expect.element(back).toBeVisible();
+  await page.getByRole("link", { name: "Next phrase" }).click();
+  await expect.poll(address).toBe("/phrases/no-chili");
+  await back.click();
+  await expect.poll(address).toBe("/");
+  await router.navigate({ to: "/phrases/$id", params: { id: "no-chili" } });
+  await expect.element(page.getByRole("link", { name: "Back to First days" })).toBeVisible();
 });
 
 test("Back on Home from the phrase that Start opened, Start has the focus", async () => {
@@ -384,5 +445,5 @@ function firstStrokeIsOn() {
 }
 
 function startOfCity() {
-  return page.getByRole("link", { name: /^(Start|Continue): I'll pay in cash/ });
+  return page.getByRole("link", { name: "Learn this next: The Topic city" });
 }

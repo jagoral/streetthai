@@ -20,8 +20,8 @@ useAppPage("topic-pictures-test", [390, 844]);
 
 test("on a phone every row of the list has its small picture, a locked one too", async () => {
   await open("/phrases");
-  expect(pictures().map(sizeOf)).toEqual([56, 56, 56, 56]);
-  expect(pictures().map(drawingOf)).toEqual(["small", "small", undefined, "small"]);
+  expect(pictures().map(sizeOf)).toEqual([56, 56, 56]);
+  expect(pictures().map(drawingOf)).toEqual(["small", undefined, "small"]);
 });
 
 test("a Topic whose picture is not drawn yet has a plain coloured square", async () => {
@@ -33,19 +33,19 @@ test("a Topic whose picture is not drawn yet has a plain coloured square", async
   expect(getComputedStyle(picture).backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
 });
 
-test("a Topic shows the large drawing on a phone, and Home the steps of today in its place", async () => {
+test("a Topic shows the large drawing on a phone, and Learn only the small one of the exercise", async () => {
   const app = await open("/topics/greetings");
   expect(pictures().map(sizeOf)).toEqual([112]);
   expect(pictures().map(drawingOf)).toEqual(["large"]);
   await app.router.navigate({ to: "/" });
   await expect.element(page.getByText("Learn “The Scene meet”")).toBeVisible();
-  expect(pictures()).toEqual([]);
+  expect(pictures().map(sizeOf)).toEqual([40]);
 });
 
 test("on a desktop the list has small pictures and the open Topic a large one", async () => {
   await page.viewport(1440, 900);
   await open("/topics/greetings");
-  expect(pictures().map(sizeOf).toSorted()).toEqual([160, 44, 44, 44, 44]);
+  expect(pictures().map(sizeOf).toSorted()).toEqual([160, 44, 44, 44]);
   expect(
     pictures()
       .filter((picture) => drawingOf(picture) === "large")
@@ -77,7 +77,7 @@ test("with very large text the title takes the place of the picture in the list"
   await page.viewport(360, 640);
   await zoomText(2);
   await open("/phrases");
-  expect(pictures().map(sizeOf)).toEqual([0, 0, 0, 0]);
+  expect(pictures().map(sizeOf)).toEqual([0, 0, 0]);
 });
 
 async function open(path: string) {

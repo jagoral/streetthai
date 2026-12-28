@@ -47,12 +47,9 @@ export function DayStepsLine({ steps, className }: DayStepsProps) {
   return (
     <div
       data-slot="day-steps"
-      className={cn(
-        "flex flex-wrap items-center gap-x-7 gap-y-1 text-ui-sm snug:text-ui-md",
-        className,
-      )}
+      className={cn("flex min-w-0 items-baseline gap-x-7 text-ui-md snug:text-ui-lead", className)}
     >
-      <p aria-hidden="true" className="text-ui-lead-lg font-medium">
+      <p aria-hidden="true" className="text-ui-xl font-medium">
         {dayTitle}
       </p>
       <ol aria-label={dayTitle} className="flex flex-wrap items-center gap-x-7 gap-y-1">

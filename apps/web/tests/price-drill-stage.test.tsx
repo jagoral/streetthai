@@ -8,7 +8,7 @@ import { centreOf, expectNear, mountPaths, slot, useRidePage } from "./ball-ride
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { packPricesAsAsked } from "./price-content.ts";
-import { toPhrases } from "./prices-exit.ts";
+import { toLearn } from "./prices-exit.ts";
 import type { MountedRoutes } from "./router-harness.tsx";
 import { boxOf, expectReadable, expectTargets, pressAtOnce, settle } from "./screen-checks.ts";
 import { unmixed } from "./random-from.ts";
@@ -173,7 +173,7 @@ test("Escape shows the result so far and then closes, and Prices opens again at 
     .element(page.getByRole("button", { name: "Go on with price 3" }))
     .toBeInTheDocument();
   await userEvent.keyboard("{Escape}");
-  await expect.element(page.getByText("Phrases")).toBeVisible();
+  await expect.element(page.getByText("Learn", { exact: true })).toBeVisible();
 
   routes.router.history.push("/prices");
   await expect.element(page.getByText("2 of 15")).toBeVisible();
@@ -296,7 +296,7 @@ function mountDrill({
   const routes = mountPaths({
     initialPath: "/prices",
     routes: [
-      { path: "/phrases", component: () => <p>Phrases</p> },
+      { path: "/", component: () => <p>Learn</p> },
       {
         path: "/prices",
         component: () => (
@@ -305,7 +305,7 @@ function mountDrill({
             audio={audio}
             memory={memory}
             random={unmixed}
-            exit={toPhrases}
+            exit={toLearn}
             motion={motion}
           />
         ),

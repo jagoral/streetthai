@@ -1,3 +1,4 @@
+import type { DayPart } from "../old-lines/offer.ts";
 import {
   phraseGate,
   type PhraseGate,
@@ -19,7 +20,6 @@ import { useListStart } from "../../lib/list-start.ts";
 import { cn } from "../../lib/utils.ts";
 import { asTitle } from "../../lib/as-title.ts";
 import { openerIn, type FocusReturn, useOpener } from "../../lib/focus-return.ts";
-import { carryChange } from "../../lib/screen-change.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
@@ -42,6 +42,7 @@ import { doneIds, progressIn } from "./opened-phrases.ts";
 import type { Places } from "./places.ts";
 import { RepeatLink, quietLinkClassName } from "./repeat-link.tsx";
 import { pressAct, topicAct, type TopicAct } from "./topic-act.ts";
+import { linkOf, quietActClassName } from "./topic-act-link.ts";
 import { NotOpenedLine } from "./not-opened-line.tsx";
 import { TopicActWords } from "./topic-act-words.tsx";
 import { TopicPicture } from "./topic-picture.tsx";
@@ -71,7 +72,9 @@ export interface TopicScreenProps {
   focusReturn: FocusReturn;
   /** Keeps which row played or was opened last, for the way back. */
   memory: Pick<StageMemory, "lastOpen">;
-  /** Hears that Start or Continue opens a phrase of the Topic, so that Home goes on there. */
+  /** Where the Learner is in the program of today, which says when this Topic comes. */
+  dayPart?: DayPart;
+  /** Hears that Learn goes on with the Topic, from this phrase. */
   onStart: (phrase: PhraseSummary) => void;
   /** Hears that the Learner goes back to Phrases, by the way at the top or with Escape. */
   onBack?: () => void;
@@ -80,7 +83,7 @@ export interface TopicScreenProps {
 /**
  * A Topic on a phone, a pushed screen: the line it is best known by, its story, its culture notes and its
  * Scenes, whose phrases play in place. The Topic about help has the free phrases for an emergency first. The way back to Phrases stays at the top, and Escape takes it too.
- * Start opens the next phrase. In a locked Topic everything can be read and nothing plays; its rows and its
+ * Its button makes Learn go on with this Topic. In a locked Topic everything can be read and nothing plays; its rows and its
  * button lead to the Thailand Pass. While the app does not know the Learner's access, a paid Topic shows its
  * text alone.
  */
@@ -99,6 +102,7 @@ export function TopicScreen({
   motion,
   focusReturn,
   memory,
+  dayPart,
   onStart,
   onBack,
 }: TopicScreenProps) {
@@ -106,7 +110,7 @@ export function TopicScreen({
   const gate = phraseGate(topic, access);
   const first = topic.scenes[0]?.phrases[0]?.id;
   const list = phrasesOf(topic.id);
-  const act = topicAct({ topic, topics, gate, access, places });
+  const act = topicAct({ topic, topics, gate, access, places, dayPart });
   const isFinished = act?.isFinished === true;
   const opened = doneIds(places);
   const listStart = useListStart<HTMLParagraphElement>(list);
@@ -323,9 +327,11 @@ export function TopicScreen({
                 {act.repeat && (
                   <RepeatLink repeat={act.repeat} list={list} focusReturn={focusReturn} />
                 )}
-                <Link to="/" className={quietLinkClassName}>
-                  Go to {learnName}
-                </Link>
+                {act.isAllFinished && (
+                  <Link to="/" className={quietLinkClassName}>
+                    Go to {learnName}
+                  </Link>
+                )}
               </div>
             </div>
           </div>
@@ -341,20 +347,18 @@ interface TopicButtonProps extends LockedTopicProps {
   onStart: (phrase: PhraseSummary) => void;
 }
 
-/** The one filled button of a Topic: its way on, or the way to the Thailand Pass. */
+/** The one button of a Topic: the way to Learn, or to the Thailand Pass. */
 function TopicButton({ topic, gate, act, focusReturn, onStart }: TopicButtonProps) {
   const opener = useOpener(
     focusReturn,
     openerIn(phrasesOf(topic.id), gate === "locked" ? "pass" : "start"),
-    act && openerIn(phrasesOf(topic.id), act.phrase.id),
+    act?.leadsTo === "phrase" ? openerIn(phrasesOf(topic.id), act.phrase.id) : undefined,
   );
   const hydrated = useHydrated();
   if (act !== undefined) {
     return (
       <Link
-        to="/phrases/$id"
-        params={{ id: act.phrase.id }}
-        viewTransition={carryChange}
+        {...linkOf(act)}
         ref={opener.ref}
         onClick={(event) => {
           opener.onClick(event);
@@ -362,7 +366,7 @@ function TopicButton({ topic, gate, act, focusReturn, onStart }: TopicButtonProp
         }}
         aria-label={act.name}
         data-settled={hydrated}
-        className={cn(actClassName, hiddenForPlace)}
+        className={cn(actClassName, quietActClassName, hiddenForPlace)}
       >
         <TopicActWords act={act} />
       </Link>
@@ -370,14 +374,19 @@ function TopicButton({ topic, gate, act, focusReturn, onStart }: TopicButtonProp
   }
   if (gate !== "locked") return null;
   return (
-    <Link to="/plans" search={{ topic: topic.id }} {...opener} className={actClassName}>
+    <Link
+      to="/plans"
+      search={{ topic: topic.id }}
+      {...opener}
+      className={cn(actClassName, "bg-primary text-primary-foreground")}
+    >
       {seePass}
     </Link>
   );
 }
 
 const actClassName =
-  "screen-act flex flex-1 items-center justify-center rounded-full bg-primary px-5 py-2 text-center text-ui-lead-lg font-medium text-primary-foreground transition-[scale] duration-120 ease-settle touch-control active:scale-96 motion-reduce:active:scale-100";
+  "screen-act flex flex-1 items-center justify-center rounded-full px-5 py-2 text-center text-ui-lead-lg font-medium transition-[scale] duration-120 ease-settle touch-control active:scale-96 motion-reduce:active:scale-100";
 
 interface SectionProps {
   title: string;

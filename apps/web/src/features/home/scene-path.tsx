@@ -1,11 +1,15 @@
-import type { SceneSummary, Voice } from "@streetthai/content";
+import type { PhraseSummary, Voice } from "@streetthai/content";
 import { toneStrokePath, toneStrokePoint, type Tone } from "@streetthai/ui";
 import { Fragment, useLayoutEffect, useRef } from "react";
+import { asTitle } from "../../lib/as-title.ts";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
+import { cn } from "../../lib/utils.ts";
 import { toneStroke } from "../../stage/tone-stroke.ts";
 
 export interface ScenePathProps {
-  scene: SceneSummary;
+  phrases: readonly PhraseSummary[];
+  /** Writes the name of each phrase under its stroke, on a phone with room for it. */
+  hasNames?: boolean;
   voice: Voice;
   /** The place of the next phrase, where the ball waits. After the last one it is at the end of the path. */
   next: number;
@@ -18,11 +22,19 @@ export interface ScenePathProps {
 }
 
 /**
- * The phrases of a Scene as one path: a stroke for each, in the tone of its first syllable, three in a
+ * The phrases of a Scene, or the old ones of today, as one path: a stroke for each, in the tone of its first syllable, three in a
  * row and joined by thin links. On a phone held sideways the rows stand beside each other.
  */
-export function ScenePath({ scene, voice, next, done, isRepeat, rides }: ScenePathProps) {
-  const tones = scene.phrases.map((phrase) => phrase.tones[voice]);
+export function ScenePath({
+  phrases,
+  hasNames = false,
+  voice,
+  next,
+  done,
+  isRepeat,
+  rides,
+}: ScenePathProps) {
+  const tones = phrases.map((phrase) => phrase.tones[voice]);
   const rows = Array.from({ length: Math.ceil(tones.length / perRow) }, (_, row) =>
     tones.slice(row * perRow, (row + 1) * perRow),
   );
@@ -40,7 +52,12 @@ export function ScenePath({ scene, voice, next, done, isRepeat, rides }: ScenePa
           {rowIndex > 0 && (
             <span className="max-h-9 min-h-3 flex-1 sideways:max-h-none sideways:min-h-0 sideways:w-7 sideways:flex-none" />
           )}
-          <div className="flex max-h-28 min-h-12 flex-9999 sideways:h-12 sideways:flex-1">
+          <div
+            className={cn(
+              "flex max-h-28 min-h-12 flex-9999 sideways:h-12 sideways:flex-1",
+              hasNames && "tall:max-h-18",
+            )}
+          >
             {Array.from({ length: perRow }, (_, column) => {
               const index = rowIndex * perRow + column;
               const tone = row[column];
@@ -48,14 +65,14 @@ export function ScenePath({ scene, voice, next, done, isRepeat, rides }: ScenePa
               return (
                 <Fragment key={column}>
                   <span
-                    data-tune={tone && `phrases/${scene.phrases[index]?.id}`}
+                    data-tune={tone && `phrases/${phrases[index]?.id}`}
                     className="relative z-1 min-w-0 flex-1"
                   >
                     {tone !== undefined && (
                       <>
                         <PathStroke
                           tone={tone}
-                          done={isRepeat || done.has(scene.phrases[index]?.id ?? "")}
+                          done={isRepeat || done.has(phrases[index]?.id ?? "")}
                         />
                         {index === next && <PathBall tone={tone} slot="path-ball" />}
                         {index === tones.length - 1 && next === tones.length && (
@@ -78,6 +95,22 @@ export function ScenePath({ scene, voice, next, done, isRepeat, rides }: ScenePa
               );
             })}
           </div>
+          {hasNames && (
+            <div className="hidden shrink-0 gap-5 pt-3 tall:flex">
+              {Array.from({ length: perRow }, (_, column) => {
+                const phrase = phrases[rowIndex * perRow + column];
+                return (
+                  <span
+                    key={column}
+                    data-slot={phrase && "path-name"}
+                    className="line-clamp-2 min-h-9 min-w-0 flex-1 text-ui-sm leading-4.5 text-muted-foreground"
+                  >
+                    {phrase && asTitle(phrase.meaning)}
+                  </span>
+                );
+              })}
+            </div>
+          )}
         </Fragment>
       ))}
     </div>

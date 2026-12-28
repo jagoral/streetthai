@@ -35,6 +35,7 @@ import { DEFAULT_REPLY_VOICE } from "../src/features/phrases/phrase-voices.tsx";
 import { asTitle } from "../src/lib/as-title.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import { boxOf, expectReadable, saidAfterSound, settle, soundBegins } from "./screen-checks.ts";
+import { noWays } from "./no-ways.ts";
 
 const content = await loadHomeContent(frozenCatalog);
 
@@ -358,7 +359,20 @@ test("a larger browser font breaks a long line where the same layout breaks at t
   expect([await rowsAt(16), await rowsAt(24)]).toEqual([2, 2]);
 });
 
-test("Home has no link to Food or to the prices, and reads the line as Thai", async () => {
+test("what a screen reader has to say after a phrase is still there when the program of today comes late", async () => {
+  const { audio, programComes } = mountHome({ isLate: true });
+  await play("Not spicy, please.").click();
+  await expect.poll(() => audio.started).toHaveLength(1);
+  audio.setClipTime({ position: 0.5, length: 1 });
+  audio.finish();
+  await expect.poll(said).toMatch(/^They may say: ./);
+  const before = [said(), document.querySelector("main")];
+  programComes();
+  await expect.poll(() => document.querySelector("main") === before[1]).toBe(false);
+  expect(said()).toBe(before[0]);
+});
+
+test("Learn has no link to Food, and reads the line as Thai", async () => {
   mountHome();
   const main = page.getByRole("main");
   await expect.element(phrase("Not spicy, please.")).toBeVisible();
@@ -367,7 +381,6 @@ test("Home has no link to Food or to the prices, and reads the line as Thai", as
     .elements()
     .map((link) => link.getAttribute("href"));
   expect(ways).not.toContain("/food");
-  expect(ways).not.toContain("/prices");
   expect(main.element().querySelector('p[lang="th"]')?.textContent).toBe(
     firstPhrase().lines.male.thai,
   );
@@ -504,10 +517,21 @@ test.each([
   expectReadable(main, '[data-slot="tone-syllable-text"], h2');
 });
 
+/** What a screen reader says once a phrase was heard to its end. */
+function said() {
+  return document.querySelector('[data-slot="said-answer"]')?.textContent;
+}
+
+interface LateProgram {
+  comes?: () => void;
+}
+
 interface MountedHome {
   audio: FakeAudioPlayer;
   motion: FakeRideMotion;
   places: PlaceStore;
+  /** The program of today has loaded, and the page is built again with it. */
+  programComes: () => void;
 }
 
 interface HomeSetup {
@@ -516,18 +540,23 @@ interface HomeSetup {
   catalog?: ContentCatalog;
   /** Whether the Learner has never chosen a polite word. */
   asksVoice?: boolean;
+  /** Whether the program of today is still to come. */
+  isLate?: boolean;
 }
 
 function mountHome({
   opened = [],
   catalog = frozenCatalog,
   asksVoice = false,
+  isLate = false,
 }: HomeSetup = {}): MountedHome {
   const source = homeSource(catalog, opened);
   const audio = new FakeAudioPlayer();
   const motion = new FakeRideMotion();
   const slower = createSlowerStore();
   const focusReturn = createFocusReturn();
+  const memory = createStageMemory();
+  const program: LateProgram = {};
   mountPaths({
     initialPath: "/",
     routes: [
@@ -535,9 +564,14 @@ function mountHome({
         path: "/",
         component: function Home() {
           const [voice, setVoice] = useState<"male" | "female">("male");
+          const [isBeforeProgram, setIsBeforeProgram] = useState(isLate);
+          program.comes = () => setIsBeforeProgram(false);
           return (
             <HomeStage
+              key={String(isBeforeProgram)}
+              isBeforeProgram={isBeforeProgram}
               {...source}
+              ways={noWays}
               {...content}
               audio={audio}
               slower={slower}
@@ -545,7 +579,7 @@ function mountHome({
               asksVoice={asksVoice}
               onVoiceChange={setVoice}
               focusReturn={focusReturn}
-              memory={createStageMemory()}
+              memory={memory}
               motion={motion}
             />
           );
@@ -553,7 +587,7 @@ function mountHome({
       },
     ],
   });
-  return { audio, motion, places: source.places };
+  return { audio, motion, places: source.places, programComes: () => program.comes?.() };
 }
 
 const explainedCards = new Map(

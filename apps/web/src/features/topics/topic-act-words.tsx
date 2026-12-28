@@ -4,7 +4,7 @@ export interface TopicActWordsProps {
   act: TopicAct;
 }
 
-/** The words on the button of an open Topic. On a begun Topic the phrase that comes next stands under them. */
+/** The words on the button of an open Topic. Under them stands what comes next on Learn, or when it takes this Topic. */
 export function TopicActWords({ act: { text, next } }: TopicActWordsProps) {
   if (next === undefined) return text;
   return (

@@ -8,20 +8,7 @@ import { cn } from "../../lib/utils.ts";
 import { ListPane, ListRow, useRowSteps } from "../../stage/list-stage.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
-import {
-  answersDetail,
-  opensLaterThan,
-  answersLabel,
-  answersPicture,
-  answersTitle,
-} from "../answer-drill/answers-words.ts";
 import { Bookmark } from "../saved/bookmark.tsx";
-import {
-  pricesDetail,
-  pricesLabel,
-  pricesPicture,
-  pricesTitle,
-} from "../price-drill/prices-words.ts";
 import { savedLabel } from "../saved/saved-link.tsx";
 import { savedTitle } from "../saved/saved-words.ts";
 import { SetPicture } from "../words/set-picture.tsx";
@@ -32,11 +19,11 @@ import { isPaidSet, manySets } from "../words/word-sections.ts";
 import { countSetWords, countSetsAndFree, wordsTitle } from "../words/set-words.ts";
 import { passNotice } from "./pass-notice.ts";
 import { accessSections } from "./access-sections.ts";
-import { isBegun, metIds, progressIn, rowWords } from "./opened-phrases.ts";
+import { isBegun, progressIn, rowWords } from "./opened-phrases.ts";
 import type { Places } from "./places.ts";
 import { TopicPicture } from "./topic-picture.tsx";
 import { TopicRowLine } from "./topic-row-line.tsx";
-import { countWords, phrasesIn } from "./topic-words.ts";
+import { countWords, phrasesIn, phrasesPurpose } from "./topic-words.ts";
 import { WayRow } from "./way-row.tsx";
 
 export interface TopicsPaneProps {
@@ -55,10 +42,6 @@ export interface TopicsPaneProps {
   source?: FoundWordsSource | undefined;
   /** Whether the way back to the list shows again what the Learner looked for. */
   keepsText?: boolean;
-  /** Whether there are prices, and so the row that opens Listen to prices. */
-  hasPrices: boolean;
-  /** Whether there are answers, and so the row that opens Listen to answers. */
-  hasAnswers: boolean;
   /** What a click on the open row does. Without it nothing happens. */
   onReopen?: (() => void) | undefined;
   /** Keeps every row still, as while a payment runs. */
@@ -67,8 +50,8 @@ export interface TopicsPaneProps {
 
 /**
  * The Topics left of the stage. A click opens a Topic and adds a step to Back. Up and Down open the next
- * one and replace the address, locked ones too. The rows that open Saved, the Word Sets,
- * Listen to prices and Listen to answers stand first, and the arrow keys pass them by. A field over them finds
+ * one and replace the address, locked ones too. The rows that open Saved and the Word Sets
+ * stand first, and the arrow keys pass them by. A field over them finds
  * a Topic, a phrase, a word or a dish.
  */
 export function TopicsPane({
@@ -80,8 +63,6 @@ export function TopicsPane({
   memory,
   savedCount = 0,
   sets,
-  hasPrices,
-  hasAnswers,
   source,
   keepsText = false,
   onReopen,
@@ -99,7 +80,7 @@ export function TopicsPane({
     memory,
     scroller,
   });
-  const hasWays = savedCount > 0 || sets.length > 0 || hasPrices || hasAnswers;
+  const hasWays = savedCount > 0 || sets.length > 0;
   const ways = useWaysPlace(scroller, savedCount > 0, memory);
   const sections = accessSections(topics, access);
   const rows = sections.flatMap((section) => section.items);
@@ -117,6 +98,7 @@ export function TopicsPane({
   return (
     <ListPane
       title="Phrases"
+      purpose={phrasesPurpose}
       field={field}
       keepsFocus={isFinding}
       openId={openId}
@@ -205,41 +187,6 @@ export function TopicsPane({
                   lead={<SetPicture setId="words" className="mr-1 size-[44px] rounded-[12px]" />}
                   title={wordsTitle}
                   detail={countSetsAndFree(sets, access)}
-                  waiting={waiting}
-                />
-              )}
-              {hasPrices && (
-                <WayRow
-                  name="prices"
-                  link={{ to: "/prices" }}
-                  label={pricesLabel(access)}
-                  lead={
-                    <TopicPicture
-                      topic={pricesPicture}
-                      drawing="small"
-                      className="mr-1 size-[44px] rounded-[12px]"
-                    />
-                  }
-                  title={pricesTitle}
-                  detail={pricesDetail(access)}
-                  waiting={waiting}
-                />
-              )}
-              {hasAnswers && (
-                <WayRow
-                  name="answers"
-                  link={{ to: "/answers" }}
-                  label={answersLabel(access, metIds(places).size)}
-                  lead={
-                    <TopicPicture
-                      topic={answersPicture}
-                      drawing="small"
-                      className="mr-1 size-[44px] rounded-[12px]"
-                    />
-                  }
-                  title={answersTitle}
-                  detail={answersDetail(access, metIds(places).size)}
-                  hasArrow={!opensLaterThan(metIds(places).size)}
                   waiting={waiting}
                 />
               )}

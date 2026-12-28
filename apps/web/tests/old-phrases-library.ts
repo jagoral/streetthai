@@ -1,4 +1,9 @@
-import { createContentCatalog, libraryFrom, parseStudioPack } from "@streetthai/content";
+import {
+  createContentCatalog,
+  currentPhraseId,
+  libraryFrom,
+  parseStudioPack,
+} from "@streetthai/content";
 import { metDaysKey } from "../src/features/old-lines/met-days.ts";
 import { placesKey } from "../src/features/topics/places.ts";
 import { frozenPack } from "./frozen-pack.ts";
@@ -53,7 +58,10 @@ export const longNameCatalog = createContentCatalog(
 export const course =
   oldPhrasesCatalog.topics[0]?.scenes.flatMap(({ phrases }) => phrases.map(({ id }) => id)) ?? [];
 
-const manyIds = frozenPack.phrases.map(({ id }) => id).slice(0, 22);
+const manyIds = frozenPack.phrases
+  .map(({ id }) => id)
+  .filter((id) => currentPhraseId(id) === id)
+  .slice(0, 22);
 const [manyOld, ofToday] = [manyIds.slice(0, 18), manyIds.slice(18, 21)];
 
 /** A free Topic with a Scene of 18 phrases, as many as come back on one day, and one of three for today. */

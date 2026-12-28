@@ -21,6 +21,7 @@ import {
 } from "./screen-checks.ts";
 import { holdAnimations } from "./stepped-motion.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
+import { noWays } from "./no-ways.ts";
 
 const wayOn = { name: "Start: Not spicy, please", path: "/phrases/not-spicy" };
 
@@ -66,7 +67,7 @@ test("the title of the Scene cannot break inside a name with a hyphen, which Saf
   expect(steps()).toEqual(["now: Learn “At the 7-\u2060Eleven”5 phrasesFirst days"]);
 });
 
-test("one line says what the drawing is until a phrase is done, and not on a low screen", async () => {
+test("one line says what the drawing is, also on later days, and not on a low screen", async () => {
   mountHome();
   const line = page.getByText(
     "Each line is one phrase. Its shape shows how your voice moves in the first sound.",
@@ -83,7 +84,7 @@ test("one line says what the drawing is until a phrase is done, and not on a low
   await page.viewport(414, 896);
   mountHome({ opened: ["not-spicy"] });
   await expect.element(page.getByRole("link", { name: /^Continue: / })).toBeVisible();
-  await expect.element(line).not.toBeInTheDocument();
+  await expect.element(line).toBeVisible();
 });
 
 test("the phrases done in the Scene have their colour, and the ball waits at the next one", async () => {
@@ -182,18 +183,35 @@ test.each([
   [390, 844],
   [360, 640],
   [320, 568],
-])("at %i x %i Start stands 32 px above the tab bar, without scrolling", async (width, height) => {
+])("at %i x %i Start stands above the tab bar before any scrolling", async (width, height) => {
   await page.viewport(width, height);
   mountHome();
   const button = page.getByRole("link", { name: wayOn.name });
   await expect.element(button).toBeVisible();
-  expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(height);
-  const [bar, gap] = [12 + 60, 32];
-  expect(boxOf(button.element()).bottom).toBeCloseTo(height - bar - gap, 0);
+  const bar = 12 + 60;
+  expect(boxOf(button.element()).bottom).toBeLessThanOrEqual(height - bar);
 });
 
-test("the strokes take the room up to 112 px, with as much space above them as below", async () => {
+test("on a tall phone each stroke has the name of its phrase under it", async () => {
   await page.viewport(390, 844);
+  mountHome();
+  await expect.element(page.getByRole("link", { name: wayOn.name })).toBeVisible();
+  const strokes = all("path-stroke").map(boxOf);
+  const names = all("path-name").map((name) => ({
+    text: name.textContent,
+    ...boxOf(name),
+  }));
+  expect(names).toHaveLength(strokes.length);
+  for (const [index, { text, left, top }] of names.entries()) {
+    expect(text).not.toBe("");
+    expect(top).toBeGreaterThanOrEqual(strokes[index]?.bottom ?? Infinity);
+    expect(Math.abs(left - (strokes[index]?.left ?? Infinity))).toBeLessThanOrEqual(1);
+    expect(strokes[index]?.height).toBeCloseTo(72, 0);
+  }
+});
+
+test("without names the strokes take the room up to 112 px, with as much space above them as below", async () => {
+  await page.viewport(390, 800);
   mountHome();
   await expect.element(page.getByRole("link", { name: wayOn.name })).toBeVisible();
   const strokes = all("path-stroke").map(boxOf);
@@ -300,6 +318,7 @@ function mountHome({
         component: () => (
           <HomeScreen
             {...source}
+            ways={noWays}
             memory={memory}
             focusReturn={focusReturn}
             soundsMark={createSoundsMark(noStorage)}

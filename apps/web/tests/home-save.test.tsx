@@ -67,5 +67,5 @@ test("Home asks for the polite word only while none was chosen, and then never a
 const save = page.getByRole("button", { name: "Save phrase" });
 
 function heading() {
-  return page.getByRole("main").getByRole("heading", { level: 2 });
+  return page.getByRole("main").getByRole("heading", { level: 2 }).first();
 }

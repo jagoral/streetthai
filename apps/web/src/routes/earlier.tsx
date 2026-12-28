@@ -40,6 +40,7 @@ function EarlierOnPhone() {
     saved,
     firstSave,
     listScroll,
+    stage,
     ...context
   } = Route.useRouteContext();
   const access = useAccess(context.access);
@@ -50,7 +51,7 @@ function EarlierOnPhone() {
     hasPaidAccess: access?.hasPaidAccess,
     isWaiting: useAwaitsPaidAccess(access, context.lastAccess, clock),
   };
-  const old = useOldPhrases({ ...source, metDays });
+  const old = useOldPhrases({ ...source, metDays }, stage);
   const { next } = useNextOnHome(source);
   const voices = usePhraseVoices();
   if (!old.isKnown) return <EmptyScreen />;
@@ -82,7 +83,7 @@ function EarlierOnPhone() {
           void navigate({
             to: "/phrases/$id",
             params,
-            state: { dayEnd, skipsDone: !next.isRepeat },
+            state: { dayEnd, skipsDone: !next.isRepeat, fromLearn: true },
             replace: true,
           });
         }}

@@ -57,7 +57,7 @@ export function HomeRow({ answer, voice, playback, note, onLeave }: HomeRowProps
     <div
       ref={row}
       data-slot="home-row"
-      className="relative mb-7 flex min-h-6 shrink-0 items-center text-ui-md text-muted-foreground tall:mb-10 grand:text-ui-lead-lg"
+      className="relative mt-3 mb-7 flex min-h-6 shrink-0 items-center text-ui-md text-muted-foreground tall:mt-0 tall:mb-10 grand:text-ui-lead-lg"
     >
       {answer === undefined || line === undefined ? (
         <p>

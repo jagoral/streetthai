@@ -31,7 +31,7 @@ for (const { device, viewport, part } of [
         ? main.getByRole("link", { name: `Continue: ${next}` })
         : main.getByRole("heading", { level: 2, name: next }),
     ).toBeVisible();
-    await expect(main.getByText("Phrases from earlier days")).toHaveCount(0);
+    await expect(main.getByText(/^Repeat \d+ phrases/)).toHaveCount(0);
     expect(failed).not.toEqual([]);
   });
 }

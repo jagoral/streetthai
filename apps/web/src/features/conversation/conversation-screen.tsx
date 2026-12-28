@@ -90,7 +90,7 @@ export interface ConversationScreenProps {
   /** Hears Back on the first line. */
   onLeave: () => void;
   onSkip: () => void;
-  /** Hears Go to Home. */
+  /** Hears Go to Learn. */
   onDone: () => void;
 }
 
