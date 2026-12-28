@@ -35,7 +35,7 @@ export function NumbersFirstLink({ offer }: NumbersFirstLinkProps) {
       to="/phrases/words/$id"
       params={{ id: pricesSet }}
       data-slot="numbers-first"
-      className="-my-3 flex min-h-11 items-center gap-1 rounded-lg font-medium text-foreground touch-control"
+      className="-my-3 flex min-h-11 items-center @max-[15rem]:my-0 gap-1 rounded-lg font-medium text-foreground touch-control"
     >
       Learn the numbers first
       <Chevron direction="forward" className="size-4" />
