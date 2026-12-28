@@ -72,7 +72,7 @@ export function useSayIt({ said: { lines }, audio, playbackRate, motion }: SayIt
     setLast(0);
     setPlace({
       at: next,
-      step: next === lines.length ? "try" : "listen",
+      step: "listen",
       isHeard: false,
       isEnglishOnly: false,
     });

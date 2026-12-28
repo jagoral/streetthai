@@ -35,7 +35,7 @@ export interface SayItSizes {
 
 /**
  * What somebody says now: its English, its words, and what to do. While they say it from memory only the words go, and
- * the strokes and the meanings stay in their places. The whole order comes last, first with its strokes and meanings and then from its English alone.
+ * the strokes and the meanings stay in their places. The whole order comes last: with its words, then with its strokes and meanings, and then from its English alone.
  */
 export function SayItWords({ said, sayIt, audio, sizes, isPhone = false }: SayItWordsProps) {
   const { lines, chosen, hasShortOrder } = said;
@@ -49,9 +49,9 @@ export function SayItWords({ said, sayIt, audio, sizes, isPhone = false }: SayIt
   }, [isPhone, isSounding, isWhole, line]);
   const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
   const goal = isWhole
-    ? step === "compare" && isEnglishOnly
-      ? "This is your whole order."
-      : "You are at the stall. Say your whole order."
+    ? step === "try"
+      ? "You are at the stall. Say your whole order."
+      : "This is your whole order."
     : (says[at] ?? "");
   const wordsOf = (index: number, largest: number) => {
     const sentence = lines[index];

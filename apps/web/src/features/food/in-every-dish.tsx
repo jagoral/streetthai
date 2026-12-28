@@ -85,8 +85,8 @@ export function useHowItStays(
   slug: string,
 ): string | undefined {
   const memory = useFoodMemory(store);
-  if (said.chosen.length > 0 || memory.orders.has(slug))
-    return "Kept for next time. Tap it again to undo.";
+  if (said.chosen.length > 0) return "Kept for next time. Tap a tick to undo it.";
+  if (memory.orders.has(slug)) return "Kept for next time.";
   return said.changes.length > 0 && keepsNothing(memory)
     ? "Each button adds a Thai sentence."
     : undefined;

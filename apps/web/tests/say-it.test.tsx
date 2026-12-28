@@ -64,6 +64,16 @@ test.each(phoneAndLaptop)(
     }
     await isOpen("Whole order");
     await expect
+      .element(page.getByRole("heading", { name: "This is your whole order." }))
+      .toBeVisible();
+    expect(wordsShow()).toBe(true);
+    await button("Play your whole order").click();
+    for (const played of [5, 6]) {
+      await expect.poll(() => audio.started).toHaveLength(played);
+      audio.finish();
+    }
+    await button(withoutWords).click();
+    await expect
       .element(page.getByRole("heading", { name: "You are at the stall. Say your whole order." }))
       .toBeVisible();
     for (const [round, next] of ["Now from English alone", "Once more"].entries()) {
@@ -72,7 +82,7 @@ test.each(phoneAndLaptop)(
       expect(slots("word-meaning").length > 0).toBe(round === 0);
       await button("Play your whole order").click();
       await expect.poll(wordsShow).toBe(true);
-      for (const played of [5, 6]) {
+      for (const played of [7, 8]) {
         await expect.poll(() => audio.started).toHaveLength(played + 2 * round);
         audio.finish();
       }
@@ -202,7 +212,7 @@ test("on a laptop Play and the ways on stay in sight under a long order", async 
     expect(boxOf(sounding).bottom).toBeLessThanOrEqual(foot.top);
     audio.finish();
   }
-  await expect.element(button("Now from English alone")).toBeInViewport({ ratio: 1 });
+  await expect.element(button(withoutWords)).toBeInViewport({ ratio: 1 });
 });
 
 test("a new letter opens the help of the sound intro, in place", async () => {

@@ -64,7 +64,7 @@ test("two wishes have their tick boxes side by side, and each box stays when the
   const local = new Map<string, string>();
   const first = await openDish("Pad kra pao", local);
   await wish("Fried egg").click();
-  await expect.element(page.getByText("Kept for next time. Tap it again to undo.")).toBeVisible();
+  await expect.element(page.getByText("Kept for next time. Tap a tick to undo it.")).toBeVisible();
   await expect.element(page.getByRole("checkbox")).not.toBeInTheDocument();
   await wish("Less spicy").click();
   await wish("Less oil").click();
@@ -152,7 +152,9 @@ test.each([
     const news = page.getByText("Now in every dish where it fits.");
     await expect.element(news).toBeInViewport({ ratio: 1 });
     await expect.element(news).toHaveAttribute("aria-live", "polite");
-    await expect.element(page.getByText("Kept for next time. Tap it again to undo.")).toBeVisible();
+    await expect
+      .element(page.getByText("Kept for next time. Tap a tick to undo it."))
+      .toBeVisible();
     await settle(main);
     expect(places()).toEqual(before);
     await first.close();
@@ -330,7 +332,7 @@ test.each([
     await page.viewport(width, height);
     await openDish("Pad kra pao");
     const what = page.getByText("Each button adds a Thai sentence.");
-    const stays = page.getByText("Kept for next time. Tap it again to undo.");
+    const stays = page.getByText("Kept for next time. Tap a tick to undo it.");
     await expect.element(what).toBeVisible();
     await wish("Less spicy").click();
     await expect.element(stays).toBeVisible();
