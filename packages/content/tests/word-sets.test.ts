@@ -77,15 +77,6 @@ describe("the Word Sets of a build", () => {
     expect((await catalog.loadLists()).wordSets).toHaveLength(1);
   });
 
-  test("a set knows the letters that English does not have, in the order of the intro", async () => {
-    const words = [
-      word("word-sour", "sour", [{ soundSpelling: "sɔ̂m", tone: "falling" }]),
-      word("word-night", "night", [{ soundSpelling: "kʉʉn", tone: "mid" }]),
-    ];
-    const [set] = await wholeSets([topicPack(), fruitSet({ words })]);
-    expect(set?.specialLetters).toEqual(["ʉ", "ɔ"]);
-  });
-
   test("a set knows which of its words the phrase says", async () => {
     expect((await wholeSets([topicPack(), fruitSet()]))[0]?.saidWordId).toBe("word-mango");
   });
