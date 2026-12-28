@@ -57,10 +57,9 @@ export function createLazySync(
 
   /** An area with the mark of an end is about to be hidden, or waits for that until a payment is over. */
   const isInSightToAsk = () => {
+    if (!isThere()) return false;
     const storage = browser.area.openStorage();
-    return (
-      isThere() && storage.getItem(endedKey) === null && storage.getItem(askedOwnerKey) !== today()
-    );
+    return storage.getItem(endedKey) === null && storage.getItem(askedOwnerKey) !== today();
   };
 
   const removable = (prefix: string, hint: string | null): RemovableProgress => ({

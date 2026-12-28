@@ -27,13 +27,18 @@ function open(change: Partial<Sync> = {}, sleep: (ms: number) => Promise<void> =
   const session = createSessionStore();
   session.write({ learnerId: "id", email: "ann", token: "t" });
   const all = mapStorage();
+  const line = { isBlocked: false };
+  const openAll = () => {
+    if (line.isBlocked) throw new DOMException("blocked", "SecurityError");
+    return all;
+  };
   const isFree = Promise.withResolvers<void>();
   const loads = { failures: 0, count: 0 };
   const phone = { today: "2026-12-27" };
   const lazy = createLazySync(
     {
-      area: createArea(() => all),
-      openAll: () => all,
+      area: createArea(openAll),
+      openAll,
       inTurn: (work) => work(),
       newName: () => "new",
       loadAnew: () => void calls.push("load anew"),
@@ -49,7 +54,7 @@ function open(change: Partial<Sync> = {}, sleep: (ms: number) => Promise<void> =
     () => phone.today,
     () => undefined,
   );
-  return { lazy, calls, loads, session, all, phone, isFree: isFree.resolve };
+  return { lazy, calls, loads, session, all, line, phone, isFree: isFree.resolve };
 }
 
 test("nothing loads before the page is ready, and a second start does nothing", async () => {
@@ -107,6 +112,16 @@ test("after a session has ended the app asks once a day whose account it is, and
   const guest = open();
   guest.session.write(null);
   expect(guest.lazy.left.isToAsk()).toBe(false);
+});
+
+test("in a browser that blocks the storage nobody is asked, and there is nothing to remove", () => {
+  const { lazy, session, line } = open();
+  session.write(null);
+  line.isBlocked = true;
+  expect(lazy.left.isToAsk()).toBe(false);
+  expect(lazy.left.hidden()).toBeUndefined();
+  expect(lazy.left.toRemove()).toEqual([]);
+  expect(() => lazy.left.noteAsked()).not.toThrow();
 });
 
 test("a session ends and hides, also when the note takes too long or its code does not load", async () => {
