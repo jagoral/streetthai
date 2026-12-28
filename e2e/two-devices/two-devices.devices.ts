@@ -159,7 +159,7 @@ test("a sign-out without a signal keeps what was not sent, and sends it after th
   await phone.tapSave(true);
   await phone.page.goto("/settings/account");
   await phone.page.getByRole("button", { name: "Sign out" }).click();
-  await expect(phone.goodbye).toContainText("it keeps your progress on this phone, hidden");
+  await expect(phone.goodbye).toContainText("keeps your progress here and shows it to nobody");
   await phone.goodbye.getByRole("button", { name: "Go on" }).click();
   await phone.expectEmptyStart();
   await phone.page.unroute(isApi);
@@ -267,8 +267,15 @@ test("what somebody learns in the empty app after an ended session joins the acc
   await expect(ofPhone).toBeVisible();
   expect([...phone.sent, ...laptop.sent].join()).not.toContain("sorry");
 
-  await ofPhone.getByRole("button", { name: "Yes, add it to my account" }).click();
-  await phone.loadAnewBy(phone.page.getByRole("button", { name: "Go on" }));
+  const yes = ofPhone.getByRole("button", { name: "Yes, it is mine" });
+  await yes.click();
+  const confirm = phone.page.getByRole("button", { name: "Put it into my account" });
+  await expect(confirm).toBeVisible();
+  await phone.page.reload();
+  await expect(ofPhone, "a yes that was not confirmed leaves the question open").toBeVisible();
+  expect(phone.sent.join()).not.toContain("sorry");
+  await yes.click();
+  await phone.loadAnewBy(confirm);
   await phone.expectSaved("hello", "sorry");
   await laptop.expectSaved("hello", "sorry");
 });

@@ -1,0 +1,92 @@
+import { cn } from "../../lib/utils.ts";
+import { useIsDesktop } from "../../stage/stage-window.ts";
+import { namesOf, type ClaimSheetProps, type UnclaimedProgress } from "./claim-sheet.tsx";
+import {
+  answerClassName,
+  hintClassName,
+  mainAnswerClassName,
+  QuestionSheet,
+} from "./question-sheet.tsx";
+
+export interface ConfirmSheetProps extends Pick<
+  ClaimSheetProps,
+  "found" | "meaningOf" | "problem" | "finalFocus"
+> {
+  /** The email address of the account that gets it. */
+  readonly account: string;
+  readonly isAdding: boolean;
+  readonly onConfirm: () => void;
+  /** Back to the question, which is still open. */
+  readonly onBack: () => void;
+}
+
+/**
+ * After a yes it shows what goes into which account. Nothing is written before the tap here, so a wrong yes costs nothing,
+ * and after a stop the question comes again.
+ */
+export function ConfirmSheet({
+  found,
+  account,
+  meaningOf,
+  problem,
+  isAdding,
+  onConfirm,
+  onBack,
+  finalFocus,
+}: ConfirmSheetProps) {
+  const device = useIsDesktop() ? "device" : "phone";
+  const count = found.phrases.length;
+  const them = count > 1 ? "them" : "it";
+  return (
+    <QuestionSheet
+      open
+      onClose={onBack}
+      title={`Add ${whatOf(count)} to your account?`}
+      text={
+        <>
+          {`${namesOf(found.phrases, meaningOf) || `What was learned or changed on this ${device}`} ${count > 1 ? "go" : "goes"} into the account `}
+          <strong className={cn(hintClassName, "font-medium text-foreground")}>{account}.</strong>
+          {comesAlong(found, device)}
+          <span className="mt-3 block">
+            {`Then ${count > 1 ? "they are" : "it is"} mixed with everything else in this account. This cannot be undone.`}
+          </span>
+        </>
+      }
+      finalFocus={finalFocus}
+    >
+      {problem !== undefined && (
+        <p role="alert" className="pb-1 text-ui-md">
+          {problem}
+        </p>
+      )}
+      <button
+        type="button"
+        onClick={onConfirm}
+        aria-busy={isAdding}
+        className={mainAnswerClassName}
+      >
+        {`Put ${them} into my account`}
+      </button>
+      <button type="button" onClick={onBack} className={answerClassName}>
+        Go back
+      </button>
+    </QuestionSheet>
+  );
+}
+
+function whatOf(count: number): string {
+  if (count === 0) return "this progress";
+  return count === 1 ? "this phrase" : `${count} phrases`;
+}
+
+function comesAlong(
+  { isAnythingRemoved, hasNameToo }: UnclaimedProgress,
+  device: "phone" | "device",
+): string {
+  return [
+    isAnythingRemoved ? " What was removed here is removed from your account too." : "",
+    hasNameToo
+      ? ` The app also uses the name, the country or the work that was entered on this ${device}.`
+      : "",
+  ].join("");
+}

@@ -1,6 +1,11 @@
 import { asTitle } from "../../lib/as-title.ts";
 import { useIsDesktop } from "../../stage/stage-window.ts";
-import { answerClassName, QuestionSheet, type QuestionSheetProps } from "./question-sheet.tsx";
+import {
+  answerClassName,
+  otherAnswerClassName,
+  QuestionSheet,
+  type QuestionSheetProps,
+} from "./question-sheet.tsx";
 
 /** What somebody learned here while nobody was signed in. All are 0 when it was something else than phrases. */
 export interface UnclaimedProgress {
@@ -32,8 +37,8 @@ export interface ClaimSheetProps extends Pick<QuestionSheetProps, "finalFocus"> 
 }
 
 /**
- * "Are these phrases yours?". Only a yes adds something to the account: a wrong one would mix two people for good. At a
- * sign-in it must be answered, because nothing is sent before that.
+ * "Are these phrases yours?". A yes to phrases adds nothing yet: `ConfirmSheet` comes first, because a wrong one would mix
+ * two people for good. At a sign-in it must be answered, because nothing is sent before that.
  */
 export function ClaimSheet({
   open,
@@ -72,7 +77,7 @@ export function ClaimSheet({
         type="button"
         onClick={() => onAnswer(true)}
         aria-busy={isAnswering}
-        className={answerClassName}
+        className={otherAnswerClassName}
       >
         {words.yes}
       </button>
@@ -86,17 +91,11 @@ export function ClaimSheet({
 type DeviceWord = "phone" | "device";
 
 /**
- * It speaks of the phrases, not of a somebody, who would sound like a stranger on the phone. First what was found and what a
- * yes does, and then what a no does.
+ * It speaks of the phrases, not of a somebody, who would sound like a stranger on the phone. First what was found, and
+ * then what a no does. What a yes does stands where it is carried out.
  */
 function wordsFor(
-  {
-    phrases,
-    isAnythingRemoved,
-    isAskedOfThemAlone,
-    isOnlyAboutThem,
-    hasNameToo,
-  }: UnclaimedProgress,
+  { phrases, isAskedOfThemAlone, isOnlyAboutThem }: UnclaimedProgress,
   device: DeviceWord,
   meaningOf: ClaimSheetProps["meaningOf"],
 ) {
@@ -104,24 +103,16 @@ function wordsFor(
     return {
       title: "Was this you?",
       text: `Somebody has entered a name, a country or their work on this ${device}, or has talked at the drinks stall. If it was you, the app goes on using it here. It is not sent to your account.`,
-      afterNo: "If you say no, you start without it, and the app shows it to nobody.",
+      afterNo: `If you say no, it stays on this ${device}, but the app shows it to nobody. You can enter your own.`,
       wayBack: "",
       wayBackHere: "",
       yes: "Yes, it was me",
       no: "No, it was not me",
     };
-  const removed = [
-    isAnythingRemoved
-      ? " If you say yes, what was removed here is removed from your account too."
-      : "",
-    hasNameToo
-      ? ` If you say yes, the app also uses the name, the country or the work that was entered on this ${device}.`
-      : "",
-  ].join("");
   if (phrases.length === 0)
     return {
       title: "Is this progress yours?",
-      text: `Something was learned or changed on this ${device}, and the app does not know by whom.${removed}${noWayBack}`,
+      text: `Something was learned or changed on this ${device}, and the app does not know by whom.${checkFirst}`,
       afterNo: "If you say no, your account stays as it was.",
       wayBack: "",
       wayBackHere: "",
@@ -130,34 +121,35 @@ function wordsFor(
     };
   const [ask, these, them, stay, was] = asksOf(phrases.length);
   const next = isAskedOfThemAlone ? "" : ", and the app asks the next person who signs in";
-  const names = namesOf(
-    phrases.flatMap((id) => meaningOf(id) ?? []),
-    phrases.length,
-  );
+  const names = namesOf(phrases, meaningOf);
   return {
     title: ask,
-    text: `${was} on this ${device}, and the app does not know by whom${names}.${removed}${noWayBack}`,
+    text: `${was} on this ${device}, and the app does not know by whom${names === "" ? "" : `: ${names}`}.${checkFirst}`,
     afterNo: `If you say no, ${stay} on this ${device}${next}.`,
     wayBack: ` You can still add ${them} later in Settings.`,
     wayBackHere: ` You can still add ${them} here later.`,
-    yes: `Yes, add ${them} to my account`,
+    yes: `Yes, ${these} mine`,
     no: `No, ${these} not mine`,
   };
 }
 
-/** Said before the tap, because what is added mixes with everything else in the account. */
-const noWayBack = " A yes cannot be undone.";
+/** A yes is only the first of two steps. */
+const checkFirst = " If you say yes, you can check it once more before anything is added.";
 
 const mostNames = 3;
 
-/** The first phrases by name, and how many more there are. */
-function namesOf(meanings: readonly string[], count: number): string {
+/** The first phrases by name, and how many more there are. Empty when no name is known. */
+export function namesOf(
+  phrases: readonly string[],
+  meaningOf: ClaimSheetProps["meaningOf"],
+): string {
+  const meanings = phrases.flatMap((id) => meaningOf(id) ?? []);
   if (meanings.length === 0) return "";
   const named = meanings.slice(0, mostNames).map((meaning) => `“${asTitle(meaning)}”`);
-  const more = count - named.length;
-  if (more > 0) return `: ${named.join(", ")} and ${more} more`;
+  const more = phrases.length - named.length;
+  if (more > 0) return `${named.join(", ")} and ${more} more`;
   const last = named.pop();
-  return `: ${named.length === 0 ? last : `${named.join(", ")} and ${last}`}`;
+  return named.length === 0 ? (last ?? "") : `${named.join(", ")} and ${last}`;
 }
 
 function asksOf(count: number) {

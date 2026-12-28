@@ -64,22 +64,22 @@ test.each([
   [
     ["hello"],
     "Is this phrase yours?",
-    `This phrase was opened or saved ${phoneText}: “Hello”. A yes cannot be undone.If you say no, it stays on this phone, and the app asks the next person who signs in. You can still add it later in Settings.`,
+    `This phrase was opened or saved ${phoneText}: “Hello”. If you say yes, you can check it once more before anything is added.If you say no, it stays on this phone, and the app asks the next person who signs in. You can still add it later in Settings.`,
   ],
   [
     ["hello", "sorry"],
     "Are these phrases yours?",
-    `These phrases were opened or saved ${phoneText}: “Hello” and “Sorry”. A yes cannot be undone.If you say no, they stay on this phone, and the app asks the next person who signs in. You can still add them later in Settings.`,
+    `These phrases were opened or saved ${phoneText}: “Hello” and “Sorry”. If you say yes, you can check it once more before anything is added.If you say no, they stay on this phone, and the app asks the next person who signs in. You can still add them later in Settings.`,
   ],
   [
     many,
     "Are these phrases yours?",
-    "by whom: “Hello”, “Sorry”, “Where is the toilet?” and 3 more. A yes",
+    "by whom: “Hello”, “Sorry”, “Where is the toilet?” and 3 more. If you say yes, you can check it once more before anything is added.",
   ],
   [
     [],
     "Is this progress yours?",
-    `Something was learned or changed ${phoneText}. A yes cannot be undone.If you say no, your account stays as it was.`,
+    `Something was learned or changed ${phoneText}. If you say yes, you can check it once more before anything is added.If you say no, your account stays as it was.`,
   ],
 ])("it names the first phrases: %o", async (phrases, title, words) => {
   const { sheet } = await ask(phone, phrases);
@@ -100,35 +100,15 @@ test.each([
   expectNoHorizontalOverflow(sheet.element());
   expectTargets(sheet.element());
   expectReadable(sheet.element());
-  await sheet.getByRole("button", { name: "Yes, add them to my account" }).click();
+  await sheet.getByRole("button", { name: "Yes, they are mine" }).click();
   await sheet.getByRole("button", { name: "No, they are not mine" }).click();
   expect(answers).toEqual(["yes", "no"]);
-});
-
-test.each([["hello"], []].map((phrases) => [phrases] as const))(
-  "before a yes it says that a removal goes into the account too: %o",
-  async (phrases) => {
-    const { sheet } = await ask(phone, phrases, false, { isAnythingRemoved: true });
-    expect(sheet.element().textContent).toContain(
-      "If you say yes, what was removed here is removed from your account too. A yes cannot be undone.",
-    );
-  },
-);
-
-test.each([
-  ["with a name it says that a yes brings it along", true],
-  ["without one it does not", false],
-])("%s", async (_, hasNameToo) => {
-  const { sheet } = await ask(phone, ["hello"], false, { hasNameToo });
-  const words =
-    "If you say yes, the app also uses the name, the country or the work that was entered on this phone.";
-  expect(sheet.element().textContent.includes(words)).toBe(hasNameToo);
 });
 
 test("only a name is asked about in words of its own", async () => {
   const { sheet } = await ask(phone, [], false, { isOnlyAboutThem: true });
   expect(sheet.element().textContent).toContain(
-    "Somebody has entered a name, a country or their work on this phone, or has talked at the drinks stall. If it was you, the app goes on using it here. It is not sent to your account.If you say no, you start without it, and the app shows it to nobody.",
+    "Somebody has entered a name, a country or their work on this phone, or has talked at the drinks stall. If it was you, the app goes on using it here. It is not sent to your account.If you say no, it stays on this phone, but the app shows it to nobody. You can enter your own.",
   );
 });
 

@@ -9,6 +9,7 @@ import { mapStorage } from "./map-storage.ts";
 const never = () => new Promise<never>(() => {});
 const question = {
   found: { opened: 1, saved: 0, phrases: ["hello"] },
+  account: "ann@example.com",
   yes: async () => {},
   no: async () => {},
 };

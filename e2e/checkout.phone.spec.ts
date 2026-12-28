@@ -54,8 +54,8 @@ test("on a phone a locked Topic leads to the Paywall, and buying the Thailand Pa
   await expect(question.getByText("“Hello!”")).toBeVisible();
   const openLocked = { name: `Open: ${locked.meaning}` };
   await expect(page.getByRole("link", { ...openLocked, includeHidden: true })).toBeAttached();
-  await question.getByRole("button", { name: "Yes, add it to my account" }).click();
-  await page.getByRole("button", { name: "Go on" }).click();
+  await question.getByRole("button", { name: "Yes, it is mine" }).click();
+  await page.getByRole("button", { name: "Put it into my account" }).click();
 
   await expect(page.getByRole("heading", { level: 1, name: "Paying and shopping" })).toBeVisible();
   await expect(page.getByRole("link", openLocked)).toBeAttached();

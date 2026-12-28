@@ -23,8 +23,14 @@ export interface QuestionSheetProps extends Pick<BottomSheetContentProps, "final
   readonly children: ReactNode;
 }
 
-/** The answers look the same, so that none is suggested. */
+/** The calm look of an answer that loses nothing. */
 export const answerClassName = cn(actionClassName, "bg-secondary text-secondary-foreground");
+
+/** An answer that leads to a change, as clear as the calm one beside it but not like it. */
+export const otherAnswerClassName = cn(actionClassName, "border-2 border-primary text-foreground");
+
+/** The tap that carries it out. */
+export const mainAnswerClassName = cn(actionClassName, "bg-primary text-primary-foreground");
 
 /** The hint of an account stays on one line, and only one that is longer than the line breaks. */
 export const hintClassName = "inline-block max-w-full wrap-anywhere";

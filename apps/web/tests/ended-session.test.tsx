@@ -27,7 +27,9 @@ const dbName = "streetthai-ended-session-test";
 const phone: PageSize = [390, 844];
 const ends: (() => Promise<void>)[] = [];
 const question = page.getByRole("dialog", { name: "Is this your account?" });
-const goodbye = page.getByRole("dialog", { name: "You are signed out" });
+const goodbye = page.getByRole("dialog", {
+  name: /^You are signed out$|^Your progress is still on this (?:phone|device)$/,
+});
 const button = (name: string) => page.getByRole("button", { name, exact: true });
 
 beforeEach(() => clearTestDatabases(dbName));
@@ -153,7 +155,7 @@ test.each([
   async (_, size, device) => {
     const { calls } = await open(size, undefined, account);
     expect(question.element().textContent).toContain(
-      `${account} is signed out on this ${device}, for example because it had no contact with our server for 90 days. Nothing was deleted on this ${device}. The phrases of this account are only hidden.If it is your account, sign in to it, and they come back. If you say no, they stay hidden here for their owner.`,
+      `${account} is signed out on this ${device}, for example because it had no contact with our server for 90 days. Nothing was deleted on this ${device}. The phrases of this account are only hidden.If it is your account, sign in to it, and they come back. If you say no, they stay hidden here for their owner. You can still sign in later in Settings.`,
     );
     await expect.element(button("Close")).not.toBeInTheDocument();
     await expect.element(button("Go on without signing in")).not.toBeInTheDocument();
@@ -179,7 +181,7 @@ test("whoever signs in and is not the owner hears that the hidden phrases are in
   const other = page.getByRole("dialog", { name: "The hidden phrases did not come back" });
   await expect.element(other).toBeVisible();
   expect(other.element().textContent).toContain(
-    `the phrases that are hidden here belong to another account, ${account}. If you have used another email address before, sign out and sign in with that one. If that account was deleted, its phrases do not come back.`,
+    `You are signed in as ${learner.email}, but the phrases that are hidden here belong to another account, ${account}. If that account is yours too, sign out in Settings and sign in with that address. If it was deleted, its phrases do not come back.`,
   );
   await button("Go on").click();
   await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
@@ -194,9 +196,9 @@ test.each([
   [
     "some",
     [1280, 800],
-    "The app could not make sure that everything is in your account. So it keeps your progress on this device, hidden. Sign in here again when you have a signal, and the app sends the rest.",
+    "You are signed out, but the app could not make sure that everything is in your account. So it keeps your progress here and shows it to nobody. Sign in on this device again when you have a signal, and the app sends the rest. If you delete the data of this website before that, the rest is lost.",
   ],
-  ["some", [320, 640], "So it keeps your progress on this phone, hidden."],
+  ["some", [320, 640], "So it keeps your progress here and shows it to nobody."],
 ] as const)("after a sign-out with %s sent it says so once", async (sent, size, words) => {
   const { calls } = await open(size, undefined, undefined, sent);
   expect(goodbye.element().textContent).toContain(words);

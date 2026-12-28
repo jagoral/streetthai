@@ -27,6 +27,7 @@ async function openSettings([width, height]: PageSize, counts: readonly (readonl
   const say = (what: string) => async () => void calls.push(what);
   const all: readonly UnclaimedQuestion[] = counts.map(([opened = 0, saved = 0]) => ({
     found: { opened, saved, phrases: ids.slice(0, Math.max(opened, saved)) },
+    account: "ann@example.com",
     yes: say("yes"),
     no: say("no"),
   }));
@@ -89,8 +90,9 @@ test.each([
 test("a yes there adds the phrases and loads the app anew", async () => {
   const calls = await openSettings(phone, [[12, 3]]);
   await rows.click();
-  await page.getByRole("button", { name: "Yes, add them to my account" }).click();
-  await page.getByRole("button", { name: "Go on" }).click();
+  await page.getByRole("button", { name: "Yes, they are mine" }).click();
+  expect(calls, "nothing before the second tap").toEqual([]);
+  await page.getByRole("button", { name: "Put them into my account" }).click();
   expect(calls).toEqual(["yes", "load anew"]);
 });
 
@@ -119,6 +121,7 @@ test("each progress has its row, and without any there is none", async () => {
 
 const nameAlone: UnclaimedQuestion = {
   found: { opened: 0, saved: 0, phrases: [], isOnlyAboutThem: true },
+  account: "ann@example.com",
   yes: async () => {},
   no: async () => {},
 };

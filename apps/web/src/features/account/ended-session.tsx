@@ -75,10 +75,12 @@ export function EndedSession({ left, ...signIn }: EndedSessionProps) {
         title="The hidden phrases did not come back"
         text={
           <>
-            {"You are signed in, but the phrases that are hidden here belong to another account, "}
+            {"You are signed in as "}
+            <span className={hintClassName}>{session.email},</span>
+            {" but the phrases that are hidden here belong to another account, "}
             <strong className={cn(hintClassName, "font-medium text-foreground")}>{wanted}.</strong>
             {
-              " If you have used another email address before, sign out and sign in with that one. If that account was deleted, its phrases do not come back."
+              " If that account is yours too, sign out in Settings and sign in with that address. If it was deleted, its phrases do not come back."
             }
           </>
         }
@@ -88,7 +90,9 @@ export function EndedSession({ left, ...signIn }: EndedSessionProps) {
   if (session === null && signedOut !== undefined && step === "asking")
     return (
       <Notice
-        title="You are signed out"
+        title={
+          signedOut === "all" ? "You are signed out" : `Your progress is still on this ${device}`
+        }
         text={signedOut === "all" ? allSent(device) : notAllSent(device)}
         onRead={() => {
           left.forgetSignOut();
@@ -158,7 +162,7 @@ const allSent = (device: DeviceWord) =>
   `Your phrases and your progress are in your account. The app removes them from this ${device}, and they come back when you sign in again.`;
 
 const notAllSent = (device: DeviceWord) =>
-  `The app could not make sure that everything is in your account. So it keeps your progress on this ${device}, hidden. Sign in here again when you have a signal, and the app sends the rest.`;
+  `You are signed out, but the app could not make sure that everything is in your account. So it keeps your progress here and shows it to nobody. Sign in on this ${device} again when you have a signal, and the app sends the rest. If you delete the data of this website before that, the rest is lost.`;
 
 /**
  * What happened, and then what each answer does. The server cannot tell an account that was deleted from one that was away
@@ -171,7 +175,7 @@ function Hidden({ account, device }: Record<"account", string> & Record<"device"
       {` is signed out on this ${device}, for example because it had no contact with our server for 90 days. Nothing was deleted on this ${device}. The phrases of this account are only hidden.`}
       <span className="mt-3 block">
         {
-          "If it is your account, sign in to it, and they come back. If you say no, they stay hidden here for their owner."
+          "If it is your account, sign in to it, and they come back. If you say no, they stay hidden here for their owner. You can still sign in later in Settings."
         }
       </span>
     </>

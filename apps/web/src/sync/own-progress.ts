@@ -110,6 +110,7 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
     }
     return {
       found,
+      account: asked.email,
       yes: () =>
         inAreaTurn(async () => {
           if (stillHere() === undefined) throw new RangeError("somebody else is signed in now");

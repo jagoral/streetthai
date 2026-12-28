@@ -52,6 +52,8 @@ export interface UnclaimedOptions extends Pick<AreaRecordOptions, "today" | "new
 /** "Are these phrases yours?" After each answer the app must load anew. */
 export interface UnclaimedQuestion {
   readonly found: UnclaimedProgress;
+  /** The email address of whoever is asked, and whose account gets it after a yes. */
+  readonly account: string;
   /** Takes it into the account of whoever is signed in. */
   yes(): Promise<void>;
   /** It is not theirs. They are never asked about it again, unless more is there, but Settings still offers it. */
@@ -118,6 +120,7 @@ async function questionAbout(
   return (
     found && {
       found,
+      account: session.read()?.email ?? "",
       async yes() {
         await options.openOwn();
         await options.inAreaTurn(() => take(options, prefix));
