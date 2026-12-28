@@ -24,6 +24,8 @@ export interface ConversationPage {
   readonly isGreeted: boolean;
   /** Whether Back on the page with the lines leaves, because a row opened that page. */
   readonly leavesFromLines: boolean;
+  /** Whether somebody new goes through the lines before anything else in the app. */
+  readonly isIntroduction: boolean;
   /** What the device knows about the Learner. */
   readonly choices: Choices;
   /** Keeps the open place in the address. The next line gets its own entry in the history, for Back. */
@@ -132,21 +134,26 @@ export function useConversationPage(): ConversationPage {
       conversationStore.forgetPlace();
       focusReturn.forget();
       if (isFirstTime) db.learner.start();
-      if (wayIn === "start" || wayIn === "resume")
-        history.go(-1 - (history.location.state.linesBefore ?? 0));
+      if (wayIn === "start" || wayIn === "choice" || wayIn === "resume")
+        history.go((wayIn === "choice" ? -2 : -1) - (history.location.state.linesBefore ?? 0));
       else openHome();
     });
   }
 
   const visit = useRef(key);
-  if (!isLeaving.current) visit.current = key;
+  const isIntroduction = useRef(false);
+  if (!isLeaving.current) {
+    visit.current = key;
+    isIntroduction.current = isKnown && !hasStarted;
+  }
 
   return {
     key: opensAt === undefined ? "page" : "conversation",
     visit: visit.current,
     opensAt: asked && openPlace(asked, choices),
-    isGreeted: wayIn === "start",
+    isGreeted: wayIn === "start" || wayIn === "choice",
     leavesFromLines: wayIn === "row",
+    isIntroduction: isIntroduction.current,
     choices,
     keepPlace,
     stepBack,

@@ -12,8 +12,15 @@ export function firstPhraseTitle(): string {
   return first.meaning.replace(/\.$/, "");
 }
 
-/** Presses Start on the landing page and skips the first conversation, which leads to Home. */
-export async function startAndSkip(page: Page): Promise<void> {
+/** Presses Start on the landing page, chooses the polite word on the next page, and goes on to the conversation. */
+export async function startWith(page: Page, who: "Men" | "Women"): Promise<void> {
   await page.getByRole("button", { name: "Start" }).click();
+  await page.getByRole("radio", { name: new RegExp(`^${who} usually say`) }).click();
+  await page.getByRole("button", { name: "Go on" }).click();
+}
+
+/** Does the same and skips the first conversation, which leads to Home. */
+export async function startAndSkip(page: Page, who: "Men" | "Women"): Promise<void> {
+  await startWith(page, who);
   await page.getByRole("button", { name: "Skip" }).click();
 }

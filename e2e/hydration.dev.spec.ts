@@ -5,12 +5,18 @@ import { expect, guardNetwork, test } from "./network-guard.ts";
 
 test.use({ isNew: true });
 
-/** Somebody with a word who has not pressed Start, before and after they do. */
+const choiceTitle = `Choose your polite “${firstPhraseTitle()}”`;
+
+/**
+ * Somebody with a word who has not started, on the landing page and on the page with their choice, and then on Home.
+ * The star marks a word that was just chosen, which counts before the one in the database.
+ */
 const visitors = [
-  { marks: { "streetthai.polite-word.v1": "krap" }, title: firstPhraseTitle() },
-  { marks: { "streetthai.polite-word.v1": "ka" }, title: firstPhraseTitle() },
-  { marks: { "streetthai.started.v1": "1" }, title: "StreetThai" },
-] as const;
+  { path: "/", word: "krap", title: "Speak everyday Thai" },
+  { path: "/polite-word", word: "krap", title: choiceTitle, chosen: /^Men usually say/ },
+  { path: "/polite-word", word: "ka*", title: choiceTitle, chosen: /^Women usually say/ },
+  { path: "/", word: "ka*", hasStarted: true, title: "StreetThai" },
+];
 
 // PLATFORM: vite@8 compiles the client on the first visit, which can take longer than a check waits.
 test.beforeAll(async ({ browser }) => {
@@ -48,14 +54,20 @@ test("the index route hydrates in the stored theme, signed in, without a hydrati
   await page.waitForLoadState("networkidle");
   expect(consoleProblems).toEqual([]);
 
-  for (const { marks, title } of visitors) {
-    await page.evaluate((kept) => {
-      localStorage.removeItem("streetthai.started.v1");
-      for (const [key, value] of Object.entries(kept)) localStorage.setItem(key, value);
-    }, marks);
-    await page.reload();
+  for (const { path, word, hasStarted = false, title, chosen } of visitors) {
+    await page.evaluate(
+      (kept) => {
+        localStorage.setItem("streetthai.polite-word.v1", kept.word);
+        if (kept.hasStarted) localStorage.setItem("streetthai.started.v1", "1");
+        else localStorage.removeItem("streetthai.started.v1");
+      },
+      { word, hasStarted },
+    );
+    await page.goto(path);
     await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
     await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+    if (chosen !== undefined)
+      await expect(page.getByRole("radio", { checked: true })).toHaveAccessibleName(chosen);
     await page.waitForLoadState("networkidle");
     expect(consoleProblems).toEqual([]);
   }

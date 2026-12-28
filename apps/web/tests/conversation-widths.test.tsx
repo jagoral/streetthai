@@ -57,14 +57,15 @@ test.for(cases)(
     await openConversation(place, { choices: longChoices, isWide: width >= 1024 });
     if ("key" in place && place.key === "own-name") {
       await act(() =>
-        document.querySelector<HTMLElement>('[aria-label="Next, without playing"]')?.click(),
+        document.querySelector<HTMLElement>('[aria-label="Next line, without playing"]')?.click(),
       );
     }
     const main = document.querySelector("main");
     if (main === null) throw new Error("the page has no main part");
     expectTextInside(main);
     expectTargets(main);
-    const apart = 'section [data-glide$="-letters"], h1, header, [data-slot="key-caption"]';
+    const apart =
+      'section [data-glide$="-letters"], h1, header button, [data-slot="conversation-place"], [data-slot="key-caption"]';
     expectNoOverlap([...main.querySelectorAll(apart)]);
     const { x } = ball();
     expect(x).toBeGreaterThan(0);
@@ -122,7 +123,7 @@ test.for(desktops)(
       choices: { country: "from-uk", occupation: "work-online" },
       isWide: true,
     });
-    const next = document.querySelector<HTMLElement>('[aria-label="Next, without playing"]');
+    const next = document.querySelector<HTMLElement>('[aria-label="Next line, without playing"]');
     if (place.part === "learn") await act(() => next?.click());
     expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(height);
     const line = document.querySelector('[data-slot="conversation-line"]');
@@ -155,7 +156,7 @@ test("the name field fits a narrow page with large text", async () => {
   await page.viewport(320, 640);
   await zoomText(2);
   await openConversation({ part: "learn", key: "own-name" });
-  for (const name of ["Next, without playing", "Write your name"]) {
+  for (const name of ["Next line, without playing", "Write your name"]) {
     await act(() =>
       [...document.querySelectorAll("button")]
         .find((one) => (one.ariaLabel ?? one.textContent) === name)

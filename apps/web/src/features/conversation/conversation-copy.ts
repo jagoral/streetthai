@@ -2,8 +2,10 @@ import { spokenTones } from "../../lib/spoken-tones.ts";
 import { conversationTopicTitle, type Voice } from "@streetthai/content";
 import {
   keysOf,
+  noChoices,
   type Choices,
   type EndPage,
+  type Part,
   type Place,
   type StepKey,
 } from "./conversation-places.ts";
@@ -17,11 +19,13 @@ import {
 } from "./conversation-run.ts";
 import {
   gapAt,
+  keepsOwnWord,
   spelled,
   stopsAtGap,
   type ConversationStep,
   type Speaker,
 } from "./conversation-steps.ts";
+import { conversationTitle } from "./conversation-title.ts";
 import { whyHighPoliteWord } from "../../lib/high-polite-word.ts";
 import { vowelHelp } from "../sounds/vowel-help.ts";
 
@@ -39,6 +43,8 @@ export interface Note {
 export interface LetterHelp {
   readonly letter: string;
   readonly text: string;
+  /** Another new letter of the line, small under the first one. */
+  readonly other?: Pick<LetterHelp, "letter" | "text">;
 }
 
 /** The id of the note, which describes the name field. */
@@ -71,13 +77,46 @@ export const endPageCopy: Readonly<Record<EndPage, EndPageCopy>> = {
   },
   done: {
     title: "You can introduce yourself in Thai.",
-    text: `Say hello to someone today. You will find this conversation again in the Topic “${conversationTopicTitle}”.`,
+    text: `Say hello to someone today. You will find the introduction again under Phrases, in the Topic “${conversationTopicTitle}”.`,
     buttons: [
       { leads: "away", label: "Go to Home" },
       { leads: "to-talk", label: "Talk with Bee again" },
     ],
   },
 };
+
+export interface OpenLine {
+  readonly line: number;
+  readonly lines: number;
+  /** Whether somebody new goes through the lines before anything else in the app. */
+  readonly isIntroduction: boolean;
+}
+
+/** What the header says about the open line, and the button that leaves the conversation. */
+export interface HeaderCopy {
+  /** Which line it is, such as "Introduction, 2 of 10". */
+  readonly place: string;
+  readonly wayOut: string;
+}
+
+/**
+ * The lines are the introduction whenever they are open, so that whoever looks for that word finds it again. Only
+ * somebody new skips it: whoever opens it later, or talks from memory, has an ordinary way to the first tab.
+ */
+export function headerCopy(part: Part, { line, lines, isIntroduction }: OpenLine): HeaderCopy {
+  const isIntro = isIntroduction && part === "learn";
+  const name = part === "talk" ? "Talk with Bee" : "Introduction";
+  return {
+    place: `${name}, ${line} of ${lines}`,
+    wayOut: isIntro ? "Skip introduction" : endPageCopy.done.buttons[0].label,
+  };
+}
+
+/** What the landing page says over Start about the conversation that it opens. */
+export const introductionCopy = {
+  title: conversationTitle,
+  text: `You meet your neighbour Bee and say who you are in ${keysOf("learn", noChoices).length} short lines. Then come everyday phrases. You can skip it and find it again under Phrases.`,
+} as const;
 
 /** English as the screens write it, with a curly apostrophe. */
 export function asCopy(text: string): string {
@@ -98,11 +137,10 @@ export function meaningOfStep({ key, card }: ConversationStep, choices: Choices)
   return asCopy(card.meaning);
 }
 
-/** The English while the line may sound. A recording with an example says that one. */
+/** The English while the line may sound. Where the Learner's own name stands, it tells what the recording says. */
 export function saidMeaning(step: ConversationStep, choices: Choices, isPlaying: boolean): string {
-  return isPlaying && !stopsAtGap(step.key, choices)
-    ? asCopy(step.card.meaning)
-    : meaningOfStep(step, choices);
+  if (!isPlaying || stopsAtGap(step.key, choices)) return meaningOfStep(step, choices);
+  return keepsOwnWord(step.key, choices) ? saysSam : asCopy(step.card.meaning);
 }
 
 /** The title of the open line. */
@@ -190,9 +228,10 @@ export function noteOf(
   switch (key) {
     case "hello":
       return {
-        text: "You meet your neighbour. The line and its colour show the tone of each syllable. Another tone can make another word.",
+        text: "You meet your neighbour. The colour shows the tone of each syllable. Another tone can make another word.",
       };
     case "own-name":
+      if (isPlaying && run.isOpen) return { text: saysSamNow, letter: newVowel };
       return run.isOpen
         ? {
             now: "Now say it with your own name.",
@@ -200,10 +239,8 @@ export function noteOf(
             letter: newVowel,
           }
         : {
-            text: "Sam is an example. The vowel in Sam is",
-            sound: "ɛ",
-            after: ". Listen first, then say it aloud or in your head. The microphone is off.",
-            letter: newVowel,
+            text: "Press Play, then say it aloud or in your head. The microphone is off.",
+            letter: { ...newVowel, other: vowelOfSam },
           };
     case "ask-name": {
       if (voice === "female") {
@@ -259,6 +296,7 @@ export function plainNote({ now, text, sound, after = "", letter }: Note): strin
     now,
     sound === undefined ? text : `${text} ${sound}${after}`,
     letter && `${letter.letter}: ${letter.text}`,
+    letter?.other && `${letter.other.letter} ${letter.other.text}`,
   ]
     .filter(Boolean)
     .join(" ");
@@ -298,12 +336,12 @@ function knowsName(place: Place): boolean {
 }
 
 function talkNote(
-  { isHeard, choices }: ConversationRun,
+  { isHeard, isOpen, choices }: ConversationRun,
   { key, speaker, words }: ConversationStep,
   isPlaying: boolean,
 ): Note | undefined {
   if (speaker === "neighbour") return undefined;
-  if (isPlaying && key === "own-name") return { text: "Sam is an example." };
+  if (isPlaying && key === "own-name") return { text: isOpen ? saysSamNow : "Sam is an example." };
   if (isPlaying && gapAt(key, choices) !== undefined) return saysOnly(words);
   if (isHeard) return { text: "Say it once more, or go on." };
   if (key === "own-name")
@@ -317,6 +355,13 @@ const newVowel: LetterHelp = {
   letter: "ʉ",
   text: `This letter is a vowel. ${vowelHelp["ʉ"]}`,
 };
+/** The recording has only the example, also when the line shows the name that the Learner wrote. */
+const saysSam = "The recording says “Sam”.";
+const saysSamNow = `${saysSam} Say your own name.`;
+
+/** The vowel of the example, which leaves the line with it. */
+const vowelOfSam = { letter: "ɛ", text: "in Sam: say “e” as in “bed”." } as const;
+
 /** What a recording says that stops before the word of the Learner. */
 function saysOnly(words: ConversationStep["words"]): Note {
   const said = words.slice(

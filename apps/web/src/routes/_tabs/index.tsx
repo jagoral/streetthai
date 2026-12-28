@@ -1,4 +1,3 @@
-import type { Voice } from "@streetthai/content";
 import { createFileRoute, useHydrated, useRouter } from "@tanstack/react-router";
 import { Suspense, lazy, useEffect, useRef, useState, type Ref } from "react";
 import { soundAddress } from "../../audio/kept-clips.ts";
@@ -6,7 +5,8 @@ import { useAccess } from "../../billing/access-store.ts";
 import { useAwaitsPaidAccess } from "../../billing/last-access.ts";
 import { addressOf, openPlace } from "../../features/conversation/conversation-address.ts";
 import { goOnLabel, startAgainLabel } from "../../features/conversation/conversation-labels.ts";
-import { otherVoice, type Place } from "../../features/conversation/conversation-places.ts";
+import type { Place } from "../../features/conversation/conversation-places.ts";
+import { useOpenConversation } from "../../features/conversation/use-open-conversation.ts";
 import { loadHomeContent } from "../../features/home/home-content.ts";
 import { HomeScreen } from "../../features/home/home-screen.tsx";
 import { HomeStage } from "../../features/home/home-stage.tsx";
@@ -39,12 +39,13 @@ export const Route = createFileRoute("/_tabs/")({
 });
 
 /**
- * Home, or the landing page for somebody who has not pressed Start. The HTML holds both, because only the
+ * Home, or the landing page for somebody who has not started. The HTML holds both, because only the
  * browser knows who opens it (`LandingMarks`). Once the app runs, only the right one is left.
  */
 function FirstPage() {
-  const { audio, db, conversationStore, focusReturn } = Route.useRouteContext();
+  const { db, conversationStore, focusReturn } = Route.useRouteContext();
   const router = useRouter();
+  const openConversation = useOpenConversation();
   const opener = useOpener(focusReturn, "landing-start");
   const { landing } = Route.useLoaderData();
   const hydrated = useHydrated();
@@ -59,9 +60,11 @@ function FirstPage() {
     document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true });
   }, [isHome]);
 
-  const leadsOn = hydrated && !isHome && landing.hasConversation;
+  const leadsOn = hydrated && !isHome;
   useEffect(() => {
-    if (leadsOn) void router.preloadRoute({ to: "/hello" });
+    if (!leadsOn) return;
+    void router.preloadRoute({ to: "/polite-word" });
+    void router.preloadRoute({ to: "/hello" });
   }, [leadsOn, router]);
 
   function startHere(): void {
@@ -69,31 +72,27 @@ function FirstPage() {
     db.learner.start();
   }
 
-  /** The neighbour's clip starts without sound inside the tap. Without a network Start opens Home. */
-  async function openConversation({ phrase }: LandingContent): Promise<void> {
+  /** Whoever has a polite word goes to the conversation, and everybody else chooses one first. */
+  async function start({ phrase, hasConversation }: LandingContent): Promise<void> {
     const { voice } = db.learner.read();
-    const url = voice && phrase.lines[otherVoice(voice)].clip?.url;
-    if (url !== undefined) audio.prepare(url);
-    const matches = await router.preloadRoute({ to: "/hello" });
-    if (matches === undefined || matches.some(({ status }) => status === "error")) {
-      audio.stop();
-      startHere();
-      return;
+    if (voice === undefined) {
+      const matches = await router.preloadRoute({ to: "/polite-word" });
+      if (isMissing(matches)) return startHere();
+      focusReturn.opened("landing-start");
+      return router.navigate({ to: "/polite-word", state: { fromLanding: true } });
     }
-    lead("start", "");
+    const isOpen =
+      hasConversation &&
+      (await openConversation({ phrase, voice, way: "start", opener: "landing-start" }));
+    if (!isOpen) startHere();
   }
 
   /** Back to the line that was left, in silence. The page is there without a network too, or Home opens. */
   async function resumeConversation(place: Place): Promise<void> {
-    const matches = await router.preloadRoute({ to: "/hello" });
-    if (matches === undefined || matches.some(({ status }) => status === "error")) startHere();
-    else lead("resume", addressOf(place));
-  }
-
-  function lead(way: "start" | "resume", hash: string): void {
-    conversationStore.noteWayIn(way);
+    if (isMissing(await router.preloadRoute({ to: "/hello" }))) return startHere();
+    conversationStore.noteWayIn("resume");
     focusReturn.opened("landing-start");
-    void router.navigate({ to: "/hello", hash, hashScrollIntoView: false });
+    return router.navigate({ to: "/hello", hash: addressOf(place), hashScrollIntoView: false });
   }
 
   return (
@@ -105,73 +104,68 @@ function FirstPage() {
         </div>
       )}
       {landing !== undefined && (!hydrated || !isHome) && (
-        <LandingStates
+        <Landing
           key="landing"
           content={landing}
           startRef={opener.ref}
           onResume={landing.hasConversation ? resumeConversation : undefined}
-          onStart={() => {
-            if (landing.hasConversation) void openConversation(landing);
-            else startHere();
-          }}
+          onStart={() => void start(landing)}
         />
       )}
     </>
   );
 }
 
-interface LandingStatesProps {
+interface LandingProps {
   content: LandingContent;
   startRef: Ref<HTMLButtonElement>;
   onStart: () => void;
   onResume: ((place: Place) => Promise<void>) | undefined;
 }
 
-/** The three states that the HTML holds. The one that was painted goes on as the live page. */
-function LandingStates({ content, startRef, onStart, onResume }: LandingStatesProps) {
-  const { audio, db, clock, conversationStore } = Route.useRouteContext();
+/** The landing page. Only the browser knows whether somebody has left a conversation, so its button changes then. */
+function Landing({ content, startRef, onStart, onResume }: LandingProps) {
+  const { db, conversationStore } = Route.useRouteContext();
   const hydrated = useHydrated();
   const choices = conversationStore.read();
   const kept = hydrated && onResume !== undefined ? conversationStore.readPlace() : undefined;
   const left = kept && openPlace(kept, choices);
   const practice = left?.part === "learn" ? undefined : conversationStore.readPractice();
-  const { voice, isKnown } = useLearner(db);
-  const [painted] = useState(() => db.learner.read().voice);
+  const { isKnown } = useLearner(db);
 
   useEffect(() => {
     const { dataset } = document.documentElement;
     if (isKnown && dataset["landing"] === "wait") dataset["landing"] = "";
   }, [isKnown]);
 
-  return states
-    .filter((state) => !hydrated || state === painted)
-    .map((state) => (
-      <div key={state ?? "none"} data-first={state ?? "none"} className="contents">
-        <LandingPage
-          content={content}
-          voice={hydrated ? voice : state}
-          audio={audio}
-          clock={clock}
-          onChoose={db.learner.chooseFirst}
-          onStart={onStart}
-          resume={
-            left &&
-            onResume && {
-              label: goOnLabel(left, choices),
-              startAgain: startAgainLabel(left, choices, practice),
-              onResume: () => void onResume(left),
-              onStartAgain: practice === undefined ? onStart : () => void onResume(practice),
-            }
+  return (
+    <div data-first="landing" className="contents">
+      <LandingPage
+        content={content}
+        onStart={onStart}
+        resume={
+          left &&
+          onResume && {
+            label: goOnLabel(left, choices),
+            startAgain: startAgainLabel(left, choices, practice),
+            onResume: () => void onResume(left),
+            onStartAgain: practice === undefined ? onStart : () => void onResume(practice),
           }
-          startRef={startRef}
-          isLive={hydrated}
-          takeEarly={takeEarlyPress}
-        />
-      </div>
-    ));
+        }
+        startRef={startRef}
+        isLive={hydrated}
+        takeEarly={takeEarlyPress}
+      />
+    </div>
+  );
 }
 
-const states: readonly (Voice | undefined)[] = [undefined, "male", "female"];
+type Preloaded = Awaited<ReturnType<ReturnType<typeof useRouter>["preloadRoute"]>>;
+
+/** Whether a page did not load, as without a network. */
+function isMissing(matches: Preloaded): boolean {
+  return matches === undefined || matches.some(({ status }) => status === "error");
+}
 
 /**
  * Only a day after the first one needs it, so it is not in the code that Home starts with. Where it does not

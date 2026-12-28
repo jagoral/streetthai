@@ -16,6 +16,7 @@ import {
   expectNoHorizontalOverflow,
   expectReadable,
   expectTargets,
+  pressButton,
   settle,
 } from "./screen-checks.ts";
 import {
@@ -58,6 +59,7 @@ test("a word plays in place and says its set, and a second tap stops it", async 
   await expect.element(page.getByRole("status")).toHaveTextContent("2 words, 1 set, 1 topic");
   await expect.element(page.getByRole("link", { name: "Colours, 10 words" })).toBeVisible();
   await coconut.click();
+  await expect.element(field(), { message: "the keyboard of a phone goes away" }).not.toHaveFocus();
   expect(audio.started).toEqual([clipOf("word-coconut")]);
   await expect.element(coconut).toHaveAttribute("aria-current", "true");
   await coconut.click();
@@ -104,28 +106,60 @@ test("nothing found says so, and Clear and Escape bring the list back", async ()
 });
 
 test.each([390, 1280])(
-  "at %i px a dish opens from the search, and Back leads to what was looked for",
+  "at %i px a dish, the menu and a taste each lead to Food, and Back leads to what was looked for",
   async (width) => {
     await page.viewport(width, 844);
     const app = await open({ content: withDishes });
     await field().fill("khao soi");
     const dish = page.getByRole("link", { name: /^Khao soi, Northern coconut curry soup/ });
-    await dish.click();
+    await pressButton(dish);
     await expect.poll(app.address).toBe("/food/khao-soi?list=words");
-    await page.getByRole("link", { name: "Back to Words", exact: true }).click();
+    await pressButton(page.getByRole("link", { name: "Back to Words", exact: true }));
     await expect.element(field()).toHaveValue("khao soi");
     await expect.element(dish).toHaveFocus();
+
+    const all = page.getByRole("link", { name: `All dishes, ${frozenDishes.length} in Food` });
+    await field().fill("coconut");
+    await expect.element(page.getByText("1 word", { exact: true })).toBeInTheDocument();
+    await expect.element(all).not.toBeInTheDocument();
+    await field().fill("menu");
+    await expect.element(all).toBeVisible();
+    expect(headings()[0]).toBe("Dishes");
+    await expect.element(page.getByText("all dishes in Food", { exact: true })).toBeInTheDocument();
+    await pressButton(all);
+    await expect.poll(app.address).toBe("/food");
+    await expect.element(all).not.toBeInTheDocument();
+    app.router.history.back();
+    await expect.element(all).toHaveFocus();
+
+    await field().fill("not spicy");
+    const row = page.getByRole("link", { name: /^Not spicy, \d+ dishes in Food$/ });
+    await expect.element(row).toBeVisible();
+    expect(headings()[0]).toBe("Dishes");
+    const warning = page.getByText(notEverything, { exact: true });
+    expect(boxOf(warning.element()).bottom).toBeLessThanOrEqual(boxOf(row.element()).top);
+    await expect.element(page.getByText(/^Dishes are found by name/)).not.toBeInTheDocument();
+    await pressButton(row);
+    await expect.poll(app.address).toBe("/food");
+    await expect
+      .element(page.getByRole("button", { name: "Not spicy" }))
+      .toHaveAttribute("aria-pressed", "true");
+    await expect
+      .element(page.getByRole("heading", { level: 2, name: /^Not spicy: \d+ dishes$/ }))
+      .toBeVisible();
   },
 );
 
 test.each([
   ["over locked words", {}, ["How to order", "Words"]],
   ["under words that are open", withPass, ["Words", "How to order"]],
-])("dishes stand %s", async (_where, setup, order) => {
+])("dishes stand %s, with the warning once", async (_where, setup, order) => {
   const dishes = frozenDishes.slice(0, 1).map((dish) => ({ ...dish, name: "Coconut" }));
   await open({ ...setup, content: withLists(withDishes, { wordSets: manyWholeSets, dishes }) });
   await field().fill("coconut");
   await expect.poll(headings).toEqual(order);
+  await expect.element(ofFoods()).toBeVisible();
+  expect(page.getByText(notEverything).elements()).toHaveLength(1);
 });
 
 test("a food finds its word, and no dish that has it in its description", async () => {
@@ -183,56 +217,6 @@ test("on a small phone with large text the line about allergies stands in full o
   expectNoHorizontalOverflow(main);
 });
 
-test.each([390, 1280])(
-  "at %i px a search for the menu leads to all dishes in Food, and coconut does not",
-  async (width) => {
-    await page.viewport(width, 844);
-    const app = await open({ ...withPass, content: withDishes });
-    const all = page.getByRole("link", { name: `All dishes, ${frozenDishes.length} in Food` });
-    await field().fill("coconut");
-    await expect.element(page.getByText("1 word", { exact: true })).toBeInTheDocument();
-    await expect.element(all).not.toBeInTheDocument();
-    await field().fill("menu");
-    await expect.element(all).toBeVisible();
-    expect(headings()[0]).toBe("Dishes");
-    await expect.element(page.getByText("all dishes in Food", { exact: true })).toBeInTheDocument();
-    await all.click();
-    await expect.poll(app.address).toBe("/food");
-  },
-);
-
-test.each([390, 1280])(
-  "at %i px a taste leads to Food with that choice made, under the warning",
-  async (width) => {
-    await page.viewport(width, 844);
-    const app = await open({ ...withPass, content: withDishes });
-    await field().fill("not spicy");
-    const row = page.getByRole("link", { name: /^Not spicy, \d+ dishes in Food$/ });
-    await expect.element(row).toBeVisible();
-    expect(headings()[0]).toBe("Dishes");
-    const warning = page.getByText(notEverything, { exact: true });
-    expect(boxOf(warning.element()).bottom).toBeLessThanOrEqual(boxOf(row.element()).top);
-    await expect.element(page.getByText(/^Dishes are found by name/)).not.toBeInTheDocument();
-    await row.click();
-    await expect.poll(app.address).toBe("/food");
-    await expect
-      .element(page.getByRole("button", { name: "Not spicy" }))
-      .toHaveAttribute("aria-pressed", "true");
-    await expect
-      .element(page.getByRole("heading", { level: 2, name: /^Not spicy: \d+ dishes$/ }))
-      .toBeVisible();
-  },
-);
-
-test("a food that finds a dish has the warning once, over the dish", async () => {
-  const dishes = frozenDishes.slice(0, 1).map((dish) => ({ ...dish, name: "Coconut" }));
-  await open({ ...withPass, content: withLists(withDishes, { wordSets: manyWholeSets, dishes }) });
-  await field().fill("coconut");
-  await expect.poll(headings).toEqual(["Words", "How to order"]);
-  await expect.element(ofFoods()).toBeVisible();
-  expect(page.getByText(notEverything).elements()).toHaveLength(1);
-});
-
 test("while the access is unknown a paid phrase that was found has no arrow", async () => {
   const { topics } = frozenCatalog;
   const phrases = frozenCatalog.phrases.map((phrase) => ({ ...phrase, access: "pass" as const }));
@@ -278,14 +262,23 @@ test("for “no” the phrase that says it stands over the words, also when they
 test("what was looked for is still there on the way back from a set, and gone after Phrases", async () => {
   const app = await open(withPass);
   await field().fill("col");
-  await page.getByRole("link", { name: "Colours, 10 words" }).click();
+  await pressButton(page.getByRole("link", { name: "Colours, 10 words" }));
   await expect.element(page.getByRole("heading", { level: 1, name: "Colours" })).toBeVisible();
-  await page.getByRole("link", { name: "Back to Words" }).click();
+  await pressButton(page.getByRole("link", { name: "Back to Words" }));
   await expect.element(field()).toHaveValue("col");
   await expect.element(page.getByRole("link", { name: "Colours, 10 words" })).toHaveFocus();
-  await page.getByRole("link", { name: "Back to Phrases" }).click();
+  const title = page.getByRole("heading", { level: 1, name: "Words", exact: true });
+  const words = page.getByRole("link", { name: /^Words/ });
+  await pressButton(page.getByRole("link", { name: "Back to Phrases" }));
   await expect.poll(app.address).toBe("/phrases");
-  await page.getByRole("link", { name: /^Words/ }).click();
+  await pressButton(words);
+  await expect.element(title).toBeVisible();
+  await expect.element(field()).toHaveValue("");
+  await field().fill("col");
+  app.router.history.back();
+  await expect.poll(app.address, { message: "with the browser's own Back" }).toBe("/phrases");
+  await pressButton(words);
+  await expect.element(title).toBeVisible();
   await expect.element(field()).toHaveValue("");
 });
 
@@ -322,23 +315,19 @@ test("letters typed before the app has started stay in the field", async () => {
   expect(input.value).toBe("coc");
 });
 
-test("the browser's own Back to Phrases empties the field too", async () => {
-  const app = await mountApp("/phrases", withPass);
-  await page.getByRole("link", { name: /^Words/ }).click();
-  await field().fill("col");
-  app.router.history.back();
-  await expect.poll(app.address).toBe("/phrases");
-  await page.getByRole("link", { name: /^Words/ }).click();
-  await expect.element(field()).toHaveValue("");
-});
-
-test("the line for a screen reader is there before the first letter", async () => {
+test("a screen reader hears what was found, and it stands in its order", async () => {
   await open(withPass);
   const line = document.querySelector('[role="status"]');
   expect(line?.textContent).toBe("");
   await field().fill("co");
   await expect.poll(() => line?.textContent).toBe("2 words, 1 set, 1 topic");
   expect(line?.isConnected).toBe(true);
+  await field().fill("fruits");
+  await expect.poll(() => line?.textContent).toBe("1 word, 1 set, 1 topic");
+  expect(headings(), "a name stands over an explanation").toEqual(["Topics", "Sets", "Words"]);
+  await field().fill("mango");
+  await expect.poll(() => line?.textContent).toBe("2 words, 1 phrase");
+  expect(headings()).toEqual(["Words", "Phrases"]);
 });
 
 test("on the way back the Thai is there at once and the page has not moved", async () => {
@@ -347,7 +336,7 @@ test("on the way back the Thai is there at once and the page has not moved", asy
   await expect.element(page.getByRole("button", { name: /^orange \(colour\)/ })).toBeVisible();
   const row = page.getByRole("link", { name: "Colours, 10 words" });
   const before = boxOf(row.element());
-  await row.click();
+  await pressButton(row);
   await expect.element(page.getByRole("heading", { level: 1, name: "Colours" })).toBeVisible();
   const waiting: number[] = [];
   const watch = new MutationObserver(() =>
@@ -374,99 +363,77 @@ test("only Thai that came late fades in, not a row that comes back with a letter
   expect(fadesIn(orange.element())).toBe(false);
 });
 
-test("Back from a locked word gives the focus to it", async () => {
-  const app = await open({ content: manySetsCatalog });
-  await field().fill("coco");
-  const coconut = page.getByRole("link", { name: "coconut, Fruit, locked" });
-  await coconut.click();
-  await expect.poll(app.address).toBe("/plans?set=fruits");
-  app.router.history.back();
-  await expect.element(coconut).toHaveFocus();
-});
-
-test("a tap on a found word puts the keyboard of a phone away", async () => {
-  const { audio } = await open(withPass);
-  await field().fill("mango");
-  await page.getByRole("button", { name: /^mango,/ }).click();
-  await expect.element(field()).not.toHaveFocus();
-  expect(audio.started).toHaveLength(1);
-});
-
 const twoOfUs = "There are two of us, Greetings and small talk";
 
-test("a phrase is found, opens large, and Back leads to what was looked for", async () => {
-  const app = await open({ content: manySetsCatalog });
+test("a phrase is found, opens large, moves no place, and Back and Done lead to what was looked for", async () => {
+  const local = new Map([[placesKey, JSON.stringify({ opened: [], recent: [] })]]);
+  const app = await open({ content: manySetsCatalog, local });
+  const found = page.getByRole("link", { name: twoOfUs });
   await field().fill("two of");
   await expect.element(page.getByRole("status")).toHaveTextContent("1 phrase");
   expect(headings()).toEqual(["Phrases"]);
-  await page.getByRole("link", { name: twoOfUs }).click();
-  await expect.element(page.getByRole("button", { name: "Play your line" })).toBeVisible();
-  expect(app.address()).toBe("/phrases/table-for-two?list=words");
-  await expect.element(page.getByRole("link", { name: /^Next/ })).not.toBeInTheDocument();
-  await page.getByRole("link", { name: "Back to Words" }).click();
-  await expect.element(field()).toHaveValue("two of");
-  await expect.element(page.getByRole("link", { name: twoOfUs })).toHaveFocus();
-});
-
-test("Done leads back to what was looked for too", async () => {
-  const app = await open({ content: manySetsCatalog });
-  await field().fill("two of");
-  await page.getByRole("link", { name: twoOfUs }).click();
-  await page.getByRole("link", { name: /^Done/ }).click();
-  await expect.element(page.getByRole("link", { name: twoOfUs })).toHaveFocus();
-  expect(app.address()).toBe("/phrases/words");
-});
-
-test("a phrase that was found does not move the Learner's place", async () => {
-  const local = new Map([[placesKey, JSON.stringify({ opened: [], recent: [] })]]);
-  await open({ content: manySetsCatalog, local });
-  await field().fill("two of");
-  await page.getByRole("link", { name: twoOfUs }).click();
+  await found.click();
   await expect.element(page.getByRole("button", { name: "Play your line" })).toBeVisible();
   expect(local.get(placesKey)).not.toContain("table-for-two");
+  expect(app.address()).toBe("/phrases/table-for-two?list=words");
+  await expect.element(page.getByRole("link", { name: /^Next/ })).not.toBeInTheDocument();
+  await pressButton(page.getByRole("link", { name: "Back to Words" }));
+  await expect.element(field()).toHaveValue("two of");
+  await expect.element(found).toHaveFocus();
+  await pressButton(found);
+  await page.getByRole("link", { name: /^Done/ }).click();
+  await expect.element(found).toHaveFocus();
+  await expect.element(field()).toHaveValue("two of");
+  expect(app.address()).toBe("/phrases/words");
 });
 
 test.each([
   [390, "/phrases"],
   [1280, "/phrases"],
   [390, "/phrases/words"],
-])("at %i px a Thai word in Latin letters finds its phrase in %s", async (width, path) => {
-  await page.viewport(width, 844);
-  const app = await mountApp(path, { content: wholeLibrary });
-  await field().fill("sawatdee krap");
-  await expect.element(page.getByRole("status")).toHaveTextContent("1 phrase");
-  expect(headings().slice(0, 1)).toEqual(["Phrases"]);
-  expect(document.body.textContent).not.toMatch(/sawatdee/i);
-  await page.getByRole("link", { name: /^Hello!, / }).click();
-  await expect.poll(app.address).toMatch(/^\/phrases\/hello/);
-});
-
-test.each([
-  [390, "/phrases"],
-  [1280, "/phrases"],
 ])(
-  "at %i px “tones” leads to How to read the sounds, and Back to the search",
+  "at %i px “tones” in %s leads to How to read the sounds and back, and a Thai word in Latin letters to its phrase",
   async (width, path) => {
     await page.viewport(width, 844);
     const app = await mountApp(path, { content: wholeLibrary });
     await field().fill("tones");
     const sounds = page.getByRole("link", { name: "How to read the sounds, 1 min" });
-    await sounds.click();
+    await pressButton(sounds);
     await expect.poll(app.address).toBe("/sounds");
+    await expect.element(sounds).not.toBeInTheDocument();
     app.router.history.back();
     await expect.element(field()).toHaveValue("tones");
     await expect.element(sounds).toHaveFocus();
+
+    await field().fill("sawatdee krap");
+    await expect.element(page.getByRole("status")).toHaveTextContent("1 phrase");
+    expect(headings().slice(0, 1)).toEqual(["Phrases"]);
+    expect(document.body.textContent).not.toMatch(/sawatdee/i);
+    await pressButton(page.getByRole("link", { name: /^Hello!, / }));
+    await expect.poll(app.address).toMatch(/^\/phrases\/hello/);
   },
 );
 
-test("a locked phrase says so, opens the Thailand Pass page, and Back gives the focus to it", async () => {
+test("a locked phrase or word opens the Thailand Pass page, and Back and Close give the focus to it", async () => {
   const app = await open({ content: manySetsCatalog });
   await field().fill("mango best");
   const mango = page.getByRole("link", { name: /^I like mango best, .*, locked$/ });
-  await mango.click();
+  await pressButton(mango);
   await expect.poll(app.address).toBe("/plans?phrase=like-mango-best&list=words");
+  await expect.element(mango).not.toBeInTheDocument();
   app.router.history.back();
   await expect.element(mango).toHaveFocus();
+  await pressButton(mango);
+  await page.getByRole("button", { name: "Close" }).click();
+  await expect.element(mango).toHaveFocus();
+  expect(app.address()).toBe("/phrases/words");
+  await field().fill("coco");
+  const coconut = page.getByRole("link", { name: "coconut, Fruit, locked" });
+  await pressButton(coconut);
+  await expect.poll(app.address).toBe("/plans?set=fruits");
+  await expect.element(coconut).not.toBeInTheDocument();
+  app.router.history.back();
+  await expect.element(coconut).toHaveFocus();
 });
 
 test("on a desktop the found row takes the focus back, also when the open set was found too", async () => {
@@ -495,7 +462,7 @@ test("on a desktop the open set steps back while it is not a result, and is clea
   await expect.poll(stageOpacity).toBe(1);
   await field().fill("colours");
   await expect.poll(stageOpacity).toBe(0.5);
-  await page.getByRole("link", { name: /^Colours, 10 words/ }).click();
+  await pressButton(page.getByRole("link", { name: /^Colours, 10 words/ }));
   await expect.element(page.getByRole("heading", { name: "Colours" }).first()).toBeVisible();
   await expect.poll(stageOpacity).toBe(1);
   await field().fill("mango");
@@ -504,19 +471,9 @@ test("on a desktop the open set steps back while it is not a result, and is clea
   await expect.poll(stageOpacity).toBe(1);
 });
 
-test("on a phone, Close of the Thailand Pass page leads back to the locked phrase", async () => {
-  const app = await open({ content: manySetsCatalog });
-  await field().fill("mango best");
-  const mango = page.getByRole("link", { name: /^I like mango best, .*, locked$/ });
-  await mango.click();
-  await page.getByRole("button", { name: "Close" }).click();
-  await expect.element(mango).toHaveFocus();
-  expect(app.address()).toBe("/phrases/words");
-});
-
 test("the address of a found phrase leads back to Words after a reload", async () => {
   await mountApp("/phrases/table-for-two?list=words", { content: manySetsCatalog });
-  await page.getByRole("link", { name: "Back to Words" }).click();
+  await pressButton(page.getByRole("link", { name: "Back to Words" }));
   await expect.element(field()).toHaveValue("");
 });
 
@@ -537,13 +494,6 @@ test("an open phrase stands over locked words, and one line says what the lock m
   expect(headings()).toEqual(["Phrases", "Words"]);
 });
 
-test("a set with the text in its name stands over a word that has it only in its explanation", async () => {
-  await open(withPass);
-  await field().fill("fruits");
-  await expect.element(page.getByRole("status")).toHaveTextContent("1 word, 1 set, 1 topic");
-  expect(headings()).toEqual(["Topics", "Sets", "Words"]);
-});
-
 test.each([
   [390, "/phrases"],
   [1280, "/phrases"],
@@ -559,41 +509,33 @@ test.each([
     await expect.element(topic).toBeVisible();
     expect(headings()[0]).toBe("Topics");
     await expect.element(page.getByText(/^Topics.* with a lock need/)).toBeVisible();
-    await topic.click();
+    await pressButton(topic);
     await expect.poll(app.address).toBe("/topics/fruit");
+    await expect.element(topic).not.toBeInTheDocument();
     app.router.history.back();
     await expect.element(field()).toHaveValue(" FRUIT ");
     await expect.element(topic).toHaveFocus();
   },
 );
 
-test("with the Pass a Topic that was found has no lock, and Back on its page leads to the search", async () => {
-  const app = await mountApp("/phrases", withPass);
-  await field().fill("fruit");
-  const topic = page.getByRole("link", { name: /^Fruit, \d+ phrases?$/ });
-  await topic.click();
-  await expect.poll(app.address).toBe("/topics/fruit");
-  await page.getByRole("link", { name: "Back to Phrases" }).click();
-  await expect.element(field()).toHaveValue("fruit");
-  await expect.element(topic).toHaveFocus();
-});
-
-test("a Scene is found by its title and leads to its Topic", async () => {
+test("with the Pass a found Topic has no lock, Back on its page leads to the search, and a Scene leads there too", async () => {
   const [scene] = manySetsCatalog.topics.flatMap((topic) =>
     topic.id === "fruit" ? topic.scenes.map(({ title }) => ({ title, topic: topic.title })) : [],
   );
   if (scene === undefined) throw new Error("the Topic has no Scene");
   const app = await mountApp("/phrases", withPass);
-  await field().fill(scene.title);
-  await page.getByRole("link", { name: `${scene.title}, ${scene.topic}`, exact: true }).click();
+  await field().fill("fruit");
+  const topic = page.getByRole("link", { name: /^Fruit, \d+ phrases?$/ });
+  await pressButton(topic);
   await expect.poll(app.address).toBe("/topics/fruit");
-});
-
-test("words stand first, then sets, then phrases", async () => {
-  await open({ content: manySetsCatalog });
-  await field().fill("mango");
-  await expect.element(page.getByRole("status")).toHaveTextContent("2 words, 1 phrase");
-  expect(headings()).toEqual(["Words", "Phrases"]);
+  await pressButton(page.getByRole("link", { name: "Back to Phrases" }));
+  await expect.element(field()).toHaveValue("fruit");
+  await expect.element(topic).toHaveFocus();
+  await field().fill(scene.title);
+  await pressButton(
+    page.getByRole("link", { name: `${scene.title}, ${scene.topic}`, exact: true }),
+  );
+  await expect.poll(app.address).toBe("/topics/fruit");
 });
 
 test("on a desktop a found phrase plays beside its Topic, and Escape leads back to the search", async () => {
@@ -675,9 +617,18 @@ test("on a desktop a found word ends Play all, also during the Learner's turn", 
   await expect.element(mango).toHaveAttribute("aria-current", "true");
 });
 
-test("on a desktop Enter opens a found set, and Escape on a result leads back to the field", async () => {
+test("on a desktop an empty field brings the list back to its place, Enter opens a found set, and Escape on a result leads to the field", async () => {
   await page.viewport(1280, 800);
   const { audio, address } = await open(withPass);
+  const list = document.querySelector('[data-scroll-restoration-id="Words"]');
+  if (list === null) throw new Error("there is no list");
+  list.scrollTop = 300;
+  await field().fill("c");
+  expect(list.scrollTop).toBe(300);
+  await field().fill("co");
+  await expect.poll(() => list.scrollTop).toBe(0);
+  await userEvent.keyboard("{Escape}");
+  await expect.poll(() => list.scrollTop).toBe(300);
   await field().fill("colours");
   const colours = page.getByRole("link", { name: /^Colours, 10 words/ });
   await expect.element(colours).toBeVisible();
@@ -689,20 +640,6 @@ test("on a desktop Enter opens a found set, and Escape on a result leads back to
   await userEvent.keyboard("{Enter}{Enter}");
   await expect.poll(address).toBe("/phrases/words/colours");
   expect(audio.started).toEqual([]);
-});
-
-test("on a desktop the list is back at its place once the field is empty", async () => {
-  await page.viewport(1280, 800);
-  await open(withPass);
-  const list = document.querySelector('[data-scroll-restoration-id="Words"]');
-  if (list === null) throw new Error("there is no list");
-  list.scrollTop = 300;
-  await field().fill("c");
-  expect(list.scrollTop).toBe(300);
-  await field().fill("co");
-  await expect.poll(() => list.scrollTop).toBe(0);
-  await userEvent.keyboard("{Escape}");
-  await expect.poll(() => list.scrollTop).toBe(300);
 });
 
 test.each([390, 1280])("at %i px a row keeps its height when its Thai comes", async (width) => {

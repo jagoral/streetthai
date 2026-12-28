@@ -44,6 +44,7 @@ function Conversation({ isWide }: ConversationProps) {
     opensAt,
     isGreeted,
     leavesFromLines,
+    isIntroduction,
     choices,
     keepPlace,
     stepBack,
@@ -66,6 +67,7 @@ function Conversation({ isWide }: ConversationProps) {
         : {
             isGreeted,
             leavesFromLines,
+            isIntroduction,
             visit,
             firstPlace: opensAt,
             firstChoices: choices,

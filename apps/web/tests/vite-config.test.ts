@@ -207,6 +207,7 @@ test("the four root tabs, the page that stands in for others, the Settings scree
     ...(catalog.wordSets.length === 0 ? [] : ["/phrases/words"]),
     ...catalog.wordSets.map(({ id }) => `/phrases/words/${id}`),
     ...(catalog.hasSoundIntro ? ["/sounds"] : []),
+    "/polite-word",
     ...(catalog.hasFirstConversation ? ["/hello"] : []),
     ...(catalog.hasStallTalk ? ["/stall"] : []),
     "/saved",

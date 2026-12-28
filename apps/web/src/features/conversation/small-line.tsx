@@ -6,7 +6,7 @@ import { cn } from "../../lib/utils.ts";
 import { PlayGlyph } from "../steps/step-player.tsx";
 import { gapWord, labelBefore, ownWord } from "./conversation-copy.ts";
 import type { ConversationRun } from "./conversation-run.ts";
-import { gapAt, spelled, stopsAtGap, type ConversationStep } from "./conversation-steps.ts";
+import { gapAt, keepsOwnWord, spelled, type ConversationStep } from "./conversation-steps.ts";
 import { WrittenWord } from "./written-word.tsx";
 
 export interface SmallLineProps {
@@ -72,7 +72,7 @@ export function SmallLine({
         )}
       >
         {before.words.map(({ syllables }, index) => {
-          const isOwn = index === gap && (!isPlaying || stopsAtGap(before.key, run.choices));
+          const isOwn = index === gap && (!isPlaying || keepsOwnWord(before.key, run.choices));
           const written = ownWord(before.key, run.choices);
           const isEmpty = isOwn && written === "";
           return (
