@@ -9,6 +9,7 @@ import { createBrowserSessionStore } from "../src/billing/session-store.ts";
 import { politeWordKey, startedKey } from "../src/db/learner-voice-store.ts";
 import { createMissedStore, missedKey } from "../src/features/answer-drill/missed-store.ts";
 import { conversationKey } from "../src/features/conversation/conversation-store.ts";
+import { foodMemoryKey } from "../src/features/food/food-text.ts";
 import { askedKey } from "../src/features/saved/ask-to-keep.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import {
@@ -166,6 +167,20 @@ test("a name comes along where there is none here, and a choice that was made he
   expect(tab.storage.getItem(politeWordKey)).toBe("ka");
   expect(tab.storage.getItem(lastAccessKey)).toBeNull();
   expect(tab.session.read()).toEqual(ann);
+});
+
+test("the food choices of a guest come along with a yes only where there are none here", async () => {
+  await learnAsGuest(guest, ["hello"], []);
+  localStorage.setItem(guest + foodMemoryKey, "of a guest");
+  const tab = await annIsHere();
+  tab.storage.setItem(foodMemoryKey, "of Ann");
+  await tab.record.note();
+
+  await (await tab.find())?.yes();
+
+  expect(tab.storage.getItem(foodMemoryKey)).toBe("of Ann");
+  await startAgain();
+  expect(localStorage.getItem(guest + foodMemoryKey)).toBeNull();
 });
 
 test("a no after another tab has said yes is refused, because it would change nothing", async () => {
@@ -409,9 +424,10 @@ test("a phrase that a guest saved and never opened is asked about, and a yes bri
   expect(Object.keys(localStorage).filter((key) => key.startsWith(guest))).toEqual([]);
 });
 
-test("nobody is asked about an area where only Start was pressed, and its database stays closed", async () => {
+test("nobody is asked about an area where only Start was pressed and Food was used, and its database stays closed", async () => {
   localStorage.setItem(guest + startedKey, "1");
   localStorage.setItem(guest + politeWordKey, "ka");
+  localStorage.setItem(guest + foodMemoryKey, "of a guest");
   const tab = await annIsHere();
   expect(await tab.findWithoutDatabase()).toBeUndefined();
 });
