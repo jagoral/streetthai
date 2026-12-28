@@ -20,7 +20,7 @@ const db = drizzle({
   logger: { logQuery: (query) => void queries.push(query) },
 });
 const start = Date.UTC(2026, 11, 27, 11, 45);
-const prices = { pass90d: "pri_pass", monthly: "pri_month", annual: "pri_year" };
+const prices = { pass90d: "pri_pass" };
 
 /** `toMatchObject` in Bun 1.4.5 takes any two dates for equal, so dates are compared as text. */
 const plain = (value: unknown): unknown => JSON.parse(JSON.stringify(value));

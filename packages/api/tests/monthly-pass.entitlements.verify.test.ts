@@ -16,7 +16,7 @@ import { createFakePaddle, createPassKeeper } from "../index.ts";
  * the promises of `specs/tla/PassMonthly.tla` after each look.
  */
 const learnerId = "learner-1";
-const prices = { pass90d: "pri_pass", monthly: "pri_month", annual: "pri_year" };
+const prices = { pass90d: "pri_pass" };
 const start = Date.UTC(2026, 11, 27, 11, 45);
 const hourMs = 60 * 60_000;
 

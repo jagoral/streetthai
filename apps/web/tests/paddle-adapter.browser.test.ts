@@ -22,9 +22,8 @@ describe("createBrowserPaddleAdapter", () => {
 
     expect(calls).toEqual(["sandbox", "initialize test_client_token", "open"]);
     expect(opened[0]).toMatchObject({
-      items: [{ priceId: "pri_pass_90d", quantity: 1 }],
+      transactionId: "txn_123",
       customer: { email: "maya@example.com" },
-      customData: options.customData,
       settings: { displayMode: "inline", variant: "one-page", theme: "dark", allowLogout: false },
     });
     expect(document.querySelector(`.${opened[0]?.settings.frameTarget}`)).toBe(frame);
@@ -63,6 +62,17 @@ describe("createBrowserPaddleAdapter", () => {
 
     leave.abort();
     expect(calls.at(-1)).toBe("close");
+  });
+
+  test("a new card for a Pass that runs goes without buyer details, which Paddle refuses there", async () => {
+    const { paddle, opened } = fakeGlobal();
+    const { options } = checkout();
+    await createBrowserPaddleAdapter({ loadGlobal: async () => paddle }).openCheckout({
+      ...options,
+      customerEmail: null,
+    });
+    expect(opened[0]).toMatchObject({ transactionId: "txn_123" });
+    expect(opened[0]).not.toHaveProperty("customer");
   });
 
   test("knows from the size of the form that the Learner cancelled the bank's check", async () => {
@@ -126,15 +136,9 @@ function checkout() {
     config: {
       environment: "sandbox",
       clientToken: "test_client_token",
-      prices: { pass90d: "pri_pass_90d", monthly: "pri_monthly", annual: "pri_annual" },
     },
-    priceId: "pri_pass_90d",
+    transactionId: "txn_123",
     customerEmail: "maya@example.com",
-    customData: {
-      learnerId: "learner-1",
-      art16mConsentedAt: "2026-01-01T00:00:00.000Z",
-      legalTextDate: "6 Dec 2026",
-    },
     frame: Promise.resolve(frame),
     theme: "dark",
     onEvent: (event) => events.push(event),

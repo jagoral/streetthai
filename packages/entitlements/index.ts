@@ -39,7 +39,6 @@ export {
   type VerifyPaddleSignatureOptions,
 } from "./lib/signature.ts";
 export {
-  canExtendThailandPass,
   checkoutConfigSchema,
   DEFAULT_ENTITLEMENT_CONFIG,
   entitlementSnapshotSchema,
@@ -53,7 +52,6 @@ export {
   offlineEntitlementCacheSchema,
   paddleEnvironments,
   paddleEnvironmentSchema,
-  paddlePriceIdsSchema,
   passSnapshotSchema,
   reconcileOfflineEntitlement,
   reduceEntitlement,
@@ -73,6 +71,7 @@ export {
   type PaddlePriceIds,
   type PaidEntitlementStatus,
   type PassSnapshot,
+  type PassView,
   type SerializedOfflineEntitlementCache,
 } from "./lib/state-machine.ts";
 export {

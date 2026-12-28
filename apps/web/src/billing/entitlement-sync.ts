@@ -4,6 +4,8 @@ import type {
   EntitlementSnapshotInput,
   OfflineEntitlementCache,
   PaidEntitlementStatus,
+  PassSnapshot,
+  PassView,
 } from "@streetthai/entitlements/client";
 import * as z from "zod/mini";
 import { BillingApiError, toError, type BillingApiClient } from "./api-client.ts";
@@ -95,15 +97,56 @@ export async function pollEntitlementActivation({
 
 /**
  * Asks the server for the signed-in Learner's Entitlement and stores the answer on the phone. Returns
- * `refreshed: false` with the reason when signed out or offline. An answer that arrives after the
- * Learner signed out or changed accounts is dropped, and one that a newer answer has overtaken is
- * asked for again, so a slow request never undoes a purchase or a sign-out.
+ * `refreshed: false` with the reason when signed out or offline.
  */
-export async function refreshEntitlementFromServer(
+export function refreshEntitlementFromServer(
   billingApi: BillingApiClient,
   db: StreetThaiDb,
   clock: Clock,
   options: RefreshEntitlementOptions = {},
+): Promise<EntitlementRefreshResult> {
+  return askAndStore(() => billingApi.getLearnerEntitlement(), billingApi, db, clock, options);
+}
+
+/**
+ * Asks the server for a change, such as a cancel, and stores the access after it. The page shows the change only
+ * when the server confirmed it.
+ */
+export function changeEntitlementOnServer(
+  change: () => Promise<EntitlementSnapshot>,
+  billingApi: BillingApiClient,
+  db: StreetThaiDb,
+  clock: Clock,
+): Promise<EntitlementRefreshResult> {
+  return askAndStore(change, billingApi, db, clock, {});
+}
+
+/** Converts a wire `EntitlementSnapshot` into `EntitlementSnapshotInput`. */
+export function toSnapshotInput(snapshot: EntitlementSnapshot): EntitlementSnapshotInput {
+  return {
+    status: snapshot.status,
+    expiresAt: snapshot.expiresAt === null ? null : new Date(snapshot.expiresAt),
+    passEndedAt: snapshot.passEndedAt === null ? null : new Date(snapshot.passEndedAt),
+    checkedAt: new Date(snapshot.checkedAt),
+    pass: toPassView(snapshot.pass ?? null),
+    freeDays: snapshot.freeDays ?? null,
+    offlineAllowanceDays: snapshot.offlineAllowanceDays,
+  };
+}
+
+const lastAsked = new WeakMap<StreetThaiDb, number>();
+const lastStored = new WeakMap<StreetThaiDb, number>();
+
+/**
+ * An answer that arrives after the Learner signed out or changed accounts is dropped. One that a newer answer has
+ * overtaken is asked for again, so a slow request never undoes a purchase, a cancel or a sign-out.
+ */
+async function askAndStore(
+  ask: () => Promise<EntitlementSnapshot>,
+  billingApi: BillingApiClient,
+  db: StreetThaiDb,
+  clock: Clock,
+  options: RefreshEntitlementOptions,
 ): Promise<EntitlementRefreshResult> {
   const token = billingApi.session.read()?.token;
   if (token === undefined) return signedOut();
@@ -111,7 +154,7 @@ export async function refreshEntitlementFromServer(
   const order = (lastAsked.get(db) ?? 0) + 1;
   lastAsked.set(db, order);
   try {
-    const snapshot = await billingApi.getLearnerEntitlement();
+    const snapshot = await ask();
     if (billingApi.session.read()?.token !== token) return signedOut();
     if (order < (lastStored.get(db) ?? 0)) {
       return await refreshEntitlementFromServer(billingApi, db, clock, options);
@@ -127,18 +170,9 @@ export async function refreshEntitlementFromServer(
   }
 }
 
-/** Converts a wire `EntitlementSnapshot` into `EntitlementSnapshotInput`. */
-export function toSnapshotInput(snapshot: EntitlementSnapshot): EntitlementSnapshotInput {
-  return {
-    status: snapshot.status,
-    expiresAt: snapshot.expiresAt === null ? null : new Date(snapshot.expiresAt),
-    passEndedAt: snapshot.passEndedAt === null ? null : new Date(snapshot.passEndedAt),
-    checkedAt: new Date(snapshot.checkedAt),
-  };
+function toPassView(pass: PassSnapshot | null): PassView | null {
+  return pass && { ...pass, endsAt: pass.endsAt === null ? null : new Date(pass.endsAt) };
 }
-
-const lastAsked = new WeakMap<StreetThaiDb, number>();
-const lastStored = new WeakMap<StreetThaiDb, number>();
 
 function signedOut(): EntitlementRefreshResult {
   return { refreshed: false, error: new BillingApiError("unauthorized", 401, "Signed out.") };

@@ -17,6 +17,7 @@ import { mountPaths, phraseCard, useRidePage } from "./ball-ride-harness.tsx";
 import {
   FakeBillingServer,
   FakeClock,
+  FakePaddle,
   clearTestDatabases,
   learner,
   openTestConnection,
@@ -49,7 +50,8 @@ export interface SettingsSetup {
   signedInAs?: LearnerSession | undefined;
   passUntil?: Date | undefined;
   passEndedAt?: Date | undefined;
-  subscriptionUntil?: Date | undefined;
+  /** What the server answers, for a Pass that is not simply paid. */
+  serve?: ((server: FakeBillingServer) => void) | undefined;
   leftProgress?: LeftProgress | undefined;
   unclaimed?: UnclaimedOffer | undefined;
 }
@@ -59,6 +61,7 @@ export interface MountedSettings {
   db: StreetThaiDb;
   server: FakeBillingServer;
   audio: FakeAudioPlayer;
+  paddle: FakePaddle;
 }
 
 export async function mountSettings({
@@ -66,33 +69,33 @@ export async function mountSettings({
   signedInAs = learner,
   passUntil,
   passEndedAt,
-  subscriptionUntil,
+  serve,
   leftProgress,
   unclaimed,
 }: SettingsSetup = {}): Promise<MountedSettings> {
   const connection = openTestConnection(dbName);
   connections.push(connection);
   const { db } = await connection.open();
-  const paid = passUntil ?? subscriptionUntil;
-  const signedIn = paid !== undefined || passEndedAt !== undefined;
-  const { server, audio } = mountRoutesFor(
+  const signedIn = [passUntil, passEndedAt, serve].some((given) => given !== undefined);
+  const { server, audio, paddle } = mountRoutesFor(
     connection,
     signedIn ? signedInAs : null,
     path,
     (billing) => {
       if (passUntil !== undefined) billing.passUntil(passUntil);
-      if (subscriptionUntil !== undefined) billing.subscriptionUntil(subscriptionUntil);
       if (passEndedAt !== undefined) billing.free(passEndedAt);
+      serve?.(billing);
     },
     leftProgress,
     unclaimed,
   );
-  return { connection, db, server, audio };
+  return { connection, db, server, audio, paddle };
 }
 
 export interface MountedRoutesFor {
   server: FakeBillingServer;
   audio: FakeAudioPlayer;
+  paddle: FakePaddle;
 }
 
 export function mountRoutesFor(
@@ -107,6 +110,7 @@ export function mountRoutesFor(
   serve?.(server);
   const audio = new FakeAudioPlayer();
   const clock = new FakeClock();
+  const paddle = new FakePaddle();
   const focusReturn = createFocusReturn();
   const memory = createStageMemory();
   mountPaths({
@@ -141,14 +145,19 @@ export function mountRoutesFor(
       {
         path: "/settings/pass",
         component: () => (
-          <PassScreen connection={connection} clock={clock} focusReturn={focusReturn} />
+          <PassScreen
+            connection={connection}
+            billingApi={server.api}
+            paddle={paddle}
+            clock={clock}
+          />
         ),
       },
       { path: "/settings/help", component: HelpScreen },
       { path: "/plans", component: () => <p>the Paywall</p> },
     ],
   });
-  return { server, audio };
+  return { server, audio, paddle };
 }
 
 /** A row or button by its whole name. */

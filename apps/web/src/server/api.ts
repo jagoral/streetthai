@@ -147,7 +147,8 @@ export function createProductionApi(source: EnvSource, io: ServerIo) {
     entitlements,
     progress: drizzleProgressStore(db),
     pass: {
-      isOffered: isMonthlyPassReady && env.PADDLE_ENVIRONMENT === "sandbox",
+      // SHORTCUT: sold in the sandbox only; live payments wait for the answers of Paddle and a lawyer (TOM-203)
+      isOffered: env.PADDLE_ENVIRONMENT === "sandbox",
       paddle,
       keeper: place === undefined ? null : createKeeper(place),
     },
@@ -156,12 +157,8 @@ export function createProductionApi(source: EnvSource, io: ServerIo) {
       checkoutConfig: {
         environment: env.PADDLE_ENVIRONMENT,
         clientToken: env.PADDLE_CLIENT_TOKEN,
-        prices: {
-          pass90d: env.PADDLE_PRICE_PASS_90D,
-          monthly: env.PADDLE_PRICE_MONTHLY,
-          annual: env.PADDLE_PRICE_ANNUAL,
-        },
       },
+      prices: { pass90d: env.PADDLE_PRICE_PASS_90D },
     },
   });
 }
@@ -218,11 +215,6 @@ function answerBuildFailure(request: Request, error: unknown, write: ServerIo["w
 }
 
 const now = () => new Date();
-/**
- * The pages that sell the monthly Pass turn this on together with taking the old offer away. Live payments
- * stay off as long as the offer also asks for the sandbox, until Paddle and a lawyer have answered (TOM-203).
- */
-const isMonthlyPassReady: boolean = false;
 /** The Railway environments that sell. A preview shares the database of staging, so it never looks. */
 const placesThatSell = ["staging", "production"] as const;
 const lookLockId = 203;

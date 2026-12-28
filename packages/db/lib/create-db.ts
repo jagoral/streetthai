@@ -22,6 +22,13 @@ import {
   type EntitlementCacheDocument,
 } from "./entitlement-cache.ts";
 import {
+  passDetailsId,
+  passDetailsRxSchema,
+  passDetailsSchema,
+  toPassDetailsDocument,
+  type PassDetailsDocument,
+} from "./pass-details.ts";
+import {
   LEARNER_SETTINGS_ID,
   learnerSettingsRxSchema,
   learnerSettingsSchema,
@@ -48,6 +55,15 @@ export type EntitlementCacheCollection = Collection<
   EntitlementCacheDocument
 >;
 
+/** The collection with the details of the monthly Thailand Pass. */
+export type PassDetailsCollection = Collection<
+  PassDetailsDocument,
+  string,
+  UtilsRecord,
+  typeof passDetailsSchema,
+  PassDetailsDocument
+>;
+
 /** Options for opening a local-first StreetThai database instance. */
 export interface CreateDbOptions<TInternals, TInstanceCreationOptions> {
   /** RxDB storage adapter supplied by the caller (for example `getRxStorageDexie()`). */
@@ -62,6 +78,8 @@ export interface StreetThaiDb {
   readonly learnerSettings: LearnerSettingsCollection;
   /** TanStack DB collection for the single on-device Entitlement cache document. */
   readonly entitlement: EntitlementCacheCollection;
+  /** TanStack DB collection for what the monthly Thailand Pass adds to the Entitlement cache. */
+  readonly passDetails: PassDetailsCollection;
   /** The phrases the Learner saved. It may fail to open without taking the rest down. */
   readonly memoryBank: MemoryBank;
   /** The Learner's saved polite particle, or `undefined` before the first save. */
@@ -72,6 +90,8 @@ export interface StreetThaiDb {
    * `learnerSettings` reflects the save when the returned promise resolves.
    */
   savePoliteParticle(politeParticle: PoliteParticle): Promise<void>;
+  /** Calls `onChange` when the cached Entitlement or its details may have changed, until the answer is called. */
+  onEntitlementChange(onChange: () => void): () => void;
   /** The currently cached Entitlement document decoded to `Date` fields, or `undefined`. */
   entitlementCache(): OfflineEntitlementCache | undefined;
   /**
@@ -121,6 +141,9 @@ export async function createDb<TInternals, TInstanceCreationOptions>(
       schema: entitlementCacheRxSchema,
       migrationStrategies: entitlementCacheMigrations,
     },
+    pass_details: {
+      schema: passDetailsRxSchema,
+    },
   });
 
   const learnerSettings = createCollection(
@@ -139,6 +162,14 @@ export async function createDb<TInternals, TInstanceCreationOptions>(
     }),
   );
 
+  const passDetails = createCollection(
+    rxdbCollectionOptions({
+      id: `${name}:pass_details`,
+      rxCollection: collections.pass_details,
+      schema: passDetailsSchema,
+    }),
+  );
+
   const memoryBank = await openMemoryBank(rxDatabase, name);
 
   const settingsInOrder = createQueue();
@@ -146,11 +177,34 @@ export async function createDb<TInternals, TInstanceCreationOptions>(
 
   async function readStoredEntitlement(): Promise<OfflineEntitlementCache | undefined> {
     const stored = await readDocument(collections.entitlement, ENTITLEMENT_CACHE_ID);
-    return stored === undefined ? undefined : toOfflineEntitlementCache(stored);
+    if (stored === undefined) return undefined;
+    return toOfflineEntitlementCache(
+      stored,
+      await readDocument(collections.pass_details, passDetailsId(stored)),
+    );
   }
 
-  async function writeEntitlement(cache: OfflineEntitlementCache): Promise<void> {
-    await writeDocument(collections.entitlement, toEntitlementCacheDocument(cache));
+  /**
+   * The details come first, so a crash in between leaves the earlier state whole. Most answers of the server
+   * change nothing in them, and then they are not written again.
+   */
+  async function writeEntitlement(
+    cache: OfflineEntitlementCache,
+    stored: OfflineEntitlementCache | undefined,
+  ): Promise<void> {
+    const document = toEntitlementCacheDocument(cache);
+    const details = toPassDetailsDocument(passDetailsId(document), cache);
+    if (stored === undefined || !hasSamePassDetails(stored, details)) {
+      await writeDocument(collections.pass_details, details);
+    }
+    await writeDocument(collections.entitlement, document);
+  }
+
+  function readShownEntitlement(): OfflineEntitlementCache | undefined {
+    const document = entitlement.get(ENTITLEMENT_CACHE_ID);
+    return (
+      document && toOfflineEntitlementCache(document, passDetails.get(passDetailsId(document)))
+    );
   }
 
   function reconcileEntitlement(
@@ -160,7 +214,7 @@ export async function createDb<TInternals, TInstanceCreationOptions>(
     return entitlementInOrder(async () => {
       const stored = await readStoredEntitlement();
       const next = reconcileOfflineEntitlement(stored?.highWaterAt ?? null, snapshot, deviceNow);
-      await writeEntitlement(next);
+      await writeEntitlement(next, stored);
       return next;
     });
   }
@@ -168,6 +222,7 @@ export async function createDb<TInternals, TInstanceCreationOptions>(
   return {
     learnerSettings,
     entitlement,
+    passDetails,
     memoryBank,
     politeParticle() {
       return learnerSettings.get(LEARNER_SETTINGS_ID)?.politeParticle;
@@ -177,16 +232,21 @@ export async function createDb<TInternals, TInstanceCreationOptions>(
         writeDocument(collections.learner_settings, { id: LEARNER_SETTINGS_ID, politeParticle }),
       );
     },
-    entitlementCache() {
-      const doc = entitlement.get(ENTITLEMENT_CACHE_ID);
-      return doc === undefined ? undefined : toOfflineEntitlementCache(doc);
+    onEntitlementChange(onChange) {
+      const subscriptions = [
+        entitlement.subscribeChanges(onChange),
+        passDetails.subscribeChanges(onChange),
+      ];
+      return () => {
+        for (const subscription of subscriptions) subscription.unsubscribe();
+      };
     },
+    entitlementCache: readShownEntitlement,
     readOfflineEntitlement(deviceNow, config = DEFAULT_ENTITLEMENT_CONFIG) {
-      const doc = entitlement.get(ENTITLEMENT_CACHE_ID);
-      if (doc === undefined) {
-        return freeEvaluation(deviceNow);
-      }
-      return evaluateOfflineEntitlement(toOfflineEntitlementCache(doc), deviceNow, config);
+      const shown = readShownEntitlement();
+      return shown === undefined
+        ? freeEvaluation(deviceNow)
+        : evaluateOfflineEntitlement(shown, deviceNow, config);
     },
     evaluateEntitlement(deviceNow, config = DEFAULT_ENTITLEMENT_CONFIG) {
       return entitlementInOrder(async () => {
@@ -196,21 +256,32 @@ export async function createDb<TInternals, TInstanceCreationOptions>(
         }
         const evaluation = evaluateOfflineEntitlement(stored, deviceNow, config);
         if (evaluation.highWaterAt.getTime() > stored.highWaterAt.getTime()) {
-          await writeEntitlement({ ...stored, highWaterAt: evaluation.highWaterAt });
+          await writeDocument(
+            collections.entitlement,
+            toEntitlementCacheDocument({ ...stored, highWaterAt: evaluation.highWaterAt }),
+          );
         }
         return evaluation;
       });
     },
     reconcileEntitlement,
-    clearEntitlement(deviceNow) {
-      return reconcileEntitlement(
+    async clearEntitlement(deviceNow) {
+      const cleared = await reconcileEntitlement(
         { status: "free", expiresAt: null, passEndedAt: null, checkedAt: deviceNow },
         deviceNow,
       );
+      const kept = passDetailsId(toEntitlementCacheDocument(cleared));
+      await collections.pass_details.find({ selector: { id: { $ne: kept } } }).remove();
+      return cleared;
     },
     async close() {
       try {
-        await Promise.all([learnerSettings.cleanup(), entitlement.cleanup(), memoryBank.close()]);
+        await Promise.all([
+          learnerSettings.cleanup(),
+          entitlement.cleanup(),
+          passDetails.cleanup(),
+          memoryBank.close(),
+        ]);
       } finally {
         await rxDatabase.close();
       }
@@ -223,6 +294,15 @@ const DEFAULT_DB_NAME = "streetthai";
 interface StreetThaiRxCollections {
   learner_settings: RxCollection<LearnerSettings>;
   entitlement: RxCollection<EntitlementCacheDocument>;
+  pass_details: RxCollection<PassDetailsDocument>;
+}
+
+function hasSamePassDetails(
+  stored: OfflineEntitlementCache,
+  details: PassDetailsDocument,
+): boolean {
+  const id = passDetailsId(toEntitlementCacheDocument(stored));
+  return JSON.stringify(toPassDetailsDocument(id, stored)) === JSON.stringify(details);
 }
 
 function freeEvaluation(deviceNow: Date): OfflineEntitlementEvaluation {
@@ -234,5 +314,7 @@ function freeEvaluation(deviceNow: Date): OfflineEntitlementEvaluation {
     offlineAllowanceEndsAt: null,
     passEndedAt: null,
     highWaterAt: deviceNow,
+    pass: null,
+    freeDays: null,
   };
 }

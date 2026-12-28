@@ -60,12 +60,8 @@ export function createTestApi(overrides: TestApiOverrides = {}) {
       checkoutConfig: {
         environment: "sandbox",
         clientToken: "test_client_token",
-        prices: {
-          pass90d: "pri_pass_90d",
-          monthly: "pri_monthly",
-          annual: "pri_annual",
-        },
       },
+      prices: { pass90d: "pri_pass_90d" },
       ...overrides.paddle,
     },
   });

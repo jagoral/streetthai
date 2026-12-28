@@ -290,6 +290,13 @@ test("the dish page shows the name, the order and Show the vendor, and nothing o
     "Play your order",
     "Slower",
     expect.stringMatching(new RegExp(`^Play: ${dish.name}, `)),
+    "Hear gà-prao: holy basil",
+    "Hear mǔu-sàp: minced pork",
+    "Hear râat: over",
+    "Hear kâao: rice",
+    "Hear nʉ̀ng: one",
+    "Hear jaan: plate",
+    "Hear kráp: polite word",
     "Learn to say it",
     "Show the vendor",
   ]);

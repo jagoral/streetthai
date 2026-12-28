@@ -172,6 +172,9 @@ test("online refresh immediately reconciles local cache to server truth while ke
       passEndedAt: null,
       checkedAt: addDays(DAY_0, 5),
       highWaterAt: addDays(DAY_0, 20),
+      pass: null,
+      freeDays: null,
+      offlineAllowanceDays: 7,
     });
     expect(db.readOfflineEntitlement(addDays(DAY_0, 5))).toMatchObject({
       status: "free",

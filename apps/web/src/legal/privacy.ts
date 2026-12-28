@@ -50,7 +50,7 @@ export const privacyPolicy: LegalDocument = {
           title: "2.2 When you sign in or pay",
           blocks: [
             p(
-              "Your email address, an account ID, your sign-in sessions with the IP address and the browser they came from, and your Thailand Pass: when you bought it, when it ends and when you agreed to start it straight away. Paddle collects your payment details; we never see your card.",
+              "Your email address, an account ID, your sign-in sessions with the IP address and the browser they came from, and your Thailand Pass: when it started, whether it is paid or cancelled, when the next payment is, when we reminded you, your time zone for the hours in our emails, and when you agreed to start it straight away. Paddle collects your payment details; we never see your card.",
             ),
             p(
               "When you start a payment, your device keeps a note of it, so that you do not pay twice: your account ID, the time, whether Paddle said that it is paid, and the end of your current Pass, if you have one. The app removes the note when it sees that your new Pass is on or that you were not charged. If it sees neither, for example because you closed it, it uses the note for three days at most. The note then stays on your device, also after you sign out, until you buy again or clear your browser data.",
@@ -78,7 +78,9 @@ export const privacyPolicy: LegalDocument = {
         p(
           "To keep the service secure, using short-lived server logs. We do this because we have a legitimate interest in a working, safe service (Art. 6(1)(f)).",
         ),
-        p("We send no reminders. We use no advertising trackers and never sell your data."),
+        p(
+          "We write to you by email when your free days start, two days before the first payment, and when you cancel. We send no other reminders. We use no advertising trackers and never sell your data.",
+        ),
         p(
           "You need an email address to create an account; everything else is optional. We make no decisions about you by automated means alone.",
         ),
@@ -115,7 +117,7 @@ export const privacyPolicy: LegalDocument = {
             ],
             [
               ["Resend"],
-              ["Sends sign-in codes"],
+              ["Sends sign-in codes and emails about your Thailand Pass"],
               ["Email address"],
               ["EU (Ireland)"],
               ["DPF, SCCs"],
@@ -155,7 +157,7 @@ export const privacyPolicy: LegalDocument = {
       title: "6. How long we keep it",
       blocks: [
         p(
-          "We keep your account until you ask us to delete it. Deleting it removes it from our database; our database backups expire within 7 days. Server logs are kept only for a short time. Paddle keeps payment records as tax law requires.",
+          "We keep your account until you ask us to delete it. Deleting it ends your Thailand Pass at Paddle and removes your email address and your progress from our database. A record of the Pass without your email address stays there for a while, so that a late payment can be given back. Our database backups expire within 7 days. Server logs are kept only for a short time. Paddle keeps payment records as tax law requires.",
         ),
       ],
     },

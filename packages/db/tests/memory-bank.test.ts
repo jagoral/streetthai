@@ -86,8 +86,8 @@ const step = record({
   minutes: integer({ min: -60, max: 60 }),
 });
 
-/** A database takes about 10 ms to close, alone or beside others. RxDB lets 13 collections be open, and each has 3. */
-const closedTogether = 4;
+/** A database takes about 10 ms to close, alone or beside others. RxDB lets 13 collections be open, and each has 4. */
+const closedTogether = 3;
 
 test("any run of quick saves, removals and restores ends as if each had waited for the last", async () => {
   let run = 0;

@@ -1,11 +1,6 @@
 import type { PhraseCard, TopicSummary } from "@streetthai/content";
 import type { StreetThaiDb } from "@streetthai/db";
 import {
-  canExtendThailandPass,
-  MAX_BANKED_PASS_DAYS,
-  THAILAND_PASS_DAYS,
-} from "@streetthai/entitlements/client";
-import {
   useEffect,
   useEffectEvent,
   useId,
@@ -21,20 +16,25 @@ import {
   type EntitlementRefreshResult,
 } from "../../billing/entitlement-sync.ts";
 import type { PaddleCheckoutAdapter } from "../../billing/paddle-adapter.ts";
+import { hasPass, passState } from "../../billing/pass-state.ts";
 import type { PaymentNotes } from "../../billing/payment-note.ts";
 import type { LearnerSession } from "../../billing/session-store.ts";
 import {
-  accessDates,
   useLearnerSession,
   useOfflineEntitlement,
   type EntitlementView,
 } from "../../billing/use-entitlement.ts";
 import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.ts";
 import { holdPayment } from "../../lib/payment-hold.ts";
-import { useIsDesktop } from "../../stage/stage-window.ts";
 import type { SignInReason } from "../account/sign-in-sheet.tsx";
-import { PASS_PRICE } from "./offer.ts";
-import { activatingLabel, checkingLabel } from "./paywall-words.tsx";
+import { offeredFreeDays } from "./offer.ts";
+import {
+  activatingLabel,
+  buyLabel,
+  checkingLabel,
+  passOffer,
+  type PassOffer,
+} from "./paywall-words.tsx";
 import {
   usePassCheckout,
   type CheckoutMessage,
@@ -52,15 +52,20 @@ export interface PaywallOptions {
   readonly phrase?: PhraseCard | undefined;
   /** The locked Topic that led here, or the one of `phrase`. */
   readonly topic?: TopicSummary | undefined;
-  readonly onClose: () => void;
   /** Opens the phrase or the Topic that led here, once the Learner has access to it. */
   readonly onOpenLead: () => void;
-  readonly onGoToSettings: () => void;
-  /**
-   * Shows the new Pass, which on a desktop is where the Settings list leads. After an extension the
-   * Paywall closes instead, because only the Pass page leads to one.
-   */
+  /** Shows the page of the Learner's own Pass in Settings. */
   readonly onSeePass: () => void;
+}
+
+/** The tick that waives the right of withdrawal. Each checkout asks for a new one. */
+export interface Consent {
+  readonly isGiven: boolean;
+  /** Whether the Learner wanted to go on without it. */
+  readonly isMissing: boolean;
+  readonly hintId: string;
+  set(isGiven: boolean): void;
+  miss(): void;
 }
 
 /** The Paywall's state and what a Learner can do on it, shared by the phone and the desktop. */
@@ -69,34 +74,23 @@ export interface Paywall {
   readonly session: LearnerSession | null;
   readonly phase: CheckoutPhase;
   readonly message: CheckoutMessage | null;
-  /** The popup with Paddle's form, open during the phase `paying`. */
-  readonly checkout: Pick<PassCheckout, "form" | "formFrame" | "close">;
+  readonly checkout: Pick<PassCheckout, "form" | "formFrame" | "goOn" | "close">;
   readonly now: Date;
   /** The access the offer was made for. While a payment runs it stays as it was. */
   readonly access: EntitlementView;
-  readonly activeUntil: Date | null;
+  readonly offer: PassOffer;
   readonly endedAt: Date | null;
+  /** Whether the account had only a Pass without free days. */
+  readonly hadNoFreeDays: boolean;
   readonly isBusy: boolean;
-  /** When the active Subscription ends, or `null` without one. */
-  readonly subscribedUntil: Date | null;
-  readonly canExtend: boolean;
-  /** Whether another 90 days would pass the maximum. */
-  readonly isFull: boolean;
-  /** Whether the last payment added days to an active Pass. */
-  readonly isExtending: boolean;
-  /** Whether what led here is already open to the Learner, so the Paywall is about to leave. */
-  readonly opensLead: boolean;
+  /** Whether the account has a Pass already, so that the Paywall is about to leave. */
+  readonly isLeaving: boolean;
   readonly buttonLabel: string;
-  readonly consentedAt: string | null;
-  readonly tickMissing: boolean;
-  readonly hintId: string;
+  readonly consent: Consent;
   readonly signIn: SignInReason | null;
-  readonly consentBox: RefObject<HTMLInputElement | null>;
-  readonly hint: RefObject<HTMLParagraphElement | null>;
   readonly buyButton: RefObject<HTMLButtonElement | null>;
   /** The button that opened the sign-in, which gets the focus back. */
   readonly signInOpener: RefObject<HTMLButtonElement | null>;
-  consent(isTicked: boolean): void;
   buy(): void;
   restore(event: MouseEvent<HTMLButtonElement>): void;
   closeSignIn(): void;
@@ -113,98 +107,67 @@ export function usePaywall({
   clock,
   phrase,
   topic,
-  onClose,
   onOpenLead,
   onSeePass,
 }: PaywallOptions): Paywall {
   const { db } = useStreetThaiDb(connection);
   const session = useLearnerSession(billingApi.session);
   const cached = useOfflineEntitlement(db, clock);
-  const isDesktop = useIsDesktop();
   const checkout = usePassCheckout({ db, billingApi, paddle, payments, clock });
   const { phase, message, start, fail } = checkout;
 
   const [soldOn, setSoldOn] = useState<EntitlementView | null>(null);
-  const [consentedAt, setConsentedAt] = useState<string | null>(null);
-  const [tickMissing, setTickMissing] = useState(false);
+  const [isGiven, setIsGiven] = useState(false);
+  const [isMissing, setIsMissing] = useState(false);
   const [signIn, setSignIn] = useState<SignInReason | null>(null);
-  const buyAfterSignIn = useRef(false);
-
-  const consentBox = useRef<HTMLInputElement>(null);
-  const hint = useRef<HTMLParagraphElement>(null);
+  const freeDaysWanted = useRef<number | null>(null);
   const buyButton = useRef<HTMLButtonElement>(null);
   const signInOpener = useRef<HTMLButtonElement>(null);
   const hintId = useId();
 
-  const isBusy =
-    phase.kind === "opening" ||
-    phase.kind === "paying" ||
-    phase.kind === "checking" ||
-    phase.kind === "activating";
-  useEffect(() => (isBusy ? holdPayment() : undefined), [isBusy]);
   const isIdle = phase.kind === "idle";
+  const isBusy = !isIdle && phase.kind !== "activated" && phase.kind !== "timed_out";
+  useEffect(() => (isBusy ? holdPayment() : undefined), [isBusy]);
   const access = isIdle || soldOn === null ? cached : soldOn;
   const now = clock.now();
-  const isExtending = soldOn !== null && accessDates(soldOn).activeUntil !== null;
-  const { activeUntil, endedAt } = accessDates(access);
-  const subscribedUntil = access.status === "subscription" ? activeUntil : null;
-  const canExtend = activeUntil !== null && canExtendThailandPass(activeUntil, now);
-  const isFull = activeUntil !== null && !canExtend;
+  const state = passState(access, now);
+  const offer = passOffer(offeredFreeDays(access.freeDays), now);
   const hasLead = phrase !== undefined || topic !== undefined;
-  const opensLead = hasLead && isIdle && cached.hasPaidAccess;
+  const isLeaving = isIdle && hasPass(passState(cached, now));
+  const opensLead = isLeaving && hasLead && cached.hasPaidAccess;
 
   useEffect(() => {
     void refreshEntitlementFromServer(billingApi, db, clock);
   }, [billingApi, db, clock]);
 
-  const openLead = useEffectEvent(onOpenLead);
+  const leave = useEffectEvent(() => (opensLead ? onOpenLead() : onSeePass()));
   useEffect(() => {
-    if (opensLead) openLead();
-  }, [opensLead]);
+    if (isLeaving) leave();
+  }, [isLeaving]);
 
-  useEffect(() => {
-    if (!tickMissing) return;
-    consentBox.current?.focus({ preventScroll: true });
-    hint.current?.scrollIntoView({ block: "nearest" });
-  }, [tickMissing]);
-
-  function leaveWithPass() {
-    if (isDesktop && !isExtending) onSeePass();
-    else onClose();
-  }
-
-  function handleAccessFound() {
-    if (!hasLead) leaveWithPass();
-  }
-
-  function startCheckout(buyer: LearnerSession, answer?: EntitlementRefreshResult) {
-    if (consentedAt === null) return;
+  function startCheckout(
+    buyer: LearnerSession,
+    shownFreeDays: number,
+    answer?: EntitlementRefreshResult,
+  ) {
     setSoldOn(cached);
+    setIsGiven(false);
+    setIsMissing(false);
     void start({
       session: buyer,
-      consentedAt,
-      shownExpiresAt: activeUntil,
+      shownFreeDays,
       ...(answer === undefined ? {} : { access: answer }),
-      onAccessFound: handleAccessFound,
-      onUnclear: () => setConsentedAt(null),
     });
   }
 
-  const buyWords =
-    message?.kind === "declined"
-      ? `Try again - ${PASS_PRICE}`
-      : activeUntil === null
-        ? `Get the Pass - ${PASS_PRICE}`
-        : `Extend by ${THAILAND_PASS_DAYS} days - ${PASS_PRICE}`;
-  const buttonLabel = isFull
-    ? `${MAX_BANKED_PASS_DAYS}-day maximum reached`
-    : phase.kind === "activating"
-      ? activatingLabel
+  const buttonLabel =
+    phase.kind === "activating" || phase.kind === "timed_out"
+      ? activatingLabel(offer)
       : phase.kind === "checking"
         ? checkingLabel
         : phase.kind === "opening"
-          ? "Opening checkout..."
-          : buyWords;
+          ? "One moment..."
+          : buyLabel(offer);
 
   return {
     db,
@@ -214,41 +177,34 @@ export function usePaywall({
     checkout,
     now,
     access,
-    activeUntil,
-    endedAt,
+    offer,
+    endedAt: state.kind === "ended" ? state.endedAt : null,
+    hadNoFreeDays: access.pass === null,
     isBusy,
-    subscribedUntil,
-    canExtend,
-    isFull,
-    isExtending,
-    opensLead,
+    isLeaving,
     buttonLabel,
-    consentedAt,
-    tickMissing,
-    hintId,
+    consent: {
+      isGiven,
+      isMissing,
+      hintId,
+      set(nextGiven) {
+        setIsGiven(nextGiven);
+        setIsMissing(false);
+      },
+      miss: () => setIsMissing(true),
+    },
     signIn,
-    consentBox,
-    hint,
     buyButton,
     signInOpener,
-    consent(isTicked) {
-      setConsentedAt(isTicked ? clock.now().toISOString() : null);
-      setTickMissing(false);
-    },
     buy() {
-      if (isBusy || isFull) return;
-      if (consentedAt === null) {
-        setTickMissing(true);
-        consentBox.current?.focus({ preventScroll: true });
-        return;
-      }
+      if (isBusy) return;
       if (session === null) {
-        buyAfterSignIn.current = true;
+        freeDaysWanted.current = offer.freeDays;
         signInOpener.current = buyButton.current;
         setSignIn("paywall");
         return;
       }
-      startCheckout(session);
+      startCheckout(session, offer.freeDays);
     },
     restore({ currentTarget }) {
       signInOpener.current = currentTarget;
@@ -256,22 +212,17 @@ export function usePaywall({
     },
     closeSignIn() {
       setSignIn(null);
-      buyAfterSignIn.current = false;
+      freeDaysWanted.current = null;
     },
     finishSignIn(buyer, answer) {
-      const wantsToBuy = buyAfterSignIn.current;
-      buyAfterSignIn.current = false;
-      if (wantsToBuy) {
-        startCheckout(buyer, answer);
-      } else if (!answer.refreshed) {
-        fail(answer.error);
-      } else if (answer.snapshot.status !== "free") {
-        handleAccessFound();
-      }
+      const wanted = freeDaysWanted.current;
+      freeDaysWanted.current = null;
+      if (wanted !== null) startCheckout(buyer, wanted, answer);
+      else if (!answer.refreshed) fail(answer.error);
     },
     done() {
       if (hasLead) onOpenLead();
-      else leaveWithPass();
+      else onSeePass();
     },
   };
 }

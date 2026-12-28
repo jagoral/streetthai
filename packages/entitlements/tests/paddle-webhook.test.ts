@@ -11,8 +11,6 @@ import {
 
 const prices: PaddlePriceIds = {
   pass90d: "pri_pass_90d",
-  monthly: "pri_monthly",
-  annual: "pri_annual",
 };
 
 const day = (n: number) => new Date(Date.UTC(2026, 5, 1) + n * MS_PER_DAY);
@@ -112,7 +110,7 @@ describe("Paddle webhook parser", () => {
       data: {
         id: "txn_sub_1",
         subscription_id: "sub_1",
-        items: [{ price: { id: prices.monthly } }],
+        items: [{ price: { id: "pri_monthly" } }],
       },
     });
 

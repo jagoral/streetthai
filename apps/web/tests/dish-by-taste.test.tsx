@@ -410,9 +410,12 @@ function added(): string {
   return document.querySelector('[data-slot="added"]')?.textContent.trim() ?? "no line for it";
 }
 
-/** The buttons that would choose a polite word. */
+/** The buttons that would choose a polite word. The one that only says the word of the order is not one of them. */
 function politeSwitches(): readonly Element[] {
-  return page.getByRole("button", { name: /kráp|kâ/ }).elements();
+  return page
+    .getByRole("button", { name: /kráp|kâ/ })
+    .elements()
+    .filter((button) => button.closest('[data-slot="word-keys"]') === null);
 }
 
 /** The Thai of each line of the order. */

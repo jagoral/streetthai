@@ -173,7 +173,11 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
   const audio = new FakeAudioPlayer();
   const paddle = new FakePaddle();
   const clickSounds = new FakeClickSounds();
-  const access = createAccessStore({ connection, billingApi: server.api, clock });
+  const access = createAccessStore({
+    connection,
+    billingApi: server.api,
+    clock: { now: clock.now, sleep: neverEnds },
+  });
   const metDays = createMetDaysStore(() => localStorage, clock);
   const context: RouterContext = {
     db: connection,
@@ -256,6 +260,9 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     close,
   };
 }
+
+/** The wait for the server's answer about access. It never overtakes the answer, however slow the device is. */
+const neverEnds = () => new Promise<void>(() => {});
 
 const routeTree = joinRoutes();
 
