@@ -86,7 +86,7 @@ async function openTab(server: ProgressServer, openOther = openDatabase) {
       });
     },
     sleep: () => new Promise(() => {}),
-    surroundings: { onSight: () => {}, onSignal: () => {}, onArrival: () => {} },
+    surroundings: { onSight: () => {}, onSignal: () => {}, onTap: () => {} },
     now: () => 0,
     today: () => today,
     newId: () => `id-${(ids += 1)}`,

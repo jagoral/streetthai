@@ -323,7 +323,7 @@ export class Device {
 
 const apiPaths = "**/api/v1/**";
 const progressPath = "/api/v1/learner/progress";
-const isExchange = (response: Response) => response.url().endsWith(progressPath);
+export const isExchange = (response: Response) => response.url().endsWith(progressPath);
 
 /** Runs in the page: the email of whoever is signed in in the current area. */
 function readEmail(): string {

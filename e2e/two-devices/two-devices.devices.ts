@@ -1,7 +1,7 @@
 import { expect, test, type Browser } from "@playwright/test";
 import { fakeCheckout, issuedCode } from "../fake-checkout.ts";
 import { startAndSkip } from "../first-phrase.ts";
-import { Device } from "./device.ts";
+import { Device, isExchange } from "./device.ts";
 
 test.afterEach(() => Device.closeAll());
 
@@ -112,6 +112,20 @@ test("a sign-out empties the device, and the next sign-in brings everything back
 
   await phone.signIn(emailOf("ann"));
   await phone.expectSaved("hello");
+});
+
+test("a save on a laptop that stays open arrives without a change of the window", async ({
+  browser,
+}) => {
+  const [phone, laptop] = await open(browser);
+  const ann = emailOf("ann");
+  await phone.signIn(ann);
+  await laptop.signIn(ann);
+  await laptop.visit("/phrases/sorry");
+  const sent = laptop.page.waitForResponse(isExchange);
+  await laptop.tapSave(true);
+  await sent;
+  await phone.expectSaved("sorry");
 });
 
 test("on a new device the polite word of the account counts, and nobody is asked for it again", async ({

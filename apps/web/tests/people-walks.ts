@@ -114,7 +114,7 @@ class Household {
       fetch: async (_, init) =>
         this.#answer(new Headers(init?.headers).get("authorization") ?? "", String(init?.body)),
       sleep: () => new Promise(() => {}),
-      surroundings: { onSight: () => {}, onSignal: () => {}, onArrival: () => {} },
+      surroundings: { onSight: () => {}, onSignal: () => {}, onTap: () => {} },
       now: () => 0,
       today: () => today,
       newId: () => `id-${(this.#names += 1)}`,

@@ -221,7 +221,9 @@ export function getRouter() {
           fetch: (input, init) => fetch(input, init),
           sleep: clock.sleep,
           surroundings: {
-            onArrival,
+            onTap: (tell) => {
+              for (const name of ["pointerup", "keyup"]) window.addEventListener(name, tell);
+            },
             onSight: (tell) => {
               document.addEventListener("visibilitychange", () =>
                 tell(document.visibilityState === "visible"),

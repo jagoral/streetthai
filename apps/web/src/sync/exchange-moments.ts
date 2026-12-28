@@ -7,8 +7,8 @@ export interface Surroundings {
   readonly onSight: (tell: (isInSight: boolean) => void) => void;
   /** The phone has a connection again. */
   readonly onSignal: (tell: () => void) => void;
-  /** Another page of the app stands. */
-  readonly onArrival: (tell: () => void) => void;
+  /** Somebody has tapped or has let go of a key, anywhere in the app. */
+  readonly onTap: (tell: () => void) => void;
 }
 
 export interface ExchangeMomentsOptions {
@@ -16,31 +16,32 @@ export interface ExchangeMomentsOptions {
   readonly session: Pick<SessionStore, "read" | "subscribe">;
   readonly surroundings: Surroundings;
   readonly now: () => number;
+  readonly sleep: (ms: number) => Promise<void>;
 }
 
 const minute = 60_000;
 
-/** Between two exchanges, but for a start, a sign-in, a return, and what waits when the app goes to the background. */
+/** Between two exchanges, but for a start, a sign-in, a return, and what waits after a tap or in the background. */
 const shortestPause = minute;
 /** Somebody who comes back may have learned on another device a moment ago. */
 const pauseBeforeReturn = 10_000;
-/** So long the pages of an app that stays open do without an exchange. */
-const newsAfter = 5 * minute;
+/** So long after the last tap what waits is sent. A laptop that stays open beside the phone never goes to the background. */
+const restAfterTaps = 5_000;
 /** After the first, the second and every later fault of the server. */
 const pausesAfterFaults = [minute, 5 * minute, 30 * minute];
 
 /**
- * Exchanges the progress now, and then at the moments of ADR-0008: when the app goes to the background and something
- * waits, when it or the signal comes back, when another page stands, and after a sign-in. There is no timer.
+ * Exchanges the progress now, and then at the moments of ADR-0008: when the app goes to the background or nobody
+ * has tapped for five seconds, and something waits, when it or the signal comes back, and after a sign-in.
  */
 export async function exchangeAtMoments(options: ExchangeMomentsOptions): Promise<void> {
-  const { exchange, session, surroundings, now } = options;
+  const { exchange, session, surroundings, now, sleep } = options;
   let triedAt = -Infinity;
-  let newsAt = -Infinity;
-  let lookedAt = -Infinity;
   let faults = 0;
   let isRefused = false;
   let isReturning = false;
+  let isSending = false;
+  let taps = 0;
   let learnerId = session.read()?.learnerId;
 
   async function run(wish: ExchangeWish): Promise<void> {
@@ -51,7 +52,6 @@ export async function exchangeAtMoments(options: ExchangeMomentsOptions): Promis
     const result = await exchange(wish).catch((): ExchangeResult => "failed");
     if (isLook && result !== "nothing" && result !== "busy" && result !== "nobody") triedAt = now();
     if (result === "done") {
-      newsAt = now();
       faults = 0;
       isRefused = false;
     } else if (result === "failed") {
@@ -70,8 +70,6 @@ export async function exchangeAtMoments(options: ExchangeMomentsOptions): Promis
     return !isRefused && now() - triedAt >= pauseNow;
   }
 
-  const isNewsDue = () => now() - newsAt >= newsAfter;
-
   surroundings.onSight((isInSight) => {
     if (!isInSight && mayRun(0)) void run({ onlyIfWaiting: true });
     if (!isInSight || isReturning || !mayRun(pauseBeforeReturn)) return;
@@ -81,10 +79,14 @@ export async function exchangeAtMoments(options: ExchangeMomentsOptions): Promis
   surroundings.onSignal(() => {
     if (mayRun()) void run({});
   });
-  surroundings.onArrival(() => {
-    if (!mayRun() || !isNewsDue() || now() - lookedAt < newsAfter) return;
-    lookedAt = now();
-    void run({ onlyIfWaiting: true });
+  surroundings.onTap(async () => {
+    taps += 1;
+    const last = taps;
+    await sleep(restAfterTaps);
+    if (last !== taps || isSending || !mayRun(0)) return;
+    isSending = true;
+    await run({ onlyIfWaiting: true, afterOthers: true });
+    isSending = false;
   });
   session.subscribe(() => {
     const before = learnerId;

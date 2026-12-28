@@ -9,7 +9,7 @@ const bo = { learnerId: "id-of-bo", email: "bo", token: "u" };
 interface Listeners {
   sight?: (isInSight: boolean) => void;
   signal?: () => void;
-  arrive?: () => void;
+  tap?: () => void;
 }
 
 interface Phone {
@@ -30,9 +30,16 @@ async function start(signedIn = true) {
   const phone: Phone = { minutes: 0, waits: false };
   const tell: Listeners = {};
   const looks: ExchangeWish[] = [];
+  const pauses: number[] = [];
+  const ends: (() => void)[] = [];
   await exchangeAtMoments({
     session,
     now: () => phone.minutes * 60_000,
+    sleep: (ms) =>
+      new Promise((resolve) => {
+        pauses.push(ms);
+        ends.push(resolve);
+      }),
     exchange: async (wish = {}) => {
       looks.push(wish);
       if (wish.onlyIfWaiting === true) await phone.looking;
@@ -46,7 +53,7 @@ async function start(signedIn = true) {
     surroundings: {
       onSight: (listener) => (tell.sight = listener),
       onSignal: (listener) => (tell.signal = listener),
-      onArrival: (listener) => (tell.arrive = listener),
+      onTap: (listener) => (tell.tap = listener),
     },
   });
   /** Lets the result of an exchange arrive. */
@@ -64,7 +71,10 @@ async function start(signedIn = true) {
     leave: () => then(() => tell.sight?.(false)),
     comeBack: () => then(() => tell.sight?.(true)),
     signalBack: () => then(() => tell.signal?.()),
-    arrive: () => then(() => tell.arrive?.()),
+    pauses,
+    tap: () => then(() => tell.tap?.()),
+    /** Ends the pause after the tap with this number. */
+    rest: (tap: number) => then(() => ends[tap]?.()),
     write: (next: typeof ann | null) => then(() => session.write(next)),
   };
 }
@@ -117,29 +127,39 @@ test("who comes back while the app still looks for what waits gets news", async 
   expect(await app.comeBack()).toBe(2);
 });
 
-test("another page sends what waits when the last exchange is over five minutes old", async () => {
+test("five seconds after the last tap what waits is sent, also right after a start", async () => {
   const app = await start();
   app.phone.waits = true;
-  app.phone.minutes = 4;
-  expect(await app.arrive()).toBe(1);
-  app.phone.minutes = 5;
-  expect(await app.arrive()).toBe(2);
-  app.phone.waits = true;
-  expect(await app.arrive()).toBe(2);
+  await app.tap();
+  await app.tap();
+  expect(app.wishes, "somebody may tap once more").toHaveLength(1);
+  expect(await app.rest(0), "it was not the last tap").toBe(1);
+  expect(await app.rest(1)).toBe(2);
+  expect(app.wishes.at(-1)).toEqual({ onlyIfWaiting: true, afterOthers: true });
+  expect(app.pauses).toEqual([5_000, 5_000]);
 });
 
-test("with nothing to send, not every page looks for it", async () => {
+test("a tap that leaves nothing to send asks the server nothing", async () => {
   const app = await start();
-  app.phone.minutes = 6;
-  for (const minutes of [6, 7, 10.9]) {
-    app.phone.minutes = minutes;
-    await app.arrive();
-  }
+  await app.tap();
+  expect(await app.rest(0)).toBe(1);
   expect(app.looks).toHaveLength(2);
-  app.phone.minutes = 11;
-  await app.arrive();
-  expect(app.looks).toHaveLength(3);
-  expect(app.wishes).toHaveLength(1);
+});
+
+test("while what waits after a tap is on its way, no other tap queues behind it", async () => {
+  const app = await start();
+  const { promise, resolve } = Promise.withResolvers<void>();
+  app.phone.stuck = promise;
+  app.phone.waits = true;
+  await app.tap();
+  expect(await app.rest(0)).toBe(2);
+  await app.tap();
+  expect(await app.rest(1)).toBe(2);
+  resolve();
+  await promise;
+  app.phone.waits = true;
+  await app.tap();
+  expect(await app.rest(2)).toBe(3);
 });
 
 test("within a minute the signal does not ask twice", async () => {
@@ -188,7 +208,8 @@ test("a request that the server cannot read is not repeated before the next star
   app.results.push("refused");
   await app.leave();
   app.phone.minutes = 600;
-  for (const again of [app.leave, app.comeBack, app.signalBack, app.arrive]) await again();
+  for (const again of [app.leave, app.comeBack, app.signalBack, app.tap]) await again();
+  await app.rest(0);
   expect(app.wishes).toHaveLength(2);
 });
 

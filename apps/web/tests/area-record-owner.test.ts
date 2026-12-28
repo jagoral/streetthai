@@ -163,7 +163,7 @@ async function appOfAnn() {
       return new Promise(() => {});
     },
     sleep: () => new Promise(() => {}),
-    surroundings: { onSight: () => {}, onSignal: () => {}, onArrival: () => {} },
+    surroundings: { onSight: () => {}, onSignal: () => {}, onTap: () => {} },
     now: () => 0,
     today: () => today,
     newId: () => `id-${(names += 1)}`,
