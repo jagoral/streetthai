@@ -62,7 +62,7 @@ export function SayItStage({
           audio={audio}
           sizes={width >= 1800 ? largeSizes : sizes}
         />
-        <div className="sticky bottom-0 z-10 bg-background pb-3">
+        <div className="sticky bottom-0 z-10 bg-background pb-3 after:absolute after:inset-x-0 after:top-full after:h-[calc(0.625rem+4*var(--air))] after:bg-background">
           <div className="mx-auto w-full max-w-md">
             <SayItKeys
               said={said}
@@ -83,7 +83,7 @@ export function SayItStage({
           </div>
         </div>
       </div>
-      <NotEverything className="shrink-0 pt-3 grand:text-ui-md" />
+      <NotEverything className="shrink-0 pt-5 grand:text-ui-md" />
     </div>
   );
 }
