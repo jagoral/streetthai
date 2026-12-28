@@ -22,7 +22,8 @@ export function useProgressHere(
       const found = await left?.look().catch(() => undefined);
       if (isOver || found === undefined) return;
       setHere(found);
-      if (found.isAllSent === false) next = setTimeout(() => void look(), lookAgainMs);
+      if (found.isAllSent === false || found.isAllSent === "asked")
+        next = setTimeout(() => void look(), lookAgainMs);
     }
     void look();
     return () => {
@@ -36,8 +37,8 @@ export function useProgressHere(
 
 /** Under the address of whoever is signed in. */
 export function signedInDetail({ isAllSent }: ProgressHere): string {
-  if (isAllSent === undefined) return "Signed in with email";
+  if (isAllSent === undefined || isAllSent === "asked") return "Signed in with email";
   return isAllSent
     ? "Signed in. Your progress is in your account."
-    : "Signed in. Your newest progress is not in your account yet.";
+    : "Signed in. Your newest progress is not in your account yet. The app tries again by itself.";
 }

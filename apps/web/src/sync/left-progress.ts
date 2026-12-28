@@ -2,7 +2,15 @@ import { isConfirmed } from "@streetthai/progress";
 import { placesKey } from "../features/topics/places.ts";
 import type { ProgressHere } from "../features/settings/left-progress.ts";
 import type { SessionStore } from "../billing/session-store.ts";
-import { areaKey, endedKey, keysOf, ownerKey, removedKey, type AreaStorage } from "../lib/area.ts";
+import {
+  areaKey,
+  endedKey,
+  isVouched,
+  keysOf,
+  ownerKey,
+  removedKey,
+  type AreaStorage,
+} from "../lib/area.ts";
 import { leaveEndedArea, removeLeftProgress, type SharedBrowser } from "../lib/area-owners.ts";
 import { endedAreas } from "../lib/ended-area.ts";
 import type { AreaRecord, LookedAt } from "./area-record.ts";
@@ -34,10 +42,12 @@ export function createLeftProgress(
         isAllSent:
           signedIn === null
             ? undefined
-            : await record.look().then(
-                ({ now }) => isConfirmed(now),
-                () => undefined,
-              ),
+            : !isVouched(area.openStorage(), signedIn.token)
+              ? "asked"
+              : await record.look().then(
+                  ({ now }) => isConfirmed(now),
+                  () => undefined,
+                ),
         others: areasOfOthers(all, signedIn?.learnerId)
           .filter((prefix) => !known.includes(prefix))
           .map((id) => ({ id, hint: all.getItem(id + endedKey) ?? undefined })),

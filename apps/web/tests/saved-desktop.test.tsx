@@ -40,16 +40,16 @@ test("the ring around the way back stays clear of the title", async () => {
 });
 
 test.each([1024, 1280, 1440, 1920])(
-  "at %i px the message covers nothing and moves nothing, also beside a reply",
+  "at %i px the longest message is whole, covers nothing and moves nothing, also beside a reply",
   async (width) => {
     await page.viewport(width, 800);
-    const app = await mountApp("/phrases/how-much/replies");
+    const app = await mountApp("/phrases/how-much/replies", { savedPlace: "inAccount" });
     app.clock.hold();
     await expect.element(heading("One hundred baht")).toBeVisible();
     const title = boxOf(heading("One hundred baht").element());
     await userEvent.keyboard("1");
     await save.click();
-    await expect.element(status).toHaveTextContent("Saved on this device");
+    await expect.element(status).toHaveTextContent("Saved. It goes to your account too.");
     await expect.poll(app.stored).toEqual(["how-much"]);
     expect(boxOf(save.element()).width).toBe(width < 1200 ? 44 : 102);
     await userEvent.keyboard("1");

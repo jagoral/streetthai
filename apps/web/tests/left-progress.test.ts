@@ -8,6 +8,8 @@ import {
   offeredToKey,
   ownerKey,
   removedKey,
+  storageBehind,
+  vouch,
 } from "../src/lib/area.ts";
 import { createLeftProgress } from "../src/sync/left-progress.ts";
 import { mapStorage } from "./map-storage.ts";
@@ -31,11 +33,13 @@ const sent = receiveAnswer(
 function browserWith(
   areas: Readonly<Record<string, Readonly<Record<string, string>>>>,
   now = sent,
+  isAnswered = true,
 ) {
   const all = mapStorage();
   for (const [prefix, keys] of Object.entries(areas))
     for (const [name, value] of Object.entries(keys)) all.setItem(prefix + name, value);
   all.setItem(areaKey, "area-now:");
+  if (isAnswered) vouch(storageBehind(all, "area-now:"), ann.token);
   const session = createSessionStore();
   const openAll = () => all;
   const { look } = createLeftProgress(
@@ -81,6 +85,9 @@ test("before an exchange not everything is in the account", async () => {
   const { look, session } = browserWith(areas, fresh);
   session.write(ann);
   expect((await look()).isAllSent).toBe(false);
+  const asked = browserWith(areas, fresh, false);
+  asked.session.write(ann);
+  expect((await asked.look()).isAllSent, "nothing is sent before the answer").toBe("asked");
 });
 
 test("while nobody is signed in, what can be removed is not said twice", async () => {

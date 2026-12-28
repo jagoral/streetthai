@@ -23,8 +23,11 @@ export interface HiddenProgress {
 }
 
 export interface ProgressHere {
-  /** Whether the account of whoever is signed in holds everything. `undefined` when nobody is, or nobody can tell. */
-  readonly isAllSent: boolean | undefined;
+  /**
+   * Whether the account of whoever is signed in holds everything. `asked` while the app asks whose the phrases are, because
+   * nothing is sent before the answer. `undefined` when nobody is signed in, or nobody can tell.
+   */
+  readonly isAllSent: boolean | "asked" | undefined;
   /** Hidden progress of others, without what `toRemove` has. */
   readonly others: readonly HiddenProgress[];
   /** How many phrases of nobody wait here, unseen, for a sign-in. 0 while somebody is signed in, who is asked instead. */

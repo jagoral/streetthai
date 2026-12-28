@@ -99,7 +99,10 @@ export interface StageSaveWithMessageProps extends SaveButtonProps {
   isMessageElsewhere?: boolean;
 }
 
-/** Save on a stage with its message right under it. The message takes no room, so nothing moves for it. */
+/**
+ * Save on a stage with its message right under it. The message takes no room, so nothing moves for it. A short one begins
+ * under the word Save. A longer one ends under More, beside Save, and begins further left, so it never leaves the window.
+ */
 export function StageSaveWithMessage({
   isMessageElsewhere = false,
   ...props
@@ -110,7 +113,7 @@ export function StageSaveWithMessage({
       {!isMessageElsewhere && (
         <SaveMessage
           save={props.save}
-          className="absolute top-full right-3.5 snug:right-auto snug:left-3.5 pt-0.5 text-ui-sm font-medium whitespace-nowrap grand:text-ui-md"
+          className="absolute top-full right-3.5 pt-0.5 snug:-right-13 snug:min-w-35 grand:-right-17 grand:min-w-39 text-ui-sm font-medium whitespace-nowrap grand:text-ui-md"
         />
       )}
     </div>
