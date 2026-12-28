@@ -345,6 +345,21 @@ test.each([
   },
 );
 
+test("a wish that was taken out of one dish stays out after another one was tried there", async () => {
+  await openDish("Pad kra pao");
+  await wish("Less spicy").click();
+  await everyDish("less spicy").click();
+  await backToFood();
+  await dish("Som tam").click();
+  await wish("Less spicy").click();
+  await expect.element(wish("Less spicy")).toHaveAttribute("aria-pressed", "false");
+  for (const isOn of ["true", "false"]) {
+    await wish("No chili").click();
+    await expect.element(wish("No chili")).toHaveAttribute("aria-pressed", isOn);
+    await expect.element(wish("Less spicy")).toHaveAttribute("aria-pressed", "false");
+  }
+});
+
 test("less spicy comes back after no chili was tried, and no chili needs no reason", async () => {
   await openDish("Pad kra pao");
   await wish("Less spicy").click();

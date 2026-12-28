@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide, type BallRide } from "../../ride/use-ball-ride.ts";
@@ -40,12 +40,30 @@ export interface SayIt {
 
 /**
  * Learning to say an order: each sentence alone, and then the whole order from its English. The voice speaks only on
- * Play, and the words go only when the Learner hides them.
+ * Play, and the words go only when the Learner hides them. When the order changes, the sentence that is open stays open.
  */
-export function useSayIt({ said: { lines }, audio, playbackRate, motion }: SayItOptions): SayIt {
+export function useSayIt({
+  said: { lines, lineNames },
+  audio,
+  playbackRate,
+  motion,
+}: SayItOptions): SayIt {
   const [{ at, step, isHeard, isEnglishOnly }, setPlace] = useState<Place>(start);
   const isWhole = at === lines.length;
   const [last, setLast] = useState(0);
+  const [names, setNames] = useState(lineNames);
+  const isOtherOrder = names.join() !== lineNames.join();
+  if (isOtherOrder) {
+    setNames(lineNames);
+    setLast(0);
+    const name = names[at];
+    const place = name === undefined ? wholeOf(lineNames) : lineNames.indexOf(name);
+    setPlace(
+      name === undefined || place === -1
+        ? { ...start, at: Math.max(0, place) }
+        : { at: place, step, isHeard, isEnglishOnly },
+    );
+  }
   const playback = useSpokenLines({
     audio,
     urls: clipsOf(isWhole ? lines : lines.slice(at, at + 1)),
@@ -58,6 +76,13 @@ export function useSayIt({ said: { lines }, audio, playbackRate, motion }: SayIt
       })),
   });
   if (playback.at !== undefined && playback.at !== last) setLast(playback.at);
+  const { stop } = playback;
+  const order = lineNames.join();
+  const saidOrder = useRef(order);
+  useEffect(() => {
+    if (saidOrder.current !== order) stop();
+    saidOrder.current = order;
+  }, [order, stop]);
   const line = isWhole ? last : at;
   const [first] = lines;
   const ride = useBallRide({
@@ -107,4 +132,9 @@ interface Place {
 }
 
 const start: Place = { at: 0, step: "listen", isHeard: false, isEnglishOnly: false };
+/** Where the whole order stands after its sentences. An order of one sentence is that sentence. */
+function wholeOf(names: readonly string[]): number {
+  return names.length === 1 ? 0 : names.length;
+}
+
 const silence = { syllables: [] };

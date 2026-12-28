@@ -137,15 +137,15 @@ export function useDishOrder(
       const isIn = plate.chosen.includes(id);
       const other = insteadOf.get(id);
       const others = plate.chosen.filter((one) => one !== id && one !== other);
-      const wasThere = replaced?.slug === slug && replaced.by === id;
+      const tried = replaced?.slug === slug && replaced.by === id ? replaced : undefined;
       const comesBack =
         isIn &&
         other !== undefined &&
-        (wasThere || memory.everywhere.includes(other)) &&
+        (tried?.wasThere ?? memory.everywhere.includes(other)) &&
         usual.some((change) => change.id === other);
       const back = comesBack ? [other] : [];
       if (other !== undefined)
-        setReplaced(!isIn && plate.chosen.includes(other) ? { slug, by: id } : undefined);
+        setReplaced(isIn ? undefined : { slug, by: id, wasThere: plate.chosen.includes(other) });
       const asked = isIn ? [...others, ...back] : [...others, id];
       put({ ...plate, chosen: asked }, isIn ? undefined : id);
     },
@@ -156,10 +156,12 @@ export function useDishOrder(
   };
 }
 
-/** The wish on the dish `slug` that took the place of the one that says something else about the chili. */
+/** The wish on the dish `slug` that was tried last in place of the one that says something else about the chili. */
 interface Replaced {
   readonly slug: string;
   readonly by: OrderChangeId;
+  /** Whether the other one was in the order. Where the Learner had taken it out, it stays out. */
+  readonly wasThere: boolean;
 }
 
 /** What was brought into the order of the dish `slug` since it opened. */

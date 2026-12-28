@@ -346,7 +346,7 @@ function Order({
     >
       {isLearning ? (
         <SayItStage
-          key={`${voice} ${said.lineNames.join(" ")}`}
+          key={voice}
           said={said}
           audio={audio}
           slower={slower}

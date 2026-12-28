@@ -215,6 +215,26 @@ test("on a laptop Play and the ways on stay in sight under a long order", async 
   await expect.element(button(withoutWords)).toBeInViewport({ ratio: 1 });
 });
 
+test("on a laptop a wish that is added or taken out during the practice leaves the Learner in place", async () => {
+  const audio = await learn(1280, 800, ["Less oil"]);
+  await tab("Less oil").click();
+  await hearAll(audio, "Play this sentence");
+  await button(withoutWords).click();
+  await button("Fried egg").click();
+  await expect.element(tab("Fried egg")).toBeVisible();
+  await isOpen("Less oil");
+  expect(wordsShow()).toBe(false);
+  await tab("Whole order").click();
+  await button("Fried egg").first().click();
+  await expect.element(tab("Fried egg")).not.toBeInTheDocument();
+  await isOpen("Whole order");
+  await tab("Less oil").click();
+  await button("Less oil").first().click();
+  await expect
+    .element(page.getByRole("heading", { name: "Pad kra pao with minced pork" }))
+    .toBeVisible();
+});
+
 test("a new letter opens the help of the sound intro, in place", async () => {
   await learn(390, 844, ["Less oil"]);
   await button("Less oil").click();
