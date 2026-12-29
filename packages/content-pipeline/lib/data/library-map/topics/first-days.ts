@@ -53,7 +53,7 @@ export const firstDays: MapTopic = {
         },
         {
           id: "thank-you-so-much",
-          hint: "Keep the line, the Word Meanings and the replies. The first reply is the card no-worries, word for word. The tip, in exactly these words: Say it when somebody really helped you, such as a stranger who showed you the way. For something small, kɔ̀ɔp-kun is enough.",
+          hint: "The line is only kɔ̀ɔp-kun, mâak, the shortest that still says clearly more than kɔ̀ɔp-kun. Keep these two Word Meanings and the replies. The first reply is the card no-worries, word for word. The tip, in exactly these words: Say it when somebody really helped you, such as a stranger who showed you the way. For something small, kɔ̀ɔp-kun is enough.",
           meaning: "Thank you so much.",
           fullerVersionOf: "thank-you",
           intent: "Thank someone warmly for help or a small gift.",

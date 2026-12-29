@@ -13644,10 +13644,10 @@
     "date": "2026-12-26"
   },
   "thank-you-so-much": {
-    "textHash": "712f99a13d00f44a7c5a98577eaa67c1d328bcdf902d25bb8c7885cfc74b1c2f",
+    "textHash": "0a1221e897caf0810958ef8c47408764871c98ce7e33df61cd8269d622291c9d",
     "verdict": "approve",
-    "risk": "medium",
-    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ขอบคุณมากครับ\"."],
+    "risk": "low",
+    "reasons": [],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -13664,7 +13664,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-27"
+    "date": "2026-12-29"
   },
   "that-hurts": {
     "textHash": "1706ae15c3e687a5f060e8565cdc260e0dc06e5cc36f5088b01c49ee51697424",
