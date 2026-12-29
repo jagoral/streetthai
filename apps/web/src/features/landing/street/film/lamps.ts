@@ -24,21 +24,6 @@ export interface LampsOptions {
   readonly wardrobe: Wardrobe;
 }
 
-interface Lamp {
-  readonly drawings: readonly SVGElement[];
-  readonly button: HTMLElement;
-  readonly isFree: boolean;
-  readonly place: LampPlace;
-  readonly swings: Spring;
-  isLit: boolean;
-}
-
-interface LampPlace {
-  readonly left: number;
-  readonly top: number;
-  readonly radius: number;
-}
-
 export function createLamps(options: LampsOptions): Lamps {
   const { page, room, wardrobe } = options;
   const lamps = findLamps(options);
@@ -97,6 +82,21 @@ export function nightSeenAt(room: FilmWindow, night: NightStreet, camera: Camera
 }
 
 export const lastLamp = 23;
+
+interface Lamp {
+  readonly drawings: readonly SVGElement[];
+  readonly button: HTMLElement;
+  readonly isFree: boolean;
+  readonly place: LampPlace;
+  readonly swings: Spring;
+  isLit: boolean;
+}
+
+interface LampPlace {
+  readonly left: number;
+  readonly top: number;
+  readonly radius: number;
+}
 
 const firstLampAtRightEdge = 21;
 

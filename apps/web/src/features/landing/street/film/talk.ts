@@ -5,6 +5,7 @@ import type { Wardrobe } from "./wardrobe.ts";
 
 export interface Talk {
   press(line: HTMLElement): void;
+  say(line: HTMLElement): void;
   answer(): void;
   arrive(stop: StopName): void;
   leave(): void;
@@ -18,9 +19,11 @@ export interface TalkOptions {
   readonly wardrobe: Wardrobe;
   onSound(isOn: boolean): void;
   onTrouble(hasTrouble: boolean): void;
+  later?(run: () => void, milliseconds: number): ReturnType<typeof setTimeout>;
 }
 
-export function createTalk({ page, voice, wardrobe, onSound, onTrouble }: TalkOptions): Talk {
+export function createTalk(options: TalkOptions): Talk {
+  const { page, voice, wardrobe, onSound, onTrouble, later = setTimeout } = options;
   let isOn: boolean | undefined;
   let here: StopName | undefined;
   let turn = 0;
@@ -53,16 +56,24 @@ export function createTalk({ page, voice, wardrobe, onSound, onTrouble }: TalkOp
     const own = ++turn;
     onTrouble(false);
     for (const [index, line] of lines.entries()) {
-      if (index > 0) await new Promise((next) => (waiting = setTimeout(next, betweenLines)));
+      if (index > 0)
+        await new Promise<void>((next) => (waiting = later(() => next(), betweenLines)));
       if (own !== turn) return;
       heard.add(line);
       invite();
       const outcome = await voice.say(line);
-      if (own !== turn) return;
-      if (outcome === "failed") heard.delete(line);
-      if (outcome === "failed") onTrouble(true);
-      if (outcome !== "heard") return;
+      if (outcome === "failed") {
+        heard.delete(line);
+        onTrouble(true);
+      }
+      if (own !== turn || outcome !== "heard") return;
     }
+  }
+
+  function sayWith(line: HTMLElement): void {
+    if (isOn === undefined) setSound(true);
+    const atDoor = linesAt("door");
+    void sayAll(atDoor[0] === line ? atDoor : [line]);
   }
 
   return {
@@ -71,9 +82,10 @@ export function createTalk({ page, voice, wardrobe, onSound, onTrouble }: TalkOp
         turn += 1;
         return voice.stop();
       }
-      if (isOn === undefined) setSound(true);
-      const atDoor = linesAt("door");
-      void sayAll(atDoor[0] === line ? atDoor : [line]);
+      sayWith(line);
+    },
+    say(line) {
+      if (isOn !== false && voice.said?.line !== line) sayWith(line);
     },
     answer() {
       if (isOn === undefined) setSound(true);
@@ -86,12 +98,13 @@ export function createTalk({ page, voice, wardrobe, onSound, onTrouble }: TalkOp
       if (isOn !== true || lines.every((line) => heard.has(line))) return;
       clearTimeout(waiting);
       const own = ++turn;
-      waiting = setTimeout(() => {
+      waiting = later(() => {
         if (own === turn) void sayAll(lines);
       }, afterArrival);
     },
     leave() {
       clearTimeout(waiting);
+      onTrouble(false);
       here = undefined;
       turn += 1;
     },

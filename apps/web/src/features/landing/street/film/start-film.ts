@@ -23,15 +23,28 @@ import type { StopName } from "./times.ts";
 import { listenToTouches } from "./touches.ts";
 import { createVoice } from "./voice.ts";
 import { watchScenes } from "./watch-scenes.ts";
-import { createWardrobe } from "./wardrobe.ts";
+import { createWardrobe, type Wardrobe } from "./wardrobe.ts";
 
 export function startFilm(options: StreetFilmOptions): StreetFilm {
+  const [ending, wardrobe] = [new AbortController(), createWardrobe()];
+  try {
+    return runFilm(options, ending, wardrobe);
+  } catch (error) {
+    ending.abort();
+    wardrobe.undress();
+    throw error;
+  }
+}
+
+function runFilm(
+  options: StreetFilmOptions,
+  ending: AbortController,
+  wardrobe: Wardrobe,
+): StreetFilm {
   const { page, street, audio, isStill, onSound, onTrouble } = options;
   let { choice } = options;
-  const ending = new AbortController();
   const { signal } = ending;
   wearFilmStyle(signal);
-  const wardrobe = createWardrobe();
   const lines = createSpokenLines(wardrobe);
   const springs = createSprings();
   const glide = createGlide({ signal, isStill });
@@ -41,6 +54,8 @@ export function startFilm(options: StreetFilmOptions): StreetFilm {
   let acts: Acts | undefined;
   let scene: StopName | undefined = "glass";
   let hasPulled = false;
+  let bottom = 0;
+  const film = find<HTMLElement>(page, "#street-film");
   const set = () => needed(built, "its scenery");
 
   const loop = createLoop({
@@ -53,9 +68,12 @@ export function startFilm(options: StreetFilmOptions): StreetFilm {
     audio,
     lines,
     getActs: () => needed(acts, "its actors"),
-    onChange: (said) => markSaid(page, wardrobe, said),
+    onChange(said) {
+      markSaid(page, wardrobe, said);
+      if (said?.act === "road" && scene === "ride") set().ride.goBack();
+    },
     onSound: ({ act, shown }) => {
-      if (act === "road") set().ride.drive(shown.times);
+      if (act === "road" && scene === "ride") set().ride.drive(shown.times);
     },
     onMove: loop.wake,
   });
@@ -91,7 +109,7 @@ export function startFilm(options: StreetFilmOptions): StreetFilm {
   function build(): void {
     building?.abort();
     building = new AbortController();
-    const whileBuilt = AbortSignal.any([signal, building.signal]);
+    const { signal: whileBuilt } = building;
     lines.forget();
     built = buildFilmSet({
       page,
@@ -101,6 +119,7 @@ export function startFilm(options: StreetFilmOptions): StreetFilm {
       springs,
       signal: whileBuilt,
     });
+    bottom = film.offsetHeight;
     prepareActs();
     watch(whileBuilt);
     loop.wake();
@@ -129,7 +148,6 @@ export function startFilm(options: StreetFilmOptions): StreetFilm {
       onLeave: talk.leave,
       onArrive(stop) {
         if (stop === "near") hasPulled = true;
-        if (stop === "ride") set().ride.goBack();
         if (stop === "stall" && !isStill) set().studio.faces.wave();
         set().lightLamps(stop);
         talk.arrive(stop);
@@ -145,12 +163,14 @@ export function startFilm(options: StreetFilmOptions): StreetFilm {
       studio.stage.clientHeight === view.height &&
       seen.offsetHeight === map.gap;
     if (isSame) return;
-    const at = window.scrollY / map.gap;
+    const below = window.scrollY - bottom;
+    const here = map.scenes[Math.round(window.scrollY / map.gap)]?.name ?? "end";
     voice.stop();
     build();
-    if (at < map.scenes.length - 0.5) jumpTo(Math.round(at) * set().map.gap);
+    jumpTo(below > -0.5 * map.gap ? bottom + Math.max(0, below) : set().map.placeOf(here));
   }
 
+  signal.addEventListener("abort", () => building?.abort());
   build();
   window.addEventListener("resize", fitWindow, { signal });
   const getStudio = () => set().studio;
@@ -181,7 +201,7 @@ export function startFilm(options: StreetFilmOptions): StreetFilm {
     getStudio,
     onPull: () => (hasPulled = true),
     onLetGo(name) {
-      talk.press(find<HTMLElement>(page, `#street-tone [data-line="${name}"]`));
+      talk.say(find<HTMLElement>(page, `#street-tone [data-line="${name}"]`));
     },
   });
 

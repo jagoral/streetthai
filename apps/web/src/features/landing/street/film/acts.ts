@@ -24,7 +24,7 @@ export interface ActsOptions {
   readonly tea: Tea;
   readonly app: DrawnLine;
   readonly road: DrawnLine;
-  readonly ride: Pick<RideAct, "follow">;
+  readonly ride: Pick<RideAct, "follow" | "rest">;
   isEnd(): boolean;
 }
 
@@ -41,7 +41,10 @@ export function createActs(options: ActsOptions): Acts {
         small.light(now, times);
         ride.follow(now);
       },
-      rest: () => road.rest(),
+      rest() {
+        road.rest();
+        ride.rest();
+      },
     },
     cat: {
       at: (now, { times }) => faces.speak("cat", openness(now, times)),
@@ -50,11 +53,11 @@ export function createActs(options: ActsOptions): Acts {
     dog: {
       at(now, { times }) {
         faces.speak("dog", openness(now, times));
-        if (isEnd()) faces.lookBack("night", true);
+        if (isEnd()) faces.lookBack(true);
       },
       rest() {
         faces.close("dog");
-        faces.lookBack("night", false);
+        faces.lookBack(false);
       },
     },
     bee: {
@@ -76,6 +79,13 @@ export function createActs(options: ActsOptions): Acts {
   };
 }
 
+export function actOf(line: HTMLElement, { id }: ShownLine): ActName | undefined {
+  const scene = line.closest(".scene")?.id;
+  if (scene === "street-glass") return "glass";
+  if (scene === "street-app" && id === "order") return "app";
+  return speakers[id];
+}
+
 interface SmallRoad {
   light(now: number, times: VoiceTimes): void;
 }
@@ -91,13 +101,6 @@ function createSmallRoad(page: HTMLElement, wardrobe: Wardrobe): SmallRoad {
         wardrobe.toggle(word, "is-lit", now >= (starts[first] ?? 0));
     },
   };
-}
-
-export function actOf(line: HTMLElement, { id }: ShownLine): ActName | undefined {
-  const scene = line.closest(".scene")?.id;
-  if (scene === "street-glass") return "glass";
-  if (scene === "street-app" && id === "order") return "app";
-  return speakers[id];
 }
 
 const speakers = {

@@ -558,10 +558,6 @@
     text-decoration: none;
   }
 
-  #street-bar .logo.wait {
-    pointer-events: none;
-  }
-
   #street-bar .logo:focus-visible {
     opacity: 1 !important;
   }

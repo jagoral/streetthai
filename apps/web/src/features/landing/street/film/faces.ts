@@ -8,7 +8,7 @@ export interface Faces {
   speak(face: Face, share: number): void;
   close(face: Face): void;
   greet(greeting: Greeting): void;
-  lookBack(when: "day" | "night", isBack: boolean): void;
+  lookBack(isBack: boolean): void;
   blink(face: Face): void;
   wave(): void;
   draw(): void;
@@ -63,8 +63,8 @@ export function createFaces(world: Element, springs: Springs): Faces {
       for (const arm of forearms) turn(arm, wave, "-78 72");
       for (const head of beeHeads) setTransform(head, `translate(0 ${nod.toFixed(2)})`);
     },
-    lookBack(when, isBack) {
-      const name = when === "day" ? "dog-head" : "night-dog-head";
+    lookBack(isBack) {
+      const name = "night-dog-head";
       for (const back of copiesOf(world, `${name}-back`))
         setAttributeIfChanged(back, "display", isBack ? "inline" : "none");
       for (const side of copiesOf(world, name))

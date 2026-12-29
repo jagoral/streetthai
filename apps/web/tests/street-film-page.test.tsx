@@ -2,8 +2,10 @@ import { beforeEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import type { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { loadStreetFilm, type StreetFilm } from "../src/features/landing/street/street-film.ts";
+import { createTalk } from "../src/features/landing/street/film/talk.ts";
+import { createWardrobe } from "../src/features/landing/street/film/wardrobe.ts";
 import { mountLanding, street, useLandingStyles } from "./landing-harness.tsx";
-import { boxOf, type Box, type PageSize } from "./screen-checks.ts";
+import { boxOf, changeSize, type Box, type PageSize } from "./screen-checks.ts";
 
 useLandingStyles();
 
@@ -108,9 +110,54 @@ test("the dot moves only with a voice, and after the first tap each scene says i
   await page.getByRole("button", { name: "Turn off sound" }).click();
   await expect.poll(() => landing.querySelector(".sounds-now")).toBeNull();
   await goTo("ride", landing);
-  expect(audio.started.at(-1)).toBe(percent?.said.clip.url);
   await page.getByRole("button", { name: "Turn on sound" }).click();
   await expect.poll(() => audio.started.at(-1)).toBe(stop?.said.clip.url);
+});
+
+test("a scene that comes says its line only while the sound is on, and only once", async () => {
+  const { landing } = await mountFilm();
+  const waits: (() => void)[] = [];
+  const said: (string | undefined)[] = [];
+  const talk = createTalk({
+    page: landing,
+    wardrobe: createWardrobe(),
+    voice: {
+      said: undefined,
+      say: async ({ dataset }) => {
+        said.push(dataset["line"]);
+        return "heard";
+      },
+      stop: () => {},
+    },
+    onSound: () => {},
+    onTrouble: () => {},
+    later: (run) => {
+      waits.push(run);
+      return setTimeout(() => {}, 0);
+    },
+  });
+  const comes = (scene: "stall" | "ride" | "driver") => {
+    talk.leave();
+    talk.arrive(scene);
+    for (const run of waits.splice(0)) run();
+  };
+  comes("stall");
+  expect(said).toEqual([]);
+  talk.turnSound(true);
+  comes("ride");
+  comes("stall");
+  comes("ride");
+  talk.turnSound(false);
+  comes("driver");
+  expect(said).toEqual(["percent", "stop"]);
+});
+
+test("whoever turns the phone stays in the same scene", async () => {
+  const { landing } = await mountFilm();
+  await goTo("end", landing);
+  await changeSize(844, 390);
+  await expect.poll(() => scenesInPicture(landing)).toEqual(["street-end"]);
+  expect(window.scrollY).toBe(9 * 390);
 });
 
 test("a clip that does not load says so, and the next one takes the words away", async () => {

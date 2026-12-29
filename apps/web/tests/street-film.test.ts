@@ -98,6 +98,14 @@ const pushesOf: Readonly<Record<string, readonly [Way[], readonly Push[]]>> = {
   ],
   "a soft swipe": [[1], swipe({ peak: 6, tail: 14 })],
   "a hard swipe with a long tail": [[1], swipe({ peak: 260, tail: 90 })],
+  "a hard swipe whose tail comes in lumps while the page is busy": [
+    [1],
+    inLumps(swipe({ peak: 200, tail: 90 })),
+  ],
+  "one second of slow dragging": [
+    [1],
+    range(0, 1200, 16).map((time) => ({ time, delta: 9 + (time % 5) })),
+  ],
   "a swipe back": [[-1], swipe({ peak: -80, tail: 40 })],
   "a second swipe while the first one still runs out": [
     [1, 1],
@@ -151,6 +159,15 @@ function swipe({ peak, tail, from = 0 }: Swipe): readonly Push[] {
     const rises = Math.min(1, (step + 1) / 5);
     const falls = Math.exp(-Math.max(0, step - 5) / (tail / 4));
     return { time: from + step * 16, delta: peak * rises * falls };
+  });
+}
+
+function inLumps(pushes: readonly Push[]): readonly Push[] {
+  return pushes.flatMap((push, index) => {
+    if (index < 25) return [push];
+    if (index % 5 < 4) return [];
+    const lump = pushes.slice(index - 4, index + 1);
+    return [{ time: push.time, delta: lump.reduce((sum, { delta }) => sum + delta, 0) }];
   });
 }
 

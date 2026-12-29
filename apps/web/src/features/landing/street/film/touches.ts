@@ -84,11 +84,11 @@ export function listenToTouches(options: TouchOptions): void {
     "pointermove",
     ({ clientX, clientY, pointerType }) => {
       const { isStill, room, tea } = getStudio();
-      if (isStill) return;
+      if (isStill || pointerType !== "mouse") return;
       const scene = getScene();
       look(getStudio(), scene, { left: clientX, top: clientY });
       wake();
-      if (scene !== "glass" || pointerType !== "mouse") return;
+      if (scene !== "glass") return;
       const by = clientX - (before ?? clientX);
       before = clientX;
       if (Math.abs(clientY - room.seaTop) >= 46 * room.unit || Math.abs(by) <= 2) return;

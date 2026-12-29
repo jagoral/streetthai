@@ -33,7 +33,8 @@ export function listenToHandle(options: HandleOptions): void {
       const shareNow = () => clamp((window.scrollY - far) / gap);
       const start = { top: event.clientY, share: shareNow() };
       const letGo = new AbortController();
-      const held = { signal: AbortSignal.any([signal, letGo.signal]) };
+      const held = { signal: letGo.signal };
+      signal.addEventListener("abort", () => letGo.abort(), held);
       ball.addEventListener(
         "pointermove",
         ({ clientY }) => {

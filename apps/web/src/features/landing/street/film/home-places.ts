@@ -62,10 +62,6 @@ export function placeWordsOnStreet(studio: Studio): void {
   wardrobe.style(button, "top", `${wordsTop.toFixed(1)}px`);
 }
 
-function liftOfFirstWords(words: Studio["road"]["words"]): number {
-  return Math.max(0, ...words.slice(0, 2).flatMap(({ parts }) => parts.map(({ lift }) => lift)));
-}
-
 export function hangMoonBesideTitle(studio: Studio): void {
   const { page, stage, room, shots } = studio;
   if (!room.isPhone) return;
@@ -76,8 +72,6 @@ export function hangMoonBesideTitle(studio: Studio): void {
   for (const moon of copiesOf(stage, "night-moon"))
     setTransform(moon, `translate(0 ${lift.toFixed(1)})`);
 }
-
-const middleOfMoon = 8;
 
 export function hideStarsBehindWords(studio: Studio): void {
   const { page, stage, room, shots } = studio;
@@ -112,6 +106,12 @@ export function hideStarsBehindWords(studio: Studio): void {
     fade(star, isHidden ? 0 : 1);
   }
 }
+
+function liftOfFirstWords(words: Studio["road"]["words"]): number {
+  return Math.max(0, ...words.slice(0, 2).flatMap(({ parts }) => parts.map(({ lift }) => lift)));
+}
+
+const middleOfMoon = 8;
 
 interface Spot {
   readonly x: number;

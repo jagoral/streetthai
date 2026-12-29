@@ -29,6 +29,28 @@ export function playWithScroll({ tracks, scenes, gap, signal }: TracksOptions): 
   else playByScript(tracks, scenes, gap, signal);
 }
 
+export function poseAt(frames: readonly TrackFrame[], at: number): Pose {
+  const next = frames.findIndex((frame) => frame.at >= at);
+  const to = frames[next === -1 ? frames.length - 1 : next] ?? hidden;
+  const from = next > 0 ? (frames[next - 1] ?? to) : to;
+  const share = to.at === from.at ? 1 : clamp((at - from.at) / (to.at - from.at));
+  return {
+    x: mix(from.x, to.x, share),
+    y: mix(from.y, to.y, share),
+    turn: mix(from.turn, to.turn, share),
+    scale: mix(from.scale, to.scale, share),
+    opacity: mix(from.opacity, to.opacity, share),
+  };
+}
+
+export function withoutRepeats(frames: readonly TrackFrame[]): readonly TrackFrame[] {
+  return frames.filter((frame, index) => {
+    const [before, after] = [frames[index - 1], frames[index + 1]];
+    if (before === undefined || after === undefined) return true;
+    return !isSamePose(before, frame) || !isSamePose(frame, after);
+  });
+}
+
 function playByBrowser(
   tracks: readonly Track[],
   scenes: number,
@@ -94,20 +116,6 @@ function playByScript(
   show();
 }
 
-export function poseAt(frames: readonly TrackFrame[], at: number): Pose {
-  const next = frames.findIndex((frame) => frame.at >= at);
-  const to = frames[next === -1 ? frames.length - 1 : next] ?? hidden;
-  const from = next > 0 ? (frames[next - 1] ?? to) : to;
-  const share = to.at === from.at ? 1 : clamp((at - from.at) / (to.at - from.at));
-  return {
-    x: mix(from.x, to.x, share),
-    y: mix(from.y, to.y, share),
-    turn: mix(from.turn, to.turn, share),
-    scale: mix(from.scale, to.scale, share),
-    opacity: mix(from.opacity, to.opacity, share),
-  };
-}
-
 const hidden: TrackFrame = { at: 0, x: 0, y: 0, turn: 0, scale: 1, opacity: 0 };
 
 function styleOf(frame: TrackFrame): string {
@@ -116,14 +124,6 @@ function styleOf(frame: TrackFrame): string {
 
 function transformOf({ x, y, turn, scale }: Pose): string {
   return `translate(${+x.toFixed(2)}px,${+y.toFixed(2)}px) rotate(${+turn.toFixed(3)}deg) scale(${+scale.toFixed(5)})`;
-}
-
-export function withoutRepeats(frames: readonly TrackFrame[]): readonly TrackFrame[] {
-  return frames.filter((frame, index) => {
-    const [before, after] = [frames[index - 1], frames[index + 1]];
-    if (before === undefined || after === undefined) return true;
-    return !isSamePose(before, frame) || !isSamePose(frame, after);
-  });
 }
 
 function isSamePose(one: Pose, other: Pose): boolean {

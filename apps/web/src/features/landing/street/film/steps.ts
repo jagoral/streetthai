@@ -1,5 +1,5 @@
 import { find } from "./film-error.ts";
-import type { Glide } from "./glide.ts";
+import { jumpTo, type Glide } from "./glide.ts";
 import { createPushes, type Way } from "./pushes.ts";
 import type { SceneMap } from "./scene-map.ts";
 
@@ -15,17 +15,27 @@ export function listenToSteps({ page, signal, glide, getMap }: StepsOptions): vo
   const pushes = createPushes();
   let isSpent = false;
 
-  function isFree(way: Way): boolean {
+  function isInQuestions(way: Way): boolean {
     const end = film.offsetHeight;
-    if (glide.goal !== undefined) return false;
-    return way > 0 ? window.scrollY > end - 1 : window.scrollY > end + 1;
+    const place = glide.goal ?? window.scrollY;
+    return way > 0 ? place > end - 1 && glide.goal !== end : place > end + 1;
   }
 
   function step(way: Way): void {
     const { gap, scenes } = getMap();
     const at = (glide.goal ?? window.scrollY) / gap;
-    const next = way > 0 ? Math.floor(at + 0.01) + 1 : Math.ceil(at - 0.01) - 1;
-    glide.to(next < scenes.length ? Math.max(0, next) * gap : film.offsetHeight);
+    const last = scenes.length - 1;
+    const next = way > 0 ? Math.floor(at + 0.01) + 1 : Math.min(last, Math.ceil(at - 0.01) - 1);
+    glide.to(next > last ? film.offsetHeight : Math.max(0, next) * gap);
+  }
+
+  function scrollUpToFilm(event: WheelEvent, delta: number): void {
+    const [end, from] = [film.offsetHeight, glide.goal ?? window.scrollY];
+    if (!event.cancelable || from > end + 1.5 * window.innerHeight) return;
+    event.preventDefault();
+    const place = Math.max(end, from + delta);
+    if (glide.goal !== undefined || -delta >= oneNotch) glide.to(place);
+    else jumpTo(place);
   }
 
   page.addEventListener(
@@ -33,8 +43,10 @@ export function listenToSteps({ page, signal, glide, getMap }: StepsOptions): vo
     (event) => {
       const { deltaX, deltaY, deltaMode, ctrlKey, metaKey, timeStamp, cancelable } = event;
       if (ctrlKey || metaKey || deltaY === 0 || Math.abs(deltaX) > Math.abs(deltaY)) return;
-      const way = pushes.read(deltaY * (pixelsOf[deltaMode] ?? 1), timeStamp);
-      if (isFree(deltaY > 0 ? 1 : -1)) {
+      const delta = deltaY * (pixelsOf[deltaMode] ?? 1);
+      const way = pushes.read(delta, timeStamp);
+      if (isInQuestions(delta > 0 ? 1 : -1)) {
+        if (delta < 0) return scrollUpToFilm(event, delta);
         if (way !== undefined) isSpent = false;
         if (isSpent && cancelable) event.preventDefault();
         return;
@@ -57,13 +69,15 @@ export function listenToSteps({ page, signal, glide, getMap }: StepsOptions): vo
       const isHere = target === document.body || (target instanceof Node && page.contains(target));
       if (!isHere || (key === " " && isPressing)) return;
       const way = key === " " && shiftKey ? -1 : wayOfKey.get(key);
-      if (way === undefined || isFree(way)) return;
+      if (way === undefined || isInQuestions(way)) return;
       event.preventDefault();
       step(way);
     },
     { signal },
   );
 }
+
+const oneNotch = 50;
 
 const pixelsOf: readonly number[] = [1, 16, 400];
 

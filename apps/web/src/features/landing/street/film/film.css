@@ -83,15 +83,16 @@ html[data-snaps]:not([data-glides]) {
     }
   }
 
-  #street-bar[data-scene="glass"] .sound:not([data-on="true"]),
-  #street-bar:is(
-      [data-scene="lights"],
-      [data-scene="roof"],
-      [data-scene="last-light"],
-      [data-scene="end"],
-      [data-scene="questions"]
+  #street-bar:not(
+      [data-scene="app"],
+      [data-scene="stall"],
+      [data-scene="ride"],
+      [data-scene="driver"],
+      [data-scene="far"],
+      [data-scene="near"],
+      [data-scene="door"]
     )
-    .sound:not([data-on="true"]) {
+    .sound[data-on="not-yet"] {
     display: none;
   }
 
@@ -164,10 +165,6 @@ html[data-snaps]:not([data-glides]) {
     letter-spacing: -0.034em;
     line-height: 1.06;
     white-space: nowrap;
-    translate: 0 -50%;
-  }
-
-  #street-stall h2.is-away {
     translate: 0 -50%;
   }
 
@@ -713,6 +710,10 @@ html[data-snaps]:not([data-glides]) {
   @media (max-width: 760px), (max-aspect-ratio: 9/10) {
     .sound[data-on="not-yet"] {
       display: none;
+    }
+
+    .trouble {
+      top: calc(var(--bar) + 4 * var(--u));
     }
 
     :is(#street-stall, #street-driver, #street-door) .english {

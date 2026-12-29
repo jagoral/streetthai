@@ -38,23 +38,6 @@ export interface ViewSize {
   readonly height: number;
 }
 
-interface Seen {
-  readonly sample: Sample;
-  readonly pose: Pose;
-  readonly part: Part | undefined;
-}
-
-interface Part {
-  readonly left: number;
-  readonly top: number;
-  readonly right: number;
-  readonly bottom: number;
-}
-
-const largestZoomInOnePlate = 2.4;
-const largestPlate = 3;
-const enoughPixels = 2;
-
 export function cutPlates(thing: Thing, options: CutOptions): readonly Plate[] {
   const { samples, view, act, pixelRatio } = options;
   const detail = thing.isFine === true ? 1 : Math.min(1, enoughPixels / pixelRatio);
@@ -83,6 +66,35 @@ export function cutPlates(thing: Thing, options: CutOptions): readonly Plate[] {
   });
 }
 
+export interface Moved {
+  readonly x: number;
+  readonly y: number;
+  readonly turn: number;
+}
+
+export function movedBy(thing: Thing, { comes }: ActSpan, time: number): Moved {
+  const [from, to] = [thing.placeAt(comes), thing.placeAt(time)];
+  if (from === undefined || to === undefined) return standing;
+  return { x: to.x - from.x, y: to.y - from.y, turn: to.turn - from.turn };
+}
+
+interface Seen {
+  readonly sample: Sample;
+  readonly pose: Pose;
+  readonly part: Part | undefined;
+}
+
+interface Part {
+  readonly left: number;
+  readonly top: number;
+  readonly right: number;
+  readonly bottom: number;
+}
+
+const largestZoomInOnePlate = 2.4;
+const largestPlate = 3;
+const enoughPixels = 2;
+
 function placesInAct(thing: Thing, { comes, leaves }: ActSpan): readonly Pose[] {
   return Array.from(
     { length: 25 },
@@ -90,19 +102,7 @@ function placesInAct(thing: Thing, { comes, leaves }: ActSpan): readonly Pose[] 
   );
 }
 
-export interface Moved {
-  readonly x: number;
-  readonly y: number;
-  readonly turn: number;
-}
-
 const standing: Moved = { x: 0, y: 0, turn: 0 };
-
-export function movedBy(thing: Thing, { comes }: ActSpan, time: number): Moved {
-  const [from, to] = [thing.placeAt(comes), thing.placeAt(time)];
-  if (from === undefined || to === undefined) return standing;
-  return { x: to.x - from.x, y: to.y - from.y, turn: to.turn - from.turn };
-}
 
 function takenBack(pose: Pose, { x, y, turn }: Moved): Pose {
   return { ...pose, x: pose.x - x, y: pose.y - y, turn: pose.turn - turn };

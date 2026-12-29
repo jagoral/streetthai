@@ -15,6 +15,7 @@ export function createGlide({ signal, isStill }: GlideOptions): Glide {
   const root = document.documentElement;
   let goal: number | undefined;
   let at = 0;
+  let written = 0;
   let speed = 0;
   let before = 0;
   let frame = 0;
@@ -28,6 +29,7 @@ export function createGlide({ signal, isStill }: GlideOptions): Glide {
 
   function step(now: number): void {
     if (goal === undefined) return;
+    if (Math.abs(window.scrollY - written) > 2) return letGo();
     const seconds = clamp(now - before, 1, 50) / 1000;
     before = now;
     const [far, fade] = [at - goal, Math.exp(-pull * seconds)];
@@ -39,6 +41,7 @@ export function createGlide({ signal, isStill }: GlideOptions): Glide {
       return letGo();
     }
     jumpTo(at);
+    written = window.scrollY;
     frame = requestAnimationFrame(step);
   }
 
@@ -59,6 +62,7 @@ export function createGlide({ signal, isStill }: GlideOptions): Glide {
       }
       if (isMoving) return;
       at = window.scrollY;
+      written = at;
       before = performance.now();
       frame = requestAnimationFrame(step);
     },

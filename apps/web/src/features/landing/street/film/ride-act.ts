@@ -7,6 +7,7 @@ import type { VoiceTimes } from "./tone-stroke.ts";
 export interface RideAct {
   drive(times: VoiceTimes): void;
   follow(seconds: number): void;
+  rest(): void;
   finish(): void;
   goBack(): void;
 }
@@ -20,28 +21,23 @@ export interface RideActOptions {
   readonly isStill: boolean;
 }
 
-interface Way {
-  readonly at: number;
-  readonly time: number;
-}
-
 export function createRideAct(options: RideActOptions): RideAct {
   const { things, plates, act, shots, road, isStill } = options;
   const acting = things
     .filter(({ hasAct }) => hasAct === true)
     .map((thing) => ({ thing, plates: plates.filter((plate) => plate.thing === thing.name) }));
   let running: readonly Animation[] = [];
+  let driven: readonly Way[] = [];
   let length = 0;
-  let isOver = false;
+  let isDriving = false;
+  let isAtEnd = false;
 
   function play(way: readonly Way[], milliseconds: number): void {
     const before = running;
+    length = isStill ? 1 : milliseconds;
     running = acting.flatMap(({ thing, plates: own }) => {
       const moves = way.map(({ at, time }) => ({ offset: at, ...movedBy(thing, act, time) }));
-      const timing: KeyframeAnimationOptions = {
-        duration: isStill ? 1 : milliseconds,
-        fill: "both",
-      };
+      const timing: KeyframeAnimationOptions = { duration: length, fill: "both" };
       return own.flatMap(({ holder, turner }) => [
         holder.animate(moves.map(shifted), timing),
         ...(moves.some(({ turn }) => Math.abs(turn) > 0.01)
@@ -50,7 +46,19 @@ export function createRideAct(options: RideActOptions): RideAct {
       ]);
     });
     for (const animation of before) animation.cancel();
-    length = milliseconds;
+    driven = way;
+  }
+
+  function secondsNow(): number {
+    return Number(running[0]?.currentTime ?? 0) / 1000;
+  }
+
+  function hurryTo(isEnd: boolean): void {
+    if (isAtEnd === isEnd && !isDriving) return;
+    const now = driven.length === 0 ? act.comes : timeAt(driven, (secondsNow() * 1000) / length);
+    isDriving = false;
+    isAtEnd = isEnd;
+    play(evenWay(now, isEnd ? act.leaves : act.comes), isEnd ? 420 : 260);
   }
 
   function timeOfPlace(x: number): number {
@@ -70,39 +78,36 @@ export function createRideAct(options: RideActOptions): RideAct {
         { at: starts[index] ?? 0, time: timeOfPlace(start - front) },
         { at: ends[index] ?? 0, time: timeOfPlace(start + width - front) },
       ]);
-      const whole = last + 0.45;
+      const whole = last + parking / 1000;
       const points = [{ at: 0, time: act.comes }, ...said, { at: whole, time: act.leaves }];
       const way = Array.from({ length: 61 }, (_, step): Way => {
         const seconds = (step / 60) * whole;
         return { at: step / 60, time: softTimeAt(points, seconds) };
       });
-      isOver = true;
+      isDriving = true;
+      isAtEnd = true;
       play(way, whole * 1000);
     },
     follow(seconds) {
-      const [first] = running;
-      const now = Number(first?.currentTime ?? 0) / 1000;
-      if (Math.abs(now - seconds) < 0.06 || seconds * 1000 > length) return;
+      if (!isDriving || Math.abs(secondsNow() - seconds) < 0.06 || seconds * 1000 > length) return;
       for (const animation of running) animation.currentTime = seconds * 1000;
     },
-    finish() {
-      if (isOver) {
-        for (const animation of running)
-          if (animation.playState === "running") animation.updatePlaybackRate(5);
-        return;
-      }
-      isOver = true;
-      play(evenWay(act.comes, act.leaves), 420);
+    rest() {
+      if (isDriving && secondsNow() * 1000 < length - parking - 50) hurryTo(false);
+      isDriving = false;
     },
-    goBack() {
-      if (!isOver) return;
-      isOver = false;
-      play(evenWay(act.leaves, act.comes), 260);
-    },
+    finish: () => hurryTo(true),
+    goBack: () => hurryTo(false),
   };
 }
 
+interface Way {
+  readonly at: number;
+  readonly time: number;
+}
+
 const front = 60 * vehicleSize;
+const parking = 450;
 
 function evenWay(from: number, to: number): readonly Way[] {
   return Array.from({ length: 31 }, (_, step) => ({

@@ -9,26 +9,22 @@ export function createPushes(): Pushes {
   let before = Number.NEGATIVE_INFINITY;
   let sum = 0;
   let countedAt: number | undefined;
-  let sizes: number[] = [];
-  let lowest = Number.POSITIVE_INFINITY;
-  let highest = 0;
+  let last: readonly Turn[] = [];
+  let slowest = Number.POSITIVE_INFINITY;
 
   function begin(): void {
     sum = 0;
     countedAt = undefined;
-    sizes = [];
-    lowest = Number.POSITIVE_INFINITY;
-    highest = 0;
+    last = [];
+    slowest = Number.POSITIVE_INFINITY;
   }
 
   function isAnother(time: number): boolean {
     if (countedAt === undefined) return sum >= leastPush;
     const since = time - countedAt;
-    const [now, lately] = [meanOf(sizes.slice(-2)), meanOf(sizes.slice(-4))];
-    if (since > afterFirstSwing && now > 1.6 * lowest + 6) return true;
-    lowest = Math.min(lowest, lately);
-    highest = Math.max(highest, lately);
-    return since > whenStillPushing && lately >= 0.7 * highest;
+    if (since > afterFirstSwing && speedOf(last.slice(-2)) > 1.6 * slowest + 6) return true;
+    slowest = Math.min(slowest, speedOf(last));
+    return since > whenWheelTurnsOn && isWheelWithNotches(last);
   }
 
   return {
@@ -36,10 +32,11 @@ export function createPushes(): Pushes {
       if (delta === 0) return undefined;
       const next = delta > 0 ? 1 : -1;
       if (time - before > quiet || next !== way) begin();
+      const took = last.length === 0 ? oneFrame : Math.max(oneFrame / 2, time - before);
       way = next;
       before = time;
       sum += Math.abs(delta);
-      sizes = [...sizes.slice(-3), Math.abs(delta)];
+      last = [...last.slice(-3), { size: Math.abs(delta), took }];
       if (!isAnother(time)) return undefined;
       begin();
       countedAt = time;
@@ -48,11 +45,22 @@ export function createPushes(): Pushes {
   };
 }
 
+interface Turn {
+  readonly size: number;
+  readonly took: number;
+}
+
+const oneFrame = 16;
 const quiet = 140;
 const leastPush = 4;
 const afterFirstSwing = 320;
-const whenStillPushing = 900;
+const whenWheelTurnsOn = 900;
 
-function meanOf(sizes: readonly number[]): number {
-  return sizes.reduce((sum, size) => sum + size, 0) / sizes.length;
+function speedOf(turns: readonly Turn[]): number {
+  const total = (of: keyof Turn) => turns.reduce((sum, turn) => sum + turn[of], 0);
+  return (oneFrame * total("size")) / total("took");
+}
+
+function isWheelWithNotches(turns: readonly Turn[]): boolean {
+  return turns.length === 4 && turns.every(({ size }) => size === turns[0]?.size);
 }

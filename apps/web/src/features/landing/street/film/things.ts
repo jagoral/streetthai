@@ -23,8 +23,6 @@ export interface Things {
   readonly inFront: readonly Thing[];
 }
 
-type PlaceAt = (time: number) => Pose | undefined;
-
 export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
   const { room, times, shots, road } = scenery;
   const { unit, isPhone, height, isLow } = room;
@@ -297,6 +295,8 @@ export function seenBy({ x, y, zoom }: Camera, { width, height }: ViewSize): Pos
     opacity: 1,
   };
 }
+
+type PlaceAt = (time: number) => Pose | undefined;
 
 function cupArt(rim: number): string {
   return drawCup({ rim, surface: teaSurface() });

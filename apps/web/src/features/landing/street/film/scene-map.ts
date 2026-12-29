@@ -41,11 +41,12 @@ export function mapScenes(times: FilmTimes, gap: number, isStill: boolean): Scen
       const share = to.at === from.at ? 1 : clamp((at - from.at) / (to.at - from.at));
       return mix(from.time, to.time, share);
     },
-    placeOf: (name) =>
-      Math.max(
-        0,
-        scenes.findIndex((scene) => scene.name === name),
-      ) * gap,
+    placeOf(name) {
+      const [own, lights] = [name, "lights"].map((one) =>
+        scenes.findIndex((scene) => scene.name === one),
+      );
+      return (own === -1 ? (lights ?? 0) : (own ?? 0)) * gap;
+    },
   };
 }
 
