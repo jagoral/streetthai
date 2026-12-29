@@ -985,7 +985,6 @@
     "เสื้อผ้า": ["sʉ̂ʉa-pâa"],
     "เส้น": ["sên"],
     "เส้นเล็ก": ["sêen-lék"],
-    "เส้นใหญ่": ["sêen-yài"],
     "เหนียว": ["nǐao"],
     "เหนือ": ["nʉ̌ʉa"],
     "เหนื่อย": ["nʉ̀ai"],
@@ -5170,11 +5169,6 @@
       "within": 3,
       "commonerOrder": null
     },
-    "ยังเลยหิวแล้ว": {
-      "whole": 0,
-      "within": 0,
-      "commonerOrder": null
-    },
     "ยังเลยแล้วพี่ล่ะ": {
       "whole": 0,
       "within": 0,
@@ -5229,6 +5223,11 @@
       "whole": 6,
       "within": 188,
       "commonerOrder": null
+    },
+    "ยังไม่ได้กินหิวแล้ว": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": "ยัง ไม่ กิน ได้ หิว แล้ว"
     },
     "ยาก": {
       "whole": 22,
@@ -5513,11 +5512,6 @@
     "ราดหน้าหมู": {
       "whole": 0,
       "within": 2,
-      "commonerOrder": null
-    },
-    "ราดหน้าเส้นใหญ่หมูหนึ่งจาน": {
-      "whole": 0,
-      "within": 0,
       "commonerOrder": null
     },
     "ราดหน้าไก่": {

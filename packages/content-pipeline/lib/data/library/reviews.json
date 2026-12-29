@@ -18504,6 +18504,76 @@
       "problems": [],
       "better": null,
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "c8b7336bbca3cdd1ecdfc282afe89d7c5fb4848591549039ed306a43ce86be1c",
+      "backTranslation": {
+        "line": "I'm not eating yet. I'm hungry. (Slightly odd: the first part sounds like \"I'm not going to eat yet\", a choice to wait, which clashes with being hungry. \"I haven't eaten yet\" would normally be said with ได้, as ยังไม่ได้กิน.)",
+        "replies": ["Come and eat, go ahead.", "What would you like to have?"]
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 1,
+        "wordOrder": 1,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The first part most directly says \"I'm not eating yet\", a choice to wait, not \"I haven't eaten yet\". After the question \"Have you eaten yet?\" a listener will work it out, but it clashes with being hungry straight after. Use the common short \"not yet\" answer, or the full form that says the meal has not happened.",
+        "The word for \"I\" in the second part is needless. It is clear who is hungry, and people usually leave it out here, so the line sounds like a translation from English.",
+        "\"I'm hungry\" sounds bare and abrupt after the first part. A small word that means \"by now\" or \"very\" would make it flow.",
+        "The line is longer than it needs to be. The usual answer does not repeat the verb \"eat\" and has no word for \"I\".",
+        "The card's meaning says only \"Not yet\", but the Thai and the Word Meanings say \"still not eat\", so the learner sees a verb that the meaning does not explain.",
+        "The tip does not help with this line. It teaches how to order from a vendor, while the card is small talk with somebody the learner is getting to know. It fits only the second reply, and the order it teaches has no polite particle, so it can sound blunt to a vendor. A tip about answering \"Have you eaten yet?\" would fit better, for example that it is often a friendly greeting."
+      ],
+      "better": "ยังเลย หิวแล้วครับ",
+      "date": "2026-12-29"
+    },
+    {
+      "textHash": "da2198c3b0fc591ac534f0db7123860d6d7b153344d0becad571374f38d36b21",
+      "backTranslation": {
+        "line": "I haven't eaten yet. I'm hungry now.",
+        "replies": ["Come and eat, go ahead.", "What would you like?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The first half repeats the verb from the question as a full 'I haven't eaten yet'. A shorter 'not yet' is common here and just as respectful, and it matches the card's English 'Not yet' more closely.",
+        "The tip's claims are true, but it tells the learner to say only the one word for 'not yet', without the polite particle that the line itself keeps. On its own that word can sound curt to somebody older or less close.",
+        "The tip gives the first word as 'not yet', while the Word Meanings give it as 'still'. Both are right, but nothing on the card connects them."
+      ],
+      "better": "ยังเลย หิวแล้วครับ",
+      "date": "2026-12-29"
+    },
+    {
+      "textHash": "c7d489d15cda397f97a1d9ff0c110e5d873fee247463d545efd2f319d6e8fe5e",
+      "backTranslation": {
+        "line": "I haven't eaten yet. I'm hungry now.",
+        "replies": ["Come and eat, then.", "What would you like to have?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The first half spells out the full sentence \"I haven't eaten yet\". As an answer to \"Have you eaten yet?\", locals commonly give just the short \"not yet\" and then say they are hungry, which is shorter, just as respectful, and closer to the English on the card."
+      ],
+      "better": "ยังเลย หิวแล้วครับ",
+      "date": "2026-12-29"
     }
   ],
   "of-course": [

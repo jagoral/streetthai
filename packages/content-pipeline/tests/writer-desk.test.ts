@@ -61,7 +61,7 @@ describe("the writer desk", () => {
     const rule = rules.find((line) => line.trimStart().startsWith("- เลย="));
     const said = JSON.stringify([...committed.texts]).matchAll(/เลย=ləəi:m=(\w+)/g);
     const meanings = new Set([...said].flatMap(([, meaning]) => meaning ?? []));
-    expect(meanings).toContain("at_all");
+    expect([...meanings]).toEqual(expect.arrayContaining(["go_ahead", "right_away"]));
     expect([...meanings].filter((meaning) => !rule?.includes(meaning))).toEqual([]);
   });
 

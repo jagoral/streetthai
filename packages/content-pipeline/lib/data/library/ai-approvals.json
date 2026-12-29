@@ -9838,16 +9838,20 @@
     "date": "2026-12-25"
   },
   "not-yet-hungry": {
-    "textHash": "e20a6c88d12ac07435e25302995c0e45f376b7f13d59404e26b1e13c7399f4a7",
+    "textHash": "c7d489d15cda397f97a1d9ff0c110e5d873fee247463d545efd2f319d6e8fe5e",
     "verdict": "approve",
-    "risk": "low",
-    "reasons": [],
+    "risk": "medium",
+    "reasons": [
+      "The first half spells out the full sentence \"I haven't eaten yet\". As an answer to \"Have you eaten yet?\", locals commonly give just the short \"not yet\" and then say they are hungry, which is shorter, just as respectful, and closer to the English on the card.",
+      "Film subtitles have these words far more often in the order \"ยัง ไม่ กิน ได้ หิว แล้ว\".",
+      "Street reader (Claude Sonnet 5.6) would say \"ยังเลย หิวแล้วครับ\"."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
       "wordOrder": 2,
       "register": 2,
-      "brevity": 2,
+      "brevity": 1,
       "replies": 2,
       "consistency": 2
     },
@@ -9858,7 +9862,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-27"
+    "date": "2026-12-29"
   },
   "of-course": {
     "textHash": "b4d6071d3321fc4af831a50e753e28c9b4c513a2f37432ac2758d1c0426ec618",

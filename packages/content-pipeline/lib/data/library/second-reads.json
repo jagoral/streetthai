@@ -25579,6 +25579,138 @@
         }
       ],
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "c8b7336bbca3cdd1ecdfc282afe89d7c5fb4848591549039ed306a43ce86be1c",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ยังเลยค่ะ หิวแล้ว",
+          "marks": "22112",
+          "problem": "People would more likely say ยังเลย or ยังไม่ได้กิน than ยังไม่กิน, and the word for \"I\" before หิว is unneeded and sounds like a textbook."
+        },
+        {
+          "first": "ไปกินข้าวกันไหม",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อยากกินอะไรคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-29"
+    },
+    {
+      "textHash": "c8b7336bbca3cdd1ecdfc282afe89d7c5fb4848591549039ed306a43ce86be1c",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Literally: 'Not eating yet. I am hungry [polite].' (Man: ผม...ครับ; woman: ฉัน...ค่ะ.) Oddities: (1) ยังไม่กิน without ได้ leans toward 'not going to eat yet / don't want to eat yet', which feels slightly contradictory next to 'I'm hungry'; to clearly say 'I haven't eaten yet', spoken Thai uses ยังไม่ได้กิน or ยังเลย (e.g., ยังไม่ได้กินเลย). (2) Two bare clauses side by side with no particles like เลย or แล้ว (หิวแล้ว) sound abrupt and textbook-like. (3) Explicit pronouns are unnecessary here, and ฉัน paired with ค่ะ sounds stiff/textbook or slightly distant in everyday speech—a woman would usually drop the pronoun or use หนู/her nickname depending on who she is talking to.",
+          "marks": "11111",
+          "problem": "ยังไม่กิน leans toward 'I'm not eating yet' rather than 'I haven't eaten yet' (use ยังเลย or ยังไม่ได้กิน), and adding ผม/ฉัน before bare หิว—especially ฉัน with ค่ะ—sounds wordy and stiff compared with dropping the pronoun and saying หิวแล้ว."
+        },
+        {
+          "first": "Literally: 'Come eat a meal right away / Go ahead and come eat [polite].' (กินข้าว idiomatically means 'eat a meal', not strictly rice; ครับ/ค่ะ are correct for an invitation/imperative.) Natural everyday Thai when inviting someone to eat right now. Minor nuance: without กัน ('together'), it tells the listener to come eat rather than 'let's eat together' (มากินข้าวกันเลย), and without a softener like นะ it is brisk/direct, though ครับ/ค่ะ keeps it polite.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Literally: 'What would be good to get/have?' — i.e., 'What would you like?' or 'What should we get?' (ครับ/คะ are correct, using high-tone คะ for a question.) Completely natural, idiomatic everyday spoken Thai. Register note: เอา is everyday/casual-polite (standard among friends, family, or at a street stall; a more formal waiter would use รับอะไรดีครับ/คะ). Nothing is wrong or odd.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-29"
+    },
+    {
+      "textHash": "da2198c3b0fc591ac534f0db7123860d6d7b153344d0becad571374f38d36b21",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ยังเลยครับ หิวแล้ว",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "งั้นไปกินข้าวกันค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อยากกินอะไรคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-29"
+    },
+    {
+      "textHash": "da2198c3b0fc591ac534f0db7123860d6d7b153344d0becad571374f38d36b21",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Literally: 'Haven't eaten yet, (I'm) hungry already' (with polite statement endings ครับ / ค่ะ). Natural everyday spoken Thai, especially in reply to 'Have you eaten?'. Omitting the object (like ข้าว or อะไร) after ยังไม่ได้กิน is normal in conversation, though completely out of the blue without a prior question it is slightly elliptical. Nothing is wrong or odd.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Literally: 'Come eat (a meal) right away / go right ahead and come eat' (with polite endings ครับ / ค่ะ). Natural spoken Thai for a direct, warm invitation to join or start eating immediately; เลย adds an urging, 'don't wait / go ahead' feel. Nothing is wrong or odd, though it is the inviter calling someone over to eat rather than a guest asking to eat.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Literally: 'What would be good to take/have?' — idiomatically 'What would you like?' or 'What should we/I get?' (with polite question endings ครับ / คะ). Completely natural everyday spoken Thai, very common from a vendor/server or among friends deciding what to order. The female question particle คะ is correct. Nothing is wrong or odd.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-29"
+    },
+    {
+      "textHash": "c7d489d15cda397f97a1d9ff0c110e5d873fee247463d545efd2f319d6e8fe5e",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ยังเลย หิวแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "งั้นไปกินข้าวกันค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อยากกินอะไรคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-29"
+    },
+    {
+      "textHash": "c7d489d15cda397f97a1d9ff0c110e5d873fee247463d545efd2f319d6e8fe5e",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Literally: \"Still haven't eaten; [I'm] hungry already.\" (Subject is omitted, typically \"I\" or \"we\"; polite statement particles ครับ/ค่ะ are both right.) Natural everyday spoken Thai, especially in reply to \"Have you eaten yet?\"; used out of the blue without ข้าว (\"a meal\") or เลย (\"at all\"), ยังไม่ได้กิน is slightly clipped, though still idiomatic.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Literally: \"Come eat [a meal] right away.\" (กินข้าว = eat a meal; มา means \"come\" toward the speaker/table, not \"let's go eat\", which would use ไป; เลย adds \"right away / go right ahead\". Polite particles ครับ/ค่ะ are right for an invitation without นะ/สิ.) Natural as a host or someone already at the food inviting someone to eat immediately, though without a softener like นะ it sounds slightly brisk/direct.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Literally: \"What would be good to take/have?\" — in everyday Thai either \"What would you like [to get/order]?\" (vendor/host to guest) or \"What should [we/I] get?\" (deciding together). Polite question particles ครับ/คะ are both right. Completely natural everyday spoken Thai; เอา is casual-polite (street stalls, casual dining, friends), whereas formal service would use รับอะไรดี.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-29"
     }
   ],
   "of-course": [

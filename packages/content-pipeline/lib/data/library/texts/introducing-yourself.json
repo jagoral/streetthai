@@ -156,8 +156,8 @@
   },
   "not-yet-hungry": {
     "meaning": "Not yet. I'm hungry!",
-    "tip": "Lɛ́ɛo says that it has happened: gin lɛ́ɛo, I've eaten; hǐu lɛ́ɛo, I've got hungry. Not hungry? Say only yang ləəi, not yet.",
-    "line": "ยัง=yang:m=not_yet เลย=ləəi:m=at_all _ หิว=hǐu:r=hungry แล้ว=lɛ́ɛo:h=now *",
+    "tip": "Lɛ́ɛo says that it has happened: gin lɛ́ɛo, I've eaten; hǐu lɛ́ɛo, I've got hungry. Not hungry? Say yang with your polite word: not yet.",
+    "line": "ยัง=yang:m=still ไม่=mâi:f=not ได้=dâai:f=did กิน=gin:m=eat _ หิว=hǐu:r=hungry แล้ว=lɛ́ɛo:h=now *",
     "replies": [
       {
         "meaning": "Come and eat!",
