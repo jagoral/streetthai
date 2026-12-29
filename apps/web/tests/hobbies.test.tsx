@@ -11,10 +11,15 @@ import {
   hear,
   line,
   lines,
+  movements,
+  next,
+  picture,
   pictures,
   rowOf,
   say,
+  setMotion,
   shown,
+  step,
   useMovingPictures,
   word,
 } from "./moving-pictures-harness.tsx";
@@ -47,11 +52,25 @@ test("the first hobby stands open and silent, and a tap says it once", async () 
   await say(app, "go to the sea");
   await framesPassed();
   expect(app.audio.started).toHaveLength(1);
-  expect(shown()).toEqual([]);
+  expect(shown()).toHaveLength(1);
+  expect(step()).toBe("1");
   await line("Do you like going to the sea?").click();
   expect(app.audio.started.slice(1)).toEqual([
     usesOf("word-go-to-the-sea")[2]?.lines.male.clip?.url,
   ]);
+});
+
+test("the picture of the first hobby stands still until the voice of the tap", async () => {
+  await setMotion("no-preference");
+  const app = await open();
+  expect([step(), next()]).toEqual(["0", "1"]);
+  expect(movements()).toEqual([]);
+  await word("go to the sea").click();
+  await expect.poll(() => app.audio.started.length).toBe(1);
+  expect(step()).toBe("0");
+  app.audio.setClipTime({ position: 0.3, length: 1.15 });
+  await expect.poll(step).toBe("1");
+  expect(movements()).not.toEqual([]);
 });
 
 test("the mark in each line covers all words of the card", async () => {
@@ -175,10 +194,12 @@ test("the page says what a tap brings, and ends without a phrase of its own", as
   expect(document.querySelectorAll('[data-slot="closing-row"]')).toHaveLength(0);
 });
 
-test("a hobby whose lines have no sound yet plays like any word", async () => {
+test("a hobby whose lines have no sound yet opens with its picture and without lines", async () => {
   const app = await open({ ...content, getVerbUses: () => Promise.resolve([]) });
   await hear(app, "sing");
-  expect(document.querySelectorAll(".open-word")).toHaveLength(0);
+  expect(document.querySelectorAll(".open-word")).toHaveLength(1);
+  expect(rowOf("sing").querySelectorAll(picture)).toHaveLength(1);
+  expect(document.querySelectorAll(".verb-use")).toHaveLength(0);
 });
 
 test.each([
@@ -192,8 +213,8 @@ test.each([
   await hear(app, markets);
   const row = rowOf(markets);
   const box = boxOf(row);
-  const parts = [...row.querySelectorAll(".open-word-thai, .verb-use")];
-  expect(parts).toHaveLength(4);
+  const parts = [...row.querySelectorAll(`${picture}, .open-word-thai, .verb-use`)];
+  expect(parts).toHaveLength(5);
   expectNoOverlap(parts);
   const inside = [...row.querySelectorAll(".verb-use-line span, .open-word-thai")].map(boxOf);
   expect(Math.max(...inside.map(({ right }) => right))).toBeLessThan(box.right);
@@ -201,13 +222,23 @@ test.each([
   expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
 });
 
-test("with text twice as large on a small phone the longest lines stay in their row", async () => {
-  await page.viewport(320, 640);
-  await zoomText(2);
-  const app = await open();
-  await hear(app, markets);
-  expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320);
-});
+test.each([320, 360])(
+  "at %i px with text twice as large the picture covers no word, and the lines stay in their row",
+  async (width) => {
+    await page.viewport(width, 740);
+    await zoomText(2);
+    const app = await open();
+    await hear(app, markets);
+    expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(width);
+    const parts = [
+      ...rowOf(markets).querySelectorAll(
+        `${picture}, .word-lanes-english, .open-word-thai, .verb-use`,
+      ),
+    ];
+    expect(parts).toHaveLength(6);
+    expectNoOverlap(parts);
+  },
+);
 
 test("on a small phone no line of a hobby ends inside a Thai word", async () => {
   await page.viewport(320, 640);

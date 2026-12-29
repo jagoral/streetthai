@@ -21,7 +21,7 @@ const rest: SlideStart = { transform: "none" };
  * Lets the rows of a list make room for the open one. The row `at` that was tapped, or else the one that
  * closes, keeps its place under the finger, or moves only as far as it must to be seen whole. All others
  * slide to their new places. Before a tap, as `isTapped` says, a row opens where it is, and the page does
- * not scroll.
+ * not scroll. The first tap then shows the whole row, also when it stood open already.
  */
 export function useSteadyRows(
   list: RefObject<HTMLElement | null>,
@@ -32,6 +32,7 @@ export function useSteadyRows(
   const places = useRef<ReadonlyMap<Element, number>>(new Map());
   const scrolled = useRef(0);
   const wasOpen = useRef(open);
+  const wasTapped = useRef(isTapped);
 
   useLayoutEffect(() => {
     const scroller = scrollerOf(list.current);
@@ -54,8 +55,7 @@ export function useSteadyRows(
     const scroller = scrollerOf(list.current);
     const parts = partsOf(list.current);
     const placeOf = (part: Element) => part.getBoundingClientRect().top + scroller.scrollTop;
-    if (!isTapped) wasOpen.current = open;
-    if (wasOpen.current !== open) {
+    if (isTapped && (wasOpen.current !== open || !wasTapped.current)) {
       const before = (part: Element) => (places.current.get(part) ?? placeOf(part)) - from;
       const from = scrolled.current;
       const row = parts.find((part) => part.getAttribute("data-word") === (at ?? wasOpen.current));
@@ -70,8 +70,9 @@ export function useSteadyRows(
         const by = before(part) - (placeOf(part) - scroller.scrollTop);
         if (Math.abs(by) >= 1) slide(part, { transform: `translateY(${by}px)` });
       }
-      wasOpen.current = open;
     }
+    wasOpen.current = open;
+    wasTapped.current = isTapped;
     places.current = new Map(parts.map((part) => [part, layoutTop(part) + scroller.scrollTop]));
   });
 }

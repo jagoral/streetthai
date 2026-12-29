@@ -26,6 +26,7 @@ const loaders: ReadonlyMap<string, () => Promise<SetPictures>> = new Map([
   ["everyday-actions", async () => (await import("./everyday-actions.tsx")).everydayActions],
   ["where-things-are", async () => (await import("./where-things-are.tsx")).whereThingsAre],
   ["opposites", async () => (await import("./near-cheap-quiet-strong.tsx")).nearCheapQuietStrong],
+  ["free-time-activities", async () => (await import("./hobbies.tsx")).hobbies],
 ]);
 
 export const movingPictures: MovingPictures = {
