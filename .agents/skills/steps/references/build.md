@@ -29,7 +29,7 @@ When a child ends, first write its choices, hacks and findings into `REPORT.md`.
 
 **Landing a step.** Keep what both sides meant. Two steps that each pass alone can still break together, through a doubled import or the same sample data, so typecheck, lint and run the tests that both touched. After a conflict, check that nothing `main` or the other step added went missing. Git remembers a resolution, also a wrong one: when the conflict comes back, run `git rerere forget <path>` before you solve it again. Do long runs in a second worktree, because a run in your checkout holds up the next landing.
 
-**Tell the others.** When a review or a landing renames something, or fixes a failure that running children will meet too, tell each of them now, with the commit. Otherwise three children repair the same thing.
+**Tell the others.** When a review or a landing renames something, or fixes a failure that running children will meet too, tell each of them now, with the commit. Otherwise three children repair the same thing. Send a running thread one short, current list with `mode: "steer"`, because messages with mode `auto` can wait in its queue for an hour and then contradict each other. Withdraw your own old ones with `t3_queue`.
 
 When a finished step makes a line under "Not yet specified" clear, write its step files as [plan.md](plan.md) says.
 

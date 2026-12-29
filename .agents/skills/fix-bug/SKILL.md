@@ -16,6 +16,8 @@ Some bugs show only on a real screen or a real iPhone. Then record the exact ste
 
 **A flaky test is a bug** with the same path, and it goes before any other work. Rerunning it until it passes proves nothing. Find what differs between a green and a red run (order, a real clock, frames, an animation, a leftover of another test) and force the bad case, so that it fails every time. That is your red test. Then fix the cause by "Flaky test resolution" in `AGENTS.md`.
 
+To bring out a flaky browser test, make each frame 100 ms late, or run six copies of the file one after the other. A slowed processor often shows nothing. "Failed to find the current suite" in every checkout means that somebody ran a test file with plain `bun`. Check with `BUN_RUNTIME_TRANSPILER_CACHE_PATH=0`, then move only the bad entry out of `~/Library/Caches/bun/@t@`, never the whole cache.
+
 ## The cause, not the symptom
 
 Follow the wrong value back to where it starts, and fix it there. Before you change a shared function, find all its callers and fix it once, where they all pass. A guard, a retry or a `catch` at the place where the failure shows is a patch on the symptom. It is right only when the cause lies outside our code, and then the commit says so with a `Hacky:` line.

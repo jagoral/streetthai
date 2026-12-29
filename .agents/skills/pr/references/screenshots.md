@@ -33,5 +33,7 @@ Every PR that creates or changes a view under `apps/web/src/` shows what changed
 - **`gh pr edit` can fail without an error** on this repo. When the count is short, post the images with `gh pr comment <n> --body-file .pr-media/body.md --attach ...`, copy their URLs into the body, and send it through the REST API.
 - **Use the content mode "internal",** which is the default, as on staging. With `VITE_CONTENT_BUILD_MODE=user-testing` parts such as "Good to know" are missing, and the picture is wrong.
 - **A hidden browser pane** may not finish loading or animating. Check a screen that looks stuck in headless Playwright before you call it a bug.
+- **WebKit screenshots during a page transition are wrong:** they leave out named parts and show ghosts. Judge the motion from a screen recording, or in Chromium.
+- **A fresh browser asks for the polite word first** and covers the page. Set `streetthai.started.v1` and `streetthai.polite-word.v1` in the storage before you open it.
 - **Never edit files in a checkout while its browser tests run.** They load modules from disk as they go and fail like a flake.
 - **Keep `.pr-media/` until the PR is merged,** then delete it.

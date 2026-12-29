@@ -69,7 +69,7 @@ export function {name}(input: { {field}: {type} }): {result};
 
 **Public API.** What code outside this PR's files can call: exports of a package's root files, `/api/v1` routes, `bun run` scripts and their flags. Write one valid TypeScript block, a field per line, and a route as its request and response types. Components, hooks and helpers inside the app don't belong here.
 
-**Evidence.** Name the exact test that failed before and passes now, or show the output that changed. "Checks are green" is a claim. For a bug, name the guard and how it failed without the fix. A change for speed shows the median and the range of repeated, alternating runs of both variants. A changed screen gets [screenshots](references/screenshots.md), last, when the checks are green. Until then write `Screenshots follow once the checks are green.`
+**Evidence.** Name the exact test that failed before and passes now, or show the output that changed. "Checks are green" is a claim. For a bug, name the guard and how it failed without the fix. A change for speed shows the median and the range of repeated, alternating runs of both variants. Measure a first visit over HTTP/2, as Cloudflare sends it: plain `http://localhost` loads six files at a time and looks about 2 s slower. For the length of tests only CI counts. A changed screen gets [screenshots](references/screenshots.md), last, when the checks are green. Until then write `Screenshots follow once the checks are green.`
 
 **Risk.** The highest level that fits. Size never changes it.
 
