@@ -6,10 +6,7 @@ import { smoothPath } from "./smooth-path.ts";
 import { cart, glassFoot, glassOnCounterX, glassSea } from "./street-places.ts";
 import type { FilmTimes, StreetShot } from "./times.ts";
 
-export interface StreetShots {
-  readonly shots: Readonly<Record<StreetShot, Shot>>;
-  readonly whole: Camera;
-}
+export type StreetShots = Readonly<Record<StreetShot, Shot>>;
 
 export function streetShots(room: FilmWindow, times: FilmTimes, road: Road): StreetShots {
   const { width, height, unit, isPhone, isLow, seaTop, glassZoom, barHeight } = room;
@@ -23,9 +20,9 @@ export function streetShots(room: FilmWindow, times: FilmTimes, road: Road): Str
   const stallZoom = isPhone
     ? Math.min(
         (width * 0.955) / 980,
-        (height * (isLow ? 0.87 : 0.805) - (isLow ? 198 : 164) * unit) / 1092,
+        (height * (isLow ? 0.87 : 0.805) - (isLow ? 226 : 176) * unit) / 1092,
       )
-    : Math.min(0.71 * unit, (width * 0.5) / 980, (height * 0.955 - barHeight / 2 - 29) / 1102);
+    : Math.min(0.655 * unit, (width * 0.47) / 980, (height * 0.955 - barHeight / 2 - 29) / 1102);
   const driverZoom = isPhone
     ? Math.min(
         width / 620,
@@ -54,57 +51,48 @@ export function streetShots(room: FilmWindow, times: FilmTimes, road: Road): Str
   const stall = at({
     x: 450,
     y: 0,
-    left: isPhone ? width / 2 : width * 0.28,
+    left: isPhone ? width / 2 : width * 0.275,
     top: height * (isPhone ? 0.945 : 0.955),
     zoom: stallZoom,
   });
   const atDriver = at({ ...driver, y: last, zoom: driverZoom });
   return {
-    shots: {
-      glass: at({
-        x: glassOnCounterX,
-        y: seaHeight,
-        left: width / 2,
-        top: seaTop,
-        zoom: glassZoom,
-      }),
-      app,
-      "app-closer": closer(room, app, {
-        by: 1.035,
-        left: isPhone ? 0.5 : besideApp,
-        top: isPhone ? 0.46 : 0.9,
-      }),
-      stall,
-      "stall-closer": closer(room, stall, {
-        by: isPhone ? 0.98 : 1.03,
-        left: isPhone ? 0.5 : 0.28,
-        top: isPhone ? 0.945 : 0.6,
-      }),
-      seat: isPhone
-        ? at({ x: 1260, y: 0, left: width / 2, top: height * 0.8, zoom: width / 900 })
-        : at({ x: 1240, y: 0, left: width * 0.56, top: height * 0.84, zoom: 0.92 * unit }),
-      ride: isPhone
-        ? alongWords({ room, times, road, zoom: rideZoom, horizon })
-        : at({ x: road.start, y: 0, left: 80 * unit, top: height * 0.7, zoom: rideZoom }),
-      driver: atDriver,
-      "driver-closer": closer(room, atDriver, {
-        by: isLow ? 1.02 : 1.035,
-        left: 0.4,
-        top: 0.1,
-      }),
-      "under-the-road": at({
-        ...driver,
-        y: last,
-        top: height * (isPhone ? 1.4 : 1.5),
-        zoom: driverZoom,
-      }),
-    },
-    whole: at({
-      x: road.start,
-      y: 0,
-      left: 24 * unit,
-      top: height * (isLow ? 0.73 : 0.7),
-      zoom: (width - 48 * unit) / (road.end + 170 - road.start),
+    glass: at({
+      x: glassOnCounterX,
+      y: seaHeight,
+      left: width / 2,
+      top: seaTop,
+      zoom: glassZoom,
+    }),
+    app,
+    "app-closer": closer(room, app, {
+      by: 1.035,
+      left: isPhone ? 0.5 : besideApp,
+      top: isPhone ? 0.46 : 0.9,
+    }),
+    stall,
+    "stall-closer": closer(room, stall, {
+      by: isPhone ? 0.98 : 1.03,
+      left: isPhone ? 0.5 : 0.275,
+      top: isPhone ? 0.945 : 0.6,
+    }),
+    seat: isPhone
+      ? at({ x: 1260, y: 0, left: width / 2, top: height * 0.8, zoom: width / 900 })
+      : at({ x: 1240, y: 0, left: width * 0.56, top: height * 0.84, zoom: 0.92 * unit }),
+    ride: isPhone
+      ? alongWords({ room, times, road, zoom: rideZoom, horizon })
+      : at({ x: road.start, y: 0, left: 80 * unit, top: height * 0.7, zoom: rideZoom }),
+    driver: atDriver,
+    "driver-closer": closer(room, atDriver, {
+      by: isLow ? 1.02 : 1.035,
+      left: 0.4,
+      top: 0.1,
+    }),
+    "under-the-road": at({
+      ...driver,
+      y: last,
+      top: height * (isPhone ? 1.4 : 1.5),
+      zoom: driverZoom,
     }),
   };
 }

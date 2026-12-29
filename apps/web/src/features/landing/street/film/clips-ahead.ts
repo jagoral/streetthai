@@ -1,32 +1,18 @@
 import type { AudioPlayer } from "../../../../audio/audio-player.ts";
 import type { StreetContent, StreetLineId } from "../street-content.ts";
 import type { StreetChoice } from "../street-film.ts";
-import type { Moments } from "./times.ts";
+import type { StopName } from "./times.ts";
 
 export interface ClipsAhead {
-  loadFrom(time: number, choice: StreetChoice): void;
+  loadFrom(scene: StopName, choice: StreetChoice): void;
 }
 
-export function createClipsAhead(
-  audio: AudioPlayer,
-  { lines }: StreetContent,
-  { app, stall, ride, driver, near, lights }: Moments,
-): ClipsAhead {
+export function createClipsAhead(audio: AudioPlayer, { lines }: StreetContent): ClipsAhead {
   const loaded = new Set<string>();
-  const scenes: readonly ClipsOfScene[] = [
-    { until: app[0] - 0.5, lines: ["order"] },
-    { until: app[1], lines: ["sure", "percent"] },
-    { until: stall[1], lines: ["percent"] },
-    { until: ride[1], lines: ["stop"] },
-    { until: driver[1], lines: ["ahead"] },
-    { until: near[1], lines: ["far", "near"] },
-    { until: lights[1], lines: ["eaten", "glad", "hungry", "come"] },
-    { until: Number.POSITIVE_INFINITY, lines: ["percent", "ahead", "come"] },
-  ];
   return {
-    loadFrom(time, { isOther }) {
-      const at = scenes.findIndex(({ until }) => time < until);
-      for (const id of scenes.slice(at, at + 2).flatMap((scene) => scene.lines)) {
+    loadFrom(scene, { isOther }) {
+      const at = scenes.findIndex(({ names }) => names.includes(scene));
+      for (const id of scenes.slice(at, at + 2).flatMap((one) => one.lines)) {
         const { said, other } = lines[id];
         const voices = isOther ? [other, said] : [said, other];
         for (const url of voices.flatMap((voice) => (voice === undefined ? [] : [voice.clip.url])))
@@ -40,6 +26,17 @@ export function createClipsAhead(
 }
 
 interface ClipsOfScene {
-  readonly until: number;
+  readonly names: readonly StopName[];
   readonly lines: readonly StreetLineId[];
 }
+
+const scenes: readonly ClipsOfScene[] = [
+  { names: ["glass"], lines: ["order"] },
+  { names: ["app"], lines: ["sure", "percent"] },
+  { names: ["stall"], lines: ["percent"] },
+  { names: ["ride"], lines: ["stop"] },
+  { names: ["driver"], lines: ["ahead"] },
+  { names: ["far", "near"], lines: ["far", "near"] },
+  { names: ["door"], lines: ["eaten", "glad", "hungry", "come"] },
+  { names: ["lights", "roof", "last-light", "end"], lines: ["percent", "ahead", "come"] },
+];

@@ -13,7 +13,7 @@
 <circle cx="10" cy="128" r="0.8" fill="#dbe2ef" fill-opacity="0.45"/>
 </g>
 <g id="street-night-moon">
-<g transform="translate(346 40) scale(0.42)">
+<g transform="translate(346 12) scale(0.42)">
 <circle cx="12" cy="-6" r="62" fill="#dbe2ef" fill-opacity=".045"/>
 <circle cx="12" cy="-6" r="42" fill="#dbe2ef" fill-opacity=".06"/>
 <path d="M12 -34C-8 -28 -16 0 2 14C14 23 30 21 38 13C16 13 2 -10 12 -34Z" fill="#ffe59a"/>

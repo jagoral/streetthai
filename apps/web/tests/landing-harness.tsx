@@ -53,6 +53,7 @@ export class FakeStreetFilm {
   readonly choices: StreetChoice[] = [];
   readonly said: (string | undefined)[] = [];
   readonly places: string[] = [];
+  readonly sounds: boolean[] = [];
   options: StreetFilmOptions | undefined;
   ends = 0;
 
@@ -64,6 +65,7 @@ export class FakeStreetFilm {
         this.said.push(`${line?.dataset["line"]} ${line?.dataset["voice"]}`);
       },
       goTo: (place) => this.places.push(place),
+      turnSound: (isOn) => this.sounds.push(isOn),
       follow: (choice) => this.choices.push(choice),
       end: () => {
         this.ends += 1;

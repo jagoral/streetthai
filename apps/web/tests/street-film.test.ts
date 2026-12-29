@@ -2,13 +2,13 @@ import { readFileSync } from "node:fs";
 import { createContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { describe, expect, test } from "vitest";
+import { isNightAt } from "../src/features/landing/street/film/bar.ts";
 import { contrastLuminance, type Colour } from "../src/features/landing/street/film/light.ts";
-import { placesOf } from "../src/features/landing/street/film/places.ts";
-import { nudge, restingPlace } from "../src/features/landing/street/film/resting.ts";
+import { createPushes, type Way } from "../src/features/landing/street/film/pushes.ts";
 import { vehicleSize } from "../src/features/landing/street/film/road.ts";
+import { mapScenes } from "../src/features/landing/street/film/scene-map.ts";
 import { layScenery } from "../src/features/landing/street/film/scenery.ts";
-import { inkOn, whiteReadsBetterBelow } from "../src/features/landing/street/film/scenes/bar.ts";
-import { paleOn } from "../src/features/landing/street/film/scenes/tone-scene.ts";
+import { poseAt } from "../src/features/landing/street/film/tracks.ts";
 import { loadStreet } from "../src/features/landing/street/street-content.ts";
 
 const street = await loadStreet(createContentCatalog("internal", committedLibrary));
@@ -24,68 +24,33 @@ const wanted = 4.5;
 
 describe.each(windows)("The film in the window of $name", ({ width, height }) => {
   const { times, shots, road, room, light } = layScenery({ width, height }, street);
-  const { marks, end } = placesOf(times, height, false);
-  const everyPlace = range(0, end, 7).filter((from) =>
-    marks.every((mark) => apart(mark, from) > 2),
-  );
+  const map = mapScenes(times, height, false);
 
-  test("has its stops in rising order, and none after its end", () => {
+  test("has its scenes in rising order, one window apart, and tells the story forwards", () => {
     const at = times.stops.map((stop) => stop.at);
     expect(at).toEqual(at.toSorted((one, other) => one - other));
     expect(at.at(-1)).toBe(times.moments.last);
-    expect(marks).toEqual(marks.toSorted((one, other) => one - other));
-  });
-
-  test.each([1, -1])("plays on to the next stop from any place, in the direction %i", (way) => {
-    for (const from of everyPlace) {
-      const place = restingPlace({ from, places: marks, way, pushed: way * 300 }) ?? Number.NaN;
-      expect(marks).toContain(place);
-      expect(Math.sign(place - from)).toBe(way);
-      const between = marks.filter(
-        (mark) => mark > Math.min(from, place) && mark < Math.max(from, place),
-      );
-      expect(between).toEqual([]);
-    }
-  });
-
-  test("has words that can be read on the sky of every hour", () => {
-    const { driver, near, door } = times.moments;
-    for (const time of range(driver[1], near[1], 0.005)) {
-      const sky = contrastLuminance(light.skyAt(time));
-      expect(contrast(contrastLuminance(rgbOf(paleOn(sky))), sky)).toBeGreaterThan(wanted);
-    }
-    for (const time of range(near[1], door[1], 0.005)) {
-      const sky = contrastLuminance(light.skyAt(time));
-      const isNight = sky < whiteReadsBetterBelow;
-      const logo = isNight
-        ? contrastLuminance([255, 255, 255])
-        : contrastLuminance(rgbOf(inkOn(sky, false)));
-      expect(contrast(logo, sky)).toBeGreaterThan(wanted);
-    }
-  });
-
-  test("goes back after a nudge, and on after a push", () => {
-    for (const mark of marks.slice(1, -1))
-      for (const way of [1, -1]) {
-        const from = mark + way * (nudge - 5);
-        const near = { from, places: marks, way };
-        expect(restingPlace({ ...near, pushed: way * (nudge - 5) })).toBe(mark);
-        expect(restingPlace({ ...near, pushed: way * (nudge + 20) })).not.toBe(mark);
-      }
-  });
-
-  test("stays on a stop, and everywhere below the film", () => {
-    for (const from of [...marks, end + height + 500])
-      expect(restingPlace({ from, places: marks, way: 1, pushed: 300 })).toBeUndefined();
-  });
-
-  test("finds the time of each place and the place of each time", () => {
+    expect(map.scenes.map(({ name }) => map.placeOf(name))).toEqual(
+      map.scenes.map((_, index) => index * height),
+    );
     let before = -1;
-    for (const time of range(0, times.moments.last, 0.01)) {
-      const place = times.toPlace(time);
-      expect(place).toBeGreaterThan(before);
-      expect(times.toTime(place)).toBeCloseTo(time, 9);
-      before = place;
+    for (const place of range(0, map.scenes.length - 1, 0.01)) {
+      const time = map.timeAt(place);
+      expect(time).toBeGreaterThanOrEqual(before);
+      before = time;
+    }
+  });
+
+  test("stands still at each scene, also without motion", () => {
+    for (const scenes of [map, mapScenes(times, height, true)])
+      for (const [index, { comes }] of scenes.scenes.entries())
+        expect(scenes.timeAt(index)).toBe(comes);
+  });
+
+  test("has a logo that can be read on the sky of every scene", () => {
+    for (const { name, at } of times.stops) {
+      const logo = contrastLuminance(isNightAt(name) ? white : navy);
+      expect(contrast(logo, contrastLuminance(light.skyAt(at)))).toBeGreaterThan(wanted);
     }
   });
 
@@ -107,15 +72,61 @@ describe.each(windows)("The film in the window of $name", ({ width, height }) =>
     }
   });
 
-  test("shows the whole tuk-tuk at each stop of the ride", () => {
-    const rideStops = times.stops.filter(({ name }) => /word|ride/.test(name));
-    for (const { at } of rideStops) {
+  test("shows the whole tuk-tuk where the ride begins and where it ends", () => {
+    for (const at of times.moments.ride) {
       const { x, zoom } = shots.streetAt(at);
       const left = (shots.vehicleAt(at) - x) * zoom + room.width / 2;
       expect(left).toBeGreaterThan(0);
       expect(left + 110 * vehicleSize * zoom).toBeLessThan(room.width);
     }
   });
+});
+
+interface Push {
+  readonly time: number;
+  readonly delta: number;
+}
+
+const pushesOf: Readonly<Record<string, readonly [Way[], readonly Push[]]>> = {
+  "one notch of a wheel": [[1], [{ time: 0, delta: 100 }]],
+  "a finger that only rests on the trackpad": [
+    [],
+    [
+      { time: 0, delta: 1 },
+      { time: 16, delta: -1 },
+    ],
+  ],
+  "a soft swipe": [[1], swipe({ peak: 6, tail: 14 })],
+  "a hard swipe with a long tail": [[1], swipe({ peak: 260, tail: 90 })],
+  "a swipe back": [[-1], swipe({ peak: -80, tail: 40 })],
+  "a second swipe while the first one still runs out": [
+    [1, 1],
+    [...swipe({ peak: 90, tail: 30 }), ...swipe({ peak: 90, tail: 60, from: 480 })],
+  ],
+  "a change of mind": [
+    [1, -1],
+    [...swipe({ peak: 90, tail: 12 }), ...swipe({ peak: -90, tail: 40, from: 200 })],
+  ],
+  "a wheel that turns for two and a half seconds": [
+    [1, 1, 1],
+    range(0, 2500, 60).map((time) => ({ time, delta: 100 })),
+  ],
+};
+
+test.each(Object.entries(pushesOf))("%s counts as it was meant", (_, [meant, events]) => {
+  const pushes = createPushes();
+  const ways = events.flatMap(({ delta, time }) => pushes.read(delta, time) ?? []);
+  expect(ways).toEqual(meant);
+});
+
+test("a layer stands between its frames where the scroll stands between them", () => {
+  const lies = { turn: 0, scale: 1, opacity: 1 };
+  const frames = [
+    { at: 1, x: 0, y: 40, ...lies },
+    { at: 2, x: 100, y: 20, ...lies, opacity: 0 },
+  ];
+  expect(poseAt(frames, 1.25)).toEqual({ x: 25, y: 35, ...lies, opacity: 0.75 });
+  expect([poseAt(frames, 0).x, poseAt(frames, 9).x]).toEqual([0, 100]);
 });
 
 test.each(["night-tall", "night-wide"])("%s has a light for every Topic", (drawing) => {
@@ -126,13 +137,25 @@ test.each(["night-tall", "night-wide"])("%s has a light for every Topic", (drawi
 
 const art = "../src/features/landing/street/film/art";
 
-function range(from: number, to: number, step: number): readonly number[] {
-  return Array.from({ length: Math.floor((to - from) / step) }, (_, index) => from + index * step);
+const white: Colour = [255, 255, 255];
+const navy: Colour = [17, 45, 78];
+
+interface Swipe {
+  readonly peak: number;
+  readonly tail: number;
+  readonly from?: number;
 }
 
-function rgbOf(written: string): Colour {
-  const [red = 0, green = 0, blue = 0] = (written.match(/\d+/g) ?? []).map(Number);
-  return [red, green, blue];
+function swipe({ peak, tail, from = 0 }: Swipe): readonly Push[] {
+  return Array.from({ length: tail }, (_, step) => {
+    const rises = Math.min(1, (step + 1) / 5);
+    const falls = Math.exp(-Math.max(0, step - 5) / (tail / 4));
+    return { time: from + step * 16, delta: peak * rises * falls };
+  });
+}
+
+function range(from: number, to: number, step: number): readonly number[] {
+  return Array.from({ length: Math.floor((to - from) / step) }, (_, index) => from + index * step);
 }
 
 function contrast(one: number, other: number): number {

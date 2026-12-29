@@ -1,7 +1,11 @@
-import { find, findAll } from "./film-error.ts";
+import { seenAt } from "./camera.ts";
+import { copiesOf, find, findAll } from "./film-error.ts";
 import { nightSeenAt } from "./lamps.ts";
-import { fade } from "./placing.ts";
-import type { Studio } from "./studio.ts";
+import type { Box } from "./drawing.ts";
+import { appTargets } from "./pictures/app-picture.ts";
+import { fade, setTransform } from "./placing.ts";
+import { cart } from "./street-places.ts";
+import { restingCamera, type Studio } from "./studio.ts";
 
 export function placeLinesAtHome({ page, room, shots, wardrobe }: Studio): void {
   const { width, height, isPhone } = room;
@@ -23,11 +27,68 @@ export function placeLinesAtHome({ page, room, shots, wardrobe }: Studio): void 
   }
 }
 
-export function hideStarsBehindWords({ page, world, room, shots }: Studio): void {
+export function placeButtonsOnApp({ page, room, shots, wardrobe }: Studio): void {
+  const [, { x, y, scale }] = shots.app;
+  const topOf = (target: Box) => y + (target.y - 422) * scale;
+  const isSeen = (target: Box) =>
+    !room.isPhone || topOf(target) + target.height * scale <= room.height;
+  const { phrase, order, sure, percent } = appTargets;
+  const isPlaySeen = isSeen(order);
+  const targets = { order: isPlaySeen ? order : phrase, sure, percent };
+  for (const [part, target] of Object.entries(targets)) {
+    const button = find<HTMLElement>(page, `#street-app [data-part="${part}"]`);
+    wardrobe.toggle(button, "has-disc", part === "order" && !isPlaySeen);
+    wardrobe.style(button, "display", target === phrase || isSeen(target) ? "" : "none");
+    wardrobe.style(button, "left", `${(x + (target.x - 195) * scale).toFixed(1)}px`);
+    wardrobe.style(button, "top", `${topOf(target).toFixed(1)}px`);
+    wardrobe.style(button, "width", `${(target.width * scale).toFixed(1)}px`);
+    wardrobe.style(button, "height", `${(target.height * scale).toFixed(1)}px`);
+  }
+}
+
+export function placeWordsOnStreet(studio: Studio): void {
+  const { page, room, road, wardrobe } = studio;
+  const atStall = restingCamera(studio, "stall", "street");
+  const seen = seenAt(room, atStall);
+  const title = find<HTMLElement>(page, "#street-stall h2");
+  wardrobe.style(title, "left", `${seen.left(72)}px`);
+  wardrobe.style(title, "top", `${seen.top(cart.top + 170)}px`);
+  wardrobe.style(title, "font-size", `${(room.isPhone ? 67 : 62) * atStall.zoom}px`);
+  if (room.isPhone) return;
+  const ride = seenAt(room, restingCamera(studio, "ride", "street"));
+  const button = find<HTMLElement>(page, "#street-road");
+  wardrobe.style(button, "left", `${ride.left(road.start).toFixed(1)}px`);
+  const wordsTop = ride.top(road.base - 1.1 * road.size - liftOfFirstWords(road.words));
+  wardrobe.style(button, "top", `${wordsTop.toFixed(1)}px`);
+}
+
+function liftOfFirstWords(words: Studio["road"]["words"]): number {
+  return Math.max(0, ...words.slice(0, 2).flatMap(({ parts }) => parts.map(({ lift }) => lift)));
+}
+
+export function hangMoonBesideTitle(studio: Studio): void {
+  const { page, stage, room, shots } = studio;
+  if (!room.isPhone) return;
+  const seen = nightSeenAt(room, shots.night, restingCamera(studio, "last-light", "hill"));
+  const title = boxOf(find<HTMLElement>(page, "#street-lights h2"));
+  const top = title.top + title.height / 2;
+  const lift = (top - seen.top(middleOfMoon)) / (seen.top(1) - seen.top(0));
+  for (const moon of copiesOf(stage, "night-moon"))
+    setTransform(moon, `translate(0 ${lift.toFixed(1)})`);
+}
+
+const middleOfMoon = 8;
+
+export function hideStarsBehindWords(studio: Studio): void {
+  const { page, stage, room, shots } = studio;
   const { unit, isPhone } = room;
-  const { night, end, lights, lastLight } = shots;
+  const { night, end } = shots;
   const atEnd = nightSeenAt(room, night, end);
-  const atLights = nightSeenAt(room, night, isPhone ? lastLight : lights);
+  const atLights = nightSeenAt(
+    room,
+    night,
+    restingCamera(studio, isPhone ? "last-light" : "lights", "hill"),
+  );
   const title = boxOf(find<HTMLElement>(page, "#street-lights h2"));
   const hint = boxOf(find<HTMLElement>(page, "#street-light-hint"));
   const words = findAll<HTMLElement>(page, "#street-end h2, #street-end .end-words > *").map(boxOf);
@@ -43,7 +104,8 @@ export function hideStarsBehindWords({ page, world, room, shots }: Studio): void
     top > title.top - 60 * unit &&
     top < hint.top + 90 * unit &&
     (isPhone || left < title.left + title.width + 60 * unit);
-  for (const star of findAll(world, "#street-night-stars circle")) {
+  const stars = copiesOf(stage, "night-stars").flatMap((sky) => findAll(sky, "circle"));
+  for (const star of stars) {
     const [x, y] = [Number(star.getAttribute("cx")), Number(star.getAttribute("cy"))];
     const isHidden =
       isBehindEnd(atEnd.left(x), atEnd.top(y)) || isBehindTitle(atLights.left(x), atLights.top(y));
@@ -66,7 +128,7 @@ const widePlaces: Readonly<Record<string, Spot>> = {
 const tallPlaces: Readonly<Record<string, Spot>> = {
   percent: { x: 15, y: 204 },
   ahead: { x: 14, y: 256, isFromRight: true },
-  come: { x: 14, y: 170, isFromRight: true },
+  come: { x: 222, y: 142 },
 };
 
 interface WordBox {

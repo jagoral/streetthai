@@ -20,9 +20,7 @@ export function swing(moving: Spring, seconds: number): boolean {
 }
 
 export interface Springs {
-  readonly wholeRide: Spring;
   readonly tilt: Spring;
-  readonly lean: Spring;
   readonly dogEar: Spring;
   readonly lookAcross: Spring;
   readonly lookDown: Spring;
@@ -34,9 +32,7 @@ export interface Springs {
 
 export function createSprings(): Springs {
   return {
-    wholeRide: spring(90, 19),
     tilt: spring(150, 5.5),
-    lean: spring(120, 9),
     dogEar: spring(90, 7),
     lookAcross: spring(170, 24),
     lookDown: spring(170, 24),

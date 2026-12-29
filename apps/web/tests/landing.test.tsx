@@ -37,7 +37,7 @@ afterEach(async () => {
 });
 
 const firstScreen = page.getByRole("region", { name: /^Learn the Thai/ });
-const start = firstScreen.getByRole("button", { name: "Start free" });
+const start = firstScreen.getByRole("button", { name: /^Start free/ });
 const goOn = page.getByRole("button", { name: "Go on" });
 const men = page.getByRole("radio", { name: "Men usually say mâi pèt kráp" });
 const women = page.getByRole("radio", { name: "Women usually say mâi pèt kâ" });
@@ -141,7 +141,7 @@ test("the first page tells the true numbers and the true price, from the start",
   const { started } = mountLanding();
   const { topics, phrases } = library;
   await expect
-    .element(page.getByText(`${landingContent.freePhrases} free phrases, no account needed`))
+    .element(start.getByText(`${landingContent.freePhrases} free phrases, no account needed`))
     .toBeVisible();
   const text = landing().textContent;
   expect(text).toContain(`Try them free for 7 days, then it’s ${PASS_PRICE} a month.`);
@@ -208,6 +208,18 @@ test("the browser bar is light with the page, and follows the theme again after 
   await expect.poll(barColor).toBe(designTokens.light.color.background);
   mountChoice();
   await expect.poll(barColor).toBe(designTokens.dark.color.background);
+});
+
+test("the bar turns the sound on and off once the film runs, and a clip that fails says so", async () => {
+  await page.viewport(1280, 800);
+  const { film } = mountLanding();
+  await page.getByRole("button", { name: "Turn on sound" }).click();
+  film.options?.onSound(true);
+  await page.getByRole("button", { name: "Turn off sound" }).click();
+  expect(film.sounds).toEqual([true, false]);
+  await expect.element(page.getByRole("alert")).not.toBeInTheDocument();
+  film.options?.onTrouble(true);
+  await expect.element(page.getByRole("alert")).toBeVisible();
 });
 
 test("the film ends with its page", async () => {

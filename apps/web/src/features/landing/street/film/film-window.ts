@@ -29,6 +29,6 @@ function seaOf({
   isPhone,
   isLow,
 }: Pick<FilmWindow, "height" | "unit" | "isPhone" | "isLow">): number {
-  if (isLow) return height * 0.85;
-  return isPhone ? height * 0.79 + 14 * unit : height * 0.75 + 44 * unit;
+  if (isLow) return height * 0.7;
+  return isPhone ? height * 0.64 + 14 * unit : height * 0.75 + 44 * unit;
 }

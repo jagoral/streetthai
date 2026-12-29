@@ -31,11 +31,13 @@ test.for(windows)("in a window of %i by %i the film takes over without a jump", 
 });
 
 test("the film gives the page back as it was, also when it starts in the middle", async () => {
+  const marksBefore = document.documentElement.getAttributeNames();
   const { film, before, landing } = await mountFilm();
   film.goTo("near");
   film.end();
   expect(writtenOf(landing)).toBe(before.html);
   expect(document.adoptedStyleSheets).toHaveLength(0);
+  expect(document.documentElement.getAttributeNames()).toEqual(marksBefore);
 });
 
 test("the keys go from scene to scene, and every button of a scene can be hit with a finger", async () => {
@@ -76,6 +78,49 @@ test("a tap says the line of its scene, and the polite word says it with the oth
   window.scrollTo({ top: 0, behavior: "instant" });
   await inScene("glass").getByRole("button", { name: "Say the polite word for women" }).click();
   expect(audio.started.at(-1)).toBe(order?.other?.clip.url);
+});
+
+test("one push of the wheel leads one scene on, and one push back leads back", async () => {
+  await page.viewport(1440, 900);
+  const { landing } = await mountFilm();
+  push(landing, 100);
+  await expect.poll(() => scenesInPicture(landing)).toEqual(["street-app"]);
+  expect(window.scrollY).toBe(900);
+  push(landing, -100);
+  await expect.poll(() => scenesInPicture(landing)).toEqual(["street-glass"]);
+  expect(window.scrollY).toBe(0);
+});
+
+test("the dot moves only with a voice, and after the first tap each scene says its line", async () => {
+  const { landing, audio } = await mountFilm();
+  const { percent, stop } = street?.lines ?? {};
+  const line = landing.querySelector("#street-glass .tone-line");
+  const isMoving = () => line?.classList.contains("is-riding");
+  await inScene("glass").getByRole("button", { name: /^Hear/ }).click();
+  expect(audio.started).toHaveLength(1);
+  expect(isMoving()).toBe(false);
+  audio.setClipTime({ position: 0.2, length: 1 });
+  await expect.poll(isMoving).toBe(true);
+  audio.finish();
+  await expect.poll(isMoving).toBe(false);
+  await goTo("stall", landing);
+  await expect.poll(() => audio.started.at(-1)).toBe(percent?.said.clip.url);
+  await page.getByRole("button", { name: "Turn off sound" }).click();
+  await expect.poll(() => landing.querySelector(".sounds-now")).toBeNull();
+  await goTo("ride", landing);
+  expect(audio.started.at(-1)).toBe(percent?.said.clip.url);
+  await page.getByRole("button", { name: "Turn on sound" }).click();
+  await expect.poll(() => audio.started.at(-1)).toBe(stop?.said.clip.url);
+});
+
+test("a clip that does not load says so, and the next one takes the words away", async () => {
+  const { audio } = await mountFilm();
+  const hear = inScene("glass").getByRole("button", { name: /^Hear/ });
+  await hear.click();
+  audio.fail(new Error("no network"));
+  await expect.element(page.getByText(/didn't play/)).toBeVisible();
+  await hear.click();
+  await expect.element(page.getByText(/didn't play/)).not.toBeInTheDocument();
 });
 
 test("whoever pulls the ball down turns far into near", async () => {
@@ -146,7 +191,10 @@ function lookOf(landing: HTMLElement): Look {
 }
 
 function writtenOf(landing: HTMLElement): string {
-  return landing.outerHTML.replaceAll(/ (?:style|class)=""/g, "");
+  const copy = document.createElement("div");
+  copy.innerHTML = landing.outerHTML;
+  copy.querySelector(".sound")?.remove();
+  return copy.innerHTML.replaceAll(/ (?:style|class)=""/g, "");
 }
 
 async function goTo(scene: string, landing: HTMLElement): Promise<void> {
@@ -163,6 +211,11 @@ function wordInPicture(landing: HTMLElement): string | undefined {
   const words = [...landing.querySelectorAll(":is(.far-word, .near-word)")];
   const shown = words.filter((word) => word.checkVisibility({ visibilityProperty: true }));
   return shown.map((word) => word.textContent).join(" and ");
+}
+
+function push(landing: HTMLElement, deltaY: number): void {
+  const event = new WheelEvent("wheel", { deltaY, bubbles: true, cancelable: true });
+  landing.querySelector("#street-stage")?.dispatchEvent(event);
 }
 
 function inScene(name: string) {

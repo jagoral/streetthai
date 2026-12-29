@@ -1,56 +1,54 @@
 import { toneStrokePoint } from "@streetthai/ui";
-import type { Clock } from "./clock.ts";
 import { find } from "./film-error.ts";
-import { clamp, mix, passed, shareAfter, travelled } from "./numbers.ts";
-import type { Places } from "./places.ts";
-import { jumpTo, type Scroll } from "./scroll.ts";
+import type { Glide } from "./glide.ts";
+import { clamp } from "./numbers.ts";
 import type { Studio } from "./studio.ts";
 import { farToneHeight } from "./tone-stroke.ts";
 
-export interface BallOptions {
+export interface HandleOptions {
   readonly page: HTMLElement;
-  readonly clock: Clock;
-  readonly scroll: Scroll;
   readonly signal: AbortSignal;
+  readonly glide: Glide;
   getStudio(): Studio;
-  getPlaces(): Places;
+  onPull(): void;
+  onLetGo(name: "far" | "near"): void;
 }
 
-export function listenToBall(options: BallOptions): void {
-  const { page, clock, scroll, signal, getStudio, getPlaces } = options;
+export function listenToHandle(options: HandleOptions): void {
+  const { page, signal, glide, getStudio, onPull, onLetGo } = options;
   const ball = find<HTMLElement>(page, "#street-tone .handle");
   const svg = find<SVGSVGElement>(page, "#street-tone .bent-word svg");
+  let isHeld = false;
   ball.addEventListener(
     "pointerdown",
     (event) => {
-      const { times, visitor, street } = getStudio();
-      if (visitor.holdsBall) return;
+      if (isHeld) return;
+      const { map, street } = getStudio();
       event.preventDefault();
-      scroll.halt();
       ball.setPointerCapture(event.pointerId);
-      visitor.holdsBall = true;
-      const [from, to] = [times.moments.far[1], times.moments.near[0]];
-      const nearerAt = (time: number) => travelled(passed(time, from, to));
+      isHeld = true;
+      const [far, gap] = [map.placeOf("far"), map.gap];
       const nearTone = street.lines.near.said.syllables[0]?.tone ?? "falling";
       const reach = svg.clientHeight * (toneStrokePoint(nearTone, 1).y - farToneHeight);
-      const start = { top: event.clientY, share: nearerAt(clock.now) };
+      const shareNow = () => clamp((window.scrollY - far) / gap);
+      const start = { top: event.clientY, share: shareNow() };
       const letGo = new AbortController();
       const held = { signal: AbortSignal.any([signal, letGo.signal]) };
       ball.addEventListener(
         "pointermove",
         ({ clientY }) => {
           const share = clamp(start.share + (clientY - start.top) / reach);
-          if (Math.abs(share - start.share) > 0.06) visitor.hasPulled = true;
-          const time = mix(from, to, shareAfter(share));
-          jumpTo(getPlaces().placeOf(time));
-          clock.showAt(time);
+          if (Math.abs(share - start.share) > 0.06) onPull();
+          glide.hold(far + share * gap);
         },
         held,
       );
       const rest = () => {
         letGo.abort();
-        visitor.holdsBall = false;
-        scroll.rideTo(getPlaces().placeOfStop(nearerAt(clock.now) > 0.5 ? "near" : "far"), 1.7);
+        isHeld = false;
+        const name = shareNow() > 0.5 ? "near" : "far";
+        glide.to(map.placeOf(name));
+        onLetGo(name);
       };
       for (const name of ["pointerup", "pointercancel"]) ball.addEventListener(name, rest, held);
     },

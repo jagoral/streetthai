@@ -24,16 +24,6 @@ export function travelled(share: number): number {
   return 0.22 * share + 0.78 * soft(share);
 }
 
-export function shareAfter(way: number): number {
-  let [least, most] = [0, 1];
-  for (let step = 0; step < 22; step++) {
-    const middle = (least + most) / 2;
-    if (travelled(middle) < way) least = middle;
-    else most = middle;
-  }
-  return (least + most) / 2;
-}
-
 export function middleOf(start: number, end: number): number {
   return (start + end) / 2;
 }

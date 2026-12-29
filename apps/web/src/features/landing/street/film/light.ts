@@ -3,9 +3,7 @@ import { clamp, mix, passed, soft, travelled } from "./numbers.ts";
 import type { Moments } from "./times.ts";
 
 export interface Light {
-  hourAt(time: number): number;
   skyAt(time: number): Colour;
-  inkAt(time: number): Colour;
 }
 
 export type Colour = readonly [red: number, green: number, blue: number];
@@ -24,14 +22,8 @@ export function lightOf({ ride, driver, far, near, door }: Moments): Light {
     return hours.evening + inSteps(passed(time, near[1], door[0] + 0.02));
   };
   return {
-    hourAt,
     skyAt: (time) => (time <= far[1] ? day(time) : evening(hourAt(time))),
-    inkAt: (time) => ink(hourAt(time)),
   };
-}
-
-export function inkPerCent(hour: number): number {
-  return Math.round(hour <= hours.evening ? hour * 27 : mix(27, 84, hour - hours.evening));
 }
 
 export function written(colour: Colour): string {
@@ -40,11 +32,6 @@ export function written(colour: Colour): string {
 
 export function contrastLuminance([red, green, blue]: Colour): number {
   return 0.05 + 0.2126 * linear(red) + 0.7152 * linear(green) + 0.0722 * linear(blue);
-}
-
-export function darker(colour: Colour, share: number): Colour {
-  const [red, green, blue] = colour;
-  return [Math.round(red * share), Math.round(green * share), Math.round(blue * share)];
 }
 
 export function blended(from: Colour, to: Colour, share: number): Colour {
@@ -94,8 +81,6 @@ const hours = { day: 0, evening: 1, night: 2 } as const;
 
 const paleSky = "#e0e9f5";
 
-const blueHour = "#6f93c4";
-
 const evening = ramp([
   [hours.day, color.secondary],
   [0.25, "#cdd9ec"],
@@ -105,11 +90,5 @@ const evening = ramp([
   [1.25, "#7d98c6"],
   [1.5, "#4f6f9e"],
   [1.75, "#2b4a76"],
-  [hours.night, color.foreground],
-]);
-
-const ink = ramp([
-  [hours.day, blueHour],
-  [1.25, blueHour],
   [hours.night, color.foreground],
 ]);

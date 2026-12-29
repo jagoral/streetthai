@@ -6,13 +6,23 @@ export interface StallOptions {
   readonly sign: string | undefined;
 }
 
-export function drawStall({ isPhone, sign }: StallOptions): string {
+export interface StallParts {
+  readonly stall: string;
+  readonly rightPost: string;
+  readonly rightEnd: string;
+}
+
+export function drawStall({ isPhone, sign }: StallOptions): StallParts {
   const eave = cart.eave - (isPhone ? 40 : 0);
-  return `${oval({ x: 450, y: 4, wide: 470, high: 16 }, "#a3b5d0", 'fill-opacity=".7"')}${post(18, eave)}${named("right-post", post(882, eave))}
+  return {
+    rightPost: post(882, eave),
+    rightEnd: rightSide(),
+    stall: `${oval({ x: 450, y: 4, wide: 470, high: 16 }, "#a3b5d0", 'fill-opacity=".7"')}${post(18, eave)}
 ${moved(`translate(104 ${cart.top + 2})`, jar())}
 ${named("cat", moved(`translate(300 ${cart.top - counterInSeller * 4.3}) scale(4.3)`, seller()), 'class="hit"')}
 ${sign === undefined ? "" : drawSign(sign, isPhone ? -846 : -812)}
-${awning(eave)}${counter()}${moved(`translate(499 ${cart.top + 2}) scale(.9)`, limes())}`;
+${awning(eave)}${counter()}${moved(`translate(499 ${cart.top + 2}) scale(.9)`, limes())}`,
+  };
 }
 
 export function drawSign(text: string, y = -812): string {
@@ -52,12 +62,13 @@ function awning(eave: number): string {
 function counter(): string {
   const { top } = cart;
   return `${box({ x: 10, y: top + 30, width: 880, height: 320, round: 14 }, "#6b8bb5")}${box({ x: 36, y: top + 56, width: 828, height: 262, round: 22 }, "#f9f7f7")}${box({ x: -20, y: top, width: 940, height: 32, round: 8 }, "#c3cfe0")}${box({ x: -20, y: top, width: 940, height: 9, round: 4.5 }, "#f1f5fa")}${box({ x: 10, y: top + 32, width: 780, height: 9 }, "#112d4e", 'fill-opacity=".18"')}
-${named(
-  "right-end",
-  `${rightEnd({ x: 600, y: top + 30, width: 290, height: 320, round: 14 }, "#6b8bb5")}${box({ x: 790, y: top + 30, width: 100, height: 320, round: 14 }, "#506e98")}${rightEnd({ x: 560, y: top + 56, width: 304, height: 262, round: 22 }, "#f9f7f7")}${shape(`M812 ${top + 56}H842A22 22 0 0 1 864 ${top + 78}V${top + 296}A22 22 0 0 1 842 ${top + 318}H806C822 ${top + 240} 824 ${top + 140} 812 ${top + 56}Z`, "#e6ecf5")}
-${rightEnd({ x: 560, y: top, width: 360, height: 32, round: 8 }, "#c3cfe0")}${rightEnd({ x: 556, y: top, width: 364, height: 9, round: 4.5 }, "#f1f5fa")}${box({ x: 600, y: top + 32, width: 290, height: 9 }, "#112d4e", 'fill-opacity=".18"')}${box({ x: 918, y: top + 10, width: 46, height: 14, round: 7 }, "#35506f")}`,
-)}
-${wheel(190)}${wheel(710)}`;
+${wheel(190)}`;
+}
+
+function rightSide(): string {
+  const { top } = cart;
+  return `${rightEnd({ x: 600, y: top + 30, width: 290, height: 320, round: 14 }, "#6b8bb5")}${box({ x: 790, y: top + 30, width: 100, height: 320, round: 14 }, "#506e98")}${rightEnd({ x: 560, y: top + 56, width: 304, height: 262, round: 22 }, "#f9f7f7")}${shape(`M812 ${top + 56}H842A22 22 0 0 1 864 ${top + 78}V${top + 296}A22 22 0 0 1 842 ${top + 318}H806C822 ${top + 240} 824 ${top + 140} 812 ${top + 56}Z`, "#e6ecf5")}
+${rightEnd({ x: 560, y: top, width: 360, height: 32, round: 8 }, "#c3cfe0")}${rightEnd({ x: 556, y: top, width: 364, height: 9, round: 4.5 }, "#f1f5fa")}${box({ x: 600, y: top + 32, width: 290, height: 9 }, "#112d4e", 'fill-opacity=".18"')}${box({ x: 918, y: top + 10, width: 46, height: 14, round: 7 }, "#35506f")}${wheel(710)}`;
 }
 
 function rightEnd({ x, y, width, height, round = 0 }: Box, fill: string): string {

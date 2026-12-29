@@ -11,6 +11,7 @@ export const streetWords = {
   what: "StreetThai teaches you everyday phrases, right in your browser.",
   examples: "Order a drink, tell the driver where to stop, and chat with the neighbours.",
   hear: "Hear it",
+  sound: { on: "Turn on sound", off: "Turn off sound" },
   app: "The line under each word shows how your voice moves",
   stall: ["Learn what to say,", "and what you’ll hear back"],
   ride: ["Get dropped off", "where you want"],

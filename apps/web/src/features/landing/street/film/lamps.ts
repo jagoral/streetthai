@@ -1,9 +1,8 @@
 import { seenAt, type Camera } from "./camera.ts";
-import { find, findAll } from "./film-error.ts";
+import { copiesOf, find, findAll } from "./film-error.ts";
 import type { FilmWindow } from "./film-window.ts";
 import type { NightStreet } from "./night-street.ts";
 import { setTransform } from "./placing.ts";
-import type { Shots } from "./shots.ts";
 import { spring, swing, type Spring } from "./springs.ts";
 import type { Wardrobe } from "./wardrobe.ts";
 
@@ -20,12 +19,13 @@ export interface Lamps {
 export interface LampsOptions {
   readonly page: HTMLElement;
   readonly room: FilmWindow;
-  readonly shots: Shots;
+  readonly night: NightStreet;
+  readonly camera: Camera;
   readonly wardrobe: Wardrobe;
 }
 
 interface Lamp {
-  readonly drawing: SVGElement;
+  readonly drawings: readonly SVGElement[];
   readonly button: HTMLElement;
   readonly isFree: boolean;
   readonly place: LampPlace;
@@ -63,7 +63,7 @@ export function createLamps(options: LampsOptions): Lamps {
       const lamp = lamps[at];
       if (lamp === undefined || lamp.isLit === isLit) return;
       lamp.isLit = isLit;
-      lamp.drawing.classList.toggle("is-lit", isLit);
+      for (const drawing of lamp.drawings) drawing.classList.toggle("is-lit", isLit);
       wardrobe.toggle(lamp.button, "is-lit", isLit);
       if (isLit) lamp.swings.speed += 40;
     },
@@ -81,8 +81,9 @@ export function createLamps(options: LampsOptions): Lamps {
     run: (seconds) => lamps.map(({ swings }) => swing(swings, seconds)).includes(true),
     draw() {
       const reach = isPhone ? 0.16 : 0.3;
-      for (const { drawing, swings } of lamps)
-        setTransform(drawing, `translate(0 ${(swings.at * reach).toFixed(2)})`);
+      for (const { drawings, swings } of lamps)
+        for (const drawing of drawings)
+          setTransform(drawing, `translate(0 ${(swings.at * reach).toFixed(2)})`);
     },
   };
 }
@@ -103,22 +104,21 @@ function hangsLast(at: number): boolean {
   return at >= firstLampAtRightEdge;
 }
 
-function findLamps({ page, room, shots }: LampsOptions): readonly Lamp[] {
-  const { night, lights } = shots;
-  const seen = nightSeenAt(room, night, lights);
-  const drawings = findAll(page, "#street-night-lights .light");
+function findLamps({ page, room, night, camera }: LampsOptions): readonly Lamp[] {
+  const seen = nightSeenAt(room, night, camera);
   return findAll<HTMLElement>(page, ".bulb").flatMap((button, index) => {
-    const drawing = drawings.find(({ id }) => id === `street-night-light-${index + 1}`);
-    if (drawing === undefined) return [];
-    const bulb = find(drawing, "circle:nth-child(2)");
+    const drawings = copiesOf(page, `night-light-${index + 1}`);
+    const [first] = drawings;
+    if (first === undefined) return [];
+    const bulb = find(first, "circle:nth-child(2)");
     const at = (name: string) => Number(bulb.getAttribute(name));
     const place = {
       left: seen.left(at("cx")),
       top: seen.top(at("cy")),
-      radius: (at("r") * lights.zoom) / night.unitsPerDayUnit,
+      radius: (at("r") * camera.zoom) / night.unitsPerDayUnit,
     };
     const isFree = button.classList.contains("is-free");
-    return [{ drawing, button, isFree, place, swings: spring(120, 5), isLit: false }];
+    return [{ drawings, button, isFree, place, swings: spring(120, 5), isLit: false }];
   });
 }
 

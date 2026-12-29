@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { cn } from "../../../lib/utils.ts";
 import { SpokenLine, type SpokenLineProps } from "./spoken-line.tsx";
 import type { StreetLine } from "./street-content.ts";
@@ -11,7 +10,7 @@ export interface SayButtonProps extends Pick<
   line: StreetLine;
   onSay: (button: HTMLElement) => void;
   by?: string;
-  children?: ReactNode;
+  label?: string;
   className?: string;
   isOut?: boolean;
   onChangeWord?: ((button: HTMLElement) => void) | undefined;
@@ -23,7 +22,7 @@ export function SayButton({
   said,
   onSay,
   by,
-  children,
+  label,
   className,
   isOut = false,
   breakAfterWordNumber,
@@ -38,9 +37,7 @@ export function SayButton({
         aria-label={`Hear “${typeset(line.meaning)}”`}
         onClick={({ currentTarget }) => onSay(currentTarget)}
       />
-      <English meaning={line.meaning} by={by}>
-        {children}
-      </English>
+      <English meaning={line.meaning} by={by} label={label} />
       <SpokenLine
         id={id}
         said={said}
@@ -63,14 +60,21 @@ export function SayButton({
 interface EnglishProps {
   meaning: string;
   by?: string | undefined;
-  children?: ReactNode;
+  label?: string | undefined;
 }
 
-export function English({ meaning, by, children }: EnglishProps) {
+export function English({ meaning, by, label }: EnglishProps) {
   return (
     <span className="english">
-      <PlayMark />
-      <span>
+      {label === undefined ? (
+        <PlayDisc />
+      ) : (
+        <span className="hear-it">
+          <PlayDisc />
+          {label}
+        </span>
+      )}
+      <span className="meaning">
         {by !== undefined && (
           <>
             <b>{by}</b>&ensp;
@@ -78,15 +82,17 @@ export function English({ meaning, by, children }: EnglishProps) {
         )}
         {typeset(meaning)}
       </span>
-      {children}
     </span>
   );
 }
 
-export function PlayMark() {
+export function PlayDisc() {
   return (
-    <svg viewBox="0 0 10 11" aria-hidden="true">
-      <path d="M1 1.6C1 .7 2 .2 2.7 .7L8.600 4.700C9.200 5.100 9.200 5.900 8.600 6.300L2.700 10.300C2 10.800 1 10.300 1 9.400Z" />
-    </svg>
+    <span className="disc" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path className="play-glyph" d="M8 5.5v13l10.5-6.5z" />
+        <rect className="stop-glyph" x="7" y="7" width="10" height="10" rx="2" />
+      </svg>
+    </span>
   );
 }

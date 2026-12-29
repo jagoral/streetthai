@@ -1,0 +1,131 @@
+import { findAll } from "./film-error.ts";
+import type { StopName } from "./times.ts";
+import type { Voice } from "./voice.ts";
+import type { Wardrobe } from "./wardrobe.ts";
+
+export interface Talk {
+  press(line: HTMLElement): void;
+  answer(): void;
+  arrive(stop: StopName): void;
+  leave(): void;
+  turnSound(isOn: boolean): void;
+  end(): void;
+}
+
+export interface TalkOptions {
+  readonly page: HTMLElement;
+  readonly voice: Voice;
+  readonly wardrobe: Wardrobe;
+  onSound(isOn: boolean): void;
+  onTrouble(hasTrouble: boolean): void;
+}
+
+export function createTalk({ page, voice, wardrobe, onSound, onTrouble }: TalkOptions): Talk {
+  let isOn: boolean | undefined;
+  let here: StopName | undefined;
+  let turn = 0;
+  let waiting: ReturnType<typeof setTimeout> | undefined;
+  const heard = new Set<HTMLElement>();
+
+  function setSound(next: boolean): void {
+    if (isOn === next) return;
+    isOn = next;
+    onSound(next);
+    invite();
+  }
+
+  function invite(): void {
+    const inviting = isOn === true || here === undefined ? [] : linesAt(here).slice(0, 1);
+    for (const place of findAll<HTMLElement>(page, sayable))
+      wardrobe.toggle(
+        place,
+        "invites",
+        inviting.some((line) => place.contains(line) && !heard.has(line)),
+      );
+  }
+
+  function linesAt(stop: StopName): readonly HTMLElement[] {
+    return (linesOfScenes[stop] ?? []).flatMap((selector) => findAll<HTMLElement>(page, selector));
+  }
+
+  async function sayAll(lines: readonly HTMLElement[]): Promise<void> {
+    clearTimeout(waiting);
+    const own = ++turn;
+    onTrouble(false);
+    for (const [index, line] of lines.entries()) {
+      if (index > 0) await new Promise((next) => (waiting = setTimeout(next, betweenLines)));
+      if (own !== turn) return;
+      heard.add(line);
+      invite();
+      const outcome = await voice.say(line);
+      if (own !== turn) return;
+      if (outcome === "failed") heard.delete(line);
+      if (outcome === "failed") onTrouble(true);
+      if (outcome !== "heard") return;
+    }
+  }
+
+  return {
+    press(line) {
+      if (voice.said?.line === line) {
+        turn += 1;
+        return voice.stop();
+      }
+      if (isOn === undefined) setSound(true);
+      const atDoor = linesAt("door");
+      void sayAll(atDoor[0] === line ? atDoor : [line]);
+    },
+    answer() {
+      if (isOn === undefined) setSound(true);
+      if (isOn === true) void sayAll(linesAt("door"));
+    },
+    arrive(stop) {
+      here = stop;
+      invite();
+      const lines = linesAt(stop);
+      if (isOn !== true || lines.every((line) => heard.has(line))) return;
+      clearTimeout(waiting);
+      const own = ++turn;
+      waiting = setTimeout(() => {
+        if (own === turn) void sayAll(lines);
+      }, afterArrival);
+    },
+    leave() {
+      clearTimeout(waiting);
+      here = undefined;
+      turn += 1;
+    },
+    turnSound(next) {
+      setSound(next);
+      turn += 1;
+      if (!next) return voice.stop();
+      const lines = here === undefined ? [] : linesAt(here);
+      if (lines.length > 0) void sayAll(lines);
+    },
+    end() {
+      clearTimeout(waiting);
+      turn += 1;
+      voice.stop();
+    },
+  };
+}
+
+const sayable = ".say, .over-picture, .pick";
+const afterArrival = 260;
+const betweenLines = 320;
+
+const shownAnswer = ".answers > .say:not(.is-out) .tone-line";
+
+const linesOfScenes: Partial<Readonly<Record<StopName, readonly string[]>>> = {
+  glass: ["#street-glass .tone-line"],
+  app: ['#street-app [data-line="order"]'],
+  stall: ["#street-stall .tone-line"],
+  ride: ["#street-road .tone-line"],
+  driver: ["#street-driver .tone-line"],
+  far: ['#street-tone [data-line="far"]'],
+  near: ['#street-tone [data-line="near"]'],
+  door: [
+    `#street-door li:nth-child(1) ${shownAnswer}`,
+    `#street-door li:nth-child(2) ${shownAnswer}`,
+  ],
+};

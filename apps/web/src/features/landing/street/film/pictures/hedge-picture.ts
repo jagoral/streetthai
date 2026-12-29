@@ -2,8 +2,15 @@ import { box, dot, oval, shape } from "../drawing.ts";
 
 export const hedgeRepeatWidth = 640;
 
-export function drawHedge(): string {
-  return rows.map(({ speed, ...row }) => `<g data-speed="${speed}">${drawRow(row)}</g>`).join("");
+export const hedgeRepeats = 5;
+
+export interface Hedge {
+  readonly speed: number;
+  readonly markup: string;
+}
+
+export function drawHedges(): readonly Hedge[] {
+  return rows.map(({ speed, ...row }) => ({ speed, markup: drawRow(row) }));
 }
 
 type Bush = readonly [x: number, up: number, size: number];
@@ -17,14 +24,15 @@ interface BushRow {
 }
 
 function drawRow({ base, bushes, body, shade, leaf }: BushRow): string {
-  const twice = [0, hedgeRepeatWidth].flatMap((later) =>
+  const all = Array.from({ length: hedgeRepeats }, (_, index) => index * hedgeRepeatWidth);
+  const drawn = all.flatMap((later) =>
     bushes.map(([x, up, size]) => {
       const round = { x: x + later, y: base - up, size };
       return `${dot(round.x, round.y, size, body)}${shadow(round, shade)}${leaves(round, leaf)}`;
     }),
   );
-  const ground = { x: -80, y: base, width: 2 * hedgeRepeatWidth + 160, height: 260 };
-  return `${twice.join("")}${box(ground, body)}`;
+  const ground = { x: -80, y: base, width: hedgeRepeats * hedgeRepeatWidth + 160, height: 260 };
+  return `${drawn.join("")}${box(ground, body)}`;
 }
 
 interface RoundBush {

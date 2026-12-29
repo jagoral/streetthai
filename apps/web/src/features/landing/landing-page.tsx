@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type Ref 
 import { flushSync } from "react-dom";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { LogoMark } from "../../components/logo-mark.tsx";
+import { ClipError } from "../../components/play-button.tsx";
 import { paintAroundPage } from "../../components/theme-provider.tsx";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import { cn } from "../../lib/utils.ts";
@@ -14,6 +15,7 @@ import {
   type StreetChoice,
   type StreetFilm,
 } from "./street/street-film.ts";
+import { SoundButton } from "./street/sound-button.tsx";
 import { StreetFoot, StreetQuestions } from "./street/street-questions.tsx";
 import { Lines, StreetScenes } from "./street/street-scenes.tsx";
 import { countedWords, freePhrasesNote, streetWords } from "./street/street-words.ts";
@@ -124,6 +126,8 @@ function StreetPage({
   const [choice, setChoice] = useState<StreetChoice>({ isOther: false, answer: "eaten" });
   const newest = useRef(choice);
   const [hasFilm, setHasFilm] = useState(false);
+  const [isSoundOn, setIsSoundOn] = useState<boolean>();
+  const [hasTrouble, setHasTrouble] = useState(false);
   const later = hasFilm ? startRefs : undefined;
   const words = countedWords(street, freePhrases);
 
@@ -145,6 +149,8 @@ function StreetPage({
           choice: newest.current,
           audio,
           isStill: prefersReducedMotion(),
+          onSound: setIsSoundOn,
+          onTrouble: setHasTrouble,
         });
         setHasFilm(true);
       })
@@ -169,7 +175,8 @@ function StreetPage({
     const id = said?.dataset["line"];
     const line = Object.entries(street.lines).find(([name]) => name === id)?.[1];
     if (line === undefined) return;
-    void audio.play(saidWith(line, newest.current.isOther).clip.url).catch(() => {});
+    setHasTrouble(false);
+    audio.play(saidWith(line, newest.current.isOther).clip.url).catch(() => setHasTrouble(true));
   }
 
   function changeWordThenSay(button: HTMLElement): void {
@@ -193,6 +200,12 @@ function StreetPage({
           <LogoMark />
           StreetThai
         </a>
+        {hasFilm && (
+          <SoundButton
+            isOn={isSoundOn}
+            onTurn={() => film.current?.turnSound(isSoundOn !== true)}
+          />
+        )}
         {account !== undefined && account.status === undefined && (
           <button ref={account.ref} type="button" className="sign-in" onClick={account.onSignIn}>
             Sign in
@@ -213,7 +226,7 @@ function StreetPage({
         <div id="street-film">
           <div id="street-stage">
             <FirstGlass />
-            <svg id="street-world" className="street-world" aria-hidden="true" />
+            <div id="street-world" className="street-world" aria-hidden="true" />
             <StreetScenes
               street={street}
               words={words}
@@ -230,6 +243,11 @@ function StreetPage({
                 <StartButton onAct={() => onAct("last")} label={label} buttonRef={later?.last} />
               }
             />
+            {hasTrouble && (
+              <div className="trouble">
+                <ClipError playback={{ status: "failed" }} />
+              </div>
+            )}
           </div>
         </div>
         <StreetQuestions topics={street.topics} words={words} />
@@ -247,11 +265,14 @@ interface FirstStartProps extends Pick<LandingPageProps, "resume" | "account"> {
 
 function FirstStart({ freePhrases, onAct, resume, startRef, account }: FirstStartProps) {
   const status = account?.status;
+  const isNew = resume === undefined && status === undefined;
   return (
-    <div className="start-part">
-      <p className="lead">
+    <div className={cn("start-part", !isNew && "comes-back")}>
+      <p className={cn("lead", status === undefined && "pitch")}>
         {status === undefined || account === undefined ? (
-          `${streetWords.what} ${streetWords.examples}`
+          <>
+            {streetWords.what} <span className="wide-only">{streetWords.examples}</span>
+          </>
         ) : (
           <>
             {status.text}
@@ -276,11 +297,12 @@ function FirstStart({ freePhrases, onAct, resume, startRef, account }: FirstStar
         <StartButton
           onAct={onAct}
           label={resume?.label ?? streetWords.start}
+          note={isNew ? freePhrasesNote(freePhrases).join(" ") : undefined}
           buttonRef={startRef}
         />
         {resume === undefined ? (
           status === undefined && (
-            <span className="note">
+            <span className="note wide-only">
               <Lines of={freePhrasesNote(freePhrases)} isLoose />
             </span>
           )
@@ -300,13 +322,15 @@ function FirstStart({ freePhrases, onAct, resume, startRef, account }: FirstStar
 interface StartButtonProps {
   onAct: () => void;
   label: string;
+  note?: string | undefined;
   buttonRef?: Ref<HTMLButtonElement> | undefined;
 }
 
-function StartButton({ onAct, label, buttonRef }: StartButtonProps) {
+function StartButton({ onAct, label, note, buttonRef }: StartButtonProps) {
   return (
     <button ref={buttonRef} type="button" className="start" data-early="start" onClick={onAct}>
       {label}
+      {note !== undefined && <small> {note}</small>}
     </button>
   );
 }

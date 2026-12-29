@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import { cn } from "../../../lib/utils.ts";
-import { English, PlayMark, SayButton } from "./say-button.tsx";
+import { English, PlayDisc, SayButton } from "./say-button.tsx";
 import { SpokenLine } from "./spoken-line.tsx";
 import {
   saidWith,
@@ -45,13 +45,11 @@ export function StreetScenes({
         <h1 id="street-title" className="large-title">
           <Lines of={streetWords.title} isLoose />
         </h1>
-        <SayButton {...yours("order")}>
-          <i className="hear-it">{streetWords.hear}</i>
-        </SayButton>
+        <SayButton {...yours("order")} label={streetWords.hear} />
         {first}
       </section>
 
-      <svg id="street-nearby" className="street-world" aria-hidden="true" />
+      <div id="street-nearby" className="street-world" aria-hidden="true" />
       <section
         className="scene is-gone"
         id="street-app"
@@ -68,6 +66,7 @@ export function StreetScenes({
             aria-label={`Hear “${typeset(lines[id].meaning)}”`}
             onClick={({ currentTarget }) => onSay(currentTarget)}
           >
+            {id === "order" && <PlayDisc />}
             <Unseen id={id} said={saidIn(id)} />
           </button>
         ))}
@@ -115,7 +114,7 @@ export function StreetScenes({
               aria-label={`Hear ${spelledWord(lines[place].said)}, ${lines[place].meaning}`}
               onClick={({ currentTarget }) => onGoTo(place, currentTarget)}
             >
-              <PlayMark />
+              <PlayDisc />
               {lines[place].meaning}
               <Unseen id={place} said={lines[place].said} />
             </button>

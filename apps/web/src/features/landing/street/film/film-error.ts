@@ -23,3 +23,10 @@ export function findAll<Found extends Element = SVGElement>(
 ): readonly Found[] {
   return [...root.querySelectorAll<Found>(selector)];
 }
+
+export function copiesOf<Found extends Element = SVGElement>(
+  root: ParentNode,
+  name: string,
+): readonly Found[] {
+  return findAll<Found>(root, `[data-id="street-${name}"]`);
+}

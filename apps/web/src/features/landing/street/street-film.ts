@@ -4,6 +4,7 @@ import type { StreetContent } from "./street-content.ts";
 export interface StreetFilm {
   say(button: HTMLElement): void;
   goTo(place: "far" | "near"): void;
+  turnSound(isOn: boolean): void;
   follow(choice: StreetChoice): void;
   end(): void;
 }
@@ -21,6 +22,8 @@ export interface StreetFilmOptions {
   readonly choice: StreetChoice;
   readonly audio: AudioPlayer;
   readonly isStill: boolean;
+  onSound(isOn: boolean): void;
+  onTrouble(hasTrouble: boolean): void;
 }
 
 export type LoadStreetFilm = () => Promise<(options: StreetFilmOptions) => StreetFilm>;

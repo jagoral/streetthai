@@ -1,9 +1,8 @@
-import { glassRims, iceCube, lipPath, teaPath, teaSurface } from "../tea-glass.ts";
+import { iceCube, lipPath, teaPath, teaSurface } from "../tea-glass.ts";
 import { find } from "./film-error.ts";
 import type { FilmWindow } from "./film-window.ts";
 import { float, iceUnder, letFall, swimTo, type Cube, type WordPlace } from "./ice.ts";
 import { clamp } from "./numbers.ts";
-import { drawCup } from "./pictures/world-picture.ts";
 import { setAttributeIfChanged, setTransform } from "./placing.ts";
 import type { Spring } from "./springs.ts";
 import type { VoiceTimes } from "./tone-stroke.ts";
@@ -17,7 +16,6 @@ export interface Tea {
   knock(cube: number, force: number): void;
   follow(now: number, times: VoiceTimes): void;
   rest(): void;
-  setRim(rim: number): void;
   run(seconds: number): boolean;
   draw(): void;
 }
@@ -25,6 +23,7 @@ export interface Tea {
 export interface TeaOptions {
   readonly room: FilmWindow;
   readonly cup: SVGElement;
+  readonly copies: readonly SVGElement[];
   readonly tilt: Spring;
 }
 
@@ -36,11 +35,10 @@ interface Knock {
   left: number;
 }
 
-export function createTea({ room, cup, tilt }: TeaOptions): Tea {
+export function createTea({ room, cup, copies, tilt }: TeaOptions): Tea {
   const waves = createWaves();
   let ice: readonly Cube[] = [];
   let knocks: readonly Knock[] = [];
-  let rim: number = room.isPhone ? glassRims.tall : glassRims.wide;
   let isOld = true;
 
   function drawIce(): void {
@@ -57,6 +55,26 @@ export function createTea({ room, cup, tilt }: TeaOptions): Tea {
     isOld = true;
   }
 
+  function drawCopies(): void {
+    const drawn = ice.map(({ x, y, size, turned, isDeep }) => ({
+      place: `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${turned})`,
+      size,
+      isDeep,
+    }));
+    for (const copy of copies)
+      for (const [part, isWet] of [
+        ["dry", false],
+        ["wet", true],
+      ] as const)
+        find(copy, `[data-ice="${part}"]`).innerHTML = drawn
+          .filter(({ isDeep }) => isWet || !isDeep)
+          .map(({ place, size, isDeep }) => {
+            const look = isDeep ? ' opacity=".55"' : "";
+            return `<g transform="${place}"${look}>${iceCube(size, isWet)}</g>`;
+          })
+          .join("");
+  }
+
   function push(x: number, force: number): void {
     waves.push(x, force);
   }
@@ -70,6 +88,7 @@ export function createTea({ room, cup, tilt }: TeaOptions): Tea {
         ice = places;
         drawIce();
       }
+      drawCopies();
       isOld = true;
     },
     dropIce(height) {
@@ -122,12 +141,6 @@ export function createTea({ room, cup, tilt }: TeaOptions): Tea {
     },
     rest() {
       for (const cube of ice) cube.isDipped = false;
-    },
-    setRim(next) {
-      if (Math.abs(next - rim) <= 0.01) return;
-      rim = next;
-      cup.innerHTML = drawCup({ rim, surface: teaSurface(tilt.at, waves.heights) });
-      drawIce();
     },
     run(seconds) {
       for (const knock of knocks) knock.left -= seconds;

@@ -1,25 +1,32 @@
+import { saidWith } from "../street-content.ts";
 import type { StreetFilm, StreetFilmOptions } from "../street-film.ts";
-import { listenToBall } from "./ball.ts";
+import { createActs, type Acts } from "./acts.ts";
+import { showBar } from "./bar.ts";
 import { createClink } from "./clink.ts";
 import { createClipsAhead } from "./clips-ahead.ts";
-import { createClock } from "./clock.ts";
-import { find, needed } from "./film-error.ts";
+import { copiesOf, find, findAll, needed } from "./film-error.ts";
 import { wearFilmStyle } from "./film-style.ts";
 import { buildFilmSet, type FilmSet } from "./film-set.ts";
 import { listenToFocus } from "./focus.ts";
+import { createGlide, jumpTo } from "./glide.ts";
+import { listenToHandle } from "./handle.ts";
+import { createLoop } from "./loop.ts";
+import { drawAppLine } from "./pictures/app-picture.ts";
+import { createDrawnLine, type DrawnLine } from "./drawn-line.ts";
 import { drawEmptyGlass } from "./pictures/empty-glass.ts";
 import { markSaid } from "./said-marks.ts";
-import { shownAnswer } from "./scenes/door-scene.ts";
-import { createScroll, jumpTo } from "./scroll.ts";
 import { createSpokenLines } from "./spoken-lines.ts";
 import { createSprings } from "./springs.ts";
+import { listenToSteps } from "./steps.ts";
+import { createTalk } from "./talk.ts";
+import type { StopName } from "./times.ts";
 import { listenToTouches } from "./touches.ts";
-import { newVisitor } from "./visitor.ts";
 import { createVoice } from "./voice.ts";
+import { watchScenes } from "./watch-scenes.ts";
 import { createWardrobe } from "./wardrobe.ts";
 
 export function startFilm(options: StreetFilmOptions): StreetFilm {
-  const { page, street, audio, isStill } = options;
+  const { page, street, audio, isStill, onSound, onTrouble } = options;
   let { choice } = options;
   const ending = new AbortController();
   const { signal } = ending;
@@ -27,117 +34,172 @@ export function startFilm(options: StreetFilmOptions): StreetFilm {
   const wardrobe = createWardrobe();
   const lines = createSpokenLines(wardrobe);
   const springs = createSprings();
-  const visitor = newVisitor();
-  const stage = find<HTMLElement>(page, "#street-stage");
-  const timers = new Set<ReturnType<typeof setTimeout>>();
+  const glide = createGlide({ signal, isStill });
+  wardrobe.toggle(page, "has-film", true);
   let built: FilmSet | undefined;
+  let building: AbortController | undefined;
+  let acts: Acts | undefined;
+  let scene: StopName | undefined = "glass";
+  let hasPulled = false;
   const set = () => needed(built, "its scenery");
 
-  const clock = createClock({
+  const loop = createLoop({
     isStill,
     run: (seconds) => set().run(seconds),
-    draw(time, seconds) {
-      set().draw(time, seconds);
-      clips.loadFrom(time, choice);
-    },
+    draw: () => set().draw(),
   });
   const voice = createVoice({
     street,
     audio,
     lines,
-    getActs: () => set().acts,
-    onChange(said) {
-      springs.wholeRide.to = said?.act === "road" ? 1 : 0;
-      markSaid(page, wardrobe, said);
+    getActs: () => needed(acts, "its actors"),
+    onChange: (said) => markSaid(page, wardrobe, said),
+    onSound: ({ act, shown }) => {
+      if (act === "road") set().ride.drive(shown.times);
     },
-    onMove: () => clock.wake(),
+    onMove: loop.wake,
   });
-  const build = () => {
+  const talk = createTalk({ page, voice, wardrobe, onSound, onTrouble });
+  const clips = createClipsAhead(audio, street);
+
+  function writeAppLine(): DrawnLine[] {
+    const drawn = drawAppLine(saidWith(street.lines.order, choice.isOther));
+    return copiesOf(page, "screen-line").map((group) => {
+      group.innerHTML = drawn.markup;
+      return createDrawnLine(group, drawn.strokes);
+    });
+  }
+
+  function prepareActs(): void {
+    const appLines = writeAppLine();
+    const roadLines = copiesOf(page, "road-line").map((group) =>
+      createDrawnLine(group, set().studio.road.strokes),
+    );
+    acts = createActs({
+      page,
+      wardrobe,
+      faces: set().studio.faces,
+      tea: set().studio.tea,
+      app: together(appLines),
+      road: together(roadLines),
+      ride: set().ride,
+      isEnd: () => scene === "end",
+    });
+    for (const act of Object.values(acts)) act.rest();
+  }
+
+  function build(): void {
+    building?.abort();
+    building = new AbortController();
+    const whileBuilt = AbortSignal.any([signal, building.signal]);
+    lines.forget();
     built = buildFilmSet({
       page,
       street,
-      choice,
       isStill,
       wardrobe,
       springs,
-      visitor,
-      voice,
-      lines,
-      getNow: () => clock.now,
+      signal: whileBuilt,
     });
-  };
-  build();
-  const clips = createClipsAhead(audio, street, set().studio.times.moments);
-  const showScroll = () => clock.showAt(set().places.timeAt(window.scrollY));
-
-  const scroll = createScroll({
-    isStill,
-    visitor,
-    signal,
-    getPlaces: () => set().places,
-    isAsked: () => voice.said?.isAsked === true,
-    isBusy,
-    onScroll: (place) => clock.follow(set().places.timeAt(place)),
-  });
-
-  function after(milliseconds: number, act: () => void): void {
-    const timer = setTimeout(() => {
-      timers.delete(timer);
-      act();
-    }, milliseconds);
-    timers.add(timer);
+    prepareActs();
+    watch(whileBuilt);
+    loop.wake();
   }
 
-  function rideFirstLineOnce(): void {
-    if (isStill || window.scrollY >= 8) return;
-    after(1000, () => {
-      if (window.scrollY >= 8 || voice.said !== undefined) return;
-      set().studio.tea.push(70, 7);
-      voice.rideSilently(find(page, "#street-glass .tone-line"));
-    });
-  }
-
-  function letBeeReact(): void {
-    after(460, () => {
-      if (voice.said !== undefined || clock.now >= set().studio.times.moments.door[1]) return;
-      voice.rideSilently(find(page, `#street-door li:nth-child(2) ${shownAnswer}`));
+  function watch(whileBuilt: AbortSignal): void {
+    const { map, plates } = set();
+    watchScenes({
+      page,
+      map,
+      plates,
+      wardrobe,
+      signal: whileBuilt,
+      onMove(at) {
+        set().bend(at, hasPulled);
+        const past = at - map.placeOf("ride") / map.gap;
+        if (past > nearRest) set().ride.finish();
+        if (past < -nearRest) set().ride.goBack();
+      },
+      onPass(shown) {
+        showBar(page, wardrobe, shown);
+        if (shown === "questions") return;
+        scene = shown;
+        clips.loadFrom(shown, choice);
+      },
+      onLeave: talk.leave,
+      onArrive(stop) {
+        if (stop === "near") hasPulled = true;
+        if (stop === "ride") set().ride.goBack();
+        if (stop === "stall" && !isStill) set().studio.faces.wave();
+        set().lightLamps(stop);
+        talk.arrive(stop);
+      },
     });
   }
 
   function fitWindow(): void {
-    const { room, stage: seen } = set().studio;
-    const isSame = seen.clientWidth === room.width;
-    if (isSame && Math.abs(seen.clientHeight - room.height) <= 120) return;
-    const stop = set().places.stopAt(scroll.destination);
-    scroll.halt();
+    const { studio, view, map } = set();
+    const seen = needed(page.querySelector<HTMLElement>("#street-glass"), "its first scene");
+    const isSame =
+      studio.stage.clientWidth === view.width &&
+      studio.stage.clientHeight === view.height &&
+      seen.offsetHeight === map.gap;
+    if (isSame) return;
+    const at = window.scrollY / map.gap;
+    voice.stop();
     build();
-    if (stop === undefined) scroll.settleIn(300);
-    else jumpTo(set().places.placeOfStop(stop));
-    showScroll();
+    if (at < map.scenes.length - 0.5) jumpTo(Math.round(at) * set().map.gap);
   }
 
-  const shared = { page, clock, scroll, signal };
-  const getStudio = () => set().studio;
-  const getPlaces = () => set().places;
-  const getLamps = () => set().lamps;
-  listenToBall({ ...shared, getStudio, getPlaces });
-  listenToTouches({ ...shared, getStudio, getLamps, clink: createClink(signal) });
-  listenToFocus({ ...shared, getPlaces, getLamps, isPhone: () => getStudio().room.isPhone });
+  build();
   window.addEventListener("resize", fitWindow, { signal });
+  const getStudio = () => set().studio;
+  const getLamps = () => set().lamps;
+  listenToTouches({
+    page,
+    signal,
+    getStudio,
+    getLamps,
+    getScene: () => scene,
+    isSpeaking: () => voice.said !== undefined,
+    press: talk.press,
+    clink: createClink(signal),
+    wake: loop.wake,
+  });
+  listenToFocus({
+    page,
+    signal,
+    getMap: () => set().map,
+    getLamps,
+    isPhone: () => getStudio().room.isPhone,
+  });
+  listenToSteps({ page, signal, glide, getMap: () => set().map });
+  listenToHandle({
+    page,
+    signal,
+    glide,
+    getStudio,
+    onPull: () => (hasPulled = true),
+    onLetGo(name) {
+      talk.press(find<HTMLElement>(page, `#street-tone [data-line="${name}"]`));
+    },
+  });
+
+  function goTo(name: StopName): void {
+    glide.to(set().map.placeOf(name));
+  }
 
   find(page, "#street-empty-glass").innerHTML = drawEmptyGlass();
   const { room, tea } = getStudio();
   if (!isStill && window.scrollY < 0.4 * room.height)
     tea.dropIce(room.seaTop / room.glassZoom + 16);
-  showScroll();
-  wardrobe.toggle(page, "has-film", true);
-  clock.wake();
-  if (window.scrollY > 2) scroll.settleIn(900);
+  loop.wake();
   void document.fonts.ready.then(() => {
     if (signal.aborted) return;
+    lines.forget();
     set().measure();
-    clock.showAt(clock.target);
-    rideFirstLineOnce();
+    talk.arrive(scene ?? "glass");
+    loop.wake();
   });
 
   return {
@@ -145,38 +207,44 @@ export function startFilm(options: StreetFilmOptions): StreetFilm {
       const line =
         button.closest(".say")?.querySelector<HTMLElement>(".tone-line") ??
         button.querySelector<HTMLElement>(".tone-line");
-      if (line === null) return;
-      wardrobe.toggle(stage, "has-heard", true);
-      voice.hear(line);
+      if (line !== null) talk.press(line);
     },
-    goTo: (place) => scroll.rideTo(set().places.placeOfStop(place), 1.7),
+    goTo,
+    turnSound: talk.turnSound,
     follow(next) {
       const isNewWord = next.isOther !== choice.isOther;
       const isNewAnswer = next.answer !== choice.answer;
       if (!isNewWord && !isNewAnswer) return;
       choice = next;
       voice.stop();
-      if (isNewWord) set().writeAppLine(next);
+      lines.forget();
+      if (isNewWord) prepareActs();
       set().measure();
-      clock.showAt(clock.now);
-      clock.wake();
-      if (isNewAnswer && !isStill) letBeeReact();
+      loop.wake();
+      if (isNewAnswer) talk.answer();
     },
     end() {
-      voice.stop();
+      talk.end();
       ending.abort();
-      clock.stop();
-      for (const timer of timers) clearTimeout(timer);
+      loop.stop();
       wardrobe.undress();
       for (const drawing of ["#street-world", "#street-nearby", "#street-empty-glass"])
         find(page, drawing).replaceChildren();
+      for (const stop of findAll(page, ".stop")) stop.remove();
       audio.stop();
     },
   };
 }
 
-function isBusy(target: EventTarget | null): boolean {
-  const isCovered = document.querySelector('[role="dialog"], [role="alertdialog"], dialog[open]');
-  if (isCovered !== null) return true;
-  return target instanceof Element && target.closest("input, textarea, select") !== null;
+const nearRest = 0.02;
+
+function together(lines: readonly DrawnLine[]): DrawnLine {
+  return {
+    pose: (now, times) => {
+      for (const line of lines) line.pose(now, times);
+    },
+    rest: () => {
+      for (const line of lines) line.rest();
+    },
+  };
 }

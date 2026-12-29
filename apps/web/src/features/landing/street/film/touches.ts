@@ -1,24 +1,26 @@
-import type { Clock } from "./clock.ts";
 import type { Face } from "./faces.ts";
 import { find } from "./film-error.ts";
 import type { Lamps } from "./lamps.ts";
 import { clamp } from "./numbers.ts";
-import { shownAnswer } from "./scenes/door-scene.ts";
 import type { Studio } from "./studio.ts";
 import { teaUnder } from "./tea.ts";
+import type { StopName } from "./times.ts";
 
 export interface TouchOptions {
   readonly page: HTMLElement;
-  readonly clock: Clock;
   readonly signal: AbortSignal;
   getStudio(): Studio;
   getLamps(): Lamps;
+  getScene(): StopName | undefined;
+  isSpeaking(): boolean;
+  press(line: HTMLElement): void;
   clink(): void;
+  wake(): void;
 }
 
 export function listenToTouches(options: TouchOptions): void {
-  const { page, clock, signal, getStudio, getLamps, clink } = options;
-  const world = find(page, "#street-world");
+  const { page, signal, getStudio, getLamps, getScene, isSpeaking, press, clink, wake } = options;
+  const world = find<HTMLElement>(page, "#street-world");
   const bulbs = find<HTMLElement>(page, "#street-bulbs");
   const passive = { passive: true, signal };
 
@@ -26,22 +28,22 @@ export function listenToTouches(options: TouchOptions): void {
     "click",
     ({ target, clientX }) => {
       if (!(target instanceof Element)) return;
-      const { tea, voice, times } = getStudio();
+      const { tea } = getStudio();
       const cube = target.closest<SVGElement>("[data-cube]")?.dataset["cube"];
       if (cube !== undefined) {
         tea.knock(Number(cube), 1.25);
-        if (voice.said === undefined) clink();
+        if (!isSpeaking()) clink();
       } else if (target.closest("[data-tea]") !== null) {
         tea.touch(teaUnder(find<SVGGraphicsElement>(world, "#street-cup"), clientX));
       } else {
         const who = whoIs(target);
         if (who === undefined) return;
         if (who !== "road") poke(getStudio(), who);
-        const isEnd = clock.now > times.moments.lights[1];
-        const line = page.querySelector<HTMLElement>((isEnd ? linesAtHome : linesOnTheWay)[who]);
-        if (line !== null) voice.hear(line);
+        const lines = getScene() === "end" ? linesAtHome : linesOnTheWay;
+        const line = page.querySelector<HTMLElement>(lines[who]);
+        if (line !== null) press(line);
       }
-      clock.wake();
+      wake();
     },
     { signal },
   );
@@ -54,7 +56,7 @@ export function listenToTouches(options: TouchOptions): void {
       const cube = target.closest<SVGElement>("[data-cube]")?.dataset["cube"];
       if (cube === undefined || isStill) return;
       tea.knock(Number(cube), 0.5);
-      clock.wake();
+      wake();
     },
     passive,
   );
@@ -66,7 +68,7 @@ export function listenToTouches(options: TouchOptions): void {
     getLamps().name(Number(at));
     if (getStudio().isStill) return;
     getLamps().push(Number(at), force);
-    clock.wake();
+    wake();
   };
   bulbs.addEventListener("click", ({ target }) => nameBulb(target, 190), { signal });
   bulbs.addEventListener(
@@ -83,9 +85,10 @@ export function listenToTouches(options: TouchOptions): void {
     ({ clientX, clientY, pointerType }) => {
       const { isStill, room, tea } = getStudio();
       if (isStill) return;
-      look(getStudio(), clock.now, { left: clientX, top: clientY });
-      clock.wake();
-      if (clock.now > 0.9 || pointerType !== "mouse") return;
+      const scene = getScene();
+      look(getStudio(), scene, { left: clientX, top: clientY });
+      wake();
+      if (scene !== "glass" || pointerType !== "mouse") return;
       const by = clientX - (before ?? clientX);
       before = clientX;
       if (Math.abs(clientY - room.seaTop) >= 46 * room.unit || Math.abs(by) <= 2) return;
@@ -98,12 +101,12 @@ export function listenToTouches(options: TouchOptions): void {
   window.addEventListener(
     "deviceorientation",
     ({ gamma }) => {
-      const { isStill, visitor } = getStudio();
-      if (isStill || clock.now > 1.3 || gamma === null) return;
+      const { isStill, springs } = getStudio();
+      if (isStill || getScene() !== "glass" || gamma === null) return;
       const tilt = clamp(gamma / 90, -0.5, 0.5) * -0.16;
-      if (Math.abs(tilt - visitor.tilt) <= 0.002) return;
-      visitor.tilt = tilt;
-      clock.wake();
+      if (Math.abs(tilt - springs.tilt.to) <= 0.002) return;
+      springs.tilt.to = tilt;
+      wake();
     },
     passive,
   );
@@ -112,16 +115,16 @@ export function listenToTouches(options: TouchOptions): void {
 type Touched = Face | "road";
 
 const things: Readonly<Record<Touched, string>> = {
-  cat: "#street-cat, #street-night-cat",
-  dog: "#street-dog, #street-night-tuk-body",
-  bee: "#street-bee, #street-night-bee",
-  road: "#street-road-line, .word-up",
+  cat: '[data-id="street-cat"], [data-id="street-night-cat"]',
+  dog: '[data-id="street-dog"], [data-id="street-night-tuk-body"]',
+  bee: '[data-id="street-bee"], [data-id="street-night-bee"]',
+  road: '[data-id="street-road-line"], .word-up',
 };
 
 const linesOnTheWay: Readonly<Record<Touched, string>> = {
   cat: "#street-stall .tone-line",
   dog: "#street-driver .tone-line",
-  bee: `#street-door li:nth-child(2) ${shownAnswer}`,
+  bee: "#street-door li:nth-child(2) .answers > .say:not(.is-out) .tone-line",
   road: "#street-road .tone-line",
 };
 
@@ -153,17 +156,25 @@ interface Hand {
   readonly top: number;
 }
 
-function look({ faces, times, springs, room }: Studio, now: number, hand: Hand): void {
-  const { load, far, end } = times.moments;
-  const seer = now < load + 0.2 ? "cat" : now < far[0] ? "dog" : now < end - 0.4 ? "bee" : "house";
-  const { x, y, width, height } = faces.lookingFrom(seer).getBoundingClientRect();
-  if (width === 0) return;
+function look({ faces, springs, room }: Studio, scene: StopName | undefined, hand: Hand): void {
+  const seer = scene === undefined ? undefined : seers[scene];
+  const face = seer === undefined ? undefined : faces.lookingFrom(seer);
+  if (face === undefined) return;
+  const { x, y, width, height } = face.getBoundingClientRect();
   const [across, down] = [hand.left - x - width / 2, hand.top - y - height / 2];
   const distance = Math.hypot(across, down) || 1;
   const reach = Math.min(1, distance / (room.height * 0.28)) / distance;
   springs.lookAcross.to = across * reach;
   springs.lookDown.to = down * reach;
 }
+
+const seers: Partial<Readonly<Record<StopName, Face | "house">>> = {
+  stall: "cat",
+  driver: "dog",
+  near: "bee",
+  door: "bee",
+  end: "house",
+};
 
 function tiltsFreely(): boolean {
   return "DeviceOrientationEvent" in window && !("requestPermission" in DeviceOrientationEvent);

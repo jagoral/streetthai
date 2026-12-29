@@ -1,16 +1,18 @@
 import { box, dot, moved, named, oval, shape, stroke, tinted } from "../drawing.ts";
 import { hillPath } from "../hill.ts";
 
-export interface HouseOptions {
-  readonly room: string;
-  readonly between: string;
+export interface HouseParts {
+  readonly hill: string;
+  readonly house: string;
 }
 
-export function drawHouse({ room, between }: HouseOptions): string {
-  return `${tinted(shape(`${hillPath}V6000H-6400Z`, "#e3eddf") + `<path d="${hillPath}" fill="none" stroke="#cbdcc4" stroke-width="10"/>`, 1.07)}${tinted(palm(410, 156, 1.35) + palm(560, 170, 1), 0.8)}
-${tinted(shape("M22 150H128C150 190 60 300 -160 420C-620 670 -900 860 -1200 2400H-3300C-2700 1200 -1500 700 -760 470C-260 310 10 230 22 150Z", "#f9f7f7"))}
-${between}${tinted(back(), 0.9)}<g>${room}</g>${tinted(frame + leaf, 0.45)}${tinted(front(), 0.7)}${shape("M18 127H110L124 150H4Z", "#ffcf70", 'id="street-door-light" fill-opacity="0"')}${tinted(plant(206, 117, 0.5) + plant(229, 117, 0.4), 0.5)}
-<g>${shoes.map(([light, dark, x]) => moved(`translate(${x} 121.5)`, shoe(light, dark))).join("")}</g>`;
+export function drawHouse(room: string): HouseParts {
+  return {
+    hill: `${tinted(shape(`${hillPath}V6000H-6400Z`, "#e3eddf") + `<path d="${hillPath}" fill="none" stroke="#cbdcc4" stroke-width="10"/>`, 1.07)}${tinted(palm(410, 156, 1.35) + palm(560, 170, 1), 0.8)}
+${tinted(shape("M22 150H128C150 190 60 300 -160 420C-620 670 -900 860 -1200 2400H-3300C-2700 1200 -1500 700 -760 470C-260 310 10 230 22 150Z", "#f9f7f7"))}`,
+    house: `${tinted(back(), 0.9)}<g>${room}</g>${tinted(frame + leaf, 0.45)}${tinted(front(), 0.7)}${shape("M18 127H110L124 150H4Z", "#ffcf70", 'id="street-door-light" fill-opacity="0"')}${tinted(plant(206, 117, 0.5) + plant(229, 117, 0.4), 0.5)}
+<g>${shoes.map(([light, dark, x]) => moved(`translate(${x} 121.5)`, shoe(light, dark))).join("")}</g>`,
+  };
 }
 
 export function drawHighWall(): string {
@@ -19,7 +21,6 @@ export function drawHighWall(): string {
     "high-wall",
     box({ x: -140, y: -520, width: 390, height: 460 }, "#395071") +
       stroke(planks.join(""), "#334968", 1.1),
-    'style="opacity:0"',
   );
 }
 

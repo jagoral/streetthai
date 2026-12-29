@@ -1,7 +1,8 @@
 import { find, findAll } from "./film-error.ts";
 import type { DrawnLine } from "./drawn-line.ts";
 import type { Faces } from "./faces.ts";
-import { mix, passed } from "./numbers.ts";
+import { passed } from "./numbers.ts";
+import type { RideAct } from "./ride-act.ts";
 import { openness, type ShownLine } from "./said-lines.ts";
 import type { Tea } from "./tea.ts";
 import type { VoiceTimes } from "./tone-stroke.ts";
@@ -23,11 +24,12 @@ export interface ActsOptions {
   readonly tea: Tea;
   readonly app: DrawnLine;
   readonly road: DrawnLine;
+  readonly ride: Pick<RideAct, "follow">;
   isEnd(): boolean;
 }
 
 export function createActs(options: ActsOptions): Acts {
-  const { page, wardrobe, faces, tea, app, road, isEnd } = options;
+  const { page, wardrobe, faces, tea, app, road, ride, isEnd } = options;
   const small = createSmallRoad(page, wardrobe);
   const [yours, theirs] = ["1", "2"].map((place) => createEchoes(page, wardrobe, place));
   return {
@@ -37,6 +39,7 @@ export function createActs(options: ActsOptions): Acts {
       at(now, { times }) {
         road.pose(now, times);
         small.light(now, times);
+        ride.follow(now);
       },
       rest: () => road.rest(),
     },
@@ -73,11 +76,11 @@ export function createActs(options: ActsOptions): Acts {
   };
 }
 
-export interface SmallRoad {
+interface SmallRoad {
   light(now: number, times: VoiceTimes): void;
 }
 
-export function createSmallRoad(page: HTMLElement, wardrobe: Wardrobe): SmallRoad {
+function createSmallRoad(page: HTMLElement, wardrobe: Wardrobe): SmallRoad {
   const words = findAll<HTMLElement>(page, "#street-road .tone-word").map((word) => ({
     word,
     first: Number(find<HTMLElement>(word, ".tone-sound").dataset["at"]),
@@ -141,8 +144,4 @@ function createEchoes(page: HTMLElement, wardrobe: Wardrobe, place: string): Ech
       for (const word of words) wardrobe.toggle(word, "echoes", false);
     },
   };
-}
-
-export function momentAt({ starts, ends }: VoiceTimes, share: number): number {
-  return mix(starts[0] ?? 0, ends.at(-1) ?? 0, share);
 }

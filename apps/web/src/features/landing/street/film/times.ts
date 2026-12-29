@@ -1,12 +1,9 @@
-import { clamp, mix, passed, type Span } from "./numbers.ts";
+import { mix, type Span } from "./numbers.ts";
 
 export const stopNames = [
   "glass",
   "app",
   "stall",
-  "first-word",
-  "second-word",
-  "third-word",
   "ride",
   "driver",
   "far",
@@ -76,35 +73,16 @@ export interface FilmTimes {
   readonly stops: readonly Stop[];
   readonly streetMoves: readonly Move<StreetShot>[];
   readonly hillMoves: readonly Move<HillShot>[];
-  timeOfStopOrEnd(name: StopName): number;
-  toPlace(time: number): number;
-  toTime(place: number): number;
-  paceAt(time: number): number;
 }
 
 export function filmTimes(isPhone: boolean): FilmTimes {
   const moments = momentsOf(isPhone);
-  const stops = stopsOf(moments, isPhone);
-  const pauses = pausesOf(moments, isPhone);
-  const paces = pacesOf(moments, isPhone);
   return {
     moments,
-    stops,
+    stops: stopsOf(moments, isPhone),
     streetMoves: streetMovesOf(moments),
     hillMoves: hillMovesOf(moments, isPhone),
-    timeOfStopOrEnd: (name) =>
-      (stops.find((stop) => stop.name === name) ?? { at: moments.last }).at,
-    toPlace: (time) =>
-      pauses.reduce((place, { start, end, more }) => place + more * passed(time, start, end), time),
-    toTime: (place) => timeAt(place, pauses),
-    paceAt: (time) => paces.findLast(([from]) => time >= from)?.[1] ?? 1,
   };
-}
-
-interface Pause {
-  readonly start: number;
-  readonly end: number;
-  readonly more: number;
 }
 
 function momentsOf(isPhone: boolean): Moments {
@@ -144,58 +122,10 @@ function stopsOf(
   ];
   if (!isPhone) return stops;
   const onAPhone: readonly Stop[] = [
-    { name: "first-word", at: 3.76 },
-    { name: "second-word", at: 4.3 },
-    { name: "third-word", at: 4.86 },
     { name: "roof", at: mix(...lights, 0.62) },
     { name: "last-light", at: lights[1] - 0.05 },
   ];
   return [...stops, ...onAPhone].toSorted((one, other) => one.at - other.at);
-}
-
-function pausesOf({ app, driver, far, near, door }: Moments, isPhone: boolean): readonly Pause[] {
-  const onAPhone = { start: app[0], end: app[1], more: 0.6 };
-  const onADesktop = { start: far[0], end: far[1], more: 0.18 };
-  return [
-    ...(isPhone ? [onAPhone] : []),
-    { start: driver[1] + 0.04, end: far[0], more: 0.16 },
-    ...(isPhone ? [] : [onADesktop]),
-    { start: near[0], end: near[1] - 0.1, more: 0.12 },
-    { start: near[1], end: door[0] - 0.05, more: 0.12 },
-  ];
-}
-
-function timeAt(place: number, pauses: readonly Pause[]): number {
-  let left = place;
-  for (const { start, end, more } of pauses) {
-    if (left <= start) return left;
-    if (left < end + more) return start + ((left - start) * (end - start)) / (end - start + more);
-    left -= more;
-  }
-  return left;
-}
-
-function pacesOf(
-  { app, ride, driver, far, near, door, lights }: Moments,
-  isPhone: boolean,
-): readonly Span[] {
-  return [
-    [0, 1.15],
-    [0.95, isPhone ? 0.95 : 0.5],
-    [app[1], 1.05],
-    [2, 0.42],
-    [2.4, 1.3],
-    [ride[0], isPhone ? 0.55 : 0.64],
-    [ride[1] + 0.04, 0.95],
-    [driver[0], 0.45],
-    [driver[1], 0.72],
-    [far[1], 0.85],
-    [near[1], 0.95],
-    [door[0], 0.58],
-    [door[1], 1.05],
-    [lights[0], isPhone ? 0.62 : 0.72],
-    [lights[1], 0.78],
-  ];
 }
 
 function move<Shot>(from: Shot, to: Shot, start: number, end: number): Move<Shot> {
@@ -244,8 +174,4 @@ function hillMovesOf(
       : [move<HillShot>("lights", "last-light", ...lights)]),
     move("last-light", "end", lights[1], end),
   ];
-}
-
-export function stillTime(place: number, stops: readonly Stop[]): number {
-  return stops[Math.round(clamp(place, 0, stops.length - 1))]?.at ?? 0;
 }
