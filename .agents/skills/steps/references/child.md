@@ -12,7 +12,6 @@ Nobody watches this session. Its last message goes to the orchestrator that star
 ## This Mac is shared
 
 - Full suites and full builds run in CI. Here, run the typecheck, lint and the tests of the files you touched.
-- All threads together use at most two browsers and one TLC job. Look with `ps` before you start one, and wait if they are taken.
 - Run a test through its runner, `bun test <file>` or `bun x vitest run --project <node|browser|verify> <file>`. A test file started with plain `bun <file>` spoils the cache that all checkouts share.
 - Stop only a process whose number you noted when you started it. Never stop one by name: the owner's apps and other threads run under the same names.
 - Previews and staging use one database. Never test a deletion, a payment or a migration against it.

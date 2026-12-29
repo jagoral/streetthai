@@ -26,7 +26,7 @@
 
 ## The owner's Mac
 
-- Full suites and full builds run in CI. At most two browsers and one TLC job run at once across all threads, so look at `ps` first.
+- Full suites and full builds run in CI.
 - Stop only a process you started, by its number; `pkill` has stopped other threads and the owner's apps.
 - Run a test file only through `bun test` or `bun run`. Plain `bun <file>` poisons the cache that all checkouts share.
 
