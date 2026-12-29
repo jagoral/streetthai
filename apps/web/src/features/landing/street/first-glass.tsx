@@ -1,7 +1,6 @@
 import { teaGlass } from "./tea-glass.ts";
 
 export function FirstGlass() {
-  const drawnOnServer = (shape: "wide" | "tall") => (import.meta.env.SSR ? teaGlass(shape) : "");
   return (
     <>
       {(["wide", "tall"] as const).map((shape) => (
@@ -17,4 +16,8 @@ export function FirstGlass() {
       ))}
     </>
   );
+}
+
+function drawnOnServer(shape: "wide" | "tall"): string {
+  return import.meta.env.SSR ? teaGlass(shape) : "";
 }

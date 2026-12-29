@@ -50,7 +50,6 @@ describe.each(windows)("The film in the window of $name", ({ width, height }) =>
 
   test("has words that can be read on the sky of every hour", () => {
     const { driver, near, door } = times.moments;
-    const contrast = (one: number, other: number) => Math.max(one, other) / Math.min(one, other);
     for (const time of range(driver[1], near[1], 0.005)) {
       const sky = contrastLuminance(light.skyAt(time));
       expect(contrast(contrastLuminance(rgbOf(paleOn(sky))), sky)).toBeGreaterThan(wanted);
@@ -134,6 +133,10 @@ function range(from: number, to: number, step: number): readonly number[] {
 function rgbOf(written: string): Colour {
   const [red = 0, green = 0, blue = 0] = (written.match(/\d+/g) ?? []).map(Number);
   return [red, green, blue];
+}
+
+function contrast(one: number, other: number): number {
+  return Math.max(one, other) / Math.min(one, other);
 }
 
 function apart(one: number, other: number): number {

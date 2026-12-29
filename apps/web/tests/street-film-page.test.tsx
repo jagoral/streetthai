@@ -24,8 +24,10 @@ test.for(windows)("in a window of %i by %i the film takes over without a jump", 
   const { before, after } = await mountFilm();
   expect(Object.keys(before.boxes)).toHaveLength(parts.length);
   for (const [part, box] of Object.entries(before.boxes))
-    for (const side of ["left", "top", "width", "height"] as const)
-      expect(Math.abs((after.boxes[part]?.[side] ?? Number.NaN) - box[side]), part).toBeLessThan(1);
+    for (const side of ["left", "top", "width", "height"] as const) {
+      const moved = Math.abs((after.boxes[part]?.[side] ?? Number.NaN) - box[side]);
+      expect(moved, `${part} ${side}`).toBeLessThan(1);
+    }
 });
 
 test("the film gives the page back as it was, also when it starts in the middle", async () => {

@@ -47,8 +47,8 @@ describe("tone strokes", () => {
 
   test("the curve of a tone draws its path", () => {
     for (const tone of tones) {
-      const [start, bend, end] = toneStrokeCurve(tone).map(({ x, y }) => `${x} ${y}`);
-      expect(toneStrokePath(tone)).toBe(`M${start}Q${bend} ${end}`);
+      const [from, bend, to] = toneStrokeCurve(tone).map(({ x, y }) => `${x} ${y}`);
+      expect(toneStrokePath(tone)).toBe(`M${from}Q${bend} ${to}`);
     }
   });
 

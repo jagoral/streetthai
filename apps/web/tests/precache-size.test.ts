@@ -78,7 +78,7 @@ const largestTopicPage: Readonly<Record<PhraseAccess, number>> = {
  * needs only later belongs in a dynamic import, which this does not count.
  */
 const mostCodeBeforeUse = {
-  "/": 291_000,
+  "/": 286_000,
   phrases: 290_500,
   "phrases/hello": 353_500,
   "topics/greetings": 292_000,

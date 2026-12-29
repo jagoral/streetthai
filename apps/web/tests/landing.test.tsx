@@ -205,11 +205,9 @@ test("the browser bar is light with the page, and follows the theme again after 
   document.documentElement.classList.add("dark");
   mountLanding();
   await expect.element(start).toBeVisible();
-  const bar = () =>
-    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]:not([media])')?.content;
-  await expect.poll(bar).toBe(designTokens.light.color.background);
+  await expect.poll(barColor).toBe(designTokens.light.color.background);
   mountChoice();
-  await expect.poll(bar).toBe(designTokens.dark.color.background);
+  await expect.poll(barColor).toBe(designTokens.dark.color.background);
 });
 
 test("the film ends with its page", async () => {
@@ -362,6 +360,10 @@ test("the hyphens of the large words stand between their syllables", async () =>
 
 function landing(): HTMLElement {
   return partOf('[data-slot="landing"]');
+}
+
+function barColor(): string | undefined {
+  return document.querySelector<HTMLMetaElement>('meta[name="theme-color"]:not([media])')?.content;
 }
 
 function partOf(selector: string): HTMLElement {
