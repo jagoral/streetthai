@@ -7,6 +7,7 @@ import { createClipsAhead } from "./clips-ahead.ts";
 import { copiesOf, find, findAll, needed } from "./film-error.ts";
 import { wearFilmStyle } from "./film-style.ts";
 import { buildFilmSet, type FilmSet } from "./film-set.ts";
+import { windowSeen, type WindowSeen } from "./film-window.ts";
 import { listenToFocus } from "./focus.ts";
 import { createGlide, jumpTo } from "./glide.ts";
 import { listenToHandle } from "./handle.ts";
@@ -57,6 +58,18 @@ function runFilm(
   let bottom = 0;
   const film = find<HTMLElement>(page, "#street-film");
   const set = () => needed(built, "its scenery");
+  const stage = find<HTMLElement>(page, "#street-stage");
+  const ruler = document.createElement("i");
+  ruler.className = "ruler";
+  film.append(ruler);
+  const hasMovingBars = window.matchMedia("(pointer: coarse)").matches;
+  const look = (before?: WindowSeen) => {
+    const [width, height] = [stage.clientWidth, ruler.offsetHeight];
+    const tallest = Math.max(height, stage.clientHeight);
+    return windowSeen({ width, height, tallest }, before, hasMovingBars);
+  };
+  let seen = look();
+  let refit: ReturnType<typeof setTimeout> | undefined;
 
   const loop = createLoop({
     isStill,
@@ -114,6 +127,7 @@ function runFilm(
     built = buildFilmSet({
       page,
       street,
+      seen,
       isStill,
       wardrobe,
       springs,
@@ -156,13 +170,20 @@ function runFilm(
   }
 
   function fitWindow(): void {
-    const { studio, view, map } = set();
-    const seen = needed(page.querySelector<HTMLElement>("#street-glass"), "its first scene");
-    const isSame =
-      studio.stage.clientWidth === view.width &&
-      studio.stage.clientHeight === view.height &&
-      seen.offsetHeight === map.gap;
-    if (isSame) return;
+    clearTimeout(refit);
+    const next = look(seen);
+    const isTurned = next.width !== seen.width;
+    if (!isTurned && next.height === seen.height && next.tallest === seen.tallest) {
+      bottom = film.offsetHeight;
+      return;
+    }
+    if (isTurned || !hasMovingBars) rebuild(next);
+    else refit = setTimeout(() => rebuild(look(seen)), barsMove);
+  }
+
+  function rebuild(next: WindowSeen): void {
+    seen = next;
+    const { map } = set();
     const below = window.scrollY - bottom;
     const here = map.scenes[Math.round(window.scrollY / map.gap)]?.name ?? "end";
     voice.stop();
@@ -170,7 +191,11 @@ function runFilm(
     jumpTo(below > -0.5 * map.gap ? bottom + Math.max(0, below) : set().map.placeOf(here));
   }
 
-  signal.addEventListener("abort", () => building?.abort());
+  signal.addEventListener("abort", () => {
+    clearTimeout(refit);
+    building?.abort();
+    ruler.remove();
+  });
   build();
   window.addEventListener("resize", fitWindow, { signal });
   const getStudio = () => set().studio;
@@ -250,13 +275,14 @@ function runFilm(
       wardrobe.undress();
       for (const drawing of ["#street-world", "#street-nearby", "#street-empty-glass"])
         find(page, drawing).replaceChildren();
-      for (const stop of findAll(page, ".stop")) stop.remove();
+      for (const added of findAll(film, ".stop")) added.remove();
       audio.stop();
     },
   };
 }
 
 const nearRest = 0.02;
+const barsMove = 250;
 
 function together(lines: readonly DrawnLine[]): DrawnLine {
   return {

@@ -23,6 +23,7 @@ export function hillShots(
     : 4.8 * unit;
   const farZoom = isPhone ? width / 1250 : 0.4 * unit;
   const lampZoom = isPhone ? width / 139 : Math.max(1.9 * unit, width / 766);
+  const underWords = Math.max(height * 0.43, barHeight + 268 * unit);
   const driver = isPhone
     ? at({
         x: 55,
@@ -54,7 +55,7 @@ export function hillShots(
     "door-closer": closer(room, door, { by: isPhone ? 1.01 : 1.015, left: 0.08, top: 0.1 }),
     lights,
     roof: isPhone
-      ? atNight({ x: 197, y: 21, left: width * 0.5, top: height * 0.43, zoom: lampZoom })
+      ? atNight({ x: 197, y: 21, left: width * 0.5, top: underWords, zoom: lampZoom })
       : lights,
     "last-light": isPhone
       ? atNight({ x: 364, y: 100, left: width * 0.9, top: height * 0.57, zoom: lampZoom })

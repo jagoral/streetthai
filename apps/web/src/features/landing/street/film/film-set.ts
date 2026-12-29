@@ -2,6 +2,7 @@ import type { StreetContent } from "../street-content.ts";
 import { createBend } from "./bend.ts";
 import { createFaces } from "./faces.ts";
 import { find, findAll } from "./film-error.ts";
+import type { WindowSeen } from "./film-window.ts";
 import {
   placeButtonsOnApp,
   hangMoonBesideTitle,
@@ -33,7 +34,6 @@ export interface FilmSet {
   readonly plates: readonly Plate[];
   readonly lamps: Lamps;
   readonly ride: RideAct;
-  readonly view: { readonly width: number; readonly height: number };
   measure(): void;
   draw(): void;
   run(seconds: number): boolean;
@@ -44,6 +44,7 @@ export interface FilmSet {
 export interface FilmSetOptions {
   readonly page: HTMLElement;
   readonly street: StreetContent;
+  readonly seen: WindowSeen;
   readonly isStill: boolean;
   readonly wardrobe: Wardrobe;
   readonly springs: Springs;
@@ -51,14 +52,13 @@ export interface FilmSetOptions {
 }
 
 export function buildFilmSet(options: FilmSetOptions): FilmSet {
-  const { page, street, isStill, wardrobe, springs, signal } = options;
+  const { page, street, seen, isStill, wardrobe, springs, signal } = options;
+  const { width, height } = seen;
   const stage = find<HTMLElement>(page, "#street-stage");
-  const first = find<HTMLElement>(page, "#street-glass");
-  const size = { width: stage.clientWidth, height: first.offsetHeight };
-  const view = { width: size.width, height: Math.max(size.height, stage.clientHeight) };
-  const scenery = layScenery(size, street);
+  const view = { width, height: seen.tallest };
+  const scenery = layScenery({ width, height }, street);
   const { room, times, shots, light, road } = scenery;
-  const map = mapScenes(times, size.height, isStill);
+  const map = mapScenes(times, height, isStill);
   dress(page, wardrobe, room, map);
 
   const parts = drawParts({ room, road, street });
@@ -134,7 +134,6 @@ export function buildFilmSet(options: FilmSetOptions): FilmSet {
     plates,
     lamps,
     ride,
-    view,
     measure,
     draw() {
       tea.draw();

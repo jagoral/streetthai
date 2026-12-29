@@ -21,7 +21,11 @@ export function swing(moving: Spring, seconds: number): boolean {
 
 export interface Springs {
   readonly tilt: Spring;
+  readonly catHead: Spring;
+  readonly catArm: Spring;
+  readonly dogHead: Spring;
   readonly dogEar: Spring;
+  readonly beeHead: Spring;
   readonly lookAcross: Spring;
   readonly lookDown: Spring;
   readonly catLeftEar: Spring;
@@ -33,7 +37,11 @@ export interface Springs {
 export function createSprings(): Springs {
   return {
     tilt: spring(150, 5.5),
+    catHead: spring(420, 26),
+    catArm: spring(210, 5),
+    dogHead: spring(420, 26),
     dogEar: spring(90, 7),
+    beeHead: spring(420, 26),
     lookAcross: spring(170, 24),
     lookDown: spring(170, 24),
     catLeftEar: spring(260, 13),

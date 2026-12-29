@@ -29,6 +29,12 @@ export function playWithScroll({ tracks, scenes, gap, signal }: TracksOptions): 
   else playByScript(tracks, scenes, gap, signal);
 }
 
+export function put({ element, frames }: Track, at: number): void {
+  const pose = poseAt(frames, at);
+  element.style.opacity = `${pose.opacity}`;
+  element.style.transform = transformOf(pose);
+}
+
 export function poseAt(frames: readonly TrackFrame[], at: number): Pose {
   const next = frames.findIndex((frame) => frame.at >= at);
   const to = frames[next === -1 ? frames.length - 1 : next] ?? hidden;
@@ -58,6 +64,7 @@ function playByBrowser(
   signal: AbortSignal,
 ): void {
   const last = scenes - 1;
+  for (const track of tracks) put(track, window.scrollY / gap);
   const rules = tracks.map(({ element, frames: own }, index) => {
     const frames = fromStartToEnd(own, last);
     const name = `street-track-${index}`;
@@ -73,6 +80,7 @@ function playByBrowser(
   signal.addEventListener("abort", () => {
     document.adoptedStyleSheets = document.adoptedStyleSheets.filter((other) => other !== sheet);
     for (const { element } of tracks) delete element.dataset["track"];
+    takeBack(tracks);
   });
 }
 
@@ -96,11 +104,7 @@ function playByScript(
   const show = () => {
     frame = 0;
     const at = clamp(window.scrollY / gap, 0, scenes - 1);
-    for (const { element, frames } of tracks) {
-      const pose = poseAt(frames, at);
-      element.style.opacity = `${pose.opacity}`;
-      element.style.transform = transformOf(pose);
-    }
+    for (const track of tracks) put(track, at);
   };
   const ask = () => {
     if (frame === 0) frame = requestAnimationFrame(show);
@@ -108,12 +112,16 @@ function playByScript(
   window.addEventListener("scroll", ask, { passive: true, signal });
   signal.addEventListener("abort", () => {
     cancelAnimationFrame(frame);
-    for (const { element } of tracks) {
-      element.style.opacity = "";
-      element.style.transform = "";
-    }
+    takeBack(tracks);
   });
   show();
+}
+
+function takeBack(tracks: readonly Track[]): void {
+  for (const { element } of tracks) {
+    element.style.opacity = "";
+    element.style.transform = "";
+  }
 }
 
 const hidden: TrackFrame = { at: 0, x: 0, y: 0, turn: 0, scale: 1, opacity: 0 };

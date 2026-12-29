@@ -24,6 +24,11 @@ export function placeLinesAtHome({ page, room, shots, wardrobe }: Studio): void 
     wardrobe.style(place, "left", `${left.toFixed(1)}px`);
     wardrobe.style(place, "top", `${(height - (night.height - spot.y) * zoom).toFixed(1)}px`);
     wardrobe.toggle(place, "right", isFromRight);
+    const line = find<HTMLElement>(place, ".tone-line");
+    const wanted = left + line.offsetLeft;
+    const most = width - line.offsetWidth - edgeOfWords;
+    const inside = Math.max(edgeOfWords, Math.min(wanted, most));
+    wardrobe.style(line, "--inside", `${(inside - wanted).toFixed(1)}px`);
   }
 }
 
@@ -112,6 +117,7 @@ function liftOfFirstWords(words: Studio["road"]["words"]): number {
 }
 
 const middleOfMoon = 8;
+const edgeOfWords = 24;
 
 interface Spot {
   readonly x: number;

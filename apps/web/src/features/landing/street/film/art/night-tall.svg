@@ -810,8 +810,9 @@
 <circle cx="8.5" cy="-2" r="2.9" fill="#33201c"/>
 <circle cx="-7.7" cy="-2.9" r="0.95" fill="#ffffff"/>
 <circle cx="9.3" cy="-2.9" r="0.95" fill="#ffffff"/>
-<path d="M-4 8.300H4Q3 14 0 14T-4 8.300Z" fill="#8f2f20"/>
+<path data-part="mouth" d="" fill="#8f2f20"/>
 <ellipse cx="0" cy="3.5" rx="3" ry="2.2" fill="#d9705c"/>
+<path d="M-4 8Q-2 10 0 8Q2 10 4 8" fill="none" stroke="#33201c" stroke-width="1.5" stroke-linecap="round"/>
 </g>
 </g>
 </g>

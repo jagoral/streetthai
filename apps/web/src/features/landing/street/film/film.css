@@ -29,6 +29,15 @@ html[data-snaps]:not([data-glides]) {
     scroll-snap-stop: always;
   }
 
+  .ruler {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 100svh;
+    visibility: hidden;
+  }
+
   .sky {
     position: absolute;
     inset: 0;
@@ -657,6 +666,7 @@ html[data-snaps]:not([data-glides]) {
     position: absolute;
     left: 0;
     top: 100%;
+    translate: var(--inside, 0) 0;
     opacity: 0;
     transition: opacity 160ms ease;
     pointer-events: none;
@@ -865,7 +875,7 @@ html[data-snaps]:not([data-glides]) {
     }
 
     #street-door ol {
-      top: calc(var(--top) + 108 * var(--u));
+      top: calc(var(--top) + 114 * var(--u));
     }
 
     #street-door .say {
@@ -991,8 +1001,29 @@ html[data-snaps]:not([data-glides]) {
       --f: calc(20 * var(--u));
     }
 
+    #street-end .at-home .tone-line {
+      top: calc(100% + 14px);
+      isolation: isolate;
+    }
+
+    #street-end .at-home .tone-line::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -8px -14px -6px;
+      border-radius: 16px;
+      background: #0a2039;
+    }
+
+    #street-end .at-home[data-line-at="ahead"] .tone-line {
+      top: auto;
+      bottom: calc(100% + 10px);
+    }
+
     #street-end .at-home[data-line-at="percent"] .tone-line {
-      left: calc(142 * var(--u));
+      left: calc(100% + 24px);
+      top: 50%;
+      translate: var(--inside, 0) -50%;
     }
 
     &.is-low #street-app .why {
@@ -1026,7 +1057,7 @@ html[data-snaps]:not([data-glides]) {
     }
 
     &.is-low #street-door ol {
-      top: calc(var(--top) + 102 * var(--u));
+      top: calc(var(--top) + 107 * var(--u));
     }
 
     &.is-low #street-swap {

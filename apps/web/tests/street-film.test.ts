@@ -3,6 +3,7 @@ import { createContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { describe, expect, test } from "vitest";
 import { isNightAt } from "../src/features/landing/street/film/bar.ts";
+import { windowSeen, type WindowSeen } from "../src/features/landing/street/film/film-window.ts";
 import { contrastLuminance, type Colour } from "../src/features/landing/street/film/light.ts";
 import { createPushes, type Way } from "../src/features/landing/street/film/pushes.ts";
 import { vehicleSize } from "../src/features/landing/street/film/road.ts";
@@ -82,6 +83,10 @@ describe.each(windows)("The film in the window of $name", ({ width, height }) =>
   });
 });
 
+function phoneSeen(height: number, before?: WindowSeen): WindowSeen {
+  return windowSeen({ width: 393, height, tallest: height }, before, true);
+}
+
 interface Push {
   readonly time: number;
   readonly delta: number;
@@ -125,6 +130,24 @@ test.each(Object.entries(pushesOf))("%s counts as it was meant", (_, [meant, eve
   const pushes = createPushes();
   const ways = events.flatMap(({ delta, time }) => pushes.read(delta, time) ?? []);
   expect(ways).toEqual(meant);
+});
+
+test("bars that come and go in a phone's browser leave the street as it is", () => {
+  const first = phoneSeen(660);
+  for (const height of [668, 701, 745, 773, 745, 660]) expect(phoneSeen(height, first)).toBe(first);
+  const loadedWithoutBars = phoneSeen(773);
+  const withBars = phoneSeen(660, loadedWithoutBars);
+  expect(withBars.height).toBe(660);
+  expect(phoneSeen(773, withBars)).toBe(withBars);
+});
+
+test("whoever turns the phone or resizes a window gets a street of that size", () => {
+  const phone = windowSeen({ width: 393, height: 660, tallest: 745 }, undefined, true);
+  const turned = windowSeen({ width: 852, height: 340, tallest: 340 }, phone, true);
+  expect(turned).toEqual({ width: 852, height: 340, tallest: 408 });
+  const wide = { width: 1440, height: 900, tallest: 900 };
+  const lower = { width: 1440, height: 700, tallest: 700 };
+  expect(windowSeen(lower, wide, false)).toEqual(lower);
 });
 
 test("a layer stands between its frames where the scroll stands between them", () => {

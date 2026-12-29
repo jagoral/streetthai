@@ -3,6 +3,7 @@ import { find } from "./film-error.ts";
 import type { Plate } from "./plates.ts";
 import type { SceneMap } from "./scene-map.ts";
 import type { StopName } from "./times.ts";
+import { put } from "./tracks.ts";
 import type { Wardrobe } from "./wardrobe.ts";
 
 export interface WatchOptions {
@@ -29,8 +30,13 @@ export function watchScenes(options: WatchOptions): void {
   function prepare(around: number): void {
     if (middle === around) return;
     middle = around;
-    for (const { holder, from, to } of plates)
-      holder.hidden = to < around - 0.99 || from > around + 0.99;
+    for (const plate of plates) {
+      const { holder, from, to } = plate;
+      const isFar = to < around - 0.99 || from > around + 0.99;
+      if (isFar === holder.hidden) continue;
+      if (!isFar) put(plate, window.scrollY / map.gap);
+      holder.hidden = isFar;
+    }
   }
 
   function shownAt(at: number): Shown {
@@ -49,9 +55,9 @@ export function watchScenes(options: WatchOptions): void {
       for (const scene of page.querySelectorAll<HTMLElement>(".scene"))
         wardrobe.toggle(scene, "is-gone", !isSceneOf(scene, shown));
     }
-    if (Math.abs(at - middle) > 0.97) prepare(Math.round(at));
+    if (Math.abs(at - middle) > 1 + nearRest) prepare(Math.round(at));
     const nearest = Math.round(at);
-    const isAtRest = Math.abs(at - nearest) < 0.004 && nearest < map.scenes.length;
+    const isAtRest = Math.abs(at - nearest) < nearRest && nearest < map.scenes.length;
     if (resting !== undefined && !(isAtRest && nearest === resting)) {
       onLeave();
       resting = undefined;
@@ -75,6 +81,7 @@ export function watchScenes(options: WatchOptions): void {
   });
 }
 
+const nearRest = 0.004;
 const afterLastMove = 90;
 const snaps = "data-snaps";
 

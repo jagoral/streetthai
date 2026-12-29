@@ -11,6 +11,25 @@ export interface FilmWindow {
   readonly barHeight: number;
 }
 
+export interface WindowSeen {
+  readonly width: number;
+  readonly height: number;
+  readonly tallest: number;
+}
+
+export function windowSeen(
+  now: WindowSeen,
+  before: WindowSeen | undefined,
+  hasMovingBars: boolean,
+): WindowSeen {
+  if (!hasMovingBars) return now;
+  const known = before?.width === now.width ? before : now;
+  const height = Math.min(known.height, now.height);
+  const tallest = Math.max(known.tallest, now.tallest, Math.round(height * withoutBars));
+  const isKnown = height === known.height && tallest === known.tallest;
+  return isKnown ? known : { width: now.width, height, tallest };
+}
+
 export function filmWindow(width: number, height: number): FilmWindow {
   const isPhone = width <= 760 || width / height < 0.9;
   const unit = isPhone
@@ -22,6 +41,8 @@ export function filmWindow(width: number, height: number): FilmWindow {
   const barHeight = Math.max(height < 540 ? 45 : 60, 76 * unit);
   return { width, height, isPhone, isLow, unit, seaTop, glassZoom, barHeight };
 }
+
+const withoutBars = 1.2;
 
 function seaOf({
   height,

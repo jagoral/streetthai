@@ -119,10 +119,8 @@ const speakers = {
 
 function greetingAt(now: number, { id, times: { starts, ends } }: ShownLine) {
   const share = passed(now, (starts[0] ?? 0) - 0.1, (ends.at(-1) ?? 0) + 0.15);
-  const swings = (count: number, reach: number) =>
-    (1 - Math.cos(share * Math.PI * 2 * count)) * reach;
-  const waves = { wave: swings(3, 11), nod: 0 };
-  const nods = { wave: 0, nod: swings(2, 4) };
+  const waves = { wave: Math.sin(share * Math.PI * 6) * 21, nod: 0 };
+  const nods = { wave: 0, nod: (1 - Math.cos(share * Math.PI * 4)) * 4 };
   return id === "come" ? waves : nods;
 }
 

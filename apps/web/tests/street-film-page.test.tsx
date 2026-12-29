@@ -2,6 +2,8 @@ import { beforeEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import type { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { loadStreetFilm, type StreetFilm } from "../src/features/landing/street/street-film.ts";
+import { createFaces } from "../src/features/landing/street/film/faces.ts";
+import { createSprings, swing } from "../src/features/landing/street/film/springs.ts";
 import { createTalk } from "../src/features/landing/street/film/talk.ts";
 import { createWardrobe } from "../src/features/landing/street/film/wardrobe.ts";
 import { mountLanding, street, useLandingStyles } from "./landing-harness.tsx";
@@ -180,6 +182,85 @@ test("whoever pulls the ball down turns far into near", async () => {
   await expect.poll(() => wordInPicture(landing)).toBe("glâi");
 });
 
+test("a layer that comes into the picture lies in its place before the scroll moves it", async () => {
+  const { landing } = await mountFilm();
+  const away = [...landing.querySelectorAll<HTMLElement>("[data-thing][hidden]")];
+  const came = () => away.filter(({ hidden }) => !hidden);
+  await goTo("app", landing);
+  await expect.poll(() => came().length).toBeGreaterThan(0);
+  const layers = came().flatMap((holder) => [...holder.querySelectorAll<HTMLElement>(".plate")]);
+  const own = layers.map(({ style }) => style.transform);
+  expect(own).not.toContain("");
+  const moved = () => layers.map((layer) => placeOf(getComputedStyle(layer).transform));
+  await expect.poll(moved).toEqual(own.map(placeOf));
+});
+
+const speakers = [
+  ["stall", "percent", '[data-id="street-cat"] [data-part="mouth"]'],
+  ["driver", "ahead", '[data-id="street-dog-jaw"]'],
+  ["end", "percent", '[data-id="street-night-cat"] [data-part="mouth"]'],
+  ["end", "ahead", '[data-id="street-night-dog-jaw-back"]'],
+  ["end", "come", '[data-id="street-night-bee-mouth"]'],
+] as const;
+
+test("whoever says a line opens the mouth with the voice, by day and by night", async () => {
+  const { landing, audio } = await mountFilm();
+  await inScene("glass").getByRole("button", { name: /^Hear/ }).click();
+  audio.finish();
+  await page.getByRole("button", { name: "Turn off sound" }).click();
+  for (const [scene, id, mouth] of speakers) {
+    await goTo(scene, landing);
+    const lookOfMouths = () =>
+      [...landing.querySelectorAll(mouth)].map((part) =>
+        ["d", "transform"].map((name) => part.getAttribute(name)).join(),
+      );
+    const closed = lookOfMouths();
+    expect(closed.length, `${scene} ${id}`).toBeGreaterThan(0);
+    const line = landing.querySelector(`#street-${scene} [data-line="${id}"]`);
+    const button = line?.closest(".say, .at-home")?.querySelector<HTMLElement>(".say-it");
+    button?.click();
+    const [start = 0] = street?.lines[id].said.clip.timing?.starts ?? [];
+    audio.setClipTime({ position: start + 0.08, length: 2 });
+    await expect.poll(lookOfMouths).not.toEqual(closed);
+    audio.finish();
+    await expect.poll(lookOfMouths).toEqual(closed);
+  }
+});
+
+test.for(["cat", "dog", "bee"] as const)("the %s moves the head with the voice", async (face) => {
+  const { landing } = await mountFilm();
+  const springs = createSprings();
+  const faces = createFaces(landing, springs);
+  const heads = landing.querySelectorAll(
+    `[data-id="street-${face}-head"], [data-id="street-night-${face}-head"]`,
+  );
+  const turns = () => [...heads].map((head) => head.getAttribute("transform"));
+  faces.draw();
+  const still = turns();
+  faces.speak(face, 1);
+  for (let step = 0; step < 25; step++) for (const one of Object.values(springs)) swing(one, 0.004);
+  faces.draw();
+  for (const [index, turned] of turns().entries()) expect(turned).not.toBe(still[index]);
+});
+
+test.for([
+  [360, 640],
+  [393, 745],
+  [430, 830],
+] as const)(
+  "on a phone of %i by %i no word of the last scene is cut off",
+  async ([width, height]) => {
+    await page.viewport(width, height);
+    const { landing } = await mountFilm();
+    const lines = [...landing.querySelectorAll("#street-end .at-home .tone-line")].map(boxOf);
+    expect(lines).toHaveLength(3);
+    for (const line of lines) {
+      expect(line.left).toBeGreaterThanOrEqual(16);
+      expect(line.left + line.width).toBeLessThanOrEqual(width - 16);
+    }
+  },
+);
+
 test("the Tab key brings the scene of a button into the picture", async () => {
   const { landing } = await mountFilm();
   await userEvent.keyboard("{Tab}");
@@ -252,6 +333,11 @@ async function goTo(scene: string, landing: HTMLElement): Promise<void> {
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   }
   throw new Error(`no key leads to ${scene}`);
+}
+
+function placeOf(transform: string): readonly number[] {
+  const { a, b, e, f } = new DOMMatrix(transform);
+  return [Math.round(100 * a), Math.round(100 * b), Math.round(e), Math.round(f)];
 }
 
 function wordInPicture(landing: HTMLElement): string | undefined {
