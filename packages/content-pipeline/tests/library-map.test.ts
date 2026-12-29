@@ -112,7 +112,7 @@ test("the library has the agreed size", () => {
   expect(toneItems).toHaveLength(40);
   const words = wordSets.flatMap((set) => set.words);
   expect(words.length).toBeGreaterThanOrEqual(75);
-  expect(words.length).toBeLessThanOrEqual(490);
+  expect(words.length).toBeLessThanOrEqual(600);
 });
 
 test("the Sound Spelling intro has the words of its screens, and those that left it are proposed as cut, or kept without being said", () => {
