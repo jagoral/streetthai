@@ -32,3 +32,6 @@ Test at the public interface: an entry file of a package, a route, a screen as a
 
 - **Run one file** with `bun test <path>`, or `bun x vitest run --project <node | browser> <path>`. Never use plain `bun <path>`, for the reason `AGENTS.md` gives.
 - **`toMatchObject` in `bun test` 1.4.5 passes for two different dates.** Use `toEqual`, or compare them as text.
+- **Repeat a press with `pressButton`** (`apps/web/tests/screen-checks.ts`). The first use of a control in a file stays a real click. After a press wait for the next page itself, not only for its address.
+- **Allow 1 to 2 px where text widths decide,** because Linux in CI draws text at other widths than a Mac.
+- **Look for the old words before you push a change of text:** they stand in `apps/web/tests`, `e2e` and chapter 07.

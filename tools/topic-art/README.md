@@ -27,6 +27,7 @@ Every picture is drawn in Python and written as SVG, so it stays sharp at every 
 - **No colour near a tone colour, and nothing shaped like a tone stroke or a red ball,** because these mean something in this app. `check.py` measures the colours.
 - **No text, flags, Thai money, royal symbols, alcohol or brands.** Thai money shows the king. A payment code is a few invented blocks that no phone can read.
 - **Objects tell the scene, not people.** The owner rejected people drawn this way: necks, hands and smiles look wrong. A name badge and two speech bubbles stand for two people who meet. A picture with a person needs the owner's yes, and no panel score replaces it.
+- **No animal stands for a person above words that name people, and no feet point at a head.** Both can insult in Thailand.
 - **Small files:** `apps/web/tests/precache-size.test.ts` sets the largest size of a picture, both drawings together, and `check.py` tells you before the build. The small drawing has at most 45 shapes.
 
 ## The app picks the drawing by the place

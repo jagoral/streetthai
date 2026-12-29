@@ -34,9 +34,9 @@ Never guess UI. Take the first that exists:
 
 1. **The Paper frame** of the screen. Match it, also when you change only words on that screen.
 2. **A neighbouring screen,** for a small state the frame lacks, such as empty, loading or an error.
-3. **Neither:** it is a new screen. Design it, show the owner pictures, and wait for their yes on it. Go on with the parts that don't depend on it.
+3. **Neither:** it is a new screen. Look at three to five shipped screens of the same kind in Mobbin first and name them beside your pictures. Design it, show the owner pictures, and wait for their yes on it. Go on with the parts that don't depend on it.
 
-After any change to UI or content, and above all after content moved, open **every whole screen** it reaches, on a phone (390x844) and on a laptop (1440x900). Read each full list to its end and ask: **"What is odd here?"** Tests passed while a list held a phrase in the wrong place, and the owner found it. Compare each touched screen with its Paper frame side by side. Look at each new state too, with larger text and at 360 px.
+After any change to UI or content, and above all after content moved, open **every whole screen** it reaches, on a phone (390x844) and on a laptop (1440x900). Read each full list to its end and ask: **"What is odd here?"** Tests passed while a list held a phrase in the wrong place, and the owner found it. Compare each touched screen with its Paper frame side by side. Look at each new state too, with larger text and at 360 px. When something new belongs in several places, such as pictures of dishes, check every place that should show it.
 
 ## Review
 
@@ -49,7 +49,7 @@ When the owner starts this skill, that is their yes to commit, push, open the pu
 - the owner asked to look first;
 - the branch or the checkout holds changes that are not part of this work, because the PR would publish them. Say which.
 
-A [migration, or anything else that needs a yes before the PR opens](../../shared/owner-decides.md), gets committed and stays unpushed until the yes comes. The `Agreed:` line of the issue says what the owner's yes already covered, so read it first.
+A [migration, or anything else that needs a yes before the PR opens](../../shared/owner-decides.md), gets committed and stays unpushed until the yes comes. The `Agreed:` line of the issue says what the owner's yes already covered. Read it first, and read their words in the thread it links.
 
 The subject is `<type>(<scope>): <what a reader of the log learns> (TOM-123)`, without the key when there is no ticket. The body has one line for each of these, and leaves out a kind with nothing to list:
 

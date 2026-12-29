@@ -1,0 +1,22 @@
+# Motion and pictures make the app playful, and there is no game
+
+StreetThai is calm by its layout ([ADR-0006](0006-one-focus-per-screen.md)) and playful by how it moves. One ball rides the tone strokes with the voice, the words and strokes of a tapped row travel to the next screen, icons act out what they do, and the words of some **Word Sets** have a **Moving Picture**. The fun therefore sits on the pages where a **Learner** already practises. A separate game or video would be one more place to build and to come back to, and it would teach beside the lesson instead of in it.
+
+## Every movement shows something
+
+A movement says which phrase was opened, where the voice is, or what a word means. It plays once for each action, and nothing loops or moves by itself. An icon stays recognisable in every frame and gets no colour of its own. A touch ends or overtakes a movement at once, and with reduced motion the end state is there without it ([chapter 07 §1B](../../internal-docs/product-vision/07-ux-wireframes-and-core-flows.md#b-learn-the-calm-daily-screen-pack-mode-vs-capture-mode-strictly-3-daily-actions)).
+
+Springs come from the hooks of `motion/react` and one-shot movements from CSS. The components of Motion are not used, which keeps the code of the first page small.
+
+## A drawing must be read without its word
+
+A **Moving Picture** teaches only when a newcomer names the word from the drawing alone, so each one is tested on people who see no other.
+
+- **The first tap shows the whole meaning.** Few people find the second one, so it only adds a surprise.
+- **The one who does the work is the subject.** A duck that lifts an elephant says "strong", not "light".
+- **Each extra thing becomes the answer.** A flower turned "walk" into "pass", and a fish turned "sleep" into "dream".
+- **The voice says the word once, together with the movement.** Hearing it twice, before and with the picture, felt like a fault.
+
+## Objects and animals, never drawn people
+
+People drawn in code get necks, hands and smiles wrong, so objects or animals tell the scene ([the drawing rules](../../tools/topic-art/README.md)). The mood is bright: a dark scene reads as frightening and not as an adventure.
