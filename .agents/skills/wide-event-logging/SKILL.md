@@ -1,6 +1,7 @@
 ---
 name: wide-event-logging
-description: Decide what StreetThai server operations log, using the wide event pattern (one structured event per operation carrying every decision, count, and outcome). Use whenever adding logging, instrumenting a server endpoint, AI call, webhook, sync endpoint, or scheduled job, debugging a production issue, or touching console.log/console.error in server code. Also trigger when the user mentions "wide events" or structured logs.
+description: 'Decide what a server operation logs: one structured event per run, with every decision, count and outcome. Use when adding logging or a server endpoint, AI call, webhook, sync endpoint or scheduled job, debugging production, or touching console.log or console.error in server code.'
+user-invocable: false
 ---
 
 # Wide Event Logging
@@ -75,13 +76,14 @@ What a good event carries for operations this product will have:
 
 ## Mechanics
 
-The event is a small `WideEvent` object (`op` set at creation, `set(key, value)` / `set({...})`, `setError(error)`, `emit()` adds `durationMs` and writes one JSON line). If `packages/logging/` does not exist yet, create it the first time you instrument something, with the clock and log sink injected (`AGENTS.md` bans `Date.now` in `packages/**` and module mocking) and wired once in the app's composition root, whatever server framework it uses.
+[`packages/logging`](../../../packages/logging/index.ts) owns the event. `createWideEventLogger({ now, write })` takes the clock and the sink from the composition root and returns `startEvent(op)`. The event has `set(key, value)` / `set({...})`, `setError(error)`, and `emit()`, which adds `durationMs` and writes one JSON line.
+
+An API route already has its event: `packages/api/lib/boundary.ts` starts `api.request`, records the error and emits. A route only adds fields, through `wideEvent.set` from its context. Start your own event for work that no request carries, such as a job at boot or on a timer:
 
 ```typescript
-async function activate(rawInput: unknown): Promise<ActivationResult> {
-  const evt = startEvent("thailandPass.activate");
+async function activate(input: ActivateInput, logger: WideEventLogger): Promise<ActivationResult> {
+  const evt = logger.startEvent("thailandPass.activate");
   try {
-    const input = parseActivateInput(rawInput);
     evt.set({ learnerId: input.learnerId, source: input.source });
     const result = await activateThailandPass(input, evt);
     evt.set({ newExpiresAt: result.expiresAt });

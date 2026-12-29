@@ -1,44 +1,34 @@
 ---
 name: tdd
-description: Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants integration tests.
+description: "Build test-first, and judge whether a test is worth keeping. Use when building behaviour or fixing a bug, and when writing or reviewing any test file."
+user-invocable: false
 ---
 
-# Test-Driven Development
+# Test-driven development
 
-TDD is the red → green loop. This skill is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the rules of the loop. Every section applies on every cycle: consult them before and during the loop, not after.
+Work in **vertical slices:** one failing test, the code that turns it green, then the next. Tests written in bulk before the code check the behaviour you imagined. Refactor only on green.
 
-When exploring the codebase, read `GLOSSARY.md` (if it exists) so test names and interface vocabulary match the project's domain language, and respect ADRs in the area you're touching.
+## Where to test
 
-## What a good test is
+Test at the public interface: an entry file of a package, a route, a screen as a learner uses it. The ticket's rules, its Public API and the recorded decisions say which one. When they leave it open, choose it yourself with [codebase-design](../codebase-design/SKILL.md) and record the choice as a `Decided:` line. Don't wait for a confirmation.
 
-Tests verify behavior through public interfaces, not implementation details. Code can change entirely; tests shouldn't. A good test reads like a specification: "user can checkout with valid cart" tells you exactly what capability exists, and it survives refactors because it doesn't care about internal structure.
+"Layout & test routing" in `AGENTS.md` says which runner a file name picks and how much time each suite has. Take the cheapest runner that can fail for the bug you fear: `bun test` before a browser, a browser before `e2e`.
 
-See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking guidelines.
+## What makes it good
 
-## Seams: where tests go
-
-A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside. Tests live at seams, never against internals.
-
-**Test only at pre-agreed seams.** Before writing any test, write down the seams under test and confirm them with the user. No test is written at an unconfirmed seam. You can't test everything, so agreeing the seams up front is how testing effort lands on the critical paths and complex logic instead of every edge case.
-
-Ask: "What's the public interface, and which seams should we test?" Give each proposed seam a one-line note on what it catches and what it misses.
-
-When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), call the Skill tool with "codebase-design" for the vocabulary. It is the shared source of the module, interface, depth, seam, adapter, leverage and locality terms, and it is a reference to consult, not a session to run.
+- Its title says what the system does, in the words of `GLOSSARY.md`.
+- It checks the outcome where a caller sees it. Read a saved phrase back through the interface, not with a query of your own.
+- The expected value comes from somewhere else than the code: a literal, an example of the ticket, the spec. An assertion that computes its answer the way the code does can never disagree with it.
+- Fakes come in through parameters and stand only for what lies outside the system: a vendor, the clock, the network. Module mocks are banned here. Never assert on call counts or their order.
+- It breaks when the behaviour breaks and survives a refactor.
 
 ## Testing failure modes
 
-- **Test the failures the seam owns, not just the happy path.** Cover each dedicated domain error class at the seam by asserting the error class, `code`, and `issues` — never brittle prose matching.
-- **Plant constraint collisions, don't mock them.** For uniqueness or state-conflict errors, seed the conflicting row or state with a fixture helper and let the real storage/DB constraint fire and translate at the adapter edge.
-- **Pin wire error contracts with exhaustive fixtures.** Keep a typed `sampleErrors` map (`satisfies Record<ErrorCode, AppError>`) so every error code runs through the wire serializer and client parser — adding a code without a status or fixture fails `typecheck` and the contract test.
+- **Test the failures that the seam owns,** not only the happy path. Assert the error class, its `code` and its `issues`, never its prose.
+- **Plant a collision, don't fake it.** For a duplicate or a conflicting state, write the conflicting row with a fixture helper, and let the real constraint fire and be translated at the adapter.
+- **Cover every error code.** Loop over `apiErrorCodes`, or type a sample map with `satisfies Record<ApiErrorCode, ...>`, so that a new code without a status or a sample fails the typecheck or the test.
 
-## Anti-patterns
+## Traps of the runner
 
-- **Implementation-coupled**: mocks internal collaborators, tests private methods, or verifies through a side channel (querying the database instead of using the interface). The tell: the test breaks when you refactor but behavior hasn't changed.
-- **Tautological**: the assertion recomputes the expected value the way the code does (`expect(add(a, b)).toBe(a + b)`, a snapshot derived by hand the same way, a constant asserted equal to itself), so it passes by construction and can never disagree with the code. Expected values must come from an independent source of truth: a known-good literal, a worked example, the spec.
-- **Horizontal slicing**: writing all tests first, then all implementation. Bulk tests verify _imagined_ behavior: you test the _shape_ of things rather than user-facing behavior, the tests go insensitive to real changes, and you commit to test structure before understanding the implementation. Work in **vertical slices** instead: one test → one implementation → repeat, each test a **tracer bullet** that responds to what the last cycle taught you.
-
-## Rules of the loop
-
-- **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
-- **One slice at a time.** One seam, one test, one minimal implementation per cycle.
-- **Refactoring is not part of the loop.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.
+- **Run one file** with `bun test <path>`, or `bun x vitest run --project <node | browser> <path>`. Never use plain `bun <path>`, for the reason `AGENTS.md` gives.
+- **`toMatchObject` in `bun test` 1.4.5 passes for two different dates.** Use `toEqual`, or compare them as text.

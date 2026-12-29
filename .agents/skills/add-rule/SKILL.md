@@ -1,47 +1,65 @@
 ---
 name: add-rule
-description: Route an enforceable pattern to exactly one surface - dependency-cruiser, oxlint, invariant test / formal check, skill, or AGENTS.md - confirm with the user, then write it there.
-argument-hint: "[the rule or pattern to enforce]"
+description: Agents should always or never do something, or they follow a rule that is wrong. Add, change or delete the rule in the one place where it works, or look back over a session for what to improve.
+argument-hint: '[the rule, or "look back" with a session or what went wrong]'
 disable-model-invocation: true
 ---
 
 <!-- Repo's version of https://github.com/EveryInc/compound-engineering-plugin/tree/main/skills/ce-compound skill -->
 
-A review or a session surfaced a pattern worth enforcing. Classify it, propose one surface, confirm, and write it well for that surface. A rule lives in exactly one place - never write the same rule to two surfaces.
+With no rule in the argument, or when asked to look back over a session, start with [references/look-back.md](references/look-back.md). It finds the candidates, and each one the owner accepts comes back here.
 
-The rule is the user's decision. If its purpose, scope, or audience is unclear - what behavior it targets, when it applies, who it is for - grill the user and settle that before classifying. You gather facts, classify, and draft; the user decides.
+Otherwise classify the rule, propose one surface, get a yes, and write it there. A rule lives in exactly one place.
+
+The rule is the owner's decision. When its purpose or scope is unclear, settle that with them first. You gather facts, classify and draft. When another thread's brief started you, send it the proposal and write nothing until the owner's yes reaches you.
 
 ## A good rule
 
-A rule is an opinion the model cannot deduce on its own - a project decision, a domain gotcha, a constraint the code doesn't show. Current models need opinions and automated enforcement, not soft prose guardrails. Every draft, for any surface, must pass these criteria:
+A rule is an opinion the model cannot deduce on its own: a project decision, a trap in the domain, a constraint the code doesn't show. Every draft, for any surface, passes these criteria:
 
-- **Changes behavior.** The no-op test: would the model already do this without the rule? A rule that fails it pays context to say nothing.
-- **States the positive.** Name the behavior you want ("inject clocks through the seam"), not the ban - a prohibition half-reads as an instruction to do the thing it names. Keep a prohibition only when no positive phrasing exists, and pair it with what to do instead.
-- **One behavior, checkable.** Concrete enough that a diff shows whether it was followed; an example beats an adjective.
-- **Carries its why** when the reason isn't obvious - one clause, not a paragraph. A rule with a visible reason transfers to new cases; a bare command gets applied literally.
-- **As short as its surface allows.** Every word is context paid on every future turn. A rule that needs paragraphs is a skill topic, not a rule.
+- **Changes behavior.** The no-op test: would the model already do this without the rule? A rule that fails it costs context and says nothing.
+- **States the positive.** Name the behavior you want ("inject clocks through the seam"). Keep a prohibition only when no positive wording exists, and say what to do instead.
+- **One behavior, checkable.** A diff shows whether it was followed. An example beats an adjective.
+- **Carries its why** when the reason isn't obvious, in one clause. A visible reason transfers to new cases, and a bare command gets applied literally.
+- **As short as its surface allows.** Every word is paid for on every future turn. A rule that needs paragraphs is a topic for a skill.
 
-This section is the single source of truth for rule quality - other skills point here instead of restating it.
+Other skills point to this section instead of restating it.
 
-## Classify
+## Change or delete a rule
 
-Walk the tree in order; the first match wins. Always prefer automated enforcement over prose.
+A wrong rule does more harm than a missing one, because agents follow it. Find every place that states it, with a search over the surfaces below.
 
-1. **Fails the no-op test** - current models already do this, and over-adding rules is itself a failure mode. Verdict: no surface. Tell the user why and stop; write nothing.
-2. **Already enforced** - types, an `oxlint` rule, `dependency-cruiser`, a runtime throw, an invariant test, or a formal verification check catches every violation. Verdict: no surface - enforced rules are never restated in prose; the error message is the rule. At most, point at where the enforcement is declared.
-3. **Mechanically checkable over imports or module boundaries** - Surface: a `dependency-cruiser` rule in `.dependency-cruiser.cjs`.
-4. **Mechanically checkable over source code** - a lint rule can catch every violation in AST/source. Surface: an `oxlint` rule in `tools/oxlint/*` (static analysis outranks all other work).
-5. **Mechanically checkable over domain invariants or state transitions** - Surface: a fast Vitest invariant test, a `fast-check` property test, or a `formal-verify` check (TLA+ / property / exhaustive check).
-6. **Fits an existing skill** - a skill under `.agents/skills/` already owns this topic. Surface: edit that skill.
-7. **Big new topic** - more than a bullet's worth, genuinely unautomatable, and no existing home. Surface: a new skill under `.agents/skills/`.
-8. **One-liner, genuinely unautomatable, project-wide or package-specific.** Surface: the most specific `AGENTS.md` covering all affected code - a package's own (`src/packages/<name>/AGENTS.md`) when the rule applies only inside it, repo root `AGENTS.md` otherwise.
+- **Outdated or wrong:** correct it where it lives. Fix or delete each copy you found.
+- **No longer needed, or a no-op:** delete it. Deleting is as good a result as adding.
+- **Broken by agents although it is right:** the wording is not the problem. Move it to a check, or to the skill that is open when it matters.
+- **A lint rule, a test or a formal check that is in the way:** it stays unless the owner says in their own words that the behavior it protects is no longer wanted. Making code pass is never the reason.
 
-Before proposing, sweep every surface - root and package `AGENTS.md` files, `.agents/skills/`, `.dependency-cruiser.cjs`, `tools/oxlint/*`, type-level contracts, invariant tests, and formal checks - for the same rule or one that collides with it. A duplicate or a broader rule that already covers it makes the answer "no surface"; a collision (overlap or contradiction) is the user's call - show them both rules.
+Then go to "Propose and confirm" with the old and the new wording side by side.
+
+## Classify a new rule
+
+Walk down in order. The first match wins, and a check always beats prose.
+
+1. **Fails the no-op test.** No surface. Say why and stop.
+2. **Already enforced** by types, lint, a test, a runtime error or a formal check. No surface: the error message is the rule.
+3. **Private:** prices under discussion, people, plans. This repo is public, so it goes to Linear, by [linear.md](../../shared/linear.md).
+4. **Checkable over source code.** An OXLint rule in `tools/oxlint/rules/`.
+5. **Checkable over imports or package boundaries.** A `dependency-cruiser` rule.
+6. **Checkable over behavior, content or files.** An invariant test, a property test, or a check by the `formal-verify` skill.
+7. **Belongs to a topic that a skill owns.** Edit that skill.
+8. **A big topic with no home,** which no check can hold. A new skill, but only after [references/writing-a-skill.md](references/writing-a-skill.md) agrees.
+9. **One line that no check can hold.** The `AGENTS.md` of the package when it applies only there, else the one at the root.
+
+Agent memory is not a surface. Other threads and other tools cannot read it, and nobody reviews it.
+
+Before you propose, search all of these surfaces for the same rule or one that collides with it. A broader rule that already covers it means "no surface". For a collision, show the owner both rules.
 
 ## Propose and confirm
 
-Draft the rule in the chosen surface's style first - per-surface writing guidance is in [references/surfaces.md](references/surfaces.md). Show the user the surface, the draft wording (or rule sketch), and one line on why this surface. Confirm with the user: put the proposed surface as the recommended first option and plausible runner-up surfaces as alternatives.
+Draft in the style of the surface, by [references/surfaces.md](references/surfaces.md). In one message, show the wording, the surface, one line on why this one, and the runner-up when it is close. Wait for the yes.
 
 ## Write
 
-Write the rule to the confirmed surface only. If the user picked a different surface than proposed, redraft for that surface - surfaces read differently - before writing. For automated surfaces (`dependency-cruiser`, `oxlint`, invariant/formal check), prove the check fails on a violating fixture and stays quiet on the clean tree before closing. Close by naming the file written.
+Write it to the confirmed surface only. If the owner picked another surface, redraft first, because surfaces read differently. Prove an automated check: it fails on a violating fixture and stays quiet on the clean tree.
+
+Name the file you wrote. The change goes into the PR that is open when it belongs to that work, else into a small one of its own through the `pr` skill, in this same session.

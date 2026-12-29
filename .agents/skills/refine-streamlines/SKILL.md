@@ -1,59 +1,59 @@
 ---
 name: refine-streamlines
-description: Run a two-phase, anti-scope-creep portfolio triage with parallel research subagents and the Lean PM gate to keep Linear (P-TOM-1) topped up to max 3 active/ready streamlines, 1-2 in Shaping, and coarse Backlog epic placeholders.
-argument-hint: "[optional focus, milestone, or candidate ideas]"
+description: "Not sure what to build next, or the Linear board has grown messy? Researches product, code and backlog, lets a strict product manager cut, and proposes a board of at most three ready streamlines. Changes nothing before your yes."
+argument-hint: "[focus, milestone or candidate ideas - or empty]"
 disable-model-invocation: true
 ---
 
-Refine StreetThai's next implementation streamlines in project **StreetThai** (`P-TOM-1`, team `TOM`). Keep **Phase 1 strictly read-only** — do not write detailed specs, split subtasks, or mutate Linear until the user approves the proposed Board Diff.
+# Refine streamlines
 
-## Linear Board Model
+Decide what StreetThai builds next. **Steps 1 to 3 are read-only:** write no specs and change nothing in Linear until the owner approves the Board Diff. Linear calls are in [linear.md](../../shared/linear.md).
 
-- **`In Progress` + `Todo` (top-level streamlines):** **max 3 total**, refined and cleared by [Definition of Ready](references/definition-of-ready.md).
-- **`Backlog` + `Shaping` label:** **1-2 streamlines** currently getting UI/UX design (Paper) or technical/ADR design so they unblock the next wave. Keep **one issue per streamline** (do not create separate "Design X" tickets); attach approved designs/ADRs to that issue, then remove `Shaping` and promote it to `Todo` once DoR passes. Only create a standalone design streamline in `Todo`/`In Progress` when a cross-cutting design effort (e.g., shared nav or MVP-wide screen set like `TOM-37`) unblocks **multiple** downstream streamlines at once.
-- **`Backlog` (no `Shaping` label):** **~5-8 coarse epic placeholders** tied strictly to the current and next MVP validation gate (title + 2-line outcome only; no detailed specs or subtasks). Split only when promoted.
-- **Appetite:** up to **1 scrum-team week** per streamline (vertical end-to-end slices; never pad a small unblocker to hit a minimum).
+## The board
 
-## 1. Parallel research (ground opinions in evidence)
+- **`In Progress` + `Todo`: at most 3 streamlines in total,** each past the [Definition of Ready](references/definition-of-ready.md). Old sub-issues count as part of their parent.
+- **`Backlog` with the `Shaping` label: 1 or 2 streamlines** that get their design (Paper) or their ADR now, so they can unblock the next wave. Design is part of the streamline's own issue, never a separate "Design X" issue. The exception is one design effort that unblocks several streamlines at once. When the Definition of Ready passes, remove the label and move the issue to `Todo`.
+- **`Backlog` without the label: about 5 to 8 coarse placeholders** for the current and the next validation gate, each a title and a two-line outcome. An idea issue from `/ticket` counts as one. Keep the facts and questions it holds.
+- **Size:** at most one scrum-team week for a streamline, as a vertical slice. Never pad a small one that unblocks others.
 
-Before recommending anything, spawn 3 read-only research subagents in parallel:
+## 1. Research
 
-1. **Product & MVP Analyst:** Inspect `.product-docs/` (chapters 00-05, especially `05 - MVP Build Schedule & Validation Gates`; run `bun run product:pull` first if missing or stale) and `internal-docs/product-vision/` (06-09). Identify the active validation gate, riskiest untested product assumptions, and what is required now vs. deferrable.
-2. **Codebase & Seam Analyst:** Inspect `apps/`, `packages/`, `docs/adr/`, `GLOSSARY.md`, `AGENTS.md` (`Kill-conditions` and `[backlog: ...]` tags), and recent git history. Report what is built vs. stubbed, where clean module boundaries live, and which areas can run as independent streamlines without colliding.
-3. **Backlog & Risk Analyst:** Inspect Linear project `P-TOM-1` across `In Progress`, `In Review`, `Todo`, and `Backlog` (`list_issues(project: "P-TOM-1")`). Surface open top-level streamlines, blockers, stale items, and any `AGENTS.md` Kill-condition or red-check gaps.
+Start three read-only subagents in parallel. Each cites its sources.
 
-## 2. Lean PM synthesis (fresh subagent)
+1. **Product:** `.product-docs/` (chapters 00-05, above all 05 on the validation gates; run `bun run product:pull` when it is missing), `internal-docs/product-vision/` (06-09) and `docs/adr/`, where a newer ADR beats a chapter. Which gate is active, which product assumption is riskiest and untested, and what can wait?
+2. **Code:** `apps/`, `packages/`, `docs/adr/`, `GLOSSARY.md`, the kill-conditions and `[backlog: ...]` tags in `AGENTS.md`, and recent git history. What is built and what is a stub, where are the clean boundaries, and which areas can move at the same time without colliding?
+3. **Backlog:** every open issue of the project, page by page, and the open PRs. What is really moving, blocked, stale or already done, and which kill-condition or red check has no owner?
 
-Pass the 3 research reports, `AGENTS.md` (`Technology values` + `Kill-conditions`), [definition-of-ready.md](references/definition-of-ready.md), [lean-pm-gate.md](../to-linear-task/references/lean-pm-gate.md), and any user arguments to one fresh **Product Manager** subagent using the Lean PM gate persona.
+## 2. Let the product manager cut
 
-Instruct the PM subagent:
-- **Be strongly opinionated and evidence-backed.** Default answer is NO; apply the 4-week test to every candidate and existing open task.
-- **Audit open work first:** Challenge every current `In Progress` and `Todo` top-level streamline — keep, shrink, or kick back to `Backlog`.
-- **Top up adaptively:** Propose only enough new streamlines to keep `In Progress + Todo` at **max 3 total**, plus **1-2 in `Shaping`**. Prioritize streamlines that unblock other streams.
-- **Enforce Design-first DoR:** Never recommend a streamline for `Todo` if it has unmet DoR checks (especially missing UI design for user-facing work or unsettled ADR/seam for foundation work) — place it in `Shaping` instead.
-- **Keep Backlog lean:** Propose adding or pruning coarse epic placeholders (2 lines max each) only for the current + next MVP gate; drop everything else.
-- **Stay high-level:** No detailed rules (`R1..Rn`), schemas, file plans, or subtasks in Phase 1.
+Give the three reports, the [Definition of Ready](references/definition-of-ready.md) and the owner's arguments to one fresh subagent with the brief and persona of the [lean PM gate](references/lean-pm-gate.md). Ask it to:
 
-## 3. Present Board Diff and wait (hard stop)
+- **judge the open work first:** keep, shrink or kick back each streamline in `In Progress` and `Todo`;
+- **top up only to the limits of the board,** and prefer what unblocks others;
+- **put nothing in `Todo` that misses a check of the Definition of Ready.** It goes to `Shaping`, with the gap named;
+- **stay high-level:** no rules, schemas, file plans or steps.
 
-Show the user a concise **Board Diff** with 5 sections:
-1. **Audit of current `In Progress` / `Todo`:** `ID | Verdict (KEEP / SHRINK / KICK BACK) | One-line reason`.
-2. **Proposed `Todo` / Ready streamlines (up to cap of 3 active+ready):** ranked, with end-to-end outcome, why now / what it unblocks, independence check, DoR status, and explicit `Out of Scope` (3-5 items).
-3. **Proposed `Shaping` (1-2 next):** what UI or ADR design is needed to clear DoR and unblock the next wave.
-4. **Backlog epic placeholders:** coarse epics to add or prune (title + 2-line outcome max).
-5. **Cut list & blocking trade-offs:** rejected candidates (`DEFER / MERGE / FOG / DROP` + one-line reason) and any decision the user must make.
+## 3. Show the Board Diff, and stop
 
-Stop and wait for the user to approve, adjust, or overrule. Do not touch Linear yet.
+One screen, most important first. It must make sense to somebody who comes from another thread, so give each issue its name beside its key.
 
-## 4. Apply approved changes (Phase 2)
+1. **Open work:** issue, KEEP / SHRINK / KICK BACK, the reason in one line.
+2. **Ready next:** ranked. The outcome, why now, what it unblocks, whether it can run beside the others, and what is out of scope.
+3. **Shaping:** which design or ADR is missing.
+4. **Placeholders** to add or close.
+5. **Cut:** what was rejected, with its verdict and one line why.
 
-Once the user confirms:
-1. **Update Linear (`P-TOM-1`, team `TOM`):**
-   - Apply approved edits to existing issues (kick back, shrink, or relabel).
-   - Create approved coarse Backlog epic placeholders (`state: "Backlog"`, 2-line outcome + `Out of Scope` only, no subtasks).
-   - Create or label approved `Shaping` streamlines (`state: "Backlog"`, `labels` including `"Shaping"` plus type label, listing exact DoR gaps to close).
-   - Do **not** silently dump unrefined ideas into `Todo` — promote to `Todo` only once DoR passes.
-2. **Hand off cleanly** for the user's chosen streamlines:
-   - Needs design / ADR / open decisions settled -> suggest `/grill-with-docs` (or Paper UI design for UI-facing streams).
-   - Ready to lock into a full `Todo` spec -> suggest `/to-linear-task`.
-   - Already in `Todo` and ready to slice for implementation -> suggest `/to-subtasks TOM-<n>`.
+Then ask only what passes the ask filter in [pitch.md](../../shared/pitch.md). Wait for the owner to approve, change or overrule. When another thread started you, it gets the Board Diff, and the yes must still be the owner's.
+
+## 4. Apply what was approved
+
+- Save the old text of each issue you change, then edit, shrink, relabel or move it. `UpdateIssue` changes labels as a list of operations: `labels: [{ type: "add", labels: [{ name: "Shaping" }] }]`.
+- Create the approved placeholders and `Shaping` streamlines in `Backlog`. A `Shaping` issue lists the exact gaps that keep it from `Todo`.
+- Close only the issues whose closing the owner approved.
+
+Report what changed with links, and name the next step for each streamline the owner picked:
+
+- open decisions, or no design yet: `/grill TOM-n`, in a new session;
+- only a running version can answer it: `/spike TOM-n`, in a new session;
+- settled but without rules: `/ticket TOM-n`, in a new session;
+- ready in `Todo`: `/implement TOM-n` for one PR or `/steps TOM-n` for several, in a new session.

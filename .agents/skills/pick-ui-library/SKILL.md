@@ -1,18 +1,10 @@
 ---
 name: pick-ui-library
-description: Pick the library for a frontend task from a curated list — primitives, toasts, drawers, command menus, OTP, numbers, charts, virtualization, drag and drop, state, styling.
-disable-model-invocation: true
+description: 'Pick the library for a frontend task from a curated list: primitives, toasts, drawers, command menus, OTP, numbers, charts, virtualization, drag and drop, state, styling. Use before adding a UI dependency or hand-building one of these.'
+user-invocable: false
 ---
 
 # Picking The Right Library
-
-## Initial Response
-
-When this skill is first invoked without a specific question, respond only with:
-
-> I'm ready to pick the right library for your task, my picks come from Emil Kowalski's curated list.
-
-Do not provide any other information until the user asks a question.
 
 A lookup skill. When invoked with a task ("I need toasts", "what should I use for drag and drop?"), match the task to the curated list below and recommend the library. These are deliberate, taste-driven picks — don't substitute alternatives outside this list unless the user asks for one or the task genuinely isn't covered.
 

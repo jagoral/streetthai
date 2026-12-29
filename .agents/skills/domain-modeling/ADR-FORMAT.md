@@ -1,6 +1,6 @@
 # ADR Format
 
-ADRs live in `docs/adr/` and use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc. Create `docs/adr/` lazily on the first ADR.
+ADRs live in `docs/adr/` and use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
 
 Record **every** design or architectural decision as a concise, concrete ADR written in the `.agents/skills/internal-docs/SKILL.md` register: open with the decision itself, pair every claim with its mechanism in plain full sentences, and cite real modules, interfaces, and trade-offs.
 
@@ -18,9 +18,12 @@ An ADR can be a single tight paragraph. Value comes from recording *what* was de
 
 Include only when they carry non-obvious information:
 
-- **Status** (`accepted | deprecated | superseded by ADR-NNNN`): when revisiting an earlier decision.
 - **Considered options:** only when rejected alternatives are non-obvious and likely to be re-proposed later.
 - **Consequences:** only when non-obvious downstream constraints or follow-up work result.
+
+## Changing a decision
+
+Rewrite the ADR in place so that it says only what is true now. Git keeps the history. Write a new ADR only for a decision that no ADR holds yet.
 
 ## Numbering
 

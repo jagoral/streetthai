@@ -1,13 +1,16 @@
 ---
 name: internal-docs
-description: Writing conventions for team-facing documentation under internal-docs/ and ADRs under docs/adr/. Use whenever writing, reviewing, or editing internal docs or ADRs.
+description: How to write pages under internal-docs/ and ADRs under docs/adr/. Use when writing, reviewing or editing one, and when a change makes one of them wrong.
+user-invocable: false
 ---
 
 # Internal docs & ADR writing style
 
+Every new design starts from the ADRs and chapters 06-09, so keep them true: a change that makes a sentence, a table or a diagram there wrong updates it in the same PR.
+
 Pages under `internal-docs/` and ADRs under `docs/adr/` are for engineers and agents working in this repo, never end users - plain GitHub-rendered Markdown where relative links and Mermaid diagrams work. Every paragraph must carry a concrete fact the reader acts on.
 
-The repo is public: business product docs (vision, pricing, distribution, legal/tax, schedule) live only as Linear documents in project StreetThai and are read through the generated `.product-docs/` mirror (`pnpm product:pull`), so never write or copy them into `internal-docs/`.
+The repo is public: business product docs (vision, pricing, distribution, legal/tax, schedule) live only as Linear documents in project StreetThai and are read through the generated `.product-docs/` mirror (`bun run product:pull`), so never write or copy them into `internal-docs/`.
 
 ## Register
 
