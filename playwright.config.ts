@@ -11,7 +11,6 @@ const baseURL = `http://${host}:${process.env["E2E_APP_PORT"]}`;
 const devPort = (process.env["E2E_DEV_PORT"] ??= await freePort());
 const devBaseURL = `http://${host}:${devPort}`;
 const devOnlySpecs = "*.dev.spec.ts";
-/** The one project to run, with only the server it needs, as each machine of CI does. Without a name all run. */
 const chosen = process.env["E2E_PROJECT"];
 
 const parts = [

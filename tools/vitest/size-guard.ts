@@ -3,7 +3,6 @@ import { page } from "vitest/browser";
 
 declare module "vitest/browser" {
   export interface BrowserPage {
-    /** Changes the size of a page that shows something, for a test about that change. A test has two such changes. */
     changeOpenSize: ChangeSize;
   }
 }
@@ -11,15 +10,11 @@ declare module "vitest/browser" {
 export type ChangeSize = (width: number, height: number) => Promise<void>;
 
 const setSize = page.viewport.bind(page);
-/** A window that changes and changes back, as when a phone is turned twice. */
 const mostChanges = 2;
 let size = "";
 let changes = 0;
 
-/**
- * Refuses to change the size of a page that shows something. Each such change can stop the page for good in Chromium
- * (microsoft/playwright#44939), and its tests cannot end then, because their own time limits stop too.
- */
+// PLATFORM: Chromium can stop for good when a page that shows something changes its size (microsoft/playwright#44939).
 page.extend({
   viewport: async (width: number, height: number) => {
     if (document.body.childElementCount > 0 && size !== nameOf(width, height)) {
