@@ -27,6 +27,7 @@ export function createTalk(options: TalkOptions): Talk {
   let isOn: boolean | undefined;
   let here: StopName | undefined;
   let turn = 0;
+  let hasJustBegun = false;
   let waiting: ReturnType<typeof setTimeout> | undefined;
   const heard = new Set<HTMLElement>();
 
@@ -79,6 +80,7 @@ export function createTalk(options: TalkOptions): Talk {
   return {
     press(line) {
       if (voice.said?.line === line) {
+        if (hasJustBegun) return;
         turn += 1;
         return voice.stop();
       }
@@ -99,7 +101,10 @@ export function createTalk(options: TalkOptions): Talk {
       clearTimeout(waiting);
       const own = ++turn;
       waiting = later(() => {
-        if (own === turn) void sayAll(lines);
+        if (own !== turn) return;
+        hasJustBegun = true;
+        later(() => (hasJustBegun = false), tapOnItsWay);
+        void sayAll(lines);
       }, afterArrival);
     },
     leave() {
@@ -126,6 +131,7 @@ export function createTalk(options: TalkOptions): Talk {
 const sayable = ".say, .over-picture, .pick";
 const afterArrival = 260;
 const betweenLines = 320;
+const tapOnItsWay = 500;
 
 const shownAnswer = ".answers > .say:not(.is-out) .tone-line";
 

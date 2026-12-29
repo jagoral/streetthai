@@ -3,6 +3,7 @@ import { page, userEvent } from "vitest/browser";
 import type { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { loadStreetFilm, type StreetFilm } from "../src/features/landing/street/street-film.ts";
 import { createFaces } from "../src/features/landing/street/film/faces.ts";
+import { timesOf, type ShownLine } from "../src/features/landing/street/film/said-lines.ts";
 import { createSprings, swing } from "../src/features/landing/street/film/springs.ts";
 import { createTalk } from "../src/features/landing/street/film/talk.ts";
 import { createWardrobe } from "../src/features/landing/street/film/wardrobe.ts";
@@ -71,6 +72,7 @@ test("a tap says the line of its scene, and the polite word says it with the oth
   const { order, percent, stop, near } = street?.lines ?? {};
   await goTo("app", landing);
   await inScene("app").getByRole("button", { name: "Hear “Less sweet, please.”" }).click();
+  await page.getByRole("button", { name: "Turn off sound" }).click();
   await goTo("stall", landing);
   await inScene("stall").getByRole("button", { name: /^Hear/ }).click();
   await goTo("ride", landing);
@@ -152,6 +154,44 @@ test("a scene that comes says its line only while the sound is on, and only once
   talk.turnSound(false);
   comes("driver");
   expect(said).toEqual(["percent", "stop"]);
+});
+
+test("a tap that comes just after a scene began to speak does not stop it", async () => {
+  const { landing } = await mountFilm();
+  const line = landing.querySelector<HTMLElement>("#street-stall .tone-line");
+  if (line === null) throw new Error("the stall lacks its line");
+  const waits: (() => void)[] = [];
+  let [said, stops] = [0, 0];
+  const talk = createTalk({
+    page: landing,
+    wardrobe: createWardrobe(),
+    voice: {
+      get said() {
+        return said === 0 ? undefined : { line, shown: shownOrder(), act: undefined };
+      },
+      say: async () => {
+        said += 1;
+        return new Promise(() => {});
+      },
+      stop: () => {
+        stops += 1;
+      },
+    },
+    onSound: () => {},
+    onTrouble: () => {},
+    later: (run) => {
+      waits.push(run);
+      return setTimeout(() => {}, 0);
+    },
+  });
+  talk.turnSound(true);
+  talk.arrive("stall");
+  waits.shift()?.();
+  talk.press(line);
+  expect([said, stops]).toEqual([1, 0]);
+  waits.shift()?.();
+  talk.press(line);
+  expect([said, stops]).toEqual([1, 1]);
 });
 
 test("whoever turns the phone stays in the same scene", async () => {
@@ -269,6 +309,11 @@ test("the Tab key brings the scene of a button into the picture", async () => {
   await expect.poll(() => scenesInPicture(landing)).toEqual(["street-door"]);
   expect(document.activeElement).toBe(swap);
 });
+
+function shownOrder(): ShownLine {
+  if (street === undefined) throw new Error("the library lacks a line of the street");
+  return { id: "order", said: street.lines.order.said, times: timesOf(street.lines.order.said) };
+}
 
 interface Look {
   readonly html: string;
