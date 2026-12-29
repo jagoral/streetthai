@@ -5,14 +5,7 @@ import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { mountApp, useAppPage, type AppSetup, type MountedApp } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
 import { buildUpCatalog } from "./build-up-library.ts";
-import {
-  boxOf,
-  expectNoOverlap,
-  expectReadable,
-  pressButton,
-  changeSize,
-  settle,
-} from "./screen-checks.ts";
+import { boxOf, expectNoOverlap, expectReadable, pressButton, settle } from "./screen-checks.ts";
 import {
   catalogOf,
   clipOf,
@@ -89,34 +82,35 @@ test("a Topic has its sets after its Scenes, and Back leads to the Topic, also f
   await expect.element(numbers).toHaveFocus();
 });
 
-test("no title of a Topic stands higher than its first Scene, and no two boxes touch", async () => {
-  const [first, second] = buildUpCatalog.topics.flatMap(({ scenes }) => scenes);
-  const topic = buildUpCatalog.topics.find(({ id }) => id === "first-days");
-  if (topic === undefined || first === undefined || second === undefined) {
-    throw new Error("the fixture has too few Scenes");
-  }
-  const content: ContentCatalog = {
-    ...buildUpCatalog,
-    topics: [{ ...topic, scenes: [first, second] }],
-    wordSets: wordSetCatalog.wordSets.map((set) => ({ ...set, topicId: topic.id })),
-  };
-  await open("/topics/first-days", { content });
-  await expect.element(link("Numbers, 14 words")).toBeVisible();
-  expect(headings(3)).toEqual([first.title, second.title, "Words"]);
-  for (const width of [1280, 1440]) {
-    await changeSize(width, 900);
+test.each([1280, 1440])(
+  "at %i px no title of a Topic stands higher than its first Scene, and no two boxes touch",
+  async (width) => {
+    await page.viewport(width, 900);
+    const [first, second] = buildUpCatalog.topics.flatMap(({ scenes }) => scenes);
+    const topic = buildUpCatalog.topics.find(({ id }) => id === "first-days");
+    if (topic === undefined || first === undefined || second === undefined) {
+      throw new Error("the fixture has too few Scenes");
+    }
+    const content: ContentCatalog = {
+      ...buildUpCatalog,
+      topics: [{ ...topic, scenes: [first, second] }],
+      wordSets: wordSetCatalog.wordSets.map((set) => ({ ...set, topicId: topic.id })),
+    };
+    await open("/topics/first-days", { content });
+    await expect.element(link("Numbers, 14 words")).toBeVisible();
+    expect(headings(3)).toEqual([first.title, second.title, "Words"]);
     const tops = page
       .getByRole("heading", { level: 3 })
       .elements()
       .map((title) => boxOf(title).top);
-    expect(tops[1], `both Scenes start at one height at ${width} px`).toBe(tops[0]);
+    expect(tops[1], "both Scenes start at one height").toBe(tops[0]);
     expect(Math.min(...tops)).toBe(tops[0]);
     const boxes = [...document.querySelectorAll('[data-slot="build-up-row"] a')].map(boxOf);
     const [left, right] = [boxes[0], boxes.at(-1)];
     if (left === undefined || right === undefined) throw new Error("the page has no boxes");
     expect(right.left - left.right).toBeGreaterThanOrEqual(12);
-  }
-});
+  },
+);
 
 test("where the sets of a Topic stand under its Scenes, its head leads down to them", async () => {
   await page.viewport(1280, 500);
@@ -165,29 +159,31 @@ test("two words that belong together stay in one column", async () => {
   expect(perColumn).toBe(6);
 });
 
-test("the way to the sounds is one line, clear of the line over it", async () => {
-  await open("/phrases/words/numbers");
-  const hint = page.getByText(/a word to hear it/);
-  await expect.element(hint).toBeVisible();
-  const words = page.getByRole("link", { name: /^How to read / }).element().firstElementChild;
-  if (words === null) throw new Error("the link has no words");
-  for (const [width, height] of [
-    [1280, 800],
-    [1280, 950],
-    [1024, 950],
-  ] as const) {
-    await changeSize(width, height);
-    expect(boxOf(words).height, `${width} x ${height}`).toBeLessThan(30);
+test.each([
+  [1280, 800],
+  [1280, 950],
+  [1024, 950],
+])(
+  "at %i x %i the way to the sounds is one line, clear of the line over it",
+  async (width, height) => {
+    await page.viewport(width, height);
+    await open("/phrases/words/numbers");
+    const hint = page.getByText(/a word to hear it/);
+    await expect.element(hint).toBeVisible();
+    const words = page.getByRole("link", { name: /^How to read / }).element().firstElementChild;
+    if (words === null) throw new Error("the link has no words");
+    expect(boxOf(words).height).toBeLessThan(30);
     expect(boxOf(words).top - boxOf(hint.element()).bottom).toBeGreaterThan(4);
-  }
-});
+  },
+);
 
-test("the words stand in one column until 1240 px", async () => {
-  await page.viewport(1239, 800);
+test.each([
+  [1239, false],
+  [1240, true],
+])("at %i px the words stand in two columns: %s", async (width, isWide) => {
+  await page.viewport(width, 800);
   await openFruit();
-  await expect.poll(hasTwoColumns).toBe(false);
-  await page.viewport(1240, 800);
-  await expect.poll(hasTwoColumns).toBe(true);
+  await expect.poll(hasTwoColumns).toBe(isWide);
 });
 
 test("the title and the button stay while more words scroll between them", async () => {
@@ -403,23 +399,21 @@ test("words that did not load say so, and Enter asks for them again", async () =
   await expect.element(button("Play all words")).toBeVisible();
 });
 
-test("in every window nothing overlaps and all text is readable", async () => {
+test.each([
+  [1280, 800],
+  [1280, 640],
+  [1024, 768],
+  [1920, 1080],
+])("in a window of %i x %i nothing overlaps and all text is readable", async (width, height) => {
+  await page.viewport(width, height);
   await openFruit("colours");
-  for (const [width, height] of [
-    [1280, 800],
-    [1280, 640],
-    [1024, 768],
-    [1920, 1080],
-  ] as const) {
-    await changeSize(width, height);
-    await settle(stage());
-    expect(document.documentElement.scrollWidth).toBe(width);
-    expect(stage().scrollWidth).toBe(stage().clientWidth);
-    expectReadable(document.body);
-    const head = [...(heading("Colours").element().closest("[class*=grid]")?.children ?? [])];
-    expect(head.length).toBeGreaterThan(2);
-    expectNoOverlap(head);
-  }
+  await settle(stage());
+  expect(document.documentElement.scrollWidth).toBe(width);
+  expect(stage().scrollWidth).toBe(stage().clientWidth);
+  expectReadable(document.body);
+  const head = [...(heading("Colours").element().closest("[class*=grid]")?.children ?? [])];
+  expect(head.length).toBeGreaterThan(2);
+  expectNoOverlap(head);
 });
 
 /** The row stands between the title and the foot of the stage. */

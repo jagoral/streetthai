@@ -347,7 +347,7 @@ describe("the ways in", () => {
     expect(local.has(talkedKey)).toBe(true);
   });
 
-  test("Home says after the talk that its first lines are known, until the first one is done", async () => {
+  test("Home says after the talk that its first lines are known", async () => {
     const local = new Map([[talkedKey, "done"]]);
     const { router } = await mountApp("/", { content, local });
     await expect.element(known).toBeVisible();
@@ -355,12 +355,21 @@ describe("the ways in", () => {
     await expect.element(known).not.toBeInTheDocument();
     await router.navigate({ to: "/" });
     await expect.element(known, { message: "nothing is done yet" }).toBeVisible();
-    await page.viewport(800, 360);
-    await expect.element(known, { message: "Start needs the room" }).not.toBeVisible();
+  });
+
+  test("on a laptop they are known until the first one is done", async () => {
     await page.viewport(1280, 800);
+    await mountApp("/", { content, local: new Map([[talkedKey, "done"]]) });
     await expect.element(known).toBeVisible();
     await page.getByRole("button", { name: "Next phrase" }).click();
     await expect.element(known).not.toBeInTheDocument();
+  });
+
+  test("a low window keeps the room for Start", async () => {
+    await page.viewport(800, 360);
+    await mountApp("/", { content, local: new Map([[talkedKey, "done"]]) });
+    await expect.element(known).toBeInTheDocument();
+    await expect.element(known).not.toBeVisible();
   });
 
   test("a practice goes on where it was left, and the way back to Bee stays", async () => {

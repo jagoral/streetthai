@@ -13,7 +13,6 @@ import {
   expectTargets,
   framesPassed,
   pressButton,
-  changeSize,
   settle,
   swipeToNext,
   textBoxOf,
@@ -218,19 +217,20 @@ describe("one set", () => {
     expect(local.has(soundsMarkKey), "Home still offers the screens between").toBe(false);
   });
 
-  test("the way to the letters covers nothing of the first screen, on a page of any size", async () => {
-    await open("/phrases/words/fruits", withPass);
-    await pressButton(page.getByRole("link", { name: "How to read the lines and letters" }));
-    await expect.element(heading("Tone changes meaning")).toBeVisible();
-    for (const [width, height] of [
-      [390, 844],
-      [360, 640],
-      [320, 640],
-      [844, 390],
-      [1024, 700],
-      [1440, 900],
-    ] as const) {
-      await changeSize(width, height);
+  test.each([
+    [390, 844],
+    [360, 640],
+    [320, 640],
+    [844, 390],
+    [1024, 700],
+    [1440, 900],
+  ])(
+    "at %i x %i the way to the letters covers nothing of the first screen",
+    async (width, height) => {
+      await page.viewport(width, height);
+      await open("/phrases/words/fruits", withPass);
+      await pressButton(page.getByRole("link", { name: "How to read the lines and letters" }));
+      await expect.element(heading("Tone changes meaning")).toBeVisible();
       const parts = [
         ...document.querySelectorAll(
           '[data-slot="tone-key"], [data-slot="letters-way"], [data-screen="0"] [data-slot="sound-word"]',
@@ -251,8 +251,8 @@ describe("one set", () => {
       expect(way.right).toBeLessThanOrEqual(width);
       expect(way.height).toBeGreaterThanOrEqual(44);
       expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(width);
-    }
-  });
+    },
+  );
 
   test("a set without a note says no sentence under what a tap does", async () => {
     await open("/phrases/words/fruits", withPass);
@@ -398,13 +398,14 @@ describe.each([
   });
 });
 
-test("every box of a set stands on the same two edges, and its text starts on one line", async () => {
-  await open("/phrases/words/numbers", withPass);
-  const act = page.getByRole("button", { name: "Play all words", exact: true });
-  await expect.element(act).toBeVisible();
-  const main = page.getByRole("main").element();
-  for (const width of [320, 390, 430]) {
-    await changeSize(width, 844);
+test.each([320, 390, 430])(
+  "at %i px every box of a set stands on the same two edges, and its text starts on one line",
+  async (width) => {
+    await page.viewport(width, 844);
+    await open("/phrases/words/numbers", withPass);
+    const act = page.getByRole("button", { name: "Play all words", exact: true });
+    await expect.element(act).toBeVisible();
+    const main = page.getByRole("main").element();
     const boxes = [
       act.element(),
       ...main.querySelectorAll(
@@ -420,45 +421,34 @@ test("every box of a set stands on the same two edges, and its text starts on on
       'h1, .word-lanes-english, [data-slot="closing-row"] > span:first-child',
     );
     for (const text of texts) expect(boxOf(text).left).toBeCloseTo(24, 0);
-  }
-});
+  },
+);
 
 test.each([
-  {
-    device: "a phone",
-    sizes: [
-      [390, 844, 1],
-      [320, 640, 1],
-      [640, 400, 1],
-      [320, 640, 2],
-    ],
-  },
-  {
-    device: "a desktop",
-    sizes: [
-      [1024, 768, 1],
-      [1280, 800, 1],
-    ],
-  },
-] as const)("on $device “Play all words” is whole on one row, at any size", async ({ sizes }) => {
-  const [[firstWidth, firstHeight]] = sizes;
-  await page.viewport(firstWidth, firstHeight);
-  await open("/phrases/words/numbers", withPass);
-  const act = page.getByRole("button", { name: "Play all words", exact: true });
-  await expect.element(act).toBeVisible();
-  for (const [width, height, zoom] of sizes) {
-    await changeSize(width, height);
+  ["a phone", 390, 844, 1],
+  ["a phone", 320, 640, 1],
+  ["a phone", 640, 400, 1],
+  ["a phone", 320, 640, 2],
+  ["a desktop", 1024, 768, 1],
+  ["a desktop", 1280, 800, 1],
+])(
+  "on %s of %i x %i and zoom %i “Play all words” is whole on one row",
+  async (_, width, height, zoom) => {
+    await page.viewport(width, height);
+    await open("/phrases/words/numbers", withPass);
+    const act = page.getByRole("button", { name: "Play all words", exact: true });
+    await expect.element(act).toBeVisible();
     await zoomText(zoom);
     await settle(act.element());
     const label = document.createRange();
     label.selectNodeContents(act.element());
     const [words, box] = [label.getBoundingClientRect(), boxOf(act.element())];
-    expect(label.getClientRects().length, `${width} x ${height}, text ${zoom}x`).toBe(2);
+    expect(label.getClientRects().length).toBe(2);
     expect(words.left).toBeGreaterThan(box.left);
     expect(words.right).toBeLessThan(box.right);
     expect(box.right).toBeLessThanOrEqual(width);
-  }
-});
+  },
+);
 
 test("the button of a locked set is as wide as its boxes would be", async () => {
   await page.viewport(390, 844);

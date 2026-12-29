@@ -42,12 +42,12 @@ test("CI runs every part of bun run check, and its required check fails unless a
   expect(ci).toContain(
     [
       "    name: bun run check",
-      "    needs: [static, browser]",
+      "    needs: [static, hydration, browser]",
       "    if: ${{ !cancelled() && github.event_name == 'pull_request' }}",
       "    runs-on: ubuntu-latest",
       "    timeout-minutes: 2",
       "    steps:",
-      "      - run: test '${{ needs.static.result }} ${{ needs.browser.result }}' = 'success success'",
+      "      - run: test '${{ needs.static.result }} ${{ needs.hydration.result }} ${{ needs.browser.result }}' = 'success success success'",
     ].join("\n"),
   );
 });
@@ -153,20 +153,33 @@ test("Playwright e2e builds and serves apps/web in production mode, plus a dev s
   expect(structuredClone(webServer)).toMatchObject([
     {
       command: expect.stringMatching(
+        /--cwd apps\/web dev --host 127\.0\.0\.1 --port [1-9]\d+ --strictPort$/,
+      ),
+    },
+    {
+      command: expect.stringMatching(
         /turbo run build --filter=@streetthai\/web && bun apps\/web\/\.output\/server\/index\.mjs$/,
       ),
       env: { NODE_ENV: "production", HOST: "127.0.0.1", PORT: "0" },
     },
-    {
-      command: expect.stringMatching(
-        /--cwd apps\/web dev --host 127\.0\.0\.1 --port [1-9]\d+ --strictPort$/,
-      ),
-    },
   ]);
 });
 
+test.each(["ci.yml", "library-size.yml"])(
+  "%s runs every Playwright project, each on a machine of its own",
+  (file) => {
+    const workflow = readFileSync(join(repoRoot, ".github/workflows", file), "utf8");
+    const runs = [
+      ...workflow.matchAll(/run: bun run test:e2e\n(?:\s+env:\n\s+E2E_PROJECT: (\S+))?/g),
+    ];
+    expect(runs.map(([, name]) => name).toSorted()).toEqual(
+      playwrightConfig.projects?.map(({ name }) => name).toSorted(),
+    );
+  },
+);
+
 test("Playwright waits for the line of its own servers, never for an address that another run could answer", () => {
-  const [app, dev] = [playwrightConfig.webServer ?? []].flat();
+  const [dev, app] = [playwrightConfig.webServer ?? []].flat();
   expect(app?.wait?.stdout?.exec("Listening on: http://127.0.0.1:52011/")?.groups).toEqual({
     e2e_app_port: "52011",
   });

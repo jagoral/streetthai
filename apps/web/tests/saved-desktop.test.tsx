@@ -4,7 +4,7 @@ import { watchPointerFocus } from "../src/lib/pointer-focus.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
 import { buildUpCatalog } from "./build-up-library.ts";
-import { boxOf, expectNoOverlap, expectReadable, settle } from "./screen-checks.ts";
+import { boxOf, changeSize, expectNoOverlap, expectReadable, settle } from "./screen-checks.ts";
 import { startFreeDays } from "./start-free-days.ts";
 
 useAppPage("saved-desktop-test", [1280, 800]);
@@ -131,7 +131,7 @@ test("in a Build-up the message stands right under Save, which keeps the focus i
   const message = page.getByText("Removed from Saved", { exact: true });
   await expect.element(message).toBeVisible();
   expect(boxOf(message.element()).top - boxOf(save.element()).bottom).toBeLessThan(4);
-  await page.viewport(1280, 720);
+  await changeSize(1280, 720);
   await expect.element(save).toHaveFocus();
 });
 

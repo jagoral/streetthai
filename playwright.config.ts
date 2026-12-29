@@ -11,6 +11,40 @@ const baseURL = `http://${host}:${process.env["E2E_APP_PORT"]}`;
 const devPort = (process.env["E2E_DEV_PORT"] ??= await freePort());
 const devBaseURL = `http://${host}:${devPort}`;
 const devOnlySpecs = "*.dev.spec.ts";
+const chosen = process.env["E2E_PROJECT"];
+
+const parts = [
+  {
+    // React reports hydration attribute mismatches only in development builds. It stands first, because its server
+    // still compiles while the other flows run.
+    project: {
+      name: "chromium-dev",
+      testMatch: devOnlySpecs,
+      use: { ...devices["Desktop Chrome"], baseURL: devBaseURL },
+    },
+    server: {
+      name: "dev",
+      command: `bun run --cwd apps/web dev --host ${host} --port ${devPort} --strictPort`,
+      env: { NO_COLOR: "1" },
+      // Vite prints this at once. Its first page waits until Vite has compiled it, and no other flow has to.
+      wait: { stdout: new RegExp(`Local: +${devBaseURL}`) },
+    },
+  },
+  {
+    project: {
+      name: "chromium",
+      testIgnore: devOnlySpecs,
+      use: { ...devices["Desktop Chrome"] },
+    },
+    server: {
+      name: "app",
+      command: `bun x turbo run build --filter=@streetthai/web && bun apps/web/.output/server/index.mjs`,
+      env: { HOST: host, PORT: "0", NODE_ENV: "production" },
+      wait: { stdout: /Listening on: http:\/\/127\.0\.0\.1:(?<e2e_app_port>\d+)/ },
+    },
+  },
+].filter(({ project }) => chosen === undefined || project.name === chosen);
+assert(parts.length > 0, `No project has the name ${chosen}.`);
 
 export default defineConfig({
   testDir: "e2e",
@@ -27,32 +61,9 @@ export default defineConfig({
     // PLATFORM: Chromium waits for the sound device of the computer, and a clip never ends while that is stuck.
     launchOptions: { args: ["--disable-audio-output"] },
   },
-  projects: [
-    {
-      // React reports hydration attribute mismatches only in development builds. It stands first, because its server
-      // still compiles while the other flows run.
-      name: "chromium-dev",
-      testMatch: devOnlySpecs,
-      use: { ...devices["Desktop Chrome"], baseURL: devBaseURL },
-    },
-    { name: "chromium", testIgnore: devOnlySpecs, use: { ...devices["Desktop Chrome"] } },
-  ],
+  projects: parts.map(({ project }) => project),
   // Each run waits for the line of its own server. An address could be answered by the server of another run.
-  webServer: [
-    {
-      name: "app",
-      command: `bun x turbo run build --filter=@streetthai/web && bun apps/web/.output/server/index.mjs`,
-      env: { HOST: host, PORT: "0", NODE_ENV: "production" },
-      wait: { stdout: /Listening on: http:\/\/127\.0\.0\.1:(?<e2e_app_port>\d+)/ },
-    },
-    {
-      name: "dev",
-      command: `bun run --cwd apps/web dev --host ${host} --port ${devPort} --strictPort`,
-      env: { NO_COLOR: "1" },
-      // Vite prints this at once. Its first page waits until Vite has compiled it, and no other flow has to.
-      wait: { stdout: new RegExp(`Local: +${devBaseURL}`) },
-    },
-  ],
+  webServer: parts.map(({ server }) => server),
 });
 
 async function freePort(): Promise<string> {

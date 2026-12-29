@@ -7,7 +7,7 @@ import { placesKey } from "../src/features/topics/places.ts";
 import { mountApp, useAppPage, type MountedApp } from "./app-harness.tsx";
 import { phraseCard } from "./ball-ride-harness.tsx";
 import { frozenCatalog, frozenPack } from "./frozen-pack.ts";
-import { boxOf, expectNoOverlap, expectReadable, settle } from "./screen-checks.ts";
+import { boxOf, changeSize, expectNoOverlap, expectReadable, settle } from "./screen-checks.ts";
 
 const { meaning } = replyOf("not-spicy");
 const sentence = page.getByText(/^Each line shows how your voice moves\./);
@@ -84,7 +84,7 @@ test("the focus stays on the way to the sounds when the answer comes, and goes t
   await hear(audio);
   await expect.element(answer).toBeVisible();
   await expect.element(way).toHaveFocus();
-  await page.viewport(1024, 768);
+  await changeSize(1024, 768);
   document.documentElement.style.fontSize = "32px";
   await expect.element(answer).toHaveFocus();
   await expect.element(way).not.toBeInTheDocument();

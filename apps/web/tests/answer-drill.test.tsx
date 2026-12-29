@@ -28,7 +28,6 @@ import {
   expectTargets,
   framesPassed,
   pressButton,
-  changeSize,
   settle,
 } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
@@ -162,10 +161,10 @@ test("a wrong pick says what they answered and what was picked", async () => {
 });
 
 test("after the pick the own line of the Learner shows in Thai sounds, and plays in their voice", async () => {
+  await page.viewport(390, 844);
   const mounted = mountAnswers();
   const { audio } = mounted;
   const own = page.getByRole("button", { name: /^Play your line: / });
-  await page.viewport(390, 844);
   await expect.element(play()).toBeVisible();
   await expect.element(own).not.toBeInTheDocument();
   await answer(mounted);
@@ -441,33 +440,29 @@ test("an answer with ká says why, once in a run, over the buttons on a low phon
   expect(Math.min(...room)).toBeGreaterThanOrEqual(0);
 });
 
-test("at 200% zoom the result is still in sight once the page is quiet, with motion", async () => {
-  await setMotion("no-preference");
-  await page.viewport(195, 422);
-  const mounted = mountAnswers();
-  let place = 0;
-  for (const [width, height] of [
-    [195, 422],
-    [180, 360],
-    [160, 320],
-  ] as const) {
-    await changeSize(width, height);
-    for (const isWrong of [false, true]) {
-      place += 1;
-      await expect.element(page.getByText(`${place} of 6`)).toBeVisible();
+test.each([
+  [195, 422],
+  [180, 360],
+  [160, 320],
+])(
+  "at 200%% zoom, %i x %i, the result is still in sight once the page is quiet, with motion",
+  async (width, height) => {
+    await setMotion("no-preference");
+    await page.viewport(width, height);
+    const mounted = mountAnswers();
+    for (const [index, isWrong] of [false, true].entries()) {
+      await expect.element(page.getByText(`${index + 1} of 6`)).toBeVisible();
       await answer(mounted, isWrong);
       for (const movement of mainOf().getAnimations({ subtree: true })) movement.finish();
       await settle(mainOf());
       await framesPassed();
       const result = boxOf(slot("large-result"));
-      expect(result.top, `${width} x ${height}`).toBeGreaterThanOrEqual(0);
-      expect(result.bottom, `${width} x ${height}`).toBeLessThanOrEqual(
-        boxOf(slot("screen-footer")).top,
-      );
+      expect(result.top).toBeGreaterThanOrEqual(0);
+      expect(result.bottom).toBeLessThanOrEqual(boxOf(slot("screen-footer")).top);
       await pressButton(next());
     }
-  }
-});
+  },
+);
 
 test("with large text the page goes to the result in one movement", async () => {
   await page.viewport(320, 640);

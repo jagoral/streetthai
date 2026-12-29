@@ -13,6 +13,7 @@ import {
   expectReadable,
   expectTargets,
   settle,
+  type PageSize,
 } from "./screen-checks.ts";
 import { useSettingsPage } from "./settings-harness.tsx";
 
@@ -28,8 +29,11 @@ afterEach(() => {
   for (const unmount of unmounts.splice(0)) unmount();
 });
 
-async function open(changed: Partial<UnclaimedQuestion> = {}) {
-  await page.viewport(390, 844);
+async function open(
+  changed: Partial<UnclaimedQuestion> = {},
+  [width, height]: PageSize = [390, 844],
+) {
+  await page.viewport(width, height);
   const calls: string[] = [];
   const say = (what: string) => async () => void calls.push(what);
   const found: UnclaimedQuestion = {
@@ -104,17 +108,19 @@ test.each([
 ] as const)(
   "on %s the second step fits and says what else comes along",
   async (_, size, device) => {
-    await open({
-      found: {
-        opened: 2,
-        saved: 0,
-        phrases: ["hello", "bye"],
-        isAnythingRemoved: true,
-        hasNameToo: true,
+    await open(
+      {
+        found: {
+          opened: 2,
+          saved: 0,
+          phrases: ["hello", "bye"],
+          isAnythingRemoved: true,
+          hasNameToo: true,
+        },
+        account: `${"a-very-long-name".repeat(4)}@example.com`,
       },
-      account: `${"a-very-long-name".repeat(4)}@example.com`,
-    });
-    await page.viewport(size[0], size[1]);
+      size,
+    );
     await button("Yes, they are mine").click();
     await expect.element(confirm).toBeVisible();
     await settle(confirm.element());
