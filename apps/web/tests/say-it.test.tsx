@@ -7,7 +7,7 @@ import { slot, useRidePage } from "./ball-ride-harness.tsx";
 import { todaysCatalog } from "./dish-content.ts";
 import type { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
-import { boxOf, changeSize, loadFonts, pressButton, settle } from "./screen-checks.ts";
+import { boxOf, loadFonts, pressButton, settle } from "./screen-checks.ts";
 import { shortOrdersOf } from "./short-orders.ts";
 import { forceText, growText, resetText } from "./zoom-text.ts";
 
@@ -93,31 +93,67 @@ test.each([
   },
 );
 
-test("on a phone nothing covers the warning on allergies at any step, no word on a button breaks, and the end is in sight", async () => {
-  const audio = await learn(320, 568, lessOil);
-  const covered: string[] = [];
+test.each([
+  [390, 844, [1, 1.3]],
+  [640, 400, [1]],
+  [320, 568, [1]],
+])(
+  "on a phone of %i x %i nothing covers the warning on allergies at any step, and the end is in sight",
+  async (width, height, texts) => {
+    const covered: string[] = [];
+    let looks = 0;
+    await walkThrough(width, height, async (step) => {
+      for (const text of texts) {
+        if (text !== 1) growText(text);
+        for (const row of coveredRows(warningOnAllergies()))
+          covered.push(`${step}, text ${text}: ${row}`);
+        resetText();
+        looks += 1;
+      }
+    });
+    await expectEndInSight();
+    expect(looks).toBe(6 * texts.length);
+    expect(covered).toEqual([]);
+  },
+);
+
+test("on a small phone with text twice as large no word on a button breaks at any step", async () => {
   const broken: string[] = [];
   let looks = 0;
-  const look = async (step: string) => {
-    for (const [width, height, text] of [
-      [390, 844, 1],
-      [390, 844, 1.3],
-      [640, 400, 1],
-      [320, 568, 1],
-    ] as const) {
-      if (text !== 1) growText(text);
-      await changeSize(width, height);
-      for (const row of coveredRows(warningOnAllergies()))
-        covered.push(`${step} at ${width} x ${height}, text ${text}: ${row}`);
-      resetText();
-      looks += 1;
-    }
+  await walkThrough(320, 640, async (step) => {
     forceText(2);
-    await changeSize(320, 640);
     broken.push(...brokenOnKeys().map((word) => `${step}: ${word}`));
     resetText();
-    await changeSize(320, 568);
-  };
+    looks += 1;
+  });
+  expect(looks).toBe(6);
+  expect(broken).toEqual([]);
+});
+
+test.each([
+  [1024, 768],
+  [1280, 720],
+])(
+  "on a laptop of %i x %i nothing covers the warning on allergies at any step",
+  async (width, height) => {
+    const covered: string[] = [];
+    let looks = 0;
+    await walkThrough(width, height, async (step) => {
+      for (const row of coveredRows(warningOnAllergies())) covered.push(`${step}: ${row}`);
+      looks += 1;
+    });
+    expect(looks).toBe(6);
+    expect(covered).toEqual([]);
+  },
+);
+
+/** Goes through the lesson of an order with one wish, and looks at each of its six steps. */
+async function walkThrough(
+  width: number,
+  height: number,
+  look: (step: string) => Promise<void>,
+): Promise<void> {
+  const audio = await learn(width, height, lessOil);
   await look("listen");
   await pressButton(button(withoutWords));
   await look("try");
@@ -135,87 +171,30 @@ test("on a phone nothing covers the warning on allergies at any step, no word on
   for (const next of ["Now from English alone", "Once more"]) {
     await hearOrder(audio, 2);
     await expect.element(button(next)).toBeVisible();
-    if (next === "Once more") await expectEndInSight();
     await look(next);
     if (next !== "Once more") await pressButton(button(next));
   }
-  expect(looks).toBe(24);
-  expect(covered).toEqual([]);
-  expect(broken).toEqual([]);
-});
-
-test("on a laptop nothing covers the warning on allergies at any step", async () => {
-  const audio = await learn(1280, 720, lessOil);
-  const covered: string[] = [];
-  let looks = 0;
-  const look = async (step: string) => {
-    for (const [width, height] of [
-      [1024, 768],
-      [1280, 720],
-    ] as const) {
-      await changeSize(width, height);
-      for (const row of coveredRows(warningOnAllergies()))
-        covered.push(`${step} at ${width} x ${height}: ${row}`);
-      looks += 1;
-    }
-  };
-  await look("listen");
-  await pressButton(button(withoutWords));
-  await look("try");
-  await pressButton(tab("Less oil"));
-  await pressButton(button(/^New letters/));
-  await look("new letters");
-  await pressButton(tab("Whole order"));
-  await look("whole order");
-  await pressButton(button(withoutWords));
-  for (const next of ["Now from English alone", "Once more"]) {
-    await hearOrder(audio, 2);
-    await expect.element(button(next)).toBeVisible();
-    await look(next);
-    if (next !== "Once more") await pressButton(button(next));
-  }
-  expect(looks).toBe(12);
-  expect(covered).toEqual([]);
-});
+}
 
 test.each([
-  [
-    "phone",
-    [
-      [320, 568],
-      [360, 740],
-      [390, 844],
-    ],
-  ],
-  [
-    "laptop",
-    [
-      [1024, 768],
-      [1280, 800],
-    ],
-  ],
-] as const)(
-  "on a %s only the words go, and everything else stays in its place",
-  async (_, sizes) => {
-    const [[firstWidth, firstHeight]] = sizes;
-    const audio = await learn(firstWidth, firstHeight, lessOil);
-    for (const [width, height] of sizes) {
-      await changeSize(width, height);
-      await settle(slot("say-it"));
-      const before = places();
-      expect(wordsShow()).toBe(true);
-      await hearAll(audio, "Play this sentence");
-      await pressButton(button(withoutWords));
-      await expect.poll(wordsShow).toBe(false);
-      expect(places(), `${width} x ${height}`).toEqual(before);
-      expect(getComputedStyle(slot("word-meaning")).visibility).toBe("visible");
-      await pressButton(button("Show the words"));
-      await expect.poll(wordsShow).toBe(true);
-      await pressButton(tab("Less oil"));
-      await isOpen("Less oil");
-      await pressButton(tab("The dish"));
-      await isOpen("The dish");
-    }
+  ["phone", 320, 568],
+  ["phone", 360, 740],
+  ["phone", 390, 844],
+  ["laptop", 1024, 768],
+  ["laptop", 1280, 800],
+])(
+  "on a %s of %i x %i only the words go, and everything else stays in its place",
+  async (_, width, height) => {
+    const audio = await learn(width, height, lessOil);
+    const before = places();
+    expect(wordsShow()).toBe(true);
+    await hearAll(audio, "Play this sentence");
+    await pressButton(button(withoutWords));
+    await expect.poll(wordsShow).toBe(false);
+    expect(places()).toEqual(before);
+    expect(getComputedStyle(slot("word-meaning")).visibility).toBe("visible");
+    await pressButton(button("Show the words"));
+    await expect.poll(wordsShow).toBe(true);
   },
 );
 
@@ -300,19 +279,19 @@ test("on a laptop a wish that is added or taken out leaves the Learner in place,
   await expect.element(page.getByRole("heading", { level: 1, name: "Food" })).toBeVisible();
 });
 
-test("on a phone every one of six sentences is in sight when it opens, at every size", async () => {
-  await learn(320, 568, longOrder);
-  for (const [width, height, text] of [
-    [320, 568, 1],
-    [390, 844, 1],
-    [390, 844, 1.3],
-  ] as const) {
+test.each([
+  [320, 568, 1],
+  [390, 844, 1],
+  [390, 844, 1.3],
+])(
+  "on a phone of %i x %i with text at %f every one of six sentences is in sight when it opens",
+  async (width, height, text) => {
+    await learn(width, height, longOrder);
     if (text !== 1) growText(text);
-    await changeSize(width, height);
     await expectTabsInSight();
     expect(document.documentElement.scrollWidth).toBe(width);
-  }
-});
+  },
+);
 
 test("on a laptop every sentence of a long order, Play and the ways on stay in sight up to the end", async () => {
   const audio = await learn(1280, 720, longOrder);

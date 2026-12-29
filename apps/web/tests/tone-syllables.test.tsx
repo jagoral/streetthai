@@ -117,7 +117,9 @@ test("the mango sticky rice word steps down a size on a narrow phone instead of 
   expect(sizeOf(phraseElement())).toBe("long");
   expect(brokenWords()).toEqual([]);
 
+  unmountAll();
   await page.viewport(320, 740);
+  await mountScreen(<DishLine dish={dish} />);
   await expect.poll(() => sizeOf(phraseElement())).toBe("list");
   expect(brokenWords()).toEqual([]);
   expectNothingCut();

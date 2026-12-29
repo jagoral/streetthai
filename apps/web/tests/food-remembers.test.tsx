@@ -7,7 +7,6 @@ import { mountApp, useAppPage } from "./app-harness.tsx";
 import { todaysCatalog } from "./dish-content.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import {
-  changeSize,
   expectNoHorizontalOverflow,
   expectReadable,
   framesPassed,
@@ -55,6 +54,7 @@ test("a dish keeps its order when the app loads again, no line of it is new, and
   const local = new Map<string, string>();
   const first = await openDish("pad-kra-pao", local);
   for (const name of ["Fried egg", "More meat"]) await pressButton(wish(name));
+  await expect.element(wish("More meat")).toHaveAttribute("aria-pressed", "true");
   await expect.element(newLineHint()).toBeInTheDocument();
   await first.close();
   await openDish("pad-kra-pao", local);
@@ -87,16 +87,21 @@ test("the taste buttons are left as they were pressed", async () => {
   await expect.element(taste("Not spicy")).toHaveAttribute("aria-pressed", "false");
 });
 
-test("in a low window every wish is in sight beside the order, and there and on a small phone nothing covers what the keyboard reaches", async () => {
+test("in a low window every wish is in sight beside the order, and nothing covers what the keyboard reaches", async () => {
   await page.viewport(640, 400);
   await openDish("pad-kra-pao");
   await expect.element(wishes().last()).toBeInViewport({ ratio: 1 });
   for (const name of ["Less spicy", "Less oil", "Less rice"]) await pressButton(wish(name));
   await expect.element(wishes().last()).toBeInViewport({ ratio: 1 });
   await expectNothingCoveredByTab(wish("Less rice"));
-  window.scrollTo({ top: 0, behavior: "instant" });
-  await changeSize(320, 568);
-  await pressButton(wish("Fried egg"));
+});
+
+test("on a small phone nothing covers what the keyboard reaches", async () => {
+  await page.viewport(320, 568);
+  await openDish("pad-kra-pao");
+  for (const name of ["Less spicy", "Less oil", "Less rice", "Fried egg"])
+    await pressButton(wish(name));
+  await expect.element(wish("Fried egg")).toHaveAttribute("aria-pressed", "true");
   await expectNothingCoveredByTab(wish("Fried egg"));
 });
 
@@ -159,66 +164,86 @@ function chosenWishes(): readonly (string | null)[] {
     .map(({ textContent }) => textContent);
 }
 
-test("on a phone the wishes stay under the finger at every size, and fit with their new lines", async () => {
-  await page.viewport(320, 640);
+const fourWishes = ["Fried egg", "Less spicy", "Less oil", "Less rice"];
+
+test.each([
+  [320, 640],
+  [390, 844],
+  [640, 400],
+])("on a phone of %i x %i the wishes stay under the finger", async (width, height) => {
+  await page.viewport(width, height);
   await openDish("pad-kra-pao");
-  const four = ["Fried egg", "Less spicy", "Less oil", "Less rice"];
-  expect(await movedBy(four, onThePage)).toEqual([]);
-  await changeSize(390, 844);
-  expect(await movedBy(four, onThePage)).toEqual([]);
-  await changeSize(640, 400);
-  expect(await movedBy(four, onThePage)).toEqual([]);
-  await pressButton(wish("More meat"));
-  await changeSize(320, 568);
-  await expectWishesFit(320);
-  await changeSize(390, 844);
-  await zoomText(2);
-  await expectWishesFit(390);
+  expect(await movedBy(fourWishes, onThePage)).toEqual([]);
 });
 
-test("on a laptop no wish moves at any size, its line comes into sight, and the vendor sees the longest order at once", async () => {
+test.each([
+  [320, 568, 1],
+  [390, 844, 2],
+])("on a phone of %i x %i and zoom %i the wishes fit with their new lines", async (...size) => {
+  const [width, height, zoom] = size;
+  await page.viewport(width, height);
+  await openDish("pad-kra-pao");
+  for (const name of [...fourWishes, "More meat"]) await pressButton(wish(name));
+  await expect.element(wish("More meat")).toHaveAttribute("aria-pressed", "true");
+  if (zoom > 1) await zoomText(zoom);
+  await expectWishesFit(width);
+});
+
+const laptopWishes = ["Less oil", "More meat", "Less rice"];
+
+test("on a laptop no wish moves, and the line of each comes into sight", async () => {
   await page.viewport(1280, 720);
-  const { router } = await openDish("pad-kra-pao");
+  await openDish("pad-kra-pao");
   await expect.element(whatButtonsDo()).toBeVisible();
-  expect(await movedBy(["Less oil", "More meat", "Less rice"], inTheWindow)).toEqual([]);
+  expect(await movedBy(laptopWishes, inTheWindow)).toEqual([]);
   await expect.element(lineOf("A bit less rice, please.")).toBeInViewport({ ratio: 1 });
   await expect.element(whatStays()).toBeVisible();
   await expect.element(whatButtonsDo()).not.toBeInTheDocument();
-  for (const [width, height] of [
-    [1024, 768],
-    [1280, 660],
-  ] as const) {
-    await changeSize(width, height);
-    await expectWishesFit(width);
-  }
-  for (const [width, height] of [
-    [1280, 800],
-    [1440, 900],
-  ] as const) {
-    await changeSize(width, height);
-    expect(await movedBy(["Less spicy", "Less oil", "Less rice"], inTheWindow)).toEqual([]);
-  }
-  for (const button of wishes().elements())
-    if (button.getAttribute("aria-pressed") === "false")
-      await pressButton(page.elementLocator(button));
+});
+
+test.each([
+  [1024, 768],
+  [1280, 660],
+])("on a laptop of %i x %i the wishes fit with their new lines", async (width, height) => {
+  await page.viewport(width, height);
+  await openDish("pad-kra-pao");
+  for (const name of laptopWishes) await pressButton(wish(name));
+  await expect.element(wish("Less rice")).toHaveAttribute("aria-pressed", "true");
+  await expectWishesFit(width);
+});
+
+test.each([
+  [1280, 800],
+  [1440, 900],
+])("on a laptop of %i x %i no wish moves in a longer order", async (width, height) => {
+  await page.viewport(width, height);
+  await openDish("pad-kra-pao");
+  for (const name of laptopWishes) await pressButton(wish(name));
+  expect(await movedBy(["Less spicy", "Less oil", "Less rice"], inTheWindow)).toEqual([]);
+});
+
+test.each([
+  [1024, 768],
+  [1280, 660],
+  [1440, 900],
+  [1920, 1080],
+])("on a laptop of %i x %i the vendor sees the longest order at once", async (width, height) => {
+  await page.viewport(width, height);
+  await openDish("pad-kra-pao");
+  for (const button of wishes().elements()) await pressButton(page.elementLocator(button));
   await page.getByRole("button", { name: /Show the vendor$/ }).click();
   const vendor = page.getByRole("dialog");
-  for (const [width, height] of [
-    [1024, 768],
-    [1280, 660],
-    [1440, 900],
-    [1920, 1080],
-  ] as const) {
-    await changeSize(width, height);
-    await expect.element(vendor.getByText(notEverything)).toBeInViewport({ ratio: 1 });
-    const popup = vendor.element();
-    expect(popup.querySelectorAll('[lang="th"] > span')).toHaveLength(6);
-    expect(popup.scrollHeight).toBeLessThanOrEqual(popup.clientHeight);
-  }
+  await expect.element(vendor.getByText(notEverything)).toBeInViewport({ ratio: 1 });
+  const popup = vendor.element();
+  expect(popup.querySelectorAll('[lang="th"] > span')).toHaveLength(6);
+  expect(popup.scrollHeight).toBeLessThanOrEqual(popup.clientHeight);
   await userEvent.keyboard("{Escape}");
   await expect.element(vendor).not.toBeInTheDocument();
-  await changeSize(1024, 768);
-  await router.navigate({ to: "/food/$slug", params: { slug: "pad-see-ew" } });
+});
+
+test("in a narrow laptop window no wish moves on a dish with other wishes", async () => {
+  await page.viewport(1024, 768);
+  await openDish("pad-see-ew");
   await expect.element(wish("Lots of vegetables")).toBeVisible();
   expect(await movedBy(["Lots of vegetables", "Less oil", "Fewer noodles"], onThePage)).toEqual([]);
 });
@@ -262,13 +287,13 @@ function coveredParts(): readonly string[] {
   );
 }
 
-test("on a phone the wishes of each dish stand in two rows at most", async () => {
-  await page.viewport(360, 740);
-  const { dishes } = await todaysCatalog.loadLists();
-  const { router } = await mountApp("/food", { content });
-  const rows: Record<string, number> = {};
-  for (const width of [360, 390]) {
-    await changeSize(width, 844);
+test.each([360, 390])(
+  "on a phone of %i px the wishes of each dish stand in two rows at most",
+  async (width) => {
+    await page.viewport(width, 844);
+    const { dishes } = await todaysCatalog.loadLists();
+    const { router } = await mountApp("/food", { content });
+    const rows: Record<string, number> = {};
     for (const { slug, name } of dishes) {
       if ((await todaysCatalog.getOrderChanges(slug)).length === 0) continue;
       await router.navigate({ to: "/food/$slug", params: { slug } });
@@ -276,27 +301,27 @@ test("on a phone the wishes of each dish stand in two rows at most", async () =>
       const tops = wishes()
         .elements()
         .map((one) => one.getBoundingClientRect().top);
-      rows[`${slug} at ${width}`] = new Set(tops).size;
+      rows[slug] = new Set(tops).size;
     }
-  }
-  expect(Object.keys(rows).length).toBeGreaterThan(30);
-  expect(Object.entries(rows).filter(([, count]) => count > 2)).toEqual([]);
-});
+    expect(Object.keys(rows).length).toBeGreaterThan(15);
+    expect(Object.entries(rows).filter(([, count]) => count > 2)).toEqual([]);
+  },
+);
 
-test("on a phone the note of every wish is in sight as soon as it is chosen, at every size", async () => {
-  await page.viewport(320, 568);
-  const { dishes } = await todaysCatalog.loadLists();
-  const { router } = await mountApp("/food", { content });
-  let notes = 0;
-  for (const [width, height, text] of [
-    [320, 568, 1],
-    [360, 740, 1],
-    [390, 664, 1],
-    [390, 844, 1],
-    [390, 844, 1.3],
-  ] as const) {
+test.each([
+  [320, 568, 1],
+  [360, 740, 1],
+  [390, 664, 1],
+  [390, 844, 1],
+  [390, 844, 1.3],
+])(
+  "on a phone of %i x %i with text at %f the note of every wish is in sight as soon as it is chosen",
+  async (width, height, text) => {
+    await page.viewport(width, height);
     if (text !== 1) growText(text);
-    await changeSize(width, height);
+    const { dishes } = await todaysCatalog.loadLists();
+    const { router } = await mountApp("/food", { content });
+    let notes = 0;
     for (const { slug, name } of dishes) {
       const changes = await todaysCatalog.getOrderChanges(slug);
       const meat = slug === "pad-kra-pao" ? "minced-pork" : undefined;
@@ -309,18 +334,15 @@ test("on a phone the note of every wish is in sight as soon as it is chosen, at 
         window.scrollTo({ top: 0, behavior: "instant" });
         await pressButton(wish(change.name));
         await expect
-          .poll(() => isNoteInSight(note), {
-            interval: 4,
-            message: `${slug}: ${change.name} at ${width} x ${height}, text ${text}`,
-          })
+          .poll(() => isNoteInSight(note), { interval: 4, message: `${slug}: ${change.name}` })
           .toBe(true);
         await pressButton(wish(change.name));
         await router.navigate({ to: "/food" });
       }
     }
-  }
-  expect(notes).toBeGreaterThan(10);
-});
+    expect(notes).toBeGreaterThan(2);
+  },
+);
 
 /** Presses each wish, and names those after which the wishes stood in another place. */
 async function movedBy(names: readonly string[], place: () => number): Promise<readonly string[]> {

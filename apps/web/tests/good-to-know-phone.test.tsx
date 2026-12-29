@@ -33,6 +33,7 @@ test("a tap opens the note, and Close puts the focus back on the row, all in sil
 });
 
 test.each(["7-Eleven", "grung-têep"])("%s stays on one line at every width", async (word) => {
+  await page.viewport(430, 844);
   await mountApp("/phrases/how-much", { content });
   await row.click();
   const words = sheet.getByText(/small sign/);
@@ -44,8 +45,11 @@ test.each(["7-Eleven", "grung-têep"])("%s stays on one line at every width", as
   const name = document.createRange();
   name.setStart(text, at);
   name.setEnd(text, at + word.length + 1);
+  const popup = sheet.element();
+  if (!(popup instanceof HTMLElement)) throw new Error("the note has no sheet");
   for (let width = 320; width <= 430; width += 10) {
-    await page.viewport(width, 844);
+    popup.style.width = `${width}px`;
+    expect(boxOf(popup).width).toBe(width);
     expect(name.getClientRects()).toHaveLength(1);
   }
 });

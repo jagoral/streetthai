@@ -58,7 +58,7 @@ test("on a phone the meanings stand under the words at once, each one under its 
   }
 });
 
-test("on a phone and on a laptop each meaning stands under the middle of its word", async () => {
+test("on a phone each meaning stands under the middle of its word, also in More", async () => {
   await page.viewport(390, 844);
   await mountApp(scan, { content: buildUpCatalog, ...withPass });
   await expect.poll(meanings).toHaveLength(5);
@@ -70,9 +70,11 @@ test("on a phone and on a laptop each meaning stands under the middle of its wor
   await expect.element(heard.first()).toBeVisible();
   const inMore = heard.elements().flatMap(({ lastElementChild }) => lastElementChild ?? []);
   expectUnderWords(words.element(), inMore);
+});
 
-  await userEvent.keyboard("{Escape}");
+test("on a laptop each meaning stands under the middle of its word", async () => {
   await page.viewport(1024, 768);
+  await mountApp(scan, { content: buildUpCatalog, ...withPass });
   await expect.element(row).toHaveAttribute("aria-pressed", "true");
   await expect.poll(meanings).toHaveLength(5);
   expectUnderWords(meantLine(), meaningsOnScreen());
@@ -161,15 +163,17 @@ test("with 200% zoom on a small phone a long word goes on in the next line and i
   }
 });
 
-test("a phrase without Word Meanings has no row, no switch, and W does nothing", async () => {
+test("a phrase without Word Meanings has no switch in More", async () => {
   await page.viewport(390, 844);
   await mountApp("/phrases/how-much");
   await more.click();
   await expect.element(page.getByRole("button", { name: "Show to a local" })).toBeVisible();
   await expect.element(row).not.toBeInTheDocument();
+});
 
-  await userEvent.keyboard("{Escape}");
+test("on a desktop a phrase without Word Meanings has no row, and W does nothing", async () => {
   await page.viewport(1280, 800);
+  await mountApp("/phrases/how-much");
   await expect.element(page.getByRole("button", { name: "Show to a local" })).toBeVisible();
   await expect.element(row).not.toBeInTheDocument();
   await userEvent.keyboard("w");

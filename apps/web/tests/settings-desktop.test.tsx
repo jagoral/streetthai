@@ -30,7 +30,7 @@ import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeClickSounds, clickSoundsSetting } from "./fake-click-sounds.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { renderOnServer } from "./router-harness.tsx";
-import { expectNoHorizontalOverflow, expectReadable, settle } from "./screen-checks.ts";
+import { changeSize, expectNoHorizontalOverflow, expectReadable, settle } from "./screen-checks.ts";
 
 const dbName = "streetthai-settings-desktop-test";
 const takeaway = phraseCard("takeaway");
@@ -107,7 +107,7 @@ test.each([
   await expect.element(dialog).toBeVisible();
 
   for (const width of [next, start]) {
-    await page.viewport(width, 800);
+    await changeSize(width, 800);
     await expect
       .poll(() => document.body.textContent)
       .toContain(`Same as this ${width < 1024 ? "phone" : "device"}`);
@@ -121,7 +121,7 @@ test.each([
 test("an email typed on a desktop is still there in the phone's sheet", async () => {
   await mount("/settings");
   await page.getByLabelText("Email").fill("alex@example.com");
-  await page.viewport(390, 800);
+  await changeSize(390, 800);
   await page.getByRole("button", { name: /^Sign in An account/ }).click();
   await expect.element(page.getByLabelText("Email")).toHaveValue("alex@example.com");
 });

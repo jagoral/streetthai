@@ -70,11 +70,45 @@ jobs:
           '^(?!.*(exactly these everyday phrases are free|the words that open Listen to prices say only twenty and only sixty|Learners have every item from before the map|has a complete list for the native speaker|has the AI approvals that today.s rules would make)).*$'
       - run: bun x vitest run --project node
       - run: bun run test:e2e
+        env:
+          E2E_PROJECT: chromium
       - run: |
           took=$(( $(date +%s) - STARTED ))
           echo "Types, lint, build, bun test and flows with the whole map took $took s after setup, of 120 s." >> "$GITHUB_STEP_SUMMARY"
           echo "Checks took $took s"
           test "$took" -le 120
+
+  hydration:
+    name: "Every phrase: hydration in the development build"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - run: bun install --frozen-lockfile
+      - id: playwright
+        run: echo "version=$(bun x playwright --version | cut -d' ' -f2)" >> "$GITHUB_OUTPUT"
+      - id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-shell-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      - if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: bun x playwright install --only-shell chromium
+      - run: bun tools/library-size/fill-library.ts
+      - run: bun run test:e2e
+        env:
+          E2E_PROJECT: chromium-dev
 
   # Vitest fails a part that takes over 90 s (`tools/vitest/suite-budget-reporter.ts`), as in ci.yml.
   # A draft leaves these out, because each push would take four more machines. "Ready for review" starts them.
