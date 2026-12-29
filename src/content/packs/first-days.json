@@ -846,7 +846,7 @@
       "tip": "Say it when somebody really helped you, such as a stranger who showed you the way. For something small, kɔ̀ɔp-kun is enough.",
       "lines": {
         "male": {
-          "thai": "ขอบคุณมากเลยครับ",
+          "thai": "ขอบคุณมากครับ",
           "particle": "kráp",
           "syllables": [
             {
@@ -865,29 +865,24 @@
               "joinsNext": false
             },
             {
-              "soundSpelling": "ləəi",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
               "soundSpelling": "kráp",
               "tone": "high",
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["thank you", "very much", "really"],
+          "wordMeanings": ["thank you", "very much"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/greetings/thank-you-so-much-male-edd0308a0512.mp3",
+            "url": "https://audio.streetthai.app/preview/transport/take-my-seat-reply-1-male-6cbd1124c7fa.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.16, 0.46, 0.74, 1.04, 1.26],
-              "ends": [0.44, 0.74, 1.04, 1.26, 1.56],
-              "length": 1.83
+              "starts": [0.22, 0.52, 0.82, 1.16],
+              "ends": [0.52, 0.78, 1.16, 1.5],
+              "length": 1.75
             }
           }
         },
         "female": {
-          "thai": "ขอบคุณมากเลยค่ะ",
+          "thai": "ขอบคุณมากค่ะ",
           "particle": "kâ",
           "syllables": [
             {
@@ -906,24 +901,19 @@
               "joinsNext": false
             },
             {
-              "soundSpelling": "ləəi",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
               "soundSpelling": "kâ",
               "tone": "falling",
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["thank you", "very much", "really"],
+          "wordMeanings": ["thank you", "very much"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/greetings/thank-you-so-much-female-40fa4e56cad0.mp3",
+            "url": "https://audio.streetthai.app/preview/transport/take-my-seat-reply-1-female-c6b05d08d693.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.12, 0.42, 0.76, 1.04, 1.28],
-              "ends": [0.42, 0.72, 1.02, 1.28, 1.6],
-              "length": 1.88
+              "starts": [0.14, 0.48, 0.8, 1.2],
+              "ends": [0.48, 0.8, 1.2, 1.54],
+              "length": 1.8
             }
           }
         }
@@ -959,12 +949,12 @@
               ],
               "wordMeanings": ["never mind"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/greetings/thank-you-so-much-reply-1-male-32aed362d9f1.mp3",
+                "url": "https://audio.streetthai.app/preview/greetings/sorry-reply-1-male-67e89d0554d0.mp3",
                 "source": "preview",
                 "timing": {
                   "starts": [0.32, 0.52, 0.76, 1.08],
-                  "ends": [0.52, 0.76, 1.06, 1.42],
-                  "length": 1.7
+                  "ends": [0.52, 0.74, 1.08, 1.42],
+                  "length": 1.65
                 }
               }
             },
@@ -995,10 +985,10 @@
               ],
               "wordMeanings": ["never mind"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/greetings/thank-you-so-much-reply-1-female-9364da20cd2f.mp3",
+                "url": "https://audio.streetthai.app/preview/greetings/sorry-reply-1-female-483a18814007.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.24, 0.44, 0.68, 1.08],
+                  "starts": [0.24, 0.44, 0.68, 1.06],
                   "ends": [0.44, 0.68, 1.06, 1.38],
                   "length": 1.65
                 }
