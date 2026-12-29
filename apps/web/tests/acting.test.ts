@@ -59,8 +59,10 @@ describe("the pictures of the hobbies", () => {
       const [own = ""] = after.split("[data-picture=");
       const acting = new Set([...own.matchAll(/\.(act-[\w-]+)\{/g)].map(([, part]) => part));
 
-      expect([...named.difference(acting)].filter((part) => !part?.endsWith("-tail"))).toEqual([]);
-      expect([...acting.difference(named)]).toEqual([]);
+      expect([...named].filter((part) => !acting.has(part) && !part?.endsWith("-tail"))).toEqual(
+        [],
+      );
+      expect([...acting].filter((part) => !named.has(part))).toEqual([]);
     },
   );
 });

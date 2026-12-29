@@ -13,7 +13,7 @@ export interface Pose {
 export type Ease = keyof typeof eases;
 
 /** A moment in milliseconds from the start of the voice, the pose at that moment, and how the part gets there. */
-export type Key = readonly [at: number, pose: Pose, ease?: Ease];
+export type Key = readonly [at: number, pose: Pose, ease?: Ease | undefined];
 
 /** What one part does. `0` is its place before the voice, `1` and `2` are the two steps of the picture. */
 export interface Act {
@@ -70,11 +70,7 @@ export function partClass(part: string): string {
 /** The same keys again and again, `every` milliseconds apart. */
 export function again(times: number, every: number, keys: readonly Key[], from = 0): Key[] {
   return Array.from({ length: times }, (_, turn) =>
-    keys.map(([at, pose, ease]): Key => [
-      from + turn * every + at,
-      pose,
-      ...(ease === undefined ? [] : ([ease] as const)),
-    ]),
+    keys.map(([at, pose, ease]): Key => [from + turn * every + at, pose, ease]),
   ).flat();
 }
 

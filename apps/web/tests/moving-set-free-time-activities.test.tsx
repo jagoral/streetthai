@@ -22,12 +22,15 @@ test("with less motion, at 360 px and with text twice as large, each hobby has a
   const app = await open({}, hobbiesId);
   for (const { meaning } of wordsIn(hobbiesId)) {
     await hear(app, meaning);
-    expect(step(), meaning).toBe("1");
-    expect(movements(), meaning).toEqual([]);
     const parts = [
       ...rowOf(meaning).querySelectorAll(`${picture}, .word-lanes-english, .open-word-thai`),
     ];
-    expect(parts, meaning).toHaveLength(3);
+    expect({ meaning, step: step(), movements: movements(), parts: parts.length }).toEqual({
+      meaning,
+      step: "1",
+      movements: [],
+      parts: 3,
+    });
     expectNoOverlap(parts);
   }
 });

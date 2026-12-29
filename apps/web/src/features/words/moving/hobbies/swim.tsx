@@ -1,4 +1,4 @@
-import { again, type Act, type Acts } from "./acting.ts";
+import { again, type Act, type Acts, type Key } from "./acting.ts";
 import { Part } from "./part.tsx";
 
 /** A penguin swims with a rubber ring. Then it dives out of the ring, and comes back up through it. */
@@ -163,6 +163,21 @@ const emptyRing: Act = {
   ],
 };
 
+const splashes: readonly Key[] = [
+  [100, {}],
+  [220, { o: 1, sx: 1, sy: 1, x: 12 }, "out"],
+  ...again(
+    3,
+    440,
+    [
+      [200, { sx: 0.7, sy: 0.55 }],
+      [440, { sx: 1.05, sy: 1.05 }],
+    ],
+    220,
+  ),
+  [1760, { sx: 0.9, sy: 0.8 }],
+];
+
 export const swimActs: Acts = {
   swimmer: {
     0: { x: 30, y: -40 },
@@ -276,20 +291,7 @@ export const swimActs: Acts = {
   waves: { 1: [[1760, { x: -36 }, "linear"]], 2: [[1800, { x: -72 }, "linear"]] },
   splash: {
     0: { o: 0, sx: 0.4, sy: 0.4, x: 4 },
-    1: [
-      [100, {}],
-      [220, { o: 1, sx: 1, sy: 1, x: 12 }, "out"],
-      ...again(
-        3,
-        440,
-        [
-          [200, { sx: 0.7, sy: 0.55 }],
-          [440, { sx: 1.05, sy: 1.05 }],
-        ],
-        220,
-      ),
-      [1760, { sx: 0.9, sy: 0.8 }],
-    ].map(([at, pose, ease]) => [
+    1: splashes.map(([at, pose, ease]) => [
       at,
       at > 220 ? { ...pose, x: 12 + ((at - 220) * 61) / 1540 } : pose,
       ease,

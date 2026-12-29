@@ -26,7 +26,7 @@ export interface Stance {
 /** The angle of the upper part, and the bend of the elbow or the knee. */
 export type Limb = readonly [upper: number, bend: number];
 
-export type StanceKey = readonly [at: number, stance: Stance, ease?: Ease];
+export type StanceKey = readonly [at: number, stance: Stance, ease?: Ease | undefined];
 
 export interface BodyProps {
   /** The first part of the names of its acts. */
