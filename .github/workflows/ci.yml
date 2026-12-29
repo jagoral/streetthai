@@ -43,6 +43,40 @@ jobs:
         run: bun x playwright install --only-shell chromium
       - run: bun run check:no-browser
       - run: bun run test:e2e
+        env:
+          E2E_PROJECT: chromium
+
+  # Its server compiles the whole app, which took a quarter of the time of the flows when they shared a machine.
+  hydration:
+    name: Hydration in the development build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - run: bun install --frozen-lockfile
+      - id: playwright
+        run: echo "version=$(bun x playwright --version | cut -d' ' -f2)" >> "$GITHUB_OUTPUT"
+      - id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-shell-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      - if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: bun x playwright install --only-shell chromium
+      - run: bun run test:e2e
+        env:
+          E2E_PROJECT: chromium-dev
 
   browser:
     name: Browser tests, part ${{ matrix.part }} of 5
@@ -85,9 +119,9 @@ jobs:
   # GitHub requires it for a merge, so only a PR needs it.
   check:
     name: bun run check
-    needs: [static, browser]
+    needs: [static, hydration, browser]
     if: ${{ !cancelled() && github.event_name == 'pull_request' }}
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - run: test '${{ needs.static.result }} ${{ needs.browser.result }}' = 'success success'
+      - run: test '${{ needs.static.result }} ${{ needs.hydration.result }} ${{ needs.browser.result }}' = 'success success success'
