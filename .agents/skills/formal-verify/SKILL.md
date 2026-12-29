@@ -27,5 +27,5 @@ Every formal check in this repo must satisfy all five rules:
 ## When modifying covered code
 
 1. Check the verification spec's coverage list and sync commit.
-2. Run `bun run verify:<area>` before and after your change. Check `ps` first: only one TLC job runs on this Mac at a time, across all threads.
+2. Run `bun run verify:<area>` before and after your change.
 3. If a check fails, distinguish a real product bug from an intended design change. Update the model only when the product contract intentionally changed, re-prove it catches a broken mutation, and advance the sync commit only after verifying correspondence.

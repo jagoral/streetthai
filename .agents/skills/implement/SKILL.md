@@ -26,7 +26,7 @@ On `main`, or on a detached checkout of it, first create a branch from a fresh `
 
 Use [tdd](../tdd/SKILL.md) for behaviour, [codebase-design](../codebase-design/SKILL.md) for a new or changed public interface, and [formal-verify](../formal-verify/SKILL.md) for a kill-condition row of `AGENTS.md`. Settle any other hard decision, as [handoff](../handoff/SKILL.md) defines it, with the expert-loop skill. A problem you meet on the way goes where "Where a finding goes" in handoff says.
 
-Typecheck and run the tests of the files you touch as you go. The full suites and builds run in CI, because several threads share this Mac. At most two browsers and one TLC job may run across all threads, so look with `ps` before you start one. Run every example of the spec that can be run, literally.
+Typecheck and run the tests of the files you touch as you go. The full suites and builds run in CI, because several threads share this Mac. Run every example of the spec that can be run, literally.
 
 ## Screens
 
