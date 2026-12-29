@@ -173,7 +173,7 @@ jobs:
       - run: bun run verify:sync
 
   verify-two-devices:
-    name: bun run verify:two-devices (${{ matrix.browser }})
+    name: bun run verify:two-devices (${{ matrix.browser }}${{ matrix.part }})
     runs-on: ubuntu-latest
     timeout-minutes: 8
     strategy:
@@ -183,7 +183,11 @@ jobs:
           - browser: chromium
             projects: --project=api --project=chromium
           - browser: webkit
-            projects: --project=webkit
+            part: ", part 1 of 2"
+            projects: --project=webkit --shard=1/2
+          - browser: webkit
+            part: ", part 2 of 2"
+            projects: --project=webkit --shard=2/2
     services:
       postgres:
         image: postgres:18
