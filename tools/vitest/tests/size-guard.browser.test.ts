@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
-import { changeOpenSize } from "../size-guard.ts";
 
 beforeEach(() => page.viewport(390, 844));
 
@@ -22,10 +21,10 @@ test("an open page refuses another size before anything changes", async () => {
 
 test("a test about the change itself has two changes, so no loop over sizes fits", async () => {
   show();
-  await changeOpenSize(844, 390);
-  await changeOpenSize(844, 390);
-  await changeOpenSize(390, 844);
-  await expect(changeOpenSize(320, 640)).rejects.toThrow("2 times at most");
+  await page.changeOpenSize(844, 390);
+  await page.changeOpenSize(844, 390);
+  await page.changeOpenSize(390, 844);
+  await expect(page.changeOpenSize(320, 640)).rejects.toThrow("2 times at most");
   expect([window.innerWidth, window.innerHeight]).toEqual([390, 844]);
 });
 

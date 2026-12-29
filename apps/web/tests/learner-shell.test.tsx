@@ -4,7 +4,7 @@ import { cdp, page } from "vitest/browser";
 import { AppFrame, AppShell, LearnerShell } from "../src/components/app-shell.tsx";
 import globalCss from "../src/styles.css?inline";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
-import { loadFonts, rgb } from "./screen-checks.ts";
+import { changeSize, loadFonts, rgb } from "./screen-checks.ts";
 import { holdAnimations } from "./stepped-motion.ts";
 
 const tabs = [
@@ -105,7 +105,7 @@ test("a tap on a tab starts its icon at once, while the lens lifts and travels t
   expect(new Set(played)).toEqual(new Set(["act-turn"]));
   await expectLensOver(nav.getByRole("link", { name: "Settings" }).element());
 
-  await page.viewport(1280, 800);
+  await changeSize(1280, 800);
   await expect.element(nav).toBeVisible();
   expect(playingIcons(nav.element())).toEqual([]);
 });
@@ -123,10 +123,10 @@ test("hiding a nav mid-animation never replays its icon when it shows again", as
   await nav.getByRole("link", { name: "Settings" }).click();
   await started;
 
-  await page.viewport(1280, 800);
+  await changeSize(1280, 800);
   await expect.poll(() => lens.getAttribute("data-tab-lens")).toBe("resting");
   await expect.poll(actingIcon, { message: "hiding the bar ends the act" }).toBeNull();
-  await page.viewport(414, 896);
+  await changeSize(414, 896);
 
   await expect.element(nav).toBeVisible();
   expect(playingIcons(lens)).toEqual([]);

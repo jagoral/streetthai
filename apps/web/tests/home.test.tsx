@@ -67,24 +67,27 @@ test("the title of the Scene cannot break inside a name with a hyphen, which Saf
   expect(steps()).toEqual(["now: Learn “At the 7-\u2060Eleven”5 phrasesFirst days"]);
 });
 
-test("one line says what the drawing is, also on later days, and not on a low screen", async () => {
+const aboutDrawing = page.getByText(
+  "Each line is one phrase. Its shape shows how your voice moves in the first sound.",
+);
+
+test("one line says what the drawing is, also on later days", async () => {
   mountHome();
-  const line = page.getByText(
-    "Each line is one phrase. Its shape shows how your voice moves in the first sound.",
-  );
-  await expect.element(line).toBeVisible();
-  for (const [width, height] of [
-    [360, 568],
-    [800, 360],
-  ] as const) {
-    await page.viewport(width, height);
-    await expect.element(line, { message: "Start needs the room" }).not.toBeVisible();
-  }
+  await expect.element(aboutDrawing).toBeVisible();
   for (const routes of mounted.splice(0)) routes.unmount();
-  await page.viewport(414, 896);
   mountHome({ opened: ["not-spicy"] });
   await expect.element(page.getByRole("link", { name: /^Continue: / })).toBeVisible();
-  await expect.element(line).toBeVisible();
+  await expect.element(aboutDrawing).toBeVisible();
+});
+
+test.each([
+  [360, 568],
+  [800, 360],
+])("on a low screen of %i x %i that line leaves the room for Start", async (width, height) => {
+  await page.viewport(width, height);
+  mountHome();
+  await expect.element(aboutDrawing).toBeInTheDocument();
+  await expect.element(aboutDrawing).not.toBeVisible();
 });
 
 test("the phrases done in the Scene have their colour, and the ball waits at the next one", async () => {

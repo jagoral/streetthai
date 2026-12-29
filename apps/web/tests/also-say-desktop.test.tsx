@@ -242,13 +242,18 @@ test.each([
   expect(wordsBox().top).toBe(top);
 });
 
-test("under the title it starts on its edge, and in a low window it stands beside it", async () => {
+test("under the title it starts on its edge", async () => {
   await mountApp("/phrases/how-much", withPass);
   await expect.element(open).toBeVisible();
   expect(labelBox().left).toBeCloseTo(titleBox().left, 0);
   expect(boxOf(open.element()).top).toBeGreaterThanOrEqual(titleBox().bottom - 2);
   expect(Math.abs(boxOf(open.element()).height - 40)).toBeLessThanOrEqual(1);
+});
+
+test("in a low window it stands beside the title", async () => {
   await page.viewport(1280, 720);
+  await mountApp("/phrases/how-much", withPass);
+  await expect.element(open).toBeVisible();
   await expect.poll(() => labelBox().left > titleBox().right).toBe(true);
   expect(labelBox().top).toBeLessThan(titleBox().bottom);
 });

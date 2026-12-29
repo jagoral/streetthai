@@ -22,6 +22,7 @@ import {
   wordsIn,
   yourTurn,
 } from "./moving-pictures-harness.tsx";
+import { changeSize } from "./screen-checks.ts";
 import { holdAnimations } from "./stepped-motion.ts";
 
 useMovingPictures("moving-pictures-stage-test");
@@ -63,7 +64,7 @@ test("the word follows the width of a phone that is turned during the Learner's 
   app.audio.finish();
   await expect.element(yourTurn()).toBeVisible();
   expect(sizeOfWord()).toBe("phrase");
-  await page.viewport(320, 640);
+  await changeSize(320, 640);
   await expect.poll(sizeOfWord).toBe("long");
   const popup = stage().element();
   expect(popup.scrollWidth).toBeLessThanOrEqual(popup.clientWidth);

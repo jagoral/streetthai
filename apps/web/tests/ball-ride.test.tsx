@@ -9,7 +9,7 @@ import { useBallRide } from "../src/ride/use-ball-ride.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { cardWithClip } from "./phrase-content.ts";
-import { choosePoliteWord, rgb } from "./screen-checks.ts";
+import { changeSize, choosePoliteWord, rgb } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
 import {
   firstSound,
@@ -276,7 +276,7 @@ test("the ball stays on its stroke when the page scrolls or the phrase steps dow
   playTo({ audio, motion, line, position: 1.5 });
   const wide = slot("tone-syllables").dataset["size"];
 
-  await page.viewport(360, 500);
+  await changeSize(360, 500);
   await expect.poll(() => slot("tone-syllables").dataset["size"]).not.toBe(wide);
   window.scrollBy(0, 40);
   playTo({ audio, motion, line, position: 1.55 });

@@ -157,17 +157,19 @@ test("a shortcut that the stage leaves alone is silent", async () => {
   expect(done, "the sound comes before the action").toEqual([["key"]]);
 });
 
-test("nothing sounds or loads below 1024px or when the setting is off, and turning it on thumps once", async () => {
-  const { sounds, setting } = watch();
-  mountScreen(() => (
-    <button type="button" data-option="">
-      One
-    </button>
-  ));
-  const one = page.getByRole("button", { name: "One" });
+test("nothing sounds or loads below 1024px", async () => {
   await page.viewport(1023, 800);
-  await one.click();
+  const { sounds } = watch();
+  mountOption();
+  await page.getByRole("button", { name: "One" }).click();
+  expect(sounds).toMatchObject({ heard: [], prepared: 0 });
+});
+
+test("nothing sounds or loads when the setting is off, and turning it on thumps once", async () => {
   await page.viewport(1024, 800);
+  const { sounds, setting } = watch();
+  mountOption();
+  const one = page.getByRole("button", { name: "One" });
   setting.set(false);
   await one.click();
   expect(sounds).toMatchObject({ heard: [], prepared: 0 });
@@ -444,6 +446,14 @@ function watch() {
   const { audio, clickSounds } = putThaiFirst(new FakeAudioPlayer(), heard);
   cleanups.push(watchPresses(window, { sounds: clickSounds, setting }));
   return { sounds: heard, setting, audio };
+}
+
+function mountOption(): void {
+  mountScreen(() => (
+    <button type="button" data-option="">
+      One
+    </button>
+  ));
 }
 
 function Voices() {

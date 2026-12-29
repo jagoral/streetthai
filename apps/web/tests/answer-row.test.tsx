@@ -15,7 +15,6 @@ import { daysAfter, learner } from "./billing-harness.ts";
 import { jobCatalog } from "./conversation-library.ts";
 import {
   boxOf,
-  changeSize,
   expectNoHorizontalOverflow,
   expectNoOverlap,
   pressButton,
@@ -37,18 +36,23 @@ test("a phone with room shows at once how the answer sounds", async () => {
   await expect.poll(shownInRow).toBe(`You can say ${sound} My name's Sam, for example`);
 });
 
+const offered = ["bottle-of-water", /Would you like ice with that\?/] as const;
+const askedBack = [
+  offered,
+  ["nice-to-meet-you", /What do you do\?/],
+  ["live-here", /Where are you from\?/],
+  ["im-good", /Have you eaten yet\?/],
+] as const;
+
 test.each([
-  [
-    "krap",
-    [
-      ["bottle-of-water", /Would you like ice with that\?/],
-      ["nice-to-meet-you", /What do you do\?/],
-      ["live-here", /Where are you from\?/],
-      ["im-good", /Have you eaten yet\?/],
-    ],
-  ],
-  ["ka", [["bottle-of-water", /Would you like ice with that\?/]]],
-] as const)("on a phone no answer ever leaves %s alone", async (politeWord, asked) => {
+  ["krap", 320, askedBack],
+  ["krap", 360, askedBack],
+  ["krap", 390, askedBack],
+  ["ka", 320, [offered]],
+  ["ka", 360, [offered]],
+  ["ka", 390, [offered]],
+] as const)("no answer ever leaves %s alone at %i px", async (politeWord, width, asked) => {
+  await page.viewport(width, 844);
   const app = await mountApp(`/phrases/${asked[0][0]}`, {
     content: createContentCatalog("internal", committedLibrary),
     local: new Map([[politeWordKey, politeWord]]),
@@ -59,13 +63,9 @@ test.each([
     await app.router.navigate({ to: "/phrases/$id", params: { id } });
     await pressButton(page.getByRole("button", { name: reply }));
     await expect.poll(() => answerWords().length).toBeGreaterThan(0);
-    for (const width of [320, 360, 390]) {
-      await page.viewport(width, 844);
-      expect(answerWords().length).toBeGreaterThan(0);
-      for (const words of answerWords()) {
-        const [before, last] = words.slice(-2).map(boxOf);
-        expect(last?.top, `${id} at ${width} px`).toBe(before?.top);
-      }
+    for (const words of answerWords()) {
+      const [before, last] = words.slice(-2).map(boxOf);
+      expect(last?.top, `${id}`).toBe(before?.top);
     }
     expect(app.address()).toBe(`/phrases/${id}`);
   }
@@ -90,50 +90,36 @@ test("a question has what the Learner can say under its Thai, and a tap plays it
 });
 
 test.each([
-  {
-    device: "a phone",
-    sizes: [
-      [360, 640],
-      [390, 844],
-    ],
-  },
-  {
-    device: "a desktop",
-    sizes: [
-      [1024, 640],
-      [1280, 660],
-      [1280, 800],
-    ],
-  },
-] as const)(
-  "on $device of each size an offer can be taken or turned down, and each answer plays",
-  async ({ sizes }) => {
-    const [[firstWidth, firstHeight]] = sizes;
-    await page.viewport(firstWidth, firstHeight);
+  ["a phone", 360, 640],
+  ["a phone", 390, 844],
+  ["a desktop", 1024, 640],
+  ["a desktop", 1280, 660],
+  ["a desktop", 1280, 800],
+])(
+  "on %s of %i x %i an offer can be taken or turned down, and each answer plays",
+  async (_, width, height) => {
+    await page.viewport(width, height);
     const library = createContentCatalog("user-testing", committedLibrary);
     const app = await mountApp("/phrases/bottle-of-water", { content: library });
     const asked = page.getByRole("button", { name: /Would you like ice with that\?/ });
     const yes = page.getByRole("button", { name: /^You can say: Yes, please\./ });
     const no = page.getByRole("button", { name: /^You can say: No, thank you\./ });
-    for (const [index, [width, height]] of sizes.entries()) {
-      if (index > 0) await leave(asked);
-      await changeSize(width, height);
-      await pressButton(asked);
-      for (const [answer, id] of [
-        [yes, "yes-please"],
-        [no, "no-thank-you"],
-      ] as const) {
-        await expect.element(answer).toBeInViewport({ ratio: 1 });
-        expect(answer.element().getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
-        const played = app.audio.started.length;
-        await (index === 0 ? answer.click() : pressButton(answer));
-        const card = await library.getPhrase(id);
-        await expect.poll(() => app.audio.started.length).toBe(played + 1);
-        expect(app.audio.started.at(-1)).toBe(card?.lines.male.clip?.url);
-      }
-      expectNoOverlap([yes.element(), no.element()]);
-      expect(app.address()).toBe("/phrases/bottle-of-water");
+    await pressButton(asked);
+    for (const [answer, id] of [
+      [yes, "yes-please"],
+      [no, "no-thank-you"],
+    ] as const) {
+      await expect.element(answer).toBeInViewport({ ratio: 1 });
+      expect(answer.element().getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
+      const played = app.audio.started.length;
+      await answer.click();
+      const card = await library.getPhrase(id);
+      await expect.poll(() => app.audio.started.length).toBe(played + 1);
+      expect(app.audio.started.at(-1)).toBe(card?.lines.male.clip?.url);
     }
+    expectNoOverlap([yes.element(), no.element()]);
+    expect(app.address()).toBe("/phrases/bottle-of-water");
+    await leave(asked);
   },
 );
 
@@ -196,21 +182,21 @@ test("a job without its recording gives way to the example", async () => {
   await expect.element(row).toHaveAccessibleName("You can say: I work online, for example. Play");
 });
 
-test("in every window of a desktop a reply that asks has the answer under it, and nothing moves", async () => {
-  await page.viewport(1024, 640);
-  const app = await mountApp("/phrases/whats-your-name", { content });
-  const play = page.getByRole("button", { name: /^Play: / });
-  const asked = page.getByRole("button", { name: /And you\?/ });
-  const card = await content.getPhrase("my-name-sam");
-  const firstSound = card?.lines.male.syllables[0]?.soundSpelling ?? "no sound";
-  for (const [width, height, strokes] of [
-    [1024, 640, 0],
-    [1024, 800, 0],
-    [1280, 660, 0],
-    [1280, 800, 3],
-    [1920, 1080, 3],
-  ] as const) {
-    await changeSize(width, height);
+test.each([
+  [1024, 640, 0],
+  [1024, 800, 0],
+  [1280, 660, 0],
+  [1280, 800, 3],
+  [1920, 1080, 3],
+])(
+  "on a desktop of %i x %i a reply that asks has the answer under it with %i strokes, and nothing moves",
+  async (width, height, strokes) => {
+    await page.viewport(width, height);
+    const app = await mountApp("/phrases/whats-your-name", { content });
+    const play = page.getByRole("button", { name: /^Play: / });
+    const asked = page.getByRole("button", { name: /And you\?/ });
+    const card = await content.getPhrase("my-name-sam");
+    const firstSound = card?.lines.male.syllables[0]?.soundSpelling ?? "no sound";
     await expect.element(play).toBeVisible();
     await expect.element(row).not.toBeInTheDocument();
     await pressButton(asked);
@@ -219,10 +205,7 @@ test("in every window of a desktop a reply that asks has the answer under it, an
     const parts = [...document.querySelectorAll('[data-slot="stage-words"], [data-trade="card"]')];
     expectNoOverlap([row.element(), ...parts]);
     expectNoHorizontalOverflow(row.element());
-    expect(
-      row.element().querySelectorAll('[data-slot="tone-stroke"]'),
-      `${width} x ${height}`,
-    ).toHaveLength(strokes);
+    expect(row.element().querySelectorAll('[data-slot="tone-stroke"]')).toHaveLength(strokes);
     expect(row.element().getBoundingClientRect().height).toBeLessThan(strokes === 0 ? 50 : 72);
     const played = app.audio.started.length;
     await pressButton(row);
@@ -231,9 +214,8 @@ test("in every window of a desktop a reply that asks has the answer under it, an
     await expect.element(row).toHaveAccessibleName(/ Stop$/);
     await expect.element(page.getByRole("heading", { name: /And you\?/ })).toBeVisible();
     await leave(asked);
-    app.audio.finish();
-  }
-});
+  },
+);
 
 test("on a desktop the row goes with its question, and the focus on it goes to Play", async () => {
   await page.viewport(1280, 800);

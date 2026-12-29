@@ -16,18 +16,18 @@ afterEach(resetText);
 
 test("larger text on a phone never makes the Thai words of an order smaller, and cuts nothing", async () => {
   const orders = await ordersOfEveryDish();
-  const { close } = await mountApp("/food/khao-pad", { content: todaysCatalog });
-  await expect.element(page.getByRole("heading", { name: "Khao pad", level: 1 })).toBeVisible();
   const sizes: OrderSpace[] = [];
   for (const width of [320, 360, 390]) {
     await page.viewport(width, 740);
+    const { close } = await mountApp("/food/khao-pad", { content: todaysCatalog });
+    await expect.element(page.getByRole("heading", { name: "Khao pad", level: 1 })).toBeVisible();
     for (const scale of [1, 1.15, 1.3]) {
       growText(scale);
       const line = document.querySelector('.order-slip [data-slot="order-line"]');
       sizes.push({ phone: width, scale, width: line?.clientWidth ?? 0 });
     }
+    await close();
   }
-  await close();
 
   const usual = new Map<string, number>();
   const wrong: string[] = [];

@@ -2,7 +2,7 @@ import { politeWords, type Voice } from "@streetthai/content";
 import { expect } from "vitest";
 import type { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { page, type Locator, userEvent } from "vitest/browser";
-import { changeOpenSize } from "../../../tools/vitest/size-guard.ts";
+import type { ChangeSize } from "../../../tools/vitest/size-guard.ts";
 
 /** The size of the page in a test, in px. */
 export type PageSize = readonly [width: number, height: number];
@@ -105,10 +105,10 @@ export async function framesPassed(): Promise<void> {
  * for each. The app hears of the change with the next frame, so a test that measures at once would still see the parts
  * that the app itself lays out for the old size.
  */
-export async function changeSize(width: number, height: number): Promise<void> {
-  await changeOpenSize(width, height);
+export const changeSize: ChangeSize = async (width, height) => {
+  await page.changeOpenSize(width, height);
   await framesPassed();
-}
+};
 
 /**
  * Loads every font of the page. A browser asks for a font only when text needs it, so
