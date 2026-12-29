@@ -35477,6 +35477,50 @@
         }
       ],
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "0a1221e897caf0810958ef8c47408764871c98ce7e33df61cd8269d622291c9d",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ขอบคุณมากครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ยินดีครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่เป็นไรครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-29"
+    },
+    {
+      "textHash": "0a1221e897caf0810958ef8c47408764871c98ce7e33df61cd8269d622291c9d",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Thank you very much. Completely natural everyday spoken Thai; both polite endings are correct.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "It's nothing / No problem / You're welcome. Completely natural everyday spoken Thai; both polite endings are correct.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "If there's anything (you need or want to ask), you can tell me anytime. Very natural, warm everyday spoken Thai; the woman's ending คะ after นะ is correct.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-29"
     }
   ],
   "that-hurts": [
