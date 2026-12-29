@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { startAndSkip } from "./first-phrase.ts";
+import { landingTitle, startAndSkip } from "./first-phrase.ts";
 import { expect, test } from "./network-guard.ts";
 
 test.use({ viewport: { width: 390, height: 844 }, serviceWorkers: "block", isNew: true });
@@ -18,7 +18,7 @@ test("a second area starts at the landing page, and the first one keeps its poli
 
   await openArea(page, "area-second:", "/");
   await expect(page).toHaveURL("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Speak everyday Thai");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(landingTitle);
   await expect(page.getByRole("navigation", { name: "Main" })).toHaveCount(0);
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
   await startAndSkip(page, "Men");

@@ -7,6 +7,7 @@ import {
   type Response,
   type Route,
 } from "@playwright/test";
+import { landingTitle } from "../first-phrase.ts";
 import { guardNetwork, type NetworkGuard } from "../network-guard.ts";
 
 /** The widths of a phone and of a laptop, which show two different layouts. */
@@ -312,7 +313,7 @@ export class Device {
 
   /** The landing page of somebody who has learned nothing here. */
   async expectEmptyStart(): Promise<void> {
-    await expect(this.page.getByRole("heading", { name: "Speak everyday Thai" })).toBeVisible();
+    await expect(this.page.getByRole("heading", { name: landingTitle })).toBeVisible();
     await expect(this.page.locator("html")).toHaveAttribute("data-hydrated", "true");
   }
 

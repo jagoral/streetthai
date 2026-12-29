@@ -1,6 +1,6 @@
 import { collectConsoleProblems } from "./console-problems.ts";
 import { signInWithPass } from "./fake-pass.ts";
-import { firstPhraseTitle } from "./first-phrase.ts";
+import { firstPhraseTitle, landingTitle } from "./first-phrase.ts";
 import { expect, guardNetwork, test } from "./network-guard.ts";
 
 test.use({ isNew: true });
@@ -43,7 +43,7 @@ test("the index route hydrates in the stored theme, for a guest and signed in, w
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
   await expect(page.locator("html")).toHaveClass("dark");
-  await expect(page.getByRole("heading", { level: 1, name: "Speak everyday Thai" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: landingTitle })).toBeVisible();
   await page.waitForLoadState("networkidle");
   expect(consoleProblems).toEqual([]);
 

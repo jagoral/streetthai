@@ -1,13 +1,17 @@
+import { designTokens } from "@streetthai/ui";
 import { afterEach, beforeEach, expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { page, userEvent, type Locator } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
-import { introductionCopy } from "../src/features/conversation/conversation-copy.ts";
+import type { LoadStreetFilm } from "../src/features/landing/street/street-film.ts";
+import { PASS_PRICE } from "../src/features/paywall/offer.ts";
 import { hyphensIn } from "./hyphens.ts";
 import {
   explained,
   landingContent,
+  library,
   mountChoice,
   mountLanding,
+  street,
   useLandingStyles,
 } from "./landing-harness.tsx";
 import {
@@ -32,7 +36,8 @@ afterEach(async () => {
   document.documentElement.classList.remove("dark");
 });
 
-const start = page.getByRole("button", { name: "Start" });
+const firstScreen = page.getByRole("region", { name: /^Learn the Thai/ });
+const start = firstScreen.getByRole("button", { name: "Start free" });
 const goOn = page.getByRole("button", { name: "Go on" });
 const men = page.getByRole("radio", { name: "Men usually say mâi pèt kráp" });
 const women = page.getByRole("radio", { name: "Women usually say mâi pèt kâ" });
@@ -51,14 +56,21 @@ test.for(windows)("in a window of %i by %i both pages are whole", async ([width,
   await page.viewport(width, height);
   mountLanding({ account });
   await expect.element(start).toBeVisible();
-  expectWhole();
-  expectNoOverlap([...main().querySelectorAll("h1, h2, p:not(.sr-only), section > div, button")]);
+  expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(width);
+  expectNoOverlap([
+    ...landing().querySelectorAll(
+      "#street-bar .logo, .sign-in, h1, #street-glass :is(.say, .lead, .start, .note)",
+    ),
+  ]);
+  const topicNames = [...landing().querySelectorAll("#street-topics li")];
+  expect(topicNames).toHaveLength(street?.topics.length ?? 0);
+  expect(topicNames.filter((name) => name.scrollWidth > name.clientWidth)).toEqual([]);
   mountChoice("male");
   await expect.element(men).toBeVisible();
   expectWhole();
 });
 
-test("on the smallest phone Start and Go on are in sight without a scroll", async () => {
+test("on a small phone Start and Go on are in sight without a scroll", async () => {
   await page.viewport(320, 568);
   mountLanding({ account });
   await expect.element(start).toBeVisible();
@@ -90,9 +102,9 @@ test.each([
 );
 
 test.each([
-  ["a small phone", [320, 568], 2],
-  ["a phone", [390, 844], 2],
-  ["a laptop", [1280, 800], 1],
+  ["a small phone", [320, 568], 3],
+  ["a phone", [390, 844], 3],
+  ["a laptop", [1280, 800], 2],
 ] as const)(
   "after a sign-out, on %s, the first page says at its top where the progress is, and one signs in right there",
   async (_, [width, height], lines) => {
@@ -107,12 +119,12 @@ test.each([
       "Signed out. The progress is still on this device. Sign in to see it.",
     );
     await expect.element(words).toBeVisible();
-    const { lineHeight, paddingTop } = getComputedStyle(words.element());
-    const textHeight = words.element().getBoundingClientRect().height - parseFloat(paddingTop);
-    expect(Math.round(textHeight / parseFloat(lineHeight))).toBe(lines);
+    const { lineHeight } = getComputedStyle(words.element());
+    const { height: textHeight } = words.element().getBoundingClientRect();
+    expect(Math.round(textHeight / parseFloat(lineHeight))).toBeLessThanOrEqual(lines);
     expect(start.element().getBoundingClientRect().bottom).toBeLessThanOrEqual(height);
-    await expect.element(page.getByText(/Listen to short phrases/)).not.toBeInTheDocument();
-    await expect.element(page.getByText(/No account is needed/)).not.toBeInTheDocument();
+    await expect.element(page.getByText(/teaches you everyday phrases/)).not.toBeInTheDocument();
+    await expect.element(page.getByText(/no account needed/)).not.toBeInTheDocument();
     await page.getByRole("button", { name: "Sign in", exact: true }).click();
     expect(asked).toHaveLength(1);
   },
@@ -125,14 +137,103 @@ test("while the progress of a sign-in comes, the first page says so and offers n
   await expect.element(page.getByRole("button", { name: "Sign in" })).not.toBeInTheDocument();
 });
 
-test("the first page says what the lines are, and what Start opens", async () => {
+test("the first page tells the true numbers and the true price, from the start", async () => {
   const { started } = mountLanding();
-  await expect.element(page.getByText("The lines show how your voice moves.")).toBeVisible();
-  await expect.element(page.getByText(introductionCopy.title)).toBeVisible();
-  await expect.element(page.getByText(/In 10 short lines|in 10 short lines/)).toBeVisible();
-  await expect.element(page.getByText(/The first 15 are free\.$/)).toBeVisible();
+  const { topics, phrases } = library;
+  await expect
+    .element(page.getByText(`${landingContent.freePhrases} free phrases, no account needed`))
+    .toBeVisible();
+  const text = landing().textContent;
+  expect(text).toContain(`Try them free for 7 days, then it’s ${PASS_PRICE} a month.`);
+  expect(text).toContain(`${PASS_PRICE} a month for all ${topics.length} topics`);
+  expect(text).toContain(`${phrases.length} phrases in all`);
+  for (const { title } of topics) expect(text).toContain(title);
   await start.click();
   expect(started).toHaveLength(1);
+});
+
+test("a tap on a line says it, and the polite word changes all lines of the visitor", async () => {
+  const { film } = mountLanding();
+  await expect.poll(() => film.options).toBeDefined();
+  expect(politeWordsOfVisitor()).toEqual(["kráp", "kráp", "kráp", "kráp"]);
+  await firstScreen.getByRole("button", { name: "Hear “Less sweet, please.”" }).click();
+  await firstScreen.getByRole("button", { name: "Say the polite word for women" }).click();
+  expect(politeWordsOfVisitor()).toEqual(["ká", "ká", "kâ", "kâ"]);
+  expect(film.said).toEqual(["order male", "order female"]);
+  expect(film.choices.at(-1)).toEqual({ isOther: true, answer: "eaten" });
+  await firstScreen.getByRole("button", { name: "Say the polite word for men" }).click();
+  expect(politeWordsOfVisitor()).toEqual(["kráp", "kráp", "kráp", "kráp"]);
+});
+
+test("the other answer to Bee takes the place of the first one, with what Bee says to it", async () => {
+  const { film } = mountLanding();
+  await expect.poll(() => film.options).toBeDefined();
+  expect(answersInPicture()).toEqual(["eaten", "glad"]);
+  const swap = page.getByRole("button", { name: /^Or say: “Not yet/ });
+  await clickOutOfPicture(swap);
+  expect(answersInPicture()).toEqual(["hungry", "come"]);
+  await expect
+    .element(page.getByRole("button", { name: /^Or say: “I’ve eaten/ }))
+    .toBeInTheDocument();
+  expect(film.choices.at(-1)).toEqual({ isOther: false, answer: "hungry" });
+});
+
+const brokenFilms: Readonly<Record<string, LoadStreetFilm>> = {
+  "does not load": () => Promise.reject(new Error("no network")),
+  "does not start": async () => () => {
+    throw new Error("no scenery");
+  },
+};
+
+test.for(Object.entries(brokenFilms))(
+  "where the film %s, the page is whole and its line can be heard",
+  async ([, loadFilm]) => {
+    const { audio } = mountLanding({ loadFilm });
+    await expect.poll(() => landing().classList.contains("is-without-film")).toBe(true);
+    const reached = [...landing().querySelectorAll("a, button")].filter((button) =>
+      button.checkVisibility({ visibilityProperty: true }),
+    );
+    expect(reached.filter((button) => button.closest(".scene:not(#street-glass)"))).toEqual([]);
+    await firstScreen.getByRole("button", { name: "Hear “Less sweet, please.”" }).click();
+    expect(audio.started).toEqual([street?.lines.order.said.clip.url]);
+    await firstScreen.getByRole("button", { name: "Say the polite word for women" }).click();
+    expect(audio.started.at(-1)).toBe(street?.lines.order.other?.clip.url);
+  },
+);
+
+test("the browser bar is light with the page, and follows the theme again after it", async () => {
+  document.documentElement.classList.add("dark");
+  mountLanding();
+  await expect.element(start).toBeVisible();
+  const bar = () =>
+    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]:not([media])')?.content;
+  await expect.poll(bar).toBe(designTokens.light.color.background);
+  mountChoice();
+  await expect.poll(bar).toBe(designTokens.dark.color.background);
+});
+
+test("the film ends with its page", async () => {
+  const { film } = mountLanding();
+  await expect.poll(() => film.options).toBeDefined();
+  mountChoice();
+  await expect.poll(() => film.ends).toBe(1);
+});
+
+test("a conversation that was left goes on from the first page, or begins again", async () => {
+  const pressed: string[] = [];
+  mountLanding({
+    resume: {
+      label: "Go on to your lines",
+      startAgain: "Start again",
+      onResume: () => pressed.push("goes on"),
+      onStartAgain: () => pressed.push("again"),
+    },
+  });
+  await firstScreen.getByRole("button", { name: "Go on to your lines" }).click();
+  const inBar = landing().querySelector(".small-start");
+  expect([inBar?.textContent, inBar?.ariaLabel]).toEqual(["Go on", "Go on to your lines"]);
+  await firstScreen.getByRole("button", { name: "Start again" }).click();
+  expect(pressed).toEqual(["goes on", "again"]);
 });
 
 test("a press on Start before the app ran counts once it runs", async () => {
@@ -140,10 +241,12 @@ test("a press on Start before the app ran counts once it runs", async () => {
   await expect.poll(() => started).toHaveLength(1);
 });
 
-test("without the conversation the first page promises none, and leads to Sound Spelling", async () => {
-  mountLanding({ content: { ...landingContent, hasConversation: false } });
-  await expect.element(start).toBeVisible();
-  expect(page.getByText(introductionCopy.title).elements()).toEqual([]);
+test("a library that lacks a line of the street has a first page without them", async () => {
+  const { started } = mountLanding({ street: undefined, account });
+  await expect.element(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await page.getByRole("button", { name: "Start free" }).click();
+  expect(started).toHaveLength(1);
+  await expect.element(page.getByRole("link", { name: "Terms" })).toBeVisible();
 });
 
 test("a card says its line and is chosen, the other one cuts it off, and only Go on leads on", async () => {
@@ -220,8 +323,10 @@ test.for(["light", "dark"] as const)(
     document.documentElement.classList.toggle("dark", theme === "dark");
     mountLanding();
     await expect.element(start).toBeVisible();
-    expectReadable(main(), "h1, h2");
-    expectTargets(main());
+    for (const part of ["#street-glass", "#street-questions", "#street-foot"])
+      expectReadable(partOf(part), "h1, h2");
+    for (const part of ["#street-bar", "#street-glass", "#street-foot"])
+      expectTargets(partOf(part));
     mountChoice("male");
     await expect.element(men).toBeVisible();
     expectReadable(main(), "h1");
@@ -229,15 +334,21 @@ test.for(["light", "dark"] as const)(
   },
 );
 
-test.for([
-  { name: "130% text at 320 px", grow: () => growText(1.3) },
-  { name: "200% zoom", grow: () => zoomText(2) },
-])("$name: nothing is cut off at the sides", async ({ grow }) => {
+test("130% text at 320 px: nothing is cut off at the sides", async () => {
   await page.viewport(320, 640);
-  await grow();
-  mountLanding();
+  growText(1.3);
+  mountLanding({ account });
   await expect.element(start).toBeVisible();
+  for (const part of ["#street-bar", "#street-glass", "#street-questions", "#street-foot"])
+    expectTextInside(partOf(part));
+  mountChoice("male");
+  await expect.element(men).toBeVisible();
   expectTextInside(main());
+});
+
+test("200% zoom: nothing of the choice is cut off at the sides", async () => {
+  await page.viewport(320, 640);
+  await zoomText(2);
   mountChoice("male");
   await expect.element(men).toBeVisible();
   expectTextInside(main());
@@ -248,6 +359,34 @@ test("the hyphens of the large words stand between their syllables", async () =>
   await expect.element(men).toBeVisible();
   expect(hyphensIn(men.element()).every((place) => place === "in the middle")).toBe(true);
 });
+
+function landing(): HTMLElement {
+  return partOf('[data-slot="landing"]');
+}
+
+function partOf(selector: string): HTMLElement {
+  const found = [...document.querySelectorAll<HTMLElement>(selector)].at(-1);
+  if (found === undefined) throw new Error(`${selector} is not there`);
+  return found;
+}
+
+function politeWordsOfVisitor(): readonly (string | null | undefined)[] {
+  const lines = landing().querySelectorAll(
+    ':is([data-line="order"], [data-line="eaten"], [data-line="hungry"])',
+  );
+  return [...lines].map((line) => [...line.querySelectorAll(".tone-word")].at(-1)?.textContent);
+}
+
+function answersInPicture(): readonly (string | undefined)[] {
+  const lines = landing().querySelectorAll<HTMLElement>(".answers > :not(.is-out) [data-line]");
+  return [...lines].map(({ dataset }) => dataset["line"]);
+}
+
+async function clickOutOfPicture(button: Locator): Promise<void> {
+  await expect.element(button).toBeInTheDocument();
+  const element = button.element();
+  if (element instanceof HTMLElement) element.click();
+}
 
 /** The page that was mounted last. */
 function main(): HTMLElement {

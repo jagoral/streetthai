@@ -9,6 +9,7 @@
 @import "./features/topics/pictures/colours.css";
 @import "./features/food/pictures/colours.css";
 @import "./features/food/table.css";
+@import "./features/landing/street/street.css";
 
 /**
  * Letters that a name can have and no Sound Spelling. The ranges of these faces share no letter, so a page

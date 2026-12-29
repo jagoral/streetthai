@@ -8,6 +8,8 @@ A movement says which phrase was opened, where the voice is, or what a word mean
 
 Springs come from the hooks of `motion/react` and one-shot movements from CSS. The components of Motion are not used, which keeps the code of the first page small.
 
+The landing page is the exception, because it tells a story to somebody who has not opened the app yet. Its film moves with the scroll and has small springs of its own ([ADR-0002](0002-ui-stack.md)). Two things there move without a touch: the ice falls into the tea, and then the ball rides the first line once, in silence. With reduced motion neither happens.
+
 ## A drawing must be read without its word
 
 A **Moving Picture** teaches only when a newcomer names the word from the drawing alone, so each one is tested on people who see no other.

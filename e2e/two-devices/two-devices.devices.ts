@@ -1,6 +1,6 @@
 import { expect, test, type Browser } from "@playwright/test";
 import { fakeCheckout, issuedCode } from "../fake-checkout.ts";
-import { startAndSkip } from "../first-phrase.ts";
+import { landingTitle, startAndSkip } from "../first-phrase.ts";
 import { Device, isExchange } from "./device.ts";
 
 test.afterEach(() => Device.closeAll());
@@ -448,7 +448,7 @@ test("somebody who comes back and signs in while buying loads the page once, bef
   await page.goto("/settings/account");
   await page.getByRole("button", { name: "Sign out" }).click();
   await page.getByRole("button", { name: "Go on" }).click();
-  await expect(page.getByRole("heading", { name: "Speak everyday Thai" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: landingTitle })).toBeVisible();
 
   await page.goto("/plans");
   const buy = page.getByRole("button", { name: "Try free for 7 days" });

@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test";
 import { fakeCheckout, issuedCode } from "./fake-checkout.ts";
+import { landingTitle } from "./first-phrase.ts";
 import { expect, test } from "./network-guard.ts";
 
 test.use({ serviceWorkers: "block", viewport: { width: 390, height: 844 } });
@@ -33,7 +34,7 @@ test("a payment in one tab holds back a sign-out in another, and a lost tab lead
   await paying.close();
   await signOut.click();
   await other.getByRole("button", { name: "Go on" }).click();
-  await expect(other.getByRole("heading", { name: "Speak everyday Thai" })).toBeVisible();
+  await expect(other.getByRole("heading", { name: landingTitle })).toBeVisible();
   await other.evaluate(() => location.assign("/settings"));
   await other.getByRole("button", { name: /^Sign in/ }).click();
   await signIn(other);

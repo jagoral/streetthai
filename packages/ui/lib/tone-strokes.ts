@@ -26,6 +26,12 @@ export interface ToneStrokePoint {
   readonly y: number;
 }
 
+export type ToneStrokeCurve = readonly [
+  start: ToneStrokePoint,
+  bend: ToneStrokePoint,
+  end: ToneStrokePoint,
+];
+
 /**
  * The sizes a phrase is drawn at, largest first, in px. `word` and `wordLineHeight` set the Sound
  * Spelling, `high` is the height between the highest and the lowest tone, and `stroke` is the stroke
@@ -129,6 +135,19 @@ export function toneStrokeTop(tone: Tone): number {
   const turn = (start - control) / (start - 2 * control + end);
   const turnsUp = control < Math.min(start, end);
   return turnsUp ? toneStrokePoint(tone, turn).y : Math.min(start, end);
+}
+
+/**
+ * The three points that draw a tone's stroke as a quadratic curve: its start, the point it bends towards, and its end.
+ * Between the curves of two tones lie the curves of a voice that turns one into the other.
+ */
+export function toneStrokeCurve(tone: Tone): ToneStrokeCurve {
+  const { start, control, end } = strokes[tone];
+  return [
+    { x: 0, y: start },
+    { x: 0.5, y: control },
+    { x: 1, y: end },
+  ];
 }
 
 /** The `y` of the lowest point of a tone's stroke, where the voice is lowest. */

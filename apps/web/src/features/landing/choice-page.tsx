@@ -15,7 +15,7 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide, type BallRide } from "../../ride/use-ball-ride.ts";
 import { KeyHint } from "../../stage/stage-controls.tsx";
 import { keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
-import { actClassName, LandingBar, landingClassName } from "./landing-page.tsx";
+import { actClassName, LandingBar, landingClassName } from "./landing-frame.tsx";
 import { LandingBall, LandingWord } from "./landing-word.tsx";
 import { spelled, wordsOf } from "./line-words.ts";
 
@@ -96,7 +96,7 @@ export function ChoicePage({
 
   return (
     <main data-slot="landing" className={landingClassName}>
-      <LandingBar account={undefined} />
+      <LandingBar />
       <span className="flex-1" />
       <div className="flex shrink-0 flex-col lg:flex-row lg:items-center lg:justify-between lg:gap-16">
         <div className="lg:max-w-110">

@@ -21,7 +21,8 @@ test("every built page of a shared link says its title, text and picture once", 
 
 test("the landing page and Food show the words of their shared link", () => {
   const missing = links.slice(0, 2).flatMap(({ route, title, text }) => {
-    const [, body = ""] = built(join(route, "index.html")).split("</head>");
+    const [, page = ""] = built(join(route, "index.html")).split("</head>");
+    const body = page.replace(/<!--.*?-->|<[^>]*>/g, "");
     return [title, ...text.split(/(?<=\.) /)].filter((sentence) => !body.includes(sentence));
   });
   expect(missing).toEqual([]);

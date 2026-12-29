@@ -1,7 +1,6 @@
 import { describe, expect, test, onTestFinished } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { addressOf } from "../src/features/conversation/conversation-address.ts";
-import { introductionCopy } from "../src/features/conversation/conversation-copy.ts";
 import {
   conversationKey,
   placeKey,
@@ -160,7 +159,7 @@ function hideTabBar(): void {
 }
 
 describe("the ways in", () => {
-  const start = page.getByRole("button", { name: "Start", exact: true });
+  const start = page.getByRole("button", { name: "Start free", exact: true });
   const note = "You find the introduction under Phrases, in the Topic “Getting to know people”.";
 
   /** Somebody new who has chosen kráp, on the landing page. */
@@ -217,7 +216,6 @@ describe("the ways in", () => {
   test("Start opens the conversation, Back returns to the landing page, and Skip ends both", async () => {
     const { app, local } = await landed();
     expect(page.getByRole("link", { name: "How to read the sounds" }).elements()).toEqual([]);
-    await expect.element(page.getByText(introductionCopy.title)).toBeVisible();
     await start.click();
     await seen("Hello!");
     await expect.element(page.getByText("Introduction, 1 of 10")).toBeVisible();

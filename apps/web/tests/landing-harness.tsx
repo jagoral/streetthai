@@ -1,10 +1,22 @@
-import { phraseLineSchema, type TopicPhrase, type Voice } from "@streetthai/content";
+import {
+  createContentCatalog,
+  phraseLineSchema,
+  type TopicPhrase,
+  type Voice,
+} from "@streetthai/content";
+import { committedLibrary } from "@streetthai/content/committed";
 import { designTokensCss } from "@streetthai/ui";
 import { useState, type ReactNode } from "react";
 import { beforeAll, onTestFinished } from "vitest";
 import type { LandingContent } from "../src/features/landing/landing-content.ts";
 import { ChoicePage } from "../src/features/landing/choice-page.tsx";
 import { LandingPage, type LandingPageProps } from "../src/features/landing/landing-page.tsx";
+import { loadStreet } from "../src/features/landing/street/street-content.ts";
+import type {
+  LoadStreetFilm,
+  StreetChoice,
+  StreetFilmOptions,
+} from "../src/features/landing/street/street-film.ts";
 import globalCss from "../src/styles.css?inline";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { frozenPack } from "./frozen-pack.ts";
@@ -20,12 +32,48 @@ export function useLandingStyles(): void {
   });
 }
 
-/** The landing page, whose Start is counted. */
 export function mountLanding(props: Partial<LandingPageProps> = {}) {
+  const audio = new FakeAudioPlayer();
+  const film = new FakeStreetFilm();
   const started: number[] = [];
-  mount(() => <LandingPage content={landingContent} onStart={() => started.push(1)} {...props} />);
-  return { started };
+  mount(() => (
+    <LandingPage
+      content={landingContent}
+      street={street}
+      audio={audio}
+      onStart={() => started.push(1)}
+      loadFilm={film.load}
+      {...props}
+    />
+  ));
+  return { audio, film, started };
 }
+
+export class FakeStreetFilm {
+  readonly choices: StreetChoice[] = [];
+  readonly said: (string | undefined)[] = [];
+  readonly places: string[] = [];
+  options: StreetFilmOptions | undefined;
+  ends = 0;
+
+  readonly load: LoadStreetFilm = async () => (options) => {
+    this.options = options;
+    return {
+      say: (button) => {
+        const line = button.parentElement?.querySelector<HTMLElement>("[data-line]");
+        this.said.push(`${line?.dataset["line"]} ${line?.dataset["voice"]}`);
+      },
+      goTo: (place) => this.places.push(place),
+      follow: (choice) => this.choices.push(choice),
+      end: () => {
+        this.ends += 1;
+      },
+    };
+  };
+}
+
+export const library = createContentCatalog("internal", committedLibrary);
+export const street = await loadStreet(library);
 
 /** The choice of the polite word, which writes down what was chosen and with which word it went on. */
 export function mountChoice(first?: Voice) {

@@ -1,4 +1,4 @@
-import { firstPhraseTitle, startWith } from "./first-phrase.ts";
+import { firstPhraseTitle, landingTitle, startWith } from "./first-phrase.ts";
 import { expect, test } from "./network-guard.ts";
 
 test.use({ viewport: { width: 390, height: 844 }, isNew: true });
@@ -16,7 +16,7 @@ test("a stranger chooses their polite word, says a line to their neighbour, and 
       request.serviceWorker() === null && request.url().startsWith("https://audio.streetthai.app/"),
   });
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Speak everyday Thai");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(landingTitle);
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
   await expect(page.getByRole("navigation", { name: "Main" })).toHaveCount(0);
 
