@@ -1,4 +1,9 @@
-import { firstPhraseTitle, landingTitle, startWith } from "./first-phrase.ts";
+import {
+  choosePoliteWord,
+  firstPhraseTitle,
+  landingTitle,
+  startOnFirstScreen,
+} from "./first-phrase.ts";
 import { expect, test } from "./network-guard.ts";
 
 test.use({ viewport: { width: 390, height: 844 }, isNew: true });
@@ -24,7 +29,8 @@ test("a stranger chooses their polite word, says a line to their neighbour, and 
   await expect(page.getByRole("heading", { level: 1, name: "Privacy" })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Main" })).toHaveCount(0);
   await page.goBack();
-  await startWith(page, "Women");
+  await startOnFirstScreen(page).press("Enter");
+  await choosePoliteWord(page, "Women");
   await clip;
   const title = page.getByRole("heading", { level: 1 });
   await expect(title).toHaveText("Hello!");

@@ -20,6 +20,11 @@ export const startOnFirstScreen = (page: Page) =>
 /** Presses Start on the landing page, chooses the polite word on the next page, and goes on to the conversation. */
 export async function startWith(page: Page, who: "Men" | "Women"): Promise<void> {
   await startOnFirstScreen(page).click();
+  await choosePoliteWord(page, who);
+}
+
+/** Chooses the polite word on its page, which Start leads to, and goes on to the conversation. */
+export async function choosePoliteWord(page: Page, who: "Men" | "Women"): Promise<void> {
   await page.getByRole("radio", { name: new RegExp(`^${who} usually say`) }).click();
   await page.getByRole("button", { name: "Go on" }).click();
 }
