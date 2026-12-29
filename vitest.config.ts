@@ -43,7 +43,7 @@ export default defineConfig({
           name: "browser",
           include: process.env["ONLY_PACK_READERS"] === "true" ? chosen(readers) : browserTests,
           exclude,
-          setupFiles: ["tools/vitest/pack-guard.ts"],
+          setupFiles: ["tools/vitest/pack-guard.ts", "tools/vitest/size-guard.ts"],
           provide: { packReaders: readers },
           maxWorkers: "100%",
           // PLATFORM: vitest@5.1.2 looks every 50 ms by default, so each wait of a test cost up to that much.

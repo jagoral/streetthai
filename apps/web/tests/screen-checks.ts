@@ -2,6 +2,7 @@ import { politeWords, type Voice } from "@streetthai/content";
 import { expect } from "vitest";
 import type { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { page, type Locator, userEvent } from "vitest/browser";
+import { changeOpenSize } from "../../../tools/vitest/size-guard.ts";
 
 /** The size of the page in a test, in px. */
 export type PageSize = readonly [width: number, height: number];
@@ -100,11 +101,12 @@ export async function framesPassed(): Promise<void> {
 }
 
 /**
- * Gives the open page another size. The app hears of it with the next frame, so a test that measures at once would
- * still see the parts that the app itself lays out for the old size.
+ * Gives the open page another size, for a test about that change. A test that only looks at several sizes mounts once
+ * for each. The app hears of the change with the next frame, so a test that measures at once would still see the parts
+ * that the app itself lays out for the old size.
  */
 export async function changeSize(width: number, height: number): Promise<void> {
-  await page.viewport(width, height);
+  await changeOpenSize(width, height);
   await framesPassed();
 }
 
