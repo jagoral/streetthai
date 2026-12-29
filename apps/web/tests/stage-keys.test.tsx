@@ -57,7 +57,7 @@ test("in a field every key stays with the field", async () => {
 
 test("a key works on a stage from the moment it is drawn, also when it takes the place of another one", async () => {
   const pressed: string[] = [];
-  let change = () => {};
+  let change = notDrawnYet;
   mountScreen(() => {
     const [name, setName] = useState("Early");
     change = () => setName("Late");
@@ -78,6 +78,10 @@ test("a key works on a stage from the moment it is drawn, also when it takes the
   await expect.element(page.getByRole("heading", { name: "Late" })).toBeVisible();
   expect(pressed).toEqual(["Late"]);
 });
+
+function notDrawnYet(): void {
+  throw new Error("the stage is not drawn yet");
+}
 
 /** A screen with the menu on the left, whose stage writes down each key that it takes. */
 function mountKeys(children: ReactNode): readonly string[] {
