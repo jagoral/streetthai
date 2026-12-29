@@ -165,13 +165,18 @@ test("Playwright e2e builds and serves apps/web in production mode, plus a dev s
   ]);
 });
 
-test("CI runs every Playwright project, each on a machine of its own", () => {
-  const ci = readFileSync(join(repoRoot, ".github/workflows/ci.yml"), "utf8");
-  const chosen = [...ci.matchAll(/run: bun run test:e2e\n\s+env:\n\s+E2E_PROJECT: (\S+)/g)];
-  expect(chosen.map(([, name]) => name).toSorted()).toEqual(
-    playwrightConfig.projects?.map(({ name }) => name).toSorted(),
-  );
-});
+test.each(["ci.yml", "library-size.yml"])(
+  "%s runs every Playwright project, each on a machine of its own",
+  (file) => {
+    const workflow = readFileSync(join(repoRoot, ".github/workflows", file), "utf8");
+    const runs = [
+      ...workflow.matchAll(/run: bun run test:e2e\n(?:\s+env:\n\s+E2E_PROJECT: (\S+))?/g),
+    ];
+    expect(runs.map(([, name]) => name).toSorted()).toEqual(
+      playwrightConfig.projects?.map(({ name }) => name).toSorted(),
+    );
+  },
+);
 
 test("Playwright waits for the line of its own servers, never for an address that another run could answer", () => {
   const [dev, app] = [playwrightConfig.webServer ?? []].flat();
