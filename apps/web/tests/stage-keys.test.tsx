@@ -1,9 +1,10 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { AppFrame } from "../src/components/app-shell.tsx";
 import { useStageKeys, type StageKeys } from "../src/stage/stage-keys.ts";
 import { mountScreen, useRidePage } from "./ball-ride-harness.tsx";
+import { pressAtOnce } from "./screen-checks.ts";
 
 useRidePage([1280, 800]);
 
@@ -52,6 +53,30 @@ test("in a field every key stays with the field", async () => {
   await userEvent.keyboard("2 {ArrowDown}{Escape}");
   await expect.element(page.getByRole("textbox")).toHaveValue("2 ");
   expect(pressed).toEqual([]);
+});
+
+test("a key works on a stage from the moment it is drawn, also when it takes the place of another one", async () => {
+  const pressed: string[] = [];
+  let change = () => {};
+  mountScreen(() => {
+    const [name, setName] = useState("Early");
+    change = () => setName("Late");
+    return (
+      <main key={name}>
+        <h1>{name}</h1>
+        <Stage keys={{ " ": () => void pressed.push(name) }} />
+      </main>
+    );
+  });
+  await expect.element(page.getByRole("heading", { name: "Early" })).toBeVisible();
+  const watch = new MutationObserver(() => {
+    watch.disconnect();
+    pressAtOnce(" ");
+  });
+  watch.observe(document.body, { childList: true, subtree: true });
+  change();
+  await expect.element(page.getByRole("heading", { name: "Late" })).toBeVisible();
+  expect(pressed).toEqual(["Late"]);
 });
 
 /** A screen with the menu on the left, whose stage writes down each key that it takes. */

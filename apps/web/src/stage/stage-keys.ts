@@ -1,4 +1,4 @@
-import { useEffect, useRef, type MouseEvent } from "react";
+import { useLayoutEffect, useRef, type MouseEvent } from "react";
 
 /** What each key does on the stage, by `KeyboardEvent.key`. */
 export type StageKeys = Readonly<Record<string, (() => void) | undefined>>;
@@ -14,6 +14,8 @@ export const stageKeyEvent = "stagekey";
  * Space and Enter belong to the stage, inside `[data-stage-space]` only Space does, and a dialog with that mark leaves the keys on. Space on a radio button or a
  * polite word that is already chosen would do nothing, so the stage takes it. `takes` can leave a key alone
  * at the moment it is pressed, and `held` says what a key does again and again while it is held down.
+ * The keys work from the moment the stage is drawn. An effect after that would leave a gap in which a key
+ * goes to nobody, or to the stage that this one took the place of.
  */
 export function useStageKeys(
   keys: StageKeys,
@@ -21,10 +23,10 @@ export function useStageKeys(
   held: StageKeys = {},
 ): void {
   const current = useRef({ keys, takes, held });
-  useEffect(() => {
+  useLayoutEffect(() => {
     current.current = { keys, takes, held };
   });
-  useEffect(() => {
+  useLayoutEffect(() => {
     let isOnChosenWord = false;
     const look = ({ key, target }: KeyboardEvent) => {
       const word = target instanceof Element ? target.closest("[data-chosen-word]") : null;
