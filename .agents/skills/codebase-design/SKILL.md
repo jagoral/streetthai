@@ -1,125 +1,88 @@
 ---
 name: codebase-design
-description: Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.
+description: Design deep modules and prove their interface on real jobs with a fresh reader. Use when adding or changing a package's public API, an endpoint or a seam, when drafting a ticket's Public API, or when looking for parts of the code worth restructuring.
+argument-hint: "[package | file | symbol | TOM-123 | audit | empty: the plan or diff in hand]"
+user-invocable: false
 ---
 
-# Codebase Design
+<!-- Adapted from https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md -->
 
-Design **deep modules**: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface. Use this language and these principles wherever code is being designed or restructured. The aim is leverage for callers, locality for maintainers, and testability for everyone.
+# Codebase design
 
-## Glossary
+Design **deep modules**: a lot of behaviour behind a small interface, at a clean seam, tested through that interface. Then prove that somebody who has never seen it uses it right on the first try. You can't judge that about your own design.
 
-Use these terms exactly: don't substitute "component," "service," "API," or "boundary." Consistent language is the whole point.
+Looking for what to restructure, instead of designing one thing? Follow [the audit](references/audit.md).
 
-**Module**: anything with an interface and an implementation. Deliberately scale-agnostic: a function, class, package, or tier-spanning slice. _Avoid_: unit, component, service.
+## Terms
 
-**Interface**: everything a caller must know to use the module correctly: the type signature, but also invariants, ordering constraints, error modes, required configuration, and performance characteristics. _Avoid_: API, signature (too narrow, they refer only to the type-level surface).
+Other skills use these words with this meaning. Domain words come from `GLOSSARY.md`.
 
-**Implementation**: what's inside a module, its body of code. Distinct from **Adapter**: a thing can be a small adapter with a large implementation (a Postgres repo) or a large adapter with a small implementation (an in-memory fake). Reach for "adapter" when the seam is the topic; "implementation" otherwise.
+- **Module:** anything with an interface and an implementation, from a function to a package.
+- **Interface:** everything a caller must know: the types, and also the order of calls, invariants, error modes, configuration and cost. A ticket's Public API lists the interfaces it adds.
+- **Implementation:** what is inside.
+- **Depth:** how much behaviour a caller gets for each thing they must learn. A **shallow** module has an interface nearly as complex as its inside. Lines of code don't measure it.
+- **Leverage:** what callers get from depth. **Locality:** what maintainers get: a change, a bug and its check stay in one place.
+- **Seam:** the place where a module's interface lives and where behaviour can be swapped without editing there. Say "boundary" only for the place that translates errors, below.
+- **Port:** the interface at a seam to something outside, owned by the code that calls it and named in domain words (`ProgressStore`).
+- **Adapter:** what fills a port (`drizzleProgressStore`, `memoryProgressStore`).
 
-**Depth**: leverage at the interface. The amount of behaviour a caller (or test) can exercise per unit of interface they have to learn. A module is **deep** when a large amount of behaviour sits behind a small interface, **shallow** when the interface is nearly as complex as the implementation.
+## Start from what is decided
 
-**Seam** _(Michael Feathers)_: a place where you can alter behaviour without editing in that place; the *location* at which a module's interface lives. Where to put the seam is its own design decision, distinct from what goes behind it. _Avoid_: boundary (overloaded with DDD's bounded context).
+Read these before you draw a shape, and give the same paths to every rival and reviewer:
 
-**Adapter**: a concrete thing that satisfies an interface at a seam. Describes *role* (what slot it fills), not substance (what's inside).
+| The change touches | Read |
+|---|---|
+| Any package | The layout rules in `AGENTS.md`, and the root entry files of the package and its neighbours |
+| An endpoint or an error answer | [ADR-0005](../../../docs/adr/0005-elysia-api-layer.md) |
+| Sign-in, sync, what a device stores | [ADR-0008](../../../docs/adr/0008-better-auth-and-rxdb-sync.md) |
+| The Thailand Pass, payments | [ADR-0012](../../../docs/adr/0012-entitlements-and-paddle-checkout.md) |
+| The content pipeline, recordings | [ADR-0009](../../../docs/adr/0009-ai-generated-content-and-preview-audio.md) |
+| Tones, Sound Spelling | [Chapter 06](../../../internal-docs/product-vision/06-thai-phonetics-and-tone-system.md) |
+| Flows, offline | [Chapter 07](../../../internal-docs/product-vision/07-ux-wireframes-and-core-flows.md) |
+| The reading path | [Chapter 08](../../../internal-docs/product-vision/08-progressive-reading-path.md) |
+| Decoding Thai, numerals, G2P | [Chapter 09](../../../internal-docs/product-vision/09-nlp-pipeline-and-qa-eval.md), [ADR-0010](../../../docs/adr/0010-typescript-g2p-trie-runtime.md) |
 
-**Leverage**: what callers get from depth. More capability per unit of interface they learn. One implementation pays back across N call sites and M tests.
-
-**Locality**: what maintainers get from depth. Change, bugs, knowledge, and verification concentrate in one place rather than spreading across callers. Fix once, fixed everywhere.
-
-## Deep vs shallow
-
-**Deep module** = small interface + lots of implementation:
-
-```
-┌─────────────────────┐
-│   Small Interface   │  ← Few methods, simple params
-├─────────────────────┤
-│                     │
-│  Deep Implementation│  ← Complex logic hidden
-│                     │
-└─────────────────────┘
-```
-
-**Shallow module** = large interface + little implementation (avoid):
-
-```
-┌─────────────────────────────────┐
-│       Large Interface           │  ← Many methods, complex params
-├─────────────────────────────────┤
-│  Thin Implementation            │  ← Just passes through
-└─────────────────────────────────┘
-```
-
-When designing an interface, ask:
-
-- Can I reduce the number of methods?
-- Can I simplify the parameters?
-- Can I hide more complexity inside?
+A design may leave one of these when the jobs below show why. Then update that page **in the same change** and name it in the `Decided:` line. A page that is wrong after your change is a defect of your change, because the next design starts from it.
 
 ## Principles
 
-- **Depth is a property of the interface, not the implementation.** A deep module can be internally composed of small, mockable, swappable parts; they just aren't part of the interface. A module can have **internal seams** (private to its implementation, used by its own tests) as well as the **external seam** at its interface.
-- **The deletion test.** Imagine deleting the module. If complexity vanishes, it was a pass-through. If complexity reappears across N callers, it was earning its keep.
-- **The interface is the test surface.** Callers and tests cross the same seam. If you want to test *past* the interface, the module is probably the wrong shape.
-- **One adapter means a hypothetical seam. Two adapters means a real one.** Don't introduce a seam unless something actually varies across it.
+- **The deletion test.** Imagine the module gone. If the complexity goes too, it only passed calls through. If it comes back in every caller, the module earns its place.
+- **The interface is the test surface.** A test that has to reach past it says that the shape is wrong.
+- **One adapter is a guess, two make a seam real.** The second is usually the in-memory one that the tests use.
+- **Pass in what varies:** stores, clocks, id makers and payment services come in as parameters. That is how this repo tests without module mocks.
+- **Make the obvious call the right one.** Three or more parameters become one object. Alternatives are a union on one field. A normal absence is a value, and a failure is a named error.
+- **One verb, one promise.** Follow what the neighbouring exports do before you add a new verb. In `packages/api`, for example, a `create...` function builds something from its adapters.
 
-## Designing for testability
+## Error modes are part of the interface
 
-Good interfaces make testing natural:
+- **Named error classes in `packages/*`.** Each expected failure, on the server and on the device, is its own `Error` subclass with a plain English message, and a hint how to recover where that helps. Business logic writes no text for callers inline and picks no HTTP status. The lint rule `no-bare-error` refuses a bare `Error`.
+- **One translator at each boundary, no `try/catch` in each handler.** `toApiError` in `packages/api/lib/errors.ts` does it for HTTP. Anything it does not know becomes `internal`, and the `cause` stays on the server for the logs.
+- **Codes are a closed list.** Error codes are one `as const` list, and the table of HTTP statuses is checked against it with `satisfies`. Every HTTP error answers `{ error: { code, message, issues } }`, with `issues` always an array. The client parses it with Zod and refuses an answer whose status and code disagree.
+- **The screen reads `code` and `issues`, never `message`.** The message is for logs. Learners see the app's own copy.
+- **A refusal gives nothing away.** Somebody else's record answers the same `not-found` as a missing one.
+- **Let the database decide.** Don't read first to check that something is unique or still in the right state. Let the constraint fail, and turn the driver's error into a named one before it leaves the adapter.
 
-1. **Accept dependencies, don't create them.**
+## Prove it on real jobs
 
-   ```typescript
-   // Testable
-   function processOrder(order, paymentGateway) {}
+Do this on the plan, before code exists. Do it again on the diff when the interface changed since.
 
-   // Hard to test
-   function processOrder(order) {
-     const gateway = new StripeGateway();
-   }
-   ```
+1. **Write the jobs,** in the words of the domain and without the names from your design:
+   - **use:** the call each kind of caller makes;
+   - **break:** an edge value, a missing record, no signal, an answer that got lost;
+   - **extend:** the next variant or field that the ticket already expects.
+   For code that exists, take them from `git log`: its last features and its last fixes.
+2. **Write the right answer** for each job first: the code, what it returns, how it fails and which files change. Keep it to yourself. If the answer is long, the interface has already failed.
+3. **Give it to one fresh subagent.** Paste the jobs, the file paths and the signatures without bodies into the message. Tell it to open no file, to write the code for each job, and to say what each name does, returns and refuses.
+4. **Repair each miss at its kind:**
+   - *Wrong code they were sure of:* change the type, so it does not compile. A new name is not enough.
+   - *Looked in the wrong file or for another name:* the place and the word they tried are your first candidates.
+   - *Right code with a helper of their own:* that work belongs behind the interface.
+   - *One addition that changes callers or several places:* move the seam.
+   - *Right, but they would check it first:* one type or one sentence in the doc comment.
+5. **A name that a reader got wrong never comes back.** Record it in the `Decided:` line, with how it was misread.
 
-2. **Return results, don't produce side effects.**
+**When the shape is open,** one reader is not enough. That is so for a new package or endpoint, a restructuring, or a miss that a type or a name can't repair. Run the [expert-loop](../expert-loop/SKILL.md) skill with its API panel and three rivals: the smallest interface, the most common caller made trivial, and the easiest to extend. For existing code, today's interface is a rival too, so a change has to beat it. [Deepening](references/deepening.md) says how a rival places its seams and tests.
 
-   ```typescript
-   // Testable
-   function calculateDiscount(cart): Discount {}
+## Give it back
 
-   // Hard to test
-   function applyDiscount(cart): void {
-     cart.total -= discount;
-   }
-   ```
-
-3. **Small surface area.** Fewer methods = fewer tests needed. Fewer params = simpler test setup.
-
-## Error modes as part of the interface
-
-Error modes belong to a module's interface, not its internals:
-
-- **Dedicated domain error classes everywhere in `packages/*`.** Every expected failure mode — server-side and on-device (G2P, Allergy Card, Thailand Pass / Offline Allowance, offline sync) — is a named `Error` subclass that owns its plain-English message (and recovery hint where helpful). Business logic never formats caller-facing prose inline or picks HTTP status codes.
-- **One boundary translator, never per-handler `try/catch`.** Map domain errors to caller-facing errors in one central translator at each boundary (server HTTP boundary and on-device UI boundary). Anything unmapped is masked into an `internal` error whose `cause` stays attached for logs and never reaches the wire.
-- **Code-first wire contract.** Define caller-facing error codes as a closed `as const` union and derive the HTTP status table from it (`satisfies Record<ErrorCode, HttpStatus>`). Every HTTP error answers `{ error: { code, message, issues } }` (`issues` always an array), parsed by a Zod schema on the client into a dedicated client error class that rejects status/code contradictions.
-- **UI maps `code` (+ `issues`), not `message`.** `error.message` is plain spoken English for logs, debugging, and fallback; the PWA maps `error.code` and field `issues` to learner-facing copy.
-- **Non-leaking refusals.** Unauthorized or foreign-owner lookups raise the same `not-found` error as missing records — never confirm existence.
-- **Let constraints arbitrate at the adapter edge.** Don't pre-read to check uniqueness or concurrent state transitions; let storage/DB constraints arbitrate and translate driver errors into typed domain error classes before they leave the adapter package.
-
-## Relationships
-
-- A **Module** has exactly one **Interface** (the surface it presents to callers and tests).
-- **Depth** is a property of a **Module**, measured against its **Interface**.
-- A **Seam** is where a **Module**'s **Interface** lives.
-- An **Adapter** sits at a **Seam** and satisfies the **Interface**.
-- **Depth** produces **Leverage** for callers and **Locality** for maintainers.
-
-## Rejected framings
-
-- **Depth as ratio of implementation-lines to interface-lines** (Ousterhout): rewards padding the implementation. We use depth-as-leverage instead.
-- **"Interface" as the TypeScript `interface` keyword or a class's public methods**: too narrow: interface here includes every fact a caller must know.
-- **"Boundary"**: overloaded with DDD's bounded context. Say **seam** or **interface**.
-
-## Going deeper
-
-- **Deepening a cluster given its dependencies**, see [DEEPENING.md](DEEPENING.md): dependency categories, seam discipline, and replace-don't-layer testing.
-- **Exploring alternative interfaces**, see [DESIGN-IT-TWICE.md](DESIGN-IT-TWICE.md): spin up parallel sub-agents to design the interface several radically different ways, then compare on depth, locality, and seam placement.
+The interface goes into the ticket's Public API or into the PR, as a TypeScript block with one real call. With it go the `Decided:` line, the pages you updated and, for a new domain word, its entry in `GLOSSARY.md` by the [domain-modeling](../domain-modeling/SKILL.md) skill. When another skill or thread asked for the design, it gets the result. Otherwise the owner does.

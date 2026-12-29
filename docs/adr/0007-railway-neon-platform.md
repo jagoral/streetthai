@@ -42,7 +42,7 @@ The service builds with `cd apps/web && bun --bun vite build` and starts with `b
 
 The project's PR base environment is `staging`, so a PR environment inherits staging's services and variables, `DATABASE_URL` and `BETTER_AUTH_URL` among them. [`start.ts`](../../apps/web/scripts/start.ts) takes both as they are. This has three effects:
 
-- **An open PR with a new file in `apps/web/drizzle/` migrates staging** as soon as its preview starts. A migration that changes or drops something would reach the testers before its review. So nobody opens such a PR, not even as a draft, without a yes from the owner or the thread that merges for them. Tests on PGlite show the migration before that.
+- **An open PR with a new file in `apps/web/drizzle/` migrates staging** as soon as its preview starts. A migration that changes or drops something would reach the testers before its review. So nobody pushes one to an open PR or opens such a PR, not even as a draft, without the owner's yes. Tests on PGlite show the migration before that.
 - **Whatever a preview writes is in staging.** Look at pages there as a guest, and never test a deletion or a payment. The Paddle webhooks go to staging in any case.
 - **A preview sends no sign-in code.** Better Auth believes that its address is staging's and refuses the request with "Invalid origin". Sign-in can be tried on staging only.
 

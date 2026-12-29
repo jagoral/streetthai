@@ -1,91 +1,84 @@
 ---
 name: pr
-description: Write or update a StreetThai pull request body - Summary, Evidence, Merge Danger - and, for a PR that creates or changes a view, add focused before/after screenshots once the PR is ready. Use whenever opening a PR, writing or rewriting a PR body, or putting screenshots in a PR.
+description: "Open a pull request for finished work, rewrite its text, add screenshots, or take an open one through its checks to merged or ready. Use when the owner asks for a PR, or when an open one has new commits, a conflict or red checks."
+argument-hint: "[empty: this branch | PR number or URL to babysit]"
 ---
 
-Adapted from Matt Pocock's MIT-licensed [`pr`](https://github.com/mattpocock/skills/tree/main/skills/engineering/pr) skill; see [CREDITS.md](CREDITS.md).
+# Pull request
 
-Use this template for the PR body:
+With a PR number, or when an open PR needs its checks fixed, go straight to [babysit.md](references/babysit.md). Never open a PR from a `spike/` branch: its code is evidence, and the work starts again from `main`.
 
-```markdown
+## Open it
+
+1. **Compare with the remote:** `git fetch origin <base>`, then `git diff origin/<base>...HEAD`. A stale local base shows changes that are not yours.
+2. **Stop for a migration.** A new file in `apps/web/drizzle/` runs on the database of staging as soon as a branch with an open PR holds it, draft or not. That is also true for a later push. The owner's yes comes first ([owner-decides.md](../../shared/owner-decides.md)).
+3. **Fix the docs:** `.agents/skills/pr/scripts/doc-lines.sh origin/<base>` prints each place in the ADRs, `internal-docs/`, `AGENTS.md` and `GLOSSARY.md` that names a changed file. Read each against the diff, correct what is no longer true, and commit it with the PR. It finds names only, so ask yourself too whether an ADR describes the behaviour you changed.
+4. **Title:** `<type>(<scope>): <what the PR does> (TOM-123)`, in words a reader understands without opening it. The squash merge puts it on `main` for good, so it never says "WIP" or "do not merge".
+5. **Body:** write `.pr-media/body.md` (gitignored) from the template below.
+6. **Push once and create it ready for review,** not as a draft: `gh pr create --base <base> --title "<title>" --body-file .pr-media/body.md`. Every push to any PR runs CI, a draft too, and a draft skips some browser tests, so it saves nothing and hides something. Two or more PRs that depend on each other are a stack: use [gh-stack](../gh-stack/SKILL.md).
+7. **Link it** to the thread with `link_pull_request` when that tool exists, and set the Linear state as [linear.md](../../shared/linear.md) says.
+8. **Babysit it:** [babysit.md](references/babysit.md).
+
+After a later push, correct every claim in the body that the push made wrong. Update a body through the REST API, because `gh pr edit --body` can fail here without an error: `gh api repos/{owner}/{repo}/pulls/<n> -X PATCH -F body=@.pr-media/body.md`.
+
+## Template
+
+Adapted from Matt Pocock's `pr` skill (MIT), see [CREDITS.md](CREDITS.md). Use the words of `GLOSSARY.md`, keep prose short, and leave out each part with nothing to say. The repo is public: no private business facts.
+
+````markdown
 ## Summary
 
-<diagram, diff-sketch, or tree>
+{what changes for a learner or a caller, and one small view of it}
+
+## Public API
+
+```ts
+// Added: packages/{name}/index.ts
+export function {name}(input: { {field}: {type} }): {result};
+
+// Changed: {path}
+// was: {the old signature}
+{the new signature}
+
+// Removed: {path}
+// {name}: {what to use instead}
+```
 
 ## Evidence
 
-- **Before:** <screenshot/output/failing test run>
-  **After:** <screenshot/output/passing test run>
+- **Before:** {screenshot, output or failing test}
+  **After:** {screenshot, output or passing test}
 
 ## Merge Danger
 
-**Door:** <one-way or two-way>
+**Risk:** {high | medium | low}, {the criterion that decided it}
 
-<optional: description>
+**Door:** {one-way | two-way}. {what a revert cannot undo}
 
-**Blast Radius:** <one-word description>
+**Blast Radius:** {one or a few words}. {what breaks if this is wrong}
 
-<optional: potential ramifications of merge>
+**Choices:**
+- {choice} over {other}, because {evidence}
 
-Fixes TOM-<n>
-```
+**Hacky:** {what}, because {reason}; {what would remove it}
 
-Skip all preambles and keep prose brief. Use canonical terms from `GLOSSARY.md`. Update a body through the REST API (`gh api repos/{owner}/{repo}/pulls/{n} -X PATCH -F body=@<file>`), because `gh pr edit --body` fails silently on this repo's classic Projects.
+{Fixes TOM-123 | Part of TOM-123}
+````
 
-## Summary
+**Summary.** Pick the smallest view that makes the point: pseudocode for logic, a call or component tree for structure, Mermaid for a flow across modules, or a `diff` of one of these when the shape already exists. Usually one, rarely two.
 
-Pick the smallest view that makes the key point clear, and place it next to the short text it supports. Keep only the calls, files, props, states and boundaries a reviewer needs. Use one, sometimes several, rarely all:
+**Public API.** What code outside this PR's files can call: exports of a package's root files, `/api/v1` routes, `bun run` scripts and their flags. Write one valid TypeScript block, a field per line, and a route as its request and response types. Components, hooks and helpers inside the app don't belong here.
 
-- **Pseudocode** for logic or an algorithm.
-- **Call tree** for runtime control flow.
-- **Component tree** for UI structure, with the state and module boundaries that matter (`<SettingsView> (apps/web/src/components/settings-view.tsx)`).
-- **Shallow file tree** for file responsibility or a broad refactor.
-- **Mermaid** for interaction, control flow or data flow (renders on GitHub).
-- **`diff`** of any of the above when the point is what changes and the surrounding shape already exists:
+**Evidence.** Name the exact test that failed before and passes now, or show the output that changed. "Checks are green" is a claim. For a bug, name the guard and how it failed without the fix. A change for speed shows the median and the range of repeated, alternating runs of both variants. A changed screen gets [screenshots](references/screenshots.md), last, when the checks are green. Until then write `Screenshots follow once the checks are green.`
 
-```diff
- <AppShell>
-   <TabBar>
-+    <MemoryBankTab />
-   <Outlet>
-```
+**Risk.** The highest level that fits. Size never changes it.
 
-- **The whole block** when most of it is new or omitted context would hide ownership or order.
+- **High:** the PR holds something nobody decided (a behaviour, a screen, a public API, a stored shape), something new without a pattern in this repo (a library, a kind of module, a second way to do one thing), or a change behind a kill-condition row of `AGENTS.md`. What the ticket or the owner said counts as decided.
+- **Medium:** decided and built the usual way, but a mistake that the tests miss can hurt: sign-in, stored data, the service worker and offline use, a changed public API, a component many screens share, or a check that guards one of these.
+- **Low:** the rest.
 
-## Evidence
+**Door.** One-way: a migration that drops or rewrites data, a removed or renamed `/api/v1` route or field, a changed format of anything stored on the phone (RxDB, Dexie, `localStorage`), a published recording that is replaced or deleted. A new recording is two-way. An installed app keeps old code for days, so a revert does not reach everybody at once. Doubt your own "two-way, small".
 
-Show a before and after. Execution-based evidence: the exact test that failed and now passes (as pseudocode), or the console output that changed; "checks are green" alone is a claim, not evidence. When the PR creates or changes a view, open the PR with test evidence and write `Screenshots follow once the PR is ready.`, then replace that line through **Screenshots** below.
+**Choices and Hacky.** Take them from the `Decided:` and `Hacky:` lines of the commits. They tell the owner what to look at, so list only what somebody could want otherwise.
 
-## Merge Danger
-
-A two-way door is cheap to roll back; a one-way door is not. Treat as one-way: a Drizzle migration that drops or rewrites data, a removed or renamed `/api/v1` route or field, a change to RxDB/Dexie schemas or replication, and anything behind a kill-condition row in `AGENTS.md`. Be most skeptical of your own "two-way, small" verdict.
-
-Blast radius is what could break if the change is wrong: layout shift, Thai text rendering, offline writes, API consumers, mobile at 360px.
-
-## Screenshots
-
-Every PR that creates or changes a view (a route, screen or component under `apps/web/src/`) shows exactly what changed, so a reviewer sees it without running the branch.
-
-**When:** last, once the PR is ready - checks green, review threads resolved, nothing left to push - because every push can change the UI and earlier captures get redone.
-
-**What:**
-
-- One entry per changed view; a PR touching three screens gets three.
-- A whole page or screen: capture the full page. One element or a few: capture only those (`locator.screenshot()`, a little context around them), so the change fills the image.
-- Before and after whenever the view existed on the base; a new view gets one "after".
-- Same viewport, light theme and data for both: phone 390x844, plus desktop 1440x900 when the change touches the desktop layout.
-- Compact in the body: a Markdown image renders at full column width, so a few phone shots fill several screens on GitHub mobile. Lay images out with HTML `<img width>`: phone 220, desktop 360, element crops at most 360. Put all before/after pairs in one table (`View | Before | After`, one row per view) and new views' "after" images three per row.
-
-**How:**
-
-1. **After:** run the branch (`bun run --cwd apps/web dev`), reach the state with Playwright, save to `.pr-media/<view>-after.png` (gitignored).
-2. **Before:** `git worktree add ../<repo>-base-shot origin/<base>`, `bun install` there, run it on another port, capture `.pr-media/<view>-before.png` the same way, then `git worktree remove` it.
-3. **Upload** with `gh` 2.99+ `--attach`, which hosts each file on GitHub (`user-attachments/assets/...`) and rewrites matching Markdown image paths in the body. In `.pr-media/body.md` (the current body), replace the placeholder with one `![<view> before](./.pr-media/<view>-before.png)` line per image, then:
-
-   ```bash
-   gh pr edit <n> --body-file .pr-media/body.md \
-     --attach ./.pr-media/<view>-before.png --attach ./.pr-media/<view>-after.png
-   ```
-
-4. **Verify:** `gh pr view <n> --json body -q .body | grep -c user-attachments/assets/` equals the image count. On 0 the edit failed silently: post the same section with `gh pr comment <n> --body-file .pr-media/body.md --attach ...`, copy the uploaded URLs into the body, and PATCH it through the REST API.
-5. **Lay out:** read the body back, replace the uploaded image lines with the compact HTML tables from **What** (`<img src="<uploaded URL>" alt="<view> before" width="220">`), PATCH it through the REST API, and repeat the count from step 4. Then delete `.pr-media/`.
+**The last line.** `Fixes TOM-123` closes the issue at the merge, so only the last PR of an issue carries it.

@@ -1,32 +1,28 @@
 # Writing a rule per surface
 
-Draft in the target surface's style before proposing. One rule, one surface.
+Draft in the style of the target surface before you propose. One rule, one surface.
 
-## `dependency-cruiser` rule (`.dependency-cruiser.cjs`)
+## OXLint rule (`tools/oxlint/`)
 
-Use for import-graph, layering, cycle, or deep-module boundary rules. Set `severity: "error"` with a clear `comment` naming what to import instead. Prove it fails on a violating import and passes on the clean tree via `lint:boundaries`.
+1. One rule per file in `tools/oxlint/rules/<rule>.ts`, registered in `tools/oxlint/index.ts`. Follow the shape of `no-bare-error.ts`.
+2. Enable it as `"streetthai/<rule>": "error"` in `packages/config/oxlintrc.json`, which every workspace extends. Narrow it with `overrides` there.
+3. Test it with `RuleTester` in `tools/oxlint/tests/<rule>.node.test.ts`: one violating case and one clean case for each branch.
+4. The message says what to do instead. It is the only documentation the rule gets.
 
-## `oxlint` rule (`tools/oxlint/*`)
+A banned import or property needs no rule file: extend `eslint/no-restricted-imports` or `eslint/no-restricted-properties` in the same config. When `AGENTS.md` still states the rule with an `[enforced-by: ...]` tag for it, delete that text in the same PR.
 
-Pick or create the plugin that owns the concept (e.g. `anti-slop`, `comments`, `boundaries`, domain-specific). Put one rule per file under its `rules/`, register it in the plugin's `index.ts`, enable it at `error` in `.oxlintrc.json` (scope directory-local rules with `overrides`), and add `RuleTester` tests under `tests/`. Write a message that names what to do instead - the message is the only documentation the rule gets. Verify it fails on a violating fixture and stays quiet on the clean tree.
+## `dependency-cruiser` rule
 
-## Invariant test / formal verification
+For the import graph, layers, cycles and package boundaries. `AGENTS.md` still tags the config as backlog. Until it exists, the first rule brings the config and its script with it, as a change of its own. Use `severity: "error"` and a `comment` that names what to import instead.
 
-- **Vitest invariant or `fast-check` property test:** co-locate in the owning package's `tests/` (importing only through root entry points). State the invariant in plain English in the test title and include a failure message naming the exact offender and fix.
-- **Formal check (`formal-verify`):** follow `.agents/skills/formal-verify/SKILL.md` - map directly to real code, prove it catches a deliberate broken mutation, record covered files and sync commit, and expose a single fast rerun command.
+## Invariant or property test
 
-## Existing skill edit (`.agents/skills/<name>/`)
+Put it in the `tests/` of the package that owns the behavior, or in the root `tests/` when it covers the whole repo. The suffix decides the runner (`AGENTS.md`, Layout & test routing). The title states the invariant in plain English, and a failure names the offender. For a kill-condition, follow the [formal-verify](../../formal-verify/SKILL.md) skill.
 
-Read the whole skill first. Place the rule under the heading that owns its concept, next to the definitions and caveats it belongs with - never appended at the end. Match the skill's wording style. If the rule needs more than a few lines, put the detail in the skill's `references/` and keep a pointer in `SKILL.md`.
+## Existing skill
 
-## New skill (`.agents/skills/<name>/SKILL.md`)
+Read the whole skill first. Put the rule under the heading that owns the idea, next to what it belongs with, never at the end. It pays for its own space: cut what it replaces. Detail that only some branches need goes into the `references/` of the skill, with a line in `SKILL.md` that says when to read it.
 
-Include YAML frontmatter with `name` and a concrete `description` stating when to trigger it. Keep `SKILL.md` concise and actionable; move long examples or reference tables into `references/`.
+## `AGENTS.md`
 
-## Repo `AGENTS.md`
-
-Only for genuinely unautomatable rules. One bullet, imperative, stating the positive behavior, with at most one clause of why. Place it next to related bullets. If the draft needs a second sentence or a code block, it is not a one-liner - reconsider the automated or skill branches.
-
-## Package `AGENTS.md` (`src/packages/<name>/AGENTS.md`)
-
-Same one-bullet format as repo `AGENTS.md`, reserved for unautomatable rules that apply only inside that package. Never restate anything root `AGENTS.md` already carries, and never restate an enforced rule. When the package has no `AGENTS.md` yet, create it with a one-line `# <package> - agent notes` header.
+One bullet with the positive behavior and at most one clause of why, next to related bullets. A second sentence or a code block means that it belongs in a check or a skill. Every session pays for this file, so look for a line to cut when you add one. The `AGENTS.md` of a package (`packages/<name>/AGENTS.md`) repeats nothing from the root.

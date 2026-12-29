@@ -2,7 +2,7 @@
 """Hold an expert-loop run's bar, panel scores and hard gates, and decide when it is done.
 
 Usage:
-  scoreboard.py --file run/scores.json init --avg 9 --floor 8.5 [--max-rounds 6] [--reason "user, 2026-11-25"]
+  scoreboard.py --file run/scores.json init --avg 8.5 --floor 8 [--max-rounds 3] [--reason "user, 2026-11-25"]
   scoreboard.py --file run/scores.json add --round 2 --reviewer ola --score 8.7 [--version r2] [--candidate A] [--note "..."]
   scoreboard.py --file run/scores.json gate --round 2 --name typecheck --result pass [--candidate A] [--detail "0 errors"]
   scoreboard.py --file run/scores.json drop --candidate B --reason "lowest two rounds running"
@@ -18,9 +18,11 @@ A version defaults to "r<round>".
 
 `status` exit codes:
   0  converged: every live candidate has all its reviewers' latest scores on one version,
-     average >= avg, nobody below floor, every gate recorded for that version passes
+     average >= avg, nobody below floor, every gate recorded so far passes on that same version
   1  keep iterating (it prints what is missing, and a PLATEAU warning when the average stalls)
-  2  stop and escalate: max rounds reached without convergence
+  2  stop: max rounds reached without convergence
+
+Rounds are counted by their highest number, per candidate. A new idea is a new candidate that starts at round 1.
 """
 
 import argparse
@@ -30,7 +32,7 @@ import os
 import sys
 
 DEFAULT_CANDIDATE = "main"
-DEFAULT_BAR = {"avg": 9.0, "floor": 8.5, "max_rounds": 6, "plateau": 0.3}
+DEFAULT_BAR = {"avg": 8.5, "floor": 8.0, "max_rounds": 3, "plateau": 0.3}
 
 
 def main():
@@ -238,16 +240,17 @@ def report_status(data, only):
             print(f"  NOT CONVERGED: {issue}")
         if issues:
             unconverged += 1
+            score_missed = any("is below" in issue or "below the floor" in issue for issue in issues)
             warning = plateau_warning(data, name, bar["plateau"])
-            if warning:
+            if score_missed and warning:
                 print(f"  PLATEAU: {warning}")
         else:
             print(f"  CONVERGED on {next(iter(latest.values()))['version']}")
-        rounds_used = max(rounds_used, len(rounds_of([s for s in data["scores"] if s["candidate"] == name])))
+        rounds_used = max([rounds_used, *rounds_of([s for s in data["scores"] if s["candidate"] == name])])
     if not unconverged:
         return 0
     if rounds_used >= bar["max_rounds"]:
-        print(f"STOP: {rounds_used} rounds used of {bar['max_rounds']}; present the open disagreement to the user")
+        print(f"STOP: {rounds_used} rounds used of {bar['max_rounds']}; change the idea or report what is still open")
         return 2
     return 1
 
@@ -266,10 +269,12 @@ def candidate_issues(data, candidate, bar):
     below = [f"{name}={fmt(s['score'])}" for name, s in latest.items() if s["score"] < bar["floor"]]
     if below:
         issues.append(f"below the floor of {fmt(bar['floor'])}: " + ", ".join(below))
-    failed = [
-        g["name"] for g in data["gates"]
-        if g["candidate"] == candidate and g["version"] == versions[-1] and g["result"] == "fail"
-    ]
+    gates = [g for g in data["gates"] if g["candidate"] == candidate]
+    on_latest = {g["name"]: g["result"] for g in gates if g["version"] == versions[-1]}
+    stale = [name for name in dict.fromkeys(g["name"] for g in gates) if name not in on_latest]
+    if stale:
+        issues.append(f"gates not run on {versions[-1]}: " + ", ".join(stale))
+    failed = [name for name, result in on_latest.items() if result == "fail"]
     if failed:
         issues.append("failing gates: " + ", ".join(failed))
     return issues
@@ -278,13 +283,13 @@ def candidate_issues(data, candidate, bar):
 def plateau_warning(data, candidate, threshold):
     scores = [s for s in data["scores"] if s["candidate"] == candidate]
     numbers = rounds_of(scores)
-    if len(numbers) < 3:
+    if len(numbers) < 2:
         return ""
-    averages = [mean([s["score"] for s in scores if s["round"] == n]) for n in numbers[-3:]]
+    averages = [mean([s["score"] for s in scores if s["round"] == n]) for n in numbers[-2:]]
     gain = averages[-1] - averages[0]
     if gain >= threshold:
         return ""
-    return f"average moved {gain:+.2f} over the last two rounds; change something structural instead of polishing"
+    return f"average moved {gain:+.2f} since the round before; change something structural instead of polishing"
 
 
 def candidates(data):
