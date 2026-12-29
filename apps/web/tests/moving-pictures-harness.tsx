@@ -7,10 +7,12 @@ import {
 import { afterEach, beforeEach, expect } from "vitest";
 import { cdp, page } from "vitest/browser";
 import frozenActions from "../../../src/content/fixtures/everyday-actions.json";
+import frozenHobbies from "../../../src/content/fixtures/hobby-words.json";
 import frozenPairs from "../../../src/content/fixtures/opposites.json";
 import frozenSet from "../../../src/content/fixtures/size-weight-age-speed.json";
 import frozenPlaces from "../../../src/content/fixtures/where-things-are.json";
 import { everydayActions } from "../src/features/words/moving/everyday-actions.tsx";
+import { hobbies } from "../src/features/words/moving/hobbies.tsx";
 import { type MovingPictures } from "../src/features/words/moving/moving-pictures.ts";
 import { nearCheapQuietStrong } from "../src/features/words/moving/near-cheap-quiet-strong.tsx";
 import { sizeWeightAgeSpeed } from "../src/features/words/moving/size-weight-age-speed.tsx";
@@ -26,7 +28,8 @@ export const setId = "size-weight-age-speed";
 export const actionsId = "everyday-actions";
 export const placesId = "where-things-are";
 export const pairsId = "opposites";
-/** The sets as the checked library had them on 26 and 27 December 2026. */
+export const hobbiesId = "free-time-activities";
+/** The sets as the checked library had them between 26 and 29 December 2026. */
 export const content: ContentCatalog = {
   ...catalogOf([
     ...wordSetPacks,
@@ -34,6 +37,7 @@ export const content: ContentCatalog = {
     endingOn(parseStudioPack(frozenActions), "see-you-at-seven"),
     endingOn(parseStudioPack(frozenPlaces), "see-you-at-seven"),
     endingOn(parseStudioPack(frozenPairs), "see-you-at-seven"),
+    endingOn(parseStudioPack(frozenHobbies), "see-you-at-seven"),
   ]),
   getVerbUses: () => Promise.resolve([]),
 };
@@ -43,6 +47,7 @@ export const drawnSets = new Map([
   [actionsId, everydayActions],
   [placesId, whereThingsAre],
   [pairsId, nearCheapQuietStrong],
+  [hobbiesId, hobbies],
 ]);
 /** Three lines for "go", "work" and "wait", with the sound of other words. */
 export const uses: readonly VerbUse[] = parseStudioPack(frozenActions)
