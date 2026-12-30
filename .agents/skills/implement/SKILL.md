@@ -38,6 +38,8 @@ Never guess UI. Take the first that exists:
 
 After any change to UI or content, and above all after content moved, open **every whole screen** it reaches, on a phone (390x844) and on a laptop (1440x900). Read each full list to its end and ask: **"What is odd here?"** Tests passed while a list held a phrase in the wrong place, and the owner found it. Compare each touched screen with its Paper frame side by side. Look at each new state too, with larger text and at 360 px. When something new belongs in several places, such as pictures of dishes, check every place that should show it.
 
+**A page that moves with the scroll:** film it down to the end and back up to the top, and look through the frames for anything that jumps, flashes or is missing. Do it on a phone and in the window size of the owner's last screenshot, at the real sharpness of both screens, because still pictures show only the scenes at rest.
+
 ## Review
 
 Run the repo's [code-review](../code-review/SKILL.md), not a built-in command of that name, and [no-comments](../no-comments/SKILL.md) side by side on the same diff. Check each finding against the code, apply the ones you accept without asking, and rerun only the checks they touch.
