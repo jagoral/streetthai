@@ -3,6 +3,7 @@ import { describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { lastAccessKey } from "../src/billing/last-access.ts";
+import { politeWordKey } from "../src/db/learner-voice-store.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
 import { metDaysKey } from "../src/features/old-lines/met-days.ts";
@@ -29,6 +30,39 @@ const twoTopicPacks = [
   }),
 ];
 const twoTopics = createContentCatalog("internal", libraryFrom(twoTopicPacks));
+
+test("whoever comes back to the landing page finds the same content, so its film goes on as one", async () => {
+  const { router } = await mountApp("/", { isNew: true });
+  const isIdle = () => router.state.matches.every(({ isFetching }) => isFetching === false);
+  const contentOfPage = () => router.state.matches.at(-1)?.loaderData;
+  await expect.poll(isIdle).toBe(true);
+  const before = contentOfPage();
+  expect(before).toBeDefined();
+  await router.navigate({ to: "/phrases" });
+  router.history.back();
+  await expect.poll(() => router.state.location.pathname).toBe("/");
+  await router.load();
+  await expect.poll(isIdle).toBe(true);
+  expect(contentOfPage()).toBe(before);
+});
+
+test("whoever looked into a Topic from the landing page finds Learn under Learn, and the landing page with Back", async () => {
+  await page.viewport(1440, 900);
+  const local = new Map([[politeWordKey, "krap"]]);
+  const { router } = await mountApp("/", { isNew: true, local });
+  const [topic] = frozenCatalog.topics;
+  if (topic === undefined) throw new Error("the frozen pack has no Topic");
+  const topicPage = { to: "/topics/$id", params: { id: topic.id } } as const;
+  const startFree = page.getByRole("button", { name: "Start free", exact: true });
+  await expect.element(startFree).toBeVisible();
+  await router.navigate(topicPage);
+  router.history.back();
+  await expect.element(startFree).toBeVisible();
+  await router.navigate(topicPage);
+  await page.getByRole("link", { name: "Learn", exact: true }).click();
+  await expect.element(page.getByRole("heading", { name: "Not spicy, please" })).toBeVisible();
+  await expect.element(startFree).not.toBeInTheDocument();
+});
 
 test("a phrase that was only opened stays the next one on Home, until it was heard", async () => {
   const local = new Map<string, string>();

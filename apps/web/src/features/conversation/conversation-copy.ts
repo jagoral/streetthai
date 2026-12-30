@@ -3,7 +3,6 @@ import { spokenTones } from "../../lib/spoken-tones.ts";
 import { helloTopicTitle, type Voice } from "@streetthai/content";
 import {
   keysOf,
-  noChoices,
   type Choices,
   type EndPage,
   type Part,
@@ -26,7 +25,6 @@ import {
   type ConversationStep,
   type Speaker,
 } from "./conversation-steps.ts";
-import { conversationTitle } from "./conversation-title.ts";
 import { whyHighPoliteWord } from "../../lib/high-polite-word.ts";
 import { vowelHelp } from "../sounds/vowel-help.ts";
 
@@ -112,12 +110,6 @@ export function headerCopy(part: Part, { line, lines, isIntroduction }: OpenLine
     wayOut: isIntro ? "Skip introduction" : endPageCopy.done.buttons[0].label,
   };
 }
-
-/** What the landing page says over Start about the conversation that it opens. */
-export const introductionCopy = {
-  title: conversationTitle,
-  text: `You meet your neighbour Bee and say who you are in ${keysOf("learn", noChoices).length} short lines. Then come everyday phrases. You can skip it and find it again under Phrases.`,
-} as const;
 
 /** English as the screens write it, with a curly apostrophe. */
 export function asCopy(text: string): string {

@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 import {
   phraseSizes,
   tones,
+  toneStrokeCurve,
   toneStrokePath,
   toneStrokePoint,
   toneStrokeTop,
@@ -42,6 +43,13 @@ describe("tone strokes", () => {
     expect(middle("high")).toBeLessThan(start("high"));
     expect(middle("rising")).toBeGreaterThan(start("rising"));
     expect(end("rising")).toBeLessThan(start("rising"));
+  });
+
+  test("the curve of a tone draws its path", () => {
+    for (const tone of tones) {
+      const [from, bend, to] = toneStrokeCurve(tone).map(({ x, y }) => `${x} ${y}`);
+      expect(toneStrokePath(tone)).toBe(`M${from}Q${bend} ${to}`);
+    }
   });
 
   test("five shapes stand at five heights, highest first: falling, high, rising, mid, low", () => {

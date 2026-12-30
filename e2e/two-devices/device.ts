@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import {
   expect,
   type Browser,
@@ -7,6 +9,7 @@ import {
   type Response,
   type Route,
 } from "@playwright/test";
+import { landingTitle } from "../first-phrase.ts";
 import { guardNetwork, type NetworkGuard } from "../network-guard.ts";
 
 /** The widths of a phone and of a laptop, which show two different layouts. */
@@ -14,6 +17,13 @@ const sizes = {
   phone: { width: 390, height: 844 },
   laptop: { width: 1280, height: 800 },
 } as const;
+
+/**
+ * The film of the landing page, known by what is in it. These tests end on that page about twenty times. WebKit on
+ * Linux draws it without a graphics card, which took them half a second each time and the whole run over its limit.
+ * The page also works without the film, and Chromium runs the same tests with it.
+ */
+const filmScript = findFilmScript();
 
 /** A script that does not reach the page. */
 export interface StoppedScript {
@@ -53,6 +63,8 @@ export class Device {
     const guard = await guardNetwork(context);
     // PLATFORM: vite@8.3.8 loads the page anew, again and again, when its socket does not get through a proxy.
     await context.routeWebSocket(/.*/, () => {});
+    if (browser.browserType().name() === "webkit")
+      await context.route(filmScript, (route) => route.abort());
     await context.addInitScript(() => {
       let sight: DocumentVisibilityState = "visible";
       Object.defineProperty(document, "visibilityState", { get: () => sight });
@@ -312,7 +324,7 @@ export class Device {
 
   /** The landing page of somebody who has learned nothing here. */
   async expectEmptyStart(): Promise<void> {
-    await expect(this.page.getByRole("heading", { name: "Speak everyday Thai" })).toBeVisible();
+    await expect(this.page.getByRole("heading", { name: landingTitle })).toBeVisible();
     await expect(this.page.locator("html")).toHaveAttribute("data-hydrated", "true");
   }
 
@@ -330,6 +342,16 @@ export class Device {
 const apiPaths = "**/api/v1/**";
 const progressPath = "/api/v1/learner/progress";
 export const isExchange = (response: Response) => response.url().endsWith(progressPath);
+
+function findFilmScript(): string {
+  if (process.env["TWO_DEVICES_APP"] !== undefined) return "**/start-film.ts*";
+  const folder = join(import.meta.dirname, "../../apps/web/.output/public/assets");
+  const file = readdirSync(folder)
+    .filter((name) => name.endsWith(".js"))
+    .find((name) => readFileSync(join(folder, name), "utf8").includes("street-track-"));
+  if (file === undefined) throw new Error("the build holds no film of the landing page");
+  return `**/assets/${file}`;
+}
 
 /** Runs in the page: the email of whoever is signed in in the current area. */
 function readEmail(): string {

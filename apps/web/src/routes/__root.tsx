@@ -8,6 +8,7 @@ import {
   useChildMatches,
   createRootRouteWithContext,
   useHydrated,
+  useRouter,
   useRouterState,
 } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, type ReactNode, useState } from "react";
@@ -36,6 +37,7 @@ import type { EndedSessionProps } from "../features/account/ended-session.tsx";
 import { RailAccount } from "../features/account/rail-account.tsx";
 import { landingPhrases } from "../features/landing/landing-content.ts";
 import { landingPaths } from "../features/landing/landing-marks.tsx";
+import { startOnWayToLearn } from "../features/landing/way-to-learn.ts";
 import { useOwnWords } from "../features/conversation/own-words.ts";
 import type { ConversationStore } from "../features/conversation/conversation-store.ts";
 import { useLearner } from "../features/learner/use-learner-voice.ts";
@@ -53,6 +55,7 @@ import type { NumbersFirst } from "../features/price-drill/numbers-first.tsx";
 import type { EnglishFirst } from "../features/words/english-first.ts";
 import { hasExchange } from "../lib/area-switch.ts";
 import type { ListScroll } from "../lib/list-scroll.ts";
+import { shownPath } from "../lib/shown-path.ts";
 import type { OpenWords } from "../features/words/open-words.ts";
 import { phoneTextScript } from "../lib/phone-text.ts";
 import { loadingScript } from "../lib/watch-loading.ts";
@@ -129,9 +132,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 function useIsBeforeStart(): boolean {
   const { db, content } = Route.useRouteContext();
   const { hasStarted } = useLearner(db);
-  const path = useRouterState({
-    select: ({ location }) => location.pathname.replace(/(?<=.)\/$/, ""),
-  });
+  const path = useRouterState({ select: shownPath });
   return !hasStarted && landingPaths.has(path) && landingPhrases(content).first !== undefined;
 }
 
@@ -195,6 +196,8 @@ function RootComponent() {
   useEffect(offerLaunchImagesOnIos, []);
   useEffect(() => void saved.load(), [saved]);
   useEffect(() => refreshWhenBack(window, db.learner.refresh), [db]);
+  const { history } = useRouter();
+  useEffect(() => startOnWayToLearn(history, db.learner), [history, db]);
   useEffect(
     () => watchPresses(window, { sounds: clickSounds, setting: clickSoundsSetting }),
     [clickSounds, clickSoundsSetting],

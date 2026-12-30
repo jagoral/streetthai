@@ -15,7 +15,6 @@ import {
   useState,
   type ComponentType,
   type ReactNode,
-  type Ref,
 } from "react";
 import { soundAddress } from "../../audio/kept-clips.ts";
 import { useAccess } from "../../billing/access-store.ts";
@@ -33,11 +32,14 @@ import type { LearnWays } from "../../features/home/learn-ways.ts";
 import { PracticeWays } from "../../features/home/practice-ways.tsx";
 import { loadLandingContent, type LandingContent } from "../../features/landing/landing-content.ts";
 import { LandingMarks, takeEarlyPress } from "../../features/landing/landing-marks.tsx";
+import type { LandingAccountWay, LandingStatus } from "../../features/landing/landing-frame.tsx";
 import {
   LandingPage,
-  type LandingAccountWay,
-  type LandingStatus,
+  type StartPlace,
+  type StartRefs,
 } from "../../features/landing/landing-page.tsx";
+import { newlySeenStreet } from "../../features/landing/street/remembered.ts";
+import { loadStreet, type StreetContent } from "../../features/landing/street/street-content.ts";
 import {
   useLacksPoliteWord,
   useLearner,
@@ -62,15 +64,19 @@ import { isDesktopWindow, useIsDesktop } from "../../stage/stage-window.ts";
 
 export const Route = createFileRoute("/_tabs/")({
   loader: async ({ context: { content } }) => {
-    const [home, landing] = await Promise.all([
+    const [home, landing, street] = await Promise.all([
       loadHomeContent(content),
       loadLandingContent(content),
+      loadStreet(content),
     ]);
-    return { home, landing };
+    return { home, landing, street };
   },
+  staleTime: Number.POSITIVE_INFINITY,
   head: () => ({ links: [{ rel: "preconnect", href: soundAddress }] }),
   component: FirstPage,
 });
+
+const rememberedStreet = newlySeenStreet();
 
 /**
  * Home, or the landing page for somebody who has not started. The HTML holds both, because only the
@@ -80,8 +86,12 @@ function FirstPage() {
   const { db, conversationStore, focusReturn } = Route.useRouteContext();
   const router = useRouter();
   const openConversation = useOpenConversation();
-  const opener = useOpener(focusReturn, "landing-start");
-  const { landing } = Route.useLoaderData();
+  const startRefs: StartRefs = {
+    first: useOpener(focusReturn, startIn("first")).ref,
+    bar: useOpener(focusReturn, startIn("bar")).ref,
+    last: useOpener(focusReturn, startIn("last")).ref,
+  };
+  const { landing, street } = Route.useLoaderData();
   const hydrated = useHydrated();
   const { hasStarted } = useLearner(db);
   const startedHere = useRef(conversationStore.left() !== undefined);
@@ -107,25 +117,28 @@ function FirstPage() {
   }
 
   /** Whoever has a polite word goes to the conversation, and everybody else chooses one first. */
-  async function start({ phrase, hasConversation }: LandingContent): Promise<void> {
+  async function start(
+    { phrase, hasConversation }: LandingContent,
+    from: StartPlace,
+  ): Promise<void> {
     const { voice } = db.learner.read();
     if (voice === undefined) {
       const matches = await router.preloadRoute({ to: "/polite-word" });
       if (isMissing(matches)) return startHere();
-      focusReturn.opened("landing-start");
+      focusReturn.opened(startIn(from));
       return router.navigate({ to: "/polite-word", state: { fromLanding: true } });
     }
     const isOpen =
       hasConversation &&
-      (await openConversation({ phrase, voice, way: "start", opener: "landing-start" }));
+      (await openConversation({ phrase, voice, way: "start", opener: startIn(from) }));
     if (!isOpen) startHere();
   }
 
   /** Back to the line that was left, in silence. The page is there without a network too, or Home opens. */
-  async function resumeConversation(place: Place): Promise<void> {
+  async function resumeConversation(place: Place, from: StartPlace): Promise<void> {
     if (isMissing(await router.preloadRoute({ to: "/hello" }))) return startHere();
     conversationStore.noteWayIn("resume");
-    focusReturn.opened("landing-start");
+    focusReturn.opened(startIn(from));
     return router.navigate({ to: "/hello", hash: addressOf(place), hashScrollIntoView: false });
   }
 
@@ -141,25 +154,31 @@ function FirstPage() {
         <Landing
           key="landing"
           content={landing}
-          startRef={opener.ref}
+          street={street}
+          startRefs={startRefs}
           onResume={landing.hasConversation ? resumeConversation : undefined}
-          onStart={() => void start(landing)}
+          onStart={(from) => void start(landing, from)}
         />
       )}
     </>
   );
 }
 
+function startIn(place: StartPlace): string {
+  return `landing-start-${place}`;
+}
+
 interface LandingProps {
   content: LandingContent;
-  startRef: Ref<HTMLButtonElement>;
-  onStart: () => void;
-  onResume: ((place: Place) => Promise<void>) | undefined;
+  street: StreetContent | undefined;
+  startRefs: StartRefs;
+  onStart: (from: StartPlace) => void;
+  onResume: ((place: Place, from: StartPlace) => Promise<void>) | undefined;
 }
 
 /** The landing page. Only the browser knows whether somebody has left a conversation, so its button changes then. */
-function Landing({ content, startRef, onStart, onResume }: LandingProps) {
-  const { db, conversationStore } = Route.useRouteContext();
+function Landing({ content, street, startRefs, onStart, onResume }: LandingProps) {
+  const { audio, db, conversationStore, content: catalog } = Route.useRouteContext();
   const hydrated = useHydrated();
   const choices = conversationStore.read();
   const kept = hydrated && onResume !== undefined ? conversationStore.readPlace() : undefined;
@@ -177,20 +196,25 @@ function Landing({ content, startRef, onStart, onResume }: LandingProps) {
     <div data-first="landing" className="contents">
       <LandingPage
         content={content}
+        street={street}
+        audio={audio}
+        remembered={rememberedStreet}
         onStart={onStart}
         resume={
           left &&
           onResume && {
             label: goOnLabel(left, choices),
             startAgain: startAgainLabel(left, choices, practice),
-            onResume: () => void onResume(left),
-            onStartAgain: practice === undefined ? onStart : () => void onResume(practice),
+            onResume: (from) => void onResume(left, from),
+            onStartAgain: () =>
+              practice === undefined ? onStart("first") : void onResume(practice, "first"),
           }
         }
-        startRef={startRef}
+        startRefs={startRefs}
         account={way}
         isLive={hydrated}
         takeEarly={takeEarlyPress}
+        loadTopicLines={catalog.getTopicLines}
       />
       {window}
     </div>

@@ -1,6 +1,5 @@
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { politeWordKey } from "../src/db/learner-voice-store.ts";
 import { soundsMarkKey } from "../src/features/sounds/sounds-mark.ts";
 import { mountApp, useAppPage, type MountedApp } from "./app-harness.tsx";
 import { buildUpCatalog } from "./build-up-library.ts";
@@ -176,25 +175,6 @@ test("on a narrow desktop the Tip opens with the link in it", async () => {
   await userEvent.keyboard("{Escape}");
   await expect.element(tip).toHaveFocus();
 });
-
-test.for([
-  [390, 844],
-  [1280, 800],
-] as const)(
-  "at %i by %i px the landing page leads to it once a polite word is chosen, and back",
-  async ([width, height]) => {
-    await page.viewport(width, height);
-    const local = new Map([[politeWordKey, "krap*"]]);
-    const app = await mountApp("/", { content, local, isNew: true });
-    await seen(page.getByRole("button", { name: "Start" }));
-    click(await seen(way));
-    await opened("Tone changes meaning");
-    click(await seen(page.getByRole("button", { name: "Close" })));
-    await expect.poll(app.address).toBe("/");
-    await expect.element(page.getByRole("button", { name: "Start" })).toBeVisible();
-    await expect.element(way).toHaveFocus();
-  },
-);
 
 test("the address keeps the screen, and a wrong one leads to the nearest", async () => {
   const app = await mountApp("/sounds#3", { content });

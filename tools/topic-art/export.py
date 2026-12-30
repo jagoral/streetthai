@@ -9,7 +9,7 @@ def file(picture):
     return re.sub(r'(\.\d*?)0+(?=[^\d])',lambda m:'' if m[1]=='.' else m[1],s.replace('/2000/','/@/')).replace('/@/','/2000/')
 def css():
     block=lambda who,dark:who+' {\n'+''.join(f'  --picture-{k}: {v};\n' for k,v in colours(dark).items())+'}\n'
-    return '/* Written by tools/topic-art/export.py. */\n'+block(':root',0)+'\n'+block('.dark',1)
+    return '/* Written by tools/topic-art/export.py. */\n'+block(':root,\n.light',0)+'\n'+block('.dark',1)
 def index(names):
     "the app imports each file by name, because Bun, which runs some tests, has no import.meta.glob"
     word=lambda n:re.sub('-(.)',lambda m:m[1].upper(),n)

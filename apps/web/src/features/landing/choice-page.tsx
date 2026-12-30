@@ -15,7 +15,8 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide, type BallRide } from "../../ride/use-ball-ride.ts";
 import { KeyHint } from "../../stage/stage-controls.tsx";
 import { keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
-import { actClassName, LandingBar, landingClassName } from "./landing-page.tsx";
+import { LandingBar } from "./landing-bar.tsx";
+import { landingClassName } from "./landing-frame.tsx";
 import { LandingBall, LandingWord } from "./landing-word.tsx";
 import { spelled, wordsOf } from "./line-words.ts";
 
@@ -96,7 +97,7 @@ export function ChoicePage({
 
   return (
     <main data-slot="landing" className={landingClassName}>
-      <LandingBar account={undefined} />
+      <LandingBar />
       <span className="flex-1" />
       <div className="flex shrink-0 flex-col lg:flex-row lg:items-center lg:justify-between lg:gap-16">
         <div className="lg:max-w-110">
@@ -288,3 +289,6 @@ const arrows: Readonly<Partial<Record<string, number>>> = {
 };
 
 const noLine: SpokenLine = { syllables: [] };
+
+const actClassName =
+  "flex min-h-16 items-center justify-center rounded-[34px] px-3 py-2 text-center text-[1.125rem] leading-[1.625rem] font-medium transition-[scale,background-color,color] duration-120 ease-settle active:scale-97 data-pressed:scale-97 motion-reduce:scale-100! lg:min-h-17 lg:px-8";

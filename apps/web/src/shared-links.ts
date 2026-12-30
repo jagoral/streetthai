@@ -2,6 +2,7 @@ import type { BuildMode, ContentCatalog } from "@streetthai/content";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { landingPhrases } from "./features/landing/landing-content.ts";
+import { streetWords } from "./features/landing/street/street-words.ts";
 
 /** What a chat shows for a link to one page, beside `sharePicture`. */
 export interface SharedLink {
@@ -21,12 +22,8 @@ export function sharedLinks({
   topics,
   dishCount,
 }: Pick<ContentCatalog, "topics" | "dishCount">): readonly SharedLink[] {
-  const { first, freePhrases } = landingPhrases({ topics });
-  const landing = {
-    route: "/",
-    title: "Speak everyday Thai",
-    text: `Listen to short phrases and repeat them. The first ${freePhrases} are free.`,
-  };
+  const { first } = landingPhrases({ topics });
+  const landing = { route: "/", title: streetWords.title.join(" "), text: streetWords.examples };
   const food = {
     route: "/food",
     title: "Food",
@@ -72,7 +69,8 @@ export function withSharedLink(html: string, link: SharedLink, mode: BuildMode):
   const head = Object.entries(tags)
     .map(([name, text]) => `<meta property="${name}" content="${escaped(text)}"/>`)
     .join("");
-  return `${html.slice(0, end)}${head}<meta name="twitter:card" content="summary_large_image"/>${html.slice(end)}`;
+  const text = `<meta name="description" content="${escaped(link.text)}"/>`;
+  return `${html.slice(0, end)}${text}${head}<meta name="twitter:card" content="summary_large_image"/>${html.slice(end)}`;
 }
 
 /** A chat takes a picture only from a whole address. A preview of a PR shows the one of staging. */

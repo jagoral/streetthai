@@ -11,12 +11,14 @@ export {
 export {
   phraseSizeAt,
   phraseSizes,
+  toneStrokeCurve,
   toneStrokePath,
   toneStrokePoint,
   toneStrokeBottom,
   toneStrokeTop,
   type PhraseSize,
   type PhraseSizeName,
+  type ToneStrokeCurve,
   type ToneStrokePoint,
 } from "./lib/tone-strokes.ts";
 export { learnSoundWidth, soundWidth, soundWidths } from "./lib/sound-widths.ts";

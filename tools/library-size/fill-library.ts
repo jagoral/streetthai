@@ -15,6 +15,7 @@ import {
 } from "../../packages/content/index.ts";
 import { listsOf } from "../../packages/content/lists.ts";
 import { orderLinesOf } from "../../packages/content/order-lines.ts";
+import { topicLinesOf } from "../../packages/content/topic-lines.ts";
 import { verbLinesOf } from "../../packages/content/verb-lines.ts";
 import {
   buildUps,
@@ -79,6 +80,7 @@ await writeFile(join(root, "src/content/index.json"), JSON.stringify(indexOf(fil
 await writeFile(join(root, "src/content/lists.json"), JSON.stringify(listsOf(filled)));
 await writeFile(join(root, "src/content/order-lines.json"), JSON.stringify(orderLinesOf(filled)));
 await writeFile(join(root, "src/content/verb-lines.json"), JSON.stringify(verbLinesOf(filled)));
+await writeFile(join(root, "src/content/topic-lines.json"), JSON.stringify(topicLinesOf(filled)));
 await fillRegistry(filled.map(({ id }) => id));
 console.log(
   `Filled ${root} with ${filled.length} packs and ${topics.flatMap(({ scenes }) => scenes.flatMap(({ phrases }) => phrases)).length} phrases.`,

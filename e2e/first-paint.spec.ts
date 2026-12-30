@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { firstPhraseTitle } from "./first-phrase.ts";
+import { firstPhraseTitle, landingTitle, startOnFirstScreen } from "./first-phrase.ts";
 import { expect, test } from "./network-guard.ts";
 
 test.use({ viewport: { width: 390, height: 844 }, serviceWorkers: "block", isNew: true });
@@ -16,9 +16,9 @@ test("before the app runs, the HTML already shows the right page, and remembers 
   const release = await holdTheApp(page);
 
   await page.goto("/", { waitUntil: "commit" });
-  await expect(heading).toHaveText("Speak everyday Thai");
+  await expect(heading).toHaveText(landingTitle);
   await expect(rail).toHaveCount(0);
-  await page.getByRole("button", { name: "Start" }).click();
+  await startOnFirstScreen(page).click();
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "false");
   await release();
   await expect(heading).toHaveText(`Choose your polite “${firstPhraseTitle()}”`);

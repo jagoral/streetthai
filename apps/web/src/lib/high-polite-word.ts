@@ -1,5 +1,7 @@
 import { politeWords, type VendorLine, type Voice } from "@streetthai/content";
 
+export const highPoliteWord = "ká";
+
 /** Why a line of a woman ends in ká and not in the kâ that the Learner knows. */
 export type HighPoliteReason = "question" | "after-na";
 
@@ -22,5 +24,4 @@ export function whyHighPoliteWord(voice: Voice, reason: HighPoliteReason): strin
   return `${where}, ${voice === "female" ? `${known} becomes` : "women say"} ${highPoliteWord}.`;
 }
 
-const highPoliteWord = "ká";
 const softener = "ná";

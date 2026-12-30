@@ -1,304 +1,436 @@
-import type { TopicPhrase } from "@streetthai/content";
-import { Link } from "@tanstack/react-router";
-import { useEffect, useRef, type Ref } from "react";
-import { Chevron } from "../../components/chevron.tsx";
+import type { TopicLine, Voice } from "@streetthai/content";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type Ref,
+} from "react";
+import { flushSync } from "react-dom";
+import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { LogoMark } from "../../components/logo-mark.tsx";
-import { asTitle } from "../../lib/as-title.ts";
+import { ClipError } from "../../components/play-button.tsx";
+import { paintAroundPage } from "../../components/theme-provider.tsx";
+import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import { cn } from "../../lib/utils.ts";
-import { introductionCopy } from "../conversation/conversation-copy.ts";
-import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import type { LandingContent } from "./landing-content.ts";
-import { LandingWord } from "./landing-word.tsx";
-import { spelled, wordsOf } from "./line-words.ts";
+import { type LandingAccountWay, landingClassName, LegalLinks } from "./landing-frame.tsx";
+import {
+  lineFinder,
+  saidWith,
+  samplesOf,
+  type StreetContent,
+  type TopicSamples,
+} from "./street/street-content.ts";
+import {
+  loadStreetFilm,
+  type LoadStreetFilm,
+  type StreetChoice,
+  type StreetFilm,
+} from "./street/street-film.ts";
+import { newlySeenStreet, type RememberedStreet } from "./street/remembered.ts";
+import { SoundButton } from "./street/sound-button.tsx";
+import { StreetFoot, StreetQuestions } from "./street/street-questions.tsx";
+import { Lines, StreetScenes } from "./street/street-scenes.tsx";
+import { countedWords, freePhrasesNote, streetWords } from "./street/street-words.ts";
+import { FirstGlass } from "./street/first-glass.tsx";
+import { TopicList } from "./street/topic-list.tsx";
 
 export interface LandingPageProps {
   content: LandingContent;
-  onStart: () => void;
+  street: StreetContent | undefined;
+  audio: AudioPlayer;
+  onStart: (from: StartPlace) => void;
   /** The way back into a conversation that was left before its end. */
   resume?: Resume | undefined;
-  /** Takes the focus back to Start. */
-  startRef?: Ref<HTMLButtonElement>;
+  startRefs?: StartRefs | undefined;
   /** Whether the app has taken the page over. */
   isLive?: boolean;
   /** The way in for somebody who has an account. */
   account?: LandingAccountWay | undefined;
   /** Tells whether Start was pressed before the app ran. The page asks once, as soon as it is live. */
   takeEarly?: (() => boolean) | undefined;
+  loadFilm?: LoadStreetFilm;
+  /** Loads one phrase of each Topic. */
+  loadTopicLines: () => Promise<readonly TopicLine[]>;
+  remembered?: RememberedStreet | undefined;
 }
 
-export interface LandingAccountWay {
-  readonly onSignIn: () => void;
-  readonly ref: Ref<HTMLButtonElement>;
-  /** Where the progress is, for somebody who has signed out here or in. It takes the place of what the app is. */
-  readonly status?: LandingStatus | undefined;
-}
+export type StartPlace = "first" | "bar" | "last";
 
-export interface LandingStatus {
-  readonly text: string;
-  /** What stands after the link "Sign in". Without it there is no link, because somebody is signed in. */
-  readonly afterLink?: string;
-}
+export type StartRefs = Readonly<Record<StartPlace, Ref<HTMLButtonElement>>>;
 
 export interface Resume {
   /** What the button says, such as "Go on to your lines". */
   readonly label: string;
-  /** What the quiet button under it says, which opens the first line or goes on with a practice. */
   readonly startAgain: string;
-  readonly onResume: () => void;
+  readonly onResume: (from: StartPlace) => void;
   readonly onStartAgain: () => void;
 }
 
-/** The first page of somebody new: what the app is, one real word with its tones, and what Start opens. */
 export function LandingPage({
-  content: { phrase, freePhrases, hasConversation },
+  content,
+  street,
+  audio,
   onStart,
   resume,
-  startRef,
+  startRefs,
   isLive = true,
   account,
   takeEarly,
+  loadFilm,
+  loadTopicLines,
+  remembered,
 }: LandingPageProps) {
+  const act = resume?.onResume ?? onStart;
   const hasTakenEarly = useRef(false);
   useEffect(() => {
     if (!isLive || hasTakenEarly.current) return;
     hasTakenEarly.current = true;
-    if (takeEarly?.() === true) (resume?.onResume ?? onStart)();
-  }, [isLive, onStart, resume, takeEarly]);
+    if (takeEarly?.() === true) act("first");
+  }, [act, isLive, takeEarly]);
 
+  const first = (
+    <FirstStart
+      freePhrases={content.freePhrases}
+      onAct={() => act("first")}
+      resume={resume}
+      startRef={startRefs?.first}
+      account={account}
+    />
+  );
+  if (street === undefined) return <PlainPage account={account}>{first}</PlainPage>;
   return (
-    <main data-slot="landing" className={landingClassName}>
-      <LandingBar account={account} />
-      <Welcome freePhrases={freePhrases} account={account} />
-      <span className="min-h-3 flex-1 lg:min-h-7" />
-      <FirstWord phrase={phrase} />
-      <span className="min-h-3 flex-1 lg:min-h-7" />
-      <LandingStart
-        hasConversation={hasConversation}
-        onStart={onStart}
-        resume={resume}
-        startRef={startRef}
-        isNew={account?.status === undefined}
-      />
-      <span className="hidden flex-1 lg:block" />
-    </main>
+    <StreetPage
+      street={street}
+      freePhrases={content.freePhrases}
+      audio={audio}
+      onAct={act}
+      startRefs={startRefs}
+      label={resume?.label ?? streetWords.start}
+      shortLabel={resume === undefined ? streetWords.start : streetWords.goOn}
+      account={account}
+      isLive={isLive}
+      first={first}
+      loadFilm={loadFilm}
+      loadTopicLines={loadTopicLines}
+      remembered={remembered}
+    />
   );
 }
 
-/** The frame that the landing page and the choice of the polite word share. */
-export const landingClassName =
-  "isolate mx-auto flex min-h-dvh w-full max-w-120 flex-col bg-background px-6 pt-[env(safe-area-inset-top,0px)] pb-[max(8px,env(safe-area-inset-bottom,0px))] text-foreground lg:max-w-354 lg:px-12 lg:pb-6 lg:[@media(height<45rem)]:pb-2 snug:px-22";
+interface StreetPageProps extends Pick<
+  LandingPageProps,
+  "audio" | "account" | "startRefs" | "loadTopicLines" | "remembered"
+> {
+  street: StreetContent;
+  freePhrases: number;
+  onAct: (from: StartPlace) => void;
+  label: string;
+  shortLabel: string;
+  isLive: boolean;
+  first: ReactNode;
+  loadFilm: LoadStreetFilm | undefined;
+}
 
-export function LandingBar({ account }: Pick<LandingPageProps, "account">) {
+function StreetPage({
+  street,
+  freePhrases,
+  audio,
+  onAct,
+  startRefs,
+  label,
+  shortLabel,
+  account,
+  isLive,
+  first,
+  loadFilm = loadStreetFilm,
+  loadTopicLines,
+  remembered,
+}: StreetPageProps) {
+  const page = useRef<HTMLDivElement>(null);
+  const film = useRef<StreetFilm>(undefined);
+  const [memory] = useState(() => remembered ?? newlySeenStreet());
+  const [choice, setChoice] = useState<StreetChoice>(memory.choice);
+  const newest = useRef(choice);
+  const [samples, setSamples] = useState<TopicSamples>(memory.samples);
+  const [hasFilm, setHasFilm] = useState(false);
+  const [isSoundOn, setIsSoundOn] = useState(memory.isSoundOn);
+  const [hasTrouble, setHasTrouble] = useState(false);
+  const later = hasFilm ? startRefs : undefined;
+  const words = countedWords(street, freePhrases);
+
+  useEffect(() => {
+    if (!isLive) return undefined;
+    paintAroundPage();
+    return paintAroundPage;
+  }, [isLive]);
+
+  useEffect(() => {
+    if (!isLive) return undefined;
+    let isHere = true;
+    void Promise.all([loadFilm(), loadTopicLines().then(samplesOf, () => memory.samples)])
+      .then(([startFilm, loaded]) => {
+        if (!isHere || page.current === null) return;
+        memory.samples = loaded;
+        flushSync(() => setSamples(loaded));
+        film.current = startFilm({
+          page: page.current,
+          street,
+          samples: loaded,
+          choice: newest.current,
+          audio,
+          isStill: prefersReducedMotion(),
+          isSoundOn: memory.isSoundOn,
+          onSound(isOn) {
+            memory.isSoundOn = isOn;
+            setIsSoundOn(isOn);
+          },
+          onTrouble: setHasTrouble,
+          onTopic: chooseTopic,
+        });
+        film.current.follow(newest.current);
+        setHasFilm(true);
+      })
+      .catch(() => page.current?.classList.add("is-without-film"));
+    return () => {
+      isHere = false;
+      film.current?.end();
+      film.current = undefined;
+    };
+  }, [audio, isLive, loadFilm, loadTopicLines, memory, street]);
+
+  useEffect(() => {
+    if (!hasTrouble) return undefined;
+    const over = setTimeout(() => setHasTrouble(false), troubleStays);
+    return () => clearTimeout(over);
+  }, [hasTrouble]);
+
+  useLayoutEffect(() => {
+    newest.current = choice;
+    memory.choice = choice;
+    film.current?.follow(choice);
+  }, [choice, memory]);
+
+  const say = useCallback(
+    (button: HTMLElement): void => {
+      if (film.current !== undefined) return film.current.say(button);
+      const said =
+        button.querySelector<HTMLElement>("[data-line]") ??
+        button.parentElement?.querySelector<HTMLElement>("[data-line]");
+      const id = said?.dataset["line"];
+      const line = lineFinder(street, samples)(id);
+      if (line === undefined) return;
+      setHasTrouble(false);
+      audio.play(saidWith(line, newest.current.voice).clip.url).catch(() => setHasTrouble(true));
+    },
+    [audio, samples, street],
+  );
+
+  function chooseTopic(topicAt: number): void {
+    flushSync(() => setChoice((last) => (last.topicAt === topicAt ? last : { ...last, topicAt })));
+  }
+
+  function sayTopic(topicAt: number): void {
+    chooseTopic(topicAt);
+    film.current?.sayTopic();
+  }
+
+  function changeWordThenSay(button: HTMLElement, voice: Voice): void {
+    const place = button.closest<HTMLElement>(".say, .scene");
+    const line = place?.querySelector<HTMLElement>(".say-it, button.say");
+    flushSync(() => setChoice((last) => ({ ...last, voice })));
+    if (line !== undefined && line !== null) say(line);
+  }
+
   return (
-    <header className="flex h-13 shrink-0 items-center justify-between lg:h-22">
-      <div className="flex items-center gap-2.5 lg:gap-3">
-        <LogoMark className="h-7 w-auto" />
-        <p className="text-[1.0625rem] leading-[1.5rem] font-medium lg:text-[1.25rem] lg:leading-[1.75rem]">
+    <div ref={page} data-slot="landing" data-always-light="" className="street light">
+      <header id="street-bar">
+        <a
+          className="logo"
+          href="/"
+          aria-label="StreetThai, top of the page"
+          onClick={(event) => {
+            event.preventDefault();
+            window.scrollTo({ top: 0, behavior: "instant" });
+          }}
+        >
+          <LogoMark />
           StreetThai
-        </p>
-      </div>
-      <div className="flex items-center gap-6 text-ui-md lg:text-[0.9375rem] lg:leading-[1.375rem]">
-        <LegalLinks className="hidden gap-6 lg:flex" />
+        </a>
+        {hasFilm && (
+          <SoundButton
+            isOn={isSoundOn}
+            onTurn={() => film.current?.turnSound(isSoundOn !== true)}
+          />
+        )}
         {account !== undefined && account.status === undefined && (
-          <button
-            ref={account.ref}
-            type="button"
-            onClick={account.onSignIn}
-            className="touch-control min-h-11 min-w-11 whitespace-nowrap underline-offset-4 hover:underline max-lg:active:opacity-60"
-          >
+          <button ref={account.ref} type="button" className="sign-in" onClick={account.onSignIn}>
             Sign in
           </button>
         )}
-      </div>
-    </header>
-  );
-}
-
-interface LegalLinksProps {
-  className: string;
-}
-
-function LegalLinks({ className }: LegalLinksProps) {
-  return (
-    <nav aria-label="Legal" className={cn("text-muted-foreground", className)}>
-      {legalLinks.map(({ to, label }) => (
-        <Link
-          key={to}
-          to={to}
-          className="touch-control flex min-h-11 min-w-11 items-center justify-center transition-colors duration-120 hover:text-foreground max-lg:active:opacity-60"
+        <button
+          ref={later?.bar}
+          type="button"
+          className="small-start is-away"
+          aria-label={label}
+          data-early="start"
+          onClick={() => onAct("bar")}
         >
-          {label}
-        </Link>
-      ))}
-    </nav>
-  );
-}
-
-type WelcomeProps = Pick<LandingContent, "freePhrases"> & Pick<LandingPageProps, "account">;
-
-function Welcome({ freePhrases, account }: WelcomeProps) {
-  return (
-    <div className="@container shrink-0 pt-3.5 max-[22.5rem]:pt-1 lg:pt-4">
-      <h1 className="text-[min(2.3125rem,10.8cqi)] leading-[1.135] tracking-[-0.03em] lg:text-[4rem] lg:leading-[4.375rem] lg:tracking-[-0.035em]">
-        Speak everyday Thai
-      </h1>
-      <p className="pt-2 text-ui-lead leading-6 text-muted-foreground lg:text-[1.25rem] lg:leading-[1.75rem]">
-        {account?.status === undefined ? (
-          <>
-            Listen to short phrases and repeat them.{" "}
-            <span className="inline-block">{`The first ${freePhrases} are free.`}</span>
-          </>
-        ) : (
-          <Status {...account.status} account={account} />
-        )}
-      </p>
+          {shortLabel}
+        </button>
+      </header>
+      <main>
+        <div id="street-film">
+          <div id="street-stage">
+            <FirstGlass />
+            <div id="street-world" className="street-world" aria-hidden="true" />
+            <StreetScenes
+              street={street}
+              samples={samples}
+              words={words}
+              choice={choice}
+              onSay={say}
+              onChangeWord={changeWordThenSay}
+              onAnswer={(answer) => setChoice((last) => ({ ...last, answer }))}
+              onSayTopic={sayTopic}
+              onGoTo={(place, button) => {
+                film.current?.goTo(place);
+                say(button);
+              }}
+              first={first}
+              last={
+                <StartButton onAct={() => onAct("last")} label={label} buttonRef={later?.last} />
+              }
+            />
+          </div>
+        </div>
+        <TopicList
+          topics={street.topics}
+          samples={samples}
+          voice={choice.voice}
+          isLive={isLive}
+          words={words}
+          onSay={say}
+        />
+        <StreetQuestions words={words} />
+      </main>
+      {hasTrouble && (
+        <div className="trouble">
+          <ClipError playback={{ status: "failed" }} />
+        </div>
+      )}
+      <StreetFoot />
     </div>
   );
 }
 
-interface StatusProps extends LandingStatus {
-  account: LandingAccountWay;
-}
-
-function Status({ text, afterLink, account }: StatusProps) {
-  if (afterLink === undefined) return text;
-  return (
-    <>
-      {text}{" "}
-      <button
-        ref={account.ref}
-        type="button"
-        onClick={account.onSignIn}
-        className="relative inline-block text-foreground underline decoration-1 underline-offset-4 after:absolute after:-inset-x-2 after:-inset-y-2.5 touch-control max-lg:active:opacity-60"
-      >
-        Sign in
-      </button>{" "}
-      {afterLink}
-    </>
-  );
-}
-
-interface FirstWordProps {
-  phrase: TopicPhrase;
-}
-
-/** The phrase without its polite word, which belongs to the next page. No clip says it alone. */
-function FirstWord({ phrase }: FirstWordProps) {
-  const { words } = wordsOf(phrase.lines.male);
-  return (
-    <section className="@container shrink-0">
-      <h2 className="text-[1.125rem] leading-[1.625rem] font-medium wrap-anywhere lg:text-[1.5rem] lg:leading-[2rem]">
-        {asTitle(phrase.meaning)}
-      </h2>
-      <p className="sr-only">{spelled(words)}</p>
-      <div
-        aria-hidden="true"
-        className="mt-2 flex gap-[0.42em] text-[min(25cqi,clamp(30px,calc((100dvh-424px)/5.5),72px))] lg:mt-3 lg:text-[6rem] lg:[@media(height<50rem)]:text-[4.5rem]"
-      >
-        {words.map((word, index) => (
-          <LandingWord key={index} syllables={word} />
-        ))}
-      </div>
-      <p className="pt-4 text-ui-md text-muted-foreground max-[22.5rem]:text-ui-sm lg:pt-6">
-        The lines show how your voice moves.
-      </p>
-    </section>
-  );
-}
-
-const noAccount = "No account is needed.";
-
-interface LandingStartProps {
-  hasConversation: boolean;
-  onStart: () => void;
-  resume: Resume | undefined;
+interface FirstStartProps extends Pick<LandingPageProps, "resume" | "account"> {
   startRef: Ref<HTMLButtonElement> | undefined;
-  /** Whether nobody has just signed out here or in, so that it helps to know that no account is needed. */
-  isNew: boolean;
+  freePhrases: number;
+  onAct: () => void;
 }
 
-/** Says what Start opens. Without the conversation it leads to Home, and the way to Sound Spelling is here. */
-function LandingStart({ hasConversation, onStart, resume, startRef, isNew }: LandingStartProps) {
-  const hasIntroduction = hasConversation && resume === undefined;
+function FirstStart({ freePhrases, onAct, resume, startRef, account }: FirstStartProps) {
+  const status = account?.status;
+  const isNew = resume === undefined && status === undefined;
   return (
-    <div className="shrink-0">
-      {!hasConversation && (
-        <SoundsLink
-          name="landing-sounds"
-          className="touch-control mb-3.5 flex min-h-11 items-center justify-between text-ui-md text-muted-foreground active:opacity-60 lg:hidden"
-        >
-          {soundsTitle}
-          <Chevron direction="forward" className="size-4.5 shrink-0" />
-        </SoundsLink>
-      )}
-      <div className="flex flex-col lg:flex-row lg:items-center lg:gap-7">
-        {hasIntroduction && (
-          <div className="pb-4.5 max-[22.5rem]:pb-3 lg:order-last lg:max-w-176 lg:pb-0">
-            <h2 className="text-ui-lead font-medium max-[22.5rem]:text-ui-md">
-              {introductionCopy.title}
-            </h2>
-            <p className="pt-1 text-ui-md text-muted-foreground lg:pt-0.5">
-              {introductionCopy.text}
-              {isNew && <span className="hidden lg:inline"> {noAccount}</span>}
-            </p>
-          </div>
+    <div className={cn("start-part", !isNew && "comes-back")}>
+      <p className={cn("lead", status === undefined && "pitch")}>
+        {status === undefined || account === undefined ? (
+          <>
+            {streetWords.what} <span className="wide-only">{streetWords.examples}</span>
+          </>
+        ) : (
+          <>
+            {status.text}
+            {status.afterLink !== undefined && (
+              <>
+                {" "}
+                <button
+                  ref={account.ref}
+                  type="button"
+                  className="in-text"
+                  onClick={account.onSignIn}
+                >
+                  Sign in
+                </button>{" "}
+                {status.afterLink}
+              </>
+            )}
+          </>
         )}
-        <button
-          ref={startRef}
-          type="button"
-          data-early="start"
-          onClick={resume?.onResume ?? onStart}
-          className={cn(
-            actClassName,
-            "w-full bg-primary text-primary-foreground lg:min-w-45 lg:w-auto",
-          )}
-        >
-          {resume?.label ?? "Start"}
-        </button>
+      </p>
+      <div className="start-row">
+        <StartButton
+          onAct={onAct}
+          label={resume?.label ?? streetWords.start}
+          note={isNew ? freePhrasesNote(freePhrases).join(" ") : undefined}
+          buttonRef={startRef}
+        />
         {resume === undefined ? (
-          isNew && (
-            <p
-              className={cn(
-                "pt-3.5 text-center text-ui-sm text-muted-foreground lg:pt-0 lg:text-ui-md",
-                hasIntroduction && "lg:hidden",
-              )}
-            >
-              {noAccount}
-            </p>
+          status === undefined && (
+            <span className="note wide-only">
+              <Lines of={freePhrasesNote(freePhrases)} isLoose />
+            </span>
           )
         ) : (
-          <button
-            type="button"
-            onClick={resume.onStartAgain}
-            className="touch-control -mt-1 -mb-1.5 flex min-h-11 items-center justify-center text-ui-md underline-offset-4 hover:underline max-lg:active:opacity-60 lg:my-0"
-          >
+          <button type="button" className="start-again" onClick={resume.onStartAgain}>
             {resume.startAgain}
           </button>
         )}
-        {!hasConversation && (
-          <SoundsLink
-            name="landing-sounds-wide"
-            className="hidden items-center gap-1 rounded-full text-ui-md whitespace-nowrap underline-offset-4 hover:underline lg:inline-flex"
-          >
-            {soundsTitle}
-            <Chevron direction="forward" className="size-4.5" />
-          </SoundsLink>
-        )}
       </div>
-      <LegalLinks className="flex flex-wrap justify-center gap-x-4.5 pt-1 text-ui-sm lg:hidden" />
       <noscript>
-        <p className="pt-3 text-ui-md">StreetThai needs JavaScript to play the phrases.</p>
+        <p className="note">StreetThai needs JavaScript to play the phrases.</p>
       </noscript>
     </div>
   );
 }
 
-/** The one large button of a page before Home. */
-export const actClassName =
-  "flex min-h-16 items-center justify-center rounded-[34px] px-3 py-2 text-center text-[1.125rem] leading-[1.625rem] font-medium transition-[scale,background-color,color] duration-120 ease-settle active:scale-97 data-pressed:scale-97 motion-reduce:scale-100! lg:min-h-17 lg:px-8";
+interface StartButtonProps {
+  onAct: () => void;
+  label: string;
+  note?: string | undefined;
+  buttonRef?: Ref<HTMLButtonElement> | undefined;
+}
 
-const legalLinks = [
-  { to: "/terms", label: "Terms" },
-  { to: "/privacy", label: "Privacy" },
-  { to: "/refund", label: "Refunds" },
-] as const;
+function StartButton({ onAct, label, note, buttonRef }: StartButtonProps) {
+  return (
+    <button ref={buttonRef} type="button" className="start" data-early="start" onClick={onAct}>
+      {label}
+      {note !== undefined && <small> {note}</small>}
+    </button>
+  );
+}
+
+interface PlainPageProps extends Pick<LandingPageProps, "account"> {
+  children: ReactNode;
+}
+
+function PlainPage({ account, children }: PlainPageProps) {
+  return (
+    <main data-slot="landing" className={cn("street is-plain", landingClassName)}>
+      <header className="flex h-13 shrink-0 items-center justify-between lg:h-22">
+        <span className="logo">
+          <LogoMark />
+          StreetThai
+        </span>
+        {account !== undefined && account.status === undefined && (
+          <button ref={account.ref} type="button" className="sign-in" onClick={account.onSignIn}>
+            Sign in
+          </button>
+        )}
+      </header>
+      <h1 className="large-title">
+        <Lines of={streetWords.title} isLoose />
+      </h1>
+      {children}
+      <span className="flex-1" />
+      <LegalLinks className="flex flex-wrap justify-center gap-x-4.5 text-ui-sm lg:justify-start" />
+    </main>
+  );
+}
+
+const troubleStays = 6000;

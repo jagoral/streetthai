@@ -82,6 +82,17 @@ export function shownTheme(): PaintedTheme {
   return document.documentElement.classList.contains("dark") ? "dark" : "light";
 }
 
+export function paintAroundPage(): void {
+  const isAlwaysLight = document.querySelector("[data-always-light]") !== null;
+  const { background } = designTokens[isAlwaysLight ? "light" : shownTheme()].color;
+  const own = document.head.querySelector<HTMLMetaElement>('meta[name="theme-color"]:not([media])');
+  const bar = own ?? document.createElement("meta");
+  bar.name = "theme-color";
+  bar.content = background;
+  if (own === null) document.head.prepend(bar);
+  document.body.style.backgroundColor = isAlwaysLight ? background : "";
+}
+
 const darkQuery = "(prefers-color-scheme: dark)";
 
 const ThemeContext = createContext<ThemeState>({
@@ -110,16 +121,7 @@ function applyTheme(theme: Theme): void {
     delete root.dataset.themeChange;
   }
   root.style.colorScheme = resolved;
-  paintBrowserBar(resolved);
-}
-
-/** Gives the browser bar the colour of the page, before the tags in the head that follow the device. */
-function paintBrowserBar(theme: PaintedTheme): void {
-  const own = document.head.querySelector<HTMLMetaElement>('meta[name="theme-color"]:not([media])');
-  const bar = own ?? document.createElement("meta");
-  bar.name = "theme-color";
-  bar.content = designTokens[theme].color.background;
-  if (own === null) document.head.prepend(bar);
+  paintAroundPage();
 }
 
 function readTheme(storageKey: string): string | null {

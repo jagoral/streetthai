@@ -1,0 +1,2002 @@
+[
+  {
+    "topicId": "greetings",
+    "id": "how-much",
+    "status": "generated",
+    "meaning": "How much is this?",
+    "lines": {
+      "male": {
+        "thai": "อันนี้เท่าไหร่ครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "an",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "níi",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "tâo",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "rài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["thing", "this", "how much"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/how-much-male-1fb9e40456a6.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.2, 0.46, 1.14, 1.44, 1.76],
+            "ends": [0.46, 0.9, 1.44, 1.76, 2.02],
+            "length": 2.22
+          }
+        }
+      },
+      "female": {
+        "thai": "อันนี้เท่าไหร่คะ",
+        "particle": "ká",
+        "syllables": [
+          {
+            "soundSpelling": "an",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "níi",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "tâo",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "rài",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["thing", "this", "how much"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/how-much-female-66807e2d924f.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.1, 0.36, 0.92, 1.24, 1.6],
+            "ends": [0.34, 0.76, 1.24, 1.58, 1.84],
+            "length": 2.04
+          }
+        }
+      }
+    }
+  },
+  {
+    "topicId": "introducing-yourself",
+    "id": "live-here",
+    "status": "generated",
+    "meaning": "I live here.",
+    "lines": {
+      "male": {
+        "thai": "อยู่ที่นี่ครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "yùu",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "tîi",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "nîi",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["live", "here"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/introducing-yourself/live-here-male-5c5aca97bf2a.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.6, 0.8, 1.16],
+            "ends": [0.6, 0.8, 1.16, 1.46],
+            "length": 1.62
+          }
+        }
+      },
+      "female": {
+        "thai": "อยู่ที่นี่ค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "yùu",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "tîi",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "nîi",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["live", "here"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/introducing-yourself/live-here-female-77c8c3a38689.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.5, 0.68, 1.04],
+            "ends": [0.48, 0.68, 1.04, 1.32],
+            "length": 1.54
+          }
+        }
+      }
+    }
+  },
+  {
+    "topicId": "first-days",
+    "id": "not-spicy",
+    "status": "generated",
+    "meaning": "Not spicy, please.",
+    "lines": {
+      "male": {
+        "thai": "ไม่เผ็ดครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "mâi",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "pèt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["not", "spicy"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/not-spicy-male-464eb2a678b6.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.3, 0.6, 1],
+            "ends": [0.6, 0.98, 1.44],
+            "length": 1.72
+          }
+        }
+      },
+      "female": {
+        "thai": "ไม่เผ็ดค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "mâi",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "pèt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["not", "spicy"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/not-spicy-female-3265673758b0.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.22, 0.5, 0.96],
+            "ends": [0.46, 0.92, 1.34],
+            "length": 1.57
+          }
+        }
+      }
+    }
+  },
+  {
+    "topicId": "reactions",
+    "id": "so-cute",
+    "status": "generated",
+    "meaning": "So cute!",
+    "lines": {
+      "male": {
+        "thai": "น่ารักจังครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "nâa",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "rák",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "jang",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["cute", "so"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/reactions/so-cute-male-701309bd42d7.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.32, 0.68, 0.98, 1.26],
+            "ends": [0.66, 0.98, 1.26, 1.64],
+            "length": 1.91
+          }
+        }
+      },
+      "female": {
+        "thai": "น่ารักจังค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "nâa",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "rák",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "jang",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["cute", "so"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/reactions/so-cute-female-71df81dac9eb.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.6, 0.9, 1.24],
+            "ends": [0.58, 0.9, 1.24, 1.64],
+            "length": 1.85
+          }
+        }
+      }
+    }
+  },
+  {
+    "topicId": "about-me",
+    "id": "staying-another-month",
+    "status": "generated",
+    "meaning": "I'm staying another month.",
+    "lines": {
+      "male": {
+        "thai": "อยู่อีกเดือนนึงครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "yùu",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ìik",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dʉan",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nʉng",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["stay", "another", "month", "one"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/about-me/staying-another-month-male-6010238f41cf.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.58, 0.78, 1.14, 1.34],
+            "ends": [0.58, 0.78, 1.14, 1.34, 1.64],
+            "length": 2.01
+          }
+        }
+      },
+      "female": {
+        "thai": "อยู่อีกเดือนนึงค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "yùu",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ìik",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dʉan",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nʉng",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["stay", "another", "month", "one"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/about-me/staying-another-month-female-b00f1baa91e1.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.52, 0.7, 1.12, 1.4],
+            "ends": [0.5, 0.7, 1.12, 1.4, 1.68],
+            "length": 1.96
+          }
+        }
+      }
+    }
+  },
+  {
+    "topicId": "street-food",
+    "id": "iced-coffee",
+    "status": "generated",
+    "meaning": "One iced coffee, please.",
+    "lines": {
+      "male": {
+        "thai": "กาแฟเย็นแก้วนึงครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "gaa",
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "fɛɛ",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "yen",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gɛ̂ɛo",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nʉng",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["coffee", "iced", "glass", "one"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/street-food/iced-coffee-male-0c7a2a7ec030.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.44, 0.72, 1.08, 1.36, 1.56],
+            "ends": [0.44, 0.72, 1.08, 1.36, 1.56, 1.82],
+            "length": 1.99
+          }
+        }
+      },
+      "female": {
+        "thai": "กาแฟเย็นแก้วนึงค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "gaa",
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "fɛɛ",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "yen",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gɛ̂ɛo",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nʉng",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["coffee", "iced", "glass", "one"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/street-food/iced-coffee-female-fb66335b591a.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.08, 0.24, 0.52, 0.88, 1.18, 1.46],
+            "ends": [0.24, 0.52, 0.88, 1.18, 1.46, 1.7],
+            "length": 1.91
+          }
+        }
+      }
+    }
+  },
+  {
+    "topicId": "shopping",
+    "id": "lower-the-price",
+    "status": "generated",
+    "meaning": "Can you lower the price?",
+    "lines": {
+      "male": {
+        "thai": "ลดได้ไหมครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "lót",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dâai",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["lower price", "can", "yes or no?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/shopping/lower-the-price-male-a6ac28794f8e.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.52, 0.76, 0.94],
+            "ends": [0.52, 0.76, 0.94, 1.28],
+            "length": 1.49
+          }
+        }
+      },
+      "female": {
+        "thai": "ลดได้ไหมคะ",
+        "particle": "ká",
+        "syllables": [
+          {
+            "soundSpelling": "lót",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dâai",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["lower price", "can", "yes or no?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/shopping/lower-the-price-female-a2c56f5b2a6d.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.24, 0.5, 0.76, 0.96],
+            "ends": [0.5, 0.76, 0.96, 1.24],
+            "length": 1.54
+          }
+        }
+      }
+    }
+  },
+  {
+    "topicId": "getting-around",
+    "id": "use-meter",
+    "status": "generated",
+    "meaning": "Will you use the meter?",
+    "lines": {
+      "male": {
+        "thai": "กดมิเตอร์ไหมครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "gòt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mí",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "dtə̂ə",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["press", "meter", "yes or no?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/use-meter-male-9e728ea34254.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.16, 0.46, 0.58, 0.98, 1.16],
+            "ends": [0.46, 0.58, 0.98, 1.14, 1.48],
+            "length": 1.65
+          }
+        }
+      },
+      "female": {
+        "thai": "กดมิเตอร์ไหมคะ",
+        "particle": "ká",
+        "syllables": [
+          {
+            "soundSpelling": "gòt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mí",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "dtə̂ə",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["press", "meter", "yes or no?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/use-meter-female-e35eacc03d64.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.1, 0.34, 0.48, 0.8, 1.02],
+            "ends": [0.34, 0.46, 0.8, 1.02, 1.24],
+            "length": 1.46
+          }
+        }
+      }
+    }
+  },
+  {
+    "topicId": "opinions",
+    "id": "just-joking",
+    "status": "generated",
+    "meaning": "I'm just joking.",
+    "lines": {
+      "male": {
+        "thai": "ล้อเล่นครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "lɔ́ɔ",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "lên",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["joking"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/opinions/just-joking-male-ee2e29b2a7f9.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.22, 0.5, 0.98],
+            "ends": [0.5, 0.98, 1.6],
+            "length": 1.83
+          }
+        }
+      },
+      "female": {
+        "thai": "ล้อเล่นค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "lɔ́ɔ",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "lên",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["joking"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/opinions/just-joking-female-2a92cfe700b7.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.24, 0.5, 0.96],
+            "ends": [0.5, 0.96, 1.5],
+            "length": 1.7
+          }
+        }
+      }
+    }
+  },
+  {
+    "topicId": "weather",
+    "id": "its-raining",
+    "status": "generated",
+    "meaning": "It's raining.",
+    "lines": {
+      "male": {
+        "thai": "ฝนตกครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "fǒn",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dtòk",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rain", "fall"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/weather/its-raining-male-ca2e0c0234b4.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.24, 0.62, 0.94],
+            "ends": [0.6, 0.92, 1.26],
+            "length": 1.46
+          }
+        }
+      },
+      "female": {
+        "thai": "ฝนตกค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "fǒn",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dtòk",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["rain", "fall"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/weather/its-raining-female-1eb8e77135e8.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.24, 0.64, 1.02],
+            "ends": [0.64, 1, 1.38],
+            "length": 1.62
+          }
+        }
+      }
+    }
+  },
+  {
+    "topicId": "free-time",
+    "id": "like-it-a-lot",
+    "status": "generated",
+    "meaning": "I like it a lot.",
+    "lines": {
+      "male": {
+        "thai": "ชอบมากครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "chɔ̂ɔp",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mâak",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["like", "very much"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/free-time/like-it-a-lot-male-d18343d2df4d.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.24, 0.74, 1.14],
+            "ends": [0.7, 1.14, 1.56],
+            "length": 1.85
+          }
+        }
+      },
+      "female": {
+        "thai": "ชอบมากค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "chɔ̂ɔp",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mâak",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["like", "very much"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/free-time/like-it-a-lot-female-4a6c2668a089.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.24, 0.72, 1.14],
+            "ends": [0.68, 1.14, 1.46],
+            "length": 1.7
+          }
+        }
+      }
+    }
+  },
+  {
+    "topicId": "fruit",
+    "id": "try-a-piece",
+    "status": "generated",
+    "meaning": "Can I try a piece?",
+    "lines": {
+      "male": {
+        "thai": "ชิมได้ไหมครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "chim",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dâai",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["taste", "can", "yes or no?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/fruit/try-a-piece-male-a43d5b2d376b.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.32, 0.66, 0.92, 1.1],
+            "ends": [0.66, 0.92, 1.1, 1.46],
+            "length": 1.7
+          }
+        }
+      },
+      "female": {
+        "thai": "ชิมได้ไหมคะ",
+        "particle": "ká",
+        "syllables": [
+          {
+            "soundSpelling": "chim",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dâai",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["taste", "can", "yes or no?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/fruit/try-a-piece-female-5eab07c680f1.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.62, 0.92, 1.14],
+            "ends": [0.62, 0.92, 1.14, 1.4],
+            "length": 1.65
+          }
+        }
+      }
+    }
+  },
+  {
+    "topicId": "colours-clothes",
+    "id": "try-it-on",
+    "status": "generated",
+    "meaning": "Can I try it on?",
+    "lines": {
+      "male": {
+        "thai": "ลองได้ไหมครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "lɔɔng",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dâai",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["try", "can", "yes or no?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/colours-clothes/try-it-on-male-865956835095.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.58, 0.82, 1.02],
+            "ends": [0.58, 0.82, 1, 1.32],
+            "length": 1.54
+          }
+        }
+      },
+      "female": {
+        "thai": "ลองได้ไหมคะ",
+        "particle": "ká",
+        "syllables": [
+          {
+            "soundSpelling": "lɔɔng",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dâai",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mái",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["try", "can", "yes or no?"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/colours-clothes/try-it-on-female-a49bd4bf28c9.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.3, 0.62, 0.86, 1.06],
+            "ends": [0.62, 0.84, 1.06, 1.32],
+            "length": 1.57
+          }
+        }
+      }
+    }
+  },
+  {
+    "topicId": "transport",
+    "id": "getting-off-here",
+    "status": "generated",
+    "meaning": "I'm getting off here.",
+    "lines": {
+      "male": {
+        "thai": "ลงตรงนี้ครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "long",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dtrong",
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "níi",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["get off", "here"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/transport/getting-off-here-male-e29ae565c99b.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.32, 0.64, 0.94, 1.26],
+            "ends": [0.64, 0.92, 1.26, 1.6],
+            "length": 1.83
+          }
+        }
+      },
+      "female": {
+        "thai": "ลงตรงนี้ค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "long",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "dtrong",
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "níi",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["get off", "here"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/transport/getting-off-here-female-9992bfd03a75.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.3, 0.58, 0.86, 1.2],
+            "ends": [0.58, 0.86, 1.2, 1.5],
+            "length": 1.72
+          }
+        }
+      }
+    }
+  },
+  {
+    "topicId": "hotel",
+    "id": "gecko-in-my-room",
+    "status": "generated",
+    "meaning": "There's a gecko in my room!",
+    "lines": {
+      "male": {
+        "thai": "มีจิ้งจกในห้องครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "mii",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "jîng",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "jòk",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "hɔ̂ng",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["have", "gecko", "in", "room"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/hotel/gecko-in-my-room-male-1845ea3da971.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.28, 0.64, 1, 1.22, 1.52, 1.84],
+            "ends": [0.64, 1, 1.22, 1.52, 1.84, 2.12],
+            "length": 2.19
+          }
+        }
+      },
+      "female": {
+        "thai": "มีจิ้งจกในห้องค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "mii",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "jîng",
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "jòk",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "hɔ̂ng",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["have", "gecko", "in", "room"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/hotel/gecko-in-my-room-female-24b67fa53ce0.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.2, 0.54, 0.9, 1.12, 1.42, 1.78],
+            "ends": [0.52, 0.88, 1.12, 1.4, 1.78, 2.06],
+            "length": 2.25
+          }
+        }
+      }
+    }
+  },
+  {
+    "topicId": "out-and-about",
+    "id": "wifi-password",
+    "status": "generated",
+    "meaning": "What is the Wi-Fi password?",
+    "lines": {
+      "male": {
+        "thai": "รหัสไวไฟอะไรครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "rá",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "hàt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "wai",
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "fai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "à",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "rai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["password", "Wi-Fi", "what"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/wifi-password-male-9c0320e8e6d7.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.28, 0.64, 0.96, 1.32, 1.4, 1.68],
+            "ends": [0.28, 0.64, 0.96, 1.32, 1.4, 1.66, 1.98],
+            "length": 2.14
+          }
+        }
+      },
+      "female": {
+        "thai": "รหัสไวไฟอะไรคะ",
+        "particle": "ká",
+        "syllables": [
+          {
+            "soundSpelling": "rá",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "hàt",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "wai",
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "fai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "à",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "rai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "ká",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["password", "Wi-Fi", "what"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/wifi-password-female-55d8603096aa.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.16, 0.28, 0.6, 0.88, 1.2, 1.28, 1.54],
+            "ends": [0.24, 0.6, 0.84, 1.2, 1.28, 1.54, 1.78],
+            "length": 1.99
+          }
+        }
+      }
+    }
+  },
+  {
+    "topicId": "home",
+    "id": "aircon-not-cold",
+    "status": "generated",
+    "meaning": "The air conditioner isn't cold.",
+    "lines": {
+      "male": {
+        "thai": "แอร์ไม่เย็นครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "ɛɛ",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mâi",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "yen",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["air conditioner", "not", "cold"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/aircon-not-cold-male-baf50529b856.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.98, 1.2, 1.58],
+            "ends": [0.98, 1.2, 1.58, 1.88],
+            "length": 2.12
+          }
+        }
+      },
+      "female": {
+        "thai": "แอร์ไม่เย็นค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "ɛɛ",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mâi",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "yen",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["air conditioner", "not", "cold"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/aircon-not-cold-female-eeb5f4d9f39f.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.1, 0.78, 1.02, 1.46],
+            "ends": [0.58, 1.02, 1.44, 1.74],
+            "length": 1.93
+          }
+        }
+      }
+    }
+  },
+  {
+    "topicId": "errands",
+    "id": "just-a-trim",
+    "status": "generated",
+    "meaning": "Just a trim, please.",
+    "lines": {
+      "male": {
+        "thai": "เล็มนิดหน่อยครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "lem",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nít",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "nɔ̀i",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["trim", "a little"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/errands/just-a-trim-male-c06943171bc0.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.7, 0.96, 1.3],
+            "ends": [0.7, 0.94, 1.3, 1.58],
+            "length": 1.78
+          }
+        }
+      },
+      "female": {
+        "thai": "เล็มนิดหน่อยค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "lem",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nít",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "nɔ̀i",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["trim", "a little"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/errands/just-a-trim-female-ed8be33c75bf.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.24, 0.58, 0.82, 1.22],
+            "ends": [0.56, 0.82, 1.22, 1.5],
+            "length": 1.78
+          }
+        }
+      }
+    }
+  },
+  {
+    "topicId": "plans",
+    "id": "lets-go-eat",
+    "status": "generated",
+    "meaning": "Let's go eat!",
+    "lines": {
+      "male": {
+        "thai": "ไปกินข้าวกันครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "bpai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gin",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gan",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["go", "eat", "meal", "together"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/plans/lets-go-eat-male-d588348fa1ca.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.08, 0.28, 0.62, 0.9, 1.12],
+            "ends": [0.28, 0.6, 0.9, 1.12, 1.44],
+            "length": 1.67
+          }
+        }
+      },
+      "female": {
+        "thai": "ไปกินข้าวกันค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "bpai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gin",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâao",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "gan",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["go", "eat", "meal", "together"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/plans/lets-go-eat-female-b05c0db36ebf.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.08, 0.26, 0.58, 0.88, 1.12],
+            "ends": [0.24, 0.52, 0.88, 1.1, 1.44],
+            "length": 1.67
+          }
+        }
+      }
+    }
+  },
+  {
+    "topicId": "sea",
+    "id": "one-coconut",
+    "status": "generated",
+    "meaning": "One coconut, please.",
+    "lines": {
+      "male": {
+        "thai": "ขอมะพร้าวลูกนึงครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "kɔ̌ɔ",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "má",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "práao",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "lûuk",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nʉng",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["may I have", "coconut", "fruit", "one"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/sea/one-coconut-male-cf214292a39e.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.26, 0.58, 0.8, 1.42, 1.74, 2],
+            "ends": [0.54, 0.78, 1.42, 1.74, 1.98, 2.3],
+            "length": 2.4
+          }
+        }
+      },
+      "female": {
+        "thai": "ขอมะพร้าวลูกนึงค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "kɔ̌ɔ",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "má",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "práao",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "lûuk",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nʉng",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["may I have", "coconut", "fruit", "one"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/sea/one-coconut-female-fcde7769643d.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.48, 0.7, 1.2, 1.48, 1.78],
+            "ends": [0.48, 0.68, 1.2, 1.48, 1.78, 2.02],
+            "length": 2.22
+          }
+        }
+      }
+    }
+  },
+  {
+    "topicId": "visiting",
+    "id": "smells-so-good",
+    "status": "generated",
+    "meaning": "It smells so good!",
+    "lines": {
+      "male": {
+        "thai": "หอมมากครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "hɔ̌ɔm",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mâak",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["smells good", "very"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/visiting/smells-so-good-male-98a406f5b5fc.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.22, 0.7, 1.1],
+            "ends": [0.7, 1.1, 1.44],
+            "length": 1.78
+          }
+        }
+      },
+      "female": {
+        "thai": "หอมมากค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "hɔ̌ɔm",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "mâak",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["smells good", "very"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/visiting/smells-so-good-female-beb81aa5a1e3.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.2, 0.7, 1.1],
+            "ends": [0.7, 1.1, 1.48],
+            "length": 1.65
+          }
+        }
+      }
+    }
+  },
+  {
+    "topicId": "special-days",
+    "id": "happy-birthday",
+    "status": "generated",
+    "meaning": "Happy birthday!",
+    "lines": {
+      "male": {
+        "thai": "สุขสันต์วันเกิดครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "sùk",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "sǎn",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "wan",
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "gə̀ət",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["happy", "birthday"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/special-days/happy-birthday-male-df6d1bd58ca2.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.22, 0.54, 0.84, 1, 1.48],
+            "ends": [0.5, 0.84, 1, 1.48, 1.84],
+            "length": 2.04
+          }
+        }
+      },
+      "female": {
+        "thai": "สุขสันต์วันเกิดค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "sùk",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "sǎn",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "wan",
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "gə̀ət",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["happy", "birthday"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/special-days/happy-birthday-female-3f4fc8eaf7c5.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.24, 0.56, 0.88, 1.06, 1.58],
+            "ends": [0.54, 0.88, 1.06, 1.58, 1.94],
+            "length": 2.17
+          }
+        }
+      }
+    }
+  },
+  {
+    "topicId": "health",
+    "id": "dont-feel-well",
+    "status": "generated",
+    "meaning": "I don't feel well.",
+    "lines": {
+      "male": {
+        "thai": "ไม่สบายครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "mâi",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "sà",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "baai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["not", "well"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/health/dont-feel-well-male-5197da96c248.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.36, 0.62, 0.8, 1.18],
+            "ends": [0.62, 0.7, 1.18, 1.52],
+            "length": 1.78
+          }
+        }
+      },
+      "female": {
+        "thai": "ไม่สบายค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "mâi",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "sà",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "baai",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["not", "well"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/health/dont-feel-well-female-17833ecb1a7c.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.2, 0.5, 0.66, 1.12],
+            "ends": [0.48, 0.58, 1.12, 1.42],
+            "length": 1.7
+          }
+        }
+      }
+    }
+  },
+  {
+    "topicId": "muay-thai",
+    "id": "one-more-round",
+    "status": "generated",
+    "meaning": "One more round!",
+    "lines": {
+      "male": {
+        "thai": "อีกยกครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "ìik",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "yók",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["one more", "round"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/one-more-round-male-018eae70153d.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.12, 0.64, 1],
+            "ends": [0.64, 1, 1.36],
+            "length": 1.59
+          }
+        }
+      },
+      "female": {
+        "thai": "อีกยกค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "ìik",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "yók",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["one more", "round"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/one-more-round-female-84c36742bb78.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.12, 0.6, 0.96],
+            "ends": [0.56, 0.96, 1.26],
+            "length": 1.54
+          }
+        }
+      }
+    }
+  }
+]
