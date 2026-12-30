@@ -98,3 +98,12 @@ export function isInPicture(button: Element): boolean {
 export function hits(button: Element, x: number, y: number): boolean {
   return button.contains(document.elementFromPoint(x, y));
 }
+
+export function meets(one: Box, other: Box): boolean {
+  return (
+    one.left < other.left + other.width &&
+    other.left < one.left + one.width &&
+    one.top < other.top + other.height &&
+    other.top < one.top + one.height
+  );
+}

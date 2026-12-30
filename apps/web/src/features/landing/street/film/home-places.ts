@@ -172,7 +172,7 @@ interface Spot {
 const widePlaces: Readonly<Record<string, Spot>> = {
   percent: { x: 402, y: 412 },
   ahead: { x: 1090, y: 290 },
-  come: { x: 896, y: 237 },
+  come: { x: 876, y: 237 },
 };
 
 const tallPlaces: Readonly<Record<string, Spot>> = {

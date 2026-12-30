@@ -755,7 +755,7 @@ html[data-snaps]:not([data-glides]) {
   }
 
   #street-end .at-home .english {
-    font-size: max(calc(1rem * var(--least)), calc(20 * var(--u)));
+    font-size: max(calc(0.875rem * var(--least)), calc(20 * var(--u)));
     margin: 0;
   }
 
@@ -782,6 +782,12 @@ html[data-snaps]:not([data-glides]) {
     #street-end .trial {
       flex: 0 1 max(calc(400 * var(--u)), 190px);
       margin: 0;
+    }
+  }
+
+  @media (min-aspect-ratio: 6/5) and (max-height: 539px) {
+    #street-end .at-home .meaning {
+      display: none;
     }
   }
 

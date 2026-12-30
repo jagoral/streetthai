@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { boxOf, changeSize, type Box } from "./screen-checks.ts";
 import {
+  meets,
   useStreetPage,
   mountFilm,
   goTo,
@@ -243,15 +244,6 @@ test.for([
     }
   },
 );
-
-function meets(one: Box, other: Box): boolean {
-  return (
-    one.left < other.left + other.width &&
-    other.left < one.left + one.width &&
-    one.top < other.top + other.height &&
-    other.top < one.top + one.height
-  );
-}
 
 function leastGap(texts: readonly Element[]): number {
   const boxes = texts.map((text) => {

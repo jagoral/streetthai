@@ -6,7 +6,7 @@ import { createSprings, swing } from "../src/features/landing/street/film/spring
 import { poseAt } from "../src/features/landing/street/film/tracks.ts";
 import { street } from "./landing-harness.tsx";
 import { boxOf, type PageSize } from "./screen-checks.ts";
-import { useStreetPage, mountFilm, goTo, inScene } from "./street-film-harness.tsx";
+import { meets, useStreetPage, mountFilm, goTo, inScene } from "./street-film-harness.tsx";
 
 useStreetPage();
 
@@ -52,6 +52,23 @@ test.for(rideWindows)(
     expect(play?.top).toBeGreaterThan(title?.bottom ?? Number.NaN);
     expect(words?.top).toBeGreaterThan((play?.bottom ?? Number.NaN) - size[1] / 50);
     expect(words?.top).toBeLessThan(size[1] / 2);
+  },
+);
+
+test.for([
+  [667, 375],
+  [844, 390],
+  [1024, 768],
+  [1440, 900],
+] as const)(
+  "in a window of %i by %i the lines of the last scene lie clear of each other",
+  async ([width, height]) => {
+    await page.viewport(width, height);
+    const { landing } = await mountFilm();
+    const lines = [...landing.querySelectorAll("#street-end .at-home")].map(boxOf);
+    expect(lines).toHaveLength(3);
+    for (const [at, line] of lines.entries())
+      expect(lines.slice(at + 1).some((other) => meets(line, other))).toBe(false);
   },
 );
 
