@@ -24,6 +24,26 @@ test("Start on the first screen keeps the focus that it gets while the page stan
   expect(started).toHaveLength(1);
 });
 
+test("Start keeps the focus that it had before the film began", async () => {
+  const { promise: filmIsHere, resolve: bringFilm } = Promise.withResolvers<void>();
+  const { started } = mountLanding({
+    loadFilm: async () => {
+      await filmIsHere;
+      return loadStreetFilm();
+    },
+  });
+  await expect.element(page.getByRole("heading", { level: 1 })).toBeVisible();
+  window.scrollTo({ top: 5 * window.innerHeight, behavior: "instant" });
+  const start = document.querySelector<HTMLElement>("#street-glass .start");
+  start?.focus();
+  bringFilm();
+  await expect.poll(() => document.querySelector(".street.has-film")).not.toBeNull();
+  await userEvent.keyboard("{Enter}");
+  expect(started).toHaveLength(1);
+  expect(document.activeElement).toBe(start);
+  expect(scenesInPicture()).toEqual(["street-glass"]);
+});
+
 test("the arrow keys go along the string of lights", async () => {
   mountLanding({ loadFilm: loadStreetFilm });
   await expect.poll(() => document.querySelector(".street.has-film")).not.toBeNull();

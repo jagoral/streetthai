@@ -33,6 +33,15 @@ export function listenToFocus(options: FocusOptions): void {
   );
 }
 
+export function sceneInFocus(page: HTMLElement): StopName | undefined {
+  const { activeElement } = document;
+  const scene = activeElement?.closest<HTMLElement>(".scene");
+  if (!activeElement || !scene || scene === activeElement || !page.contains(scene))
+    return undefined;
+  const { top, bottom } = activeElement.getBoundingClientRect();
+  return bottom > 0 && top < window.innerHeight ? stopNamed(scene.dataset["stop"]) : undefined;
+}
+
 /** Tab and a screen reader then go on from the scene that a key or the wheel has led to. */
 export function focusScene(page: HTMLElement, shown: Shown): void {
   const scene =

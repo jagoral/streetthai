@@ -71,6 +71,7 @@ export const Route = createFileRoute("/_tabs/")({
     ]);
     return { home, landing, street };
   },
+  staleTime: Number.POSITIVE_INFINITY,
   head: () => ({ links: [{ rel: "preconnect", href: soundAddress }] }),
   component: FirstPage,
 });

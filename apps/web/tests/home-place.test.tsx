@@ -30,6 +30,21 @@ const twoTopicPacks = [
 ];
 const twoTopics = createContentCatalog("internal", libraryFrom(twoTopicPacks));
 
+test("whoever comes back to the landing page finds the same content, so its film goes on as one", async () => {
+  const { router } = await mountApp("/", { isNew: true });
+  const isIdle = () => router.state.matches.every(({ isFetching }) => isFetching === false);
+  const contentOfPage = () => router.state.matches.at(-1)?.loaderData;
+  await expect.poll(isIdle).toBe(true);
+  const before = contentOfPage();
+  expect(before).toBeDefined();
+  await router.navigate({ to: "/phrases" });
+  router.history.back();
+  await expect.poll(() => router.state.location.pathname).toBe("/");
+  await router.load();
+  await expect.poll(isIdle).toBe(true);
+  expect(contentOfPage()).toBe(before);
+});
+
 test("a phrase that was only opened stays the next one on Home, until it was heard", async () => {
   const local = new Map<string, string>();
   const { audio, router } = await mountApp("/", { local });

@@ -9,7 +9,7 @@ import { wearFilmStyle } from "./film-style.ts";
 import { buildFilmSet, type FilmSet } from "./film-set.ts";
 import { fitTopicLine } from "./home-places.ts";
 import { windowSeen, type WindowSeen } from "./film-window.ts";
-import { focusScene, listenToFocus } from "./focus.ts";
+import { focusScene, listenToFocus, sceneInFocus } from "./focus.ts";
 import { createGlide, jumpTo } from "./glide.ts";
 import { writeFurtherTitles } from "./further-titles.ts";
 import { listenToHandle } from "./handle.ts";
@@ -51,6 +51,7 @@ function runFilm(
   const { page, street, samples, audio, isStill, isSoundOn, onSound, onTrouble, onTopic } = options;
   let { choice } = options;
   const { signal } = ending;
+  const focused = sceneInFocus(page);
   wearFilmStyle(signal);
   const lines = createSpokenLines(wardrobe);
   const springs = createSprings();
@@ -252,7 +253,9 @@ function runFilm(
     ruler.remove();
   });
   writeFurtherTitles({ page, topics: street.topics.length, signal });
-  build();
+  build(() => {
+    if (focused !== undefined) jumpTo(set().map.placeOf(focused));
+  });
   window.addEventListener("resize", fitWindow, { signal });
   const getStudio = () => set().studio;
   listenToTouches({
