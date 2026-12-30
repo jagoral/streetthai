@@ -12,6 +12,7 @@ import { windowSeen, type WindowSeen } from "./film-window.ts";
 import { focusScene, listenToFocus } from "./focus.ts";
 import { createGlide, jumpTo } from "./glide.ts";
 import { listenToHandle } from "./handle.ts";
+import { listenToLightKeys } from "./light-keys.ts";
 import { firstLights, isLightStop, stopOfLight, type LightStop } from "./light-stops.ts";
 import { rememberListPlace } from "./list-place.ts";
 import { createLoop } from "./loop.ts";
@@ -113,7 +114,7 @@ function runFilm(
     const stop = lightStopFor(at);
     set().lamps.choose(at, stop);
     fitTopicLine(getStudio());
-    if (getStudio().room.isPhone) shining.set(stop, at);
+    if (getStudio().room.isPhone) for (const one of [stop, stopOfLight(at)]) shining.set(one, at);
     clearTimeout(nextClip);
     nextClip = setTimeout(() => clips.load(lineOfTopic(at), choice), stayOnLight);
   }
@@ -267,6 +268,8 @@ function runFilm(
     getMap: () => set().map,
     isPhone: () => getStudio().room.isPhone,
   });
+  for (const place of findAll(film, "section.scene")) wardrobe.attribute(place, "tabindex", "-1");
+  listenToLightKeys({ page, signal, getChosen: () => choice.topicAt, onChoose: onTopic });
   listenToSteps({
     page,
     signal,

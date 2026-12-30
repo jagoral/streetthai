@@ -229,7 +229,7 @@ test("a double click on Play says the line once", async () => {
   expect(film.said).toHaveLength(1);
 });
 
-test("a light shows its Topic, and the arrow keys go along the string", async () => {
+test("a light shows its Topic", async () => {
   await page.viewport(1440, 900);
   const { film } = mountLanding();
   await expect.poll(() => film.options).toBeDefined();
@@ -240,13 +240,7 @@ test("a light shows its Topic, and the arrow keys go along the string", async ()
   lights[14]?.click();
   await expect.poll(shown).toContain("There’s a gecko in my room!");
   expect([film.choices.at(-1)?.topicAt, film.said.at(-1)]).toEqual([14, "topic"]);
-  lights[14]?.focus();
-  await userEvent.keyboard("{ArrowRight}");
-  await expect.poll(shown).toContain("What is the Wi-Fi password?");
-  expect(document.activeElement).toBe(lights[15]);
-  await userEvent.keyboard("{End}{ArrowRight}");
-  await expect.poll(shown).toContain("Muay Thai");
-  expect(lights[23]?.getAttribute("aria-pressed")).toBe("true");
+  expect(lights[14]?.getAttribute("aria-pressed")).toBe("true");
 });
 
 const brokenFilms: Readonly<Record<string, LoadStreetFilm>> = {

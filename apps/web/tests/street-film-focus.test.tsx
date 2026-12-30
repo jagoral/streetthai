@@ -24,6 +24,20 @@ test("Start on the first screen keeps the focus that it gets while the page stan
   expect(started).toHaveLength(1);
 });
 
+test("the arrow keys go along the string of lights", async () => {
+  mountLanding({ loadFilm: loadStreetFilm });
+  await expect.poll(() => document.querySelector(".street.has-film")).not.toBeNull();
+  const lights = [...document.querySelectorAll<HTMLElement>(".bulb")];
+  lights[0]?.focus();
+  await userEvent.keyboard("{ArrowRight}");
+  await expect.poll(topicShown).toBe("Getting to know people");
+  expect(document.activeElement).toBe(lights[1]);
+  await userEvent.keyboard("{End}{ArrowRight}");
+  await expect.poll(topicShown).toBe("Muay Thai");
+  expect(document.activeElement).toBe(lights[23]);
+  expect(lights.filter(({ tabIndex }) => tabIndex === 0)).toEqual([lights[23]]);
+});
+
 function scenesInPicture(): readonly string[] {
   return [...document.querySelectorAll(".scene:not(.is-gone)")].map(({ id }) => id);
 }
@@ -51,3 +65,7 @@ test("a key that leads on leaves no focus ring on the Play that was clicked befo
   await expect.poll(scenesInPicture).toEqual(["street-app"]);
   expect(document.activeElement?.id).toBe("street-app");
 });
+
+function topicShown(): string | null | undefined {
+  return document.querySelector(".topic-card:not(.is-out) .topic-name")?.textContent;
+}
