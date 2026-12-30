@@ -73,10 +73,10 @@ test("in the scene of near Tab reaches both words without leaving it", async () 
   mountLanding({ loadFilm: loadStreetFilm });
   await expect.poll(() => document.querySelector(".street.has-film")).not.toBeNull();
   const gap = document.querySelectorAll<HTMLElement>(".stop")[1]?.offsetTop ?? 0;
-  for (let stop = 1; stop <= 6; stop++) {
-    await userEvent.keyboard("{ArrowDown}");
-    await expect.poll(() => window.scrollY).toBe(stop * gap);
-  }
+  window.scrollTo({ top: 5 * gap, behavior: "instant" });
+  await expect.poll(scenesInPicture).toEqual(["street-tone"]);
+  await userEvent.keyboard("{ArrowDown}");
+  await expect.poll(() => window.scrollY).toBe(6 * gap);
   await userEvent.tab();
   expect(document.activeElement?.getAttribute("data-to")).toBe("far");
   await new Promise((resolve) => setTimeout(resolve, 100));

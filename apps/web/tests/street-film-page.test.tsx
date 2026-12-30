@@ -3,7 +3,7 @@ import { page, userEvent } from "vitest/browser";
 import { timesOf, type ShownLine } from "../src/features/landing/street/film/said-lines.ts";
 import { createTalk } from "../src/features/landing/street/film/talk.ts";
 import { createWardrobe } from "../src/features/landing/street/film/wardrobe.ts";
-import { street } from "./landing-harness.tsx";
+import { mountLanding, street } from "./landing-harness.tsx";
 import { boxOf, changeSize, type PageSize } from "./screen-checks.ts";
 import {
   useStreetPage,
@@ -75,14 +75,14 @@ test("the keys go from scene to scene, and every button of a scene can be hit wi
 test("a tap says the line of its scene, and the polite word says it with the other voice", async () => {
   const { landing, audio } = await mountFilm();
   const { order, percent, stop, near } = street?.lines ?? {};
-  await goTo("app", landing);
+  await jumpTo("app", landing);
   await inScene("app").getByRole("button", { name: "Hear “Less sweet, please.”" }).click();
   await page.getByRole("button", { name: "Turn off sound" }).click();
-  await goTo("stall", landing);
+  await jumpTo("stall", landing);
   await inScene("stall").getByRole("button", { name: /^Hear/ }).click();
-  await goTo("ride", landing);
+  await jumpTo("ride", landing);
   await inScene("ride").getByRole("button", { name: /^Hear/ }).click();
-  await goTo("tone", landing);
+  await jumpTo("far", landing);
   await inScene("tone").getByRole("button", { name: "Hear glâi, near" }).click();
   expect(audio.started).toEqual([order, percent, stop, near].map((line) => line?.said.clip.url));
   await expect.poll(() => wordInPicture(landing)).toBe("glâi");
@@ -114,17 +114,17 @@ test("the dot moves only with a voice, and after the first tap each scene says i
   await expect.poll(isMoving).toBe(true);
   audio.finish();
   await expect.poll(isMoving).toBe(false);
-  await goTo("stall", landing);
+  await jumpTo("stall", landing);
   await expect.poll(() => audio.started.at(-1)).toBe(percent?.said.clip.url);
   await page.getByRole("button", { name: "Turn off sound" }).click();
   await expect.poll(() => landing.querySelector(".sounds-now")).toBeNull();
-  await goTo("ride", landing);
+  await jumpTo("ride", landing);
   await page.getByRole("button", { name: "Turn on sound" }).click();
   await expect.poll(() => audio.started.at(-1)).toBe(stop?.said.clip.url);
 });
 
 test("a scene that comes says its line only while the sound is on, and only once", async () => {
-  const { landing } = await mountFilm();
+  const landing = await mountWithoutFilm();
   const waits: (() => void)[] = [];
   const said: (string | undefined)[] = [];
   const talk = createTalk({
@@ -162,7 +162,7 @@ test("a scene that comes says its line only while the sound is on, and only once
 });
 
 test("whoever comes back with the sound on hears the next scene, not the one they left", async () => {
-  const { landing } = await mountFilm();
+  const landing = await mountWithoutFilm();
   const waits: (() => void)[] = [];
   const said: (string | undefined)[] = [];
   const talk = createTalk({
@@ -193,7 +193,7 @@ test("whoever comes back with the sound on hears the next scene, not the one the
 });
 
 test("a tap that comes just after a scene began to speak does not stop it", async () => {
-  const { landing } = await mountFilm();
+  const landing = await mountWithoutFilm();
   const line = landing.querySelector<HTMLElement>("#street-stall .tone-line");
   if (line === null) throw new Error("the stall lacks its line");
   const waits: (() => void)[] = [];
@@ -261,8 +261,8 @@ test("whoever pulls the ball down turns far into near", async () => {
 test("no words of a scene stay in the picture after somebody left it", async () => {
   await page.viewport(1440, 900);
   const { landing } = await mountFilm();
-  for (const scene of ["app", "stall", "ride", "driver"]) {
-    await goTo(scene, landing);
+  for (const scene of ["app", "stall", "ride", "driver"] as const) {
+    await jumpTo(scene, landing);
     const others = [...landing.querySelectorAll(`.scene:not(#street-${scene})`)];
     expect(others.map(strengthOf).filter((one) => one > 0)).toEqual([]);
   }
@@ -270,7 +270,7 @@ test("no words of a scene stay in the picture after somebody left it", async () 
 
 test("a button that left the picture gives the focus back, so that Space leads on", async () => {
   const { landing, audio } = await mountFilm();
-  await goTo("stall", landing);
+  await jumpTo("stall", landing);
   landing.querySelector<HTMLElement>("#street-stall .say-it")?.focus();
   await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   await userEvent.keyboard("{PageDown}");
@@ -294,7 +294,7 @@ test("whoever comes back up from the list finds the last scene drawn", async () 
 
 test("a quick second tap on Play does not stop the line that just began", async () => {
   const { landing, audio } = await mountFilm();
-  await goTo("ride", landing);
+  await jumpTo("ride", landing);
   const play = landing.querySelector<HTMLElement>("#street-road");
   play?.click();
   play?.click();
@@ -310,6 +310,16 @@ test("the Tab key brings the scene of a button into the picture", async () => {
   await expect.poll(() => scenesInPicture(landing)).toEqual(["street-door"]);
   expect(document.activeElement).toBe(swap);
 });
+
+async function mountWithoutFilm(): Promise<HTMLElement> {
+  mountLanding();
+  await expect.poll(landingHere, { interval: 16 }).not.toBeNull();
+  return landingHere() ?? document.body;
+}
+
+function landingHere(): HTMLElement | null {
+  return document.querySelector<HTMLElement>('[data-slot="landing"]');
+}
 
 function shownOrder(): ShownLine {
   if (street === undefined) throw new Error("the library lacks a line of the street");
