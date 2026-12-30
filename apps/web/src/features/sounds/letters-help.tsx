@@ -28,12 +28,14 @@ export function LettersHelp({ name, syllables, onOpen, className }: LettersHelpP
       offersLetters
       onOpen={onOpen}
       className={cn(
-        "flex min-h-11 w-fit items-center gap-1.5 text-ui-sm font-medium touch-control underline-offset-4 hover:underline short:hidden",
+        "group/way flex min-h-11 w-fit items-center gap-1.5 text-ui-sm font-medium touch-control short:hidden",
         className,
       )}
     >
-      <span className="font-sound text-ui-lead font-semibold">{letters.join(" ")}</span>
-      {soundsTitle}
+      <span className="flex items-baseline gap-1.5">
+        <span className="font-sound text-ui-lead font-semibold">{letters.join(" ")}</span>
+        <span className="underline-offset-4 group-hover/way:underline">{soundsTitle}</span>
+      </span>
       <Chevron direction="forward" className="size-4" />
     </SoundsLink>
   );
