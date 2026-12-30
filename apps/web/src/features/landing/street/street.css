@@ -21,6 +21,7 @@
   color: var(--foreground);
   font: 400 1.25rem / 1.45 var(--font-interface);
   text-rendering: geometricPrecision;
+  forced-color-adjust: none;
 
   .tone-line {
     position: relative;

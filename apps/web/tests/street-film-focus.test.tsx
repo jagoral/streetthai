@@ -150,6 +150,31 @@ test("Tab at the second stop of the lights stays at that stop", async () => {
   expect(window.scrollY).toBe(place);
 });
 
+test("after the buttons of the bar Tab goes on in the scene that is seen", async () => {
+  await page.viewport(1440, 900);
+  const { landing } = await mountFilm();
+  await jumpTo("ride", landing);
+  landing.querySelector<HTMLElement>("#street-bar .sound")?.focus();
+  await userEvent.tab();
+  expect(document.activeElement?.closest("#street-bar")).not.toBeNull();
+  await userEvent.tab();
+  expect(document.activeElement?.closest(".scene")?.id).toBe("street-ride");
+  expect(scenesInPicture()).toEqual(["street-ride"]);
+});
+
+test("whoever has read down the list goes on by Tab from the row that they see", async () => {
+  const { landing } = await mountFilm();
+  await jumpTo("end", landing);
+  await userEvent.keyboard("{PageDown}");
+  await expect.poll(() => document.activeElement?.id).toBe("all-topics");
+  await expect.poll(scenesInPicture).toEqual([]);
+  rowOfList().scrollIntoView({ block: "center" });
+  const place = window.scrollY;
+  await userEvent.tab();
+  expect(document.activeElement?.closest(".topic-row")).not.toBeNull();
+  expect(Math.abs(window.scrollY - place)).toBeLessThan(5);
+});
+
 function topicShown(): string | null | undefined {
   return document.querySelector(".topic-card:not(.is-out) .topic-name")?.textContent;
 }

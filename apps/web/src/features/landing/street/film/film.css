@@ -490,10 +490,6 @@ html[data-snaps]:not([data-glides]) {
     --top: max(calc(var(--H) * 0.09), var(--bar));
   }
 
-  #street-film {
-    forced-color-adjust: none;
-  }
-
   #street-lights h2 {
     top: var(--top);
     transform-origin: 0 0;
@@ -827,7 +823,7 @@ html[data-snaps]:not([data-glides]) {
     }
   }
 
-  @media (min-aspect-ratio: 19/10), (min-aspect-ratio: 6/5) and (max-height: 660px) {
+  @media (min-aspect-ratio: 19/10), (min-aspect-ratio: 6/5) and (max-height: 41.25em) {
     #street-end .end-words {
       flex-flow: row wrap;
       align-items: center;
@@ -860,7 +856,7 @@ html[data-snaps]:not([data-glides]) {
     }
 
     #street-door {
-      --top: calc(var(--bar) - 8px);
+      --top: calc(var(--bar) - 3px);
     }
 
     #street-light-hint .row:first-child {
@@ -1095,16 +1091,16 @@ html[data-snaps]:not([data-glides]) {
     }
 
     .topic-card {
-      inset: calc(var(--pool) + 44 * var(--u)) var(--gut) 0;
+      inset: calc(var(--pool) + 38 * var(--u)) var(--gut) 0;
       width: auto;
     }
 
     .topic-card .topic-picture {
       left: auto;
       right: 0;
-      top: calc(-6 * var(--u));
-      width: calc(76 * var(--u));
-      height: calc(76 * var(--u));
+      top: calc(-2 * var(--u));
+      width: calc(72 * var(--u));
+      height: calc(72 * var(--u));
       border-radius: calc(18 * var(--u));
     }
 

@@ -23,8 +23,8 @@ export const streetWords = {
   lights: {
     hint: {
       what: "Each light is a topic.",
-      mouse: "Click one to hear a phrase.",
-      touch: "Tap one to hear a phrase.",
+      mouse: "Click a light for a phrase.",
+      touch: "Tap a light for a phrase.",
     },
     string: "Topics, one light each",
     chosen: "The topic you chose",

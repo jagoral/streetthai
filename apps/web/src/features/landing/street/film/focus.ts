@@ -1,5 +1,5 @@
 import type { Shown } from "./bar.ts";
-import { findAll } from "./film-error.ts";
+import { find, findAll } from "./film-error.ts";
 import { jumpTo } from "./glide.ts";
 import { stopOfLight } from "./light-stops.ts";
 import type { SceneMap } from "./scene-map.ts";
@@ -22,6 +22,8 @@ export function listenToFocus(options: FocusOptions): void {
     ({ target }) => {
       if (!(target instanceof HTMLElement)) return;
       const scene = target.closest<HTMLElement>(".scene");
+      if (target.matches(belowFilm) && target.matches(":focus-visible"))
+        target.scrollIntoView({ block: "nearest", behavior: "instant" });
       if (scene === null || scene === target) return;
       const isElsewhere = scene.classList.contains("is-gone");
       if (!isElsewhere && !target.matches(":focus-visible")) return;
@@ -43,6 +45,42 @@ export function sceneInFocus(page: HTMLElement): StopName | undefined {
     return undefined;
   const { top, bottom } = activeElement.getBoundingClientRect();
   return bottom > 0 && top < window.innerHeight ? stopNamed(scene.dataset["stop"]) : undefined;
+}
+
+/**
+ * The bar stands before all scenes, and the list is long. Tab goes on from what the visitor sees, not from the
+ * first scene or the first row.
+ */
+export function listenToTab({ page, signal, getShown }: TabOptions): void {
+  const bar = find<HTMLElement>(page, "#street-bar");
+  page.addEventListener(
+    "keydown",
+    (event) => {
+      const { key, target, shiftKey } = event;
+      if (key !== "Tab" || shiftKey || !(target instanceof HTMLElement)) return;
+      const isEndOfBar = target === findAll<HTMLElement>(bar, "a, button").filter(isSeen).at(-1);
+      if (!isEndOfBar && target.id !== "all-topics") return;
+      const shown = getShown();
+      if (shown !== "questions") return focusScene(page, shown);
+      const next = findAll<HTMLElement>(page, belowFilm).find(
+        (one) => one.getBoundingClientRect().top > bar.offsetHeight,
+      );
+      if (next === undefined) return;
+      event.preventDefault();
+      next.focus();
+    },
+    { signal },
+  );
+}
+
+export interface TabOptions extends Pick<FocusOptions, "page" | "signal"> {
+  getShown(): Shown;
+}
+
+const belowFilm = ":is(#street-topics, #street-questions, #street-foot) :is(a, button)";
+
+function isSeen(one: HTMLElement): boolean {
+  return one.offsetWidth > 0 && getComputedStyle(one).visibility === "visible";
 }
 
 /** Tab and a screen reader then go on from the scene that a key or the wheel has led to. */

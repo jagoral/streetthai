@@ -8,9 +8,9 @@ import { copiesOf, find, findAll, needed } from "./film-error.ts";
 import { wearFilmStyle } from "./film-style.ts";
 import { buildFilmSet, type FilmSet } from "./film-set.ts";
 import { fitTopicLine } from "./home-places.ts";
-import { windowSeen, type WindowSeen } from "./film-window.ts";
+import { filmWindow, windowSeen, type WindowSeen } from "./film-window.ts";
 import { focusFollowedLink, rememberFollowedLink } from "./followed-link.ts";
-import { focusScene, listenToFocus, sceneInFocus } from "./focus.ts";
+import { focusScene, listenToFocus, listenToTab, sceneInFocus } from "./focus.ts";
 import { createGlide, jumpTo } from "./glide.ts";
 import { writeFurtherTitles } from "./further-titles.ts";
 import { listenToHandle } from "./handle.ts";
@@ -63,6 +63,7 @@ function runFilm(
   let building: AbortController | undefined;
   let acts: Acts | undefined;
   let scene: StopName | undefined = "glass";
+  let shownNow: Shown = "glass";
   let hasPulled = false;
   let bottom = 0;
   const film = find<HTMLElement>(page, "#street-film");
@@ -172,12 +173,11 @@ function runFilm(
       signal: whileBuilt,
     });
     bottom = film.offsetHeight;
-    if (set().studio.room.isPhone) shining.set(stopOfLight(choice.topicAt), choice.topicAt);
+    const stop = lightStopFor(choice.topicAt);
+    if (set().studio.room.isPhone)
+      for (const one of [stop, stopOfLight(choice.topicAt)]) shining.set(one, choice.topicAt);
     prepareActs();
-    set().lamps.choose(
-      choice.topicAt,
-      set().studio.room.isPhone ? stopOfLight(choice.topicAt) : "lights",
-    );
+    set().lamps.choose(choice.topicAt, stop);
     comeBack?.();
     watch(whileBuilt);
     loop.wake();
@@ -199,6 +199,7 @@ function runFilm(
       },
       onPass(shown) {
         showBar(page, wardrobe, shown);
+        shownNow = shown;
         if (voice.said?.line.closest(".scene.is-gone")) voice.stop();
         if (shown === "end" || shown === "questions") set().lightLamps(true);
         if (shown === "questions") return;
@@ -236,6 +237,8 @@ function runFilm(
     const { map } = set();
     const below = window.scrollY - bottom;
     const here = map.scenes[Math.round(window.scrollY / map.gap)]?.name ?? "end";
+    const isNewLayout = set().studio.room.isPhone !== filmWindow(next.width, next.height).isPhone;
+    if (isLightStop(here) && isNewLayout) scene = stopOfLight(choice.topicAt);
     voice.stop();
     isRebuilt = true;
     build(() => {
@@ -243,10 +246,7 @@ function runFilm(
         if (below < 1 || !listPlace.comeBack()) jumpTo(bottom + Math.max(0, below));
         return;
       }
-      const isAtLights = isLightStop(here);
-      const { room, map: newMap } = set().studio;
-      const light = room.isPhone ? stopOfLight(choice.topicAt) : "lights";
-      jumpTo(newMap.placeOf(isAtLights ? light : here));
+      jumpTo(set().map.placeOf(isLightStop(here) ? lightStopFor(choice.topicAt) : here));
     });
   }
 
@@ -281,6 +281,7 @@ function runFilm(
     getScene: () => scene,
     isPhone: () => getStudio().room.isPhone,
   });
+  listenToTab({ page, signal, getShown: () => shownNow });
   for (const place of findAll(film, "section.scene")) wardrobe.attribute(place, "tabindex", "-1");
   listenToLights({ page, signal, getChosen: () => choice.topicAt, onChoose: onTopic });
   listenToSteps({

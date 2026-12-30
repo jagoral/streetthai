@@ -69,6 +69,23 @@ test("the picture of each light is loaded once, and again if it did not come", a
   expect(asked[24]).toBe(asked[1]);
 });
 
+test("the polite word at a light of the next stop says it with the other voice at the same stop", async () => {
+  await page.viewport(393, 745);
+  const { landing } = await mountFilm();
+  await jumpTo("lights", landing);
+  const place = window.scrollY;
+  landing.querySelectorAll<HTMLElement>(".bulb")[7]?.click();
+  const chosen = shownTopic();
+  expect(chosen).not.toBe("First words");
+  const card = ".topic-card:not(.is-out)";
+  for (const word of ["ká", "kráp"]) {
+    landing.querySelector<HTMLElement>(`${card} .change-word`)?.click();
+    await expect.poll(() => landing.querySelector(`${card} .say`)?.textContent).toContain(word);
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    expect([window.scrollY, shownTopic()]).toEqual([place, chosen]);
+  }
+});
+
 test("a light says its phrase, and the next one ends it", async () => {
   await page.viewport(1440, 900);
   const { landing, audio } = await mountFilm();
@@ -165,7 +182,7 @@ test("on a phone each stop of the lights shows a Topic of its own", async () => 
     [...landing.querySelectorAll<HTMLElement>("#street-lights .light-hint")]
       .filter((one) => strengthOf(one) > 0.99)
       .map((one) => one.innerText);
-  const further = ["More topics. Click a light to hear a phrase."];
+  const further = ["More topics. Click a light for a phrase."];
   const link = () => landing.querySelector(".topic-card:not(.is-out) .to-topic")?.textContent;
   expect(link()).toBe("See all 23 free phrases");
   const access = () => landing.querySelector(".topic-card:not(.is-out) .topic-access")?.textContent;

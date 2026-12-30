@@ -39,6 +39,15 @@ test.for([
     for (const share of [0.02, 0.25, 0.5, 0.75, 0.98])
       if (!hits(link, from + share * long, over + tall / 2)) faults.push("a light on the link");
     const texts = [...landing.querySelectorAll("#street-lights :is(h2, .row, #street-see-all)")];
+    const lines = [
+      ...landing.querySelectorAll("#street-lights > :is(h2, .light-hint:not(.further), a)"),
+    ]
+      .map(boxOf)
+      .toSorted((one, other) => one.top - other.top);
+    expect(lines).toHaveLength(3);
+    for (const [at, line] of lines.entries())
+      if (line.top + line.height > (lines[at + 1]?.top ?? height) + 1)
+        faults.push("the lines over the lights lie on each other");
     const lights = [...landing.querySelectorAll<HTMLElement>(".bulb")];
     const others = [...landing.querySelectorAll("#street-bar :is(a, button)"), ...texts];
     const around = others.filter(isInPicture).map(boxOf);

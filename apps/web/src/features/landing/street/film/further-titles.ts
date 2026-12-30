@@ -21,7 +21,7 @@ const furtherStops = [
 ] as const;
 
 const hint =
-  'More topics. <span class="for-mouse">Click</span><span class="for-touch">Tap</span> a light to hear a phrase.';
+  'More topics. <span class="for-mouse">Click</span><span class="for-touch">Tap</span> a light for a phrase.';
 
 function line(className: string, markup: string): HTMLElement {
   const words = document.createElement("p");
