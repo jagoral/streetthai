@@ -43,6 +43,7 @@ export function mountLanding(props: Partial<LandingPageProps> = {}) {
       audio={audio}
       onStart={() => started.push(1)}
       loadFilm={film.load}
+      loadTopicLines={library.getTopicLines}
       {...props}
     />
   ));
@@ -64,6 +65,7 @@ export class FakeStreetFilm {
         const line = button.parentElement?.querySelector<HTMLElement>("[data-line]");
         this.said.push(`${line?.dataset["line"]} ${line?.dataset["voice"]}`);
       },
+      sayTopic: () => this.said.push("topic"),
       goTo: (place) => this.places.push(place),
       turnSound: (isOn) => this.sounds.push(isOn),
       follow: (choice) => this.choices.push(choice),

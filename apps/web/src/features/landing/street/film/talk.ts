@@ -29,7 +29,7 @@ export function createTalk(options: TalkOptions): Talk {
   let turn = 0;
   let hasJustBegun = false;
   let waiting: ReturnType<typeof setTimeout> | undefined;
-  const heard = new Set<HTMLElement>();
+  const heard = new Set<string>();
 
   function setSound(next: boolean): void {
     if (isOn === next) return;
@@ -44,7 +44,7 @@ export function createTalk(options: TalkOptions): Talk {
       wardrobe.toggle(
         place,
         "invites",
-        inviting.some((line) => place.contains(line) && !heard.has(line)),
+        inviting.some((line) => place.contains(line) && !heard.has(nameOf(line))),
       );
   }
 
@@ -60,11 +60,11 @@ export function createTalk(options: TalkOptions): Talk {
       if (index > 0)
         await new Promise<void>((next) => (waiting = later(() => next(), betweenLines)));
       if (own !== turn) return;
-      heard.add(line);
+      heard.add(nameOf(line));
       invite();
       const outcome = await voice.say(line);
       if (outcome === "failed") {
-        heard.delete(line);
+        heard.delete(nameOf(line));
         onTrouble(true);
       }
       if (own !== turn || outcome !== "heard") return;
@@ -97,7 +97,7 @@ export function createTalk(options: TalkOptions): Talk {
       here = stop;
       invite();
       const lines = linesAt(stop);
-      if (isOn !== true || lines.every((line) => heard.has(line))) return;
+      if (isOn !== true || lines.every((line) => heard.has(nameOf(line)))) return;
       clearTimeout(waiting);
       const own = ++turn;
       waiting = later(() => {
@@ -133,7 +133,13 @@ const afterArrival = 260;
 const betweenLines = 320;
 const tapOnItsWay = 500;
 
+function nameOf(line: HTMLElement): string {
+  return `${line.closest(".scene")?.id} ${line.dataset["line"]}`;
+}
+
 const shownAnswer = ".answers > .say:not(.is-out) .tone-line";
+
+export const chosenTopic = "#street-topic .topic-card:not(.is-out) .tone-line";
 
 const linesOfScenes: Partial<Readonly<Record<StopName, readonly string[]>>> = {
   glass: ["#street-glass .tone-line"],
@@ -147,4 +153,7 @@ const linesOfScenes: Partial<Readonly<Record<StopName, readonly string[]>>> = {
     `#street-door li:nth-child(1) ${shownAnswer}`,
     `#street-door li:nth-child(2) ${shownAnswer}`,
   ],
+  lights: [chosenTopic],
+  roof: [chosenTopic],
+  "last-light": [chosenTopic],
 };

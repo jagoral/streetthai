@@ -84,7 +84,7 @@ export function actOf(line: HTMLElement, { id }: ShownLine): ActName | undefined
   const scene = line.closest(".scene")?.id;
   if (scene === "street-glass") return "glass";
   if (scene === "street-app" && id === "order") return "app";
-  return speakers[id];
+  return speakers.get(id);
 }
 
 interface WordsOnRoad {
@@ -116,19 +116,17 @@ function createWordsOnRoad(page: HTMLElement): WordsOnRoad {
   };
 }
 
-const speakers = {
-  sure: "cat",
-  percent: "cat",
-  stop: "road",
-  ahead: "dog",
-  eaten: "you",
-  hungry: "you",
-  glad: "bee",
-  come: "bee",
-  order: "glass",
-  far: undefined,
-  near: undefined,
-} as const satisfies Readonly<Record<ShownLine["id"], ActName | undefined>>;
+const speakers: ReadonlyMap<string, ActName> = new Map([
+  ["sure", "cat"],
+  ["percent", "cat"],
+  ["stop", "road"],
+  ["ahead", "dog"],
+  ["eaten", "you"],
+  ["hungry", "you"],
+  ["glad", "bee"],
+  ["come", "bee"],
+  ["order", "glass"],
+]);
 
 function greetingAt(now: number, { id, times: { starts, ends } }: ShownLine) {
   const share = passed(now, (starts[0] ?? 0) - 0.1, (ends.at(-1) ?? 0) + 0.15);

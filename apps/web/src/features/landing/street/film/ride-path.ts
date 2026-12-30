@@ -14,6 +14,8 @@ import {
 export interface RidePath {
   readonly first: number;
   readonly last: number;
+  /** From here to `last` the ground is level and the tuk-tuk has its last size. */
+  readonly straight: number;
   readonly parking: number;
   readonly pin: PinPlace;
   readonly nearGround: number | undefined;
@@ -38,6 +40,7 @@ export function pathToPin(road: Road): RidePath {
   return {
     first,
     last,
+    straight: last - 40,
     parking: 0.5,
     pin: { x: pinX, y: road.groundAt(pinX) + 14, size: 6.2 },
     nearGround: undefined,
@@ -67,6 +70,7 @@ export function pathToNearPin(road: Road, room: FilmWindow, camera: Camera): Rid
   return {
     first,
     last: out + near,
+    straight: out,
     parking: leavesIn + comesIn,
     pin: { x: pinX, y: nearGround + 4 * px, size: (6.2 * nearSize) / vehicleSize },
     nearGround,

@@ -9,6 +9,7 @@
     "./lists": "./lists.ts",
     "./not-or-question": "./not-or-question.ts",
     "./order-lines": "./order-lines.ts",
+    "./topic-lines": "./topic-lines.ts",
     "./verb-lines": "./verb-lines.ts"
   },
   "scripts": {

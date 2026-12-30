@@ -64,7 +64,9 @@ export function wordTracks(
     track({ words: "#street-driver", first: "driver", placeAt: pinned(shots.streetAt, "driver") }),
     track({ words: "#street-tone", first: "far", last: "near" }),
     track({ words: "#street-door", first: "door", placeAt: pinned(shots.hillAt, "door") }),
-    track({ words: "#street-lights", first: "lights", last: isPhone ? "last-light" : "lights" }),
+    ...["#street-lights", "#street-topic"].map((words) =>
+      track({ words, first: "lights", last: isPhone ? "last-light" : "lights" }),
+    ),
     ...(isPhone
       ? [
           track({

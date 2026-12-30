@@ -1,0 +1,109 @@
+import { Link } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import { TopicPicture } from "../../topics/topic-picture.tsx";
+import { English } from "./say-button.tsx";
+import { SpokenLine } from "./spoken-line.tsx";
+import { saidWith, type StreetTopic, type TopicSamples } from "./street-content.ts";
+import { countPhrases, streetWords, typeset, type countedWords } from "./street-words.ts";
+
+export interface TopicListProps {
+  topics: readonly StreetTopic[];
+  samples: TopicSamples;
+  isOther: boolean;
+  words: ReturnType<typeof countedWords>;
+  onSay: (button: HTMLElement) => void;
+}
+
+export function TopicList({ topics, samples, isOther, words, onSay }: TopicListProps) {
+  const [list, isNear] = useIsNear();
+  const groups = [
+    { name: "free", heading: streetWords.list.free, own: topics.filter(({ isFree }) => isFree) },
+    { name: "pass", heading: words.withPass, own: topics.filter(({ isFree }) => !isFree) },
+  ];
+  return (
+    <section id="street-topics" ref={list} aria-labelledby="all-topics">
+      <h2 id="all-topics" className="title" tabIndex={-1}>
+        {words.all}
+      </h2>
+      <p className="aside">{streetWords.list.how}</p>
+      {groups.map(({ name, heading, own }) => (
+        <div key={name} className="topic-group" data-group={name}>
+          <h3 id={`topics-${name}`}>{heading}</h3>
+          <ul aria-labelledby={`topics-${name}`}>
+            {own.map((topic) => (
+              <TopicRow
+                key={topic.id}
+                topic={topic}
+                line={samples.get(topic.id)}
+                isOther={isOther}
+                isNear={isNear}
+                onSay={onSay}
+              />
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  );
+}
+
+interface TopicRowProps extends Pick<TopicListProps, "isOther" | "onSay"> {
+  topic: StreetTopic;
+  line: ReturnType<TopicSamples["get"]>;
+  isNear: boolean;
+}
+
+function TopicRow({ topic, line, isOther, isNear, onSay }: TopicRowProps) {
+  return (
+    <li className="topic-row">
+      {isNear ? (
+        <TopicPicture topic={topic.id} drawing="small" className="topic-picture" />
+      ) : (
+        <i className="topic-picture" />
+      )}
+      {line !== undefined && (
+        <div className="say">
+          <button
+            type="button"
+            className="say-it"
+            aria-label={`Hear “${typeset(line.meaning)}”`}
+            onClick={({ currentTarget }) => onSay(currentTarget)}
+          />
+          <English meaning={line.meaning} />
+          {isNear && (
+            <SpokenLine
+              id={`topic-${topic.id}`}
+              said={saidWith(line, isOther)}
+              hasMeanings={false}
+            />
+          )}
+        </div>
+      )}
+      <p className="about">
+        <Link to="/topics/$id" params={{ id: topic.id }}>
+          {topic.title}
+        </Link>
+        <span>{countPhrases(topic.phrases)}</span>
+      </p>
+    </li>
+  );
+}
+
+function useIsNear() {
+  const list = useRef<HTMLElement>(null);
+  const [isNear, setIsNear] = useState(false);
+  useEffect(() => {
+    if (list.current === null) return undefined;
+    const watch = new IntersectionObserver(
+      (seen) => {
+        if (!seen.some(({ isIntersecting }) => isIntersecting)) return;
+        watch.disconnect();
+        setIsNear(true);
+      },
+      { rootMargin: "150% 0px" },
+    );
+    watch.observe(list.current);
+    return () => watch.disconnect();
+  }, []);
+  return [list, isNear] as const;
+}

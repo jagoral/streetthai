@@ -2,11 +2,11 @@ import type { Syllable } from "@streetthai/content";
 import { toneStrokePath, toneStrokePoint } from "@streetthai/ui";
 import type { ReactNode } from "react";
 import { wordsOfLine } from "../../../components/tone-syllables.tsx";
-import type { SaidLine, StreetLineId } from "./street-content.ts";
+import type { SaidLine, SpokenId } from "./street-content.ts";
 import { forWhom, streetWords } from "./street-words.ts";
 
 export interface SpokenLineProps {
-  id: StreetLineId;
+  id: SpokenId;
   said: SaidLine;
   hasMeanings?: boolean;
   breakAfterWordNumber?: number;

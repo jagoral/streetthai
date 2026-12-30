@@ -3,6 +3,7 @@ import {
   type Clip,
   type ContentCatalog,
   type Syllable,
+  type TopicLine,
   type VendorLine,
   type Voice,
 } from "@streetthai/content";
@@ -15,8 +16,35 @@ export interface StreetContent {
 }
 
 export interface StreetTopic {
+  readonly id: string;
   readonly title: string;
   readonly isFree: boolean;
+  readonly phrases: number;
+}
+
+export type TopicSamples = ReadonlyMap<string, StreetLine>;
+
+export type SpokenId = StreetLineId | `topic-${string}`;
+
+export function samplesOf(lines: readonly TopicLine[]): TopicSamples {
+  return new Map(
+    lines.flatMap(({ topicId, meaning, lines: spoken }) => {
+      const [said, other] = [saidBy("male", spoken), saidBy("female", spoken)];
+      return said === undefined || other === undefined
+        ? []
+        : [[topicId, { meaning, said, other }] as const];
+    }),
+  );
+}
+
+export type FindLine = (id: string | undefined) => StreetLine | undefined;
+
+export function lineFinder({ lines }: StreetContent, samples: TopicSamples): FindLine {
+  const known = new Map<string, StreetLine>([
+    ...Object.entries(lines),
+    ...[...samples].map(([topic, line]) => [`topic-${topic}`, line] as const),
+  ]);
+  return (id) => (id === undefined ? undefined : known.get(id));
 }
 
 export interface StreetLine {
@@ -45,7 +73,12 @@ export async function loadStreet(catalog: ContentCatalog): Promise<StreetContent
   return {
     lines,
     sign: await loadSign(catalog),
-    topics: catalog.topics.map(({ title, access }) => ({ title, isFree: access === "free" })),
+    topics: catalog.topics.map(({ id, title, access, scenes }) => ({
+      id,
+      title,
+      isFree: access === "free",
+      phrases: scenes.reduce((sum, { phrases }) => sum + phrases.length, 0),
+    })),
     phrases: catalog.phrases.length,
   };
 }
@@ -117,7 +150,10 @@ async function loadCard(catalog: ContentCatalog, source: Source): Promise<Spoken
     : phrase?.replyVariants?.find(({ meaning }) => meaning === source.reply);
 }
 
-function saidBy(voice: Voice, lines: Readonly<Record<Voice, VendorLine>>): SaidLine | undefined {
+function saidBy(
+  voice: Voice,
+  lines: Readonly<Record<Voice, Omit<VendorLine, "thai" | "particle">>>,
+): SaidLine | undefined {
   const { syllables, wordMeanings, clip } = lines[voice];
   if (wordMeanings === undefined || clip === undefined) return undefined;
   return { voice, syllables, wordMeanings, clip };

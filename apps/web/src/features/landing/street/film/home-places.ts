@@ -68,12 +68,53 @@ export function placeWordsOnStreet(studio: Studio): void {
   wardrobe.style(button, "top", `${overWords.toFixed(1)}px`);
 }
 
+export function placeTopic(studio: Studio): void {
+  const { page, room, shots, wardrobe } = studio;
+  const topic = find<HTMLElement>(page, "#street-topic");
+  const { night } = shots;
+  const camera = restingCamera(studio, "lights", "hill");
+  const seen = nightSeenAt(room, night, camera);
+  wardrobe.style(topic, "--n", `${(camera.zoom / night.unitsPerDayUnit).toFixed(3)}px`);
+  wardrobe.style(topic, "--wall-x", `${seen.left(middleOfWall).toFixed(1)}px`);
+  wardrobe.style(topic, "--door-top", `${seen.top(topOfDoor).toFixed(1)}px`);
+  wardrobe.style(topic, "--pool", `${(room.height * 0.594).toFixed(1)}px`);
+}
+
+export function fitTopicLine({ page, room, wardrobe }: Studio): void {
+  const card = page.querySelector<HTMLElement>("#street-topic .topic-card:not(.is-out)");
+  if (card === null) return;
+  const onWall = Number.parseFloat(getComputedStyle(card).getPropertyValue("--n"));
+  for (const { part, share, wall } of partsOfTopic) {
+    const line = card.querySelector<HTMLElement>(part);
+    if (line === null) continue;
+    const most = room.isPhone ? card.clientWidth : wall * onWall;
+    let fit = 1;
+    wardrobe.style(card, share, "1");
+    for (let step = 0; step < 3 && line.offsetWidth > most; step++) {
+      fit = (fit * most) / line.offsetWidth - 0.005;
+      wardrobe.style(card, share, fit.toFixed(3));
+    }
+  }
+}
+
+interface PartOfTopic {
+  readonly part: string;
+  readonly share: string;
+  /** The widest it may be on the wall between the lamps, in units of the night street. */
+  readonly wall: number;
+}
+
+const partsOfTopic: readonly PartOfTopic[] = [
+  { part: ".tone-line", share: "--fit", wall: 216 },
+  { part: ".english", share: "--fit-english", wall: 168 },
+];
+
 export function hangMoonBesideTitle(studio: Studio): void {
   const { page, stage, room, shots } = studio;
   if (!room.isPhone) return;
   const seen = nightSeenAt(room, shots.night, restingCamera(studio, "last-light", "hill"));
   const title = boxOf(find<HTMLElement>(page, "#street-lights h2"));
-  const top = title.top + title.height / 2;
+  const top = title.top + title.height * 0.22;
   const lift = (top - seen.top(middleOfMoon)) / (seen.top(1) - seen.top(0));
   for (const moon of copiesOf(stage, "night-moon"))
     setTransform(moon, `translate(0 ${lift.toFixed(1)})`);
@@ -103,7 +144,7 @@ export function hideStarsBehindWords(studio: Studio): void {
   const isBehindTitle = (left: number, top: number) =>
     top > title.top - 60 * unit &&
     top < hint.top + 90 * unit &&
-    (isPhone || left < title.left + title.width + 60 * unit);
+    (isPhone || left < title.left + title.width + 60 * unit || left > room.width - 420 * unit);
   const stars = copiesOf(stage, "night-stars").flatMap((sky) => findAll(sky, "circle"));
   for (const star of stars) {
     const [x, y] = [Number(star.getAttribute("cx")), Number(star.getAttribute("cy"))];
@@ -113,6 +154,8 @@ export function hideStarsBehindWords(studio: Studio): void {
   }
 }
 
+const middleOfWall = 720;
+const topOfDoor = 243;
 const middleOfMoon = 8;
 const edgeOfWords = 24;
 

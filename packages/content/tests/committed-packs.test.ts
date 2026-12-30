@@ -16,6 +16,7 @@ import {
 } from "../index.ts";
 import { listsOf } from "../lists.ts";
 import { orderLinesOf } from "../order-lines.ts";
+import { topicLinesOf, topicSamples } from "../topic-lines.ts";
 import { committedLibrary } from "../committed.ts";
 import { cardsOf } from "./builders.ts";
 
@@ -147,6 +148,15 @@ test("the lines for a dish are made from the packs, so run content:topics after 
   const { entries, loadOrderLines } = committedLibrary;
   const packs = await Promise.all(entries.map(async ({ load }) => parseStudioPack(await load())));
   expect(await loadOrderLines()).toEqual(orderLinesOf(packs));
+});
+
+test("the phrases of the landing page are made from the packs, one for each Topic", async () => {
+  const { entries, loadTopicLines } = committedLibrary;
+  const packs = await Promise.all(entries.map(async ({ load }) => parseStudioPack(await load())));
+  const lines = topicLinesOf(packs);
+  expect(await loadTopicLines()).toEqual(lines);
+  expect(lines.map(({ topicId }) => topicId)).toEqual(catalog.topics.map(({ id }) => id));
+  expect(lines.map(({ id }) => id)).toEqual(Object.values(topicSamples));
 });
 
 test("the first conversation is said to be in Topics by their real titles", () => {

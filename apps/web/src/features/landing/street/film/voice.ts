@@ -1,5 +1,5 @@
 import type { AudioPlayer } from "../../../../audio/audio-player.ts";
-import type { StreetContent } from "../street-content.ts";
+import type { FindLine } from "../street-content.ts";
 import { actOf, type ActName, type Acts } from "./acts.ts";
 import { shownLine, type ShownLine } from "./said-lines.ts";
 import type { SpokenLines } from "./spoken-lines.ts";
@@ -19,7 +19,7 @@ export interface SaidNow {
 }
 
 export interface VoiceOptions {
-  readonly street: StreetContent;
+  readonly find: FindLine;
   readonly audio: AudioPlayer;
   readonly lines: SpokenLines;
   getActs(): Acts;
@@ -28,7 +28,7 @@ export interface VoiceOptions {
 }
 
 export function createVoice(options: VoiceOptions): Voice {
-  const { street, audio, lines, getActs, onChange, onMove } = options;
+  const { find, audio, lines, getActs, onChange, onMove } = options;
   let current: SaidNow | undefined;
   let frame = 0;
 
@@ -48,7 +48,7 @@ export function createVoice(options: VoiceOptions): Voice {
       return current;
     },
     async say(line) {
-      const shown = shownLine(line, street);
+      const shown = shownLine(line, find);
       if (shown === undefined) return "failed";
       leave();
       const said: SaidNow = { line, shown, act: actOf(line, shown) };

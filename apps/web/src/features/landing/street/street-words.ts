@@ -2,7 +2,7 @@ import { politeWords, type Voice } from "@streetthai/content";
 import { FREE_TRIAL_DAYS } from "@streetthai/entitlements/client";
 import { highPoliteWord } from "../../../lib/high-polite-word.ts";
 import { PASS_PRICE } from "../../paywall/offer.ts";
-import type { StreetContent } from "./street-content.ts";
+import type { StreetContent, StreetTopic } from "./street-content.ts";
 
 export const streetWords = {
   start: "Start free",
@@ -21,9 +21,18 @@ export const streetWords = {
     aside: "It’s another way of saying hello.",
   },
   lights: {
-    hint: { mouse: "Point at a light to see its topic", touch: "Tap a light to see its topic" },
+    hint: {
+      mouse: "Each light is a topic. Click one to hear a phrase.",
+      touch: "Each light is a topic. Tap one to hear a phrase.",
+    },
+    string: "Topics, one light each",
+    chosen: "The topic you chose",
   },
   free: "Free",
+  list: {
+    how: "Here’s one phrase from each. Press Play to hear it.",
+    free: "Free without an account",
+  },
   before: "Before you start",
   politeWord: "polite word",
 } as const;
@@ -43,10 +52,10 @@ export function countedWords(street: StreetContent, freePhrases: number) {
   const all = street.topics.length;
   const first = `The first ${spelled(free.length)}`;
   return {
-    lights: [`${all} topics.`, first, "are free."],
-    freeNames: free,
+    lights: [`${all} topics,`, `the first ${spelled(free.length)} free`],
     all: `All ${all} topics`,
     seeAll: `See all ${all} topics`,
+    withPass: `Free for ${FREE_TRIAL_DAYS} days, then ${PASS_PRICE} a month`,
     end: {
       title: `Start with ${freePhrases} free phrases`,
       line: `${first} topics are free, and you don’t need an account.`,
@@ -64,6 +73,15 @@ export function countedWords(street: StreetContent, freePhrases: number) {
       ...sameQuestions,
     ],
   } as const;
+}
+
+export const countPhrases = (count: number) => `${count} phrases`;
+
+export const seePhrases = (count: number) => `See all ${count} phrases`;
+
+export function lightLabel({ title, isFree }: StreetTopic, meaning: string | undefined): string {
+  const name = isFree ? `${title}, free` : title;
+  return meaning === undefined ? name : `${name}: hear “${typeset(meaning)}”`;
 }
 
 export function typeset(text: string): string {

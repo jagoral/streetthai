@@ -40,7 +40,9 @@ export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
       return pose && { ...pose, opacity: opacityAt(time) };
     };
   const isTalked = (time: number) =>
-    passed(time, load + 0.1, load + 0.35) * (1 - passed(time, ride[1], ride[1] + 0.12));
+    passed(time, load + 0.1, load + 0.35) * (1 - passed(time, ride[1] - 0.02, ride[1] + 0.05));
+  const isAtPin = (time: number) =>
+    passed(time, load + 0.1, load + 0.35) * (1 - passed(time, ride[1] + 0.05, ride[1] + 0.15));
   const isWritten = (time: number) => isTalked(time) * passed(time, ride[0] - 0.1, ride[0] - 0.01);
   const isDay = (time: number) => (time < door[0] ? 1 : 0);
   const isDusk = (time: number) => (time < door[0] ? passed(time, far[1] + 0.1, near[0]) : 0);
@@ -67,7 +69,7 @@ export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
   const onFarRoad: PlaceAt = (time) => {
     const pose = onStreet(time);
     if (pose === undefined) return undefined;
-    const sinks = travelled(passed(time, ride[1] + 0.02, driver[0] - 0.08));
+    const sinks = travelled(passed(time, ride[1] + 0.05, driver[0] - 0.06));
     return { ...pose, y: pose.y + sinks * farDrop * pose.scale };
   };
   const cup: PlaceAt = (time) => (time >= isAway ? undefined : cupPose(scenery, time));
@@ -92,6 +94,11 @@ export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
     leave: [app[1], stall[0] - 0.1] as const,
   };
   const pixel = unit / shots.streetAt(ride[0]).zoom;
+  const meaningPlaces = {
+    size: (isPhone ? 16 * unit : Math.max(12, 18 * unit)) / shots.streetAt(ride[0]).zoom,
+    air: (isPhone ? 15 : 10) * pixel,
+    rightEdge: isPhone ? road.end + 10 * pixel : undefined,
+  };
   const wheels = [
     { name: "back", radius: 18, x: 38, y: 127 },
     { name: "front", radius: 15, x: 128, y: 130 },
@@ -196,7 +203,7 @@ export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
     {
       name: "road",
       home: homeOf("ride"),
-      markup: `${parts.roadLine}${parts.meanings((isPhone ? 13 : 18) * pixel, (isPhone ? 17 : 10) * pixel)}`,
+      markup: `${parts.roadLine}${parts.meanings(meaningPlaces)}`,
       box: { x: road.start - 300, y: -1500, width: road.end - road.start + 900, height: 2600 },
       placeAt: shown(onFarRoad, isTalked),
     },
@@ -232,7 +239,7 @@ export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
         return (
           pose && within(pose, { x: path.pin.x, y: path.pin.y, turn: 0, scale: path.pin.size })
         );
-      }, isTalked),
+      }, isAtPin),
     },
     {
       name: "vehicle",

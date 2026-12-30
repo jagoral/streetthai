@@ -1,16 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { LogoMark } from "../../../components/logo-mark.tsx";
 import { legalLinks } from "../landing-frame.tsx";
-import { TopicName } from "./street-scenes.tsx";
-import type { StreetContent } from "./street-content.ts";
 import { streetWords, type countedWords } from "./street-words.ts";
 
 export interface StreetQuestionsProps {
-  topics: StreetContent["topics"];
   words: ReturnType<typeof countedWords>;
 }
 
-export function StreetQuestions({ topics, words }: StreetQuestionsProps) {
+export function StreetQuestions({ words }: StreetQuestionsProps) {
   return (
     <section id="street-questions">
       <h2 className="title">{streetWords.before}</h2>
@@ -22,16 +19,6 @@ export function StreetQuestions({ topics, words }: StreetQuestionsProps) {
           </div>
         ))}
       </dl>
-      <h3 id="all-topics" tabIndex={-1}>
-        {words.all}
-      </h3>
-      <ul id="street-topics">
-        {topics.map(({ title, isFree }) => (
-          <li key={title}>
-            <TopicName title={title} isFree={isFree} />
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }

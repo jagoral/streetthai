@@ -1,4 +1,4 @@
-import { saidWith } from "../street-content.ts";
+import { lineFinder, saidWith } from "../street-content.ts";
 import type { StreetFilm, StreetFilmOptions } from "../street-film.ts";
 import { createActs, type Acts } from "./acts.ts";
 import { showBar } from "./bar.ts";
@@ -7,10 +7,12 @@ import { createClipsAhead } from "./clips-ahead.ts";
 import { copiesOf, find, findAll, needed } from "./film-error.ts";
 import { wearFilmStyle } from "./film-style.ts";
 import { buildFilmSet, type FilmSet } from "./film-set.ts";
+import { fitTopicLine } from "./home-places.ts";
 import { windowSeen, type WindowSeen } from "./film-window.ts";
 import { listenToFocus } from "./focus.ts";
 import { createGlide, jumpTo } from "./glide.ts";
 import { listenToHandle } from "./handle.ts";
+import { firstLights, stopOfLight } from "./light-stops.ts";
 import { createLoop } from "./loop.ts";
 import { drawAppLine } from "./pictures/app-picture.ts";
 import { createDrawnLine, type DrawnLine } from "./drawn-line.ts";
@@ -19,7 +21,8 @@ import { markSaid } from "./said-marks.ts";
 import { createSpokenLines } from "./spoken-lines.ts";
 import { createSprings } from "./springs.ts";
 import { listenToSteps } from "./steps.ts";
-import { createTalk } from "./talk.ts";
+import { chosenTopic, createTalk } from "./talk.ts";
+import type { Shown } from "./bar.ts";
 import type { StopName } from "./times.ts";
 import { listenToTouches } from "./touches.ts";
 import { createVoice } from "./voice.ts";
@@ -42,7 +45,7 @@ function runFilm(
   ending: AbortController,
   wardrobe: Wardrobe,
 ): StreetFilm {
-  const { page, street, audio, isStill, onSound, onTrouble } = options;
+  const { page, street, samples, audio, isStill, onSound, onTrouble, onTopic } = options;
   let { choice } = options;
   const { signal } = ending;
   wearFilmStyle(signal);
@@ -76,8 +79,9 @@ function runFilm(
     run: (seconds) => set().run(seconds),
     draw: () => set().draw(),
   });
+  const findLine = lineFinder(street, samples);
   const voice = createVoice({
-    street,
+    find: findLine,
     audio,
     lines,
     getActs: () => needed(acts, "its actors"),
@@ -88,7 +92,22 @@ function runFilm(
     onMove: loop.wake,
   });
   const talk = createTalk({ page, voice, wardrobe, onSound, onTrouble });
-  const clips = createClipsAhead(audio, street);
+  const shining = new Map<Shown, number>(firstLights);
+  const lineOfTopic = (at: number | undefined) =>
+    at === undefined ? undefined : `topic-${street.topics[at]?.id}`;
+  const clips = createClipsAhead(audio, {
+    find: findLine,
+    topicOf: (stop) => lineOfTopic(shining.get(stop)),
+  });
+  let nextClip: ReturnType<typeof setTimeout> | undefined;
+
+  function shine(at: number): void {
+    set().lamps.choose(at);
+    fitTopicLine(getStudio());
+    if (getStudio().room.isPhone) shining.set(stopOfLight(at), at);
+    clearTimeout(nextClip);
+    nextClip = setTimeout(() => clips.load(lineOfTopic(at), choice), stayOnLight);
+  }
 
   function writeAppLine(): DrawnLine[] {
     const drawn = drawAppLine(saidWith(street.lines.order, choice.isOther));
@@ -132,6 +151,7 @@ function runFilm(
     });
     bottom = film.offsetHeight;
     prepareActs();
+    set().lamps.choose(choice.topicAt);
     watch(whileBuilt);
     loop.wake();
   }
@@ -153,6 +173,8 @@ function runFilm(
         showBar(page, wardrobe, shown);
         if (shown === "questions") return;
         scene = shown;
+        const at = set().studio.room.isPhone ? shining.get(shown) : undefined;
+        if (at !== undefined && at !== choice.topicAt) onTopic(at);
         clips.loadFrom(shown, choice);
       },
       onLeave: talk.leave,
@@ -189,18 +211,17 @@ function runFilm(
 
   signal.addEventListener("abort", () => {
     clearTimeout(refit);
+    clearTimeout(nextClip);
     building?.abort();
     ruler.remove();
   });
   build();
   window.addEventListener("resize", fitWindow, { signal });
   const getStudio = () => set().studio;
-  const getLamps = () => set().lamps;
   listenToTouches({
     page,
     signal,
     getStudio,
-    getLamps,
     getScene: () => scene,
     isSpeaking: () => voice.said !== undefined,
     press: talk.press,
@@ -211,7 +232,6 @@ function runFilm(
     page,
     signal,
     getMap: () => set().map,
-    getLamps,
     isPhone: () => getStudio().room.isPhone,
   });
   listenToSteps({ page, signal, glide, getMap: () => set().map });
@@ -250,13 +270,20 @@ function runFilm(
         button.querySelector<HTMLElement>(".tone-line");
       if (line !== null) talk.press(line);
     },
+    sayTopic() {
+      const line = page.querySelector<HTMLElement>(chosenTopic);
+      if (line !== null) talk.say(line);
+    },
     goTo,
     turnSound: talk.turnSound,
     follow(next) {
       const isNewWord = next.isOther !== choice.isOther;
       const isNewAnswer = next.answer !== choice.answer;
-      if (!isNewWord && !isNewAnswer) return;
+      const isNewTopic = next.topicAt !== choice.topicAt;
       choice = next;
+      if (isNewTopic) shine(next.topicAt);
+      if (isNewTopic && voice.said?.line.closest(".topic-card")) voice.stop();
+      if (!isNewWord && !isNewAnswer) return;
       voice.stop();
       lines.forget();
       if (isNewWord) prepareActs();
@@ -278,6 +305,7 @@ function runFilm(
 }
 
 const barsMove = 250;
+const stayOnLight = 150;
 
 function together(lines: readonly DrawnLine[]): DrawnLine {
   return {

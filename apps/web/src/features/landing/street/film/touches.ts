@@ -1,6 +1,5 @@
 import type { Face } from "./faces.ts";
 import { find } from "./film-error.ts";
-import type { Lamps } from "./lamps.ts";
 import { clamp } from "./numbers.ts";
 import type { Studio } from "./studio.ts";
 import { teaUnder } from "./tea.ts";
@@ -10,7 +9,6 @@ export interface TouchOptions {
   readonly page: HTMLElement;
   readonly signal: AbortSignal;
   getStudio(): Studio;
-  getLamps(): Lamps;
   getScene(): StopName | undefined;
   isSpeaking(): boolean;
   press(line: HTMLElement): void;
@@ -19,9 +17,8 @@ export interface TouchOptions {
 }
 
 export function listenToTouches(options: TouchOptions): void {
-  const { page, signal, getStudio, getLamps, getScene, isSpeaking, press, clink, wake } = options;
+  const { page, signal, getStudio, getScene, isSpeaking, press, clink, wake } = options;
   const world = find<HTMLElement>(page, "#street-world");
-  const bulbs = find<HTMLElement>(page, "#street-bulbs");
   const passive = { passive: true, signal };
 
   world.addEventListener(
@@ -57,24 +54,6 @@ export function listenToTouches(options: TouchOptions): void {
       if (cube === undefined || isStill) return;
       tea.knock(Number(cube), 0.5);
       wake();
-    },
-    passive,
-  );
-
-  const nameBulb = (target: EventTarget | null, force: number) => {
-    if (!(target instanceof Element)) return;
-    const at = target.closest<HTMLElement>(".bulb")?.dataset["at"];
-    if (at === undefined) return;
-    getLamps().name(Number(at));
-    if (getStudio().isStill) return;
-    getLamps().push(Number(at), force);
-    wake();
-  };
-  bulbs.addEventListener("click", ({ target }) => nameBulb(target, 190), { signal });
-  bulbs.addEventListener(
-    "pointerover",
-    ({ target, pointerType }) => {
-      if (pointerType === "mouse") nameBulb(target, 70);
     },
     passive,
   );

@@ -764,7 +764,8 @@
   }
 
   .trouble {
-    position: absolute;
+    position: fixed;
+    z-index: 6;
     left: 50%;
     top: calc(100svh - 84 * var(--u));
     translate: -50% 0;
@@ -774,6 +775,16 @@
     border-radius: 999px;
     background: var(--background);
     color: var(--foreground);
+  }
+
+  #street-bar[data-scene="questions"] ~ .trouble {
+    top: auto;
+    bottom: 24px;
+    background: var(--foreground);
+
+    & p {
+      color: var(--background);
+    }
   }
 
   #all-topics {
@@ -796,7 +807,118 @@
   #street-questions {
     position: relative;
     background: var(--background);
-    padding: calc(128 * var(--u)) var(--edge) calc(150 * var(--u));
+    padding: calc(40 * var(--u)) var(--edge) calc(150 * var(--u));
+  }
+
+  #street-topics {
+    position: relative;
+    background: var(--background);
+    padding: calc(128 * var(--u)) var(--edge) calc(90 * var(--u));
+
+    & > .aside {
+      margin-top: calc(14 * var(--u));
+      font-size: max(1.0625rem, calc(22 * var(--u)));
+      color: var(--muted-foreground);
+    }
+  }
+
+  .topic-group {
+    margin-top: calc(56 * var(--u));
+
+    & h3 {
+      font-weight: 500;
+      font-size: max(1.125rem, calc(22 * var(--u)));
+      letter-spacing: -0.012em;
+    }
+
+    & ul {
+      list-style: none;
+      margin: calc(12 * var(--u)) 0 0;
+      padding: 0;
+    }
+  }
+
+  .topic-row {
+    display: grid;
+    grid-template-columns: calc(84 * var(--u)) minmax(0, 1fr) calc(270 * var(--u));
+    align-items: center;
+    column-gap: calc(28 * var(--u));
+    padding: calc(14 * var(--u)) 0;
+    border-top: 1px solid var(--border);
+
+    & .topic-picture {
+      display: block;
+      width: calc(84 * var(--u));
+      height: calc(84 * var(--u));
+      border-radius: calc(18 * var(--u));
+    }
+
+    & i.topic-picture {
+      background: var(--secondary);
+    }
+
+    & .start-ring {
+      display: none;
+    }
+
+    & :is(.english, .tone-line) {
+      pointer-events: none;
+    }
+
+    & .say {
+      --f: calc(25 * var(--u));
+      --stroke-high: 1em;
+      position: relative;
+      display: grid;
+      grid-template-columns: calc(430 * var(--u)) minmax(0, 1fr);
+      align-items: center;
+      column-gap: calc(28 * var(--u));
+      min-height: calc(84 * var(--u));
+    }
+
+    & .english {
+      font-size: max(1.0625rem, calc(26 * var(--u)));
+      white-space: normal;
+      text-wrap: balance;
+    }
+
+    & .about {
+      display: flex;
+      flex-direction: column;
+      gap: calc(2 * var(--u));
+      margin: 0;
+      font-size: max(1rem, calc(18 * var(--u)));
+      line-height: 1.35;
+      color: var(--muted-foreground);
+    }
+
+    & .about a {
+      color: var(--foreground);
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+      text-decoration-thickness: 0.06em;
+      text-decoration-color: color-mix(in srgb, currentcolor 40%, transparent);
+    }
+
+    & .about b {
+      font-weight: 500;
+    }
+  }
+
+  [data-group="free"] .topic-row {
+    & .english {
+      font-size: max(1.125rem, calc(32 * var(--u)));
+    }
+
+    & .say {
+      --f: calc(31 * var(--u));
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .topic-row .about a:hover {
+      text-decoration-color: currentcolor;
+    }
   }
 
   #street-foot {
@@ -851,42 +973,12 @@
     max-width: calc(1180 * var(--u));
   }
 
-  #street-questions dt,
-  #street-questions h3 {
+  #street-questions dt {
     font-weight: 400;
     font-size: max(1.25rem, calc(28 * var(--u)));
     line-height: 1.25;
     letter-spacing: -0.02em;
     text-wrap: balance;
-  }
-
-  #street-questions h3 {
-    margin-top: calc(104 * var(--u));
-  }
-
-  #street-topics {
-    list-style: none;
-    padding: 0;
-    margin-top: calc(24 * var(--u));
-    columns: 4 13.5em;
-    column-gap: calc(32 * var(--u));
-    max-width: calc(1300 * var(--u));
-    font-size: max(1.0625rem, calc(22 * var(--u)));
-    line-height: 1.35;
-    letter-spacing: -0.008em;
-    color: var(--muted-foreground);
-  }
-
-  #street-topics li {
-    break-inside: avoid;
-    padding: calc(6 * var(--u)) 0;
-    white-space: nowrap;
-  }
-
-  #street-topics b {
-    font-weight: 500;
-    color: var(--foreground);
-    margin-left: 0.06em;
   }
 
   #street-questions dd {
@@ -1093,21 +1185,62 @@
       font-size: max(1.0625rem, calc(17 * var(--u)));
     }
 
-    #street-questions h3 {
-      font-size: max(1.375rem, calc(22 * var(--u)));
-      margin-top: calc(52 * var(--u));
-    }
-
     #street-topics {
-      columns: 2;
-      column-gap: calc(18 * var(--u));
-      margin-top: calc(12 * var(--u));
-      font-size: max(1.0625rem, calc(17 * var(--u)));
+      padding-inline: var(--gut);
     }
 
-    #street-topics li {
-      padding: calc(5 * var(--u)) 0;
-      white-space: normal;
+    .topic-group {
+      margin-top: calc(36 * var(--u));
+
+      & h3 {
+        font-size: calc(19 * var(--u));
+      }
+    }
+
+    .topic-row {
+      grid-template-columns: minmax(0, 1fr) calc(60 * var(--u));
+      align-items: start;
+      column-gap: calc(12 * var(--u));
+      padding: calc(16 * var(--u)) 0 calc(14 * var(--u));
+
+      & .topic-picture {
+        grid-area: 1 / 2;
+        width: calc(60 * var(--u));
+        height: calc(60 * var(--u));
+        border-radius: calc(15 * var(--u));
+      }
+
+      & .say {
+        --f: calc(22 * var(--u));
+        grid-area: 1 / 1;
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: calc(5 * var(--u));
+        min-height: 0;
+      }
+
+      & .english {
+        font-size: calc(20 * var(--u));
+        line-height: 1.15;
+        min-height: calc(48 * var(--u));
+      }
+
+      & .about {
+        grid-area: 2 / 1 / auto / span 2;
+        flex-direction: row;
+        gap: calc(10 * var(--u));
+        margin-top: calc(4 * var(--u));
+        font-size: calc(16 * var(--u));
+      }
+    }
+
+    [data-group="free"] .topic-row {
+      & .english {
+        font-size: calc(21 * var(--u));
+      }
+
+      & .say {
+        --f: calc(24 * var(--u));
+      }
     }
 
     #street-empty-glass {

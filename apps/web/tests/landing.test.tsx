@@ -160,7 +160,7 @@ test("a tap on a line says it, and the polite word changes all lines of the visi
   await firstScreen.getByRole("button", { name: "Say the polite word for women" }).click();
   expect(politeWordsOfVisitor()).toEqual(["ká", "ká", "kâ", "kâ"]);
   expect(film.said).toEqual(["order male", "order female"]);
-  expect(film.choices.at(-1)).toEqual({ isOther: true, answer: "eaten" });
+  expect(film.choices.at(-1)).toEqual({ isOther: true, answer: "eaten", topicAt: 2 });
   await firstScreen.getByRole("button", { name: "Say the polite word for men" }).click();
   expect(politeWordsOfVisitor()).toEqual(["kráp", "kráp", "kráp", "kráp"]);
 });
@@ -175,7 +175,54 @@ test("the other answer to Bee takes the place of the first one, with what Bee sa
   await expect
     .element(page.getByRole("button", { name: /^Or say: “I’ve eaten/ }))
     .toBeInTheDocument();
-  expect(film.choices.at(-1)).toEqual({ isOther: false, answer: "hungry" });
+  expect(film.choices.at(-1)).toEqual({ isOther: false, answer: "hungry", topicAt: 2 });
+});
+
+test("each Topic stands in the list with a phrase to hear and a way in", async () => {
+  await page.viewport(390, 844);
+  const { film } = mountLanding();
+  await expect.poll(() => film.options).toBeDefined();
+  const lines = await library.getTopicLines();
+  const rows = [...landing().querySelectorAll("#street-topics li")];
+  expect(rows).toHaveLength(library.topics.length);
+  for (const [index, { id, title, access, scenes }] of library.topics.entries()) {
+    const row = rows[index];
+    const phrases = scenes.flatMap((scene) => scene.phrases).length;
+    expect(row?.textContent).toContain(`${title}${phrases} phrases`);
+    expect(row?.querySelector("a")?.getAttribute("href")).toBe(`/topics/${id}`);
+    expect(row?.querySelector("button")?.getAttribute("aria-label")).toBe(
+      `Hear “${lines[index]?.meaning.replaceAll("'", "’")}”`,
+    );
+    expect(row?.closest("[data-group]")?.getAttribute("data-group")).toBe(access);
+  }
+  rows[3]?.scrollIntoView({ behavior: "instant" });
+  await expect.poll(() => rows[3]?.querySelector(".tone-line")).not.toBeNull();
+  const disc = rows[3]?.querySelector(".disc")?.getBoundingClientRect();
+  const { left, top, width } = disc ?? new DOMRect();
+  const underFinger = document.elementFromPoint(left + width / 2, top + width / 2);
+  expect(underFinger).toBe(rows[3]?.querySelector("button"));
+  rows[3]?.querySelector("button")?.click();
+  expect(film.said).toEqual(["topic-reactions male"]);
+});
+
+test("a light shows its Topic, and the arrow keys go along the string", async () => {
+  await page.viewport(1440, 900);
+  const { film } = mountLanding();
+  await expect.poll(() => film.options).toBeDefined();
+  const shown = () => landing().querySelector(".topic-card:not(.is-out)")?.textContent;
+  expect(shown()).toContain("First days");
+  const lights = [...landing().querySelectorAll<HTMLElement>(".bulb")];
+  expect(lights.map(({ tabIndex }) => tabIndex).filter((index) => index === 0)).toHaveLength(1);
+  lights[14]?.click();
+  await expect.poll(shown).toContain("There’s a gecko in my room!");
+  expect([film.choices.at(-1)?.topicAt, film.said.at(-1)]).toEqual([14, "topic"]);
+  lights[14]?.focus();
+  await userEvent.keyboard("{ArrowRight}");
+  await expect.poll(shown).toContain("What is the Wi-Fi password?");
+  expect(document.activeElement).toBe(lights[15]);
+  await userEvent.keyboard("{End}{ArrowRight}");
+  await expect.poll(shown).toContain("Muay Thai");
+  expect(lights[23]?.getAttribute("aria-pressed")).toBe("true");
 });
 
 const brokenFilms: Readonly<Record<string, LoadStreetFilm>> = {

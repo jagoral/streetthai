@@ -174,7 +174,7 @@ interface LandingProps {
 
 /** The landing page. Only the browser knows whether somebody has left a conversation, so its button changes then. */
 function Landing({ content, street, startRefs, onStart, onResume }: LandingProps) {
-  const { audio, db, conversationStore } = Route.useRouteContext();
+  const { audio, db, conversationStore, content: catalog } = Route.useRouteContext();
   const hydrated = useHydrated();
   const choices = conversationStore.read();
   const kept = hydrated && onResume !== undefined ? conversationStore.readPlace() : undefined;
@@ -209,6 +209,7 @@ function Landing({ content, street, startRefs, onStart, onResume }: LandingProps
         account={way}
         isLive={hydrated}
         takeEarly={takeEarlyPress}
+        loadTopicLines={catalog.getTopicLines}
       />
       {window}
     </div>

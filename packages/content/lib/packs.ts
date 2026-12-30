@@ -13,6 +13,8 @@ export interface PackLibrary {
   loadOrderLines(): Promise<unknown>;
   /** Loads the lines that show how people use a verb. */
   loadVerbLines(): Promise<unknown>;
+  /** Loads the phrase that everybody hears of each Topic. */
+  loadTopicLines(): Promise<unknown>;
   /** Loads the words of the Word Sets and the names of the dishes. */
   loadLists(): Promise<unknown>;
   readonly index: LibraryIndex;
@@ -495,6 +497,10 @@ export const committedLibrary: PackLibrary = {
   },
   async loadVerbLines() {
     const module = await import("../../../src/content/verb-lines.json");
+    return module.default;
+  },
+  async loadTopicLines() {
+    const module = await import("../../../src/content/topic-lines.json");
     return module.default;
   },
   async loadLists() {

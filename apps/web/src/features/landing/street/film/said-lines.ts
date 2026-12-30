@@ -1,16 +1,17 @@
-import type { SaidLine, StreetContent, StreetLineId } from "../street-content.ts";
+import type { FindLine, SaidLine } from "../street-content.ts";
 import type { VoiceTimes } from "./tone-stroke.ts";
 
 export interface ShownLine {
-  readonly id: StreetLineId;
+  readonly id: string;
   readonly said: SaidLine;
   readonly times: VoiceTimes;
 }
 
-export function shownLine(line: HTMLElement, { lines }: StreetContent): ShownLine | undefined {
+export function shownLine(line: HTMLElement, find: FindLine): ShownLine | undefined {
   const { line: id, voice } = line.dataset;
-  if (id === undefined || !isLineId(id, lines)) return undefined;
-  const { said: usual, other } = lines[id];
+  const found = find(id);
+  if (id === undefined || found === undefined) return undefined;
+  const { said: usual, other } = found;
   const said = other !== undefined && other.voice === voice ? other : usual;
   return { id, said, times: timesOf(said) };
 }
@@ -30,7 +31,3 @@ export function openness(now: number, { starts, ends }: VoiceTimes): number {
 }
 
 const untimedSyllableSeconds = 0.32;
-
-function isLineId(id: string, lines: StreetContent["lines"]): id is StreetLineId {
-  return id in lines;
-}

@@ -346,6 +346,99 @@ test.for(["cat", "dog", "bee"] as const)("the %s moves the head with the voice",
 
 test.for([
   [360, 640],
+  [393, 660],
+  [430, 830],
+  [820, 1180],
+  [844, 390],
+  [1280, 720],
+  [2560, 1300],
+] as const)(
+  "in a window of %i by %i the phrase of every light fits its place",
+  async ([width, height]) => {
+    await page.viewport(width, height);
+    const { landing } = await mountFilm();
+    await goTo("lights", landing);
+    const faults: string[] = [];
+    for (const light of landing.querySelectorAll<HTMLElement>(".bulb")) {
+      light.dispatchEvent(new PointerEvent("pointerover", { bubbles: true, pointerType: "mouse" }));
+      const card = landing.querySelector(".topic-card:not(.is-out)");
+      const name = card?.querySelector(".topic-name")?.textContent;
+      const boxes = (part: string) => [...(card?.querySelectorAll(part) ?? [])].map(boxOf);
+      for (const part of [".topic-name", ".to-topic", ".english", ".tone-sound", ".word-meaning"]) {
+        expect(boxes(part).length).toBeGreaterThan(0);
+        for (const { left, top, width: wide, height: high } of boxes(part))
+          if (left < 8 || left + wide > width - 8 || top + high > height)
+            faults.push(`${name}: ${part} leaves the window`);
+      }
+      const meanings = boxes(".word-meaning");
+      for (const [index, { left, width: wide }] of meanings.entries())
+        if (left + wide > (meanings[index + 1]?.left ?? width))
+          faults.push(`${name}: a meaning lies on the next one`);
+      const picture = boxes(".topic-picture")[0];
+      const words = [".topic-name", ".to-topic", ".english"].flatMap(boxes);
+      if (picture !== undefined && words.some((box) => meets(box, picture)))
+        faults.push(`${name}: words on the picture`);
+    }
+    expect(faults.join("; ")).toBe("");
+  },
+);
+
+test.for([
+  [393, 745],
+  [1440, 900],
+] as const)(
+  "in a window of %i by %i the link under the lights leads to the list and stays there",
+  async ([width, height]) => {
+    await page.viewport(width, height);
+    const { landing } = await mountFilm();
+    await goTo("lights", landing);
+    landing.querySelector<HTMLElement>("#street-see-all")?.click();
+    const top = () => landing.querySelector("#all-topics")?.getBoundingClientRect().top;
+    await expect.poll(top).toBeLessThan(height / 2);
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    expect(top()).toBeGreaterThan(60);
+    expect(top()).toBeLessThan(height / 2);
+  },
+);
+
+test("a light says its phrase, and the next one ends it", async () => {
+  await page.viewport(1440, 900);
+  const { landing, audio } = await mountFilm();
+  await goTo("lights", landing);
+  const lights = [...landing.querySelectorAll<HTMLElement>(".bulb")];
+  lights[14]?.click();
+  expect(audio.started).toHaveLength(1);
+  audio.setClipTime({ position: 0.2, length: 1 });
+  const line = () => landing.querySelector(".topic-card:not(.is-out) .tone-line");
+  await expect.poll(() => line()?.classList.contains("is-riding")).toBe(true);
+  expect(line()?.getAttribute("data-line")).toBe("topic-hotel");
+  lights[5]?.click();
+  expect(audio.started).toHaveLength(2);
+  expect(line()?.getAttribute("data-line")).toBe("topic-street-food");
+  expect(landing.querySelectorAll(".topic-card.is-out .is-riding")).toHaveLength(0);
+  const shining = [...landing.querySelectorAll('[data-id="street-night-light-6"].is-chosen')];
+  expect(shining.length).toBeGreaterThan(0);
+  expect(landing.querySelectorAll('[data-id="street-night-light-15"].is-chosen')).toHaveLength(0);
+});
+
+test("on a phone each stop of the lights shows a Topic of its own", async () => {
+  await page.viewport(393, 745);
+  const { landing } = await mountFilm();
+  await goTo("lights", landing);
+  const shown = () => landing.querySelector(".topic-card:not(.is-out) .topic-name")?.textContent;
+  expect(shown()).toContain("First days");
+  await userEvent.keyboard("{PageDown}");
+  await expect.poll(shown).toBe("At a hotel");
+  landing.querySelectorAll<HTMLElement>(".bulb")[9]?.click();
+  await expect.poll(shown).toBe("The weather");
+  await userEvent.keyboard("{PageDown}");
+  await expect.poll(shown).toBe("Plans with friends");
+  await userEvent.keyboard("{PageUp}");
+  await expect.poll(shown).toBe("The weather");
+});
+
+test.for([
+  [360, 640],
   [393, 745],
   [430, 830],
 ] as const)(
@@ -370,6 +463,15 @@ test("the Tab key brings the scene of a button into the picture", async () => {
   await expect.poll(() => scenesInPicture(landing)).toEqual(["street-door"]);
   expect(document.activeElement).toBe(swap);
 });
+
+function meets(one: Box, other: Box): boolean {
+  return (
+    one.left < other.left + other.width &&
+    other.left < one.left + one.width &&
+    one.top < other.top + other.height &&
+    other.top < one.top + one.height
+  );
+}
 
 function shownOrder(): ShownLine {
   if (street === undefined) throw new Error("the library lacks a line of the street");

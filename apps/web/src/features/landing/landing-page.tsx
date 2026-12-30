@@ -1,3 +1,4 @@
+import type { TopicLine } from "@streetthai/content";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from "react";
 import { flushSync } from "react-dom";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -8,7 +9,13 @@ import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import { cn } from "../../lib/utils.ts";
 import type { LandingContent } from "./landing-content.ts";
 import { type LandingAccountWay, landingClassName, LegalLinks } from "./landing-frame.tsx";
-import { saidWith, type StreetContent } from "./street/street-content.ts";
+import {
+  lineFinder,
+  saidWith,
+  samplesOf,
+  type StreetContent,
+  type TopicSamples,
+} from "./street/street-content.ts";
 import {
   loadStreetFilm,
   type LoadStreetFilm,
@@ -20,6 +27,7 @@ import { StreetFoot, StreetQuestions } from "./street/street-questions.tsx";
 import { Lines, StreetScenes } from "./street/street-scenes.tsx";
 import { countedWords, freePhrasesNote, streetWords } from "./street/street-words.ts";
 import { FirstGlass } from "./street/first-glass.tsx";
+import { TopicList } from "./street/topic-list.tsx";
 
 export interface LandingPageProps {
   content: LandingContent;
@@ -36,6 +44,8 @@ export interface LandingPageProps {
   /** Tells whether Start was pressed before the app ran. The page asks once, as soon as it is live. */
   takeEarly?: (() => boolean) | undefined;
   loadFilm?: LoadStreetFilm;
+  /** Loads one phrase of each Topic. */
+  loadTopicLines: () => Promise<readonly TopicLine[]>;
 }
 
 export type StartPlace = "first" | "bar" | "last";
@@ -61,6 +71,7 @@ export function LandingPage({
   account,
   takeEarly,
   loadFilm,
+  loadTopicLines,
 }: LandingPageProps) {
   const act = resume?.onResume ?? onStart;
   const hasTakenEarly = useRef(false);
@@ -93,11 +104,15 @@ export function LandingPage({
       isLive={isLive}
       first={first}
       loadFilm={loadFilm}
+      loadTopicLines={loadTopicLines}
     />
   );
 }
 
-interface StreetPageProps extends Pick<LandingPageProps, "audio" | "account" | "startRefs"> {
+interface StreetPageProps extends Pick<
+  LandingPageProps,
+  "audio" | "account" | "startRefs" | "loadTopicLines"
+> {
   street: StreetContent;
   freePhrases: number;
   onAct: (from: StartPlace) => void;
@@ -120,11 +135,13 @@ function StreetPage({
   isLive,
   first,
   loadFilm = loadStreetFilm,
+  loadTopicLines,
 }: StreetPageProps) {
   const page = useRef<HTMLDivElement>(null);
   const film = useRef<StreetFilm>(undefined);
-  const [choice, setChoice] = useState<StreetChoice>({ isOther: false, answer: "eaten" });
+  const [choice, setChoice] = useState<StreetChoice>(firstChoice);
   const newest = useRef(choice);
+  const [samples, setSamples] = useState<TopicSamples>(noSamples);
   const [hasFilm, setHasFilm] = useState(false);
   const [isSoundOn, setIsSoundOn] = useState<boolean>();
   const [hasTrouble, setHasTrouble] = useState(false);
@@ -140,18 +157,22 @@ function StreetPage({
   useEffect(() => {
     if (!isLive) return undefined;
     let isHere = true;
-    void loadFilm()
-      .then((startFilm) => {
+    void Promise.all([loadFilm(), loadTopicLines().then(samplesOf, () => noSamples)])
+      .then(([startFilm, loaded]) => {
         if (!isHere || page.current === null) return;
+        flushSync(() => setSamples(loaded));
         film.current = startFilm({
           page: page.current,
           street,
+          samples: loaded,
           choice: newest.current,
           audio,
           isStill: prefersReducedMotion(),
           onSound: setIsSoundOn,
           onTrouble: setHasTrouble,
+          onTopic: chooseTopic,
         });
+        film.current.follow(newest.current);
         setHasFilm(true);
       })
       .catch(() => page.current?.classList.add("is-without-film"));
@@ -160,7 +181,7 @@ function StreetPage({
       film.current?.end();
       film.current = undefined;
     };
-  }, [audio, isLive, loadFilm, street]);
+  }, [audio, isLive, loadFilm, loadTopicLines, street]);
 
   useLayoutEffect(() => {
     newest.current = choice;
@@ -173,10 +194,19 @@ function StreetPage({
       button.querySelector<HTMLElement>("[data-line]") ??
       button.parentElement?.querySelector<HTMLElement>("[data-line]");
     const id = said?.dataset["line"];
-    const line = Object.entries(street.lines).find(([name]) => name === id)?.[1];
+    const line = lineFinder(street, samples)(id);
     if (line === undefined) return;
     setHasTrouble(false);
     audio.play(saidWith(line, newest.current.isOther).clip.url).catch(() => setHasTrouble(true));
+  }
+
+  function chooseTopic(topicAt: number): void {
+    flushSync(() => setChoice((last) => (last.topicAt === topicAt ? last : { ...last, topicAt })));
+  }
+
+  function sayTopic(topicAt: number): void {
+    chooseTopic(topicAt);
+    film.current?.sayTopic();
   }
 
   function changeWordThenSay(button: HTMLElement): void {
@@ -229,11 +259,14 @@ function StreetPage({
             <div id="street-world" className="street-world" aria-hidden="true" />
             <StreetScenes
               street={street}
+              samples={samples}
               words={words}
               choice={choice}
               onSay={say}
               onChangeWord={changeWordThenSay}
               onAnswer={(answer) => setChoice((last) => ({ ...last, answer }))}
+              onChooseTopic={chooseTopic}
+              onSayTopic={sayTopic}
               onGoTo={(place, button) => {
                 film.current?.goTo(place);
                 say(button);
@@ -243,19 +276,29 @@ function StreetPage({
                 <StartButton onAct={() => onAct("last")} label={label} buttonRef={later?.last} />
               }
             />
-            {hasTrouble && (
-              <div className="trouble">
-                <ClipError playback={{ status: "failed" }} />
-              </div>
-            )}
           </div>
         </div>
-        <StreetQuestions topics={street.topics} words={words} />
+        <TopicList
+          topics={street.topics}
+          samples={samples}
+          isOther={choice.isOther}
+          words={words}
+          onSay={say}
+        />
+        <StreetQuestions words={words} />
       </main>
+      {hasTrouble && (
+        <div className="trouble">
+          <ClipError playback={{ status: "failed" }} />
+        </div>
+      )}
       <StreetFoot />
     </div>
   );
 }
+
+const firstChoice: StreetChoice = { isOther: false, answer: "eaten", topicAt: 2 };
+const noSamples: TopicSamples = new Map();
 
 interface FirstStartProps extends Pick<LandingPageProps, "resume" | "account"> {
   startRef: Ref<HTMLButtonElement> | undefined;

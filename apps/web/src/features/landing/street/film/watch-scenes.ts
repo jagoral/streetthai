@@ -89,6 +89,6 @@ const scenesOfLights: ReadonlySet<Shown> = new Set(["lights", "roof", "last-ligh
 
 function isSceneOf({ id }: HTMLElement, shown: Shown): boolean {
   if (id === "street-tone") return shown === "far" || shown === "near";
-  if (id === "street-lights") return scenesOfLights.has(shown);
+  if (id === "street-lights" || id === "street-topic") return scenesOfLights.has(shown);
   return id === `street-${shown}`;
 }

@@ -1,5 +1,6 @@
 /* Written by tools/topic-art/export.py. */
-:root {
+:root,
+.light {
   --picture-rim: #a3b5d0;
   --picture-sh: #a3b5d0;
   --picture-ri: #6a2632;

@@ -23,7 +23,9 @@ export function hillShots(
     : 4.8 * unit;
   const farZoom = isPhone ? width / 1250 : 0.4 * unit;
   const lampZoom = isPhone ? width / 139 : Math.max(1.9 * unit, width / 766);
-  const underWords = Math.max(height * 0.43, barHeight + 268 * unit);
+  const roofZoom = Math.min(lampZoom, height / 284);
+  const isWide = width / height > 0.59;
+  const underWords = Math.max(height * 0.35, barHeight + 212 * unit);
   const driver = isPhone
     ? at({
         x: 55,
@@ -37,7 +39,13 @@ export function hillShots(
     ? at({ x: 66, y: 117, left: width * 0.5, top: height * (isLow ? 0.97 : 0.93), zoom: doorZoom })
     : at({ x: -136.4, y: 117, left: 60 * unit, top: height * 0.903, zoom: doorZoom });
   const lights = isPhone
-    ? atNight({ x: 26, y: 100, left: width * 0.1, top: height * 0.56, zoom: lampZoom })
+    ? atNight({
+        x: 26,
+        y: 100,
+        left: width * 0.1,
+        top: height * (isWide ? 0.53 : 0.49),
+        zoom: lampZoom,
+      })
     : atNight({ x: 720, y: 52, left: width * 0.5, top: height * 0.2, zoom: lampZoom });
   return {
     before: isPhone
@@ -55,10 +63,16 @@ export function hillShots(
     "door-closer": closer(room, door, { by: isPhone ? 1.01 : 1.015, left: 0.08, top: 0.1 }),
     lights,
     roof: isPhone
-      ? atNight({ x: 197, y: 21, left: width * 0.5, top: underWords, zoom: lampZoom })
+      ? atNight({ x: 197, y: 21, left: width * 0.5, top: underWords, zoom: roofZoom })
       : lights,
     "last-light": isPhone
-      ? atNight({ x: 364, y: 100, left: width * 0.9, top: height * 0.57, zoom: lampZoom })
+      ? atNight({
+          x: 364,
+          y: 100,
+          left: width * 0.9,
+          top: height * (isWide ? 0.54 : 0.5),
+          zoom: lampZoom,
+        })
       : closer(room, lights, { by: 1.03, left: 0.5, top: 0.45 }),
     end: atNight({
       x: night.width / 2,

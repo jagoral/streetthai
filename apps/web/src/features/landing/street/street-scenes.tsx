@@ -7,17 +7,23 @@ import {
   type SaidLine,
   type StreetContent,
   type StreetLineId,
+  type TopicSamples,
 } from "./street-content.ts";
 import type { StreetAnswer, StreetChoice } from "./street-film.ts";
+import { TopicCards } from "./topic-card.tsx";
+import { TopicLights } from "./topic-lights.tsx";
 import { streetWords, swapLabel, typeset, type countedWords } from "./street-words.ts";
 
 export interface StreetScenesProps {
   street: StreetContent;
+  samples: TopicSamples;
   words: ReturnType<typeof countedWords>;
   choice: StreetChoice;
   onSay: (button: HTMLElement) => void;
   onChangeWord: (button: HTMLElement) => void;
   onAnswer: (answer: StreetAnswer) => void;
+  onChooseTopic: (at: number) => void;
+  onSayTopic: (at: number) => void;
   onGoTo: (place: "far" | "near", button: HTMLElement) => void;
   first: ReactNode;
   last: ReactNode;
@@ -25,11 +31,14 @@ export interface StreetScenesProps {
 
 export function StreetScenes({
   street: { lines, topics },
+  samples,
   words,
   choice,
   onSay,
   onChangeWord,
   onAnswer,
+  onChooseTopic,
+  onSayTopic,
   onGoTo,
   first,
   last,
@@ -159,14 +168,6 @@ export function StreetScenes({
         <h2 className="title">
           <Lines of={words.lights} />
         </h2>
-        <p id="street-free-names">
-          {words.freeNames.map((name, index) => (
-            <Fragment key={name}>
-              {index > 0 && ", "}
-              <span>{name}</span>
-            </Fragment>
-          ))}
-        </p>
         <p id="street-light-hint">
           <span className="for-mouse">{streetWords.lights.hint.mouse}</span>
           <span className="for-touch">{streetWords.lights.hint.touch}</span>
@@ -174,19 +175,28 @@ export function StreetScenes({
         <a id="street-see-all" href="#all-topics">
           {words.seeAll}
         </a>
-        <div id="street-bulbs">
-          {topics.map(({ title, isFree }, index) => (
-            <button
-              key={title}
-              type="button"
-              className={cn("bulb", isFree && "is-free")}
-              data-at={index}
-              aria-label={isFree ? `${title}, free` : title}
-            >
-              <TopicName title={title} isFree={isFree} />
-            </button>
-          ))}
-        </div>
+        <TopicLights
+          topics={topics}
+          samples={samples}
+          chosen={choice.topicAt}
+          onChoose={onChooseTopic}
+          onSay={onSayTopic}
+        />
+      </section>
+      <section
+        className="scene is-gone"
+        id="street-topic"
+        data-stop="lights"
+        aria-label={streetWords.lights.chosen}
+      >
+        <i className="pool" />
+        <TopicCards
+          topics={topics}
+          samples={samples}
+          choice={choice}
+          onSay={onSay}
+          onChangeWord={onChangeWord}
+        />
       </section>
 
       <section className="scene is-gone" id="street-end" data-stop="end">
@@ -221,24 +231,6 @@ export function Lines({ of, isLoose = false }: LinesProps) {
       {line}
     </Fragment>
   ));
-}
-
-interface TopicNameProps {
-  title: string;
-  isFree: boolean;
-}
-
-export function TopicName({ title, isFree }: TopicNameProps) {
-  return (
-    <span>
-      {title}
-      {isFree && (
-        <>
-          &nbsp;<b>{streetWords.free}</b>
-        </>
-      )}
-    </span>
-  );
 }
 
 interface UnseenProps {

@@ -8,10 +8,12 @@ import {
   hangMoonBesideTitle,
   hideStarsBehindWords,
   placeLinesAtHome,
+  placeTopic,
+  fitTopicLine,
   placeWordsOnStreet,
 } from "./home-places.ts";
 import type { WordPlace } from "./ice.ts";
-import { createLamps, lastLamp, type Lamps } from "./lamps.ts";
+import { createLamps, type Lamps } from "./lamps.ts";
 import { clamp } from "./numbers.ts";
 import { setTransform } from "./placing.ts";
 import { drawParts } from "./pictures/world-picture.ts";
@@ -103,7 +105,7 @@ export function buildFilmSet(options: FilmSetOptions): FilmSet {
   const ride = createRideAct({
     things: [...things.behind, ...things.inFront],
     plates,
-    act,
+    path: shots.path,
     trips: tripsAlong(shots.path, road.strokes),
   });
   const pins = copiesOf(stage, "pin");
@@ -118,6 +120,8 @@ export function buildFilmSet(options: FilmSetOptions): FilmSet {
     placeWordsOnStreet(studio);
     placeButtonsOnApp(studio);
     placeLinesAtHome(studio);
+    placeTopic(studio);
+    fitTopicLine(studio);
     hangMoonBesideTitle(studio);
     hideStarsBehindWords(studio);
   }
@@ -140,7 +144,6 @@ export function buildFilmSet(options: FilmSetOptions): FilmSet {
     draw() {
       tea.draw();
       faces.draw();
-      lamps.draw();
       for (const pin of pins) setTransform(pin, `translate(0 ${springs.pin.at.toFixed(2)})`);
       if (isStill) ride.settle();
       ride.draw();
@@ -153,7 +156,7 @@ export function buildFilmSet(options: FilmSetOptions): FilmSet {
       let isMoving = false;
       for (let count = 0; count < steps; count++) {
         const moves = Object.values(springs).map((one) => swing(one, step));
-        isMoving = [tea.run(step), lamps.run(step), ...moves].includes(true);
+        isMoving = [tea.run(step), ...moves].includes(true);
       }
       return isMoving || isRiding;
     },
@@ -165,10 +168,9 @@ export function buildFilmSet(options: FilmSetOptions): FilmSet {
     lightLamps(stop) {
       const isLights = stop === "lights" || stop === "roof" || stop === "last-light";
       if (!isLights && stop !== "end") return;
-      lamps.name(room.isPhone && stop === "last-light" ? lastLamp : undefined);
       for (let at = 0; at < lamps.count; at++) {
         const wait = isStill || stop === "end" ? 0 : 120 + at * 55 + (at >= lamps.free ? 260 : 0);
-        timers.add(setTimeout(() => lamps.light(at, true), wait));
+        timers.add(setTimeout(() => lamps.light(at), wait));
       }
     },
   };
@@ -207,6 +209,7 @@ function dress(
   }
   for (const scene of ["#street-door", "#street-lights", "#street-end"])
     wardrobe.toggle(find(page, scene), "dark", true);
+  wardrobe.toggle(find(page, "#street-topic"), "dark", !isPhone);
 }
 
 function wordsOverGlass({ page, room, stage }: Studio): readonly WordPlace[] {

@@ -32,7 +32,7 @@ export interface WorldParts {
   readonly words: string;
   readonly ground: string;
   readonly roadLine: string;
-  meanings(size: number, air: number): string;
+  meanings(places: Omit<MeaningPlaces, "top"> & { readonly air: number }): string;
   readonly pin: string;
   readonly vehicle: string;
   readonly spokes: string;
@@ -50,12 +50,12 @@ export function drawParts({ room: { isPhone }, road, street }: WorldOptions): Wo
     words: drawWords(road),
     ground: `<path d="M${road.edge}V9000H${groundFrom}Z" fill="${groundColour}"/>`,
     roadLine: drawRoadLine(road),
-    meanings: (size, air) => {
+    meanings: ({ size, air, rightEdge }) => {
       const lowest = 0.475 * road.steepness * road.size;
       const under = road.half + air + 0.8 * size;
       return named(
         "road-means",
-        drawMeanings(road, lines.stop.said, lowest + under, isPhone ? 0.75 * size : undefined),
+        drawMeanings(road, lines.stop.said, { top: lowest + under, size, rightEdge }),
         `text-anchor="middle" font-family="var(--font-interface)" fill="var(--foreground)" font-size="${size.toFixed(1)}"`,
       );
     },
@@ -146,24 +146,39 @@ function drawRoadLine({ strokes, size }: Road): string {
   );
 }
 
+interface MeaningPlaces {
+  readonly top: number;
+  readonly size: number;
+  /** The last meaning ends here. Without it each stands under the middle of its word. */
+  readonly rightEdge: number | undefined;
+}
+
 function drawMeanings(
-  { words, end }: Road,
+  { words }: Road,
   { wordMeanings, voice }: StreetContent["lines"]["stop"]["said"],
-  top: number,
-  edge?: number,
+  { top, size, rightEdge }: MeaningPlaces,
 ): string {
+  const meanings = words.map((_, index) => wordMeanings[index] ?? streetWords.politeWord);
+  let most = rightEdge ?? Number.POSITIVE_INFINITY;
   return words
-    .map((word, index) => {
-      const isAtEdge = edge !== undefined && index === words.length - 1;
-      const middle = isAtEdge ? (end + edge).toFixed(1) : middleOf(word);
-      const meaning = wordMeanings[index];
-      const isPoliteWord = meaning === undefined;
-      const who = `<tspan x="${middle}" dy="1.25em" fill="var(--muted-foreground)">${forWhom[voice]}</tspan>`;
-      return `<text x="${middle}"${isAtEdge ? ' text-anchor="end"' : ""} y="${top.toFixed(1)}">${escaped(meaning ?? streetWords.politeWord)}${isPoliteWord ? who : ""}</text>`;
+    .map((word, index) => ({ word, meaning: meanings[index] ?? "", index }))
+    .toReversed()
+    .map(({ word, meaning, index }) => {
+      const half = (meaning.length * widthOfLetter * size) / 2;
+      const middle = Math.min(middleOf(word), most - half);
+      most = middle - half - 0.55 * size;
+      const x = middle.toFixed(1);
+      const who =
+        wordMeanings[index] === undefined
+          ? `<tspan x="${x}" dy="1.25em" fill="var(--muted-foreground)">${forWhom[voice]}</tspan>`
+          : "";
+      return `<text x="${x}" y="${top.toFixed(1)}">${escaped(meaning)}${who}</text>`;
     })
     .join("");
 }
 
-function middleOf({ start, end }: RoadWord): string {
-  return ((start + end) / 2).toFixed(1);
+const widthOfLetter = 0.49;
+
+function middleOf({ start, end }: RoadWord): number {
+  return (start + end) / 2;
 }

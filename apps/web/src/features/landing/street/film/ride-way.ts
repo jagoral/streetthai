@@ -1,10 +1,12 @@
-import { clamp, soft } from "./numbers.ts";
-import type { DrawnStroke, VoiceTimes } from "./tone-stroke.ts";
+import { clamp, passed, soft } from "./numbers.ts";
 import type { RidePath } from "./ride-path.ts";
+import type { DrawnStroke, VoiceTimes } from "./tone-stroke.ts";
 
 export interface RideWay {
   readonly place: number;
+  readonly strength: number;
   readonly hasArrived: boolean;
+  /** Tells how far the scroll has left the scene: 1 is the next one, -1 the one before. */
   pass(past: number): void;
   wait(): void;
   hear(seconds: number, times: VoiceTimes): void;
@@ -23,34 +25,32 @@ interface Trip {
 
 export type Trips = (times: VoiceTimes) => Pick<Trip, "length" | "saidAt" | "placeAt">;
 
+/**
+ * Where the tuk-tuk is. The voice moves it. Whoever leaves in the middle of a trip sees it fade where it is
+ * and stand at its goal before the camera goes there, because no way between the two is slow enough to look at.
+ */
 export function createRideWay(
-  { first, last }: Pick<RidePath, "first" | "last">,
+  { first, last, straight }: Pick<RidePath, "first" | "last" | "straight">,
   trips: Trips,
 ): RideWay {
-  let side: Side = "here";
-  let near = 1;
+  let past = 0;
+  let isGone = false;
   let stays = first;
   let trip: Trip | undefined;
-  let place = first;
+  let own = first;
   let gap = 0;
-  let [left, fading] = [0, 1];
+  let joining = 0;
+  let fade: Fade | undefined;
   let hasArrived = false;
 
-  function goal(): number {
-    if (side === "before") return first;
-    if (side === "after") return last;
-    return trip === undefined ? stays : trip.placeAt(trip.clock);
-  }
+  const onVoice = () => (trip === undefined ? stays : trip.placeAt(trip.clock));
 
-  function change(seconds: number, apply: () => void): void {
-    apply();
-    gap = place - goal();
-    [left, fading] = [seconds, seconds];
-  }
-
-  function end(): void {
+  function fadeTo(place: number): void {
     trip = undefined;
-    stays = last;
+    stays = place;
+    [gap, joining] = [0, 0];
+    if (own !== place) fade = { from: own, left: fadesIn };
+    own = place;
   }
 
   function advance(moving: Trip, seconds: number): void {
@@ -65,70 +65,101 @@ export function createRideWay(
     }
   }
 
+  function seen(): Seen {
+    const goal = past > 0 ? last : first;
+    const away = Math.abs(past);
+    if (away <= stillHere || own === goal)
+      return fade === undefined ? { place: own, strength: 1 } : fading(fade, own);
+    if (past > 0 && own >= straight)
+      return { place: own + (goal - own) * soft(passed(away, stillHere, left)), strength: 1 };
+    return away < hidden
+      ? { place: own, strength: 1 - passed(away, stillHere, hidden) }
+      : { place: goal, strength: passed(away, hidden, isBack) };
+  }
+
   return {
     get place() {
-      return place;
+      return seen().place;
+    },
+    get strength() {
+      return seen().strength;
     },
     get hasArrived() {
       return hasArrived;
     },
-    pass(past) {
-      near = clamp(1 - Math.abs(past) / arrivesWithin);
-      const next = past > stillHere ? "after" : past < -stillHere ? "before" : "here";
-      if (next === side) return;
-      change(next === "after" ? hurry : rollBack, () => {
-        side = next;
-        if (next !== "here") stays = next === "after" ? last : first;
-      });
+    pass(next) {
+      past = next;
+      if (Math.abs(past) < left) return;
+      isGone = true;
+      trip = undefined;
+      fade = undefined;
+      stays = past > 0 ? last : first;
+      own = stays;
     },
     wait() {
-      change(rollBack, () => {
-        trip = undefined;
-        stays = first;
-      });
+      isGone = false;
+      fadeTo(first);
     },
     hear(seconds, times) {
-      if (trip === undefined)
-        change(join, () => {
-          trip = { ...trips(times), clock: seconds, heard: seconds };
-        });
-      else trip.heard = seconds;
+      if (isGone) return;
+      if (trip !== undefined) {
+        trip.heard = seconds;
+        return;
+      }
+      trip = { ...trips(times), clock: seconds, heard: seconds };
+      [gap, joining] = [own - onVoice(), join];
     },
     rest() {
       if (trip === undefined) return;
       if (trip.clock >= trip.saidAt - almostSaid) trip.heard = undefined;
-      else
-        change(rollBack, () => {
-          trip = undefined;
-          if (side === "here") stays = first;
-        });
+      else fadeTo(first);
     },
     run(seconds) {
       if (trip !== undefined) {
         advance(trip, seconds);
-        if (trip.heard === undefined && trip.clock >= trip.length) end();
+        if (trip.heard === undefined && trip.clock >= trip.length) {
+          trip = undefined;
+          stays = last;
+        }
       }
-      left = Math.max(0, left - seconds);
-      const before = place;
-      place = goal() + gap * soft(Math.min(left / fading, near));
+      joining = Math.max(0, joining - seconds);
+      if (fade !== undefined)
+        fade = fade.left > seconds ? { ...fade, left: fade.left - seconds } : undefined;
+      const before = own;
+      own = onVoice() + gap * soft(joining / join);
       const almost = first + (last - first) * almostThere;
-      hasArrived = trip !== undefined && side === "here" && before < almost && place >= almost;
-      return left > 0 || trip !== undefined;
+      hasArrived = trip !== undefined && past === 0 && before < almost && own >= almost;
+      return joining > 0 || trip !== undefined || fade !== undefined;
     },
     settle() {
-      if (trip !== undefined) stays = last;
-      [left, gap] = [0, 0];
-      place = trip === undefined || side !== "here" ? goal() : last;
+      own = trip === undefined ? stays : last;
+      [gap, joining, fade] = [0, 0, undefined];
     },
   };
 }
 
-type Side = "before" | "here" | "after";
+interface Fade {
+  readonly from: number;
+  readonly left: number;
+}
 
-const stillHere = 0.02;
-const arrivesWithin = 0.42;
-const hurry = 0.42;
-const rollBack = 0.32;
+interface Seen {
+  readonly place: number;
+  readonly strength: number;
+}
+
+function fading({ from, left: rest }: Fade, own: number): Seen {
+  const share = 1 - rest / fadesIn;
+  return share < 0.5
+    ? { place: from, strength: 1 - 2 * share }
+    : { place: own, strength: 2 * share - 1 };
+}
+
+const stillHere = 0.015;
+const hidden = 0.055;
+const isBack = 0.11;
+const left = 0.2;
+const fadesIn = 0.26;
 const join = 0.28;
 const nearing = 5;
 const mostApart = 0.12;
