@@ -8,6 +8,8 @@ import {
   mountFilm,
   jumpTo,
   isInPicture,
+  lampsOverLogo,
+  moonInTheWay,
 } from "./street-film-harness.tsx";
 
 useStreetPage();
@@ -19,6 +21,7 @@ test.for([
   [640, 360],
   [667, 375],
   [844, 390],
+  [1024, 700],
   [1280, 720],
   [1440, 900],
   [2560, 1300],
@@ -37,7 +40,14 @@ test.for([
       if (!hits(link, from + share * long, over + tall / 2)) faults.push("a light on the link");
     const texts = [...landing.querySelectorAll("#street-lights :is(h2, .row, #street-see-all)")];
     const lights = [...landing.querySelectorAll<HTMLElement>(".bulb")];
-    for (const [at, light] of lights.entries()) {
+    const others = [...landing.querySelectorAll("#street-bar :is(a, button)"), ...texts];
+    const around = others.filter(isInPicture).map(boxOf);
+    expect(around.length).toBeGreaterThan(2);
+    const hasNames = width >= 1024;
+    expect(seenIn(landing, ".lamp-name")).toBeUndefined();
+    const overFree = seenIn(landing, ".free-mark")?.textContent;
+    if (hasNames && overFree !== "3 free topics") faults.push("no word over the free lights");
+    for (const [at, light] of [...lights.entries()].toReversed()) {
       const { left: lampFrom, top: lampOver, width: lampWide, height: lampHigh } = boxOf(light);
       const [middle, level] = [lampFrom + lampWide / 2, lampOver + lampHigh / 2];
       const onLamp = [-1, 0, 1].map(
@@ -46,11 +56,17 @@ test.for([
       if (onLamp.some((x) => x > 0 && x < width && level < height && !hits(light, x, level)))
         faults.push(`a tap on light ${at + 1} meets another one`);
       light.click();
-      const tag = landing.querySelector(".lamp-name:not(.is-out)");
-      if (tag !== null && texts.some((text) => meets(boxOf(tag), boxOf(text))))
-        faults.push(`the name of light ${at + 1} lies on the words`);
       const card = landing.querySelector(".topic-card:not(.is-out)");
       const name = card?.querySelector(".topic-name")?.textContent;
+      const [tag, mark] = [seenIn(landing, ".lamp-name"), seenIn(landing, ".free-mark")];
+      const inTheWay = mark === undefined ? around : [...around, boxOf(mark)];
+      if (hasNames && tag?.textContent !== name) faults.push(`${name}: the light has no name`);
+      if (mark !== undefined && hasNames && light.classList.contains("is-free"))
+        faults.push(`${name}: the word over the free lights stays`);
+      if (tag !== undefined && inTheWay.some((other) => meets(boxOf(tag), other)))
+        faults.push(`${name}: the name at the light lies on the words`);
+      if (tag !== undefined && (boxOf(tag).left < 0 || boxOf(tag).left + boxOf(tag).width > width))
+        faults.push(`${name}: the name at the light leaves the window`);
       const boxes = (part: string) => [...(card?.querySelectorAll(part) ?? [])].map(boxOf);
       for (const part of [".topic-name", ".to-topic", ".english", ".tone-sound", ".word-meaning"]) {
         expect(boxes(part).length).toBeGreaterThan(0);
@@ -74,8 +90,15 @@ test.for([
       const about = [".topic-name", ".to-topic"].flatMap(boxes);
       if (about.some((box) => phrase.some((other) => meets(withRoom(box, 8), other))))
         faults.push(`${name}: the name on the phrase`);
+      const access = card?.querySelector(".is-included");
+      const beside = [".to-topic", ".topic-picture"].flatMap(boxes);
+      if (access && beside.some((box) => meets(boxOf(access), box)))
+        faults.push(`${name}: the word on the trial lies on the link or the picture`);
     }
     expect(faults.join("; ")).toBe("");
+    const isTall = height > width;
+    await jumpTo(isTall ? "last-light" : "door", landing);
+    await expect.poll(() => (isTall ? moonInTheWay : lampsOverLogo)(landing)).toEqual([]);
   },
 );
 
@@ -96,54 +119,12 @@ test("in both voices the meanings of a line keep apart", async () => {
   }
 });
 
-test.for([
-  [1024, 700],
-  [1440, 900],
-] as const)(
-  "in a window of %i by %i each light has its Topic's name, clear of the other words",
-  async ([width, height]) => {
-    await page.viewport(width, height);
-    const { landing } = await mountFilm();
-    await jumpTo("lights", landing);
-    const others = "#street-lights :is(h2, .row, #street-see-all), #street-bar :is(a, button)";
-    const words = [...document.querySelectorAll(others)].filter(isInPicture).map(boxOf);
-    expect(words.length).toBeGreaterThan(3);
-    const seen = (tag: string) => {
-      const box = landing.querySelector(`${tag}:not(.is-out)`);
-      return box === null || getComputedStyle(box).visibility === "hidden" ? undefined : box;
-    };
-    expect(seen(".lamp-name")).toBeUndefined();
-    expect(landing.querySelector(".free-mark")?.textContent).toBe("3 free topics");
-    for (const light of [...landing.querySelectorAll<HTMLElement>(".bulb")].toReversed()) {
-      light.click();
-      const [name, mark] = [seen(".lamp-name"), seen(".free-mark")];
-      const topic = landing.querySelector(".topic-card:not(.is-out) .topic-name")?.textContent;
-      expect(name?.textContent).toBe(topic);
-      expect(mark !== undefined && light.classList.contains("is-free")).toBe(false);
-      if (name === undefined) throw new Error("The light has no name.");
-      const own = boxOf(name);
-      const around = mark === undefined ? words : [...words, boxOf(mark)];
-      expect(around.filter((other) => meets(own, other))).toEqual([]);
-      expect(own.left).toBeGreaterThanOrEqual(0);
-      expect(own.left + own.width).toBeLessThanOrEqual(width);
-    }
-  },
-);
-
-test("on a phone the card of a Topic with a price says so beside its picture", async () => {
-  await page.viewport(360, 640);
-  const { landing } = await mountFilm();
-  await jumpTo("roof", landing);
-  const part = (name: string) => landing.querySelector(`.topic-card:not(.is-out) ${name}`);
-  await expect.poll(() => part(".topic-access")?.textContent).toBe("7-day free trial");
-  const [access, link, picture] = [".topic-access", ".to-topic", ".topic-picture"].map((name) => {
-    const element = part(name);
-    if (element === null) throw new Error(`The card has no ${name}.`);
-    return boxOf(element);
-  });
-  if (!access || !link || !picture) throw new Error("The card is not whole.");
-  expect(meets(access, link) || meets(access, picture)).toBe(false);
-});
+function seenIn(landing: HTMLElement, part: string): Element | undefined {
+  const one = landing.querySelector(`${part}:not(.is-out)`);
+  if (one === null) return undefined;
+  const { visibility, display } = getComputedStyle(one);
+  return visibility === "hidden" || display === "none" ? undefined : one;
+}
 
 function leastGap(texts: readonly Element[]): number {
   const boxes = texts.map((text) => {

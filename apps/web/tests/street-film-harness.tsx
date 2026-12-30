@@ -2,6 +2,7 @@ import { beforeEach, expect } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import type { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { loadStreetFilm, type StreetFilm } from "../src/features/landing/street/street-film.ts";
+import type { LandingPageProps } from "../src/features/landing/landing-page.tsx";
 import { mountLanding, useLandingStyles } from "./landing-harness.tsx";
 import { boxOf, type Box } from "./screen-checks.ts";
 
@@ -23,33 +24,42 @@ export interface MountedFilm {
   readonly film: StreetFilm;
   readonly landing: HTMLElement;
   readonly audio: FakeAudioPlayer;
+  readonly started: readonly number[];
   readonly before: Look;
   readonly after: Look;
 }
 
 export const parts = ["h1", ".say .tone-line", ".lead", ".start", ".note", ".logo"];
 
-export async function mountFilm(): Promise<MountedFilm> {
-  const looks: Look[] = [];
-  let film: StreetFilm | undefined;
-  let landing: HTMLElement | undefined;
-  const { audio } = mountLanding({
+/** Waits until the film runs, however slow the machine is that loads it. */
+export async function mountFilm(
+  props: Pick<LandingPageProps, "remembered"> = {},
+  beforeStart: (landing: HTMLElement) => void = () => undefined,
+): Promise<MountedFilm> {
+  const { promise, resolve, reject } =
+    Promise.withResolvers<Omit<MountedFilm, "audio" | "started">>();
+  const { audio, started } = mountLanding({
+    ...props,
     loadFilm: async () => {
       const startFilm = await loadStreetFilm();
       return (options) => {
-        landing = options.page;
-        looks.push(lookOf(landing));
-        film = startFilm(options);
-        looks.push(lookOf(landing));
-        return film;
+        try {
+          const { page: landing } = options;
+          beforeStart(landing);
+          const before = lookOf(landing);
+          const film = startFilm(options);
+          resolve({ film, landing, before, after: lookOf(landing) });
+          return film;
+        } catch (error) {
+          reject(error);
+          throw error;
+        }
       };
     },
   });
-  await expect.poll(() => looks.length).toBe(2);
-  const [before, after] = looks;
-  if (film === undefined || landing === undefined || before === undefined || after === undefined)
-    throw new Error("the film did not start");
-  return { film, landing, audio, before, after };
+  const mounted = await promise;
+  await new Promise<void>((next) => setTimeout(next));
+  return { ...mounted, audio, started };
 }
 
 export function lookOf(landing: HTMLElement): Look {
@@ -136,4 +146,30 @@ export function meets(one: Box, other: Box): boolean {
 
 export function strengthOf(words: Element): number {
   return Number(getComputedStyle(words).opacity);
+}
+
+/** The parts of the moon that lie on the title or leave the window, at the last stop of the lights on a phone. */
+export function moonInTheWay(landing: HTMLElement): readonly Element[] {
+  const title = landing.querySelector("#street-lights h2");
+  if (title === null) throw new Error("The lights have no title.");
+  const words = document.createRange();
+  words.selectNodeContents(title);
+  const rows = [...words.getClientRects()];
+  const moons = [...landing.querySelectorAll('[data-id="street-night-moon"] path')].filter(
+    (moon) => strengthOf(moon.closest(".plate") ?? moon) > 0.5 && boxOf(moon).width > 0,
+  );
+  if (rows.length < 2 || moons.length === 0) throw new Error("There is no moon beside the title.");
+  return moons.filter((moon) => {
+    const { left, right, bottom } = moon.getBoundingClientRect();
+    return right >= window.innerWidth || rows.some((row) => row.right >= left && row.top <= bottom);
+  });
+}
+
+/** The lamps and the wire that run through the logo. */
+export function lampsOverLogo(landing: HTMLElement): readonly Element[] {
+  const logo = landing.querySelector("#street-bar .logo");
+  if (logo === null) throw new Error("The bar has no logo.");
+  const drawings = [...landing.querySelectorAll('g.light, [data-id="street-night-lights"] > path')];
+  if (drawings.length < 25) throw new Error("The street has no string of lights.");
+  return drawings.filter((one) => strengthOf(one) > 0 && meets(boxOf(one), boxOf(logo)));
 }

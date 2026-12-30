@@ -14,6 +14,7 @@ import {
   jumpTo,
   inScene,
   isInPicture,
+  lampsOverLogo,
 } from "./street-film-harness.tsx";
 
 useStreetPage();
@@ -38,7 +39,9 @@ const rideWindows = [
   [667, 375],
   [700, 700],
   [756, 860],
+  [844, 340],
   [844, 390],
+  [932, 430],
   [1024, 768],
   [1280, 720],
   [1440, 900],
@@ -46,7 +49,7 @@ const rideWindows = [
 ] as const;
 
 test.for(rideWindows)(
-  "in a window of %i by %i the words of the ride stand one under the other, and those of the last scene clear of each other",
+  "in a window of %i by %i the words of the ride, of the door and of the last scene fit",
   async ([width, height]) => {
     await page.viewport(width, height);
     const { landing } = await mountFilm();
@@ -80,6 +83,15 @@ test.for(rideWindows)(
       );
     });
     expect(Math.min(...ends)).toBeGreaterThanOrEqual(width);
+    await jumpTo("door", landing);
+    await expect.poll(() => lampsOverLogo(landing)).toEqual([]);
+    expect(landing.querySelectorAll("#street-door .say:not(.is-out) .for-whom")).toHaveLength(2);
+    expect(talkOutside(landing)).toEqual([]);
+    landing.querySelector<HTMLElement>("#street-swap")?.click();
+    const bee = () =>
+      landing.querySelector("li:last-child .answers > .say:not(.is-out) .english")?.textContent;
+    await expect.poll(bee).toContain("Come and eat!");
+    expect(talkOutside(landing)).toEqual([]);
   },
 );
 
@@ -149,38 +161,6 @@ test("whoever turned the phone and back finds Play of the ride clear of the titl
   if (!title || !play) throw new Error("The ride has no title or no Play.");
   expect(meets(boxOf(title), boxOf(play))).toBe(false);
 });
-
-test.for([
-  [360, 640],
-  [393, 745],
-  [430, 830],
-  [844, 340],
-  [844, 390],
-  [932, 430],
-] as const)(
-  "on a phone of %i by %i the talk at the door fits, whichever answer somebody gives",
-  async ([wide, high]) => {
-    await page.viewport(wide, high);
-    const { landing } = await mountFilm();
-    await jumpTo("door", landing);
-    const outside = () =>
-      [...landing.querySelectorAll("#street-door .answers > .say:not(.is-out) .word-meaning")]
-        .filter((word) => {
-          const written = document.createRange();
-          written.selectNodeContents(word);
-          const { left, right, bottom } = written.getBoundingClientRect();
-          return left < 12 || right > wide - 12 || bottom > high;
-        })
-        .map((word) => word.textContent);
-    expect(landing.querySelectorAll("#street-door .say:not(.is-out) .for-whom")).toHaveLength(2);
-    expect(outside()).toEqual([]);
-    landing.querySelector<HTMLElement>("#street-swap")?.click();
-    const bee = () =>
-      landing.querySelector("li:last-child .answers > .say:not(.is-out) .english")?.textContent;
-    await expect.poll(bee).toContain("Come and eat!");
-    expect(outside()).toEqual([]);
-  },
-);
 
 test("the voice ends when somebody leaves the ride", async () => {
   const { landing } = await mountFilm();
@@ -284,6 +264,17 @@ function textsOf(
   read: (one: Element) => string | null,
 ): readonly (string | null)[] {
   return [...landing.querySelectorAll(`[data-id="${drawing}"] ${part}`)].map(read);
+}
+
+function talkOutside(landing: HTMLElement): readonly string[] {
+  return [...landing.querySelectorAll("#street-door .answers > .say:not(.is-out) .word-meaning")]
+    .filter((word) => {
+      const written = document.createRange();
+      written.selectNodeContents(word);
+      const { left, right, bottom } = written.getBoundingClientRect();
+      return left < 12 || right > window.innerWidth - 12 || bottom > window.innerHeight;
+    })
+    .map((word) => word.textContent);
 }
 
 function rightOf(part: Element): number {
