@@ -1,26 +1,24 @@
 import { find } from "./film-error.ts";
-import { furtherStops } from "./light-stops.ts";
 
-export interface FurtherTitles {
-  readonly page: HTMLElement;
-  readonly topics: number;
-  readonly signal: AbortSignal;
-}
-
-/** Writes the titles and hints that only the film shows, so that the first page does not carry them. */
-export function writeFurtherTitles({ page, topics, signal }: FurtherTitles): void {
-  const hint = find<HTMLElement>(page, "#street-light-hint");
-  const written = furtherStops.flatMap(({ stop, title, from, to = topics }) => [
+/**
+ * Writes what stands over the lights at the second and the third stop of a phone. Only the film shows it, so
+ * the first page does not carry it.
+ */
+export function writeFurtherTitles(page: HTMLElement, signal: AbortSignal): void {
+  const written = furtherStops.flatMap(({ stop, title }) => [
     line(`title further ${stop}`, title),
-    line(`light-hint further ${stop}`, [
-      `Topics ${from + 1} to ${to}. Tap a light to hear a phrase.`,
-    ]),
+    line(`light-hint further ${stop}`, ["More topics. Tap a light to hear a phrase."]),
   ]);
-  hint.after(...written);
+  find<HTMLElement>(page, "#street-light-hint").after(...written);
   signal.addEventListener("abort", () => {
     for (const one of written) one.remove();
   });
 }
+
+const furtherStops = [
+  { stop: "roof", title: ["Buses, hotels", "and rainy days"] },
+  { stop: "last-light", title: ["Friends, beach days", "and birthdays"] },
+] as const;
 
 function line(className: string, rows: readonly string[]): HTMLElement {
   const words = document.createElement("p");

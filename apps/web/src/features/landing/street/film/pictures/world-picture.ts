@@ -7,8 +7,7 @@ import type { StreetContent } from "../../street-content.ts";
 import { drawGlass, type GlassOptions } from "../../tea-glass.ts";
 import { box, dot, escaped, insideOf, named } from "../drawing.ts";
 import type { FilmWindow } from "../film-window.ts";
-import { paleSky } from "../light.ts";
-import { groundFrom, groundTo, lowestGround, type Road, type RoadWord } from "../road.ts";
+import { groundFrom, type Road, type RoadWord } from "../road.ts";
 import { strokesMarkup } from "../tone-stroke.ts";
 import { drawApp } from "./app-picture.ts";
 import { drawHighWall, drawHouse, drawPin, palm } from "./house-picture.ts";
@@ -33,8 +32,6 @@ export interface WorldParts {
   readonly words: string;
   ground(colour: string): string;
   readonly roadLine: string;
-  /** On a phone the sky over the second row of the road. It lies on the ground of the first row. */
-  readonly lowerSky: string;
   readonly pin: string;
   readonly palms: string;
   readonly clouds: string;
@@ -53,7 +50,6 @@ export function drawParts({ room: { isPhone }, road, street }: WorldOptions): Wo
     words: `${drawWords(road)}${drawMeanings(road, lines.stop.said)}`,
     ground: (colour) => `<path d="M${road.edge}V9000H${groundFrom}Z" fill="${colour}"/>`,
     roadLine: drawRoadLine(road),
-    lowerSky: drawLowerSky(road),
     pin: `<g transform="translate(-104 9)">${drawPin()}</g>`,
     palms: palm(26, 0, 0.62) + palm(46, 3, 0.46),
     clouds: clouds.map(({ x, y, size }) => cloud(x, y, size)).join(""),
@@ -149,11 +145,6 @@ function drawRoadLine({ strokes, size }: Road): string {
     `${strokesMarkup(strokes, 0.29 * size)}<g class="dball">${ball}</g>`,
     'class="hit" fill="none" stroke-linecap="round"',
   );
-}
-
-function drawLowerSky(road: Road): string {
-  const top = (lowestGround(road) + 0.42 * road.size).toFixed(0);
-  return `<path d="M${groundFrom} ${top}H${groundTo}V9000H${groundFrom}Z" fill="${paleSky}"/>`;
 }
 
 function drawMeanings(

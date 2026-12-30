@@ -252,7 +252,7 @@ function runFilm(
     building?.abort();
     ruler.remove();
   });
-  writeFurtherTitles({ page, topics: street.topics.length, signal });
+  writeFurtherTitles(page, signal);
   build(() => {
     if (focused !== undefined) jumpTo(set().map.placeOf(focused));
   });

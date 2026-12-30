@@ -50,9 +50,6 @@ export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
   const isAtPin = (time: number) =>
     passed(time, load + 0.1, load + 0.35) * (1 - passed(time, ride[1] + 0.05, ride[1] + 0.15));
   const isWritten = (time: number) => isTalked(time) * passed(time, ride[0] - 0.1, ride[0] - 0.01);
-  const isInRows = (time: number) =>
-    passed(time, ride[0] - 0.16, ride[0] - 0.03) *
-    (1 - passed(time, ride[1] + 0.02, ride[1] + 0.12));
   const isDay = (time: number) => (time < door[0] ? 1 : 0);
   const isDusk = (time: number) => (time < door[0] ? passed(time, far[1] + 0.1, near[0]) : 0);
   const isAway = driver[1] + 0.05;
@@ -231,12 +228,6 @@ export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
         return pose && within(pose, { x: row.aside, y: row.down, turn: 0, scale: 1 });
       };
       return [
-        {
-          name: "lower-sky",
-          markup: parts.lowerSky,
-          box: { x: -6000, y: -2000, width: 24000, height: 9000 },
-          placeAt: shown(onFarRoad, isInRows),
-        },
         { name: "near-words", ...wordsOf(row), placeAt: shown(onRow, isWritten) },
         {
           name: "near-ground",

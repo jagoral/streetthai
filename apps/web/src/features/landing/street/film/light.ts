@@ -75,11 +75,11 @@ function inSteps(share: number): number {
   return Math.min(1, (step + soft(passed(place - step, 0.72, 1))) / 4);
 }
 
-/** The sky over the ride. */
-export const paleSky = "#e0e9f5";
 const { color } = designTokens.light;
 
 const hours = { day: 0, evening: 1, night: 2 } as const;
+
+const paleSky = "#e0e9f5";
 
 const evening = ramp([
   [hours.day, color.secondary],

@@ -18,7 +18,7 @@ export const topicSamples: Readonly<Record<string, string>> = {
   "out-and-about": "wifi-password",
   home: "aircon-not-cold",
   errands: "just-a-trim",
-  plans: "free-tonight",
+  plans: "lets-go-eat",
   sea: "one-coconut",
   visiting: "smells-so-good",
   "special-days": "happy-birthday",

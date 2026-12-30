@@ -1,6 +1,5 @@
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { stopOfLight, type LightStop } from "../src/features/landing/street/film/light-stops.ts";
 import { boxOf, changeSize } from "./screen-checks.ts";
 import {
   meets,
@@ -187,25 +186,20 @@ test("on a phone each stop of the lights shows a Topic of its own", async () => 
     [...landing.querySelectorAll("#street-lights .light-hint")]
       .filter((one) => strengthOf(one) > 0.99)
       .map((one) => one.textContent);
-  const hintOf = (stop: LightStop) => {
-    const own = [...landing.querySelectorAll(".bulb").keys()].filter(
-      (at) => stopOfLight(at) === stop,
-    );
-    return `Topics ${(own[0] ?? 0) + 1} to ${(own.at(-1) ?? 0) + 1}. Tap a light to hear a phrase.`;
-  };
+  const further = ["More topics. Tap a light to hear a phrase."];
   const link = () => landing.querySelector(".topic-card:not(.is-out) .to-topic")?.textContent;
   expect(link()).toBe("See all 23 free phrases");
   await userEvent.keyboard("{PageDown}");
   await expect.poll(shown).toBe("At a hotel");
   await expect.poll(title).toEqual(["Buses, hotels and rainy days"]);
-  await expect.poll(hint).toEqual([hintOf("roof")]);
+  await expect.poll(hint).toEqual(further);
   expect(link()).toBe("See all 23 phrases");
   landing.querySelectorAll<HTMLElement>(".bulb")[9]?.click();
   await expect.poll(shown).toBe("The weather");
   await userEvent.keyboard("{PageDown}");
   await expect.poll(shown).toBe("Plans with friends");
   await expect.poll(title).toEqual(["Friends, beach days and birthdays"]);
-  await expect.poll(hint).toEqual([hintOf("last-light")]);
+  await expect.poll(hint).toEqual(further);
   await userEvent.keyboard("{PageUp}");
   await expect.poll(shown).toBe("The weather");
 });
