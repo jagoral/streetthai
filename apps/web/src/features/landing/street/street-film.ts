@@ -29,6 +29,7 @@ export interface StreetFilmOptions {
   readonly choice: StreetChoice;
   readonly audio: AudioPlayer;
   readonly isStill: boolean;
+  readonly isSoundOn: boolean | undefined;
   onSound(isOn: boolean): void;
   onTrouble(hasTrouble: boolean): void;
   onTopic(at: number): void;

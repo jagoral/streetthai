@@ -10,9 +10,10 @@ import type { FilmWindow } from "../film-window.ts";
 import { groundFrom, lowestGround, type Road, type RoadWord } from "../road.ts";
 import { strokesMarkup } from "../tone-stroke.ts";
 import { drawApp } from "./app-picture.ts";
-import { drawHighWall, drawHouse, drawPin } from "./house-picture.ts";
+import { drawHighWall, drawHouse, drawPin, palm } from "./house-picture.ts";
 import { drawSign, drawStall, type StallParts } from "./stall-picture.ts";
 
+const farGroundColour = "#e3eddf";
 export const groundColour = "#cbdcc4";
 export const nearGroundColour = "#bad0b2";
 
@@ -35,6 +36,8 @@ export interface WorldParts {
   /** The first row of the road on a phone. It fades away before the second row begins. */
   readonly farGround: string;
   readonly pin: string;
+  readonly palms: string;
+  readonly clouds: string;
   readonly vehicle: string;
   readonly spokes: string;
   readonly cart: StallParts;
@@ -52,6 +55,8 @@ export function drawParts({ room: { isPhone }, road, street }: WorldOptions): Wo
     roadLine: drawRoadLine(road),
     farGround: drawFarGround(road),
     pin: `<g transform="translate(-104 9)">${drawPin()}</g>`,
+    palms: palm(26, 0, 0.62) + palm(46, 3, 0.46),
+    clouds: clouds.map(({ x, y, size }) => cloud(x, y, size)).join(""),
     vehicle: insideOf(driver).replaceAll(spokes, ""),
     spokes: `${
       insideOf(driver)
@@ -61,6 +66,15 @@ export function drawParts({ room: { isPhone }, road, street }: WorldOptions): Wo
     cart: drawStall({ isPhone, sign }),
     phone: drawApp(lines),
   };
+}
+
+const clouds = [
+  { x: 0, y: 0, size: 1 },
+  { x: 330, y: 78, size: 0.62 },
+] as const;
+
+function cloud(x: number, y: number, size: number): string {
+  return `<path transform="translate(${x} ${y}) scale(${size})" d="M-86 24H84A25 25 0 0 0 86 -26A44 44 0 0 0 8 -46A32 32 0 0 0 -50 -26A26 26 0 0 0 -86 24Z" fill="#f7f9fc"/>`;
 }
 
 function nightParts(night: string) {
@@ -139,7 +153,7 @@ function drawRoadLine({ strokes, size }: Road): string {
 
 function drawFarGround(road: Road): string {
   const from = lowestGround(road);
-  const haze = `<linearGradient id="street-haze" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${from.toFixed(0)}" y2="${(from + 1.1 * road.size).toFixed(0)}"><stop stop-color="${groundColour}"/><stop offset="1" stop-color="${groundColour}" stop-opacity="0"/></linearGradient>`;
+  const haze = `<linearGradient id="street-haze" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${from.toFixed(0)}" y2="${(from + 1.1 * road.size).toFixed(0)}"><stop stop-color="${groundColour}"/><stop offset="1" stop-color="${farGroundColour}"/></linearGradient>`;
   return `<defs>${haze}</defs><path d="M${road.edge}V9000H${groundFrom}Z" fill="url(#street-haze)"/>`;
 }
 

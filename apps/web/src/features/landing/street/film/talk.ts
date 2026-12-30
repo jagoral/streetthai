@@ -17,6 +17,8 @@ export interface TalkOptions {
   readonly page: HTMLElement;
   readonly voice: Voice;
   readonly wardrobe: Wardrobe;
+  /** What a visitor who comes back had chosen. The scene where they left then does not speak by itself. */
+  readonly isSoundOn?: boolean | undefined;
   onSound(isOn: boolean): void;
   onTrouble(hasTrouble: boolean): void;
   later?(run: () => void, milliseconds: number): ReturnType<typeof setTimeout>;
@@ -24,7 +26,8 @@ export interface TalkOptions {
 
 export function createTalk(options: TalkOptions): Talk {
   const { page, voice, wardrobe, onSound, onTrouble, later = setTimeout } = options;
-  let isOn: boolean | undefined;
+  let isOn = options.isSoundOn;
+  let isBack = isOn !== undefined;
   let here: StopName | undefined;
   let turn = 0;
   let hasJustBegun = false;
@@ -101,8 +104,10 @@ export function createTalk(options: TalkOptions): Talk {
     },
     arrive(stop) {
       here = stop;
-      invite();
       const lines = linesAt(stop);
+      if (isBack) for (const line of lines) heard.add(nameOf(line));
+      isBack = false;
+      invite();
       if (isOn !== true || lines.every((line) => heard.has(nameOf(line)))) return;
       clearTimeout(waiting);
       const own = ++turn;

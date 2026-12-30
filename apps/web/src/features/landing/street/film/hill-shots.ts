@@ -46,7 +46,13 @@ export function hillShots(
         top: height * (isWide ? 0.53 : 0.49),
         zoom: lampZoom,
       })
-    : atNight({ x: 720, y: 52, left: width * 0.5, top: height * 0.18, zoom: lampZoom });
+    : atNight({
+        x: 720,
+        y: 52,
+        left: width * 0.5,
+        top: height * (height < 540 ? 0.13 : 0.18),
+        zoom: lampZoom,
+      });
   return {
     before: isPhone
       ? at({ x: 55, y: 150, left: width * 1.6, top: height * 1.1, zoom: farZoom * 0.8 })

@@ -64,7 +64,7 @@ function plant(x: number, y: number, size: number): string {
   );
 }
 
-function palm(x: number, y: number, size: number): string {
+export function palm(x: number, y: number, size: number): string {
   const turns = [
     "rotate(-52)",
     "scale(-1 1) rotate(-40)",

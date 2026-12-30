@@ -77,7 +77,12 @@ export function placeWordsOnStreet(studio: Studio): void {
 
 export function topOfPool({ height, isPhone }: Pick<FilmWindow, "height" | "isPhone">): number {
   if (isPhone) return height * 0.594;
-  return height * (height < 540 ? 0.56 : 0.655);
+  return height * (height < 540 ? 0.56 : 0.672);
+}
+
+/** The middle of the picture on a card in a wide window, as `film.css` places it. */
+export function middleOfPicture({ width, height, unit }: FilmWindow): number {
+  return width / 2 - 318 * Math.max(unit, Math.min(0.6, height / 650));
 }
 
 export function placeTopic({ page, room, wardrobe }: Studio): void {
@@ -124,7 +129,7 @@ export function hangMoonBesideTitle(studio: Studio): void {
   const title = boxOf(find<HTMLElement>(page, "#street-lights h2"));
   const link = boxOf(find<HTMLElement>(page, "#street-see-all"));
   const right = isPhone ? width - title.left : width * 0.9;
-  const top = isPhone ? link.top + link.height : height * 0.21;
+  const top = isPhone ? link.top + link.height + 18 * room.unit : height * 0.21;
   const moon = isPhone ? moons.tall : moons.wide;
   const aside = (right - seen.left(moon.right)) / (seen.left(1) - seen.left(0));
   const lift = (top - seen.top(moon.middle)) / (seen.top(1) - seen.top(0));

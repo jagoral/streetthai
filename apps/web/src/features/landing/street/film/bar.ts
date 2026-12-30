@@ -7,7 +7,7 @@ export type Shown = StopName | "questions";
 export function showBar(page: HTMLElement, wardrobe: Wardrobe, shown: Shown): void {
   const bar = find<HTMLElement>(page, "#street-bar");
   wardrobe.toggle(bar, "dark", isNightAt(shown));
-  wardrobe.toggle(bar, "solid", shown === "questions");
+  wardrobe.toggle(bar, "solid", shown === "end" || shown === "questions");
   wardrobe.toggle(bar, "aside", shown !== "glass");
   wardrobe.toggle(find(bar, ".small-start"), "is-away", shown === "glass" || shown === "end");
   wardrobe.attribute(bar, "data-scene", shown);

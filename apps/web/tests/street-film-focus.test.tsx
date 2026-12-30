@@ -38,6 +38,17 @@ test("the arrow keys go along the string of lights", async () => {
   expect(lights.filter(({ tabIndex }) => tabIndex === 0)).toEqual([lights[23]]);
 });
 
+test("after the wheel Tab goes on from the scene that it led to", async () => {
+  mountLanding({ loadFilm: loadStreetFilm });
+  await expect.poll(() => document.querySelector(".street.has-film")).not.toBeNull();
+  const turn = new WheelEvent("wheel", { deltaY: 120, bubbles: true, cancelable: true });
+  document.querySelector("#street-stage")?.dispatchEvent(turn);
+  await expect.poll(scenesInPicture).toEqual(["street-app"]);
+  await userEvent.tab();
+  expect(document.activeElement?.closest(".scene")?.id).toBe("street-app");
+  await expect.poll(scenesInPicture).toEqual(["street-app"]);
+});
+
 function scenesInPicture(): readonly string[] {
   return [...document.querySelectorAll(".scene:not(.is-gone)")].map(({ id }) => id);
 }

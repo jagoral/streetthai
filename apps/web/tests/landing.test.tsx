@@ -125,7 +125,10 @@ test.each([
     expect(Math.round(textHeight / parseFloat(lineHeight))).toBeLessThanOrEqual(lines);
     expect(start.element().getBoundingClientRect().bottom).toBeLessThanOrEqual(height);
     await expect.element(page.getByText(/teaches you everyday phrases/)).not.toBeInTheDocument();
-    await expect.element(page.getByText(/no account needed/)).not.toBeInTheDocument();
+    const firstPage = page.elementLocator(
+      landing().querySelector("#street-glass") ?? document.body,
+    );
+    await expect.element(firstPage.getByText(/no account needed/)).not.toBeInTheDocument();
     await page.getByRole("button", { name: "Sign in", exact: true }).click();
     expect(asked).toHaveLength(1);
   },

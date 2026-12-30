@@ -11,6 +11,7 @@ import {
   placeLinesAtHome,
   placeFreeMark,
   placeTopic,
+  middleOfPicture,
   topOfPool,
   fitTopicLine,
   placeWordsOnStreet,
@@ -104,6 +105,7 @@ export function buildFilmSet(options: FilmSetOptions): FilmSet {
     night: shots.night,
     cameraAt: (stop) => restingCamera(studio, room.isPhone ? stop : "lights", "hill"),
     pool: topOfPool(room),
+    lit: middleOfPicture(room),
     wardrobe,
   });
   const ride = createRideAct({

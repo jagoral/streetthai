@@ -34,7 +34,9 @@ export function TopicCards({ topics, samples, choice, onSay, onChangeWord }: Top
             <Link to="/topics/$id" params={{ id: topic.id }} className="to-topic">
               {seePhrases(topic)}
             </Link>
-            <p className="topic-access">{topic.isFree ? streetWords.list.free : trialWords}</p>
+            <p className={cn("topic-access", !topic.isFree && "is-included")}>
+              {topic.isFree ? streetWords.list.free : trialWords}
+            </p>
           </div>
           {line !== undefined && said !== undefined && (
             <SayButton

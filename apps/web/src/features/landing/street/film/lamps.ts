@@ -21,23 +21,26 @@ export interface LampsOptions {
   readonly wardrobe: Wardrobe;
   /** Where the pool of light begins, in pixels from the top. */
   readonly pool: number;
+  /** The middle of the picture that the beam points at in a wide window, in pixels from the left. */
+  readonly lit: number;
   cameraAt(stop: LightStop): Camera;
 }
 
 export function createLamps(options: LampsOptions): Lamps {
-  const { page, room, pool, wardrobe, cameraAt } = options;
+  const { page, room, pool, lit, wardrobe, cameraAt } = options;
   const lamps = findLamps(options);
   hangButtons(lamps, wardrobe);
-  markFree(find(page, "#street-bulbs .free-mark"), lamps, wardrobe);
+  const mark = find<HTMLElement>(page, "#street-bulbs .free-mark");
+  const name = find<HTMLElement>(page, "#street-bulbs .lamp-name");
+  markFree(mark, lamps, wardrobe);
   const beam = find<HTMLElement>(page, "#street-beam");
   const home = seenAt(room, cameraAt("lights"));
-  let shinesAt: LightStop | undefined;
 
   function aimBeam({ place }: Lamp, stop: LightStop): void {
     const [seen, world] = [seenAt(room, cameraAt(stop)), worldAt(room, cameraAt(stop))];
     const lampSeen = seen.left(worldAt(room, cameraAt("lights")).x(place.left));
-    const middle = mix(lampSeen, room.width / 2, 0.55);
-    const wide = room.isPhone ? 0.27 * room.width : 190 * room.unit;
+    const middle = room.isPhone ? mix(lampSeen, room.width / 2, 0.55) : lit;
+    const wide = room.isPhone ? 0.27 * room.width : 130 * room.unit;
     const foot = home.top(world.y(pool + 0.45 * (room.height - pool)));
     const [from = 0, to = 0] = [-1, 1].map((side) => place.left + side * shining * place.radius);
     const [left = 0, right = 0] = [middle - wide, middle + wide].map((x) => home.left(world.x(x)));
@@ -50,7 +53,6 @@ export function createLamps(options: LampsOptions): Lamps {
       [right, foot],
       [left, foot],
     ].map(([x = 0, y = 0]) => `${(x - box.left).toFixed(1)}px ${(y - place.top).toFixed(1)}px`);
-    wardrobe.style(beam, "transition", stop === shinesAt ? "" : "none");
     wardrobe.style(beam, "left", `${box.left.toFixed(1)}px`);
     wardrobe.style(beam, "top", `${place.top.toFixed(1)}px`);
     wardrobe.style(beam, "width", `${(box.right - box.left).toFixed(1)}px`);
@@ -61,8 +63,15 @@ export function createLamps(options: LampsOptions): Lamps {
       "transform-origin",
       `${(-box.left).toFixed(1)}px ${(-place.top).toFixed(1)}px`,
     );
-    shinesAt = stop;
   }
+  function nameLamp({ place, isFree }: Lamp): void {
+    wardrobe.toggle(mark, "is-named", isFree);
+    wardrobe.toggle(name, "is-out", isFree);
+    const least = mark.offsetLeft + mark.offsetWidth + 10 * room.unit + name.offsetWidth / 2;
+    wardrobe.style(name, "left", `${Math.max(place.left, least).toFixed(1)}px`);
+    wardrobe.style(name, "top", `${(place.top - glow * place.radius).toFixed(1)}px`);
+  }
+
   for (const button of findAll<HTMLElement>(page, ".bulb").slice(lamps.length))
     wardrobe.style(button, "display", "none");
 
@@ -77,7 +86,10 @@ export function createLamps(options: LampsOptions): Lamps {
     },
     choose(at, stop) {
       const chosen = lamps[at];
-      if (chosen !== undefined) aimBeam(chosen, stop);
+      if (chosen !== undefined) {
+        aimBeam(chosen, stop);
+        nameLamp(chosen);
+      }
       for (const [index, { drawings }] of lamps.entries())
         for (const drawing of drawings) drawing.classList.toggle("is-chosen", index === at);
     },

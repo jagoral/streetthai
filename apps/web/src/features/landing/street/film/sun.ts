@@ -40,6 +40,16 @@ export function sunAt({ room, times, shots }: Scenery, time: number): Pose | und
   return { x, y, turn: 0, scale: radius / 50, opacity: 1 };
 }
 
+/** The clouds fill the sky of the ride and drift against the drive. */
+export function cloudsAt({ room, times }: Scenery, time: number): Pose | undefined {
+  const { width, height, unit } = room;
+  const { load, ride } = times.moments;
+  const opacity = passed(time, load, ride[0]) * (1 - passed(time, ride[1], ride[1] + 0.2));
+  if (opacity <= 0) return undefined;
+  const drift = 0.07 * (1 - 2 * passed(time, load, ride[1] + 0.2));
+  return { x: (0.55 + drift) * width, y: 0.165 * height, turn: 0, scale: 0.92 * unit, opacity };
+}
+
 interface WayPoint {
   readonly at: number;
   readonly x: number;

@@ -557,6 +557,10 @@
     pointer-events: auto;
   }
 
+  #street-bar.solid.dark {
+    background: var(--navy);
+  }
+
   .logo,
   .foot-logo {
     display: flex;
@@ -646,6 +650,12 @@
 
     & .tone-line {
       margin-top: var(--under-english, calc(66 * var(--u)));
+    }
+  }
+
+  @media (min-aspect-ratio: 6/5) and (max-height: 539px) {
+    #street-glass .say .tone-line {
+      margin-top: calc(66 * var(--u) + 9px);
     }
   }
 

@@ -75,7 +75,7 @@ function phoneScale(room: RoadRoom): number {
 
 export function layRoad(syllables: readonly Syllable[], room: RoadRoom): Road {
   const { isPhone } = room;
-  const size = isPhone ? (phoneWords * phoneScale(room)) / phoneRoadZoom(room) : 440;
+  const size = isPhone ? (phoneWords * phoneScale(room)) / phoneRoadZoom(room) : 340;
   const steepness = isPhone ? 1.45 : 1.55;
   const half = 0.145 * size;
   const small = smallWords(room) * size;
@@ -135,7 +135,7 @@ export function zoomUnderTitle(room: RoadRoom, road: Pick<Road, "base" | "size">
   return (roadTop * height - title - buttonOverRoad(unit)) / -topOfRoadWords(road);
 }
 
-export const roadTop = 0.79;
+export const roadTop = 0.82;
 export const afterRoad = 1101;
 const roomForTitle = 154;
 

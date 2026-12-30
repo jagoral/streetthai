@@ -160,6 +160,37 @@ test("a scene that comes says its line only while the sound is on, and only once
   expect(said).toEqual(["percent", "stop"]);
 });
 
+test("whoever comes back with the sound on hears the next scene, not the one they left", async () => {
+  const { landing } = await mountFilm();
+  const waits: (() => void)[] = [];
+  const said: (string | undefined)[] = [];
+  const talk = createTalk({
+    page: landing,
+    wardrobe: createWardrobe(),
+    voice: {
+      said: undefined,
+      say: async ({ dataset }) => {
+        said.push(dataset["line"]);
+        return "heard";
+      },
+      stop: () => {},
+    },
+    isSoundOn: true,
+    onSound: () => {},
+    onTrouble: () => {},
+    later: (run) => {
+      waits.push(run);
+      return setTimeout(() => {}, 0);
+    },
+  });
+  for (const scene of ["ride", "driver"] as const) {
+    talk.arrive(scene);
+    for (const run of waits.splice(0)) run();
+    talk.leave();
+  }
+  expect(said).toEqual(["ahead"]);
+});
+
 test("a tap that comes just after a scene began to speak does not stop it", async () => {
   const { landing } = await mountFilm();
   const line = landing.querySelector<HTMLElement>("#street-stall .tone-line");

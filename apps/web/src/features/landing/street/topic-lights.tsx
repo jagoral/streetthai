@@ -6,12 +6,12 @@ export interface TopicLightsProps {
   topics: readonly StreetTopic[];
   samples: TopicSamples;
   chosen: number;
-  onChoose: (at: number) => void;
   onSay: (at: number) => void;
 }
 
-/** One button for each light. The film listens to the arrow keys, which go along the string. */
-export function TopicLights({ topics, samples, chosen, onChoose, onSay }: TopicLightsProps) {
+/** One button for each light. The film listens to the mouse and the arrow keys. */
+export function TopicLights({ topics, samples, chosen, onSay }: TopicLightsProps) {
+  const name = topics[chosen]?.title;
   return (
     <div id="street-bulbs" role="toolbar" aria-label={streetWords.lights.string}>
       {topics.map((topic, index) => (
@@ -23,14 +23,15 @@ export function TopicLights({ topics, samples, chosen, onChoose, onSay }: TopicL
           tabIndex={index === chosen ? undefined : -1}
           aria-pressed={index === chosen}
           aria-label={lightLabel(topic, samples.get(topic.id)?.meaning)}
-          onPointerMove={({ pointerType }) => {
-            if (pointerType === "mouse" && index !== chosen) onChoose(index);
-          }}
           onClick={() => onSay(index)}
         />
       ))}
+      <span className="lamp-name" aria-hidden="true">
+        {name}
+      </span>
       <span className="free-mark" aria-hidden="true">
         {streetWords.free}
+        <span className="free-name">: {name}</span>
       </span>
     </div>
   );

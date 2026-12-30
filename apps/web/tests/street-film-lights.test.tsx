@@ -65,7 +65,7 @@ test.for([
     await goTo("lights", landing);
     const faults: string[] = [];
     for (const light of landing.querySelectorAll<HTMLElement>(".bulb")) {
-      light.dispatchEvent(new PointerEvent("pointerover", { bubbles: true, pointerType: "mouse" }));
+      light.click();
       const card = landing.querySelector(".topic-card:not(.is-out)");
       const name = card?.querySelector(".topic-name")?.textContent;
       const boxes = (part: string) => [...(card?.querySelectorAll(part) ?? [])].map(boxOf);
@@ -184,8 +184,8 @@ test("in both voices the meanings of a line keep apart", async () => {
   const changeVoice = () => landing.querySelector<HTMLElement>(".change-word")?.click();
   for (const word of ["kráp", "ká"]) {
     await expect.poll(() => landing.querySelector("#street-glass")?.textContent).toContain(word);
-    for (const light of landing.querySelectorAll(".bulb")) {
-      light.dispatchEvent(new PointerEvent("pointerover", { bubbles: true, pointerType: "mouse" }));
+    for (const light of landing.querySelectorAll<HTMLElement>(".bulb")) {
+      light.click();
       for (const line of landing.querySelectorAll(
         ".topic-card:not(.is-out) .tone-line, .stop .say",
       ))
@@ -209,6 +209,29 @@ test("a light that comes to lie under a resting mouse waits until the mouse move
   expect(shownTopic()).toBe("First words");
   await userEvent.hover(lightAt(4));
   await expect.poll(shownTopic).toBe("About me");
+});
+
+test("a light on the way of the mouse to Play keeps the chosen Topic", async () => {
+  await page.viewport(1440, 900);
+  const { landing } = await mountFilm();
+  await goTo("lights", landing);
+  const light = landing.querySelectorAll(".bulb")[1];
+  const mouse = (what: "pointermove" | "pointerout") =>
+    light?.dispatchEvent(new PointerEvent(what, { bubbles: true, pointerType: "mouse" }));
+  mouse("pointermove");
+  mouse("pointerout");
+  await new Promise((resolve) => setTimeout(resolve, 200));
+  expect(shownTopic()).toBe("First words");
+  mouse("pointermove");
+  await expect.poll(shownTopic).toBe("Getting to know people");
+});
+
+test("no word slides through the logo on the way from the last scene to the list", async () => {
+  const { landing } = await mountFilm();
+  await goTo("end", landing);
+  const bar = document.querySelector("#street-bar");
+  if (bar === null) throw new Error("The page has no bar.");
+  expect(getComputedStyle(bar).backgroundColor).toBe("rgb(17, 45, 78)");
 });
 
 test("on a phone each stop of the lights shows a Topic of its own", async () => {
@@ -282,6 +305,51 @@ test("in a small window no lamp hangs over the logo while Bee talks at the door"
   const seen = [...landing.querySelectorAll("g.light")].map(boxOf).filter(({ width }) => width > 0);
   expect(seen.length).toBeGreaterThan(0);
   expect(seen.filter((lamp) => meets(lamp, boxOf(logo)))).toEqual([]);
+});
+
+test.for([
+  [1024, 700],
+  [1440, 900],
+] as const)(
+  "in a window of %i by %i each light has its Topic's name, clear of the other words",
+  async ([width, height]) => {
+    await page.viewport(width, height);
+    const { landing } = await mountFilm();
+    await goTo("lights", landing);
+    const others = "#street-lights :is(h2, .row, #street-see-all), #street-bar :is(a, button)";
+    const words = [...document.querySelectorAll(others)].filter(isInPicture).map(boxOf);
+    expect(words.length).toBeGreaterThan(3);
+    for (const light of landing.querySelectorAll<HTMLElement>(".bulb")) {
+      light.click();
+      const isFree = light.classList.contains("is-free");
+      const name = landing.querySelector(
+        isFree ? ".free-mark.is-named" : ".lamp-name:not(.is-out)",
+      );
+      const topic = landing.querySelector(".topic-card:not(.is-out) .topic-name")?.textContent;
+      expect(name?.textContent).toBe(isFree ? `Free: ${topic}` : topic);
+      const own = name && boxOf(name.querySelector(".free-name") ?? name);
+      if (!own) throw new Error("The light has no name.");
+      expect(words.filter((other) => meets(own, other))).toEqual([]);
+      expect(own.left).toBeGreaterThanOrEqual(0);
+      expect(own.left + own.width).toBeLessThanOrEqual(width);
+    }
+  },
+);
+
+test("on a phone the card of a Topic with a price says so beside its picture", async () => {
+  await page.viewport(360, 640);
+  const { landing } = await mountFilm();
+  await goTo("lights", landing);
+  await userEvent.keyboard("{PageDown}");
+  const part = (name: string) => landing.querySelector(`.topic-card:not(.is-out) ${name}`);
+  await expect.poll(() => part(".topic-access")?.textContent).toBe("Free for 7 days");
+  const [access, link, picture] = [".topic-access", ".to-topic", ".topic-picture"].map((name) => {
+    const element = part(name);
+    if (element === null) throw new Error(`The card has no ${name}.`);
+    return boxOf(element);
+  });
+  if (!access || !link || !picture) throw new Error("The card is not whole.");
+  expect(meets(access, link) || meets(access, picture)).toBe(false);
 });
 
 function leastGap(texts: readonly Element[]): number {

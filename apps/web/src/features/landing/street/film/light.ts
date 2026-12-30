@@ -8,11 +8,11 @@ export interface Light {
 
 export type Colour = readonly [red: number, green: number, blue: number];
 
-export function lightOf({ ride, driver, far, near, door }: Moments): Light {
+export function lightOf({ load, ride, driver, far, near, door }: Moments): Light {
   const day = ramp([
     [0, color.background],
-    [ride[1], color.background],
-    [driver[0], paleSky],
+    [load, color.background],
+    [ride[0] - 0.02, paleSky],
     [driver[1] + 0.1, paleSky],
     [far[0], color.secondary],
   ]);

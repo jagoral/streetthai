@@ -36,7 +36,7 @@ export const streetWords = {
   free: "Free",
   list: {
     how: "Here’s one phrase from each. Press Play to hear it.",
-    free: "Free without an account",
+    free: "Free, no account needed",
   },
   before: "Before you start",
   politeWord: "polite word",

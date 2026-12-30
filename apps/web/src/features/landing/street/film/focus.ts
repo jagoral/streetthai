@@ -32,7 +32,7 @@ export function listenToFocus(options: FocusOptions): void {
   );
 }
 
-/** Tab and a screen reader then go on from the scene that a key has led to. */
+/** Tab and a screen reader then go on from the scene that a key or the wheel has led to. */
 export function focusScene(page: HTMLElement, shown: Shown): void {
   const scene =
     shown === "questions"

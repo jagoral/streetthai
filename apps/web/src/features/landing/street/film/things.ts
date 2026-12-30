@@ -12,7 +12,7 @@ import type { Thing, ViewSize } from "./plates.ts";
 import type { RoadRow } from "./road.ts";
 import type { SceneMap } from "./scene-map.ts";
 import type { Scenery } from "./scenery.ts";
-import { sunAt } from "./sun.ts";
+import { cloudsAt, sunAt } from "./sun.ts";
 import type { StopName } from "./times.ts";
 import type { Pose } from "./tracks.ts";
 import { cupInVehicle, cupPose, vehiclePose, within } from "./travelling.ts";
@@ -130,6 +130,16 @@ export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
       box: { x: -50, y: -50, width: 100, height: 100 },
       placeAt: (time) => sunAt(scenery, time),
     },
+    ...(isPhone
+      ? []
+      : [
+          {
+            name: "clouds",
+            markup: parts.clouds,
+            box: { x: -120, y: -100, width: 520, height: 220 },
+            placeAt: (time) => cloudsAt(scenery, time),
+          } satisfies Thing,
+        ]),
     {
       name: "hill",
       markup: `<g style="--n:0%;--ink:#6f93c4">${parts.hill}</g>`,
@@ -230,8 +240,8 @@ export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
     {
       name: "pin",
       home: homeOf("ride"),
-      markup: `<g id="street-pin">${parts.pin}</g>`,
-      box: { x: -18, y: -74, width: 36, height: 82 },
+      markup: `${parts.palms}<g id="street-pin">${parts.pin}</g>`,
+      box: { x: -18, y: -100, width: 96, height: 108 },
       placeAt: shown((time) => {
         const pose = onStreet(time);
         return (

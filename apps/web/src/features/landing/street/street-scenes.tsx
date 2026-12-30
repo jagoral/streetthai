@@ -22,7 +22,6 @@ export interface StreetScenesProps {
   onSay: (button: HTMLElement) => void;
   onChangeWord: NonNullable<SayButtonProps["onChangeWord"]>;
   onAnswer: (answer: StreetAnswer) => void;
-  onChooseTopic: (at: number) => void;
   onSayTopic: (at: number) => void;
   onGoTo: (place: "far" | "near", button: HTMLElement) => void;
   first: ReactNode;
@@ -37,7 +36,6 @@ export function StreetScenes({
   onSay,
   onChangeWord,
   onAnswer,
-  onChooseTopic,
   onSayTopic,
   onGoTo,
   first,
@@ -182,9 +180,6 @@ export function StreetScenes({
             <Lines of={streetWords.lights.further[stop]} />
           </p>
         ))}
-        <p className="further price" aria-hidden="true">
-          {words.withPass}
-        </p>
         <p id="street-light-hint">
           <span className="row">{streetWords.lights.hint.what}</span>{" "}
           <span className="row">
@@ -205,13 +200,7 @@ export function StreetScenes({
         >
           {words.seeAll}
         </a>
-        <TopicLights
-          topics={topics}
-          samples={samples}
-          chosen={choice.topicAt}
-          onChoose={onChooseTopic}
-          onSay={onSayTopic}
-        />
+        <TopicLights topics={topics} samples={samples} chosen={choice.topicAt} onSay={onSayTopic} />
       </section>
       <section
         className="scene is-gone"

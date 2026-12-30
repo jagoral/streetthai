@@ -149,7 +149,7 @@ function StreetPage({
   const newest = useRef(choice);
   const [samples, setSamples] = useState<TopicSamples>(memory.samples);
   const [hasFilm, setHasFilm] = useState(false);
-  const [isSoundOn, setIsSoundOn] = useState<boolean>();
+  const [isSoundOn, setIsSoundOn] = useState(memory.isSoundOn);
   const [hasTrouble, setHasTrouble] = useState(false);
   const later = hasFilm ? startRefs : undefined;
   const words = countedWords(street, freePhrases);
@@ -175,7 +175,11 @@ function StreetPage({
           choice: newest.current,
           audio,
           isStill: prefersReducedMotion(),
-          onSound: setIsSoundOn,
+          isSoundOn: memory.isSoundOn,
+          onSound(isOn) {
+            memory.isSoundOn = isOn;
+            setIsSoundOn(isOn);
+          },
           onTrouble: setHasTrouble,
           onTopic: chooseTopic,
         });
@@ -280,7 +284,6 @@ function StreetPage({
               onSay={say}
               onChangeWord={changeWordThenSay}
               onAnswer={(answer) => setChoice((last) => ({ ...last, answer }))}
-              onChooseTopic={chooseTopic}
               onSayTopic={sayTopic}
               onGoTo={(place, button) => {
                 film.current?.goTo(place);

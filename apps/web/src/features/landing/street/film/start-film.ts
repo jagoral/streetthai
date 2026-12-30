@@ -12,7 +12,7 @@ import { windowSeen, type WindowSeen } from "./film-window.ts";
 import { focusScene, listenToFocus } from "./focus.ts";
 import { createGlide, jumpTo } from "./glide.ts";
 import { listenToHandle } from "./handle.ts";
-import { listenToLightKeys } from "./light-keys.ts";
+import { listenToLights } from "./light-choice.ts";
 import { firstLights, isLightStop, stopOfLight, type LightStop } from "./light-stops.ts";
 import { rememberListPlace } from "./list-place.ts";
 import { createLoop } from "./loop.ts";
@@ -47,7 +47,7 @@ function runFilm(
   ending: AbortController,
   wardrobe: Wardrobe,
 ): StreetFilm {
-  const { page, street, samples, audio, isStill, onSound, onTrouble, onTopic } = options;
+  const { page, street, samples, audio, isStill, isSoundOn, onSound, onTrouble, onTopic } = options;
   let { choice } = options;
   const { signal } = ending;
   wearFilmStyle(signal);
@@ -95,7 +95,7 @@ function runFilm(
     },
     onMove: loop.wake,
   });
-  const talk = createTalk({ page, voice, wardrobe, onSound, onTrouble });
+  const talk = createTalk({ page, voice, wardrobe, isSoundOn, onSound, onTrouble });
   const shining = new Map<Shown, number>(firstLights);
   const lineOfTopic = (at: number | undefined) =>
     at === undefined ? undefined : `topic-${street.topics[at]?.id}`;
@@ -269,13 +269,13 @@ function runFilm(
     isPhone: () => getStudio().room.isPhone,
   });
   for (const place of findAll(film, "section.scene")) wardrobe.attribute(place, "tabindex", "-1");
-  listenToLightKeys({ page, signal, getChosen: () => choice.topicAt, onChoose: onTopic });
+  listenToLights({ page, signal, getChosen: () => choice.topicAt, onChoose: onTopic });
   listenToSteps({
     page,
     signal,
     glide,
     getMap: () => set().map,
-    onKey: (to) => focusScene(page, to),
+    onLead: (to) => focusScene(page, to),
   });
   listenToHandle({
     page,

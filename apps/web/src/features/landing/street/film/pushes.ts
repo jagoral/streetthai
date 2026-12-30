@@ -11,20 +11,24 @@ export function createPushes(): Pushes {
   let sum = 0;
   let countedAt: number | undefined;
   let last: readonly Turn[] = [];
-  let slowest = Number.POSITIVE_INFINITY;
+  let [fastest, slowest] = [0, 0];
 
   function begin(): void {
     sum = 0;
     countedAt = undefined;
     last = [];
-    slowest = Number.POSITIVE_INFINITY;
+    [fastest, slowest] = [0, 0];
   }
 
   function isAnother(time: number): boolean {
     if (countedAt === undefined) return sum >= leastPush;
     const since = time - countedAt;
-    if (since > afterFirstSwing && speedOf(last.slice(-2)) > 1.6 * slowest + 6) return true;
-    slowest = Math.min(slowest, speedOf(last));
+    const hasSlowedDown = slowest < 0.6 * fastest;
+    if (since > afterFirstSwing && hasSlowedDown && speedOf(last.slice(-2)) > 1.6 * slowest + 6)
+      return true;
+    const speed = speedOf(last);
+    slowest = speed > fastest ? speed : Math.min(slowest, speed);
+    fastest = Math.max(fastest, speed);
     return since > whenWheelTurnsOn && isWheelWithNotches(last);
   }
 

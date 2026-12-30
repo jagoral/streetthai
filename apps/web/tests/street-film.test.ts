@@ -301,6 +301,13 @@ const pushesOf: Readonly<Record<string, readonly [Way[], readonly Push[]]>> = {
   ],
   "a soft swipe": [[1], swipe({ peak: 6, tail: 14 })],
   "a hard swipe with a long tail": [[1], swipe({ peak: 260, tail: 90 })],
+  "a flick that starts gently, swells and fades": [
+    [1],
+    range(0, 1900, 16).map((time) => ({
+      time,
+      delta: 60 * Math.min(1, (time / 400) ** 2) * Math.exp(-Math.max(0, time - 480) / 420) + 1,
+    })),
+  ],
   "a hard swipe that runs out in whole pixels": [
     [1],
     swipe({ peak: 200, tail: 120 }).map(({ time, delta }) => ({

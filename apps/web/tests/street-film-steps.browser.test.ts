@@ -68,7 +68,7 @@ function mountSteps() {
     signal: ending.signal,
     glide,
     getMap: () => ({ gap, scenes: scenes.map((name) => ({ name, comes: 0, leaves: 0 })) }),
-    onKey: () => {},
+    onLead: () => {},
   });
   const turnWheel = (deltaY: number) => {
     const event = new WheelEvent("wheel", { deltaY, bubbles: true, cancelable: true });

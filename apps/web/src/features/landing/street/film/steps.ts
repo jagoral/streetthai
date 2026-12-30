@@ -9,10 +9,10 @@ export interface StepsOptions {
   readonly signal: AbortSignal;
   readonly glide: Glide;
   getMap(): Pick<SceneMap, "gap" | "scenes">;
-  onKey(to: Shown): void;
+  onLead(to: Shown): void;
 }
 
-export function listenToSteps({ page, signal, glide, getMap, onKey }: StepsOptions): void {
+export function listenToSteps({ page, signal, glide, getMap, onLead }: StepsOptions): void {
   const film = find<HTMLElement>(page, "#street-film");
   const pushes = createPushes();
   let isSpent = false;
@@ -62,7 +62,7 @@ export function listenToSteps({ page, signal, glide, getMap, onKey }: StepsOptio
       event.preventDefault();
       if (way === undefined) return;
       isSpent = true;
-      step(way);
+      onLead(step(way));
     },
     { passive: false, signal },
   );
@@ -78,7 +78,7 @@ export function listenToSteps({ page, signal, glide, getMap, onKey }: StepsOptio
       const way = key === " " && shiftKey ? -1 : wayOfKey.get(key);
       if (way === undefined || isInQuestions(way)) return;
       event.preventDefault();
-      onKey(step(way));
+      onLead(step(way));
     },
     { signal },
   );
