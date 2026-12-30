@@ -243,7 +243,7 @@ test("a button that left the picture gives the focus back, so that Space leads o
   await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   await userEvent.keyboard("{PageDown}");
   await expect.poll(() => scenesInPicture(landing)).toEqual(["street-ride"]);
-  expect(document.activeElement).toBe(document.body);
+  expect(document.activeElement?.id).toBe("street-ride");
   await userEvent.keyboard("{Space}");
   await expect.poll(() => scenesInPicture(landing)).toEqual(["street-driver"]);
   expect(audio.started).toHaveLength(0);

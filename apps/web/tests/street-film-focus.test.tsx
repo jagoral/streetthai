@@ -27,3 +27,27 @@ test("Start on the first screen keeps the focus that it gets while the page stan
 function scenesInPicture(): readonly string[] {
   return [...document.querySelectorAll(".scene:not(.is-gone)")].map(({ id }) => id);
 }
+
+test("after the arrow keys Tab goes on from the scene that they led to", async () => {
+  mountLanding({ loadFilm: loadStreetFilm });
+  await expect.poll(() => document.querySelector(".street.has-film")).not.toBeNull();
+  for (const scene of ["street-app", "street-stall", "street-ride"]) {
+    await userEvent.keyboard("{ArrowDown}");
+    await expect.poll(scenesInPicture).toEqual([scene]);
+  }
+  await userEvent.tab();
+  expect(document.activeElement?.id).toBe("street-road");
+  await expect.poll(scenesInPicture).toEqual(["street-ride"]);
+});
+
+test("a key that leads on leaves no focus ring on the Play that was clicked before", async () => {
+  mountLanding({ loadFilm: loadStreetFilm });
+  await expect.poll(() => document.querySelector(".street.has-film")).not.toBeNull();
+  const play = document.querySelector<HTMLElement>("#street-glass .say-it");
+  if (play === null) throw new Error("The first scene has no Play.");
+  await userEvent.click(play, { position: { x: 20, y: 20 } });
+  expect(document.activeElement).toBe(play);
+  await userEvent.keyboard("{ArrowDown}");
+  await expect.poll(scenesInPicture).toEqual(["street-app"]);
+  expect(document.activeElement?.id).toBe("street-app");
+});

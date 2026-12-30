@@ -51,14 +51,14 @@ export function watchScenes(options: WatchOptions): void {
     const shown = shownAt(at);
     if (shown !== passed) {
       passed = shown;
-      onPass(shown);
       for (const scene of page.querySelectorAll<HTMLElement>(".scene")) {
         const isGone = !isSceneOf(scene, shown);
         wardrobe.toggle(scene, "is-gone", isGone);
         const { activeElement } = document;
-        if (isGone && activeElement instanceof HTMLElement && scene.contains(activeElement))
-          activeElement.blur();
+        const isInside = scene !== activeElement && scene.contains(activeElement);
+        if (isGone && isInside && activeElement instanceof HTMLElement) activeElement.blur();
       }
+      onPass(shown);
     }
     const inFilm = Math.min(at, map.scenes.length - 1);
     if (Math.abs(inFilm - middle) > 1 + nearRest) prepare(Math.round(inFilm));
@@ -93,7 +93,7 @@ const snaps = "data-snaps";
 
 const scenesOfLights: ReadonlySet<Shown> = new Set(["lights", "roof", "last-light"]);
 
-function isSceneOf({ id }: HTMLElement, shown: Shown): boolean {
+export function isSceneOf({ id }: HTMLElement, shown: Shown): boolean {
   if (id === "street-tone") return shown === "far" || shown === "near";
   if (id === "street-lights" || id === "street-topic" || id === "street-beam")
     return scenesOfLights.has(shown);

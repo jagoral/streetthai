@@ -5,7 +5,7 @@ import { cutPlates } from "../src/features/landing/street/film/plates.ts";
 import { createSprings, swing } from "../src/features/landing/street/film/springs.ts";
 import { poseAt } from "../src/features/landing/street/film/tracks.ts";
 import { street } from "./landing-harness.tsx";
-import { boxOf, type PageSize } from "./screen-checks.ts";
+import { boxOf, changeSize, type PageSize } from "./screen-checks.ts";
 import {
   meets,
   useStreetPage,
@@ -129,6 +129,43 @@ test("whoever says a line opens the mouth with the voice, by day and by night", 
     await expect.poll(lookOfMouths).toEqual(closed);
   }
 });
+
+test("whoever turned the phone and back finds Play of the ride clear of the title", async () => {
+  await page.viewport(393, 745);
+  const { landing } = await mountFilm();
+  const isPhone = () => landing.classList.contains("is-phone");
+  await changeSize(745, 393);
+  await expect.poll(isPhone).toBe(false);
+  await changeSize(393, 745);
+  await expect.poll(isPhone).toBe(true);
+  await goTo("ride", landing);
+  const [title, play] = ["#street-ride h2", "#street-road"].map((part) =>
+    landing.querySelector(part),
+  );
+  if (!title || !play) throw new Error("The ride has no title or no Play.");
+  expect(meets(boxOf(title), boxOf(play))).toBe(false);
+});
+
+test.for([
+  [844, 340],
+  [844, 390],
+  [932, 430],
+] as const)(
+  "on a phone of %i by %i held sideways the talk at the door fits",
+  async ([wide, high]) => {
+    await page.viewport(wide, high);
+    const { landing } = await mountFilm();
+    await goTo("door", landing);
+    const words = [
+      ...landing.querySelectorAll("#street-door .answers > .say:not(.is-out) .for-whom"),
+    ];
+    expect(words).toHaveLength(2);
+    for (const { left, top, width, height } of words.map(boxOf)) {
+      expect(left + width).toBeLessThan(wide);
+      expect(top + height).toBeLessThan(high);
+    }
+  },
+);
 
 test("the voice ends when somebody leaves the ride", async () => {
   const { landing } = await mountFilm();

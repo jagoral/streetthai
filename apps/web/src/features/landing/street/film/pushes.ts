@@ -1,4 +1,5 @@
 export interface Pushes {
+  readonly isWheelTurning: boolean;
   read(delta: number, time: number): Way | undefined;
 }
 
@@ -28,6 +29,9 @@ export function createPushes(): Pushes {
   }
 
   return {
+    get isWheelTurning() {
+      return isWheelWithNotches(last);
+    },
     read(delta, time) {
       if (delta === 0) return undefined;
       const next = delta > 0 ? 1 : -1;
@@ -53,6 +57,7 @@ interface Turn {
 const oneFrame = 16;
 const quiet = 140;
 const leastPush = 4;
+const leastNotch = 40;
 const afterFirstSwing = 320;
 const whenWheelTurnsOn = 900;
 
@@ -62,5 +67,6 @@ function speedOf(turns: readonly Turn[]): number {
 }
 
 function isWheelWithNotches(turns: readonly Turn[]): boolean {
-  return turns.length === 4 && turns.every(({ size }) => size === turns[0]?.size);
+  const first = turns[0]?.size ?? 0;
+  return turns.length === 4 && first >= leastNotch && turns.every(({ size }) => size === first);
 }

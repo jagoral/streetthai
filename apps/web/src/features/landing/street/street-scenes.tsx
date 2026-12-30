@@ -50,7 +50,13 @@ export function StreetScenes({
 
   return (
     <>
-      <section className="scene" id="street-glass" data-stop="glass" aria-labelledby="street-title">
+      <section
+        className="scene"
+        id="street-glass"
+        data-stop="glass"
+        tabIndex={-1}
+        aria-labelledby="street-title"
+      >
         <h1 id="street-title" className="large-title">
           <Lines of={streetWords.title} isLoose />
         </h1>
@@ -63,6 +69,7 @@ export function StreetScenes({
         className="scene is-gone"
         id="street-app"
         data-stop="app"
+        tabIndex={-1}
         aria-label="The app on a phone"
       >
         <p className="why">{streetWords.app}</p>
@@ -81,14 +88,14 @@ export function StreetScenes({
         ))}
       </section>
 
-      <section className="scene is-gone" id="street-stall" data-stop="stall">
+      <section className="scene is-gone" id="street-stall" data-stop="stall" tabIndex={-1}>
         <SayButton {...button("percent")} />
         <h2>
           <Lines of={streetWords.stall} />
         </h2>
       </section>
 
-      <section className="scene is-gone" id="street-ride" data-stop="ride">
+      <section className="scene is-gone" id="street-ride" data-stop="ride" tabIndex={-1}>
         <h2 className="title">
           <Lines of={streetWords.ride} />
         </h2>
@@ -105,11 +112,11 @@ export function StreetScenes({
         <ChangeWord said={saidIn("stop")} onChange={onChangeWord} />
       </section>
 
-      <section className="scene is-gone" id="street-driver" data-stop="driver">
+      <section className="scene is-gone" id="street-driver" data-stop="driver" tabIndex={-1}>
         <SayButton {...button("ahead")} breakAfterWordNumber={2} />
       </section>
 
-      <section className="scene is-gone" id="street-tone" data-stop="near">
+      <section className="scene is-gone" id="street-tone" data-stop="near" tabIndex={-1}>
         <h2 className="title">
           <Lines of={streetWords.tone.title} />
         </h2>
@@ -132,7 +139,7 @@ export function StreetScenes({
         </div>
       </section>
 
-      <section className="scene is-gone" id="street-door" data-stop="door">
+      <section className="scene is-gone" id="street-door" data-stop="door" tabIndex={-1}>
         <h2 className="title">
           <Lines of={streetWords.bee.title} />
         </h2>
@@ -166,7 +173,7 @@ export function StreetScenes({
       </section>
 
       <i className="scene is-gone" id="street-beam" data-stop="lights" aria-hidden="true" />
-      <section className="scene is-gone" id="street-lights" data-stop="lights">
+      <section className="scene is-gone" id="street-lights" data-stop="lights" tabIndex={-1}>
         <h2 className="title">
           <Lines of={words.lights} />
         </h2>
@@ -210,6 +217,7 @@ export function StreetScenes({
         className="scene is-gone"
         id="street-topic"
         data-stop="lights"
+        tabIndex={-1}
         aria-label={streetWords.lights.chosen}
       >
         <i className="pool" />
@@ -222,7 +230,7 @@ export function StreetScenes({
         />
       </section>
 
-      <section className="scene is-gone" id="street-end" data-stop="end">
+      <section className="scene is-gone" id="street-end" data-stop="end" tabIndex={-1}>
         <h2 className="large-title">{words.end.title}</h2>
         <div className="end-words">
           <p className="lead">{words.end.line}</p>

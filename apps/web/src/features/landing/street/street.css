@@ -206,6 +206,7 @@
     height: var(--H);
     transform-origin: 0 0;
     pointer-events: none;
+    outline: none;
   }
 
   .scene > * {
@@ -282,6 +283,16 @@
   :is(button, a, .handle):focus-visible {
     outline: 3px solid var(--foreground);
     outline-offset: 6px;
+  }
+
+  .say-it:focus-visible,
+  #street-road:focus-visible {
+    outline: none;
+  }
+
+  :is(.say:has(.say-it:focus-visible), #street-road:focus-visible) .disc {
+    outline: 3px solid var(--foreground);
+    outline-offset: 3px;
   }
 
   .word-cell .tone-word {
@@ -792,6 +803,10 @@
     & p {
       color: var(--background);
     }
+  }
+
+  #street-topics :is(button, a) {
+    scroll-margin-top: calc(var(--bar) + 60px);
   }
 
   #all-topics {

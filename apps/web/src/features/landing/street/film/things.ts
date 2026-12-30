@@ -191,7 +191,7 @@ export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
           {
             name: "high-wall",
             markup: parts.highWall,
-            box: { x: -140, y: -520, width: 390, height: 460 },
+            box: { x: -900, y: -520, width: 1900, height: 650 },
             placeAt: shown(
               onHill,
               (time) =>

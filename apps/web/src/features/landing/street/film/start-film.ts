@@ -9,7 +9,7 @@ import { wearFilmStyle } from "./film-style.ts";
 import { buildFilmSet, type FilmSet } from "./film-set.ts";
 import { fitTopicLine } from "./home-places.ts";
 import { windowSeen, type WindowSeen } from "./film-window.ts";
-import { listenToFocus } from "./focus.ts";
+import { focusScene, listenToFocus } from "./focus.ts";
 import { createGlide, jumpTo } from "./glide.ts";
 import { listenToHandle } from "./handle.ts";
 import { firstLights, isLightStop, stopOfLight, type LightStop } from "./light-stops.ts";
@@ -193,6 +193,7 @@ function runFilm(
       },
       onPass(shown) {
         showBar(page, wardrobe, shown);
+        if (voice.said?.line.closest(".scene.is-gone")) voice.stop();
         if (shown === "questions") return;
         scene = shown;
         const at = set().studio.room.isPhone ? shining.get(shown) : undefined;
@@ -266,7 +267,13 @@ function runFilm(
     getMap: () => set().map,
     isPhone: () => getStudio().room.isPhone,
   });
-  listenToSteps({ page, signal, glide, getMap: () => set().map });
+  listenToSteps({
+    page,
+    signal,
+    glide,
+    getMap: () => set().map,
+    onKey: (to) => focusScene(page, to),
+  });
   listenToHandle({
     page,
     signal,

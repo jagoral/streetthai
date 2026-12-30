@@ -68,11 +68,11 @@ export function placeWordsOnStreet(studio: Studio): void {
   wardrobe.style(word, "top", `${ride.top(over.y).toFixed(1)}px`);
   wardrobe.style(word, "width", `${(ride.left(over.width) - ride.left(0)).toFixed(1)}px`);
   wardrobe.style(word, "height", `${(ride.top(over.height) - ride.top(0)).toFixed(1)}px`);
-  if (room.isPhone) return;
   const button = find<HTMLElement>(page, "#street-road");
-  wardrobe.style(button, "left", `${ride.left(road.start).toFixed(1)}px`);
   const overWords = ride.top(topOfRoadWords(road)) - buttonOverRoad(room.unit);
-  wardrobe.style(button, "top", `${overWords.toFixed(1)}px`);
+  const isPlacedByCss = room.isPhone;
+  wardrobe.style(button, "left", isPlacedByCss ? "" : `${ride.left(road.start).toFixed(1)}px`);
+  wardrobe.style(button, "top", isPlacedByCss ? "" : `${overWords.toFixed(1)}px`);
 }
 
 export function topOfPool({ height, isPhone }: Pick<FilmWindow, "height" | "isPhone">): number {
@@ -161,6 +161,22 @@ export function hideStarsBehindWords(studio: Studio): void {
       isBehindEnd(atEnd.left(x), atEnd.top(y)) ||
       isBehindTitle(atLights.left(x), atLights.top(y));
     fade(star, isHidden ? 0 : 1);
+  }
+}
+
+/** At the door the first lamps of the wire would hang over the logo in some windows. */
+export function markLampsAtLogo(studio: Studio): void {
+  const { page, stage, room, shots } = studio;
+  const seen = nightSeenAt(room, shots.night, restingCamera(studio, "door", "hill"));
+  const logo = boxOf(find<HTMLElement>(page, "#street-bar .logo"));
+  for (const lamp of findAll<SVGElement>(stage, "g.light")) {
+    const bulb = find(lamp, "circle:nth-child(2)");
+    const [x, y, r] = ["cx", "cy", "r"].map((name) => Number(bulb.getAttribute(name)));
+    const isAtLogo =
+      seen.left((x ?? 0) - (r ?? 0)) < logo.left + logo.width + 8 &&
+      seen.top((y ?? 0) + (r ?? 0)) > 0 &&
+      seen.top((y ?? 0) - (r ?? 0)) < logo.top + logo.height + 8;
+    lamp.classList.toggle("is-at-logo", isAtLogo);
   }
 }
 

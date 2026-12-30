@@ -4,6 +4,7 @@ export interface Glide {
   readonly goal: number | undefined;
   to(place: number): void;
   hold(place: number): void;
+  stopAt(place: number): void;
 }
 
 export interface GlideOptions {
@@ -27,6 +28,11 @@ export function createGlide({ signal, isStill }: GlideOptions): Glide {
     root.removeAttribute(glides);
   }
 
+  function stopAt(place: number): void {
+    jumpTo(place);
+    letGo();
+  }
+
   function step(now: number): void {
     if (goal === undefined) return;
     if (Math.abs(window.scrollY - written) > 2) return letGo();
@@ -36,10 +42,7 @@ export function createGlide({ signal, isStill }: GlideOptions): Glide {
     const push = speed + pull * far;
     at = goal + (far + push * seconds) * fade;
     speed = (speed - pull * push * seconds) * fade;
-    if (Math.abs(at - goal) < 0.5 && Math.abs(speed) < 20) {
-      jumpTo(goal);
-      return letGo();
-    }
+    if (Math.abs(at - goal) < 0.5 && Math.abs(speed) < 20) return stopAt(goal);
     jumpTo(at);
     written = window.scrollY;
     frame = requestAnimationFrame(step);
@@ -73,6 +76,7 @@ export function createGlide({ signal, isStill }: GlideOptions): Glide {
       root.setAttribute(glides, "");
       jumpTo(place);
     },
+    stopAt,
   };
 }
 

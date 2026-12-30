@@ -2,6 +2,15 @@ html[data-snaps]:not([data-glides]) {
   scroll-snap-type: y mandatory;
 }
 
+/* PLATFORM: playwright@1.65.1 WebKit, a wheel listener and `overscroll-behavior: none` stop the wheel at the list. */
+@supports (font: -apple-system-body) {
+  @media (any-pointer: fine) {
+    html {
+      overscroll-behavior: auto;
+    }
+  }
+}
+
 @keyframes street-call {
   from {
     opacity: 0.6;
@@ -821,6 +830,26 @@ html[data-snaps]:not([data-glides]) {
     #street-end .at-home .meaning {
       display: none;
     }
+
+    #street-driver .say {
+      top: calc(var(--bar) + 2px);
+    }
+
+    #street-door {
+      --top: calc(var(--bar) - 8px);
+    }
+
+    #street-door ol {
+      top: calc(var(--top) + 112 * var(--u));
+    }
+
+    #street-door .say {
+      --f: calc(41 * var(--u));
+    }
+
+    #street-door li:first-child {
+      margin-bottom: calc(40 * var(--u));
+    }
   }
 
   #street-bar:is([data-scene="driver"], [data-scene="far"], [data-scene="near"]) .sound {
@@ -1289,6 +1318,12 @@ html[data-snaps]:not([data-glides]) {
   g.light.is-chosen circle:nth-child(3) {
     transform: translate(17%, 20%) scale(3.1);
     fill: #ffffff;
+  }
+
+  #street-bar:is([data-scene="far"], [data-scene="near"], [data-scene="door"])
+    ~ main
+    .light.is-at-logo {
+    display: none;
   }
 
   .light:not(.is-lit) circle:nth-child(1) {

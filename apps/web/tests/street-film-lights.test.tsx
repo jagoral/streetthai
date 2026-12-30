@@ -257,6 +257,17 @@ test.for([
   },
 );
 
+test("in a small window no lamp hangs over the logo while Bee talks at the door", async () => {
+  await page.viewport(1024, 700);
+  const { landing } = await mountFilm();
+  await goTo("door", landing);
+  const logo = document.querySelector("#street-bar .logo");
+  if (logo === null) throw new Error("The bar has no logo.");
+  const seen = [...landing.querySelectorAll("g.light")].map(boxOf).filter(({ width }) => width > 0);
+  expect(seen.length).toBeGreaterThan(0);
+  expect(seen.filter((lamp) => meets(lamp, boxOf(logo)))).toEqual([]);
+});
+
 function leastGap(texts: readonly Element[]): number {
   const boxes = texts.map((text) => {
     const words = document.createRange();

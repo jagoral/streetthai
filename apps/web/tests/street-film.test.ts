@@ -301,6 +301,13 @@ const pushesOf: Readonly<Record<string, readonly [Way[], readonly Push[]]>> = {
   ],
   "a soft swipe": [[1], swipe({ peak: 6, tail: 14 })],
   "a hard swipe with a long tail": [[1], swipe({ peak: 260, tail: 90 })],
+  "a hard swipe that runs out in whole pixels": [
+    [1],
+    swipe({ peak: 200, tail: 120 }).map(({ time, delta }) => ({
+      time,
+      delta: Math.max(1, Math.round(delta)),
+    })),
+  ],
   "a hard swipe whose tail comes in lumps while the page is busy": [
     [1],
     inLumps(swipe({ peak: 200, tail: 90 })),

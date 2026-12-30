@@ -1,7 +1,10 @@
+import type { Shown } from "./bar.ts";
+import { findAll } from "./film-error.ts";
 import { jumpTo } from "./glide.ts";
 import { stopOfLight } from "./light-stops.ts";
 import type { SceneMap } from "./scene-map.ts";
 import { stopNames, type StopName } from "./times.ts";
+import { isSceneOf } from "./watch-scenes.ts";
 
 export interface FocusOptions {
   readonly page: HTMLElement;
@@ -17,7 +20,7 @@ export function listenToFocus(options: FocusOptions): void {
     ({ target }) => {
       if (!(target instanceof HTMLElement)) return;
       const scene = target.closest<HTMLElement>(".scene");
-      if (scene === null) return;
+      if (scene === null || scene === target) return;
       const isElsewhere = scene.classList.contains("is-gone");
       if (!isElsewhere && !target.matches(":focus-visible")) return;
       const { at, to } = target.dataset;
@@ -27,6 +30,15 @@ export function listenToFocus(options: FocusOptions): void {
     },
     { signal },
   );
+}
+
+/** Tab and a screen reader then go on from the scene that a key has led to. */
+export function focusScene(page: HTMLElement, shown: Shown): void {
+  const scene =
+    shown === "questions"
+      ? page.querySelector<HTMLElement>("#all-topics")
+      : findAll<HTMLElement>(page, "section.scene").find((one) => isSceneOf(one, shown));
+  scene?.focus({ preventScroll: true });
 }
 
 function holdAgainstFocusScroll(place: number): void {

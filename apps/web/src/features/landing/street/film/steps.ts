@@ -1,3 +1,4 @@
+import type { Shown } from "./bar.ts";
 import { find } from "./film-error.ts";
 import { jumpTo, type Glide } from "./glide.ts";
 import { createPushes, type Way } from "./pushes.ts";
@@ -7,10 +8,11 @@ export interface StepsOptions {
   readonly page: HTMLElement;
   readonly signal: AbortSignal;
   readonly glide: Glide;
-  getMap(): SceneMap;
+  getMap(): Pick<SceneMap, "gap" | "scenes">;
+  onKey(to: Shown): void;
 }
 
-export function listenToSteps({ page, signal, glide, getMap }: StepsOptions): void {
+export function listenToSteps({ page, signal, glide, getMap, onKey }: StepsOptions): void {
   const film = find<HTMLElement>(page, "#street-film");
   const pushes = createPushes();
   let isSpent = false;
@@ -18,15 +20,18 @@ export function listenToSteps({ page, signal, glide, getMap }: StepsOptions): vo
   function isInQuestions(way: Way): boolean {
     const end = film.offsetHeight;
     const place = glide.goal ?? window.scrollY;
-    return way > 0 ? place > end - 1 && glide.goal !== end : place > end + 1;
+    if (way < 0) return place > end + 1;
+    return place > end - 1 && end - window.scrollY < almostThere;
   }
 
-  function step(way: Way): void {
+  function step(way: Way): Shown {
     const { gap, scenes } = getMap();
     const at = (glide.goal ?? window.scrollY) / gap;
     const last = scenes.length - 1;
     const next = way > 0 ? Math.floor(at + 0.01) + 1 : Math.min(last, Math.ceil(at - 0.01) - 1);
-    glide.to(next > last ? film.offsetHeight : Math.max(0, next) * gap);
+    const to = next > last ? undefined : scenes[Math.max(0, next)];
+    glide.to(to === undefined ? film.offsetHeight : Math.max(0, next) * gap);
+    return to?.name ?? "questions";
   }
 
   function scrollUpToFilm(event: WheelEvent, delta: number): void {
@@ -47,8 +52,10 @@ export function listenToSteps({ page, signal, glide, getMap }: StepsOptions): vo
       const way = pushes.read(delta, timeStamp);
       if (isInQuestions(delta > 0 ? 1 : -1)) {
         if (delta < 0) return scrollUpToFilm(event, delta);
-        if (way !== undefined) isSpent = false;
-        if (isSpent && cancelable) event.preventDefault();
+        if (way !== undefined || pushes.isWheelTurning) isSpent = false;
+        if (!cancelable || !(isSpent || glide.goal !== undefined)) return;
+        event.preventDefault();
+        if (!isSpent) glide.stopAt(film.offsetHeight + delta);
         return;
       }
       if (!cancelable) return;
@@ -71,13 +78,14 @@ export function listenToSteps({ page, signal, glide, getMap }: StepsOptions): vo
       const way = key === " " && shiftKey ? -1 : wayOfKey.get(key);
       if (way === undefined || isInQuestions(way)) return;
       event.preventDefault();
-      step(way);
+      onKey(step(way));
     },
     { signal },
   );
 }
 
 const oneNotch = 50;
+const almostThere = 24;
 
 const pixelsOf: readonly number[] = [1, 16, 400];
 

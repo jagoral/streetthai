@@ -11,6 +11,7 @@ export function sunAt({ room, times, shots }: Scenery, time: number): Pose | und
   if (time <= load - 0.05 || dusk >= 1) return undefined;
   const radius = (isPhone ? 0.06 : 0.036) * width;
   const noon = ((56 + (isLow ? 60 : 90)) * unit) / height;
+  const isShort = !isPhone && height < 540;
   const high = (88 * unit + radius) / height;
   const points: readonly WayPoint[] = isPhone
     ? [
@@ -25,7 +26,8 @@ export function sunAt({ room, times, shots }: Scenery, time: number): Pose | und
         { at: load - 0.05, x: 1.06, y: high * 0.8 },
         { at: ride[0], x: 0.9, y: high },
         { at: ride[1], x: 0.908, y: high },
-        { at: driver[1], x: 0.908, y: high },
+        { at: driver[0], x: isShort ? 0.985 : 0.908, y: isShort ? 0.2 : high },
+        { at: driver[1], x: isShort ? 0.985 : 0.908, y: isShort ? 0.2 : high },
         { at: far[0], x: 0.6, y: 0.33 },
       ];
   const setting = isPhone ? { from: 0.3, to: 0.17 } : { from: 0.6, to: 0.5 };
