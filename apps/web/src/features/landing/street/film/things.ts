@@ -67,8 +67,6 @@ export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
   const wide = { x: -6400, y: -300, width: 14400, height: 6300 };
   const atHouse = { x: -200, y: -300, width: 520, height: 460 };
   const { path } = shots;
-  const onVehicle: PlaceAt = (time) =>
-    time < 2.28 || time >= isAway ? undefined : vehiclePose(scenery, time, shots.seatAt(time));
   const riding = (place: number) => vehiclePose(scenery, ride[0], path.seatAt(place));
   const lower = road.rows[1];
   const farDrop = lower === undefined ? 0 : road.groundAt(lower.end + 900) + lower.down - road.base;
@@ -78,7 +76,6 @@ export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
     const sinks = travelled(passed(time, ride[1] + 0.05, driver[0] - 0.06));
     return { ...pose, y: pose.y + sinks * farDrop * pose.scale };
   };
-  const cup: PlaceAt = (time) => (time >= isAway ? undefined : cupPose(scenery, time));
   const atCart: PlaceAt = (time) => (time > ride[0] - 0.05 ? undefined : onStreet(time));
   const rightOfCart: PlaceAt = (time) => {
     const pose = atCart(time);
@@ -93,10 +90,17 @@ export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
     const turn = -7 * Math.sin(Math.PI * passed(time, driver[1] + 0.1, far[0]));
     return within(seenBy(hill, room), { x, y, turn, scale: size });
   };
-  const cupUphill = (time: number): Pose | undefined => {
+  const vehicle: PlaceAt = (time) => {
+    if (time < 2.28) return undefined;
+    return time < isAway ? vehiclePose(scenery, time, shots.seatAt(time)) : uphill(time);
+  };
+  const cup: PlaceAt = (time) => {
+    if (time < isAway) return cupPose(scenery, time);
     const pose = uphill(time);
     return pose && cupInVehicle(pose);
   };
+  const isOnRoad = (time: number) => (time < isAway ? 1 : 0);
+  const isUphill = (time: number) => (time > driver[1] + 0.01 ? 1 : 0);
   const cupBox = { x: 20, y: -180, width: 160, height: 380 };
   const changesShape = [app[1] + 0.12, app[1] + 0.34] as const;
   const appWay = {
@@ -157,9 +161,14 @@ export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
       name: "uphill-vehicle",
       markup: `<g transform="translate(-38 -145)">${parts.vehicle}</g>`,
       box: { x: -40, y: -140, width: 170, height: 145 },
-      placeAt: uphill,
+      placeAt: shown(vehicle, isUphill),
     },
-    { name: "uphill-cup", markup: cupArt(glassRims.wide), box: cupBox, placeAt: cupUphill },
+    {
+      name: "uphill-cup",
+      markup: cupArt(glassRims.wide),
+      box: cupBox,
+      placeAt: shown(cup, isUphill),
+    },
     {
       name: "house",
       home: homeOf("near"),
@@ -260,17 +269,17 @@ export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
       home: homeOf("driver"),
       markup: `<g transform="translate(-38 -145)">${parts.vehicle}</g>`,
       box: vehicleBox,
-      placeAt: onVehicle,
+      placeAt: shown(vehicle, isOnRoad),
       actAt: riding,
     },
     ...wheels.map((wheel) => ({
       name: `wheel-${wheel.name}`,
       markup: parts.spokes,
       box: { x: -9, y: -9, width: 18, height: 18 },
-      placeAt: (time: number) => {
-        const pose = onVehicle(time);
+      placeAt: shown((time) => {
+        const pose = vehicle(time);
         return pose && wheelIn(pose, wheel, shots.seatAt(time).rolled);
-      },
+      }, isOnRoad),
       actAt: (place: number) => wheelIn(riding(place), wheel, path.seatAt(place).rolled),
     })),
     {
@@ -304,7 +313,11 @@ export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
       markup: cupArt(glassRims.wide),
       box: cupBox,
       placeAt: shown(cup, (time) =>
-        isPhone ? passed(time, app[1] + 0.02, changesShape[0]) : time > stall[0] ? 1 : 0,
+        isPhone
+          ? passed(time, app[1] + 0.02, changesShape[0]) * isOnRoad(time)
+          : time > stall[0] - 0.05 && time < isAway
+            ? 1
+            : 0,
       ),
     },
     {
