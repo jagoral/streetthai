@@ -1,7 +1,7 @@
 import type { StreetContent } from "../street-content.ts";
 import { createBend } from "./bend.ts";
 import { createFaces } from "./faces.ts";
-import { find, findAll } from "./film-error.ts";
+import { copiesOf, find, findAll } from "./film-error.ts";
 import type { WindowSeen } from "./film-window.ts";
 import {
   placeButtonsOnApp,
@@ -13,9 +13,12 @@ import {
 import type { WordPlace } from "./ice.ts";
 import { createLamps, lastLamp, type Lamps } from "./lamps.ts";
 import { clamp } from "./numbers.ts";
+import { setTransform } from "./placing.ts";
 import { drawParts } from "./pictures/world-picture.ts";
-import { cutPlates, type Plate, type Thing } from "./plates.ts";
+import { cutPlates, type ActSpan, type Plate, type Thing } from "./plates.ts";
 import { createRideAct, type RideAct } from "./ride-act.ts";
+import type { RidePath } from "./ride-path.ts";
+import { tripsAlong } from "./ride-way.ts";
 import { mapScenes, type SceneMap } from "./scene-map.ts";
 import { layScenery } from "./scenery.ts";
 import { drawSky } from "./sky.ts";
@@ -63,7 +66,7 @@ export function buildFilmSet(options: FilmSetOptions): FilmSet {
 
   const parts = drawParts({ room, road, street });
   const things = thingsOf({ scenery, map, parts });
-  const act = actOf(map);
+  const act = actOf(map, shots.path);
   const cut = (thing: Thing) =>
     cutPlates(thing, { samples: map.samples, view, act, pixelRatio: window.devicePixelRatio });
   const [behind, inFront] = [things.behind.flatMap(cut), things.inFront.flatMap(cut)];
@@ -101,10 +104,9 @@ export function buildFilmSet(options: FilmSetOptions): FilmSet {
     things: [...things.behind, ...things.inFront],
     plates,
     act,
-    shots,
-    road,
-    isStill,
+    trips: tripsAlong(shots.path, road.strokes),
   });
+  const pins = copiesOf(stage, "pin");
   const bend = createBend({ page, street, wardrobe, light });
   const timers = new Set<ReturnType<typeof setTimeout>>();
   signal.addEventListener("abort", () => {
@@ -139,16 +141,21 @@ export function buildFilmSet(options: FilmSetOptions): FilmSet {
       tea.draw();
       faces.draw();
       lamps.draw();
+      for (const pin of pins) setTransform(pin, `translate(0 ${springs.pin.at.toFixed(2)})`);
+      if (isStill) ride.settle();
+      ride.draw();
     },
     run(seconds) {
       const steps = Math.max(1, Math.ceil(seconds / 0.004));
       const step = seconds / steps;
+      const isRiding = ride.run(seconds);
+      if (ride.hasArrived) springs.pin.speed = -150;
       let isMoving = false;
       for (let count = 0; count < steps; count++) {
         const moves = Object.values(springs).map((one) => swing(one, step));
         isMoving = [tea.run(step), lamps.run(step), ...moves].includes(true);
       }
-      return isMoving;
+      return isMoving || isRiding;
     },
     bend(at, hasPulled) {
       if (at < farAt - 0.6 || at > farAt + 1.6) return;
@@ -167,10 +174,8 @@ export function buildFilmSet(options: FilmSetOptions): FilmSet {
   };
 }
 
-function actOf({ scenes }: SceneMap) {
-  const scene = scenes.findIndex(({ name }) => name === "ride");
-  const { comes = 0, leaves = 0 } = scenes[scene] ?? {};
-  return { scene, comes, leaves };
+function actOf({ scenes }: SceneMap, { first, last }: RidePath): ActSpan {
+  return { scene: scenes.findIndex(({ name }) => name === "ride"), first, last };
 }
 
 function findCups(stage: HTMLElement): readonly [SVGElement, ...SVGElement[]] {

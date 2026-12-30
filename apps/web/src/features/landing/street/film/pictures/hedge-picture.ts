@@ -2,15 +2,10 @@ import { box, dot, oval, shape } from "../drawing.ts";
 
 export const hedgeRepeatWidth = 640;
 
-export const hedgeRepeats = 5;
+export const hedgeRepeats = 4;
 
-export interface Hedge {
-  readonly speed: number;
-  readonly markup: string;
-}
-
-export function drawHedges(): readonly Hedge[] {
-  return rows.map(({ speed, ...row }) => ({ speed, markup: drawRow(row) }));
+export function drawHedge(): string {
+  return rows.map(drawRow).join("");
 }
 
 type Bush = readonly [x: number, up: number, size: number];
@@ -75,7 +70,6 @@ const leafPlaces = [
 
 const rows = [
   {
-    speed: 1.2,
     base: 74,
     body: "#bdd4b6",
     shade: "#b1caa9",
@@ -94,7 +88,6 @@ const rows = [
     ],
   },
   {
-    speed: 1.55,
     base: 108,
     body: "#a6c49f",
     shade: "#99ba91",

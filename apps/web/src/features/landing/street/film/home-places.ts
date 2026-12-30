@@ -63,8 +63,8 @@ export function placeWordsOnStreet(studio: Studio): void {
   const ride = seenAt(room, restingCamera(studio, "ride", "street"));
   const button = find<HTMLElement>(page, "#street-road");
   wardrobe.style(button, "left", `${ride.left(road.start).toFixed(1)}px`);
-  const wordsTop = ride.top(road.base - 1.1 * road.size - liftOfFirstWords(road.words));
-  wardrobe.style(button, "top", `${wordsTop.toFixed(1)}px`);
+  const overWords = ride.top(road.base - 1.02 * road.size) - 66 * room.unit;
+  wardrobe.style(button, "top", `${overWords.toFixed(1)}px`);
 }
 
 export function hangMoonBesideTitle(studio: Studio): void {
@@ -110,10 +110,6 @@ export function hideStarsBehindWords(studio: Studio): void {
       isBehindEnd(atEnd.left(x), atEnd.top(y)) || isBehindTitle(atLights.left(x), atLights.top(y));
     fade(star, isHidden ? 0 : 1);
   }
-}
-
-function liftOfFirstWords(words: Studio["road"]["words"]): number {
-  return Math.max(0, ...words.slice(0, 2).flatMap(({ parts }) => parts.map(({ lift }) => lift)));
 }
 
 const middleOfMoon = 8;

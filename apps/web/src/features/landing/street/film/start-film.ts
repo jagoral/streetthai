@@ -83,10 +83,7 @@ function runFilm(
     getActs: () => needed(acts, "its actors"),
     onChange(said) {
       markSaid(page, wardrobe, said);
-      if (said?.act === "road" && scene === "ride") set().ride.goBack();
-    },
-    onSound: ({ act, shown }) => {
-      if (act === "road" && scene === "ride") set().ride.drive(shown.times);
+      if (said?.act === "road") set().ride.wait();
     },
     onMove: loop.wake,
   });
@@ -149,9 +146,8 @@ function runFilm(
       signal: whileBuilt,
       onMove(at) {
         set().bend(at, hasPulled);
-        const past = at - map.placeOf("ride") / map.gap;
-        if (past > nearRest) set().ride.finish();
-        if (past < -nearRest) set().ride.goBack();
+        set().ride.pass(at - map.placeOf("ride") / map.gap);
+        loop.wake();
       },
       onPass(shown) {
         showBar(page, wardrobe, shown);
@@ -281,7 +277,6 @@ function runFilm(
   };
 }
 
-const nearRest = 0.02;
 const barsMove = 250;
 
 function together(lines: readonly DrawnLine[]): DrawnLine {

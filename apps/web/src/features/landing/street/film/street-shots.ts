@@ -1,37 +1,52 @@
 import { aim, closer, type Aim, type Camera, type Shot } from "./camera.ts";
 import type { FilmWindow } from "./film-window.ts";
-import { middleOf } from "./numbers.ts";
-import { wordPlaces, type Road } from "./road.ts";
-import { smoothPath } from "./smooth-path.ts";
+import { pathToPin, type RidePath } from "./ride-path.ts";
+import { phoneEdge, phoneRoadZoom, type Road } from "./road.ts";
 import { cart, glassFoot, glassOnCounterX, glassSea } from "./street-places.ts";
-import type { FilmTimes, StreetShot } from "./times.ts";
+import type { StreetShot } from "./times.ts";
+import { vehicleSize } from "./vehicle.ts";
 
 export type StreetShots = Readonly<Record<StreetShot, Shot>>;
 
-export function streetShots(room: FilmWindow, times: FilmTimes, road: Road): StreetShots {
+export function rideShot(room: FilmWindow, road: Road): Camera {
+  const { width, height, unit, isPhone, isLow, barHeight } = room;
+  if (!isPhone) {
+    const zoom = (width - 160 * unit) / (pathToPin(road).pin.x + 105 - road.start);
+    return aim(room, { x: road.start, y: 0, left: 80 * unit, top: height * 0.715, zoom });
+  }
+  const underEnglish = barHeight + ((isLow ? 122 : 164) + 48 + 14) * unit;
+  const zoom = phoneRoadZoom(room);
+  return aim(room, {
+    x: road.start,
+    y: road.base,
+    left: phoneEdge * unit,
+    top: underEnglish + 1.05 * road.size * zoom,
+    zoom,
+  });
+}
+
+export function streetShots(room: FilmWindow, ride: Camera, path: RidePath): StreetShots {
   const { width, height, unit, isPhone, isLow, seaTop, glassZoom, barHeight } = room;
   const at = (view: Aim) => aim(room, view);
   const seaHeight = cart.top - (glassFoot - glassSea);
-  const last = road.groundAt(road.stopAfterPin);
-  const horizon = isLow ? (width / height > 0.62 ? 0.68 : 0.73) : 0.7;
-  const rideZoom = isPhone
-    ? Math.min(width / (5.2 * road.size), (height * horizon - (isLow ? 304 : 352) * unit) / 1090)
-    : (width - 160 * unit) / (road.pin + 105 - road.start);
+  const stop = path.seatAt(path.last);
+  const nearer = stop.size / vehicleSize;
   const stallZoom = isPhone
     ? Math.min(
         (width * 0.955) / 980,
         (height * (isLow ? 0.87 : 0.805) - (isLow ? 226 : 176) * unit) / 1092,
       )
     : Math.min(0.655 * unit, (width * 0.47) / 980, (height * 0.955 - barHeight / 2 - 29) / 1102);
-  const driverZoom = isPhone
+  const seen = isPhone
     ? Math.min(
         width / 620,
         isLow ? (height * 0.965 - 384 * unit) / 575 : (height * 0.93 - 300 * unit) / 531,
       )
     : Math.min(1.38 * unit, (height * 0.905 - 82 * unit) / 530);
+  const driverZoom = seen / nearer;
   const driver = isPhone
-    ? { x: road.stopAfterPin + 185, left: width * 0.5, top: height * (isLow ? 0.965 : 0.93) }
-    : { x: road.stopAfterPin + 470, left: width * 0.442, top: height * 0.905 };
+    ? { x: stop.x + 185 * nearer, left: width * 0.5, top: height * (isLow ? 0.965 : 0.93) }
+    : { x: stop.x + 470, left: width * 0.442, top: height * 0.905 };
   const besideApp = 0.475 - (405.5 * unit) / width;
   const app = isPhone
     ? at({
@@ -55,7 +70,7 @@ export function streetShots(room: FilmWindow, times: FilmTimes, road: Road): Str
     top: height * (isPhone ? 0.945 : 0.955),
     zoom: stallZoom,
   });
-  const atDriver = at({ ...driver, y: last, zoom: driverZoom });
+  const atDriver = at({ ...driver, y: stop.y, zoom: driverZoom });
   return {
     glass: at({
       x: glassOnCounterX,
@@ -79,9 +94,7 @@ export function streetShots(room: FilmWindow, times: FilmTimes, road: Road): Str
     seat: isPhone
       ? at({ x: 1260, y: 0, left: width / 2, top: height * 0.8, zoom: width / 900 })
       : at({ x: 1240, y: 0, left: width * 0.56, top: height * 0.84, zoom: 0.92 * unit }),
-    ride: isPhone
-      ? alongWords({ room, times, road, zoom: rideZoom, horizon })
-      : at({ x: road.start, y: 0, left: 80 * unit, top: height * 0.7, zoom: rideZoom }),
+    ride,
     driver: atDriver,
     "driver-closer": closer(room, atDriver, {
       by: isLow ? 1.02 : 1.035,
@@ -90,43 +103,9 @@ export function streetShots(room: FilmWindow, times: FilmTimes, road: Road): Str
     }),
     "under-the-road": at({
       ...driver,
-      y: last,
+      y: stop.y,
       top: height * (isPhone ? 1.4 : 1.5),
       zoom: driverZoom,
     }),
   };
-}
-
-interface Along {
-  readonly room: FilmWindow;
-  readonly times: FilmTimes;
-  readonly road: Road;
-  readonly zoom: number;
-  readonly horizon: number;
-}
-
-function alongWords({ room, times, road, zoom, horizon }: Along): (time: number) => Camera {
-  const { ride } = times.moments;
-  const word = wordPlaces(road.words);
-  const half = room.width / 2 / zoom;
-  const second = middleOf(word(1).start, word(1).end);
-  const third = middleOf(word(2).start, word(2).end);
-  const middle = smoothPath([
-    [ride[0] - 0.3, road.start - 640 + half],
-    [3.78, road.start - 600 + half],
-    [4.08, second - 50],
-    [4.46, second + 30],
-    [4.78, third - 60],
-    [4.92, third + 20],
-    [5.34, road.pin + 160 - half],
-    [ride[1], road.pin + 190 - half],
-  ]);
-  return (time) =>
-    aim(room, {
-      x: middle(time),
-      y: 0,
-      left: room.width / 2,
-      top: room.height * horizon,
-      zoom,
-    });
 }

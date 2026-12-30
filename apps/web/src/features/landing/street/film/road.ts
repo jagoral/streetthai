@@ -1,9 +1,9 @@
 import type { Syllable } from "@streetthai/content";
 import { soundWidth } from "@streetthai/ui";
+import type { FilmWindow } from "./film-window.ts";
 import { clamp, mix } from "./numbers.ts";
 import { drawStroke, type DrawnStroke } from "./tone-stroke.ts";
-
-export const vehicleSize = 4.2;
+import { roofOf, seatOnGround, vehicleLength, vehicleSize } from "./vehicle.ts";
 
 export interface Road {
   readonly words: readonly RoadWord[];
@@ -14,9 +14,6 @@ export interface Road {
   readonly base: number;
   readonly start: number;
   readonly end: number;
-  readonly pin: number;
-  readonly stopAtPin: number;
-  readonly stopAfterPin: number;
   readonly edge: string;
   groundAt(x: number): number;
 }
@@ -34,43 +31,63 @@ export interface RoadPart {
   readonly tone: Syllable["tone"];
   readonly x: number;
   readonly width: number;
-  readonly lift: number;
 }
 
 export const roadStart = 2050;
 export const groundFrom = -6000;
 export const groundTo = 18000;
 
-export function layRoad(syllables: readonly Syllable[], isPhone: boolean): Road {
-  const size = isPhone ? 460 : 620;
-  const steepness = isPhone ? 2 : 2.05;
+const phoneVehicle = 62;
+export const phoneEdge = 22;
+const steepnessOfHills = 2.05;
+
+export function phoneRoadZoom({ unit }: Pick<FilmWindow, "unit">): number {
+  return (phoneVehicle * unit) / (vehicleLength * vehicleSize);
+}
+
+export function layRoad(syllables: readonly Syllable[], room: RoadRoom): Road {
+  const size = room.isPhone ? sizeAcrossPhone(syllables, room) : 620;
   const half = 0.145 * size;
-  const base = -(0.525 * steepness + 0.462) * size;
-  const laid = layWords(syllables, { size, steepness, isPhone });
+  const laid = layWords(syllables, {
+    size,
+    steepness: steepnessOfHills,
+    isPhone: room.isPhone,
+  });
   const ground = smoothGround(pointsOf(laid), half);
   const groundAt = (x: number) => heightAt(ground, x);
-  const pin = laid.end + (isPhone ? 690 : 640);
   return {
-    words: laid.words.map((word) => withLifts(word, { base, size, groundAt })),
+    words: laid.words,
     strokes: laid.strokes,
     size,
-    steepness,
+    steepness: steepnessOfHills,
     half,
-    base,
+    base: baseOver(laid, size, groundAt),
     start: roadStart,
     end: laid.end,
-    pin,
-    stopAtPin: pin - 500,
-    stopAfterPin: pin + 215,
     edge: edgeOf(ground),
     groundAt,
   };
 }
 
-export function wordPlaces(
-  words: readonly RoadWord[],
-): (index: number) => Pick<RoadWord, "start" | "end"> {
-  return (index) => words[index] ?? words.at(-1) ?? { start: 0, end: 0 };
+export type RoadRoom = Pick<FilmWindow, "width" | "unit" | "isPhone">;
+
+function sizeAcrossPhone(syllables: readonly Syllable[], room: RoadRoom): number {
+  const { end } = layWords(syllables, { size: 1, steepness: 1, isPhone: true });
+  return (room.width - 2 * phoneEdge * room.unit) / phoneRoadZoom(room) / (end - roadStart);
+}
+
+const airUnderWords = 10;
+
+function baseOver(
+  { words, end }: LaidWords,
+  size: number,
+  groundAt: (x: number) => number,
+): number {
+  let roof = Number.POSITIVE_INFINITY;
+  for (let x = roadStart; x <= end; x += 20)
+    roof = Math.min(roof, roofOf(seatOnGround(groundAt, x)));
+  const hangs = words.some(({ parts }) => parts.some(({ sound }) => /[gjpy]/.test(sound)));
+  return roof - airUnderWords * vehicleSize - (hangs ? 0.235 : 0.03) * size;
 }
 
 interface WordRoom {
@@ -79,12 +96,8 @@ interface WordRoom {
   readonly isPhone: boolean;
 }
 
-interface LaidWord extends Omit<RoadWord, "parts"> {
-  readonly parts: readonly Omit<RoadPart, "lift">[];
-}
-
 interface LaidWords {
-  readonly words: readonly LaidWord[];
+  readonly words: readonly RoadWord[];
   readonly strokes: readonly DrawnStroke[];
   readonly end: number;
 }
@@ -93,15 +106,15 @@ function layWords(
   syllables: readonly Syllable[],
   { size, steepness, isPhone }: WordRoom,
 ): LaidWords {
-  const gaps = isPhone ? [1.5, 1.75, 1.85] : [0.62, 0.95, 1];
-  const words: LaidWord[] = [];
+  const gaps = isPhone ? [0.46, 0.46, 0.16] : [0.62, 0.95, 1];
+  const words: RoadWord[] = [];
   const strokes: DrawnStroke[] = [];
   let x = roadStart;
   let isOpen = false;
   for (const { soundSpelling: sound, tone, joinsNext } of syllables) {
     const width = soundWidth(sound) * size;
     // SHORTCUT: only a falling tone is longer than its word; measure the slope when another tone gets too steep
-    const long = tone === "falling" ? width * (isPhone ? 2 : 1.9) : width;
+    const long = tone === "falling" ? width * (isPhone ? 1.6 : 1.9) : width;
     const start = x + (long - width) / 2;
     const stroke = drawStroke(tone, {
       x,
@@ -174,21 +187,4 @@ function edgeOf(ground: readonly number[]): string {
     .map((height, index) => `${groundFrom + index * step} ${height.toFixed(1)}`)
     .filter((_, index) => index % 2 === 0)
     .join("L");
-}
-
-interface LiftRoom {
-  readonly base: number;
-  readonly size: number;
-  readonly groundAt: (x: number) => number;
-}
-
-function withLifts(word: LaidWord, { base, size, groundAt }: LiftRoom): RoadWord {
-  const parts = word.parts.map((part) => {
-    let top = Number.POSITIVE_INFINITY;
-    for (let x = part.x - 60; x <= part.x + part.width + 60; x += 20)
-      top = Math.min(top, groundAt(x));
-    const hangs = (/[gjpy]/.test(part.sound) ? 0.235 : 0.03) * size;
-    return { ...part, lift: Math.max(0, base + hangs - (top - 125 * vehicleSize - 15)) };
-  });
-  return { ...word, parts };
 }

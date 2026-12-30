@@ -58,6 +58,11 @@ html[data-snaps]:not([data-glides]) {
     will-change: transform, opacity;
   }
 
+  .acts {
+    transform-origin: 0 0;
+    will-change: transform;
+  }
+
   .plate svg {
     position: absolute;
     display: block;
@@ -784,30 +789,6 @@ html[data-snaps]:not([data-glides]) {
     #street-road {
       left: var(--gut);
       top: calc(var(--bar) + 164 * var(--u));
-      --f: calc(28 * var(--u));
-      --stroke-high: 1.15em;
-    }
-
-    #street-road .only-heard {
-      position: static !important;
-      display: block;
-      width: max-content;
-      height: auto;
-      clip-path: none;
-      overflow: visible;
-      margin-top: calc(9 * var(--u));
-    }
-
-    #street-road .tone-line {
-      column-gap: 0.42em;
-    }
-
-    #street-road .tone-sound {
-      transition: color 160ms linear;
-    }
-
-    #street-road .tone-line.is-riding .tone-word:not(.is-lit) .tone-sound {
-      color: #5b708c;
     }
 
     #street-driver .contents:has(> .row-break) ~ .contents > .word-cell .tone-sound {
@@ -1076,6 +1057,14 @@ html[data-snaps]:not([data-glides]) {
 
   .street-world .riding .stroke-fill {
     opacity: 1;
+  }
+
+  [data-id="street-words"] .word-up {
+    transition: opacity 160ms linear;
+  }
+
+  [data-id="street-words"].riding .word-up:not(.is-said) {
+    opacity: 0.3;
   }
 
   .street-world .dball {

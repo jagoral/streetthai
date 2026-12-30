@@ -3,13 +3,25 @@ import { createContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { describe, expect, test } from "vitest";
 import { isNightAt } from "../src/features/landing/street/film/bar.ts";
+import { seenAt } from "../src/features/landing/street/film/camera.ts";
 import { windowSeen, type WindowSeen } from "../src/features/landing/street/film/film-window.ts";
 import { contrastLuminance, type Colour } from "../src/features/landing/street/film/light.ts";
 import { createPushes, type Way } from "../src/features/landing/street/film/pushes.ts";
-import { vehicleSize } from "../src/features/landing/street/film/road.ts";
+import {
+  createRideWay,
+  tripsAlong,
+  type RideWay,
+} from "../src/features/landing/street/film/ride-way.ts";
+import { timesOf } from "../src/features/landing/street/film/said-lines.ts";
 import { mapScenes } from "../src/features/landing/street/film/scene-map.ts";
 import { layScenery } from "../src/features/landing/street/film/scenery.ts";
 import { poseAt } from "../src/features/landing/street/film/tracks.ts";
+import {
+  backBumper,
+  frontBumper,
+  roofOf,
+  type Seat,
+} from "../src/features/landing/street/film/vehicle.ts";
 import { loadStreet } from "../src/features/landing/street/street-content.ts";
 
 const street = await loadStreet(createContentCatalog("internal", committedLibrary));
@@ -19,9 +31,16 @@ const windows = [
   { name: "a desktop", width: 1440, height: 900 },
   { name: "a phone", width: 390, height: 844 },
   { name: "a low phone", width: 390, height: 664 },
+  { name: "a small phone", width: 360, height: 640 },
+  { name: "a large phone", width: 430, height: 830 },
+  { name: "a tablet", width: 820, height: 1180 },
+  { name: "a phone held sideways", width: 844, height: 390 },
+  { name: "a small laptop", width: 1280, height: 720 },
+  { name: "a big screen", width: 2560, height: 1300 },
 ];
 
 const wanted = 4.5;
+const frame = 1 / 60;
 
 describe.each(windows)("The film in the window of $name", ({ width, height }) => {
   const { times, shots, road, room, light } = layScenery({ width, height }, street);
@@ -55,31 +74,120 @@ describe.each(windows)("The film in the window of $name", ({ width, height }) =>
     }
   });
 
-  test("has a road without a step under the tuk-tuk, which never goes back", () => {
-    const front = 90 * vehicleSize;
-    const seatAt = (time: number) => {
-      const x = shots.vehicleAt(time);
-      const y = road.groundAt(x);
-      return { x, y, slope: Math.atan2(road.groundAt(x + front) - y, front) };
-    };
-    let before = seatAt(2.42);
-    for (const time of range(2.42, times.moments.far[0], 0.002)) {
-      const { x, y, slope } = seatAt(time);
-      const driven = x - before.x;
-      expect(driven).toBeGreaterThanOrEqual(-0.001);
-      expect(apart(y, before.y)).toBeLessThanOrEqual(3 * driven + 0.01);
-      expect(apart(slope, before.slope)).toBeLessThanOrEqual(0.01 * driven + 0.001);
-      before = { x, y, slope };
+  test("has a way for the tuk-tuk without a step, except where nobody sees it", () => {
+    const { path } = shots;
+    const camera = shots.streetAt(times.moments.ride[0]);
+    const seen = seenAt(room, camera);
+    const isSeen = ({ x, size }: Seat) =>
+      seen.left(x + frontBumper * size) > 0 && seen.left(x - backBumper * size) < width;
+    const seats = range(path.first, path.last, 1).map((place) => path.seatAt(place));
+    const steps = seats
+      .slice(1)
+      .map((seat, index) => ({ seat, before: seats[index] ?? seat }))
+      .filter(({ seat, before }) => isSeen(seat) || isSeen(before));
+    expect(steps.length).toBeGreaterThan(0);
+    for (const { seat, before } of steps) {
+      expect(apart(seat.x, before.x)).toBeLessThan(1.01);
+      expect(apart(seat.y, before.y)).toBeLessThan(7);
+      expect(apart(seat.turn, before.turn)).toBeLessThan(0.6);
+      expect(seat.size).toBe(before.size);
     }
+    expect(seats.slice(-1).some(isSeen)).toBe(true);
   });
 
-  test("shows the whole tuk-tuk where the ride begins and where it ends", () => {
-    for (const at of times.moments.ride) {
-      const { x, zoom } = shots.streetAt(at);
-      const left = (shots.vehicleAt(at) - x) * zoom + room.width / 2;
-      expect(left).toBeGreaterThan(0);
-      expect(left + 110 * vehicleSize * zoom).toBeLessThan(room.width);
+  test("shows the whole tuk-tuk where the ride begins and where it ends, and the pin beside it", () => {
+    const { path } = shots;
+    const camera = shots.streetAt(times.moments.ride[0]);
+    const seen = seenAt(room, camera);
+    for (const { x, size } of [path.first, path.last].map((place) => path.seatAt(place))) {
+      expect(seen.left(x - backBumper * size)).toBeGreaterThan(0);
+      expect(seen.left(x + frontBumper * size)).toBeLessThan(width);
     }
+    const front = path.seatAt(path.last);
+    const pin = seen.left(path.pin.x);
+    expect(pin - 15 * path.pin.size * camera.zoom).toBeGreaterThan(
+      seen.left(front.x + frontBumper * front.size) - 4,
+    );
+    expect(pin + 15 * path.pin.size * camera.zoom).toBeLessThan(width);
+  });
+
+  test("keeps the tuk-tuk under the words and every word inside the window", () => {
+    const { path } = shots;
+    const seen = seenAt(room, shots.streetAt(times.moments.ride[0]));
+    const roof = Math.min(
+      ...range(path.first, path.last, 20).map((place) => roofOf(path.seatAt(place))),
+    );
+    const lowest = road.words.flatMap(({ parts }) =>
+      parts.map(({ sound }) => road.base + (/[gjpy]/.test(sound) ? 0.22 : 0) * road.size),
+    );
+    expect(roof).toBeGreaterThan(Math.max(...lowest));
+    expect(seen.left(road.words[0]?.start ?? 0)).toBeGreaterThan(8);
+    expect(seen.left(road.words.at(-1)?.end ?? 0)).toBeLessThan(width - 8);
+  });
+
+  test("moves the tuk-tuk without a jump, whenever somebody leaves, comes back or taps", () => {
+    const { path } = shots;
+    const trips = tripsAlong(path, road.strokes);
+    const { said } = street.lines.stop;
+    const voice = timesOf(said);
+    const most = 0.18 * (path.last - path.first);
+    const acts: readonly ((way: RideWay, since: number) => void)[] = [
+      (way, since) => way.pass(Math.min(1, since / 0.35)),
+      (way, since) => way.pass(-Math.min(1, since / 0.35)),
+      (way, since) => way.pass(Math.max(0, 0.3 - Math.abs(since - 0.3))),
+      (way, since) => since < frame && way.wait(),
+      (way, since) => since < frame && way.rest(),
+    ];
+    for (const act of acts)
+      for (const at of range(0, 3, 0.1)) {
+        const way = createRideWay(path, trips);
+        let before = way.place;
+        for (const now of range(0, 4.5, frame)) {
+          if (now <= voice.length && now < at) way.hear(Math.floor(now / 0.05) * 0.05, voice);
+          if (now >= at) act(way, now - at);
+          way.run(frame);
+          expect(apart(way.place, before)).toBeLessThan(most);
+          expect(way.place).toBeGreaterThanOrEqual(path.first - 1);
+          expect(way.place).toBeLessThanOrEqual(path.last + 1);
+          before = way.place;
+        }
+      }
+  });
+
+  test("has the tuk-tuk at its goal, level, before the next scene fills the window", () => {
+    const { path } = shots;
+    const trips = tripsAlong(path, road.strokes);
+    const voice = timesOf(street.lines.stop.said);
+    for (const now of range(0.05, 1.8, 0.1)) {
+      const way = createRideWay(path, trips);
+      way.hear(now, voice);
+      way.run(frame);
+      way.pass(0.05);
+      way.run(frame);
+      way.pass(0.5);
+      way.run(frame);
+      expect(way.place).toBe(path.last);
+    }
+    expect(path.seatAt(path.last).turn).toBeCloseTo(0, 1);
+  });
+
+  test("brings the tuk-tuk to the pin with the voice, and keeps it there", () => {
+    const { path } = shots;
+    const way = createRideWay(path, tripsAlong(path, road.strokes));
+    const voice = timesOf(street.lines.stop.said);
+    const places: number[] = [];
+    for (const now of range(0, 5, frame)) {
+      if (now <= voice.length) way.hear(now, voice);
+      else way.rest();
+      way.run(frame);
+      places.push(way.place);
+    }
+    expect(places).toEqual(places.toSorted((one, other) => one - other));
+    expect(places.at(-1)).toBe(path.last);
+    way.pass(0.3);
+    way.pass(0);
+    way.run(1);
+    expect(way.place).toBe(path.last);
   });
 });
 

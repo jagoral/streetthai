@@ -1,4 +1,4 @@
-import { find, findAll } from "./film-error.ts";
+import { copiesOf, findAll } from "./film-error.ts";
 import type { DrawnLine } from "./drawn-line.ts";
 import type { Faces } from "./faces.ts";
 import { passed } from "./numbers.ts";
@@ -24,13 +24,13 @@ export interface ActsOptions {
   readonly tea: Tea;
   readonly app: DrawnLine;
   readonly road: DrawnLine;
-  readonly ride: Pick<RideAct, "follow" | "rest">;
+  readonly ride: Pick<RideAct, "hear" | "rest">;
   isEnd(): boolean;
 }
 
 export function createActs(options: ActsOptions): Acts {
   const { page, wardrobe, faces, tea, app, road, ride, isEnd } = options;
-  const small = createSmallRoad(page, wardrobe);
+  const words = createWordsOnRoad(page);
   const [yours, theirs] = ["1", "2"].map((place) => createEchoes(page, wardrobe, place));
   return {
     glass: { at: (now, { times }) => tea.follow(now, times), rest: () => tea.rest() },
@@ -38,11 +38,12 @@ export function createActs(options: ActsOptions): Acts {
     road: {
       at(now, { times }) {
         road.pose(now, times);
-        small.light(now, times);
-        ride.follow(now);
+        words.follow(now, times);
+        ride.hear(now, times);
       },
       rest() {
         road.rest();
+        words.rest();
         ride.rest();
       },
     },
@@ -86,19 +87,31 @@ export function actOf(line: HTMLElement, { id }: ShownLine): ActName | undefined
   return speakers[id];
 }
 
-interface SmallRoad {
-  light(now: number, times: VoiceTimes): void;
+interface WordsOnRoad {
+  follow(now: number, times: VoiceTimes): void;
+  rest(): void;
 }
 
-function createSmallRoad(page: HTMLElement, wardrobe: Wardrobe): SmallRoad {
-  const words = findAll<HTMLElement>(page, "#street-road .tone-word").map((word) => ({
-    word,
-    first: Number(find<HTMLElement>(word, ".tone-sound").dataset["at"]),
-  }));
+function createWordsOnRoad(page: HTMLElement): WordsOnRoad {
+  const lines = copiesOf(page, "words").map((group) => {
+    let first = 0;
+    const words = findAll(group, ".word-up").map((word) => {
+      const at = first;
+      first += findAll(word, "text").length;
+      return { word, at };
+    });
+    return { group, words };
+  });
   return {
-    light(now, { starts }) {
-      for (const { word, first } of words)
-        wardrobe.toggle(word, "is-lit", now >= (starts[first] ?? 0));
+    follow(now, { starts }) {
+      for (const { group, words } of lines) {
+        group.classList.add("riding");
+        for (const { word, at } of words)
+          word.classList.toggle("is-said", now >= (starts[at] ?? 0) - 0.05);
+      }
+    },
+    rest() {
+      for (const { group } of lines) group.classList.remove("riding");
     },
   };
 }

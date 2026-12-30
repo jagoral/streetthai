@@ -21,7 +21,7 @@ export interface WindowSize {
 export function layScenery({ width, height }: WindowSize, { lines }: StreetContent): Scenery {
   const room = filmWindow(width, height);
   const times = filmTimes(room.isPhone);
-  const road = layRoad(lines.stop.said.syllables, room.isPhone);
+  const road = layRoad(lines.stop.said.syllables, room);
   return {
     room,
     times,

@@ -10,9 +10,11 @@ import type { FilmWindow } from "../film-window.ts";
 import { groundFrom, type Road, type RoadWord } from "../road.ts";
 import { strokesMarkup } from "../tone-stroke.ts";
 import { drawApp } from "./app-picture.ts";
-import { drawHedges, type Hedge } from "./hedge-picture.ts";
+import { drawHedge } from "./hedge-picture.ts";
 import { drawHighWall, drawHouse, drawPin } from "./house-picture.ts";
 import { drawSign, drawStall, type StallParts } from "./stall-picture.ts";
+
+export const groundColour = "#cbdcc4";
 
 export interface WorldOptions {
   readonly room: FilmWindow;
@@ -35,7 +37,7 @@ export interface WorldParts {
   readonly vehicle: string;
   readonly spokes: string;
   readonly cart: StallParts;
-  readonly hedges: readonly Hedge[];
+  readonly hedge: string;
   readonly phone: string;
 }
 
@@ -46,18 +48,18 @@ export function drawParts({ room: { isPhone }, road, street }: WorldOptions): Wo
     ...nightParts(drawNight(isPhone, sign)),
     highWall: drawHighWall(),
     words: drawWords(road),
-    ground: `<path d="M${road.edge}V9000H${groundFrom}Z" fill="#cbdcc4"/>`,
+    ground: `<path d="M${road.edge}V9000H${groundFrom}Z" fill="${groundColour}"/>`,
     roadLine: drawRoadLine(road),
     meanings: (size, air) => {
       const lowest = 0.475 * road.steepness * road.size;
       const under = road.half + air + 0.8 * size;
       return named(
         "road-means",
-        drawMeanings(road, lines.stop.said, ({ low }) => (isPhone ? low : lowest) + under),
+        drawMeanings(road, lines.stop.said, lowest + under, isPhone ? 0.75 * size : undefined),
         `text-anchor="middle" font-family="var(--font-interface)" fill="var(--foreground)" font-size="${size.toFixed(1)}"`,
       );
     },
-    pin: `<g transform="translate(${road.pin} ${(road.groundAt(road.pin) + 14).toFixed(1)}) scale(6.2) translate(-104 9)">${drawPin()}</g>`,
+    pin: `<g transform="translate(-104 9)">${drawPin()}</g>`,
     vehicle: insideOf(driver).replaceAll(spokes, ""),
     spokes: `${
       insideOf(driver)
@@ -65,7 +67,7 @@ export function drawParts({ room: { isPhone }, road, street }: WorldOptions): Wo
         ?.replace(/ id="[^"]+"/, "") ?? ""
     }${dot(0, 0, 3.6, "#dbe2ef")}${dot(0, 0, 1.44, "#8197b8")}`,
     cart: drawStall({ isPhone, sign }),
-    hedges: isPhone ? drawHedges() : [],
+    hedge: isPhone ? drawHedge() : "",
     phone: drawApp(lines),
   };
 }
@@ -145,17 +147,19 @@ function drawRoadLine({ strokes, size }: Road): string {
 }
 
 function drawMeanings(
-  { words }: Road,
+  { words, end }: Road,
   { wordMeanings, voice }: StreetContent["lines"]["stop"]["said"],
-  topOf: (word: RoadWord) => number,
+  top: number,
+  edge?: number,
 ): string {
   return words
     .map((word, index) => {
-      const middle = middleOf(word);
+      const isAtEdge = edge !== undefined && index === words.length - 1;
+      const middle = isAtEdge ? (end + edge).toFixed(1) : middleOf(word);
       const meaning = wordMeanings[index];
       const isPoliteWord = meaning === undefined;
       const who = `<tspan x="${middle}" dy="1.25em" fill="var(--muted-foreground)">${forWhom[voice]}</tspan>`;
-      return `<text x="${middle}" y="${topOf(word).toFixed(1)}">${escaped(meaning ?? streetWords.politeWord)}${isPoliteWord ? who : ""}</text>`;
+      return `<text x="${middle}"${isAtEdge ? ' text-anchor="end"' : ""} y="${top.toFixed(1)}">${escaped(meaning ?? streetWords.politeWord)}${isPoliteWord ? who : ""}</text>`;
     })
     .join("");
 }

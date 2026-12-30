@@ -1,5 +1,6 @@
 import type { Box } from "./drawing.ts";
 import type { Sample } from "./scene-map.ts";
+import { rideInside, within } from "./travelling.ts";
 import { withoutRepeats, type Pose, type Track, type TrackFrame } from "./tracks.ts";
 
 export interface Thing {
@@ -7,7 +8,7 @@ export interface Thing {
   readonly markup: string;
   readonly box: Box;
   readonly home?: number;
-  readonly hasAct?: boolean;
+  actAt?(place: number): Pose;
   readonly isFine?: boolean;
   placeAt(time: number): Pose | undefined;
 }
@@ -16,6 +17,7 @@ export interface Plate extends Track {
   readonly thing: string;
   readonly holder: HTMLElement;
   readonly turner: HTMLElement;
+  readonly sharpness: number;
   readonly from: number;
   readonly to: number;
 }
@@ -29,8 +31,8 @@ export interface CutOptions {
 
 export interface ActSpan {
   readonly scene: number;
-  readonly comes: number;
-  readonly leaves: number;
+  readonly first: number;
+  readonly last: number;
 }
 
 export interface ViewSize {
@@ -41,20 +43,25 @@ export interface ViewSize {
 export function cutPlates(thing: Thing, options: CutOptions): readonly Plate[] {
   const { samples, view, act, pixelRatio } = options;
   const detail = thing.isFine === true ? 1 : Math.min(1, enoughPixels / pixelRatio);
-  const moved = thing.hasAct === true ? movedBy(thing, act, act.leaves) : standing;
-  const seen = samples.map((sample): Seen => {
-    const place = thing.placeAt(sample.time) ?? nowhere;
-    const pose = sample.at > act.scene ? takenBack(place, moved) : place;
-    const isActing = thing.hasAct === true && sample.at === act.scene;
-    const places = isActing ? placesInAct(thing, act) : [place];
-    const parts = places.flatMap((one) => partInView(thing.box, one, view) ?? []);
-    return { sample, pose, part: parts.length > 0 ? unionOf(parts) : undefined };
+  const acting = thing.actAt?.bind(thing);
+  const back = acting && rideInside(acting(act.last), acting(act.first));
+  const places = placesOf(thing, samples);
+  const seen = samples.map((sample, index): Seen => {
+    const place = places[index] ?? nowhere;
+    const isPast = sample.at > act.scene && back !== undefined;
+    const pose = isPast ? { ...within(place, back), opacity: place.opacity } : place;
+    const isActing = acting !== undefined && sample.at === act.scene;
+    const shown = isActing ? placesInAct(acting, act) : [place];
+    const parts = shown.flatMap((one) => partInView(thing.box, one, view) ?? []);
+    const largest = Math.max(...shown.map(({ scale }) => scale));
+    return { sample, pose, largest, part: parts.length > 0 ? unionOf(parts) : undefined };
   });
   const runs = runsOf(seen);
   const home = runs.findIndex((run) => run.some(({ sample }) => sample.at === thing.home));
   return runs.map((run, index) => {
     const isLast = index === runs.length - 1;
-    const follows = runs[index + 1]?.[0]?.sample.at === run.at(-1)?.sample.at;
+    const [first, last] = [run[0], run.at(-1)];
+    const follows = runs[index + 1]?.[0]?.sample.at === last?.sample.at;
     return drawPlate({
       thing,
       run,
@@ -62,25 +69,16 @@ export function cutPlates(thing: Thing, options: CutOptions): readonly Plate[] {
       detail,
       isHome: index === home,
       hasNext: !isLast && follows,
+      before: first && seen[seen.indexOf(first) - 1],
+      after: last && seen[seen.indexOf(last) + 1],
     });
   });
-}
-
-export interface Moved {
-  readonly x: number;
-  readonly y: number;
-  readonly turn: number;
-}
-
-export function movedBy(thing: Thing, { comes }: ActSpan, time: number): Moved {
-  const [from, to] = [thing.placeAt(comes), thing.placeAt(time)];
-  if (from === undefined || to === undefined) return standing;
-  return { x: to.x - from.x, y: to.y - from.y, turn: to.turn - from.turn };
 }
 
 interface Seen {
   readonly sample: Sample;
   readonly pose: Pose;
+  readonly largest: number;
   readonly part: Part | undefined;
 }
 
@@ -95,17 +93,17 @@ const largestZoomInOnePlate = 2.4;
 const largestPlate = 3;
 const enoughPixels = 2;
 
-function placesInAct(thing: Thing, { comes, leaves }: ActSpan): readonly Pose[] {
-  return Array.from(
-    { length: 25 },
-    (_, step) => thing.placeAt(comes + ((leaves - comes) * step) / 24) ?? nowhere,
-  );
+function placesOf(thing: Thing, samples: readonly Sample[]): readonly (Pose | undefined)[] {
+  const known = samples.map(({ time }) => thing.placeAt(time));
+  return known.map((place, index) => {
+    if (place !== undefined) return place;
+    const beside = known[index - 1] ?? known[index + 1];
+    return beside && { ...beside, opacity: 0 };
+  });
 }
 
-const standing: Moved = { x: 0, y: 0, turn: 0 };
-
-function takenBack(pose: Pose, { x, y, turn }: Moved): Pose {
-  return { ...pose, x: pose.x - x, y: pose.y - y, turn: pose.turn - turn };
+function placesInAct(actAt: (place: number) => Pose, { first, last }: ActSpan): readonly Pose[] {
+  return Array.from({ length: 41 }, (_, step) => actAt(first + ((last - first) * step) / 40));
 }
 
 const nowhere: Pose = { x: 0, y: 0, turn: 0, scale: 1, opacity: 0 };
@@ -126,13 +124,13 @@ function runsOf(seen: readonly Seen[]): readonly (readonly Seen[])[] {
       close();
       continue;
     }
-    const { scale } = one.pose;
+    const scale = one.largest;
     if (Math.max(most, scale) / Math.min(least, scale) > largestZoomInOnePlate && run.length > 1) {
       const last = run.at(-1);
       close();
       if (last !== undefined) {
         run = [last];
-        [least, most] = [last.pose.scale, last.pose.scale];
+        [least, most] = [last.largest, last.largest];
       }
     }
     run.push(one);
@@ -149,12 +147,16 @@ interface PlateOptions {
   readonly detail: number;
   readonly isHome: boolean;
   readonly hasNext: boolean;
+  readonly before: Seen | undefined;
+  readonly after: Seen | undefined;
 }
 
-function drawPlate({ thing, run, view, detail, isHome, hasNext }: PlateOptions): Plate {
+function drawPlate(options: PlateOptions): Plate {
+  const { thing, run, view, detail, isHome, hasNext, before, after } = options;
   const crop = unionOf(run.flatMap(({ part }) => (part === undefined ? [] : [part])));
   const sharpness = detail * sharpnessOf(run, crop, view);
   const [holder, element, turner] = [newBox("act"), newBox("plate"), newBox("act")];
+  if (thing.actAt !== undefined) turner.classList.add("acts");
   holder.dataset["thing"] = thing.name;
   holder.append(element);
   element.append(turner);
@@ -166,17 +168,18 @@ function drawPlate({ thing, run, view, detail, isHome, hasNext }: PlateOptions):
   turner.innerHTML = `<svg viewBox="${seen.join(" ")}" style="${sidesOf(box)}" aria-hidden="true">${markup}</svg>`;
   const first = run[0]?.sample.at ?? 0;
   const last = run.at(-1)?.sample.at ?? first;
-  const frames = run.map(({ sample: { at }, pose }): TrackFrame => ({
-    ...pose,
-    at,
-    scale: pose.scale / sharpness,
-  }));
+  const drawn = (frame: TrackFrame) => ({ ...frame, scale: frame.scale / sharpness });
+  const frames = run.map(({ sample: { at }, pose }) => drawn({ ...pose, at }));
+  const [start, end] = [run[0], run.at(-1)];
+  const early = start && before && drawn(onTheWay(start, before));
+  const late = end && after && drawn(onTheWay(end, after));
   return {
     thing: thing.name,
     holder,
     element,
     turner,
-    frames: withoutRepeats(closed(frames, hasNext)),
+    sharpness,
+    frames: withoutRepeats(closed({ frames, hasNext, early, late })),
     from: first,
     to: last,
   };
@@ -198,19 +201,41 @@ const blink = 0.004;
 
 let plateCount = 0;
 
-function closed(frames: readonly TrackFrame[], hasNext: boolean): readonly TrackFrame[] {
+interface RunFrames {
+  readonly frames: readonly TrackFrame[];
+  readonly hasNext: boolean;
+  readonly early: TrackFrame | undefined;
+  readonly late: TrackFrame | undefined;
+}
+
+function closed({ frames, hasNext, early, late }: RunFrames): readonly TrackFrame[] {
   const [first, last] = [frames[0], frames.at(-1)];
   if (first === undefined || last === undefined) return frames;
-  const before = first.at > 0 ? [{ ...first, at: first.at - blink, opacity: 0 }] : [];
-  const after = hasNext || last.opacity > 0 ? [{ ...last, at: last.at + blink, opacity: 0 }] : [];
+  const before = first.at > 0 ? [{ ...(early ?? first), at: first.at - blink, opacity: 0 }] : [];
+  const after =
+    hasNext || last.opacity > 0 ? [{ ...(late ?? last), at: last.at + blink, opacity: 0 }] : [];
   return [...before, ...frames, ...after];
 }
 
+function onTheWay(from: Seen, to: Seen): TrackFrame {
+  const apart = to.sample.at - from.sample.at;
+  const share = blink / Math.abs(apart);
+  const part = (start: number, end: number) => start + (end - start) * share;
+  return {
+    at: from.sample.at + Math.sign(apart) * blink,
+    x: part(from.pose.x, to.pose.x),
+    y: part(from.pose.y, to.pose.y),
+    turn: part(from.pose.turn, to.pose.turn),
+    scale: part(from.pose.scale, to.pose.scale),
+    opacity: from.pose.opacity,
+  };
+}
+
 function sharpnessOf(run: readonly Seen[], crop: Part, view: ViewSize): number {
-  const scales = run.map(({ pose }) => pose.scale);
+  const scales = run.map(({ largest }) => largest);
   const atRest = run
     .filter(({ sample: { at }, part }) => Number.isInteger(at) && part !== undefined)
-    .map(({ pose }) => pose.scale);
+    .map(({ largest }) => largest);
   const wanted = Math.max(...(atRest.length > 0 ? atRest : scales));
   const area = (crop.right - crop.left) * (crop.bottom - crop.top);
   const most = Math.sqrt((largestPlate * view.width * view.height) / area);

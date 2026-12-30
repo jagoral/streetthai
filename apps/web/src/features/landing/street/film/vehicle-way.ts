@@ -1,9 +1,11 @@
 import { seenAt, standing, worldAt, type Camera, type Shot } from "./camera.ts";
 import type { FilmWindow } from "./film-window.ts";
 import { mix, passed, soft } from "./numbers.ts";
-import { vehicleSize, wordPlaces, type Road } from "./road.ts";
+import type { RidePath } from "./ride-path.ts";
+import type { Road } from "./road.ts";
 import { smoothPath } from "./smooth-path.ts";
 import type { FilmTimes } from "./times.ts";
+import { seatOnGround, type Seat } from "./vehicle.ts";
 
 export interface Uphill {
   readonly isOn: boolean;
@@ -12,69 +14,47 @@ export interface Uphill {
   readonly size: number;
 }
 
-export function wayAlongRoad(
-  { isPhone }: FilmWindow,
-  { moments: { load, ride, driver } }: FilmTimes,
-  { words, start, stopAtPin, stopAfterPin }: Road,
-): (time: number) => number {
-  const word = wordPlaces(words);
-  const arrival = [
+export function seatsOnTheWay(
+  { moments: { load, ride } }: FilmTimes,
+  road: Road,
+  path: RidePath,
+): (time: number) => Seat {
+  const stop = path.seatAt(path.last);
+  const arrives = smoothPath([
     [2.42, -1300],
     [2.94, 1102],
     [load + 0.04, 1102],
-  ] as const;
-  const drive = smoothPath(
-    isPhone
-      ? [
-          ...arrival,
-          [ride[0], start - 470],
-          [3.62, start - 440],
-          [3.9, word(0).end - 200],
-          [4.12, word(1).start + 40],
-          [4.48, word(1).end - 330],
-          [4.78, word(2).start - 40],
-          [4.94, word(2).end - 260],
-          [5.4, stopAtPin],
-          [ride[1] + 0.03, stopAtPin],
-          [driver[0] - 0.04, stopAfterPin],
-        ]
-      : [
-          ...arrival,
-          [load + 0.3, 1560],
-          [ride[0], start + 130],
-          [mix(...ride, 0.72), mix(start, stopAfterPin, 0.8)],
-          [ride[1] - 0.22, stopAtPin],
-          [ride[1] + 0.02, stopAtPin],
-          [driver[0] - 0.04, stopAfterPin],
-        ],
-  );
-  const away = isPhone ? 1100 : 2100;
-  return (time) => drive(time) + passed(time, driver[1] + 0.05, driver[1] + 0.43) ** 1.6 * away;
+    [ride[0], path.first],
+  ]);
+  return (time) => {
+    if (time <= ride[0]) return seatOnGround(road.groundAt, arrives(time));
+    if (time < ride[1] - 0.02)
+      return path.seatAt(mix(path.first, path.last, passed(time, ride[0], ride[1] - 0.02)));
+    return stop;
+  };
 }
 
 export interface UphillPlan {
   readonly room: FilmWindow;
   readonly times: FilmTimes;
-  readonly road: Road;
-  readonly vehicleAt: (time: number) => number;
+  readonly seatAt: (time: number) => Seat;
   readonly closest: Shot;
 }
 
 export function wayUphill({
   room,
   times,
-  road,
-  vehicleAt,
+  seatAt,
   closest,
 }: UphillPlan): (time: number, hill: Camera) => Uphill {
   const { driver, far } = times.moments;
   const { isPhone, unit } = room;
   const leaves = driver[1] + 0.05;
   const camera = standing(closest, leaves);
-  const place = vehicleAt(leaves);
+  const place = seatAt(leaves);
   const seen = seenAt(room, camera);
-  const from = { left: seen.left(place), top: seen.top(road.groundAt(place)) };
-  const largest = camera.zoom * vehicleSize;
+  const from = { left: seen.left(place.x), top: seen.top(place.y) };
+  const largest = camera.zoom * place.size;
   return (time, hill) => {
     const share = passed(time, leaves, far[1] - 0.02);
     const way = mix(share, soft(share), 0.75);

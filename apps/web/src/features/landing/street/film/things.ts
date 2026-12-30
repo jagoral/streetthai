@@ -2,15 +2,16 @@ import { glassRims, teaSurface } from "../tea-glass.ts";
 import { appPlaceAt } from "./app-places.ts";
 import type { Camera } from "./camera.ts";
 import { landing, passed, soft, travelled } from "./numbers.ts";
-import { hedgeRepeatWidth, hedgeRepeats } from "./pictures/hedge-picture.ts";
-import { drawCup, type WorldParts } from "./pictures/world-picture.ts";
+import { hedgeRepeats, hedgeRepeatWidth } from "./pictures/hedge-picture.ts";
+import { drawCup, groundColour, type WorldParts } from "./pictures/world-picture.ts";
 import type { Thing, ViewSize } from "./plates.ts";
 import type { SceneMap } from "./scene-map.ts";
 import type { Scenery } from "./scenery.ts";
 import { sunAt } from "./sun.ts";
 import type { StopName } from "./times.ts";
 import type { Pose } from "./tracks.ts";
-import { cupPose, vehiclePose, within } from "./travelling.ts";
+import { cupInVehicle, cupPose, vehiclePose, within } from "./travelling.ts";
+import { vehicleBox } from "./vehicle.ts";
 
 export interface ThingsOptions {
   readonly scenery: Scenery;
@@ -25,7 +26,7 @@ export interface Things {
 
 export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
   const { room, times, shots, road } = scenery;
-  const { unit, isPhone, height, isLow } = room;
+  const { unit, isPhone } = room;
   const { app, stall, load, ride, driver, far, near, door, lights, last } = times.moments;
   const homeOf = (name: StopName) => map.scenes.findIndex((scene) => scene.name === name);
   const onStreet: PlaceAt = (time) =>
@@ -36,11 +37,11 @@ export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
     (placeAt: PlaceAt, opacityAt: (time: number) => number): PlaceAt =>
     (time) => {
       const pose = placeAt(time);
-      const opacity = opacityAt(time);
-      return pose === undefined || opacity <= 0 ? undefined : { ...pose, opacity };
+      return pose && { ...pose, opacity: opacityAt(time) };
     };
   const isTalked = (time: number) =>
     passed(time, load + 0.1, load + 0.35) * (1 - passed(time, ride[1], ride[1] + 0.12));
+  const isWritten = (time: number) => isTalked(time) * passed(time, ride[0] - 0.1, ride[0] - 0.01);
   const isDay = (time: number) => (time < door[0] ? 1 : 0);
   const isDusk = (time: number) => (time < door[0] ? passed(time, far[1] + 0.1, near[0]) : 0);
   const isAway = driver[1] + 0.05;
@@ -57,8 +58,18 @@ export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
   };
   const wide = { x: -6400, y: -300, width: 14400, height: 6300 };
   const atHouse = { x: -200, y: -300, width: 520, height: 460 };
+  const { path } = shots;
   const onVehicle: PlaceAt = (time) =>
-    time < 2.28 || time >= isAway ? undefined : vehiclePose(scenery, time);
+    time < 2.28 || time >= isAway ? undefined : vehiclePose(scenery, time, shots.seatAt(time));
+  const riding = (place: number) => vehiclePose(scenery, ride[0], path.seatAt(place));
+  const ground = path.nearGround;
+  const farDrop = ground === undefined ? 0 : ground - road.base;
+  const onFarRoad: PlaceAt = (time) => {
+    const pose = onStreet(time);
+    if (pose === undefined) return undefined;
+    const sinks = travelled(passed(time, ride[1] + 0.02, driver[0] - 0.08));
+    return { ...pose, y: pose.y + sinks * farDrop * pose.scale };
+  };
   const cup: PlaceAt = (time) => (time >= isAway ? undefined : cupPose(scenery, time));
   const atCart: PlaceAt = (time) => (time > ride[0] - 0.05 ? undefined : onStreet(time));
   const rightOfCart: PlaceAt = (time) => {
@@ -168,50 +179,78 @@ export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
       isFine: true,
       markup: parts.words,
       home: homeOf("ride"),
-      hasAct: true,
       box: {
         x: road.start - 100,
         y: road.base - 1.3 * road.size,
         width: road.end - road.start + 300,
         height: 1.8 * road.size,
       },
-      placeAt: shown(onStreet, isTalked),
+      placeAt: shown(onFarRoad, isWritten),
     },
     {
       name: "ground",
       markup: parts.ground,
-      hasAct: true,
       box: { x: -6000, y: -2000, width: 24000, height: 9000 },
-      placeAt: onStreet,
+      placeAt: onFarRoad,
     },
     {
       name: "road",
       home: homeOf("ride"),
-      hasAct: true,
-      markup: `${parts.roadLine}${isPhone ? parts.meanings(16 * pixel, 12 * pixel) : parts.meanings(18 * pixel, 10 * pixel)}${parts.pin}`,
-      box: { x: road.start - 300, y: -1500, width: road.pin - road.start + 700, height: 2600 },
-      placeAt: shown(onStreet, isTalked),
+      markup: `${parts.roadLine}${parts.meanings((isPhone ? 13 : 18) * pixel, (isPhone ? 17 : 10) * pixel)}`,
+      box: { x: road.start - 300, y: -1500, width: road.end - road.start + 900, height: 2600 },
+      placeAt: shown(onFarRoad, isTalked),
+    },
+    ...(ground === undefined
+      ? []
+      : [
+          {
+            name: "hedge",
+            markup: parts.hedge,
+            box: { x: -80, y: -8, width: hedgeRepeats * hedgeRepeatWidth + 160, height: 128 },
+            placeAt: (time: number) => {
+              const pose = time < load ? undefined : onStreet(time);
+              const sinks = travelled(passed(time, ride[1] + 0.02, driver[0] - 0.1));
+              if (pose === undefined || sinks === 1) return undefined;
+              const top = pose.y + ground * pose.scale - 64 * (1 - 1.2 * sinks) * unit;
+              return { x: -hedgeRepeatWidth * unit, y: top, turn: 0, scale: unit, opacity: 1 };
+            },
+          } satisfies Thing,
+          {
+            name: "near-ground",
+            markup: `<path d="M-6000 ${ground}H18000V${ground + 9000}H-6000Z" fill="${groundColour}"/>`,
+            box: { x: -6000, y: ground, width: 24000, height: 9000 },
+            placeAt: (time: number) => (time < load ? undefined : onStreet(time)),
+          } satisfies Thing,
+        ]),
+    {
+      name: "pin",
+      home: homeOf("ride"),
+      markup: `<g id="street-pin">${parts.pin}</g>`,
+      box: { x: -18, y: -74, width: 36, height: 82 },
+      placeAt: shown((time) => {
+        const pose = onStreet(time);
+        return (
+          pose && within(pose, { x: path.pin.x, y: path.pin.y, turn: 0, scale: path.pin.size })
+        );
+      }, isTalked),
     },
     {
       name: "vehicle",
       home: homeOf("driver"),
-      hasAct: true,
       markup: `<g transform="translate(-38 -145)">${parts.vehicle}</g>`,
-      box: { x: -40, y: -140, width: 170, height: 146 },
+      box: vehicleBox,
       placeAt: onVehicle,
+      actAt: riding,
     },
-    ...wheels.map(({ name, radius, x, y }) => ({
-      name: `wheel-${name}`,
-      hasAct: true,
+    ...wheels.map((wheel) => ({
+      name: `wheel-${wheel.name}`,
       markup: parts.spokes,
       box: { x: -9, y: -9, width: 18, height: 18 },
       placeAt: (time: number) => {
         const pose = onVehicle(time);
-        const spin = (shots.vehicleAt(time) / (radius * 4.2)) * 57.2958;
-        return pose === undefined
-          ? undefined
-          : within(pose, { x: x - 38, y: y - 145, turn: spin, scale: 1 });
+        return pose && wheelIn(pose, wheel, shots.seatAt(time).rolled);
       },
+      actAt: (place: number) => wheelIn(riding(place), wheel, path.seatAt(place).rolled),
     })),
     {
       name: "cart-post",
@@ -234,7 +273,7 @@ export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
     },
     {
       name: "later-cup",
-      hasAct: true,
+      actAt: (place) => cupInVehicle(riding(place)),
       markup: cupArt(glassRims.wide),
       box: cupBox,
       placeAt: shown(cup, (time) =>
@@ -253,22 +292,6 @@ export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
   ];
 
   const inFront: readonly Thing[] = [
-    ...parts.hedges.map(({ speed, markup }, index) => ({
-      name: `hedge-${index}`,
-      hasAct: true,
-      markup,
-      box: { x: -80, y: 0, width: hedgeRepeats * hedgeRepeatWidth + 160, height: 400 },
-      placeAt: (time: number) => {
-        const up = passed(time, stall[1] + 0.1, ride[0]);
-        const off = passed(time, ride[1] + 0.02, driver[0] - 0.1);
-        if (up <= 0 || off >= 1) return undefined;
-        const { x, zoom } = shots.streetAt(time);
-        const way = (x - road.start) * zoom * speed + hedgeRepeatWidth * unit;
-        const sinks = (1 - travelled(up)) * 170 + travelled(off) * (190 + index * 40);
-        const top = height + (sinks - (isLow ? 62 : 120)) * unit;
-        return { x: -way, y: top, turn: 0, scale: unit, opacity: 1 };
-      },
-    })),
     {
       name: "phone",
       isFine: true,
@@ -298,6 +321,16 @@ export function seenBy({ x, y, zoom }: Camera, { width, height }: ViewSize): Pos
 
 type PlaceAt = (time: number) => Pose | undefined;
 
+interface Wheel {
+  readonly radius: number;
+  readonly x: number;
+  readonly y: number;
+}
+
 function cupArt(rim: number): string {
   return drawCup({ rim, surface: teaSurface() });
+}
+
+function wheelIn(vehicle: Pose, { x, y, radius }: Wheel, rolled: number): Pose {
+  return within(vehicle, { x: x - 38, y: y - 145, turn: (rolled / radius) * 57.2958, scale: 1 });
 }

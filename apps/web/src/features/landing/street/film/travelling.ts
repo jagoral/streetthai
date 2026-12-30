@@ -1,8 +1,8 @@
 import { mix, passed, travelled } from "./numbers.ts";
-import { vehicleSize } from "./road.ts";
 import type { Scenery } from "./scenery.ts";
 import { cart, glassFoot, glassOnCounterX } from "./street-places.ts";
 import type { Pose } from "./tracks.ts";
+import { vehicleSize, type Seat } from "./vehicle.ts";
 
 export interface Inside {
   readonly x: number;
@@ -23,35 +23,45 @@ export function within(outer: Pose, inner: Inside): Pose {
   };
 }
 
-export function vehiclePose(scenery: Scenery, time: number): Pose {
-  return within(cameraPose(scenery, time), { ...seatAt(scenery, time), scale: vehicleSize });
+export function vehiclePose(scenery: Scenery, time: number, seat: Seat): Pose {
+  return within(cameraPose(scenery, time), { ...seat, scale: seat.size });
+}
+
+export function rideInside(from: Pose, to: Pose): Inside {
+  const angle = -from.turn / degree;
+  const [cos, sin] = [Math.cos(angle) / from.scale, Math.sin(angle) / from.scale];
+  const [across, down] = [to.x - from.x, to.y - from.y];
+  return {
+    x: across * cos - down * sin,
+    y: across * sin + down * cos,
+    turn: to.turn - from.turn,
+    scale: to.scale / from.scale,
+  };
 }
 
 export function cupPose(scenery: Scenery, time: number): Pose {
   const { stall, load } = scenery.times.moments;
   const way = travelled(passed(time, stall[1] + 0.06, load));
   const fall = passed(way, 0.56, 1);
-  const seat = seatAt(scenery, time);
-  const [aside, up] = [9 * vehicleSize, -58 * vehicleSize];
-  const [cos, sin] = [Math.cos(seat.turn / degree), Math.sin(seat.turn / degree)];
-  const target = { x: seat.x + aside * cos - up * sin, y: seat.y + aside * sin + up * cos };
+  const seat = scenery.shots.seatAt(time);
+  if (fall === 1) return cupInVehicle(vehiclePose(scenery, time, seat));
+  const target = within({ ...seat, scale: seat.size, opacity: 1 }, { ...cupHolder, turn: 0 });
   const x =
     fall > 0 ? mix(edge, target.x, fall) : mix(glassOnCounterX, edge, Math.min(1, way / 0.56));
   const y =
     fall > 0 ? mix(cart.top, target.y, fall * fall) - Math.sin(Math.PI * fall) * 46 : cart.top;
   const foot = within(cameraPose(scenery, time), { x, y, turn: seat.turn * fall, scale: 1 });
-  return within(foot, { x: -100, y: -glassFoot, turn: 0, scale: 1 });
+  return within(foot, footOfCup);
 }
 
+export function cupInVehicle(vehicle: Pose): Pose {
+  return within(within(vehicle, { ...cupHolder, turn: 0 }), footOfCup);
+}
+
+const cupHolder = { x: 9, y: -58, scale: 1 / vehicleSize };
+const footOfCup: Inside = { x: -100, y: -glassFoot, turn: 0, scale: 1 };
 const edge = 905;
 const degree = 57.2958;
-
-function seatAt({ shots, road }: Scenery, time: number): Omit<Inside, "scale"> {
-  const x = shots.vehicleAt(time);
-  const y = road.groundAt(x);
-  const front = 90 * vehicleSize;
-  return { x, y, turn: Math.atan2(road.groundAt(x + front) - y, front) * degree };
-}
 
 function cameraPose({ shots, room: { width, height } }: Scenery, time: number): Pose {
   const { x, y, zoom } = shots.streetAt(time);

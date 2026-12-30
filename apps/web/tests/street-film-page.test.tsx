@@ -3,9 +3,11 @@ import { page, userEvent } from "vitest/browser";
 import type { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { loadStreetFilm, type StreetFilm } from "../src/features/landing/street/street-film.ts";
 import { createFaces } from "../src/features/landing/street/film/faces.ts";
+import { cutPlates } from "../src/features/landing/street/film/plates.ts";
 import { timesOf, type ShownLine } from "../src/features/landing/street/film/said-lines.ts";
 import { createSprings, swing } from "../src/features/landing/street/film/springs.ts";
 import { createTalk } from "../src/features/landing/street/film/talk.ts";
+import { poseAt } from "../src/features/landing/street/film/tracks.ts";
 import { createWardrobe } from "../src/features/landing/street/film/wardrobe.ts";
 import { mountLanding, street, useLandingStyles } from "./landing-harness.tsx";
 import { boxOf, changeSize, type Box, type PageSize } from "./screen-checks.ts";
@@ -233,6 +235,33 @@ test("a layer that comes into the picture lies in its place before the scroll mo
   expect(own).not.toContain("");
   const moved = () => layers.map((layer) => placeOf(getComputedStyle(layer).transform));
   await expect.poll(moved).toEqual(own.map(placeOf));
+});
+
+test("a layer that comes and goes stays in its place while it fades", () => {
+  const samples = Array.from({ length: 41 }, (_, step) => ({ at: step / 10, time: step / 10 }));
+  const inPlace = { x: 300, y: 400, turn: 0, scale: 3 };
+  const plates = cutPlates(
+    {
+      name: "fading",
+      markup: "",
+      box: { x: 0, y: 0, width: 50, height: 50 },
+      placeAt: (time) =>
+        time <= 1 || time >= 3 ? undefined : { ...inPlace, opacity: Math.min(time - 1, 3 - time) },
+    },
+    {
+      samples,
+      view: { width: 1440, height: 900 },
+      act: { scene: 2, first: 0, last: 1 },
+      pixelRatio: 1,
+    },
+  );
+  expect(plates).toHaveLength(1);
+  for (const { frames, sharpness } of plates)
+    for (const step of Array.from({ length: 401 }, (_, index) => index / 100)) {
+      const { opacity, x, y, scale } = poseAt(frames, step);
+      if (opacity === 0) continue;
+      expect([x, y, scale * sharpness], `at ${step}`).toEqual([300, 400, expect.closeTo(3)]);
+    }
 });
 
 const speakers = [

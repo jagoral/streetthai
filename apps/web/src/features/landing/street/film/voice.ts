@@ -24,12 +24,11 @@ export interface VoiceOptions {
   readonly lines: SpokenLines;
   getActs(): Acts;
   onChange(said: SaidNow | undefined): void;
-  onSound(said: SaidNow): void;
   onMove(): void;
 }
 
 export function createVoice(options: VoiceOptions): Voice {
-  const { street, audio, lines, getActs, onChange, onSound, onMove } = options;
+  const { street, audio, lines, getActs, onChange, onMove } = options;
   let current: SaidNow | undefined;
   let frame = 0;
 
@@ -55,13 +54,10 @@ export function createVoice(options: VoiceOptions): Voice {
       const said: SaidNow = { line, shown, act: actOf(line, shown) };
       current = said;
       onChange(said);
-      let hasSound = false;
       const step = () => {
         if (current !== said) return;
         const now = audio.clipTime()?.position;
         if (now !== undefined && now > 0) {
-          if (!hasSound) onSound(said);
-          hasSound = true;
           lines.pose(line, now, shown.times);
           if (said.act !== undefined) getActs()[said.act].at(now, shown);
           onMove();
