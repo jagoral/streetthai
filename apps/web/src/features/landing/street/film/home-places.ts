@@ -5,6 +5,7 @@ import type { Box } from "./drawing.ts";
 import { appTargets } from "./pictures/app-picture.ts";
 import { fade, setTransform } from "./placing.ts";
 import { cart } from "./street-places.ts";
+import { buttonOverRoad, topOfRoadWords } from "./street-shots.ts";
 import { restingCamera, type Studio } from "./studio.ts";
 
 export function placeLinesAtHome({ page, room, shots, wardrobe }: Studio): void {
@@ -63,7 +64,7 @@ export function placeWordsOnStreet(studio: Studio): void {
   const ride = seenAt(room, restingCamera(studio, "ride", "street"));
   const button = find<HTMLElement>(page, "#street-road");
   wardrobe.style(button, "left", `${ride.left(road.start).toFixed(1)}px`);
-  const overWords = ride.top(road.base - 1.02 * road.size) - 66 * room.unit;
+  const overWords = ride.top(topOfRoadWords(road)) - buttonOverRoad(room.unit);
   wardrobe.style(button, "top", `${overWords.toFixed(1)}px`);
 }
 

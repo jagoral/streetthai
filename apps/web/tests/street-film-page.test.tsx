@@ -237,6 +237,38 @@ test("a layer that comes into the picture lies in its place before the scroll mo
   await expect.poll(moved).toEqual(own.map(placeOf));
 });
 
+const rideWindows: readonly PageSize[] = [
+  [360, 640],
+  [393, 745],
+  [844, 390],
+  [1280, 720],
+  [2560, 1300],
+];
+
+test.for(rideWindows)(
+  "in a window of %i by %i the title, Play and the words of the ride stand one under the other",
+  async (size) => {
+    await page.viewport(...size);
+    const { landing } = await mountFilm();
+    await goTo("ride", landing);
+    const sides = ["#street-ride h2", "#street-road", '[data-thing="road-words"] text'].map(
+      (part) => {
+        const seen = [...landing.querySelectorAll(part)]
+          .map(boxOf)
+          .filter(({ width }) => width > 0);
+        return {
+          top: Math.min(...seen.map(({ top }) => top)),
+          bottom: Math.max(...seen.map(({ top, height }) => top + height)),
+        };
+      },
+    );
+    const [title, play, words] = sides;
+    expect(play?.top).toBeGreaterThan(title?.bottom ?? Number.NaN);
+    expect(words?.top).toBeGreaterThan((play?.bottom ?? Number.NaN) - size[1] / 50);
+    expect(words?.top).toBeLessThan(size[1] / 2);
+  },
+);
+
 test("a layer that comes and goes stays in its place while it fades", () => {
   const samples = Array.from({ length: 41 }, (_, step) => ({ at: step / 10, time: step / 10 }));
   const inPlace = { x: 300, y: 400, turn: 0, scale: 3 };
