@@ -77,19 +77,21 @@ export function createLamps(options: LampsOptions): Lamps {
     const { place, isFree } = lamp;
     first ??= lamp;
     hasChosen ||= lamp !== first;
-    wardrobe.toggle(mark, "is-out", isFree && hasChosen && !room.isPhone);
-    wardrobe.toggle(name, "is-out", false);
-    const beside =
-      mark.offsetLeft + mark.offsetWidth + Math.max(16, 14 * room.unit) + name.offsetWidth / 2;
-    const least = isFree ? name.offsetWidth / 2 + 8 : beside;
-    const [left, top] = [Math.max(place.left, least), place.top - glow * place.radius];
-    wardrobe.style(name, "left", `${left.toFixed(1)}px`);
-    wardrobe.style(name, "top", `${top.toFixed(1)}px`);
+    if (room.isPhone) return;
+    const [half, high] = [name.offsetWidth / 2, name.offsetHeight];
+    const beside = mark.offsetLeft + mark.offsetWidth + Math.max(16, 14 * room.unit) + half;
+    const [left, top] = [
+      Math.max(place.left, isFree ? half + 8 : beside),
+      place.top - glow * place.radius,
+    ];
     const isOnWords = words.some(
       (one) =>
-        left - name.offsetWidth / 2 < one.offsetLeft + one.offsetWidth + 6 &&
-        top - name.offsetHeight < one.offsetTop + one.offsetHeight + 4,
+        left - half < one.offsetLeft + one.offsetWidth + 6 &&
+        top - high < one.offsetTop + one.offsetHeight + 4,
     );
+    wardrobe.toggle(mark, "is-out", isFree && hasChosen);
+    wardrobe.style(name, "left", `${left.toFixed(1)}px`);
+    wardrobe.style(name, "top", `${top.toFixed(1)}px`);
     wardrobe.toggle(name, "is-out", (isFree && !hasChosen) || isOnWords);
   }
 

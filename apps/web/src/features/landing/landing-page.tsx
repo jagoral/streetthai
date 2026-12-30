@@ -1,5 +1,13 @@
 import type { TopicLine, Voice } from "@streetthai/content";
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type Ref,
+} from "react";
 import { flushSync } from "react-dom";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { LogoMark } from "../../components/logo-mark.tsx";
@@ -206,17 +214,20 @@ function StreetPage({
     film.current?.follow(choice);
   }, [choice, memory]);
 
-  function say(button: HTMLElement): void {
-    if (film.current !== undefined) return film.current.say(button);
-    const said =
-      button.querySelector<HTMLElement>("[data-line]") ??
-      button.parentElement?.querySelector<HTMLElement>("[data-line]");
-    const id = said?.dataset["line"];
-    const line = lineFinder(street, samples)(id);
-    if (line === undefined) return;
-    setHasTrouble(false);
-    audio.play(saidWith(line, newest.current.voice).clip.url).catch(() => setHasTrouble(true));
-  }
+  const say = useCallback(
+    (button: HTMLElement): void => {
+      if (film.current !== undefined) return film.current.say(button);
+      const said =
+        button.querySelector<HTMLElement>("[data-line]") ??
+        button.parentElement?.querySelector<HTMLElement>("[data-line]");
+      const id = said?.dataset["line"];
+      const line = lineFinder(street, samples)(id);
+      if (line === undefined) return;
+      setHasTrouble(false);
+      audio.play(saidWith(line, newest.current.voice).clip.url).catch(() => setHasTrouble(true));
+    },
+    [audio, samples, street],
+  );
 
   function chooseTopic(topicAt: number): void {
     flushSync(() => setChoice((last) => (last.topicAt === topicAt ? last : { ...last, topicAt })));

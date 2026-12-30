@@ -1,6 +1,6 @@
 import type { Voice } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { TopicPicture } from "../../topics/topic-picture.tsx";
 import { English } from "./say-button.tsx";
 import { SpokenLine } from "./spoken-line.tsx";
@@ -56,7 +56,8 @@ interface TopicRowProps extends Pick<TopicListProps, "voice" | "onSay"> {
   isNear: boolean;
 }
 
-function TopicRow({ topic, line, voice, isNear, onSay }: TopicRowProps) {
+/** Only the rows that change are drawn again, so a tap on a light above costs little. */
+const TopicRow = memo(function TopicRow({ topic, line, voice, isNear, onSay }: TopicRowProps) {
   return (
     <li className="topic-row">
       {isNear ? (
@@ -86,7 +87,7 @@ function TopicRow({ topic, line, voice, isNear, onSay }: TopicRowProps) {
       </p>
     </li>
   );
-}
+});
 
 function useIsNear(isLive: boolean) {
   const list = useRef<HTMLElement>(null);

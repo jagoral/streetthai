@@ -1,6 +1,6 @@
 import type { Syllable } from "@streetthai/content";
 import { toneStrokePath, toneStrokePoint } from "@streetthai/ui";
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import { wordsOfLine } from "../../../components/tone-syllables.tsx";
 import type { SaidLine, SpokenId } from "./street-content.ts";
 import { forWhom, streetWords } from "./street-words.ts";
@@ -13,7 +13,8 @@ export interface SpokenLineProps {
   overPolite?: ReactNode;
 }
 
-export function SpokenLine({
+/** A tap on a light draws the page again, but the lines of the list stay as they are. */
+export const SpokenLine = memo(function SpokenLine({
   id,
   said: { voice, syllables, wordMeanings },
   hasMeanings = true,
@@ -45,7 +46,7 @@ export function SpokenLine({
       <i className="voice-ball" />
     </span>
   );
-}
+});
 
 interface NumberedSyllable extends Syllable {
   readonly at: number;

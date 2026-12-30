@@ -605,7 +605,7 @@ html[data-snaps]:not([data-glides]) {
 
   .lamp-name.is-out,
   .free-mark.is-out {
-    display: none;
+    visibility: hidden;
   }
 
   .free-mark::after {
