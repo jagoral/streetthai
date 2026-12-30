@@ -107,3 +107,7 @@ export function meets(one: Box, other: Box): boolean {
     other.top < one.top + one.height
   );
 }
+
+export function strengthOf(words: Element): number {
+  return Number(getComputedStyle(words).opacity);
+}

@@ -1,4 +1,4 @@
-import type { TopicLine } from "@streetthai/content";
+import type { TopicLine, Voice } from "@streetthai/content";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from "react";
 import { flushSync } from "react-dom";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -190,6 +190,12 @@ function StreetPage({
     };
   }, [audio, isLive, loadFilm, loadTopicLines, memory, street]);
 
+  useEffect(() => {
+    if (!hasTrouble) return undefined;
+    const over = setTimeout(() => setHasTrouble(false), troubleStays);
+    return () => clearTimeout(over);
+  }, [hasTrouble]);
+
   useLayoutEffect(() => {
     newest.current = choice;
     memory.choice = choice;
@@ -205,7 +211,7 @@ function StreetPage({
     const line = lineFinder(street, samples)(id);
     if (line === undefined) return;
     setHasTrouble(false);
-    audio.play(saidWith(line, newest.current.isOther).clip.url).catch(() => setHasTrouble(true));
+    audio.play(saidWith(line, newest.current.voice).clip.url).catch(() => setHasTrouble(true));
   }
 
   function chooseTopic(topicAt: number): void {
@@ -217,9 +223,10 @@ function StreetPage({
     film.current?.sayTopic();
   }
 
-  function changeWordThenSay(button: HTMLElement): void {
-    const line = button.closest<HTMLElement>(".say")?.querySelector<HTMLElement>(".say-it");
-    flushSync(() => setChoice((last) => ({ ...last, isOther: !last.isOther })));
+  function changeWordThenSay(button: HTMLElement, voice: Voice): void {
+    const place = button.closest<HTMLElement>(".say, .scene");
+    const line = place?.querySelector<HTMLElement>(".say-it, button.say");
+    flushSync(() => setChoice((last) => ({ ...last, voice })));
     if (line !== undefined && line !== null) say(line);
   }
 
@@ -289,7 +296,7 @@ function StreetPage({
         <TopicList
           topics={street.topics}
           samples={samples}
-          isOther={choice.isOther}
+          voice={choice.voice}
           isLive={isLive}
           words={words}
           onSay={say}
@@ -411,3 +418,5 @@ function PlainPage({ account, children }: PlainPageProps) {
     </main>
   );
 }
+
+const troubleStays = 6000;

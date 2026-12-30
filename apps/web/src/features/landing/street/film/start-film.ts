@@ -1,4 +1,4 @@
-import { lineFinder, saidWith } from "../street-content.ts";
+import { lineFinder, saidWith, type SaidLine } from "../street-content.ts";
 import type { StreetFilm, StreetFilmOptions } from "../street-film.ts";
 import { createActs, type Acts } from "./acts.ts";
 import { showBar } from "./bar.ts";
@@ -12,7 +12,7 @@ import { windowSeen, type WindowSeen } from "./film-window.ts";
 import { listenToFocus } from "./focus.ts";
 import { createGlide, jumpTo } from "./glide.ts";
 import { listenToHandle } from "./handle.ts";
-import { firstLights, stopOfLight } from "./light-stops.ts";
+import { firstLights, isLightStop, stopOfLight, type LightStop } from "./light-stops.ts";
 import { rememberListPlace } from "./list-place.ts";
 import { createLoop } from "./loop.ts";
 import { drawAppLine } from "./pictures/app-picture.ts";
@@ -104,16 +104,26 @@ function runFilm(
   });
   let nextClip: ReturnType<typeof setTimeout> | undefined;
 
+  function lightStopFor(at: number): LightStop {
+    if (!set().studio.room.isPhone) return "lights";
+    return isLightStop(scene) ? scene : stopOfLight(at);
+  }
+
   function shine(at: number): void {
-    set().lamps.choose(at);
+    const stop = lightStopFor(at);
+    set().lamps.choose(at, stop);
     fitTopicLine(getStudio());
-    if (getStudio().room.isPhone) shining.set(stopOfLight(at), at);
+    if (getStudio().room.isPhone) shining.set(stop, at);
     clearTimeout(nextClip);
     nextClip = setTimeout(() => clips.load(lineOfTopic(at), choice), stayOnLight);
   }
 
+  function roadLine(): SaidLine {
+    return saidWith(street.lines.stop, choice.voice);
+  }
+
   function writeAppLine(): DrawnLine[] {
-    const drawn = drawAppLine(saidWith(street.lines.order, choice.isOther));
+    const drawn = drawAppLine(saidWith(street.lines.order, choice.voice));
     return copiesOf(page, "screen-line").map((group) => {
       group.innerHTML = drawn.markup;
       return createDrawnLine(group, drawn.strokes);
@@ -145,7 +155,10 @@ function runFilm(
     lines.forget();
     built = buildFilmSet({
       page,
-      street,
+      street: {
+        ...street,
+        lines: { ...street.lines, stop: { ...street.lines.stop, said: roadLine() } },
+      },
       seen,
       isStill,
       wardrobe,
@@ -155,7 +168,10 @@ function runFilm(
     bottom = film.offsetHeight;
     if (set().studio.room.isPhone) shining.set(stopOfLight(choice.topicAt), choice.topicAt);
     prepareActs();
-    set().lamps.choose(choice.topicAt);
+    set().lamps.choose(
+      choice.topicAt,
+      set().studio.room.isPhone ? stopOfLight(choice.topicAt) : "lights",
+    );
     comeBack?.();
     watch(whileBuilt);
     loop.wake();
@@ -172,6 +188,7 @@ function runFilm(
       onMove(at) {
         set().bend(at, hasPulled);
         set().ride.pass(at - map.placeOf("ride") / map.gap);
+        if (set().ride.isLeft && voice.said?.act === "road") voice.stop();
         loop.wake();
       },
       onPass(shown) {
@@ -217,7 +234,7 @@ function runFilm(
         if (below < 1 || !listPlace.comeBack()) jumpTo(bottom + Math.max(0, below));
         return;
       }
-      const isAtLights = here === "lights" || here === "roof" || here === "last-light";
+      const isAtLights = isLightStop(here);
       const { room, map: newMap } = set().studio;
       const light = room.isPhone ? stopOfLight(choice.topicAt) : "lights";
       jumpTo(newMap.placeOf(isAtLights ? light : here));
@@ -292,12 +309,14 @@ function runFilm(
     goTo,
     turnSound: talk.turnSound,
     follow(next) {
-      const isNewWord = next.isOther !== choice.isOther;
+      const isNewWord = next.voice !== choice.voice;
       const isNewAnswer = next.answer !== choice.answer;
       const isNewTopic = next.topicAt !== choice.topicAt;
+      const { voice: roadVoice } = roadLine();
       choice = next;
       if (isNewTopic) shine(next.topicAt);
       if (isNewTopic && voice.said?.line.closest(".topic-card")) voice.stop();
+      if (roadLine().voice !== roadVoice) return rebuild(seen);
       if (!isNewWord && !isNewAnswer) return;
       voice.stop();
       lines.forget();

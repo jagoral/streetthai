@@ -1,5 +1,6 @@
 import type { Syllable } from "@streetthai/content";
 import { soundWidth } from "@streetthai/ui";
+import type { Box } from "./drawing.ts";
 import type { FilmWindow } from "./film-window.ts";
 import { clamp, mix } from "./numbers.ts";
 import { drawStroke, type DrawnStroke } from "./tone-stroke.ts";
@@ -12,11 +13,18 @@ export interface Road {
   readonly steepness: number;
   readonly half: number;
   readonly base: number;
+  /** The line of small words under the large ones. */
+  readonly meanings: RoadMeanings;
   readonly start: number;
   readonly end: number;
   readonly edge: string;
   readonly rows: readonly RoadRow[];
   groundAt(x: number): number;
+}
+
+export interface RoadMeanings {
+  readonly size: number;
+  readonly base: number;
 }
 
 /** A part of the road, and where it is seen. On a phone the second half lies under the first one. */
@@ -47,11 +55,10 @@ export const groundFrom = -6000;
 export const groundTo = 18000;
 
 export const phoneEdge = 22;
-export const phoneMeaning = { size: 16, air: 12 } as const;
-const phoneVehicle = 78;
-const phoneWords = 37;
-const phoneRows = 474;
-const underRows = 18;
+const phoneVehicle = 72;
+const phoneWords = 39;
+const phoneRows = 458;
+const underRows = 26;
 
 export function phoneRoadZoom(room: RoadRoom): number {
   return (phoneVehicle * phoneScale(room)) / (vehicleLength * vehicleSize);
@@ -69,16 +76,17 @@ function phoneScale(room: RoadRoom): number {
 export function layRoad(syllables: readonly Syllable[], room: RoadRoom): Road {
   const { isPhone } = room;
   const size = isPhone ? (phoneWords * phoneScale(room)) / phoneRoadZoom(room) : 440;
-  const steepness = isPhone ? 1.7 : 1.9;
+  const steepness = isPhone ? 1.45 : 1.55;
   const half = 0.145 * size;
+  const small = smallWords(room) * size;
   const breaksAfter = isPhone ? wordsInFirstRow : syllables.length;
-  const rowLength = (2 * room.width) / phoneRoadZoom(room);
+  const rowLength = (1.3 * room.width) / phoneRoadZoom(room);
   const plan = { size, steepness, isPhone, breaksAfter, rowLength };
   const measured = (wider: number) => {
     const laid = layWords(syllables, { ...plan, wider });
     const ground = smoothGround(pointsOf(laid, half), half);
     const groundAt = (x: number) => heightAt(ground, x);
-    return { laid, ground, groundAt, base: baseOver(laid, size, groundAt) };
+    return { laid, ground, groundAt, base: baseOver(laid, { size, small, groundAt }) };
   };
   const narrow = measured(0);
   const spare = isPhone ? 0 : roomBesideRoad(room, narrow.laid.end - roadStart, size, narrow.base);
@@ -90,6 +98,7 @@ export function layRoad(syllables: readonly Syllable[], room: RoadRoom): Road {
     steepness,
     half,
     base,
+    meanings: { size: small, base: base + hangOf(laid) * size + 0.82 * small },
     start: roadStart,
     end: laid.end,
     edge: edgeOf(ground),
@@ -100,6 +109,19 @@ export function layRoad(syllables: readonly Syllable[], room: RoadRoom): Road {
 
 export function topOfRoadWords({ base, size }: Pick<Road, "base" | "size">): number {
   return base - 1.02 * size;
+}
+
+/** The last word of the road with its meaning, where it is seen. */
+export function politeWordOf({ words, rows, base, size, meanings }: Road): Box {
+  const [word, row] = [words.at(-1), rows.at(-1)];
+  const middle = ((word?.start ?? 0) + (word?.end ?? 0)) / 2 + (row?.aside ?? 0);
+  const top = base - 0.95 * size;
+  return {
+    x: middle - 5.5 * meanings.size,
+    y: top + (row?.down ?? 0),
+    width: 11 * meanings.size,
+    height: meanings.base + 0.6 * meanings.size - top,
+  };
 }
 
 export function buttonOverRoad(unit: number): number {
@@ -113,7 +135,7 @@ export function zoomUnderTitle(room: RoadRoom, road: Pick<Road, "base" | "size">
   return (roadTop * height - title - buttonOverRoad(unit)) / -topOfRoadWords(road);
 }
 
-export const roadTop = 0.715;
+export const roadTop = 0.79;
 export const afterRoad = 1101;
 const roomForTitle = 154;
 
@@ -131,6 +153,15 @@ interface RowSizes extends Pick<Road, "size" | "steepness" | "half" | "base"> {
   readonly room: RoadRoom;
 }
 
+/** The lowest place of the road, before it runs level to the pin. */
+export function lowestGround({
+  size,
+  steepness,
+  half,
+}: Pick<Road, "size" | "steepness" | "half">): number {
+  return 0.475 * steepness * size + half;
+}
+
 const wordsInFirstRow = 2;
 
 function rowsOf(
@@ -140,9 +171,8 @@ function rowsOf(
   if (!room.isPhone) return [{ start: roadStart, end, aside: 0, down: 0 }];
   const zoom = phoneRoadZoom(room);
   const pixel = room.unit / zoom;
-  const lowest = 0.475 * steepness * size + half;
-  const meaning = (phoneMeaning.air + phoneMeaning.size) * pixel;
-  const row = lowest + meaning + 1.02 * size - base;
+  const lowest = lowestGround({ size, steepness, half });
+  const row = lowest + 1.02 * size - base;
   const left = room.height - overPhoneRoad(room) - phoneRows * phoneScale(room);
   const spare = Math.max(0, left - underRows * room.unit) / zoom;
   const start = words[wordsInFirstRow]?.start ?? roadStart;
@@ -152,24 +182,36 @@ function rowsOf(
       start,
       end,
       aside: roadStart + 8 * pixel - start,
-      down: row + 14 * pixel + Math.min(0.4 * spare, 46 * pixel),
+      down: row + 34 * pixel + Math.min(0.5 * spare, 40 * pixel),
     },
   ];
 }
 
 const airUnderWords = 8;
 
-function baseOver(
-  { words, strokes }: LaidWords,
-  size: number,
-  groundAt: (x: number) => number,
-): number {
+function baseOver(laid: LaidWords, { size, small, groundAt }: RoomOverRoad): number {
   let roof = Number.POSITIVE_INFINITY;
-  for (const { start, width } of strokes)
+  for (const { start, width } of laid.strokes)
     for (let x = start; x <= start + width; x += 20)
       roof = Math.min(roof, roofOf(seatOnGround(groundAt, x)));
+  return roof - airUnderWords * vehicleSize - 1.1 * small - hangOf(laid) * size;
+}
+
+interface RoomOverRoad {
+  readonly size: number;
+  readonly small: number;
+  readonly groundAt: (x: number) => number;
+}
+
+function hangOf({ words }: Pick<LaidWords, "words">): number {
   const hangs = words.some(({ parts }) => parts.some(({ sound }) => /[gjpy]/.test(sound)));
-  return roof - airUnderWords * vehicleSize - (hangs ? 0.235 : 0.03) * size;
+  return hangs ? 0.25 : 0.08;
+}
+
+/** The size of a meaning as a share of the size of its word. */
+function smallWords({ isPhone, height }: RoadRoom): number {
+  if (isPhone) return 0.4;
+  return height < 540 ? 0.34 : 0.26;
 }
 
 interface WordRoom {

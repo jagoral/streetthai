@@ -16,6 +16,7 @@ import {
   scenesInPicture,
   isInPicture,
   hits,
+  strengthOf,
 } from "./street-film-harness.tsx";
 
 useStreetPage();
@@ -248,6 +249,27 @@ test("a button that left the picture gives the focus back, so that Space leads o
   expect(audio.started).toHaveLength(0);
 });
 
+test("whoever comes back up from the list finds the last scene drawn", async () => {
+  const { landing } = await mountFilm();
+  await goTo("end", landing);
+  const night = [...landing.querySelectorAll<HTMLElement>('[data-thing^="night"]')];
+  const drawn = () => night.some((holder) => !holder.hidden);
+  await expect.poll(drawn).toBe(true);
+  window.scrollBy({ top: 3 * window.innerHeight, behavior: "instant" });
+  await expect.poll(() => scenesInPicture(landing)).toEqual([]);
+  expect(drawn()).toBe(true);
+});
+
+test("a quick second tap on Play does not stop the line that just began", async () => {
+  const { landing, audio } = await mountFilm();
+  await goTo("ride", landing);
+  const play = landing.querySelector<HTMLElement>("#street-road");
+  play?.click();
+  play?.click();
+  await expect.poll(() => audio.started).toHaveLength(1);
+  expect(landing.querySelector(".sounds-now")?.id).toBe("street-road");
+});
+
 test("the Tab key brings the scene of a button into the picture", async () => {
   const { landing } = await mountFilm();
   await userEvent.keyboard("{Tab}");
@@ -280,8 +302,4 @@ function reachOf(button: Element): number {
   const high = along((step) => [x, y - step]) + 1 + along((step) => [x, y + step]);
   const wide = along((step) => [x - step, y]) + 1 + along((step) => [x + step, y]);
   return Math.min(high, wide);
-}
-
-function strengthOf(words: Element): number {
-  return Number(getComputedStyle(words).opacity);
 }

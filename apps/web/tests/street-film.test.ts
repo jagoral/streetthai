@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { createContentCatalog } from "@streetthai/content";
+import { createContentCatalog, type Voice } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { describe, expect, test } from "vitest";
 import { isNightAt } from "../src/features/landing/street/film/bar.ts";
@@ -26,7 +26,11 @@ import {
   roofOf,
   type Seat,
 } from "../src/features/landing/street/film/vehicle.ts";
-import { loadStreet } from "../src/features/landing/street/street-content.ts";
+import {
+  loadStreet,
+  saidWith,
+  type StreetContent,
+} from "../src/features/landing/street/street-content.ts";
 
 const street = await loadStreet(createContentCatalog("internal", committedLibrary));
 if (street === undefined) throw new RangeError("The library lacks a line of the first page.");
@@ -46,8 +50,14 @@ const windows = [
 const wanted = 4.5;
 const frame = 1 / 60;
 
-describe.each(windows)("The film in the window of $name", ({ width, height }) => {
-  const { times, shots, road, room, light } = layScenery({ width, height }, street);
+const manSays = ridden(street, "male");
+const rides = windows.flatMap((window) => [
+  { ...window, content: street },
+  { ...window, name: `${window.name}, said by a man`, content: manSays },
+]);
+
+describe.each(rides)("The film in the window of $name", ({ width, height, content }) => {
+  const { times, shots, road, room, light } = layScenery({ width, height }, content);
   const map = mapScenes(times, height, false);
 
   test("has its scenes in rising order, one window apart, and tells the story forwards", () => {
@@ -159,7 +169,7 @@ describe.each(windows)("The film in the window of $name", ({ width, height }) =>
   test("moves the tuk-tuk without a jump that anybody sees, whenever somebody leaves, comes back or taps", () => {
     const { path } = shots;
     const trips = tripsAlong(path, road.strokes);
-    const voice = timesOf(street.lines.stop.said);
+    const voice = timesOf(content.lines.stop.said);
     const most = 0.05 * (path.last - path.first);
     const acts: readonly ((way: RideWay, since: number) => void)[] = [
       (way, since) => way.pass(Math.min(1, since / 2)),
@@ -189,7 +199,7 @@ describe.each(windows)("The film in the window of $name", ({ width, height }) =>
   test("shows the tuk-tuk on its road or at its goal, however fast somebody leaves", () => {
     const { path } = shots;
     const trips = tripsAlong(path, road.strokes);
-    const voice = timesOf(street.lines.stop.said);
+    const voice = timesOf(content.lines.stop.said);
     for (const now of range(0.05, voice.length + path.parking, 0.1))
       for (const past of [...range(0.06, 0.3, 0.01), ...range(-0.3, -0.06, 0.01)]) {
         const way = createRideWay(path, trips);
@@ -222,7 +232,7 @@ describe.each(windows)("The film in the window of $name", ({ width, height }) =>
   test("brings the tuk-tuk to the pin with the voice, and keeps it there", () => {
     const { path } = shots;
     const way = createRideWay(path, tripsAlong(path, road.strokes));
-    const voice = timesOf(street.lines.stop.said);
+    const voice = timesOf(content.lines.stop.said);
     const places: number[] = [];
     for (const now of range(0, 5, frame)) {
       if (now <= voice.length) way.hear(now, voice);
@@ -392,4 +402,12 @@ function contrast(one: number, other: number): number {
 
 function apart(one: number, other: number): number {
   return Math.abs(one - other);
+}
+
+function ridden(content: StreetContent, voice: Voice): StreetContent {
+  const { stop } = content.lines;
+  return {
+    ...content,
+    lines: { ...content.lines, stop: { ...stop, said: saidWith(stop, voice) } },
+  };
 }

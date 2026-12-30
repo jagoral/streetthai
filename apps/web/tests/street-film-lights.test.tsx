@@ -8,6 +8,7 @@ import {
   goTo,
   scenesInPicture,
   isInPicture,
+  strengthOf,
 } from "./street-film-harness.tsx";
 
 useStreetPage();
@@ -199,16 +200,23 @@ test("on a phone each stop of the lights shows a Topic of its own", async () => 
   const { landing } = await mountFilm();
   await goTo("lights", landing);
   const shown = () => landing.querySelector(".topic-card:not(.is-out) .topic-name")?.textContent;
-  expect(shown()).toBe("First days");
+  expect(shown()).toBe("First words");
+  const title = () =>
+    [...landing.querySelectorAll("#street-lights :is(h2, .title)")]
+      .filter((one) => strengthOf(one) > 0.99)
+      .map((one) => one.textContent);
+  expect(title()).toEqual(["24 topics. Three are free."]);
   const link = () => landing.querySelector(".topic-card:not(.is-out) .to-topic")?.textContent;
   expect(link()).toBe("See all 23 free phrases");
   await userEvent.keyboard("{PageDown}");
   await expect.poll(shown).toBe("At a hotel");
+  await expect.poll(title).toEqual(["Buses, hotels and rainy days"]);
   expect(link()).toBe("See all 23 phrases");
   landing.querySelectorAll<HTMLElement>(".bulb")[9]?.click();
   await expect.poll(shown).toBe("The weather");
   await userEvent.keyboard("{PageDown}");
   await expect.poll(shown).toBe("Plans with friends");
+  await expect.poll(title).toEqual(["Friends, beach days and birthdays"]);
   await userEvent.keyboard("{PageUp}");
   await expect.poll(shown).toBe("The weather");
 });
@@ -224,10 +232,10 @@ test.for([
     await goTo("lights", landing);
     const beam = landing.querySelector<HTMLElement>("#street-beam");
     const lights = [...landing.querySelectorAll<HTMLElement>(".bulb")];
-    const stops: readonly number[] = width < 760 ? [4, 14, 20] : [4];
-    for (const at of stops) {
+    const stops = width < 760 ? [4, 7, 14, 7, 20, 16] : [4, 23];
+    for (const [index, at] of stops.entries()) {
       const light = lights[at];
-      if (at !== stops[0]) await userEvent.keyboard("{PageDown}");
+      if (width < 760 && index > 0 && index % 2 === 0) await userEvent.keyboard("{PageDown}");
       await expect.poll(() => light !== undefined && isInPicture(light)).toBe(true);
       light?.click();
       if (beam === null || light === undefined) throw new Error("The light has no beam.");
@@ -235,12 +243,16 @@ test.for([
       const { left, top, width: wide } = boxOf(beam);
       const zoom = wide / beam.offsetWidth;
       const own = boxOf(light);
-      const from = left + (((corners[0] ?? 0) + (corners[2] ?? 0)) / 2) * zoom;
+      const [first = 0, last = 0] = [corners[0], corners[12]];
+      const from = left + ((first + last) / 2) * zoom;
       expect(Math.abs(from - (own.left + own.width / 2))).toBeLessThan(2);
       expect(Math.abs(top - (own.top + own.height / 2))).toBeLessThan(2);
       const pool = landing.querySelector(".pool");
       if (pool === null) throw new Error("The lights have no pool.");
       expect(top + boxOf(beam).height).toBeGreaterThan(boxOf(pool).top + 20);
+      const [right = 0, foot = 0] = [corners[14], corners[16]];
+      const middle = left + ((right + foot) / 2) * zoom;
+      expect(Math.abs(middle - width / 2)).toBeLessThan(0.3 * width);
     }
   },
 );

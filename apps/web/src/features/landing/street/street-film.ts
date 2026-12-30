@@ -1,3 +1,4 @@
+import type { Voice } from "@streetthai/content";
 import type { AudioPlayer } from "../../../audio/audio-player.ts";
 import type { StreetContent, TopicSamples } from "./street-content.ts";
 
@@ -12,7 +13,8 @@ export interface StreetFilm {
 }
 
 export interface StreetChoice {
-  readonly isOther: boolean;
+  /** The voice of the visitor's own lines, once they chose one with a tap on the polite word. */
+  readonly voice: Voice | undefined;
   readonly answer: StreetAnswer;
   /** The place of the Topic whose light shines. */
   readonly topicAt: number;

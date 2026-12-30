@@ -28,6 +28,9 @@ export function createRideAct({ things, plates, path, trips }: RideActOptions): 
     get hasArrived() {
       return way.hasArrived;
     },
+    get isLeft() {
+      return way.isLeft;
+    },
     pass: way.pass,
     wait: way.wait,
     hear: way.hear,

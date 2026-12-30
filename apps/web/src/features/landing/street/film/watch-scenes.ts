@@ -60,7 +60,8 @@ export function watchScenes(options: WatchOptions): void {
           activeElement.blur();
       }
     }
-    if (Math.abs(at - middle) > 1 + nearRest) prepare(Math.round(at));
+    const inFilm = Math.min(at, map.scenes.length - 1);
+    if (Math.abs(inFilm - middle) > 1 + nearRest) prepare(Math.round(inFilm));
     const nearest = Math.round(at);
     const isAtRest = Math.abs(at - nearest) < nearRest && nearest < map.scenes.length;
     if (resting !== undefined && !(isAtRest && nearest === resting)) {
@@ -77,7 +78,7 @@ export function watchScenes(options: WatchOptions): void {
       }, afterLastMove);
   }
 
-  prepare(Math.round(window.scrollY / map.gap));
+  prepare(Math.min(Math.round(window.scrollY / map.gap), map.scenes.length - 1));
   look();
   window.addEventListener("scroll", look, { passive: true, signal });
   signal.addEventListener("abort", () => {

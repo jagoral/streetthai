@@ -1,7 +1,7 @@
 import { seenAt, worldAt, type Camera } from "./camera.ts";
 import { copiesOf, find, findAll } from "./film-error.ts";
 import type { FilmWindow } from "./film-window.ts";
-import { stopOfLight } from "./light-stops.ts";
+import type { LightStop } from "./light-stops.ts";
 import type { NightStreet } from "./night-street.ts";
 import { mix } from "./numbers.ts";
 import type { Wardrobe } from "./wardrobe.ts";
@@ -10,7 +10,8 @@ export interface Lamps {
   readonly count: number;
   readonly free: number;
   light(at: number): void;
-  choose(at: number): void;
+  /** Lets a light shine at the stop where the visitor is. */
+  choose(at: number, stop: LightStop): void;
 }
 
 export interface LampsOptions {
@@ -20,7 +21,7 @@ export interface LampsOptions {
   readonly wardrobe: Wardrobe;
   /** Where the pool of light begins, in pixels from the top. */
   readonly pool: number;
-  cameraAt(stop: ReturnType<typeof stopOfLight>): Camera;
+  cameraAt(stop: LightStop): Camera;
 }
 
 export function createLamps(options: LampsOptions): Lamps {
@@ -30,22 +31,22 @@ export function createLamps(options: LampsOptions): Lamps {
   markFree(find(page, "#street-bulbs .free-mark"), lamps, wardrobe);
   const beam = find<HTMLElement>(page, "#street-beam");
   const home = seenAt(room, cameraAt("lights"));
-  let shinesAt: ReturnType<typeof stopOfLight> | undefined;
+  let shinesAt: LightStop | undefined;
 
-  function aimBeam(at: number, { place }: Lamp): void {
-    const stop = stopOfLight(at);
+  function aimBeam({ place }: Lamp, stop: LightStop): void {
     const [seen, world] = [seenAt(room, cameraAt(stop)), worldAt(room, cameraAt(stop))];
     const lampSeen = seen.left(worldAt(room, cameraAt("lights")).x(place.left));
     const middle = mix(lampSeen, room.width / 2, 0.55);
     const wide = room.isPhone ? 0.27 * room.width : 190 * room.unit;
     const foot = home.top(world.y(pool + 0.45 * (room.height - pool)));
-    const [from, to] = [place.left - place.radius, place.left + place.radius];
-    const [left, right] = [middle - wide, middle + wide].map((x) => home.left(world.x(x)));
-    if (left === undefined || right === undefined) return;
+    const [from = 0, to = 0] = [-1, 1].map((side) => place.left + side * shining * place.radius);
+    const [left = 0, right = 0] = [middle - wide, middle + wide].map((x) => home.left(world.x(x)));
     const box = { left: Math.min(from, left), right: Math.max(to, right) };
     const corners = [
-      [from, place.top],
-      [to, place.top],
+      ...underLamp.map(([x, y]) => [
+        place.left + x * shining * place.radius,
+        place.top + y * shining * place.radius,
+      ]),
       [right, foot],
       [left, foot],
     ].map(([x = 0, y = 0]) => `${(x - box.left).toFixed(1)}px ${(y - place.top).toFixed(1)}px`);
@@ -74,9 +75,9 @@ export function createLamps(options: LampsOptions): Lamps {
       for (const drawing of lamp.drawings) drawing.classList.add("is-lit");
       wardrobe.toggle(lamp.button, "is-lit", true);
     },
-    choose(at) {
+    choose(at, stop) {
       const chosen = lamps[at];
-      if (chosen !== undefined) aimBeam(at, chosen);
+      if (chosen !== undefined) aimBeam(chosen, stop);
       for (const [index, { drawings }] of lamps.entries())
         for (const drawing of drawings) drawing.classList.toggle("is-chosen", index === at);
     },
@@ -145,3 +146,8 @@ function markFree(mark: HTMLElement, lamps: readonly Lamp[], wardrobe: Wardrobe)
 }
 
 const glow = 3.4;
+/** How much larger the lamp gets while it shines, as in `film.css`. */
+const shining = 2;
+const underLamp = [-90, -60, -30, 0, 30, 60, 90].map(
+  (turn) => [Math.sin((turn * Math.PI) / 180), Math.cos((turn * Math.PI) / 180)] as const,
+);

@@ -12,10 +12,10 @@ export function createClipsAhead(audio: AudioPlayer, options: ClipsAheadOptions)
   const { find, topicOf } = options;
   const loaded = new Set<string>();
 
-  function load(id: string | undefined, { isOther }: StreetChoice): void {
+  function load(id: string | undefined, { voice: chosen }: StreetChoice): void {
     const line = find(id);
     if (line === undefined) return;
-    const voices = isOther ? [line.other, line.said] : [line.said, line.other];
+    const voices = line.other?.voice === chosen ? [line.other, line.said] : [line.said, line.other];
     for (const url of voices.flatMap((voice) => (voice === undefined ? [] : [voice.clip.url])))
       if (!loaded.has(url)) {
         loaded.add(url);

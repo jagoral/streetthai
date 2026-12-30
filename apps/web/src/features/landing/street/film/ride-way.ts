@@ -6,6 +6,8 @@ export interface RideWay {
   readonly place: number;
   readonly strength: number;
   readonly hasArrived: boolean;
+  /** Whether the visitor went away from the ride since it began. */
+  readonly isLeft: boolean;
   /** Tells how far the scroll has left the scene: 1 is the next one, -1 the one before. */
   pass(past: number): void;
   wait(): void;
@@ -86,6 +88,9 @@ export function createRideWay(
     },
     get hasArrived() {
       return hasArrived;
+    },
+    get isLeft() {
+      return isGone;
     },
     pass(next) {
       past = next;

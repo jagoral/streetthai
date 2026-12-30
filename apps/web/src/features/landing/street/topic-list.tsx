@@ -1,3 +1,4 @@
+import type { Voice } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { TopicPicture } from "../../topics/topic-picture.tsx";
@@ -9,14 +10,14 @@ import { countPhrases, streetWords, typeset, type countedWords } from "./street-
 export interface TopicListProps {
   topics: readonly StreetTopic[];
   samples: TopicSamples;
-  isOther: boolean;
+  voice: Voice | undefined;
   /** Whether the app draws the page itself. The browser then finds the old place in the full list. */
   isLive: boolean;
   words: ReturnType<typeof countedWords>;
   onSay: (button: HTMLElement) => void;
 }
 
-export function TopicList({ topics, samples, isOther, isLive, words, onSay }: TopicListProps) {
+export function TopicList({ topics, samples, voice, isLive, words, onSay }: TopicListProps) {
   const [list, isNear] = useIsNear(isLive);
   const groups = [
     { name: "free", heading: streetWords.list.free, own: topics.filter(({ isFree }) => isFree) },
@@ -37,7 +38,7 @@ export function TopicList({ topics, samples, isOther, isLive, words, onSay }: To
                 key={topic.id}
                 topic={topic}
                 line={samples.get(topic.id)}
-                isOther={isOther}
+                voice={voice}
                 isNear={isNear}
                 onSay={onSay}
               />
@@ -49,13 +50,13 @@ export function TopicList({ topics, samples, isOther, isLive, words, onSay }: To
   );
 }
 
-interface TopicRowProps extends Pick<TopicListProps, "isOther" | "onSay"> {
+interface TopicRowProps extends Pick<TopicListProps, "voice" | "onSay"> {
   topic: StreetTopic;
   line: ReturnType<TopicSamples["get"]>;
   isNear: boolean;
 }
 
-function TopicRow({ topic, line, isOther, isNear, onSay }: TopicRowProps) {
+function TopicRow({ topic, line, voice, isNear, onSay }: TopicRowProps) {
   return (
     <li className="topic-row">
       {isNear ? (
@@ -73,11 +74,7 @@ function TopicRow({ topic, line, isOther, isNear, onSay }: TopicRowProps) {
           />
           <English meaning={line.meaning} />
           {isNear && (
-            <SpokenLine
-              id={`topic-${topic.id}`}
-              said={saidWith(line, isOther)}
-              hasMeanings={false}
-            />
+            <SpokenLine id={`topic-${topic.id}`} said={saidWith(line, voice)} hasMeanings={false} />
           )}
         </div>
       )}

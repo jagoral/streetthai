@@ -1,12 +1,19 @@
 import { expect, test } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { createFaces } from "../src/features/landing/street/film/faces.ts";
 import { cutPlates } from "../src/features/landing/street/film/plates.ts";
 import { createSprings, swing } from "../src/features/landing/street/film/springs.ts";
 import { poseAt } from "../src/features/landing/street/film/tracks.ts";
 import { street } from "./landing-harness.tsx";
 import { boxOf, type PageSize } from "./screen-checks.ts";
-import { meets, useStreetPage, mountFilm, goTo, inScene } from "./street-film-harness.tsx";
+import {
+  meets,
+  useStreetPage,
+  mountFilm,
+  goTo,
+  inScene,
+  isInPicture,
+} from "./street-film-harness.tsx";
 
 useStreetPage();
 
@@ -123,6 +130,40 @@ test("whoever says a line opens the mouth with the voice, by day and by night", 
   }
 });
 
+test("the voice ends when somebody leaves the ride", async () => {
+  const { landing } = await mountFilm();
+  await goTo("ride", landing);
+  landing.querySelector<HTMLElement>("#street-road")?.click();
+  await expect.poll(() => landing.querySelector(".sounds-now")?.id).toBe("street-road");
+  await userEvent.keyboard("{PageUp}");
+  await expect.poll(() => landing.querySelector(".sounds-now")).toBeNull();
+});
+
+test("the polite word of the ride says it with the other voice, on a road with its tone", async () => {
+  await page.viewport(393, 745);
+  const { landing } = await mountFilm();
+  await goTo("ride", landing);
+  const roads = () =>
+    textsOf(landing, "street-road-line", "path", (line) => line.getAttribute("d"));
+  const words = () => textsOf(landing, "street-words", "text", (word) => word.textContent);
+  const glass = () =>
+    landing.querySelector<HTMLElement>("#street-glass .tone-line")?.dataset["voice"];
+  const [womansRoad, place] = [roads(), window.scrollY];
+  expect(words()).toContain("kâ");
+  const word = landing.querySelector<HTMLElement>("#street-ride .change-word");
+  if (word === null) throw new Error("The ride has no polite word.");
+  expect(isInPicture(word)).toBe(true);
+  word.click();
+  expect(words()).toContain("kráp");
+  expect(roads()).not.toEqual(womansRoad);
+  expect(window.scrollY).toBe(place);
+  await expect.poll(() => landing.querySelector(".sounds-now")?.id).toBe("street-road");
+  expect(glass()).toBe("male");
+  word.click();
+  expect(roads()).toEqual(womansRoad);
+  expect(glass()).toBe("female");
+});
+
 test.for(["cat", "dog", "bee"] as const)("the %s moves the head with the voice", async (face) => {
   const { landing } = await mountFilm();
   const springs = createSprings();
@@ -197,4 +238,13 @@ function allRules(rules: CSSRuleList): readonly CSSRule[] {
   return [...rules].flatMap((rule) =>
     rule instanceof CSSGroupingRule ? [rule, ...allRules(rule.cssRules)] : [rule],
   );
+}
+
+function textsOf(
+  landing: HTMLElement,
+  drawing: string,
+  part: string,
+  read: (one: Element) => string | null,
+): readonly (string | null)[] {
+  return [...landing.querySelectorAll(`[data-id="${drawing}"] ${part}`)].map(read);
 }

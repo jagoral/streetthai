@@ -60,8 +60,9 @@ export interface SaidLine {
   readonly clip: Clip;
 }
 
-export function saidWith({ said, other }: StreetLine, isOther: boolean): SaidLine {
-  return (isOther ? other : undefined) ?? said;
+/** The line in the voice that the visitor chose. Before that, each line has a voice of its own. */
+export function saidWith({ said, other }: StreetLine, voice: Voice | undefined): SaidLine {
+  return other !== undefined && other.voice === voice ? other : said;
 }
 
 export async function loadStreet(catalog: ContentCatalog): Promise<StreetContent | undefined> {
@@ -99,7 +100,7 @@ const sources = {
   order: { phrase: "less-sweet", voice: "male", isYours: true },
   sure: { phrase: "less-sweet", reply: "Sure, got it.", voice: "female" },
   percent: { phrase: "less-sweet", reply: "How sweet, in percent?", voice: "female" },
-  stop: { phrase: "stop-here", voice: "female" },
+  stop: { phrase: "stop-here", voice: "female", isYours: true },
   ahead: { phrase: "stop-here", reply: "Is just ahead okay?", voice: "male" },
   far: { wordSet: "opposites", word: "word-is-far", voice: "male" },
   near: { wordSet: "opposites", word: "word-is-near", voice: "male" },

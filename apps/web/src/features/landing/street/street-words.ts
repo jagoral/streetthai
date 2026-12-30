@@ -21,6 +21,10 @@ export const streetWords = {
     aside: "It’s another way of saying hello.",
   },
   lights: {
+    further: {
+      roof: ["Buses, hotels", "and rainy days"],
+      "last-light": ["Friends, beach days", "and birthdays"],
+    },
     hint: {
       what: "Each light is a topic.",
       mouse: "Click one to hear a phrase.",
@@ -77,6 +81,8 @@ export function countedWords(street: StreetContent, freePhrases: number) {
 }
 
 export const countPhrases = (count: number) => `${count} phrases`;
+
+export const trialWords = `Free for ${FREE_TRIAL_DAYS} days`;
 
 export const seePhrases = ({ phrases, isFree }: Pick<StreetTopic, "phrases" | "isFree">) =>
   `See all ${phrases}${isFree ? " free" : ""} phrases`;

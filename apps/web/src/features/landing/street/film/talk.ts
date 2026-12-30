@@ -71,6 +71,11 @@ export function createTalk(options: TalkOptions): Talk {
     }
   }
 
+  function ignoreNextTap(milliseconds: number): void {
+    hasJustBegun = true;
+    later(() => (hasJustBegun = false), milliseconds);
+  }
+
   function sayWith(line: HTMLElement): void {
     if (isOn === undefined) setSound(true);
     const atDoor = linesAt("door");
@@ -85,6 +90,7 @@ export function createTalk(options: TalkOptions): Talk {
         return voice.stop();
       }
       sayWith(line);
+      ignoreNextTap(doubleTap);
     },
     say(line) {
       if (isOn !== false && voice.said?.line !== line) sayWith(line);
@@ -102,8 +108,7 @@ export function createTalk(options: TalkOptions): Talk {
       const own = ++turn;
       waiting = later(() => {
         if (own !== turn) return;
-        hasJustBegun = true;
-        later(() => (hasJustBegun = false), tapOnItsWay);
+        ignoreNextTap(tapOnItsWay);
         void sayAll(lines);
       }, afterArrival);
     },
@@ -132,6 +137,7 @@ const sayable = ".say, .over-picture, .pick";
 const afterArrival = 260;
 const betweenLines = 320;
 const tapOnItsWay = 500;
+const doubleTap = 300;
 
 function nameOf(line: HTMLElement): string {
   return `${line.closest(".scene")?.id} ${line.dataset["line"]}`;

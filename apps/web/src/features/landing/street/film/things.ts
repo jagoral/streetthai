@@ -9,7 +9,7 @@ import {
   type WorldParts,
 } from "./pictures/world-picture.ts";
 import type { Thing, ViewSize } from "./plates.ts";
-import { phoneMeaning, type RoadRow } from "./road.ts";
+import type { RoadRow } from "./road.ts";
 import type { SceneMap } from "./scene-map.ts";
 import type { Scenery } from "./scenery.ts";
 import { sunAt } from "./sun.ts";
@@ -102,26 +102,20 @@ export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
     arrival: isPhone ? ([0.48, 0.96] as const) : ([0.54, 1.05] as const),
     leave: [app[1], stall[0] - 0.1] as const,
   };
-  const pixel = unit / shots.streetAt(ride[0]).zoom;
-  const meaningPlaces = {
-    size:
-      (isPhone ? phoneMeaning.size * unit : Math.max(12, 18 * unit)) / shots.streetAt(ride[0]).zoom,
-    air: (isPhone ? phoneMeaning.air : 10) * pixel,
-  };
   const wordsOf = ({ start, end }: RoadRow) => ({
     isFine: true,
     markup: parts.words,
     home: homeOf("ride"),
     box: {
-      x: start - 100,
+      x: start - 1.2 * road.size,
       y: road.base - 1.3 * road.size,
-      width: end - start + 300,
-      height: 1.8 * road.size,
+      width: end - start + 3.4 * road.size,
+      height: road.meanings.base + 0.4 * road.meanings.size - road.base + 1.3 * road.size,
     },
   });
   const lineOf = ({ start, end }: RoadRow) => ({
     home: homeOf("ride"),
-    markup: `${parts.roadLine}${parts.meanings(meaningPlaces)}`,
+    markup: parts.roadLine,
     box: { x: start - 300, y: -1500, width: end - start + 900, height: 2600 },
   });
   const wheels = [
@@ -211,7 +205,7 @@ export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
       { name: "road-words", ...wordsOf(row), placeAt: shown(onFarRoad, isWritten) },
       {
         name: "ground",
-        markup: parts.ground(groundColour),
+        markup: road.rows.length > 1 ? parts.farGround : parts.ground(groundColour),
         box: { x: -6000, y: -2000, width: 24000, height: 9000 },
         placeAt: onFarRoad,
       },

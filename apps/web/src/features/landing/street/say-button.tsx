@@ -1,6 +1,7 @@
+import type { Voice } from "@streetthai/content";
 import { cn } from "../../../lib/utils.ts";
 import { SpokenLine, type SpokenLineProps } from "./spoken-line.tsx";
-import type { StreetLine } from "./street-content.ts";
+import type { SaidLine, StreetLine } from "./street-content.ts";
 import { forWhom, streetWords, typeset } from "./street-words.ts";
 import { Unbroken } from "./unbroken.tsx";
 
@@ -14,7 +15,7 @@ export interface SayButtonProps extends Pick<
   label?: string;
   className?: string;
   isOut?: boolean;
-  onChangeWord?: ((button: HTMLElement) => void) | undefined;
+  onChangeWord?: ((button: HTMLElement, voice: Voice) => void) | undefined;
 }
 
 export function SayButton({
@@ -29,7 +30,6 @@ export function SayButton({
   breakAfterWordNumber,
   onChangeWord,
 }: SayButtonProps) {
-  const other = said.voice === "male" ? "female" : "male";
   return (
     <div className={cn("say", isOut && "is-out", className)}>
       <button
@@ -44,17 +44,28 @@ export function SayButton({
         said={said}
         {...(breakAfterWordNumber === undefined ? {} : { breakAfterWordNumber })}
         overPolite={
-          onChangeWord !== undefined && (
-            <button
-              type="button"
-              className="change-word"
-              aria-label={`Say the ${streetWords.politeWord} ${forWhom[other]}`}
-              onClick={({ currentTarget }) => onChangeWord(currentTarget)}
-            />
-          )
+          onChangeWord !== undefined && <ChangeWord said={said} onChange={onChangeWord} />
         }
       />
     </div>
+  );
+}
+
+interface ChangeWordProps {
+  said: SaidLine;
+  onChange: NonNullable<SayButtonProps["onChangeWord"]>;
+}
+
+/** Lies over the polite word. A tap says the line with the one of the other voice. */
+export function ChangeWord({ said, onChange }: ChangeWordProps) {
+  const other = said.voice === "male" ? "female" : "male";
+  return (
+    <button
+      type="button"
+      className="change-word"
+      aria-label={`Say the ${streetWords.politeWord} ${forWhom[other]}`}
+      onClick={({ currentTarget }) => onChange(currentTarget, other)}
+    />
   );
 }
 

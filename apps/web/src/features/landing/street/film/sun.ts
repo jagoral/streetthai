@@ -9,14 +9,14 @@ export function sunAt({ room, times, shots }: Scenery, time: number): Pose | und
   const { load, ride, driver, far, near } = times.moments;
   const dusk = passed(travelled(passed(time, far[1], near[0])), 0, 0.92);
   if (time <= load - 0.05 || dusk >= 1) return undefined;
-  const radius = (isPhone ? 0.075 : 0.036) * width;
+  const radius = (isPhone ? 0.06 : 0.036) * width;
   const noon = ((56 + (isLow ? 60 : 90)) * unit) / height;
   const high = (88 * unit + radius) / height;
   const points: readonly WayPoint[] = isPhone
     ? [
-        { at: load, x: 0.86, y: -0.08 },
-        { at: ride[0], x: 0.86, y: noon },
-        { at: ride[1], x: 0.86, y: noon },
+        { at: load, x: 0.875, y: -0.08 },
+        { at: ride[0], x: 0.875, y: noon },
+        { at: ride[1], x: 0.875, y: noon },
         { at: driver[0], x: 0.905, y: 0.165 },
         { at: driver[1], x: 0.905, y: 0.175 },
         { at: far[0], x: 0.3, y: isLow ? 0.515 : 0.47 },

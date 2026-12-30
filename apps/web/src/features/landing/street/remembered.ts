@@ -8,5 +8,5 @@ export interface RememberedStreet {
 }
 
 export function newlySeenStreet(): RememberedStreet {
-  return { choice: { isOther: false, answer: "eaten", topicAt: 2 }, samples: new Map() };
+  return { choice: { voice: undefined, answer: "eaten", topicAt: 0 }, samples: new Map() };
 }

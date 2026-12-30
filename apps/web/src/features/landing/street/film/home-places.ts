@@ -6,7 +6,7 @@ import type { Box } from "./drawing.ts";
 import { appTargets } from "./pictures/app-picture.ts";
 import { fade, setTransform } from "./placing.ts";
 import { cart } from "./street-places.ts";
-import { buttonOverRoad, topOfRoadWords } from "./road.ts";
+import { buttonOverRoad, politeWordOf, topOfRoadWords } from "./road.ts";
 import { restingCamera, type Studio } from "./studio.ts";
 
 export function placeLinesAtHome({ page, room, shots, wardrobe }: Studio): void {
@@ -61,8 +61,14 @@ export function placeWordsOnStreet(studio: Studio): void {
   wardrobe.style(title, "left", `${seen.left(72)}px`);
   wardrobe.style(title, "top", `${seen.top(cart.top + 170)}px`);
   wardrobe.style(title, "font-size", `${(room.isPhone ? 67 : 62) * atStall.zoom}px`);
-  if (room.isPhone) return;
   const ride = seenAt(room, restingCamera(studio, "ride", "street"));
+  const word = find<HTMLElement>(page, "#street-ride .change-word");
+  const over = politeWordOf(road);
+  wardrobe.style(word, "left", `${ride.left(over.x).toFixed(1)}px`);
+  wardrobe.style(word, "top", `${ride.top(over.y).toFixed(1)}px`);
+  wardrobe.style(word, "width", `${(ride.left(over.width) - ride.left(0)).toFixed(1)}px`);
+  wardrobe.style(word, "height", `${(ride.top(over.height) - ride.top(0)).toFixed(1)}px`);
+  if (room.isPhone) return;
   const button = find<HTMLElement>(page, "#street-road");
   wardrobe.style(button, "left", `${ride.left(road.start).toFixed(1)}px`);
   const overWords = ride.top(topOfRoadWords(road)) - buttonOverRoad(room.unit);
@@ -116,8 +122,9 @@ export function hangMoonBesideTitle(studio: Studio): void {
   const stop = isPhone ? "last-light" : "lights";
   const seen = nightSeenAt(room, shots.night, restingCamera(studio, stop, "hill"));
   const title = boxOf(find<HTMLElement>(page, "#street-lights h2"));
+  const link = boxOf(find<HTMLElement>(page, "#street-see-all"));
   const right = isPhone ? width - title.left : width * 0.9;
-  const top = isPhone ? title.top + title.height * 0.16 : height * 0.21;
+  const top = isPhone ? link.top + link.height : height * 0.21;
   const moon = isPhone ? moons.tall : moons.wide;
   const aside = (right - seen.left(moon.right)) / (seen.left(1) - seen.left(0));
   const lift = (top - seen.top(moon.middle)) / (seen.top(1) - seen.top(0));

@@ -7,7 +7,7 @@ import type { StreetContent } from "../../street-content.ts";
 import { drawGlass, type GlassOptions } from "../../tea-glass.ts";
 import { box, dot, escaped, insideOf, named } from "../drawing.ts";
 import type { FilmWindow } from "../film-window.ts";
-import { groundFrom, type Road, type RoadWord } from "../road.ts";
+import { groundFrom, lowestGround, type Road, type RoadWord } from "../road.ts";
 import { strokesMarkup } from "../tone-stroke.ts";
 import { drawApp } from "./app-picture.ts";
 import { drawHighWall, drawHouse, drawPin } from "./house-picture.ts";
@@ -32,7 +32,8 @@ export interface WorldParts {
   readonly words: string;
   ground(colour: string): string;
   readonly roadLine: string;
-  meanings(places: { readonly size: number; readonly air: number }): string;
+  /** The first row of the road on a phone. It fades away before the second row begins. */
+  readonly farGround: string;
   readonly pin: string;
   readonly vehicle: string;
   readonly spokes: string;
@@ -46,18 +47,10 @@ export function drawParts({ room: { isPhone }, road, street }: WorldOptions): Wo
     ...drawHouse(insideOf(bee)),
     ...nightParts(drawNight(isPhone, sign)),
     highWall: drawHighWall(),
-    words: drawWords(road),
+    words: `${drawWords(road)}${drawMeanings(road, lines.stop.said)}`,
     ground: (colour) => `<path d="M${road.edge}V9000H${groundFrom}Z" fill="${colour}"/>`,
     roadLine: drawRoadLine(road),
-    meanings: ({ size, air }) => {
-      const lowest = 0.475 * road.steepness * road.size;
-      const under = road.half + air + 0.8 * size;
-      return named(
-        "road-means",
-        drawMeanings(road, lines.stop.said, { top: lowest + under }),
-        `text-anchor="middle" font-family="var(--font-interface)" fill="var(--foreground)" font-size="${size.toFixed(1)}"`,
-      );
-    },
+    farGround: drawFarGround(road),
     pin: `<g transform="translate(-104 9)">${drawPin()}</g>`,
     vehicle: insideOf(driver).replaceAll(spokes, ""),
     spokes: `${
@@ -144,26 +137,32 @@ function drawRoadLine({ strokes, size }: Road): string {
   );
 }
 
-interface MeaningPlace {
-  readonly top: number;
+function drawFarGround(road: Road): string {
+  const from = lowestGround(road);
+  const haze = `<linearGradient id="street-haze" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${from.toFixed(0)}" y2="${(from + 1.1 * road.size).toFixed(0)}"><stop stop-color="${groundColour}"/><stop offset="1" stop-color="${groundColour}" stop-opacity="0"/></linearGradient>`;
+  return `<defs>${haze}</defs><path d="M${road.edge}V9000H${groundFrom}Z" fill="url(#street-haze)"/>`;
 }
 
 function drawMeanings(
-  { words }: Road,
+  { words, meanings: { size, base } }: Road,
   { wordMeanings, voice }: StreetContent["lines"]["stop"]["said"],
-  { top }: MeaningPlace,
 ): string {
-  return words
+  const drawn = words
     .map((word, index) => {
       const x = middleOf(word).toFixed(1);
       const meaning = wordMeanings[index];
       const who =
         meaning === undefined
-          ? `<tspan x="${x}" dy="1.25em" fill="var(--muted-foreground)">${forWhom[voice]}</tspan>`
+          ? ` <tspan class="whom" fill="var(--muted-foreground)">${forWhom[voice]}</tspan>`
           : "";
-      return `<text x="${x}" y="${top.toFixed(1)}">${escaped(meaning ?? streetWords.politeWord)}${who}</text>`;
+      return `<text x="${x}" y="${base.toFixed(1)}">${escaped(meaning ?? streetWords.politeWord)}${who}</text>`;
     })
     .join("");
+  return named(
+    "road-means",
+    drawn,
+    `text-anchor="middle" font-family="var(--font-interface)" fill="var(--foreground)" font-size="${size.toFixed(1)}"`,
+  );
 }
 
 function middleOf({ start, end }: RoadWord): number {

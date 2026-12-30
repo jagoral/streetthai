@@ -161,7 +161,7 @@ test("a tap on a line says it, and the polite word changes all lines of the visi
   await firstScreen.getByRole("button", { name: "Say the polite word for women" }).click();
   expect(politeWordsOfVisitor()).toEqual(["ká", "ká", "kâ", "kâ"]);
   expect(film.said).toEqual(["order male", "order female"]);
-  expect(film.choices.at(-1)).toEqual({ isOther: true, answer: "eaten", topicAt: 2 });
+  expect(film.choices.at(-1)).toEqual({ voice: "female", answer: "eaten", topicAt: 0 });
   await firstScreen.getByRole("button", { name: "Say the polite word for men" }).click();
   expect(politeWordsOfVisitor()).toEqual(["kráp", "kráp", "kráp", "kráp"]);
 });
@@ -176,7 +176,7 @@ test("the other answer to Bee takes the place of the first one, with what Bee sa
   await expect
     .element(page.getByRole("button", { name: /^Or say: “I’ve eaten/ }))
     .toBeInTheDocument();
-  expect(film.choices.at(-1)).toEqual({ isOther: false, answer: "hungry", topicAt: 2 });
+  expect(film.choices.at(-1)).toEqual({ voice: undefined, answer: "hungry", topicAt: 0 });
 });
 
 test("each Topic stands in the list with a phrase to hear and a way in", async () => {
@@ -234,7 +234,7 @@ test("a light shows its Topic, and the arrow keys go along the string", async ()
   const { film } = mountLanding();
   await expect.poll(() => film.options).toBeDefined();
   const shown = () => landing().querySelector(".topic-card:not(.is-out)")?.textContent;
-  expect(shown()).toContain("First days");
+  expect(shown()).toContain("First words");
   const lights = [...landing().querySelectorAll<HTMLElement>(".bulb")];
   expect(lights.map(({ tabIndex }) => tabIndex).filter((index) => index === 0)).toHaveLength(1);
   lights[14]?.click();

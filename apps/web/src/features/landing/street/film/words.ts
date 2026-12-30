@@ -79,6 +79,9 @@ export function wordTracks(
     ...["#street-lights", "#street-topic", ...(isPhone ? [] : ["#street-beam"])].map((words) =>
       track({ words, first: "lights", last: isPhone ? "last-light" : "lights" }),
     ),
+    ...(isPhone ? titlesOfLights : []).map(({ words, first, last = first }) =>
+      track({ words, first, last }),
+    ),
     ...(isPhone ? ["#street-bulbs", "#street-beam"] : []).map((words) =>
       track({
         words,
@@ -90,6 +93,14 @@ export function wordTracks(
     track({ words: "#street-end", first: "end" }),
   ];
 }
+
+const titlesOfLights: readonly Pick<Words, "words" | "first" | "last">[] = [
+  { words: "#street-lights h2", first: "lights" },
+  { words: "#street-light-hint", first: "lights" },
+  { words: "#street-lights .roof", first: "roof" },
+  { words: "#street-lights .last-light", first: "last-light" },
+  { words: "#street-lights .price", first: "roof", last: "last-light" },
+];
 
 const blink = 0.004;
 

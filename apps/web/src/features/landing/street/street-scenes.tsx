@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import { cn } from "../../../lib/utils.ts";
-import { English, PlayDisc, SayButton } from "./say-button.tsx";
+import { ChangeWord, English, PlayDisc, SayButton, type SayButtonProps } from "./say-button.tsx";
 import { SpokenLine } from "./spoken-line.tsx";
 import {
   saidWith,
@@ -20,7 +20,7 @@ export interface StreetScenesProps {
   words: ReturnType<typeof countedWords>;
   choice: StreetChoice;
   onSay: (button: HTMLElement) => void;
-  onChangeWord: (button: HTMLElement) => void;
+  onChangeWord: NonNullable<SayButtonProps["onChangeWord"]>;
   onAnswer: (answer: StreetAnswer) => void;
   onChooseTopic: (at: number) => void;
   onSayTopic: (at: number) => void;
@@ -43,7 +43,7 @@ export function StreetScenes({
   first,
   last,
 }: StreetScenesProps) {
-  const saidIn = (id: StreetLineId) => saidWith(lines[id], choice.isOther);
+  const saidIn = (id: StreetLineId) => saidWith(lines[id], choice.voice);
   const button = (id: StreetLineId) => ({ id, line: lines[id], said: saidIn(id), onSay });
   const yours = (id: StreetLineId) => ({ ...button(id), onChangeWord });
   const otherAnswer = choice.answer === "eaten" ? "hungry" : "eaten";
@@ -100,8 +100,9 @@ export function StreetScenes({
           onClick={({ currentTarget }) => onSay(currentTarget)}
         >
           <English meaning={lines.stop.meaning} />
-          <Unseen id="stop" said={lines.stop.said} />
+          <Unseen id="stop" said={saidIn("stop")} />
         </button>
+        <ChangeWord said={saidIn("stop")} onChange={onChangeWord} />
       </section>
 
       <section className="scene is-gone" id="street-driver" data-stop="driver">
@@ -169,6 +170,14 @@ export function StreetScenes({
         <h2 className="title">
           <Lines of={words.lights} />
         </h2>
+        {(["roof", "last-light"] as const).map((stop) => (
+          <p key={stop} className={cn("title further", stop)} aria-hidden="true">
+            <Lines of={streetWords.lights.further[stop]} />
+          </p>
+        ))}
+        <p className="further price" aria-hidden="true">
+          {words.withPass}
+        </p>
         <p id="street-light-hint">
           <span className="row">{streetWords.lights.hint.what}</span>{" "}
           <span className="row">
