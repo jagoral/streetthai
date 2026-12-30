@@ -496,6 +496,46 @@ test.for([
   },
 );
 
+test("in both voices the meanings of a line keep apart", async () => {
+  await page.viewport(360, 640);
+  const { landing } = await mountFilm();
+  const changeVoice = () => landing.querySelector<HTMLElement>(".change-word")?.click();
+  for (const word of ["kráp", "ká"]) {
+    await expect.poll(() => landing.querySelector("#street-glass")?.textContent).toContain(word);
+    for (const light of landing.querySelectorAll(".bulb")) {
+      light.dispatchEvent(new PointerEvent("pointerover", { bubbles: true, pointerType: "mouse" }));
+      for (const line of landing.querySelectorAll(
+        ".topic-card:not(.is-out) .tone-line, .stop .say",
+      ))
+        expect(leastGap([...line.querySelectorAll(".word-meaning")])).toBeGreaterThan(4);
+    }
+    changeVoice();
+  }
+});
+
+test("the pulse of Play stays clear of the text beside it", async () => {
+  await page.viewport(360, 640);
+  const { landing } = await mountFilm();
+  const pulse = [...document.styleSheets, ...document.adoptedStyleSheets]
+    .flatMap((sheet) => allRules(sheet.cssRules))
+    .find((rule) => rule instanceof CSSKeyframesRule && rule.name === "street-call");
+  if (!(pulse instanceof CSSKeyframesRule)) throw new Error("Play has no pulse.");
+  const grows = Number(pulse.findRule("to")?.style.transform.match(/scale\(([\d.]+)\)/)?.[1]);
+  for (const place of ["#street-ride", "#street-topic"]) {
+    const disc = landing.querySelector(`${place} .disc`);
+    const english = landing.querySelector(`${place} .english`);
+    if (disc === null || english === null) throw new Error(`${place} has no Play.`);
+    const { left, width } = boxOf(disc);
+    const words = document.createRange();
+    words.selectNodeContents(english);
+    const beside = [...words.getClientRects()]
+      .map((row) => row.left)
+      .filter((x) => x > left + width);
+    expect(beside.length).toBeGreaterThan(0);
+    expect(left + width * (0.5 + grows / 2)).toBeLessThanOrEqual(Math.min(...beside));
+  }
+});
+
 test("on a phone each stop of the lights shows a Topic of its own", async () => {
   await page.viewport(393, 745);
   const { landing } = await mountFilm();
@@ -723,4 +763,24 @@ function hits(button: Element, x: number, y: number): boolean {
 
 function strengthOf(words: Element): number {
   return Number(getComputedStyle(words).opacity);
+}
+
+function leastGap(texts: readonly Element[]): number {
+  const boxes = texts.map((text) => {
+    const words = document.createRange();
+    words.selectNodeContents(text);
+    return words.getBoundingClientRect();
+  });
+  const gaps = boxes
+    .slice(1)
+    .map((box, at) => ({ box, before: boxes[at] }))
+    .filter(({ box, before }) => before !== undefined && box.top < before.bottom)
+    .map(({ box, before }) => box.left - (before?.right ?? 0));
+  return Math.min(99, ...gaps);
+}
+
+function allRules(rules: CSSRuleList): readonly CSSRule[] {
+  return [...rules].flatMap((rule) =>
+    rule instanceof CSSGroupingRule ? [rule, ...allRules(rule.cssRules)] : [rule],
+  );
 }

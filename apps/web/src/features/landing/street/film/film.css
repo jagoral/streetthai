@@ -676,7 +676,7 @@ html[data-snaps]:not([data-glides]) {
   }
 
   .topic-card .contents:has(+ .voice-ball) > .word-cell .word-meaning {
-    margin-inline: calc(-16 * var(--c));
+    margin-inline: calc(-7 * var(--c));
   }
 
   #street-end {
