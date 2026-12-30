@@ -5,7 +5,7 @@ import { cutPlates } from "../src/features/landing/street/film/plates.ts";
 import { createSprings, swing } from "../src/features/landing/street/film/springs.ts";
 import { poseAt } from "../src/features/landing/street/film/tracks.ts";
 import { street } from "./landing-harness.tsx";
-import { boxOf, changeSize, type PageSize } from "./screen-checks.ts";
+import { boxOf, changeSize } from "./screen-checks.ts";
 import {
   meets,
   useStreetPage,
@@ -17,14 +17,6 @@ import {
 } from "./street-film-harness.tsx";
 
 useStreetPage();
-
-const rideWindows: readonly PageSize[] = [
-  [360, 640],
-  [393, 745],
-  [844, 390],
-  [1280, 720],
-  [2560, 1300],
-];
 
 test("a layer that comes into the picture lies in its place before the scroll moves it", async () => {
   const { landing } = await mountFilm();
@@ -39,44 +31,44 @@ test("a layer that comes into the picture lies in its place before the scroll mo
   await expect.poll(moved).toEqual(own.map(placeOf));
 });
 
+const rideWindows = [
+  [360, 640],
+  [393, 745],
+  [430, 830],
+  [667, 375],
+  [844, 390],
+  [1024, 768],
+  [1280, 720],
+  [1440, 900],
+  [2560, 1300],
+] as const;
+
 test.for(rideWindows)(
-  "in a window of %i by %i the title, Play and the words of the ride stand one under the other",
-  async (size) => {
-    await page.viewport(...size);
+  "in a window of %i by %i the words of the ride stand one under the other, and those of the last scene clear of each other",
+  async ([width, height]) => {
+    await page.viewport(width, height);
     const { landing } = await mountFilm();
+    const atHome = [...landing.querySelectorAll("#street-end .at-home")].map(boxOf);
+    expect(atHome).toHaveLength(3);
+    for (const [at, line] of atHome.entries())
+      expect(atHome.slice(at + 1).filter((other) => meets(line, other))).toEqual([]);
+    const spoken = [...landing.querySelectorAll("#street-end .at-home .tone-line")].map(boxOf);
+    const cut = spoken.filter(({ left, width: wide }) => left < 16 || left + wide > width - 16);
+    expect(cut).toEqual([]);
     await jumpTo("ride", landing);
     const sides = ["#street-ride h2", "#street-road", '[data-thing="road-words"] text'].map(
       (part) => {
-        const seen = [...landing.querySelectorAll(part)]
-          .map(boxOf)
-          .filter(({ width }) => width > 0);
+        const seen = [...landing.querySelectorAll(part)].map(boxOf).filter((box) => box.width > 0);
         return {
           top: Math.min(...seen.map(({ top }) => top)),
-          bottom: Math.max(...seen.map(({ top, height }) => top + height)),
+          bottom: Math.max(...seen.map(({ top, height: high }) => top + high)),
         };
       },
     );
     const [title, play, words] = sides;
     expect(play?.top).toBeGreaterThan(title?.bottom ?? Number.NaN);
-    expect(words?.top).toBeGreaterThan((play?.bottom ?? Number.NaN) - size[1] / 50);
-    expect(words?.top).toBeLessThan(size[1] / 2);
-  },
-);
-
-test.for([
-  [667, 375],
-  [844, 390],
-  [1024, 768],
-  [1440, 900],
-] as const)(
-  "in a window of %i by %i the lines of the last scene lie clear of each other",
-  async ([width, height]) => {
-    await page.viewport(width, height);
-    const { landing } = await mountFilm();
-    const lines = [...landing.querySelectorAll("#street-end .at-home")].map(boxOf);
-    expect(lines).toHaveLength(3);
-    for (const [at, line] of lines.entries())
-      expect(lines.slice(at + 1).some((other) => meets(line, other))).toBe(false);
+    expect(words?.top).toBeGreaterThan((play?.bottom ?? Number.NaN) - height / 50);
+    expect(words?.top).toBeLessThan(height / 2);
   },
 );
 
@@ -148,23 +140,29 @@ test("whoever turned the phone and back finds Play of the ride clear of the titl
 });
 
 test.for([
+  [360, 640],
+  [393, 745],
+  [430, 830],
   [844, 340],
   [844, 390],
   [932, 430],
 ] as const)(
-  "on a phone of %i by %i held sideways the talk at the door fits",
+  "on a phone of %i by %i the talk at the door fits, whichever answer somebody gives",
   async ([wide, high]) => {
     await page.viewport(wide, high);
     const { landing } = await mountFilm();
     await jumpTo("door", landing);
-    const words = [
-      ...landing.querySelectorAll("#street-door .answers > .say:not(.is-out) .for-whom"),
-    ];
-    expect(words).toHaveLength(2);
-    for (const { left, top, width, height } of words.map(boxOf)) {
-      expect(left + width).toBeLessThan(wide);
-      expect(top + height).toBeLessThan(high);
-    }
+    const outside = () =>
+      [...landing.querySelectorAll("#street-door .answers > .say:not(.is-out) .word-meaning")]
+        .filter((word) => {
+          const { left, top, width, height } = boxOf(word);
+          return left < 8 || left + width > wide - 8 || top + height > high;
+        })
+        .map((word) => word.textContent);
+    expect(landing.querySelectorAll("#street-door .say:not(.is-out) .for-whom")).toHaveLength(2);
+    expect(outside()).toEqual([]);
+    landing.querySelector<HTMLElement>("#street-swap")?.click();
+    expect(outside()).toEqual([]);
   },
 );
 
@@ -202,20 +200,23 @@ test("the polite word of the ride says it with the other voice, on a road with i
   expect(glass()).toBe("female");
 });
 
-test.for(["cat", "dog", "bee"] as const)("the %s moves the head with the voice", async (face) => {
+test("the cat, the dog and the bee move the head with the voice", async () => {
   const { landing } = await mountFilm();
-  const springs = createSprings();
-  const faces = createFaces(landing, springs);
-  const heads = landing.querySelectorAll(
-    `[data-id="street-${face}-head"], [data-id="street-night-${face}-head"]`,
-  );
-  const turns = () => [...heads].map((head) => head.getAttribute("transform"));
-  faces.draw();
-  const still = turns();
-  faces.speak(face, 1);
-  for (let step = 0; step < 25; step++) for (const one of Object.values(springs)) swing(one, 0.004);
-  faces.draw();
-  for (const [index, turned] of turns().entries()) expect(turned).not.toBe(still[index]);
+  for (const face of ["cat", "dog", "bee"] as const) {
+    const springs = createSprings();
+    const faces = createFaces(landing, springs);
+    const heads = landing.querySelectorAll(
+      `[data-id="street-${face}-head"], [data-id="street-night-${face}-head"]`,
+    );
+    const turns = () => [...heads].map((head) => head.getAttribute("transform"));
+    faces.draw();
+    const still = turns();
+    faces.speak(face, 1);
+    for (let step = 0; step < 25; step++)
+      for (const one of Object.values(springs)) swing(one, 0.004);
+    faces.draw();
+    for (const [index, turned] of turns().entries()) expect(turned).not.toBe(still[index]);
+  }
 });
 
 test("the pulse of Play stays clear of the text beside it", async () => {
@@ -240,24 +241,6 @@ test("the pulse of Play stays clear of the text beside it", async () => {
     expect(left + width * (0.5 + grows / 2)).toBeLessThanOrEqual(Math.min(...beside));
   }
 });
-
-test.for([
-  [360, 640],
-  [393, 745],
-  [430, 830],
-] as const)(
-  "on a phone of %i by %i no word of the last scene is cut off",
-  async ([width, height]) => {
-    await page.viewport(width, height);
-    const { landing } = await mountFilm();
-    const lines = [...landing.querySelectorAll("#street-end .at-home .tone-line")].map(boxOf);
-    expect(lines).toHaveLength(3);
-    for (const line of lines) {
-      expect(line.left).toBeGreaterThanOrEqual(16);
-      expect(line.left + line.width).toBeLessThanOrEqual(width - 16);
-    }
-  },
-);
 
 const speakers = [
   ["stall", "percent", '[data-id="street-cat"] [data-part="mouth"]'],

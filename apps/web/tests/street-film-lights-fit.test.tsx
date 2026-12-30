@@ -1,13 +1,21 @@
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { boxOf, type Box } from "./screen-checks.ts";
-import { meets, useStreetPage, mountFilm, jumpTo, isInPicture } from "./street-film-harness.tsx";
+import {
+  hits,
+  meets,
+  useStreetPage,
+  mountFilm,
+  jumpTo,
+  isInPicture,
+} from "./street-film-harness.tsx";
 
 useStreetPage();
 
 test.for([
   [360, 640],
   [820, 1180],
+  [667, 375],
   [844, 390],
   [1280, 720],
   [2560, 1300],
@@ -18,6 +26,12 @@ test.for([
     const { landing } = await mountFilm();
     await jumpTo("lights", landing);
     const faults: string[] = [];
+    const link = landing.querySelector("#street-see-all");
+    const pool = landing.querySelector(".pool");
+    if (link === null || pool === null) throw new Error("The lights have no link or no pool.");
+    const { left: from, top: over, width: long, height: tall } = boxOf(link);
+    for (const share of [0.02, 0.25, 0.5, 0.75, 0.98])
+      if (!hits(link, from + share * long, over + tall / 2)) faults.push("a light on the link");
     for (const light of landing.querySelectorAll<HTMLElement>(".bulb")) {
       light.click();
       const card = landing.querySelector(".topic-card:not(.is-out)");
@@ -29,6 +43,10 @@ test.for([
           if (left < 8 || left + wide > width - 8 || top + high > height)
             faults.push(`${name}: ${part} leaves the window`);
       }
+      for (const part of [".topic-name", ".english", ".tone-sound"])
+        for (const { left, top, width: wide, height: high } of boxes(part))
+          if (![left, left + wide].every((x) => isOnRound(boxOf(pool), x, top + high / 4)))
+            faults.push(`${name}: ${part} leaves the pool of light`);
       const meanings = boxes(".word-meaning");
       for (const [index, { left, width: wide }] of meanings.entries())
         if (left + wide > (meanings[index + 1]?.left ?? width))
@@ -124,6 +142,11 @@ function leastGap(texts: readonly Element[]): number {
     .filter(({ box, before }) => before !== undefined && box.top < before.bottom)
     .map(({ box, before }) => box.left - (before?.right ?? 0));
   return Math.min(99, ...gaps);
+}
+
+function isOnRound({ left, top, width, height }: Box, x: number, y: number): boolean {
+  const [across, down] = [(2 * (x - left)) / width - 1, (2 * (y - top)) / height - 1];
+  return across ** 2 + down ** 2 <= 1;
 }
 
 function withRoom(box: Box, room: number): Box {

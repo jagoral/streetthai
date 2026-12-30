@@ -16,6 +16,7 @@ export function listenToLights({ page, signal, getChosen, onChoose }: LightChoic
   const lights = findAll<HTMLElement>(page, ".bulb");
   let pointedAt: number | undefined;
   let staying: ReturnType<typeof setTimeout> | undefined;
+  let mouse: Pick<PointerEvent, "clientX" | "clientY"> | undefined;
 
   function pointAt(at: number | undefined): void {
     if (at === pointedAt) return;
@@ -24,14 +25,17 @@ export function listenToLights({ page, signal, getChosen, onChoose }: LightChoic
     if (at !== undefined && at !== getChosen()) staying = setTimeout(() => onChoose(at), aMoment);
   }
 
-  string.addEventListener(
+  page.addEventListener(
     "pointermove",
-    ({ target, pointerType }) => {
+    ({ target, pointerType, clientX, clientY }) => {
       if (pointerType !== "mouse" || !(target instanceof Element)) return;
+      // PLATFORM: Safari sends a pointermove when the page slides under a mouse that rests.
+      if (mouse?.clientX === clientX && mouse.clientY === clientY) return;
+      mouse = { clientX, clientY };
       const at = lights.findIndex((light) => light === target);
       pointAt(at === -1 ? undefined : at);
     },
-    { signal },
+    { signal, passive: true },
   );
   string.addEventListener("pointerout", () => pointAt(undefined), { signal });
   signal.addEventListener("abort", () => clearTimeout(staying));

@@ -153,12 +153,15 @@ test("a light on the way of the mouse to Play keeps the chosen Topic", async () 
   const { landing } = await mountFilm();
   await jumpTo("lights", landing);
   const light = landing.querySelectorAll(".bulb")[1];
+  let clientX = 100;
   const mouse = (what: "pointermove" | "pointerout") =>
-    light?.dispatchEvent(new PointerEvent(what, { bubbles: true, pointerType: "mouse" }));
+    light?.dispatchEvent(new PointerEvent(what, { bubbles: true, pointerType: "mouse", clientX }));
   mouse("pointermove");
   mouse("pointerout");
+  mouse("pointermove");
   await new Promise((resolve) => setTimeout(resolve, 200));
   expect(shownTopic()).toBe("First words");
+  clientX = 101;
   mouse("pointermove");
   await expect.poll(shownTopic).toBe("Getting to know people");
 });

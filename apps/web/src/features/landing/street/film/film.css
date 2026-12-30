@@ -634,7 +634,7 @@ html[data-snaps]:not([data-glides]) {
   .pool {
     left: 50%;
     top: var(--pool);
-    width: calc(1.26 * var(--W));
+    width: calc(1.45 * var(--W));
     height: calc(0.9 * var(--H));
     translate: -50% 0;
     border-radius: 50%;
@@ -853,6 +853,18 @@ html[data-snaps]:not([data-glides]) {
       --top: calc(var(--bar) - 8px);
     }
 
+    #street-light-hint .row:first-child {
+      display: none;
+    }
+
+    #street-see-all {
+      top: calc(var(--top) + 142 * var(--u) + 1.4 * max(0.71875rem, 22 * var(--u)));
+    }
+
+    .pool {
+      width: calc(1.9 * var(--W));
+    }
+
     #street-door ol {
       top: calc(var(--top) + 112 * var(--u));
     }
@@ -1004,7 +1016,7 @@ html[data-snaps]:not([data-glides]) {
     }
 
     #street-door .say {
-      --f: calc(26 * var(--u));
+      --f: calc(25 * var(--u));
       --air: 0.24em;
     }
 
@@ -1023,7 +1035,7 @@ html[data-snaps]:not([data-glides]) {
     }
 
     #street-door .tone-line {
-      column-gap: 0.5em;
+      column-gap: 0.46em;
     }
 
     #street-door .word-meaning {
@@ -1148,7 +1160,7 @@ html[data-snaps]:not([data-glides]) {
 
     .topic-card .word-meaning {
       font-size: calc(13.5 * var(--u));
-      margin: 0;
+      margin: calc(3 * var(--u)) 0 0;
     }
 
     #street-end .at-home[data-line-at="come"] .tone-line {
