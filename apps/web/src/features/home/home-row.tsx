@@ -97,7 +97,7 @@ export function HomeRow({ answer, voice, playback, note, onLeave }: HomeRowProps
         )}
       >
         <SoundsLink name={openerIn("home", "sounds")} className={soundsClassName}>
-          {soundsTitle}
+          <span className="underline-offset-4 group-hover/way:underline">{soundsTitle}</span>
           <NewLetters />
           <Chevron direction="forward" className="size-4" />
         </SoundsLink>
@@ -109,4 +109,4 @@ export function HomeRow({ answer, voice, playback, note, onLeave }: HomeRowProps
 /** The least room between the answer and the way beside it, in px. */
 const gap = 24;
 const soundsClassName =
-  "group/way inline-flex min-h-6 items-center gap-1.5 rounded-full font-medium whitespace-nowrap text-foreground hover:underline underline-offset-4";
+  "group/way inline-flex min-h-6 items-center gap-1.5 rounded-full font-medium whitespace-nowrap text-foreground";

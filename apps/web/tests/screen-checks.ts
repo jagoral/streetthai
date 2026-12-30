@@ -254,6 +254,13 @@ export function ringContrast(control: Element): number {
   return ring === undefined ? 0 : contrastOn(around, ring);
 }
 
+/** The texts in a control that have a line under them, each with a line of its own. */
+export function underlinedIn(control: Element): (string | null)[] {
+  return [control, ...control.querySelectorAll("*")]
+    .filter((part) => getComputedStyle(part).textDecorationLine.includes("underline"))
+    .map((part) => part.textContent);
+}
+
 /**
  * Waits until an element and everything in it has finished moving into place. Fades that follow the
  * scroll position never finish, so they do not count.

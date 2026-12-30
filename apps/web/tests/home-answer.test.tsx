@@ -7,7 +7,14 @@ import { placesKey } from "../src/features/topics/places.ts";
 import { mountApp, useAppPage, type MountedApp } from "./app-harness.tsx";
 import { phraseCard } from "./ball-ride-harness.tsx";
 import { frozenCatalog, frozenPack } from "./frozen-pack.ts";
-import { boxOf, changeSize, expectNoOverlap, expectReadable, settle } from "./screen-checks.ts";
+import {
+  boxOf,
+  changeSize,
+  expectNoOverlap,
+  expectReadable,
+  settle,
+  underlinedIn,
+} from "./screen-checks.ts";
 
 const { meaning } = replyOf("not-spicy");
 const sentence = page.getByText(/^Each line shows how your voice moves\./);
@@ -36,6 +43,12 @@ test("one answer comes once the phrase was heard to its end, silent, and nothing
   expect(places()).toEqual(before);
   expect(audio.started).toHaveLength(1);
   await expect.poll(saidAnswer).toBe(`They may say: ${meaning}`);
+});
+
+test("under the pointer only the words of the way to the sounds are underlined, not its letters", async () => {
+  await openHome();
+  await way.hover();
+  expect(underlinedIn(way.element())).toEqual(["How to read the sounds"]);
 });
 
 test("a phrase that is stopped before its end brings no answer", async () => {

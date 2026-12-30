@@ -15,7 +15,13 @@ import {
   secondPartOfALongDay,
   warningCatalog,
 } from "./old-phrases-library.ts";
-import { boxOf, expectNoHorizontalOverflow, expectTargets, pressButton } from "./screen-checks.ts";
+import {
+  boxOf,
+  expectNoHorizontalOverflow,
+  expectTargets,
+  pressButton,
+  underlinedIn,
+} from "./screen-checks.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
 
 const wholeLibrary = createContentCatalog("internal", committedLibrary);
@@ -341,7 +347,10 @@ test.each([
     app.audio.setClipTime({ position: 0.4, length: 1 });
     await twoFrames();
     app.audio.finish();
-    await page.getByRole("link", { name: /How to read the sounds/ }).click();
+    const sounds = page.getByRole("link", { name: /How to read the sounds/ });
+    await sounds.hover();
+    expect(underlinedIn(sounds.element())).toEqual(["How to read the sounds"]);
+    await sounds.click();
     await expect.poll(app.address).toMatch(/^\/sounds/);
     app.router.history.back();
     await expect.poll(app.address).toBe(path);
