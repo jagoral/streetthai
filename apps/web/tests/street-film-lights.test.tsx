@@ -195,6 +195,22 @@ test("in both voices the meanings of a line keep apart", async () => {
   }
 });
 
+test("a light that comes to lie under a resting mouse waits until the mouse moves", async () => {
+  await page.viewport(393, 745);
+  const before = await mountFilm();
+  await goTo("lights", before.landing);
+  await userEvent.hover(lightAt(3));
+  await expect.poll(shownTopic).toBe("Everyday reactions");
+
+  window.scrollTo({ top: 0, behavior: "instant" });
+  const { landing } = await mountFilm();
+  await goTo("lights", landing);
+  await expect.poll(() => lightAt(3).element().matches(":hover")).toBe(true);
+  expect(shownTopic()).toBe("First words");
+  await userEvent.hover(lightAt(4));
+  await expect.poll(shownTopic).toBe("About me");
+});
+
 test("on a phone each stop of the lights shows a Topic of its own", async () => {
   await page.viewport(393, 745);
   const { landing } = await mountFilm();
@@ -291,4 +307,12 @@ function withRoom(box: Box, room: number): Box {
     width: width + 2 * room,
     height: height + 2 * room,
   };
+}
+
+function shownTopic(): string | undefined {
+  return document.querySelector(".topic-card:not(.is-out) .topic-name")?.textContent;
+}
+
+function lightAt(at: number) {
+  return page.elementLocator(document.querySelector(`.bulb[data-at="${at}"]`) ?? document.body);
 }

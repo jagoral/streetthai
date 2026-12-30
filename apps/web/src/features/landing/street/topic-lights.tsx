@@ -40,7 +40,9 @@ export function TopicLights({ topics, samples, chosen, onChoose, onSay }: TopicL
           tabIndex={index === chosen ? undefined : -1}
           aria-pressed={index === chosen}
           aria-label={lightLabel(topic, samples.get(topic.id)?.meaning)}
-          onPointerEnter={({ pointerType }) => pointerType === "mouse" && onChoose(index)}
+          onPointerMove={({ pointerType }) => {
+            if (pointerType === "mouse" && index !== chosen) onChoose(index);
+          }}
           onClick={() => onSay(index)}
         />
       ))}
