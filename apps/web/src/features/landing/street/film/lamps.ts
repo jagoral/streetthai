@@ -12,6 +12,8 @@ export interface Lamps {
   light(at: number): void;
   /** Lets a light shine at the stop where the visitor is. */
   choose(at: number, stop: LightStop): void;
+  /** Shows which light a click would choose. */
+  point(at: number | undefined): void;
 }
 
 export interface LampsOptions {
@@ -115,6 +117,10 @@ export function createLamps(options: LampsOptions): Lamps {
       }
       for (const [index, { drawings }] of lamps.entries())
         for (const drawing of drawings) drawing.classList.toggle("is-chosen", index === at);
+    },
+    point(at) {
+      for (const [index, { drawings }] of lamps.entries())
+        for (const drawing of drawings) drawing.classList.toggle("is-pointed", index === at);
     },
   };
 }

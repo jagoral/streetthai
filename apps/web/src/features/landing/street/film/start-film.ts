@@ -283,7 +283,13 @@ function runFilm(
   });
   listenToTab({ page, signal, getShown: () => shownNow });
   for (const place of findAll(film, "section.scene")) wardrobe.attribute(place, "tabindex", "-1");
-  listenToLights({ page, signal, getChosen: () => choice.topicAt, onChoose: onTopic });
+  listenToLights({
+    page,
+    signal,
+    getChosen: () => choice.topicAt,
+    onChoose: onTopic,
+    onPoint: (at) => set().lamps.point(at),
+  });
   listenToSteps({
     page,
     signal,

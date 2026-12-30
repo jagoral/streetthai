@@ -192,12 +192,13 @@ export function markLampsAtDoor(studio: Studio): void {
     const [own, shine] = [sidesOf(r), sidesOf(glow * r)];
     const isAtLogo = own.left < logo.left + logo.width + 8 && own.top < logo.top + logo.height + 8;
     const isCut = shine.left < 0 || shine.top < 0 || shine.right > room.width;
+    const isBehindWall = room.isPhone && shine.top < room.height;
     const isOnTitle =
       own.left < title.left + title.width &&
       own.right > title.left &&
       own.top < title.top + title.height &&
       own.bottom > title.top;
-    return { lamp, shine, isOnTitle, isOut: isAtLogo || isCut };
+    return { lamp, shine, isOnTitle, isOut: isAtLogo || isCut || isBehindWall };
   });
   const isAcrossTitle = lamps.some(({ isOnTitle }) => isOnTitle);
   for (const { lamp, shine, isOut } of lamps)
