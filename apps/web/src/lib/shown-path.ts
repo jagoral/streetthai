@@ -12,5 +12,10 @@ interface OpenPage {
 /** The path of the page that is shown. The address changes before the next page is there. */
 export function shownPath({ matches, location }: OpenPages): string {
   const { pathname } = matches.slice(1).at(-1) ?? location;
-  return pathname.replace(/(?<=.)\/$/, "");
+  return withoutSlash(pathname);
+}
+
+/** `/terms/` and `/terms` are one page. */
+export function withoutSlash(path: string): string {
+  return path.replace(/(?<=.)\/$/, "");
 }

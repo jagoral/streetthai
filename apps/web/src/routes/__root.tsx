@@ -8,6 +8,7 @@ import {
   useChildMatches,
   createRootRouteWithContext,
   useHydrated,
+  useRouter,
   useRouterState,
 } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, type ReactNode, useState } from "react";
@@ -36,6 +37,7 @@ import type { EndedSessionProps } from "../features/account/ended-session.tsx";
 import { RailAccount } from "../features/account/rail-account.tsx";
 import { landingPhrases } from "../features/landing/landing-content.ts";
 import { landingPaths } from "../features/landing/landing-marks.tsx";
+import { startOnWayToLearn } from "../features/landing/way-to-learn.ts";
 import { useOwnWords } from "../features/conversation/own-words.ts";
 import type { ConversationStore } from "../features/conversation/conversation-store.ts";
 import { useLearner } from "../features/learner/use-learner-voice.ts";
@@ -194,6 +196,8 @@ function RootComponent() {
   useEffect(offerLaunchImagesOnIos, []);
   useEffect(() => void saved.load(), [saved]);
   useEffect(() => refreshWhenBack(window, db.learner.refresh), [db]);
+  const { history } = useRouter();
+  useEffect(() => startOnWayToLearn(history, db.learner), [history, db]);
   useEffect(
     () => watchPresses(window, { sounds: clickSounds, setting: clickSoundsSetting }),
     [clickSounds, clickSoundsSetting],
