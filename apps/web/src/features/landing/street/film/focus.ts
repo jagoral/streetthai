@@ -15,9 +15,11 @@ export function listenToFocus(options: FocusOptions): void {
   page.addEventListener(
     "focusin",
     ({ target }) => {
-      if (!(target instanceof HTMLElement) || !target.matches(":focus-visible")) return;
+      if (!(target instanceof HTMLElement)) return;
       const scene = target.closest<HTMLElement>(".scene");
       if (scene === null) return;
+      const isElsewhere = scene.classList.contains("is-gone");
+      if (!isElsewhere && !target.matches(":focus-visible")) return;
       const { at, to } = target.dataset;
       const bulb = isPhone() && at !== undefined ? stopOfLight(Number(at)) : undefined;
       const place = getMap().placeOf(stopNamed(to ?? bulb ?? scene.dataset["stop"]));
