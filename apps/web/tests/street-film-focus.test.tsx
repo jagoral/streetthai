@@ -2,7 +2,7 @@ import { beforeEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { useLandingStyles } from "./landing-harness.tsx";
 import { newlySeenStreet } from "../src/features/landing/street/remembered.ts";
-import { mountFilm } from "./street-film-harness.tsx";
+import { jumpTo, mountFilm } from "./street-film-harness.tsx";
 
 useLandingStyles();
 
@@ -99,19 +99,48 @@ test("a key that leads on leaves no focus ring on the Play that was clicked befo
 });
 
 test("whoever comes back from a Topic of the list has the focus on its name again", async () => {
-  const name = "Muay Thai";
-  const row = () => page.getByRole("link", { name, exact: true }).element();
   const remembered = newlySeenStreet();
   await mountFilm({ remembered });
-  row().scrollIntoView({ block: "center" });
+  rowOfList().scrollIntoView({ block: "center" });
   const place = window.scrollY;
-  row().addEventListener("click", (event) => event.preventDefault());
-  row().dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+  rowOfList().addEventListener("click", (event) => event.preventDefault());
+  rowOfList().dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
   await mountFilm({ remembered }, () => window.scrollTo({ top: place, behavior: "instant" }));
-  expect(document.activeElement).toBe(row());
+  expect(document.activeElement).toBe(rowOfList());
+  expect(window.scrollY).toBe(place);
+});
+
+test("the focus comes back also when the page finds its old place only after the film began", async () => {
+  const remembered = newlySeenStreet();
+  await mountFilm({ remembered });
+  rowOfList().scrollIntoView({ block: "center" });
+  const place = window.scrollY;
+  rowOfList().addEventListener("click", (event) => event.preventDefault());
+  rowOfList().dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+  await mountFilm({ remembered }, () => window.scrollTo({ top: 0, behavior: "instant" }));
+  expect(document.activeElement).toBe(document.body);
+  window.scrollTo({ top: place, behavior: "instant" });
+  await expect.poll(() => document.activeElement).toBe(rowOfList());
+  expect(window.scrollY).toBe(place);
+});
+
+test("Tab at the second stop of the lights stays at that stop", async () => {
+  const { landing } = await mountFilm();
+  await jumpTo("roof", landing);
+  const place = window.scrollY;
+  landing.querySelector<HTMLElement>(".topic-card:not(.is-out) .change-word")?.focus();
+  await userEvent.tab({ shift: true });
+  await userEvent.tab({ shift: true });
+  expect(document.activeElement?.closest("#street-topic")).not.toBeNull();
+  expect(document.activeElement?.matches(":focus-visible")).toBe(true);
+  await new Promise((resolve) => setTimeout(resolve, 100));
   expect(window.scrollY).toBe(place);
 });
 
 function topicShown(): string | null | undefined {
   return document.querySelector(".topic-card:not(.is-out) .topic-name")?.textContent;
+}
+
+function rowOfList() {
+  return page.getByRole("link", { name: "Muay Thai", exact: true }).element();
 }

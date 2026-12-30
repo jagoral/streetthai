@@ -14,13 +14,23 @@ export function rememberFollowedLink(page: HTMLElement, signal: AbortSignal): vo
   );
 }
 
-export function focusFollowedLink(page: HTMLElement): void {
-  const way = followed;
+/** The page may find its old place only after the film began, so this looks again until the visitor does something. */
+export function focusFollowedLink(page: HTMLElement, signal: AbortSignal): void {
+  let way = followed;
   followed = null;
-  if (way === null || document.activeElement !== document.body) return;
-  const link = findAll<HTMLElement>(page, "a").find((one) => {
-    const { top, bottom } = one.getBoundingClientRect();
-    return one.getAttribute("href") === way && top >= 0 && bottom <= window.innerHeight;
-  });
-  link?.focus({ preventScroll: true });
+  const look = () => {
+    if (way === null || document.activeElement !== document.body) return;
+    const link = findAll<HTMLElement>(page, "a").find((one) => {
+      const { top, bottom } = one.getBoundingClientRect();
+      return one.getAttribute("href") === way && top >= 0 && bottom <= window.innerHeight;
+    });
+    if (link === undefined) return;
+    way = null;
+    link.focus({ preventScroll: true });
+  };
+  look();
+  if (way === null) return;
+  window.addEventListener("scroll", look, { passive: true, signal });
+  for (const own of ["pointerdown", "touchstart", "wheel", "keydown"])
+    window.addEventListener(own, () => (way = null), { capture: true, passive: true, signal });
 }

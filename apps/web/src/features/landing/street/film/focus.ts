@@ -10,11 +10,13 @@ export interface FocusOptions {
   readonly page: HTMLElement;
   readonly signal: AbortSignal;
   getMap(): SceneMap;
+  /** Where the visitor is. The lights have three stops on a phone, and all belong to one scene. */
+  getScene(): StopName | undefined;
   isPhone(): boolean;
 }
 
 export function listenToFocus(options: FocusOptions): void {
-  const { page, signal, getMap, isPhone } = options;
+  const { page, signal, getMap, getScene, isPhone } = options;
   page.addEventListener(
     "focusin",
     ({ target }) => {
@@ -26,7 +28,8 @@ export function listenToFocus(options: FocusOptions): void {
       const { at, to } = target.dataset;
       if (!isElsewhere && to !== undefined) return;
       const bulb = isPhone() && at !== undefined ? stopOfLight(Number(at)) : undefined;
-      const place = getMap().placeOf(stopNamed(to ?? bulb ?? scene.dataset["stop"]));
+      const here = isElsewhere ? undefined : getScene();
+      const place = getMap().placeOf(stopNamed(to ?? bulb ?? here ?? scene.dataset["stop"]));
       holdAgainstFocusScroll(place);
     },
     { signal },

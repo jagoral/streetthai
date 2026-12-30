@@ -269,12 +269,13 @@ function runFilm(
     clink: createClink(signal),
     wake: loop.wake,
   });
-  focusFollowedLink(page);
+  focusFollowedLink(page, signal);
   rememberFollowedLink(page, signal);
   listenToFocus({
     page,
     signal,
     getMap: () => set().map,
+    getScene: () => scene,
     isPhone: () => getStudio().room.isPhone,
   });
   for (const place of findAll(film, "section.scene")) wardrobe.attribute(place, "tabindex", "-1");
