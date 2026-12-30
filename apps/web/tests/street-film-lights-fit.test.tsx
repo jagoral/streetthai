@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { page } from "vitest/browser";
 import { boxOf, type Box } from "./screen-checks.ts";
-import { meets, useStreetPage, mountFilm, goTo, isInPicture } from "./street-film-harness.tsx";
+import { meets, useStreetPage, mountFilm, jumpTo, isInPicture } from "./street-film-harness.tsx";
 
 useStreetPage();
 
@@ -16,7 +16,7 @@ test.for([
   async ([width, height]) => {
     await page.viewport(width, height);
     const { landing } = await mountFilm();
-    await goTo("lights", landing);
+    await jumpTo("lights", landing);
     const faults: string[] = [];
     for (const light of landing.querySelectorAll<HTMLElement>(".bulb")) {
       light.click();
@@ -71,7 +71,7 @@ test.for([
   async ([width, height]) => {
     await page.viewport(width, height);
     const { landing } = await mountFilm();
-    await goTo("lights", landing);
+    await jumpTo("lights", landing);
     const others = "#street-lights :is(h2, .row, #street-see-all), #street-bar :is(a, button)";
     const words = [...document.querySelectorAll(others)].filter(isInPicture).map(boxOf);
     expect(words.length).toBeGreaterThan(3);
@@ -100,8 +100,7 @@ test.for([
 test("on a phone the card of a Topic with a price says so beside its picture", async () => {
   await page.viewport(360, 640);
   const { landing } = await mountFilm();
-  await goTo("lights", landing);
-  await userEvent.keyboard("{PageDown}");
+  await jumpTo("roof", landing);
   const part = (name: string) => landing.querySelector(`.topic-card:not(.is-out) ${name}`);
   await expect.poll(() => part(".topic-access")?.textContent).toBe("7-day free trial");
   const [access, link, picture] = [".topic-access", ".to-topic", ".topic-picture"].map((name) => {

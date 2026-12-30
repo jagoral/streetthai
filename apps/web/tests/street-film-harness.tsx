@@ -77,6 +77,32 @@ export async function goTo(scene: string, landing: HTMLElement): Promise<void> {
   throw new Error(`no key leads to ${scene}`);
 }
 
+/** Puts the page at a scene at once. `goTo` walks there by key, so it stays where the way matters. */
+export async function jumpTo(scene: SceneName, landing: HTMLElement): Promise<void> {
+  const stops = [...landing.querySelectorAll<HTMLElement>(".stop")];
+  const stop = scene === "end" ? stops.at(-1) : stops[scenesInOrder.indexOf(scene)];
+  if (stop === undefined) throw new Error(`no stop for ${scene}`);
+  window.scrollTo({ top: stop.offsetTop, behavior: "instant" });
+  const shown = () => landing.querySelector<HTMLElement>("#street-bar")?.dataset["scene"];
+  await expect.poll(shown, { interval: 16 }).toBe(scene);
+}
+
+const scenesInOrder = [
+  "glass",
+  "app",
+  "stall",
+  "ride",
+  "driver",
+  "far",
+  "near",
+  "door",
+  "lights",
+  "roof",
+  "last-light",
+] as const;
+
+type SceneName = (typeof scenesInOrder)[number] | "end";
+
 export function push(landing: HTMLElement, deltaY: number): void {
   const event = new WheelEvent("wheel", { deltaY, bubbles: true, cancelable: true });
   landing.querySelector("#street-stage")?.dispatchEvent(event);

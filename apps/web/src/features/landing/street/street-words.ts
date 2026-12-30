@@ -21,15 +21,10 @@ export const streetWords = {
     aside: "It’s another way of saying hello.",
   },
   lights: {
-    further: {
-      roof: ["Buses, hotels", "and rainy days"],
-      "last-light": ["Friends, beach days", "and birthdays"],
-    },
     hint: {
       what: "Each light is a topic.",
       mouse: "Click one to hear a phrase.",
       touch: "Tap one to hear a phrase.",
-      further: "Tap a light to hear a phrase.",
     },
     string: "Topics, one light each",
     chosen: "The topic you chose",
@@ -59,7 +54,6 @@ export function countedWords(street: StreetContent, freePhrases: number) {
   return {
     lights: [`${all} topics.`, `${capital(spelled(free.length))} are free.`],
     free: `${free.length} free topics`,
-    which: { roof: "Topics 8 to 17.", "last-light": `Topics 18 to ${all}.` },
     all: `All ${all} topics`,
     seeAll: `See all ${all} topics`,
     withPass: `Free for ${FREE_TRIAL_DAYS} days, then ${PASS_PRICE} a month`,

@@ -175,16 +175,6 @@ export function StreetScenes({
         <h2 className="title">
           <Lines of={words.lights} />
         </h2>
-        {(["roof", "last-light"] as const).map((stop) => (
-          <Fragment key={stop}>
-            <p className={cn("title further", stop)} aria-hidden="true">
-              <Lines of={streetWords.lights.further[stop]} />
-            </p>
-            <p className={cn("light-hint further", stop)} aria-hidden="true">
-              {words.which[stop]} {streetWords.lights.hint.further}
-            </p>
-          </Fragment>
-        ))}
         <p id="street-light-hint" className="light-hint">
           <span className="row">{streetWords.lights.hint.what}</span>{" "}
           <span className="row">

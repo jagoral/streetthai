@@ -6,7 +6,7 @@ import {
   meets,
   useStreetPage,
   mountFilm,
-  goTo,
+  jumpTo,
   scenesInPicture,
   isInPicture,
   strengthOf,
@@ -17,7 +17,7 @@ useStreetPage();
 test("whoever turns the phone at the lights keeps the chosen Topic", async () => {
   await page.viewport(393, 745);
   const { landing } = await mountFilm();
-  await goTo("lights", landing);
+  await jumpTo("lights", landing);
   await userEvent.keyboard("{PageDown}");
   const shown = () => landing.querySelector(".topic-card:not(.is-out) .topic-name")?.textContent;
   await expect.poll(shown).toBe("At a hotel");
@@ -35,7 +35,7 @@ test("whoever turns the phone at the lights keeps the chosen Topic", async () =>
 test("whoever turns the phone in the list still sees the row they were reading", async () => {
   await page.viewport(393, 745);
   const { landing } = await mountFilm();
-  await goTo("lights", landing);
+  await jumpTo("lights", landing);
   landing.querySelector<HTMLElement>("#street-see-all")?.click();
   const rows = [...landing.querySelectorAll<HTMLElement>(".topic-row")];
   const row = rows[14];
@@ -60,7 +60,7 @@ test.for([
   async ([width, height]) => {
     await page.viewport(width, height);
     const { landing } = await mountFilm();
-    await goTo("lights", landing);
+    await jumpTo("lights", landing);
     landing.querySelector<HTMLElement>("#street-see-all")?.click();
     expect(window.location.hash).toBe("");
     expect(document.activeElement?.id).toBe("all-topics");
@@ -75,7 +75,7 @@ test.for([
 test("a light says its phrase, and the next one ends it", async () => {
   await page.viewport(1440, 900);
   const { landing, audio } = await mountFilm();
-  await goTo("lights", landing);
+  await jumpTo("lights", landing);
   const lights = [...landing.querySelectorAll<HTMLElement>(".bulb")];
   lights[14]?.click();
   expect(audio.started).toHaveLength(1);
@@ -102,13 +102,8 @@ test.for([
   async ([width, height]) => {
     await page.viewport(width, height);
     const { landing } = await mountFilm();
-    await goTo("lights", landing);
-    await userEvent.keyboard("{PageDown}");
-    await userEvent.keyboard("{PageDown}");
-    const shown = () => landing.querySelector(".topic-card:not(.is-out) .topic-name")?.textContent;
-    await expect.poll(shown).toBe("Plans with friends");
-    const stop = landing.querySelectorAll<HTMLElement>(".stop")[10];
-    await expect.poll(() => Math.abs(window.scrollY - (stop?.offsetTop ?? 0))).toBeLessThan(1);
+    await jumpTo("last-light", landing);
+    await expect.poll(shownTopic).toBe("Plans with friends");
     const title = landing.querySelector("#street-lights h2");
     if (title === null) throw new Error("The lights have no title.");
     const words = document.createRange();
@@ -141,13 +136,13 @@ test("on the narrowest phone the name in the bar stays clear of the sound button
 test("a light that comes to lie under a resting mouse waits until the mouse moves", async () => {
   await page.viewport(393, 745);
   const before = await mountFilm();
-  await goTo("lights", before.landing);
+  await jumpTo("lights", before.landing);
   await userEvent.hover(lightAt(3));
   await expect.poll(shownTopic).toBe("Everyday reactions");
 
   window.scrollTo({ top: 0, behavior: "instant" });
   const { landing } = await mountFilm();
-  await goTo("lights", landing);
+  await jumpTo("lights", landing);
   await expect.poll(() => lightAt(3).element().matches(":hover")).toBe(true);
   expect(shownTopic()).toBe("First words");
   await userEvent.hover(lightAt(4));
@@ -157,7 +152,7 @@ test("a light that comes to lie under a resting mouse waits until the mouse move
 test("a light on the way of the mouse to Play keeps the chosen Topic", async () => {
   await page.viewport(1440, 900);
   const { landing } = await mountFilm();
-  await goTo("lights", landing);
+  await jumpTo("lights", landing);
   const light = landing.querySelectorAll(".bulb")[1];
   const mouse = (what: "pointermove" | "pointerout") =>
     light?.dispatchEvent(new PointerEvent(what, { bubbles: true, pointerType: "mouse" }));
@@ -171,7 +166,7 @@ test("a light on the way of the mouse to Play keeps the chosen Topic", async () 
 
 test("no word slides through the logo on the way from the last scene to the list", async () => {
   const { landing } = await mountFilm();
-  await goTo("end", landing);
+  await jumpTo("end", landing);
   const bar = document.querySelector("#street-bar");
   if (bar === null) throw new Error("The page has no bar.");
   expect(getComputedStyle(bar).backgroundColor).toBe("rgb(17, 45, 78)");
@@ -180,7 +175,7 @@ test("no word slides through the logo on the way from the last scene to the list
 test("on a phone each stop of the lights shows a Topic of its own", async () => {
   await page.viewport(393, 745);
   const { landing } = await mountFilm();
-  await goTo("lights", landing);
+  await jumpTo("lights", landing);
   const shown = () => landing.querySelector(".topic-card:not(.is-out) .topic-name")?.textContent;
   expect(shown()).toBe("First words");
   const title = () =>
@@ -223,7 +218,7 @@ test.for([
   async ([width, height]) => {
     await page.viewport(width, height);
     const { landing } = await mountFilm();
-    await goTo("lights", landing);
+    await jumpTo("lights", landing);
     const beam = landing.querySelector<HTMLElement>("#street-beam");
     const lights = [...landing.querySelectorAll<HTMLElement>(".bulb")];
     const stops = width < 760 ? [4, 7, 14, 7, 20, 16] : [4, 23];
@@ -259,7 +254,7 @@ test.for([
   async ([width, height]) => {
     await page.viewport(width, height);
     const { landing } = await mountFilm();
-    await goTo("door", landing);
+    await jumpTo("door", landing);
     const logo = document.querySelector("#street-bar .logo");
     if (logo === null) throw new Error("The bar has no logo.");
     const drawings = [

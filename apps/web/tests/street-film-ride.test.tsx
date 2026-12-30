@@ -11,6 +11,7 @@ import {
   useStreetPage,
   mountFilm,
   goTo,
+  jumpTo,
   inScene,
   isInPicture,
 } from "./street-film-harness.tsx";
@@ -43,7 +44,7 @@ test.for(rideWindows)(
   async (size) => {
     await page.viewport(...size);
     const { landing } = await mountFilm();
-    await goTo("ride", landing);
+    await jumpTo("ride", landing);
     const sides = ["#street-ride h2", "#street-road", '[data-thing="road-words"] text'].map(
       (part) => {
         const seen = [...landing.querySelectorAll(part)]
@@ -138,7 +139,7 @@ test("whoever turned the phone and back finds Play of the ride clear of the titl
   await expect.poll(isPhone).toBe(false);
   await changeSize(393, 745);
   await expect.poll(isPhone).toBe(true);
-  await goTo("ride", landing);
+  await jumpTo("ride", landing);
   const [title, play] = ["#street-ride h2", "#street-road"].map((part) =>
     landing.querySelector(part),
   );
@@ -155,7 +156,7 @@ test.for([
   async ([wide, high]) => {
     await page.viewport(wide, high);
     const { landing } = await mountFilm();
-    await goTo("door", landing);
+    await jumpTo("door", landing);
     const words = [
       ...landing.querySelectorAll("#street-door .answers > .say:not(.is-out) .for-whom"),
     ];
@@ -169,7 +170,7 @@ test.for([
 
 test("the voice ends when somebody leaves the ride", async () => {
   const { landing } = await mountFilm();
-  await goTo("ride", landing);
+  await jumpTo("ride", landing);
   landing.querySelector<HTMLElement>("#street-road")?.click();
   await expect.poll(() => landing.querySelector(".sounds-now")?.id).toBe("street-road");
   await userEvent.keyboard("{PageUp}");
@@ -179,7 +180,7 @@ test("the voice ends when somebody leaves the ride", async () => {
 test("the polite word of the ride says it with the other voice, on a road with its tone", async () => {
   await page.viewport(393, 745);
   const { landing } = await mountFilm();
-  await goTo("ride", landing);
+  await jumpTo("ride", landing);
   const roads = () =>
     textsOf(landing, "street-road-line", "path", (line) => line.getAttribute("d"));
   const words = () => textsOf(landing, "street-words", "text", (word) => word.textContent);

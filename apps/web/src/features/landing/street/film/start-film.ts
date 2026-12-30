@@ -11,6 +11,7 @@ import { fitTopicLine } from "./home-places.ts";
 import { windowSeen, type WindowSeen } from "./film-window.ts";
 import { focusScene, listenToFocus } from "./focus.ts";
 import { createGlide, jumpTo } from "./glide.ts";
+import { writeFurtherTitles } from "./further-titles.ts";
 import { listenToHandle } from "./handle.ts";
 import { listenToLights } from "./light-choice.ts";
 import { firstLights, isLightStop, stopOfLight, type LightStop } from "./light-stops.ts";
@@ -250,6 +251,7 @@ function runFilm(
     building?.abort();
     ruler.remove();
   });
+  writeFurtherTitles({ page, topics: street.topics.length, signal });
   build();
   window.addEventListener("resize", fitWindow, { signal });
   const getStudio = () => set().studio;

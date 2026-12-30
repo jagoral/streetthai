@@ -10,6 +10,22 @@ export const firstLights: ReadonlyMap<Shown, number> = new Map([
 const firstOfRoof = 7;
 const firstOfLastPart = 17;
 
+/** What stands over the lights at the second and the third stop of a phone, from which light to which. */
+export const furtherStops = [
+  {
+    stop: "roof",
+    title: ["Buses, hotels", "and rainy days"],
+    from: firstOfRoof,
+    to: firstOfLastPart,
+  },
+  {
+    stop: "last-light",
+    title: ["Friends, beach days", "and birthdays"],
+    from: firstOfLastPart,
+    to: undefined,
+  },
+] as const;
+
 export type LightStop = "lights" | "roof" | "last-light";
 
 export function isLightStop(shown: Shown | undefined): shown is LightStop {

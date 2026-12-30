@@ -11,6 +11,7 @@ import {
   mountFilm,
   writtenOf,
   goTo,
+  jumpTo,
   push,
   inScene,
   scenesInPicture,
@@ -231,7 +232,7 @@ test("a tap that comes just after a scene began to speak does not stop it", asyn
 
 test("whoever turns the phone stays in the same scene", async () => {
   const { landing } = await mountFilm();
-  await goTo("end", landing);
+  await jumpTo("end", landing);
   await changeSize(844, 390);
   await expect.poll(() => scenesInPicture(landing)).toEqual(["street-end"]);
   expect(window.scrollY).toBe(9 * 390);
@@ -249,7 +250,7 @@ test("a clip that does not load says so, and the next one takes the words away",
 
 test("whoever pulls the ball down turns far into near", async () => {
   const { landing } = await mountFilm();
-  await goTo("tone", landing);
+  await jumpTo("far", landing);
   expect(wordInPicture(landing)).toBe("glai");
   const [stage = landing, ball = landing] = landing.querySelectorAll("#street-stage, .handle");
   const { left, bottom } = boxOf(ball);
@@ -282,7 +283,7 @@ test("a button that left the picture gives the focus back, so that Space leads o
 
 test("whoever comes back up from the list finds the last scene drawn", async () => {
   const { landing } = await mountFilm();
-  await goTo("end", landing);
+  await jumpTo("end", landing);
   const night = [...landing.querySelectorAll<HTMLElement>('[data-thing^="night"]')];
   const drawn = () => night.some((holder) => !holder.hidden);
   await expect.poll(drawn).toBe(true);

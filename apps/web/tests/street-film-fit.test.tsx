@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { boxOf } from "./screen-checks.ts";
-import { goTo, inScene, mountFilm, useStreetPage } from "./street-film-harness.tsx";
+import { jumpTo, inScene, mountFilm, useStreetPage } from "./street-film-harness.tsx";
 
 useStreetPage();
 
@@ -13,7 +13,7 @@ test.for([
   async ([width, height]) => {
     await page.viewport(width, height);
     const { landing } = await mountFilm();
-    await goTo("door", landing);
+    await jumpTo("door", landing);
     const door = landing.querySelector("#street-night-room");
     const words = [...landing.querySelectorAll("#street-door .say:not(.is-out) .for-whom")];
     expect(words).toHaveLength(2);
