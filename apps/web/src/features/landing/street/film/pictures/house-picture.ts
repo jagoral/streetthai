@@ -15,13 +15,15 @@ ${tinted(shape("M22 150H128C150 190 60 300 -160 420C-620 670 -900 860 -1200 2400
   };
 }
 
+export const highWall = { x: -640, y: -760, width: 1400, height: 890 };
+
 export function drawHighWall(): string {
-  const planks = Array.from({ length: 34 }, (_, index) => `M-900 ${-60 - index * 14}H1000`);
+  const planks = Array.from({ length: 50 }, (_, index) => `M-640 ${-60 - index * 14}H760`);
   return named(
     "high-wall",
-    box({ x: -900, y: -520, width: 1900, height: 460 }, "#395071") +
-      box({ x: -900, y: -62, width: 762, height: 190 }, "#395071") +
-      box({ x: 248, y: -62, width: 752, height: 190 }, "#395071") +
+    box({ x: -640, y: -760, width: 1400, height: 700 }, "#395071") +
+      box({ x: -640, y: -62, width: 504, height: 190 }, "#395071") +
+      box({ x: 246, y: -62, width: 514, height: 190 }, "#395071") +
       stroke(planks.join(""), "#334968", 1.1),
   );
 }

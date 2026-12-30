@@ -2,6 +2,7 @@ import { glassRims, teaSurface } from "../tea-glass.ts";
 import { appPlaceAt } from "./app-places.ts";
 import type { Camera } from "./camera.ts";
 import { landing, passed, soft, travelled } from "./numbers.ts";
+import { highWall } from "./pictures/house-picture.ts";
 import {
   drawCup,
   groundColour,
@@ -201,7 +202,7 @@ export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
           {
             name: "high-wall",
             markup: parts.highWall,
-            box: { x: -900, y: -520, width: 1900, height: 650 },
+            box: highWall,
             placeAt: shown(
               onHill,
               (time) =>

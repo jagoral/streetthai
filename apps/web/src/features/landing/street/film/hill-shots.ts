@@ -18,8 +18,9 @@ export function hillShots(
       zoom: zoom * night.unitsPerDayUnit,
     });
   const nearZoom = isPhone ? (height * (isLow ? 0.8 : 0.89)) / 844 : (width * 0.535) / 260;
+  const wordsOverDoor = (isLow ? 576 : 626) * unit + 2 * Math.max(0, 42 - 46 * unit);
   const doorZoom = isPhone
-    ? Math.min(width / 124, (height * (isLow ? 0.97 : 0.93) - (isLow ? 576 : 626) * unit) / 106)
+    ? Math.min(width / 124, (height * (isLow ? 0.97 : 0.93) - wordsOverDoor) / 106)
     : 4.8 * unit;
   const farZoom = isPhone ? width / 1250 : 0.4 * unit;
   const lampZoom = isPhone ? width / 139 : Math.max(1.5 * unit, width / 1010);

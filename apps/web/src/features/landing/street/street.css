@@ -587,13 +587,6 @@
     width: auto;
   }
 
-  @media (max-width: 340px) {
-    .logo {
-      gap: 7px;
-      font-size: 1.0625rem;
-    }
-  }
-
   .small-start {
     position: relative;
     display: inline-flex;
@@ -1090,6 +1083,13 @@
       font-size: min(max(calc(1.1875rem * var(--least)), calc(21 * var(--u))), calc(23 * var(--u)));
     }
 
+    @media (max-width: 340px) {
+      #street-bar .logo {
+        gap: 7px;
+        font-size: min(1.0625rem, calc(21.5 * var(--u)));
+      }
+    }
+
     #street-bar .small-start {
       font-size: min(max(calc(1rem * var(--least)), calc(18 * var(--u))), calc(20 * var(--u)));
     }
@@ -1316,6 +1316,7 @@
 
   @media (min-aspect-ratio: 6/5) and (max-height: 539px) {
     --least: 0.75;
+    --sea: calc(75svh + 44 * var(--u) + 20px);
 
     #street-glass .say {
       top: calc(var(--H) * 0.4 - 31px);
@@ -1323,6 +1324,7 @@
 
     #street-glass .start-part {
       top: calc(var(--H) * 0.34);
+      width: max(calc(498 * var(--u)), 230px);
     }
   }
 

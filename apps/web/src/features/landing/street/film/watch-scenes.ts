@@ -25,7 +25,8 @@ export function watchScenes(options: WatchOptions): void {
   let resting: number | undefined;
   let passed: Shown | undefined;
   let middle = Number.NaN;
-  let quiet: ReturnType<typeof setTimeout> | undefined;
+  let arriving: number | undefined;
+  let arrival: ReturnType<typeof setTimeout> | undefined;
 
   function prepare(around: number): void {
     if (middle === around) return;
@@ -61,34 +62,43 @@ export function watchScenes(options: WatchOptions): void {
       onPass(shown);
     }
     const inFilm = Math.min(at, map.scenes.length - 1);
-    if (Math.abs(inFilm - middle) > 1 + nearRest) prepare(Math.round(inFilm));
+    if (Math.abs(inFilm - middle) > 1 + pastScene) prepare(Math.round(inFilm));
     const nearest = Math.round(at);
     const isAtRest = Math.abs(at - nearest) < nearRest && nearest < map.scenes.length;
     if (resting !== undefined && !(isAtRest && nearest === resting)) {
       onLeave();
       resting = undefined;
     }
-    clearTimeout(quiet);
-    if (isAtRest && resting === undefined)
-      quiet = setTimeout(() => {
-        resting = nearest;
-        prepare(nearest);
-        const name = map.scenes[nearest]?.name;
-        if (name !== undefined) onArrive(name);
-      }, afterLastMove);
+    waitAt(isAtRest && resting === undefined ? nearest : undefined);
+  }
+
+  function waitAt(scene: number | undefined): void {
+    if (scene === arriving) return;
+    clearTimeout(arrival);
+    arriving = scene;
+    if (scene !== undefined) arrival = setTimeout(() => arriveAt(scene), untilSettled);
+  }
+
+  function arriveAt(scene: number): void {
+    arriving = undefined;
+    resting = scene;
+    prepare(scene);
+    const name = map.scenes[scene]?.name;
+    if (name !== undefined) onArrive(name);
   }
 
   prepare(Math.min(Math.round(window.scrollY / map.gap), map.scenes.length - 1));
   look();
   window.addEventListener("scroll", look, { passive: true, signal });
   signal.addEventListener("abort", () => {
-    clearTimeout(quiet);
+    clearTimeout(arrival);
     root.removeAttribute(snaps);
   });
 }
 
-const nearRest = 0.004;
-const afterLastMove = 90;
+const nearRest = 0.01;
+const pastScene = 0.004;
+const untilSettled = 90;
 const snaps = "data-snaps";
 
 const scenesOfLights: ReadonlySet<Shown> = new Set(["lights", "roof", "last-light"]);
