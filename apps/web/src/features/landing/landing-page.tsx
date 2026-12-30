@@ -22,6 +22,7 @@ import {
   type StreetChoice,
   type StreetFilm,
 } from "./street/street-film.ts";
+import { newlySeenStreet, type RememberedStreet } from "./street/remembered.ts";
 import { SoundButton } from "./street/sound-button.tsx";
 import { StreetFoot, StreetQuestions } from "./street/street-questions.tsx";
 import { Lines, StreetScenes } from "./street/street-scenes.tsx";
@@ -46,6 +47,7 @@ export interface LandingPageProps {
   loadFilm?: LoadStreetFilm;
   /** Loads one phrase of each Topic. */
   loadTopicLines: () => Promise<readonly TopicLine[]>;
+  remembered?: RememberedStreet | undefined;
 }
 
 export type StartPlace = "first" | "bar" | "last";
@@ -72,6 +74,7 @@ export function LandingPage({
   takeEarly,
   loadFilm,
   loadTopicLines,
+  remembered,
 }: LandingPageProps) {
   const act = resume?.onResume ?? onStart;
   const hasTakenEarly = useRef(false);
@@ -105,13 +108,14 @@ export function LandingPage({
       first={first}
       loadFilm={loadFilm}
       loadTopicLines={loadTopicLines}
+      remembered={remembered}
     />
   );
 }
 
 interface StreetPageProps extends Pick<
   LandingPageProps,
-  "audio" | "account" | "startRefs" | "loadTopicLines"
+  "audio" | "account" | "startRefs" | "loadTopicLines" | "remembered"
 > {
   street: StreetContent;
   freePhrases: number;
@@ -136,12 +140,14 @@ function StreetPage({
   first,
   loadFilm = loadStreetFilm,
   loadTopicLines,
+  remembered,
 }: StreetPageProps) {
   const page = useRef<HTMLDivElement>(null);
   const film = useRef<StreetFilm>(undefined);
-  const [choice, setChoice] = useState<StreetChoice>(firstChoice);
+  const [memory] = useState(() => remembered ?? newlySeenStreet());
+  const [choice, setChoice] = useState<StreetChoice>(memory.choice);
   const newest = useRef(choice);
-  const [samples, setSamples] = useState<TopicSamples>(noSamples);
+  const [samples, setSamples] = useState<TopicSamples>(memory.samples);
   const [hasFilm, setHasFilm] = useState(false);
   const [isSoundOn, setIsSoundOn] = useState<boolean>();
   const [hasTrouble, setHasTrouble] = useState(false);
@@ -157,9 +163,10 @@ function StreetPage({
   useEffect(() => {
     if (!isLive) return undefined;
     let isHere = true;
-    void Promise.all([loadFilm(), loadTopicLines().then(samplesOf, () => noSamples)])
+    void Promise.all([loadFilm(), loadTopicLines().then(samplesOf, () => memory.samples)])
       .then(([startFilm, loaded]) => {
         if (!isHere || page.current === null) return;
+        memory.samples = loaded;
         flushSync(() => setSamples(loaded));
         film.current = startFilm({
           page: page.current,
@@ -181,12 +188,13 @@ function StreetPage({
       film.current?.end();
       film.current = undefined;
     };
-  }, [audio, isLive, loadFilm, loadTopicLines, street]);
+  }, [audio, isLive, loadFilm, loadTopicLines, memory, street]);
 
   useLayoutEffect(() => {
     newest.current = choice;
+    memory.choice = choice;
     film.current?.follow(choice);
-  }, [choice]);
+  }, [choice, memory]);
 
   function say(button: HTMLElement): void {
     if (film.current !== undefined) return film.current.say(button);
@@ -282,6 +290,7 @@ function StreetPage({
           topics={street.topics}
           samples={samples}
           isOther={choice.isOther}
+          isLive={isLive}
           words={words}
           onSay={say}
         />
@@ -296,9 +305,6 @@ function StreetPage({
     </div>
   );
 }
-
-const firstChoice: StreetChoice = { isOther: false, answer: "eaten", topicAt: 2 };
-const noSamples: TopicSamples = new Map();
 
 interface FirstStartProps extends Pick<LandingPageProps, "resume" | "account"> {
   startRef: Ref<HTMLButtonElement> | undefined;

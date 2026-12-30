@@ -2,7 +2,6 @@ import { useRef, type KeyboardEvent } from "react";
 import { cn } from "../../../lib/utils.ts";
 import type { StreetTopic, TopicSamples } from "./street-content.ts";
 import { lightLabel, streetWords } from "./street-words.ts";
-import { TopicName } from "./topic-card.tsx";
 
 export interface TopicLightsProps {
   topics: readonly StreetTopic[];
@@ -38,15 +37,16 @@ export function TopicLights({ topics, samples, chosen, onChoose, onSay }: TopicL
           type="button"
           className={cn("bulb", topic.isFree && "is-free")}
           data-at={index}
-          tabIndex={index === chosen ? 0 : -1}
+          tabIndex={index === chosen ? undefined : -1}
           aria-pressed={index === chosen}
           aria-label={lightLabel(topic, samples.get(topic.id)?.meaning)}
           onPointerEnter={({ pointerType }) => pointerType === "mouse" && onChoose(index)}
           onClick={() => onSay(index)}
-        >
-          {topic.isFree && <TopicName title={topic.title} isFree />}
-        </button>
+        />
       ))}
+      <span className="free-mark" aria-hidden="true">
+        {streetWords.free}
+      </span>
     </div>
   );
 }

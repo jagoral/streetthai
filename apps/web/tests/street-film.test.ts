@@ -4,7 +4,11 @@ import { committedLibrary } from "@streetthai/content/committed";
 import { describe, expect, test } from "vitest";
 import { isNightAt } from "../src/features/landing/street/film/bar.ts";
 import { seenAt } from "../src/features/landing/street/film/camera.ts";
-import { windowSeen, type WindowSeen } from "../src/features/landing/street/film/film-window.ts";
+import {
+  filmWindow,
+  windowSeen,
+  type WindowSeen,
+} from "../src/features/landing/street/film/film-window.ts";
 import { contrastLuminance, type Colour } from "../src/features/landing/street/film/light.ts";
 import { createPushes, type Way } from "../src/features/landing/street/film/pushes.ts";
 import {
@@ -15,7 +19,7 @@ import {
 import { timesOf } from "../src/features/landing/street/film/said-lines.ts";
 import { mapScenes } from "../src/features/landing/street/film/scene-map.ts";
 import { layScenery } from "../src/features/landing/street/film/scenery.ts";
-import { poseAt } from "../src/features/landing/street/film/tracks.ts";
+import { movesLayersWell, poseAt } from "../src/features/landing/street/film/tracks.ts";
 import {
   backBumper,
   frontBumper,
@@ -114,15 +118,42 @@ describe.each(windows)("The film in the window of $name", ({ width, height }) =>
   test("keeps the tuk-tuk under the words and every word inside the window", () => {
     const { path } = shots;
     const seen = seenAt(room, shots.streetAt(times.moments.ride[0]));
-    const roof = Math.min(
-      ...range(path.first, path.last, 20).map((place) => roofOf(path.seatAt(place))),
-    );
-    const lowest = road.words.flatMap(({ parts }) =>
-      parts.map(({ sound }) => road.base + (/[gjpy]/.test(sound) ? 0.22 : 0) * road.size),
-    );
-    expect(roof).toBeGreaterThan(Math.max(...lowest));
-    expect(seen.left(road.words[0]?.start ?? 0)).toBeGreaterThan(8);
-    expect(seen.left(road.words.at(-1)?.end ?? 0)).toBeLessThan(width - 8);
+    const isSeen = (x: number) => seen.left(x) > -40 && seen.left(x) < width + 40;
+    for (const { start, end, aside, down } of road.rows) {
+      const own = road.words.filter((word) => word.start >= start - 1 && word.end <= end + 1);
+      expect(own.length).toBeGreaterThan(0);
+      const lowest = Math.max(
+        ...own.flatMap(({ parts }) =>
+          parts.map(({ sound }) => road.base + (/[gjpy]/.test(sound) ? 0.22 : 0) * road.size),
+        ),
+      );
+      const seats = range(path.first, path.last, 20)
+        .map((place) => path.seatAt(place))
+        .filter(({ x, y }) => isSeen(x) && Math.abs(y - down - road.groundAt(x - aside)) < 1);
+      expect(seats.length).toBeGreaterThan(10);
+      const underWords = seats.filter((seat) =>
+        own.some((word) => seat.x > word.start + aside - 200 && seat.x < word.end + aside + 200),
+      );
+      expect(Math.min(...underWords.map(roofOf))).toBeGreaterThan(lowest + down);
+      expect(seen.left((own[0]?.start ?? 0) + aside)).toBeGreaterThan(8);
+      expect(seen.left((own.at(-1)?.end ?? 0) + aside)).toBeLessThan(width - 8);
+      const meaning = road.groundAt(end) + down;
+      expect(seen.top(meaning)).toBeLessThan(height - 30);
+    }
+  });
+
+  test("drives one tuk-tuk of one size, and ends at the pin that stands on its road", () => {
+    const { path } = shots;
+    const camera = shots.streetAt(times.moments.ride[0]);
+    const seen = seenAt(room, camera);
+    const seats = range(path.first, path.last, 10).map((place) => path.seatAt(place));
+    expect(new Set(seats.map(({ size }) => size)).size).toBe(1);
+    const outside = seats.filter(({ x }) => seen.left(x) < 0 || seen.left(x) > width);
+    const jumps = seats.filter(({ x }, index) => Math.abs(x - (seats[index - 1]?.x ?? x)) > 60);
+    expect(jumps).toHaveLength(road.rows.length - 1);
+    expect(outside.length * 10 * camera.zoom).toBeLessThan(0.7 * width);
+    const last = path.seatAt(path.last);
+    expect(Math.abs(last.y - path.pin.y) * camera.zoom).toBeLessThan(6);
   });
 
   test("moves the tuk-tuk without a jump that anybody sees, whenever somebody leaves, comes back or taps", () => {
@@ -207,6 +238,38 @@ describe.each(windows)("The film in the window of $name", ({ width, height }) =>
     expect([way.place, way.strength]).toEqual([path.last, 1]);
   });
 });
+
+test("a window that is wider than high shows the street as on a laptop, however small it is", () => {
+  for (const [width, height] of [
+    [640, 360],
+    [667, 375],
+    [720, 450],
+    [750, 340],
+    [844, 340],
+  ] as const)
+    expect(filmWindow(width, height).isPhone).toBe(false);
+  for (const [width, height] of [
+    [360, 640],
+    [430, 830],
+    [600, 700],
+    [820, 1180],
+  ] as const)
+    expect(filmWindow(width, height).isPhone).toBe(true);
+});
+
+test("a script moves the layers in WebKit, which leaves old pictures behind otherwise", () => {
+  expect(movesLayersWell({ supports: always, isWebKit: true })).toBe(false);
+  expect(movesLayersWell({ supports: always, isWebKit: false })).toBe(true);
+  expect(movesLayersWell({ supports: never, isWebKit: false })).toBe(false);
+});
+
+function always(): boolean {
+  return true;
+}
+
+function never(): boolean {
+  return false;
+}
 
 function phoneSeen(height: number, before?: WindowSeen): WindowSeen {
   return windowSeen({ width: 393, height, tallest: height }, before, true);

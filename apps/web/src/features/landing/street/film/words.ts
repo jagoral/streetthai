@@ -43,7 +43,19 @@ export function wordTracks(
         turn: 0,
         opacity: strengthAt(at),
       }));
-    return { element: find<HTMLElement>(page, words), frames };
+    const [start, end] = [frames[0], frames.at(-1)];
+    return {
+      element: find<HTMLElement>(page, words),
+      frames: [
+        ...(start === undefined || start.opacity === 0 || from === 0
+          ? []
+          : [{ ...start, at: start.at - blink, opacity: 0 }]),
+        ...frames,
+        ...(end === undefined || end.opacity === 0 || to === scenes.length - 1
+          ? []
+          : [{ ...end, at: end.at + blink, opacity: 0 }]),
+      ],
+    };
   };
   const { isPhone } = room;
   return [
@@ -64,22 +76,22 @@ export function wordTracks(
     track({ words: "#street-driver", first: "driver", placeAt: pinned(shots.streetAt, "driver") }),
     track({ words: "#street-tone", first: "far", last: "near" }),
     track({ words: "#street-door", first: "door", placeAt: pinned(shots.hillAt, "door") }),
-    ...["#street-lights", "#street-topic"].map((words) =>
+    ...["#street-lights", "#street-topic", ...(isPhone ? [] : ["#street-beam"])].map((words) =>
       track({ words, first: "lights", last: isPhone ? "last-light" : "lights" }),
     ),
-    ...(isPhone
-      ? [
-          track({
-            words: "#street-bulbs",
-            first: "lights",
-            last: "last-light",
-            placeAt: pinned(shots.hillAt, "lights"),
-          }),
-        ]
-      : []),
+    ...(isPhone ? ["#street-bulbs", "#street-beam"] : []).map((words) =>
+      track({
+        words,
+        first: "lights",
+        last: "last-light",
+        placeAt: pinned(shots.hillAt, "lights"),
+      }),
+    ),
     track({ words: "#street-end", first: "end" }),
   ];
 }
+
+const blink = 0.004;
 
 function unmoved() {
   return { x: 0, y: 0, scale: 1 };

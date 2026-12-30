@@ -5,7 +5,7 @@ import { TopicPicture } from "../../topics/topic-picture.tsx";
 import { SayButton } from "./say-button.tsx";
 import { saidWith, type StreetTopic, type TopicSamples } from "./street-content.ts";
 import type { StreetChoice } from "./street-film.ts";
-import { seePhrases, streetWords } from "./street-words.ts";
+import { seePhrases } from "./street-words.ts";
 
 export interface TopicCardsProps {
   topics: readonly StreetTopic[];
@@ -29,9 +29,7 @@ export function TopicCards({ topics, samples, choice, onSay, onChangeWord }: Top
       return (
         <div key={topic.id} className={cn("topic-card", isOut && "is-out")} inert={isOut}>
           <TopicPicture topic={topic.id} drawing="large" className="topic-picture light" />
-          <p className="topic-name">
-            <TopicName title={topic.title} isFree={topic.isFree} />
-          </p>
+          <p className="topic-name">{topic.title}</p>
           {line !== undefined && said !== undefined && (
             <SayButton
               id={`topic-${topic.id}`}
@@ -42,27 +40,9 @@ export function TopicCards({ topics, samples, choice, onSay, onChangeWord }: Top
             />
           )}
           <Link to="/topics/$id" params={{ id: topic.id }} className="to-topic">
-            {seePhrases(topic.phrases)}
+            {seePhrases(topic)}
           </Link>
         </div>
       );
     });
-}
-
-export interface TopicNameProps {
-  title: string;
-  isFree: boolean;
-}
-
-export function TopicName({ title, isFree }: TopicNameProps) {
-  return (
-    <span>
-      {title}
-      {isFree && (
-        <>
-          &nbsp;<b>{streetWords.free}</b>
-        </>
-      )}
-    </span>
-  );
 }

@@ -38,6 +38,7 @@ import {
   type StartPlace,
   type StartRefs,
 } from "../../features/landing/landing-page.tsx";
+import { newlySeenStreet } from "../../features/landing/street/remembered.ts";
 import { loadStreet, type StreetContent } from "../../features/landing/street/street-content.ts";
 import {
   useLacksPoliteWord,
@@ -73,6 +74,8 @@ export const Route = createFileRoute("/_tabs/")({
   head: () => ({ links: [{ rel: "preconnect", href: soundAddress }] }),
   component: FirstPage,
 });
+
+const rememberedStreet = newlySeenStreet();
 
 /**
  * Home, or the landing page for somebody who has not started. The HTML holds both, because only the
@@ -194,6 +197,7 @@ function Landing({ content, street, startRefs, onStart, onResume }: LandingProps
         content={content}
         street={street}
         audio={audio}
+        remembered={rememberedStreet}
         onStart={onStart}
         resume={
           left &&

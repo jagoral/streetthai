@@ -1,11 +1,12 @@
 import { seenAt } from "./camera.ts";
 import { copiesOf, find, findAll } from "./film-error.ts";
+import type { FilmWindow } from "./film-window.ts";
 import { nightSeenAt } from "./lamps.ts";
 import type { Box } from "./drawing.ts";
 import { appTargets } from "./pictures/app-picture.ts";
 import { fade, setTransform } from "./placing.ts";
 import { cart } from "./street-places.ts";
-import { buttonOverRoad, topOfRoadWords } from "./street-shots.ts";
+import { buttonOverRoad, topOfRoadWords } from "./road.ts";
 import { restingCamera, type Studio } from "./studio.ts";
 
 export function placeLinesAtHome({ page, room, shots, wardrobe }: Studio): void {
@@ -68,26 +69,33 @@ export function placeWordsOnStreet(studio: Studio): void {
   wardrobe.style(button, "top", `${overWords.toFixed(1)}px`);
 }
 
-export function placeTopic(studio: Studio): void {
-  const { page, room, shots, wardrobe } = studio;
-  const topic = find<HTMLElement>(page, "#street-topic");
-  const { night } = shots;
-  const camera = restingCamera(studio, "lights", "hill");
-  const seen = nightSeenAt(room, night, camera);
-  wardrobe.style(topic, "--n", `${(camera.zoom / night.unitsPerDayUnit).toFixed(3)}px`);
-  wardrobe.style(topic, "--wall-x", `${seen.left(middleOfWall).toFixed(1)}px`);
-  wardrobe.style(topic, "--door-top", `${seen.top(topOfDoor).toFixed(1)}px`);
-  wardrobe.style(topic, "--pool", `${(room.height * 0.594).toFixed(1)}px`);
+export function topOfPool({ height, isPhone }: Pick<FilmWindow, "height" | "isPhone">): number {
+  if (isPhone) return height * 0.594;
+  return height * (height < 540 ? 0.56 : 0.655);
 }
 
-export function fitTopicLine({ page, room, wardrobe }: Studio): void {
+export function placeTopic({ page, room, wardrobe }: Studio): void {
+  const topic = find<HTMLElement>(page, "#street-topic");
+  wardrobe.style(topic, "--pool", `${topOfPool(room).toFixed(1)}px`);
+}
+
+/** In the lowest windows the word over the free lights would lie on the link above it. */
+export function placeFreeMark({ page, wardrobe }: Studio): void {
+  const mark = find<HTMLElement>(page, "#street-bulbs .free-mark");
+  const link = boxOf(find<HTMLElement>(page, "#street-see-all"));
+  const top = mark.offsetTop - mark.offsetHeight;
+  const isUnderLink = mark.offsetLeft < link.left + link.width + 8;
+  const isCrammed = isUnderLink && top < link.top + link.height + 2;
+  wardrobe.style(mark, "visibility", isCrammed ? "hidden" : "");
+}
+
+export function fitTopicLine({ page, wardrobe }: Studio): void {
   const card = page.querySelector<HTMLElement>("#street-topic .topic-card:not(.is-out)");
-  if (card === null) return;
-  const onWall = Number.parseFloat(getComputedStyle(card).getPropertyValue("--n"));
-  for (const { part, share, wall } of partsOfTopic) {
+  const most = card?.querySelector(".say")?.clientWidth;
+  if (card === null || most === undefined) return;
+  for (const [part, share] of partsOfTopic) {
     const line = card.querySelector<HTMLElement>(part);
     if (line === null) continue;
-    const most = room.isPhone ? card.clientWidth : wall * onWall;
     let fit = 1;
     wardrobe.style(card, share, "1");
     for (let step = 0; step < 3 && line.offsetWidth > most; step++) {
@@ -97,27 +105,24 @@ export function fitTopicLine({ page, room, wardrobe }: Studio): void {
   }
 }
 
-interface PartOfTopic {
-  readonly part: string;
-  readonly share: string;
-  /** The widest it may be on the wall between the lamps, in units of the night street. */
-  readonly wall: number;
-}
-
-const partsOfTopic: readonly PartOfTopic[] = [
-  { part: ".tone-line", share: "--fit", wall: 216 },
-  { part: ".english", share: "--fit-english", wall: 168 },
-];
+const partsOfTopic = [
+  [".tone-line", "--fit"],
+  [".english", "--fit-english"],
+] as const;
 
 export function hangMoonBesideTitle(studio: Studio): void {
   const { page, stage, room, shots } = studio;
-  if (!room.isPhone) return;
-  const seen = nightSeenAt(room, shots.night, restingCamera(studio, "last-light", "hill"));
+  const { width, height, isPhone } = room;
+  const stop = isPhone ? "last-light" : "lights";
+  const seen = nightSeenAt(room, shots.night, restingCamera(studio, stop, "hill"));
   const title = boxOf(find<HTMLElement>(page, "#street-lights h2"));
-  const top = title.top + title.height * 0.22;
-  const lift = (top - seen.top(middleOfMoon)) / (seen.top(1) - seen.top(0));
-  for (const moon of copiesOf(stage, "night-moon"))
-    setTransform(moon, `translate(0 ${lift.toFixed(1)})`);
+  const right = isPhone ? width - title.left : width * 0.9;
+  const top = isPhone ? title.top + title.height * 0.16 : height * 0.21;
+  const moon = isPhone ? moons.tall : moons.wide;
+  const aside = (right - seen.left(moon.right)) / (seen.left(1) - seen.left(0));
+  const lift = (top - seen.top(moon.middle)) / (seen.top(1) - seen.top(0));
+  for (const drawing of copiesOf(stage, "night-moon"))
+    setTransform(drawing, `translate(${aside.toFixed(1)} ${lift.toFixed(1)})`);
 }
 
 export function hideStarsBehindWords(studio: Studio): void {
@@ -125,11 +130,7 @@ export function hideStarsBehindWords(studio: Studio): void {
   const { unit, isPhone } = room;
   const { night, end } = shots;
   const atEnd = nightSeenAt(room, night, end);
-  const atLights = nightSeenAt(
-    room,
-    night,
-    restingCamera(studio, isPhone ? "last-light" : "lights", "hill"),
-  );
+  const atLights = nightSeenAt(room, night, restingCamera(studio, "lights", "hill"));
   const title = boxOf(find<HTMLElement>(page, "#street-lights h2"));
   const hint = boxOf(find<HTMLElement>(page, "#street-light-hint"));
   const words = findAll<HTMLElement>(page, "#street-end h2, #street-end .end-words > *").map(boxOf);
@@ -144,19 +145,22 @@ export function hideStarsBehindWords(studio: Studio): void {
   const isBehindTitle = (left: number, top: number) =>
     top > title.top - 60 * unit &&
     top < hint.top + 90 * unit &&
-    (isPhone || left < title.left + title.width + 60 * unit || left > room.width - 420 * unit);
+    left < title.left + title.width + 60 * unit;
   const stars = copiesOf(stage, "night-stars").flatMap((sky) => findAll(sky, "circle"));
   for (const star of stars) {
     const [x, y] = [Number(star.getAttribute("cx")), Number(star.getAttribute("cy"))];
     const isHidden =
-      isBehindEnd(atEnd.left(x), atEnd.top(y)) || isBehindTitle(atLights.left(x), atLights.top(y));
+      isPhone ||
+      isBehindEnd(atEnd.left(x), atEnd.top(y)) ||
+      isBehindTitle(atLights.left(x), atLights.top(y));
     fade(star, isHidden ? 0 : 1);
   }
 }
 
-const middleOfWall = 720;
-const topOfDoor = 243;
-const middleOfMoon = 8;
+const moons = {
+  tall: { right: 362, middle: 8 },
+  wide: { right: 1262, middle: 92 },
+} as const;
 const edgeOfWords = 24;
 
 interface Spot {

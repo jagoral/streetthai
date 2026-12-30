@@ -8,7 +8,9 @@ import {
   hangMoonBesideTitle,
   hideStarsBehindWords,
   placeLinesAtHome,
+  placeFreeMark,
   placeTopic,
+  topOfPool,
   fitTopicLine,
   placeWordsOnStreet,
 } from "./home-places.ts";
@@ -29,7 +31,7 @@ import { restingCamera, type Studio } from "./studio.ts";
 import { createTea } from "./tea.ts";
 import { thingsOf } from "./things.ts";
 import type { StopName } from "./times.ts";
-import { playWithScroll } from "./tracks.ts";
+import { playWithScroll, movesLayersWell } from "./tracks.ts";
 import type { Wardrobe } from "./wardrobe.ts";
 import { wordTracks } from "./words.ts";
 
@@ -43,7 +45,7 @@ export interface FilmSet {
   draw(): void;
   run(seconds: number): boolean;
   bend(at: number, hasPulled: boolean): void;
-  lightLamps(stop: StopName): void;
+  lightLamps(stop: StopName, isAtOnce: boolean): void;
 }
 
 export interface FilmSetOptions {
@@ -99,7 +101,8 @@ export function buildFilmSet(options: FilmSetOptions): FilmSet {
     page,
     room,
     night: shots.night,
-    camera: restingCamera(studio, "lights", "hill"),
+    cameraAt: (stop) => restingCamera(studio, room.isPhone ? stop : "lights", "hill"),
+    pool: topOfPool(room),
     wardrobe,
   });
   const ride = createRideAct({
@@ -121,6 +124,7 @@ export function buildFilmSet(options: FilmSetOptions): FilmSet {
     placeButtonsOnApp(studio);
     placeLinesAtHome(studio);
     placeTopic(studio);
+    placeFreeMark(studio);
     fitTopicLine(studio);
     hangMoonBesideTitle(studio);
     hideStarsBehindWords(studio);
@@ -131,6 +135,10 @@ export function buildFilmSet(options: FilmSetOptions): FilmSet {
     scenes: map.scenes.length,
     gap: map.gap,
     signal,
+    isByBrowser: movesLayersWell({
+      supports: (condition) => CSS.supports(condition),
+      isWebKit: "GestureEvent" in window,
+    }),
   });
 
   const farAt = map.placeOf("far") / map.gap;
@@ -165,11 +173,12 @@ export function buildFilmSet(options: FilmSetOptions): FilmSet {
       const share = isStill ? Math.round(clamp(at - farAt)) : clamp(at - farAt);
       bend(share, map.timeAt(at), hasPulled);
     },
-    lightLamps(stop) {
+    lightLamps(stop, isAtOnce) {
       const isLights = stop === "lights" || stop === "roof" || stop === "last-light";
       if (!isLights && stop !== "end") return;
       for (let at = 0; at < lamps.count; at++) {
-        const wait = isStill || stop === "end" ? 0 : 120 + at * 55 + (at >= lamps.free ? 260 : 0);
+        const wait =
+          isStill || isAtOnce || stop === "end" ? 0 : 120 + at * 55 + (at >= lamps.free ? 260 : 0);
         timers.add(setTimeout(() => lamps.light(at), wait));
       }
     },
@@ -209,7 +218,6 @@ function dress(
   }
   for (const scene of ["#street-door", "#street-lights", "#street-end"])
     wardrobe.toggle(find(page, scene), "dark", true);
-  wardrobe.toggle(find(page, "#street-topic"), "dark", !isPhone);
 }
 
 function wordsOverGlass({ page, room, stage }: Studio): readonly WordPlace[] {

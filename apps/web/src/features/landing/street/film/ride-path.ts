@@ -1,6 +1,6 @@
-import { seenAt, worldAt, type Camera } from "./camera.ts";
+import { worldAt, type Camera } from "./camera.ts";
 import type { FilmWindow } from "./film-window.ts";
-import { clamp, landing, mix } from "./numbers.ts";
+import { clamp, landing, mix, placeAlong } from "./numbers.ts";
 import type { Road } from "./road.ts";
 import {
   backBumper,
@@ -14,11 +14,10 @@ import {
 export interface RidePath {
   readonly first: number;
   readonly last: number;
-  /** From here to `last` the ground is level and the tuk-tuk has its last size. */
+  /** From here to `last` the ground is level. */
   readonly straight: number;
   readonly parking: number;
   readonly pin: PinPlace;
-  readonly nearGround: number | undefined;
   placeAtVoice(x: number): number;
   placeAfterVoice(seconds: number): number;
   seatAt(place: number): Seat;
@@ -31,64 +30,69 @@ export interface PinPlace {
 }
 
 const middle = (wheelBase / 2) * vehicleSize;
+const parking = 0.62;
 
 export function pathToPin(road: Road): RidePath {
   const first = road.start + 130;
-  const last = road.end + 150;
-  const pinX = last + 570;
   const whenSaid = road.end - middle;
+  const last = road.end + backBumper * vehicleSize + 110;
   return {
     first,
     last,
     straight: last - 40,
-    parking: 0.5,
-    pin: { x: pinX, y: road.groundAt(pinX) + 14, size: 6.2 },
-    nearGround: undefined,
+    parking,
+    pin: pinAhead(road, last, 9.4),
     placeAtVoice: (x) => mix(first, whenSaid, (x - road.start) / (road.end - road.start)),
-    placeAfterVoice: (seconds) => mix(whenSaid, last, landing(clamp(seconds / 0.5))),
+    placeAfterVoice: (seconds) => mix(whenSaid, last, landing(clamp(seconds / parking))),
     seatAt: (place) => seatOnGround(road.groundAt, place),
   };
 }
 
-export const nearSize = 2.9 * vehicleSize;
-
-const leavesIn = 0.2;
-const comesIn = 0.85;
-
-export function pathToNearPin(road: Road, room: FilmWindow, camera: Camera): RidePath {
-  const { width, height, unit, isLow } = room;
-  const [world, seen] = [worldAt(room, camera), seenAt(room, camera)];
-  const px = 1 / camera.zoom;
-  const first = world.x(6 * unit) + backBumper * vehicleSize;
-  const whenSaid = Math.min(road.end, world.x(width - 14 * unit)) - middle;
-  const out = world.x(width) + backBumper * vehicleSize + 10 * px;
-  const nearGround = world.y(Math.max(height * (isLow ? 0.9 : 0.885), seen.top(road.base) + 1));
-  const from = world.x(0) - frontBumper * nearSize - 10 * px;
-  const stop = world.x(width * 0.44) - middle * (nearSize / vehicleSize);
-  const pinX = stop + 146 * nearSize;
-  const near = stop - from;
+/** The way over two rows. The tuk-tuk leaves the first one on the right and comes into the second one on the left. */
+export function pathOverRows(road: Road, room: FilmWindow, camera: Camera): RidePath {
+  const { rows, strokes, start, end, groundAt } = road;
+  const lower = rows.at(-1) ?? { start, end, aside: 0, down: 0 };
+  const world = worldAt(room, camera);
+  const air = 6 / camera.zoom;
+  const first = world.x(6 * room.unit) + backBumper * vehicleSize;
+  const out = world.x(room.width) + backBumper * vehicleSize + air;
+  const comes = world.x(0) - frontBumper * vehicleSize - air - lower.aside;
+  const skipped = comes - out;
+  const whenSaid = end - middle - skipped;
+  const onRoad = end + backBumper * vehicleSize + 14 * (room.unit / camera.zoom);
+  const last = onRoad - skipped;
+  const next = strokes.findIndex((stroke) => stroke.start > (rows[0]?.end ?? end));
+  const [before, after] = [strokes[next - 1], strokes[next]];
+  const leaves = (before?.start ?? start) - middle;
+  const joins = after === undefined ? whenSaid : after.start + after.width - middle - skipped;
+  const between = mix(leaves, joins, 0.42);
+  const points = [
+    { at: start, place: first },
+    { at: before?.start ?? start, place: leaves },
+    { at: before === undefined ? start : before.start + before.width, place: between },
+    { at: after?.start ?? end, place: between },
+    { at: after === undefined ? end : after.start + after.width, place: joins },
+    { at: end, place: whenSaid },
+  ];
+  const pin = pinAhead(road, onRoad, 9.4);
   return {
     first,
-    last: out + near,
-    straight: out,
-    parking: leavesIn + comesIn,
-    pin: { x: pinX, y: nearGround + 4 * px, size: (6.2 * nearSize) / vehicleSize },
-    nearGround,
-    placeAtVoice: (x) => mix(first, whenSaid, (x - road.start) / (road.end - road.start)),
-    placeAfterVoice: (seconds) =>
-      seconds < leavesIn
-        ? mix(whenSaid, out, seconds / leavesIn)
-        : out + near * landing(clamp((seconds - leavesIn) / comesIn)),
+    last,
+    straight: last - 40,
+    parking,
+    pin: { ...pin, x: pin.x + lower.aside, y: pin.y + lower.down },
+    placeAtVoice: (x) => placeAlong(points, x),
+    placeAfterVoice: (seconds) => mix(whenSaid, last, landing(clamp(seconds / parking))),
     seatAt(place) {
-      if (place <= out) return seatOnGround(road.groundAt, place);
-      const x = from + place - out;
-      return {
-        x,
-        y: nearGround,
-        turn: 0,
-        size: nearSize,
-        rolled: out / vehicleSize + (place - out) / nearSize,
-      };
+      const rolled = place / vehicleSize;
+      if (place <= out) return { ...seatOnGround(groundAt, place), rolled };
+      const seat = seatOnGround(groundAt, place + skipped);
+      return { ...seat, x: seat.x + lower.aside, y: seat.y + lower.down, rolled };
     },
   };
+}
+
+function pinAhead(road: Road, stop: number, size: number): PinPlace {
+  const x = stop + frontBumper * vehicleSize + 15 * size + 70;
+  return { x, y: road.groundAt(x) + 14, size };
 }

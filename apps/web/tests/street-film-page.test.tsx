@@ -204,6 +204,44 @@ test("whoever turns the phone stays in the same scene", async () => {
   expect(window.scrollY).toBe(9 * 390);
 });
 
+test("whoever turns the phone at the lights keeps the chosen Topic", async () => {
+  await page.viewport(393, 745);
+  const { landing } = await mountFilm();
+  await goTo("lights", landing);
+  await userEvent.keyboard("{PageDown}");
+  const shown = () => landing.querySelector(".topic-card:not(.is-out) .topic-name")?.textContent;
+  await expect.poll(shown).toBe("At a hotel");
+  landing.querySelectorAll<HTMLElement>(".bulb")[9]?.click();
+  await expect.poll(shown).toBe("The weather");
+  await changeSize(844, 390);
+  await expect.poll(() => scenesInPicture(landing)).toContain("street-topic");
+  expect(shown()).toBe("The weather");
+  await changeSize(393, 745);
+  const roof = () => landing.querySelectorAll<HTMLElement>(".stop")[9]?.offsetTop;
+  await expect.poll(() => Math.abs(window.scrollY - (roof() ?? 0))).toBeLessThan(1);
+  expect(shown()).toBe("The weather");
+});
+
+test("whoever turns the phone in the list still sees the row they were reading", async () => {
+  await page.viewport(393, 745);
+  const { landing } = await mountFilm();
+  await goTo("lights", landing);
+  landing.querySelector<HTMLElement>("#street-see-all")?.click();
+  const rows = [...landing.querySelectorAll<HTMLElement>(".topic-row")];
+  const row = rows[14];
+  if (row === undefined) throw new Error("The list is too short.");
+  const lines = () => landing.querySelectorAll(".topic-row .tone-line").length;
+  await expect.poll(lines).toBe(rows.length);
+  window.scrollTo({
+    top: window.scrollY + boxOf(row).top - 90,
+    behavior: "instant",
+  });
+  await new Promise((resolve) => setTimeout(resolve, 200));
+  await changeSize(844, 390);
+  await expect.poll(() => boxOf(row).top).toBeLessThan(200);
+  expect(boxOf(row).top).toBeGreaterThan(0);
+});
+
 test("a clip that does not load says so, and the next one takes the words away", async () => {
   const { audio } = await mountFilm();
   const hear = inScene("glass").getByRole("button", { name: /^Hear/ });
@@ -393,6 +431,8 @@ test.for([
     const { landing } = await mountFilm();
     await goTo("lights", landing);
     landing.querySelector<HTMLElement>("#street-see-all")?.click();
+    expect(window.location.hash).toBe("");
+    expect(document.activeElement?.id).toBe("all-topics");
     const top = () => landing.querySelector("#all-topics")?.getBoundingClientRect().top;
     await expect.poll(top).toBeLessThan(height / 2);
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
@@ -421,14 +461,52 @@ test("a light says its phrase, and the next one ends it", async () => {
   expect(landing.querySelectorAll('[data-id="street-night-light-15"].is-chosen')).toHaveLength(0);
 });
 
+test.for([
+  [360, 640],
+  [393, 745],
+  [430, 830],
+  [820, 1180],
+] as const)(
+  "in a window of %i by %i the moon stands clear of the title and of Start",
+  async ([width, height]) => {
+    await page.viewport(width, height);
+    const { landing } = await mountFilm();
+    await goTo("lights", landing);
+    await userEvent.keyboard("{PageDown}");
+    await userEvent.keyboard("{PageDown}");
+    const shown = () => landing.querySelector(".topic-card:not(.is-out) .topic-name")?.textContent;
+    await expect.poll(shown).toBe("Plans with friends");
+    const stop = landing.querySelectorAll<HTMLElement>(".stop")[10];
+    await expect.poll(() => Math.abs(window.scrollY - (stop?.offsetTop ?? 0))).toBeLessThan(1);
+    const title = landing.querySelector("#street-lights h2");
+    if (title === null) throw new Error("The lights have no title.");
+    const words = document.createRange();
+    words.selectNodeContents(title);
+    const rows = [...words.getClientRects()];
+    expect(rows.length).toBeGreaterThan(1);
+    const moons = [...landing.querySelectorAll('[data-id="street-night-moon"] path')]
+      .filter((moon) => Number(getComputedStyle(moon.closest(".plate") ?? moon).opacity) > 0.5)
+      .map((moon) => moon.getBoundingClientRect())
+      .filter((moon) => moon.width > 0);
+    expect(moons.length).toBeGreaterThan(0);
+    for (const { left, right, bottom } of moons) {
+      expect(right).toBeLessThan(width);
+      for (const row of rows) expect(row.right < left || row.top > bottom).toBe(true);
+    }
+  },
+);
+
 test("on a phone each stop of the lights shows a Topic of its own", async () => {
   await page.viewport(393, 745);
   const { landing } = await mountFilm();
   await goTo("lights", landing);
   const shown = () => landing.querySelector(".topic-card:not(.is-out) .topic-name")?.textContent;
-  expect(shown()).toContain("First days");
+  expect(shown()).toBe("First days");
+  const link = () => landing.querySelector(".topic-card:not(.is-out) .to-topic")?.textContent;
+  expect(link()).toBe("See all 23 free phrases");
   await userEvent.keyboard("{PageDown}");
   await expect.poll(shown).toBe("At a hotel");
+  expect(link()).toBe("See all 23 phrases");
   landing.querySelectorAll<HTMLElement>(".bulb")[9]?.click();
   await expect.poll(shown).toBe("The weather");
   await userEvent.keyboard("{PageDown}");
@@ -451,6 +529,61 @@ test.for([
     for (const line of lines) {
       expect(line.left).toBeGreaterThanOrEqual(16);
       expect(line.left + line.width).toBeLessThanOrEqual(width - 16);
+    }
+  },
+);
+
+test("no words of a scene stay in the picture after somebody left it", async () => {
+  await page.viewport(1440, 900);
+  const { landing } = await mountFilm();
+  for (const scene of ["app", "stall", "ride", "driver"]) {
+    await goTo(scene, landing);
+    const others = [...landing.querySelectorAll(`.scene:not(#street-${scene})`)];
+    expect(others.map(strengthOf).filter((one) => one > 0)).toEqual([]);
+  }
+});
+
+test("a button that left the picture gives the focus back, so that Space leads on", async () => {
+  const { landing, audio } = await mountFilm();
+  await goTo("stall", landing);
+  landing.querySelector<HTMLElement>("#street-stall .say-it")?.focus();
+  await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  await userEvent.keyboard("{PageDown}");
+  await expect.poll(() => scenesInPicture(landing)).toEqual(["street-ride"]);
+  expect(document.activeElement).toBe(document.body);
+  await userEvent.keyboard("{Space}");
+  await expect.poll(() => scenesInPicture(landing)).toEqual(["street-driver"]);
+  expect(audio.started).toHaveLength(0);
+});
+
+test.for([
+  [393, 745],
+  [1440, 900],
+] as const)(
+  "in a window of %i by %i a beam leads from the chosen light to its phrase",
+  async ([width, height]) => {
+    await page.viewport(width, height);
+    const { landing } = await mountFilm();
+    await goTo("lights", landing);
+    const beam = landing.querySelector<HTMLElement>("#street-beam");
+    const lights = [...landing.querySelectorAll<HTMLElement>(".bulb")];
+    const stops: readonly number[] = width < 760 ? [4, 14, 20] : [4];
+    for (const at of stops) {
+      const light = lights[at];
+      if (at !== stops[0]) await userEvent.keyboard("{PageDown}");
+      await expect.poll(() => light !== undefined && isInPicture(light)).toBe(true);
+      light?.click();
+      if (beam === null || light === undefined) throw new Error("The light has no beam.");
+      const corners = beam.style.clipPath.match(/-?[\d.]+/g)?.map(Number) ?? [];
+      const { left, top, width: wide } = boxOf(beam);
+      const zoom = wide / beam.offsetWidth;
+      const own = boxOf(light);
+      const from = left + (((corners[0] ?? 0) + (corners[2] ?? 0)) / 2) * zoom;
+      expect(Math.abs(from - (own.left + own.width / 2))).toBeLessThan(2);
+      expect(Math.abs(top - (own.top + own.height / 2))).toBeLessThan(2);
+      const pool = landing.querySelector(".pool");
+      if (pool === null) throw new Error("The lights have no pool.");
+      expect(top + boxOf(beam).height).toBeGreaterThan(boxOf(pool).top + 20);
     }
   },
 );
@@ -586,4 +719,8 @@ function reachOf(button: Element): number {
 
 function hits(button: Element, x: number, y: number): boolean {
   return button.contains(document.elementFromPoint(x, y));
+}
+
+function strengthOf(words: Element): number {
+  return Number(getComputedStyle(words).opacity);
 }

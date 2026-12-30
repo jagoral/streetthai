@@ -164,15 +164,29 @@ export function StreetScenes({
         </ol>
       </section>
 
+      <i className="scene is-gone" id="street-beam" data-stop="lights" aria-hidden="true" />
       <section className="scene is-gone" id="street-lights" data-stop="lights">
         <h2 className="title">
           <Lines of={words.lights} />
         </h2>
         <p id="street-light-hint">
-          <span className="for-mouse">{streetWords.lights.hint.mouse}</span>
-          <span className="for-touch">{streetWords.lights.hint.touch}</span>
+          <span className="row">{streetWords.lights.hint.what}</span>{" "}
+          <span className="row">
+            <span className="for-mouse">{streetWords.lights.hint.mouse}</span>
+            <span className="for-touch">{streetWords.lights.hint.touch}</span>
+          </span>
         </p>
-        <a id="street-see-all" href="#all-topics">
+        <a
+          id="street-see-all"
+          href="#all-topics"
+          onClick={(event) => {
+            const list = document.querySelector<HTMLElement>("#all-topics");
+            if (list === null) return;
+            event.preventDefault();
+            list.scrollIntoView({ block: "start", behavior: "instant" });
+            list.focus({ preventScroll: true });
+          }}
+        >
           {words.seeAll}
         </a>
         <TopicLights

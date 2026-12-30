@@ -2,6 +2,7 @@ import { designTokens } from "@streetthai/ui";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { page, userEvent, type Locator } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
+import { newlySeenStreet } from "../src/features/landing/street/remembered.ts";
 import type { LoadStreetFilm } from "../src/features/landing/street/street-film.ts";
 import { PASS_PRICE } from "../src/features/paywall/offer.ts";
 import { hyphensIn } from "./hyphens.ts";
@@ -203,6 +204,29 @@ test("each Topic stands in the list with a phrase to hear and a way in", async (
   expect(underFinger).toBe(rows[3]?.querySelector("button"));
   rows[3]?.querySelector("button")?.click();
   expect(film.said).toEqual(["topic-reactions male"]);
+});
+
+test("whoever comes back from a Topic finds the same light and the full list at once", async () => {
+  const remembered = newlySeenStreet();
+  const { film } = mountLanding({ remembered });
+  await expect.poll(() => film.choices.length).toBeGreaterThan(0);
+  document.querySelectorAll<HTMLElement>(".bulb")[9]?.click();
+  document.querySelector<HTMLElement>("#street-glass .change-word")?.click();
+  mountLanding({ remembered, loadTopicLines: () => new Promise(() => undefined) });
+  await expect.poll(() => document.querySelectorAll(".topic-row").length).toBeGreaterThan(20);
+  expect(document.querySelectorAll('.topic-row .tone-line[data-voice="female"]')).toHaveLength(
+    document.querySelectorAll(".topic-row").length,
+  );
+  const shown = document.querySelector(".topic-card:not(.is-out) .topic-name");
+  expect(shown?.textContent).toBe("The weather");
+});
+
+test("a double click on Play says the line once", async () => {
+  const { film } = mountLanding();
+  await expect.poll(() => film.choices.length).toBeGreaterThan(0);
+  const play = document.querySelector("#street-glass .say-it") ?? document.body;
+  await userEvent.dblClick(page.elementLocator(play));
+  expect(film.said).toHaveLength(1);
 });
 
 test("a light shows its Topic, and the arrow keys go along the string", async () => {

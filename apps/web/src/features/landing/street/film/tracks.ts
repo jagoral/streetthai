@@ -22,11 +22,24 @@ export interface TracksOptions {
   readonly scenes: number;
   readonly gap: number;
   readonly signal: AbortSignal;
+  readonly isByBrowser: boolean;
 }
 
-export function playWithScroll({ tracks, scenes, gap, signal }: TracksOptions): void {
-  if (CSS.supports("animation-timeline: scroll()")) playByBrowser(tracks, scenes, gap, signal);
+export function playWithScroll({ tracks, scenes, gap, signal, isByBrowser }: TracksOptions): void {
+  if (isByBrowser) playByBrowser(tracks, scenes, gap, signal);
   else playByScript(tracks, scenes, gap, signal);
+}
+
+export interface Browser {
+  supports(condition: string): boolean;
+  readonly isWebKit: boolean;
+}
+
+/** Whether the browser may move the layers with the scroll on its own. */
+export function movesLayersWell({ supports, isWebKit }: Browser): boolean {
+  // PLATFORM: WebKit in Playwright 1.5 and in Safari 27 often keeps the old picture of such a layer,
+  // so scenes stand there without their ground or with the words of the scene before.
+  return !isWebKit && supports("animation-timeline: scroll()");
 }
 
 export function put({ element, frames }: Track, at: number): void {
@@ -101,10 +114,12 @@ function playByScript(
   signal: AbortSignal,
 ): void {
   let frame = 0;
+  let shown = Number.NaN;
   const show = () => {
     frame = 0;
-    const at = clamp(window.scrollY / gap, 0, scenes - 1);
-    for (const track of tracks) put(track, at);
+    const [before, at] = [shown, clamp(window.scrollY / gap, 0, scenes - 1)];
+    shown = at;
+    for (const track of tracks) if (!isStillOutside(track, before, at)) put(track, at);
   };
   const ask = () => {
     if (frame === 0) frame = requestAnimationFrame(show);
@@ -115,6 +130,11 @@ function playByScript(
     takeBack(tracks);
   });
   show();
+}
+
+function isStillOutside({ frames }: Track, before: number, now: number): boolean {
+  const [start, end] = [frames[0]?.at ?? 0, frames.at(-1)?.at ?? 0];
+  return (before < start && now < start) || (before > end && now > end);
 }
 
 function takeBack(tracks: readonly Track[]): void {

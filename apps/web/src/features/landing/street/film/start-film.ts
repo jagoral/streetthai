@@ -13,6 +13,7 @@ import { listenToFocus } from "./focus.ts";
 import { createGlide, jumpTo } from "./glide.ts";
 import { listenToHandle } from "./handle.ts";
 import { firstLights, stopOfLight } from "./light-stops.ts";
+import { rememberListPlace } from "./list-place.ts";
 import { createLoop } from "./loop.ts";
 import { drawAppLine } from "./pictures/app-picture.ts";
 import { createDrawnLine, type DrawnLine } from "./drawn-line.ts";
@@ -73,6 +74,8 @@ function runFilm(
   };
   let seen = look();
   let refit: ReturnType<typeof setTimeout> | undefined;
+  let isRebuilt = false;
+  const listPlace = rememberListPlace({ page, signal });
 
   const loop = createLoop({
     isStill,
@@ -135,7 +138,7 @@ function runFilm(
     for (const act of Object.values(acts)) act.rest();
   }
 
-  function build(): void {
+  function build(comeBack?: () => void): void {
     building?.abort();
     building = new AbortController();
     const { signal: whileBuilt } = building;
@@ -150,8 +153,10 @@ function runFilm(
       signal: whileBuilt,
     });
     bottom = film.offsetHeight;
+    if (set().studio.room.isPhone) shining.set(stopOfLight(choice.topicAt), choice.topicAt);
     prepareActs();
     set().lamps.choose(choice.topicAt);
+    comeBack?.();
     watch(whileBuilt);
     loop.wake();
   }
@@ -181,7 +186,8 @@ function runFilm(
       onArrive(stop) {
         if (stop === "near") hasPulled = true;
         if (stop === "stall" && !isStill) set().studio.faces.wave();
-        set().lightLamps(stop);
+        set().lightLamps(stop, isRebuilt);
+        isRebuilt = false;
         talk.arrive(stop);
       },
     });
@@ -205,8 +211,17 @@ function runFilm(
     const below = window.scrollY - bottom;
     const here = map.scenes[Math.round(window.scrollY / map.gap)]?.name ?? "end";
     voice.stop();
-    build();
-    jumpTo(below > -0.5 * map.gap ? bottom + Math.max(0, below) : set().map.placeOf(here));
+    isRebuilt = true;
+    build(() => {
+      if (below > -0.5 * map.gap) {
+        if (below < 1 || !listPlace.comeBack()) jumpTo(bottom + Math.max(0, below));
+        return;
+      }
+      const isAtLights = here === "lights" || here === "roof" || here === "last-light";
+      const { room, map: newMap } = set().studio;
+      const light = room.isPhone ? stopOfLight(choice.topicAt) : "lights";
+      jumpTo(newMap.placeOf(isAtLights ? light : here));
+    });
   }
 
   signal.addEventListener("abort", () => {

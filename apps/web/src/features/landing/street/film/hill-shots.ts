@@ -8,7 +8,7 @@ export function hillShots(
   night: NightStreet,
 ): Readonly<Record<HillShot, Camera>> {
   const { width, height, unit, isPhone, isLow, barHeight } = room;
-  const endWords = Math.max(height * 0.1, barHeight) + 176 * unit + 100;
+  const endWords = Math.max(height * 0.1, barHeight) + 176 * unit + (height < 540 ? 130 : 100);
   const at = (view: Aim) => aim(room, view);
   const atNight = ({ x, y, zoom, ...place }: Aim) =>
     at({
@@ -22,7 +22,7 @@ export function hillShots(
     ? Math.min(width / 124, (height * (isLow ? 0.97 : 0.93) - (isLow ? 576 : 606) * unit) / 106)
     : 4.8 * unit;
   const farZoom = isPhone ? width / 1250 : 0.4 * unit;
-  const lampZoom = isPhone ? width / 139 : Math.max(1.9 * unit, width / 766);
+  const lampZoom = isPhone ? width / 139 : Math.max(1.5 * unit, width / 1010);
   const roofZoom = Math.min(lampZoom, height / 284);
   const isWide = width / height > 0.59;
   const underWords = Math.max(height * 0.35, barHeight + 212 * unit);
@@ -46,7 +46,7 @@ export function hillShots(
         top: height * (isWide ? 0.53 : 0.49),
         zoom: lampZoom,
       })
-    : atNight({ x: 720, y: 52, left: width * 0.5, top: height * 0.2, zoom: lampZoom });
+    : atNight({ x: 720, y: 52, left: width * 0.5, top: height * 0.17, zoom: lampZoom });
   return {
     before: isPhone
       ? at({ x: 55, y: 150, left: width * 1.6, top: height * 1.1, zoom: farZoom * 0.8 })

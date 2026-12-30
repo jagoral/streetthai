@@ -21,15 +21,8 @@ export function SpokenLine({
   overPolite,
 }: SpokenLineProps) {
   const words = numbered(syllables);
-  const first = syllables[0];
   return (
     <span className="tone-line" data-line={id} data-voice={voice}>
-      {first !== undefined && (
-        <i
-          className="start-ring"
-          style={{ top: `calc(1.5em + ${toneStrokePoint(first.tone, 0).y} * var(--stroke-high))` }}
-        />
-      )}
       {words.map((word, index) => {
         const meaning = wordMeanings[index];
         const isPoliteWord = meaning === undefined;
@@ -69,6 +62,12 @@ function ToneWord({ syllables }: ToneWordProps) {
         <span key={at} className="contents">
           <span className="tone-sound" data-at={at} data-tone={tone}>
             {soundSpelling}
+            {at === 0 && (
+              <i
+                className="start-ring"
+                style={{ top: `calc(1.5em + ${toneStrokePoint(tone, 0).y} * var(--stroke-high))` }}
+              />
+            )}
             <svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
               <path className="stroke-base" d={toneStrokePath(tone)} />
               <path

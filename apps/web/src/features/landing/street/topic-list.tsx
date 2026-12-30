@@ -10,12 +10,14 @@ export interface TopicListProps {
   topics: readonly StreetTopic[];
   samples: TopicSamples;
   isOther: boolean;
+  /** Whether the app draws the page itself. The browser then finds the old place in the full list. */
+  isLive: boolean;
   words: ReturnType<typeof countedWords>;
   onSay: (button: HTMLElement) => void;
 }
 
-export function TopicList({ topics, samples, isOther, words, onSay }: TopicListProps) {
-  const [list, isNear] = useIsNear();
+export function TopicList({ topics, samples, isOther, isLive, words, onSay }: TopicListProps) {
+  const [list, isNear] = useIsNear(isLive);
   const groups = [
     { name: "free", heading: streetWords.list.free, own: topics.filter(({ isFree }) => isFree) },
     { name: "pass", heading: words.withPass, own: topics.filter(({ isFree }) => !isFree) },
@@ -89,11 +91,12 @@ function TopicRow({ topic, line, isOther, isNear, onSay }: TopicRowProps) {
   );
 }
 
-function useIsNear() {
+function useIsNear(isLive: boolean) {
   const list = useRef<HTMLElement>(null);
-  const [isNear, setIsNear] = useState(false);
+  const [isNear, setIsNear] = useState(isLive);
+  const [isFull] = useState(isLive);
   useEffect(() => {
-    if (list.current === null) return undefined;
+    if (isFull || list.current === null) return undefined;
     const watch = new IntersectionObserver(
       (seen) => {
         if (!seen.some(({ isIntersecting }) => isIntersecting)) return;
@@ -104,6 +107,6 @@ function useIsNear() {
     );
     watch.observe(list.current);
     return () => watch.disconnect();
-  }, []);
+  }, [isFull]);
   return [list, isNear] as const;
 }

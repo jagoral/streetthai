@@ -1,7 +1,9 @@
-import { seenAt, type Camera } from "./camera.ts";
+import { seenAt, worldAt, type Camera } from "./camera.ts";
 import { copiesOf, find, findAll } from "./film-error.ts";
 import type { FilmWindow } from "./film-window.ts";
+import { stopOfLight } from "./light-stops.ts";
 import type { NightStreet } from "./night-street.ts";
+import { mix } from "./numbers.ts";
 import type { Wardrobe } from "./wardrobe.ts";
 
 export interface Lamps {
@@ -15,14 +17,51 @@ export interface LampsOptions {
   readonly page: HTMLElement;
   readonly room: FilmWindow;
   readonly night: NightStreet;
-  readonly camera: Camera;
   readonly wardrobe: Wardrobe;
+  /** Where the pool of light begins, in pixels from the top. */
+  readonly pool: number;
+  cameraAt(stop: ReturnType<typeof stopOfLight>): Camera;
 }
 
 export function createLamps(options: LampsOptions): Lamps {
-  const { page, wardrobe } = options;
+  const { page, room, pool, wardrobe, cameraAt } = options;
   const lamps = findLamps(options);
   hangButtons(lamps, wardrobe);
+  markFree(find(page, "#street-bulbs .free-mark"), lamps, wardrobe);
+  const beam = find<HTMLElement>(page, "#street-beam");
+  const home = seenAt(room, cameraAt("lights"));
+  let shinesAt: ReturnType<typeof stopOfLight> | undefined;
+
+  function aimBeam(at: number, { place }: Lamp): void {
+    const stop = stopOfLight(at);
+    const [seen, world] = [seenAt(room, cameraAt(stop)), worldAt(room, cameraAt(stop))];
+    const lampSeen = seen.left(worldAt(room, cameraAt("lights")).x(place.left));
+    const middle = mix(lampSeen, room.width / 2, 0.55);
+    const wide = room.isPhone ? 0.27 * room.width : 190 * room.unit;
+    const foot = home.top(world.y(pool + 0.45 * (room.height - pool)));
+    const [from, to] = [place.left - place.radius, place.left + place.radius];
+    const [left, right] = [middle - wide, middle + wide].map((x) => home.left(world.x(x)));
+    if (left === undefined || right === undefined) return;
+    const box = { left: Math.min(from, left), right: Math.max(to, right) };
+    const corners = [
+      [from, place.top],
+      [to, place.top],
+      [right, foot],
+      [left, foot],
+    ].map(([x = 0, y = 0]) => `${(x - box.left).toFixed(1)}px ${(y - place.top).toFixed(1)}px`);
+    wardrobe.style(beam, "transition", stop === shinesAt ? "" : "none");
+    wardrobe.style(beam, "left", `${box.left.toFixed(1)}px`);
+    wardrobe.style(beam, "top", `${place.top.toFixed(1)}px`);
+    wardrobe.style(beam, "width", `${(box.right - box.left).toFixed(1)}px`);
+    wardrobe.style(beam, "height", `${(foot - place.top).toFixed(1)}px`);
+    wardrobe.style(beam, "clip-path", `polygon(${corners.join(",")})`);
+    wardrobe.style(
+      beam,
+      "transform-origin",
+      `${(-box.left).toFixed(1)}px ${(-place.top).toFixed(1)}px`,
+    );
+    shinesAt = stop;
+  }
   for (const button of findAll<HTMLElement>(page, ".bulb").slice(lamps.length))
     wardrobe.style(button, "display", "none");
 
@@ -36,6 +75,8 @@ export function createLamps(options: LampsOptions): Lamps {
       wardrobe.toggle(lamp.button, "is-lit", true);
     },
     choose(at) {
+      const chosen = lamps[at];
+      if (chosen !== undefined) aimBeam(at, chosen);
       for (const [index, { drawings }] of lamps.entries())
         for (const drawing of drawings) drawing.classList.toggle("is-chosen", index === at);
     },
@@ -63,7 +104,8 @@ interface LampPlace {
   readonly radius: number;
 }
 
-function findLamps({ page, room, night, camera }: LampsOptions): readonly Lamp[] {
+function findLamps({ page, room, night, cameraAt }: LampsOptions): readonly Lamp[] {
+  const camera = cameraAt("lights");
   const seen = nightSeenAt(room, night, camera);
   return findAll<HTMLElement>(page, ".bulb").flatMap((button, index) => {
     const drawings = copiesOf(page, `night-light-${index + 1}`);
@@ -81,15 +123,25 @@ function findLamps({ page, room, night, camera }: LampsOptions): readonly Lamp[]
 }
 
 function hangButtons(lamps: readonly Lamp[], wardrobe: Wardrobe): void {
-  const free = lamps.filter(({ isFree }) => isFree);
-  const lowest = Math.max(...free.map(({ place }) => place.top));
-  for (const [index, { button, place, isFree }] of lamps.entries()) {
+  for (const { button, place } of lamps) {
     wardrobe.style(button, "left", `${place.left.toFixed(1)}px`);
     wardrobe.style(button, "top", `${place.top.toFixed(1)}px`);
-    wardrobe.style(button, "--r", `${place.radius.toFixed(1)}px`);
     wardrobe.toggle(button, "is-lit", false);
-    if (!isFree) continue;
-    wardrobe.style(button, "--d", `${free.length - index}`);
-    wardrobe.style(button, "--y0", `${(lowest - place.top).toFixed(1)}px`);
   }
 }
+
+function markFree(mark: HTMLElement, lamps: readonly Lamp[], wardrobe: Wardrobe): void {
+  const free = lamps.filter(({ isFree }) => isFree).map(({ place }) => place);
+  const [first, last] = [free[0], free.at(-1)];
+  if (first === undefined || last === undefined) return;
+  const highest = Math.min(...free.map(({ top, radius }) => top - glow * radius));
+  wardrobe.style(mark, "left", `${(first.left - first.radius).toFixed(1)}px`);
+  wardrobe.style(
+    mark,
+    "width",
+    `${(last.left + last.radius - first.left + first.radius).toFixed(1)}px`,
+  );
+  wardrobe.style(mark, "top", `${highest.toFixed(1)}px`);
+}
+
+const glow = 3.4;

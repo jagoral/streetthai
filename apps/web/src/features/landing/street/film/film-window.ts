@@ -31,7 +31,7 @@ export function windowSeen(
 }
 
 export function filmWindow(width: number, height: number): FilmWindow {
-  const isPhone = width <= 760 || width / height < 0.9;
+  const isPhone = width / height < (width <= 760 ? 1.2 : 0.9);
   const unit = isPhone
     ? clamp(Math.min(width / 390, height / 720), 0.7, 1.9)
     : clamp(Math.min(width / 1440, height / 900), 0.38, 2);

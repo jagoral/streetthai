@@ -2,6 +2,7 @@ import { cn } from "../../../lib/utils.ts";
 import { SpokenLine, type SpokenLineProps } from "./spoken-line.tsx";
 import type { StreetLine } from "./street-content.ts";
 import { forWhom, streetWords, typeset } from "./street-words.ts";
+import { Unbroken } from "./unbroken.tsx";
 
 export interface SayButtonProps extends Pick<
   SpokenLineProps,
@@ -35,7 +36,7 @@ export function SayButton({
         type="button"
         className="say-it"
         aria-label={`Hear “${typeset(line.meaning)}”`}
-        onClick={({ currentTarget }) => onSay(currentTarget)}
+        onClick={({ currentTarget, detail }) => detail < 2 && onSay(currentTarget)}
       />
       <English meaning={line.meaning} by={by} label={label} />
       <SpokenLine
@@ -80,7 +81,7 @@ export function English({ meaning, by, label }: EnglishProps) {
             <b>{by}</b>&ensp;
           </>
         )}
-        {typeset(meaning)}
+        <Unbroken text={typeset(meaning)} />
       </span>
     </span>
   );

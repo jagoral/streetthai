@@ -22,8 +22,9 @@ export const streetWords = {
   },
   lights: {
     hint: {
-      mouse: "Each light is a topic. Click one to hear a phrase.",
-      touch: "Each light is a topic. Tap one to hear a phrase.",
+      what: "Each light is a topic.",
+      mouse: "Click one to hear a phrase.",
+      touch: "Tap one to hear a phrase.",
     },
     string: "Topics, one light each",
     chosen: "The topic you chose",
@@ -52,7 +53,7 @@ export function countedWords(street: StreetContent, freePhrases: number) {
   const all = street.topics.length;
   const first = `The first ${spelled(free.length)}`;
   return {
-    lights: [`${all} topics,`, `the first ${spelled(free.length)} free`],
+    lights: [`${all} topics.`, `${capital(spelled(free.length))} are free.`],
     all: `All ${all} topics`,
     seeAll: `See all ${all} topics`,
     withPass: `Free for ${FREE_TRIAL_DAYS} days, then ${PASS_PRICE} a month`,
@@ -77,7 +78,8 @@ export function countedWords(street: StreetContent, freePhrases: number) {
 
 export const countPhrases = (count: number) => `${count} phrases`;
 
-export const seePhrases = (count: number) => `See all ${count} phrases`;
+export const seePhrases = ({ phrases, isFree }: Pick<StreetTopic, "phrases" | "isFree">) =>
+  `See all ${phrases}${isFree ? " free" : ""} phrases`;
 
 export function lightLabel({ title, isFree }: StreetTopic, meaning: string | undefined): string {
   const name = isFree ? `${title}, free` : title;
@@ -120,6 +122,10 @@ const sameQuestions = [
 ] as const;
 
 const listed = new Intl.ListFormat("en-US", { type: "conjunction" });
+
+function capital(word: string): string {
+  return `${word.charAt(0).toUpperCase()}${word.slice(1)}`;
+}
 
 function spelled(count: number): string {
   return ["no", "one", "two", "three", "four", "five", "six"][count] ?? `${count}`;

@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { LogoMark } from "../../../components/logo-mark.tsx";
 import { legalLinks } from "../landing-frame.tsx";
 import { streetWords, type countedWords } from "./street-words.ts";
+import { Unbroken } from "./unbroken.tsx";
 
 export interface StreetQuestionsProps {
   words: ReturnType<typeof countedWords>;
@@ -15,7 +16,9 @@ export function StreetQuestions({ words }: StreetQuestionsProps) {
         {words.questions.map(({ ask, answer }) => (
           <div key={ask}>
             <dt>{ask}</dt>
-            <dd>{answer}</dd>
+            <dd>
+              <Unbroken text={answer} />
+            </dd>
           </div>
         ))}
       </dl>

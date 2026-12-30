@@ -1,4 +1,4 @@
-import { clamp, passed, soft } from "./numbers.ts";
+import { clamp, passed, placeAlong, soft } from "./numbers.ts";
 import type { RidePath } from "./ride-path.ts";
 import type { DrawnStroke, VoiceTimes } from "./tone-stroke.ts";
 
@@ -175,7 +175,7 @@ export function tripsAlong(path: RidePath, strokes: readonly DrawnStroke[]): Tri
     ]);
     const roughAt = (seconds: number) => {
       if (seconds > saidAt) return path.placeAfterVoice(seconds - saidAt);
-      return placeOn(points, seconds);
+      return placeAlong(points, seconds);
     };
     return {
       saidAt,
@@ -189,17 +189,3 @@ export function tripsAlong(path: RidePath, strokes: readonly DrawnStroke[]): Tri
 }
 
 const reach = 0.08;
-
-interface Point {
-  readonly at: number;
-  readonly place: number;
-}
-
-function placeOn(points: readonly Point[], seconds: number): number {
-  const next = points.findIndex(({ at }) => at >= seconds);
-  const to = points[next === -1 ? points.length - 1 : next];
-  const from = next > 0 ? points[next - 1] : to;
-  if (from === undefined || to === undefined) return 0;
-  const share = to.at === from.at ? 1 : clamp((seconds - from.at) / (to.at - from.at));
-  return from.place + (to.place - from.place) * share;
-}
