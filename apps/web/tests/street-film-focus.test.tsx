@@ -49,6 +49,20 @@ test("after the wheel Tab goes on from the scene that it led to", async () => {
   await expect.poll(scenesInPicture).toEqual(["street-app"]);
 });
 
+test("in the scene of near Tab reaches both words without leaving it", async () => {
+  mountLanding({ loadFilm: loadStreetFilm });
+  await expect.poll(() => document.querySelector(".street.has-film")).not.toBeNull();
+  const gap = document.querySelectorAll<HTMLElement>(".stop")[1]?.offsetTop ?? 0;
+  for (let stop = 1; stop <= 6; stop++) {
+    await userEvent.keyboard("{ArrowDown}");
+    await expect.poll(() => window.scrollY).toBe(stop * gap);
+  }
+  await userEvent.tab();
+  expect(document.activeElement?.getAttribute("data-to")).toBe("far");
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  expect(window.scrollY).toBe(6 * gap);
+});
+
 function scenesInPicture(): readonly string[] {
   return [...document.querySelectorAll(".scene:not(.is-gone)")].map(({ id }) => id);
 }

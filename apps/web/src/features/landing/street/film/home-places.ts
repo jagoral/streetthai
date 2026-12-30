@@ -1,7 +1,7 @@
 import { seenAt } from "./camera.ts";
 import { copiesOf, find, findAll } from "./film-error.ts";
 import type { FilmWindow } from "./film-window.ts";
-import { nightSeenAt } from "./lamps.ts";
+import { glow, nightSeenAt } from "./lamps.ts";
 import type { Box } from "./drawing.ts";
 import { appTargets } from "./pictures/app-picture.ts";
 import { fade, setTransform } from "./placing.ts";
@@ -169,19 +169,20 @@ export function hideStarsBehindWords(studio: Studio): void {
   }
 }
 
-/** At the door the first lamps of the wire would hang over the logo in some windows. */
-export function markLampsAtLogo(studio: Studio): void {
+/** At the door some lamps would hang over the logo, or show only a slice of their glow at the edge. */
+export function markLampsAtDoor(studio: Studio): void {
   const { page, stage, room, shots } = studio;
   const seen = nightSeenAt(room, shots.night, restingCamera(studio, "door", "hill"));
   const logo = boxOf(find<HTMLElement>(page, "#street-bar .logo"));
   for (const lamp of findAll<SVGElement>(stage, "g.light")) {
     const bulb = find(lamp, "circle:nth-child(2)");
-    const [x, y, r] = ["cx", "cy", "r"].map((name) => Number(bulb.getAttribute(name)));
+    const [x = 0, y = 0, r = 0] = ["cx", "cy", "r"].map((name) => Number(bulb.getAttribute(name)));
+    const [left, right] = [seen.left(x - glow * r), seen.left(x + glow * r)];
+    const [top, bottom] = [seen.top(y - glow * r), seen.top(y + glow * r)];
     const isAtLogo =
-      seen.left((x ?? 0) - (r ?? 0)) < logo.left + logo.width + 8 &&
-      seen.top((y ?? 0) + (r ?? 0)) > 0 &&
-      seen.top((y ?? 0) - (r ?? 0)) < logo.top + logo.height + 8;
-    lamp.classList.toggle("is-at-logo", isAtLogo);
+      seen.left(x - r) < logo.left + logo.width + 8 && seen.top(y - r) < logo.top + logo.height + 8;
+    const isCut = left < 0 || top < 0 || right > room.width;
+    lamp.classList.toggle("is-in-the-way", bottom > 0 && (isAtLogo || isCut));
   }
 }
 

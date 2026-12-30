@@ -39,7 +39,12 @@ export function createPushes(): Pushes {
     read(delta, time) {
       if (delta === 0) return undefined;
       const next = delta > 0 ? 1 : -1;
-      if (time - before > quiet || next !== way) begin();
+      const isSteadyWheel =
+        next === way &&
+        Math.abs(delta) >= leastNotch &&
+        countedAt !== undefined &&
+        time - countedAt < betweenNotches;
+      if ((time - before > quiet && !isSteadyWheel) || next !== way) begin();
       const took = last.length === 0 ? oneFrame : Math.max(oneFrame / 2, time - before);
       way = next;
       before = time;
@@ -62,6 +67,7 @@ const oneFrame = 16;
 const quiet = 140;
 const leastPush = 4;
 const leastNotch = 40;
+const betweenNotches = 400;
 const afterFirstSwing = 320;
 const whenWheelTurnsOn = 900;
 

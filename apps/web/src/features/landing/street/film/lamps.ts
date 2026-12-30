@@ -157,7 +157,8 @@ function markFree(mark: HTMLElement, lamps: readonly Lamp[], wardrobe: Wardrobe)
   wardrobe.style(mark, "top", `${highest.toFixed(1)}px`);
 }
 
-const glow = 3.4;
+/** How far the glow of a lamp reaches, as a share of its bulb. */
+export const glow = 3.4;
 /** How much larger the lamp gets while it shines, as in `film.css`. */
 const shining = 2;
 const underLamp = [-90, -60, -30, 0, 30, 60, 90].map(

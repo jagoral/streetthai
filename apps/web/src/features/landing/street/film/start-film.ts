@@ -288,6 +288,13 @@ function runFilm(
     },
   });
 
+  /** The road of the other voice has other tones, so its words and lines come softly. */
+  function fadeInRoad(): void {
+    for (const { thing, turner } of set().plates)
+      if (onRoad.has(thing))
+        turner.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
+  }
+
   function goTo(name: StopName): void {
     glide.to(set().map.placeOf(name));
   }
@@ -326,7 +333,11 @@ function runFilm(
       choice = next;
       if (isNewTopic) shine(next.topicAt);
       if (isNewTopic && voice.said?.line.closest(".topic-card")) voice.stop();
-      if (roadLine().voice !== roadVoice) return rebuild(seen);
+      if (roadLine().voice !== roadVoice) {
+        rebuild(seen);
+        if (!isStill) fadeInRoad();
+        return;
+      }
       if (!isNewWord && !isNewAnswer) return;
       voice.stop();
       lines.forget();
@@ -349,6 +360,16 @@ function runFilm(
 }
 
 const barsMove = 250;
+const onRoad: ReadonlySet<string> = new Set([
+  "road-words",
+  "road",
+  "near-words",
+  "near-road",
+  "vehicle",
+  "wheel-back",
+  "wheel-front",
+  "later-cup",
+]);
 const stayOnLight = 150;
 
 function together(lines: readonly DrawnLine[]): DrawnLine {

@@ -196,6 +196,23 @@ describe.each(rides)("The film in the window of $name", ({ width, height, conten
       }
   });
 
+  test("leaves the tuk-tuk at the pin when nothing may move and the line is over", () => {
+    const { path } = shots;
+    const voice = timesOf(content.lines.stop.said);
+    const way = createRideWay(path, tripsAlong(path, road.strokes));
+    for (const heard of range(0, voice.length + 0.1, 0.1)) {
+      way.hear(Math.min(heard, voice.length), voice);
+      way.settle();
+      expect(way.place).toBe(path.last);
+    }
+    way.rest();
+    way.settle();
+    expect(way.place).toBe(path.last);
+    way.wait();
+    way.settle();
+    expect(way.place).toBe(path.first);
+  });
+
   test("shows the tuk-tuk on its road or at its goal, however fast somebody leaves", () => {
     const { path } = shots;
     const trips = tripsAlong(path, road.strokes);
@@ -307,6 +324,10 @@ const pushesOf: Readonly<Record<string, readonly [Way[], readonly Push[]]>> = {
       time,
       delta: 60 * Math.min(1, (time / 400) ** 2) * Math.exp(-Math.max(0, time - 480) / 420) + 1,
     })),
+  ],
+  "a wheel that turns slowly but steadily for a second and a half": [
+    [1, 1, 1, 1],
+    range(0, 1500, 150).map((time) => ({ time, delta: 100 })),
   ],
   "a hard swipe that runs out in whole pixels": [
     [1],

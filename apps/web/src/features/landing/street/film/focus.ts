@@ -24,6 +24,7 @@ export function listenToFocus(options: FocusOptions): void {
       const isElsewhere = scene.classList.contains("is-gone");
       if (!isElsewhere && !target.matches(":focus-visible")) return;
       const { at, to } = target.dataset;
+      if (!isElsewhere && to !== undefined) return;
       const bulb = isPhone() && at !== undefined ? stopOfLight(Number(at)) : undefined;
       const place = getMap().placeOf(stopNamed(to ?? bulb ?? scene.dataset["stop"]));
       holdAgainstFocusScroll(place);

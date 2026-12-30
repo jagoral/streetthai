@@ -116,7 +116,8 @@ export function createRideWay(
     },
     rest() {
       if (trip === undefined) return;
-      if (trip.clock >= trip.saidAt - almostSaid) trip.heard = undefined;
+      const reached = Math.max(trip.clock, trip.heard ?? 0);
+      if (reached >= trip.saidAt - almostSaid) trip.heard = undefined;
       else fadeTo(first);
     },
     run(seconds) {
@@ -137,6 +138,7 @@ export function createRideWay(
       return joining > 0 || trip !== undefined || fade !== undefined;
     },
     settle() {
+      if (trip !== undefined && trip.heard === undefined) [trip, stays] = [undefined, last];
       own = trip === undefined ? stays : last;
       [gap, joining, fade] = [0, 0, undefined];
     },

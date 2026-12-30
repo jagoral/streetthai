@@ -1073,7 +1073,7 @@ html[data-snaps]:not([data-glides]) {
     }
 
     .topic-card {
-      inset: calc(var(--pool) + 40 * var(--u)) var(--gut) 0;
+      inset: calc(var(--pool) + 44 * var(--u)) var(--gut) 0;
       width: auto;
     }
 
@@ -1129,7 +1129,7 @@ html[data-snaps]:not([data-glides]) {
       --f: calc(28 * var(--u) * var(--fit, 1));
       --disc: calc(48 * var(--u));
       left: 0;
-      top: calc(76 * var(--u));
+      top: calc(73 * var(--u));
       width: 100%;
     }
 
@@ -1350,7 +1350,7 @@ html[data-snaps]:not([data-glides]) {
 
   #street-bar:is([data-scene="far"], [data-scene="near"], [data-scene="door"])
     ~ main
-    .light.is-at-logo {
+    .light.is-in-the-way {
     display: none;
   }
 

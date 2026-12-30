@@ -285,6 +285,10 @@
     outline-offset: 6px;
   }
 
+  .change-word:focus-visible {
+    outline-offset: 0;
+  }
+
   .say-it:focus-visible,
   #street-road:focus-visible {
     outline: none;
@@ -930,6 +934,9 @@
     }
 
     & .about a {
+      align-self: flex-start;
+      border-radius: 4px;
+      outline-offset: 1px;
       color: var(--foreground);
       text-decoration: underline;
       text-underline-offset: 0.25em;
@@ -1079,6 +1086,14 @@
       --drop: calc(3 * var(--u));
     }
 
+    #street-bar .logo {
+      font-size: min(max(calc(1.1875rem * var(--least)), calc(21 * var(--u))), calc(23 * var(--u)));
+    }
+
+    #street-bar .small-start {
+      font-size: min(max(calc(1rem * var(--least)), calc(18 * var(--u))), calc(20 * var(--u)));
+    }
+
     --disc: max(42px, calc(46 * var(--u)));
 
     .hear-it {
@@ -1094,6 +1109,16 @@
 
     .sound span {
       display: none;
+    }
+
+    .sound svg {
+      width: max(calc(24px * var(--least)), calc(24 * var(--u)));
+      height: max(calc(24px * var(--least)), calc(24 * var(--u)));
+    }
+
+    .trouble {
+      top: 6px;
+      translate: -50% 0;
     }
 
     .large-title {

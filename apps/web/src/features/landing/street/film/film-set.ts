@@ -7,7 +7,7 @@ import {
   placeButtonsOnApp,
   hangMoonBesideTitle,
   hideStarsBehindWords,
-  markLampsAtLogo,
+  markLampsAtDoor,
   placeLinesAtHome,
   placeFreeMark,
   placeTopic,
@@ -131,7 +131,7 @@ export function buildFilmSet(options: FilmSetOptions): FilmSet {
     fitTopicLine(studio);
     hangMoonBesideTitle(studio);
     hideStarsBehindWords(studio);
-    markLampsAtLogo(studio);
+    markLampsAtDoor(studio);
   }
   measure();
   playWithScroll({
