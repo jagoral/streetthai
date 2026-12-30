@@ -3,6 +3,9 @@ import { page } from "vitest/browser";
 import type { Glide } from "../src/features/landing/street/film/glide.ts";
 import { listenToSteps } from "../src/features/landing/street/film/steps.ts";
 
+const gap = 900;
+const end = 2 * gap;
+
 beforeEach(async () => {
   await page.viewport(1440, 900);
 });
@@ -32,8 +35,27 @@ test("the rest of a flick that led to the list does not move the list", () => {
   expect(stops).toEqual([]);
 });
 
-const gap = 900;
-const end = 2 * gap;
+test.for([
+  ["ArrowUp", 30, end],
+  ["ArrowUp", 400, end + 340],
+  ["PageUp", 500, end],
+  ["PageUp", 1000, end + 190],
+] as const)(
+  "%s from %i pixels under the beginning of the list never stops above it",
+  ([key, under, goal]) => {
+    const { press, glide } = mountSteps();
+    goTo(end + under);
+    expect(press(key)).toBe("held");
+    expect(glide.goal).toBe(goal);
+  },
+);
+
+test("deep in the list the keys scroll as in any page", () => {
+  const { press, glide } = mountSteps();
+  goTo(end + 2500);
+  expect(press("PageUp")).toBe("free");
+  expect(glide.goal).toBeUndefined();
+});
 
 function goTo(top: number): void {
   window.scrollTo({ top, behavior: "instant" });
@@ -74,5 +96,9 @@ function mountSteps() {
     const event = new WheelEvent("wheel", { deltaY, bubbles: true, cancelable: true });
     return landing.dispatchEvent(event) ? "free" : "held";
   };
-  return { turnWheel, glide, stops };
+  const press = (key: string) => {
+    const event = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
+    return landing.dispatchEvent(event) ? "free" : "held";
+  };
+  return { turnWheel, press, glide, stops };
 }

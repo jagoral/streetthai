@@ -34,6 +34,15 @@ export function listenToSteps({ page, signal, glide, getMap, onLead }: StepsOpti
     return to?.name ?? "questions";
   }
 
+  /** A key would scroll past the beginning of the list and leave the page between it and the last scene. */
+  function goUpToFilm(event: KeyboardEvent): void {
+    const [end, from] = [film.offsetHeight, glide.goal ?? window.scrollY];
+    if (from > end + 2 * window.innerHeight) return;
+    event.preventDefault();
+    const way = event.key === "ArrowUp" ? oneLine : onePage * window.innerHeight;
+    glide.to(Math.max(end, from - way));
+  }
+
   function scrollUpToFilm(event: WheelEvent, delta: number): void {
     const [end, from] = [film.offsetHeight, glide.goal ?? window.scrollY];
     if (!event.cancelable || from > end + 1.5 * window.innerHeight) return;
@@ -76,7 +85,11 @@ export function listenToSteps({ page, signal, glide, getMap, onLead }: StepsOpti
       const isHere = target === document.body || (target instanceof Node && page.contains(target));
       if (!isHere || (key === " " && isPressing)) return;
       const way = key === " " && shiftKey ? -1 : wayOfKey.get(key);
-      if (way === undefined || isInQuestions(way)) return;
+      if (way === undefined) return;
+      if (isInQuestions(way)) {
+        if (way < 0) goUpToFilm(event);
+        return;
+      }
       event.preventDefault();
       onLead(step(way));
     },
@@ -85,6 +98,8 @@ export function listenToSteps({ page, signal, glide, getMap, onLead }: StepsOpti
 }
 
 const oneNotch = 50;
+const oneLine = 60;
+const onePage = 0.9;
 const almostThere = 24;
 
 const pixelsOf: readonly number[] = [1, 16, 400];

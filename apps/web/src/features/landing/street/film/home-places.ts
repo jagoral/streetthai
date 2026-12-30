@@ -89,6 +89,10 @@ export function reachOfCard({ width, height, unit }: FilmWindow): readonly [numb
 export function placeTopic({ page, room, wardrobe }: Studio): void {
   const topic = find<HTMLElement>(page, "#street-topic");
   wardrobe.style(topic, "--pool", `${topOfPool(room).toFixed(1)}px`);
+  if (!room.isPhone) return;
+  const [aside, drop] = [room.width / 2 - 26 * room.unit, 34 * room.unit];
+  const round = Math.max(2.3 * room.width, (aside ** 2 + drop ** 2) / drop);
+  wardrobe.style(topic, "--round", `${round.toFixed(1)}px`);
 }
 
 /** In the lowest windows the word over the free lights would lie on the link above it. */
@@ -170,25 +174,37 @@ export function hideStarsBehindWords(studio: Studio): void {
   }
 }
 
-/** At the door some lamps would hang over the logo, or show only a slice of their glow at the edge. */
+/** At the door some lamps would hang over the logo or the words, or show only a slice of their glow. */
 export function markLampsAtDoor(studio: Studio): void {
   const { page, stage, room, shots } = studio;
   const seen = nightSeenAt(room, shots.night, restingCamera(studio, "door", "hill"));
   const logo = boxOf(find<HTMLElement>(page, "#street-bar .logo"));
-  let isAnyShown = false;
-  for (const lamp of findAll<SVGElement>(stage, "g.light")) {
+  const title = boxOf(find<HTMLElement>(page, "#street-door h2"));
+  const lamps = findAll<SVGElement>(stage, "g.light").map((lamp) => {
     const bulb = find(lamp, "circle:nth-child(2)");
     const [x = 0, y = 0, r = 0] = ["cx", "cy", "r"].map((name) => Number(bulb.getAttribute(name)));
-    const [left, right] = [seen.left(x - glow * r), seen.left(x + glow * r)];
-    const [top, bottom] = [seen.top(y - glow * r), seen.top(y + glow * r)];
-    const isAtLogo =
-      seen.left(x - r) < logo.left + logo.width + 8 && seen.top(y - r) < logo.top + logo.height + 8;
-    const isCut = left < 0 || top < 0 || right > room.width;
-    lamp.classList.toggle("is-in-the-way", bottom > 0 && (isAtLogo || isCut));
-    isAnyShown ||= !isAtLogo && !isCut && top < room.height;
-  }
+    const sidesOf = (reach: number) => ({
+      left: seen.left(x - reach),
+      right: seen.left(x + reach),
+      top: seen.top(y - reach),
+      bottom: seen.top(y + reach),
+    });
+    const [own, shine] = [sidesOf(r), sidesOf(glow * r)];
+    const isAtLogo = own.left < logo.left + logo.width + 8 && own.top < logo.top + logo.height + 8;
+    const isCut = shine.left < 0 || shine.top < 0 || shine.right > room.width;
+    const isOnTitle =
+      own.left < title.left + title.width &&
+      own.right > title.left &&
+      own.top < title.top + title.height &&
+      own.bottom > title.top;
+    return { lamp, shine, isOnTitle, isOut: isAtLogo || isCut };
+  });
+  const isAcrossTitle = lamps.some(({ isOnTitle }) => isOnTitle);
+  for (const { lamp, shine, isOut } of lamps)
+    lamp.classList.toggle("is-in-the-way", shine.bottom > 0 && (isAcrossTitle || isOut));
+  const isAnyShown = lamps.some(({ shine, isOut }) => !isOut && shine.top < room.height);
   for (const string of copiesOf(page, "night-lights"))
-    find(string, "path").classList.toggle("is-in-the-way", !isAnyShown);
+    find(string, "path").classList.toggle("is-in-the-way", isAcrossTitle || !isAnyShown);
 }
 
 const moons = {

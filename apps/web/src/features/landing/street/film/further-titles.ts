@@ -5,9 +5,9 @@ import { find } from "./film-error.ts";
  * the first page does not carry it.
  */
 export function writeFurtherTitles(page: HTMLElement, signal: AbortSignal): void {
-  const written = furtherStops.flatMap(({ stop, title }) => [
-    line(`title further ${stop}`, title),
-    line(`light-hint further ${stop}`, ["More topics. Tap a light to hear a phrase."]),
+  const written = furtherStops.flatMap(({ stop, title: [first, second] }) => [
+    line(`title further ${stop}`, `${first} <br>${second}`),
+    line(`light-hint further ${stop}`, hint),
   ]);
   find<HTMLElement>(page, "#street-light-hint").after(...written);
   signal.addEventListener("abort", () => {
@@ -20,13 +20,13 @@ const furtherStops = [
   { stop: "last-light", title: ["Friends, beach days", "and birthdays"] },
 ] as const;
 
-function line(className: string, rows: readonly string[]): HTMLElement {
+const hint =
+  'More topics. <span class="for-mouse">Click</span><span class="for-touch">Tap</span> a light to hear a phrase.';
+
+function line(className: string, markup: string): HTMLElement {
   const words = document.createElement("p");
   words.className = className;
   words.setAttribute("aria-hidden", "true");
-  for (const [index, row] of rows.entries()) {
-    if (index > 0) words.append(" ", document.createElement("br"));
-    words.append(row);
-  }
+  words.innerHTML = markup;
   return words;
 }

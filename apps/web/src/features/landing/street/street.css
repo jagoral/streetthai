@@ -147,7 +147,8 @@
       visibility: hidden;
     }
 
-    .start-row .note {
+    .start-row .note,
+    #street-topics .aside {
       display: none;
     }
   }

@@ -10,7 +10,7 @@ import {
   type WorldParts,
 } from "./pictures/world-picture.ts";
 import type { Thing, ViewSize } from "./plates.ts";
-import type { RoadRow } from "./road.ts";
+import { groundFrom, type RoadRow } from "./road.ts";
 import type { SceneMap } from "./scene-map.ts";
 import type { Scenery } from "./scenery.ts";
 import { cloudsAt, sunAt } from "./sun.ts";
@@ -217,7 +217,7 @@ export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
       {
         name: "ground",
         markup: parts.ground(groundColour),
-        box: { x: -6000, y: -2000, width: 24000, height: 9000 },
+        box: { x: groundFrom, y: -2000, width: road.groundTo - groundFrom, height: 9000 },
         placeAt: onFarRoad,
       },
       { name: "road", ...lineOf(row), placeAt: shown(onFarRoad, isTalked) },
@@ -232,7 +232,12 @@ export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
         {
           name: "near-ground",
           markup: parts.ground(nearGroundColour),
-          box: { x: row.start - 2400, y: -2000, width: 14000, height: 9000 },
+          box: {
+            x: row.start - 2400,
+            y: -2000,
+            width: road.groundTo - row.start + 2400,
+            height: 9000,
+          },
           placeAt: onRow,
         },
         { name: "near-road", ...lineOf(row), placeAt: shown(onRow, isTalked) },
@@ -273,6 +278,12 @@ export function thingsOf({ scenery, map, parts }: ThingsOptions): Things {
       markup: parts.cart.rightPost,
       box: { x: 860, y: -960, width: 40, height: 620 },
       placeAt: shown(rightOfCart, (time) => passed(time, app[1] + 0.08, app[1] + 0.3)),
+    },
+    {
+      name: "cart-sign",
+      markup: parts.cart.sign,
+      box: { x: 520, y: -920, width: 340, height: 260 },
+      placeAt: shown(atCart, (time) => passed(time, app[1] + 0.02, app[1] + 0.14)),
     },
     {
       name: "cart",

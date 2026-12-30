@@ -32,6 +32,10 @@ export function createLamps(options: LampsOptions): Lamps {
   hangButtons(lamps, wardrobe);
   const mark = find<HTMLElement>(page, "#street-bulbs .free-mark");
   const name = find<HTMLElement>(page, "#street-bulbs .lamp-name");
+  const words = findAll<HTMLElement>(
+    page,
+    "#street-lights > :is(h2, #street-light-hint, #street-see-all)",
+  );
   markFree(mark, lamps, wardrobe);
   const beam = find<HTMLElement>(page, "#street-beam");
   const home = seenAt(room, cameraAt("lights"));
@@ -74,11 +78,18 @@ export function createLamps(options: LampsOptions): Lamps {
     first ??= lamp;
     hasChosen ||= lamp !== first;
     wardrobe.toggle(mark, "is-out", isFree && hasChosen && !room.isPhone);
-    wardrobe.toggle(name, "is-out", isFree && !hasChosen);
+    wardrobe.toggle(name, "is-out", false);
     const beside = mark.offsetLeft + mark.offsetWidth + 10 * room.unit + name.offsetWidth / 2;
     const least = isFree ? name.offsetWidth / 2 + 8 : beside;
-    wardrobe.style(name, "left", `${Math.max(place.left, least).toFixed(1)}px`);
-    wardrobe.style(name, "top", `${(place.top - glow * place.radius).toFixed(1)}px`);
+    const [left, top] = [Math.max(place.left, least), place.top - glow * place.radius];
+    wardrobe.style(name, "left", `${left.toFixed(1)}px`);
+    wardrobe.style(name, "top", `${top.toFixed(1)}px`);
+    const isOnWords = words.some(
+      (one) =>
+        left - name.offsetWidth / 2 < one.offsetLeft + one.offsetWidth + 6 &&
+        top - name.offsetHeight < one.offsetTop + one.offsetHeight + 4,
+    );
+    wardrobe.toggle(name, "is-out", (isFree && !hasChosen) || isOnWords);
   }
 
   for (const button of findAll<HTMLElement>(page, ".bulb").slice(lamps.length))
@@ -144,8 +155,13 @@ function findLamps({ page, room, night, cameraAt }: LampsOptions): readonly Lamp
   });
 }
 
+/** Where the lamps hang close, each button is only as wide as the way to the next one. */
 function hangButtons(lamps: readonly Lamp[], wardrobe: Wardrobe): void {
-  for (const { button, place } of lamps) {
+  for (const [at, { button, place }] of lamps.entries()) {
+    const beside = [lamps[at - 1], lamps[at + 1]].flatMap((other) =>
+      other === undefined ? [] : [Math.abs(other.place.left - place.left)],
+    );
+    wardrobe.style(button, "max-width", `${Math.max(24, Math.min(...beside)).toFixed(1)}px`);
     wardrobe.style(button, "left", `${place.left.toFixed(1)}px`);
     wardrobe.style(button, "top", `${place.top.toFixed(1)}px`);
     wardrobe.toggle(button, "is-lit", false);

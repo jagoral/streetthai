@@ -36,6 +36,8 @@ const rideWindows = [
   [393, 745],
   [430, 830],
   [667, 375],
+  [700, 700],
+  [756, 860],
   [844, 390],
   [1024, 768],
   [1280, 720],
@@ -69,6 +71,15 @@ test.for(rideWindows)(
     expect(play?.top).toBeGreaterThan(title?.bottom ?? Number.NaN);
     expect(words?.top).toBeGreaterThan((play?.bottom ?? Number.NaN) - height / 50);
     expect(words?.top).toBeLessThan(height / 2);
+    const ends = ["ground", ...(width < height * 1.05 ? ["near-ground"] : [])].map((ground) => {
+      const drawn = [...landing.querySelectorAll(`[data-thing="${ground}"]:not([hidden]) svg`)];
+      return Math.max(
+        ...drawn.map((svg) =>
+          Math.min(rightOf(svg), ...[...svg.querySelectorAll("path")].map(rightOf)),
+        ),
+      );
+    });
+    expect(Math.min(...ends)).toBeGreaterThanOrEqual(width);
   },
 );
 
@@ -155,13 +166,18 @@ test.for([
     const outside = () =>
       [...landing.querySelectorAll("#street-door .answers > .say:not(.is-out) .word-meaning")]
         .filter((word) => {
-          const { left, top, width, height } = boxOf(word);
-          return left < 8 || left + width > wide - 8 || top + height > high;
+          const written = document.createRange();
+          written.selectNodeContents(word);
+          const { left, right, bottom } = written.getBoundingClientRect();
+          return left < 12 || right > wide - 12 || bottom > high;
         })
         .map((word) => word.textContent);
     expect(landing.querySelectorAll("#street-door .say:not(.is-out) .for-whom")).toHaveLength(2);
     expect(outside()).toEqual([]);
     landing.querySelector<HTMLElement>("#street-swap")?.click();
+    const bee = () =>
+      landing.querySelector("li:last-child .answers > .say:not(.is-out) .english")?.textContent;
+    await expect.poll(bee).toContain("Come and eat!");
     expect(outside()).toEqual([]);
   },
 );
@@ -268,4 +284,8 @@ function textsOf(
   read: (one: Element) => string | null,
 ): readonly (string | null)[] {
   return [...landing.querySelectorAll(`[data-id="${drawing}"] ${part}`)].map(read);
+}
+
+function rightOf(part: Element): number {
+  return part.getBoundingClientRect().right;
 }

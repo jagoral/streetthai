@@ -248,6 +248,20 @@ test("a clip that does not load says so, and the next one takes the words away",
   await expect.element(page.getByText(/didn't play/)).not.toBeInTheDocument();
 });
 
+test("a clip that fails when its scene is left already says nothing about it", async () => {
+  const { landing, audio } = await mountFilm();
+  await inScene("glass").getByRole("button", { name: /^Hear/ }).click();
+  document.documentElement.style.scrollSnapType = "none";
+  window.scrollTo({ top: 0.2 * window.innerHeight, behavior: "instant" });
+  await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  expect(landing.querySelector("#street-glass .sounds-now")).not.toBeNull();
+  audio.fail(new Error("no network"));
+  await expect.poll(() => landing.querySelector(".sounds-now")).toBeNull();
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  expect(document.body.textContent).not.toContain("didn't play");
+  document.documentElement.style.scrollSnapType = "";
+});
+
 test("whoever pulls the ball down turns far into near", async () => {
   const { landing } = await mountFilm();
   await jumpTo("far", landing);

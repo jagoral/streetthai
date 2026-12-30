@@ -16,12 +16,16 @@ import type { StreetShot } from "./times.ts";
 export type StreetShots = Readonly<Record<StreetShot, Shot>>;
 
 const glassToBowl = 113;
+const rightOfPalms = 72;
 
 export function rideShot(room: FilmWindow, road: Road): Camera {
   const { width, height, unit, isPhone } = room;
   if (!isPhone) {
     const { x: pinX, size } = pathToPin(road).pin;
-    const wide = (width - 160 * unit) / (pinX + 15 * size - road.start);
+    const wide = Math.min(
+      (width - 160 * unit) / (pinX + 15 * size - road.start),
+      (width - 80 * unit - 10) / (pinX + rightOfPalms * size - road.start),
+    );
     const high = zoomUnderTitle(room, road);
     const zoom = Math.min(wide, high);
     const spare = (zoom - high) * topOfRoadWords(road);

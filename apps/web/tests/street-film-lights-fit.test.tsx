@@ -14,10 +14,13 @@ useStreetPage();
 
 test.for([
   [360, 640],
+  [756, 860],
   [820, 1180],
+  [640, 360],
   [667, 375],
   [844, 390],
   [1280, 720],
+  [1440, 900],
   [2560, 1300],
 ] as const)(
   "in a window of %i by %i the phrase of every light fits its place",
@@ -32,8 +35,20 @@ test.for([
     const { left: from, top: over, width: long, height: tall } = boxOf(link);
     for (const share of [0.02, 0.25, 0.5, 0.75, 0.98])
       if (!hits(link, from + share * long, over + tall / 2)) faults.push("a light on the link");
-    for (const light of landing.querySelectorAll<HTMLElement>(".bulb")) {
+    const texts = [...landing.querySelectorAll("#street-lights :is(h2, .row, #street-see-all)")];
+    const lights = [...landing.querySelectorAll<HTMLElement>(".bulb")];
+    for (const [at, light] of lights.entries()) {
+      const { left: lampFrom, top: lampOver, width: lampWide, height: lampHigh } = boxOf(light);
+      const [middle, level] = [lampFrom + lampWide / 2, lampOver + lampHigh / 2];
+      const onLamp = [-1, 0, 1].map(
+        (side) => middle + side * Math.min(20, 0.3 * gapAround(lights, at)),
+      );
+      if (onLamp.some((x) => x > 0 && x < width && level < height && !hits(light, x, level)))
+        faults.push(`a tap on light ${at + 1} meets another one`);
       light.click();
+      const tag = landing.querySelector(".lamp-name:not(.is-out)");
+      if (tag !== null && texts.some((text) => meets(boxOf(tag), boxOf(text))))
+        faults.push(`the name of light ${at + 1} lies on the words`);
       const card = landing.querySelector(".topic-card:not(.is-out)");
       const name = card?.querySelector(".topic-name")?.textContent;
       const boxes = (part: string) => [...(card?.querySelectorAll(part) ?? [])].map(boxOf);
@@ -142,6 +157,17 @@ function leastGap(texts: readonly Element[]): number {
     .filter(({ box, before }) => before !== undefined && box.top < before.bottom)
     .map(({ box, before }) => box.left - (before?.right ?? 0));
   return Math.min(99, ...gaps);
+}
+
+function gapAround(lights: readonly Element[], at: number): number {
+  const [own, ...beside] = [lights[at], lights[at - 1], lights[at + 1]].flatMap((light) =>
+    light === undefined ? [] : [middleOf(light)],
+  );
+  return Math.min(...beside.map((other) => Math.abs(other - (own ?? other))));
+}
+
+function middleOf(light: Element): number {
+  return boxOf(light).left + boxOf(light).width / 2;
 }
 
 function isOnRound({ left, top, width, height }: Box, x: number, y: number): boolean {

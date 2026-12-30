@@ -18,6 +18,8 @@ export interface Road {
   readonly start: number;
   readonly end: number;
   readonly edge: string;
+  /** Where the ground ends, always beyond what the window shows. */
+  readonly groundTo: number;
   readonly rows: readonly RoadRow[];
   groundAt(x: number): number;
 }
@@ -52,7 +54,6 @@ export interface RoadPart {
 
 export const roadStart = 2050;
 export const groundFrom = -6000;
-export const groundTo = 18000;
 
 export const phoneEdge = 22;
 const phoneVehicle = 72;
@@ -84,13 +85,15 @@ export function layRoad(syllables: readonly Syllable[], room: RoadRoom): Road {
   const plan = { size, steepness, isPhone, breaksAfter, rowLength };
   const measured = (wider: number) => {
     const laid = layWords(syllables, { ...plan, wider });
-    const ground = smoothGround(pointsOf(laid, half), half);
+    const groundTo = Math.max(leastGround, 100 * Math.ceil((laid.end + rowLength) / 100));
+    const ground = smoothGround(pointsOf(laid, half, groundTo), half);
     const groundAt = (x: number) => heightAt(ground, x);
-    return { laid, ground, groundAt, base: baseOver(laid, { size, small, groundAt }) };
+    return { laid, ground, groundTo, groundAt, base: baseOver(laid, { size, small, groundAt }) };
   };
   const narrow = measured(0);
   const spare = isPhone ? 0 : roomBesideRoad(room, narrow.laid.end - roadStart, size, narrow.base);
-  const { laid, ground, groundAt, base } = spare > size / 2 ? measured(spare / 3) : narrow;
+  const { laid, ground, groundTo, groundAt, base } =
+    spare > size / 2 ? measured(spare / 3) : narrow;
   return {
     words: laid.words,
     strokes: laid.strokes,
@@ -102,6 +105,7 @@ export function layRoad(syllables: readonly Syllable[], room: RoadRoom): Road {
     start: roadStart,
     end: laid.end,
     edge: edgeOf(ground),
+    groundTo,
     rows: rowsOf(laid, { room, size, steepness, half, base }),
     groundAt,
   };
@@ -273,7 +277,11 @@ function lowestOf({ pointAt }: DrawnStroke): number {
 
 type GroundPoint = readonly [x: number, y: number];
 
-function pointsOf({ strokes, end }: LaidWords, half: number): readonly GroundPoint[] {
+function pointsOf(
+  { strokes, end }: LaidWords,
+  half: number,
+  groundTo: number,
+): readonly GroundPoint[] {
   const along = strokes.flatMap(({ pointAt }) =>
     Array.from({ length: 11 }, (_, step): GroundPoint => {
       const { x, y } = pointAt(step / 10);
@@ -291,11 +299,13 @@ function pointsOf({ strokes, end }: LaidWords, half: number): readonly GroundPoi
 }
 
 const step = 10;
+const leastGround = 18000;
 const reach = 6;
 
 function smoothGround(points: readonly GroundPoint[], half: number): readonly number[] {
   const rough: number[] = [];
   let at = 0;
+  const groundTo = points.at(-1)?.[0] ?? groundFrom;
   for (let x = groundFrom; x <= groundTo; x += step) {
     while (at < points.length - 2 && (points[at + 1]?.[0] ?? groundTo) < x) at++;
     const [fromX, fromY] = points[at] ?? [groundFrom, 0];

@@ -490,6 +490,10 @@ html[data-snaps]:not([data-glides]) {
     --top: max(calc(var(--H) * 0.09), var(--bar));
   }
 
+  #street-film {
+    forced-color-adjust: none;
+  }
+
   #street-lights h2 {
     top: var(--top);
     transform-origin: 0 0;
@@ -817,7 +821,13 @@ html[data-snaps]:not([data-glides]) {
     inset: -13px -8px;
   }
 
-  @media (min-aspect-ratio: 19/10), (min-aspect-ratio: 6/5) and (max-height: 539px) {
+  @media (min-aspect-ratio: 6/5) and (max-height: 660px) {
+    #street-driver .say {
+      top: max(calc(var(--bar) + 2px), calc(var(--H) * 0.236 - 36px));
+    }
+  }
+
+  @media (min-aspect-ratio: 19/10), (min-aspect-ratio: 6/5) and (max-height: 660px) {
     #street-end .end-words {
       flex-flow: row wrap;
       align-items: center;
@@ -1016,7 +1026,7 @@ html[data-snaps]:not([data-glides]) {
     }
 
     #street-door .say {
-      --f: calc(25 * var(--u));
+      --f: calc(26 * var(--u));
       --air: 0.24em;
     }
 
@@ -1080,8 +1090,8 @@ html[data-snaps]:not([data-glides]) {
     }
 
     .pool {
-      width: calc(2.3 * var(--W));
-      height: calc(2.3 * var(--W));
+      width: var(--round);
+      height: var(--round);
     }
 
     .topic-card {
@@ -1254,6 +1264,10 @@ html[data-snaps]:not([data-glides]) {
     &.is-low #street-door .say {
       --f: calc(25 * var(--u));
       --stroke-high: 1.35em;
+    }
+
+    #street-door .say:has([data-line="come"]) {
+      --f: calc(23.5 * var(--u));
     }
 
     &.is-low #street-door ol {

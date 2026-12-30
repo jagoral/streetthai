@@ -186,10 +186,10 @@ test("on a phone each stop of the lights shows a Topic of its own", async () => 
       .map((one) => one.textContent);
   expect(title()).toEqual(["24 topics. Three are free."]);
   const hint = () =>
-    [...landing.querySelectorAll("#street-lights .light-hint")]
+    [...landing.querySelectorAll<HTMLElement>("#street-lights .light-hint")]
       .filter((one) => strengthOf(one) > 0.99)
-      .map((one) => one.textContent);
-  const further = ["More topics. Tap a light to hear a phrase."];
+      .map((one) => one.innerText);
+  const further = ["More topics. Click a light to hear a phrase."];
   const link = () => landing.querySelector(".topic-card:not(.is-out) .to-topic")?.textContent;
   expect(link()).toBe("See all 23 free phrases");
   await userEvent.keyboard("{PageDown}");

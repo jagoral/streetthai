@@ -66,11 +66,10 @@ export function createTalk(options: TalkOptions): Talk {
       heard.add(nameOf(line));
       invite();
       const outcome = await voice.say(line);
-      if (outcome === "failed") {
-        heard.delete(nameOf(line));
-        onTrouble(true);
-      }
-      if (own !== turn || outcome !== "heard") return;
+      if (outcome === "failed") heard.delete(nameOf(line));
+      if (own !== turn) return;
+      if (outcome === "failed") onTrouble(true);
+      if (outcome !== "heard") return;
     }
   }
 

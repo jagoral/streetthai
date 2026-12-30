@@ -9,6 +9,7 @@ import { wearFilmStyle } from "./film-style.ts";
 import { buildFilmSet, type FilmSet } from "./film-set.ts";
 import { fitTopicLine } from "./home-places.ts";
 import { windowSeen, type WindowSeen } from "./film-window.ts";
+import { focusFollowedLink, rememberFollowedLink } from "./followed-link.ts";
 import { focusScene, listenToFocus, sceneInFocus } from "./focus.ts";
 import { createGlide, jumpTo } from "./glide.ts";
 import { writeFurtherTitles } from "./further-titles.ts";
@@ -268,6 +269,8 @@ function runFilm(
     clink: createClink(signal),
     wake: loop.wake,
   });
+  focusFollowedLink(page);
+  rememberFollowedLink(page, signal);
   listenToFocus({
     page,
     signal,

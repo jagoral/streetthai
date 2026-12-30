@@ -1,6 +1,7 @@
 import { beforeEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { mountLanding, useLandingStyles } from "./landing-harness.tsx";
+import { newlySeenStreet } from "../src/features/landing/street/remembered.ts";
 import { loadStreetFilm } from "../src/features/landing/street/street-film.ts";
 
 useLandingStyles();
@@ -109,6 +110,32 @@ test("a key that leads on leaves no focus ring on the Play that was clicked befo
   await userEvent.keyboard("{ArrowDown}");
   await expect.poll(scenesInPicture).toEqual(["street-app"]);
   expect(document.activeElement?.id).toBe("street-app");
+});
+
+test("whoever comes back from a Topic of the list has the focus on its name again", async () => {
+  const name = "Muay Thai";
+  const row = () => page.getByRole("link", { name, exact: true }).element();
+  const remembered = newlySeenStreet();
+  mountLanding({ loadFilm: loadStreetFilm, remembered });
+  await expect.poll(() => document.querySelector(".street.has-film")).not.toBeNull();
+  await expect.poll(() => document.querySelectorAll(".topic-row a").length).toBe(24);
+  row().scrollIntoView({ block: "center" });
+  const place = window.scrollY;
+  row().addEventListener("click", (event) => event.preventDefault());
+  row().dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+  mountLanding({
+    remembered,
+    loadFilm: async () => {
+      const startFilm = await loadStreetFilm();
+      return (options) => {
+        window.scrollTo({ top: place, behavior: "instant" });
+        return startFilm(options);
+      };
+    },
+  });
+  await expect.poll(() => document.querySelector(".street.has-film")).not.toBeNull();
+  expect(document.activeElement).toBe(row());
+  expect(window.scrollY).toBe(place);
 });
 
 function topicShown(): string | null | undefined {

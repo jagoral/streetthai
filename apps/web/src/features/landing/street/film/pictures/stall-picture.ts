@@ -7,6 +7,7 @@ export interface StallOptions {
 }
 
 export interface StallParts {
+  readonly sign: string;
   readonly stall: string;
   readonly rightPost: string;
   readonly rightEnd: string;
@@ -15,12 +16,12 @@ export interface StallParts {
 export function drawStall({ isPhone, sign }: StallOptions): StallParts {
   const eave = cart.eave - (isPhone ? 40 : 0);
   return {
+    sign: sign === undefined ? "" : drawSign(sign, isPhone ? -846 : -812),
     rightPost: post(882, eave),
     rightEnd: rightSide(),
     stall: `${oval({ x: 450, y: 4, wide: 470, high: 16 }, "#a3b5d0", 'fill-opacity=".7"')}${post(18, eave)}
 ${moved(`translate(104 ${cart.top + 2})`, jar())}
 ${named("cat", moved(`translate(300 ${cart.top - counterInSeller * 4.3}) scale(4.3)`, seller()), 'class="hit"')}
-${sign === undefined ? "" : drawSign(sign, isPhone ? -846 : -812)}
 ${awning(eave)}${counter()}${moved(`translate(499 ${cart.top + 2}) scale(.9)`, limes())}`,
   };
 }
