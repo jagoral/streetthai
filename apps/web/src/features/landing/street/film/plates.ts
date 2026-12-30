@@ -75,6 +75,10 @@ export function cutPlates(thing: Thing, options: CutOptions): readonly Plate[] {
   });
 }
 
+export function isFarFrom(scene: number, { from, to }: Plate): boolean {
+  return to < scene - 0.99 || from > scene + 0.99;
+}
+
 interface Seen {
   readonly sample: Sample;
   readonly pose: Pose;

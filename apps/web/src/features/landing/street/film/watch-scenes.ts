@@ -1,6 +1,6 @@
 import type { Shown } from "./bar.ts";
 import { find } from "./film-error.ts";
-import type { Plate } from "./plates.ts";
+import { isFarFrom, type Plate } from "./plates.ts";
 import type { SceneMap } from "./scene-map.ts";
 import type { StopName } from "./times.ts";
 import { put } from "./tracks.ts";
@@ -32,8 +32,8 @@ export function watchScenes(options: WatchOptions): void {
     if (middle === around) return;
     middle = around;
     for (const plate of plates) {
-      const { holder, from, to } = plate;
-      const isFar = to < around - 0.99 || from > around + 0.99;
+      const { holder } = plate;
+      const isFar = isFarFrom(around, plate);
       if (isFar === holder.hidden) continue;
       if (!isFar) put(plate, window.scrollY / map.gap);
       holder.hidden = isFar;

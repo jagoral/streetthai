@@ -21,7 +21,7 @@ import { createLamps, type Lamps } from "./lamps.ts";
 import { clamp } from "./numbers.ts";
 import { setTransform } from "./placing.ts";
 import { drawParts } from "./pictures/world-picture.ts";
-import { cutPlates, type ActSpan, type Plate, type Thing } from "./plates.ts";
+import { cutPlates, isFarFrom, type ActSpan, type Plate, type Thing } from "./plates.ts";
 import { createRideAct, type RideAct } from "./ride-act.ts";
 import type { RidePath } from "./ride-path.ts";
 import { tripsAlong } from "./ride-way.ts";
@@ -76,6 +76,8 @@ export function buildFilmSet(options: FilmSetOptions): FilmSet {
     cutPlates(thing, { samples: map.samples, view, act, pixelRatio: window.devicePixelRatio });
   const [behind, inFront] = [things.behind.flatMap(cut), things.inFront.flatMap(cut)];
   const plates = [...behind, ...inFront];
+  const scene = Math.min(Math.round(window.scrollY / map.gap), map.scenes.length - 1);
+  for (const plate of plates) plate.holder.hidden = isFarFrom(scene, plate);
   const sky = drawSky(map, light);
   find(page, "#street-world").replaceChildren(
     ...sky.map(({ element }) => element),
