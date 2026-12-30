@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { stopOfLight, type LightStop } from "../src/features/landing/street/film/light-stops.ts";
 import { boxOf, changeSize } from "./screen-checks.ts";
 import {
   meets,
@@ -187,17 +188,29 @@ test("on a phone each stop of the lights shows a Topic of its own", async () => 
       .filter((one) => strengthOf(one) > 0.99)
       .map((one) => one.textContent);
   expect(title()).toEqual(["24 topics. Three are free."]);
+  const hint = () =>
+    [...landing.querySelectorAll("#street-lights .light-hint")]
+      .filter((one) => strengthOf(one) > 0.99)
+      .map((one) => one.textContent);
+  const hintOf = (stop: LightStop) => {
+    const own = [...landing.querySelectorAll(".bulb").keys()].filter(
+      (at) => stopOfLight(at) === stop,
+    );
+    return `Topics ${(own[0] ?? 0) + 1} to ${(own.at(-1) ?? 0) + 1}. Tap a light to hear a phrase.`;
+  };
   const link = () => landing.querySelector(".topic-card:not(.is-out) .to-topic")?.textContent;
   expect(link()).toBe("See all 23 free phrases");
   await userEvent.keyboard("{PageDown}");
   await expect.poll(shown).toBe("At a hotel");
   await expect.poll(title).toEqual(["Buses, hotels and rainy days"]);
+  await expect.poll(hint).toEqual([hintOf("roof")]);
   expect(link()).toBe("See all 23 phrases");
   landing.querySelectorAll<HTMLElement>(".bulb")[9]?.click();
   await expect.poll(shown).toBe("The weather");
   await userEvent.keyboard("{PageDown}");
   await expect.poll(shown).toBe("Plans with friends");
   await expect.poll(title).toEqual(["Friends, beach days and birthdays"]);
+  await expect.poll(hint).toEqual([hintOf("last-light")]);
   await userEvent.keyboard("{PageUp}");
   await expect.poll(shown).toBe("The weather");
 });
@@ -238,15 +251,36 @@ test.for([
   },
 );
 
-test("in a small window no lamp hangs over the logo while Bee talks at the door", async () => {
-  await page.viewport(1024, 700);
+test.for([
+  [1024, 700],
+  [1024, 768],
+] as const)(
+  "in a window of %i by %i neither lamp nor wire runs through the logo while Bee talks at the door",
+  async ([width, height]) => {
+    await page.viewport(width, height);
+    const { landing } = await mountFilm();
+    await goTo("door", landing);
+    const logo = document.querySelector("#street-bar .logo");
+    if (logo === null) throw new Error("The bar has no logo.");
+    const drawings = [
+      ...landing.querySelectorAll('g.light, [data-id="street-night-lights"] > path'),
+    ];
+    expect(drawings.length).toBeGreaterThan(24);
+    const overLogo = () =>
+      drawings.filter((one) => strengthOf(one) > 0 && meets(boxOf(one), boxOf(logo))).length;
+    await expect.poll(overLogo).toBe(0);
+  },
+);
+
+test("whoever comes up from the list without having seen the lights finds the string shining", async () => {
+  await page.viewport(393, 745);
   const { landing } = await mountFilm();
-  await goTo("door", landing);
-  const logo = document.querySelector("#street-bar .logo");
-  if (logo === null) throw new Error("The bar has no logo.");
-  const seen = [...landing.querySelectorAll("g.light")].map(boxOf).filter(({ width }) => width > 0);
-  expect(seen.length).toBeGreaterThan(0);
-  expect(seen.filter((lamp) => meets(lamp, boxOf(logo)))).toEqual([]);
+  const lit = () => landing.querySelectorAll(".bulb.is-lit").length;
+  expect(lit()).toBe(0);
+  const list = landing.querySelector("#all-topics");
+  if (list === null) throw new Error("The page has no list.");
+  window.scrollTo({ top: window.scrollY + boxOf(list).top, behavior: "instant" });
+  await expect.poll(lit).toBe(24);
 });
 
 function shownTopic(): string | undefined {

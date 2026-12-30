@@ -80,9 +80,10 @@ export function topOfPool({ height, isPhone }: Pick<FilmWindow, "height" | "isPh
   return height * (height < 540 ? 0.56 : 0.672);
 }
 
-/** The middle of the picture on a card in a wide window, as `film.css` places it. */
-export function middleOfPicture({ width, height, unit }: FilmWindow): number {
-  return width / 2 - 318 * Math.max(unit, Math.min(0.6, height / 650));
+/** The middle of the picture and the end of the phrase on a card in a wide window, as `film.css` places them. */
+export function reachOfCard({ width, height, unit }: FilmWindow): readonly [number, number] {
+  const half = 318 * Math.max(unit, Math.min(0.6, height / 650));
+  return [width / 2 - half, width / 2 + half];
 }
 
 export function placeTopic({ page, room, wardrobe }: Studio): void {
@@ -129,7 +130,7 @@ export function hangMoonBesideTitle(studio: Studio): void {
   const title = boxOf(find<HTMLElement>(page, "#street-lights h2"));
   const link = boxOf(find<HTMLElement>(page, "#street-see-all"));
   const right = isPhone ? width - title.left : width * 0.9;
-  const top = isPhone ? link.top + link.height + 18 * room.unit : height * 0.21;
+  const top = isPhone ? link.top + link.height + 38 * room.unit : height * 0.21;
   const moon = isPhone ? moons.tall : moons.wide;
   const aside = (right - seen.left(moon.right)) / (seen.left(1) - seen.left(0));
   const lift = (top - seen.top(moon.middle)) / (seen.top(1) - seen.top(0));
@@ -174,6 +175,7 @@ export function markLampsAtDoor(studio: Studio): void {
   const { page, stage, room, shots } = studio;
   const seen = nightSeenAt(room, shots.night, restingCamera(studio, "door", "hill"));
   const logo = boxOf(find<HTMLElement>(page, "#street-bar .logo"));
+  let isAnyShown = false;
   for (const lamp of findAll<SVGElement>(stage, "g.light")) {
     const bulb = find(lamp, "circle:nth-child(2)");
     const [x = 0, y = 0, r = 0] = ["cx", "cy", "r"].map((name) => Number(bulb.getAttribute(name)));
@@ -183,7 +185,10 @@ export function markLampsAtDoor(studio: Studio): void {
       seen.left(x - r) < logo.left + logo.width + 8 && seen.top(y - r) < logo.top + logo.height + 8;
     const isCut = left < 0 || top < 0 || right > room.width;
     lamp.classList.toggle("is-in-the-way", bottom > 0 && (isAtLogo || isCut));
+    isAnyShown ||= !isAtLogo && !isCut && top < room.height;
   }
+  for (const string of copiesOf(page, "night-lights"))
+    find(string, "path").classList.toggle("is-in-the-way", !isAnyShown);
 }
 
 const moons = {

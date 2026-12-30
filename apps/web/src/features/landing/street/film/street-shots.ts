@@ -6,6 +6,7 @@ import {
   phoneEdge,
   phoneRoadZoom,
   roadTop,
+  topOfRoadWords,
   zoomUnderTitle,
   type Road,
 } from "./road.ts";
@@ -19,10 +20,12 @@ const glassToBowl = 113;
 export function rideShot(room: FilmWindow, road: Road): Camera {
   const { width, height, unit, isPhone } = room;
   if (!isPhone) {
-    const top = height * roadTop;
     const { x: pinX, size } = pathToPin(road).pin;
     const wide = (width - 160 * unit) / (pinX + 15 * size - road.start);
-    const zoom = Math.min(wide, zoomUnderTitle(room, road));
+    const high = zoomUnderTitle(room, road);
+    const zoom = Math.min(wide, high);
+    const spare = (zoom - high) * topOfRoadWords(road);
+    const top = height * roadTop - Math.min(0.42 * spare, 60 * unit);
     return aim(room, { x: road.start, y: 0, left: 80 * unit, top, zoom });
   }
   const zoom = phoneRoadZoom(room);

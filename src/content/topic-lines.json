@@ -1501,26 +1501,26 @@
   },
   {
     "topicId": "plans",
-    "id": "add-on-line",
+    "id": "free-tonight",
     "status": "generated",
-    "meaning": "Can I have your LINE?",
+    "meaning": "Are you free tonight?",
     "lines": {
       "male": {
-        "thai": "ขอไลน์ได้ไหมครับ",
+        "thai": "คืนนี้ว่างไหมครับ",
         "particle": "kráp",
         "syllables": [
           {
-            "soundSpelling": "kɔ̌ɔ",
-            "tone": "rising",
-            "joinsNext": false
-          },
-          {
-            "soundSpelling": "laai",
+            "soundSpelling": "kʉʉn",
             "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "níi",
+            "tone": "high",
             "joinsNext": false
           },
           {
-            "soundSpelling": "dâai",
+            "soundSpelling": "wâang",
             "tone": "falling",
             "joinsNext": false
           },
@@ -1535,33 +1535,33 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["may I have", "LINE", "can", "yes or no?"],
+        "wordMeanings": ["tonight", "free", "yes or no?"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/plans/add-on-line-male-38b87a1e0705.mp3",
+          "url": "https://audio.streetthai.app/preview/plans/free-tonight-male-bf56b85f7001.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.26, 0.5, 1.16, 1.4, 1.6],
-            "ends": [0.5, 1.16, 1.4, 1.6, 1.9],
-            "length": 2.09
+            "starts": [0.18, 0.5, 1.26, 1.46, 1.62],
+            "ends": [0.5, 1.26, 1.46, 1.62, 1.9],
+            "length": 2.06
           }
         }
       },
       "female": {
-        "thai": "ขอไลน์ได้ไหมคะ",
+        "thai": "คืนนี้ว่างไหมคะ",
         "particle": "ká",
         "syllables": [
           {
-            "soundSpelling": "kɔ̌ɔ",
-            "tone": "rising",
-            "joinsNext": false
-          },
-          {
-            "soundSpelling": "laai",
+            "soundSpelling": "kʉʉn",
             "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "níi",
+            "tone": "high",
             "joinsNext": false
           },
           {
-            "soundSpelling": "dâai",
+            "soundSpelling": "wâang",
             "tone": "falling",
             "joinsNext": false
           },
@@ -1576,14 +1576,14 @@
             "joinsNext": false
           }
         ],
-        "wordMeanings": ["may I have", "LINE", "can", "yes or no?"],
+        "wordMeanings": ["tonight", "free", "yes or no?"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/plans/add-on-line-female-53cf6fa21370.mp3",
+          "url": "https://audio.streetthai.app/preview/plans/free-tonight-female-90b70c61d2e1.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.14, 0.44, 0.84, 1.06, 1.26],
-            "ends": [0.44, 0.84, 1.04, 1.26, 1.5],
-            "length": 1.7
+            "starts": [0.16, 0.58, 1.38, 1.66, 1.86],
+            "ends": [0.56, 1.34, 1.66, 1.86, 2.12],
+            "length": 2.3
           }
         }
       }

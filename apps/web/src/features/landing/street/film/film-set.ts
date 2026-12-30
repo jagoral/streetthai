@@ -11,10 +11,10 @@ import {
   placeLinesAtHome,
   placeFreeMark,
   placeTopic,
-  middleOfPicture,
   topOfPool,
   fitTopicLine,
   placeWordsOnStreet,
+  reachOfCard,
 } from "./home-places.ts";
 import type { WordPlace } from "./ice.ts";
 import { createLamps, type Lamps } from "./lamps.ts";
@@ -32,7 +32,6 @@ import { swing, type Springs } from "./springs.ts";
 import { restingCamera, type Studio } from "./studio.ts";
 import { createTea } from "./tea.ts";
 import { thingsOf } from "./things.ts";
-import type { StopName } from "./times.ts";
 import { playWithScroll, movesLayersWell } from "./tracks.ts";
 import type { Wardrobe } from "./wardrobe.ts";
 import { wordTracks } from "./words.ts";
@@ -47,7 +46,7 @@ export interface FilmSet {
   draw(): void;
   run(seconds: number): boolean;
   bend(at: number, hasPulled: boolean): void;
-  lightLamps(stop: StopName, isAtOnce: boolean): void;
+  lightLamps(isAtOnce: boolean): void;
 }
 
 export interface FilmSetOptions {
@@ -105,7 +104,7 @@ export function buildFilmSet(options: FilmSetOptions): FilmSet {
     night: shots.night,
     cameraAt: (stop) => restingCamera(studio, room.isPhone ? stop : "lights", "hill"),
     pool: topOfPool(room),
-    lit: middleOfPicture(room),
+    lit: reachOfCard(room),
     wardrobe,
   });
   const ride = createRideAct({
@@ -164,7 +163,7 @@ export function buildFilmSet(options: FilmSetOptions): FilmSet {
       const steps = Math.max(1, Math.ceil(seconds / 0.004));
       const step = seconds / steps;
       const isRiding = ride.run(seconds);
-      if (ride.hasArrived) springs.pin.speed = -150;
+      if (ride.hasArrived) springs.pin.speed = -330;
       let isMoving = false;
       for (let count = 0; count < steps; count++) {
         const moves = Object.values(springs).map((one) => swing(one, step));
@@ -177,13 +176,13 @@ export function buildFilmSet(options: FilmSetOptions): FilmSet {
       const share = isStill ? Math.round(clamp(at - farAt)) : clamp(at - farAt);
       bend(share, map.timeAt(at), hasPulled);
     },
-    lightLamps(stop, isAtOnce) {
-      const isLights = stop === "lights" || stop === "roof" || stop === "last-light";
-      if (!isLights && stop !== "end") return;
+    lightLamps(isAtOnce) {
       for (let at = 0; at < lamps.count; at++) {
-        const wait =
-          isStill || isAtOnce || stop === "end" ? 0 : 120 + at * 55 + (at >= lamps.free ? 260 : 0);
-        timers.add(setTimeout(() => lamps.light(at), wait));
+        if (isStill || isAtOnce) lamps.light(at);
+        else
+          timers.add(
+            setTimeout(() => lamps.light(at), 120 + at * 55 + (at >= lamps.free ? 260 : 0)),
+          );
       }
     },
   };

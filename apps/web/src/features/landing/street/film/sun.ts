@@ -5,14 +5,14 @@ import type { Scenery } from "./scenery.ts";
 import type { Pose } from "./tracks.ts";
 
 export function sunAt({ room, times, shots }: Scenery, time: number): Pose | undefined {
-  const { width, height, unit, isPhone, isLow } = room;
+  const { width, height, unit, isPhone, isLow, barHeight } = room;
   const { load, ride, driver, far, near } = times.moments;
   const dusk = passed(travelled(passed(time, far[1], near[0])), 0, 0.92);
   if (time <= load - 0.05 || dusk >= 1) return undefined;
   const radius = (isPhone ? 0.06 : 0.036) * width;
   const noon = ((56 + (isLow ? 60 : 90)) * unit) / height;
   const isShort = !isPhone && height < 540;
-  const high = (88 * unit + radius) / height;
+  const high = (Math.max(88 * unit, barHeight + 4) + radius) / height;
   const points: readonly WayPoint[] = isPhone
     ? [
         { at: load, x: 0.875, y: -0.08 },

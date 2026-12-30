@@ -21,8 +21,8 @@ export interface LampsOptions {
   readonly wardrobe: Wardrobe;
   /** Where the pool of light begins, in pixels from the top. */
   readonly pool: number;
-  /** The middle of the picture that the beam points at in a wide window, in pixels from the left. */
-  readonly lit: number;
+  /** From where to where the card reaches that the beam lights in a wide window, in pixels from the left. */
+  readonly lit: readonly [from: number, to: number];
   cameraAt(stop: LightStop): Camera;
 }
 
@@ -35,11 +35,15 @@ export function createLamps(options: LampsOptions): Lamps {
   markFree(mark, lamps, wardrobe);
   const beam = find<HTMLElement>(page, "#street-beam");
   const home = seenAt(room, cameraAt("lights"));
+  let first: Lamp | undefined;
+  let hasChosen = false;
 
   function aimBeam({ place }: Lamp, stop: LightStop): void {
     const [seen, world] = [seenAt(room, cameraAt(stop)), worldAt(room, cameraAt(stop))];
     const lampSeen = seen.left(worldAt(room, cameraAt("lights")).x(place.left));
-    const middle = room.isPhone ? mix(lampSeen, room.width / 2, 0.55) : lit;
+    const middle = room.isPhone
+      ? mix(lampSeen, room.width / 2, 0.55)
+      : Math.min(Math.max(lampSeen, lit[0]), lit[1]);
     const wide = room.isPhone ? 0.27 * room.width : 130 * room.unit;
     const foot = home.top(world.y(pool + 0.45 * (room.height - pool)));
     const [from = 0, to = 0] = [-1, 1].map((side) => place.left + side * shining * place.radius);
@@ -64,10 +68,15 @@ export function createLamps(options: LampsOptions): Lamps {
       `${(-box.left).toFixed(1)}px ${(-place.top).toFixed(1)}px`,
     );
   }
-  function nameLamp({ place, isFree }: Lamp): void {
-    wardrobe.toggle(mark, "is-named", isFree);
-    wardrobe.toggle(name, "is-out", isFree);
-    const least = mark.offsetLeft + mark.offsetWidth + 10 * room.unit + name.offsetWidth / 2;
+  /** Nobody chose the first light, so there the word over the free ones stays. Any other light takes its name. */
+  function nameLamp(lamp: Lamp): void {
+    const { place, isFree } = lamp;
+    first ??= lamp;
+    hasChosen ||= lamp !== first;
+    wardrobe.toggle(mark, "is-out", isFree && hasChosen && !room.isPhone);
+    wardrobe.toggle(name, "is-out", isFree && !hasChosen);
+    const beside = mark.offsetLeft + mark.offsetWidth + 10 * room.unit + name.offsetWidth / 2;
+    const least = isFree ? name.offsetWidth / 2 + 8 : beside;
     wardrobe.style(name, "left", `${Math.max(place.left, least).toFixed(1)}px`);
     wardrobe.style(name, "top", `${(place.top - glow * place.radius).toFixed(1)}px`);
   }

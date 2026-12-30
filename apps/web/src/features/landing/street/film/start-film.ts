@@ -195,6 +195,7 @@ function runFilm(
       onPass(shown) {
         showBar(page, wardrobe, shown);
         if (voice.said?.line.closest(".scene.is-gone")) voice.stop();
+        if (shown === "end" || shown === "questions") set().lightLamps(true);
         if (shown === "questions") return;
         scene = shown;
         const at = set().studio.room.isPhone ? shining.get(shown) : undefined;
@@ -205,7 +206,7 @@ function runFilm(
       onArrive(stop) {
         if (stop === "near") hasPulled = true;
         if (stop === "stall" && !isStill) set().studio.faces.wave();
-        set().lightLamps(stop, isRebuilt);
+        if (isLightStop(stop)) set().lightLamps(isRebuilt);
         isRebuilt = false;
         talk.arrive(stop);
       },

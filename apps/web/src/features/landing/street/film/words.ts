@@ -96,9 +96,11 @@ export function wordTracks(
 
 const titlesOfLights: readonly Pick<Words, "words" | "first" | "last">[] = [
   { words: "#street-lights h2", first: "lights" },
-  { words: "#street-light-hint", first: "lights", last: "last-light" },
-  { words: "#street-lights .roof", first: "roof" },
-  { words: "#street-lights .last-light", first: "last-light" },
+  { words: "#street-light-hint", first: "lights" },
+  { words: "#street-lights .title.roof", first: "roof" },
+  { words: "#street-lights .light-hint.roof", first: "roof" },
+  { words: "#street-lights .title.last-light", first: "last-light" },
+  { words: "#street-lights .light-hint.last-light", first: "last-light" },
 ];
 
 const blink = 0.004;

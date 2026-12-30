@@ -176,11 +176,16 @@ export function StreetScenes({
           <Lines of={words.lights} />
         </h2>
         {(["roof", "last-light"] as const).map((stop) => (
-          <p key={stop} className={cn("title further", stop)} aria-hidden="true">
-            <Lines of={streetWords.lights.further[stop]} />
-          </p>
+          <Fragment key={stop}>
+            <p className={cn("title further", stop)} aria-hidden="true">
+              <Lines of={streetWords.lights.further[stop]} />
+            </p>
+            <p className={cn("light-hint further", stop)} aria-hidden="true">
+              {words.which[stop]} {streetWords.lights.hint.further}
+            </p>
+          </Fragment>
         ))}
-        <p id="street-light-hint">
+        <p id="street-light-hint" className="light-hint">
           <span className="row">{streetWords.lights.hint.what}</span>{" "}
           <span className="row">
             <span className="for-mouse">{streetWords.lights.hint.mouse}</span>
@@ -200,7 +205,13 @@ export function StreetScenes({
         >
           {words.seeAll}
         </a>
-        <TopicLights topics={topics} samples={samples} chosen={choice.topicAt} onSay={onSayTopic} />
+        <TopicLights
+          topics={topics}
+          samples={samples}
+          free={words.free}
+          chosen={choice.topicAt}
+          onSay={onSayTopic}
+        />
       </section>
       <section
         className="scene is-gone"

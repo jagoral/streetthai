@@ -29,11 +29,11 @@ export const streetWords = {
       what: "Each light is a topic.",
       mouse: "Click one to hear a phrase.",
       touch: "Tap one to hear a phrase.",
+      further: "Tap a light to hear a phrase.",
     },
     string: "Topics, one light each",
     chosen: "The topic you chose",
   },
-  free: "Free",
   list: {
     how: "Here’s one phrase from each. Press Play to hear it.",
     free: "Free, no account needed",
@@ -58,6 +58,8 @@ export function countedWords(street: StreetContent, freePhrases: number) {
   const first = `The first ${spelled(free.length)}`;
   return {
     lights: [`${all} topics.`, `${capital(spelled(free.length))} are free.`],
+    free: `${free.length} free topics`,
+    which: { roof: "Topics 8 to 17.", "last-light": `Topics 18 to ${all}.` },
     all: `All ${all} topics`,
     seeAll: `See all ${all} topics`,
     withPass: `Free for ${FREE_TRIAL_DAYS} days, then ${PASS_PRICE} a month`,
@@ -82,7 +84,7 @@ export function countedWords(street: StreetContent, freePhrases: number) {
 
 export const countPhrases = (count: number) => `${count} phrases`;
 
-export const trialWords = `Free for ${FREE_TRIAL_DAYS} days`;
+export const trialWords = `${FREE_TRIAL_DAYS}-day free trial`;
 
 export const seePhrases = ({ phrases, isFree }: Pick<StreetTopic, "phrases" | "isFree">) =>
   `See all ${phrases}${isFree ? " free" : ""} phrases`;

@@ -509,7 +509,7 @@ html[data-snaps]:not([data-glides]) {
     }
   }
 
-  #street-light-hint {
+  .light-hint {
     left: var(--edge);
     top: calc(var(--top) + 144 * var(--u));
     font-size: max(0.71875rem, calc(22 * var(--u)));
@@ -604,7 +604,7 @@ html[data-snaps]:not([data-glides]) {
   }
 
   .lamp-name.is-out,
-  .free-mark:not(.is-named) .free-name {
+  .free-mark.is-out {
     display: none;
   }
 
@@ -1048,7 +1048,7 @@ html[data-snaps]:not([data-glides]) {
       white-space: nowrap;
     }
 
-    #street-light-hint {
+    .light-hint {
       top: calc(var(--bar) + 118 * var(--u));
       font-size: calc(16 * var(--u));
     }
@@ -1110,9 +1110,8 @@ html[data-snaps]:not([data-glides]) {
       display: none;
     }
 
-    .lamp-name,
-    .free-name {
-      display: none !important;
+    .lamp-name {
+      display: none;
     }
 
     .topic-name {
@@ -1332,6 +1331,10 @@ html[data-snaps]:not([data-glides]) {
       opacity 240ms ease;
   }
 
+  g.light circle:nth-child(1) {
+    transform: scale(0.72);
+  }
+
   g.light.is-chosen circle:nth-child(1) {
     transform: scale(1.4);
     fill: #ffe3a0;
@@ -1350,8 +1353,12 @@ html[data-snaps]:not([data-glides]) {
 
   #street-bar:is([data-scene="far"], [data-scene="near"], [data-scene="door"])
     ~ main
-    .light.is-in-the-way {
-    display: none;
+    .is-in-the-way {
+    opacity: 0;
+  }
+
+  .is-in-the-way {
+    transition: opacity 200ms ease;
   }
 
   .light:not(.is-lit) circle:nth-child(1) {

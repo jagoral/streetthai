@@ -5,13 +5,13 @@ import { lightLabel, streetWords } from "./street-words.ts";
 export interface TopicLightsProps {
   topics: readonly StreetTopic[];
   samples: TopicSamples;
+  free: string;
   chosen: number;
   onSay: (at: number) => void;
 }
 
 /** One button for each light. The film listens to the mouse and the arrow keys. */
-export function TopicLights({ topics, samples, chosen, onSay }: TopicLightsProps) {
-  const name = topics[chosen]?.title;
+export function TopicLights({ topics, samples, free, chosen, onSay }: TopicLightsProps) {
   return (
     <div id="street-bulbs" role="toolbar" aria-label={streetWords.lights.string}>
       {topics.map((topic, index) => (
@@ -27,11 +27,10 @@ export function TopicLights({ topics, samples, chosen, onSay }: TopicLightsProps
         />
       ))}
       <span className="lamp-name" aria-hidden="true">
-        {name}
+        {topics[chosen]?.title}
       </span>
       <span className="free-mark" aria-hidden="true">
-        {streetWords.free}
-        <span className="free-name">: {name}</span>
+        {free}
       </span>
     </div>
   );

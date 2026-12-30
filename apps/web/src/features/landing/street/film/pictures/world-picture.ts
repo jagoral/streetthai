@@ -7,13 +7,13 @@ import type { StreetContent } from "../../street-content.ts";
 import { drawGlass, type GlassOptions } from "../../tea-glass.ts";
 import { box, dot, escaped, insideOf, named } from "../drawing.ts";
 import type { FilmWindow } from "../film-window.ts";
-import { groundFrom, lowestGround, type Road, type RoadWord } from "../road.ts";
+import { paleSky } from "../light.ts";
+import { groundFrom, groundTo, lowestGround, type Road, type RoadWord } from "../road.ts";
 import { strokesMarkup } from "../tone-stroke.ts";
 import { drawApp } from "./app-picture.ts";
 import { drawHighWall, drawHouse, drawPin, palm } from "./house-picture.ts";
 import { drawSign, drawStall, type StallParts } from "./stall-picture.ts";
 
-const farGroundColour = "#e3eddf";
 export const groundColour = "#cbdcc4";
 export const nearGroundColour = "#bad0b2";
 
@@ -33,8 +33,8 @@ export interface WorldParts {
   readonly words: string;
   ground(colour: string): string;
   readonly roadLine: string;
-  /** The first row of the road on a phone. It fades away before the second row begins. */
-  readonly farGround: string;
+  /** On a phone the sky over the second row of the road. It lies on the ground of the first row. */
+  readonly lowerSky: string;
   readonly pin: string;
   readonly palms: string;
   readonly clouds: string;
@@ -53,7 +53,7 @@ export function drawParts({ room: { isPhone }, road, street }: WorldOptions): Wo
     words: `${drawWords(road)}${drawMeanings(road, lines.stop.said)}`,
     ground: (colour) => `<path d="M${road.edge}V9000H${groundFrom}Z" fill="${colour}"/>`,
     roadLine: drawRoadLine(road),
-    farGround: drawFarGround(road),
+    lowerSky: drawLowerSky(road),
     pin: `<g transform="translate(-104 9)">${drawPin()}</g>`,
     palms: palm(26, 0, 0.62) + palm(46, 3, 0.46),
     clouds: clouds.map(({ x, y, size }) => cloud(x, y, size)).join(""),
@@ -151,10 +151,9 @@ function drawRoadLine({ strokes, size }: Road): string {
   );
 }
 
-function drawFarGround(road: Road): string {
-  const from = lowestGround(road);
-  const haze = `<linearGradient id="street-haze" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${from.toFixed(0)}" y2="${(from + 1.1 * road.size).toFixed(0)}"><stop stop-color="${groundColour}"/><stop offset="1" stop-color="${farGroundColour}"/></linearGradient>`;
-  return `<defs>${haze}</defs><path d="M${road.edge}V9000H${groundFrom}Z" fill="url(#street-haze)"/>`;
+function drawLowerSky(road: Road): string {
+  const top = (lowestGround(road) + 0.42 * road.size).toFixed(0);
+  return `<path d="M${groundFrom} ${top}H${groundTo}V9000H${groundFrom}Z" fill="${paleSky}"/>`;
 }
 
 function drawMeanings(

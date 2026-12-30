@@ -49,6 +49,6 @@ export function createSprings(): Springs {
     catRightEar: spring(260, 13),
     beeLeftEar: spring(200, 11),
     beeRightEar: spring(200, 11),
-    pin: spring(320, 14),
+    pin: spring(300, 9),
   };
 }

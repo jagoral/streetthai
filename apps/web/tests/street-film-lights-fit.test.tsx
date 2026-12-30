@@ -75,17 +75,22 @@ test.for([
     const others = "#street-lights :is(h2, .row, #street-see-all), #street-bar :is(a, button)";
     const words = [...document.querySelectorAll(others)].filter(isInPicture).map(boxOf);
     expect(words.length).toBeGreaterThan(3);
-    for (const light of landing.querySelectorAll<HTMLElement>(".bulb")) {
+    const seen = (tag: string) => {
+      const box = landing.querySelector(`${tag}:not(.is-out)`);
+      return box === null || getComputedStyle(box).visibility === "hidden" ? undefined : box;
+    };
+    expect(seen(".lamp-name")).toBeUndefined();
+    expect(landing.querySelector(".free-mark")?.textContent).toBe("3 free topics");
+    for (const light of [...landing.querySelectorAll<HTMLElement>(".bulb")].toReversed()) {
       light.click();
-      const isFree = light.classList.contains("is-free");
-      const name = landing.querySelector(
-        isFree ? ".free-mark.is-named" : ".lamp-name:not(.is-out)",
-      );
+      const [name, mark] = [seen(".lamp-name"), seen(".free-mark")];
       const topic = landing.querySelector(".topic-card:not(.is-out) .topic-name")?.textContent;
-      expect(name?.textContent).toBe(isFree ? `Free: ${topic}` : topic);
-      const own = name && boxOf(name.querySelector(".free-name") ?? name);
-      if (!own) throw new Error("The light has no name.");
-      expect(words.filter((other) => meets(own, other))).toEqual([]);
+      expect(name?.textContent).toBe(topic);
+      expect(mark !== undefined && light.classList.contains("is-free")).toBe(false);
+      if (name === undefined) throw new Error("The light has no name.");
+      const own = boxOf(name);
+      const around = mark === undefined ? words : [...words, boxOf(mark)];
+      expect(around.filter((other) => meets(own, other))).toEqual([]);
       expect(own.left).toBeGreaterThanOrEqual(0);
       expect(own.left + own.width).toBeLessThanOrEqual(width);
     }
@@ -98,7 +103,7 @@ test("on a phone the card of a Topic with a price says so beside its picture", a
   await goTo("lights", landing);
   await userEvent.keyboard("{PageDown}");
   const part = (name: string) => landing.querySelector(`.topic-card:not(.is-out) ${name}`);
-  await expect.poll(() => part(".topic-access")?.textContent).toBe("Free for 7 days");
+  await expect.poll(() => part(".topic-access")?.textContent).toBe("7-day free trial");
   const [access, link, picture] = [".topic-access", ".to-topic", ".topic-picture"].map((name) => {
     const element = part(name);
     if (element === null) throw new Error(`The card has no ${name}.`);
