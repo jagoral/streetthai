@@ -21,6 +21,7 @@ Test at the public interface: an entry file of a package, a route, a screen as a
 - The expected value comes from somewhere else than the code: a literal, an example of the ticket, the spec. An assertion that computes its answer the way the code does can never disagree with it.
 - Fakes come in through parameters and stand only for what lies outside the system: a vendor, the clock, the network. Module mocks are banned here. Never assert on call counts or their order.
 - It breaks when the behaviour breaks and survives a refactor.
+- **On a landing page or another marketing page it survives a redesign too.** Test the links, the price and other numbers, Start, the keyboard, and the silence until somebody asks for sound. Check the look and the movement by eye, because the next redesign throws such tests away.
 
 ## Testing failure modes
 
