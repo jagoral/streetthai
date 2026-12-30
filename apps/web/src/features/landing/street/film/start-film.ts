@@ -20,6 +20,7 @@ import { rememberListPlace } from "./list-place.ts";
 import { createLoop } from "./loop.ts";
 import { drawAppLine } from "./pictures/app-picture.ts";
 import { createDrawnLine, type DrawnLine } from "./drawn-line.ts";
+import { createPicturesAhead } from "./pictures-ahead.ts";
 import { drawEmptyGlass } from "./pictures/empty-glass.ts";
 import { markSaid } from "./said-marks.ts";
 import { createSpokenLines } from "./spoken-lines.ts";
@@ -106,6 +107,7 @@ function runFilm(
     find: findLine,
     topicOf: (stop) => lineOfTopic(shining.get(stop)),
   });
+  const loadPictures = createPicturesAhead((file) => fetch(file));
   let nextClip: ReturnType<typeof setTimeout> | undefined;
 
   function lightStopFor(at: number): LightStop {
@@ -204,6 +206,7 @@ function runFilm(
         const at = set().studio.room.isPhone ? shining.get(shown) : undefined;
         if (at !== undefined && at !== choice.topicAt) onTopic(at);
         clips.loadFrom(shown, choice);
+        if (shown === "door" || isLightStop(shown)) loadPictures(street.topics);
       },
       onLeave: talk.leave,
       onArrive(stop) {

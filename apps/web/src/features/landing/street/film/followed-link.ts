@@ -2,13 +2,13 @@ import { findAll } from "./film-error.ts";
 
 let followed: string | null = null;
 
-/** Keeps the way into a Topic that somebody took, so that the focus is there again after Back. */
+/** Keeps the way into a Topic that somebody took by key, so that the focus is there again after Back. */
 export function rememberFollowedLink(page: HTMLElement, signal: AbortSignal): void {
   page.addEventListener(
     "click",
-    ({ target }) => {
+    ({ target, detail }) => {
       const link = target instanceof Element ? target.closest('a[href^="/"]') : null;
-      if (link !== null) followed = link.getAttribute("href");
+      if (link !== null) followed = detail === 0 ? link.getAttribute("href") : null;
     },
     { signal },
   );

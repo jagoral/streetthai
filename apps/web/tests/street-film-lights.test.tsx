@@ -1,5 +1,7 @@
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { createPicturesAhead } from "../src/features/landing/street/film/pictures-ahead.ts";
+import { street } from "./landing-harness.tsx";
 import { boxOf, changeSize } from "./screen-checks.ts";
 import {
   moonInTheWay,
@@ -49,6 +51,22 @@ test("whoever turns the phone in the list still sees the row they were reading",
   await changeSize(844, 390);
   await expect.poll(() => boxOf(row).top).toBeLessThan(200);
   expect(boxOf(row).top).toBeGreaterThan(0);
+});
+
+test("the picture of each light is loaded once, and again if it did not come", async () => {
+  const topics = street?.topics ?? [];
+  const asked: string[] = [];
+  const loadPictures = createPicturesAhead(async (file) => {
+    asked.push(file);
+    if (asked.length === 2) throw new Error("no signal");
+  });
+  loadPictures(topics);
+  expect(asked).toHaveLength(24);
+  await Promise.resolve();
+  await Promise.resolve();
+  loadPictures(topics);
+  expect(asked).toHaveLength(25);
+  expect(asked[24]).toBe(asked[1]);
 });
 
 test("a light says its phrase, and the next one ends it", async () => {

@@ -53,6 +53,7 @@ import type { NumbersFirst } from "../features/price-drill/numbers-first.tsx";
 import type { EnglishFirst } from "../features/words/english-first.ts";
 import { hasExchange } from "../lib/area-switch.ts";
 import type { ListScroll } from "../lib/list-scroll.ts";
+import { shownPath } from "../lib/shown-path.ts";
 import type { OpenWords } from "../features/words/open-words.ts";
 import { phoneTextScript } from "../lib/phone-text.ts";
 import { loadingScript } from "../lib/watch-loading.ts";
@@ -129,9 +130,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 function useIsBeforeStart(): boolean {
   const { db, content } = Route.useRouteContext();
   const { hasStarted } = useLearner(db);
-  const path = useRouterState({
-    select: ({ location }) => location.pathname.replace(/(?<=.)\/$/, ""),
-  });
+  const path = useRouterState({ select: shownPath });
   return !hasStarted && landingPaths.has(path) && landingPhrases(content).first !== undefined;
 }
 

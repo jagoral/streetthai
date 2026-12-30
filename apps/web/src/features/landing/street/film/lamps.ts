@@ -79,7 +79,8 @@ export function createLamps(options: LampsOptions): Lamps {
     hasChosen ||= lamp !== first;
     wardrobe.toggle(mark, "is-out", isFree && hasChosen && !room.isPhone);
     wardrobe.toggle(name, "is-out", false);
-    const beside = mark.offsetLeft + mark.offsetWidth + 10 * room.unit + name.offsetWidth / 2;
+    const beside =
+      mark.offsetLeft + mark.offsetWidth + Math.max(16, 14 * room.unit) + name.offsetWidth / 2;
     const least = isFree ? name.offsetWidth / 2 + 8 : beside;
     const [left, top] = [Math.max(place.left, least), place.top - glow * place.radius];
     wardrobe.style(name, "left", `${left.toFixed(1)}px`);

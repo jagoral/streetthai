@@ -124,6 +124,19 @@ test("the focus comes back also when the page finds its old place only after the
   expect(window.scrollY).toBe(place);
 });
 
+test("whoever opened the Topic with a finger or a mouse finds no focus ring after Back", async () => {
+  const remembered = newlySeenStreet();
+  await mountFilm({ remembered });
+  rowOfList().scrollIntoView({ block: "center" });
+  const place = window.scrollY;
+  rowOfList().addEventListener("click", (event) => event.preventDefault());
+  await userEvent.click(rowOfList());
+  if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  await mountFilm({ remembered }, () => window.scrollTo({ top: place, behavior: "instant" }));
+  expect(rowOfList().getBoundingClientRect().top).toBeGreaterThan(0);
+  expect(document.activeElement).toBe(document.body);
+});
+
 test("Tab at the second stop of the lights stays at that stop", async () => {
   const { landing } = await mountFilm();
   await jumpTo("roof", landing);
