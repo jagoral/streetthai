@@ -568,6 +568,13 @@
     width: auto;
   }
 
+  @media (max-width: 340px) {
+    .logo {
+      gap: 7px;
+      font-size: 1.0625rem;
+    }
+  }
+
   .small-start {
     position: relative;
     display: inline-flex;

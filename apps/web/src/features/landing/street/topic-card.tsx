@@ -29,7 +29,12 @@ export function TopicCards({ topics, samples, choice, onSay, onChangeWord }: Top
       return (
         <div key={topic.id} className={cn("topic-card", isOut && "is-out")} inert={isOut}>
           <TopicPicture topic={topic.id} drawing="large" className="topic-picture light" />
-          <p className="topic-name">{topic.title}</p>
+          <div className="topic-about">
+            <p className="topic-name">{topic.title}</p>
+            <Link to="/topics/$id" params={{ id: topic.id }} className="to-topic">
+              {seePhrases(topic)}
+            </Link>
+          </div>
           {line !== undefined && said !== undefined && (
             <SayButton
               id={`topic-${topic.id}`}
@@ -39,9 +44,6 @@ export function TopicCards({ topics, samples, choice, onSay, onChangeWord }: Top
               onChangeWord={onChangeWord}
             />
           )}
-          <Link to="/topics/$id" params={{ id: topic.id }} className="to-topic">
-            {seePhrases(topic)}
-          </Link>
         </div>
       );
     });
