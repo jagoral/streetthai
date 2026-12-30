@@ -79,7 +79,7 @@ jobs:
           E2E_PROJECT: chromium-dev
 
   browser:
-    name: Browser tests, part ${{ matrix.part }} of 6
+    name: Browser tests, part ${{ matrix.part }} of 5
     # On main a running part finishes, and the part that waits gives way to the one of the newest merge.
     concurrency:
       group: ci-browser-${{ matrix.part }}-${{ github.ref }}
@@ -89,7 +89,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4, 5, 6]
+        part: [1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v6
       - uses: oven-sh/setup-bun@v2
@@ -113,7 +113,7 @@ jobs:
           key: playwright-shell-${{ runner.os }}-${{ steps.playwright.outputs.version }}
       - if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: bun x playwright install --only-shell chromium
-      - run: bun run test:browser --shard=${{ matrix.part }}/6
+      - run: bun run test:browser --shard=${{ matrix.part }}/5
 
   # Not `always()`: in a cancelled run it would wait for a machine, and the next run waits for this one to end.
   # GitHub requires it for a merge, so only a PR needs it.

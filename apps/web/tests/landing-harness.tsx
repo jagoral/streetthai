@@ -12,11 +12,7 @@ import type { LandingContent } from "../src/features/landing/landing-content.ts"
 import { ChoicePage } from "../src/features/landing/choice-page.tsx";
 import { LandingPage, type LandingPageProps } from "../src/features/landing/landing-page.tsx";
 import { loadStreet } from "../src/features/landing/street/street-content.ts";
-import type {
-  LoadStreetFilm,
-  StreetChoice,
-  StreetFilmOptions,
-} from "../src/features/landing/street/street-film.ts";
+import { loadStreetFilm, type LoadStreetFilm } from "../src/features/landing/street/street-film.ts";
 import globalCss from "../src/styles.css?inline";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { frozenPack } from "./frozen-pack.ts";
@@ -32,9 +28,9 @@ export function useLandingStyles(): void {
   });
 }
 
+/** The landing page, whose Start is counted. */
 export function mountLanding(props: Partial<LandingPageProps> = {}) {
   const audio = new FakeAudioPlayer();
-  const film = new FakeStreetFilm();
   const started: number[] = [];
   mount(() => (
     <LandingPage
@@ -42,42 +38,48 @@ export function mountLanding(props: Partial<LandingPageProps> = {}) {
       street={street}
       audio={audio}
       onStart={() => started.push(1)}
-      loadFilm={film.load}
+      loadFilm={loadStillFilm}
       loadTopicLines={library.getTopicLines}
       {...props}
     />
   ));
-  return { audio, film, started };
+  return { audio, started };
 }
 
-export class FakeStreetFilm {
-  readonly choices: StreetChoice[] = [];
-  readonly said: (string | undefined)[] = [];
-  readonly places: string[] = [];
-  readonly sounds: boolean[] = [];
-  options: StreetFilmOptions | undefined;
-  ends = 0;
-
-  readonly load: LoadStreetFilm = async () => (options) => {
-    this.options = options;
-    return {
-      say: (button) => {
-        const line = button.parentElement?.querySelector<HTMLElement>("[data-line]");
-        this.said.push(`${line?.dataset["line"]} ${line?.dataset["voice"]}`);
-      },
-      sayTopic: () => this.said.push("topic"),
-      goTo: (place) => this.places.push(place),
-      turnSound: (isOn) => this.sounds.push(isOn),
-      follow: (choice) => this.choices.push(choice),
-      end: () => {
-        this.ends += 1;
-      },
-    };
-  };
+/** The landing page with its real film, once that runs. */
+export async function mountWithFilm(beforeStart: () => void = () => undefined) {
+  const { promise, resolve, reject } = Promise.withResolvers<void>();
+  const mounted = mountLanding({
+    loadFilm: async () => {
+      const startFilm = await loadStreetFilm();
+      return (options) => {
+        beforeStart();
+        try {
+          const film = startFilm(options);
+          resolve();
+          return film;
+        } catch (error) {
+          reject(error);
+          throw error;
+        }
+      };
+    },
+  });
+  await promise;
+  return mounted;
 }
+
+const loadStillFilm: LoadStreetFilm = async () => () => ({
+  say: () => undefined,
+  sayTopic: () => undefined,
+  goTo: () => undefined,
+  turnSound: () => undefined,
+  follow: () => undefined,
+  end: () => undefined,
+});
 
 export const library = createContentCatalog("internal", committedLibrary);
-export const street = await loadStreet(library);
+const street = await loadStreet(library);
 
 /** The choice of the polite word, which writes down what was chosen and with which word it went on. */
 export function mountChoice(first?: Voice) {
