@@ -36,7 +36,12 @@
         ]
       }
     ],
-    "bestKnown": "dont-feel-well"
+    "bestKnown": "dont-feel-well",
+    "cues": {
+      "medicine-for-this": "You show a pharmacist a rash.",
+      "how-many-times-a-day": "A pharmacist gives you medicine.",
+      "dont-know-this-person": "A stranger follows you, and you tell people nearby."
+    }
   },
   "phrases": [
     {

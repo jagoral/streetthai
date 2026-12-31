@@ -101,6 +101,7 @@ export const outAndAbout: MapTopic = {
           verbs: ["can"],
           warnings: [],
           replies: ["Sure. One, two, three!", "One more?"],
+          cue: "You ask a stranger near a nice view.",
         },
       ],
     },
@@ -212,6 +213,7 @@ export const outAndAbout: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Is this OK?", "Tell me if it is too strong."],
+          cue: "The massage is too strong for you.",
         },
         {
           id: "harder-please",
@@ -223,6 +225,7 @@ export const outAndAbout: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Like this?", "Is it strong enough?"],
+          cue: "The massage is too gentle for you.",
         },
         {
           id: "that-hurts",
@@ -247,6 +250,7 @@ export const outAndAbout: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Sorry! Are you OK?", "OK, we will take a break."],
+          cue: "You need a break from the massage.",
         },
       ],
     },

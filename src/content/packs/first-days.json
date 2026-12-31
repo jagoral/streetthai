@@ -58,6 +58,15 @@
         "text": "7-Eleven and many other shops in Thailand stopped giving out plastic bags in 2020, to cut waste. Now a bag at 7-Eleven is free again, but you can say no if you do not need one.",
         "confirmedBy": "ai"
       }
+    },
+    "cues": {
+      "dont-know": "A neighbour asks you what time a shop opens.",
+      "learning-thai": "A neighbour is surprised that you speak Thai.",
+      "eat-here": "A seller asks, “Eat here or take away?”",
+      "less-sweet": "You order an iced coffee or tea.",
+      "to-this-place": "You show the driver a map or an address.",
+      "where-off-to": "You say hello to a neighbour who walks past.",
+      "out-for-walk": "A neighbour asks, “Where are you off to?”"
     }
   },
   "phrases": [

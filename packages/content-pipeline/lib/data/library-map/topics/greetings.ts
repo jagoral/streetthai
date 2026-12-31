@@ -135,6 +135,7 @@ export const greetings: MapTopic = {
           verbs: [],
           warnings: ["word-for-word", "register"],
           replies: ["My name's Bee.", "I'm from Chiang Mai."],
+          cue: "You answer somebody's question and want to ask them the same.",
           localUse:
             'Kun is polite to most adults. Friends put a nickname or a family word where English says "you".',
         },
@@ -266,6 +267,7 @@ export const greetings: MapTopic = {
           verbs: [],
           warnings: ["word-for-word"],
           replies: ["OK!", "Just have a look!"],
+          cue: "A street seller shows you a shirt.",
           localUse:
             'The Thai is built on "never mind", so it sounds kind and still clear. It works for touts, for more food and for leaving a shop.',
         },
@@ -280,6 +282,7 @@ export const greetings: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Sure.", "Here you are."],
+          cue: "A seller offers you something, such as ice.",
         },
         {
           id: "bottle-of-water",
@@ -334,6 +337,7 @@ export const greetings: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Oh, sorry!", "Which one, then?"],
+          cue: "A seller asks, “This one, right?”, but it is the wrong one.",
         },
         {
           id: "ok-can-do",
@@ -369,6 +373,7 @@ export const greetings: MapTopic = {
           verbs: ["go"],
           warnings: ["word-for-word"],
           replies: ["OK!", "See you!"],
+          cue: "You are talking to a neighbour, and you have to leave.",
         },
       ],
     },

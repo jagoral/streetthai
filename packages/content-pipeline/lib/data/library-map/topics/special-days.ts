@@ -47,6 +47,7 @@ export const specialDays: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["I love it!", "It's beautiful!"],
+          cue: "You give a friend a present.",
         },
         {
           id: "my-treat",
@@ -58,6 +59,7 @@ export const specialDays: MapTopic = {
           verbs: [],
           warnings: ["word-for-word"],
           replies: ["Thank you!", "No, it's my treat this time."],
+          cue: "You and your friends get the bill.",
         },
         {
           id: "photo-together",
@@ -69,6 +71,7 @@ export const specialDays: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Yes! Come closer.", "One more!"],
+          cue: "You are at a party with your friends.",
         },
         {
           id: "when-is-your-birthday",
@@ -133,6 +136,7 @@ export const specialDays: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Happy Songkran!", "Let's go out together."],
+          cue: "It is the Thai New Year in April.",
         },
         {
           id: "dont-splash-me",
@@ -145,6 +149,7 @@ export const specialDays: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["OK, you can pass.", "Just a little!"],
+          cue: "It is the Thai New Year, and people in the street throw water.",
         },
       ],
     },

@@ -46,7 +46,21 @@
         "phrases": ["dont-eat-meat", "dont-eat-pork", "dont-eat-beef", "vegetarian", "eat-jee"]
       }
     ],
-    "bestKnown": "im-thirty"
+    "bestKnown": "im-thirty",
+    "cues": {
+      "how-long-here": "A neighbour says that they are not from here.",
+      "here-a-week": "Somebody asks when you arrived.",
+      "how-long-staying": "A traveller tells you about their trip.",
+      "staying-another-month": "Somebody asks, “How long are you staying?”",
+      "live-near-here": "Somebody asks where you live.",
+      "came-for-the-food": "Somebody asks why you came to Thailand.",
+      "came-alone": "Somebody asks, “Who did you come to Thailand with?”",
+      "came-with-partner": "Somebody asks, “Who did you come to Thailand with?”",
+      "not-that-good-yet": "Somebody says that your Thai is good.",
+      "difficult-but-fun": "Somebody asks, “Is Thai difficult to learn?”",
+      "dont-eat-meat": "You are about to order food.",
+      "vegetarian": "A friend chooses a place to eat."
+    }
   },
   "phrases": [
     {

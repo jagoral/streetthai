@@ -52,6 +52,17 @@
     "bestKnown": "use-meter",
     "fullerVersions": {
       "turn-left-up-ahead": "turn-left-here"
+    },
+    "cues": {
+      "show-me-on-the-map": "You ask the way and hold out a map.",
+      "going-to-old-town": "You ask a bus driver at the stop.",
+      "how-much-to-this-place": "You show a tuk-tuk driver a place on your phone.",
+      "turn-left-here": "The taxi is almost at the corner.",
+      "turn-left-up-ahead": "The corner is still a little way ahead.",
+      "how-much-per-day": "You see a scooter that you want to rent.",
+      "for-three-days": "Staff at a scooter shop ask, “For how many days?”",
+      "have-a-helmet": "You are renting a scooter.",
+      "brakes-not-right": "You test a rental scooter before you leave the shop."
     }
   },
   "phrases": [

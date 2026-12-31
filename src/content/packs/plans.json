@@ -47,7 +47,17 @@
         ]
       }
     ],
-    "bestKnown": "lets-go-eat"
+    "bestKnown": "lets-go-eat",
+    "cues": {
+      "what-are-you-doing": "You start a chat with a friend.",
+      "free-tonight": "You want to invite a friend out.",
+      "what-time": "You and a friend are choosing a time to meet.",
+      "cant-go-today": "A friend invites you out today.",
+      "for-tonight": "You book a table, and staff ask, “For what day?”",
+      "for-four-people": "You book a table, and staff ask, “How many people?”",
+      "on-my-way": "You have left, and a friend is waiting for you.",
+      "add-on-line": "You plan a trip with a new friend."
+    }
   },
   "phrases": [
     {

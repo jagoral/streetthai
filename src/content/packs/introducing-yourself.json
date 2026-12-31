@@ -57,6 +57,20 @@
         "text": "As a greeting, sà-wàt-dii, hello, is less than a hundred years old: a scholar introduced it in the 1930s. Before that, people asked questions such as “Have you eaten yet?”, and many still do.",
         "confirmedBy": "ai"
       }
+    },
+    "cues": {
+      "live-here": "Somebody asks if you are here on holiday.",
+      "on-holiday": "A new friend asks why you're here.",
+      "three-days": "Somebody asks, “How many days have you been here?”",
+      "hows-it-going": "You meet a friend you haven't seen for days.",
+      "im-good": "A friend asks, “How's it going?”",
+      "do-you-like-thailand": "A new friend is visiting Thailand too.",
+      "yes-i-like-it": "Somebody asks, “Do you like Thailand?”",
+      "eaten-yet": "You say a friendly hello to a neighbour.",
+      "eaten-already": "Somebody says hello with “Have you eaten yet?”",
+      "not-yet-hungry": "A food seller asks, “Have you eaten yet?”",
+      "table-for-two": "You and a friend arrive at a restaurant.",
+      "studying": "Somebody asks about your job, and you are a student."
     }
   },
   "phrases": [

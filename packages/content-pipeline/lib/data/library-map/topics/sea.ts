@@ -59,6 +59,7 @@ export const sea: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Yes, it's very cold!", "I think it's nice."],
+          cue: "You and a friend put your feet in the sea.",
         },
         {
           id: "shower-here",
@@ -71,6 +72,7 @@ export const sea: MapTopic = {
           verbs: ["have"],
           warnings: [],
           replies: ["Yes, it's behind the shop.", "Yes, twenty baht."],
+          cue: "You ask a seller after your swim.",
         },
       ],
     },
@@ -89,6 +91,7 @@ export const sea: MapTopic = {
           verbs: ["can"],
           warnings: [],
           replies: ["Of course. Over there, under the trees.", "The shade is full now."],
+          cue: "You rent chairs on the beach.",
         },
         {
           id: "one-mat",
@@ -100,6 +103,7 @@ export const sea: MapTopic = {
           verbs: ["ask-for"],
           warnings: [],
           replies: ["Fifty baht.", "Would you like an umbrella too?"],
+          cue: "A seller on the beach rents out mats.",
         },
         {
           id: "one-coconut",
@@ -189,6 +193,7 @@ export const sea: MapTopic = {
           verbs: ["eat"],
           warnings: [],
           replies: ["How many plates?", "I will put it in the middle."],
+          cue: "Staff ask who each dish is for.",
         },
         {
           id: "another-plate-of-rice",
@@ -239,6 +244,7 @@ export const sea: MapTopic = {
           verbs: ["go"],
           warnings: [],
           replies: ["Three islands.", "Only one island."],
+          cue: "A seller tells you about a boat trip.",
         },
         {
           id: "where-get-on-boat",
@@ -273,6 +279,7 @@ export const sea: MapTopic = {
           verbs: ["come"],
           warnings: [],
           replies: ["At four in the afternoon.", "After lunch."],
+          cue: "You want to book a boat trip.",
         },
       ],
     },

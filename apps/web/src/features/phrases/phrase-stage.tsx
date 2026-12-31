@@ -94,8 +94,8 @@ export interface StagePlayback {
  * its number key, trades places with the large line and plays. Word meanings explains the large line, and
  * is not there while that line has no Word Meanings; Play, or the card without a clip to play, then
  * takes the focus it had. The row "You can also say" is there with the learner's line only, and loses the
- * focus in the same way. A reaction has no replies: its Cue stands in their place, and says when to
- * say it. Save is there with the learner's line only. The words, the cards and Play keep their places from
+ * focus in the same way. The Cue says when to say the phrase, above the cards or, for a reaction, in their
+ * place. Save is there with the learner's line only. The words, the cards and Play keep their places from
  * phrase to phrase. Key it by the phrase.
  */
 export function PhraseStage({

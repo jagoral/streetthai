@@ -64,6 +64,13 @@
             "text": "Thai people have a formal name for official use, and nearly all of them also have a nickname, such as Bee or Lek. When somebody tells you a nickname, you can call them by it. You can give your own first name.",
             "confirmedBy": "ai"
           }
+        },
+        "cues": {
+          "and-you": "You answer somebody's question and want to ask them the same.",
+          "no-thank-you": "A street seller shows you a shirt.",
+          "yes-please": "A seller offers you something, such as ice.",
+          "it-isnt": "A seller asks, “This one, right?”, but it is the wrong one.",
+          "im-off-see-you": "You are talking to a neighbour, and you have to leave."
         }
       },
       "nativeReads": "sample",
@@ -822,6 +829,20 @@
             "text": "As a greeting, sà-wàt-dii, hello, is less than a hundred years old: a scholar introduced it in the 1930s. Before that, people asked questions such as “Have you eaten yet?”, and many still do.",
             "confirmedBy": "ai"
           }
+        },
+        "cues": {
+          "live-here": "Somebody asks if you are here on holiday.",
+          "on-holiday": "A new friend asks why you're here.",
+          "three-days": "Somebody asks, “How many days have you been here?”",
+          "hows-it-going": "You meet a friend you haven't seen for days.",
+          "im-good": "A friend asks, “How's it going?”",
+          "do-you-like-thailand": "A new friend is visiting Thailand too.",
+          "yes-i-like-it": "Somebody asks, “Do you like Thailand?”",
+          "eaten-yet": "You say a friendly hello to a neighbour.",
+          "eaten-already": "Somebody says hello with “Have you eaten yet?”",
+          "not-yet-hungry": "A food seller asks, “Have you eaten yet?”",
+          "table-for-two": "You and a friend arrive at a restaurant.",
+          "studying": "Somebody asks about your job, and you are a student."
         }
       },
       "nativeReads": "sample",
@@ -1370,6 +1391,15 @@
             "text": "7-Eleven and many other shops in Thailand stopped giving out plastic bags in 2020, to cut waste. Now a bag at 7-Eleven is free again, but you can say no if you do not need one.",
             "confirmedBy": "ai"
           }
+        },
+        "cues": {
+          "dont-know": "A neighbour asks you what time a shop opens.",
+          "learning-thai": "A neighbour is surprised that you speak Thai.",
+          "eat-here": "A seller asks, “Eat here or take away?”",
+          "less-sweet": "You order an iced coffee or tea.",
+          "to-this-place": "You show the driver a map or an address.",
+          "where-off-to": "You say hello to a neighbour who walks past.",
+          "out-for-walk": "A neighbour asks, “Where are you off to?”"
         }
       },
       "nativeReads": "sample",
@@ -1855,7 +1885,11 @@
             ]
           }
         ],
-        "bestKnown": "so-cute"
+        "bestKnown": "so-cute",
+        "cues": {
+          "didnt-mean-to": "You spill a friend's drink and have already said sorry.",
+          "up-to-you": "A friend asks, “What do you want to eat?”"
+        }
       },
       "nativeReads": "sample",
       "isTestOnly": false,
@@ -2179,7 +2213,21 @@
             "phrases": ["dont-eat-meat", "dont-eat-pork", "dont-eat-beef", "vegetarian", "eat-jee"]
           }
         ],
-        "bestKnown": "im-thirty"
+        "bestKnown": "im-thirty",
+        "cues": {
+          "how-long-here": "A neighbour says that they are not from here.",
+          "here-a-week": "Somebody asks when you arrived.",
+          "how-long-staying": "A traveller tells you about their trip.",
+          "staying-another-month": "Somebody asks, “How long are you staying?”",
+          "live-near-here": "Somebody asks where you live.",
+          "came-for-the-food": "Somebody asks why you came to Thailand.",
+          "came-alone": "Somebody asks, “Who did you come to Thailand with?”",
+          "came-with-partner": "Somebody asks, “Who did you come to Thailand with?”",
+          "not-that-good-yet": "Somebody says that your Thai is good.",
+          "difficult-but-fun": "Somebody asks, “Is Thai difficult to learn?”",
+          "dont-eat-meat": "You are about to order food.",
+          "vegetarian": "A friend chooses a place to eat."
+        }
       },
       "nativeReads": "sample",
       "isTestOnly": false,
@@ -2587,6 +2635,13 @@
         "fullerVersions": {
           "order-holy-basil": "holy-basil-and-egg",
           "didnt-order-this": "not-my-order"
+        },
+        "cues": {
+          "want-to-try-this": "You point at a dish that you don't know.",
+          "can-eat-spicy": "The cook asks, “Is spicy food OK for you?”",
+          "thats-all": "The seller asks if you want anything else.",
+          "one-more-please": "You finish your drink and are still thirsty.",
+          "same-again": "You finish a drink, and the seller asks what you want next."
         }
       },
       "nativeReads": "sample",
@@ -3217,6 +3272,17 @@
             "text": "Thailand has about 70 million people. In mid-2025 PromptPay, the system behind these QR codes, handled more than 74 million payments and transfers a day.",
             "confirmedBy": "ai"
           }
+        },
+        "cues": {
+          "have-a-look": "You point at something behind the counter.",
+          "see-that-one": "A seller has many things on the table.",
+          "bit-expensive": "A seller at a market tells you the price.",
+          "lower-the-price": "A price at a market is too high for you.",
+          "heat-it-up": "You buy a ready meal, and staff ask, “Shall I heat it up?”",
+          "paid-already": "Staff ask you to pay a second time.",
+          "change-for-thousand": "At a small stall, you have only a big banknote.",
+          "write-it-down": "You don't understand a price that a seller tells you.",
+          "pay-together": "Staff ask if you and your friends want separate bills."
         }
       },
       "nativeReads": "sample",
@@ -3635,6 +3701,17 @@
         "bestKnown": "use-meter",
         "fullerVersions": {
           "turn-left-up-ahead": "turn-left-here"
+        },
+        "cues": {
+          "show-me-on-the-map": "You ask the way and hold out a map.",
+          "going-to-old-town": "You ask a bus driver at the stop.",
+          "how-much-to-this-place": "You show a tuk-tuk driver a place on your phone.",
+          "turn-left-here": "The taxi is almost at the corner.",
+          "turn-left-up-ahead": "The corner is still a little way ahead.",
+          "how-much-per-day": "You see a scooter that you want to rent.",
+          "for-three-days": "Staff at a scooter shop ask, “For how many days?”",
+          "have-a-helmet": "You are renting a scooter.",
+          "brakes-not-right": "You test a rental scooter before you leave the shop."
         }
       },
       "nativeReads": "sample",
@@ -4003,7 +4080,27 @@
             "phrases": ["can-you-do-it", "let-me-think", "i-cant", "just-joking"]
           }
         ],
-        "bestKnown": "maybe"
+        "bestKnown": "maybe",
+        "cues": {
+          "what-do-you-think": "You and a friend have just seen a film.",
+          "why": "A friend asks you to try a new sport.",
+          "because-its-fun": "A friend asks why you like a game or a sport.",
+          "dont-think-so": "A friend says that a film is good.",
+          "maybe": "A friend invites you, and you have not decided yet.",
+          "not-sure": "A friend asks you what time a shop closes.",
+          "its-good": "A friend asks what you think of a film.",
+          "not-very-good": "You and a friend talk about a film that you both saw.",
+          "its-easy": "A friend asks if a game is hard for you.",
+          "its-difficult": "A friend sees you try to read Thai.",
+          "not-the-same": "You and a friend compare two Thai words.",
+          "which-do-you-like": "A friend can't choose between two bags.",
+          "do-you-understand": "You have just said something in Thai to a friend.",
+          "i-understand": "A friend explains a Thai word to you.",
+          "i-remember": "A friend asks if you still know a Thai word.",
+          "ive-forgotten": "A friend asks about a Thai word you learned.",
+          "can-you-do-it": "A friend is doing a difficult puzzle.",
+          "i-cant": "A friend asks if you can do a puzzle."
+        }
       },
       "nativeReads": "sample",
       "isTestOnly": false,
@@ -4382,7 +4479,11 @@
             ]
           }
         ],
-        "bestKnown": "its-raining"
+        "bestKnown": "its-raining",
+        "cues": {
+          "going-to-rain": "The sky turns dark, and you warn a friend.",
+          "have-an-umbrella": "It's raining, and you want to go out with a friend."
+        }
       },
       "nativeReads": "sample",
       "isTestOnly": false,
@@ -4638,7 +4739,20 @@
             ]
           }
         ],
-        "bestKnown": "like-it-a-lot"
+        "bestKnown": "like-it-a-lot",
+        "cues": {
+          "dont-like-running": "A friend asks, “Do you like running?”",
+          "like-it-a-lot": "Somebody asks, “Do you like Thai food?”",
+          "yes-i-have": "A friend asks, “Have you ever been to Chiang Mai?”",
+          "never-been": "A friend asks, “Have you ever been to Chiang Mai?”",
+          "id-like-to-go": "A friend tells you about a beautiful place.",
+          "is-it-fun": "A friend tells you about a dance class.",
+          "at-the-weekend": "You and a new friend talk about free time.",
+          "im-happy": "You get good news and tell a friend.",
+          "im-bored": "You have nothing to do and tell a close friend.",
+          "are-you-tired": "A friend comes home after a long day at work.",
+          "tired-so-going-home": "You leave before your friends do."
+        }
       },
       "nativeReads": "sample",
       "isTestOnly": false,
@@ -5011,7 +5125,13 @@
             ]
           }
         ],
-        "bestKnown": "price-per-kilo"
+        "bestKnown": "price-per-kilo",
+        "cues": {
+          "want-to-try-some": "You are eating something, and a friend is with you.",
+          "never-eaten-durian": "A seller offers you some durian.",
+          "like-mango-best": "A seller asks what fruit you like.",
+          "ripe-for-today": "A seller is choosing fruit for you, and you want it ripe."
+        }
       },
       "nativeReads": "sample",
       "isTestOnly": false,
@@ -5265,6 +5385,10 @@
         "bestKnown": "have-a-bigger-one",
         "fullerVersions": {
           "try-this-shirt": "try-it-on"
+        },
+        "cues": {
+          "dont-like-this-colour": "A friend asks what you think of a shirt.",
+          "like-the-blue-one": "A friend asks which one you like."
         }
       },
       "nativeReads": "sample",
@@ -5490,7 +5614,14 @@
             ]
           }
         ],
-        "bestKnown": "getting-off-here"
+        "bestKnown": "getting-off-here",
+        "cues": {
+          "how-many-stops": "You show staff on your phone where you want to go.",
+          "when-next-one": "A bus or boat has just left.",
+          "getting-off-here": "You see your stop from the bus.",
+          "tell-me-when-there": "You show the driver your stop on your phone.",
+          "what-time-leave": "You ask staff about the bus or train you want to take."
+        }
       },
       "nativeReads": "sample",
       "isTestOnly": false,
@@ -5837,7 +5968,18 @@
             ]
           }
         ],
-        "bestKnown": "have-a-room"
+        "bestKnown": "have-a-room",
+        "cues": {
+          "two-nights": "The receptionist asks, “How many nights?”",
+          "a-cheaper-one": "You hear the price of a room, and it is too high.",
+          "very-noisy": "You tell the receptionist why you can't sleep.",
+          "nice-and-quiet-here": "You arrive at your hotel in the evening and talk to staff.",
+          "open-the-window": "Staff show you your room, and it is hot.",
+          "cant-sleep": "It is late at night, and you go to the receptionist.",
+          "slept-well": "You meet a friend in the morning.",
+          "leaving-tomorrow": "Hotel staff ask how long you're staying.",
+          "leave-bag-here": "You check out of your hotel, but your bus leaves later."
+        }
       },
       "nativeReads": "sample",
       "isTestOnly": false,
@@ -6243,6 +6385,12 @@
         "fullerVersions": {
           "photo-of-us": "photo-please",
           "whats-this-in-thai": "whats-this"
+        },
+        "cues": {
+          "photo-of-us": "You ask a stranger near a nice view.",
+          "softer-please": "The massage is too strong for you.",
+          "harder-please": "The massage is too gentle for you.",
+          "please-stop": "You need a break from the massage."
         }
       },
       "nativeReads": "sample",
@@ -6587,7 +6735,18 @@
             ]
           }
         ],
-        "bestKnown": "leave-at-lobby"
+        "bestKnown": "leave-at-lobby",
+        "cues": {
+          "leave-at-lobby": "A delivery rider asks where to leave it.",
+          "wait-a-moment": "A delivery rider comes too early.",
+          "coming-down": "A delivery rider is downstairs.",
+          "send-me-a-message": "A delivery rider calls and speaks too fast for you.",
+          "room-512": "Building staff ask which room you are in.",
+          "time-tomorrow": "A technician agrees to come to your room tomorrow.",
+          "electricity-bill": "You pay your landlord the rent.",
+          "stay-another-month": "Your one-month rental ends soon.",
+          "rent-transferred": "You have just paid your landlord by app."
+        }
       },
       "nativeReads": "sample",
       "isTestOnly": false,
@@ -6964,7 +7123,16 @@
             ]
           }
         ],
-        "bestKnown": "a-haircut"
+        "bestKnown": "a-haircut",
+        "cues": {
+          "for-one-month": "Staff in a phone shop ask how long you need a SIM card.",
+          "doesnt-work": "You bring something back to the shop, such as a SIM card.",
+          "set-it-up": "You buy a SIM card and give staff your phone.",
+          "just-a-trim": "The hairdresser asks, “How short do you want it?”",
+          "like-this-photo": "You show the hairdresser a photo of a haircut.",
+          "a-bit-shorter": "The hairdresser shows you your hair in the mirror.",
+          "not-too-short": "The hairdresser is ready to cut your hair."
+        }
       },
       "nativeReads": "sample",
       "isTestOnly": false,
@@ -7257,7 +7425,17 @@
             ]
           }
         ],
-        "bestKnown": "lets-go-eat"
+        "bestKnown": "lets-go-eat",
+        "cues": {
+          "what-are-you-doing": "You start a chat with a friend.",
+          "free-tonight": "You want to invite a friend out.",
+          "what-time": "You and a friend are choosing a time to meet.",
+          "cant-go-today": "A friend invites you out today.",
+          "for-tonight": "You book a table, and staff ask, “For what day?”",
+          "for-four-people": "You book a table, and staff ask, “How many people?”",
+          "on-my-way": "You have left, and a friend is waiting for you.",
+          "add-on-line": "You plan a trip with a new friend."
+        }
       },
       "nativeReads": "sample",
       "isTestOnly": false,
@@ -7674,7 +7852,16 @@
             ]
           }
         ],
-        "bestKnown": "lets-go-swimming"
+        "bestKnown": "lets-go-swimming",
+        "cues": {
+          "water-is-cold": "You and a friend put your feet in the sea.",
+          "shower-here": "You ask a seller after your swim.",
+          "sit-in-the-shade": "You rent chairs on the beach.",
+          "one-mat": "A seller on the beach rents out mats.",
+          "well-share-everything": "Staff ask who each dish is for.",
+          "how-many-islands": "A seller tells you about a boat trip.",
+          "when-boat-back": "You want to book a boat trip."
+        }
       },
       "nativeReads": "sample",
       "isTestOnly": false,
@@ -8046,7 +8233,15 @@
             ]
           }
         ],
-        "bestKnown": "smells-so-good"
+        "bestKnown": "smells-so-good",
+        "cues": {
+          "im-here": "You call or write to a friend from outside their home.",
+          "can-i-help": "A friend is making dinner for you.",
+          "just-a-little": "A friend is putting food on your plate.",
+          "thats-enough": "A friend gives you too much food.",
+          "have-to-go-now": "You are visiting a friend, and it is getting late.",
+          "get-home-safely": "You and a friend say goodbye at night."
+        }
       },
       "nativeReads": "sample",
       "isTestOnly": false,
@@ -8393,7 +8588,14 @@
             "phrases": ["happy-new-year", "good-luck", "happy-songkran", "dont-splash-me"]
           }
         ],
-        "bestKnown": "happy-birthday"
+        "bestKnown": "happy-birthday",
+        "cues": {
+          "hope-you-like-it": "You give a friend a present.",
+          "my-treat": "You and your friends get the bill.",
+          "photo-together": "You are at a party with your friends.",
+          "happy-songkran": "It is the Thai New Year in April.",
+          "dont-splash-me": "It is the Thai New Year, and people in the street throw water."
+        }
       },
       "nativeReads": "sample",
       "isTestOnly": false,
@@ -8608,7 +8810,12 @@
             ]
           }
         ],
-        "bestKnown": "dont-feel-well"
+        "bestKnown": "dont-feel-well",
+        "cues": {
+          "medicine-for-this": "You show a pharmacist a rash.",
+          "how-many-times-a-day": "A pharmacist gives you medicine.",
+          "dont-know-this-person": "A stranger follows you, and you tell people nearby."
+        }
       },
       "nativeReads": "sample",
       "isTestOnly": false,
@@ -8867,7 +9074,17 @@
             ]
           }
         ],
-        "bestKnown": "one-more-round"
+        "bestKnown": "one-more-round",
+        "cues": {
+          "first-time": "You meet the trainer before a Muay Thai class.",
+          "borrow-gloves": "The trainer asks where your gloves are.",
+          "show-me-again": "The trainer shows a move too fast.",
+          "like-this": "You copy the trainer's move.",
+          "go-lighter": "The trainer hits too hard while you practise.",
+          "one-more-round": "A training round ends, and you want to go on.",
+          "get-some-water": "You get thirsty during training.",
+          "short-rest": "You get tired during training."
+        }
       },
       "nativeReads": "sample",
       "isTestOnly": false,

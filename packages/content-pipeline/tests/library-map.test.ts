@@ -258,11 +258,9 @@ test("every person is spoken to", () => {
   expect(Object.keys(people).filter((person) => !spokenTo.has(person))).toEqual([]);
 });
 
-test("a reaction has a cue and no replies, every other phrase one or two different replies", () => {
+test("a phrase without replies has a cue, every other phrase one or two different replies", () => {
   const wrong = phrases.filter(({ cue, replies }) =>
-    cue === undefined
-      ? replies.length < 1 || replies.length > 2 || repeated(replies).length > 0
-      : replies.length > 0,
+    replies.length === 0 ? cue === undefined : replies.length > 2 || repeated(replies).length > 0,
   );
   expect(wrong.map(({ id }) => id)).toEqual([]);
 });

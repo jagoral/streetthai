@@ -93,7 +93,7 @@ A realistic spoken reply a Thai vendor or local may give to a **Phrase Card**, t
 _Avoid_: response, answer
 
 **Cue**:
-An English line on a reaction that says when to use it, such as "A friend shows you their new puppy". It has no Thai and no **Audio Clip**, and stands in place of **Reply Variants**.
+An English line on a **Phrase Card** that names the moment to say it, such as "The driver asks where to turn." Every reaction has one, in place of **Reply Variants**. Another phrase has one only when its English leaves the moment open. It has no Thai and no **Audio Clip**.
 _Avoid_: prompt, trigger, context
 
 **Word Meaning**:

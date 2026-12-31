@@ -52,6 +52,17 @@
         "text": "Thailand has about 70 million people. In mid-2025 PromptPay, the system behind these QR codes, handled more than 74 million payments and transfers a day.",
         "confirmedBy": "ai"
       }
+    },
+    "cues": {
+      "have-a-look": "You point at something behind the counter.",
+      "see-that-one": "A seller has many things on the table.",
+      "bit-expensive": "A seller at a market tells you the price.",
+      "lower-the-price": "A price at a market is too high for you.",
+      "heat-it-up": "You buy a ready meal, and staff ask, “Shall I heat it up?”",
+      "paid-already": "Staff ask you to pay a second time.",
+      "change-for-thousand": "At a small stall, you have only a big banknote.",
+      "write-it-down": "You don't understand a price that a seller tells you.",
+      "pay-together": "Staff ask if you and your friends want separate bills."
     }
   },
   "phrases": [

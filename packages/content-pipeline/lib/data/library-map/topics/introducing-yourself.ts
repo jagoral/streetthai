@@ -48,6 +48,7 @@ export const introducingYourself: MapTopic = {
           verbs: ["be-at"],
           warnings: [],
           replies: ["Where are you from?", "Have you been here long?"],
+          cue: "Somebody asks if you are here on holiday.",
           goodToKnow: {
             title: "The Thai name of Bangkok",
             text: "In Thai, Bangkok has another name: grung-têep. That is what most Thai people say when they talk about the city. In English letters you will also see it as Krung Thep.",
@@ -74,6 +75,7 @@ export const introducingYourself: MapTopic = {
           verbs: ["come"],
           warnings: [],
           replies: ["Where are you from?", "How many days have you been here?"],
+          cue: "A new friend asks why you're here.",
           swapIn: "work, or to study",
         },
         {
@@ -87,6 +89,7 @@ export const introducingYourself: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["You speak really well!", "Do you like Thailand?"],
+          cue: "Somebody asks, “How many days have you been here?”",
           swapIn: "any number, from the Numbers Word Set",
         },
         {
@@ -117,6 +120,7 @@ export const introducingYourself: MapTopic = {
           verbs: [],
           warnings: ["word-for-word"],
           replies: ["I'm good.", "Busy with work."],
+          cue: "You meet a friend you haven't seen for days.",
           localUse:
             "For friends you have not seen for some days. Thais say it less often than English speakers do.",
         },
@@ -130,6 +134,7 @@ export const introducingYourself: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Good to hear!", "Have you eaten yet?"],
+          cue: "A friend asks, “How's it going?”",
         },
         {
           id: "do-you-like-thailand",
@@ -142,6 +147,7 @@ export const introducingYourself: MapTopic = {
           verbs: ["like"],
           warnings: [],
           replies: ["Yes, I like it.", "I really like it."],
+          cue: "A new friend is visiting Thailand too.",
         },
         {
           id: "yes-i-like-it",
@@ -154,6 +160,7 @@ export const introducingYourself: MapTopic = {
           verbs: ["like"],
           warnings: ["word-for-word"],
           replies: ["Thank you!", "I'm so glad!"],
+          cue: "Somebody asks, “Do you like Thailand?”",
         },
         {
           id: "what-do-you-do",
@@ -183,6 +190,7 @@ export const introducingYourself: MapTopic = {
           verbs: ["eat"],
           warnings: ["word-for-word"],
           replies: ["I've eaten already.", "Not yet. Have you?"],
+          cue: "You say a friendly hello to a neighbour.",
           localUse:
             "A greeting between people who know each other. It is not an invitation to eat.",
         },
@@ -196,6 +204,7 @@ export const introducingYourself: MapTopic = {
           verbs: ["eat"],
           warnings: [],
           replies: ["What did you have?", "Good to hear!"],
+          cue: "Somebody says hello with “Have you eaten yet?”",
           goodToKnow: {
             title: "Older than hello",
             text: "As a greeting, sà-wàt-dii, hello, is less than a hundred years old: a scholar introduced it in the 1930s. Before that, people asked questions such as “Have you eaten yet?”, and many still do.",
@@ -222,6 +231,7 @@ export const introducingYourself: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Come and eat!", "What would you like?"],
+          cue: "A food seller asks, “Have you eaten yet?”",
         },
         {
           id: "so-hot-today",
@@ -244,6 +254,7 @@ export const introducingYourself: MapTopic = {
           verbs: [],
           warnings: ["word-for-word"],
           replies: ["Two people, right?", "Sit anywhere you like."],
+          cue: "You and a friend arrive at a restaurant.",
         },
         {
           id: "delicious",
@@ -341,6 +352,7 @@ export const introducingYourself: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["What are you studying?", "Which year are you in?"],
+          cue: "Somebody asks about your job, and you are a student.",
         },
         {
           id: "retired",

@@ -51,6 +51,7 @@ export const gettingAround: MapTopic = {
           verbs: ["can"],
           warnings: [],
           replies: ["Here it is.", "I don't know it."],
+          cue: "You ask the way and hold out a map.",
         },
         {
           id: "is-it-far",
@@ -85,6 +86,7 @@ export const gettingAround: MapTopic = {
           verbs: ["go"],
           warnings: [],
           replies: ["Yes, get on.", "No, take that one."],
+          cue: "You ask a bus driver at the stop.",
           swapIn: "any place",
         },
         {
@@ -98,6 +100,7 @@ export const gettingAround: MapTopic = {
           verbs: ["go"],
           warnings: [],
           replies: ["A hundred baht.", "How many people?"],
+          cue: "You show a tuk-tuk driver a place on your phone.",
           swapIn: "any place name",
         },
       ],
@@ -138,6 +141,7 @@ export const gettingAround: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Sure.", "At this lane?"],
+          cue: "The taxi is almost at the corner.",
         },
         {
           id: "turn-left-up-ahead",
@@ -151,6 +155,7 @@ export const gettingAround: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Sure.", "The next lane, right?"],
+          cue: "The corner is still a little way ahead.",
         },
         {
           id: "turn-right-ahead",
@@ -204,6 +209,7 @@ export const gettingAround: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Two hundred and fifty baht.", "Cheaper if you take it for a week."],
+          cue: "You see a scooter that you want to rent.",
         },
         {
           id: "for-three-days",
@@ -215,6 +221,7 @@ export const gettingAround: MapTopic = {
           verbs: [],
           warnings: ["word-for-word"],
           replies: ["Can I see your passport?", "Bring it back by six."],
+          cue: "Staff at a scooter shop ask, “For how many days?”",
           swapIn: "any number, from the Numbers Word Set",
         },
         {
@@ -226,6 +233,7 @@ export const gettingAround: MapTopic = {
           verbs: ["have"],
           warnings: [],
           replies: ["Of course, try this one.", "One or two?"],
+          cue: "You are renting a scooter.",
         },
         {
           id: "brakes-not-right",
@@ -237,6 +245,7 @@ export const gettingAround: MapTopic = {
           verbs: [],
           warnings: ["word-for-word"],
           replies: ["Let me have a look.", "I'll get you another one."],
+          cue: "You test a rental scooter before you leave the shop.",
         },
         {
           id: "fill-it-up",

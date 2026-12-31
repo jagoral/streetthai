@@ -52,7 +52,20 @@
         ]
       }
     ],
-    "bestKnown": "like-it-a-lot"
+    "bestKnown": "like-it-a-lot",
+    "cues": {
+      "dont-like-running": "A friend asks, “Do you like running?”",
+      "like-it-a-lot": "Somebody asks, “Do you like Thai food?”",
+      "yes-i-have": "A friend asks, “Have you ever been to Chiang Mai?”",
+      "never-been": "A friend asks, “Have you ever been to Chiang Mai?”",
+      "id-like-to-go": "A friend tells you about a beautiful place.",
+      "is-it-fun": "A friend tells you about a dance class.",
+      "at-the-weekend": "You and a new friend talk about free time.",
+      "im-happy": "You get good news and tell a friend.",
+      "im-bored": "You have nothing to do and tell a close friend.",
+      "are-you-tired": "A friend comes home after a long day at work.",
+      "tired-so-going-home": "You leave before your friends do."
+    }
   },
   "phrases": [
     {

@@ -87,6 +87,7 @@ export const weather: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Let's go inside.", "It won't be long."],
+          cue: "The sky turns dark, and you warn a friend.",
         },
         {
           id: "have-an-umbrella",
@@ -98,6 +99,7 @@ export const weather: MapTopic = {
           verbs: ["have"],
           warnings: [],
           replies: ["Yes, I do.", "No, but it will stop soon."],
+          cue: "It's raining, and you want to go out with a friend.",
         },
         {
           id: "not-going-if-it-rains",

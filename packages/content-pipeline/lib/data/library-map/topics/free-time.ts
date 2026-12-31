@@ -70,6 +70,7 @@ export const freeTime: MapTopic = {
           verbs: ["like"],
           warnings: [],
           replies: ["Me neither!", "Why not?"],
+          cue: "A friend asks, “Do you like running?”",
         },
         {
           id: "do-you-like-films",
@@ -92,6 +93,7 @@ export const freeTime: MapTopic = {
           verbs: ["like"],
           warnings: [],
           replies: ["Me too!", "What do you like best?"],
+          cue: "Somebody asks, “Do you like Thai food?”",
         },
       ],
     },
@@ -122,6 +124,7 @@ export const freeTime: MapTopic = {
           verbs: [],
           warnings: ["word-for-word"],
           replies: ["Did you like it?", "How many times?"],
+          cue: "A friend asks, “Have you ever been to Chiang Mai?”",
         },
         {
           id: "never-been",
@@ -133,6 +136,7 @@ export const freeTime: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["You should go!", "Do you want to go?"],
+          cue: "A friend asks, “Have you ever been to Chiang Mai?”",
         },
         {
           id: "id-like-to-go",
@@ -143,6 +147,7 @@ export const freeTime: MapTopic = {
           verbs: ["want", "go"],
           warnings: [],
           replies: ["Let's go together!", "Go in the cool season."],
+          cue: "A friend tells you about a beautiful place.",
         },
         {
           id: "is-it-fun",
@@ -153,6 +158,7 @@ export const freeTime: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["It's really fun.", "Not so much."],
+          cue: "A friend tells you about a dance class.",
         },
       ],
     },
@@ -171,6 +177,7 @@ export const freeTime: MapTopic = {
           verbs: ["do"],
           warnings: [],
           replies: ["I stay at home and rest.", "I go out with friends."],
+          cue: "You and a new friend talk about free time.",
         },
         {
           id: "what-kind-of-music",
@@ -221,6 +228,7 @@ export const freeTime: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Me too!", "What happened?"],
+          cue: "You get good news and tell a friend.",
         },
         {
           id: "im-bored",
@@ -232,6 +240,7 @@ export const freeTime: MapTopic = {
           verbs: [],
           warnings: ["register"],
           replies: ["Shall we go out?", "Me too."],
+          cue: "You have nothing to do and tell a close friend.",
           localUse: "Said to a host, it can sound like a complaint about them.",
         },
         {
@@ -265,6 +274,7 @@ export const freeTime: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["A little.", "Not at all!"],
+          cue: "A friend comes home after a long day at work.",
         },
         {
           id: "tired-so-going-home",
@@ -276,6 +286,7 @@ export const freeTime: MapTopic = {
           verbs: ["go"],
           warnings: ["word-for-word"],
           replies: ["OK, get some rest.", "Going already?"],
+          cue: "You leave before your friends do.",
         },
       ],
     },

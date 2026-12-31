@@ -19,6 +19,7 @@ import { topicLinesOf } from "../../packages/content/topic-lines.ts";
 import { verbLinesOf } from "../../packages/content/verb-lines.ts";
 import {
   buildUps,
+  cuesOf,
   fullerVersionsOf,
   goodToKnowOf,
   introWords,
@@ -113,6 +114,7 @@ function packOf(topic: (typeof topics)[number]) {
       bestKnown,
       ...fullerVersionsOf(topic),
       ...goodToKnowOf(topic),
+      ...cuesOf(topic),
     },
     phrases: phrases.map(cardOf),
     prices: [],
@@ -189,7 +191,7 @@ function cardOf(phrase: MapPhrase, index: number): PhraseCard {
     cards[(phrase.id.length * 7 + index) % cards.length];
   if (model === undefined) throw new TypeError("the packs have no phrase");
   return {
-    ...model,
+    ...withoutCue(model),
     id: phrase.id,
     meaning: phrase.meaning,
     lines: withMeanings(linesOf(model.lines, phrase.id)),
@@ -198,6 +200,11 @@ function cardOf(phrase: MapPhrase, index: number): PhraseCard {
       lines: linesOf(reply.lines, `${phrase.id}-reply-${at + 1}`),
     })),
   };
+}
+
+/** The map gives a phrase its own Cue, so it never borrows that of a reaction. */
+function withoutCue({ cue: _cue, ...card }: PhraseCard): PhraseCard {
+  return card;
 }
 
 function linesOf<Line extends ClippedLine>(

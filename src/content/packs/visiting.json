@@ -46,7 +46,15 @@
         "phrases": ["have-to-go-now", "thank-you-for-today", "come-and-visit-me", "get-home-safely"]
       }
     ],
-    "bestKnown": "smells-so-good"
+    "bestKnown": "smells-so-good",
+    "cues": {
+      "im-here": "You call or write to a friend from outside their home.",
+      "can-i-help": "A friend is making dinner for you.",
+      "just-a-little": "A friend is putting food on your plate.",
+      "thats-enough": "A friend gives you too much food.",
+      "have-to-go-now": "You are visiting a friend, and it is getting late.",
+      "get-home-safely": "You and a friend say goodbye at night."
+    }
   },
   "phrases": [
     {

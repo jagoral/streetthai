@@ -25,6 +25,7 @@ export const muayThai: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["No problem, I'll teach you.", "Have you warmed up?"],
+          cue: "You meet the trainer before a Muay Thai class.",
         },
         {
           id: "borrow-gloves",
@@ -35,6 +36,7 @@ export const muayThai: MapTopic = {
           verbs: ["ask-for"],
           warnings: [],
           replies: ["Take these.", "What size?"],
+          cue: "The trainer asks where your gloves are.",
         },
         {
           id: "how-much-a-class",
@@ -74,6 +76,7 @@ export const muayThai: MapTopic = {
           verbs: ["look", "ask-for"],
           warnings: [],
           replies: ["Watch this.", "Slowly, like this."],
+          cue: "The trainer shows a move too fast.",
         },
         {
           id: "like-this",
@@ -85,6 +88,7 @@ export const muayThai: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["That's it!", "Turn your hip a little more."],
+          cue: "You copy the trainer's move.",
         },
         {
           id: "go-lighter",
@@ -97,6 +101,7 @@ export const muayThai: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["I'll go lighter for you.", "Are you hurt?"],
+          cue: "The trainer hits too hard while you practise.",
           localUse: "Also useful during a massage that is too strong.",
         },
         {
@@ -110,6 +115,7 @@ export const muayThai: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Tired?", "Keep fighting!"],
+          cue: "A training round ends, and you want to go on.",
         },
       ],
     },
@@ -140,6 +146,7 @@ export const muayThai: MapTopic = {
           verbs: ["go", "eat"],
           warnings: [],
           replies: ["Go ahead.", "Hurry back!"],
+          cue: "You get thirsty during training.",
         },
         {
           id: "short-rest",
@@ -152,6 +159,7 @@ export const muayThai: MapTopic = {
           verbs: ["can"],
           warnings: [],
           replies: ["Sure, go ahead and rest.", "Just a little more first, okay?"],
+          cue: "You get tired during training.",
         },
         {
           id: "leg-hurts",
