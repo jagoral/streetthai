@@ -312,6 +312,7 @@ export function createContentCatalog(
           const card = cards.get(phrase.id);
           if (card === undefined) return [];
           const note = pack.topic?.goodToKnow?.[phrase.id];
+          const cue = pack.topic?.cues?.[phrase.id];
           const isShown =
             note !== undefined && (mode === "internal" || note.confirmedBy === "native");
           return [
@@ -319,6 +320,7 @@ export function createContentCatalog(
               ...card,
               topicId: summary.id,
               access: summary.access,
+              ...(cue === undefined ? {} : { cue }),
               ...(isShown ? { goodToKnow: note } : {}),
             },
           ];

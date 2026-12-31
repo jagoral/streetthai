@@ -124,7 +124,7 @@ export const phraseCardSchema = z
     /** How many syllables the first of two rows holds, where the sense breaks, for a long phrase. */
     firstRow: z.optional(z.int().check(z.minimum(1))),
     lines: z.record(z.enum(voices), phraseLineSchema).check(z.superRefine(eachMatchesItsVoice)),
-    /** When to say a reaction, in English. It stands in place of Reply Variants. */
+    /** The Cue of a reaction, in place of Reply Variants. That of another phrase stands in its Topic. */
     cue: z.optional(english),
     replyVariants: z.prefault(z.array(replyVariantSchema).check(z.maxLength(mostReplies)), []),
   })
@@ -250,6 +250,8 @@ export const goodToKnowSchema = z.strictObject({
   confirmedBy: z.enum(noteConfirmations),
 });
 
+const longestCueBesideReplies = 70;
+
 /** What a Topic says about itself. The library map decides it, and `content:topics` writes it. */
 export const packTopicSchema = z.strictObject({
   title: english,
@@ -269,6 +271,18 @@ export const packTopicSchema = z.strictObject({
   fullerVersions: z.optional(z.record(filled, filled)),
   /** The notes "Good to know", each by the id of its phrase. They stand here for the same reason. */
   goodToKnow: z.optional(z.record(filled, goodToKnowSchema)),
+  /** The Cues of phrases that have Reply Variants, each by the id of its phrase. They stand here for the same reason. */
+  cues: z.optional(
+    z.record(
+      filled,
+      english.check(
+        z.refine(
+          (cue) => cue.length <= longestCueBesideReplies,
+          `A Cue has at most ${longestCueBesideReplies} characters.`,
+        ),
+      ),
+    ),
+  ),
 });
 
 /** The longest note of a Word Set, which is two lines on a phone. */

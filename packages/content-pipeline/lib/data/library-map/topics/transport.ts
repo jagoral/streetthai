@@ -62,6 +62,7 @@ export const transport: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Four stops.", "One more stop, and you're there."],
+          cue: "You show staff on your phone where you want to go.",
         },
         {
           id: "when-next-one",
@@ -74,6 +75,7 @@ export const transport: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["In ten minutes.", "At three in the afternoon."],
+          cue: "A bus or boat has just left.",
         },
       ],
     },
@@ -124,6 +126,7 @@ export const transport: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["OK.", "Mind the step."],
+          cue: "You see your stop from the bus.",
         },
         {
           id: "there-yet",
@@ -147,6 +150,7 @@ export const transport: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Sure.", "It's still far."],
+          cue: "You show the driver your stop on your phone.",
         },
         {
           id: "take-care",
@@ -208,6 +212,7 @@ export const transport: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["At eight in the evening.", "In ten minutes!"],
+          cue: "You ask staff about the bus or train you want to take.",
         },
         {
           id: "which-platform",

@@ -33,7 +33,16 @@
         "phrases": ["a-haircut", "just-a-trim", "like-this-photo", "a-bit-shorter", "not-too-short"]
       }
     ],
-    "bestKnown": "a-haircut"
+    "bestKnown": "a-haircut",
+    "cues": {
+      "for-one-month": "Staff in a phone shop ask how long you need a SIM card.",
+      "doesnt-work": "You bring something back to the shop, such as a SIM card.",
+      "set-it-up": "You buy a SIM card and give staff your phone.",
+      "just-a-trim": "The hairdresser asks, “How short do you want it?”",
+      "like-this-photo": "You show the hairdresser a photo of a haircut.",
+      "a-bit-shorter": "The hairdresser shows you your hair in the mirror.",
+      "not-too-short": "The hairdresser is ready to cut your hair."
+    }
   },
   "phrases": [
     {

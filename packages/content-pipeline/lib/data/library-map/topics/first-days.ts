@@ -39,6 +39,7 @@ export const firstDays: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["That's OK.", "Let's ask someone."],
+          cue: "A neighbour asks you what time a shop opens.",
         },
         {
           id: "learning-thai",
@@ -50,6 +51,7 @@ export const firstDays: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["I'll speak slowly.", "You're really good!"],
+          cue: "A neighbour is surprised that you speak Thai.",
         },
         {
           id: "thank-you-so-much",
@@ -78,6 +80,7 @@ export const firstDays: MapTopic = {
           verbs: ["eat"],
           warnings: [],
           replies: ["What would you like?", "Have a seat."],
+          cue: "A seller asks, “Eat here or take away?”",
         },
         {
           id: "not-spicy",
@@ -128,6 +131,7 @@ export const firstDays: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Sure, got it.", "How sweet, in percent?"],
+          cue: "You order an iced coffee or tea.",
           localUse: "Many stalls count sugar in percent. Fifty percent is half sweet.",
         },
       ],
@@ -213,6 +217,7 @@ export const firstDays: MapTopic = {
           verbs: ["go"],
           warnings: [],
           replies: ["Which lane is it?", "OK, get in."],
+          cue: "You show the driver a map or an address.",
         },
         {
           id: "stop-here",
@@ -241,6 +246,7 @@ export const firstDays: MapTopic = {
           verbs: ["go"],
           warnings: ["word-for-word", "register"],
           replies: ["Just out for a walk.", "I'm going to the market."],
+          cue: "You say hello to a neighbour who walks past.",
           localUse:
             "A greeting for people you know, and you will hear it daily. From a stranger it can sound nosy. A vague answer is normal.",
         },
@@ -253,6 +259,7 @@ export const firstDays: MapTopic = {
           verbs: ["go"],
           warnings: [],
           replies: ["It's hot, take some water!", "Have you eaten yet?"],
+          cue: "A neighbour asks, “Where are you off to?”",
         },
         {
           id: "really-really-delicious",

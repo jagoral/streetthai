@@ -33,7 +33,17 @@
         ]
       }
     ],
-    "bestKnown": "one-more-round"
+    "bestKnown": "one-more-round",
+    "cues": {
+      "first-time": "You meet the trainer before a Muay Thai class.",
+      "borrow-gloves": "The trainer asks where your gloves are.",
+      "show-me-again": "The trainer shows a move too fast.",
+      "like-this": "You copy the trainer's move.",
+      "go-lighter": "The trainer hits too hard while you practise.",
+      "one-more-round": "A training round ends, and you want to go on.",
+      "get-some-water": "You get thirsty during training.",
+      "short-rest": "You get tired during training."
+    }
   },
   "phrases": [
     {

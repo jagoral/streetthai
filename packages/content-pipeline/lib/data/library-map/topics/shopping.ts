@@ -37,6 +37,7 @@ export const shopping: MapTopic = {
           verbs: ["look", "ask-for"],
           warnings: [],
           replies: ["This one?", "Of course."],
+          cue: "You point at something behind the counter.",
         },
         {
           id: "see-that-one",
@@ -49,6 +50,7 @@ export const shopping: MapTopic = {
           verbs: ["look", "ask-for"],
           warnings: [],
           replies: ["This one?", "Here you are."],
+          cue: "A seller has many things on the table.",
         },
         {
           id: "bit-expensive",
@@ -60,6 +62,7 @@ export const shopping: MapTopic = {
           verbs: [],
           warnings: ["register"],
           replies: ["How much would you pay?", "It's good quality."],
+          cue: "A seller at a market tells you the price.",
           localUse: "For markets. Food stalls, malls and shops with price tags do not bargain.",
         },
         {
@@ -73,6 +76,7 @@ export const shopping: MapTopic = {
           verbs: ["can"],
           warnings: ["register"],
           replies: ["I can take off twenty baht.", "That's the best price."],
+          cue: "A price at a market is too high for you.",
           localUse: "For markets. Ask once or twice, with a smile, then decide.",
         },
         {
@@ -115,6 +119,7 @@ export const shopping: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Just a moment.", "Do you want a spoon?"],
+          cue: "You buy a ready meal, and staff ask, “Shall I heat it up?”",
           localUse: 'The cashier asks first: "Shall I heat it up?"',
         },
         {
@@ -153,6 +158,7 @@ export const shopping: MapTopic = {
           verbs: ["pay"],
           warnings: [],
           replies: ["Can I see the payment slip?", "Right, thank you."],
+          cue: "Staff ask you to pay a second time.",
         },
         {
           id: "receipt-please",
@@ -193,6 +199,7 @@ export const shopping: MapTopic = {
           verbs: ["have"],
           warnings: [],
           replies: ["Yes, I have change.", "Do you have a hundred?"],
+          cue: "At a small stall, you have only a big banknote.",
         },
         {
           id: "write-it-down",
@@ -205,6 +212,7 @@ export const shopping: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Of course.", "Here you are."],
+          cue: "You don't understand a price that a seller tells you.",
         },
         {
           id: "pay-by-card",
@@ -253,6 +261,7 @@ export const shopping: MapTopic = {
           verbs: ["pay"],
           warnings: [],
           replies: ["QR scan or cash?", "Sure, just a moment."],
+          cue: "Staff ask if you and your friends want separate bills.",
         },
       ],
     },

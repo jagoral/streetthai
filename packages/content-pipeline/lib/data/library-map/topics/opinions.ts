@@ -26,6 +26,7 @@ export const opinions: MapTopic = {
           verbs: [],
           warnings: ["word-for-word"],
           replies: ["I like it.", "It's a bit too long."],
+          cue: "You and a friend have just seen a film.",
         },
         {
           id: "why",
@@ -38,6 +39,7 @@ export const opinions: MapTopic = {
           verbs: [],
           warnings: ["register"],
           replies: ["Because it's fun.", "No reason."],
+          cue: "A friend asks you to try a new sport.",
           localUse: "A bare why can sound like a challenge, so people soften it.",
         },
         {
@@ -50,6 +52,7 @@ export const opinions: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Oh, I see.", "I want to try it."],
+          cue: "A friend asks why you like a game or a sport.",
           swapIn: "any short reason",
         },
         {
@@ -73,6 +76,7 @@ export const opinions: MapTopic = {
           verbs: [],
           warnings: ["register"],
           replies: ["Why not?", "I liked it."],
+          cue: "A friend says that a film is good.",
           localUse: "With an older person, 'I'm not sure' is softer.",
         },
         {
@@ -85,6 +89,7 @@ export const opinions: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["OK, let me know.", "Do come!"],
+          cue: "A friend invites you, and you have not decided yet.",
         },
         {
           id: "not-sure",
@@ -96,6 +101,7 @@ export const opinions: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["No problem.", "Let's ask Lek."],
+          cue: "A friend asks you what time a shop closes.",
         },
       ],
     },
@@ -114,6 +120,7 @@ export const opinions: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["I think so too.", "I want to go and see it."],
+          cue: "A friend asks what you think of a film.",
         },
         {
           id: "not-very-good",
@@ -125,6 +132,7 @@ export const opinions: MapTopic = {
           verbs: [],
           warnings: ["register"],
           replies: ["Why?", "I liked it."],
+          cue: "You and a friend talk about a film that you both saw.",
           localUse: "People prefer 'not very good' to 'bad', because it is kinder.",
         },
         {
@@ -137,6 +145,7 @@ export const opinions: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["It's difficult for me.", "You're good at it."],
+          cue: "A friend asks if a game is hard for you.",
         },
         {
           id: "its-difficult",
@@ -148,6 +157,7 @@ export const opinions: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["You can do it!", "A little."],
+          cue: "A friend sees you try to read Thai.",
         },
         {
           id: "not-the-same",
@@ -160,6 +170,7 @@ export const opinions: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["How is it different?", "That's right."],
+          cue: "You and a friend compare two Thai words.",
         },
         {
           id: "which-do-you-like",
@@ -171,6 +182,7 @@ export const opinions: MapTopic = {
           verbs: ["like"],
           warnings: [],
           replies: ["This one.", "I like them both."],
+          cue: "A friend can't choose between two bags.",
         },
       ],
     },
@@ -201,6 +213,7 @@ export const opinions: MapTopic = {
           verbs: [],
           warnings: ["register"],
           replies: ["I understand.", "No. Could you say it again?"],
+          cue: "You have just said something in Thai to a friend.",
           localUse: "To an older person it can sound like a teacher checking a pupil.",
         },
         {
@@ -214,6 +227,7 @@ export const opinions: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Very good!", "Good!"],
+          cue: "A friend explains a Thai word to you.",
         },
         {
           id: "i-remember",
@@ -225,6 +239,7 @@ export const opinions: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Very good!", "What is it?"],
+          cue: "A friend asks if you still know a Thai word.",
         },
         {
           id: "ive-forgotten",
@@ -235,6 +250,7 @@ export const opinions: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Never mind.", "I'll tell you again."],
+          cue: "A friend asks about a Thai word you learned.",
         },
       ],
     },
@@ -253,6 +269,7 @@ export const opinions: MapTopic = {
           verbs: ["do", "can"],
           warnings: [],
           replies: ["Yes, I can.", "No, I can't."],
+          cue: "A friend is doing a difficult puzzle.",
           swapIn: "another verb in the first place, such as read or write",
         },
         {
@@ -276,6 +293,7 @@ export const opinions: MapTopic = {
           verbs: ["do", "can"],
           warnings: [],
           replies: ["Never mind.", "I'll help you."],
+          cue: "A friend asks if you can do a puzzle.",
         },
         {
           id: "just-joking",

@@ -53,7 +53,18 @@
         ]
       }
     ],
-    "bestKnown": "have-a-room"
+    "bestKnown": "have-a-room",
+    "cues": {
+      "two-nights": "The receptionist asks, “How many nights?”",
+      "a-cheaper-one": "You hear the price of a room, and it is too high.",
+      "very-noisy": "You tell the receptionist why you can't sleep.",
+      "nice-and-quiet-here": "You arrive at your hotel in the evening and talk to staff.",
+      "open-the-window": "Staff show you your room, and it is hot.",
+      "cant-sleep": "It is late at night, and you go to the receptionist.",
+      "slept-well": "You meet a friend in the morning.",
+      "leaving-tomorrow": "Hotel staff ask how long you're staying.",
+      "leave-bag-here": "You check out of your hotel, but your bus leaves later."
+    }
   },
   "phrases": [
     {

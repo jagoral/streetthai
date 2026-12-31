@@ -60,6 +60,7 @@ export const streetFood: MapTopic = {
           verbs: ["want"],
           warnings: [],
           replies: ["It's a bit spicy, OK?", "Good choice!"],
+          cue: "You point at a dish that you don't know.",
         },
         {
           id: "one-pad-thai",
@@ -181,6 +182,7 @@ export const streetFood: MapTopic = {
           verbs: ["eat", "can"],
           warnings: ["word-for-word"],
           replies: ["Are you sure?", "Thai spicy?"],
+          cue: "The cook asks, “Is spicy food OK for you?”",
         },
         {
           id: "fried-egg",
@@ -278,6 +280,7 @@ export const streetFood: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Just a moment.", "Anything to drink?"],
+          cue: "The seller asks if you want anything else.",
         },
       ],
     },
@@ -330,6 +333,7 @@ export const streetFood: MapTopic = {
           verbs: ["ask-for"],
           warnings: ["word-for-word"],
           replies: ["The same again?", "Sure, one moment."],
+          cue: "You finish your drink and are still thirsty.",
         },
         {
           id: "same-again",
@@ -341,6 +345,7 @@ export const streetFood: MapTopic = {
           verbs: ["take"],
           warnings: ["word-for-word"],
           replies: ["Less sweet, right?", "Sure, one moment."],
+          cue: "You finish a drink, and the seller asks what you want next.",
           localUse: "On a first visit, point at your glass or plate.",
         },
       ],

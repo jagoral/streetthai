@@ -32,7 +32,11 @@
         ]
       }
     ],
-    "bestKnown": "its-raining"
+    "bestKnown": "its-raining",
+    "cues": {
+      "going-to-rain": "The sky turns dark, and you warn a friend.",
+      "have-an-umbrella": "It's raining, and you want to go out with a friend."
+    }
   },
   "phrases": [
     {

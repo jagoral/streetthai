@@ -67,8 +67,8 @@ export interface StepsInCard {
 /**
  * The large line of a Phrase Card and the way to the others. The learner's own line has its place at the top,
  * as the title or, while a reply is large, as a row that leads back to it. What they may say back stands at the bottom, always in
- * the same order. A tap on a row makes its line large and plays it, and the row stays where it is. In a
- * reaction, which has no replies, its Cue stands there. A few phrases have a note under the replies.
+ * the same order. A tap on a row makes its line large and plays it, and the row stays where it is. The Cue
+ * stands under the title, before the words it is for. A few phrases have a note under the replies.
  */
 export function CardBody({
   card,
@@ -102,7 +102,7 @@ export function CardBody({
   const hasAnswer = large !== undefined && answer !== undefined;
   const fit = useCardFit(body, line, under, hasAnswer ? answerSlack : 0);
   const leave = useLineChange(body, reply);
-  const warning = warningOf(card);
+  const when = warningOf(card) ?? card.cue;
   const isInSteps = steps !== undefined && large === undefined;
 
   useLayoutEffect(() => {
@@ -191,12 +191,15 @@ export function CardBody({
             </h1>
             {large === undefined && aside}
           </div>
-          {large === undefined && also}
-          {large === undefined && warning !== undefined && (
-            <p className={cn("mt-1", lineRowClassName, "active:bg-transparent")}>
-              <LineRowParts label="When" sentence={warning} />
+          {large === undefined && when !== undefined && (
+            <p
+              data-slot="card-when"
+              className={cn(lineRowClassName, "min-h-0 pt-1.5 pb-0 active:bg-transparent")}
+            >
+              <LineRowParts label="When" sentence={when} />
             </p>
           )}
+          {large === undefined && also}
           <div
             data-slot="card-strokes"
             className={cn(
@@ -242,13 +245,6 @@ export function CardBody({
         hasAnswer={answer !== undefined}
         isAfterFoot={isInSteps && fit.isTall}
       />
-      {card.cue !== undefined && (
-        <div className={cn(lineRowsClassName, afterFootClassName)}>
-          <p className={cn(lineRowInGridClassName, "active:bg-transparent")}>
-            <LineRowParts label="When" sentence={card.cue} />
-          </p>
-        </div>
-      )}
       {foot !== undefined && (
         <div
           data-slot="card-foot"

@@ -27,6 +27,7 @@ export const home: MapTopic = {
           verbs: ["can"],
           warnings: [],
           replies: ["I'll leave it there for you.", "Can I leave it on the table?"],
+          cue: "A delivery rider asks where to leave it.",
           localUse: "Works for food riders and for parcel couriers.",
         },
         {
@@ -39,6 +40,7 @@ export const home: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Sure, no problem.", "Will it be long?"],
+          cue: "A delivery rider comes too early.",
         },
         {
           id: "coming-down",
@@ -54,6 +56,7 @@ export const home: MapTopic = {
             "I'm waiting in front of the building.",
             "Can I leave it with the security guard?",
           ],
+          cue: "A delivery rider is downstairs.",
         },
         {
           id: "send-me-a-message",
@@ -66,6 +69,7 @@ export const home: MapTopic = {
           verbs: [],
           warnings: ["word-for-word"],
           replies: ["OK, I'll text you.", "Sure, one moment."],
+          cue: "A delivery rider calls and speaks too fast for you.",
         },
         {
           id: "parcel-arrived",
@@ -175,6 +179,7 @@ export const home: MapTopic = {
           verbs: ["be-at"],
           warnings: ["word-for-word"],
           replies: ["I'll be up in a minute.", "Will you be in this afternoon?"],
+          cue: "Building staff ask which room you are in.",
           swapIn: "your room number, from the Numbers Word Set",
         },
         {
@@ -187,6 +192,7 @@ export const home: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Is 10 a.m. okay?", "Any time after noon is fine."],
+          cue: "A technician agrees to come to your room tomorrow.",
           localUse: "You ask the technician when they can come.",
         },
         {
@@ -228,6 +234,7 @@ export const home: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Eight baht a unit.", "The bill hasn't come yet."],
+          cue: "You pay your landlord the rent.",
         },
         {
           id: "stay-another-month",
@@ -240,6 +247,7 @@ export const home: MapTopic = {
           verbs: ["be-at", "can"],
           warnings: ["word-for-word"],
           replies: ["Yes, no problem.", "How much longer?"],
+          cue: "Your one-month rental ends soon.",
         },
         {
           id: "rent-transferred",
@@ -251,6 +259,7 @@ export const home: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["The money's in, thank you.", "Send me the slip too, please."],
+          cue: "You have just paid your landlord by app.",
           localUse: "For the rent, or any payment you have just made by bank app.",
         },
         {

@@ -152,7 +152,7 @@ const phraseSchema = z
     ...spoken,
     /** How many Reply Variants the card has. */
     replies: z.number().int().min(0).max(mostReplies),
-    /** When to say a reaction. A phrase with a Cue has no Reply Variants. */
+    /** The Cue of a reaction. That of a phrase with replies stands in its Topic, outside the approved text. */
     cue: english.optional(),
     /** The phrase of the map that takes this one's place. A cut phrase stays until that one is published. */
     replacedBy: id.optional(),

@@ -29,7 +29,14 @@
         "phrases": ["happy-new-year", "good-luck", "happy-songkran", "dont-splash-me"]
       }
     ],
-    "bestKnown": "happy-birthday"
+    "bestKnown": "happy-birthday",
+    "cues": {
+      "hope-you-like-it": "You give a friend a present.",
+      "my-treat": "You and your friends get the bill.",
+      "photo-together": "You are at a party with your friends.",
+      "happy-songkran": "It is the Thai New Year in April.",
+      "dont-splash-me": "It is the Thai New Year, and people in the street throw water."
+    }
   },
   "phrases": [
     {

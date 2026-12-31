@@ -35,6 +35,7 @@ export const coloursClothes: MapTopic = {
           verbs: ["like"],
           warnings: [],
           replies: ["How about blue?", "I like it!"],
+          cue: "A friend asks what you think of a shirt.",
           localUse: 'For a friend\'s ears. To a seller, ask "Do you have other colours?"',
         },
         {
@@ -48,6 +49,7 @@ export const coloursClothes: MapTopic = {
           verbs: ["like"],
           warnings: ["word-for-word"],
           replies: ["This one?", "It's pretty!"],
+          cue: "A friend asks which one you like.",
           swapIn: "any colour, from the Colours Word Set",
         },
         {

@@ -35,7 +35,13 @@
         ]
       }
     ],
-    "bestKnown": "price-per-kilo"
+    "bestKnown": "price-per-kilo",
+    "cues": {
+      "want-to-try-some": "You are eating something, and a friend is with you.",
+      "never-eaten-durian": "A seller offers you some durian.",
+      "like-mango-best": "A seller asks what fruit you like.",
+      "ripe-for-today": "A seller is choosing fruit for you, and you want it ripe."
+    }
   },
   "phrases": [
     {

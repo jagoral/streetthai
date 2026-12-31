@@ -52,7 +52,18 @@
         ]
       }
     ],
-    "bestKnown": "leave-at-lobby"
+    "bestKnown": "leave-at-lobby",
+    "cues": {
+      "leave-at-lobby": "A delivery rider asks where to leave it.",
+      "wait-a-moment": "A delivery rider comes too early.",
+      "coming-down": "A delivery rider is downstairs.",
+      "send-me-a-message": "A delivery rider calls and speaks too fast for you.",
+      "room-512": "Building staff ask which room you are in.",
+      "time-tomorrow": "A technician agrees to come to your room tomorrow.",
+      "electricity-bill": "You pay your landlord the rent.",
+      "stay-another-month": "Your one-month rental ends soon.",
+      "rent-transferred": "You have just paid your landlord by app."
+    }
   },
   "phrases": [
     {

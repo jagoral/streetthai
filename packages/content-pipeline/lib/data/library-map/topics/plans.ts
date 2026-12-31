@@ -25,6 +25,7 @@ export const plans: MapTopic = {
           verbs: ["do"],
           warnings: [],
           replies: ["Nothing much.", "I'm working."],
+          cue: "You start a chat with a friend.",
         },
         {
           id: "free-tonight",
@@ -35,6 +36,7 @@ export const plans: MapTopic = {
           verbs: [],
           warnings: ["word-for-word"],
           replies: ["I'm free.", "Not tonight. How about tomorrow?"],
+          cue: "You want to invite a friend out.",
           localUse:
             "Fine with friends. To someone you have just met it can sound like asking for a date.",
         },
@@ -70,6 +72,7 @@ export const plans: MapTopic = {
           verbs: [],
           warnings: ["word-for-word"],
           replies: ["Whenever you like."],
+          cue: "You and a friend are choosing a time to meet.",
         },
         {
           id: "see-you-at-seven",
@@ -94,6 +97,7 @@ export const plans: MapTopic = {
           verbs: ["go", "can"],
           warnings: ["word-for-word"],
           replies: ["What a pity!", "That's OK, next time."],
+          cue: "A friend invites you out today.",
         },
       ],
     },
@@ -131,6 +135,7 @@ export const plans: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["What time?", "Tonight is full. Is tomorrow OK?"],
+          cue: "You book a table, and staff ask, “For what day?”",
           swapIn: "Another day, such as tomorrow.",
         },
         {
@@ -143,6 +148,7 @@ export const plans: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Inside or outside?", "OK, see you tonight."],
+          cue: "You book a table, and staff ask, “How many people?”",
           swapIn: "Another number.",
         },
       ],
@@ -161,6 +167,7 @@ export const plans: MapTopic = {
           verbs: ["go"],
           warnings: [],
           replies: ["OK, see you soon.", "How many more minutes?"],
+          cue: "You have left, and a friend is waiting for you.",
         },
         {
           id: "where-are-you-now",
@@ -266,6 +273,7 @@ export const plans: MapTopic = {
           verbs: ["ask-for"],
           warnings: ["register"],
           replies: ["Sure, scan this.", "What's your phone number?"],
+          cue: "You plan a trip with a new friend.",
           localUse:
             "LINE is the chat app almost everyone uses here. Give a reason, such as the trip. Without one it can sound like asking for a date.",
         },

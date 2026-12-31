@@ -100,6 +100,7 @@ export const health: MapTopic = {
           verbs: ["have"],
           warnings: [],
           replies: ["Yes, take this one.", "You should see a doctor."],
+          cue: "You show a pharmacist a rash.",
         },
         {
           id: "how-many-times-a-day",
@@ -110,6 +111,7 @@ export const health: MapTopic = {
           verbs: [],
           warnings: ["word-for-word"],
           replies: ["Three times, after food.", "Once, before bed."],
+          cue: "A pharmacist gives you medicine.",
         },
         {
           id: "get-well-soon",
@@ -177,6 +179,7 @@ export const health: MapTopic = {
           verbs: [],
           warnings: ["register"],
           replies: ["What happened?"],
+          cue: "A stranger follows you, and you tell people nearby.",
           localUse:
             "Said loudly to the people around, not to the stranger. For somebody who keeps following or bothering you, not for a pushy seller.",
         },

@@ -46,6 +46,7 @@ export const fruit: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Yes, please!", "No, thank you, I'm full."],
+          cue: "You are eating something, and a friend is with you.",
         },
         {
           id: "never-eaten-durian",
@@ -56,6 +57,7 @@ export const fruit: MapTopic = {
           verbs: ["eat"],
           warnings: ["word-for-word"],
           replies: ["Try it!", "It smells strong, but it's delicious."],
+          cue: "A seller offers you some durian.",
           swapIn: "any food",
         },
         {
@@ -67,6 +69,7 @@ export const fruit: MapTopic = {
           verbs: ["like"],
           warnings: [],
           replies: ["Me too.", "They're in season now."],
+          cue: "A seller asks what fruit you like.",
           swapIn: "any fruit, from the Fruit Word Set",
         },
       ],
@@ -118,6 +121,7 @@ export const fruit: MapTopic = {
           verbs: ["eat"],
           warnings: [],
           replies: ["Take these ones, then.", "These are better tomorrow."],
+          cue: "A seller is choosing fruit for you, and you want it ripe.",
         },
         {
           id: "cut-it-for-me",

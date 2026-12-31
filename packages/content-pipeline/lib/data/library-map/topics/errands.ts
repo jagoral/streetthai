@@ -38,6 +38,7 @@ export const errands: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Three hundred baht.", "This package is good."],
+          cue: "Staff in a phone shop ask how long you need a SIM card.",
           swapIn: "another length of time",
         },
         {
@@ -62,6 +63,7 @@ export const errands: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Let me have a look.", "Try turning it off and on."],
+          cue: "You bring something back to the shop, such as a SIM card.",
         },
         {
           id: "set-it-up",
@@ -74,6 +76,7 @@ export const errands: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Sure, one moment.", "It's ready."],
+          cue: "You buy a SIM card and give staff your phone.",
         },
       ],
     },
@@ -173,6 +176,7 @@ export const errands: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["This much?", "OK."],
+          cue: "The hairdresser asks, “How short do you want it?”",
         },
         {
           id: "like-this-photo",
@@ -185,6 +189,7 @@ export const errands: MapTopic = {
           verbs: ["take"],
           warnings: [],
           replies: ["Sure, I can do that.", "It will look good on you."],
+          cue: "You show the hairdresser a photo of a haircut.",
         },
         {
           id: "a-bit-shorter",
@@ -196,6 +201,7 @@ export const errands: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Is this enough?", "Here too?"],
+          cue: "The hairdresser shows you your hair in the mirror.",
         },
         {
           id: "not-too-short",
@@ -207,6 +213,7 @@ export const errands: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Don't worry.", "About this long?"],
+          cue: "The hairdresser is ready to cut your hair.",
         },
       ],
     },

@@ -27,6 +27,7 @@ export const aboutMe: MapTopic = {
           verbs: ["be-at"],
           warnings: ["word-for-word"],
           replies: ["Two years already.", "I've only just come."],
+          cue: "A neighbour says that they are not from here.",
         },
         {
           id: "here-a-week",
@@ -37,6 +38,7 @@ export const aboutMe: MapTopic = {
           verbs: ["be-at"],
           warnings: ["word-for-word"],
           replies: ["Do you like it here?", "Your Thai is good already!"],
+          cue: "Somebody asks when you arrived.",
           swapIn: "your own time",
         },
         {
@@ -49,6 +51,7 @@ export const aboutMe: MapTopic = {
           verbs: ["be-at"],
           warnings: ["word-for-word"],
           replies: ["Two more weeks.", "I don't know yet."],
+          cue: "A traveller tells you about their trip.",
         },
         {
           id: "staying-another-month",
@@ -60,6 +63,7 @@ export const aboutMe: MapTopic = {
           verbs: ["be-at"],
           warnings: ["word-for-word"],
           replies: ["So short!", "Where will you go next?"],
+          cue: "Somebody asks, “How long are you staying?”",
           swapIn: "your own time",
         },
         {
@@ -83,6 +87,7 @@ export const aboutMe: MapTopic = {
           verbs: ["be-at"],
           warnings: [],
           replies: ["Which lane?", "Me too!"],
+          cue: "Somebody asks where you live.",
         },
         {
           id: "came-for-the-food",
@@ -94,6 +99,7 @@ export const aboutMe: MapTopic = {
           verbs: ["come", "like"],
           warnings: [],
           replies: ["What do you like most?", "Is there Thai food in your country?"],
+          cue: "Somebody asks why you came to Thailand.",
           swapIn: "your own reason",
         },
       ],
@@ -123,6 +129,7 @@ export const aboutMe: MapTopic = {
           verbs: ["come"],
           warnings: [],
           replies: ["You're brave!", "Is it fun on your own?"],
+          cue: "Somebody asks, “Who did you come to Thailand with?”",
           localUse: "To a stranger at night you can say that a friend is waiting for you.",
           swapIn: "use this line or the next one, whichever is true",
         },
@@ -135,6 +142,7 @@ export const aboutMe: MapTopic = {
           verbs: ["come"],
           warnings: ["register"],
           replies: ["Where are they now?", "Are you married?"],
+          cue: "Somebody asks, “Who did you come to Thailand with?”",
           localUse:
             "This word fits any couple, married or not. Husband and wife are in the Family Word Set.",
           swapIn: "husband, wife, friend or family",
@@ -194,6 +202,7 @@ export const aboutMe: MapTopic = {
           verbs: [],
           warnings: ["word-for-word"],
           replies: ["You are, really!", "Keep practising!"],
+          cue: "Somebody says that your Thai is good.",
         },
         {
           id: "difficult-but-fun",
@@ -205,6 +214,7 @@ export const aboutMe: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["You can already say a lot!", "What is the most difficult part?"],
+          cue: "Somebody asks, “Is Thai difficult to learn?”",
         },
         {
           id: "said-that-right",
@@ -245,6 +255,7 @@ export const aboutMe: MapTopic = {
           verbs: ["eat"],
           warnings: [],
           replies: ["What about egg?", "Do you eat fish?"],
+          cue: "You are about to order food.",
         },
         {
           id: "dont-eat-pork",
@@ -279,6 +290,7 @@ export const aboutMe: MapTopic = {
           verbs: ["eat"],
           warnings: ["word-for-word"],
           replies: ["Do you eat eggs?", "There is a vegetarian place near here."],
+          cue: "A friend chooses a place to eat.",
         },
         {
           id: "eat-jee",

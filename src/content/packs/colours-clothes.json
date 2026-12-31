@@ -37,6 +37,10 @@
     "bestKnown": "have-a-bigger-one",
     "fullerVersions": {
       "try-this-shirt": "try-it-on"
+    },
+    "cues": {
+      "dont-like-this-colour": "A friend asks what you think of a shirt.",
+      "like-the-blue-one": "A friend asks which one you like."
     }
   },
   "phrases": [

@@ -59,6 +59,7 @@ export const hotel: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Can I see your passport?", "From today?"],
+          cue: "The receptionist asks, “How many nights?”",
           swapIn: "another number",
         },
         {
@@ -83,6 +84,7 @@ export const hotel: MapTopic = {
           verbs: ["have"],
           warnings: [],
           replies: ["Yes, but only with a fan.", "Sorry, this is the cheapest."],
+          cue: "You hear the price of a room, and it is too high.",
         },
         {
           id: "breakfast-included",
@@ -133,6 +135,7 @@ export const hotel: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["I'm sorry about that.", "Would you like to change rooms?"],
+          cue: "You tell the receptionist why you can't sleep.",
         },
         {
           id: "change-rooms",
@@ -162,6 +165,7 @@ export const hotel: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Yes, there aren't many guests today.", "I hope you sleep well."],
+          cue: "You arrive at your hotel in the evening and talk to staff.",
         },
         {
           id: "open-the-window",
@@ -174,6 +178,7 @@ export const hotel: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Sure, one moment.", "This window doesn't open."],
+          cue: "Staff show you your room, and it is hot.",
         },
         {
           id: "turn-on-the-fan",
@@ -222,6 +227,7 @@ export const hotel: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["What's the matter?", "Is it too hot?"],
+          cue: "It is late at night, and you go to the receptionist.",
         },
         {
           id: "slept-well",
@@ -233,6 +239,7 @@ export const hotel: MapTopic = {
           verbs: [],
           warnings: ["word-for-word"],
           replies: ["Yes, really well.", "Not really."],
+          cue: "You meet a friend in the morning.",
           localUse: "Asked to people you know well or stay with, not to a shopkeeper.",
         },
       ],
@@ -263,6 +270,7 @@ export const hotel: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["What time are you leaving?", "Where are you going next?"],
+          cue: "Hotel staff ask how long you're staying.",
           swapIn: "another day",
         },
         {
@@ -288,6 +296,7 @@ export const hotel: MapTopic = {
           verbs: ["can"],
           warnings: [],
           replies: ["Of course. Until what time?", "Yes, here is your luggage ticket."],
+          cue: "You check out of your hotel, but your bus leaves later.",
         },
         {
           id: "call-a-taxi",

@@ -48,7 +48,14 @@
         ]
       }
     ],
-    "bestKnown": "getting-off-here"
+    "bestKnown": "getting-off-here",
+    "cues": {
+      "how-many-stops": "You show staff on your phone where you want to go.",
+      "when-next-one": "A bus or boat has just left.",
+      "getting-off-here": "You see your stop from the bus.",
+      "tell-me-when-there": "You show the driver your stop on your phone.",
+      "what-time-leave": "You ask staff about the bus or train you want to take."
+    }
   },
   "phrases": [
     {

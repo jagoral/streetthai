@@ -51,6 +51,13 @@
     "fullerVersions": {
       "order-holy-basil": "holy-basil-and-egg",
       "didnt-order-this": "not-my-order"
+    },
+    "cues": {
+      "want-to-try-this": "You point at a dish that you don't know.",
+      "can-eat-spicy": "The cook asks, “Is spicy food OK for you?”",
+      "thats-all": "The seller asks if you want anything else.",
+      "one-more-please": "You finish your drink and are still thirsty.",
+      "same-again": "You finish a drink, and the seller asks what you want next."
     }
   },
   "phrases": [

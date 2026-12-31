@@ -52,6 +52,12 @@
     "fullerVersions": {
       "photo-of-us": "photo-please",
       "whats-this-in-thai": "whats-this"
+    },
+    "cues": {
+      "photo-of-us": "You ask a stranger near a nice view.",
+      "softer-please": "The massage is too strong for you.",
+      "harder-please": "The massage is too gentle for you.",
+      "please-stop": "You need a break from the massage."
     }
   },
   "phrases": [

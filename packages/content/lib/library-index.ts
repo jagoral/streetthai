@@ -56,7 +56,7 @@ const indexedPackSchema = z.strictObject({
   spotCheck: z.nullable(spotCheckSchema),
   isWhole: z.boolean(),
   topic: z.optional(
-    z.extend(z.omit(packTopicSchema, { goodToKnow: true }), {
+    z.extend(z.omit(packTopicSchema, { goodToKnow: true, cues: true }), {
       /** The strokes of the best-known phrase, so a list of Topics loads no pack. */
       strokes: z.record(z.enum(voices), z.array(strokeSchema)),
       /** Whether a line of the Topic is Preview Audio, which its screens say. */
@@ -161,11 +161,12 @@ export function indexOf(packs: readonly StudioPack[]): LibraryIndex {
   });
 }
 
-/** The notes load with the pack, because only the page of a phrase shows them. */
+/** The notes and the Cues beside replies load with the pack, because only the page of a phrase shows them. */
 function withoutNotes({
   goodToKnow: _goodToKnow,
+  cues: _cues,
   ...topic
-}: PackTopic): Omit<PackTopic, "goodToKnow"> {
+}: PackTopic): Omit<PackTopic, "goodToKnow" | "cues"> {
   return topic;
 }
 

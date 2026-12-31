@@ -12,6 +12,7 @@ import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import { PhraseCardPage } from "./phrase-card-page.tsx";
 import { cardWithClip, fixtureClipUrl, seedPhrases, worstCaseCard } from "./phrase-content.ts";
+import { phraseCard } from "./ball-ride-harness.tsx";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
 import {
   boxOf,
@@ -121,6 +122,22 @@ test("the call for help says under its title that it is only for real danger", a
   if (strokes === null) throw new Error("the card has no phrase");
   expect(boxOf(warning.element()).top).toBeGreaterThanOrEqual(boxOf(title).bottom);
   expect(boxOf(warning.element()).bottom).toBeLessThanOrEqual(boxOf(strokes).top);
+});
+
+test("the moment of a phrase stands between its title and its words, and makes room for a large reply", async () => {
+  const card = phraseCard("pay-together");
+  const cue = "The driver asks where to turn.";
+  mountCard({ ...card, cue }, new FakeAudioPlayer());
+  const moment = page.getByText(cue);
+  await expect.element(moment).toBeVisible();
+  const title = page.getByRole("heading", { level: 1 });
+  const strokes = document.querySelector('[data-slot="card-strokes"]');
+  if (strokes === null) throw new Error("the card has no strokes");
+  expect(boxOf(moment.element()).top).toBeGreaterThanOrEqual(boxOf(title.element()).bottom);
+  expect(boxOf(moment.element()).bottom).toBeLessThanOrEqual(boxOf(strokes).top);
+
+  await page.getByRole("button", { name: /^They may say/ }).click();
+  await expect.element(moment).not.toBeInTheDocument();
 });
 
 test("at 200% text the card grows past the screen instead of clipping", async () => {

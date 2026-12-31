@@ -132,6 +132,7 @@ export const reactions: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Never mind.", "It's a small thing."],
+          cue: "You spill a friend's drink and have already said sorry.",
         },
         {
           id: "really",
@@ -167,6 +168,7 @@ export const reactions: MapTopic = {
           verbs: [],
           warnings: ["word-for-word", "register"],
           replies: ["Let's get noodles, then.", "Are you sure?"],
+          cue: "A friend asks, “What do you want to eat?”",
           localUse: "Said flatly, it can sound as if you do not care, so say it with a smile.",
         },
       ],

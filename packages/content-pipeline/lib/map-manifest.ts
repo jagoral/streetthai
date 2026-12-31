@@ -15,6 +15,7 @@ import type {
 } from "./data/library-map/types.ts";
 import { verdicts } from "./data/library-map/verdicts.ts";
 import { wordSets } from "./data/library-map/word-sets.ts";
+import { cuesOf } from "./cues.ts";
 import { confirmedNotes } from "./culture-notes.ts";
 import { fullerVersionsOf } from "./fuller-versions.ts";
 import { goodToKnowOf } from "./good-to-know.ts";
@@ -141,6 +142,7 @@ function phraseTopic(topic: MapTopic, replacedIn: ReplacedIn): Topic {
       bestKnown: topic.bestKnown,
       ...fullerVersionsOf(topic),
       ...goodToKnowOf(topic),
+      ...cuesOf(topic),
     },
     nativeReads: "sample",
     isTestOnly: false,
@@ -178,7 +180,7 @@ function phraseItem(phrase: MapPhrase, scene: MapScene, { title }: MapTopic): Ma
     intent,
     sentence,
     replies: replies.length,
-    ...(cue === undefined ? {} : { cue }),
+    ...(cue === undefined || replies.length > 0 ? {} : { cue }),
     notes: [
       `The line means: ${meaning}`,
       `Said to: ${who}. Address: ${address}`,

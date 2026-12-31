@@ -52,7 +52,27 @@
         "phrases": ["can-you-do-it", "let-me-think", "i-cant", "just-joking"]
       }
     ],
-    "bestKnown": "maybe"
+    "bestKnown": "maybe",
+    "cues": {
+      "what-do-you-think": "You and a friend have just seen a film.",
+      "why": "A friend asks you to try a new sport.",
+      "because-its-fun": "A friend asks why you like a game or a sport.",
+      "dont-think-so": "A friend says that a film is good.",
+      "maybe": "A friend invites you, and you have not decided yet.",
+      "not-sure": "A friend asks you what time a shop closes.",
+      "its-good": "A friend asks what you think of a film.",
+      "not-very-good": "You and a friend talk about a film that you both saw.",
+      "its-easy": "A friend asks if a game is hard for you.",
+      "its-difficult": "A friend sees you try to read Thai.",
+      "not-the-same": "You and a friend compare two Thai words.",
+      "which-do-you-like": "A friend can't choose between two bags.",
+      "do-you-understand": "You have just said something in Thai to a friend.",
+      "i-understand": "A friend explains a Thai word to you.",
+      "i-remember": "A friend asks if you still know a Thai word.",
+      "ive-forgotten": "A friend asks about a Thai word you learned.",
+      "can-you-do-it": "A friend is doing a difficult puzzle.",
+      "i-cant": "A friend asks if you can do a puzzle."
+    }
   },
   "phrases": [
     {

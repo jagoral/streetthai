@@ -27,6 +27,7 @@ export const visiting: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["I'm coming down.", "Come in, the door is open."],
+          cue: "You call or write to a friend from outside their home.",
         },
         {
           id: "is-anyone-home",
@@ -102,6 +103,7 @@ export const visiting: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["No need. Sit down.", "Thank you. Please take the plates to the table."],
+          cue: "A friend is making dinner for you.",
         },
         {
           id: "smells-so-good",
@@ -144,6 +146,7 @@ export const visiting: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Is this enough?", "Have some more!"],
+          cue: "A friend is putting food on your plate.",
         },
         {
           id: "some-more-please",
@@ -166,6 +169,7 @@ export const visiting: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Are you sure?", "You only ate a little!"],
+          cue: "A friend gives you too much food.",
         },
       ],
     },
@@ -237,6 +241,7 @@ export const visiting: MapTopic = {
           verbs: ["go"],
           warnings: [],
           replies: ["So soon?", "Come again!"],
+          cue: "You are visiting a friend, and it is getting late.",
         },
         {
           id: "thank-you-for-today",
@@ -272,6 +277,7 @@ export const visiting: MapTopic = {
           verbs: ["go"],
           warnings: [],
           replies: ["Thank you. You too!", "See you!"],
+          cue: "You and a friend say goodbye at night.",
         },
       ],
     },

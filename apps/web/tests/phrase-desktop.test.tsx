@@ -340,8 +340,9 @@ test.each([
   await page.viewport(width, height);
   const places = new Set<number>();
   for (const id of ["how-much", "card-minimum", "order-holy-basil"]) {
-    const { unmount } = mount(id, paid);
+    const { unmount } = mount(id, paid, { cue: longCue });
     await expect.element(heading(asTitle(phraseCard(id).meaning))).toBeVisible();
+    await expect.element(page.getByText(longCue)).toBeVisible();
     await expect.poll(() => document.querySelector('[data-slot="stage-row"]')).not.toBeNull();
     const stage = document.querySelector("[data-ride-scroller]");
     if (stage === null) throw new Error("no stage");
@@ -366,6 +367,8 @@ test("in a very low window the stage scrolls under a player that stays in sight"
     .poll(() => element.getBoundingClientRect().bottom)
     .toBeLessThanOrEqual(play(howMuch.meaning).element().getBoundingClientRect().top);
 });
+
+const longCue = "It is the Thai New Year, and people in the street throw water.";
 
 interface MountedPhrases extends MountedRoutes {
   audio: FakeAudioPlayer;

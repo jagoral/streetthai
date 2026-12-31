@@ -51,7 +51,16 @@
         ]
       }
     ],
-    "bestKnown": "lets-go-swimming"
+    "bestKnown": "lets-go-swimming",
+    "cues": {
+      "water-is-cold": "You and a friend put your feet in the sea.",
+      "shower-here": "You ask a seller after your swim.",
+      "sit-in-the-shade": "You rent chairs on the beach.",
+      "one-mat": "A seller on the beach rents out mats.",
+      "well-share-everything": "Staff ask who each dish is for.",
+      "how-many-islands": "A seller tells you about a boat trip.",
+      "when-boat-back": "You want to book a boat trip."
+    }
   },
   "phrases": [
     {

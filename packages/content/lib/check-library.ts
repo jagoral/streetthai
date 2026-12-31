@@ -38,6 +38,7 @@ export function checkLibrary(
     ...lostSteps(packs),
     ...fullerVersionProblems(packs),
     ...noteProblems(packs),
+    ...cueProblems(packs),
     ...(mode === "live" ? liveProblems(packs, waiting) : []),
   ];
   if (problems.length > 0) throw new LibraryError(problems);
@@ -109,6 +110,18 @@ function noteProblems(packs: readonly StudioPack[]): readonly string[] {
         : [`The Topic ${topicId} has a note for ${id}, which is no phrase of it.`]),
       ...(simple.has(id) ? [`The phrase ${id} has a note and a fuller version.`] : []),
     ]),
+  );
+}
+
+function cueProblems(packs: readonly StudioPack[]): readonly string[] {
+  return packs.flatMap(({ id: topicId, topic, phrases }) =>
+    Object.keys(topic?.cues ?? {}).flatMap((id) => {
+      const card = phrases.find((phrase) => phrase.id === id);
+      if (card === undefined) {
+        return [`The Topic ${topicId} has a Cue for ${id}, which is no phrase of it.`];
+      }
+      return card.cue === undefined ? [] : [`The phrase ${id} has two Cues.`];
+    }),
   );
 }
 

@@ -39,7 +39,11 @@
         ]
       }
     ],
-    "bestKnown": "so-cute"
+    "bestKnown": "so-cute",
+    "cues": {
+      "didnt-mean-to": "You spill a friend's drink and have already said sorry.",
+      "up-to-you": "A friend asks, “What do you want to eat?”"
+    }
   },
   "phrases": [
     {

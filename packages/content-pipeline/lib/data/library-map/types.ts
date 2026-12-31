@@ -22,7 +22,10 @@ export interface MapPhrase {
   readonly warnings: readonly ("word-for-word" | "register")[];
   /** At most two, and none for a reaction. */
   readonly replies: readonly string[];
-  /** Reactions only: the moment to say it. */
+  /**
+   * The moment to say it, for every reaction and for a phrase whose English leaves its moment open. Only a
+   * reaction gives it to the writer: beside replies it is no part of the text that somebody approves.
+   */
   readonly cue?: string;
   /** How locals use the line, for the tip. A native speaker confirms it first. */
   readonly localUse?: string;
