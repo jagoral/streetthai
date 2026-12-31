@@ -17,6 +17,7 @@ label{display:grid;gap:6px}
 .muted,.label{color:var(--st-color-muted-foreground)}
 .label{font-size:14px}
 .problem{color:var(--st-color-destructive)}
+.when{margin-top:4px}
 .notice{padding:12px 16px;border-radius:14px;background:var(--st-color-muted)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 
@@ -397,7 +398,7 @@ function lineNode(thai, words, herEnding, wordMeanings, voices, showVoice, isRep
 function cardNode(card) {
   return el("article", { class: "card", "data-id": card.id },
     questionsOf(card).length === 0 ? null : el("div", { class: "question" }, el("b", {}, t("notSure")), questionsOf(card).map((question) => el("p", {}, question[saved.lang]))),
-    el("div", {}, inEnglish("h2", { tabindex: "-1", "aria-describedby": "place" }, card.meaning), card.cue === null ? null : el("p", { class: "muted" }, t("saidWhen") + ": ", inEnglish("span", {}, card.cue))),
+    el("div", {}, inEnglish("h2", { tabindex: "-1", "aria-describedby": "place" }, card.meaning), card.saidWhen === null ? null : el("p", { class: "when" }, el("span", { class: "label" }, t("saidWhen") + ": "), card.saidWhen[saved.lang])),
     lineNodes(card.lines, false),
     clipsOf(card).length === 0 ? el("p", { class: "notice" }, t("noClip")) : null,
     card.replies.length === 0 ? null : el("p", { class: "label" }, t("answers")),

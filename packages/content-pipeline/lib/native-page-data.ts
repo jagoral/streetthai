@@ -1,6 +1,7 @@
 import type { ReplyVariant, Voice } from "@streetthai/content";
 import { listeningDoubts, toneQuestion, type Asked } from "./data/listening-doubts.ts";
 import { nativeTopicNames } from "./data/native-topic-names.ts";
+import { nativeCues, nativeFamilySituations, nativeSituations } from "./data/native-situations.ts";
 import { nativeDoubts, type NativeDoubt } from "./data/native-doubts.ts";
 import {
   isFullyRead,
@@ -33,7 +34,8 @@ export interface NativeCard {
   readonly id: string;
   readonly textHash: string;
   readonly meaning: string;
-  readonly cue: string | null;
+  /** The moment in which somebody says it, or null for a word that has none. */
+  readonly saidWhen: Asked | null;
   readonly tip: string | null;
   readonly lines: readonly NativeLine[];
   readonly replies: readonly NativeReply[];
@@ -139,7 +141,7 @@ function unreadCard(item: LibraryItem, library: Library): NativeCard | undefined
     id,
     textHash: hash,
     meaning: meaningOf(shown),
-    cue,
+    saidWhen: situationOf(id, cue),
     tip,
     lines: said,
     replies: repliesOf(shown).map(({ meaning, lines }, index) => ({
@@ -151,6 +153,12 @@ function unreadCard(item: LibraryItem, library: Library): NativeCard | undefined
     listenFor,
     toneQuestions,
   };
+}
+
+function situationOf(id: string, cue: string | null): Asked | null {
+  if (cue !== null) return { en: cue, th: nativeCues[id] ?? cue };
+  const family = nativeFamilySituations.find(([start]) => id.startsWith(start));
+  return nativeSituations[id] ?? family?.[1] ?? null;
 }
 
 function repliesOf(card: LibraryCard): readonly ReplyVariant[] {

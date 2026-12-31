@@ -35,7 +35,7 @@ export const nativePageWords = {
     initials: "Your nickname or initials",
     needName: "Please write your nickname or initials first.",
     start: "Start with sound",
-    keeps: "Your answers stay in this browser. Open the same file again to go on.",
+    keeps: "Your answers stay in this browser. Open this page again in the same browser to go on.",
     noKeep:
       "This browser cannot keep your answers. Open the file in Chrome on a computer, or save your answer file before you close the page.",
     resume: "Go on from an answer file",
@@ -148,7 +148,7 @@ export const nativePageWords = {
     initials: "ชื่อเล่นหรือชื่อย่อของคุณ",
     needName: "กรุณาใส่ชื่อเล่นหรือชื่อย่อก่อน",
     start: "เริ่มแบบมีเสียง",
-    keeps: "คำตอบจะเก็บไว้ในเบราว์เซอร์นี้ เปิดไฟล์เดิมเพื่อทำต่อได้",
+    keeps: "คำตอบจะเก็บไว้ในเบราว์เซอร์นี้ เปิดหน้านี้อีกครั้งในเบราว์เซอร์เดิมเพื่อทำต่อได้",
     noKeep: "เบราว์เซอร์นี้เก็บคำตอบไม่ได้ กรุณาเปิดไฟล์ด้วย Chrome บนคอมพิวเตอร์ หรือบันทึกไฟล์คำตอบก่อนปิดหน้านี้",
     resume: "ทำต่อจากไฟล์คำตอบ",
     badFile: "ไฟล์นี้ไม่ใช่ไฟล์คำตอบของหน้านี้",

@@ -14,7 +14,7 @@ const stop: Card = {
   id: "stop",
   textHash: "a".repeat(64),
   meaning: "Stop here <b>now</b>",
-  cue: null,
+  saidWhen: { en: "the driver is close", th: "ใกล้ถึงแล้ว" },
   tip: "Say it early.",
   lines: [
     {
@@ -45,6 +45,7 @@ test("one click on Correct answers a card and shows the next", async () => {
   const page = await started([stop, go]);
   expect(shown(page)).toBe("stop");
   expect(page.querySelector("article h2")?.textContent).toBe("Stop here <b>now</b>");
+  expect(page.querySelector(".when")?.textContent).toBe("Said when: the driver is close");
   click(page, "#correct");
   expect(shown(page)).toBe("go");
   click(page, "#correct");
