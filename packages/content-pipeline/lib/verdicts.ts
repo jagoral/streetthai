@@ -10,7 +10,7 @@ import {
   type NativeVerdict,
 } from "./parse/library-records.ts";
 import { withReplyMeanings } from "./reply-meanings.ts";
-import { replyMeaningsHash, replyReadOf } from "./reply-reads.ts";
+import { replyMeaningsHash } from "./reply-reads.ts";
 import { ownerPage, saidText } from "./review-page-data.ts";
 import { spokenHash } from "./text-hash.ts";
 import { wordsWithOtherTones } from "./tone-check.ts";
@@ -70,48 +70,97 @@ export function chatCuts(library: Library, file: string): Library["decisions"] {
   );
 }
 
+/** The verdicts after one more file, and what the person who records it should know. */
+export interface NativeAnswers {
+  readonly verdicts: readonly NativeVerdict[];
+  readonly remarks: readonly string[];
+}
+
 /**
- * Turns the file the native speaker exported into verdicts on exactly the texts they read. A "yes" to
- * the Sound Spelling of a word whose letters say another tone makes that word an exception. A text is
- * read once, so an old file can never turn a "no" into a "yes". One that was good is read again only
- * when its replies have Word Meanings nobody has read.
+ * Turns the file a native speaker exported into verdicts on exactly the texts they read. A "yes" to
+ * the Sound Spelling of a word whose letters say another tone makes that word an exception. Several
+ * people answer, each file holds everything its reader said so far, and the library goes on changing.
+ * So an answer that is recorded already is passed over, and one about an earlier text is left out and
+ * named with its note. Every other answer is recorded as it was given. When readers disagree, the "no"
+ * stands, because `nativeVerdictOn` puts them together.
  */
-export function nativeVerdicts(library: Library, file: string): readonly NativeVerdict[] {
+export function nativeVerdicts(library: Library, file: string): NativeAnswers {
   const { reader, date, verdicts } = parseNativeExport(file);
   const items = new Map(libraryItems(library).map((item) => [item.id, item]));
-  const problems = verdicts.flatMap(({ id, textHash, replyMeanings }) => {
-    const item = items.get(id);
-    if (item?.card === undefined || item.hash !== textHash) {
-      return [`${id} changed after it was read.`];
+  const remarks: string[] = [];
+  const added: NativeVerdict[] = [];
+  for (const given of verdicts) {
+    const item = items.get(given.id);
+    const { id, note } = given;
+    const shown =
+      item?.card && replyMeaningsHash(withReplyMeanings(item.card, library.replyMeanings));
+    const isStale = given.replyMeanings !== null && given.replyMeanings.hash !== shown;
+    const answer = isStale ? { ...given, replyMeanings: null } : given;
+    const isKnown = [given, answer].some((said) =>
+      library.nativeVerdicts.some((each) => isSameAnswer(each, said, reader)),
+    );
+    if (isKnown) continue;
+    if (item?.card === undefined || item.hash !== answer.textHash) {
+      remarks.push(`${id} changed after it was read. ${note ?? "No note."}`);
+      continue;
     }
-    const card = withReplyMeanings(item.card, library.replyMeanings);
-    if ((replyMeanings?.hash ?? null) !== replyMeaningsHash(card)) {
-      return [`${id} has other Word Meanings in its replies than the ones that were read.`];
+    if (isStale) {
+      remarks.push(`${id} has other Word Meanings in its replies than the ones that were read.`);
     }
-    const isOpen =
-      item.native === undefined ||
-      (!nativeRefuses(item.native) && replyReadOf(id, card, library.nativeVerdicts) === "unread");
-    return isOpen ? [] : [`${id} already has a verdict on this text.`];
-  });
-  if (problems.length > 0) throw new ExportRefusedError(problems);
-  return [
-    ...library.nativeVerdicts,
-    ...verdicts.flatMap((verdict) => {
-      const card = items.get(verdict.id)?.card;
-      if (card === undefined) return [];
-      const read = {
-        spokenHash: spokenHash(card),
-        confirmedTones: confirmedTones(card, verdict.marks),
-      };
-      return [{ ...verdict, ...read, reader, date }];
-    }),
-  ];
+    if (item.native !== undefined && nativeRefuses(item.native) && !nativeRefuses(answer)) {
+      remarks.push(`${reader} finds the text of ${id} right, but somebody said "no". It stands.`);
+    }
+    added.push({
+      ...answer,
+      spokenHash: spokenHash(item.card),
+      confirmedTones: confirmedTones(item.card, answer.marks),
+      reader,
+      date,
+    });
+  }
+  return { verdicts: [...library.nativeVerdicts, ...added], remarks };
+}
+
+/** Every recording the native speaker refused, with the card it belongs to and what they wrote. */
+export function refusedClips(
+  verdicts: readonly NativeVerdict[],
+): ReadonlyMap<string, Pick<NativeVerdict, "id" | "note">> {
+  return new Map(
+    verdicts.flatMap(({ id, note, clips }) =>
+      clips.filter(({ mark }) => mark === "no").map(({ url }) => [url, { id, note }] as const),
+    ),
+  );
+}
+
+type NativeAnswer = ReturnType<typeof parseNativeExport>["verdicts"][number];
+
+function isSameAnswer(recorded: NativeVerdict, answer: NativeAnswer, reader: string): boolean {
+  return (
+    recorded.id === answer.id &&
+    recorded.textHash === answer.textHash &&
+    recorded.reader === reader &&
+    answerText(recorded) === answerText(answer)
+  );
+}
+
+function answerText({ marks, replyMeanings, clips, note }: NativeAnswer): string {
+  const { thai, soundSpelling, tip } = marks;
+  const heard = clips.map(({ url, mark }) => `${mark} ${url}`).toSorted();
+  return JSON.stringify([
+    thai,
+    soundSpelling,
+    tip,
+    replyMeanings?.hash,
+    replyMeanings?.mark,
+    heard,
+    note,
+  ]);
 }
 
 function confirmedTones(
   card: LibraryCard,
   marks: NativeVerdict["marks"],
 ): NativeVerdict["confirmedTones"] {
-  if (marks.thai === "no" || marks.soundSpelling === "no") return [];
+  if (marks.thai === "no" || marks.soundSpelling !== "ok") return [];
   return wordsWithOtherTones(card);
 }

@@ -1,10 +1,18 @@
 import type { SpotCheck, StudioPack } from "@streetthai/content";
-import { cardsOf, nativeRefuses, refusedCards } from "./library-item.ts";
+import {
+  cardsOf,
+  isFullyRead,
+  nativeRefuses,
+  nativeVerdictOn,
+  refusedCards,
+} from "./library-item.ts";
 import type { Library } from "./library.ts";
+import { cardLines, type LibraryCard } from "./map-lines.ts";
 import { nativeList } from "./native-list.ts";
 import type { SpotCheckRecord } from "./parse/library-records.ts";
 import { replyReadOf } from "./reply-reads.ts";
 import { heardHash, textHash } from "./text-hash.ts";
+import { refusedClips } from "./verdicts.ts";
 
 /**
  * The spot-check of a pack, or null when it holds a card nobody has heard as it is now. Taking a card out
@@ -33,12 +41,11 @@ export function spotCheckOf(
 export function liveDoubts(pack: StudioPack, library: Library): readonly string[] {
   const { required } = nativeList(library);
   const refused = refusedCards(library);
+  const wrongClips = refusedClips(library.nativeVerdicts);
   const doubts = cardsOf(pack).flatMap(([id, card]) => {
     const hash = textHash(card);
     const decision = library.decisions[id];
-    const verdict = library.nativeVerdicts.findLast(
-      (each) => each.id === id && each.textHash === hash,
-    );
+    const verdict = nativeVerdictOn(library.nativeVerdicts, id, hash);
     const mustBeRead =
       required[id] !== undefined ||
       library.nativeVerdicts.some((each) => each.id === id && nativeRefuses(each));
@@ -48,7 +55,10 @@ export function liveDoubts(pack: StudioPack, library: Library): readonly string[
       ...(refused.has(id) || (verdict !== undefined && nativeRefuses(verdict))
         ? [`${id} was refused by the native speaker.`]
         : []),
-      ...(verdict === undefined && mustBeRead
+      ...(clipsOf(card).some((url) => wrongClips.has(url))
+        ? [`${id} has a recording that the native speaker refused.`]
+        : []),
+      ...((verdict === undefined || !isFullyRead(verdict)) && mustBeRead
         ? [`${id} must be read by the native speaker, and is unread.`]
         : []),
     ];
@@ -97,6 +107,10 @@ function replyDoubts(
         return [];
     }
   });
+}
+
+function clipsOf(card: LibraryCard): readonly string[] {
+  return cardLines(card).flatMap(({ line }) => (line.clip === undefined ? [] : [line.clip.url]));
 }
 
 function covers(

@@ -18,6 +18,9 @@ export const nativeParts = ["thai", "soundSpelling", "tip"] as const;
 /** What the native speaker can say to each part. */
 export const nativeMarkKinds = ["ok", "no"] as const;
 
+/** Many people who speak Thai cannot read Sound Spelling. They leave it unread, and somebody else reads it. */
+export const spellingMarkKinds = [...nativeMarkKinds, "unread"] as const;
+
 /** What the owner can say about an item. `change` asks for a new text, with a note. */
 export const decisionKinds = ["approve", "hold", "change", "cut"] as const;
 
@@ -93,11 +96,19 @@ export function parseNativeExport(file: string): NativeExport {
 }
 
 function readExport<Value>(schema: z.ZodType<Value>, file: string): Value {
-  const result = schema.safeParse(JSON.parse(file));
+  const result = schema.safeParse(readJson(file));
   if (result.success) return result.data;
   throw new ExportRefusedError(
     result.error.issues.map(({ path, message }) => `${path.map(String).join(".")}: ${message}`),
   );
+}
+
+function readJson(file: string): unknown {
+  try {
+    return JSON.parse(file);
+  } catch {
+    throw new ExportRefusedError(["This is not a file that a review page exports."]);
+  }
 }
 
 export type BackTranslation = z.infer<typeof backTranslationSchema>;
@@ -126,11 +137,15 @@ const mark = z.enum(nativeMarkKinds);
 const nativeMarks = {
   id,
   textHash: hash,
-  marks: z.strictObject({ thai: mark, soundSpelling: mark, tip: mark }) satisfies z.ZodType<
-    Record<(typeof nativeParts)[number], z.infer<typeof mark>>
-  >,
-  /** The mark for the Word Meanings of the replies, and which ones were read. Null when there were none. */
+  marks: z.strictObject({
+    thai: mark,
+    soundSpelling: z.enum(spellingMarkKinds),
+    tip: mark,
+  }) satisfies z.ZodType<Record<(typeof nativeParts)[number], string>>,
+  /** The mark for the Word Meanings of the replies, and which ones were read. Null when none were. */
   replyMeanings: z.strictObject({ hash, mark }).nullable(),
+  /** The recordings the native speaker heard to the end, each with a mark of its own. */
+  clips: z.array(z.strictObject({ url: z.url(), mark })).readonly(),
   note: text.nullable(),
 };
 
@@ -226,6 +241,8 @@ const nativeExportSchema = z.strictObject({
   reader: text,
   date,
   verdicts: z.array(z.strictObject(nativeMarks)).min(1).refine(hasEachOnce, twice),
+  /** What the page needs to go on from this file on another computer. The library never reads it. */
+  work: z.unknown().optional(),
 });
 
 interface Identified {

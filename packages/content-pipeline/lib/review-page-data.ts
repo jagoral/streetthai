@@ -2,10 +2,8 @@ import { particleScript, type StudioPack } from "@streetthai/content";
 import type { Tone } from "@streetthai/ui";
 import {
   approvalBlockers,
-  isWanted,
   libraryItems,
   mostPoints,
-  nativeRefuses,
   reviewPasses,
   type LibraryItem,
 } from "./library-item.ts";
@@ -15,14 +13,13 @@ import type { Library } from "./library.ts";
 import type { LibraryCard } from "./map-lines.ts";
 import { reviewCriteria } from "./parse/library-records.ts";
 import { withReplyMeanings } from "./reply-meanings.ts";
-import { replyMeaningsHash, replyReadOf } from "./reply-reads.ts";
+import { replyMeaningsHash } from "./reply-reads.ts";
 import { hashOf } from "./text-hash.ts";
 
-/** Everything a review page shows. It holds text only, so a page can be built in any browser. */
+/** Everything the owner's review page shows. It holds text only, so a page can be built in any browser. */
 export interface ReviewPageData {
   /** Changes with anything on the page, so a decision made on an old page is refused. */
   readonly fingerprint: string;
-  readonly reader: "owner" | "native";
   readonly topics: readonly ReviewTopic[];
 }
 
@@ -80,25 +77,15 @@ export interface ReviewEntry {
 }
 
 export function ownerPage(library: Library): ReviewPageData {
-  return pageOf(library, "owner", libraryItems(library));
-}
-
-/**
- * The page of the native speaker: every item they must read and have not read in its current text, and
- * every item whose replies have Word Meanings they have not read.
- */
-export function nativePage(library: Library): ReviewPageData {
-  const { nativeList, nativeVerdicts, replyMeanings } = library;
-  const unread = libraryItems(library).filter(({ id, card, native, state, wasRefused }) => {
-    if (card === undefined || !isWanted({ state })) return false;
-    if (native !== undefined && nativeRefuses(native)) return false;
-    const mustBeRead = wasRefused || nativeList.required[id] !== undefined;
-    const shown = withReplyMeanings(card, replyMeanings);
-    return (
-      (native === undefined && mustBeRead) || replyReadOf(id, shown, nativeVerdicts) === "unread"
-    );
-  });
-  return pageOf(library, "native", unread);
+  const items = libraryItems(library);
+  const topics = library.manifest.topics
+    .map(({ id, title }) => ({
+      id,
+      title,
+      items: items.filter(({ topic }) => topic.id === id).map((item) => entryOf(item, library)),
+    }))
+    .filter((topic) => topic.items.length > 0);
+  return { fingerprint: hashOf({ reader: "owner", topics }), topics };
 }
 
 /** What the library map proposes instead of recording an item, or null. */
@@ -130,19 +117,21 @@ export function saidText(card: LibraryCard): SaidText {
   ];
 }
 
-function pageOf(
-  library: Library,
-  reader: ReviewPageData["reader"],
-  items: readonly LibraryItem[],
-): ReviewPageData {
-  const topics = library.manifest.topics
-    .map(({ id, title }) => ({
-      id,
-      title,
-      items: items.filter(({ topic }) => topic.id === id).map((item) => entryOf(item, library)),
-    }))
-    .filter((topic) => topic.items.length > 0);
-  return { fingerprint: hashOf({ reader, topics }), reader, topics };
+/** The English a Learner reads for a card. */
+export function meaningOf(card: LibraryCard): string {
+  if ("slug" in card) return card.name;
+  return "amount" in card ? `${card.amount} baht` : card.meaning;
+}
+
+/** A line cut into its words and syllables, with the Word Meaning of each word. */
+export function shownLine(line: SpelledLine): ShownLine {
+  const words: ShownSyllable[][] = [];
+  for (const [index, { soundSpelling, tone }] of line.syllables.entries()) {
+    const syllable = { soundSpelling, tone };
+    if (line.syllables[index - 1]?.joinsNext === true) words.at(-1)?.push(syllable);
+    else words.push([syllable]);
+  }
+  return { thai: line.thai, words, wordMeanings: line.wordMeanings ?? [] };
 }
 
 function entryOf(item: LibraryItem, { nativeList, replyMeanings }: Library): ReviewEntry {
@@ -203,11 +192,6 @@ function oldTextOf({ card, hash, decision, published }: LibraryItem): SaidText |
   return [decided, live].find((old) => old !== null && JSON.stringify(old) !== now) ?? null;
 }
 
-function meaningOf(card: LibraryCard): string {
-  if ("slug" in card) return card.name;
-  return "amount" in card ? `${card.amount} baht` : card.meaning;
-}
-
 function intentOf(brief: LibraryItem["brief"]): string {
   switch (brief.kind) {
     case "phrase":
@@ -236,7 +220,8 @@ function nativeText({ marks, note, reader, date }: NonNullable<LibraryItem["nati
     marks.soundSpelling === "no" && "the Sound Spelling",
     marks.tip === "no" && "the tip",
   ].filter((part) => typeof part === "string");
-  const verdict = wrong.length === 0 ? "Good" : `No to ${wrong.join(" and ")}`;
+  const good = marks.soundSpelling === "unread" ? "Good, without the Sound Spelling" : "Good";
+  const verdict = wrong.length === 0 ? good : `No to ${wrong.join(" and ")}`;
   return `${verdict} (${reader}, ${date})${note === null ? "" : `: ${note}`}`;
 }
 
@@ -254,16 +239,6 @@ function spelled(label: string, line: SpelledLine | undefined): readonly string[
     `${label}, Sound Spelling: ${sound.join(" ")}`,
     ...(wordMeanings.length === 0 ? [] : [`${label}, Word Meanings: ${wordMeanings.join(", ")}`]),
   ];
-}
-
-function shownLine(line: SpelledLine): ShownLine {
-  const words: ShownSyllable[][] = [];
-  for (const [index, { soundSpelling, tone }] of line.syllables.entries()) {
-    const syllable = { soundSpelling, tone };
-    if (line.syllables[index - 1]?.joinsNext === true) words.at(-1)?.push(syllable);
-    else words.push([syllable]);
-  }
-  return { thai: line.thai, words, wordMeanings: line.wordMeanings ?? [] };
 }
 
 function differsByMoreThanParticle(male: ShownLine, female: ShownLine): boolean {

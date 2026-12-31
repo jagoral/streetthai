@@ -61,7 +61,9 @@ describe("the native speaker's page", () => {
     const library = { ...explained, nativeList: { seed: 1, required: {} } };
     const entries = nativePage(library).topics.flatMap(({ items }) => items);
     expect(entries.map(({ id }) => id)).toEqual(["stop-here"]);
-    expect(entries[0]?.replies.flatMap(({ wordMeanings }) => wordMeanings)).toContain("stop");
+    expect(
+      entries[0]?.replies.flatMap(({ lines }) => lines.flatMap(({ wordMeanings }) => wordMeanings)),
+    ).toContain("stop");
     expect(idsOnPage({ ...bare, nativeList: library.nativeList })).toEqual([]);
   });
 
@@ -70,7 +72,7 @@ describe("the native speaker's page", () => {
     expect(idsOnPage(withMeanings(refused, "stop"))).toEqual([]);
   });
 
-  test("an answer about other Word Meanings than today's is refused", () => {
+  test("an answer about other Word Meanings than today's is left out", () => {
     const library = listed(explained);
     const verdicts = nativePage(library)
       .topics.flatMap(({ items }) => items)
@@ -80,15 +82,14 @@ describe("the native speaker's page", () => {
         textHash,
         marks: { thai: "ok", soundSpelling: "ok", tip: "ok" },
         replyMeanings: { hash, mark: "ok" },
+        clips: [],
         note: null,
       }));
     const file = JSON.stringify({ kind: "native-verdicts", reader: "AB", date: day, verdicts });
-    expect(nativeVerdicts(library, file)).toHaveLength(1);
-    expect(() => nativeVerdicts(withMeanings(library, "park"), file)).toThrow(
-      /stop-here has other Word Meanings/,
-    );
-    const answered = { ...library, nativeVerdicts: nativeVerdicts(library, file) };
-    expect(() => nativeVerdicts(answered, file)).toThrow(/stop-here already has a verdict/);
+    expect(nativeVerdicts(library, file).verdicts).toHaveLength(1);
+    const later = nativeVerdicts(withMeanings(library, "park"), file);
+    expect(later.verdicts).toMatchObject([{ id: "stop-here", replyMeanings: null }]);
+    expect(later.remarks).toEqual([expect.stringMatching(/stop-here has other Word Meanings/)]);
   });
 });
 

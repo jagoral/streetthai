@@ -41,7 +41,7 @@ export interface LibraryItem extends BriefedItem {
   readonly evidence: Library["evidence"];
   /** What each second reader said about this text. */
   readonly secondReads: readonly SecondRead[];
-  /** The native verdict on this text. */
+  /** What the native speakers said about this text. */
   readonly native: NativeVerdict | undefined;
   /** Whether the native speaker refused this text, or its main line under another tip or reply. */
   readonly isRefused: boolean;
@@ -88,6 +88,35 @@ export function nativeRefuses({ marks }: Pick<NativeVerdict, "marks">): boolean 
   return Object.values(marks).includes("no");
 }
 
+/** Whether somebody read every part of the text. */
+export function isFullyRead({ marks }: Pick<NativeVerdict, "marks">): boolean {
+  return marks.soundSpelling !== "unread";
+}
+
+/**
+ * What all native speakers together say about one text. One reads the Sound Spelling another left
+ * unread, and a "no" of anybody stands.
+ */
+export function nativeVerdictOn(
+  verdicts: NativeVerdicts,
+  id: string,
+  hash: string | undefined,
+): NativeVerdict | undefined {
+  const own = verdicts.filter((each) => each.id === id && each.textHash === hash);
+  const said = own.findLast(nativeRefuses) ?? own.at(-1);
+  if (said === undefined) return undefined;
+  return {
+    ...said,
+    marks: {
+      thai: own.some(({ marks }) => marks.thai === "no") ? "no" : "ok",
+      soundSpelling:
+        strongestFirst.find((mark) => own.some(({ marks }) => marks.soundSpelling === mark)) ??
+        "unread",
+      tip: own.some(({ marks }) => marks.tip === "no") ? "no" : "ok",
+    },
+  };
+}
+
 /**
  * The published cards whose Thai or Sound Spelling the native speaker refused, as Learners have them
  * now. A refused tip can wait for its new text.
@@ -131,12 +160,18 @@ export function approvalBlockers(item: LibraryItem): readonly string[] {
   ];
 }
 
+/** A "no" outweighs an "ok", and both outweigh a part that nobody read. */
+const strongestFirst = ["no", "ok", "unread"] as const;
+
 const itemsOf = new WeakMap<Library, readonly LibraryItem[]>();
 
 function allItems(library: Library): readonly LibraryItem[] {
   const exceptions = [
     ...fixedToneExceptions,
-    ...library.nativeVerdicts.flatMap(({ confirmedTones }) => confirmedTones),
+    ...library.nativeVerdicts.flatMap(({ confirmedTones, ...read }) => {
+      const marks = nativeVerdictOn(library.nativeVerdicts, read.id, read.textHash)?.marks;
+      return marks?.thai === "no" || marks?.soundSpelling === "no" ? [] : confirmedTones;
+    }),
   ];
   const published = new Map(library.published.flatMap(cardsOf));
   return library.manifest.topics.flatMap((topic) =>
@@ -148,15 +183,20 @@ type NativeVerdicts = readonly NativeVerdict[];
 
 function isRefusedCard(id: string, card: LibraryCard, verdicts: NativeVerdicts): boolean {
   const hash = textHash(card);
-  const verdict = verdicts.findLast((each) => each.id === id && each.textHash === hash);
+  const verdict = nativeVerdictOn(verdicts, id, hash);
   return (verdict !== undefined && nativeRefuses(verdict)) || saysRefused(id, card, verdicts);
 }
 
 /** Whether the last verdict on exactly this main line was a "no" to its Thai or Sound Spelling. */
 function saysRefused(id: string, card: LibraryCard, verdicts: NativeVerdicts): boolean {
   const spoken = spokenHash(card);
-  const marks = verdicts.findLast((each) => each.id === id && each.spokenHash === spoken)?.marks;
-  return marks?.thai === "no" || marks?.soundSpelling === "no";
+  const said = verdicts.filter((each) => each.id === id && each.spokenHash === spoken);
+  const lastWord = (verdict: NativeVerdict | undefined) =>
+    nativeVerdictOn(verdicts, id, verdict?.textHash)?.marks;
+  return (
+    lastWord(said.at(-1))?.thai === "no" ||
+    lastWord(said.findLast(isFullyRead))?.soundSpelling === "no"
+  );
 }
 
 interface ItemSource {
@@ -195,7 +235,7 @@ function libraryItem(source: ItemSource): LibraryItem {
     review: library.reviews[brief.id]?.findLast((review) => review.textHash === hash),
     evidence: library.evidence,
     secondReads: latestReads(library.secondReads[brief.id] ?? [], hash),
-    native: verdicts.findLast((verdict) => verdict.textHash === hash),
+    native: nativeVerdictOn(verdicts, brief.id, hash),
     isRefused: card !== undefined && isRefusedCard(brief.id, card, verdicts),
     wasRefused: verdicts.some((verdict) => verdict.textHash !== hash && nativeRefuses(verdict)),
     decision,

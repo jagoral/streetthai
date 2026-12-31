@@ -156,31 +156,55 @@ export interface NativeAnswer {
   /** Items whose replies have a wrong Word Meaning. */
   readonly wrongReplies?: readonly string[];
   readonly only?: readonly string[];
+  /** Items whose recordings are all wrong. The others were not heard. */
+  readonly wrongClips?: readonly string[];
+  /** Whether this reader leaves the Sound Spelling to somebody else. */
+  readonly withoutSpelling?: boolean;
+  readonly reader?: string;
 }
 
 /** The native speaker marks every item on their page, or `only` some, and refuses `refused`. */
 export function read(
   library: Library,
-  { refused = [], wrongReplies = [], only }: NativeAnswer = {},
+  {
+    refused = [],
+    wrongReplies = [],
+    only,
+    wrongClips = [],
+    withoutSpelling = false,
+    reader = "AB",
+  }: NativeAnswer = {},
 ): Library {
   const verdicts = nativePage(library)
     .topics.flatMap(({ items }) => items)
     .filter(({ id }) => only?.includes(id) ?? true)
-    .map(({ id, textHash, replyMeaningsHash: hash }) => ({
+    .map(({ id, textHash, lines, replyMeaningsHash: hash }) => ({
       id,
       textHash,
-      replyMeanings: hash === null ? null : { hash, mark: wrongReplies.includes(id) ? "no" : "ok" },
-      marks: { thai: refused.includes(id) ? "no" : "ok", soundSpelling: "ok", tip: "ok" },
+      replyMeanings:
+        hash === null || withoutSpelling
+          ? null
+          : { hash, mark: wrongReplies.includes(id) ? "no" : "ok" },
+      marks: {
+        thai: refused.includes(id) ? "no" : "ok",
+        soundSpelling: withoutSpelling ? "unread" : "ok",
+        tip: "ok",
+      },
+      clips: wrongClips.includes(id)
+        ? lines
+            .flatMap(({ voices }) => voices)
+            .flatMap(({ clip }) => (clip === null ? [] : [{ url: clip, mark: "no" }]))
+        : [],
       note: null,
     }));
   if (verdicts.length === 0) return library;
   const exported = JSON.stringify({
     kind: "native-verdicts",
-    reader: "AB",
+    reader,
     date: day,
     verdicts,
   });
-  return { ...library, nativeVerdicts: nativeVerdicts(library, exported) };
+  return { ...library, nativeVerdicts: nativeVerdicts(library, exported).verdicts };
 }
 
 /** What the review page exports when the owner says `decision` to `ids`, or to every item. */

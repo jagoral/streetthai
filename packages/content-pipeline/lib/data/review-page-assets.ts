@@ -11,7 +11,6 @@ main,#how,#exported,#export-problem{max-width:872px;margin:0 auto;padding:0 16px
 #export-problem{color:var(--st-color-destructive)}
 #how{padding-top:16px;color:var(--st-color-muted-foreground)}
 #exported{padding-top:16px}
-[data-all-good]{justify-self:start}
 textarea{display:block;width:100%;margin-top:4px;font:13px/1.4 ui-monospace,monospace}
 input:not([type]),textarea{border:1px solid var(--st-color-input);border-radius:10px;padding:8px 10px;background:var(--st-color-card);color:inherit;font-size:16px}
 button{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--st-color-secondary);color:var(--st-color-secondary-foreground);font:inherit;cursor:pointer}
@@ -36,7 +35,6 @@ article[hidden]{display:none}
 fieldset{display:grid;gap:10px;min-width:0;margin:6px 0 0;padding:0;border:0}
 legend{padding:0 0 6px}
 .choices{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.choices>span{min-width:140px}
 .choices label{position:relative}
 .choices input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .choices label span{display:block;padding:10px 18px;border-radius:22px;background:var(--st-color-secondary);color:var(--st-color-secondary-foreground)}
@@ -49,8 +47,7 @@ legend{padding:0 0 6px}
 
 /** Runs in the reader's browser: counts what is marked, keeps a draft and builds the exported file. */
 export const reviewPageScript = `
-const { page, reader } = document.body.dataset;
-const isOwner = reader === "owner";
+const { page } = document.body.dataset;
 const articles = [...document.querySelectorAll("article")];
 const byId = (id) => document.getElementById(id);
 const draftKey = "review " + page;
@@ -58,17 +55,9 @@ document.documentElement.classList.toggle("dark", matchMedia("(prefers-color-sch
 
 const noteOf = (article) => article.querySelector("[data-note]").value.trim() || null;
 function answerOf(article) {
-  const chosen = [...article.querySelectorAll("input[type=radio]:checked")];
-  const answer = { id: article.dataset.id, textHash: article.dataset.hash || null };
-  if (isOwner) {
-    const [choice] = chosen;
-    const isOld = choice === undefined || ("current" in choice.dataset && !("touched" in article.dataset));
-    return isOld ? null : { ...answer, decision: choice.value, note: noteOf(article) };
-  }
-  if (chosen.length < article.querySelectorAll(".choices").length) return null;
-  const { replyMeanings, ...marks } = Object.fromEntries(chosen.map((input) => [input.dataset.part, input.value]));
-  const { replies: hash } = article.dataset;
-  return { ...answer, marks, replyMeanings: hash ? { hash, mark: replyMeanings } : null, note: noteOf(article) };
+  const choice = article.querySelector("input[type=radio]:checked");
+  if (choice === null || ("current" in choice.dataset && !("touched" in article.dataset))) return null;
+  return { id: article.dataset.id, textHash: article.dataset.hash || null, decision: choice.value, note: noteOf(article) };
 }
 const isDone = (article) => article.querySelector("input[data-current]:checked") !== null || answerOf(article) !== null;
 
@@ -84,12 +73,12 @@ function keepDraft() {
 function restoreDraft() {
   let draft = [];
   try { draft = JSON.parse(localStorage.getItem(draftKey) ?? "[]"); } catch {}
-  for (const { id, decision, marks, replyMeanings, note } of draft) {
+  for (const { id, decision, note } of draft) {
     const article = articles.find((candidate) => candidate.dataset.id === id);
     if (article === undefined) continue;
     article.dataset.touched = "";
     for (const input of article.querySelectorAll("input[type=radio]")) {
-      if (!input.disabled) input.checked = input.value === (isOwner ? decision : { ...marks, replyMeanings: replyMeanings?.mark }[input.dataset.part]);
+      if (!input.disabled) input.checked = input.value === decision;
     }
     article.querySelector("[data-note]").value = note ?? "";
   }
@@ -114,31 +103,18 @@ for (const button of document.querySelectorAll("[data-rest]")) {
     refresh();
   });
 }
-for (const button of document.querySelectorAll("[data-all-good]")) {
-  button.addEventListener("click", () => {
-    const article = button.closest("article");
-    for (const input of article.querySelectorAll("input[value=ok]")) input.checked = true;
-    article.dataset.touched = "";
-    keepDraft();
-    refresh();
-  });
-}
 byId("export").addEventListener("click", () => {
   const answers = articles.map(answerOf).filter(Boolean);
   const unexplained = answers.filter(({ decision, note }) => decision === "change" && note === null);
-  const initials = isOwner ? "" : byId("reader").value.trim();
   const problem =
     answers.length === 0 ? "Nothing is marked yet."
     : unexplained.length > 0 ? "Say what to change in: " + unexplained.map(({ id }) => id).join(", ") + "."
-    : !isOwner && initials === "" ? "Write your initials first."
     : "";
   byId("export-problem").textContent = problem;
   if (problem !== "") return;
   const now = new Date();
   const date = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  const file = isOwner
-    ? { kind: "owner-decisions", page, date, decisions: answers }
-    : { kind: "native-verdicts", reader: initials, date, verdicts: answers };
+  const file = { kind: "owner-decisions", page, date, decisions: answers };
   const text = JSON.stringify(file, null, 2);
   byId("export-text").value = text;
   byId("download").href = URL.createObjectURL(new Blob([text], { type: "application/json" }));

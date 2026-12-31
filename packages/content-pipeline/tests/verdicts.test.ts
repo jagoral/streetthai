@@ -1,15 +1,17 @@
-import { parseStudioPack } from "@streetthai/content";
+import { parseStudioPack, type StudioPack, type Voice } from "@streetthai/content";
 import { describe, expect, test } from "vitest";
 import {
   chatCuts,
   decisionsSchema,
   ExportRefusedError,
   libraryItems,
+  liveDoubts,
   missingFromNativeList,
   nativeList,
   nativePage,
   nativeVerdicts,
   ownerPage,
+  refusedClips,
   type Library,
 } from "../index.ts";
 import { generatedDish, textPack } from "./builders.ts";
@@ -166,29 +168,111 @@ describe("the native speaker's verdicts", () => {
   test("an old file cannot turn a no into a yes", () => {
     const { nativeVerdicts: yes } = read(ready, { only: ["joke"] });
     const refused = read(ready, { refused: ["joke"], only: ["joke"] });
-    const verdicts = yes.map(({ id, textHash, marks, replyMeanings, note }) => ({
+    const verdicts = yes.map(({ id, textHash, marks, replyMeanings, clips, note }) => ({
       id,
       textHash,
       marks,
       replyMeanings,
+      clips,
       note,
     }));
     const old = JSON.stringify({ kind: "native-verdicts", reader: "AB", date: day, verdicts });
-    expect(() => nativeVerdicts(refused, old)).toThrow(/joke already has a verdict/);
+    const { verdicts: after, remarks } = nativeVerdicts(refused, old);
+    expect(itemOf({ ...ready, nativeVerdicts: after }, "joke")?.isRefused).toBe(true);
+    expect(remarks).toEqual([
+      expect.stringMatching(/AB finds the text of joke right, .* It stands/),
+    ]);
   });
 
-  test("a verdict on a text that changed since is refused", () => {
+  test("a verdict on a text that changed since is left out, and its note is not lost", () => {
     const [joke] = nativePage(ready)
       .topics.flatMap(({ items }) => items)
       .filter(({ id }) => id === "joke");
     const marks = { thai: "ok", soundSpelling: "ok", tip: "ok" };
     const verdicts = [
-      { id: "joke", textHash: joke?.textHash, marks, replyMeanings: null, note: null },
+      {
+        id: "joke",
+        textHash: joke?.textHash,
+        marks,
+        replyMeanings: null,
+        clips: [],
+        note: "Funny!",
+      },
     ];
     const file = JSON.stringify({ kind: "native-verdicts", reader: "AB", date: day, verdicts });
-    expect(nativeVerdicts(ready, file)).toHaveLength(1);
+    expect(nativeVerdicts(ready, file).verdicts).toHaveLength(1);
     const changed = { ...ready, texts: new Map([["joke", generatedDish()]]) };
-    expect(() => nativeVerdicts(changed, file)).toThrow(/joke changed after it was read/);
+    expect(nativeVerdicts(changed, file)).toEqual({
+      verdicts: [],
+      remarks: ["joke changed after it was read. Funny!"],
+    });
+  });
+
+  test("a file that comes twice is recorded once", () => {
+    const once = read(ready, { only: ["joke"] });
+    const again = { ...ready, nativeVerdicts: once.nativeVerdicts };
+    const [verdict] = once.nativeVerdicts;
+    if (verdict === undefined) throw new TypeError("nothing was read");
+    const { id, textHash, marks, replyMeanings, clips, note } = verdict;
+    const verdicts = [{ id, textHash, marks, replyMeanings, clips, note }];
+    const file = { kind: "native-verdicts", reader: "AB", date: "2027-02-01", verdicts, work: {} };
+    expect(nativeVerdicts(again, JSON.stringify(file))).toEqual({
+      verdicts: once.nativeVerdicts,
+      remarks: [],
+    });
+  });
+
+  test("a text whose Sound Spelling nobody read stays on the page and closes a live build", () => {
+    const [pack] = ready.published;
+    if (pack === undefined) throw new TypeError("there is no pack");
+    const friend = read(ready, { withoutSpelling: true, reader: "Nok" });
+    expect(unreadIds(friend)).toHaveLength(4);
+    expect(liveDoubts(pack, friend).join("\n")).toMatch(/joke must be read by the native speaker/);
+
+    const both = decided(read(friend));
+    expect(unreadIds(both)).toEqual([]);
+    expect(liveDoubts(pack, both)).toEqual([]);
+  });
+
+  test("a doubtful recording stays on the page until somebody hears it", () => {
+    const id = "word-hat";
+    const pack = withClips(parseStudioPack(textPack()));
+    const dishes = pack.dishes.map((dish) => ({ ...dish, slug: id }));
+    const library = listed(reviewed(libraryOf({ ...pack, dishes })));
+    const unheard = read(library);
+    expect(unreadIds(unheard)).toEqual([id]);
+    expect(unreadIds(read(library, { wrongClips: [id] }))).toEqual([]);
+  });
+
+  test("two readers who refuse different parts are both heard", () => {
+    const first = read(ready, { only: ["joke"], refused: ["joke"], reader: "AB" });
+    const [verdict] = first.nativeVerdicts;
+    if (verdict === undefined) throw new TypeError("nothing was read");
+    const { id, textHash, clips } = verdict;
+    const marks = { thai: "ok", soundSpelling: "no", tip: "ok" };
+    const verdicts = [{ id, textHash, marks, replyMeanings: null, clips, note: null }];
+    const file = { kind: "native-verdicts", reader: "Nok", date: day, verdicts };
+    const both = { ...ready, nativeVerdicts: nativeVerdicts(first, JSON.stringify(file)).verdicts };
+    expect(itemOf(both, "joke")?.native?.marks).toEqual({ ...marks, thai: "no" });
+  });
+
+  test("a tone that a second reader refuses is no exception any more", () => {
+    const odd = oddTone();
+    const yes = read(odd, { only: ["joke"] });
+    expect(itemOf(yes, "joke")?.tones).toEqual([]);
+    const [verdict] = yes.nativeVerdicts;
+    if (verdict === undefined) throw new TypeError("nothing was read");
+    const refused = { ...verdict, marks: { ...verdict.marks, soundSpelling: "no" as const } };
+    const both = { ...yes, nativeVerdicts: [verdict, { ...refused, confirmedTones: [] }] };
+    expect(itemOf(both, "joke")?.tones).toHaveLength(1);
+  });
+
+  test("a refused recording closes a live build, but refuses no text", () => {
+    const pack = withClips(parseStudioPack(textPack()));
+    const library = listed(reviewed(libraryOf(pack)));
+    const heard = decided(read(library, { wrongClips: ["joke"] }));
+    expect([...refusedClips(heard.nativeVerdicts).values()].map(({ id }) => id)).toContain("joke");
+    expect(liveDoubts(pack, heard)).toEqual([expect.stringMatching(/^joke has a recording/)]);
   });
 
   test("only a yes to the Thai and its Sound Spelling confirms a tone the letters contradict", () => {
@@ -206,9 +290,9 @@ describe("the native speaker's verdicts", () => {
   });
 
   test("the page holds only what is still to read", () => {
-    const before = entries(ready, nativePage).map(({ id }) => id);
+    const before = unreadIds(ready);
     expect(before).toHaveLength(4);
-    expect(entries(read(ready, { only: ["joke"] }), nativePage).map(({ id }) => id)).toEqual(
+    expect(unreadIds(read(ready, { only: ["joke"] }))).toEqual(
       before.filter((id) => id !== "joke"),
     );
   });
@@ -253,8 +337,34 @@ describe("the native speaker's list", () => {
   });
 });
 
-function entries(library: Library, page = ownerPage) {
-  return page(library).topics.flatMap(({ items }) => items);
+function entries(library: Library) {
+  return ownerPage(library).topics.flatMap(({ items }) => items);
+}
+
+function itemOf(library: Library, id: string) {
+  return libraryItems(library).find((item) => item.id === id);
+}
+
+function unreadIds(library: Library): readonly string[] {
+  return nativePage(library).topics.flatMap(({ items }) => items.map(({ id }) => id));
+}
+
+function clipOf(voice: Voice) {
+  return { url: `https://audio.example/${voice}.mp3`, source: "preview" } as const;
+}
+
+/** The pack with a recording of each dish in both voices. */
+function withClips(pack: StudioPack): StudioPack {
+  return {
+    ...pack,
+    dishes: pack.dishes.map((dish) => ({
+      ...dish,
+      sentences: {
+        male: { ...dish.sentences.male, clip: clipOf("male") },
+        female: { ...dish.sentences.female, clip: clipOf("female") },
+      },
+    })),
+  };
 }
 
 function sampleLibrary(count: number): Library {

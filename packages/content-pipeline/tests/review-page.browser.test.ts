@@ -69,12 +69,6 @@ describe("the owner's page", () => {
     expect(page.querySelector("#progress")?.textContent).toBe("0 of 1 marked");
   });
 
-  test("keeps a proposal from the native speaker, who must judge the text alone", async () => {
-    const proposed = { ...stop, proposal: "Cut. Another card replaces it." };
-    const page = await open([proposed], { reader: "native" });
-    expect(page.querySelector("article")?.textContent).not.toMatch(/Cut\.|Proposal/u);
-  });
-
   test("exports only new decisions, with the page and the text they are about", async () => {
     const page = await open([stop, blocked, agreed]);
     expect(page.querySelector("#progress")?.textContent).toBe("1 of 3 marked");
@@ -126,59 +120,6 @@ describe("the owner's page", () => {
   });
 });
 
-test("the native speaker marks each part and signs with initials", async () => {
-  const page = await open([stop], { reader: "native" });
-  for (const [part, value] of [
-    ["thai", "ok"],
-    ["soundSpelling", "no"],
-    ["tip", "ok"],
-    ["replyMeanings", "no"],
-  ]) {
-    expect(page.querySelector("#progress")?.textContent).toBe("0 of 1 marked");
-    page.querySelector<HTMLInputElement>(`[data-part=${part}][value=${value}]`)?.click();
-  }
-  page.querySelector<HTMLButtonElement>("#export")?.click();
-  expect(page.querySelector("#export-problem")?.textContent).toBe("Write your initials first.");
-  write(page, "#reader", "AB");
-  expect(exported(page)).toMatchObject({
-    kind: "native-verdicts",
-    reader: "AB",
-    verdicts: [
-      {
-        id: "stop",
-        marks: { thai: "ok", soundSpelling: "no", tip: "ok" },
-        replyMeanings: { hash: stop.replyMeaningsHash, mark: "no" },
-      },
-    ],
-  });
-  const again = await open([stop], { reader: "native" });
-  expect(again.querySelector("#progress")?.textContent).toBe("1 of 1 marked");
-  expect(
-    again.querySelector<HTMLInputElement>("[data-part=replyMeanings][value=no]")?.checked,
-  ).toBe(true);
-});
-
-test("a card whose replies have no Word Meanings asks for no mark on them", async () => {
-  const page = await open([{ ...stop, replyMeaningsHash: null }], { reader: "native" });
-  expect(page.querySelector("[data-part=replyMeanings]")).toBeNull();
-  page.querySelector<HTMLButtonElement>("[data-all-good]")?.click();
-  write(page, "#reader", "AB");
-  expect(exported(page)).toMatchObject({
-    verdicts: [{ marks: { thai: "ok", soundSpelling: "ok", tip: "ok" }, replyMeanings: null }],
-  });
-});
-
-test("one tap marks a whole card as good, and one part can still be changed", async () => {
-  const page = await open([stop], { reader: "native" });
-  page.querySelector<HTMLButtonElement>("[data-all-good]")?.click();
-  expect(page.querySelector("#progress")?.textContent).toBe("1 of 1 marked");
-  page.querySelector<HTMLInputElement>("[data-part=tip][value=no]")?.click();
-  write(page, "#reader", "AB");
-  expect(exported(page)).toMatchObject({
-    verdicts: [{ id: "stop", marks: { thai: "ok", soundSpelling: "ok", tip: "no" } }],
-  });
-});
-
 test("fits a phone without scrolling sideways", async () => {
   const page = await open([stop, blocked], {}, 360);
   expect(page.documentElement.scrollWidth).toBeLessThanOrEqual(360);
@@ -194,7 +135,6 @@ async function open(
   frame.width = String(width);
   frame.srcdoc = renderReviewPage({
     fingerprint,
-    reader: "owner",
     topics: [{ id: "taxi", title: "Taxi", items }],
     ...overrides,
   });
