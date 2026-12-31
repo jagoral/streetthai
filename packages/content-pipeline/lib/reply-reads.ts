@@ -21,7 +21,7 @@ export function replyMeaningsHash(card: LibraryCard): string | null {
   return isExplained ? hashOf(replies) : null;
 }
 
-/** The last word of the native speaker on exactly the Word Meanings the replies of a card have now. */
+/** What the native speakers say about exactly the Word Meanings the replies of a card have now. A "no" stands. */
 export function replyReadOf(
   id: string,
   card: LibraryCard,
@@ -29,9 +29,9 @@ export function replyReadOf(
 ): ReplyRead {
   const hash = replyMeaningsHash(card);
   if (hash === null) return "nothing to read";
-  const verdict = verdicts.findLast(
-    (each) => each.id === id && each.replyMeanings?.hash === hash,
-  )?.replyMeanings;
-  if (verdict === undefined || verdict === null) return "unread";
-  return verdict.mark === "ok" ? "good" : "refused";
+  const marks = verdicts.flatMap(({ id: read, replyMeanings }) =>
+    read === id && replyMeanings?.hash === hash ? [replyMeanings.mark] : [],
+  );
+  if (marks.length === 0) return "unread";
+  return marks.includes("no") ? "refused" : "good";
 }

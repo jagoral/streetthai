@@ -3,6 +3,7 @@ import { aiBlockers } from "./ai-approvals.ts";
 import {
   cardsOf,
   humanObjections,
+  isFullyRead,
   libraryItems,
   refusedCards,
   type LibraryItem,
@@ -231,7 +232,9 @@ function ownerDoubts(
   const mustBeRead = wasRefused || required[id] !== undefined;
   return [
     ...(review === undefined ? ["The blind reviewer has not read this text."] : []),
-    ...(native === undefined && mustBeRead ? ["The native speaker has not read it."] : []),
+    ...((native === undefined || !isFullyRead(native)) && mustBeRead
+      ? ["The native speaker has not read it."]
+      : []),
     ...tones.map(
       ({ word, written, derived }) =>
         `The native speaker has not confirmed "${word}", written ${written} but spelled ${derived}.`,

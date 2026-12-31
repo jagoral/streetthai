@@ -127,9 +127,11 @@ export { countedLine, evidenceDoubts } from "./lib/word-evidence.ts";
 export type { Evidence } from "./lib/parse/evidence.ts";
 export { aiApprovals } from "./lib/ai-approvals.ts";
 export { toneEvidence } from "./lib/data/tone-evidence.ts";
+export { listeningDoubts } from "./lib/data/listening-doubts.ts";
 export { nativeDoubts } from "./lib/data/native-doubts.ts";
 export { safetyDoubts } from "./lib/safety.ts";
-export { nativePage, ownerPage } from "./lib/review-page-data.ts";
+export { nativePage } from "./lib/native-page-data.ts";
+export { ownerPage } from "./lib/review-page-data.ts";
 export {
   askReviewer,
   clearReviews,
@@ -154,7 +156,13 @@ export { accessChanges, LostCardError, refreshedPacks, waitingCuts } from "./lib
 export { confirmedNotes, cultureNoteHash, StaleConfirmationError } from "./lib/culture-notes.ts";
 export { cuesOf } from "./lib/cues.ts";
 export { goodToKnowOf } from "./lib/good-to-know.ts";
-export { chatCuts, nativeVerdicts, ownerDecisions } from "./lib/verdicts.ts";
+export {
+  chatCuts,
+  nativeVerdicts,
+  ownerDecisions,
+  refusedClips,
+  type NativeAnswers,
+} from "./lib/verdicts.ts";
 export {
   aiApprovalsSchema,
   decisionsSchema,
