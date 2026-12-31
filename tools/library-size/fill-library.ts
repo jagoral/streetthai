@@ -191,7 +191,7 @@ function cardOf(phrase: MapPhrase, index: number): PhraseCard {
     cards[(phrase.id.length * 7 + index) % cards.length];
   if (model === undefined) throw new TypeError("the packs have no phrase");
   return {
-    ...withoutCue(model),
+    ...(cueStandsInTopic(phrase) ? withoutCue(model) : model),
     id: phrase.id,
     meaning: phrase.meaning,
     lines: withMeanings(linesOf(model.lines, phrase.id)),
@@ -202,7 +202,11 @@ function cardOf(phrase: MapPhrase, index: number): PhraseCard {
   };
 }
 
-/** The map gives a phrase its own Cue, so it never borrows that of a reaction. */
+/** The Topic of the pack holds the Cue of a phrase with replies, and a phrase never has two. */
+function cueStandsInTopic({ cue, replies }: MapPhrase): boolean {
+  return cue !== undefined && replies.length > 0;
+}
+
 function withoutCue({ cue: _cue, ...card }: PhraseCard): PhraseCard {
   return card;
 }
