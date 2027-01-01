@@ -23,6 +23,11 @@ export class FakeRideMotion implements RideMotion {
     for (const draw of draws) draw(this.#time);
   }
 
+  /** The time of the last frame, in ms. */
+  now(): number {
+    return this.#time;
+  }
+
   /** Whether anything still asks for frames. */
   get running(): boolean {
     return this.#waiting.size > 0;

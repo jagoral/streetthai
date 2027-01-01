@@ -1,0 +1,92 @@
+import type { ReactNode } from "react";
+import { cn } from "../../lib/utils.ts";
+import { TalkStyles } from "./talk-styles.tsx";
+
+export interface TalkScreenProps {
+  /** Whose place it is. It gives the page a light tint in the light theme. Without it the page is plain. */
+  ground?: TalkPlaceName | undefined;
+  /** From top to bottom a `Place`, a `TalkGround` and a `TalkFoot`, or a `SaidPage` instead of the last two. */
+  children: ReactNode;
+}
+
+export type TalkPlaceName = "desk" | "stairs" | "stall" | "ride" | "door";
+
+/**
+ * One screen of a talk, as high as the phone. The foot never moves, the picture gives way first when there is much to
+ * read, and then the middle scrolls.
+ */
+export function TalkScreen({ ground, children }: TalkScreenProps) {
+  return (
+    <main
+      data-slot="talk-screen"
+      data-ground={ground}
+      className="talk flex h-dvh flex-col overflow-hidden bg-background text-foreground"
+    >
+      <TalkStyles />
+      {children}
+    </main>
+  );
+}
+
+export interface TalkGroundProps {
+  /** What the Learner hears: a `SpeakerCard`. It lies over the lower edge of the picture. */
+  card?: ReactNode;
+  /** What the Learner says or decides. Give it another `key` with each screen, and its words fade in. */
+  children: ReactNode;
+}
+
+/** The middle of a talk. What was heard stands on the card, and what the Learner says stands under it. */
+export function TalkGround({ card, children }: TalkGroundProps) {
+  return (
+    <div
+      data-slot="talk-middle"
+      className={cn(
+        "relative z-10 flex min-h-0 flex-1 basis-auto flex-col overflow-x-hidden overflow-y-auto overscroll-contain",
+        card !== undefined && "-mt-11.5 pt-4 compact:-mt-9.5",
+      )}
+    >
+      {card !== undefined && <div className="shrink-0">{card}</div>}
+      <div
+        data-slot="talk-ground"
+        className="my-auto flex shrink-0 animate-meaning-in flex-col gap-2.5 px-6 pt-5 pb-4 compact:gap-2 compact:pt-3 compact:pb-2"
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export interface GroundTextProps {
+  /** A sentence before the large one, such as "Tell her:" or what happens in the street. */
+  over?: string | undefined;
+  /** `line` is what the Learner says, and `question` everything else. */
+  size: "line" | "question";
+  /** What stands at the end of the line, such as Play. */
+  beside?: ReactNode;
+  children: string;
+}
+
+/** The large words of a screen, which are its title. */
+export function GroundText({ over, size, beside, children }: GroundTextProps) {
+  const isLong = children.length > longLine;
+  return (
+    <div>
+      {over !== undefined && <p className="text-ui-lead text-balance text-muted-foreground">{over}</p>}
+      <div className={cn("flex items-center justify-between gap-3", over !== undefined && "pt-1.5")}>
+        <h1
+          tabIndex={-1}
+          className={cn(
+            "min-w-0 text-balance outline-none",
+            size === "line" && !isLong ? "talk-line" : "talk-question",
+          )}
+        >
+          {children}
+        </h1>
+        {beside}
+      </div>
+    </div>
+  );
+}
+
+/** With more letters than this a line stands smaller, so that it takes one row on most phones. */
+const longLine = 24;
