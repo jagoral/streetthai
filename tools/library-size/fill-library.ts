@@ -15,6 +15,7 @@ import {
 } from "../../packages/content/index.ts";
 import { listsOf } from "../../packages/content/lists.ts";
 import { orderLinesOf } from "../../packages/content/order-lines.ts";
+import { talkLinesOf } from "../../packages/content/talk-lines.ts";
 import { topicLinesOf } from "../../packages/content/topic-lines.ts";
 import { verbLinesOf } from "../../packages/content/verb-lines.ts";
 import {
@@ -82,6 +83,7 @@ await writeFile(join(root, "src/content/lists.json"), JSON.stringify(listsOf(fil
 await writeFile(join(root, "src/content/order-lines.json"), JSON.stringify(orderLinesOf(filled)));
 await writeFile(join(root, "src/content/verb-lines.json"), JSON.stringify(verbLinesOf(filled)));
 await writeFile(join(root, "src/content/topic-lines.json"), JSON.stringify(topicLinesOf(filled)));
+await writeFile(join(root, "src/content/talk-lines.json"), JSON.stringify(talkLinesOf(filled)));
 await fillRegistry(filled.map(({ id }) => id));
 console.log(
   `Filled ${root} with ${filled.length} packs and ${topics.flatMap(({ scenes }) => scenes.flatMap(({ phrases }) => phrases)).length} phrases.`,
@@ -167,12 +169,12 @@ function introPack() {
   });
 }
 
-/** A variant borrows the line of its own phrase, so it has as many words as the real one. */
+/** A variant without a card borrows the line of its own phrase, so it has as many words as the real one. */
 function variantOf(phrase: MapPhrase) {
   const model = cards.find(({ id }) => id === phrase.id);
   return (variant: MapWord, index: number): WordCard => {
     const card = wordOf(variant, index);
-    if (model === undefined) return card;
+    if (model === undefined || wordCards.some(({ id }) => id === variant.id)) return card;
     return { ...card, lines: withMeanings(linesOf(model.lines, variant.id)) };
   };
 }

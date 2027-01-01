@@ -140,6 +140,18 @@ _Avoid_: customisation, modifier, option, like, preference
 One of the two or three short lines under a verb or a hobby of a **Word Set** that show how people use it, such as "Have you eaten yet?" under "eat" and "I like going to the sea." under "go to the sea".
 _Avoid_: example sentence, conjugation, usage
 
+**Talk Line**:
+A recorded line that a talk names by its id, in the voice of the person who says it: a **Phrase Card**, a **Reply Variant**, a word, a price, a dish order or a line of a **Core Word**.
+_Avoid_: utterance, prompt, message
+
+**Near Line**:
+A **Talk Line** that a **Learner** could mix up with another one when they only hear it, because both share the beginning, the end or a word. It is about as long and never means the same.
+_Avoid_: distractor, wrong answer, decoy
+
+**True Answer**:
+A **Talk Line** that a **Learner** can truthfully say about their day or their meal, for one small picture of a day or one dish: a whole line, or the single word, which is a natural answer in Thai.
+_Avoid_: canned reply, sample answer
+
 **Audio Clip**:
 A spoken clip (male or female voice, plus Chiang Mai `jâo` variants) of one Thai line, such as a **Phrase Card**, **Reply Variant**, **Build-up** step, price or dish order, either studio-recorded or **Preview Audio**.
 _Avoid_: recording, sound, TTS

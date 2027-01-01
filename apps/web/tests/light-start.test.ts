@@ -2,10 +2,16 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "vitest";
 import lists from "../../../src/content/lists.json" with { type: "json" };
+import talk from "../../../src/content/talk-lines.json" with { type: "json" };
 
 const publicDir = join(import.meta.dirname, "../.output/public");
 const built = (file: string) => readFileSync(join(publicDir, file), "utf8");
 const page = built("index.html");
+const laterScripts = () =>
+  readdirSync(join(publicDir, "assets"))
+    .map((file) => `assets/${file}`)
+    .filter((file) => file.endsWith(".js") && !scripts.includes(file))
+    .map(built);
 const scripts = [...page.matchAll(/(?:src|href)="\/(assets\/[^"]+\.js)"/g)].map(
   ([, file = ""]) => file,
 );
@@ -26,11 +32,16 @@ test("no phone loads the Word Sets or the dishes at its start, and one other fil
   const texts = [...dishes, ...notes].map((text) => text.slice(0, 40));
   const start = scripts.map(built);
   expect(texts.filter((text) => start.some((code) => code.includes(text)))).toEqual([]);
-  const later = readdirSync(join(publicDir, "assets"))
-    .map((file) => `assets/${file}`)
-    .filter((file) => file.endsWith(".js") && !scripts.includes(file))
-    .map(built);
-  expect(later.filter((code) => texts.every((text) => code.includes(text)))).toHaveLength(1);
+  const whole = laterScripts().filter((code) => texts.every((text) => code.includes(text)));
+  expect(whole).toHaveLength(1);
+});
+
+test("no phone loads the lines of the talks at its start, and one other file has them all", () => {
+  const clips = talk.lines.map(({ lines }) => lines.female.clip.url);
+  expect(clips.length).toBeGreaterThan(100);
+  const hasAll = (code: string) => clips.every((clip) => code.includes(clip));
+  expect(scripts.map(built).filter(hasAll)).toEqual([]);
+  expect(laterScripts().filter(hasAll)).toHaveLength(1);
 });
 
 test("the HTML still has the script that watches the loading", () => {
