@@ -2,8 +2,8 @@ import type { SettingStorage } from "../../audio/click-sounds-setting.ts";
 import { parseTalkMarks } from "./talks-done.parse.ts";
 
 /**
- * Remembers which Evenings of the story the Learner has finished and which Big Talks they have held. Injected from the
- * composition root (`router.tsx`) through the router context key `talksDone`. Both follow the account.
+ * Remembers which Evenings of the story the Learner has finished and which Big Talks they have held. Both follow the
+ * account. No screen asks it yet: the first one that does adds it to the composition root (`router.tsx`).
  */
 export interface TalksDone {
   /** The lowest Evening, from 1 on, that no device has finished. It does not know how many there are. */
