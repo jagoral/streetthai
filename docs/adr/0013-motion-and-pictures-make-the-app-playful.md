@@ -22,3 +22,11 @@ A **Moving Picture** teaches only when a newcomer names the word from the drawin
 ## Objects and animals, never drawn people
 
 People drawn in code get necks, hands and smiles wrong, so objects or animals tell the scene ([the drawing rules](../../tools/topic-art/README.md)). The mood is bright: a dark scene reads as frightening and not as an adventure.
+
+## A picture of the street holds both themes in one file
+
+The places, the things of the people, the dishes, the days and the gecko ([`tools/street-art`](../../tools/street-art/README.md)) show the same place by day and in the evening. Most shapes stay and change only their colour, so one file holds both themes, and the page chooses with two CSS variables. The 207 drawings take 462 kB compressed this way and 749 kB with a file for each theme, and a change of the theme loads nothing.
+
+The phone stores all of them at the first install, as it does with every other picture, so each one is there without a signal. In the bundles of the install they cost about 176 kB. Loading them one evening at a time would save less than a second on a slow line, and would need a second store that can go wrong.
+
+A picture is shown from its file. One whose parts must move comes into the page, because nothing can reach the parts of a file.

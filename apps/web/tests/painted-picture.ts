@@ -35,7 +35,7 @@ export function shownUse(picture: Element): SVGUseElement {
 }
 
 /** A drawing has no size until its file is there. */
-async function loaded(use: SVGUseElement): Promise<void> {
+export async function loaded(use: SVGUseElement): Promise<void> {
   if (use.getBBox().width > 0) return;
   await new Promise((resolve) => {
     use.addEventListener("load", resolve, { once: true });

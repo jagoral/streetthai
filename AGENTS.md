@@ -87,6 +87,7 @@ scripts/g2p/          # [backlog: scripts/g2p/] Build-time Python/TLTK G2P Trie 
 tools/oxlint/         # Custom repo-local lint plugins
 tools/food-art/       # Food pictures drawn in code, and the script that writes them for the Food list
 tools/topic-art/      # Pictures of Topics and Word Sets drawn in code, and the recipe for the next one
+tools/street-art/     # Pictures of the street and the gecko drawn in code, and the rules for the next one
 tools/pitch-check/    # Measures whether a new one-syllable clip has the tone of its word, before it is published
 tools/library-size/   # Fills a checkout with the whole library map, to measure size and CI time (`library-size.yml`)
 ```
