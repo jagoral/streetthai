@@ -1,12 +1,12 @@
 import { designTokensCss } from "@streetthai/ui";
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeAll, beforeEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { Drawing } from "../src/features/street-pictures/drawing.tsx";
-import { Gecko, type GeckoMood } from "../src/features/street-pictures/gecko.tsx";
+import { Gecko } from "../src/features/street-pictures/gecko.tsx";
 import {
   geckoFiles,
   geckoSizes,
@@ -106,34 +106,23 @@ test("every wide scene and every gecko has parts that can move", async () => {
 });
 
 test("the gecko keeps his face until the next one is there, so he never vanishes between two moods", async () => {
-  let change: (mood: GeckoMood) => void = () => undefined;
-  function Moody() {
-    const [mood, setMood] = useState<GeckoMood>("asks");
-    change = setMood;
-    return <Gecko place="picture" mood={mood} isMovable />;
-  }
-  mount(<Moody />);
+  const showNext = mount(<Gecko place="picture" mood="asks" isMovable />);
   const [gecko] = pictures();
   const face = () => gecko?.querySelector('[data-part="head"]')?.innerHTML;
   await expect.poll(face).toBeDefined();
   const asks = face();
-  flushSync(() => change("asleep"));
+  showNext(<Gecko place="picture" mood="asleep" isMovable />);
   expect(face()).toBe(asks);
   await expect.poll(face).not.toBe(asks);
   expect(face()).toBeDefined();
 });
 
 test("when the next drawing does not come, the old one does not stay in its place", async () => {
-  let change: (file: string) => void = () => undefined;
-  function Changing() {
-    const [file, setFile] = useState<string>(geckoFiles.picture.asks);
-    change = setFile;
-    return <Drawing file={file} size={geckoSizes.picture} slot="gecko" className="" isMovable />;
-  }
-  mount(<Changing />);
+  const drawing = { size: geckoSizes.picture, slot: "gecko", className: "", isMovable: true };
+  const showNext = mount(<Drawing {...drawing} file={geckoFiles.picture.asks} />);
   const [gecko] = pictures();
   await expect.poll(() => gecko?.querySelectorAll('[data-part="head"]').length).toBe(1);
-  flushSync(() => change("/no-such-drawing.svg"));
+  showNext(<Drawing {...drawing} file="/no-such-drawing.svg" />);
   await expect.poll(() => gecko?.querySelectorAll('[data-part="head"]').length).toBe(0);
   expect(gecko?.querySelector("use")?.getAttribute("href")).toBe("/no-such-drawing.svg#picture");
 });
@@ -196,15 +185,18 @@ function sizeIn(sizes: Readonly<Record<string, Size>>, name: string): Size {
   return size;
 }
 
-function mount(screen: ReactNode): void {
+/** Returns what shows another screen in the same place. */
+function mount(screen: ReactNode): (next: ReactNode) => void {
   const container = document.createElement("div");
   document.body.append(container);
   const root = createRoot(container);
-  flushSync(() => root.render(screen));
+  const show = (next: ReactNode) => flushSync(() => root.render(next));
+  show(screen);
   unmounts.push(() => {
     root.unmount();
     container.remove();
   });
+  return show;
 }
 
 function pictures(): readonly Element[] {
