@@ -23,7 +23,7 @@ SOUND SPELLING (this is not RTGS and not IPA)
 - Short vowels: a i ʉ u e ɛ o ɔ ə. Long vowels double the letter: aa ii ʉʉ uu ee ɛɛ oo ɔɔ əə. Diphthongs: ia ʉa ua.
 - Final glides are written i and o, never y or w: ai aai ao aao əəi ɔi ɔɔi ui ooi iu eo eeo ɛo ɛɛo uai iao ʉai.
 - -่อย is short: nɔ̀i หน่อย, à-rɔ̀i อร่อย. Long ɔɔi: rɔ́ɔi ร้อย, nɔ́ɔi น้อย, sɔɔi ซอย.
-- Written short, read long: dâai ได้, máai ไม้, dtâai ใต้, gâao เก้า, táao เท้า, cháao เช้า, bplàao เปล่า (but nám-bplào น้ำเปล่า).
+- Written short, read long: dâai ได้, máai ไม้, dtâai ใต้, gâao เก้า, táao เท้า, cháao เช้า, bplàao เปล่า (but nám-bplào น้ำเปล่า, dâi-yin ได้ยิน).
 - น้ำ alone is náam; at the start of a compound it is nám: nám-kɛ̌ng.
 - หรือยัง is two words: หรือ=rʉ̌ʉ:r ยัง=yang:m. Never write รึยัง, รึเปล่า or มั้ย.
 - One word, joined by hyphens: ที่นี่ ที่ไหน ตรงนี้ ตรงนั้น ตรงไหน แถวนี้ แบบนี้ กี่โมง แป๊บนึง นิดเดียว ไม่เป็นไร ไม่ค่อย ดีกว่า เงินสด, and tens such as ยี่สิบ ห้าสิบ. Two words, because a learner swaps the second: อัน นี้, อัน นั้น, อัน ไหน, and a hundred such as สอง ร้อย.

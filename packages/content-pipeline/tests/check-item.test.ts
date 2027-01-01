@@ -201,6 +201,16 @@ describe("checkPhrase", () => {
     });
   });
 
+  test("spells a word as the table does, also when a shorter known word in it is said longer alone", () => {
+    const hear = (sound: string) =>
+      checkPhrase(statementBrief, generated({ line: withWord(`ได้ยิน=${sound}=hear`) }));
+    expect(hear("dâi:f-yin:m").ok).toBe(true);
+    expect(hear("dâai:f-yin:m")).toEqual({
+      ok: false,
+      problems: ['line: "ได้ยิน" is spelled dâi-yin, not dâai-yin.'],
+    });
+  });
+
   test("lets a line hand a question back with คุณ, directly before ล่ะ", () => {
     const line = "คุณ=kun:m=you ล่ะ=lâ:f=what_about *";
     expect(checkPhrase(questionBrief, generated({ line }))).toMatchObject({

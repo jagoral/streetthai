@@ -137,10 +137,11 @@ function wordProblems(word: GeneratedWord, next: GeneratedWord | undefined): str
   return [...problems, ...knownSpellingProblems(word)];
 }
 
-/** Compares a word, and any known word it starts or ends with, with the spellings already fixed. */
+/** Compares a word with the spellings already fixed: as a whole, or else any known word it starts or ends with. */
 function knownSpellingProblems(word: GeneratedWord): string[] {
   const spoken = word.syllables.map((syllable) => syllable.soundSpelling);
-  return knownWords.flatMap(({ thai, spelling, length }) => {
+  const whole = knownWords.filter(({ thai }) => thai === word.thai);
+  return (whole.length > 0 ? whole : knownWords).flatMap(({ thai, spelling, length }) => {
     if (!word.thai.startsWith(thai) && !word.thai.endsWith(thai)) return [];
     const inside = spoken.length > length && !wordsWithSuchAnEnding.includes(word.thai);
     const said = [

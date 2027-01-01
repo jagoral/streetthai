@@ -1,4 +1,7 @@
-/** Words whose Sound Spelling chapters 06-07 or the golden corpus already fix, syllables joined by hyphens. */
+/**
+ * Words whose Sound Spelling chapters 06-07 or the golden corpus already fix, or the dictionary for a word that is
+ * shorter inside another one. Syllables are joined by hyphens.
+ */
 export const knownSpellings: ReadonlyMap<string, string> = new Map([
   ["ห้อง", "hɔ̂ng"],
   ["แป๊บ", "bpɛ́p"],
@@ -7,6 +10,7 @@ export const knownSpellings: ReadonlyMap<string, string> = new Map([
   ["น้อย", "nɔ́ɔi"],
   ["หน่อย", "nɔ̀i"],
   ["ได้", "dâai"],
+  ["ได้ยิน", "dâi-yin"],
   ["ไหม", "mái"],
   ["ก็", "gɔ̂ɔ"],
   ["ไม่", "mâi"],
