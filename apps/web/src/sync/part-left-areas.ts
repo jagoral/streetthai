@@ -12,6 +12,7 @@ import {
 } from "../lib/area.ts";
 import { beforeLearning } from "../lib/area-owners.ts";
 import type { InTurn } from "../lib/in-turn.ts";
+import { copyDays, hasDaysIn, hasNewDaysIn } from "./days-of-areas.ts";
 import { inArea } from "./delete-old-areas.ts";
 import { beginArea, fillArea, type NewAreaOptions } from "./new-area.ts";
 import { newSince, shareOfOthers } from "./new-since.ts";
@@ -61,7 +62,11 @@ async function part(options: PartOptions, prefix: string): Promise<void> {
     return;
   }
   const { kept, now } = await inArea(options, prefix, (area) => area.look());
-  if (kept === undefined || newSince(kept.entries, now.entries) === undefined) {
+  const isNothingNew =
+    kept !== undefined &&
+    newSince(kept.entries, now.entries) === undefined &&
+    !hasNewDaysIn(all, prefix);
+  if (kept === undefined || isNothingNew) {
     all.removeItem(prefix + toPartKey);
     if (kept === undefined && all.getItem(prefix + guestsFirstKey) !== null) {
       all.removeItem(prefix + guestsFirstKey);
@@ -71,17 +76,19 @@ async function part(options: PartOptions, prefix: string): Promise<void> {
   }
   const share = shareOfOthers(kept.entries, now.entries);
   let ofNobody: string | undefined;
-  if (share.size > 0) {
+  if (share.size > 0 || hasNewDaysIn(all, prefix)) {
     ofNobody = beginArea(options, owner);
+    copyDays(all, prefix, ofNobody, "new");
     await fillArea(options, ofNobody, share);
   }
   let ofTheOwner: string | undefined;
-  if (!isConfirmed(kept)) {
+  if (!isConfirmed(kept) || hasDaysIn(all, prefix)) {
     ofTheOwner = beginArea(options, owner);
     for (const name of beforeLearning) {
       const value = all.getItem(prefix + name);
       if (value !== null) all.setItem(ofTheOwner + name, value);
     }
+    copyDays(all, prefix, ofTheOwner, "noted");
     await fillArea(options, ofTheOwner, kept.entries);
   }
   all.removeItem(prefix + toPartKey);

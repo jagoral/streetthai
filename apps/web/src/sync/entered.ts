@@ -3,7 +3,9 @@ import { conversationKey } from "../features/conversation/conversation-store.ts"
 import { joinLines, keptLines, lineChecksKey } from "../features/daily-talk/kept-lines.ts";
 import { stallVisitKey } from "../features/stall/stall-visits.ts";
 import { foodMemoryKey } from "../features/food/food-text.ts";
+import type { UnclaimedProgress } from "../features/account/claim-sheet.tsx";
 import type { AreaStorage } from "../lib/area.ts";
+import { copyDays, hasDaysIn } from "./days-of-areas.ts";
 
 /** Whether somebody entered a name, a country or a work in the area with this prefix. It never travels. */
 export function isNamedIn(all: Pick<AreaStorage, "getItem">, prefix: string): boolean {
@@ -17,18 +19,28 @@ export function isNamedIn(all: Pick<AreaStorage, "getItem">, prefix: string): bo
   }
 }
 
+/** What the app asks about when nothing else is there than what never travels. */
+export const onlyAboutThem: UnclaimedProgress = {
+  opened: 0,
+  saved: 0,
+  phrases: [],
+  isOnlyAboutThem: true,
+};
+
 /**
- * Whether something that never travels comes along from one area to another, because nothing of its kind is there yet.
- * Without `to` it is there already, and only becomes theirs.
+ * Whether something that never travels comes along from one area to another: a name or a talk because nothing of its kind
+ * is there yet, and each day that is not there. Without `to` it is there already, and only becomes theirs.
  */
-export function comesAlong(all: Pick<AreaStorage, "getItem">, from: string, to?: string): boolean {
+export function comesAlong(all: AreaStorage, from: string, to?: string): boolean {
+  if (hasDaysIn(all, from, to)) return true;
   return [isNamedIn, hasTalkedIn].some(
     (isIn) => isIn(all, from) && (to === undefined || !isIn(all, to)),
   );
 }
 
-/** Copies what never travels, where nothing of its kind is there yet. */
+/** Copies what never travels: the days, and the rest where nothing of its kind is there yet. */
 export function copyEntered(all: AreaStorage, from: string, to: string): void {
+  copyDays(all, from, to);
   for (const key of [conversationKey, stallVisitKey, foodMemoryKey]) {
     const value = all.getItem(from + key);
     if (value !== null && all.getItem(to + key) === null) all.setItem(to + key, value);

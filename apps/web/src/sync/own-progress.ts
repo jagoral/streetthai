@@ -34,7 +34,8 @@ import {
   type AreaRecordOptions,
 } from "./area-record.ts";
 import type { OldDatabase } from "./delete-old-areas.ts";
-import { comesAlong } from "./entered.ts";
+import { copyDays, hasNewDaysIn } from "./days-of-areas.ts";
+import { comesAlong, onlyAboutThem } from "./entered.ts";
 import { beginArea, fillArea } from "./new-area.ts";
 import { isMoreThan, newSince, shareOfOthers } from "./new-since.ts";
 import { noteNo, type UnclaimedQuestion } from "./unclaimed.ts";
@@ -95,6 +96,7 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
   async function lookForNew(): Promise<UnclaimedProgress | undefined> {
     const { kept, now } = await record.look();
     const learned = newSince(kept?.entries, now.entries);
+    if (learned === undefined && hasNewDaysIn(area.openStorage(), "")) return onlyAboutThem;
     if (kept !== undefined) return learned;
     if (learned === undefined) return enteredBefore(area.openStorage());
     return { ...learned, ...(comesAlong(area.openStorage(), "") && { hasNameToo: true }) };
@@ -157,10 +159,12 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
       if (value !== null) all.setItem(to + name, value);
     }
     if (kept !== undefined) {
+      copyDays(all, from, to, "noted");
       await fillArea(options, to, kept.entries);
       const share = shareOfOthers(kept.entries, now.entries);
-      if (share.size > 0) {
+      if (share.size > 0 || hasNewDaysIn(all, from)) {
         theirs = beginArea(options, signedIn.learnerId);
+        copyDays(all, from, theirs, "new");
         await fillArea(options, theirs, share);
         noteNo(all, theirs, signedIn.learnerId);
       }
@@ -213,9 +217,7 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
  */
 function enteredBefore(storage: AreaStorage): UnclaimedProgress | undefined {
   if (storage.getItem(guestsFirstKey) === null) return undefined;
-  return comesAlong(storage, "")
-    ? { opened: 0, saved: 0, phrases: [], isOnlyAboutThem: true }
-    : undefined;
+  return comesAlong(storage, "") ? onlyAboutThem : undefined;
 }
 
 /** What could not be noted now is noted at the next exchange, but not in an area that was left meanwhile. */

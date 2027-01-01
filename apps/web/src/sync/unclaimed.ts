@@ -8,6 +8,7 @@ import {
 } from "../features/account/answered-elsewhere.ts";
 import type { UnclaimedProgress } from "../features/account/claim-sheet.tsx";
 import { missedKey } from "../features/answer-drill/missed-store.ts";
+import { lastCopyKey, lastTopKey, notNowKey } from "../features/days/diary-keys.ts";
 import { noteKeyPrefix } from "../features/saved/saved-notes.ts";
 import { parsePlaces } from "../features/topics/places.parse.ts";
 import { placesKey } from "../features/topics/places.ts";
@@ -34,7 +35,8 @@ import { askedOwnerKey } from "./lazy-sync.ts";
 import { recordKey, type AreaRecord, type AreaRecordOptions } from "./area-record.ts";
 import { parseClaims, type Claims } from "./claims.parse.ts";
 import { noteArea, type OldDatabase } from "./delete-old-areas.ts";
-import { comesAlong, copyChecks, copyEntered } from "./entered.ts";
+import { daysNotedKey, hasDaysIn } from "./days-of-areas.ts";
+import { comesAlong, copyChecks, copyEntered, onlyAboutThem } from "./entered.ts";
 import { isMoreThan, newSince } from "./new-since.ts";
 
 export interface UnclaimedOptions extends Pick<AreaRecordOptions, "today" | "newId"> {
@@ -145,6 +147,7 @@ function foundIn(
   const all = options.openAll();
   const isTheirOld = all.getItem(prefix + offeredToKey) !== null;
   const unknown = newSince(undefined, isTheirOld ? unknownHere(options, entries) : entries);
+  if (unknown === undefined && hasDaysIn(all, prefix, options.area.prefix())) return onlyAboutThem;
   return (
     unknown && {
       ...unknown,
@@ -300,4 +303,8 @@ const ofOneArea: ReadonlySet<string> = new Set([
   claimsKey,
   askedOwnerKey,
   lastAccessKey,
+  daysNotedKey,
+  lastCopyKey,
+  lastTopKey,
+  notNowKey,
 ]);

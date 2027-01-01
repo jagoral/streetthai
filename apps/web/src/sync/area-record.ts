@@ -14,15 +14,16 @@ import {
   type DeviceRecord,
   type ProgressRequest,
 } from "@streetthai/progress";
-import type { SettingStorage } from "../audio/click-sounds-setting.ts";
-import { createSavedNotes, type NoteStorage } from "../features/saved/saved-notes.ts";
+import { createSavedNotes } from "../features/saved/saved-notes.ts";
 import { settle } from "../features/saved/saved-store.ts";
+import type { AreaStorage } from "../lib/area.ts";
 import type { InTurn } from "../lib/in-turn.ts";
 import { openedIn, readFacts, writeStores } from "./area-stores.ts";
+import { noteDays } from "./days-of-areas.ts";
 import { underTodaysIds } from "./todays-ids.ts";
 
 export interface AreaRecordOptions {
-  readonly openStorage: () => SettingStorage & NoteStorage;
+  readonly openStorage: () => AreaStorage;
   readonly openMemoryBank: () => Promise<SyncedBank>;
   /** The turns that taps on Save take too. It must reject where there are none, because then a tap could come between. */
   readonly inTurn: InTurn;
@@ -89,7 +90,9 @@ export function createAreaRecord(options: AreaRecordOptions): AreaRecord {
   const notes = createSavedNotes(openStorage);
 
   function keep(record: DeviceRecord): void {
-    openStorage().setItem(recordKey, writeDeviceRecord(record));
+    const storage = openStorage();
+    storage.setItem(recordKey, writeDeviceRecord(record));
+    noteDays(storage);
   }
 
   /** Reads the Memory Bank, and again when somebody has tapped Save meanwhile. What follows must happen in one go, without an `await`: nothing may change a store then. */

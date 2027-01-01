@@ -12,6 +12,7 @@ on:
       - apps/web/src/features/conversation/choices.parse.ts
       - apps/web/src/features/conversation/conversation-store.ts
       - apps/web/src/features/daily-talk/**
+      - apps/web/src/features/days/**
       - apps/web/src/features/old-lines/met-days*.ts
       - apps/web/src/features/saved/**
       - apps/web/src/features/stall/stall-visits.ts
@@ -67,6 +68,7 @@ on:
       - apps/web/src/features/conversation/choices.parse.ts
       - apps/web/src/features/conversation/conversation-store.ts
       - apps/web/src/features/daily-talk/**
+      - apps/web/src/features/days/**
       - apps/web/src/features/old-lines/met-days*.ts
       - apps/web/src/features/saved/**
       - apps/web/src/features/stall/stall-visits.ts
