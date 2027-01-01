@@ -209,12 +209,12 @@
           ],
           "wordMeanings": ["colour", "dark blue"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/colours/word-dark-blue-male-6d52e36f08b8.mp3",
+            "url": "https://audio.streetthai.app/preview/colours/word-dark-blue-male-f971eb9f8c3f.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.36, 0.56, 0.72],
-              "ends": [0.56, 0.72, 1.12],
-              "length": 1.31
+              "starts": [0.26, 0.58, 0.82],
+              "ends": [0.58, 0.82, 1.3],
+              "length": 1.57
             }
           }
         },
@@ -239,12 +239,12 @@
           ],
           "wordMeanings": ["colour", "dark blue"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/colours/word-dark-blue-female-446d5dfc2184.mp3",
+            "url": "https://audio.streetthai.app/preview/colours/word-dark-blue-female-04c24bc7f6a5.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.24, 0.48, 0.66],
-              "ends": [0.46, 0.66, 1.1],
-              "length": 1.28
+              "starts": [0.28, 0.6, 0.84],
+              "ends": [0.6, 0.84, 1.36],
+              "length": 1.59
             }
           }
         }

@@ -178,12 +178,12 @@
           ],
           "wordMeanings": ["coffee", "black"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/coffee/word-black-coffee-male-78560a0de93e.mp3",
+            "url": "https://audio.streetthai.app/preview/coffee/word-black-coffee-male-9219c340e666.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.44, 0.6, 0.94],
-              "ends": [0.6, 0.94, 1.28],
-              "length": 1.49
+              "starts": [0.1, 0.26, 0.7],
+              "ends": [0.24, 0.6, 1.12],
+              "length": 1.36
             }
           }
         },
@@ -208,12 +208,12 @@
           ],
           "wordMeanings": ["coffee", "black"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/coffee/word-black-coffee-female-cde51c29d9e9.mp3",
+            "url": "https://audio.streetthai.app/preview/coffee/word-black-coffee-female-caf7d3a92abb.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.1, 0.24, 0.62],
-              "ends": [0.24, 0.6, 0.98],
-              "length": 1.18
+              "starts": [0.08, 0.24, 0.68],
+              "ends": [0.24, 0.68, 1.04],
+              "length": 1.28
             }
           }
         }

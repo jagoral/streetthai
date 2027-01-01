@@ -975,12 +975,12 @@
               ],
               "wordMeanings": ["go", "together", "again", "yes or no?"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/opinions/think-so-too-reply-2-male-eeffcd947abb.mp3",
+                "url": "https://audio.streetthai.app/preview/opinions/think-so-too-reply-2-male-8c15fc89193c.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.14, 0.4, 0.62, 0.8, 0.96],
-                  "ends": [0.4, 0.62, 0.8, 0.96, 1.26],
-                  "length": 1.49
+                  "starts": [0.16, 0.42, 0.74, 0.9, 1.06],
+                  "ends": [0.42, 0.74, 0.9, 1.06, 1.38],
+                  "length": 1.65
                 }
               }
             },
@@ -1487,12 +1487,12 @@
               ],
               "wordMeanings": ["come", "so that", "can", "okay?"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/opinions/maybe-reply-2-male-80b4d7c81d6e.mp3",
+                "url": "https://audio.streetthai.app/preview/opinions/maybe-reply-2-male-29556abf9b77.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.26, 0.46, 0.66, 1.02, 1.18],
-                  "ends": [0.46, 0.66, 1, 1.16, 1.4],
-                  "length": 1.62
+                  "starts": [0.24, 0.54, 0.76, 1.16, 1.32],
+                  "ends": [0.52, 0.76, 1.14, 1.32, 1.58],
+                  "length": 1.72
                 }
               }
             },

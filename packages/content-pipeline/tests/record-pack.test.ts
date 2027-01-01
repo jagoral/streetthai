@@ -222,6 +222,16 @@ describe("recordPack", () => {
         ],
         ["so are three syllables", "ไปไปไป", [go, go, go], "ไปไปไป"],
         ["two syllables still have the sentence", "ไปไป", [go, go], "คำว่า ... ไปไป"],
+        [
+          "so does a longer word with a sentence of its own",
+          "ฟิลิปปินส์",
+          [
+            { soundSpelling: "fí", tone: "high", joinsNext: true },
+            { soundSpelling: "líp", tone: "high", joinsNext: true },
+            { soundSpelling: "bpin", tone: "mid", joinsNext: false },
+          ],
+          "มาจาก ... ฟิลิปปินส์",
+        ],
       ])("%s", async (_why, thai, syllables, asked) => {
         const { run, spoken } = recorder();
         const { pack, reports } = await run({ ...wordOnly, pack: wordSaying(thai, syllables) });

@@ -61,7 +61,8 @@ async function makeClip(
   const attempts = [...(earlierTakes[name] ?? [])];
   takes[name] = attempts;
   const isRetake = retakes.includes(name);
-  const standsAlone = !isWord || syllables.length > (endsPolitely(thai) ? 1 : 2);
+  const standsAlone =
+    !isWord || (!otherWordOpenings.has(thai) && syllables.length > (endsPolitely(thai) ? 1 : 2));
   if (!isRetake && hasGoodTake(attempts, thai)) return { url, source: "preview" };
   for (let tries = 0; tries < maxAttempts; tries += 1) {
     const seed = (attempts.at(-1)?.seed ?? (isRetake ? maxAttempts : 0)) + 1;

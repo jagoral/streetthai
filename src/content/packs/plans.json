@@ -4600,12 +4600,12 @@
               ],
               "wordMeanings": ["delicious", "yes or no?"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/street-food/so-full-reply-2-female-4e12b41a9849.mp3",
+                "url": "https://audio.streetthai.app/preview/plans/so-full-reply-2-female-6bf8fe7a018e.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.14, 0.22, 0.6],
-                  "ends": [0.22, 0.6, 0.78],
-                  "length": 1.38
+                  "starts": [0.14, 0.22, 0.68],
+                  "ends": [0.22, 0.62, 1.1],
+                  "length": 1.41
                 }
               }
             }

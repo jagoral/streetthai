@@ -1205,12 +1205,12 @@
               ],
               "wordMeanings": ["watch", "okay?"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/muay-thai/show-me-again-reply-1-male-3eb301682e02.mp3",
+                "url": "https://audio.streetthai.app/preview/muay-thai/show-me-again-reply-1-male-ae45118495fb.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.26, 0.58, 0.74],
-                  "ends": [0.56, 0.74, 1.06],
-                  "length": 1.36
+                  "starts": [0.28, 0.68, 0.84],
+                  "ends": [0.66, 0.84, 1.2],
+                  "length": 1.57
                 }
               }
             },

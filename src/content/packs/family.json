@@ -447,12 +447,12 @@
           ],
           "wordMeanings": ["wife"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/family/word-wife-female-8489fb8a18b3.mp3",
+            "url": "https://audio.streetthai.app/preview/family/word-wife-female-5aac8dca7229.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.12, 0.28, 0.54],
-              "ends": [0.28, 0.46, 0.96],
-              "length": 1.2
+              "starts": [0.16, 0.56, 0.68],
+              "ends": [0.56, 0.58, 1.08],
+              "length": 1.44
             }
           }
         }

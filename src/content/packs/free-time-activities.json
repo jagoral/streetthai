@@ -68,12 +68,12 @@
           ],
           "wordMeanings": ["go", "sea"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/free-time-activities/word-go-to-the-sea-female-f844fb82419c.mp3",
+            "url": "https://audio.streetthai.app/preview/free-time-activities/word-go-to-the-sea-female-3288b8a86bae.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.08, 0.36, 0.5],
-              "ends": [0.34, 0.5, 0.82],
-              "length": 1.12
+              "starts": [0.08, 0.4, 0.56],
+              "ends": [0.4, 0.54, 1],
+              "length": 1.28
             }
           }
         }
@@ -162,12 +162,12 @@
           ],
           "wordMeanings": ["go", "café"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/free-time-activities/word-go-to-cafes-male-5df8d065ad4a.mp3",
+            "url": "https://audio.streetthai.app/preview/free-time-activities/word-go-to-cafes-male-83e5f9d3c035.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.26, 0.52, 0.72],
-              "ends": [0.52, 0.72, 1.14],
-              "length": 1.38
+              "starts": [0.28, 0.64, 0.88],
+              "ends": [0.6, 0.88, 1.38],
+              "length": 1.7
             }
           }
         },
@@ -229,12 +229,12 @@
           ],
           "wordMeanings": ["walk", "market"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/free-time-activities/word-walk-around-markets-male-a9b454f8111d.mp3",
+            "url": "https://audio.streetthai.app/preview/free-time-activities/word-walk-around-markets-male-290db5a4d29d.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.26, 0.58, 0.66],
-              "ends": [0.58, 0.66, 1.08],
-              "length": 1.12
+              "starts": [0.24, 0.74, 0.92],
+              "ends": [0.74, 0.82, 1.38],
+              "length": 1.54
             }
           }
         },
@@ -923,12 +923,12 @@
           ],
           "wordMeanings": ["play", "yoga"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/free-time-activities/word-yoga-male-19470307b22d.mp3",
+            "url": "https://audio.streetthai.app/preview/free-time-activities/word-yoga-male-cab11616e000.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.16, 0.46, 0.74],
-              "ends": [0.46, 0.74, 0.96],
-              "length": 1.23
+              "starts": [0.22, 0.6, 0.96],
+              "ends": [0.6, 0.84, 1.26],
+              "length": 1.57
             }
           }
         },
@@ -1104,12 +1104,12 @@
           ],
           "wordMeanings": ["make", "food"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/free-time-activities/word-cooking-male-b5e9f7e9fc0a.mp3",
+            "url": "https://audio.streetthai.app/preview/free-time-activities/word-cooking-male-ed69173cff55.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.16, 0.44, 0.62],
-              "ends": [0.44, 0.6, 1.02],
-              "length": 1.25
+              "starts": [0.14, 0.52, 0.72],
+              "ends": [0.5, 0.7, 1.22],
+              "length": 1.52
             }
           }
         },
@@ -1171,12 +1171,12 @@
           ],
           "wordMeanings": ["read", "book"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/free-time-activities/word-reading-male-a7db6c3c5444.mp3",
+            "url": "https://audio.streetthai.app/preview/free-time-activities/word-reading-male-c30fd15add04.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.16, 0.36, 0.64],
-              "ends": [0.36, 0.64, 0.98],
-              "length": 1.15
+              "starts": [0.26, 0.6, 0.98],
+              "ends": [0.6, 0.98, 1.44],
+              "length": 1.72
             }
           }
         },

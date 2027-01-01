@@ -209,12 +209,12 @@
           ],
           "wordMeanings": ["lime juice"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/drinks/word-lime-juice-male-64bbd1e9a8eb.mp3",
+            "url": "https://audio.streetthai.app/preview/drinks/word-lime-juice-male-b8a964fa091a.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.18, 0.46, 0.62],
-              "ends": [0.46, 0.6, 1],
-              "length": 1.18
+              "starts": [0.32, 0.72, 0.92],
+              "ends": [0.72, 0.9, 1.46],
+              "length": 1.7
             }
           }
         },
@@ -276,12 +276,12 @@
           ],
           "wordMeanings": ["soft drink"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/drinks/word-soft-drink-male-6b7acaee44f9.mp3",
+            "url": "https://audio.streetthai.app/preview/drinks/word-soft-drink-male-17eb38146d40.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.16, 0.46, 0.72],
-              "ends": [0.46, 0.7, 1.02],
-              "length": 1.12
+              "starts": [0.28, 0.78, 1.16],
+              "ends": [0.76, 1.12, 1.56],
+              "length": 1.8
             }
           }
         },

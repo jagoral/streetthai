@@ -293,12 +293,12 @@
           ],
           "wordMeanings": ["dirty"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/good-bad-easy-difficult/word-dirty-male-b0efd09f7a42.mp3",
+            "url": "https://audio.streetthai.app/preview/good-bad-easy-difficult/word-dirty-male-e4e30ec98b82.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.46, 0.6, 0.88],
-              "ends": [0.6, 0.72, 1.26],
-              "length": 1.52
+              "starts": [0.32, 0.46, 0.96],
+              "ends": [0.46, 0.66, 1.4],
+              "length": 1.72
             }
           }
         },
@@ -323,12 +323,12 @@
           ],
           "wordMeanings": ["dirty"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/good-bad-easy-difficult/word-dirty-female-190c8a72494f.mp3",
+            "url": "https://audio.streetthai.app/preview/good-bad-easy-difficult/word-dirty-female-e6446f0d8346.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.26, 0.42, 0.7],
-              "ends": [0.42, 0.52, 1.1],
-              "length": 1.31
+              "starts": [0.3, 0.48, 0.8],
+              "ends": [0.48, 0.58, 1.28],
+              "length": 1.59
             }
           }
         }

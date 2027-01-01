@@ -152,12 +152,12 @@
           ],
           "wordMeanings": ["twenty", "one"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/building-numbers/word-twenty-one-male-048283e87f41.mp3",
+            "url": "https://audio.streetthai.app/preview/building-numbers/word-twenty-one-male-2caf043dab55.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.18, 0.42, 0.6],
-              "ends": [0.42, 0.6, 0.88],
-              "length": 0.99
+              "starts": [0.24, 0.62, 0.88],
+              "ends": [0.62, 0.88, 1.38],
+              "length": 1.72
             }
           }
         },
@@ -182,12 +182,12 @@
           ],
           "wordMeanings": ["twenty", "one"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/building-numbers/word-twenty-one-female-2630dc0bd92a.mp3",
+            "url": "https://audio.streetthai.app/preview/building-numbers/word-twenty-one-female-1f7b2a1a3bbb.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.16, 0.38, 0.56],
-              "ends": [0.38, 0.56, 0.8],
-              "length": 0.84
+              "starts": [0.22, 0.56, 0.8],
+              "ends": [0.56, 0.8, 1.26],
+              "length": 1.54
             }
           }
         }
@@ -219,12 +219,12 @@
           ],
           "wordMeanings": ["thirty", "five"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/building-numbers/word-thirty-five-male-ec6ba769d784.mp3",
+            "url": "https://audio.streetthai.app/preview/building-numbers/word-thirty-five-male-e0d9ef0ade89.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.16, 0.44, 0.72],
-              "ends": [0.44, 0.7, 0.98],
-              "length": 1.23
+              "starts": [0.22, 0.56, 0.94],
+              "ends": [0.56, 0.92, 1.28],
+              "length": 1.62
             }
           }
         },
@@ -286,12 +286,12 @@
           ],
           "wordMeanings": ["forty", "five"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/building-numbers/word-forty-five-male-397b63a28924.mp3",
+            "url": "https://audio.streetthai.app/preview/building-numbers/word-forty-five-male-4539879c7a79.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.18, 0.38, 0.64],
-              "ends": [0.38, 0.64, 0.94],
-              "length": 1.2
+              "starts": [0.32, 0.62, 1],
+              "ends": [0.62, 0.98, 1.38],
+              "length": 1.72
             }
           }
         },
@@ -410,12 +410,12 @@
           ],
           "wordMeanings": ["hundred", "twenty"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/building-numbers/word-hundred-and-twenty-male-90a5b12cf15c.mp3",
+            "url": "https://audio.streetthai.app/preview/building-numbers/word-hundred-and-twenty-male-4bf0f19becb5.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.18, 0.52, 0.76],
-              "ends": [0.5, 0.74, 0.98],
-              "length": 1.18
+              "starts": [0.22, 0.74, 1.1],
+              "ends": [0.74, 1.1, 1.44],
+              "length": 1.7
             }
           }
         },
