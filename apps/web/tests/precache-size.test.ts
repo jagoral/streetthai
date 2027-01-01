@@ -13,6 +13,7 @@ import { termsOfService } from "../src/legal/terms.ts";
 const publicDir = join(import.meta.dirname, "../.output/public");
 const pictureDir = join(import.meta.dirname, "../src/features/topics/pictures");
 const dishPictureDir = join(import.meta.dirname, "../src/features/food/pictures");
+const streetPictureDir = join(import.meta.dirname, "../src/features/street-pictures/pictures");
 
 /**
  * What one install may download, in bytes. Each phrase may add its part of a pack and its row in the page
@@ -25,7 +26,8 @@ const dishPictureDir = join(import.meta.dirname, "../src/features/food/pictures"
  * code. A Word Set has one for
  * its page, its pack and its row, and `wordList` is for their list and their code. Each picture of a Topic
  * or a Word Set has one too, because the pictures come one batch at a time, and none may be larger than it.
- * A picture of a dish has one for the average, and `largestDishPicture` is for each.
+ * A picture of a dish has one for the average, and `largestDishPicture` is for each. A picture of the street has
+ * both too.
  */
 const ceiling = {
   raw: {
@@ -39,6 +41,7 @@ const ceiling = {
     answers: 44_500,
     picture: 12_500,
     dishPicture: 21_000,
+    streetPicture: 10_200,
   },
   compressed: {
     fixed: 1_500_000,
@@ -51,11 +54,15 @@ const ceiling = {
     answers: 13_800,
     picture: 2_600,
     dishPicture: 3_800,
+    streetPicture: 2_360,
   },
 } as const;
 
 /** The largest picture of a dish, in bytes: it shows each piece of the food, in two drawings. */
 const largestDishPicture = { raw: 35_000, compressed: 7_400 } as const;
+
+/** The largest picture of the street, in bytes: the gecko large on his wall. */
+const largestStreetPicture = { raw: 47_500, compressed: 7_050 } as const;
 
 /** The largest page of a phrase, in bytes. The page of a free phrase also holds its phone layout. */
 const largestPage: Readonly<Record<PhraseAccess, number>> = {
@@ -288,18 +295,28 @@ test("the design tokens stand once, in the stylesheet, and in no page", () => {
 });
 
 test("every picture is stored on the phone, and none is larger than its ceiling", () => {
-  const { topicPictures, dishPictures } = precachedPictures();
+  const { topicPictures, dishPictures, streetPictures } = precachedPictures();
   expect(topicPictures).toHaveLength(readdirSync(pictureDir).filter(isPicture).length);
   expect(dishPictures).toHaveLength(readdirSync(dishPictureDir).filter(isPicture).length);
   const topicCeiling = { raw: ceiling.raw.picture, compressed: ceiling.compressed.picture };
   expect(topicPictures.filter(largerThan(topicCeiling))).toEqual([]);
   expect(dishPictures.filter(largerThan(largestDishPicture))).toEqual([]);
+  expect(streetPictures.filter(largerThan(largestStreetPicture))).toEqual([]);
+});
+
+test("the pictures of the street are stored all together, or not at all while no screen shows one", () => {
+  const names = readdirSync(streetPictureDir).filter(isPicture);
+  const distinctDrawings = new Set(
+    names.map((name) => readFileSync(join(streetPictureDir, name), "utf8")),
+  );
+  // SHORTCUT: no screen shows a picture of the street yet; the first one that does takes the 0 out.
+  expect([0, distinctDrawings.size]).toContain(precachedPictures().streetPictures.length);
 });
 
 test("the app a Learner installs stays under its ceiling", () => {
   const urls = precachedUrls();
   const files = urls.map(builtFile);
-  const { topicPictures, dishPictures } = precachedPictures();
+  const { topicPictures, dishPictures, streetPictures } = precachedPictures();
   const allowed = ({
     fixed,
     phrase,
@@ -311,12 +328,14 @@ test("the app a Learner installs stays under its ceiling", () => {
     answers,
     picture,
     dishPicture,
+    streetPicture,
   }: Allowance) =>
     fixed +
     (hasSoundIntro ? soundIntro : 0) +
     answers +
     topicPictures.length * picture +
     dishPictures.length * dishPicture +
+    streetPictures.length * streetPicture +
     total(phrases.map(({ access }) => phrase[access])) +
     total(topics.map(({ access }) => topic[access])) +
     total(buildUps.map(({ access }) => buildUp[access])) +
@@ -419,6 +438,7 @@ interface Allowance {
   readonly answers: number;
   readonly picture: number;
   readonly dishPicture: number;
+  readonly streetPicture: number;
 }
 
 interface FileSize {
@@ -439,12 +459,16 @@ function isPicture(url: string): boolean {
 
 /** The built name of a picture is its own name and a hash of eight characters. */
 function precachedPictures() {
-  const dishes = new Set(readdirSync(dishPictureDir).filter(isPicture));
-  const isDish = (url: string) => dishes.has(basename(url).replace(/-.{8}\.svg$/, ".svg"));
+  const isIn = (directory: string) => {
+    const names = new Set(readdirSync(directory).filter(isPicture));
+    return (url: string) => names.has(basename(url).replace(/-.{8}\.svg$/, ".svg"));
+  };
+  const [isDish, isStreet] = [isIn(dishPictureDir), isIn(streetPictureDir)];
   const pictures = precachedUrls().filter(isPicture);
   return {
-    topicPictures: pictures.filter((url) => !isDish(url)),
+    topicPictures: pictures.filter((url) => !isDish(url) && !isStreet(url)),
     dishPictures: pictures.filter(isDish),
+    streetPictures: pictures.filter(isStreet),
   };
 }
 
