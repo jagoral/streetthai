@@ -156,12 +156,12 @@
           ],
           "wordMeanings": ["motorbike taxi"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/transport-words/word-motorbike-taxi-male-d00760ad4648.mp3",
+            "url": "https://audio.streetthai.app/preview/transport-words/word-motorbike-taxi-male-7d542a03f8d8.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.36, 0.62, 0.74, 0.94],
-              "ends": [0.62, 0.74, 0.94, 1.32],
-              "length": 1.54
+              "starts": [0.34, 0.7, 0.84, 1.08],
+              "ends": [0.7, 0.84, 1.08, 1.56],
+              "length": 1.83
             }
           }
         },
@@ -674,12 +674,12 @@
           ],
           "wordMeanings": ["bicycle"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/transport-words/word-bicycle-male-373c3e2a4483.mp3",
+            "url": "https://audio.streetthai.app/preview/transport-words/word-bicycle-male-1d2368655d16.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.42, 0.66, 0.8],
-              "ends": [0.66, 0.76, 1.24],
-              "length": 1.41
+              "starts": [0.16, 0.5, 0.62],
+              "ends": [0.46, 0.6, 1.24],
+              "length": 1.49
             }
           }
         },

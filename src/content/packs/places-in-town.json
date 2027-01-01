@@ -141,12 +141,12 @@
           ],
           "wordMeanings": ["shop", "food"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/places-in-town/word-restaurant-male-5d3d3ab590f7.mp3",
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-restaurant-male-899a9e78d932.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.5, 0.78, 0.94],
-              "ends": [0.78, 0.92, 1.34],
-              "length": 1.54
+              "starts": [0.22, 0.6, 0.82],
+              "ends": [0.6, 0.8, 1.34],
+              "length": 1.59
             }
           }
         },
@@ -322,12 +322,12 @@
           ],
           "wordMeanings": ["post office"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/places-in-town/word-post-office-male-f5280a65fee4.mp3",
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-post-office-male-e34c6be77862.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.36, 0.66, 0.82],
-              "ends": [0.66, 0.76, 1.16],
-              "length": 1.36
+              "starts": [0.2, 0.52, 0.62],
+              "ends": [0.52, 0.62, 1.1],
+              "length": 1.38
             }
           }
         },
@@ -503,12 +503,12 @@
           ],
           "wordMeanings": ["airport"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/places-in-town/word-airport-male-bcbcb6109da8.mp3",
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-airport-male-27586cd34303.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.44, 0.58, 0.96],
-              "ends": [0.52, 0.96, 1.26],
-              "length": 1.44
+              "starts": [0.2, 0.34, 0.76],
+              "ends": [0.28, 0.76, 1.14],
+              "length": 1.38
             }
           }
         },
@@ -533,12 +533,12 @@
           ],
           "wordMeanings": ["airport"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/places-in-town/word-airport-female-c515a348ce92.mp3",
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-airport-female-6fe496f11109.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.24, 0.36, 0.76],
-              "ends": [0.32, 0.76, 1.1],
-              "length": 1.33
+              "starts": [0.3, 0.44, 0.94],
+              "ends": [0.38, 0.94, 1.32],
+              "length": 1.52
             }
           }
         }
@@ -657,12 +657,12 @@
           ],
           "wordMeanings": ["stop", "bus"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/places-in-town/word-bus-stop-male-04775e0d7fce.mp3",
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-bus-stop-male-e94520071aa6.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.36, 0.64, 0.86],
-              "ends": [0.64, 0.86, 1.18],
-              "length": 1.44
+              "starts": [0.2, 0.64, 0.86],
+              "ends": [0.64, 0.86, 1.38],
+              "length": 1.72
             }
           }
         },
@@ -853,12 +853,12 @@
           ],
           "wordMeanings": ["hospital"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/places-in-town/word-hospital-male-5e1b1aa0be10.mp3",
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-hospital-male-d8304a74f54d.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.16, 0.48, 0.56, 0.76],
-              "ends": [0.46, 0.56, 0.76, 1.12],
-              "length": 1.31
+              "starts": [0.18, 0.54, 0.64, 0.86],
+              "ends": [0.54, 0.62, 0.86, 1.28],
+              "length": 1.44
             }
           }
         },
@@ -992,12 +992,12 @@
           ],
           "wordMeanings": ["park"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/places-in-town/word-park-male-1e6b390c4e33.mp3",
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-park-male-4e2bdd805857.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.18, 0.58, 0.82, 0.96, 1.12],
-              "ends": [0.58, 0.8, 0.96, 1.12, 1.32],
-              "length": 1.54
+              "starts": [0.22, 0.66, 0.92, 1.1, 1.26],
+              "ends": [0.66, 0.92, 1.1, 1.26, 1.54],
+              "length": 1.83
             }
           }
         },

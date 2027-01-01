@@ -95,12 +95,12 @@
           ],
           "wordMeanings": ["day", "Tuesday"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/days/word-tuesday-male-e744c6affd6f.mp3",
+            "url": "https://audio.streetthai.app/preview/days/word-tuesday-male-679a0e52e5d0.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.36, 0.56, 0.78],
-              "ends": [0.56, 0.76, 1.22],
-              "length": 1.36
+              "starts": [0.34, 0.58, 0.9],
+              "ends": [0.58, 0.9, 1.44],
+              "length": 1.65
             }
           }
         },
@@ -239,12 +239,12 @@
           ],
           "wordMeanings": ["day", "Thursday"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/days/word-thursday-male-a6ae59f7ef6c.mp3",
+            "url": "https://audio.streetthai.app/preview/days/word-thursday-male-eba08d20977d.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.18, 0.46, 0.52, 0.72, 0.88, 1.06, 1.2],
-              "ends": [0.44, 0.52, 0.72, 0.88, 1.04, 1.18, 1.42],
-              "length": 1.65
+              "starts": [0.26, 0.6, 0.7, 0.96, 1.14, 1.32, 1.5],
+              "ends": [0.6, 0.68, 0.96, 1.14, 1.32, 1.42, 1.78],
+              "length": 2.01
             }
           }
         },
@@ -289,12 +289,12 @@
           ],
           "wordMeanings": ["day", "Thursday"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/days/word-thursday-female-5369b4da2823.mp3",
+            "url": "https://audio.streetthai.app/preview/days/word-thursday-female-e5282c4eee30.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.16, 0.42, 0.5, 0.7, 0.86, 1.04, 1.18],
-              "ends": [0.42, 0.5, 0.7, 0.86, 1.04, 1.12, 1.52],
-              "length": 1.67
+              "starts": [0.2, 0.54, 0.64, 0.88, 1.08, 1.26, 1.42],
+              "ends": [0.52, 0.6, 0.88, 1.08, 1.26, 1.42, 1.78],
+              "length": 2.04
             }
           }
         }
@@ -440,12 +440,12 @@
           ],
           "wordMeanings": ["day", "Sunday"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/days/word-sunday-male-726ce4de45f6.mp3",
+            "url": "https://audio.streetthai.app/preview/days/word-sunday-male-1a703ab95d3a.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.42, 0.64, 0.82],
-              "ends": [0.64, 0.8, 1.18],
-              "length": 1.33
+              "starts": [0.26, 0.58, 0.8],
+              "ends": [0.58, 0.8, 1.26],
+              "length": 1.72
             }
           }
         },
@@ -470,12 +470,12 @@
           ],
           "wordMeanings": ["day", "Sunday"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/days/word-sunday-female-3587b933c10f.mp3",
+            "url": "https://audio.streetthai.app/preview/days/word-sunday-female-d0895cd8fe3e.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.2, 0.44, 0.6],
-              "ends": [0.44, 0.6, 1],
-              "length": 1.07
+              "starts": [0.24, 0.58, 0.78],
+              "ends": [0.58, 0.76, 1.32],
+              "length": 1.54
             }
           }
         }
@@ -678,12 +678,12 @@
           ],
           "wordMeanings": ["Saturday", "Sunday"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/days/word-weekend-male-556dbf69974b.mp3",
+            "url": "https://audio.streetthai.app/preview/days/word-weekend-male-3ff001f6d4b4.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.48, 0.78, 0.92],
-              "ends": [0.78, 0.92, 1.22],
-              "length": 1.38
+              "starts": [0.18, 0.6, 0.8],
+              "ends": [0.6, 0.8, 1.24],
+              "length": 1.52
             }
           }
         },
@@ -745,12 +745,12 @@
           ],
           "wordMeanings": ["week", "this"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/days/word-this-week-male-779a249f5939.mp3",
+            "url": "https://audio.streetthai.app/preview/days/word-this-week-male-a7ee2ad791da.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.44, 0.58, 0.9],
-              "ends": [0.58, 0.9, 1.16],
-              "length": 1.44
+              "starts": [0.2, 0.4, 0.84],
+              "ends": [0.38, 0.84, 1.22],
+              "length": 1.67
             }
           }
         },
@@ -775,12 +775,12 @@
           ],
           "wordMeanings": ["week", "this"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/days/word-this-week-female-d68acc510b4d.mp3",
+            "url": "https://audio.streetthai.app/preview/days/word-this-week-female-0551d8bfbd81.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.1, 0.24, 0.54],
-              "ends": [0.24, 0.54, 0.86],
-              "length": 1.04
+              "starts": [0.1, 0.28, 0.72],
+              "ends": [0.28, 0.72, 1.14],
+              "length": 1.57
             }
           }
         }
@@ -812,12 +812,12 @@
           ],
           "wordMeanings": ["week", "next"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/days/word-next-week-male-ac1bf4d13951.mp3",
+            "url": "https://audio.streetthai.app/preview/days/word-next-week-male-eefe19850c85.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.46, 0.58, 0.88],
-              "ends": [0.58, 0.88, 1.2],
-              "length": 1.49
+              "starts": [0.2, 0.4, 0.8],
+              "ends": [0.32, 0.8, 1.22],
+              "length": 1.67
             }
           }
         },
@@ -842,12 +842,12 @@
           ],
           "wordMeanings": ["week", "next"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/days/word-next-week-female-34eac230415c.mp3",
+            "url": "https://audio.streetthai.app/preview/days/word-next-week-female-84ee2d599856.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.1, 0.24, 0.54],
-              "ends": [0.24, 0.54, 0.98],
-              "length": 1.2
+              "starts": [0.12, 0.3, 0.7],
+              "ends": [0.28, 0.7, 1.18],
+              "length": 1.57
             }
           }
         }

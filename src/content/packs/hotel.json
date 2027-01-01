@@ -6592,12 +6592,12 @@
               ],
               "wordMeanings": ["go", "where"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/greetings/where-off-to-male-284776f783fc.mp3",
+                "url": "https://audio.streetthai.app/preview/first-days/where-off-to-male-69b11a015631.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.22, 0.4, 0.7],
-                  "ends": [0.4, 0.54, 1.02],
-                  "length": 1.23
+                  "starts": [0.26, 0.5, 0.88],
+                  "ends": [0.48, 0.86, 1.16],
+                  "length": 1.33
                 }
               }
             },

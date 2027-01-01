@@ -322,12 +322,12 @@
           ],
           "wordMeanings": ["sandals"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/clothes/word-sandals-male-ecb75039deaa.mp3",
+            "url": "https://audio.streetthai.app/preview/clothes/word-sandals-male-7175895f2c28.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.18, 0.4, 0.82],
-              "ends": [0.4, 0.72, 1.02],
-              "length": 1.31
+              "starts": [0.22, 0.52, 0.96],
+              "ends": [0.48, 0.96, 1.38],
+              "length": 1.7
             }
           }
         },

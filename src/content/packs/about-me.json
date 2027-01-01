@@ -5143,12 +5143,12 @@
               ],
               "wordMeanings": ["take", "what", "good"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/greetings/not-yet-hungry-reply-2-male-8696a56e3f35.mp3",
+                "url": "https://audio.streetthai.app/preview/about-me/dont-eat-pork-reply-2-male-9c1657b40420.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.16, 0.4, 0.5, 0.74, 0.98],
-                  "ends": [0.4, 0.5, 0.72, 0.98, 1.3],
-                  "length": 1.67
+                  "starts": [0.26, 0.54, 0.64, 0.92, 1.18],
+                  "ends": [0.54, 0.64, 0.9, 1.18, 1.58],
+                  "length": 1.91
                 }
               }
             },
@@ -5399,12 +5399,12 @@
               ],
               "wordMeanings": ["take", "what", "good"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/greetings/not-yet-hungry-reply-2-male-8696a56e3f35.mp3",
+                "url": "https://audio.streetthai.app/preview/about-me/dont-eat-pork-reply-2-male-9c1657b40420.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.16, 0.4, 0.5, 0.74, 0.98],
-                  "ends": [0.4, 0.5, 0.72, 0.98, 1.3],
-                  "length": 1.67
+                  "starts": [0.26, 0.54, 0.64, 0.92, 1.18],
+                  "ends": [0.54, 0.64, 0.9, 1.18, 1.58],
+                  "length": 1.91
                 }
               }
             },

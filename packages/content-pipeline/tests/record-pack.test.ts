@@ -213,6 +213,11 @@ describe("recordPack", () => {
     describe("that is more than one word", () => {
       const go = { soundSpelling: "bpai", tone: "mid", joinsNext: false } as const;
       const polite = { soundSpelling: "kráp", tone: "high", joinsNext: false } as const;
+      const philippines: readonly Syllable[] = [
+        { soundSpelling: "fí", tone: "high", joinsNext: true },
+        { soundSpelling: "líp", tone: "high", joinsNext: true },
+        { soundSpelling: "bpin", tone: "mid", joinsNext: false },
+      ];
       test.each([
         [
           "a word with a polite ending is said alone, as a phrase is",
@@ -222,6 +227,12 @@ describe("recordPack", () => {
         ],
         ["so are three syllables", "ไปไปไป", [go, go, go], "ไปไปไป"],
         ["two syllables still have the sentence", "ไปไป", [go, go], "คำว่า ... ไปไป"],
+        [
+          "so does a longer word with a sentence of its own",
+          "ฟิลิปปินส์",
+          philippines,
+          "มาจาก ... ฟิลิปปินส์",
+        ],
       ])("%s", async (_why, thai, syllables, asked) => {
         const { run, spoken } = recorder();
         const { pack, reports } = await run({ ...wordOnly, pack: wordSaying(thai, syllables) });

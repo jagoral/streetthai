@@ -197,12 +197,12 @@
         ],
         "wordMeanings": ["not", "put in", "pepper"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/street-food/no-pepper-male-d89f45c31562.mp3",
+          "url": "https://audio.streetthai.app/preview/street-food/no-pepper-male-0de09c9cb552.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.18, 0.38, 0.6, 0.76, 1.12],
-            "ends": [0.38, 0.6, 0.76, 1.12, 1.32],
-            "length": 1.54
+            "starts": [0.34, 0.64, 0.98, 1.24, 1.64],
+            "ends": [0.64, 0.98, 1.24, 1.62, 1.96],
+            "length": 2.04
           }
         }
       },
@@ -287,12 +287,12 @@
         ],
         "wordMeanings": ["oil", "not much", "a little"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/street-food/less-oil-male-de7a137e3ddf.mp3",
+          "url": "https://audio.streetthai.app/preview/street-food/less-oil-male-717ee0661d57.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.18, 0.34, 0.54, 0.76, 1],
-            "ends": [0.34, 0.54, 0.76, 0.98, 1.22],
-            "length": 1.33
+            "starts": [0.24, 0.5, 1.02, 1.28, 1.58],
+            "ends": [0.46, 0.98, 1.28, 1.58, 1.92],
+            "length": 2.12
           }
         }
       },
@@ -462,12 +462,12 @@
         ],
         "wordMeanings": ["rice", "not much", "a little"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/street-food/less-rice-male-ddf43e141180.mp3",
+          "url": "https://audio.streetthai.app/preview/street-food/less-rice-male-af18923a2427.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.18, 0.48, 0.7, 0.92],
-            "ends": [0.48, 0.7, 0.92, 1.16],
-            "length": 1.36
+            "starts": [0.2, 1, 1.3, 1.6],
+            "ends": [0.98, 1.3, 1.6, 1.98],
+            "length": 2.17
           }
         }
       },
@@ -542,12 +542,12 @@
         ],
         "wordMeanings": ["not", "take", "skin"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/street-food/no-skin-male-708131a92c3a.mp3",
+          "url": "https://audio.streetthai.app/preview/street-food/no-skin-male-be4c862637d6.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.18, 0.34, 0.48, 0.88],
-            "ends": [0.32, 0.46, 0.88, 1.08],
-            "length": 1.23
+            "starts": [0.36, 0.6, 0.96, 1.4],
+            "ends": [0.6, 0.88, 1.4, 1.76],
+            "length": 2.04
           }
         }
       },
@@ -1197,12 +1197,12 @@
         ],
         "wordMeanings": ["add", "chicken"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/street-food/more-chicken-male-a8c5a451ad12.mp3",
+          "url": "https://audio.streetthai.app/preview/street-food/more-chicken-male-0f4623f66e70.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.28, 0.58, 0.86],
-            "ends": [0.58, 0.86, 1.08],
-            "length": 1.25
+            "starts": [0.1, 0.66, 1.08],
+            "ends": [0.58, 1.08, 1.4],
+            "length": 1.59
           }
         }
       },
@@ -1228,12 +1228,12 @@
         ],
         "wordMeanings": ["add", "chicken"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/street-food/more-chicken-female-5ced04461b9d.mp3",
+          "url": "https://audio.streetthai.app/preview/street-food/more-chicken-female-474195a99fe9.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.1, 0.42, 0.78],
-            "ends": [0.42, 0.76, 0.98],
-            "length": 1.12
+            "starts": [0.1, 0.62, 1.12],
+            "ends": [0.54, 1.12, 1.36],
+            "length": 1.62
           }
         }
       }
@@ -1347,12 +1347,12 @@
         ],
         "wordMeanings": ["add", "beef"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/street-food/more-beef-male-e35cca7a5924.mp3",
+          "url": "https://audio.streetthai.app/preview/street-food/more-beef-male-ae518a7d9703.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.26, 0.56, 0.9],
-            "ends": [0.56, 0.9, 1.1],
-            "length": 1.15
+            "starts": [0.1, 0.58, 1.06],
+            "ends": [0.58, 1.06, 1.32],
+            "length": 1.54
           }
         }
       },
@@ -1378,12 +1378,12 @@
         ],
         "wordMeanings": ["add", "beef"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/street-food/more-beef-female-5e6104bf7331.mp3",
+          "url": "https://audio.streetthai.app/preview/street-food/more-beef-female-0a53e338f88a.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.12, 0.4, 0.76],
-            "ends": [0.4, 0.76, 0.98],
-            "length": 1.12
+            "starts": [0.08, 0.56, 1.02],
+            "ends": [0.56, 1.02, 1.26],
+            "length": 1.41
           }
         }
       }
@@ -1487,12 +1487,12 @@
         ],
         "wordMeanings": ["noodle strands", "not much"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/street-food/fewer-noodles-male-a02b1e5bb221.mp3",
+          "url": "https://audio.streetthai.app/preview/street-food/fewer-noodles-male-244457dd7428.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.26, 0.52, 0.78],
-            "ends": [0.5, 0.78, 0.94],
-            "length": 0.99
+            "starts": [0.24, 0.68, 1.1],
+            "ends": [0.64, 1.1, 1.44],
+            "length": 1.7
           }
         }
       },
@@ -1518,12 +1518,12 @@
         ],
         "wordMeanings": ["noodle strands", "not much"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/street-food/fewer-noodles-female-c58911743c64.mp3",
+          "url": "https://audio.streetthai.app/preview/street-food/fewer-noodles-female-03bfe87689b4.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.14, 0.42, 0.76],
-            "ends": [0.4, 0.74, 0.96],
-            "length": 1.07
+            "starts": [0.22, 0.66, 1.14],
+            "ends": [0.62, 1.14, 1.42],
+            "length": 1.67
           }
         }
       }
@@ -1562,12 +1562,12 @@
         ],
         "wordMeanings": ["not", "take", "fat"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/street-food/no-fat-male-b90d0b3476f7.mp3",
+          "url": "https://audio.streetthai.app/preview/street-food/no-fat-male-75083ddec041.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.28, 0.42, 0.64, 0.92],
-            "ends": [0.42, 0.62, 0.92, 1.12],
-            "length": 1.33
+            "starts": [0.28, 0.6, 0.92, 1.24],
+            "ends": [0.52, 0.92, 1.24, 1.58],
+            "length": 1.96
           }
         }
       },
@@ -1642,12 +1642,12 @@
         ],
         "wordMeanings": ["take", "chicken breast"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/street-food/chicken-breast-male-adef571ef58f.mp3",
+          "url": "https://audio.streetthai.app/preview/street-food/chicken-breast-male-1af9cceaa3e2.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.26, 0.46, 0.66, 0.96],
-            "ends": [0.46, 0.64, 0.96, 1.2],
-            "length": 1.31
+            "starts": [0.2, 0.54, 0.84, 1.24],
+            "ends": [0.54, 0.84, 1.24, 1.56],
+            "length": 1.8
           }
         }
       },
@@ -1722,12 +1722,12 @@
         ],
         "wordMeanings": ["take", "boiled egg"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/street-food/boiled-egg-male-be3d127918cd.mp3",
+          "url": "https://audio.streetthai.app/preview/street-food/boiled-egg-male-04e5a8d00746.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.26, 0.44, 0.74, 1.02],
-            "ends": [0.44, 0.74, 1.02, 1.24],
-            "length": 1.38
+            "starts": [0.14, 0.38, 0.84, 1.22],
+            "ends": [0.38, 0.84, 1.22, 1.52],
+            "length": 1.78
           }
         }
       },
@@ -1807,12 +1807,12 @@
         ],
         "wordMeanings": ["holy basil", "minced pork"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-kra-pao-minced-pork-male-d101e032c020.mp3",
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-kra-pao-minced-pork-male-042ac171f67c.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.26, 0.4, 0.72, 0.96, 1.24],
-            "ends": [0.4, 0.72, 0.96, 1.24, 1.5],
-            "length": 1.67
+            "starts": [0.1, 0.26, 0.68, 1.06, 1.4],
+            "ends": [0.26, 0.68, 1.02, 1.4, 1.7],
+            "length": 1.91
           }
         }
       },
@@ -2222,12 +2222,12 @@
         ],
         "wordMeanings": ["rice", "oily", "chicken"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-man-gai-male-1657163c6b55.mp3",
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-man-gai-male-2dba1809066a.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.28, 0.52, 0.7, 1.04],
-            "ends": [0.52, 0.7, 1.04, 1.26],
-            "length": 1.41
+            "starts": [0.18, 0.58, 0.88, 1.26],
+            "ends": [0.58, 0.88, 1.26, 1.6],
+            "length": 1.75
           }
         }
       },
@@ -2547,12 +2547,12 @@
         ],
         "wordMeanings": ["rice", "stir fry", "seafood"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-pad-seafood-male-0598760824c6.mp3",
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-khao-pad-seafood-male-45dd68683c81.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.28, 0.56, 0.76, 0.88, 1.16],
-            "ends": [0.56, 0.76, 0.86, 1.14, 1.4],
-            "length": 1.54
+            "starts": [0.24, 0.7, 0.96, 1.1, 1.48],
+            "ends": [0.7, 0.96, 1.1, 1.48, 1.8],
+            "length": 1.99
           }
         }
       },
@@ -3247,12 +3247,12 @@
         ],
         "wordMeanings": ["stir fry", "soy sauce", "chicken"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-see-ew-chicken-male-43adc766fee0.mp3",
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-pad-see-ew-chicken-male-f0f69b13712d.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.28, 0.54, 0.7, 0.94, 1.28],
-            "ends": [0.54, 0.7, 0.94, 1.28, 1.5],
-            "length": 1.67
+            "starts": [0.14, 0.48, 0.74, 1.06, 1.46],
+            "ends": [0.48, 0.74, 1.06, 1.46, 1.78],
+            "length": 2.01
           }
         }
       },
@@ -3597,12 +3597,12 @@
         ],
         "wordMeanings": ["tom yum", "seafood"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/thin-slice/order-tom-yum-seafood-male-b5f87796c2ec.mp3",
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-tom-yum-seafood-male-1beaa91269c4.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.28, 0.54, 0.76, 0.86, 1.14],
-            "ends": [0.54, 0.76, 0.86, 1.14, 1.38],
-            "length": 1.54
+            "starts": [0.08, 0.48, 0.78, 0.92, 1.3],
+            "ends": [0.46, 0.78, 0.92, 1.3, 1.64],
+            "length": 1.88
           }
         }
       },
@@ -3638,12 +3638,12 @@
         ],
         "wordMeanings": ["tom yum", "seafood"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/thin-slice/order-tom-yum-seafood-female-0fcb430ad786.mp3",
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-tom-yum-seafood-female-69b55e4e5e8a.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.1, 0.34, 0.56, 0.66, 0.98],
-            "ends": [0.34, 0.56, 0.66, 0.98, 1.24],
-            "length": 1.36
+            "starts": [0.1, 0.46, 0.76, 0.88, 1.28],
+            "ends": [0.44, 0.74, 0.88, 1.28, 1.56],
+            "length": 1.72
           }
         }
       }
@@ -4742,12 +4742,12 @@
         ],
         "wordMeanings": ["thin noodles", "waterfall", "pork"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/thin-slice/order-boat-noodles-pork-male-cb4df5779a1b.mp3",
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-boat-noodles-pork-male-fddfe5675049.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.26, 0.52, 0.74, 0.92, 1.12, 1.42],
-            "ends": [0.5, 0.74, 0.92, 1.12, 1.42, 1.64],
-            "length": 1.78
+            "starts": [0.2, 0.5, 1.06, 1.34, 1.6, 1.98],
+            "ends": [0.5, 1.06, 1.34, 1.58, 1.98, 2.26],
+            "length": 2.38
           }
         }
       },
@@ -5047,12 +5047,12 @@
         ],
         "wordMeanings": ["thin noodles", "tom yum", "seafood"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/thin-slice/order-tom-yum-noodles-seafood-male-e40bfaaff7dd.mp3",
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-tom-yum-noodles-seafood-male-5de943aaa654.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.26, 0.52, 0.84, 1.06, 1.26, 1.34, 1.62],
-            "ends": [0.5, 0.84, 1.06, 1.26, 1.34, 1.62, 1.84],
-            "length": 1.96
+            "starts": [0.2, 0.52, 0.98, 1.28, 1.52, 1.62, 1.98],
+            "ends": [0.5, 0.98, 1.28, 1.52, 1.62, 1.98, 2.32],
+            "length": 2.48
           }
         }
       },
@@ -5188,12 +5188,12 @@
         ],
         "wordMeanings": ["massaman", "chicken"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/thin-slice/order-massaman-curry-chicken-female-113d997bec51.mp3",
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-massaman-curry-chicken-female-8465514f5f90.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.2, 0.34, 0.44, 0.82, 1.2],
-            "ends": [0.34, 0.44, 0.82, 1.18, 1.4],
-            "length": 1.54
+            "starts": [0.2, 0.38, 0.46, 0.96, 1.38],
+            "ends": [0.38, 0.46, 0.96, 1.38, 1.62],
+            "length": 1.83
           }
         }
       }
@@ -5278,12 +5278,12 @@
         ],
         "wordMeanings": ["massaman", "beef"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/thin-slice/order-massaman-curry-beef-female-d24d38e67f82.mp3",
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-massaman-curry-beef-female-5cbbb467322a.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.18, 0.28, 0.48, 0.74, 1.14],
-            "ends": [0.28, 0.44, 0.74, 1.14, 1.36],
-            "length": 1.49
+            "starts": [0.18, 0.4, 0.5, 0.96, 1.48],
+            "ends": [0.4, 0.48, 0.96, 1.46, 1.74],
+            "length": 1.93
           }
         }
       }
@@ -5487,12 +5487,12 @@
         ],
         "wordMeanings": ["boiled", "galangal", "seafood"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/thin-slice/order-tom-kha-seafood-male-7bf040c18598.mp3",
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-tom-kha-seafood-male-406f74139747.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.26, 0.58, 0.84, 0.94, 1.22],
-            "ends": [0.56, 0.84, 0.94, 1.22, 1.46],
-            "length": 1.59
+            "starts": [0.12, 0.5, 0.84, 0.98, 1.34],
+            "ends": [0.5, 0.84, 0.98, 1.34, 1.68],
+            "length": 1.85
           }
         }
       },
@@ -5572,12 +5572,12 @@
         ],
         "wordMeanings": ["panang", "pork"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/thin-slice/order-panang-curry-pork-male-f18c59caa9dd.mp3",
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-panang-curry-pork-male-f7641902af0f.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.28, 0.4, 0.7, 1.02],
-            "ends": [0.4, 0.7, 1.02, 1.26],
-            "length": 1.44
+            "starts": [0.16, 0.34, 0.8, 1.2],
+            "ends": [0.34, 0.8, 1.2, 1.6],
+            "length": 1.83
           }
         }
       },
@@ -5807,12 +5807,12 @@
         ],
         "wordMeanings": ["minced meat salad", "pork"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/thin-slice/order-larb-pork-male-dd0a94c43944.mp3",
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-larb-pork-male-f8f0a22e6fb3.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.28, 0.6, 0.9],
-            "ends": [0.58, 0.9, 1.14],
-            "length": 1.31
+            "starts": [0.34, 0.76, 1.2],
+            "ends": [0.74, 1.18, 1.52],
+            "length": 1.72
           }
         }
       },
@@ -6337,12 +6337,12 @@
         ],
         "wordMeanings": ["Chinese kale", "pork", "crispy"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/thin-slice/order-kana-crispy-pork-male-ae972e1a17dd.mp3",
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-kana-crispy-pork-male-7b514d52be68.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.28, 0.42, 0.64, 0.8, 1.24],
-            "ends": [0.42, 0.64, 0.8, 1.24, 1.5],
-            "length": 1.72
+            "starts": [0.14, 0.32, 0.64, 0.92, 1.4],
+            "ends": [0.32, 0.64, 0.84, 1.38, 1.66],
+            "length": 1.8
           }
         }
       },
@@ -6517,12 +6517,12 @@
         ],
         "wordMeanings": ["rice", "sticky", "mango"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/thin-slice/order-mango-sticky-rice-male-6d98d21d0352.mp3",
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-mango-sticky-rice-male-f19ab95ec388.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.28, 0.48, 0.74, 0.86, 1.2],
-            "ends": [0.48, 0.74, 0.86, 1.2, 1.42],
-            "length": 1.62
+            "starts": [0.2, 0.52, 0.94, 1.14, 1.6],
+            "ends": [0.48, 0.94, 1.14, 1.6, 1.92],
+            "length": 2.09
           }
         }
       },
@@ -6597,12 +6597,12 @@
         ],
         "wordMeanings": ["tea", "iced"],
         "clip": {
-          "url": "https://audio.streetthai.app/preview/thin-slice/order-thai-iced-tea-male-9b6c25461237.mp3",
+          "url": "https://audio.streetthai.app/preview/thin-slice/order-thai-iced-tea-male-47cb1724ac5b.mp3",
           "source": "preview",
           "timing": {
-            "starts": [0.28, 0.52, 0.92],
-            "ends": [0.52, 0.9, 1.16],
-            "length": 1.31
+            "starts": [0.3, 0.6, 1.08],
+            "ends": [0.6, 1.08, 1.44],
+            "length": 1.7
           }
         }
       },

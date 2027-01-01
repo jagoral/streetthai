@@ -35,6 +35,10 @@
     "characters": 54,
     "credits": 25
   },
+  "about-me 2027-01-01T11:45:17.533Z": {
+    "characters": 42,
+    "credits": 21
+  },
   "animals 2026-12-25T18:19:41.233Z": {
     "characters": 534,
     "credits": 270
@@ -51,17 +55,33 @@
     "characters": 554,
     "credits": 284
   },
+  "building-numbers 2027-01-01T11:45:28.445Z": {
+    "characters": 93,
+    "credits": 48
+  },
   "clothes 2026-12-25T10:32:58.200Z": {
     "characters": 607,
     "credits": 305
+  },
+  "clothes 2027-01-01T11:45:41.104Z": {
+    "characters": 19,
+    "credits": 10
   },
   "coffee 2026-12-25T09:45:03.932Z": {
     "characters": 480,
     "credits": 252
   },
+  "coffee 2027-01-01T11:45:48.149Z": {
+    "characters": 30,
+    "credits": 16
+  },
   "colours 2026-12-25T10:03:14.403Z": {
     "characters": 500,
     "credits": 262
+  },
+  "colours 2027-01-01T11:46:05.472Z": {
+    "characters": 36,
+    "credits": 18
   },
   "colours-clothes 2026-12-25T09:53:16.618Z": {
     "characters": 1473,
@@ -135,6 +155,10 @@
     "characters": 18,
     "credits": 10
   },
+  "core-words 2027-01-01T11:25:34.698Z": {
+    "characters": 76,
+    "credits": 39
+  },
   "counting-words 2026-12-25T09:39:25.056Z": {
     "characters": 507,
     "credits": 253
@@ -171,6 +195,10 @@
     "characters": 58,
     "credits": 30
   },
+  "countries 2027-01-01T11:37:24.875Z": {
+    "characters": 64,
+    "credits": 29
+  },
   "days 2026-12-25T09:46:57.873Z": {
     "characters": 884,
     "credits": 440
@@ -182,6 +210,14 @@
   "days 2026-12-25T10:58:37.989Z": {
     "characters": 60,
     "credits": 30
+  },
+  "days 2027-01-01T11:42:59.589Z": {
+    "characters": 96,
+    "credits": 49
+  },
+  "days 2027-01-01T11:43:22.254Z": {
+    "characters": 99,
+    "credits": 50
   },
   "drinks 2026-12-25T17:52:23.153Z": {
     "characters": 594,
@@ -207,6 +243,10 @@
     "characters": 22,
     "credits": 12
   },
+  "drinks 2027-01-01T11:46:21.211Z": {
+    "characters": 34,
+    "credits": 18
+  },
   "errands 2026-12-25T09:27:22.011Z": {
     "characters": 1859,
     "credits": 897
@@ -227,6 +267,14 @@
     "characters": 19,
     "credits": 12
   },
+  "family 2027-01-01T11:46:34.078Z": {
+    "characters": 56,
+    "credits": 28
+  },
+  "family 2027-01-01T11:54:53.635Z": {
+    "characters": 28,
+    "credits": 15
+  },
   "feelings 2026-12-25T10:02:53.552Z": {
     "characters": 597,
     "credits": 313
@@ -246,6 +294,10 @@
   "first-days 2026-12-27T15:07:34.275Z": {
     "characters": 45,
     "credits": 22
+  },
+  "first-days 2027-01-01T11:46:51.810Z": {
+    "characters": 89,
+    "credits": 43
   },
   "foods 2026-12-25T09:45:20.687Z": {
     "characters": 508,
@@ -271,6 +323,10 @@
     "characters": 722,
     "credits": 348
   },
+  "free-time 2027-01-01T11:47:02.519Z": {
+    "characters": 81,
+    "credits": 38
+  },
   "free-time-activities 2026-12-25T15:11:24.503Z": {
     "characters": 46,
     "credits": 24
@@ -290,6 +346,18 @@
   "free-time-activities 2026-12-27T08:56:03.264Z": {
     "characters": 104,
     "credits": 52
+  },
+  "free-time-activities 2027-01-01T11:44:48.933Z": {
+    "characters": 80,
+    "credits": 42
+  },
+  "free-time-activities 2027-01-01T11:45:04.181Z": {
+    "characters": 36,
+    "credits": 18
+  },
+  "free-time-activities 2027-01-01T11:54:22.779Z": {
+    "characters": 15,
+    "credits": 8
   },
   "fried-grilled-boiled 2026-12-26T02:12:18.689Z": {
     "characters": 534,
@@ -311,6 +379,10 @@
     "characters": 138,
     "credits": 67
   },
+  "fruit 2027-01-01T11:47:09.121Z": {
+    "characters": 22,
+    "credits": 11
+  },
   "fruits 2026-12-25T09:46:21.873Z": {
     "characters": 540,
     "credits": 282
@@ -318,6 +390,10 @@
   "fruits 2026-12-25T09:50:39.588Z": {
     "characters": 23,
     "credits": 12
+  },
+  "fruits 2027-01-01T11:47:15.382Z": {
+    "characters": 62,
+    "credits": 32
   },
   "getting-around 2026-12-25T08:29:31.483Z": {
     "characters": 2719,
@@ -334,6 +410,10 @@
   "good-bad-easy-difficult 2026-12-25T10:06:01.154Z": {
     "characters": 22,
     "credits": 13
+  },
+  "good-bad-easy-difficult 2027-01-01T11:47:23.784Z": {
+    "characters": 42,
+    "credits": 23
   },
   "greetings 2026-12-25T07:55:53.486Z": {
     "characters": 2683,
@@ -363,6 +443,50 @@
     "characters": 36,
     "credits": 19
   },
+  "greetings 2027-01-01T11:38:45.156Z": {
+    "characters": 122,
+    "credits": 58
+  },
+  "greetings 2027-01-01T11:39:06.865Z": {
+    "characters": 126,
+    "credits": 60
+  },
+  "greetings 2027-01-01T11:39:22.034Z": {
+    "characters": 155,
+    "credits": 73
+  },
+  "greetings 2027-01-01T11:39:39.824Z": {
+    "characters": 128,
+    "credits": 61
+  },
+  "greetings 2027-01-01T11:39:58.747Z": {
+    "characters": 135,
+    "credits": 64
+  },
+  "greetings 2027-01-01T11:40:15.144Z": {
+    "characters": 130,
+    "credits": 62
+  },
+  "greetings 2027-01-01T11:40:30.080Z": {
+    "characters": 115,
+    "credits": 56
+  },
+  "greetings 2027-01-01T11:40:46.364Z": {
+    "characters": 135,
+    "credits": 64
+  },
+  "greetings 2027-01-01T11:41:06.329Z": {
+    "characters": 24,
+    "credits": 12
+  },
+  "greetings 2027-01-01T11:54:00.463Z": {
+    "characters": 120,
+    "credits": 59
+  },
+  "greetings 2027-01-01T11:54:10.972Z": {
+    "characters": 24,
+    "credits": 12
+  },
   "health 2026-12-25T08:39:02.207Z": {
     "characters": 1489,
     "credits": 720
@@ -379,6 +503,10 @@
     "characters": 53,
     "credits": 25
   },
+  "health 2027-01-01T11:47:45.816Z": {
+    "characters": 20,
+    "credits": 10
+  },
   "home 2026-12-25T08:35:02.739Z": {
     "characters": 1728,
     "credits": 818
@@ -390,6 +518,10 @@
   "home 2026-12-26T03:25:30.274Z": {
     "characters": 147,
     "credits": 70
+  },
+  "home 2027-01-01T11:47:59.888Z": {
+    "characters": 89,
+    "credits": 41
   },
   "hotel 2026-12-25T09:07:37.583Z": {
     "characters": 1684,
@@ -418,6 +550,10 @@
   "hotel 2026-12-26T03:25:16.490Z": {
     "characters": 87,
     "credits": 43
+  },
+  "hotel 2027-01-01T11:48:08.415Z": {
+    "characters": 28,
+    "credits": 13
   },
   "i-you-we 2026-12-25T18:06:51.712Z": {
     "characters": 221,
@@ -483,9 +619,29 @@
     "characters": 33,
     "credits": 16
   },
+  "introducing-yourself 2027-01-01T11:42:03.327Z": {
+    "characters": 119,
+    "credits": 58
+  },
+  "introducing-yourself 2027-01-01T11:42:19.415Z": {
+    "characters": 121,
+    "credits": 58
+  },
+  "introducing-yourself 2027-01-01T11:42:39.098Z": {
+    "characters": 27,
+    "credits": 13
+  },
   "jobs 2026-12-25T10:30:58.864Z": {
     "characters": 638,
     "credits": 326
+  },
+  "jobs 2027-01-01T11:43:40.077Z": {
+    "characters": 78,
+    "credits": 41
+  },
+  "jobs 2027-01-01T11:44:03.677Z": {
+    "characters": 88,
+    "credits": 44
   },
   "joining-words 2026-12-25T10:04:41.899Z": {
     "characters": 386,
@@ -522,6 +678,10 @@
   "muay-thai 2026-12-27T13:05:49.825Z": {
     "characters": 57,
     "credits": 27
+  },
+  "muay-thai 2027-01-01T11:48:17.053Z": {
+    "characters": 17,
+    "credits": 9
   },
   "numbers 2026-12-25T09:12:54.002Z": {
     "characters": 860,
@@ -567,6 +727,10 @@
     "characters": 119,
     "credits": 59
   },
+  "opinions 2027-01-01T11:48:23.897Z": {
+    "characters": 69,
+    "credits": 34
+  },
   "opposites 2026-12-26T02:12:01.652Z": {
     "characters": 513,
     "credits": 266
@@ -578,6 +742,10 @@
   "out-and-about 2026-12-25T17:29:21.659Z": {
     "characters": 327,
     "credits": 158
+  },
+  "out-and-about 2027-01-01T11:48:32.805Z": {
+    "characters": 54,
+    "credits": 25
   },
   "people 2026-12-25T15:17:18.626Z": {
     "characters": 414,
@@ -611,6 +779,18 @@
     "characters": 22,
     "credits": 12
   },
+  "places-in-town 2027-01-01T11:44:21.817Z": {
+    "characters": 82,
+    "credits": 42
+  },
+  "places-in-town 2027-01-01T11:44:36.328Z": {
+    "characters": 56,
+    "credits": 29
+  },
+  "places-in-town 2027-01-01T11:54:30.607Z": {
+    "characters": 15,
+    "credits": 8
+  },
   "plans 2026-12-25T08:37:09.937Z": {
     "characters": 2385,
     "credits": 1148
@@ -626,6 +806,18 @@
   "plans 2026-12-25T17:29:34.349Z": {
     "characters": 461,
     "credits": 221
+  },
+  "plans 2027-01-01T11:48:39.309Z": {
+    "characters": 111,
+    "credits": 55
+  },
+  "plans 2027-01-01T11:48:48.126Z": {
+    "characters": 15,
+    "credits": 8
+  },
+  "plans 2027-01-01T11:54:40.462Z": {
+    "characters": 15,
+    "credits": 8
   },
   "question-words 2026-12-25T09:38:51.548Z": {
     "characters": 438,
@@ -735,6 +927,10 @@
     "characters": 136,
     "credits": 63
   },
+  "special-days 2027-01-01T11:48:54.161Z": {
+    "characters": 28,
+    "credits": 13
+  },
   "street-food 2026-12-25T08:26:54.687Z": {
     "characters": 2338,
     "credits": 1109
@@ -774,6 +970,18 @@
   "street-food 2026-12-27T10:44:07.931Z": {
     "characters": 128,
     "credits": 63
+  },
+  "street-food 2027-01-01T11:41:20.451Z": {
+    "characters": 121,
+    "credits": 57
+  },
+  "street-food 2027-01-01T11:41:36.683Z": {
+    "characters": 112,
+    "credits": 54
+  },
+  "street-food 2027-01-01T11:41:51.076Z": {
+    "characters": 108,
+    "credits": 53
   },
   "tastes 2026-12-25T09:45:39.939Z": {
     "characters": 521,
@@ -1012,6 +1220,94 @@
     "characters": 218,
     "credits": 105
   },
+  "thin-slice 2027-01-01T11:49:14.683Z": {
+    "characters": 119,
+    "credits": 58
+  },
+  "thin-slice 2027-01-01T11:49:23.861Z": {
+    "characters": 127,
+    "credits": 61
+  },
+  "thin-slice 2027-01-01T11:49:34.851Z": {
+    "characters": 117,
+    "credits": 57
+  },
+  "thin-slice 2027-01-01T11:49:48.743Z": {
+    "characters": 113,
+    "credits": 56
+  },
+  "thin-slice 2027-01-01T11:49:58.434Z": {
+    "characters": 112,
+    "credits": 55
+  },
+  "thin-slice 2027-01-01T11:50:07.955Z": {
+    "characters": 122,
+    "credits": 60
+  },
+  "thin-slice 2027-01-01T11:50:17.957Z": {
+    "characters": 115,
+    "credits": 56
+  },
+  "thin-slice 2027-01-01T11:50:28.156Z": {
+    "characters": 125,
+    "credits": 60
+  },
+  "thin-slice 2027-01-01T11:50:37.379Z": {
+    "characters": 136,
+    "credits": 64
+  },
+  "thin-slice 2027-01-01T11:50:46.783Z": {
+    "characters": 127,
+    "credits": 61
+  },
+  "thin-slice 2027-01-01T11:50:57.725Z": {
+    "characters": 142,
+    "credits": 67
+  },
+  "thin-slice 2027-01-01T11:51:09.744Z": {
+    "characters": 140,
+    "credits": 66
+  },
+  "thin-slice 2027-01-01T11:51:19.840Z": {
+    "characters": 125,
+    "credits": 60
+  },
+  "thin-slice 2027-01-01T11:51:27.727Z": {
+    "characters": 130,
+    "credits": 62
+  },
+  "thin-slice 2027-01-01T11:51:36.031Z": {
+    "characters": 126,
+    "credits": 61
+  },
+  "thin-slice 2027-01-01T11:51:44.449Z": {
+    "characters": 124,
+    "credits": 59
+  },
+  "thin-slice 2027-01-01T11:51:53.525Z": {
+    "characters": 133,
+    "credits": 63
+  },
+  "thin-slice 2027-01-01T11:52:02.707Z": {
+    "characters": 134,
+    "credits": 64
+  },
+  "thin-slice 2027-01-01T11:52:12.107Z": {
+    "characters": 142,
+    "credits": 68
+  },
+  "thin-slice 2027-01-01T11:52:23.585Z": {
+    "characters": 147,
+    "credits": 68
+  },
+  "thin-slice 2027-01-01T11:52:31.051Z": {
+    "characters": 24,
+    "credits": 12
+  },
+  "thin-slice 2027-01-01T11:54:46.676Z": {
+    "characters": 23,
+    "credits": 11
+  },
   "times 2026-12-25T09:46:41.640Z": {
     "characters": 496,
     "credits": 250
@@ -1068,6 +1364,10 @@
     "characters": 31,
     "credits": 16
   },
+  "transport-words 2027-01-01T11:49:00.595Z": {
+    "characters": 39,
+    "credits": 19
+  },
   "useful-verbs 2026-12-25T17:18:44.861Z": {
     "characters": 285,
     "credits": 151
@@ -1108,6 +1408,10 @@
     "characters": 23,
     "credits": 13
   },
+  "weather-and-nature 2027-01-01T11:49:08.632Z": {
+    "characters": 19,
+    "credits": 10
+  },
   "when-and-how-often 2026-12-25T09:39:42.986Z": {
     "characters": 612,
     "credits": 312
@@ -1124,8 +1428,8 @@
     "characters": 63,
     "credits": 30
   },
-  "core-words 2027-01-01T11:25:34.698Z": {
-    "characters": 76,
-    "credits": 39
+  "countries 2027-01-01T11:55:03.752Z": {
+    "characters": 84,
+    "credits": 43
   }
 }
