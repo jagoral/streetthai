@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import coreWords from "../../../src/content/fixtures/core-words.json" with { type: "json" };
+import newLines from "../../../src/content/fixtures/talk-lines.json" with { type: "json" };
 import { committedLibrary } from "../committed.ts";
 import {
   createContentCatalog,
@@ -23,8 +24,10 @@ const packs = await Promise.all(
   committedLibrary.entries.map(async ({ load }) => parseStudioPack(await load())),
 );
 const corePack = parseStudioPack(coreWords);
+const newLinesPack = parseStudioPack(newLines);
 const catalog = createContentCatalog("user-testing", committedLibrary);
 const withCore = createContentCatalog("user-testing", libraryFrom([...packs, corePack]));
+const withNewLines = createContentCatalog("user-testing", libraryFrom([...packs, newLinesPack]));
 
 describe("a line by its id", () => {
   test("gives the first talk to a Learner who says kâ, and each person their own voice", async () => {
@@ -240,6 +243,50 @@ describe("the core lines", () => {
       access: "core",
     });
     expect(loaded).toEqual(["core-words"]);
+  });
+});
+
+describe("the lines that were recorded only for the talks", () => {
+  const ids = newLinesPack.words.map(({ id }) => id);
+
+  test("are found by the ids of the list to record as soon as their pack is there, with a label of their own", async () => {
+    const before = await catalog.loadTalkLines(Object.keys(linesToRecord));
+    const after = await withNewLines.loadTalkLines(Object.keys(linesToRecord));
+    expect(ids).toContain("want-it-spicy");
+    expect(ids.map((id) => before.find(id, "female"))).toEqual(ids.map(() => undefined));
+    const found = ids.map((id) => after.find(id, "female") ?? after.find(id, "male"));
+    expect(found.map((line) => [line?.id, line?.meaning])).toEqual(
+      Object.entries(linesToRecord).filter(([id]) => ids.includes(id)),
+    );
+    expect(new Set(found.map((line) => line?.access))).toEqual(new Set(["talk"]));
+  });
+
+  test("have the voice of the person who says them, and no other", async () => {
+    const { find } = await withNewLines.loadTalkLines(ids);
+    const voicesOf = (id: string) => voices.filter((voice) => find(id, voice) !== undefined);
+    expect(ids.map((id) => [id, voicesOf(id)])).toEqual([
+      ["where-were-you-today", ["male", "female"]],
+      ["went-to-work", ["male", "female"]],
+      ["they-said-eaten", ["male", "female"]],
+      ["want-it-spicy", ["female"]],
+      ["this-is-bank", ["male"]],
+    ]);
+  });
+
+  test("are in no Topic, Word Set, list or count, where somebody would meet them or choose a voice", async () => {
+    const shown = async (of: typeof catalog) => ({
+      topics: of.topics,
+      phrases: of.phrases,
+      wordSets: of.wordSets,
+      dishCount: of.dishCount,
+      priceCount: of.priceCount,
+      lists: await of.loadLists(),
+      ownTopic: await of.loadTopic("talk-lines"),
+      ownWordSet: await of.loadWordSet("talk-lines"),
+      cards: await Promise.all(ids.map((id) => of.getPhrase(id))),
+      meanings: ids.map((id) => of.wordMeaning(id)),
+    });
+    expect(await shown(withNewLines)).toEqual(await shown(catalog));
   });
 });
 

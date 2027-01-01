@@ -22,6 +22,8 @@ import {
   newCoreWords,
   people,
   proposals,
+  talkLines,
+  talkPeople,
   toneItems,
   topics,
   verbFamilies,
@@ -86,6 +88,9 @@ test("every recordable item has its own id", () => {
     ...wordSets.flatMap(({ words }) => words),
     ...introWords,
     ...toneItems,
+    ...newCoreWords,
+    ...coreLines,
+    ...talkLines,
   ].map(({ id }) => id);
   expect(repeated(ids)).toEqual([]);
   expect(repeated(phrases.map(({ meaning }) => meaning))).toEqual([]);
@@ -452,6 +457,8 @@ test("the map holds no Thai script and no allergy wording", () => {
     toneItems,
     newCoreWords,
     coreLines,
+    talkLines,
+    talkPeople,
   ]);
   expect(text).not.toMatch(/\p{Script=Thai}/u);
   expect(text).not.toMatch(/allerg/i);

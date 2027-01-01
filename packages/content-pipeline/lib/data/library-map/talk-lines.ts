@@ -83,7 +83,7 @@ export const talkLines: readonly MapTalkLine[] = [
       "The landlady has heard some news about the learner's colleague, and it is wrong. She asks the learner about it on the stairs.",
     intent:
       "Ask whether it is true what she hears, that the friend from the learner's work has not eaten yet.",
-    readersLiked: "hěn wâa pʉ̂an tîi tam-ngaan yang mâi dâai gin kâao rə̌ə *",
+    readersLiked: "dâai kàao wâa pʉ̂an tîi tam-ngaan yang mâi dâai gin kâao rə̌ə *",
   },
   {
     id: "dont-you-like-mango",
@@ -350,7 +350,7 @@ export const talkLines: readonly MapTalkLine[] = [
       "The learner has lived on the street for two months. Late in the evening the old driver talks warmly about the learner, to himself and his motorbike.",
     intent: "Say that this person belongs to our lane now, with the word for a small side street.",
     leavesOutPoliteWord: true,
-    readersLiked: "kon níi kon sɔɔi rao lɛ́ɛo ná",
+    readersLiked: "kon níi bpen kon nai sɔɔi rao lɛ́ɛo ná",
   },
   {
     id: "called-home",

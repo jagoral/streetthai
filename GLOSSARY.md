@@ -141,7 +141,7 @@ One of the two or three short lines under a verb or a hobby of a **Word Set** th
 _Avoid_: example sentence, conjugation, usage
 
 **Talk Line**:
-A recorded line that a talk names by its id, in the voice of the person who says it: a **Phrase Card**, a **Reply Variant**, a word, a price, a dish order or a line of a **Core Word**.
+A recorded line that a talk names by its id, in the voice of the person who says it: a **Phrase Card**, a **Reply Variant**, a word, a price, a dish order, a line of a **Core Word**, or a line that was recorded only for the talks and stands in no list.
 _Avoid_: utterance, prompt, message
 
 **Near Line**:
