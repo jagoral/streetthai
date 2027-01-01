@@ -38,6 +38,18 @@ const metEach = (...days: readonly number[]): MetLine => ({
 
 const muchLater = dayOf(1_000);
 
+const passedDaily = (days: number): Made =>
+  Array.from({ length: days }, (_, day) => [day + 1, "passed"]);
+
+const knownFrom = (days: number, last = 10) => withDaysMet(undefined, metOn(days, last));
+
+const returning = (id: string, steps: number, dueOn: number, isChecked = true) => ({
+  id,
+  steps: ([0, 1, 2, 3, 4, 5] as const)[steps] ?? 0,
+  dueOn: dayOf(dueOn),
+  isChecked,
+});
+
 const standingAfter = (made: Made, before?: LineChecks) => {
   const standing = standingOf(checked(made, before), muchLater);
   return standing && [standing.steps, Number(standing.dueOn.slice(8)) + monthsOf(standing.dueOn)];
@@ -161,14 +173,11 @@ describe("when a line comes back", () => {
   });
 
   test("one that is said every day still grows, and keeps what it reached for good", () => {
-    const daily = (days: number): Made =>
-      Array.from({ length: days }, (_, day) => [day + 1, "passed"]);
-
-    expect(standingAfter(daily(5))?.[0]).toBe(2);
-    expect(standingAfter(daily(89))?.[0]).toBe(5);
+    expect(standingAfter(passedDaily(5))?.[0]).toBe(2);
+    expect(standingAfter(passedDaily(89))?.[0]).toBe(5);
     for (const days of [maxKeptChecks + 1, 365]) {
-      expect(checked(daily(days))?.passed).toHaveLength(maxKeptChecks);
-      expect(standingAfter(daily(days))?.[0]).toBe(5);
+      expect(checked(passedDaily(days))?.passed).toHaveLength(maxKeptChecks);
+      expect(standingAfter(passedDaily(days))?.[0]).toBe(5);
     }
   });
 });
@@ -218,10 +227,8 @@ describe("a line that could not be said aloud", () => {
 });
 
 describe("a line that the app knows from before", () => {
-  const before = (days: number, last = 10) => withDaysMet(undefined, metOn(days, last));
-
   test("counts as step 1 from two days on, as step 2 from four, and never higher", () => {
-    expect([1, 2, 3, 4, 5, 40].map((days) => standingAfter([], before(days))?.[0])).toEqual([
+    expect([1, 2, 3, 4, 5, 40].map((days) => standingAfter([], knownFrom(days))?.[0])).toEqual([
       undefined,
       1,
       1,
@@ -232,15 +239,15 @@ describe("a line that the app knows from before", () => {
   });
 
   test("comes back as long after its last day as one of that step", () => {
-    expect(standingAfter([], before(2))).toEqual([1, 13]);
-    expect(standingAfter([], before(4))).toEqual([2, 18]);
+    expect(standingAfter([], knownFrom(2))).toEqual([1, 13]);
+    expect(standingAfter([], knownFrom(4))).toEqual([2, 18]);
   });
 
   test("goes on from there with its first check", () => {
-    expect(standingAfter([[20, "passed"]], before(4))).toEqual([3, 41]);
-    expect(standingAfter([[20, "unsure"]], before(4))).toEqual([2, 21]);
-    expect(standingAfter([[20, "failed"]], before(4))).toEqual([1, 21]);
-    expect(standingAfter([[12, "passed"]], before(4))).toEqual([2, 18]);
+    expect(standingAfter([[20, "passed"]], knownFrom(4))).toEqual([3, 41]);
+    expect(standingAfter([[20, "unsure"]], knownFrom(4))).toEqual([2, 21]);
+    expect(standingAfter([[20, "failed"]], knownFrom(4))).toEqual([1, 21]);
+    expect(standingAfter([[12, "passed"]], knownFrom(4))).toEqual([2, 18]);
   });
 
   test("does not fall when another device checked it as a new line", () => {
@@ -522,18 +529,12 @@ describe("a clock that is wrong", () => {
 });
 
 describe("the order in which lines come back", () => {
-  const line = (id: string, steps: number, dueOn: number, isChecked = true) => ({
-    id,
-    steps: ([0, 1, 2, 3, 4, 5] as const)[steps] ?? 0,
-    dueOn: dayOf(dueOn),
-    isChecked,
-  });
   const lines = [
-    line("strong", 4, 18),
-    line("not-yet", 1, 21),
-    line("longest", 0, 12),
-    line("today", 2, 20),
-    line("also-longest", 3, 12),
+    returning("strong", 4, 18),
+    returning("not-yet", 1, 21),
+    returning("longest", 0, 12),
+    returning("today", 2, 20),
+    returning("also-longest", 3, 12),
   ];
   const ids = (daysAway: number) => inOrderOfReturn(lines, dayOf(20), daysAway).map(({ id }) => id);
 
@@ -547,10 +548,10 @@ describe("the order in which lines come back", () => {
   });
 
   test("a line that was never checked stands behind those with a day of their own", () => {
-    const old = line("met-in-spring", 2, 1, false);
+    const old = returning("met-in-spring", 2, 1, false);
 
     expect(
-      inOrderOfReturn([old, line("new-yesterday", 0, 20)], dayOf(20), 1).map(({ id }) => id),
+      inOrderOfReturn([old, returning("new-yesterday", 0, 20)], dayOf(20), 1).map(({ id }) => id),
     ).toEqual(["new-yesterday", "met-in-spring"]);
   });
 });
