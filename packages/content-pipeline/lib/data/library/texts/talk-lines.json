@@ -1,0 +1,186 @@
+{
+  "again-already": {
+    "meaning": "Again?",
+    "line": "อีก=ìik:l=again แล้ว=lɛ́ɛo:h=already เหรอ=rə̌ə:r=is_it *"
+  },
+  "and-you-golf": {
+    "meaning": "And you, Golf?",
+    "line": "แล้ว=lɛ́ɛo:h=and_then กอล์ฟ=gɔ́ɔp:h=Golf ล่ะ=lâ:f=what_about *"
+  },
+  "and-you-ploy": {
+    "meaning": "And you, Ploy?",
+    "line": "แล้ว=lɛ́ɛo:h=and_then พลอย=plɔɔi:m=Ploy ล่ะ=lâ:f=what_about *"
+  },
+  "are-you-married": {
+    "meaning": "Are you married?",
+    "line": "แต่งงาน=dtɛ̀ng:l-ngaan:m=marry หรือ=rʉ̌ʉ:r=or ยัง=yang:m=not_yet *"
+  },
+  "called-home": {
+    "meaning": "I called my family today.",
+    "line": "วันนี้=wan:m-níi:h=today โทร=too:m=call_by_phone คุย=kui:m=chat กับ=gàp:l=with ที่บ้าน=tîi:f-bâan:f=people_at_home *"
+  },
+  "did-paperwork": {
+    "meaning": "I had paperwork to do.",
+    "line": "ไป=bpai:m=go ทำ=tam:m=do เอกสาร=èek:l-gà:l-sǎan:r=paperwork มา=maa:m=come *"
+  },
+  "dont-let-him-know": {
+    "meaning": "Don't let him find out!",
+    "line": "อย่า=yàa:l=do_not ให้=hâi:f=let ลุง=lung:m=uncle รู้=rúu:h=know นะ=ná:h=okay?"
+  },
+  "dont-you-like-mango": {
+    "meaning": "I hear you don't like mango?",
+    "line": "ได้=dâai:f=get ข่าว=kàao:l=news ว่า=wâa:f=that ไม่=mâi:f=not ชอบ=chɔ̂ɔp:f=like มะม่วง=má:h-mûang:f=mango เหรอ=rə̌ə:r=is_it *"
+  },
+  "eat-it-like-this": {
+    "meaning": "You eat it like this.",
+    "line": "กิน=gin:m=eat แบบนี้=bɛ̀ɛp:l-níi:h=like_this *"
+  },
+  "everybody-knows": {
+    "meaning": "Everybody knows.",
+    "line": "เขา=káo:h=he_she_they รู้=rúu:h=know กัน=gan:m=together หมด=mòt:l=all แล้ว=lɛ́ɛo:h=already *"
+  },
+  "free-this-evening": {
+    "meaning": "I'm free this evening after all.",
+    "line": "เย็น=yen:m=evening นี้=níi:h=this ว่าง=wâang:f=free แล้ว=lɛ́ɛo:h=now นะ=ná:h=friendly_word *"
+  },
+  "friends-birthday": {
+    "meaning": "I was at a friend's birthday party.",
+    "line": "ไป=bpai:m=go งาน=ngaan:m=party วันเกิด=wan:m-gə̀ət:l=birthday เพื่อน=pʉ̂an:f=friend มา=maa:m=come *"
+  },
+  "hasnt-your-colleague-eaten": {
+    "meaning": "I hear your colleague hasn't eaten yet?",
+    "line": "เห็น=hěn:r=see ว่า=wâa:f=that เพื่อน=pʉ̂an:f=friend ที่=tîi:f=at ทำงาน=tam:m-ngaan:m=work ยัง=yang:m=still ไม่=mâi:f=not ได้=dâai:f=did กิน=gin:m=eat ข้าว=kâao:f=meal เหรอ=rə̌ə:r=is_it *"
+  },
+  "have-you-eaten-older": {
+    "meaning": "Have you eaten yet? (to somebody older)",
+    "line": "พี่=pîi:f=you กิน=gin:m=eat ข้าว=kâao:f=meal หรือ=rʉ̌ʉ:r=or ยัง=yang:m=not_yet *"
+  },
+  "he-isnt-in": {
+    "meaning": "He isn't in.",
+    "line": "ไม่=mâi:f=not อยู่=yùu:l=at_home *"
+  },
+  "how-was-your-day": {
+    "meaning": "How was your day?",
+    "line": "วันนี้=wan:m-níi:h=today เป็น=bpen:m=be ไง=ngai:m=how บ้าง=bâang:f=some *"
+  },
+  "i-hear-you-had-noodles": {
+    "meaning": "I hear you went for noodles?",
+    "line": "ได้=dâai:f=get ข่าว=kàao:l=news ว่า=wâa:f=that ไป=bpai:m=go กิน=gin:m=eat ก๋วยเตี๋ยว=gǔai:r-dtǐao:r=noodles มา=maa:m=come เหรอ=rə̌ə:r=is_it *"
+  },
+  "i-know-already": {
+    "meaning": "I know.",
+    "line": "รู้=rúu:h=know อยู่=yùu:l=right_now แล้ว=lɛ́ɛo:h=already *"
+  },
+  "ill-open-the-room": {
+    "meaning": "I'll open the room for the technician.",
+    "line": "เดี๋ยว=dǐao:r=in_a_moment เปิด=bpə̀ət:l=open ห้อง=hɔ̂ng:f=room ให้=hâi:f=for ช่าง=châng:f=technician เอง=eeng:m=myself นะ=ná:h=okay? *"
+  },
+  "ill-start-eating": {
+    "meaning": "I'll start eating, then, OK?",
+    "line": "งั้น=ngán:h=in_that_case กิน=gin:m=eat ก่อน=gɔ̀ɔn:l=first นะ=ná:h=okay? *"
+  },
+  "im-married": {
+    "meaning": "Yes, I am. (married)",
+    "line": "แต่ง=dtɛ̀ng:l=marry แล้ว=lɛ́ɛo:h=already *"
+  },
+  "is-golf-good": {
+    "meaning": "Is Golf good at boxing?",
+    "line": "กอล์ฟ=gɔ́ɔp:h=Golf ต่อย=dtɔ̀i:l=punch มวย=muai:m=boxing เก่ง=gèng:l=skilled ไหม=mái:h=yes_or_no? *"
+  },
+  "is-thailand-hot": {
+    "meaning": "Is Thailand hot for you?",
+    "line": "เมือง=mʉang:m=country ไทย=tai:m=Thai ร้อน=rɔ́ɔn:h=hot ไหม=mái:h=yes_or_no? *"
+  },
+  "ive-eaten": {
+    "meaning": "I've eaten.",
+    "line": "กิน=gin:m=eat แล้ว=lɛ́ɛo:h=already *"
+  },
+  "mint-and-beam": {
+    "meaning": "This is Mint, and this is Beam.",
+    "line": "นี่=nîi:f=this มิ้นท์=mín:h=Mint _ นี่=nîi:f=this บีม=biim:m=Beam *"
+  },
+  "my-daughter": {
+    "meaning": "My daughter.",
+    "line": "ลูกสาว=lûuk:f-sǎao:r=daughter *"
+  },
+  "no-no": {
+    "meaning": "No, no.",
+    "line": "เปล่า=bplàao:l=no *"
+  },
+  "not-spicy-ready": {
+    "meaning": "The not-spicy one is ready!",
+    "line": "ไม่=mâi:f=not เผ็ด=pèt:l=spicy _ ได้=dâai:f=ready แล้ว=lɛ́ɛo:h=now *"
+  },
+  "not-yet-come-along": {
+    "meaning": "Not yet. Shall we go and eat together?",
+    "line": "ยัง=yang:m=not_yet เลย=ləəi:m=at_all _ ไป=bpai:m=go กิน=gin:m=eat ด้วยกัน=dûai:f-gan:m=together ไหม=mái:h=yes_or_no?"
+  },
+  "one-of-us-now": {
+    "meaning": "This one is one of us now. (from our street)",
+    "line": "คน=kon:m=person นี้=níi:h=this คน=kon:m=person ซอย=sɔɔi:m=lane เรา=rao:m=our แล้ว=lɛ́ɛo:h=now นะ=ná:h=friendly_word"
+  },
+  "power-was-out": {
+    "meaning": "The power was out today.",
+    "line": "วันนี้=wan:m-níi:h=today ไฟ=fai:m=electricity ดับ=dàp:l=go_out *"
+  },
+  "shes-nine": {
+    "meaning": "She's only nine.",
+    "line": "เก้า=gâao:f=nine ขวบ=kùap:l=years_old เอง=eeng:m=that's_all"
+  },
+  "so-many-questions": {
+    "meaning": "So many questions!",
+    "line": "ถาม=tǎam:r=ask เยอะ=yə́:h=a_lot จัง=jang:m=so"
+  },
+  "so-what-did-they-say": {
+    "meaning": "So what did they say?",
+    "line": "แล้ว=lɛ́ɛo:h=and_then เขา=káo:h=he_she_they ว่า=wâa:f=say ไง=ngai:m=how *"
+  },
+  "sounds-good": {
+    "meaning": "Sounds good!",
+    "line": "น่ากิน=nâa:f-gin:m=appetizing จัง=jang:m=so เลย=ləəi:m=really *"
+  },
+  "they-said-eaten": {
+    "meaning": "They said they had eaten already.",
+    "line": "เขา=káo:h=he_she_they บอก=bɔ̀ɔk:l=tell ว่า=wâa:f=that กิน=gin:m=eat แล้ว=lɛ́ɛo:h=already *"
+  },
+  "they-spoke-fast": {
+    "meaning": "They spoke fast, I didn't catch it.",
+    "line": "เขา=káo:h=he_she_they พูด=pûut:f=speak เร็ว=reo:m=fast _ ฟัง=fang:m=listen ไม่=mâi:f=not ทัน=tan:m=keep_up *"
+  },
+  "this-is-bank": {
+    "meaning": "This is Bank, my friend.",
+    "line": "นี่=nîi:f=this แบงค์=bɛ́ng:h=Bank _ เพื่อน=pʉ̂an:f=friend ผม=pǒm:r=my *"
+  },
+  "want-it-spicy": {
+    "meaning": "Do you want it spicy?",
+    "line": "เอา=ao:m=take เผ็ด=pèt:l=spicy ไหม=mái:h=yes_or_no? *"
+  },
+  "wasnt-it-good": {
+    "meaning": "Wasn't it good?",
+    "line": "ไม่=mâi:f=not อร่อย=à:l-rɔ̀i:l=delicious เหรอ=rə̌ə:r=is_it *"
+  },
+  "went-for-a-walk": {
+    "meaning": "I went for a walk.",
+    "line": "ไป=bpai:m=go เดิน=dəən:m=walk เล่น=lên:f=for_fun มา=maa:m=come *"
+  },
+  "went-to-7-eleven": {
+    "meaning": "I went to the 7-Eleven.",
+    "line": "ไป=bpai:m=go เซเว่น=see:m-wên:f=7-Eleven มา=maa:m=come *"
+  },
+  "went-to-the-mall": {
+    "meaning": "I went to the shopping centre.",
+    "line": "ไป=bpai:m=go เดิน=dəən:m=walk ห้าง=hâang:f=shopping_centre มา=maa:m=come *"
+  },
+  "went-to-work": {
+    "meaning": "I was at work.",
+    "line": "ไป=bpai:m=go ทำงาน=tam:m-ngaan:m=work มา=maa:m=come *"
+  },
+  "what-last-night": {
+    "meaning": "What did you have for dinner yesterday?",
+    "line": "เมื่อวาน=mʉ̂a:f-waan:m=yesterday เย็น=yen:m=evening กิน=gin:m=eat อะไร=à:l-rai:m=what *"
+  },
+  "where-were-you-today": {
+    "meaning": "Where have you been today?",
+    "line": "วันนี้=wan:m-níi:h=today ไป=bpai:m=go ไหน=nǎi:r=where มา=maa:m=come *"
+  }
+}

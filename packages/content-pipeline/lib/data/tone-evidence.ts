@@ -19,6 +19,8 @@ export interface ProvenTone extends ToneException {
  */
 export const toneEvidence: readonly ProvenTone[] = [
   { word: "แบงก์", tones: ["high"], source: wiktionary("แบงก์", "bɛ́ng") },
+  { word: "แบงค์", tones: ["high"], source: wiktionary("แบงค์", "bɛ́ng") },
+  { word: "กอล์ฟ", tones: ["high"], source: wiktionary("กอล์ฟ", "gɔ́ɔp") },
   { word: "สลิป", tones: ["low", "high"], source: wiktionary("สลิป", "sà-líp") },
   { word: "มิเตอร์", tones: ["high", "falling"], source: wiktionary("มิเตอร์", "mí-dtə̂ə") },
   {

@@ -103,8 +103,8 @@ export const aLeadingVowel = /^[เแโใไ]$/u;
 /** Any tone mark, or none. */
 export const toneMark = "[่้๊๋]?";
 
-/** A cancelled ร that English loanwords keep before their closing sound, as in ชาร์จ. */
-export const silentR = "(?:ร์)?";
+/** A cancelled ร or ล that English loanwords keep before their closing sound, as in ชาร์จ and กอล์ฟ. */
+export const silentInside = "(?:[รล]์)?";
 
 /** Letters a cancellation mark makes silent, at the end of a syllable. */
 export const silentLetters = "(?:[ก-ฮ]{1,2}[ิุ]?์)?";
