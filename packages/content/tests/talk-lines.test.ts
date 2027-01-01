@@ -6,6 +6,7 @@ import {
   libraryFrom,
   parseStudioPack,
   voices,
+  type DayPicture,
   type PackLibrary,
 } from "../index.ts";
 import {
@@ -106,7 +107,7 @@ describe("a line by its id", () => {
   });
 
   test("answers with nothing for a line that is gone, a reply that a phrase does not have and a line to record", async () => {
-    const ids = ["a-line-of-last-year", "hello#3", "talk-want-it-spicy"];
+    const ids = ["a-line-of-last-year", "hello#3", "want-it-spicy"];
     const { find } = await catalog.loadTalkLines(ids);
     expect(ids.map((id) => find(id, "female"))).toEqual([undefined, undefined, undefined]);
   });
@@ -123,7 +124,7 @@ describe("a line by its id", () => {
   });
 
   test("gives the first of several lines that can be played, so a script can name a better one before it exists", async () => {
-    const ids = ["core-hungry-already", "talk-hungry-yet", "not-yet-hungry", "hello"];
+    const ids = ["core-hungry-already", "ive-eaten", "not-yet-hungry", "hello"];
     const before = await catalog.loadTalkLines(ids);
     const after = await withCore.loadTalkLines(ids);
     expect(before.find(ids, "male")?.id).toBe("not-yet-hungry");
@@ -372,11 +373,25 @@ describe("true answers", () => {
     expect(answer?.spoken).toEqual(find("where-off-to#2", "male")?.spoken);
   });
 
-  test("get better as soon as the core words are published", async () => {
-    const ids = async (of: typeof catalog) =>
-      (await of.loadTalkLines([])).dayAnswers("work-desk", "female").map(({ id }) => id);
-    expect(await ids(catalog)).toEqual(["word-do-work"]);
-    expect(await ids(withCore)).toEqual(["core-going-to-work", "word-do-work"]);
+  test("take in the core words as soon as they are published", async () => {
+    expect(await answerIds(catalog, "motorbike-ride")).toEqual(["word-travel"]);
+    expect(await answerIds(withCore, "motorbike-ride")).toEqual(["word-travel", "word-motorbike"]);
+  });
+
+  test("start with a line of the list to record as soon as a pack holds it", async () => {
+    const line = phraseCard({ id: "went-to-work", meaning: "I was at work.", lines: spoken });
+    const recorded = parseStudioPack(pack({ id: "new", phrases: [line], prices: [], dishes: [] }));
+    const withLine = createContentCatalog("user-testing", libraryFrom([...packs, recorded]));
+    expect(await answerIds(catalog, "work-cafe")).toEqual(["work-online", "word-go-to-cafes"]);
+    expect(await answerIds(withLine, "work-cafe")).toEqual([
+      "went-to-work",
+      "work-online",
+      "word-go-to-cafes",
+    ]);
+  });
+
+  test("never say that somebody is off to work, when they were there", async () => {
+    expect(await answerIds(withCore, "work-desk")).toEqual(["word-do-work"]);
   });
 
   test("can be found by ear among other lines, like every line that the file holds", async () => {
@@ -385,6 +400,11 @@ describe("true answers", () => {
     expect(nearLines(answer?.id ?? "", "male").length).toBeGreaterThanOrEqual(3);
   });
 });
+
+async function answerIds(of: typeof catalog, picture: DayPicture): Promise<readonly string[]> {
+  const { dayAnswers } = await of.loadTalkLines([]);
+  return dayAnswers(picture, "female").map(({ id }) => id);
+}
 
 async function meaningsOf(ids: readonly string[]): Promise<ReadonlyMap<string, string>> {
   const { find } = await catalog.loadTalkLines(ids);

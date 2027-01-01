@@ -169,12 +169,12 @@ function introPack() {
   });
 }
 
-/** A variant borrows the line of its own phrase, so it has as many words as the real one. */
+/** A variant without a card borrows the line of its own phrase, so it has as many words as the real one. */
 function variantOf(phrase: MapPhrase) {
   const model = cards.find(({ id }) => id === phrase.id);
   return (variant: MapWord, index: number): WordCard => {
     const card = wordOf(variant, index);
-    if (model === undefined) return card;
+    if (model === undefined || wordCards.some(({ id }) => id === variant.id)) return card;
     return { ...card, lines: withMeanings(linesOf(model.lines, variant.id)) };
   };
 }

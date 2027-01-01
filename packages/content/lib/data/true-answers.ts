@@ -1,32 +1,34 @@
+import type { LineToRecordId } from "./lines-to-record.ts";
 import type { TalkLineId } from "./talk-lines.ts";
 
 /**
  * What a Learner can truly say about each small picture of a day, the best one first: a whole line where one is
- * recorded, else the single word, which is a natural answer in Thai, else something general that is true.
+ * recorded, else the single word, which is a natural answer in Thai, else something general that is true. A line of
+ * `linesToRecord` stands where it belongs, and answers as soon as a pack holds it.
  */
 export const dayAnswerIds = {
-  park: ["out-for-walk", "word-park"],
-  birthday: ["that-was-fun", "at-the-weekend#2"],
+  park: ["went-for-a-walk", "out-for-walk", "word-park"],
+  birthday: ["friends-birthday", "that-was-fun", "at-the-weekend#2"],
   taxi: ["word-taxi"],
   parcel: ["im-happy"],
   "island-boat": ["what-did-you-do-yesterday#2", "word-island", "word-boat"],
-  "power-cut": ["weather-today#1", "internet-down"],
+  "power-cut": ["power-was-out", "weather-today#1", "internet-down"],
   laundry: ["word-do-laundry", "what-did-you-do-yesterday#1"],
   airport: ["word-airport", "word-plane"],
-  "video-call": ["what-did-you-do-yesterday#1"],
+  "video-call": ["called-home", "what-did-you-do-yesterday#1"],
   "nothing-special": ["what-are-you-doing#1"],
-  "work-desk": ["core-going-to-work", "word-do-work"],
+  "work-desk": ["went-to-work", "word-do-work"],
   market: ["where-off-to#2", "word-walk-around-markets"],
   pool: ["word-swim"],
-  paperwork: ["worn-out", "word-tired"],
+  paperwork: ["did-paperwork", "worn-out", "word-tired"],
   cinema: ["word-watching-films"],
   "iced-coffee": ["core-iced-coffee", "iced-coffee", "word-go-to-cafes"],
   "muay-thai": ["core-learning-muay-thai", "word-do-muay-thai"],
   waterfall: ["word-waterfall", "word-travel"],
   games: ["word-play-games"],
-  "work-cafe": ["work-online", "word-go-to-cafes"],
+  "work-cafe": ["went-to-work", "work-online", "word-go-to-cafes"],
   "ill-home": ["dont-feel-well", "what-did-you-do-yesterday#1"],
-  "shopping-centre": ["word-travel"],
+  "shopping-centre": ["went-to-the-mall", "word-travel"],
   gym: ["word-go-to-the-gym"],
   "motorbike-ride": ["word-travel", "word-motorbike"],
   "traffic-jam": ["core-lots-of-cars", "im-bored"],
@@ -36,11 +38,11 @@ export const dayAnswerIds = {
   haircut: ["a-haircut"],
   "dinner-friends": ["core-eating-with-a-friend", "at-the-weekend#2"],
   "heavy-rain": ["its-raining", "word-rain"],
-  "long-walk": ["out-for-walk", "word-do-walk"],
+  "long-walk": ["went-for-a-walk", "out-for-walk", "word-do-walk"],
   bus: ["word-bus"],
   "slept-in": ["slept-well#1", "word-do-sleep"],
   "very-hot": ["weather-today#1", "word-hot-weather"],
-  "convenience-store": ["word-shop"],
+  "convenience-store": ["went-to-7-eleven", "word-shop"],
   music: ["word-listening-to-music"],
   "stayed-home": ["what-did-you-do-yesterday#1", "at-the-weekend#1"],
   "street-food": ["delicious", "eaten-already"],
@@ -49,7 +51,7 @@ export const dayAnswerIds = {
   meeting: ["hows-it-going#2", "word-do-work"],
   sea: ["what-did-you-do-yesterday#2", "word-sea"],
   skytrain: ["word-skytrain"],
-} as const satisfies Readonly<Record<string, readonly TalkLineId[]>>;
+} as const satisfies Readonly<Record<string, readonly (TalkLineId | LineToRecordId)[]>>;
 
 export type DayPicture = keyof typeof dayAnswerIds;
 
@@ -77,7 +79,6 @@ export const dishAnswerIds: Readonly<Record<string, readonly TalkLineId[]>> = {
 /** What a line says as an answer about yesterday or today, where its card says it about now or asks for something. */
 export const answerMeanings: Readonly<Partial<Record<TalkLineId, string>>> = {
   "weather-today#1": "It was very hot.",
-  "core-going-to-work": "I went to work.",
   "work-online": "I worked online.",
   "worn-out": "I was worn out.",
   "im-bored": "I was bored.",

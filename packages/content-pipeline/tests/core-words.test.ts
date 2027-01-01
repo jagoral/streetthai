@@ -58,7 +58,7 @@ test("each use is in the library", () => {
   expect(lost).toEqual([]);
 });
 
-test("a line that the talks name is published, or a core word with the meaning that it has", () => {
+test("a line that the talks name is published, on the list to record, or a core word, and means the same here", () => {
   const meanings = new Map(
     libraryItems(committed).flatMap(({ id, card }) =>
       card !== undefined && "meaning" in card ? [[id, card.meaning] as const] : [],
@@ -66,7 +66,7 @@ test("a line that the talks name is published, or a core word with the meaning t
   );
   const named: Readonly<Record<string, string>> = { ...linesToRecord, ...talkLineMeanings };
   const waiting = talkLinesOf(committed.published).notPublished.filter(
-    (id) => !id.startsWith("talk-"),
+    (id) => meanings.has(id) || !(id in linesToRecord),
   );
   expect(waiting.filter((id) => !lineIds.has(id) && !newWordIds.has(id))).toEqual([]);
   expect(waiting.filter((id) => meanings.get(id) !== named[id])).toEqual([]);
