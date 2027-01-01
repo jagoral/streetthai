@@ -1,4 +1,4 @@
-import type { Clip, Voice } from "@streetthai/content";
+import { particleScript, type Clip, type Voice } from "@streetthai/content";
 import type { Alignment, ClipAttempt, RecordingAdapters, Speech } from "./adapters.ts";
 import type { LinePlace, VoicedLine } from "./map-lines.ts";
 import type { EarlierReport } from "./parse/item-report.ts";
@@ -23,7 +23,7 @@ export interface Voicing {
   readonly earlierTakes: EarlierReport["takes"];
   /** Clips asked for again by name. An earlier take never stands in for them. */
   readonly retakes?: readonly string[];
-  /** A single word is said at the end of a short sentence, and only the word is kept. */
+  /** One or two syllables of a word are said at the end of a sentence, and only they are kept. */
   readonly isWord?: boolean;
 }
 
@@ -48,12 +48,12 @@ export async function voiceLine<Line extends VoicedLine>(
   voicing: Voicing,
 ): Promise<Line> {
   if (line.clip !== undefined) return line;
-  return { ...line, clip: await makeClip(name, line.thai, voice, voicing) };
+  return { ...line, clip: await makeClip(name, line, voice, voicing) };
 }
 
 async function makeClip(
   name: string,
-  thai: string,
+  { thai, syllables }: VoicedLine,
   voice: Voice,
   { adapters, maxAttempts, takes, keepTakes, earlierTakes, retakes = [], isWord = false }: Voicing,
 ): Promise<Clip> {
@@ -61,11 +61,16 @@ async function makeClip(
   const attempts = [...(earlierTakes[name] ?? [])];
   takes[name] = attempts;
   const isRetake = retakes.includes(name);
+  const standsAlone = !isWord || syllables.length > (endsPolitely(thai) ? 1 : 2);
   if (!isRetake && hasGoodTake(attempts, thai)) return { url, source: "preview" };
   for (let tries = 0; tries < maxAttempts; tries += 1) {
     const seed = (attempts.at(-1)?.seed ?? (isRetake ? maxAttempts : 0)) + 1;
-    const speech = await adapters.speak(isWord ? inSentence(spokenWord(thai)) : thai, voice, seed);
-    const judge = isWord ? judgeWord : listenTo;
+    const speech = await adapters.speak(
+      standsAlone ? thai : inSentence(spokenWord(thai)),
+      voice,
+      seed,
+    );
+    const judge = standsAlone ? listenTo : judgeWord;
     const { mp3, ...take } = await judge(thai, speech.mp3, adapters);
     const isGood = take.problems.length === 0;
     await adapters.save(isGood ? url : `rejected/${name}-${seed}.mp3`, mp3);
@@ -74,6 +79,10 @@ async function makeClip(
     if (isGood) return { url, source: "preview" };
   }
   throw new ClipRejectedError(name);
+}
+
+function endsPolitely(thai: string): boolean {
+  return Object.values(particleScript).some((particle) => thai.endsWith(particle));
 }
 
 function inSentence(word: string): string {

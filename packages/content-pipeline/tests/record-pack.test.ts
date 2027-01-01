@@ -204,31 +204,44 @@ describe("recordPack", () => {
     });
 
     test("that the voice says wrongly there has a sentence of its own", async () => {
-      const [politely] = oneOfEach.words;
-      if (politely === undefined) throw new TypeError("no word");
       const low = { soundSpelling: "hòk", tone: "low", joinsNext: false } as const;
-      const said = { thai: "หก", syllables: [low] };
-      const six = { male: said, female: said };
       const { run, spoken } = recorder();
-      await run({ ...wordOnly, pack: { ...oneOfEach, words: [{ ...politely, lines: six }] } });
+      await run({ ...wordOnly, pack: wordSaying("หก", [low]) });
       expect(spoken).toEqual(["สี่ ห้า ... หก 1", "สี่ ห้า ... หก 1"]);
+    });
+
+    describe("that is more than one word", () => {
+      const go = { soundSpelling: "bpai", tone: "mid", joinsNext: false } as const;
+      const polite = { soundSpelling: "kráp", tone: "high", joinsNext: false } as const;
+      test.each([
+        [
+          "a word with a polite ending is said alone, as a phrase is",
+          "ไปครับ",
+          [go, polite],
+          "ไปครับ",
+        ],
+        ["so are three syllables", "ไปไปไป", [go, go, go], "ไปไปไป"],
+        ["two syllables still have the sentence", "ไปไป", [go, go], "คำว่า ... ไปไป"],
+      ])("%s", async (_why, thai, syllables, asked) => {
+        const { run, spoken } = recorder();
+        const { pack, reports } = await run({ ...wordOnly, pack: wordSaying(thai, syllables) });
+        expect(spoken).toEqual([`${asked} 1`, `${asked} 1`]);
+        expect(pack.automatedChecksPassed).toBe(true);
+        expect(reports[0]?.takes["politely-male"]?.[0]?.isFromSentence).toBe(
+          asked === thai ? undefined : true,
+        );
+      });
     });
 
     describe("that people say by another spelling", () => {
       const high = { soundSpelling: "chán", tone: "high", joinsNext: false } as const;
-      const [politely] = oneOfEach.words;
-      if (politely === undefined) throw new TypeError("no word");
-      const pronoun = (thai: string, soundSpelling: string): StudioPack => {
-        const line = { thai, syllables: [{ ...high, soundSpelling }] };
-        return { ...oneOfEach, words: [{ ...politely, lines: { male: line, female: line } }] };
-      };
       test.each([
         ["ฉัน", "chán", "ชั้น"],
         ["เขา", "káo", "เค้า"],
       ])(
         "%s (%s) is read as %s, and the card and the check keep its own",
         async (thai, said, read) => {
-          const own = { ...wordOnly, pack: pronoun(thai, said) };
+          const own = { ...wordOnly, pack: wordSaying(thai, [{ ...high, soundSpelling: said }]) };
           const { run, spoken } = recorder({ hear: () => `คำว่า ${thai}` });
           const { pack, reports } = await run(own);
           expect(spoken).toEqual([`คำว่า ... ${read} 1`, `คำว่า ... ${read} 1`]);
@@ -384,6 +397,13 @@ function saying(thai: string, syllables?: readonly Syllable[]): StudioPack {
   const { male: before } = card.lines;
   const male = { ...before, thai, syllables: [...(syllables ?? before.syllables)] };
   return { ...phraseOnly, phrases: [{ ...card, lines: { ...card.lines, male } }] };
+}
+
+function wordSaying(thai: string, syllables: readonly Syllable[]): StudioPack {
+  const [card] = oneOfEach.words;
+  if (card === undefined) throw new TypeError("the fixture has no word");
+  const line = { thai, syllables: [...syllables] };
+  return { ...oneOfEach, words: [{ ...card, lines: { male: line, female: line } }] };
 }
 
 function savedReport({ drafts }: Pick<ReturnType<typeof recorder>, "drafts">) {
