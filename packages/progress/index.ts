@@ -4,11 +4,29 @@ export {
   daysBefore,
   isAcceptedDay,
   joinMetLines,
+  lastMetDay,
   maxKeptDays,
   type Day,
   type DaysBefore,
   type MetLine,
 } from "./lib/met-lines.ts";
+export {
+  addCheck,
+  checkResults,
+  daysByResult,
+  inOrderOfReturn,
+  joinChecks,
+  lineSteps,
+  maxKeptChecks,
+  standingOf,
+  withDaysMet,
+  type CheckResult,
+  type KnownBefore,
+  type LineChecks,
+  type LineSteps,
+  type ReturningLine,
+  type Standing,
+} from "./lib/line-checks.ts";
 export { acceptedOffer, areaWithMoves, joinOffers, movesIn, type DayOffer } from "./lib/offers.ts";
 export {
   acceptedPhrases,

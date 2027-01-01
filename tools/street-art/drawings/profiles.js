@@ -39,69 +39,112 @@ const INK = "#3a1f35",
   CREAM = "#fff6e2",
   STEEL = { l: "#ffffff", b: "#dfe4ee", s: "#a9b3c9", d: "#6b7791" };
 
-const hw = (y, i = 3) => f1(21 - y * 0.1 - i);
-const L2 = (y) => `${-hw(y)} ${y}`;
-const R2 = (y) => `${hw(y)} ${y}`;
+const at2 = (v, d = 0) => `${f1(3 - 0.2 * v + d)} ${f1(v)}`;
+const ice = (x, y, t) =>
+  put(
+    `translate(${x} ${y}) rotate(${t})`,
+    box(-4.8, -4.2, 9.6, 8.4, 2, "#d9e1f8") + box(-4.8, -4.2, 7, 6, 2, "#ffffff"),
+  );
+const straw = (A, B) =>
+  `<path d="M${at2(A)}L${at2(B)}" stroke="#f5d3bb" stroke-width="4.6"/><path d="M${at2(A, 1)}L${at2(B, 1)}" stroke="#e8664c" stroke-width="2.6"/>`;
 // ---- the nine things. Light comes from above left. [0, 0] is the middle of the foot, or the point a thing hangs on
 
+// Ploy's iced coffee, with the shapes of her pictures (cup and vessel in ploy.js): a flat lid, ice below it, coffee, milk
 const cup = (dark) => {
-  const C = {
-    edge: dark ? "#e6dff8" : "#f4f0fd",
-    in: dark ? "#8f80c0" : "#b3a6dc",
-    a: "#8c5342",
-    s: "#6f3e3c",
-    m: "#c78c5c",
-    ms: "#ab7049",
-    cream: "#f8dcb0",
-    creams: "#deb07c",
-    ice: "#ffffff",
-    iceb: "#c3cdec",
-    tape: "#2fa79f",
-    tapes: "#1f7f80",
-  };
-  const cube = (x, y, a, n) =>
-    put(
-      `translate(${x} ${y}) rotate(${a})`,
-      box(-n / 2, -n / 2, n, n, 3, C.iceb) + box(-n / 2, -n / 2, n * 0.68, n * 0.72, 2.5, C.ice),
+  const C = dark
+    ? {
+        clear: 0.34,
+        edge: "#cfc4ee",
+        lid: "#f6f2ff",
+        lidM: "#d8cff2",
+        lidD: "#9a8ccb",
+        milk: "#fbe9cf",
+        c2: "#dd9d6c",
+        c3: "#b76c47",
+        top: "#cf8a5e",
+      }
+    : {
+        clear: 0.58,
+        edge: "#f4f0ff",
+        lid: "#ffffff",
+        lidM: "#e3dcf5",
+        lidD: "#b9aede",
+        milk: "#fff4e2",
+        c2: "#e0a070",
+        c3: "#b86f49",
+        top: "#cf8a5e",
+      };
+  const R = 18,
+    r = 12,
+    h = 50,
+    k = 0.29,
+    lv = 0.28,
+    q = (t) => R + (r - R) * t,
+    sl = ((R - r) * k) / h,
+    a = Math.sqrt(1 - sl * sl),
+    X = (t, d = 0) => (q(t) - d) * a,
+    Y = (t, d = 0) => h * t + k * (q(t) - d) * sl;
+  const wall = (t, u, d, fill, more = "") =>
+    `<path d="M${f1(-X(t, d))} ${f1(Y(t, d))}L${f1(-X(u, d))} ${f1(Y(u, d))}A${f1(q(u) - d)} ${f1((q(u) - d) * k)} 0 0 0 ${f1(X(u, d))} ${f1(Y(u, d))}L${f1(X(t, d))} ${f1(Y(t, d))}Z" fill="${fill}"${more}/>`;
+  const wave = (u, w, fill) => {
+    const d = k * q(u);
+    return path(
+      `M${f1(-X(lv, 1.3))} ${f1(Y(lv))}L${f1(-X(u, 1.3))} ${f1(Y(u))}Q${f1(-X(u) * 0.55)} ${f1(Y(u) + d * 0.8 + w)} 0 ${f1(Y(u) + d * 0.8)}T${f1(X(u, 1.3))} ${f1(Y(u))}L${f1(X(lv, 1.3))} ${f1(Y(lv))}Z`,
+      fill,
     );
-  return (
-    oval(0, -92, 32, 8, C.edge) +
-    oval(0, -91.5, 28.5, 6, C.in) +
-    oval(0, -90, 27.6, 5, C.s) +
-    put(
-      "translate(9 -84) rotate(19)",
-      path("M-4.600 0V-52H4.600V0Z", "#fff3e6") + path("M.4 0V-52H4.600V0Z", "#e8664c"),
-    ) +
-    cube(-15, -94, -15, 17) +
-    cube(1, -91, 16, 15) +
-    cube(19, -92, -8, 14) +
-    path("M-30.200 -92L-21 0Q0 5 21 0L30.200 -92Q28 -84 0 -84T-30.200 -92Z", C.edge) +
-    path(`M${L2(-87)}Q-20 -80 0 -80T${R2(-87)}L${R2(-4)}Q0 0 ${L2(-4)}Z`, C.cream) +
-    path(`M${R2(-60)}L${R2(-4)}Q12 -2 8 -2L12 -60Z`, C.creams) +
-    path(
-      `M${L2(-87)}Q-20 -80 0 -80T${R2(-87)}L${R2(-43)}C18 -45 17 -35 8 -35S-4 -43 -10 -39S-17 -32 ${L2(-35)}Z`,
-      C.m,
-    ) +
-    path(`M${R2(-60)}L${R2(-43)}C19 -44 17 -39 10.600 -35.500L12 -60Z`, C.ms) +
-    path(
-      `M${L2(-87)}Q-20 -80 0 -80T${R2(-87)}L${R2(-54)}C20 -56 16 -46 8 -47S-3 -54 -9 -51S-18 -44 ${L2(-46)}Z`,
-      C.a,
-    ) +
-    path(`M${R2(-87)}L${R2(-54)}C20.500 -55.500 18 -50 11.400 -47.500L14 -82Z`, C.s) +
-    path("M-23.500 -78L-19 -77.500L-15 -10L-18 -10Z", C.edge) +
-    path("M-32 -92A32 9.500 0 0 0 32 -92L28.500 -93.500A28.500 7 0 0 1 -28.500 -93.500Z", "#ffffff")
+  };
+  return put(
+    "translate(0 -53)",
+    wall(0, 1, 0, "#ffffff", ` opacity="${C.clear}"`) +
+      straw(0, 16) +
+      wall(lv, 0.97, 1.3, C.milk) +
+      wave(0.76, 3, C.c2) +
+      wave(0.56, -3, C.c3) +
+      oval(0, h * lv, f1(q(lv) - 1.3), f1((q(lv) - 1.3) * k), C.top) +
+      `<path d="M${at2(16)}L${at2(46)}" stroke="#e8664c" stroke-width="3.4" opacity=".22"/>` +
+      ice(-8, 13.4, -14) +
+      ice(9, 13, 10) +
+      ice(0.5, 15.6, -4) +
+      `<path d="M-13.900 8L-10.800 47L-8.600 48L-10.800 9.500Z" fill="#ffffff" opacity=".6"/><path d="M${f1(-X(0))} 1L${f1(-X(1))} ${f1(Y(1))}A${r} ${f1(r * k)} 0 0 0 ${f1(X(1))} ${f1(Y(1))}L${f1(X(0))} 1" fill="none" stroke="${C.edge}" stroke-width="1.3"/>` +
+      oval(0, 1.5, 19.2, 5.6, C.lidD) +
+      oval(0, 0, 19.2, 5.6, C.lid) +
+      oval(0, 0, 16.4, 4.7, C.lidM) +
+      oval(3.1, -0.6, 2.9, 1.1, C.lidD) +
+      straw(-25, -0.6),
   );
 };
 
-// from the side: [0, 0] is the rib under its hook
-const ladle = () =>
-  path("M1 32C1 45 7 52 17 52S33 45 33 32Z", STEEL.b) +
-  path("M24 33H33C33 45 27 52 17 52Q24 45 24 33Z", STEEL.s) +
-  path("M1 32C1 45 7 52 17 52Q8 45 7 34Z", STEEL.l) +
-  oval(17, 32, 16, 4.4, STEEL.l) +
-  oval(17, 32.4, 13, 2.8, STEEL.d) +
-  path("M.5 -14H7.500L6.500 34H-.5Z", "#7f93b8") +
-  path("M.5 -14H4.300L3 34H-.5Z", "#b9c9e4");
+// the tube lamp of the stall, on its two wires. [0, 0] is the middle of the tube
+const tube = (dark) =>
+  `<path d="M-13 -2V-24M13 -2V-24" stroke="${dark ? "#c9b6c4" : "#3c4a66"}" stroke-width="2.2"/>` +
+  path("M-20 3H20L34 40H-34Z", dark ? "#c98a86" : "#f0aeb0") +
+  path("M-23 -3.500H23V3.500H-23Z", "#8fa0b8") +
+  path("M-19 -3.500H19V3.500H-19Z", "#fffef4");
+// the square of the cook's striped towel that mends the umbrella, as in the pictures of the stall
+const patch = (lite) => {
+  const q = [
+      [6.5, 16],
+      [18.5, 15],
+      [22.5, 28],
+      [8, 29.5],
+    ],
+    on = (t, u) =>
+      [0, 1]
+        .map((i) =>
+          f1((q[0][i] * (1 - t) + q[1][i] * t) * (1 - u) + (q[3][i] * (1 - t) + q[2][i] * t) * u),
+        )
+        .join(" "),
+    d = `M${q.map((p) => p.join(" ")).join("L")}Z`;
+  return trace(
+    path(d, "#f57f9d") +
+      [0.2, 0.6]
+        .map((t) =>
+          path(`M${on(t, 0)}L${on(t + 0.2, 0)}L${on(t + 0.2, 1)}L${on(t, 1)}Z`, "#ffe1e5"),
+        )
+        .join("") +
+      `<path d="${d}" fill="none" stroke="#b83d63" stroke-width="1.7" stroke-dasharray="${lite ? "4 2.4" : "3.400 2"}"/>`,
+  );
+};
 const xy = (p) => p.map(f1).join(" ");
 const umbrella = (dark, lite) => {
   const C = {
@@ -124,10 +167,10 @@ const umbrella = (dark, lite) => {
     far = [200, 232, 258, 291].map(tip);
   const d = lite ? 9 : 8,
     tone = [
-      [C.gs, C.gd],
-      [C.w, C.wd],
+      [C.ws, C.wd],
       [C.g, C.gd],
       [C.w, C.wd],
+      [C.gl, C.gd],
     ];
   const panels = near
     .slice(1)
@@ -160,94 +203,38 @@ const umbrella = (dark, lite) => {
     `translate(0 ${top})`,
     path(`M${-W} ${H}Q-52 ${H + r} 0 ${H + r + 1}T${W} ${H}L0 18Z`, C.in) +
       path(`M${xy(far[0])}L${xy(far[1])}L0 18ZM${xy(far[2])}L${xy(far[3])}L0 18Z`, C.inw) +
-      path("M-4 24H4V150H-4Z", STEEL.s) +
-      path("M-4 24H1V150H-4Z", "#f6f1f8") +
-      trace(put("translate(20 41) rotate(-19) scale(.98)", ladle())) +
+      path("M-4 24H4V150H-4Z", dark ? "#566a88" : "#5d7390") +
+      path("M-4 24H0V150H-4Z", "#8fa4b8") +
+      trace(put("translate(33 69) rotate(-6)", tube(dark))) +
       panels +
-      facet(140, C.gl, 0.62) +
-      facet(48, C.ws, 0.7) +
+      facet(48, C.gs, 0.74) +
+      patch(lite) +
       path("M-5 1Q0 -6 5 1Q0 3.500 -5 1Z", C.wd),
   );
 };
-// a large dome, a cream edge, a dark visor with one glint. [0, 0] is the middle of the head
+// his helmet, with the shapes of ride.js. It looks to the left and stands on y = 16
 const helmet = (dark) => {
   const C = dark
-    ? { y: "#ffdb45", l: "#fff0a8", d: "#d98734" }
-    : { y: "#ffd633", l: "#fff0a0", d: "#eda524" };
-  const shell = shape([
-    [31, -22, 1],
-    [21, -35],
-    [5, -42],
-    [-14, -40],
-    [-30, -29],
-    [-40, -11],
-    [-41, 9, 1],
-    [-36, 26],
-    [-28, 40, 1],
-    [6, 41, 1],
-    [3, 25],
-    [-4, 8],
-    [-5, -5],
-    [2, -14],
-    [15, -19],
-    [31, -22, 1],
-  ]);
+    ? { y: "#ffdb52", l: "#ffee9f", d: "#cb9a45", k: "#14213c", k1: "#33507a", k2: "#0c162b" }
+    : { y: "#ffd84a", l: "#fff0a6", d: "#efb832", k: "#2b3a5c", k1: "#4d6188", k2: "#1e2947" };
   return (
-    path("M1 35L7 34Q11 43 19.500 42Q27 40 30 30L36 31Q33 46 20 48Q6 50 1 35Z", INK) +
-    put("rotate(-24 25 41)", box(20.5, 36.5, 9, 9, 1.5, STEEL.s) + box(23, 39, 4, 4, 0.8, INK)) +
-    blob(
-      [
-        [0, -18, 1],
-        [29, -25, 1],
-        [41, -14],
-        [46, 1],
-        [44, 17],
-        [37, 29],
-        [28, 36, 1],
-        [4, 39, 1],
-        [-8, 8],
-      ],
-      "#4a2c4c",
+    path("M-15 0C-17 6 -15 11 -12 14L1 14.500C-3 9 -3 4 -2 0C-7 -5 -12 -4 -15 0Z", C.k2) +
+    path("M-15.500 -1C-18 6 -17 12 -13 15L-10.500 13.500C-13 9 -13.500 4 -12.500 -1Z", C.d) +
+    path("M-5.300 0C-6.500 5.500 -5.500 11 -2.200 14.500L2 14C-1.500 9 -2 5 -1.500 1Z", C.k1) +
+    path(
+      "M-16 0C-17 -11 -8 -18 3 -18C14 -18 19 -9 19 1C19 7 18 11 16 14C11 16.500 5 16.500 0 15C-3 10 -3.500 5 -2 1C-7 -4.500 -12 -4 -16 0Z",
+      C.y,
     ) +
-    blob(
-      [
-        [0, -18, 1],
-        [29, -25, 1],
-        [41, -14],
-        [46, 1],
-        [45, 10, 1],
-        [22, 4],
-        [-4, 8, 1],
-      ],
-      "#7b5a88",
-    ) +
-    path("M32 -18Q42 -8 42.500 9L36 6.500Q35 -6 26 -15Z", "#d9f3ef") +
-    put("translate(4.500 2.500)", path(shell, CREAM)) +
-    path(shell, C.y) +
-    blob(
-      [
-        [-41, 9, 1],
-        [-36, 26],
-        [-28, 40, 1],
-        [6, 41, 1],
-        [3.5, 29, 1],
-        [-14, 29],
-        [-30, 21],
-      ],
+    path(
+      "M19 1C19 7 18 11 16 14C11 16.500 5 16.500 0 15L-1.500 11.500C6 13 12 9 14 -1C14.800 -6 14 -11 12 -14.500C17 -11 19 -5 19 1Z",
       C.d,
     ) +
-    blob(
-      [
-        [-31, -12],
-        [-25, -25],
-        [-12, -34],
-        [4, -35],
-        [-6, -28],
-        [-17, -19],
-        [-25, -6],
-      ],
+    path(
+      "M-12.500 -6.500C-11 -12 -5 -15.500 1.500 -15.500C-3 -13 -6 -10 -7 -5.800C-9 -6.800 -11 -7 -12.500 -6.500Z",
       C.l,
-    )
+    ) +
+    `<path d="M-16 .6C-12 -4 -7 -4.500 -2 1C-3.500 5 -3 10 0 15C5 16.500 11 16.500 16 14" fill="none" stroke="${C.k}" stroke-width="1.8"/><path d="M1 15C2 18.500 1 20.500 -1.500 21.500" fill="none" stroke="${C.k}" stroke-width="2"/>` +
+    put("rotate(24 -2 22)", box(-5, 19.5, 4.5, 4, 0.6, STEEL.b))
   );
 };
 // the orange vest of a motorbike taxi, folded soft under the helmet; it comes out on the right only
@@ -272,113 +259,203 @@ const vest = () =>
       ),
   );
 
+const n2 = (v) => v.map(Math.round).join(" ").replace(/ -/g, "-");
+// whole numbers are fine enough here. P goes forth, Q back; without Q the line closes smoothly
+const run = (P, closed) => {
+  const m = P.length,
+    p = (i) => (closed ? P[(i + m) % m] : P[Math.max(0, Math.min(m - 1, i))]);
+  let d = "";
+  for (let i = 0; i < (closed ? m : m - 1); i++) {
+    const z = p(i - 1),
+      b = p(i),
+      c = p(i + 1),
+      e = p(i + 2);
+    d +=
+      (i ? "S" : `C${n2([b[0] + (c[0] - z[0]) / 6, b[1] + (c[1] - z[1]) / 6])} `) +
+      n2([c[0] - (e[0] - b[0]) / 6, c[1] - (e[1] - b[1]) / 6, ...c]);
+  }
+  return d;
+};
+const area = (fill, P, Q) =>
+  path(`M${n2(P[0])}${run(P, !Q)}${Q ? `L${n2(Q[0])}${run(Q)}` : ""}Z`, fill);
+// Golf's gloves, with the shapes of his window sill (home.js): one stands on its cuff, one lies with its open laces towards us
 const gloves = (dark, lite) => {
-  const R = "#e0523f",
-    D = "#b5343a",
-    DD = "#84222c",
-    L = "#fb957b",
-    F = "#fdeed6",
-    FS = "#d9b893";
-  const hand = shape([
-      [-11, -15, 1],
-      [-14, -26],
-      [-19, -40],
-      [-23, -55],
-      [-20, -68],
-      [-9, -73],
-      [7, -73],
-      [18, -69],
-      [22, -57],
-      [20, -41],
-      [15, -27],
-      [12, -15, 1],
-    ]),
-    side = [
-      [12, -15, 1],
-      [15, -27],
-      [20, -41],
-      [22, -57],
-      [18, -69],
-      [7, -73, 1],
-      [13, -60],
-      [11, -44],
-      [6, -28],
-      [5, -15, 1],
-    ],
-    thumb = shape([
-      [-4, -15, 1],
-      [-17, -17],
-      [-28, -26],
-      [-32, -39],
-      [-28, -49],
-      [-20, -51],
-      [-14, -44],
-      [-10, -34],
-      [-3, -25],
-    ]);
-  // light from above left on both: the left glove has its shade on the right, the right glove too, though it is the mirrored one
-  const one = (body, edge, low, tip, cuff, cuffs, more = "") =>
-    path(hand, body) +
-    blob(side, edge) +
-    blob(
+  const B = "#e0523f",
+    LI = "#f67c62",
+    D = dark ? "#b03639" : "#bd3d3b",
+    U = "#85263a",
+    W = "#fff8e4",
+    w = lite ? 4 : 3.2,
+    line = (d) => `<path d="${d}" fill="none" stroke="${W}" stroke-width="${w}"/>`;
+  const lying =
+    area(B, [
+      [16, -9],
+      [44, -22],
+      [74, -42],
+      [90, -46],
+      [104, -38],
+      [112, -20],
+      [113, 2],
+      [106, 20],
+      [92, 30],
+      [76, 32],
+      [38, 21],
+      [16, 9],
+    ]) +
+    area(
+      D,
       [
-        [-22, -49, 1],
-        [-17, -54],
-        [-10, -46],
-        [-6, -33],
-        [1, -24, 1],
-        [-6, -25],
-        [-16, -40],
+        [28, 15],
+        [56, 28],
+        [76, 32],
+        [92, 30],
+        [106, 20],
+        [113, 2],
+        [104, -38],
       ],
-      low,
+      [
+        [104, -38],
+        [101, 6],
+        [91, 18],
+        [72, 21],
+        [28, 15],
+      ],
     ) +
-    path(thumb, tip) +
-    path("M-13 -18H13L16 2H-16Z", cuff) +
-    cuffs +
-    more;
+    area(
+      U,
+      [
+        [32, -4],
+        [67, -10],
+        [82, -32],
+        [76, -42],
+      ],
+      [
+        [72, -34],
+        [70, -20],
+        [32, -4],
+      ],
+    ) +
+    area(B, [
+      [21, -12],
+      [40, -32],
+      [56, -38],
+      [71, -37],
+      [78, -29],
+      [73, -20],
+      [48, -9],
+    ]) +
+    area(
+      LI,
+      [
+        [29, -21],
+        [41, -30],
+        [70, -35],
+      ],
+      [
+        [56, -28],
+        [29, -21],
+      ],
+    ) +
+    path("M0-17L25-15V15L0 17Z", B) +
+    oval(1, 0, 10, 18, W) +
+    oval(0, 0, 7, 15, U) +
+    path("M4-3Q30-3 60 4Q30 11 4 9Z", U) +
+    line("M19-8L34 12L50-3M19 12L34-8L50 10");
+  const standing =
+    area(B, [
+      [-9, -15],
+      [-19, -40],
+      [-30, -78],
+      [-31, -95],
+      [-22, -108],
+      [-4, -113],
+      [14, -111],
+      [29, -98],
+      [33, -75],
+      [22, -36],
+      [9, -15],
+    ]) +
+    area(
+      D,
+      [
+        [15, -20],
+        [29, -54],
+        [33, -75],
+        [29, -98],
+        [14, -111],
+      ],
+      [
+        [14, -111],
+        [22, -93],
+        [18, -54],
+        [9, -22],
+      ],
+    ) +
+    area(
+      LI,
+      [
+        [-27, -90],
+        [-20, -104],
+        [6, -108],
+      ],
+      [
+        [-7, -99],
+        [-27, -90],
+      ],
+    ) +
+    area(
+      U,
+      [
+        [-8, -33],
+        [-2, -42],
+        [-13, -65],
+        [-33, -77],
+      ],
+      [
+        [-30, -72],
+        [-8, -33],
+      ],
+    ) +
+    trace(
+      path("M3-91C8-88 14-78 16-67C11-71 4-82 3-91Z", U) +
+        put(
+          `translate(5-81) rotate(-18) scale(${lite ? 1.3 : 1.15})`,
+          box(-17, -6.5, 34, 13, 6.5, "#fbdcb8") + box(-6, -6.5, 12, 13, 0, "#e0a984"),
+        ),
+    ) +
+    area(B, [
+      [-13, -24],
+      [-38, -39],
+      [-46, -60],
+      [-39, -76],
+      [-18, -63],
+      [-5, -36],
+    ]) +
+    area(
+      D,
+      [
+        [-13, -24],
+        [-38, -39],
+        [-45, -54],
+      ],
+      [
+        [-34, -45],
+        [-9, -34],
+      ],
+    ) +
+    path("M-23 0Q0 4 24 0L18-26H-18Z", B) +
+    path("M24 0L18-26Q17-12 9 1Z", D) +
+    path("M-23-8Q0-4 23-8L24 1Q0 5-24 1Z", W) +
+    path("M-15 2L-5 3L-7-25H-12Z", U) +
+    line(lite ? "M-20-11L-2-23M-2-11L-19-23" : "M-20-10L-3-17L-18-24M-2-10L-19-17L-4-24");
   return (
-    put(
-      "translate(24 -6) rotate(6) scale(-.84 .84)",
-      one(D, "#d2493f", DD, "#992b34", "#dfc19c", path("M-13 -18H-5L-6 2H-16Z", "#b5936e")),
-    ) +
-    path(
-      "M-8 -12C4 -12 2 2 11 1S22 -6 34 0L31.500 6.500C23 2 19 8.500 11 8S-1 -3 -8 -4Z",
-      "#fffdf4",
-    ) +
-    put(
-      "translate(-17 0) rotate(4) scale(.96)",
-      one(
-        R,
-        D,
-        D,
-        "#ef705a",
-        F,
-        path("M5 -18H13L16 2H6Z", FS),
-        blob(
-          [
-            [-28, -31],
-            [-28, -42],
-            [-23, -47],
-            [-23, -39],
-          ],
-          L,
-        ) +
-          trace(
-            (lite
-              ? ""
-              : path("M-3 -72.500C3 -68 8 -58 8.500 -46C3 -50 -3.500 -62 -3 -72.500Z", "#6a2035")) +
-              put(
-                "translate(1 -60) rotate(-24)",
-                path("M-9 -6Q-15 -6 -15 0T-9 6H9Q15 6 15 0T9 -6Z", "#f6cd98") +
-                  path("M-5.500 -6H5.500V6H-5.500Z", "#fff3dd"),
-              ),
-          ),
-      ),
-    )
+    put("translate(38-4) skewX(-9)", standing) +
+    put("translate(75-20) rotate(-8) scale(.78 1)", lying) +
+    line("M21-14C10-14 7-3 9 5S13 17 7 22M88-26C78-21 82-7 78 3S84 17 78 22")
   );
 };
 
-const leaf = (x, y, a, k = 1) =>
+const leaf2 = (x, y, a, k = 1) =>
   put(
     `translate(${x} ${y}) rotate(${a}) scale(${k})`,
     path(
@@ -405,12 +482,12 @@ const mug = (dark) => {
     oval(0, -62, 30, 8, C.l) +
     oval(0, -61.5, 26.5, 6, C.in) +
     oval(0, -60, 24, 4.4, "#cfeab2") +
-    trace(leaf(-15, -62, 62, 0.68) + leaf(-16, -63, 14, 0.82)) +
+    trace(leaf2(-15, -62, 62, 0.68) + leaf2(-16, -63, 14, 0.82)) +
     path("M-30 -62A30 8 0 0 0 30 -62L28 -8Q27 0 18 0H-18Q-27 0 -28 -8Z", C.b) +
     path("M-30 -62Q-28 -57.500 -18 -55.500L-16 0H-18Q-27 0 -28 -8Z", C.l) +
     path("M14 -55Q28 -57 30 -62L28 -8Q27 0 18 0H12Z", C.d) +
     path("M-30 -62A30 8 0 0 0 30 -62L29.800 -58.500A30 8 0 0 1 -29.800 -58.500Z", "#d8effb") +
-    trace(leaf(-17, -61, -42, 0.76) + leaf(-16, -61, -158, 0.78))
+    trace(leaf2(-17, -61, -42, 0.76) + leaf2(-16, -61, -158, 0.78))
   );
 };
 
@@ -553,115 +630,147 @@ const cactus = (dark) => {
   );
 };
 
-const key = (a, bow, l, b) =>
+const key = (a, c, bow, eye) =>
   put(
-    `translate(0 21) rotate(${a}) translate(0 15)`,
-    path("M-4.500 18H4.500V62L0 67L-4.500 62Z", b) +
-      path("M4 38H12V45H8.500V49H13.500V57H4Z", b) +
-      path("M-4.500 18H0V67L-4.500 62Z", l) +
-      bow,
+    `translate(0 24) rotate(${a}) translate(0 17)`,
+    path("M-5.500 18H5.500V68L0 74L-5.500 68Z", c.b) +
+      path("M5 41H16V49.500H11V55H17.500V65H5Z", c.b) +
+      path("M-5.500 18H-.5V73.500L-5.500 68Z", c.l) +
+      bow +
+      eye,
   );
+// two keys that lie apart on their ring, so that one can count them. Behind them the tag of a room
 const keys = (dark) => {
-  const B = dark
+  const S = { l: "#ffffff", b: "#b9c5dc", s: "#5d6b8c" },
+    B = dark
       ? { l: "#fff0b4", b: "#edc067", s: "#8a6230" }
-      : { l: "#ffeea6", b: "#f6c64a", s: "#8a5f22" },
-    R = { l: "#e9edf6", s: "#8c9ab8" };
-  const tag = put(
-    "translate(0 21) rotate(-58) translate(0 15)",
-    path("M-5 0H5L13 9V38Q13 42 9 42H-9Q-13 42 -13 38V9Z", "#e5573f") +
-      path("M-5 0H0V42H-9Q-13 42 -13 38V9Z", "#ff8e73") +
-      box(-8.5, 14, 17, 23, 2, "#fff8ec") +
-      oval(0, 6, 2.6, 2.6, "#5a1a22"),
-  );
+      : { l: "#ffeda0", b: "#f5c244", s: "#8a5f22" },
+    R = { l: "#e3e9f4", s: "#8795b4" };
+  const steel = key(
+      35,
+      S,
+      oval(0, 10, 16, 16, S.b) + path("M0 -6A16 16 0 0 0 0 26Z", S.l),
+      oval(0, 3.5, 5, 5, S.s),
+    ),
+    brass = key(
+      -35,
+      B,
+      path("M-9 -6H9L16 2V18L9 26H-9L-16 18V2Z", B.b) + path("M-9 -6H0V26H-9L-16 18V2Z", B.l),
+      box(-6.5, 0.5, 13, 6, 3, B.s),
+    );
+  const tag =
+    path("M-1.200 42H1.200V70H-1.200Z", "#fff3d6") +
+    put(
+      "translate(0 66) scale(.86)",
+      path("M-5 0H5L12 8V34Q12 38 8 38H-8Q-12 38 -12 34V8Z", "#c9452f") +
+        path("M-5 0H1V38H-8Q-12 38 -12 34V8Z", "#f0775c") +
+        box(-7.5, 13, 15, 19, 2, "#fff8ec") +
+        oval(0, 6, 2.8, 2.8, "#5a1a22"),
+    );
   return (
+    steel +
+    brass +
     trace(tag) +
-    key(
-      -9,
-      path("M-9 -4H9L16 4V16L9 24H-9L-16 16V4Z", B.b) +
-        path("M-9 -4H0V24H-9L-16 16V4Z", B.l) +
-        box(-6, 2, 12, 5, 2.5, B.s),
-      B.l,
-      B.b,
-    ) +
-    key(
-      33,
-      oval(0, 10, 15, 15, "#b4c0d8") +
-        path("M0 -5A15 15 0 0 0 0 25Z", "#ffffff") +
-        oval(0, 5, 4.6, 4.6, "#66748f"),
-      "#ffffff",
-      "#b4c0d8",
-    ) +
-    path("M0 0A21 21 0 1 0 0 42A21 21 0 1 0 0 0ZM0 6A15 15 0 1 1 0 36A15 15 0 1 1 0 6Z", R.l) +
-    path("M0 0A21 21 0 0 1 0 42V36A15 15 0 0 0 0 6Z", R.s)
+    path("M0 0A24 24 0 1 0 0 48A24 24 0 1 0 0 0ZM0 7A17 17 0 1 1 0 41A17 17 0 1 1 0 7Z", R.l) +
+    path("M0 0A24 24 0 0 1 0 48V41A17 17 0 0 0 0 7Z", R.s)
   );
 };
 
+// one pineapple from the back of the pickup (pine in trips.js), on its side with its crown to the left
+const leaf3 = (x, y, a, l, w, fill) =>
+  put(
+    `translate(${x} ${y}) rotate(${a})`,
+    path(
+      `M${-w} 0Q${f1(-w * 1.1)} ${f1(-l * 0.6)} ${f1(w * 0.5)} ${-l}Q${f1(w * 1.1)} ${f1(-l * 0.5)} ${w} 0Z`,
+      fill,
+    ),
+  );
 const scale = (dark) => {
   const C = dark
     ? { b: "#2f9a9c", l: "#6fcac2", d: "#1c6a74", m: "#ffdb4f", md: "#e58a3a" }
-    : { b: "#1b7a82", l: "#4fb0ac", d: "#125a66", m: "#ffc830", md: "#ee8c34" };
+    : { b: "#125a66", l: "#1b7a82", d: "#0c4351", m: "#ffc830", md: "#ee8c34" };
   const ticks = Array.from(
     { length: 7 },
     (_, i) =>
       `<path d="M-1.700 -27H1.700V-19.500H-1.700Z" fill="${INK}" transform="rotate(${f1((i * 360) / 7)})"/>`,
   ).join("");
-  // one ripe mango: a fat shoulder with a blush, a bent tip, and the long leaf it was picked with
-  const mango =
-    path("M-22 -23C-32 -24 -44 -17 -50 -6C-38 -6 -26 -11 -20 -20Z", "#4c8a26") +
-    path("M-22 -23C-32 -24 -44 -17 -50 -6C-41 -13 -31 -18 -22 -23Z", "#86c558") +
+  const P = dark
+    ? {
+        b: "#f3d75c",
+        l: "#fff3a6",
+        d: "#c67d3c",
+        n: "#9a4f2d",
+        g: "#4a9a90",
+        g1: "#2f7c79",
+        g2: "#9fca63",
+      }
+    : {
+        b: "#f6b440",
+        l: "#ffd569",
+        d: "#d3822e",
+        n: "#a85f22",
+        g: "#3f9588",
+        g1: "#2c7670",
+        g2: "#8fbf58",
+      };
+  const pine =
+    [
+      [-150, 21],
+      [-122, 27],
+      [-90, 30],
+      [-60, 27],
+      [-32, 21],
+    ]
+      .map(([a, l], i) => leaf3(-24, -14, a, l, 4.6, i % 2 ? P.g : P.g1))
+      .join("") +
+    [
+      [-136, 17],
+      [-104, 21],
+      [-72, 21],
+      [-45, 17],
+    ]
+      .map(([a, l]) => leaf3(-23, -14, a, l, 3.6, P.g2))
+      .join("") +
     blob(
       [
-        [-27, -13],
-        [-23, -25],
-        [-10, -31.5],
-        [6, -29],
-        [17, -21.5],
-        [25, -18],
-        [32, -18.5, 1],
-        [30, -8],
-        [19, 0],
-        [3, 3],
-        [-13, 2],
-        [-24, -4],
+        [-27, -14],
+        [-22, -26],
+        [-6, -31.5],
+        [12, -31],
+        [25, -25],
+        [29, -14],
+        [25, -3.5],
+        [12, 2],
+        [-6, 2.5],
+        [-22, -3],
       ],
-      C.m,
+      P.b,
     ) +
     blob(
       [
-        [-27, -13],
-        [-23, -25],
-        [-10, -31.5],
-        [4, -29.5, 1],
-        [-8, -27],
-        [-17, -19],
-        [-20, -8],
-        [-22, -3.5, 1],
+        [-27, -14, 1],
+        [-22, -26],
+        [-6, -31.5],
+        [12, -31],
+        [25, -25, 1],
+        [10, -24],
+        [-10, -22],
       ],
-      "#f08a4a",
+      P.l,
     ) +
     blob(
       [
-        [32, -18.5, 1],
-        [30, -8],
-        [19, 0],
-        [3, 3],
-        [-13, 2],
-        [-23, -3.5, 1],
-        [-12, -5],
-        [5, -6],
-        [21, -12],
+        [29, -14, 1],
+        [25, -3.5],
+        [12, 2],
+        [-6, 2.5],
+        [-22, -3, 1],
+        [-4, -4],
+        [14, -6],
       ],
-      C.md,
+      P.d,
     ) +
-    blob(
-      [
-        [-12, -19],
-        [-6, -25],
-        [4, -25],
-        [-3, -20],
-      ],
-      "#fff3b0",
-    );
+    `<path d="M-20 -23.500L-1 .5M-9 -29L14 -.5M4 -30L24 -6M15 -29L27 -15M-22 -6L-3 -29.500M-10 .5L13 -29.500M4 .5L24 -24M17 -1.500L27.500 -13" fill="none" stroke="${P.n}" stroke-width="1.700"/>`;
   return (
     path("M-26 -12H26L33 0H-33Z", C.d) +
     path("M-26 -12H-8L-10 0H-33Z", C.b) +
@@ -669,7 +778,7 @@ const scale = (dark) => {
     path("M-19 -84H-9L-13 -12H-26Z", C.l) +
     path("M11 -84H19L26 -12H16Z", C.d) +
     path("M-12 -92H12L19 -82H-19Z", C.d) +
-    trace(put("translate(4 -102) scale(.94)", mango)) +
+    trace(put("translate(8 -102.500) scale(1.06)", pine)) +
     path("M-47 -99H47Q42 -87 25 -87H-25Q-42 -87 -47 -99Z", STEEL.s) +
     path("M-47 -99H6V-87H-25Q-42 -87 -47 -99Z", STEEL.b) +
     path("M-48 -101H48V-96.500H-48Z", STEEL.l) +
@@ -679,7 +788,7 @@ const scale = (dark) => {
         path("M0 -34A34 34 0 0 0 0 34Z", STEEL.l) +
         oval(0, 0, 29, 29, "#fffaf0") +
         ticks +
-        put("rotate(17)", path("M-4 10L-2.200 -18L0 -26L2.200 -18L4 10Z", "#d8452f")) +
+        put("rotate(74)", path("M-4 10L-2.200 -18L0 -26L2.200 -18L4 10Z", "#d8452f")) +
         oval(0, 0, 5, 5, INK),
     )
   );
@@ -689,11 +798,11 @@ const stool = (dark) => {
   const A = dark
     ? { b: "#3d93cc", l: "#8ccdf0", d: "#225f8e", h: "#173f60" }
     : { b: "#2b7cb5", l: "#74c0ea", d: "#1c5880", h: "#143f5c" };
+  // the pink bowl of the stall; the chopsticks lie across its rim
   const noodles = put(
     "translate(-2 -113) scale(1.32)",
-    path("M6 -4L21 -38L24.800 -36.500L12 -2ZM8 -3L40 -27L42.400 -23.800L14 0Z", "#ffdf9a") +
-      oval(0, 0, 27, 7, "#ffffff") +
-      oval(0, 0.5, 24, 5.4, "#d9783f") +
+    oval(0, 0, 27, 7, "#ffdde2") +
+      oval(0, 0.5, 24, 5.4, "#ee8c4b") +
       blob(
         [
           [-20, 1],
@@ -708,11 +817,18 @@ const stool = (dark) => {
         "#ffe6a0",
       ) +
       path("M-15 0Q-6 -8 6 -5L5 -3Q-5 -5 -12 2ZM-4 3Q4 -4 14 -2L13 0Q5 -1 0 4Z", "#d9ae66") +
-      path("M-9 -7L-3 -9L-4 -5ZM4 -6L10 -7L8 -3Z", "#5fa63a") +
-      path("M-27 0A27 7 0 0 0 27 0C26 14 16 22 11 24H-11C-16 22 -26 14 -27 0Z", "#f4f0fa") +
-      path("M-27 0Q-25 4 -17 5.500C-16 14 -11 21 -7 24H-11C-16 22 -26 14 -27 0Z", "#ffffff") +
-      path("M13 6Q25 4 27 0C26 14 16 22 11 24H4C11 20 14 12 13 6Z", "#b7bfd6") +
-      path("M-26 6Q-20 11 0 11.500T26 6L24.500 10.500Q18 15.500 0 16T-24.500 10.500Z", "#e8664c"),
+      path("M-13 -6L-7 -9L-7 -5ZM9 -7L15 -5.500L11 -3Z", "#5fa63a") +
+      path("M-27 0A27 7 0 0 0 27 0C26 14 16 22 11 24H-11C-16 22 -26 14 -27 0Z", "#f7a3b6") +
+      path("M-27 0Q-25 4 -17 5.500C-16 14 -11 21 -7 24H-11C-16 22 -26 14 -27 0Z", "#fbc6cf") +
+      path("M13 6Q25 4 27 0C26 14 16 22 11 24H4C11 20 14 12 13 6Z", "#d9748f") +
+      path(
+        "M10.500 5.300L39 -12.400L40 -10.700L11.500 7ZM17.500 4.500L42.500 -9.400L43.400 -7.700L18.400 6.100Z",
+        "#b5604a",
+      ) +
+      path(
+        "M10.500 4.300L39 -13.300L39.900 -11.800L11.400 5.900ZM17.500 3.500L42.500 -10.300L43.300 -8.800L18.300 5Z",
+        "#ffe3a0",
+      ),
   );
   return (
     path("M-22 -58H-13L-19 -14H-29Z", A.h) +
@@ -752,9 +868,9 @@ const WALL = {
     lamp: [-8, -8],
   },
   driver: {
-    light: ["#8f560d", "#b5781b", "#dfa63c"],
-    dark: ["#4a2c10", "#714a19", "#a5782d"],
-    lamp: [-4, 32],
+    light: ["#8f560d", "#ad721b", "#cf9434"],
+    dark: ["#4a2c10", "#664216", "#8b6325"],
+    lamp: [26, -16],
   },
   golf: {
     light: ["#9ac65e", "#b2d77c", "#d2eda4"],
@@ -772,18 +888,18 @@ const WALL = {
     lamp: [-34, -38],
   },
   landlady: {
-    light: ["#7d6037", "#a07f4b", "#c6a268"],
-    dark: ["#40301b", "#584326", "#77603a"],
-    lamp: [-24, 20],
+    light: ["#a5673c", "#bb7f4f", "#d39f70"],
+    dark: ["#5d3423", "#794b33", "#99674a"],
+    lamp: [-2, 0],
   },
   seller: {
-    light: ["#cf6420", "#e27f37", "#f4ab69"],
+    light: ["#b9501c", "#cb6429", "#dd8147"],
     dark: ["#5e2c12", "#834317", "#b56a35"],
     lamp: [22, 10],
   },
   guest: {
-    light: ["#b9566d", "#d27d8c", "#eaa8ad"],
-    dark: ["#4b2029", "#683439", "#8c4f50"],
+    light: ["#7f2b49", "#983c5b", "#b2536f"],
+    dark: ["#471c30", "#5c2941", "#743a52"],
     lamp: [-10, 4],
   },
 };
@@ -801,7 +917,7 @@ const THINGS = {
     box: [64, 138],
     from: "foot",
     make: (d) => put("translate(0 -2.500)", cup(d)),
-    at: "translate(44 131) rotate(6) scale(1.16)",
+    at: "translate(46.500 97.500) rotate(6) scale(1.42)",
   },
   cook: {
     box: [128, 153],
@@ -812,15 +928,20 @@ const THINGS = {
   driver: {
     box: [162, 110],
     from: "foot",
-    make: (d) => put("translate(0 -4)", vest() + put("translate(-15 -61) rotate(5)", helmet(d))),
+    make: (d) =>
+      put(
+        "translate(0 -4)",
+        put("translate(-22 2) scale(1.12)", vest()) +
+          put("translate(2 -62) rotate(9) scale(2.3 2.5)", helmet(d)),
+      ),
     at: "translate(53 104) scale(.8)",
   },
   golf: {
-    box: [108, 82],
+    box: [110, 82],
     from: "foot",
-    make: (d, l) => put("translate(-4 -9)", gloves(d, l)),
-    at: "translate(52 98)",
-    floor: [["M14 88H100V100H8Z", ["#7fb04a", "#1c3c1f"]]],
+    make: (d, l) => put("translate(-50 -8) scale(.62)", gloves(d, l)),
+    at: "translate(50 87) scale(.93)",
+    floor: [["M0 78H100V100H0Z", ["#7fb04a", "#2b5527"]]],
   },
   mint: {
     box: [106, 94],
@@ -834,8 +955,8 @@ const THINGS = {
     make: (d) => put("translate(0 -3.500)", cactus(d)),
     at: "translate(49 109) rotate(5) scale(.98)",
   },
-  landlady: { box: [118, 104], from: "joint", make: keys, at: "translate(47 -3) scale(1.06)" },
-  seller: { box: [96, 132], from: "foot", make: scale, at: "translate(47 123) scale(.9)" },
+  landlady: { box: [140, 114], from: "joint", make: keys, at: "translate(50 5) scale(.8)" },
+  seller: { box: [110, 136], from: "foot", make: scale, at: "translate(50 121) scale(.81)" },
   guest: {
     box: [114, 163],
     from: "foot",

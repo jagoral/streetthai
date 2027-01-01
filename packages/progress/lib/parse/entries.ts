@@ -1,4 +1,5 @@
 import * as z from "zod/mini";
+import { lineSteps, maxKeptChecks } from "../line-checks.ts";
 
 const id = z.string().check(z.minLength(1), z.maxLength(100));
 const area = z.string().check(z.minLength(1), z.maxLength(40));
@@ -24,6 +25,20 @@ const lineSchema = z.strictObject({
   id,
   days: z.array(day).check(z.maxLength(40)),
   before: z.array(z.strictObject({ area, count, last: z.nullable(day) })).check(z.maxLength(20)),
+});
+
+const maxReadChecks = maxKeptChecks + 50;
+const checkDays = z.readonly(z.array(day).check(z.maxLength(maxReadChecks)));
+const checksSchema = z.strictObject({
+  kind: z.literal("checks"),
+  id,
+  before: z.readonly(
+    z.array(z.strictObject({ steps: z.literal(lineSteps), day })).check(z.maxLength(10)),
+  ),
+  unsaid: checkDays,
+  passed: checkDays,
+  unsure: checkDays,
+  failed: checkDays,
 });
 
 const saveSchema = z.strictObject({
@@ -56,6 +71,7 @@ const choice = {
 const heldEntrySchema = z.discriminatedUnion("kind", [
   phraseSchema,
   lineSchema,
+  checksSchema,
   saveSchema,
   offerSchema,
   markSchema,
@@ -65,6 +81,7 @@ const heldEntrySchema = z.discriminatedUnion("kind", [
 const sentEntrySchema = z.discriminatedUnion("kind", [
   phraseSchema,
   lineSchema,
+  checksSchema,
   saveSchema,
   offerSchema,
   markSchema,
@@ -93,7 +110,7 @@ export const progressAnswerSchema = z.object({
   isFull: z.boolean(),
 });
 
-/** One entry as the account holds it: a phrase, a line and its days, a save, the offer of a day, a mark or a choice. */
+/** One entry as the account holds it. */
 export type HeldEntry = z.infer<typeof heldEntrySchema>;
 
 /** One entry as a device sends it. A choice says on which version the Learner decided. */

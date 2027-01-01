@@ -9,7 +9,9 @@ import { createBrowserSessionStore } from "../src/billing/session-store.ts";
 import { politeWordKey, startedKey } from "../src/db/learner-voice-store.ts";
 import { createMissedStore, missedKey } from "../src/features/answer-drill/missed-store.ts";
 import { conversationKey } from "../src/features/conversation/conversation-store.ts";
+import { createLineMemory } from "../src/features/daily-talk/line-memory.ts";
 import { foodMemoryKey } from "../src/features/food/food-text.ts";
+import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
 import { askedKey } from "../src/features/saved/ask-to-keep.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import {
@@ -39,6 +41,7 @@ let day = 25;
 let ids = 0;
 const today = () => `2027-01-${day}`;
 const newId = () => `id-${(ids += 1)}`;
+const clock = { now: () => new Date(2027, 0, day, 9) };
 const open: (() => Promise<void>)[] = [];
 
 async function clear() {
@@ -260,6 +263,26 @@ test("progress without a phrase is asked about too", async () => {
   answers(guest).record("hello", "Yes.", false);
   const tab = await annIsHere();
   expect(await tab.find()).toMatchObject({ found: { opened: 0, saved: 0, phrases: [] } });
+});
+
+test("somebody who was only checked on lines in a talk is asked about them, and a yes brings them along", async () => {
+  const guestMet = createMetDaysStore(() => storageBehind(localStorage, guest), clock);
+  const guestLines = createLineMemory(() => storageBehind(localStorage, guest), guestMet);
+  guestLines.record("eaten-yet", "passed");
+  guestLines.record("from-canada", "passed");
+  const tab = await annIsHere();
+  const metDays = createMetDaysStore(() => tab.storage, clock);
+  const lines = createLineMemory(() => tab.storage, metDays);
+  lines.record("im-a-nurse", "passed");
+  const question = await tab.find();
+  expect(question).toMatchObject({ found: { opened: 1, saved: 0, phrases: ["eaten-yet"] } });
+
+  await question?.yes();
+  await startAgain();
+
+  const checked = ["eaten-yet", "from-canada", "im-a-nurse"];
+  expect(checked.filter((id) => lines.read().knownLine(id).isNew)).toEqual([]);
+  expect(Object.keys(localStorage).filter((key) => key.startsWith(guest))).toEqual([]);
 });
 
 test("a yes that stops half-way loses nothing, and the next yes counts nothing twice", async () => {

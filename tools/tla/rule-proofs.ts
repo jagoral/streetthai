@@ -21,6 +21,8 @@ export interface ModelProofs {
   readonly rules: readonly RuleProof[];
 }
 
+const everyResult = '{"unsaid", "passed", "unsure", "failed"}';
+
 /** The proofs by the name of the model in `specs/tla/`. */
 export const modelProofs: Readonly<Record<string, ModelProofs>> = {
   SavedNotes: {
@@ -45,6 +47,54 @@ export const modelProofs: Readonly<Record<string, ModelProofs>> = {
       { rule: "taps wait for the exchange", breaks: "NoneIsLost" },
       { rule: "a tap that waits goes before the exchange", breaks: "NoneIsLost" },
       { rule: "only what was on the screen counts as shown", breaks: "NoneIsLost" },
+    ],
+  },
+  LineChecks: {
+    holdsWithin: [
+      {},
+      { RESULTS: everyResult, MAX_CHECKS: 2, MAX_LOST_ANSWERS: 1 },
+      { LAST_DAY: 2, MAX_CHECKS: 2, MAX_LOST_STORES: 1, MAX_ROLLBACKS: 1, MAX_OLD_TABS: 1 },
+    ],
+    holdsWidely: [
+      { RESULTS: everyResult },
+      { MAX_LOST_ANSWERS: 1 },
+      { LAST_DAY: 3, MAX_CHECKS: 2, MAX_LOST_STORES: 1, MAX_ROLLBACKS: 1, MAX_OLD_TABS: 1 },
+    ],
+    reaches: ["NeverEndsHigh", "NeverEndsAfterAFail"],
+    rules: [
+      { rule: "the days of both sides are put together", breaks: "NoCheckIsLost" },
+      { rule: "the worst check of a day counts", breaks: "AsOnOneDevice" },
+      { rule: "a return that is not due moves nothing up", breaks: "OneStepADay" },
+      { rule: "a first check finds a new line", breaks: "AsOnOneDevice" },
+      {
+        rule: "a line that could not be said is no mistake",
+        breaks: "AsOnOneDevice",
+        bounds: { RESULTS: everyResult, MAX_CHECKS: 2 },
+      },
+      {
+        rule: "what the store no longer holds is not removed",
+        breaks: "NoCheckIsLost",
+        bounds: { LAST_DAY: 2, MAX_CHECKS: 2, MAX_LOST_STORES: 1 },
+      },
+      {
+        rule: "a check that is made while a request is on its way goes on waiting",
+        breaks: "ConfirmedIsStored",
+      },
+      {
+        rule: "what a server cannot read goes on waiting",
+        breaks: "ConfirmedIsStored",
+        bounds: { LAST_DAY: 2, MAX_CHECKS: 2, MAX_ROLLBACKS: 1 },
+      },
+      {
+        rule: "a server keeps what it cannot read",
+        breaks: "ConfirmedIsStored",
+        bounds: { LAST_DAY: 2, MAX_CHECKS: 2, MAX_ROLLBACKS: 1 },
+      },
+      {
+        rule: "an older app keeps what it cannot read",
+        breaks: "NoCheckIsLost",
+        bounds: { LAST_DAY: 2, MAX_CHECKS: 2, MAX_LOST_STORES: 1, MAX_OLD_TABS: 1 },
+      },
     ],
   },
   AccountAreas: {

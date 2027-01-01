@@ -2,16 +2,14 @@
 
 const PARTS = [];
 const p2 = (f, d) => `<path fill="${f}" d="${d}"/>`;
-const c4 = (f, x, y, q) => `<circle fill="${f}" cx="${x}" cy="${y}" r="${q}"/>`;
+const c5 = (f, x, y, q) => `<circle fill="${f}" cx="${x}" cy="${y}" r="${q}"/>`;
 const e2 = (f, x, y, a, b) => `<ellipse fill="${f}" cx="${x}" cy="${y}" rx="${a}" ry="${b}"/>`;
 const l2 = (f, w, d) => `<path fill="none" stroke="${f}" stroke-width="${w}" d="${d}"/>`;
 const g2 = (part, s, t) => `<g data-part="${part}"${t ? ` transform="${t}"` : ""}>${s}</g>`;
 const r4 = (f, x, y, w, h) => p2(f, `M${x} ${y}h${w}v${h}h${-w}z`);
-const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
+const dots2 = (f, q, xy) => xy.map(([x, y]) => c5(f, x, y, q)).join("");
 // The hour: every picture is a small place at one exact hour. Dark is the same place, later in the evening.
 (() => {
-  // An open umbrella from the side: one panel for each colour, apex at (x, y).
-
   const P = {
     light: {
       desk: {
@@ -210,23 +208,28 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
       },
       nothing: {
         wall: "#a5cf8c",
+        wallhi: "#c6e3a6",
         walllo: "#84b578",
-        road: "#cf9f9c",
-        shade: "#a67a84",
-        line: "#ffffff",
+        floor: "#d6a59f",
+        lit: "#e6bcae",
+        edge: "#f9e6cf",
+        tile: "#c08a86",
+        tile2: "#f6ddc6",
+        shade: "#ad7e85",
         dog: "#d08a4a",
         doghi: "#ecb06c",
         doglo: "#96583f",
         head: "#f2bd80",
         ink: "#4a3040",
-        kerb: "#fff6e2",
-        kerb2: "#f6b04f",
         door: "#4f97a3",
-        doorhi: "#9ad4d0",
+        doorlo: "#3a7d8b",
         frame: "#fff6e2",
-        walk: "#f4dcbd",
         mat: "#6f8fc4",
+        mat2: "#f4e6cf",
         collar: "#4f97c4",
+        slip: "#9a7fd0",
+        slip2: "#d3c8f2",
+        sliplo: "#8a6fbe",
       },
       lunch: {
         wall: "#ddb5dd",
@@ -283,6 +286,7 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
         vw: "#eddcc8",
         patch: "#f57f9d",
         patch2: "#ffe1e5",
+        stitch: "#b83d63",
         steel: "#e6eef0",
         steello: "#93a9b8",
         ink: "#3c4a66",
@@ -299,71 +303,69 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
       },
       ride: {
         sky: "#ffe58c",
-        tree: "#86c5ad",
+        wall: "#43948c",
         road: "#f7cf6c",
         shade: "#cf9f4c",
-        m: "#f07a5f",
-        mlo: "#cf5842",
-        lamp: "#fffbe6",
-        h: "#ffd633",
-        hlo: "#eda524",
-        in: "#6d4b7c",
-        rim: "#c3d0da",
-        metal: "#8499ad",
-        v: "#f98b36",
-        vlo: "#df6c27",
-        vs: "#fff6dc",
+        a: "#f07a5f",
+        b: "#e2694f",
+        d: "#d65d49",
         k: "#2b3a5c",
-        lens: "#cfe3e6",
-        patch: "#ffdcae",
+        k1: "#4d6188",
+        k2: "#1e2947",
+        s: "#e3ebee",
+        s1: "#b3c3cf",
+        lens: "#fffbe6",
+        y: "#ffd84a",
+        y1: "#fff0a6",
+        y2: "#efb832",
+        v: "#f2813a",
+        vs: "#fff6d8",
+        cast: "#327c76",
       },
       home: {
         wall: "#a9d59a",
-        floor: "#d9a67e",
-        floorlo: "#b9835c",
-        pool: "#ffe9ab",
-        lit: "#ffd98a",
-        lit2: "#fff1c6",
-        frame: "#eff7e8",
-        door: "#3d7896",
-        doorlo: "#2d607e",
-        knob: "#ffd34f",
+        wallhi: "#c9e8b0",
+        low: "#8cc07f",
+        floor: "#e3b48b",
+        floorlo: "#c08a63",
+        frame: "#f4faee",
+        glass: "#8ccac8",
+        cur: "#d9efe6",
         slip: "#9a7fd0",
-        slip2: "#d3c8f2",
+        slip2: "#b9a5e4",
+        sliplo: "#8a6fbe",
         green: "#7fbf3a",
-        green2: "#d3ec9a",
-        top: "#fbe6b8",
-        edge: "#dca763",
-        glass: "#d5ecec",
-        shine: "#ffffff",
+        green2: "#a5d966",
+        greenlo: "#67a42f",
+        top: "#fff3dc",
+        edge: "#d8b48c",
+        leg: "#3d7896",
+        tumbler: "#e4f4f2",
         tea: "#f2954e",
-        tealo: "#dd7a38",
         ice: "#ffffff",
-        icelo: "#d3ebef",
       },
       nobody: {
-        sky: "#2b6496",
-        moon: "#fff4cf",
-        glow: "#4f8db5",
+        day: 1,
+        sky: "#3a8f83",
+        beam: "#6bb287",
+        sun: "#a3cf86",
+        lawn: "#b9dc7e",
+        leaf: "#2a7f7a",
+        leaflo: "#1f6a6e",
         glow2: "#8fb8b8",
-        lamp: "#ffe9a6",
-        lampcap: "#1d466d",
         h: "#f58a63",
         hin: "#a94a4a",
-        w: "#fff0d2",
-        rope: "#cfe0e6",
+        w: "#fff3d6",
+        rope: "#f3ead0",
         pil: "#8fd6c8",
         pillo: "#5fb3ab",
         cover: "#ffd34f",
-        floor: "#c48a63",
-        floorhi: "#e5b07e",
-        rail: "#1f4d78",
-        slip: "#a99be0",
-        slip2: "#c9c0f0",
-        shade: "#9c6a50",
+        floor: "#dba273",
+        floorhi: "#f3cb98",
+        dap: "#fbdcae",
+        rail: "#2d6f8c",
+        shade: "#b87f59",
         page: "#ffffff",
-        plant: "#2f7f8c",
-        plantlo: "#1f5f7a",
       },
     },
     dark: {
@@ -564,25 +566,28 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
       },
       nothing: {
         wall: "#2f5d3c",
+        wallhi: "#39694a",
         walllo: "#254c35",
-        road: "#5d4260",
-        shade: "#41294a",
-        line: "#fff3d6",
+        floor: "#74505d",
+        lit: "#a97561",
+        edge: "#c9a08c",
+        tile: "#553a50",
+        tile2: "#94646a",
+        shade: "#4b3048",
         dog: "#c07c45",
         doghi: "#e0a262",
         doglo: "#80483a",
         head: "#e8b076",
         ink: "#2c1e2a",
-        kerb: "#c9b49a",
-        kerb2: "#b9743f",
-        spot: "#9a6a6a",
         door: "#ffd877",
-        doorhi: "#fff0c0",
+        doorlo: "#ecc683",
         frame: "#c9b49a",
-        walk: "#6a4a5c",
-        spot2: "#c99a70",
-        mat: "#8a5f78",
+        mat: "#4c6aa6",
+        mat2: "#d9c6ae",
         collar: "#6fb0d8",
+        slip: "#a58bd6",
+        slip2: "#cfc4ee",
+        sliplo: "#7a61ac",
       },
       lunch: {
         wall: "#6b3f7c",
@@ -639,6 +644,7 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
         vw: "#a5788c",
         patch: "#f07896",
         patch2: "#ffdbdc",
+        stitch: "#a83359",
         edge: "#ffe3a2",
         steel: "#c3a9bb",
         steello: "#8b7592",
@@ -657,47 +663,46 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
       },
       ride: {
         sky: "#a5651f",
-        tree: "#3d6a55",
+        wall: "#2f6a66",
         road: "#8a5a34",
         shade: "#5b3a24",
-        m: "#ec765c",
-        mlo: "#b9483a",
-        lamp: "#fff2c4",
-        h: "#ffdb45",
-        hlo: "#d98734",
-        in: "#5b3f70",
-        rim: "#9db2c2",
-        metal: "#62798f",
-        v: "#f78234",
-        vlo: "#c85a22",
-        vs: "#fff0cc",
+        a: "#ec765c",
+        b: "#da644c",
+        d: "#c65444",
         k: "#14213c",
-        lens: "#a9c6cb",
-        patch: "#ffd3a0",
+        k1: "#33507a",
+        k2: "#0c162b",
+        s: "#c9d9df",
+        s1: "#8fa6b8",
+        lens: "#fff2c4",
+        y: "#ffdb52",
+        y1: "#ffee9f",
+        y2: "#cb9a45",
+        v: "#ec7c3a",
+        vs: "#fff3cc",
+        cast: "#245451",
       },
       home: {
         wall: "#1f5a4a",
-        floor: "#7a4f45",
+        wallhi: "#2c6d55",
+        low: "#184a3d",
+        floor: "#855a4c",
         floorlo: "#583630",
-        pool: "#d9a45e",
-        lit: "#ffcb72",
-        lit2: "#ffe6a6",
         frame: "#5f8f7a",
-        door: "#2a5f80",
-        doorlo: "#1b4763",
-        knob: "#ffdc70",
+        glass: "#ffd98a",
+        cur: "#fff0c0",
         slip: "#a58bd6",
-        slip2: "#cfc4ee",
+        slip2: "#c0aee8",
+        sliplo: "#7a61ac",
         green: "#8cc44a",
-        green2: "#cfe89a",
-        top: "#e3b580",
+        green2: "#aedb74",
+        greenlo: "#6a9e38",
+        top: "#f0d6ac",
         edge: "#a4704a",
-        glass: "#8fb6bd",
-        shine: "#f3fbf3",
+        leg: "#2a5f80",
+        tumbler: "#a9c8c8",
         tea: "#ee9149",
-        tealo: "#cf6f34",
         ice: "#f2faf8",
-        icelo: "#bddbe0",
       },
       nobody: {
         sky: "#122c58",
@@ -716,8 +721,6 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
         floor: "#704a48",
         floorhi: "#9a6a54",
         rail: "#0c2146",
-        slip: "#a58bd6",
-        slip2: "#c9c0f0",
         shade: "#523240",
         page: "#fff7e4",
         plant: "#1f5a6c",
@@ -786,12 +789,12 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
           p2(k.leg, "M51 17h21v8H51z") +
           p2(k.steello, "M54 17h5v3h-5zM64 17h5v3h-5zM48 26h24v4H48z") +
           p2(k.c3, "M54.5 22h4v3h-4zM64.5 22h4v3h-4z") +
-          c4(k.c2, 51, 14, 1.1) +
-          c4(k.cup, 54.5, 14, 1.1),
+          c5(k.c2, 51, 14, 1.1) +
+          c5(k.cup, 54.5, 14, 1.1),
       ) +
       g2(
         "lamp",
-        r4(k.lamp, 28.3, -1, 1.4, 4) + c4(k.bulb, 29, 8, 2.8) + p2(k.lamp, "M21 8q.5-6 8-6t8 6z"),
+        r4(k.lamp, 28.3, -1, 1.4, 4) + c5(k.bulb, 29, 8, 2.8) + p2(k.lamp, "M21 8q.5-6 8-6t8 6z"),
       ) +
       g2(
         "plant",
@@ -811,7 +814,7 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
         "laptop",
         p2(k.lid, "M20 21q0-2.5 2.5-2.5h21Q46 18.5 46 21l1.5 20.5h-29z") +
           p2(k.lidlo, "M18.7 38.5h28.6l.2 3h-29zM17 41.5h32l1 1.8H16z") +
-          c4(k.mark, 33, 29, 2.8),
+          c5(k.mark, 33, 29, 2.8),
       ) +
       g2(
         "cup",
@@ -899,15 +902,15 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
           r4(k.bodylo, 31, 33.5, 10, 4) +
           p2(k.body, "M24 36.5h24q1.7 0 2.1 1.7L55 60H17l4.9-21.8q.4-1.7 2.1-1.7z") +
           p2(k.bodylo, "M45 36.5h3q1.7 0 2.1 1.7L55 60h-6z") +
-          c4(k.pan, 36, 48, 11.3) +
-          c4(k.dial, 36, 48, 9.3) +
+          c5(k.pan, 36, 48, 11.3) +
+          c5(k.dial, 36, 48, 9.3) +
           l2(
             k.ink,
             1.4,
             "M36 42.2L36 40M40.5 44.4L42.3 43M41.7 49.3L43.8 49.8M38.5 53.2L39.5 55.2M33.5 53.2L32.5 55.2M30.3 49.3L28.2 49.8M31.5 44.4L29.7 43",
           ) +
           p2(k.ring, "M33.7 51L38.3 40.6 36.8 51.9z") +
-          c4(k.ink, 36, 48, 1.7),
+          c5(k.ink, 36, 48, 1.7),
       ),
 
     // noon, and the only shade is ours
@@ -952,7 +955,7 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
     sea: (k) =>
       r4(k.sky, 0, 0, 72, 64) +
       r4(k.low, 0, 22, 72, 14) +
-      c4(k.sun, 43, 27, 7.5) +
+      c5(k.sun, 43, 27, 7.5) +
       p2(k.far2, "M24 36l1-11q2-5 5-4 3-1 4 4l2 11z") +
       g2(
         "cliff",
@@ -1120,46 +1123,51 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
           ]),
       ),
 
-    // three in the afternoon. The line goes around him
+    // three in the afternoon, in the shade of the door. One of your slippers is his pillow
     "nothing-special": (k) =>
-      r4(k.road, 0, 0, 72, 64) +
-      (k.spot ? p2(k.spot, "M10 26l20-10 36 24-20 24H22z") : "") +
-      p2(k.walk, "M0 0h62L0 31z") +
-      (k.spot ? p2(k.spot2, "M8 14.5L20 8.5 34 14 12 25z") : "") +
-      p2(k.wall, "M0 0h36L0 18z") +
-      p2(k.walllo, "M24 0h12L0 18v-3.5L24 2.5z") +
-      p2(k.frame, "M5 15.5V-1h17V7z") +
-      p2(k.door, "M7.5 14.2V-1h12v9.2z") +
-      p2(k.doorhi, "M7.5 14.2V6L19.5-1h-7l-5 3z") +
-      p2(k.mat, "M8.5 17.5L21 11.2l3.5 2L12 19.5z") +
-      p2(k.kerb, "M0 31L62 0h9L0 35.5z") +
-      p2(k.kerb2, "M6 28l11-5.5V27L6 32.5zM28 17l11-5.5V16l-11 5.5zM50 6l11-5.5V5l-11 5.5z") +
-      p2(k.shade, "M0 35.5L71 0h3L0 37z") +
-      l2(
-        k.line,
-        3,
-        "M-2 60.5L16.5 51.2Q18.5 50.2 20 52.2L22 55Q23.7 57 26 55.8L56.5 40.5Q58.5 39.5 58 37.2L57 33.4Q56.5 31.2 58.5 30.2L74 22.5M50 62.5L66 54.5",
+      r4(k.wall, 0, 0, 72, 64) +
+      p2(k.wallhi, "M0 0h28L13 18H0z") +
+      r4(k.walllo, 0, 14, 72, 4) +
+      r4(k.frame, 39, -1, 28, 19) +
+      r4(k.door, 42, -1, 22, 19) +
+      p2(k.doorlo, "M52.4-1h1.4v19h-1.4zM44.5 6h5.5v9h-5.5zM56 6h5.5v9H56z") +
+      r4(k.floor, 0, 18, 72, 36) +
+      p2(k.lit, "M39 18h28l9 16H0z") +
+      r4(k.tile, 0, 53, 72, 11) +
+      r4(k.edge, 0, 51.5, 72, 3) +
+      p2(
+        k.tile2,
+        "M-6 60l6-4.5 6 4.5-6 4.5zM12 60l6-4.5 6 4.5-6 4.5zM30 60l6-4.5 6 4.5-6 4.5zM48 60l6-4.5 6 4.5-6 4.5zM66 60l6-4.5 6 4.5-6 4.5z",
       ) +
+      p2(k.mat2, "M10 31h53l8 18H2z") +
+      p2(k.mat, "M12.5 33.5h48l6 13H6.5z") +
+      e2(k.shade, 42, 46, 27, 4) +
       g2(
         "dog",
-        p2(k.shade, "M-16 6.5Q-8 10.5 4 9.5q14-.5 17-5L10 0z") +
-          p2(
-            k.dog,
-            "M13 3.5q6 1.5 7-4.5 2.3 0 2 3.2-1 5.3-9 5.3zM-6 7Q-7-3.5 1-5.5 11.5-7.5 15 0q1.5 4-.5 7z",
+        p2(k.dog, "M19 38Q17 21 35 15.5 56 11 63 25 68 38 62 45 44 49 28 46 20 45 19 38z") +
+          p2(k.doghi, "M35 15.5Q56 11 63 25 51 16.5 38 20.5 28 23.5 23 31 24 19 35 15.5z") +
+          l2(k.doglo, 1.5, "M47 44Q41 29 53 28.5 59 28.5 62.5 33") +
+          p2(k.doghi, "M58 44H44Q39.5 44.5 40 47.8 40.5 50.6 44 50.6H58z") +
+          p2(k.doglo, "M64.5 30Q72 49 57 51.3 52 51.5 49.5 49.8 49 47.3 52 46.8 60 46 60 36z") +
+          g2(
+            "slippers",
+            p2(k.sliplo, "M4 46.5q0 6 8 6h24q7 0 7-4.5z") +
+              p2(k.slip, "M4 46.5q0-4.3 8-4.3h24q7 0 7 3.8T36 50.2H12q-8 0-8-3.7z") +
+              p2(
+                k.slip2,
+                "M7.5 45.7Q13 41 20 40.5v2.3Q14 43.5 11.5 46.2 14.5 48.5 20 49v2.3Q12.5 51 7.5 46.9z",
+              ),
           ) +
-          p2(
-            k.doghi,
-            "M5.5 7.5q-1.5-9 5-8.5 5.5 1 4.5 7l-1 1.5zM1.5 7.7q-1.5-1.5 0-2.7h7v2.7zM-18 9.3q-2-1.8 0-3.3L-1 4v5.3z",
-          ) +
+          l2(k.collar, 2.6, "M30.5 17.3Q37 20.5 38 33") +
+          p2(k.doglo, "M19 34Q15.5 25 18 17 25 20 28.5 27z") +
           p2(
             k.head,
-            "M-17 1.5q0-2 2-2.2l5-.6Q-8.5-6-3.5-6 2-5.5 2 .5 1.5 6-4 6h-10.5Q-17 6-17 3.7z",
+            "M18 36Q18 26.5 26.5 26 34 26 37.5 31.3L45.5 36.5Q49.5 40 46.5 44.5 41 48.2 30 47.7 17.5 47 18 36z",
           ) +
-          p2(k.doglo, "M-4.5-6.5L3-4.5 3.5 4Q-2 2-4.5-6.5z") +
-          p2(k.ink, "M-17.5 2.5v-2q.2-1.7 2-1.7h1.5q.5 2.7-1.5 3.7z") +
-          l2(k.ink, 1.3, "M-9.3 0q2 1.6 4 0") +
-          l2(k.collar, 2, "M3.5-4.5q2.5 5 .5 11"),
-        "translate(37 37.4) rotate(-22) scale(.93)",
+          p2(k.doglo, "M23.5 26.5Q31 23 35.5 27.5 34 36.5 27.5 39 24.5 32 23.5 26.5z") +
+          p2(k.ink, "M42.5 35q5.5-1 6 2.7 0 3-3 3-2.8-2-3-5.7z") +
+          l2(k.ink, 1.5, "M33 38q2.5 2.5 5 .5") +
+          l2(k.doglo, 1, "M45.5 40.5q-.5 3-5 2.5"),
       ),
 
     // five to twelve, and nobody works any more
@@ -1173,12 +1181,12 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
       p2(k.shade, "M2 55q1-2 6-2h28q5 0 7 2z") +
       g2(
         "clock",
-        c4(k.ring, 55.5, 18.5, 15.5) +
-          c4(k.dial, 55.5, 18.5, 13) +
+        c5(k.ring, 55.5, 18.5, 15.5) +
+          c5(k.dial, 55.5, 18.5, 13) +
           l2(k.ink, 1.7, "M55.5 7v2.5M55.5 27.5V30M44 18.5h2.5M64.5 18.5H67") +
           l2(k.ink, 2.8, "M55.5 20l-.4-9.5") +
           l2(k.hand, 2.2, "M56.3 20L50.3 8.5") +
-          c4(k.ink, 55.5, 18.5, 2),
+          c5(k.ink, 55.5, 18.5, 2),
       ) +
       g2(
         "tiffin",
@@ -1270,7 +1278,7 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
     "next-stall": (k) =>
       r4(k.wall, 0, 0, 72, 64) +
       l2(k.rib, 1, "M0 9h72M0 19h72M0 29h72") +
-      (k.glow ? c4(k.glow, 20, 34, 24) : "") +
+      (k.glow ? c5(k.glow, 20, 34, 24) : "") +
       r4(k.walk, 0, 49, 72, 15) +
       r4(k.walklo, 8, 60, 64, 4) +
       r4(k.pole, 57, 16, 2.5, 24) +
@@ -1280,12 +1288,17 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
           p2(k.g, "M58-12L44 15h23z") +
           p2(k.vw, "M30 8l14 7v5l-14-7zM67 15l9-4v5l-9 4z") +
           r4(k.vg, 44, 15, 23, 5) +
-          (k.edge ? l2(k.edge, 1.1, "M30 13l14 7h23l9-4") : ""),
+          p2(k.patch, "M53 4l7-1 1 9-11.5.5z").replace(
+            "/>",
+            ` stroke="${k.stitch}" stroke-dasharray="2"/>`,
+          ) +
+          p2(k.patch2, "M54 4.5h1.5l-.5 7.5h-2.5zM57 4h1.5l.5 7.5h-2z") +
+          (k.edge ? l2(k.edge, 1, "M30 13l14 7h23l9-4") : ""),
       ) +
       g2(
         "cart",
-        c4(k.ink, 65, 56, 6) +
-          c4(k.steel, 65, 56, 3.3) +
+        c5(k.ink, 65, 56, 6) +
+          c5(k.steel, 65, 56, 3.3) +
           r4(k.steel, 43, 41, 29, 14) +
           p2(k.steello, "M43 41h4v20h-2.5v-6H43z") +
           r4(k.top, 41, 38.5, 31, 3) +
@@ -1298,7 +1311,7 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
           r4(k.ink, -10, -14, 20, 2) +
           p2(k.wok, "M-18.5-30.5Q-15-18 0-18T18.5-30.5z") +
           p2(k.wok3, "M18.5-30.5Q15-18 2-18 12-21.5 13-30.5z") +
-          e2(k.wok2, 0, -30.5, 18.7, 2.7) +
+          p2(k.wok2, "M-18.5-30.5Q-15-33 0-33T18.5-30.5Q15-28 0-28T-18.5-30.5z") +
           p2(k.soy, "M-16-30q-2-4 5-7 4-4 10-3 7-1 10 2 8 2 7 8-16 3-32 0z") +
           l2(k.nl, 2.2, "M-15-31Q-7-37 0-32T15-32M-10-36Q-4-40 2-36.5T13-35M-12-31q-2 4 0 8") +
           p2(k.leaf, "M-7-34q3-4 6-2-2 4-6 2zM5-33q3-4 6-2-2 4-6 2z") +
@@ -1307,7 +1320,7 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
             "M-9-14q-5-4-5-9 4 1 5 5 0-4 3-6 3 2 3 5 1-4 3-5 2 1 3 5 0-3 3-5 3 2 3 6 1-4 5-5 0 5-5 9z",
           ) +
           p2(k.fire2, "M-6-14q-3-3 0-7 3 4 0 7zM0-14q-3-3 0-7 3 4 0 7zM6-14q-3-3 0-7 3 4 0 7z") +
-          r4(k.blue, -9, -15, 18, 1.7),
+          r4(k.blue, -9, -15, 18, 2),
         "translate(20 60.5)",
       ) +
       g2(
@@ -1320,128 +1333,150 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
           .join(""),
       ),
 
-    // seven in the morning, and he is waiting already. The vest says that he drives you
+    // seven in the morning, and he is waiting already. Bike, helmet and the vest on its hook are those of ride.js, in its centimetres: front axle at 0 -28, back axle at 123 -28
     "next-ride": (k) =>
       r4(k.sky, 0, 0, 72, 64) +
-      p2(k.tree, "M26 50V18q3-9 11-6 6-11 18-7 9-5 19 4v41z") +
+      p2(k.wall, "M32 0h40v48H40z") +
       r4(k.road, 0, 48, 72, 16) +
-      r4(k.shade, 6, 57.5, 60, 3) +
+      r4(k.shade, 0, 58, 72, 3) +
       g2(
-        "bike",
-        [14, 57]
-          .map(
-            (x) =>
-              c4(k.k, x, 49, 10) +
-              c4(k.rim, x, 49, 6.8) +
-              l2(k.metal, 1.4, `M${x} 42.2v13.6M${x - 6.8} 49h13.6`),
+        "vest",
+        ["cast", "v"]
+          .map((f) =>
+            p2(k[f], "M-8-15Q0-9 8-15L12-12Q9-5 13 0V18H-13V0Q-9-5-12-12z").replace(
+              "/>",
+              f === "v" ? "/>" : ' transform="translate(3 2)"/>',
+            ),
           )
           .join("") +
-          l2(k.rim, 2.6, "M21 28L14 49") +
+          l2(k.k, 1, "M-5-13L0-18 5-13") +
+          p2(k.vs, "M-13 3h26v4h-26zM-13 10h26v4h-26z"),
+        "translate(61 13) rotate(3) scale(.6)",
+      ) +
+      g2(
+        "bike",
+        ["", ' transform="translate(123)"']
+          .map(
+            (t) =>
+              `<g${t}>${c5(k.k, 0, -28, 28) + c5(k.s1, 0, -28, 20) + c5(k.k, 0, -28, 17) + l2(k.s1, 4, "M0-46V-28L17-34M11-14L0-28-11-14M0-28L-17-34")}</g>`,
+          )
+          .join("") +
+          p2(k.k2, "M50-46H92V-17H50z") +
+          p2(k.s1, "M70-41L126-36V-21L72-23z") +
+          p2(k.a, "M-32-42Q-26-64 3-64T31-47H20L11-39H2L0-53Q-17-54-25-40z") +
+          p2(k.b, "M50-57Q66-54 84-61L160-83Q157-69 138-61L62-35z") +
+          p2(k.b, "M18-100Q5-88 5-81 5-73 25-68L46-20H55L62-42Q49-70 45-100z") +
+          p2(k.a, "M18-100Q5-88 5-81 5-73 25-68L46-20Q42-60 32-100z") +
           p2(
             k.k,
-            "M44 43q3-7.5 13-7.5 8 0 11 6L66 43q-3.5-3.5-9-3.5zM33 45h13l2 5-3 5h-5l-2 4.5h-2l1.5-4.5-4.5-4z",
+            "M66-61Q66-76 84-76T156-84Q160-79 130-72T66-61zM45-100Q52-62 68-57L62-50Q48-62 42-100zM44-109l24 3v6H44z",
           ) +
-          p2(k.rim, "M41 47h16v3H41z") +
-          p2(
-            k.m,
-            "M40 34h28.5l-1 4Q56 39 47 45l-10.5 5.5-6-1L32 42q6 0 8-8zM18.5 26H27q.5 9 6 16l-1.5 9q-3 1-4.5-1-7.5-11-8.5-24zM2.5 45q2-9.5 12-9.5 7 0 9.5 6.5-5-3-10-3-7 0-11.5 6zM16 27q-1-8 6-9 7 0 8 5.5L28.5 28h-12z",
-          ) +
-          p2(k.mlo, "M24.5 28H27q1 8 6 14l-1.5 9h-2q-4-11-5-23zM68 34h3l-1 3.5-3 .5z") +
-          p2(k.lamp, "M16 27q-.5-5 3-7.5l3 2-1 6z") +
-          p2(
+          c5(k.k, 5, -138, 10) +
+          c5(k.k, 58, -136, 10) +
+          p2(k.a, "M9-112Q14-121 27-121T49-106L38-95H20Q9-98 9-112z") +
+          p2(k.lens, "M7-112L24-119Q29-106 25-97H15Q7-103 7-112z") +
+          p2(k.k1, "M-29-96L3-91 18-95 14-71 1-67-21-71z") +
+          l2(
             k.k,
-            "M40 34q0-3.5 4-3.5h20q4 0 5 3.5zM27.5 19l12 1v3l-12-1zM25.5 9.5q0-2 2-2h5q2 0 2 2v2q0 2-2 2h-5q-2 0-2-2z",
-          ) +
-          l2(k.k, 1.5, "M27 20l2-7") +
-          r4(k.lens, 27.5, 9, 5, 3),
+            3,
+            "M-29-96L-21-71 1-67 14-71 18-95 3-91zM-16-94L-10-69M3-91L1-67M-26-84L2-79 16-83M17-118Q9-122 7-132M45-111Q55-116 56-130M70-18L82 0h8",
+          ),
+        "translate(12 60) scale(.35)",
       ) +
       g2(
         "helmet",
-        p2(k.in, "M0-4l-6-1Q-9-3-9 0-9 4-6 7L-1 8 2 1z") +
-          l2(k.vs, 2, "M-6-4Q-2.5-4-.5-3 1.5-1.5 1 1.5-.5 4-1 7.5H5") +
-          p2(
-            k.h,
-            "M-6-4.5Q-4-8.5-1-8.5 3-8.5 6-6 8-3 8 2 7.5 5 5.5 8H-1Q-.5 4 1 1.5 1.5-1.5-.5-3-2.5-4.5-6-4.5z",
-          ) +
-          p2(k.hlo, "M8 2Q7.5 5 5.5 8H-1L-.5 6Q5 6 8 2z"),
-        "translate(55 22.4)",
-      ) +
-      g2(
-        "vest",
-        p2(k.v, "M30 18.5h2.5q.5 3.5 2 3.5t2-3.5H39q-.5 4 1 6l1 13H28l1-13q1.5-2 1-6z") +
-          p2(k.vlo, "M36.5 18.5H39q-.5 4 1 6l1 13h-3.5z") +
-          r4(k.patch, 31.5, 24.5, 6, 4) +
-          p2(k.vs, "M28.5 30h12v2h-12zM28 34h13v2H28z"),
+        p2(k.k, "M-15 0Q-18 9-12 14H1Q-4 7-2 0-9-7-15 0z") +
+          p2(k.y, "M-16 0Q-15-18 3-18 19-17 19 1 19 9 16 14 7 17 0 15-5 7-2 1-8-5-16 0z") +
+          p2(k.y2, "M19 1Q19 9 16 14 7 17 0 15L-1 11Q16 13 12-14 19-9 19 1z"),
+        "translate(43 26.5) scale(.44)",
       ),
 
-    // six. Your door is open, and a friend is there: two pairs of slippers, two glasses
+    // six, in front of the house. Two chairs, two iced teas, and each straw has the colour of its chair
     "next-home": (k) =>
       r4(k.wall, 0, 0, 72, 64) +
-      r4(k.floor, 0, 40, 72, 24) +
-      r4(k.floorlo, 0, 40, 72, 1.6) +
-      p2(k.pool, "M44 40h15l15 24H38z") +
+      p2(k.wallhi, "M0 0h22L0 30z") +
+      r4(k.low, 0, 38, 72, 6) +
+      r4(k.floor, 0, 44, 72, 20) +
+      e2(k.floorlo, 36, 58.5, 33, 3) +
       g2(
-        "door",
-        r4(k.frame, 41.5, 1, 20, 39) +
-          r4(k.lit, 44, 3.5, 15, 36.5) +
-          r4(k.lit2, 44, 3.5, 7, 36.5) +
-          p2(k.door, "M59 3.5L70-1v46.5L59 40z") +
-          p2(k.doorlo, "M61 7l6-2v15l-6 1zM61 24l6-.5v15.5l-6-2z") +
-          c4(k.knob, 68.3, 22, 1.3),
+        "window",
+        r4(k.frame, 20, -1, 32, 29) +
+          r4(k.glass, 22.5, -1, 27, 26.5) +
+          p2(k.cur, "M22.5-1h9q0 15-9 22zM49.5-1h-9q0 15 9 22z") +
+          l2(
+            k.frame,
+            1.2,
+            "M22 6h28M22 14h28M29.2-1v27M36-1v27M42.8-1v27M29.2 6l3.4 4-3.4 4-3.4-4zM36 6l3.4 4-3.4 4-3.4-4zM42.8 6l3.4 4-3.4 4-3.4-4z",
+          ),
       ) +
-      g2(
-        "slippers",
-        e2(k.slip, 48, 51, 2.8, 4.2) +
-          e2(k.slip, 54, 51, 2.8, 4.2) +
-          e2(k.green, 61, 51, 2.8, 4.2) +
-          e2(k.green, 67, 51, 2.8, 4.2) +
-          l2(k.slip2, 1.4, "M45.8 52l2.2-3.6 2.2 3.6M51.8 52l2.2-3.6 2.2 3.6") +
-          l2(k.green2, 1.4, "M58.8 52l2.2-3.6 2.2 3.6M64.8 52l2.2-3.6 2.2 3.6"),
-      ) +
+      [
+        [k.slip, k.slip2, k.sliplo, ' transform="translate(-1)"'],
+        [k.green, k.green2, k.greenlo, ' transform="translate(73) scale(-1 1)"'],
+      ]
+        .map(
+          ([f, hi, lo, t]) =>
+            `<g data-part="chair"${t}>${p2(lo, "M6 36h5L8.5 58H5zM17 40h4v15h-3z") + p2(f, "M1.5 17Q1 12 6 12l7 .5q4 .5 5 5L21.5 35 8 37z") + l2(k.wall, 1.5, "M6.5 17l3.5 17M10.5 17l3.5 16.5M14.3 18L17.5 33") + p2(hi, "M7 36.5L21 34l9 2.5q0 3.5-3 3.5H11q-4 0-4-3.5z") + p2(f, "M9 39h6l-1 19.5h-4zM22.5 39h6L27 58h-3.5z")}</g>`,
+        )
+        .join("") +
       g2(
         "table",
-        e2(k.edge, 21, 61, 25, 7.5) +
-          e2(k.top, 21, 58.5, 25, 7.5) +
+        p2(k.leg, "M34.5 46h3v12h-3zM31 57.5h10v2H31z") +
+          e2(k.edge, 36, 46.3, 15, 3.8) +
+          e2(k.top, 36, 44.8, 15, 3.8) +
           [
-            ["12 57", k.slip, -4],
-            ["31 59", k.green, 4],
+            ["translate(30 45.5) scale(.58)", k.slip, -4],
+            ["translate(42 45.5) scale(.58)", k.green, 4],
           ]
-            .map(([at, s, x]) =>
+            .map(([t, s, x]) =>
               g2(
                 "glass",
-                p2(k.glass, "M-9-35L-7-2Q-6.8 0-5 0H5Q6.8 0 7-2L9-35z") +
-                  p2(k.tea, "M-7.7-28L-6.1-3Q-6-1.7-5-1.7H5Q6-1.7 6.1-3L7.7-28z") +
-                  p2(k.tealo, "M3.5-28h4.2L6.1-3Q6-1.7 5-1.7H2.2z") +
-                  l2(s, 2.4, `M0-20L${x}-45`) +
-                  p2(k.ice, "M-7-31l6-1.3 1.4 6.1-6 1.3z") +
-                  p2(k.icelo, "M1-27.5l6 1-1 6-6-1z") +
-                  p2(k.shine, "M-5.5-19h2l1 12.5h-2z"),
-                `translate(${at})`,
+                p2(k.tumbler, "M-9-35L-7-1Q0 2 7-1L9-35z") +
+                  p2(k.tea, "M-8-27L-6-3Q0-1 6-3L8-27z") +
+                  l2(s, 3, `M0-20L${x}-45`) +
+                  p2(k.ice, "M-7-31l6-1 1 6-6 1zM1-26l6 1-1 6-6-1z"),
+                t,
               ),
             )
             .join(""),
       ),
 
-    // nine in the evening, and the phone is off
+    // four in the afternoon in the shade of the garden, and the phone is off. In the evening the lamp is on
     "next-nobody": (k) =>
       r4(k.sky, 0, 0, 72, 64) +
-      c4(k.moon, 55, 9, 5.5) +
-      c4(k.sky, 52, 7.5, 4.8) +
-      c4(k.glow, 22, 12, 17) +
-      c4(k.glow2, 22, 12, 11) +
-      p2(k.plantlo, "M72 50Q58 44 56 26q12 6 16 18z") +
-      p2(k.plant, "M66 50q-6-16 4-30 6 12 2 30zM0 50V36q7 3 9 14z") +
+      (k.day
+        ? p2(k.beam, "M24 0h25L20 42H-14z") +
+          p2(k.sun, "M31 0h11L12 42H-4z") +
+          r4(k.lawn, 0, 39, 72, 13) +
+          p2(
+            k.leaflo,
+            "M72-2v28Q61 20 60 9 52 12 45 4 52-1 58-2zM-1-2h24q-3 10-13 9-1 9-11 11zM38-2h13q-5 9-15 5z",
+          ) +
+          p2(
+            k.leaf,
+            "M73 2Q62 3 57 12 68 16 73 9zM64-2Q52-3 47 5 57 8 66 1zM-1 3Q7 3 10 12 3 15-1 11zM6-2q9-1 13 6Q11 7 6-2z",
+          )
+        : c5(k.moon, 55, 9, 5.5) +
+          c5(k.sky, 52, 7.5, 4.8) +
+          c5(k.glow, 22, 12, 17) +
+          c5(k.glow2, 22, 12, 11) +
+          p2(k.plantlo, "M72 50Q58 44 56 26q12 6 16 18z") +
+          p2(k.plant, "M66 50q-6-16 4-30 6 12 2 30zM0 50V36q7 3 9 14z")) +
       r4(k.floor, 0, 51, 72, 13) +
       p2(k.floorhi, "M0 51h40l8 13H0z") +
+      (k.day ? p2(k.dap, "M4 51h17l-7 13H-5z") : "") +
       r4(k.rail, 0, 40, 72, 2.5) +
       p2(
         k.rail,
         "M8 42h2v9H8zM20 42h2v9h-2zM32 42h2v9h-2zM44 42h2v9h-2zM56 42h2v9h-2zM68 42h2v9h-2z",
       ) +
-      g2(
-        "lamp",
-        r4(k.lampcap, 21, -1, 2, 6) + c4(k.lamp, 22, 11.5, 6.5) + p2(k.lampcap, "M18 4h8v2.5h-8z"),
-      ) +
+      (k.day
+        ? ""
+        : g2(
+            "lamp",
+            r4(k.lampcap, 21, -1, 2, 6) +
+              c5(k.lamp, 22, 11.5, 6.5) +
+              p2(k.lampcap, "M18 4h8v2.5h-8z"),
+          )) +
       e2(k.shade, 32, 58, 20, 1.9) +
       g2(
         "hammock",
@@ -1458,12 +1493,6 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
             k.h,
             "M10 27Q36 47.5 62.2 25.5l-1 4Q36 50.5 11.5 31.5zM15.5 37Q36 49 56.5 36.5 54 38.5 51 39.5 37 44.5 22 41 18 39.5 15.5 37z",
           ),
-      ) +
-      g2(
-        "slippers",
-        e2(k.slip, 57, 57.5, 3, 4) +
-          e2(k.slip, 64, 57.5, 3, 4) +
-          l2(k.slip2, 1.4, "M54.5 58.5l2.5-3.5 2.5 3.5M61.5 58.5l2.5-3.5 2.5 3.5"),
       ),
   };
 
@@ -1513,7 +1542,7 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
           p2(k.steello, "M34 9.5h3v2h-3zM39.5 9.5h3v2h-3zM30 16h14v2H30z") +
           p2(k.c3, "M34 13h3v2h-3zM39.5 13h3v2h-3z"),
       ) +
-      g2("lamp", c4(k.bulb, 18, 5, 1.9) + p2(k.lamp, "M13 5q.3-5 5-5t5 5z")) +
+      g2("lamp", c5(k.bulb, 18, 5, 1.9) + p2(k.lamp, "M13 5q.3-5 5-5t5 5z")) +
       g2(
         "plant",
         p2(k.leaflo, "M1 31Q-5 18-1 7q6 9 4 24z") + p2(k.leaf, "M2 31Q2 15 9 8q2 13-5 23z"),
@@ -1528,7 +1557,7 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
         "laptop",
         p2(k.lid, "M13 13.5q0-1.8 1.8-1.8h12.4q1.8 0 1.8 1.8l1 13H12z") +
           p2(k.lidlo, "M11 26.3h20l.6 1.7H10.4z") +
-          c4(k.mark, 21, 19, 2),
+          c5(k.mark, 21, 19, 2),
       ) +
       g2(
         "cup",
@@ -1588,11 +1617,11 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
           p2(k.pan, "M6.5 15.5h31v1.6q-3 4.9-9 4.9h-13q-6 0-9-4.9z") +
           r4(k.bodylo, 18.5, 21.5, 7, 2.5) +
           p2(k.body, "M15 23.5h14q1.2 0 1.4 1.2L33.5 38h-23l3.1-13.3q.2-1.2 1.4-1.2z") +
-          c4(k.pan, 22, 30.8, 7) +
-          c4(k.dial, 22, 30.8, 5.7) +
+          c5(k.pan, 22, 30.8, 7) +
+          c5(k.dial, 22, 30.8, 5.7) +
           l2(k.ink, 1.2, "M22 25.8v1.6M17 30.8h1.6M25.4 30.8h1.6M22 34.2v1.6") +
           p2(k.ring, "M20.3 33L23.7 26.3 23 33.8z") +
-          c4(k.ink, 22, 30.8, 1.2),
+          c5(k.ink, 22, 30.8, 1.2),
       ),
 
     "iced-coffee": (k) =>
@@ -1626,7 +1655,7 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
     sea: (k) =>
       r4(k.sky, 0, 0, 44, 40) +
       r4(k.low, 0, 13, 44, 9) +
-      c4(k.sun, 26, 16, 5) +
+      c5(k.sun, 26, 16, 5) +
       g2(
         "cliff",
         p2(k.rock, "M-1 22V-1h6q4.5 1.5 6 5.5l1.5 4.5-.5 4 2 4.5-1.5 4.5z") +
@@ -1723,7 +1752,7 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
               "M14.5 14q-5-4.5-1-9.5 6-.5 5 4.5-1 3-4 5zM14.5 14q7-1 7.5 4-1.5 5-6 3-2.5-2.5-1.5-7zM14.5 14q-2 6.5-7.5 5-3-4.5 1-7 4-1.2 6.5 2z",
             ),
           ) +
-          c4(k.hub, 14.5, 14, 2.2),
+          c5(k.hub, 14.5, 14, 2.2),
       ),
 
     "heavy-rain": (k) =>
@@ -1750,39 +1779,49 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
       g2("drops", l2(k.drop, 1.4, "M12.5 14.5L11 11M17.5 13.5l1.5-3M31.5 14.5l1.5-3M4 21l-3-1.5")),
 
     "nothing-special": (k) =>
-      r4(k.road, 0, 0, 44, 40) +
-      (k.spot ? p2(k.spot, "M7 16l12-6 24 14-14 16H14z") : "") +
-      p2(k.walk, "M0 0h38L0 19z") +
-      (k.spot ? p2(k.spot2, "M5 9l8-4 9 3.5L8 15z") : "") +
-      p2(k.wall, "M0 0h22L0 11z") +
-      p2(k.frame, "M3.5 9.3V-1H14v5z") +
-      p2(k.door, "M5 8.5V-1h7.5v5.7z") +
-      p2(k.kerb, "M0 19L38 0h6.5L0 22.2z") +
-      p2(k.kerb2, "M4 17l7-3.5v3.3l-7 3.4zM18 10l7-3.5v3.3l-7 3.4zM32 3l6-3h4.5L32 5.3z") +
-      l2(
-        k.line,
-        2.2,
-        "M-1 34.5L3.5 32.2Q5 31.5 6 33L7.6 36.3Q8.5 38 10.2 37.1L35.5 24.5Q37.3 23.6 37.5 21.8L38 17Q38.2 15 40 14.1L45 11.6M30.5 40L40 35.2",
+      r4(k.wall, 0, 0, 44, 40) +
+      p2(k.wallhi, "M0 0h17L8 10H0z") +
+      r4(k.frame, 25, -1, 16, 11) +
+      r4(k.door, 27, -1, 12, 11) +
+      r4(k.doorlo, 32.5, -1, 1.2, 11) +
+      r4(k.floor, 0, 10, 44, 24) +
+      p2(k.lit, "M25 10h16l5 10H2z") +
+      r4(k.tile, 0, 34, 44, 6) +
+      r4(k.edge, 0, 32.5, 44, 2.4) +
+      p2(
+        k.tile2,
+        "M5 37.8l4-2.8 4 2.8-4 2.8zM18 37.8l4-2.8 4 2.8-4 2.8zM31 37.8l4-2.8 4 2.8-4 2.8z",
       ) +
+      p2(k.mat2, "M5 20h34l5 11H0z") +
+      p2(k.mat, "M7 22h30l3.5 7.5H3.5z") +
       g2(
         "dog",
         p2(
           k.dog,
-          "M8.8 2.4q4.1 1 4.4-3.7 1.9 0 1.7 2.4-.7 4.1-6.1 4.1zM-4.1 4.8Q-4.8-2.4 .7-3.7 7.8-5.1 10.2 0q1 2.7-.3 4.8z",
+          "M11 24Q10 12 21.5 8.5 35.5 5.5 40 15 43 24 39 29 27 31.5 17 29.5 11.5 29 11 24z",
         ) +
-          p2(
-            k.doghi,
-            "M3.7 5.1q-1-6.1 3.4-5.8 3.7 .7 3.1 4.8l-.7 1zM1 5.2q-1-1 0-1.8h4.8v1.8zM-12.2 6.5q-1.4-1.2 0-2.4L-.7 2.7v3.7z",
+          p2(k.doghi, "M21.5 8.5Q35.5 5.5 40 15 32 9.8 23.5 12 17 14 14 19 14.5 11 21.5 8.5z") +
+          p2(k.doghi, "M34 28Q31.5 17.5 37 17 39.5 17 41 20L38 28z") +
+          p2(k.doghi, "M37 27.8H27.5Q25 28.2 25.3 30.2 25.8 32.2 28 32.2H37z") +
+          p2(k.doglo, "M41 19Q45.5 31.5 36 32.7 33 32.9 31.5 31.5 31.5 29.8 33 29.5 38 29 38 23z") +
+          g2(
+            "slippers",
+            p2(k.sliplo, "M1.5 30q0 4 5.5 4h15q4.5 0 4.5-3z") +
+              p2(k.slip, "M1.5 30q0-3.2 5.5-3.2h15q4.5 0 4.5 2.7T22 32.4H7q-5.5 0-5.5-2.4z") +
+              p2(
+                k.slip2,
+                "M4 29.3Q7.5 26 12.5 25.8v1.9Q9 28 7 29.7 9 31.2 12.5 31.5v1.9Q7 33 4 30.3z",
+              ),
           ) +
+          l2(k.collar, 2, "M19 9.8Q23 12.5 24 20.5") +
+          p2(k.doglo, "M11.5 21.5Q9 15 10.3 9.3 15.5 12 18 17z") +
           p2(
             k.head,
-            "M-11.6 1q0-1.4 1.4-1.5l3.4-.4Q-5.8-4.1-2.4-4.1 1.4-3.7 1.4 .3 1 4.1-2.7 4.1h-7.1Q-11.6 4.1-11.6 2.5z",
+            "M10.5 23Q10.5 16.5 16.5 16.3 21.5 16.3 24 20L29 23.5Q31.7 26 29.7 28.8 26 31 18.5 30.7 10.2 30.3 10.5 23z",
           ) +
-          p2(k.doglo, "M-3.4-4.6L2.4-3.1 2.7 3.4Q-1.4 1.7-3.4-4.6z") +
-          r4(k.ink, -12, -0.6, 2.6, 2.3) +
-          l2(k.ink, 1.2, "M-7-.1q1.6 1.4 3.2 0") +
-          l2(k.collar, 1.7, "M2.6-3.2q1.7 3.5.4 7.5"),
-        "translate(23 19.6) rotate(-22) scale(1.1)",
+          p2(k.doglo, "M14 16.5Q19 14 22.3 17 21.3 23 17 25 14.8 20.5 14 16.5z") +
+          p2(k.ink, "M27 22.3q4-.7 4.3 2.2 0 2.3-2.3 2.3-2-1.5-2-4.5z") +
+          l2(k.ink, 1.3, "M20.5 24.8q2 1.8 3.8.3"),
       ),
 
     "next-before-lunch": (k) =>
@@ -1793,12 +1832,12 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
       p2(k.dark, "M27 30.5h14l2.5 3h-17z") +
       g2(
         "clock",
-        c4(k.ring, 33, 11.8, 10.3) +
-          c4(k.dial, 33, 11.8, 8.3) +
+        c5(k.ring, 33, 11.8, 10.3) +
+          c5(k.dial, 33, 11.8, 8.3) +
           l2(k.ink, 1.4, "M25.7 11.8h1.7M38.6 11.8h1.7M33 17.4v1.7") +
           l2(k.ink, 2.2, "M33 13L32.8 6.8") +
           l2(k.hand, 1.8, "M33.5 13L29.7 5.5") +
-          c4(k.ink, 33, 12, 1.5),
+          c5(k.ink, 33, 12, 1.5),
       ) +
       g2(
         "tiffin",
@@ -1861,7 +1900,7 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
     "next-stall": (k) =>
       r4(k.wall, 0, 0, 44, 40) +
       l2(k.rib, 1, "M0 5h44M0 11h44M0 17h44M0 23h44") +
-      (k.glow ? e2(k.glow, 12.5, 21, 17, 13) : "") +
+      (k.glow ? c5(k.glow, 13, 21, 15) : "") +
       r4(k.walk, 0, 30, 44, 10) +
       r4(k.pole, 35, 10, 2, 15) +
       g2(
@@ -1870,12 +1909,14 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
           p2(k.g, "M36-8L27.5 9.5H41z") +
           p2(k.vw, "M18.5 5.5l9 4v3.5l-9-4.5zM41 9.5l6-3V10l-6 3z") +
           r4(k.vg, 27.5, 9.5, 13.5, 3.5) +
-          (k.edge ? l2(k.edge, 1, "M18.5 8.7l9 4.5H41l6-3") : ""),
+          p2(k.patch, "M32.5 1.5l5-.5 1 7-8 .5z") +
+          p2(k.patch2, "M33.5 1.5h1v7h-1.5zM35.5 1h1v7H35z") +
+          (k.edge ? l2(k.edge, 1, "M18.5 9l9 4H41l6-3") : ""),
       ) +
       g2(
         "cart",
-        c4(k.ink, 40, 35, 3.8) +
-          c4(k.steel, 40, 35, 1.8) +
+        c5(k.ink, 40, 35, 3.8) +
+          c5(k.steel, 40, 35, 1.8) +
           r4(k.steel, 27.5, 25.5, 17, 9) +
           r4(k.top, 26.3, 24, 18, 2.2) +
           r4(k.patch, 31, 26.2, 7.5, 6) +
@@ -1884,10 +1925,10 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
       g2(
         "wok",
         p2(k.steello, "M-5.3-.5V-8H5.3v7.5Q0 1-5.3-.5z") +
-          r4(k.ink, -6.3, -9, 12.6, 1.7) +
+          r4(k.ink, -6, -9, 12, 1.7) +
           p2(k.wok, "M-11.7-19.2Q-9.4-11.3 0-11.3T11.7-19.2z") +
           p2(k.wok3, "M11.7-19.2Q9.4-11.3 1.3-11.3 7.6-13.5 8.2-19.2z") +
-          e2(k.wok2, 0, -19.2, 11.8, 1.8) +
+          p2(k.wok2, "M-11.7-19.2Q-9.4-21 0-21T11.7-19.2Q9.4-17.4 0-17.4T-11.7-19.2z") +
           p2(k.soy, "M-10-19q-1-2.5 3-4.5 2.5-2.5 6-2 5-.5 6.5 1.5 5 1 4.5 5-10 2-20 0z") +
           l2(
             k.nl,
@@ -1903,7 +1944,7 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
             k.fire2,
             "M-3.8-9q-2-2 0-4 2 2 0 4zM0-9q-2.5-2.5 0-5 2.5 2.5 0 5zM3.8-9q-2-2 0-4 2 2 0 4z",
           ) +
-          r4(k.blue, -6, -9.7, 12, 1.3),
+          r4(k.blue, -6, -10, 12, 2),
         "translate(13 38.3)",
       ) +
       g2(
@@ -1918,83 +1959,85 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
 
     "next-ride": (k) =>
       r4(k.sky, 0, 0, 44, 40) +
-      p2(k.tree, "M16 31V11q2-5 7-4 3-6 10-4 6-3 12 2v26z") +
+      p2(k.wall, "M19 0h25v32H23z") +
       r4(k.road, 0, 30, 44, 10) +
-      r4(k.shade, 3.5, 35.7, 37, 2.2) +
+      r4(k.shade, 0, 36.8, 44, 2) +
+      g2(
+        "vest",
+        p2(k.v, "M-9-15Q0-7 9-15L13-12Q9-5 13 0V17H-13V0Q-9-5-13-12z") +
+          p2(k.vs, "M-13 1h26v5h-26zM-13 10h26v5h-26z") +
+          l2(k.k, 3, "M-6-14L0-20 6-14"),
+        "translate(36 8.5) rotate(4) scale(.34)",
+      ) +
       g2(
         "bike",
-        [8.6, 35]
-          .map((x) => c4(k.k, x, 30.3, 6.3) + c4(k.rim, x, 30.3, 4.2) + c4(k.metal, x, 30.3, 1.7))
+        ["", ' transform="translate(123)"']
+          .map((t) => `<g${t}>${c5(k.k, 0, -28, 28) + c5(k.s1, 0, -28, 17)}</g>`)
           .join("") +
-          l2(k.rim, 1.8, "M12.5 17L8.6 30.3") +
-          p2(
-            k.k,
-            "M27 26.5q2-5 8-5 5 0 6.5 4l-1 1q-2-2.5-5.5-2.5zM20 27.5h8l1.5 3-2 3.5H22l-2-2.5z",
-          ) +
-          r4(k.rim, 25, 29.3, 10, 1.7) +
-          p2(
-            k.m,
-            "M24.5 21h18.5l-1.5 2.5q-7 .5-12.5 4L22.5 31h-4l1-5q4 0 5-5zM11.5 16h5q.5 5.5 3.5 10l-1 5q-2 1-3-.5-4-6.5-4.5-14.5zM1.5 27.5q1.5-6 7.5-6 4 0 5.5 4-3-1.5-6-1.5-4 0-7 3.5zM10 16.5q-.5-5 3.5-5.5 4.5 0 5 3.5l-1 2.5h-7z",
-          ) +
-          p2(k.mlo, "M15 17h1.5q.5 5 3.5 9l-1 5h-1q-2.5-7-3-14z") +
-          p2(k.lamp, "M10 16.5q-.5-3 2-4.5l1.5 1-.5 4z") +
-          p2(
-            k.k,
-            "M24.5 21q0-2.5 2.5-2.5h12q2.5 0 3 2.5zM17 11.5l7 .5v2l-7-.5zM15.5 5.5q0-1 1-1h3.5q1 0 1 1v2q0 1-1 1h-3.5q-1 0-1-1z",
-          ) +
-          l2(k.k, 1.3, "M16.5 12.3l1.2-4") +
-          r4(k.lens, 17, 5.5, 2.5, 2),
+          p2(k.k2, "M44-38L62-46H100V-17H62L50-24z") +
+          p2(k.s1, "M70-41L122-38V-20L72-23z") +
+          p2(k.a, "M-32-42Q-26-66 3-66 27-66 32-46H20L11-36 0-38V-52Q-17-53-25-38z") +
+          p2(k.b, "M50-57Q66-54 84-61L162-85Q157-65 138-57L62-33z") +
+          p2(k.k, "M64-59Q64-78 84-78 120-79 158-88 160-79 130-72T64-59z") +
+          p2(k.b, "M18-100Q5-88 5-81 5-73 25-68L46-18Q53-13 58-24L64-42Q49-70 47-100z") +
+          p2(k.a, "M18-100Q5-88 5-81 5-73 25-68L43-27Q44-60 32-100z") +
+          p2(k.k, "M45-100Q54-62 70-57L62-47Q46-62 41-100zM44-111l26 3v9l-26-3z") +
+          l2(k.k, 5, "M20-110Q11-116 8-128M45-106Q57-112 58-127M72-20L82-2h10") +
+          c5(k.k, 5, -133, 13) +
+          c5(k.k, 61, -132, 13) +
+          p2(k.a, "M9-112Q14-121 27-121T50-106Q46-93 36-93H20Q9-96 9-112z") +
+          p2(k.lens, "M6-112L25-120Q30-106 26-95H15Q6-101 6-112z") +
+          p2(k.k, "M-34-99L3-92 23-97 15-68 1-64-22-69z") +
+          p2(k.k1, "M-24-89l11 2 3 15-9-2zM-5-86l8 1-1 14-4-1zM10-85l5-2-4 15-4 1z"),
+        "translate(7.6 38.2) scale(.212)",
       ) +
       g2(
         "helmet",
-        p2(k.in, "M0-2.5L-4-3q-2 1-2 3.5T-3.5 5H0z") +
-          l2(k.vs, 1.5, "M-4-2.5q3.5 0 4 1.5T-1 5") +
-          p2(k.h, "M-4-3q1-2.5 3.5-2.5 5.5 0 5.5 6Q5 3 3.5 5H-.5Q0 2.5.5 1 1-1-.5-2T-4-3z") +
-          p2(k.hlo, "M5 .5Q5 3 3.5 5H-.5L0 3.5Q3 3.5 5 .5z"),
-        "translate(33.8 13.4)",
-      ) +
-      g2(
-        "vest",
-        p2(k.v, "M18.5 11.5h1.5q.5 2 1.5 2t1.5-2h1.5q-.5 2.5 1 4l.5 8h-9l.5-8q1.5-1.5 1-4z") +
-          r4(k.patch, 19.5, 15, 4, 2.5) +
-          p2(k.vs, "M17.5 19h8v1.5h-8zM17 21.5h9v1.5h-9z"),
+        p2(k.k2, "M-16 0Q-19 9-13 15H1Q-4 7-2 0-9-8-16 0z") +
+          p2(k.y, "M-16-1Q-15-19 3-19 20-18 20 1 20 9 17 15 7 18 0 16-5 7-2 1-8-6-16-1z") +
+          p2(k.y2, "M20 1Q20 9 17 15 7 18 0 16L-1 11Q16 13 12-15 20-9 20 1z"),
+        "translate(25.5 17.8) scale(.29)",
       ),
 
     "next-home": (k) =>
       r4(k.wall, 0, 0, 44, 40) +
-      r4(k.floor, 0, 24, 44, 16) +
-      p2(k.pool, "M27 24h9.5l8 16H22z") +
+      p2(k.wallhi, "M0 0h13L0 18z") +
+      r4(k.low, 0, 24, 44, 4) +
+      r4(k.floor, 0, 28, 44, 12) +
+      e2(k.floorlo, 22, 36.8, 20, 2) +
       g2(
-        "door",
-        r4(k.frame, 25.3, 1, 12.5, 23) +
-          r4(k.lit2, 27, 2.7, 9, 21.3) +
-          p2(k.door, "M36 2.7L43-1v29.5L36 24z") +
-          c4(k.knob, 41.7, 14, 1.1),
+        "window",
+        r4(k.frame, 12, -1, 20, 18) +
+          r4(k.glass, 14, -1, 16, 16) +
+          p2(k.cur, "M14-1h5q0 9-5 14zM30-1h-5q0 9 5 14z") +
+          l2(k.frame, 1.2, "M13 5h18M19.3-1v17M24.7-1v17"),
       ) +
-      g2(
-        "slippers",
-        e2(k.slip, 28, 31, 1.8, 2.8) +
-          e2(k.slip, 31.9, 31, 1.8, 2.8) +
-          e2(k.green, 36.5, 31, 1.8, 2.8) +
-          e2(k.green, 40.4, 31, 1.8, 2.8),
-      ) +
+      [
+        [k.slip, k.slip2, k.sliplo, ' transform="translate(-.7)"'],
+        [k.green, k.green2, k.greenlo, ' transform="translate(44.7) scale(-1 1)"'],
+      ]
+        .map(
+          ([f, hi, lo, t]) =>
+            `<g data-part="chair"${t}>${p2(lo, "M3 22h3.5L5.5 36H2.5zM10.5 25H13v9.5h-2z") + p2(f, "M.5 10.5Q0 6.5 3.5 6.5l5 .3q3 .2 3.5 3.2L14 22 4.5 23.5z") + l2(k.wall, 1.5, "M4 10l2 11M8.3 10.5l2 10") + p2(hi, "M4 22.5l9.5-1.5 5.5 1.8q0 2.7-2.5 2.7H6.5q-2.5 0-2.5-3z") + p2(f, "M5.5 24.5h4.3l-.6 12.3H6zM14 24.5h4L17 36.5h-2.5z")}</g>`,
+        )
+        .join("") +
       g2(
         "table",
-        e2(k.edge, 12.5, 38, 15, 4.5) +
-          e2(k.top, 12.5, 36.5, 15, 4.5) +
+        p2(k.leg, "M21 29h2v7.5h1.5v1.5h-5v-1.5H21z") +
+          e2(k.edge, 22, 29, 10, 2.6) +
+          e2(k.top, 22, 28, 10, 2.6) +
           [
-            ["7.5 35.5", k.slip, -2.4],
-            ["18.7 36.7", k.green, 2.4],
+            ["translate(18 28.6) scale(.41)", k.slip, -4],
+            ["translate(26 28.6) scale(.41)", k.green, 4],
           ]
-            .map(([at, s, x]) =>
+            .map(([t, s, x]) =>
               g2(
                 "glass",
-                p2(k.glass, "M-5.4-22L-4.2-1.5Q-4 0-3 0h6Q4 0 4.2-1.5L5.4-22z") +
-                  p2(k.tea, "M-4.7-17.5L-3.6-2.2Q-3.5-1.3-3-1.3h6Q3.5-1.3 3.6-2.2L4.7-17.5z") +
-                  l2(s, 1.8, `M0-13L${x}-28`) +
-                  p2(k.ice, "M-4.3-19.3l3.8-.8.9 3.9-3.8.8z") +
-                  p2(k.icelo, "M.6-17l3.8.6-.6 3.8-3.8-.6z"),
-                `translate(${at})`,
+                p2(k.tumbler, "M-9-33L-7-1Q0 2 7-1L9-33z") +
+                  p2(k.tea, "M-8-25L-6-3Q0-1 6-3L8-25z") +
+                  l2(s, 4, `M0-20L${x}-44`) +
+                  p2(k.ice, "M-7-30l7-1 1 7-7 1z"),
+                t,
               ),
             )
             .join(""),
@@ -2002,15 +2045,25 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
 
     "next-nobody": (k) =>
       r4(k.sky, 0, 0, 44, 40) +
-      c4(k.moon, 33, 6, 3.8) +
-      c4(k.sky, 31, 5, 3.2) +
-      c4(k.glow, 13, 7, 11) +
-      c4(k.glow2, 13, 7, 7) +
-      p2(k.plant, "M41 33q-5-10 2-20l2 20z") +
+      (k.day
+        ? p2(k.beam, "M13 0h16L10 27H-8z") +
+          p2(k.sun, "M18 0h7L6 27H-2z") +
+          r4(k.lawn, 0, 26, 44, 8) +
+          p2(
+            k.leaflo,
+            "M44-1v18Q36 12 35.5 5 31 7 26 2.5 30-1 34-1zM-1-1h13Q10 6 4 5.5 4 10-1 11z",
+          ) +
+          p2(k.leaf, "M45 1q-7 1-10 7 7 2 10-3zM38-1q-6-1-9 3 6 2 10-2zM-1 2q5 0 6 5-4 1-6-1z")
+        : c5(k.moon, 33, 6, 3.8) +
+          c5(k.sky, 31, 5, 3.2) +
+          c5(k.glow, 13, 7, 11) +
+          c5(k.glow2, 13, 7, 7) +
+          p2(k.plant, "M41 33q-5-10 2-20l2 20z")) +
       r4(k.floor, 0, 33, 44, 7) +
       p2(k.floorhi, "M0 33h24l5 7H0z") +
+      (k.day ? p2(k.dap, "M3 33h9l-4 7H-2z") : "") +
       r4(k.rail, 0, 27, 44, 1.8) +
-      g2("lamp", r4(k.lampcap, 12.3, -1, 1.4, 4) + c4(k.lamp, 13, 6.5, 4.2)) +
+      (k.day ? "" : g2("lamp", r4(k.lampcap, 12.3, -1, 1.4, 4) + c5(k.lamp, 13, 6.5, 4.2))) +
       g2(
         "hammock",
         l2(k.rope, 1.3, "M-1 7l7.5 7.5M45 6l-7.5 7.5M2.5 10.5l7.5 5.5M41.5 9.5L34 15") +
@@ -2021,8 +2074,7 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
           r4(k.glow2, 28.7, 15.5, 1.2, 7) +
           p2(k.w, "M5.5 14Q22 27 38.5 13 38 21.5 31.5 24.7 23 27.8 14 25.7 6.5 23 5.5 14z") +
           p2(k.h, "M6.2 17Q22 30 37.8 16.2l-.8 2.9Q22 32.5 7.3 20.2z"),
-      ) +
-      g2("slippers", e2(k.slip, 35, 36.3, 2, 2.6) + e2(k.slip, 40, 36.3, 2, 2.6)),
+      ),
   };
 
   PARTS[PARTS.length] = {
@@ -2053,29 +2105,31 @@ const dots2 = (f, q, xy) => xy.map(([x, y]) => c4(f, x, y, q)).join("");
 })();
 const n13 = (v) => +v.toFixed(1);
 const p3 = (f, d) => `<path fill="${f}" d="${d}"/>`;
-const c5 = (f, x, y, q) => `<circle fill="${f}" cx="${x}" cy="${y}" r="${q}"/>`;
+const c6 = (f, x, y, q) => `<circle fill="${f}" cx="${x}" cy="${y}" r="${q}"/>`;
 const e3 = (f, x, y, a, b) => `<ellipse fill="${f}" cx="${x}" cy="${y}" rx="${a}" ry="${b}"/>`;
 const l3 = (f, w, d) => `<path fill="none" stroke="${f}" stroke-width="${w}" d="${d}"/>`;
 const g3 = (part, s, t) => `<g data-part="${part}"${t ? ` transform="${t}"` : ""}>${s}</g>`;
 const at2 = (s, x, y, k = 1) =>
   `<g transform="translate(${x} ${y})${k === 1 ? "" : ` scale(${k})`}">${s}</g>`;
 const r5 = (f, x, y, w, h) => p3(f, `M${x} ${y}h${w}v${h}h${-w}z`);
-const dots3 = (f, q, xy) => xy.map(([x, y]) => c5(f, x, y, q)).join("");
-// A swimming ring in perspective: every second part of n in white, its hole a little higher than its middle.
-const ring = (x, y, a, b, u, v, n, f) => {
-  const q = (i, s, t, o) => {
-    const w = (i / n) * 2 * Math.PI + 0.25;
-    return `${n13(x + s * Math.cos(w))} ${n13(y - o + t * Math.sin(w))}`;
-  };
-  return p3(
-    f,
-    Array.from(
-      { length: n / 2 },
-      (_, i) =>
-        `M${q(2 * i, a, b, 0)}A${a} ${b} 0 0 1 ${q(2 * i + 1, a, b, 0)}L${q(2 * i + 1, u, v, 1)}A${u} ${v} 0 0 0 ${q(2 * i, u, v, 1)}z`,
-    ).join(""),
+// A swimming ring that lies flat: ten parts, pink and white. a = its outer radius, w = how thick it is, n = the length of one part.
+const ring = (k, a, w, n) => {
+  const band = (f, more) =>
+    `<circle fill="none" stroke="${f}" stroke-width="${w}" r="${a - w / 2}"${more}/>`;
+  return (
+    e3(k.pinklo, 0, 2, a, n13(a * 0.6)) +
+    `<g transform="scale(1 .6)">${c6(k.pinklo, 0, 0, a - w + 1) + c6(k.lo, 0, 2, a - w) + band(k.pink, "") + band(k.w, ` stroke-dasharray="${n}"`)}</g>`
   );
 };
+// A young coconut, cut open for drinking, with its straw: 24 wide, standing on y = 0.
+const coconut = (k) =>
+  p3(k.cocolo, "M-11-10q0-9 4-11H7q4 2 4 11Q11 1 0 1T-11-10z") +
+  p3(k.coco, "M-11-10q0-9 4-11H3q4 2 4 11Q7-1 0 1-11 1-11-10z") +
+  p3(k.cocohi, "M-8.8-11q0-6 2.4-7.5 2-.5 1.5 2-2 3-1.5 8.5-2.4 1-2.4-3z") +
+  p3(k.flesh, "M-8.7-18.5L-5.5-24h11l3.2 5.5q-8.7 4-17.4 0z") +
+  p3(k.fleshlo, "M2.5-24h3l3.2 5.5q-2 1-4.7 1.6z") +
+  e3(k.hole, 0, -24, 4.2, 1.5) +
+  l3(k.straw, 1.8, "M0-23.8L3.8-35l5.7-2");
 // The taxi from the side, its nose to the left: an ordinary four-door sedan, 65 wide, standing on y = 42.
 const sedan = (k) =>
   p3(k.lo, "M11.5 38a6 6 0 0 1 12 0zM48 38a6 6 0 0 1 12 0z") +
@@ -2100,13 +2154,11 @@ const shoeS = (k, b, hi, lo) =>
   p3(hi, "M23 13.5q0-4.5 1.5-6 5.5 1.5 6 6z") +
   p3(k.w, "M0 13h30.5q1.5.5 1.5 2.5 0 2-2.5 2H2q-2 0-2-2z") +
   l3(k.lace, 1.6, "M13 6.5l3.5-3M16 9l3.5-3");
-// A small house by the canal: its long wall, the end wall that looks at you (or none) and its roof.
-const house = (wall, end, roof, w, v, t) => (end ? p3(end, v) : "") + p3(wall, w) + p3(roof, t);
-// The mirror of the motorbike, as in ride.js: dark, four round corners, a light upper edge. 20 x 14.
-const mirror = (k, x, y, a, q, inside) => {
-  const frame = "M-10-1Q-10.5-7-5-7.5L6-8Q10-8 10-3.5L9 2.5Q8.5 6.5 4 6.5L-5 6Q-9.5 5.5-10-1z";
-  return `<g transform="translate(${x} ${y}) rotate(${a}) scale(${q})">${at2(p3(k.edge, frame), 0, -1.3)}${p3(k.ink, frame)}${p3(k.glass, "M-7.8-1Q-8.2-5.2-4.5-5.5L5.3-5.9Q8-5.9 7.8-3L7 1.7Q6.6 4.4 3.6 4.4L-4.5 4Q-7.5 3.7-7.8-1z")}${inside}</g>`;
-};
+const grip = (k) =>
+  l3(k.metal, 3.6, "M-34 9L-64 15L-76 23") +
+  l3(k.edge, 8, "M-22 16L-44 21") +
+  p3(k.ink, "M-40 15L-78 25C-82 27-81 37-77 37L-38 30z") +
+  p3(k.edge, "M-40 15L-78 25L-77 28.5L-40 19z");
 // Light on moving water: flat slivers, each [x, y, width, height].
 const ripples = (f, list) =>
   p3(
@@ -2122,17 +2174,6 @@ const lights = (k, y = 0) =>
   p3(k.lampy, `M-.4 ${y - 5.2}h3.8v1.4H-.4zM16.6 ${y - 5.2}h3.8v1.4h-3.8z`);
 const shine = (k) =>
   p3(k.streak, "M-.5-1h6.5l-1 7H.5zM14-1h6.5l-1 7H15z") + p3(k.ink, "M2-3h4v3H2zM14-3h4v3h-4z");
-// One wet print of a bare foot, toes up.
-const foot = (f, x, y, a) =>
-  `<g transform="translate(${x} ${y}) rotate(${a})">${
-    p3(f, "M-2 1q-.4-3 1.8-3.2 2.4 0 2 3-.6 1.4-.2 3 .2 2.7-1.6 2.7t-1.5-2.7q.2-1.5-.5-2.8z") +
-    dots3(f, 0.75, [
-      [-1.6, -3.2],
-      [-0.1, -3.8],
-      [1.3, -3.4],
-      [2.4, -2.4],
-    ])
-  }</g>`;
 // A trainer from the side, its heel to the left: 47 x 27, and a simpler one of 32 x 18 for the small picture.
 const shoe = (k, b, hi, lo) =>
   p3(k.in, "M3.5 5q7-6 17-4l-2 10H6z") +
@@ -2143,6 +2184,15 @@ const shoe = (k, b, hi, lo) =>
   p3(k.w, "M1 20h44q3 1 3 4 0 3-4 3H4q-3 0-3-3z") +
   r5(k.wlo, 1, 24.5, 46.5, 1.5) +
   l3(k.lace, 1.8, "M19 9l5-4M22.5 11.5l5-4M26 14l5-4");
+const bar = (k) =>
+  grip(k) +
+  `<g transform="scale(-1 1)">${grip(k)}</g>` +
+  p3(k.m, "M-36 60C-38 32-32 8-17-8C-8-15 8-15 17-8C32 8 38 32 36 60z") +
+  p3(k.hi, "M-36 60C-38 32-32 8-17-8C-8-15 8-15 17-8C6-10-7-7-14 2C-23 15-26 36-25 60z") +
+  p3(k.lo, "M36 60C38 32 32 8 17-8C22 8 25 32 23 60z") +
+  e3(k.ink2, 0, 12, 21, 14) +
+  e3(k.ink, 0, 12, 18, 11.5) +
+  l3(k.needle, 2.6, "M1 17.5L-11 13");
 const back = (f, top, k) =>
   shine(k) +
   p3(top, "M3-9L5-14.3q.5-1.5 2-1.5h6q1.5 0 2 1.5L17-9z") +
@@ -2159,6 +2209,11 @@ const coach = (k) =>
   lights(k);
 // The hour: every picture is a small place at one exact hour. Dark is the same place, later in the evening.
 (() => {
+  // The handlebar of the coral motorbike, as in ride.js (MIRROR and cockpit), seen from the seat. 0 0 is the middle of the bar.
+  const MIRROR = "M-26 2C-28-14-20-22 0-23C20-24 28-16 27 0C26 14 18 19-2 19C-19 19-25 15-26 2z";
+  const mirror = (k, x, y, a, q, inside) =>
+    `<g transform="translate(${x} ${y}) rotate(${a}) scale(${q})">${p3(k.glass, MIRROR)}${inside}${l3(k.frame, 6, MIRROR)}</g>`;
+
   const P = {
     light: {
       bus: {
@@ -2189,36 +2244,30 @@ const coach = (k) =>
         rail: "#e8eef0",
       },
       taxi: {
-        sky: "#2f7d88",
-        far: "#266b78",
-        far2: "#3d8f97",
-        lit: "#ffd877",
-        lit2: "#ff9d7a",
-        road: "#3a5b70",
-        wet: "#2f7685",
+        day: 1,
+        sky: "#9fdcec",
+        far2: "#c9e8ea",
+        a: "#b5dcc8",
+        b: "#fff0cd",
+        pane: "#7fa9b8",
+        leaf: "#86c67e",
+        leaflo: "#63ad74",
+        awn: "#ff9d5c",
+        pole: "#6f7f92",
+        road: "#a9b4c0",
         m: "#f2619b",
         hi: "#ff93ba",
         lo: "#c9407f",
-        win: "#26415f",
-        glint: "#47708a",
-        lamp: "#fff3b8",
-        glow: "#3f8f8c",
-        sign: "#ff5b4d",
-        tyre: "#16324a",
-        refl: "#e0639a",
-        refl2: "#ffe79a",
-        plate: "#ffd34f",
-        metal: "#d4e2e4",
-        shop: "#ffc46a",
-        shoplo: "#8a7f6c",
-        wetlo: "#1a5262",
-        beam: "#5f9f95",
-        reflhi: "#f58ab4",
-        walk: "#6fa9ac",
-        kerb: "#e8f0ea",
-        kerblo: "#4b7584",
-        contact: "#1b3348",
-        dash: "#f3ecd2",
+        win: "#33587a",
+        lamp: "#fff1a8",
+        sign: "#e8473f",
+        tyre: "#2b3f5a",
+        metal: "#e6eef0",
+        walk: "#ecdfcd",
+        kerb: "#ffffff",
+        kerblo: "#ffcb4a",
+        contact: "#74849a",
+        dash: "#ffffff",
       },
       moto: {
         sky: "#d6efb4",
@@ -2230,71 +2279,49 @@ const coach = (k) =>
         road: "#8ba3a6",
         roadlo: "#7a9698",
         line: "#fbf8de",
-        ink: "#2d4260",
-        ink2: "#4a6484",
-        m: "#f07a5f",
-        hi: "#fb9c80",
-        lo: "#d1533f",
+        ink: "#2b3a5c",
+        ink2: "#1e2947",
+        m: "#e2694f",
+        hi: "#f07a5f",
+        lo: "#d65d49",
         glass: "#ffe0bd",
         tower: "#b58fb4",
         ground: "#9fc08a",
-        metal: "#c3d0d6",
-        dial: "#fffbe6",
-        beam: "#fbf8de",
-        edge: "#6f88a6",
+        metal: "#b3c3cf",
+        needle: "#f99a6c",
+        frame: "#2b3a5c",
+        edge: "#4d6188",
         sideline: "#f6f7ea",
       },
       walk: {
-        sky: "#ffd3ad",
-        sun: "#ffecc8",
-        far: "#f7b08c",
-        hill: "#d4775a",
-        hill2: "#e38e68",
-        path: "#ffe7c9",
-        step: "#b95f4c",
-        steptop: "#f3bd8c",
-        shade: "#dba988",
+        sky: "#ffe0ba",
+        tree: "#8fc07c",
+        treelo: "#68a572",
+        ban: "#7db95e",
+        banhi: "#b3d986",
+        grass: "#b3d986",
+        leaf: "#7db95e",
+        path: "#f6e0ba",
+        deck: "#e2b083",
+        seam: "#b98560",
         b: "#3f86b4",
         hi: "#64a8d0",
         lo: "#2e6894",
-        back: "#2a5a84",
         w: "#ffffff",
-        wlo: "#cfdce4",
+        wlo: "#b5dbec",
         in: "#1f4a70",
         skin: "#ffe3c6",
         pad: "#eeb18a",
-        sock: "#ffd34f",
-        lace: "#fff6e2",
-        tree: "#8fae7c",
-        lamp: "#ffeccb",
-        end: "#fff1d6",
-        home: "#ffffff",
-        roof: "#3f86b4",
-        wall: "#f2a482",
-        wall2: "#e58d6e",
-        door: "#b9655a",
-        awn: "#5fa9b4",
-        joint: "#e9c19c",
-        water: "#66b5ab",
-        waterhi: "#a3d8c8",
-        bank: "#8dbb84",
-        quay: "#f0d3b0",
-        rail: "#2f8f78",
-        raillo: "#257a6a",
-        pole: "#8a5d60",
-        wire: "#a66f68",
+        lace: "#ffffff",
         b2: "#8fc3de",
         b2hi: "#b5dbec",
         b2lo: "#6ba6c6",
-        h1: "#f2a482",
-        r1: "#5fa9b4",
-        h2: "#ffe09a",
-        h2lo: "#e6bb74",
-        r2: "#c9694f",
-        h3: "#a9d6c8",
-        h3lo: "#84b9ad",
-        r3: "#8a6a86",
-        kerb: "#d9b48e",
+        h1: "#62b3b8",
+        r1: "#c77a55",
+        post: "#9a5744",
+        h2: "#b98560",
+        r2: "#6ba6c6",
+        win: "#1f4a70",
       },
       jam: {
         sky: "#8c6cc0",
@@ -2428,9 +2455,9 @@ const coach = (k) =>
         pooldeep: "#20988c",
         trunk: "#6e4a44",
         trunkhi: "#96685a",
-        t1: "#ffcf52",
-        t2: "#fff7e0",
-        tlo: "#dfa23c",
+        c: "#fff6e6",
+        clo: "#f0d8c0",
+        check: "#e2553fb8",
         frond: "#55b06a",
         rockhi: "#8db85f",
         rockmid: "#a98a62",
@@ -2466,18 +2493,24 @@ const coach = (k) =>
         edge: "#ffffff",
         edgelo: "#bfe2ea",
         deck: "#ffe3b4",
-        wet: "#dba982",
+        wet: "#efc48c",
         hedge: "#63bd83",
         hedge2: "#3f9d80",
         pink: "#ff78a6",
         pinkhi: "#ffa6c6",
         pinklo: "#e0518a",
         w: "#fff8f2",
-        wlo: "#f3cfd9",
         metal: "#f2f7fa",
         metallo: "#8fb0c4",
-        lamp: "#ffe9a6",
         tile: "#8fd8e6",
+        coco: "#9ccc5a",
+        cocohi: "#c6e488",
+        cocolo: "#72aa44",
+        flesh: "#fffbe8",
+        fleshlo: "#ead9b0",
+        hole: "#8a7454",
+        straw: "#ff7a3d",
+        ink: "#34466a",
       },
     },
     dark: {
@@ -2550,72 +2583,51 @@ const coach = (k) =>
         road: "#3a5661",
         roadlo: "#284350",
         line: "#ffe9a8",
-        ink: "#15233c",
-        ink2: "#34506c",
-        m: "#ea7056",
-        hi: "#fb9c80",
-        lo: "#b04236",
+        ink: "#14213c",
+        ink2: "#0c162b",
+        m: "#da644c",
+        hi: "#ec765c",
+        lo: "#c65444",
         glass: "#f0a070",
         tower: "#7c4f7c",
         ground: "#4f5a5c",
-        metal: "#9fb0ba",
-        dial: "#ffeeb0",
-        beam: "#7d7c62",
+        metal: "#8fa6b8",
+        needle: "#f08c62",
         lit: "#7d7c62",
-        edge: "#8fa6c4",
+        frame: "#4f7599",
+        edge: "#33507a",
         sideline: "#a9bdb8",
       },
       walk: {
         sky: "#4a5793",
-        sun: "#c98aa6",
-        far: "#8a3f40",
-        hill: "#57283a",
-        hill2: "#6e3340",
-        path: "#a49cc8",
-        step: "#3a1c30",
-        steptop: "#8f5548",
-        shade: "#6c6598",
+        tree: "#2f5566",
+        treelo: "#25485a",
+        ban: "#2f6a5c",
+        banhi: "#4f8c69",
+        grass: "#2f6a5c",
+        leaf: "#4f8c69",
+        path: "#c8a592",
+        deck: "#9a6a72",
+        seam: "#6e4458",
         b: "#3a7cab",
         hi: "#5f9fc8",
         lo: "#275a84",
-        back: "#234c74",
         w: "#fbeedb",
-        wlo: "#b9aeb4",
+        wlo: "#c8a592",
         in: "#16304c",
         skin: "#fcdcbc",
         pad: "#d99f7a",
-        sock: "#ffdc70",
         lace: "#fbeedb",
-        tree: "#5c4a44",
-        lamp: "#ffe9a6",
-        home: "#ffe49c",
-        roof: "#2b3a5c",
-        wall: "#3b3f78",
-        wall2: "#323468",
-        door: "#ffd877",
-        awn: "#3f7f94",
-        joint: "#857fae",
-        water: "#22566f",
-        waterhi: "#4f93a0",
-        bank: "#274f62",
-        quay: "#6a6698",
-        rail: "#3a9a8a",
-        raillo: "#2a7670",
-        pole: "#1f2150",
-        wire: "#272a5c",
         b2: "#79b0d0",
         b2hi: "#a3d0e4",
         b2lo: "#5688ac",
-        halo: "#8a7fa0",
-        h1: "#4d4687",
-        r1: "#2f7088",
-        h2: "#80607c",
-        h2lo: "#5d4668",
-        r2: "#3a2a52",
-        h3: "#3f6f88",
-        h3lo: "#325a74",
-        r3: "#2b2550",
-        kerb: "#716a9c",
+        h1: "#2f7088",
+        r1: "#6e4458",
+        post: "#16304c",
+        h2: "#6e4458",
+        r2: "#275a84",
+        win: "#ffdc78",
+        dusk: 1,
       },
       jam: {
         sky: "#3a2470",
@@ -2749,9 +2761,9 @@ const coach = (k) =>
         pooldeep: "#115f64",
         trunk: "#3a2a38",
         trunkhi: "#70484a",
-        t1: "#ffdc70",
-        t2: "#fff3d8",
-        tlo: "#c98f45",
+        c: "#fff3dc",
+        clo: "#e0c0a6",
+        check: "#e2553fb8",
         frond: "#2c7355",
         rockhi: "#44764f",
         rockmid: "#6d5850",
@@ -2788,20 +2800,25 @@ const coach = (k) =>
         hi: "#5fd0de",
         lo: "#0f6690",
         edge: "#f3e6d6",
-        edgelo: "#b79a90",
         deck: "#c08560",
-        wet: "#8a5548",
+        wet: "#94604c",
         hedge: "#1f5f55",
         hedge2: "#184c48",
         pink: "#f5699a",
         pinkhi: "#ff9cc0",
-        pinklo: "#b83c76",
-        w: "#fff1e6",
-        wlo: "#d9a5b8",
+        pinklo: "#b83f74",
+        w: "#fff0e2",
         metal: "#dbe6ee",
-        metallo: "#6f8fa8",
-        lamp: "#ffe49c",
+        metallo: "#7f9db8",
         tile: "#3f7f9c",
+        coco: "#7fb356",
+        cocohi: "#a9d27c",
+        cocolo: "#568a46",
+        flesh: "#fff3d6",
+        fleshlo: "#cdb083",
+        hole: "#5c463f",
+        straw: "#ff7a3d",
+        ink: "#1a2340",
       },
     },
   };
@@ -2839,47 +2856,62 @@ const coach = (k) =>
           ) +
           r5(k.rail, 26, 17, 16, 1.4) +
           p3(k.lo, "M35 48a10.5 10.5 0 0 1 21 0z") +
-          c5(k.tyre, 45.5, 49, 7.5) +
-          c5(k.hub, 45.5, 49, 3.5) +
-          c5(k.tyre, -3, 49, 7.5) +
+          c6(k.tyre, 45.5, 49, 7.5) +
+          c6(k.hub, 45.5, 49, 3.5) +
+          c6(k.tyre, -3, 49, 7.5) +
           p3(k.tyre, "M58 45h8.5v3.5H58z") +
           p3(k.amber, "M60 36.5h5v5h-5z") +
           r5(k.lamp, 62, 36.5, 3, 5) +
           l3(k.tyre, 1.5, "M61 13h6v6"),
       ),
 
-    // eight in the evening, it has just stopped raining
+    // three in the afternoon under the power lines. In the dark it is eight, and it has just stopped raining
     taxi: (k) =>
       r5(k.sky, 0, 0, 72, 64) +
-      p3(k.far2, "M0 33V5h11v7h9v21zM50 33V9h9V3h13v30z") +
-      p3(k.far, "M11 33V15h10v-6h12v24zM44 33V13h8v-5h8v25z") +
-      e3(k.glow, 38.5, 14.5, 14, 7) +
-      p3(k.lit, "M3 9h3v3H3zM66 8h3v3h-3zM24 12h3v3h-3zM0 18h8v9H0z") +
-      p3(k.lit2, "M15 18h3v3h-3zM66 15h3v3h-3zM0 16h10v3H0z") +
+      (k.day
+        ? p3(k.far2, "M0 33V5h11v28zM50 33V9h9V3h13v30z") +
+          p3(k.b, "M11 33V15h10v18zM52 33V8h8v25z") +
+          p3(k.a, "M21 33V9h12v24zM44 33V13h8v20z") +
+          p3(
+            k.pane,
+            "M13 18h2v4h-2zM17 18h2v4h-2zM23 13h3v4h-3zM28 13h3v4h-3zM46 16h4v4h-4zM54 11h4v4h-4zM66 12h3v4h-3zM0 18h8v9H0z",
+          ) +
+          r5(k.awn, 0, 16, 10, 3) +
+          l3(k.pole, 0.7, "M0 4q4 2 8 0 32 8 64 0M0 7q4 2 8 0 32 8 64 0") +
+          p3(k.leaflo, "M50-1q0 7 7 5 3 6 8 3 4 4 8 1V-1z") +
+          p3(k.leaf, "M54-1q1 5 5 3 3 4 7 1 3 3 7 1V-1z") +
+          l3(k.pole, 1.5, "M8 0v32M4 3h8")
+        : p3(k.far2, "M0 33V5h11v7h9v21zM50 33V9h9V3h13v30z") +
+          p3(k.far, "M11 33V15h10v-6h12v24zM44 33V13h8v-5h8v25z") +
+          e3(k.glow, 38.5, 14.5, 14, 7) +
+          p3(k.lit, "M3 9h3v3H3zM66 8h3v3h-3zM24 12h3v3h-3zM0 18h8v9H0z") +
+          p3(k.lit2, "M15 18h3v3h-3zM66 15h3v3h-3zM0 16h10v3H0z")) +
       r5(k.walk, 0, 27, 72, 5) +
       r5(k.kerblo, 0, 32, 72, 3) +
       p3(k.kerb, "M0 32h7v3H0zM14 32h8v3h-8zM29 32h8v3h-8zM44 32h8v3h-8zM59 32h8v3h-8z") +
       r5(k.road, 0, 35, 72, 29) +
       p3(k.dash, "M-3 59l5-4h15l-4 4zM26 59l3-4h16l-2 4zM56 59l1-4h16v4z") +
-      g3(
-        "reflection",
-        ripples(k.refl, [
-          [10, 46.5, 22, 1.8],
-          [36, 46.8, 25, 1.8],
-          [22, 49.5, 19, 1.5],
-        ]) + ripples(k.refl2, [[31, 51.7, 11, 1.3]]),
-      ) +
+      (k.day
+        ? ""
+        : g3(
+            "reflection",
+            ripples(k.refl, [
+              [10, 46.5, 22, 1.8],
+              [36, 46.8, 25, 1.8],
+              [22, 49.5, 19, 1.5],
+            ]) + ripples(k.refl2, [[31, 51.7, 11, 1.3]]),
+          )) +
       g3(
         "taxi",
         at2(
-          e3(k.contact, 37, 42, 35, 2.8) +
+          (k.day ? e3(k.contact, 37, 40.3, 32, 2.5) : e3(k.contact, 37, 42, 35, 2.8)) +
             sedan(k) +
             p3(k.hi, "M43 29h8v1.2h-8zM43 31.2h5v1.2h-5z") +
-            c5(k.hi, 32.5, 30.5, 1.9) +
-            c5(k.tyre, 17.5, 37, 5) +
-            c5(k.metal, 17.5, 37, 2.6) +
-            c5(k.tyre, 54, 37, 5) +
-            c5(k.metal, 54, 37, 2.6),
+            c6(k.hi, 32.5, 30.5, 1.9) +
+            c6(k.tyre, 17.5, 37, 5) +
+            c6(k.metal, 17.5, 37, 2.6) +
+            c6(k.tyre, 54, 37, 5) +
+            c6(k.metal, 54, 37, 2.6),
           0,
           -1,
         ),
@@ -2897,93 +2929,73 @@ const coach = (k) =>
       p3(k.sideline, "M28.3 28h1q-3 9-13 19h-2.5q11-10 14.5-19z") +
       p3(
         k.line,
-        "M32.5 27.5h1.3q2 2.6 5 4.5l-1.8.7q-3-2.2-4.5-5.2zM41 35l2.8-.7q5 3.6 11 6.2l-3.8 1.7q-6-3.2-10-7.2z",
+        "M32.5 27.5h1.3q2 2.6 5 4.5l-1.8 1q-3-2-4.5-5.5zM41 35l3-1q5 4 11 6.5l-4 1.5q-6-3-10-7z",
       ) +
       g3(
         "bike",
-        l3(k.ink, 2.8, "M23 47Q23 35 13 28M49 47Q49 35 59 28") +
+        l3(k.frame, 2, "M21 56C18 51 14 49 14 31M51 56C54 51 59 49 59 31") +
           mirror(
             k,
-            12,
+            14.5,
             24,
             -4,
-            1,
-            p3(k.tower, "M-6 1.5v-3h2.5V-4H-1v3h2v-4.5h3v3.3h2v3.7z") +
-              p3(k.ground, "M-7.7 1h14.9Q6.6 4.4 3.6 4.4L-4.5 4Q-7 3.7-7.7 1z"),
+            0.36,
+            p3(k.ground, "M-26 3H27C25 15 17 19-2 19C-18 19-24 15-26 3z") +
+              p3(k.tower, "M-17 4V-4h7v-9h9v6h7v-4h8V4z"),
           ) +
           mirror(
             k,
-            60,
+            59,
             24,
             4,
-            1,
-            p3(k.ground, "M-7.7 0q7-2 15.1 0Q6.6 4.4 3.6 4.4L-4.5 4Q-7 3.7-7.7 0z"),
+            0.36,
+            p3(k.ground, "M-26 1Q0-7 27 0C26 14 18 19-2 19C-19 19-25 15-26 1z"),
           ) +
-          l3(k.metal, 1.8, "M23 46Q12 40 1 41.5M49 46Q60 40 71 41.5") +
-          l3(k.ink, 5.5, "M4 49q14-4 24 1h16q10-5 24-1") +
-          l3(k.ink, 8.5, "M-6 50l18-2.5M60 47.5l18 2.5") +
-          l3(
-            k.edge,
-            1.4,
-            "M-6 46.3l18-2.5M60 43.8l18 2.5M13 45.8q8-1 15 1.7M44 47.5q7-2.7 15-1.7",
-          ) +
-          p3(k.m, "M20 70q0-20 7-23 9-3 18 0 7 3 7 23z") +
-          p3(k.hi, "M22 55q1-7 5-8 9-3 18 0 4 1 5 8-3-4-7-5-7-2-14 0-4 1-7 5z") +
-          p3(k.ink, "M27 60q0-7 9-7t9 7z") +
-          p3(k.dial, "M29.5 60q0-5 6.5-5t6.5 5z") +
-          l3(k.lo, 1.5, "M36 60l3-3.5"),
+          at2(
+            bar(k) +
+              `<path fill="none" stroke="${k.metal}" stroke-width="3" stroke-dasharray="1.5 4" d="M-12 14A13 9 0 0 1 12 14"/>`,
+            36,
+            50,
+            0.42,
+          ),
         "rotate(-5 36 60)",
       ),
 
-    // ten, and that was only the way there
+    // five, home again: the shoes are off, and the lane is as long as it was
     "long-walk": (k) =>
       r5(k.sky, 0, 0, 72, 64) +
-      r5(k.sun, 0, 10, 72, 10) +
-      p3(k.bank, "M37 20q2-5 6-4 2-3 6-1 3-4 8-2 3-6 8-4 3-4 8-2v20z") +
-      p3(k.water, "M48 19l24 5V64H56z") +
-      p3(k.waterhi, "M57 29h8l-1 2h-6zM63 38h9v2H62zM63 52h9v2H62z") +
-      p3(k.path, "M45 19h4L60 64H-34V40z") +
-      p3(k.joint, "M36 24h14v1H35zM26 30h26v1H24zM9 39h45v1H7z") +
-      p3(k.kerb, "M48 19h1L60 64h-5z") +
+      (k.dusk ? r5(k.pad, 0, 10, 72, 10) : "") +
+      p3(k.tree, "M22 20q4-11 17-9 9-9 33-8v17z") +
+      r5(k.grass, 0, 19, 72, 31) +
+      p3(k.treelo, "M0 50V15q15 6 30 4Q8 28 6 50z") +
       g3(
         "houses",
-        house(
-          k.h3,
-          k.h3lo,
-          k.r3,
-          "M32 16l6 1v7l-6 4z",
-          "M28 13l4 4v11h-4z",
-          "M28 12l4 5 7 1-3-4z",
-        ) +
-          house(
-            k.h2,
-            k.h2lo,
-            k.r2,
-            "M19 15l9 1v14l-9 5z",
-            "M13 9l6 7v19h-6z",
-            "M13 8l6 8 11 1-5-6z",
-          ) +
-          p3(k.door, "M22 21h3v5l-3 1z") +
-          p3(k.bank, "M13 38q-1-7 3-7 3 0 3 4z") +
-          house(k.h1, "", k.r1, "M0 11l14 2v25L0 46z", "", "M-1 2l13 4 5 8-18-3z") +
-          p3(k.door, "M2 24h5v17l-5 3zM9 22h3v6l-3 1z"),
+        p3(k.h2, "M37 14l12-1v9l-12-1z") +
+          p3(k.r2, "M34 15l5-5 10-1 3 5z") +
+          p3(k.h1, "M54 11l18-2v17l-18-3z") +
+          p3(k.r1, "M50 14L56 4l18-3v11z") +
+          l3(k.post, 1.4, "M39 21v3M47 21v3M56 23v4M62 24v4M69 25v4M59 4l-3 9M66 3v9") +
+          p3(k.win, "M40 16h2v3h-2zM45 16h2v3h-2zM57 16h4v4h-4zM65 16h4v8h-4z"),
       ) +
-      p3(k.rail, "M49 19l15 38v5zM51 25h1v6h-1zM54 32h1v11h-1zM57 43h3v19h-3z") +
-      p3(k.shade, "M6 58h43l6 3.5H13z") +
+      p3(k.path, "M33 19h3q-9 4-8 7 1 3 11 7 13 6 15 17H4q1-12 10-18 8-5 9-8 2-3 10-5z") +
+      p3(k.ban, "M-2 23Q7 9 27 11l-3 2 2 2h-6l2 3h-6l1 3Q7 18-2 27z") +
+      p3(k.banhi, "M-2 16Q3 2 22-2h9q-2 3-6 5l2 3h-6l1 3Q8 7-2 20z") +
+      l3(k.treelo, 1, "M-2 25Q9 13 23 13") +
+      r5(k.deck, 0, 49, 72, 15) +
+      p3(k.seam, "M6 58h58l6 3H13zM50 49h1l2 15h-1z") +
       g3(
         "shoes",
-        at2(shoe(k, k.b2, k.b2hi, k.b2lo), 14, 33.5, 0.78) +
+        at2(shoe(k, k.b2, k.b2hi, k.b2lo), 21, 32, 0.88) +
           at2(
             shoe(k, k.b, k.hi, k.lo) +
               g3(
                 "plaster",
-                `<rect fill="${k.skin}" x="-1" width="23" height="9" rx="4"/>` +
-                  r5(k.pad, 6.5, 0, 8, 9),
+                p3(k.skin, "M2 0h17q6 5 0 9H2q-6-5 0-9z") + p3(k.pad, "M7 0h7v9H7z"),
                 "translate(2.5 13) rotate(-22)",
               ),
-            3,
-            39.5,
-            0.78,
+            8.5,
+            38.5,
+            0.88,
           ),
       ),
 
@@ -3113,7 +3125,7 @@ const coach = (k) =>
       p3(k.far, "M0 30l8-6 6-9 4-2 5 2 5-4 5 3 4-3 7 9 9 5 19 3v14H0z") +
       p3(k.mist2, "M0 31q8-4 16-1 10-4 19 0 10-3 18 0 10-3 19 0v10H0z") +
       p3(k.r2, "M0 42q8-9 17-6 7 1 11 6zM44 42q8-11 28-10v12z") +
-      c5(k.spark, 12, 38.5, 1.5) +
+      c6(k.spark, 12, 38.5, 1.5) +
       p3(k.mist, "M0 42q7-4 14 0 8-5 18-1 9-4 17 0 10-4 23-1v22H0z") +
       p3(k.r3, "M0 57q9-9 20-7 9 1 15 8z") +
       p3(k.mist2, "M0 55q9-3 17 0 9-3 18 1v8H0z") +
@@ -3143,7 +3155,7 @@ const coach = (k) =>
         k.rock,
         "M0 44V30q4-6 9-4 4 3 3 10-6 0-12 8zM19 30q-3-10 3-15l6-3q0 8-3 12-4 2-6 6zM43 10q9 0 11 9 1 6-2 10-7-7-9-19z",
       ) +
-      p3(k.rocklo, "M49 27q5 2 8 9 5 7 4 16H52q0-13-3-25zM13 52q-1-9 4-16 3 6 2 16z") +
+      p3(k.rocklo, "M52 30q10 8 9 22h-6zM13 52q-1-9 4-16 3 6 2 16z") +
       p3(
         k.rockhi,
         "M0 31v-5q3-5 10-5 1-4 5-6-1 6-4 9-7 0-11 7zM46 10q5 0 6 4 6 2 6 9-4-5-8-5-3-4-4-8z",
@@ -3152,17 +3164,11 @@ const coach = (k) =>
         "water",
         p3(
           k.w,
-          "M29 9q5-3.5 12-.5 1.5 5 .5 9 4 3 3 8 4 4 3 9 4 5 4 12v5H19q-1-5 2-9-2-6 2.5-10-.5-5 4-8 3-5 1.5-15.5zM5 30q1.5-1.8 3.2-.3-.7 6 .8 11 0 6-.4 11H3.5q1.5-8 1.5-21.7zM11 36q1-1 1.8 0 0 6 .6 15h-2.6q.7-8 .2-15z",
+          "M29 9q5-3.5 12-.5 1.5 5 .5 9 4 3 3 8 4 4 3 9 4 5 4 12v5H19q-1-5 2-9-2-6 2.5-10-.5-5 4-8 3-5 1.5-15.5zM5 30q2-2 3 0-1 6 1 11v11H4q2-8 1-22zM11 36h2v15h-2q1-8 0-15z",
         ) +
-          p3(
-            k.rocklo,
-            "M37 23q4-2 5 2 .5 4 3 7 2.5 5 1 9-3-2-4.5 0-4 0-4.5-4-1.5-6 0-14zM25 39q3-1.5 4 1.5 1.5 3 .5 5.5-3-1.5-5 0-1-4 .5-7z",
-          ) +
-          p3(k.rock, "M37 23q4-2 5 2 .3 2 1 3.5-3 0-4.5 4-2-4-1.5-9.5z") +
-          p3(
-            k.wlo,
-            "M32 8h2q.5 8-4.5 15Q33 15 32 8zM28 25q.5 6-3.5 11 .5-6 3.5-11zM32 30q1 8-1 17-1.5-9 1-17z",
-          ),
+          p3(k.rockmid, "M43 52q0-7-2-12 2-9 8-13l6 3 4 22z") +
+          p3(k.rock, "M41 40q2-9 8-13l5 3-6 5-3 7z") +
+          p3(k.wlo, "M32 8h2q1 8-4 15 3-8 2-15zM28 25q1 6-4 11 1-6 4-11zM32 30q1 8-1 17-1-9 1-17z"),
       ) +
       r5(k.pool, 0, 51, 72, 13) +
       p3(k.poolhi, "M6 57q20-4 40 0-20 3-40 0z") +
@@ -3170,13 +3176,16 @@ const coach = (k) =>
       p3(k.w, "M15 53q1-3.5 5-3 3-4 8-1 4-4 9 0 5-3 8 1 5-.5 5 3-18 3-35 0z") +
       p3(k.trunk, "M65 0h7v52h-4q-3-26-3-52z") +
       (k.dusk ? p3(k.light, "M36-2h37v15q-4 4-8 0-4 4-9 0-5 2-8-3-5 1-7-4-5-1-5-8z") : "") +
-      p3(k.rocklo, "M46 64q2-13 12-16 8-1 15 5v11z") +
+      p3(k.rocklo, "M46 48h26v16H46z") +
+      p3(k.rockmid, "M43 64l2-6-2-3 3-7 4-1 3 6-3 4 1 7z") +
+      p3(k.rock, "M46 48l4-4 5-2 4 2 6-2 3 3 4 0v5l-4-2-5 2-9-1-5 2z") +
       g3(
         "towel",
-        p3(
-          k.t1,
-          "M52 50.5q5-4.5 13-3.2 2.3 5.5 3.5 12.2-3 1.7-5.5.6-2.8 1.8-5.7.6-1.5.6-2.6-.5-.8-5.5-2.7-9.7z",
-        ) + p3(k.t2, "M54 55q5.5-2.3 13.6-1.8l.5 2.1q-8-.4-13.5 1.8z"),
+        p3(k.c, "M48.5 45l12-.5 4.5 4q1 6 0 12.5-2 1.5-4 .5t-4 .5-4.5-.5q1-6 0-12.5z") +
+          p3(k.clo, "M58 48.8h1.7q.5 6 0 12.7H58z") +
+          l3(k.check, 2.2, "M52 45.3l3.8 3.5q1 6 0 13M58.2 45.1l3.8 3.5q1 6 0 13") +
+          l3(k.check, 2.2, "M53 52q6 1.5 12.3 0M53 57.3q6 1.5 12.3 0") +
+          l3(k.leaf, 0.7, "M53 54.6q6 1.5 12.3 0M52.8 60q6 1.5 12.3 0"),
       ),
 
     // half past five, one more round and then home
@@ -3191,7 +3200,7 @@ const coach = (k) =>
       p3(k.grass, "M0 45q36-4 72 0v19H0z") +
       p3(k.shade, "M8 54q26-7 60-2-10 9-34 8-20 0-26-6z") +
       (k.halo
-        ? l3(k.trunk, 1.6, "M68.5 47V26") + c5(k.halo, 68.5, 24, 5.5) + c5(k.lamp, 68.5, 24, 3)
+        ? l3(k.trunk, 1.6, "M68.5 47V26") + c6(k.halo, 68.5, 24, 5.5) + c6(k.lamp, 68.5, 24, 3)
         : "") +
       g3(
         "tree",
@@ -3214,10 +3223,10 @@ const coach = (k) =>
           l3(k.b, 2.4, "M33 50.5h11l9-11M44 50.5l-4-12.5h13M33 50.5l7.5-10M53 36l4 14.5") +
           l3(k.tyre, 1.7, "M53 37l-1-4h-4.5") +
           p3(k.seat, "M36 35h9q0 3-5 3-4 0-4-3z") +
-          c5(k.tyre, 44, 50.5, 2),
+          c6(k.tyre, 44, 50.5, 2),
       ),
 
-    // one in the afternoon, and nobody else is here
+    // one in the afternoon, and the coconut is still cold
     pool: (k) =>
       r5(k.water, 0, 0, 72, 64) +
       p3(k.hedge2, "M0 0h72v6H0z") +
@@ -3230,15 +3239,7 @@ const coach = (k) =>
         "M30 18q4-3 8 0t9 0M54 20q5-4 10 0t10 0M36 57q4-3.5 9 0t9 0M62 53q4-3 7 0t6 0M15 27q3-2.5 6 0t6 0",
       ) +
       e3(k.lo, 41, 47, 21, 8.5) +
-      g3(
-        "ring",
-        e3(k.pinklo, 47, 38, 22, 13.5) +
-          e3(k.pink, 47, 36, 22, 12.5) +
-          ring(47, 36, 22, 12.5, 9, 4.4, 10, k.w) +
-          e3(k.pinklo, 47, 34.3, 9.5, 4.8) +
-          e3(k.lo, 47, 36, 8.5, 3.6) +
-          l3(k.pinkhi, 2, "M30 33q4-7 15-8"),
-      ) +
+      g3("ring", at2(ring(k, 22, 13, 9.74) + l3(k.pinkhi, 2, "M-17-3q4-7 15-8"), 47, 36)) +
       g3(
         "ladder",
         l3(k.metallo, 2, "M15 23V6q0-4 4-4M25 23V6q0-4 4-4") +
@@ -3247,10 +3248,8 @@ const coach = (k) =>
       p3(k.tile, "M0 21L44 64h6L0 15z") +
       p3(k.edge, "M0 25L39 64h7L0 19z") +
       p3(k.deck, "M0 25v39h39z") +
-      foot(k.wet, 5, 52, 38) +
-      foot(k.wet, 14, 51, 38) +
-      foot(k.wet, 13, 42, 38) +
-      foot(k.wet, 21, 59, 38),
+      p3(k.wet, "M10 53h6q8 0 9 2-4 2-10 2H12z") +
+      g3("coconut", at2(coconut(k), 12.5, 56, 0.78)),
   };
 
   const small = {
@@ -3280,19 +3279,29 @@ const coach = (k) =>
           ) +
           r5(k.rail, 9, 10.3, 13, 1.3) +
           p3(k.lo, "M20 30.5a7 7 0 0 1 14 0z") +
-          c5(k.tyre, 27, 31, 5) +
-          c5(k.hub, 27, 31, 2.2) +
-          c5(k.tyre, -1, 31, 5) +
+          c6(k.tyre, 27, 31, 5) +
+          c6(k.hub, 27, 31, 2.2) +
+          c6(k.tyre, -1, 31, 5) +
           r5(k.amber, 35.5, 23.5, 3.5, 3.2) +
           r5(k.tyre, 35, 28.8, 5, 2.2),
       ),
 
     taxi: (k) =>
       r5(k.sky, 0, 0, 44, 40) +
-      p3(k.far2, "M0 20V3h7v5h6v12zM31 20V6h6V2h7v18z") +
-      e3(k.glow, 23.5, 9.5, 9.5, 5) +
-      p3(k.lit, "M2 6h2v2.5H2zM39.5 5h2v2.5h-2zM0 12h5v5H0z") +
-      p3(k.lit2, "M8.5 10h2v2.5h-2zM34 9h2v2.5h-2z") +
+      (k.day
+        ? p3(k.far2, "M0 20V3h7v17zM37 20V2h7v18z") +
+          r5(k.b, 7, 8, 7, 12) +
+          r5(k.a, 31, 6, 7, 14) +
+          p3(k.pane, "M9 10h3v4H9zM33 8h3v4h-3zM40 6h3v3h-3zM0 12h5v5H0z") +
+          r5(k.awn, 0, 10, 7, 2) +
+          l3(k.pole, 0.7, "M0 3q3 1 5 0 20 5 39 0") +
+          p3(k.leaflo, "M29-1q0 5 5 4 2 4 5 2 3 3 6 1V-1z") +
+          p3(k.leaf, "M32-1q0 3 3 2 2 3 5 1 2 2 5 1V-1z") +
+          l3(k.pole, 1.3, "M5 0v20")
+        : p3(k.far2, "M0 20V3h7v5h6v12zM31 20V6h6V2h7v18z") +
+          e3(k.glow, 23.5, 9.5, 9.5, 5) +
+          p3(k.lit, "M2 6h2v2.5H2zM39.5 5h2v2.5h-2zM0 12h5v5H0z") +
+          p3(k.lit2, "M8.5 10h2v2.5h-2zM34 9h2v2.5h-2z")) +
       r5(k.walk, 0, 16.5, 44, 3) +
       r5(k.kerblo, 0, 19.5, 44, 2.3) +
       p3(
@@ -3301,21 +3310,23 @@ const coach = (k) =>
       ) +
       r5(k.road, 0, 21.8, 44, 18.2) +
       p3(k.dash, "M-2 36l3-2.6h10L9 36zM17 36l1.5-2.6h10L27.5 36zM35 36l.5-2.6H45V36z") +
-      g3(
-        "reflection",
-        ripples(k.refl, [
-          [7, 29, 14, 1.6],
-          [23, 29.2, 15, 1.6],
-        ]),
-      ) +
+      (k.day
+        ? ""
+        : g3(
+            "reflection",
+            ripples(k.refl, [
+              [7, 29, 14, 1.6],
+              [23, 29.2, 15, 1.6],
+            ]),
+          )) +
       g3(
         "taxi",
-        e3(k.contact, 22.5, 26.5, 21.5, 1.9) +
+        (k.day ? e3(k.contact, 22.5, 25.2, 19.5, 1.7) : e3(k.contact, 22.5, 26.5, 21.5, 1.9)) +
           at2(sedan(k), 0, 0.5, 0.61) +
-          c5(k.tyre, 10.7, 23, 3.4) +
-          c5(k.metal, 10.7, 23, 1.6) +
-          c5(k.tyre, 33, 23, 3.4) +
-          c5(k.metal, 33, 23, 1.6),
+          c6(k.tyre, 10.7, 23, 3.4) +
+          c6(k.metal, 10.7, 23, 1.6) +
+          c6(k.tyre, 33, 23, 3.4) +
+          c6(k.metal, 33, 23, 1.6),
       ),
 
     "motorbike-ride": (k) =>
@@ -3333,76 +3344,65 @@ const coach = (k) =>
       ) +
       g3(
         "bike",
-        l3(k.ink, 2.2, "M14.5 30Q14 23 8 18M29.5 30Q30 23 36 18") +
+        l3(k.frame, 1.7, "M12.5 35C10 32 9 30 9 20M31.5 35C34 32 36 30 36 20") +
           mirror(
             k,
-            7.5,
+            9.2,
             15,
             -4,
-            0.68,
-            p3(k.tower, "M-6 1.5V-2h2.8v-2.5H0V-1h1.5v-4h3.5v6.5z") +
-              p3(k.ground, "M-7.7 1h14.9Q6.6 4.4 3.6 4.4L-4.5 4Q-7 3.7-7.7 1z"),
+            0.26,
+            p3(k.ground, "M-26 3H27C25 15 17 19-2 19C-18 19-24 15-26 3z") +
+              p3(k.tower, "M-17 4V-4h9v-9h10v6h11V4z"),
           ) +
           mirror(
             k,
-            36.5,
+            36,
             15,
             4,
-            0.68,
-            p3(k.ground, "M-7.7 0q7-2 15.1 0Q6.6 4.4 3.6 4.4L-4.5 4Q-7 3.7-7.7 0z"),
+            0.26,
+            p3(k.ground, "M-26 1Q0-7 27 0C26 14 18 19-2 19C-19 19-25 15-26 1z"),
           ) +
-          l3(k.ink, 3.8, "M3 31.5q8-2.5 14 .5h10q6-3 14-.5") +
-          l3(k.ink, 6, "M-4 32l11.5-1.5M36.5 30.5L48 32") +
-          l3(k.edge, 1.2, "M-4 29.2L7.5 27.7M36.5 27.7L48 29.2") +
-          p3(k.m, "M12 44q0-12 5-14 5-2 10 0 5 2 5 14z") +
-          p3(k.hi, "M13.5 35q.5-4.5 3.5-5 5-2 10 0 3 .5 3.5 5-4-3.5-8.5-3.5T13.5 35z") +
-          p3(k.dial, "M17.5 38q0-3.5 4.5-3.5t4.5 3.5z"),
+          at2(bar(k), 22, 31, 0.3),
         "rotate(-5 22 38)",
       ),
 
     "long-walk": (k) =>
       r5(k.sky, 0, 0, 44, 40) +
-      r5(k.sun, 0, 6, 44, 6) +
-      p3(k.bank, "M24 12.5q1-3 4-2.5 2-3 6-1.5 2-4 5-2.5 2-2.5 5-1.5v11z") +
-      p3(k.water, "M29.5 12L44 15V40H34z") +
-      p3(k.waterhi, "M36 19.5h6l-1 1.4h-4.5zM38 26.5h6v1.5h-7zM37.5 33.5h4.5l-1 1.5h-4.5z") +
-      p3(k.path, "M27.3 11.5h3L36.5 40H-20V24z") +
-      p3(k.joint, "M19 16.5h12.3l.2.9H17.5zM7 23.5h25.8l.2 1.1H5.5z") +
-      p3(k.kerb, "M29.5 11.5h.8L36.5 40h-3z") +
+      (k.dusk ? r5(k.pad, 0, 6, 44, 6) : "") +
+      p3(k.tree, "M14 12q0-4 4-4 2-3 6-1 3-3 7-1 5-3 13-2v9z") +
+      r5(k.grass, 0, 11.5, 44, 19) +
+      p3(k.treelo, "M0 31V10l18 2Q5 17 3 31zM28 15l16 2v4l-15-4z") +
       g3(
         "houses",
-        house(
-          k.h3,
-          k.h3lo,
-          k.r3,
-          "M22 10l3.7.5v3l-3.7 2.1z",
-          "M19.5 7.5l2.5 2.7v5.4h-2.5z",
-          "M19.3 7L22.3 10.8 27 11 24.5 8.3z",
-        ) +
-          house(
-            k.h2,
-            k.h2lo,
-            k.r2,
-            "M12.5 9.5l6.5.7v7.1l-6.5 3.7z",
-            "M8 5l4.5 4.8V21H8z",
-            "M8 4L12.8 10.3 20.5 10.8 17 6z",
-          ) +
-          p3(k.door, "M14.5 13l2.7-.1v3.4l-2.7.6z") +
-          p3(k.bank, "M8 23.5q-.5-4.5 2-4.7 2.5 0 2.5 2.5z") +
-          house(k.h1, "", k.r1, "M0 6.5l8.5 1.5v15.2L0 28z", "", "M-1 .8L7 3l3.7 6L-1 7z") +
-          p3(k.door, "M2.5 14l3.7-.3v9.6l-3.7 2.1z"),
+        l3(k.post, 1.5, "M30 14v4M36 15v4M42 16v5") +
+          p3(k.h1, "M28 7l16-1v11l-16-2z") +
+          p3(k.r1, "M25 9l6-7 14-3v9z") +
+          l3(k.post, 1, "M32 2l-3 6M36 1v7M41 0v7") +
+          p3(k.win, "M31 10h3v3h-3zM37 10h4v6h-4z"),
       ) +
-      p3(k.shade, "M4 36.5h25l3 2.3H8z") +
+      p3(
+        k.path,
+        "M20 11.5h2.5q-6 2.5-5.5 4.5 1 2 7 4.5 8 4 9 10.5H2q1-7 6-11 5-3 5.5-5 1-2 6.5-3.5z",
+      ) +
+      g3(
+        "banana",
+        p3(k.ban, "M-1 15Q5 6 17 7l-2 2 1 2h-4v2h-4Q4 13-1 18z") +
+          p3(k.banhi, "M-1 10Q3 1 14-1h6q-2 3-5 4v2h-4Q5 6-1 13z") +
+          l3(k.treelo, 0.9, "M-1 16Q5 9 14 8.5M-1 11Q5 3 15 1"),
+      ) +
+      r5(k.deck, 0, 29.5, 44, 10.5) +
+      p3(k.seam, "M4 36.5h25l3 2H8z") +
+      l3(k.seam, 0.6, "M21 29.5L20 40M36 29.5l3 11") +
       g3(
         "shoes",
-        at2(shoeS(k, k.b2, k.b2hi, k.b2lo), 9, 20.5, 0.76) +
+        at2(shoeS(k, k.b2, k.b2hi, k.b2lo), 12.5, 19, 0.84) +
           at2(
             shoeS(k, k.b, k.hi, k.lo) +
               p3(k.skin, "M.8 9.8L12.3 4.4q2.4 2.7 2.2 5.2L3 15q-2.6-1.8-2.2-5.2z") +
               p3(k.pad, "M5.3 7.7l4-1.9q1.6 2.6 1.8 5.2l-4 1.9q-1.7-2.3-1.8-5.2z"),
-            2.2,
-            24.2,
-            0.76,
+            5,
+            23,
+            0.84,
           ),
       ),
 
@@ -3504,7 +3504,7 @@ const coach = (k) =>
       p3(k.far, "M0 19l5-4 4-6 3-1 3 1 3-3 4 2 2-2 5 6 6 3 9 2v8H0z") +
       p3(k.mist2, "M0 20q5-3 10-1 6-2 12 0 6-2 11 0 6-2 11 0v8H0z") +
       p3(k.r2, "M0 27q6-5 11-4 5 1 7 4z") +
-      c5(k.spark, 6, 24.5, 1.3) +
+      c6(k.spark, 6, 24.5, 1.3) +
       p3(k.mist, "M0 27q5-3 10 0 5-3 11-.5 6-2.5 23 0V40H0z") +
       p3(k.near, "M2 40q8-7 22-7 10 0 20-3v10z") +
       g3(
@@ -3543,25 +3543,22 @@ const coach = (k) =>
         "water",
         p3(
           k.w,
-          "M17.7 5.5q3-2.2 7.5-.3 1 3 .3 5.7 2.5 2 1.9 5 2.5 2.5 1.9 5.7 2.4 3 2.4 7.5v3.5H11.5q-.6-3.2 1.3-5.7-1.3-3.7 1.5-6.3-.3-3 2.5-5 1.9-3.2.9-10.1zM2.5 18.5q1-1.2 2.2 0-.4 4 .4 7 0 3.7-.2 7H2q.8-5 .5-14z",
+          "M17.7 5.5q3-2.2 7.5-.3 1 3 .3 5.7 2.5 2 1.9 5 2.5 2.5 1.9 5.7 2.4 3 2.4 7.5v3.5H11.5q-.6-3.2 1.3-5.7-1.3-3.7 1.5-6.3-.3-3 2.5-5 1.9-3.2.9-10.1zM2.5 18.5q1-1 2 0v14H2q1-5 .5-14z",
         ) +
-          p3(
-            k.rocklo,
-            "M22.5 14.3q2.7-1.3 3.3 1.3.3 2.7 1.9 4.5 1.6 3.2.6 6-1.9-1.3-2.9 0-2.5 0-2.8-2.7-.9-3.8-.1-9.1z",
-          ) +
-          p3(k.rock, "M22.5 14.3q2.7-1.3 3.3 1.3l.5 2q-2 0-2.8 2.5-1.3-2.5-1-5.8z") +
+          p3(k.rockmid, "M26 32q0-4-1-7 1-6 5-9l4 2 2 14z") +
+          p3(k.rock, "M25 25q1-6 5-9l3 2-4 3-2 5z") +
           p3(
             k.wlo,
-            "M19.5 5h1.5q.4 5-3 9.5 2-5 1.5-9.5zM17 15.5q.3 4.5-2.2 8 .2-4.5 2.2-8zM20 19q.8 5-.6 10-1.2-5 .6-10z",
+            "M19.5 5H21q0 5-3 10 2-5 1.5-10zM17 15q0 5-2 9 0-5 2-9zM20 19q1 5-1 10-1-5 1-10z",
           ),
       ) +
       r5(k.pool, 0, 32.5, 44, 7.5) +
       p3(k.poolhi, "M4 36.8q12-2.5 23 0-11 2.5-23 0z") +
       p3(
         k.mist,
-        "M0 34.5v-3q3-.8 7 .2 1.5-3 5-2 3-3 6.5-.5 4-2.5 7 0 3.5-1.5 5 1.5 4 0 4 3.8-17 2-34.5 0z",
+        "M0 34.5v-3q3-1 7 0 1.5-3 5-2 3-3 6.5-.5 4-2.5 7 0 3.5-1.5 5 1.5 4 0 4 4-17 2-34.5 0z",
       ) +
-      p3(k.w, "M9 34q.7-2.3 3-2 2-2.5 5-.6 3-2.3 6 0 3-1.7 5 .8 3.5-.4 3.5 1.8-11 2-22.5 0z") +
+      p3(k.w, "M9 34q1-2 3-2 2-2.5 5-.5 3-2.5 6 0 3-1.5 5 1 3.5-.5 3.5 1.5-11 2-22.5 0z") +
       p3(k.trunk, "M40 0h4v32h-2q-2-16-2-32z") +
       (k.dusk
         ? p3(
@@ -3569,11 +3566,14 @@ const coach = (k) =>
             "M23-1h22v9.5q-2.5 2.5-5 0-2.5 2.5-5.5 0-3 1-4.5-2-3.5.5-4.5-2.5-2.5-1-2.5-5z",
           )
         : "") +
-      p3(k.rocklo, "M27.5 40q1-8.5 7.5-10 5-.5 10 3v7z") +
+      p3(k.rocklo, "M23 40l1-5 1-6 5-3 14 3v11z") +
+      p3(k.rockmid, "M23 40l2-4-2-2 2-5 3 0 1 4-1 7z") +
+      p3(k.rock, "M25 29l3-3 3-1 3 1 4-1 2 2 4 1v3l-3-1-3 1-6-1-3 2z") +
       g3(
         "towel",
-        p3(k.t1, "M31 31.5q4-3 9-2 1.6 3.7 2.4 8-2 1.2-3.9.3-2 1.2-5 0-.8-3.5-2.5-6.3z") +
-          p3(k.t2, "M33 35q3.8-1.4 8.7-1l.4 1.9q-4.7-.3-8.5 1z"),
+        p3(k.c, "M26 27.5l9-.5 3.5 2.5q.7 4 0 8.5-1.5 1-3 .3t-3 .2-3.5-.3q.7-4 0-8.5z") +
+          l3(k.check, 1.9, "M29 27.7l2.8 2.1q.7 4 0 9M33.4 27.4l2.6 2.1q.7 4 0 9") +
+          l3(k.check, 2, "M29.3 34q4.5 1 9.5 0"),
       ),
 
     park: (k) =>
@@ -3586,7 +3586,7 @@ const coach = (k) =>
       p3(k.lakehi, "M15 24.5h6l-1 1.6h-6z") +
       p3(k.grass, "M0 28q22-3 44 0v12H0z") +
       p3(k.shade, "M4 34q17-5 38-1-8 5-21 5-13 0-17-4z") +
-      (k.halo ? c5(k.halo, 41, 15, 4) + c5(k.lamp, 41, 15, 2) : "") +
+      (k.halo ? c6(k.halo, 41, 15, 4) + c6(k.lamp, 41, 15, 2) : "") +
       g3(
         "tree",
         p3(
@@ -3618,20 +3618,13 @@ const coach = (k) =>
       r5(k.tile, 0, 6.8, 44, 2) +
       l3(k.hi, 1.3, "M17 13q3-2.5 5 0t6 0M34 12q3-2.5 5 0t6 0M33 37q3-2.5 5 0t6 0") +
       e3(k.lo, 25, 31, 13, 5) +
-      g3(
-        "ring",
-        e3(k.pinklo, 29, 25, 14, 9) +
-          e3(k.pink, 29, 23.5, 14, 8.5) +
-          ring(29, 23.5, 14, 8.5, 5.8, 3, 8, k.w) +
-          e3(k.pinklo, 29, 22.3, 6.1, 3.3) +
-          e3(k.lo, 29, 23.5, 5.3, 2.4),
-      ) +
+      g3("ring", at2(ring(k, 14, 8.5, 7.66), 29, 23.5)) +
       g3("ladder", l3(k.metal, 1.7, "M9 15V4.5Q9 2 11.5 2M15.5 15V4.5Q15.5 2 18 2M9 11.5h6.5")) +
       p3(k.tile, "M0 13.5L26.5 40H31L0 9z") +
       p3(k.edge, "M0 16L24 40h4.5L0 11.5z") +
       p3(k.deck, "M0 16v24h24z") +
-      at2(foot(k.wet, 0, 0, 40), 5, 32, 0.9) +
-      at2(foot(k.wet, 0, 0, 40), 12, 34, 0.9),
+      p3(k.wet, "M6 35h7q5 0 6 1.5-3 1.5-8 1.5H8z") +
+      g3("coconut", at2(coconut(k), 8.5, 37, 0.56)),
   };
 
   PARTS[PARTS.length] = {
@@ -3657,12 +3650,12 @@ const coach = (k) =>
 })();
 const n14 = (v) => +v.toFixed(1);
 const p4 = (f, d) => `<path fill="${f}" d="${d}"/>`;
-const c6 = (f, x, y, q) => `<circle fill="${f}" cx="${x}" cy="${y}" r="${q}"/>`;
+const c7 = (f, x, y, q) => `<circle fill="${f}" cx="${x}" cy="${y}" r="${q}"/>`;
 const e4 = (f, x, y, a, b) => `<ellipse fill="${f}" cx="${x}" cy="${y}" rx="${a}" ry="${b}"/>`;
 const l4 = (f, w, d) => `<path fill="none" stroke="${f}" stroke-width="${w}" d="${d}"/>`;
 const g4 = (part, s, t) => `<g data-part="${part}"${t ? ` transform="${t}"` : ""}>${s}</g>`;
 const r6 = (f, x, y, w, h) => p4(f, `M${x} ${y}h${w}v${h}h${-w}z`);
-const dots4 = (f, q, xy) => xy.map(([x, y]) => c6(f, x, y, q)).join("");
+const dots4 = (f, q, xy) => xy.map(([x, y]) => c7(f, x, y, q)).join("");
 // Rising steam: a flat wave that ends in a point at both ends. w: how far it swings, b: how thick it is.
 const steam = (f, x, y, h, w, b) =>
   p4(
@@ -3890,22 +3883,21 @@ const plate = (k, x, y, a, b, d) => {
       grill: {
         wall: "#dd7f62",
         brick: "#cc6a50",
-        smoke: "#63b5b0",
-        smoke2: "#93d1c6",
+        smoke: "#eeb7a0",
+        smoke2: "#f8d6c1",
+        smoke3: "#fff0e0",
         steel: "#a5bcc6",
         steello: "#7795a5",
         steelhi: "#d5e3e6",
         coal: "#3a3350",
         glow: "#ff8f3c",
         glow2: "#ffd26e",
-        m: "#b5602f",
-        mhi: "#e39a4a",
+        m: "#c0682f",
+        mhi: "#eda452",
         mlo: "#8a4230",
-        glaze: "#ffc988",
+        burn: "#5a2c38",
         stick: "#fbe5b4",
-        sticklo: "#dcb67c",
         wire: "#5c5670",
-        smoke3: "#c3e6d6",
       },
       pan: {
         table: "#7a4468",
@@ -4181,22 +4173,21 @@ const plate = (k, x, y, a, b, d) => {
       grill: {
         wall: "#4a3a72",
         brick: "#3e2f64",
-        smoke: "#2f7f86",
-        smoke2: "#55a3a4",
+        smoke: "#745580",
+        smoke2: "#9a7693",
+        smoke3: "#c2a0aa",
         steel: "#7f96a5",
         steello: "#56707f",
         steelhi: "#b5c6ce",
         coal: "#241c38",
         glow: "#ff8a38",
         glow2: "#ffdc80",
-        m: "#a8562c",
-        mhi: "#dd9044",
-        mlo: "#743629",
-        glaze: "#ffcf94",
+        m: "#b5602d",
+        mhi: "#e0954e",
+        mlo: "#7b3a2c",
+        burn: "#472031",
         stick: "#f5dba6",
-        sticklo: "#c39a66",
         wire: "#463f5c",
-        smoke3: "#86c0b4",
       },
       pan: {
         table: "#4b2346",
@@ -4336,6 +4327,57 @@ const plate = (k, x, y, a, b, d) => {
       },
     },
   };
+
+  // Grilled pork (mu ping): thin uneven slices that lie along the stick and overlap, 11 wide and 13 high from their upper left corner. Each: its edge, and its burnt corner.
+  const SLICE = [
+    [
+      "q3-3 7-1 1.5 3 3 5 1.5 2.5-1.5 5 1 2.5-1 3.5-5 1.5-8-1.5l.5-3.5-1.5-4z",
+      "m10 4q1.5 2.5-1.5 5l-.5-2.5z",
+    ],
+    [
+      "q3-3 7-1.5 2 1 1.2 3.5l-.7 3q2.5 1.5 2 3.5-2 4.5-5 4.5-3.5 0-4-1l.5-3q-3.5-3-1-9z",
+      "m9.5 8.5q-2 4.5-5 4.5l1.5-3.5z",
+    ],
+    [
+      "q4-3 8 1 1 2-.5 4.5 2.5 1 2 3-1 3-3.5 3-3 3.5-5.5.5l-2-1.5 1.5-3q-3.5-2.5 0-7.5z",
+      "m0 7.5q-2-1.5-1.6-4l2.6 1z",
+    ],
+  ];
+  // xy: the slices of one stick, from the lowest to the top one, [x, y, which]. w: how thick the stick is.
+  const pork = (k, w, xy) =>
+    r6(k.stick, -w / 2, -20, w, 48) +
+    xy
+      .map(
+        ([x, y, i]) =>
+          p4(k.mlo, `M${n14(x + 1)} ${n14(y + 1)}${SLICE[i][0]}`) +
+          p4(k.m, `M${x} ${y}${SLICE[i][0]}`) +
+          p4(k.mhi, `M${x + 2} ${y + 1.5}l5-1.5-1 4.5-3.5 3z`),
+      )
+      .join("") +
+    p4(
+      k.burn,
+      xy
+        .slice(w < 2 ? 1 : 2)
+        .map(([x, y, i]) => `M${x} ${y}${SLICE[i][1]}`)
+        .join(""),
+    );
+  const TRIO = [
+    [
+      [-4, 3, 2],
+      [-4.5, -6, 0],
+      [-3.5, -16, 1],
+    ],
+    [
+      [-4, 4, 1],
+      [-3.5, -6.5, 2],
+      [-4.5, -15.5, 0],
+    ],
+    [
+      [-4.5, 3, 0],
+      [-3, -7, 1],
+      [-4, -16, 2],
+    ],
+  ];
 
   const big = {
     // half past three, and everybody is here because of the air-con
@@ -4589,25 +4631,17 @@ const plate = (k, x, y, a, b, d) => {
     // a quarter to six. You smell it before you see it
     "street-food": (k) =>
       r6(k.wall, 0, 0, 72, 64) +
-      p4(
-        k.brick,
-        "M-2 1h13v5H-2zM66 1h8v5h-8zM-2 9H5v5h-7zM59 9h14v5H59zM-2 17H8v5H-2zM50 17h14v5H50zM67 17h7v5h-7z",
-      ) +
+      p4(k.brick, "M0 1h11v5H0zM66 1h6v5h-6zM0 9h5v5H0zM59 9h13v5H59zM0 17h8v5H0z") +
       g4(
         "smoke",
         p4(k.smoke, "M10 28Q2 24 7 17 4 9 13 8 15 1 25-2H62Q68 5 60 10 62 17 54 19 55 27 46 28z") +
-          p4(k.smoke2, "M17 28q-5-6 3-10-1-8 8-9 3-8 12-11h14q5 7-3 11 0 7-8 8 0 7-7 11z") +
-          p4(k.smoke3, "M26 28q-3-6 4-8 0-7 9-7-1 6-6 7 1 5-2 8z"),
+          p4(k.smoke2, "M17 28q-5-6 3-10-1-8 8-9 3-8 12-11h14q5 7-3 11 0 7-8 8 0 7-7 11z"),
       ) +
       r6(k.steello, 0, 22, 72, 6) +
       r6(k.coal, 0, 26, 72, 24) +
       p4(
         k.glow,
-        "M2 31l6-2 5 3-3 5H4zM20 29l7 1 2 5-7 2zM37 31l5-3 6 3-2 5h-7zM55 29l7 1 1 5-7 2zM10 41l7-2 3 5-6 3zM28 40l6-1 3 5-7 2zM46 41l6-2 4 5-7 3zM64 39l8 1v6l-6-1z",
-      ) +
-      p4(
-        k.glow2,
-        "M5 32l3-1 2 2-3 2zM23 31l3 .5-1 2.500zM41 32l3-1 1 2-3 1zM58 31l3 1-2 2zM13 42l3-1 1 2zM49 42l3-1 1 2z",
+        "M2 31l6-2 5 3-3 5H4zM20 29l7 1 2 5-7 2zM37 31l5-3 6 3-2 5h-7zM55 29l7 1 1 5-7 2zM10 41l7-2 3 5-6 3zM28 40l6-1 3 5-7 2zM46 41l6-2 4 5-7 3z",
       ) +
       l4(k.wire, 1.2, "M0 29h72M0 46h72") +
       r6(k.steel, 0, 50, 72, 14) +
@@ -4619,26 +4653,13 @@ const plate = (k, x, y, a, b, d) => {
         [63, 59],
       ]) +
       [
-        [9, 33],
-        [26, 32],
-        [43, 33],
-        [60, 32],
+        [9, 33, 0],
+        [26, 32, 1],
+        [43, 33, 2],
+        [60, 32, 0],
       ]
-        .map(([x, y]) =>
-          g4(
-            "skewer",
-            r6(k.stick, -1, -19, 2, 46) +
-              p4(
-                k.m,
-                "M-5-15Q-1-19 4-15 7-12 5-8 7-3 5 0 7 5 5 8 6 14 0 15-6 14-5 9-7 5-5 1-7-4-5-7-7-12-5-15z",
-              ) +
-              p4(k.mlo, "M4-15q3 3 1 7 2 5 0 8 2 5 0 8 1 6-5 7 2-6 1-11 2-5 0-9 3-7 3-10z") +
-              p4(
-                k.mhi,
-                "M-4-13q3-3 6 0l-1 3.500h-5zM-4-4.500q3-2 5.500 0l-1 4h-5zM-4 3.500q3-2 5.500 0l-1 4h-5z",
-              ),
-            `translate(${x} ${y}) rotate(12)`,
-          ),
+        .map(([x, y, i]) =>
+          g4("skewer", pork(k, 1.8, TRIO[i]), `translate(${x} ${y}) rotate(12) scale(.92 1)`),
         )
         .join(""),
 
@@ -4775,11 +4796,11 @@ const plate = (k, x, y, a, b, d) => {
         "towels",
         p4(k.towel, "M7 33h26v17H7z") +
           p4(k.towello, "M7 45h26v5H7z") +
-          c6(k.towelhi, 7, 41.5, 8.5) +
+          c7(k.towelhi, 7, 41.5, 8.5) +
           l4(k.towello, 1.5, "M7 37a4.500 4.500 0 1 1-4.500 4.500M7 39.700a2 2 0 1 1-1.500 2") +
           p4(k.towel2, "M10 18h22v15H10z") +
           p4(k.towel2lo, "M10 29h22v4H10z") +
-          c6(k.lamphi, 10, 25.5, 7.5) +
+          c7(k.lamphi, 10, 25.5, 7.5) +
           l4(k.towel2lo, 1.5, "M10 21.500a4 4 0 1 1-4 4"),
       ) +
       p4(k.trayhi, "M0 50h72v5H0z") +
@@ -4793,7 +4814,7 @@ const plate = (k, x, y, a, b, d) => {
         p4(
           k.petal,
           "M14 55q-7-1-7-6 5-2 7 4 0-7 5-7 4 4-1 8 6-3 8 1 0 4-8 3 4 3 1 6-5 1-4.500-6-4 5-7.500 4-1-5 7-6z",
-        ) + c6(k.heart, 15.5, 54.5, 2),
+        ) + c7(k.heart, 15.5, 54.5, 2),
       ),
 
     // half past two in bed. Somebody brought this
@@ -4833,7 +4854,7 @@ const plate = (k, x, y, a, b, d) => {
         p4(k.bllo, "M-22 1H31a5.5 5.5 0 0 1 0 11H-18a8 8 0 1 1-4-11z") +
           p4(k.tube, "M-19.5-5.5H30a5.5 5.5 0 0 1 0 11H-19.5a8 8 0 1 1 0-11z") +
           p4(k.tubelo, "M-19 2.2H35q-1.5 3.3-5 3.3H-19.5q-2.5 2.5-6 2.5-4-.5-6-3.5 7 3 12.5-2.3z") +
-          c6(k.col, -25, 0, 4.8) +
+          c7(k.col, -25, 0, 4.8) +
           r6(k.col, -25, -1.8, 52, 3.8) +
           p4(k.mark, "M-5-5.5h1.8v2.7H-5zM6-5.5h1.8v2.7H6zM17-5.5h1.8v2.7H17z"),
         "translate(36 50) rotate(-13)",
@@ -5076,24 +5097,12 @@ const plate = (k, x, y, a, b, d) => {
       r6(k.steel, 0, 32, 44, 8) +
       r6(k.steelhi, 0, 31, 44, 2) +
       [
-        [7, 21],
-        [21, 20.5],
-        [35, 21],
+        [7.5, 20.5, 0],
+        [21.5, 20, 1],
+        [35.5, 20.5, 2],
       ]
-        .map(([x, y]) =>
-          g4(
-            "skewer",
-            r6(k.stick, -0.9, -12, 1.8, 29) +
-              p4(
-                k.m,
-                "M-4-9Q0-13 4-9 5.500-6 4-3.500 6 0 4 2.500 6 6 4 8.500 0 11-4 8.500-6 6-4 2.500-6 0-4-3.500-6-6-4-9z",
-              ) +
-              p4(
-                k.mhi,
-                "M-3-8q2.500-2.500 5 0l-1 2.500h-4zM-3-1.500q2.500-1.500 4.500 0l-1 2.700h-4zM-3 4.500q2.500-1.500 4.500 0l-1 2.500h-4z",
-              ),
-            `translate(${x} ${y}) rotate(12)`,
-          ),
+        .map(([x, y, i]) =>
+          g4("skewer", pork(k, 2.4, TRIO[i]), `translate(${x} ${y}) rotate(12) scale(.72)`),
         )
         .join(""),
 
@@ -5192,10 +5201,10 @@ const plate = (k, x, y, a, b, d) => {
       g4(
         "towels",
         r6(k.towel, 4, 20.5, 15, 10.5) +
-          c6(k.towelhi, 4, 25.8, 5.2) +
+          c7(k.towelhi, 4, 25.8, 5.2) +
           l4(k.towello, 1.3, "M4 23a2.800 2.800 0 1 1-2.800 2.800") +
           r6(k.towel2, 6, 11, 13, 9.5) +
-          c6(k.lamphi, 6, 15.8, 4.7) +
+          c7(k.lamphi, 6, 15.8, 4.7) +
           l4(k.towel2lo, 1.3, "M6 13.300a2.500 2.500 0 1 1-2.500 2.500"),
       ) +
       r6(k.trayhi, 0, 31, 44, 4) +
@@ -5208,7 +5217,7 @@ const plate = (k, x, y, a, b, d) => {
         p4(
           k.petal,
           "M9 34.500q-5-.5-4.500-4 3.500-1 5 2.500 0-5 3.500-4.800 2.500 2.800-.7 5.600 4-2 5.500.7 0 3-5.500 2 2.500 2.500.5 4-3.500.5-3-4z",
-        ) + c6(k.heart, 10.2, 34, 1.5),
+        ) + c7(k.heart, 10.2, 34, 1.5),
       ),
 
     "ill-home": (k) =>
@@ -5237,7 +5246,7 @@ const plate = (k, x, y, a, b, d) => {
         "thermometer",
         p4(k.bllo, "M-13 1H19a3.5 3.5 0 0 1 0 7H-10a5 5 0 1 1-3-7z") +
           p4(k.tube, "M-11.5-3.5H18a3.5 3.5 0 0 1 0 7H-11.5a5.1 5.1 0 1 1 0-7z") +
-          c6(k.col, -15, 0, 3) +
+          c7(k.col, -15, 0, 3) +
           r6(k.col, -15, -1.4, 31.5, 2.8) +
           p4(k.mark, "M-1-3.5H.6v1.6H-1zM7-3.5h1.6v1.6H7z"),
         "translate(21.5 31.5) rotate(-13)",
@@ -5267,14 +5276,14 @@ const plate = (k, x, y, a, b, d) => {
 })();
 const n15 = (v) => +v.toFixed(1);
 const p5 = (f, d) => `<path fill="${f}" d="${d}"/>`;
-const c7 = (f, x, y, q) => `<circle fill="${f}" cx="${x}" cy="${y}" r="${q}"/>`;
+const c8 = (f, x, y, q) => `<circle fill="${f}" cx="${x}" cy="${y}" r="${q}"/>`;
 const e5 = (f, x, y, a, b) => `<ellipse fill="${f}" cx="${x}" cy="${y}" rx="${a}" ry="${b}"/>`;
 const l5 = (f, w, d) => `<path fill="none" stroke="${f}" stroke-width="${w}" d="${d}"/>`;
 const g5 = (part, s, t) => `<g data-part="${part}"${t ? ` transform="${t}"` : ""}>${s}</g>`;
-const at3 = (x, y, s = 1, a = 0, flip = 1) =>
+const at4 = (x, y, s = 1, a = 0, flip = 1) =>
   `translate(${x} ${y})${a ? ` rotate(${a})` : ""}${s === 1 && flip === 1 ? "" : ` scale(${s * flip} ${s})`}`;
 const r7 = (f, x, y, w, h) => p5(f, `M${x} ${y}h${w}v${h}h${-w}z`);
-const dots5 = (f, q, xy) => xy.map(([x, y]) => c7(f, x, y, q)).join("");
+const dots5 = (f, q, xy) => xy.map(([x, y]) => c8(f, x, y, q)).join("");
 // A mug a little from above, its foot at (0, 0), 10 wide and 11 high.
 const mug = ([a, hi, lo], drink, t, left) =>
   g5(
@@ -5330,9 +5339,45 @@ const slip = (k) => e5(k.slip, 0, 0, 3.4, 5) + l5(k.slip2, 1.5, "M-2.7 1L0-2.8 2
 const phone = (x, y, q) =>
   `M${n15(x - 3.2 * q)} ${n15(y + 1.1 * q)}q0-${n15(3 * q)} ${n15(3.2 * q)}-${n15(3 * q)}t${n15(3.2 * q)} ${n15(3 * q)}l-${n15(2 * q)} ${n15(0.3 * q)}-${n15(0.3 * q)}-${n15(1.4 * q)}h-${n15(1.8 * q)}l-${n15(0.3 * q)} ${n15(1.4 * q)}z`;
 const pie = (k, x, y, q) =>
-  c7(k.a, x, y, q) +
+  c8(k.a, x, y, q) +
   p5(k.b, `M${x} ${y}v${-q}a${q} ${q} 0 0 1 ${q} ${q}z`) +
   p5(k.y, `M${x} ${y}h${q}a${q} ${q} 0 0 1 ${-q} ${q}z`);
+// A round birthday jelly, coconut over pandan, each layer with its shaded side. Its top is the ellipse around (0, 0), 52 wide.
+const layer = (f, lo, y, h) =>
+  p5(f, `M-26 ${y}a26 7 0 0 0 52 0v${h}a26 7 0 0 1-52 0z`) +
+  p5(lo, `M14 ${n15(y + 5.9)}a26 7 0 0 0 12-5.9v${h}a26 7 0 0 1-12 5.9z`);
+// Jelly flowers that lie flat on the top of the cake.
+const bloom = (k, list) =>
+  g5(
+    "flowers",
+    list
+      .map(
+        ([x, y, f]) =>
+          `<g transform="translate(${x} ${y}) scale(1 .62)">` +
+          p5(
+            f,
+            "M0-6q3 2 1.5 5 4-2.5 5.5 0 0 3-4 3 2 3.5-1 4.5-2 0-2-3 0 3-2 3-3-1-1-4.5-4 0-4-3 1.5-2.5 5.5 0-1.5-3 1.5-5z",
+          ) +
+          c8(k.c2, 0, 0.5, 1.5) +
+          "</g>",
+      )
+      .join(""),
+  );
+// Long leaves of the mango tree that hang into the picture.
+const twig = (k) =>
+  p5(k.leaflo, "M0-4Q-14-2-15 10-4 8 0-4zM0-4Q12 2 9 15 0 8 0-4z") +
+  p5(k.leaf, "M0-4Q-9 4-7 17 1 10 0-4zM0-4Q14-5 19 5 7 7 0-4z");
+const balloon = (f, hi, x, y) =>
+  p5(f, `M${x} ${y}q7.5 0 7.5 8t-7.5 11.5q-7.5-3.5-7.5-11.5t7.5-8zM${x - 2} ${y + 21.5}l2-3 2 3z`) +
+  p5(hi, `M${x - 1} ${y + 2.5}q-4.5 1.5-3.5 8 1.5-5 3.5-8z`);
+// Thai iced tea in a clear cup, its foot at (0, 0), 16 wide and 22 high: orange below, milk and ice on top.
+const iced = (k) =>
+  p5(k.straw, "M1-15L5-31h3L4.5-15z") +
+  p5(k.cup, "M-8-22H8L6 0H-6z") +
+  p5(k.milk, "M-7-18H7L5-1H-5z") +
+  p5(k.tea, "M-6.3-12q3 2 6 0t6.3 0L5-1H-5z") +
+  p5(k.tealo, "M3-12.5q1.5-.5 3 .5L5-1H2z") +
+  p5(k.ice, "M-5.5-19l4-1.5 1.5 4-4 1.5zM1-17l4-1 .5 4-4 .5zM-4-11l3.5-1 1 3.5-3.5 1z");
 // The cactus of a colleague in its old fish tin, the foot at (0, 0), as in the profile pictures. arm: with one arm and the eye of the flower.
 const cactus = (k, t, arm) =>
   g5(
@@ -5342,9 +5387,9 @@ const cactus = (k, t, arm) =>
       p5(k.caclite, "M-4-8q-1.5-12 3.5-12-2.5 4-1.5 12z") +
       (arm
         ? p5(k.caclo, "M4-8Q5-18 1-20q2 5 1 12z") +
-          c7(k.bloom, 0, -20.2, 2) +
-          c7(k.eye, 0, -20.2, 0.8)
-        : c7(k.bloom, 0, -20, 1.7)) +
+          c8(k.bloom, 0, -20.2, 2) +
+          c8(k.eye, 0, -20.2, 0.8)
+        : c8(k.bloom, 0, -20, 1.7)) +
       r7(k.tin, -5, -8, 10, 8) +
       r7(k.tinlo, 2.5, -8, 2.5, 8) +
       r7(k.steel, -5.4, -9.2, 10.8, 1.8) +
@@ -5358,14 +5403,29 @@ const folder = (k) =>
   p5(k.sheet, "M-10-19.5L9.5-20.5V-8H-10z") +
   p5(k.fold, "M-12.5-15.5H12.5V-1.5Q12.5 0 11 0H-11Q-12.5 0-12.5-1.5z") +
   r7(k.foldhi, -12.5, -15.5, 25, 2);
+const jelly = (k) =>
+  layer(k.g, k.glo, 0, 18) +
+  layer(k.side, k.creamlo, 9, 4.5) +
+  layer(k.side, k.creamlo, 0, 4.5) +
+  e5(k.cream, 0, 0, 26, 7);
+const candles = (k, w, list) =>
+  g5(
+    "candles",
+    list
+      .map(
+        ([x, y, f]) =>
+          r7(f, x - w / 2, y - 13, w, 13) +
+          p5(k.flame, `M${x} ${y - 23}q3.5 5 2.5 7.5-1 2.5-2.5 2.5t-2.5-2.5q-1-2.5 2.5-7.5z`) +
+          e5(k.flamehi, x, y - 15.5, 1.2, 1.9),
+      )
+      .join(""),
+  );
 // The hour: twelve rooms and where their light comes from. Dark is the same place, later in the evening.
 (() => {
   const PILLOW = "M-12-4q0-3 3-3 9 1.5 18 0 3 0 3 3 .8 4 0 8 0 3-3 3-9-1.5-18 0-3 0-3-3-.8-4 0-8z";
   const PAD = "M-17-9Q0-14 17-9q5 2 7 17 1 10-5 10-5 0-9-8H-10q-4 8-9 8-6 0-5-10 2-15 7-17z";
   const BODY =
     "M-4-30q-11-2-12 7-.5 7 3 12-9 6-9 16 1 18 22 18t22-18q0-10-9-16 3.5-5 3-12-1-9-12-7z";
-  const LOLLY =
-    "M-11-8q0-12 11-12 4 0 6 2-2 4 1 5.5 3 1 4 4.5V17q0 3-2 3v7q0 3-2 3t-2.5-3v-4q0-3-2.5-3T-3 20v1q0 2-2 2t-2-2-2-3q-2-.5-2-3z";
 
   const P = {
     light: {
@@ -5399,35 +5459,35 @@ const folder = (k) =>
         eye: "#ffe07a",
       },
       call: {
-        wall: "#452f72",
-        wall2: "#543080",
-        win: "#2a2454",
-        lit: "#ffdf86",
-        desk: "#372a66",
-        desklit: "#8f93dc",
-        body: "#262c5c",
+        wall: "#ffc988",
+        board: "#f2b06c",
+        frame: "#b9683f",
+        win: "#fff3c4",
+        leaf: "#6dbb72",
+        leaflo: "#4fac85",
+        desk: "#d0814f",
+        desklit: "#efb27a",
+        shade: "#a85f43",
+        body: "#35507a",
         sky: "#bfe6fb",
         snow: "#ffffff",
         snowlo: "#cadff5",
         fir: "#3f8f8a",
         house: "#d8604a",
-        houselo: "#b04a42",
         roof: "#f6fbff",
         glow: "#ffd766",
-        tile: "#452f72",
-        key: "#c4cdf2",
-        key2: "#7f86cf",
+        tile: "#e08a50",
+        key: "#e9edf0",
+        key2: "#a3b5c6",
         end: "#ee6350",
-        btn: "#dfe6ff",
+        btn: "#ffffff",
+        btnlo: "#7d9cc6",
         melon: "#f2635a",
         rind: "#7cc47a",
         pith: "#f2f6d2",
         seed: "#4a2a3c",
-        plate: "#e6ebff",
-        platelo: "#aab4e6",
-        btnlo: "#7d9cc6",
-        plant: "#6fc49a",
-        tilelit: "#8a63b0",
+        plate: "#fffaf0",
+        platelo: "#e0b48c",
       },
       paper: {
         wall: "#bfe8d8",
@@ -5520,34 +5580,36 @@ const folder = (k) =>
         pageshade: "#f0dfc0",
       },
       games: {
-        floor: "#6b45b8",
-        glow: "#9a68de",
-        glow2: "#c795f2",
-        tv: "#2b2358",
-        scr: "#7ff0ea",
-        s2: "#3bbfd0",
+        wall: "#ffdcae",
+        cab: "#e9ae78",
+        cablo: "#c98656",
+        mat: "#c05f50",
+        mat2: "#d98062",
+        mat3: "#f2c46d",
+        tv: "#3d3558",
+        scr: "#a5e3f2",
+        s1: "#6dbb72",
+        s2: "#f0876a",
         s3: "#ffd34f",
-        s4: "#f2679a",
-        rug: "#452f72",
-        rug2: "#f2679a",
-        body: "#f7f2ff",
-        bodylo: "#b6a2e6",
-        bodyrim: "#a8fbf2",
-        ink: "#33285f",
-        stick: "#6b45b8",
-        y: "#ffd34f",
-        a: "#f2679a",
-        t: "#3bbfd0",
-        v: "#9a68de",
-        two: "#35a9bd",
-        twohi: "#8fe9ea",
-        bowl: "#ffc93c",
-        bowlhi: "#ffe48c",
-        bowllo: "#e39a35",
-        shade: "#4b3478",
-        in: "#d98f2c",
-        inlo: "#b8741f",
-        sticks: "#2d4f74",
+        body: "#fffaf0",
+        bodylo: "#dcc6c0",
+        bodyrim: "#ffffff",
+        ink: "#3d3558",
+        stick: "#7d7396",
+        y: "#ffc738",
+        a: "#f07a5f",
+        t: "#3fb0ac",
+        v: "#8d84c4",
+        shade: "#8f3f45",
+        two: "#3fb0ac",
+        twolo: "#2b8d90",
+        twohi: "#8fe0d6",
+        cup: "#f3f8f2",
+        tea: "#f08a3c",
+        tealo: "#d96a2c",
+        milk: "#ffd9a6",
+        ice: "#fff6e6",
+        straw: "#8d84c4",
       },
       music: {
         wall: "#cf6e4b",
@@ -5600,28 +5662,30 @@ const folder = (k) =>
         slip2: "#cdc6f2",
       },
       bday: {
-        wall: "#f4a3b4",
-        glow: "#fbc3bd",
-        glow2: "#ffe3c8",
-        cloth: "#c080b8",
-        cream: "#fffaf0",
-        creamlo: "#f0d8d2",
-        pipe: "#8fd6d0",
-        plate: "#e8eefc",
-        platelo: "#a79ad0",
-        c1: "#4fb2b4",
+        wall: "#f9a8ae",
+        glow: "#fdc3b9",
+        glow2: "#ffe0c6",
+        cloth: "#dd8f5f",
+        leaf: "#6dbb72",
+        leaflo: "#4fac85",
+        b1: "#ffcf4a",
+        b1hi: "#ffe79a",
+        b2: "#5cbcc0",
+        b2hi: "#a6e0dc",
+        str: "#d9738e",
+        cream: "#fffdf6",
+        side: "#f9ebd8",
+        creamlo: "#e9cfc0",
+        g: "#93d06a",
+        glo: "#6fb65c",
+        c1: "#3fb0ac",
         c2: "#ffd34f",
         c3: "#8d84c4",
+        c4: "#f07a5f",
         flame: "#ffb02e",
         flamehi: "#fff6c8",
-        b1: "#ffd34f",
-        b1lo: "#eda93a",
-        b2: "#5cbcc0",
-        b3: "#9a8ad6",
-        b3lo: "#8472c8",
-        str: "#d9738e",
-        wax: "#fff3cf",
-        waxlo: "#f3cf94",
+        f1: "#f2679a",
+        f2: "#a48fdc",
       },
       cut: {
         wall: "#33568c",
@@ -5657,8 +5721,8 @@ const folder = (k) =>
         bulb: "#8ba3c4",
       },
       hot: {
-        sky: "#ffe994",
-        ring: "#fff3bd",
+        sky: "#ffc636",
+        ring: "#ffdb5e",
         sun: "#fffdf0",
         side: "#f7cf62",
         road: "#a792a8",
@@ -5672,7 +5736,6 @@ const folder = (k) =>
         stick: "#e9b274",
         sticklo: "#c98a50",
         drop: "#3fbcc4",
-        wet: "#6fb7bf",
         pole: "#b08f86",
       },
     },
@@ -5707,35 +5770,37 @@ const folder = (k) =>
         eye: "#ffe07a",
       },
       call: {
-        wall: "#251c52",
-        wall2: "#31246a",
-        win: "#140f38",
+        eve: 1,
+        wall: "#a3523f",
+        board: "#8a4238",
+        frame: "#5a2b33",
+        win: "#2b4a80",
+        leaf: "#2f7560",
+        leaflo: "#215a50",
         lit: "#ffd877",
-        desk: "#1a1442",
-        desklit: "#5e69b0",
-        body: "#0f1336",
+        desk: "#7a3f38",
+        desklit: "#c4774a",
+        shade: "#54293a",
+        body: "#1c2f58",
         sky: "#b5e0f8",
         snow: "#ffffff",
         snowlo: "#bdd5f0",
         fir: "#3a8683",
         house: "#d25a46",
-        houselo: "#a4433d",
         roof: "#f2f8ff",
         glow: "#ffdc70",
-        tile: "#251c52",
-        key: "#8f9ad0",
-        key2: "#4b559c",
+        tile: "#b9603f",
+        key: "#c3ccd6",
+        key2: "#70869c",
         end: "#ee6350",
-        btn: "#c5cff5",
+        btn: "#fff8ea",
+        btnlo: "#6c8ab8",
         melon: "#e85a54",
         rind: "#5fa868",
         pith: "#dfe6bd",
         seed: "#351c30",
-        plate: "#b3bde8",
-        platelo: "#6f7ab8",
-        btnlo: "#6c8ab8",
-        plant: "#5fb08a",
-        tilelit: "#6a4c98",
+        plate: "#f0dfc6",
+        platelo: "#9a5a48",
       },
       paper: {
         wall: "#2f6f68",
@@ -5828,34 +5893,36 @@ const folder = (k) =>
         pageshade: "#dcc09a",
       },
       games: {
-        floor: "#3a2178",
-        glow: "#6a3fb5",
-        glow2: "#9a63d6",
-        tv: "#150f36",
-        scr: "#72e6e2",
-        s2: "#2fa5ba",
+        wall: "#8f4b4b",
+        cab: "#74393f",
+        cablo: "#552a38",
+        mat: "#6b2c42",
+        mat2: "#85404a",
+        mat3: "#b98a52",
+        tv: "#1f1838",
+        scr: "#7ed3e6",
+        s1: "#58a874",
+        s2: "#ee765b",
         s3: "#ffdc70",
-        s4: "#ee5f92",
-        rug: "#281a60",
-        rug2: "#c94a80",
-        body: "#e6dcfa",
-        bodylo: "#8f79cc",
-        bodyrim: "#8ff2ea",
-        ink: "#1f1746",
-        stick: "#43357c",
-        y: "#ffdc70",
-        a: "#ee5f92",
-        t: "#2fa5ba",
-        v: "#8a5bd0",
-        two: "#2b8ba3",
-        twohi: "#72dbe0",
-        bowl: "#ffdc70",
-        bowlhi: "#ffeda6",
-        bowllo: "#b9742f",
-        shade: "#2b1862",
-        in: "#b9742f",
-        inlo: "#8f5630",
-        sticks: "#14283f",
+        body: "#ffeed6",
+        bodylo: "#b5958f",
+        bodyrim: "#fff8ea",
+        ink: "#2b2444",
+        stick: "#65597e",
+        y: "#ffd33a",
+        a: "#ee765b",
+        t: "#3c9fa0",
+        v: "#8579c4",
+        shade: "#421a33",
+        two: "#3c9fa0",
+        twolo: "#27777f",
+        twohi: "#7fd0c8",
+        cup: "#dfe6dc",
+        tea: "#e67f36",
+        tealo: "#bf5a2a",
+        milk: "#f6cb98",
+        ice: "#fff0d8",
+        straw: "#8d84c4",
       },
       music: {
         wall: "#4a2350",
@@ -5909,27 +5976,29 @@ const folder = (k) =>
       },
       bday: {
         wall: "#7a2c50",
-        glow: "#a8485c",
-        glow2: "#e58a68",
-        cloth: "#4f2460",
-        cream: "#fff0d8",
-        creamlo: "#d9aea8",
-        pipe: "#74bfba",
-        plate: "#b9b3dc",
-        platelo: "#6f5a9c",
+        glow: "#9c4257",
+        glow2: "#c9685c",
+        cloth: "#7f4238",
+        leaf: "#3f8a5f",
+        leaflo: "#2a6b56",
+        b1: "#e8c85a",
+        b1hi: "#f9e6a4",
+        b2: "#3a8f98",
+        b2hi: "#74bfba",
+        str: "#c9788a",
+        cream: "#fff3de",
+        side: "#efd6b8",
+        creamlo: "#cfa493",
+        g: "#8cc062",
+        glo: "#5f964c",
         c1: "#3f9ca4",
         c2: "#e59a58",
         c3: "#8d84c4",
+        c4: "#ee765b",
         flame: "#ffdc70",
         flamehi: "#fffbe6",
-        b1: "#e0b85a",
-        b1lo: "#b3752f",
-        b2: "#3a8f98",
-        b3: "#7464b5",
-        b3lo: "#554690",
-        str: "#a84a68",
-        wax: "#ffecb8",
-        waxlo: "#dba45c",
+        f1: "#ee5f92",
+        f2: "#9a86d8",
       },
       cut: {
         wall: "#172a52",
@@ -5965,9 +6034,10 @@ const folder = (k) =>
         bulb: "#5d7498",
       },
       hot: {
-        sky: "#b5457a",
-        ring: "#cf628a",
-        sun: "#ffc9a0",
+        eve: 1,
+        sky: "#a8385f",
+        ring: "#d4504e",
+        sun: "#ff8a38",
         side: "#7d2f62",
         road: "#4a2d5e",
         roadlo: "#38214c",
@@ -5980,11 +6050,44 @@ const folder = (k) =>
         stick: "#e0a465",
         sticklo: "#b0703f",
         drop: "#3ab4be",
-        wet: "#3f7f9a",
         pole: "#56204c",
       },
     },
   };
+
+  const LOLLY =
+    "M-11-8q0-12 11-12 4 0 6 2-2 4 1 5.5 3 1 4 4.5V17q0 3-2 3v7q0 3-2 3t-2.5-3v-4q0-3-2.5-3T-3 20v1q0 2-2 2t-2-2-2-3q-2-.5-2-3z";
+
+  const padOf = (k) =>
+    p5(k.bodylo, PAD) +
+    p5(k.body, "M-17-9Q0-14 17-9q4 2 6 14-1 8-5 8-4 0-8-7H-10q-4 7-8 7-4 0-5-8 2-12 6-14z") +
+    p5(k.bodyrim, "M-17-9Q0-14 17-9q2 1 3 3Q0-11-20-6q1-2 3-3z") +
+    p5(k.ink, "M-14-6.5h4v3.5h3.5v4H-10v3.5h-4V1h-3.5v-4h3.5z");
+  const padBig = (k) =>
+    padOf(k) +
+    c8(k.ink, -4.5, 3.5, 3.5) +
+    c8(k.stick, -4.5, 2.9, 2.3) +
+    c8(k.ink, 5.5, 3.5, 3.5) +
+    c8(k.stick, 5.5, 2.9, 2.3) +
+    c8(k.y, 13, -6, 1.8) +
+    c8(k.a, 17, -2.5, 1.8) +
+    c8(k.t, 9, -2.5, 1.8) +
+    c8(k.v, 13, 1, 1.8);
+  const padSmall = (k) =>
+    padOf(k) +
+    c8(k.ink, 2, 3, 3.8) +
+    c8(k.y, 12, -6, 2.4) +
+    c8(k.a, 17, -1.5, 2.4) +
+    c8(k.t, 11.5, 1.5, 2.4);
+  // The second controller, seen from above like the first.
+  const padTwo = (k) =>
+    p5(k.twolo, PAD) +
+    p5(k.two, "M-17-9Q0-14 17-9q4 2 6 14-1 8-5 8-4 0-8-7H-10q-4 7-8 7-4 0-5-8 2-12 6-14z") +
+    p5(k.twohi, "M-17-9Q0-14 17-9q2 1 3 3Q0-11-20-6q1-2 3-3z") +
+    p5(k.ink, "M-14-6h4v4h4v4h-4v4h-4V2h-4v-4h4z") +
+    c8(k.ink, 11, -4, 2.5) +
+    c8(k.ink, 14, 2, 2.5);
+  // A simple game on a screen of which one sees the lower edge: ground, blocks, things to collect.
 
   const big = {
     // eleven, and nobody has looked at the clock yet
@@ -6003,21 +6106,28 @@ const folder = (k) =>
       p5(k.edge, "M20 31h32l40 37H-20z") +
       p5(k.top, "M20 30h32l38 34H-18z") +
       p5(k.shine, "M24 30h24l7 13H17z") +
-      mug(k.sage, k.drink, at3(23, 44, 1.1)) +
-      mug(k.yel, k.drink, at3(52, 44, 1.1)) +
-      cactus(k, at3(37, 58, 1.2), 1) +
-      mug(k.blue, k.tea, at3(15, 62, 1.75), 1) +
+      mug(k.sage, k.drink, at4(23, 44, 1.1)) +
+      mug(k.yel, k.drink, at4(52, 44, 1.1)) +
+      cactus(k, at4(37, 58, 1.2), 1) +
+      mug(k.blue, k.tea, at4(15, 62, 1.75), 1) +
       sprig(k, "translate(12 46) scale(.7)") +
-      mug(k.cream, k.drink, at3(58, 62, 1.75)),
+      mug(k.cream, k.drink, at4(58, 62, 1.75)),
 
-    // ten at night here
+    // half past nine here, and there it has just snowed
     "video-call": (k) =>
       r7(k.wall, 0, 0, 72, 64) +
-      r7(k.wall2, 56, 0, 16, 64) +
-      r7(k.win, 59, 3, 13, 22) +
-      p5(k.lit, "M62 15h2.5v3H62zM67 9h2.5v3H67z") +
-      r7(k.desk, 0, 45, 72, 19) +
-      p5(k.desklit, "M0 47h56l16 10v7H0z") +
+      p5(k.board, "M50 12h6v2h-6zM50 24h6v2h-6zM50 36h22v2H50z") +
+      g5(
+        "window",
+        r7(k.frame, 56, -1, 16, 35) +
+          r7(k.win, 59, -1, 13, 32) +
+          (k.eve ? p5(k.lit, "M60 21h2v3h-2zM66 25h2v3h-2z") : "") +
+          p5(k.leaf, "M75-3Q60 0 60 19l5-2v4l9-5V0z") +
+          p5(k.leaflo, "M75-1Q66 6 65 21l9-5V0z"),
+      ) +
+      r7(k.desk, 0, 43, 72, 21) +
+      p5(k.desklit, "M0 47h56l16 9v8H0z") +
+      p5(k.shade, "M7 62L66 56l6 4v4H6z") +
       g5(
         "laptop",
         p5(k.body, "M1 3q0-3 3-2.7l47 4.2q3 .3 3 3.3V43L1 47z") +
@@ -6026,20 +6136,18 @@ const folder = (k) =>
           p5(k.snow, "M4 28q14-5 24 0 12-4 23 0v11L4 43z") +
           p5(k.fir, "M10 8l5 10h-2.5l3.5 7h-4v4H8v-4H4v-1l2.5-6H5z") +
           p5(k.house, "M18 20h12v10H18z") +
-          p5(k.houselo, "M26.5 20H30v10h-3.5z") +
           p5(k.roof, "M15.5 21l8.5-9 8.5 9v2h-17z") +
           r7(k.glow, 20, 23.5, 3.5, 4) +
           g5(
             "you",
             p5(k.btn, "M33.5 8l16 1.3V23.5l-16-.6z") +
               p5(k.tile, "M35 9.6l13 1.1V22l-13-.5z") +
-              p5(k.tilelit, "M38 14.5h5.5l2 7.4-9.5-.4z") +
               p5(k.glow, "M39 11.8h3.5l1.7 3.5h-7z") +
               r7(k.glow, 40.2, 15, 1.2, 6.7) +
-              p5(k.plant, "M46 21.9q-3.5-3-2-7.5 3.5 2.5 2 7.5zM46 21.9q0-4 2-6V22z"),
+              p5(k.leaf, "M46 21.9q-3.5-3-2-7.5 3.5 2.5 2 7.5z"),
           ) +
-          c7(k.btnlo, 13, 37.5, 2.5) +
-          c7(k.btnlo, 20.3, 37, 2.5) +
+          c8(k.btnlo, 13, 37.5, 2.5) +
+          c8(k.btnlo, 20.3, 37, 2.5) +
           g5(
             "hang-up",
             p5(
@@ -6055,8 +6163,8 @@ const folder = (k) =>
         e5(k.platelo, 62, 57.5, 12, 4) +
           e5(k.plate, 62, 56, 12, 4) +
           p5(k.melon, "M54 53l9.5-15 8.5 16z") +
-          p5(k.pith, "M53.5 53l18.5 2v1.5L53.5 55z") +
-          p5(k.rind, "M53.5 54.5L72 56.5v2.5l-17-2z") +
+          p5(k.pith, "M53.5 53l18.5 2v4l-18-2z") +
+          p5(k.rind, "M53.5 54.5L72 56.5v2.5l-18-2z") +
           p5(k.seed, "M58.5 49.5h1.5v2.5h-1.5zM64.5 50.5h1.5v2.5h-1.5zM62.5 44h1.3v2.5h-1.3z"),
       ),
 
@@ -6088,9 +6196,9 @@ const folder = (k) =>
       r7(k.floor, 0, 39, 72, 25) +
       p5(k.shine, "M0 46h20l-6 6H0zM30 56h30l-6 8H20z") +
       p5(k.steel, "M-2 45L72 56v4L-2 47zM10 46h3v10h-3zM31 50h4v14h-4zM66 55h4.5v9H66z") +
-      shell(k, at3(4, 42, 0.8)) +
-      shell(k, at3(23, 45.5, 1.05)) +
-      shell(k, at3(51, 51, 1.45)) +
+      shell(k, at4(4, 42, 0.8)) +
+      shell(k, at4(23, 45.5, 1.05)) +
+      shell(k, at4(51, 51, 1.45)) +
       g5(
         "folder",
         folder(k) + r7(k.sheet, -7, -11.5, 12, 6) + r7(k.ink, -5, -9.5, 8, 1.8),
@@ -6107,7 +6215,7 @@ const folder = (k) =>
       p5(k.hill, "M12 31q8-9 18-5 9-7 20-2 12-6 22-1v8q-30-4-60 0z") +
       g5(
         "planet",
-        c7(k.planet, 58, 13, 6.5) +
+        c8(k.planet, 58, 13, 6.5) +
           p5(k.planetlo, "M62 8q5 5 0 10-3 2.5-6 1.2 7-3 6-11.2z") +
           p5(k.ring, "M47.5 17q11 2.5 21-9-8 14-21 9z"),
       ) +
@@ -6155,7 +6263,7 @@ const folder = (k) =>
           p5(k.ahi, "M10 27h6.8l.3 5h-6.6z") +
           p5(k.rim, "M9 25.5h36v3H9z"),
       ) +
-      g5("one", c7(k.pop, 60, 42, 2.8) + c7(k.pophi, 58.5, 41, 1.8) + c7(k.poplo, 62, 43, 1.2)),
+      g5("one", c8(k.pop, 60, 42, 2.8) + c8(k.pophi, 58.5, 41, 1.8) + c8(k.poplo, 62, 43, 1.2)),
 
     // a quarter to twelve
     "slept-in": (k) =>
@@ -6175,16 +6283,16 @@ const folder = (k) =>
       g5(
         "clock",
         p5(k.clock, "M-12-4.5a6 6 0 0 1 8.5-8.3zM12-4.5a6 6 0 0 0-8.5-8.3zM-1.5-13.5h3v4h-3z") +
-          c7(k.clock, 0, 0, 10.3) +
-          c7(k.face, 0, 0, 7.7) +
+          c8(k.clock, 0, 0, 10.3) +
+          c8(k.face, 0, 0, 7.7) +
           l5(k.ink, 2, "M0-5V1M1 0H-5"),
-        at3(41, 32.5, 1, -12),
+        at4(41, 32.5, 1, -12),
       ) +
-      g5("pillow", p5(k.pil, PILLOW) + e5(k.hollow, 0, 0.3, 7.5, 3.5), at3(18, 35, 1.15, 4)) +
+      g5("pillow", p5(k.pil, PILLOW) + e5(k.hollow, 0, 0.3, 7.5, 3.5), at4(18, 35, 1.15, 4)) +
       g5(
         "pillow-2",
         p5(k.pil, PILLOW) + p5(k.pillo, "M-12 1q12 3.5 24-1v4q0 3-3 3-9-1.5-18 0-3 0-3-3z"),
-        at3(62, 34.5, 1.15, -8),
+        at4(62, 34.5, 1.15, -8),
       ) +
       g5(
         "blanket",
@@ -6232,8 +6340,8 @@ const folder = (k) =>
       ) +
       g5(
         "glasses",
-        c7(k.lens, 13, 50, 5.3) +
-          c7(k.lens, 27, 48.5, 5.3) +
+        c8(k.lens, 13, 50, 5.3) +
+          c8(k.lens, 27, 48.5, 5.3) +
           l5(
             k.rim,
             1.9,
@@ -6243,53 +6351,28 @@ const folder = (k) =>
 
     // half past eleven, one more round
     games: (k) =>
-      r7(k.floor, 0, 0, 72, 64) +
-      p5(k.glow, "M10 8h52l16 56H-6z") +
+      r7(k.wall, 0, 0, 72, 64) +
+      r7(k.cab, 0, 13, 72, 5) +
+      r7(k.cablo, 0, 16, 72, 2) +
+      r7(k.mat, 0, 18, 72, 46) +
+      r7(k.mat2, 0, 24, 72, 3) +
+      r7(k.mat2, 0, 41, 72, 4) +
+      r7(k.mat2, 0, 57, 72, 5) +
+      l5(k.mat3, 1, "M0 20.5h72M0 32h72M0 48h72") +
       g5(
         "screen",
-        r7(k.tv, 6, -2, 60, 13) +
-          r7(k.scr, 9, -2, 54, 10) +
-          p5(k.s2, "M9 4h9V1h6v3h9v4H9zM44 5h19v3H44z") +
-          p5(k.s3, "M36 1h4v4h-4zM50 0h3v3h-3z") +
-          r7(k.s4, 26, 0, 4, 4),
+        r7(k.tv, 3, -2, 48, 18) +
+          r7(k.scr, 6, -2, 42, 15) +
+          p5(k.s1, "M6 9h16v4H6zM28 9h20v4H28z") +
+          p5(k.s2, "M32 3h8v2.5h-8zM10 5h4v4h-4z") +
+          p5(k.s3, "M20 2h3v3h-3zM25 2h3v3h-3zM43 5h3v3h-3z"),
       ) +
-      p5(k.rug, "M-4 28h80v40H-4z") +
-      p5(k.glow, "M7 28h58l9 40H-2z") +
-      p5(k.glow2, "M20 11h32l9 37H11z") +
-      p5(k.rug2, "M-4 25h80v3H-4z") +
-      g5(
-        "second",
-        p5(k.two, PAD) +
-          p5(k.twohi, "M-17-9Q0-14 17-9q2 1 3 3Q0-11-20-6q1-2 3-3z") +
-          p5(k.ink, "M-14-5h3v3h3v3h-3v3h-3V1h-3v-3h3z"),
-        at3(56, 21, 0.5, 10),
-      ) +
-      e5(k.shade, 30, 55, 20, 4.5) +
-      g5(
-        "controller",
-        p5(k.bodylo, PAD) +
-          p5(k.body, "M-17-9Q0-14 17-9q4 2 6 14-1 8-5 8-4 0-8-7H-10q-4 7-8 7-4 0-5-8 2-12 6-14z") +
-          p5(k.bodyrim, "M-17-9Q0-14 17-9q2 1 3 3Q0-11-20-6q1-2 3-3z") +
-          p5(k.ink, "M-14-6.5h4v3.5h3.5v4H-10v3.5h-4V1h-3.5v-4h3.5z") +
-          c7(k.ink, -4.5, 3.5, 3.5) +
-          c7(k.stick, -4.5, 2.9, 2.3) +
-          c7(k.ink, 5.5, 3.5, 3.5) +
-          c7(k.stick, 5.5, 2.9, 2.3) +
-          c7(k.y, 13, -6, 1.8) +
-          c7(k.a, 17, -2.5, 1.8) +
-          c7(k.t, 9, -2.5, 1.8) +
-          c7(k.v, 13, 1, 1.8),
-        at3(27, 40, 1, -12),
-      ) +
-      g5(
-        "bowl",
-        p5(k.bowl, "M45 51h30q-1 16-15 16T45 51z") +
-          p5(k.bowllo, "M63 55h12q-1 12-13 12 4-5 1-12z") +
-          e5(k.bowlhi, 60, 51, 15, 5.5) +
-          e5(k.in, 60, 51.5, 12.8, 4.2) +
-          e5(k.inlo, 60, 53, 8, 2.2) +
-          p5(k.sticks, "M51 49l24-13 1 1.7L52.5 50.8zM56 51l20-9.5.8 1.8L57.5 52.8z"),
-      ),
+      e5(k.shade, 46, 35.5, 13.5, 3) +
+      g5("second", padTwo(k), at4(45, 28.5, 0.52, 8)) +
+      e5(k.shade, 60, 42.5, 9, 2.5) +
+      g5("tea", iced(k), at4(63, 43, 0.98)) +
+      e5(k.shade, 27, 59, 22, 4.5) +
+      g5("controller", padBig(k), at4(25, 47, 1, -12)),
 
     // twenty past six, the last sun comes in flat
     music: (k) =>
@@ -6316,14 +6399,14 @@ const folder = (k) =>
           p5(k.sidelo, "M-1-29q14-3 18 7 1 7-2 12 9 7 8 17Q21 26 3 26q-20 0-23-18l8-16z") +
           p5(k.top, BODY) +
           p5(k.tophi, "M-4-30q-11-2-12 7-.5 7 3 12-9 6-9 16l2 7Q-19-4-9-10q-5-9-3-15 2-4 8-5z") +
-          c7(k.ring, 0, -9, 7.3) +
-          c7(k.hole, 0, -9, 5.5) +
+          c8(k.ring, 0, -9, 7.3) +
+          c8(k.hole, 0, -9, 5.5) +
           p5(k.guard, "M6-4q5 1 6 7-5 2-8-1-2-3-1-5z") +
           r7(k.neck, -3, -36, 6, 21) +
           r7(k.bridge, -8, 7, 16, 3.5) +
           l5(k.string, 0.8, "M-1.8-66V8M0-66V8M1.8-66V8") +
           p5(k.fret, "M-3-27h6v1h-6zM-3-33h6v1h-6zM-3-40h6v1h-6zM-3-48h6v1h-6z"),
-        at3(25, 40, 1, 24),
+        at4(25, 40, 1, 24),
       ),
 
     // a quarter past seven, everybody is inside already
@@ -6342,100 +6425,73 @@ const folder = (k) =>
         "door",
         p5(k.door, "M52-2l13 4v46l-13-6z") +
           p5(k.doorlo, "M54.5 3l8 2.5v14l-8-2zM54.5 22l8 2v16l-8-3z") +
-          c7(k.knob, 62.5, 23, 1.5),
+          c8(k.knob, 62.5, 23, 1.5),
       ) +
       p5(k.floorlit2, "M21 42h30l16 22H6z") +
       p5(k.floorlit, "M24 42h24l12 22H12z") +
-      pair(shoe2(k.s2, k.s2in), at3(29, 46.5, 0.8)) +
-      pair(shoe2(k.s4, k.s4in), at3(44, 46, 0.62, 8)) +
-      pair(shoe2(k.s1, k.s1in, r7(k.s1lo, -2, -3, 4, 1)), at3(40, 57, 1, -4)) +
-      pair(shoe2(k.s3, "", l5(k.s3lo, 1.6, "M-2.8-2.5h5.6M-3 1.5h6")), at3(24, 57, 0.95, 7)) +
-      pair(shoe2(k.s5, k.s2), at3(55, 55.5, 0.9, -10)) +
+      pair(shoe2(k.s2, k.s2in), at4(29, 46.5, 0.8)) +
+      pair(shoe2(k.s4, k.s4in), at4(44, 46, 0.62, 8)) +
+      pair(shoe2(k.s1, k.s1in, r7(k.s1lo, -2, -3, 4, 1)), at4(40, 57, 1, -4)) +
+      pair(shoe2(k.s3, "", l5(k.s3lo, 1.6, "M-2.8-2.5h5.6M-3 1.5h6")), at4(24, 57, 0.95, 7)) +
+      pair(shoe2(k.s5, k.s2), at4(55, 55.5, 0.9, -10)) +
       g5(
         "slippers",
-        g5("left", slip(k), at3(5.5, 50, 1, 14)) + g5("right", slip(k), at3(11, 55, 1, -28)),
+        g5("left", slip(k), at4(5.5, 50, 1, 14)) + g5("right", slip(k), at4(11, 55, 1, -28)),
       ),
 
-    // a quarter to eight, the lights are off for a minute
+    // a quarter to eight, under the mango tree
     birthday: (k) =>
       r7(k.wall, 0, 0, 72, 64) +
-      c7(k.glow, 33, 22, 27) +
-      c7(k.glow2, 33, 20, 17) +
+      p5(k.glow, "M20 0h36l14 49H2z") +
+      p5(k.glow2, "M28 0h18l10 49H14z") +
+      r7(k.cloth, 0, 49, 72, 15) +
+      g5("twig", twig(k), "translate(9 1)") +
       g5(
         "balloons",
-        l5(k.str, 1.2, "M64 20q-3 8 1 16M7 20q4 6 0 14M55 11q5 10 4 22") +
-          e5(k.b2, 55, 2, 7.5, 9) +
-          e5(k.b1, 65, 12, 7.5, 9) +
-          p5(k.b1lo, "M69 5q7 8-1 15 2-7 1-15zM63 22.5h4L65 19z") +
-          e5(k.b3, 6, 11, 8, 9.5) +
-          p5(k.b3lo, "M10 3q8 9-1 17 3-8 1-17zM4 22.5h4L6 19z"),
-      ) +
-      r7(k.cloth, 0, 52, 72, 12) +
-      e5(k.platelo, 34, 60, 34, 7) +
-      e5(k.plate, 34, 58, 33, 6.5) +
-      g5(
-        "cake",
-        p5(k.cream, "M7 36h54v18q-7 8-27 8T7 54z") +
-          p5(k.creamlo, "M46 42q11-1 15-6v18q-4 5-14 7z") +
-          e5(k.cream, 34, 36, 27, 8) +
-          e5(k.creamlo, 34, 36.5, 22, 5.8) +
-          e5(k.cream, 34, 37, 20.5, 5) +
-          dots5(k.pipe, 3.1, [
-            [9, 38],
-            [15, 41.5],
-            [22, 43.5],
-            [30, 44.5],
-            [38, 44.5],
-            [46, 43.5],
-            [53, 41.5],
-            [59, 38],
-          ]),
+        l5(k.str, 1.2, "M58 14q-4 12 1 26M66 26q-3 12 1 24") +
+          balloon(k.b2, k.b2hi, 58, -5) +
+          balloon(k.b1, k.b1hi, 65, 7),
       ) +
       g5(
-        "candles",
-        [
-          [17, 36, k.c1],
-          [24.5, 38, k.c2],
-          [43.5, 38, k.c3],
-          [51, 36, k.c1],
-        ]
-          .map(
-            ([x, y, f]) =>
-              r7(f, x - 1.5, y - 12, 3, 12) +
-              p5(k.flame, `M${x} ${y - 22}q3.5 5 2.5 7.5-1 2.5-2.5 2.5t-2.5-2.5q-1-2.5 2.5-7.5z`) +
-              e5(k.flamehi, x, y - 14.5, 1.2, 1.9),
-          )
-          .join(""),
+        "leaf",
+        p5(k.leaf, "M-4 54Q12 46 40 49 62 46 78 53L74 61Q40 66-2 63z") +
+          p5(k.leaflo, "M-4 55Q36 53 78 55L74 61Q40 66-2 63z"),
       ) +
-      g5(
-        "house-candle",
-        p5(k.wax, "M29.5 19.5q4.5-1.8 9 0v19q-4.5 2-9 0z") +
-          p5(k.waxlo, "M36 18.8l2.5.7v19q-1.5.8-3.5 1 1.5-9 1-20.7z") +
-          p5(k.flame, "M34 4q5.5 7 4.5 11-1.3 4-4.5 4t-4.5-4Q28.5 11 34 4z") +
-          p5(k.flamehi, "M34 10q2.8 4 2.2 6-.6 2-2.2 2t-2.2-2Q31.2 14 34 10z"),
-      ),
+      g5("cake", jelly(k), "translate(34 35.5)") +
+      candles(k, 3, [
+        [18, 34, k.c1],
+        [26, 32, k.c4],
+        [34, 34, k.c2],
+        [42, 32, k.c3],
+        [50, 34, k.c1],
+      ]) +
+      bloom(k, [
+        [21.5, 37.3, k.f2],
+        [34, 38, k.f1],
+        [46.5, 37.3, k.f2],
+      ]),
 
     // half past nine. The whole street is out.
     "power-cut": (k) =>
       r7(k.wall, 0, 0, 72, 64) +
-      c7(k.glow, 44, 24, 33) +
-      c7(k.glow2, 46, 23, 20) +
-      c7(k.glow3, 47, 22, 11) +
+      c8(k.glow, 44, 24, 33) +
+      c8(k.glow2, 46, 23, 20) +
+      c8(k.glow3, 47, 22, 11) +
       r7(k.sill, 59, 1, 14, 27) +
       r7(k.win, 61, 3, 12, 23) +
       p5(k.far, "M61 13h6V8h6v18H61z") +
-      g5("lamp", c7(k.bulb, 31, 10, 3) + p5(k.cap, "M30-1h2v4q7 1 7 7H23q0-6 7-7z")) +
+      g5("lamp", c8(k.bulb, 31, 10, 3) + p5(k.cap, "M30-1h2v4q7 1 7 7H23q0-6 7-7z")) +
       g5(
         "fan",
         r7(k.fanlo, 12, 30, 3, 34) +
-          c7(k.fan, 13, 20, 12.5) +
-          c7(k.wall, 13, 20, 10.8) +
+          c8(k.fan, 13, 20, 12.5) +
+          c8(k.wall, 13, 20, 10.8) +
           p5(
             k.blade,
             "M13 20q-9-2-7-8 6-2 7 8zM13 20q6-7 10-2 0 6-10 2zM13 20q3 9-3 10-5-4 3-10z",
           ) +
           l5(k.fanhi, 1.8, "M17 8.5q8 3 8 11.5t-8 11.5") +
-          c7(k.hub, 13, 20, 2.8),
+          c8(k.hub, 13, 20, 2.8),
       ) +
       e5(k.edge, 38, 58, 42, 15) +
       e5(k.table, 38, 55.5, 42, 15) +
@@ -6473,8 +6529,9 @@ const folder = (k) =>
     // half past one
     "very-hot": (k) =>
       r7(k.sky, 0, 0, 72, 64) +
-      c7(k.ring, 50, 17, 27) +
-      c7(k.sun, 50, 17, 18) +
+      c8(k.ring, 50, 17, 27) +
+      c8(k.sun, 50, 17, 18) +
+      (k.eve ? p5(k.ring, "M30 21h42v2.5H30z") + p5(k.sky, "M26 27h46v3H26z") : "") +
       p5(k.far, "M0 36V24h7v5h7v7zM54 36v-4h5v-4h6v8z") +
       g5(
         "wires",
@@ -6486,7 +6543,6 @@ const folder = (k) =>
       p5(k.roadlo, "M49 35h4l19 29H54z") +
       p5(k.ring, "M43.5 36q5-1 10 0l1 1.2H43zM41.5 38.5q7-1 14.5.3l.7 1.2q-8-.8-16 0z") +
       p5(k.line, "M47 42.5h2.5l-.5 3.5h-3.3zM45 49h4l-1 5.5h-5zM42 57.5h5.5l-1 7h-8z") +
-      e5(k.wet, 27, 60.5, 13, 2.6) +
       g5(
         "lolly",
         p5(k.stick, "M-3 18h6v30h-6z") +
@@ -6496,7 +6552,7 @@ const folder = (k) =>
           p5(k.icehi, "M-11-8q0-12 11-12-7 3-7 13v25q-4 0-4-3z") +
           p5(k.frost, "M6-18q-2 4 1 5.5 3 1 4 4.5-7 0-8-4-.5-4 3-6z") +
           p5(k.icelo, "M-3.5-9q0-1.5 1.5-1.5T-.5-9v18q0 1.5-1.5 1.5T-3.5 9z"),
-        at3(27, 23, 1.05, 9),
+        at4(27, 23, 1.05, 9),
       ) +
       g5("drops", p5(k.drop, "M32 51q3 4 0 6-3-2 0-6zM17.5 46q2.5 3.5 0 5.2-2.5-1.7 0-5.2z")),
   };
@@ -6515,16 +6571,22 @@ const folder = (k) =>
       p5(k.edge, "M12 19.5h20l26 24H-14z") +
       p5(k.top, "M12 18.5h20l24 22H-12z") +
       p5(k.shine, "M14.5 18.5h15l4 8h-23z") +
-      mug(k.sage, k.drink, at3(13, 26.5, 0.74), 1) +
-      mug(k.yel, k.drink, at3(31, 26.5, 0.74)) +
-      cactus(k, at3(22, 37, 0.92)) +
-      mug(k.blue, k.tea, at3(9.5, 38.5, 1.15), 1) +
-      mug(k.cream, k.drink, at3(34.5, 38.5, 1.15)),
+      mug(k.sage, k.drink, at4(13, 26.5, 0.74), 1) +
+      mug(k.yel, k.drink, at4(31, 26.5, 0.74)) +
+      cactus(k, at4(22, 37, 0.92)) +
+      mug(k.blue, k.tea, at4(9.5, 38.5, 1.15), 1) +
+      mug(k.cream, k.drink, at4(34.5, 38.5, 1.15)),
 
     "video-call": (k) =>
       r7(k.wall, 0, 0, 44, 40) +
-      r7(k.wall2, 36, 0, 8, 40) +
-      r7(k.desk, 0, 28, 44, 12) +
+      g5(
+        "window",
+        r7(k.frame, 35.5, -1, 9, 22) +
+          r7(k.win, 37.5, -1, 7, 20) +
+          p5(k.leaf, "M46-2Q37 1 38 13l3-1 0 2.5Q46 12 47 4z") +
+          p5(k.leaflo, "M46-1Q41 5 41 14.5 46 12 47 4z"),
+      ) +
+      r7(k.desk, 0, 27, 44, 13) +
       p5(k.desklit, "M0 29h34l10 6v5H0z") +
       g5(
         "laptop",
@@ -6544,11 +6606,11 @@ const folder = (k) =>
               p5(k.tile, "M17.8 6.3l10.8.9q.8.1.8.9v7.8q0 .8-.8.8H18q-.8 0-.8-.8V6.9q0-.7.6-.6z") +
               p5(k.glow, "M20 8.2h3.8l1.7 3.8h-7.2z") +
               r7(k.glow, 21.2, 11.5, 1.4, 5.2) +
-              p5(k.plant, "M27.5 16.7q-3.3-2.5-2-6.2 3.7 2 2 6.2z"),
+              p5(k.leaf, "M27.5 16.7q-3.3-2.5-2-6.2 3.7 2 2 6.2z"),
             "translate(6.2 1) scale(.8)",
           ) +
-          c7(k.key2, 6.2, 22.6, 2.3) +
-          c7(k.key2, 12, 22.3, 2.3) +
+          c8(k.key2, 6.2, 22.6, 2.3) +
+          c8(k.key2, 12, 22.3, 2.3) +
           g5(
             "hang-up",
             p5(
@@ -6588,9 +6650,9 @@ const folder = (k) =>
       r7(k.floor, 0, 23, 44, 17) +
       p5(k.shine, "M0 29h12l-4 4H0z") +
       p5(k.steel, "M-1 28l45 7.5v2.5L-1 30zM11.5 31.5H14V40h-2.5zM41 35h3v5h-3z") +
-      shell(k, at3(0, 27, 0.6)) +
-      shell(k, at3(12.5, 29, 0.75)) +
-      shell(k, at3(31, 32, 1.05)) +
+      shell(k, at4(0, 27, 0.6)) +
+      shell(k, at4(12.5, 29, 0.75)) +
+      shell(k, at4(31, 32, 1.05)) +
       g5(
         "folder",
         folder(k) + r7(k.sheet, -4, -11.5, 11, 6),
@@ -6604,7 +6666,7 @@ const folder = (k) =>
       p5(k.scr, "M7 2h37v17q-19-2.5-37 0z") +
       p5(k.scr2, "M7 2h20L14 18.3 7 19z") +
       p5(k.hill, "M7 19q5-6 11-3 6-5 13-1 7-4 13-1v5q-19-2.5-37 0z") +
-      c7(k.planet, 36, 8.5, 4) +
+      c8(k.planet, 36, 8.5, 4) +
       p5(k.ring, "M29.5 11.3q6.5 1.8 13-6-4.5 9.5-13 6z") +
       p5(k.seatlo, "M0 30V24q0-3 3-3h4q3 0 3 3 0-3 3-3h18q0 0 0 3 0-3 3-3h4q3 0 3 3 0-3 3-3v9z") +
       p5(
@@ -6639,8 +6701,8 @@ const folder = (k) =>
           p5(k.wlo, "M18.7 17h4.4l-1.3 25h-3.6z") +
           r7(k.rim, 5, 16, 23, 2.2),
       ) +
-      c7(k.pop, 36.5, 25.5, 2) +
-      c7(k.pophi, 35.7, 25, 1.2),
+      c8(k.pop, 36.5, 25.5, 2) +
+      c8(k.pophi, 35.7, 25, 1.2),
 
     "slept-in": (k) =>
       r7(k.cur, 0, 0, 44, 25) +
@@ -6654,16 +6716,16 @@ const folder = (k) =>
       g5(
         "clock",
         p5(k.clock, "M-8.5-3.3a4.2 4.2 0 0 1 5.9-5.9zM8.5-3.3a4.2 4.2 0 0 0-5.9-5.9z") +
-          c7(k.clock, 0, 0, 7.3) +
-          c7(k.face, 0, 0, 5.3) +
+          c8(k.clock, 0, 0, 7.3) +
+          c8(k.face, 0, 0, 5.3) +
           l5(k.ink, 1.7, "M0-3.8V.8M.8 0H-3.8"),
-        at3(25, 20, 1, -12),
+        at4(25, 20, 1, -12),
       ) +
-      g5("pillow", p5(k.pil, PILLOW) + e5(k.hollow, 0, 0.3, 7.5, 3.5), at3(10, 22, 0.75, 4)) +
+      g5("pillow", p5(k.pil, PILLOW) + e5(k.hollow, 0, 0.3, 7.5, 3.5), at4(10, 22, 0.75, 4)) +
       g5(
         "pillow-2",
         p5(k.pil, PILLOW) + p5(k.pillo, "M-12 1q12 3.5 24-1v4q0 3-3 3-9-1.5-18 0-3 0-3-3z"),
-        at3(39, 21.5, 0.75, -8),
+        at4(39, 21.5, 0.75, -8),
       ) +
       g5(
         "blanket",
@@ -6712,8 +6774,8 @@ const folder = (k) =>
       ) +
       g5(
         "glasses",
-        c7(k.lens, 9, 31.5, 3.5) +
-          c7(k.lens, 18.2, 30.5, 3.5) +
+        c8(k.lens, 9, 31.5, 3.5) +
+          c8(k.lens, 18.2, 30.5, 3.5) +
           l5(
             k.rim,
             1.5,
@@ -6722,40 +6784,24 @@ const folder = (k) =>
       ),
 
     games: (k) =>
-      r7(k.floor, 0, 0, 44, 40) +
-      p5(k.glow, "M6 5h32l10 35H-4z") +
-      p5(k.glow2, "M12 5h20l5 20H7z") +
+      r7(k.wall, 0, 0, 44, 40) +
+      r7(k.cab, 0, 9.5, 44, 5) +
+      r7(k.mat, 0, 14, 44, 26) +
+      r7(k.mat2, 0, 17, 44, 2.5) +
+      r7(k.mat2, 0, 27, 44, 3) +
+      l5(k.mat3, 1, "M0 22h44M0 35h44") +
       g5(
         "screen",
-        r7(k.tv, 3, -1, 38, 8) +
-          r7(k.scr, 5, -1, 34, 6) +
-          p5(k.s2, "M5 2.5h6V.5h4v2h5V5H5z") +
-          r7(k.s3, 23, 1, 3, 3) +
-          r7(k.s4, 31, 0, 3, 3),
+        r7(k.tv, 2, -1, 29, 11.5) +
+          r7(k.scr, 4, -1, 25, 9.5) +
+          p5(k.s1, "M4 6h9v2.5H4zM17 6h12v2.5H17z") +
+          p5(k.s2, "M7 2.5h3.5V6H7z") +
+          p5(k.s3, "M13 1h2.5v2.5h-2.5zM17.5 1H20v2.5h-2.5zM24 2.5h2.5V5H24z"),
       ) +
-      r7(k.rug2, 0, 14, 44, 2) +
-      e5(k.shade, 18, 33, 13, 3) +
-      g5(
-        "controller",
-        p5(k.bodylo, PAD) +
-          p5(k.body, "M-17-9Q0-14 17-9q4 2 6 14-1 8-5 8-4 0-8-7H-10q-4 7-8 7-4 0-5-8 2-12 6-14z") +
-          p5(k.bodyrim, "M-17-9Q0-14 17-9q2 1 3 3Q0-11-20-6q1-2 3-3z") +
-          p5(k.ink, "M-14-6h4v3.5h3.5v4H-10V5h-4V1.5h-3.5v-4h3.5z") +
-          c7(k.ink, 2, 3, 3.8) +
-          c7(k.y, 12, -6, 2.4) +
-          c7(k.a, 17, -1.5, 2.4) +
-          c7(k.t, 11.5, 1.5, 2.4),
-        at3(18, 22.5, 0.72, -12),
-      ) +
-      g5(
-        "bowl",
-        p5(k.bowl, "M26 33h20q-.5 9-10 9T26 33z") +
-          p5(k.bowllo, "M39 36h7q-.5 6-8 6 2-3 1-6z") +
-          e5(k.bowlhi, 36, 33, 10, 3.7) +
-          e5(k.in, 36, 33.4, 8, 2.5) +
-          e5(k.inlo, 36, 34.3, 4.5, 1.3) +
-          p5(k.sticks, "M29.5 31.5l15-8.5.8 1.4-14.8 8.6zM33 33l12.5-5.5.6 1.5L34 34.5z"),
-      ),
+      e5(k.shade, 36, 26.5, 6, 1.8) +
+      g5("tea", iced(k), at4(37.3, 26.5, 0.74)) +
+      e5(k.shade, 18, 36, 13.5, 3) +
+      g5("controller", padSmall(k), at4(16.5, 28, 0.7, -12)),
 
     music: (k) =>
       r7(k.wall, 0, 0, 44, 40) +
@@ -6779,11 +6825,11 @@ const folder = (k) =>
           p5(k.sidelo, "M-1-29q14-3 18 7 1 7-2 12 9 7 8 17Q21 26 3 26q-20 0-23-18l8-16z") +
           p5(k.top, BODY) +
           p5(k.tophi, "M-4-30q-11-2-12 7-.5 7 3 12-9 6-9 16l2 7Q-19-4-9-10q-5-9-3-15 2-4 8-5z") +
-          c7(k.hole, 0, -9, 6.5) +
+          c8(k.hole, 0, -9, 6.5) +
           r7(k.neck, -3.5, -36, 7, 21) +
           r7(k.bridge, -9, 7, 18, 4) +
           l5(k.string, 1.8, "M0-66V8"),
-        at3(14, 25, 0.62, 24),
+        at4(14, 25, 0.62, 24),
       ),
 
     visit: (k) =>
@@ -6802,87 +6848,58 @@ const folder = (k) =>
       ) +
       p5(k.floorlit2, "M13 24h18l11 16H3z") +
       p5(k.floorlit, "M15 24h14l8 16H7z") +
-      pair(shoe2(k.s2, k.s2in), at3(18.5, 27.5, 0.6)) +
-      pair(shoe2(k.s4, k.s4in), at3(28, 27, 0.5, 8)) +
-      pair(shoe2(k.s1, k.s1in), at3(26, 35, 0.75, -4)) +
-      pair(shoe2(k.s3, "", l5(k.s3lo, 2, "M-2.8-2h5.6M-3 2h6")), at3(15.5, 35, 0.72, 7)) +
-      pair(shoe2(k.s5, k.s2), at3(36.5, 34, 0.66, -10)) +
+      pair(shoe2(k.s2, k.s2in), at4(18.5, 27.5, 0.6)) +
+      pair(shoe2(k.s4, k.s4in), at4(28, 27, 0.5, 8)) +
+      pair(shoe2(k.s1, k.s1in), at4(26, 35, 0.75, -4)) +
+      pair(shoe2(k.s3, "", l5(k.s3lo, 2, "M-2.8-2h5.6M-3 2h6")), at4(15.5, 35, 0.72, 7)) +
+      pair(shoe2(k.s5, k.s2), at4(36.5, 34, 0.66, -10)) +
       g5(
         "slippers",
-        g5("left", slip(k), at3(3.8, 28.5, 0.74, 14)) +
-          g5("right", slip(k), at3(7.5, 32.5, 0.74, -28)),
+        g5("left", slip(k), at4(3.8, 28.5, 0.74, 14)) +
+          g5("right", slip(k), at4(7.5, 32.5, 0.74, -28)),
       ),
 
     birthday: (k) =>
       r7(k.wall, 0, 0, 44, 40) +
-      c7(k.glow, 20, 13, 17) +
-      c7(k.glow2, 20, 12, 10.5) +
-      g5(
-        "balloons",
-        l5(k.str, 1.2, "M39 13q-2 5 0 9M3 13q2 4 0 8") +
-          e5(k.b2, 33.5, 1, 4.8, 5.5) +
-          e5(k.b1, 40, 7, 5, 6) +
-          e5(k.b3, 3, 7, 5, 6),
-      ) +
-      r7(k.cloth, 0, 33, 44, 7) +
-      e5(k.plate, 21, 36.5, 21, 4) +
-      g5(
-        "cake",
-        p5(k.cream, "M4 23h34v11q-5 5-17 5T4 34z") +
-          p5(k.creamlo, "M29 27q7-1 9-4v11q-3 3-9 4.5z") +
-          e5(k.cream, 21, 23, 17, 5) +
-          e5(k.creamlo, 21, 23.3, 13.5, 3.5) +
-          dots5(k.pipe, 2.2, [
-            [5.5, 25],
-            [11.2, 27.4],
-            [17.5, 28.5],
-            [24, 28.4],
-            [30, 27.5],
-            [35.5, 25.3],
-          ]),
-      ) +
-      g5(
-        "candles",
-        [
-          [11.5, 23.5, k.c1],
-          [30.5, 23.5, k.c3],
-        ]
-          .map(
-            ([x, y, f]) =>
-              r7(f, x - 1.2, y - 8, 2.4, 8) +
-              p5(k.flame, `M${x} ${y - 15}q2.8 4 2 5.5-.7 1.7-2 1.7t-2-1.7q-.8-1.5 2-5.5z`) +
-              c7(k.flamehi, x, y - 9.7, 0.9),
-          )
-          .join(""),
-      ) +
-      g5(
-        "house-candle",
-        p5(k.wax, "M18 12.5q3-1.2 6 0v11.7q-3 1.5-6 0z") +
-          p5(k.waxlo, "M22.3 12.1l1.7.4v11.7l-2.3.8q.9-6 .6-12.9z") +
-          p5(k.flame, "M21 2.5q3.6 4.6 2.9 7.1-.8 2.4-2.9 2.4t-2.9-2.4Q17.4 7 21 2.5z") +
-          p5(k.flamehi, "M21 6.3q1.7 2.3 1.3 3.6-.4 1.2-1.3 1.2t-1.3-1.2Q19.3 8.6 21 6.3z"),
-      ),
+      p5(k.glow, "M13 0h20l9 31H2z") +
+      p5(k.glow2, "M18 0h10l6 31H10z") +
+      r7(k.cloth, 0, 31, 44, 9) +
+      g5("twig", twig(k), "translate(6 1) scale(.62)") +
+      `<g transform="scale(.64)">${g5("balloons", l5(k.str, 1.7, "M60 24q-3 8 0 14") + balloon(k.b1, k.b1hi, 60, 3))}</g>` +
+      p5(k.leaf, "M-2 36Q8 30 24 31.5 38 30 46 34V40H-2z") +
+      g5("cake", jelly(k), "translate(21 23) scale(.66)") +
+      `<g transform="translate(-2.8 -2) scale(.66)">${
+        candles(k, 3.6, [
+          [23, 35.5, k.c1],
+          [36, 34, k.c4],
+          [49, 35.5, k.c3],
+        ]) +
+        bloom(k, [
+          [28.5, 40, k.f2],
+          [43, 40, k.f1],
+        ])
+      }</g>`,
 
     "power-cut": (k) =>
       r7(k.wall, 0, 0, 44, 40) +
-      c7(k.glow, 29, 14, 21) +
-      c7(k.glow2, 30.5, 13.5, 13) +
-      c7(k.glow3, 31, 13, 7.5) +
+      c8(k.glow, 29, 14, 21) +
+      c8(k.glow2, 30.5, 13.5, 13) +
+      c8(k.glow3, 31, 13, 7.5) +
       g5(
         "lamp",
-        c7(k.bulb, 20, 6.3, 2.3) + p5(k.cap, "M19.4-1h1.3v3q4 .5 4.3 4.5H15Q15.3 2.5 19.4 2z"),
+        c8(k.bulb, 20, 6.3, 2.3) + p5(k.cap, "M19.4-1h1.3v3q4 .5 4.3 4.5H15Q15.3 2.5 19.4 2z"),
       ) +
       g5(
         "fan",
         r7(k.fanlo, 7, 18, 2, 20) +
-          c7(k.fan, 7.5, 12, 8) +
-          c7(k.wall, 7.5, 12, 6.5) +
+          c8(k.fan, 7.5, 12, 8) +
+          c8(k.wall, 7.5, 12, 6.5) +
           p5(
             k.blade,
             "M7.5 12q-6-1-4.5-5Q7 5.5 7.5 12zM7.5 12q4-4.5 6.5-1.5Q14 14.5 7.5 12zM7.5 12q2 6-2 6.5Q2.5 16 7.5 12z",
           ) +
           l5(k.fanhi, 1.4, "M10 4.5q5 2 5 7.5t-5 7.5") +
-          c7(k.hub, 7.5, 12, 1.9),
+          c8(k.hub, 7.5, 12, 1.9),
       ) +
       e5(k.edge, 23, 36.5, 26, 9.5) +
       e5(k.table, 23, 34.7, 26, 9.5) +
@@ -6916,8 +6933,9 @@ const folder = (k) =>
 
     "very-hot": (k) =>
       r7(k.sky, 0, 0, 44, 40) +
-      c7(k.ring, 31, 10, 17) +
-      c7(k.sun, 31, 10, 11.5) +
+      c8(k.ring, 31, 10, 17) +
+      c8(k.sun, 31, 10, 11.5) +
+      (k.eve ? p5(k.ring, "M18 12.5h26v1.8H18z") + p5(k.sky, "M16 16.5h28v2.2H16z") : "") +
       g5(
         "wires",
         l5(k.pole, 1.2, "M26 0q7 5 13 5t6-3") + p5(k.pole, "M38 1h2.2v21.5H37.7zM35 4.3h8v1.7h-8z"),
@@ -6934,7 +6952,7 @@ const folder = (k) =>
           p5(k.icelo, "M5-10q5 0 6 2.5V17q0 3-2 3v7q0 3-2 3-2.5 0-2.5-4 1.5-16 .5-36z") +
           p5(k.icehi, "M-11-8q0-12 11-12-7 3-7 13v25q-4 0-4-3z") +
           p5(k.frost, "M6-18q-2 4 1 5.5 3 1 4 4.5-7 0-8-4-.5-4 3-6z"),
-        at3(16.5, 15, 0.68, 9),
+        at4(16.5, 15, 0.68, 9),
       ) +
       g5(
         "drops",

@@ -2,6 +2,7 @@ import {
   array,
   assert,
   boolean,
+  constant,
   constantFrom,
   dictionary,
   integer,
@@ -10,6 +11,7 @@ import {
   property,
   record,
   subarray,
+  tuple,
   uniqueArray,
   type Arbitrary,
 } from "fast-check";
@@ -23,11 +25,13 @@ import {
   countMetDays,
   daysBefore,
   decideChoice,
+  joinChecks,
   joinMetLines,
   joinOffers,
   joinPhrases,
   joinSaves,
   markShown,
+  maxKeptChecks,
   maxKeptDays,
   movesIn,
   openPhrase,
@@ -40,6 +44,7 @@ import {
   type ChoiceChange,
   type DayOffer,
   type DaysBefore,
+  type LineChecks,
   type MetLine,
   type PhraseFacts,
   type PhraseMarks,
@@ -110,12 +115,28 @@ const offer: Arbitrary<DayOffer> = record({
   until: `until-${area}-${chosenOn}-${tab}-${moves}`,
 }));
 
+const checkDays = uniqueArray(integer({ min: 0, max: 400 }).map(dayOf), { maxLength: 130 }).map(
+  (days) => days.toSorted().slice(-maxKeptChecks),
+);
+const lineChecks: Arbitrary<LineChecks> = record({
+  before: subarray([1, 2] as const).chain((steps) =>
+    tuple(...steps.map((step) => record({ steps: constant(step), day }))),
+  ),
+  unsaid: checkDays,
+  passed: checkDays,
+  unsure: checkDays,
+  failed: checkDays,
+});
+
 describe("joining is adding: order and repeats change nothing", () => {
   test("phrases", () => {
     expect(() => assertLaws(phrases, joinPhrases)).not.toThrow();
   });
   test("days on which a line was met", () => {
     expect(() => assertLaws(metLine, joinMetLines)).not.toThrow();
+  });
+  test("checks of a line", () => {
+    expect(() => assertLaws(lineChecks, joinChecks)).not.toThrow();
   });
   test("offers of a day", () => {
     expect(() => assertLaws(offer, joinOffers, passedInOrder)).not.toThrow();

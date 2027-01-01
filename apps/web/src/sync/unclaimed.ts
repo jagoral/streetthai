@@ -34,7 +34,7 @@ import { askedOwnerKey } from "./lazy-sync.ts";
 import { recordKey, type AreaRecord, type AreaRecordOptions } from "./area-record.ts";
 import { parseClaims, type Claims } from "./claims.parse.ts";
 import { noteArea, type OldDatabase } from "./delete-old-areas.ts";
-import { comesAlong, copyEntered } from "./entered.ts";
+import { comesAlong, copyChecks, copyEntered } from "./entered.ts";
 import { isMoreThan, newSince } from "./new-since.ts";
 
 export interface UnclaimedOptions extends Pick<AreaRecordOptions, "today" | "newId"> {
@@ -255,6 +255,7 @@ async function take(
     if (!isTheirs(options)) return false;
     openAll().setItem(prefix + offeredToKey, area.openStorage().getItem(ownerKey) ?? "");
     copyEntered(openAll(), prefix, area.prefix());
+    copyChecks(openAll(), prefix, area.prefix());
     return true;
   });
   check();

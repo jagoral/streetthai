@@ -96,11 +96,17 @@ const COL = {
     soup: "#f29a58",
     clear: "#eef9fb",
     water: "#bfe4ef",
-    coffee: "#8c5342",
-    milk: "#c78c5c",
-    cream: "#f8dcb0",
+    iced: {
+      clear: "#eeeafa",
+      milk: "#fff4e2",
+      c2: "#e0a070",
+      c3: "#b86f49",
+      top: "#cf8a5e",
+      lid: "#e3dcf5",
+      edge: "#9a8ccb",
+      straw: "#f5d3bb",
+    },
     straw: "#e8664c",
-    straw2: "#fff3e6",
     fork: "#dce6ec",
     forkEdge: "#2f6b93",
     fr: "#e9b862",
@@ -219,11 +225,17 @@ const COL = {
     soup: "#ec8f50",
     clear: "#e4f1ee",
     water: "#aed6e0",
-    coffee: "#83503f",
-    milk: "#c08659",
-    cream: "#f5dab0",
+    iced: {
+      clear: "#cbbfe2",
+      milk: "#fff6e4",
+      c2: "#d4915f",
+      c3: "#a9633f",
+      top: "#c07c54",
+      lid: "#cdc0e6",
+      edge: "#7f70b4",
+      straw: "#f8d9c4",
+    },
     straw: "#e06a50",
-    straw2: "#fff0dc",
     fork: "#e6dcd8",
     forkEdge: "#1c4064",
     fr: "#d6a558",
@@ -685,7 +697,7 @@ const stool = (A, [front, left, seat, under], [x, z, k = 1, turn = 1, covered, c
       const r = y > h - t ? r0 : r0 + ((r1 - r0) * (h - y)) / h;
       return [x + sx * turn * r, y, z + sz * r];
     };
-  const face = (M, N, c3) => {
+  const face = (M, N, c4) => {
     const g = ([u, y]) => A.s3(between(q(...M, y * k), q(...N, y * k), u));
     return A.path(
       `M${[
@@ -707,7 +719,7 @@ const stool = (A, [front, left, seat, under], [x, z, k = 1, turn = 1, covered, c
       ]
         .map(g)
         .join("L")}Z`,
-      c3,
+      c4,
       ' fill-rule="evenodd"',
     );
   };
@@ -923,21 +935,14 @@ const bowl = (A, C, e, r, h, c, c2, inside, food = "") =>
   A.el(0, -h, r, r * e, c2) +
   A.el(0, -h + 0.6, r * 0.84, r * 0.84 * e, inside) +
   food;
-const cup = (A, C) =>
-  A.path("M1.5 -16L4 -27.5H6.4L3.7 -16Z", C.straw2) +
-  A.path("M2.8 -16L5.3 -27.5H6.4L3.7 -16Z", C.straw) +
-  A.path("M-6 -18L-4.3 0Q0 1.6 4.3 0L6 -18Z", C.clear) +
-  A.path("M-5.3 -15.5L-4 -.8Q0 .7 4 -.8L5.3 -15.5Z", C.cream) +
-  A.path(
-    "M-5.3 -15.5H5.3L4.6 -6.5C3 -7.5 2.6 -4.6 1 -4.8S-1 -7 -2.2 -6S-3.6 -4.3 -4.4 -5.3Z",
-    C.milk,
-  ) +
-  A.path(
-    "M-5.3 -15.5H5.3L4.9 -10.5C3.4 -11.5 2.6 -8.4 1 -8.8S-1 -10.8 -2.4 -9.6S-4 -8.3 -4.8 -9.3Z",
-    C.coffee,
-  ) +
-  A.path("M-4.9 -13.5L-4.5 -17.3L-1 -17L-1.3 -13ZM-.4 -14L.4 -17.5L4 -16.8L3.3 -13.2Z", C.lid) +
-  A.path("M-6.7 -17.8V-19.6H-5.6V-21H5.6V-19.6H6.7V-17.8Z", C.lid);
+// Ploy's iced coffee with the shapes of her desk (cup in ploy.js, R 18, r 12, h 50), made small
+const cup = (A, C) => {
+  const I = C.iced,
+    ice = (x, y, t) =>
+      `<g transform="translate(${x} ${y}) rotate(${t})">${A.path("M-5 -4H5V4H-5Z", I.lid)}${A.path("M-5 -4H2V2H-5Z", C.tube)}</g>`,
+    straw = (d, e) => A.stroke(d, I.straw, 4.2) + A.stroke(e, C.straw, 2.2);
+  return `<g transform="translate(0 -18.8) scale(.37)">${A.el(0, 51, 15, 4.4, C.table2)}${A.path("M-18 0L-12 50A12 3.5 0 0 0 12 50L18 0Z", I.clear, ` stroke="${I.edge}"`)}${A.stroke("M4 0L1 15", C.straw, 3)}${A.path("M-15 13L-11 48.5A11 3 0 0 0 11 48.5L15 13Z", I.milk)}${A.path("M-15 13L-12 37Q-7 43 0 40T12 37L15 13Z", I.c2)}${A.path("M-15 13L-13 28Q-8 29 0 32T13 28L15 13Z", I.c3)}${A.el(0, 13, 15, 4.4, I.top)}${ice(-8, 12.4, -14)}${ice(9, 12, 10)}${ice(0.5, 14.6, -4)}${A.path("M-13 20L-11 46H-9L-11 20Z", I.lid)}${A.el(0, 1.5, 19.2, 5.6, I.edge)}${A.el(0, 0, 19.2, 5.6, C.tube)}${A.el(0, 0, 16.4, 4.7, I.lid)}${straw("M8 -25L3 0", "M9 -25L4 0")}</g>`;
+};
 const waterBottle = (A, C) =>
   A.path("M-4 -1V-15Q-4 -19 -1.8 -21V-24H1.8V-21Q4 -19 4 -15V-1Q0 1 -4 -1Z", C.clear) +
   A.path("M-4 -1V-15Q0 -13.5 4 -15V-1Q0 1 -4 -1Z", C.water) +

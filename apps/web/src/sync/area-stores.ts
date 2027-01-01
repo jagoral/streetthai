@@ -1,25 +1,43 @@
 import {
   conversationCountries,
+  conversationOccupations,
   conversationPhrases,
   currentPhraseId,
   moreConversationCountries,
+  moreConversationOccupations,
 } from "@streetthai/content";
 import {
   areaWithMoves,
   byLastOpening,
   countMetDays,
   daysBefore,
+  daysByResult,
   isAcceptedDay,
+  joinMetLines,
+  lastMetDay,
   movesIn,
+  withDaysMet,
   type DeviceFact,
   type DeviceRecord,
   type HeldEntry,
+  type LineChecks,
+  type MetLine,
   type PhraseMarks,
 } from "@streetthai/progress";
 import type { SettingStorage } from "../audio/click-sounds-setting.ts";
 import { politeWordKey } from "../db/learner-voice-store.ts";
 import { parseMissed } from "../features/answer-drill/missed-store.parse.ts";
 import { missedKey, type Missed } from "../features/answer-drill/missed-store.ts";
+import {
+  joinLines,
+  keptLines,
+  lineChecksKey,
+  metLinesIn,
+  type KeptLines,
+} from "../features/daily-talk/kept-lines.ts";
+import { currentLineId, phraseOfLine } from "../features/daily-talk/line-ids.ts";
+import { isTalkMark, parseTalkMarks } from "../features/daily-talk/talks-done.parse.ts";
+import { talksDoneKey } from "../features/daily-talk/talks-done.ts";
 import { talkedKey } from "../features/conversation/conversation-store.ts";
 import { parseMetDays } from "../features/old-lines/met-days.parse.ts";
 import { metDaysKey, type MetDays, type MetRecord } from "../features/old-lines/met-days.ts";
@@ -43,6 +61,8 @@ export function readFacts(
   return [
     ...phraseFacts(places ?? noPlaces, days, record, today),
     ...(days === undefined ? [] : dayFacts(days, record, mayGo, today)),
+    ...checksFacts(keptLines(storage.getItem(lineChecksKey)), heard),
+    ...parseTalkMarks(storage.getItem(talksDoneKey)).map(markOf),
     ...(storage.getItem(soundsMarkKey) === null ? [] : [markOf("sounds")]),
     ...((storage.getItem(talkedKey) ?? "") === "" ? [] : [markOf("conversation")]),
     ...politeWordFact(storage.getItem(politeWordKey)),
@@ -66,11 +86,18 @@ export function writeStores(storage: SettingStorage, record: DeviceRecord, today
     days: storage.getItem(metDaysKey),
     word: storage.getItem(politeWordKey),
     answers: storage.getItem(missedKey),
+    lines: storage.getItem(lineChecksKey),
+    talks: storage.getItem(talksDoneKey),
   };
   const places = placesWith(parsePlaces(before.places) ?? noPlaces, record);
   put(storage, placesKey, before.places, hasPlaces(places) ? places : undefined);
-  const days = daysWith(parseMetDays(before.days), record, today);
+  const counted = parseMetDays(before.days);
+  const days = daysWith(counted, record, today);
   put(storage, metDaysKey, before.days, days && { ...days, lines: [...days.lines] });
+  const lines = linesWith(keptLines(before.lines), record, counted, today);
+  put(storage, lineChecksKey, before.lines, lines.size === 0 ? undefined : [...lines]);
+  const talks = talksWith(parseTalkMarks(before.talks), record);
+  put(storage, talksDoneKey, before.talks, talks.length === 0 ? undefined : talks);
   if (record.entries.has("mark:sounds") && storage.getItem(soundsMarkKey) === null) {
     storage.setItem(soundsMarkKey, "done");
   }
@@ -106,6 +133,16 @@ const countries: ReadonlySet<string> = new Set(
  */
 function mayTravel(id: string, heard: ReadonlySet<string>): boolean {
   return !countries.has(id) && (everybodySays.has(id) || heard.has(id));
+}
+
+const occupations: ReadonlySet<string> = new Set([
+  ...conversationOccupations,
+  ...moreConversationOccupations,
+]);
+
+function tellsCountryOrWork(id: string, heard: ReadonlySet<string>): boolean {
+  const phrase = phraseOfLine(id);
+  return countries.has(phrase) || (occupations.has(phrase) && !heard.has(phrase));
 }
 
 function heardIn({ opened, unheard = [] }: Places): readonly string[] {
@@ -193,6 +230,44 @@ function dayFacts(
     ...(offer === undefined ? [] : [offerFact(offer, record, mayGo)]),
     ...yesOrNo(forgottenPrefix, forgotten, record),
   ];
+}
+
+function checksFacts(lines: KeptLines, heard: ReadonlySet<string>): readonly DeviceFact[] {
+  return [...lines].flatMap(([id, line]): readonly DeviceFact[] => {
+    if (tellsCountryOrWork(id, heard)) return [];
+    const before = mayTravel(phraseOfLine(id), heard) ? line.before : [];
+    return [{ kind: "checks", id, ...line, before }];
+  });
+}
+
+function linesWith(
+  kept: KeptLines,
+  { entries }: DeviceRecord,
+  days: MetRecord | undefined,
+  today: string,
+): KeptLines {
+  const met = new Map(metLinesIn(days?.lines ?? new Map(), today));
+  const known: (readonly [id: string, line: LineChecks])[] = [];
+  for (const entry of entries.values()) {
+    if (entry.kind === "line") {
+      const id = currentPhraseId(entry.id);
+      const counted = met.get(id);
+      const line = metLineOf(entry);
+      met.set(id, counted === undefined ? line : joinMetLines(counted, line));
+    } else if (entry.kind === "checks") {
+      const { before } = entry;
+      known.push([currentLineId(entry.id), { before, ...daysByResult((result) => entry[result]) }]);
+    }
+  }
+  const lines = joinLines(kept, known);
+  return new Map([...lines].map(([id, line]) => [id, withDaysMet(line, met.get(id)) ?? line]));
+}
+
+function talksWith(kept: readonly string[], { entries }: DeviceRecord): readonly string[] {
+  const known = [...entries.values()].flatMap((entry) =>
+    entry.kind === "mark" && isTalkMark(entry.id) ? entry.id : [],
+  );
+  return [...new Set([...kept, ...known])];
 }
 
 const forgottenPrefix = "forgotten:";
@@ -413,15 +488,14 @@ function offerWith(kept: Offer | undefined, known: HeldEntry | undefined): Offer
   };
 }
 
-function metDaysOf({ days, before }: LineEntry): MetDays | undefined {
-  const lasts = before.flatMap(({ last }) => last ?? []);
-  const last = [...days, ...lasts].toSorted().at(-1);
-  if (last === undefined) return undefined;
-  const count = countMetDays({
-    days,
-    before: new Map(before.map(({ area, ...counted }) => [area, counted])),
-  });
-  return { days: Math.max(1, count), last };
+function metDaysOf(entry: LineEntry): MetDays | undefined {
+  const line = metLineOf(entry);
+  const last = lastMetDay(line);
+  return last === undefined ? undefined : { days: Math.max(1, countMetDays(line)), last };
+}
+
+function metLineOf({ days, before }: LineEntry): MetLine {
+  return { days, before: new Map(before.map(({ area, ...counted }) => [area, counted])) };
 }
 
 function missedWith(kept: readonly string[] = [], record: DeviceRecord): readonly string[] {

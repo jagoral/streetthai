@@ -11,6 +11,7 @@ on:
       - packages/api/**
       - apps/web/src/features/conversation/choices.parse.ts
       - apps/web/src/features/conversation/conversation-store.ts
+      - apps/web/src/features/daily-talk/**
       - apps/web/src/features/old-lines/met-days*.ts
       - apps/web/src/features/saved/**
       - apps/web/src/features/stall/stall-visits.ts
@@ -38,6 +39,7 @@ on:
       - apps/web/tests/area-walks.ts
       - apps/web/tests/exchange-walks.ts
       - apps/web/tests/map-storage.ts
+      - apps/web/tests/older-version.ts
       - apps/web/tests/people-walks.ts
       - apps/web/tests/progress-server.ts
       - apps/web/tests/saved-device.ts
@@ -64,6 +66,7 @@ on:
       - packages/api/**
       - apps/web/src/features/conversation/choices.parse.ts
       - apps/web/src/features/conversation/conversation-store.ts
+      - apps/web/src/features/daily-talk/**
       - apps/web/src/features/old-lines/met-days*.ts
       - apps/web/src/features/saved/**
       - apps/web/src/features/stall/stall-visits.ts
@@ -91,6 +94,7 @@ on:
       - apps/web/tests/area-walks.ts
       - apps/web/tests/exchange-walks.ts
       - apps/web/tests/map-storage.ts
+      - apps/web/tests/older-version.ts
       - apps/web/tests/people-walks.ts
       - apps/web/tests/progress-server.ts
       - apps/web/tests/saved-device.ts

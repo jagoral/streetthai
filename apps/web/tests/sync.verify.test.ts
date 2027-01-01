@@ -11,7 +11,11 @@ import {
 } from "fast-check";
 import { getRxStorageMemory } from "rxdb/plugins/storage-memory";
 import { expect, test } from "vitest";
-import { walkTwoAreas } from "./area-walks.ts";
+import {
+  walkBesideOlderVersions,
+  walkThreeDevicesWithWrongClocks,
+  walkTwoAreas,
+} from "./area-walks.ts";
 import { walkTwoDevicesWithTabs } from "./exchange-walks.ts";
 import { playInOneBrowser, walkOneHousehold } from "./people-walks.ts";
 import { walkTwoSavedLists } from "./saved-walks.ts";
@@ -68,6 +72,20 @@ const areaSeeds = Array.from({ length: 10 }, (_, index) => 77 + index);
 test.each(areaSeeds)("two devices with the real stores end alike, from seed %i", (areaSeed) => {
   expect(() => walkTwoAreas(500, areaSeed)).not.toThrow();
 });
+
+test.each(areaSeeds)(
+  "no check of a line is lost beside an older version, from seed %i",
+  (areaSeed) => {
+    expect(() => walkBesideOlderVersions(300, areaSeed)).not.toThrow();
+  },
+);
+
+test.each(areaSeeds)(
+  "no check is lost on three devices with wrong clocks, from seed %i",
+  (areaSeed) => {
+    expect(() => walkThreeDevicesWithWrongClocks(300, areaSeed)).not.toThrow();
+  },
+);
 
 test.each(areaSeeds)("two lists of saved phrases end alike, from seed %i", async (areaSeed) => {
   await expect(walkTwoSavedLists(50, areaSeed)).resolves.toBeUndefined();

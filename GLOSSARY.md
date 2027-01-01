@@ -112,6 +112,22 @@ _Avoid_: role-play, dialogue, scenario, stall lesson
 The longer or more polite **Phrase Card** for the same need as a simple one, which the simple one leads to with the row "You can also say".
 _Avoid_: longer version, polite version, alternative
 
+**Check**:
+One time that a talk asks the **Learner** for a line, which is a **Phrase Card**, a **Reply Variant** or another recorded sentence or word: whether they said it without help, and whether they found it by ear. Where they cannot speak aloud, it is no mistake.
+_Avoid_: review, test, repetition
+
+**Steps of a Line**:
+How well the **Learner** knows one line, from 0 to 5: how many planned returns of it they have passed. The line comes back later with each step.
+_Avoid_: level, score, mastery, box
+
+**Evening**:
+One part of the talk that goes on from day to day, with a piece of its story. It has a number, and the **Learner** can hold it at any time of the day.
+_Avoid_: lesson, episode, session
+
+**Big Talk**:
+A talk that the **Learner** holds from memory, with the lines of several **Evenings**.
+_Avoid_: exam, test, final
+
 **Build-up**:
 A short path from one Thai verb, a word at a time, to a full **Phrase Card**.
 _Avoid_: verb drill, exercise, pattern
