@@ -2,6 +2,7 @@
 .talk {
   --talk-edge: #7c8aa1;
   --talk-shade: #112d4e1f;
+  --talk-largest-in-rows: 34;
 }
 
 .talk[data-ground="desk"] {
@@ -56,6 +57,10 @@
 }
 
 @media (height < 43.75rem) and (width < 1024px) {
+  .talk {
+    --talk-largest-in-rows: 25;
+  }
+
   .talk-question {
     font-size: calc(12.5px + 0.78125rem);
     line-height: calc(15.5px + 0.96875rem);
@@ -65,6 +70,11 @@
     font-size: calc(15px + 0.9375rem);
     line-height: calc(18px + 1.125rem);
   }
+}
+
+/* Words that go on below the edge fade out above the foot. */
+.talk-middle {
+  mask-image: linear-gradient(to top, transparent, black 12px);
 }
 
 .talk-edge {

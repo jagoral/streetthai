@@ -1,17 +1,17 @@
 import type { LineWord, WordLine } from "@streetthai/content";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { WordRow } from "./fit-words.ts";
 import { NoSound } from "./said-page.tsx";
 import { QuietButton } from "./talk-foot.tsx";
 import { GroundText } from "./talk-screen.tsx";
 import type { TalkVoice } from "./talk-voice.ts";
 import { TalkWords } from "./talk-words.tsx";
-import { useLineVoice, type Saying } from "./use-line-voice.ts";
+import { useLineVoice, type LineEnd, type Saying } from "./use-line-voice.ts";
 import { useSpokenParts } from "./use-spoken-parts.ts";
 
 export type NewLineEvent =
   /** The voice has said what it had to say, or could not. */
-  | { readonly type: "heard" }
+  | ({ readonly type: "heard" } & LineEnd)
   /** "Change" beside a line that the Learner chose. */
   | { readonly type: "change" };
 
@@ -19,7 +19,7 @@ export interface NewLineProps {
   line: WordLine;
   meaning: string;
   /** The sentence before it, such as "Listen first, then tell Ploy:". */
-  over: string;
+  over: ReactNode;
   voice: TalkVoice;
   /**
    * `grows` is for a new line: the voice says it slowly while each word comes, and then once as people say it. `stands`
@@ -63,7 +63,7 @@ function OpenLine({
     voice,
     first,
     isHushed,
-    onOver: () => onEvent({ type: "heard" }),
+    onOver: (end) => onEvent({ type: "heard", ...end }),
   });
   const parts = useSpokenParts(voice);
   const { say } = said;

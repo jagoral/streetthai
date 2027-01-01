@@ -45,7 +45,7 @@ export function VoiceWave({ line, isPlaying, clipTime, clock }: VoiceWaveProps) 
       viewBox={`0 0 ${width} ${waveHeight}`}
       width={width}
       height={waveHeight}
-      className="h-6.5 max-w-full"
+      className="mt-1.5 h-6.5 max-w-full"
       preserveAspectRatio="xMinYMid meet"
       strokeWidth={3}
       strokeLinecap="round"

@@ -7,7 +7,7 @@ import { lineOfWords } from "./line-part.ts";
 import { speechOf } from "./press-run.ts";
 import type { TalkVoice } from "./talk-voice.ts";
 import { TalkWords } from "./talk-words.tsx";
-import { useLineVoice } from "./use-line-voice.ts";
+import { useLineVoice, type LineEnd } from "./use-line-voice.ts";
 
 /**
  * Where a turn is: `ready` keeps the place free, `speaking` from `began` on, `tooShort` after that event, `quietly`
@@ -23,7 +23,7 @@ export interface VoiceDotsProps {
   /** The place of a word that the Learner missed. It stands there already, and the rest of the line is dots. */
   missed?: number | undefined;
   /** Called in `heard` when the voice is over, also when it did not load. */
-  onHeard?: () => void;
+  onHeard?: (end: LineEnd) => void;
   /** What stands in the free place until the Learner speaks, such as "Just nod". */
   children?: ReactNode;
 }
@@ -76,7 +76,7 @@ interface HeardLineProps {
   line: WordLine;
   voice: TalkVoice;
   isLarge: boolean;
-  onHeard: () => void;
+  onHeard: (end: LineEnd) => void;
 }
 
 function HeardLine({ line, voice, isLarge, onHeard }: HeardLineProps) {
@@ -170,7 +170,7 @@ function MissedWord({ line, place, filled }: MissedWordProps) {
   const dots = (from: number, to: number) => (
     <span
       aria-hidden="true"
-      className="mt-20 flex min-w-0 items-center gap-2.25 overflow-hidden"
+      className="mt-22 flex min-w-0 items-center gap-2.25 overflow-hidden"
     >
       {Array.from({ length: to - from }, (_, dot) => (
         <span

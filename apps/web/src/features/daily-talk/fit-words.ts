@@ -9,6 +9,8 @@ export interface FitWordsOptions {
   /** The width of the page that the line may take, in px. */
   readonly width: number;
   readonly largest: number;
+  /** The largest size in two rows or more, so that they leave room for the picture of a talk. */
+  readonly largestInRows: number;
   /** Below this size the line breaks into rows instead. */
   readonly least: number;
   /** Where the sense breaks the line, when it has to break. */
@@ -31,7 +33,7 @@ export const talkWordGap = 0.36;
  * on. One row wins as long as its words are not smaller than `least`.
  */
 export function fitWords(options: FitWordsOptions): FittedWords {
-  const { words, width, largest, least, rows: bySense } = options;
+  const { words, width, largest, largestInRows, least, rows: bySense } = options;
   const at = (word: number, rows: readonly WordRow[]): FittedWords => ({
     word,
     rows,
@@ -43,16 +45,17 @@ export function fitWords(options: FitWordsOptions): FittedWords {
   const oneRow = [words.map((_, index) => index)];
   const single = sizesDown(largest, least).find((word) => isWithin(oneRow, word));
   if (single !== undefined) return at(single, oneRow);
+  const inRows = Math.min(largest, largestInRows);
   if (bySense !== undefined) {
-    const word = sizesDown(largest, smallest).find((size) => isWithin(bySense, size));
+    const word = sizesDown(inRows, smallest).find((size) => isWithin(bySense, size));
     if (word !== undefined) return at(word, bySense);
   }
-  const double = sizesDown(largest, least).find((word) => {
+  const double = sizesDown(inRows, least).find((word) => {
     const rows = rowsAt(options, word);
     return rows.length <= 2 && isWithin(rows, word);
   });
   if (double !== undefined) return at(double, rowsAt(options, double));
-  const any = sizesDown(least, smallest).find((word) => isWithin(rowsAt(options, word), word));
+  const any = sizesDown(Math.min(inRows, least), smallest).find((word) => isWithin(rowsAt(options, word), word));
   return at(any ?? smallest, rowsAt(options, any ?? smallest));
 }
 

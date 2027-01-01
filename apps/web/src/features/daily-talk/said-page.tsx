@@ -6,10 +6,12 @@ import { TalkFoot } from "./talk-foot.tsx";
 import { GroundText, TalkGround } from "./talk-screen.tsx";
 import type { TalkVoice } from "./talk-voice.ts";
 import { TalkWords } from "./talk-words.tsx";
-import { useLineVoice } from "./use-line-voice.ts";
+import { useLineVoice, type LineEnd } from "./use-line-voice.ts";
 import { useSpokenParts } from "./use-spoken-parts.ts";
 
 export type SaidPageEvent =
+  /** The voice has said the line, or could not. The page waits all the same. */
+  | ({ readonly type: "heard" } & LineEnd)
   /** The Learner tapped a word that they missed, and has heard it. `word` is its place in the line. */
   | { readonly type: "missed"; readonly word: number }
   | { readonly type: "go" };
@@ -34,7 +36,13 @@ export function SaidPage(props: SaidPageProps) {
 
 function OpenPage({ line, meaning, voice, rows, onEvent }: SaidPageProps) {
   const [first] = useState(() => [{ line, speed: "usual" } as const]);
-  const said = useLineVoice({ line, voice, first, isHushed: false, onOver: ignore });
+  const said = useLineVoice({
+    line,
+    voice,
+    first,
+    isHushed: false,
+    onOver: (end) => onEvent({ type: "heard", ...end }),
+  });
   const parts = useSpokenParts(voice);
 
   function miss({ from, syllables }: LineWord, word: number) {
@@ -96,5 +104,3 @@ export function NoSound() {
 
 /** Where the row of dots starts from, in px: about the middle of the tone lines. */
 const strokesMiddle = 90;
-
-function ignore(): void {}

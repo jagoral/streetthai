@@ -20,7 +20,13 @@ export interface LineVoiceOptions {
   /** While this is true nothing sounds, because the Learner speaks. */
   isHushed: boolean;
   /** Called each time that what was asked for is over, however it ended, so that a talk never waits for a sound. */
-  onOver: () => void;
+  onOver: (end: LineEnd) => void;
+}
+
+/** How the voice ended. */
+export interface LineEnd {
+  /** Nothing sounded, because the clip did not load or never began. The words stand there instead. */
+  readonly hasFailed: boolean;
 }
 
 export interface LineVoice {
@@ -51,7 +57,7 @@ export function useLineVoice({
   const [asked, setAsked] = useState<Asked>({ id: 0, left: isOff ? [] : first });
   const [isComing, setIsComing] = useState(asked.left.length > 0);
   const [hasFailed, setHasFailed] = useState(false);
-  const over = useRef(onOver);
+  const over = useRef<() => void>(undefined);
   const [now] = asked.left;
   const said = now?.line ?? line;
   const isBusy = now !== undefined;
@@ -111,15 +117,15 @@ export function useLineVoice({
   }, [clipTime, clock, fail, isPlaying, said, asked.id]);
 
   useEffect(() => {
-    over.current = onOver;
-  }, [onOver]);
+    over.current = () => onOver({ hasFailed });
+  }, [hasFailed, onOver]);
 
   useEffect(() => {
     if (isHushed || isOff) end();
   }, [end, isHushed, isOff]);
 
   useEffect(() => {
-    if (!isBusy) over.current();
+    if (!isBusy) over.current?.();
   }, [isBusy]);
 
   const say = useCallback(

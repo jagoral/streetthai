@@ -1,4 +1,6 @@
+import type { LineWord } from "@streetthai/content";
 import type { ReactNode } from "react";
+import { SpelledLine } from "../../components/spelled-line.tsx";
 import { cn } from "../../lib/utils.ts";
 import { TalkStyles } from "./talk-styles.tsx";
 
@@ -37,18 +39,20 @@ export interface TalkGroundProps {
 
 /** The middle of a talk. What was heard stands on the card, and what the Learner says stands under it. */
 export function TalkGround({ card, children }: TalkGroundProps) {
+  const hasCard = Boolean(card);
   return (
     <div
       data-slot="talk-middle"
+      data-ride-scroller=""
       className={cn(
-        "relative z-10 flex min-h-0 flex-1 basis-auto flex-col overflow-x-hidden overflow-y-auto overscroll-contain",
-        card !== undefined && "-mt-11.5 pt-4 compact:-mt-9.5",
+        "talk-middle relative z-10 flex min-h-0 flex-1 basis-auto flex-col overflow-x-hidden overflow-y-auto overscroll-contain",
+        hasCard && "-mt-11.5 pt-4 compact:-mt-9.5",
       )}
     >
-      {card !== undefined && <div className="shrink-0">{card}</div>}
+      {hasCard && <div className="shrink-0">{card}</div>}
       <div
         data-slot="talk-ground"
-        className="my-auto flex shrink-0 animate-meaning-in flex-col gap-2.5 px-6 pt-5 pb-4 compact:gap-2 compact:pt-3 compact:pb-2"
+        className="my-auto flex shrink-0 animate-meaning-in flex-col gap-2.5 px-6 pt-5 pb-4 compact:gap-2 compact:pt-3 compact:pb-3"
       >
         {children}
       </div>
@@ -58,7 +62,7 @@ export function TalkGround({ card, children }: TalkGroundProps) {
 
 export interface GroundTextProps {
   /** A sentence before the large one, such as "Tell her:" or what happens in the street. */
-  over?: string | undefined;
+  over?: ReactNode;
   /** `line` is what the Learner says, and `question` everything else. */
   size: "line" | "question";
   /** What stands at the end of the line, such as Play. */
@@ -77,7 +81,7 @@ export function GroundText({ over, size, beside, children }: GroundTextProps) {
           tabIndex={-1}
           className={cn(
             "min-w-0 text-balance outline-none",
-            size === "line" && !isLong ? "talk-line" : "talk-question",
+            size === "question" ? "talk-question" : isLong ? "talk-heard" : "talk-line",
           )}
         >
           {children}
@@ -85,6 +89,19 @@ export function GroundText({ over, size, beside, children }: GroundTextProps) {
         {beside}
       </div>
     </div>
+  );
+}
+
+export interface ThaiWordProps {
+  word: LineWord;
+}
+
+/** A word by sound within a sentence, in the colours of its tones. */
+export function ThaiWord({ word }: ThaiWordProps) {
+  return (
+    <span className="font-sound text-[1.04em]/none font-semibold whitespace-nowrap">
+      <SpelledLine syllables={word.syllables} />
+    </span>
   );
 }
 

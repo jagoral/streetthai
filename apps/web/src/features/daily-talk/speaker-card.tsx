@@ -6,7 +6,7 @@ import { LinePlay } from "./line-play.tsx";
 import { TalkIcon } from "./talk-icon.tsx";
 import type { TalkVoice } from "./talk-voice.ts";
 import { TalkWords } from "./talk-words.tsx";
-import { useLineVoice } from "./use-line-voice.ts";
+import { useLineVoice, type LineEnd } from "./use-line-voice.ts";
 import { VoiceWave } from "./voice-wave.tsx";
 
 export interface Speaker {
@@ -35,7 +35,7 @@ export interface SpeakerCardProps {
   /** "Slower, please." in the Learner's voice. Without it the line is only said slower. */
   slowerPlease?: WordLine | undefined;
   /** Called each time the voice is over, also when it did not load, so that the talk never waits for it. */
-  onHeard?: () => void;
+  onHeard?: (end: LineEnd) => void;
 }
 
 /** What somebody in the street says: their picture and name, the sound, and ways to hear it slower and to read it. */
@@ -64,14 +64,17 @@ function OpenCard({
     onOver: onHeard,
   });
   const [hasAsked, setHasAsked] = useState(false);
+  const [hasSlowed, setHasSlowed] = useState(false);
   const english = useRef<HTMLParagraphElement>(null);
   const isOpen = isInEnglish || hasAsked || said.hasFailed;
+  const canSlow = !voice.isOff && (!said.hasFailed || hasSlowed);
 
   useEffect(() => {
     if (hasAsked) english.current?.focus({ preventScroll: true });
   }, [hasAsked]);
 
   function saySlower() {
+    setHasSlowed(true);
     said.say([
       ...(slowerPlease === undefined ? [] : [{ line: slowerPlease, speed: "usual" } as const]),
       { line, speed: "slow" },
@@ -135,14 +138,14 @@ function OpenCard({
           {meaning}
         </p>
       )}
-      {(!isOpen || !voice.isOff) && (
+      {(!isOpen || canSlow) && (
         <div className="flex flex-wrap gap-2 pt-3">
           {!isOpen && (
             <button type="button" onClick={() => setHasAsked(true)} className={chipClassName}>
               In English
             </button>
           )}
-          {!voice.isOff && (
+          {canSlow && (
             <button type="button" onClick={saySlower} className={chipClassName}>
               <TalkIcon name="slower" className="size-5" />
               Slower, please

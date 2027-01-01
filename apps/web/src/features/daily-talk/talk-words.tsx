@@ -59,13 +59,19 @@ export function TalkWords({
     () => (hasMeanings && line.wordMeanings !== undefined ? words.map(meaningOf) : []),
     [hasMeanings, line, words],
   );
-  const [width, setWidth] = useState(typicalWidth);
+  const [{ width, largestInRows }, setPage] = useState(typicalPage);
   const [meaningWidths, setMeaningWidths] = useState<readonly number[]>([]);
 
   useLayoutEffect(() => {
     const element = phrase.current;
     if (element === null) return;
-    const measure = () => setWidth(element.clientWidth);
+    const measure = () => {
+      const inRows = getComputedStyle(element).getPropertyValue("--talk-largest-in-rows");
+      setPage({
+        width: element.clientWidth,
+        largestInRows: Number.parseFloat(inRows) || typicalPage.largestInRows,
+      });
+    };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(element);
@@ -79,10 +85,11 @@ export function TalkWords({
         meanings: meaningWidths,
         width,
         largest,
+        largestInRows,
         least,
         rows: bySense,
       }),
-    [bySense, largest, least, meaningWidths, width, words],
+    [bySense, largest, largestInRows, least, meaningWidths, width, words],
   );
   const size = useMemo(() => phraseSizeAt(fitted.word), [fitted.word]);
   const isComing = arrived < line.syllables.length;
@@ -93,7 +100,7 @@ export function TalkWords({
       data-slot="talk-words"
       data-ride={ride?.phase}
       data-alone={sounding === undefined ? undefined : ""}
-      className="relative font-sound font-semibold"
+      className="relative isolate font-sound font-semibold"
       style={toneLineStyle(size, gaps)}
     >
       <TextRuler texts={meanings} className={meaningType} onWidths={setMeaningWidths} />
@@ -154,7 +161,7 @@ function WordFace({ word, meaning, isThere, onPress, children }: WordFaceProps) 
         <span
           data-slot="word-meaning"
           data-there={isThere}
-          className={cn("talk-fade block font-interface whitespace-nowrap text-muted-foreground", meaningType)}
+          className={cn("talk-fade block whitespace-nowrap text-muted-foreground", meaningType)}
         >
           {meaning}
         </span>
@@ -220,6 +227,6 @@ export function nameOf({ syllables }: LineWord, meaning: string | undefined): st
 }
 
 export const gaps: ToneGaps = { word: talkWordGap, join: phraseGaps.join };
-export const meaningType = "text-ui-note";
-/** The width of a line on a phone, until the page has measured it, in px. */
-const typicalWidth = 342;
+const meaningType = "font-interface text-ui-note";
+/** What a phone leaves a line, until the page has measured it, in px. */
+const typicalPage = { width: 342, largestInRows: 34 };

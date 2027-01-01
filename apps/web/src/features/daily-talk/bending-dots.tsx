@@ -56,7 +56,7 @@ export function BendingDots({ line, ride, size, from, layout }: BendingDotsProps
       key={index}
       aria-hidden="true"
       data-slot="bending-dot"
-      className="talk-bend absolute top-0 left-0 rounded-full bg-foreground"
+      className="talk-bend absolute top-0 left-0 -z-10 rounded-full bg-foreground"
       style={dotStyle({ x: x - dot / 2, y: y - dot / 2 }, index, from, dot)}
     />
   ));
