@@ -1,3 +1,4 @@
+import { linesToRecord, talkLineMeanings, talkLinesOf } from "@streetthai/content/talk-lines";
 import { expect, test } from "vitest";
 import { libraryItems, manifestOfMap } from "../index.ts";
 import {
@@ -15,7 +16,8 @@ const idsOf = (wanted: string) =>
   new Set(items.flatMap(({ kind, id }) => (kind === wanted ? [id] : [])));
 const phraseIds = idsOf("phrase");
 const wordIds = idsOf("word");
-const lineIds = new Set(coreLines.map(({ id }) => id));
+const lineIds = new Set<string>(coreLines.map(({ id }) => id));
+const newWordIds = new Set<string>(newCoreWords.map(({ id }) => id));
 const answers = new Map(
   libraryItems(committed).flatMap(({ id, card }) =>
     card !== undefined && "replyVariants" in card
@@ -54,6 +56,20 @@ test("each use is in the library", () => {
       .map((use) => [id, use]),
   );
   expect(lost).toEqual([]);
+});
+
+test("a line that the talks name is published, or a core word with the meaning that it has", () => {
+  const meanings = new Map(
+    libraryItems(committed).flatMap(({ id, card }) =>
+      card !== undefined && "meaning" in card ? [[id, card.meaning] as const] : [],
+    ),
+  );
+  const named: Readonly<Record<string, string>> = { ...linesToRecord, ...talkLineMeanings };
+  const waiting = talkLinesOf(committed.published).notPublished.filter(
+    (id) => !id.startsWith("talk-"),
+  );
+  expect(waiting.filter((id) => !lineIds.has(id) && !newWordIds.has(id))).toEqual([]);
+  expect(waiting.filter((id) => meanings.get(id) !== named[id])).toEqual([]);
 });
 
 test("each line of the core words stands under one of them, and no other line or word says the same", () => {

@@ -1,0 +1,687 @@
+{
+  "id": "core-words",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-motorbike",
+      "status": "generated",
+      "meaning": "motorbike, scooter",
+      "lines": {
+        "male": {
+          "thai": "มอเตอร์ไซค์",
+          "syllables": [
+            {
+              "soundSpelling": "mɔɔ",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtəə",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["motorbike"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/core-words/word-motorbike-male-000000000000.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.34, 0.56, 0.84],
+              "ends": [0.54, 0.84, 1.34],
+              "length": 1.7
+            }
+          }
+        },
+        "female": {
+          "thai": "มอเตอร์ไซค์",
+          "syllables": [
+            {
+              "soundSpelling": "mɔɔ",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtəə",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["motorbike"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/core-words/word-motorbike-female-000000000000.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.48, 0.78],
+              "ends": [0.48, 0.78, 1.32],
+              "length": 1.65
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "core-delicious-but-spicy",
+      "status": "generated",
+      "meaning": "It's delicious but spicy",
+      "lines": {
+        "male": {
+          "thai": "อร่อยแต่เผ็ดครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "à",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtɛ̀ɛ",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pèt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["delicious", "but", "spicy"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/core-words/core-delicious-but-spicy-male-000000000000.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.28, 0.94, 1.22, 1.62],
+              "ends": [0.22, 0.94, 1.22, 1.62, 1.92],
+              "length": 2.09
+            }
+          }
+        },
+        "female": {
+          "thai": "อร่อยแต่เผ็ดค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "à",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtɛ̀ɛ",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pèt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["delicious", "but", "spicy"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/core-words/core-delicious-but-spicy-female-000000000000.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.28, 0.94, 1.2, 1.68],
+              "ends": [0.2, 0.94, 1.18, 1.64, 1.98],
+              "length": 2.22
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "core-that-one",
+      "status": "generated",
+      "meaning": "that one",
+      "lines": {
+        "male": {
+          "thai": "อันนั้น",
+          "syllables": [
+            {
+              "soundSpelling": "an",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nán",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["thing", "that"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/core-words/core-that-one-male-000000000000.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.46],
+              "ends": [0.44, 0.78],
+              "length": 1.02
+            }
+          }
+        },
+        "female": {
+          "thai": "อันนั้น",
+          "syllables": [
+            {
+              "soundSpelling": "an",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nán",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["thing", "that"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/core-words/core-that-one-female-000000000000.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.32],
+              "ends": [0.32, 0.68],
+              "length": 0.86
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "core-that-shop",
+      "status": "generated",
+      "meaning": "that shop",
+      "lines": {
+        "male": {
+          "thai": "ร้านนั้น",
+          "syllables": [
+            {
+              "soundSpelling": "ráan",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nán",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["shop", "that"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/core-words/core-that-shop-male-000000000000.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.62],
+              "ends": [0.62, 0.92],
+              "length": 1.18
+            }
+          }
+        },
+        "female": {
+          "thai": "ร้านนั้น",
+          "syllables": [
+            {
+              "soundSpelling": "ráan",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nán",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["shop", "that"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/core-words/core-that-shop-female-000000000000.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.54],
+              "ends": [0.52, 0.86],
+              "length": 1.04
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "core-have-to-work",
+      "status": "generated",
+      "meaning": "I have to work",
+      "lines": {
+        "male": {
+          "thai": "ต้องทำงานครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "dtɔ̂ng",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tam",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ngaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["have to", "work"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/core-words/core-have-to-work-male-000000000000.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.58, 0.92, 1.3],
+              "ends": [0.58, 0.88, 1.3, 1.64],
+              "length": 1.88
+            }
+          }
+        },
+        "female": {
+          "thai": "ต้องทำงานค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "dtɔ̂ng",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tam",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ngaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["have to", "work"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/core-words/core-have-to-work-female-000000000000.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.44, 0.76, 1.24],
+              "ends": [0.44, 0.74, 1.24, 1.56],
+              "length": 1.83
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "core-going-to-work",
+      "status": "generated",
+      "meaning": "I'm going to work",
+      "lines": {
+        "male": {
+          "thai": "ไปทำงานครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tam",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ngaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["go", "work"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/core-words/core-going-to-work-male-000000000000.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.38, 0.62, 1.02],
+              "ends": [0.36, 0.6, 1.02, 1.32],
+              "length": 1.49
+            }
+          }
+        },
+        "female": {
+          "thai": "ไปทำงานค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tam",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ngaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["go", "work"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/core-words/core-going-to-work-female-000000000000.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.34, 0.6, 1.04],
+              "ends": [0.32, 0.58, 1.04, 1.36],
+              "length": 1.57
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "core-really-is-delicious",
+      "status": "generated",
+      "meaning": "It really is delicious",
+      "lines": {
+        "male": {
+          "thai": "อร่อยจริงๆ ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "à",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jing",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jing",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["delicious", "truly", "truly"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/core-words/core-really-is-delicious-male-000000000000.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.32, 0.74, 1.02, 1.36],
+              "ends": [0.32, 0.74, 1.02, 1.28, 1.76],
+              "length": 2.09
+            }
+          }
+        },
+        "female": {
+          "thai": "อร่อยจริงๆ ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "à",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jing",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jing",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["delicious", "truly", "truly"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/core-words/core-really-is-delicious-female-000000000000.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.22, 0.62, 0.9, 1.3],
+              "ends": [0.2, 0.6, 0.9, 1.18, 1.68],
+              "length": 1.96
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "core-thai-is-difficult",
+      "status": "generated",
+      "meaning": "Thai is difficult",
+      "lines": {
+        "male": {
+          "thai": "ภาษาไทยยากครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "paa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sǎa",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yâak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["language", "Thai", "difficult"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/core-words/core-thai-is-difficult-male-000000000000.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.44, 0.7, 1.7, 2.1],
+              "ends": [0.38, 0.7, 1.7, 2.1, 2.42],
+              "length": 2.61
+            }
+          }
+        },
+        "female": {
+          "thai": "ภาษาไทยยากค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "paa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sǎa",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yâak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["language", "Thai", "difficult"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/core-words/core-thai-is-difficult-female-000000000000.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.32, 0.56, 1.22, 1.66],
+              "ends": [0.28, 0.56, 1.2, 1.66, 1.96],
+              "length": 2.19
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "core-hungry-already",
+      "status": "generated",
+      "meaning": "I'm hungry now",
+      "lines": {
+        "male": {
+          "thai": "หิวแล้วครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "hǐu",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hungry", "now"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/core-words/core-hungry-already-male-000000000000.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.64, 0.92],
+              "ends": [0.64, 0.92, 1.42],
+              "length": 1.75
+            }
+          }
+        },
+        "female": {
+          "thai": "หิวแล้วค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "hǐu",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hungry", "now"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/core-words/core-hungry-already-female-000000000000.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.58, 0.9],
+              "ends": [0.58, 0.88, 1.3],
+              "length": 1.54
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

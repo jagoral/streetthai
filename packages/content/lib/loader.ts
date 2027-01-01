@@ -11,6 +11,7 @@ import { indexOf, isVoiced, stepId, type IndexedPack, type Stroke } from "./libr
 import type { StoredLists } from "./library-lists.ts";
 import { isLiveReady } from "./live-ready.ts";
 import type { DishLines, OrderChange, ShortOrders } from "./order-lines.ts";
+import type { TalkLines } from "./talk-lines.ts";
 import type { TopicLine } from "./topic-lines.ts";
 import type { VerbUse } from "./verb-lines.ts";
 import type { PackEntry, PackLibrary } from "./packs.ts";
@@ -232,6 +233,14 @@ export interface ContentCatalog {
   getVerbUses(this: void, wordId: string): Promise<readonly VerbUse[]>;
   /** One phrase of each Topic, only with sound, in the order of the Topics. The landing page says them. */
   getTopicLines(this: void): Promise<readonly TopicLine[]>;
+  /**
+   * Loads recorded lines for a talk by their ids: a phrase `eaten-yet`, a reply `eaten-yet#2`, a word `word-mango`, a
+   * price `baht-15`, a dish `dish-moo-ping` or a Core Word. Name every id that somebody may ask for, also one that may
+   * be gone. All lines that the talks name come in one file, which also holds the near lines and the answers about a
+   * day, so it loads without an id too. Any other line costs its pack, and is missing when that does not load. Only
+   * a file that does not load rejects, and the next call asks for it again.
+   */
+  loadTalkLines(this: void, ids: readonly string[]): Promise<TalkLines>;
 }
 
 /**
@@ -247,6 +256,7 @@ export function createContentCatalog(
     loadVerbLines,
     loadTopicLines,
     loadLists: loadStoredLists,
+    loadTalkLines: loadStoredTalkLines,
   }: PackLibrary,
   waiting: readonly string[] = notYetLive,
   retired: ReadonlyMap<string, string> = retiredPhrases,
@@ -496,6 +506,31 @@ export function createContentCatalog(
     );
   }
 
+  let talkLines: Promise<(ids: readonly string[]) => Promise<TalkLines>> | undefined;
+
+  async function readTalkLines() {
+    const [{ openTalkLines }, input] = await Promise.all([
+      import("./talk-lines.ts"),
+      loadStoredTalkLines(),
+    ]);
+    return openTalkLines(input, {
+      openPacks: admitted,
+      topics,
+      wordSets,
+      shows,
+      loadPack: load,
+      loadLists,
+    });
+  }
+
+  async function loadTalkLines(ids: readonly string[]): Promise<TalkLines> {
+    talkLines ??= readTalkLines().catch((error: unknown) => {
+      talkLines = undefined;
+      throw error;
+    });
+    return (await talkLines)(ids);
+  }
+
   const listDishes = () =>
     loadAll(
       ({ dishes }) => dishes,
@@ -538,6 +573,7 @@ export function createContentCatalog(
     getShortOrders: async (slug) => (await openDishLines()).shortOrders(slug),
     getVerbUses,
     getTopicLines,
+    loadTalkLines,
   };
 }
 
@@ -561,6 +597,10 @@ export function libraryFrom(packs: readonly StudioPack[]): PackLibrary {
     async loadLists() {
       const { listsOf } = await import("./library-lists.ts");
       return listsOf(packs);
+    },
+    async loadTalkLines() {
+      const { talkLinesOf } = await import("./talk-lines-file.ts");
+      return talkLinesOf(packs);
     },
   };
 }
