@@ -186,7 +186,6 @@ export function situationOf(brief: LibraryItem["brief"]): string {
   }
 }
 
-/** Who says the line of an item. */
 export function speakerIn(brief: LibraryItem["brief"]): string {
   return speakerOf(brief.kind === "word" ? brief : {});
 }

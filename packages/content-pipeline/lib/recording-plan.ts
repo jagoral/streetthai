@@ -11,9 +11,6 @@ import { cardLines } from "./map-lines.ts";
 import type { EarlierReport } from "./parse/item-report.ts";
 import type { Spending } from "./parse/spending.ts";
 
-/** What a Topic that is recorded in order leaves under the limit, for takes that do not pass. */
-export const keptForSecondTakes = 100;
-
 /** An item with a line that still has to be spoken. */
 export interface PlannedItem {
   readonly id: string;
@@ -63,6 +60,8 @@ export async function planRecording({
   const estimated = await estimatedCredits(onlyItems(pack, ids), spent, earlierReports);
   return { ids, spoken, later, estimated };
 }
+
+const keptForSecondTakes = 100;
 
 export function onlyItems(pack: StudioPack, only: readonly string[] | undefined): StudioPack {
   if (only === undefined) return pack;
