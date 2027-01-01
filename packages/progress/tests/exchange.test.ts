@@ -8,6 +8,7 @@ import {
   parseHeldProgress,
   parseProgressRequest,
   type AccountProgress,
+  type LineChecks,
   type SentEntry,
 } from "../index.ts";
 
@@ -24,6 +25,17 @@ const phrase = (id: string, marks: Partial<PhraseEntry> = {}) => ({
   openedOn: null,
   turn: 0,
   ...marks,
+});
+
+const checks = (id: string, days: Partial<LineChecks>) => ({
+  kind: "checks" as const,
+  id,
+  before: [],
+  unsaid: [],
+  passed: [],
+  unsure: [],
+  failed: [],
+  ...days,
 });
 
 const send = (
@@ -70,6 +82,15 @@ const joinedEntries = oneof(
     passed: array(ids, { maxLength: 2 }),
   }),
   record({ kind: constantFrom("mark" as const), id: ids }),
+  record({
+    kind: constantFrom("checks" as const),
+    id: ids,
+    before: array(record({ steps: constantFrom(1, 2), day: days }), { maxLength: 2 }),
+    unsaid: array(days, { maxLength: 3 }),
+    passed: array(days, { maxLength: 3 }),
+    unsure: array(days, { maxLength: 3 }),
+    failed: array(days, { maxLength: 3 }),
+  }),
 );
 const choices = record({
   kind: constantFrom("choice" as const),
@@ -162,6 +183,45 @@ describe("an exchange", () => {
     );
   });
 
+  test("puts the checks of one line on two devices together", () => {
+    const { account } = send(emptyAccount, [checks("eaten-yet", { passed: ["2026-12-25"] })], null);
+
+    const laptop = send(
+      account,
+      [
+        checks("eaten-yet", {
+          before: [{ steps: 1, day: "2026-12-20" }],
+          passed: ["2026-12-25", "2026-12-26"],
+          failed: [today],
+        }),
+      ],
+      null,
+    );
+
+    expect(laptop.answer.entries).toEqual([
+      checks("eaten-yet", {
+        before: [{ steps: 1, day: "2026-12-20" }],
+        passed: ["2026-12-25", "2026-12-26"],
+        failed: [today],
+      }),
+    ]);
+  });
+
+  test("keeps the checks that it holds when its own clock falls behind", () => {
+    const { account } = send(emptyAccount, [checks("eaten-yet", { passed: [today] })], null);
+    const sent = [checks("eaten-yet", { failed: ["2026-12-01"] })];
+
+    const later = exchangeProgress(
+      account,
+      { since: null, entries: sent, unreadable: 0 },
+      "2026-12-01",
+    );
+
+    expect(later.answer.entries).toEqual([
+      checks("eaten-yet", { passed: [today], failed: ["2026-12-01"] }),
+    ]);
+  });
+
   test("never brings a removed save back", () => {
     const save = { kind: "save", id: "s1", phraseId: "hello", savedAt: "2026-12-26T08:00:00.000Z" };
     const removed = send(emptyAccount, [{ ...save, isRemoved: true }]).account;
@@ -195,19 +255,44 @@ describe("what cannot be right", () => {
     expect(answer.refused).toBe(4);
   });
 
-  test("a day from a wrong clock is dropped, and the marks beside it stay", () => {
+  test("a day from a wrong clock is dropped, and the marks beside it and every check stay", () => {
     const wrong = "2031-01-01";
     const { answer } = send(emptyAccount, [
       phrase("hello", { isHeard: true, openedOn: wrong }),
       { kind: "line", id: "hello", days: [today, wrong], before: [] },
+      checks("hello", {
+        before: [{ steps: 2, day: wrong }],
+        passed: [today],
+        failed: [wrong],
+      }),
       { kind: "offer", day: wrong, area: "phone", lines: [], until: null, passed: [] },
     ]);
 
     expect(answer.entries).toEqual([
       phrase("hello", { isHeard: true }),
       { kind: "line", id: "hello", days: [today], before: [] },
+      checks("hello", {
+        before: [{ steps: 2, day: wrong }],
+        passed: [today],
+        failed: [wrong],
+      }),
     ]);
     expect(answer.refused).toBe(1);
+  });
+
+  test("checks with a day that is none, a step that is none or too many days are refused alone", () => {
+    const many = Array.from({ length: 151 }, (_, index) =>
+      new Date(Date.UTC(2026, 0, 1 + index)).toISOString().slice(0, 10),
+    );
+    const { answer } = send(emptyAccount, [
+      checks("good", { passed: many.slice(0, 150) }),
+      checks("bad", { passed: ["yesterday"] }),
+      { ...checks("bad", {}), before: [{ steps: 6, day: today }] },
+      checks("bad", { failed: many }),
+    ]);
+
+    expect(answer.entries).toEqual([checks("good", { passed: many.slice(50, 150) })]);
+    expect(answer.refused).toBe(3);
   });
 
   test("a request that is none is not read", () => {

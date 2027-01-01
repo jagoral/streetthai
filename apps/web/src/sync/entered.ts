@@ -1,5 +1,6 @@
 import { parseChoices } from "../features/conversation/choices.parse.ts";
 import { conversationKey } from "../features/conversation/conversation-store.ts";
+import { joinLines, keptLines, lineChecksKey } from "../features/daily-talk/kept-lines.ts";
 import { stallVisitKey } from "../features/stall/stall-visits.ts";
 import { foodMemoryKey } from "../features/food/food-text.ts";
 import type { AreaStorage } from "../lib/area.ts";
@@ -32,6 +33,14 @@ export function copyEntered(all: AreaStorage, from: string, to: string): void {
     const value = all.getItem(from + key);
     if (value !== null && all.getItem(to + key) === null) all.setItem(to + key, value);
   }
+}
+
+/** Adds the checks that were made there. Some of a country or a work never travel, so no record brings them along. */
+export function copyChecks(all: AreaStorage, from: string, to: string): void {
+  const value = all.getItem(from + lineChecksKey);
+  if (value === null) return;
+  const lines = joinLines(keptLines(all.getItem(to + lineChecksKey)), keptLines(value));
+  all.setItem(to + lineChecksKey, JSON.stringify([...lines]));
 }
 
 /** Whether somebody talked at the drinks stall there. It never travels either. */
