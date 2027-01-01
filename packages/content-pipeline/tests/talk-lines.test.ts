@@ -45,7 +45,7 @@ test("a person of the talks says every line in one voice, and the Learner in bot
   ]);
 });
 
-const ploy = "Ploy, a woman of 29 who lives next door,";
+const ploy = "Ploy, a woman who lives next door";
 const soundsGood = {
   kind: "word",
   id: "sounds-good",
