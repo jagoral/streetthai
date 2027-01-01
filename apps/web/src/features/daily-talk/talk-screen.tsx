@@ -33,12 +33,14 @@ export function TalkScreen({ ground, children }: TalkScreenProps) {
 export interface TalkGroundProps {
   /** What the Learner hears: a `SpeakerCard`. It lies over the lower edge of the picture. */
   card?: ReactNode;
-  /** What the Learner says or decides. Give it another `key` with each screen, and its words fade in. */
+  /** The name of the screen that the words belong to. With another one they fade in, and the card stays as it is. */
+  screen?: string;
+  /** What the Learner says or decides. */
   children: ReactNode;
 }
 
 /** The middle of a talk. What was heard stands on the card, and what the Learner says stands under it. */
-export function TalkGround({ card, children }: TalkGroundProps) {
+export function TalkGround({ card, screen, children }: TalkGroundProps) {
   const hasCard = Boolean(card);
   return (
     <div
@@ -51,6 +53,7 @@ export function TalkGround({ card, children }: TalkGroundProps) {
     >
       {hasCard && <div className="shrink-0">{card}</div>}
       <div
+        key={screen}
         data-slot="talk-ground"
         className="my-auto flex shrink-0 animate-meaning-in flex-col gap-2.5 px-6 pt-5 pb-4 compact:gap-2 compact:pt-3 compact:pb-3"
       >
@@ -75,8 +78,12 @@ export function GroundText({ over, size, beside, children }: GroundTextProps) {
   const isLong = children.length > longLine;
   return (
     <div>
-      {over !== undefined && <p className="text-ui-lead text-balance text-muted-foreground">{over}</p>}
-      <div className={cn("flex items-center justify-between gap-3", over !== undefined && "pt-1.5")}>
+      {over !== undefined && (
+        <p className="text-ui-lead text-balance text-muted-foreground">{over}</p>
+      )}
+      <div
+        className={cn("flex items-center justify-between gap-3", over !== undefined && "pt-1.5")}
+      >
         <h1
           tabIndex={-1}
           className={cn(

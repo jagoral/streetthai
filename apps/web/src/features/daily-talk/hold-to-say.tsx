@@ -122,7 +122,10 @@ export function HoldToSay({
       <span className="relative">
         {isSpeaking ? "Done" : "Speak"}
         {!isSpeaking && hasHint && (
-          <span aria-hidden="true" className="mt-0.5 block text-[min(0.78125rem,13.5px)]/[1.2] font-normal">
+          <span
+            aria-hidden="true"
+            className="mt-0.5 block text-[min(0.78125rem,13.5px)]/[1.2] font-normal"
+          >
             hold or tap
           </span>
         )}

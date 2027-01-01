@@ -26,13 +26,7 @@ export interface WordPairProps {
 
 /** Two words that somebody could mix up, side by side. Both sound once, one after the other, and each again by a tap. */
 export function WordPair({ theirs, own, voice, onHeard = ignore }: WordPairProps) {
-  const pair = useMemo(
-    () => [
-      pairedWord(theirs, own),
-      pairedWord(own, theirs),
-    ],
-    [own, theirs],
-  );
+  const pair = useMemo(() => [pairedWord(theirs, own), pairedWord(own, theirs)], [own, theirs]);
   const { sounding, say } = useSpokenParts(voice);
   const over = useRef(onHeard);
   const first = useRef<readonly SpokenPart[] | undefined>(pair.map(({ part }) => part));

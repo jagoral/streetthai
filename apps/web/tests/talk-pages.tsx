@@ -19,6 +19,7 @@ import {
   type TalkPlaceName,
 } from "../src/features/daily-talk/talk-screen.tsx";
 import type { TalkVoice } from "../src/features/daily-talk/talk-voice.ts";
+import type { LineEnd } from "../src/features/daily-talk/use-line-voice.ts";
 import { VoiceDots, type TurnPhase } from "../src/features/daily-talk/voice-dots.tsx";
 import { WordPair } from "../src/features/daily-talk/word-pair.tsx";
 import { talkLine, views } from "./talk-harness.tsx";
@@ -58,12 +59,12 @@ export interface AnswerPageProps {
   phase?: TurnPhase;
   /** How much help the Learner took, as in `4 / 02h` and `trouble / 01`. */
   help?: 0 | 1 | 2;
-  missed?: number;
+  missed?: number | undefined;
   isHushed?: boolean;
   slowerTaps?: number;
   foot?: Partial<Omit<TurnFoot, "form" | "onEvent">>;
   onEvent?: (event: TurnFootEvent) => void;
-  onHeard?: () => void;
+  onHeard?: (end: LineEnd) => void;
 }
 
 /** Evening 4, screens 02 to 04b: the landlady believes something wrong, and the Learner tells her. */
@@ -84,7 +85,7 @@ export function AnswerPage({
   return (
     <Frame ground="stairs" picture={{ gecko: "asks" }} view={views.wall} step={1}>
       <TalkGround
-        key={`${help} ${missed}`}
+        screen={`${help} ${missed}`}
         card={
           hasCard && (
             <SpeakerCard
@@ -119,9 +120,7 @@ export function AnswerPage({
             ) : (
               <GroundText
                 over={
-                  missed === undefined
-                    ? "You told Golf something else. Tell her:"
-                    : missedAgain
+                  missed === undefined ? "You told Golf something else. Tell her:" : missedAgain
                 }
                 size="line"
               >
@@ -257,7 +256,7 @@ export function PlatePage({ voice, state, onHeard = ignore }: PlatePageProps) {
           </VoiceDots>
         </TalkGround>
       ) : (
-        <TalkGround key={state}>
+        <TalkGround screen={state}>
           <WordPair
             theirs={{ label: "She brought", line: shrimp.spoken }}
             own={{ label: "You ordered", line: chicken.spoken }}

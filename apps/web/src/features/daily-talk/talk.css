@@ -106,7 +106,6 @@
 
 .talk-place {
   container-type: size;
-  transition: flex-basis 420ms cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 .talk-camera {
@@ -119,19 +118,32 @@
   height: var(--place-high);
   translate: clamp(100cqw - var(--place-wide), 50cqw - var(--place-x) * var(--place-wide), 0px)
     clamp(100cqh - var(--place-high), 58cqh - var(--place-y) * var(--place-high), 0px);
-  transition:
-    --place-zoom 420ms cubic-bezier(0.77, 0, 0.175, 1),
-    --place-x 420ms cubic-bezier(0.77, 0, 0.175, 1),
-    --place-y 420ms cubic-bezier(0.77, 0, 0.175, 1);
 }
 
-/* Another place comes from the right, as if one walked there. */
-.talk-shot[data-walks="in"] {
-  animation: talk-walk-in 420ms cubic-bezier(0.77, 0, 0.175, 1);
-}
+/* Everything that moves, and another place comes from the right, as if one walked there. */
+@media (prefers-reduced-motion: no-preference) {
+  .talk-place {
+    transition: flex-basis 420ms cubic-bezier(0.77, 0, 0.175, 1);
+  }
 
-.talk-shot[data-walks="out"] {
-  animation: talk-walk-out 420ms cubic-bezier(0.77, 0, 0.175, 1) forwards;
+  .talk-camera {
+    transition:
+      --place-zoom 420ms cubic-bezier(0.77, 0, 0.175, 1),
+      --place-x 420ms cubic-bezier(0.77, 0, 0.175, 1),
+      --place-y 420ms cubic-bezier(0.77, 0, 0.175, 1);
+  }
+
+  .talk-shot[data-walks="in"] {
+    animation: talk-walk-in 420ms cubic-bezier(0.77, 0, 0.175, 1);
+  }
+
+  .talk-shot[data-walks="out"] {
+    animation: talk-walk-out 420ms cubic-bezier(0.77, 0, 0.175, 1) forwards;
+  }
+
+  .talk-bend {
+    animation: talk-bend 320ms cubic-bezier(0.77, 0, 0.175, 1);
+  }
 }
 
 @keyframes talk-walk-in {
@@ -168,24 +180,8 @@
   transition: opacity 120ms linear;
 }
 
-.talk-bend {
-  animation: talk-bend 320ms cubic-bezier(0.77, 0, 0.175, 1);
-}
-
 @keyframes talk-bend {
   from {
     translate: var(--bend-from);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .talk-place,
-  .talk-camera {
-    transition: none;
-  }
-
-  .talk-shot,
-  .talk-bend {
-    animation: none;
   }
 }

@@ -1,0 +1,230 @@
+import { expect, test } from "vitest";
+import { page } from "vitest/browser";
+import { Place, type PlaceProps } from "../src/features/daily-talk/place.tsx";
+import { TalkBar, type TalkBarEvent } from "../src/features/daily-talk/talk-bar.tsx";
+import {
+  TalkFoot,
+  type TalkFootProps,
+  type TurnFootEvent,
+} from "../src/features/daily-talk/talk-foot.tsx";
+import { TalkGround, TalkScreen } from "../src/features/daily-talk/talk-screen.tsx";
+import { boxOf } from "./screen-checks.ts";
+import { holdAnimations } from "./stepped-motion.ts";
+import {
+  allowMotion,
+  mountTalk,
+  talkLine,
+  talkWorld,
+  useTalkPage,
+  views,
+} from "./talk-harness.tsx";
+import { ignore } from "./talk-pages.tsx";
+
+useTalkPage();
+
+const desk = { street: "ploy/desk" } as const;
+const stall = { street: "stall/stall" } as const;
+const cup = { zoom: 2, x: 0.86, y: 0.5, height: 300 };
+
+async function openPlace(first: PlaceProps) {
+  await page.viewport(390, 844);
+  const place = (props: PlaceProps) => (
+    <TalkScreen>
+      <Place {...props} />
+    </TalkScreen>
+  );
+  const show = mountTalk(talkWorld(), () => place(first));
+  return (next: PlaceProps) => show(() => place(next));
+}
+
+test("a place stands from edge to edge, and no view shows what is outside the picture", async () => {
+  await openPlace({ picture: desk, view: cup });
+  const [frame, picture] = [boxOf(part("place")), boxOf(part("place-camera"))];
+  expect([frame.left, frame.right, Math.round(frame.height)]).toEqual([0, 390, 300]);
+  expect(picture.width).toBeCloseTo(780);
+  for (const [inside, outside] of [
+    [picture.left, frame.left],
+    [picture.top, frame.top],
+    [-picture.right, -frame.right],
+    [-picture.bottom, -frame.bottom],
+  ] as const) {
+    expect(inside).toBeLessThanOrEqual(outside + 0.01);
+  }
+});
+
+test("another view of the same picture moves the camera there, and the picture stays the same one", async () => {
+  await allowMotion();
+  const show = await openPlace({ picture: desk, view: views.deskWide });
+  const camera = part("place-camera");
+  expect(boxOf(camera).width).toBeLessThan(700);
+  await holdAnimations();
+
+  show({ picture: desk, view: cup });
+  expect(part("place-camera")).toBe(camera);
+  const moves = camera.getAnimations();
+  expect(moves.map(({ effect }) => effect?.getTiming().duration)).toContain(420);
+  expect(boxOf(camera).width).toBeLessThan(700);
+  for (const move of document.getAnimations()) move.finish();
+  expect(boxOf(camera).width).toBeCloseTo(780);
+});
+
+test("another picture comes from the right, and the one before leaves to the left and is gone", async () => {
+  await allowMotion();
+  const show = await openPlace({ picture: desk, view: views.desk });
+  await holdAnimations();
+
+  show({ picture: stall, view: views.stall });
+  const [before, after] = shots();
+  expect(shots()).toHaveLength(2);
+  if (before === undefined || after === undefined) throw new Error("no walk");
+  expect([boxOf(before).left, boxOf(after).left]).toEqual([0, 390]);
+  for (const walk of [before, after]) {
+    for (const animation of walk.getAnimations()) animation.finish();
+  }
+
+  await expect.poll(shots, { interval: 4 }).toEqual([after]);
+  expect(boxOf(after).left).toBe(0);
+});
+
+test("with less motion another view and another picture are there at once", async () => {
+  const show = await openPlace({ picture: desk, view: views.deskWide });
+  show({ picture: desk, view: cup });
+  expect(boxOf(part("place-camera")).width).toBeCloseTo(780);
+  show({ picture: stall, view: views.stall });
+  expect(shots()).toHaveLength(1);
+  expect(boxOf(part("place-camera")).left).toBeLessThanOrEqual(0);
+});
+
+test("the gecko on the wall keeps its place when its mood changes", async () => {
+  const show = await openPlace({ picture: { gecko: "asks" }, view: views.wall });
+  const wall = part("place-camera");
+  show({ picture: { gecko: "sure" }, view: views.wall });
+  expect(part("place-camera")).toBe(wall);
+  expect(shots()).toHaveLength(1);
+});
+
+test("a picture tells a screen reader something only where the story needs it", async () => {
+  const show = await openPlace({ picture: stall, view: views.stall });
+  await expect.element(page.getByRole("img")).not.toBeInTheDocument();
+  show({ picture: stall, view: views.stall, tells: "A wok on the fire" });
+  await expect.element(page.getByRole("img", { name: "A wok on the fire" })).toBeVisible();
+});
+
+test("the bar leaves the talk, opens the sheet and tells how far it is", async () => {
+  await page.viewport(390, 844);
+  const events: TalkBarEvent[] = [];
+  const bar = (isSoundOff: boolean) => (
+    <TalkBar
+      progress={{ step: 3, of: 12 }}
+      isSoundOff={isSoundOff}
+      onEvent={(event) => events.push(event)}
+    />
+  );
+  const show = mountTalk(talkWorld(), () => bar(false));
+
+  await page.getByRole("button", { name: "Leave the talk" }).click();
+  await page.getByRole("button", { name: "Sound", exact: true }).click();
+  expect(events).toEqual([{ type: "leave" }, { type: "sound" }]);
+  await expect
+    .element(page.getByRole("progressbar", { name: "How far the talk is" }))
+    .toHaveAttribute("aria-valuetext", "Step 3 of 12");
+
+  show(() => bar(true));
+  await expect.element(page.getByRole("button", { name: "Sound off" })).toBeVisible();
+});
+
+const turn = {
+  form: "turn",
+  line: talkLine("like-it-a-lot").spoken,
+  speaking: "aloud",
+  wasTooShort: false,
+  onEvent: ignore,
+} as const;
+
+test("two screens of the same form have every button in the same place", async () => {
+  await page.viewport(390, 844);
+  const foot = (props: TalkFootProps, words: number) => (
+    <TalkScreen>
+      <Place picture={desk} view={views.desk} />
+      <TalkGround>
+        {Array.from({ length: words }, (_, at) => (
+          <p key={at}>What she says.</p>
+        ))}
+      </TalkGround>
+      <TalkFoot {...props} />
+    </TalkScreen>
+  );
+  const show = mountTalk(talkWorld(), () => foot({ ...turn, help: "help" }, 1));
+  const buttons = () => page.getByRole("button").elements().map(placeOf);
+
+  const first = buttons();
+  expect(first).toHaveLength(3);
+  show(() => foot({ ...turn, help: "slower" }, 30));
+  expect(buttons()).toEqual(first);
+  show(() => foot({ ...turn, help: "help", speaking: "quietly" }, 3));
+  expect(buttons().slice(0, 2)).toEqual(first.slice(0, 2));
+  show(() => foot({ ...turn, speaking: "never" }, 3));
+  expect(buttons()).toEqual(first.slice(1, 2));
+});
+
+test("who can't or never wants to speak gets Done instead, and the way back only for now", async () => {
+  await page.viewport(390, 844);
+  const events: unknown[] = [];
+  const onEvent = (event: TurnFootEvent) => events.push(event);
+  const foot = (speaking: "aloud" | "quietly" | "never") => (
+    <TalkFoot {...turn} speaking={speaking} onEvent={onEvent} />
+  );
+  const show = mountTalk(talkWorld(), () => foot("aloud"));
+  await page.getByRole("button", { name: "I can't talk here" }).click();
+  show(() => foot("quietly"));
+  await page.getByRole("button", { name: "Done" }).click();
+  await page.getByRole("button", { name: "I can talk now" }).click();
+  show(() => foot("never"));
+  await page.getByRole("button", { name: "Done" }).click();
+
+  expect(page.getByRole("button").elements()).toHaveLength(1);
+  expect(events).toEqual([
+    { type: "canTalk", canTalk: false },
+    { type: "done" },
+    { type: "canTalk", canTalk: true },
+    { type: "done" },
+  ]);
+});
+
+test("one wide button goes on, and two answers stand side by side and are equal", async () => {
+  await page.viewport(390, 844);
+  const events: unknown[] = [];
+  const onEvent = (event: unknown) => events.push(event);
+  const show = mountTalk(talkWorld(), () => (
+    <TalkFoot form="step" go="Tell her after all" other="Shrimp is fine" onEvent={onEvent} />
+  ));
+  await page.getByRole("button", { name: "Tell her after all" }).click();
+  await page.getByRole("button", { name: "Shrimp is fine" }).click();
+
+  show(() => (
+    <TalkFoot form="choice" answers={["Look outside", "Go on working"]} onEvent={onEvent} />
+  ));
+  const [left, right] = page.getByRole("button").elements();
+  if (left === undefined || right === undefined) throw new Error("no two answers");
+  expect(boxOf(left).top).toBe(boxOf(right).top);
+  expect(boxOf(left).width).toBeCloseTo(boxOf(right).width);
+  expect(getComputedStyle(left).backgroundColor).toBe(getComputedStyle(right).backgroundColor);
+  await page.getByRole("button", { name: "Go on working" }).click();
+
+  expect(events).toEqual([{ type: "go" }, { type: "other" }, { type: "chose", which: 1 }]);
+});
+
+function part(slot: string): Element {
+  const element = document.querySelector(`[data-slot="${slot}"]`);
+  if (element === null) throw new Error(`no ${slot}`);
+  return element;
+}
+
+function shots(): readonly Element[] {
+  return [...document.querySelectorAll(".talk-shot")];
+}
+
+function placeOf(button: Element): string {
+  const { left, top, width } = boxOf(button);
+  return [left + width / 2, top].map(Math.round).join(" ");
+}

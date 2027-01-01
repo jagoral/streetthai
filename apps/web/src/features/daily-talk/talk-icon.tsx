@@ -38,9 +38,7 @@ const speaker = "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z";
 const icons = {
   help: {
     strokeWidth: 2.3,
-    drawing: (
-      <path d="M8.8 9.2a3.3 3.3 0 1 1 4.9 2.9c-1.1.6-1.7 1.3-1.7 2.5M12 18.2h.01" />
-    ),
+    drawing: <path d="M8.8 9.2a3.3 3.3 0 1 1 4.9 2.9c-1.1.6-1.7 1.3-1.7 2.5M12 18.2h.01" />,
   },
   slower: {
     drawing: (

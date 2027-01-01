@@ -71,15 +71,7 @@ export function TalkFoot(props: TalkFootProps) {
   }
 }
 
-function Turn({
-  line,
-  speaking,
-  help,
-  wasTooShort,
-  hasHint = false,
-  clock,
-  onEvent,
-}: TurnFoot) {
+function Turn({ line, speaking, help, wasTooShort, hasHint = false, clock, onEvent }: TurnFoot) {
   const [isSpeaking, setIsSpeaking] = useState(false);
 
   function hear(event: SayEvent) {

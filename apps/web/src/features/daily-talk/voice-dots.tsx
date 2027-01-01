@@ -149,7 +149,10 @@ function Dots({ filled }: DotsProps) {
           key={dot}
           data-slot="voice-dot"
           data-filled={dot < filled}
-          className={cn("size-2.5 shrink-0 rounded-full", dot < filled ? "bg-foreground" : "bg-input")}
+          className={cn(
+            "size-2.5 shrink-0 rounded-full",
+            dot < filled ? "bg-foreground" : "bg-input",
+          )}
         />
       ))}
     </div>
@@ -165,13 +168,13 @@ interface MissedWordProps {
 /** The word that was missed, where it stands in the line, with the dots of the other words before and after it. */
 function MissedWord({ line, place, filled }: MissedWordProps) {
   const words = useMemo(() => lineWords(line), [line]);
-  const word = useMemo(() => lineOfWords(line, words.slice(place, place + 1)), [line, place, words]);
+  const word = useMemo(
+    () => lineOfWords(line, words.slice(place, place + 1)),
+    [line, place, words],
+  );
   const before = Math.round((place / words.length) * dotCount);
   const dots = (from: number, to: number) => (
-    <span
-      aria-hidden="true"
-      className="mt-22 flex min-w-0 items-center gap-2.25 overflow-hidden"
-    >
+    <span aria-hidden="true" className="mt-22 flex min-w-0 items-center gap-2.25 overflow-hidden">
       {Array.from({ length: to - from }, (_, dot) => (
         <span
           key={dot}

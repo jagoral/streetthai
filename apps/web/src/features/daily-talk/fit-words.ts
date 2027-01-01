@@ -55,7 +55,9 @@ export function fitWords(options: FitWordsOptions): FittedWords {
     return rows.length <= 2 && isWithin(rows, word);
   });
   if (double !== undefined) return at(double, rowsAt(options, double));
-  const any = sizesDown(Math.min(inRows, least), smallest).find((word) => isWithin(rowsAt(options, word), word));
+  const any = sizesDown(Math.min(inRows, least), smallest).find((word) =>
+    isWithin(rowsAt(options, word), word),
+  );
   return at(any ?? smallest, rowsAt(options, any ?? smallest));
 }
 

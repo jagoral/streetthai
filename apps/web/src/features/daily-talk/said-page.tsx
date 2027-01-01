@@ -14,6 +14,7 @@ export type SaidPageEvent =
   | ({ readonly type: "heard" } & LineEnd)
   /** The Learner tapped a word that they missed, and has heard it. `word` is its place in the line. */
   | { readonly type: "missed"; readonly word: number }
+  /** Show the next screen, and what still sounds here ends with this one. */
   | { readonly type: "go" };
 
 export interface SaidPageProps {
@@ -80,15 +81,7 @@ function OpenPage({ line, meaning, voice, rows, onEvent }: SaidPageProps) {
         />
         {said.hasFailed && <NoSound />}
       </TalkGround>
-      <TalkFoot
-        form="step"
-        go="Go on"
-        onEvent={() => {
-          said.stop();
-          parts.stop();
-          onEvent({ type: "go" });
-        }}
-      />
+      <TalkFoot form="step" go="Go on" onEvent={() => onEvent({ type: "go" })} />
     </>
   );
 }

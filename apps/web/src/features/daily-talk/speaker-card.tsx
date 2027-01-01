@@ -133,7 +133,10 @@ function OpenCard({
           ref={english}
           tabIndex={-1}
           data-slot="speaker-english"
-          className={cn("talk-heard px-0.5 pt-2 text-balance outline-none", hasAsked && "animate-meaning-in")}
+          className={cn(
+            "talk-heard px-0.5 pt-2 text-balance outline-none",
+            hasAsked && "animate-meaning-in",
+          )}
         >
           {meaning}
         </p>

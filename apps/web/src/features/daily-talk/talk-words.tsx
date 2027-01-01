@@ -120,9 +120,7 @@ export function TalkWords({
                 data-slot="talk-word"
                 data-sounds={sounding === word.from ? "" : undefined}
                 className="shrink-0"
-                style={
-                  inRow < row.length - 1 ? { minWidth: fitted.advances[index] } : undefined
-                }
+                style={inRow < row.length - 1 ? { minWidth: fitted.advances[index] } : undefined}
               >
                 <WordFace
                   word={word}
@@ -130,7 +128,13 @@ export function TalkWords({
                   isThere={word.from < arrived}
                   {...(onWord && { onPress: () => onWord(word, index) })}
                 >
-                  <WordStrokes word={word} arrived={arrived} isComing={isComing} ride={ride} size={size} />
+                  <WordStrokes
+                    word={word}
+                    arrived={arrived}
+                    isComing={isComing}
+                    ride={ride}
+                    size={size}
+                  />
                 </WordFace>
               </li>
             );
