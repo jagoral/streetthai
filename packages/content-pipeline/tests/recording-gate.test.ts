@@ -10,7 +10,6 @@ import {
   ApprovedLibrary,
   DoubleTextError,
   estimateTopic,
-  keptForSecondTakes,
   libraryFiles,
   LibraryFileError,
   readLibrary,
@@ -389,9 +388,9 @@ describe("recording reads only what the owner merged", () => {
   });
 
   describe("a Topic that is recorded in order", () => {
-    const first = lineFor("first", "ครับ ครับ ครับ");
-    const second = lineFor("second", "ครับ ครับ ครับ ครับ");
-    const third = lineFor("third", "ครับ ครับ");
+    const first = maleLineFor("first", "ครับ ครับ ครับ");
+    const second = maleLineFor("second", "ครับ ครับ ครับ ครับ");
+    const third = maleLineFor("third", "ครับ ครับ");
     const costs = [first, second, third].map(({ lines }) => `[slowly] ${lines.male.thai}`.length);
     const costOf = (count: number) => costs.slice(0, count).reduce((sum, cost) => sum + cost, 0);
     const talk = parseStudioPack(textPack({ ...noCards, words: [first, second, third] }));
@@ -411,7 +410,7 @@ describe("recording reads only what the owner merged", () => {
       ["none after the first that does not fit", costOf(2) - 1, ["first"], ["second", "third"]],
       ["none when the first does not fit", costOf(1) - 1, [], ["first", "second", "third"]],
     ])("records %s", async (_what, free, recorded, later) => {
-      const root = await nearTheLimit(library, keptForSecondTakes + free);
+      const root = await nearTheLimit(library, 100 + free);
       const recorder = fakeRecorder();
       const made = await recordTopic(root, runOf("draft"), recorder.create);
       expect(recorder.spoken).toEqual(recorded.map((id) => thaiOf(id)));
@@ -433,9 +432,9 @@ describe("recording reads only what the owner merged", () => {
     });
 
     test("is estimated from this checkout, and nothing is sent or counted", async () => {
-      const root = await nearTheLimit(start, keptForSecondTakes + costOf(2));
+      const root = await nearTheLimit(start, 100 + costOf(2));
       await writeLibrary(root, library);
-      const earlier = { characters: 1, credits: creditLimit - keptForSecondTakes - costOf(2) };
+      const earlier = { characters: 1, credits: creditLimit - 100 - costOf(2) };
       await writeFile(
         join(root, libraryFiles.spending),
         JSON.stringify({ "another run": earlier }),
@@ -501,8 +500,7 @@ describe("recording reads only what the owner merged", () => {
   }
 });
 
-/** A line that only a man says. */
-function lineFor(id: string, thai: string) {
+function maleLineFor(id: string, thai: string) {
   const syllables = thai.split(" ").map(() => ({ soundSpelling: "kráp", tone: "high" }));
   const male = { thai, particle: "kráp", syllables };
   return { id, status: "generated", meaning: id, lines: { male } } as const;

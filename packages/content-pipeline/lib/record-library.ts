@@ -85,8 +85,8 @@ export async function recordTopic(
 }
 
 /**
- * What a run would record and cost, from the library and the count of credits as this checkout has them. It
- * sends nothing and needs no key.
+ * What a run would record and cost, from the library of this checkout and the credits that all checkouts of this
+ * computer have spent. It sends nothing and needs no key.
  */
 export async function estimateTopic(
   root: string,
@@ -100,13 +100,12 @@ export async function estimateTopic(
   return { ...plan, held, credits: { estimated: plan.estimated, spent: creditsOf(spent) } };
 }
 
-/** Whoever names items or clips wants exactly those, so nothing of them is left for later. */
 async function planOf(
   library: ApprovedLibrary,
   { topicId, earlierReports, only, retakes = [] }: Omit<RecordingRun, "startedAt">,
   spent: Spending,
 ): Promise<RecordingPlan> {
-  const isNamed = only !== undefined || retakes.length > 0;
+  const wantsExactlyThese = only !== undefined || retakes.length > 0;
   return planRecording({
     pack: onlyItems(await packToRecord(library, topicId, retakes), only),
     spent,
@@ -114,7 +113,7 @@ async function planOf(
       ...report,
       takes: withoutClips(report.takes, retakes),
     })),
-    inOrder: library.topic(topicId).recordsInOrder === true && !isNamed,
+    stopsWhenCreditsRunOut: library.topic(topicId).recordsInOrder === true && !wantsExactlyThese,
   });
 }
 

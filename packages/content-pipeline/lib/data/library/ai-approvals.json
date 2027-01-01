@@ -9243,6 +9243,31 @@
     ],
     "date": "2026-12-25"
   },
+  "each-fifteen-baht": {
+    "textHash": "0c9b4b300ed832518ac778a89fe5d5a408cab3b055f22327376df2d262a1ee69",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "Brevity: market sellers very often leave out the word for baht when they answer a price question, and the shorter line with the polite particle is just as respectful. The full line is also common and is clearer for a foreign customer, so this is a small point and not an error."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 1,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2027-01-02"
+  },
   "eat-here": {
     "textHash": "8a27e6bdfb73cd333560b7d54da82c069cd6f571f1c655ac2f5c988ce51bad83",
     "verdict": "approve",

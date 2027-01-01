@@ -19,7 +19,7 @@ export interface RecordingRequest {
   readonly maxAttempts: number;
   /** Reports of earlier runs that are not published yet; their good clips are used again. */
   readonly earlierReports?: readonly EarlierReport[];
-  /** Records only these items, for a sample to listen to. Such a draft cannot be published. */
+  /** Records only these items, such as a sample to listen to or as many as fit into the credits. */
   readonly only?: readonly string[];
   /** Records exactly these published clips again, by clip name, and nothing else. */
   readonly retakes?: readonly string[];

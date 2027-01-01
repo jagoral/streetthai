@@ -1,6 +1,6 @@
 import type { StudioPack, Voice } from "@streetthai/content";
 import {
-  clipsToSpeak,
+  isUnspokenAfter,
   creditLimit,
   creditsOf,
   estimatedCredits,
@@ -21,11 +21,9 @@ export interface PlannedItem {
   readonly credits: number;
 }
 
-/** What one run records, before it costs anything. */
 export interface RecordingPlan {
   /** Every item of the run, those included that have all their clips. */
   readonly ids: readonly string[];
-  /** The items that are spoken, in their order. */
   readonly spoken: readonly PlannedItem[];
   /** The items that no longer fit, in their order. Another run records them once there are credits. */
   readonly later: readonly PlannedItem[];
@@ -33,21 +31,13 @@ export interface RecordingPlan {
   readonly estimated: number;
 }
 
-interface PlanRequest {
-  readonly pack: StudioPack;
-  readonly spent: Spending;
-  readonly earlierReports: readonly EarlierReport[];
-  /** Whether to stop at the first item that no longer fits, instead of planning all of them. */
-  readonly inOrder: boolean;
-}
-
 export async function planRecording({
   pack,
   spent,
   earlierReports,
-  inOrder,
+  stopsWhenCreditsRunOut,
 }: PlanRequest): Promise<RecordingPlan> {
-  const isMissing = clipsToSpeak(earlierReports);
+  const isMissing = isUnspokenAfter(earlierReports);
   const missing = cardsOf(pack).flatMap(([id, card]): PlannedItem[] => {
     const lines = cardLines(card).filter(isMissing);
     if (lines.length === 0) return [];
@@ -62,7 +52,7 @@ export async function planRecording({
   let left = creditLimit - creditsOf(spent) - keptForSecondTakes;
   const end = missing.findIndex(({ credits }) => {
     left -= credits;
-    return inOrder && left < 0;
+    return stopsWhenCreditsRunOut && left < 0;
   });
   const spoken = end === -1 ? missing : missing.slice(0, end);
   const later = missing.slice(spoken.length);
@@ -74,7 +64,6 @@ export async function planRecording({
   return { ids, spoken, later, estimated };
 }
 
-/** A pack with only some of its items, or the whole pack when nobody names any. */
 export function onlyItems(pack: StudioPack, only: readonly string[] | undefined): StudioPack {
   if (only === undefined) return pack;
   return {
@@ -84,4 +73,11 @@ export function onlyItems(pack: StudioPack, only: readonly string[] | undefined)
     dishes: pack.dishes.filter(({ slug }) => only.includes(slug)),
     words: pack.words.filter(({ id }) => only.includes(id)),
   };
+}
+
+interface PlanRequest {
+  readonly pack: StudioPack;
+  readonly spent: Spending;
+  readonly earlierReports: readonly EarlierReport[];
+  readonly stopsWhenCreditsRunOut: boolean;
 }

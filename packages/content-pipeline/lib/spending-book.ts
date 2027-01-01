@@ -58,7 +58,6 @@ export async function openSpendingBook(
   }
 }
 
-/** What every run cost, as `openSpendingBook` counts it, for somebody who only looks. */
 export async function readSpending(
   root: string,
   sources: readonly LibrarySource[],

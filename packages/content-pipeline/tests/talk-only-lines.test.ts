@@ -14,7 +14,7 @@ import {
   type Library,
   type ManifestItem,
 } from "../index.ts";
-import { talkLines } from "../library-map.ts";
+import { talkOnlyLines } from "../library-map.ts";
 import { committed } from "./committed-library.ts";
 import { generatedPack, generatedWord, learnerLine } from "./builders.ts";
 import { aiApproved, libraryOf, reviewed, topicBase } from "./library-builders.ts";
@@ -25,12 +25,18 @@ test("the lines stand in the order of the list to record, with the English that 
   const before = Object.entries(linesToRecord).filter(
     ([id]) => !id.startsWith("core-") && !withoutText(id),
   );
-  expect(talkLines.map(({ id, meaning }) => [id, meaning])).toEqual(before);
+  expect(talkOnlyLines.map(({ id, meaning }) => [id, meaning])).toEqual(before);
+});
+
+test("no other word of the library has one voice only, because the app would leave it out of its list", () => {
+  const others = committed.manifest.topics.filter(({ id }) => id !== "talk-only-lines");
+  const oneVoice = others.flatMap(({ items }) => items.filter((item) => "voice" in item));
+  expect(oneVoice).toEqual([]);
 });
 
 test("a person of the talks says every line in one voice, and the Learner in both", () => {
   const items = manifestOfMap(committed.manifest).topics.find(
-    ({ id }) => id === "talk-lines",
+    ({ id }) => id === "talk-only-lines",
   )?.items;
   const voiceOf = (id: string) => {
     const item = items?.find((one) => one.id === id);
@@ -91,7 +97,7 @@ test("a line of one voice is approved, costs one clip, is recorded once and publ
     pack: text,
     spent: halfACredit,
     earlierReports: [],
-    inOrder: true,
+    stopsWhenCreditsRunOut: true,
   });
   const credits = Math.ceil("[slowly] จอดตลาดค่ะ".length / 2);
   expect(plan.spoken).toEqual([{ id: "sounds-good", voices: ["female"], credits }]);

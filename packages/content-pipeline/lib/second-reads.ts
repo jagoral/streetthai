@@ -23,7 +23,6 @@ export interface LineToRead {
   readonly code: string;
   readonly thai: string;
   readonly situation: string;
-  /** Who says it, such as "The learner". */
   readonly speaker: string;
   readonly intent: string;
   readonly meaning: string;

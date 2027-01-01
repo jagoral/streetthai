@@ -163,7 +163,7 @@ const phraseSchema = z
     message: "A reaction has a Cue or replies, not both.",
   });
 
-/** A single word, a Build-up step of a few words, or a line of a talk. */
+/** A single word, or a Build-up step of a few words. */
 const wordSchema = z.strictObject({
   kind: z.literal("word"),
   ...spoken,

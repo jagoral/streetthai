@@ -6,7 +6,7 @@ import {
   onsetLetters,
   repeatMark,
   silentLetters,
-  silentInside,
+  silentLetterBeforeFinal,
   toneMark,
   vowelPatterns,
 } from "./data/thai-spelling.ts";
@@ -138,7 +138,7 @@ function patternFor(spelling: string): RegExp {
         pattern
           .replace("O", `(?:${onsetsOf(onset).join("|")})`)
           .replace("T", toneMark)
-          .replace("F", `${silentInside}(?:${closing.join("|")})`),
+          .replace("F", `${silentLetterBeforeFinal}(?:${closing.join("|")})`),
       );
   });
   ways.push(...(irregularSyllables[letters] ?? []));

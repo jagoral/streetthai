@@ -136,8 +136,8 @@ export const phraseCardSchema = z
   );
 
 /**
- * One spoken item that is not a Phrase Card: a single word, a Build-up step of a few words, or a line of a
- * talk. What a person of a talk says has one voice, theirs.
+ * One spoken item that is not a Phrase Card: a single word, a Build-up step of a few words, or a line that only a
+ * talk needs, which may have one voice.
  */
 export const wordCardSchema = z.strictObject({
   id: filled,
@@ -363,10 +363,8 @@ export type VendorLine = z.infer<typeof vendorLineSchema>;
 
 export type WordLine = z.infer<typeof wordLineSchema>;
 
-/** A word as its pack holds it, in both voices or in one. */
 export type PackWord = z.infer<typeof wordCardSchema>;
 
-/** A word that both voices say. Wherever a Learner has chosen a voice, only these may stand. */
 export interface WordCard extends PackWord {
   lines: Record<Voice, WordLine>;
 }

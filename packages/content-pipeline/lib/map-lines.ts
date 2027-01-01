@@ -107,7 +107,6 @@ async function mapVoices<Line extends VoicedLine>(
   return { male, female };
 }
 
-/** Changes the lines of an item that not every voice has to say. */
 async function mapOwnVoices<Line extends VoicedLine>(
   name: string,
   { male, female }: Readonly<Partial<Record<Voice, Line>>>,

@@ -1,4 +1,4 @@
-import type { MapTalkLine } from "./types.ts";
+import type { TalkOnlyLine } from "./types.ts";
 
 const aboutYourDay =
   "It is evening. Somebody you know on your street asks where you have been today. You are at home again.";
@@ -7,7 +7,7 @@ const aboutYourDay =
  * The lines of the talks that no Topic, Word Set or Core Word has, in the order of their worth, which is the
  * order they are recorded in.
  */
-export const talkLines: readonly MapTalkLine[] = [
+export const talkOnlyLines: readonly TalkOnlyLine[] = [
   {
     id: "ive-eaten",
     meaning: "I've eaten.",
@@ -15,7 +15,7 @@ export const talkLines: readonly MapTalkLine[] = [
     situation:
       "A neighbour or a colleague asks whether you have eaten yet, which is a friendly hello. You have.",
     intent: "Answer that you have eaten, in the two words that everybody says.",
-    readersLiked: "gin lɛ́ɛo *",
+    likedSoundSpelling: "gin lɛ́ɛo *",
   },
   {
     id: "where-were-you-today",
@@ -25,7 +25,7 @@ export const talkLines: readonly MapTalkLine[] = [
     situation:
       "It is evening, and the learner comes home. The speaker knows the learner well and asks about the day.",
     intent: "Ask in a friendly way where the learner has been today.",
-    readersLiked: "wan-níi bpai nǎi maa *",
+    likedSoundSpelling: "wan-níi bpai nǎi maa *",
   },
   {
     id: "went-to-work",
@@ -34,7 +34,7 @@ export const talkLines: readonly MapTalkLine[] = [
     situation: aboutYourDay,
     intent:
       "Say that you went to work today and are back. It must not sound as if you go there now.",
-    readersLiked: "bpai tam-ngaan maa *",
+    likedSoundSpelling: "bpai tam-ngaan maa *",
   },
   {
     id: "no-no",
@@ -43,7 +43,7 @@ export const talkLines: readonly MapTalkLine[] = [
     situation:
       "An older neighbour believes something wrong about you and asks you about it. You are about to say how it really is.",
     intent: "Say a soft no that sets it right and corrects nobody in a hard way.",
-    readersLiked: "bplàao *",
+    likedSoundSpelling: "bplàao *",
   },
   {
     id: "and-you-ploy",
@@ -53,7 +53,7 @@ export const talkLines: readonly MapTalkLine[] = [
       "Ploy, a friend at work, has just asked you what you had for dinner. You have told her and ask her back.",
     intent:
       "Ask Ploy the same back, with her name in place of a word for you. Ploy is a usual nickname, written like the word for a gem.",
-    readersLiked: "lɛ́ɛo plɔɔi lâ *",
+    likedSoundSpelling: "lɛ́ɛo plɔɔi lâ *",
   },
   {
     id: "so-what-did-they-say",
@@ -63,7 +63,7 @@ export const talkLines: readonly MapTalkLine[] = [
     situation:
       "The learner has just asked a colleague whether they have eaten, and comes back to Ploy, who is curious.",
     intent: "Ask what that person answered. It sounds like a chat between friends.",
-    readersLiked: "lɛ́ɛo káo wâa ngai *",
+    likedSoundSpelling: "lɛ́ɛo káo wâa ngai *",
   },
   {
     id: "they-said-eaten",
@@ -72,7 +72,7 @@ export const talkLines: readonly MapTalkLine[] = [
     situation:
       "You asked a colleague whether they had eaten. Now Ploy wants to know what they answered.",
     intent: "Tell Ploy that this person said that they had eaten already.",
-    readersLiked: "káo bɔ̀ɔk wâa gin lɛ́ɛo *",
+    likedSoundSpelling: "káo bɔ̀ɔk wâa gin lɛ́ɛo *",
   },
   {
     id: "hasnt-your-colleague-eaten",
@@ -83,7 +83,7 @@ export const talkLines: readonly MapTalkLine[] = [
       "The landlady has heard some news about the learner's colleague, and it is wrong. She asks the learner about it on the stairs.",
     intent:
       "Ask whether it is true what she hears, that the friend from the learner's work has not eaten yet.",
-    readersLiked: "dâi-yin wâa pʉ̂an tîi tam-ngaan yang mâi dâai gin kâao rə̌ə *",
+    likedSoundSpelling: "dâi-yin wâa pʉ̂an tîi tam-ngaan yang mâi dâai gin kâao rə̌ə *",
   },
   {
     id: "dont-you-like-mango",
@@ -93,7 +93,7 @@ export const talkLines: readonly MapTalkLine[] = [
     situation:
       "Somebody has told the landlady that the learner does not like mango, and it is wrong. She is surprised and asks the learner.",
     intent: "Ask whether the news is true that the learner does not like mango.",
-    readersLiked: "dâai kàao wâa mâi chɔ̂ɔp má-mûang rə̌ə *",
+    likedSoundSpelling: "dâai kàao wâa mâi chɔ̂ɔp má-mûang rə̌ə *",
   },
   {
     id: "sounds-good",
@@ -104,7 +104,7 @@ export const talkLines: readonly MapTalkLine[] = [
       "The learner has just told Ploy what they had for dinner. She has not seen the food.",
     intent:
       "Say that this dinner sounds really tasty, as people do when somebody tells them about food. She does not ask for any of it.",
-    readersLiked: "nâa-gin jang ləəi *",
+    likedSoundSpelling: "nâa-gin jang ləəi *",
   },
   {
     id: "i-hear-you-had-noodles",
@@ -114,7 +114,7 @@ export const talkLines: readonly MapTalkLine[] = [
     situation:
       "The learner often eats at Aunt Noi's stall. Somebody has told her that the learner ate noodles somewhere else, and she asks about it with a smile.",
     intent: "Ask whether the news is true that the learner went and had noodles.",
-    readersLiked: "dâai kàao wâa bpai gin gǔai-dtǐao maa rə̌ə *",
+    likedSoundSpelling: "dâai kàao wâa bpai gin gǔai-dtǐao maa rə̌ə *",
   },
   {
     id: "want-it-spicy",
@@ -123,7 +123,7 @@ export const talkLines: readonly MapTalkLine[] = [
     saidBy: ["cook"],
     situation: "The learner has just ordered a dish at her stall, and she begins to cook it.",
     intent: "Ask whether the learner wants it spicy.",
-    readersLiked: "ao pèt mái *",
+    likedSoundSpelling: "ao pèt mái *",
   },
   {
     id: "not-spicy-ready",
@@ -134,7 +134,7 @@ export const talkLines: readonly MapTalkLine[] = [
       "Several people wait for their food at a busy stall. The plate without chili is ready, and the cook calls it out so that the right person comes.",
     intent: "Call out that the plate that is not spicy is ready to take.",
     hint: "Two parts with a short pause between them: which one, and that it is ready.",
-    readersLiked: "mâi pèt _ dâai lɛ́ɛo *",
+    likedSoundSpelling: "mâi pèt _ dâai lɛ́ɛo *",
   },
   {
     id: "shes-nine",
@@ -145,7 +145,7 @@ export const talkLines: readonly MapTalkLine[] = [
       "Golf has lost his first boxing practice against a child, and a friend has asked how old she is. They laugh about it.",
     intent: "Say that she is only nine years old, with the word for the years of a child.",
     leavesOutPoliteWord: true,
-    readersLiked: "gâao kùap eeng",
+    likedSoundSpelling: "gâao kùap eeng",
   },
   {
     id: "wasnt-it-good",
@@ -155,7 +155,7 @@ export const talkLines: readonly MapTalkLine[] = [
     situation:
       "Somebody has told Aunt Noi that the learner did not like her soup. She is a little worried and asks the learner.",
     intent: "Ask whether the food was not good.",
-    readersLiked: "mâi à-rɔ̀i rə̌ə *",
+    likedSoundSpelling: "mâi à-rɔ̀i rə̌ə *",
   },
   {
     id: "again-already",
@@ -165,7 +165,7 @@ export const talkLines: readonly MapTalkLine[] = [
     situation:
       "The learner tells Ploy that they had fried rice for dinner, for the third evening. She laughs.",
     intent: "Ask with a laugh whether it was that again already.",
-    readersLiked: "ìik lɛ́ɛo rə̌ə *",
+    likedSoundSpelling: "ìik lɛ́ɛo rə̌ə *",
   },
   {
     id: "im-married",
@@ -173,7 +173,7 @@ export const talkLines: readonly MapTalkLine[] = [
     sentence: "statement",
     situation: "Your landlady asks in a friendly way whether you are married. You are.",
     intent: "Answer that you are married, as short as people say it after that question.",
-    readersLiked: "dtɛ̀ng lɛ́ɛo *",
+    likedSoundSpelling: "dtɛ̀ng lɛ́ɛo *",
   },
   {
     id: "are-you-married",
@@ -183,7 +183,7 @@ export const talkLines: readonly MapTalkLine[] = [
     situation:
       "The learner has lived in her building for ten days. They talk on the stairs, and she is curious in a friendly way.",
     intent: "Ask whether the learner is married yet.",
-    readersLiked: "dtɛ̀ng-ngaan rʉ̌ʉ yang *",
+    likedSoundSpelling: "dtɛ̀ng-ngaan rʉ̌ʉ yang *",
   },
   {
     id: "went-to-7-eleven",
@@ -192,7 +192,7 @@ export const talkLines: readonly MapTalkLine[] = [
     situation: aboutYourDay,
     intent:
       "Say that you went to the 7-Eleven today and are back, with the short name that everybody uses for the shop.",
-    readersLiked: "bpai see-wên maa *",
+    likedSoundSpelling: "bpai see-wên maa *",
   },
   {
     id: "they-spoke-fast",
@@ -201,7 +201,7 @@ export const talkLines: readonly MapTalkLine[] = [
     situation:
       "You asked a colleague something in Thai, and they answered too fast for you. Now Ploy wants to know what they said.",
     intent: "Tell Ploy that this person spoke fast and that you could not follow.",
-    readersLiked: "káo pûut reo _ fang mâi tan *",
+    likedSoundSpelling: "káo pûut reo _ fang mâi tan *",
   },
   {
     id: "went-to-the-mall",
@@ -209,7 +209,7 @@ export const talkLines: readonly MapTalkLine[] = [
     sentence: "statement",
     situation: aboutYourDay,
     intent: "Say that you walked around in a shopping centre today and are back.",
-    readersLiked: "bpai dəən hâang maa *",
+    likedSoundSpelling: "bpai dəən hâang maa *",
   },
   {
     id: "did-paperwork",
@@ -218,7 +218,7 @@ export const talkLines: readonly MapTalkLine[] = [
     situation: aboutYourDay,
     intent:
       "Say that you went to an office to get some papers done today, such as your visa, and are back. Name no office.",
-    readersLiked: "bpai tam èek-gà-sǎan maa *",
+    likedSoundSpelling: "bpai tam èek-gà-sǎan maa *",
   },
   {
     id: "mint-and-beam",
@@ -229,7 +229,7 @@ export const talkLines: readonly MapTalkLine[] = [
       "Ploy brings two friends from work to lunch. The learner meets them for the first time.",
     intent:
       "Introduce both friends in one short line. Mint is a woman and Beam is a man, and both are usual nicknames from English.",
-    readersLiked: "nîi mín gàp biim *",
+    likedSoundSpelling: "nîi mín gàp biim *",
   },
   {
     id: "dont-let-him-know",
@@ -240,7 +240,7 @@ export const talkLines: readonly MapTalkLine[] = [
       "Everybody on the street knows something funny about the old motorbike driver, and he does not know that they know. Aunt Noi says this to the learner in a low voice.",
     intent: "Ask the learner not to let the old driver find out. She calls him uncle.",
     leavesOutPoliteWord: true,
-    readersLiked: "yàa hâi lung rúu ná",
+    likedSoundSpelling: "yàa hâi lung rúu ná",
   },
   {
     id: "is-thailand-hot",
@@ -249,7 +249,7 @@ export const talkLines: readonly MapTalkLine[] = [
     saidBy: ["guest"],
     situation: "They sit at one table at a dinner. She makes small talk with the learner.",
     intent: "Ask whether the learner finds Thailand hot.",
-    readersLiked: "mʉang tai rɔ́ɔn mái *",
+    likedSoundSpelling: "mʉang tai rɔ́ɔn mái *",
   },
   {
     id: "my-daughter",
@@ -258,7 +258,7 @@ export const talkLines: readonly MapTalkLine[] = [
     saidBy: ["driver"],
     situation: "The learner has asked him who the woman is that he talks to on the phone.",
     intent: "Answer that it is his daughter, with nothing but that word and the polite word.",
-    readersLiked: "lûuk-sǎao *",
+    likedSoundSpelling: "lûuk-sǎao *",
   },
   {
     id: "he-isnt-in",
@@ -268,7 +268,7 @@ export const talkLines: readonly MapTalkLine[] = [
     situation:
       "Somebody knocks at Golf's door and calls his name. Golf does not want to see him and answers through the door, as if he were somebody else.",
     intent: "Say that Golf is not at home, without his name.",
-    readersLiked: "mâi yùu *",
+    likedSoundSpelling: "mâi yùu *",
   },
   {
     id: "everybody-knows",
@@ -279,7 +279,7 @@ export const talkLines: readonly MapTalkLine[] = [
       "The old motorbike driver, whom everybody calls uncle, believes that he has a secret. Mint tells him the truth, low and kindly.",
     intent: "Tell him that they all know it already.",
     hint: "She may call him uncle. The polite word can stand only at the very end of the line.",
-    readersLiked: "káo rúu gan mòt lɛ́ɛo *",
+    likedSoundSpelling: "káo rúu gan mòt lɛ́ɛo *",
   },
   {
     id: "have-you-eaten-older",
@@ -288,7 +288,7 @@ export const talkLines: readonly MapTalkLine[] = [
     situation: "It is noon. You ask a colleague who is some years older than you.",
     intent:
       "Ask whether they have eaten yet, as a friendly hello, and begin with the word for you to somebody a little older.",
-    readersLiked: "pîi gin kâao rʉ̌ʉ yang *",
+    likedSoundSpelling: "pîi gin kâao rʉ̌ʉ yang *",
   },
   {
     id: "not-yet-come-along",
@@ -298,7 +298,7 @@ export const talkLines: readonly MapTalkLine[] = [
     situation: "It is noon. The learner, who is younger, has just asked her whether she has eaten.",
     intent: "Answer not yet, and ask whether the learner would like to go and eat with her.",
     leavesOutPoliteWord: true,
-    readersLiked: "yang ləəi _ bpai gin dûai-gan mái",
+    likedSoundSpelling: "yang ləəi _ bpai gin dûai-gan mái",
   },
   {
     id: "ill-start-eating",
@@ -308,7 +308,7 @@ export const talkLines: readonly MapTalkLine[] = [
     situation:
       "Golf and the learner wanted to have dinner together. The learner writes that it gets late, and Golf is hungry.",
     intent: "Say that in this case he eats first, and ask whether that is all right.",
-    readersLiked: "ngán gin gɔ̀ɔn ná *",
+    likedSoundSpelling: "ngán gin gɔ̀ɔn ná *",
   },
   {
     id: "this-is-bank",
@@ -318,7 +318,7 @@ export const talkLines: readonly MapTalkLine[] = [
     situation: "Golf comes with a friend, and the learner meets him for the first time.",
     intent:
       "Introduce him as Bank, his friend. Bank is a usual nickname from English. Golf says my with the word that a man uses for I.",
-    readersLiked: "nîi bɛ́ng _ pʉ̂an pǒm *",
+    likedSoundSpelling: "nîi bɛ́ng _ pʉ̂an pǒm *",
   },
   {
     id: "is-golf-good",
@@ -329,7 +329,7 @@ export const talkLines: readonly MapTalkLine[] = [
       "Golf has told Bank that he is a great boxer. Bank is not sure and asks the learner when Golf does not hear it.",
     intent:
       "Ask whether Golf boxes well. Golf is a usual nickname from English, written like the sport.",
-    readersLiked: "gɔ́ɔp dtɔ̀i muai gèng mái *",
+    likedSoundSpelling: "gɔ́ɔp dtɔ̀i muai gèng mái *",
   },
   {
     id: "i-know-already",
@@ -339,7 +339,7 @@ export const talkLines: readonly MapTalkLine[] = [
     situation:
       "The learner tells Bank that Golf is no great boxer. Bank has known it for weeks and smiles.",
     intent: "Say that he knew it all along.",
-    readersLiked: "rúu yùu lɛ́ɛo *",
+    likedSoundSpelling: "rúu yùu lɛ́ɛo *",
   },
   {
     id: "one-of-us-now",
@@ -350,7 +350,7 @@ export const talkLines: readonly MapTalkLine[] = [
       "The learner has lived on the street for two months. Late in the evening the old driver talks warmly about the learner, to himself and his motorbike.",
     intent: "Say that this person belongs to our lane now, with the word for a small side street.",
     leavesOutPoliteWord: true,
-    readersLiked: "kon níi bpen kon nai sɔɔi rao lɛ́ɛo ná",
+    likedSoundSpelling: "kon níi bpen kon nai sɔɔi rao lɛ́ɛo ná",
   },
   {
     id: "called-home",
@@ -358,7 +358,7 @@ export const talkLines: readonly MapTalkLine[] = [
     sentence: "statement",
     situation: "It is evening. Somebody you know on your street asks what you did today.",
     intent: "Say that you called your family at home today and talked with them.",
-    readersLiked: "wan-níi too kui gàp tîi bâan *",
+    likedSoundSpelling: "wan-níi too kui gàp tîi bâan *",
   },
   {
     id: "friends-birthday",
@@ -366,16 +366,18 @@ export const talkLines: readonly MapTalkLine[] = [
     sentence: "statement",
     situation: aboutYourDay,
     intent: "Say that you went to the birthday party of a friend and are back.",
-    readersLiked: "bpai ngaan wan-gə̀ət pʉ̂an maa *",
+    likedSoundSpelling: "bpai ngaan wan-gə̀ət pʉ̂an maa *",
   },
   {
-    id: "went-for-a-walk",
-    meaning: "I went for a walk.",
+    id: "each-fifteen-baht",
+    meaning: "Fifteen baht each.",
     sentence: "statement",
-    situation: aboutYourDay,
+    saidBy: ["seller"],
+    situation:
+      "The learner looks at the small wrapped pineapple pies on her table and asks how much they are.",
     intent:
-      "Say that you went for a walk for fun today and are back. It must not sound as if you go now.",
-    readersLiked: "bpai dəən lên maa *",
+      "Say that one of them costs fifteen baht, so that nobody takes it for the price of all.",
+    likedSoundSpelling: "an lá sìp hâa bàat *",
   },
   {
     id: "eat-it-like-this",
@@ -385,7 +387,7 @@ export const talkLines: readonly MapTalkLine[] = [
     situation:
       "Ploy has cooked something that the learner has never had. She shows how people eat it.",
     intent: "Say that one eats it in this way, while she shows it.",
-    readersLiked: "gin bɛ̀ɛp-níi *",
+    likedSoundSpelling: "gin bɛ̀ɛp-níi *",
   },
   {
     id: "and-you-golf",
@@ -395,7 +397,16 @@ export const talkLines: readonly MapTalkLine[] = [
       "Golf, a neighbour of about your age, has just asked you what you did today. You have told him and ask him back.",
     intent:
       "Ask Golf the same back, with his name in place of a word for you. Golf is a usual nickname from English, written like the sport.",
-    readersLiked: "lɛ́ɛo gɔ́ɔp lâ *",
+    likedSoundSpelling: "lɛ́ɛo gɔ́ɔp lâ *",
+  },
+  {
+    id: "went-for-a-walk",
+    meaning: "I went for a walk.",
+    sentence: "statement",
+    situation: aboutYourDay,
+    intent:
+      "Say that you went for a walk for fun today and are back. It must not sound as if you go now.",
+    likedSoundSpelling: "bpai dəən lên maa *",
   },
   {
     id: "how-was-your-day",
@@ -404,7 +415,7 @@ export const talkLines: readonly MapTalkLine[] = [
     saidBy: ["ploy", "landlady"],
     situation: "It is evening, and the speaker meets the learner, whom she knows well.",
     intent: "Ask how the day was today.",
-    readersLiked: "wan-níi bpen ngai bâang *",
+    likedSoundSpelling: "wan-níi bpen ngai bâang *",
   },
   {
     id: "ill-open-the-room",
@@ -414,7 +425,7 @@ export const talkLines: readonly MapTalkLine[] = [
     situation:
       "A technician comes today to repair the air conditioner in the learner's room. The learner has to work and asks what to do. They both agree that she lets him in.",
     intent: "Tell the learner that she will open the room for the technician herself.",
-    readersLiked: "dǐao bpə̀ət hɔ̂ng hâi châng eeng ná *",
+    likedSoundSpelling: "dǐao bpə̀ət hɔ̂ng hâi châng eeng ná *",
   },
   {
     id: "free-this-evening",
@@ -423,7 +434,7 @@ export const talkLines: readonly MapTalkLine[] = [
     saidBy: ["ploy"],
     situation: "Ploy had no time for dinner with the learner today. Now her plans have changed.",
     intent: "Tell the learner that she is free this evening now.",
-    readersLiked: "yen níi wâang lɛ́ɛo ná *",
+    likedSoundSpelling: "yen níi wâang lɛ́ɛo ná *",
   },
   {
     id: "so-many-questions",
@@ -433,7 +444,7 @@ export const talkLines: readonly MapTalkLine[] = [
     situation: "Golf's best friend asks the learner one question after the other. Golf laughs.",
     intent: "Tell his friend with a laugh that he asks a lot.",
     leavesOutPoliteWord: true,
-    readersLiked: "tǎam yə́ jang",
+    likedSoundSpelling: "tǎam yə́ jang",
   },
   {
     id: "what-last-night",
@@ -442,7 +453,7 @@ export const talkLines: readonly MapTalkLine[] = [
     saidBy: ["ploy"],
     situation: "It is morning at work. Ploy always wants to know what the learner eats.",
     intent: "Ask what the learner ate yesterday evening.",
-    readersLiked: "mʉ̂a-waan yen gin à-rai *",
+    likedSoundSpelling: "mʉ̂a-waan yen gin à-rai *",
   },
   {
     id: "power-was-out",
@@ -450,6 +461,6 @@ export const talkLines: readonly MapTalkLine[] = [
     sentence: "statement",
     situation: "It is evening. Somebody you know on your street asks how your day was.",
     intent: "Say that the electricity was off today.",
-    readersLiked: "wan-níi fai dàp *",
+    likedSoundSpelling: "wan-níi fai dàp *",
   },
 ];

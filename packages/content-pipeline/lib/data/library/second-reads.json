@@ -15907,6 +15907,32 @@
       "date": "2026-12-25"
     }
   ],
+  "each-fifteen-baht": [
+    {
+      "textHash": "0c9b4b300ed832518ac778a89fe5d5a408cab3b055f22327376df2d262a1ee69",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อันละสิบห้าบาทค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "0c9b4b300ed832518ac778a89fe5d5a408cab3b055f22327376df2d262a1ee69",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Fifteen baht each (polite, female speaker). Completely natural everyday spoken Thai; uses the general item classifier อัน ('piece/one') and only the female polite particle ค่ะ (no male ending given).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
   "eat-here": [
     {
       "textHash": "8a27e6bdfb73cd333560b7d54da82c069cd6f571f1c655ac2f5c988ce51bad83",

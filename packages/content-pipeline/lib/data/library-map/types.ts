@@ -170,15 +170,13 @@ export interface CoreLine extends MapWord, Pick<NewVerbLine, "sentence" | "situa
   readonly isPiece?: true;
 }
 
-/** A line of a talk. Without `saidBy` the Learner says it, in the voice they chose. */
-export interface MapTalkLine extends Omit<CoreLine, "isPiece"> {
-  /** Who says it. One or more people of one voice make it a line of that voice alone. */
+/** Without `saidBy` the Learner says it, in the voice they chose. */
+export interface TalkOnlyLine extends Omit<CoreLine, "isPiece"> {
+  /** One or more people of one voice make it a line of that voice alone. */
   readonly saidBy?: readonly [TalkPersonId, ...TalkPersonId[]];
-  /** The speaker knows the listener well enough to end the line without a polite word. */
   readonly leavesOutPoliteWord?: true;
   readonly hint?: string;
-  /** The wording that readers of everyday Thai liked best, in Sound Spelling. The writer may know a better one. */
-  readonly readersLiked: string;
+  readonly likedSoundSpelling: string;
 }
 
 /** The same kinds as a `VerbUseSource` has, and a word that the library has anyway. */

@@ -52,7 +52,6 @@ export function sharedLineProblems(where: string, line: GeneratedLine): readonly
     .map(({ thai }) => `${where}: "${thai}" fits one voice only.`);
 }
 
-/** Problems in a line that only one voice says. */
 export function ownLineProblems(
   where: string,
   voice: Voice,
@@ -137,22 +136,23 @@ function wordProblems(word: GeneratedWord, next: GeneratedWord | undefined): str
   return [...problems, ...knownSpellingProblems(word)];
 }
 
-/** Compares a word with the spellings already fixed: as a whole, or else any known word it starts or ends with. */
 function knownSpellingProblems(word: GeneratedWord): string[] {
   const spoken = word.syllables.map((syllable) => syllable.soundSpelling);
-  const whole = knownWords.filter(({ thai }) => thai === word.thai);
-  return (whole.length > 0 ? whole : knownWords).flatMap(({ thai, spelling, length }) => {
-    if (!word.thai.startsWith(thai) && !word.thai.endsWith(thai)) return [];
-    const inside = spoken.length > length && !wordsWithSuchAnEnding.includes(word.thai);
-    const said = [
-      ...(word.thai === thai ? [spoken] : []),
-      ...(inside && startsWithWord(word.thai, thai) ? [spoken.slice(0, length)] : []),
-      ...(inside && word.thai.endsWith(thai) ? [spoken.slice(-length)] : []),
-    ].map((syllables) => syllables.join("-"));
-    return said
-      .filter((candidate) => candidate !== spelling)
-      .map((candidate) => `"${thai}" is spelled ${spelling}, not ${candidate}.`);
-  });
+  const entriesOfThisWord = knownWords.filter(({ thai }) => thai === word.thai);
+  return (entriesOfThisWord.length > 0 ? entriesOfThisWord : knownWords).flatMap(
+    ({ thai, spelling, length }) => {
+      if (!word.thai.startsWith(thai) && !word.thai.endsWith(thai)) return [];
+      const inside = spoken.length > length && !wordsWithSuchAnEnding.includes(word.thai);
+      const said = [
+        ...(word.thai === thai ? [spoken] : []),
+        ...(inside && startsWithWord(word.thai, thai) ? [spoken.slice(0, length)] : []),
+        ...(inside && word.thai.endsWith(thai) ? [spoken.slice(-length)] : []),
+      ].map((syllables) => syllables.join("-"));
+      return said
+        .filter((candidate) => candidate !== spelling)
+        .map((candidate) => `"${thai}" is spelled ${spelling}, not ${candidate}.`);
+    },
+  );
 }
 
 function startsWithWord(text: string, word: string): boolean {

@@ -13,7 +13,6 @@ export function wordPrompt(brief: WordBrief): string {
   return spokenPrompt(brief).join("\n");
 }
 
-/** Who says a line: a person of a talk, or else the Learner. */
 export function speakerOf(brief: Pick<WordBrief, "speaker">): string {
   return brief.speaker ?? "The learner";
 }

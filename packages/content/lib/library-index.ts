@@ -201,7 +201,6 @@ export interface SpokenCard {
   readonly lines: Readonly<Record<Voice, WordLine>>;
 }
 
-/** The words and phrases of `packs` that both voices say, by id. */
 export function spokenCards(packs: readonly StudioPack[]): ReadonlyMap<string, SpokenCard> {
   return new Map(
     packs

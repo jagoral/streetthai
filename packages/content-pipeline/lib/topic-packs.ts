@@ -147,7 +147,6 @@ function withNewEnglish(card: LibraryCard, item: LibraryItem | undefined): Libra
   return withWordEnglish(withPriceWords(withNewWords(card, item), item), item);
 }
 
-/** A word with the English of its approved text, when it has the same voices and they sound the same syllable for syllable. */
 function withWordEnglish(card: LibraryCard, item: LibraryItem | undefined): LibraryCard {
   const text = item?.card;
   if (!isWord(card) || text === undefined || !isWord(text)) return card;

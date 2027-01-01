@@ -100,7 +100,7 @@ export async function estimatedCredits(
   spent: Spending,
   earlierReports: readonly EarlierReport[] = [],
 ): Promise<number> {
-  const isMissing = clipsToSpeak(earlierReports);
+  const isMissing = isUnspokenAfter(earlierReports);
   const spoken: string[] = [];
   let timings = 0;
   await mapPackLines(pack, async (line, { name, rides }) => {
@@ -111,8 +111,7 @@ export async function estimatedCredits(
   return Math.ceil(speechCredits(spoken, spent)) + timings;
 }
 
-/** Tells the lines that somebody has to speak: those without a clip, in the pack or from an earlier run. */
-export function clipsToSpeak(
+export function isUnspokenAfter(
   earlierReports: readonly EarlierReport[],
 ): (named: Pick<NamedLine, "name" | "line">) => boolean {
   const drafted = new Map(earlierReports.flatMap(({ takes }) => Object.entries(takes)));
@@ -120,12 +119,15 @@ export function clipsToSpeak(
     line.clip === undefined && !hasGoodTake(drafted.get(name) ?? [], line.thai);
 }
 
-/** What speaking these lines will cost, transcripts and alignments included. */
 export function speechCredits(lines: readonly string[], spent: Spending): number {
   const characters = lines.reduce((total, thai) => total + speechPrice(thai).characters, 0);
   const said = Object.values(spent).reduce((total, run) => total + run.characters, 0);
-  return said === 0 ? characters + 2 * lines.length : (characters * creditsOf(spent)) / said;
+  return said === 0
+    ? characters + creditsToCheckAClip * lines.length
+    : (characters * creditsOf(spent)) / said;
 }
+
+const creditsToCheckAClip = 2;
 
 export function creditsOf(spending: Spending): number {
   return Object.values(spending).reduce((total, { credits }) => total + credits, 0);

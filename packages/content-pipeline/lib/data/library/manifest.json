@@ -17729,7 +17729,7 @@
       "buildUps": []
     },
     {
-      "id": "talk-lines",
+      "id": "talk-only-lines",
       "title": "Lines of the talks",
       "nativeReads": "sample",
       "isTestOnly": false,
@@ -18266,16 +18266,18 @@
         },
         {
           "kind": "word",
-          "id": "went-for-a-walk",
-          "situation": "It is evening. Somebody you know on your street asks where you have been today. You are at home again.",
-          "intent": "Say that you went for a walk for fun today and are back. It must not sound as if you go now.",
+          "id": "each-fifteen-baht",
+          "situation": "The learner looks at the small wrapped pineapple pies on her table and asks how much they are.",
+          "intent": "Say that one of them costs fifteen baht, so that nobody takes it for the price of all.",
           "sentence": "statement",
           "notes": [
             "It is a whole sentence. End the line with *.",
-            "The line means: I went for a walk.",
+            "The line means: Fifteen baht each.",
             "It is the shortest line that people really say here.",
-            "Readers of everyday Thai liked this wording best, here in Sound Spelling: bpai dəən lên maa *. Write another one only if you know a better one."
-          ]
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: an lá sìp hâa bàat *. Write another one only if you know a better one."
+          ],
+          "speaker": "A woman who sells small wrapped pineapple pies at the evening market",
+          "voice": "female"
         },
         {
           "kind": "word",
@@ -18303,6 +18305,19 @@
             "The line means: And you, Golf?",
             "It is the shortest line that people really say here.",
             "Readers of everyday Thai liked this wording best, here in Sound Spelling: lɛ́ɛo gɔ́ɔp lâ *. Write another one only if you know a better one."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "went-for-a-walk",
+          "situation": "It is evening. Somebody you know on your street asks where you have been today. You are at home again.",
+          "intent": "Say that you went for a walk for fun today and are back. It must not sound as if you go now.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I went for a walk.",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: bpai dəən lên maa *. Write another one only if you know a better one."
           ]
         },
         {

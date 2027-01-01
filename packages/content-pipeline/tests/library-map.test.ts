@@ -22,7 +22,7 @@ import {
   newCoreWords,
   people,
   proposals,
-  talkLines,
+  talkOnlyLines,
   talkPeople,
   toneItems,
   topics,
@@ -90,7 +90,7 @@ test("every recordable item has its own id", () => {
     ...toneItems,
     ...newCoreWords,
     ...coreLines,
-    ...talkLines,
+    ...talkOnlyLines,
   ].map(({ id }) => id);
   expect(repeated(ids)).toEqual([]);
   expect(repeated(phrases.map(({ meaning }) => meaning))).toEqual([]);
@@ -457,7 +457,7 @@ test("the map holds no Thai script and no allergy wording", () => {
     toneItems,
     newCoreWords,
     coreLines,
-    talkLines,
+    talkOnlyLines,
     talkPeople,
   ]);
   expect(text).not.toMatch(/\p{Script=Thai}/u);
