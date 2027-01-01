@@ -17729,6 +17729,690 @@
       "buildUps": []
     },
     {
+      "id": "talk-only-lines",
+      "title": "Lines of the talks",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "ive-eaten",
+          "situation": "A neighbour or a colleague asks whether you have eaten yet, which is a friendly hello. You have.",
+          "intent": "Answer that you have eaten, in the two words that everybody says.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I've eaten.",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: gin lɛ́ɛo *. Write another one only if you know a better one."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "where-were-you-today",
+          "situation": "It is evening, and the learner comes home. The speaker knows the learner well and asks about the day.",
+          "intent": "Ask in a friendly way where the learner has been today.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Where have you been today?",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: wan-níi bpai nǎi maa *. Write another one only if you know a better one."
+          ],
+          "speaker": "Somebody who knows the learner well"
+        },
+        {
+          "kind": "word",
+          "id": "went-to-work",
+          "situation": "It is evening. Somebody you know on your street asks where you have been today. You are at home again.",
+          "intent": "Say that you went to work today and are back. It must not sound as if you go there now.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I was at work.",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: bpai tam-ngaan maa *. Write another one only if you know a better one."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "no-no",
+          "situation": "An older neighbour believes something wrong about you and asks you about it. You are about to say how it really is.",
+          "intent": "Say a soft no that sets it right and corrects nobody in a hard way.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: No, no.",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: bplàao *. Write another one only if you know a better one."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "and-you-ploy",
+          "situation": "Ploy, a friend at work, has just asked you what you had for dinner. You have told her and ask her back.",
+          "intent": "Ask Ploy the same back, with her name in place of a word for you. Ploy is a usual nickname, written like the word for a gem.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: And you, Ploy?",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: lɛ́ɛo plɔɔi lâ *. Write another one only if you know a better one."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "so-what-did-they-say",
+          "situation": "The learner has just asked a colleague whether they have eaten, and comes back to Ploy, who is curious.",
+          "intent": "Ask what that person answered. It sounds like a chat between friends.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: So what did they say?",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: lɛ́ɛo káo wâa ngai *. Write another one only if you know a better one."
+          ],
+          "speaker": "Ploy, a friendly woman who works at the desk next to the learner's",
+          "voice": "female"
+        },
+        {
+          "kind": "word",
+          "id": "they-said-eaten",
+          "situation": "You asked a colleague whether they had eaten. Now Ploy wants to know what they answered.",
+          "intent": "Tell Ploy that this person said that they had eaten already.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: They said they had eaten already.",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: káo bɔ̀ɔk wâa gin lɛ́ɛo *. Write another one only if you know a better one."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hasnt-your-colleague-eaten",
+          "situation": "The landlady has heard some news about the learner's colleague, and it is wrong. She asks the learner about it on the stairs.",
+          "intent": "Ask whether it is true what she hears, that the friend from the learner's work has not eaten yet.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I hear your colleague hasn't eaten yet?",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: dâi-yin wâa pʉ̂an tîi tam-ngaan yang mâi dâai gin kâao rə̌ə *. Write another one only if you know a better one."
+          ],
+          "speaker": "The landlady, a woman of about 55 who chats with everybody in the building",
+          "voice": "female"
+        },
+        {
+          "kind": "word",
+          "id": "dont-you-like-mango",
+          "situation": "Somebody has told the landlady that the learner does not like mango, and it is wrong. She is surprised and asks the learner.",
+          "intent": "Ask whether the news is true that the learner does not like mango.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I hear you don't like mango?",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: dâai kàao wâa mâi chɔ̂ɔp má-mûang rə̌ə *. Write another one only if you know a better one."
+          ],
+          "speaker": "The landlady, a woman of about 55 who chats with everybody in the building",
+          "voice": "female"
+        },
+        {
+          "kind": "word",
+          "id": "sounds-good",
+          "situation": "The learner has just told Ploy what they had for dinner. She has not seen the food.",
+          "intent": "Say that this dinner sounds really tasty, as people do when somebody tells them about food. She does not ask for any of it.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Sounds good!",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: nâa-gin jang ləəi *. Write another one only if you know a better one."
+          ],
+          "speaker": "Ploy, a friendly woman who works at the desk next to the learner's",
+          "voice": "female"
+        },
+        {
+          "kind": "word",
+          "id": "i-hear-you-had-noodles",
+          "situation": "The learner often eats at Aunt Noi's stall. Somebody has told her that the learner ate noodles somewhere else, and she asks about it with a smile.",
+          "intent": "Ask whether the news is true that the learner went and had noodles.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I hear you went for noodles?",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: dâai kàao wâa bpai gin gǔai-dtǐao maa rə̌ə *. Write another one only if you know a better one."
+          ],
+          "speaker": "Aunt Noi, a warm woman of about 55 who cooks at the stall on the corner",
+          "voice": "female"
+        },
+        {
+          "kind": "word",
+          "id": "want-it-spicy",
+          "situation": "The learner has just ordered a dish at her stall, and she begins to cook it.",
+          "intent": "Ask whether the learner wants it spicy.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you want it spicy?",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: ao pèt mái *. Write another one only if you know a better one."
+          ],
+          "speaker": "Aunt Noi, a warm woman of about 55 who cooks at the stall on the corner",
+          "voice": "female"
+        },
+        {
+          "kind": "word",
+          "id": "not-spicy-ready",
+          "situation": "Several people wait for their food at a busy stall. The plate without chili is ready, and the cook calls it out so that the right person comes.",
+          "intent": "Call out that the plate that is not spicy is ready to take.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: The not-spicy one is ready!",
+            "It is the shortest line that people really say here.",
+            "Two parts with a short pause between them: which one, and that it is ready.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: mâi pèt _ dâai lɛ́ɛo *. Write another one only if you know a better one."
+          ],
+          "speaker": "Aunt Noi, a warm woman of about 55 who cooks at the stall on the corner",
+          "voice": "female"
+        },
+        {
+          "kind": "word",
+          "id": "shes-nine",
+          "situation": "Golf has lost his first boxing practice against a child, and a friend has asked how old she is. They laugh about it.",
+          "intent": "Say that she is only nine years old, with the word for the years of a child.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. The speaker knows the listener well and says no polite word here, so leave out the *.",
+            "The line means: She's only nine.",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: gâao kùap eeng. Write another one only if you know a better one."
+          ],
+          "speaker": "Golf, a young man who lives next door to the learner",
+          "voice": "male"
+        },
+        {
+          "kind": "word",
+          "id": "wasnt-it-good",
+          "situation": "Somebody has told Aunt Noi that the learner did not like her soup. She is a little worried and asks the learner.",
+          "intent": "Ask whether the food was not good.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Wasn't it good?",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: mâi à-rɔ̀i rə̌ə *. Write another one only if you know a better one."
+          ],
+          "speaker": "Aunt Noi, a warm woman of about 55 who cooks at the stall on the corner",
+          "voice": "female"
+        },
+        {
+          "kind": "word",
+          "id": "again-already",
+          "situation": "The learner tells Ploy that they had fried rice for dinner, for the third evening. She laughs.",
+          "intent": "Ask with a laugh whether it was that again already.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Again?",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: ìik lɛ́ɛo rə̌ə *. Write another one only if you know a better one."
+          ],
+          "speaker": "Ploy, a friendly woman who works at the desk next to the learner's",
+          "voice": "female"
+        },
+        {
+          "kind": "word",
+          "id": "im-married",
+          "situation": "Your landlady asks in a friendly way whether you are married. You are.",
+          "intent": "Answer that you are married, as short as people say it after that question.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Yes, I am. (married)",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: dtɛ̀ng lɛ́ɛo *. Write another one only if you know a better one."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "are-you-married",
+          "situation": "The learner has lived in her building for ten days. They talk on the stairs, and she is curious in a friendly way.",
+          "intent": "Ask whether the learner is married yet.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Are you married?",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: dtɛ̀ng-ngaan rʉ̌ʉ yang *. Write another one only if you know a better one."
+          ],
+          "speaker": "The landlady, a woman of about 55 who chats with everybody in the building",
+          "voice": "female"
+        },
+        {
+          "kind": "word",
+          "id": "went-to-7-eleven",
+          "situation": "It is evening. Somebody you know on your street asks where you have been today. You are at home again.",
+          "intent": "Say that you went to the 7-Eleven today and are back, with the short name that everybody uses for the shop.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I went to the 7-Eleven.",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: bpai see-wên maa *. Write another one only if you know a better one."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "they-spoke-fast",
+          "situation": "You asked a colleague something in Thai, and they answered too fast for you. Now Ploy wants to know what they said.",
+          "intent": "Tell Ploy that this person spoke fast and that you could not follow.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: They spoke fast, I didn't catch it.",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: káo pûut reo _ fang mâi tan *. Write another one only if you know a better one."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "went-to-the-mall",
+          "situation": "It is evening. Somebody you know on your street asks where you have been today. You are at home again.",
+          "intent": "Say that you walked around in a shopping centre today and are back.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I went to the shopping centre.",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: bpai dəən hâang maa *. Write another one only if you know a better one."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "did-paperwork",
+          "situation": "It is evening. Somebody you know on your street asks where you have been today. You are at home again.",
+          "intent": "Say that you went to an office to get some papers done today, such as your visa, and are back. Name no office.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I had paperwork to do.",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: bpai tam èek-gà-sǎan maa *. Write another one only if you know a better one."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "mint-and-beam",
+          "situation": "Ploy brings two friends from work to lunch. The learner meets them for the first time.",
+          "intent": "Introduce both friends in one short line. Mint is a woman and Beam is a man, and both are usual nicknames from English.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: This is Mint, and this is Beam.",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: nîi mín gàp biim *. Write another one only if you know a better one."
+          ],
+          "speaker": "Ploy, a friendly woman who works at the desk next to the learner's",
+          "voice": "female"
+        },
+        {
+          "kind": "word",
+          "id": "dont-let-him-know",
+          "situation": "Everybody on the street knows something funny about the old motorbike driver, and he does not know that they know. Aunt Noi says this to the learner in a low voice.",
+          "intent": "Ask the learner not to let the old driver find out. She calls him uncle.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. The speaker knows the listener well and says no polite word here, so leave out the *.",
+            "The line means: Don't let him find out!",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: yàa hâi lung rúu ná. Write another one only if you know a better one."
+          ],
+          "speaker": "Aunt Noi, a warm woman of about 55 who cooks at the stall on the corner",
+          "voice": "female"
+        },
+        {
+          "kind": "word",
+          "id": "is-thailand-hot",
+          "situation": "They sit at one table at a dinner. She makes small talk with the learner.",
+          "intent": "Ask whether the learner finds Thailand hot.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Is Thailand hot for you?",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: mʉang tai rɔ́ɔn mái *. Write another one only if you know a better one."
+          ],
+          "speaker": "A Thai woman who meets the learner for the first time",
+          "voice": "female"
+        },
+        {
+          "kind": "word",
+          "id": "my-daughter",
+          "situation": "The learner has asked him who the woman is that he talks to on the phone.",
+          "intent": "Answer that it is his daughter, with nothing but that word and the polite word.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: My daughter.",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: lûuk-sǎao *. Write another one only if you know a better one."
+          ],
+          "speaker": "Uncle Chai, a motorbike taxi driver of about 60",
+          "voice": "male"
+        },
+        {
+          "kind": "word",
+          "id": "he-isnt-in",
+          "situation": "Somebody knocks at Golf's door and calls his name. Golf does not want to see him and answers through the door, as if he were somebody else.",
+          "intent": "Say that Golf is not at home, without his name.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: He isn't in.",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: mâi yùu *. Write another one only if you know a better one."
+          ],
+          "speaker": "Golf, a young man who lives next door to the learner",
+          "voice": "male"
+        },
+        {
+          "kind": "word",
+          "id": "everybody-knows",
+          "situation": "The old motorbike driver, whom everybody calls uncle, believes that he has a secret. Mint tells him the truth, low and kindly.",
+          "intent": "Tell him that they all know it already.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Everybody knows.",
+            "It is the shortest line that people really say here.",
+            "She may call him uncle. The polite word can stand only at the very end of the line.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: káo rúu gan mòt lɛ́ɛo *. Write another one only if you know a better one."
+          ],
+          "speaker": "Mint, a woman at the learner's work who says little",
+          "voice": "female"
+        },
+        {
+          "kind": "word",
+          "id": "have-you-eaten-older",
+          "situation": "It is noon. You ask a colleague who is some years older than you.",
+          "intent": "Ask whether they have eaten yet, as a friendly hello, and begin with the word for you to somebody a little older.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Have you eaten yet? (to somebody older)",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: pîi gin kâao rʉ̌ʉ yang *. Write another one only if you know a better one."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "not-yet-come-along",
+          "situation": "It is noon. The learner, who is younger, has just asked her whether she has eaten.",
+          "intent": "Answer not yet, and ask whether the learner would like to go and eat with her.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. The speaker knows the listener well and says no polite word here, so leave out the *.",
+            "The line means: Not yet. Shall we go and eat together?",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: yang ləəi _ bpai gin dûai-gan mái. Write another one only if you know a better one."
+          ],
+          "speaker": "A colleague of the learner, a woman who is some years older than the learner",
+          "voice": "female"
+        },
+        {
+          "kind": "word",
+          "id": "ill-start-eating",
+          "situation": "Golf and the learner wanted to have dinner together. The learner writes that it gets late, and Golf is hungry.",
+          "intent": "Say that in this case he eats first, and ask whether that is all right.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'll start eating, then, OK?",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: ngán gin gɔ̀ɔn ná *. Write another one only if you know a better one."
+          ],
+          "speaker": "Golf, a young man who lives next door to the learner",
+          "voice": "male"
+        },
+        {
+          "kind": "word",
+          "id": "this-is-bank",
+          "situation": "Golf comes with a friend, and the learner meets him for the first time.",
+          "intent": "Introduce him as Bank, his friend. Bank is a usual nickname from English. Golf says my with the word that a man uses for I.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: This is Bank, my friend.",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: nîi bɛ́ng _ pʉ̂an pǒm *. Write another one only if you know a better one."
+          ],
+          "speaker": "Golf, a young man who lives next door to the learner",
+          "voice": "male"
+        },
+        {
+          "kind": "word",
+          "id": "is-golf-good",
+          "situation": "Golf has told Bank that he is a great boxer. Bank is not sure and asks the learner when Golf does not hear it.",
+          "intent": "Ask whether Golf boxes well. Golf is a usual nickname from English, written like the sport.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Is Golf good at boxing?",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: gɔ́ɔp dtɔ̀i muai gèng mái *. Write another one only if you know a better one."
+          ],
+          "speaker": "Bank, a young man who is Golf's best friend",
+          "voice": "male"
+        },
+        {
+          "kind": "word",
+          "id": "i-know-already",
+          "situation": "The learner tells Bank that Golf is no great boxer. Bank has known it for weeks and smiles.",
+          "intent": "Say that he knew it all along.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I know.",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: rúu yùu lɛ́ɛo *. Write another one only if you know a better one."
+          ],
+          "speaker": "Bank, a young man who is Golf's best friend",
+          "voice": "male"
+        },
+        {
+          "kind": "word",
+          "id": "one-of-us-now",
+          "situation": "The learner has lived on the street for two months. Late in the evening the old driver talks warmly about the learner, to himself and his motorbike.",
+          "intent": "Say that this person belongs to our lane now, with the word for a small side street.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. The speaker knows the listener well and says no polite word here, so leave out the *.",
+            "The line means: This one is one of us now. (from our street)",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: kon níi bpen kon nai sɔɔi rao lɛ́ɛo ná. Write another one only if you know a better one."
+          ],
+          "speaker": "Uncle Chai, a motorbike taxi driver of about 60",
+          "voice": "male"
+        },
+        {
+          "kind": "word",
+          "id": "called-home",
+          "situation": "It is evening. Somebody you know on your street asks what you did today.",
+          "intent": "Say that you called your family at home today and talked with them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I called my family today.",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: wan-níi too kui gàp tîi bâan *. Write another one only if you know a better one."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "friends-birthday",
+          "situation": "It is evening. Somebody you know on your street asks where you have been today. You are at home again.",
+          "intent": "Say that you went to the birthday party of a friend and are back.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I was at a friend's birthday party.",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: bpai ngaan wan-gə̀ət pʉ̂an maa *. Write another one only if you know a better one."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "each-fifteen-baht",
+          "situation": "The learner looks at the small wrapped pineapple pies on her table and asks how much they are.",
+          "intent": "Say that one of them costs fifteen baht, so that nobody takes it for the price of all.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Fifteen baht each.",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: an lá sìp hâa bàat *. Write another one only if you know a better one."
+          ],
+          "speaker": "A woman who sells small wrapped pineapple pies at the evening market",
+          "voice": "female"
+        },
+        {
+          "kind": "word",
+          "id": "eat-it-like-this",
+          "situation": "Ploy has cooked something that the learner has never had. She shows how people eat it.",
+          "intent": "Say that one eats it in this way, while she shows it.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: You eat it like this.",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: gin bɛ̀ɛp-níi *. Write another one only if you know a better one."
+          ],
+          "speaker": "Ploy, a friendly woman who works at the desk next to the learner's",
+          "voice": "female"
+        },
+        {
+          "kind": "word",
+          "id": "and-you-golf",
+          "situation": "Golf, a neighbour of about your age, has just asked you what you did today. You have told him and ask him back.",
+          "intent": "Ask Golf the same back, with his name in place of a word for you. Golf is a usual nickname from English, written like the sport.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: And you, Golf?",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: lɛ́ɛo gɔ́ɔp lâ *. Write another one only if you know a better one."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "went-for-a-walk",
+          "situation": "It is evening. Somebody you know on your street asks where you have been today. You are at home again.",
+          "intent": "Say that you went for a walk for fun today and are back. It must not sound as if you go now.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I went for a walk.",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: bpai dəən lên maa *. Write another one only if you know a better one."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "how-was-your-day",
+          "situation": "It is evening, and the speaker meets the learner, whom she knows well.",
+          "intent": "Ask how the day was today.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: How was your day?",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: wan-níi bpen ngai bâang *. Write another one only if you know a better one."
+          ],
+          "speaker": "Ploy, a friendly woman who works at the desk next to the learner's",
+          "voice": "female"
+        },
+        {
+          "kind": "word",
+          "id": "ill-open-the-room",
+          "situation": "A technician comes today to repair the air conditioner in the learner's room. The learner has to work and asks what to do. They both agree that she lets him in.",
+          "intent": "Tell the learner that she will open the room for the technician herself.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'll open the room for the technician.",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: dǐao bpə̀ət hɔ̂ng hâi châng eeng ná *. Write another one only if you know a better one."
+          ],
+          "speaker": "The landlady, a woman of about 55 who chats with everybody in the building",
+          "voice": "female"
+        },
+        {
+          "kind": "word",
+          "id": "free-this-evening",
+          "situation": "Ploy had no time for dinner with the learner today. Now her plans have changed.",
+          "intent": "Tell the learner that she is free this evening now.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm free this evening after all.",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: yen níi wâang lɛ́ɛo ná *. Write another one only if you know a better one."
+          ],
+          "speaker": "Ploy, a friendly woman who works at the desk next to the learner's",
+          "voice": "female"
+        },
+        {
+          "kind": "word",
+          "id": "so-many-questions",
+          "situation": "Golf's best friend asks the learner one question after the other. Golf laughs.",
+          "intent": "Tell his friend with a laugh that he asks a lot.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. The speaker knows the listener well and says no polite word here, so leave out the *.",
+            "The line means: So many questions!",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: tǎam yə́ jang. Write another one only if you know a better one."
+          ],
+          "speaker": "Golf, a young man who lives next door to the learner",
+          "voice": "male"
+        },
+        {
+          "kind": "word",
+          "id": "what-last-night",
+          "situation": "It is morning at work. Ploy always wants to know what the learner eats.",
+          "intent": "Ask what the learner ate yesterday evening.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: What did you have for dinner yesterday?",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: mʉ̂a-waan yen gin à-rai *. Write another one only if you know a better one."
+          ],
+          "speaker": "Ploy, a friendly woman who works at the desk next to the learner's",
+          "voice": "female"
+        },
+        {
+          "kind": "word",
+          "id": "power-was-out",
+          "situation": "It is evening. Somebody you know on your street asks how your day was.",
+          "intent": "Say that the electricity was off today.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: The power was out today.",
+            "It is the shortest line that people really say here.",
+            "Readers of everyday Thai liked this wording best, here in Sound Spelling: wan-níi fai dàp *. Write another one only if you know a better one."
+          ]
+        }
+      ],
+      "buildUps": [],
+      "recordsInOrder": true
+    },
+    {
       "id": "sound-spelling-intro",
       "title": "Sound Spelling intro",
       "nativeReads": "sample",

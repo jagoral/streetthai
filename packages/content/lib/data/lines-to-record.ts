@@ -38,13 +38,14 @@ const first = {
   "one-of-us-now": "This one is one of us now. (from our street)",
   "called-home": "I called my family today.",
   "friends-birthday": "I was at a friend's birthday party.",
-  "went-for-a-walk": "I went for a walk.",
+  "each-fifteen-baht": "Fifteen baht each.",
+  "eat-it-like-this": "You eat it like this.",
 } as const;
 
 const later = {
-  "eat-it-like-this": "You eat it like this.",
   "not-spicy-back": "The not-spicy one is back!",
   "and-you-golf": "And you, Golf?",
+  "went-for-a-walk": "I went for a walk.",
   "how-was-your-day": "How was your day?",
   "ill-open-the-room": "I'll open the room for the technician.",
   "free-this-evening": "I'm free this evening after all.",

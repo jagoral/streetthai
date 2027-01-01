@@ -125,11 +125,14 @@ export class ApprovedLibrary {
 
   /**
    * What stops a draft from being published: a text that is not the settled one, and an item that is
-   * missing, because publishing would take it away from Learners.
+   * missing, because publishing would take it away from Learners. In a Topic that is recorded in order an item
+   * that Learners do not have yet may be missing.
    */
   draftProblems(draft: StudioPack): readonly string[] {
     const settled = new Map(cardsOf(this.packOf(draft.id)));
     const drafted = new Map(cardsOf(draft));
+    const live = new Set(this.published.flatMap(cardsOf).map(([id]) => id));
+    const mayWait = (id: string) => this.topic(draft.id).recordsInOrder === true && !live.has(id);
     return [
       ...[...drafted].flatMap(([id, card]) => {
         const approved = settled.get(id);
@@ -137,7 +140,7 @@ export class ApprovedLibrary {
         return isApproved ? [] : [`${id} has a text nobody approved.`];
       }),
       ...[...settled.keys()]
-        .filter((id) => !drafted.has(id))
+        .filter((id) => !drafted.has(id) && !mayWait(id))
         .map((id) => `${id} is missing from the draft.`),
       ...this.published
         .filter(({ id }) => id === draft.id)

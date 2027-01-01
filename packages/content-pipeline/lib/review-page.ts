@@ -55,7 +55,7 @@ ${items.map((entry) => entryHtml(entry, isOwner)).join("\n")}
 }
 
 function entryHtml(entry: ReviewEntry, isOwner: boolean): string {
-  const { id, textHash, line, female, replies, meaning, intent, old } = entry;
+  const { id, textHash, line, female, replies, meaning, speaker, intent, old } = entry;
   return `<article data-id="${escaped(id)}" data-hash="${textHash ?? ""}" data-replies="${entry.replyMeaningsHash ?? ""}" data-state="${entry.state}">
 <h3>${escaped(meaning ?? intent)}</h3>
 <p class="tags">${tags(isOwner ? entry : { ...entry, proposal: null })
@@ -63,6 +63,7 @@ function entryHtml(entry: ReviewEntry, isOwner: boolean): string {
     .join("")}</p>
 ${line === null ? `<p class="missing">No Thai yet. The brief: ${escaped(intent)}</p>` : lineHtml(line)}
 ${female === null ? "" : `<p class="label">A woman says</p>${lineHtml(female)}`}
+${fact("Said by", speaker)}
 ${meaning === null ? "" : fact("Brief", intent)}
 ${fact("Means, read blind", entry.backTranslation)}
 ${fact("Tip", entry.tip)}

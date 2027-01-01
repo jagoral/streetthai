@@ -11,7 +11,7 @@ import {
   type SecondRead,
 } from "./parse/second-reads.ts";
 import { ownerPage } from "./review-page-data.ts";
-import { situationOf } from "./reviewer-desk.ts";
+import { situationOf, speakerIn } from "./reviewer-desk.ts";
 import { isAboutAllergy } from "./safety.ts";
 import { lineKey } from "./subtitle-counts.ts";
 import { hashOf } from "./text-hash.ts";
@@ -23,6 +23,7 @@ export interface LineToRead {
   readonly code: string;
   readonly thai: string;
   readonly situation: string;
+  readonly speaker: string;
   readonly intent: string;
   readonly meaning: string;
 }
@@ -50,13 +51,14 @@ export function linesToRead(
     if (item.secondReads.some((read) => read.reader === reader)) return [];
     const { intent, meaning } = entry;
     const situation = situationOf(item.brief);
+    const speaker = speakerIn(item.brief);
     const said = meaning ?? intent;
     return thaiOf(card).map((thai, index) => {
       const code = codes[index] ?? "";
-      if (index === 0) return { code, thai, situation, intent, meaning: said };
+      if (index === 0) return { code, thai, situation, speaker, intent, meaning: said };
       const asked = `An answer the learner may hear after "${said}"`;
       const reply = entry.replies[index - 1]?.meaning ?? "";
-      return { code, thai, situation, intent: asked, meaning: reply };
+      return { code, thai, situation, speaker, intent: asked, meaning: reply };
     });
   });
 }

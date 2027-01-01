@@ -2,6 +2,7 @@
   "name": "@streetthai/content",
   "private": true,
   "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": "./index.ts",
     "./committed": "./committed.ts",

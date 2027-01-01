@@ -1,5 +1,5 @@
 import type { StudioPack } from "@streetthai/content";
-import { mapPackLines } from "./map-lines.ts";
+import { mapPackLines, type NamedLine } from "./map-lines.ts";
 import type { EarlierReport } from "./parse/item-report.ts";
 import type { Spending } from "./parse/spending.ts";
 import { hasGoodTake } from "./voicing.ts";
@@ -100,22 +100,34 @@ export async function estimatedCredits(
   spent: Spending,
   earlierReports: readonly EarlierReport[] = [],
 ): Promise<number> {
-  const drafted = new Map(earlierReports.flatMap(({ takes }) => Object.entries(takes)));
-  let characters = 0;
-  let clips = 0;
+  const isMissing = isUnspokenAfter(earlierReports);
+  const spoken: string[] = [];
   let timings = 0;
   await mapPackLines(pack, async (line, { name, rides }) => {
-    if (line.clip === undefined && hasGoodTake(drafted.get(name) ?? [], line.thai)) timings += 1;
-    else if (line.clip === undefined) {
-      characters += speechPrice(line.thai).characters;
-      clips += 1;
-    } else if (rides && line.clip.timing === undefined) timings += 1;
+    if (isMissing({ name, line })) spoken.push(line.thai);
+    else if (line.clip === undefined || (rides && line.clip.timing === undefined)) timings += 1;
     return line;
   });
-  const said = Object.values(spent).reduce((total, run) => total + run.characters, 0);
-  const speech = said === 0 ? characters + 2 * clips : (characters * creditsOf(spent)) / said;
-  return Math.ceil(speech) + timings;
+  return Math.ceil(speechCredits(spoken, spent)) + timings;
 }
+
+export function isUnspokenAfter(
+  earlierReports: readonly EarlierReport[],
+): (named: Pick<NamedLine, "name" | "line">) => boolean {
+  const drafted = new Map(earlierReports.flatMap(({ takes }) => Object.entries(takes)));
+  return ({ name, line }) =>
+    line.clip === undefined && !hasGoodTake(drafted.get(name) ?? [], line.thai);
+}
+
+export function speechCredits(lines: readonly string[], spent: Spending): number {
+  const characters = lines.reduce((total, thai) => total + speechPrice(thai).characters, 0);
+  const said = Object.values(spent).reduce((total, run) => total + run.characters, 0);
+  return said === 0
+    ? characters + creditsToCheckAClip * lines.length
+    : (characters * creditsOf(spent)) / said;
+}
+
+const creditsToCheckAClip = 2;
 
 export function creditsOf(spending: Spending): number {
   return Object.values(spending).reduce((total, { credits }) => total + credits, 0);

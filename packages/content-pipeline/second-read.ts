@@ -29,11 +29,12 @@ if (values.take !== undefined) {
     const lines = linesToRead(library, reader, topicIds);
     const thai = lines.map((line) => `${line.code} ${line.thai}`);
     const situations = lines.map(
-      ({ code, situation, intent }) => `${code} where: ${situation} | the learner: ${intent}`,
+      ({ code, situation, speaker, intent }) =>
+        `${code} where: ${situation} | ${speaker}: ${intent}`,
     );
     const cards = lines.map(
-      ({ code, situation, intent, meaning }) =>
-        `${code} where: ${situation} | the learner: ${intent} | meaning on the card: ${meaning}`,
+      ({ code, situation, speaker, intent, meaning }) =>
+        `${code} where: ${situation} | ${speaker}: ${intent} | meaning on the card: ${meaning}`,
     );
     const [firstLines, secondLines] =
       firstFile === "thai" ? [thai, cards] : [situations, [...thai, "", ...cards]];

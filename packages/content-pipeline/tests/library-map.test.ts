@@ -22,6 +22,8 @@ import {
   newCoreWords,
   people,
   proposals,
+  talkOnlyLines,
+  talkPeople,
   toneItems,
   topics,
   verbFamilies,
@@ -86,6 +88,9 @@ test("every recordable item has its own id", () => {
     ...wordSets.flatMap(({ words }) => words),
     ...introWords,
     ...toneItems,
+    ...newCoreWords,
+    ...coreLines,
+    ...talkOnlyLines,
   ].map(({ id }) => id);
   expect(repeated(ids)).toEqual([]);
   expect(repeated(phrases.map(({ meaning }) => meaning))).toEqual([]);
@@ -100,7 +105,7 @@ test("an extra line of a phrase is in the app only with the sound of both voices
   const inApp = packs.flatMap(({ words }) => words);
   const silent = lines.filter(({ id }) => {
     const card = inApp.find((word) => word.id === id);
-    return card !== undefined && !(card.lines.male.clip && card.lines.female.clip);
+    return card !== undefined && !(card.lines.male?.clip && card.lines.female?.clip);
   });
   expect(lines.length).toBeGreaterThan(0);
   expect(silent).toEqual([]);
@@ -452,6 +457,8 @@ test("the map holds no Thai script and no allergy wording", () => {
     toneItems,
     newCoreWords,
     coreLines,
+    talkOnlyLines,
+    talkPeople,
   ]);
   expect(text).not.toMatch(/\p{Script=Thai}/u);
   expect(text).not.toMatch(/allerg/i);

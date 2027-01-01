@@ -497,6 +497,32 @@
       "date": "2026-12-27"
     }
   ],
+  "again-already": [
+    {
+      "textHash": "af3fe2497353dc0f16a03d7677aaa76ecd2d9b7817f370afa5e721daaaaf46fd",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อีกแล้วเหรอคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "af3fe2497353dc0f16a03d7677aaa76ecd2d9b7817f370afa5e721daaaaf46fd",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Again? (Polite female speaker; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
   "aircon-not-cold": [
     {
       "textHash": "f92de2869ba6f4865d52577b72663a5adccddd63bcca4401c26575c5e84c7b8a",
@@ -899,6 +925,58 @@
       "date": "2026-12-27"
     }
   ],
+  "and-you-golf": [
+    {
+      "textHash": "64ef6a5ded8592e32836a5d3143d597b83fafa4f95d794ff0ee09cb66c936ea6",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "แล้วกอล์ฟล่ะครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "64ef6a5ded8592e32836a5d3143d597b83fafa4f95d794ff0ee09cb66c936ea6",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "And what about Golf? (Polite male/female; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
+  "and-you-ploy": [
+    {
+      "textHash": "20fd5f0bce96fbcb6d122096bf310509c937aca823edc6d509733ca23afa2d9f",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "แล้วพลอยล่ะครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "20fd5f0bce96fbcb6d122096bf310509c937aca823edc6d509733ca23afa2d9f",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "And what about Ploy? (Polite male/female; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
   "another-pillow": [
     {
       "textHash": "41eb75f4e470f2f099d3a0668d12d83ba98d9c0c850231d4486dc40d84e6bfd3",
@@ -1213,6 +1291,32 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "are-you-married": [
+    {
+      "textHash": "213f205235088296d61487891e19afc0420a80d8e1c93df8ce6ece45194dd082",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "แต่งงานหรือยังคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "213f205235088296d61487891e19afc0420a80d8e1c93df8ce6ece45194dd082",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Are (you/subject) married yet? / Have (you/subject) gotten married yet? (Polite female speaker; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
     }
   ],
   "are-you-tired": [
@@ -3751,6 +3855,32 @@
         }
       ],
       "date": "2026-12-26"
+    }
+  ],
+  "called-home": [
+    {
+      "textHash": "5f64a3a683b4a219985bd7852e3cbc45ea706d85483bb91da31d7c3ec06a575e",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "วันนี้โทรคุยกับที่บ้านครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "5f64a3a683b4a219985bd7852e3cbc45ea706d85483bb91da31d7c3ec06a575e",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Today (I/subject) called and talked with (my) family / the folks at home. (Polite male/female; could also be future depending on context; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
     }
   ],
   "came-alone": [
@@ -14041,6 +14171,32 @@
       "date": "2026-12-27"
     }
   ],
+  "did-paperwork": [
+    {
+      "textHash": "f767d5ae0df44e2b9a3d67f7bb2b869615b2d68b6eeac4c7664d1762338f8732",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไปทำเอกสารมาครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "f767d5ae0df44e2b9a3d67f7bb2b869615b2d68b6eeac4c7664d1762338f8732",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "(I/subject) went to do/handle paperwork/documents (and came back). (Polite male/female; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
   "didnt-mean-to": [
     {
       "textHash": "9cad74310d9b814704b3029851703bc7aeea09e1377b84089f976c2c58f0404f",
@@ -15245,6 +15401,32 @@
       "date": "2026-12-27"
     }
   ],
+  "dont-let-him-know": [
+    {
+      "textHash": "8592e269bf71e1ec876e42fa10717cfe219eb5cc0dcd5d9f16b8f5b5a2163e10",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อย่าให้ลุงรู้นะคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "8592e269bf71e1ec876e42fa10717cfe219eb5cc0dcd5d9f16b8f5b5a2163e10",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Don't let Uncle find out, okay. (Casual; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
   "dont-like-running": [
     {
       "textHash": "f97ee18141f1f94bb6783fb3b6717fc6a79ec3eaf079e76e30e8890f870462d5",
@@ -15607,6 +15789,32 @@
       "date": "2026-12-25"
     }
   ],
+  "dont-you-like-mango": [
+    {
+      "textHash": "f304708a54f9f65996d26dc24bb444461581b65dc4d1285ac40777343504fff3",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ได้ข่าวว่าไม่ชอบมะม่วง จริงเหรอคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "f304708a54f9f65996d26dc24bb444461581b65dc4d1285ac40777343504fff3",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Word has it / I heard the news that (you/subject) don't like mangoes—really? (Polite female speaker. Note: slightly odd/over-dramatic unless teasing, because ได้ข่าวว่า normally introduces news or events rather than a static food preference; ได้ยินว่าไม่ชอบมะม่วงเหรอคะ or ไม่ชอบมะม่วงเหรอคะ is more natural.)",
+          "marks": "22122",
+          "problem": "Using ได้ข่าวว่า for a simple food preference sounds slightly teasing or over-dramatic rather than simply surprised, where ได้ยินว่าไม่ชอบมะม่วงเหรอคะ is more natural."
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
   "door-wont-close": [
     {
       "textHash": "ce4b35bf0e10385b6df24ca125f6eabe05cc916e9e30b5e3d354ef863c4751dd",
@@ -15699,6 +15907,32 @@
       "date": "2026-12-25"
     }
   ],
+  "each-fifteen-baht": [
+    {
+      "textHash": "0c9b4b300ed832518ac778a89fe5d5a408cab3b055f22327376df2d262a1ee69",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อันละสิบห้าบาทค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "0c9b4b300ed832518ac778a89fe5d5a408cab3b055f22327376df2d262a1ee69",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Fifteen baht each (polite, female speaker). Completely natural everyday spoken Thai; uses the general item classifier อัน ('piece/one') and only the female polite particle ค่ะ (no male ending given).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
   "eat-here": [
     {
       "textHash": "8a27e6bdfb73cd333560b7d54da82c069cd6f571f1c655ac2f5c988ce51bad83",
@@ -15743,6 +15977,32 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "eat-it-like-this": [
+    {
+      "textHash": "5da2988fdf7f70b84342932d29707c9972218db662d94e22d5927450a28c01ac",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "กินแบบนี้ค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "5da2988fdf7f70b84342932d29707c9972218db662d94e22d5927450a28c01ac",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "(You/we/I) eat it like this. / Eat it like this. (Polite female speaker; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
     }
   ],
   "eat-jee": [
@@ -16415,6 +16675,32 @@
       "date": "2026-12-27"
     }
   ],
+  "everybody-knows": [
+    {
+      "textHash": "5a1d815d1e2b85a7b74b1a10a0280922a406c6d4d2553bcfa0740e51f15761b5",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เขารู้กันหมดแล้วค่ะลุง",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "5a1d815d1e2b85a7b74b1a10a0280922a406c6d4d2553bcfa0740e51f15761b5",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Everyone already knows. / They all know already. (Polite female speaker; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
   "everyone-is-kind": [
     {
       "textHash": "718daa49fb164cd1fd9e76b02ea5976a715133feb2f211f0acd4e4caebf21b3c",
@@ -16945,6 +17231,32 @@
       "date": "2026-12-25"
     }
   ],
+  "free-this-evening": [
+    {
+      "textHash": "1a0564ddcd5f3b2a3bc847036b4c667115d7b88ea76c524fb14c0b50a8e80838",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เย็นนี้ว่างแล้วค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "1a0564ddcd5f3b2a3bc847036b4c667115d7b88ea76c524fb14c0b50a8e80838",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "(I'm) free this evening now, okay / just letting you know. (Polite female speaker; implies being busy before; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
   "free-tonight": [
     {
       "textHash": "2eb6ab26cd739404c66884fe723f7e298278d6d1ee46067723058fcdc2ae3e00",
@@ -17079,6 +17391,32 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "friends-birthday": [
+    {
+      "textHash": "84d4220600e505eae542a68c653ab215418b30a6e20f047a580237f7cf6d829b",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไปงานวันเกิดเพื่อนมาครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "84d4220600e505eae542a68c653ab215418b30a6e20f047a580237f7cf6d829b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "(I/subject) went to a friend's birthday party (and came back). (Polite male/female; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
     }
   ],
   "from-australia": [
@@ -19125,6 +19463,104 @@
       "date": "2026-12-25"
     }
   ],
+  "hasnt-your-colleague-eaten": [
+    {
+      "textHash": "d3fe55ec81651a25db245c10eac4f107a564c97473fb1f071ac8bb2d51c21f72",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เพื่อนที่ทำงานยังไม่ได้กินข้าว จริงเหรอคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "d3fe55ec81651a25db245c10eac4f107a564c97473fb1f071ac8bb2d51c21f72",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I heard/apparently (your/my/a) coworker hasn't eaten yet—is that true? (Polite female speaker. Note: เห็นว่า ... เหรอคะ sounds slightly awkward/redundant compared to เห็นว่า ... ใช่ไหมคะ or ได้ยินว่า/เห็นบอกว่า ... เหรอคะ, and เพื่อนที่ทำงาน with no possessor leaves unclear whose coworker is meant.)",
+          "marks": "22122",
+          "problem": "Pairing เห็นว่า directly with เหรอคะ sounds slightly clunky here, and ได้ยินว่าเพื่อนที่ทำงานยังไม่ได้กินข้าวเหรอคะ or เห็นว่าเพื่อนที่ทำงานยังไม่ได้กินข้าวใช่ไหมคะ is more natural."
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "7977faf52a68c0d466b9c0fa92873705e919b35211b66ebd44dbb300677d6b19",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เขาว่าเพื่อนที่ทำงานยังไม่ได้กินข้าว จริงเหรอคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "7977faf52a68c0d466b9c0fa92873705e919b35211b66ebd44dbb300677d6b19",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "\"Did you hear that a coworker hasn't eaten yet?\" or \"I heard that a coworker hasn't eaten yet—really?\" (female polite ending). Note: Slightly awkward and ambiguous as Thai. Putting เหรอคะ directly at the end of a ได้ยินว่า clause makes it sound like it is questioning the act of hearing rather than confirming the rumor; to confirm hearsay, natural Thai usually says ...จริงเหรอคะ or ...ใช่ไหมคะ, or drops ได้ยินว่า. In addition, ยังไม่กินข้าว (\"still not eating / hasn't eaten yet\") feels slightly stiffer for secondhand news than ยังไม่ได้กินข้าว, and both the subject of ได้ยินว่า and whose coworker is meant are left unspecified.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "9fc1f75fb4e2fed59648904cb085e6d4199c82b18114bd53469f9765ac55820e",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เห็นว่าเพื่อนที่ทำงานยังไม่ได้กินข้าว จริงเหรอคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "9fc1f75fb4e2fed59648904cb085e6d4199c82b18114bd53469f9765ac55820e",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "\"I heard that (a/the) coworker(s) haven't eaten yet—is that right?\" (Female polite ending คะ.) Note: The spoken frame ได้ข่าวว่า...เหรอคะ (\"I heard that..., really?\") is natural for checking notable news or gossip, so pairing it with something mundane and immediate like ยังไม่ได้กินข้าว (\"hasn't eaten yet\") sounds oddly dramatic or pragmatic-mismatched unless joking. Also, เพื่อนที่ทำงาน is left unspecified (unclear whose coworker, which person, or singular vs. plural), making it strange to ask the listener to confirm a rumor about unspecified coworker(s) not having eaten yet. The ending เหรอคะ is female-only (no male option given), though correctly spelled for a polite spoken question.",
+          "marks": "12122",
+          "problem": "Using ได้ข่าวว่า (heard the news that) for something as ordinary as not having eaten yet sounds unnatural here, and เพื่อนที่ทำงาน leaves out 'your', making it unclear whose colleague she means."
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "06411a0f4a8f21fe282b867d56a382faec9578a06e2bf309bb6021a37929e6e3",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ได้ยินว่าเพื่อนที่ทำงานยังไม่ได้กินข้าว จริงไหมคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "06411a0f4a8f21fe282b867d56a382faec9578a06e2bf309bb6021a37929e6e3",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I heard that a/the coworker hasn't eaten yet—is that true? (or literally: Is it true that [you] heard a coworker hasn't eaten yet?) [female polite]. Note: The phrasing 'ได้ยินว่า ... ยังไม่ได้กินข้าวเหรอคะ' is natural everyday spoken Thai (using 'ได้ยินว่า ... เหรอคะ' to ask confirmation of something heard is very common, though with the subject dropped it can also literally read as 'Did you hear that...?'). What feels odd or vague is bare 'เพื่อนที่ทำงาน' ('friend at work / coworker'): without context or a specifier (whose coworker, which one, or singular vs. plural), it sounds slightly generic/textbook-like, and it refers strictly to a third party (it cannot be used to address the coworker you are speaking to).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
   "have-a-bigger-one": [
     {
       "textHash": "d50b2584d16ac6669fd41289d2382545f50d5f8df570788708e4acf05858ac26",
@@ -20757,6 +21193,58 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "have-you-eaten-older": [
+    {
+      "textHash": "d15c56dabf84830c87e5612349188f30cb3e29e9ee86bb8333743f6b21ab747d",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "พี่กินข้าวหรือยังครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "d15c56dabf84830c87e5612349188f30cb3e29e9ee86bb8333743f6b21ab747d",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Have you (older sibling / older person) eaten yet? (Polite male/female; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
+  "he-isnt-in": [
+    {
+      "textHash": "d636dee4cf2f9310ac7ec763296dbb11943c112a4cf524f710ecfe751dd878bb",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่อยู่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "d636dee4cf2f9310ac7ec763296dbb11943c112a4cf524f710ecfe751dd878bb",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "(He/she/they/I) isn't/aren't here / not in. (Polite male speaker; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
     }
   ],
   "headache": [
@@ -24483,6 +24971,32 @@
       "date": "2026-12-25"
     }
   ],
+  "how-was-your-day": [
+    {
+      "textHash": "7bc3c5fcdc004dfb37213b4a9afaec310689964b73567a83a62238c2cfcec5aa",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "วันนี้เป็นไงบ้างคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "7bc3c5fcdc004dfb37213b4a9afaec310689964b73567a83a62238c2cfcec5aa",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "How was today? / How's today going? (Polite female speaker; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
   "hows-it-going": [
     {
       "textHash": "49aa32df0520f161af00dfd9227ca5788b02d8e88bf92a70c4759f2da1a57808",
@@ -24573,6 +25087,82 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "i-hear-you-had-noodles": [
+    {
+      "textHash": "e9b891795dad43e78639099d0138a380ac1e38123281d7450d67d0bc4679c32a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ได้ข่าวว่าไปกินก๋วยเตี๋ยวมา จริงเหรอคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "e9b891795dad43e78639099d0138a380ac1e38123281d7450d67d0bc4679c32a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Word has it / I heard the news that (you/subject) went to eat noodles—really? (Polite female speaker. Note: grammatically acceptable in colloquial Thai, but ได้ข่าวว่า sounds playfully over-dramatic or gossipy for something as mundane as eating noodles; neutrally, ได้ยินว่า... or simply ไปกินก๋วยเตี๋ยวมาเหรอคะ is more natural.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
+  "i-know-already": [
+    {
+      "textHash": "5895d857f3cdf3cd4a078ef53b8c9efadff012cf2677ee9ac754218a9520a819",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "รู้ตั้งนานแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "5895d857f3cdf3cd4a078ef53b8c9efadff012cf2677ee9ac754218a9520a819",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "(I/subject) already know / knew it already. (Polite male speaker; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "c88351c7033e798baf552e22d4e2179014f667a50cf9c519119ec6f772fad454",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "รู้ตั้งนานแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "c88351c7033e798baf552e22d4e2179014f667a50cf9c519119ec6f772fad454",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "\"I already know.\" / \"I know that already.\" (male polite ending). Note: Natural, idiomatic everyday Thai with nothing wrong. Compared with a plain รู้แล้วครับ, อยู่แล้ว stresses that the speaker already knew beforehand (\"of course I know\"), which can carry a slightly blunt or dismissive edge depending on tone and context, though ครับ softens it.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
     }
   ],
   "i-remember": [
@@ -24845,6 +25435,58 @@
         }
       ],
       "date": "2026-12-27"
+    }
+  ],
+  "ill-open-the-room": [
+    {
+      "textHash": "3b7bdb01a4c8d5aacfbb354691a96add05d725b81064cc9eccf7131f7a0e88d0",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เดี๋ยวเปิดห้องให้ช่างเองค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "3b7bdb01a4c8d5aacfbb354691a96add05d725b81064cc9eccf7131f7a0e88d0",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'll open the room for the repairman/technician myself in a bit, okay. (Polite female speaker; natural in a condo/apartment/dorm context, though เปิดห้อง literally means 'open the room'—more explicitly เปิดประตูห้อง if avoiding the colloquial 'book a hotel room' sense.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
+  "ill-start-eating": [
+    {
+      "textHash": "6c25f88388a8ed12d51687c680304c25185fb1d85f8b15d4cdb43c6f5f9e6042",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "งั้นผมกินก่อนนะครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "6c25f88388a8ed12d51687c680304c25185fb1d85f8b15d4cdb43c6f5f9e6042",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "In that case, (I'll) go ahead and eat first, okay. (Polite male speaker; depending on context could also invite the listener to eat first; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
     }
   ],
   "im-a-chef": [
@@ -25453,6 +26095,32 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "im-married": [
+    {
+      "textHash": "95f7734b4f733a785b948dd1e0f44aeb9dd49dbbc4c9aaeca6decb0e98c96d9f",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "แต่งแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "95f7734b4f733a785b948dd1e0f44aeb9dd49dbbc4c9aaeca6decb0e98c96d9f",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "(I/subject) am/is already married. (Polite male/female; natural spoken shorthand for แต่งงานแล้ว in context, though without context แต่งแล้ว can also mean 'already dressed/made up'.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
     }
   ],
   "im-off-see-you": [
@@ -26535,6 +27203,32 @@
       "date": "2026-12-27"
     }
   ],
+  "is-golf-good": [
+    {
+      "textHash": "44bd10a189399e5c4acaf26f2391bcd32dc8d8d6b2f91b9986ceea9b0955cdc6",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "กอล์ฟต่อยมวยเก่งเหรอครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "44bd10a189399e5c4acaf26f2391bcd32dc8d8d6b2f91b9986ceea9b0955cdc6",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Is Golf good at boxing? (Polite male speaker; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
   "is-it-far": [
     {
       "textHash": "779c257eae6a9cf5572874c0a0af716e708966228dae2d77f596203daff2c084",
@@ -26803,6 +27497,32 @@
         }
       ],
       "date": "2026-12-27"
+    }
+  ],
+  "is-thailand-hot": [
+    {
+      "textHash": "3d26c8e5a42d2dc9e1b7a45354b709630e0463f4199ec99413244b571ec32210",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เมืองไทยร้อนไหมคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "3d26c8e5a42d2dc9e1b7a45354b709630e0463f4199ec99413244b571ec32210",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Is Thailand hot? (Polite female speaker; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
     }
   ],
   "is-the-internet-fast": [
@@ -27481,6 +28201,32 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "ive-eaten": [
+    {
+      "textHash": "bff89ac8d3835e3cb51bd6c6b6726a48fe95e02b31305b36942dd3ab60f09c39",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "กินแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "bff89ac8d3835e3cb51bd6c6b6726a48fe95e02b31305b36942dd3ab60f09c39",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "(I/subject) already ate. (Polite male/female; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
     }
   ],
   "ive-forgotten": [
@@ -30693,6 +31439,32 @@
       "date": "2026-12-26"
     }
   ],
+  "mint-and-beam": [
+    {
+      "textHash": "02fd3568fe274b3f22a8f90c98d4f9536e3f62dd626b9f50426ec1a3c55b4f1a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "นี่มิ้นท์กับบีมค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "02fd3568fe274b3f22a8f90c98d4f9536e3f62dd626b9f50426ec1a3c55b4f1a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "This is Mint, this is Beam. (Polite female speaker; natural spoken Thai for introducing two people.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
   "missed-my-bus": [
     {
       "textHash": "55402a5814d17b23653d224c0b7c704b1ab6899db3fa332ff8bcd1ee61cc5265",
@@ -31027,6 +31799,32 @@
         }
       ],
       "date": "2026-12-26"
+    }
+  ],
+  "my-daughter": [
+    {
+      "textHash": "ca02865a068c629e6b3faefbf39047b7b4de7aeca618ad0e22c3dfc5aac1647d",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ลูกสาวครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "ca02865a068c629e6b3faefbf39047b7b4de7aeca618ad0e22c3dfc5aac1647d",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "(My/a) daughter. (Polite male speaker; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
     }
   ],
   "my-friend-is-ill": [
@@ -32167,6 +32965,32 @@
       "date": "2026-12-25"
     }
   ],
+  "no-no": [
+    {
+      "textHash": "b506f7160c30ea7c11ceff64a838536ce077fbce840265150be57959fe4f657b",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เปล่าครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "b506f7160c30ea7c11ceff64a838536ce077fbce840265150be57959fe4f657b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "No. / Nothing. / Not at all. (Polite male/female; used to negate a question or assumption; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
   "no-pepper": [
     {
       "textHash": "9acfe6fb89de6cc9fbc1512ad716259a55906fbe5254b3d5b9f099e924439609",
@@ -33035,6 +33859,32 @@
       "date": "2026-12-25"
     }
   ],
+  "not-spicy-ready": [
+    {
+      "textHash": "e3596be89e74621345a85431fd3b95cac2b1fe80f39e517cd69e24a5c0797541",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่เผ็ดได้แล้วค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "e3596be89e74621345a85431fd3b95cac2b1fe80f39e517cd69e24a5c0797541",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Not spicy—it's ready now. (Polite female speaker. Note: natural only as food-stall vendor shorthand calling out that the non-spicy order is ready; if meant by a customer as 'Not spicy is fine' or 'Not spicy, please', it is wrong and should be ไม่เผ็ดก็ได้ค่ะ or เอาไม่เผ็ดค่ะ.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
   "not-sure": [
     {
       "textHash": "acc58093a096e41ff912d9527ecca636f8e46d17d2c8d4b8d7a1da3513c481dd",
@@ -33263,6 +34113,32 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "not-yet-come-along": [
+    {
+      "textHash": "12210c62e37d012935da43690062e5930ee2d62704e3ddf37cd8631e63cd9c48",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ยังเลยค่ะ ไปกินด้วยกันไหมคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "12210c62e37d012935da43690062e5930ee2d62704e3ddf37cd8631e63cd9c48",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Not yet at all. Want to go eat together? (Casual; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
     }
   ],
   "not-yet-hungry": [
@@ -34165,6 +35041,80 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "one-of-us-now": [
+    {
+      "textHash": "9e37f671a5acf2f81a7ac6f2a095803be83febae0b3737d434837612ad3cb59c",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เป็นคนซอยเราแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "9e37f671a5acf2f81a7ac6f2a095803be83febae0b3737d434837612ad3cb59c",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "This person is a person of our soi/alley now, you know. (Casual. Note: awkward as Thai—using change-of-state แล้ว with a noun predicate without a copula like เป็น or กลายเป็น sounds clipped/unnatural, and คนซอยเรา is less idiomatic than คนในซอยเรา or อยู่ซอยเรา.)",
+          "marks": "21122",
+          "problem": "Leaving out เป็น before a noun phrase with change-of-state แล้ว makes คนนี้คนซอยเราแล้วนะ sound clipped and awkward, whereas คนนี้เป็นคนในซอยเราแล้วนะ or คนนี้เป็นคนซอยเราแล้วนะ sounds natural."
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "dbb58213ce522373f1bcd57cd8d0855afcc767249cfe059196d637be3cedb829",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "คนนี้ก็คนซอยเราแล้ว",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "dbb58213ce522373f1bcd57cd8d0855afcc767249cfe059196d637be3cedb829",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "\"This person is a person of our soi (alley/lane) now, you know\"—or, reading ซอย as a transitive verb, \"This person is the one who slices/chops us now, you know\" (and in crude spoken Thai slang, ซอย + a person means to thrust into / bang someone). Note: Awkward and unintentionally suggestive as Thai. To say someone has moved into or belongs to your lane, natural Thai uses อยู่ซอยเราแล้วนะ, มาอยู่ซอยเราแล้วนะ, or เป็นคนในซอยเราแล้วนะ. Leaving out ใน makes เป็นคนซอยเรา fall into the standard เป็นคน + [verb] + เรา (\"is the one who [verbs] us\") pattern, creating the jarring slicing or vulgar sexual reading. (If ซอย was intended for ช่วย \"help\" or Isan ซ่อย, it is incorrect in standard Thai.)",
+          "marks": "11022",
+          "problem": "Dropping ใน in เป็นคนซอยเรา sounds unnatural and invites a verb reading of ซอย (slicing, or crude sexual slang for thrusting), whereas a Thai speaker would say คนนี้เป็นคนในซอยเราแล้วนะ or คนนี้เป็นคนซอยนี้แล้วนะ."
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "18862bea3c76656e5b93a5f9e70d902b6fd23bad98e1e309610e465408d5fabc",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เป็นคนซอยเราแล้ว",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "18862bea3c76656e5b93a5f9e70d902b6fd23bad98e1e309610e465408d5fabc",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "\"This person is already one of the people in our soi (alley/lane) now, you know.\" (Casual tone with นะ and no polite particle.) Note: Grammatically fine, but เป็นคนในซอยเราแล้ว frames living in the lane as an acquired identity/status—natural mainly as a playful remark (e.g., about someone who hangs around so much they're practically a local) or welcoming a newcomer as \"one of us.\" To simply say someone moved in or lives in our soi now, everyday Thai would more naturally use อยู่ซอยเราแล้วนะ or ย้ายมาอยู่ซอยเราแล้วนะ.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
     }
   ],
   "one-pad-thai": [
@@ -37549,6 +38499,32 @@
       "date": "2026-12-26"
     }
   ],
+  "power-was-out": [
+    {
+      "textHash": "aba34ce4b94c343b2fa432d7fd496a4db713ef849d76127c2535ec9365659a8c",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "วันนี้ไฟดับครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "aba34ce4b94c343b2fa432d7fd496a4db713ef849d76127c2535ec9365659a8c",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Today the power went out / is out. (Polite male/female; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
   "price-per-kilo": [
     {
       "textHash": "4703f191bc6fd75db1c2273912111c9290b6e4798a943f765e37efbb6baf6c32",
@@ -39371,6 +40347,32 @@
       "date": "2026-12-26"
     }
   ],
+  "shes-nine": [
+    {
+      "textHash": "a522cad9e18e23ecf52b79525978aef92778d1dd04854709a4ac2ba36573b11b",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เขาเพิ่งเก้าขวบเองครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "a522cad9e18e23ecf52b79525978aef92778d1dd04854709a4ac2ba36573b11b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Only nine years old. / Just nine years old. (Casual; natural spoken Thai, using the child age classifier ขวบ.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
   "shoes-off-here": [
     {
       "textHash": "f862840e92ec35fcb1f8df930203b02c8489186c91dc7b9bcc9da01eb1377f40",
@@ -40553,6 +41555,58 @@
       "date": "2026-12-27"
     }
   ],
+  "so-many-questions": [
+    {
+      "textHash": "f5cd564bf58fbac73758e65bb1dab42061cb7630bdf4772f696cbea635ef6766",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ถามเยอะจังครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "f5cd564bf58fbac73758e65bb1dab42061cb7630bdf4772f696cbea635ef6766",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "(You) ask so many questions! / You sure ask a lot! (Casual; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
+  "so-what-did-they-say": [
+    {
+      "textHash": "70b3e6c775ca581916357cf3c4514c49ef92528dea4683dea2f0f714cb939f9c",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เขาว่าไงคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "70b3e6c775ca581916357cf3c4514c49ef92528dea4683dea2f0f714cb939f9c",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "And what did he/she/they say? (Polite female speaker; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
   "softer-please": [
     {
       "textHash": "1e72b0a14bcfdbe0e9f029dede71216d08b858ef7431d1149376bf7b889ee3c2",
@@ -41141,6 +42195,32 @@
         }
       ],
       "date": "2026-12-27"
+    }
+  ],
+  "sounds-good": [
+    {
+      "textHash": "9a9c3cd10e3192a5952ef38e22b255060bd6ecb5d3c64cd6a3911853231e5e58",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "น่าอร่อยจังค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "9a9c3cd10e3192a5952ef38e22b255060bd6ecb5d3c64cd6a3911853231e5e58",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "(It) looks so delicious! (Polite female speaker; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
     }
   ],
   "speak-a-little-thai": [
@@ -43701,6 +44781,58 @@
       "date": "2026-12-25"
     }
   ],
+  "they-said-eaten": [
+    {
+      "textHash": "788dd1060e4eeb58d4afeb1446aefdee945451fd6603d3ea6ab203fb7791c27a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เขาบอกว่ากินแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "788dd1060e4eeb58d4afeb1446aefdee945451fd6603d3ea6ab203fb7791c27a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "He/she/they said (he/she/they) already ate. (Polite male/female; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
+  "they-spoke-fast": [
+    {
+      "textHash": "3e457032eedee718a2b3f2db0624f683f8c752559fc5a97517c093e45a666e11",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เขาพูดเร็ว ผมฟังไม่ทันครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "3e457032eedee718a2b3f2db0624f683f8c752559fc5a97517c093e45a666e11",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "He/she/they speak(s) fast; (I) can't follow/catch it. (Polite male/female; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
   "think-so-too": [
     {
       "textHash": "ec23b67347c5e3398ded2f1e4bf9d8e16acf310fb56aa3a032acc98038acf9f6",
@@ -43791,6 +44923,32 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "this-is-bank": [
+    {
+      "textHash": "6baa4e1257716dfc695c06549725a758b38c11b367f591106a38cdd33a55d6ea",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "นี่แบงค์ เพื่อนผมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "6baa4e1257716dfc695c06549725a758b38c11b367f591106a38cdd33a55d6ea",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "This is Bank, my friend. (Polite male speaker; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
     }
   ],
   "this-is-my-friend": [
@@ -46243,6 +47401,32 @@
       "date": "2026-12-25"
     }
   ],
+  "want-it-spicy": [
+    {
+      "textHash": "46555cbfbbed26ae5774d35ee29954f0fd9ac889b1e3e7d4818704458c0ddb53",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เอาเผ็ดไหมคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "46555cbfbbed26ae5774d35ee29954f0fd9ac889b1e3e7d4818704458c0ddb53",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you want it spicy? (Polite female speaker; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
   "want-to-come-along": [
     {
       "textHash": "11322b2ce447d5ca4c1fc45cf95a63064c406e78e0ce90bd1611f217c836de85",
@@ -46649,6 +47833,32 @@
       "date": "2026-12-26"
     }
   ],
+  "wasnt-it-good": [
+    {
+      "textHash": "0a5b27a2b2faedb00d57738f10711e1cafed77be9ffefd9558d35b9ba7cf973b",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่อร่อยเหรอคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "0a5b27a2b2faedb00d57738f10711e1cafed77be9ffefd9558d35b9ba7cf973b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Isn't it delicious? / Does it not taste good? (Polite female speaker; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
   "water-is-cold": [
     {
       "textHash": "bbffc81e38c760abd64cb11e617dbb5a0fc038dfcd930f1c49e929360eb8c168",
@@ -46877,6 +48087,110 @@
         }
       ],
       "date": "2026-12-26"
+    }
+  ],
+  "went-for-a-walk": [
+    {
+      "textHash": "0dea65e7d48b9dcccf662491b488247577a1afd99174481a38cd9bb3ee5359a0",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไปเดินเล่นมาครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "0dea65e7d48b9dcccf662491b488247577a1afd99174481a38cd9bb3ee5359a0",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "(I/subject) went for a walk / went strolling around (and came back). (Polite male/female; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
+  "went-to-7-eleven": [
+    {
+      "textHash": "c199979aa066a3bb0e3e5d8ae35d74f270d56692b76c86d831c3771402f0661b",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไปเซเว่นมาครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "c199979aa066a3bb0e3e5d8ae35d74f270d56692b76c86d831c3771402f0661b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "(I/subject) went to 7-Eleven (and came back). (Polite male/female; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
+  "went-to-the-mall": [
+    {
+      "textHash": "d523bb904dce309cfe80df571c8865167564cdc5751ca31e182d22240d1a593e",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไปเดินห้างมาครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "d523bb904dce309cfe80df571c8865167564cdc5751ca31e182d22240d1a593e",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "(I/subject) went strolling around the mall (and came back). (Polite male/female; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    }
+  ],
+  "went-to-work": [
+    {
+      "textHash": "60b17f74d0eb78636e3e0cc5f6959cdcc0d74d707f550a295f3a59c612961096",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไปทำงานมาครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "60b17f74d0eb78636e3e0cc5f6959cdcc0d74d707f550a295f3a59c612961096",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "(I/subject) went to work (and came back). (Polite male/female; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
     }
   ],
   "what-a-pity": [
@@ -47359,6 +48673,32 @@
         }
       ],
       "date": "2026-12-26"
+    }
+  ],
+  "what-last-night": [
+    {
+      "textHash": "a0b0eca8194e027def7232fe66fb4abc1699f0b834696518926ef8e8390fed98",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เมื่อวานตอนเย็นกินอะไรคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "a0b0eca8194e027def7232fe66fb4abc1699f0b834696518926ef8e8390fed98",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "What did (you/subject) eat yesterday evening? (Polite female speaker; natural spoken Thai, though เมื่อวานตอนเย็น or เย็นเมื่อวาน is slightly more common than เมื่อวานเย็น.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
     }
   ],
   "what-time": [
@@ -48981,6 +50321,32 @@
         }
       ],
       "date": "2026-12-27"
+    }
+  ],
+  "where-were-you-today": [
+    {
+      "textHash": "b9910ec6627abfc89f7ab5018d161e24572af12e6aaa512c53a9cc5c90cd88ed",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "วันนี้ไปไหนมาคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "b9910ec6627abfc89f7ab5018d161e24572af12e6aaa512c53a9cc5c90cd88ed",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Where did (you/subject) go today? (Polite male/female; natural spoken Thai.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
     }
   ],
   "which-bus-old-town": [

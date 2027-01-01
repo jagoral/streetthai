@@ -1,0 +1,82 @@
+import type { StudioPack, Voice } from "@streetthai/content";
+import {
+  isUnspokenAfter,
+  creditLimit,
+  creditsOf,
+  estimatedCredits,
+  speechCredits,
+} from "./credit-meter.ts";
+import { cardsOf } from "./library-item.ts";
+import { cardLines } from "./map-lines.ts";
+import type { EarlierReport } from "./parse/item-report.ts";
+import type { Spending } from "./parse/spending.ts";
+
+/** An item with a line that still has to be spoken. */
+export interface PlannedItem {
+  readonly id: string;
+  readonly voices: readonly Voice[];
+  readonly credits: number;
+}
+
+export interface RecordingPlan {
+  /** Every item of the run, those included that have all their clips. */
+  readonly ids: readonly string[];
+  readonly spoken: readonly PlannedItem[];
+  /** The items that no longer fit, in their order. Another run records them once there are credits. */
+  readonly later: readonly PlannedItem[];
+  /** What the run will cost, the times of the clips included. */
+  readonly estimated: number;
+}
+
+export async function planRecording({
+  pack,
+  spent,
+  earlierReports,
+  stopsWhenCreditsRunOut,
+}: PlanRequest): Promise<RecordingPlan> {
+  const isMissing = isUnspokenAfter(earlierReports);
+  const missing = cardsOf(pack).flatMap(([id, card]): PlannedItem[] => {
+    const lines = cardLines(card).filter(isMissing);
+    if (lines.length === 0) return [];
+    const credits = Math.ceil(
+      speechCredits(
+        lines.map(({ line }) => line.thai),
+        spent,
+      ),
+    );
+    return [{ id, voices: lines.map(({ voice }) => voice), credits }];
+  });
+  let left = creditLimit - creditsOf(spent) - keptForSecondTakes;
+  const end = missing.findIndex(({ credits }) => {
+    left -= credits;
+    return stopsWhenCreditsRunOut && left < 0;
+  });
+  const spoken = end === -1 ? missing : missing.slice(0, end);
+  const later = missing.slice(spoken.length);
+  const waits = new Set(later.map(({ id }) => id));
+  const ids = cardsOf(pack)
+    .map(([id]) => id)
+    .filter((id) => !waits.has(id));
+  const estimated = await estimatedCredits(onlyItems(pack, ids), spent, earlierReports);
+  return { ids, spoken, later, estimated };
+}
+
+const keptForSecondTakes = 100;
+
+export function onlyItems(pack: StudioPack, only: readonly string[] | undefined): StudioPack {
+  if (only === undefined) return pack;
+  return {
+    ...pack,
+    phrases: pack.phrases.filter(({ id }) => only.includes(id)),
+    prices: pack.prices.filter(({ id }) => only.includes(id)),
+    dishes: pack.dishes.filter(({ slug }) => only.includes(slug)),
+    words: pack.words.filter(({ id }) => only.includes(id)),
+  };
+}
+
+interface PlanRequest {
+  readonly pack: StudioPack;
+  readonly spent: Spending;
+  readonly earlierReports: readonly EarlierReport[];
+  readonly stopsWhenCreditsRunOut: boolean;
+}

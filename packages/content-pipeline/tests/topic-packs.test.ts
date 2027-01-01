@@ -538,6 +538,22 @@ describe("a published word", () => {
     expect(refreshed(aiApproved(written), "places").words).toEqual([{ ...item, lines }]);
   });
 
+  test("of one voice takes the English too, and stays as it is when its text has both", () => {
+    const words = pack.words.map(({ lines: { female: _hers, ...his }, ...word }) => ({
+      ...word,
+      lines: his,
+    }));
+    const alone = library([{ ...pack, words }]);
+    const his = withTopic(alone, "places", (topic) => ({
+      ...topic,
+      items: topic.items.map((one) => (one.kind === "word" ? { ...one, voice: "male" } : one)),
+    }));
+    const texts = written.texts;
+    const expected = [{ ...item, lines: { male: lines.male } }];
+    expect(refreshed(aiApproved({ ...his, texts }), "places").words).toEqual(expected);
+    expect(refreshed(aiApproved({ ...alone, texts }), "places").words).toEqual(words);
+  });
+
   test("stays as it is until its text is approved", () => {
     expect(refreshed(written, "places").words).toEqual(pack.words);
   });

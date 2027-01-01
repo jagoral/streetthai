@@ -1,5 +1,6 @@
-/** Words whose Sound Spelling chapters 06-07 or the golden corpus already fix, syllables joined by hyphens. */
-export const knownSpellings: ReadonlyMap<string, string> = new Map([
+const spellingsOfTheDictionary = [["ได้ยิน", "dâi-yin"]] as const;
+
+const spellingsOfTheChaptersAndTheCorpus = [
   ["ห้อง", "hɔ̂ng"],
   ["แป๊บ", "bpɛ́p"],
   ["ทั้งหมด", "táng-mòt"],
@@ -29,4 +30,9 @@ export const knownSpellings: ReadonlyMap<string, string> = new Map([
   ["เหนื่อย", "nʉ̀ai"],
   ["สแกน", "sà-gɛɛn"],
   ["เงินสด", "ngən-sòt"],
+] as const;
+
+export const knownSpellings: ReadonlyMap<string, string> = new Map([
+  ...spellingsOfTheChaptersAndTheCorpus,
+  ...spellingsOfTheDictionary,
 ]);

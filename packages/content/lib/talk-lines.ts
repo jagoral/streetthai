@@ -21,8 +21,11 @@ import {
   type Voice,
 } from "./schema.ts";
 
-/** Who may hear a line outside a talk: everybody, somebody with the Thailand Pass, or nobody yet, for a Core Word. */
-export type TalkLineAccess = PhraseAccess | "core";
+/**
+ * Who may hear a line outside a talk: everybody, somebody with the Thailand Pass, or nobody yet. Nobody yet is `core`
+ * for a Core Word and `talk` for a line that was recorded only for the talks.
+ */
+export type TalkLineAccess = PhraseAccess | (typeof accessInNoList)[keyof typeof accessInNoList];
 
 export interface TalkLine {
   readonly id: string;
@@ -105,7 +108,9 @@ const storedTalkLinesSchema = z.strictObject({
   otherIdsByPack: z.record(z.string(), z.array(z.string())),
 });
 
-const coreWordsPack = "core-words";
+const accessInNoList = { "core-words": "core", "talk-only-lines": "talk" } as const;
+
+const accessOfPack: ReadonlyMap<string, TalkLineAccess> = new Map(Object.entries(accessInNoList));
 
 const wordSetOfHobbies = "free-time-activities";
 
@@ -177,7 +182,8 @@ function accessOf(
   { id, packId }: PackLine,
   { openPacks, topics, wordSets }: TalkLineSource,
 ): TalkLineAccess {
-  if (packId === coreWordsPack) return "core";
+  const ownLabel = accessOfPack.get(packId);
+  if (ownLabel !== undefined) return ownLabel;
   const holderId = id.startsWith("hobby-") ? wordSetOfHobbies : packId;
   const holder = [...topics, ...wordSets].find((one) => one.id === holderId);
   if (holder !== undefined) return holder.access;

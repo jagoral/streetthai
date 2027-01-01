@@ -1,8 +1,5 @@
 import { stallPhrases, type PhraseSummary } from "@streetthai/content";
 
-/** The name of the talk at the drinks stall, on its row and in the title of its page. */
-export const stallTitle = "Talk at the drinks stall";
-
 const ownLines = Object.values(stallPhrases);
 
 /** What the row says under the name once the talk is open. */

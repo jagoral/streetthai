@@ -360,6 +360,18 @@ describe("Cues, Word Meanings and Build-ups", () => {
       true,
     );
   });
+
+  test.each([
+    ["one that both say", { male: maleLine, female: femaleLine }, []],
+    ["one that only a woman says", { female: femaleLine }, []],
+    ["one that only a man says", { male: maleLine }, []],
+    ["one that nobody says", {}, ["lines"]],
+    ["a man's line with a woman's ending", { male: femaleLine }, ["lines.male.particle"]],
+  ])("a word is %s", (_who, lines, wrong) => {
+    const word = { id: "sounds-good", status: "generated", meaning: "Sounds good!", lines };
+    const issues = wordCardSchema.safeParse(word).error?.issues ?? [];
+    expect(issues.map(({ path }) => path.join("."))).toEqual(wrong);
+  });
 });
 
 function parses(steps: readonly object[]): boolean {

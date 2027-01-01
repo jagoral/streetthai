@@ -3,6 +3,7 @@ import type { NewVerbLine } from "@streetthai/content/verb-lines";
 import type { Tone } from "@streetthai/ui";
 import type { PhraseBrief } from "../../parse/manifest.ts";
 import type { people } from "./people.ts";
+import type { talkPeople } from "./talk-people.ts";
 import type { verbFamilies } from "./verb-families.ts";
 
 /** One phrase to record, described in English only. */
@@ -169,6 +170,15 @@ export interface CoreLine extends MapWord, Pick<NewVerbLine, "sentence" | "situa
   readonly isPiece?: true;
 }
 
+/** Without `saidBy` the Learner says it, in the voice they chose. */
+export interface TalkOnlyLine extends Omit<CoreLine, "isPiece"> {
+  /** One or more people of one voice make it a line of that voice alone. */
+  readonly saidBy?: readonly [TalkPersonId, ...TalkPersonId[]];
+  readonly leavesOutPoliteWord?: true;
+  readonly hint?: string;
+  readonly likedSoundSpelling: string;
+}
+
 /** The same kinds as a `VerbUseSource` has, and a word that the library has anyway. */
 export type CoreUse =
   | { readonly line: string }
@@ -189,6 +199,8 @@ export interface ToneItem extends MapWord {
 }
 
 export type PersonId = keyof typeof people;
+
+export type TalkPersonId = keyof typeof talkPeople;
 
 export type VerbFamily = keyof typeof verbFamilies;
 

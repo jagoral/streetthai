@@ -1,4 +1,5 @@
 import {
+  hasBothVoices,
   parseStudioPack,
   type ContentCatalog,
   type StudioPack,
@@ -51,7 +52,8 @@ export const drawnSets = new Map([
 ]);
 /** Three lines for "go", "work" and "wait", with the sound of other words. */
 export const uses: readonly VerbUse[] = parseStudioPack(frozenActions)
-  .words.slice(2, 5)
+  .words.filter(hasBothVoices)
+  .slice(2, 5)
   .map(({ lines: said }, index) => ({
     id: `use-${index}`,
     meaning: ["What do you do?", "I work online", "What did you do before?"][index] ?? "",

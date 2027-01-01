@@ -394,6 +394,27 @@
       "date": "2026-12-27"
     }
   ],
+  "again-already": [
+    {
+      "textHash": "af3fe2497353dc0f16a03d7677aaa76ecd2d9b7817f370afa5e721daaaaf46fd",
+      "backTranslation": {
+        "line": "Again?",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
+    }
+  ],
   "aircon-not-cold": [
     {
       "textHash": "f92de2869ba6f4865d52577b72663a5adccddd63bcca4401c26575c5e84c7b8a",
@@ -786,6 +807,48 @@
       "date": "2026-12-27"
     }
   ],
+  "and-you-golf": [
+    {
+      "textHash": "64ef6a5ded8592e32836a5d3143d597b83fafa4f95d794ff0ee09cb66c936ea6",
+      "backTranslation": {
+        "line": "And what about you, Golf? (Said to Golf; it could also mean 'And what about Golf?' if he is someone else.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
+    }
+  ],
+  "and-you-ploy": [
+    {
+      "textHash": "20fd5f0bce96fbcb6d122096bf310509c937aca823edc6d509733ca23afa2d9f",
+      "backTranslation": {
+        "line": "And what about you, Ploy? (Said to Ploy; it could also mean 'And what about Ploy?' if she is someone else.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
+    }
+  ],
   "another-pillow": [
     {
       "textHash": "41eb75f4e470f2f099d3a0668d12d83ba98d9c0c850231d4486dc40d84e6bfd3",
@@ -932,6 +995,27 @@
       ],
       "better": null,
       "date": "2026-12-25"
+    }
+  ],
+  "are-you-married": [
+    {
+      "textHash": "213f205235088296d61487891e19afc0420a80d8e1c93df8ce6ece45194dd082",
+      "backTranslation": {
+        "line": "Are you married yet?",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
     }
   ],
   "are-you-tired": [
@@ -3051,6 +3135,29 @@
       ],
       "better": null,
       "date": "2026-12-26"
+    }
+  ],
+  "called-home": [
+    {
+      "textHash": "5f64a3a683b4a219985bd7852e3cbc45ea706d85483bb91da31d7c3ec06a575e",
+      "backTranslation": {
+        "line": "I talked to my family on the phone today. (Literally 'the people at home'.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The neighbour has just asked about today, so repeating 'today' at the start is not needed. People would answer with the call alone."
+      ],
+      "better": "โทรคุยกับที่บ้านมาครับ",
+      "date": "2027-01-01"
     }
   ],
   "came-alone": [
@@ -11600,6 +11707,29 @@
       "date": "2026-12-27"
     }
   ],
+  "did-paperwork": [
+    {
+      "textHash": "f767d5ae0df44e2b9a3d67f7bb2b869615b2d68b6eeac4c7664d1762338f8732",
+      "backTranslation": {
+        "line": "I've been out getting some paperwork done. (Such as papers at an office; which papers isn't said.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The Thai says that the speaker went out, got papers done and is back. The card's 'I had paperwork to do' can mean work at one's own desk, and it loses the going and coming back, which the question was about."
+      ],
+      "better": null,
+      "date": "2027-01-01"
+    }
+  ],
   "didnt-mean-to": [
     {
       "textHash": "9cad74310d9b814704b3029851703bc7aeea09e1377b84089f976c2c58f0404f",
@@ -12280,6 +12410,27 @@
       "date": "2026-12-27"
     }
   ],
+  "dont-let-him-know": [
+    {
+      "textHash": "8592e269bf71e1ec876e42fa10717cfe219eb5cc0dcd5d9f16b8f5b5a2163e10",
+      "backTranslation": {
+        "line": "Don't let Uncle find out, okay? ('Uncle' can be a real uncle or any older man they both know. Casual, no polite word.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
+    }
+  ],
   "dont-like-running": [
     {
       "textHash": "f97ee18141f1f94bb6783fb3b6717fc6a79ec3eaf079e76e30e8890f870462d5",
@@ -12468,6 +12619,27 @@
       "date": "2026-12-25"
     }
   ],
+  "dont-you-like-mango": [
+    {
+      "textHash": "f304708a54f9f65996d26dc24bb444461581b65dc4d1285ac40777343504fff3",
+      "backTranslation": {
+        "line": "I heard you don't like mango, is that right?",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
+    }
+  ],
   "door-wont-close": [
     {
       "textHash": "ce4b35bf0e10385b6df24ca125f6eabe05cc916e9e30b5e3d354ef863c4751dd",
@@ -12550,6 +12722,29 @@
       "date": "2026-12-25"
     }
   ],
+  "each-fifteen-baht": [
+    {
+      "textHash": "0c9b4b300ed832518ac778a89fe5d5a408cab3b055f22327376df2d262a1ee69",
+      "backTranslation": {
+        "line": "They're fifteen baht each.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Brevity: market sellers very often leave out the word for baht when they answer a price question, and the shorter line with the polite particle is just as respectful. The full line is also common and is clearer for a foreign customer, so this is a small point and not an error."
+      ],
+      "better": null,
+      "date": "2027-01-01"
+    }
+  ],
   "eat-here": [
     {
       "textHash": "8a27e6bdfb73cd333560b7d54da82c069cd6f571f1c655ac2f5c988ce51bad83",
@@ -12569,6 +12764,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "eat-it-like-this": [
+    {
+      "textHash": "5da2988fdf7f70b84342932d29707c9972218db662d94e22d5927450a28c01ac",
+      "backTranslation": {
+        "line": "You eat it like this. (A woman showing how it is eaten; without the situation it could also be 'I eat it like this'.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
     }
   ],
   "eat-jee": [
@@ -12999,6 +13215,27 @@
       "date": "2026-12-27"
     }
   ],
+  "everybody-knows": [
+    {
+      "textHash": "5a1d815d1e2b85a7b74b1a10a0280922a406c6d4d2553bcfa0740e51f15761b5",
+      "backTranslation": {
+        "line": "They all know already. / Everybody knows by now.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
+    }
+  ],
   "everyone-is-kind": [
     {
       "textHash": "718daa49fb164cd1fd9e76b02ea5976a715133feb2f211f0acd4e4caebf21b3c",
@@ -13341,6 +13578,27 @@
       "date": "2026-12-25"
     }
   ],
+  "free-this-evening": [
+    {
+      "textHash": "1a0564ddcd5f3b2a3bc847036b4c667115d7b88ea76c524fb14c0b50a8e80838",
+      "backTranslation": {
+        "line": "I'm free this evening now. (A woman letting someone know; 'now' suggests she was not free before. Who is free is not said, but it sounds like the speaker.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
+    }
+  ],
   "free-tonight": [
     {
       "textHash": "ceae3258dca31171e7ab7be9b6a6a30dd807b6291e96d085c87659fada053674",
@@ -13444,6 +13702,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "friends-birthday": [
+    {
+      "textHash": "84d4220600e505eae542a68c653ab215418b30a6e20f047a580237f7cf6d829b",
+      "backTranslation": {
+        "line": "I've been to a friend's birthday party.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
     }
   ],
   "from-australia": [
@@ -14968,6 +15247,93 @@
       "date": "2026-12-25"
     }
   ],
+  "hasnt-your-colleague-eaten": [
+    {
+      "textHash": "d3fe55ec81651a25db245c10eac4f107a564c97473fb1f071ac8bb2d51c21f72",
+      "backTranslation": {
+        "line": "I hear that your friend at work hasn't eaten yet, is that right? (A bit odd and heavy when said aloud: 'I gather that' together with a surprised question. Whose colleague, and whether it is one or several, isn't said.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 1,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The line is heavy when said aloud: a hearsay opening, a long subject, a long 'has not yet' and a surprised question ending all in one breath.",
+        "The 'not yet' part has a shorter form that is just as common and polite.",
+        "The opening is explained as 'see that' in the Word Meanings, while the card says 'I hear'. A learner cannot tell why. An opening that is literally about hearing news would agree with the card."
+      ],
+      "better": "ได้ข่าวว่าเพื่อนที่ทำงานยังไม่กินข้าวเหรอคะ",
+      "date": "2027-01-01"
+    },
+    {
+      "textHash": "7977faf52a68c0d466b9c0fa92873705e919b35211b66ebd44dbb300677d6b19",
+      "backTranslation": {
+        "line": "I hear your friend from work hasn't eaten yet, is that right? (Polite, female speaker. The Thai does not say whose co-worker it is; the listener's is the natural guess. It can be one co-worker or several. The grammar is fine, but it is a slightly odd thing to have 'heard' about somebody, so it sounds like checking a bit of news.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 1,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The plain 'still not eat' is understood, but it can also be heard as 'is not eating yet', a choice to wait. For news that somebody has not eaten yet, a local more often adds the small word that marks a thing as not having happened, between 'not' and 'eat'."
+      ],
+      "better": "ได้ยินว่าเพื่อนที่ทำงานยังไม่ได้กินข้าวเหรอคะ",
+      "date": "2027-01-01"
+    },
+    {
+      "textHash": "9fc1f75fb4e2fed59648904cb085e6d4199c82b18114bd53469f9765ac55820e",
+      "backTranslation": {
+        "line": "I hear your coworkers haven't eaten yet, is that right? (Polite, female speaker. Thai does not say whose coworkers or how many: it could be one coworker or several, most likely the listener's. \"I hear that...\" is a slightly newsy, teasing way to bring up something as small as not having eaten, but it is understandable.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 1,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The opening 'I got news that' is a real and common gossip opener, but it is normally used for actual news, such as a wedding, a new job or a move. For something as small as a colleague not having eaten, it sounds teasing or a bit exaggerated. A chatty landlady would more likely use the lighter everyday hearsay opener, the one built on the verb 'see' that means 'I gather that' or 'they say that'.",
+        "Minor, no point taken: the Word Meanings end at 'is it' and do not show the polite female word at the end of the line."
+      ],
+      "better": "เห็นว่าเพื่อนที่ทำงานยังไม่ได้กินข้าวเหรอคะ",
+      "date": "2027-01-01"
+    },
+    {
+      "textHash": "06411a0f4a8f21fe282b867d56a382faec9578a06e2bf309bb6021a37929e6e3",
+      "backTranslation": {
+        "line": "I heard your colleague hasn't eaten yet, is that right? (Polite, female speaker, checking something she was told. Thai doesn't say whose colleague it is, or whether it is one or several; asked as a question like this, it sounds like the listener's colleague. The words are clear and natural, but it is a slightly unusual thing to have heard about and ask, so out of context a listener may wonder why she asks.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
+    }
+  ],
   "have-a-bigger-one": [
     {
       "textHash": "91bae06b972e26856568d54f97a103fce32a15c75f96d39ba2644995151b7415",
@@ -16038,6 +16404,48 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    }
+  ],
+  "have-you-eaten-older": [
+    {
+      "textHash": "d15c56dabf84830c87e5612349188f30cb3e29e9ee86bb8333743f6b21ab747d",
+      "backTranslation": {
+        "line": "Have you eaten yet? (A man to someone a bit older, whom he calls 'phi'.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
+    }
+  ],
+  "he-isnt-in": [
+    {
+      "textHash": "d636dee4cf2f9310ac7ec763296dbb11943c112a4cf524f710ecfe751dd878bb",
+      "backTranslation": {
+        "line": "He's not here. / He's not in. (Who isn't said; it could be he, she or they.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
     }
   ],
   "headache": [
@@ -18729,6 +19137,27 @@
       "date": "2026-12-24"
     }
   ],
+  "how-was-your-day": [
+    {
+      "textHash": "7bc3c5fcdc004dfb37213b4a9afaec310689964b73567a83a62238c2cfcec5aa",
+      "backTranslation": {
+        "line": "How are you today? / How was your day?",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
+    }
+  ],
   "hows-it-going": [
     {
       "textHash": "fe792d9d184975de3a46d18651c79983689fad9a518c60aa04f6e2ad2afbe9f8",
@@ -18791,6 +19220,72 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    }
+  ],
+  "i-hear-you-had-noodles": [
+    {
+      "textHash": "e9b891795dad43e78639099d0138a380ac1e38123281d7450d67d0bc4679c32a",
+      "backTranslation": {
+        "line": "I heard you went to eat noodles, is that right? (Noodle soup, kuaytiaw.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
+    }
+  ],
+  "i-know-already": [
+    {
+      "textHash": "5895d857f3cdf3cd4a078ef53b8c9efadff012cf2677ee9ac754218a9520a819",
+      "backTranslation": {
+        "line": "I already knew that. (A man speaking; he knew it all along.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The Thai says 'I already knew that', which is what Bank wants to say. The card says only 'I know', which loses that he knew it all along.",
+        "The Word Meaning 'right now' for the middle word misleads: here it shows a state that has been going on, not this moment."
+      ],
+      "better": null,
+      "date": "2027-01-01"
+    },
+    {
+      "textHash": "c88351c7033e798baf552e22d4e2179014f667a50cf9c519119ec6f772fad454",
+      "backTranslation": {
+        "line": "I already know. / I knew that already. (Polite, male speaker. The Thai does not say who knows; with nothing else said, it is taken as 'I'. It can sound a little curt, like 'you didn't need to tell me'.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The English meaning on the card, 'I know', is weaker than the Thai and than the Word Meanings, which both say that he knew it before he was told. 'I already knew' or 'I knew all along' would agree with them. The Thai itself needs no change."
+      ],
+      "better": null,
+      "date": "2027-01-01"
     }
   ],
   "i-remember": [
@@ -18988,6 +19483,51 @@
       "problems": [],
       "better": null,
       "date": "2026-12-27"
+    }
+  ],
+  "ill-open-the-room": [
+    {
+      "textHash": "3b7bdb01a4c8d5aacfbb354691a96add05d725b81064cc9eccf7131f7a0e88d0",
+      "backTranslation": {
+        "line": "I'll open the room for the repairman myself, okay? (A woman saying she will let the repairman or technician in, so the other person doesn't have to.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 1,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The line never says who opens the room. Right after the learner asked what to do, 'open the room for the technician oneself, okay?' can also be heard as telling the learner to do it. Here a landlady would normally name herself with the family word she uses for herself.",
+        "The meaning on the card leaves out 'myself', although the Word Meanings have it and it is the point of the offer: the learner doesn't have to do anything."
+      ],
+      "better": "เดี๋ยวป้าเปิดห้องให้ช่างเองค่ะ",
+      "date": "2027-01-01"
+    }
+  ],
+  "ill-start-eating": [
+    {
+      "textHash": "6c25f88388a8ed12d51687c680304c25185fb1d85f8b15d4cdb43c6f5f9e6042",
+      "backTranslation": {
+        "line": "In that case I'll go ahead and eat. (Two meanings: the speaker politely says he will start eating first, or he tells the other person 'then eat first'. The first one is more likely.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
     }
   ],
   "im-a-chef": [
@@ -19356,6 +19896,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "im-married": [
+    {
+      "textHash": "95f7734b4f733a785b948dd1e0f44aeb9dd49dbbc4c9aaeca6decb0e98c96d9f",
+      "backTranslation": {
+        "line": "Yes, I'm married. (Literally 'already married'; a man answering a question.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
     }
   ],
   "im-off-see-you": [
@@ -20134,6 +20695,30 @@
       "date": "2026-12-27"
     }
   ],
+  "is-golf-good": [
+    {
+      "textHash": "44bd10a189399e5c4acaf26f2391bcd32dc8d8d6b2f91b9986ceea9b0955cdc6",
+      "backTranslation": {
+        "line": "Are you good at boxing, Golf? (It could also mean 'Is Golf good at boxing?' if Golf is someone else.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Heard without the scene, the first reading is a question to Golf himself, because a name at the start often means 'you'. Nothing in the line shows that he is being talked about.",
+        "Bank doubts Golf's claim, but the line is a neutral question. A word for 'really' would carry the doubt and also make it clear that Golf is not the listener."
+      ],
+      "better": "กอล์ฟต่อยมวยเก่งจริงไหมครับ",
+      "date": "2027-01-01"
+    }
+  ],
   "is-it-far": [
     {
       "textHash": "ce648aa77981bcf40b31a934fec67de7f8eab5d998082708152c181f8b87cdf7",
@@ -20312,6 +20897,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-27"
+    }
+  ],
+  "is-thailand-hot": [
+    {
+      "textHash": "3d26c8e5a42d2dc9e1b7a45354b709630e0463f4199ec99413244b571ec32210",
+      "backTranslation": {
+        "line": "Is Thailand hot? (As in 'Do you find Thailand hot?')",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
     }
   ],
   "is-the-internet-fast": [
@@ -20636,6 +21242,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    }
+  ],
+  "ive-eaten": [
+    {
+      "textHash": "bff89ac8d3835e3cb51bd6c6b6726a48fe95e02b31305b36942dd3ab60f09c39",
+      "backTranslation": {
+        "line": "I've already eaten.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
     }
   ],
   "ive-forgotten": [
@@ -23216,6 +23843,27 @@
       "date": "2026-12-26"
     }
   ],
+  "mint-and-beam": [
+    {
+      "textHash": "02fd3568fe274b3f22a8f90c98d4f9536e3f62dd626b9f50426ec1a3c55b4f1a",
+      "backTranslation": {
+        "line": "This is Mint, and this is Beam. (A woman introducing two people.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
+    }
+  ],
   "missed-my-bus": [
     {
       "textHash": "55402a5814d17b23653d224c0b7c704b1ab6899db3fa332ff8bcd1ee61cc5265",
@@ -23470,6 +24118,27 @@
       ],
       "better": "เกิดเดือนพฤษภาครับ",
       "date": "2026-12-26"
+    }
+  ],
+  "my-daughter": [
+    {
+      "textHash": "ca02865a068c629e6b3faefbf39047b7b4de7aeca618ad0e22c3dfc5aac1647d",
+      "backTranslation": {
+        "line": "My daughter. / It's my daughter. (A man speaking; whose daughter isn't said, but it sounds like his own.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
     }
   ],
   "my-friend-is-ill": [
@@ -24124,6 +24793,27 @@
       "date": "2026-12-24"
     }
   ],
+  "no-no": [
+    {
+      "textHash": "b506f7160c30ea7c11ceff64a838536ce077fbce840265150be57959fe4f657b",
+      "backTranslation": {
+        "line": "No. / No, not at all. (A man denying what was just asked or suggested.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
+    }
+  ],
   "no-pepper": [
     {
       "textHash": "9acfe6fb89de6cc9fbc1512ad716259a55906fbe5254b3d5b9f099e924439609",
@@ -24742,6 +25432,29 @@
       "date": "2026-12-25"
     }
   ],
+  "not-spicy-ready": [
+    {
+      "textHash": "e3596be89e74621345a85431fd3b95cac2b1fe80f39e517cd69e24a5c0797541",
+      "backTranslation": {
+        "line": "Not spicy, it's ready now. (Like a seller handing over an order: 'The one that's not spicy, here you are.' A bit unclear: said without the pause, it could sound like 'it can be made not spicy now'.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 1,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The line depends on the pause. Called out fast at a noisy stall, it runs together and can be heard as 'it can be not spicy now'. A cook would normally name the thing that is ready, such as the plate or the dish, before 'not spicy'."
+      ],
+      "better": "จานไม่เผ็ดได้แล้วค่ะ",
+      "date": "2027-01-01"
+    }
+  ],
   "not-sure": [
     {
       "textHash": "acc58093a096e41ff912d9527ecca636f8e46d17d2c8d4b8d7a1da3513c481dd",
@@ -24889,6 +25602,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    }
+  ],
+  "not-yet-come-along": [
+    {
+      "textHash": "12210c62e37d012935da43690062e5930ee2d62704e3ddf37cd8631e63cd9c48",
+      "backTranslation": {
+        "line": "Not yet. Do you want to go and eat together?",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
     }
   ],
   "not-yet-hungry": [
@@ -25554,6 +26288,69 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "one-of-us-now": [
+    {
+      "textHash": "9e37f671a5acf2f81a7ac6f2a095803be83febae0b3737d434837612ad3cb59c",
+      "backTranslation": {
+        "line": "This one is one of our soi now, you know. (This person now belongs to our street. Casual and warm; the word for 'is' is left out, which is fine in speech.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 1,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The word for 'is' is missing between 'this person' and 'person of our lane'. Fast speech allows that, but together with the word for 'now', which shows that he or she has become one of them, most people would say it. Without it the line sounds clipped and has the word for 'person' twice close together."
+      ],
+      "better": "คนนี้เป็นคนซอยเราแล้วนะ",
+      "date": "2027-01-01"
+    },
+    {
+      "textHash": "dbb58213ce522373f1bcd57cd8d0855afcc767249cfe059196d637be3cedb829",
+      "backTranslation": {
+        "line": "This one's one of us on our soi now, you know. (Said about a person who is present or being pointed out: he or she now belongs to our street. Casual and warm, with no polite particle.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
+    },
+    {
+      "textHash": "18862bea3c76656e5b93a5f9e70d902b6fd23bad98e1e309610e465408d5fabc",
+      "backTranslation": {
+        "line": "This one's a local on our soi now, you know. (Said about a person who is present or being pointed out: they now count as one of the people of our lane. Friendly and accepting.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Slightly longer than it needs to be. In casual speech, an old driver talking to himself would often drop the verb 'be' and the word 'in' and simply say 'this one, person of our lane now'. The shorter form is common, just as warm, and sounds a little more like belonging than like living at an address. The full line is still correct and natural."
+      ],
+      "better": "คนนี้คนซอยเราแล้วนะ",
+      "date": "2027-01-01"
     }
   ],
   "one-pad-thai": [
@@ -28225,6 +29022,27 @@
       "date": "2026-12-25"
     }
   ],
+  "power-was-out": [
+    {
+      "textHash": "aba34ce4b94c343b2fa432d7fd496a4db713ef849d76127c2535ec9365659a8c",
+      "backTranslation": {
+        "line": "The power went out today. (It could also mean that the power is out right now.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
+    }
+  ],
   "price-per-kilo": [
     {
       "textHash": "9583202aa05208d7d00ddec519e58bc4ddc7c2cae338a0bac3969a5543ffd791",
@@ -29806,6 +30624,27 @@
       "date": "2026-12-26"
     }
   ],
+  "shes-nine": [
+    {
+      "textHash": "a522cad9e18e23ecf52b79525978aef92778d1dd04854709a4ac2ba36573b11b",
+      "backTranslation": {
+        "line": "Only nine years old. (About a child; who it is isn't said.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
+    }
+  ],
   "shoes-off-here": [
     {
       "textHash": "19cf97d7cf2b89d36748fc106d7023ec7263b4858031fadedc47f3b29f012d8f",
@@ -31045,6 +31884,48 @@
       "date": "2026-12-27"
     }
   ],
+  "so-many-questions": [
+    {
+      "textHash": "f5cd564bf58fbac73758e65bb1dab42061cb7630bdf4772f696cbea635ef6766",
+      "backTranslation": {
+        "line": "You ask so many questions! (Casual; teasing or a little annoyed, depending on the tone.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
+    }
+  ],
+  "so-what-did-they-say": [
+    {
+      "textHash": "70b3e6c775ca581916357cf3c4514c49ef92528dea4683dea2f0f714cb939f9c",
+      "backTranslation": {
+        "line": "And what did he say? (Could be he, she or they.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
+    }
+  ],
   "softer-please": [
     {
       "textHash": "1e72b0a14bcfdbe0e9f029dede71216d08b858ef7431d1149376bf7b889ee3c2",
@@ -31459,6 +32340,30 @@
       "problems": [],
       "better": null,
       "date": "2026-12-27"
+    }
+  ],
+  "sounds-good": [
+    {
+      "textHash": "9a9c3cd10e3192a5952ef38e22b255060bd6ecb5d3c64cd6a3911853231e5e58",
+      "backTranslation": {
+        "line": "That looks so delicious!",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "I understood it as 'that looks delicious'. The word is mostly said about food that one sees, or sees in a picture, and Ploy has only heard about this dinner. It is possible here, but a word for 'must taste good' fits better.",
+        "The card's 'Sounds good!' usually means 'OK, agreed' in English. It does not say that the food is tasty, which is what the Thai and the Word Meanings say."
+      ],
+      "better": "น่าอร่อยจังเลยค่ะ",
+      "date": "2027-01-01"
     }
   ],
   "speak-a-little-thai": [
@@ -33396,6 +34301,48 @@
       "date": "2026-12-25"
     }
   ],
+  "they-said-eaten": [
+    {
+      "textHash": "788dd1060e4eeb58d4afeb1446aefdee945451fd6603d3ea6ab203fb7791c27a",
+      "backTranslation": {
+        "line": "He says he has already eaten. (Could be he, she or they.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
+    }
+  ],
+  "they-spoke-fast": [
+    {
+      "textHash": "3e457032eedee718a2b3f2db0624f683f8c752559fc5a97517c093e45a666e11",
+      "backTranslation": {
+        "line": "He speaks fast, I can't catch what he says. (Could be he, she or they.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
+    }
+  ],
   "think-so-too": [
     {
       "textHash": "ec23b67347c5e3398ded2f1e4bf9d8e16acf310fb56aa3a032acc98038acf9f6",
@@ -33438,6 +34385,27 @@
       ],
       "better": "ของขวัญครับ",
       "date": "2026-12-25"
+    }
+  ],
+  "this-is-bank": [
+    {
+      "textHash": "6baa4e1257716dfc695c06549725a758b38c11b367f591106a38cdd33a55d6ea",
+      "backTranslation": {
+        "line": "This is Bank, my friend. (A man introducing his friend.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
     }
   ],
   "this-is-my-friend": [
@@ -36244,6 +37212,27 @@
       "date": "2026-12-25"
     }
   ],
+  "want-it-spicy": [
+    {
+      "textHash": "46555cbfbbed26ae5774d35ee29954f0fd9ac889b1e3e7d4818704458c0ddb53",
+      "backTranslation": {
+        "line": "Do you want it spicy?",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
+    }
+  ],
   "want-to-come-along": [
     {
       "textHash": "41996c13569b97caaa16908c3b87d9229df275f64f8fccabd4c8748ea492afd7",
@@ -36675,6 +37664,27 @@
       "date": "2026-12-26"
     }
   ],
+  "wasnt-it-good": [
+    {
+      "textHash": "0a5b27a2b2faedb00d57738f10711e1cafed77be9ffefd9558d35b9ba7cf973b",
+      "backTranslation": {
+        "line": "Doesn't it taste good? / You don't like it? (A woman asking, a little surprised, about food.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
+    }
+  ],
   "water-is-cold": [
     {
       "textHash": "93185125e75ef1ca596a4879a29a9e773b52125ef753b2f54af0953afa00c267",
@@ -36799,6 +37809,90 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    }
+  ],
+  "went-for-a-walk": [
+    {
+      "textHash": "0dea65e7d48b9dcccf662491b488247577a1afd99174481a38cd9bb3ee5359a0",
+      "backTranslation": {
+        "line": "I've been out for a walk. (A man speaking; just strolling around, no particular purpose.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
+    }
+  ],
+  "went-to-7-eleven": [
+    {
+      "textHash": "c199979aa066a3bb0e3e5d8ae35d74f270d56692b76c86d831c3771402f0661b",
+      "backTranslation": {
+        "line": "I've been to 7-Eleven.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
+    }
+  ],
+  "went-to-the-mall": [
+    {
+      "textHash": "d523bb904dce309cfe80df571c8865167564cdc5751ca31e182d22240d1a593e",
+      "backTranslation": {
+        "line": "I've been walking around the mall.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
+    }
+  ],
+  "went-to-work": [
+    {
+      "textHash": "60b17f74d0eb78636e3e0cc5f6959cdcc0d74d707f550a295f3a59c612961096",
+      "backTranslation": {
+        "line": "I've been at work. / I've just come from work.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
     }
   ],
   "what-a-pity": [
@@ -37089,6 +38183,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    }
+  ],
+  "what-last-night": [
+    {
+      "textHash": "a0b0eca8194e027def7232fe66fb4abc1699f0b834696518926ef8e8390fed98",
+      "backTranslation": {
+        "line": "What did you eat yesterday evening?",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
     }
   ],
   "what-time": [
@@ -38160,6 +39275,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-27"
+    }
+  ],
+  "where-were-you-today": [
+    {
+      "textHash": "b9910ec6627abfc89f7ab5018d161e24572af12e6aaa512c53a9cc5c90cd88ed",
+      "backTranslation": {
+        "line": "Where have you been today?",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
     }
   ],
   "which-bus-old-town": [

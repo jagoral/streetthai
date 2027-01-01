@@ -1,3 +1,4 @@
+import type { Voice } from "@streetthai/content";
 import { describe, expect, test } from "vitest";
 import { checkDish, checkPhrase, checkPrice, checkWord, numberReadings } from "../index.ts";
 import {
@@ -201,6 +202,14 @@ describe("checkPhrase", () => {
     });
   });
 
+  test("spells a word as the table does, also when a shorter known word in it is said longer alone", () => {
+    expect(checkHear("dâi:f-yin:m").ok).toBe(true);
+    expect(checkHear("dâai:f-yin:m")).toEqual({
+      ok: false,
+      problems: ['line: "ได้ยิน" is spelled dâi-yin, not dâai-yin.'],
+    });
+  });
+
   test("lets a line hand a question back with คุณ, directly before ล่ะ", () => {
     const line = "คุณ=kun:m=you ล่ะ=lâ:f=what_about *";
     expect(checkPhrase(questionBrief, generated({ line }))).toMatchObject({
@@ -312,6 +321,34 @@ describe("checkWord", () => {
   });
 });
 
+describe("a line that one person of a talk says", () => {
+  const friend = "เพื่อน=pʉ̂an:f=friend ผม=pǒm:r=my *";
+
+  test("has only the voice of that person, with the polite word of that voice", () => {
+    expect(linesSaidBy("male")).toEqual({ male: expect.objectContaining({ thai: "จอดตลาดครับ" }) });
+    expect(linesSaidBy("female")).toEqual({
+      female: expect.objectContaining({ thai: "จอดตลาดค่ะ" }),
+    });
+  });
+
+  test("may hold the word for I of that voice and no other", () => {
+    const hers = "เพื่อน=pʉ̂an:f=friend ฉัน=chán:h=my *";
+    expect(problemsOf("male", friend)).toEqual([]);
+    expect(problemsOf("female", hers)).toEqual([]);
+    expect(problemsOf("female", friend)).toEqual(['line: a woman does not say "ผม".']);
+    expect(problemsOf("male", hers)).toEqual(['line: a man does not say "ฉัน".']);
+    expect(problemsOf(undefined, friend)).toEqual(['line: "ผม" fits one voice only.']);
+  });
+
+  test("has no second line for the other voice", () => {
+    const answer = generatedWord({ line: learnerLine, female: learnerLine });
+    expect(checkWord({ ...marketWord, voice: "male" }, answer)).toEqual({
+      ok: false,
+      problems: ['female: only a man says this line, so leave "female" out.'],
+    });
+  });
+});
+
 describe("checkPrice", () => {
   test("turns one line into a price in both voices", () => {
     expect(checkPrice(fortyBaht, generatedPrice())).toMatchObject({
@@ -408,6 +445,21 @@ describe("checkDish", () => {
     expect(check).toEqual({ ok: false, problems: ["line: write the line without _."] });
   });
 });
+
+function checkHear(sound: string) {
+  return checkPhrase(statementBrief, generated({ line: withWord(`ได้ยิน=${sound}=hear`) }));
+}
+
+function linesSaidBy(voice: Voice) {
+  const check = checkWord({ ...marketWord, voice }, generatedWord({ line: learnerLine }));
+  return check.ok ? check.item.lines : check.problems;
+}
+
+function problemsOf(voice: Voice | undefined, line: string): readonly string[] {
+  const brief = { ...marketWord, ...(voice && { voice }) };
+  const check = checkWord(brief, generatedWord({ line }));
+  return check.ok ? [] : check.problems;
+}
 
 function withWord(word: string): string {
   return explain(`${word} ${politeLine}`);

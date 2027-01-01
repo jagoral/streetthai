@@ -1,4 +1,4 @@
-import { createContentCatalog } from "@streetthai/content";
+import { createContentCatalog, hasBothVoices } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import {
@@ -192,5 +192,5 @@ function setOf(id: string) {
 }
 
 function wordsOfPack(id: string) {
-  return wordSetPacks.find((pack) => pack.id === id)?.words ?? [];
+  return wordSetPacks.find((pack) => pack.id === id)?.words.filter(hasBothVoices) ?? [];
 }

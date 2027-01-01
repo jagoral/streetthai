@@ -6,6 +6,7 @@ import {
   mostReplies,
   packTopicSchema,
   packWordSetSchema,
+  voices,
 } from "@streetthai/content";
 import { z } from "zod";
 import { omit } from "zod/mini";
@@ -163,7 +164,14 @@ const phraseSchema = z
   });
 
 /** A single word, or a Build-up step of a few words. */
-const wordSchema = z.strictObject({ kind: z.literal("word"), ...spoken });
+const wordSchema = z.strictObject({
+  kind: z.literal("word"),
+  ...spoken,
+  /** Who says it, when that is not the Learner. */
+  speaker: english.optional(),
+  /** The only voice that says it. Without it both do. */
+  voice: z.enum(voices).optional(),
+});
 
 /** A price a vendor says. `short` asks for the clipped spoken form, such as "thousand two". */
 const priceSchema = z.strictObject({
@@ -199,6 +207,11 @@ const topicSchema = z.strictObject({
   about: z.optional(omit(packTopicSchema, { title: true })),
   /** What a Word Set says about itself, and the phrase of the map it ends on. */
   wordSet: z.optional(omit(packWordSetSchema, { title: true })),
+  /**
+   * Its items are recorded in their order while the credits last, and a draft may lack the others. Without it a
+   * Topic is recorded as a whole.
+   */
+  recordsInOrder: z.optional(z.literal(true)),
   /** Whether the native speaker reads every item of the Topic, or a sample of it. */
   nativeReads: z.enum(["all", "sample"]),
   /** Recorded for a test of the voice, and never published to Learners. */

@@ -180,7 +180,7 @@ describe("recordPack", () => {
 
   describe("a single word", () => {
     const wordOnly = { pack: oneOfEach, only: ["politely"] };
-    const word = oneOfEach.words[0]?.lines.male.thai ?? "";
+    const word = oneOfEach.words[0]?.lines.male?.thai ?? "";
 
     test("is said at the end of a sentence, and the cut is in the middle of a short pause before it", async () => {
       const { run, spoken, drafts } = recorder({ pause: 0.2 });
@@ -257,7 +257,7 @@ describe("recordPack", () => {
           const { pack, reports } = await run(own);
           expect(spoken).toEqual([`คำว่า ... ${read} 1`, `คำว่า ... ${read} 1`]);
           expect(pack.automatedChecksPassed).toBe(true);
-          expect(pack.words[0]?.lines.male.thai).toBe(thai);
+          expect(pack.words[0]?.lines.male?.thai).toBe(thai);
           expect(reports[0]?.takes["politely-male"]?.[0]?.thai).toBe(thai);
           const other = recorder({ hear: () => `คำว่า ${read}` });
           expect((await other.run(own)).pack.words).toEqual([]);

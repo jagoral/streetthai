@@ -159,7 +159,7 @@ describe("the committed library", () => {
   test("gives the word that makes a yes-or-no question one meaning", () => {
     const lines = items.flatMap(({ card }) =>
       card !== undefined && "lines" in card && !("amount" in card)
-        ? [card.lines.male, card.lines.female]
+        ? [card.lines.male, card.lines.female].filter((line) => line !== undefined)
         : [],
     );
     const meanings = lines.flatMap((line) =>
@@ -609,7 +609,9 @@ function explainedLine(line: PhraseCard["lines"]["male"]): PhraseCard["lines"]["
 /** The words of the line itself, in both voices, without the replies. */
 function spokenWords(card: Parameters<typeof cardLines>[0]): readonly (readonly string[])[] {
   return "lines" in card && !("amount" in card)
-    ? [card.lines.male, card.lines.female].map((line) => saidWords(line).map(({ thai }) => thai))
+    ? [card.lines.male, card.lines.female]
+        .filter((line) => line !== undefined)
+        .map((line) => saidWords(line).map(({ thai }) => thai))
     : [];
 }
 

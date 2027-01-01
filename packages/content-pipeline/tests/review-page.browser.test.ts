@@ -9,6 +9,7 @@ const line = { thai: "จอด", words: [[syllable]], wordMeanings: ["stop"] };
 const stop: Entry = {
   id: "stop",
   textHash: "a".repeat(64),
+  speaker: null,
   intent: "Ask the driver to stop.",
   isFree: true,
   state: "undecided",
