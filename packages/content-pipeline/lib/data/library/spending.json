@@ -75,6 +75,38 @@
     "characters": 64,
     "credits": 29
   },
+  "core-words 2027-01-01T10:45:12.111Z": {
+    "characters": 473,
+    "credits": 233
+  },
+  "core-words 2027-01-01T10:45:57.941Z": {
+    "characters": 6718,
+    "credits": 3309
+  },
+  "core-words 2027-01-01T10:49:52.529Z": {
+    "characters": 6824,
+    "credits": 3373
+  },
+  "core-words 2027-01-01T10:53:23.707Z": {
+    "characters": 3304,
+    "credits": 1633
+  },
+  "core-words 2027-01-01T10:55:02.487Z": {
+    "characters": 1480,
+    "credits": 768
+  },
+  "core-words 2027-01-01T10:56:13.822Z": {
+    "characters": 1000,
+    "credits": 520
+  },
+  "core-words 2027-01-01T10:57:20.298Z": {
+    "characters": 141,
+    "credits": 77
+  },
+  "core-words 2027-01-01T10:59:33.784Z": {
+    "characters": 99,
+    "credits": 50
+  },
   "counting-words 2026-12-25T09:39:25.056Z": {
     "characters": 507,
     "credits": 253
@@ -1028,6 +1060,10 @@
     "characters": 570,
     "credits": 272
   },
+  "visiting 2026-12-27T15:08:09.079Z": {
+    "characters": 119,
+    "credits": 57
+  },
   "weather 2026-12-25T10:29:46.556Z": {
     "characters": 1276,
     "credits": 610
@@ -1060,8 +1096,8 @@
     "characters": 63,
     "credits": 30
   },
-  "visiting 2026-12-27T15:08:09.079Z": {
-    "characters": 119,
-    "credits": 57
+  "core-words 2027-01-01T11:00:28.620Z": {
+    "characters": 21,
+    "credits": 11
   }
 }
