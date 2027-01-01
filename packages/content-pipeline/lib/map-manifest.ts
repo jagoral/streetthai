@@ -1,17 +1,21 @@
 import { dishOrders, type DishOrder } from "@streetthai/content/dish-orders";
-import { newHobbyLines, newVerbLines, type NewVerbLine } from "@streetthai/content/verb-lines";
+import { newHobbyLines, newVerbLines } from "@streetthai/content/verb-lines";
 import { buildUps } from "./data/library-map/build-ups.ts";
+import { coreLines } from "./data/library-map/core-lines.ts";
+import { newCoreWords } from "./data/library-map/core-words.ts";
 import { introWords } from "./data/library-map/intro-words.ts";
 import { people } from "./data/library-map/people.ts";
 import { toneItems } from "./data/library-map/tone-items.ts";
 import { topics } from "./data/library-map/topics.ts";
 import type {
+  CoreLine,
   ExistingPhraseVerdict,
   MapBuildUp,
   MapPhrase,
   MapScene,
   MapTopic,
   MapWord,
+  NewCoreWord,
 } from "./data/library-map/types.ts";
 import { verdicts } from "./data/library-map/verdicts.ts";
 import { wordSets } from "./data/library-map/word-sets.ts";
@@ -65,6 +69,10 @@ export function manifestOfMap(
         ...(freeBy === undefined ? {} : { access: "free" as const }),
       },
     })),
+    wordTopic({ id: "core-words", title: "Core words" }, [
+      ...newCoreWords.map(coreWordItem),
+      ...coreLines.map(shortLineItem),
+    ]),
     wordTopic(
       { id: "sound-spelling-intro", title: "Sound Spelling intro" },
       introWords.map((word) =>
@@ -90,7 +98,9 @@ export function manifestOfMap(
   ];
   const joining = [
     ...Object.values(dishOrders).flatMap(({ orders }) => orders.map(orderItem)),
-    ...[...newVerbLines, ...newHobbyLines].map(verbLineItem),
+    ...[...newVerbLines, ...newHobbyLines].map(({ line, ...rest }) =>
+      shortLineItem({ id: line, ...rest }),
+    ),
   ];
   const onTheMap = new Set(
     [...mapped.flatMap(({ items }) => items), ...joining].map(({ id }) => id),
@@ -244,10 +254,20 @@ function orderItem({ id, meaning }: DishOrder): ManifestItem {
   };
 }
 
-function verbLineItem({ line, meaning, sentence, situation, intent }: NewVerbLine): ManifestItem {
+function coreWordItem({ soundSpelling, note, ...word }: NewCoreWord): ManifestItem {
+  return wordItem(word, "The core words, one word at a time", [
+    note,
+    ...(soundSpelling === undefined ? [] : [`Its Sound Spelling is ${soundSpelling}.`]),
+  ]);
+}
+
+function shortLineItem(line: CoreLine): ManifestItem {
+  const { meaning, sentence, situation, intent, isPiece } = line;
   return {
-    ...wordItem({ id: line, meaning }, situation, [
-      "It is a whole sentence. End the line with *.",
+    ...wordItem(line, situation, [
+      isPiece
+        ? "It is a few words that go together and no whole sentence. Leave out the *."
+        : "It is a whole sentence. End the line with *.",
       `The line means: ${meaning}`,
       "Use only these words. It is the shortest line that people really say here.",
     ]),

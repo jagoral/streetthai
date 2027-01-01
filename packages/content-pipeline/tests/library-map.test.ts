@@ -17,7 +17,9 @@ import greetings from "../lib/data/library/texts/greetings.json";
 import introducingYourself from "../lib/data/library/texts/introducing-yourself.json";
 import {
   buildUps,
+  coreLines,
   introWords,
+  newCoreWords,
   people,
   proposals,
   toneItems,
@@ -110,7 +112,7 @@ test("the library has the agreed size", () => {
   expect(phrases.length).toBeLessThanOrEqual(530);
   expect(buildUps).toHaveLength(11);
   expect(toneItems).toHaveLength(40);
-  const words = wordSets.flatMap((set) => set.words);
+  const words = [...wordSets.flatMap((set) => set.words), ...newCoreWords];
   expect(words.length).toBeGreaterThanOrEqual(75);
   expect(words.length).toBeLessThanOrEqual(600);
 });
@@ -448,6 +450,8 @@ test("the map holds no Thai script and no allergy wording", () => {
     wordSets,
     introWords,
     toneItems,
+    newCoreWords,
+    coreLines,
   ]);
   expect(text).not.toMatch(/\p{Script=Thai}/u);
   expect(text).not.toMatch(/allerg/i);
