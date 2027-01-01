@@ -5,6 +5,8 @@ import { coreLines } from "./data/library-map/core-lines.ts";
 import { newCoreWords } from "./data/library-map/core-words.ts";
 import { introWords } from "./data/library-map/intro-words.ts";
 import { people } from "./data/library-map/people.ts";
+import { talkLines } from "./data/library-map/talk-lines.ts";
+import { talkPeople } from "./data/library-map/talk-people.ts";
 import { toneItems } from "./data/library-map/tone-items.ts";
 import { topics } from "./data/library-map/topics.ts";
 import type {
@@ -13,6 +15,7 @@ import type {
   MapBuildUp,
   MapPhrase,
   MapScene,
+  MapTalkLine,
   MapTopic,
   MapWord,
   NewCoreWord,
@@ -73,6 +76,10 @@ export function manifestOfMap(
       ...newCoreWords.map(coreWordItem),
       ...coreLines.map(shortLineItem),
     ]),
+    {
+      ...wordTopic({ id: "talk-lines", title: "Lines of the talks" }, talkLines.map(talkLineItem)),
+      recordsInOrder: true as const,
+    },
     wordTopic(
       { id: "sound-spelling-intro", title: "Sound Spelling intro" },
       introWords.map((word) =>
@@ -273,6 +280,30 @@ function shortLineItem(line: CoreLine): ManifestItem {
     ]),
     intent,
     sentence,
+  };
+}
+
+function talkLineItem(line: MapTalkLine): ManifestItem {
+  const { meaning, sentence, situation, intent, saidBy, hint, readersLiked } = line;
+  const speakers = (saidBy ?? []).map((id) => talkPeople[id]);
+  const [first] = speakers;
+  const isOneVoice = speakers.every(({ voice }) => voice === first?.voice);
+  return {
+    ...wordItem(line, situation, [
+      line.leavesOutPoliteWord
+        ? "It is a whole sentence. The speaker knows the listener well and says no polite word here, so leave out the *."
+        : "It is a whole sentence. End the line with *.",
+      `The line means: ${meaning}`,
+      "It is the shortest line that people really say here.",
+      ...(hint === undefined ? [] : [hint]),
+      `Readers of everyday Thai liked this wording best, here in Sound Spelling: ${readersLiked}. Write another one only if you know a better one.`,
+    ]),
+    intent,
+    sentence,
+    ...(first === undefined
+      ? {}
+      : { speaker: isOneVoice ? first.who : "Somebody who knows the learner well" }),
+    ...(first !== undefined && isOneVoice ? { voice: first.voice } : {}),
   };
 }
 

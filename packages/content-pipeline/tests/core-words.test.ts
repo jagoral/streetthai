@@ -7,6 +7,7 @@ import {
   coreUses,
   introWords,
   newCoreWords,
+  talkLines,
   wordSets,
 } from "../library-map.ts";
 import { committed } from "./committed-library.ts";
@@ -68,7 +69,8 @@ test("a line that the talks name is published, on the list to record, or a core 
   const waiting = talkLinesOf(committed.published).notPublished.filter(
     (id) => meanings.has(id) || !(id in linesToRecord),
   );
-  expect(waiting.filter((id) => !lineIds.has(id) && !newWordIds.has(id))).toEqual([]);
+  const ownIds = new Set([...lineIds, ...newWordIds, ...talkLines.map(({ id }) => id)]);
+  expect(waiting.filter((id) => !ownIds.has(id))).toEqual([]);
   expect(waiting.filter((id) => meanings.get(id) !== named[id])).toEqual([]);
 });
 

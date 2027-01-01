@@ -1,10 +1,12 @@
 import { parseStudioPack } from "@streetthai/content";
+import { linesToRecord } from "@streetthai/content/talk-lines";
 import { expect, test } from "vitest";
 import {
   ApprovedLibrary,
   briefedItem,
   estimatedCredits,
   linesToRead,
+  manifestOfMap,
   ownerPage,
   planRecording,
   publishPack,
@@ -12,8 +14,36 @@ import {
   type Library,
   type ManifestItem,
 } from "../index.ts";
+import { talkLines } from "../library-map.ts";
+import { committed } from "./committed-library.ts";
 import { generatedPack, generatedWord, learnerLine } from "./builders.ts";
 import { aiApproved, libraryOf, reviewed, topicBase } from "./library-builders.ts";
+
+const withoutText = (id: string) => id.startsWith("talk-") || id === "not-spicy-back";
+
+test("the lines stand in the order of the list to record, with the English that the talks know", () => {
+  const before = Object.entries(linesToRecord).filter(
+    ([id]) => !id.startsWith("core-") && !withoutText(id),
+  );
+  expect(talkLines.map(({ id, meaning }) => [id, meaning])).toEqual(before);
+});
+
+test("a person of the talks says every line in one voice, and the Learner in both", () => {
+  const items = manifestOfMap(committed.manifest).topics.find(
+    ({ id }) => id === "talk-lines",
+  )?.items;
+  const voiceOf = (id: string) => {
+    const item = items?.find((one) => one.id === id);
+    return item?.kind === "word" ? [item.voice, item.speaker?.split(",")[0]] : undefined;
+  };
+  expect(voiceOf("ive-eaten")).toEqual([undefined, undefined]);
+  expect(voiceOf("sounds-good")).toEqual(["female", "Ploy"]);
+  expect(voiceOf("this-is-bank")).toEqual(["male", "Golf"]);
+  expect(voiceOf("where-were-you-today")).toEqual([
+    undefined,
+    "Somebody who knows the learner well",
+  ]);
+});
 
 const ploy = "Ploy, a woman of 29 who lives next door,";
 const soundsGood = {
