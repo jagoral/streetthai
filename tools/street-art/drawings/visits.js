@@ -647,469 +647,419 @@ const HOMEVIEW = {
   },
 };
 
-// ==== 2. birthday: Ploy's birthday at work. Your present is wrapped with great care, and everybody sees what it is
+// the clear cup of ploy.js, 50 high, its foot on 0 0: Ploy's iced coffee, and the three drinks at the station. d: what is in it, from the bottom to the top, and its surface. s: the straw, light side and body
+const cup = (C, d, s) =>
+  `${oval(0.5, 0.8, 15, 4.6, C.shade, soft(0.2))}${P("M-18-50L-12 0A12 3.500 0 0 0 12 0L18-50Z", C.cupIn, soft(C.cupO))}${line("M3-50L0-35", s[0], 4.2)}${line("M4-50L1-35", s[1], 2.2)}${P("M-15-37L-11-1.500A11 3.200 0 0 0 11-1.500L15-37Z", d[0])}${P("M-15-37L-12-12.500Q-6.700-6.600 0-9.600T12-12.500L15-37Z", d[1])}${P("M-15-37L-13.300-21.300Q-7.300-21.200 0-18.200T13.300-21.300L15-37Z", d[2])}${oval(0, -37, 15, 4.4, d[3])}${[
+    [-8, -37.6, -14],
+    [9, -38, 10],
+    [0.5, -35.4, -4],
+  ]
+    .map(
+      ([x, y, a]) =>
+        `<g transform="translate(${x} ${y}) rotate(${a})">${P("M-4.800-4.200H4.800V4.200H-4.800Z", C.iceLow)}${P("M-4.800-4.200H2.200V1.800H-4.800Z", C.ice)}</g>`,
+    )
+    .join(
+      "",
+    )}${P("M-14.800-44.200L-10.400-1.100L-7.700-.2L-10.900-43Z", C.lidHi, soft(0.55))}${line("M17.600-49.800L11.600 0M-17.600-49.800L-11.600 0A12 3.500 0 0 0 11.600 0", C.cupEdge, 0.8)}${oval(0, -48.7, 19.2, 5.6, C.lidLow)}${oval(0, -50, 19.2, 5.6, C.lidHi)}${oval(0, -50, 16.4, 4.8, C.lid)}${oval(3.1, -50.6, 2.7, 1.1, C.lidLow)}${line("M8-75L3.100-50.600", s[0], 4.2)}${line("M9-75L4.100-50.600", s[1], 2.2)}`;
+
+// ==== 2. birthday: Ploy's birthday at work. Your present is a fan. It wears a bow, it is plugged in already, and it blows the whole party to one side
 const BIRTHDAY = {
   light: {
-    wall: "#b3a3dd",
-    frame: "#f1eafa",
-    sky: "#ffe7c2",
-    far: "#d9a9c6",
-    near: "#b58cc4",
-    slat: "#d9ccee",
-    slatLow: "#c6b6e2",
-    table: "#8f7dc4",
-    edge: "#6f5fa6",
-    sun: "#f3d3b2",
-    sun2: "#d8b3c0",
-    win: "#ffe7c2",
+    wall: "#b9aae2",
+    low: "#a797d6",
+    frame: "#f3edfb",
+    sky: "#fff0cf",
+    far: "#e9c6cf",
+    near: "#cba6cd",
+    wire: "#a58bc0",
+    slat: "#e0d5f2",
+    slatLow: "#cbbde6",
+    floor: "#8f7dc4",
+    sun: "#f8dcb4",
+    sun2: "#c9acc4",
+    shade: "#40265e",
     b: "#f07a5f",
-    s: "#ff9c7c",
-    l: "#d65d49",
-    d: "#b84c42",
+    bl: "#ff9f82",
+    br: "#d65d49",
+    bs: "#d65d49",
+    u: "#b84c42",
+    in: "#ddd0ef",
+    back: "#9a88cc",
+    mesh: "#fff8ea",
     cream: "#fff1da",
-    back: "#ffc9a6",
-    tape: "#ffd98c",
-    tapeLow: "#dba65c",
+    pipe: "#e9e3f7",
+    cord: "#4d427c",
     r: "#4fa9ad",
     rl: "#2f8690",
     rh: "#93d3ce",
-    cord: "#4d427c",
-    cordHi: "#8575b4",
-    pin: "#5d5190",
-    plastic: "#f4effc",
-    plasticLow: "#c9bce4",
-    plasticR: "#c9bce4",
-    side: "#d65d49",
-    sideR: "#b84c42",
-    fan: "#7fb3dc",
-    fanLow: "#4f79a8",
-    shade: "#40265e",
-    halo: "#cdbbe2",
-    halo2: "#f3dcd2",
+    stool: "#4fa9ad",
+    stoolLow: "#2f8690",
+    stoolHi: "#a5dcd6",
+    y: "#ffd45e",
+    yl: "#ecb33f",
+    yh: "#fff0ba",
+    p: "#f9a9b8",
+    pl: "#e5849b",
+    ph: "#ffdbe2",
+    w: "#fff6e6",
+    wl: "#e0cce6",
+    v: "#8674c2",
+    vl: "#7c68ac",
+    vh: "#b7a6e4",
+    string: "#fff6e6",
+    lamp: "#4d427c",
+    lampHi: "#7a69ab",
+    bulb: "#f4ecd8",
+    cupIn: "#ffffff",
+    cupO: 0.5,
+    cupEdge: "#9a8ccb",
+    lidHi: "#ffffff",
+    lid: "#e3dcf5",
+    lidLow: "#b9aede",
+    ice: "#ffffff",
+    iceLow: "#d9e1f8",
   },
   dark: {
     wall: "#3b3073",
+    low: "#31275f",
     frame: "#6a5b9f",
     sky: "#2f568f",
     far: "#1f3767",
     near: "#182b56",
+    wire: "#182b56",
     slat: "#4b3f84",
     slatLow: "#3a3069",
-    table: "#4a3a78",
-    edge: "#241c4d",
-    sun: "#d99f76",
-    sun2: "#875a7c",
     win: "#ffe1a0",
-    b: "#e06a54",
-    s: "#bd4d45",
-    l: "#ee8369",
-    d: "#98393f",
+    floor: "#4a3a78",
+    sun: "#dba27a",
+    sun2: "#875a7c",
+    shade: "#120a2c",
+    b: "#e76f57",
+    bl: "#c9584c",
+    br: "#fb9478",
+    bs: "#b34a43",
+    u: "#98393f",
+    in: "#5d4a8c",
+    back: "#4a3a80",
+    mesh: "#ffeed2",
     cream: "#ffe8cb",
-    back: "#f2b08e",
-    tape: "#f5cb7e",
-    tapeLow: "#bd8a50",
+    pipe: "#cfc3e6",
+    cord: "#16113a",
     r: "#489ca1",
     rl: "#256e7b",
     rh: "#84c4c0",
-    cord: "#16113a",
-    cordHi: "#574a8c",
-    pin: "#4b3f84",
-    plastic: "#bcacdc",
-    plasticLow: "#8f7fbd",
-    plasticR: "#ecdff4",
-    side: "#ee8369",
-    sideR: "#c9584c",
-    fan: "#5b94bf",
-    fanLow: "#35608c",
-    shade: "#120a2c",
+    stool: "#489ca1",
+    stoolLow: "#256e7b",
+    stoolHi: "#93d0ca",
+    y: "#f0d080",
+    yl: "#cfa055",
+    yh: "#ffeab0",
+    p: "#ee9cae",
+    pl: "#c06f8c",
+    ph: "#ffd0da",
+    w: "#fbeedb",
+    wl: "#bda5cb",
+    v: "#7a68b8",
+    vl: "#56469a",
+    vh: "#b09ad0",
+    string: "#e9dcec",
     lamp: "#1e1842",
     lampHi: "#54478a",
+    bulb: "#fff4cc",
     glow: "#63497f",
     glow2: "#85607f",
-    bulb: "#fff4cc",
-    halo: "#8d6683",
-    halo2: "#d9a482",
+    cupIn: "#cfc4ff",
+    cupO: 0.26,
+    cupEdge: "#8d80cc",
+    lidHi: "#d6cdf4",
+    lid: "#9a8fce",
+    lidLow: "#5e529c",
+    ice: "#f6f1ff",
+    iceLow: "#c9c0ea",
   },
 };
-// the fan in its paper, 150 high, its foot on 0 0. One sheet with broad stripes lies over the round guard, its edge is folded over and taped, a bow holds it at the neck
-const wrappedFan = (C) => {
-  const M = [-5, -98],
-    rim = [
-      0, 0.36, 0.62, 1.06, 1.3, 1.78, 2.1, 2.56, 2.84, 3.32, 3.6, 4.06, 4.34, 4.82, 5.16, 5.6, 5.9,
-    ].map((a) => [M[0] + 43.5 * Math.cos(a), M[1] + 50.5 * Math.sin(a)]);
-  const stripes = (a, from, step, wide, clip) => {
-    const u = [Math.cos(a) * 90, Math.sin(a) * 90];
-    let d = "";
-    for (let i = from; i < 60; i += step) {
-      const q = (t, e) => [M[0] - (u[1] * t) / 90 + e * u[0], M[1] + (u[0] * t) / 90 + e * u[1]],
-        Q = cut([q(i, -1), q(i, 1), q(i + wide, 1), q(i + wide, -1)], clip);
-      if (Q.length > 2) d += shape(Q);
-    }
-    return d;
-  };
-  const flap = cut(rim, [
-    [17, -152],
-    [90, -152],
-    [90, -40],
-    [-25, -44],
-  ]);
-  const tip = (i, x, y) => shape([rim[i], [x, y], rim[i + 1]]);
-  // the paper has torn: through the gap one sees the wires of the guard and a blade
-  const tear = [
-      [-4, -83],
-      [5, -95],
-      [28, -93],
-      [39, -78],
-      [31, -61],
-      [10, -57],
-    ],
-    O = (t, m) => [M[0] + 43 * m * Math.cos(t), M[1] + 50 * m * Math.sin(t)],
-    bit = (Q) => {
-      const c = cut(Q, tear);
-      return c.length > 2 ? fine(c) : "";
-    };
-  const disc = (m) => bit(Array.from({ length: 16 }, (_, i) => O((i * Math.PI) / 8, m))),
-    ray = (a) => bit([O(a - 0.05, 0.3), O(a + 0.05, 0.3), O(a + 0.018, 1.05), O(a - 0.018, 1.05)]),
-    arc = (q) =>
-      [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5]
-        .map((a) => bit([O(a, q), O(a + 0.25, q), O(a + 0.25, q - 0.035), O(a, q - 0.035)]))
-        .join("");
-  const gap =
-    P(shape(tear), C.plasticLow) +
-    P(
-      bit([
-        [-5, -98],
-        [22, -97],
-        [40, -84],
-        [34, -70],
-        [14, -79],
-      ]) +
-        bit([
-          [-5, -98],
-          [6, -74],
-          [17, -56],
-          [2, -50],
-          [-8, -76],
-        ]),
-      C.fan,
-    ) +
-    P(disc(0.33), C.fanLow) +
-    P([0.14, 0.4, 0.66, 0.92, 1.18, 1.44].map(ray).join("") + arc(0.8), C.plastic) +
-    P("M28-93L39-78L43-92ZM39-78L31-61L45-64ZM31-61L10-57L22-49ZM10-57L-4-83L-5-62Z", C.back);
-  const head =
-    P("M28-120L42-119L53-110L57-97L53-84L44-77L28-78Z", C.side) +
-    P("M42-119L53-110L57-97L53-84L44-77C48-90 48-104 42-119Z", C.sideR) +
-    P("M6-147L24-143L38-131L49-115L52-97L48-78L37-61L22-51L4-48Z", C.side) +
-    P("M24-143L38-131L49-115L52-97L48-78L37-61L22-51L32-66L40-82L43-98L40-116L33-131Z", C.sideR) +
-    P(tip(8, -52, -106) + tip(11, -32, -147) + tip(6, -40, -58), C.s) +
-    P(tip(13, 9, -153) + tip(15, 36, -139) + tip(2, 27, -54), C.l) +
-    P(shape(rim), C.b) +
-    P(stripes(-0.95, -48, 23, 10, rim), C.cream) +
-    P("M-46-113L-27-103L-45-86ZM-31-137L-22-119L-14-147ZM-38-66L-24-80L-22-54Z", C.d, soft(0.3)) +
-    P("M-46-113L-27-103L-31-137ZM-45-86L-24-80L-38-66Z", "#fff", soft(0.2)) +
-    P("M17-152L-25-44L-32-52L9-149Z", C.d, soft(0.45)) +
-    P(shape(flap), C.b) +
-    P(stripes(0.5, -52, 23, 10, flap), C.cream) +
-    P("M36-116L18-104L38-90ZM4-50L4-72L24-62ZM12-146L16-126L26-136Z", C.d, soft(0.3)) +
-    P("M26-136L16-126L36-116Z", "#fff", soft(0.2)) +
-    P("M14-147L-22-54L-16-50L19-143Z", C.back) +
-    P("M-17-106L7-98L4.5-90L-19.5-98Z", C.tape) +
-    gap;
-  // below the bow the paper opens again, but it is too short: the foot of the fan looks out, with its four buttons
-  const foot =
-    P("M-31-13H31C36-13 39-1 37 4C25 11-25 11-37 4C-39-1-36-13-31-13Z", C.plastic) +
-    P("M14-13H31C36-13 39-1 37 4C31 7.5 23 9 15 9.4C20 2 19-6 14-13Z", C.plasticR) +
-    P("M-37 4C-25 11 25 11 37 4C38 9-22 15-36 7Z", C.plasticLow) +
-    P("M-20-1.5L-13-.9V4.3L-20 3.6ZM-10-.7L-3-.4V4.8L-10 4.5Z", C.r) +
-    P("M0-.4L7-.7V4.5L0 4.8Z", C.b) +
-    P("M10-.9L17-1.5V3.6L10 4.3Z", C.r) +
-    P(
-      "M-7-44H7L11-27L24-20L33-12L27-6L17-8L8-4L-3-7L-13-4L-22-8L-33-7L-31-14L-22-20L-11-27Z",
-      C.b,
-    ) +
-    P("M-7-44H-2L-8-22L-13-4L-22-8L-27-7.5L-13-24ZM3-44H6L10-26L17-8L8-4L4-22Z", C.cream) +
-    P("M7-44L11-27L24-20L33-12L27-6L17-8L10-26L6-44Z", C.l) +
-    P("M-7-44L-11-27L-22-20L-31-14L-33-7L-27-7.5L-13-24Z", C.s) +
-    P("M-5-52H6L8-42H-7Z", C.l);
-  const loop = `${P("M0-43C-7-57-24-62-31-54C-35-46-24-38 0-41Z", C.r)}${P("M-6-44C-11-51-21-55-26-51C-27-46-18-43-6-44Z", C.rl)}`;
-  const bow = `${P("M-3-42C-7-32-15-25-25-20L-17-18L-16-10C-7-16 1-27 4-40Z", C.rl)}${P("M-2-41C2-30 9-22 18-16L19-24L27-25C17-30 10-36 5-43Z", C.r)}${loop}<g transform="scale(-1 1)">${loop}</g>${P("M-31-54C-24-62-7-57 0-43C-8-51-20-57-31-54Z", C.rh)}${P("M-6-48L5-48.5L6-37L-5-36.5Z", C.r)}${P("M-6-48L5-48.5L5.3-45L-5.7-44.5Z", C.rh)}`;
-  return foot + head + bow;
+// a paper streamer in the wind, knotted to the cage at x y. It folds k times, one side is lit, the other is in the shade. Its end is cut at a slant
+const streamer = ([x, y, len, rise, w, tone], C, k = 4) => {
+  let lit = "",
+    low = `M${x - 3} ${y - 1}H${x + 2}V${y + w + 1}H${x - 3}Z`;
+  for (let i = 0; i < k; i++) {
+    const a = x + (len * i) / k,
+      b = x + (len * (i + 1)) / k,
+      c = y + (rise * i) / k,
+      e = y + (rise * (i + 1)) / k,
+      m = (a + b) / 2,
+      h = (c + e) / 2 + (i % 2 ? 1 : -1) * w * (0.5 + 0.45 * i),
+      end = i === k - 1,
+      d = `M${n(a)} ${n(c)}Q${n(m)} ${n(h)} ${n(b)} ${n(e)}${end ? `L${n(0.04 * a + 0.32 * m + 0.64 * b)} ${n(0.04 * c + 0.32 * h + 0.64 * e + w)}Q${n(0.2 * a + 0.8 * m)} ${n(0.2 * c + 0.8 * h + w)}` : `V${n(e + w)}Q${n(m)} ${n(h + w)}`} ${n(a)} ${n(c + w)}Z`;
+    if (i % 2) low += d;
+    else lit += d;
+  }
+  return P(lit, C[tone]) + P(low, C[tone + "l"]);
 };
-// what is left: the last torn scrap of the same paper, and the sticky tape
-const leftovers = (V, C) => {
-  const { at, px, lay } = V.cam,
-    [dx, dz, q] = V.rest,
-    g = ([X, Z]) => [dx + X * q, dz + Z * q];
-  const scrap = [
-      [-0.01, -0.03],
-      [0.03, -0.045],
-      [0.055, -0.033],
-      [0.09, -0.05],
-      [0.118, -0.03],
-      [0.108, 0.005],
-      [0.135, 0.03],
-      [0.112, 0.055],
-      [0.12, 0.09],
-      [0.01, 0.09],
-    ],
-    on = (Q) => lay(Q.map(g)),
-    bar = (x) =>
-      on(
-        cut(scrap, [
-          [x, -0.1],
-          [x + 0.022, -0.1],
-          [x + 0.04, 0.1],
-          [x + 0.018, 0.1],
-        ]),
-      );
-  const [tx, tz, ts] = V.tape,
-    [u, v] = at(tx, 0, tz),
-    ring = "M-9-9a9 9 0 1 0 18 0a9 9 0 1 0-18 0zM-5-9a5 5 0 1 1 10 0a5 5 0 1 1-10 0z";
+const e2 = (x, rx, ry, c, more) => oval(x, -124, rx, ry, c, more);
+const wires = (k, a, b) => {
+  let d = "";
+  for (let i = 0; i < k; i++) {
+    const t = ((i + 0.5) * 2 * Math.PI) / k;
+    d += `M${n(Math.cos(t) * a)} ${n(Math.sin(t) * a)}L${n(Math.cos(t) * b)} ${n(Math.sin(t) * b)}`;
+  }
+  return d;
+};
+// a fan as in every Thai house, 170 high, its foot on 0 0, turned to the right: a wide flat foot, a pole that grows thin, a thin pipe, a cage of wires, the motor behind it
+const standing = (C, lite) => {
+  const foot = `${oval(C.glow ? -12 : 12, 3, 42, 8, C.shade, soft(0.24))}${P("M-31-8C-31-13-18-15 0-15S31-13 31-8V-2C31 4 18 6 0 6S-31 4-31-2Z", C.bs)}${P("M-31-8C-31-13-18-15 0-15S31-13 31-8C31-3 18-1 0-1S-31-3-31-8Z", C.b)}${P("M-31-8C-31-13-18-15 0-15C-14-12-20-7-14-1.6C-25-2.500-31-5-31-8Z", C.bl)}`;
+  const pole = `${P("M-2.500-90H2.500V-62H-2.500Z", C.pipe)}${P("M-8-8L-5.500-66H5.500L8-8C5-6-5-6-8-8Z", C.b)}${P("M2-66H5.500L8-8C7-7 5-6.600 3-6.500Z", C.br)}${P("M-8-8L-5.500-66H-3L-4.500-6.700C-6-7-7.300-7.400-8-8Z", C.bl)}${P("M-2-42H2V-38H-2ZM-2-34H2V-30H-2ZM-2-26H2V-22H-2Z", C.cream)}`;
+  const motor = `${P("M-27-146H-22V-139H-27Z", C.bl)}${P("M-12-140H-28C-41-140-46-133-46-124S-41-108-28-108H-12Z", C.b)}${P("M-12-115H-44C-41-110-36-108-28-108H-12Z", C.u)}${P("M-7-106H5L3-84H-4Z", C.u)}`;
+  const behind = `${e2(-7, 31, 40, C.back)}<g transform="translate(-7-124) scale(.77 1)">${line(wires(lite ? 12 : 20, 12, 40), C.b, lite ? 1.6 : 1.1)}</g>${e2(-7, 31, 40, "none", ` stroke="${C.u}" stroke-width="2"`)}`;
+  const blades = `<g transform="scale(.82 1)"><g data-part="blades">${[14, 134, 254].map((a) => `<g transform="rotate(${a})">${P("M0 0C-10-7-17-19-13-31C-6-40 12-41 20-33C21-22 10-10 0 0Z", C.b)}${P("M0 0C6-11 9-24 6-38.500C12-39 17-36 20-33C21-22 10-10 0 0Z", C.br)}</g>`).join("")}</g></g>`;
+  const front = `<g transform="scale(.82 1)">${line(`${wires(lite ? 16 : 28, 11, 43)}M0-28A28 28 0 1 1-.1-28`, C.mesh, lite ? 1.3 : 0.9)}</g>${oval(0, 0, 8.5, 10.5, C.cream)}${oval(0.8, 0, 5.5, 7, C.b)}`;
   return (
-    P(on(scrap.map(([x, z]) => [x + 0.006, z + 0.01])), C.shade, soft(0.24)) +
-    P(on(scrap), C.b) +
-    P([0.008, 0.058].map(bar).join(""), C.cream) +
-    P(
-      on([
-        [0.118, -0.03],
-        [0.108, 0.005],
-        [0.072, -0.012],
-        [0.09, -0.05],
-      ]),
-      C.back,
-    ) +
-    put(
-      u,
-      v,
-      px(tx, tz) * 0.003 * ts,
-      `${oval(4, 0, 11, 2.6, C.shade, soft(0.3))}${move(4, 0, `<path d="${ring}" fill="${C.tapeLow}" fill-rule="evenodd"/>`)}<path d="${ring}" fill="${C.tape}" fill-rule="evenodd"/>${P("M0-18H9L16-13L15-10L8-15H0Z", C.tape)}`,
-    )
+    foot +
+    motor +
+    behind +
+    pole +
+    e2(5, 38, 46, C.b) +
+    P("M5-170C26-170 43-149 43-124S26-78 5-78C22-82 36-100 36-124S22-166 5-170Z", C.br) +
+    P("M5-170C-16-170-33-149-33-124S-16-78 5-78C-14-82-28-100-28-124S-14-166 5-170Z", C.bl) +
+    e2(5, 33.5, 41.5, C.in) +
+    move(5, -124, blades + front)
   );
 };
-const CANDLE = (_C) =>
-  `${P("M-7-43L-7-64H-2.5L-2.5-43Z", "#fff6e6")}${P("M-7-46L-2.5-50V-54L-7-50ZM-7-56L-2.5-60V-64L-7-60Z", "#a78fd6")}${line("M-4.7-64V-67", "#5d4560", 1)}<g transform="translate(-4.7 -66)"><g data-part="flame">${P("M0 1C-5-1-5-7 0-15C5-7 5-1 0 1Z", "#ffd176")}${P("M0 0C-2.5-1-2.5-5 0-9C2.5-5 2.5-1 0 0Z", "#fff6d0")}</g></g>`;
+// a real bow with two open loops, its two long ends already fly
+const bow = (C) => {
+  const loop = (f) =>
+    `<g transform="${f}">${P("M0 2C-10-20-30-30-38-20C-43-9-30 8 0 5Z", C.r)}${P("M-5 1C-13-12-26-20-31-14C-33-7-22 3-5 1Z", C.rl)}${P("M0 2C-10-20-30-30-38-20C-28-25-12-16-5 1Z", C.rh)}</g>`;
+  return `${P("M2 2C10 16 24 12 34 24L37 17L46 18C36 4 18 8 6-3Z", C.rl)}${P("M3 1C18 10 34-4 54 6L52-1L60-6C42-14 22-2 6-5Z", C.r)}${loop("rotate(-8)")}${loop("scale(-.92 1) rotate(-2)")}${P("M-6-6C-2-8 3-8 6-6L7 6C3 8-3 8-7 6Z", C.rh)}${P("M2-7.400L6-6L7 6L2.500 7.300Z", C.r)}`;
+};
+// a balloon, its knot on 0 0
+const balloon = (C, t) =>
+  `${P("M-3.500 4L0-1L3.500 4Z", C[t + "l"])}${P("M0 0C-9-3-17-13-17-25C-17-36-9-44 0-44S17-36 17-25C17-13 9-3 0 0Z", C[t])}${P("M0 0C9-3 17-13 17-25C17-33 13-39 7.500-42.400C13-29 10-11-1.500-.6Z", C[t + "l"])}${P("M-11-30C-10-35-7-39-3-39.500C-6-36-7.500-33-8-28Z", C[t + "h"])}`;
+// her stool: blue-green plastic, as under every table in Thailand. Its seat on 0 0
+const stool = (C) =>
+  `${oval(8, 67, 36, 6, C.shade, soft(0.24))}${P("M-19 4H19L21 30H-21Z", C.stoolLow)}${P("M-23 2H-10L-16 66H-27ZM10 2H23L27 66H16Z", C.stool)}${P("M-23 2H-17L-22 66H-27Z", C.stoolHi)}${P("M-18 24H18V31H-18.600Z", C.stool)}${P("M-25-3H25V5C14 9-14 9-25 5Z", C.stool)}${oval(0, -3, 25, 6.5, C.stoolHi)}${oval(0, -3, 20, 4.6, C.stool, soft(0.45))}`;
+// one tassel of the garland: a knot and strips of thin paper
+const tassel = (C, t) =>
+  `${P("M-2 2H2L7 20L3.500 18.500L0 20.500L-3.500 18.500L-7 20Z", C[t])}${P("M.5 2H2L7 20L3.500 18.500L2.500 19Z", C[t + "l"])}${P("M-2.600-1H2.600V3.500H-2.600Z", C[t + "l"])}`;
 const birthday = (V, C, [w, h]) => {
-  const { at, px, lay, flat } = V.cam,
-    back = -V.deep,
-    far = V.far,
-    front = V.front,
-    W = V.window,
-    night = C.shade === "#120a2c",
-    lamp = V.lamp,
-    blind = night ? 0.4 : 0.66;
-  const [wx, wy] = at(W[0], W[3], back),
-    [ex, ey] = at(W[1], W[2], back),
+  const night = C.shade === "#120a2c",
+    {
+      floor: fy,
+      window: [wx, wy, ex, ey],
+      fan: [fx, yf, fs],
+      stool: [sx, sy, ss],
+      lamp,
+    } = V,
     ww = ex - wx,
     wh = ey - wy,
-    X = (q2) => i0(wx + ww * q2),
-    Y = (q3) => i0(wy + wh * q3),
-    box = (a, b, c2, d) => `M${X(a)} ${Y(b)}H${X(c2)}V${Y(d)}H${X(a)}Z`,
-    sill = i0(at(0, 0, far)[1]),
-    rimY = i0(at(0, 0, front)[1]);
-  // the table. In the evening the lamp lights it, by day the sun comes through the blind: one patch with a few broad bars, from the wall to the edge
-  let o = P(`M0 0H${w}V${h}H0Z`, C.table);
-  const ground = lamp && [(lamp[0] - V.cx) / px(0, V.pool[1]), V.pool[1]];
-  if (night) {
-    const [u2, v2] = at(V.pool[0], 0, V.pool[1]),
-      k2 = px(0, V.pool[1]) * V.pool[2],
-      e = flat(0, 0, V.pool[1]);
-    o += oval(u2, v2, k2 * 1.6, k2 * 1.6 * e, C.sun2) + oval(u2, v2, k2, k2 * e, C.sun);
-  } else {
-    const [l, r, lean] = V.sun,
-      bar = (t0, t1) =>
-        fine(
-          [
-            [l, t0],
-            [r, t0],
-            [r, t1],
-            [l, t1],
-          ].map(([x, t]) => {
-            const Z = far + (front - far) * t;
-            return at(x + (Z - far) * lean, 0, Z);
-          }),
-        );
-    o += P(bar(0, 1), C.sun2) + P(bar(0.04, 0.2) + bar(0.3, 0.5) + bar(0.63, 0.9), C.sun);
-  }
-  o += P(`M0 ${rimY}H${w}V${h}H0Z`, C.edge);
-  // the wall, the window with its blind, the city
-  o +=
-    P(`M0 0H${w}V${sill}H0Z`, C.wall) +
-    P(
-      `M${i0(wx - V.rim)} ${i0(wy - V.rim)}H${i0(ex + V.rim)}V${i0(ey + V.rim)}H${i0(wx - V.rim)}Z`,
-      C.frame,
-    ) +
-    P(box(0, 0, 1, 1), C.sky);
-  o +=
-    P(box(0.04, 0.52, 0.2, 1) + box(0.3, 0.36, 0.44, 1) + box(0.56, 0.6, 0.8, 1), C.far) +
-    P(
-      box(0, 0.88, 0.12, 1) +
-        box(0.17, 0.62, 0.34, 1) +
-        box(0.42, 0.9, 0.6, 1) +
-        box(0.68, 0.5, 0.84, 1) +
-        box(0.9, 0.7, 1, 1),
-      C.near,
+    X = (q) => i0(wx + ww * q),
+    Y = (q) => i0(wy + wh * q),
+    box = (a, b, c, d) => `M${X(a)} ${Y(b)}H${X(c)}V${Y(d)}H${X(a)}Z`,
+    blind = 0.34;
+  // wall, window, and behind it a street with its wires
+  let o =
+    P(`M0 0H${w}V${h}H0Z`, C.wall) +
+    P(`M${wx - V.rim} 0H${ex + V.rim}V${ey + V.rim}H${wx - V.rim}Z`, C.frame) +
+    P(box(0, 0, 1, 1), C.sky) +
+    P(box(0, 0.62, 0.2, 1) + box(0.3, 0.42, 0.52, 1) + box(0.8, 0.55, 1, 1), C.far) +
+    P(box(0.12, 0.78, 0.36, 1) + box(0.46, 0.66, 0.74, 1), C.near);
+  if (night)
+    o += P(
+      [
+        [0.36, 0.5],
+        [0.44, 0.58],
+        [0.52, 0.74],
+        [0.62, 0.82],
+        [0.88, 0.64],
+      ]
+        .map(([a, b]) => box(a, b, a + 0.05, b + 0.06))
+        .join(""),
+      C.win,
     );
-  if (night) o += P(V.lit.map(([a, b]) => box(a, b, a + 0.035, b + 0.045)).join(""), C.win);
+  o +=
+    line(
+      `M${X(0)} ${Y(0.5)}Q${X(0.4)} ${Y(0.64)} ${X(0.86)} ${Y(0.45)}L${X(1)} ${Y(0.5)}M${X(0)} ${Y(0.57)}Q${X(0.45)} ${Y(0.76)} ${X(0.86)} ${Y(0.5)}L${X(1)} ${Y(0.56)}`,
+      C.wire,
+      1,
+    ) + P(box(0.84, 0.36, 0.88, 1) + box(0.79, 0.45, 0.93, 0.48), C.wire);
   let slats = "";
-  const m = V.slats;
-  for (let i = 1; i < m; i++) {
-    const y = (i / m) * blind;
+  for (let i = 1; i < V.slats; i++) {
+    const y = (i / V.slats) * blind;
     slats += `M${X(0)} ${Y(y)}H${X(1)}`;
   }
   o +=
     P(box(-0.01, 0, 1.01, blind), C.slat) +
-    line(slats, C.slatLow, 0.7) +
-    P(box(-0.02, blind, 1.02, blind + 0.05), C.slatLow) +
-    P(`M${X(0.485)} ${Y(blind)}H${X(0.515)}V${Y(1)}H${X(0.485)}Z`, C.frame);
+    line(slats, C.slatLow, 0.8) +
+    P(box(-0.02, blind, 1.02, blind + 0.05), C.slatLow);
+  // the floor. By day the sun of the window lies on it, in the evening the light of the lamp
+  o += P(`M0 ${fy}H${w}V${h}H0Z`, C.floor);
   if (night) {
-    const [u3, v3, k3] = lamp;
+    const [u, v, k, r] = lamp;
     o +=
       [
         [78, C.glow],
         [48, C.glow2],
       ]
-        .map(([q4, c3]) =>
-          P(
-            `M${n(u3 - 19 * k3)} ${v3}H${n(u3 + 19 * k3)}L${n(u3 + q4 * k3)} ${sill}H${n(u3 - q4 * k3)}Z`,
-            c3,
-          ),
+        .map(([q, c]) =>
+          P(`M${n(u - 19 * k)} ${v}H${n(u + 19 * k)}L${n(u + q * r)} ${fy}H${n(u - q * r)}Z`, c),
         )
         .join("") +
-      line(`M${u3} 0V${v3}`, C.lamp, 1.5) +
+      oval(u, V.pool, 78 * r, h * 0.2, C.sun2) +
+      oval(u, V.pool, 52 * r, h * 0.13, C.sun);
+  } else {
+    const [a, b, c, d] = V.sun,
+      bar = (t0, t1) =>
+        `M${n(a + (c - a) * t0)} ${n(fy + (h - fy) * t0)}L${n(b + (d - b) * t0)} ${n(fy + (h - fy) * t0)}L${n(b + (d - b) * t1)} ${n(fy + (h - fy) * t1)}L${n(a + (c - a) * t1)} ${n(fy + (h - fy) * t1)}Z`;
+    o += P(bar(0, 1), C.sun2) + P(bar(0.05, 0.25) + bar(0.34, 0.58) + bar(0.68, 0.96), C.sun);
+  }
+  o += P(`M0 ${fy - 5 * V.k}H${w}V${fy}H0Z`, C.low);
+  // the garland: on the left it hangs, on the right the wind has it
+  o += V.garland
+    .map(
+      ([d, list]) =>
+        line(d, C.string, 0.9) +
+        list
+          .map(
+            ([x, y, a, t]) =>
+              `<g transform="translate(${x} ${y}) rotate(${a}) scale(${V.tassel})">${tassel(C, t)}</g>`,
+          )
+          .join(""),
+    )
+    .join("");
+  if (lamp) {
+    const [u, v, k] = lamp;
+    o +=
+      line(`M${u} 0V${v}`, C.lamp, 1.5) +
       part(
         "lamp",
-        u3,
-        v3,
-        k3,
+        u,
+        v,
+        k,
         `${oval(0, 1, 11, 6, C.bulb)}${P("M-25 1C-24-14-14-21-3-23V-27H3V-23C14-21 24-14 25 1C12 4-12 4-25 1Z", C.lamp)}${P("M-25 1C-24-14-14-21-3-23C-12-18-17-10-18 2.6Z", C.lampHi)}${oval(0, 1.3, 19, 2.4, C.bulb)}`,
       );
   }
-  // every shadow turns away from the light: by day from the window, in the evening from the lamp
-  const dark = (x, z, r, l, q5) => {
-    let s = [0.5, 1];
-    if (night) {
-      const a2 = x - ground[0],
-        b = z - ground[1] + 0.1,
-        t = Math.hypot(a2, b);
-      s = [a2 / t, b / t];
-    }
-    const a = [x + s[0] * l, Math.min(front - q5, z + s[1] * l)],
-      e = [-s[1] * q5, s[0] * q5];
-    return (
-      V.cam.disc(x + s[0] * 0.012, 0, z + s[1] * 0.012, r, C.shade, soft(0.24)) +
-      P(
-        lay([
-          [x - e[0], z - e[1]],
-          [x + e[0], z + e[1]],
-          [a[0] + e[0], a[1] + e[1]],
-          [a[0] - e[0], a[1] - e[1]],
-        ]),
-        C.shade,
-        soft(0.24),
-      )
-    );
-  };
-  const [fx, fz, fs] = V.fan,
-    c = V.cord.map(([x, z]) => at(x, 0, z)),
-    q = c.at(-1);
-  o += leftovers(V, C) + dark(fx, fz, 0.11, 0.3, 0.03);
-  // the cord comes out of the paper, and its plug lies in the open
+  // the fan is plugged in
+
   o +=
-    line(
-      `M${xy(c[0])}C${xy(c[1])} ${xy(c[2])} ${xy(c[3])}S${xy(c[4])} ${xy(c[5])}`,
+    line(V.cord, C.cord, 1.6 * V.k) +
+    P(`M${V.socket[0]} ${V.socket[1]}h${9 * V.k}v${9 * V.k}h${-9 * V.k}z`, C.frame) +
+    P(
+      `M${V.socket[0] + 2 * V.k} ${V.socket[1] + 2 * V.k}h${5 * V.k}v${5 * V.k}h${-5 * V.k}z`,
       C.cord,
-      V.wire,
-    ) +
-    `<g transform="translate(${xy(q)}) scale(${-V.plug} ${V.plug})">${P("M-3-4C4-7 10-8 17-7V7C10 8 4 7-3 4Z", C.cord)}${P("M-3-4C4-7 10-8 17-7V-3C10-4 4-3-3-1Z", C.cordHi)}${P("M17-5H28V-2.5H17ZM17 2H28V4.5H17Z", C.pin)}</g>`;
-  o += part("present", ...at(fx, 0, fz), px(fx, fz) * 0.003 * fs, wrappedFan(C));
-  const [cx, cz, cs] = V.cup,
-    [u, v] = at(cx, 0, cz),
-    k = px(cx, cz) * 0.01 * cs;
+    );
   o +=
-    oval(u - 4.7 * k, v - 73 * k, V.halo * k, V.halo * k, C.halo) +
-    oval(u - 4.7 * k, v - 73 * k, V.halo * 0.6 * k, V.halo * 0.6 * k, C.halo2) +
-    dark(cx, cz, 0.035, 0.1, 0.025) +
-    part("coffee", u, v, k, coffee(C, CANDLE(C)));
+    V.balloons
+      .map(([x, y]) =>
+        line(
+          `M${sx + 18 * ss} ${sy + 2}Q${n((sx + 18 * ss) * 0.45 + x * 0.55 + 4)} ${n(sy * 0.8 + y * 0.2)} ${x} ${y}`,
+          C.string,
+          0.9,
+        ),
+      )
+      .join("") +
+    `<g data-part="balloons">${V.balloons.map(([x, y, a, q, t]) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${q})">${balloon(C, t)}</g>`).join("")}</g>`;
+  o +=
+    put(sx, sy, ss, stool(C)) +
+    part(
+      "coffee",
+      sx - 1 * ss,
+      sy - 2.5 * ss,
+      V.cup,
+      cup(C, ["#fff4e2", "#e0a070", "#b86f49", "#cf8a5e"], ["#f5d3bb", "#e8664c"]),
+    );
+  o += part(
+    "present",
+    fx,
+    yf,
+    fs,
+    standing(C, V.lite) +
+      `<g data-part="streamers">${V.streamers.map((q) => streamer(q, C)).join("")}</g><g transform="translate(0-63) scale(${V.bow})">${bow(C)}</g>`,
+  );
   return o;
 };
 const BIRTHDAYVIEW = {
   wide: {
-    cx: 200,
-    cam: camera({ x: 0, y: 0.36, z: 1.1, a: 0, f: 365, cx: 200, hy: 23 }),
-    deep: 0.75,
-    far: -0.55,
-    front: 0.127,
+    k: 1,
+    floor: 122,
+    window: [16, 0, 96, 78],
     rim: 5,
-    window: [-0.95, -0.06, 0.02, 0.6],
-    slats: 6,
-    lit: [
-      [0.2, 0.7],
-      [0.27, 0.76],
-      [0.06, 0.6],
-      [0.38, 0.5],
-      [0.35, 0.66],
+    slats: 5,
+    sun: [36, 126, 66, 232],
+    lamp: [232, 13, 0.74, 1.05],
+    pool: 146,
+    socket: [26, 98],
+    cord: "M31 104C34 128 20 142 52 148S104 138 138 152",
+    fan: [154, 160, 0.9],
+    bow: 1.05,
+    stool: [272, 106, 0.9],
+    cup: 0.74,
+    tassel: 0.8,
+    garland: [
+      [
+        "M0 6Q64 36 140-2",
+        [
+          [13, 11, 0, "p"],
+          [34, 17, 0, "y"],
+          [56, 20, 0, "w"],
+          [78, 18, 0, "r"],
+          [100, 14, 0, "p"],
+        ],
+      ],
+      [
+        "M168-4Q250 26 342 0",
+        [
+          [190, 3.5, -52, "p"],
+          [261, 12, -66, "y"],
+        ],
+      ],
     ],
-    lamp: [248, 18, 0.9],
-    halo: 19,
-    sun: [-0.72, -0.06, 0.5],
-    pool: [0.16, -0.05, 0.42],
-    rest: [0.078, -0.05, 1.1],
-    tape: [0.252, -0.005, 0.78],
-    fan: [-0.07, 0, 0.885],
-    cord: [
-      [-0.165, -0.02],
-      [-0.26, -0.07],
-      [-0.33, 0],
-      [-0.25, 0.03],
-      [-0.18, 0.07],
-      [-0.28, 0.07],
+    streamers: [
+      [30, -148, 72, -4, 7, "y"],
+      [35, -128, 84, 2, 7, "w"],
+      [31, -106, 66, 8, 7, "p"],
     ],
-    wire: 2.6,
-    plug: 1,
-    cup: [0.355, -0.03, 0.36],
+    balloons: [
+      [314, 68, 20, 0.86, "v"],
+      [326, 92, 36, 0.84, "y"],
+      [294, 52, 12, 0.84, "p"],
+    ],
   },
   tile: {
-    cx: 62,
-    cam: camera({ x: 0, y: 0.36, z: 1.1, a: 0, f: 245, cx: 62, hy: 14 }),
-    deep: 0.75,
-    far: -0.55,
-    front: 0.14,
+    k: 0.7,
+    lite: 1,
+    floor: 80,
+    window: [-20, 0, 24, 44],
     rim: 4,
-    window: [-0.6, 0.04, 0.02, 0.6],
-    slats: 5,
-    lit: [
-      [0.32, 0.56],
-      [0.3, 0.74],
+    slats: 4,
+    sun: [2, 44, 12, 104],
+    lamp: [103, 7, 0.52, 0.74],
+    pool: 97,
+    socket: [-20, 70],
+    cord: "M0 84C8 96 20 94 40 101",
+    fan: [53, 107, 0.605],
+    bow: 1.12,
+    stool: [124, 76, 0.64],
+    cup: 0.55,
+    tassel: 0.6,
+    garland: [],
+    streamers: [
+      [29, -146, 74, 2, 9, "y"],
+      [34, -124, 64, 4, 9, "w"],
+      [29, -102, 54, 8, 9, "p"],
     ],
-    lamp: [107, 10, 0.6],
-    halo: 14,
-    sun: [-0.6, 0, 0.5],
-    pool: [0.16, -0.05, 0.36],
-    rest: [0.1, -0.02, 0.92],
-    tape: [0.247, -0.04, 0.8],
-    fan: [-0.015, 0, 0.84],
-    cord: [
-      [-0.1, 0],
-      [-0.17, -0.05],
-      [-0.23, 0],
-      [-0.18, 0.03],
-      [-0.1, 0.08],
-      [-0.155, 0.08],
+    balloons: [
+      [144, 42, 16, 0.72, "p"],
+      [156, 60, 34, 0.68, "y"],
     ],
-    wire: 2,
-    plug: 0.75,
-    cup: [0.35, -0.03, 0.38],
   },
 };
 
-// ==== 3. friend-arrives: two people have waited a long time at the station. The third drink hangs on the bench, it is for the friend
+// ==== 3. friend-arrives: you and Golf wait for his friend. The train comes in, the bell is ringing, and three cold drinks stand ready, one for each
 const STATION = {
   light: {
     sky: "#ffe6ad",
     sky2: "#ffd59a",
     sun: "#fffbe0",
     sunGlow: "#fff0c0",
-    hill: "#b9d3a0",
     tree: "#86b98c",
     tree2: "#5f9f86",
     palm: "#77b092",
@@ -1119,128 +1069,155 @@ const STATION = {
     rail: "#6b6583",
     railHi: "#fff6d6",
     floor: "#f3e2ac",
+    kerb: "#fff4d8",
+    kerb2: "#e58a72",
+    side: "#a9a487",
     mark: "#ffc956",
-    side: "#8fae8c",
-    cast: "#cfcf97",
     wall: "#d5e3b3",
+    wallLow: "#a9cf9b",
+    wallUp: "#c3d8a6",
     roof: "#57a08c",
-    roofHi: "#9ccba3",
+    beam: "#47907f",
+    roofHi: "#a8d3ab",
     post: "#3f8073",
     postHi: "#9cc79a",
+    cast: "#d3cf9a",
     brass: "#dfb04f",
     brassHi: "#ffe9a3",
     brassLow: "#a87a44",
+    grip: "#8a5a3f",
     light: "#fffbe0",
     halo: "#fff0c0",
-    train: "#ee8142",
-    trainLow: "#c9633c",
-    pane: "#40466a",
-    stripe: "#b5d9e6",
-    slat: "#74bba6",
-    back: "#5aa593",
-    edge: "#367c7b",
-    gap: "#245f66",
-    iron: "#2b4f62",
-    bag: "#fffdf4",
-    bagLow: "#cfddd0",
-    band: "#e8b84a",
-    tea: "#f0904a",
-    teaHi: "#ffb773",
-    teaLow: "#d6713d",
-    ice: "#ffdcae",
-    wet: "#b9d6c6",
-    empty: "#f6f8ec",
-    emptyLow: "#b5cdc6",
-    bagHi: "#ffffff",
-    wallUp: "#c8d9a8",
+    train: "#f07f45",
+    trainHi: "#ffa469",
+    trainSide: "#cf6540",
+    cap: "#9b4a4b",
+    amber: "#ffb54a",
+    amberSide: "#d98f42",
+    pane: "#3d4a70",
+    paneHi: "#7f93b8",
+    frame: "#7a4650",
+    stripe: "#fff6e6",
+    stripe2: "#4a8fbe",
+    dark: "#4a4258",
+    red: "#d65345",
+    coach: "#8d6fae",
+    coachWin: "#fff0c0",
+    yellow: "#ffd45e",
+    bench: "#fff3d6",
+    benchLow: "#dcc9a0",
+    benchDark: "#b79f7c",
     shade: "#1f4a55",
-    b: "#e0523f",
-    l: "#f67c62",
-    d: "#bd3d3b",
-    u: "#85263a",
-    lace: "#fbf1d6",
-    laceShade: "#d8c195",
-    tape: "#f6cda6",
-    tapeIn: "#e0a984",
+    cupIn: "#ffffff",
+    cupO: 0.5,
+    cupEdge: "#7fa6a0",
+    lidHi: "#ffffff",
+    lid: "#e4f0ea",
+    lidLow: "#a9c8c0",
+    ice: "#ffffff",
+    iceLow: "#dcebf2",
+    tea: ["#ffb877", "#f0904a", "#f0904a", "#ffc48c"],
+    milk: ["#f48aa6", "#f9a9b8", "#fdc6cf", "#fdd6dc"],
+    green: ["#fff6e2", "#bcd98c", "#8fbf62", "#a9d07c"],
+    flower: "#f08ab8",
+    flowerLow: "#d9609a",
+    flowerLip: "#b93a6e",
+    flowerHi: "#fff6e6",
+    ring: "#c9973f",
+    straw: ["#ffe08a", "#eda92c"],
   },
   dark: {
     sky: "#1d4d66",
     sky2: "#3c7f8b",
     sun: "#3c7f8b",
     sunGlow: "#3c7f8b",
-    hill: "#1f5563",
     tree: "#1a4a55",
     tree2: "#133c48",
     palm: "#1d4f58",
     grass: "#225a55",
-    bed: "#24454f",
-    sleeper: "#18353f",
+    bed: "#35555a",
+    sleeper: "#31494b",
     rail: "#0f2833",
-    railHi: "#a6d6cc",
-    floor: "#285a61",
-    mark: "#c9a96a",
+    railHi: "#fbe6ae",
+    floor: "#2f666b",
+    kerb: "#8fb5a5",
+    kerb2: "#a8554c",
     side: "#173a44",
-    cast: "#56806f",
+    mark: "#c9a96a",
     wall: "#28606a",
+    wallLow: "#21525d",
+    wallUp: "#235761",
     roof: "#173f4a",
-    roofHi: "#2b606a",
+    beam: "#12333e",
+    roofHi: "#3b7378",
     post: "#12333e",
     postHi: "#5d9486",
+    cast: "#56806f",
     brass: "#d9ab58",
     brassHi: "#ffe3a0",
     brassLow: "#96703f",
-    light: "#fff4cc",
-    halo: "#6f9a80",
+    grip: "#7a4f3b",
+    light: "#fff8dc",
+    halo: "#a9b184",
     cone: "#4b7f78",
-    pool: "#9aa87d",
-    train: "#d9713b",
-    trainLow: "#a9533a",
-    pane: "#16283c",
-    stripe: "#8fbccb",
-    slat: "#5f9f8f",
-    back: "#559488",
-    edge: "#235a60",
-    gap: "#123843",
-    iron: "#0e2a38",
-    bag: "#eef0dd",
-    bagLow: "#a3bdb2",
-    band: "#d9ab58",
-    tea: "#e58443",
-    teaHi: "#ffae6b",
-    teaLow: "#c56436",
-    ice: "#ffd09c",
-    wet: "#8fb5a5",
-    empty: "#dfe8d6",
-    emptyLow: "#8fada5",
-    bagHi: "#f6f8ea",
+    beamed: "#8f8a68",
+    train: "#e2743f",
+    trainHi: "#f5935c",
+    trainSide: "#a84f3a",
+    cap: "#6d3340",
+    amber: "#e6964a",
+    amberSide: "#a86a3a",
+    pane: "#1c2c4a",
+    paneHi: "#4f6a8c",
+    frame: "#4f2c3c",
+    stripe: "#ffeed2",
+    stripe2: "#3f7fa8",
+    dark: "#1f2236",
+    red: "#bd453d",
+    coach: "#54487f",
+    coachWin: "#ffe1a0",
+    yellow: "#efd083",
+    bench: "#f6e3ba",
+    benchLow: "#b9a27a",
+    benchDark: "#7d6c58",
     shade: "#06161f",
-    b: "#d94e3d",
-    l: "#f2795f",
-    d: "#ab3439",
-    u: "#6a2035",
-    lace: "#f3e6c4",
-    laceShade: "#bda67b",
-    tape: "#e3b792",
-    tapeIn: "#c18d6d",
+    cupIn: "#d9f0ea",
+    cupO: 0.3,
+    cupEdge: "#6fa09c",
+    lidHi: "#e9f4ea",
+    lid: "#a9c9c0",
+    lidLow: "#5f8f8c",
+    ice: "#f6f8ea",
+    iceLow: "#bcd6d6",
+    tea: ["#f7aa68", "#e58443", "#e58443", "#f6b47c"],
+    milk: ["#e57d98", "#ee9cae", "#f7bcc6", "#f9cdd4"],
+    green: ["#fbeed4", "#adc97f", "#82b05a", "#9cc272"],
+    flower: "#f29abb",
+    flowerLow: "#cf5f8f",
+    flowerLip: "#a83866",
+    flowerHi: "#fff6e6",
+    ring: "#ffe3a0",
+    straw: ["#fff2c4", "#f3cf72"],
   },
 };
-// iced tea in a clear bag. It hangs by the loop of its rubber band, 0 0 is the knob of the bench: the drink pulls it long, its belly is round and heavy, its two corners are soft
-const fullBag = (C) =>
-  `${P("M-3.5 23C-5 31-9 33-14 40C-22 52-29 64-29 78C-29 88-26 94-23 98C-14 100-8 102 0 102S14 100 23 98C26 94 29 88 29 78C29 64 22 52 14 40C9 33 5 31 3.5 23Z", C.bag, soft(0.82))}${P("M-18 50C-24 59-27 68-27 78C-27 87-24 92-21.5 96C-14 98.5-7 100 0 100S14 98.5 21.5 96C24 92 27 87 27 78C27 68 24 59 18 50C8 53-8 53-18 50Z", C.tea)}${P("M-18 50C-24 59-27 68-27 78C-27 87-24 92-21.5 96C-17 97.5-13 98.5-9 99C-16 88-17 66-9 51.8C-12 51.5-15 51-18 50Z", C.teaHi)}${P("M18 50C24 59 27 68 27 78C27 87 24 92 21.5 96C17 97.5 12 98.7 7 99.4C17 90 19 66 11 51.6C14 51.2 16 50.7 18 50Z", C.teaLow)}${line("M-2 62L7 20L13 1", "#f29a9f", 3.4)}${P("M-14 46L-5 43.5L-2.5 52.5L-11.5 55ZM3 47L11 44L14 52.5L6 55.5ZM-7 57L1.5 55L3.5 63.5L-5 65.5Z", C.ice)}${line("M-2 25C-4 33-9 38-13 45M0 25V39M2 25C4 33 8 37 11 42", C.bagLow, 1.3)}${P("M-3.5 24C-6 19-10 17-15 12C-10 13-9 9-5 12C-1 9 3 13 6 10C9 13 12 11 16 12C11 17 6 19 3.5 24Z", C.bag, soft(0.92))}${P("M0 24C0 19-2 16-5 12C-1 9 3 13 6 10C5 15 3 19 2 24Z", C.bagLow)}${oval(0, 0, 3.8, 3.8, C.iron)}${line("M-1 24L-4.3 .5A4.3 4.3 0 0 1 4.3 .5L1 24", C.band, 1.3)}${line("M-4 21.5L4 22.5M-4.2 24H4.2M-4 26L4 25", C.band, 1.3)}${P("M-21 66C-24 74-24 82-21 89L-17.5 89C-20 81-20 74-17 66Z", "#fff6e6")}`;
-// an empty one: flat, creased and angular, its mouth open and limp, a last thin line of tea along its lowest edge, its rubber band loose beside it. 70 long
-const limpBag = (C) =>
-  `${P("M-37 3L-12 8L22 5L34-1L30-6L-30-2Z", C.shade, soft(0.28))}${P("M-38 1L-34-9L-35-18L-17-20L-4-17L12-19L29-17L26-11L33-9L29-3L31 1L12 2L-10 5Z", C.empty, soft(0.66))}${P("M-28-18.8L-17-20L-13-8L-25 2.5L-27-9ZM-4-17L12-19L7-9L-3-4ZM12 2L16-9L26-11L29-3L31 1Z", C.bagHi, soft(0.45))}${P("M29-17L26-11L33-9L29-3L31 1L23-2L21-9L23-15Z", C.emptyLow)}${P("M-38 1L-37-1.8L-10 2L11-.6L12 2L-10 5Z", C.tea)}${line("M-38 1L-34-9L-35-18L-17-20L-4-17L12-19L29-17M-31 .5L-28-9L-29-18M-13-8L-10 2M7-9L16-9", C.bagHi, 1.3)}${line("M0-6L26-8L44-21", "#f29a9f", 3)}${oval(20, 9, 6, 2.8, "none", ` stroke="${C.band}" stroke-width="1.6"`)}`;
-// Golf's gloves, as in the pictures of his room: one stands, one lies
-const gloveUp = (g, lite) =>
-  `<path d="M-9-15C-13-17-13-21-15-25S-18-34-19-40S-21-54-23-60S-29-72-30-78S-32-90-31-95S-26-105-22-108S-10-112-4-113S9-113 14-111S26-104 29-98S33-82 33-75S31-60 29-54S24-41 22-36S18-28 16-25S13-17 9-15S-5-13-9-15Z" fill="${g.b}"/><path d="M15-20C17-26 26-45 29-54S33-68 33-75S32-92 29-98S17-109 14-111C15-108 21-99 22-93S23-80 22-74S20-63 18-54S11-27 9-22ZM-10-30C-8-31 0-34 2-38S4-47 2-53S-5-66-11-72S-28-84-31-87L-30-78C-27-70-13-38-10-30Z" fill="${g.d}"/><path d="M-27-90C-26-92-26-99-23-102S-16-107-11-108S3-108 6-108L-7-99C-10-97-24-91-27-90Z" fill="${g.l}"/><path d="M-8-33C-7-34-1-37-2-42S-8-59-13-65S-30-75-33-77L-30-72C-26-68-12-52-8-46S-8-35-8-33Z" fill="${g.u}"/>${lite ? "" : `<path d="M3-91C8-88 14-78 16-67C11-71 4-82 3-91Z" fill="${g.u}"/><g transform="translate(9 -79) rotate(-18)"><rect x="-15" y="-5.5" width="30" height="11" rx="5.5" fill="${g.tape}"/><rect x="-5.5" y="-5.5" width="11" height="11" fill="${g.tapeIn}"/></g>`}<path d="M-13-24C-16-23-22-25-26-28S-35-35-38-39S-44-49-45-54S-47-64-46-68S-42-75-39-76S-31-75-28-73S-21-67-18-63S-10-53-8-49S-4-40-5-36S-9-25-13-24Z" fill="${g.b}"/><path d="M-13-24C-15-25-22-25-26-28S-35-35-38-39S-44-51-45-54L-34-45C-32-43-26-38-22-36S-11-34-9-34Z" fill="${g.d}"/><path d="M-24 0Q0 6 24 0L19-26H-18Z" fill="${g.b}"/><path d="M24 0L19-26Q17-12 9 1Q17 2 24 0Z" fill="${g.d}"/><path d="M-23-8Q0-2 23-8L25 0Q0 7-25 0Z" fill="${g.lace}"/><path d="M-24-3Q0 3 9 1Q10-3 11-6Q18-6 23-8L25 0Q0 7-25 0Z" fill="${g.laceShade}"/><path d="M-14 2L-7 3L-8-25L-12-25Z" fill="${g.u}"/><path d="M-18-9L-4-14L-17-18L-5-23L-15-26M-3-10L-18-14L-4-18L-16-23L-6-26" fill="none" stroke="${g.lace}" stroke-width="1.7"/>`;
-const gloveDown = (g) =>
-  `<path d="M16-9C18-13 20-13 25-15S38-19 44-22S57-27 62-30S69-39 74-42S85-47 90-46S100-42 104-38S111-27 112-20S114-5 113 2S110 15 106 20S97 28 92 30S82 32 76 32S62 30 56 28S43 23 38 21S29 17 25 15S18 13 16 9S15-5 16-9Z" fill="${g.b}"/><path d="M25 15C27 16 33 19 38 21S50 26 56 28S70 32 76 32S87 32 92 30S103 25 106 20S112 9 113 2S114-13 112-20S105-35 104-38C104-34 104-21 103-14S103 1 101 6S96 16 91 18S80 22 72 21S54 16 46 14S29 9 26 8ZM28 0C31 0 41 2 48 1S62-2 68-5S81-10 84-16S84-34 84-38L72-24C65-20 35-4 28 0Z" fill="${g.d}"/><path d="M78 32Q63 12 73-8" fill="none" stroke="${g.u}" stroke-width="1.7"/><path d="M32-4C35-4 44-3 50-4S62-7 67-10S78-16 80-20S83-28 82-32S77-40 76-42L72-34C72-32 77-25 70-20S38-7 32-4Z" fill="${g.u}"/><path d="M21-12C20-15 24-19 27-22S35-29 40-32S51-37 56-38S67-38 71-37S78-32 78-29S76-22 73-20S66-16 62-14S53-10 48-9S39-4 34-5S22-9 21-12Z" fill="${g.b}"/><path d="M29-21C31-22 37-28 41-30S51-35 56-35S68-35 70-35L56-28C52-27 34-22 29-21Z" fill="${g.l}"/><path d="M0-17L25-15V16L0 17Z" fill="${g.b}"/><path d="M0 17L25 16Q12 14 0 8Z" fill="${g.d}"/><path d="M0-18L8-17A8 17 0 0 1 8 17L0 18Z" fill="${g.lace}"/><path d="M0 18L8 17A8 17 0 0 0 15 6L0 5Z" fill="${g.laceShade}"/><ellipse cx="0" cy="0" rx="8.4" ry="17.6" fill="${g.lace}"/><ellipse cx="-0.4" cy="0" rx="6.6" ry="15.4" fill="${g.u}"/><path d="M4-3Q30-3 60 4Q30 11 4 9Z" fill="${g.u}"/><path d="M19-4L27 10L35-3L43 9L51-1M19 10L27-4L35 10L43-2L51 8" fill="none" stroke="${g.lace}" stroke-width="1.8"/>`;
-// the front of a Thai engine, 16 wide
-const train = (C) =>
-  `${P("M-8 0V-13C-8-16-5-18 0-18S8-16 8-13V0Z", C.train)}${P("M-7.6-14.5C-6-17-3-18 0-18S6-17 7.6-14.5Z", C.trainLow)}${P("M-6.8-13.8H-.6V-8.6H-6.8ZM.6-13.8H6.8V-8.6H.6ZM-7.4 0H7.4V2.2H-7.4Z", C.pane)}${P("M-8-7H8V-5.2H-8Z", C.stripe)}${oval(0, -16.8, 2.3, 1.9, C.light)}`;
+// the front of a Thai engine in centimetres, 0 0 is the middle between the rails: two large panes, one light on the roof, a blue stripe that dips, yellow and dark ends, a red snow plough that has never seen snow
+const engine = (C, lite) =>
+  `${P("M-128-66H128L106-12H-106Z", C.red)}${P(`M-90-58H-78V-20H-84ZM-50-58H-38V-20H-46ZM-8-58H8V-20H-8ZM50-58H38V-20H46ZM90-58H78V-20H84Z`, C.dark)}${P("M-138-122H138V-62H-138Z", C.dark)}${P("M-138-122L-112-62H-90L-116-122ZM138-122L112-62H90L116-122Z", C.yellow)}${P("M-20-100H20V-70H-20Z", C.frame)}${P("M-134-118V-268C-134-322-70-356 0-356S134-322 134-268V-118Z", C.train)}${P("M-134-118V-268C-134-300-112-326-80-340C-104-322-116-300-116-268V-118Z", C.trainHi)}${P("M-126-304C-104-340-50-356 0-356S104-340 126-304C60-316-60-316-126-304Z", C.cap)}${P("M-112-296Q0-306 112-296V-214Q0-210-112-214Z", C.frame)}${P("M-103-288Q-55-294-7-295V-220Q-55-220-103-222ZM103-288Q55-294 7-295V-220Q55-220 103-222Z", C.pane)}${P("M-103-288Q-85-291-70-292L-90-221.600L-103-222ZM26-294.500Q40-294 56-293L36-220.400H7V-240Z", C.paneHi)}${P("M-134-196L-24-172H24L134-196V-118H-134Z", C.amber)}${P("M-134-208L-24-184H24L134-208V-180L24-156H-24L-134-180Z", C.stripe)}${P("M-134-200L-24-176H24L134-200V-187L24-163H-24L-134-187Z", C.stripe2)}${lite ? "" : P("M-100-208H-60V-203H-100ZM60-208H100V-203H60Z", C.frame)}${[-96, 96].map((x) => oval(x, -144, 15, 15, C.frame) + oval(x, -144, 11, 11, C.light)).join("")}${P("M-30-352H30V-306H-30Z", C.frame)}${oval(0, -329, 21, 20, C.light)}`;
 const bell = (C) =>
-  `${P("M-3 0H3V5H-3Z", C.brassLow)}${P("M-10 9C-9 3 9 3 10 9C11 22 14 27 21 33H-21C-14 27-11 22-10 9Z", C.brass)}${P("M-10 9C-9 5-5 4-2 4C-5 14-6 26-11 33H-21C-14 27-11 22-10 9Z", C.brassHi)}${P("M6 5C9 6 10 7 10 9C11 22 14 27 21 33H12C7 25 7 15 6 5Z", C.brassLow)}${P("M-21 33H21V36.5H-21Z", C.brassLow)}${line("M0 36V54", C.post, 2)}${oval(0, 56, 3, 5, C.brass)}`;
-// a sugar palm: stiff fans round one point, with air between them, on a tall thin trunk
+  `${P("M-3 0H3V5H-3Z", C.brassLow)}${P("M-10 9C-9 3 9 3 10 9C11 22 14 27 21 33H-21C-14 27-11 22-10 9Z", C.brass)}${P("M-10 9C-9 5-5 4-2 4C-5 14-6 26-11 33H-21C-14 27-11 22-10 9Z", C.brassHi)}${P("M6 5C9 6 10 7 10 9C11 22 14 27 21 33H12C7 25 7 15 6 5Z", C.brassLow)}${P("M-21 33H21V36.500H-21Z", C.brassLow)}`;
+// the orchid on the friend's cup, as on a welcome drink in a hotel
+const orchid = (C) =>
+  `${P(
+    [-90, 42, 138]
+      .map((a) => {
+        const t = (a * Math.PI) / 180,
+          e = (x, y) =>
+            `${n(x * Math.cos(t) - y * Math.sin(t))} ${n(x * Math.sin(t) + y * Math.cos(t))}`;
+        return `M0 0C${e(3, -4.6)} ${e(9, -4.4)} ${e(12.5, 0)}C${e(9, 4.4)} ${e(3, 4.6)} 0 0Z`;
+      })
+      .join(""),
+    C.flowerLow,
+  )}${P("M0 0C1-8 9-12 13-7C15-2 9 3 0 0ZM0 0C-1-8-9-12-13-7C-15-2-9 3 0 0Z", C.flower)}${P("M-3 0C-5 4-3 8 0 9C3 8 5 4 3 0Z", C.flowerLip)}${oval(0, -0.3, 2.6, 2.2, C.flowerHi)}`;
 const fan = ([a, q]) => {
   const t = (a * Math.PI) / 180,
     e = ([x, y]) =>
@@ -1258,75 +1235,73 @@ const fan = ([a, q]) => {
     .map(e)
     .join(" ")}Z`;
 };
-const by2 = (t) => 0.52 + 0.46 * t;
 const station = (V, C, [w, h]) => {
-  const { at, px, lay, disc } = V.cam,
+  const { at, px, lay } = V.cam,
     night = C.shade === "#06161f",
     FAR = -2000,
-    near = -0.7,
-    E = V.edge,
+    near = -1.2,
     [vx, vy] = V.vp,
-    K = V.k;
-  const side = (X, y0, y1, z0, z1) =>
-    shape([at(X, y0, z0), at(X, y0, z1), at(X, y1, z1), at(X, y1, z0)]);
-  // the evening beyond the rails
-  let o = P(`M0 0H${w}V${h}H0Z`, C.sky) + P(`M0 ${vy - 16 * K}H${w}V${h}H0Z`, C.sky2);
+    K = V.k,
+    M = V.mid,
+    bed = -0.55,
+    rail = bed + 0.15,
+    zf = V.front,
+    side = (X, y0, y1, z0, z1) =>
+      shape([at(X, y0, z0), at(X, y0, z1), at(X, y1, z1), at(X, y1, z0)]);
+  let o = P(`M0 0H${w}V${h}H0Z`, C.sky) + P(`M0 ${n(vy - 18 * K)}H${w}V${h}H0Z`, C.sky2);
   if (!night) {
     const [x, y, q] = V.sunAt;
-    o += oval(x, y, q * 1.7, q * 1.7, C.sunGlow) + oval(x, y, q, q, C.sun);
+    o += oval(x, y, q * 1.6, q * 1.6, C.sunGlow) + oval(x, y, q, q, C.sun);
   }
   const bush = (x, q) =>
     `M${n(vx + x * K)} ${vy + 1}a${n(q * K)} ${n(q * K * 0.9)} 0 0 1 ${n(2 * q * K)} 0z`;
   o +=
-    P(
-      `M0 ${n(vy - 7 * K)}Q${n(vx * 0.5)} ${n(vy - 14 * K)} ${vx} ${n(vy - 3 * K)}V${vy + 4}H0Z`,
-      C.hill,
-    ) +
-    P(`M0 ${n(vy - 1 * K)}H${vx}V${vy + 6}H0Z` + V.bushes.map((q) => bush(...q)).join(""), C.tree);
-  const palm = (x, top, q) =>
-    line(`M${n(vx + x * K)} ${vy + 2}V${n(vy - top * K)}`, C.tree2, n(1.6 * q * K)) +
-    move(
-      vx + x * K,
-      vy - top * K,
-      P(
-        [
-          [-8, 1],
-          [-76, 0.95],
-          [-142, 1],
-          [172, 0.95],
-          [28, 0.95],
-          [140, 0.85],
-          [62, 0.75],
-        ]
-          .map(fan)
-          .join(""),
-        C.tree2,
-      ) +
-        P(
-          [
-            [-42, 1.05],
-            [-110, 1.05],
-            [-172, 0.8],
-            [104, 0.62],
-          ]
-            .map(fan)
-            .join("") + "M-3 0L0-3L3 0L0 3Z",
-          C.palm,
+    P(V.bushes.map((q) => bush(...q)).join(""), C.tree) +
+    P(V.bushes2.map((q) => bush(...q)).join(""), C.tree2);
+  o += V.palms
+    .map(
+      ([x, top, q]) =>
+        line(`M${n(vx + x * K)} ${vy + 2}V${n(vy - top * K)}`, C.tree2, n(1.6 * q * K)) +
+        move(
+          vx + x * K,
+          vy - top * K,
+          P(
+            [
+              [-8, 1],
+              [-76, 0.95],
+              [-142, 1],
+              [172, 0.95],
+              [28, 0.95],
+              [140, 0.85],
+              [62, 0.75],
+            ]
+              .map(fan)
+              .join(""),
+            C.tree2,
+          ) +
+            P(
+              [
+                [-42, 1.05],
+                [-110, 1.05],
+                [-172, 0.8],
+                [104, 0.62],
+              ]
+                .map(fan)
+                .join("") + "M-3 0L0-3L3 0L0 3Z",
+              C.palm,
+            ),
+          ` scale(${n2(q * K)})`,
         ),
-      ` scale(${n2(q * K)})`,
-    );
-  o += V.palms.map((q) => palm(...q)).join("");
-  // the track, and the train in the middle of it, far away, its light on. It is the last minute
-  const bed = -0.75,
-    rails = V.rails,
-    mid = (rails[0] + rails[1]) / 2;
+    )
+    .join("");
+  // the track
   o +=
     P(
       lay(
         [
           [-60, FAR],
-          [E, FAR],
-          [E, near],
+          [0, FAR],
+          [0, near],
           [-60, near],
         ],
         bed,
@@ -1336,326 +1311,297 @@ const station = (V, C, [w, h]) => {
     P(
       lay(
         [
-          [mid - 1.3, FAR],
-          [mid + 1.3, FAR],
-          [mid + 1.3, near],
-          [mid - 1.3, near],
+          [M - 1.5, FAR],
+          [0, FAR],
+          [0, near],
+          [M - 1.5, near],
         ],
         bed,
       ),
       C.bed,
     );
+  if (night)
+    o += P(
+      lay(
+        [
+          [M - 0.5, zf + 0.4],
+          [M + 0.5, zf + 0.4],
+          [M + 1.25, near],
+          [M - 1.8, near],
+        ],
+        bed,
+      ),
+      C.beamed,
+    );
   let ties = "";
-  for (let z = near - 0.5, d = 0.64; z > V.ties; z -= d) {
-    if (z < -9) d = 1.28;
-    const Q = [
-      [mid - 0.9, z],
-      [mid + 0.9, z],
-      [mid + 0.9, z - 0.24],
-      [mid - 0.9, z - 0.24],
-    ].map(([X, Z]) => at(X, bed, Z));
-    if (Q[0][1] < h + 20 && Q[1][0] > 0) ties += (z > -5 ? shape : fine)(Q);
-  }
+  for (let z = zf + 0.6; z < near; z += 0.7)
+    ties += lay(
+      [
+        [M - 1, z],
+        [M + 1, z],
+        [M + 1, z + 0.28],
+        [M - 1, z + 0.28],
+      ],
+      bed + 0.01,
+    );
   o +=
     P(ties, C.sleeper) +
-    P(rails.map((X) => side(X + 0.05, bed, bed + 0.14, near, FAR)).join(""), C.rail) +
+    P([M - 0.55, M + 0.5].map((X) => side(X + 0.05, bed, rail, near, zf - 1)).join(""), C.rail) +
     P(
-      rails
+      [M - 0.55, M + 0.5]
         .map((X) =>
           lay(
             [
-              [X - 0.05, FAR],
-              [X + 0.05, FAR],
+              [X - 0.05, zf - 1],
+              [X + 0.05, zf - 1],
               [X + 0.05, near],
               [X - 0.05, near],
             ],
-            bed + 0.14,
+            rail,
           ),
         )
         .join(""),
       C.railHi,
     );
-  const tr = at(mid, bed + 0.14, V.train),
-    tk = px(mid, V.train) * 0.18;
+  // the train, close by now: its long side, then its front
+  const S = M + 1.34,
+    E1 = zf - 11,
+    E2 = zf - 11.8,
+    flank = (y0, y1, z0, z1) =>
+      fine(
+        [
+          [y0, z0],
+          [y0, z1],
+          [y1, z1],
+          [y1, z0],
+        ].map(([y, z]) => at(S, rail + y, z)),
+      ),
+    s = (y0, y1, z0, z1, c) => P(flank(y0, y1, z0, z1), c),
+    win = (z0, z1, y0, y1, k2, q) =>
+      Array.from({ length: k2 }, (_, i) =>
+        flank(y0, y1, z0 + ((z1 - z0) * i) / k2, z0 + ((z1 - z0) * (i + q)) / k2),
+      ).join("");
+  let t =
+    s(0.6, 2.9, zf, -90, C.dark) +
+    s(1.1, 3.2, E2, -90, C.coach) +
+    P(win(E2 - 0.8, E2 - 24, 1.9, 2.75, 5, 0.66), C.coachWin) +
+    s(1.1, 3, zf, E1, C.trainSide) +
+    s(1.1, 1.9, zf, E1, C.amberSide) +
+    s(1.8, 2.08, zf, E1, C.stripe) +
+    s(1.87, 2.01, zf, E1, C.stripe2) +
+    P(win(zf - 0.5, zf - 1.6, 2.2, 2.85, 1, 1) + win(zf - 3.2, E1, 2.2, 2.85, 4, 0.75), C.pane);
+  const g = at(M, rail, zf),
+    k = px(M, zf) * 0.01,
+    hx = g[0],
+    hv = g[1] - 329 * k;
+  o += `<g data-part="train">${t}${put(g[0], g[1], 1, `<g transform="scale(${+k.toFixed(3)})">${engine(C, V.lite)}</g>`)}</g>`;
+  // the platform: its edge, its roof, its wall
   o +=
-    oval(tr[0], tr[1] - 16 * tk, 9 * tk, 9 * tk, C.halo, soft(night ? 0.6 : 0.8)) +
-    part("train", ...tr, tk, train(C));
-  // the platform, one plain wall, one roof edge
-  o +=
-    P(
-      shape([
-        at(V.roofX, V.roof, FAR),
-        at(V.wallX, V.roof, FAR),
-        at(V.wallX, V.roof, near),
-        at(V.roofX, V.roof, near),
-      ]),
-      C.roof,
-    ) +
-    P(side(V.wallX, 0, V.roof, near, FAR), C.wall) +
-    P(side(V.roofX, V.roof - 0.05, V.roof + 0.2, near, FAR), C.roofHi) +
+    P(side(0, bed, 0, near, FAR), C.side) +
     P(
       lay([
-        [E, FAR],
-        [V.wallX, FAR],
-        [V.wallX, near],
-        [E, near],
+        [0, FAR],
+        [60, FAR],
+        [60, near],
+        [0, near],
       ]),
       C.floor,
-    ) +
-    P(side(E, bed, 0, near, FAR), C.side) +
+    );
+  let red = "";
+  for (let z = -2, q = 0; z > -40; z -= 0.9 + q * 0.1, q++)
+    if (q % 2)
+      red += lay([
+        [0, z],
+        [0.3, z],
+        [0.3, z - 0.9 - q * 0.1],
+        [0, z - 0.9 - q * 0.1],
+      ]);
+  o +=
     P(
       lay([
-        [E + 0.14, FAR],
-        [E + 0.26, FAR],
-        [E + 0.26, near],
-        [E + 0.14, near],
+        [0, FAR],
+        [0.3, FAR],
+        [0.3, near],
+        [0, near],
+      ]),
+      C.kerb,
+    ) +
+    P(red, C.kerb2) +
+    P(
+      lay([
+        [0.62, FAR],
+        [0.8, FAR],
+        [0.8, near],
+        [0.62, near],
       ]),
       C.mark,
     );
-  if (!night) o += P(side(V.wallX, V.shadeY, V.roof, near, FAR), C.wallUp);
-  const { x: X0, z: Z0, l: LL, d: D } = V.bench,
-    Z1 = Z0 - LL,
-    XB = X0 + D,
-    bx = (t) => XB + 0.04 + 0.1 * t;
-  // one lamp, one cone of light
-  if (night) {
-    const [u, v] = V.lamp,
-      [a, b] = at(X0 + 0.3, 0, Z0 - 0.5),
-      r = px(X0, Z0 - 0.5) * 1.15;
-    o +=
-      P(`M${u - 8} ${v}H${u + 8}L${n(a + r)} ${n(b)}H${n(a - r)}Z`, C.cone) +
-      disc(X0 + 0.3, 0, Z0 - 0.5, 1.15, C.pool) +
-      put(
-        u,
-        v,
-        K,
-        `${P("M-1.5-45H1.5V-12H-1.5Z", C.post)}${P("M-17 0C-16-11-8-14 0-14S16-11 17 0Z", C.post)}${oval(0, 0, 13, 3.5, C.light)}`,
-      );
-  }
-  // the post with the bell, behind the yellow line
-  {
-    const [X, z, top, s3, arm] = V.post,
-      q = 0.07,
-      k = px(X, z) * 0.01;
-    o +=
-      P(
-        shape([at(X - q, 0, z), at(X + q, 0, z), at(X + q, V.roof, z), at(X - q, V.roof, z)]),
-        C.post,
-      ) +
-      P(
-        shape([
-          at(X - q, 0, z),
-          at(X - q * 0.2, 0, z),
-          at(X - q * 0.2, V.roof, z),
-          at(X - q, V.roof, z),
-        ]),
-        C.postHi,
-      );
-    const [u, v] = at(X, top, z),
-      f = at(X, 0, z);
-    o +=
-      (night
-        ? P(
-            lay([
-              [X, z - 0.1],
-              [X - 0.5, z - 0.3],
-              [X - 0.5, z - 0.08],
-              [X, z + 0.12],
-            ]),
-            C.shade,
-            soft(0.3),
-          )
-        : P(
-            lay([
-              [X, z - 0.1],
-              [X + 0.55, z + 0.08],
-              [X + 0.55, z + 0.3],
-              [X, z + 0.12],
-            ]),
-            C.cast,
-          )) +
-      put(
-        f[0],
-        f[1],
-        k,
-        P("M-13 3V-6L-9-12H9L13-6V3Z", C.post) + P("M-13 3V-6L-9-12H-2V3Z", C.postHi),
-      ) +
-      put(u, v, k, line(`M0 0H${arm}M${arm}-1V8M0 20L${arm * 0.55} 0`, C.post, 4)) +
-      part("bell", u + arm * k, v + 6 * k, k * s3, bell(C));
-  }
-  // the bench. Its shadow, its far frame, four straight slats, three in the back
-  const iron = (z) => {
-    const k = px(X0, z),
-      q = (X, Y) => xy(at(X, Y, z));
-    return (
-      line(
-        `M${q(XB - 0.18, 0)}L${q(XB - 0.14, 0.4)}M${q(XB + 0.03, 0.4)}L${q(bx(1.06), by2(1.06))}M${q(X0 + 0.07, 0)}L${q(X0 + 0.1, 0.4)}V${i0(at(X0, 0.68, z)[1])}M${q(X0, 0.4)}L${q(XB + 0.04, 0.4)}`,
-        C.iron,
-        n(k * 0.035),
-      ) + line(`M${q(X0 + 0.07, 0.68)}L${q(bx(0.36), 0.68)}`, C.iron, n(k * 0.055))
-    );
-  };
-  const strip = (Q) => shape(Q.map((q) => at(...q)));
+  const { wallX: WX, roofX: RX, roof: RY } = V;
   o +=
+    P(side(WX, 0, RY, near, FAR), C.wall) +
+    P(side(WX, 0, 0.9, near, FAR), C.wallLow) +
+    P(side(WX, RY - 1, RY, near, FAR), C.wallUp) +
+    P(shape([at(RX, RY, FAR), at(WX, RY, FAR), at(WX, RY, near), at(RX, RY, near)]), C.roof) +
     P(
-      lay([
-        [X0 + 0.34, Z0 - 0.08],
-        [XB + 0.36, Z0 - 0.08],
-        [XB + 0.36, Z1],
-        [X0 + 0.34, Z1],
-      ]),
-      night ? C.shade : C.cast,
-      night ? soft(0.32) : "",
-    ) +
-    iron(Z1) +
-    P(
-      lay(
-        [
-          [X0, Z0],
-          [XB, Z0],
-          [XB, Z1],
-          [X0, Z1],
-        ],
-        0.42,
-      ),
-      C.gap,
-    ) +
-    P(
-      [0, 1, 2, 3]
-        .map((i) =>
-          lay(
-            [
-              [X0 + (D * i) / 4, Z0],
-              [X0 + (D * (i + 0.8)) / 4, Z0],
-              [X0 + (D * (i + 0.8)) / 4, Z1],
-              [X0 + (D * i) / 4, Z1],
-            ],
-            0.44,
-          ),
+      V.beams
+        .map((z) =>
+          shape([at(RX, RY, z), at(WX, RY, z), at(WX, RY, z - 0.35), at(RX, RY, z - 0.35)]),
         )
         .join(""),
-      C.slat,
+      C.beam,
     ) +
-    P(
-      side(X0, 0.37, 0.44, Z0, Z1) +
-        [0, 1, 2, 3]
-          .map((i) =>
-            strip([
-              [X0 + (D * i) / 4, 0.44, Z0],
-              [X0 + (D * (i + 0.8)) / 4, 0.44, Z0],
-              [X0 + (D * (i + 0.8)) / 4, 0.39, Z0],
-              [X0 + (D * i) / 4, 0.39, Z0],
-            ]),
-          )
-          .join(""),
-      C.edge,
-    );
-  o += P(
-    [0, 0.36, 0.72]
-      .map((t) =>
-        strip([
-          [bx(t), by2(t), Z0],
-          [bx(t + 0.28), by2(t + 0.28), Z0],
-          [bx(t + 0.28), by2(t + 0.28), Z1],
-          [bx(t), by2(t), Z1],
-        ]),
-      )
-      .join(""),
-    C.back,
-  );
-  const on = ([X, Z, s4, flip = 1, a = 0], html) => {
-    const [u, v] = at(X0 + X, 0.44, Z0 - Z),
-      k = px(X0 + X, Z0 - Z) * 0.01 * s4;
-    return `<g transform="translate(${n(u)} ${n(v)}) rotate(${a}) scale(${n2(k * flip)} ${n2(k)})">${html}</g>`;
-  };
+    P(side(RX, RY - 0.05, RY + 0.3, near, FAR), C.roofHi);
+  // posts along the platform, the near one carries the bell
+  o += V.posts
+    .map((z) => {
+      const q = 0.09,
+        X = V.postX;
+      return (
+        P(shape([at(X - q, 0, z), at(X + q, 0, z), at(X + q, RY, z), at(X - q, RY, z)]), C.post) +
+        P(shape([at(X - q, 0, z), at(X, 0, z), at(X, RY, z), at(X - q, RY, z)]), C.postHi) +
+        (z > -8
+          ? P(
+              shape([
+                at(X - q * 1.8, 0, z),
+                at(X + q * 1.8, 0, z),
+                at(X + q * 1.5, 0.5, z),
+                at(X - q * 1.5, 0.5, z),
+              ]),
+              C.post,
+            )
+          : "")
+      );
+    })
+    .join("");
+  // the light of the engine
   o +=
-    `<g data-part="gloves">${on(V.up, oval(8, 0, 32, 5, C.shade, soft(0.3)) + gloveUp(C, V.lite))}${on(V.down, `${oval(62, 2, 54, 6, C.shade, soft(0.3))}<g transform="translate(0-30)">${gloveDown(C)}</g>`)}</g>` +
-    V.limp.map((q) => on(q, limpBag(C))).join("") +
-    iron(Z0);
-  // the full one, and what drips from it
-  const hook = at(bx(1.06), by2(1.06), Z0),
-    [pu] = at(bx(1), 0, Z0),
-    s = V.bag;
-  const drop = (x, y, q) =>
-    `M${n(hook[0] + x * s)} ${n(y)}q${n(3 * q)} ${n(5 * q)} 0 ${n(6.5 * q)}q${n(-3 * q)} ${n(-1.5 * q)} 0 ${n(-6.5 * q)}Z`;
+    oval(hx, hv, V.glow, V.glow, C.halo, soft(0.55)) +
+    oval(hx, hv, V.glow * 0.6, V.glow * 0.6, C.light, soft(0.6)) +
+    oval(hx, hv, 21 * k, 20 * k, C.light);
+  if (night) {
+    const [u, v, q] = V.lamp;
+    o += P(
+      `M${n(u - 14 * q)} ${v}H${n(u + 14 * q)}L${n(u + V.cone)} ${h}H${n(u - V.cone)}Z`,
+      C.cone,
+      soft(0.7),
+    );
+  }
+  {
+    const [u, v, q] = V.lamp;
+    o += put(
+      u,
+      v,
+      q,
+      `${P("M-1.500-45H1.500V-12H-1.500Z", C.post)}${P("M-17 0C-16-11-8-14 0-14S16-11 17 0Z", C.post)}${oval(0, 0, 13, 3.5, C.light)}`,
+    );
+  }
+  {
+    const [u, v, q, a, z] = V.bell,
+      X = z && at(V.postX, 0, z)[0];
+    o +=
+      (z
+        ? line(`M${n(X)} ${v}H${n(u + 5 * q)}`, C.post, 4 * q) +
+          line(`M${n(X)} ${n(v + 16 * q)}L${n(u + (X - u) * 0.35)} ${v}`, C.post, 2.5 * q)
+        : line(`M${u} 0V${v + 2}`, C.brassLow, 3 * q)) +
+      `<g transform="translate(${u} ${v}) scale(${q})"><g data-part="bell"><g transform="rotate(${a})">${oval(-a * 0.3, 39, 4.5, 5, C.brassLow)}${line(`M${n(-a * 0.3)} 42Q${n(-a * 0.35)} 50 ${n(-a * 0.6)} 57`, C.grip, 1.5)}${bell(C)}</g></g>${line("M-32 20Q-34 30-29 39M-39 18Q-42 31-35 43M31 14Q37 22 36 32M38 10Q46 21 44 34", C.ring, 1.8)}</g>`;
+  }
+  // the bench with the drinks
+  const [bx, by, bd, bt] = V.bench,
+    e = bd * 0.9;
+  o +=
+    P(
+      `M${n(bx + 16 * K)} ${n(by + bt + 6 * K)}H${w}V${h}H${n(bx + 6 * K)}Z`,
+      night ? C.shade : C.cast,
+      night ? soft(0.3) : "",
+    ) +
+    P(`M${bx + e} ${by - bd}H${w + 9}V${by}H${bx}Z`, C.bench) +
+    line(
+      [0.33, 0.66].map((q) => `M${n(bx + e * (1 - q))} ${n(by - bd * (1 - q))}H${w}`).join(""),
+      C.benchLow,
+      1.2 * K,
+    ) +
+    P(`M${bx} ${by}H${w}V${by + bt}H${bx}Z`, C.benchLow) +
+    P(
+      `M${n(bx + 8 * K)} ${by + bt}H${n(bx + 18 * K)}L${n(bx + 15 * K)} ${h}H${n(bx + 5 * K)}Z`,
+      C.benchDark,
+    );
   return (
     o +
-    put(
-      pu,
-      V.drip,
-      s,
-      P("M-27 1C-31-3-20-5-12-4S2-7 12-5S30-4 32 0S22 4 15 4S4 8-6 6S-22 6-27 1Z", C.wet),
-    ) +
-    part("bag", hook[0], hook[1] - 1, s, fullBag(C)) +
-    P(drop(-21, hook[1] + 97 * s, s * 1.4), C.wet)
+    `<g data-part="drinks">${V.cups.map(([x, y, q, d, st]) => put(x, y, q, cup(C, C[d], st ?? C.straw))).join("")}</g>` +
+    put(...V.orchid, orchid(C))
   );
 };
+const STRAW = { you: ["#cdc6ee", "#8d84c4"], golf: ["#c4e08a", "#7fb04a"] };
 const STATIONVIEW = {
   wide: {
-    vp: [82, 33],
+    vp: [180, 58],
     k: 1,
-    cam: camera({ x: 0, y: 1.2, z: 0, a: 0, f: 230, cx: 82, hy: 33 }),
-    edge: -0.3,
-    rails: [-1.15, -2.15],
-    wallX: 4,
-    roofX: 0.6,
-    roof: 2.8,
-    shadeY: 1.7,
-    sunAt: [22, 20, 12],
-    ties: -24,
-    train: -42,
+    cam: camera({ x: 1.9, y: 1.45, z: 0, a: 0, f: 230, cx: 180, hy: 58 }),
+    mid: -1.55,
+    front: -8,
+    sunAt: [22, 26, 13],
+    glow: 14,
+    wallX: 5,
+    roofX: 0.75,
+    roof: 3.6,
+    beams: [-4, -6, -9, -14],
+    postX: 2.62,
+    posts: [-20, -11, -6],
     bushes: [
-      [-92, 15],
-      [-70, 11],
-      [-54, 16],
-      [-26, 8],
+      [-180, 20],
+      [-120, 26],
+      [-60, 18],
+      [-20, 12],
     ],
-    palms: [
-      [-62, 22, 0.95],
-      [-40, 16, 0.66],
+    bushes2: [
+      [-196, 13],
+      [-150, 14],
+      [-36, 9],
     ],
-    lamp: [226, 8],
-    post: [0.36, -4.2, 1.78, 0.8, 32],
-    bench: { x: 1.24, z: -2.09, l: 3.9, d: 0.6 },
-    bag: 0.74,
-    drip: 161,
-    up: [0.14, 3.02, 0.6],
-    down: [0.2, 2.25, 0.57],
-    limp: [
-      [0.29, 0.84, 0.7, -1],
-      [0.42, 0.16, 0.56],
+    palms: [[-160, 32, 1.1]],
+    lamp: [272, 9, 0.9],
+    cone: 76,
+    bell: [243, 11, 0.7, -18, -6],
+    bench: [198, 147, 17, 7],
+    cups: [
+      [234, 140, 0.88, "tea"],
+      [275, 140, 0.88, "milk", STRAW.you],
+      [314, 140, 0.88, "green", STRAW.golf],
     ],
+    orchid: [222, 95, 0.95],
   },
   tile: {
-    vp: [28, 21],
+    vp: [86, 38],
     k: 0.7,
     lite: 1,
-    cam: camera({ x: 0, y: 1.2, z: 0, a: 0, f: 156, cx: 28, hy: 21 }),
-    edge: -0.3,
-    rails: [-1.1, -2.1],
-    wallX: 3,
-    roofX: 0.4,
-    roof: 2.8,
-    shadeY: 1.7,
-    sunAt: [7, 12, 8],
-    ties: -7,
-    train: -36,
+    cam: camera({ x: 1.6, y: 1.45, z: 0, a: 0, f: 150, cx: 86, hy: 38 }),
+    mid: -1.55,
+    front: -8,
+    sunAt: [5, 12, 8],
+    glow: 9.5,
+    wallX: 5,
+    roofX: 0.75,
+    roof: 3.6,
+    beams: [-4, -7, -12],
+    postX: 3.7,
+    posts: [-26, -10],
     bushes: [
-      [-44, 12],
-      [-24, 8],
+      [-120, 20],
+      [-60, 18],
+      [-20, 12],
     ],
+    bushes2: [[-36, 9]],
     palms: [],
-    lamp: [100, 4],
-    post: [0.2, -4.2, 1.82, 0.74, 24],
-    bench: { x: 0.76, z: -2.09, l: 4, d: 0.62 },
-    bag: 0.54,
-    drip: 108,
-    up: [0.22, 3.05, 0.76],
-    down: [0.24, 2.2, 0.7],
-    limp: [
-      [0.27, 0.86, 0.68, -1],
-      [0.4, 0.15, 0.54],
+    lamp: [132, 4, 0.6],
+    cone: 46,
+    bell: [109, 6, 0.5, -18, 0],
+    bench: [76, 101, 12, 5],
+    cups: [
+      [97, 97, 0.63, "tea"],
+      [123, 97, 0.61, "milk", STRAW.you],
+      [148, 97, 0.61, "green", STRAW.golf],
     ],
+    orchid: [89, 65, 0.8],
   },
 };
 

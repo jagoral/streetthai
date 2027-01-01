@@ -58,22 +58,24 @@ The gecko sets it.
 
 | Who | Their thing, in every picture of them | Their colour |
 |---|---|---|
-| Ploy, a colleague | iced coffee in a tall clear cup with a coral straw | lilac |
-| The cook | the large green and white umbrella over the stall | rose |
-| The driver | a yellow helmet and a coral motorbike | warm yellow |
-| Golf, next door | a pair of red boxing gloves that lie or stand | leaf green |
-| Mint and Beam, colleagues | a blue mug, and a small cactus in a fish tin | lilac |
+| Ploy, a colleague | pale iced coffee with milk in a tall clear cup, with a flat lid and a coral straw | lilac |
+| The cook | the large green and white umbrella over the stall, mended with a patch of pink and white striped towel | rose |
+| The driver | a yellow helmet with a dark opening, and a coral motorbike with a basket and two round mirrors | warm yellow |
+| Golf, next door | a pair of red boxing gloves with white laces and one plaster, that lie or stand | leaf green |
+| Mint and Beam, colleagues | a blue mug with mint leaves, and a small cactus in a fish tin | lilac |
 | The landlady | a bunch of keys | sand |
-| The market seller | a scale with a round dial | orange |
-| A guest at the stall | a plastic stool | rose |
+| The market seller | a scale with a round dial, and pineapples | orange |
+| A guest at the stall | a plastic stool, and a pink bowl with the chopsticks across its rim | rose |
 | The Learner | purple slippers | turquoise |
 
-The colour is the mood of their place, not one flat pastel. Golf's gloves never hang: in Thai, too, hanging up the gloves means that somebody stops boxing.
+The colour is the mood of their place, not one flat pastel. Golf's gloves never hang: in Thai, too, hanging up the gloves means that somebody stops boxing. Chopsticks never stand in a bowl, because incense for the dead stands like that.
 
 ## Every picture keeps these rules
 
 - **Never a drawn person,** also no hand, shadow or back of one. Things tell who was there.
 - **No colour near a tone colour, no thick coloured stroke with round ends and no round red ball,** because these mean something in this app. `check.ts` measures the colours.
 - **No text, flags, Thai money, royal symbols, alcohol, brands, monks or temples.** No animal above words that name people, and no feet point at a head. A picture of food never promises that something is not in a dish.
+- **No empty shoes beside water or a railing,** because they look as if somebody had jumped. Only `days/next-nobody` still has slippers in front of one.
+- **No moth besides the small one on the gecko's wall,** because for many Thai families a moth in the house is a visit from a dead relative.
 - **A part that may move later is a group of its own,** drawn around its joint: `<g data-part="umbrella">`.
 - **Only `g`, `path`, `rect`, `circle`, `ellipse` and a nested `svg`.** No `id`, `class`, gradient, mask or filter, so a drawing works at every place, also twice on one page.

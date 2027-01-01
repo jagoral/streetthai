@@ -142,17 +142,17 @@ const place = (C, W, html) => {
 };
 const group = (x, y, k, html, a) =>
   `<g transform="translate(${f1(x)} ${f1(y)})${a ? ` rotate(${a})` : ""} scale(${k})">${html}</g>`;
-// the bowl. broth is [edge, surface, light on it, light in it].
-const bowl = (C, [low, mid, high, glow], drops) =>
+// the bowl. broth is [edge, surface, light on it], or clear, a broth that is drawn already
+const bowl = (C, [low, mid, high], drops, clear) =>
   oval(0, 0, 37, 14.8, C.rim) +
   oval(0, 0, 34, 13, C.inside) +
   part(
     "broth",
-    oval(0, 1.8, 32.2, 11.2, low) +
-      oval(0.6, 2.8, 30.4, 10, mid) +
-      (glow ? oval(9, 4.6, 19, 6, glow) : "") +
-      (drops.length ? fill("M28.5 5.5A30 9.6 0 0 1 9 11.6Q21 9.8 28.5 5.5Z", high) : "") +
-      drops.map(([x, y, r]) => oval(x, y, r, r * 0.5, high)).join(""),
+    clear ??
+      oval(0, 1.8, 32.2, 11.2, low) +
+        oval(0.6, 2.8, 30.4, 10, mid) +
+        (drops.length ? fill("M28.5 5.5A30 9.6 0 0 1 9 11.6Q21 9.8 28.5 5.5Z", high) : "") +
+        drops.map(([x, y, r]) => oval(x, y, r, r * 0.5, high)).join(""),
   ) +
   fill("M-15 22L-14 27.5A14 5.2 0 0 0 14 27.5L15 22Z", C.bowlLow) +
   fill(
@@ -209,6 +209,18 @@ const chili = (C, [P, r, s = 3.3]) => {
   );
 };
 const through2 = (a, m, b) => `Q${pt([0, 1].map((i) => 2 * m[i] - (a[i] + b[i]) / 2))} ${pt(b)}`;
+// ---- the clear soup: the wall of the bowl shows through it as a darker rim around a lighter middle, and what is under the surface is paler
+const clearBroth = (S) => {
+  const [wall, low, mid, floor, shine] = S.broth[0];
+  return (
+    oval(0, 1.8, 32.2, 11.2, S.line) +
+    oval(0, 2.3, 31.7, 10.8, wall) +
+    oval(0.5, 3, 28.4, 9.4, low) +
+    oval(1, 3.6, 24.6, 7.9, mid) +
+    oval(2, 4.2, 20, 6.2, floor) +
+    fill("M30.5 3A31 10.6 0 0 1 12 11.8Q24 8.8 30.5 3Z", shine)
+  );
+};
 // the glass: 0, 0 is the middle of its foot. level 1 is full, 0 is only ice
 const glass = (C, S, w, h, level) => {
   const a = w * 0.4,
@@ -320,6 +332,89 @@ const limeLeaf = (C, x, y, k, a) =>
       `<path d="M-12 0H11" stroke="${C.leafHigh}" stroke-width=".9"/>`,
     a,
   );
+// a thick round slice of egg tofu, cut flat: lying on its cut side, and standing on its skin with the round face to us, its foot in the broth
+const tofu = (S, x, y, k, a) =>
+  group(
+    x,
+    y,
+    k,
+    fill("M-8 0V5.5A8 5 0 0 0 8 5.5V0Z", S.tofuMid) +
+      fill("M8 0V5.5A8 5 0 0 1 2 10.4V3Z", S.tofuLow) +
+      fill("M-8 4V5.5A8 5 0 0 0 8 5.5V3.4Q5 7.4 0 7.8Q-5.4 7.6 -8 4Z", S.tofuWet) +
+      oval(0, 0, 8, 5, S.tofu),
+    a,
+  );
+const coin = (S, x, y, k, a) =>
+  group(
+    x,
+    y,
+    k,
+    fill("M0 -7.5L9 -9.1A4.6 7.2 0 0 1 9 5.3L0 7.5Z", S.tofuMid) +
+      fill("M0 7.5L9 5.3A4.6 7.2 0 0 0 13.5 -3.6Q9 1.4 4 3.4Z", S.tofuLow) +
+      oval(0, 0, 5.8, 7.5, S.tofu) +
+      fill("M-5.3 3Q0 4.8 5.2 3L13.2 .6Q12 4.5 9 5.3L0 7.5Q-3.8 7.3 -5.3 3Z", S.tofuWet) +
+      fill("M5.2 3L13.2 .6Q12 4.5 9 5.3L2.6 6.9Q4.6 5.6 5.2 3Z", S.tofuWetLow) +
+      `<path d="M3.4 -7.3L9.4 -8.3" stroke="${S.tofu}" stroke-width=".8"/>`,
+    a,
+  );
+const pork = (S, x, y, k, a) =>
+  group(
+    x,
+    y,
+    k,
+    fill(
+      "M-7 1C-8 -1.4 -7 -3.6 -5.2 -4.4C-4.4 -6.6 -2 -7 -.4 -6.4C2 -7.4 4.4 -6.2 5 -4.4C7 -3.4 7.6 -1 6.6 .8C7 3.4 5.2 5 3.4 5C1.6 6.6 -.8 6.2 -2 5.4C-4.4 6 -6 4.6 -6 3C-6.8 2.6 -7.2 1.8 -7 1Z",
+      S.porkLow,
+    ) +
+      fill(
+        "M-7 1C-8 -1.4 -7 -3.6 -5.2 -4.4C-4.4 -6.6 -2 -7 -.4 -6.4C2 -7.4 3.8 -6.4 4 -5C4.4 -3.4 3.4 -3 3.4 -1.4C3.2 .6 1.4 .2 .6 1.6C-.6 3 -2 2 -3.4 2.8C-4.8 3.4 -6.6 2.8 -7 1Z",
+        S.pork,
+      ) +
+      oval(-2.6, -4, 2, 1.1, S.porkHigh, -18) +
+      oval(-4.6, -0.8, 1.3, 0.9, S.porkHigh, 10),
+    a,
+  );
+// a long piece of napa cabbage: a soft wavy blade that rests over the rim at the left, and a broad flat rib, half as wide as the leaf, that runs into the broth at the right
+const cabbage = (S, x, y, k, a, few) =>
+  group(
+    x,
+    y,
+    k,
+    fill(
+      "M13.6 -4C11 -5 9 -7.6 6 -7.4C3.6 -9.8 .6 -7.6 -2 -9C-4.6 -10.8 -7 -8.2 -9.4 -8.8C-12.6 -9.4 -13.4 -6.4 -15.4 -5.2C-18 -4 -16.4 -1.4 -17.4 .4C-18 3 -15.4 4 -14.4 6C-12.4 8.6 -9.6 7 -7 8.8C-4.4 10 -2.4 7.8 .4 8.6C3.4 9.4 5 7 7.6 6.8C10.4 6.6 12 5 13.6 4.4Z",
+      S.cabbageLow,
+    ) +
+      fill(
+        "M14 -3.6C11 -3.6 8.6 -6 5.8 -5.8C3.6 -8 .8 -5.8 -1.8 -7.2C-4.6 -9 -6.6 -6.4 -9 -7C-11.6 -7.4 -12 -5 -13.8 -4C-16 -2.8 -14.4 -1 -15.4 .6C-16 2.4 -13.6 3 -12.8 4.6C-11 6.8 -9 5.2 -6.6 6.8C-4.4 8 -2.2 6 .4 6.8C3 7.4 4.8 5.4 7 5.2C10 5 12 3.8 14 3.6Z",
+        S.cabbage,
+      ) +
+      `<path d="M-6 -3Q-7.4 -5 -10.4 -4.8M-6 3Q-7.4 5 -10 4.8M1.6 -4Q0 -6.2 -2.8 -6.2M1.6 4Q0 6 -2.4 5.9" stroke="${S.rib}" stroke-width=".9" fill="none"/>` +
+      fill("M14 -4.5Q2 -4.9 -6 -3.2Q-12.6 -1.6 -13 0Q-12.6 1.4 -6 3.2Q2 5 14 4.5Z", S.rib) +
+      fill("M14 1.5Q0 1.6 -13 0Q-12.6 1.4 -6 3.2Q2 5 14 4.5Z", S.ribLow) +
+      (few
+        ? ""
+        : `<path d="M11 -2.7Q2 -3 -5 -1.9M11 -.8Q3 -1 -8 -.6M11 2.6Q3 3 -4 1.9" stroke="${S.cabbage}" stroke-width=".6" fill="none"/>`) +
+      fill(
+        "M9 -6C10.6 -5.2 12 -4.6 13.6 -4Q15.6 0 13.6 4.4C12 4.8 10.6 5.6 9 6.3Q10.6 0 9 -6Z",
+        S.ribWet,
+      ),
+    a,
+  );
+// a cut piece of spring onion that floats, its left end under the surface
+const scallion = (C, S, x, y, k, a) =>
+  group(
+    x,
+    y,
+    k,
+    `<rect x="-5" y="-1.7" width="10" height="3.4" rx="1.2" fill="${C.leafLow}"/><rect x="-5" y="-1.7" width="10" height="1.9" rx=".9" fill="${C.leaf}"/>` +
+      fill(
+        "M-3.8 -1.7H-1.4Q-.4 0 -1.8 1.7H-3.8Q-5 1.7 -5 .5V-.5Q-5 -1.7 -3.8 -1.7Z",
+        S.onionWetLow,
+      ) +
+      fill("M-3.8 -1.7H-1.4Q-.9 -.9 -1 .2H-5V-.5Q-5 -1.7 -3.8 -1.7Z", S.onionWet) +
+      oval(4.8, 0, 1, 1.7, C.leafHigh),
+    a,
+  );
 // a slice of pork: dark rind at its upper edge, a line of fat, then the meat
 const slice = (C, S, x, y, k, a) =>
   group(
@@ -344,8 +439,8 @@ const bowls = (() => {
   const SOUP = {
     light: {
       broth: [
-        ["#dcab50", "#f5d17c", "#fff5d3", "#fae4a6"],
-        ["#dd8435", "#f6a552", "#ffca90"],
+        ["#7fabb2", "#a6c3b0", "#d2d6a2", "#f1e9b2", "#fffdf0"],
+        ["#cf6a2c", "#ee8a42", "#ffbd86"],
         ["#bd4a1d", "#e2662b", "#f59258"],
       ],
       tea: ["#9a6233", "#bd7a3c", "#e0a566"],
@@ -363,11 +458,27 @@ const bowls = (() => {
       ballHigh: "#e3b48f",
       ballIn: "#e9c09d",
       ballMid: "#f6d9bd",
+      line: "#bcd3dc",
+      onionWet: "#93bf66",
+      onionWetLow: "#73a04e",
+      tofu: "#fff3c4",
+      tofuMid: "#f6d586",
+      tofuLow: "#dfae54",
+      tofuWet: "#ebdc9a",
+      tofuWetLow: "#dccb88",
+      pork: "#d3a88f",
+      porkLow: "#a87562",
+      porkHigh: "#eccfbc",
+      rib: "#eef2cd",
+      ribLow: "#dfe8b8",
+      cabbage: "#cde088",
+      cabbageLow: "#a3c65c",
+      ribWet: "#d3dcab",
     },
     dark: {
       broth: [
-        ["#c3964a", "#e9c479", "#fcefc6", "#f2d99c"],
-        ["#cc7a36", "#ee9f57", "#fbc793"],
+        ["#5a8791", "#7f9f8e", "#adb283", "#d9cf97", "#fdf6da"],
+        ["#bd6029", "#e08040", "#f7b27e"],
         ["#ad4720", "#d96830", "#ee915a"],
       ],
       tea: ["#78451f", "#a5642d", "#d3955a"],
@@ -385,6 +496,22 @@ const bowls = (() => {
       ballHigh: "#ddab87",
       ballIn: "#e2b995",
       ballMid: "#f1d3b6",
+      line: "#96b8c5",
+      onionWet: "#82ad58",
+      onionWetLow: "#5f8b44",
+      tofu: "#fdefbe",
+      tofuMid: "#ebc776",
+      tofuLow: "#cb9a47",
+      tofuWet: "#d3c384",
+      tofuWetLow: "#c0b075",
+      pork: "#c99c83",
+      porkLow: "#976354",
+      porkHigh: "#e4c3ae",
+      rib: "#e0e4ba",
+      ribLow: "#cfd7a4",
+      cabbage: "#bcd078",
+      cabbageLow: "#8fb24f",
+      ribWet: "#b2bd8c",
     },
   };
 
@@ -468,7 +595,7 @@ const bowls = (() => {
   const coriander = (C, x, y, k, leaves) =>
     `<g transform="translate(${x} ${y}) scale(${k} ${f1(k * 0.75)})">${leaves.map(([a, s]) => `<g transform="rotate(${a}) scale(${s})"><path d="M0 0V-5" stroke="${C.leafLow}" stroke-width="1.5"/>${fill(LEAF, C.leaf)}${fill(HALF, C.leafHigh)}</g>`).join("")}</g>`;
 
-  // where the bowl stands, how much smaller it is, and what lies in it. A chili: [stem, bend, bend, tip], half thickness, length of the stalk
+  // where the bowl stands, how much smaller it is, and what lies in it: food in the two spicy ones, mild in the clear one. A chili: [stem, bend, bend, tip], half thickness, length of the stalk
   const SIZES = {
     104: {
       at: [41, 47],
@@ -503,15 +630,29 @@ const bowls = (() => {
           ],
           low,
         ),
+      mild: (C, S) =>
+        cabbage(S, -17.8, -4.6, "1.04 .86", -3) +
+        tofu(S, 1.6, -6.4, 0.82, 6) +
+        pork(S, 12, -5, 0.8, 0) +
+        pork(S, -21.5, 4.6, 0.72, 150) +
+        coin(S, -10, 2.4, 0.92, -4) +
+        scallion(C, S, 22.5, -1.8, 0.8, 24) +
+        scallion(C, S, 8, 9.4, 0.8, 10) +
+        coriander(C, -3.5, 8, 0.44, [
+          [-76, 0.9],
+          [74, 0.9],
+          [0, 1],
+        ]),
       one: [
         [
           [
-            [30, -29],
-            [22, -26],
-            [24, -12],
-            [15, -3],
+            [35, -33],
+            [22, -31],
+            [28, -11],
+            [12, 1],
           ],
-          2.8,
+          4.3,
+          2.6,
         ],
       ],
       many: [
@@ -580,16 +721,23 @@ const bowls = (() => {
           ],
           low,
         ),
+      mild: (C, S) =>
+        cabbage(S, -17.3, -4.8, "1.1 .92", -3) +
+        tofu(S, 4, -5.8, 0.9, 6) +
+        pork(S, -20.5, 5, 0.76, 150) +
+        coin(S, -8.5, 2.6, 1, -4) +
+        scallion(C, S, 19, -2.2, 1, 20) +
+        scallion(C, S, 10, 9.2, 1, 10),
       one: [
         [
           [
-            [30, -29],
-            [22, -26],
-            [24, -12],
-            [15, -3],
+            [35, -32],
+            [22, -30],
+            [28, -10],
+            [11, 2],
           ],
-          3.2,
-          2.8,
+          4.9,
+          2.3,
         ],
       ],
       many: [
@@ -659,16 +807,21 @@ const bowls = (() => {
           ],
           low,
         ),
+      mild: (C, S) =>
+        cabbage(S, -16.6, -4.8, "1.2 1.02", -3, 1) +
+        tofu(S, 7.5, -4, 1, 6) +
+        coin(S, -8, 2.6, 1.16, -4) +
+        scallion(C, S, 21, 0, 1.25, 20),
       one: [
         [
           [
-            [29, -25],
-            [22, -23],
-            [26, -8],
-            [16, 3],
+            [28.5, -25.5],
+            [16, -27],
+            [25, -6],
+            [7, 5],
           ],
-          3.9,
-          2.3,
+          6,
+          1.6,
         ],
       ],
       many: [
@@ -720,8 +873,8 @@ const bowls = (() => {
         C,
         width,
         Z,
-        bowl(C, S.broth[heat], Z.drops) +
-          Z.food(C, S.broth[heat][0]) +
+        bowl(C, S.broth[heat], Z.drops, heat ? undefined : clearBroth(S)) +
+          (heat ? Z.food(C, S.broth[heat][0]) : part("food", Z.mild(C, S))) +
           (heat ? part("chilies", set.map((v) => chili(C, v)).join("")) : ""),
         cup,
       );
@@ -1031,7 +1184,7 @@ const any = (i) => {
   const v = Math.sin(i * 12.9898) * 43758.5453;
   return (v - Math.floor(v)) * 2 - 1;
 };
-const ring = (r, c, w) =>
+const ring2 = (r, c, w) =>
   `<ellipse rx="${r}" ry="${f1(r * TILT)}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
 const shaded = ([x, y]) => x > 21 - ((y + 8) / 27) ** 2 * 18;
 const spread = (n, one) => Array.from({ length: n }, (_, i) => one((Math.PI * (i + 0.5)) / n, i));
@@ -1253,7 +1406,7 @@ const plates = (() => {
           fill(`M${-R} 0C${-R} 9 -30 23.5 0 23.5S${R} 9 ${R} 0Z`, C.bowl) +
             fill(`M14 23C34 20.5 ${R} 8.5 ${R} 0L30 12Z`, C.bowlLow) +
             oval(0, 0, R, ry, C.rim) +
-            ring(R - 2.8, C.ringBowl, 1.1) +
+            ring2(R - 2.8, C.ringBowl, 1.1) +
             oval(0, 0, R - 7, ry - 2.8, C.bowl) +
             oval(0.8, 0.9, R - 8, ry - 3.6, C.inside) +
             oval(8, 4, 30, 9.5, C.bowlLow),
@@ -1772,8 +1925,16 @@ const sweep = (r0, r1, a0, a1, c, x = 0, y = 0) => {
     arc = (r, a, f) => `A${r} ${f1(r * TILT)} 0 0 ${f} ${at(r, a)}`;
   return fill(`M${at(r0, a0)}${arc(r0, a1, 1)}L${at(r1, a1)}${arc(r1, a0, 0)}Z`, c);
 };
-const moth = (C) =>
-  `<path d="M0 -4C-4 -3 -11 3 -13 9C-8 11 -3 9 0 5C3 9 8 11 13 9C11 3 4 -3 0 -4Z" fill="${C.wing}"/><path d="M-9 5.5Q-5 5 -1.5 2M9 5.5Q5 5 1.5 2" stroke="${C.moth}" stroke-width="1.2" fill="none"/><ellipse cy="1.5" rx="1.9" ry="6" fill="${C.moth}"/><path d="M-.8 -4L-4 -8M.8 -4L4 -8" stroke="${C.moth}" stroke-width=".9"/>`;
+// five petals around one point
+const bloom = (C, x, y, r) =>
+  [0, 1, 2, 3, 4]
+    .map((i) => {
+      const q = i * 1.2566;
+      return oval(x + Math.sin(q) * r, y - Math.cos(q) * r, r * 0.74, r * 0.74, C.bloom);
+    })
+    .join("") + oval(x, y, r * 0.5, r * 0.5, C.warmHigh);
+const ring3 = (r, y, c, w) =>
+  `<ellipse cy="${y}" rx="${r}" ry="${f1(r * TILT)}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
 // its nib is at the left, its cap sits on its end
 const marker = (C) =>
   fill("M-24 -.9L-17 -2.6V2.6L-24 1.4Q-25.5 .2 -24 -.9Z", C.nib) +
@@ -1801,6 +1962,66 @@ const bare = (C, few) => {
         oval(1.9, 3.5, 26.2, 8.5, C.inside) +
         sweep(34, few ? 27 : 29, 188, 238, C.ice) +
         (few ? "" : sweep(34, 29, 246, 256, C.ice)),
+    )
+  );
+};
+// a rice cooker as in a Thai kitchen: white with a few flowers, one switch, a flat lid. 0, 0 is the middle of its foot, 25 its half width
+const cooker = (C, few) =>
+  fill("M-17 -2H-11L-11.5 3.6Q-14 5 -16 3.6ZM17 -2H11L11.5 3.6Q14 5 16 3.6Z", C.greenLow) +
+  fill("M-22 -26.5H-30Q-34 -26.5 -34 -23.5T-30 -20L-22 -16.5Z", C.green) +
+  fill("M22 -26.5H30Q34 -26.5 34 -23.5T30 -20L22 -16.5Z", C.greenLow) +
+  fill("M-25 -30C-25 -14 -24.5 -7 -19 -2C-13 3.5 13 3.5 19 -2C24.5 -7 25 -14 25 -30Z", C.pot) +
+  fill("M25 -30C25 -14 24.5 -7 19 -2C15 1.6 7 2.4 0 2.2C13 -1 17 -10 17 -23Z", C.potMid) +
+  fill("M25 -30C25 -14 24.5 -7 19 -2C17 -.2 13 .9 9 1.5C18 -3 21.5 -11 21.5 -26Z", C.potLow) +
+  oval(0, -30, 25.6, 10.2, C.pot) +
+  oval(0, -30.4, 23.4, 9, C.lidLow) +
+  part(
+    "lid",
+    fill(
+      "M-22.5 -31.5C-21 -37 -11 -39.5 0 -39.5S21 -37 22.5 -31.5A22.5 8.4 0 0 1 -22.5 -31.5Z",
+      C.lid,
+    ) +
+      fill(
+        "M-20 -32C-18 -36 -10 -38.3 -3 -38.5C-9 -36 -12 -33 -12.5 -26.5Q-18 -28.5 -20 -32Z",
+        C.lidHigh,
+      ) +
+      fill(
+        "M22.5 -31.5C21 -37 12 -39.4 4 -39.5C12 -37 15 -32 14 -24.9A22.5 8.4 0 0 0 22.5 -31.5Z",
+        C.lidLow,
+      ) +
+      fill("M-3 -44H3L4.5 -38Q0 -36.5 -4.5 -38Z", C.greenLow) +
+      oval(0, -44.5, 8, 3, C.greenLow) +
+      oval(0, -45.5, 8, 2.9, C.green) +
+      oval(-2, -46, 4, 1.1, C.greenHigh),
+  ) +
+  fill(
+    "M-15 -17Q-9 -15.6 -3 -15.4Q-1.4 -15.3 -1.5 -13.6L-2 -3.4Q-2.2 -1.8 -4 -1.9Q-10 -2.4 -14.5 -4.4Q-15.6 -5 -15.8 -6.4L-16.8 -15.6Q-16.9 -17.3 -15 -17Z",
+    C.green,
+  ) +
+  fill("M-11.5 -10.5L-6 -9.6V-4.8L-11.3 -5.9Z", C.greenLow) +
+  fill("M-11.5 -11.8L-6 -10.9V-7.9L-11.4 -9Z", C.pot) +
+  (few
+    ? bloom(C, 9, -12, 3.4)
+    : bloom(C, 6.5, -9.5, 2.5) +
+      bloom(C, 13.5, -15, 1.9) +
+      bloom(C, 1.5, -17, 1.5) +
+      fill(
+        "M9 -5.5Q13 -9 16 -7Q13.5 -4 9 -5.5ZM7 -14.5Q7 -18.5 10.5 -19Q10.5 -15.5 7 -14.5Z",
+        C.green,
+      ));
+// a flat dinner plate, its floor warm in the light of the lamp. 0, 0 is the middle of its rim, 46 its half width
+const flat2 = (C, few) => {
+  return (
+    oval(9, 7.5, 45, 16.5, C.cast) +
+    part(
+      "plate",
+      fill("M-46 0C-45 6 -34 21 0 21.5S45 6 46 0Z", C.bowlLow) +
+        oval(0, 0, 46, 46 * TILT, C.plateLit) +
+        ring3(43, 0, C.ringBowl, few ? 2.6 : 1.5) +
+        oval(0, 0.6, 33, 33 * TILT, C.bowl) +
+        oval(0, 1.6, 32, 12, C.plateFloor) +
+        sweep(40, few ? 35 : 37, 194, 226, C.ice) +
+        (few ? "" : sweep(40, 37, 231, 238, C.ice)),
     )
   );
 };
@@ -1888,7 +2109,7 @@ const cover = (C, { at: [x, y], rx, h, n, rows, rim, knob: k }) => {
 };
 // ---- places
 const places = (() => {
-  // The three places without a dish to name: the same plate with nothing on it, the takeaway box that waits for a name, the food cover that hides dinner until tonight.
+  // The three places without a dish to name: a clean plate with the cutlery still wrapped, the takeaway box that waits for a name, the food cover that hides dinner until tonight.
   const MORE = {
     light: {
       floor: "#94b5e0",
@@ -1899,8 +2120,18 @@ const places = (() => {
       clothMid: "#e9edf4",
       clothLow: "#c3cddd",
       band: "#e2694f",
-      moth: "#8d84c4",
-      wing: "#b9b1e2",
+      pot: "#fdfcf5",
+      potMid: "#e3e9ee",
+      potLow: "#bfccda",
+      green: "#8cc063",
+      greenLow: "#669f45",
+      greenHigh: "#b2d984",
+      lid: "#b8c9d8",
+      lidHigh: "#eff5f8",
+      lidLow: "#8da4ba",
+      bloom: "#ef7f64",
+      plateLit: "#a9c8ec",
+      plateFloor: "#8db1de",
       foam: "#f4e3c3",
       foamLeft: "#ead3ac",
       foamSide: "#e2c89e",
@@ -1945,8 +2176,18 @@ const places = (() => {
       clothMid: "#dfe3ec",
       clothLow: "#aab6ca",
       band: "#d9644c",
-      moth: "#7f78b8",
-      wing: "#b0a9da",
+      pot: "#d4dacf",
+      potMid: "#b8c6cb",
+      potLow: "#90a5b5",
+      green: "#74a85d",
+      greenLow: "#548849",
+      greenHigh: "#95c078",
+      lid: "#8ea9b8",
+      lidHigh: "#c4d6d9",
+      lidLow: "#67879b",
+      bloom: "#cd7e68",
+      plateLit: "#98b9e2",
+      plateFloor: "#7b9fd1",
       foam: "#ecd9b6",
       foamLeft: "#dcc49c",
       foamSide: "#cdb48c",
@@ -2031,34 +2272,36 @@ const places = (() => {
     fill("M9.5 -12L9.5 16L-9.5 31V27L6 9Z", C.clothLow) +
     fill("M9.5 -12V13L-9.5 27.5Z", C.clothMid) +
     fill("M-10 7Q0 11 10 7V10.6Q0 14.6 -10 10.6Z", C.band);
+  // roll: where the wrapped spoon and fork lie across the plate, their turn and size. They lie, so they are seen half as high
   const BARE = {
-    104: { at: [42.5, 61.5, 0.86], roll: [91.8, 62.5, 9, ".56 .5"], moth: [54, 19, -28, 0.62] },
-    72: { at: [29.5, 44.5, 0.61], roll: [63.8, 45, 9, ".4 .36"], moth: [39, 14.5, -28, 0.5] },
-    44: { at: [17.2, 28.2, 0.345], roll: [37.6, 26.8, 6, ".29 .27"] },
+    104: { cooker: [21, 47.6, 0.45], at: [57, 65.5, 0.9], roll: [60, 65.8, 64, 0.84] },
+    72: { cooker: [15, 34.9, 0.32], at: [39.5, 47.5, 0.63], roll: [41.5, 47.8, 64, 0.61] },
+    44: { cooker: [11.5, 22, 0.22], at: [24, 29, 0.41], roll: [25.2, 29, 62, 0.45] },
   };
   const didNotEat = (C, W) => {
     const Z = BARE[W],
       few = W === 44,
+      [cx, cy, ck] = Z.cooker,
       [x, y, a, k] = Z.roll,
-      dark = {
+      low = {
         ...C,
-        steel: C.cast,
-        steelHigh: C.cast,
-        steelLow: C.cast,
-        cloth: C.cast,
-        clothMid: C.cast,
-        clothLow: C.cast,
-        band: C.cast,
-      };
+        steel: C.bowlLow,
+        steelHigh: C.bowlLow,
+        steelLow: C.bowlLow,
+        cloth: C.bowlLow,
+        clothMid: C.bowlLow,
+        clothLow: C.bowlLow,
+        band: C.bowlLow,
+      },
+      lie = (c, d) =>
+        `<g transform="translate(${f1(x + d)} ${f1(y + d)}) scale(1 .56) rotate(${a}) scale(${k})">${roll(c, few)}</g>`;
     return place(
       C,
       W,
-      (Z.moth ? part("moth", put(...Z.moth, moth(C))) : "") +
-        put(Z.at[0], Z.at[1], 0, Z.at[2], bare(C, few)) +
-        part(
-          "roll",
-          put(x + W * 0.014, y + W * 0.014, a, k, roll(dark, few)) + put(x, y, a, k, roll(C, few)),
-        ),
+      oval(cx + 10 * ck, cy + 1, 27 * ck, 7 * ck, C.cast) +
+        part("cooker", put(cx, cy, 0, ck, cooker(C, few))) +
+        put(Z.at[0], Z.at[1], 0, Z.at[2], flat2(C, few)) +
+        part("roll", lie(low, W * 0.012) + lie(C, 0)),
     );
   };
 

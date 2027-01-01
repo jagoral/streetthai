@@ -58,8 +58,7 @@ const net = (list) =>
       }),
     )
     .join("");
-const NET = net([-9.5, 0, 9.5]),
-  FINE = net([-12, -6, 0, 6, 12]);
+const NET = net([-12, -6, 0, 6, 12]);
 const leaf = (a, l, w, bend = 0) => {
   const t = (a * Math.PI) / 180,
     x = Math.sin(t),
@@ -85,19 +84,6 @@ const CROWN2 = [
 ]
   .map((a) => leaf(...a))
   .join("");
-const TUFT1 = [
-    [-58, 8, 2.6, -2],
-    [0, 11, 3.2, 0],
-    [58, 8, 2.6, 2],
-  ]
-    .map((a) => leaf(...a))
-    .join(""),
-  TUFT2 = [
-    [-28, 9, 2.6, -1],
-    [30, 9, 2.6, 1],
-  ]
-    .map((a) => leaf(...a))
-    .join("");
 const PINE = blob([
   [0, -12.6],
   [6.3, -10.8],
@@ -110,16 +96,16 @@ const PINE = blob([
   [-9.6, -3.5],
   [-6.3, -10.8],
 ]);
-const pine = (C, x, y, k, rot, tuft) =>
+const pine = (C, x, y, k, rot) =>
   put(
     x,
     y,
-    fill(tuft ? TUFT1 : CROWN1, C.g1) +
+    fill(CROWN1, C.g1) +
       fill(PINE, C.p1) +
       fill("M-2.5-12.4C-12-11.5-13.5 7-6.2 12-3.5 13.6-1.5 13.4 0 13.4-7 8-7.5-6-2.5-12.4Z", C.p2) +
       fill("M5-11.5C13-5 11.5 9 4.5 12.8 8.5 6 8.5-4 5-11.5Z", C.p3) +
-      line(tuft ? NET : FINE, 0.8, C.p4) +
-      fill(tuft ? TUFT2 : CROWN2, C.g2),
+      put(0, 0, line(NET, 0.8, C.p4), 0, 0.94) +
+      fill(CROWN2, C.g2),
     rot,
     k,
   );
@@ -227,7 +213,6 @@ const MARKET = {
     t2: "#4faeae",
     t3: "#35868f",
     t4: "#c9eee2",
-    t5: "#79bdb8",
     t6: "#2c717e",
     tin: "#1f4f62",
     lamp: "#e2604f",
@@ -270,18 +255,6 @@ const MARKET = {
     cloth2: "#f58b70",
     cloth3: "#c84d50",
     sh: "#d45a50",
-    rim: "#f4fbf8",
-    lid: "#cfe6ea",
-    floor: "#a8cdd2",
-    ray: "#ffffff",
-    leaf: "#7fa53e",
-    leaf2: "#6b8f3c",
-    cream: "#fffefa",
-    cream2: "#d9dfee",
-    taro: "#c3aee6",
-    taro2: "#8f78c4",
-    plum: "#663572",
-    plum2: "#48245a",
     bulb: "#fffbe6",
     rope: "#fff0e2",
   },
@@ -300,7 +273,6 @@ const MARKET = {
     t2: "#3f9a9b",
     t3: "#286f7c",
     t4: "#c4dcbc",
-    t5: "#6ba79d",
     t6: "#1f5a6a",
     tin: "#0d2739",
     lamp: "#8f3a4c",
@@ -343,21 +315,7 @@ const MARKET = {
     cloth2: "#ef8a6e",
     cloth3: "#8a3352",
     sh: "#9a3c50",
-    rim: "#ffeed2",
-    lid: "#7fa9a8",
-    floor: "#4f848a",
-    ray: "#fffbe6",
-    leaf: "#86a548",
-    leaf2: "#577e44",
-    cream: "#fffaea",
-    cream2: "#efc8b0",
-    taro: "#b7a0de",
-    taro2: "#7d66b4",
-    plum: "#74407f",
-    plum2: "#4a2358",
     bulb: "#fffbe6",
-    glow: "#4b8480",
-    glow2: "#8fae90",
     rope: "#ffd6ae",
   },
 };
@@ -375,55 +333,6 @@ const block = (C, x, y, k, rot, deep) =>
       line(MARKS, 1.3, deep ? C.r2 : C.q2) +
       fill(CROWN2, deep ? C.h2 : C.h1),
     rot,
-    k,
-  );
-
-// tako: a cushion of coconut cream that swells out of a small leaf cup; six to a clear box
-const tako = (C, plum) =>
-  fill("M-11.5-2L-14-5.5C-13 4-11 9-7.5 11.5Q0 13.5 7.5 11.5C11 9 13 4 14-5.5L11.5-2Z", C.leaf) +
-  fill("M-14-5.5C-13 4-11 9-7.5 11.5L-3 12.4C-7 8-8 4-8.5 0Z", C.leaf2) +
-  fill(
-    "M-11.8 1.5C-14-5-8.5-10 0-10 8.5-10 14-5 11.8 1.5 10.5 6.5 5 7.5 0 7.5-5 7.5-10.5 6.5-11.8 1.5Z",
-    plum ? C.plum : C.cream,
-  ) +
-  fill(
-    "M-11.8 1.5C-13.5-4-11-7.5-8.5-8.8-11.8-4-10.5 1-5.5 3.8 0 5.8 7.5 5.4 11 3.3 9.5 7 5 7.5 0 7.5-5 7.5-10.5 6.5-11.8 1.5Z",
-    plum ? C.plum2 : C.cream2,
-  ) +
-  (plum
-    ? line(
-        "M-7-3.5Q-3-7.5 1-5.5M-5.5-1Q-2-5 3-2.5M-3-7.3Q1-5 5-7M-1.5.3Q2-4 7-2.8M-6.5-5.8Q-3-2.5 1-3.3M2-6.8Q4-4 7.5-4.8M-4 .4Q-3-3-.5-6M3.5.2Q3-3 5-6",
-        0.65,
-        C.cream,
-      )
-    : fill("M-3.2-4.3L1.2-5.8 4.3-3.8 0-2Z", C.taro) +
-      fill("M-3.2-4.3L0-2V1.3L-3.2-.8ZM0-2L4.3-3.8V-.6L0 1.3Z", C.taro2));
-const box = (C, x, y, k, plum, gone) =>
-  put(
-    x,
-    y,
-    fill("M-36 4L-54 1-41-15H-34Z", C.sh) +
-      fill(
-        "M-35-38L-38-49Q-38-52-35-52H35Q38-52 38-49L35-38ZM-41 1L-36-39H36L41 1Q41 4 38 4H-38Q-41 4-41 1Z",
-        C.rim,
-      ) +
-      fill("M-32-40L-34-49H34L32-40Z", C.lid) +
-      fill("M-14-40L-9-49H-1L-6-40Z", C.rim) +
-      fill("M-34-36H34L38.5 0H-38.5Z", C.floor) +
-      [0, 1, 2, 3, 4, 5]
-        .filter((i) => i !== gone)
-        .map((i) =>
-          put(
-            ((i % 3) - 1) * (i < 3 ? 23 : 25),
-            i < 3 ? -27 : -9,
-            tako(C, plum),
-            0,
-            i < 3 ? 0.88 : 0.95,
-          ),
-        )
-        .join("") +
-      fill("M-41 1H41Q41 4 38 4H-38Q-41 4-41 1Z", C.ray),
-    0,
     k,
   );
 
@@ -473,49 +382,39 @@ const market = ({ format, theme }) => {
   s += fill(wide ? "M0 104L104 140 120 168H26L0 150Z" : "M0 84L60 104V112H14L0 104Z", C.shade);
 
   const wx = wide ? 309 : 296,
-    sx = wide ? 285 : 272,
     K = wide ? 1.16 : 1.24;
-  // [x, y, turn, row]: row 0 is far and flat, 1 nearer, 2 stands on the tailgate in detail
+  // [x, y, turn, deep]: the heap in the shade of the umbrella, its back row deeper
   const heap = wide
     ? [
-        [152, 50, -6, 0],
-        [175, 49, 7, 0],
-        [198, 53, -4, 0],
-        [136, 70, -10, 0],
-        [163, 69, 5, 0],
-        [191, 71, -84, 0],
-        [218, 73, 6, 0],
-        [244, 76, -5, 0],
-        [124, 90, -8, 1],
-        [149, 91, 6, 1],
-        [176, 92, -4, 1],
-        [204, 93, 8, 1],
-        [231, 92, -6, 1],
-        [262, 95, -88, 1],
-        [164, 113, 6, 2],
-        [190, 114, -6, 2],
-        [221, 114, -86, 2],
-        [248, 109, 5, 2],
+        [150, 53, -6, 1],
+        [179, 51, 6, 1],
+        [209, 54, -4, 1],
+        [137, 80, -9],
+        [166, 79, 5],
+        [195, 80, -5],
+        [224, 82, 6, 1],
+        [250, 86, -5, 1],
+        [128, 108, -7],
+        [157, 109, 6],
+        [186, 108, -4],
+        [271, 106, 6],
       ]
     : [
-        [176, 50, -6, 0],
-        [206, 52, 6, 0],
-        [161, 74, 7, 1],
-        [190, 76, -6, 1],
-        [219, 77, 4, 1],
-        [249, 80, -84, 1],
-        [154, 102, -6, 2],
-        [182, 103, 6, 2],
-        [210, 104, -4, 2],
-        [239, 104, 6, 2],
+        [176, 52, -6, 1],
+        [206, 54, 6, 1],
+        [161, 80, 7],
+        [190, 82, -6],
+        [219, 83, 4],
+        [166, 106, -5],
+        [226, 106, 5],
       ];
   let t =
     fill(
       poly(
         [
           [X - 6, 37],
-          [X + 130, 43],
-          [X + 132, 92],
+          [wide ? 234 : 224, 43],
+          [wide ? 236 : 226, 92],
           [X - 6, 92],
         ],
         2,
@@ -542,9 +441,8 @@ const market = ({ format, theme }) => {
         C.u5,
       ),
   );
-  t += line("M214 20L209 100", 3, C.steel2);
-  for (const [x, y, a, row] of heap)
-    t += row > 1 ? pine(C, x, y, K, a, 1) : block(C, x, y, K, a, !row);
+  t += line("M214 20L211 50", 3, C.steel2);
+  for (const [x, y, a, deep] of heap) t += block(C, x, y, K, a, deep);
   t += over(
     dome([C.u3, C.u1, C.u2, C.u6, C.u2]) +
       line(`M-100 0${hem(RIM)}`, 1.6, C.edge) +
@@ -643,37 +541,30 @@ const market = ({ format, theme }) => {
     line("M104 92V146", 1.2, C.t3) +
     fill("M84 97L95 99V103L84 101Z", C.t3)
   }</g>`;
-  t +=
-    fill(
-      poly(
-        [
-          [sx - 34, 122],
-          [sx - 8, 119],
-          [sx + 8, 125],
-          [sx - 18, 128],
-        ],
-        2,
-      ),
-      C.t5,
-    ) +
-    scale(C, sx, 125, 0.41) +
-    bulb(wide ? 258 : 262, 43, 1, 7, C.navy, C.bulb);
+  t += bulb(wide ? 258 : 262, 43, 1, 7, C.navy, C.bulb);
   t += wide
     ? line("M115 41Q121 66 124 92Q129 95 128 103", 1.3, C.rope) + egg(124, 92, 2, 2, C.rope)
     : line("M134 36Q142 66 142 95Q147 98 145 107", 1.6, C.rope) + egg(142, 95, 2.5, 2.5, C.rope);
   s += wide ? t : `<g transform="matrix(.66 0 0 .66 -37 2)">${t}</g>`;
 
-  // the small table that stands nearest to you, with the sweets
+  // the small table that stands nearest to you: the finest ones, and the scale
   s += wide
     ? fill("M108 137H326L348 160H82Z", C.cloth) +
       fill("M190 137H326L348 160H152Z", C.cloth2) +
       fill("M82 160H348V168H82Z", C.cloth3) +
-      box(C, 228, 153, 0.96, 1) +
-      box(C, 146, 153, 0.96, 0, 4)
+      egg(158, 155.5, 34, 3.2, C.sh) +
+      egg(214, 153, 26, 3.6, C.sh) +
+      egg(272, 155, 26, 3, C.sh) +
+      pine(C, 233, 124, 2.1, 4) +
+      pine(C, 173, 136.5, 1.95, -84) +
+      scale(C, 293, 155, 0.58)
     : fill("M42 85H156L172 106H26Z", C.cloth) +
       fill("M88 85H156L172 106H72Z", C.cloth2) +
       fill("M26 106H172V112H26Z", C.cloth3) +
-      box(C, 87, 100.5, 0.76, 0, 4);
+      egg(68, 101.5, 24, 3, C.sh) +
+      egg(119, 102, 20, 2.4, C.sh) +
+      pine(C, 82, 78, 1.75, -4) +
+      scale(C, 133, 102, 0.47);
   return `<svg viewBox="0 0 ${W} ${H}">${s}</svg>`;
 };
 
@@ -695,9 +586,6 @@ const SEA = {
     wet: "#e9c3a4",
     sand: "#fbe3c0",
     shade: "#dcb0a8",
-    foot: "#cf9877",
-    ball: "#fff0d4",
-    hole: "#a8705f",
     wood: "#c98462",
     wood2: "#eab58c",
     wood3: "#94584f",
@@ -743,13 +631,11 @@ const SEA = {
     sea2: "#1c5b6e",
     sea3: "#1f6371",
     path: "#b5668a",
-    foam: "#9fc8c8",
-    wet: "#173f52",
-    sand: "#1d4a5c",
-    shade: "#102f42",
-    foot: "#0f2e41",
-    ball: "#6f9ea2",
-    hole: "#0a2234",
+    foam: "#dcebe2",
+    wet: "#776472",
+    sand: "#ab8672",
+    sand2: "#cfa57f",
+    shade: "#85656a",
     hull: "#0a2133",
     squid: "#5cff86",
     squid2: "#3fb487",
@@ -958,31 +844,9 @@ const rope = (C, x, y, X, Y, w, h) => {
     egg(x - w * 0.45, y + w * 0.9, w * 0.8, w * 0.8, C.rope2)
   );
 };
-// what the tiny sand crabs leave at low tide: rays of little sand balls around a hole
-const star = (C, x, y, k, lit) =>
-  put(
-    x,
-    y,
-    [10, 52, 95, 140, 182, 228, 275, 318]
-      .map((a, i) =>
-        [9, 13.5, 18, 22.5]
-          .slice(0, 3 + (i % 2))
-          .map((d, n) => {
-            const t = ((a + n * 5) * Math.PI) / 180,
-              X = Math.cos(t) * d,
-              Y = Math.sin(t) * d * 0.52,
-              q = 1.35 + n * 0.14;
-            return (
-              egg(X, Y, q, q * 0.85, C.foot) +
-              (lit ? egg(X + 0.4, Y - 0.4, q * 0.6, q * 0.5, C.ball) : "")
-            );
-          })
-          .join(""),
-      )
-      .join("") + egg(0, 0, 3.4, 2, C.hole),
-    0,
-    k,
-  );
+// one leaf has turned red and fallen, as they do all winter: it lies flat on the sand
+const fallen = (C, x, y, k) =>
+  `<g transform="translate(${x} ${y}) scale(${k} ${f1(k * 0.72)}) rotate(-116)">${put(-2.5, -2, fill(LEAF, C.shade))}${fill(LEAF, C.r1) + fill(HALF, C.r2) + line("M0-3V4", 1.8, C.r1) + line("M0 4Q-.6 16 0 30", 1.1, C.c3) + line("M0 20L-5 23M0 14L-5.500 18M0 20L5 23M0 14L5.500 18", 0.7, C.c3)}</g>`;
 // the shadow of such a ring of leaves, flat on the sand
 const shadow = (C, x, y, k, rot) =>
   `<g transform="translate(${x} ${y}) scale(${k} ${f1(k * 0.4)}) rotate(${rot})" fill="${C.shade}">${SPRAY.map(([a, l]) => `<path d="${LEAF}" transform="rotate(${a}) scale(${l})"/>`).join("")}</g>`;
@@ -1092,12 +956,13 @@ const sea = ({ format, theme }) => {
   );
   const lamp = wide ? [174, 14] : [80, 9.5];
 
+  if (dark) s += wide ? egg(176, 176, 200, 38, C.sand2) : egg(84, 117, 96, 25, C.sand2);
   s += wide
     ? shadow(C, 8, 130, 1.4, 20) +
       shadow(C, 330, 134, 1.2, -30) +
       fill("M52 153L214 146 234 153 70 162Z", C.shade) +
-      star(C, 270, 151, 1, 1)
-    : fill("M12 101L98 96.5 111 101 24 106Z", C.shade) + star(C, 139, 100, 0.8);
+      fallen(C, 254, 147, 1.1)
+    : fill("M12 101L98 96.5 111 101 24 106Z", C.shade) + fallen(C, 124, 100, 0.85);
   // ---- the branch of the sea almond, and the bulb that hangs from it. The sun lights it from below
   const [ox, oy, m] = wide ? [58, 90, 1.3] : [10, 61, 0.74],
     on = (x, y) => [ox + x * m, oy + y * m],
@@ -1210,35 +1075,32 @@ const sea = ({ format, theme }) => {
 const MAI = {
   light: {
     side: -1, // where the shadows on the table fall: away from the sun, in the evening away from the lamp
-    sky: "#c9ddec",
-    sky2: "#eee0e4",
-    sky3: "#fdebcb",
+    sky: "#bfe0ea",
+    sky2: "#e4ecdf",
+    sky3: "#fdeecb",
     sun: "#fffaf0",
     sun2: "#fff3d4",
-    m1: "#a9c3d6",
-    m1b: "#b8cfdc",
-    mist: "#f8f1e8",
-    m2: "#7fb2c2",
-    m4: "#4c9a98",
-    water: "#8fcbd8",
-    water2: "#dff2ee",
-    rice: "#c6dda6",
-    rice2: "#a9cf9c",
-    rail: "#cdb5a6",
-    iron: "#5a5470",
-    car: "#7d55a6",
-    car2: "#a287c8",
-    car3: "#6a3f88",
-    pane: "#eef0fb",
-    eng: "#f9a738",
-    eng2: "#dd6f34",
-    eng3: "#ffd27a",
-    dark: "#243a5a",
-    bridge: "#fffdf6",
-    bridge2: "#cfd8e4",
-    ban: "#3f8f83",
-    ban2: "#8cbf86",
-    ban3: "#6d8f6a",
+    m1: "#a5cfc0",
+    m1b: "#b9dac6",
+    mist: "#fdf8ee",
+    mist2: "#dcebe4",
+    m2: "#74b595",
+    m2b: "#8fc79c",
+    m4: "#3f9379",
+    rice: "#c9dd83",
+    rice2: "#8fbd62",
+    rice3: "#dfe99c",
+    c1: "#f490ae",
+    c2: "#fbbccb",
+    c3: "#dc6c93",
+    bark: "#7b4a58",
+    thatch: "#c89a62",
+    thatch2: "#9a6c4c",
+    hut: "#7a5347",
+    glow: "#f3d7a0",
+    ban: "#38877c",
+    ban2: "#86bf5f",
+    ban3: "#a3b56a",
     wall: "#e9ddd0",
     wall2: "#fcf0d8",
     frame: "#bcc6d6",
@@ -1247,13 +1109,7 @@ const MAI = {
     r2: "#f0695c",
     r3: "#a92f45",
     r4: "#ff947a",
-    y1: "#eab03c",
-    y2: "#c8862f",
-    y3: "#ffd777",
     k1: "#ee6f55",
-    k2: "#c94c48",
-    k3: "#fff0d8",
-    k4: "#7c3a4a",
     hook: "#5a6b86",
     table: "#dfc8ae",
     table2: "#a98d84",
@@ -1262,39 +1118,43 @@ const MAI = {
     cup2: "#d3d9ea",
     cup3: "#3f9a9a",
     tea: "#a8633f",
+    rack: "#94a2bb",
     steam: "#ffffff",
+    b1: "#3b3f6e",
+    b2: "#2a2c54",
+    b3: "#e2574c",
+    b4: "#f58b70",
+    b5: "#fff0d8",
+    b6: "#f5bd45",
     lamp: "#5a6b86",
     bulb: "#fff6d8",
   },
   dark: {
     side: 1,
-    sky: "#0f2c41",
-    sky2: "#1b4a5f",
+    sky: "#12334a",
+    sky2: "#1d5064",
     sky3: "#f0875f",
-    m1: "#35627c",
-    m1b: "#447790",
-    mist: "#3f7482",
-    m2: "#285a72",
-    m4: "#153e50",
-    water: "#3b8594",
-    water2: "#79b3b4",
-    rice: "#2f6a6c",
-    rice2: "#245a60",
-    rail: "#3f5f70",
-    iron: "#8fb0b4",
-    car: "#5a4690",
-    car2: "#7a66b0",
-    car3: "#43357a",
-    pane: "#ffe3a0",
-    eng: "#f0954a",
-    eng2: "#b3543a",
-    eng3: "#ffcf96",
-    dark: "#0c2236",
-    bridge: "#c3d9dc",
-    bridge2: "#7fa3b0",
-    ban: "#123748",
-    ban2: "#2c6668",
-    ban3: "#3d6a62",
+    m1: "#2c6473",
+    m1b: "#37727c",
+    mist: "#6fa3a4",
+    mist2: "#4b8489",
+    m2: "#235a62",
+    m2b: "#2f6b6b",
+    m4: "#174a50",
+    rice: "#4d8566",
+    rice2: "#2d6358",
+    rice3: "#6a9c70",
+    c1: "#cb6a8b",
+    c2: "#eb98a8",
+    c3: "#984a74",
+    bark: "#3a2a44",
+    thatch: "#a06f52",
+    thatch2: "#6b4a4a",
+    hut: "#3d2e40",
+    glow: "#ffd98a",
+    ban: "#1d5a55",
+    ban2: "#3f8260",
+    ban3: "#56805a",
     wall: "#173e55",
     wall2: "#28566b",
     frame: "#4a7d90",
@@ -1303,13 +1163,7 @@ const MAI = {
     r2: "#ee6a58",
     r3: "#7c2440",
     r4: "#ff9f7c",
-    y1: "#e0bd58",
-    y2: "#a8703c",
-    y3: "#fbe49a",
     k1: "#e2634f",
-    k2: "#a83c48",
-    k3: "#fbe3c8",
-    k4: "#3a2140",
     hook: "#8fb0b4",
     table: "#e9bf94",
     table2: "#3a4a5c",
@@ -1318,35 +1172,41 @@ const MAI = {
     cup2: "#b894a8",
     cup3: "#35868c",
     tea: "#96553c",
+    rack: "#6c9aa6",
     steam: "#a9cbcd",
+    b1: "#5d5a96",
+    b2: "#433f74",
+    b3: "#d8524f",
+    b4: "#f0866c",
+    b5: "#ffe9c6",
+    b6: "#f6d9a0",
     lamp: "#8fb0b4",
     bulb: "#fffbe6",
     pool: "#5f8f84",
   },
 };
-// a thick knitted hat with ear flaps: it hangs crooked, and one sees into it from below
-const hat = (C) =>
-  fill("M-20 40Q0 30 21 40 21 50 0 51-20 50-20 40Z", C.k4) +
-  line("M-22 65Q-25 70-22 76M25 61Q28 66 26 72", 2.8, C.k1) +
-  fill("M-21 40C-26 51-27 61-23 66-18 69-11 64-8 48Z", C.y2) +
-  fill("M21 40C27 48 30 57 26 62 21 66 13 61 9 48Z", C.y1) +
+// a cotton shoulder bag as the hill people weave it: the broad strap runs down both sides, a red band with a pattern, tassels.
+// It hangs from its strap, so its mouth is drawn together and its foot is wide
+const TASSEL = "M-1.8 0H1.8L3.4 12 1.3 10.5 0 13-1.3 10.5-3.4 12Z";
+const bag = (C) =>
+  fill("M-4-1H1.5L-5.500 31H-13Z", C.b3) +
+  fill("M-1.5-1H4L13 31H5.500Z", C.b4) +
+  put(-17, 72, fill(TASSEL, C.b3), 7) +
+  put(-6, 74, fill(TASSEL, C.b4), 2) +
+  put(6, 74, fill(TASSEL, C.b3), -2) +
+  put(17, 72, fill(TASSEL, C.b4), -7) +
+  fill("M-13 30Q-6 34 0 32T13 30C15 45 19 58 20 71Q0 77-20 71C-19 58-15 45-13 30Z", C.b1) +
+  fill("M-13 30L-7 32.500C-10 46-12 60-12.500 72.600L-20 71C-19 58-15 45-13 30Z", C.b2) +
   fill(
-    "M-4 2C-12 1-16 8-17.5 15-20 21-20.5 28-20.5 39H20.5C20.5 26 18 18 12 11 8 6 3 2.5-4 2Z",
-    C.y1,
+    "M-1 33Q-4 40-3.500 47H-1.500Q-1 40 1.500 32.500ZM8 32Q7 40 9 47H10.500Q9.500 39 10 31.500Z",
+    C.b2,
   ) +
-  fill("M-4 2C-12 1-16 8-17.5 15-20 21-20.5 28-20.5 39H-12C-12 24-10 12-4 2Z", C.y2) +
-  fill("M3 4C12 8 19.5 19 20.5 39H14C13 22 9 11 3 4Z", C.y3) +
-  line(
-    "M-7 8l2 2.5 2-2.5M0 8l2 2.5 2-2.5M-10 14l2 2.5 2-2.5M-3 14l2 2.5 2-2.5M4 14l2 2.5 2-2.5",
-    1.1,
-    C.y2,
+  fill("M-16.400 48Q0 52.500 16.400 48L19 64.500Q0 69.500-19 64.500Z", C.b3) +
+  fill(
+    "M-14.500 57L-9.800 51.500-5 58-9.800 64ZM-5 58L0 52.500 5 58 0 64.500ZM5 58L9.800 51.500 14.500 57 9.800 64Z",
+    C.b5,
   ) +
-  fill("M-18.3 19.5Q0 24 16.5 18L19.5 27Q0 33-20.2 28.5Z", C.k3) +
-  line("M-18.5 25.5L-14 22 -9.5 28 -5 23 0 29 5 23 9.5 27.5 14 21.5 18.8 25", 2.2, C.k1) +
-  fill("M-22.5 33Q0 39 22.5 33V44.5Q0 50.5-22.5 44.5Z", C.k1) +
-  fill("M-22.5 33L-10 35.3V47.3L-22.5 44.5Z", C.k2) +
-  line("M-17 35V46M-11.5 36V47M-6 36.5V48M-.5 37V48M5 36.5V48M10.5 36V47M16 35V46", 1.3, C.k2) +
-  line("M-4 3Q-5-3-1-5 3-3 0 3", 1.5, C.k1);
+  line("M-16.600 48.500Q0 53 16.600 48.500M-18.800 64Q0 69 18.800 64", 1.6, C.b6);
 // a paper cup with a sleeve, filled to the rim
 const paper = (C, x, y, k, band) =>
   put(
@@ -1368,315 +1228,259 @@ const steam = (C, x, y, k) =>
     y,
     `<g transform="scale(${k})">${fill("M-2.5 0C-6-5 1-8-1-15 5-10 1-6 4-1Z", C.steam)}</g>`,
   );
-const BLADE = "M0 0C-6-4-9-13-6.5-23-4-31 2-33 6-29 10-23 8-9 0 0Z",
-  LIT = "M0 0C0-10 0-21 2.5-31 4-31.5 5-30.5 6-29 10-23 8-9 0 0Z",
-  TORN =
-    "M0 0C-4-3-6.5-7-7.3-11.5L-3-13.5-7.5-15.5C-7.5-18-7.2-20.5-6.5-23L-2-22.5-5.5-26C-3-32 3-33 6-29 7.5-26.5 8.2-23.5 8-20L3.5-18.5 7.5-16C6.5-9 4-4 0 0Z";
-// a banana plant: a stem, and a few broad leaves that lean out of its top. The wind has torn one
-const banana = (C, x, y, k) =>
+// a banana plant: a few broad leaves on long stalks, with a pale rib, and torn by the wind: [turn, length, torn]
+const LEAF1 = "M0 0C-5-4-9-11-9.500-20L-5.500-21-9.700-24C-9.500-33-5-42 3-47 2-30 1-15 0 0Z",
+  LEAF2 =
+    "M0 0C4-4 9-9 10.500-17L5.500-18.500 10.800-21C11-25 10.700-28 10-31L6-30.500 9.300-34C8-39 6-43 3-47 2-30 1-15 0 0Z";
+const banana = (C, x, y, k, few) =>
   put(
     x,
     y,
-    fill("M-3 0L-1.8-19H1.8L3 0Z", C.ban3) +
+    egg(6, -12, 30, 17, C.m4) +
       [
-        [-88, 0.8],
-        [84, 0.85],
-        [-46, 1],
-        [42, 1],
-        [-4, 1.05],
+        [-78, 0.8],
+        [-38, 0.95],
+        [74, 0.9],
+        [44, 1],
+        [4, 1.1],
       ]
+        .slice(few ? 2 : 0)
         .map(
-          ([a, q], i) =>
-            `<g transform="translate(0 -17) rotate(${a}) scale(${q})">${i === 3 ? fill(TORN, C.ban2) : fill(BLADE, C.ban) + fill(LIT, C.ban2)}</g>`,
+          ([a, q]) =>
+            `<g transform="rotate(${a}) scale(${a < 0 ? -q : q} ${q})">${line("M0 6L0-8", 2, C.ban3)}<g transform="translate(0 -6)">${fill(LEAF1, a < 0 ? C.ban2 : C.ban) + fill(LEAF2, a < 0 ? C.ban : C.ban2) + fill("M-.7 0H.9C1.500-15 2.500-30 3-47 1.200-30 0-15-.7 0Z", C.ban3)}</g></g>`,
         )
         .join(""),
     0,
     k,
   );
-const ridge = (A, c) => fill(`M60 130L${pt(A[0])}${curve(A)}L340 130Z`, c);
-// ---- your own train, seen out of your window: [x, height]. It starts beside you, takes the curve and the bridge, and the engine is ahead
-const bow = (x, w, h, y, c, posts) =>
-  line(
-    `M${x} ${y}C${f1(x + w * 0.1)} ${f1(y - h * 1.33)} ${f1(x + w * 0.9)} ${f1(y - h * 1.33)} ${x + w} ${y}`,
-    3,
-    c,
-  ) +
-  line(
-    posts
-      .map((t) => {
-        const q = t < 0.5 ? t : 1 - t;
-        return `M${f1(x + w * t)} ${y}V${f1(y - h * (q < 0.2 ? 0.68 : q < 0.35 ? 0.9 : 1))}`;
-      })
-      .join(""),
-    1.2,
-    c,
+// a wooded slope: [x, y] of its line, d wide and h high are its trees. Short steps from tree to tree keep it light
+const woods = (A, d, h, c) => {
+  const at = (x3) => {
+      const i = Math.max(
+          1,
+          A.findIndex((p5) => p5[0] >= x3),
+        ),
+        [a, b] = [A[i - 1], A[i]],
+        t = (x3 - a[0]) / (b[0] - a[0]);
+      return a[1] + (b[1] - a[1]) * t * t * (3 - 2 * t);
+    },
+    end = A[A.length - 1][0];
+  let [x, y] = A[0],
+    p = `M${x} 140V${y}`;
+  for (let i = 0; x < end; i++) {
+    const w = Math.round(d * [1, 0.7, 1.25, 0.85][i % 4]),
+      v = Math.round(at(Math.min(x + w, end))) - y;
+    p += `q${f1(w / 2)} ${Math.round(v / 2 - h * [1, 0.8, 1.3, 0.9][i % 4])} ${w} ${v}`;
+    x += w;
+    y += v;
+  }
+  return fill(p + "V140Z", c);
+};
+// a wild Himalayan cherry in January: several stems, a wide loose crown, pink all over, and not a leaf on it
+const ruff = (x, y, rx, ry, n, h) => {
+  const P = [...Array(n)].map((_, i) => {
+    const t = (i / n) * 6.283,
+      q = 1 + Math.sin(i * 2.4) * 0.08;
+    return [
+      Math.round(2 * (x + Math.cos(t) * rx * q)) / 2,
+      Math.round(2 * (y + Math.sin(t) * ry * q)) / 2,
+    ];
+  });
+  return `M${P[0].join(" ")}${P.map((a, i) => {
+    const b = P[(i + 1) % n],
+      l = Math.hypot(b[0] - a[0], b[1] - a[1]) / h;
+    return `Q${Math.round((a[0] + b[0]) / 2 + (b[1] - a[1]) / l)} ${Math.round((a[1] + b[1]) / 2 - (b[0] - a[0]) / l)} ${b.join(" ")}`;
+  }).join("")}Z`;
+};
+const CROWN = ruff(0, -28, 24, 12, 13, 5),
+  LOW = ruff(-8, -22.5, 13, 4.5, 8, 3),
+  TOP = ruff(8, -35, 12, 4, 8, 3);
+const cherry = (C, x, y, k) =>
+  put(
+    x,
+    y,
+    fill(CROWN, C.c1) +
+      fill(LOW, C.c3) +
+      fill(TOP, C.c2) +
+      fill(
+        "M-2.800 2C-2.300-5-5.500-12-11-17L-20-24-19.500-24.700-10-19-9.800-31-8.800-31-8-17C-5-13-3-10-1.500-9-1-14-1-18-3-34L-2-34.300 1.500-20 9-34 10-33.500 3.500-18C2-13 2-11 2.500-9L10-17 15-31 16-30.700 13.500-19 23-25 23.500-24 13-16C6.500-10 3.200-5 3 2Z",
+        C.bark,
+      ),
+    0,
+    k,
   );
-const wood = (A, h, c) =>
-  fill(
-    `M40 130V${A[0][1]}${A.slice(1)
-      .map(([x, y], i) => `Q${f1((x + A[i][0]) / 2)} ${f1((y + A[i][1]) / 2 - h)} ${x} ${y}`)
-      .join("")}V130Z`,
-    c,
-  );
+const below = (A, c) => fill(`M60 140L${pt(A[0])}${curve(A)}L340 140Z`, c);
 const mai = ({ format, theme }) => {
   const C = MAI[theme],
     wide = format === "wide",
     dark = theme === "dark",
     [W, H] = wide ? [342, 168] : [164, 112];
-  // ---- outside: a round wooded mountain in the haze, a nearer ridge, a wood, low mist between them
+  // ---- outside: wooded hills in a sea of mist, terraces of rice with a hut, a wild cherry in flower, banana leaves beside the track
   let v =
     fill("M60-50H340V130H60Z", C.sky) +
     fill("M60 20Q150 8 210 14T340-8V130H60Z", C.sky2) +
     fill("M60 46Q150 38 220 34T340 14V130H60Z", C.sky3) +
     (dark ? "" : egg(238, 34, 17, 17, C.sun2) + egg(238, 34, 10.5, 10.5, C.sun));
-  const cloud = (A) => fill(blob(A), C.mist);
+  const u = wide ? 92 : 104,
+    z = wide ? 1 : 1.5;
   v +=
-    wood(
+    woods(
       [
-        [40, 62],
-        [62, 58],
-        [78, 54],
-        [92, 49],
-        [105, 43],
-        [118, 36.5],
-        [131, 31],
-        [144, 27],
-        [158, 24.5],
-        [172, 23.5],
-        [186, 25],
-        [199, 28.5],
-        [212, 33.5],
-        [225, 39.5],
-        [239, 45.5],
-        [254, 50],
-        [350, 56],
+        [u, 46],
+        [118, 33],
+        [160, 25],
+        [214, 42],
+        [306, 52],
       ],
-      3,
+      9 * z,
+      2.5 * z,
       C.m1,
     ) +
-    fill(
-      "M172 25Q196 29 214 38T262 53Q226 54 202 47T172 25ZM131 33Q140 44 160 51 134 51 114 44 122 37 131 33Z",
+    woods(
+      [
+        [166, 58],
+        [180, 41],
+        [212, 43],
+        [260, 54],
+        [306, 58],
+      ],
+      9 * z,
+      2.5 * z,
       C.m1b,
+    ) +
+    woods(
+      [
+        [u, 55],
+        [160, 57],
+        [215, 54],
+        [306, 60],
+      ],
+      24,
+      5,
+      C.mist2,
     );
   v +=
-    cloud([
-      [56, 62],
-      [92, 54],
-      [136, 58],
-      [182, 54],
-      [230, 59],
-      [300, 56],
-      [320, 66],
-      [200, 70],
-      [100, 70],
-    ]) +
-    ridge(
+    woods(
       [
-        [50, 60],
-        [80, 57],
-        [110, 62],
-        [142, 69],
-        [176, 66],
-        [206, 62],
-        [240, 66],
-        [350, 62],
+        [188, 84],
+        [216, 64],
+        [256, 47],
+        [306, 37],
       ],
+      10 * z,
+      4 * z,
       C.m2,
-    );
-  v += cloud([
-    [70, 76],
-    [104, 69],
-    [146, 73],
-    [192, 69],
-    [236, 74],
-    [250, 82],
-    [150, 84],
-  ]);
-  v +=
-    wood(
+    ) +
+    woods(
       [
-        [40, 74],
-        [68, 72],
-        [80, 73],
-        [92, 75],
-        [104, 76],
-        [116, 74],
-        [128, 71],
-        [140, 69],
-        [152, 66],
-        [164, 64],
-        [176, 63],
-        [188, 64],
-        [200, 66],
-        [212, 68],
-        [224, 70],
-        [236, 70],
-        [248, 71],
-        [340, 74],
+        [246, 84],
+        [262, 60],
+        [306, 45],
       ],
+      10 * z,
+      4 * z,
+      C.m2b,
+    ) +
+    woods(
+      [
+        [u, 68],
+        [150, 70],
+        [196, 72],
+        [240, 76],
+        [306, 75],
+      ],
+      21,
       7,
+      C.mist,
+    ) +
+    woods(
+      [
+        [u, 66],
+        [150, 79],
+        [190, 86],
+        [250, 87],
+        [306, 82],
+      ],
+      11 * z,
+      6 * z,
       C.m4,
-    ) +
-    cloud([
-      [60, 88],
-      [88, 81],
-      [122, 83],
-      [160, 80],
-      [214, 84],
-      [226, 92],
-      [140, 96],
-      [70, 96],
-    ]);
-  // rice, and a small river: in the wide picture it comes out from under the bridge, in the tile it runs beside the track
+    );
+  // the terraces: a light field, its dark bank, the next field
   v +=
-    fill("M56 95Q120 90 180 92T340 92V136H56Z", C.rice) +
-    fill(
-      "M56 106Q92 102 126 103L112 111Q84 110 56 114ZM204 104Q230 104 262 112V118Q232 110 202 111Z",
+    below(
+      [
+        [u, 98],
+        [140, 97],
+        [176, 92],
+        [212, 92],
+        [246, 85],
+        [276, 85],
+        [306, 79],
+      ],
+      C.rice,
+    ) +
+    below(
+      [
+        [u, 102],
+        [142, 102],
+        [180, 96],
+        [214, 96],
+        [250, 89],
+        [280, 89],
+        [306, 83],
+      ],
       C.rice2,
+    ) +
+    below(
+      [
+        [u, 104],
+        [144, 105],
+        [184, 99],
+        [216, 98],
+        [254, 91],
+        [282, 91],
+        [306, 85],
+      ],
+      C.rice3,
     );
-  v += !wide
-    ? fill("M100 103Q150 99 186 106 216 113 236 134H190Q166 115 100 114Z", C.water) +
-      fill(
-        "M140 107Q158 104 176 108 158 110 140 107ZM178 113Q190 113 204 120 190 119 178 113Z",
-        C.water2,
-      )
-    : fill("M164 92H194Q203 104 196 116L190 134H104Q112 118 140 112 172 106 164 92Z", C.water) +
-      fill(
-        "M150 113Q168 108 186 110 172 113 150 113ZM126 121Q150 116 178 119 152 123 126 121ZM170 103Q182 101 192 103 182 105 170 103Z",
-        C.water2,
-      );
-  const way = !wide
-      ? [
-          [322, 132],
-          [262, 68],
-          [255, 62],
-          [230, 44],
-          [224, 40.5],
-          [204, 33],
-          [199, 31.5],
-          [177, 27.5],
-          [172, 27],
-          [139, 24.5],
-        ]
-      : [
-          [322, 132],
-          [262, 68],
-          [255, 62],
-          [229, 43],
-          [223, 39.5],
-          [201, 32],
-          [196, 30.5],
-          [167, 26],
-          [159, 25.5],
-          [122, 23],
-        ],
-    at = (i, t7, h) => {
-      const [x, H2] = way[i],
-        [X, K] = way[i + 1],
-        q = H2 + (K - H2) * t7;
-      return [x + (X - x) * t7, 77.5 + q * (0.6 - h)];
-    },
-    quad = (i, a, b, lo, hi) =>
-      `M${[
-        [a, lo],
-        [b, lo],
-        [b, hi],
-        [a, hi],
-      ]
-        .map((c) => pt(at(i, ...c)))
-        .join("L")}Z`;
-  v += !wide
-    ? fill(
-        "M330 168L262 118 229 103.5 201 97 172 93.5 56 87V90.5L172 97.5 201 101.5 228 109 258 128V168Z",
-        C.rail,
-      )
-    : fill(
-        "M330 168L262 118 229 103 201 96.5V101L228 109 258 128V168ZM159 92.5L56 87V90.5L159 97Z",
-        C.rail,
-      );
-  // the bridge: piers and deck behind, two white bows with their posts in front
-  if (wide)
-    v +=
-      bow(150, 51, 34, 92, C.bridge2, [0.14, 0.31]) +
-      fill("M158 95H163V105H158ZM199 97H204V109H199Z", C.bridge2) +
-      fill("M152 92L210 95.5V99.7L152 96Z", C.bridge);
-  v += fill(
-    [1, 3, 5].map((i) => quad(i, 0, 1, 0.12, 0.84)).join("") +
-      `M${[at(6, 1, 0.12), at(8, 0, 0.12), at(8, 0, 0.8), at(6, 1, 0.8)].map(pt).join("L")}Z`,
-    C.dark,
-  );
-  [
-    [
-      [0.3, 0.5],
-      [0.58, 0.75],
-      [0.82, 0.94],
-    ],
-    [
-      [0.1, 0.44],
-      [0.56, 0.88],
-    ],
-    [
-      [0.12, 0.44],
-      [0.56, 0.88],
-    ],
-    [
-      [0.12, 0.44],
-      [0.56, 0.88],
-    ],
-  ].forEach((panes, n) => {
-    const i = n * 2;
-    v +=
-      fill(quad(i, 0, 1, 0.06, 1), C.car) +
-      fill(quad(i, 0, 1, 0.06, 0.2), C.car3) +
-      fill(quad(i, 0, 1, 0.9, 1), C.car2) +
-      fill(panes.map(([a, b]) => quad(i, a, b, 0.42, 0.78)).join(""), C.pane);
-  });
-  // the engine goes away from us: its side, its roof, a window at each end
-  const loco = (A) => `M${A.map((c) => pt(at(8, ...c))).join("L")}Z`;
   v +=
-    fill(quad(8, 0.1, 0.32, -0.02, 0.14) + quad(8, 0.66, 0.88, -0.02, 0.14), C.iron) +
-    fill(
-      loco([
-        [-0.1, 0.12],
-        [0, 0.08],
-        [0, 0.88],
-        [-0.1, 0.84],
-      ]),
-      C.eng2,
+    below(
+      [
+        [u, 111],
+        [152, 113],
+        [192, 107],
+        [224, 107],
+        [262, 99],
+        [290, 100],
+        [306, 96],
+      ],
+      C.rice2,
     ) +
-    fill(
-      loco([
-        [0, 0.08],
-        [0, 0.88],
-        [0.9, 0.88],
-        [1, 0.5],
-        [1, 0.08],
-      ]),
-      C.eng,
-    ) +
-    fill(
-      loco([
-        [-0.08, 0.86],
-        [-0.05, 1],
-        [0.84, 1],
-        [0.92, 0.86],
-      ]) + quad(8, 0.32, 0.6, 0.56, 0.76),
-      C.eng2,
-    ) +
-    fill(quad(8, 0, 1, 0.28, 0.4), C.eng3) +
-    fill(
-      quad(8, 0.08, 0.22, 0.52, 0.78) +
-        loco([
-          [0.7, 0.52],
-          [0.7, 0.78],
-          [0.87, 0.78],
-          [0.93, 0.52],
-        ]),
-      C.dark,
+    below(
+      [
+        [u, 114],
+        [156, 117],
+        [196, 111],
+        [228, 111],
+        [266, 102],
+        [294, 103],
+        [306, 99],
+      ],
+      C.rice,
     );
-  if (wide) v += bow(155, 52, 35, 95.5, C.bridge, [0.14, 0.28, 0.42, 0.56, 0.7, 0.84]);
-  // two banana plants at the near bank
-  v += wide ? banana(C, 129, 113, 0.46) + banana(C, 112, 117, 0.58) : banana(C, 146, 121, 0.62);
+  v +=
+    put(
+      wide ? 268 : 270,
+      wide ? 90 : 92,
+      fill("M-9 0V-8H9V0H7V-3H-7V0Z", C.hut) +
+        fill("M-3-8H3V-3.500H-3Z", C.glow) +
+        fill("M-13-7L-6-17H8L13-7Z", C.thatch) +
+        fill("M-13-7L-6-17H-1L-5-7Z", C.thatch2),
+      0,
+      wide ? 0.95 : 1.25,
+    ) +
+    cherry(C, wide ? 194 : 197, wide ? 104 : 106, wide ? 1.1 : 1.3) +
+    banana(C, wide ? 126 : 132, wide ? 124 : 128, wide ? 0.95 : 1.15, !wide);
   let t = `<g transform="${wide ? "translate(-13 0)" : "matrix(.54 0 0 .54 -31.5 13)"}">${v}</g>`;
   // ---- the wall with its window. The light falls through it to the left, over wall, table and seat
   const hole = wide
@@ -1746,10 +1550,10 @@ const mai = ({ format, theme }) => {
       steam(C, 103, 71.5, 0.42) +
       paper(C, 83, 92.5, 0.78, C.k1) +
       paper(C, 103, 91, 0.78, C.cup3);
-  const [hx, hy, hk] = wide ? [309, 34, 0.7] : [142.5, 22, 0.43];
+  const [hx, hy, hk] = wide ? [314, 30, 0.88] : [145, 19, 0.6];
   t +=
-    put(hx, hy, fill("M-4-12H4V0Q4 5-2 4L-2 1Q1 1 1-1H-4Z", C.hook), 0, hk) +
-    part("hat", hx, hy, `<g transform="rotate(-3) scale(${hk})">${hat(C)}</g>`);
+    part("bag", hx, hy, `<g transform="rotate(-2) scale(${hk})">${bag(C)}</g>`) +
+    put(hx, hy, fill("M-4-12H4V1Q4 5.500 0 5.500T-4 1Z", C.hook), 0, hk);
   return `<svg viewBox="0 0 ${W} ${H}">${t}</svg>`;
 };
 
