@@ -1,0 +1,11 @@
+/* Written by tools/street-art/export.ts. */
+:root,
+.light {
+  --street-day: initial;
+  --street-night: ;
+}
+
+.dark {
+  --street-day: ;
+  --street-night: initial;
+}

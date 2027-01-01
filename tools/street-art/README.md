@@ -1,0 +1,79 @@
+# Pictures of the street
+
+The places, the things of the people, the dishes, the days and the gecko. Every picture is drawn in JavaScript and written as SVG, so it stays sharp at every size, takes 1 to 6 KB on the line and changes with the theme. `apps/web/src/features/street-pictures/pictures/` holds the result: never edit a file there, because `export.ts` writes the folder again and a test compares the two.
+
+```bash
+bun tools/street-art/export.ts             # checks every drawing, then writes the folder of the app
+bun tools/street-art/sheet.ts stall ride   # writes sheet.html: these drawings, or all, in both themes at their real size
+```
+
+| File | What it is |
+|---|---|
+| `drawings/<group>.js` | The drawings of one group, such as `stall` or `days`. Each gives `names` and `draw({ name, format, theme, width })`, which returns one whole `<svg>`. |
+| `drawings/gecko.js` | The gecko: `draw({ place, size, mood, theme })`. |
+| `drawings.ts` | The formats with their sizes and largest files, and which group has which format. |
+| `check.ts` | The rules that a machine can check. |
+| `both-themes.ts` | Makes one file of the light and the dark drawing. |
+| `export.ts`, `sheet.ts` | The two commands above. |
+
+The app shows them with [`StreetPicture`](../../apps/web/src/features/street-pictures/street-picture.tsx) and [`Gecko`](../../apps/web/src/features/street-pictures/gecko.tsx). A name or a format that is not drawn does not compile.
+
+## Change or add a picture
+
+1. **Look at three or more real photos first,** and never trace one. Most mistakes come from drawing a Thai thing from memory.
+2. **Draw it in `drawings/<group>.js`,** in each format of its group, and add its name to `names`. The first test in `tests/` counts the drawings of each group.
+3. **Run `export.ts`.** It writes nothing while a rule is broken, and says which one.
+4. **Look at it on the sheet,** at its real size, in both themes, beside the others of its group. When it is new, look at it beside the gecko too.
+5. **Score it with the `expert-loop` skill:** average 9.0, no score under 8.5.
+
+## One file for both themes
+
+[ADR-0013](../../docs/adr/0013-motion-and-pictures-make-the-app-playful.md#a-picture-of-the-street-holds-both-themes-in-one-file) says why. A shape that both themes have stands once, with both colours in a variable, and a shape that only one theme has is hidden in the other. [`themes.css`](../../apps/web/src/features/street-pictures/pictures/themes.css) sets the two variables that choose, so a picture needs that stylesheet on its page.
+
+## Formats
+
+| Format | Size in px | Where |
+|---|---|---|
+| `tile` | 164 x 112 | Choosing a person, two in a row |
+| `wide` | 342 x 168 | The head of a page. Words may lie over the lower left, so nothing important stands there. |
+| `round-56`, `round-40` | 56 and 40, a circle | Beside a voice |
+| `food-104`, `food-72`, `food-44` | 104 x 88, 72 x 64, 44 x 40 | Choosing a dish |
+| `small-72`, `small-44` | 72 x 64, 44 x 40 | One day |
+
+`tile` and `wide` are one scene in two cuts: compose each, and never squeeze one into the other. A small size gets a simpler drawing with larger things where the large one is not clear enough. The gecko is `wall`, `wall-small`, `picture` (a circle of 56) or `alone`, in five moods.
+
+## The style
+
+The gecko sets it.
+
+- **Flat shapes without outlines.** Each thing has two or three tones of one colour: its light side, its body and its shaded side. No gradients and no texture.
+- **One light, and you see it:** a lamp with its cone, the sun through a shutter. Things throw one flat, soft shadow away from it. Mix colours by hand, and lay no see-through yellow over blue.
+- **One large warm thing on a cool, calm ground.** It takes about half of the picture, with at most two helpers.
+- **A place, not a sign.** Things run out of the frame. Near things are large, and far ones small and pale.
+- **One small discovery** that makes an adult smile the second time. Dry, never cute, and no faces on things.
+- **True in its details.** Somebody who lives in Bangkok should say "yes, exactly".
+- **Dark is the same place in the evening:** deep but coloured walls, a warm light, and the main thing in nearly the same colours as by day. Not a dimmed copy, and never grey or black.
+
+## The same thing looks the same everywhere
+
+| Who | Their thing, in every picture of them | Their colour |
+|---|---|---|
+| Ploy, a colleague | iced coffee in a tall clear cup with a coral straw | lilac |
+| The cook | the large green and white umbrella over the stall | rose |
+| The driver | a yellow helmet and a coral motorbike | warm yellow |
+| Golf, next door | a pair of red boxing gloves that lie or stand | leaf green |
+| Mint and Beam, colleagues | a blue mug, and a small cactus in a fish tin | lilac |
+| The landlady | a bunch of keys | sand |
+| The market seller | a scale with a round dial | orange |
+| A guest at the stall | a plastic stool | rose |
+| The Learner | purple slippers | turquoise |
+
+The colour is the mood of their place, not one flat pastel. Golf's gloves never hang: in Thai, too, hanging up the gloves means that somebody stops boxing.
+
+## Every picture keeps these rules
+
+- **Never a drawn person,** also no hand, shadow or back of one. Things tell who was there.
+- **No colour near a tone colour, no thick coloured stroke with round ends and no round red ball,** because these mean something in this app. `check.ts` measures the colours.
+- **No text, flags, Thai money, royal symbols, alcohol, brands, monks or temples.** No animal above words that name people, and no feet point at a head. A picture of food never promises that something is not in a dish.
+- **A part that may move later is a group of its own,** drawn around its joint: `<g data-part="umbrella">`.
+- **Only `g`, `path`, `rect`, `circle`, `ellipse` and a nested `svg`.** No `id`, `class`, gradient, mask or filter, so a drawing works at every place, also twice on one page.

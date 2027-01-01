@@ -19,3 +19,4 @@ playwright-report/
 # Python tools
 __pycache__/
 tools/topic-art/sheet.html
+tools/street-art/sheet.html
