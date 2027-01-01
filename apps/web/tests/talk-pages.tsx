@@ -24,8 +24,6 @@ import { VoiceDots, type TurnPhase } from "../src/features/daily-talk/voice-dots
 import { WordPair } from "../src/features/daily-talk/word-pair.tsx";
 import { talkLine, views } from "./talk-harness.tsx";
 
-/** The screens that the parts were drawn for, put together as a page does it. Each has the number of its drawing. */
-
 const landlady: Speaker = { picture: "profiles/landlady", name: "Your landlady" };
 const cook: Speaker = { picture: "profiles/cook", name: "The cook", role: "at the corner" };
 const like = talkLine("like-it-a-lot");
@@ -54,11 +52,13 @@ function Frame({ ground, picture, view, step, isSoundOff = false, children }: Fr
   );
 }
 
+/** `meaning` shows the English of the line, and `whole` the line itself. */
+export type LineHelp = "none" | "meaning" | "whole";
+
 export interface AnswerPageProps {
   voice: TalkVoice;
   phase?: TurnPhase;
-  /** How much help the Learner took, as in `4 / 02h` and `trouble / 01`. */
-  help?: 0 | 1 | 2;
+  help?: LineHelp;
   missed?: number | undefined;
   isHushed?: boolean;
   slowerTaps?: number;
@@ -67,11 +67,11 @@ export interface AnswerPageProps {
   onHeard?: (end: LineEnd) => void;
 }
 
-/** Evening 4, screens 02 to 04b: the landlady believes something wrong, and the Learner tells her. */
+/** The landlady believes something wrong, and the Learner tells her. */
 export function AnswerPage({
   voice,
   phase = "ready",
-  help = 0,
+  help = "none",
   missed,
   isHushed = phase === "speaking",
   slowerTaps = 0,
@@ -81,7 +81,7 @@ export function AnswerPage({
 }: AnswerPageProps) {
   const again = talkLine("say-that-again");
   const said = phase === "tooShort" ? again : talkLine("im-good#2");
-  const hasCard = missed === undefined && help < 2 && phase !== "quietly";
+  const hasCard = missed === undefined && help !== "whole" && phase !== "quietly";
   return (
     <Frame ground="stairs" picture={{ gecko: "asks" }} view={views.wall} step={1}>
       <TalkGround
@@ -101,7 +101,7 @@ export function AnswerPage({
           )
         }
       >
-        {help === 2 ? (
+        {help === "whole" ? (
           <NewLine
             line={like.spoken}
             meaning={like.meaning}
@@ -113,7 +113,7 @@ export function AnswerPage({
           />
         ) : (
           <>
-            {help === 0 && missed === undefined ? (
+            {help === "none" && missed === undefined ? (
               <GroundText over="She stands at your door." size="question">
                 What do you tell her?
               </GroundText>
@@ -134,7 +134,7 @@ export function AnswerPage({
               missed={missed}
               onHeard={onHeard}
             >
-              {help === 0 && missed === undefined && (
+              {help === "none" && missed === undefined && (
                 <QuietButton isAnswer onPress={ignore}>
                   Just nod
                 </QuietButton>
@@ -147,7 +147,7 @@ export function AnswerPage({
         form="turn"
         line={like.spoken}
         speaking="aloud"
-        help={help === 2 ? "slower" : "help"}
+        help={help === "whole" ? "slower" : "help"}
         wasTooShort={phase === "tooShort"}
         clock={voice.clock}
         onEvent={onEvent}
@@ -162,7 +162,6 @@ export interface SaidProps {
   onEvent?: (event: SaidPageEvent) => void;
 }
 
-/** Evening 4, screen 04. */
 export function LikePage({ voice, onEvent = ignore }: SaidProps) {
   return (
     <Frame ground="stairs" picture={{ gecko: "asks" }} view={views.wall} step={2}>
@@ -179,7 +178,6 @@ export interface NewLinePageProps {
   onFoot?: (event: TurnFootEvent) => void;
 }
 
-/** Evening 4, screen 10. */
 export function NewLinePage({
   voice,
   canChange = false,
@@ -218,12 +216,11 @@ export function NewLinePage({
 
 export interface PlatePageProps {
   voice: TalkVoice;
-  /** What the Learner did with the plate: nothing yet, nodded, or told her. */
   state: "asks" | "nodded" | "told";
   onHeard?: () => void;
 }
 
-/** Evening 2, screens 09, 09n and 10: the cook brings the plate that is nearly right. */
+/** The cook brings a plate that is nearly right. */
 export function PlatePage({ voice, state, onHeard = ignore }: PlatePageProps) {
   const [shrimp, chicken] = [talkLine("order-khao-pad-shrimp"), talkLine("order-khao-pad-chicken")];
   return (
@@ -297,7 +294,7 @@ export interface HelloPageProps {
   onEvent?: (event: TurnFootEvent) => void;
 }
 
-/** The first visit, screens 16 and 17: the first word to Ploy. */
+/** The first word to Ploy. */
 export function HelloPage({ voice, phase = "ready", onEvent = ignore }: HelloPageProps) {
   const { spoken, meaning } = talkLine("hello");
   return (

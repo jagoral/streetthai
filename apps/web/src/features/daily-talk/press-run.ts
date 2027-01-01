@@ -1,15 +1,15 @@
 import type { SpokenLine } from "@streetthai/content";
 
-/** What the round button tells. Every `began` is followed by exactly one of the others. */
+/** What the round button tells. Every `began` is followed by exactly one of the others, as long as the button is there. */
 export type SayEvent =
   /** The Learner pressed and speaks now: stop every sound. */
   | { readonly type: "began" }
   /** The turn is over after `ms`. Holding, and tapping twice, give the same. */
   | { readonly type: "said"; readonly ms: number }
   /** The turn was too short to hold the line, for the first time. The button is ready again. */
-  | { readonly type: "tooShort" }
+  | { readonly type: "tooShort"; readonly ms: number }
   /** It was too short once more, so the talk goes on and the line counts as not said. */
-  | { readonly type: "unsaid" }
+  | { readonly type: "unsaid"; readonly ms: number }
   /** Nobody ended the turn, or the phone did. The button is ready again, and nothing counts. */
   | { readonly type: "readyAgain" };
 
@@ -54,7 +54,6 @@ export function speechOf({ syllables, clip }: SpokenLine): Speech {
   };
 }
 
-/** What one press, release or moment makes of a turn. */
 export function pressRun(run: PressRun, moment: PressMoment): PressStep {
   const { action, now, speech } = moment;
   if (run.type === "ready") {
@@ -75,7 +74,7 @@ export function pressRun(run: PressRun, moment: PressMoment): PressStep {
     }
     case "down":
     case "press":
-      if (spoken < tremble) {
+      if (spoken < trembleTime) {
         return { run: { ...run, pressedAt: action === "down" ? now : undefined } };
       }
       return { run: readyRun, event: endOf(spoken, moment) };
@@ -84,7 +83,7 @@ export function pressRun(run: PressRun, moment: PressMoment): PressStep {
 
 function endOf(ms: number, { speech, wasTooShort }: PressMoment): SayEvent {
   if (ms >= leastOf(speech)) return { type: "said", ms };
-  return { type: wasTooShort ? "unsaid" : "tooShort" };
+  return { type: wasTooShort ? "unsaid" : "tooShort", ms };
 }
 
 function leastOf({ ms, isOneSyllable }: Speech): number {
@@ -92,7 +91,6 @@ function leastOf({ ms, isOneSyllable }: Speech): number {
 }
 
 const leastSyllable = 150;
-/** Two taps within this time are one, because a hand can tremble. */
-const tremble = 500;
+const trembleTime = 500;
 const longestTurn = 20_000;
 const typicalSyllable = 350;

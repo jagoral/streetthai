@@ -234,7 +234,6 @@ test("the wave fills while the voice speaks, and is never empty or full for good
   await expect.poll(filled, { interval: 4 }).toBe("");
 });
 
-/** The page hears of it a moment after the eye. */
 async function expectEnds(ends: readonly LineEnd[], all: readonly LineEnd[]): Promise<void> {
   await expect.poll(() => ends, { interval: 4 }).toEqual(all);
 }

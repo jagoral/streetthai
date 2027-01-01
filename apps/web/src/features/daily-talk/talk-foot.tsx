@@ -6,7 +6,7 @@ import { HoldToSay, roundClassName, type SayEvent } from "./hold-to-say.tsx";
 import type { TalkClock } from "./talk-clock.ts";
 import { TalkIcon, type TalkIconName } from "./talk-icon.tsx";
 
-/** What the hand of the Learner does on a screen. Two screens of the same form have every button in the same place. */
+/** What the hand of the Learner does on a screen. Two turns have every button in the same place. */
 export type TalkFootProps = TurnFoot | StepFoot | ChoiceFoot;
 
 /** The Learner's turn: the round button, help on its left, and the way out of speaking on its right. */
@@ -18,9 +18,12 @@ export interface TurnFoot {
    * for somebody who never wants to be asked.
    */
   speaking: "aloud" | "quietly" | "never";
-  /** "Slower" stands there as soon as the whole line does, and nothing where there is no help to give. */
+  /** Give `slower` from the moment the whole line stands there, and nothing where there is no help. */
   help?: "help" | "slower" | undefined;
+  /** Whether this turn was too short once already, as in `HoldToSay`. */
   wasTooShort: boolean;
+  /** The turn is over and its line sounds. The buttons keep their look and their places, and none of them answers. */
+  isOver?: boolean;
   /** Says "hold or tap" under "Speak". */
   hasHint?: boolean;
   clock?: TalkClock;
@@ -71,7 +74,16 @@ export function TalkFoot(props: TalkFootProps) {
   }
 }
 
-function Turn({ line, speaking, help, wasTooShort, hasHint = false, clock, onEvent }: TurnFoot) {
+function Turn({
+  line,
+  speaking,
+  help,
+  wasTooShort,
+  isOver = false,
+  hasHint = false,
+  clock,
+  onEvent,
+}: TurnFoot) {
   const [isSpeaking, setIsSpeaking] = useState(false);
 
   function hear(event: SayEvent) {
@@ -83,6 +95,7 @@ function Turn({ line, speaking, help, wasTooShort, hasHint = false, clock, onEve
     <div
       data-slot="talk-foot"
       data-form="turn"
+      inert={isOver}
       onContextMenu={(event) => event.preventDefault()}
       className="grid min-h-45 shrink-0 touch-control grid-cols-[1fr_112px_1fr] items-start justify-items-center px-3 pt-1.5 pb-[max(26px,env(safe-area-inset-bottom,0px))]"
     >
@@ -132,7 +145,6 @@ interface SideSlotProps {
   children: ReactNode;
 }
 
-/** It keeps its place while the Learner speaks, so the round button never moves. */
 function SideSlot({ isAway, children }: SideSlotProps) {
   return <div className={cn("w-full", isAway && "invisible")}>{children}</div>;
 }

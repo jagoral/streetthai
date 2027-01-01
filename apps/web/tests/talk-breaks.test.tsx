@@ -11,6 +11,7 @@ import { TalkGround, TalkScreen } from "../src/features/daily-talk/talk-screen.t
 import type { TalkVoice } from "../src/features/daily-talk/talk-voice.ts";
 import {
   boxOf,
+  edgeContrast,
   expectNoHorizontalOverflow,
   expectReadable,
   expectTargets,
@@ -30,7 +31,6 @@ const longName: Speaker = {
 };
 const longLines = [talkLine("came-for-the-food#2"), talkLine("aircon-technician#2")];
 
-/** The longest name and the longest lines of the library, with everything a screen can have. */
 function LongPage({ voice, line: { spoken, meaning } }: LongPageProps) {
   return (
     <TalkScreen ground="ride">
@@ -79,14 +79,14 @@ interface LongPageProps {
 }
 
 const screens: Readonly<Record<string, (voice: TalkVoice) => ReactNode>> = {
-  "4 / 02": (voice) => <AnswerPage voice={voice} />,
-  "4 / 03b": (voice) => <AnswerPage voice={voice} phase="tooShort" />,
-  "4 / 04": (voice) => <LikePage voice={voice} />,
-  "4 / 04b": (voice) => <AnswerPage voice={voice} missed={1} />,
-  "4 / 10": (voice) => <NewLinePage voice={voice} canChange />,
-  "2 / 09": (voice) => <PlatePage voice={voice} state="asks" />,
-  "2 / 09n": (voice) => <PlatePage voice={voice} state="nodded" />,
-  "first / 16": (voice) => <HelloPage voice={voice} />,
+  "a wrong belief": (voice) => <AnswerPage voice={voice} />,
+  "a turn that was too short": (voice) => <AnswerPage voice={voice} phase="tooShort" />,
+  "the page with tones": (voice) => <LikePage voice={voice} />,
+  "a word that was missed": (voice) => <AnswerPage voice={voice} missed={1} />,
+  "a new line": (voice) => <NewLinePage voice={voice} canChange />,
+  "a plate that is nearly right": (voice) => <PlatePage voice={voice} state="asks" />,
+  "two words that differ": (voice) => <PlatePage voice={voice} state="nodded" />,
+  "the first word": (voice) => <HelloPage voice={voice} />,
   ...Object.fromEntries(
     longLines.map((line) => [
       `a long name with: ${line.meaning}`,
@@ -132,42 +132,48 @@ test.each(
   expect(boxOf(middle).height).toBeGreaterThan(height * 0.3);
 });
 
-test.each(["light", "dark"])("every word of a talk is readable in the %s theme", async (theme) => {
-  await page.viewport(390, 844);
-  document.documentElement.classList.toggle("dark", theme === "dark");
-  const world = talkWorld();
-  const show = mountTalk(world, () => null);
-  for (const ground of ["desk", "stairs", "stall", "ride", "door"] as const) {
-    show((voice) => (
-      <TalkScreen ground={ground}>
-        <TalkGround
-          card={
-            <SpeakerCard
-              speaker={longName}
-              line={talkLine("im-good#2").spoken}
-              meaning="Have you eaten yet?"
-              voice={{ ...voice, isWritten: true }}
-              isInEnglish={false}
-              isFirstOfVisit={false}
+test.each(["light", "dark"])(
+  "every word of a talk is readable in the %s theme, and every answer has an edge",
+  async (theme) => {
+    await page.viewport(390, 844);
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    const world = talkWorld();
+    const show = mountTalk(world, () => null);
+    for (const ground of ["desk", "stairs", "stall", "ride", "door"] as const) {
+      show((voice) => (
+        <TalkScreen ground={ground}>
+          <TalkGround
+            card={
+              <SpeakerCard
+                speaker={longName}
+                line={talkLine("im-good#2").spoken}
+                meaning="Have you eaten yet?"
+                voice={{ ...voice, isWritten: true }}
+                isInEnglish={false}
+                isFirstOfVisit={false}
+                isHushed
+                pointsTo={0}
+              />
+            }
+          >
+            <NewLine
+              line={talkLine("brought-you-something").spoken}
+              meaning="I've brought you something."
+              over="Tell her:"
+              voice={voice}
+              comes="stands"
               isHushed
-              pointsTo={0}
+              canChange
             />
-          }
-        >
-          <NewLine
-            line={talkLine("brought-you-something").spoken}
-            meaning="I've brought you something."
-            over="Tell her:"
-            voice={voice}
-            comes="stands"
-            isHushed
-          />
-        </TalkGround>
-      </TalkScreen>
-    ));
-    expectReadable(slot("talk-middle"), '[data-slot="tone-syllable-text"]');
-  }
-});
+          </TalkGround>
+        </TalkScreen>
+      ));
+      const answer = page.getByRole("button", { name: "Change" }).element();
+      expect(edgeContrast(answer), ground).toBeGreaterThanOrEqual(3);
+      expectReadable(slot("talk-middle"), '[data-slot="tone-syllable-text"]');
+    }
+  },
+);
 
 function laidOut(): boolean {
   return [...document.querySelectorAll('[data-slot="talk-words"]')].every(

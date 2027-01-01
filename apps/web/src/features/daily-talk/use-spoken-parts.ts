@@ -2,7 +2,6 @@ import type { SpokenLine } from "@streetthai/content";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { TalkVoice } from "./talk-voice.ts";
 
-/** Some syllables of a line, such as one word. */
 export interface SpokenPart {
   readonly line: SpokenLine;
   /** Its first syllable, and the one after its last. */
@@ -11,11 +10,10 @@ export interface SpokenPart {
 }
 
 export interface SpokenParts {
-  /** The part that sounds now. */
   readonly sounding: SpokenPart | undefined;
   /** Plays the parts one after another, each whole, and calls `onOver` after the last one. */
   readonly say: (parts: readonly SpokenPart[], onOver?: () => void) => void;
-  /** Ends them without `onOver`. It touches no other sound. */
+  /** Ends them without `onOver`. */
   readonly stop: () => void;
 }
 
@@ -51,7 +49,7 @@ export function useSpokenParts({ audio, clock, isOff }: TalkVoice): SpokenParts 
         audio.playPart(url, { from, to });
         setSounding(parts[next]);
         const isLast = next === parts.length - 1;
-        const end = clock.now() + (to - from) * 1000 + (isLast ? 0 : pause);
+        const end = clock.now() + (to - from) * 1000 + (isLast ? 0 : pauseBetweenParts);
         const wait = () => {
           cancelFrame.current = clock.nextFrame(() => {
             if (clock.now() < end) wait();
@@ -70,8 +68,7 @@ export function useSpokenParts({ audio, clock, isOff }: TalkVoice): SpokenParts 
   return { sounding, say, stop };
 }
 
-/** Between two words of two people, in ms. */
-const pause = 350;
+const pauseBetweenParts = 350;
 
 interface ClipMoments {
   readonly url: string;

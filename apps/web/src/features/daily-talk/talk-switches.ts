@@ -6,12 +6,12 @@ import {
 
 /**
  * What the sheet "Sound" keeps on this device. "I can talk here" is not among them, because it lasts only until the
- * visit ends. No screen asks for them yet: the first one that does adds them to the composition root (`router.tsx`).
+ * visit ends.
  */
 export interface TalkSwitches {
   /** On: nobody is heard, and everything that is said stands in writing. */
   readonly soundOff: DeviceSwitch;
-  /** On: every voice speaks slower. */
+  /** On: every line is said slower. A word that is tapped keeps its speed. */
   readonly slowVoices: DeviceSwitch;
   /** On: what people say stands in writing too. */
   readonly writeVoices: DeviceSwitch;

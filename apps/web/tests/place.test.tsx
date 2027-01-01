@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { Place, type PlaceProps } from "../src/features/daily-talk/place.tsx";
 import { TalkBar, type TalkBarEvent } from "../src/features/daily-talk/talk-bar.tsx";
 import {
@@ -189,6 +189,30 @@ test("who can't or never wants to speak gets Done instead, and the way back only
     { type: "canTalk", canTalk: true },
     { type: "done" },
   ]);
+});
+
+test("when a turn is over its buttons stay where they are, and none of them answers", async () => {
+  await page.viewport(390, 844);
+  const events: TurnFootEvent[] = [];
+  const onEvent = (event: TurnFootEvent) => events.push(event);
+  const foot = (isOver: boolean) => (
+    <TalkFoot {...turn} help="help" isOver={isOver} onEvent={onEvent} />
+  );
+  const show = mountTalk(talkWorld(), () => foot(false));
+  const buttons = () => [...document.querySelectorAll("button")];
+  const before = buttons().map(boxOf);
+
+  show(() => foot(true));
+  expect(buttons().map(boxOf)).toEqual(before);
+  await userEvent.tab();
+  expect(buttons()).not.toContain(document.activeElement);
+  for (const { left, top } of before) {
+    expect(document.elementFromPoint(left + 20, top + 50)?.closest("button") ?? null).toBeNull();
+  }
+
+  show(() => foot(false));
+  await page.getByRole("button", { name: "Help" }).click();
+  expect(events).toEqual([{ type: "help" }]);
 });
 
 test("one wide button goes on, and two answers stand side by side and are equal", async () => {

@@ -28,9 +28,9 @@ export interface SpeakerCardProps {
   isFirstOfVisit: boolean;
   /** True while the Learner speaks. The voice then stops at once. */
   isHushed: boolean;
-  /** Where their thing stands in the picture, from 0 at the left to 1. The card points there. */
+  /** The card points up to their thing in the picture: 0 is the left edge of the screen, and 1 the right one. */
   pointsTo: number;
-  /** Says it at once when the card opens, which it does without this. */
+  /** Opens the card without a sound, as when somebody comes back to it. Play says the line. */
   isSilentAtFirst?: boolean;
   /** "Slower, please." in the Learner's voice. Without it the line is only said slower. */
   slowerPlease?: WordLine | undefined;

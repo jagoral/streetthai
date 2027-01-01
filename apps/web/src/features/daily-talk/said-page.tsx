@@ -12,7 +12,7 @@ import { useSpokenParts } from "./use-spoken-parts.ts";
 export type SaidPageEvent =
   /** The voice has said the line, or could not. The page waits all the same. */
   | ({ readonly type: "heard" } & LineEnd)
-  /** The Learner tapped a word that they missed, and has heard it. `word` is its place in the line. */
+  /** The Learner tapped a word that they missed, and has heard it. Show their turn once more. `word` counts from 0. */
   | { readonly type: "missed"; readonly word: number }
   /** Show the next screen, and what still sounds here ends with this one. */
   | { readonly type: "go" };
@@ -86,7 +86,6 @@ function OpenPage({ line, meaning, voice, rows, onEvent }: SaidPageProps) {
   );
 }
 
-/** Says that a clip did not play, and that the words say the same. */
 export function NoSound() {
   return (
     <p role="status" className="text-ui-note text-muted-foreground">
@@ -95,5 +94,4 @@ export function NoSound() {
   );
 }
 
-/** Where the row of dots starts from, in px: about the middle of the tone lines. */
 const strokesMiddle = 90;

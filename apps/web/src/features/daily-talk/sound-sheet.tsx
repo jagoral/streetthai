@@ -34,7 +34,7 @@ export function SoundSheet({
         <div className="px-6 pt-1">
           <BottomSheetTitle className="text-ui-lg">Sound and speaking</BottomSheetTitle>
           <div className="divide-y divide-border pt-2 pb-4">
-            <KeptSwitch kept={switches.soundOff} isTurned>
+            <KeptSwitch kept={switches.soundOff} isOppositeOfKept>
               Sound
             </KeptSwitch>
             <KeptSwitch kept={switches.slowVoices}>Slower voices</KeptSwitch>
@@ -63,15 +63,14 @@ export function SoundSheet({
 
 interface KeptSwitchProps {
   kept: DeviceSwitch;
-  /** The row says the opposite of what is kept. */
-  isTurned?: boolean;
+  isOppositeOfKept?: boolean;
   children: string;
 }
 
-function KeptSwitch({ kept, isTurned = false, children }: KeptSwitchProps) {
-  const isOn = useDeviceSwitch(kept) !== isTurned;
+function KeptSwitch({ kept, isOppositeOfKept = false, children }: KeptSwitchProps) {
+  const isOn = useDeviceSwitch(kept) !== isOppositeOfKept;
   return (
-    <SwitchRow isOn={isOn} onChange={(next) => kept.set(next !== isTurned)}>
+    <SwitchRow isOn={isOn} onChange={(next) => kept.set(next !== isOppositeOfKept)}>
       {children}
     </SwitchRow>
   );

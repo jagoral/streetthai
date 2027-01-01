@@ -8,7 +8,6 @@ import {
 } from "../street-pictures/street-picture.tsx";
 import { TalkStyles } from "./talk-styles.tsx";
 
-/** A scene of the street, or the gecko on the wall. */
 export type PlacePicture =
   | { readonly street: StreetSceneName; readonly gecko?: never }
   | { readonly gecko: GeckoMood; readonly street?: never };
@@ -19,7 +18,7 @@ export type StreetSceneName = {
 
 /** What the camera shows of a picture. */
 export interface PlaceView {
-  /** 1 shows the whole width of the picture, and 2 half of it. */
+  /** 1 shows the whole width of the picture, and 2 half of it. A frame that is too high for that shows less. */
   readonly zoom: number;
   /** The point of the picture to look at, from 0 at the left and the top to 1. The edges of the picture stay outside. */
   readonly x: number;
@@ -48,7 +47,7 @@ export interface PlaceProps {
 export function Place({ picture, view, tells, isMovable = false, children }: PlaceProps) {
   const [here, setHere] = useState<Shot>({ id: 0, picture, view });
   const [left, setLeft] = useState<Shot>();
-  const isAnother = nameOf(here.picture) !== nameOf(picture);
+  const isAnother = sceneOf(here.picture) !== sceneOf(picture);
   if (isAnother) {
     setHere({ id: here.id + 1, picture, view });
     setLeft(prefersReducedMotion() ? undefined : here);
@@ -138,8 +137,7 @@ function cameraStyle({ gecko }: PlacePicture, { zoom, x, y }: PlaceView): Camera
   };
 }
 
-/** The gecko stays the same picture in every mood. */
-function nameOf({ street }: PlacePicture): string {
+function sceneOf({ street }: PlacePicture): string {
   return street ?? "gecko";
 }
 

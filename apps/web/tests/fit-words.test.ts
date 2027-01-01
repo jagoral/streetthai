@@ -4,6 +4,7 @@ import { fitWords } from "../src/features/daily-talk/fit-words.ts";
 const line = {
   words: [2, 2, 2, 2, 1],
   meanings: [0, 0, 0, 0, 0],
+  wordGap: 0.36,
   largest: 46,
   largestInRows: 34,
   least: 24,

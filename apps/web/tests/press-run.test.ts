@@ -11,7 +11,6 @@ import {
 
 const syllable = { soundSpelling: "a", tone: "mid", joinsNext: false } as const;
 
-/** A line of three syllables whose recording takes 1.70 s, as "I like it a lot." in the woman's voice. */
 const long = lineOf(3, 1.7);
 const oneSyllable = lineOf(1, 0.9);
 
@@ -23,7 +22,7 @@ const tap = (at: number): readonly Step[] => [
 test("a second tap before half of the recording is too short, and from half of it on the line is said", () => {
   expect(eventsOf(long, [...tap(0), ["down", 840]])).toEqual([
     { type: "began" },
-    { type: "tooShort" },
+    { type: "tooShort", ms: 840 },
   ]);
   expect(eventsOf(long, [...tap(0), ["down", 860]])).toEqual([
     { type: "began" },
@@ -35,7 +34,7 @@ test("the second time too short in a turn is not said, so that nobody is asked t
   const again = { wasTooShort: true };
   expect(eventsOf(long, [...tap(0), ["down", 600]], again)).toEqual([
     { type: "began" },
-    { type: "unsaid" },
+    { type: "unsaid", ms: 600 },
   ]);
 });
 

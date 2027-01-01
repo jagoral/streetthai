@@ -30,9 +30,10 @@ function openPair(world: TalkWorld = talkWorld()) {
   return { world, heard };
 }
 
-/** The moments of the third syllable, in which the two orders differ. */
+const dishSyllable = 2;
+
 function dishOf({ clip }: typeof shrimp) {
-  const [from, to] = [clip?.timing?.starts[2], clip?.timing?.ends[2]];
+  const [from, to] = [clip?.timing?.starts[dishSyllable], clip?.timing?.ends[dishSyllable]];
   if (from === undefined || to === undefined) throw new Error("the clip has no timing");
   return { from, to };
 }
@@ -42,15 +43,14 @@ function lengthOf(line: typeof shrimp): number {
   return (to - from) * 1000;
 }
 
-/** Between two words of two people, in ms. */
-const pause = 350;
+const pauseBetweenParts = 350;
 
 test("the two words that differ sound once, one after the other", async () => {
   const { world, heard } = openPair();
   await expect.element(theirs).toHaveAttribute("data-sounds");
   expect(world.audio.parts).toEqual([dishOf(shrimp)]);
 
-  pass(world, lengthOf(shrimp) + pause - 20);
+  pass(world, lengthOf(shrimp) + pauseBetweenParts - 20);
   expect(world.audio.parts).toHaveLength(1);
   pass(world, 40);
   await expect.element(own).toHaveAttribute("data-sounds");

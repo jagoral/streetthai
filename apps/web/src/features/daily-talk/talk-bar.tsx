@@ -5,7 +5,6 @@ import { TalkIcon } from "./talk-icon.tsx";
 export interface TalkBarProps {
   /** How far the talk is. Leave it out where a talk has no steps to count, as in the first visit. */
   progress?: TalkProgress | undefined;
-  /** Says "Sound off" instead of "Sound". */
   isSoundOff: boolean;
   onEvent: (event: TalkBarEvent) => void;
 }

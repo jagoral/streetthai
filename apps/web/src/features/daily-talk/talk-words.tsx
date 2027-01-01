@@ -7,13 +7,12 @@ import {
   RidingBall,
   ToneSyllable,
   toneLineStyle,
-  type ToneGaps,
 } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { BallRide } from "../../ride/use-ball-ride.ts";
 import { meaningOf } from "../phrases/word-meanings.ts";
 import { BendingDots } from "./bending-dots.tsx";
-import { fitWords, talkWordGap, type WordRow } from "./fit-words.ts";
+import { fitWords, type WordRow } from "./fit-words.ts";
 
 export interface TalkWordsProps {
   line: WordLine;
@@ -59,7 +58,7 @@ export function TalkWords({
     () => (hasMeanings && line.wordMeanings !== undefined ? words.map(meaningOf) : []),
     [hasMeanings, line, words],
   );
-  const [{ width, largestInRows }, setPage] = useState(typicalPage);
+  const [{ width, largestInRows }, setPage] = useState(pageUntilMeasured);
   const [meaningWidths, setMeaningWidths] = useState<readonly number[]>([]);
 
   useLayoutEffect(() => {
@@ -69,7 +68,7 @@ export function TalkWords({
       const inRows = getComputedStyle(element).getPropertyValue("--talk-largest-in-rows");
       setPage({
         width: element.clientWidth,
-        largestInRows: Number.parseFloat(inRows) || typicalPage.largestInRows,
+        largestInRows: Number.parseFloat(inRows) || pageUntilMeasured.largestInRows,
       });
     };
     measure();
@@ -83,6 +82,7 @@ export function TalkWords({
       fitWords({
         words: words.map(({ syllables }) => lineWidth(syllables)),
         meanings: meaningWidths,
+        wordGap: phraseGaps.word,
         width,
         largest,
         largestInRows,
@@ -101,7 +101,7 @@ export function TalkWords({
       data-ride={ride?.phase}
       data-alone={sounding === undefined ? undefined : ""}
       className="relative isolate font-sound font-semibold"
-      style={toneLineStyle(size, gaps)}
+      style={toneLineStyle(size, phraseGaps)}
     >
       <TextRuler texts={meanings} className={meaningType} onWidths={setMeaningWidths} />
       {onWord === undefined && (
@@ -208,7 +208,7 @@ function WordStrokes({ word, arrived, isComing, ride, size }: WordStrokesProps) 
             syllable={syllable}
             joinsPrevious={place > 0}
             size={size}
-            gaps={gaps}
+            gaps={phraseGaps}
             ride={ride}
             isFirst={false}
           />
@@ -230,7 +230,5 @@ export function nameOf({ syllables }: LineWord, meaning: string | undefined): st
   return [sounds, meaning, tones].filter((part) => part !== undefined).join(", ");
 }
 
-export const gaps: ToneGaps = { word: talkWordGap, join: phraseGaps.join };
 const meaningType = "font-interface text-ui-note";
-/** What a phone leaves a line, until the page has measured it, in px. */
-const typicalPage = { width: 342, largestInRows: 34 };
+const pageUntilMeasured = { width: 342, largestInRows: 34 };

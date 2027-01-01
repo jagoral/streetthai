@@ -11,6 +11,7 @@ export interface TalkScreenProps {
   children: ReactNode;
 }
 
+/** `stairs` is in front of the Learner's own door, and `door` is the door of somebody else. */
 export type TalkPlaceName = "desk" | "stairs" | "stall" | "ride" | "door";
 
 /**
@@ -33,7 +34,9 @@ export function TalkScreen({ ground, children }: TalkScreenProps) {
 export interface TalkGroundProps {
   /** What the Learner hears: a `SpeakerCard`. It lies over the lower edge of the picture. */
   card?: ReactNode;
-  /** The name of the screen that the words belong to. With another one they fade in, and the card stays as it is. */
+  /**
+   * The name of what stands here, another one also after "Help". The words then fade in, and the card stays as it is.
+   */
   screen?: string;
   /** What the Learner says or decides. */
   children: ReactNode;
@@ -75,7 +78,7 @@ export interface GroundTextProps {
 
 /** The large words of a screen, which are its title. */
 export function GroundText({ over, size, beside, children }: GroundTextProps) {
-  const isLong = children.length > longLine;
+  const isLong = children.length > mostLettersInLargeLine;
   return (
     <div>
       {over !== undefined && (
@@ -115,5 +118,4 @@ export function ThaiWord({ word }: ThaiWordProps) {
   );
 }
 
-/** With more letters than this a line stands smaller, so that it takes one row on most phones. */
-const longLine = 24;
+const mostLettersInLargeLine = 24;

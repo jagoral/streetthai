@@ -3,7 +3,7 @@ import type { PhraseSize } from "@streetthai/ui";
 import { useLayoutEffect, useState, type CSSProperties } from "react";
 import { viewOf } from "../../ride/ride-view.ts";
 import type { BallRide } from "../../ride/use-ball-ride.ts";
-import { dotCount } from "./dots-filled.ts";
+import { dotCount, dotRow } from "./dots-filled.ts";
 
 export interface BendingDotsProps {
   line: WordLine;
@@ -50,7 +50,7 @@ export function BendingDots({ line, ride, size, from, layout }: BendingDotsProps
     );
   }, [ball, layout, line, phrase]);
 
-  const dot = Math.min(largestDot, size.stroke - 1);
+  const dot = Math.min(dotRow.dot, size.stroke - 1);
   return places.map(({ x, y }, index) => (
     <span
       key={index}
@@ -62,10 +62,6 @@ export function BendingDots({ line, ride, size, from, layout }: BendingDotsProps
   ));
 }
 
-/** The dots of the row in which they count, and their distance from middle to middle, in px. */
-export const largestDot = 10;
-export const dotStep = 19;
-
 interface DotPlace {
   readonly x: number;
   readonly y: number;
@@ -74,7 +70,7 @@ interface DotPlace {
 type DotStyle = CSSProperties & Readonly<Record<"--bend-from", string>>;
 
 function dotStyle({ x, y }: DotPlace, index: number, from: number, dot: number): DotStyle {
-  const start = { x: index * dotStep + (largestDot - dot) / 2, y: from - dot / 2 };
+  const start = { x: index * dotRow.step + (dotRow.dot - dot) / 2, y: from - dot / 2 };
   return {
     width: dot,
     height: dot,

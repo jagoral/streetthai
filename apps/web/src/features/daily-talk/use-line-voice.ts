@@ -6,7 +6,6 @@ import { slowerRate } from "../../components/slower-toggle.tsx";
 import { useBallRide, type BallRide } from "../../ride/use-ball-ride.ts";
 import type { TalkVoice } from "./talk-voice.ts";
 
-/** One time that a line is said. */
 export interface Saying {
   readonly line: WordLine;
   readonly speed: "usual" | "slow";
@@ -23,9 +22,8 @@ export interface LineVoiceOptions {
   onOver: (end: LineEnd) => void;
 }
 
-/** How the voice ended. */
 export interface LineEnd {
-  /** Nothing sounded, because the clip did not load or never began. The words stand there instead. */
+  /** The clip did not load or never began. It is false when the sound is off, and when somebody stopped the voice. */
   readonly hasFailed: boolean;
 }
 
@@ -33,9 +31,8 @@ export interface LineVoice {
   readonly isPlaying: boolean;
   /** How many syllables have sounded while the line comes for the first time, and afterwards all of them. */
   readonly arrived: number;
-  /** Whether the last clip did not load. It holds until one sounds again. */
+  /** Whether the last clip stayed silent. It holds until one comes to its end. */
   readonly hasFailed: boolean;
-  /** The ball on the strokes of the line. */
   readonly ride: BallRide;
   readonly clipTime: () => ClipReading | undefined;
   /** Says something now, instead of what sounds. */
@@ -54,7 +51,7 @@ export function useLineVoice({
   isHushed,
   onOver,
 }: LineVoiceOptions): LineVoice {
-  const [asked, setAsked] = useState<Asked>({ id: 0, left: isOff ? [] : first });
+  const [asked, setAsked] = useState<Asked>({ turn: 0, left: isOff ? [] : first });
   const [isComing, setIsComing] = useState(asked.left.length > 0);
   const [hasFailed, setHasFailed] = useState(false);
   const over = useRef<() => void>(undefined);
@@ -63,14 +60,14 @@ export function useLineVoice({
   const isBusy = now !== undefined;
 
   const end = useCallback(() => {
-    setAsked(({ id }) => ({ id: id + 1, left: [] }));
+    setAsked(({ turn }) => ({ turn: turn + 1, left: [] }));
     setIsComing(false);
   }, []);
 
   const goOn = () => {
     setHasFailed(false);
     setIsComing(false);
-    setAsked(({ id, left }) => ({ id: id + 1, left: left.slice(1) }));
+    setAsked(({ turn, left }) => ({ turn: turn + 1, left: left.slice(1) }));
   };
 
   const fail = useCallback(() => {
@@ -82,7 +79,7 @@ export function useLineVoice({
     audio,
     url: isOff ? undefined : said.clip?.url,
     autoPlay: isBusy && !isHushed,
-    turn: asked.id,
+    turn: asked.turn,
     playbackRate: isSlower || now?.speed === "slow" ? slowerRate : 1,
     onEnd: goOn,
     onBroken: (reason) => (reason === "failed" ? fail() : end()),
@@ -103,7 +100,7 @@ export function useLineVoice({
     const look = () => {
       const time = clipTime();
       if (time !== undefined) setSyllable(syllableAt(said, time)?.index);
-      else if (clock.now() - since > longestWait) {
+      else if (clock.now() - since > longestSilence) {
         fail();
         return;
       }
@@ -114,7 +111,7 @@ export function useLineVoice({
       cancel?.();
       setSyllable(undefined);
     };
-  }, [clipTime, clock, fail, isPlaying, said, asked.id]);
+  }, [clipTime, clock, fail, isPlaying, said, asked.turn]);
 
   useEffect(() => {
     over.current = () => onOver({ hasFailed });
@@ -131,7 +128,7 @@ export function useLineVoice({
   const say = useCallback(
     (sayings: readonly Saying[]) => {
       setIsComing(false);
-      if (!isOff && !isHushed) setAsked(({ id }) => ({ id: id + 1, left: sayings }));
+      if (!isOff && !isHushed) setAsked(({ turn }) => ({ turn: turn + 1, left: sayings }));
     },
     [isHushed, isOff],
   );
@@ -147,11 +144,8 @@ export function useLineVoice({
 }
 
 interface Asked {
-  /** Another number starts the clip again, also when it is the same one. */
-  readonly id: number;
-  /** What is still to say. The first one sounds now. */
+  readonly turn: number;
   readonly left: readonly Saying[];
 }
 
-/** After this time without a sound the words stand there instead, in ms. */
-const longestWait = 3000;
+const longestSilence = 3000;

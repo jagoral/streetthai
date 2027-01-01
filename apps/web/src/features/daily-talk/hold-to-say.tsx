@@ -131,7 +131,7 @@ export function HoldToSay({
         )}
       </span>
       <span id={how} hidden>
-        Tap, say it, and tap again.
+        Double tap, say it, and double tap again.
       </span>
     </button>
   );

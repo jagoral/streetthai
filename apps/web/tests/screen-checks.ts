@@ -242,6 +242,14 @@ export function expectReadable(container: Element, largeText = ":not(*)"): void 
   }
 }
 
+/** How much the line around a control stands out from the page beside it. */
+export function edgeContrast(control: Element): number {
+  const colour = /^(?:rgb|color|oklab|oklch)a?\([^)]*\)/.exec(
+    getComputedStyle(control).boxShadow,
+  )?.[0];
+  return colour === undefined ? 0 : contrastOn(surfacesUnder(control.parentElement), colour);
+}
+
 /** How much the ring of the focus stands out from the page around the control, or 0 when there is none. */
 export function ringContrast(control: Element): number {
   const { boxShadow, outlineStyle, outlineColor } = getComputedStyle(control);

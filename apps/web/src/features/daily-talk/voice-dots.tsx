@@ -1,8 +1,7 @@
 import { lineWords, type WordLine } from "@streetthai/content";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { cn } from "../../lib/utils.ts";
-import { dotStep, largestDot } from "./bending-dots.tsx";
-import { dotCount, dotsFilled } from "./dots-filled.ts";
+import { dotCount, dotRow, dotsFilled } from "./dots-filled.ts";
 import { lineOfWords } from "./line-part.ts";
 import { speechOf } from "./press-run.ts";
 import type { TalkVoice } from "./talk-voice.ts";
@@ -10,13 +9,13 @@ import { TalkWords } from "./talk-words.tsx";
 import { useLineVoice, type LineEnd } from "./use-line-voice.ts";
 
 /**
- * Where a turn is: `ready` keeps the place free, `speaking` from `began` on, `tooShort` after that event, `quietly`
- * while the Learner can't talk here, and `heard` when the turn is over and the voice says the line.
+ * Where a turn is: `ready` keeps the place free, `speaking` from `began` on, and `tooShort` after that event.
+ * `quietly` is for "I can't talk here", and who never wants to speak stays `ready`. In `heard` the turn is over and the
+ * voice says the line here, before the talk goes on by itself. A line that needs its tones has a `SaidPage` instead.
  */
 export type TurnPhase = "ready" | "speaking" | "tooShort" | "quietly" | "heard";
 
 export interface VoiceDotsProps {
-  /** The Learner's line of this turn. */
   line: WordLine;
   phase: TurnPhase;
   voice: TalkVoice;
@@ -89,7 +88,9 @@ function HeardLine({ line, voice, isLarge, onHeard }: HeardLineProps) {
     onOver: onHeard,
   });
   const look = isLarge ? { largest: 40, hasMeanings: true } : { largest: 21, least: 16 };
-  return <TalkWords line={line} ride={ride} arrived={arrived} dotsFrom={rowMiddle} {...look} />;
+  return (
+    <TalkWords line={line} ride={ride} arrived={arrived} dotsFrom={dotRow.height / 2} {...look} />
+  );
 }
 
 interface CountedTimeProps {
@@ -143,16 +144,18 @@ interface DotsProps {
 
 function Dots({ filled }: DotsProps) {
   return (
-    <div aria-hidden="true" className="flex h-6 items-center" style={{ gap: dotStep - largestDot }}>
+    <div
+      aria-hidden="true"
+      className="flex items-center"
+      style={{ height: dotRow.height, gap: dotRow.step - dotRow.dot }}
+    >
       {Array.from({ length: dotCount }, (_, dot) => (
         <span
           key={dot}
           data-slot="voice-dot"
           data-filled={dot < filled}
-          className={cn(
-            "size-2.5 shrink-0 rounded-full",
-            dot < filled ? "bg-foreground" : "bg-input",
-          )}
+          style={{ width: dotRow.dot, height: dotRow.dot }}
+          className={cn("shrink-0 rounded-full", dot < filled ? "bg-foreground" : "bg-input")}
         />
       ))}
     </div>
@@ -165,7 +168,6 @@ interface MissedWordProps {
   filled: number;
 }
 
-/** The word that was missed, where it stands in the line, with the dots of the other words before and after it. */
 function MissedWord({ line, place, filled }: MissedWordProps) {
   const words = useMemo(() => lineWords(line), [line]);
   const word = useMemo(
@@ -225,7 +227,5 @@ const notes: Readonly<Record<Exclude<TurnPhase, "heard">, string | undefined>> =
   tooShort: "That was very short. Say the whole sentence.",
   quietly: "Move your lips, or only think it.",
 };
-/** The middle of the row of dots, in px from its top. */
-const rowMiddle = 12;
 
 function ignore(): void {}

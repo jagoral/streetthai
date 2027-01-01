@@ -19,7 +19,6 @@ interface TurnProps {
   onEvent: (event: SayEvent) => void;
 }
 
-/** One turn of a talk, which remembers that it was too short once. */
 function Turn({ line, clock, onEvent }: TurnProps) {
   const [wasTooShort, setWasTooShort] = useState(false);
   return (
@@ -58,7 +57,7 @@ test("rule 1: half of a recording of 1.70 s is too short after 0.84 s, and said 
   await hold(100);
   wait(740);
   await hold(100);
-  expect(events).toEqual([{ type: "began" }, { type: "tooShort" }]);
+  expect(events).toEqual([{ type: "began" }, { type: "tooShort", ms: 840 }]);
   await expect.element(speak).toBeVisible();
 
   await hold(100);
@@ -76,7 +75,12 @@ test("rule 2: too short is said once, and after the second time the talk goes on
     await hold(100);
   }
 
-  expect(events.map(({ type }) => type)).toEqual(["began", "tooShort", "began", "unsaid"]);
+  expect(events).toEqual([
+    { type: "began" },
+    { type: "tooShort", ms: 600 },
+    { type: "began" },
+    { type: "unsaid", ms: 600 },
+  ]);
 });
 
 test("rule 3: 1.2 s held, and 1.2 s between two taps, are the same", async () => {
@@ -167,7 +171,9 @@ test("with the keyboard alone Enter taps it, and Space holds it", async () => {
 
 test("a screen reader taps it without a finger, and hears how", async () => {
   const { events, wait } = openTurn();
-  await expect.element(speak).toHaveAccessibleDescription("Tap, say it, and tap again.");
+  await expect
+    .element(speak)
+    .toHaveAccessibleDescription("Double tap, say it, and double tap again.");
 
   const button = speak.element();
   if (!(button instanceof HTMLElement)) throw new Error("the button is no button");

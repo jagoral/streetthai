@@ -15,7 +15,6 @@ const ids = [
 ] as const;
 const { find } = await createContentCatalog("user-testing", committedLibrary).loadTalkLines(ids);
 
-/** A recorded line of the library, in the woman's voice unless another one is named. */
 export function talkLine(id: (typeof ids)[number], voice: Voice = "female"): TalkLine {
   const line = find(id, voice);
   if (line === undefined) throw new Error(`nobody recorded ${id}`);

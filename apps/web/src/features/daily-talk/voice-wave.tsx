@@ -83,7 +83,6 @@ function waveOf({ syllables, clip }: WordLine): Wave {
   return { bars: bars.join(""), width: count * barStep };
 }
 
-/** A number from 0 to 1 that looks like chance and is always the same for a bar. */
 function unevenness(bar: number): number {
   return ((bar * 7 + 3) % 11) / 10;
 }

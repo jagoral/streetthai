@@ -18,7 +18,6 @@ import { resetText } from "./zoom-text.ts";
 
 export { talkLine } from "./talk-lines.ts";
 
-/** The views of the drawings. */
 export const views = {
   wall: { zoom: 1.33, x: 0.7, y: 0.44, height: 340 },
   desk: { zoom: 1, x: 0.5, y: 0.36, height: 300 },

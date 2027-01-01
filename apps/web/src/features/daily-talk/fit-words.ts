@@ -6,6 +6,8 @@ export interface FitWordsOptions {
   readonly words: readonly number[];
   /** The width of the meaning under each word in px, or nothing for a line without meanings. */
   readonly meanings: readonly number[];
+  /** The space between two words, in em. */
+  readonly wordGap: number;
   /** The width of the page that the line may take, in px. */
   readonly width: number;
   readonly largest: number;
@@ -24,9 +26,6 @@ export interface FittedWords {
   /** How far each word moves the next one on, in px. */
   readonly advances: readonly number[];
 }
-
-/** The space between two words, in em, as in every line of `ToneSyllables`. */
-export const talkWordGap = 0.36;
 
 /**
  * The size and the rows of a line in a talk. A meaning starts where its word starts, so a wide one moves the next word
@@ -65,7 +64,6 @@ function sizesDown(from: number, to: number): readonly number[] {
   return Array.from({ length: Math.max(0, Math.floor(from - to) + 1) }, (_, step) => from - step);
 }
 
-/** As many words in each row as fit. The last one, most often the polite word, never stands alone if another can join it. */
 function rowsAt(options: FitWordsOptions, word: number): readonly WordRow[] {
   const rows: number[][] = [[]];
   for (const index of options.words.keys()) {
@@ -76,6 +74,14 @@ function rowsAt(options: FitWordsOptions, word: number): readonly WordRow[] {
       row.push(index);
     }
   }
+  return joinLoneLastWord(options, word, rows);
+}
+
+function joinLoneLastWord(
+  options: FitWordsOptions,
+  word: number,
+  rows: readonly WordRow[],
+): readonly WordRow[] {
   const [last = [], before = []] = rows.toReversed();
   const joining = before.at(-1);
   if (last.length !== 1 || before.length < 2 || joining === undefined) return rows;
@@ -91,12 +97,15 @@ function rowWidth(options: FitWordsOptions, row: WordRow, word: number): number 
   }, 0);
 }
 
-function advanceOf({ words, meanings }: FitWordsOptions, index: number, word: number): number {
+function advanceOf(
+  { words, meanings, wordGap }: FitWordsOptions,
+  index: number,
+  word: number,
+): number {
   const meaning = meanings[index] ?? 0;
-  const spoken = ((words[index] ?? 0) + talkWordGap) * word;
+  const spoken = ((words[index] ?? 0) + wordGap) * word;
   return Math.ceil(Math.max(spoken, meaning > 0 ? meaning + meaningGap : 0));
 }
 
-/** The least space between two meanings, in px. */
 const meaningGap = 10;
 const smallest = 16;

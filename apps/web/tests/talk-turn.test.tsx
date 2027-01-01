@@ -20,7 +20,7 @@ import {
   talkWorld,
   useTalkPage,
 } from "./talk-harness.tsx";
-import { AnswerPage, LikePage } from "./talk-pages.tsx";
+import { AnswerPage, LikePage, type LineHelp } from "./talk-pages.tsx";
 
 useTalkPage();
 
@@ -42,11 +42,10 @@ interface EveningProps {
   onEvent: (event: TurnEvent) => void;
 }
 
-/** The first turn of evening 4 as its page will keep it: what was asked for, where the turn is, and what was missed. */
 function Evening({ voice, onEvent }: EveningProps) {
   const [step, setStep] = useState<"turn" | "sounds">("turn");
   const [phase, setPhase] = useState<TurnPhase>("ready");
-  const [helps, setHelps] = useState<0 | 1 | 2>(0);
+  const [help, setHelp] = useState<LineHelp>("none");
   const [slowerTaps, setSlowerTaps] = useState(0);
   const [missed, setMissed] = useState<number>();
 
@@ -68,7 +67,7 @@ function Evening({ voice, onEvent }: EveningProps) {
     <AnswerPage
       voice={voice}
       phase={phase}
-      help={helps}
+      help={help}
       missed={missed}
       slowerTaps={slowerTaps}
       onEvent={(event) => {
@@ -89,7 +88,7 @@ function Evening({ voice, onEvent }: EveningProps) {
             setPhase("ready");
             break;
           case "help":
-            setHelps(helps === 0 ? 1 : 2);
+            setHelp(help === "none" ? "meaning" : "whole");
             break;
           case "slower":
             setSlowerTaps(slowerTaps + 1);
@@ -238,7 +237,7 @@ test("the dots become the line while the voice says it, syllable by syllable", a
 test("the line ends as the tone lines of every other line in the app", async () => {
   await page.viewport(390, 844);
   const world = talkWorld();
-  mountTalk(world, (voice) => <AnswerPage voice={voice} help={2} />);
+  mountTalk(world, (voice) => <AnswerPage voice={voice} help="whole" />);
   const { syllables } = like.spoken;
   await expect.poll(() => strokes("talk-words").length, { interval: 4 }).toBe(syllables.length);
   const drawn = strokes("talk-words");
@@ -268,7 +267,6 @@ test("a turn goes on with the keyboard alone", async () => {
   expect(events.map(({ type }) => type)).toEqual(["help", "began", "said", "go"]);
 });
 
-/** Taps, lets the time pass and taps again. */
 async function sayIt(world: Parameters<typeof pass>[0], ms: number): Promise<void> {
   const finger = fingerOn(speak);
   await finger.down();
