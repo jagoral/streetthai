@@ -61,8 +61,14 @@ test("every workspace exposes the typecheck, lint and fmt:check tasks that bun r
   assert.equal(rootScripts["check"], "bun run check:no-browser test:browser");
   assert.equal(
     rootScripts["check:no-browser"],
-    "rm -rf apps/web/.output && turbo run typecheck lint fmt:check test:bun test:node",
+    "rm -rf apps/web/.output && turbo run typecheck typecheck:root lint lint:root fmt:check test:bun test:node",
   );
+  for (const script of ["typecheck", "lint"])
+    assert.equal(
+      rootScripts[script],
+      `turbo run ${script} ${script}:root`,
+      `bun run ${script} leaves out the workspaces, so an error in one shows only in CI`,
+    );
 
   for (const dir of [repoRoot, ...listWorkspaces()]) {
     const scripts = asRecord(readJson(join(dir, "package.json"))["scripts"]);
