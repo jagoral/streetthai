@@ -6,17 +6,16 @@ import { parseStudioPack } from "@streetthai/content";
 import { afterEach, describe, expect, test } from "vitest";
 import {
   creditLimit,
-  CreditLimitError,
   aiApprovals,
   ApprovedLibrary,
   DoubleTextError,
   libraryFiles,
   LibraryFileError,
   readLibrary,
+  recordPack,
   recordTopic,
   refreshedPacks,
   textsFolder,
-  UnknownTopicError,
   workingCopy,
   type Library,
   type Recorder,
@@ -53,6 +52,22 @@ const complete = settled(start);
 const ids = ["stop-here", "baht-40", "politely", "joke"];
 
 const noApproval = "AI has not approved this text.";
+
+const onlyClipsToTime = settled(libraryOf(parseStudioPack(generatedPack())));
+const goodClip = "stop-here-female";
+const goodTake = {
+  seed: 1,
+  thai: "ค่ะ",
+  credits: 9,
+  transcript: "ค่ะ",
+  lufs: -16,
+  durationMs: 900,
+  problems: [],
+};
+const runWithClip: RecordingRun = {
+  ...runOf("draft"),
+  earlierReports: [{ id: "stop-here", failure: null, takes: { [goodClip]: [goodTake] } }],
+};
 
 describe("the recording gate", () => {
   test("holds nothing in a library the owner and the native speaker settled", () => {
@@ -256,25 +271,29 @@ describe("recording reads only what the owner merged", () => {
     for (const folder of folders.splice(0)) await rm(folder, { recursive: true });
   });
 
-  test("an approval that is not on main at the origin records nothing", async () => {
+  test("an approval that only the working copy has records nothing", async () => {
     const { root, commit, push } = await repository();
     await writeLibrary(root, ready);
     await commit();
     await push();
     await writeLibrary(root, complete);
-    const recorder = fakeRecorder();
-    const refused = { name: "RecordingRefusedError" };
+    expect(await outcomeOf(root, runOf("draft"))).toEqual({
+      refusedBy: "RecordingRefusedError",
+      built: [],
+    });
+  });
 
-    await expect(recordTopic(root, runOf("draft"), recorder.create)).rejects.toMatchObject(refused);
+  test("an approval that is committed but not on main at the origin records nothing", async () => {
+    const { root, commit, push } = await repository();
+    await writeLibrary(root, ready);
     await commit();
-    await expect(recordTopic(root, runOf("draft"), recorder.create)).rejects.toMatchObject(refused);
-    expect(recorder.built).toEqual([]);
-
     await push();
-    const { pack: recorded, held } = await recordTopic(root, runOf("draft"), recorder.create);
-    expect(held).toEqual([]);
-    expect(recorder.built).toEqual(["recorder"]);
-    expect(recorded.phrases[0]?.lines.male.clip?.url).toBe("clips/stop-here-male.mp3");
+    await writeLibrary(root, complete);
+    await commit();
+    expect(await outcomeOf(root, runOf("draft"))).toEqual({
+      refusedBy: "RecordingRefusedError",
+      built: [],
+    });
   });
 
   test("an approval somebody deleted in the working copy still counts, as main has it", async () => {
@@ -285,8 +304,10 @@ describe("recording reads only what the owner merged", () => {
     await rm(join(root, libraryFiles.decisions));
     const recorder = fakeRecorder();
     await expect(readLibrary(workingCopy(root))).rejects.toBeInstanceOf(LibraryFileError);
-    await recordTopic(root, runOf("draft"), recorder.create);
+    const { pack: recorded, held } = await recordTopic(root, runOf("draft"), recorder.create);
+    expect(held).toEqual([]);
     expect(recorder.built).toEqual(["recorder"]);
+    expect(recorded.phrases[0]?.lines.male.clip?.url).toBe("clips/stop-here-male.mp3");
   });
 
   test("two texts for one item stop the library, because nobody knows which was reviewed", async () => {
@@ -306,11 +327,10 @@ describe("recording reads only what the owner merged", () => {
     await rm(join(root, libraryFiles.decisions));
     await commit();
     await push();
-    const recorder = fakeRecorder();
-    await expect(recordTopic(root, runOf("draft"), recorder.create)).rejects.toBeInstanceOf(
-      LibraryFileError,
-    );
-    expect(recorder.built).toEqual([]);
+    expect(await outcomeOf(root, runOf("draft"))).toEqual({
+      refusedBy: "LibraryFileError",
+      built: [],
+    });
   });
 
   test("a Topic with one doubtful item is recorded without it, and the item is named", async () => {
@@ -329,59 +349,39 @@ describe("recording reads only what the owner merged", () => {
   });
 
   test("a Topic that could pass the credit limit builds no recorder", async () => {
-    const { root, commit, push } = await repository();
-    await writeLibrary(root, complete);
-    const earlier = { characters: creditLimit - 10, credits: creditLimit - 10 };
-    await writeFile(join(root, libraryFiles.spending), JSON.stringify({ earlier }));
-    await commit();
-    await push();
-    const recorder = fakeRecorder();
-    await expect(recordTopic(root, runOf("draft"), recorder.create)).rejects.toBeInstanceOf(
-      CreditLimitError,
-    );
-    expect(recorder.built).toEqual([]);
+    const root = await nearTheLimit(complete, 40);
+    expect(await outcomeOf(root, runOf("draft"))).toEqual({
+      refusedBy: "CreditLimitError",
+      built: [],
+    });
   });
 
-  test("near the limit a Topic still starts when the draft has its clips", async () => {
-    const { root, commit, push } = await repository();
-    await writeLibrary(root, complete);
-    await commit();
-    await push();
-    const { reports } = await recordTopic(root, runOf("draft"), fakeRecorder().create);
-    const earlier = { characters: creditLimit - 40, credits: creditLimit - 40 };
-    await writeFile(join(root, libraryFiles.spending), JSON.stringify({ earlier }));
-    await commit();
-    await push();
-    const recorder = fakeRecorder();
-    await expect(recordTopic(root, runOf("draft"), recorder.create)).rejects.toBeInstanceOf(
-      CreditLimitError,
+  test("just as near the limit a Topic still starts when the draft has its clips", async () => {
+    const { adapters } = await fakeRecorder().create();
+    const { reports } = await recordPack(
+      { library: approvedOf(pack), topicId: "draft", maxAttempts: 1, earlierReports: [] },
+      adapters,
     );
-    expect(recorder.built).toEqual([]);
-    const again = { ...runOf("draft"), earlierReports: reports };
-    await recordTopic(root, again, recorder.create);
-    expect(recorder.built).toEqual(["recorder"]);
+    const root = await nearTheLimit(complete, 40);
+    const run = { ...runOf("draft"), earlierReports: reports };
+    expect(await outcomeOf(root, run)).toEqual({ refusedBy: null, built: ["recorder"] });
   });
 
-  test("a retake that could pass the credit limit builds no recorder", async () => {
-    const { root, commit, push } = await repository();
-    await writeLibrary(root, settled(libraryOf(parseStudioPack(generatedPack()))));
-    const earlier = { characters: creditLimit - 14, credits: creditLimit - 14 };
-    await writeFile(join(root, libraryFiles.spending), JSON.stringify({ earlier }));
-    await commit();
-    await push();
-    const clip = "stop-here-female";
-    const good = { seed: 1, thai: "ค่ะ", credits: 9, transcript: "ค่ะ", lufs: -16 };
-    const takes = { [clip]: [{ ...good, durationMs: 900, problems: [] }] };
-    const run = { ...runOf("draft"), earlierReports: [{ id: "stop-here", failure: null, takes }] };
-    await recordTopic(root, run, fakeRecorder().create);
-    const recorder = fakeRecorder();
-    await expect(
-      recordTopic(root, { ...run, retakes: [clip] }, recorder.create),
-    ).rejects.toBeInstanceOf(CreditLimitError);
-    await expect(
-      recordTopic(root, { ...run, retakes: ["stop-here"] }, recorder.create),
-    ).rejects.toMatchObject({ name: "RecordingRefusedError" });
-    expect(recorder.built).toEqual([]);
+  test("a Topic that only needs the times of its clips starts near the credit limit", async () => {
+    const root = await nearTheLimit(onlyClipsToTime, 14);
+    expect(await outcomeOf(root, runWithClip)).toEqual({ refusedBy: null, built: ["recorder"] });
+  });
+
+  test("just as near the limit a retake builds no recorder", async () => {
+    const root = await nearTheLimit(onlyClipsToTime, 14);
+    const run = { ...runWithClip, retakes: [goodClip] };
+    expect(await outcomeOf(root, run)).toEqual({ refusedBy: "CreditLimitError", built: [] });
+  });
+
+  test("a retake of something that is no clip builds no recorder", async () => {
+    const root = await nearTheLimit(onlyClipsToTime, 14);
+    const run = { ...runWithClip, retakes: ["stop-here"] };
+    expect(await outcomeOf(root, run)).toEqual({ refusedBy: "RecordingRefusedError", built: [] });
   });
 
   test("an unknown Topic builds no recorder", async () => {
@@ -389,12 +389,21 @@ describe("recording reads only what the owner merged", () => {
     await writeLibrary(root, complete);
     await commit();
     await push();
-    const recorder = fakeRecorder();
-    await expect(recordTopic(root, runOf("taxi"), recorder.create)).rejects.toBeInstanceOf(
-      UnknownTopicError,
-    );
-    expect(recorder.built).toEqual([]);
+    expect(await outcomeOf(root, runOf("taxi"))).toEqual({
+      refusedBy: "UnknownTopicError",
+      built: [],
+    });
   });
+
+  async function nearTheLimit(library: Library, left: number): Promise<string> {
+    const { root, commit, push } = await repository();
+    await writeLibrary(root, library);
+    const earlier = { characters: creditLimit - left, credits: creditLimit - left };
+    await writeFile(join(root, libraryFiles.spending), JSON.stringify({ earlier }));
+    await commit();
+    await push();
+    return root;
+  }
 
   /**
    * A repository that is its own origin, so that a push is one moved branch and no second repository. It is
@@ -471,6 +480,15 @@ function withBuildUp(published = start.published): Library {
 
 function runOf(topicId: string): RecordingRun {
   return { topicId, startedAt: "2027-01-05T09:00:00Z", earlierReports: [] };
+}
+
+async function outcomeOf(root: string, run: RecordingRun) {
+  const recorder = fakeRecorder();
+  const error = await recordTopic(root, run, recorder.create).then(
+    () => null,
+    (reason: unknown) => reason,
+  );
+  return { refusedBy: error instanceof Error ? error.name : error, built: recorder.built };
 }
 
 function fakeRecorder() {
