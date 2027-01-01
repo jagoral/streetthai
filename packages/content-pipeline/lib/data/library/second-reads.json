@@ -19509,6 +19509,30 @@
         }
       ],
       "date": "2027-01-02"
+    },
+    {
+      "textHash": "06411a0f4a8f21fe282b867d56a382faec9578a06e2bf309bb6021a37929e6e3",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ได้ยินว่าเพื่อนที่ทำงานยังไม่ได้กินข้าว จริงไหมคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "06411a0f4a8f21fe282b867d56a382faec9578a06e2bf309bb6021a37929e6e3",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I heard that a/the coworker hasn't eaten yet—is that true? (or literally: Is it true that [you] heard a coworker hasn't eaten yet?) [female polite]. Note: The phrasing 'ได้ยินว่า ... ยังไม่ได้กินข้าวเหรอคะ' is natural everyday spoken Thai (using 'ได้ยินว่า ... เหรอคะ' to ask confirmation of something heard is very common, though with the subject dropped it can also literally read as 'Did you hear that...?'). What feels odd or vague is bare 'เพื่อนที่ทำงาน' ('friend at work / coworker'): without context or a specifier (whose coworker, which one, or singular vs. plural), it sounds slightly generic/textbook-like, and it refers strictly to a third party (it cannot be used to address the coworker you are speaking to).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
     }
   ],
   "have-a-bigger-one": [

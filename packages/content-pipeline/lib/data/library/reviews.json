@@ -15290,6 +15290,25 @@
       ],
       "better": "เห็นว่าเพื่อนที่ทำงานยังไม่ได้กินข้าวเหรอคะ",
       "date": "2027-01-01"
+    },
+    {
+      "textHash": "06411a0f4a8f21fe282b867d56a382faec9578a06e2bf309bb6021a37929e6e3",
+      "backTranslation": {
+        "line": "I heard your colleague hasn't eaten yet, is that right? (Polite, female speaker, checking something she was told. Thai doesn't say whose colleague it is, or whether it is one or several; asked as a question like this, it sounds like the listener's colleague. The words are clear and natural, but it is a slightly unusual thing to have heard about and ask, so out of context a listener may wonder why she asks.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2027-01-01"
     }
   ],
   "have-a-bigger-one": [

@@ -10856,19 +10856,16 @@
     "date": "2026-12-26"
   },
   "hasnt-your-colleague-eaten": {
-    "textHash": "9fc1f75fb4e2fed59648904cb085e6d4199c82b18114bd53469f9765ac55820e",
-    "verdict": "hold",
-    "risk": "high",
+    "textHash": "06411a0f4a8f21fe282b867d56a382faec9578a06e2bf309bb6021a37929e6e3",
+    "verdict": "approve",
+    "risk": "medium",
     "reasons": [
-      "Blind reader (Gemini 4 Neon), line: Using ได้ข่าวว่า (heard the news that) for something as ordinary as not having eaten yet sounds unnatural here, and เพื่อนที่ทำงาน leaves out 'your', making it unclear whose colleague she means.",
-      "The opening 'I got news that' is a real and common gossip opener, but it is normally used for actual news, such as a wedding, a new job or a move. For something as small as a colleague not having eaten, it sounds teasing or a bit exaggerated. A chatty landlady would more likely use the lighter everyday hearsay opener, the one built on the verb 'see' that means 'I gather that' or 'they say that'.",
-      "Minor, no point taken: the Word Meanings end at 'is it' and do not show the polite female word at the end of the line.",
-      "Film subtitles have these words far more often in the order \"ได้ ข่าว ว่า เพื่อน ที่ทำงาน ไม่ ยัง ได้ กิน ข้าว เหรอ\".",
-      "Street reader (Claude Sonnet 5.6) would say \"เห็นว่าเพื่อนที่ทำงานยังไม่ได้กินข้าว จริงเหรอคะ\"."
+      "Film subtitles have these words far more often in the order \"ได้ยิน ว่า เพื่อน ที่ทำงาน ไม่ ยัง ได้ กิน ข้าว เหรอ\".",
+      "Street reader (Claude Sonnet 5.6) would say \"ได้ยินว่าเพื่อนที่ทำงานยังไม่ได้กินข้าว จริงไหมคะ\"."
     ],
     "scores": {
       "meaning": 2,
-      "naturalness": 1,
+      "naturalness": 2,
       "wordOrder": 2,
       "register": 2,
       "brevity": 2,

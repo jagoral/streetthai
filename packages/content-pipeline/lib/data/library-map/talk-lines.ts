@@ -83,7 +83,7 @@ export const talkLines: readonly MapTalkLine[] = [
       "The landlady has heard some news about the learner's colleague, and it is wrong. She asks the learner about it on the stairs.",
     intent:
       "Ask whether it is true what she hears, that the friend from the learner's work has not eaten yet.",
-    readersLiked: "dâai kàao wâa pʉ̂an tîi tam-ngaan yang mâi dâai gin kâao rə̌ə *",
+    readersLiked: "dâi-yin wâa pʉ̂an tîi tam-ngaan yang mâi dâai gin kâao rə̌ə *",
   },
   {
     id: "dont-you-like-mango",
