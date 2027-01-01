@@ -49,7 +49,7 @@
   },
   "hasnt-your-colleague-eaten": {
     "meaning": "I hear your colleague hasn't eaten yet?",
-    "line": "ได้ยิน=dâai:f-yin:m=hear ว่า=wâa:f=that เพื่อน=pʉ̂an:f=friend ที่ทำงาน=tîi:f-tam:m-ngaan:m=at_work ยัง=yang:m=still ไม่=mâi:f=not กิน=gin:m=eat ข้าว=kâao:f=meal เหรอ=rə̌ə:r=is_it *"
+    "line": "ได้=dâai:f=get ข่าว=kàao:l=news ว่า=wâa:f=that เพื่อน=pʉ̂an:f=friend ที่ทำงาน=tîi:f-tam:m-ngaan:m=at_work ยัง=yang:m=still ไม่=mâi:f=not ได้=dâai:f=did กิน=gin:m=eat ข้าว=kâao:f=meal เหรอ=rə̌ə:r=is_it *"
   },
   "have-you-eaten-older": {
     "meaning": "Have you eaten yet? (to somebody older)",
@@ -117,7 +117,7 @@
   },
   "one-of-us-now": {
     "meaning": "This one is one of us now. (from our street)",
-    "line": "คน=kon:m=person นี้=níi:h=this เป็น=bpen:m=be คน=kon:m=person ซอย=sɔɔi:m=lane เรา=rao:m=our แล้ว=lɛ́ɛo:h=now นะ=ná:h=friendly_word"
+    "line": "คน=kon:m=person นี้=níi:h=this เป็น=bpen:m=be คน=kon:m=person ใน=nai:m=in ซอย=sɔɔi:m=lane เรา=rao:m=our แล้ว=lɛ́ɛo:h=now นะ=ná:h=friendly_word"
   },
   "power-was-out": {
     "meaning": "The power was out today.",

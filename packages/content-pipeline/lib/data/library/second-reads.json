@@ -19485,6 +19485,30 @@
         }
       ],
       "date": "2027-01-02"
+    },
+    {
+      "textHash": "9fc1f75fb4e2fed59648904cb085e6d4199c82b18114bd53469f9765ac55820e",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เห็นว่าเพื่อนที่ทำงานยังไม่ได้กินข้าว จริงเหรอคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "9fc1f75fb4e2fed59648904cb085e6d4199c82b18114bd53469f9765ac55820e",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "\"I heard that (a/the) coworker(s) haven't eaten yet—is that right?\" (Female polite ending คะ.) Note: The spoken frame ได้ข่าวว่า...เหรอคะ (\"I heard that..., really?\") is natural for checking notable news or gossip, so pairing it with something mundane and immediate like ยังไม่ได้กินข้าว (\"hasn't eaten yet\") sounds oddly dramatic or pragmatic-mismatched unless joking. Also, เพื่อนที่ทำงาน is left unspecified (unclear whose coworker, which person, or singular vs. plural), making it strange to ask the listener to confirm a rumor about unspecified coworker(s) not having eaten yet. The ending เหรอคะ is female-only (no male option given), though correctly spelled for a polite spoken question.",
+          "marks": "12122",
+          "problem": "Using ได้ข่าวว่า (heard the news that) for something as ordinary as not having eaten yet sounds unnatural here, and เพื่อนที่ทำงาน leaves out 'your', making it unclear whose colleague she means."
+        }
+      ],
+      "date": "2027-01-02"
     }
   ],
   "have-a-bigger-one": [
@@ -35014,6 +35038,30 @@
           "first": "\"This person is a person of our soi (alley/lane) now, you know\"—or, reading ซอย as a transitive verb, \"This person is the one who slices/chops us now, you know\" (and in crude spoken Thai slang, ซอย + a person means to thrust into / bang someone). Note: Awkward and unintentionally suggestive as Thai. To say someone has moved into or belongs to your lane, natural Thai uses อยู่ซอยเราแล้วนะ, มาอยู่ซอยเราแล้วนะ, or เป็นคนในซอยเราแล้วนะ. Leaving out ใน makes เป็นคนซอยเรา fall into the standard เป็นคน + [verb] + เรา (\"is the one who [verbs] us\") pattern, creating the jarring slicing or vulgar sexual reading. (If ซอย was intended for ช่วย \"help\" or Isan ซ่อย, it is incorrect in standard Thai.)",
           "marks": "11022",
           "problem": "Dropping ใน in เป็นคนซอยเรา sounds unnatural and invites a verb reading of ซอย (slicing, or crude sexual slang for thrusting), whereas a Thai speaker would say คนนี้เป็นคนในซอยเราแล้วนะ or คนนี้เป็นคนซอยนี้แล้วนะ."
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "18862bea3c76656e5b93a5f9e70d902b6fd23bad98e1e309610e465408d5fabc",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เป็นคนซอยเราแล้ว",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "textHash": "18862bea3c76656e5b93a5f9e70d902b6fd23bad98e1e309610e465408d5fabc",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "\"This person is already one of the people in our soi (alley/lane) now, you know.\" (Casual tone with นะ and no polite particle.) Note: Grammatically fine, but เป็นคนในซอยเราแล้ว frames living in the lane as an acquired identity/status—natural mainly as a playful remark (e.g., about someone who hangs around so much they're practically a local) or welcoming a newcomer as \"one of us.\" To simply say someone moved in or lives in our soi now, everyday Thai would more naturally use อยู่ซอยเราแล้วนะ or ย้ายมาอยู่ซอยเราแล้วนะ.",
+          "marks": "22222",
+          "problem": null
         }
       ],
       "date": "2027-01-02"

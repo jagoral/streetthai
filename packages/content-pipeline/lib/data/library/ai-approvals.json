@@ -10856,14 +10856,15 @@
     "date": "2026-12-26"
   },
   "hasnt-your-colleague-eaten": {
-    "textHash": "7977faf52a68c0d466b9c0fa92873705e919b35211b66ebd44dbb300677d6b19",
+    "textHash": "9fc1f75fb4e2fed59648904cb085e6d4199c82b18114bd53469f9765ac55820e",
     "verdict": "hold",
     "risk": "high",
     "reasons": [
-      "The dictionary says \"ได้ยิน\" as dâi-yin, and we spell \"ได้ยิน\" dâai-yin.",
-      "The plain 'still not eat' is understood, but it can also be heard as 'is not eating yet', a choice to wait. For news that somebody has not eaten yet, a local more often adds the small word that marks a thing as not having happened, between 'not' and 'eat'.",
-      "Film subtitles have these words far more often in the order \"ได้ยิน ว่า เพื่อน ที่ทำงาน ไม่ ยัง กิน ข้าว เหรอ\".",
-      "Street reader (Claude Sonnet 5.6) would say \"เขาว่าเพื่อนที่ทำงานยังไม่ได้กินข้าว จริงเหรอคะ\"."
+      "Blind reader (Gemini 4 Neon), line: Using ได้ข่าวว่า (heard the news that) for something as ordinary as not having eaten yet sounds unnatural here, and เพื่อนที่ทำงาน leaves out 'your', making it unclear whose colleague she means.",
+      "The opening 'I got news that' is a real and common gossip opener, but it is normally used for actual news, such as a wedding, a new job or a move. For something as small as a colleague not having eaten, it sounds teasing or a bit exaggerated. A chatty landlady would more likely use the lighter everyday hearsay opener, the one built on the verb 'see' that means 'I gather that' or 'they say that'.",
+      "Minor, no point taken: the Word Meanings end at 'is it' and do not show the polite female word at the end of the line.",
+      "Film subtitles have these words far more often in the order \"ได้ ข่าว ว่า เพื่อน ที่ทำงาน ไม่ ยัง ได้ กิน ข้าว เหรอ\".",
+      "Street reader (Claude Sonnet 5.6) would say \"เห็นว่าเพื่อนที่ทำงานยังไม่ได้กินข้าว จริงเหรอคะ\"."
     ],
     "scores": {
       "meaning": 2,
@@ -17061,19 +17062,19 @@
     "date": "2026-12-25"
   },
   "one-of-us-now": {
-    "textHash": "dbb58213ce522373f1bcd57cd8d0855afcc767249cfe059196d637be3cedb829",
-    "verdict": "hold",
-    "risk": "high",
+    "textHash": "18862bea3c76656e5b93a5f9e70d902b6fd23bad98e1e309610e465408d5fabc",
+    "verdict": "approve",
+    "risk": "medium",
     "reasons": [
-      "Blind reader (Gemini 4 Neon), line: Dropping ใน in เป็นคนซอยเรา sounds unnatural and invites a verb reading of ซอย (slicing, or crude sexual slang for thrusting), whereas a Thai speaker would say คนนี้เป็นคนในซอยเราแล้วนะ or คนนี้เป็นคนซอยนี้แล้วนะ.",
-      "Street reader (Claude Sonnet 5.6) would say \"คนนี้ก็คนซอยเราแล้ว\"."
+      "Slightly longer than it needs to be. In casual speech, an old driver talking to himself would often drop the verb 'be' and the word 'in' and simply say 'this one, person of our lane now'. The shorter form is common, just as warm, and sounds a little more like belonging than like living at an address. The full line is still correct and natural.",
+      "Street reader (Claude Sonnet 5.6) would say \"เป็นคนซอยเราแล้ว\"."
     ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
       "wordOrder": 2,
       "register": 2,
-      "brevity": 2,
+      "brevity": 1,
       "replies": 2,
       "consistency": 2
     },

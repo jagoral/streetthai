@@ -15268,6 +15268,28 @@
       ],
       "better": "ได้ยินว่าเพื่อนที่ทำงานยังไม่ได้กินข้าวเหรอคะ",
       "date": "2027-01-01"
+    },
+    {
+      "textHash": "9fc1f75fb4e2fed59648904cb085e6d4199c82b18114bd53469f9765ac55820e",
+      "backTranslation": {
+        "line": "I hear your coworkers haven't eaten yet, is that right? (Polite, female speaker. Thai does not say whose coworkers or how many: it could be one coworker or several, most likely the listener's. \"I hear that...\" is a slightly newsy, teasing way to bring up something as small as not having eaten, but it is understandable.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 1,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The opening 'I got news that' is a real and common gossip opener, but it is normally used for actual news, such as a wedding, a new job or a move. For something as small as a colleague not having eaten, it sounds teasing or a bit exaggerated. A chatty landlady would more likely use the lighter everyday hearsay opener, the one built on the verb 'see' that means 'I gather that' or 'they say that'.",
+        "Minor, no point taken: the Word Meanings end at 'is it' and do not show the polite female word at the end of the line."
+      ],
+      "better": "เห็นว่าเพื่อนที่ทำงานยังไม่ได้กินข้าวเหรอคะ",
+      "date": "2027-01-01"
     }
   ],
   "have-a-bigger-one": [
@@ -26265,6 +26287,27 @@
       },
       "problems": [],
       "better": null,
+      "date": "2027-01-01"
+    },
+    {
+      "textHash": "18862bea3c76656e5b93a5f9e70d902b6fd23bad98e1e309610e465408d5fabc",
+      "backTranslation": {
+        "line": "This one's a local on our soi now, you know. (Said about a person who is present or being pointed out: they now count as one of the people of our lane. Friendly and accepting.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Slightly longer than it needs to be. In casual speech, an old driver talking to himself would often drop the verb 'be' and the word 'in' and simply say 'this one, person of our lane now'. The shorter form is common, just as warm, and sounds a little more like belonging than like living at an address. The full line is still correct and natural."
+      ],
+      "better": "คนนี้คนซอยเราแล้วนะ",
       "date": "2027-01-01"
     }
   ],
