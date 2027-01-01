@@ -12,17 +12,13 @@ export {
   conversationOccupations,
   conversationPhrases,
   conversationReplies,
-  conversationTopic,
-  conversationTopicTitle,
-  helloTopic,
-  helloTopicTitle,
   moreConversationCountries,
   moreConversationOccupations,
 } from "./lib/data/first-conversation.ts";
-export {
-  type ConversationCard,
-  type ConversationSource,
-  type FirstConversation,
+export type {
+  ConversationCard,
+  ConversationSource,
+  FirstConversation,
 } from "./lib/first-conversation.ts";
 export {
   stallChat,
@@ -31,9 +27,15 @@ export {
   stallHelp,
   stallOthers,
   stallPhrases,
-  stallTopic,
   stallWishes,
 } from "./lib/data/stall-talk.ts";
+export {
+  conversationTopic,
+  conversationTopicTitle,
+  helloTopic,
+  helloTopicTitle,
+  stallTopic,
+} from "./lib/data/talk-topics.ts";
 export type {
   StallDrink,
   StallLineId,
@@ -53,7 +55,6 @@ export { freeTopics } from "./lib/data/free-topics.ts";
 export { setsOfPairs, wordGroups, type WordGroup } from "./lib/data/word-groups.ts";
 export {
   createContentCatalog,
-  libraryFrom,
   type BestKnownLine,
   type BuildUpSummary,
   type ContentCatalog,
@@ -73,7 +74,9 @@ export {
 } from "./lib/loader.ts";
 export { particleScript } from "./lib/data/particles.ts";
 export type { PackEntry, PackLibrary } from "./lib/packs.ts";
-export { indexOf, type LibraryIndex, type Stroke } from "./lib/library-index.ts";
+export { libraryFrom } from "./lib/library-from.ts";
+export type { LibraryIndex, Stroke } from "./lib/library-index.ts";
+export { indexOf } from "./lib/make-index.ts";
 export type { OrderChange, ShortOrder, ShortOrders } from "./lib/order-lines.ts";
 export type { NearLine, TalkLine, TalkLineAccess, TalkLines } from "./lib/talk-lines.ts";
 export type { DayPicture } from "./lib/data/true-answers.ts";

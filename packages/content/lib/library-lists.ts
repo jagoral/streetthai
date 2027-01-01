@@ -1,5 +1,6 @@
 import * as z from "zod/mini";
-import { hasPreviewClip, isVoiced, spokenCards, type SpokenCard } from "./library-index.ts";
+import { isVoiced, type SpokenCard } from "./library-index.ts";
+import { hasPreviewClip, spokenCards } from "./make-index.ts";
 import { saysWords } from "./line-words.ts";
 import {
   dishSchema,

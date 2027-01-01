@@ -1,13 +1,13 @@
 import type { BuildMode } from "./build-mode.ts";
 import { currentPhraseId } from "./current-phrase-id.ts";
-import { conversationTopic, helloTopic } from "./data/first-conversation.ts";
 import { notYetLive } from "./data/not-yet-live.ts";
 import { isSoundIntroWord, soundIntroScreens } from "./data/sound-intro.ts";
+import { conversationTopic, helloTopic } from "./data/talk-topics.ts";
 import { wordGroups } from "./data/word-groups.ts";
 import { retiredPhrases } from "./data/retired-phrases.ts";
-import { firstConversationFrom, type FirstConversation } from "./first-conversation.ts";
-import { stallTalkFrom, type StallTalk } from "./stall-talk.ts";
-import { indexOf, isVoiced, stepId, type IndexedPack, type Stroke } from "./library-index.ts";
+import type { FirstConversation } from "./first-conversation.ts";
+import type { StallTalk } from "./stall-talk.ts";
+import { isVoiced, stepId, type IndexedPack, type Stroke } from "./library-index.ts";
 import type { StoredLists } from "./library-lists.ts";
 import { isLiveReady } from "./live-ready.ts";
 import type { DishLines, OrderChange, ShortOrders } from "./order-lines.ts";
@@ -314,7 +314,7 @@ export function createContentCatalog(
     return topic;
   }
 
-  function topicOf(summary: TopicSummary, pack: StudioPack): LoadedTopic {
+  function topicOf(summary: TopicSummary, pack: LoadedPack): LoadedTopic {
     const cards = new Map(pack.phrases.map((card) => [card.id, card]));
     return {
       summary,
@@ -337,7 +337,7 @@ export function createContentCatalog(
           ];
         }),
       ),
-      words: pack.words.filter(shows).filter(hasBothVoices),
+      words: pack.spokenWords.filter(shows),
       buildUps: pack.buildUps.filter((buildUp) =>
         buildUp.steps.every((step) => sayable.has(stepId(step))),
       ),
@@ -362,8 +362,8 @@ export function createContentCatalog(
       [...words, ...said].some((card) => ids.includes(card.id)),
     );
     const packs = await Promise.all(holders.map((pack) => load(pack.id)));
-    const cards = packs.flatMap(({ words, phrases: said }): StepCard[] => [
-      ...words.filter(hasBothVoices),
+    const cards = packs.flatMap(({ spokenWords, phrases: said }): StepCard[] => [
+      ...spokenWords,
       ...said,
     ]);
     const card = await getPhrase(summary.phrase.id);
@@ -431,14 +431,14 @@ export function createContentCatalog(
 
   async function loadWordSet(id: string): Promise<readonly WordCard[] | undefined> {
     if (!wordSets.some((set) => set.id === id)) return undefined;
-    const { words } = await load(id);
-    return words.filter(shows).filter(hasBothVoices).filter(isVoiced);
+    const { spokenWords } = await load(id);
+    return spokenWords.filter((word) => shows(word) && isVoiced(word));
   }
 
   async function getSoundIntro(): Promise<SoundIntro | undefined> {
     if (!hasSoundIntro) return undefined;
     const packs = await Promise.all(introPacks.map(({ id }) => load(id)));
-    const words = packs.flatMap((pack) => pack.words).filter(hasBothVoices);
+    const words = packs.flatMap((pack) => pack.spokenWords);
     return soundIntroScreens.map((screen) =>
       screen.flatMap((id) => words.filter((word) => word.id === id)),
     );
@@ -446,16 +446,23 @@ export function createContentCatalog(
 
   async function getFirstConversation(): Promise<FirstConversation | undefined> {
     if (!hasFirstConversation) return undefined;
-    const packs = await Promise.all([load(helloTopic), load(conversationTopic)]);
+    const [{ firstConversationFrom }, ...packs] = await Promise.all([
+      import("./first-conversation.ts"),
+      load(helloTopic),
+      load(conversationTopic),
+    ]);
     return firstConversationFrom({
       phrases: packs.flatMap(({ phrases: said }) => said),
-      words: packs.flatMap(({ words }) => words.filter(hasBothVoices)),
+      words: packs.flatMap(({ spokenWords }) => spokenWords),
     });
   }
 
   async function getStallTalk(): Promise<StallTalk | undefined> {
     if (!hasStallTalk) return undefined;
-    const packs = await Promise.all(stallTalkPacks.map((id) => load(id)));
+    const [{ stallTalkFrom }, packs] = await Promise.all([
+      import("./stall-talk.ts"),
+      Promise.all(stallTalkPacks.map((id) => load(id))),
+    ]);
     return stallTalkFrom(packs);
   }
 
@@ -581,36 +588,13 @@ export function createContentCatalog(
   };
 }
 
-/** Wraps already parsed packs as a library with its index, for tests and tools. */
-export function libraryFrom(packs: readonly StudioPack[]): PackLibrary {
-  return {
-    index: indexOf(packs),
-    entries: packs.map((pack) => ({ id: pack.id, load: async () => pack })),
-    async loadOrderLines() {
-      const { orderLinesOf } = await import("./order-lines.ts");
-      return orderLinesOf(packs);
-    },
-    async loadTopicLines() {
-      const { topicLinesOf } = await import("./topic-lines.ts");
-      return topicLinesOf(packs);
-    },
-    async loadVerbLines() {
-      const { verbLinesOf } = await import("./verb-lines.ts");
-      return verbLinesOf(packs);
-    },
-    async loadLists() {
-      const { listsOf } = await import("./library-lists.ts");
-      return listsOf(packs);
-    },
-    async loadTalkLines() {
-      const { talkLinesOf } = await import("./talk-lines-file.ts");
-      return talkLinesOf(packs);
-    },
-  };
-}
-
 interface Reviewed {
   readonly status: ReviewStatus;
+}
+
+interface LoadedPack extends StudioPack {
+  /** The words that both voices say. */
+  readonly spokenWords: readonly WordCard[];
 }
 
 /** Thrown when the index names a pack that the app does not have. */
@@ -621,18 +605,23 @@ class UnknownPackError extends Error {
   }
 }
 
-function packLoader(entries: readonly PackEntry[]): (id: string) => Promise<StudioPack> {
-  const cache = new Map<string, Promise<StudioPack>>();
+function packLoader(entries: readonly PackEntry[]): (id: string) => Promise<LoadedPack> {
+  const cache = new Map<string, Promise<LoadedPack>>();
   return (id) => {
     const existing = cache.get(id);
     if (existing !== undefined) return existing;
     const entry = entries.find((candidate) => candidate.id === id);
     if (entry === undefined) return Promise.reject(new UnknownPackError(id));
-    const loading = entry.load().then(parseStudioPack);
+    const loading = entry.load().then(loadedPack);
     cache.set(id, loading);
     loading.catch(() => cache.delete(id));
     return loading;
   };
+}
+
+function loadedPack(input: unknown): LoadedPack {
+  const pack = parseStudioPack(input);
+  return { ...pack, spokenWords: pack.words.filter(hasBothVoices) };
 }
 
 type ShowsItem = (item: Reviewed) => boolean;

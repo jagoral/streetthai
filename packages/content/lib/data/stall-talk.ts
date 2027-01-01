@@ -1,6 +1,3 @@
-/** The Topic whose page opens the talk at the drinks stall. */
-export const stallTopic = "first-days";
-
 /** The phrases that the Learner says at the stall, by what they do there, in the order of the talk. */
 export const stallPhrases = {
   toGo: "takeaway",

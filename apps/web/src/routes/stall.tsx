@@ -3,7 +3,7 @@ import { createFileRoute, redirect, useHydrated } from "@tanstack/react-router";
 import { ScreenFrame } from "../components/screen-frame.tsx";
 import { AskPoliteWord } from "../features/learner/ask-polite-word.tsx";
 import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
-import { stallTitle } from "../features/stall/stall-lines.ts";
+import { stallTitle } from "../features/stall/stall-title.ts";
 import { StallTalk } from "../features/stall/stall-talk.tsx";
 import { useStallPage } from "../features/stall/use-stall-page.ts";
 import { metIds } from "../features/topics/opened-phrases.ts";
