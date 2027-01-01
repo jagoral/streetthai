@@ -16,19 +16,20 @@ import type { TopicLine } from "./topic-lines.ts";
 import type { VerbUse } from "./verb-lines.ts";
 import type { PackEntry, PackLibrary } from "./packs.ts";
 import { parseStudioPack } from "./parse/studio-pack.ts";
-import type {
-  BuildUp,
-  CultureNote,
-  Dish,
-  GoodToKnow,
-  PhraseAccess,
-  PhraseCard,
-  PriceItem,
-  ReviewStatus,
-  StudioPack,
-  Voice,
-  WordCard,
-  WordLine,
+import {
+  hasBothVoices,
+  type BuildUp,
+  type CultureNote,
+  type Dish,
+  type GoodToKnow,
+  type PhraseAccess,
+  type PhraseCard,
+  type PriceItem,
+  type ReviewStatus,
+  type StudioPack,
+  type Voice,
+  type WordCard,
+  type WordLine,
 } from "./schema.ts";
 
 /** What the app knows about a phrase without loading its pack. */
@@ -336,7 +337,7 @@ export function createContentCatalog(
           ];
         }),
       ),
-      words: pack.words.filter(shows),
+      words: pack.words.filter(shows).filter(hasBothVoices),
       buildUps: pack.buildUps.filter((buildUp) =>
         buildUp.steps.every((step) => sayable.has(stepId(step))),
       ),
@@ -361,7 +362,10 @@ export function createContentCatalog(
       [...words, ...said].some((card) => ids.includes(card.id)),
     );
     const packs = await Promise.all(holders.map((pack) => load(pack.id)));
-    const cards = packs.flatMap(({ words, phrases: said }): StepCard[] => [...words, ...said]);
+    const cards = packs.flatMap(({ words, phrases: said }): StepCard[] => [
+      ...words.filter(hasBothVoices),
+      ...said,
+    ]);
     const card = await getPhrase(summary.phrase.id);
     if (card === undefined) return undefined;
     return {
@@ -428,13 +432,13 @@ export function createContentCatalog(
   async function loadWordSet(id: string): Promise<readonly WordCard[] | undefined> {
     if (!wordSets.some((set) => set.id === id)) return undefined;
     const { words } = await load(id);
-    return words.filter((word) => shows(word) && isVoiced(word));
+    return words.filter(shows).filter(hasBothVoices).filter(isVoiced);
   }
 
   async function getSoundIntro(): Promise<SoundIntro | undefined> {
     if (!hasSoundIntro) return undefined;
     const packs = await Promise.all(introPacks.map(({ id }) => load(id)));
-    const words = packs.flatMap((pack) => pack.words);
+    const words = packs.flatMap((pack) => pack.words).filter(hasBothVoices);
     return soundIntroScreens.map((screen) =>
       screen.flatMap((id) => words.filter((word) => word.id === id)),
     );
@@ -445,7 +449,7 @@ export function createContentCatalog(
     const packs = await Promise.all([load(helloTopic), load(conversationTopic)]);
     return firstConversationFrom({
       phrases: packs.flatMap(({ phrases: said }) => said),
-      words: packs.flatMap(({ words }) => words),
+      words: packs.flatMap(({ words }) => words.filter(hasBothVoices)),
     });
   }
 

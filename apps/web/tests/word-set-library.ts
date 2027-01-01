@@ -1,5 +1,6 @@
 import {
   createContentCatalog,
+  hasBothVoices,
   libraryFrom,
   parseStudioPack,
   type ContentCatalog,
@@ -19,7 +20,7 @@ import { buildUpPacks } from "./build-up-library.ts";
 export const wordSetPacks: readonly StudioPack[] = [
   ...fixture.map(parseStudioPack).map((pack) => ({
     ...pack,
-    words: pack.words.map((word) => ({
+    words: pack.words.filter(hasBothVoices).map((word) => ({
       ...word,
       lines: {
         male: withClip(word.lines.male, word.id, "male"),

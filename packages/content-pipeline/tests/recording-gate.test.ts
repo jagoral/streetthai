@@ -9,6 +9,8 @@ import {
   aiApprovals,
   ApprovedLibrary,
   DoubleTextError,
+  estimateTopic,
+  keptForSecondTakes,
   libraryFiles,
   LibraryFileError,
   readLibrary,
@@ -50,6 +52,8 @@ const start = libraryOf(pack);
 const ready = listed(reviewed(start));
 const complete = settled(start);
 const ids = ["stop-here", "baht-40", "politely", "joke"];
+
+const noCards = { phrases: [], prices: [], dishes: [], topic: undefined };
 
 const noApproval = "AI has not approved this text.";
 
@@ -384,6 +388,72 @@ describe("recording reads only what the owner merged", () => {
     expect(await outcomeOf(root, run)).toEqual({ refusedBy: "RecordingRefusedError", built: [] });
   });
 
+  describe("a Topic that is recorded in order", () => {
+    const first = lineFor("first", "ครับ ครับ ครับ");
+    const second = lineFor("second", "ครับ ครับ ครับ ครับ");
+    const third = lineFor("third", "ครับ ครับ");
+    const costs = [first, second, third].map(({ lines }) => `[slowly] ${lines.male.thai}`.length);
+    const costOf = (count: number) => costs.slice(0, count).reduce((sum, cost) => sum + cost, 0);
+    const talk = parseStudioPack(textPack({ ...noCards, words: [first, second, third] }));
+    const inOrder = settled(libraryOf(talk));
+    const library = {
+      ...inOrder,
+      manifest: {
+        topics: inOrder.manifest.topics.map((topic) => ({
+          ...topic,
+          recordsInOrder: true as const,
+        })),
+      },
+    };
+
+    test.each([
+      ["all of them while the credits last", costOf(3), ["first", "second", "third"], []],
+      ["none after the first that does not fit", costOf(2) - 1, ["first"], ["second", "third"]],
+      ["none when the first does not fit", costOf(1) - 1, [], ["first", "second", "third"]],
+    ])("records %s", async (_what, free, recorded, later) => {
+      const root = await nearTheLimit(library, keptForSecondTakes + free);
+      const recorder = fakeRecorder();
+      const made = await recordTopic(root, runOf("draft"), recorder.create);
+      expect(recorder.spoken).toEqual(recorded.map((id) => thaiOf(id)));
+      expect(made.pack.words.map(({ id }) => id)).toEqual(recorded);
+      expect(made.later.map(({ id }) => id)).toEqual(later);
+      expect(made.credits.estimated).toBe(costOf(recorded.length));
+    });
+
+    test("records a line that somebody names with what is kept for second takes", async () => {
+      const root = await nearTheLimit(library, costOf(3));
+      const recorder = fakeRecorder();
+      const { later } = await recordTopic(
+        root,
+        { ...runOf("draft"), only: ["second"] },
+        recorder.create,
+      );
+      expect(recorder.spoken).toEqual([thaiOf("second")]);
+      expect(later).toEqual([]);
+    });
+
+    test("is estimated from this checkout, and nothing is sent or counted", async () => {
+      const root = await nearTheLimit(start, keptForSecondTakes + costOf(2));
+      await writeLibrary(root, library);
+      const earlier = { characters: 1, credits: creditLimit - keptForSecondTakes - costOf(2) };
+      await writeFile(
+        join(root, libraryFiles.spending),
+        JSON.stringify({ "another run": earlier }),
+      );
+      const { spoken, later } = await estimateTopic(root, runOf("draft"));
+      expect([spoken, later].map((items) => items.map(({ id }) => id))).toEqual([
+        [],
+        ["first", "second", "third"],
+      ]);
+      const counted = JSON.parse(await readFile(join(root, libraryFiles.spending), "utf8"));
+      expect(counted).toEqual({ "another run": earlier });
+    });
+
+    function thaiOf(id: string): string {
+      return talk.words.find((word) => word.id === id)?.lines.male?.thai ?? "";
+    }
+  });
+
   test("an unknown Topic builds no recorder", async () => {
     const { root, commit, push } = await repository();
     await writeLibrary(root, complete);
@@ -430,6 +500,13 @@ describe("recording reads only what the owner merged", () => {
     };
   }
 });
+
+/** A line that only a man says. */
+function lineFor(id: string, thai: string) {
+  const syllables = thai.split(" ").map(() => ({ soundSpelling: "kráp", tone: "high" }));
+  const male = { thai, particle: "kráp", syllables };
+  return { id, status: "generated", meaning: id, lines: { male } } as const;
+}
 
 /** Every file of the folder as one commit on the branch `work`, as `git fast-import` reads it. */
 async function commitOf(root: string): Promise<string> {
@@ -493,11 +570,15 @@ async function outcomeOf(root: string, run: RecordingRun) {
 
 function fakeRecorder() {
   const built: string[] = [];
+  const spoken: string[] = [];
   const create = async (): Promise<Recorder> => {
     built.push("recorder");
     return {
       adapters: {
-        speak: async (thai) => ({ mp3: new TextEncoder().encode(thai), credits: 1 }),
+        speak: async (thai) => {
+          spoken.push(thai);
+          return { mp3: new TextEncoder().encode(thai), credits: 1 };
+        },
         master: async (clip) => ({ mp3: clip, lufs: -16, durationMs: 900 }),
         align: async () => [],
         cutFrom: async (clip) => clip,
@@ -507,5 +588,5 @@ function fakeRecorder() {
       time: async (recorded) => recorded,
     };
   };
-  return { built, create };
+  return { built, spoken, create };
 }

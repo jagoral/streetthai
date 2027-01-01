@@ -4,6 +4,7 @@ import { dishOrders } from "../dish-orders.ts";
 import {
   createContentCatalog,
   dishTastes,
+  hasBothVoices,
   moreOfMeat,
   orderChanges,
   parseStudioPack,
@@ -114,7 +115,8 @@ test("a change stays out of the app until both voices have its sound", async () 
       card.id === "less-oil"
         ? { ...card, lines: { ...card.lines, [voice]: { ...card.lines[voice], clip: undefined } } }
         : card;
-    return { ...pack, phrases: pack.phrases.map(silenced), words: pack.words.map(silenced) };
+    const words = pack.words.filter(hasBothVoices).map(silenced);
+    return { ...pack, phrases: pack.phrases.map(silenced), words };
   };
   const idsOf = (one: typeof pack) => orderLinesOf([one]).map(({ id }) => id);
   expect(idsOf(pack)).toContain("less-oil");

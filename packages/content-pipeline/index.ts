@@ -49,6 +49,12 @@ export {
   type RecordedPack,
   type RecordingRequest,
 } from "./lib/record-pack.ts";
+export {
+  keptForSecondTakes,
+  planRecording,
+  type PlannedItem,
+  type RecordingPlan,
+} from "./lib/recording-plan.ts";
 export { mostRetakes } from "./lib/retake.ts";
 export { reuseClips } from "./lib/reuse-clips.ts";
 export { publishPack, PublishError, type PublishAdapters, type UploadClip } from "./lib/publish.ts";
@@ -108,6 +114,7 @@ export {
   UnknownTopicError,
 } from "./lib/recording-gate.ts";
 export {
+  estimateTopic,
   recordTopic,
   type RecordedTopic,
   type Recorder,

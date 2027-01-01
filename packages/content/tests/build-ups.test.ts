@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 import {
   checkLibrary,
   createContentCatalog,
+  hasBothVoices,
   libraryFrom,
   lineWords,
   matchWords,
@@ -189,7 +190,7 @@ describe("the words of a line", () => {
   });
 
   test("are the same words in the next step, also behind a new one, and new ones match nothing", () => {
-    const [, second, third] = firstDays().words;
+    const [, second, third] = firstDays().words.filter(hasBothVoices);
     if (second === undefined || third === undefined || line === undefined) throw new TypeError();
     const [two, three, four] = [second.lines.male, third.lines.male, line.male].map(lineWords);
     if (two === undefined || three === undefined || four === undefined) throw new TypeError();

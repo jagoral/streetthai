@@ -9,6 +9,7 @@ import {
 } from "./map-lines.ts";
 import type { EarlierReport } from "./parse/item-report.ts";
 import type { ApprovedLibrary } from "./recording-gate.ts";
+import { onlyItems } from "./recording-plan.ts";
 import { packToRecord } from "./retake.ts";
 import { voiceLine } from "./voicing.ts";
 
@@ -110,14 +111,3 @@ export async function recordPack(
 
 /** The failure in a report that is saved while its item is still recorded. */
 const unfinished = "The run ended before every line had its clip.";
-
-function onlyItems(pack: StudioPack, only: readonly string[] | undefined): StudioPack {
-  if (only === undefined) return pack;
-  return {
-    ...pack,
-    phrases: pack.phrases.filter(({ id }) => only.includes(id)),
-    prices: pack.prices.filter(({ id }) => only.includes(id)),
-    dishes: pack.dishes.filter(({ slug }) => only.includes(slug)),
-    words: pack.words.filter(({ id }) => only.includes(id)),
-  };
-}

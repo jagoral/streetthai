@@ -10,7 +10,7 @@ import {
   stallWishes,
 } from "./data/stall-talk.ts";
 import { isReal, voiced, type ConversationCard } from "./first-conversation.ts";
-import type { Dish, PhraseCard, WordCard } from "./schema.ts";
+import { hasBothVoices, type Dish, type PackWord, type PhraseCard } from "./schema.ts";
 
 /** What the Learner and the seller say to each other at the drinks stall. */
 export interface StallTalk {
@@ -69,7 +69,10 @@ const stallPhraseIds: readonly string[] = [
  */
 export function stallTalkFrom(packs: readonly StallSource[]): StallTalk | undefined {
   const phrases = packs.flatMap((pack) => pack.phrases).filter(isReal);
-  const words = packs.flatMap((pack) => pack.words).filter(isReal);
+  const words = packs
+    .flatMap((pack) => pack.words)
+    .filter(isReal)
+    .filter(hasBothVoices);
   const dishes = packs.flatMap((pack) => pack.dishes).filter(isReal);
   const phrase = (id: string) => voiced(phrases.find((card) => card.id === id));
   const reply = ({ to, meaning }: SellerLine) => {
@@ -153,7 +156,7 @@ export function stallTalkFrom(packs: readonly StallSource[]): StallTalk | undefi
 /** The part of a pack that can hold a line of the talk. */
 export interface StallSource {
   readonly phrases: readonly PhraseCard[];
-  readonly words: readonly WordCard[];
+  readonly words: readonly PackWord[];
   readonly dishes: readonly Dish[];
 }
 

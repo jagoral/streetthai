@@ -1,6 +1,7 @@
 import { readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import {
+  hasBothVoices,
   indexOf,
   lineWords,
   parseStudioPack,
@@ -70,7 +71,7 @@ const published = await Promise.all(
   ),
 );
 const cards = published.flatMap(({ phrases }) => phrases);
-const wordCards = published.flatMap(({ words }) => words);
+const wordCards = published.flatMap(({ words }) => words).filter(hasBothVoices);
 const made = [...topics.map(packOf), ...wordSets.map(setPack), introPack()];
 const filled = [...made, ...published.filter(({ id }) => made.every((pack) => pack.id !== id))];
 

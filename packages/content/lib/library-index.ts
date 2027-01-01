@@ -7,6 +7,7 @@ import { holdsStallLine, stallTalkFrom } from "./stall-talk.ts";
 import { lineWords, matchWords, type LineWord } from "./line-words.ts";
 import {
   buildUpSchema,
+  hasBothVoices,
   mostReplies,
   packTopicSchema,
   packWordSetSchema,
@@ -17,11 +18,11 @@ import {
   type BuildUp,
   type BuildUpStep,
   type PackTopic,
+  type PackWord,
   type PackWordSet,
   type StudioPack,
   type Syllable,
   type Voice,
-  type WordCard,
   type WordLine,
 } from "./schema.ts";
 
@@ -110,7 +111,7 @@ export function parseLibraryIndex(input: unknown): LibraryIndex {
 
 /** Makes the index of `packs`. The pipeline writes it to `src/content/index.json`. */
 export function indexOf(packs: readonly StudioPack[]): LibraryIndex {
-  const said = new Map(packs.flatMap(({ words, phrases }) => [...words, ...phrases].map(spoken)));
+  const said = spokenCards(packs);
   const isWholeConversation = holdsConversation(packs);
   const stallTalkPacks = holdersOfStallTalk(packs);
   const steps = new Set(packs.flatMap(({ buildUps }) => buildUps.flatMap(stepIds)));
@@ -144,6 +145,7 @@ export function indexOf(packs: readonly StudioPack[]): LibraryIndex {
       })),
       words: words
         .filter((word) => topic !== undefined || isSoundIntroWord(word) || steps.has(word.id))
+        .filter(hasBothVoices)
         .map((word) => ({
           id: word.id,
           status: word.status,
@@ -199,9 +201,13 @@ export interface SpokenCard {
   readonly lines: Readonly<Record<Voice, WordLine>>;
 }
 
-/** A card beside its id, for a map. */
-export function spoken(card: SpokenCard): readonly [string, SpokenCard] {
-  return [card.id, card];
+/** The words and phrases of `packs` that both voices say, by id. */
+export function spokenCards(packs: readonly StudioPack[]): ReadonlyMap<string, SpokenCard> {
+  return new Map(
+    packs
+      .flatMap(({ words, phrases }): SpokenCard[] => [...words.filter(hasBothVoices), ...phrases])
+      .map((card) => [card.id, card]),
+  );
 }
 
 function indexedBuildUp(
@@ -218,9 +224,10 @@ function indexedBuildUp(
 
 function indexedWordSet(
   { note: _note, ...wordSet }: PackWordSet,
-  words: readonly WordCard[],
+  words: readonly PackWord[],
 ): NonNullable<IndexedPack["wordSet"]> {
-  return { ...wordSet, voiced: words.filter(isVoiced).map((word) => word.status) };
+  const voiced = words.filter(hasBothVoices).filter(isVoiced);
+  return { ...wordSet, voiced: voiced.map((word) => word.status) };
 }
 
 function counted({ status: review }: z.infer<typeof countedSchema>): z.infer<typeof countedSchema> {

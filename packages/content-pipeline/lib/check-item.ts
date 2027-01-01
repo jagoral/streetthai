@@ -5,17 +5,17 @@ import {
   voices,
   wordCardSchema,
   type Dish,
+  type PackWord,
   type PhraseCard,
   type PriceItem,
   type Voice,
-  type WordCard,
 } from "@streetthai/content";
 import type { z } from "zod";
 import type { DishBrief, PhraseBrief, PriceBrief, WordBrief } from "./parse/manifest.ts";
 import {
-  femaleLineProblems,
   lineProblems,
   meaningProblems,
+  ownLineProblems,
   sharedLineProblems,
   spacingProblems,
   spokenBy,
@@ -75,24 +75,35 @@ export function checkPhrase(brief: PhraseBrief, text: string): Check<PhraseCard>
   );
 }
 
-/** Checks a single word or a Build-up step, which may stand without a polite particle. */
-export function checkWord(brief: WordBrief, text: string): Check<WordCard> {
+/**
+ * Checks a single word, a Build-up step or a line of a talk, each of which may stand without a polite
+ * particle. A line that one person says gets only their voice.
+ */
+export function checkWord(brief: WordBrief, text: string): Check<PackWord> {
   const parsed = parseGenerated(generatedSchemas.word, text);
   if (!parsed.ok) return parsed;
-  const { meaning, line, female = line } = parsed.value;
+  const { meaning, line, female } = parsed.value;
+  const { voice: only } = brief;
+  const herLine = female ?? line;
   return judge(
-    learnerLineProblems(line, female, "optional"),
+    only === undefined
+      ? learnerLineProblems(line, herLine, "optional")
+      : oneVoiceProblems(only, line, female),
     wordCardSchema,
     {
       id: brief.id,
       status: "generated",
       meaning,
       lines: {
-        male: spokenBy("male", brief.sentence, line),
-        female: spokenBy("female", brief.sentence, female),
+        ...(only === "female" ? {} : { male: spokenBy("male", brief.sentence, line) }),
+        ...(only === "male" ? {} : { female: spokenBy("female", brief.sentence, herLine) }),
       },
     },
-    ({ lines }) => voices.flatMap((voice) => stageFitProblems(`${voice} line`, lines[voice])),
+    ({ lines }) =>
+      voices.flatMap((voice) => {
+        const spoken = lines[voice];
+        return spoken === undefined ? [] : stageFitProblems(`${voice} line`, spoken);
+      }),
   );
 }
 
@@ -155,7 +166,24 @@ function learnerLineProblems(
     ...own,
     ...lineProblems("female", female, particleRule),
     ...meaningProblems("female", female),
-    ...femaleLineProblems("female", female),
+    ...ownLineProblems("female", "female", female),
+  ];
+}
+
+function oneVoiceProblems(
+  voice: Voice,
+  line: GeneratedLine,
+  female: GeneratedLine | undefined,
+): readonly string[] {
+  return [
+    ...lineProblems("line", line, "optional"),
+    ...meaningProblems("line", line),
+    ...ownLineProblems("line", voice, line),
+    ...(female === undefined
+      ? []
+      : [
+          `female: only a ${voice === "male" ? "man" : "woman"} says this line, so leave "female" out.`,
+        ]),
   ];
 }
 

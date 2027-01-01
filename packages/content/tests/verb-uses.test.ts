@@ -1,6 +1,12 @@
 import { expect, test } from "vitest";
 import { committedLibrary } from "../committed.ts";
-import { createContentCatalog, lineWords, parseStudioPack, voices } from "../index.ts";
+import {
+  createContentCatalog,
+  hasBothVoices,
+  lineWords,
+  parseStudioPack,
+  voices,
+} from "../index.ts";
 import { notOrQuestion } from "../not-or-question.ts";
 import { hobbyUses, verbLinesOf, verbUses } from "../verb-lines.ts";
 
@@ -61,6 +67,7 @@ test("the marked word is the verb in both voices, and drinking is also said with
 test("all words of a hobby are marked, in both voices", () => {
   const spellings = packs
     .flatMap(({ words }) => words)
+    .filter(hasBothVoices)
     .filter(({ id }) => lines.some(({ verb }) => verb === id && id in hobbyUses))
     .map(({ id, lines: said }) => `${id} ${spellingOf(lineWords(said.male))}`);
   expect(markedIn(hobbyUses)).toEqual(spellings);

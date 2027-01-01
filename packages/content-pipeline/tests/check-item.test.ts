@@ -312,6 +312,41 @@ describe("checkWord", () => {
   });
 });
 
+describe("a line that one person of a talk says", () => {
+  const friend = "เพื่อน=pʉ̂an:f=friend ผม=pǒm:r=my *";
+
+  test("has only the voice of that person, with the polite word of that voice", () => {
+    const lineOf = (voice: "male" | "female") => {
+      const check = checkWord({ ...marketWord, voice }, generatedWord({ line: learnerLine }));
+      return check.ok ? check.item.lines : check.problems;
+    };
+    expect(lineOf("male")).toEqual({ male: expect.objectContaining({ thai: "จอดตลาดครับ" }) });
+    expect(lineOf("female")).toEqual({ female: expect.objectContaining({ thai: "จอดตลาดค่ะ" }) });
+  });
+
+  test("may hold the word for I of that voice and no other", () => {
+    const hers = "เพื่อน=pʉ̂an:f=friend ฉัน=chán:h=my *";
+    const problemsOf = (voice: "male" | "female" | undefined, line: string) => {
+      const brief = { ...marketWord, ...(voice && { voice }) };
+      const check = checkWord(brief, generatedWord({ line }));
+      return check.ok ? [] : check.problems;
+    };
+    expect(problemsOf("male", friend)).toEqual([]);
+    expect(problemsOf("female", hers)).toEqual([]);
+    expect(problemsOf("female", friend)).toEqual(['line: a woman does not say "ผม".']);
+    expect(problemsOf("male", hers)).toEqual(['line: a man does not say "ฉัน".']);
+    expect(problemsOf(undefined, friend)).toEqual(['line: "ผม" fits one voice only.']);
+  });
+
+  test("has no second line for the other voice", () => {
+    const answer = generatedWord({ line: learnerLine, female: learnerLine });
+    expect(checkWord({ ...marketWord, voice: "male" }, answer)).toEqual({
+      ok: false,
+      problems: ['female: only a man says this line, so leave "female" out.'],
+    });
+  });
+});
+
 describe("checkPrice", () => {
   test("turns one line into a price in both voices", () => {
     expect(checkPrice(fortyBaht, generatedPrice())).toMatchObject({

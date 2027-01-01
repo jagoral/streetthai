@@ -1,14 +1,15 @@
 import * as z from "zod/mini";
-import { hasPreviewClip, isVoiced, spoken, type SpokenCard } from "./library-index.ts";
+import { hasPreviewClip, isVoiced, spokenCards, type SpokenCard } from "./library-index.ts";
 import { saysWords } from "./line-words.ts";
 import {
   dishSchema,
+  hasBothVoices,
   packWordSetSchema,
   reviewStatuses,
   voices,
+  type PackWord,
   type PackWordSet,
   type StudioPack,
-  type WordCard,
 } from "./schema.ts";
 
 const id = z.string().check(z.minLength(1));
@@ -48,7 +49,7 @@ export function parseLibraryLists(input: unknown): StoredLists {
  * `src/content/lists.json`, because they grow with every set and dish and Home needs none of them.
  */
 export function listsOf(packs: readonly StudioPack[]): StoredLists {
-  const said = new Map(packs.flatMap(({ words, phrases }) => [...words, ...phrases].map(spoken)));
+  const said = spokenCards(packs);
   return {
     wordSets: packs.flatMap(({ id: setId, wordSet, words }) =>
       wordSet === undefined ? [] : [{ id: setId, ...listedSet(wordSet, words, said) }],
@@ -68,11 +69,11 @@ export function listsOf(packs: readonly StudioPack[]): StoredLists {
 
 function listedSet(
   { note, endsOn }: PackWordSet,
-  words: readonly WordCard[],
+  words: readonly PackWord[],
   said: ReadonlyMap<string, SpokenCard>,
 ): Omit<StoredLists["wordSets"][number], "id"> {
   const phrase = said.get(endsOn);
-  const voiced = words.filter(isVoiced);
+  const voiced = words.filter(hasBothVoices).filter(isVoiced);
   const inPhrase = voiced.filter(
     ({ lines }) =>
       phrase !== undefined && voices.every((voice) => saysWords(phrase.lines[voice], lines[voice])),

@@ -135,12 +135,20 @@ export const phraseCardSchema = z
     }),
   );
 
-/** One spoken item that is not a Phrase Card: a single word, or a Build-up step of a few words. */
+/**
+ * One spoken item that is not a Phrase Card: a single word, a Build-up step of a few words, or a line of a
+ * talk. What a person of a talk says has one voice, theirs.
+ */
 export const wordCardSchema = z.strictObject({
   id: filled,
   status: z.enum(reviewStatuses),
   meaning: english,
-  lines: z.record(z.enum(voices), wordLineSchema).check(z.superRefine(eachMatchesItsVoice)),
+  lines: z
+    .partialRecord(z.enum(voices), wordLineSchema)
+    .check(
+      z.refine(hasAVoice, "A word needs a line in at least one voice."),
+      z.superRefine(eachMatchesItsVoice),
+    ),
 });
 
 /** A step says a word card or a Phrase Card, which may belong to another Topic. */
@@ -166,13 +174,12 @@ export const priceItemSchema = z.strictObject({
   id: filled,
   status: z.enum(reviewStatuses),
   amount: z.int().check(z.positive()),
-  lines: z.partialRecord(z.enum(voices), vendorLineSchema).check(
-    z.refine(
-      (lines) => Object.keys(lines).length > 0,
-      "A price needs a line in at least one voice.",
+  lines: z
+    .partialRecord(z.enum(voices), vendorLineSchema)
+    .check(
+      z.refine(hasAVoice, "A price needs a line in at least one voice."),
+      z.superRefine(eachMatchesItsVoice),
     ),
-    z.superRefine(eachMatchesItsVoice),
-  ),
 });
 
 /** What comes on the plate, in English: the main things of the dish and never everything in it. */
@@ -356,7 +363,17 @@ export type VendorLine = z.infer<typeof vendorLineSchema>;
 
 export type WordLine = z.infer<typeof wordLineSchema>;
 
-export type WordCard = z.infer<typeof wordCardSchema>;
+/** A word as its pack holds it, in both voices or in one. */
+export type PackWord = z.infer<typeof wordCardSchema>;
+
+/** A word that both voices say. Wherever a Learner has chosen a voice, only these may stand. */
+export interface WordCard extends PackWord {
+  lines: Record<Voice, WordLine>;
+}
+
+export function hasBothVoices(word: PackWord): word is WordCard {
+  return voices.every((voice) => word.lines[voice] !== undefined);
+}
 
 export type BuildUp = z.infer<typeof buildUpSchema>;
 
@@ -462,6 +479,10 @@ interface VoiceCheckedLine {
   readonly thai: string;
   readonly particle?: Particle | undefined;
   readonly syllables: readonly Syllable[];
+}
+
+function hasAVoice(lines: Partial<Readonly<Record<Voice, VoiceCheckedLine>>>): boolean {
+  return Object.keys(lines).length > 0;
 }
 
 function eachMatchesItsVoice(

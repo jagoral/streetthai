@@ -6,7 +6,7 @@ import {
   type VendorLine,
   type Voice,
   voices,
-  type WordCard,
+  type PackWord,
 } from "@streetthai/content";
 import { cardsOf, libraryItems, refusedCards, type LibraryItem } from "./library-item.ts";
 import type { Library } from "./library.ts";
@@ -147,16 +147,20 @@ function withNewEnglish(card: LibraryCard, item: LibraryItem | undefined): Libra
   return withWordEnglish(withPriceWords(withNewWords(card, item), item), item);
 }
 
-/** A word with the English of its approved text, when both voices sound the same syllable for syllable. */
+/** A word with the English of its approved text, when it has the same voices and they sound the same syllable for syllable. */
 function withWordEnglish(card: LibraryCard, item: LibraryItem | undefined): LibraryCard {
   const text = item?.card;
   if (!isWord(card) || text === undefined || !isWord(text)) return card;
   if (item?.state !== "approved" && item?.ai?.verdict !== "approve") return card;
   if (!voices.every((voice) => soundsSame(card.lines[voice], text.lines[voice]))) return card;
-  return { ...text, status: card.status, lines: withClips(text.lines, card.lines) };
+  const lines = voices.flatMap((voice) => {
+    const [written, clip] = [text.lines[voice], card.lines[voice]?.clip];
+    return written === undefined ? [] : [[voice, clip ? { ...written, clip } : written] as const];
+  });
+  return { ...text, status: card.status, lines: Object.fromEntries(lines) };
 }
 
-function isWord(card: LibraryCard): card is WordCard {
+function isWord(card: LibraryCard): card is PackWord {
   return "lines" in card && !("replyVariants" in card) && !("amount" in card);
 }
 
@@ -221,8 +225,8 @@ function withClips<Line extends VendorLine>(
   return { male: withClip("male"), female: withClip("female") };
 }
 
-function soundsSame(line: VendorLine, other: VendorLine): boolean {
-  return soundsOf(line) === soundsOf(other);
+function soundsSame(line: VendorLine | undefined, other: VendorLine | undefined): boolean {
+  return (line && soundsOf(line)) === (other && soundsOf(other));
 }
 
 function soundsOf({ thai, syllables }: VendorLine): string {

@@ -54,6 +54,8 @@ export type SaidText = readonly string[];
 export interface ReviewEntry {
   readonly id: string;
   readonly textHash: string | null;
+  /** Who says it, when that is not the Learner. */
+  readonly speaker: string | null;
   readonly intent: string;
   readonly isFree: boolean;
   readonly state: LibraryItem["state"];
@@ -155,6 +157,7 @@ function entryOf(item: LibraryItem, { nativeList, replyMeanings }: Library): Rev
   return {
     id,
     textHash: hash ?? null,
+    speaker: brief.kind === "word" ? (brief.speaker ?? null) : null,
     intent: intentOf(brief),
     isFree: brief.kind === "phrase" && item.topic.about?.access === "free",
     state,
@@ -162,7 +165,7 @@ function entryOf(item: LibraryItem, { nativeList, replyMeanings }: Library): Rev
     meaning: card === undefined ? null : meaningOf(card),
     tip: isPhrase ? card.tip : null,
     cue: isPhrase ? (card.cue ?? null) : null,
-    line: male,
+    line: male ?? female,
     female:
       male !== null && female !== null && differsByMoreThanParticle(male, female) ? female : null,
     backTranslation: review?.backTranslation.line ?? null,

@@ -33,8 +33,8 @@ export async function openSpendingBook(
   run: string,
   sources: readonly LibrarySource[],
 ): Promise<SpendingBook> {
-  const folder = join(await sharedGitFolder(root), "content-spending");
-  const shared = join(folder, "spending.json");
+  const folder = await sharedFolder(root);
+  const shared = join(folder, sharedCount);
   const lock = join(folder, "lock");
   await mkdir(folder, { recursive: true });
   await writeFile(lock, run, { flag: "wx" }).catch(async (error: unknown) => {
@@ -43,10 +43,8 @@ export async function openSpendingBook(
   });
   const close = () => rm(lock, { force: true });
   try {
-    const files = await Promise.all(sources.map(async (source) => committed(source)));
-    if (existsSync(shared)) files.push(await readFile(shared, "utf8"));
     return {
-      spent: allRuns(files.map(parseSpending)),
+      spent: await readSpending(root, sources),
       close,
       async save(spending) {
         const text = `${JSON.stringify(spending, null, 2)}\n`;
@@ -59,6 +57,19 @@ export async function openSpendingBook(
     throw error;
   }
 }
+
+/** What every run cost, as `openSpendingBook` counts it, for somebody who only looks. */
+export async function readSpending(
+  root: string,
+  sources: readonly LibrarySource[],
+): Promise<Spending> {
+  const files = await Promise.all(sources.map(async (source) => committed(source)));
+  const shared = join(await sharedFolder(root), sharedCount);
+  if (existsSync(shared)) files.push(await readFile(shared, "utf8"));
+  return allRuns(files.map(parseSpending));
+}
+
+const sharedCount = "spending.json";
 
 async function committed(source: LibrarySource): Promise<string> {
   const file = await source.read(libraryFiles.spending);
@@ -82,8 +93,8 @@ async function writeWhole(file: string, text: string): Promise<void> {
   await rename(`${file}.new`, file);
 }
 
-async function sharedGitFolder(root: string): Promise<string> {
+async function sharedFolder(root: string): Promise<string> {
   const args = ["-C", root, "rev-parse", "--git-common-dir"];
   const { stdout } = await promisify(execFile)("git", args);
-  return resolve(root, stdout.trim());
+  return join(resolve(root, stdout.trim()), "content-spending");
 }

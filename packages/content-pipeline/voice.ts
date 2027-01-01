@@ -12,6 +12,7 @@ import {
   createElevenLabsAligner,
   creditLimit,
   draftDir,
+  estimateTopic,
   libraryFiles,
   limited,
   parseItemReport,
@@ -21,48 +22,75 @@ import {
   requiredEnv,
   type CreditMeter,
   type EarlierReport,
+  type RecordedTopic,
   type Recorder,
   type RunFfmpeg,
 } from "./index.ts";
 
 const {
   positionals: [topicId, ...only],
-  values: { retake: retakes = [] },
+  values: { retake: retakes = [], estimate: isEstimate = false },
 } = parseArgs({
   allowPositionals: true,
-  options: { retake: { type: "string", multiple: true } },
+  options: { retake: { type: "string", multiple: true }, estimate: { type: "boolean" } },
 });
 if (topicId === undefined) {
   throw new PipelineSetupError(
-    "Name a Topic: bun run content:voice <topic>, and items for a sample: <topic> <id>..., or a published clip to record again: <topic> --retake <clip>",
+    "Name a Topic: bun run content:voice <topic>, and items for a sample: <topic> <id>..., or a published clip to record again: <topic> --retake <clip>. With --estimate it only says what that costs, from this checkout.",
   );
 }
 if (retakes.length > 0 && only.length > 0) {
   throw new PipelineSetupError("A sample and a retake are two runs. Name items or --retake clips.");
 }
 const folder = draftDir(topicId);
-const { pack, reports, held, credits } = await recordTopic(
-  repoRoot,
-  {
-    topicId,
-    startedAt: new Date().toISOString(),
-    earlierReports: await savedReports(join(folder, "reports")),
-    retakes,
-    ...(only.length > 0 && { only }),
-  },
-  createRecorder,
-).finally(() =>
-  console.log(`If ${libraryFiles.spending} changed, commit it: it counts the credits.`),
-);
-for (const { id, failure } of reports) {
-  if (failure !== null) console.log(`FAIL ${id}: ${failure}`);
+const run = {
+  topicId,
+  earlierReports: await savedReports(join(folder, "reports")),
+  retakes,
+  ...(only.length > 0 && { only }),
+};
+if (isEstimate) await estimate();
+else await record();
+
+async function estimate(): Promise<void> {
+  const { spoken, later, held, credits } = await estimateTopic(repoRoot, run);
+  let sum = 0;
+  for (const [index, { id, voices, credits: cost }] of spoken.entries()) {
+    sum += cost;
+    console.log([index + 1, id, voices.join(" + "), cost, sum].join("\t"));
+  }
+  printWaiting(held, later);
+  printCredits(credits);
 }
-for (const { id, reasons } of held) console.log([`HELD ${id}`, ...reasons].join("\n  - "));
-console.log(`Recorded ${reports.length} items of ${topicId}: ${folder}`);
-console.log(
-  `Expected ${credits.estimated} credits. All runs together cost ${credits.spent} of ${creditLimit}.`,
-);
-if (!pack.automatedChecksPassed) process.exitCode = 1;
+
+async function record(): Promise<void> {
+  const startedAt = new Date().toISOString();
+  const { pack, reports, held, later, credits } = await recordTopic(
+    repoRoot,
+    { ...run, startedAt },
+    createRecorder,
+  ).finally(() =>
+    console.log(`If ${libraryFiles.spending} changed, commit it: it counts the credits.`),
+  );
+  for (const { id, failure } of reports) {
+    if (failure !== null) console.log(`FAIL ${id}: ${failure}`);
+  }
+  printWaiting(held, later);
+  console.log(`Recorded ${reports.length} items of ${run.topicId}: ${folder}`);
+  printCredits(credits);
+  if (!pack.automatedChecksPassed) process.exitCode = 1;
+}
+
+function printWaiting(held: RecordedTopic["held"], later: RecordedTopic["later"]): void {
+  for (const { id, reasons } of held) console.log([`HELD ${id}`, ...reasons].join("\n  - "));
+  for (const { id, credits: cost } of later) {
+    console.log(`LATER ${id}: its ${cost} credits no longer fit.`);
+  }
+}
+
+function printCredits({ estimated, spent }: RecordedTopic["credits"]): void {
+  console.log(`Expected ${estimated} credits. All runs together cost ${spent} of ${creditLimit}.`);
+}
 
 async function createRecorder(meter: CreditMeter): Promise<Recorder> {
   const elevenLabs = { apiKey: requiredEnv("ELEVENLABS_API_KEY"), fetch, meter };

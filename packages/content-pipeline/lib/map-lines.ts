@@ -2,12 +2,12 @@ import {
   voices,
   type Clip,
   type Dish,
+  type PackWord,
   type PhraseCard,
   type PriceItem,
   type StudioPack,
   type Syllable,
   type Voice,
-  type WordCard,
 } from "@streetthai/content";
 import { settleAll } from "./settle.ts";
 
@@ -31,7 +31,7 @@ export interface NamedLine extends Pick<LinePlace, "name" | "voice"> {
 }
 
 /** Any item the library holds. */
-export type LibraryCard = PhraseCard | PriceItem | Dish | WordCard;
+export type LibraryCard = PhraseCard | PriceItem | Dish | PackWord;
 
 /** Returns a line changed or as it was. It never changes which fields the line has. */
 export type ChangeLine = <Line extends VoicedLine>(line: Line, place: LinePlace) => Promise<Line>;
@@ -84,27 +84,15 @@ export async function mapPhraseLines(card: PhraseCard, change: ChangeLine): Prom
 }
 
 export async function mapPriceLines(item: PriceItem, change: ChangeLine): Promise<PriceItem> {
-  const { male, female } = item.lines;
-  const place = (voice: Voice) => ({ name: `${item.id}-${voice}`, voice, rides: false });
-  const [said, saidByWoman] = await settleBoth(
-    male === undefined ? Promise.resolve(male) : change(male, place("male")),
-    female === undefined ? Promise.resolve(female) : change(female, place("female")),
-  );
-  return {
-    ...item,
-    lines: {
-      ...(said === undefined ? {} : { male: said }),
-      ...(saidByWoman === undefined ? {} : { female: saidByWoman }),
-    },
-  };
+  return { ...item, lines: await mapOwnVoices(item.id, item.lines, change, false) };
 }
 
 export async function mapDishLines(dish: Dish, change: ChangeLine): Promise<Dish> {
   return { ...dish, sentences: await mapVoices(dish.slug, dish.sentences, change) };
 }
 
-export async function mapWordLines(word: WordCard, change: ChangeLine): Promise<WordCard> {
-  return { ...word, lines: await mapVoices(word.id, word.lines, change) };
+export async function mapWordLines(word: PackWord, change: ChangeLine): Promise<PackWord> {
+  return { ...word, lines: await mapOwnVoices(word.id, word.lines, change, true) };
 }
 
 async function mapVoices<Line extends VoicedLine>(
@@ -117,6 +105,24 @@ async function mapVoices<Line extends VoicedLine>(
     change(lines.female, { name: `${name}-female`, voice: "female", rides: true }),
   );
   return { male, female };
+}
+
+/** Changes the lines of an item that not every voice has to say. */
+async function mapOwnVoices<Line extends VoicedLine>(
+  name: string,
+  { male, female }: Readonly<Partial<Record<Voice, Line>>>,
+  change: ChangeLine,
+  rides: boolean,
+): Promise<Partial<Record<Voice, Line>>> {
+  const place = (voice: Voice) => ({ name: `${name}-${voice}`, voice, rides });
+  const [said, saidByWoman] = await settleBoth(
+    male === undefined ? Promise.resolve(male) : change(male, place("male")),
+    female === undefined ? Promise.resolve(female) : change(female, place("female")),
+  );
+  return {
+    ...(said === undefined ? {} : { male: said }),
+    ...(saidByWoman === undefined ? {} : { female: saidByWoman }),
+  };
 }
 
 async function settleBoth<First, Second>(

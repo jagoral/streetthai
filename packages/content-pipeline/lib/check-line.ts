@@ -52,9 +52,18 @@ export function sharedLineProblems(where: string, line: GeneratedLine): readonly
     .map(({ thai }) => `${where}: "${thai}" fits one voice only.`);
 }
 
-/** Problems in a line that only the female voice says. */
-export function femaleLineProblems(where: string, line: GeneratedLine): readonly string[] {
-  return line.words.some(saysMaleI) ? [`${where}: a woman does not say "${malePronoun}".`] : [];
+/** Problems in a line that only one voice says. */
+export function ownLineProblems(
+  where: string,
+  voice: Voice,
+  line: GeneratedLine,
+): readonly string[] {
+  const [who, isWrong] =
+    voice === "female"
+      ? ["a woman", saysMaleI]
+      : ["a man", ({ thai }: GeneratedWord) => thai === femalePronoun];
+  const wrong = line.words.find(isWrong);
+  return wrong === undefined ? [] : [`${where}: ${who} does not say "${wrong.thai}".`];
 }
 
 export interface SpokenLine {

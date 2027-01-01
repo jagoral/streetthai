@@ -1,4 +1,4 @@
-import { parseStudioPack } from "@streetthai/content";
+import { hasBothVoices, parseStudioPack } from "@streetthai/content";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import frozenPairs from "../../../src/content/fixtures/opposites.json";
@@ -66,7 +66,7 @@ test("near and far have the same sounds in another tone", () => {
   expect(near).toEqual(far);
 });
 
-const pairs = parseStudioPack(frozenPairs).words;
+const pairs = parseStudioPack(frozenPairs).words.filter(hasBothVoices);
 
 function compared(meaning: string) {
   return page.getByRole("button", { name: new RegExp(`^Compare ${meaning},`) });

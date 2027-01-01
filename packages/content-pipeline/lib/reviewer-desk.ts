@@ -11,6 +11,7 @@ import {
   type Review,
 } from "./parse/library-records.ts";
 import { parseGenerated } from "./parse/generated.ts";
+import { speakerOf } from "./prompts.ts";
 import { ownerPage, type ReviewEntry } from "./review-page-data.ts";
 
 export interface ReviewRequests {
@@ -150,7 +151,7 @@ function scoreRequest(
   const { intent, meaning, tip, cue, line, female, replies } = entry;
   const facts = [
     ["Where it is said", situationOf(brief)],
-    ["The learner wants to", intent],
+    [`${speakerIn(brief)} wants to`, intent],
     ["Meaning on the card", meaning],
     ["Said when", cue],
     ["Tip", tip],
@@ -183,6 +184,11 @@ export function situationOf(brief: LibraryItem["brief"]): string {
     case "word":
       return brief.situation;
   }
+}
+
+/** Who says the line of an item. */
+export function speakerIn(brief: LibraryItem["brief"]): string {
+  return speakerOf(brief.kind === "word" ? brief : {});
 }
 
 async function save(folder: string, path: string, content: string): Promise<void> {
