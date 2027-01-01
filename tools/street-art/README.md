@@ -75,7 +75,7 @@ The colour is the mood of their place, not one flat pastel. Golf's gloves never 
 - **Never a drawn person,** also no hand, shadow or back of one. Things tell who was there.
 - **No colour near a tone colour, no thick coloured stroke with round ends and no round red ball,** because these mean something in this app. `check.ts` measures the colours.
 - **No text, flags, Thai money, royal symbols, alcohol, brands, monks or temples.** No animal above words that name people, and no feet point at a head. A picture of food never promises that something is not in a dish.
-- **No empty shoes beside water or a railing,** because they look as if somebody had jumped. Only `days/next-nobody` still has slippers in front of one.
-- **No moth besides the small one on the gecko's wall,** because for many Thai families a moth in the house is a visit from a dead relative.
+- **No empty shoes beside water or a railing,** because they look as if somebody had jumped.
+- **No moth besides the small one on the gecko's wall,** because for some Thai families a large moth in the house may be a visit from a dead relative.
 - **A part that may move later is a group of its own,** drawn around its joint: `<g data-part="umbrella">`.
 - **Only `g`, `path`, `rect`, `circle`, `ellipse` and a nested `svg`.** No `id`, `class`, gradient, mask or filter, so a drawing works at every place, also twice on one page.

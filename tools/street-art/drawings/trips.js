@@ -257,6 +257,17 @@ const MARKET = {
     sh: "#d45a50",
     bulb: "#fffbe6",
     rope: "#fff0e2",
+    b1: "#dba565",
+    b2: "#a9683f",
+    b3: "#f6d79c",
+    b4: "#7c4636",
+    leaf: "#2f7a72",
+    w1: "#f3ecfc",
+    w2: "#bcaede",
+    w3: "#ffffff",
+    e1: "#eda33f",
+    e2: "#c8742f",
+    e3: "#a65527",
   },
   dark: {
     sky: "#12334a",
@@ -317,8 +328,64 @@ const MARKET = {
     sh: "#9a3c50",
     bulb: "#fffbe6",
     rope: "#ffd6ae",
+    b1: "#c98d58",
+    b2: "#8a4f3c",
+    b3: "#f3c98e",
+    b4: "#5a2f38",
+    leaf: "#2c7560",
+    w1: "#d9d0ef",
+    w2: "#8b80b8",
+    w3: "#fff6e4",
+    e1: "#e79a55",
+    e2: "#bf6c34",
+    e3: "#8f4828",
   },
 };
+// small pineapple pies, each in its own clear bag with pressed ends, upright in a flat bamboo basket with a banana leaf
+const TEETH = [-9, -6, -3, 0, 3, 6, 9],
+  BAG = `M${TEETH.map((x, i) => `${x} ${i % 2 ? -12 : -13.6}`).join("L")}Q8-10 9.4 0T9 13.6H-9Q-8 10-9.4 0T-9-13.6Z`;
+const pie = (C, x, y, k, rot) =>
+  put(
+    x,
+    y,
+    fill(BAG, C.w1) +
+      fill("M-9-13.6L-6-12Q-5 0-6 13.6H-9Q-8 10-9.4 0T-9-13.6Z", C.w2) +
+      line("M-8.2-9.6H8.2", 1, C.w2) +
+      fill("M0-7.6C5-7.6 7-4.5 7 1S5 9 0 9-7 6.5-7 1-5-7.6 0-7.6Z", C.e2) +
+      fill(
+        "M.8-7.4C5-7.2 7-4.5 7 1 7 4.6 5.6 7.2 2.6 7.6-3 7.8-5.2 5-5.2.4-5.2-4.6-3-7.4.8-7.4Z",
+        C.e1,
+      ) +
+      line("M-6.2-2.4L1.8 7.6M-1.8-7L6.4 3M6.2-2.4L-1.8 7.6M1.8-7L-6.4 3", 0.9, C.e3) +
+      fill("M5.6-8.4H7.8Q8.6-3 8 3L6.8 1.4Q7-4 5.6-8.4Z", C.w3),
+    rot,
+    k,
+  );
+const basket = (C, x, y, k) =>
+  put(
+    x,
+    y,
+    egg(0, -10, 38, 5.6, C.b4) +
+      egg(0, -10.4, 34, 4.6, C.leaf) +
+      [
+        [-12, -23.5, -6],
+        [11, -23.5, 5],
+        [-21.5, -17, -9],
+        [0, -16, 1],
+        [21.5, -17, 9],
+      ]
+        .map(([X, Y, a]) => pie(C, X, Y, 1.12, a))
+        .join("") +
+      fill("M-38-10Q-36-1-27 1H27Q36-1 38-10 24-4.6 0-4.6T-38-10Z", C.b1) +
+      line(
+        "M-33-7L-29 .5M-23-5.5L-20 1M-11.5-4.5L-10 1M0-4.5V1M11.5-4.5L10 1M23-5.5L20 1M33-7L29 .5",
+        3,
+        C.b2,
+      ) +
+      line("M-38-10Q-24-4.6 0-4.6T38-10", 2.8, C.b3),
+    0,
+    k,
+  );
 // far rows of the heap: two flat tones and a crown
 const SHADE = "M-2.5-12.4C-12-11.5-13.5 7-6.2 12-3.5 13.6-1.5 13.4 0 13.4-7 8-7.5-6-2.5-12.4Z",
   MARKS =
@@ -394,7 +461,6 @@ const market = ({ format, theme }) => {
         [195, 80, -5],
         [224, 82, 6, 1],
         [250, 86, -5, 1],
-        [128, 108, -7],
         [157, 109, 6],
         [186, 108, -4],
         [271, 106, 6],
@@ -552,19 +618,19 @@ const market = ({ format, theme }) => {
     ? fill("M108 137H326L348 160H82Z", C.cloth) +
       fill("M190 137H326L348 160H152Z", C.cloth2) +
       fill("M82 160H348V168H82Z", C.cloth3) +
-      egg(158, 155.5, 34, 3.2, C.sh) +
-      egg(214, 153, 26, 3.6, C.sh) +
-      egg(272, 155, 26, 3, C.sh) +
-      pine(C, 233, 124, 2.1, 4) +
-      pine(C, 173, 136.5, 1.95, -84) +
-      scale(C, 293, 155, 0.58)
-    : fill("M42 85H156L172 106H26Z", C.cloth) +
-      fill("M88 85H156L172 106H72Z", C.cloth2) +
-      fill("M26 106H172V112H26Z", C.cloth3) +
-      egg(68, 101.5, 24, 3, C.sh) +
-      egg(119, 102, 20, 2.4, C.sh) +
-      pine(C, 82, 78, 1.75, -4) +
-      scale(C, 133, 102, 0.47);
+      egg(117, 150, 24, 3.2, C.sh) +
+      egg(197, 156.5, 50, 3.2, C.sh) +
+      egg(274, 155, 24, 3, C.sh) +
+      pine(C, 133, 122, 2.1, -4) +
+      basket(C, 212, 155.5, 1.28) +
+      scale(C, 296, 155, 0.58)
+    : fill("M34 85H156L172 106H18Z", C.cloth) +
+      fill("M82 85H156L172 106H66Z", C.cloth2) +
+      fill("M18 106H172V112H18Z", C.cloth3) +
+      egg(66, 103.5, 42, 2.6, C.sh) +
+      egg(126, 102, 18, 2.4, C.sh) +
+      basket(C, 78, 102.5, 1.08) +
+      scale(C, 137, 102, 0.47);
   return `<svg viewBox="0 0 ${W} ${H}">${s}</svg>`;
 };
 
@@ -906,8 +972,8 @@ const sea = ({ format, theme }) => {
           [38, 22],
         ]
           .map(
-            ([y, w2], i) =>
-              `M${-w2} ${y}Q${i % 2 ? 3 : -4} ${y - 2.5} ${w2} ${y} ${i % 2 ? -4 : 3} ${y + 3} ${-w2} ${y}Z`,
+            ([y, w4], i) =>
+              `M${-w4} ${y}Q${i % 2 ? 3 : -4} ${y - 2.5} ${w4} ${y} ${i % 2 ? -4 : 3} ${y + 3} ${-w4} ${y}Z`,
           )
           .join(""),
         C.path,
