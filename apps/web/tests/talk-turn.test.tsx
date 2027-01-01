@@ -164,7 +164,10 @@ test("rule 9: a missed word and the line once more are still one turn with one r
 
 test("rule 24: after 15 seconds of speaking the last dot is still empty", async () => {
   const { world } = await openEvening();
-  await fingerOn(speak).down();
+  const finger = fingerOn(speak);
+  await finger.down();
+  pass(world, 100);
+  await finger.up();
   await expect.element(done).toBeVisible();
 
   pass(world, 15_000);
@@ -173,7 +176,6 @@ test("rule 24: after 15 seconds of speaking the last dot is still empty", async 
   await new Promise((resolve) => setTimeout(resolve, 20));
   expect(filledDots()).toBe(15);
   expect(dots()).toHaveLength(16);
-  await fingerOn(done).up();
 });
 
 test("while the Learner speaks the voice stops, the buttons beside go, and nothing moves", async () => {
