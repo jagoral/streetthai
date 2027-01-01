@@ -453,4 +453,39 @@ export const factChecks: readonly FactCheck[] = [
     ],
     date: "2026-12-27",
   },
+  {
+    id: "word-hurts",
+    textHash: "0282746511159a84125b75f7526b687f5f48268362c02e3b9f158a18491ba242",
+    facts: [
+      {
+        claim:
+          "The word says that something hurts. It names no cause, no illness and nothing to do about it.",
+        source: null,
+      },
+    ],
+    date: "2027-01-01",
+  },
+  {
+    id: "core-hurts-a-lot",
+    textHash: "71575c2891c75f71389e17a6b25a4fe5471fd1c5aa1381578a9052717c1cf518",
+    facts: [
+      {
+        claim: "The line says how much something hurts, and nothing about why or what to do.",
+        source: null,
+      },
+    ],
+    date: "2027-01-01",
+  },
+  {
+    id: "core-doesnt-hurt",
+    textHash: "4964b0c22638b381cb5aac05e967848b0c0de569206939e44c1d6240c9358aef",
+    facts: [
+      {
+        claim:
+          "The line says that something does not hurt, and nothing about whether somebody is well.",
+        source: null,
+      },
+    ],
+    date: "2027-01-01",
+  },
 ];

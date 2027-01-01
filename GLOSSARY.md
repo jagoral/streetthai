@@ -120,6 +120,10 @@ _Avoid_: verb drill, exercise, pattern
 A small collection of single words of one kind, such as fruit or colours. It has a fixed place in one of the groups of the list, such as "Food and drink", and belongs to the **Topic** of the phrase that it ends on.
 _Avoid_: vocabulary list, word list
 
+**Core Word**:
+One of the words that somebody who lives in Thailand needs most, such as "go", "not" and "delicious", with two or three short lines that show it together with other words. It may be a word of a **Word Set** or stand in none.
+_Avoid_: top word, basic vocabulary, frequency list
+
 **Moving Picture**:
 A drawing in the open row of a word of a **Word Set** that does what the word means, together with the voice. The first time it shows the meaning, the second time a surprise. A Word Set has one for each of its words or for none.
 _Avoid_: Animation, animated icon, cartoon

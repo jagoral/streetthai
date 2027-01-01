@@ -1,4 +1,6 @@
 export { buildUps } from "./lib/data/library-map/build-ups.ts";
+export { coreLines, coreUses } from "./lib/data/library-map/core-lines.ts";
+export { newCoreWords } from "./lib/data/library-map/core-words.ts";
 export { introWords } from "./lib/data/library-map/intro-words.ts";
 export { people } from "./lib/data/library-map/people.ts";
 export { proposals } from "./lib/data/library-map/proposals.ts";

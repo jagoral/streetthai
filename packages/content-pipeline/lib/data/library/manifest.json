@@ -14006,6 +14006,3729 @@
       }
     },
     {
+      "id": "core-words",
+      "title": "Core words",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-what-time",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"what time\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "The question for an hour of the clock, at the end of a line.",
+            "Its Sound Spelling is gìi-moong."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-right-correct",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"right, yes\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It agrees that something is so. Never the direction.",
+            "Its Sound Spelling is châi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-not",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"not\" on its own.",
+          "sentence": "statement",
+          "notes": ["It stands before the word that it denies.", "Its Sound Spelling is mâi."]
+        },
+        {
+          "kind": "word",
+          "id": "word-ever",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"ever, have done before\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It stands before a verb and says that somebody has done it at some time.",
+            "Its Sound Spelling is kəəi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-also",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"also, too\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It stands at the end: this one too, come along too.",
+            "Its Sound Spelling is dûai."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-from",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"from\" on its own.",
+          "sentence": "statement",
+          "notes": ["From a place.", "Its Sound Spelling is jàak."]
+        },
+        {
+          "kind": "word",
+          "id": "word-only",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"only, just\" on its own.",
+          "sentence": "statement",
+          "notes": ["It stands before the amount or the thing.", "Its Sound Spelling is kɛ̂ɛ."]
+        },
+        {
+          "kind": "word",
+          "id": "word-go-ahead",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"right away; at all (after not)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "At the end of a line it means right away or go ahead, as in \"go ahead and eat\". After \"not\" it means at all. Its word meaning is right_away.",
+            "Its Sound Spelling is ləəi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-okay-friendly",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"okay? (friendly ending)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "The soft word at the very end, before the polite word.",
+            "Its Sound Spelling is ná."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-please-softens",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"please (softens a request)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "The word at the end of a request that makes it soft. Not the word for a small amount.",
+            "Its Sound Spelling is nɔ̀i."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-may-i-have",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"may I have, may I\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It opens a request for a thing or for an action.",
+            "Its Sound Spelling is kɔ̌ɔ."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-this",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"this (after a thing)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "The word that stands after a thing: this room, this one.",
+            "Its Sound Spelling is níi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-that",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"that (after a thing)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "The word that stands after a thing: that shop, that one.",
+            "Its Sound Spelling is nán."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-like-this",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"like this\" on its own.",
+          "sentence": "statement",
+          "notes": ["In this way, shown with the hands.", "Its Sound Spelling is bɛ̀ɛp-níi."]
+        },
+        {
+          "kind": "word",
+          "id": "word-every",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"every\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It stands before a time or a person: every day, every person.",
+            "Its Sound Spelling is túk."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-altogether",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"altogether, all of it\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "The sum of everything. Its word meaning is all_of_it.",
+            "Its Sound Spelling is táng-mòt."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-name",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"name\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "The name of a person or a shop. Also \"to be called\".",
+            "Its Sound Spelling is chʉ̂ʉ."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-be",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"be (something)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "To be somebody or something: a friend, a teacher. Never for a place.",
+            "Its Sound Spelling is bpen."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-thai",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"Thai\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It stands after a thing: Thai food, a Thai person.",
+            "Its Sound Spelling is tai."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-together",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"together, each other\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It stands after the verb: go together, see each other.",
+            "Its Sound Spelling is gan."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-alone",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"alone\" on its own.",
+          "sentence": "statement",
+          "notes": ["One person, without others.", "Its Sound Spelling is kon-diao."]
+        },
+        {
+          "kind": "word",
+          "id": "word-have-to",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"have to\" on its own.",
+          "sentence": "statement",
+          "notes": ["It stands before the verb.", "Its Sound Spelling is dtɔ̂ng."]
+        },
+        {
+          "kind": "word",
+          "id": "word-will",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"will\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It stands before the verb and says that something is going to happen.",
+            "Its Sound Spelling is jà."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-go-back",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"go back\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "To return to a place. Not to give something back.",
+            "Its Sound Spelling is glàp."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-rest",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"rest, stay the night\" on its own.",
+          "sentence": "statement",
+          "notes": ["To take a break, and to stay at a hotel.", "Its Sound Spelling is pák."]
+        },
+        {
+          "kind": "word",
+          "id": "word-do-laundry",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"do laundry\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "To wash clothes, as people say it every day. Write it as the two words \"wash\" and \"laundry\", each with its own word meaning, as our older line about washing clothes does."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-call-over",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"call (a person, a taxi)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "To call somebody to come, and to call a thing by its name. Never to phone.",
+            "Its Sound Spelling is rîak."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-learn",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"learn, study\" on its own.",
+          "sentence": "statement",
+          "notes": ["To learn or study something.", "Its Sound Spelling is rian."]
+        },
+        {
+          "kind": "word",
+          "id": "word-fun",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"fun\" on its own.",
+          "sentence": "statement",
+          "notes": ["Something is fun.", "Its Sound Spelling is sà-nùk."]
+        },
+        {
+          "kind": "word",
+          "id": "word-food",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"food\" on its own.",
+          "sentence": "statement",
+          "notes": ["The general word for food, as in Thai food.", "Its Sound Spelling is aa-hǎan."]
+        },
+        {
+          "kind": "word",
+          "id": "word-coffee",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"coffee\" on its own.",
+          "sentence": "statement",
+          "notes": ["The drink.", "Its Sound Spelling is gaa-fɛɛ."]
+        },
+        {
+          "kind": "word",
+          "id": "word-order",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"order\" on its own.",
+          "sentence": "statement",
+          "notes": ["To order food or a drink.", "Its Sound Spelling is sàng."]
+        },
+        {
+          "kind": "word",
+          "id": "word-money",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"money\" on its own.",
+          "sentence": "statement",
+          "notes": ["Money in general.", "Its Sound Spelling is ngən."]
+        },
+        {
+          "kind": "word",
+          "id": "word-plastic-bag",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"bag (from a shop)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "The bag that a shop puts things into. Not a handbag.",
+            "Its Sound Spelling is tǔng."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-all-gone",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"all gone\" on its own.",
+          "sentence": "statement",
+          "notes": ["Used up or sold out.", "Its Sound Spelling is mòt."]
+        },
+        {
+          "kind": "word",
+          "id": "word-enough",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"enough\" on its own.",
+          "sentence": "statement",
+          "notes": ["It is enough.", "Its Sound Spelling is pɔɔ."]
+        },
+        {
+          "kind": "word",
+          "id": "word-true",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"true\" on its own.",
+          "sentence": "statement",
+          "notes": ["True, and doubled \"really\".", "Its Sound Spelling is jing."]
+        },
+        {
+          "kind": "word",
+          "id": "word-very",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"very\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It stands after the word that it makes stronger.",
+            "Its Sound Spelling is mâak."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-more-than",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"more (than)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It stands after a describing word: cheaper, better. Its word meaning is more_than.",
+            "Its Sound Spelling is gwàa."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-a-lot",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"a lot, many\" on its own.",
+          "sentence": "statement",
+          "notes": ["A large number or amount: many people.", "Its Sound Spelling is yə́."]
+        },
+        {
+          "kind": "word",
+          "id": "word-not-much",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"little, not much\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "A small amount, as in less sweet. Not the softening word and not small in size.",
+            "Its Sound Spelling is nɔ́ɔi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-hard-force",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"strong (force)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "With much force, as in a massage or a strong wind. Not difficult and not solid.",
+            "Its Sound Spelling is rɛɛng."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-beautiful",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"beautiful\" on its own.",
+          "sentence": "statement",
+          "notes": ["Good to look at.", "Its Sound Spelling is sǔai."]
+        },
+        {
+          "kind": "word",
+          "id": "word-long-time",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"a long time\" on its own.",
+          "sentence": "statement",
+          "notes": ["Long in time, never in length.", "Its Sound Spelling is naan."]
+        },
+        {
+          "kind": "word",
+          "id": "word-finished",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"finished, done\" on its own.",
+          "sentence": "statement",
+          "notes": ["A task is finished. Not used up.", "Its Sound Spelling is sèt."]
+        },
+        {
+          "kind": "word",
+          "id": "word-hurts",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"hurts\" on its own.",
+          "sentence": "statement",
+          "notes": ["A sharp pain or a pain from a hit.", "Its Sound Spelling is jèp."]
+        },
+        {
+          "kind": "word",
+          "id": "word-night-count",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"night (for counting)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "One night of a stay: two nights, one more night.",
+            "Its Sound Spelling is kʉʉn."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-here-place",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"here\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "This place, this town, this shop. Not the exact spot.",
+            "Its Sound Spelling is tîi-nîi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-go-straight",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"go straight\" on its own.",
+          "sentence": "statement",
+          "notes": ["To go straight ahead, in directions."]
+        },
+        {
+          "kind": "word",
+          "id": "word-turn",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"turn (left or right)\" on its own.",
+          "sentence": "statement",
+          "notes": ["To turn left or right.", "Its Sound Spelling is líao."]
+        },
+        {
+          "kind": "word",
+          "id": "word-stop-vehicle",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"stop, park (a vehicle)\" on its own.",
+          "sentence": "statement",
+          "notes": ["For vehicles only. Its word meaning is park.", "Its Sound Spelling is jɔ̀ɔt."]
+        },
+        {
+          "kind": "word",
+          "id": "word-arrive",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"arrive, reach\" on its own.",
+          "sentence": "statement",
+          "notes": ["To get to a place.", "Its Sound Spelling is tʉ̌ng."]
+        },
+        {
+          "kind": "word",
+          "id": "word-motorbike",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"motorbike, scooter\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "The usual word for a motorbike or scooter.",
+            "Its Sound Spelling is mɔɔ-dtəə-sai."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-home",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"home, house\" on its own.",
+          "sentence": "statement",
+          "notes": ["The place where one lives.", "Its Sound Spelling is bâan."]
+        },
+        {
+          "kind": "word",
+          "id": "word-room",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"room\" on its own.",
+          "sentence": "statement",
+          "notes": ["A room in a house or a hotel.", "Its Sound Spelling is hɔ̂ng."]
+        },
+        {
+          "kind": "word",
+          "id": "word-restroom",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"restroom\" on its own.",
+          "sentence": "statement",
+          "notes": ["The place with the toilet.", "Its Sound Spelling is hɔ̂ng-náam."]
+        },
+        {
+          "kind": "word",
+          "id": "word-free-vacant",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"free (not busy, not taken)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "A free room, a free day. Never \"free of charge\".",
+            "Its Sound Spelling is wâang."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-rent",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"rent\" on its own.",
+          "sentence": "statement",
+          "notes": ["To rent a room or a motorbike.", "Its Sound Spelling is châo."]
+        },
+        {
+          "kind": "word",
+          "id": "word-broken",
+          "situation": "The core words, one word at a time",
+          "intent": "Say \"broken, not working\" on its own.",
+          "sentence": "statement",
+          "notes": ["A machine does not work.", "Its Sound Spelling is sǐa."]
+        },
+        {
+          "kind": "word",
+          "id": "core-do-you-have-water",
+          "situation": "You stop at a small stall on a hot day and see no bottles. You ask the seller.",
+          "intent": "Ask whether the seller has water, with nothing but the words for have, water and the yes-or-no question word.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you have water?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-what-to-eat",
+          "situation": "You and a friend are choosing a place for dinner. You ask what your friend feels like.",
+          "intent": "Ask what your friend wants to eat, with nothing but the words for want to, eat and what. Leave out the word for rice or meal here, because the word for what stands in its place.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: What do you want to eat?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-where-are-you-going",
+          "situation": "You meet a neighbour who is a little older than you, on the stairs of your building. It is a friendly hello.",
+          "intent": "Ask where the neighbour is going, with nothing but the word for you to somebody a little older, then go and where. Use the short where that everyday Thai says after go, because the long form sounds stiff there.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Where are you going?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-who-going-with",
+          "situation": "A friend tells you about a trip to the islands next week. You ask who else is on it.",
+          "intent": "Ask who your friend is going with, with nothing but the words for go, with and who.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Who are you going with?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-who-is-coming",
+          "situation": "A friend you live with says that somebody is coming for dinner tonight. You ask who.",
+          "intent": "Ask who is going to come, with nothing but the words for who, will and come. The word for will stays, because without it the line asks who has come.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Who is coming?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-who-waiting-for",
+          "situation": "You see a friend standing alone in front of a café and stop to talk.",
+          "intent": "Ask who your friend is waiting for, with nothing but the words for wait and who.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Who are you waiting for?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-why-not-going",
+          "situation": "Your friends are all going to the sea, and one of them says that they are staying home. You are curious and friendly.",
+          "intent": "Ask a friend why they are not going, with nothing but the words for why, not and go and the small friendly word at the end that makes the question warm and not a demand to explain.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Why aren't you going?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-why-learning-thai",
+          "situation": "You sit next to another foreigner in a Thai class and want to get to know them.",
+          "intent": "Ask somebody why they are learning Thai, with nothing but the words for why, learn and the Thai language and the short linking word after why that makes the question curious and friendly.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Why are you learning Thai?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-when-go-back",
+          "situation": "A friend from home is visiting you in Thailand. You ask when their holiday ends.",
+          "intent": "Ask when your friend goes back, with nothing but the words for go back and when. Use the word for when, not the one for which day or what time.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: When do you go back?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-when-are-you-free",
+          "situation": "You want to have a coffee with a Thai friend and look for a day that suits both of you.",
+          "intent": "Ask when your friend is free, with nothing but the words for free and when. Use the word for when, not the one for which day or what time.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: When are you free?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-when-finished",
+          "situation": "You leave a pair of trousers with a tailor to have them made shorter.",
+          "intent": "Ask when the work will be finished, with nothing but the words for finished and when. Use the word for when, not the one for what time.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: When will it be finished?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-what-time-meet",
+          "situation": "You and a friend have agreed to go to a market tomorrow. Only the time is still open.",
+          "intent": "Ask what time you meet, with nothing but the words for meet, each other and what time.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: What time do we meet?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-how-to-use-it",
+          "situation": "You stand in front of a washing machine in a laundry shop and ask the person next to you.",
+          "intent": "Ask how to use the thing in front of you, with nothing but the words for use and how.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: How do I use it?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-how-to-eat-this",
+          "situation": "A friend gives you a snack wrapped in a banana leaf. You have never seen one and do not know how to start.",
+          "intent": "Ask how people eat this, with nothing but the words for this one, eat and how.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: How do you eat this?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-how-much-for-two",
+          "situation": "You like the little fridge magnets at a market stall and think of taking two of them.",
+          "intent": "Ask what two of them cost together, with nothing but the words for two, thing (for counting) and how much.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: How much for two?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-how-much-water",
+          "situation": "You take a bottle of water out of the fridge of a small shop. It has no price on it.",
+          "intent": "Ask what the water costs, with nothing but the words for water and how much. No word for bottle.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: How much is the water?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-how-many-nights",
+          "situation": "A friend tells you that they have booked a hotel by the sea. You ask how long they are staying.",
+          "intent": "Ask for how many nights, with nothing but the words for how many and night (for counting).",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: How many nights?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-this-shop-right",
+          "situation": "A friend has told you about a good noodle shop. You stand in front of one together and want to be sure.",
+          "intent": "Ask whether this is the shop your friend meant, with nothing but the words for shop, this, right (correct) and the yes-or-no question word.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: This shop, right?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-is-that-right",
+          "situation": "A local has explained the way to you. You say it again in your own words and then check.",
+          "intent": "Ask whether what you have just said is correct, with nothing but the word for right, yes (correct) and the yes-or-no question word.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Is that right?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-not-this-one",
+          "situation": "At a market stall the seller hands you a different shirt from the one you pointed at.",
+          "intent": "Say that this is not the one you mean, with nothing but the words for not, right (correct) and this one. A shirt has the counting word for clothes. Use the word for right, yes (correct), and not the one for not wanting a thing.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Not this one",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-cant-go",
+          "situation": "A friend invites you to a party on Saturday. You have other plans.",
+          "intent": "Say that going is not possible for you, with nothing but the words for go, not and can, in the order that Thai has for cannot. Leave out the word for I.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I can't go",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-dont-want-it",
+          "situation": "A seller on the beach holds out a hat to you. You do not need one.",
+          "intent": "Say that you do not want the thing that somebody offers, with nothing but the words for not and take, want (a thing).",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't want it",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-already-bought-it",
+          "situation": "A friend is at the shop and asks whether to bring you a phone charger. You got one this morning.",
+          "intent": "Say that you have bought it already, with nothing but the words for buy and already.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I've already bought it",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-havent-eaten-yet",
+          "situation": "It is two in the afternoon. A friend at work asks whether you have had lunch.",
+          "intent": "Say that you have not eaten yet, with nothing but the words for not yet, eat and rice or meal, and what Thai needs to say that it has not happened so far. It must not sound as if you do not want to eat now.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I haven't eaten yet",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-ever-eaten-this",
+          "situation": "You walk through a market with a friend and point at a fruit that is new to you.",
+          "intent": "Ask whether your friend has ever eaten this, with nothing but the words for ever (have done), eat, this one and the yes-or-no question word.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Have you ever eaten this?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-been-there-already",
+          "situation": "A friend suggests a temple for Sunday. You visited it last month.",
+          "intent": "Say that you have been there before, with nothing but the words for ever (have done), go and already.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I've been there already",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-never-been-there",
+          "situation": "A Thai friend talks about an island in the south and asks whether you know it.",
+          "intent": "Say that you have never been there, with nothing but the words for not, ever (have done) and go. Keep the word for go, because the app already has the line without it.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I've never been there",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-me-too-please",
+          "situation": "You sit in a café with a friend. Your friend orders an iced coffee, and you want the same.",
+          "intent": "Say that you want one too, with nothing but the words for take, want (a thing) and also. Use the word for also that stands at the end of a line, as in go too, and not the word for the same, which our line \"Me too!\" has. Leave out the word for I.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'll have one too, please",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-this-one-too",
+          "situation": "You are paying at a market stall and see one more thing that you want. You hand it to the seller.",
+          "intent": "Say that you take this one as well, with nothing but the words for this one and also. Use the word for also that stands at the end of a line, as in go too, and not the word for the same.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: This one too, please",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-want-to-go-too",
+          "situation": "Two friends talk about a concert on Friday. It sounds good to you.",
+          "intent": "Say that you want to go as well, with nothing but the words for want to, go and also. Use the word for also that stands at the end of a line, as in go too, and not the word for the same.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I want to go too",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-chicken-and-pork",
+          "situation": "You are going to grill with friends. Somebody asks what you have bought.",
+          "intent": "Name the two kinds of meat, with nothing but the words for chicken, and (between two things) and pork. These are a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: chicken and pork",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-eating-with-a-friend",
+          "situation": "Your partner calls in the evening and asks what you are doing. You sit in a restaurant.",
+          "intent": "Say that you are having a meal with a friend, with nothing but the words for eat, rice or meal, with and friend. The word for meal comes directly after eat, because with the word for with between them it means eating side dishes.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm eating with a friend",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-chicken-or-pork",
+          "situation": "You order fried rice for yourself and a friend, and ask your friend which meat they want.",
+          "intent": "Ask which of the two your friend wants, with nothing but the words for chicken, or and pork.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Chicken or pork?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-hot-or-iced",
+          "situation": "You are getting coffee for a friend and ask how they want it.",
+          "intent": "Ask whether your friend wants the coffee hot or iced, with nothing but the words for hot, or and iced, as people say them of drinks. No word for coffee.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Hot or iced?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-delicious-but-spicy",
+          "situation": "You try a papaya salad, and a Thai friend asks how you like it.",
+          "intent": "Say that the food is delicious but spicy, with nothing but the words for delicious, but and spicy.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: It's delicious but spicy",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-want-to-go-but-cant",
+          "situation": "A friend invites you to a concert tonight. You would love to come, but you have no time.",
+          "intent": "Say that you want to go but cannot, with nothing but the words for want to, go, but, and then go, not and can. Leave out the word for I.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I want to go but I can't",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-beautiful-but-expensive",
+          "situation": "You look at a silk scarf in a shop with a friend and have just seen the price.",
+          "intent": "Say that the thing is beautiful but expensive, with nothing but the words for beautiful, but and expensive.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: It's beautiful but expensive",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-because-its-raining",
+          "situation": "A friend on the phone asks why you are still at home.",
+          "intent": "Give the rain as the reason, with nothing but the words for because and for it is raining. It answers a question, so it starts with because.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Because it's raining",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-because-i-like-it",
+          "situation": "A Thai friend asks why you eat at the same noodle shop every day.",
+          "intent": "Say that you do it because you like it, with nothing but the words for because and like. Leave out the words for I and it.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Because I like it",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-cant-go-have-to-work",
+          "situation": "Friends ask you to come to the sea on Friday. You work that day.",
+          "intent": "Say that you cannot go because you have to work, with nothing but the words for go, not, can, because, have to and work. Leave out the word for I.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I can't go because I have to work",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-far-from-here",
+          "situation": "Somebody at your guesthouse tells you about a waterfall. You think of going there.",
+          "intent": "Ask whether the place is far from here, with nothing but the words for far, from, here and the yes-or-no question word.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Is it far from here?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-walked-from-home",
+          "situation": "You arrive at a café, warm from the sun. Your friend asks how you got there.",
+          "intent": "Say that you came on foot from home, with nothing but the words for walk, come, from and home.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I walked from home",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-just-one",
+          "situation": "You buy a small souvenir, a key ring, at a night market. The seller holds up two and asks how many you want.",
+          "intent": "Say that you want only one, with nothing but the words for just, only, for thing (for counting) and for one or a single one. It must have the word for just, only that our line \"That's all, thanks.\" starts with.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Just one, please",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-only-two-days",
+          "situation": "You are in Chiang Mai for the weekend, and the driver asks how long you are staying.",
+          "intent": "Answer that it is only two days, with nothing but the words for just, only, two and day. Use the word for just, only that our line \"That's all, thanks.\" starts with.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Only two days",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-go-ahead-and-eat",
+          "situation": "You put a plate of cut mango in front of a friend who visits you. Your friend is too polite to start.",
+          "intent": "Invite your friend to start eating, with nothing but the words for eat and go ahead. It is about the fruit on the table and no meal, so leave out the word for rice. Do not add the word for together.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Go ahead and eat",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-not-spicy-at-all",
+          "situation": "You try a curry that a friend has warned you about, and you find it mild.",
+          "intent": "Say that the food is not spicy at all, with nothing but the words for not, spicy and at all.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: It's not spicy at all",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-wait-here-okay",
+          "situation": "You are out with a friend and want to run into a shop for a minute.",
+          "intent": "Ask your friend to wait here, with nothing but the words for wait and here (this exact spot) and the friendly ending for okay. Keep that ending, because without it the line sounds like an order.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Wait here, okay?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-not-spicy-okay",
+          "situation": "You order a papaya salad at a stall and remind the cook before she starts.",
+          "intent": "Ask for the dish without the heat, with nothing but the words for not and spicy and the friendly ending for okay. Keep that ending, because the line is there for it.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Not spicy, okay?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-help-me-with-this",
+          "situation": "You want to move a heavy table in your room. A friend of your age sits on your sofa.",
+          "intent": "Ask for a hand, with nothing but the word for help and the softening word for a little, please. Keep the softening word. It is a small everyday favour, so do not use the shout for help that our line \"Please help me!\" has.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Help me with this, please",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-slower-please",
+          "situation": "A friend reads out a phone number, and you cannot type that fast.",
+          "intent": "Ask your friend to go slower, with nothing but the word for slow, said twice if that is more natural, and the softening word for a little, please. No word for speak or drive.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Slower, please",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-wait-a-little",
+          "situation": "Your friends are at the door and ready to leave. You are still looking for your keys.",
+          "intent": "Ask them to wait a little, with nothing but the word for wait, the softening word for a little, please, and the short friendly ending. Without the last two the line sounds like an order. No word for a moment.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Wait a little, please",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-may-i-have-water",
+          "situation": "You have ordered your food at a small restaurant and want water with it.",
+          "intent": "Ask for water, with nothing but the words for may I have and water and the softening word for a little, please. No word for bottle or glass.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: May I have some water, please?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-may-i-have-this-one",
+          "situation": "You stand at the glass counter of a bakery and point at a cake.",
+          "intent": "Ask for the one you point at, with nothing but the words for may I have and this one. Use the word for may I have, and not the one for take, want (a thing), which our line \"I'll have this one.\" has.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: May I have this one, please?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-that-one",
+          "situation": "The seller at a cake stall asks which one you want. You point at one at the back, out of your reach.",
+          "intent": "A few words that go together, and no whole sentence: the counting word for things and the word for that, as in the line for 'this one'. No word for take or want.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: that one",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-that-shop",
+          "situation": "A friend asks where you bought your shirt. You point at a shop across the street.",
+          "intent": "A few words that go together, and no whole sentence: the word for shop and the word for that. No word for over there.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: that shop",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-how-much-that-one",
+          "situation": "At a market stall you point at a bag that hangs behind the seller. You ask for its price.",
+          "intent": "Ask the price of the one over there, with nothing but the counting word for things, the word for that and the word for how much. It is the same line as 'How much is this?' with that in place of this.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: How much is that one?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-do-it-like-this",
+          "situation": "A Thai friend wants to make coffee the way you make it, and asks how. You show it with your hands.",
+          "intent": "Tell a friend to do it the way you show, with nothing but the words for do and like this. Add a softening word at the end only if it would sound like an order without it.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do it like this",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-not-like-this",
+          "situation": "You want a haircut, and the barber points at a photo in his book. It is not the cut that you mean.",
+          "intent": "Say that this is not the way you mean, with nothing but the words for 'it is not' and like this. Take the 'not' that says something is not the right one, and not the short 'not' alone.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Not like this",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-these-two",
+          "situation": "At a market stall you put two small things next to each other and show the seller which ones you mean.",
+          "intent": "A few words that go together, and no whole sentence: the number two, the counting word for things and the word for this. No word for take or want.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: these two",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-a-thai-person",
+          "situation": "A friend asks who your new neighbour is. You say what you know about them.",
+          "intent": "A few words that go together, and no whole sentence: the word for person and the word for Thai. No number, no word for be and no word for country.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: a Thai person",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-every-month",
+          "situation": "The owner of your room asks how often you want to pay the rent.",
+          "intent": "A few words that go together, and no whole sentence: the word for every and the word for month. It is the same as 'every day' with month in place of day.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: every month",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-how-much-altogether",
+          "situation": "You have put some fruit, a drink and a snack on the counter of a small shop. You ask for the whole price.",
+          "intent": "Ask for the price of everything together, with nothing but the words for altogether and how much. No word for this, and no word for bill.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: How much is it altogether?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-pay-for-all",
+          "situation": "You and two friends stand at the counter of a café. The cashier asks whether each of you pays for their own.",
+          "intent": "Say that the speaker is the one who pays for everything, with nothing but the words for I, pay and all of it. The word for I stays, because the question is who pays. No word for together, because that is another line, and no word for will.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'll pay for all of it",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-take-all",
+          "situation": "A fruit seller has four mangoes left and asks how many you want. You want every one of them.",
+          "intent": "Say that the speaker takes everything that is there, with nothing but the words for take and all of it. No number, and no word for I or will.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'll take all of it",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-i-like-it",
+          "situation": "A friend does not like a song that plays in the café. You say that you do.",
+          "intent": "Say that the speaker likes it, with nothing but the words for I and like. The word for I stays, because the line is there to teach it and the speaker sets their own taste against a friend's. No word for it.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I like it",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-my-friend",
+          "situation": "Somebody waves at you in the street, and the person next to you asks who that is.",
+          "intent": "A few words that go together, and no whole sentence: the word for friend and the word for I, which says whose friend it is. No longer word for 'belongs to', and no word for this or be.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: my friend",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-are-you-free",
+          "situation": "You want to ask somebody at work, who is a little older than you, for a quick favour. First you ask whether they have time.",
+          "intent": "Ask whether the other person is free, with nothing but the word for you to somebody a little older, the word for free and the question word for yes or no. The word for you stays, because the line is there to teach it. No word for now or today.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Are you free?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-do-you-live-here",
+          "situation": "You meet the same person, a little older than you, in the lift of your building again. You start to talk.",
+          "intent": "Ask whether the other person lives in this building: the word for you to somebody a little older, the word for live or be at, the word for here (this place), and the question word. The word for you stays, because the line is there to teach it. Take the question word that checks a guess, as in 'oh, do you?', if the plain one for yes or no would sound like asking whether somebody is in.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Oh, do you live here?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-whats-this-shops-name",
+          "situation": "You sit in a café that you like and want to tell a friend where you are. You ask the staff.",
+          "intent": "Ask for the name of the shop that you are in, with nothing but the words for shop, this, name and what. No word for called.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: What's this shop's name?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-are-you-thai",
+          "situation": "At a party you start to talk with somebody, and you do not know whether you can speak Thai with them.",
+          "intent": "Ask whether the other person is Thai, with nothing but the words for be, person and Thai and the question ending that means or not, in its short everyday form. That ending is the usual one after be and a noun. The word for be stays, because the line is there to teach it. No word for you.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Are you Thai?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-were-friends",
+          "situation": "You check in at a small hotel with a friend. The staff ask whether you two are a couple.",
+          "intent": "Say that the two of you are friends, with nothing but the words for be, friend and each other. No word for we, and no word for only.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: We're friends",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-thai-food",
+          "situation": "A friend asks what you would like for dinner tonight.",
+          "intent": "A few words that go together, and no whole sentence: the word for food and the word for Thai. No word for eat or want.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: Thai food",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-a-thai-friend",
+          "situation": "Somebody asks who taught you a Thai word that you used.",
+          "intent": "A few words that go together, and no whole sentence: the word for friend and then the words for a Thai person. No word for my, and no number.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: a Thai friend",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-meet-a-friend",
+          "situation": "A neighbour in the lift asks what you are doing this evening.",
+          "intent": "Say that the speaker goes to meet a friend, with nothing but the words for go, meet and friend. Keep the word for go, because without it the line is heard as running into a friend by chance. Use the everyday word for meet, the one in 'See you tomorrow'. No word for I, will or the time.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm going to meet a friend",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-my-partner-is-thai",
+          "situation": "A taxi driver asks how you learned to speak Thai.",
+          "intent": "Say that the speaker's partner is Thai, with nothing but the words for partner, be, person and Thai. Use the everyday word for partner that fits a man and a woman. No word for my.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: My partner is Thai",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-did-you-come-alone",
+          "situation": "At a cooking class you start to talk with another guest. Nobody seems to be with them.",
+          "intent": "Ask whether the other person came on their own, with nothing but the words for come and alone and the question word. Take the question word that checks what somebody can see, as in 'oh, did you?'. No word for you.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Oh, did you come alone?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-eat-alone",
+          "situation": "A friend calls at noon and hears that you are at a noisy food stall. They ask who you are eating with.",
+          "intent": "Say that the speaker eats on their own, with nothing but the words for eat and alone. Leave out the word for rice, because the friend knows that you are eating. No word for I.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm eating alone",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-can-i-go",
+          "situation": "It has rained all night, and you want to visit a waterfall. You ask the staff of your guesthouse whether that is possible today.",
+          "intent": "Ask whether it is possible to go, with nothing but the word for go, the word for can and the question word for yes or no. No word for I, for the place or for today.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Can I go?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-cant-eat-it",
+          "situation": "You try the papaya salad that a friend ordered. It is much too spicy for you, and your friend offers you more.",
+          "intent": "Say that the speaker cannot eat it, with nothing but the words for eat, not and can. Nothing about the reason, and no word for it or for spicy.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I can't eat it",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-want-to-eat-it",
+          "situation": "A friend shows you a photo of a mango dessert from a shop near your home. It looks very good.",
+          "intent": "Say that the speaker wants to eat what is in the photo, with nothing but the words for want to and eat. It is about one dish that both can see and not about a meal, so the word for rice stays out. No word for it.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I want to eat it",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-dont-want-to-go",
+          "situation": "Your friends are going to a loud bar tonight. You would like to stay at home, and you tell a close friend.",
+          "intent": "Say that the speaker does not want to go, with nothing but the words for not, want to and go. No word for I or for the place.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't want to go",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-have-to-work",
+          "situation": "A friend asks you to come to the sea tomorrow. You have a working day.",
+          "intent": "Say that the speaker has to work, with nothing but the words for have to and work. No word for I, for tomorrow or for because.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I have to work",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-dont-have-to-pay",
+          "situation": "You have paid for the coffee already. Your friend takes out some money.",
+          "intent": "Tell a friend that they need not pay, with nothing but the words for not, have to and pay. It is kind, and it forbids nothing. No word for you or for already.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: You don't have to pay",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-ill-go-tomorrow",
+          "situation": "A Thai friend asks whether you have seen the big temple in the town yet. Your plan is to see it the next day.",
+          "intent": "Say that the speaker goes there tomorrow, with nothing but the words for tomorrow, will and go. The word for will stays, because the line is there to teach it. No word for already, because with it the line says that the speaker is leaving.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'll go tomorrow",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-will-you-go",
+          "situation": "There is a temple fair on Saturday. You ask a friend about their plan.",
+          "intent": "Ask whether a friend is going, with nothing but the words for will and go and the question word for yes or no. The word for will stays, because the line is there to teach it. No word for you or together.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Will you go?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-what-will-you-eat",
+          "situation": "You and a friend look at the signs of a food court. You ask what your friend is going to have.",
+          "intent": "Ask what a friend is going to eat, with nothing but the words for will, eat and what. The word for will stays, because the line is there to teach it. No word for you or rice.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: What will you eat?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-is-there-a-restroom",
+          "situation": "You buy a drink at a small café by the road. You ask the staff whether they have a restroom.",
+          "intent": "Ask whether there is a restroom, with nothing but the words for have and restroom and the question word for yes or no. Do not ask where it is, because that is another line.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Is there a restroom?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-give-it-to-a-friend",
+          "situation": "You buy a small bag at a market. The seller asks whether it is for you.",
+          "intent": "Say that the thing is for a friend, with nothing but the words for give and friend. No word for buy, present, I or it.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm giving it to a friend",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-do-it-for-me",
+          "situation": "You fold little parcels from banana leaves with a friend, and yours falls open again. You hold it out to your friend.",
+          "intent": "Ask somebody to do it in your place: the word for help, which makes it a request, the word for do, the word for give, which here means 'for me', and the softening word for please. It is built like 'Please peel it for me'.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Please do it for me",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-open-it-for-me",
+          "situation": "You cannot open a bottle of water after your training. You hold it out to a friend.",
+          "intent": "Ask somebody to open it for you: the word for open, the word for give, which here means 'for me', and the softening word for please. It is built like 'Please peel it for me'. No word for bottle or help.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Please open it for me",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-can-i-use-this",
+          "situation": "At the gym you point at a skipping rope that hangs on the wall. You ask the trainer.",
+          "intent": "Ask whether the speaker may use the thing in sight, with nothing but the word for use, the counting word for things, the word for this, the word for can and the question word for yes or no. No word for borrow.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Can I use this?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-put-in-an-egg",
+          "situation": "You order noodle soup at a stall. The cook asks what you want in it.",
+          "intent": "Tell the cook to put an egg in, with nothing but the words for put in and egg. It is as short as the line 'No chili, please'. Use the plain word for egg, not a fried egg, and not the word for add.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Put in an egg, please",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-put-in-ice",
+          "situation": "You buy a soft drink at a market. The seller opens the bottle and takes an empty cup.",
+          "intent": "Tell the seller to put ice in, with nothing but the words for put in and ice. It is as short as the line 'No chili, please'. Do not use 'may I have', because that is another line.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Put in some ice, please",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-try-this-one",
+          "situation": "You eat with a friend and like one of the snacks best. You push it over to your friend.",
+          "intent": "Invite a friend to try the one you point at: the word for try, the counting word for things and the word for this. Keep one short softening word at the end, so that it is an invitation and no order. No word for want or eat.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Try this one",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-im-coming-tomorrow",
+          "situation": "After a class at the gym the trainer asks when you train again.",
+          "intent": "Say that the speaker comes here tomorrow, with nothing but the words for tomorrow and come. Use come and not go, because the speaker stands in the place they come back to. No word for I, will or again.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm coming tomorrow",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-came-with-a-friend",
+          "situation": "You arrive at a party in a house where you know nobody. The host asks whether you are alone.",
+          "intent": "Say that the speaker came with a friend, with nothing but the words for come, with and friend. It is the same line as 'I came with my partner', with friend in place of partner.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I came with a friend",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-going-back-home",
+          "situation": "It is late, and you leave a bar. A friend at the door asks where you are off to.",
+          "intent": "Say that the speaker goes home, with nothing but the words for go back and home. No word for I, first or already.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm going back home",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-going-back-to-room",
+          "situation": "You meet another guest of your small hotel on the street in the evening. They ask where you are going.",
+          "intent": "Say that the speaker goes back to the hotel room, with nothing but the words for go back and room. Use the short word for room alone. No word for I, hotel or sleep.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm going back to the room",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-sit-here",
+          "situation": "The staff of a café ask where you want to sit. You put your hand on a chair by the window.",
+          "intent": "Say that the speaker takes this seat, with nothing but the words for sit and here (this exact spot). Use the same word for here as in 'Can I sit here?'. No word for I or will.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'll sit here",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-sit-and-wait",
+          "situation": "You want a haircut, and two people are before you. You see a free chair at the wall.",
+          "intent": "Ask whether you can sit here and wait, with nothing but the words for sit, wait, here (this exact spot) and the question for can. No word for I or and.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Can I sit and wait here?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-walking-home",
+          "situation": "You leave a friend's place in the evening. Your friend wants to call a taxi, but you live near.",
+          "intent": "Say that the speaker goes home on foot, with nothing but the words for walk, go back and home. No word for I, and nothing about the taxi.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm walking home",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-walk-slowly",
+          "situation": "You walk through a busy market with a friend who is much faster than you.",
+          "intent": "Ask a friend to walk slowly: the word for walk, the word for slow said twice, as Thai people say it, and the softening word for please, so that it is no order. No word for wait.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Walk slowly, please",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-wait-here",
+          "situation": "Your friend runs back to the room for a phone. You stay at the front door and say where you will be.",
+          "intent": "Say that you yourself will wait at this spot, with nothing but the words for I, wait and here (this exact spot) and the short friendly ending. The word for I stays, because without it the friend hears an order to wait.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'll wait here",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-waiting-for-friend",
+          "situation": "You sit alone at a table for two, and the waiter asks if you want to order.",
+          "intent": "Say that you are waiting for a friend, with nothing but the verb for wait and the word for friend. The word for right now may follow only if the line sounds cut off without it.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm waiting for a friend",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-stop-and-rest",
+          "situation": "You walk around the old town with a friend in the midday heat. You see a bench in the shade.",
+          "intent": "Ask a friend whether you both stop and take a rest, with nothing but the verb for stop (doing something), the verb for rest, the word for together and the question word for yes or no. As a question it is a suggestion and not an order.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Shall we stop and rest?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-shop-off-today",
+          "situation": "You and a friend come to your usual noodle shop and the shutter is down. You tell your friend why.",
+          "intent": "Say that the shop has its day off today, with nothing but the words for today, shop and stop (the verb that also means to have a day off). Do not use the word for close.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: The shop is taking today off",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-turn-on-air-con",
+          "situation": "You get into a hot taxi at noon and ask the driver.",
+          "intent": "Ask somebody to turn on the air conditioner, with nothing but the verb for open or turn on, the short everyday word for air conditioner, and the softening word for please. Without the softener it sounds like an order.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Turn on the air con, please",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-open-yet",
+          "situation": "You come to a café early in the morning. The door is half open and somebody is still putting out the chairs.",
+          "intent": "Ask whether they are open yet, with nothing but the verb for open and the words for or not yet. Do not name the shop.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Are you open yet?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-is-shop-open",
+          "situation": "You want to buy water and ask a neighbour whether the little shop on the corner is open.",
+          "intent": "Ask whether the shop is open, with nothing but the word for shop, the verb for open and the yes-or-no question word.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Is the shop open?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-turn-off-air-con",
+          "situation": "You are cold in a friend's car and ask your friend, who drives.",
+          "intent": "Ask somebody to turn off the air conditioner, with nothing but the verb for close or turn off, the short everyday word for air conditioner, and the softening word for please. Without the softener it sounds like an order.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Turn off the air con, please",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-already-closed",
+          "situation": "Late in the evening a friend wants to go to the café downstairs. You have just walked past it, and it was dark.",
+          "intent": "Say that it is closed already, with nothing but the verb for close and the word for already. Do not name the shop.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: It's already closed",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-can-i-eat-this",
+          "situation": "There is a plate of snacks on the table at a friend's home. You point at one and ask if you may have it.",
+          "intent": "Ask whether you can eat this one, with nothing but the words for this one, eat, can and the yes-or-no question word. It asks if you may have it, and says nothing about whether the food is good for you.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Can I eat this?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-want-to-drink-water",
+          "situation": "You are on a walk in the heat with a guide who is older than you and whom you met this morning. The guide asks what you need.",
+          "intent": "Say that you want to drink water, with nothing but the words for want to, drink and water. Use the verb that means only drink, not the one for eat that people also use for drinks.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I want to drink water",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-drink-coffee",
+          "situation": "A neighbour who is older than you visits you at home for the first time. You offer them something to drink.",
+          "intent": "Offer coffee in a polite way, with nothing but the verb for drink, the word for coffee and the question word for yes or no. Use the verb that means only drink, because you speak to an older guest. No word for you or want.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Would you like some coffee?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-want-to-sleep",
+          "situation": "You have just arrived after a night on the bus. A friend asks what you want to do first.",
+          "intent": "Say that you want to sleep, with nothing but the words for want to and sleep. Do not use the word for sleepy.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I want to sleep",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-want-to-rest",
+          "situation": "You have been out with friends since the morning, and they ask if you are coming to one more place.",
+          "intent": "Say that it is time for a rest for you, with nothing but the words for want to, rest and already. Use the short everyday verb for rest that also means to stay the night.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I want to rest now",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-stay-two-nights",
+          "situation": "The woman at the desk of a small guesthouse asks how long you are staying.",
+          "intent": "Say that you are staying two nights, with nothing but the verb for stay the night (the same as rest), the number two and the counting word for nights.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm staying two nights",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-going-to-work",
+          "situation": "A neighbour sees you leave in the morning and asks where you are going.",
+          "intent": "Say that you are going to work, with nothing but the verbs for go and work.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm going to work",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-work-here",
+          "situation": "A visitor at the dive shop where you work asks if you are a guest too.",
+          "intent": "Say that you work at this place, with nothing but the verb for work and the word for here (this place), not the one for this exact spot.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I work here",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-not-working-today",
+          "situation": "A friend writes in the morning and asks if you have time. It is your day off.",
+          "intent": "Say that you are not working today, with nothing but the words for today, not, the small word that turns not into a plain fact (did or get to) and work. Without that small word the line sounds like a refusal to work. Do not use the word for stop or day off.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm not working today",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-do-laundry-here",
+          "situation": "You walk past the coin laundry on your street with a friend, who asks where you wash your clothes.",
+          "intent": "Say that you wash your clothes at this place, with nothing but the everyday words for do laundry and the word for here (this place). It is not about leaving the clothes with somebody. Write it as the two words \"wash\" and \"laundry\", each with its own word meaning, as our older line about washing clothes does.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I do my laundry here",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-how-much-laundry",
+          "situation": "You come to a laundry shop for the first time, with a bag of clothes.",
+          "intent": "Ask what it costs to have clothes washed, with nothing but the everyday words for do laundry and how much. No word for a kilo or a piece. Write it as the two words \"wash\" and \"laundry\", each with its own word meaning, as our older line about washing clothes does.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: How much is it to do laundry?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-doing-laundry-today",
+          "situation": "A friend asks what your plans are. You have no clean shirts left.",
+          "intent": "Say that you are doing laundry today, with nothing but the word for today and the everyday words for do laundry. Write it as the two words \"wash\" and \"laundry\", each with its own word meaning, as our older line about washing clothes does.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm doing laundry today",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-cant-speak-it",
+          "situation": "Somebody at the next table asks if you speak Chinese. You don't.",
+          "intent": "Say that you cannot speak it, with nothing but the words for speak, not and can. Do not name the language.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I can't speak it",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-call-a-car",
+          "situation": "Dinner is over and it is too far to walk home. You take out your phone and tell your friends.",
+          "intent": "Say that you are getting a car to come. Start with the short word for in a moment, which shows that you do it yourself, then the verb for call (somebody over), the everyday word for car and the short friendly ending. Do not say taxi, and do not use the verb for phoning.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'll call a car",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-call-friend-over",
+          "situation": "You sit at a big table at the night market and see a friend walk past. You tell the others.",
+          "intent": "Say that you will call a friend over to the table now. Start with the short word for in a moment, which shows that you do it yourself, then the verb for call (somebody over), the word for friend and the verb for come, and the short friendly ending. Do not use the verb for phoning.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'll call a friend over",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-do-you-know",
+          "situation": "You and a friend stand at the pier, and neither of you is sure when the boat leaves. You turn to another friend.",
+          "intent": "Ask a friend whether he or she knows it, with nothing but the verb for know (a fact) and the yes-or-no question word. Do not use the verb for knowing a person or a place.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you know?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-cant-remember",
+          "situation": "A friend asks for the name of the café where you ate last week. It is gone from your head.",
+          "intent": "Say that you cannot remember, with nothing but the words for remember, not and can. Do not use the word for forget.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I can't remember",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-do-you-remember",
+          "situation": "You show a friend a photo of a place where you two ate last year.",
+          "intent": "Ask a friend whether he or she remembers, with nothing but the words for remember and can and the yes-or-no question word.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you remember?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-remember-now",
+          "situation": "Somebody at a party says that you met last year. You look at them again, and then you know who they are.",
+          "intent": "Say that you remember it now, with nothing but the words for remember, can and already.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I remember now",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-learning-muay-thai",
+          "situation": "A neighbour sees your boxing gloves and asks what you do with them.",
+          "intent": "Say that you are learning Muay Thai, with nothing but the verb for learn and the full name of the sport. Do not use the verb for boxing or punching.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm learning Muay Thai",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-want-to-learn",
+          "situation": "A friend tells you about a cooking course in your street and asks if you would like to go to the lessons.",
+          "intent": "Say that you want to learn, with nothing but the words for want to and learn. Do not name what you want to learn.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I want to learn",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-cant-read-thai",
+          "situation": "The waiter hands you a menu that is only in Thai.",
+          "intent": "Say that you cannot read Thai, with nothing but the verb for read, the word for Thai, and not with can, the way Thai people say that somebody cannot read a script.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I can't read Thai",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-reading-a-book",
+          "situation": "A friend writes and asks what you are doing. You are on your balcony with a novel.",
+          "intent": "Say that you are reading a book right now, with nothing but the word for reading a book and the word for right now.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm reading a book",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-read-this-for-me",
+          "situation": "You found a note in Thai on your door and show it to a neighbour.",
+          "intent": "Ask somebody to read this one for you, with nothing but the words for read, this one, for me and the softening word for please. Without the softener it sounds like an order.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Read this for me, please",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-like-this-one",
+          "situation": "You look at phone cases at the market with a friend and point at one of them.",
+          "intent": "Say that you like this one, with nothing but the words for like and this one. Do not name the thing.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I like this one",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-dont-like-it",
+          "situation": "A friend asks how you find the song that is playing. It is not for you.",
+          "intent": "Say that you don't like it, with nothing but the words for not and like. Do not name the thing.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't like it",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-can-you-help",
+          "situation": "Your suitcase is too heavy for the stairs, and you ask the man at the guesthouse desk.",
+          "intent": "Ask somebody whether he or she can help you, with nothing but the verb for help, the softening word for a little, can and the yes-or-no question word. It asks for help, it does not offer it.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Can you help?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-help-me-look-at-this",
+          "situation": "You are stuck in the booking app for the train and hold out your phone to a Thai friend.",
+          "intent": "Ask somebody to help and take a look at this one for you, with nothing but the words for help, look, this one, for me and the softening word for please. Without the softener it sounds like an order.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Could you look at this for me, please?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-want-to-go-on-trip",
+          "situation": "You have a few free days coming up and tell a friend what you feel like doing.",
+          "intent": "Say that you want to go on a trip, with nothing but the words for want to and the everyday words for go out or go on a trip. Do not name a place.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I want to go on a trip",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-where-did-you-go-trip",
+          "situation": "A friend is back after a week away, with a tan and a bag of snacks for you.",
+          "intent": "Ask a friend who is back where the trip went, with nothing but the everyday words for go on a trip, the short word for where that follows go, and the word for come at the end, which shows that the trip is over.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Where did you go on your trip?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-learning-thai-is-fun",
+          "situation": "Somebody at the café sees your notebook and asks how the lessons are going.",
+          "intent": "Say that learning Thai is fun, with nothing but the verb for learn, the words for the Thai language and the word for fun. One short word after fun that makes it sound friendly is fine.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Learning Thai is fun",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-going-to-sea-tomorrow",
+          "situation": "A friend asks about your plans for the weekend. Your bag is packed.",
+          "intent": "Say that you are going to the sea tomorrow, with nothing but the words for tomorrow, go and sea.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm going to the sea tomorrow",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-near-the-sea",
+          "situation": "A friend asks where your guesthouse is.",
+          "intent": "Say that the place is near the sea, with nothing but the words for near and sea. Do not name the place, and do not use the word for the edge of the sea.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: It's near the sea",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-dont-put-in-chicken",
+          "situation": "You order noodles at a stall, and the cook reaches for the chicken. You feel like having it with vegetables only today.",
+          "intent": "Tell the cook not to put in chicken, with nothing but the words for not, put in and chicken. It is a wish about taste. Use the short form that people say when they order.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Don't put any chicken in, please",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-put-in-pork",
+          "situation": "You order fried noodles at a stall, and the cook asks what you want in them.",
+          "intent": "Tell the cook to put in pork, with nothing but the words for put in and pork. Use the short form that people say when they order.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Put some pork in, please",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-eat-fish",
+          "situation": "A Thai friend plans a dinner at home and asks what you eat.",
+          "intent": "Say that you eat fish, with nothing but the verb for eat and the word for fish. It tells what you eat, not what you like.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I eat fish",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-deep-fried-fish",
+          "situation": "You point at the golden fish in the tray of a street stall and tell a friend what it is.",
+          "intent": "Name the food: the word for fish and then the word for deep-fried. These are two words that go together and no whole sentence. Do not use the words for grilled or stir-fried.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: Deep-fried fish",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-how-much-is-this-fish",
+          "situation": "You stand at a fish stall at the morning market and point at one fish on the ice.",
+          "intent": "Ask the price of this one fish, with nothing but the word for fish, the counting word for animals, the word for this and the words for how much.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: How much is this fish?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-egg-fried-rice",
+          "situation": "You read the board of a food stall with a friend and say what you will have.",
+          "intent": "Name the dish: fried rice and then the plain word for egg. These are words that go together and no whole sentence. Do not say fried egg or omelette, because the egg is stirred into the rice.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: Egg fried rice",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-stir-fried-vegetables",
+          "situation": "You share a few dishes with friends and name one more for the table.",
+          "intent": "Name the dish: the word for stir-fried and then the plain word for vegetables. These are two words that go together and no whole sentence. Do not name one kind of vegetable.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: Stir-fried vegetables",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-put-in-vegetables",
+          "situation": "You order noodle soup at a stall, and the cook asks what you want in it.",
+          "intent": "Tell the cook to put in vegetables, with nothing but the words for put in and vegetables. Use the short form that people say when they order.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Put some vegetables in, please",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-no-vegetables",
+          "situation": "You order noodles at a street stall. You don't like vegetables, so you ask the cook to leave them out.",
+          "intent": "Ask the cook to leave out vegetables, with nothing but the words for not, put in and vegetables, built like our line \"No coriander, please\".",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: No vegetables, please",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-grilled-beef",
+          "situation": "You stand at a grill stall with a friend, who asks what you would like. You name it.",
+          "intent": "Name beef cooked on the grill, with nothing but the words for beef and grilled. It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: grilled beef",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-grilled-or-deep-fried",
+          "situation": "A friend asks you to bring some chicken from the market. The stall has two kinds, so you ask which one your friend wants.",
+          "intent": "Ask which of the two ways of cooking somebody wants, with nothing but the words for grilled, or and deep-fried. Leave out the word for chicken and the word for want.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Grilled or deep-fried?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-deep-fried-chicken",
+          "situation": "You are at a street stall in the evening. The seller asks what you would like, and you name it.",
+          "intent": "Name chicken that is deep-fried, with nothing but the words for chicken and deep-fried. It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: deep-fried chicken",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-deep-fried-pork",
+          "situation": "A friend asks what you are having with your sticky rice this morning. You name what you bought at the stall.",
+          "intent": "Name pork that is deep-fried, with nothing but the words for pork and deep-fried. It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: deep-fried pork",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-rice-soup",
+          "situation": "You have breakfast at a small shop near your home. The owner asks what you would like, and you name it.",
+          "intent": "Name the everyday Thai rice soup, with nothing but the words for rice and boiled. It is not the thick rice porridge called jok, and no meat is named. It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: rice soup",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-hot-water",
+          "situation": "You bought instant noodles in a small shop. The staff ask what you still need, and you name it.",
+          "intent": "Name water that is hot, with nothing but the words for water and hot. It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: hot water",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-iced-coffee",
+          "situation": "A friend goes to get drinks and asks what you would like. You name it.",
+          "intent": "Name coffee served cold, with nothing but the words for coffee and iced. Leave out the glass and the number, because our line \"One iced coffee, please\" already has them. It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: iced coffee",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-hot-coffee",
+          "situation": "It is early in the morning at a coffee stall. The seller asks what you would like, and you name it.",
+          "intent": "Name coffee served hot, with nothing but the words for coffee and hot. It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: hot coffee",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-coffee-shop",
+          "situation": "A friend asks on the phone what kind of place you are sitting in. You name it.",
+          "intent": "Name a shop that sells coffee, with nothing but the words for shop and coffee. Do not use the word borrowed from café. It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: coffee shop",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-no-ice",
+          "situation": "You order a drink at a stall and want it without ice.",
+          "intent": "Ask for a drink without ice, with nothing but the words for not, put in and ice, built like our line \"No coriander, please\".",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: No ice, please",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-cold-water",
+          "situation": "It is hot, and you stop at a small shop. The seller asks what you would like, and you name it.",
+          "intent": "Name drinking water that is cold, with nothing but the words for water and iced or cold, as two words, each with its own sound and its own word meaning, as in the line \"hot water\". Do not use the word for ice. It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: cold water",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-a-little-spicy",
+          "situation": "You order a papaya salad. The cook asks how spicy you want it, and you want to feel the chili only a little.",
+          "intent": "Tell the cook that you want it a little spicy, with nothing but the words for spicy and a little. It must not say \"less spicy\" or \"a bit too spicy\", because other lines say those.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: A little spicy, please",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-not-sweet",
+          "situation": "You order an iced tea at a drinks stall, and the seller asks how sweet you want it.",
+          "intent": "Ask for a drink that is not sweet, with nothing but the words for not and sweet, built like our line \"Not spicy, please\". Do not use the word for sugar.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Not sweet, please",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-too-sweet",
+          "situation": "You taste the iced tea you just bought. A friend asks how it is.",
+          "intent": "Say that it is sweeter than you want, with nothing but the word for sweet and the short word for too, as in our line \"It's too small\". Leave out \"a little\". For \"too\", use the short everyday word that stands after the describing word.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: It's too sweet",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-food-here-is-delicious",
+          "situation": "You eat with a friend in a small restaurant that you know well, and you tell your friend why you come back.",
+          "intent": "Say that the food at this place is delicious, with nothing but the words for food, here and delicious.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: The food here is delicious",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-already-ordered",
+          "situation": "You sit in a restaurant. A second waiter comes and asks what you would like, but your order is already with the kitchen.",
+          "intent": "Say that the order is already made, with nothing but the words for order and already. Leave out the word for food.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I've already ordered",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-this-shop",
+          "situation": "You walk down a street with a friend, who asks which shop you mean. You point at the one in front of you.",
+          "intent": "Point out the shop in front of you, with nothing but the words for shop and this. It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: this shop",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-shop-is-closed",
+          "situation": "You went to get food, but the lights are off and the door is shut. You call a friend, who is waiting for you.",
+          "intent": "Say that the shop is closed at the moment, with the words for shop and closed. The word for already may follow if the line sounds cut off without it. Do not say that the shop has its day off, because another line says that.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: The shop is closed",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-buying-water",
+          "situation": "You stop at a small shop on the way. A friend asks on the phone what you are buying.",
+          "intent": "Answer that you are buying water, with nothing but the words for buy and water.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm buying water",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-buy-this-one",
+          "situation": "You compare two fans in a shop with a friend, who asks which one you are buying. You point at it.",
+          "intent": "Say that this is the one you are buying, with nothing but the words for buy, thing and this. Use the word for buy and not the word for take.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'll buy this one",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-where-did-you-buy-it",
+          "situation": "A friend has a nice bag, and you would like one too.",
+          "intent": "Ask where your friend bought something that they already have, with the words for buy and where. It must not be heard as \"Where can I buy it?\", so a small word that shows it is already bought may stay if the line needs it.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Where did you buy it?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-pay-here",
+          "situation": "You are at a food court with a friend, who is looking for the place to pay. You stand at the counter and point at it.",
+          "intent": "Tell somebody that this is the place to pay, with nothing but the words for pay and here (this exact spot). It is friendly information and no order. Leave out the word for money.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: You pay here",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-pay-tomorrow",
+          "situation": "You pick up your laundry near your home, but you left your money in your room. The owner knows you well.",
+          "intent": "Say in a friendly way that you will come and pay tomorrow, with nothing but the words for tomorrow, come and pay and the short friendly ending. It must not sound like something you have decided without the owner. Leave out the word for will and the word for money.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'll pay tomorrow",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-no-money",
+          "situation": "It is the end of the month. A friend wants to go to an expensive restaurant, and you say with a smile why you can't.",
+          "intent": "Say that you have no money, with nothing but the words for not, have and money.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I have no money",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-not-enough-money",
+          "situation": "You are paying at a market stall. You count your cash, and it is less than the price.",
+          "intent": "Say that the money you have is not enough, with nothing but the words for money, not and enough. Leave out the word for have.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't have enough money",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-money-all-gone",
+          "situation": "You come back from a day of shopping. A friend asks whether you want to go out again tonight.",
+          "intent": "Say that you have spent all your money, with nothing but the words for money, all gone and already.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: My money is all gone",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-this-room-is-expensive",
+          "situation": "You look at rooms to rent with a friend. After the second room you say what you think of its price.",
+          "intent": "Say that the price of this room is high, with nothing but the words for room, this and expensive. Leave out the words for too and very.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: This room is expensive",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-not-expensive",
+          "situation": "A friend likes your new shirt and asks whether it cost a lot.",
+          "intent": "Say that the price is not high, with nothing but the words for not and expensive. Do not use the word for cheap.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: It's not expensive",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-very-cheap",
+          "situation": "You tell a friend about the food at the market near your home. Your friend asks about the prices.",
+          "intent": "Say that the price is very low, with nothing but the words for cheap and very.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: It's very cheap",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-cheaper-than-this",
+          "situation": "Somebody shows you a room to rent, and it costs too much. They ask what kind of room you are looking for.",
+          "intent": "Name something with a lower price than the one in front of you, with nothing but the words for cheap, more than and this. Leave out the words for have and the question, because our line \"Do you have a cheaper one?\" already has them. It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: cheaper than this",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-this-shop-is-cheap",
+          "situation": "You walk past a clothes shop with a friend who wants to buy a shirt. You know that its prices are low.",
+          "intent": "Say that the prices in this shop are low, with the words for shop, this and cheap. The word for cheap also means correct, so the line must not be heard as \"this is the right shop\". Add one small word only if that is needed.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: This shop is nice and cheap",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-put-it-in-a-bag",
+          "situation": "You buy fruit at the market and have nothing to carry it in. The seller holds it out to you.",
+          "intent": "Ask the seller to put what you bought in a plastic bag for you, with nothing but the words for put in, bag and for me and the softening word for please, because it sounds like an order without them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Put it in a bag, please",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-may-i-have-a-bag",
+          "situation": "You paid for a few things in a small shop and can't carry them all. You ask the staff.",
+          "intent": "Ask politely for a plastic bag, with nothing but the words for may I have and bag, and the softening word for please.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Can I have a bag, please?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-all-gone",
+          "situation": "A friend comes to your table and asks for some of the mango sticky rice, but everybody has eaten it.",
+          "intent": "Say that nothing is left, with nothing but the words for all gone and already. Do not name what it was, and do not say sorry.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: It's all gone",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-rice-all-gone",
+          "situation": "You have dinner at home with friends. One of them wants more rice, but the pot is empty.",
+          "intent": "Say that no rice is left, with nothing but the words for rice, all gone and already.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: The rice is all gone",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-water-has-run-out",
+          "situation": "The big bottle of drinking water at work is empty. You tell a colleague who comes with a glass.",
+          "intent": "Say that no drinking water is left, with nothing but the words for water, all gone and already. It is about water to drink and not about the tap.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: The water has run out",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-not-enough",
+          "situation": "You and a friend put your coins together for the bus and count them twice.",
+          "intent": "Say that the amount is too small, with nothing but the words for not and enough. Name neither food nor money.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: It's not enough",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-very-good",
+          "situation": "A colleague asks how your new Thai class is, and you are happy with it.",
+          "intent": "Say that something is very good, with nothing but the words for good and very. It is not about food, so do not use the word for delicious.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: It's very good",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-is-it-good",
+          "situation": "A friend tells you about the hotel where they stayed. You want to know whether you should go there too.",
+          "intent": "Ask whether something is good, with nothing but the word for good and the question word. It is not about food, so do not use the word for delicious.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Is it good?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-really-is-delicious",
+          "situation": "A friend told you about a noodle stall. You try it, and your friend was right.",
+          "intent": "Say that the food is truly delicious, with nothing but the words for delicious and true or really. Do not use the words for very or extremely, because other lines have them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: It really is delicious",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-not-true",
+          "situation": "A friend has read that people from abroad can never learn Thai. You smile and do not agree.",
+          "intent": "Say that what somebody has read is not true, in a calm and friendly way, with nothing but the words for not and true.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: That's not true",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-bigger-than-this",
+          "situation": "You look at a bag at a market stall, and it is too small. The seller asks which size you want.",
+          "intent": "Name something of a larger size than the one in front of you, with nothing but the words for big, more than and this. Leave out the words for have, size and the question. It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: bigger than this",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-one-is-better",
+          "situation": "You have looked at two rooms to rent. A friend asks what you think of the second one.",
+          "intent": "Say that one of two things is better than the other, with nothing but the words for good and more than. It compares two things. It does not say that something has improved, and it does not say what somebody would rather do.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: It's better",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-lots-of-people",
+          "situation": "You are at a night market. A friend asks on the phone what it is like there.",
+          "intent": "Say that a place is full of people, with nothing but the words for people and a lot.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: There are lots of people",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-too-much",
+          "situation": "You share a big pot of food with a friend of your age. The friend puts a third spoon of rice on your plate, and you both laugh.",
+          "intent": "Say with a smile that the amount is more than you want, with nothing but the word for a lot, the word for too and the word for already, which makes it friendly. It is about an amount and not about a price. For \"too\", use the short everyday word that stands after the describing word.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: That's too much",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-lots-of-cars",
+          "situation": "You cross a big street with a friend who visits the city for the first time. You say what you see, so that they take care.",
+          "intent": "Say that there are many cars on the road, with nothing but the words for car and a lot. Do not use the fixed expression for a traffic jam.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: There are a lot of cars",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-big-room",
+          "situation": "You want to rent a room for two people. The owner asks what kind of room you are looking for.",
+          "intent": "Name a room that is big, with nothing but the words for room and big. It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: a big room",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-too-big",
+          "situation": "You try on a shirt at the market, and it hangs loose. The seller asks whether it fits.",
+          "intent": "Say that it is bigger than you want, with nothing but the word for big and the short word for too, built like our line \"It's too small\". For \"too\", use the short everyday word that stands after the describing word.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: It's too big",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-small-room",
+          "situation": "You travel alone and need only a bed. The staff at a guesthouse ask what kind of room you want.",
+          "intent": "Name a room that is small, with nothing but the words for room and small. It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: a small room",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-smaller-than-this",
+          "situation": "You look at a fan in a shop, and it is too big for your room. The seller asks which size you want.",
+          "intent": "Name something of a smaller size than the one in front of you, with nothing but the words for small, more than and this. Leave out the words for have, size and the question. It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: smaller than this",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-too-hard",
+          "situation": "You are having a Thai massage, and the pressure is stronger than you like.",
+          "intent": "Say that the pressure is a little stronger than you want, with nothing but the word for strong (force), the short word for too and the word for a little, which makes it polite. It is about force and not about something difficult. For \"too\", use the short everyday word that stands after the describing word.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: That's a little too strong",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-not-too-hard",
+          "situation": "Your Thai massage is about to begin. You tell the masseuse that you like it gentle.",
+          "intent": "Ask for not too much pressure, with nothing but the words for no need to, strong (force) and very. It is about force and not about something difficult. Do not use the word for gentle, because another line has it. For \"too\", use the short everyday word that stands after the describing word.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Not too hard, please",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-beautiful-room",
+          "situation": "A friend sends you a photo from a hotel and asks what you see. You name it.",
+          "intent": "Name a room that is beautiful, with nothing but the words for room and beautiful. It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: a beautiful room",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-thai-is-difficult",
+          "situation": "A Thai friend asks how your lessons are going.",
+          "intent": "Say that the Thai language is difficult, with nothing but the words for Thai language and difficult.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Thai is difficult",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-not-difficult",
+          "situation": "You cook a simple egg dish, and a friend asks whether it is hard to make.",
+          "intent": "Say that something is not difficult, with nothing but the words for not and difficult. Do not use the word for easy, because another line has it.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: It's not difficult",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-difficult-to-read",
+          "situation": "You look at a menu written by hand. A friend asks why you are taking so long.",
+          "intent": "Say that the writing is difficult to read, with nothing but the words for read and difficult.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: It's difficult to read",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-what-time-finished",
+          "situation": "You leave your clothes at the laundry shop in the morning. You ask the owner what time you can come back for them.",
+          "intent": "Ask what time it will be finished, with nothing but the word for finished and the words for what time. Leave out the clothes and the word for will.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: What time will it be finished?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-raining-again",
+          "situation": "The rain stopped an hour ago. You look out of the café window with a friend, and it has started once more.",
+          "intent": "Say that it is raining again, with nothing but the words for rain, fall, again and already, the way people say that something has happened once more.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: It's raining again",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-hungry-already",
+          "situation": "It is only eleven, and lunch with your colleague is at twelve. You tell them that you can't wait.",
+          "intent": "Say that you are hungry now and were not before, with nothing but the words for hungry and already.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm hungry now",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-not-hungry-yet",
+          "situation": "A friend asks whether you want to go for dinner now. You had a late lunch.",
+          "intent": "Say that you are not hungry yet, with nothing but the words for not yet and hungry.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm not hungry yet",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-already-full",
+          "situation": "You eat at a friend's home, and their mother wants to give you more rice.",
+          "intent": "Say that you are full already, with nothing but the words for full (after eating) and already. Leave out no and thank you.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm already full",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-not-full-yet",
+          "situation": "You share dinner with friends, and somebody asks whether you have had enough. You would like one more dish.",
+          "intent": "Say that you are not full yet, with nothing but the words for not yet and full (after eating).",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm not full yet",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-tired-want-to-rest",
+          "situation": "You have walked around the city all day with a friend, who asks where to go next.",
+          "intent": "Say that you are tired by now and want to rest, with nothing but the words for tired, already, want to and rest. No word for and or because.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm tired now, I want to rest",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-not-tired-yet",
+          "situation": "You are out for a long walk with a friend, who asks whether you need a break. You can go on.",
+          "intent": "Say that you are not tired yet, with nothing but the words for not yet and tired.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm not tired yet",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-hurts-a-lot",
+          "situation": "In Muay Thai class a kick lands on your thigh. Your trainer asks how it feels.",
+          "intent": "Say that it hurts a lot, with nothing but the words for hurt and very. Use the word for hurt as in \"It hurts here\", not the one for a headache.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: It hurts a lot",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-doesnt-hurt",
+          "situation": "You get a Thai massage, and the masseuse asks whether she presses too hard. It feels fine.",
+          "intent": "Say that it doesn't hurt, with nothing but the words for not and hurt. Use the word for hurt as in \"It hurts here\", not the one for a headache.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: It doesn't hurt",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-are-you-free-now",
+          "situation": "You want to go for a coffee, and you ask a friend at the next desk whether they have time.",
+          "intent": "Ask somebody whether they are free now, with nothing but the words for now and free and the yes or no question word. Leave out you.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Are you free now?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-open-now",
+          "situation": "You call a small restaurant in the afternoon. You want to know whether it is worth the walk.",
+          "intent": "Ask whether the place is open now, with nothing but the words for now and open and the yes or no question word. Leave out the shop.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Are you open now?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-cant-go-now",
+          "situation": "A friend calls and wants you to come out with them. You are still working.",
+          "intent": "Say that you can't go now, with nothing but the words for now, go, not and can, built like \"I can't go today\".",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I can't go now",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-go-in-a-moment",
+          "situation": "A friend reminds you to go down and get your parcel. You want to finish your coffee before that.",
+          "intent": "Say that you will go in a moment, with nothing but the words for in a moment and go. Leave out the word for will.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'll go in a moment",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-back-in-a-moment",
+          "situation": "You sit in a café with a friend, and you get up to fetch something from the shop next door.",
+          "intent": "Say that you will be back in a moment, with nothing but the words for in a moment and come. Use the plain verb for come, without the word for go back and without the word for will.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'll be back in a moment",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-do-it-in-a-moment",
+          "situation": "Your partner asks you to wash the dishes. You want to sit for a minute more.",
+          "intent": "Say that you will do it in a moment, with nothing but the words for in a moment and do. Leave out it and the word for will.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'll do it in a moment",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-eat-first",
+          "situation": "A friend asks whether you are ready to go out. Your food has just come, and you want to have your meal before you leave.",
+          "intent": "Ask the friend to let you have your meal first, with nothing but the short word that asks for something (may I), then the words for eat, rice and first. Keep the word for rice, because it makes it a meal.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Let me eat first",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-not-free-today",
+          "situation": "A neighbour asks whether you want to go to the market together. You have to work all day.",
+          "intent": "Say that you are not free today, with nothing but the words for today, not and free.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm not free today",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-free-tomorrow",
+          "situation": "You want to have lunch with a colleague, and you ask whether they have time the next day.",
+          "intent": "Ask somebody whether they are free tomorrow, with nothing but the words for tomorrow and free and the yes or no question word, built like \"Are you free tonight?\".",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Are you free tomorrow?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-where-go-yesterday",
+          "situation": "A friend was out all day and did not answer your messages. You ask them about it the next morning.",
+          "intent": "Ask where somebody went yesterday, with nothing but the words for yesterday, go and where, and the word for come at the end that shows that they are back. Use the short everyday word for where.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Where did you go yesterday?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-rained-yesterday",
+          "situation": "A friend calls and asks how your day at the beach was yesterday. You were in your room all day.",
+          "intent": "Say that it rained yesterday, with nothing but the words for yesterday, rain and fall.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: It rained yesterday",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-arrived-yesterday",
+          "situation": "A Thai friend calls and asks whether you are in Bangkok already.",
+          "intent": "Say that you arrived yesterday, with nothing but the words for come, arrive and yesterday.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I arrived yesterday",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-one-more-night",
+          "situation": "You like the guesthouse, and the person at the desk asks how much longer you want to stay.",
+          "intent": "Say one more night, with nothing but the words for one more, one and night (for counting). Leave out stay and please. It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: one more night",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-one-day",
+          "situation": "You rent a scooter, and the man at the shop asks for how many days.",
+          "intent": "Say one day, with nothing but the words for one and day, built like \"Three days\". It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: one day",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-two-more-days",
+          "situation": "A neighbour asks how much longer you are in town. You leave the day after tomorrow.",
+          "intent": "Say two more days, with nothing but the words for more, two and day, built like \"Two more weeks\". It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: two more days",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-this-month",
+          "situation": "A friend asks when your family is coming to visit you. They come in a week or two.",
+          "intent": "Say this month, with nothing but the words for month and this, built like \"next month\". It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: this month",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-two-more-months",
+          "situation": "A new friend asks how much longer you are staying in Thailand.",
+          "intent": "Say two more months, with nothing but the words for more, two and month, built like \"Two more weeks\". It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: two more months",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-five-minutes",
+          "situation": "You walk to the station every day. A colleague asks how long it takes.",
+          "intent": "Say five minutes, with nothing but the words for five and minute. Leave out the word for more, which would make it \"in five minutes\". It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: five minutes",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-wait-ten-minutes",
+          "situation": "A friend is already at the restaurant and calls you. You are still on the way.",
+          "intent": "Ask somebody kindly to wait ten minutes, with nothing but the words for wait, ten and minute and the friendly ending for okay. Keep that ending, because without it the line sounds like an order.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Please wait ten minutes",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-how-many-minutes",
+          "situation": "You order noodles to take away, and the cook says that you have to wait. You ask how long.",
+          "intent": "Ask how many minutes, with nothing but the words for how many and minute. Leave out the words for more and wait.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: How many minutes?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-near-here",
+          "situation": "A friend asks where your favourite café is. It is just around the corner.",
+          "intent": "Say near here the way people say it every day, with nothing but the word for near and a short word for here or this. The word for near must be in it, and it may be said twice if that is more natural. Avoid the other word for around here, as in \"I live near here\", because it does not have the word for near. It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: near here",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-near-home",
+          "situation": "A colleague asks where you go to the gym. It is a short walk from where you live.",
+          "intent": "Say near home, with nothing but the words for near and home. Leave out my. It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: near home",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-too-far",
+          "situation": "A friend wants to walk to the night market. It is an hour on foot, and you would rather take a taxi.",
+          "intent": "Say that it is too far, with nothing but the word for far and the short word for too (more than wanted), built like \"It's too small\". For \"too\", use the short everyday word that stands after the describing word.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: It's too far",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-on-the-left",
+          "situation": "You ride home in a taxi, and the driver asks on which side your building is.",
+          "intent": "Say on the left, with nothing but the word for side or way and the word for left. Leave out the verb for is at. It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: on the left",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-left-or-right",
+          "situation": "A friend leads you to their home by phone. You stand at a corner and ask which way to go.",
+          "intent": "Ask whether it is left or right, with nothing but the words for left, or and right. Leave out turn.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Left or right?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-on-the-right",
+          "situation": "A friend looks for the entrance of your building and asks on which side it is.",
+          "intent": "Say on the right, with nothing but the word for side or way and the word for right (the side). Leave out the verb for is at. It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: on the right",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-shop-on-the-right",
+          "situation": "You walk to a coffee shop with a friend who has never been there. You tell them where to look.",
+          "intent": "Say that the shop is on the right, with nothing but the words for shop, is at, side or way, and right (the side).",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: The shop is on the right",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-straight-then-left",
+          "situation": "You ride home on a motorbike taxi and tell the driver the way.",
+          "intent": "Tell the driver to go straight and then turn left, with nothing but the words for go straight, then, turn and left. It needs no softening word, like the other directions that we have.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Go straight, then turn left",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-straight-a-bit-more",
+          "situation": "Your taxi slows down too early. Your building is a little further along the same street.",
+          "intent": "Tell the driver to go straight a bit more, with nothing but the words for go straight, more and a little.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Go straight a bit more",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-turn-here",
+          "situation": "You sit in a taxi and see the small street where you live. You tell the driver in time.",
+          "intent": "Tell the driver to turn here, with nothing but the words for turn and here (this exact spot). Leave out left and right. It needs no softening word, like \"Turn left, please\".",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Turn here, please",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-can-i-park-here",
+          "situation": "You come to a café on your scooter and ask the guard whether you may leave it in front.",
+          "intent": "Ask whether you can park here, with nothing but the words for park, here (this exact spot) and can and the yes or no question word. Leave out the scooter.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Can I park here?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-park-the-motorbike",
+          "situation": "You arrive at a restaurant with a friend, who asks what you still have to do before you come in.",
+          "intent": "Say park the motorbike, with nothing but the words for park and motorbike. Use the everyday word for motorbike, as in \"I'd like to rent a scooter\". It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: park the motorbike",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-what-time-arrive",
+          "situation": "You are on the bus to Chiang Mai and ask the conductor when you get there.",
+          "intent": "Ask what time the bus arrives, with nothing but the word for arrive and the words for what time. Leave out we and the bus. The same words can also mean \"until what time\", so the line must sound like a question about getting there.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: What time do we arrive?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-waiting-for-the-car",
+          "situation": "You have called a car and stand in front of your building. A neighbour asks what you are doing there.",
+          "intent": "Say that you are waiting for the car, with nothing but the words for wait and car. Leave out the word for right now.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm waiting for the car",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-the-car-is-here",
+          "situation": "You and a friend wait for the car that you called. You see it turn into your street.",
+          "intent": "Say that the car has come, with nothing but the words for car, come and already.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: The car is here",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-motorbike-is-broken",
+          "situation": "The motorbike that you rented does not start in the morning. You call the rental shop.",
+          "intent": "Say that the motorbike is broken, with nothing but the words for motorbike and broken. Leave out my and already.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: The motorbike is broken",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-friends-home",
+          "situation": "A colleague asks where you had dinner last night. A friend had cooked for you.",
+          "intent": "Say a friend's home, with nothing but the words for home and friend, home first. The other way round it means neighbour. Leave out the word for of. It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: a friend's home",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-free-room",
+          "situation": "You look for a place to stay, and a friend asks what the guesthouse owner has just shown you.",
+          "intent": "Say a free room, one that nobody has taken, with nothing but the words for room and free (vacant). Leave out have. It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: a vacant room",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-going-to-the-restroom",
+          "situation": "You sit at a restaurant with friends and get up from the table. Somebody asks where you are going.",
+          "intent": "Say that you are going to the restroom, with nothing but the words for go and restroom.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm going to the restroom",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-renting-a-room",
+          "situation": "A new friend asks whether you stay at a hotel. You have a room by the month.",
+          "intent": "Say that you have a room that you rent at the moment, with nothing but the words for rent and room and the small word after them that shows that it goes on. Without it the line is heard as coming to rent a room.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'm renting a room",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-rent-for-a-month",
+          "situation": "You have found a scooter that you like, and the owner of the rental shop asks for how long you want it.",
+          "intent": "Say that you rent it for one month, with nothing but the words for rent, one and month. Leave out it, for and will.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I'll rent it for a month",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-air-con-is-broken",
+          "situation": "It is hot in your room, and the air con does not start. You tell the person at the desk.",
+          "intent": "Say that the air con is broken, with nothing but the words for air conditioner and broken. Use the short everyday word for air conditioner, and leave out already.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: The air con is broken",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-room-with-air-con",
+          "situation": "The guesthouse has rooms with a fan and rooms with air con. The owner asks which kind you want.",
+          "intent": "Say a room with air con, as the name of that kind of room, with nothing but the words for room and air conditioner. Leave out with and have. It is a few words that go together and no whole sentence.",
+          "sentence": "statement",
+          "notes": [
+            "It is a few words that go together and no whole sentence. Leave out the *.",
+            "The line means: a room with air con",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "core-broken-again",
+          "situation": "The washing machine in your building was repaired last week. Today it has stopped once more, and you and a neighbour stand in front of it.",
+          "intent": "Say that it is broken again, with nothing but the words for broken, again and already, the way people say that something has happened once more. Keep the word for again, because broken with already alone can mean that somebody has died.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: It's broken again",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        }
+      ],
+      "buildUps": []
+    },
+    {
       "id": "sound-spelling-intro",
       "title": "Sound Spelling intro",
       "nativeReads": "sample",

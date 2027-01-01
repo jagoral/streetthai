@@ -1,0 +1,1294 @@
+{
+  "core-a-little-spicy": {
+    "meaning": "A little spicy, please",
+    "line": "เผ็ด=pèt:l=spicy นิดหน่อย=nít:h-nɔ̀i:l=a_little *"
+  },
+  "core-a-thai-friend": {
+    "meaning": "a Thai friend",
+    "line": "เพื่อน=pʉ̂an:f=friend คน=kon:m=person ไทย=tai:m=Thai"
+  },
+  "core-a-thai-person": {
+    "meaning": "a Thai person",
+    "line": "คน=kon:m=person ไทย=tai:m=Thai"
+  },
+  "core-air-con-is-broken": {
+    "meaning": "The air con is broken",
+    "line": "แอร์=ɛɛ:m=air_conditioner เสีย=sǐa:r=broken *"
+  },
+  "core-all-gone": {
+    "meaning": "It's all gone",
+    "line": "หมด=mòt:l=all_gone แล้ว=lɛ́ɛo:h=already *"
+  },
+  "core-already-bought-it": {
+    "meaning": "I've already bought it",
+    "line": "ซื้อ=sʉ́ʉ:h=buy แล้ว=lɛ́ɛo:h=already *"
+  },
+  "core-already-closed": {
+    "meaning": "It's already closed",
+    "line": "ปิด=bpìt:l=close แล้ว=lɛ́ɛo:h=already *"
+  },
+  "core-already-full": {
+    "meaning": "I'm already full",
+    "line": "อิ่ม=ìm:l=full แล้ว=lɛ́ɛo:h=already *"
+  },
+  "core-already-ordered": {
+    "meaning": "I've already ordered",
+    "line": "สั่ง=sàng:l=order แล้ว=lɛ́ɛo:h=already *"
+  },
+  "core-are-you-free": {
+    "meaning": "Are you free?",
+    "line": "พี่=pîi:f=you ว่าง=wâang:f=free ไหม=mái:h=yes_or_no? *"
+  },
+  "core-are-you-free-now": {
+    "meaning": "Are you free now?",
+    "line": "ตอนนี้=dtɔɔn:m-níi:h=now ว่าง=wâang:f=free ไหม=mái:h=yes_or_no? *"
+  },
+  "core-are-you-thai": {
+    "meaning": "Are you Thai?",
+    "line": "เป็น=bpen:m=be คน=kon:m=person ไทย=tai:m=Thai หรือ=rʉ̌ʉ:r=or เปล่า=bplàao:l=not *"
+  },
+  "core-arrived-yesterday": {
+    "meaning": "I arrived yesterday",
+    "line": "มา=maa:m=come ถึง=tʉ̌ng:r=reach เมื่อวาน=mʉ̂a:f-waan:m=yesterday *"
+  },
+  "core-back-in-a-moment": {
+    "meaning": "I'll be back in a moment",
+    "line": "เดี๋ยว=dǐao:r=in_a_moment มา=maa:m=come *"
+  },
+  "core-beautiful-but-expensive": {
+    "meaning": "It's beautiful but expensive",
+    "line": "สวย=sǔai:r=beautiful แต่=dtɛ̀ɛ:l=but แพง=pɛɛng:m=expensive *"
+  },
+  "core-beautiful-room": {
+    "meaning": "a beautiful room",
+    "line": "ห้อง=hɔ̂ng:f=room สวย=sǔai:r=beautiful"
+  },
+  "core-because-i-like-it": {
+    "meaning": "Because I like it",
+    "line": "เพราะ=prɔ́:h=because ชอบ=chɔ̂ɔp:f=like *"
+  },
+  "core-because-its-raining": {
+    "meaning": "Because it's raining",
+    "line": "เพราะ=prɔ́:h=because ฝน=fǒn:r=rain ตก=dtòk:l=fall *"
+  },
+  "core-been-there-already": {
+    "meaning": "I've been there already",
+    "line": "เคย=kəəi:m=have_before ไป=bpai:m=go แล้ว=lɛ́ɛo:h=already *"
+  },
+  "core-big-room": {
+    "meaning": "a big room",
+    "line": "ห้อง=hɔ̂ng:f=room ใหญ่=yài:l=big"
+  },
+  "core-bigger-than-this": {
+    "meaning": "bigger than this",
+    "line": "ใหญ่=yài:l=big กว่า=gwàa:l=more_than นี้=níi:h=this"
+  },
+  "core-broken-again": {
+    "meaning": "It's broken again",
+    "line": "เสีย=sǐa:r=broken อีก=ìik:l=again แล้ว=lɛ́ɛo:h=already *"
+  },
+  "core-buy-this-one": {
+    "meaning": "I'll buy this one",
+    "line": "ซื้อ=sʉ́ʉ:h=buy อัน=an:m=thing นี้=níi:h=this *"
+  },
+  "core-buying-water": {
+    "meaning": "I'm buying water",
+    "line": "ซื้อ=sʉ́ʉ:h=buy น้ำ=náam:h=water *"
+  },
+  "core-call-a-car": {
+    "meaning": "I'll call a car",
+    "line": "เดี๋ยว=dǐao:r=in_a_moment เรียก=rîak:f=call รถ=rót:h=vehicle นะ=ná:h=okay? *"
+  },
+  "core-call-friend-over": {
+    "meaning": "I'll call a friend over",
+    "line": "เดี๋ยว=dǐao:r=in_a_moment เรียก=rîak:f=call เพื่อน=pʉ̂an:f=friend มา=maa:m=come นะ=ná:h=okay? *"
+  },
+  "core-came-with-a-friend": {
+    "meaning": "I came with a friend",
+    "line": "มา=maa:m=come กับ=gàp:l=with เพื่อน=pʉ̂an:f=friend *"
+  },
+  "core-can-i-eat-this": {
+    "meaning": "Can I eat this?",
+    "line": "กิน=gin:m=eat อัน=an:m=thing นี้=níi:h=this ได้=dâai:f=can ไหม=mái:h=yes_or_no? *"
+  },
+  "core-can-i-go": {
+    "meaning": "Can I go?",
+    "line": "ไป=bpai:m=go ได้=dâai:f=can ไหม=mái:h=yes_or_no? *"
+  },
+  "core-can-i-park-here": {
+    "meaning": "Can I park here?",
+    "line": "จอด=jɔ̀ɔt:l=park ตรงนี้=dtrong:m-níi:h=here ได้=dâai:f=can ไหม=mái:h=yes_or_no? *"
+  },
+  "core-can-i-use-this": {
+    "meaning": "Can I use this?",
+    "line": "ใช้=chái:h=use อัน=an:m=thing นี้=níi:h=this ได้=dâai:f=can ไหม=mái:h=yes_or_no? *"
+  },
+  "core-can-you-help": {
+    "meaning": "Can you help?",
+    "line": "ช่วย=chûai:f=help หน่อย=nɔ̀i:l=please ได้=dâai:f=can ไหม=mái:h=yes_or_no? *"
+  },
+  "core-cant-eat-it": {
+    "meaning": "I can't eat it",
+    "line": "กิน=gin:m=eat ไม่=mâi:f=not ได้=dâai:f=can *"
+  },
+  "core-cant-go": {
+    "meaning": "I can't go",
+    "line": "ไป=bpai:m=go ไม่=mâi:f=not ได้=dâai:f=can *"
+  },
+  "core-cant-go-have-to-work": {
+    "meaning": "I can't go because I have to work",
+    "line": "ไป=bpai:m=go ไม่=mâi:f=not ได้=dâai:f=can เพราะ=prɔ́:h=because ต้อง=dtɔ̂ng:f=have_to ทำงาน=tam:m-ngaan:m=work *"
+  },
+  "core-cant-go-now": {
+    "meaning": "I can't go now",
+    "line": "ตอนนี้=dtɔɔn:m-níi:h=now ไป=bpai:m=go ไม่=mâi:f=not ได้=dâai:f=can *"
+  },
+  "core-cant-read-thai": {
+    "meaning": "I can't read Thai",
+    "line": "อ่าน=àan:l=read ไทย=tai:m=Thai ไม่=mâi:f=not ออก=ɔ̀ɔk:l=make_out *"
+  },
+  "core-cant-remember": {
+    "meaning": "I can't remember",
+    "line": "จำ=jam:m=remember ไม่=mâi:f=not ได้=dâai:f=can *"
+  },
+  "core-cant-speak-it": {
+    "meaning": "I can't speak it",
+    "line": "พูด=pûut:f=speak ไม่=mâi:f=not ได้=dâai:f=can *"
+  },
+  "core-cheaper-than-this": {
+    "meaning": "cheaper than this",
+    "line": "ถูก=tùuk:l=cheap กว่า=gwàa:l=more_than นี้=níi:h=this"
+  },
+  "core-chicken-and-pork": {
+    "meaning": "chicken and pork",
+    "line": "ไก่=gài:l=chicken กับ=gàp:l=and หมู=mǔu:r=pork"
+  },
+  "core-chicken-or-pork": {
+    "meaning": "Chicken or pork?",
+    "line": "ไก่=gài:l=chicken หรือ=rʉ̌ʉ:r=or หมู=mǔu:r=pork *"
+  },
+  "core-coffee-shop": {
+    "meaning": "coffee shop",
+    "line": "ร้าน=ráan:h=shop กาแฟ=gaa:m-fɛɛ:m=coffee"
+  },
+  "core-cold-water": {
+    "meaning": "cold water",
+    "line": "น้ำ=náam:h=water เย็น=yen:m=cold"
+  },
+  "core-deep-fried-chicken": {
+    "meaning": "deep-fried chicken",
+    "line": "ไก่=gài:l=chicken ทอด=tɔ̂ɔt:f=deep_fried"
+  },
+  "core-deep-fried-fish": {
+    "meaning": "Deep-fried fish",
+    "line": "ปลา=bplaa:m=fish ทอด=tɔ̂ɔt:f=deep_fried"
+  },
+  "core-deep-fried-pork": {
+    "meaning": "deep-fried pork",
+    "line": "หมู=mǔu:r=pork ทอด=tɔ̂ɔt:f=deep_fried"
+  },
+  "core-delicious-but-spicy": {
+    "meaning": "It's delicious but spicy",
+    "line": "อร่อย=à:l-rɔ̀i:l=delicious แต่=dtɛ̀ɛ:l=but เผ็ด=pèt:l=spicy *"
+  },
+  "core-did-you-come-alone": {
+    "meaning": "Oh, did you come alone?",
+    "line": "มา=maa:m=come คนเดียว=kon:m-diao:m=alone เหรอ=rə̌ə:r=is_it *"
+  },
+  "core-difficult-to-read": {
+    "meaning": "It's difficult to read",
+    "line": "อ่าน=àan:l=read ยาก=yâak:f=difficult *"
+  },
+  "core-do-it-for-me": {
+    "meaning": "Please do it for me",
+    "line": "ช่วย=chûai:f=could_you ทำ=tam:m=do ให้=hâi:f=for_me หน่อย=nɔ̀i:l=please *"
+  },
+  "core-do-it-in-a-moment": {
+    "meaning": "I'll do it in a moment",
+    "line": "เดี๋ยว=dǐao:r=in_a_moment ทำ=tam:m=do *"
+  },
+  "core-do-it-like-this": {
+    "meaning": "Do it like this",
+    "line": "ทำ=tam:m=do แบบนี้=bɛ̀ɛp:l-níi:h=like_this *"
+  },
+  "core-do-laundry-here": {
+    "meaning": "I do my laundry here",
+    "line": "ซัก=sák:h=wash ผ้า=pâa:f=laundry ที่นี่=tîi:f-nîi:f=here *"
+  },
+  "core-do-you-have-water": {
+    "meaning": "Do you have water?",
+    "line": "มี=mii:m=have น้ำ=náam:h=water ไหม=mái:h=yes_or_no? *"
+  },
+  "core-do-you-know": {
+    "meaning": "Do you know?",
+    "line": "รู้=rúu:h=know ไหม=mái:h=yes_or_no? *"
+  },
+  "core-do-you-live-here": {
+    "meaning": "Oh, do you live here?",
+    "line": "พี่=pîi:f=you อยู่=yùu:l=live ที่นี่=tîi:f-nîi:f=here เหรอ=rə̌ə:r=is_it *"
+  },
+  "core-do-you-remember": {
+    "meaning": "Do you remember?",
+    "line": "จำ=jam:m=remember ได้=dâai:f=can ไหม=mái:h=yes_or_no? *"
+  },
+  "core-doesnt-hurt": {
+    "meaning": "It doesn't hurt",
+    "line": "ไม่=mâi:f=not เจ็บ=jèp:l=hurts *"
+  },
+  "core-doing-laundry-today": {
+    "meaning": "I'm doing laundry today",
+    "line": "วันนี้=wan:m-níi:h=today ซัก=sák:h=wash ผ้า=pâa:f=laundry *"
+  },
+  "core-dont-have-to-pay": {
+    "meaning": "You don't have to pay",
+    "line": "ไม่=mâi:f=not ต้อง=dtɔ̂ng:f=have_to จ่าย=jàai:l=pay *"
+  },
+  "core-dont-like-it": {
+    "meaning": "I don't like it",
+    "line": "ไม่=mâi:f=not ชอบ=chɔ̂ɔp:f=like *"
+  },
+  "core-dont-put-in-chicken": {
+    "meaning": "Don't put any chicken in, please",
+    "line": "ไม่=mâi:f=not ใส่=sài:l=put_in ไก่=gài:l=chicken *"
+  },
+  "core-dont-want-it": {
+    "meaning": "I don't want it",
+    "line": "ไม่=mâi:f=not เอา=ao:m=take *"
+  },
+  "core-dont-want-to-go": {
+    "meaning": "I don't want to go",
+    "line": "ไม่=mâi:f=not อยาก=yàak:l=want_to ไป=bpai:m=go *"
+  },
+  "core-drink-coffee": {
+    "meaning": "Would you like some coffee?",
+    "line": "ดื่ม=dʉ̀ʉm:l=drink กาแฟ=gaa:m-fɛɛ:m=coffee ไหม=mái:h=yes_or_no? *"
+  },
+  "core-eat-alone": {
+    "meaning": "I'm eating alone",
+    "line": "กิน=gin:m=eat คนเดียว=kon:m-diao:m=alone *"
+  },
+  "core-eat-first": {
+    "meaning": "Let me eat first",
+    "line": "ขอ=kɔ̌ɔ:r=ask_to กิน=gin:m=eat ข้าว=kâao:f=meal ก่อน=gɔ̀ɔn:l=first *"
+  },
+  "core-eat-fish": {
+    "meaning": "I eat fish",
+    "line": "กิน=gin:m=eat ปลา=bplaa:m=fish *"
+  },
+  "core-eating-with-a-friend": {
+    "meaning": "I'm eating with a friend",
+    "line": "กิน=gin:m=eat ข้าว=kâao:f=meal กับ=gàp:l=with เพื่อน=pʉ̂an:f=friend *"
+  },
+  "core-egg-fried-rice": {
+    "meaning": "Egg fried rice",
+    "line": "ข้าว=kâao:f=rice ผัด=pàt:l=stir_fry ไข่=kài:l=egg"
+  },
+  "core-ever-eaten-this": {
+    "meaning": "Have you ever eaten this?",
+    "line": "เคย=kəəi:m=ever กิน=gin:m=eat อัน=an:m=thing นี้=níi:h=this ไหม=mái:h=yes_or_no? *"
+  },
+  "core-every-month": {
+    "meaning": "every month",
+    "line": "ทุก=túk:h=every เดือน=dʉan:m=month"
+  },
+  "core-far-from-here": {
+    "meaning": "Is it far from here?",
+    "line": "ไกล=glai:m=far จาก=jàak:l=from ที่นี่=tîi:f-nîi:f=here ไหม=mái:h=yes_or_no? *"
+  },
+  "core-five-minutes": {
+    "meaning": "five minutes",
+    "line": "ห้า=hâa:f=five นาที=naa:m-tii:m=minute"
+  },
+  "core-food-here-is-delicious": {
+    "meaning": "The food here is delicious",
+    "line": "อาหาร=aa:m-hǎan:r=food ที่นี่=tîi:f-nîi:f=here อร่อย=à:l-rɔ̀i:l=delicious *"
+  },
+  "core-free-room": {
+    "meaning": "a vacant room",
+    "line": "ห้อง=hɔ̂ng:f=room ว่าง=wâang:f=free"
+  },
+  "core-free-tomorrow": {
+    "meaning": "Are you free tomorrow?",
+    "line": "พรุ่งนี้=prûng:f-níi:h=tomorrow ว่าง=wâang:f=free ไหม=mái:h=yes_or_no? *"
+  },
+  "core-friends-home": {
+    "meaning": "a friend's home",
+    "line": "บ้าน=bâan:f=home เพื่อน=pʉ̂an:f=friend"
+  },
+  "core-give-it-to-a-friend": {
+    "meaning": "I'm giving it to a friend",
+    "line": "ให้=hâi:f=give เพื่อน=pʉ̂an:f=friend *"
+  },
+  "core-go-ahead-and-eat": {
+    "meaning": "Go ahead and eat",
+    "line": "กิน=gin:m=eat เลย=ləəi:m=go_ahead *"
+  },
+  "core-go-in-a-moment": {
+    "meaning": "I'll go in a moment",
+    "line": "เดี๋ยว=dǐao:r=in_a_moment ไป=bpai:m=go *"
+  },
+  "core-going-back-home": {
+    "meaning": "I'm going back home",
+    "line": "กลับ=glàp:l=go_back บ้าน=bâan:f=home *"
+  },
+  "core-going-back-to-room": {
+    "meaning": "I'm going back to the room",
+    "line": "กลับ=glàp:l=go_back ห้อง=hɔ̂ng:f=room *"
+  },
+  "core-going-to-sea-tomorrow": {
+    "meaning": "I'm going to the sea tomorrow",
+    "line": "พรุ่งนี้=prûng:f-níi:h=tomorrow ไป=bpai:m=go ทะเล=tá:h-lee:m=sea *"
+  },
+  "core-going-to-the-restroom": {
+    "meaning": "I'm going to the restroom",
+    "line": "ไป=bpai:m=go ห้องน้ำ=hɔ̂ng:f-náam:h=restroom *"
+  },
+  "core-going-to-work": {
+    "meaning": "I'm going to work",
+    "line": "ไป=bpai:m=go ทำงาน=tam:m-ngaan:m=work *"
+  },
+  "core-grilled-beef": {
+    "meaning": "grilled beef",
+    "line": "เนื้อ=nʉ́a:h=beef ย่าง=yâang:f=grilled"
+  },
+  "core-grilled-or-deep-fried": {
+    "meaning": "Grilled or deep-fried?",
+    "line": "ย่าง=yâang:f=grilled หรือ=rʉ̌ʉ:r=or ทอด=tɔ̂ɔt:f=deep_fried *"
+  },
+  "core-have-to-work": {
+    "meaning": "I have to work",
+    "line": "ต้อง=dtɔ̂ng:f=have_to ทำงาน=tam:m-ngaan:m=work *"
+  },
+  "core-havent-eaten-yet": {
+    "meaning": "I haven't eaten yet",
+    "line": "ยัง=yang:m=still ไม่=mâi:f=not ได้=dâai:f=did กิน=gin:m=eat ข้าว=kâao:f=meal *"
+  },
+  "core-help-me-look-at-this": {
+    "meaning": "Could you look at this for me, please?",
+    "line": "ช่วย=chûai:f=could_you ดู=duu:m=look_at อัน=an:m=thing นี้=níi:h=this ให้=hâi:f=for_me หน่อย=nɔ̀i:l=please *"
+  },
+  "core-help-me-with-this": {
+    "meaning": "Help me with this, please",
+    "line": "ช่วย=chûai:f=help หน่อย=nɔ̀i:l=please *"
+  },
+  "core-hot-coffee": {
+    "meaning": "hot coffee",
+    "line": "กาแฟ=gaa:m-fɛɛ:m=coffee ร้อน=rɔ́ɔn:h=hot"
+  },
+  "core-hot-or-iced": {
+    "meaning": "Hot or iced?",
+    "line": "ร้อน=rɔ́ɔn:h=hot หรือ=rʉ̌ʉ:r=or เย็น=yen:m=iced *"
+  },
+  "core-hot-water": {
+    "meaning": "hot water",
+    "line": "น้ำ=náam:h=water ร้อน=rɔ́ɔn:h=hot"
+  },
+  "core-how-many-minutes": {
+    "meaning": "How many minutes?",
+    "line": "กี่=gìi:l=how_many นาที=naa:m-tii:m=minute *"
+  },
+  "core-how-many-nights": {
+    "meaning": "How many nights?",
+    "line": "กี่=gìi:l=how_many คืน=kʉʉn:m=night *"
+  },
+  "core-how-much-altogether": {
+    "meaning": "How much is it altogether?",
+    "line": "ทั้งหมด=táng:h-mòt:l=in_total เท่าไหร่=tâo:f-rài:l=how_much *"
+  },
+  "core-how-much-for-two": {
+    "meaning": "How much for two?",
+    "line": "สอง=sɔ̌ɔng:r=two อัน=an:m=thing เท่าไหร่=tâo:f-rài:l=how_much *"
+  },
+  "core-how-much-is-this-fish": {
+    "meaning": "How much is this fish?",
+    "line": "ปลา=bplaa:m=fish ตัว=dtua:m=animal นี้=níi:h=this เท่าไหร่=tâo:f-rài:l=how_much *"
+  },
+  "core-how-much-laundry": {
+    "meaning": "How much is it to do laundry?",
+    "line": "ซัก=sák:h=wash ผ้า=pâa:f=laundry เท่าไหร่=tâo:f-rài:l=how_much *"
+  },
+  "core-how-much-that-one": {
+    "meaning": "How much is that one?",
+    "line": "อัน=an:m=thing นั้น=nán:h=that เท่าไหร่=tâo:f-rài:l=how_much *"
+  },
+  "core-how-much-water": {
+    "meaning": "How much is the water?",
+    "line": "น้ำ=náam:h=water เท่าไหร่=tâo:f-rài:l=how_much *"
+  },
+  "core-how-to-eat-this": {
+    "meaning": "How do you eat this?",
+    "line": "อัน=an:m=thing นี้=níi:h=this กิน=gin:m=eat ยังไง=yang:m-ngai:m=how *"
+  },
+  "core-how-to-use-it": {
+    "meaning": "How do I use it?",
+    "line": "ใช้=chái:h=use ยังไง=yang:m-ngai:m=how *"
+  },
+  "core-hungry-already": {
+    "meaning": "I'm hungry now",
+    "line": "หิว=hǐu:r=hungry แล้ว=lɛ́ɛo:h=now *"
+  },
+  "core-hurts-a-lot": {
+    "meaning": "It hurts a lot",
+    "line": "เจ็บ=jèp:l=hurts มาก=mâak:f=very *"
+  },
+  "core-i-like-it": {
+    "meaning": "I like it",
+    "line": "ผม=pǒm:r=I ชอบ=chɔ̂ɔp:f=like *",
+    "female": "ฉัน=chán:h=I ชอบ=chɔ̂ɔp:f=like *"
+  },
+  "core-iced-coffee": {
+    "meaning": "iced coffee",
+    "line": "กาแฟ=gaa:m-fɛɛ:m=coffee เย็น=yen:m=iced"
+  },
+  "core-ill-go-tomorrow": {
+    "meaning": "I'll go tomorrow",
+    "line": "พรุ่งนี้=prûng:f-níi:h=tomorrow จะ=jà:l=will ไป=bpai:m=go *"
+  },
+  "core-im-coming-tomorrow": {
+    "meaning": "I'm coming tomorrow",
+    "line": "พรุ่งนี้=prûng:f-níi:h=tomorrow มา=maa:m=come *"
+  },
+  "core-is-it-good": {
+    "meaning": "Is it good?",
+    "line": "ดี=dii:m=good ไหม=mái:h=yes_or_no? *"
+  },
+  "core-is-shop-open": {
+    "meaning": "Is the shop open?",
+    "line": "ร้าน=ráan:h=shop เปิด=bpə̀ət:l=open ไหม=mái:h=yes_or_no? *"
+  },
+  "core-is-that-right": {
+    "meaning": "Is that right?",
+    "line": "ใช่=châi:f=right ไหม=mái:h=yes_or_no? *"
+  },
+  "core-is-there-a-restroom": {
+    "meaning": "Is there a restroom?",
+    "line": "มี=mii:m=have ห้องน้ำ=hɔ̂ng:f-náam:h=restroom ไหม=mái:h=yes_or_no? *"
+  },
+  "core-just-one": {
+    "meaning": "Just one, please",
+    "line": "แค่=kɛ̂ɛ:f=only อัน=an:m=thing เดียว=diao:m=single *"
+  },
+  "core-learning-muay-thai": {
+    "meaning": "I'm learning Muay Thai",
+    "line": "เรียน=rian:m=learn มวย=muai:m=boxing ไทย=tai:m=Thai *"
+  },
+  "core-learning-thai-is-fun": {
+    "meaning": "Learning Thai is fun",
+    "line": "เรียน=rian:m=learn ภาษา=paa:m-sǎa:r=language ไทย=tai:m=Thai สนุก=sà:l-nùk:l=fun *"
+  },
+  "core-left-or-right": {
+    "meaning": "Left or right?",
+    "line": "ซ้าย=sáai:h=left หรือ=rʉ̌ʉ:r=or ขวา=kwǎa:r=right *"
+  },
+  "core-like-this-one": {
+    "meaning": "I like this one",
+    "line": "ชอบ=chɔ̂ɔp:f=like อัน=an:m=thing นี้=níi:h=this *"
+  },
+  "core-lots-of-cars": {
+    "meaning": "There are a lot of cars",
+    "line": "รถ=rót:h=vehicle เยอะ=yə́:h=a_lot *"
+  },
+  "core-lots-of-people": {
+    "meaning": "There are lots of people",
+    "line": "คน=kon:m=people เยอะ=yə́:h=a_lot *"
+  },
+  "core-may-i-have-a-bag": {
+    "meaning": "Can I have a bag, please?",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have ถุง=tǔng:r=bag หน่อย=nɔ̀i:l=please *"
+  },
+  "core-may-i-have-this-one": {
+    "meaning": "May I have this one, please?",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have อัน=an:m=thing นี้=níi:h=this *"
+  },
+  "core-may-i-have-water": {
+    "meaning": "May I have some water, please?",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have น้ำ=náam:h=water หน่อย=nɔ̀i:l=please *"
+  },
+  "core-me-too-please": {
+    "meaning": "I'll have one too, please",
+    "line": "เอา=ao:m=take ด้วย=dûai:f=too *"
+  },
+  "core-meet-a-friend": {
+    "meaning": "I'm going to meet a friend",
+    "line": "ไป=bpai:m=go เจอ=jəə:m=meet เพื่อน=pʉ̂an:f=friend *"
+  },
+  "core-money-all-gone": {
+    "meaning": "My money is all gone",
+    "line": "เงิน=ngən:m=money หมด=mòt:l=all_gone แล้ว=lɛ́ɛo:h=already *"
+  },
+  "core-motorbike-is-broken": {
+    "meaning": "The motorbike is broken",
+    "line": "มอเตอร์ไซค์=mɔɔ:m-dtəə:m-sai:m=motorbike เสีย=sǐa:r=broken *"
+  },
+  "core-my-friend": {
+    "meaning": "my friend",
+    "line": "เพื่อน=pʉ̂an:f=friend ผม=pǒm:r=my",
+    "female": "เพื่อน=pʉ̂an:f=friend ฉัน=chán:h=my"
+  },
+  "core-my-partner-is-thai": {
+    "meaning": "My partner is Thai",
+    "line": "แฟน=fɛɛn:m=partner เป็น=bpen:m=be คน=kon:m=person ไทย=tai:m=Thai *"
+  },
+  "core-near-here": {
+    "meaning": "near here",
+    "line": "ใกล้=glâi:f=near ๆ=glâi:f=near _ นี้=níi:h=this"
+  },
+  "core-near-home": {
+    "meaning": "near home",
+    "line": "ใกล้=glâi:f=near บ้าน=bâan:f=home"
+  },
+  "core-near-the-sea": {
+    "meaning": "It's near the sea",
+    "line": "ใกล้=glâi:f=near ทะเล=tá:h-lee:m=sea *"
+  },
+  "core-never-been-there": {
+    "meaning": "I've never been there",
+    "line": "ไม่=mâi:f=not เคย=kəəi:m=ever ไป=bpai:m=go *"
+  },
+  "core-no-ice": {
+    "meaning": "No ice, please",
+    "line": "ไม่=mâi:f=not ใส่=sài:l=put_in น้ำแข็ง=nám:h-kɛ̌ng:r=ice *"
+  },
+  "core-no-money": {
+    "meaning": "I have no money",
+    "line": "ไม่=mâi:f=not มี=mii:m=have เงิน=ngən:m=money *"
+  },
+  "core-no-vegetables": {
+    "meaning": "No vegetables, please",
+    "line": "ไม่=mâi:f=not ใส่=sài:l=put_in ผัก=pàk:l=vegetables *"
+  },
+  "core-not-difficult": {
+    "meaning": "It's not difficult",
+    "line": "ไม่=mâi:f=not ยาก=yâak:f=difficult *"
+  },
+  "core-not-enough": {
+    "meaning": "It's not enough",
+    "line": "ไม่=mâi:f=not พอ=pɔɔ:m=enough *"
+  },
+  "core-not-enough-money": {
+    "meaning": "I don't have enough money",
+    "line": "เงิน=ngən:m=money ไม่=mâi:f=not พอ=pɔɔ:m=enough *"
+  },
+  "core-not-expensive": {
+    "meaning": "It's not expensive",
+    "line": "ไม่=mâi:f=not แพง=pɛɛng:m=expensive *"
+  },
+  "core-not-free-today": {
+    "meaning": "I'm not free today",
+    "line": "วันนี้=wan:m-níi:h=today ไม่=mâi:f=not ว่าง=wâang:f=free *"
+  },
+  "core-not-full-yet": {
+    "meaning": "I'm not full yet",
+    "line": "ยัง=yang:m=still ไม่=mâi:f=not อิ่ม=ìm:l=full *"
+  },
+  "core-not-hungry-yet": {
+    "meaning": "I'm not hungry yet",
+    "line": "ยัง=yang:m=still ไม่=mâi:f=not หิว=hǐu:r=hungry *"
+  },
+  "core-not-like-this": {
+    "meaning": "Not like this",
+    "line": "ไม่=mâi:f=not ใช่=châi:f=right แบบนี้=bɛ̀ɛp:l-níi:h=like_this *"
+  },
+  "core-not-spicy-at-all": {
+    "meaning": "It's not spicy at all",
+    "line": "ไม่=mâi:f=not เผ็ด=pèt:l=spicy เลย=ləəi:m=at_all *"
+  },
+  "core-not-spicy-okay": {
+    "meaning": "Not spicy, okay?",
+    "line": "ไม่=mâi:f=not เผ็ด=pèt:l=spicy นะ=ná:h=okay? *"
+  },
+  "core-not-sweet": {
+    "meaning": "Not sweet, please",
+    "line": "ไม่=mâi:f=not หวาน=wǎan:r=sweet *"
+  },
+  "core-not-this-one": {
+    "meaning": "Not this one",
+    "line": "ไม่=mâi:f=not ใช่=châi:f=right ตัว=dtua:m=piece_of_clothing นี้=níi:h=this *"
+  },
+  "core-not-tired-yet": {
+    "meaning": "I'm not tired yet",
+    "line": "ยัง=yang:m=still ไม่=mâi:f=not เหนื่อย=nʉ̀ai:l=tired *"
+  },
+  "core-not-too-hard": {
+    "meaning": "Not too hard, please",
+    "line": "ไม่=mâi:f=not ต้อง=dtɔ̂ng:f=have_to แรง=rɛɛng:m=strong มาก=mâak:f=very *"
+  },
+  "core-not-true": {
+    "meaning": "That's not true",
+    "line": "ไม่=mâi:f=not จริง=jing:m=true *"
+  },
+  "core-not-working-today": {
+    "meaning": "I'm not working today",
+    "line": "วันนี้=wan:m-níi:h=today ไม่=mâi:f=not ได้=dâai:f=did ทำงาน=tam:m-ngaan:m=work *"
+  },
+  "core-on-the-left": {
+    "meaning": "on the left",
+    "line": "ทาง=taang:m=side ซ้าย=sáai:h=left"
+  },
+  "core-on-the-right": {
+    "meaning": "on the right",
+    "line": "ทาง=taang:m=side ขวา=kwǎa:r=right"
+  },
+  "core-one-day": {
+    "meaning": "one day",
+    "line": "หนึ่ง=nʉ̀ng:l=one วัน=wan:m=day"
+  },
+  "core-one-is-better": {
+    "meaning": "It's better",
+    "line": "ดีกว่า=dii:m-gwàa:l=better *"
+  },
+  "core-one-more-night": {
+    "meaning": "one more night",
+    "line": "อีก=ìik:l=another คืน=kʉʉn:m=night นึง=nʉng:m=one"
+  },
+  "core-only-two-days": {
+    "meaning": "Only two days",
+    "line": "แค่=kɛ̂ɛ:f=only สอง=sɔ̌ɔng:r=two วัน=wan:m=day *"
+  },
+  "core-open-it-for-me": {
+    "meaning": "Please open it for me",
+    "line": "เปิด=bpə̀ət:l=open ให้=hâi:f=for_me หน่อย=nɔ̀i:l=please *"
+  },
+  "core-open-now": {
+    "meaning": "Are you open now?",
+    "line": "ตอนนี้=dtɔɔn:m-níi:h=now เปิด=bpə̀ət:l=open ไหม=mái:h=yes_or_no? *"
+  },
+  "core-open-yet": {
+    "meaning": "Are you open yet?",
+    "line": "เปิด=bpə̀ət:l=open หรือ=rʉ̌ʉ:r=or ยัง=yang:m=not_yet *"
+  },
+  "core-park-the-motorbike": {
+    "meaning": "park the motorbike",
+    "line": "จอด=jɔ̀ɔt:l=park มอเตอร์ไซค์=mɔɔ:m-dtəə:m-sai:m=motorbike"
+  },
+  "core-pay-for-all": {
+    "meaning": "I'll pay for all of it",
+    "line": "ผม=pǒm:r=I จ่าย=jàai:l=pay ทั้งหมด=táng:h-mòt:l=all_of_it *",
+    "female": "ฉัน=chán:h=I จ่าย=jàai:l=pay ทั้งหมด=táng:h-mòt:l=all_of_it *"
+  },
+  "core-pay-here": {
+    "meaning": "You pay here",
+    "line": "จ่าย=jàai:l=pay ตรงนี้=dtrong:m-níi:h=here *"
+  },
+  "core-pay-tomorrow": {
+    "meaning": "I'll pay tomorrow",
+    "line": "พรุ่งนี้=prûng:f-níi:h=tomorrow มา=maa:m=come จ่าย=jàai:l=pay นะ=ná:h=okay? *"
+  },
+  "core-put-in-an-egg": {
+    "meaning": "Put in an egg, please",
+    "line": "ใส่=sài:l=put_in ไข่=kài:l=egg *"
+  },
+  "core-put-in-ice": {
+    "meaning": "Put in some ice, please",
+    "line": "ใส่=sài:l=put_in น้ำแข็ง=nám:h-kɛ̌ng:r=ice *"
+  },
+  "core-put-in-pork": {
+    "meaning": "Put some pork in, please",
+    "line": "ใส่=sài:l=put_in หมู=mǔu:r=pork *"
+  },
+  "core-put-in-vegetables": {
+    "meaning": "Put some vegetables in, please",
+    "line": "ใส่=sài:l=put_in ผัก=pàk:l=vegetables *"
+  },
+  "core-put-it-in-a-bag": {
+    "meaning": "Put it in a bag, please",
+    "line": "ใส่=sài:l=put_in ถุง=tǔng:r=bag ให้=hâi:f=for_me หน่อย=nɔ̀i:l=please *"
+  },
+  "core-rained-yesterday": {
+    "meaning": "It rained yesterday",
+    "line": "เมื่อวาน=mʉ̂a:f-waan:m=yesterday ฝน=fǒn:r=rain ตก=dtòk:l=fall *"
+  },
+  "core-raining-again": {
+    "meaning": "It's raining again",
+    "line": "ฝน=fǒn:r=rain ตก=dtòk:l=fall อีก=ìik:l=again แล้ว=lɛ́ɛo:h=already *"
+  },
+  "core-read-this-for-me": {
+    "meaning": "Read this for me, please",
+    "line": "อ่าน=àan:l=read อัน=an:m=thing นี้=níi:h=this ให้=hâi:f=for_me หน่อย=nɔ̀i:l=please *"
+  },
+  "core-reading-a-book": {
+    "meaning": "I'm reading a book",
+    "line": "อ่าน=àan:l=read หนังสือ=nǎng:r-sʉ̌ʉ:r=book อยู่=yùu:l=right_now *"
+  },
+  "core-really-is-delicious": {
+    "meaning": "It really is delicious",
+    "line": "อร่อย=à:l-rɔ̀i:l=delicious จริง=jing:m=truly ๆ=jing:m=truly _ *"
+  },
+  "core-remember-now": {
+    "meaning": "I remember now",
+    "line": "จำ=jam:m=remember ได้=dâai:f=can แล้ว=lɛ́ɛo:h=now *"
+  },
+  "core-rent-for-a-month": {
+    "meaning": "I'll rent it for a month",
+    "line": "เช่า=châo:f=rent หนึ่ง=nʉ̀ng:l=one เดือน=dʉan:m=month *"
+  },
+  "core-renting-a-room": {
+    "meaning": "I'm renting a room",
+    "line": "เช่า=châo:f=rent ห้อง=hɔ̂ng:f=room อยู่=yùu:l=right_now *"
+  },
+  "core-rice-all-gone": {
+    "meaning": "The rice is all gone",
+    "line": "ข้าว=kâao:f=rice หมด=mòt:l=all_gone แล้ว=lɛ́ɛo:h=already *"
+  },
+  "core-rice-soup": {
+    "meaning": "rice soup",
+    "line": "ข้าว=kâao:f=rice ต้ม=dtôm:f=boiled"
+  },
+  "core-room-with-air-con": {
+    "meaning": "a room with air con",
+    "line": "ห้อง=hɔ̂ng:f=room แอร์=ɛɛ:m=air_conditioner"
+  },
+  "core-shop-is-closed": {
+    "meaning": "The shop is closed",
+    "line": "ร้าน=ráan:h=shop ปิด=bpìt:l=close แล้ว=lɛ́ɛo:h=already *"
+  },
+  "core-shop-off-today": {
+    "meaning": "The shop is taking today off",
+    "line": "วันนี้=wan:m-níi:h=today ร้าน=ráan:h=shop หยุด=yùt:l=day_off *"
+  },
+  "core-shop-on-the-right": {
+    "meaning": "The shop is on the right",
+    "line": "ร้าน=ráan:h=shop อยู่=yùu:l=is_at ทาง=taang:m=side ขวา=kwǎa:r=right *"
+  },
+  "core-sit-and-wait": {
+    "meaning": "Can I sit and wait here?",
+    "line": "นั่ง=nâng:f=sit รอ=rɔɔ:m=wait ตรงนี้=dtrong:m-níi:h=here ได้=dâai:f=can ไหม=mái:h=yes_or_no? *"
+  },
+  "core-sit-here": {
+    "meaning": "I'll sit here",
+    "line": "นั่ง=nâng:f=sit ตรงนี้=dtrong:m-níi:h=here *"
+  },
+  "core-slower-please": {
+    "meaning": "Slower, please",
+    "line": "ช้า=cháa:h=slowly ๆ=cháa:h=slowly _ หน่อย=nɔ̀i:l=please *"
+  },
+  "core-small-room": {
+    "meaning": "a small room",
+    "line": "ห้อง=hɔ̂ng:f=room เล็ก=lék:h=small"
+  },
+  "core-smaller-than-this": {
+    "meaning": "smaller than this",
+    "line": "เล็ก=lék:h=small กว่า=gwàa:l=more_than นี้=níi:h=this"
+  },
+  "core-stay-two-nights": {
+    "meaning": "I'm staying two nights",
+    "line": "พัก=pák:h=stay_overnight สอง=sɔ̌ɔng:r=two คืน=kʉʉn:m=night *"
+  },
+  "core-stir-fried-vegetables": {
+    "meaning": "Stir-fried vegetables",
+    "line": "ผัด=pàt:l=stir_fry ผัก=pàk:l=vegetables"
+  },
+  "core-stop-and-rest": {
+    "meaning": "Shall we stop and rest?",
+    "line": "หยุด=yùt:l=stop พัก=pák:h=rest กัน=gan:m=together ไหม=mái:h=yes_or_no? *"
+  },
+  "core-straight-a-bit-more": {
+    "meaning": "Go straight a bit more",
+    "line": "ตรง=dtrong:m=straight ไป=bpai:m=go อีก=ìik:l=some_more หน่อย=nɔ̀i:l=a_little *"
+  },
+  "core-straight-then-left": {
+    "meaning": "Go straight, then turn left",
+    "line": "ตรง=dtrong:m=straight ไป=bpai:m=go แล้ว=lɛ́ɛo:h=and_then เลี้ยว=líao:h=turn ซ้าย=sáai:h=left *"
+  },
+  "core-take-all": {
+    "meaning": "I'll take all of it",
+    "line": "เอา=ao:m=take ทั้งหมด=táng:h-mòt:l=all_of_it *"
+  },
+  "core-thai-food": {
+    "meaning": "Thai food",
+    "line": "อาหาร=aa:m-hǎan:r=food ไทย=tai:m=Thai"
+  },
+  "core-thai-is-difficult": {
+    "meaning": "Thai is difficult",
+    "line": "ภาษา=paa:m-sǎa:r=language ไทย=tai:m=Thai ยาก=yâak:f=difficult *"
+  },
+  "core-that-one": {
+    "meaning": "that one",
+    "line": "อัน=an:m=thing นั้น=nán:h=that"
+  },
+  "core-that-shop": {
+    "meaning": "that shop",
+    "line": "ร้าน=ráan:h=shop นั้น=nán:h=that"
+  },
+  "core-the-car-is-here": {
+    "meaning": "The car is here",
+    "line": "รถ=rót:h=vehicle มา=maa:m=come แล้ว=lɛ́ɛo:h=already *"
+  },
+  "core-these-two": {
+    "meaning": "these two",
+    "line": "สอง=sɔ̌ɔng:r=two อัน=an:m=thing นี้=níi:h=this"
+  },
+  "core-this-month": {
+    "meaning": "this month",
+    "line": "เดือน=dʉan:m=month นี้=níi:h=this"
+  },
+  "core-this-one-too": {
+    "meaning": "This one too, please",
+    "line": "อัน=an:m=thing นี้=níi:h=this ด้วย=dûai:f=too *"
+  },
+  "core-this-room-is-expensive": {
+    "meaning": "This room is expensive",
+    "line": "ห้อง=hɔ̂ng:f=room นี้=níi:h=this แพง=pɛɛng:m=expensive *"
+  },
+  "core-this-shop": {
+    "meaning": "this shop",
+    "line": "ร้าน=ráan:h=shop นี้=níi:h=this"
+  },
+  "core-this-shop-is-cheap": {
+    "meaning": "This shop is nice and cheap",
+    "line": "ร้าน=ráan:h=shop นี้=níi:h=this ถูก=tùuk:l=cheap ดี=dii:m=good *"
+  },
+  "core-this-shop-right": {
+    "meaning": "This shop, right?",
+    "line": "ร้าน=ráan:h=shop นี้=níi:h=this ใช่=châi:f=right ไหม=mái:h=yes_or_no? *"
+  },
+  "core-tired-want-to-rest": {
+    "meaning": "I'm tired now, I want to rest",
+    "line": "เหนื่อย=nʉ̀ai:l=tired แล้ว=lɛ́ɛo:h=now _ อยาก=yàak:l=want_to พัก=pák:h=rest *"
+  },
+  "core-too-big": {
+    "meaning": "It's too big",
+    "line": "ใหญ่=yài:l=big ไป=bpai:m=too_much *"
+  },
+  "core-too-far": {
+    "meaning": "It's too far",
+    "line": "ไกล=glai:m=far ไป=bpai:m=too_much *"
+  },
+  "core-too-hard": {
+    "meaning": "That's a little too strong",
+    "line": "แรง=rɛɛng:m=strong ไป=bpai:m=too_much หน่อย=nɔ̀i:l=a_little *"
+  },
+  "core-too-much": {
+    "meaning": "That's too much",
+    "line": "เยอะ=yə́:h=a_lot ไป=bpai:m=too_much แล้ว=lɛ́ɛo:h=already *"
+  },
+  "core-too-sweet": {
+    "meaning": "It's too sweet",
+    "line": "หวาน=wǎan:r=sweet ไป=bpai:m=too_much *"
+  },
+  "core-try-this-one": {
+    "meaning": "Try this one",
+    "line": "ลอง=lɔɔng:m=try อัน=an:m=thing นี้=níi:h=this ดู=duu:m=see *"
+  },
+  "core-turn-here": {
+    "meaning": "Turn here, please",
+    "line": "เลี้ยว=líao:h=turn ตรงนี้=dtrong:m-níi:h=here *"
+  },
+  "core-turn-off-air-con": {
+    "meaning": "Turn off the air con, please",
+    "line": "ปิด=bpìt:l=turn_off แอร์=ɛɛ:m=air_conditioner หน่อย=nɔ̀i:l=please *"
+  },
+  "core-turn-on-air-con": {
+    "meaning": "Turn on the air con, please",
+    "line": "เปิด=bpə̀ət:l=turn_on แอร์=ɛɛ:m=air_conditioner หน่อย=nɔ̀i:l=please *"
+  },
+  "core-two-more-days": {
+    "meaning": "two more days",
+    "line": "อีก=ìik:l=another สอง=sɔ̌ɔng:r=two วัน=wan:m=day"
+  },
+  "core-two-more-months": {
+    "meaning": "two more months",
+    "line": "อีก=ìik:l=another สอง=sɔ̌ɔng:r=two เดือน=dʉan:m=month"
+  },
+  "core-very-cheap": {
+    "meaning": "It's very cheap",
+    "line": "ถูก=tùuk:l=cheap มาก=mâak:f=very *"
+  },
+  "core-very-good": {
+    "meaning": "It's very good",
+    "line": "ดี=dii:m=good มาก=mâak:f=very *"
+  },
+  "core-wait-a-little": {
+    "meaning": "Wait a little, please",
+    "line": "รอ=rɔɔ:m=wait หน่อย=nɔ̀i:l=a_little นะ=ná:h=okay? *"
+  },
+  "core-wait-here": {
+    "meaning": "I'll wait here",
+    "line": "ผม=pǒm:r=I รอ=rɔɔ:m=wait ตรงนี้=dtrong:m-níi:h=here นะ=ná:h=okay? *",
+    "female": "ฉัน=chán:h=I รอ=rɔɔ:m=wait ตรงนี้=dtrong:m-níi:h=here นะ=ná:h=okay? *"
+  },
+  "core-wait-here-okay": {
+    "meaning": "Wait here, okay?",
+    "line": "รอ=rɔɔ:m=wait ตรงนี้=dtrong:m-níi:h=here นะ=ná:h=okay? *"
+  },
+  "core-wait-ten-minutes": {
+    "meaning": "Please wait ten minutes",
+    "line": "รอ=rɔɔ:m=wait สิบ=sìp:l=ten นาที=naa:m-tii:m=minute นะ=ná:h=okay? *"
+  },
+  "core-waiting-for-friend": {
+    "meaning": "I'm waiting for a friend",
+    "line": "รอ=rɔɔ:m=wait เพื่อน=pʉ̂an:f=friend *"
+  },
+  "core-waiting-for-the-car": {
+    "meaning": "I'm waiting for the car",
+    "line": "รอ=rɔɔ:m=wait รถ=rót:h=vehicle *"
+  },
+  "core-walk-slowly": {
+    "meaning": "Walk slowly, please",
+    "line": "เดิน=dəən:m=walk ช้า=cháa:h=slowly ๆ=cháa:h=slowly _ หน่อย=nɔ̀i:l=please *"
+  },
+  "core-walked-from-home": {
+    "meaning": "I walked from home",
+    "line": "เดิน=dəən:m=walk มา=maa:m=come จาก=jàak:l=from บ้าน=bâan:f=home *"
+  },
+  "core-walking-home": {
+    "meaning": "I'm walking home",
+    "line": "เดิน=dəən:m=walk กลับ=glàp:l=go_back บ้าน=bâan:f=home *"
+  },
+  "core-want-to-drink-water": {
+    "meaning": "I want to drink water",
+    "line": "อยาก=yàak:l=want_to ดื่ม=dʉ̀ʉm:l=drink น้ำ=náam:h=water *"
+  },
+  "core-want-to-eat-it": {
+    "meaning": "I want to eat it",
+    "line": "อยาก=yàak:l=want_to กิน=gin:m=eat *"
+  },
+  "core-want-to-go-but-cant": {
+    "meaning": "I want to go but I can't",
+    "line": "อยาก=yàak:l=want_to ไป=bpai:m=go แต่=dtɛ̀ɛ:l=but ไป=bpai:m=go ไม่=mâi:f=not ได้=dâai:f=can *"
+  },
+  "core-want-to-go-on-trip": {
+    "meaning": "I want to go on a trip",
+    "line": "อยาก=yàak:l=want_to ไป=bpai:m=go เที่ยว=tîao:f=sightsee *"
+  },
+  "core-want-to-go-too": {
+    "meaning": "I want to go too",
+    "line": "อยาก=yàak:l=want_to ไป=bpai:m=go ด้วย=dûai:f=too *"
+  },
+  "core-want-to-learn": {
+    "meaning": "I want to learn",
+    "line": "อยาก=yàak:l=want_to เรียน=rian:m=learn *"
+  },
+  "core-want-to-rest": {
+    "meaning": "I want to rest now",
+    "line": "อยาก=yàak:l=want_to พัก=pák:h=rest แล้ว=lɛ́ɛo:h=now *"
+  },
+  "core-want-to-sleep": {
+    "meaning": "I want to sleep",
+    "line": "อยาก=yàak:l=want_to นอน=nɔɔn:m=sleep *"
+  },
+  "core-water-has-run-out": {
+    "meaning": "The water has run out",
+    "line": "น้ำ=náam:h=water หมด=mòt:l=all_gone แล้ว=lɛ́ɛo:h=already *"
+  },
+  "core-were-friends": {
+    "meaning": "We're friends",
+    "line": "เป็น=bpen:m=be เพื่อน=pʉ̂an:f=friend กัน=gan:m=each_other *"
+  },
+  "core-what-time-arrive": {
+    "meaning": "What time do we arrive?",
+    "line": "จะ=jà:l=will ถึง=tʉ̌ng:r=reach กี่โมง=gìi:l-moong:m=what_time *"
+  },
+  "core-what-time-finished": {
+    "meaning": "What time will it be finished?",
+    "line": "เสร็จ=sèt:l=finished กี่โมง=gìi:l-moong:m=what_time *"
+  },
+  "core-what-time-meet": {
+    "meaning": "What time do we meet?",
+    "line": "เจอ=jəə:m=meet กัน=gan:m=each_other กี่โมง=gìi:l-moong:m=what_time *"
+  },
+  "core-what-to-eat": {
+    "meaning": "What do you want to eat?",
+    "line": "อยาก=yàak:l=want_to กิน=gin:m=eat อะไร=à:l-rai:m=what *"
+  },
+  "core-what-will-you-eat": {
+    "meaning": "What will you eat?",
+    "line": "จะ=jà:l=will กิน=gin:m=eat อะไร=à:l-rai:m=what *"
+  },
+  "core-whats-this-shops-name": {
+    "meaning": "What's this shop's name?",
+    "line": "ร้าน=ráan:h=shop นี้=níi:h=this ชื่อ=chʉ̂ʉ:f=name อะไร=à:l-rai:m=what *"
+  },
+  "core-when-are-you-free": {
+    "meaning": "When are you free?",
+    "line": "ว่าง=wâang:f=free เมื่อไหร่=mʉ̂a:f-rài:l=when *"
+  },
+  "core-when-finished": {
+    "meaning": "When will it be finished?",
+    "line": "เสร็จ=sèt:l=finished เมื่อไหร่=mʉ̂a:f-rài:l=when *"
+  },
+  "core-when-go-back": {
+    "meaning": "When do you go back?",
+    "line": "กลับ=glàp:l=go_back เมื่อไหร่=mʉ̂a:f-rài:l=when *"
+  },
+  "core-where-are-you-going": {
+    "meaning": "Where are you going?",
+    "line": "พี่=pîi:f=you ไป=bpai:m=go ไหน=nǎi:r=where *"
+  },
+  "core-where-did-you-buy-it": {
+    "meaning": "Where did you buy it?",
+    "line": "ซื้อ=sʉ́ʉ:h=buy ที่ไหน=tîi:f-nǎi:r=where มา=maa:m=come *"
+  },
+  "core-where-did-you-go-trip": {
+    "meaning": "Where did you go on your trip?",
+    "line": "ไป=bpai:m=go เที่ยว=tîao:f=sightsee ไหน=nǎi:r=where มา=maa:m=come *"
+  },
+  "core-where-go-yesterday": {
+    "meaning": "Where did you go yesterday?",
+    "line": "เมื่อวาน=mʉ̂a:f-waan:m=yesterday ไป=bpai:m=go ไหน=nǎi:r=where มา=maa:m=come *"
+  },
+  "core-who-going-with": {
+    "meaning": "Who are you going with?",
+    "line": "ไป=bpai:m=go กับ=gàp:l=with ใคร=krai:m=who *"
+  },
+  "core-who-is-coming": {
+    "meaning": "Who is coming?",
+    "line": "ใคร=krai:m=who จะ=jà:l=will มา=maa:m=come *"
+  },
+  "core-who-waiting-for": {
+    "meaning": "Who are you waiting for?",
+    "line": "รอ=rɔɔ:m=wait ใคร=krai:m=who *"
+  },
+  "core-why-learning-thai": {
+    "meaning": "Why are you learning Thai?",
+    "line": "ทำไม=tam:m-mai:m=why ถึง=tʉ̌ng:r=is_it_that เรียน=rian:m=learn ภาษา=paa:m-sǎa:r=language ไทย=tai:m=Thai *"
+  },
+  "core-why-not-going": {
+    "meaning": "Why aren't you going?",
+    "line": "ทำไม=tam:m-mai:m=why ไม่=mâi:f=not ไป=bpai:m=go ล่ะ=lâ:f=then *"
+  },
+  "core-will-you-go": {
+    "meaning": "Will you go?",
+    "line": "จะ=jà:l=will ไป=bpai:m=go ไหม=mái:h=yes_or_no? *"
+  },
+  "core-work-here": {
+    "meaning": "I work here",
+    "line": "ทำงาน=tam:m-ngaan:m=work ที่นี่=tîi:f-nîi:f=here *"
+  },
+  "word-a-lot": {
+    "meaning": "a lot, many",
+    "line": "เยอะ=yə́:h=a_lot"
+  },
+  "word-all-gone": {
+    "meaning": "all gone",
+    "line": "หมด=mòt:l=all_gone"
+  },
+  "word-alone": {
+    "meaning": "alone",
+    "line": "คนเดียว=kon:m-diao:m=alone"
+  },
+  "word-also": {
+    "meaning": "also, too",
+    "line": "ด้วย=dûai:f=too"
+  },
+  "word-altogether": {
+    "meaning": "altogether, all of it",
+    "line": "ทั้งหมด=táng:h-mòt:l=all_of_it"
+  },
+  "word-arrive": {
+    "meaning": "arrive, reach",
+    "line": "ถึง=tʉ̌ng:r=reach"
+  },
+  "word-be": {
+    "meaning": "be (something)",
+    "line": "เป็น=bpen:m=be"
+  },
+  "word-beautiful": {
+    "meaning": "beautiful",
+    "line": "สวย=sǔai:r=beautiful"
+  },
+  "word-broken": {
+    "meaning": "broken, not working",
+    "line": "เสีย=sǐa:r=broken"
+  },
+  "word-call-over": {
+    "meaning": "call (a person, a taxi)",
+    "line": "เรียก=rîak:f=call"
+  },
+  "word-coffee": {
+    "meaning": "coffee",
+    "line": "กาแฟ=gaa:m-fɛɛ:m=coffee"
+  },
+  "word-do-laundry": {
+    "meaning": "do laundry",
+    "line": "ซัก=sák:h=wash ผ้า=pâa:f=laundry"
+  },
+  "word-enough": {
+    "meaning": "enough",
+    "line": "พอ=pɔɔ:m=enough"
+  },
+  "word-ever": {
+    "meaning": "ever, have done before",
+    "line": "เคย=kəəi:m=ever"
+  },
+  "word-every": {
+    "meaning": "every",
+    "line": "ทุก=túk:h=every"
+  },
+  "word-finished": {
+    "meaning": "finished, done",
+    "line": "เสร็จ=sèt:l=finished"
+  },
+  "word-food": {
+    "meaning": "food",
+    "line": "อาหาร=aa:m-hǎan:r=food"
+  },
+  "word-free-vacant": {
+    "meaning": "free (not busy, not taken)",
+    "line": "ว่าง=wâang:f=free"
+  },
+  "word-from": {
+    "meaning": "from",
+    "line": "จาก=jàak:l=from"
+  },
+  "word-fun": {
+    "meaning": "fun",
+    "line": "สนุก=sà:l-nùk:l=fun"
+  },
+  "word-go-ahead": {
+    "meaning": "right away; at all (after not)",
+    "line": "เลย=ləəi:m=right_away"
+  },
+  "word-go-back": {
+    "meaning": "go back",
+    "line": "กลับ=glàp:l=go_back"
+  },
+  "word-go-straight": {
+    "meaning": "go straight",
+    "line": "ตรง=dtrong:m=straight ไป=bpai:m=go"
+  },
+  "word-hard-force": {
+    "meaning": "strong (force)",
+    "line": "แรง=rɛɛng:m=strong"
+  },
+  "word-have-to": {
+    "meaning": "have to",
+    "line": "ต้อง=dtɔ̂ng:f=have_to"
+  },
+  "word-here-place": {
+    "meaning": "here",
+    "line": "ที่นี่=tîi:f-nîi:f=here"
+  },
+  "word-home": {
+    "meaning": "home, house",
+    "line": "บ้าน=bâan:f=home"
+  },
+  "word-hurts": {
+    "meaning": "hurts",
+    "line": "เจ็บ=jèp:l=hurts"
+  },
+  "word-learn": {
+    "meaning": "learn, study",
+    "line": "เรียน=rian:m=learn"
+  },
+  "word-like-this": {
+    "meaning": "like this",
+    "line": "แบบนี้=bɛ̀ɛp:l-níi:h=like_this"
+  },
+  "word-long-time": {
+    "meaning": "a long time",
+    "line": "นาน=naan:m=long_time"
+  },
+  "word-may-i-have": {
+    "meaning": "may I have, may I",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have"
+  },
+  "word-money": {
+    "meaning": "money",
+    "line": "เงิน=ngən:m=money"
+  },
+  "word-more-than": {
+    "meaning": "more (than)",
+    "line": "กว่า=gwàa:l=more_than"
+  },
+  "word-motorbike": {
+    "meaning": "motorbike, scooter",
+    "line": "มอเตอร์ไซค์=mɔɔ:m-dtəə:m-sai:m=motorbike"
+  },
+  "word-name": {
+    "meaning": "name",
+    "line": "ชื่อ=chʉ̂ʉ:f=name"
+  },
+  "word-night-count": {
+    "meaning": "night (for counting)",
+    "line": "คืน=kʉʉn:m=night"
+  },
+  "word-not": {
+    "meaning": "not",
+    "line": "ไม่=mâi:f=not"
+  },
+  "word-not-much": {
+    "meaning": "little, not much",
+    "line": "น้อย=nɔ́ɔi:h=not_much"
+  },
+  "word-okay-friendly": {
+    "meaning": "okay? (friendly ending)",
+    "line": "นะ=ná:h=okay?"
+  },
+  "word-only": {
+    "meaning": "only, just",
+    "line": "แค่=kɛ̂ɛ:f=only"
+  },
+  "word-order": {
+    "meaning": "order",
+    "line": "สั่ง=sàng:l=order"
+  },
+  "word-plastic-bag": {
+    "meaning": "bag (from a shop)",
+    "line": "ถุง=tǔng:r=bag"
+  },
+  "word-please-softens": {
+    "meaning": "please (softens a request)",
+    "line": "หน่อย=nɔ̀i:l=please"
+  },
+  "word-rent": {
+    "meaning": "rent",
+    "line": "เช่า=châo:f=rent"
+  },
+  "word-rest": {
+    "meaning": "rest, stay the night",
+    "line": "พัก=pák:h=rest"
+  },
+  "word-restroom": {
+    "meaning": "restroom",
+    "line": "ห้องน้ำ=hɔ̂ng:f-náam:h=restroom"
+  },
+  "word-right-correct": {
+    "meaning": "right, yes",
+    "line": "ใช่=châi:f=right"
+  },
+  "word-room": {
+    "meaning": "room",
+    "line": "ห้อง=hɔ̂ng:f=room"
+  },
+  "word-stop-vehicle": {
+    "meaning": "stop, park (a vehicle)",
+    "line": "จอด=jɔ̀ɔt:l=park"
+  },
+  "word-thai": {
+    "meaning": "Thai",
+    "line": "ไทย=tai:m=Thai"
+  },
+  "word-that": {
+    "meaning": "that (after a thing)",
+    "line": "นั้น=nán:h=that"
+  },
+  "word-this": {
+    "meaning": "this (after a thing)",
+    "line": "นี้=níi:h=this"
+  },
+  "word-together": {
+    "meaning": "together, each other",
+    "line": "กัน=gan:m=together"
+  },
+  "word-true": {
+    "meaning": "true",
+    "line": "จริง=jing:m=true"
+  },
+  "word-turn": {
+    "meaning": "turn (left or right)",
+    "line": "เลี้ยว=líao:h=turn"
+  },
+  "word-very": {
+    "meaning": "very",
+    "line": "มาก=mâak:f=very"
+  },
+  "word-what-time": {
+    "meaning": "what time",
+    "line": "กี่โมง=gìi:l-moong:m=what_time"
+  },
+  "word-will": {
+    "meaning": "will",
+    "line": "จะ=jà:l=will"
+  }
+}

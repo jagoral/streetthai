@@ -1,4 +1,5 @@
 import type { CultureNote, PhraseAccess } from "@streetthai/content";
+import type { NewVerbLine } from "@streetthai/content/verb-lines";
 import type { Tone } from "@streetthai/ui";
 import type { PhraseBrief } from "../../parse/manifest.ts";
 import type { people } from "./people.ts";
@@ -155,6 +156,25 @@ export interface OwnerAnswer {
   readonly question: string;
   readonly answer: string;
 }
+
+export interface NewCoreWord extends MapWord {
+  /** Set only where the library already spells the word. */
+  readonly soundSpelling?: string;
+  /** Which Thai word it is, for the writer. */
+  readonly note: string;
+}
+
+export interface CoreLine extends MapWord, Pick<NewVerbLine, "sentence" | "situation" | "intent"> {
+  /** Words that go together, such as "iced coffee", and no whole sentence. */
+  readonly isPiece?: true;
+}
+
+/** The same kinds as a `VerbUseSource` has, and a word that the library has anyway. */
+export type CoreUse =
+  | { readonly line: string }
+  | { readonly phrase: string }
+  | { readonly word: string }
+  | { readonly answer: string; readonly to: string };
 
 export interface IntroWord extends MapWord {
   readonly screen: string;
