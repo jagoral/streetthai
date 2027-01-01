@@ -280,8 +280,8 @@ test("somebody who was only checked on lines in a talk is asked about them, and 
   await question?.yes();
   await startAgain();
 
-  for (const id of ["eaten-yet", "from-canada", "im-a-nurse"])
-    expect(lines.read().knownLine(id).isNew, id).toBe(false);
+  const checked = ["eaten-yet", "from-canada", "im-a-nurse"];
+  expect(checked.filter((id) => lines.read().knownLine(id).isNew)).toEqual([]);
   expect(Object.keys(localStorage).filter((key) => key.startsWith(guest))).toEqual([]);
 });
 

@@ -24,12 +24,15 @@ export function heldAs(
 }
 
 export function withoutTalks(storage: NoteStorage): NoteStorage {
-  const isUnknown = (key: string) => key === lineChecksKey || key === talksDoneKey;
   return {
     ...storage,
-    getItem: (key) => (isUnknown(key) ? null : storage.getItem(key)),
+    getItem: (key) => (isOfTalks(key) ? null : storage.getItem(key)),
     setItem: (key, value) => {
-      if (!isUnknown(key)) storage.setItem(key, value);
+      if (!isOfTalks(key)) storage.setItem(key, value);
     },
   };
+}
+
+function isOfTalks(key: string): boolean {
+  return key === lineChecksKey || key === talksDoneKey;
 }

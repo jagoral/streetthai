@@ -55,7 +55,7 @@ test("what is the same as before is not shared", () => {
   expect(shareOfOthers(named(opened, line, save), named(opened, line, save)).size).toBe(0);
 });
 
-const checks = (id: string, days: Partial<Extract<HeldEntry, { kind: "checks" }>>) => ({
+const checks = (id: string, days: Partial<Extract<HeldEntry, Record<"kind", "checks">>>) => ({
   kind: "checks" as const,
   id,
   before: [],
