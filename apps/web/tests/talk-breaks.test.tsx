@@ -1,0 +1,182 @@
+import type { ReactNode } from "react";
+import { expect, test } from "vitest";
+import { page } from "vitest/browser";
+import { ClipPlaybackError } from "../src/audio/audio-player.ts";
+import { NewLine } from "../src/features/daily-talk/new-line.tsx";
+import { Place } from "../src/features/daily-talk/place.tsx";
+import { SpeakerCard, type Speaker } from "../src/features/daily-talk/speaker-card.tsx";
+import { TalkBar } from "../src/features/daily-talk/talk-bar.tsx";
+import { TalkFoot } from "../src/features/daily-talk/talk-foot.tsx";
+import { TalkGround, TalkScreen } from "../src/features/daily-talk/talk-screen.tsx";
+import type { TalkVoice } from "../src/features/daily-talk/talk-voice.ts";
+import {
+  boxOf,
+  expectNoHorizontalOverflow,
+  expectReadable,
+  expectTargets,
+  expectTextInside,
+  expectWordsWhole,
+} from "./screen-checks.ts";
+import { mountTalk, talkLine, talkWorld, useTalkPage, views } from "./talk-harness.tsx";
+import { AnswerPage, HelloPage, ignore, LikePage, NewLinePage, PlatePage } from "./talk-pages.tsx";
+import { forceText } from "./zoom-text.ts";
+
+useTalkPage();
+
+const longName: Speaker = {
+  picture: "profiles/driver",
+  name: "Somsak Rattanakosin-Wongsawat",
+  role: "your driver on the way home",
+};
+const longLines = [talkLine("came-for-the-food#2"), talkLine("aircon-technician#2")];
+
+/** The longest name and the longest lines of the library, with everything a screen can have. */
+function LongPage({ voice, line: { spoken, meaning } }: LongPageProps) {
+  return (
+    <TalkScreen ground="ride">
+      <Place picture={{ street: "stall/stall" }} view={views.stall}>
+        <TalkBar progress={{ step: 11, of: 12 }} isSoundOff onEvent={ignore} />
+      </Place>
+      <TalkGround
+        card={
+          <SpeakerCard
+            speaker={longName}
+            line={spoken}
+            meaning={meaning}
+            voice={{ ...voice, isWritten: true }}
+            isInEnglish
+            isFirstOfVisit={false}
+            isHushed={false}
+            pointsTo={1}
+          />
+        }
+      >
+        <NewLine
+          line={spoken}
+          meaning={meaning}
+          over="He asks what you do all day. Listen first, then tell him:"
+          voice={voice}
+          comes="stands"
+          isHushed
+          canChange
+        />
+      </TalkGround>
+      <TalkFoot
+        form="turn"
+        line={spoken}
+        speaking="quietly"
+        help="slower"
+        wasTooShort={false}
+        onEvent={ignore}
+      />
+    </TalkScreen>
+  );
+}
+
+interface LongPageProps {
+  voice: TalkVoice;
+  line: (typeof longLines)[number];
+}
+
+const screens: Readonly<Record<string, (voice: TalkVoice) => ReactNode>> = {
+  "4 / 02": (voice) => <AnswerPage voice={voice} />,
+  "4 / 03b": (voice) => <AnswerPage voice={voice} phase="tooShort" />,
+  "4 / 04": (voice) => <LikePage voice={voice} />,
+  "4 / 04b": (voice) => <AnswerPage voice={voice} missed={1} />,
+  "4 / 10": (voice) => <NewLinePage voice={voice} canChange />,
+  "2 / 09": (voice) => <PlatePage voice={voice} state="asks" />,
+  "2 / 09n": (voice) => <PlatePage voice={voice} state="nodded" />,
+  "first / 16": (voice) => <HelloPage voice={voice} />,
+  ...Object.fromEntries(
+    longLines.map((line) => [
+      `a long name with: ${line.meaning}`,
+      (voice: TalkVoice) => <LongPage voice={voice} line={line} />,
+    ]),
+  ),
+};
+
+const sizes = [
+  [320, 568, 1],
+  [360, 640, 1],
+  [360, 640, 2],
+  [390, 844, 2],
+] as const;
+
+test.each(
+  sizes.flatMap((size) => Object.keys(screens).map((screen) => [screen, ...size] as const)),
+)("%s on %i x %i with text %i times as large", async (screen, width, height, text) => {
+  await page.viewport(width, height);
+  forceText(text);
+  const world = talkWorld();
+  const part = screens[screen];
+  if (part === undefined) throw new Error("no such screen");
+  mountTalk(world, part);
+  if (world.audio.started.length > 0) {
+    world.audio.fail(new ClipPlaybackError("no signal"));
+    await expect.element(page.getByText("No sound right now. Read it.").first()).toBeVisible();
+  }
+  await expect.poll(laidOut, { interval: 4 }).toBe(true);
+
+  const [middle, foot, bar] = ["talk-middle", "talk-foot", "talk-bar"].map(slot);
+  if (middle === undefined || foot === undefined || bar === undefined) throw new Error("no page");
+  for (const area of [middle, foot, bar]) {
+    expectTextInside(area);
+    expectTargets(area);
+  }
+  expectNoHorizontalOverflow(foot);
+  expectWordsWhole(middle);
+  expect(middle.scrollWidth).toBe(middle.clientWidth);
+  const [sentence] = middle.querySelectorAll("h1");
+  expect(boxOf(sentence ?? middle).width).toBeGreaterThan(width / 2);
+  expect(Math.round(boxOf(foot).bottom)).toBe(height);
+  expect(boxOf(middle).height).toBeGreaterThan(height * 0.3);
+});
+
+test.each(["light", "dark"])("every word of a talk is readable in the %s theme", async (theme) => {
+  await page.viewport(390, 844);
+  document.documentElement.classList.toggle("dark", theme === "dark");
+  const world = talkWorld();
+  const show = mountTalk(world, () => null);
+  for (const ground of ["desk", "stairs", "stall", "ride", "door"] as const) {
+    show((voice) => (
+      <TalkScreen ground={ground}>
+        <TalkGround
+          card={
+            <SpeakerCard
+              speaker={longName}
+              line={talkLine("im-good#2").spoken}
+              meaning="Have you eaten yet?"
+              voice={{ ...voice, isWritten: true }}
+              isInEnglish={false}
+              isFirstOfVisit={false}
+              isHushed
+              pointsTo={0}
+            />
+          }
+        >
+          <NewLine
+            line={talkLine("brought-you-something").spoken}
+            meaning="I've brought you something."
+            over="Tell her:"
+            voice={voice}
+            comes="stands"
+            isHushed
+          />
+        </TalkGround>
+      </TalkScreen>
+    ));
+    expectReadable(slot("talk-middle"), '[data-slot="tone-syllable-text"]');
+  }
+});
+
+function laidOut(): boolean {
+  return [...document.querySelectorAll('[data-slot="talk-words"]')].every(
+    (words) => words.scrollWidth <= words.clientWidth,
+  );
+}
+
+function slot(name: string): HTMLElement {
+  const element = document.querySelector<HTMLElement>(`[data-slot="${name}"]`);
+  if (element === null) throw new Error(`no ${name}`);
+  return element;
+}

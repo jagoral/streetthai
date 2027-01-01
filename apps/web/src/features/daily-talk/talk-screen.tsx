@@ -82,12 +82,15 @@ export function GroundText({ over, size, beside, children }: GroundTextProps) {
         <p className="text-ui-lead text-balance text-muted-foreground">{over}</p>
       )}
       <div
-        className={cn("flex items-center justify-between gap-3", over !== undefined && "pt-1.5")}
+        className={cn(
+          "flex flex-wrap items-center gap-x-3 gap-y-2",
+          over !== undefined && "pt-1.5",
+        )}
       >
         <h1
           tabIndex={-1}
           className={cn(
-            "min-w-0 text-balance outline-none",
+            "min-w-0 flex-1 basis-[7.5rem] text-balance outline-none",
             size === "question" ? "talk-question" : isLong ? "talk-heard" : "talk-line",
           )}
         >

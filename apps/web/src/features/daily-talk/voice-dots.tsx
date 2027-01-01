@@ -44,7 +44,7 @@ export function VoiceDots({
     <div
       data-slot="voice-dots"
       data-phase={phase}
-      className="grid items-start *:col-start-1 *:row-start-1"
+      className="grid grid-cols-[minmax(0,1fr)] items-start *:col-start-1 *:row-start-1"
     >
       {missed === undefined ? (
         <div aria-hidden="true" className="invisible">
