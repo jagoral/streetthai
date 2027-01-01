@@ -63,7 +63,7 @@ jobs:
         run: bun x playwright install --only-shell chromium
       - run: bun tools/library-size/fill-library.ts
       - run: echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
-      - run: bun x turbo run typecheck lint build
+      - run: bun x turbo run typecheck typecheck:root lint lint:root build
       # These five compare the committed library with the map or its approvals, and the filled one is not that library.
       - run: >-
           bun tools/bun/suite-budget.ts --test-name-pattern

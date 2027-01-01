@@ -2,8 +2,8 @@
   "$schema": "https://turborepo.com/schema.json",
   "globalDependencies": ["bunfig.toml", "packages/config/*.json"],
   "tasks": {
-    "//#typecheck": {},
-    "//#lint": {},
+    "//#typecheck:root": {},
+    "//#lint:root": {},
     "//#fmt:check": {},
     "typecheck": {
       "dependsOn": ["^typecheck"]

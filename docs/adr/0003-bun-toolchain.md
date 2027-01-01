@@ -70,6 +70,7 @@ The same hook then puts the files that the worker stores into bundles of about 2
 ## Consequences
 
 - **Lockfile migrated, not re-resolved:** `bun.lock` was produced by Bun's `pnpm-lock.yaml` migration. A fresh resolve would have moved 39 transitive packages (for example `@babel/*` and `@oozcitak/dom` 2 to 3). Upgrade dependencies deliberately, not as a side effect of the switch.
-- **Root scripts pass `--no-script`:** `bun check` and `bun fmt` run a same-named `package.json` script when one exists, so the root `typecheck`, `fmt` and `fmt:check` scripts call `bun check --no-script` and `bun fmt --no-script` to avoid calling `check` or `fmt` recursively.
+- **Root scripts pass `--no-script`:** `bun check` and `bun fmt` run a same-named `package.json` script when one exists, so the root `typecheck:root`, `fmt` and `fmt:check` scripts call `bun check --no-script` and `bun fmt --no-script` to avoid calling `check` or `fmt` recursively.
+- **Root `typecheck` and `lint` cover every workspace:** they run the workspaces through Turborepo next to `typecheck:root` and `lint:root`, which check the files outside the workspaces. Turborepo would call a root task of the same name again and again, so those two have names of their own.
 - **PNG bytes changed, pixels did not:** Bun 1.4 uses zlib-ng, so `bun run pwa:icons` writes PWA icons a few bytes smaller with identical pixels. `apps/web/tests/pwa-icons.test.ts` compares decoded pixels, so either encoding passes.
 - **Developers need Bun 1.4.5 and Node 24.** Install the pinned Bun with `curl -fsSL https://bun.com/install | bash -s "bun-v1.4.5"`; `.nvmrc` selects Node for Vitest, Playwright and OXLint.
