@@ -47,6 +47,34 @@ export function countMetDays({ days, before }: MetLine): number {
   return Math.max(known.length, ...totals);
 }
 
+/**
+ * What of it was met before a day. Of an old count nobody knows the single days. When it goes on after that day, as many
+ * are left as must have come before, and without its last day nobody can say.
+ */
+export function metBefore({ days, before }: MetLine, day: Day): MetLine {
+  const known = [...days, ...[...before.values()].flatMap(({ last }) => last ?? [])];
+  const lastKnown =
+    known
+      .filter((one) => one < day)
+      .toSorted()
+      .at(-1) ?? null;
+  return {
+    days: days.filter((one) => one < day),
+    before: new Map(
+      [...before].flatMap(([area, { count, last }]): readonly (readonly [string, DaysBefore])[] => {
+        if (last === null) return [];
+        if (last < day) return [[area, { count, last }]];
+        return [[area, { count: count - daysFrom(day, last) - 1, last: lastKnown }]];
+      }),
+    ),
+  };
+}
+
+/** The last day on which a line was met, or `undefined` when nobody kept one. */
+export function lastMetDay({ days, before }: MetLine): Day | undefined {
+  return [...days, ...[...before.values()].flatMap(({ last }) => last ?? [])].toSorted().at(-1);
+}
+
 /** The days that a clock can be right about. The others go before anything is joined, so that none pushes a real one out. */
 export function acceptedDays(days: readonly Day[], today: Day): readonly Day[] {
   return latest(days.filter((day) => isAcceptedDay(day, today)));
@@ -64,6 +92,10 @@ function latest(days: readonly Day[]): readonly Day[] {
 function largerOf(one: DaysBefore, other: DaysBefore): DaysBefore {
   if (one.count !== other.count) return one.count > other.count ? one : other;
   return (one.last ?? "") >= (other.last ?? "") ? one : other;
+}
+
+function daysFrom(one: Day, other: Day): number {
+  return (Date.parse(other) - Date.parse(one)) / dayLength;
 }
 
 function dayAfter(day: Day): Day {

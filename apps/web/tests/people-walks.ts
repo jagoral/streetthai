@@ -10,6 +10,8 @@ import {
 } from "../src/billing/session-store.ts";
 import { missedKey, createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { parseMissed } from "../src/features/answer-drill/missed-store.parse.ts";
+import { keptLines, lineChecksKey } from "../src/features/daily-talk/kept-lines.ts";
+import { createLineMemory } from "../src/features/daily-talk/line-memory.ts";
 import { parsePlaces } from "../src/features/topics/places.parse.ts";
 import { createPlaceStore, placesKey } from "../src/features/topics/places.ts";
 import {
@@ -41,7 +43,8 @@ type Actor = Person | "guest";
 
 /**
  * One browser that two people and a guest use, in a tab with this version and one from before the areas. It knows who
- * really learned what: phrases that were opened, and answers that were missed. The saves have walks of their own.
+ * really learned what: phrases that were opened, lines that were checked, and answers that were missed. The saves have
+ * walks of their own.
  */
 class Household {
   readonly local = new Map<string, string>();
@@ -95,6 +98,11 @@ class Household {
     };
     const places = createPlaceStore(area.openStorage);
     const missed = createMissedStore(area.openStorage);
+    const lines = createLineMemory(area.openStorage, {
+      read: () => new Map(),
+      today: () => today,
+      daysAway: () => undefined,
+    });
     const openDatabase = async (name: string): Promise<OldDatabase> => {
       this.#lastOpened = name;
       return { memoryBank: emptyBank, close: async () => {} };
@@ -129,7 +137,7 @@ class Household {
         endSession: (token) => endAndHide(browser, session, token, sync.noteLast),
       },
     });
-    return { area, session, browser, places, missed, sync, billing };
+    return { area, session, browser, places, missed, lines, sync, billing };
   }
 
   #answer(authorization: string, body: string): Response {
@@ -198,6 +206,9 @@ class Household {
     },
     "miss an answer": async (actor) => {
       this.tab.missed.record(this.#learnHere(actor, "answer"), "x", false);
+    },
+    "be checked on a line": async (actor) => {
+      this.tab.lines.record(this.#learnHere(actor, "line"), "passed");
     },
     "sign in": async (actor) => {
       if (actor === "guest" || this.tab.session.read() !== null || !this.hasSignal) return;
@@ -318,7 +329,7 @@ class Household {
       ...this.givenUp,
     ]);
     const hidden = [...this.author].flatMap(([id, author]) =>
-      author === person && id.startsWith("phrase-") && !known.has(id) ? id : [],
+      author === person && !id.startsWith("answer-") && !known.has(id) ? id : [],
     );
     this.#blame(`${person} is not asked about what they learned`, hidden);
   }
@@ -329,12 +340,13 @@ class Household {
     return [
       ...(parsePlaces(storage.getItem(placesKey))?.opened ?? []),
       ...missed.map(([phraseId]) => phraseId),
+      ...keptLines(storage.getItem(lineChecksKey)).keys(),
     ];
   }
 
   #heldBy(person: Person): readonly string[] {
     return [...this.servers[person].account.entries.values()].flatMap((entry) =>
-      entry.kind === "phrase" ? entry.id : (missedIn(entry) ?? []),
+      entry.kind === "phrase" || entry.kind === "checks" ? entry.id : (missedIn(entry) ?? []),
     );
   }
 
@@ -361,7 +373,7 @@ class Household {
     this.#checkNobodySees();
     const prefixes = new Set(
       [...this.local.keys()].flatMap((key) =>
-        [placesKey, missedKey].flatMap((end) =>
+        [placesKey, missedKey, lineChecksKey].flatMap((end) =>
           key.endsWith(end) ? key.slice(0, -end.length) : [],
         ),
       ),
@@ -481,7 +493,7 @@ export async function walkOneHousehold(numRuns: number, seed: number) {
   const visit = record({
     actor,
     first: constantFrom("sign in", "sign in", "sign in in the old tab"),
-    second: constantFrom("learn", "miss an answer", "answer", "answer"),
+    second: constantFrom("learn", "be checked on a line", "miss an answer", "answer", "answer"),
     end: constantFrom(
       "start",
       "sign out",

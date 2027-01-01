@@ -4,6 +4,7 @@ import { getRxStorageMemory } from "rxdb/plugins/storage-memory";
 import { expect, test } from "vitest";
 import { createSessionStore, type LearnerSession } from "../src/billing/session-store.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
+import { createLineMemory } from "../src/features/daily-talk/line-memory.ts";
 import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
 import { createSavedNotes } from "../src/features/saved/saved-notes.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
@@ -38,6 +39,7 @@ function appOn(local: Map<string, string>) {
     metDays,
     places: createPlaceStore(openStorage, metDays),
     missed: createMissedStore(openStorage),
+    lines: createLineMemory(openStorage, metDays),
   };
 }
 
@@ -48,7 +50,7 @@ async function newAfterRename(
   noted: readonly string[] = [],
 ) {
   const local = new Map<string, string>();
-  const { openStorage, metDays, places, missed } = appOn(local);
+  const { openStorage, lines, metDays, places, missed } = appOn(local);
   const db = await openBank();
   const record = createAreaRecord({
     openStorage,
@@ -58,6 +60,7 @@ async function newAfterRename(
     newId: () => `id-${(names += 1)}`,
   });
   for (const id of ids) {
+    lines.record(id, "passed");
     places.open({ id });
     places.meet({ id });
     metDays.miss(id, true);

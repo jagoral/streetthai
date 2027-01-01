@@ -5,6 +5,7 @@ on:
   pull_request:
     paths:
       - specs/tla/SavedSync.*
+      - specs/tla/LineChecks.*
       - specs/tla/AccountAreas.*
       - tools/tla/**
       - packages/progress/**
@@ -13,6 +14,7 @@ on:
     branches: [main]
     paths:
       - specs/tla/SavedSync.*
+      - specs/tla/LineChecks.*
       - specs/tla/AccountAreas.*
       - tools/tla/**
       - packages/progress/**
@@ -35,6 +37,8 @@ jobs:
       matrix:
         include:
           - { model: SavedSync, part: 1/1 }
+          - { model: LineChecks, part: 1/2 }
+          - { model: LineChecks, part: 2/2 }
           - { model: AccountAreas, part: 1/6 }
           - { model: AccountAreas, part: 2/6 }
           - { model: AccountAreas, part: 3/6 }
@@ -74,6 +78,7 @@ jobs:
       matrix:
         include:
           - { model: SavedSync, part: 1/1 }
+          - { model: LineChecks, part: 1/1 }
           - { model: AccountAreas, part: 1/4 }
           - { model: AccountAreas, part: 2/4 }
           - { model: AccountAreas, part: 3/4 }

@@ -22,6 +22,8 @@ import { movingPictures } from "../src/features/words/moving/moving-pictures.ts"
 import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createListScroll } from "../src/lib/list-scroll.ts";
 import { createOpenWords } from "../src/features/words/open-words.ts";
+import { createLineMemory } from "../src/features/daily-talk/line-memory.ts";
+import { createTalksDone } from "../src/features/daily-talk/talks-done.ts";
 import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import type { RouterContext } from "../src/routes/__root.tsx";
@@ -35,6 +37,7 @@ export function routerContext(content: ContentCatalog): RouterContext {
   const db = createDbConnection({ loadStorage: offline });
   const clock = createSystemClock();
   const billingApi = createHttpBillingApiClient({ fetch: offline, session: createSessionStore() });
+  const metDays = createMetDaysStore(() => window.localStorage, clock);
   return {
     db,
     registerServiceWorker: () => {},
@@ -60,7 +63,9 @@ export function routerContext(content: ContentCatalog): RouterContext {
       inTurn: (work) => work(),
     }),
     places: placeStore(),
-    metDays: createMetDaysStore(() => window.localStorage, clock),
+    metDays,
+    lineMemory: createLineMemory(() => window.localStorage, metDays),
+    talksDone: createTalksDone(() => window.localStorage),
     missedAnswers: createMissedStore(() => window.localStorage),
     firstSave: createFirstSave(() => window.localStorage),
     focusReturn: createFocusReturn(),

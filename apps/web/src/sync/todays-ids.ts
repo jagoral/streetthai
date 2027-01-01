@@ -1,5 +1,6 @@
 import { currentPhraseId } from "@streetthai/content";
 import { noteFacts, type DeviceRecord, type HeldEntry } from "@streetthai/progress";
+import { currentLineId } from "../features/daily-talk/line-ids.ts";
 
 /**
  * The record as the app would have noted it if all phrases had had their ids of today. Without it, each phrase of the owner
@@ -31,6 +32,7 @@ export function underTodaysIds(
 
 function renamed(entry: HeldEntry): HeldEntry {
   if (entry.kind === "phrase" || entry.kind === "line") return withId(entry, currentPhraseId);
+  if (entry.kind === "checks") return withId(entry, currentLineId);
   if (entry.kind === "choice") return withId(entry, choiceOfToday);
   return entry;
 }

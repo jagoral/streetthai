@@ -34,6 +34,42 @@ test("four devices of one account send at the very same moment, and nothing is l
   );
 });
 
+test("four devices checked one line, send at the very same moment, and every check stays", async ({
+  request,
+}) => {
+  const email = "same-line@example.com";
+  const tokens: string[] = [];
+  for (let device = 0; device < devices; device += 1) tokens.push(await signIn(request, email));
+  const [first = ""] = tokens;
+  const line = { kind: "checks", id: "eaten-yet", before: [] };
+  const none = { unsaid: [], passed: [], unsure: [], failed: [] };
+  await sendEntries(request, first, [{ ...line, ...none, passed: ["2027-01-01"] }]);
+
+  await request.get("/test/hold", { params: { email, until: devices } });
+  const answers = await Promise.all(
+    [
+      { failed: ["2027-01-02"] },
+      { unsure: ["2027-01-03"] },
+      { passed: ["2027-01-04"] },
+      { unsaid: ["2027-01-05"] },
+    ].map((check, device) =>
+      sendEntries(request, tokens[device] ?? "", [{ ...line, ...none, ...check }]),
+    ),
+  );
+
+  for (const answer of answers) expect(answer.status()).toBe(200);
+  const { entries }: Answer = await (await send(request, first, [])).json();
+  expect(entries).toEqual([
+    {
+      ...line,
+      unsaid: ["2027-01-05"],
+      passed: ["2027-01-01", "2027-01-04"],
+      unsure: ["2027-01-03"],
+      failed: ["2027-01-02"],
+    },
+  ]);
+});
+
 test("an account that was deleted takes no more progress, and its session is over", async ({
   request,
 }) => {
@@ -87,20 +123,25 @@ async function signIn(request: APIRequestContext, email: string): Promise<string
 
 function send(request: APIRequestContext, token: string, ids: readonly string[]) {
   const openedOn = new Date().toISOString().slice(0, 10);
+  return sendEntries(
+    request,
+    token,
+    ids.map((id) => ({
+      kind: "phrase",
+      id,
+      isHeard: true,
+      isBuilt: false,
+      isStarted: false,
+      openedOn,
+      turn: 1,
+    })),
+  );
+}
+
+function sendEntries(request: APIRequestContext, token: string, entries: readonly object[]) {
   return request.post("/api/v1/learner/progress", {
     headers: { authorization: `Bearer ${token}` },
-    data: {
-      since: null,
-      entries: ids.map((id) => ({
-        kind: "phrase",
-        id,
-        isHeard: true,
-        isBuilt: false,
-        isStarted: false,
-        openedOn,
-        turn: 1,
-      })),
-    },
+    data: { since: null, entries },
   });
 }
 

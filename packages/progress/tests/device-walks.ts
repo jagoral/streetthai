@@ -1,6 +1,7 @@
 import { array, assert, boolean, constantFrom, integer, oneof, property, record } from "fast-check";
 import { expect } from "vitest";
 import {
+  checkResults,
   emptyAccount,
   exchangeProgress,
   isConfirmed,
@@ -15,6 +16,7 @@ import {
   type AccountProgress,
   type DeviceFact,
   type DeviceRecord,
+  type HeldEntry,
   type ProgressRequest,
 } from "../index.ts";
 
@@ -76,6 +78,18 @@ const facts = oneof(
   }),
   record({ kind: constantFrom("mark" as const), id: ids }),
   record({
+    kind: constantFrom("checks" as const),
+    id: ids,
+    before: array(
+      record({ steps: constantFrom(1 as const, 2 as const), day: constantFrom("2026-12-20") }),
+      { maxLength: 1 },
+    ),
+    unsaid: array(days, { maxLength: 1 }),
+    passed: array(days, { maxLength: 2 }),
+    unsure: array(days, { maxLength: 1 }),
+    failed: array(days, { maxLength: 1 }),
+  }),
+  record({
     kind: constantFrom("save" as const),
     id: ids,
     phraseId: constantFrom("hello"),
@@ -135,6 +149,11 @@ export function noteTwice(numRuns: number): void {
   );
 }
 
+const checksIn = (entry: DeviceFact | HeldEntry): readonly string[] =>
+  entry.kind === "checks"
+    ? checkResults.flatMap((result) => entry[result].map((day) => `${entry.id} ${result} ${day}`))
+    : [];
+
 /** Two devices end with the same progress, and nothing that one of them noted is missing. */
 export function endAlike(numRuns: number): void {
   assert(
@@ -145,6 +164,7 @@ export function endAlike(numRuns: number): void {
         newDeviceRecord("laptop"),
       ];
       const noted: string[] = [];
+      const made: string[] = [];
       for (const { who, what } of walk) {
         const device = devices[who];
         if (what === "exchange") devices[who] = exchange(server, device);
@@ -153,6 +173,7 @@ export function endAlike(numRuns: number): void {
         else if (typeof what === "object") {
           devices[who] = noteFacts(device, [what], today);
           if (what.kind === "phrase" && what.isHeard) noted.push(what.id);
+          made.push(...checksIn(what));
         }
       }
       for (const who of [0, 1, 0, 1] as const) devices[who] = exchange(server, devices[who]);
@@ -166,6 +187,8 @@ export function endAlike(numRuns: number): void {
         entry.kind === "phrase" && entry.isHeard ? entry.id : [],
       );
       expect(heardNow).toEqual(expect.arrayContaining(noted));
+      const checksNow = [...server.account.entries.values()].flatMap(checksIn);
+      expect(checksNow.toSorted()).toEqual([...new Set(made)].toSorted());
     }),
     { seed: 77, numRuns },
   );

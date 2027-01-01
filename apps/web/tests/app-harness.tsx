@@ -25,6 +25,8 @@ import { createHighPoliteNote } from "../src/features/learner/high-polite-note.t
 import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { createStallVisits } from "../src/features/stall/stall-visits.ts";
+import { createLineMemory } from "../src/features/daily-talk/line-memory.ts";
+import { createTalksDone } from "../src/features/daily-talk/talks-done.ts";
 import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
@@ -220,6 +222,8 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     ),
     places: createPlaceStore(() => localStorage, metDays),
     metDays,
+    lineMemory: createLineMemory(() => localStorage, metDays),
+    talksDone: createTalksDone(() => localStorage),
     missedAnswers: createMissedStore(() => localStorage),
     focusReturn: createFocusReturn(),
     listScroll: createListScroll(),

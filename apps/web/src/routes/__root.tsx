@@ -46,6 +46,8 @@ import type { SavedStore } from "../features/saved/saved-store.ts";
 import type { HighPoliteNote } from "../features/learner/high-polite-note.ts";
 import type { SoundsMark } from "../features/sounds/sounds-mark.ts";
 import type { MissedStore } from "../features/answer-drill/missed-store.ts";
+import type { LineMemory } from "../features/daily-talk/line-memory.ts";
+import type { TalksDone } from "../features/daily-talk/talks-done.ts";
 import type { MetDaysStore } from "../features/old-lines/met-days.ts";
 import type { PlaceStore } from "../features/topics/places.ts";
 import type { FocusReturn } from "../lib/focus-return.ts";
@@ -85,6 +87,8 @@ export interface RouterContext {
   firstSave: FirstSave;
   places: PlaceStore;
   metDays: MetDaysStore;
+  lineMemory: LineMemory;
+  talksDone: TalksDone;
   missedAnswers: MissedStore;
   focusReturn: FocusReturn;
   listScroll: ListScroll;

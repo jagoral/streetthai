@@ -30,6 +30,8 @@ import { createFirstSave } from "./features/saved/first-save.ts";
 import { createSavedStore } from "./features/saved/saved-store.ts";
 import { createHighPoliteNote } from "./features/learner/high-polite-note.ts";
 import { createSoundsMark } from "./features/sounds/sounds-mark.ts";
+import { createLineMemory } from "./features/daily-talk/line-memory.ts";
+import { createTalksDone } from "./features/daily-talk/talks-done.ts";
 import { createMetDaysStore } from "./features/old-lines/met-days.ts";
 import { createPlaceStore } from "./features/topics/places.ts";
 import { createMeaningsSetting } from "./features/phrases/meanings-setting.ts";
@@ -176,6 +178,8 @@ export function getRouter() {
     firstSave: createFirstSave(area.openStorage),
     places: createPlaceStore(area.openStorage, metDays),
     metDays,
+    lineMemory: createLineMemory(area.openStorage, metDays),
+    talksDone: createTalksDone(area.openStorage),
     missedAnswers: createMissedStore(area.openStorage),
     focusReturn: createFocusReturn(),
     listScroll: createListScroll(),

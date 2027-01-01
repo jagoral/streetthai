@@ -1,4 +1,5 @@
 import { decideChoice } from "./choices.ts";
+import { joinChecks } from "./line-checks.ts";
 import { acceptedDays, isAcceptedDay, joinMetLines, type Day, type MetLine } from "./met-lines.ts";
 import { acceptedOffer, joinOffers } from "./offers.ts";
 import {
@@ -33,8 +34,9 @@ export const emptyAccount: AccountProgress = { version: 0, entries: new Map(), o
 
 /**
  * Joins what a device sent with what the account holds. The same request again changes nothing. An entry with a
- * day from a wrong clock loses that day alone. A full account takes no new entries, but those that it holds,
- * removals too, still change. Nothing is written beside an entry that this server cannot read.
+ * day from a wrong clock loses that day alone, and the checks of a line lose none: such a day counts once it has come.
+ * A full account takes no new entries, but those that it holds, removals too, still change. Nothing is written beside an
+ * entry that this server cannot read.
  */
 export function exchangeProgress(
   account: AccountProgress,
@@ -102,6 +104,10 @@ export function joinEntry(
         days: [...line.days],
         before: before.toSorted(mostFirst).slice(0, maxAreas),
       };
+    }
+    case "checks": {
+      const line = joinChecks(held?.kind === "checks" ? held : sent, sent);
+      return { kind: sent.kind, id: sent.id, ...line };
     }
     case "save":
       return held?.kind === "save" ? { ...sent, ...joinSaves([held], [sent])[0] } : sent;
