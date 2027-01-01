@@ -413,8 +413,8 @@ const STAND = {
   },
 };
 // his vest from behind, on a nail at 0 -17.5. side: where its shadow falls
-const vest = (W, turn, side) =>
-  `<g transform="rotate(${turn})">${at(side * 5, 5, P(W.cast, "M-7.500 -15L-12 -12.500C-10.500 -6 -12 -2 -14 0L-13.500 18H13.500L14 0C12 -2 10.500 -6 12 -12.500L7.500 -15Z"))}${L(W.vest2, 0.9, "M-3 -13.500L0 -17.500L3 -13.500")}${O(W.vest2, 0, -17.5, 1.1)}${P(W.vest, "M-7.500 -15C-3 -13 3 -13 7.500 -15L12 -12.500C10.500 -6 12 -2 14 0L13.500 18C9 19 -9 19 -13.500 18L-14 0C-12 -2 -10.500 -6 -12 -12.500Z")}${P(W.vest1, "M9 -14.200L12 -12.500C10.500 -6 12 -2 14 0L13.500 18L8 18.600C9 10 7 -4 9 -14.200Z")}${P(W.patch, "M-6.500 -9.500H6L5.500 -1H-6Z")}${P(W.strip, "M-13.900 3.500C-9 4.500 9 4.500 13.900 3.500L13.800 7C9 8 -9 8 -13.800 7ZM-13.700 10.500C-9 11.500 9 11.500 13.700 10.500L13.600 14C9 15 -9 15 -13.600 14Z")}</g>`;
+const vest = (W, turn, side2) =>
+  `<g transform="rotate(${turn})">${at(side2 * 5, 5, P(W.cast, "M-7.500 -15L-12 -12.500C-10.500 -6 -12 -2 -14 0L-13.500 18H13.500L14 0C12 -2 10.500 -6 12 -12.500L7.500 -15Z"))}${L(W.vest2, 0.9, "M-3 -13.500L0 -17.500L3 -13.500")}${O(W.vest2, 0, -17.5, 1.1)}${P(W.vest, "M-7.500 -15C-3 -13 3 -13 7.500 -15L12 -12.500C10.500 -6 12 -2 14 0L13.500 18C9 19 -9 19 -13.500 18L-14 0C-12 -2 -10.500 -6 -12 -12.500Z")}${P(W.vest1, "M9 -14.200L12 -12.500C10.500 -6 12 -2 14 0L13.500 18L8 18.600C9 10 7 -4 9 -14.200Z")}${P(W.patch, "M-6.500 -9.500H6L5.500 -1H-6Z")}${P(W.strip, "M-13.900 3.500C-9 4.500 9 4.500 13.900 3.500L13.800 7C9 8 -9 8 -13.800 7ZM-13.700 10.500C-9 11.500 9 11.500 13.700 10.500L13.600 14C9 15 -9 15 -13.600 14Z")}</g>`;
 // spare cable, wound up by hand and tied on, as on every pole
 const coil = (W, x, y) =>
   `<g fill="none" stroke="${W.wire}" stroke-width="1">${[
@@ -475,7 +475,7 @@ const bareBulb = (W, x, y) =>
 const motorbike = (wide, theme) => {
   const W = STAND[theme],
     dark = theme === "dark",
-    side = dark ? -1 : 1,
+    side3 = dark ? -1 : 1,
     rim = W.rim ?? "",
     men = [
       [1, 0, 0],
@@ -509,7 +509,7 @@ const motorbike = (wide, theme) => {
         [5, 4, 1],
       ],
     );
-    return `${B(W.wall, 0, 0, 164, 80)}${light2}${L(W.wire, 1.3, "M-2 2Q62 14 166 -2M-2 8Q62 20 166 0")}${at(28, 38, vest(W, 2, side))}${bareBulb(W, 60, 37)}${bench2}${play2}${stool(W, 27, 109, 0.86)}${at(98, 136, bike({ theme, show: "front low", sun: coral(theme), tea: 1, rim }), " scale(.84)")}`;
+    return `${B(W.wall, 0, 0, 164, 80)}${light2}${L(W.wire, 1.3, "M-2 2Q62 14 166 -2M-2 8Q62 20 166 0")}${at(28, 38, vest(W, 2, side3))}${bareBulb(W, 60, 37)}${bench2}${play2}${stool(W, 27, 109, 0.86)}${at(98, 136, bike({ theme, show: "front low", sun: coral(theme), tea: 1, rim }), " scale(.84)")}`;
   }
   const street = `${B(W.sky, 0, 0, 56, 104)}${P(W.far, "M0 34L22 40V104H0Z")}${B(W.far1, 22, 52, 34, 52)}${P(W.win, "M3 48L9 49.500V60L3 59ZM13 50.500L18 52V62L13 61ZM3 68L9 69V80L3 79.500ZM13 70L18 71V81L13 80.500ZM28 60H34V68H28ZM28 76H34V84H28Z")}`;
   const wall = B(W.wall, 56, 0, 286, 90) + B(W.dado, 56, 90, 286, 22);
@@ -552,7 +552,7 @@ const motorbike = (wide, theme) => {
       [0, 324, 5, 6, 0.85],
       [1, 331, 2, -4, 1],
     ]);
-  return `${light}${kerb}${pole}${cables}${at(124, 48, vest(W, -2, side), " scale(1.1)")}${bareBulb(W, 176, 51)}${bench}${play}${stool(W, 152, 143, 1)}${tree}${at(238, 194, bike({ theme, show: "front low", sun: coral(theme), tea: 1, rim }), " scale(1.18)")}`;
+  return `${light}${kerb}${pole}${cables}${at(124, 48, vest(W, -2, side3), " scale(1.1)")}${bareBulb(W, 176, 51)}${bench}${play}${stool(W, 152, 143, 1)}${tree}${at(238, 194, bike({ theme, show: "front low", sun: coral(theme), tea: 1, rim }), " scale(1.18)")}`;
 };
 // 2. Under a tin roof, until the rain stops. One looks out over the seat: shops, a wet street with a taxi, and water from the waves of the roof.
 const RAIN = {
@@ -729,7 +729,7 @@ const rain = (wide, theme) => {
     return `${place("M0 12H42V6H110V14H164V42H0Z", "M42 6H110V42H42Z")}${shop(W.amber, 3, 26, 16)}${shop(W.rose, 54, 32, 16)}${shop(W.cream, 103, 25, 16)}${smear(W, W.ramber, 3, 50, 26, 30)}${smear(W, W.rcar, 126, 74, 44, 20)}${lane(86, 22, 15, 2.4)}${cab(W, 151, 62, 0.8)}${front([16, 122, 30])}${at(-66, 186, bike({ theme, show: "tail", hats: [SEAT, SEAT2] }), " scale(1.28)")}`;
   return `${place("M0 20H56V12H130V22H204V10H262V18H342V60H0Z", "M56 12H130V60H56ZM204 10H262V60H204Z")}${shop(W.amber, 74, 42, 22)}${shop(W.rose, 172, 46, 22)}${shop(W.cream, 282, 40, 22)}${smear(W, W.ramber, 74, 65, 42, 40)}${smear(W, W.rrose, 172, 65, 46, 44)}${smear(W, W.rcar, 234, 109, 88, 28)}${lane(124, 40, 26, 3)}${cab(W, 276, 98, 1.18)}${front([24, 156, 44])}${at(-85, 238, bike({ theme, show: "tail", hats: [SEAT, SEAT2] }), " scale(1.66)")}`;
 };
-// 3. At the kerb, behind the handlebar: on the right the jam, on the left his mirror, and in it the jam goes on.
+// 3. Parked on the pavement: over the handlebar one looks across the street, where the jam stands from edge to edge. In the mirror, behind him, the cook's stall.
 const ROAD = {
   light: {
     sky: "#ffe6b4",
@@ -743,7 +743,6 @@ const ROAD = {
     shadow: "#8f7a99",
     line: "#f2e2d6",
     kerb: "#fff3d2",
-    kerb1: "#c99f9c",
     walk: "#eccfa9",
     house: "#8c8dba",
     house1: "#7678a8",
@@ -759,7 +758,10 @@ const ROAD = {
     box: "#fff6dc",
     far: ["#6f6c98", "#8d89b4", "#e0685c", "#f0cb74"],
     frame: "#2b3a5c",
-    cast: "#d3b08f",
+    hub: "#d5d2de",
+    kerbY: "#ffd65c",
+    tile: "#dab993",
+    back: ["#fbb7a8", "#fae0c0", "#5d7390", "#fff6e6", "#25a287", "#4a9ad8"],
     cars: [
       ["#ffb1c4", "#f58aa8", "#c76383", "#d66f8f", "#b25577"],
       ["#ffe88a", "#ffd23f", "#d9a02f", "#46a374", "#2f7a70"],
@@ -781,8 +783,7 @@ const ROAD = {
     shadow: "#122b3f",
     line: "#7f9ba2",
     kerb: "#a9b3a4",
-    kerb1: "#15314a",
-    walk: "#3a5f6d",
+    walk: "#4f7a82",
     house: "#173a52",
     house1: "#112e45",
     shut: "#2a5770",
@@ -796,8 +797,11 @@ const ROAD = {
     tail: "#ff5a45",
     box: "#fff0c0",
     far: ["#1b3f57", "#5b8ba3", "#ff7a62", "#e9c874"],
-    frame: "#4f7599",
-    cast: "#2c4e5d",
+    frame: "#86aac6",
+    hub: "#8fa6b8",
+    kerbY: "#d5ad55",
+    tile: "#3f6672",
+    back: ["#a8536a", "#5d3055", "#f0c9a0", "#f0cfc0", "#2a9184", "#5aa6e2"],
     cars: [
       ["#e994ad", "#d9738f", "#8e4a6c", "#a95474", "#743c5c"],
       ["#ffe98c", "#e8cb45", "#a87a35", "#2f8466", "#1f5f55"],
@@ -808,154 +812,120 @@ const ROAD = {
     ],
   },
 };
-// What stands on the road is built in metres: [dz, height] from the end that is near us. b body, t top, g glass
+// What stands on the road, from the side, in metres from its back to its front: [x, height]. b is the body, w its windows, p the posts between them
 const SHAPE = {
-  car: [
-    [
-      [0, 0.22],
-      [0, 0.95],
-      [0.6, 1],
-      [1.2, 1.44],
-      [2.7, 1.44],
-      [3.5, 1],
-      [4.3, 0.85],
-      [4.3, 0.22],
+  car: {
+    b: [
+      [0, 0.3],
+      [-0.05, 0.95],
+      [0.75, 1.02],
+      [1.35, 1.5],
+      [2.75, 1.5],
+      [3.45, 1.02],
+      [4.35, 0.84],
+      [4.35, 0.3],
     ],
-    "btgt",
-    [
-      [0.95, 1.02],
-      [1.35, 1.34],
-      [2.65, 1.34],
+    w: [
+      [0.98, 1.02],
+      [1.45, 1.4],
+      [2.68, 1.4],
       [3.2, 1.02],
     ],
-  ],
-  truck: [
-    [
+    p: [2.05],
+  },
+  truck: {
+    b: [
       [0, 0.45],
-      [0, 1.1],
-      [1.8, 1.1],
-      [1.9, 1.75],
-      [3.2, 1.75],
-      [3.9, 1.2],
-      [5, 1.1],
+      [0, 1.08],
+      [2, 1.08],
+      [2.1, 1.72],
+      [3.3, 1.72],
+      [4, 1.15],
+      [5, 1.02],
       [5, 0.45],
     ],
-    "btgt",
-    [
-      [2.1, 1.15],
-      [2.1, 1.62],
-      [3.1, 1.62],
-      [3.6, 1.15],
+    w: [
+      [2.3, 1.14],
+      [2.3, 1.6],
+      [3.2, 1.6],
+      [3.68, 1.14],
     ],
-  ],
-  van: [
-    [
+    p: [2.85],
+  },
+  van: {
+    b: [
       [0, 0.35],
       [0, 1.95],
-      [3.7, 1.95],
+      [3.75, 1.95],
       [4.5, 1.15],
       [5, 1],
       [5, 0.35],
     ],
-    "bt",
-    [
-      [0.4, 1.2],
-      [0.4, 1.72],
-      [3.5, 1.72],
-      [4, 1.2],
+    w: [
+      [0.3, 1.15],
+      [0.3, 1.72],
+      [3.65, 1.72],
+      [4.15, 1.15],
     ],
-  ],
-  bus: [
-    [
+    p: [1.4, 2.6],
+  },
+  bus: {
+    b: [
       [0, 0.4],
-      [0, 3.5],
-      [10, 3.5],
-      [10, 0.4],
+      [0, 3.1],
+      [9.6, 3.1],
+      [9.8, 1.7],
+      [9.8, 0.4],
     ],
-    "bt",
-    [
-      [0.6, 1.8],
-      [0.6, 3],
-      [9.4, 3],
-      [9.4, 1.8],
+    w: [
+      [0.5, 1.7],
+      [0.5, 2.7],
+      [9.3, 2.7],
+      [9.5, 1.7],
     ],
-  ],
+    p: [1.7, 2.9, 4.1, 5.3, 6.5, 7.7],
+  },
 };
-const auto = (W, [vx, vy, f, E], [shape, paint, X, z, front]) => {
-  let [line, tags, win] = SHAPE[shape];
-  const len = line.at(-1)[0],
-    [top, face, side, low, low1] = W.cars[paint],
-    w = shape === "bus" ? 2.5 : 1.7,
-    near = z < 15,
-    feet = z < 20,
-    X2 = X + w;
-  if (front) {
-    [line, win] = [line, win].map((l) => l.map(([d, y]) => [len - d, y]).toReversed());
-    tags = shape === "bus" ? "bt" : "btgt";
-  }
-  const p = (x, [d, y]) => `${f1(vx + (f * x) / (z + d))} ${f1(vy + (f * (E - y)) / (z + d))}`,
-    quad = (c, a, b, m, n) => P(c, `M${p(a, m)}L${p(b, m)}L${p(b, n)}L${p(a, n)}Z`),
-    flank = (c, l) => P(c, `M${l.map((q) => p(X, q)).join("L")}Z`);
-  const tyre = (d) => {
-    const a = (f * X) / (z + d - 0.33),
-      b = (f * X) / (z + d + 0.33),
-      r = (f * 0.33) / (z + d);
-    return O(W.k, vx + (a + b) / 2, vy + (f * E) / (z + d) - r, f1((a - b) / 2 + 0.6), f1(r));
-  };
-  const base = line[0][1],
-    high = line[1][1],
-    rear = tags === "bt",
-    bus =
+// left: it drives to the left and stands with its front at x, otherwise its back is at x. far: the other side of the street, paler
+const side = (W, [shape, paint, x], y, m, left, far) => {
+  const { b, w, p } = SHAPE[shape],
+    tones = W.cars[paint],
+    [body, low] =
       shape === "bus"
-        ? quad(side, X, X2, [0, 0.95], [0, 1.75]) +
-          quad(low1, X + 0.5, X2 - 0.5, [1.5, 3.5], [1.5, 3.9])
-        : "";
-  return (
-    `${quad(W.shadow, X - 0.5, X2 + 0.1, [-0.3, 0], [len, 0])}${feet ? quad(W.k, X + 0.08, X + 0.46, [0, 0], [0, base + 0.1]) + quad(W.k, X2 - 0.46, X2 - 0.08, [0, 0], [0, base + 0.1]) : ""}${flank(side, line)}${
-      near || paint === 1
-        ? flank(low1, [
-            [0, base],
-            [0, 0.62],
-            [len, 0.62],
-            [len, base],
-          ])
-        : ""
-    }${flank(W.glass, win)}${feet && z !== 11.5 ? tyre(0.85) + tyre(len - 0.9) : ""}` +
-    [...tags]
-      .map(
-        (t, i) =>
-          quad(t === "t" ? top : face, X, X2, line[i], line[i + 1]) +
-          (t === "g"
-            ? quad(
-                W.glass,
-                X + 0.14,
-                X2 - 0.14,
-                [line[i][0] + 0.08, line[i][1] + 0.04],
-                line[i + 1],
-              )
-            : ""),
-      )
-      .join("") +
-    bus +
-    (near || paint === 1 ? quad(low, X, X2, [0, base], [0, 0.6]) : "") +
-    (rear ? quad(W.glass, X + 0.18, X2 - 0.18, [0, high * 0.6], [0, high * 0.9]) : "") +
-    [
-      [X + 0.06, X + 0.52],
-      [X2 - 0.52, X2 - 0.06],
-    ]
-      .map(([a, b]) => quad(front ? W.lamp : W.tail, a, b, [0, 0.66], [0, 0.85]))
-      .join("") +
-    (shape === "car" && paint < 3 ? quad(W.box, X + 0.55, X + 1.15, [1.8, 1.42], [1.8, 1.66]) : "")
+        ? [tones[2], tones[0]]
+        : far
+          ? [tones[far], tones[far + 1 > 2 ? 4 : 1]]
+          : [tones[1], tones[3]],
+    len = b.at(-1)[0],
+    X = (v) => f1((left ? len - v : v) * m),
+    q = (l) => l.map(([u, h]) => `${X(u)} ${f1(-h * m)}`).join("L"),
+    bar = (c, u, v, h, t) =>
+      P(
+        c,
+        `M${q([
+          [u, h],
+          [v, h],
+          [v, t],
+          [u, t],
+        ])}Z`,
+      );
+  const tyre = (u) =>
+    O(W.k, +X(u), -0.34 * m, f1(0.36 * m)) +
+    O(far ? W.shadow : W.hub, +X(u), -0.34 * m, f1(0.17 * m));
+  return at(
+    x,
+    y,
+    `${P(
+      W.shadow,
+      `M${q([
+        [-0.2, 0.12],
+        [len + 0.2, 0.12],
+        [len + 0.2, -0.1],
+        [-0.2, -0.1],
+      ])}Z`,
+    )}<path fill="${body}" stroke="${body}" stroke-width="${f1(m * 0.12)}" stroke-linejoin="round" d="M${q(b)}Z"/>${bar(low, 0.02, len - 0.02, b[0][1], 0.62)}${P(W.glass, `M${q(w)}Z`)}${p.map((u) => bar(body, u - 0.06, u + 0.06, w[0][1] - 0.05, w[1][1] + 0.05)).join("")}${bar(W.tail, -0.06, 0.2, 0.68, 0.9)}${bar(W.lamp, len - 0.26, len, 0.64, 0.8)}${shape === "car" && paint < 3 ? bar(W.box, 1.8, 2.4, 1.54, 1.78) : ""}${tyre(0.85)}${tyre(len - 0.9)}`,
   );
 };
-// motorbikes that stand at the kerb farther on, from behind
-const parked = ([dark, seat, tail, plate], x, y, k, cast) =>
-  at(
-    f1(x),
-    f1(y),
-    `${P(cast, "M-10 -3H8L58 8H10Z")}<g transform="rotate(-6)">${P(dark, "M-8 0V-34H8V0Q0 3 -8 0ZM-38 -88L-34 -98H34L38 -88L32 -90H-32ZM-42 -120Q-32 -128 -23 -120V-107Q-32 -102 -42 -107ZM23 -120Q32 -128 42 -120V-107Q32 -102 23 -107ZM-32 -106H-28V-96H-32ZM28 -106H32V-96H28Z")}${P(seat, "M-14 -98Q0 -108 14 -98L17 -66L21 -40Q0 -28 -21 -40L-17 -66Z")}${P(dark, "M-15 -74Q0 -84 15 -74L16 -66H-16Z")}${B(tail, -12, -62, 24, 8)}${B(plate, -9, -49, 18, 14)}</g>`,
-    ` scale(${k})`,
-  );
 // his handlebar as he sees it. 0 0 is the middle of the dial
 const MIRROR =
   "M-26 2C-28 -14 -20 -22 0 -23C20 -24 28 -16 27 0C26 14 18 19 -2 19C-19 19 -25 15 -26 2Z";
@@ -982,116 +952,93 @@ const cockpit = (theme, W, view) => {
       `<g transform="translate(-63 -36)"><g data-part="helmet"><g transform="rotate(-5) scale(1.55)">${helmet(C)}</g></g></g>`,
   );
 };
-// the road behind him: one large taxi and two small cars
-const behind = (W) => {
-  const face = (x, y, k, i) => {
-    const [top, c, , low] = W.cars[i];
-    return at(
-      x,
-      y,
-      `${P(W.k, "M-22 -5H-13V2H-22ZM13 -5H22V2H13Z")}${P(c, "M-25 -3V-17C-25 -21 -22 -23 -18 -25L-12 -37C-11 -39 -9 -40 -6 -40H6C9 -40 11 -39 12 -37L18 -25C22 -23 25 -21 25 -17V-3Z")}${P(low, "M-25 -11H25V-3H-25Z")}${P(top, "M-18 -25H18L21 -21H-21Z")}${P(W.glass, "M-14.500 -25L-10 -35.500H10L14.500 -25Z")}${B(W.box, -6, -45, 12, 5)}${P(W.lamp, "M-23.500 -20L-13 -18V-13.500L-23.500 -14.500ZM23.500 -20L13 -18V-13.500L23.500 -14.500Z")}`,
-      ` scale(${k})`,
-    );
-  };
-  return `${P(W.sky1, MIRROR)}${P(W.sky2, "M-23.700 -13C-25.400 -10.500 -26 -8.500 -26.100 -5H26.900C26.800 -8 26.200 -10.500 25 -13Z")}${P(W.road, "M-25.500 -6H25.500L27 0C26 14 18 19 -2 19C-19 19 -25 15 -26 2Z")}${face(17, 1, 0.28, 2)}${face(1, -2, 0.19, 0)}${face(-6, 16, 0.62, 1)}`;
-};
+// behind him, in the mirror: the cook's umbrella, green and white, and a free stool
+const behind = (W) =>
+  `${P(W.back[0], MIRROR)}${P(W.back[1], "M-25.700 5H26.300C25 15 17 19 -2 19C-18 19 -24 15.500 -25.700 5Z")}${P(W.back[2], "M3 -6H6.500V15H3Z")}${P(W.back[3], "M-18 -5L4.500 -20L26.800 -5V-1.500H-18Z")}${P(W.back[4], "M-6 -4L4.500 -20L15.500 -4L15 .5H-5.500Z")}${P(W.back[5], "M-18 4H-8L-4.500 16H-8.500L-9.500 11.500H-16.500L-17.500 16H-21.500Z")}`;
 const traffic = (wide, theme) => {
   const W = ROAD[theme],
-    cam = wide ? [150, 52, 230, 3] : [70, 34, 150, 3],
-    [vx, vy, f, E] = cam,
-    [w, h] = wide ? [342, 168] : [164, 112];
-  const K = 1.95,
-    g = (X, Y, z) => `${f1(vx + (f * X) / z)} ${f1(vy + (f * (E - Y)) / z)}`,
-    strip = (c, a, b, z1, z2, y = 0) =>
-      P(c, `M${g(a, y, z1)}L${g(b, y, z1)}L${g(b, y, z2)}L${g(a, y, z2)}Z`),
-    wall = (c, z1, z2, y1, y2, X = -6.5) =>
-      P(c, `M${g(X, y1, z1)}L${g(X, y1, z2)}L${g(X, y2, z2)}L${g(X, y2, z1)}Z`);
-  const jam = wide
-    ? [
-        ["truck", 4, 9.8, 23, 1],
-        ["car", 3, 9.8, 15, 1],
-        ["car", 1, 2.9, 35],
-        ["bus", 5, 5.7, 19],
-        ["van", 4, 2.9, 27],
-        ["car", 2, 2.9, 18],
-        ["car", 0, 6.4, 9],
-      ]
-    : [
-        ["car", 3, 9.8, 17, 1],
-        ["bus", 5, 5.7, 19],
-        ["van", 4, 2.9, 27],
-        ["car", 2, 2.9, 18],
-        ["car", 0, 5.6, 11.5],
-      ];
-  const sky = `${B(W.sky, 0, 0, w, vy)}${B(W.sky1, 0, f1(vy * 0.5), w, vy)}${B(W.sky2, 0, f1(vy * 0.76), w, vy)}${W.sun ? O(W.sun, wide ? 214 : 96, vy - 8, wide ? 13 : 9) : ""}`;
-  const city = P(
-    W.city,
-    (wide
-      ? [
-          [104, 26, 14],
-          [122, 38, 16],
-          [186, 32, 12],
-          [234, 24, 16],
-          [254, 36, 20],
-          [296, 28, 14],
-          [314, 38, 28],
-        ]
-      : [
-          [44, 22, 10],
-          [76, 24, 8],
-          [108, 14, 11],
-          [128, 22, 16],
-          [150, 17, 14],
-        ]
-    )
-      .map(([x, y, s]) => `M${x} ${vy}V${y}h${s}V${vy}Z`)
-      .join(""),
-  );
-  const fly = wide
-    ? P(W.fly1, "M196 18H203V54H196ZM300 14H308V54H300Z") +
-      P(W.fly, "M60 20Q200 8 342 8V17Q200 17 60 27Z")
-    : P(W.fly1, "M112 12H117V35H112Z") + P(W.fly, "M30 15Q100 5 164 5V12Q100 12 30 20Z");
-  const slats = L(
-    W.shut1,
-    1,
-    [0.5, 1, 1.5, 2].map((y) => `M${g(-6.5, y, 9)}L${g(-6.5, y, 15)}`).join(""),
-  );
-  const awning = [0, 1, 2, 3, 4, 5, 6]
-    .map((i) => {
-      const a = 8.4 + i * 1.05,
-        b = a + 1.05;
-      return P(
-        i % 2 ? W.aw : W.aw1,
-        `M${g(-6.5, 3.5, a)}L${g(-6.5, 3.5, b)}L${g(-5.2, 2.7, b)}L${g(-5.2, 2.35, b)}L${g(-5.2, 2.35, a)}L${g(-5.2, 2.7, a)}Z`,
-      );
-    })
-    .join("");
-  const house = `${wall(W.house, 3, 30, 0, 9)}${wall(W.house1, 17, 30, 0, 9)}${wall(W.shut, 9, 15, 0, 2.7)}${slats}${awning}${wall(W.win, 18.5, 21, 3.4, 4.8)}${wall(W.win, 23, 26, 3.4, 4.8)}`;
-  const ground = `${B(W.road, 0, vy, w, h)}${strip(W.line, 5.1, 5.3, 7, 9.5)}${strip(W.line, 5.1, 5.3, 12, 15)}${strip(W.kerb, 15, 15.5, 4, 90)}${strip(W.walk, 15.5, 18.5, 4, 90)}${wall(W.house, 9, 90, 0, 6, 18.5)}${[
-    [20, 26.5, W.aw1],
-    [28, 36, W.aw],
-    [38, 50, W.aw1],
-  ]
-    .map(
-      ([a, b, c]) =>
-        wall(W.shut, a + 0.8, b - 0.8, 0, 2.5, 18.5) +
-        wall(c, a, b, 2.5, 3.3, 18.5) +
-        wall(W.win, a + 1.5, b - 1.5, 4.1, 5.2, 18.5),
-    )
-    .join(
-      "",
-    )}${strip(W.cars[1][1], 8.5, 8.75, 4, 60)}${P(W.walk, `M${vx} ${vy}L${g(-6.5, 0, 3)}V${h}H${f1(vx + (K * f) / ((f * E) / (h - vy)))}Z`)}${strip(W.kerb1, K, K + 0.2, 3, 80)}${strip(W.kerb, K - 0.3, K, 3, 80)}`;
-  const row = (
+    [w, h] = wide ? [342, 168] : [164, 112],
+    u = wide ? 1 : 0.66,
+    y = (v) => f1(v * u);
+  const [low, far, line, near, kerb] = wide ? [55, 65, 69, 90, 94] : [32, 40, 43, 57, 60];
+  const sky = `${B(W.sky, 0, 0, w, low)}${B(W.sky1, 0, y(20), w, low)}${B(W.sky2, 0, y(36), w, low)}${W.sun ? O(W.sun, wide ? 199 : 80, y(27), wide ? 11 : 8) : ""}`;
+  // the other side: shop houses, and between them a gap with the evening sky
+  const shop = ([x, s, t, c, awn]) =>
+    `${B(c ? W.house1 : W.house, x, t, s, low - t)}${P(W.win, [0.16, 0.58].map((k) => `M${f1(x + s * k)} ${f1(t + 5 * u)}h${f1(s * 0.26)}v${y(9)}h${f1(-s * 0.26)}Z`).join(""))}${B(awn ? W.aw : W.aw1, x, f1(low - 19 * u), s, y(5))}${B(W.shut, f1(x + s * 0.1), f1(low - 14 * u), f1(s * 0.8), y(14))}`;
+  const houses = (
     wide
       ? [
-          [-5.6, 12],
-          [-4.3, 12.5],
+          [0, 40, 14, 0, 1],
+          [40, 46, 22, 1, 0],
+          [86, 38, 12, 0, 0],
+          [124, 40, 24, 1, 1],
+          [226, 42, 16, 0, 0],
+          [268, 38, 24, 1, 1],
+          [306, 40, 12, 0, 0],
         ]
-      : [[-5, 12.5]]
+      : [
+          [-6, 30, 8, 1, 0],
+          [24, 30, 13, 0, 1],
+          [108, 30, 9, 0, 0],
+          [138, 32, 14, 1, 1],
+        ]
   )
-    .map(([X, z]) => parked(W.far, vx + (f * X) / z, vy + (f * E) / z, f1(f / z) / 100, W.cast))
+    .map(shop)
     .join("");
-  return `${sky}${city}${fly}${ground}${house}${row}${jam.map((v) => auto(W, cam, v)).join("")}${wide ? at(165, 139, cockpit(theme, W, behind(W))) : at(80, 93, cockpit(theme, W, behind(W)), " scale(.74)")}`;
+  const fly = wide
+    ? P(W.fly1, "M176 12H184V58H176ZM214 12H222V58H214Z") +
+      P(W.fly, "M0 4H342V13H0Z") +
+      B(W.fly1, 0, 11, 342, 2)
+    : P(W.fly1, "M58 8H63V34H58ZM98 8H103V34H98Z") +
+      P(W.fly, "M0 2H164V8H0Z") +
+      B(W.fly1, 0, 7, 164, 1.5);
+  const road = `${B(W.walk, 0, low, w, 3)}${B(W.road, 0, low + 2.5, w, kerb - low)}${B(W.cars[1][1], 0, line, w, wide ? 1.4 : 1)}`;
+  const A = (
+    wide
+      ? [
+          ["car", 3, -28],
+          ["bus", 5, 36],
+          ["car", 2, 168],
+          ["van", 4, 232],
+          ["car", 0, 303],
+        ]
+      : [
+          ["van", 4, -8],
+          ["car", 3, 76],
+          ["car", 2, 122],
+        ]
+  )
+    .map((v) => side(W, v, far, wide ? 12.6 : 8.8, 0, theme === "light" ? 0 : 2))
+    .join("");
+  const Z = (
+    wide
+      ? [
+          ["truck", 3, -12],
+          ["car", 0, 131],
+          ["car", 1, 212],
+          ["van", 4, 293],
+        ]
+      : [
+          ["car", 2, -42],
+          ["car", 0, 50],
+          ["car", 1, 115],
+        ]
+  )
+    .map((v) => side(W, v, near, wide ? 17 : 13.2, 1))
+    .join("");
+  // kerb and pavement. The bike stands on the pavement, and the kerb runs across in front of it
+  const n = wide ? 30 : 20,
+    edge = `${B(W.kerb, 0, kerb, w, h)}${P(W.kerbY, Array.from({ length: Math.ceil(w / n / 2) }, (_, i) => `M${i * n * 2} ${kerb}h${n}v${y(8)}h${-n}Z`).join(""))}${B(W.walk, 0, f1(kerb + 8 * u), w, h)}`;
+  const mid = wide ? 165 : 80,
+    tiles = L(
+      W.tile,
+      1,
+      `M0 ${f1(kerb + 22 * u)}H${w}M0 ${f1(kerb + 42 * u)}H${w}` +
+        [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5]
+          .map((i) => `M${f1(mid + i * 34 * u)} ${f1(kerb + 8 * u)}L${f1(mid + i * 62 * u)} ${h}`)
+          .join(""),
+    );
+  return `${sky}${fly}${houses}${road}${A}${Z}${edge}${tiles}${wide ? at(165, 142, cockpit(theme, W, behind(W))) : at(80, 95.5, cockpit(theme, W, behind(W)), " scale(.74)")}`;
 };
 // 4. Broken again: at the small repair shop round the corner, with its front on a crate.
 const SHOP = {
@@ -1197,18 +1144,12 @@ const spanner = (W, x, y, k) =>
       .join("") + O(W.w3, 0, -1.5, 1.6),
     ` scale(${k})`,
   );
-// the small compressor
-const compressor = (W, C, x, y) =>
-  at(
-    x,
-    y,
-    `${P(W.floor1, "M-24 0H24L34 -4H-14Z")}${O(C.k, -13, -4, 5)}${O(C.s1, -13, -4, 1.8)}${B(C.k, 11, -9, 4, 9)}${P(W.can[1], "M-17 -25H17C22 -25 24 -21 24 -16.500S22 -8 17 -8H-17C-22 -8 -24 -12 -24 -16.500S-22 -25 -17 -25Z")}${P(W.cloth1, "M-23.800 -14H23.800C23.500 -10 21 -8 17 -8H-17C-21 -8 -23.500 -10 -23.800 -14Z")}${B(C.k, -14, -36, 15, 11)}${L(C.k1, 1.2, "M-14 -33.500H1M-14 -30.500H1M-14 -27.500H1")}${O(C.k2, 9, -32, 8)}${O(C.s1, 9, -32, 6)}${O(C.k2, 9, -32, 2)}`,
-  );
 const crate = (W, x, y, w, h) =>
   B(W.w3, x + 1, y + 1, w - 2, h - 1) +
   [0, 1, 2].map((i) => B(i ? W.w : W.w1, x, f1(y + i * h * 0.36), w, f1(h * 0.28))).join("") +
   B(W.w2, x + 1.5, y, 3.5, h) +
   B(W.w2, x + w - 5, y, 3.5, h);
+const turned = (w, html) => `<g transform="translate(${w}) scale(-1 1)">${html}</g>`;
 const broken = (wide, theme) => {
   const W = SHOP[theme],
     C = BIKE[theme],
@@ -1235,7 +1176,10 @@ const broken = (wide, theme) => {
   const sheet = (w, h, step, lean) =>
     B(W.roof, 0, 0, w, h) + ribs(Math.ceil(w / step) + 1, step, h, lean) + B(W.w2, 0, h, w, 2.5);
   if (!wide)
-    return `${B(W.wall, 0, 0, 164, 84)}${dark ? P(W.lit, "M14 9H44C70 28 94 56 100 84H0V18Z") : P(W.lit, "M0 0H52L80 84H0Z")}${B(W.floor, 0, 82, 164, 30)}${dark ? O(W.sun, 52, 99, 76, 10) : P(W.sun, "M0 82H79L102 112H0Z")}${B(W.lamp, 13, 13, 32, 3)}${B(W.wall1, 14, 54, 31, 1.6)}${B(W.w1, 9, 50.5, 36, 2)}${B(W.w2, 9, 52.5, 36, 1.5)}${at(27, 38.5, helmet(C, 0), " scale(.8)")}${P(W.floor1, "M6 107L26 101H164V109H8Z")}${loose(24, 85, 0.76)}${crate(W, 66, 88, 27, 19)}${rig(79, 108, 0.705, { hats: [] })}${sheet(164, 8, 10, 3)}`;
+    return turned(
+      164,
+      `${B(W.wall, 0, 0, 164, 84)}${dark ? P(W.lit, "M14 9H44C70 28 94 56 100 84H0V18Z") : P(W.lit, "M0 0H52L80 84H0Z")}${B(W.floor, 0, 82, 164, 30)}${dark ? O(W.sun, 52, 99, 76, 10) : P(W.sun, "M0 82H79L102 112H0Z")}${B(W.lamp, 13, 13, 32, 3)}${P(W.floor1, "M10 109L30 102H164V110H12Z")}${crate(W, 72, 89.5, 25, 18)}${rig(84, 108, 0.66, { low: 1 })}${loose(31, 82, 0.92)}${P(W.w2, "M42 108H54L52 102Z")}${sheet(164, 8, 10, 3)}`,
+    );
   const outside = `${B(W.out, 0, 0, 58, 128)}${B(W.out1, 0, 42, 46, 86)}${B(W.ledge, 0, 39, 49, 4)}${B(W.ledge, 0, 78, 49, 3)}${P(W.win, "M9 51h9v16h-9ZM29 51h9v16h-9Z")}${P(W.shut, "M4 51h5v16h-5ZM18 51h5v16h-5ZM24 51h5v16h-5ZM38 51h5v16h-5Z")}${L(W.cord, 1, "M0 26Q28 34 56 24M0 31Q28 39 56 27")}`;
   const chair = at(
     28,
@@ -1244,7 +1188,10 @@ const broken = (wide, theme) => {
     " scale(1.5)",
   );
   const wall = `${B(W.wall, 56, 0, 286, 128)}${dark ? P(W.lit, "M136 18H196C232 44 256 88 262 128H61V44C84 30 110 20 136 18Z") : P(W.lit, "M56 0H120L172 128H56Z")}${B(W.wall1, 56, 118, 286, 9)}`;
-  return `${outside}${wall}${B(W.floor, 0, 127, 342, 41)}${dark ? O(W.sun, 160, 145, 136, 15) : P(W.sun, "M0 127H168L196 168H0Z")}${P(W.post, "M54 0H61V130H54Z")}${B(W.post1, 54, 0, 2.5, 130)}${L(W.cord, 1, "M146 10V20M190 10V20")}${B(W.lamp, 136, 19, 60, 4)}${tube(W, 86, 28)}${spanner(W, 117, 32, 0.66)}${spanner(W, 131, 32, 0.54)}${spanner(W, 143, 32, 0.44)}${compressor(W, C, 91, 136)}${chair}${P(W.floor1, dark ? "M160 141L138 135H110L120 142Z" : "M130 141L154 135H178L166 142Z")}${loose(146, 115, 0.9)}${P(W.floor1, "M197 162L208 154H342V166H203Z")}${crate(W, 195, 134.5, 39, 28)}${rig(212, 166, 1.1, { hats: [] })}${sheet(342, 10, 15, 4)}`;
+  return turned(
+    342,
+    `${outside}${wall}${B(W.floor, 0, 127, 342, 41)}${dark ? O(W.sun, 160, 145, 136, 15) : P(W.sun, "M0 127H168L196 168H0Z")}${P(W.post, "M54 0H61V130H54Z")}${B(W.post1, 54, 0, 2.5, 130)}${L(W.cord, 1, "M146 10V20M190 10V20")}${B(W.lamp, 136, 19, 60, 4)}${tube(W, 84, 27)}${spanner(W, 110, 32, 0.6)}${spanner(W, 122, 32, 0.5)}${spanner(W, 132, 32, 0.42)}${chair}${P(W.floor1, dark ? "M160 141L138 135H110L120 142Z" : "M130 141L154 135H178L166 142Z")}${P(W.floor1, "M70 165L96 157H342V168H74Z")}${crate(W, 149, 136, 37, 28)}${rig(166, 165, 1.02, { hats: [] })}${loose(92, 134, 1.08)}${P(W.w2, "M104 165H119L117 157Z")}${sheet(342, 10, 15, 4)}`,
+  );
 };
 const SCENE = { motorbike, "rain-ride": rain, traffic, broken };
 const SIZE = { tile: [164, 112], wide: [342, 168] };

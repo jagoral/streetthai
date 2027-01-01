@@ -368,7 +368,6 @@ const vessel = (R, r, h, k) => {
   };
   return { q, X, Y, ring, wall, wave, strip };
 };
-
 const at3 = (v, d = 0) => `${n(3 - 0.2 * v + d)} ${n(v)}`;
 const cup = (c, x, y, s, { R = 18, r = 12, h = 50, k = 0.29, lv = 0.26 } = {}) => {
   const V = vessel(R, r, h, k),
@@ -679,10 +678,8 @@ const mine = (c, a) =>
     [14, -1],
     [19, -3],
   ]) + O(0, 0, 1.3, 2.2, c.bnT);
-
 const leaf = (c, x, y, a, s, f = c.leaf) =>
   G(x, y, s, P("M-8 0C-4 -4.500 4 -4.500 9 0C4 4 -4 4 -8 0Z", f) + S("M-7 0H6", c.leafL, 1), a);
-
 const crumb = (c, x, y, s, a) =>
   G(
     x,
@@ -1339,11 +1336,22 @@ const lunchFour = (() => {
       V.strip(0.05, 0.97, 0.5, 0.97, c.mugD, 1) +
       V.ring(0, c.pl) +
       V.ring(0, c.mugI, 1.6) +
-      O(0, 2.6, 10.6, 8.2, c.wat) +
-      berg(c, -3.5, 1.5, -16, 0.8) +
-      berg(c, 4.5, 5, 14, 0.7)
+      O(0, 2.2, 10.9, 8.5, "#d3ecb4") +
+      berg(c, 5, 5.5, 14, 0.62) +
+      sprig
     );
   };
+  // the mint in it, as in profiles.js: three leaves, each with a light and a dark half. They grow from the drink and one hangs over the rim
+  const sprig = [
+    [74, 0.68],
+    [-58, 1.22],
+    [6, 1],
+  ]
+    .map(
+      ([a, k]) =>
+        `<g transform="translate(-1.5 3.5) rotate(${a}) scale(${k})">${P("M0 1Q-5 -1 -5 -5.500Q-4.500 -10.500 0 -13V1Z", "#b9e67f")}${P("M0 1Q5 -1 5 -5.500Q4.500 -10.500 0 -13V1Z", "#5fa63a")}</g>`,
+    )
+    .join("");
   const phone = (c, x, y, s, a) => {
     const d = R2(12, 24, 4);
     return (
