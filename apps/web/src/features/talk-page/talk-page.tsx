@@ -14,7 +14,8 @@ import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import { pictureBeside } from "@streetthai/talk/acts";
 import { actsWithMango, answerWithMango, thingAfter, type ThingAct } from "../acts/acts.ts";
-import { useTable } from "../acts/use-acting.ts";
+import { useBag } from "../acts/bag.ts";
+import { actingOnTable, useTable } from "../acts/use-acting.ts";
 import { Place } from "../daily-talk/place.tsx";
 import { SoundSheet } from "../daily-talk/sound-sheet.tsx";
 import { TalkBar } from "../daily-talk/talk-bar.tsx";
@@ -99,6 +100,10 @@ const betweenFastTaps = 400;
 
 const MangoTable = lazy(async () => ({
   default: (await import("../acts/mango-table.tsx")).MangoTable,
+}));
+
+const BagOnDesk = lazy(async () => ({
+  default: (await import("../acts/bag-on-desk.tsx")).BagOnDesk,
 }));
 
 const loadPlaceThing = async () => ({
@@ -249,6 +254,7 @@ function RunningTalk({
   const [wholeTalk, setWholeTalk] = useState<string>();
   const [plays, setPlays] = useState({ at, taps: 0 });
   const table = useTable();
+  const bag = useBag();
   const [moved] = useState(() => new Set<string>());
   const tappedOn = useRef<number>(undefined);
   const [thing, setThing] = useState<ThingInPlace>();
@@ -280,14 +286,16 @@ function RunningTalk({
     story,
     shot,
     actingOf(id, line) {
+      if (shot.bag === "yours") return bag.actingOf(id, line);
       const acts = shot.hasTable ? actsWithMango(id, line) : undefined;
-      return acts && { acts, tell: table.tell };
+      return acts && actingOnTable(acts, table);
     },
     picturedIn(id, line) {
       const isActed = shot.hasTable && actsWithMango(id, line) !== undefined;
       return isActed ? undefined : pictureBeside(id, line);
     },
     answeringTo(id) {
+      if (shot.bag === "hers") return bag.eating;
       if (shot.hasTable) {
         const act = answerWithMango(id);
         return (
@@ -369,10 +377,16 @@ function RunningTalk({
           tells={tells}
           isNight={isNight}
           inside={
-            shot.hasTable && (
+            shot.hasTable ? (
               <Suspense>
                 <MangoTable pose={table.pose} />
               </Suspense>
+            ) : (
+              shot.bag !== undefined && (
+                <Suspense>
+                  <BagOnDesk pose={bag.pose} opensAt={shot.bag} />
+                </Suspense>
+              )
             )
           }
         >

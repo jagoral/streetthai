@@ -17,6 +17,8 @@ export interface Shot {
   readonly direction: Direction;
   /** The Learner's own table stands there, with the cat and what the talk is about. */
   readonly hasTable: boolean;
+  /** Where a bag of mango stands on Ploy's desk as the page opens. */
+  readonly bag: Direction["bag"];
   /** The page is a deep blue night in both themes: the power is out in the street, until the story goes on by day. */
   readonly isNight: boolean;
 }
@@ -43,13 +45,15 @@ export function shotOf(
   const { ground, pointsTo } = scene;
   const hasThings = (picture.things ?? []).length > 0;
   const hasTable = isOnTable(moment, who) && scene === wall;
+  const bag = direction.bag ?? (moment.kind === "line" ? last?.bag : undefined);
+  const stays = moment.kind === "line" && bag !== undefined ? last?.view : undefined;
   const view = isDone
     ? hasThings
       ? wholeWall
       : doneView
-    : (direction.view ?? (hasTable ? tableView : usualView(moment, scene, last)));
+    : (direction.view ?? stays ?? (hasTable ? tableView : usualView(moment, scene, last)));
   const isNight = isDone ? last?.isNight === true : moment.things?.includes("power-out") === true;
-  return { at, place, who, picture, ground, pointsTo, view, direction, hasTable, isNight };
+  return { at, place, who, picture, ground, pointsTo, view, direction, hasTable, bag, isNight };
 }
 
 /** The landlady asks about the mango of the evening before, and it lies on the Learner's table. */

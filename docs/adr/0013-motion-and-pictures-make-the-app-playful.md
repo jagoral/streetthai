@@ -47,6 +47,8 @@ What stands in the picture is always the end of a movement ([`acts.ts`](../../ap
 
 **Somebody speaks, and then one word.** Nothing moves under a voice. A moment after it one word of the line is acted, once: after "I hear you don't like mango?" the cat sends the mango back. A voice that starts again ends the movement at once, and whoever speaks before it finds it done. With less motion the picture stands there from the start.
 
+**A thing that the Learner gives acts in the picture of the place.** On Ploy's desk the bag of mango stands still while the Learner looks for the words. Once they have said "I've brought you something", each word moves it, until it stands on her side. She is heard and never seen: after her thanks half a mango lies on a plate. Where a thing acts like this, no second picture stands beside the line.
+
 **No animal stands where the Learner speaks to somebody,** because it is taken for that person. The one exception is the cat on the Learner's own table in their own room. It never stands at a place that belongs to a named person. There one thing acts after the voice, on the upper edge of their card: an umbrella opens, or ice falls into a glass. "Not yet" and "already" need an animal, so nothing happens there. Where the words leave only a strip of the picture, nothing stands in it.
 
 ## A picture of the street holds both themes in one file

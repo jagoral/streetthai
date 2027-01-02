@@ -11,12 +11,24 @@ import {
 
 /** A picture that can act, and what the words of one line do in it. */
 export interface Acting {
-  readonly acts: LineActs;
+  /** For each word whether it does something. */
+  readonly acts: readonly (string | undefined)[];
+  readonly tell: (event: LineEvent) => void;
+}
+
+export type LineEvent =
+  /** The line is said from its start. */
+  | { readonly type: "begin" }
+  /** The voice is at this word, or the word is tapped. */
+  | { readonly type: "reach" | "tap"; readonly word: number };
+
+export interface Table {
+  readonly pose: TablePose;
   readonly tell: (event: TableEvent) => void;
 }
 
-export interface Table extends Pick<Acting, "tell"> {
-  readonly pose: TablePose;
+export function actingOnTable(acts: LineActs, { tell }: Pick<Table, "tell">): Acting {
+  return { acts, tell: (event) => tell(event.type === "begin" ? event : { ...event, acts }) };
 }
 
 /** The Learner's table. Draw `pose`, and give `tell` to the line that acts on it. */
@@ -50,7 +62,7 @@ export function useActsAlong({ line, acting, motion, syllable }: ActsAlongOption
   const words = useMemo(() => lineWords(line), [line]);
   const word = syllable === undefined ? -1 : words.findLastIndex(({ from }) => from <= syllable);
 
-  const reach = (place: number) => acting?.tell({ type: "reach", acts: acting.acts, word: place });
+  const reach = (place: number) => acting?.tell({ type: "reach", word: place });
   const end = () => reach(words.length - 1);
   const begin = () => {
     acting?.tell({ type: "begin" });
@@ -67,6 +79,6 @@ export function useActsAlong({ line, acting, motion, syllable }: ActsAlongOption
   return {
     begin,
     end,
-    tap: (place) => acting?.tell({ type: "tap", acts: acting.acts, word: place }),
+    tap: (place) => acting?.tell({ type: "tap", word: place }),
   };
 }

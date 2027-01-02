@@ -32,6 +32,7 @@
   "apps/web/tests/days-page.test.tsx": 10,
   "apps/web/tests/days-sizes.test.tsx": 8.4,
   "apps/web/tests/delete-old-areas.browser.test.ts": 2.3,
+  "apps/web/tests/desk-bag.test.tsx": 2,
   "apps/web/tests/dish-by-taste.test.tsx": 14,
   "apps/web/tests/dish-page.test.tsx": 18.5,
   "apps/web/tests/dish-pictures.test.tsx": 1.2,

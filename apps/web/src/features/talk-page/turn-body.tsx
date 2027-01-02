@@ -83,11 +83,13 @@ function LineTurn({ turn, after }: TurnBodyProps) {
   const hasSounded = end !== undefined && !end.hasFailed && !voice.isOff;
   const pause = hasSounded ? pauseAfterVoice : Math.max(1500, syllables * 300);
   const next = waiting ?? after?.goOn;
-  const pictured = isOver && missed === undefined ? picturedIn(clip.line, line) : undefined;
+  const acting = actingOf(clip.line, line);
+  const ownPicture = acting === undefined ? picturedIn(clip.line, line) : undefined;
+  const pictured = isOver && missed === undefined ? ownPicture : undefined;
   const [syllable, setSyllable] = useState<number>();
   const [isLate, setIsLate] = useState(false);
   const picture = useLinePicture({
-    word: isLate ? undefined : picturedIn(clip.line, line),
+    word: isLate ? undefined : ownPicture,
     motion: voice.clock,
     syllable,
     moved,
@@ -221,7 +223,7 @@ function LineTurn({ turn, after }: TurnBodyProps) {
           phase={shownPhase}
           voice={voice}
           missed={missed}
-          acting={actingOf(clip.line, line)}
+          acting={acting}
           onSyllable={setSyllable}
           onHeard={(heard) => {
             onHeard(heard);
