@@ -12,7 +12,7 @@ export interface MangoTableProps {
  * gecko, in the coordinates of that picture.
  */
 export function MangoTable({ pose }: MangoTableProps) {
-  const { likes, nods, pile, before, piles, moving } = pose;
+  const { likes, nods, refusals, pile, before, piles, moving } = pose;
   const isHolding = likes > 0;
   const isBuried = pile === pileSizes.at(-1);
   return (
@@ -24,6 +24,7 @@ export function MangoTable({ pose }: MangoTableProps) {
         aria-hidden="true"
         data-slot="mango-table"
         data-holds={isHolding}
+        data-refuses={!isHolding && refusals > 0}
         data-moves={moving}
         data-eyes={isBuried ? "wide" : isHolding ? "shut" : "half"}
         viewBox="0 0 342 262"
@@ -142,7 +143,7 @@ function CatBody() {
 /** They hang half down: the cat has seen this before. */
 function HalfLids() {
   return (
-    <g className="table-lids">
+    <g className="table-lids cat-features">
       <path d="M-12.500 -6H-4.500V-2.300H-12.500ZM4.500 -6H12.500V-2.300H4.500Z" fill="#f0b368" />
       <path
         d="M-12 -2.300H-5M5 -2.300H12"

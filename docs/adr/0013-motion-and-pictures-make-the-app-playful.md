@@ -28,7 +28,7 @@ People drawn in code get necks, hands and smiles wrong, so objects or animals te
 
 When the app says the Learner's line, each word does what it says while it sounds: on "like" a cat hugs the mango, and on "a lot" more of them fall. A tap on a word does it again. What acts is written down for each line, because the same word is a joke about mangoes and none about health.
 
-[`who-acts.ts`](../../packages/talk/lib/data/who-acts.ts) has the 45 lines at which a small word is acted or a thing of the picture moves, and [`nobody-acts.ts`](../../packages/talk/lib/data/nobody-acts.ts) the other 697 with the reason. The first yes decides:
+[`who-acts.ts`](../../packages/talk/lib/data/who-acts.ts) has the 43 lines at which a small word is acted or a thing of the picture moves, and [`nobody-acts.ts`](../../packages/talk/lib/data/nobody-acts.ts) the other 699 with the reason. The first yes decides:
 
 1. Illness, pain, what somebody can't eat, danger, an emergency, prayer, death, the King: nobody.
 2. What a person feels, or how they are: nobody, except that the Learner likes or doesn't want a thing.
@@ -40,6 +40,8 @@ When the app says the Learner's line, each word does what it says while it sound
 Two readers decided about all 742 lines without seeing each other's answers, and where they disagreed about a word, nobody acts. A test fails for a line that nobody has decided about, and for one that acts although its English speaks of health, feelings or people. For a new line, `bun run propose-acts` in `packages/talk` proposes an answer, and somebody reads it. A page shows a word only where its picture is drawn, and only on the Learner's own wall or in *Phrases*.
 
 What stands in the picture is always the end of a movement ([`acts.ts`](../../apps/web/src/features/acts/acts.ts)), and only the last act may still be on its way to it. So a tap or Play ends whatever moves, nobody waits for a picture, and less motion shows the same picture without the way there.
+
+**Somebody speaks, and then one word.** Nothing moves under a voice. A moment after it one word of the line is acted, once: after "I hear you don't like mango?" the cat sends the mango back. A voice that starts again ends the movement at once, and whoever speaks before it finds it done. With less motion the picture stands there from the start.
 
 **No animal stands where the Learner speaks to somebody,** because it is taken for that person. The one exception is the cat on the Learner's own table in their own room. It never stands at a place that belongs to a named person.
 

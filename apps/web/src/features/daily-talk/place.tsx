@@ -169,9 +169,31 @@ function ShotView({
             className="size-full rounded-none"
           />
         )}
+        {view.isWhole && picture.gecko !== undefined && <WallAbove />}
         {inside}
       </div>
     </div>
+  );
+}
+
+/** More of the gecko's wall, and the cord of his lamp, for a frame that is higher than his picture. */
+function WallAbove() {
+  return (
+    <svg
+      aria-hidden="true"
+      data-slot="wall-above"
+      viewBox="0 0 342 262"
+      className="absolute inset-x-0 -top-full size-full translate-y-px"
+    >
+      <path
+        d="M0 0H342V262H0Z"
+        className="fill-(--wall) [--wall:var(--street-day,#e0e9f5)var(--street-night,#173e55)]"
+      />
+      <path
+        d="M202 0H206V262H202Z"
+        className="fill-(--cord) [--cord:var(--street-day,#35506f)var(--street-night,#0f2639)]"
+      />
+    </svg>
   );
 }
 
