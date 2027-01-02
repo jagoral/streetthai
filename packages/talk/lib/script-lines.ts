@@ -61,19 +61,32 @@ export function linesIn(scripts: Scripts): readonly NamedLine[] {
   ];
 }
 
-export function ownLinesOfStory(story: StoryScript): readonly LineId[] {
-  return ownLinesIn(turnsOfStory(story)).flatMap(linesOf);
-}
+export const ownLinesOfStory = readOnce((story: StoryScript): readonly LineId[] =>
+  ownLinesIn(turnsOfStory(story)).flatMap(linesOf),
+);
 
-export function peopleIn(turns: Turns): readonly PersonId[] {
-  return turns.flatMap(linesInTurn).flatMap(({ by }) => (by === "learner" ? [] : [by]));
-}
+export const peopleIn = readOnce((turns: Turns): readonly PersonId[] =>
+  turns.flatMap(linesInTurn).flatMap(({ by }) => (by === "learner" ? [] : [by])),
+);
 
 export function voicesIn(turns: Turns): readonly LineId[] {
   return turns.flatMap(linesInTurn).flatMap(({ by, line }) => (by === "learner" ? [] : [line]));
 }
 
-export function ownLinesIn(turns: Turns): readonly Lines[] {
+export const ownLinesIn = readOnce(readOwnLines);
+
+function readOnce<Script extends object, Found>(
+  read: (unchanging: Script) => readonly Found[],
+): (unchanging: Script) => readonly Found[] {
+  const found = new WeakMap<Script, readonly Found[]>();
+  return (unchanging) => {
+    const known = found.get(unchanging) ?? read(unchanging);
+    found.set(unchanging, known);
+    return known;
+  };
+}
+
+function readOwnLines(turns: Turns): readonly Lines[] {
   return turns.flatMap((turn) => {
     if (typeof turn === "string") return [];
     switch (turn.type) {
@@ -81,14 +94,14 @@ export function ownLinesIn(turns: Turns): readonly Lines[] {
       case "teach":
         return isLineOf(turn.lines) ? [] : [turn.lines];
       case "mistaken":
-        return ownLinesIn([turn.answer]);
+        return readOwnLines([turn.answer]);
       case "asked-again":
         return answersTo(turn.of);
       case "if-said":
-        return [...turn.said, ...turn.never].flatMap((one) => ownLinesIn([one]));
+        return [...turn.said, ...turn.never].flatMap((one) => readOwnLines([one]));
       case "when":
       case "first-of":
-        return Object.values(turn.ways).flatMap(ownLinesIn);
+        return Object.values(turn.ways).flatMap(readOwnLines);
       default:
         return [];
     }

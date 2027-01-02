@@ -865,23 +865,24 @@ function leftAt(isThere: (moment: Moment) => boolean) {
   return { world, record };
 }
 
-test("every clip of the next visit is known ahead, whatever its length is and whatever chance says", () => {
+describe("every clip of the next visit is known ahead, whatever chance says", () => {
   const memory = memoryOf(
     { hello: 1, "stop-here": 2, "order-khao-soi": 2, "eaten-already": 2, delicious: 4 },
     ["eaten-already", "order-khao-soi", "stop-here", "not-spicy", "hello"],
   );
   const learnNow = ["gecko-in-my-room"];
-  for (const evening of [...street.evenings.map((one) => one.evening), afterTheLast]) {
-    const world = worldOf({ evening, memory });
-    const record = recordBefore(evening);
-    const ahead = new Set(
-      clipsAhead({ record, world, learnNow }).map(({ line, voice }) => `${voice} ${line}`),
-    );
-    for (const minutes of [1, 3, 6] as const) {
+  const evenings = [...street.evenings.map((one) => one.evening), afterTheLast].map((evening) => {
+    const before = { record: recordBefore(evening), world: worldOf({ evening, memory }), learnNow };
+    const clips = clipsAhead(before).map(({ line, voice }) => `${voice} ${line}`);
+    return { before, ahead: new Set(clips) };
+  });
+
+  test.each([1, 3, 6] as const)("when it takes %s min", (minutes) => {
+    for (const { before, ahead } of evenings) {
       for (const chance of [0, 0.15, 0.35, 0.55, 0.75, 0.95]) {
         const random = chanceOf(chance, 0.5, 0.99 - chance);
         for (const start of [startEvening, startOneMore]) {
-          const played = play(start({ record, world, minutes, random, learnNow }));
+          const played = play(start({ ...before, minutes, random }));
           const clips = played.moments.flatMap((moment) => [
             ...moment.told.flatMap((one) => (one.is === "voice" ? [one.clip] : [])),
             ...("clip" in moment && moment.clip !== undefined ? [moment.clip] : []),
@@ -894,7 +895,7 @@ test("every clip of the next visit is known ahead, whatever its length is and wh
         }
       }
     }
-  }
+  });
 });
 
 test("without a signal, and with nothing but these clips, the story still says what stays open", () => {

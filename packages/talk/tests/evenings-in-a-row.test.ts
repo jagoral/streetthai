@@ -49,6 +49,7 @@ interface Comes {
   readonly learner?: Learner;
   readonly isSilent?: boolean;
   readonly on?: Readonly<Record<number, Minutes>>;
+  readonly upTo?: number;
 }
 
 const speaksForLong: Learner = (moment) => {
@@ -62,12 +63,13 @@ function everyEvening({
   learner = speaksForLong,
   isSilent = false,
   on = {},
+  upTo = written,
 }: Comes): readonly EveningPlayed[] {
   const memory = keepLines();
   const held = new Set<string>();
   const played: EveningPlayed[] = [];
   let record = newRecord;
-  for (let evening = 1; evening <= written; evening += 1) {
+  for (let evening = 1; evening <= upTo; evening += 1) {
     const day = dayAfter(evening - 1);
     const world = { scripts: street, library, evening, held, day, voice: "female" } as const;
     const now = { ...world, memory: memory.on(evening - 1) };
@@ -123,13 +125,18 @@ const takes =
       ? moment.options[index % moment.options.length]?.press
       : speaksForLong(moment);
 
+const walksOffline = lengths.map((minutes) => everyEvening({ minutes, library: offline }));
+const walksWithSecondAnswers = lengths.map((minutes) =>
+  everyEvening({ minutes, learner: takes(1) }),
+);
+
 const everyWay: readonly (readonly EveningPlayed[])[] = [
   ...walks,
+  ...walksOffline,
+  ...walksWithSecondAnswers,
   ...lengths.flatMap((minutes) => [
-    everyEvening({ minutes, library: offline }),
     everyEvening({ minutes, learner: nods }),
     everyEvening({ minutes, learner: neverSpeaks, isSilent: true }),
-    everyEvening({ minutes, learner: takes(1) }),
     everyEvening({ minutes, learner: takes(5), library: offline }),
   ]),
 ];
@@ -195,10 +202,9 @@ const talks = (walk: readonly EveningPlayed[]) =>
 describe("the first three Big Talks", () => {
   test("have all their lines in time for whoever comes for three or six minutes, in every way", () => {
     const all = ["8 lunch-with-ploy", "16 lunch-for-four", "25 dinner-at-the-stall"];
-    for (const minutes of [3, 6] as const) {
-      expect(talks(everyEvening({ minutes }))).toEqual(all);
-      expect(talks(everyEvening({ minutes, library: offline }))).toEqual(all);
-      expect(talks(everyEvening({ minutes, learner: takes(1) }))).toEqual(all);
+    for (const [, three, six] of [walks, walksOffline, walksWithSecondAnswers]) {
+      expect(talks(three ?? [])).toEqual(all);
+      expect(talks(six ?? [])).toEqual(all);
     }
   });
 
@@ -285,10 +291,8 @@ test("it is late where the words say so", () => {
   expect(new Set(withHisBox)).toEqual(new Set([9]));
 });
 
-const thanksAround = (index: number) =>
-  everyEvening({ minutes: 3, learner: takes(index) })[10]
-    ?.moments.flatMap(textsOn)
-    .join(" ");
+const textOn = (evening: number, walk: readonly EveningPlayed[] = []) =>
+  walk[evening - 1]?.moments.flatMap(textsOn).join(" ");
 
 describe("what one Evening leaves to another", () => {
   test("Lung Chai is thanked, and his answer is never there without the sentence that makes sense of it", () => {
@@ -309,8 +313,10 @@ describe("what one Evening leaves to another", () => {
   });
 
   test("what the Learner told Golf on Evening 9 comes back on Evening 11", () => {
-    expect(thanksAround(0)).toContain("Golf took the box for a joke");
-    expect(thanksAround(1)).toContain("He has noticed that nobody talks about his box.");
+    expect(textOn(11, long)).toContain("Golf took the box for a joke");
+    expect(textOn(11, walksWithSecondAnswers[1])).toContain(
+      "He has noticed that nobody talks about his box.",
+    );
   });
 
   test("the question of Evening 16 is the one of the page before Evening 17", () => {
@@ -323,7 +329,7 @@ describe("what one Evening leaves to another", () => {
 
   test("the name on the card is opened on Evening 17, and whoever wrote none has no envelope", () => {
     const names = [0, 1, 2, 3, 4, 5].map((index) => {
-      const walk = everyEvening({ minutes: 1, learner: takes(index) });
+      const walk = everyEvening({ minutes: 1, learner: takes(index), upTo: 17 });
       const texts = walk[16]?.moments.flatMap(textsOn) ?? [];
       return texts.find((text) => text.startsWith("Who passes everything on?")) ?? "none";
     });
