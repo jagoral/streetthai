@@ -37,6 +37,6 @@ export interface KindOfAnswer extends Answer {
 
 export interface NearLine {
   readonly line: LineId;
-  /** The English of what is different in it: "shrimp". */
+  /** The English of what is different in it, or the whole dish: "So tonight you eat shrimp", or "khao man gai". */
   readonly word?: string;
 }

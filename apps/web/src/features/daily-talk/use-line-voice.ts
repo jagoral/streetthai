@@ -5,7 +5,7 @@ import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import { useBallRide, type BallRide } from "../../ride/use-ball-ride.ts";
 import { eachFrame } from "./talk-clock.ts";
-import type { TalkVoice } from "./talk-voice.ts";
+import { useTellsSound, type TalkVoice } from "./talk-voice.ts";
 
 export interface Saying {
   readonly line: WordLine;
@@ -52,7 +52,7 @@ export interface LineVoice {
 /** Plays what one part of a talk says, and follows how far the voice is. A part has one line: another one is a new part. */
 export function useLineVoice({
   line,
-  voice: { audio, clock, isOff, isSlower },
+  voice: { audio, clock, isOff, isSlower, onSound },
   first,
   isHushed,
   onOver,
@@ -105,6 +105,7 @@ export function useLineVoice({
     },
   });
   const isPlaying = status === "playing";
+  useTellsSound({ onSound }, isPlaying);
   const isOwnLine = said === line;
   const ride = useBallRide({
     playback: { status: isOwnLine ? status : "idle", clipTime },

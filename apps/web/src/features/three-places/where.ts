@@ -4,6 +4,8 @@
  */
 export const where = {
   today: "/new",
+  /** Over the whole screen, outside the frame with the three places. */
+  talk: "/new/talk",
   days: "/new/days",
   /** One day. Which one stands behind the `#`, as `addressOfDay` makes it, so that no server hears of it. */
   day: "/new/days/told",

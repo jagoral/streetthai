@@ -40,6 +40,7 @@ import { landingPaths } from "../features/landing/landing-marks.tsx";
 import { startOnWayToLearn } from "../features/landing/way-to-learn.ts";
 import { useOwnWords } from "../features/conversation/own-words.ts";
 import type { ConversationStore } from "../features/conversation/conversation-store.ts";
+import type { LateDailyTalk } from "../features/talk-page/late-daily-talk.ts";
 import { useLearner } from "../features/learner/use-learner-voice.ts";
 import type { FirstSave } from "../features/saved/first-save.ts";
 import type { SavedStore } from "../features/saved/saved-store.ts";
@@ -99,6 +100,7 @@ export interface RouterContext {
   highPoliteNote: HighPoliteNote;
   conversationStore: ConversationStore;
   stallVisits: StallVisits;
+  dailyTalk: LateDailyTalk;
   movingPictures: MovingPictures;
   /** What *My days* asks of the phone. Only a test puts its own in the place of the browser's. */
   daysPhone?: DaysPhone;
@@ -221,6 +223,7 @@ function RootComponent() {
           routeId === "/sounds" ||
           routeId === "/hello" ||
           routeId === "/polite-word" ||
+          routeId === "/new_/talk" ||
           isInPlaces(routeId),
       ),
   });
