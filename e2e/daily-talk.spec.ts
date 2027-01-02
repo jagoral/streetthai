@@ -46,7 +46,8 @@ test("a whole evening is held without a signal, from Start on Today to its pictu
   expect(answer.length).toBeGreaterThan(1);
   await page.getByRole("link", { name: "My days", exact: true }).click();
   await expect(page.getByRole("heading", { name: "My days", level: 1 })).toBeVisible();
-  await expect(page.locator('[data-slot="diary-row"]').getByText(answer)).toBeVisible();
+  await expect(page.getByRole("main").getByText(answer, { exact: true })).toBeVisible();
+  await expect(page.locator('main [data-slot="day-picture"]')).toBeVisible();
   expect(failed).toEqual([]);
   expect(problems).toEqual([]);
 });
