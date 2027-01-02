@@ -159,8 +159,12 @@ const ofTheDevice: ReadonlySet<string> = new Set([
   laterAreasKey,
   "streetthai.click-sounds.v1",
   "streetthai.english-first.v1",
+  "streetthai.never-speak.v1",
   "streetthai.numbers-first.v1",
+  "streetthai.slow-voices.v1",
+  "streetthai.sound-off.v1",
   "streetthai.word-by-word.v1",
+  "streetthai.write-voices.v1",
 ]);
 
 /** The browser has dropped `localStorage` while this tab was open. */

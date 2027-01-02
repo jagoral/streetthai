@@ -37,6 +37,12 @@ describe("designTokens", () => {
       railGlow: "#5fa8ff",
       strokeLocked: "#a3b2ca",
       strokeLink: "#b9c5d8",
+      talkDesk: "#f2eefb",
+      talkStairs: "#eef7f5",
+      talkStall: "#fdf1ee",
+      talkRide: "#f6fadb",
+      talkDoor: "#f0f7e8",
+      answerEdge: "#7c8aa1",
     });
   });
 
@@ -71,6 +77,12 @@ describe("designTokens", () => {
       railGlow: "#3f72af",
       strokeLocked: "#4c4c50",
       strokeLink: "#5a5a5f",
+      talkDesk: "#060607",
+      talkStairs: "#060607",
+      talkStall: "#060607",
+      talkRide: "#060607",
+      talkDoor: "#060607",
+      answerEdge: "#77777d",
     });
   });
 
@@ -244,6 +256,12 @@ describe("designTokensCss", () => {
       "--rail-glow": "var(--st-color-rail-glow)",
       "--stroke-locked": "var(--st-color-stroke-locked)",
       "--stroke-link": "var(--st-color-stroke-link)",
+      "--talk-desk": "var(--st-color-talk-desk)",
+      "--talk-stairs": "var(--st-color-talk-stairs)",
+      "--talk-stall": "var(--st-color-talk-stall)",
+      "--talk-ride": "var(--st-color-talk-ride)",
+      "--talk-door": "var(--st-color-talk-door)",
+      "--answer-edge": "var(--st-color-answer-edge)",
       "--radius": "var(--st-radius-base)",
       ...Object.fromEntries(tones.map((tone) => [`--tone-${tone}`, `var(--st-tone-${tone})`])),
     };
