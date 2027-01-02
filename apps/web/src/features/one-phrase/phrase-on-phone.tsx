@@ -31,12 +31,12 @@ export interface PhraseOnPhoneProps {
  * line beside it in the list that opened it, while the head and the keys stay where they are.
  */
 export function PhraseOnPhone({ loaded: { card, tipLine }, search }: PhraseOnPhoneProps) {
-  const { clock, content, focusReturn } = useRouteContext({ from: "__root__" });
+  const { clock, content, focusReturn, listScroll } = useRouteContext({ from: "__root__" });
   const navigate = useNavigate();
   const place = usePhrasesPlace();
   const voices = usePhraseVoices();
   const { save } = useSavedHere();
-  const { way, previous, next } = useLineList(card, search, place);
+  const { way, scrolled, search: besideSearch, previous, next } = useLineList(card, search, place);
   const open = useOnePhrase(card, voices);
   const { holdOut, label, playback, reply, ride } = open;
   const isInPage = useKeysInPage();
@@ -65,7 +65,12 @@ export function PhraseOnPhone({ loaded: { card, tipLine }, search }: PhraseOnPho
       className="flex min-h-dvh flex-col bg-background compact:[--talk-largest-in-rows:25] pt-[env(safe-area-inset-top,0px)] text-foreground wrap-anywhere"
     >
       <div className="relative pr-[max(24px,env(safe-area-inset-right,0px))] pl-[max(24px,env(safe-area-inset-left,0px))]">
-        <WayBack to={way}>
+        <WayBack
+          to={way}
+          onBack={() => {
+            if (scrolled !== undefined) listScroll.returnTo(scrolled);
+          }}
+        >
           <div key={card.id} className="ml-auto flex items-center gap-1.5">
             {reply === undefined && (
               <SavePill
@@ -90,7 +95,13 @@ export function PhraseOnPhone({ loaded: { card, tipLine }, search }: PhraseOnPho
         neighbours={{ previous: cardOf(previous), next: cardOf(next) }}
         hasLink={false}
         onOpen={({ id }) =>
-          void navigate({ to: where.phrase, params: { id }, search, state: true, replace: true })
+          void navigate({
+            to: where.phrase,
+            params: { id },
+            search: besideSearch,
+            state: true,
+            replace: true,
+          })
         }
         onLeave={() => {
           leavingId.current = card.id;

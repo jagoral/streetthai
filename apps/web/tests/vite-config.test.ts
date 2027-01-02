@@ -121,6 +121,9 @@ test("the pages behind Phrases under /new open from the page that stands in, and
   const known = [
     where.dishes,
     ...phrases.map(({ id }) => where.phrase.replace("$id", id)),
+    ...phrases
+      .filter(({ replies }) => replies > 0)
+      .map(({ id }) => where.replies.replace("$id", id)),
     ...topics.map(({ id }) => where.topic.replace("$id", id)),
     ...(await listDishes()).map(({ slug }) => where.dish.replace("$slug", slug)),
   ];

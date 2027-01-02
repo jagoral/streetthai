@@ -41,7 +41,7 @@ export function PhraseOnDesktop({ loaded, search }: PhraseOnDesktopProps) {
   const { card } = loaded;
   const { focusReturn } = useRouteContext({ from: "__root__" });
   const place = usePhrasesPlace();
-  const { way, groups } = useLineList(card, search, place);
+  const { way, groups, search: besideSearch } = useLineList(card, search, place);
   const [sound, setSound] = useState<StageSound>(silent);
   useEffect(() => {
     focusReturn.follow("lines", card.id);
@@ -60,7 +60,7 @@ export function PhraseOnDesktop({ loaded, search }: PhraseOnDesktopProps) {
             })),
           }))}
           openId={card.id}
-          linkOf={(id) => ({ to: where.phrase, params: { id }, search })}
+          linkOf={(id) => ({ to: where.phrase, params: { id }, search: besideSearch })}
           isPlaying={sound.isPlaying}
           onReplay={sound.toggle}
         />

@@ -1,3 +1,4 @@
+import type { HistoryState } from "@tanstack/react-router";
 import { navItems } from "../components/nav-items.tsx";
 import { depthInPlaces, isInPlaces } from "../features/three-places/where.ts";
 import { landWithPlate, leaveWithPlate, settlePlate } from "./plate-travel.ts";
@@ -7,7 +8,9 @@ import { landWithTune, leaveWithTune, settleTune } from "./tune-travel.ts";
 /** What the router says about a navigation, as far as a screen change needs it. */
 export interface Navigation {
   readonly fromLocation?: Pick<Location, "pathname">;
-  readonly toLocation: Pick<Location, "pathname">;
+  readonly toLocation: Pick<Location, "pathname"> & {
+    readonly state?: Pick<HistoryState, "isWayBack">;
+  };
 }
 
 /** A `viewTransition` of the router. */
@@ -21,7 +24,7 @@ let isShownNext = false;
 
 /**
  * The screen change of every phone navigation, for the router's `defaultViewTransition`. A deeper screen
- * slides in over the last one and the way back slides it out. The tabs change in `useTabChange`.
+ * slides in over the last one and the way back slides it out, also one to a page that lies deeper. The tabs change in `useTabChange`.
  * A swipe from the edge of the screen has shown its own slide already, so nothing follows it. A browser
  * without view transition types gets no screen change.
  */
@@ -123,7 +126,9 @@ function phoneTypes({ fromLocation, toLocation }: Navigation): string[] | false 
   const [from, to] = [trimmed(fromLocation.pathname), trimmed(toLocation.pathname)];
   if (leaveWithPlate(from, to)) return ["dish", to === "/food" ? "dish-out" : "dish-in"];
   if (!movesOnPhone()) return false;
-  const all = screenChangeTypes(from, to);
+  const ways = screenChangeTypes(from, to);
+  const isBack = toLocation.state?.isWayBack === true;
+  const all = ways !== false && isBack ? ways.map((way) => (way === "push" ? "pop" : way)) : ways;
   if (all === false) return false;
   const types = hasAct() ? all : all.filter((type) => type !== "carry");
   if (!leaveWithTune(from, to, types.includes("push"))) return types;
