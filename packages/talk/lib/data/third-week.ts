@@ -1120,6 +1120,7 @@ export const thirdWeek: readonly EveningScript[] = [
     },
     notTonight: aboutAMeal,
     whole: [
+      at("desk", "lunch-open"),
       orBriefly(
         "You cooked far too much, and some of it was still at home. Now Ploy has it in her lunch box, and she takes a big spoon. Between friends no polite word is needed.",
         "You cooked far too much. Now Ploy has some in her lunch box, and she takes a big spoon.",

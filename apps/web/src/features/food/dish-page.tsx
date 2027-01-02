@@ -1,7 +1,7 @@
 import { useRouteContext } from "@tanstack/react-router";
-import { EarlyTapSound, useEarlyTap } from "../../audio/early-tap-sound.tsx";
 import { ByWidth } from "../../stage/by-width.tsx";
-import { useLearner, useLearnerVoiceChoice } from "../learner/use-learner-voice.ts";
+import { EarlyTaps } from "../learner/early-taps.tsx";
+import { useLearnerVoiceChoice } from "../learner/use-learner-voice.ts";
 import { DishDesktop } from "./dish-desktop.tsx";
 import { dishListName } from "./dish-list-name.ts";
 import { DishScreen } from "./dish-screen.tsx";
@@ -22,14 +22,12 @@ export function DishPage({ loaded, search = {}, place }: DishPageProps) {
   const { dish, changes, short, dishes } = loaded;
   const { audio, db, food, listScroll, slower, stage } = useRouteContext({ from: "__root__" });
   const { voice } = useLearnerVoiceChoice(db);
-  const learner = useLearner(db);
-  useEarlyTap(learner.isKnown ? learner.voice !== undefined : undefined);
   const memory = foodMemoryOf(food);
   const onBack = () => listScroll.returnTo(search.list ?? dishListName);
   const order = { search, place, dish, changes, short, audio, slower, voice, onBack };
   return (
     <>
-      <EarlyTapSound />
+      <EarlyTaps />
       <ByWidth
         phone={<DishScreen key={dish.slug} {...order} food={memory} />}
         desktop={<DishDesktop {...order} dishes={dishes} memory={stage} food={memory} />}

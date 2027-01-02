@@ -10,8 +10,9 @@ bun tools/street-art/sheet.ts stall ride   # writes sheet.html: these drawings, 
 | File | What it is |
 |---|---|
 | `drawings/<group>.js` | The drawings of one group, such as `stall` or `days`. Each gives `names` and `draw({ name, format, theme, width })`, which returns one whole `<svg>`. |
+| `drawings/one-hand.js` | What the pictures in one hand are cut from: the four walls and the things that come back, such as the motorbike. |
 | `drawings/gecko.js` | The gecko: `draw({ place, size, mood, theme })`. His bones stand in [`gecko-shapes.ts`](../../apps/web/src/features/acts/gecko-shapes.ts), because the page of a talk moves them on his small wall. |
-| `drawings/bus-station.js`, `drawings/salt.js` | Two scenes that are large enough for a file of their own. `trips.js` and `stall.js` give them their names. |
+| `drawings/scene.js` | The frame of a place in the street: its wall, its ground, and the shadow under each thing. |
 | `drawings/wall.js`, `drawings/gifts.js` | What the story puts on his small wall: the envelope, the suitcase, the oranges and the bags, and what the street brings to the door, such as fans and pots of rice. |
 | `drawings/street-things.js` | What the story puts into a street scene, such as the brown box at the corner. |
 | `drawings.ts` | The formats with their sizes and largest files, and which group has which format. |
@@ -37,13 +38,12 @@ The app shows them with [`StreetPicture`](../../apps/web/src/features/street-pic
 
 | Format | Size in px | Where |
 |---|---|---|
-| `tile` | 164 x 112 | Choosing a person, two in a row |
-| `wide` | 342 x 168 | The head of a page. Words may lie over the lower left, so nothing important stands there. |
+| `tile` | 164 x 112 | A place in the street, which the page of a talk and *My days* show at every size |
 | `round-56`, `round-40` | 56 and 40, a circle | Beside a voice |
-| `food-104`, `food-72`, `food-44` | 104 x 88, 72 x 64, 44 x 40 | Choosing a dish |
+| `food-104`, `food-72` | 104 x 88, 72 x 64 | Choosing a dish |
 | `small-72`, `small-44` | 72 x 64, 44 x 40 | One day |
 
-`tile` and `wide` are one scene in two cuts: compose each, and never squeeze one into the other. A scene that only a talk shows has no `wide` one, because a `Place` shows the `tile`. A small size gets a simpler drawing with larger things where the large one is not clear enough. The gecko is `wall`, `wall-small`, `picture` (a circle of 56) or `alone`, in five moods.
+A scene is one drawing. The page of a talk moves a camera over it ([`stage-directions.ts`](../../apps/web/src/features/talk-page/stage-directions.ts)), so a thing that moves in the drawing needs a new view there. A small size gets a simpler drawing with larger things where the large one is not clear enough. The gecko is `wall`, `wall-small`, `picture` (a circle of 56) or `alone`, in five moods.
 
 ## What the story puts there
 
@@ -54,7 +54,7 @@ The app shows them with [`StreetPicture`](../../apps/web/src/features/street-pic
 <StreetPicture name="trips/bus-station" format="tile" things={["bus", "helmet", "box"]} />
 ```
 
-The picture of a `Place` takes the same `things`. Each thing is one small file in the coordinates of its wall or its tile, and lies over it. So a thing that should stand behind something draws that once more, as the bus does with the lamp, the post and the seller's ice box. In a street scene the order of `street-things.js` counts, from the back to the front.
+The picture of a `Place` takes the same `things`. Each thing is one small file in the coordinates of its wall or its tile, and lies over it. So a thing that should stand behind something draws that once more, as the pies do with the helmet. In a street scene the order of `street-things.js` counts, from the back to the front.
 
 On the wall a thing never touches the gecko or the slippers, and brings the knob with it when it hangs there.
 
@@ -66,7 +66,21 @@ On the wall a thing never touches the gecko or the slippers, and brings the knob
 
 ## The style
 
-The gecko sets it.
+**One hand for every picture, and the moving pictures of words lead.** The gecko and what hangs on his wall have a style of their own, which stands below. The days still have that older style too, until they are drawn again.
+
+- **One sentence, one picture.** An animal does one thing. It is slightly impossible, and the animal looks friendly and does not find it funny: no laughing, no stars. The joke comes from size, weight or speed.
+- **Air.** The animal and its thing take about half of the picture. Behind them is one plain wall and one strip of ground, in blue, leaf, rose or lilac, and nothing else.
+- **About 30 large, round shapes that you could cut from paper,** in two tones. No outline, no perspective and no beam of light, only one flat ellipse under what stands.
+- **Eyes are round and open.** They are shut only when the animal sleeps or is happy, and never half shut, which looks bored. The joke comes from what it does.
+- **The picture says the same as the sentence.** "I missed my bus" is a bus that leaves, not an animal that rides in it.
+- **Only things stand beside words about a person,** because an animal there would be that person. The same goes for an illness.
+- **Evening changes the wall, the ground and the lit windows.** Animals and things keep their colours. `inTheme` moves the few that come too close to a tone.
+- **A round picture is one thing on one colour,** and the thing fills the circle.
+- **A dish of a talk is the dish of the Food page** in its small drawing, which `food.js` reads from there, on its white plate in both themes.
+- **A scene of the street shows only things,** never an animal: the same place stands beside the words of everybody. What the story names stands large and apart, because the camera goes close to it.
+- **A scene goes on outside of its box.** Draw walls and grounds with `wall`, `ground` and `place`, and let what is cut at the top or the bottom run on, because *My days* shows it in a tall place too.
+
+### The gecko and his wall
 
 - **Flat shapes without outlines.** Each thing has two or three tones of one colour: its light side, its body and its shaded side. No gradients and no texture.
 - **One light, and you see it:** a lamp with its cone, the sun through a shutter. Things throw one flat, soft shadow away from it. Mix colours by hand, and lay no see-through yellow over blue.
@@ -82,15 +96,15 @@ The gecko sets it.
 |---|---|---|
 | Ploy, a colleague | pale iced coffee with milk in a tall clear cup, with a flat lid and a coral straw | lilac |
 | The cook | the large green and white umbrella over the stall, mended with a patch of pink and white striped towel | rose |
-| The driver | a yellow helmet with a dark opening, and a coral motorbike with a basket and two round mirrors | warm yellow |
-| Golf, next door | a pair of red boxing gloves with white laces and one plaster, that lie or stand | leaf green |
-| Mint and Beam, colleagues | a blue mug with mint leaves, and a small cactus in a fish tin | lilac |
-| The landlady | a bunch of keys | sand |
-| The market seller | a scale with a round dial, and pineapples | orange |
-| A guest at the stall | a plastic stool, and a pink bowl with the chopsticks across its rim | rose |
+| The driver | a yellow helmet with a light visor in a dark rim, and a red motorbike with a basket and two round mirrors | blue |
+| Golf, next door | red boxing gloves with a white cuff and one plaster, that lie or stand | leaf green |
+| Mint and Beam, colleagues | a blue mug with mint leaves, and a small cactus in a fish tin | rose for Mint, blue for Beam |
+| The landlady | two keys on a ring | lilac |
+| The market seller | a scale with a round dial, and pineapples | leaf green |
+| A guest at the stall | a plastic stool, and a pink bowl with the chopsticks across its rim | lilac |
 | The Learner | purple slippers | turquoise |
 
-The colour is the mood of their place, not one flat pastel. Golf's gloves never hang: in Thai, too, hanging up the gloves means that somebody stops boxing. Chopsticks never stand in a bowl, because incense for the dead stands like that. What is Golf's own among the things of others, such as one fan of four, has the same plaster. Golf has a second portrait, `profiles/golf-door`, for as long as nobody knows about the gloves.
+The colour is the one behind them in their round picture. Golf's gloves never hang: in Thai, too, hanging up the gloves means that somebody stops boxing. Chopsticks never stand in a bowl, because incense for the dead stands like that. What is Golf's own among the things of others, such as one fan of four, has the same plaster. Golf has a second portrait, `profiles/golf-door`, for as long as nobody knows about the gloves.
 
 ## Every picture keeps these rules
 

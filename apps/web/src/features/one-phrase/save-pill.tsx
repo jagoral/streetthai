@@ -1,9 +1,9 @@
 import { Toggle } from "../../components/ui/toggle.tsx";
+import { useTapBeforeApp } from "../../lib/early-tap.ts";
 import { cn } from "../../lib/utils.ts";
 import { keepFocus } from "../../stage/stage-keys.ts";
 import { edgePillClassName } from "../lines/edge-pill.ts";
 import { Bookmark } from "../saved/bookmark.tsx";
-import { useEarlySave } from "../saved/use-early-save.ts";
 import type { PhraseSave } from "../saved/use-saved.tsx";
 
 export interface SavePillProps {
@@ -13,7 +13,7 @@ export interface SavePillProps {
 
 /** Save with its word. Both words have the same room, so that nothing moves. */
 export function SavePill({ save, className }: SavePillProps) {
-  const button = useEarlySave(save);
+  const button = useTapBeforeApp(save.keep);
   return (
     <Toggle
       ref={button}

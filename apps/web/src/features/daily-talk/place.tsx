@@ -128,7 +128,7 @@ function ShotView({
     <div
       data-slot="place-shot"
       className={cn(
-        "absolute inset-0",
+        "absolute inset-0 overflow-hidden",
         walks !== undefined && cn("motion-safe:transition-[translate]", cameraTime),
         walks === "in" && "motion-safe:starting:[translate:100%_0]",
         walks === "out" && "[translate:-100%_0]",
@@ -142,7 +142,11 @@ function ShotView({
           "absolute top-0 left-0 w-full origin-top-left motion-safe:transition-[scale,translate]",
           cameraTime,
         )}
-        style={cameraStyle(picture.gecko === undefined ? 164 / 112 : geckoRatio, view)}
+        style={
+          picture.gecko === undefined
+            ? cameraStyle(164 / 112, view, { goesOnOutside: true })
+            : cameraStyle(geckoRatio, view)
+        }
       >
         {picture.gecko === undefined ? (
           <StreetPicture
@@ -151,7 +155,7 @@ function ShotView({
             things={picture.things}
             isEvening={picture.isEvening}
             isMovable={isMovable}
-            className="size-full rounded-none"
+            className="size-full overflow-visible rounded-none"
           />
         ) : (
           <Gecko

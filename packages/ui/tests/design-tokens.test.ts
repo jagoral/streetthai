@@ -40,7 +40,7 @@ describe("designTokens", () => {
       talkDesk: "#f2eefb",
       talkStairs: "#eff4fb",
       talkStall: "#fdf1ee",
-      talkRide: "#f6fadb",
+      talkRide: "#eff4fb",
       talkDoor: "#f0f7e8",
       talkNight: "#1a2a60",
       talkNightCard: "#24356d",

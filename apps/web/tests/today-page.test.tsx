@@ -5,6 +5,7 @@ import { talkRecordKey } from "../src/features/talk-page/talk-record-key.ts";
 import type { TodayName } from "../src/features/today/today-state.ts";
 import { useAppPage, type MountedApp } from "./app-harness.tsx";
 import { wholeLibrary } from "./places-device.ts";
+import type { TalkPhone } from "./talk-phone.ts";
 import { openToday, phoneBefore, phones } from "./today-phone.ts";
 
 useAppPage("today-page-test", [390, 844]);
@@ -15,6 +16,7 @@ const today = () => document.querySelector<HTMLElement>('[data-slot="today"]');
 const state = () => today()?.dataset["state"];
 
 const start = () => document.querySelector<HTMLButtonElement>('[data-slot="today-start"]');
+const isWaiting = () => start()?.ariaDisabled;
 
 const names: readonly TodayName[] = [
   "new",
@@ -38,6 +40,25 @@ async function isOpen(name: TodayName): Promise<MountedApp> {
   const app = await openToday(await phones[name]());
   await expect.poll(state).toBe(name);
   return app;
+}
+
+/** Taps Start while the words of the talks are still on their way. */
+async function tapTooEarly(phone: TalkPhone) {
+  const { promise: words, resolve: letRead } = Promise.withResolvers<void>();
+  const app = await openToday(phone, "/new", {
+    content: {
+      ...wholeLibrary,
+      loadTalkLines: async (ids) => {
+        await words;
+        return wholeLibrary.loadTalkLines(ids);
+      },
+    },
+  });
+  await expect.poll(() => start()?.textContent).toBe("Start");
+  await expect.poll(() => today()?.querySelector('[data-slot="gecko"]')).not.toBeNull();
+  expect(isWaiting()).toBe("true");
+  start()?.click();
+  return { app, letRead };
 }
 
 test.each(names)("the page shows the state %s", async (name) => {
@@ -112,24 +133,26 @@ test("the page opens as the server sent it, without an error", async () => {
   await expect.poll(state).toBe("before");
 });
 
-test("before the phone has read its data, nothing can be pressed", async () => {
-  const phone = phoneBefore({ evening: 4 });
-  const words = Promise.withResolvers<void>();
-  await openToday(phone, "/new", {
-    content: {
-      ...wholeLibrary,
-      loadTalkLines: async (ids) => {
-        await words.promise;
-        return wholeLibrary.loadTalkLines(ids);
-      },
-    },
-  });
-  await expect.poll(() => start()?.textContent).toBe("Start");
-  await expect.poll(() => today()?.querySelector('[data-slot="gecko"]')).not.toBeNull();
-  expect(start()?.disabled).toBe(true);
-  words.resolve();
-  await expect.poll(() => start()?.disabled).toBe(false);
+test("a tap on Start before the phone has read its data begins the talk once it has", async () => {
+  const { app, letRead } = await tapTooEarly(phoneBefore({ evening: 4 }));
+  expect(app.address()).toBe("/new");
+  letRead();
+  await expect.poll(app.address).toBe("/new/talk");
+});
+
+test("the same tap begins no second talk on a day that had one", async () => {
+  const { app, letRead } = await tapTooEarly(await phones.done());
+  letRead();
+  await expect.element(button("One more talk now")).toBeVisible();
+  expect(isWaiting()).toBe("false");
+  expect(app.address()).toBe("/new");
+});
+
+test("whoever taps nothing before the phone has read its data stays on Today", async () => {
+  const app = await openToday(phoneBefore({ evening: 4 }));
+  await expect.poll(isWaiting).toBe("false");
   expect(start()?.textContent).toContain("Start, 3 minutes");
+  expect(app.address()).toBe("/new");
 });
 
 test("the talk of today brings the line that the Learner chose with “Learn it next”", async () => {
@@ -153,7 +176,7 @@ test("the button that one sees gets the tap, in the very moment in which it can 
   const tapped = new Promise<HTMLButtonElement>((resolve) => {
     const look = () => {
       const large = start();
-      if (large === null || large.disabled) return;
+      if (large === null || large.ariaDisabled === "true") return;
       watching.disconnect();
       large.click();
       resolve(large);
