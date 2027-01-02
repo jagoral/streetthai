@@ -41,7 +41,7 @@ The app shows them with [`StreetPicture`](../../apps/web/src/features/street-pic
 | `tile` | 164 x 112 | Choosing a person, two in a row |
 | `wide` | 342 x 168 | The head of a page. Words may lie over the lower left, so nothing important stands there. |
 | `round-56`, `round-40` | 56 and 40, a circle | Beside a voice |
-| `food-104`, `food-72`, `food-44` | 104 x 88, 72 x 64, 44 x 40 | Choosing a dish |
+| `food-104`, `food-72` | 104 x 88, 72 x 64 | Choosing a dish |
 | `small-72`, `small-44` | 72 x 64, 44 x 40 | One day |
 
 `tile` and `wide` are one scene in two cuts: compose each, and never squeeze one into the other. A scene that only a talk shows has no `wide` one, because a `Place` shows the `tile`. A small size gets a simpler drawing with larger things where the large one is not clear enough. A day is one drawing, and `small-44` is a closer cut of it. The gecko is `wall`, `wall-small`, `picture` (a circle of 56) or `alone`, in five moods.
@@ -65,7 +65,7 @@ On the wall a thing never touches the gecko or the slippers, and brings the knob
 
 ## The style
 
-**One hand for every picture, and the moving pictures of words lead.** The days are drawn this way. The scenes, the people and the dishes of a talk still have the older style below, until they are drawn again.
+**One hand for every picture, and the moving pictures of words lead.** The days, those who speak and the dishes of a talk are drawn this way. The scenes still have the older style below, until they are drawn again.
 
 - **One sentence, one picture.** An animal does one thing. It is slightly impossible, and the animal keeps a straight face: no laughing, no stars. The joke comes from size, weight or speed.
 - **Air.** The animal and its thing take about half of the picture. Behind them is one plain wall and one strip of ground, in blue, leaf, rose or lilac, and nothing else.
@@ -74,6 +74,8 @@ On the wall a thing never touches the gecko or the slippers, and brings the knob
 - **The picture says the same as the sentence.** "I missed my bus" is a bus that leaves, not an animal that rides in it.
 - **Only things stand beside words about a person,** because an animal there would be that person. The same goes for an illness.
 - **Evening changes the wall, the ground and the lit windows.** Animals and things keep their colours. `inTheme` moves the few that come too close to a tone.
+- **A round picture is one thing on one colour,** and the thing fills the circle.
+- **A dish of a talk is the dish of the Food page** in its small drawing, which `food.js` reads from there, on its white plate in both themes.
 - **A day goes on outside of its box.** Draw walls and grounds with `wall`, `ground` and `place`, and let what is cut at the top or the bottom run on, because *My days* shows it in a tall place too. In a wide one the top and the bottom 8 of 64 are cut off, so nothing important stands there.
 
 ### The older scenes
@@ -94,15 +96,15 @@ The gecko set it.
 |---|---|---|
 | Ploy, a colleague | pale iced coffee with milk in a tall clear cup, with a flat lid and a coral straw | lilac |
 | The cook | the large green and white umbrella over the stall, mended with a patch of pink and white striped towel | rose |
-| The driver | a yellow helmet with a dark opening, and a coral motorbike with a basket and two round mirrors | warm yellow |
-| Golf, next door | a pair of red boxing gloves with white laces and one plaster, that lie or stand | leaf green |
-| Mint and Beam, colleagues | a blue mug with mint leaves, and a small cactus in a fish tin | lilac |
-| The landlady | a bunch of keys | sand |
-| The market seller | a scale with a round dial, and pineapples | orange |
-| A guest at the stall | a plastic stool, and a pink bowl with the chopsticks across its rim | rose |
+| The driver | a yellow helmet with a dark opening, and a coral motorbike with a basket and two round mirrors | blue |
+| Golf, next door | red boxing gloves with a white cuff and one plaster, that lie or stand | leaf green |
+| Mint and Beam, colleagues | a blue mug with mint leaves, and a small cactus in a fish tin | rose for Mint, blue for Beam |
+| The landlady | two keys on a ring | lilac |
+| The market seller | a scale with a round dial, and pineapples | leaf green |
+| A guest at the stall | a plastic stool, and a pink bowl with the chopsticks across its rim | lilac |
 | The Learner | purple slippers | turquoise |
 
-The colour is the mood of their place, not one flat pastel. Golf's gloves never hang: in Thai, too, hanging up the gloves means that somebody stops boxing. Chopsticks never stand in a bowl, because incense for the dead stands like that. What is Golf's own among the things of others, such as one fan of four, has the same plaster. Golf has a second portrait, `profiles/golf-door`, for as long as nobody knows about the gloves.
+The colour is the one behind them in their round picture. Golf's gloves never hang: in Thai, too, hanging up the gloves means that somebody stops boxing. Chopsticks never stand in a bowl, because incense for the dead stands like that. What is Golf's own among the things of others, such as one fan of four, has the same plaster. Golf has a second portrait, `profiles/golf-door`, for as long as nobody knows about the gloves.
 
 ## Every picture keeps these rules
 

@@ -100,31 +100,22 @@ import daysWorkCafeSmall72 from "./days-work-cafe-small-72.svg?url&no-inline";
 import daysWorkDeskSmall44 from "./days-work-desk-small-44.svg?url&no-inline";
 import daysWorkDeskSmall72 from "./days-work-desk-small-72.svg?url&no-inline";
 import foodDidNotEatFood104 from "./food-did-not-eat-food-104.svg?url&no-inline";
-import foodDidNotEatFood44 from "./food-did-not-eat-food-44.svg?url&no-inline";
 import foodDidNotEatFood72 from "./food-did-not-eat-food-72.svg?url&no-inline";
 import foodFriedRiceFood104 from "./food-fried-rice-food-104.svg?url&no-inline";
-import foodFriedRiceFood44 from "./food-fried-rice-food-44.svg?url&no-inline";
 import foodFriedRiceFood72 from "./food-fried-rice-food-72.svg?url&no-inline";
 import foodLookAtYourPlateFood104 from "./food-look-at-your-plate-food-104.svg?url&no-inline";
-import foodLookAtYourPlateFood44 from "./food-look-at-your-plate-food-44.svg?url&no-inline";
 import foodLookAtYourPlateFood72 from "./food-look-at-your-plate-food-72.svg?url&no-inline";
 import foodNoodlesFood104 from "./food-noodles-food-104.svg?url&no-inline";
-import foodNoodlesFood44 from "./food-noodles-food-44.svg?url&no-inline";
 import foodNoodlesFood72 from "./food-noodles-food-72.svg?url&no-inline";
 import foodOwnDishFood104 from "./food-own-dish-food-104.svg?url&no-inline";
-import foodOwnDishFood44 from "./food-own-dish-food-44.svg?url&no-inline";
 import foodOwnDishFood72 from "./food-own-dish-food-72.svg?url&no-inline";
 import foodPadThaiFood104 from "./food-pad-thai-food-104.svg?url&no-inline";
-import foodPadThaiFood44 from "./food-pad-thai-food-44.svg?url&no-inline";
 import foodPadThaiFood72 from "./food-pad-thai-food-72.svg?url&no-inline";
 import foodSoupABitSpicyFood104 from "./food-soup-a-bit-spicy-food-104.svg?url&no-inline";
-import foodSoupABitSpicyFood44 from "./food-soup-a-bit-spicy-food-44.svg?url&no-inline";
 import foodSoupABitSpicyFood72 from "./food-soup-a-bit-spicy-food-72.svg?url&no-inline";
 import foodSoupNotSpicyFood104 from "./food-soup-not-spicy-food-104.svg?url&no-inline";
-import foodSoupNotSpicyFood44 from "./food-soup-not-spicy-food-44.svg?url&no-inline";
 import foodSoupNotSpicyFood72 from "./food-soup-not-spicy-food-72.svg?url&no-inline";
 import foodSoupVerySpicyFood104 from "./food-soup-very-spicy-food-104.svg?url&no-inline";
-import foodSoupVerySpicyFood44 from "./food-soup-very-spicy-food-44.svg?url&no-inline";
 import foodSoupVerySpicyFood72 from "./food-soup-very-spicy-food-72.svg?url&no-inline";
 import geckoAloneAsks from "./gecko-alone-asks.svg?url&no-inline";
 import geckoAloneAsleep from "./gecko-alone-asleep.svg?url&no-inline";
@@ -378,47 +369,38 @@ export const streetPictureFiles = {
   "food/soup-not-spicy": {
     "food-104": foodSoupNotSpicyFood104,
     "food-72": foodSoupNotSpicyFood72,
-    "food-44": foodSoupNotSpicyFood44,
   },
   "food/soup-a-bit-spicy": {
     "food-104": foodSoupABitSpicyFood104,
     "food-72": foodSoupABitSpicyFood72,
-    "food-44": foodSoupABitSpicyFood44,
   },
   "food/soup-very-spicy": {
     "food-104": foodSoupVerySpicyFood104,
     "food-72": foodSoupVerySpicyFood72,
-    "food-44": foodSoupVerySpicyFood44,
   },
   "food/noodles": {
     "food-104": foodNoodlesFood104,
     "food-72": foodNoodlesFood72,
-    "food-44": foodNoodlesFood44,
   },
   "food/fried-rice": {
     "food-104": foodFriedRiceFood104,
     "food-72": foodFriedRiceFood72,
-    "food-44": foodFriedRiceFood44,
   },
   "food/pad-thai": {
     "food-104": foodPadThaiFood104,
     "food-72": foodPadThaiFood72,
-    "food-44": foodPadThaiFood44,
   },
   "food/did-not-eat": {
     "food-104": foodDidNotEatFood104,
     "food-72": foodDidNotEatFood72,
-    "food-44": foodDidNotEatFood44,
   },
   "food/own-dish": {
     "food-104": foodOwnDishFood104,
     "food-72": foodOwnDishFood72,
-    "food-44": foodOwnDishFood44,
   },
   "food/look-at-your-plate": {
     "food-104": foodLookAtYourPlateFood104,
     "food-72": foodLookAtYourPlateFood72,
-    "food-44": foodLookAtYourPlateFood44,
   },
   "days/park": {
     "small-72": daysParkSmall72,
@@ -646,10 +628,6 @@ export const streetPictureSizes = {
   "food-72": {
     width: 72,
     height: 64,
-  },
-  "food-44": {
-    width: 44,
-    height: 40,
   },
   "small-72": {
     width: 72,

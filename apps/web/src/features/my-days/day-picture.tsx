@@ -58,7 +58,7 @@ function drawingOf(name: string): DrawnPicture | undefined {
   return {
     href: `${formats?.[format]}#picture`,
     box: `0 0 ${width} ${height}`,
-    goesOn: format === "small-72",
+    goesOn: format !== "wide",
   };
 }
 

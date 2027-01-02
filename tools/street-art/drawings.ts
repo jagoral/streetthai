@@ -17,7 +17,6 @@ export const formats = {
   "round-40": { width: 40, height: 40, maxCompressedBytes: 1_500 },
   "food-104": { width: 104, height: 88, maxCompressedBytes: 3_300 },
   "food-72": { width: 72, height: 64, maxCompressedBytes: 3_200 },
-  "food-44": { width: 44, height: 40, maxCompressedBytes: 2_750 },
   "small-72": { width: 72, height: 64, maxCompressedBytes: 1_400 },
   "small-44": { width: 44, height: 40, maxCompressedBytes: 1_350 },
 } as const satisfies Readonly<Record<string, Size>>;
@@ -137,7 +136,7 @@ const formatsOfGroup: Readonly<Record<string, readonly Format[]>> = {
   visits: scene,
   trips: scene,
   profiles: ["round-56", "round-40"],
-  food: ["food-104", "food-72", "food-44"],
+  food: ["food-104", "food-72"],
   days: ["small-72", "small-44"],
 };
 

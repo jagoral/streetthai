@@ -18,7 +18,7 @@ test("there is a drawing of every picture in each of its formats", () => {
     visits: 3 * 2,
     trips: 3 * 2 + 1,
     profiles: 10 * 2,
-    food: 9 * 3,
+    food: 9 * 2,
     days: 50 * 2,
     gecko: 4 * 5,
   });
@@ -104,10 +104,10 @@ test("shapes of both themes stand once, a colour that changes is a pair, and the
   );
 });
 
-test("a drawing that goes on outside of its box still does so in its file, as every day does", async () => {
+test("a drawing that goes on outside of its box still does so in its file, as every day and every dish does", async () => {
   const files = await appFiles();
   const closed = drawings
-    .filter(({ name }) => name.startsWith("days/"))
+    .filter(({ name }) => /^(?:days|food)\//.test(name))
     .filter(({ file }) => files.get(`${file}.svg`)?.includes(' overflow="visible">') !== true);
   expect(closed.map(({ file }) => file)).toEqual([]);
 });

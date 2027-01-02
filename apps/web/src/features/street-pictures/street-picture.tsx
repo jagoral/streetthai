@@ -76,7 +76,6 @@ const corners = {
   "round-40": "rounded-full",
   "food-104": "rounded-[22px]",
   "food-72": "rounded-[22px]",
-  "food-44": "rounded-[12px]",
   "small-72": "rounded-[12px]",
   "small-44": "rounded-[12px]",
 } as const satisfies Readonly<Record<keyof typeof streetPictureSizes, string>>;
