@@ -3,6 +3,7 @@
 // The wall, in gecko.js: the lamp hangs at 204, the floor begins at 238, the door goes from 257 to the edge, its knob is at 273 158.
 
 import { MangoBag } from "../../../apps/web/src/features/acts/mango-bag.tsx";
+import { still } from "../../../apps/web/src/features/words/moving/still.ts";
 import { blob } from "./gecko.js";
 import { atTheDoor } from "./gifts.js";
 import {
@@ -25,15 +26,7 @@ import {
 } from "./one-hand.js";
 
 // the same bag that goes over Ploy's desk; `inTheme` gives it its colours of the evening
-const mangoBag = MangoBag()
-  .props.children.map(({ type, props }) => {
-    const look = Object.entries(props).filter(([name]) => name !== "style");
-    const words = look.map(
-      ([name, value]) => ` ${name.replace(/[A-Z]/, (big) => `-${big.toLowerCase()}`)}="${value}"`,
-    );
-    return `<${type}${words.join("")}/>`;
-  })
-  .join("");
+const mangoBag = still(MangoBag);
 
 // ---- the envelope leans on the skirting, sealed with the foot of the gecko
 const seal = blob(

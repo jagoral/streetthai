@@ -7,6 +7,8 @@ export interface DayPictureProps {
   name: string;
   /** The id of its day, where the picture flies to another screen: `dayTravel`. */
   travels?: string;
+  /** Its place is taller than it is wide. A day then shows all of itself, with more wall above and more ground below. */
+  isTall?: boolean;
   /** Its size and its corners. It fills them, and what does not fit stays outside. */
   className?: string;
 }
@@ -15,7 +17,7 @@ export interface DayPictureProps {
  * A picture of the diary at any size. It is only for the eye, because the words beside it say what it shows. One that
  * the app does not know any more leaves its place in grey.
  */
-export function DayPicture({ name, travels, className }: DayPictureProps) {
+export function DayPicture({ name, travels, isTall = false, className }: DayPictureProps) {
   const drawn = drawingOf(name);
   return (
     <svg
@@ -24,7 +26,7 @@ export function DayPicture({ name, travels, className }: DayPictureProps) {
       data-picture={name}
       data-travels={travels}
       viewBox={drawn?.box ?? "0 0 72 64"}
-      preserveAspectRatio={`${toTheRight.has(name) ? "xMax" : "xMid"}YMid slice`}
+      preserveAspectRatio={`xMidYMid ${isTall && drawn?.goesOn === true ? "meet" : "slice"}`}
       className={cn("block shrink-0 bg-muted", className)}
     >
       {drawn !== undefined && <use href={drawn.href} {...drawn.at} />}
@@ -35,6 +37,8 @@ export function DayPicture({ name, travels, className }: DayPictureProps) {
 interface DrawnPicture {
   readonly href: string;
   readonly box: string;
+  /** Its wall and its ground go on outside of its box. */
+  readonly goesOn?: boolean;
   readonly at?: Readonly<Record<"x" | "y" | "width" | "height", number>>;
 }
 
@@ -51,7 +55,11 @@ function drawingOf(name: string): DrawnPicture | undefined {
   const format = formatsInOrder.find((one) => formats?.[one] !== undefined);
   if (format === undefined) return undefined;
   const { width, height } = streetPictureSizes[format];
-  return { href: `${formats?.[format]}#picture`, box: `0 0 ${width} ${height}` };
+  return {
+    href: `${formats?.[format]}#picture`,
+    box: `0 0 ${width} ${height}`,
+    goesOn: format === "small-72",
+  };
 }
 
 type Format = keyof typeof streetPictureSizes;
@@ -65,6 +73,3 @@ const streetPictures: ReadonlyMap<string, Partial<Record<Format, string>>> = new
 const dishes: ReadonlyMap<string, string> = new Map(
   Object.entries(dishPictureFiles).map(([slug, file]) => [`dish/${slug}`, file]),
 );
-
-/** What they show stands at the right, where the tall place on a laptop would cut it off. */
-const toTheRight: ReadonlySet<string> = new Set(["days/sea"]);

@@ -1,4 +1,10 @@
-// What every picture is cut from: the four walls with their strip of ground, and the things that come back.
+// What every picture is cut from: the four walls with their strip of ground, the cast of the moving pictures, and the things that come back.
+import { still } from "../../../apps/web/src/features/words/moving/still.ts";
+import { Ant } from "../../../apps/web/src/features/words/moving/ant.tsx";
+import { CatFace } from "../../../apps/web/src/features/words/moving/cat-face.tsx";
+import { CatFromBehind } from "../../../apps/web/src/features/words/moving/cat-from-behind.tsx";
+import { MouseHead } from "../../../apps/web/src/features/words/moving/hobbies/heads.tsx";
+import { Tortoise } from "../../../apps/web/src/features/words/moving/tortoise.tsx";
 
 const walls = {
   light: {
@@ -50,6 +56,8 @@ export const purple = "#a08bc4";
 export const purple2 = "#7f6aa6";
 export const brown = "#d3a368";
 export const brown2 = "#b98548";
+export const coat = "#f0b368";
+export const coat2 = "#d9924a";
 export const P = (fill, d) => `<path fill="${fill}" d="${d}"/>`;
 export const L = (stroke, width, d) =>
   `<path fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>`;
@@ -71,6 +79,26 @@ export const wall = (colour) => R(colour, -60, -80, 292, 292);
 export const ground = (colour, top) => R(colour, -60, top, 292, 212 - top);
 /** A plain wall and one strip of ground that begins at `floor`. */
 export const place = ([back, strip], floor) => wall(back) + ground(strip, floor);
+
+const face = still(CatFace);
+export const cat = {
+  face,
+  asleep: face
+    .replace(/<circle[^>]*#(?:33201c|ffffff)"[^>]*\/>/g, "")
+    .concat(L("#33201c", 2.2, "M-12-2C-10 1-7 1-5-2M5-2C7 1 10 1 12-2")),
+  fromBehind: still(CatFromBehind),
+  /** It lies on a line, 92 wide, with its head at the left. */
+  loaf: (head) =>
+    P(coat, "M-34 0C-37-26-8-33 14-31C38-29 50-17 50 0Z") +
+    L(coat2, 3, "M12-30C13-26 12-23 10-20M24-28C25-24 24-21 22-18M35-23C36-20 35-17 33-15") +
+    L(coat2, 7, "M48-4C58 0 42 1 18-1") +
+    at(-24, -17, 1, head) +
+    E(coat, -35, -2, 7, 4.5) +
+    E(coat, -10, -2, 7, 4.5),
+};
+export const ant = still(Ant);
+export const tortoise = still(Tortoise);
+export const mouseHead = still(MouseHead);
 
 export const wheel = (k, x, y, r) =>
   C(k.tyre, x, y, r) + C(steel, x, y, r * 0.55) + C(k.tyre, x, y, r * 0.18);
@@ -218,6 +246,17 @@ export const motorbike = (k) =>
     "M-46-45C-46-50-40-51-34-50L-8-46C-4-45-4-40-8-40C-20-44-34-46-46-45Z",
   );
 /** The head of the tortoise with its helmet, when it rides. */
+export const riderHead =
+  L("#c9c27a", 15, "M-26 24C-12 24-12 12-4 6") +
+  E("#c9c27a", 2, 2, 17, 14) +
+  C("#33201c", 8, 1, 3.6) +
+  C("#ffffff", 9.3, -0.4, 1.2) +
+  L("#6b6535", 2, "M9 9Q13 10 15 7") +
+  helmet;
+export const tortoiseShell =
+  P("#7f9d5a", "M-26-9C-26-30-13-36-2-36S22-30 22-9Z") +
+  P("#5f7a40", "M-26-9H22V-7Q22-5 19-5H-23Q-26-5-26-7Z") +
+  P("#9ab872", "M-10-11L-14-21L-6-30H3L10-21L6-11Z");
 /** A brown box with a strip of tape. It stands on 0,0. */
 export const box = (width, height) =>
   R(brown, -width / 2, -height, width, height, 2) +

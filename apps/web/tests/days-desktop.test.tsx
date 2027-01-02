@@ -42,6 +42,18 @@ test("the old day stands on the stage beside the whole diary, and the address st
     .toBeVisible();
 });
 
+test("the tall place on the stage shows the picture of a day whole, and nothing of it is cut off", async () => {
+  await mountDays(seaDay, { told: twoMonths });
+  await expect.element(onStage("I went to the sea.")).toBeVisible();
+  const [tall] = [
+    ...document.querySelectorAll<SVGSVGElement>('[data-picture="days/sea"]'),
+  ].toSorted((one, other) => other.clientHeight - one.clientHeight);
+  expect(tall?.clientHeight).toBeGreaterThan(tall?.clientWidth ?? 0);
+  const scale = tall?.getScreenCTM()?.a ?? 0;
+  expect(scale).toBeGreaterThan(0);
+  expect(scale * 72).toBeLessThanOrEqual((tall?.clientWidth ?? 0) + 0.5);
+});
+
 test("the arrows go down to the earlier day and up to the later one, as the buttons do", async () => {
   const app = await mountDays(seaDay, { told: twoMonths });
   await expect.element(onStage("I went to the sea.")).toBeVisible();
