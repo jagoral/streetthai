@@ -31,7 +31,6 @@ const toTheEnd: Scripts = {
 };
 
 const everyDay = () => true;
-const everybody = publishedLibrary(isForEverybody);
 
 const courses: Readonly<Record<string, () => Omit<Course, "days" | "scripts">>> = {
   "1 min, every day": () => ofLength(1),
@@ -41,8 +40,10 @@ const courses: Readonly<Record<string, () => Omit<Course, "days" | "scripts">>> 
   "3 min, half of the time silent": () => ({ ...ofLength(3), silence: 0.5 }),
   "3 min, never asked to speak": () => ({ ...ofLength(3), isSilent: true }),
   "3 min, today's lines": () => ({ ...ofLength(3), library: publishedLibrary() }),
-  "3 min, core lines, no Pass": () => ({ ...ofLength(3), library: withCoreLines(everybody) }),
-  "3 min, today's lines, no Pass": () => ({ ...ofLength(3), library: everybody }),
+  "3 min, never a signal": () => ({
+    ...ofLength(3),
+    library: withCoreLines(publishedLibrary(isForEverybody)),
+  }),
 };
 
 function ofLength(minutes: Minutes) {

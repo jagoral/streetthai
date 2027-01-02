@@ -32,7 +32,7 @@ const lengths: readonly Minutes[] = [1, 3, 6];
 const written = street.evenings.length;
 
 const everything = remembering(withCoreLines(publishedLibrary()));
-const free = remembering(publishedLibrary(isForEverybody));
+const offline = remembering(publishedLibrary(isForEverybody));
 
 interface EveningPlayed {
   readonly evening: number;
@@ -126,11 +126,11 @@ const takes =
 const everyWay: readonly (readonly EveningPlayed[])[] = [
   ...walks,
   ...lengths.flatMap((minutes) => [
-    everyEvening({ minutes, library: free }),
+    everyEvening({ minutes, library: offline }),
     everyEvening({ minutes, learner: nods }),
     everyEvening({ minutes, learner: neverSpeaks, isSilent: true }),
     everyEvening({ minutes, learner: takes(1) }),
-    everyEvening({ minutes, learner: takes(5), library: free }),
+    everyEvening({ minutes, learner: takes(5), library: offline }),
   ]),
 ];
 
@@ -142,7 +142,7 @@ const momentsOf = (evening: number) =>
 const textsOn = ({ told }: Moment) => told.map(textOfTold);
 
 describe("every written Evening in a row", () => {
-  test("each ends with its question, in every length, without the Pass, nodding and without a word", () => {
+  test("each ends with its question, in every length, without a signal, nodding and without a word", () => {
     for (const walk of everyWay) {
       const ends = walk.map(({ moments }) => moments.at(-1)?.kind);
       expect(ends).toEqual(Array.from({ length: written }, () => "done"));
@@ -197,7 +197,7 @@ describe("the first three Big Talks", () => {
     const all = ["8 lunch-with-ploy", "16 lunch-for-four", "25 dinner-at-the-stall"];
     for (const minutes of [3, 6] as const) {
       expect(talks(everyEvening({ minutes }))).toEqual(all);
-      expect(talks(everyEvening({ minutes, library: free }))).toEqual(all);
+      expect(talks(everyEvening({ minutes, library: offline }))).toEqual(all);
       expect(talks(everyEvening({ minutes, learner: takes(1) }))).toEqual(all);
     }
   });

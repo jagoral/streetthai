@@ -96,35 +96,34 @@ export function dueHere(shop: Workshop, due: Due, here: Here): readonly Planned[
   const heard = new Set(due.askedInVisit);
   const isNotHeard = ({ turns }: PlacedTurns) =>
     questionsIn(turns).every((line) => !heard.has(line));
+  const hear = (reason: PlacedTurns | undefined) => {
+    for (const question of questionsIn(reason?.turns ?? [])) heard.add(question);
+  };
+  const reasonsHere = (line: LineId) =>
+    [exchangeWith(shop, line, here), exchangeAnywhere(shop, line, here)].flatMap(
+      (way) => way ?? [],
+    );
+  const arriving = wished.map((line) => {
+    const made = reasonsHere(line).find(isNotHeard);
+    hear(made);
+    return { line, made, away: made === undefined ? exchangeWith(shop, line) : undefined };
+  });
   const atOnce: ReasonOfLine[] = [];
   const later: ReasonOfLine[] = [];
   let left = beliefs;
   for (const line of lines) {
-    const ways = [
-      ...(left > 0 ? [beliefBy(shop, line, here)] : []),
-      exchangeWith(shop, line, here),
-      exchangeAnywhere(shop, line, here),
-    ].flatMap((way) => way ?? []);
+    const belief = left > 0 ? beliefBy(shop, line, here) : undefined;
+    const ways = [...(belief === undefined ? [] : [belief]), ...reasonsHere(line)];
     const made = ways.find(isNotHeard);
     const away = made === undefined ? exchangeWith(shop, line) : undefined;
     const hasToWait = ways.length > 0 || away?.place === here.place;
     if (made === undefined && (hasToWait || (away && !isNotHeard(away)))) continue;
-    for (const question of questionsIn((made ?? away)?.turns ?? [])) heard.add(question);
+    hear(made ?? away);
     if (made?.turns.some(isBelieved)) left -= 1;
     (made !== undefined || newest.includes(line) ? atOnce : later).push({ line, made, away });
   }
   const returning = [...atOnce, ...later].slice(0, room);
-  return inExchanges(
-    saidHere(
-      shop,
-      wished.map((line) => {
-        const made = exchangeWith(shop, line, here);
-        return { line, made, away: made === undefined ? exchangeWith(shop, line) : undefined };
-      }),
-      here,
-    ),
-    saidHere(shop, returning, here),
-  );
+  return inExchanges(saidHere(shop, arriving, here), saidHere(shop, returning, here));
 }
 
 export interface Due {

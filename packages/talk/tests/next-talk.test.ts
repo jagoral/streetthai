@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import type { LineId, Minutes, TalkWorld } from "../index.ts";
-import { returnsHere, you, type BigTalk, type Scripts } from "../write.ts";
+import { returnsHere, returnsWith, you, type BigTalk, type Scripts } from "../write.ts";
 import {
   dayAfter,
   memoryOf,
@@ -9,6 +9,7 @@ import {
   shortEvening,
   shortStreet,
   shortWorld,
+  textOfTold,
   visit,
   wholeEvening,
   type Played,
@@ -117,5 +118,14 @@ describe("the next Big Talk", () => {
     expect(oldBeside(scriptsWith(), "sorry", "see-you-tomorrow")).toBe(6);
     expect(oldBeside(needsNow)).toBe(5);
     expect(oldBeside(needsNow, "sorry")).toBe(4);
+  });
+
+  test("gets its line with a reason, from whoever stands there", () => {
+    const evenings = needsNow.evenings.map((one) =>
+      one.evening === 5 ? wholeEvening(5, [returnsWith("cook")]) : one,
+    );
+    const played = visit({ world: worldWith(3, { ...needsNow, evenings }) });
+    const [arrives] = of(played, "grow");
+    expect(arrives?.told.map(textOfTold)).toEqual(["The cook: yes-i-have#1"]);
   });
 });

@@ -227,6 +227,11 @@ const whereAreYouFrom = [
 ] as const;
 
 const wantToGo = says.driver("core-want-to-go-but-cant", "“I want to go, but I can't,” he says.");
+const heLooksAtTheRoad = [
+  wantToGo,
+  large("Perhaps he means your country."),
+  "He looks at the road where the bus has gone. Then he takes the box and drives you home.",
+] as const;
 
 const heWaitsForYourLine = "He says nothing.";
 const forHim = { asks: "So say it for him:", why: heWaitsForYourLine };
@@ -927,11 +932,8 @@ export const thirdWeek: readonly EveningScript[] = [
           large("He looks at the road where the bus has gone."),
           "Then he takes the box and drives you home.",
         ],
-        long: [
-          wantToGo,
-          large("Perhaps he means your country."),
-          "He looks at the road where the bus has gone. Then he takes the box and drives you home.",
-        ],
+        long: heLooksAtTheRoad,
+        withoutNew: heLooksAtTheRoad,
       }),
       go("Ride home with him"),
       beat("you-ask"),
