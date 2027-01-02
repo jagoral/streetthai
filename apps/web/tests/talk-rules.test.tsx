@@ -1,4 +1,5 @@
 import type { Minutes } from "@streetthai/talk";
+import { designTokens } from "@streetthai/ui";
 import { beforeEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { linesOfFirstWeeks, nameOf, OpenTalk } from "./talk-page-harness.tsx";
@@ -159,26 +160,24 @@ test.each([
   ["light", [1, 3, 6]],
   ["dark", [3]],
 ] as const)(
-  "rule 26: the night of Evening 17 is dark in the %s theme in talks of %j minutes, and Today is as before",
+  "rule 26: the night of Evening 17 is deep blue and never black in the %s theme in talks of %j minutes, and Today is as before",
   async (theme, lengths) => {
     document.documentElement.classList.toggle("dark", theme === "dark");
-    const usual = theme === "dark";
+    const night = channelsOf(designTokens.light.color.talkNight);
     for (const minutes of lengths) {
       const phone = new TalkPhone();
       const talk = await opened(17, minutes, { phone });
-      const isDark: boolean[] = [];
-      const seen = await walkToTheEnd(talk, undefined, () => isDark.push(isPageDark(talk)));
-      const from = seen.findIndex(({ beat, place }) => beat === "stays-open" && place === "stall");
-      const night = seen.flatMap(({ beat, place }, at) =>
-        at >= from && beat === "stays-open" && place === "stall" ? [isDark[at]] : [],
-      );
-      expect(night.length).toBeGreaterThan(1);
-      expect(night).not.toContain(false);
-      expect(new Set(isDark.slice(0, from))).toEqual(new Set([usual]));
+      const grounds: (readonly number[])[] = [];
+      const seen = await walkToTheEnd(talk, undefined, () => grounds.push(groundOf(talk)));
+      const from = seen.findIndex(({ beat, place }) => beat === "stays-open" && place === "dinner");
+      const late = grounds.filter((_, at) => at >= from && seen[at]?.beat === "stays-open");
+      expect(late.length).toBeGreaterThan(1);
+      expect(new Set(late.map(String))).toEqual(new Set([String(night)]));
+      expect(grounds.slice(0, from).map(String)).not.toContain(String(night));
       talk.close();
       const today = new OpenTalk({ phone });
       await today.settle();
-      expect(isPageDark(today)).toBe(usual);
+      expect(groundOf(today)).not.toEqual(night);
       today.close();
     }
   },
@@ -205,18 +204,17 @@ function lineIn(moment: ScreenSeen["moment"]): string | undefined {
   return "clip" in moment ? moment.clip?.line : undefined;
 }
 
-function isPageDark({ container }: OpenTalk): boolean {
+function groundOf({ container }: OpenTalk): readonly number[] {
   const main = container.querySelector("main");
-  if (main === null) return false;
-  const { color, backgroundColor } = getComputedStyle(main);
-  return lightness(backgroundColor) < lightness(color);
+  if (main === null) throw new Error("There is no page.");
+  return channelsOf(getComputedStyle(main).backgroundColor);
 }
 
-function lightness(color: string): number {
+function channelsOf(color: string): readonly number[] {
   const canvas = new OffscreenCanvas(1, 1).getContext("2d");
   if (canvas === null) throw new Error("This browser draws nothing.");
   canvas.fillStyle = color;
   canvas.fillRect(0, 0, 1, 1);
   const [red = 0, green = 0, blue = 0] = canvas.getImageData(0, 0, 1, 1).data;
-  return red + green + blue;
+  return [red, green, blue];
 }

@@ -272,8 +272,8 @@ test("it is late where the words say so", () => {
     );
   expect([...new Set(late)].toSorted()).toEqual([
     "13 closed",
+    "17 dinner",
     "17 motorbike",
-    "17 stall",
     "17 traffic",
     "18 dinner",
     "18 motorbike",

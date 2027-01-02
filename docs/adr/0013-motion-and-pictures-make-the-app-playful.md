@@ -22,7 +22,7 @@ A **Moving Picture** teaches only when a newcomer names the word from the drawin
 
 ## Objects and animals, never drawn people
 
-People drawn in code get necks, hands and smiles wrong, so objects or animals tell the scene ([the drawing rules](../../tools/topic-art/README.md)). The mood is bright: a dark scene reads as frightening and not as an adventure.
+People drawn in code get necks, hands and smiles wrong, so objects or animals tell the scene ([the drawing rules](../../tools/topic-art/README.md)). The mood is bright: a dark scene reads as frightening and not as an adventure. So the one night of the story, when the power is out, is a deep blue page in both themes, never a black one. A candle and a headlight light its pictures, and the lamp in them is off.
 
 ## The words of the Learner's line act on their own table
 

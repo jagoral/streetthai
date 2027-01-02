@@ -42,6 +42,9 @@ describe("designTokens", () => {
       talkStall: "#fdf1ee",
       talkRide: "#f6fadb",
       talkDoor: "#f0f7e8",
+      talkNight: "#1a2a60",
+      talkNightCard: "#24356d",
+      talkNightRaised: "#3a4d8c",
       answerEdge: "#7c8aa1",
     });
   });
@@ -82,6 +85,9 @@ describe("designTokens", () => {
       talkStall: "#060607",
       talkRide: "#060607",
       talkDoor: "#060607",
+      talkNight: "#1a2a60",
+      talkNightCard: "#24356d",
+      talkNightRaised: "#3a4d8c",
       answerEdge: "#77777d",
     });
   });
@@ -261,6 +267,9 @@ describe("designTokensCss", () => {
       "--talk-stall": "var(--st-color-talk-stall)",
       "--talk-ride": "var(--st-color-talk-ride)",
       "--talk-door": "var(--st-color-talk-door)",
+      "--talk-night": "var(--st-color-talk-night)",
+      "--talk-night-card": "var(--st-color-talk-night-card)",
+      "--talk-night-raised": "var(--st-color-talk-night-raised)",
       "--answer-edge": "var(--st-color-answer-edge)",
       "--radius": "var(--st-radius-base)",
       ...Object.fromEntries(tones.map((tone) => [`--tone-${tone}`, `var(--st-tone-${tone})`])),
