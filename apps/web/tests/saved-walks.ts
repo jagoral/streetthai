@@ -41,7 +41,6 @@ export class Device {
     return createSavedStore({
       connection: {
         open: async () => ({ db: this.#db, politeParticles: [] }),
-        current: () => undefined,
         learner: {
           read: () => unknownLearner,
           subscribe: () => () => {},
