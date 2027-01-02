@@ -1,5 +1,7 @@
+import { renderToStaticMarkup } from "react-dom/server";
 import { expect, onTestFinished, test } from "vitest";
 import { page } from "vitest/browser";
+import { Shelf } from "../src/features/shelf/shelf.tsx";
 import { where } from "../src/features/three-places/where.ts";
 import { useAppPage } from "./app-harness.tsx";
 import { setMotion } from "./moving-pictures-harness.tsx";
@@ -20,6 +22,10 @@ test("the cat sleeps on the shelf and nothing moves, and the own lines stand und
   const bar = boxOf(page.getByRole("link", { name: "My days" }).element());
   expect(first.bottom).toBeLessThan(bar.top);
   expect(boxOf(shelf()).height).toBe(118);
+});
+
+test("the cat is there before the code of the shelf has loaded, so a line that plays early finds no empty box", () => {
+  expect(renderToStaticMarkup(<Shelf />)).toContain('data-slot="sleeping-cat"');
 });
 
 test("a small word waits for the voice and acts after it, and another tap ends it at once", async () => {

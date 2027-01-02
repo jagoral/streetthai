@@ -49,7 +49,7 @@ What stands in the picture is always the end of a movement ([`acts.ts`](../../ap
 2. Otherwise the Moving Picture that [`line-pictures.ts`](../../packages/talk/lib/data/line-pictures.ts) gives the line. A picture that says something else than its line, such as a cat that walks away at "I'm coming down now", is turned down in [`lines-without-picture.ts`](../../packages/talk/lib/data/lines-without-picture.ts), and a test fails for a line with a picture that is in neither list.
 3. Otherwise the cat sleeps on. That is so for every line about health, people and feelings, and the place *Help* has no shelf at all.
 
-The next tap wins: it ends what moves and begins its own line. The shelf keeps its 118 px from the first paint, so nothing jumps, and its pictures load after the page and never with Home.
+The next tap wins: it ends what moves and begins its own line. The shelf keeps its 118 px from the first paint, so nothing jumps, and the sleeping cat comes with the page, so a line that plays early finds no empty box. Everything else loads after it and never with Home.
 
 **No animal stands where the Learner speaks to somebody,** because it is taken for that person. The one exception is the cat on the Learner's own table in their own room. It never stands at a place that belongs to a named person.
 

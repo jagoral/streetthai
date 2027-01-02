@@ -6,6 +6,7 @@ import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
 import { MovingPicture } from "../words/moving/moving-picture.tsx";
 import type { PictureState } from "../words/moving/use-picture-step.ts";
 import { loadWordPicture } from "../words/moving/word-pictures.ts";
+import styles from "./shelf-scene.css?inline";
 import { ShelfDrawing, type ShelfPose } from "./shelf-drawing.tsx";
 import type { ShelfPlay } from "./shelf-play.tsx";
 import { signOf } from "./signs.tsx";
@@ -30,9 +31,12 @@ export function ShelfScene({
   const Sign = signOf(who);
   if (Sign !== undefined) {
     return (
-      <ShelfDrawing key={turn} pose={pose}>
-        <Sign thing={who?.with} />
-      </ShelfDrawing>
+      <>
+        <SceneStyles />
+        <ShelfDrawing key={turn} pose={pose}>
+          <Sign thing={who?.with} />
+        </ShelfDrawing>
+      </>
     );
   }
   const picture = pictureBeside(line);
@@ -59,11 +63,20 @@ function PictureOnShelf({ picture, turn, pose }: PictureOnShelfProps) {
       data-pose={pose}
       className="size-full"
     >
+      <SceneStyles />
       <style href={`shelf-${picture}`} precedence="moving">
         {loaded.styles}
       </style>
       <MovingPicture drawing={drawing} timing={atOnce} state={states[pose]} />
     </div>
+  );
+}
+
+function SceneStyles() {
+  return (
+    <style href="shelf-scene" precedence="acts">
+      {styles}
+    </style>
   );
 }
 

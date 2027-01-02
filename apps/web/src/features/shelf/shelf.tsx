@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useLate } from "../../lib/use-late.ts";
 import { cn } from "../../lib/utils.ts";
 import { useShelfPlay, useTellShelf } from "./shelf-play.tsx";
+import { SleepingCat } from "./sleeping-cat.tsx";
 
 export interface ShelfProps {
   className?: string;
@@ -9,7 +10,7 @@ export interface ShelfProps {
 
 /**
  * The shelf under the search of *Phrases*. The cat sleeps on it until a line plays, and then the word of the line is
- * acted there. Its room is there from the start, and its pictures load after the page.
+ * acted there. The cat comes with the page, and everything else loads after it.
  */
 export function Shelf({ className }: ShelfProps) {
   const play = useShelfPlay();
@@ -23,7 +24,7 @@ export function Shelf({ className }: ShelfProps) {
       className={cn("h-[118px] max-w-105 overflow-hidden rounded-[22px]", className)}
       style={{ background: "var(--street-day, #e3eddf) var(--street-night, #23402f)" }}
     >
-      {Scene !== undefined && <Scene play={play} />}
+      {Scene === undefined ? <SleepingCat /> : <Scene play={play} />}
     </div>
   );
 }

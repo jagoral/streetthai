@@ -1,5 +1,5 @@
 import { CatFace } from "../words/moving/cat-face.tsx";
-import { CatBody, HalfLids } from "./cat-body.tsx";
+import { CatBody } from "./cat-body.tsx";
 import { Mango } from "./mango.tsx";
 import { pilePlaces } from "./pile-places.ts";
 import { pileSizes, type TablePose } from "./acts.ts";
@@ -74,5 +74,20 @@ export function MangoTable({ pose }: MangoTableProps) {
         ))}
       </svg>
     </>
+  );
+}
+
+/** They hang half down: the cat has seen this before. */
+function HalfLids() {
+  return (
+    <g className="table-lids cat-features">
+      <path d="M-12.500 -6H-4.500V-2.300H-12.500ZM4.500 -6H12.500V-2.300H4.500Z" fill="#f0b368" />
+      <path
+        d="M-12 -2.300H-5M5 -2.300H12"
+        stroke="#33201c"
+        strokeWidth="1.500"
+        strokeLinecap="round"
+      />
+    </g>
   );
 }

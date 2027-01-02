@@ -1,6 +1,6 @@
 import type { ActingThing, WhoActs } from "@streetthai/talk/acts";
 import type { ComponentType, CSSProperties } from "react";
-import { CatBody, HalfLids } from "../acts/cat-body.tsx";
+import { CatBody } from "../acts/cat-body.tsx";
 import { Mango } from "../acts/mango.tsx";
 import { pilePlaces } from "../acts/pile-places.ts";
 import { CatFace } from "../words/moving/cat-face.tsx";
@@ -186,9 +186,6 @@ function Cat() {
       <g className="sign-head">
         <g transform="translate(0 -46) scale(.86)">
           <CatFace />
-          <g className="sign-lids">
-            <HalfLids />
-          </g>
         </g>
       </g>
     </>
