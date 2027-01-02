@@ -4,7 +4,7 @@ import { where } from "../src/features/three-places/where.ts";
 import { useAppPage } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
 import { mountPlaces } from "./places-device.ts";
-import { expectTargets, expectTextInside } from "./screen-checks.ts";
+import { expectTargets, expectTextInside, soundBegins } from "./screen-checks.ts";
 
 useAppPage("phrases-place-desktop-test", [1440, 900]);
 
@@ -43,6 +43,9 @@ test("the first result opens on the stage while somebody types, and Enter goes i
   await userEvent.keyboard("/");
   await userEvent.keyboard("bill");
   await expect.element(page.getByText("You say")).toBeVisible();
+  await expect.element(page.getByText("Catch their eye", { exact: false })).toBeVisible();
+  await page.getByRole("button", { name: "Slower" }).click();
+  await soundBegins(app.audio);
   const show = page.getByRole("button", { name: "Show in Thai: The bill, please." });
   await show.click();
   await expect.element(page.getByRole("dialog")).toBeVisible();

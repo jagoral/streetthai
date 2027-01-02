@@ -167,15 +167,18 @@ test("no row moves while somebody plays one, and a second tap stops it", async (
 
 test("lines whose sounds did not load say so, and Try again brings them", async () => {
   let isOnline = false;
+  const loaded = new Set<string>();
   await mountPlaces(`${where.lines}?show=lately`, {
     learned: ["check-bill"],
     content: {
       ...wholeLibrary,
       getPhrase: async (id) => {
         if (!isOnline) throw new Error("no signal");
-        return wholeLibrary.getPhrase(id);
+        const card = await wholeLibrary.getPhrase(id);
+        loaded.add(id);
+        return card;
       },
-      peekPhrase: (id) => (isOnline ? wholeLibrary.peekPhrase(id) : undefined),
+      peekPhrase: (id) => (loaded.has(id) ? wholeLibrary.peekPhrase(id) : undefined),
     },
   });
   await expect.element(page.getByText("Some sounds didn’t load", { exact: false })).toBeVisible();
