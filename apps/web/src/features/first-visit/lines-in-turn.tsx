@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { cn } from "../../lib/utils.ts";
 import { LinePlay } from "../daily-talk/line-play.tsx";
-import { TalkWords } from "../daily-talk/talk-words.tsx";
-import { useLineVoice, type LineVoice } from "../daily-talk/use-line-voice.ts";
+import { SpelledLine } from "../../components/spelled-line.tsx";
+import { useLineVoice } from "../daily-talk/use-line-voice.ts";
 import type { VisitLine } from "./visit-lines.ts";
 import { useVisitNow } from "./visit-now.ts";
 
@@ -79,17 +79,16 @@ function SoundingRow({ onOver, ...row }: SoundingRowProps) {
   const { said } = row;
   const { line } = said.at(-1) ?? said[0];
   const [first] = useState(() => said.map((one) => ({ line: one.line, speed: "usual" }) as const));
-  const { ride } = useLineVoice({ line, voice, first, isHushed: false, onOver });
-  return <Row {...row} ride={ride} isPlaying />;
+  useLineVoice({ line, voice, first, isHushed: false, onOver });
+  return <Row {...row} isPlaying />;
 }
 
 interface RowProps extends SaidInTalk {
   onPress: () => void;
-  ride?: LineVoice["ride"];
   isPlaying?: boolean;
 }
 
-function Row({ by, said, onPress, ride, isPlaying = false }: RowProps) {
+function Row({ by, said, onPress, isPlaying = false }: RowProps) {
   const { voice } = useVisitNow();
   const isYours = by === "you";
   return (
@@ -97,20 +96,21 @@ function Row({ by, said, onPress, ride, isPlaying = false }: RowProps) {
       role="group"
       aria-label={isYours ? "You" : "Ploy"}
       className={cn(
-        "flex max-w-[92%] items-center gap-3 rounded-[22px] py-2.5 pr-2.5 pl-4 [--background:transparent]",
+        "flex max-w-[92%] items-center gap-3 rounded-[22px] py-2 pr-2 pl-4 [--background:transparent]",
         isYours ? "bg-secondary text-secondary-foreground" : "bg-card text-card-foreground",
       )}
     >
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap gap-x-3">
-          {said.map(({ line }, index) => (
-            <TalkWords
-              key={line.thai}
-              line={line}
-              largest={22}
-              isAsWideAsItself={line.syllables.length < 5}
-              {...(ride && index === said.length - 1 && { ride })}
-            />
+          {said.map(({ line }) => (
+            <p key={line.thai} className="font-sound text-[1.25rem]/[1.35] font-semibold">
+              <span lang="th" className="sr-only">
+                {line.thai}
+              </span>
+              <span aria-hidden="true" className="flex flex-wrap gap-x-1.5">
+                <SpelledLine syllables={line.syllables} />
+              </span>
+            </p>
           ))}
         </div>
         <p className="text-ui-note">{said.map(({ meaning }) => meaning).join(" ")}</p>

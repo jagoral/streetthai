@@ -40,12 +40,13 @@ export function AnswerCards({
   useStageKeys(
     Object.fromEntries(cards.map(({ id }, index) => [`${index + 1}`, () => onChoose(id)])),
   );
+  const isMany = stands === "beside" && cards.length > 2;
   return (
     <ul
       data-slot="answer-cards"
       className={cn(
-        "gap-2.5",
-        stands === "below" ? "flex flex-col" : "flex flex-wrap *:min-w-fit *:flex-1",
+        isMany ? "gap-1.5" : "gap-2.5",
+        stands === "below" ? "flex flex-col" : "flex flex-wrap *:min-w-min *:flex-1",
       )}
     >
       {cards.map(({ id, line, note, name, isTapped = false, place }) => (
@@ -60,6 +61,7 @@ export function AnswerCards({
               "flex min-h-14 flex-1 items-center gap-3 rounded-3xl px-4 pt-3 pb-3 text-card-foreground touch-control transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100 forced-colors:border",
               isTapped || place !== undefined ? "bg-secondary" : "bg-card",
               stands === "beside" ? "flex-col justify-between" : "text-left",
+              isMany && "gap-2 rounded-2xl px-2",
             )}
           >
             {place !== undefined && (
@@ -71,7 +73,7 @@ export function AnswerCards({
               <TalkWords line={line} largest={largest} isAsWideAsItself />
             </span>
             {note !== undefined && (
-              <span className="block max-w-36 text-center text-ui-note text-balance text-muted-foreground">
+              <span className="block text-center text-ui-note text-balance text-muted-foreground">
                 {note}
               </span>
             )}

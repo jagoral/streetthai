@@ -52,15 +52,17 @@ export function VisitCard({
 
 export interface YouSaidProps {
   said: readonly VisitLine[];
+  /** The voice says it as soon as it stands there. */
+  isSaidFirst?: boolean;
 }
 
 /** What the Learner has just said, small under the card of the other one. */
-export function YouSaid({ said }: YouSaidProps) {
+export function YouSaid({ said, isSaidFirst }: YouSaidProps) {
   return (
     <ul aria-label="You" className="flex flex-col items-end gap-1 pb-2">
       {said.map((one) => (
         <li key={one.line.thai}>
-          <SaidBefore said={one} />
+          <SaidBefore said={one} isSaidFirst={isSaidFirst} />
         </li>
       ))}
     </ul>
@@ -69,11 +71,12 @@ export function YouSaid({ said }: YouSaidProps) {
 
 interface SaidBeforeProps {
   said: VisitLine;
+  isSaidFirst: boolean | undefined;
 }
 
-function SaidBefore({ said }: SaidBeforeProps) {
+function SaidBefore({ said, isSaidFirst }: SaidBeforeProps) {
   const { voice } = useVisitNow();
-  const { isPlaying, toggle, ride } = useVisitLine(said);
+  const { isPlaying, toggle, ride } = useVisitLine(said, { isSaidFirst });
   return (
     <div className="flex items-center gap-3">
       <TalkWords line={said.line} ride={ride} largest={22} isAsWideAsItself />

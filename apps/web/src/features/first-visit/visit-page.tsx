@@ -15,7 +15,7 @@ import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import { Place, type PlacePicture } from "../daily-talk/place.tsx";
 import { view, type PlaceView } from "../daily-talk/place-view.ts";
 import { SoundSheet } from "../daily-talk/sound-sheet.tsx";
-import { SoundPill, TalkBar, type TalkBarProps } from "../daily-talk/talk-bar.tsx";
+import { LeaveButton, SoundPill, TalkBar, type TalkBarProps } from "../daily-talk/talk-bar.tsx";
 import type { TalkClock } from "../daily-talk/talk-clock.ts";
 import { TalkScreen } from "../daily-talk/talk-screen.tsx";
 import { useTalkVoice } from "../daily-talk/talk-voice.ts";
@@ -241,6 +241,7 @@ export function VisitPage(props: VisitPageProps) {
             <PlainTop
               step={visit.step}
               isSoundOff={voice.isOff}
+              onLeave={back.leave}
               onSound={() => setIsSheetOpen(true)}
               onHeardNothing={findsSound ? undefined : () => setFindsSound(true)}
             />
@@ -329,16 +330,18 @@ const silentSteps: ReadonlySet<VisitStep> = new Set([
 interface PlainTopProps {
   step: VisitStep;
   isSoundOff: boolean;
+  onLeave: () => void;
   onSound: () => void;
   onHeardNothing: (() => void) | undefined;
 }
 
 /** Over the own soup the way to "Sound" stands on its picture, and at the top of the other screens. */
-function PlainTop({ step, isSoundOff, onSound, onHeardNothing }: PlainTopProps) {
+function PlainTop({ step, isSoundOff, onLeave, onSound, onHeardNothing }: PlainTopProps) {
   const isOnPicture = onHeardNothing !== undefined && (step === "your-word" || step === "she-asks");
   const asks = step === "her-order" || step === "his-order";
   return (
     <PlainBar className={isOnPicture ? "relative z-20 -mb-17.5 justify-end" : ""}>
+      {step === "whole-talk" && <LeaveButton onPress={onLeave} />}
       <SoundPill isSoundOff={isSoundOff} onPress={onSound} />
       {asks && onHeardNothing !== undefined && (
         <WordLink onPress={onHeardNothing}>I heard nothing</WordLink>
@@ -365,16 +368,17 @@ const onStairs = wall.pictureWith({}, "asleep");
 const views = {
   desk: view(1.35, 0.66, 0.36),
   /** While a line is learned the words need the room. */
-  strip: view(1.35, 0.66, 0.5, 190),
+  strip: view(1, 0.5, 0.62, 165),
   ploy: view(2, 0.86, 0.5),
   banana: view(1.9, 0.62, 0.9, 300),
-  stairs: { ...wall.wide },
+  stairs: view(1, 0.36, 0.5),
 } as const;
 
 /** What stands over the words. The first minute has no place, and the whole talk needs all the room. */
 function shotOf({ step, hearsAgain }: FirstVisit): VisitShot | undefined {
   const at = visitSteps.indexOf(step);
   if (at < visitSteps.indexOf("before-talk")) return undefined;
+  if (step === "whole-talk") return undefined;
   if (at > visitSteps.indexOf("whole-talk")) {
     return { picture: onStairs, view: views.stairs, ground: "stairs" };
   }
@@ -382,7 +386,7 @@ function shotOf({ step, hearsAgain }: FirstVisit): VisitShot | undefined {
   if (step === "before-talk" || step === "hello") {
     return { picture: desk, view: views.desk, ground };
   }
-  if (hearsAgain || at < visitSteps.indexOf("hello") || step === "whole-talk") {
+  if (hearsAgain || at < visitSteps.indexOf("hello")) {
     return { picture: desk, view: views.strip, ground };
   }
   const isBanana = step === "banana" || step === "say-thanks" || step === "thanks-from-memory";

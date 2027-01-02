@@ -2,13 +2,15 @@ import { politeWords, voices, type Voice } from "@streetthai/content";
 import { useEffect, useState } from "react";
 import { cn } from "../../lib/utils.ts";
 import { LetterNote } from "../daily-talk/letter-note.tsx";
+import { LinePlay } from "../daily-talk/line-play.tsx";
 import { TalkFoot } from "../daily-talk/talk-foot.tsx";
 import { GroundText, TalkGround, ThaiWord } from "../daily-talk/talk-screen.tsx";
+import type { LineVoice } from "../daily-talk/use-line-voice.ts";
 import { AnswerCards, lineName } from "./answer-cards.tsx";
 import { NewWords, politeWordOf, WhyButton } from "./new-words.tsx";
 import { LinesInTurn } from "./lines-in-turn.tsx";
 import { Chip } from "./soup-screens.tsx";
-import { wordAlone } from "./visit-lines.ts";
+import { wordAlone, type VisitLine } from "./visit-lines.ts";
 import { useVisitNow } from "./visit-now.ts";
 import { linesForPloy, linesOfTurn, type TaughtLine } from "./visit-run.ts";
 import { useVisitLine, WordsThatSound } from "./words-that-sound.tsx";
@@ -95,7 +97,7 @@ export function PoliteWordQuestion() {
         ) : (
           <>
             <GroundText size="line">{lines.helloAlone.meaning}</GroundText>
-            <WordsThatSound said={lines.helloAlone} isSaidFirst largest={46} hasMeanings />
+            <WordsThatSound said={lines.helloAlone} isSaidFirst largest={46} />
             <p className="pt-2 text-ui-xl text-balance">
               One small word makes it polite. Which one is yours?
             </p>
@@ -192,7 +194,7 @@ export function LineForPloy() {
 
 /** Ploy's question, in which the Learner finds the word for "not yet" before anybody tells them. */
 export function FindNotYet() {
-  const { visit, lines, voice, lettersTold, send } = useVisitNow();
+  const { visit, lines, lettersTold, send } = useVisitNow();
   const [, asks] = lines.ploySays;
   const said = useVisitLine(asks, { isSaidFirst: true });
   const { wrong } = visit;
@@ -207,18 +209,12 @@ export function FindNotYet() {
   return (
     <>
       <TalkGround>
-        <GroundText over="Then Ploy asks you:" size="line">
+        <GroundText over="Then Ploy asks you:" size="line" beside={<Hear said={asks} {...said} />}>
           {asks.meaning}
         </GroundText>
         <p className="text-ui-note text-balance text-muted-foreground">
           Word for word: “Eat rice, or not yet?” It is a friendly hello.
         </p>
-        {!voice.isOff && (
-          <div className="flex gap-2">
-            <Chip onPress={said.toggle}>{said.isPlaying ? "Stop" : "Play"}</Chip>
-            <Chip onPress={() => say([{ line: asks.line, speed: "slow" }])}>Slower</Chip>
-          </div>
-        )}
         <p
           role={tapped === undefined ? undefined : "status"}
           className={cn("pt-2 text-ui-xl text-balance")}
@@ -231,7 +227,7 @@ export function FindNotYet() {
       <CardsBelow>
         <div className="flex flex-col gap-2">
           <AnswerCards
-            largest={24}
+            largest={22}
             onChoose={(choice) => send({ type: "choose", choice })}
             cards={words.flatMap(({ id, meaning, isHidden, word }) =>
               word === undefined
@@ -251,6 +247,24 @@ export function FindNotYet() {
         </div>
       </CardsBelow>
     </>
+  );
+}
+
+interface HearProps extends Pick<LineVoice, "isPlaying" | "toggle" | "say"> {
+  said: VisitLine;
+}
+
+/** Play and "Slower" beside the English of a line. */
+function Hear({ said: { line }, isPlaying, toggle, say }: HearProps) {
+  return (
+    !useVisitNow().voice.isOff && (
+      <span className="flex items-center gap-2">
+        <LinePlay isPlaying={isPlaying} onPress={toggle} surface="ground" />
+        <Chip isOnGround onPress={() => say([{ line, speed: "slow" }])}>
+          Slower
+        </Chip>
+      </span>
+    )
   );
 }
 
@@ -282,17 +296,13 @@ export function FallsOrRises() {
   return (
     <>
       <TalkGround>
-        <GroundText over="Now you ask her:" size="line">
+        <GroundText over="Now you ask her:" size="line" beside={<Hear said={asks} {...said} />}>
           {asks.meaning}
         </GroundText>
         <p className="text-[2.5rem]/[1.4] compact:text-[2rem]/[1.3]">
           {not && <ThaiWord word={not} />} {about && <ThaiWord word={about} />}{" "}
           <span className="text-muted-foreground">?</span>
         </p>
-        <div className="flex gap-2">
-          <Chip onPress={said.toggle}>{said.isPlaying ? "Stop" : "Play"}</Chip>
-          <Chip onPress={() => say([{ line: asks.line, speed: "slow" }])}>Slower</Chip>
-        </div>
         <p role={wrong === null ? undefined : "status"} className="pt-2 text-ui-xl text-balance">
           {wrong === null
             ? "Listen to your polite word at the end. Does it fall, or go up?"

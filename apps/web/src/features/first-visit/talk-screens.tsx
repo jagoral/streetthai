@@ -19,7 +19,7 @@ import { VisitCard, YouSaid } from "./visit-card.tsx";
 import { soupWords, type VisitLine } from "./visit-lines.ts";
 import { useVisitNow } from "./visit-now.ts";
 import { linesOfTurn, otherSoup, type FirstVisit, type TaughtLine } from "./visit-run.ts";
-import { WordsThatSound, WordToHear } from "./words-that-sound.tsx";
+import { WordToHear } from "./words-that-sound.tsx";
 
 /** "Ploy is back." The Learner speaks first. */
 export function SayHello() {
@@ -540,7 +540,7 @@ export function HowDoesSheKnow() {
       <TalkGround
         card={<VisitCard who="woman" says={lines.womanKnows} isInEnglish isSilentAtFirst />}
       >
-        <WordsThatSound said={lines.own("delicious", own)} isSaidFirst hasPlay largest={30} />
+        <YouSaid said={[lines.own("delicious", own)]} isSaidFirst />
         <div className="pt-3">
           <GroundText size="question">How does she know? Only Ploy saw it.</GroundText>
           <p className="pt-1.5 text-ui-lead text-muted-foreground">She laughs and goes upstairs.</p>

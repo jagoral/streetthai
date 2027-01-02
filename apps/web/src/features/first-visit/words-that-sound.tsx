@@ -60,7 +60,7 @@ export function WordsThatSound({
   const { line } = said;
   return (
     <>
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2">
         {hasPlay && !voice.isOff && (
           <LinePlay
             isPlaying={whole.isPlaying}
@@ -109,7 +109,7 @@ export function WordToHear({ said, word, meaning }: WordToHearProps) {
       {!voice.isOff && (
         <LinePlay isPlaying={sounding !== undefined} onPress={play} surface="ground" />
       )}
-      <TalkWords line={wordAlone(said, word)} largest={34} isAsWideAsItself />
+      <TalkWords line={wordAlone(said, word)} largest={26} isAsWideAsItself />
       <span className="text-ui-lead">{meaning}</span>
     </div>
   );

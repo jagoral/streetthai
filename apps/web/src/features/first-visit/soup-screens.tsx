@@ -266,7 +266,7 @@ interface RowProps {
 function Row({ who, children }: RowProps) {
   return (
     <div role="group" aria-label={who} className="flex min-h-18 items-center gap-3 py-3">
-      <p className="w-8 shrink-0 text-ui-note">{who}</p>
+      <p className="min-w-8 shrink-0 text-ui-note">{who}</p>
       {children}
     </div>
   );
@@ -317,16 +317,23 @@ function WaitingDots(playing: Parameters<typeof useListening>[0]) {
 const dotsOfVoice = 8;
 
 interface ChipProps {
+  /** It stands on the page itself and not on a card. */
+  isOnGround?: boolean;
   onPress: () => void;
   children: ReactNode;
 }
 
-export function Chip({ onPress, children }: ChipProps) {
+export function Chip({ isOnGround = false, onPress, children }: ChipProps) {
   return (
     <button
       type="button"
       onClick={onPress}
-      className="flex min-h-11 flex-1 items-center justify-center gap-1.75 rounded-[22px] bg-muted px-4 py-1 text-center text-ui-note text-foreground touch-control transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100 forced-colors:border"
+      className={cn(
+        "flex min-h-11 items-center justify-center gap-1.75 rounded-[22px] px-4 py-1 text-center text-ui-note touch-control transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100 forced-colors:border",
+        isOnGround
+          ? cn(softLift, "bg-card text-card-foreground")
+          : "flex-1 bg-muted text-foreground",
+      )}
     >
       {children}
     </button>
@@ -516,14 +523,18 @@ export function YouAnswered() {
   return (
     <>
       <PlainMiddle below={null}>
-        <div className={cn(cardClassName, "py-3.5")}>
+        <div className={cn(cardClassName, "mx-3 px-3 py-3")}>
           <p className="pb-1 text-ui-note text-muted-foreground">She</p>
-          <WordsThatSound said={isItSpicy} hasPlay largest={28} least={19} hasMeanings />
+          <WordsThatSound said={isItSpicy} hasPlay largest={22} least={16} hasMeanings />
         </div>
         <div className="mt-2.5 mr-4 ml-14 rounded-[26px] bg-secondary px-4 py-3.5 text-secondary-foreground">
           <p className="text-ui-note">You</p>
-          <WordsThatSound said={lines.soup(yours, "female")} hasPlay isSaidFirst largest={36} />
-          <p className="pt-1 text-ui-lead">{yours === "spicy" ? "Yes, it is." : "No, it isn't."}</p>
+          <div className="flex flex-wrap items-center gap-x-4">
+            <div className="min-w-44 flex-1">
+              <WordsThatSound said={lines.soup(yours, "female")} hasPlay isSaidFirst largest={28} />
+            </div>
+            <p className="text-ui-lead">{yours === "spicy" ? "Yes, it is." : "No, it isn't."}</p>
+          </div>
         </div>
         <div className="px-6 pt-5 compact:pt-3">
           <Title

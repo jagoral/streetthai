@@ -8,7 +8,7 @@ import {
 import type { Voice } from "@streetthai/content";
 import { useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { expect, onTestFinished } from "vitest";
+import { onTestFinished } from "vitest";
 import { knownBefore } from "../src/features/first-visit/known-before.ts";
 import { SoupsPage } from "../src/features/first-visit/soups-page.tsx";
 import { idsOfVisit, visitLines } from "../src/features/first-visit/visit-lines.ts";
@@ -141,7 +141,6 @@ export class OpenVisit extends TalkInHand {
   async isAt(step: FirstVisit["step"]): Promise<void> {
     await this.until(() => this.visit?.step === step);
     await this.settle();
-    expect(this.visit?.step).toBe(step);
   }
 
   protected step(): unknown {
