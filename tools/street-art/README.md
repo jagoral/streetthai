@@ -10,7 +10,7 @@ bun tools/street-art/sheet.ts stall ride   # writes sheet.html: these drawings, 
 | File | What it is |
 |---|---|
 | `drawings/<group>.js` | The drawings of one group, such as `stall` or `days`. Each gives `names` and `draw({ name, format, theme, width })`, which returns one whole `<svg>`. |
-| `drawings/gecko.js` | The gecko: `draw({ place, size, mood, theme })`. |
+| `drawings/gecko.js` | The gecko: `draw({ place, size, mood, theme })`. His bones stand in [`gecko-shapes.ts`](../../apps/web/src/features/acts/gecko-shapes.ts), because the page of a talk moves them on his small wall. |
 | `drawings/bus-station.js`, `drawings/salt.js` | Two scenes that are large enough for a file of their own. `trips.js` and `stall.js` give them their names. |
 | `drawings/wall.js`, `drawings/gifts.js` | What the story puts on his small wall: the envelope, the suitcase, the oranges and the bags, and what the street brings to the door, such as fans and pots of rice. |
 | `drawings/street-things.js` | What the story puts into a street scene, such as the brown box at the corner. |

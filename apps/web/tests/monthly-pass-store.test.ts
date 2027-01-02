@@ -1,4 +1,3 @@
-import { PGlite } from "@electric-sql/pglite";
 import { createFakePaddle, createPassKeeper } from "@streetthai/api";
 import {
   drizzleEntitlementStore,
@@ -10,13 +9,12 @@ import {
 import { createWideEventLogger } from "@streetthai/logging";
 import { sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/pglite";
-import { migrate } from "drizzle-orm/pglite/migrator";
-import { fileURLToPath } from "node:url";
-import { beforeAll, beforeEach, expect, test } from "vitest";
+import { beforeEach, expect, test } from "vitest";
+import { postgres } from "./one-postgres.ts";
 
 const queries: string[] = [];
 const db = drizzle({
-  client: new PGlite(),
+  client: postgres,
   logger: { logQuery: (query) => void queries.push(query) },
 });
 const start = Date.UTC(2026, 11, 27, 11, 45);
@@ -80,12 +78,6 @@ function openShop() {
     },
   };
 }
-
-beforeAll(async () => {
-  await migrate(db, {
-    migrationsFolder: fileURLToPath(new URL("../drizzle", import.meta.url)),
-  });
-});
 
 beforeEach(async () => {
   await db.delete(entitlementsSchema.learnerEntitlements);

@@ -128,6 +128,18 @@ export async function finishClip({ audio }: TalkWorld): Promise<void> {
   await new Promise((resolve) => setTimeout(resolve));
 }
 
+/** The moment of a change of the page, before React does what it puts off until after it. */
+export function momentOf(isSo: () => boolean): Promise<void> {
+  return new Promise((resolve) => {
+    const observer = new MutationObserver(() => {
+      if (!isSo()) return;
+      observer.disconnect();
+      resolve();
+    });
+    observer.observe(document.body, { subtree: true, childList: true, attributes: true });
+  });
+}
+
 /** A real finger on the middle of a control. */
 export function fingerOn(control: Locator): TalkFinger {
   const { left, right, top, bottom } = control.element().getBoundingClientRect();

@@ -22,6 +22,10 @@ export interface TalkNow {
   readonly isVoiceHeard: boolean;
   readonly story: StoryNow;
   readonly shot: Shot;
+  /** The gecko comes in with the picture of his wall, and nobody speaks before he has made a few steps. */
+  readonly isGeckoComing: boolean;
+  /** The Learner speaks before the voice is over, or even before it began. */
+  readonly onHush: () => void;
   /** What the words of a line do in the picture that stands there now, and nothing where no word does anything. */
   readonly actingOf: (id: string, line: WordLine) => Acting | undefined;
   /** The word of a line whose Moving Picture stands beside it, where no word does anything in the place itself. */
@@ -35,8 +39,6 @@ export interface TalkNow {
   /** The moment whose card says "AI voice". */
   readonly firstCardAt: number | undefined;
   readonly send: (move: Move) => void;
-  /** Goes on because of a tap that hit no button. A second fast tap then hits nothing on the next screen. */
-  readonly goOnByTap: (move: Move) => void;
   /** A voice is over. The page moves the focus then, and counts the sounds that didn't come, where `end` tells it. */
   readonly onHeard: (end?: LineEnd) => void;
   /** Moves the focus to the first words, for a second view of the same moment. */

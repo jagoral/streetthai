@@ -87,7 +87,7 @@ export class Device {
 
   /** What Start and the choice of the polite word leave in the area that is the current one. */
   async start(): Promise<void> {
-    await this.#load("/privacy");
+    await this.load("/privacy");
     await this.page.evaluate(() => {
       const area = localStorage.getItem("streetthai.area.v1") ?? "";
       localStorage.setItem(`${area}streetthai.started.v1`, "1");
@@ -95,11 +95,23 @@ export class Device {
     });
   }
 
+  /** Opens a page, and waits until the app runs in it, so that no tap comes too early. */
+  async load(path: string, page = this.page): Promise<void> {
+    await page.goto(path);
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+  }
+
+  /** Loads the open page again, and waits until the app runs in it. */
+  async loadAgain(): Promise<void> {
+    await this.page.reload();
+    await expect(this.page.locator("html")).toHaveAttribute("data-hydrated", "true");
+  }
+
   /** Opens a page anew, as somebody does who opens the app again, and waits until it has exchanged. */
   async visit(path: string, page = this.page): Promise<void> {
     const isSignedIn = page.url() !== "about:blank" && (await page.evaluate(readEmail)) !== "";
     const answered = isSignedIn ? page.waitForResponse(isExchange) : undefined;
-    await this.#load(path, page);
+    await this.load(path, page);
     await answered;
     await this.atRest(page);
   }
@@ -228,7 +240,7 @@ export class Device {
 
   /** Signs in where the app must ask first, so nothing is sent. */
   async signInAgain(email: string): Promise<void> {
-    await this.#load("/settings");
+    await this.load("/settings");
     if (this.#isPhone) await this.page.getByRole("button", { name: /^Sign in/ }).click();
     await this.#enterCode(email);
   }
@@ -331,11 +343,6 @@ export class Device {
   /** Another tab of the same browser. */
   secondTab(): Promise<Page> {
     return this.#context.newPage();
-  }
-
-  async #load(path: string, page = this.page): Promise<void> {
-    await page.goto(path);
-    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
   }
 }
 

@@ -52,19 +52,8 @@ export function TurnBody({ turn, after }: TurnBodyProps) {
 }
 
 function LineTurn({ turn, after }: TurnBodyProps) {
-  const {
-    talk,
-    voice,
-    story,
-    speaking,
-    onCanTalk,
-    send,
-    onHeard,
-    actingOf,
-    picturedIn,
-    moved,
-    goOnByTap,
-  } = useTalkNow();
+  const { talk, voice, story, speaking, onCanTalk, send, onHeard, actingOf, picturedIn, moved } =
+    useTalkNow();
   const clip = clipOf(turn, talk.voice);
   const { line, meaning } = lineOf(talk, clip, turn.means);
   const [phase, setPhase] = useState<"ready" | "speaking">("ready");
@@ -106,7 +95,7 @@ function LineTurn({ turn, after }: TurnBodyProps) {
   useAfter(voice.clock, canGoOn ? pause + wait : undefined, () => next && send(next));
   const [isSeen, setIsSeen] = useState(false);
   useAfter(voice.clock, isOver ? timeToSee : undefined, () => setIsSeen(true));
-  useTapAnywhere(canGoOn && hasPicture && (hasSounded || isSeen), () => next && goOnByTap(next));
+  useTapAnywhere(canGoOn && hasPicture && (hasSounded || isSeen), () => next && send(next));
 
   const sendWhatWaits = useEffectEvent(() => {
     if (waiting !== undefined) send(waiting);
