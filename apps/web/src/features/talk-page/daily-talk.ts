@@ -1,3 +1,4 @@
+import { createClipsAhead, type ClipsAhead } from "../../audio/clips-ahead.ts";
 import type { KeptClips } from "../../audio/kept-clips.ts";
 import {
   createTalkMemory,
@@ -5,12 +6,15 @@ import {
   type TalkMemory,
   type TalkMemoryOptions,
 } from "../daily-talk/talk-memory.ts";
+import { createLearnNext } from "../lines/learn-next.ts";
 import { createTalkStore, type TalkStore } from "./talk-store.ts";
 
 /** Everything that the Daily Talk keeps and asks of the phone. The composition root makes one. */
 export interface DailyTalk extends TalkMemory {
   readonly store: TalkStore;
-  readonly clips: Pick<KeptClips, "addresses" | "need">;
+  /** The lines behind "Learn it next", the next one first, as they are now. Another tab can have changed them. */
+  readonly learnNow: () => readonly string[];
+  readonly clips: ClipsAhead;
   readonly signal: Signal;
 }
 
@@ -22,9 +26,13 @@ export interface Signal {
 }
 
 export interface DailyTalkOptions extends TalkMemoryOptions {
-  readonly clips: Pick<KeptClips, "addresses" | "need">;
+  readonly clips: ClipsAhead;
   readonly signal?: Signal;
   readonly hearOtherTabs?: (hear: (key: string | null) => void) => void;
+}
+
+export interface AppTalkOptions extends Omit<DailyTalkOptions, "clips"> {
+  readonly clips: Pick<KeptClips, "open" | "needed">;
 }
 
 export function createDailyTalk(
@@ -32,15 +40,20 @@ export function createDailyTalk(
   memory: TalkMemory = createTalkMemory({ openStorage, ...options }),
 ): DailyTalk {
   const store = createTalkStore({ openStorage, ...(hearOtherTabs && { hearOtherTabs }) });
-  return { ...memory, store, clips, signal };
+  const learnNext = createLearnNext(openStorage);
+  const learnNow = () => {
+    learnNext.refresh();
+    return learnNext.read().ids;
+  };
+  return { ...memory, store, learnNow, clips, signal };
 }
 
 /** The Daily Talk of the app, which writes into what the other pages read. */
-export function dailyTalkOfApp(options: DailyTalkOptions): DailyTalk {
-  return createDailyTalk(options, talkMemoryOfApp(options));
+export function dailyTalkOfApp({ clips, ...options }: AppTalkOptions): DailyTalk {
+  return createDailyTalk({ ...options, clips: createClipsAhead(clips) }, talkMemoryOfApp(options));
 }
 
-export const browserSignal: Signal = {
+const browserSignal: Signal = {
   isThere: () => navigator.onLine,
   subscribe(listener) {
     const listening = new AbortController();

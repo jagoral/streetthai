@@ -50,7 +50,7 @@ export function shotOf(
   return { at, place, who, picture, ground, pointsTo, view, direction, isNight };
 }
 
-export function directionOf({ told }: Pick<Moment, "told">): Direction {
+function directionOf({ told }: Pick<Moment, "told">): Direction {
   for (const one of told) {
     const direction = one.is === "sentence" ? directions[one.text] : undefined;
     if (direction !== undefined) return direction;
@@ -87,5 +87,4 @@ const lowered = new WeakMap<PlaceView, PlaceView>();
 
 const doneView: PlaceView = { zoom: 1.12, x: 0.42, y: 0.44, height: 254 };
 
-/** With the envelope, the suitcase or the bags below the gecko. */
 const wholeWall: PlaceView = { zoom: 1, x: 0.5, y: 0.5, height: 312 };

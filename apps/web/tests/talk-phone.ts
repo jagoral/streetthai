@@ -88,9 +88,17 @@ export class TalkPhone {
     });
   }
 
-  learner({ lineMemory, talksDone, diary }: DailyTalk): LearnerNow {
+  learner({ lineMemory, talksDone, diary, learnNow }: DailyTalk): LearnerNow {
     const { voice } = this;
-    return { lineMemory, talksDone, today: diary.today, voice, saved: [], country: undefined };
+    return {
+      lineMemory,
+      talksDone,
+      learnNow,
+      voice,
+      today: diary.today,
+      saved: [],
+      country: undefined,
+    };
   }
 
   textsOf(talk: DailyTalk, learner = this.learner(talk)): Promise<TalkTexts> {

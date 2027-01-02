@@ -1,5 +1,7 @@
 import type { PersonId, Place } from "@streetthai/talk";
 import type { PlaceView } from "../daily-talk/place.tsx";
+import type { TalkScreenProps } from "../daily-talk/talk-screen.tsx";
+import { view } from "./place-view.ts";
 
 /** What a page does for one sentence of the story. Without it a page follows the general rules of the camera. */
 export interface Direction {
@@ -11,7 +13,7 @@ export interface Direction {
   /** The picture carries the story here, so a screen reader says it. */
   readonly tells?: string;
   /** What moves: the picture jumps twice, the whole page goes to black, or the picture comes up out of the black. */
-  readonly moves?: "thump" | "goes-dark" | "comes-up";
+  readonly moves?: NonNullable<TalkScreenProps["moves"]>;
   /** Who somebody is before the Learner knows it. */
   readonly speaker?: string;
   /** Another rule than a card: a few pieces of a voice in the dark, or what the card in the envelope says. */
@@ -187,10 +189,6 @@ export const rowsOfLines: Readonly<Record<string, readonly (readonly number[])[]
     [3, 4],
   ],
 };
-
-function view(zoom: number, x: number, y: number, height = 340): PlaceView {
-  return { zoom, x, y, height };
-}
 
 function pan(): PlaceView {
   return view(1.7, 0.34, 0.55);

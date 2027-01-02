@@ -1,3 +1,4 @@
+import { view } from "./place-view.ts";
 import type { PersonId, Place, PlaceThing, Speaker, TalkToday } from "@streetthai/talk";
 import { street } from "@streetthai/talk/street";
 import type {
@@ -60,8 +61,8 @@ export function pictureOf(
   mood?: GeckoMood,
 ): PlacePicture {
   const { things = [] } = look;
-  const hasEnvelope = evening >= 15 && evening <= 17;
-  return pictureWith({ ...look, things: hasEnvelope ? ["envelope", ...things] : things }, mood);
+  const isMissing = evening >= 15 && evening <= 17 && !things.includes("envelope");
+  return pictureWith({ ...look, things: isMissing ? ["envelope", ...things] : things }, mood);
 }
 
 export interface BigTalkNamed extends Pick<TalkHeld, "name"> {
@@ -108,12 +109,6 @@ const profiles: Readonly<Record<PersonId, SpeakerShown["picture"]>> = {
   somebody: undefined,
 };
 
-function view(zoom: number, x: number, y: number, height = usualHeight): PlaceView {
-  return { zoom, x, y, height };
-}
-
-const usualHeight = 340;
-
 interface AnyStreet {
   readonly street: StreetSceneName;
   readonly things: readonly PlaceThing[];
@@ -147,7 +142,6 @@ export const wall: Scene = {
   wide: view(1.12, 0.6, 0.5),
 };
 
-/** Where to look when the story has put something at the door. */
 const viewsOfThings: Readonly<Partial<Record<PlaceThing, Pick<Scene, "close" | "wide">>>> = {
   bag: { close: view(2.6, 0.8, 0.74), wide: view(1.9, 0.8, 0.79) },
   envelope: { close: view(1.33, 0.5, 0.62), wide: view(1.12, 0.6, 0.5) },

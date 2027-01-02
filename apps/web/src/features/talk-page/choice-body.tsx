@@ -1,3 +1,4 @@
+import { startingLarge } from "../daily-talk/talk-text.ts";
 import type { ChoiceOption, MomentOf } from "@streetthai/talk";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import { LinePlay } from "../daily-talk/line-play.tsx";
@@ -5,7 +6,7 @@ import { QuietButton } from "../daily-talk/quiet-button.tsx";
 import { TalkFoot } from "../daily-talk/talk-foot.tsx";
 import { GroundText, TalkGround } from "../daily-talk/talk-screen.tsx";
 import { hasCard, HeardCard } from "./heard-card.tsx";
-import { lineOf, useStage } from "./stage.ts";
+import { lineOf, useTalkNow } from "./talk-now.ts";
 import type { Talk } from "./use-talk.ts";
 import { sentencesOf } from "./turn-words.ts";
 import { useClipOnTap } from "./use-clip-on-tap.ts";
@@ -16,7 +17,7 @@ export interface ChoiceBodyProps {
 
 /** "What do you do?" Two things to do stand under the hand, and more of them in a list. */
 export function ChoiceBody({ moment }: ChoiceBodyProps) {
-  const { talk, send } = useStage();
+  const { talk, send } = useTalkNow();
   const { told, options, asks, at } = moment;
   const over = sentencesOf(told).join(" ");
   const [first, second, ...more] = options;
@@ -51,7 +52,7 @@ export interface AnswerListProps {
 
 /** Answers that are equally good, one under the other. 1 to 9 choose them on a keyboard. */
 export function AnswerList({ options, onChoose }: AnswerListProps) {
-  const { talk } = useStage();
+  const { talk } = useTalkNow();
   useStageKeys(
     Object.fromEntries(
       options.slice(0, 9).map((option, place) => [`${place + 1}`, () => onChoose(option)]),
@@ -76,7 +77,7 @@ interface HearAnswerProps {
 }
 
 function HearAnswer({ clip }: HearAnswerProps) {
-  const { talk, voice } = useStage();
+  const { talk, voice } = useTalkNow();
   const { line } = lineOf(talk, clip);
   const { isPlaying, toggle } = useClipOnTap(voice, line);
   return voice.isOff ? null : <LinePlay isPlaying={isPlaying} onPress={toggle} surface="ground" />;
@@ -86,5 +87,5 @@ function HearAnswer({ clip }: HearAnswerProps) {
 export function wordsOfOption({ words, line, id }: ChoiceOption, talk: Talk): string {
   const meaning = line === undefined ? undefined : talk.lines.find(line, talk.voice)?.meaning;
   const label = words ?? meaning ?? id;
-  return `${label.slice(0, 1).toUpperCase()}${label.slice(1)}`;
+  return startingLarge(label);
 }

@@ -3,8 +3,8 @@ import { QuietButton } from "../daily-talk/quiet-button.tsx";
 import { TalkFoot } from "../daily-talk/talk-foot.tsx";
 import { GroundText, TalkGround } from "../daily-talk/talk-screen.tsx";
 import { SoundMissing } from "./done-body.tsx";
-import { inSentence } from "./turn-words.ts";
-import type { Talk } from "./use-talk.ts";
+import { inSentence } from "../daily-talk/talk-text.ts";
+import type { HowToBegin, Talk } from "./use-talk.ts";
 
 export interface TodayBodyProps {
   talk: Talk;
@@ -19,7 +19,7 @@ export function TodayBody({ talk, isSoundMissing, onOpen }: TodayBodyProps) {
   const isOneMoreLeft = today.state === "done" && moment !== undefined && moment.kind !== "done";
   const first: Minutes = today.away === "three-weeks" ? 1 : minutes;
 
-  function start(length: Minutes, how: "evening" | "anew" | "one more" = "evening") {
+  function start(length: Minutes, how: HowToBegin = "evening") {
     const goesOn = how !== "anew" && (today.left !== undefined || isOneMoreLeft);
     begin(length, how, () => onOpen(!goesOn));
   }

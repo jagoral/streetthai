@@ -15,7 +15,7 @@ export function PhrasesOnDesktop({ first }: PhrasesOnDesktopProps) {
   const last = stage.lastOpen.get("places");
   const isElsewhere = phrasePlaces.some(({ id }) => id === last) && last !== first.id;
   if (useHydrated() && isElsewhere && last !== undefined) {
-    return <Navigate to={where.place} params={{ id: last }} replace />;
+    return <Navigate to={where.place} params={{ id: last }} state={true} replace />;
   }
   return <PlaceOnDesktop loaded={first} />;
 }

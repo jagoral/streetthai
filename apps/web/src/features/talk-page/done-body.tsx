@@ -5,7 +5,7 @@ import { answerEdge, heardType } from "../daily-talk/talk-classes.ts";
 import { LinePlay } from "../daily-talk/line-play.tsx";
 import { QuietButton } from "../daily-talk/quiet-button.tsx";
 import { GroundText, TalkGround } from "../daily-talk/talk-screen.tsx";
-import { lineOf, useStage } from "./stage.ts";
+import { lineOf, useTalkNow } from "./talk-now.ts";
 import { useClipOnTap } from "./use-clip-on-tap.ts";
 
 export interface DoneBodyProps {
@@ -26,7 +26,7 @@ export function DoneBody({
   onLeave,
 }: DoneBodyProps) {
   const { gecko, done, question, held } = moment;
-  const { errand } = useStage().talk.today;
+  const { errand } = useTalkNow().talk.today;
   const said = ["Done for now.", ...(done === undefined ? [] : [done])].join(" ");
   return (
     <>
@@ -65,9 +65,8 @@ export function DoneBody({
   );
 }
 
-/** A line that the Learner has said already, for their real life tomorrow. */
 function Errand({ line: id, words }: ErrandCard) {
-  const { talk, voice } = useStage();
+  const { talk, voice } = useTalkNow();
   const { line, meaning } = lineOf(talk, { line: id, voice: talk.voice });
   const { isPlaying, toggle } = useClipOnTap(voice, line);
   return (

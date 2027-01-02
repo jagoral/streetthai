@@ -181,7 +181,6 @@ export function nameOf(button: HTMLElement): string {
   return (button.ariaLabel ?? button.innerText).replaceAll(/\s+/g, " ").trim();
 }
 
-/** Every effect and every promise that is already due runs before it. */
 function turnOfTheBrowser(): Promise<void> {
   return new Promise((resolve) => {
     const { port1, port2 } = new MessageChannel();

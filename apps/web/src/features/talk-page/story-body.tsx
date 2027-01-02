@@ -3,7 +3,7 @@ import { TalkFoot } from "../daily-talk/talk-foot.tsx";
 import { GroundText, TalkGround } from "../daily-talk/talk-screen.tsx";
 import { hasCard, HeardCard } from "./heard-card.tsx";
 import { EnvelopeWords, OnePiece, PiecesInTheDark } from "./night.tsx";
-import { useStage } from "./stage.ts";
+import { useTalkNow } from "./talk-now.ts";
 import { storyWords } from "./turn-words.ts";
 
 export interface StoryBodyProps {
@@ -13,7 +13,7 @@ export interface StoryBodyProps {
 
 /** What happens in the street, and the next thing that the Learner does in it. */
 export function StoryBody({ moment, onHearWhole }: StoryBodyProps) {
-  const { send, shot } = useStage();
+  const { send, shot } = useTalkNow();
   const { held, goOn, go = "Go on", told, at } = moment;
   const { shows } = shot.direction;
   const isNight = shows === "pieces" || shows === "one-piece";
@@ -48,7 +48,7 @@ interface StoryTextProps {
   told: MomentOf<"story">["told"];
 }
 
-export function StoryText({ told }: StoryTextProps) {
+function StoryText({ told }: StoryTextProps) {
   const { over, large, after, notes } = storyWords(told);
   const voice = told.find((one) => one.is !== "sentence");
   return (

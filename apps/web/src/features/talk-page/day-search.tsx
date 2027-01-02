@@ -7,7 +7,7 @@ import { DishPicture } from "../food/dish-picture.tsx";
 import { findDishes } from "../words/dish-search.ts";
 import { WordField } from "../words/word-field.tsx";
 import { wordsOfOption } from "./choice-body.tsx";
-import { lineOf, useStage } from "./stage.ts";
+import { lineOf, useTalkNow } from "./talk-now.ts";
 import { useClipOnTap } from "./use-clip-on-tap.ts";
 
 export interface DaySearchProps {
@@ -20,7 +20,7 @@ export interface DaySearchProps {
 
 /** Every answer that has a recording, found in English or by its name. The Learner's own word always stands last. */
 export function DaySearch({ pictures, isDishes, onChoose, onOwnWord, onDontSay }: DaySearchProps) {
-  const { talk } = useStage();
+  const { talk } = useTalkNow();
   const [text, setText] = useState("");
   const place = useRef<HTMLDivElement>(null);
   const own = text.trim().slice(0, mostLettersOfOwnWord);
@@ -110,7 +110,7 @@ interface HearRowProps {
 }
 
 function HearRow({ line: id }: HearRowProps) {
-  const { talk, voice } = useStage();
+  const { talk, voice } = useTalkNow();
   const { line } = lineOf(talk, { line: id, voice: talk.voice });
   const { isPlaying, toggle } = useClipOnTap(voice, line);
   return voice.isOff ? null : <LinePlay isPlaying={isPlaying} onPress={toggle} surface="card" />;

@@ -3,8 +3,8 @@ import { SpeakerCard } from "../daily-talk/speaker-card.tsx";
 import { lineType } from "../daily-talk/talk-classes.ts";
 import type { LineEnd } from "../daily-talk/use-line-voice.ts";
 import { shownSpeaker } from "./scenes.ts";
-import { lineOf, useStage } from "./stage.ts";
-import { startingLarge } from "./talk-world.ts";
+import { lineOf, useTalkNow } from "./talk-now.ts";
+import { startingLarge } from "../daily-talk/talk-text.ts";
 import { quotedBefore, voicesOf } from "./turn-words.ts";
 
 export interface HeardCardProps {
@@ -31,7 +31,7 @@ export function HeardCard({
   isSilentAtFirst = false,
   onHeard,
 }: HeardCardProps) {
-  const { talk, voice, story, shot, firstCardAt, onHeard: tellPage } = useStage();
+  const { talk, voice, story, shot, firstCardAt, onHeard: tellPage } = useTalkNow();
   const voices = voicesOf(told);
   const last = voices.at(-1);
   const ownWord = told.find((one) => one.is === "own-word");
@@ -66,7 +66,7 @@ interface SilentCardProps {
 }
 
 function SilentCard({ said: { who, words } }: SilentCardProps) {
-  const { story } = useStage();
+  const { story } = useTalkNow();
   const { name, role } = shownSpeaker(who, story);
   return (
     <section

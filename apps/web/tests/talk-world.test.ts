@@ -72,9 +72,18 @@ test("whatever the cook brings instead has a name", async () => {
   expect(near.map(({ word }) => word).toSorted()).toEqual(["pork", "seafood", "shrimp"]);
 });
 
+test("a line of “Learn it next” has its words and its recording before the talk", async () => {
+  const wanted = ["wifi-password"];
+  const { world, texts } = await worldWith({ learnNow: () => wanted });
+  const clip = texts.lines.find("wifi-password", "female")?.spoken.clip?.url;
+  expect(clip).toBeDefined();
+  expect(addressesAhead(record, world, texts, wanted)).toContain(clip);
+  expect(addressesAhead(record, world, texts, [])).not.toContain(clip);
+});
+
 test("the recordings of the next talk have their addresses, and no line is missing in the texts", async () => {
   const { world, texts, learner } = await worldWith();
-  const urls = addressesAhead(record, world, texts);
+  const urls = addressesAhead(record, world, texts, []);
   expect(urls.length).toBeGreaterThan(20);
   expect(new Set(urls).size).toBe(urls.length);
   expect(hasLinesFor(texts, record, learner)).toBe(true);

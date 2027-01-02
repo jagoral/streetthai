@@ -8,9 +8,10 @@ import { useHere } from "../../lib/came-from.tsx";
 import { openerIn, useOpener } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
-import { listSearch, type PhraseListName } from "../saved/list-search.ts";
+import type { PhraseSearch } from "../one-phrase/phrase-search.ts";
 import { PhraseWarning } from "../phrases/phrase-warning.tsx";
 import { nameInList } from "../phrases/phrase-warnings.ts";
+import { where } from "../three-places/where.ts";
 import { useSaidSyllable } from "../words/use-said-syllable.ts";
 import type { RowLine } from "./row-line.ts";
 import { useShow } from "./show-line.tsx";
@@ -23,8 +24,8 @@ export interface LineRowProps {
   from: string;
   /** Whether the line has a page of its own that the Learner may open. */
   hasPage: boolean;
-  /** The list in which a swipe on that page stays, when it is not the Topic of the line. */
-  list?: PhraseListName | undefined;
+  /** The list in which a swipe on that page stays, when it is not that of the own place of the line. */
+  search?: PhraseSearch | undefined;
   /** Whether its clip loads before somebody plays it. */
   preload?: boolean;
   /** Plays the line as a part of a longer playback, such as all lines of a page. */
@@ -40,7 +41,7 @@ export function LineRow({
   line: { id, meaning, heard },
   from,
   hasPage,
-  list,
+  search = inOwnPlace,
   preload = true,
   heardInTurn,
   motion,
@@ -94,9 +95,9 @@ export function LineRow({
           <div className="min-w-0 flex-[1_1_8em] text-ui-md lg:text-ui-lead">
             {hasPage ? (
               <Link
-                to="/phrases/$id"
+                to={where.phrase}
                 params={{ id }}
-                search={listSearch(list)}
+                search={search}
                 state={here}
                 {...opener}
                 aria-label={`${nameInList({ id, meaning }, false)} Open`}
@@ -251,7 +252,7 @@ function WithArrow({ children }: WithArrowProps) {
   return (
     <>
       {children.slice(0, lastWord)}
-      <span className="whitespace-nowrap">
+      <span className="inline-block max-w-full">
         {children.slice(lastWord)}
         <Chevron
           direction="forward"
@@ -262,15 +263,35 @@ function WithArrow({ children }: WithArrowProps) {
   );
 }
 
-interface PlayKeyProps {
+export interface PlayKeyProps {
   playback: Pick<ClipPlayback, "status">;
   meaning: string;
   hasNoClip: boolean;
   describedBy: string;
-  onPlay: () => void;
+  playKey?: string | undefined;
+  isOnCard?: boolean;
+  /**
+   * Whether the whole row around it hears the press. The row is then `relative`, and the key keeps its size, because one
+   * that shrinks would hold the press in its own circle.
+   */
+  isWholeRow?: boolean;
+  /** Whether its line is the large one of the page. */
+  isLarge?: boolean;
+  /** Hears a press, and when it was. */
+  onPlay: (at: number) => void;
 }
 
-function PlayKey({ playback: { status }, meaning, hasNoClip, describedBy, onPlay }: PlayKeyProps) {
+export function PlayKey({
+  playback: { status },
+  meaning,
+  hasNoClip,
+  describedBy,
+  playKey,
+  isOnCard = false,
+  isWholeRow = false,
+  isLarge = false,
+  onPlay,
+}: PlayKeyProps) {
   const isPlaying = status === "playing";
   return (
     <button
@@ -278,10 +299,18 @@ function PlayKey({ playback: { status }, meaning, hasNoClip, describedBy, onPlay
       data-practice=""
       aria-label={`Play: ${meaning}`}
       aria-pressed={isPlaying}
+      aria-current={isLarge ? "true" : undefined}
       aria-describedby={describedBy}
+      aria-keyshortcuts={playKey}
       disabled={hasNoClip}
-      onClick={onPlay}
-      className="flex size-11 shrink-0 items-center justify-center rounded-full bg-card text-card-foreground touch-control transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 active:bg-tab-pill disabled:opacity-40 motion-reduce:active:scale-100 forced-colors:border"
+      onClick={({ timeStamp }) => onPlay(timeStamp)}
+      className={cn(
+        isOnCard ? "bg-muted hover:bg-secondary" : "bg-card hover:bg-muted",
+        isWholeRow
+          ? "after:absolute after:inset-0"
+          : "active:scale-96 motion-reduce:active:scale-100",
+        "flex size-11 shrink-0 items-center justify-center rounded-full text-card-foreground touch-control transition-[scale,background-color] duration-120 ease-settle active:bg-tab-pill disabled:opacity-40 forced-colors:border",
+      )}
     >
       <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="currentColor">
         {isPlaying ? (
@@ -300,3 +329,4 @@ function PlayKey({ playback: { status }, meaning, hasNoClip, describedBy, onPlay
 }
 
 const silence = { syllables: [] };
+const inOwnPlace: PhraseSearch = {};

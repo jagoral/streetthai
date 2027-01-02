@@ -40,8 +40,6 @@ export interface DbConnection {
    * for a write, also ends the wait of an earlier one.
    */
   open(options?: OpenOptions): Promise<OpenStreetThaiDb>;
-  /** The database once it is open. */
-  current(): OpenStreetThaiDb | undefined;
   /** The Learner's polite word, which is there before the database is, and without it. */
   readonly learner: LearnerVoiceStore;
 }
@@ -61,25 +59,22 @@ export class DbCodeMissingError extends Error {
 export function createDbConnection<TInternals, TInstanceCreationOptions>(
   options: DbConnectionOptions<TInternals, TInstanceCreationOptions>,
 ): DbConnection {
-  let opening: Promise<OpenStreetThaiDb> | undefined;
-  let opened: OpenStreetThaiDb | undefined;
+  let opening: ReadablePromise<OpenStreetThaiDb> | undefined;
   const { promise: isNeeded, resolve: need } = Promise.withResolvers<void>();
 
   async function openAndKeep(): Promise<OpenStreetThaiDb> {
     await Promise.race([isNeeded, options.whenToLoad?.()]);
-    opened = await openStreetThaiDb(options);
-    return opened;
+    return openStreetThaiDb(options);
   }
 
   function open({ canWait = false }: OpenOptions = {}): Promise<OpenStreetThaiDb> {
     if (!canWait) need();
-    opening ??= openAndKeep();
+    opening ??= readable(openAndKeep());
     return opening;
   }
 
   return {
     open,
-    current: () => opened,
     learner: createLearnerVoiceStore({
       open,
       openStorage: options.openStorage ?? noStorage,
@@ -91,10 +86,26 @@ export function createDbConnection<TInternals, TInstanceCreationOptions>(
 /**
  * Client hook that suspends until the connection's database is open; a failure to open reaches
  * the nearest error boundary. It does not suspend for a database that is already open, because React
- * keeps a fallback on screen for 300 ms.
+ * keeps a fallback on screen for 300 ms. It calls `use` then too, because React wants to see the promise
+ * again that a component waited for.
  */
 export function useStreetThaiDb(connection: DbConnection): OpenStreetThaiDb {
-  return connection.current() ?? use(connection.open());
+  return use(connection.open());
+}
+
+/** A promise that says itself when its value is there. React reads the two fields, and then does not wait. */
+interface ReadablePromise<T> extends Promise<T> {
+  status?: "fulfilled";
+  value?: T;
+}
+
+function readable<T>(promise: Promise<T>): ReadablePromise<T> {
+  const marked: ReadablePromise<T> = promise.then((value) => {
+    marked.status = "fulfilled";
+    marked.value = value;
+    return value;
+  });
+  return marked;
 }
 
 const nothingKept: SettingStorage = { getItem: () => null, setItem: () => {} };

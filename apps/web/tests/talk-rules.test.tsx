@@ -1,3 +1,4 @@
+import type { Minutes } from "@streetthai/talk";
 import { beforeEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { linesOfFirstWeeks, nameOf, OpenTalk } from "./talk-page-harness.tsx";
@@ -15,16 +16,13 @@ import {
 useTalkPage();
 beforeEach(() => page.viewport(390, 844));
 
-type Length = 1 | 3 | 6;
-
-async function opened(evening: number, minutes: Length = 3, more = {}): Promise<OpenTalk> {
+async function opened(evening: number, minutes: Minutes = 3, more = {}): Promise<OpenTalk> {
   const talk = new OpenTalk({ evening, ...more });
   await talk.start(minutes);
   await talk.settle();
   return talk;
 }
 
-/** Taps the first of these that stands there, and otherwise goes on. */
 const taps =
   (...wanted: readonly string[]): Hand =>
   (names) =>
@@ -215,7 +213,6 @@ function lineIn(moment: ScreenSeen["moment"]): string | undefined {
   return "clip" in moment ? moment.clip?.line : undefined;
 }
 
-/** Whether the ground of the page is darker than its words. */
 function isPageDark({ container }: OpenTalk): boolean {
   const main = container.querySelector("main");
   if (main === null) return false;

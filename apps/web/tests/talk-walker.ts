@@ -41,12 +41,10 @@ export async function walkTo(
   return seen;
 }
 
-/** How many clips and single words have sounded. */
 function soundsOf({ audio }: OpenTalk): number {
   return audio.started.length + audio.parts.length;
 }
 
-/** A word that the Learner wrote, which nobody recorded. */
 function isOwnWord(moment: Moment | undefined): boolean {
   return moment?.kind === "say-after" && moment.ownWord !== undefined;
 }
@@ -106,7 +104,6 @@ export function wordsOfScreen({ container }: OpenTalk): string {
     .trim();
 }
 
-/** Ways that lead out of the talk, or only say something once more. */
 const notOn: ReadonlySet<string> = new Set([
   "Leave the talk",
   "Sound",

@@ -75,7 +75,6 @@ export class SavedDevice {
     const store = createSavedStore({
       connection: {
         open: () => (opening ??= openDb()),
-        current: () => undefined,
         learner: {
           read: () => unknownLearner,
           subscribe: () => () => {},

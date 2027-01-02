@@ -1,10 +1,10 @@
-import type { LineMoment } from "@streetthai/talk";
+import type { LineMoment, Speaker } from "@streetthai/talk";
 import { SaidPage } from "../daily-talk/said-page.tsx";
 import { TalkFoot } from "../daily-talk/talk-foot.tsx";
 import { GroundText, TalkGround } from "../daily-talk/talk-screen.tsx";
 import { WordPair } from "../daily-talk/word-pair.tsx";
 import { rowsOfLines } from "./stage-directions.ts";
-import { lineOf, useStage } from "./stage.ts";
+import { lineOf, useTalkNow } from "./talk-now.ts";
 import { labelsOfPair, storyWords } from "./turn-words.ts";
 
 export interface LineBodyProps {
@@ -13,7 +13,7 @@ export interface LineBodyProps {
 
 /** The line of the Learner on a page of its own: with its tones, or beside the one that somebody mixed up with it. */
 export function LineBody({ moment }: LineBodyProps) {
-  const { talk, voice, send, onHeard } = useStage();
+  const { talk, voice, send, onHeard } = useTalkNow();
   if (moment.pair !== undefined) return <PairBody moment={moment} pair={moment.pair} />;
   return (
     <SaidPage
@@ -33,7 +33,7 @@ interface PairBodyProps extends LineBodyProps {
 }
 
 function PairBody({ moment, pair }: PairBodyProps) {
-  const { talk, voice, send, onHeard } = useStage();
+  const { talk, voice, send, onHeard } = useTalkNow();
   const isPlate = moment.clip.line.startsWith("order-") || moment.clip.line.startsWith("word-");
   const labels = labelsOfPair(pair.who, isPlate);
   const { over, large, after } = storyWords(moment.told);
@@ -68,6 +68,6 @@ function PairBody({ moment, pair }: PairBodyProps) {
   );
 }
 
-function tellAfterAllWords(pronoun: "her" | "him"): string {
+function tellAfterAllWords(pronoun: Speaker["pronoun"]): string {
   return `Tell ${pronoun} after all`;
 }

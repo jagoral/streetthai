@@ -7,8 +7,8 @@ import { GroundText } from "../daily-talk/talk-screen.tsx";
 import { TalkWords } from "../daily-talk/talk-words.tsx";
 import { lineType } from "../daily-talk/talk-classes.ts";
 import { useSpokenParts } from "../daily-talk/use-spoken-parts.ts";
-import { lineOf, useStage } from "./stage.ts";
-import { startingLarge } from "./talk-world.ts";
+import { lineOf, useTalkNow } from "./talk-now.ts";
+import { startingLarge } from "../daily-talk/talk-text.ts";
 import { sentencesOf, voicesOf } from "./turn-words.ts";
 import { useAfter } from "./use-after.ts";
 
@@ -18,7 +18,7 @@ export interface NightProps {
 
 /** Somebody talks in the dark. Each piece is heard first, and its words come a second later. */
 export function PiecesInTheDark({ told }: NightProps) {
-  const { voice } = useStage();
+  const { voice } = useTalkNow();
   const pieces = told.flatMap((one, place) => {
     if (one.is !== "voice") return [];
     const next = told[place + 1];
@@ -65,7 +65,7 @@ function PieceInTheDark({ said, follows, isNext, isKnown, onKnown }: PieceProps)
 }
 
 function HeardPiece({ said, follows, isKnown, onKnown }: Omit<PieceProps, "isNext">) {
-  const { voice } = useStage();
+  const { voice } = useTalkNow();
   const [isOver, setIsOver] = useState(false);
   const { line, meaning, isPlaying, toggle } = useVoiceAtNight(said, () => setIsOver(true));
   useAfter(voice.clock, isOver && !isKnown ? wordsAfterVoice : undefined, onKnown);
@@ -96,7 +96,7 @@ interface VoiceAtNight {
 }
 
 function useVoiceAtNight(said: ToldVoice, onOver: () => void): VoiceAtNight {
-  const { talk, voice, onHeard } = useStage();
+  const { talk, voice, onHeard } = useTalkNow();
   const { line, meaning } = useMemo(() => lineOf(talk, said.clip, said.means), [said, talk]);
   const words = useMemo(() => lineWords(line).filter((word) => !word.isParticle), [line]);
   const last = words.at(-1);
@@ -157,7 +157,7 @@ interface PieceWithTonesProps {
 }
 
 function PieceWithTones({ said }: PieceWithTonesProps) {
-  const { voice } = useStage();
+  const { voice } = useTalkNow();
   const { line, meaning, isPlaying, toggle } = useVoiceAtNight(said, ignore);
   return (
     <div className="pb-4">

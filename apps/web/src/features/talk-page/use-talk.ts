@@ -75,7 +75,7 @@ export type HowToBegin = "evening" | "anew" | "one more";
 /** `undefined` until the words of the talks are there, which comes from the phone and takes a moment. */
 export function useTalk(source: TalkSource): Talk | undefined {
   const { dailyTalk, content, audio, voice, saved, country, random } = source;
-  const { store, lineMemory, talksDone, diary, switches, clips } = dailyTalk;
+  const { store, lineMemory, talksDone, diary, switches, clips, learnNow } = dailyTalk;
   const record = useSyncExternalStore(store.subscribe, store.read, store.read);
   const isSilent = useDeviceSwitch(switches.neverSpeak);
   const onPhone = useOnPhone(dailyTalk);
@@ -83,8 +83,8 @@ export function useTalk(source: TalkSource): Talk | undefined {
   const [texts, setTexts] = useState<TalkTexts>();
   const [error, setError] = useState<unknown>();
   const learner = useMemo<LearnerNow>(
-    () => ({ lineMemory, talksDone, today: diary.today, voice, saved, country }),
-    [country, diary, lineMemory, saved, talksDone, voice],
+    () => ({ lineMemory, talksDone, today: diary.today, voice, saved, learnNow, country }),
+    [country, diary, learnNow, lineMemory, saved, talksDone, voice],
   );
   const moment = useMemo(() => momentNow(record), [record]);
   const isDone = moment === undefined || moment.kind === "done";
@@ -127,7 +127,7 @@ export function useTalk(source: TalkSource): Talk | undefined {
     if (!hasSignal) return;
     withTexts((now) => {
       const world = talkWorld(now, learner, undefined);
-      const urls = addressesAhead(store.read(), world, now);
+      const urls = addressesAhead(store.read(), world, now, learner.learnNow());
       void clips.need(urls);
       for (const url of urls) void audio.load(url);
     });
@@ -161,7 +161,14 @@ export function useTalk(source: TalkSource): Talk | undefined {
       withTexts((now) => {
         change(now, (before) => {
           const world = talkWorld(now, learner, has);
-          const options = { record: before, world, minutes, random, isSilent };
+          const options = {
+            record: before,
+            world,
+            minutes,
+            random,
+            isSilent,
+            learnNow: learner.learnNow(),
+          };
           return how === "one more"
             ? startOneMore(options)
             : startEvening({ ...options, isAnew: how === "anew" });

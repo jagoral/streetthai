@@ -58,7 +58,3 @@ export function labelsOfPair({ pronoun }: Pick<Speaker, "pronoun">, isPlate: boo
     ? { theirs: `${who} brought`, own: "You ordered" }
     : { theirs: `${who} said`, own: "You meant" };
 }
-
-export function inSentence(name: string): string {
-  return name.replace(/^(The|Your|A|Somebody)\b/, (word) => word.toLowerCase());
-}
