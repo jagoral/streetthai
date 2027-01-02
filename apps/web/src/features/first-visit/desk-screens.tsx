@@ -72,7 +72,7 @@ function LineToGet({ line }: LineToGetProps) {
       >
         <span className="text-ui-lead">{`${isHers ? "Ploy: " : ""}${said.meaning}`}</span>
         <span className="shrink-0 text-ui-note text-muted-foreground">
-          {visit.fresh.includes(line) ? "New" : "Met before"}
+          {visit.fresh.includes(line) ? "New" : "Seen before"}
         </span>
       </button>
     </li>

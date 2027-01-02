@@ -328,11 +328,11 @@ function howMuchWasNew(visit: FirstVisit): string {
     "thank-you",
   ];
   const count = inTalk.filter((line) => visit.fresh.includes(line)).length;
-  if (count === 0) return "You had met every line before.";
+  if (count === 0) return "You had seen every line before.";
   if (count === inTalk.length) return "Every line was new.";
   return count === 1
-    ? "One line was new. The rest you had met before."
-    : `${numbers[count] ?? count} lines were new. The rest you had met before.`;
+    ? "One line was new. The rest you had seen before."
+    : `${numbers[count] ?? count} lines were new. The rest you had seen before.`;
 }
 
 const numbers = ["No", "One", "Two", "Three", "Four", "Five"] as const;

@@ -130,7 +130,7 @@ describe("the whole visit", () => {
     const learned = ["hello", "thank-you", "is-this-one-spicy", "not-spicy"];
     const visit = new OpenVisit({ learned, polite: "female" });
     await visit.isAt("before-talk");
-    expect(visit.words()).toContain("Met before");
+    expect(visit.words()).toContain("Seen before");
     const steps = await walkToEnd(visit, pale);
     expect(steps).not.toContain("polite-word");
     expect(steps).not.toContain("say-hello");
