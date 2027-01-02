@@ -58,3 +58,12 @@ test("very large text takes as many rows as it needs, and no word leaves the pag
   expect(rows.every((row) => row.length === 1)).toBe(true);
   expect([word, advances.length]).toEqual([24, 5]);
 });
+
+test("letters that a browser may draw wider make the words a little smaller, and never the rows more", () => {
+  const spare = line.words.map(() => 2.5);
+  const oneRow = fitWords({ ...line, width: 300, spare });
+  expect(oneRow).toMatchObject({ word: 27, rows: [[0, 1, 2, 3, 4]] });
+  const atLeast = { ...line, width: 252 };
+  expect(fitWords(atLeast)).toMatchObject({ word: 24, rows: [[0, 1, 2, 3, 4]] });
+  expect(fitWords({ ...atLeast, spare })).toMatchObject({ word: 22, rows: [[0, 1, 2, 3, 4]] });
+});

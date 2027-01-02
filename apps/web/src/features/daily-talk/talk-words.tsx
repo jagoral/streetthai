@@ -108,6 +108,7 @@ export function TalkWords({
     () =>
       fit({
         words: words.map(({ syllables }) => lineWidth(syllables)),
+        spare: words.map(({ syllables }) => spareOf(syllables)),
         meanings: meaningWidths,
         wordGap: phraseGaps.word,
         width: isAsWideAsItself ? Number.POSITIVE_INFINITY : width,
@@ -184,6 +185,7 @@ export function TalkWords({
                     ride={ride}
                     size={size}
                     hasRing={hasRing}
+                    isLastOfRow={inRow === row.length - 1}
                   />
                 </WordFace>
               </li>
@@ -265,11 +267,23 @@ interface WordStrokesProps {
   ride: BallRide | undefined;
   size: PhraseSize;
   hasRing: boolean;
+  isLastOfRow: boolean;
 }
 
-function WordStrokes({ word, arrived, isComing, ride, size, hasRing }: WordStrokesProps) {
+function WordStrokes({
+  word,
+  arrived,
+  isComing,
+  ride,
+  size,
+  hasRing,
+  isLastOfRow,
+}: WordStrokesProps) {
   return (
-    <span className="flex">
+    <span
+      className="flex"
+      style={isLastOfRow ? undefined : { paddingRight: phraseGaps.word * size.word }}
+    >
       {word.syllables.map((syllable, place) => {
         const voice = voiceAt(word.from + place, arrived, isComing);
         return (
@@ -298,6 +312,14 @@ function WordStrokes({ word, arrived, isComing, ride, size, hasRing }: WordStrok
   );
 }
 
+function spareOf(syllables: LineWord["syllables"]): number {
+  return syllables.reduce(
+    (sum, { soundSpelling, joinsNext }) =>
+      sum + (soundSpelling.normalize("NFC").length + Number(joinsNext)) * roundingOfALetter,
+    0,
+  );
+}
+
 function voiceAt(syllable: number, arrived: number, isComing: boolean): "ahead" | "now" | "past" {
   if (syllable >= arrived) return "ahead";
   return isComing && syllable === arrived - 1 ? "now" : "past";
@@ -307,6 +329,7 @@ const meaningType = "font-interface text-ui-note";
 const onlyVoiceDraws = "[&_[data-slot=tone-stroke]>path:not([data-slot=tone-fill])]:opacity-0";
 /** How high a place the first words need when they stand alone, in px. */
 export const firstWordsHeight = 148;
+const roundingOfALetter = 0.5;
 const largestAlone = 56;
 const shareOfFirstWords = 0.48;
 const pageUntilMeasured = { width: 342, largestInRows: 34 };

@@ -10,7 +10,7 @@ import {
   toneStrokePoint,
   type Tone,
 } from "@streetthai/ui";
-import { afterEach, beforeAll, beforeEach, describe, expect, test } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, onTestFinished, test } from "vitest";
 import { page } from "vitest/browser";
 import { ToneSyllables } from "../src/components/tone-syllables.tsx";
 import { TalkWords } from "../src/features/daily-talk/talk-words.tsx";
@@ -188,6 +188,30 @@ describe("every line of the frozen pack, and the extremes of newer content, at 3
   });
 });
 
+test.each([1, 1.5, 2])(
+  "at zoom %s the lines of the talks keep their space where a browser rounds each letter up by half a px",
+  async (zoom) => {
+    await zoomText(zoom);
+    const wider = document.createElement("style");
+    wider.textContent = '[data-slot="tone-syllable-text"] { letter-spacing: 0.5px; }';
+    document.head.append(wider);
+    onTestFinished(() => wider.remove());
+    for (const { id, lines } of phrases) {
+      await mountScreen(
+        <main className="px-6">
+          <TalkWords line={lines.male} largest={46} hasMeanings />
+        </main>,
+      );
+      for (const element of toneElements()) {
+        expect(getComputedStyle(textOf(element)).letterSpacing).toBe("0.5px");
+      }
+      expectNothingCut(id);
+      expectStrokesApart(id);
+      unmountAll();
+    }
+  },
+);
+
 interface DishLineProps {
   readonly dish: Dish;
 }
@@ -350,11 +374,10 @@ function expectNothingCut(name = ""): void {
   );
   const phrase = phraseElement();
   const row = phrase.getBoundingClientRect();
-  const spare = isTalkLine(phrase) ? 1.5 * pageZoom() : 0.5;
   for (const element of toneElements()) {
     const { left, right } = textOf(element).getBoundingClientRect();
     expect(left, `${name}: left edge`).toBeGreaterThanOrEqual(row.left - 0.5);
-    expect(right, `${name}: right edge`).toBeLessThanOrEqual(row.right + spare);
+    expect(right, `${name}: right edge`).toBeLessThanOrEqual(row.right + 0.5);
     expect(textOf(element).getClientRects(), `${name}: split syllable`).toHaveLength(1);
   }
   expect(getComputedStyle(phrase).overflow).toBe("visible");
@@ -366,8 +389,7 @@ function expectStrokesApart(name: string): void {
   const fitted = Number(size ?? Number.parseFloat(getComputedStyle(phraseElement()).fontSize));
   const { stroke: strokeWidth } = named ?? phraseSizeAt(fitted);
   expect(strokeWidth, `${name}: known size`).toBeGreaterThan(0);
-  const zoom = pageZoom();
-  const air = isTalkLine(phraseElement()) ? 0.5 : 1;
+  const zoom = Number(document.documentElement.style.getPropertyValue("zoom") || "1");
   const lines = toneElements().map((element) => {
     const tone = tones.find((candidate) => candidate === element.dataset["tone"]);
     if (tone === undefined) throw new Error("a syllable has no tone");
@@ -382,16 +404,7 @@ function expectStrokesApart(name: string): void {
       const gap = Math.min(
         ...line.flatMap((from) => other.map((to) => Math.hypot(from.x - to.x, from.y - to.y))),
       );
-      expect(gap, `${name}: gap between strokes`).toBeGreaterThan((strokeWidth + air) * zoom);
+      expect(gap, `${name}: gap between strokes`).toBeGreaterThan((strokeWidth + 1) * zoom);
     }
   });
-}
-
-/** A line of a talk takes any size in whole px. Its letters may be a px wider than reckoned, and its strokes half a px nearer. */
-function isTalkLine(phrase: HTMLElement): boolean {
-  return phrase.dataset["slot"] === "talk-words";
-}
-
-function pageZoom(): number {
-  return Number(document.documentElement.style.getPropertyValue("zoom") || "1");
 }
