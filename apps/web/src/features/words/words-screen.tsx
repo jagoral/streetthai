@@ -6,6 +6,7 @@ import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { DeviceMarks, hiddenForAccess } from "../../components/device-marks.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
+import { useWayBack } from "../../lib/came-from.tsx";
 import type { FocusReturn } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
@@ -43,6 +44,7 @@ export function WordsScreen({
   focusReturn,
   onBack,
 }: WordsScreenProps) {
+  const back = useWayBack({ name: "Phrases", link: { to: "/phrases", resetScroll: false } });
   const [text, setText] = useState(() => memory.findText.words);
   const canFind = sets.length >= manySets;
   const loaded = useFinder(canFind ? source.content : undefined);
@@ -65,12 +67,11 @@ export function WordsScreen({
       headerClassName="px-3"
       header={
         <Link
-          to="/phrases"
-          resetScroll={false}
+          {...back.link}
           onClick={(event) => {
             if (isPlainClick(event)) onBack?.();
           }}
-          aria-label="Back to Phrases"
+          aria-label={`Back to ${back.name}`}
           className={iconButtonClassName}
         >
           <Chevron direction="back" className="size-5.5" />

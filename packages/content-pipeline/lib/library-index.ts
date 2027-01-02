@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { indexOf, type LibraryIndex, type StudioPack } from "@streetthai/content";
 import { listsOf } from "@streetthai/content/lists";
 import { orderLinesOf } from "@streetthai/content/order-lines";
+import { replyMeaningsOf } from "@streetthai/content/replies";
 import { talkLinesOf } from "@streetthai/content/talk-lines";
 import { topicLinesOf } from "@streetthai/content/topic-lines";
 import { verbLinesOf } from "@streetthai/content/verb-lines";
@@ -27,12 +28,15 @@ export const topicLinesFile = "src/content/topic-lines.json";
 
 export const talkLinesFile = "src/content/talk-lines.json";
 
+/** The English of every Reply Variant, relative to the repository root. */
+export const repliesFile = "src/content/replies.json";
+
 /** The index of the published packs, in the order of the library map. */
 export function publishedIndex(library: Library): LibraryIndex {
   return indexOf(inMapOrder(library));
 }
 
-/** Writes the index of the packs on disk, and the five files that load on demand. Every command that writes a pack ends with it. */
+/** Writes the index of the packs on disk, and the six files that load on demand. Every command that writes a pack ends with it. */
 export async function writeIndex(): Promise<void> {
   const library = await readLibrary(workingCopy(repoRoot));
   await writeJson(indexFile, publishedIndex(library));
@@ -41,6 +45,7 @@ export async function writeIndex(): Promise<void> {
   await writeJson(verbLinesFile, verbLinesOf(inMapOrder(library)));
   await writeJson(topicLinesFile, topicLinesOf(inMapOrder(library)));
   await writeJson(talkLinesFile, talkLinesOf(inMapOrder(library)));
+  await writeJson(repliesFile, replyMeaningsOf(inMapOrder(library)));
 }
 
 function inMapOrder({ manifest, published }: Library): readonly StudioPack[] {

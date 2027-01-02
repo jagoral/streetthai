@@ -37,6 +37,7 @@ export function routerContext(content: ContentCatalog): RouterContext {
   const billingApi = createHttpBillingApiClient({ fetch: offline, session: createSessionStore() });
   return {
     db,
+    openStorage: () => window.localStorage,
     registerServiceWorker: () => {},
     content,
     audio: new FakeAudioPlayer(),

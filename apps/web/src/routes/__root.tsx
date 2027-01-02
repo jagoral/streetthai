@@ -54,8 +54,10 @@ import type { MovingPictures } from "../features/words/moving/moving-pictures.ts
 import type { NumbersFirst } from "../features/price-drill/numbers-first.tsx";
 import type { EnglishFirst } from "../features/words/english-first.ts";
 import { hasExchange } from "../lib/area-switch.ts";
+import type { SettingStorage } from "../lib/device-switch.ts";
 import type { ListScroll } from "../lib/list-scroll.ts";
 import { shownPath } from "../lib/shown-path.ts";
+import { isInPlaces } from "../features/three-places/where.ts";
 import type { OpenWords } from "../features/words/open-words.ts";
 import { phoneTextScript } from "../lib/phone-text.ts";
 import { loadingScript } from "../lib/watch-loading.ts";
@@ -65,6 +67,8 @@ import stylesHref from "../styles.css?url";
 
 export interface RouterContext {
   db: DbConnection;
+  /** What belongs to the person who uses this browser now, and to nobody else. */
+  openStorage: () => SettingStorage;
   registerServiceWorker: () => void;
   content: ContentCatalog;
   audio: AudioPlayer;
@@ -211,7 +215,10 @@ function RootComponent() {
     select: (matches) =>
       matches.some(
         ({ routeId }) =>
-          routeId === "/sounds" || routeId === "/hello" || routeId === "/polite-word",
+          routeId === "/sounds" ||
+          routeId === "/hello" ||
+          routeId === "/polite-word" ||
+          isInPlaces(routeId),
       ),
   });
   return (

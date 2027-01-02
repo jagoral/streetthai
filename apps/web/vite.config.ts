@@ -1,4 +1,5 @@
 import type { BuildMode } from "@streetthai/content";
+import { phrasePlaces } from "@streetthai/content/phrase-places";
 import { designTokens } from "@streetthai/ui";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
@@ -12,6 +13,7 @@ import { loadBuildContent } from "./src/build-content.ts";
 import { BUILD_MODE } from "./src/build-mode.ts";
 import { startFiles } from "./src/code-files.ts";
 import { writePlatesInPage } from "./src/features/food/plates-in-page.ts";
+import { where } from "./src/features/three-places/where.ts";
 import { keepAddresses } from "./src/keep-addresses.ts";
 import { writePrecacheBundles } from "./src/service-worker/write-bundles.ts";
 import { sharedLinks, sharePicture, writeSharedLinks } from "./src/shared-links.ts";
@@ -31,7 +33,8 @@ const appShell = "phrases/app-shell";
  * the root tabs, the Settings screens, one page per Topic, one Phrase Card per phrase, one page per
  * Build-up, the list of Word Sets and one page per set, the Sound
  * Spelling intro, the choice of the polite word, and the First Conversation when they are complete, Saved, and one dish page per dish this
- * build loads, the price drill, the phrases from earlier days, and the legal pages.
+ * build loads, the price drill, the phrases from earlier days, the three places with one page per Phrase Place, and the
+ * legal pages.
  */
 export const prerenderedRoutes: readonly string[] = [
   "/",
@@ -57,6 +60,14 @@ export const prerenderedRoutes: readonly string[] = [
   "/prices",
   "/answers",
   "/earlier",
+  where.today,
+  where.days,
+  where.phrases,
+  ...phrasePlaces
+    .filter(({ id }) => id !== "words")
+    .map(({ id }) => where.place.replace("$id", id)),
+  where.practise,
+  where.lines,
   "/privacy",
   "/terms",
   "/refund",
@@ -143,7 +154,7 @@ export const pwaOptions = {
     globIgnores: [sharePicture.file],
     navigateFallback: appShell,
     navigateFallbackAllowlist: [phrasePages],
-    ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^list$/, /^set$/, /^from$/],
+    ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^list$/, /^set$/, /^from$/, /^show$/],
     clientsClaim: true,
     skipWaiting: true,
     // PLATFORM: workbox-build@7.4.1 precaches a/b/index.html as `a/b/index.html` and only resolves
@@ -179,6 +190,11 @@ export function indexingRules(mode: BuildMode) {
   return mode === "live" ? {} : { "/**": { headers: { "x-robots-tag": "noindex, nofollow" } } };
 }
 
+/** The three places are in no list of a search engine, also of a live build, until they take over the addresses of today. */
+export const placesRule = {
+  [`${where.today}/**`]: { headers: { "x-robots-tag": "noindex, nofollow" } },
+};
+
 /** Files whose address stays the same when they change. The other answers are in `cache-answers.ts`. */
 export const picturesWithoutHash: readonly string[] = [
   "/apple-touch-icon.png",
@@ -201,6 +217,7 @@ export const nitroOptions = {
   preset: "bun",
   routeRules: {
     ...indexingRules(BUILD_MODE),
+    ...placesRule,
     ...Object.fromEntries(prerenderedRoutes.map((path) => [path, { prerender: true }])),
     ...Object.fromEntries(picturesWithoutHash.map((path) => [path, keptForADay])),
   },

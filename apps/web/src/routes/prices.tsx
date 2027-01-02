@@ -13,6 +13,7 @@ import { phrasesOf } from "../features/topics/topic-words.ts";
 import { wordsOf } from "../features/words/set-words.ts";
 import { ByWidth } from "../stage/by-width.tsx";
 import { pricesSet, pricesTitle } from "../features/price-drill/prices-words.ts";
+import { useWayBack } from "../lib/came-from.tsx";
 import { learnPlace } from "../lib/list-scroll.ts";
 import { pageTitle } from "../lib/page-title.ts";
 import { createStageMemory } from "../stage/stage-memory.ts";
@@ -28,7 +29,7 @@ function PriceDrillPage() {
   const prices = Route.useLoaderData();
   const { audio, content, listScroll, numbersFirst, stage } = Route.useRouteContext();
   const opened = useOpenedIn();
-  const link = pricesBack(opened);
+  const { link } = useWayBack({ name: "", link: pricesBack(opened) });
   const list = listOf(opened);
   const place = list ?? (opened.list === undefined ? learnPlace : undefined);
   const onPhone: PricesExit = { link, onLeave: () => place && listScroll.returnTo(place) };

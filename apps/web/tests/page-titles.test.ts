@@ -46,6 +46,12 @@ const pages: Readonly<Record<string, readonly [address: string, name: string]>> 
   "/settings/help": ["/settings/help", "Help and legal"],
   "/settings/pass": ["/settings/pass", "Thailand Pass"],
   "/settings/polite": ["/settings/polite", "Polite word"],
+  "/new/": ["/new", "Today"],
+  "/new/days": ["/new/days", "My days"],
+  "/new/phrases/": ["/new/phrases", "Phrases"],
+  "/new/phrases/places/$id": ["/new/phrases/places/help", "Help"],
+  "/new/phrases/practise": ["/new/phrases/practise", "Listen and practise"],
+  "/new/phrases/lines": ["/new/phrases/lines", "Your lines"],
   "/privacy": ["/privacy", "Privacy Policy"],
   "/refund": ["/refund", "Refund Policy"],
   "/terms": ["/terms", "Terms of Service"],
@@ -54,13 +60,16 @@ const pages: Readonly<Record<string, readonly [address: string, name: string]>> 
 /** Home is also the landing page, whose link people send to a friend, so it has only the name of the app. */
 const homeAndLanding = "/";
 
+/** The frames around pages, which have no name of their own. */
+const frames = ["__root__", "/_tabs", "/new"];
+
 /** Addresses that show no page: the API, and the frame that leads to the real address. */
 const withoutPage = ["/api/$", "/phrases/app-shell"];
 
 test("every page has an address and a name here", () => {
   const { routesById } = createRouter({ routeTree, context: routerContext(content) });
   const paths = Object.values(routesById)
-    .filter(({ id, fullPath }) => id !== "__root__" && id !== "/_tabs" && fullPath !== undefined)
+    .filter(({ id, fullPath }) => !frames.includes(id) && fullPath !== undefined)
     .map(({ fullPath }) => String(fullPath));
   expect(paths.toSorted()).toEqual(
     [...Object.keys(pages), homeAndLanding, ...withoutPage].toSorted(),

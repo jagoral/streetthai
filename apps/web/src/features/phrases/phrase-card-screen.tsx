@@ -14,6 +14,7 @@ import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
+import { useWayBack } from "../../lib/came-from.tsx";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import {
@@ -173,7 +174,7 @@ export function PhraseCardScreen({
   const leave = () => {
     if (!hasFailed) onMeet?.();
   };
-  const back = isFromLearn ? toLearn : wayBack({ list, topic, set, simple });
+  const back = useWayBack(isFromLearn ? toLearn : wayBack({ list, topic, set, simple }));
   const isEnd = nextId === undefined && !endsDay;
   const slides = !endsDay && nextId !== undefined && nextId === neighbours.next?.id;
   const onward = (

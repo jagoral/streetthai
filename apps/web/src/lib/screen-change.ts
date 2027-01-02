@@ -1,4 +1,5 @@
 import { navItems } from "../components/nav-items.tsx";
+import { isInPlaces } from "../features/three-places/where.ts";
 import { landWithPlate, leaveWithPlate, settlePlate } from "./plate-travel.ts";
 import { prefersReducedMotion } from "./reduced-motion.ts";
 import { landWithTune, leaveWithTune, settleTune } from "./tune-travel.ts";
@@ -118,9 +119,10 @@ function phoneTypes({ fromLocation, toLocation }: Navigation): string[] | false 
   return [...types, "tune", ...(to === "/" ? ["home"] : [])];
 }
 
-/** How many screens lie under this one. A Word Set lies between its list and the phrase it ends on, and Listen to prices over the set that leads there, with Listen to answers beside it. The phrases from earlier days lead on to the next one. The Paywall, the intro, the first conversation and the legal pages open from any other. */
+/** How many screens lie under this one. The three places lie under the tabs of today until they take their place. A Word Set lies between its list and the phrase it ends on, and Listen to prices over the set that leads there, with Listen to answers beside it. The phrases from earlier days lead on to the next one. The Paywall, the intro, the first conversation and the legal pages open from any other. */
 function depthOf(path: string): number {
   const at = trimmed(path);
+  if (isInPlaces(at)) return at.split("/").length > 3 ? -0.5 : -1;
   if (isTab(at)) return 0;
   if (at.startsWith("/phrases/words/")) return 1.5;
   if (at === "/prices" || at === "/answers" || at === "/stall") return 1.75;

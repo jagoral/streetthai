@@ -60,6 +60,15 @@ import { Route as savedRoute } from "../src/routes/saved.tsx";
 import { Route as helpRoute } from "../src/routes/settings.help.tsx";
 import { Route as soundsRoute } from "../src/routes/sounds.tsx";
 import { Route as topicRoute } from "../src/routes/topics.$id.tsx";
+import { Route as placesRoute } from "../src/routes/new.tsx";
+import { Route as todayRoute } from "../src/routes/new.index.tsx";
+import { Route as daysRoute } from "../src/routes/new.days.tsx";
+import { Route as placesPhrasesRoute } from "../src/routes/new.phrases.index.tsx";
+import { Route as linesRoute } from "../src/routes/new.phrases.lines.tsx";
+import { Route as placeRoute } from "../src/routes/new.phrases.places.$id.tsx";
+import { Route as practiseRoute } from "../src/routes/new.phrases.practise.tsx";
+import { Route as settingsRoute } from "../src/routes/_tabs/settings.tsx";
+import { where } from "../src/features/three-places/where.ts";
 import { createFoodText } from "../src/features/food/food-text.ts";
 import { focusNewTitles } from "../src/lib/title-focus.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
@@ -186,6 +195,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
   const metDays = createMetDaysStore(() => localStorage, clock);
   const context: RouterContext = {
     db: connection,
+    openStorage: () => localStorage,
     registerServiceWorker: () => {},
     content,
     audio,
@@ -297,8 +307,29 @@ function joinRoutes() {
   place(politeWordRoute, rootRoute, { id: "/polite-word", path: "/polite-word" });
   place(stallRoute, rootRoute, { id: "/stall", path: "/stall" });
   place(topicRoute, rootRoute, { id: "/topics/$id", path: "/topics/$id" });
+  place(settingsRoute, tabsRoute, { id: "/settings", path: "/settings" });
+  place(placesRoute, rootRoute, { id: where.today, path: where.today });
+  place(todayRoute, placesRoute, { id: "/", path: "/" });
+  for (const [route, path] of [
+    [daysRoute, where.days],
+    [placesPhrasesRoute, where.phrases],
+    [linesRoute, where.lines],
+    [placeRoute, where.place],
+    [practiseRoute, where.practise],
+  ] as const) {
+    const inPlaces = path.slice(where.today.length);
+    place(route, placesRoute, { id: inPlaces, path: inPlaces });
+  }
   return rootRoute.addChildren([
-    tabsRoute.addChildren([homeRoute, phrasesRoute, foodRoute]),
+    tabsRoute.addChildren([homeRoute, phrasesRoute, foodRoute, settingsRoute]),
+    placesRoute.addChildren([
+      todayRoute,
+      daysRoute,
+      placesPhrasesRoute,
+      linesRoute,
+      placeRoute,
+      practiseRoute,
+    ]),
     dishRoute,
     phraseRoute.addChildren([repliesRoute]),
     buildUpRoute.addChildren([buildUpRepliesRoute]),

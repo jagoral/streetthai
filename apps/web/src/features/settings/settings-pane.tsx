@@ -10,6 +10,7 @@ import { SwitchTrack } from "../../components/switch-track.tsx";
 import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.ts";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import { cn } from "../../lib/utils.ts";
+import { ToThePlaces } from "../../components/to-the-places.tsx";
 import { ListPane, ListRow, listStageRowClassName, useRowSteps } from "../../stage/list-stage.tsx";
 import { keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
@@ -75,6 +76,7 @@ export function SettingsPane({
 
   return (
     <ListPane title="Settings" openId={open} memory={memory}>
+      <ToThePlaces className="mb-2" />
       <div className="flex flex-col gap-1">
         {rows.map(({ page, link, title, detail }) => (
           <ListRow

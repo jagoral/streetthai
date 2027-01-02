@@ -136,6 +136,7 @@ export function getRouter() {
   const metDays = createMetDaysStore(area.openStorage, clock);
   const context: RouterContext = {
     db,
+    openStorage: area.openStorage,
     registerServiceWorker: () => void lineIsFree().then(registerServiceWorker),
     content: createContentCatalog(BUILD_MODE, committedLibrary),
     ...putThaiFirst(

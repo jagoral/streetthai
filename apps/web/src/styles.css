@@ -1262,6 +1262,15 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
       scroll-padding-bottom: var(--tab-clear);
     }
 
+    [data-learner-shell]:has([data-slot="to-the-places"]) {
+      --tab-clear: calc(env(safe-area-inset-bottom, 0px) + 32px);
+
+      [data-slot="tab-bar"],
+      [data-slot="tab-fade"] {
+        display: none !important;
+      }
+    }
+
     html:has([data-slot="topic"]) {
       scroll-padding-top: calc(3.5rem + env(safe-area-inset-top, 0px));
       scroll-padding-bottom: 148px;

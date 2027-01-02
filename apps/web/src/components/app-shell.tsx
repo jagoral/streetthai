@@ -3,12 +3,14 @@ import { useEffect, useRef, type AriaRole, type ReactNode } from "react";
 import { watchPointerFocus } from "../lib/pointer-focus.ts";
 import { useTabChange } from "../lib/use-tab-change.ts";
 import { cn } from "../lib/utils.ts";
-import { navItems } from "./nav-items.tsx";
+import { navItems, useCurrentNavIndex } from "./nav-items.tsx";
 import { SideRail } from "./side-rail.tsx";
-import { TabBar } from "./tab-bar.tsx";
+import { TabBar, useTabIndex } from "./tab-bar.tsx";
 
 export interface AppShellProps {
   title: string;
+  /** What stands over the title, such as a way back. */
+  back?: ReactNode;
   /** `close` is a 24px gutter under a large title, for a screen of tone strokes. */
   gutter?: "wide" | "close";
   /** A quiet note right of the title. */
@@ -31,11 +33,12 @@ export interface AppFrameProps {
 
 /** The frame of the whole app: from 1024px every screen but a whole one stands right of the rail. */
 export function AppFrame({ foot, isWhole = false, children }: AppFrameProps) {
+  const current = useCurrentNavIndex();
   useEffect(() => watchPointerFocus(document), []);
   return (
     <>
       <StatusBarGround />
-      {!isWhole && <SideRail foot={foot} />}
+      {!isWhole && <SideRail items={navItems} current={current} foot={foot} />}
       <div className={isWhole ? undefined : "lg:pl-24 landing:pl-0"}>{children}</div>
     </>
   );
@@ -67,12 +70,12 @@ export function LearnerShell() {
         data-slot="tab-fade"
         className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-[calc(var(--tab-clear)+16px)] bg-linear-to-b from-transparent to-background to-88% sideways:h-(--tab-clear) lg:hidden landing:hidden"
       />
-      <TabBar />
+      <TabBar items={navItems} current={useTabIndex()} />
     </div>
   );
 }
 
-export function AppShell({ title, gutter = "wide", note, children }: AppShellProps) {
+export function AppShell({ title, back, gutter = "wide", note, children }: AppShellProps) {
   const close = gutter === "close";
   return (
     <main
@@ -83,6 +86,7 @@ export function AppShell({ title, gutter = "wide", note, children }: AppShellPro
           : "p-safe-8",
       )}
     >
+      {back}
       <div
         className={cn("flex flex-wrap items-center justify-between gap-x-3", close && "min-h-13")}
       >

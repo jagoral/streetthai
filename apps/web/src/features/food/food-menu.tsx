@@ -11,6 +11,7 @@ import {
   type RefObject,
 } from "react";
 import { NavGlyph, navItems } from "../../components/nav-items.tsx";
+import { ToThePlaces } from "../../components/to-the-places.tsx";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import { hiddenUnderHeadForFood } from "../../components/device-marks.tsx";
 import { cn } from "../../lib/utils.ts";
@@ -108,6 +109,7 @@ export function FoodMenu({ dishes, memory, food }: FoodMenuProps) {
         hiddenUnderHeadForFood,
       )}
     >
+      <ToThePlaces className="-ml-3" />
       <header>
         <h1
           tabIndex={-1}

@@ -5,6 +5,7 @@ import type { ListAccess } from "../../billing/last-access.ts";
 import { DeviceMarks, hiddenForAccess } from "../../components/device-marks.tsx";
 import { WarningIcon } from "../../components/warning-icon.tsx";
 import { cn } from "../../lib/utils.ts";
+import { ToThePlaces } from "../../components/to-the-places.tsx";
 import { ListPane, ListRow, useRowSteps } from "../../stage/list-stage.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
@@ -134,6 +135,7 @@ export function TopicsPane({
       }
     >
       <DeviceMarks />
+      <ToThePlaces className="mb-2" />
       {isFinding && found !== undefined && source !== undefined && typeof finder === "object" ? (
         <div
           onKeyDown={onListKey}

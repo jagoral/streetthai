@@ -18,6 +18,7 @@ import { ScreenFrame, stayingHeaderClassName } from "../../components/screen-fra
 import { Tick } from "../../components/tick.tsx";
 import { useListStart } from "../../lib/list-start.ts";
 import { cn } from "../../lib/utils.ts";
+import { useWayBack } from "../../lib/came-from.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import { openerIn, type FocusReturn, useOpener } from "../../lib/focus-return.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
@@ -107,6 +108,7 @@ export function TopicScreen({
   onBack,
 }: TopicScreenProps) {
   const navigate = useNavigate();
+  const back = useWayBack(toPhrases);
   const gate = phraseGate(topic, access);
   const first = topic.scenes[0]?.phrases[0]?.id;
   const list = phrasesOf(topic.id);
@@ -131,7 +133,7 @@ export function TopicScreen({
   useStageKeys({
     Escape: () => {
       onBack?.();
-      void navigate(toPhrases);
+      void navigate(back.link);
     },
   });
 
@@ -168,16 +170,16 @@ export function TopicScreen({
       headerClassName={cn(stayingHeaderClassName, "px-3")}
       header={
         <Link
-          {...toPhrases}
+          {...back.link}
           onClick={(event) => {
             if (isPlainClick(event)) onBack?.();
           }}
-          aria-label="Back to Phrases"
+          aria-label={`Back to ${back.name}`}
           aria-keyshortcuts="Escape"
           className="flex min-h-11 items-center gap-1 rounded-full pr-4 pl-2.75 text-ui-lead font-medium touch-control transition-[scale,background-color] duration-120 ease-settle active:scale-96 active:bg-muted motion-reduce:active:scale-100"
         >
           <Chevron direction="back" className="size-5.5 shrink-0" />
-          Phrases
+          {back.name}
         </Link>
       }
       footerClassName="pointer-events-none bg-linear-to-b from-transparent to-background to-30% px-2 pt-11 pb-[max(24px,env(safe-area-inset-bottom,0px))]"
@@ -455,7 +457,7 @@ function TextRow({ phrase }: TextRowProps) {
   );
 }
 
-const toPhrases = { to: "/phrases", resetScroll: false } as const;
+const toPhrases = { name: "Phrases", link: { to: "/phrases", resetScroll: false } } as const;
 
 /** The way back from the last phrase brings the message under it into sight too. */
 const lastRowShowsMessage = "[&>section:last-of-type_li:last-child_a]:scroll-mb-80";
