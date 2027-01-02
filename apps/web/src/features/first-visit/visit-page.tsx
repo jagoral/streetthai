@@ -105,7 +105,10 @@ export function VisitPage(props: VisitPageProps) {
   const [isReady, setIsReady] = useState(false);
   const [isAtSoups, setIsAtSoups] = useState(!before.hasLearned && visit === undefined);
   const middle = useRef<HTMLDivElement>(null);
-  const { onPointerDownCapture, isStray } = useOwnPress();
+  const { onPointerDownCapture, isStray } = useOwnPress(
+    visit && `${keyOfScreen(visit)}-${findsSound}`,
+    voice.clock,
+  );
 
   const back = useVisitBack<FirstVisit | "soups">(
     useCallback(

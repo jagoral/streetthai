@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { collectConsoleProblems } from "./console-problems.ts";
 import { expect, test } from "./network-guard.ts";
 
@@ -16,48 +16,45 @@ test("somebody new holds their first talk in Thai, without a signal from Ploy's 
   await page.goto("/new/start");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Which soup would you eat?");
   await expect(page.getByRole("navigation")).toHaveCount(0);
-  await button("Spicy soup").click();
-  await button("Listen to them").click();
-  await button("Not spicy").click();
-  await page.getByRole("button", { name: "Spicy", exact: true }).click();
-  await button("Hear what she asks you").click();
-  await button(/^pèt/).click();
-  await button("Meet somebody to talk to").click();
+  await tap(button("Spicy soup"));
+  await tap(button("Listen to them"));
+  await tap(button("Not spicy"));
+  await tap(page.getByRole("button", { name: "Spicy", exact: true }));
+  await tap(button("Hear what she asks you"));
+  await tap(button(/^pèt/));
+  await tap(button("Meet somebody to talk to"));
   await isAt("before-talk");
 
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
   await page.waitForLoadState("networkidle");
   await context.setOffline(true);
 
-  await button("Get the first one").click();
-  await button(/^kâ/).click();
+  await tap(button("Get the first one"));
+  await tap(button(/^kâ/));
   await say(page);
-  await button("Go on").click();
-  await button(/^yang/).click();
+  await tap(button("Go on"));
+  await tap(button(/^yang/));
   await say(page);
-  await button("Go on").click();
-  await button(/It goes up/).click();
+  await tap(button("Go on"));
+  await tap(button(/It goes up/));
   await say(page);
-  await button("Go on").click();
+  await tap(button("Go on"));
   await isAt("hello");
   await say(page);
   await isAt("answer-her");
   await say(page);
-  await button("Yes").click();
-  await button("Show them in writing").click();
-  await page
-    .getByRole("group")
-    .filter({ hasText: "kɔ̀ɔp" })
-    .getByRole("button", { name: "This one" })
-    .click();
+  await tap(button("Yes"));
+  await tap(button("Show them in writing"));
+  const thanks = page.getByRole("group").filter({ hasText: "kɔ̀ɔp" });
+  await tap(thanks.getByRole("button", { name: "This one" }));
   await say(page);
-  await button("Eat your banana and go home").click();
+  await tap(button("Eat your banana and go home"));
   await say(page);
   await isAt("whole-answer");
   await say(page);
-  await button("Your banana").click();
+  await tap(button("Your banana"));
   await say(page);
-  await button("Go inside").click();
+  await tap(button("Go inside"));
 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Done for now.");
   await expect(page.getByText("You said these today:")).toBeVisible();
@@ -68,10 +65,20 @@ test("somebody new holds their first talk in Thai, without a signal from Ploy's 
   expect(problems).toEqual([]);
 });
 
+/** Taps once somebody can have seen the screen, because an earlier tap counts for nobody. */
+async function tap(button: Locator): Promise<void> {
+  await expect(button).toBeVisible();
+  await button.page().clock.fastForward(timeToSee);
+  await button.click();
+}
+
 /** Holds the button as long as the longest line takes. */
 async function say(page: Page): Promise<void> {
   await page.getByRole("button", { name: "Speak" }).hover();
+  await page.clock.fastForward(timeToSee);
   await page.mouse.down();
   await page.clock.fastForward(4000);
   await page.mouse.up();
 }
+
+const timeToSee = 400;

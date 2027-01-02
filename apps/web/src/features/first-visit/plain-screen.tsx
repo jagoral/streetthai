@@ -29,6 +29,7 @@ export interface PlainBarProps {
 export function PlainBar({ children, className }: PlainBarProps) {
   return (
     <div
+      data-slot="talk-bar"
       className={cn(
         "flex shrink-0 items-center justify-between gap-3 px-4 pt-[calc(14px+env(safe-area-inset-top,0px))] pb-2.5",
         className,

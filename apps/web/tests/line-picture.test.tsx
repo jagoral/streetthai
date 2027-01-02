@@ -124,7 +124,7 @@ test("on a small phone the first word and its picture stand side by side in sigh
   expect(Math.max(wordBox.bottom, drawn.bottom)).toBeLessThanOrEqual(middle.bottom);
 });
 
-async function openSaid(world: TalkWorld = talkWorld()) {
+async function openSaid(world: TalkWorld = talkWorld(), moved = new Set<string>()) {
   await page.viewport(390, 844);
   mountTalk(world, (voice) => (
     <TalkScreen ground="desk">
@@ -133,6 +133,7 @@ async function openSaid(world: TalkWorld = talkWorld()) {
         meaning={gift.meaning}
         voice={voice}
         pictured={pictured}
+        moved={moved}
         onEvent={() => {}}
       />
     </TalkScreen>
@@ -161,6 +162,18 @@ test("the picture of a line moves with its word, and again with a tap on that wo
 
   await page.getByRole("button", { name: "Play" }).click();
   await expect.poll(picture, { interval: 4 }).toEqual({ step: "0", next: "1" });
+});
+
+test("a picture that has moved by itself in this visit stands still until somebody taps its word", async () => {
+  await allowMotion();
+  const moved = new Set<string>();
+  const world = await openSaid(talkWorld(), moved.add(pictured.picture));
+  expect(picture()).toEqual({ step: "1", next: undefined });
+  await expectStarted(world, 1);
+  await finishClip(world);
+  expect(picture()).toEqual({ step: "1", next: undefined });
+  await word("fàak").click();
+  await expect.poll(picture, { interval: 4 }).toEqual({ step: "2", next: undefined });
 });
 
 test("with less motion the picture shows what the word says from the start", async () => {

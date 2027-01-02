@@ -1,3 +1,4 @@
+import { flushSync } from "react-dom";
 import { describe, expect, test } from "vitest";
 import { talksDoneKey } from "../src/features/daily-talk/talks-done.ts";
 import { talkRecordKey } from "../src/features/talk-page/talk-record-key.ts";
@@ -162,6 +163,44 @@ describe("a phone whose storage is full at the last tap", () => {
     expect(phone.open().talksDone.nextEvening()).toBe(2);
   });
 });
+
+/** Taps with a finger, which a click from a test alone is not. */
+function tap(button: HTMLElement | undefined): void {
+  const finger = { bubbles: true, cancelable: true, detail: 1 };
+  for (const type of ["pointerdown", "click"])
+    flushSync(() => button?.dispatchEvent(new PointerEvent(type, finger)));
+}
+
+test("the second of two fast taps skips no screen, and the bar answers at once", async () => {
+  const visit = new OpenVisit({ polite: "female" });
+  await visit.until(() => visit.button(soupButtons.spicy) !== undefined);
+  const way = [
+    [soupButtons.spicy, "your-word"],
+    ["Listen to them", "her-order"],
+    [soupButtons.answerMild, "his-order"],
+    [soupButtons.answerSpicy, "written"],
+    ["Hear what she asks you", "she-asks"],
+    [/^pèt/, "you-answered"],
+    ["Meet somebody to talk to", "before-talk"],
+    ["Get the first one", "say-hello"],
+  ] as const;
+  for (const [name, next] of way) {
+    visit.pass(300);
+    tap(visit.button(name));
+    await expect.poll(() => visit.container.querySelector(`[data-step="${next}"]`)).not.toBeNull();
+    const buttons = () => visit.buttons().filter((one) => one.closest(bar) === null);
+    expect(buttons().length, next).toBeGreaterThan(0);
+    for (const one of buttons()) tap(one);
+    visit.pass(250);
+    for (const one of buttons()) tap(one);
+    expect(visit.visit).toMatchObject({ step: next, wrong: null });
+  }
+  visit.pass(250);
+  tap(visit.button("Sound"));
+  await expect.poll(() => document.querySelector('[role="dialog"]')).not.toBeNull();
+});
+
+const bar = '[data-slot="talk-bar"]';
 
 describe("two tabs on the last screen", () => {
   test("when the visit ends in the other one, “Go inside” leads to Today here too", async () => {

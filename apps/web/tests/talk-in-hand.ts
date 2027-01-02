@@ -19,8 +19,12 @@ export class QuickVoices extends FakeAudioPlayer {
 /** Screens of a talk in a test, whose voices take no time and whose clock moves by hand. */
 export abstract class TalkInHand {
   readonly audio = new QuickVoices();
-  readonly clock = new FakeRideMotion(true);
+  readonly clock: FakeRideMotion;
   readonly container = document.createElement("div");
+
+  constructor(hasMotion = false) {
+    this.clock = new FakeRideMotion(!hasMotion);
+  }
 
   /** What changes with each screen, even if its words stay. */
   protected abstract step(): unknown;
