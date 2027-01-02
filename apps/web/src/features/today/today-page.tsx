@@ -6,9 +6,12 @@ import { useDiaryNow } from "../days/use-diary.ts";
 import { Place } from "../daily-talk/place.tsx";
 import { where } from "../three-places/where.ts";
 import { ErrandCard } from "./errand-card.tsx";
-import { HeldToday, ToldToday } from "./today-kept.tsx";
+import { HeldToday, KeptThing, ToldToday } from "./today-kept.tsx";
 import { GeckoAtFirst } from "./gecko-at-first.tsx";
 import { talkChange } from "./talk-change.ts";
+import { FirstDoneList } from "./first-done.tsx";
+import { useFirstNow } from "./use-first-now.ts";
+import { WhereIsEverything } from "./where-is-everything.tsx";
 import { lookOf } from "./today-look.ts";
 import type { TodayButton } from "./today-state.ts";
 import { TodayView } from "./today-view.tsx";
@@ -27,12 +30,17 @@ export function TodayPage({ isSoundMissing, ...source }: TodayPageProps) {
   const { diary, length } = source.dailyTalk;
   const minutes = useSyncExternalStore(length.subscribe, length.read, length.read);
   const entries = useDiaryNow(diary)?.entries ?? nothingTold;
+  const first = useFirstNow(source.dailyTalk, source.saved.length);
   const look = useMemo(
-    () => talk && lookOf(talk, { length: minutes, entries }),
-    [entries, minutes, talk],
+    () => talk && lookOf(talk, { length: minutes, entries, first }),
+    [entries, first, minutes, talk],
   );
   const start = useCallback(
-    ({ minutes: chosen, how, keepsLength }: TodayButton) => {
+    ({ minutes: chosen, how, keepsLength, goesTo }: TodayButton) => {
+      if (goesTo === "first visit") {
+        void navigate({ to: where.start, viewTransition: talkChange });
+        return;
+      }
       if (keepsLength) length.keep(chosen);
       talk?.begin(chosen, how, () => {
         void navigate({ to: where.talk, viewTransition: talkChange });
@@ -40,7 +48,9 @@ export function TodayPage({ isSoundMissing, ...source }: TodayPageProps) {
     },
     [length, navigate, talk],
   );
-  const { told, held, errand } = look?.shown ?? {};
+  const { told, held, errand, firstDone, saysWhere } = look?.shown ?? {};
+  const banana =
+    firstDone && entries.find(({ day, kind }) => kind === "day" && day === first.visit?.day);
   return (
     <TodayView
       shown={look?.shown}
@@ -51,8 +61,21 @@ export function TodayPage({ isSoundMissing, ...source }: TodayPageProps) {
           <Place picture={look.picture} view={look.view} isMovable />
         )
       }
+      onPicture={banana && <KeptThing entry={banana} entries={entries} />}
       ground={look?.ground}
-      held={held !== undefined && <HeldToday held={held} entries={entries} />}
+      held={
+        <>
+          {held !== undefined && <HeldToday held={held} entries={entries} />}
+          {saysWhere && <WhereIsEverything saved={source.saved.length} />}
+          {firstDone !== undefined && (
+            <FirstDoneList
+              done={firstDone}
+              soup={first.visit?.soup ?? "spicy"}
+              voice={source.voice}
+            />
+          )}
+        </>
+      }
       kept={
         <>
           {errand !== undefined && <ErrandCard {...errand} />}

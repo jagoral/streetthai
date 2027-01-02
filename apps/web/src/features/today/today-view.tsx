@@ -11,6 +11,8 @@ export interface TodayViewProps {
   shown?: TodayShown | undefined;
   /** Fills its place. */
   picture: ReactNode;
+  /** Stands on the picture: the way to where its thing is kept. */
+  onPicture?: ReactNode;
   /** In front of the Learner's own door, when nothing else is known. */
   ground?: TalkPlaceName | undefined;
   /** The way to the whole talk of today. */
@@ -29,6 +31,7 @@ export interface TodayViewProps {
 export function TodayView({
   shown,
   picture,
+  onPicture,
   ground = "stairs",
   held,
   kept,
@@ -47,7 +50,7 @@ export function TodayView({
   const { gecko, lead, said, note, errand } = shown ?? {};
   const isMore = shown?.large.words === "One more talk now";
   const pictureHeight =
-    errand !== undefined
+    errand !== undefined || shown?.firstDone !== undefined
       ? heights.errand
       : gecko !== undefined
         ? heights.gecko
@@ -83,6 +86,7 @@ export function TodayView({
             {shown.pill}
           </p>
         )}
+        {onPicture}
         <WayToSettings
           from="Today"
           className="absolute top-[max(14px,env(safe-area-inset-top,0px))] right-[max(16px,env(safe-area-inset-right,0px))] z-10 bg-card text-card-foreground"

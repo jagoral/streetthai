@@ -80,6 +80,7 @@ import { Route as dayRoute } from "../src/routes/new.days.told.tsx";
 import { Route as monthRoute } from "../src/routes/new.days.hear.tsx";
 import { Route as heldRoute } from "../src/routes/new.days.held.tsx";
 import { Route as peopleRoute } from "../src/routes/new.days.people.tsx";
+import { Route as startRoute } from "../src/routes/new_.start.tsx";
 import { Route as talkRoute } from "../src/routes/new_.talk.tsx";
 import { Route as placesPhrasesRoute } from "../src/routes/new.phrases.index.tsx";
 import { Route as linesRoute } from "../src/routes/new.phrases.lines.tsx";
@@ -373,6 +374,7 @@ function joinRoutes() {
   place(placesRoute, rootRoute, { id: where.today, path: where.today });
   place(todayRoute, placesRoute, { id: "/", path: "/" });
   place(talkRoute, rootRoute, { id: "/new_/talk", path: where.talk });
+  place(startRoute, rootRoute, { id: "/new_/start", path: where.start });
   for (const [route, path] of [
     [daysRoute, where.days],
     [dayRoute, where.day],
@@ -410,6 +412,7 @@ function joinRoutes() {
       placesTopicRoute,
     ]),
     talkRoute,
+    startRoute,
     dishRoute,
     phraseRoute.addChildren([repliesRoute]),
     buildUpRoute.addChildren([buildUpRepliesRoute]),

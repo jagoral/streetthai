@@ -21,13 +21,11 @@ export function VisitOpen({ onOpenChange, start }: VisitOpenProps) {
   const { dailyTalk: open, content, audio, db, metDays, openStorage, places } = context;
   const dailyTalk = use(open());
   const navigate = useNavigate();
-  const { voice: polite, hasStarted } = useLearner(db);
+  const { voice: polite } = useLearner(db);
   const [known] = useState(
     () => createLearnerLines({ openStorage, metDays, places, content }).read().taught,
   );
-  const [wasThere] = useState(
-    () => dailyTalk.firstVisit.read() === undefined && (hasStarted || known.size > 0),
-  );
+  const [wasThere] = useState(() => dailyTalk.firstVisit.read() === undefined && known.size > 0);
   const learner = useMemo<LearnerNow>(
     () => ({
       ...dailyTalk,

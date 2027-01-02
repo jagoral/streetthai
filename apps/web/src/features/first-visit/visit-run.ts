@@ -242,6 +242,9 @@ export function otherSoup(soup: Soup): Soup {
   return soup === "spicy" ? "mild" : "spicy";
 }
 
+/** What the two say until Ploy knows that the Learner has not eaten: three lines of theirs, and her question. */
+export const linesOfPloysTalk = ["hello", "im-good#2", "there-yet#1", "and-you"] as const;
+
 const learningSteps = {
   "say-hello": "hello",
   "say-not-yet": "there-yet#1",

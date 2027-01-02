@@ -1,4 +1,5 @@
 import {
+  afterFirstVisit,
   afterMove,
   linesIn,
   momentNow,
@@ -9,6 +10,14 @@ import {
   type TalkRecord,
 } from "@streetthai/talk";
 import { street } from "@streetthai/talk/street";
+import { bananaInDays } from "../src/features/first-visit/banana-in-days.ts";
+import {
+  newLinesOf,
+  startVisit,
+  taughtLines,
+  type FirstVisit,
+} from "../src/features/first-visit/visit-run.ts";
+import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
 import { changeTalk } from "../src/features/talk-page/change-talk.ts";
 import { talkWorld } from "../src/features/talk-page/talk-world.ts";
 import type { TodayName } from "../src/features/today/today-state.ts";
@@ -79,6 +88,18 @@ export async function talks(phone: TalkPhone, talking: Talking = {}): Promise<vo
 
 /** A phone in each state of *Today*. */
 export const phones: Readonly<Record<TodayName, () => Promise<TalkPhone>>> = {
+  new: async () => new TalkPhone(),
+  "from-old-app": async () => fromOldApp(["hello", "and-you"]),
+  "first-visit-left": async () => {
+    const phone = new TalkPhone();
+    phone.open().firstVisit.save({
+      ...startVisit("spicy", phone.day),
+      step: "falls-or-rises",
+      linesReady: ["hello", "there-yet#1"],
+    });
+    return phone;
+  },
+  "first-visit-done": () => heldFirstVisit(),
   before: async () => phoneBefore({ evening: 4 }),
   "big-talk-soon": async () =>
     phoneBefore({ evening: 7, knows: linesOfFirstWeeks.filter((line) => line !== "delicious") }),
@@ -104,6 +125,43 @@ export const phones: Readonly<Record<TodayName, () => Promise<TalkPhone>>> = {
   },
   "all-told": async () => phoneBefore({ evening: street.evenings.length + 1 }),
 };
+
+/** Somebody who learned these phrases before there were talks. */
+export function fromOldApp(phrases: readonly string[]): TalkPhone {
+  const phone = new TalkPhone();
+  const now = () => new Date(`${daysBefore(phone.day, 1)}T19:00:00`);
+  const metDays = createMetDaysStore(phone.openStorage, { now });
+  for (const id of phrases) metDays.meet(id);
+  return phone;
+}
+
+/** Somebody has just gone inside after their first visit. */
+export async function heldFirstVisit(
+  visit: Partial<FirstVisit> = {},
+  phone = new TalkPhone(),
+): Promise<TalkPhone> {
+  const dailyTalk = phone.open();
+  const learner = phone.learner(dailyTalk);
+  const texts = await phone.textsOf(dailyTalk, learner);
+  const before: FirstVisit = {
+    ...startVisit("spicy", phone.day),
+    said: taughtLines,
+    ...visit,
+    step: "go-inside",
+  };
+  const learned = newLinesOf(before);
+  changeTalk({ dailyTalk, texts, learner }, (record) =>
+    afterFirstVisit(record, {
+      world: talkWorld(texts, learner, undefined),
+      who: "ploy",
+      learned,
+      met: learned,
+    }),
+  );
+  dailyTalk.diary.tell(bananaInDays(phone.day));
+  dailyTalk.firstVisit.save({ ...before, step: "done" });
+  return phone;
+}
 
 export function openToday(
   phone: TalkPhone,

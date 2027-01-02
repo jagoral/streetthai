@@ -12,7 +12,7 @@ import { LinesInTurn } from "./lines-in-turn.tsx";
 import { Chip } from "./soup-screens.tsx";
 import { wordAlone, type VisitLine } from "./visit-lines.ts";
 import { useVisitNow } from "./visit-now.ts";
-import { linesForPloy, linesOfTurn, type TaughtLine } from "./visit-run.ts";
+import { linesForPloy, linesOfPloysTalk, linesOfTurn, type TaughtLine } from "./visit-run.ts";
 import { useVisitLine, WordsThatSound } from "./words-that-sound.tsx";
 
 /** "Ploy sits beside you", with the lines that somebody needs for her. */
@@ -20,9 +20,7 @@ export function BeforeTalk() {
   const { visit, lines, own, send } = useVisitNow();
   const { all: toGet } = linesForPloy(visit);
   const isOld = visit.from === "old-app";
-  const needed: readonly TaughtLine[] = isOld
-    ? ["hello", "im-good#2", "there-yet#1", "and-you"]
-    : toGet;
+  const needed: readonly TaughtLine[] = isOld ? linesOfPloysTalk : toGet;
   const hasNew = needed.some((line) => visit.fresh.includes(line));
   return (
     <>

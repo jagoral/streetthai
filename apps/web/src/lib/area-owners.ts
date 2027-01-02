@@ -1,6 +1,7 @@
 import type { LearnerSession, SessionStore } from "../billing/session-store.ts";
 import { parseStoredSession, sessionKey } from "../billing/session-store.ts";
 import { politeWordKey, startedKey } from "../db/learner-voice-store.ts";
+import { firstVisitKey } from "../features/first-visit/first-visit-key.ts";
 import { foodMemoryKey } from "../features/food/food-text.ts";
 import {
   areaKey,
@@ -209,8 +210,15 @@ function areasOf(all: AreaStorage, learnerId: string): readonly string[] {
     .filter((prefix) => all.getItem(prefix + removedKey) === null);
 }
 
-/** What somebody has before they learn anything. It may go to whoever signs in. */
-export const beforeLearning: ReadonlySet<string> = new Set([startedKey, politeWordKey]);
+/**
+ * What somebody has before they learn anything. It may go to whoever signs in. A soup of the first visit is one of them:
+ * what its lines leave behind is kept elsewhere.
+ */
+export const beforeLearning: ReadonlySet<string> = new Set([
+  startedKey,
+  politeWordKey,
+  firstVisitKey,
+]);
 
 /**
  * Whether an area holds more than that. Then the app looks into it for something to ask about. What Food keeps is never
