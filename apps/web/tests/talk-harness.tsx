@@ -42,7 +42,13 @@ export function talkWorld(isReduced = false): TalkWorld {
   };
 }
 
-const unmounts: (() => void)[] = [];
+const parts: MountedPart[] = [];
+
+interface MountedPart {
+  /** Draws it again, for which React first does everything that it put off. */
+  readonly draw: () => void;
+  readonly unmount: () => void;
+}
 
 /** Loads the styles and the fonts, and clears the page after each test. Call it once per test file. */
 export function useTalkPage(): void {
@@ -53,7 +59,7 @@ export function useTalkPage(): void {
     await loadFonts();
   });
   afterEach(() => {
-    for (const unmount of unmounts.splice(0)) unmount();
+    for (const { unmount } of parts.splice(0)) unmount();
     document.documentElement.classList.remove("dark");
     resetText();
   });
@@ -67,19 +73,36 @@ export function mountTalk(
   const container = document.createElement("div");
   document.body.append(container);
   const root = createRoot(container);
-  const show = (next: (voice: TalkVoice) => ReactNode) =>
-    flushSync(() => root.render(<Voiced world={world} part={next} />));
+  let shown: ReactNode;
+  const draw = () => flushSync(() => root.render(shown));
+  const show = (next: (voice: TalkVoice) => ReactNode) => {
+    shown = <Voiced world={world} part={next} />;
+    draw();
+  };
   show(part);
-  unmounts.push(() => {
-    root.unmount();
-    container.remove();
+  parts.push({
+    draw,
+    unmount: () => {
+      root.unmount();
+      container.remove();
+    },
   });
   return show;
 }
 
-/** Lets time pass, with a frame at least every 20 ms. */
-export function pass({ clock }: TalkWorld, ms: number): void {
-  for (let left = ms; left > 0; left -= 20) clock.advance(Math.min(20, left));
+/**
+ * Lets time pass, with a frame at least every 20 ms. React starts to count a moment after the page shows what it
+ * counts, so it catches up before the first frame, and after each one as in a browser. Throws when nothing counts.
+ */
+export function pass(world: TalkWorld, ms: number): void {
+  expectCounting(world);
+  for (let left = ms; left > 0; left -= 20) drawFrame(world, Math.min(20, left));
+}
+
+/** Nothing counts any more, so however long somebody waits, nothing happens by itself. */
+export function expectStill({ clock }: TalkWorld): void {
+  catchUp();
+  expect(clock.running).toBe(false);
 }
 
 /** Waits until so many clips have been asked for since the start. */
@@ -91,10 +114,11 @@ export async function expectStarted({ audio }: TalkWorld, clips: number): Promis
 export function soundTo(world: TalkWorld, { clip }: SpokenLine, position: number): void {
   const length = clip?.timing?.length;
   if (length === undefined) throw new Error("the clip has no timing");
+  expectCounting(world);
   const from = world.audio.clipTime()?.position ?? 0;
   for (let at = from; at < position; at += 0.02) {
     world.audio.setClipTime({ position: at, length });
-    world.clock.advance(20);
+    drawFrame(world, 20);
   }
 }
 
@@ -128,6 +152,20 @@ export async function allowMotion(): Promise<void> {
     await setMotion("reduce");
   });
   await setMotion("no-preference");
+}
+
+function expectCounting({ clock }: TalkWorld): void {
+  catchUp();
+  if (!clock.running) throw new Error("nothing counts the time that should pass");
+}
+
+function drawFrame({ clock }: TalkWorld, ms: number): void {
+  clock.advance(ms);
+  catchUp();
+}
+
+function catchUp(): void {
+  for (const { draw } of parts) draw();
 }
 
 async function setMotion(value: "reduce" | "no-preference"): Promise<void> {

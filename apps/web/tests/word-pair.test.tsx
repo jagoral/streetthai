@@ -3,6 +3,7 @@ import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { WordPair } from "../src/features/daily-talk/word-pair.tsx";
 import {
+  expectStill,
   mountTalk,
   pass,
   talkLine,
@@ -90,7 +91,7 @@ test("when the sound goes off in the middle, the second word stays silent and th
 
   await expect.element(theirs).not.toHaveAttribute("data-sounds");
   await expect.poll(() => heard, { interval: 4 }).toEqual(["both"]);
-  pass(world, 3000);
+  expectStill(world);
   expect(world.audio.parts).toHaveLength(1);
   expect(world.audio.part).toBeUndefined();
   expect(heard).toEqual(["both"]);
