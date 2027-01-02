@@ -1,9 +1,9 @@
 import type {
   Clip,
-  ErrandCard,
   LeftTalk,
   Minutes,
   Moment,
+  OpenToday,
   Place,
   TalkToday,
   ToldVoice,
@@ -12,6 +12,7 @@ import { anotherTalk } from "./another-talk.ts";
 import type { DiaryDay, DiaryEntry, TalkHeld } from "../days/diary-entry.ts";
 import type { LocalDay } from "../old-lines/met-days.ts";
 import type { HowToBegin } from "../talk-page/use-talk.ts";
+import { gainOf, type Gain, type LinesOfToday } from "./gain.ts";
 import { firstShown, type FirstDone, type FirstNow } from "./first-today.ts";
 
 /** All that decides what *Today* shows. */
@@ -32,6 +33,8 @@ export interface TodayNow {
   readonly meaningOf: (clip: Clip) => string | undefined;
   /** The voice of the Learner's own lines. */
   readonly voice: Clip["voice"];
+  /** What the talks asked for today, and what of it was said aloud. */
+  readonly lines?: Omit<LinesOfToday, "errand"> | undefined;
   /** The first visit, and what somebody brought from before it. */
   readonly first?: FirstNow | undefined;
 }
@@ -71,7 +74,10 @@ export interface TodayShown {
   /** Between the large button and the small ones. */
   readonly between?: string;
   readonly small: readonly TodayButton[];
-  readonly errand?: ErrandCard;
+  /** What they take with them from today. It stands over the question. */
+  readonly gain?: Gain;
+  /** What stays open after a whole talk, which has the headline. */
+  readonly next?: Pick<OpenToday, "question" | "recap">;
   /** What the Learner told today. It is in *My days* now. */
   readonly told?: DiaryDay;
   /** The whole talk that they held today. */
@@ -218,11 +224,13 @@ function afterTalk(now: TodayNow, told: DiaryDay | undefined): TodayShown {
   const { today, moment } = now;
   const { open, errand } = today;
   const gecko = moment?.kind === "done" ? moment.gecko : undefined;
+  const gain = gainOf({ ...linesOf(now), errand });
   return {
     is: errand === undefined ? "done" : "done-errand",
     onWall: errand === undefined,
-    ...(errand === undefined ? gecko !== undefined && { gecko } : { errand }),
-    ...(open !== undefined && { lead: "Done for now. Next time:" }),
+    ...(errand === undefined && gecko !== undefined && { gecko }),
+    ...(gain !== undefined && { gain }),
+    ...(open !== undefined && { lead: gain ? "Next time:" : "Done for now. Next time:" }),
     question: open?.question ?? "Done for now.",
     ...(told !== undefined && { told }),
     large: oneMoreTalk(now),
@@ -232,16 +240,22 @@ function afterTalk(now: TodayNow, told: DiaryDay | undefined): TodayShown {
 
 function afterWholeTalk(now: TodayNow, held: DiaryEntry & TalkHeld): TodayShown {
   const { open } = now.today;
+  const gain = gainOf({ ...linesOf(now), errand: undefined });
   return {
     is: "done-whole-talk",
     onWall: false,
     lead: "Done for now.",
     question: held.isFromMemory ? "You held a whole talk from memory." : "You held a whole talk.",
     held,
-    ...(open !== undefined && { note: `Next time: ${open.recap} ${open.question}` }),
+    ...(gain !== undefined && { gain }),
+    ...(open !== undefined && { next: open }),
     large: oneMoreTalk(now),
     small: [],
   };
+}
+
+function linesOf({ lines }: TodayNow): Omit<LinesOfToday, "errand"> {
+  return lines ?? { checked: [], wasSpoken: () => false };
 }
 
 /** After a Big Talk that waited, the Evening of this day is still to come. */

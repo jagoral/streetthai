@@ -1178,7 +1178,7 @@ test("another place, another person and a fifth sentence each begin a new screen
     ["door", "One. Two. Three. Four."],
     ["door", "Five."],
     ["rain", "In the rain. Ploy: hello#1"],
-    ["rain", "Golf: hello#1"],
+    ["rain", "Golf: hello#1 Golf nods."],
   ]);
 });
 

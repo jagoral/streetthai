@@ -203,8 +203,9 @@ describe("what comes of the choice", () => {
     expect(resultOf(picks("other", 1), true)).toBe("failed");
   });
 
-  test("leaves the right line unsaid for whoever only can't talk here", () => {
-    expect(resultOf(picks("own"), false)).toBe("unsaid");
+  test("is the same for whoever only can't talk here", () => {
+    expect(resultOf(picks("own"), false)).toBe("passed");
+    expect(resultOf(picks("own", 1), false)).toBe("unsure");
     expect(resultOf(picks("other"), false)).toBe("failed");
   });
 

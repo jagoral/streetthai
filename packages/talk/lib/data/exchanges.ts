@@ -44,7 +44,7 @@ export const exchanges: readonly Exchange[] = [
   ),
   question(
     "door",
-    "Early. Your landlady opens her door.",
+    "Your landlady opens her door.",
     you("slept-well"),
     says.landlady("slept-well#2"),
   ),
@@ -103,7 +103,7 @@ export const exchanges: readonly Exchange[] = [
   around("desk", "Ploy comes in and puts down her bag.", you("hello"), says.ploy("hello#1")),
   around(
     "stall",
-    "Noon. The cook waves you over.",
+    "The cook waves you over.",
     says.cook("im-good#2"),
     you(["ive-eaten", "eaten-already"]),
     says.cook("eaten-already#2"),
@@ -509,15 +509,15 @@ export const exchanges: readonly Exchange[] = [
 ];
 
 export const leadIns: readonly [LeadIn, ...LeadIn[]] = [
-  { place: "desk", to: "ploy", words: "Ploy has a minute, and she listens." },
-  { place: "stall", to: "cook", words: "The cook turns down the fire, so that she can hear you." },
-  { place: "motorbike", to: "driver", words: "The driver turns off his engine and listens." },
-  { place: "door", to: "landlady", words: "Your landlady puts her keys away and listens." },
-  { place: "door", to: "golf", words: "Golf has a moment, and he listens." },
-  { place: "dinner", to: "guest", words: "Somebody at the long table looks at you." },
+  { place: "desk", to: "ploy", words: "Ploy asks what you are learning." },
+  { place: "stall", to: "cook", words: "The cook asks what you are learning." },
+  { place: "motorbike", to: "driver", words: "The driver asks what you are learning." },
+  { place: "door", to: "landlady", words: "Your landlady asks what you are learning." },
+  { place: "door", to: "golf", words: "Golf asks what you are learning." },
+  { place: "dinner", to: "guest", words: "Somebody at the long table asks what you are learning." },
   {
     place: "rain",
     to: "cook",
-    words: "Everybody stands under the umbrella and waits. You have time.",
+    words: "Everybody stands under the umbrella. The cook asks what you are learning.",
   },
 ];

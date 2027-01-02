@@ -19,6 +19,7 @@ const names: readonly TodayName[] = [
   "new",
   "from-old-app",
   "first-visit-left",
+  "first-visit-done",
   "before",
   "big-talk-ready",
   "left",
@@ -35,7 +36,9 @@ async function show(name: TodayName): Promise<void> {
   await openToday(await phones[name]());
   await expect.poll(() => today()?.dataset["state"]).toBe(name);
   const isWhole = () =>
-    name !== "done-errand" || document.querySelector('[data-slot="line-row"]') !== null;
+    (name !== "first-visit-done" || document.querySelector("[data-practice]") !== null) &&
+    (document.querySelector('[data-slot="gain"]') === null ||
+      document.querySelector('[data-slot="line-row"]') !== null);
   await expect.poll(isWhole).toBe(true);
   await settle(document.body);
 }

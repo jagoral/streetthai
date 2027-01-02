@@ -130,7 +130,10 @@ export interface Course {
   readonly days: number;
   readonly silence?: number;
   readonly isSilent?: boolean;
+  readonly voice?: Clip["voice"];
   readonly watch?: (moment: Moment, day: number, evening: number) => void;
+  readonly plan?: (record: TalkRecord, day: number, evening: number) => void;
+  readonly after?: (owed: TalkRecord["owed"], before: LineMemory, day: number) => void;
 }
 
 export interface DayOfCourse {
@@ -164,10 +167,11 @@ export function walkCourse(course: Course, seed: number): readonly DayOfCourse[]
         evening,
         held,
         day: date,
-        voice: "female",
+        voice: course.voice ?? "female",
       } as const;
       const { minutes, isSilent = false } = course;
       record = startEvening({ record, world, minutes, random: chance, isSilent });
+      course.plan?.(record, day, evening);
       for (;;) {
         const moment = momentNow(record);
         if (moment === undefined) break;
@@ -178,6 +182,7 @@ export function walkCourse(course: Course, seed: number): readonly DayOfCourse[]
         if (move === undefined) break;
         record = afterMove(record, move, date);
       }
+      course.after?.(record.owed, world.memory, day);
       for (const fact of record.owed) {
         if (fact.kind === "line") memory.record(fact.line, fact.result, day);
         if (fact.kind === "evening") evening = Math.max(evening, fact.evening + 1);

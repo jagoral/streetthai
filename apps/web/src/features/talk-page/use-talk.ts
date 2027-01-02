@@ -82,7 +82,7 @@ export type HowToBegin = "evening" | "anew" | "one more";
 /** `undefined` until the words of the talks are there, which comes from the phone and takes a moment. */
 export function useTalk(source: TalkSource): Talk | undefined {
   const { dailyTalk, content, audio, voice, saved, country, random } = source;
-  const { store, lineMemory, talksDone, diary, switches, clips, learnNow } = dailyTalk;
+  const { store, lineMemory, talksDone, diary, switches, clips, learnNow, spokenToday } = dailyTalk;
   const record = useSyncExternalStore(store.subscribe, store.read, store.read);
   const isSilent = useDeviceSwitch(switches.neverSpeak);
   const onPhone = useOnPhone(dailyTalk);
@@ -199,10 +199,19 @@ export function useTalk(source: TalkSource): Talk | undefined {
         change(texts, (before) => again(texts, before, bigTalk) ?? before);
         onBegun();
       }),
-    send: (move) => change(texts, (before) => afterMove(before, move, diary.today())),
+    send: (move) => {
+      const line = "ms" in move && moment !== undefined ? lineToSay(moment) : undefined;
+      if (line !== undefined) spokenToday.note(line);
+      change(texts, (before) => afterMove(before, move, diary.today()));
+    },
     whole: (talk) => wholeTalk(record, talkWorld(texts, learner, has), talk),
     missIn: (line) => change(texts, (before) => afterMissedInTalk(before, line, diary.today())),
   };
+}
+
+function lineToSay(moment: Moment): LineId | undefined {
+  if (moment.kind === "speak") return moment.line;
+  return moment.kind === "grow" || moment.kind === "say-after" ? moment.clip?.line : undefined;
 }
 
 interface PhoneNow {

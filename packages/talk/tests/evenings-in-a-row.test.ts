@@ -237,7 +237,7 @@ describe("one minute a day", () => {
     const texts = short[6]?.moments.flatMap(textsOn);
     expect(texts).toEqual(
       expect.arrayContaining([
-        "She laughs. One small word got lost on the way.",
+        "She laughs. One small word got lost on the way: “not”.",
         "Now she knows how you eat. But she forgets every name.",
       ]),
     );

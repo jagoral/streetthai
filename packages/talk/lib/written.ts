@@ -8,6 +8,7 @@ import {
   roomBeside,
   type Due,
 } from "./beats.ts";
+import { linesOfExchange, toldLines, withClaims, type Claims } from "./claims.ts";
 import {
   compile,
   isPlace,
@@ -18,9 +19,9 @@ import {
   type Setting,
   type Workshop,
 } from "./compile.ts";
-import type { LineId } from "./lines.ts";
+import type { AnswerList, LineId } from "./lines.ts";
 import type { PersonId, Place } from "./people.ts";
-import { ownLinesIn, voicesIn } from "./script-lines.ts";
+import { allLinesIn, listsIn, ownLinesIn, voicesIn } from "./script-lines.ts";
 import {
   at,
   linesOf,
@@ -41,11 +42,11 @@ export interface TalkOfEvening {
 
 export function compileWritten(
   shop: Workshop,
-  { place: start, whole, notTonight = [] }: WrittenForm,
+  { place: start, whole, notTonight = [], tellsOf = [] }: WrittenForm,
   tonight: TalkOfEvening,
 ): readonly Part[] | undefined {
   const pieces = piecesOf(shop, whole, tonight.held);
-  let due = dueBeside(shop, pieces, { ...tonight, notTonight });
+  let due = dueBeside(shop, pieces, { ...tonight, notTonight, tellsOf });
   let here = place(start, { things: [], isEvening: false });
   const parts: Part[] = [{ beat: "answer", turns: [here] }];
   for (const [index, piece] of pieces.entries()) {
@@ -54,7 +55,7 @@ export function compileWritten(
     const made = compilePiece(shop, piece, { here, before, after, due });
     if (made === undefined) return undefined;
     parts.push({ beat: piece.beat, turns: made });
-    if (piece.is === "returns") due = afterReturns(due, made);
+    if (piece.is === "returns") due = afterReturns(shop, due, made);
     else here = made.findLast((turn) => turn.is === "place") ?? here;
   }
   return parts;
@@ -78,10 +79,12 @@ interface WrittenForm {
   readonly place: Place;
   readonly whole: Written;
   readonly notTonight?: readonly LineId[];
+  readonly tellsOf?: readonly string[];
 }
 
 interface BesideDue extends TalkOfEvening {
   readonly notTonight: readonly LineId[];
+  readonly tellsOf: readonly string[];
 }
 
 interface InBeat {
@@ -137,7 +140,7 @@ function compilePiece(
 function dueBeside(
   shop: Workshop,
   pieces: readonly Piece[],
-  { held, missing, notTonight }: BesideDue,
+  { held, missing, notTonight, tellsOf }: BesideDue,
 ): Due {
   const turns = pieces.flatMap((piece) => (piece.is === "turns" ? piece.turns : []));
   const spoken = held === undefined ? turns : [...turns, ...held.turns];
@@ -155,26 +158,44 @@ function dueBeside(
   };
   const besideIt = newBesideStory(shop, wanted).length;
   const room = roomBeside(shop, { ofStory: teaches.size, besideIt }) - ownDue;
+  const ofStory: Claims = new Map(
+    tellsOf.map((about) => [about, new Set(["what the story tells"])]),
+  );
   return {
     ...wanted,
     notTonight,
     askedInVisit: new Set(voicesIn(spoken)),
+    said: withClaims(shop.world, ofStory, [
+      ...toldLines(shop.world.scripts, allLinesIn(spoken)),
+      ...listsIn(spoken).flatMap((list) => linesOfList(shop, list)),
+    ]),
+    saidEarlier: ofStory,
     placesLeft: pieces.filter((piece) => piece.is === "returns").length,
     mistakes: turns.filter(isMistake).length,
     room: held === undefined ? room : Math.min(returnsBesideBigTalk, room),
   };
 }
 
+function linesOfList({ world }: Workshop, list: AnswerList): readonly LineId[] {
+  return world.library
+    .answersIn(list)
+    .flatMap(({ line, kinds = [] }) => [line, ...kinds.map((kind) => kind.line)])
+    .filter((line) => line !== undefined);
+}
+
 function isMistake(turn: Turn): boolean {
   return typeof turn === "object" && (turn.type === "mistaken" || turn.type === "plate");
 }
 
-function afterReturns(due: Due, made: readonly Planned[]): Due {
+function afterReturns(shop: Workshop, due: Due, made: readonly Planned[]): Due {
   const came = made.filter((turn) => turn.is === "exchange");
+  const lines = came.flatMap((one) => linesOfExchange(one.turns));
   const asked = came.flatMap(({ turns }) => questionsIn(turns));
   return {
     ...due,
     askedInVisit: new Set([...due.askedInVisit, ...asked]),
+    said: withClaims(shop.world, due.said, lines),
+    saidEarlier: withClaims(shop.world, due.saidEarlier, lines),
     besides: new Set([...due.besides, ...came.map(({ line }) => line)]),
     room: due.room - came.filter(({ needs }) => needs === "old-place").length,
     placesLeft: due.placesLeft - 1,

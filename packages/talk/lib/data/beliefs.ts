@@ -1,17 +1,22 @@
 import type { LineId } from "../lines.ts";
 import type { Belief } from "../script.ts";
 
+const eating = ["at the stall", "at a table"] as const;
+
 const hungry: Belief = {
+  fits: eating,
   who: ["cook"],
   line: "not-yet-hungry#1",
   believes: "You have eaten nothing.",
 };
 const fed: Belief = {
+  fits: ["at home", "at work", "on the way"],
   who: ["landlady", "golf"],
   line: "eaten-already#1",
   believes: "You have eaten already.",
 };
 const veryHot: Belief = {
+  fits: eating,
   who: ["cook"],
   line: "can-eat-spicy#2",
   believes: "You like it very hot.",
@@ -21,7 +26,12 @@ const noMango: Belief = {
   line: "dont-you-like-mango",
   believes: "You don't like mango.",
 };
-const bad: Belief = { who: ["cook"], line: "wasnt-it-good", believes: "You didn't like it." };
+const bad: Belief = {
+  fits: eating,
+  who: ["cook"],
+  line: "wasnt-it-good",
+  believes: "You didn't like it.",
+};
 const trip: Belief = {
   who: ["landlady", "golf", "cook"],
   line: "core-where-did-you-go-trip",
@@ -38,6 +48,7 @@ const further: Belief = {
   believes: "You want to go further.",
 };
 const stillHungry: Belief = {
+  fits: eating,
   who: ["golf", "cook"],
   line: "delicious#2",
   believes: "You are still hungry.",
@@ -46,8 +57,10 @@ const fineWeather: Belief = {
   who: ["golf", "cook"],
   line: "im-bored#1",
   believes: "The weather is fine.",
+  situation: "It has just begun to rain.",
 };
 const besideIt: Belief = {
+  fits: ["at the stall"],
   who: ["cook"],
   line: "see-that-one#1",
   believes: "You mean the one beside it.",

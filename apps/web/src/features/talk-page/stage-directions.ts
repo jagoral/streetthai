@@ -91,7 +91,7 @@ export const directions: Readonly<Record<string, Direction>> = {
     view: view(1.5, 0.3, 0.62),
   },
   "Six chillies go into the pan. Your eyes are watering already.": { place: "stall", view: pan() },
-  "She laughs. One small word got lost on the way.": {
+  "She laughs. One small word got lost on the way: “not”.": {
     place: "stall",
     view: view(1.35, 0.34, 0.5, 300),
   },

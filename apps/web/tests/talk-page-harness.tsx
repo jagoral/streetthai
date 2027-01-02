@@ -94,6 +94,7 @@ function Start({ isSoundMissing, onOpen, ...source }: StartProps) {
   return (
     <main className="bg-background">
       <div data-slot="talk-middle">
+        {shown.gain !== undefined && <p>Done for now. {shown.gain.title}</p>}
         {[shown.gecko, shown.lead, shown.said].map((text) => text && <p key={text}>{text}</p>)}
         <h1 ref={title} tabIndex={-1}>
           {shown.question}

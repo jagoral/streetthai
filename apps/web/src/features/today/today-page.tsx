@@ -16,8 +16,8 @@ import { Place, type PlacePicture } from "../daily-talk/place.tsx";
 import type { PlaceView } from "../daily-talk/place-view.ts";
 import { browserClock, type TalkClock } from "../daily-talk/talk-clock.ts";
 import { where } from "../three-places/where.ts";
-import { ErrandCard } from "./errand-card.tsx";
-import { HeldToday, KeptThing, ToldToday } from "./today-kept.tsx";
+import { GainCard } from "./gain-card.tsx";
+import { KeptThing, ToldToday } from "./today-kept.tsx";
 import { GeckoAtFirst } from "./gecko-at-first.tsx";
 import { talkChange } from "./talk-change.ts";
 import { lookOf, tellsOfTrouble } from "./today-look.ts";
@@ -44,13 +44,20 @@ export function TodayPage({
   const talk = useTalk(source);
   const navigate = useNavigate();
   const router = useRouter();
-  const { diary, length } = source.dailyTalk;
+  const { diary, length, lineMemory, spokenToday } = source.dailyTalk;
   const minutes = useSyncExternalStore(length.subscribe, length.read, length.read);
   const entries = useDiaryNow(diary)?.entries ?? nothingTold;
   const first = useFirstNow(source.dailyTalk, source.saved.length);
   const look = useMemo(
-    () => talk && lookOf(talk, { length: minutes, entries, first }),
-    [entries, first, minutes, talk],
+    () =>
+      talk &&
+      lookOf(talk, {
+        length: minutes,
+        entries,
+        first,
+        lines: { checked: lineMemory.read().checkedToday(), wasSpoken: spokenToday.has },
+      }),
+    [entries, first, lineMemory, minutes, spokenToday, talk],
   );
   const ahead = look && (look.shown.large.goesTo ?? "talk");
   useEffect(() => {
@@ -71,7 +78,7 @@ export function TodayPage({
     },
     [length, navigate, talk],
   );
-  const { told, held, errand, firstDone, saysWhere } = look?.shown ?? {};
+  const { told, held, gain, firstDone, saysWhere } = look?.shown ?? {};
   const banana =
     firstDone && entries.find(({ day, kind }) => kind === "day" && day === first.visit?.day);
   return (
@@ -90,11 +97,23 @@ export function TodayPage({
           />
         )
       }
-      onPicture={banana && <KeptThing entry={banana} entries={entries} />}
+      onPicture={
+        <>
+          {banana && (
+            <KeptThing entry={banana} entries={entries}>
+              Your banana. Now in My days.
+            </KeptThing>
+          )}
+          {held && (
+            <KeptThing entry={held} entries={entries}>
+              See it in My days
+            </KeptThing>
+          )}
+        </>
+      }
       ground={look?.ground}
       held={
         <>
-          {held !== undefined && <HeldToday held={held} entries={entries} />}
           {saysWhere && <WhereIsEverything saved={source.saved.length} />}
           {firstDone !== undefined && (
             <FirstDoneList
@@ -105,12 +124,8 @@ export function TodayPage({
           )}
         </>
       }
-      kept={
-        <>
-          {errand !== undefined && <ErrandCard {...errand} />}
-          {told !== undefined && <ToldToday told={told} entries={entries} />}
-        </>
-      }
+      gain={gain && <GainCard {...gain} />}
+      kept={told && <ToldToday told={told} entries={entries} />}
       hasTrouble={look?.trouble !== undefined}
       isSoundMissing={isSoundMissing}
       recordingsAhead={talk?.recordingsAhead}

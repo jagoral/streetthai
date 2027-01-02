@@ -154,8 +154,7 @@ function TappedTurn({ card, before, over, asks, showsMeaning, note, says, others
   const all = [...others, ...says].toSorted((one, other) => compare(idOf(one), idOf(other)));
 
   useAfter(voice.clock, isDone ? timeToSee : undefined, () => {
-    const how = speaking === "quietly" ? "unsaid" : hasMissed ? "wrong" : "right";
-    send({ type: "turn", how, help: "none" });
+    send({ type: "turn", how: hasMissed ? "wrong" : "right", help: "none" });
   });
 
   function choose(id: string): void {
