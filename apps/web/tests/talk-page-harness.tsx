@@ -1,9 +1,16 @@
 import type { Minutes } from "@streetthai/talk";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, onTestFinished } from "vitest";
 import { ClipPlaybackError, type ClipEnd, type PlayOptions } from "../src/audio/audio-player.ts";
 import type { DailyTalk } from "../src/features/talk-page/daily-talk.ts";
-import { TalkPage } from "../src/features/talk-page/talk-page.tsx";
+import {
+  TalkPage,
+  type LeftHow,
+  type TalkPageProps,
+} from "../src/features/talk-page/talk-page.tsx";
+import { useTalk, type TalkSource } from "../src/features/talk-page/use-talk.ts";
+import { lookOf } from "../src/features/today/today-look.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { catalog, daysBefore, TalkPhone } from "./talk-phone.ts";
@@ -52,6 +59,57 @@ export const linesOfFirstWeeks: readonly string[] = [
   "eaten-already",
 ];
 
+/** The talk, and before and after it the words and the buttons of *Today*, whose page has tests of its own. */
+function StartAndTalk(props: Omit<TalkPageProps, "onLeave">) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [isSoundMissing, setIsSoundMissing] = useState(false);
+  const leave = useCallback((how: LeftHow) => {
+    setIsSoundMissing(how.isSoundMissing);
+    setIsOpen(false);
+  }, []);
+  return isOpen ? (
+    <TalkPage {...props} onLeave={leave} />
+  ) : (
+    <Start {...props} isSoundMissing={isSoundMissing} onOpen={() => setIsOpen(true)} />
+  );
+}
+
+interface StartProps extends TalkSource {
+  isSoundMissing: boolean;
+  onOpen: () => void;
+}
+
+function Start({ isSoundMissing, onOpen, ...source }: StartProps) {
+  const talk = useTalk(source);
+  const { diary, length } = source.dailyTalk;
+  const title = useRef<HTMLHeadingElement>(null);
+  const isThere = talk !== undefined;
+  useEffect(() => {
+    if (isThere) title.current?.focus();
+  }, [isThere]);
+  if (talk === undefined) return null;
+  const { shown } = lookOf(talk, { length: length.read(), entries: diary.read().entries });
+  return (
+    <main className="bg-background">
+      <div data-slot="talk-middle">
+        {[shown.gecko, shown.lead, shown.said].map((text) => text && <p key={text}>{text}</p>)}
+        <h1 ref={title} tabIndex={-1}>
+          {shown.question}
+        </h1>
+        {shown.note}
+        {isSoundMissing && "The sounds of this talk are missing."}
+      </div>
+      <div data-slot="talk-foot">
+        {[shown.large, ...shown.small].map(({ words, minutes, how }) => (
+          <button key={words} type="button" onClick={() => talk.begin(minutes, how, onOpen)}>
+            {words}
+          </button>
+        ))}
+      </div>
+    </main>
+  );
+}
+
 /** The whole page of the Daily Talk, as a person uses it. */
 export class OpenTalk {
   readonly audio = new QuickVoices();
@@ -61,7 +119,6 @@ export class OpenTalk {
   readonly container = document.createElement("div");
   /** What the line memory got, as "hello passed". */
   readonly results: string[] = [];
-  leaves = 0;
   private readonly root = createRoot(this.container);
 
   constructor({
@@ -75,6 +132,7 @@ export class OpenTalk {
     if (phone.open().talksDone.nextEvening() < evening) {
       phone.finished(evening - 1);
       phone.knows(knows);
+      phone.held(evening);
       phone.hadTalk(daysBefore(phone.day, daysAway), evening - 1);
     }
     const talk = phone.open();
@@ -90,7 +148,7 @@ export class OpenTalk {
     };
     document.body.append(this.container);
     this.root.render(
-      <TalkPage
+      <StartAndTalk
         dailyTalk={this.talk}
         content={catalog}
         audio={this.audio}
@@ -99,7 +157,6 @@ export class OpenTalk {
         saved={[]}
         country={undefined}
         random={random}
-        onLeave={() => (this.leaves += 1)}
       />,
     );
     onTestFinished(() => this.close());

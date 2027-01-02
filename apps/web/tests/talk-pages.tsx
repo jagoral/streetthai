@@ -1,7 +1,9 @@
 import { lineWords } from "@streetthai/content";
 import type { ReactNode } from "react";
 import { NewLine, type NewLineEvent } from "../src/features/daily-talk/new-line.tsx";
-import { Place, type PlacePicture, type PlaceView } from "../src/features/daily-talk/place.tsx";
+import { Place, type PlacePicture } from "../src/features/daily-talk/place.tsx";
+import type { PlaceView } from "../src/features/daily-talk/place-view.ts";
+import type { TalkPlaceName } from "../src/features/daily-talk/talk-classes.ts";
 import { QuietButton } from "../src/features/daily-talk/quiet-button.tsx";
 import { SaidPage, type SaidPageEvent } from "../src/features/daily-talk/said-page.tsx";
 import { SpeakerCard, type Speaker } from "../src/features/daily-talk/speaker-card.tsx";
@@ -16,7 +18,6 @@ import {
   TalkGround,
   TalkScreen,
   ThaiWord,
-  type TalkPlaceName,
 } from "../src/features/daily-talk/talk-screen.tsx";
 import type { TalkVoice } from "../src/features/daily-talk/talk-voice.ts";
 import type { LineEnd } from "../src/features/daily-talk/use-line-voice.ts";

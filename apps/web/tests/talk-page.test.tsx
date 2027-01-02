@@ -71,7 +71,7 @@ test("rule 10: a strong line said without help goes straight on, and after Help 
   await helped.press("Help");
   await helped.speak();
   expect(wordsOfScreen(helped)).toContain("Tap a word. It does what it says.");
-  expect(tableIn(helped)).toBeInstanceOf(SVGElement);
+  await expect.poll(() => tableIn(helped), { interval: 4 }).toBeInstanceOf(SVGElement);
   expect(helped.results).toEqual([]);
   await helped.press("Go on");
   expect(helped.results).toEqual(["like-it-a-lot failed"]);
@@ -139,12 +139,8 @@ test("rule 23: who leaves comes back to the same screen, also after a restart wi
   expect(left.length).toBeGreaterThan(0);
   const words = wordsOfScreen(talk);
   await talk.press("Leave the talk");
-  expect(talk.leaves).toBe(0);
-  expect(wordsOfScreen(talk)).toMatch(/^You were with .+\.$/);
-  expect(namesOf(talk)).toEqual([
-    expect.stringMatching(/^Go on, \d minutes?$/),
-    "Begin this evening again",
-  ]);
+  expect(wordsOfScreen(talk)).toMatch(/^You were at /);
+  expect(namesOf(talk)).toEqual([expect.stringMatching(/^Go on, \d minutes?$/), "Begin again"]);
   await talk.press(/^Go on/);
   expect(wordsOfScreen(talk).replace(/You (told|asked) [^:]+: [^.?!]+[.?!] /, "")).toBe(words);
   talk.close();
@@ -166,7 +162,7 @@ test("an Evening that was left can begin again", async () => {
   await talk.speak();
   expect(wordsOfScreen(talk)).not.toContain(first);
   await talk.press("Leave the talk");
-  await talk.press("Begin this evening again");
+  await talk.press("Begin again");
   expect(wordsOfScreen(talk)).toContain(first);
   expect(talk.results).toEqual(["like-it-a-lot passed"]);
 });
@@ -382,15 +378,6 @@ test("a line that is asked from memory and has two right answers shows both afte
   await talk.speak();
   await talk.press("Go on");
   expect(talk.results.slice(before)).toEqual(["are-you-tired#2 unsure"]);
-});
-
-test("the last page has a line for tomorrow that somebody can hear", async () => {
-  const talk = await opened(3);
-  await walkToTheEnd(talk);
-  expect(wordsOfScreen(talk)).toContain("If you eat with somebody tomorrow: Have you eaten yet?");
-  const before = talk.audio.started.length;
-  await talk.press("Play");
-  expect(talk.audio.started.length).toBe(before + 1);
 });
 
 test("who comes back reads what they told, in the words that fit that day", async () => {

@@ -6,12 +6,14 @@ import {
   type TalkMemory,
   type TalkMemoryOptions,
 } from "../daily-talk/talk-memory.ts";
+import { createTalkLength, type TalkLength } from "../today/talk-length.ts";
 import { createLearnNext } from "../lines/learn-next.ts";
 import { createTalkStore, type TalkStore } from "./talk-store.ts";
 
 /** Everything that the Daily Talk keeps and asks of the phone. The composition root makes one. */
 export interface DailyTalk extends TalkMemory {
   readonly store: TalkStore;
+  readonly length: TalkLength;
   /** The lines behind "Learn it next", the next one first, as they are now. Another tab can have changed them. */
   readonly learnNow: () => readonly string[];
   readonly clips: ClipsAhead;
@@ -45,7 +47,14 @@ export function createDailyTalk(
     learnNext.refresh();
     return learnNext.read().ids;
   };
-  return { ...memory, store, learnNow, clips, signal };
+  return {
+    ...memory,
+    store,
+    learnNow,
+    length: createTalkLength(options.openDeviceStorage),
+    clips,
+    signal,
+  };
 }
 
 /** The Daily Talk of the app, which writes into what the other pages read. */

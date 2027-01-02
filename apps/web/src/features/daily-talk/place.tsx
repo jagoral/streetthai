@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import { cn } from "../../lib/utils.ts";
 import { Gecko, type GeckoMood, type WallThing } from "../street-pictures/gecko.tsx";
@@ -8,6 +8,7 @@ import {
   type StreetPictureName,
   type StreetThing,
 } from "../street-pictures/street-picture.tsx";
+import { cameraStyle, geckoRatio, type PlaceView } from "./place-view.ts";
 import { cameraTime } from "./talk-classes.ts";
 
 export type PlacePicture =
@@ -35,17 +36,6 @@ export type StreetScene = {
 export type StreetSceneName = {
   [Name in StreetPictureName]: "tile" extends StreetPictureFormat<Name> ? Name : never;
 }[StreetPictureName];
-
-/** What the camera shows of a picture. */
-export interface PlaceView {
-  /** 1 shows the whole width of the picture, and 2 half of it. A frame that is too high for that shows less. */
-  readonly zoom: number;
-  /** The point of the picture to look at, from 0 at the left and the top to 1. The edges of the picture stay outside. */
-  readonly x: number;
-  readonly y: number;
-  /** How high the picture stands on a phone of 844 px. On a smaller one it has the same share, and gives way to words. */
-  readonly height: number;
-}
 
 export interface PlaceProps {
   picture: PlacePicture;
@@ -159,7 +149,7 @@ function ShotView({
           "absolute top-0 left-0 w-full origin-top-left motion-safe:transition-[scale,translate]",
           cameraTime,
         )}
-        style={cameraStyle(picture, view)}
+        style={cameraStyle(picture.gecko === undefined ? 164 / 112 : geckoRatio, view)}
       >
         {picture.gecko === undefined ? (
           <StreetPicture
@@ -183,15 +173,6 @@ function ShotView({
       </div>
     </div>
   );
-}
-
-function cameraStyle({ gecko }: PlacePicture, { zoom, x, y }: PlaceView): CSSProperties {
-  const ratio = gecko === undefined ? 164 / 112 : 342 / 262;
-  const scale = `max(${zoom}, ${ratio} * tan(atan2(100cqh, 100cqw)))`;
-  const across = `clamp(100cqw - 100cqw * ${scale}, 50cqw - ${x * 100}cqw * ${scale}, 0px)`;
-  const high = 100 / ratio;
-  const down = `clamp(100cqh - ${high}cqw * ${scale}, 58cqh - ${y * high}cqw * ${scale}, 0px)`;
-  return { aspectRatio: ratio, scale, translate: `${across} ${down}` };
 }
 
 function sceneOf({ street }: PlacePicture): string {

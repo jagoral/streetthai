@@ -1,6 +1,7 @@
 import type { Moment, PersonId, Place } from "@streetthai/talk";
-import type { PlacePicture, PlaceView } from "../daily-talk/place.tsx";
-import type { TalkPlaceName } from "../daily-talk/talk-screen.tsx";
+import type { PlacePicture } from "../daily-talk/place.tsx";
+import type { PlaceView } from "../daily-talk/place-view.ts";
+import type { TalkPlaceName } from "../daily-talk/talk-classes.ts";
 import { pictureOf, sceneAt, wall, type Scene, type StoryNow } from "./scenes.ts";
 import { directions, type Direction } from "./stage-directions.ts";
 

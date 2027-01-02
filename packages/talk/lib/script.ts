@@ -425,6 +425,8 @@ export interface DaysBetween {
 export interface BigTalk {
   readonly id: string;
   readonly title: string;
+  /** After "One more new line, and", with "all from memory" behind it. */
+  readonly soon: string;
   readonly evening: number;
   readonly place: Place;
   readonly turns: Turns;

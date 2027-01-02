@@ -7,7 +7,7 @@ import { atTheDoor } from "./gifts.js";
 
 const COLOURS = {
   light: {
-    cast: "#d3dcb9",
+    cast: "#c3d0e4",
     paper: "#ffffff",
     side: "#eaf0f8",
     fold: "#d9e3f0",
@@ -16,7 +16,7 @@ const COLOURS = {
     mark: "#ffe3d6",
     knob: "#ffd76a",
     shade: "#123a52",
-    floorCast: "#4a8798",
+    floorCast: "#a5b7d1",
     case: "#b06d45",
     caseL: "#c98a5e",
     caseD: "#94553a",
@@ -45,7 +45,7 @@ const COLOURS = {
     boxD: "#ccd8e6",
   },
   dark: {
-    cast: "#34696c",
+    cast: "#0f2639",
     paper: "#f6f7fa",
     side: "#dfe6ef",
     fold: "#c9d4e2",
