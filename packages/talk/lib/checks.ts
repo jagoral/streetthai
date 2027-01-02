@@ -10,8 +10,14 @@ import type {
   Told,
   Turned,
 } from "./visit.ts";
+import type { LineId } from "./lines.ts";
 import type { ClipLength, KnownLine } from "./world.ts";
 import type { CheckResult } from "@streetthai/progress";
+
+export interface LineToChoose {
+  readonly line: LineId;
+  readonly does: "take-line" | "take-other";
+}
 
 export function canBeBelieved({ steps }: Pick<KnownLine, "steps">): boolean {
   return steps <= 3;
@@ -49,6 +55,14 @@ export function linesToTake({ check, help }: CheckState): RightLines | null {
   return help === "meaning" ? check.either : null;
 }
 
+export function linesToChoose({ check, help }: CheckState): readonly LineToChoose[] | null {
+  if (check.other === undefined || check.either !== null) return null;
+  if (help === "whole" || help === "read") return null;
+  const own = { line: check.line, does: "take-line" } as const;
+  const other = { line: check.other.line, does: "take-other" } as const;
+  return check.other.isFirst ? [other, own] : [own, other];
+}
+
 export function afterTurn(state: CheckState, turned: Turned): CheckState {
   return { ...state, turned, hasNodded: state.hasNodded || turned === "nodded" };
 }
@@ -64,7 +78,7 @@ export function resultOf(state: CheckState, isSilent: boolean): CheckResult {
   const hadMeaning = help === "meaning";
   const hadRead = help === "read";
   const missed = missedWord !== null;
-  if (help === "whole" || (hadMeaning && missed)) return "failed";
+  if (help === "whole" || (hadMeaning && missed) || state.tookOther) return "failed";
   if (turned === "nodded") {
     if (check.belief?.isRight !== true) return "failed";
     if (!isSilent) return "unsaid";
@@ -75,8 +89,8 @@ export function resultOf(state: CheckState, isSilent: boolean): CheckResult {
 }
 
 export function wentWell(state: CheckState): boolean {
-  const { turned, help, missedWord, hasNodded, isNew, check } = state;
-  if (isNew || help !== "none" || missedWord !== null) return false;
+  const { turned, help, missedWord, hasNodded, isNew, check, tookOther } = state;
+  if (tookOther || isNew || help !== "none" || missedWord !== null) return false;
   if (turned === "nodded") return check.belief?.isRight === true;
   return turned === "said" && !hasNodded;
 }

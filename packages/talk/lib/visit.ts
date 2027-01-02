@@ -193,6 +193,7 @@ export interface PlannedPlate {
 
 export interface ServedLine extends NearLine {
   readonly steps: KnownLine["steps"];
+  readonly other?: OtherLine;
 }
 
 export interface PlannedServed {
@@ -248,6 +249,12 @@ export interface Check {
   readonly belief: PlannedBelief | null;
   readonly means: string | null;
   readonly either: RightLines | null;
+  readonly other?: OtherLine;
+}
+
+export interface OtherLine {
+  readonly line: LineId;
+  readonly isFirst: boolean;
 }
 
 export interface PlannedBelief {
@@ -402,6 +409,7 @@ export interface CheckState {
   readonly hasNodded: boolean;
   readonly help: Help;
   readonly missedWord: number | null;
+  readonly tookOther?: true;
 }
 
 export type Help = "none" | "meaning" | "read" | "whole";

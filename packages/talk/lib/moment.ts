@@ -1,4 +1,12 @@
-import { asksForMissed, canLetPass, helpAfter, linesToTake, isPair, wentWell } from "./checks.ts";
+import {
+  asksForMissed,
+  canLetPass,
+  helpAfter,
+  linesToChoose,
+  linesToTake,
+  isPair,
+  wentWell,
+} from "./checks.ts";
 import type { Clip, LineId } from "./lines.ts";
 import type { Place, PlaceThing, Speaker } from "./people.ts";
 import type { TalkRecord } from "./record.ts";
@@ -42,6 +50,8 @@ export type Does =
   | "change"
   | "let-pass"
   | "tell-after-all"
+  | "take-line"
+  | "take-other"
   | "dont-say"
   | "not-this-time"
   | `help-${Help}`
@@ -121,6 +131,12 @@ export interface SpeakMoment extends Speaks, Means {
    */
   readonly either?: readonly ChoiceOption[];
   /**
+   * For whoever doesn't speak, in the place of `cannotTalk`: two lines that they know, and only `line` fits here. Show
+   * both by their sounds, with a way to hear them. Each `press` ends the turn, and the voice then says `line` in any
+   * case. Missing when they know no line that surely doesn't fit, and once the whole line stands there.
+   */
+  readonly toChoose?: readonly LineChoiceOption[];
+  /**
    * `meaning`: the English. `whole`: the whole line, with its voice and its tones. `read`: the same line, because of
    * `cannotHear`.
    */
@@ -132,6 +148,11 @@ export interface SpeakMoment extends Speaks, Means {
    * once it stands there.
    */
   readonly cannotHear?: Press;
+}
+
+export interface LineChoiceOption {
+  readonly clip: Clip;
+  readonly press: Press;
 }
 
 /** Never say on the page that they have it wrong. */
@@ -292,6 +313,10 @@ export function momentNow({ visit, street }: TalkRecord): Moment | undefined {
         line,
         press: press(pick(index)),
       }));
+      const toChoose = linesToChoose(now.state)?.map(({ line, does }) => ({
+        clip: { line, voice },
+        press: press(does),
+      }));
       return {
         ...speaks(now.isSecondTry),
         kind: "speak",
@@ -301,6 +326,7 @@ export function momentNow({ visit, street }: TalkRecord): Moment | undefined {
         ...(check.belief !== null && { belief: beliefShown(check.belief) }),
         ...(canLetPass(now.state) && { letPass: press("let-pass") }),
         ...(either !== undefined && { either }),
+        ...(toChoose !== undefined && { toChoose }),
         ...meansOf(check),
         helped: help,
         ...(help !== "whole" &&

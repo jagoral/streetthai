@@ -3,6 +3,7 @@ import {
   afterTurn,
   canLetPass,
   helpAfter,
+  linesToChoose,
   linesToTake,
   newLineState,
   resultOf,
@@ -134,8 +135,12 @@ function afterSpeaking(
     }
   }
   const { isSilent } = stage.visit;
+  const chosen =
+    now.kind === "speak"
+      ? linesToChoose(now.state)?.find((one) => does(move, one.does))?.does
+      : undefined;
   const isLongEnough = "ms" in move && move.ms >= leastTime(stage.visit, now);
-  if (!isLongEnough && !does(move, "cannot-talk")) {
+  if (!isLongEnough && chosen === undefined && !does(move, "cannot-talk")) {
     if (!("ms" in move)) return undefined;
     if (!now.isSecondTry) return show(stage, { ...now, isSecondTry: true });
   }
@@ -153,9 +158,9 @@ function afterSpeaking(
   const spoken = isSaid
     ? withLastTurn(withStreet(stage, { ...street, lastLine: line }), { line, means })
     : stage;
-  return now.kind === "grow"
-    ? afterGrowing(spoken, now.grow, turned)
-    : afterCheck(spoken, afterTurn(now.state, turned));
+  if (now.kind === "grow") return afterGrowing(spoken, now.grow, turned);
+  const state = afterTurn(now.state, turned);
+  return afterCheck(spoken, chosen === "take-other" ? { ...state, tookOther: true } : state);
 }
 
 function takeLine(
@@ -228,7 +233,7 @@ function afterCheck(stage: Stage, state: CheckState): Stage {
 function settled(stage: Stage, { state, day }: Pick<ShownLine, "state" | "day">): Stage {
   const { visit } = stage;
   const { line } = state.check;
-  const isFromMemory = visit.isFromMemory && state.help === "none";
+  const isFromMemory = visit.isFromMemory && state.help === "none" && !state.tookOther;
   return note(
     { ...stage, visit: { ...visit, isFromMemory } },
     { kind: "line", line, result: resultOf(state, visit.isSilent) },
@@ -639,6 +644,7 @@ function withPlate(stage: Stage, turn: PlannedPlate): Stage {
     belief,
     means: null,
     either: null,
+    ...(served.other !== undefined && { other: served.other }),
   };
   return withNext({ ...stage, visit: { ...visit, servedWord: served.word ?? null } }, [
     ...(turn.remembers === null ? [] : [turn.remembers]),

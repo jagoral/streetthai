@@ -65,6 +65,10 @@ export const ownLinesOfStory = readOnce((story: StoryScript): readonly LineId[] 
   ownLinesIn(turnsOfStory(story)).flatMap(linesOf),
 );
 
+export const ownLinesOfScripts = readOnce((scripts: Scripts): readonly LineId[] => [
+  ...new Set(linesIn(scripts).flatMap(({ line, by }) => (by === "learner" ? [line] : []))),
+]);
+
 export const peopleIn = readOnce((turns: Turns): readonly PersonId[] =>
   turns.flatMap(linesInTurn).flatMap(({ by }) => (by === "learner" ? [] : [by])),
 );
