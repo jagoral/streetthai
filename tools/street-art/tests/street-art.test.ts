@@ -1,8 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "vitest";
-import { CatFace } from "../../../apps/web/src/features/words/moving/cat-face.tsx";
-import { still } from "../../../apps/web/src/features/words/moving/still.ts";
 import { mergeThemes, parseDrawing, type Shape } from "../both-themes.ts";
 import { faultsOf } from "../check.ts";
 import { allDrawings, type Drawing } from "../drawings.ts";
@@ -60,10 +58,13 @@ test("every drawing keeps the rules", () => {
   expect(drawings.flatMap(faultsOf)).toEqual([]);
 });
 
-test("the cat looks out of round eyes, without the line of its sleeping eyes over them", () => {
-  const face = still(CatFace);
-  expect(face.match(/<circle[^>]* r="2.9"/g)).toHaveLength(2);
-  expect(face).not.toContain("M-12 -2C-10 1");
+test("no cat has open and sleeping eyes over each other, which looks like a heavy lid", () => {
+  const svgs = drawings.map(({ file, draw }) => ({ file, svg: draw("light") }));
+  const awake = svgs.filter(({ svg }) => /<circle[^>]* r="2\.9"/.test(svg));
+  const asleep = svgs.filter(({ svg }) => /M-12 ?-2C-10 1/.test(svg));
+  expect(awake).not.toEqual([]);
+  expect(asleep).not.toEqual([]);
+  expect(awake.filter((one) => asleep.includes(one)).map(({ file }) => file)).toEqual([]);
 });
 
 test.each([
