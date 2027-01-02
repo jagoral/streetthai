@@ -87,6 +87,7 @@ test("a Big Talk leaves no place for a due line, and the short form that comes i
   const talk = {
     id: "a-talk",
     title: "A talk",
+    soon: "you can have this talk",
     done: "It is in My days.",
     evening: tonight,
     place: "dinner" as const,

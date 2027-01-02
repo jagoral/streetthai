@@ -29,22 +29,35 @@ export interface PlaceHeaderProps {
 
 /** The head of one of the three places, with the way to Settings. A laptop has that in the rail. */
 export function PlaceHeader({ title }: PlaceHeaderProps) {
-  const { focusReturn } = useRouteContext({ from: "__root__" });
   return (
     <header className="flex min-h-15 items-center justify-between gap-3 pt-1">
       <h1 tabIndex={-1} className="text-ui-xl outline-none">
         {title}
       </h1>
-      <Link
-        to={settingsItem.to}
-        state={useHere(title)}
-        {...useOpener(focusReturn, "gear")}
-        aria-label={settingsItem.label}
-        className={cn(iconButtonClassName, "-mr-2.5 lg:hidden")}
-      >
-        <NavGlyph className="size-6">{settingsItem.outline}</NavGlyph>
-      </Link>
+      <WayToSettings from={title} className="-mr-2.5" />
     </header>
+  );
+}
+
+export interface WayToSettingsProps {
+  /** What the way back from Settings says. */
+  from: string;
+  className?: string;
+}
+
+/** The gear of one of the three places on a phone. */
+export function WayToSettings({ from, className }: WayToSettingsProps) {
+  const { focusReturn } = useRouteContext({ from: "__root__" });
+  return (
+    <Link
+      to={settingsItem.to}
+      state={useHere(from)}
+      {...useOpener(focusReturn, "gear")}
+      aria-label={settingsItem.label}
+      className={cn(iconButtonClassName, "lg:hidden", className)}
+    >
+      <NavGlyph className="size-6">{settingsItem.outline}</NavGlyph>
+    </Link>
   );
 }
 

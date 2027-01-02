@@ -90,6 +90,7 @@ export const bigTalks: readonly BigTalk[] = [
   {
     id: "lunch-with-ploy",
     title: "Lunch with Ploy",
+    soon: "you can have lunch with Ploy",
     done: "Your first whole talk is in My days.",
     evening: 8,
     place: "desk",
@@ -120,6 +121,7 @@ export const bigTalks: readonly BigTalk[] = [
   {
     id: "lunch-for-four",
     title: "Lunch for four",
+    soon: "you can have lunch with all four of them",
     done: "Lunch for four is in My days.",
     evening: 16,
     place: "lunch-four",
@@ -176,6 +178,7 @@ export const bigTalks: readonly BigTalk[] = [
   {
     id: "dinner-at-the-stall",
     title: "Dinner at the stall",
+    soon: "you can have dinner at the stall",
     done: "They ate it all, and nobody has said a word about it. Dinner at the stall is in My days.",
     evening: 25,
     place: "dinner",
@@ -229,6 +232,7 @@ export const bigTalks: readonly BigTalk[] = [
   {
     id: "ride-in-the-rain",
     title: "A ride home in the rain",
+    soon: "you can ride home in the rain",
     done: "Your ride home in the rain is in My days.",
     evening: 30,
     place: "motorbike",
@@ -257,6 +261,7 @@ export const bigTalks: readonly BigTalk[] = [
   {
     id: "air-con-is-broken",
     title: "The air con is broken",
+    soon: "you can call about the air con",
     done: "Your call about the air con is in My days.",
     evening: 35,
     place: "air-con",
@@ -284,6 +289,7 @@ export const bigTalks: readonly BigTalk[] = [
   {
     id: "at-the-market",
     title: "At the market",
+    soon: "you can talk at the market",
     done: "Your talk at the market is in My days.",
     evening: 40,
     place: "market",
@@ -314,6 +320,7 @@ export const bigTalks: readonly BigTalk[] = [
   {
     id: "you-are-late",
     title: "You are late",
+    soon: "you can call Golf from the traffic",
     done: "Your call with Golf is in My days.",
     evening: 47,
     place: "traffic",
@@ -338,6 +345,7 @@ export const bigTalks: readonly BigTalk[] = [
   {
     id: "saturday-with-golf",
     title: "Saturday with Golf and a friend",
+    soon: "you can spend Saturday with Golf",
     done: "Your Saturday with Golf is in My days.",
     evening: 55,
     place: "saturday",
@@ -368,6 +376,7 @@ export const bigTalks: readonly BigTalk[] = [
   {
     id: "dinner-at-ploys-home",
     title: "Dinner at Ploy's home",
+    soon: "you can have dinner at Ploy's home",
     done: "Dinner at Ploy's home is in My days.",
     evening: 64,
     place: "ploys-home",

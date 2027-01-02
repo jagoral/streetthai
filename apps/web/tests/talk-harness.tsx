@@ -5,7 +5,7 @@ import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeAll, expect, onTestFinished } from "vitest";
 import { cdp, type Locator } from "vitest/browser";
-import type { PlaceView } from "../src/features/daily-talk/place.tsx";
+import type { PlaceView } from "../src/features/daily-talk/place-view.ts";
 import { createTalkSwitches, type TalkSwitches } from "../src/features/daily-talk/talk-switches.ts";
 import { useTalkVoice, type TalkVoice } from "../src/features/daily-talk/talk-voice.ts";
 import globalCss from "../src/styles.css?inline";

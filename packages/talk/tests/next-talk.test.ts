@@ -48,6 +48,7 @@ const memoryWith = (due: number) =>
 const talkOf = (evening: number, lines: readonly LineId[]): BigTalk => ({
   id: `talk-of-${evening}`,
   title: "A talk",
+  soon: "you can have this talk",
   evening,
   place: "stall",
   turns: lines.map((line) => you(line)),

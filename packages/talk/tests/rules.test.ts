@@ -821,6 +821,7 @@ describe("a Big Talk", () => {
     const thereAndBack: BigTalk = {
       id: "there-and-back",
       title: "There and back",
+      soon: "you can have this talk",
       evening: 12,
       place: "desk",
       done: "That talk is in My days.",

@@ -73,13 +73,7 @@ export function startEvening(options: StartOptions): TalkRecord {
  */
 export function startOneMore(options: StartOptions): TalkRecord {
   const { record, world } = options;
-  const { visit } = record;
-  const goesOn =
-    visit !== null &&
-    isOpen(visit, world) &&
-    visit.evening === null &&
-    visit.plannedOn === world.day;
-  if (goesOn || isLeft(record, world)) return goingOn(options);
+  if (isOneMoreLeft(record, world) || isLeft(record, world)) return goingOn(options);
   return begin(record, planOneMore(withOwed(options)), world.day);
 }
 
@@ -115,6 +109,15 @@ export function isLeft(record: TalkRecord, world: TalkWorld): boolean {
     isOpen(visit, world) &&
     visit.evening === nextEvening(record, world) &&
     daysAway(street, world) < daysUntilComeback
+  );
+}
+
+export function isOneMoreLeft({ visit }: TalkRecord, world: TalkWorld): boolean {
+  return (
+    visit !== null &&
+    isOpen(visit, world) &&
+    visit.evening === null &&
+    visit.plannedOn === world.day
   );
 }
 
