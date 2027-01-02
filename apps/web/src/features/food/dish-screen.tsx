@@ -16,6 +16,7 @@ import { AddToOrder } from "./add-to-order.tsx";
 import { changeNote } from "./change-note.ts";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import type { FoodMemoryStore } from "./food-memory.ts";
+import { foodToday, type FoodPlace } from "./food-place.ts";
 import { useHowItStays } from "./how-it-stays.ts";
 import { LivingPlate } from "./living-plate.tsx";
 import { NewLineBelow } from "./new-line-below.tsx";
@@ -44,6 +45,8 @@ export interface DishScreenProps {
   food: FoodMemoryStore;
   /** Where the dish was opened. Back leads there. */
   search?: DishSearch;
+  /** Where the menu is that Back leads to when the dish was opened there. */
+  place?: FoodPlace | undefined;
   /** Hears that Back leads away. */
   onBack?: () => void;
 }
@@ -63,10 +66,11 @@ export function DishScreen({
   motion,
   food,
   search = {},
+  place = foodToday,
   onBack,
 }: DishScreenProps) {
   const { slug, kind, note } = dish;
-  const back = useWayBack(dishWayBack(search));
+  const back = useWayBack(dishWayBack(search, place.menu));
   const said = useDishOrder({ dish, changes, short }, voice, food);
   const { chosen, lines } = said;
   const playbackRate = useSlower(slower) ? slowerRate : 1;
@@ -89,14 +93,14 @@ export function DishScreen({
   const settled = useHydrated();
   const saying = useSaying();
   const learn = useRef<HTMLButtonElement>(null);
-  const place = useRef<number | undefined>(undefined);
+  const leftAt = useRef<number | undefined>(undefined);
   useLayoutEffect(() => {
-    if (saying.isOpen || place.current === undefined) return;
-    window.scrollTo({ top: place.current, behavior: "instant" });
+    if (saying.isOpen || leftAt.current === undefined) return;
+    window.scrollTo({ top: leftAt.current, behavior: "instant" });
   }, [saying.isOpen]);
   useEffect(() => {
-    if (saying.isOpen || place.current === undefined) return;
-    place.current = undefined;
+    if (saying.isOpen || leftAt.current === undefined) return;
+    leftAt.current = undefined;
     learn.current?.focus({ preventScroll: true });
   }, [saying.isOpen]);
 
@@ -183,7 +187,7 @@ export function DishScreen({
               ref={learn}
               type="button"
               onClick={() => {
-                place.current = window.scrollY;
+                leftAt.current = window.scrollY;
                 sound.stop();
                 saying.open();
               }}

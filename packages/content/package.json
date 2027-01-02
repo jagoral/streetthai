@@ -10,11 +10,13 @@
     "./lists": "./lists.ts",
     "./not-or-question": "./not-or-question.ts",
     "./order-lines": "./order-lines.ts",
+    "./phrase-pages": "./phrase-pages.ts",
     "./phrase-places": "./phrase-places.ts",
     "./replies": "./replies.ts",
     "./talk-lines": "./talk-lines.ts",
     "./topic-lines": "./topic-lines.ts",
-    "./verb-lines": "./verb-lines.ts"
+    "./verb-lines": "./verb-lines.ts",
+    "./word-pictures": "./word-pictures.ts"
   },
   "scripts": {
     "typecheck": "bun check",

@@ -31,6 +31,8 @@ export interface PhraseSwipeProps {
   /** The list that the neighbours stand in, unless it is Phrases. */
   list?: PhraseListName | undefined;
   hand?: Ref<PhraseSwipeHand>;
+  /** Whether a keyboard has a link to the phrase before, on a page whose own keys lead on through a Topic. */
+  hasLink?: boolean;
   onOpen: (card: PhraseCard) => void;
   /** Hears that the phrase goes on to a neighbour, before that one opens. */
   onLeave?: () => void;
@@ -51,6 +53,7 @@ export function PhraseSwipe({
   neighbours,
   list,
   hand,
+  hasLink = true,
   onOpen,
   onLeave,
   drawn,
@@ -195,7 +198,7 @@ export function PhraseSwipe({
           </div>
         )}
       </div>
-      {previous !== undefined && (
+      {hasLink && previous !== undefined && (
         <Link
           ref={backLink}
           to="/phrases/$id"

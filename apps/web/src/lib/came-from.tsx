@@ -142,5 +142,7 @@ declare module "@tanstack/react-router" {
     cameFrom?: CameFrom | undefined;
     /** Whether a way back led here, so that the page opens where the Learner left it. */
     isWayBack?: boolean;
+    /** Whether the key of the search led here, so that its field takes the focus. */
+    opensSearch?: boolean;
   }
 }

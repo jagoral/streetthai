@@ -5,6 +5,7 @@ import { createContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { mergeConfig, resolveConfig, type InlineConfig } from "vite";
 import { expect, test } from "vitest";
+import { where } from "../src/features/three-places/where.ts";
 import { BUILD_MODE } from "../src/build-mode.ts";
 import { loadBuildContent } from "../src/build-content.ts";
 import viteConfig, {
@@ -113,6 +114,27 @@ test("the page that stands in answers for the phrases of this version, and leave
   const others = ["/", "/phrases", "/phrases/", "/topics/shopping", "/api/v1/health", "/plans"];
   const addedLater = ["/phrases/added-later", ...known.map((route) => `${route}-too`)];
   expect([...others, ...addedLater].filter(standsIn)).toEqual([]);
+});
+
+test("the pages behind Phrases under /new open from the page that stands in, and the phone stores none of them", async () => {
+  const { phrases, topics, listDishes } = createContentCatalog(BUILD_MODE, committedLibrary);
+  const known = [
+    where.dishes,
+    ...phrases.map(({ id }) => where.phrase.replace("$id", id)),
+    ...topics.map(({ id }) => where.topic.replace("$id", id)),
+    ...(await listDishes()).map(({ slug }) => where.dish.replace("$slug", slug)),
+  ];
+  const { navigateFallbackAllowlist } = pwaOptions.workbox;
+  const standsIn = (path: string) => navigateFallbackAllowlist.some((one) => one.test(path));
+  for (const suffix of ["", "/", "?list=learned", "?place=eat"])
+    expect(known.filter((route) => !standsIn(`${route}${suffix}`))).toEqual([]);
+  const { filter } = tanstackStartOptions.prerender;
+  expect(known.filter((path) => filter({ path }))).toEqual([]);
+  expect(known.filter((path) => prerenderedRoutes.includes(path))).toEqual([]);
+  const others = [where.today, where.days, where.phrases, where.lines, where.practise];
+  const addedLater = known.map((route) => `${route}-too`);
+  expect([...others, ...addedLater].filter(standsIn)).toEqual([]);
+  expect(others.filter((path) => !filter({ path }))).toEqual([]);
 });
 
 test("the nested index.html workaround keys index.html by route (/ and a/b) under a PLATFORM comment", async () => {
