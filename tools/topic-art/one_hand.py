@@ -68,6 +68,27 @@ def where_set(lo=False):
     o+=P('M34 94L14 78L32 70L52 90Z','#e0b47c')+P('M126 94L146 78L128 70L108 90Z','#c99a60')+P('M34 92H126L122 100H38Z','#8c5a4e')+at(80,70,1.85,CAT_FACE)
     o+=P('M36 96H124V136Q124 142 118 142H42Q36 142 36 136Z','#d3a368')+P('M108 96H124V136Q124 142 118 142H108Z','#b98548')+P('M36 96H124L130 115H30Z','#e8c08c')+P('M36 115H124V119H36Z','#a87840')
     return o+E(56,97,12,8,COAT)+E(104,97,12,8,COAT),'leaf'
+def transport(lo=False):
+    "the bus of My days rides on a boat"
+    RED,RED2,GREEN='#e2583e','#b83f2c','#2f9a78'
+    o=R(0,122,160,38,'#6fb7c4')+R(0,122,160,5,'#a5d6dc')
+    w=lambda x:C(x,53,6.500,V('k'))+C(x,53,3.600,'#c3cfe0')+C(x,53,1.200,V('k'))
+    pane='#a9d3e0'
+    bus=P('M3 19Q4 12 11 12H63Q69 12 69 18V48Q69 53 64 53H3Z',RED)+P('M4 18H69V38H3Z',CREAM)+P('M3 48H69Q69 53 64 53H3Z',RED2)+R(66,42,3,5,'#ffb3a0',1)+R(64,49.500,7,3,'#93a2b8',1.500)+R(3,38,66,2.500,GREEN)+P('M6.500 21H14V36H5Z',pane)+R(17.500,21,9,15,pane,1.500)+R(56.500,21,9,15,pane,1.500)+R(29.500,16.500,24,21.500,pane,2)
+    bus+=at(41.500,29,.47,CAT_FACE)+R(28.500,37,26,2.500,'#c3cfe0',1.200)+C(6.500,45,2,YEL)+w(18)+w(54)
+    o+=at(20,10,1.68,bus)
+    o+=P('M6 96Q8 92 13 94L26 108H152Q156 108 154 112L143 142Q141 147 135 147H36Q29 147 26 141Z','#3f7fb8')+P('M6 96Q8 92 13 94L26 108H152Q156 108 154 112L152 117H22Q16 117 13 110Z',CREAM)
+    o+=C(50,131,9,V('w'))+S('M43.600 124.600L46.800 127.800M56.400 137.400L53.200 134.200M56.400 124.600L53.200 127.800M43.600 137.400L46.800 134.200','#e2583e',4.500)+C(50,131,4.200,'#3f7fb8')
+    return o+S('M8 152Q16 147 24 152T40 152M112 153Q120 148 128 153T144 153','#a5d6dc',3.500),'blue'
+def camera():
+    "a camera, 40 wide, hung from the middle of its top"
+    return R(-20,0,40,28,NAVY2,5)+R(-9,-5,18,8,NAVY2,3)+R(-20,8,40,12,'#e9836b')+C(0,14,10.500,'#e4ebf5')+C(0,14,7.500,'#263b55')+C(-2,12,2.200,'#ffffff')+R(10,2.500,6,3.500,YEL,1)
+def out_and_about(lo=False):
+    "a day out: the dachshund has a camera round its neck, and its coffee stands on its long back"
+    o=ground(128,(72,148,58))
+    o+=at(-58,147,1.32,DACHSHUND)+at(46,104,1.45,ICED_COFFEE.replace('#c3cfe0','#93a2b8'))
+    o+=S('M81 103Q88 111 97 110M82 105L87 117M97 110L107 117','#263b55',3.200)+at(97,115,.74,camera())
+    return o,'leaf'
 DISHES=pathlib.Path(__file__).resolve().parents[2]/'apps/web/src/features/food/pictures'
 PLATE={'rim':'w','plate':'b3','bowl':'b','spoon':'b'}
 def dish(name):
