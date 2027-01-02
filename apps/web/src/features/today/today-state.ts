@@ -248,7 +248,7 @@ function afterTalk(now: TodayNow, told: DiaryDay | undefined): TodayShown {
 }
 
 function afterWholeTalk(now: TodayNow, held: DiaryEntry & TalkHeld): TodayShown {
-  const { open } = now.today;
+  const { open, nextAbility } = now.today;
   const gain = gainOf({ ...linesOf(now), errand: undefined });
   return {
     is: "done-whole-talk",
@@ -259,7 +259,7 @@ function afterWholeTalk(now: TodayNow, held: DiaryEntry & TalkHeld): TodayShown 
       : "You held a whole talk.",
     held,
     ...(gain !== undefined && { gain }),
-    ...(open !== undefined && { next: open }),
+    ...(open !== undefined && { next: { ...open, recap: nextAbility ?? open.recap } }),
     large: oneMoreTalk(now),
     small: [],
   };

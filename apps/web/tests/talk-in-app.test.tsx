@@ -44,7 +44,7 @@ test("“Have this talk again” in My days leads to that talk, and its cross le
   await expect.element(page.getByText("A whole talk, once more:")).toBeVisible();
   await expect.element(title("Lunch with Ploy")).toBeVisible();
   await button("Start").click();
-  await expect.element(page.getByText(/You know every line of it/)).toBeVisible();
+  await expect.element(page.getByText(/You have met every line of it/)).toBeVisible();
   await button("Leave the talk").click();
   await expect.element(page.getByRole("link", { name: "Have this talk again" })).toBeVisible();
   expect(app.address()).toBe(lunch);

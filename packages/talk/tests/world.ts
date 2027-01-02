@@ -2,6 +2,7 @@ import { talkLineMeanings } from "@streetthai/content/talk-lines";
 import {
   momentNow,
   startEvening,
+  type AnswerToChoose,
   type KnownLine,
   type LineId,
   type LineMemory,
@@ -60,31 +61,7 @@ export function libraryOf(plays: (line: LineId) => boolean = () => true): TalkLi
       [1, 2, 3]
         .map((n) => ({ line: `${line}-${n}`, word: `word ${n}` }))
         .filter((one) => plays(one.line)),
-    answersIn: (list) =>
-      list === "dishes"
-        ? [
-            {
-              id: "khao-pad",
-              words: "fried rice",
-              line: "order-khao-pad",
-              kinds: [
-                {
-                  id: "order-khao-pad-chicken",
-                  name: "Chicken",
-                  words: "fried rice with chicken",
-                  line: "order-khao-pad-chicken",
-                },
-                {
-                  id: "khao-pad",
-                  name: "Just fried rice",
-                  words: "fried rice",
-                  line: "order-khao-pad",
-                },
-              ],
-            },
-            { id: "pizza", words: "pizza" },
-          ]
-        : [{ id: "market", words: "at the market", line: "where-off-to#2" }],
+    answersIn: (list) => (list === "dishes" ? dishes : days),
   };
 }
 
@@ -334,3 +311,25 @@ class NoVisitError extends Error {
 class EndlessVisitError extends Error {
   override readonly name = "EndlessVisitError";
 }
+
+const dishes: readonly AnswerToChoose[] = [
+  {
+    id: "khao-pad",
+    words: "fried rice",
+    line: "order-khao-pad",
+    kinds: [
+      {
+        id: "order-khao-pad-chicken",
+        name: "Chicken",
+        words: "fried rice with chicken",
+        line: "order-khao-pad-chicken",
+      },
+      { id: "khao-pad", name: "Just fried rice", words: "fried rice", line: "order-khao-pad" },
+    ],
+  },
+  { id: "pizza", words: "pizza" },
+];
+
+const days: readonly AnswerToChoose[] = [
+  { id: "market", words: "at the market", line: "where-off-to#2" },
+];

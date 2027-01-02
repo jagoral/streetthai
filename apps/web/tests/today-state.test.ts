@@ -16,7 +16,7 @@ const day = "2027-01-02";
 const mango = {
   last: "Golf brought you mango, and you told him:",
   said: "like-it-a-lot",
-  question: "What did the street make of it?",
+  question: "What did the others hear?",
   recap: "Golf brought you a mango, and you told him that you like it a lot.",
 } as const;
 
@@ -49,7 +49,7 @@ const usualButtons = ["Start the talk"];
 const openWords = {
   lead: "Golf brought you mango, and you told him:",
   said: "I like it a lot.",
-  question: "What did the street make of it?",
+  question: "What did the others hear?",
 };
 
 const noteOn = (nextEvening: number) => shown({}, { nextEvening }).note;
@@ -177,13 +177,15 @@ describe("every state of Today", () => {
   test("done after a whole talk: the talk is the headline, and there is no errand", () => {
     const errand = { line: "how-much", words: "If you buy something tomorrow:" };
     const entries = [{ ...talkHeld(day), id: "t", toldAt: 1 }];
-    const now = shown({ state: "done", errand }, { entries });
+    const nextAbility = "Tomorrow you ask a driver if he has eaten yet.";
+    const now = shown({ state: "done", errand, nextAbility }, { entries });
     expect(now).toMatchObject({
       is: "done-whole-talk",
       question: "A whole talk, and you never opened Help.",
       held: { id: "t" },
-      next: { question: mango.question, recap: mango.recap },
+      next: { question: mango.question, recap: nextAbility },
     });
+    expect(shown({ state: "done" }, { entries }).next?.recap).toBe(mango.recap);
     expect(now.gain).toBeUndefined();
     const { isFromMemory: _, ...withHelp } = talkHeld(day);
     const helped = shown({ state: "done" }, { entries: [{ ...withHelp, id: "t", toldAt: 1 }] });

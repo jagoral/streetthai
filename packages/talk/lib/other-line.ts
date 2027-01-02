@@ -1,4 +1,5 @@
 import {
+  answerTheSame,
   meanNearlyTheSame,
   onlyToGuests,
   onlyWhere,
@@ -6,6 +7,7 @@ import {
   ruledOutByAnOrder,
 } from "./data/second-lines.ts";
 import { linesAbout, topics, topicsAt, type Topic } from "./data/line-topics.ts";
+import { answerWith } from "./answers.ts";
 import { isPlayable, type Workshop } from "./compile.ts";
 import type { LineId } from "./lines.ts";
 import type { Place, Speaker } from "./people.ts";
@@ -14,13 +16,13 @@ import type { Check, LineUse, OtherLine, Part, Planned, PlannedLine, ServedLine 
 
 /**
  * Puts a second line beside each line that the Learner says from memory, for whoever doesn't speak: they choose between
- * the two. It is one that they know and that doesn't fit there, or that somebody mixed up with theirs. Two right answers
- * have none, and neither has an answer that the Learner picks only during the visit.
+ * the two. It is one that they have met and that doesn't fit there, or that somebody mixed up with theirs. Where two
+ * answers are right, or the Learner picks theirs only during the visit, it fits none of them.
  */
 export function withOtherLines(shop: Workshop, parts: readonly Part[]): readonly Part[] {
   const choosing: Choosing = {
     shop,
-    known: knownLines(shop),
+    ...metLines(shop),
     inVisit: new Set(parts.flatMap(({ turns }) => ownLinesPlanned(turns))),
     taken: new Set(),
   };
@@ -35,6 +37,7 @@ export function withOtherLines(shop: Workshop, parts: readonly Part[]): readonly
 interface Choosing {
   readonly shop: Workshop;
   readonly known: readonly LineId[];
+  readonly heard: readonly LineId[];
   readonly inVisit: ReadonlySet<LineId>;
   /** The second lines of this visit so far. */
   readonly taken: Set<LineId>;
@@ -50,13 +53,19 @@ interface Asked extends Heard {
   readonly to: Speaker | null;
 }
 
-function knownLines({ world }: Workshop): readonly LineId[] {
-  return ownLinesOfScripts(world.scripts).filter(
+/** The lines that the Learner says somewhere and has met already, the ones that they know and the ones that they heard. */
+function metLines({ world, street }: Workshop): Pick<Choosing, "known" | "heard"> {
+  const own = ownLinesOfScripts(world.scripts).filter(
     (line) =>
       world.ownLines?.[line] === undefined &&
-      !world.memory.knownLine(line).isNew &&
       world.library.lengthOf({ line, voice: world.voice }) !== undefined,
   );
+  const isKnown = (line: LineId) => !world.memory.knownLine(line).isNew;
+  const met = new Set(street.met);
+  return {
+    known: own.filter(isKnown),
+    heard: own.filter((line) => !isKnown(line) && met.has(line)),
+  };
 }
 
 function ownLinesPlanned(turns: readonly Planned[]): readonly LineId[] {
@@ -165,7 +174,6 @@ function throughUse(choosing: Choosing, { use, to }: PlannedLine, heard: Heard):
 }
 
 function withOther(choosing: Choosing, check: Check, here: Asked): Check {
-  if (check.either !== null || check.asked !== null) return check;
   const line = check.belief?.clip.line ?? here.line;
   const other = secondLine(choosing, check, { ...here, line });
   return other === undefined ? check : { ...check, other: placed(choosing, other) };
@@ -173,22 +181,62 @@ function withOther(choosing: Choosing, check: Check, here: Asked): Check {
 
 /**
  * What somebody mixed up with their line comes first, and then an answer that the story rules out. Under the English it
- * can also be another line that one says to this person here. There is none rather than one that nobody would say.
+ * can also be another line that one says to this person here. A line that they know comes before one that they have only
+ * heard, and one that hasn't stood there lately before one that has.
  */
 function secondLine(choosing: Choosing, check: Check, here: Asked): LineId | undefined {
-  const { shop, known } = choosing;
+  const { shop, known, heard } = choosing;
+  const right = rightLines(shop, check);
   const mixedUp = lineMixedUp(shop, check);
   if (mixedUp !== undefined && isRested(choosing, mixedUp)) return mixedUp;
-  const contrary = check.belief?.isRight === true ? [] : ruledOutBeside(shop, check.line);
-  const untrue = known.filter((one) => contrary.includes(one));
-  return (
-    mostRested(choosing, check.line, untrue) ??
-    (check.showsMeaning ? lineThatMeansElse(choosing, check, here) : undefined)
+  const [first = [], ...others] = right.map((one) => ruledOutBeside(shop, one));
+  const untrue = new Set(
+    first.filter((one) => !right.includes(one) && others.every((lines) => lines.includes(one))),
   );
+  const ways = [known, heard].flatMap((lines) => [
+    once(() => [lines.filter((one) => untrue.has(one))]),
+    ...(check.showsMeaning ? [once(() => linesThatMeanElse(choosing, right, lines, here))] : []),
+  ]);
+  for (const stands of [isRested, isNotTaken, isAny]) {
+    for (const isAlike of [true, false]) {
+      for (const linesOfWay of ways) {
+        const found = firstFound(linesOfWay(), (lines) =>
+          mostRested(choosing, check.line, lines, { stands, isAlike }),
+        );
+        if (found !== undefined) return found;
+      }
+    }
+  }
+  return undefined;
+}
+
+type LinesOfWay = () => readonly (readonly LineId[])[];
+
+function once(make: LinesOfWay): LinesOfWay {
+  let made: ReturnType<LinesOfWay> | undefined;
+  return () => (made ??= make());
+}
+
+function firstFound(
+  all: readonly (readonly LineId[])[],
+  find: (lines: readonly LineId[]) => LineId | undefined,
+): LineId | undefined {
+  for (const lines of all) {
+    const found = find(lines);
+    if (found !== undefined) return found;
+  }
+  return undefined;
+}
+
+/** Each line that is right here: both answers where two are, and every answer that the Learner can have picked before. */
+function rightLines({ answersTo }: Workshop, { line, either, asked }: Check): readonly LineId[] {
+  const others = either?.lines.map((one) => one.line) ?? [];
+  const picked = asked === null ? [] : (answersTo.get(asked) ?? []);
+  return [...new Set([line, ...others, ...picked])];
 }
 
 function ruledOutBeside(shop: Workshop, line: LineId): readonly LineId[] {
-  return ruledOut[line] ?? (isOrder(shop, line) ? ruledOutByAnOrder : []);
+  return ruledOut[line] ?? (isDish(shop, line) ? ruledOutByAnOrder : []);
 }
 
 function lineMixedUp(shop: Workshop, { belief, line }: Check): LineId | undefined {
@@ -225,6 +273,14 @@ function placed({ shop, taken }: Choosing, line: LineId): OtherLine {
   return { line, isFirst: shop.random() < 0.5 };
 }
 
+function isAny(): boolean {
+  return true;
+}
+
+function isNotTaken({ taken }: Choosing, line: LineId): boolean {
+  return !taken.has(line);
+}
+
 /** It hasn't stood beside another line in this visit, or in the last one. */
 function isRested({ shop, taken }: Choosing, line: LineId): boolean {
   return !taken.has(line) && visitsSince(shop, line) > 1;
@@ -237,23 +293,25 @@ function visitsSince({ street }: Workshop, line: LineId): number {
 
 function isSaidHere(shop: Workshop, line: LineId, { place, to }: Asked): boolean {
   if (onlyToGuests.includes(line)) return to?.id === "guest";
-  const bound = isOrder(shop, line)
-    ? (["buying"] as const)
-    : topics.filter((topic) => onlyWhere[topic]?.includes(line) === true);
+  const bound = isOrder(shop, line) ? (["buying"] as const) : (boundByLine.get(line) ?? []);
   return bound.length === 0 || bound.some((topic) => topicsAt[place].includes(topic));
 }
 
-function lineThatMeansElse(choosing: Choosing, { line }: Check, here: Asked): LineId | undefined {
-  const { shop, known } = choosing;
-  const near = [line, ...(here.line === undefined ? [] : [here.line])];
+function linesThatMeanElse(
+  { shop }: Choosing,
+  right: readonly LineId[],
+  lines: readonly LineId[],
+  here: Asked,
+): readonly (readonly LineId[])[] {
+  const near = [...right, ...(here.line === undefined ? [] : [here.line])];
   const open = near.flatMap((one) => topicsIn(shop, one));
-  const apart = known.filter(
-    (one) =>
-      isSaidHere(shop, one, here) &&
-      !meanNearlyTheSame.some((same) => same.includes(line) && same.includes(one)),
-  );
-  const isClose = (one: LineId) => !isAboutNoneOf(shop, one, open);
-  return mostRested(choosing, line, apart.filter(isClose)) ?? mostRested(choosing, line, apart);
+  const same = new Set([...right, ...right.flatMap((line) => sameByLine.get(line) ?? [])]);
+  const apart = lines.filter((one) => !same.has(one) && isSaidHere(shop, one, here));
+  return [apart.filter((one) => !isAboutNoneOf(shop, one, open)), apart];
+}
+
+function isDish(shop: Workshop, line: LineId): boolean {
+  return isOrder(shop, line) || answerWith(shop.world.library, "dishes", line) !== undefined;
 }
 
 function isOrder({ world }: Workshop, line: LineId): boolean {
@@ -269,39 +327,64 @@ function isAboutNoneOf(shop: Workshop, line: LineId, open: readonly Topic[]): bo
   return !topicsIn(shop, line).some((topic) => open.includes(topic));
 }
 
-/** Of the lines that are a question as this one is, or none as it is, the one that hasn't stood there for longest. */
+interface Standing {
+  readonly stands: (choosing: Choosing, line: LineId) => boolean;
+  /** Only lines that are a question as this one is, or none as it is. */
+  readonly isAlike: boolean;
+}
+
 function mostRested(
   choosing: Choosing,
   line: LineId,
   lines: readonly LineId[],
+  { stands, isAlike }: Standing,
 ): LineId | undefined {
   const { shop, inVisit } = choosing;
   const { library, voice } = shop.world;
   const syllables = (one: LineId) => library.lengthOf({ line: one, voice })?.syllables ?? 0;
   const length = syllables(line);
   const isQuestion = library.isQuestion(line);
-  const found = lines
-    .filter(
-      (one) => one !== line && isRested(choosing, one) && library.isQuestion(one) === isQuestion,
-    )
-    .map((one) => ({
-      one,
-      cost:
-        Number(inVisit.has(one)) * longAgo -
-        visitsSince(shop, one) +
-        Math.abs(syllables(one) - length),
-    }))
-    .toSorted((first, next) => first.cost - next.cost)[0]?.one;
+  let found: LineId | undefined;
+  let least = Number.POSITIVE_INFINITY;
+  for (const one of lines) {
+    if (one === line || !stands(choosing, one)) continue;
+    if (isAlike && library.isQuestion(one) !== isQuestion) continue;
+    const cost =
+      Number(inVisit.has(one)) * longAgo -
+      visitsSince(shop, one) +
+      Math.abs(syllables(one) - length);
+    if (cost >= least) continue;
+    found = one;
+    least = cost;
+  }
   if (found !== undefined) isPlayable(shop, { line: found, voice });
   return found;
 }
 
-const topicsByLine: ReadonlyMap<LineId, readonly Topic[]> = topicsOfLines();
+const topicsByLine = topicsByLineIn(linesAbout);
 
-function topicsOfLines(): ReadonlyMap<LineId, readonly Topic[]> {
+/** The places where a line has to be, such as a stall for the price. */
+const boundByLine = topicsByLineIn(onlyWhere);
+
+/** With each line all lines that mean nearly the same, or that answer the same question. */
+const sameByLine = linesTogether([...meanNearlyTheSame, ...answerTheSame]);
+
+function topicsByLineIn(
+  lines: Readonly<Partial<Record<Topic, readonly LineId[]>>>,
+): ReadonlyMap<LineId, readonly Topic[]> {
   const found = new Map<LineId, readonly Topic[]>();
   for (const topic of topics) {
-    for (const line of linesAbout[topic]) found.set(line, [...(found.get(line) ?? []), topic]);
+    for (const line of lines[topic] ?? []) found.set(line, [...(found.get(line) ?? []), topic]);
+  }
+  return found;
+}
+
+function linesTogether(
+  groups: readonly (readonly LineId[])[],
+): ReadonlyMap<LineId, readonly LineId[]> {
+  const found = new Map<LineId, readonly LineId[]>();
+  for (const group of groups) {
+    for (const line of group) found.set(line, [...(found.get(line) ?? []), ...group]);
   }
   return found;
 }

@@ -56,7 +56,7 @@ export function linesToTake({ check, help }: CheckState): RightLines | null {
 }
 
 export function linesToChoose({ check, help }: CheckState): readonly LineToChoose[] | null {
-  if (check.other === undefined || check.either !== null) return null;
+  if (check.other === undefined || (check.either !== null && help === "meaning")) return null;
   if (help === "whole" || help === "read") return null;
   const own = { line: check.line, does: "take-line" } as const;
   const other = { line: check.other.line, does: "take-other" } as const;
@@ -74,7 +74,7 @@ export function servedAfter({ check: { belief }, turned }: CheckState): PlannedS
 
 export function resultOf(state: CheckState, isSilent: boolean): CheckResult {
   const { check, turned, help, missedWord, hasNodded, isNew } = state;
-  if (isNew) return turned === "said" ? "unsure" : "unsaid";
+  if (isNew) return "unsure";
   const hadMeaning = help === "meaning";
   const hadRead = help === "read";
   const missed = missedWord !== null;

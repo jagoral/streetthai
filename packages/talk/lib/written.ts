@@ -2,18 +2,21 @@ import {
   dueAnywhere,
   dueHere,
   isBelieved,
+  lookingBack,
   questionsIn,
   returnsBesideBigTalk,
   newBesideStory,
   roomBeside,
   type Due,
+  type DueHere,
 } from "./beats.ts";
-import { linesOfExchange, toldLines, withClaims, type Claims } from "./claims.ts";
+import { lastingLines, linesOfExchange, toldLines, withClaims, type Claims } from "./claims.ts";
 import {
   compile,
   isPlace,
   ownLine,
   place,
+  story,
   turnsFor,
   whoSpeaks,
   type Setting,
@@ -33,7 +36,7 @@ import {
   type Written,
   type WrittenTurn,
 } from "./script.ts";
-import type { Beat, Part, Planned, PlannedPlace } from "./visit.ts";
+import type { Beat, Part, Planned, PlannedExchange, PlannedPlace } from "./visit.ts";
 
 export interface TalkOfEvening {
   readonly held: BigTalk | undefined;
@@ -54,11 +57,12 @@ export function compileWritten(
     const after = speakerAfter(pieces.slice(index + 1));
     const made = compilePiece(shop, piece, { here, before, after, due });
     if (made === undefined) return undefined;
-    parts.push({ beat: piece.beat, turns: made });
+    parts.push({ beat: piece.beat, turns: made.turns });
     if (piece.is === "returns") due = afterReturns(shop, due, made);
-    else here = made.findLast((turn) => turn.is === "place") ?? here;
+    else here = made.turns.findLast((turn) => turn.is === "place") ?? here;
   }
-  return parts;
+  const earlier = lookingBack(shop, due.earlier);
+  return earlier.length === 0 ? parts : [{ beat: "comes-back", turns: earlier }, ...parts];
 }
 
 export function hasPlaceForTalk({ whole }: WrittenForm): boolean {
@@ -68,11 +72,19 @@ export function hasPlaceForTalk({ whole }: WrittenForm): boolean {
 export function compileBigTalk(shop: Workshop, talk: BigTalk): readonly Planned[] | undefined {
   const setting: Setting = { grows: "nothing", isUnaided: true };
   const first = compile(shop, talk.turns, setting);
-  const again = shop.minutes === 6 ? compile(shop, talk.turns.filter(isSaidAloud), setting) : [];
+  const again = shop.minutes === 6 ? compile(shop, talkAlone(talk.turns), setting) : [];
   if (first === undefined || again === undefined) return undefined;
   const last = first.findLastIndex(({ is }) => is === "line") + 1;
   const held: Planned = { is: "held", talk: talk.id };
-  return [place(talk.place), ...first.slice(0, last), held, ...first.slice(last), ...again];
+  const before = again.length === 0 ? [] : [story(onceMore)];
+  return [
+    place(talk.place),
+    ...first.slice(0, last),
+    held,
+    ...first.slice(last),
+    ...before,
+    ...again,
+  ];
 }
 
 interface WrittenForm {
@@ -119,22 +131,26 @@ function compilePiece(
   shop: Workshop,
   piece: Piece,
   { here, before, after, due }: AroundPiece,
-): readonly Planned[] | undefined {
+): DueHere | undefined {
   switch (piece.is) {
     case "turns": {
       const grows = shop.hasRoomForNew ? "anything" : "nothing";
       const setting: Setting = { grows, ...(after !== undefined && { to: after }) };
-      return compile(shop, piece.turns, setting);
+      return withoutLookBack(compile(shop, piece.turns, setting));
     }
     case "talk":
-      return compileBigTalk(shop, piece.talk);
+      return withoutLookBack(compileBigTalk(shop, piece.talk));
     case "returns": {
       const who = piece.who ?? before ?? after;
-      const made =
-        who === undefined ? dueAnywhere(shop, due) : dueHere(shop, due, { place: here.place, who });
-      return [...made, here];
+      if (who === undefined) return withoutLookBack([...dueAnywhere(shop, due), here]);
+      const made = dueHere(shop, due, { place: here.place, who });
+      return { ...made, turns: [...made.turns, here] };
     }
   }
+}
+
+function withoutLookBack(turns: readonly Planned[] | undefined): DueHere | undefined {
+  return turns && { turns, earlier: [] };
 }
 
 function dueBeside(
@@ -165,11 +181,13 @@ function dueBeside(
     ...wanted,
     notTonight,
     askedInVisit: new Set(voicesIn(spoken)),
-    said: withClaims(shop.world, ofStory, [
+    said: withClaims(shop.world, new Map([...ofStory, ...ofYesterday]), [
       ...toldLines(shop.world.scripts, allLinesIn(spoken)),
       ...listsIn(spoken).flatMap((list) => linesOfList(shop, list)),
     ]),
     saidEarlier: ofStory,
+    earlier: [],
+    tells: tellsOf,
     placesLeft: pieces.filter((piece) => piece.is === "returns").length,
     mistakes: turns.filter(isMistake).length,
     room: held === undefined ? room : Math.min(returnsBesideBigTalk, room),
@@ -187,17 +205,23 @@ function isMistake(turn: Turn): boolean {
   return typeof turn === "object" && (turn.type === "mistaken" || turn.type === "plate");
 }
 
-function afterReturns(shop: Workshop, due: Due, made: readonly Planned[]): Due {
+function afterReturns(shop: Workshop, due: Due, { turns: made, earlier }: DueHere): Due {
   const came = made.filter((turn) => turn.is === "exchange");
-  const lines = came.flatMap((one) => linesOfExchange(one.turns));
-  const asked = came.flatMap(({ turns }) => questionsIn(turns));
+  const told = earlier
+    .filter(({ isForOther }) => isForOther !== true)
+    .flatMap(({ turns }) => linesOfExchange(shop.world, turns));
+  const isOld = ({ line }: Pick<PlannedExchange, "line">) =>
+    !shop.world.memory.knownLine(line).isNew;
+  const lines = came.flatMap((one) => linesOfExchange(shop.world, one.turns));
+  const asked = [...came, ...earlier].flatMap(({ turns }) => questionsIn(turns));
   return {
     ...due,
     askedInVisit: new Set([...due.askedInVisit, ...asked]),
-    said: withClaims(shop.world, due.said, lines),
-    saidEarlier: withClaims(shop.world, due.saidEarlier, lines),
-    besides: new Set([...due.besides, ...came.map(({ line }) => line)]),
-    room: due.room - came.filter(({ needs }) => needs === "old-place").length,
+    said: withClaims(shop.world, due.said, [...lines, ...lastingLines(shop.world, told)]),
+    saidEarlier: withClaims(shop.world, due.saidEarlier, [...lines, ...told]),
+    earlier: [...due.earlier, ...earlier],
+    besides: new Set([...due.besides, ...[...came, ...earlier].map(({ line }) => line)]),
+    room: due.room - [...came, ...earlier].filter(isOld).length,
     placesLeft: due.placesLeft - 1,
     mistakes: due.mistakes + came.filter(({ turns }) => turns.some(isBelieved)).length,
   };
@@ -283,8 +307,20 @@ function turnsOf(piece: Piece): Turns {
   }
 }
 
-function isSaidAloud(turn: Turn): boolean {
-  return typeof turn === "object" && ["you", "says", "quote", "at", "first-of"].includes(turn.type);
+/** What is said aloud, and the sentence right before a line of the Learner, which says why they say it. */
+function talkAlone(turns: Turns): Turns {
+  return turns.filter((turn, index) => {
+    if (typeof turn === "object") return saidAloud.has(turn.type);
+    const next = turns[index + 1];
+    return typeof next === "object" && next.type === "you";
+  });
 }
 
+const saidAloud: ReadonlySet<string> = new Set(["you", "says", "quote", "at", "first-of"]);
+
 const mostNewBesideTalkLine = 1;
+
+/** The last Evening has told what the Learner did yesterday, so only a look back asks about it. */
+const ofYesterday: Claims = new Map([["day", new Set(["what the last Evening tells"])]]);
+
+const onceMore = "Now only the talking, once more from the start.";
