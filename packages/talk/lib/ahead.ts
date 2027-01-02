@@ -114,11 +114,20 @@ export function wholeTalk(
   const talk = world.scripts.bigTalks.find((one) => one.id === id);
   const shop = openShop({ record, world, minutes: 3, random: () => 0 }, world.evening);
   const turns = (talk && compileBigTalk(shop, talk)) ?? [];
-  return turns.flatMap((turn): readonly LineOfTalk[] => {
-    if (turn.is === "voice") {
-      return [{ clip: { line: turn.line, voice: turn.voice }, by: turn.who }];
+  let hasMoved = false;
+  let since: string | undefined;
+  return turns.flatMap((turn, index): readonly LineOfTalk[] => {
+    if (turn.is === "place") hasMoved = index > 0;
+    if (turn.is === "story" && hasMoved) {
+      since = turn.text;
+      hasMoved = false;
     }
-    return turn.is === "line" ? [{ clip: { line: turn.use.line, voice: world.voice } }] : [];
+    if (turn.is !== "voice" && turn.is !== "line") return [];
+    const before = since !== undefined && { since };
+    since = undefined;
+    return turn.is === "voice"
+      ? [{ clip: { line: turn.line, voice: turn.voice }, by: turn.who, ...before }]
+      : [{ clip: { line: turn.use.line, voice: world.voice }, ...before }];
   });
 }
 
@@ -126,6 +135,8 @@ export interface LineOfTalk {
   readonly clip: Clip;
   /** Missing for the Learner. */
   readonly by?: Speaker;
+  /** What happened before it, where the talk went to another place: "The food comes, and you try it." */
+  readonly since?: string;
 }
 
 export type WorldBeforeLines = Omit<TalkWorld, "library">;

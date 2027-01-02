@@ -57,6 +57,8 @@ export interface KnownLine {
   readonly isDue: boolean;
   /** True until the first check, also for a line that was heard on one day. One that was heard on more days is known. */
   readonly isNew: boolean;
+  /** A check has planned its return. Otherwise it was only heard, and waits for a free place. */
+  readonly isChecked: boolean;
 }
 
 export function createLineMemory(
@@ -108,9 +110,11 @@ function knownLines(
   const standing = (id: string) => standingOf(withDaysMet(lines.get(id), met.get(id)), today);
   return {
     knownLine(anyId) {
-      const line = standing(currentLineId(anyId));
-      if (line === undefined) return { steps: 0, isDue: false, isNew: true };
-      return { steps: line.steps, isDue: line.dueOn <= today, isNew: false };
+      const id = currentLineId(anyId);
+      const line = standing(id);
+      if (line === undefined) return { steps: 0, isDue: false, isNew: true, isChecked: false };
+      const { steps, dueOn } = line;
+      return { steps, isDue: dueOn <= today, isNew: false, isChecked: lines.has(id) };
     },
     due() {
       const all = [...new Set([...lines.keys(), ...met.keys()])].flatMap((id) => {

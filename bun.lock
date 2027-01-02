@@ -33,6 +33,7 @@
         "@streetthai/env": "workspace:*",
         "@streetthai/logging": "workspace:*",
         "@streetthai/progress": "workspace:*",
+        "@streetthai/talk": "workspace:*",
         "@streetthai/ui": "workspace:*",
         "@tanstack/react-router": "catalog:",
         "@tanstack/react-start": "catalog:",

@@ -47,3 +47,8 @@ export const dayPictureWords: Readonly<Record<DayPicture, string>> = {
   sea: "the sea",
   skytrain: "the Skytrain",
 };
+
+/** The names of all pictures of a day, in the order of the list above. */
+export const dayPictures = Object.keys(dayPictureWords).filter(
+  (name): name is DayPicture => name in dayPictureWords,
+);
