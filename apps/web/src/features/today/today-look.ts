@@ -7,7 +7,7 @@ import { todayShown, type TodayNow, type TodayShown } from "./today-state.ts";
 import type { PlacePicture } from "../daily-talk/place.tsx";
 
 /** What *Today* shows for this talk: its words, and the picture of what they are about. */
-export function lookOf(talk: Talk, now: Pick<TodayNow, "length" | "entries" | "first">) {
+export function lookOf(talk: Talk, now: Pick<TodayNow, "length" | "entries" | "first" | "lines">) {
   const { today, moment, nextEvening, day, lines, voice } = talk;
   const shown = todayShown({
     ...now,

@@ -215,3 +215,10 @@ test("the button that one sees gets the tap, in the very moment in which it can 
   expect(await tapped).toBeInstanceOf(HTMLButtonElement);
   await expect.poll(app.address).toBe("/new/talk");
 });
+
+test("the lines behind the one of today stand in a sheet, each with its use", async () => {
+  await isOpen("done-errand");
+  await button(/^\d+ more$/).click();
+  await expect.element(page.getByRole("dialog", { name: "You know these" })).toBeVisible();
+  await expect.poll(() => page.getByRole("dialog").getByText(/^If /).elements().length).not.toBe(0);
+});

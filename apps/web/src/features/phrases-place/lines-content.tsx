@@ -107,16 +107,14 @@ function LearnedLines({ place }: ShownLinesProps) {
   const all = useHearAll(ids);
   if (lines.learned.length === 0) {
     return (
-      <Note>
-        {"A line comes here when you have said it from memory in your talks on two days."}
-      </Note>
+      <Note>{"A line comes here when you knew it from memory in your talks on two days."}</Note>
     );
   }
   return (
     <>
       <Note>
         {
-          "You said these from memory in your talks on two days or more, or you learned them in your Topics. The app can’t hear you, so you are the judge."
+          "You knew these from memory in your talks on two days or more, or you learned them in your Topics. The app can’t hear you, so you are the judge."
         }
       </Note>
       <button

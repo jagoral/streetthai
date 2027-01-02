@@ -19,7 +19,9 @@ export interface TodayViewProps {
   ground?: TalkPlaceName | undefined;
   /** The way to the whole talk of today. */
   held?: ReactNode;
-  /** What stands over the button after a talk: the line for tomorrow, and the picture of today. */
+  /** What they take with them from today. */
+  gain?: ReactNode;
+  /** What stands over the button after a talk: the picture of today. */
   kept?: ReactNode;
   /** Something hangs on the tail of the gecko. His picture is higher then, and he speaks only after he has looked at it. */
   hasTrouble?: boolean;
@@ -42,6 +44,7 @@ export function TodayView({
   onPicture,
   ground = "stairs",
   held,
+  gain,
   kept,
   hasTrouble = false,
   isSoundMissing = false,
@@ -71,18 +74,25 @@ export function TodayView({
     window.addEventListener("keydown", press, { signal: listening.signal });
     return () => listening.abort();
   }, []);
-  const { gecko, lead, said, note, errand } = shown ?? {};
+  const { gecko, lead, said, note, next } = shown ?? {};
+  const isGain = shown?.gain !== undefined;
+  const isDone = isGain || shown?.firstDone !== undefined;
+  const isWhole = shown?.is === "done-whole-talk";
   const isMore = shown?.large.words === anotherTalk;
   const pictureHeight =
-    errand !== undefined || shown?.firstDone !== undefined
-      ? heights.errand
-      : hasTrouble
-        ? heights.trouble
-        : gecko !== undefined
-          ? heights.gecko
-          : note !== undefined
-            ? heights.manyWords
-            : heights.usual;
+    shown?.firstDone !== undefined
+      ? heights.firstDone
+      : isGain
+        ? gecko === undefined
+          ? heights.gain
+          : heights.gainOnWall
+        : hasTrouble
+          ? heights.trouble
+          : gecko !== undefined
+            ? heights.gecko
+            : note !== undefined
+              ? heights.manyWords
+              : heights.usual;
   return (
     <main
       data-slot="today"
@@ -132,22 +142,58 @@ export function TodayView({
         </p>
       )}
       <div className="flex flex-1 flex-col pr-[max(24px,env(safe-area-inset-right,0px))] pl-[max(24px,env(safe-area-inset-left,0px))] lg:my-auto lg:w-full lg:max-w-124 lg:flex-none lg:px-12 lg:py-10">
-        <div className={"flex-1 pt-6 pb-5 compact:pt-5 compact:pb-3 lg:flex-none lg:pt-0"}>
+        <div className={"flex-1 pt-6 pb-5 compact:pt-3 compact:pb-2.5 lg:flex-none lg:pt-0"}>
+          {isGain && !isWhole && (
+            <div className="grid gap-2.5 pb-5 compact:gap-2 compact:pb-3">
+              <p className="text-ui-lead text-muted-foreground">
+                Done for now.{shown.gain?.title !== undefined && ` ${shown.gain.title}:`}
+              </p>
+              {gain}
+            </div>
+          )}
           {lead !== undefined && (
             <p className="text-ui-lead text-balance text-muted-foreground">{lead}</p>
           )}
           {said !== undefined && <p className="text-ui-lead font-medium text-balance">{said}</p>}
-          <h1 tabIndex={-1} className={cn(questionClassName, lead !== undefined && "mt-2")}>
+          <h1
+            tabIndex={-1}
+            className={cn(
+              questionClassName,
+              lead !== undefined && "mt-2",
+              isDone && "compact:mt-1 compact:text-[1.375rem]/[1.2]",
+            )}
+          >
             {shown === undefined ? <Waiting /> : shown.question}
           </h1>
           {held}
+          {isWhole && isGain && (
+            <div className="mt-4 grid gap-2 compact:mt-2.5">
+              {shown.gain?.title !== undefined && (
+                <p className="text-ui-lead text-muted-foreground">{shown.gain.title}:</p>
+              )}
+              {gain}
+            </div>
+          )}
+          {next !== undefined && (
+            <div className="mt-5 compact:mt-3">
+              <p className="text-ui-lead text-muted-foreground">Next time:</p>
+              <h2 className="text-ui-xl font-medium text-balance compact:text-ui-lg">
+                {next.question}
+              </h2>
+              <p className="mt-1 text-ui-note text-pretty text-muted-foreground">{next.recap}</p>
+            </div>
+          )}
           {note !== undefined && (
             <p className="mt-3 text-ui-lead text-pretty text-muted-foreground">{note}</p>
           )}
           {isSoundMissing && <SoundMissing />}
         </div>
         <div data-slot="today-foot" className="grid shrink-0 gap-2.5 pb-4">
-          {kept}
+          {kept !== undefined && (
+            <div className={cn("empty:hidden", isGain && gecko !== undefined && "compact:hidden")}>
+              {kept}
+            </div>
+          )}
           <button
             ref={startButton}
             type="button"
@@ -242,7 +288,9 @@ const heights = {
   manyWords: "h-[clamp(6rem,calc(88dvh-25.8rem),50dvh)]",
   gecko: "h-[clamp(6rem,calc(51dvh-11rem),50dvh)]",
   trouble: "h-[clamp(6rem,calc(68dvh-14rem),50dvh)]",
-  errand: "h-[clamp(5rem,calc(60.8dvh-18.3rem),50dvh)]",
+  gain: "h-[clamp(5rem,calc(60.8dvh-18.3rem),50dvh)]",
+  gainOnWall: "h-[clamp(11rem,calc(51dvh-13rem),50dvh)]",
+  firstDone: "h-[clamp(6rem,calc(60.8dvh-20.5rem),50dvh)]",
 } as const;
 
 const questionClassName =
