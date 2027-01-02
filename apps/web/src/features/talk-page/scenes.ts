@@ -1,0 +1,207 @@
+import type { PersonId, Place, Speaker } from "@streetthai/talk";
+import { street } from "@streetthai/talk/street";
+import type { PlacePicture, PlaceView, StreetSceneName } from "../daily-talk/place.tsx";
+import type { Speaker as SpeakerShown } from "../daily-talk/speaker-card.tsx";
+import type { TalkPlaceName } from "../daily-talk/talk-screen.tsx";
+import type { TalkHeld } from "../days/diary-entry.ts";
+import type { GeckoMood, WallThing } from "../street-pictures/gecko.tsx";
+
+/** One place of the street as a page shows it. */
+export interface Scene {
+  readonly picture: PlacePicture;
+  readonly ground: TalkPlaceName;
+  /** Where the thing of the person who speaks is, from 0 at the left edge to 1. */
+  readonly pointsTo: number;
+  /** Close on that thing, and wider. */
+  readonly close: PlaceView;
+  readonly wide: PlaceView;
+}
+
+/** How far the story is, as far as the pictures tell it. */
+export interface StoryNow {
+  /** The Evening that runs, or the one that comes next while none does. */
+  readonly evening: number;
+  readonly isRunning: boolean;
+}
+
+/** The place where somebody is. `door` is the door of whoever stands there: the Learner's own, or Golf's. */
+export function sceneAt(place: Place, who: PersonId | undefined, story: StoryNow): Scene {
+  if (place === "door" && who !== "golf") return wallScene(story);
+  return place === "door" && !knowsGolfsSecret(story) ? shutDoor : scenes[place];
+}
+
+function knowsGolfsSecret({ evening, isRunning }: StoryNow): boolean {
+  return isRunning ? evening >= 5 : evening > 5;
+}
+
+/** The wall beside the Learner's own door, where the gecko sits and the envelope hangs for some days. */
+export function wallScene(story: StoryNow): Scene {
+  return hasEnvelope(story) ? wallWithEnvelope : wall;
+}
+
+/** The picture of that wall with the gecko in another mood. */
+export function wallPicture(story: StoryNow, mood: GeckoMood): PlacePicture {
+  return { gecko: mood, things: hasEnvelope(story) ? ["envelope"] : [] };
+}
+
+function hasEnvelope({ evening, isRunning }: StoryNow): boolean {
+  return isRunning ? evening >= 14 && evening <= 17 : evening >= 15 && evening <= 17;
+}
+
+/** What *My Days* says about a Big Talk, and the picture that it has there. */
+export function bigTalkInDays(id: string): Pick<TalkHeld, "name" | "picture"> {
+  const talk = street.bigTalks.find((one) => one.id === id);
+  const first = talk?.place ?? "desk";
+  const { picture } = scenes[first === "desk" ? "lunch-two" : first];
+  return {
+    name: talk?.title ?? id,
+    picture: picture.street ?? "ploy/lunch-two",
+  };
+}
+
+/** The round picture of a person. Nobody that the Learner only hears has one. */
+export function shownSpeaker({ id, name, from }: Speaker, story: StoryNow): SpeakerShown {
+  const picture = id === "golf" && !knowsGolfsSecret(story) ? "profiles/golf-door" : profiles[id];
+  return {
+    name,
+    ...(picture !== undefined && { picture }),
+    ...(from !== undefined && { role: from }),
+  };
+}
+
+const profiles: Readonly<Record<PersonId, SpeakerShown["picture"]>> = {
+  ploy: "profiles/ploy",
+  cook: "profiles/cook",
+  driver: "profiles/driver",
+  golf: "profiles/golf",
+  landlady: "profiles/landlady",
+  mint: "profiles/mint",
+  beam: "profiles/beam",
+  seller: "profiles/seller",
+  guest: "profiles/guest",
+  bank: undefined,
+  daughter: undefined,
+  colleague: undefined,
+  somebody: undefined,
+};
+
+function view(zoom: number, x: number, y: number, height = usualHeight): PlaceView {
+  return { zoom, x, y, height };
+}
+
+const usualHeight = 340;
+
+function onStreet(name: StreetSceneName, scene: Omit<Scene, "picture">): Scene {
+  return { ...scene, picture: { street: name } };
+}
+
+function onWall(things: readonly WallThing[]): Scene {
+  return {
+    picture: { gecko: "asks", things },
+    ground: "stairs",
+    pointsTo: 0.82,
+    close: view(1.33, 0.7, 0.44),
+    wide: view(1.12, 0.6, 0.5),
+  };
+}
+
+const wall = onWall([]);
+const wallWithEnvelope = onWall(["envelope"]);
+const shutDoor: Scene = {
+  ...wall,
+  close: view(2.1, 0.95, 0.6),
+  wide: view(1.9, 0.95, 0.5),
+};
+
+const scenes: Readonly<Record<Place, Scene>> = {
+  desk: onStreet("ploy/desk", {
+    ground: "desk",
+    pointsTo: 0.82,
+    close: view(2, 0.86, 0.5),
+    wide: view(1.35, 0.66, 0.36),
+  }),
+  "lunch-two": onStreet("ploy/lunch-two", {
+    ground: "stall",
+    pointsTo: 0.7,
+    close: view(1.9, 0.7, 0.3),
+    wide: view(1.25, 0.5, 0.5),
+  }),
+  "lunch-four": onStreet("ploy/lunch-four", {
+    ground: "desk",
+    pointsTo: 0.6,
+    close: view(1.5, 0.5, 0.5),
+    wide: view(1.2, 0.5, 0.5),
+  }),
+  market: onStreet("trips/market", {
+    ground: "stall",
+    pointsTo: 0.5,
+    close: view(1.5, 0.5, 0.5),
+    wide: view(1.15, 0.5, 0.5),
+  }),
+  rain: onStreet("stall/rain", {
+    ground: "stall",
+    pointsTo: 0.4,
+    close: view(1.45, 0.42, 0.5),
+    wide: view(1.15, 0.5, 0.5),
+  }),
+  stall: onStreet("stall/stall", {
+    ground: "stall",
+    pointsTo: 0.4,
+    close: view(1.7, 0.8, 0.5),
+    wide: view(1.2, 0.42, 0.5),
+  }),
+  dinner: onStreet("stall/dinner", {
+    ground: "stall",
+    pointsTo: 0.5,
+    close: view(1.5, 0.3, 0.45),
+    wide: view(1.25, 0.7, 0.5),
+  }),
+  motorbike: onStreet("ride/motorbike", {
+    ground: "ride",
+    pointsTo: 0.75,
+    close: view(1.5, 0.58, 0.42),
+    wide: view(1.15, 0.7, 0.5),
+  }),
+  "rain-ride": onStreet("ride/rain-ride", {
+    ground: "ride",
+    pointsTo: 0.75,
+    close: view(1.5, 0.58, 0.42),
+    wide: view(1.15, 0.7, 0.5),
+  }),
+  traffic: onStreet("ride/traffic", {
+    ground: "ride",
+    pointsTo: 0.5,
+    close: view(1.6, 0.74, 0.5),
+    wide: view(1.15, 0.5, 0.5),
+  }),
+  door: onStreet("home/door", {
+    ground: "door",
+    pointsTo: 0.84,
+    close: view(2.1, 0.95, 0.6),
+    wide: view(1.28, 0.42, 0.5),
+  }),
+  boxing: onStreet("home/boxing", {
+    ground: "door",
+    pointsTo: 0.84,
+    close: view(1.7, 0.62, 0.4),
+    wide: view(1.25, 0.5, 0.55),
+  }),
+  "air-con": onStreet("home/air-con", {
+    ground: "door",
+    pointsTo: 0.84,
+    close: view(1.5, 0.6, 0.45),
+    wide: view(1.15, 0.5, 0.5),
+  }),
+  saturday: onStreet("home/saturday", {
+    ground: "door",
+    pointsTo: 0.84,
+    close: view(1.5, 0.6, 0.45),
+    wide: view(1.15, 0.5, 0.5),
+  }),
+  "ploys-home": onStreet("visits/ploys-home", {
+    ground: "desk",
+    pointsTo: 0.5,
+    close: view(1.5, 0.5, 0.45),
+    wide: view(1.15, 0.5, 0.5),
+  }),
+};

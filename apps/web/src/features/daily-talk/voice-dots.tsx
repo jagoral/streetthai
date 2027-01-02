@@ -1,4 +1,5 @@
 import { lineWords, type WordLine } from "@streetthai/content";
+import { lineWidth } from "@streetthai/ui";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { cn } from "../../lib/utils.ts";
 import { dotCount, dotRow, dotsFilled } from "./dots-filled.ts";
@@ -166,8 +167,11 @@ function Dots({ filled }: DotsProps) {
   return (
     <div
       aria-hidden="true"
-      className="flex items-center"
-      style={{ height: dotRow.height, gap: dotRow.step - dotRow.dot }}
+      className="flex max-w-full items-center justify-between"
+      style={{
+        height: dotRow.height,
+        width: dotCount * dotRow.step - (dotRow.step - dotRow.dot),
+      }}
     >
       {Array.from({ length: dotCount }, (_, dot) => (
         <span
@@ -195,6 +199,7 @@ function MissedWord({ line, place, filled }: MissedWordProps) {
     [line, place, words],
   );
   const before = Math.round((place / words.length) * dotCount);
+  const largest = Math.min(40, Math.floor(widestWordInPx / lineWidth(word.syllables)));
   const dots = (from: number, to: number) => (
     <span className="mt-22 flex min-w-0 items-center gap-2.25 overflow-hidden">
       {Array.from({ length: to - from }, (_, dot) => (
@@ -213,8 +218,8 @@ function MissedWord({ line, place, filled }: MissedWordProps) {
   return (
     <div aria-hidden="true" className="flex items-start gap-3.5">
       {dots(0, before)}
-      <div className="w-min shrink-0">
-        <TalkWords line={word} largest={40} hasMeanings />
+      <div className="w-max shrink-0">
+        <TalkWords line={word} largest={largest} hasMeanings isAsWideAsItself />
       </div>
       {dots(before, dotCount)}
     </div>
@@ -235,6 +240,8 @@ function useFilledDots(line: WordLine, phase: TurnPhase, { clock }: TalkVoice): 
   }, [clock, ms, phase]);
   return phase === "tooShort" ? 1 : filled;
 }
+
+const widestWordInPx = 270;
 
 const notes: Readonly<Record<Exclude<TurnPhase, "heard">, string | undefined>> = {
   ready: undefined,

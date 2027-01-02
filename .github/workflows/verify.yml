@@ -8,6 +8,7 @@ on:
       - packages/entitlements/**
       - packages/db/**
       - packages/progress/**
+      - packages/talk/**
       - packages/api/**
       - apps/web/src/features/conversation/choices.parse.ts
       - apps/web/src/features/conversation/conversation-store.ts
@@ -16,6 +17,7 @@ on:
       - apps/web/src/features/old-lines/met-days*.ts
       - apps/web/src/features/saved/**
       - apps/web/src/features/stall/stall-visits.ts
+      - apps/web/src/features/talk-page/**
       - apps/web/src/features/topics/places*.ts
       - apps/web/src/db/use-street-thai-db.ts
       - apps/web/src/lib/in-turn.ts
@@ -46,6 +48,8 @@ on:
       - apps/web/tests/saved-device.ts
       - apps/web/tests/saved-walks.ts
       - apps/web/tests/sync.verify.test.ts
+      - apps/web/tests/talk-phone.ts
+      - apps/web/tests/talk.sync.verify.test.ts
       - apps/web/tests/two-devices-server.ts
       - e2e/fake-checkout.ts
       - e2e/first-phrase.ts
@@ -64,6 +68,7 @@ on:
       - packages/entitlements/**
       - packages/db/**
       - packages/progress/**
+      - packages/talk/**
       - packages/api/**
       - apps/web/src/features/conversation/choices.parse.ts
       - apps/web/src/features/conversation/conversation-store.ts
@@ -72,6 +77,7 @@ on:
       - apps/web/src/features/old-lines/met-days*.ts
       - apps/web/src/features/saved/**
       - apps/web/src/features/stall/stall-visits.ts
+      - apps/web/src/features/talk-page/**
       - apps/web/src/features/topics/places*.ts
       - apps/web/src/db/use-street-thai-db.ts
       - apps/web/src/lib/in-turn.ts
@@ -102,6 +108,8 @@ on:
       - apps/web/tests/saved-device.ts
       - apps/web/tests/saved-walks.ts
       - apps/web/tests/sync.verify.test.ts
+      - apps/web/tests/talk-phone.ts
+      - apps/web/tests/talk.sync.verify.test.ts
       - apps/web/tests/two-devices-server.ts
       - e2e/fake-checkout.ts
       - e2e/first-phrase.ts

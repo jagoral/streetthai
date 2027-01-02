@@ -7,6 +7,10 @@ import { heardType, lineType, questionType } from "./talk-classes.ts";
 export interface TalkScreenProps {
   /** Whose place it is. It gives the page a light tint in the light theme. Without it the page is plain. */
   ground?: TalkPlaceName | undefined;
+  /** The page is dark in both themes, because it is night in the street. */
+  isDark?: boolean;
+  /** What the whole page does as it opens: two small jumps, the way into the dark, or the picture that comes out of it. */
+  moves?: "thump" | "goes-dark" | "comes-up";
   /** From top to bottom a `Place`, a `TalkGround` and a `TalkFoot`, or a `SaidPage` instead of the last two. */
   children: ReactNode;
 }
@@ -16,16 +20,19 @@ export type TalkPlaceName = "desk" | "stairs" | "stall" | "ride" | "door";
 
 /**
  * One screen of a talk, as high as the phone. The foot never moves, the picture gives way first when there is much to
- * read, and then the middle scrolls.
+ * read, and then the middle scrolls. On a laptop the picture stands on the left over the full height.
  */
-export function TalkScreen({ ground, children }: TalkScreenProps) {
+export function TalkScreen({ ground, isDark = false, moves, children }: TalkScreenProps) {
   return (
     <main
       data-slot="talk-screen"
       data-ground={ground}
+      data-moves={moves}
       className={cn(
         "flex h-dvh flex-col overflow-hidden bg-background text-foreground compact:[--talk-largest-in-rows:25]",
+        "lg:grid lg:grid-cols-[minmax(0,740fr)_minmax(0,700fr)] lg:grid-rows-[minmax(0,1fr)_auto] lg:*:data-[slot=place]:row-span-2",
         ground !== undefined && grounds[ground],
+        isDark && "dark",
       )}
     >
       {children}
@@ -53,14 +60,18 @@ export function TalkGround({ card, screen, children }: TalkGroundProps) {
       data-ride-scroller=""
       className={cn(
         "relative z-10 flex min-h-0 flex-1 basis-auto flex-col overflow-x-hidden overflow-y-auto overscroll-contain [mask-image:linear-gradient(to_top,transparent,black_12px)]",
-        hasCard && "-mt-11.5 pt-4 compact:-mt-9.5",
+        "lg:mx-auto lg:w-full lg:max-w-125",
+        hasCard && "-mt-11.5 pt-4 compact:-mt-9.5 lg:mt-0 lg:pt-16",
       )}
     >
-      {hasCard && <div className="shrink-0">{card}</div>}
+      {hasCard && <div className="shrink-0 lg:mt-auto">{card}</div>}
       <div
         key={screen}
         data-slot="talk-ground"
-        className="my-auto flex shrink-0 animate-meaning-in flex-col [animation-duration:160ms] gap-2.5 px-6 pt-5 pb-4 compact:gap-2 compact:pt-3 compact:pb-3"
+        className={cn(
+          "my-auto flex shrink-0 animate-meaning-in flex-col [animation-duration:160ms] gap-2.5 px-6 pt-5 pb-4 compact:gap-2 compact:pt-3 compact:pb-3",
+          hasCard && "lg:mt-0 lg:pt-8",
+        )}
       >
         {children}
       </div>
@@ -84,7 +95,9 @@ export function GroundText({ over, size, beside, children }: GroundTextProps) {
   return (
     <div>
       {over !== undefined && (
-        <p className="text-ui-lead text-balance text-muted-foreground">{over}</p>
+        <p tabIndex={-1} className="text-ui-lead text-balance text-muted-foreground outline-none">
+          {over}
+        </p>
       )}
       <div
         className={cn(

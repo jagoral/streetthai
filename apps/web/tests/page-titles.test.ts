@@ -47,6 +47,7 @@ const pages: Readonly<Record<string, readonly [address: string, name: string]>> 
   "/settings/pass": ["/settings/pass", "Thailand Pass"],
   "/settings/polite": ["/settings/polite", "Polite word"],
   "/new/": ["/new", "Today"],
+  "/new/talk": ["/new/talk", "Daily talk"],
   "/new/days": ["/new/days", "My days"],
   "/new/phrases/": ["/new/phrases", "Phrases"],
   "/new/phrases/places/$id": ["/new/phrases/places/help", "Help"],

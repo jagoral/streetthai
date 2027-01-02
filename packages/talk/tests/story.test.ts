@@ -10,6 +10,7 @@ import {
   startOneMore,
   talkToday,
   type Fact,
+  type Moment,
   type Move,
   type TalkLibrary,
   type TalkRecord,
@@ -831,7 +832,25 @@ describe("Today", () => {
     expect(left?.minutes).toBeLessThan(atStart.left?.minutes ?? 0);
     expect(left?.minutes).toBeGreaterThan(0);
   });
+
+  test("names whoever speaks there, and nothing that the Learner told somebody else before", () => {
+    const { world, record } = leftAt((moment) =>
+      moment.told.some((one) => one.is === "voice" && one.who.id === "ploy"),
+    );
+    const { left } = talkToday(record, world);
+    expect(left).toMatchObject({ to: { name: "Ploy" } });
+    expect(left).not.toHaveProperty("line");
+    expect(record.visit?.lastTurn?.to?.name).toBe("Your landlady");
+  });
 });
+
+function leftAt(isThere: (moment: Moment) => boolean) {
+  const world = worldOf({ evening: 4, memory: memoryOf({ "like-it-a-lot": 1 }) });
+  const random = chanceOf(0.5);
+  const start = startEvening({ record: recordBefore(4), world, minutes: 3, random });
+  const { record } = play(start, (moment) => (isThere(moment) ? undefined : goodLearner(moment)));
+  return { world, record };
+}
 
 test("every clip of the next visit is known ahead, whatever its length is and whatever chance says", () => {
   const memory = memoryOf(
@@ -917,6 +936,21 @@ test("every line that a visit can ask the library for is on the list to load", (
     visit: startEvening({ record, world, minutes: 3, random: chanceOf(0.5), learnNow }).visit,
   };
   expect(linesToLoad({ record: left, world })).toContain("from-norway");
+});
+
+test("what somebody told before an update still has its words, also when no script names them any more", () => {
+  const owed: readonly Fact[] = [
+    {
+      id: 1,
+      kind: "my-day",
+      day,
+      questionId: "gone",
+      answer: { id: "gone", line: "a-line-that-is-gone" },
+      questionLine: "a-question-that-is-gone",
+    },
+  ];
+  const named = linesToLoad({ record: { ...newRecord, owed }, world: worldOf() });
+  expect(named).toEqual(expect.arrayContaining(["a-line-that-is-gone", "a-question-that-is-gone"]));
 });
 
 test("without one playable line the visit still has its story in English, an open question and an end", () => {

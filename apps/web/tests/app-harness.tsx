@@ -10,6 +10,7 @@ import {
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeAll, beforeEach, expect, onTestFinished } from "vitest";
 import { page } from "vitest/browser";
+import { networkClips } from "../src/audio/kept-clips.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { createAccessStore } from "../src/billing/access-store.ts";
 import { createPaymentNotes } from "../src/billing/payment-note.ts";
@@ -25,6 +26,7 @@ import { createHighPoliteNote } from "../src/features/learner/high-polite-note.t
 import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { createStallVisits } from "../src/features/stall/stall-visits.ts";
+import { createLateDailyTalk } from "../src/features/talk-page/late-daily-talk.ts";
 import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
@@ -62,6 +64,7 @@ import { Route as soundsRoute } from "../src/routes/sounds.tsx";
 import { Route as topicRoute } from "../src/routes/topics.$id.tsx";
 import { Route as placesRoute } from "../src/routes/new.tsx";
 import { Route as todayRoute } from "../src/routes/new.index.tsx";
+import { Route as talkRoute } from "../src/routes/new_.talk.tsx";
 import { Route as daysRoute } from "../src/routes/new.days.tsx";
 import { Route as placesPhrasesRoute } from "../src/routes/new.phrases.index.tsx";
 import { Route as linesRoute } from "../src/routes/new.phrases.lines.tsx";
@@ -244,6 +247,13 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     soundsMark: createSoundsMark(() => localStorage),
     highPoliteNote: createHighPoliteNote(() => localStorage),
     conversationStore: createConversationStore(() => localStorage),
+    dailyTalk: createLateDailyTalk({
+      openStorage: () => localStorage,
+      openDeviceStorage: () => localStorage,
+      clock,
+      metDays,
+      clips: networkClips,
+    }),
     stallVisits: createStallVisits(() => localStorage),
     movingPictures: setup.movingPictures ?? movingPictures,
   };
@@ -316,6 +326,7 @@ function joinRoutes() {
   place(settingsRoute, tabsRoute, { id: "/settings", path: "/settings" });
   place(placesRoute, rootRoute, { id: where.today, path: where.today });
   place(todayRoute, placesRoute, { id: "/", path: "/" });
+  place(talkRoute, rootRoute, { id: "/new_/talk", path: where.talk });
   for (const [route, path] of [
     [daysRoute, where.days],
     [placesPhrasesRoute, where.phrases],
@@ -336,6 +347,7 @@ function joinRoutes() {
       placeRoute,
       practiseRoute,
     ]),
+    talkRoute,
     dishRoute,
     phraseRoute.addChildren([repliesRoute]),
     buildUpRoute.addChildren([buildUpRepliesRoute]),

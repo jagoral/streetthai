@@ -1,6 +1,7 @@
 import type { SpokenLine } from "@streetthai/content";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { cn } from "../../lib/utils.ts";
+import { useStageKeys } from "../../stage/stage-keys.ts";
 import {
   pressRun,
   readyRun,
@@ -30,7 +31,7 @@ export interface HoldToSayProps {
 /**
  * The round button with which the Learner speaks into their own room: hold it and speak, or tap, speak and tap. Both
  * always work. It listens to nobody and counts only the time. A screen reader, a switch and Enter tap it, and Space
- * holds it as a finger does.
+ * holds it as a finger does, wherever on the page the focus is.
  */
 export function HoldToSay({
   line,
@@ -85,6 +86,15 @@ export function HoldToSay({
     };
   }, [act, clock, isSpeaking]);
 
+  useStageKeys({ " ": () => act("down") });
+
+  useEffect(() => {
+    if (!isSpeaking) return;
+    const letGo = (event: KeyboardEvent) => event.key === " " && act("up");
+    window.addEventListener("keyup", letGo);
+    return () => window.removeEventListener("keyup", letGo);
+  }, [act, isSpeaking]);
+
   return (
     <button
       type="button"
@@ -114,11 +124,7 @@ export function HoldToSay({
         event.preventDefault();
         if (!event.repeat) act("down");
       }}
-      onKeyUp={(event) => {
-        if (event.key !== " ") return;
-        event.preventDefault();
-        act("up");
-      }}
+      onKeyUp={(event) => event.key === " " && event.preventDefault()}
       className={cn(roundClassName, "touch-none", isSpeaking && "before:scale-[1.1667]")}
     >
       <span className="relative">

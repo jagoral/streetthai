@@ -30,7 +30,10 @@ export interface TalkLibrary {
    * that the phone doesn't have, and the visit does without it.
    */
   lengthOf(clip: Clip): ClipLength | undefined;
-  /** Lines in the same voice that one could mix up with it and that can be played, the nearest first. */
+  /**
+   * Lines in the same voice that one could mix up with it and that can be played, the nearest first. For a dish these are
+   * the same dish with something else.
+   */
   near(clip: Clip): readonly NearLine[];
   /** The Learner asks with this line. After a week away a voice says it before they do. */
   isQuestion(line: LineId): boolean;

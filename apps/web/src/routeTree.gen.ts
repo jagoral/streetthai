@@ -31,6 +31,7 @@ import { Route as ApiSplatRouteImport } from './routes/api/$'
 import { Route as FoodSlugRouteImport } from './routes/food.$slug'
 import { Route as NewIndexRouteImport } from './routes/new.index'
 import { Route as NewDaysRouteImport } from './routes/new.days'
+import { Route as NewTalkRouteImport } from './routes/new_.talk'
 import { Route as PhrasesIdRouteImport } from './routes/phrases.$id'
 import { Route as PhrasesAppShellRouteImport } from './routes/phrases.app-shell'
 import { Route as SettingsAccountRouteImport } from './routes/settings.account'
@@ -157,6 +158,11 @@ const NewDaysRoute = NewDaysRouteImport.update({
   path: '/days',
   getParentRoute: () => NewRoute,
 } as any)
+const NewTalkRoute = NewTalkRouteImport.update({
+  id: '/new_/talk',
+  path: '/new/talk',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PhrasesIdRoute = PhrasesIdRouteImport.update({
   id: '/phrases/$id',
   path: '/phrases/$id',
@@ -259,6 +265,7 @@ export interface FileRoutesByFullPath {
   '/api/$': typeof ApiSplatRoute
   '/food/$slug': typeof FoodSlugRoute
   '/new/days': typeof NewDaysRoute
+  '/new/talk': typeof NewTalkRoute
   '/phrases/$id': typeof PhrasesIdRouteWithChildren
   '/phrases/app-shell': typeof PhrasesAppShellRoute
   '/settings/account': typeof SettingsAccountRoute
@@ -296,6 +303,7 @@ export interface FileRoutesByTo {
   '/api/$': typeof ApiSplatRoute
   '/food/$slug': typeof FoodSlugRoute
   '/new/days': typeof NewDaysRoute
+  '/new/talk': typeof NewTalkRoute
   '/phrases/$id': typeof PhrasesIdRouteWithChildren
   '/phrases/app-shell': typeof PhrasesAppShellRoute
   '/settings/account': typeof SettingsAccountRoute
@@ -337,6 +345,7 @@ export interface FileRoutesById {
   '/api/$': typeof ApiSplatRoute
   '/food/$slug': typeof FoodSlugRoute
   '/new/days': typeof NewDaysRoute
+  '/new_/talk': typeof NewTalkRoute
   '/phrases/$id': typeof PhrasesIdRouteWithChildren
   '/phrases/app-shell': typeof PhrasesAppShellRoute
   '/settings/account': typeof SettingsAccountRoute
@@ -379,6 +388,7 @@ export interface FileRouteTypes {
     | '/api/$'
     | '/food/$slug'
     | '/new/days'
+    | '/new/talk'
     | '/phrases/$id'
     | '/phrases/app-shell'
     | '/settings/account'
@@ -416,6 +426,7 @@ export interface FileRouteTypes {
     | '/api/$'
     | '/food/$slug'
     | '/new/days'
+    | '/new/talk'
     | '/phrases/$id'
     | '/phrases/app-shell'
     | '/settings/account'
@@ -456,6 +467,7 @@ export interface FileRouteTypes {
     | '/api/$'
     | '/food/$slug'
     | '/new/days'
+    | '/new_/talk'
     | '/phrases/$id'
     | '/phrases/app-shell'
     | '/settings/account'
@@ -493,6 +505,7 @@ export interface RootRouteChildren {
   MarketingTermsRoute: typeof MarketingTermsRoute
   ApiSplatRoute: typeof ApiSplatRoute
   FoodSlugRoute: typeof FoodSlugRoute
+  NewTalkRoute: typeof NewTalkRoute
   PhrasesIdRoute: typeof PhrasesIdRouteWithChildren
   PhrasesAppShellRoute: typeof PhrasesAppShellRoute
   SettingsAccountRoute: typeof SettingsAccountRoute
@@ -660,6 +673,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/new/days'
       preLoaderRoute: typeof NewDaysRouteImport
       parentRoute: typeof NewRoute
+    }
+    '/new_/talk': {
+      id: '/new_/talk'
+      path: '/new/talk'
+      fullPath: '/new/talk'
+      preLoaderRoute: typeof NewTalkRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/phrases/$id': {
       id: '/phrases/$id'
@@ -853,6 +873,7 @@ const rootRouteChildren: RootRouteChildren = {
   MarketingTermsRoute: MarketingTermsRoute,
   ApiSplatRoute: ApiSplatRoute,
   FoodSlugRoute: FoodSlugRoute,
+  NewTalkRoute: NewTalkRoute,
   PhrasesIdRoute: PhrasesIdRouteWithChildren,
   PhrasesAppShellRoute: PhrasesAppShellRoute,
   SettingsAccountRoute: SettingsAccountRoute,

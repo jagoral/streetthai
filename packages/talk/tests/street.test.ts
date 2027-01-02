@@ -1,6 +1,6 @@
 import { linesToRecord, talkLineMeanings } from "@streetthai/content/talk-lines";
 import { describe, expect, test } from "vitest";
-import { linesIn, startOneMore, type LineId, type TalkLibrary } from "../index.ts";
+import { linesIn, startOneMore, talkLibrary, type LineId, type TalkLibrary } from "../index.ts";
 import { street } from "../street.ts";
 import {
   isForEverybody,
@@ -199,5 +199,40 @@ describe("the scripts", () => {
     }
     const near = Object.entries(street.beliefs).filter(([, all]) => all.some((one) => one.near));
     expect(near.map(([line]) => line)).toEqual(["have-this-one"]);
+  });
+
+  test("the plate that came instead has a name that fits into “So tonight you eat …”", () => {
+    const { near } = talkLibrary({
+      lines: published,
+      voice: "female",
+      days: [],
+      plays: isForEverybody,
+      dishes: [
+        {
+          id: "khao-pad",
+          words: "fried rice",
+          kinds: [
+            { line: "order-khao-pad-chicken", name: "Chicken" },
+            { line: "order-khao-pad-pork", name: "Pork" },
+            { line: "order-khao-pad-shrimp", name: "Shrimp" },
+          ],
+        },
+        {
+          id: "pad-thai",
+          words: "pad thai",
+          kinds: [
+            { line: "order-pad-thai-chicken", name: "Chicken" },
+            { line: "order-pad-thai-plain", name: "Plain", words: "plain pad thai" },
+          ],
+        },
+        { id: "som-tam", words: "som tam" },
+      ],
+    });
+    const wordsNear = (line: LineId) => near({ line, voice: "female" }).map(({ word }) => word);
+    expect(wordsNear("order-khao-pad-chicken")).toEqual(["pork", "shrimp"]);
+    expect(wordsNear("order-pad-thai-chicken")).toEqual(["plain pad thai"]);
+    expect(wordsNear("order-som-tam")).toEqual(
+      expect.arrayContaining(["pad thai with chicken", "plain pad thai"]),
+    );
   });
 });

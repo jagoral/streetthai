@@ -378,6 +378,26 @@
     }
   }
 
+  @keyframes talk-thump {
+    0%,
+    30%,
+    50%,
+    80%,
+    to {
+      transform: none;
+    }
+    15%,
+    65% {
+      transform: translateY(2px);
+    }
+  }
+
+  @keyframes talk-dusk {
+    from {
+      filter: brightness(1.9) saturate(0.8);
+    }
+  }
+
   @keyframes line-draw {
     from {
       clip-path: inset(-100% 150% -100% -50%);
@@ -1372,6 +1392,34 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
 
     [data-moves="true"] > .bookmark-ink {
       transition-duration: 120ms !important;
+    }
+  }
+}
+
+/* What the whole page of a talk does as it opens. Somebody who asked for less motion sees only its end. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="talk-screen"] {
+    &[data-moves="thump"] [data-slot="place-shot"] {
+      animation: talk-thump 900ms 400ms ease-out;
+    }
+
+    &[data-moves="goes-dark"] {
+      transition: background-color 600ms linear;
+
+      [data-slot="place-shot"] {
+        animation: talk-dusk 600ms linear;
+      }
+    }
+
+    &[data-moves="comes-up"] {
+      [data-slot="place-shot"] {
+        animation: meaning-in 900ms linear;
+      }
+
+      [data-slot="talk-middle"],
+      [data-slot="talk-foot"] {
+        animation: meaning-in 160ms 900ms linear backwards;
+      }
     }
   }
 }

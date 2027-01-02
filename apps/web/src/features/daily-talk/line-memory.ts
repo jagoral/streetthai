@@ -10,23 +10,23 @@ import {
   type MetLine,
 } from "@streetthai/progress";
 import type { SettingStorage } from "../../audio/click-sounds-setting.ts";
-import type { MetDaysStore } from "../old-lines/met-days.ts";
+import type { LocalDay, MetDaysStore } from "../old-lines/met-days.ts";
 import { currentLineId } from "./line-ids.ts";
 import { metLinesIn, joinLines, keptLines, lineChecksKey, type KeptLines } from "./kept-lines.ts";
 
 /**
  * Remembers how well the Learner can say each line, and when it should come back. `sync/area-stores.ts` decides what of
- * it goes to the account. No screen asks it yet: the first one that does adds it to the composition root (`router.tsx`).
+ * it goes to the account.
  */
 export interface LineMemory {
   /** What is known now. What was read stays as it is when a check is noted after it, so read again then. */
   read(): KnownLines;
   /**
-   * Notes how a check of a line went today. `standingOf` in `@streetthai/progress` says what follows from it. After
-   * `unsaid` the line is due at once, unless another check of the day counts more. When the browser refuses to write, the
-   * check counts until the app closes.
+   * Notes how a check of a line went on a day, which is today unless it is said. To note the same one twice changes
+   * nothing. `standingOf` in `@streetthai/progress` says what follows from it. After `unsaid` the line is due at once,
+   * unless another check of the day counts more. When the browser refuses to write, the check counts until the app closes.
    */
-  record(id: string, result: CheckResult): void;
+  record(id: string, result: CheckResult, day?: LocalDay): void;
 }
 
 /** How well the Learner knows the lines at one moment. */
@@ -57,6 +57,8 @@ export interface KnownLine {
   readonly isDue: boolean;
   /** True until the first check, also for a line that was heard on one day. One that was heard on more days is known. */
   readonly isNew: boolean;
+  /** A check has planned its return. Otherwise it was only heard, and waits for a free place. */
+  readonly isChecked: boolean;
 }
 
 export function createLineMemory(
@@ -83,12 +85,12 @@ export function createLineMemory(
       const today = metDays.today();
       return knownLines(lines(), metLinesIn(metDays.read(), today), today, metDays.daysAway());
     },
-    record(anyId, result) {
+    record(anyId, result, day) {
       const id = currentLineId(anyId);
       const today = metDays.today();
       const before = lines();
       const line = withDaysMet(before.get(id), metLinesIn(metDays.read(), today).get(id));
-      const next = new Map([...before, [id, addCheck(line, result, today)]]);
+      const next = new Map([...before, [id, addCheck(line, result, day ?? today)]]);
       try {
         openStorage().setItem(lineChecksKey, JSON.stringify([...next]));
         unsaved = new Map();
@@ -108,9 +110,11 @@ function knownLines(
   const standing = (id: string) => standingOf(withDaysMet(lines.get(id), met.get(id)), today);
   return {
     knownLine(anyId) {
-      const line = standing(currentLineId(anyId));
-      if (line === undefined) return { steps: 0, isDue: false, isNew: true };
-      return { steps: line.steps, isDue: line.dueOn <= today, isNew: false };
+      const id = currentLineId(anyId);
+      const line = standing(id);
+      if (line === undefined) return { steps: 0, isDue: false, isNew: true, isChecked: false };
+      const { steps, dueOn } = line;
+      return { steps, isDue: dueOn <= today, isNew: false, isChecked: lines.has(id) };
     },
     due() {
       const all = [...new Set([...lines.keys(), ...met.keys()])].flatMap((id) => {

@@ -1,5 +1,6 @@
 import { createFoodText } from "../src/features/food/food-text.ts";
 import type { ContentCatalog } from "@streetthai/content";
+import { networkClips } from "../src/audio/kept-clips.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { createAccessStore } from "../src/billing/access-store.ts";
 import { createHttpBillingApiClient } from "../src/billing/api-client.ts";
@@ -14,6 +15,7 @@ import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createFirstSave } from "../src/features/saved/first-save.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { createStallVisits } from "../src/features/stall/stall-visits.ts";
+import { createLateDailyTalk } from "../src/features/talk-page/late-daily-talk.ts";
 import { createSavedStore } from "../src/features/saved/saved-store.ts";
 import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
 import { createNumbersFirst } from "../src/features/price-drill/numbers-first.tsx";
@@ -71,6 +73,13 @@ export function routerContext(content: ContentCatalog): RouterContext {
     soundsMark: createSoundsMark(() => window.localStorage),
     highPoliteNote: createHighPoliteNote(() => window.localStorage),
     conversationStore: createConversationStore(() => window.localStorage),
+    dailyTalk: createLateDailyTalk({
+      openStorage: () => window.localStorage,
+      openDeviceStorage: () => window.localStorage,
+      clock,
+      metDays: createMetDaysStore(() => window.localStorage, clock),
+      clips: networkClips,
+    }),
     stallVisits: createStallVisits(() => window.localStorage),
     movingPictures,
   };

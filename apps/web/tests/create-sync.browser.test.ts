@@ -1,4 +1,5 @@
 import { createDb, deleteDb, emptyDb } from "@streetthai/db";
+import { parseTalkRecord } from "@streetthai/talk";
 import { getRxStorageDexie } from "rxdb/plugins/storage-dexie";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { clearTestDatabases } from "../../../packages/db/tests/clear-test-databases.ts";
@@ -7,6 +8,7 @@ import { createBrowserSessionStore } from "../src/billing/session-store.ts";
 import { conversationKey } from "../src/features/conversation/conversation-store.ts";
 import { foodMemoryKey } from "../src/features/food/food-text.ts";
 import { stallVisitKey } from "../src/features/stall/stall-visits.ts";
+import { talkRecordKey } from "../src/features/talk-page/talk-record-key.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import {
@@ -707,17 +709,22 @@ test.each([
   },
 );
 
-test("a talk at the drinks stall alone is asked about too, and after a no nobody sees it", async () => {
+const stallVisit = JSON.stringify({ visits: 1, drink: "an iced tea", baht: 40, said: [] });
+const talkRecord = JSON.stringify(parseTalkRecord(null));
+
+test.each([
+  ["at the drinks stall", stallVisitKey, stallVisit],
+  ["on the street", talkRecordKey, talkRecord],
+])("a talk %s alone is asked about too, and after a no nobody sees it", async (_, key, talk) => {
   const guest = await openTab(new ProgressServer());
-  const talk = JSON.stringify({ visits: 1, drink: "an iced tea", baht: 40, said: [] });
-  guest.area.openStorage().setItem(stallVisitKey, talk);
+  guest.area.openStorage().setItem(key, talk);
   await enterArea(guest.browser, guest.session, ben);
   const question = await guest.sync.findUnclaimed();
   expect(question?.found).toMatchObject({ phrases: [], isOnlyAboutThem: true });
   await question?.no();
   await guest.close();
   const bens = await openTab(new ProgressServer());
-  expect(bens.area.openStorage().getItem(stallVisitKey)).toBeNull();
+  expect(bens.area.openStorage().getItem(key)).toBeNull();
   expect(await bens.sync.findAllUnclaimed()).toEqual([]);
 });
 
@@ -764,20 +771,27 @@ test("the question about phrases says when a name comes along, before a sign-in 
   expect(again?.found, "Ben has a name of his own here").not.toHaveProperty("hasNameToo");
 });
 
-test("the question about phrases says when a talk at the drinks stall comes along", async () => {
-  const guest = await openTab(new ProgressServer());
-  const talk = JSON.stringify({ visits: 1, drink: "an iced tea", baht: 40, said: [] });
-  guest.area.openStorage().setItem(stallVisitKey, talk);
-  guest.places.open({ id: "hello" });
-  await enterArea(guest.browser, guest.session, ben);
-  const question = await guest.sync.findUnclaimed();
-  expect(question?.found).toMatchObject({ opened: 1, hasNameToo: true });
-  await question?.no();
-  await guest.close();
-  const bens = await openTab(new ProgressServer());
-  const [offered] = await bens.sync.findAllUnclaimed();
-  expect(offered?.found).toMatchObject({ opened: 1, hasNameToo: true });
-});
+test.each([
+  ["at the drinks stall", stallVisitKey, stallVisit],
+  ["on the street", talkRecordKey, talkRecord],
+])(
+  "the question about phrases says when a talk %s comes along, and a yes brings it",
+  async (_, key, talk) => {
+    const guest = await openTab(new ProgressServer());
+    guest.area.openStorage().setItem(key, talk);
+    guest.places.open({ id: "hello" });
+    await enterArea(guest.browser, guest.session, ben);
+    const question = await guest.sync.findUnclaimed();
+    expect(question?.found).toMatchObject({ opened: 1, hasNameToo: true });
+    await question?.no();
+    await guest.close();
+    const bens = await openTab(new ProgressServer());
+    const [offered] = await bens.sync.findAllUnclaimed();
+    expect(offered?.found).toMatchObject({ opened: 1, hasNameToo: true });
+    await offered?.yes();
+    expect(bens.area.openStorage().getItem(key)).toBe(talk);
+  },
+);
 
 test("a yes that stops half-way is finished by the next one, and nobody else is asked meanwhile", async () => {
   const guest = await openTab(new ProgressServer());

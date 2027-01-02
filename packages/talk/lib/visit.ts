@@ -40,6 +40,7 @@ export interface Visit extends Look {
   readonly closing: string | null;
   readonly isFromMemory: boolean;
   readonly chosen: Chosen | null;
+  readonly toldDay?: Chosen | null;
   readonly explains: "always" | "first" | "never";
   readonly lastTurn: LastTurn | null;
   readonly step: number;
@@ -396,7 +397,7 @@ export interface CheckState {
   readonly missedWord: number | null;
 }
 
-export type Help = "none" | "meaning" | "whole";
+export type Help = "none" | "meaning" | "read" | "whole";
 
 export interface ShownSpeak {
   readonly kind: "speak";

@@ -6,6 +6,7 @@ import {
   momentNow,
   settleFacts,
   startEvening,
+  startOneMore,
   type Move,
   type SpeakMoment,
 } from "../index.ts";
@@ -23,6 +24,7 @@ import {
 
 interface Way {
   readonly helps?: 1 | 2;
+  readonly reads?: "because no sound played";
   readonly misses?: "a word";
   readonly says?: "nothing" | "too little, twice";
   readonly nods?: "once" | "and then tells them after all";
@@ -46,6 +48,7 @@ function turnTo(way: Way, { line = onlyTheSituation, isSilent = false }: Where):
   let hasNodded = false;
   return (moment) => {
     if (moment.kind === "speak" && moment.line === line) {
+      if (way.reads !== undefined && moment.cannotHear) return moment.cannotHear;
       if (moment.help && helps < (way.helps ?? 0)) {
         helps += 1;
         return moment.help;
@@ -91,6 +94,15 @@ describe("one turn gives one result", () => {
     expect(resultsOf({ helps: 1 })).toEqual(["unsure"]);
     expect(resultsOf({ helps: 2 })).toEqual(["failed"]);
     expect(resultsOf({ helps: 1 }, { line: englishStandsThere })).toEqual(["failed"]);
+  });
+
+  test("a line that stood there because no sound played is unsure at best, and nobody asked for help", () => {
+    const reads = "because no sound played";
+    expect(resultsOf({ reads })).toEqual(["unsure"]);
+    expect(resultsOf({ reads, helps: 1 })).toEqual(["unsure"]);
+    expect(resultsOf({ reads, misses: "a word" })).toEqual(["unsure"]);
+    expect(resultsOf({ reads, says: "nothing" })).toEqual(["unsaid"]);
+    expect(resultsOf({ reads }, { isSilent: true })).toEqual(["unsure"]);
   });
 
   test("a missed word alone is unsure, and with help it is failed", () => {
@@ -208,4 +220,12 @@ test("a fact stays owed until it is written, and has the day of its move", () =>
   const { owed } = record;
   const evening = { kind: "evening", evening: 5, id: 999, day } as const;
   expect(settleFacts({ ...record, owed: [...owed, evening] }, owed).owed).toEqual([evening]);
+});
+
+test("each moment of an Evening names it, and one more talk has none", () => {
+  const world = shortWorld();
+  const random = chanceOf(isWrong);
+  const options = { record: recordBefore(world.evening), world, minutes: 3, random } as const;
+  expect(momentNow(startEvening(options))?.evening).toBe(world.evening);
+  expect(momentNow(startOneMore(options))?.evening).toBeUndefined();
 });

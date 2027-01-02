@@ -4,6 +4,8 @@ import { NavGlyph } from "../../components/nav-items.tsx";
 import { cn } from "../../lib/utils.ts";
 
 export interface WordFieldProps {
+  /** What one can find in it. */
+  name?: string;
   text: string;
   onChange: (text: string) => void;
   /** Hears a key that the field has no use for. */
@@ -17,7 +19,7 @@ export interface WordFieldProps {
  * The field over the list of Word Sets. The results come while the Learner types. Escape clears it. Letters
  * that were typed on a slow page before the app had started stay.
  */
-export function WordField({ text, onChange, onKeyDown, onEnter, ref }: WordFieldProps) {
+export function WordField({ name, text, onChange, onKeyDown, onEnter, ref }: WordFieldProps) {
   const field = useRef<HTMLInputElement>(null);
   const id = useId();
   const [typed] = useState(() => typedBefore(id));
@@ -39,8 +41,8 @@ export function WordField({ text, onChange, onKeyDown, onEnter, ref }: WordField
         ref={field}
         id={id}
         type="search"
-        aria-label={fieldName}
-        placeholder="Word, phrase or dish"
+        aria-label={name ?? fieldName}
+        placeholder={name ?? "Word, phrase or dish"}
         enterKeyHint="search"
         autoComplete="off"
         autoCapitalize="off"

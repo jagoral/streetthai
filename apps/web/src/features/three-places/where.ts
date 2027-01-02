@@ -4,6 +4,8 @@
  */
 export const where = {
   today: "/new",
+  /** Over the whole screen, outside the frame with the three places. */
+  talk: "/new/talk",
   days: "/new/days",
   phrases: "/new/phrases",
   place: "/new/phrases/places/$id",

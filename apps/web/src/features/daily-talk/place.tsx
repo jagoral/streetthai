@@ -54,6 +54,8 @@ export interface PlaceProps {
   tells?: string | undefined;
   /** Puts the drawing into the page, where its parts can move. */
   isMovable?: boolean;
+  /** Shows the picture at night in both themes. */
+  isDark?: boolean;
   /** What stands on the picture, such as a `TalkBar`. */
   children?: ReactNode;
 }
@@ -63,7 +65,14 @@ export interface PlaceProps {
  * one picture, and another picture comes from the right, as if the Learner walked there. Keep it mounted between two
  * screens, or nothing moves.
  */
-export function Place({ picture, view, tells, isMovable = false, children }: PlaceProps) {
+export function Place({
+  picture,
+  view,
+  tells,
+  isMovable = false,
+  isDark = false,
+  children,
+}: PlaceProps) {
   const [here, setHere] = useState<Shot>({ id: 0, picture, view });
   const [left, setLeft] = useState<Shot>();
   const isAnother = sceneOf(here.picture) !== sceneOf(picture);
@@ -77,7 +86,10 @@ export function Place({ picture, view, tells, isMovable = false, children }: Pla
   return (
     <div
       data-slot="place"
-      className="relative min-h-24 shrink-[1000] grow-0 overflow-hidden [container-type:size]"
+      className={cn(
+        "relative min-h-24 shrink-[1000] grow-0 overflow-hidden [container-type:size]",
+        isDark && "dark",
+      )}
       style={{ flexBasis: `${(view.height / phoneHeight) * 100}%` }}
     >
       {left !== undefined && (
