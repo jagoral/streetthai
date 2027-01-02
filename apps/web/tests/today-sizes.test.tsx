@@ -1,0 +1,79 @@
+import { expect, onTestFinished, test } from "vitest";
+import { page } from "vitest/browser";
+import type { TodayName } from "../src/features/today/today-state.ts";
+import { useAppPage } from "./app-harness.tsx";
+import {
+  expectReadable,
+  expectTargets,
+  expectTextInside,
+  expectWordsWhole,
+  framesPassed,
+  settle,
+} from "./screen-checks.ts";
+import { openToday, phones } from "./today-phone.ts";
+
+useAppPage("today-sizes-test", [390, 844]);
+
+const names: readonly TodayName[] = [
+  "before",
+  "big-talk-ready",
+  "left",
+  "done",
+  "done-whole-talk",
+  "done-errand",
+  "long-away",
+  "no-signal",
+];
+
+const today = () => document.querySelector<HTMLElement>('[data-slot="today"]');
+
+async function show(name: TodayName): Promise<void> {
+  await openToday(await phones[name]());
+  await expect.poll(() => today()?.dataset["state"]).toBe(name);
+  const isWhole = () =>
+    name !== "done-errand" || document.querySelector('[data-slot="line-row"]') !== null;
+  await expect.poll(isWhole).toBe(true);
+  await settle(document.body);
+}
+
+const words = () => document.body.innerText.split(/\s+/).filter((word) => word !== "");
+
+test.each(names)(
+  "rule 20: %s says the same at 200 percent text, and all of it can be reached",
+  async (name) => {
+    await show(name);
+    const before = words();
+    document.documentElement.style.fontSize = "200%";
+    onTestFinished(() => {
+      document.documentElement.style.removeProperty("font-size");
+    });
+    await framesPassed();
+    expect(words()).toEqual(before);
+    expectTextInside(document.body);
+    expectTargets(document.body);
+  },
+);
+
+test.each(names)("%s fits on a phone of 360 by 640 without scrolling", async (name) => {
+  await page.viewport(360, 640);
+  await show(name);
+  expect(document.documentElement.scrollHeight).toBe(640);
+  expectTextInside(document.body);
+  expectTargets(document.body);
+  expectWordsWhole(document.body);
+});
+
+test.each(names)("%s can be read in the dark", async (name) => {
+  document.documentElement.classList.add("dark");
+  await show(name);
+  const main = today();
+  expect(main).not.toBeNull();
+  if (main !== null) expectReadable(main);
+});
+
+test.each(names)("%s fits on a laptop of 1024 by 768", async (name) => {
+  await page.viewport(1024, 768);
+  await show(name);
+  expect(document.documentElement.scrollHeight).toBe(768);
+  expectTextInside(document.body);
+});

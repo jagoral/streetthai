@@ -51,7 +51,13 @@ export function TodayView({
   const { gecko, lead, said, note, told, held, errand } = shown ?? {};
   const isMore = shown?.large.words === "One more talk now";
   const pictureHeight =
-    errand !== undefined ? heights.errand : gecko !== undefined ? heights.gecko : heights.usual;
+    errand !== undefined
+      ? heights.errand
+      : gecko !== undefined
+        ? heights.gecko
+        : note !== undefined
+          ? heights.manyWords
+          : heights.usual;
   return (
     <main
       data-slot="today"
@@ -85,17 +91,15 @@ export function TodayView({
           from="Today"
           className="absolute top-[max(14px,env(safe-area-inset-top,0px))] right-[max(16px,env(safe-area-inset-right,0px))] z-10 bg-card text-card-foreground"
         />
-        {gecko !== undefined && (
-          <p className="absolute inset-x-3 bottom-0 translate-y-1/3 animate-meaning-in rounded-3xl bg-card px-4.5 py-4 text-ui-lead text-card-foreground lg:inset-x-8 lg:bottom-8 lg:translate-y-0">
-            <span className="sr-only">The gecko says: </span>
-            {gecko}
-          </p>
-        )}
       </div>
+      {gecko !== undefined && (
+        <p className="relative z-10 mx-3 -mt-10 animate-meaning-in rounded-3xl bg-card px-4.5 py-4 text-ui-lead text-card-foreground lg:fixed lg:bottom-8 lg:left-24 lg:mx-8 lg:mt-0 lg:max-w-[calc((100vw-6rem)*0.55-4rem)]">
+          <span className="sr-only">The gecko says: </span>
+          {gecko}
+        </p>
+      )}
       <div className="flex flex-1 flex-col pr-[max(24px,env(safe-area-inset-right,0px))] pl-[max(24px,env(safe-area-inset-left,0px))] lg:my-auto lg:w-full lg:max-w-124 lg:flex-none lg:px-12 lg:py-10">
-        <div
-          className={cn("flex-1 pb-5 lg:flex-none", gecko === undefined ? "pt-6" : "pt-14 lg:pt-0")}
-        >
+        <div className={"flex-1 pt-6 pb-5 compact:pt-5 compact:pb-3 lg:flex-none lg:pt-0"}>
           {lead !== undefined && (
             <p className="text-ui-lead text-balance text-muted-foreground">{lead}</p>
           )}
@@ -240,6 +244,7 @@ const wholeHeight = 844;
 /** 330 px of 844, and 178 of 640. Large text makes the picture smaller first. */
 const heights = {
   usual: "h-[clamp(6rem,calc(74.5dvh-18.7rem),50dvh)]",
+  manyWords: "h-[clamp(6rem,calc(88dvh-25.8rem),50dvh)]",
   gecko: "h-[clamp(6rem,calc(51dvh-11rem),50dvh)]",
   errand: "h-[clamp(5rem,calc(60.8dvh-18.3rem),50dvh)]",
 } as const;

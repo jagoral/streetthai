@@ -28,6 +28,7 @@ import { createHighPoliteNote } from "../src/features/learner/high-polite-note.t
 import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { createStallVisits } from "../src/features/stall/stall-visits.ts";
+import type { DailyTalkOptions } from "../src/features/talk-page/daily-talk.ts";
 import { createLateDailyTalk } from "../src/features/talk-page/late-daily-talk.ts";
 import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
@@ -153,6 +154,8 @@ export interface AppSetup {
   now?: Date;
   /** What *My days* asks of the phone. */
   daysPhone?: DaysPhone;
+  /** The signal and the recordings of the phone, for the daily talk. */
+  talkPhone?: Pick<DailyTalkOptions, "clips" | "signal">;
   /** The page comes from the server first, as after a reload. */
   isFromServer?: boolean;
 }
@@ -268,6 +271,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
       clock,
       metDays,
       clips: networkClips,
+      ...setup.talkPhone,
     }),
     stallVisits: createStallVisits(() => localStorage),
     movingPictures: setup.movingPictures ?? movingPictures,
@@ -402,7 +406,6 @@ function joinRoutes() {
     politeWordRoute,
     helloRoute,
     stallRoute,
-    talkRoute,
   ]);
 }
 

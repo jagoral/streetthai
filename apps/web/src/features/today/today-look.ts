@@ -1,5 +1,6 @@
 import { pictureOf, sceneAt, sceneOfBigTalk, wall, type StoryNow } from "../talk-page/scenes.ts";
 import type { Talk } from "../talk-page/use-talk.ts";
+import { wallView } from "./wall-at-first.ts";
 import { todayShown, type TodayNow } from "./today-state.ts";
 
 /** What *Today* shows for this talk: its words, and the picture of what they are about. */
@@ -29,5 +30,10 @@ export function lookOf(talk: Talk, now: Pick<TodayNow, "length" | "entries">) {
       : sceneOfBigTalk(talkShown);
   const mood = shown.is === "long-away" ? "asks" : shown.gecko === undefined ? "asleep" : "sure";
   const picture = pictureOf(scene, isStory ? today : {}, story, mood);
-  return { shown, picture, view: scene.wide, ground: scene.ground };
+  return {
+    shown,
+    picture,
+    view: picture.gecko === undefined ? scene.wide : wallView,
+    ground: scene.ground,
+  };
 }

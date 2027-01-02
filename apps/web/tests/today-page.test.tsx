@@ -1,0 +1,152 @@
+import { expect, test } from "vitest";
+import { page, userEvent } from "vitest/browser";
+import { talkRecordKey } from "../src/features/talk-page/talk-record-key.ts";
+import type { TodayName } from "../src/features/today/today-state.ts";
+import { useAppPage, type MountedApp } from "./app-harness.tsx";
+import { wholeLibrary } from "./places-device.ts";
+import { openToday, phoneBefore, phones } from "./today-phone.ts";
+
+useAppPage("today-page-test", [390, 844]);
+
+const button = (name: string | RegExp) =>
+  page.getByRole("button", { name, exact: typeof name === "string" });
+const today = () => document.querySelector<HTMLElement>('[data-slot="today"]');
+const state = () => today()?.dataset["state"];
+
+const start = () => document.querySelector<HTMLButtonElement>('[data-slot="today-start"]');
+
+const names: readonly TodayName[] = [
+  "before",
+  "big-talk-soon",
+  "big-talk-ready",
+  "left",
+  "done",
+  "done-whole-talk",
+  "done-errand",
+  "long-away",
+  "no-signal",
+  "story-missing",
+  "all-told",
+];
+
+async function isOpen(name: TodayName): Promise<MountedApp> {
+  const app = await openToday(await phones[name]());
+  await expect.poll(state).toBe(name);
+  return app;
+}
+
+test.each(names)("the page shows the state %s", async (name) => {
+  await isOpen(name);
+  expect(document.querySelectorAll("h1")).toHaveLength(1);
+});
+
+test("a small button starts at once with its length, and the next talk has it in the large one", async () => {
+  const phone = phoneBefore({ evening: 4 });
+  const app = await openToday(phone);
+  await button("Start with 1 minute").click();
+  await expect.poll(app.address).toBe("/new/talk");
+  expect(JSON.parse(phone.local.get(talkRecordKey) ?? "{}")).toMatchObject({
+    visit: { minutes: 1, evening: 4 },
+  });
+  await button("Leave the talk").click();
+  await expect.poll(state).toBe("left");
+  expect(app.address()).toBe("/new");
+  await button("Begin again").click();
+  await expect.poll(app.address).toBe("/new/talk");
+  expect(JSON.parse(phone.local.get(talkRecordKey) ?? "{}")).toMatchObject({
+    visit: { minutes: 1, evening: 4 },
+  });
+});
+
+test("the picture does the same as the large button", async () => {
+  const app = await isOpen("left");
+  today()?.querySelector<HTMLButtonElement>('[data-slot="place"] > button')?.click();
+  await expect.poll(app.address).toBe("/new/talk");
+});
+
+test("Back after a talk does not open the talk again", async () => {
+  const app = await openToday(phoneBefore({ evening: 4 }), "/new", { before: ["/new/days"] });
+  await button("Start, 3 minutes").click();
+  await expect.poll(app.address).toBe("/new/talk");
+  await button("Leave the talk").click();
+  await expect.poll(state).toBe("left");
+  app.router.history.back();
+  await expect.poll(app.address).not.toBe("/new/talk");
+});
+
+test("who opens the address of the talk without one comes to Today", async () => {
+  const app = await openToday(phoneBefore({ evening: 4 }), "/new/talk");
+  await expect.poll(state).toBe("before");
+  expect(app.address()).toBe("/new");
+});
+
+test("the picture of today opens that day, and the way back leads to Today", async () => {
+  const app = await isOpen("done");
+  await page.getByRole("link", { name: /Now in My days$/ }).click();
+  await expect.poll(app.address).toMatch(/^\/new\/days\/told#2027-01-02/);
+  await page.getByRole("link", { name: "Back to Today" }).click();
+  await expect.poll(state).toBe("done");
+});
+
+test("after a whole talk the way leads to it in My days", async () => {
+  const app = await isOpen("done-whole-talk");
+  await page.getByRole("link", { name: "See it in My days" }).click();
+  await expect.poll(app.address).toMatch(/^\/new\/days\/held#2027-01-02\.lunch-with-ploy/);
+});
+
+test("the errand plays its line, and Show holds it out", async () => {
+  const { audio } = await isOpen("done-errand");
+  await button("Play: Not spicy, please.").click();
+  await expect.poll(() => audio.started.length).toBe(1);
+  await button("Show in Thai: Not spicy, please.").click();
+  await expect.element(page.getByRole("dialog")).toBeVisible();
+});
+
+test("the page opens as the server sent it, without an error", async () => {
+  await openToday(await phones.before(), "/new", { isFromServer: true });
+  await expect.poll(state).toBe("before");
+});
+
+test("before the phone has read its data, nothing can be pressed", async () => {
+  const phone = phoneBefore({ evening: 4 });
+  const words = Promise.withResolvers<void>();
+  await openToday(phone, "/new", {
+    content: {
+      ...wholeLibrary,
+      loadTalkLines: async (ids) => {
+        await words.promise;
+        return wholeLibrary.loadTalkLines(ids);
+      },
+    },
+  });
+  await expect.poll(() => start()?.textContent).toBe("Start");
+  await expect.poll(() => document.querySelector('[data-slot="place"]')).not.toBeNull();
+  expect(start()?.disabled).toBe(true);
+  words.resolve();
+  await expect.poll(() => start()?.disabled).toBe(false);
+  expect(start()?.textContent).toContain("Start, 3 minutes");
+});
+
+test("Enter starts the talk while nothing else has the focus", async () => {
+  const app = await isOpen("before");
+  await userEvent.keyboard("{Enter}");
+  await expect.poll(app.address).toBe("/new/talk");
+});
+
+test("the button that one sees gets the tap, in the very moment in which it can be pressed", async () => {
+  const app = await openToday(phoneBefore({ evening: 4 }));
+  const tapped = new Promise<HTMLButtonElement>((resolve) => {
+    const look = () => {
+      const button = start();
+      if (button === null || button.disabled) return;
+      watching.disconnect();
+      button.click();
+      resolve(button);
+    };
+    const watching = new MutationObserver(look);
+    watching.observe(document.body, { subtree: true, childList: true, attributes: true });
+    look();
+  });
+  expect(await tapped).toBeInstanceOf(HTMLButtonElement);
+  await expect.poll(app.address).toBe("/new/talk");
+});
