@@ -1,4 +1,5 @@
 import type { Act, Acts } from "./acting.ts";
+import { Eyes } from "./heads.tsx";
 import { Part } from "./part.tsx";
 
 /** A sloth in a blanket cannot leave a hero on a cliff, so it watches the next episode. Then two more, and a bird has built a nest on its head. */
@@ -55,13 +56,7 @@ export function WatchSeries() {
             fill="#7d6248"
           />
           <Part is="gaze">
-            <circle cx="-2" cy="-1" r="3.200" fill="#ffffff" />
-            <circle cx="13" cy="-1" r="3.200" fill="#ffffff" />
-            <circle cx="-1" cy="-.800" r="2.300" fill="#33201c" />
-            <circle cx="14" cy="-.800" r="2.300" fill="#33201c" />
-          </Part>
-          <Part is="lids" at={[0, -5]}>
-            <path d="M-6.500 0H2.500V4.500H-6.500ZM8.500 0H17.500V4.500H8.500Z" fill="#7d6248" />
+            <Eyes at={[-2, -1]} and={[13, -1]} />
           </Part>
           <ellipse cx="6.500" cy="4.500" rx="3.800" ry="2.600" fill="#33201c" />
           <path
@@ -291,21 +286,6 @@ export const watchSeriesActs: Acts = {
       [1380, {}],
       [1520, { x: 0, y: -1.6 }],
       [1800, {}],
-    ],
-  },
-  lids: {
-    1: [
-      [500, {}],
-      [600, { sy: 0 }, "out"],
-      [1150, {}],
-      [1400, { sy: 0.9 }],
-      [1750, { sy: 0.6 }],
-    ],
-    2: [
-      [300, { sy: 0.9 }],
-      [1380, {}],
-      [1520, { sy: 0.1 }, "out"],
-      [1800, { sy: 0.3 }],
     ],
   },
   feet: {
