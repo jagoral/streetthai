@@ -9,11 +9,21 @@ const browserTests = globSync("{apps/*/,packages/*/,}tests/**/*.{test.tsx,browse
   cwd: root,
 }).map((name) => weigh(name, statSync(join(root, name)).size));
 
-test.each([1, 2, 3, 4, 5])("every browser test file runs in exactly one of %i parts", (count) => {
-  expect(browserTests.length).toBeGreaterThan(90);
-  const parts = splitEvenly(browserTests, count);
-  expect(parts).toHaveLength(count);
-  expect(namesOf(parts.flat())).toEqual(namesOf(browserTests));
+test.each([1, 2, 3, 4, 5, 6])(
+  "every browser test file runs in exactly one of %i parts",
+  (count) => {
+    expect(browserTests.length).toBeGreaterThan(90);
+    const parts = splitEvenly(browserTests, count);
+    expect(parts).toHaveLength(count);
+    expect(namesOf(parts.flat())).toEqual(namesOf(browserTests));
+  },
+);
+
+test("each part starts with its longest file, so that none of them runs alone at the end", () => {
+  for (const part of splitEvenly(browserTests, 6)) {
+    const seconds = part.map((file) => file.seconds);
+    expect(seconds).toEqual(seconds.toSorted((one, other) => other - one));
+  }
 });
 
 test("two machines that list the files in another order split them in the same way", () => {
