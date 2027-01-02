@@ -177,8 +177,8 @@ const scenes: Readonly<Record<Place, Scene>> = {
   }),
   market: onStreet("trips/market", {
     ground: "door",
-    pointsTo: 0.5,
-    close: view(1.5, 0.5, 0.5),
+    pointsTo: 0.7,
+    close: view(1.5, 0.67, 0.5),
     wide: view(1.15, 0.5, 0.5),
   }),
   rain: onStreet("stall/rain", {

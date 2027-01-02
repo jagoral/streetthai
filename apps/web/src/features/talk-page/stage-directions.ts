@@ -215,7 +215,7 @@ function nextTable(): PlaceView {
 }
 
 function curry(): PlaceView {
-  return view(1.7, 0.54, 0.56);
+  return view(1.7, 0.49, 0.53);
 }
 
 function beam(): PlaceView {

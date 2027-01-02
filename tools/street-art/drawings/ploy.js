@@ -81,16 +81,16 @@ export default group({
     onDesk(k, 88) +
     part(
       "rice",
-      23,
+      19,
       89,
       1.1,
       plate(mound("#fffaf0", "#e6dcc6") + L("#86b063", 4, "M-15-7L-11-7M-16-11L-12-12")),
     ) +
-    steam(k.isLight ? k.lilac[2] : "#8f84bd", 82, 42, 1) +
-    part("coffee", 47, 89, 0.8, coffee) +
+    steam(k.isLight ? k.lilac[2] : "#8f84bd", 74, 42, 1) +
+    part("coffee", 42, 89, 0.8, coffee) +
     part(
       "curry",
-      88,
+      80,
       89,
       1,
       P("#e0502f", "M-27-30C-20-37 20-37 27-30Z") +
@@ -100,10 +100,10 @@ export default group({
         P("#ffffff", "M-31-31H31C29-12 18 0 10 0H-10C-18 0-29-12-31-31Z") +
         P("#ccd6e6", "M14-31H31C29-12 18 0 10 0H2C12-8 16-18 14-31Z"),
     ) +
-    part("mug", 130, 89, 0.8, mug) +
+    part("mug", 120, 89, 0.8, mug) +
     part(
       "chilies",
-      152,
+      146,
       89,
       0.8,
       plate(chili(-20, -6, -8) + chili(160, 8, -9) + chili(-4, 2, -14)),
