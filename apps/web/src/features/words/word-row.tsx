@@ -321,7 +321,7 @@ function YourTurn({ isOn }: YourTurnProps) {
       aria-hidden="true"
       data-slot="your-turn"
       className={cn(
-        "word-lanes-turn text-ui-sm whitespace-nowrap",
+        "word-lanes-turn min-w-0 text-ui-sm text-balance",
         isOn ? "transition-opacity duration-140 ease-settle" : "invisible opacity-0",
       )}
     >

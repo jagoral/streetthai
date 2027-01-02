@@ -14,6 +14,7 @@ import { wholeLibrary } from "./places-device.ts";
 /** The app loads these pages late. A test doesn't wait for that. */
 await Promise.all([
   import("../src/features/first-visit/visit-open.tsx"),
+  import("../src/features/landing/landing-here.tsx"),
   import("../src/features/today/today-open.tsx"),
   import("../src/features/one-phrase/phrase-body.tsx"),
 ]);

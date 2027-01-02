@@ -39,7 +39,7 @@ export function OtherRow({
       data-slot="other-row"
       data-practice=""
       draggable={false}
-      className="-mx-2 flex min-h-13 items-center gap-3 rounded-2xl px-2 py-1.5 touch-control transition-colors duration-120 ease-settle hover:bg-muted active:bg-tab-pill active:duration-0"
+      className="flex min-h-13 items-center gap-3 rounded-2xl py-1.5 touch-control row-reaches-2 hover:[--row:var(--muted)] active:[--row:var(--tab-pill)] active:duration-0"
     >
       <span className="flex min-w-0 flex-1 flex-col">
         {label !== undefined && (

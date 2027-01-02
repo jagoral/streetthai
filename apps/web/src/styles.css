@@ -925,6 +925,17 @@ html[data-act-alone] {
   @apply touch-control rounded-xl transition-opacity duration-120 ease-settle active:opacity-60;
 }
 
+/** The colour of a row, in `--row`, reaches past both of its sides. Only the paint does, and the row stays in its list. */
+@utility row-reaches-* {
+  background-color: var(--row, transparent);
+  box-shadow:
+    --spacing(--value(integer) * -1) 0 var(--row, transparent),
+    --spacing(--value(integer)) 0 var(--row, transparent);
+  transition:
+    background-color 120ms var(--ease-settle),
+    box-shadow 120ms var(--ease-settle);
+}
+
 @utility sounds-row {
   @apply flex flex-wrap gap-x-[0.28em] font-sound text-ui-lead font-semibold text-muted-foreground *:min-w-0;
 }
