@@ -234,7 +234,7 @@ const scenes: Readonly<Record<Place, Scene>> = {
   boxing: onStreet("home/boxing", {
     ground: "door",
     pointsTo: 0.84,
-    close: view(1.7, 0.68, 0.4),
+    close: view(1.7, 0.7, 0.58),
     wide: view(1.25, 0.56, 0.55),
     withThing: view(1.25, 0, 0.55),
   }),
