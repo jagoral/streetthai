@@ -3,15 +3,16 @@ import { page } from "vitest/browser";
 import { boxOf } from "./screen-checks.ts";
 import { holdAnimations } from "./stepped-motion.ts";
 import { allowMotion, useTalkPage } from "./talk-harness.tsx";
-import { OpenTalk } from "./talk-page-harness.tsx";
-import { catalog } from "./talk-phone.ts";
+import { linesOfFirstWeeks, OpenTalk } from "./talk-page-harness.tsx";
+import { catalog, TalkPhone } from "./talk-phone.ts";
 import { walkTo } from "./talk-walker.ts";
 
 useTalkPage();
 
 const found = await catalog.loadTalkLines(["brought-you-something"]);
-const timing = found.find("brought-you-something", "female")?.spoken.clip?.timing;
-const { starts = [], length = 0 } = timing ?? {};
+const gift = found.find("brought-you-something", "female")?.spoken;
+const { starts = [], length = 0 } = gift?.clip?.timing ?? {};
+const wholeWalk = ["yours hops", "yours rocks", "hers comes", "hers is-given", "hers bows"];
 
 interface DeskSetup {
   hasMotion?: boolean;
@@ -49,14 +50,7 @@ test("the bag waits while the Learner looks for the words, and then each word mo
   expect(bag(talk)).toBe("yours");
   await sayIt(talk);
   expect(bag(talk)).toBe("yours");
-  const seen: string[] = [];
-  for (const start of starts) {
-    talk.audio.setClipTime({ position: start + 0.05, length });
-    talk.pass(50);
-    await turnOfTheBrowser();
-    seen.push(`${bag(talk)} ${moving(talk)}`);
-  }
-  expect(seen).toEqual(["yours hops", "yours rocks", "hers comes", "hers is-given", "hers bows"]);
+  await expectEachWordMovesIt(talk);
   expect(talk.container.querySelector("[data-slot=line-picture]")).toBeNull();
 });
 
@@ -71,6 +65,41 @@ test("after the voice a tap on a word moves the bag once more, also twice", asyn
   word(talk, "something")?.click();
   await expect.poll(() => moving(talk), { interval: 4 }).toBe("rocks");
   expect(bag(talk)).toBe("hers");
+});
+
+test("for who never speaks the bag waits until the right line is chosen, and then each word moves it", async () => {
+  await page.viewport(390, 844);
+  await allowMotion();
+  await holdAnimations();
+  const phone = new TalkPhone();
+  phone.open().switches.neverSpeak.set(true);
+  const knows = [...linesOfFirstWeeks, "brought-you-something"];
+  const talk = new OpenTalk({ phone, knows, evening: 4, hasMotion: true });
+  await talk.start(3);
+  await walkTo(talk, (words) => words.includes("Ploy is hungry"));
+  await expect.poll(() => bag(talk), { interval: 4 }).toBe("yours");
+  const rows = [...talk.container.querySelectorAll<HTMLElement>("[data-slot=lines-to-choose] li")];
+  for (const row of rows) {
+    row.querySelector<HTMLElement>('[aria-label="Play"]')?.click();
+    await talk.settle();
+    expect([bag(talk), moving(talk)]).toEqual(["yours", undefined]);
+  }
+  talk.audio.clips = "by hand";
+  const before = talk.audio.started.length;
+  rows.find(isTheGift)?.querySelector("button")?.click();
+  await talk.until(() => talk.audio.started.length > before);
+  await expectEachWordMovesIt(talk);
+});
+
+test("a finger on a word moves the bag once the page has been there for a moment", async () => {
+  const talk = await openDesk("Ploy is hungry", { hasMotion: true });
+  await sayIt(talk);
+  const line = page.elementLocator(talk.container).getByRole("button", { name: /come/ });
+  talk.audio.finish();
+  await expect.element(line).toBeEnabled();
+  talk.pass(300);
+  await line.click();
+  await expect.poll(() => moving(talk), { interval: 4 }).toBe("comes-again");
 });
 
 test("with less motion the bag stands at Ploy's from the start of the voice", async () => {
@@ -132,6 +161,25 @@ async function openStory(minutes: 1 | 3): Promise<OpenTalk> {
   await talk.until(() => talk.words().includes("She has eaten half"));
   await expect.poll(() => bag(talk), { interval: 4 }).toBeDefined();
   return talk;
+}
+
+/** The voice goes on to the next word only when the bag has done the last one, so none may be left out. */
+async function expectEachWordMovesIt(talk: OpenTalk): Promise<void> {
+  await expect.poll(() => isVoiceHeard(talk), { interval: 4 }).toBe(true);
+  for (const [at, start] of starts.entries()) {
+    talk.audio.setClipTime({ position: start + 0.05, length });
+    talk.pass(50);
+    await expect.poll(() => `${bag(talk)} ${moving(talk)}`, { interval: 4 }).toBe(wholeWalk[at]);
+  }
+}
+
+function isVoiceHeard({ container }: OpenTalk): boolean {
+  const voice = container.querySelector<HTMLElement>("[data-slot=running-talk]")?.dataset["voice"];
+  return voice !== undefined && voice !== "rests";
+}
+
+function isTheGift(row: HTMLElement): boolean {
+  return row.querySelector('[lang="th"]')?.textContent === gift?.thai;
 }
 
 function expectInPicture(talk: OpenTalk, part: string): void {

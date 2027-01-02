@@ -14,6 +14,7 @@ import type { LineId } from "./lines.ts";
 import type { PersonId } from "./people.ts";
 import type { TalkRecord } from "./record.ts";
 import { begin } from "./run.ts";
+import { withOtherLines } from "./other-line.ts";
 import { ownLinesIn, ownLinesOfStory } from "./script-lines.ts";
 import type { AfterAway, BigTalk, FramedStory, OpenQuestion, Turns, WholeStory } from "./script.ts";
 import {
@@ -525,7 +526,8 @@ interface VisitParts extends Pick<
   readonly parts: readonly Part[];
 }
 
-function visitOf(shop: Workshop, { newLines, parts, ...rest }: VisitParts): Visit {
+function visitOf(shop: Workshop, { newLines, parts: planned, ...rest }: VisitParts): Visit {
+  const parts = withOtherLines(shop, planned);
   const { minutes, world, leastTimes, metUpTo, isBack } = shop;
   return {
     ...rest,

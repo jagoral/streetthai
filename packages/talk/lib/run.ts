@@ -3,6 +3,7 @@ import {
   afterTurn,
   canLetPass,
   helpAfter,
+  linesToChoose,
   linesToTake,
   newLineState,
   resultOf,
@@ -41,6 +42,7 @@ import {
   type ShownLine,
   type ShownSayAfter,
   type ShownSpeak,
+  type StreetMemory,
   type Told,
   type ToldSentence,
   type ToldVoice,
@@ -134,8 +136,12 @@ function afterSpeaking(
     }
   }
   const { isSilent } = stage.visit;
+  const chosen =
+    now.kind === "speak"
+      ? linesToChoose(now.state)?.find((one) => does(move, one.does))?.does
+      : undefined;
   const isLongEnough = "ms" in move && move.ms >= leastTime(stage.visit, now);
-  if (!isLongEnough && !does(move, "cannot-talk")) {
+  if (!isLongEnough && chosen === undefined && !does(move, "cannot-talk")) {
     if (!("ms" in move)) return undefined;
     if (!now.isSecondTry) return show(stage, { ...now, isSecondTry: true });
   }
@@ -153,9 +159,9 @@ function afterSpeaking(
   const spoken = isSaid
     ? withLastTurn(withStreet(stage, { ...street, lastLine: line }), { line, means })
     : stage;
-  return now.kind === "grow"
-    ? afterGrowing(spoken, now.grow, turned)
-    : afterCheck(spoken, afterTurn(now.state, turned));
+  if (now.kind === "grow") return afterGrowing(spoken, now.grow, turned);
+  const state = afterTurn(now.state, turned);
+  return afterCheck(spoken, chosen === "take-other" ? { ...state, tookOther: true } : state);
 }
 
 function takeLine(
@@ -228,7 +234,7 @@ function afterCheck(stage: Stage, state: CheckState): Stage {
 function settled(stage: Stage, { state, day }: Pick<ShownLine, "state" | "day">): Stage {
   const { visit } = stage;
   const { line } = state.check;
-  const isFromMemory = visit.isFromMemory && state.help === "none";
+  const isFromMemory = visit.isFromMemory && state.help === "none" && !state.tookOther;
   return note(
     { ...stage, visit: { ...visit, isFromMemory } },
     { kind: "line", line, result: resultOf(state, visit.isSilent) },
@@ -639,6 +645,7 @@ function withPlate(stage: Stage, turn: PlannedPlate): Stage {
     belief,
     means: null,
     either: null,
+    ...(served.other !== undefined && { other: served.other }),
   };
   return withNext({ ...stage, visit: { ...visit, servedWord: served.word ?? null } }, [
     ...(turn.remembers === null ? [] : [turn.remembers]),
@@ -790,7 +797,19 @@ function show(stage: Stage, now: Shown): Stage {
   const afterChoice =
     now.kind === "choice" ? stepsInAnyCase(now.choice.options.map(({ after }) => after)) : 0;
   const step = Math.max(visit.step, visit.steps - stepsIn(visit.rest) - afterChoice);
-  return { ...stage, record: { ...record, count }, visit: { ...visit, at: count, now, step } };
+  const street = withStoodBeside(record.street, now);
+  return {
+    ...stage,
+    record: { ...record, count, street },
+    visit: { ...visit, at: count, now, step },
+  };
+}
+
+function withStoodBeside(street: StreetMemory, now: Shown): StreetMemory {
+  const other = now.kind === "speak" ? now.state.check.other : undefined;
+  return other === undefined
+    ? street
+    : { ...street, stoodBeside: { ...street.stoodBeside, [other.line]: street.visits } };
 }
 
 function noteLine(stage: Stage, line: LineId, result: CheckResult): Stage {

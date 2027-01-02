@@ -519,6 +519,7 @@ function compileMistaken(
   const afterNod = compile(shop, nodded, setting);
   if (wrong === undefined) return compile(shop, instead, { ...setting, to });
   const right = near && voiceIn(shop, { ...hears, lines: near.right });
+  if (near !== undefined) isPlayable(shop, { line: wrong.line, voice: shop.world.voice });
   const whenRight = near && compile(shop, near.whenRight, setting);
   if (said?.is !== "line" || afterNod === undefined) return undefined;
   const isRight = right !== undefined && whenRight !== undefined && shop.random() < chanceOfRight;
@@ -836,13 +837,14 @@ function ordersLike(shop: Workshop, line: LineId): readonly FoundBelief[] {
 
 function nearOrders(shop: Workshop, line: LineId, voices: readonly Voice[]): readonly NearLine[] {
   const { world } = shop;
-  return world.library
+  const near = world.library
     .near({ line, voice: world.voice })
     .filter(
       (one) => one.line !== line && one.line.startsWith(world.scripts.sameOrder.orderIdPrefix),
     )
-    .slice(0, mostNearOrders)
-    .filter((one) => voices.every((voice) => isPlayable(shop, { line: one.line, voice })));
+    .slice(0, mostNearOrders);
+  for (const one of near) isPlayable(shop, { line: one.line, voice: world.voice });
+  return near.filter((one) => voices.every((voice) => isPlayable(shop, { line: one.line, voice })));
 }
 
 const partnersIn = readOnce((turns: Turns) => turns.map((_, index) => partnerAt(turns, index)));

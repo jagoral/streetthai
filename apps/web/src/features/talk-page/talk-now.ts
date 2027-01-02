@@ -18,6 +18,8 @@ import type { Talk } from "./use-talk.ts";
 export interface TalkNow {
   readonly talk: Talk;
   readonly voice: TalkVoice;
+  /** Somebody is speaking now, or the Learner hears a line. */
+  readonly isVoiceHeard: boolean;
   readonly story: StoryNow;
   readonly shot: Shot;
   /** What the words of a line do in the picture that stands there now, and nothing where no word does anything. */

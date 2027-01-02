@@ -101,6 +101,25 @@ test("a tap while the voice speaks does nothing, and one after it goes on at onc
   expect(talk.button("Done")).toBeUndefined();
 });
 
+test("without the sound the second of two fast taps doesn't take the line away, and a later one goes on", async () => {
+  const talk = await openTurn(true);
+  talk.talk.switches.soundOff.set(true);
+  await turnOfTheBrowser();
+  talk.button(/^Speak/)?.click();
+  await talk.until(() => talk.button("Done") !== undefined);
+  talk.pass(2000);
+  talk.button("Done")?.click();
+  await expect.poll(() => picture(talk), { interval: 4 }).toBe("1");
+  const at = screen(talk);
+  talk.container.click();
+  await turnOfTheBrowser();
+  expect(screen(talk)).toBe(at);
+  talk.pass(350);
+  await turnOfTheBrowser();
+  talk.container.click();
+  await expect.poll(() => screen(talk), { interval: 4 }).not.toBe(at);
+});
+
 test("Enter goes on, too", async () => {
   const talk = await openTurn(true);
   await sayIt(talk);
