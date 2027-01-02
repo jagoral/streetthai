@@ -145,7 +145,7 @@ function dueBeside(
   const teaches = new Set(own.filter(isNew));
   const forNextTalk =
     held === undefined && teaches.size <= mostNewBesideTalkLine
-      ? shop.neededForTalks.filter((line) => !teaches.has(line)).slice(0, 1)
+      ? shop.neededForTalks.slice(0, 1)
       : [];
   const ownDue = new Set(own.filter((line) => shop.world.memory.knownLine(line).isDue)).size;
   const room = roomBeside(shop, { ofStory: teaches.size, forTalk: forNextTalk.length }) - ownDue;

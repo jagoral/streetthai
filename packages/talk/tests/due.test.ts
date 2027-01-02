@@ -365,7 +365,7 @@ test("every form of an Evening gives its lines to the list to load", () => {
     nodded: [lengths(forms)],
     instead: [],
   });
-  for (const script of [[lengths(forms)], [inAMistake]]) {
+  for (const script of [[lengths(forms)], [inAMistake], [bigTalkHere([lengths(forms)])]]) {
     const evenings = [wholeEvening(1, script)];
     const lines = linesIn({ ...shortStreet, ...onlyThese({ evenings }) }).map(({ line }) => line);
     expect(lines).toEqual(

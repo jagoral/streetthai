@@ -140,10 +140,14 @@ export function wholeTalk(
   const talk = world.scripts.bigTalks.find((one) => one.id === id);
   const shop = openShop({ record, world, minutes: 3, random: () => 0 }, world.evening);
   const turns = (talk && compileBigTalk(shop, talk)) ?? [];
+  let where = talk?.place;
   let hasMoved = false;
   let since: string | undefined;
-  return turns.flatMap((turn, index): readonly LineOfTalk[] => {
-    if (turn.is === "place") hasMoved = index > 0;
+  return turns.flatMap((turn): readonly LineOfTalk[] => {
+    if (turn.is === "place") {
+      hasMoved ||= turn.place !== where;
+      where = turn.place;
+    }
     if (turn.is === "story" && hasMoved) {
       since = turn.sentence.text;
       hasMoved = false;

@@ -10,7 +10,7 @@ import {
   type TalkWorld,
 } from "../index.ts";
 import { street } from "../street.ts";
-import { answer, at, dayQuestion, returnsHere, says, you } from "../write.ts";
+import { answer, at, dayQuestion, returnsHere, says, you, type BigTalk } from "../write.ts";
 import {
   allLines,
   chanceOf,
@@ -135,6 +135,15 @@ describe("a length is kept", () => {
       [1, 0],
       [0, 1],
     ]);
+  });
+
+  test("a new line comes a second time in three minutes, and not in one", () => {
+    const times = ([1, 3] as const).map((minutes) => {
+      const played = visit({ minutes, world: shortWorld() });
+      const [line] = grown(played);
+      return of(played, "line").filter(({ clip }) => clip.line === line).length;
+    });
+    expect(times).toEqual([1, 2]);
   });
 
   test("in one minute a new line comes at most in every second visit", () => {
@@ -808,12 +817,31 @@ describe("a Big Talk", () => {
 
   test("tells what happened where a whole talk went to another place", () => {
     const memory = memoryOf(Object.fromEntries(allLines.map((line) => [line, 1])));
-    const world = worldOf({ evening: 9, memory });
-    const whole = wholeTalk(recordBefore(9), world, "lunch-with-ploy");
-    const told = whole.flatMap(({ clip, since }) =>
-      since === undefined ? [] : [[clip.line, since]],
-    );
-    expect(told).toEqual([["delicious", "The food comes, and you try it."]]);
+    const thereAndBack: BigTalk = {
+      id: "there-and-back",
+      title: "There and back",
+      evening: 12,
+      place: "desk",
+      done: "That talk is in My days.",
+      turns: [
+        you("hello"),
+        at("door"),
+        "Golf opens his door.",
+        says.golf("hello#1"),
+        at("door", "book"),
+        "He has a book.",
+        you("thank-you"),
+      ],
+    };
+    const scripts = { ...street, bigTalks: [...street.bigTalks, thereAndBack] };
+    const world = worldOf({ evening: 9, memory, scripts });
+    const told = (id: string) =>
+      wholeTalk(recordBefore(9), world, id).flatMap(({ clip, since }) =>
+        since === undefined ? [] : [[clip.line, since]],
+      );
+    expect(told("lunch-with-ploy")).toEqual([["delicious", "The food comes, and you try it."]]);
+    expect(told("dinner-at-the-stall")).toEqual([]);
+    expect(told("there-and-back")).toEqual([["hello#1", "Golf opens his door."]]);
   });
 
   test("shows only the situation, and never stops between two people to ask about a word", () => {

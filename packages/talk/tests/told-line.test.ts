@@ -5,6 +5,7 @@ import {
   goodLearner,
   knows,
   libraryOf,
+  memoryOf,
   of,
   recordBefore,
   shortStreet,
@@ -58,6 +59,10 @@ describe("a line that the Learner chooses to say", () => {
     expect(textOf(tell(withNext("all"), withoutCore))).toContain("The first way.");
     expect(textOf(tell(withNext("every"), withoutCore))[0]).toBe("The next way.");
     expect(textOf(tell(withNext("every")))).toContain("The first way.");
+    const memory = memoryOf({ "so-hot-today": 2 });
+    const offered = (offers: LineChoice["offers"]) =>
+      of(tell(withNext(offers), { memory }), "choice").map(({ options }) => options.length);
+    expect([offered("every"), offered("known")]).toEqual([[2], [1]]);
   });
 });
 

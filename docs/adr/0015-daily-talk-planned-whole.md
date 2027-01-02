@@ -35,7 +35,15 @@ An Evening is written out whole, in one, three and six minutes, and `returnsHere
 2. One that fits anywhere ([`anywhere.ts`](../../packages/talk/lib/data/anywhere.ts)): "Are you tired?" before "A little."
 3. For a line that makes sense only elsewhere, such as "Please pull over right here.", one short cut to its own place.
 
-Nobody asks the same question twice in a visit, or one that the story asks itself: the second line waits for the next visit. So does a line that an Evening doesn't fit, such as "I'm hungry!" after the soup, which its script names in `notTonight`. Due lines that the story brings by itself count towards the three of a visit of three minutes, or the six of one of six. With nine lines due, or after a week away, the Evening has a form without new lines. Three kinds of new lines still come: one that the next Big Talk needs, because otherwise nobody who fell behind would ever hold it, one that the story can't do without, and one that the Learner asked for with "Learn it now". A Big Talk waits after a week away, because the first visit back is the short one.
+Nobody asks the same question twice in a visit, or one that the story asks itself: the second line waits for the next visit. So does a line that an Evening doesn't fit, such as "I'm hungry!" after the soup, which its script names in `notTonight`. Due lines that the story brings by itself count towards the three of a visit of three minutes, or the six of one of six. With nine lines due, or after a week away, the Evening has a form without new lines. Three kinds of new lines still come: one that the next Big Talks need, one that the story can't do without, and one that the Learner asked for with "Learn it now". A Big Talk waits after a week away, because the first visit back is the short one.
+
+A sentence may have a short form, `orBriefly`, for a phone on which the page would scroll. One minute always takes the short form.
+
+## The next Big Talks get their lines in time
+
+A Big Talk comes only after each of its lines was said once. Somebody who comes for three minutes every day soon has nine lines due on most days, and so held only three of nine Big Talks on their Evening. So the plan counts the lines that the Big Talks ahead still miss, without those that an Evening before them teaches itself. As soon as there are 0.6 of them for each Evening that is left, one comes a day, also while much is due. Then it takes the time of three old lines, and a line that the story teaches takes the time of one. Nobody gets such a line in one minute, on the first visit after a week away, or beside two new lines of the story.
+
+In the simulation nearly everybody now holds all nine on their Evening. They can say as many lines after twelve weeks as before, and the middle visit takes four seconds more. With four old lines in place of three it would take two seconds less, for two lines fewer after twelve weeks.
 
 ## One minute teaches a line in every second visit at most
 
@@ -43,6 +51,6 @@ In one minute a new line comes when at most two lines are due and the last visit
 
 ## The story goes on without a line that can't be played
 
-Each place in a script names several lines, the best first, then an English sentence. The plan takes the first that plays: recorded, on the phone, and open to this Learner. So the whole story can be told without the **Thailand Pass** and before the last line is recorded, and [`tests/street.test.ts`](../../packages/talk/tests/street.test.ts) proves it with the published library. Only a question with fewer than two true answers left is not asked.
+Each place in a script names several lines, the best first, then an English sentence. The plan takes the first that plays: recorded, and on the phone. Inside the talk a line of the **Thailand Pass** plays for everybody, and only there. So a second choice is for a recording that is missing, or that the phone doesn't have without a signal. The whole story can be told without a signal and before the last line is recorded, and [`tests/street.test.ts`](../../packages/talk/tests/street.test.ts) proves it with the published library. Only a question with fewer than two true answers left is not asked.
 
-New lines come in the order in which the next Big Talks need them, because a Big Talk comes only after each of its lines was said once. `bun run simulate "3 min, every day" 400` in the package walks 400 people through 84 days and shows what a change of these rules does to the number of lines and to the length of a visit.
+New lines come in the order in which the next Big Talks need them. `bun run simulate "3 min, every day" 400` in the package walks 400 people through 84 days and shows what a change of these rules does to the number of lines and to the length of a visit.

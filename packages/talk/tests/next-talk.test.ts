@@ -1,7 +1,20 @@
 import { describe, expect, test } from "vitest";
 import type { LineId, Minutes, TalkWorld } from "../index.ts";
-import { returnsHere, returnsWith, you, type BigTalk, type Scripts } from "../write.ts";
 import {
+  bigTalkHere,
+  dayQuestion,
+  go,
+  returnsHere,
+  returnsWith,
+  says,
+  you,
+  type BigTalk,
+  type EveningScript,
+  type Scripts,
+  type Turns,
+} from "../write.ts";
+import {
+  allLines,
   dayAfter,
   memoryOf,
   of,
@@ -59,16 +72,31 @@ const oldOnes = (played: Played) =>
   of(played, "line").filter(({ clip }) => old.includes(clip.line));
 const newIn = (world: TalkWorld, minutes: Minutes = 3) => grown(visit({ world, minutes }));
 
-const withWhole = (scripts: Scripts, ...own: readonly LineId[]): Scripts => {
-  const whole = [...own.map((line) => you(line)), returnsHere, returnsHere];
-  const evenings = scripts.evenings.map((one) =>
-    one.evening === 5 ? wholeEvening(5, whole) : one,
+const withEvening = (scripts: Scripts, other: EveningScript): Scripts => ({
+  ...scripts,
+  evenings: scripts.evenings.map((one) => (one.evening === other.evening ? other : one)),
+});
+const withWhole = (scripts: Scripts, ...own: readonly LineId[]): Scripts =>
+  withEvening(
+    scripts,
+    wholeEvening(5, [...own.map((line) => you(line)), returnsHere, returnsHere]),
   );
-  return { ...scripts, evenings };
-};
-const oldBeside = (scripts: Scripts, ...own: readonly LineId[]) =>
-  oldOnes(visit({ world: worldWith(9, withWhole(scripts, ...own)) })).length;
+const oldBeside = (due: number, scripts: Scripts, ...own: readonly LineId[]) =>
+  oldOnes(visit({ world: worldWith(due, withWhole(scripts, ...own)) })).length;
 const newBeside = (...own: readonly LineId[]) => newIn(worldWith(3, withWhole(needsNow, ...own)));
+
+const teachesIt = (evening: number) =>
+  withEvening(needsNow, shortEvening(evening, { answer: [you("delicious")] }));
+const reasonAfter = (...story: Turns) => {
+  const scripts = withEvening(needsNow, wholeEvening(5, [...story, returnsWith("cook")]));
+  const memory = memoryOf({ hello: 4, "yes-i-like-it": 4 }, ["yes-i-like-it"]);
+  const played = visit({ world: shortWorld({ scripts, memory }) });
+  const [arrives] = of(played, "grow");
+  return {
+    arrives: arrives?.told.map(textOfTold),
+    old: of(played, "speak").map(({ line }) => line),
+  };
+};
 
 describe("the next Big Talk", () => {
   test("gets one of its lines also while much is due, as soon as it would else come too late", () => {
@@ -94,16 +122,62 @@ describe("the next Big Talk", () => {
 
   test("gets nothing in one minute, and nothing on the day after a week away", () => {
     expect(newIn(worldWith(9), 1)).toEqual([]);
+    expect(newIn(worldWith(0, withWhole(needsNow)), 1)).toEqual([]);
     const world = worldWith(9);
     const record = recordBefore(5, { lastDay: dayAfter(-9), doneOn: dayAfter(-9) });
     expect(grown(visit({ world, record }))).toEqual([]);
   });
 
   test("leaves a line alone that an Evening before it teaches", () => {
-    const evenings = needsNow.evenings.map((one) =>
-      one.evening === 8 ? shortEvening(8, { answer: [you("delicious")] }) : one,
-    );
-    expect(newIn(worldWith(9, { ...needsNow, evenings }))).toEqual([]);
+    expect(newIn(worldWith(9, teachesIt(8)))).toEqual([]);
+    expect(newIn(worldWith(9, teachesIt(12)))).toEqual(["like-it-a-lot"]);
+  });
+
+  test("gets the next line on an Evening that teaches one of them", () => {
+    const four = scriptsWith(talkOf(10, missing.slice(0, 4)));
+    const beside = newIn(worldWith(3, withWhole(four, "like-it-a-lot")));
+    expect(beside).toEqual(["like-it-a-lot", "delicious"]);
+  });
+
+  test("gets one early when it has very many, and always after a line that the Learner asked for", () => {
+    const many = allLines.filter((line) => !old.includes(line)).slice(0, 9);
+    expect(newIn(worldWith(3, scriptsWith(talkOf(20, many))))).toEqual(many.slice(0, 1));
+    expect(newIn(worldWith(3, scriptsWith(talkOf(21, many))))).toEqual([]);
+    const played = visit({ world: worldWith(9), learnNow: ["gecko-in-my-room"] });
+    expect(grown(played)).toEqual(["gecko-in-my-room"]);
+  });
+
+  test("lets no answer about the day be new while it needs its lines, also when no story is left", () => {
+    const asked = dayQuestion("bag", {
+      about: "day",
+      asks: [says.cook("hello#1")],
+      answers: { no: { say: "sorry", after: [] }, yes: { say: "see-you-tomorrow", after: [] } },
+      after: [],
+    });
+    const on = (talk: number) => {
+      const scripts = scriptsWith(talkOf(talk, missing.slice(0, 3)));
+      const world = shortWorld({
+        evening: 22,
+        scripts: { ...scripts, dayQuestions: [asked], course: ["sorry"] },
+        memory: memoryWith(0),
+      });
+      return newIn(world);
+    };
+    expect(on(26)).toEqual(["like-it-a-lot"]);
+    expect(on(28)).toEqual(["sorry"]);
+  });
+
+  test("gets none on the Evening of another Big Talk, which leaves one place for an old line", () => {
+    const tonight = talkOf(5, ["im-sleepy"]);
+    const scripts = scriptsWith(tonight, talkOf(10, missing.slice(0, 3)));
+    const played = (...own: readonly LineId[]) => {
+      const whole = [...own.map((line) => you(line)), bigTalkHere([]), returnsHere, returnsHere];
+      return visit({ world: worldWith(5, withEvening(scripts, wholeEvening(5, whole))) });
+    };
+    expect(grown(played())).toEqual([]);
+    expect(oldOnes(played()).map(({ clip }) => clip.line)).toEqual(["im-sleepy", "hello"]);
+    const three = old.slice(0, 3);
+    expect(oldOnes(played(...three)).map(({ clip }) => clip.line)).toEqual([...three, "im-sleepy"]);
   });
 
   test("gets a line on an Evening with places for old ones, when that teaches at most one itself", () => {
@@ -113,19 +187,21 @@ describe("the next Big Talk", () => {
   });
 
   test("takes three places where a line that the story teaches takes one", () => {
-    expect(oldBeside(scriptsWith())).toBe(8);
-    expect(oldBeside(scriptsWith(), "sorry")).toBe(7);
-    expect(oldBeside(scriptsWith(), "sorry", "see-you-tomorrow")).toBe(6);
-    expect(oldBeside(needsNow)).toBe(5);
-    expect(oldBeside(needsNow, "sorry")).toBe(4);
+    expect(oldBeside(9, scriptsWith())).toBe(8);
+    expect(oldBeside(9, scriptsWith(), "sorry")).toBe(7);
+    expect(oldBeside(9, scriptsWith(), "sorry", "see-you-tomorrow")).toBe(6);
+    expect(oldBeside(9, needsNow)).toBe(5);
+    expect(oldBeside(9, needsNow, "sorry")).toBe(4);
+  });
+
+  test("takes one place while little is due", () => {
+    expect(oldBeside(5, scriptsWith())).toBe(3);
+    expect(oldBeside(5, needsNow)).toBe(2);
   });
 
   test("gets its line with a reason, from whoever stands there", () => {
-    const evenings = needsNow.evenings.map((one) =>
-      one.evening === 5 ? wholeEvening(5, [returnsWith("cook")]) : one,
-    );
-    const played = visit({ world: worldWith(3, { ...needsNow, evenings }) });
-    const [arrives] = of(played, "grow");
-    expect(arrives?.told.map(textOfTold)).toEqual(["The cook: yes-i-have#1"]);
+    expect(reasonAfter()).toEqual({ arrives: ["The cook: yes-i-have#1"], old: [] });
+    const askedAlready = reasonAfter(says.cook("yes-i-have#1"), go("Go on"));
+    expect(askedAlready.arrives).not.toContain("The cook: yes-i-have#1");
   });
 });
