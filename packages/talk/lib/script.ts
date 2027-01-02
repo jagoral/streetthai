@@ -1,17 +1,23 @@
 import type { AnswerList, LineId } from "./lines.ts";
-import type { PersonId, Place } from "./people.ts";
+import type { Look, PersonId, Place, PlaceThing, ThingAt } from "./people.ts";
 
 /** A plain string is an English sentence of the story. */
 export type Turn =
   | string
   | Told
+  | Large
+  | Quote
   | Says
   | You
   | Teach
   | Choice
   | LineChoice
   | DayQuestion
+  | AskedAgain
   | When
+  | IfSaid
+  | Remember
+  | Closing
   | Extra
   | Lengths
   | FirstOf
@@ -35,6 +41,17 @@ export interface Says {
   readonly isAgain?: true;
   /** Left out: open for whoever meets the line here, and behind a tap for everybody else. */
   readonly english?: "open" | "closed";
+  readonly means?: Meanings;
+  readonly seenAs?: SeenAs;
+}
+
+/** Other English for some of the lines, by their ids. */
+export type Meanings = Readonly<Record<LineId, string>>;
+
+/** Who somebody seems to be before the story says who it is. */
+export interface SeenAs {
+  readonly name: string;
+  readonly from?: string;
 }
 
 export interface You {
@@ -48,6 +65,8 @@ export interface You {
   readonly why?: string;
   /** The voice says it before the Learner does. */
   readonly isHeardFirst?: true;
+  readonly isNeeded?: true;
+  readonly means?: Meanings;
 }
 
 export interface Teach {
@@ -70,6 +89,36 @@ export interface LineChoice<Option extends string = string> {
   readonly offers: "all" | "known";
 }
 
+/** Something that the story keeps in mind without asking for it. `when` reads it like a choice. */
+export interface InMind<Option extends string = string> {
+  readonly type: "in-mind";
+  readonly id: string;
+  readonly options: readonly Option[];
+}
+
+export interface Remember {
+  readonly type: "remember";
+  readonly choice: string;
+  readonly option: string;
+}
+
+/** After "Done for now.", in the place of `done` of the Evening, for a way or a length that ends otherwise. */
+export interface Closing {
+  readonly type: "closing";
+  readonly text: string;
+}
+
+/** A part for whoever has said this line before, and another one for whoever never has. */
+export interface IfSaid extends SaidOrNever {
+  readonly type: "if-said";
+  readonly lines: Lines;
+}
+
+export interface SaidOrNever {
+  readonly said: Turns;
+  readonly never: Turns;
+}
+
 export interface When {
   readonly type: "when";
   readonly choice: string;
@@ -78,11 +127,26 @@ export interface When {
 
 export interface WaysOfDay extends Readonly<Record<string, Turns>> {
   readonly unknown: Turns;
+  /** Any answer without a way of its own. Left out: `unknown`. */
+  readonly other?: Turns;
 }
 
 export interface Told {
   readonly type: "told";
   readonly parts: readonly (string | WordOf)[];
+}
+
+/** The one sentence of its screen that counts most. */
+export interface Large {
+  readonly type: "large";
+  readonly text: string | Told;
+}
+
+/** A sentence with a voice, for somebody who speaks on the screen of somebody else. */
+export interface Quote {
+  readonly type: "quote";
+  readonly hears: Says;
+  readonly text: string;
 }
 
 /** The Learner's answer as English words, or `or` when the phone has no words for it. */
@@ -106,11 +170,13 @@ export interface Extra {
 /** The same part of an Evening in other words. */
 export interface LengthsOf<One> {
   readonly type: "lengths";
-  /** For one minute, and for a visit without room for the new line of the Evening. */
+  /** For one minute. */
   readonly short: readonly One[];
   readonly long: readonly One[];
   /** For six minutes. Left out: the same as `long`. */
   readonly longest?: readonly One[];
+  /** From three minutes on, when much is due or the Learner was away for a week. Left out: the same as `short`. */
+  readonly withoutNew?: readonly One[];
 }
 
 export type Lengths = LengthsOf<Turn>;
@@ -148,10 +214,22 @@ export interface Mistaken {
   /** The sentences under the voice, before the Learner acts. */
   readonly situation: readonly string[];
   readonly answer: You;
+  /** Left out: whoever has it wrong. */
+  readonly to?: PersonId;
   /** What follows when the Learner lets it pass. */
   readonly nodded: Turns;
+  /** After `nodded` the Learner tells them all the same, because the story needs it. Its last `go` leads there. */
+  readonly tellsAfterAll?: true;
+  readonly near?: NearMistake;
   /** In the place of all this while nobody has recorded what they say. */
   readonly instead: Turns;
+}
+
+/** They have one word of it wrong. One time in three they have it right. */
+export interface NearMistake {
+  readonly right: LineId;
+  readonly spoke: Served;
+  readonly whenRight: Turns;
 }
 
 /** Somebody serves what the Learner told before, and one word is different. One time in three it is the same. */
@@ -163,11 +241,13 @@ export interface Plate {
   readonly believes: string;
   readonly spoke: Served;
   readonly nodded: Served;
+  /** What the story keeps in mind once the plate was there. */
+  readonly remembers?: Remember;
 }
 
 /** Under the two words that differ. */
 export interface Served {
-  readonly tells: string | Told;
+  readonly tells: string | Told | readonly string[];
   readonly go: string | Told;
 }
 
@@ -176,7 +256,7 @@ export interface Note {
   readonly text: string;
 }
 
-export interface At {
+export interface At extends Look {
   readonly type: "at";
   readonly place: Place;
 }
@@ -191,13 +271,25 @@ export interface DayQuestionScript {
   /** The kinds take turns, so that two visits in a row don't ask the same. */
   readonly about: "day" | "taste" | "plans" | "memories" | "news";
   /** A sentence before it, and the question itself. */
-  readonly asks: readonly (string | Says)[];
+  readonly asks: readonly (string | Large | Says)[];
   /** The pictures of the library. With them a word of the Learner's own fits, too. */
   readonly list?: AnswerList;
   /** Answers in whole sentences. */
   readonly answers: Readonly<Record<string, DayAnswer>>;
   /** What follows after a picture, a word of their own, or nothing that they want to say. */
   readonly after: Turns;
+  /** What the way on without an answer says: "Just smile". Left out, the page has words for it. */
+  readonly quiet?: string;
+  /** Nothing keeps what they answer, not even *My Days*. */
+  readonly isPrivate?: true;
+}
+
+/** Somebody asks it once more, and the Learner answers from memory. Each of its answers is right. */
+export interface AskedAgain {
+  readonly type: "asked-again";
+  readonly of: DayQuestion;
+  /** Before both answers, in the first help. */
+  readonly why?: string;
 }
 
 export interface DayAnswer {
@@ -223,6 +315,8 @@ export interface BeatMark {
 /** Here somebody can ask for the lines that are due. */
 export interface ReturnsHere {
   readonly type: "returns-here";
+  /** Left out: whoever speaks there before it, or else after it. */
+  readonly who?: PersonId;
 }
 
 /** Here the Big Talk of this Evening is held, or else `instead` comes. */
@@ -253,10 +347,31 @@ export interface FramedStory extends StoryBase {
   readonly opens: Opening | "nothing";
 }
 
+/** What *Today* shows until this visit starts. */
+export interface BeforeVisit {
+  /** Left out: the place where the visit begins. */
+  readonly place?: Place;
+  readonly things?: readonly PlaceThing[];
+  readonly isEvening?: boolean;
+  /** What happened last time. With a colon at the end `said` stands under it. */
+  readonly last: string;
+  /** What the Learner said there: a line, or their answer to this question. */
+  readonly said?: LineId | DayQuestion;
+  readonly question: string;
+  /** In their place when the Big Talk of this Evening can be held tonight. */
+  readonly withBigTalk?: BeforeBigTalk;
+}
+
+export interface BeforeBigTalk {
+  readonly last: string;
+  readonly question: string;
+}
+
 /** The next Evening in another form. It counts as that Evening. */
 export interface AfterAway {
   readonly afterDays: number;
   readonly place: Place;
+  readonly today?: BeforeVisit;
   readonly whole: Written;
   readonly opens: OpenQuestion;
   readonly gecko?: string;
@@ -275,6 +390,14 @@ export interface OpenQuestion {
   readonly done?: string;
   /** The question is what they know. So in this visit, and in one more talk after it, they don't show it. */
   readonly keepsQuiet?: readonly PersonId[];
+  readonly errand?: ErrandCard;
+}
+
+/** A line that the Learner can use for real tomorrow. *Today* shows it after the visit, once they have said it. */
+export interface ErrandCard {
+  readonly line: LineId;
+  /** "If you buy something tomorrow:" */
+  readonly words: string;
 }
 
 export interface Opening extends OpenQuestion {
@@ -354,6 +477,12 @@ export interface LeadIn {
   readonly words: string;
 }
 
+/** `says.golf` is one. */
+export type Speak = (lines: Lines | LineOf, instead?: string) => Says;
+
+/** An exchange that fits wherever somebody stands, and whoever it is. */
+export type Anywhere = (says: Speak) => Turns;
+
 /** Something that comes next in the Learner's real life, and what the street wants to know about it afterwards. */
 export interface Errand {
   readonly id: string;
@@ -364,6 +493,8 @@ export interface Errand {
   readonly news: DayQuestion;
   /** The way on after "I didn't ask", as good as the others. Nobody asks why. */
   readonly notThisTime: Turns;
+  /** Left out: nobody to talk to. */
+  readonly card?: ErrandCard;
 }
 
 /** A talk that comes once, in place of a question about the day. */
@@ -397,6 +528,8 @@ export interface Comeback {
   /** After the Learner's own last line. */
   readonly after: Turns;
   readonly gecko?: string;
+  /** On *Today*, in the place of the question that stayed open so long ago. */
+  readonly question?: string;
 }
 
 export interface Scripts {
@@ -418,8 +551,16 @@ export interface Scripts {
   /** Around a line that no exchange has. They take turns. */
   readonly leadIns: readonly [LeadIn, ...LeadIn[]];
   readonly geckoLines: readonly string[];
+  /** Around a line that comes back where the story is, when no exchange there has it. */
+  readonly anywhere: Readonly<Record<LineId, Anywhere>>;
+  /** The same for a line that answers with a picture. */
+  readonly aboutPictures: Readonly<Record<AnswerList, (line: LineId) => Anywhere>>;
+  /** Before exchanges at other places, in the middle of a story. */
+  readonly elsewhere: string;
   /** New lines in the order in which they come, once the next Big Talks have theirs. */
   readonly course: readonly Lines[];
+  /** These don't come back before the Evening that stands beside them, however long they are due. */
+  readonly rests: Readonly<Record<LineId, number>>;
 }
 
 /**
@@ -441,6 +582,16 @@ export const says: Readonly<Record<PersonId, Speak>> = {
   guest: speakerOf("guest"),
   colleague: speakerOf("colleague"),
 };
+
+/** They have another name until the story says who it is: `seen(says.golf("hello"), "A man at your door")`. */
+export function seen(line: Says, name: string, from?: string): Says {
+  return { ...line, seenAs: { name, ...(from !== undefined && { from }) } };
+}
+
+/** `meaning({ "paid-already": "It's paid already." }, says.cook("paid-already"))`, where the situation changes it. */
+export function meaning<Line extends Says | You>(means: Meanings, line: Line): Line {
+  return { ...line, means };
+}
 
 /** An old line of the story plays again, and the page says so. */
 export function again(line: Says): Says {
@@ -470,19 +621,34 @@ export function answer(lines: Lines | LineOf, words: Pick<You, "asks" | "why"> =
   return { type: "you", lines, isUnaided: true, ...words };
 }
 
-/** For a line that somebody may have forgotten after a break. */
-export function listenFirst(lines: Lines, asks: string): You {
-  return { type: "you", lines, isHeardFirst: true, asks };
+/** The story or a Big Talk can't do without it. So from three minutes on it is a new line also when much is due. */
+export function needed(line: You): You {
+  return { ...line, isNeeded: true };
 }
 
-export function lengths<One extends WrittenTurn>(
-  ways: Omit<LengthsOf<One>, "type">,
-): LengthsOf<One> {
+/** For a line that somebody may have forgotten after a break. */
+export function listenFirst(lines: Lines, asks?: string): You {
+  return { type: "you", lines, isHeardFirst: true, ...(asks !== undefined && { asks }) };
+}
+
+export function lengths(ways: Omit<Lengths, "type">): Lengths;
+
+export function lengths(ways: Omit<LengthsOf<WrittenTurn>, "type">): LengthsOf<WrittenTurn>;
+
+export function lengths(ways: Omit<LengthsOf<WrittenTurn>, "type">): LengthsOf<WrittenTurn> {
   return { type: "lengths", ...ways };
 }
 
 export function firstOf(...ways: FirstOf["ways"]): FirstOf {
   return { type: "first-of", ways };
+}
+
+export function large(text: string | Told): Large {
+  return { type: "large", text };
+}
+
+export function quote(hears: Says, text: string): Quote {
+  return { type: "quote", hears, text };
 }
 
 /** Ends the screen. Without it the button only says "Go on". */
@@ -509,7 +675,12 @@ export function beat(name: BeatMark["beat"]): BeatMark {
   return { type: "beat", beat: name };
 }
 
+/** With two of them in a visit, the lines are shared between both. */
 export const returnsHere: ReturnsHere = { type: "returns-here" };
+
+export function returnsWith(who: PersonId): ReturnsHere {
+  return { type: "returns-here", who };
+}
 
 export function bigTalkHere(instead: Turns): BigTalkHere {
   return { type: "big-talk-here", instead };
@@ -520,9 +691,14 @@ export function teach(lines: Lines): Teach {
   return { type: "teach", lines };
 }
 
-/** From here on the story is somewhere else. */
-export function at(place: Place): At {
-  return { type: "at", place };
+/** From here on the story is somewhere else, or the same place has other things in it. */
+export function at<Where extends Place>(place: Where, ...things: readonly ThingAt<Where>[]): At {
+  return { type: "at", place, things, isEvening: false };
+}
+
+/** It is late there, until the next `at`. */
+export function inTheEvening(where: At): At {
+  return { ...where, isEvening: true };
 }
 
 /** Left out in a visit of one minute, and when it can't be played. Nothing later may need it. */
@@ -562,18 +738,44 @@ export function chooseLine<Option extends string>(
   return { type: "line-choice", id, asks, options, offers };
 }
 
+export function inMind<Option extends string>(
+  id: string,
+  ...options: readonly Option[]
+): InMind<Option> {
+  return { type: "in-mind", id, options };
+}
+
+/** From now on the story takes this for what the Learner chose. */
+export function remember<Option extends string>(
+  choice: Choice<Option> | InMind<Option>,
+  option: NoInfer<Option>,
+): Remember {
+  return { type: "remember", choice: choice.id, option };
+}
+
+export function closing(text: string): Closing {
+  return { type: "closing", text };
+}
+
+export function ifSaid(lines: Lines, ways: SaidOrNever): IfSaid {
+  return { type: "if-said", lines, ...ways };
+}
+
 /**
  * What follows from a choice, in this visit or any later one. `unknown` is a phone that doesn't know it. For a question
  * about the day each way is named by the id of a picture or an answer, and `unknown` is also every other answer.
  */
 export function when<Option extends string>(
-  choice: Choice<Option> | LineChoice<Option>,
+  choice: Choice<Option> | LineChoice<Option> | InMind<Option>,
   ways: Readonly<Record<NoInfer<Option> | "unknown", Turns>>,
 ): When;
 
 export function when(choice: DayQuestion, ways: WaysOfDay): When;
 
-export function when(choice: Choice | LineChoice | DayQuestion, ways: When["ways"]): When {
+export function when(
+  choice: Choice | LineChoice | InMind | DayQuestion,
+  ways: When["ways"] | WaysOfDay,
+): When {
   return { type: "when", choice: choice.id, ways };
 }
 
@@ -601,6 +803,10 @@ export function dayQuestion(id: string, script: DayQuestionScript): DayQuestion 
   return { type: "day-question", id, ...script };
 }
 
+export function askedAgain(of: DayQuestion, words: Pick<AskedAgain, "why"> = {}): AskedAgain {
+  return { type: "asked-again", of, ...words };
+}
+
 export function isLineOf(lines: Lines | LineOf): lines is LineOf {
   return typeof lines === "object" && "of" in lines;
 }
@@ -611,6 +817,8 @@ export function linesOf(lines: Lines): readonly LineId[] {
 
 interface StoryBase {
   readonly place: Place;
+  /** Left out: what stayed open last time. */
+  readonly today?: BeforeVisit;
   /** The Evening in other forms for whoever was away. Without one, `comebacks` come before it. */
   readonly afterAway?: readonly AfterAway[];
   /** `false`: he says nothing. Left out: one of `geckoLines`. */
@@ -620,8 +828,6 @@ interface StoryBase {
 interface NumberOfEvening {
   readonly evening: number;
 }
-
-type Speak = (lines: Lines | LineOf, instead?: string) => Says;
 
 function speakerOf(who: PersonId): Speak {
   return (lines, instead) => ({

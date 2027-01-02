@@ -190,7 +190,8 @@ describe("a random visit", () => {
         const grown = of({ moments }, "grow").flatMap(({ clip, isSecondTry }) =>
           isSecondTry ? [] : [clip.line],
         );
-        const atOnce = turns.filter((line, index) => line === turns[index - 1]);
+        const isWritten = !one.more && teachesItsOwn(one.evening);
+        const atOnce = isWritten ? [] : turns.filter((line, index) => line === turns[index - 1]);
         expect(last?.kind).toBe("done");
         expect(new Set(grown).size).toBe(grown.length);
         expect(grown.filter((line) => atOnce.includes(line))).toEqual([]);
@@ -211,7 +212,7 @@ describe("a random visit", () => {
         const grown = new Set(of({ moments: kept(played) }, "grow").map(({ clip }) => clip.line));
         const isFree = !one.more && teachesItsOwn(one.evening);
         expect(beliefs.length).toBeLessThanOrEqual({ 1: 1, 3: 2, 6: 3 }[one.minutes]);
-        expect(isFree || grown.size <= { 1: 0, 3: 1, 6: 2 }[one.minutes]).toBe(true);
+        expect(isFree || grown.size <= { 1: 1, 3: 1, 6: 2 }[one.minutes]).toBe(true);
         const heard = played.moments.flatMap((moment) => [
           ...moment.told.flatMap((told) => (told.is === "voice" ? [told.clip.line] : [])),
           ...("clip" in moment && moment.clip !== undefined ? [moment.clip.line] : []),

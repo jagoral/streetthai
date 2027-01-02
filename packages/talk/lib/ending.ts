@@ -28,7 +28,8 @@ export function compileEnding(shop: Workshop, ending: Ending): Part {
       isErrandDay && ending.hasRoomForErrand && next.asksAboutDay ? errandChoice(shop, false) : [];
     return endingWith([...errand, ...told, openWith(openOf(opens, ending.evening), done)]);
   }
-  const errand = errandChoice(shop, true);
+  const isShort = shop.minutes === 1 && opens !== undefined;
+  const errand = errandChoice(shop, true, isShort);
   const inAnyCase =
     opens === undefined ? openBefore(world, street, evening) : openOf(opens, ending.evening);
   return endingWith([...told, ...(errand.length > 0 ? errand : [openWith(inAnyCase, done)])]);
@@ -71,10 +72,11 @@ function endingWith(turns: readonly Planned[]): Part {
   return { beat: "stays-open", turns };
 }
 
-function errandChoice(shop: Workshop, staysOpen: boolean): readonly Planned[] {
+function errandChoice(shop: Workshop, staysOpen: boolean, isShort = false): readonly Planned[] {
   const options = shop.world.scripts.errands.flatMap((errand) => {
     const after = attempt(shop, (tried) => compileErrand(tried, errand, staysOpen));
-    return after === undefined ? [] : [optionOf(errand.id, { words: errand.words, after })];
+    const shown = isShort ? after?.slice(after.findIndex(({ is }) => is === "errand")) : after;
+    return shown === undefined ? [] : [optionOf(errand.id, { words: errand.words, after: shown })];
   });
   return options.length === 0 ? [] : [{ is: "choice", id: null, asks: whatComesNext, options }];
 }

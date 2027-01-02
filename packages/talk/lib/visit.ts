@@ -1,7 +1,7 @@
 import type { Voice } from "@streetthai/content";
 import type { Day } from "@streetthai/progress";
 import type { Answer, Clip, LineId, NearLine } from "./lines.ts";
-import type { Place, Speaker } from "./people.ts";
+import type { Look, Place, Speaker } from "./people.ts";
 import type { BeatMark, WordOf } from "./script.ts";
 import type { KnownLine } from "./world.ts";
 
@@ -11,7 +11,7 @@ export const visitLengths = [1, 3, 6] as const;
 
 export type Minutes = (typeof visitLengths)[number];
 
-export interface Visit {
+export interface Visit extends Look {
   readonly version: typeof visitVersion;
   readonly evening: number | null;
   readonly tellsStory: boolean;
@@ -31,11 +31,13 @@ export interface Visit {
   readonly said: readonly LineId[];
   readonly to: Speaker | null;
   readonly asks: string | null;
+  readonly asksHelped: string | null;
   readonly leastTimes: Readonly<Record<string, number>>;
   readonly isSilent: boolean;
   readonly gecko: string | null;
   readonly servedWord: string | null;
   readonly held: string | null;
+  readonly closing: string | null;
   readonly isFromMemory: boolean;
   readonly chosen: Chosen | null;
   readonly explains: "always" | "first" | "never";
@@ -56,6 +58,10 @@ export interface ToldSentence {
   readonly text: string;
   /** A fact about Thailand, and not a part of the story. */
   readonly isNote: boolean;
+  /** The one that counts most on its screen. */
+  readonly isLarge?: true;
+  /** Somebody else says it: “Only a little,” says Ploy. The sentence is the English of this voice. */
+  readonly clip?: Clip;
 }
 
 export interface ToldVoice {
@@ -66,6 +72,8 @@ export interface ToldVoice {
   readonly showsMeaning: boolean;
   /** An old line of the story plays again. */
   readonly isAgain: boolean;
+  /** Its English here, where the situation changes it. Missing: the English of the library. */
+  readonly means?: string;
 }
 
 /** Somebody says a word that the Learner wrote themselves. Nobody recorded it, so it stands there large and silent. */
@@ -83,7 +91,7 @@ export interface Chosen extends Pick<Visit, "told" | "said" | "newLeft" | "oldLe
   readonly before: KeptAnswer | null;
 }
 
-export const visitVersion = 1;
+export const visitVersion = 2;
 
 export interface DayBetween {
   readonly id: string;
@@ -111,6 +119,9 @@ export type Planned =
   | PlannedHeld
   | PlannedOwnWord
   | PlannedMark
+  | PlannedRemember
+  | PlannedClosing
+  | PlannedAfterAll
   | PlannedErrand
   | OnceMore
   | PlannedOpen;
@@ -118,17 +129,18 @@ export type Planned =
 export interface PlannedPlace {
   readonly is: "place";
   readonly place: Place;
+  readonly look: Look | null;
 }
 
 export interface PlannedStory {
   readonly is: "story";
-  readonly text: string;
-  readonly isNote: boolean;
+  readonly sentence: ToldSentence;
 }
 
 export interface PlannedWords {
   readonly is: "words";
   readonly parts: readonly (string | WordOf)[];
+  readonly isLarge: boolean;
 }
 
 export interface PlannedVoice {
@@ -140,6 +152,7 @@ export interface PlannedVoice {
   readonly instead: string | null;
   readonly isAgain: boolean;
   readonly english: "open" | "when-new" | "closed";
+  readonly means: string | null;
 }
 
 export interface PlannedLine {
@@ -147,11 +160,13 @@ export interface PlannedLine {
   readonly use: LineUse;
   readonly to: Speaker | null;
   readonly asks: string | null;
+  readonly asksNew: string | null;
+  readonly asksHelped: string | null;
 }
 
 export interface PlannedGo {
   readonly is: "go";
-  readonly words: string;
+  readonly words: readonly (string | WordOf)[];
 }
 
 export interface PlannedPlate {
@@ -165,6 +180,7 @@ export interface PlannedPlate {
   readonly believes: string;
   readonly spoke: PlannedServed;
   readonly nodded: PlannedServed;
+  readonly remembers: PlannedRemember | null;
 }
 
 export interface ServedLine extends NearLine {
@@ -172,7 +188,7 @@ export interface ServedLine extends NearLine {
 }
 
 export interface PlannedServed {
-  readonly tells: readonly (string | WordOf)[];
+  readonly tells: readonly (readonly (string | WordOf)[])[];
   readonly go: readonly (string | WordOf)[];
 }
 
@@ -196,11 +212,22 @@ export interface Grow {
   readonly check: Check;
 }
 
+export interface RightLine {
+  readonly id: string;
+  readonly line: LineId;
+}
+
+export interface RightLines {
+  readonly question: string;
+  readonly lines: readonly RightLine[];
+}
+
 export interface SayAfter {
   readonly use: "say-after";
   readonly line: LineId;
   readonly asked: string | null;
   readonly counts: boolean;
+  readonly means: string | null;
 }
 
 export interface Check {
@@ -211,6 +238,8 @@ export interface Check {
   readonly showsMeaning: boolean;
   readonly why: string | null;
   readonly belief: PlannedBelief | null;
+  readonly means: string | null;
+  readonly either: RightLines | null;
 }
 
 export interface PlannedBelief {
@@ -224,6 +253,7 @@ export interface PlannedBelief {
   readonly spoke: PlannedServed | null;
   readonly nodded: PlannedServed | null;
   readonly afterNod: readonly Planned[] | null;
+  readonly tellsAfterAll: boolean;
 }
 
 export interface PlannedChoice {
@@ -250,6 +280,8 @@ export interface PlannedDay {
   readonly sentences: readonly PlannedOption[];
   readonly after: readonly Planned[];
   readonly notThisTime: readonly Planned[] | null;
+  readonly quiet: string | null;
+  readonly isPrivate: boolean;
 }
 
 export interface PlannedOwnWord {
@@ -273,6 +305,23 @@ export interface PlannedExchange {
 export interface PlannedMark {
   readonly is: "mark";
   readonly key: string;
+}
+
+export interface PlannedRemember {
+  readonly is: "remember";
+  readonly choice: string;
+  readonly option: string;
+}
+
+export interface PlannedClosing {
+  readonly is: "closing";
+  readonly text: string;
+}
+
+export interface PlannedAfterAll {
+  readonly is: "after-all";
+  readonly state: CheckState;
+  readonly to: Speaker | null;
 }
 
 export interface PlannedErrand {
@@ -330,6 +379,7 @@ export interface ShownSayAfter {
   readonly ownWord: string | null;
   readonly missedWord: number | null;
   readonly counts: boolean;
+  readonly means: string | null;
   readonly isSecondTry: boolean;
 }
 
@@ -464,6 +514,9 @@ const isStep = {
   held: false,
   "own-word": false,
   mark: false,
+  remember: false,
+  closing: false,
+  "after-all": false,
   errand: false,
   "once-more": false,
   open: true,

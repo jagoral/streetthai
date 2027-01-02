@@ -101,6 +101,19 @@ export function voiceOf(id: PersonId): Voice {
 
 export type Place = (typeof walk)[number];
 
+/** What the story can put into the picture of a place. A place that isn't here always looks the same. */
+export type ThingAt<Where extends Place> = Where extends keyof typeof thingsAt
+  ? (typeof thingsAt)[Where][number]
+  : never;
+
+export type PlaceThing = ThingAt<Place>;
+
+/** How a place looks at this moment of the story. */
+export interface Look {
+  readonly things: readonly PlaceThing[];
+  readonly isEvening: boolean;
+}
+
 export function placeOnWalk(place: Place): number {
   return walk.indexOf(place);
 }
@@ -126,6 +139,7 @@ const walk = [
   "market",
   "rain",
   "stall",
+  "closed",
   "dinner",
   "motorbike",
   "rain-ride",
@@ -136,3 +150,26 @@ const walk = [
   "saturday",
   "ploys-home",
 ] as const;
+
+const thingsAt = {
+  door: [
+    "envelope",
+    "suitcase",
+    "oranges",
+    "bag",
+    "two-bags",
+    "three-bags",
+    "fan",
+    "book",
+    "pot",
+    "four-fans",
+    "four-books",
+    "four-pots",
+    "ice-bucket",
+    "two-plates",
+  ],
+  motorbike: ["box", "box-open", "box-with-ticket", "box-in-basket"],
+  traffic: ["food-box"],
+  dinner: ["pies", "empty-chair"],
+  closed: ["three-fans"],
+} as const satisfies Partial<Readonly<Record<Place, readonly string[]>>>;

@@ -1,5 +1,6 @@
 import type { Voice } from "@streetthai/content";
 import { chanceOfRight, leastTimeOf } from "./checks.ts";
+import { startingLarge, startingSmall } from "./letters.ts";
 import type { AnswerToChoose, Clip, KindOfAnswer, LineId, NearLine } from "./lines.ts";
 import {
   isMet,
@@ -7,6 +8,7 @@ import {
   speakerOn,
   voiceOf,
   type PersonId,
+  type Look,
   type Place,
   type Speaker,
 } from "./people.ts";
@@ -21,9 +23,12 @@ import {
   type LengthsOf,
   type LineChoice,
   type LineOf,
+  type AskedAgain,
   type Lines,
+  type Meanings,
   type Mistaken,
   type Plate,
+  type Remember,
   type Says,
   type Served,
   type Turn,
@@ -40,11 +45,15 @@ import {
   type Planned,
   type PlannedBelief,
   type PlannedDay,
+  type PlannedLine,
   type PlannedOption,
+  type PlannedPlace,
+  type PlannedRemember,
   type PlannedServed,
   type PlannedVoice,
   type ServedLine,
   type StreetMemory,
+  type ToldSentence,
 } from "./visit.ts";
 import type { TalkWorld } from "./world.ts";
 
@@ -60,18 +69,21 @@ export interface Workshop {
   readonly keepsQuiet: ReadonlySet<PersonId>;
   readonly leastTimes: Map<string, number>;
   readonly hasRoomForNew: boolean;
+  readonly newLines: number;
   readonly isBack: boolean;
   readonly repeatsNew: boolean;
 }
 
 export interface Setting {
-  readonly grows: "anything" | "short" | "wanted" | "nothing";
+  readonly grows: "anything" | "wanted" | "nothing";
   readonly only?: LineId;
   readonly isUnaided?: true;
   readonly why?: string;
   readonly isHeardFirst?: boolean;
   readonly asks?: string;
   readonly to?: PersonId;
+  readonly isNeeded?: true;
+  readonly means?: Meanings;
 }
 
 export function attempt<Made>(
@@ -136,7 +148,14 @@ export function believed(shop: Workshop, line: LineId, here?: Here): PlacedTurns
       place(where),
       ...(situation === undefined ? [] : [story(situation)]),
       voiceOfBelief(belief),
-      { is: "line", use, to: belief.who, asks: null },
+      {
+        is: "line",
+        use,
+        to: belief.who,
+        asks: `What do you tell ${belief.who.pronoun}?`,
+        asksNew: null,
+        asksHelped: `Tell ${belief.who.pronoun}:`,
+      },
     ],
   };
 }
@@ -146,8 +165,16 @@ export function voiceOfBelief({
   clip,
   isNear,
 }: Pick<PlannedBelief, "who" | "clip" | "isNear">): PlannedVoice {
-  const english = isNear ? "closed" : "when-new";
-  return { is: "voice", who, ...clip, asked: null, instead: null, isAgain: false, english };
+  return {
+    is: "voice",
+    who,
+    ...clip,
+    asked: null,
+    instead: null,
+    isAgain: false,
+    english: isNear ? "closed" : "when-new",
+    means: null,
+  };
 }
 
 export function afterLeadIn(shop: Workshop, line: LineId, index = 0): PlacedTurns {
@@ -166,6 +193,7 @@ export function compileDayQuestion(
 ): readonly Planned[] | undefined {
   const to = question.asks.flatMap(whoSpeaks).at(-1);
   const setting: Setting = to === undefined ? before : { ...before, to };
+  const ofAnswers: Setting = shop.minutes === 1 ? { ...setting, grows: "nothing" } : setting;
   const asks = compile(shop, question.asks, setting);
   const after = compile(shop, question.after, setting);
   const wayOn = notThisTime && compile(shop, notThisTime, setting);
@@ -176,9 +204,9 @@ export function compileDayQuestion(
       ? []
       : shop.world.library
           .answersIn(question.list)
-          .map((answer) => pictureOf(shop, answer, setting));
+          .map((answer) => pictureOf(shop, answer, ofAnswers));
   const sentences = Object.entries(question.answers).flatMap(([id, answer]) => {
-    const option = attempt(shop, (tried) => sentenceOf(tried, id, answer, setting));
+    const option = attempt(shop, (tried) => sentenceOf(tried, id, answer, ofAnswers));
     return option === undefined ? [] : [option];
   });
   if (pictures.length === 0 && sentences.length < 2) return undefined;
@@ -189,23 +217,26 @@ export function compileDayQuestion(
     sentences,
     after,
     notThisTime: wayOn ?? null,
+    quiet: question.quiet ?? null,
+    isPrivate: question.isPrivate ?? false,
   };
   return [{ is: "mark", key: `question:${question.id}` }, ...asks, day];
 }
 
-export function story(text: string, isNote = false): Planned {
-  return { is: "story", text, isNote };
+export function story(text: string, more: Partial<ToldSentence> = {}): Planned {
+  return { is: "story", sentence: { is: "sentence", text, isNote: false, ...more } };
 }
 
-export function place(where: Place): Planned {
-  return { is: "place", place: where };
+export function place(where: Place, look: Look | null = null): PlannedPlace {
+  return { is: "place", place: where, look };
 }
 
 export function turnsFor<One>(
   { hasRoomForNew, minutes }: Workshop,
   turn: LengthsOf<One>,
 ): readonly One[] {
-  if (minutes === 1 || !hasRoomForNew) return turn.short;
+  if (minutes === 1) return turn.short;
+  if (!hasRoomForNew) return turn.withoutNew ?? turn.short;
   return minutes === 6 ? (turn.longest ?? turn.long) : turn.long;
 }
 
@@ -224,12 +255,10 @@ export function optionOf(
   };
 }
 
-export function spoken(shop: Workshop, line: LineId, setting: Setting): Planned {
+export function spoken(shop: Workshop, line: LineId, setting: Setting): PlannedLine {
   const use = useOf(shop, line, setting);
   const to = partner(shop, setting);
-  const isHeardFirst = use.use === "say-after" && use.counts && setting.isHeardFirst !== true;
-  const asks = isHeardFirst && to !== null ? `Listen first, then ask ${to.pronoun}:` : setting.asks;
-  return { is: "line", use, to, asks: asks ?? null };
+  return { is: "line", use, to, ...headingsOf(shop, line, setting) };
 }
 
 export function wrongBelief(
@@ -247,7 +276,17 @@ export function wrongBelief(
     spoke: null,
     nodded: null,
     afterNod: null,
+    tellsAfterAll: false,
   };
+}
+
+export function servedTurns({ isRight, spoke }: PlannedBelief): readonly Planned[] {
+  if (isRight || spoke === null) return [];
+  const { tells, go } = spoke;
+  return [
+    ...tells.map((parts) => ({ is: "words", parts, isLarge: false }) as const),
+    { is: "go", words: go },
+  ];
 }
 
 export function isPlace(turn: Turn): boolean {
@@ -267,22 +306,45 @@ export function whoSpeaks(turn: Turn): readonly PersonId[] {
       return turn.asks.flatMap(whoSpeaks);
     case "first-of":
       return turn.ways[0].flatMap(whoSpeaks);
+    case "asked-again":
+      return turn.of.asks.flatMap(whoSpeaks);
+    case "if-said":
+      return turn.said.flatMap(whoSpeaks);
     default:
       return [];
   }
 }
 
+type Headings = Pick<PlannedLine, "asks" | "asksNew" | "asksHelped">;
+
+function headingsOf(shop: Workshop, line: LineId, setting: Setting): Headings {
+  const { asks, isHeardFirst = false, isUnaided = false } = setting;
+  const to = partner(shop, setting);
+  const verb = shop.world.library.isQuestion(line) ? "ask" : "tell";
+  const isOrder = asks !== undefined && /^(Ask|Tell|Answer) /.test(asks);
+  const usual = to === null ? null : `${startingLarge(verb)} ${to.pronoun}:`;
+  const withLine = isOrder ? asks : usual;
+  const question = to === null ? null : `What do you ${verb} ${to.pronoun}?`;
+  const heardFirst = withLine && `Listen first, then ${startingSmall(withLine)}`;
+  return {
+    asks: asks ?? (isUnaided ? question : withLine),
+    asksNew: (isHeardFirst ? asks : undefined) ?? heardFirst,
+    asksHelped: withLine,
+  };
+}
+
 function useOf(shop: Workshop, line: LineId, setting: Setting): LineUse {
   const today = shop.street.today;
   const hasGrown = today.day === shop.world.day && today.lines.some((one) => one.line === line);
+  const means = setting.means?.[line] ?? null;
   if (!shop.world.memory.knownLine(line).isNew || hasGrown) {
     return setting.isHeardFirst === true || isAskedAfterBreak(shop, line)
-      ? { use: "say-after", line, asked: null, counts: true }
+      ? { use: "say-after", line, asked: null, counts: true, means }
       : checkOf(shop, line, setting);
   }
-  const isNeeded = setting.isUnaided === true;
+  const isNeeded = shop.minutes > 1 && (setting.isUnaided === true || setting.isNeeded === true);
   if (!isNeeded && !growsIn(shop, line, setting)) {
-    return { use: "say-after", line, asked: null, counts: false };
+    return { use: "say-after", line, asked: null, counts: false, means };
   }
   return {
     use: "grow",
@@ -297,19 +359,8 @@ function isAskedAfterBreak({ isBack, world }: Workshop, line: LineId): boolean {
   return isBack && world.library.isQuestion(line);
 }
 
-function growsIn({ mayBeNew, world }: Workshop, line: LineId, { grows }: Setting): boolean {
-  switch (grows) {
-    case "anything":
-      return true;
-    case "wanted":
-      return mayBeNew.has(line);
-    case "short": {
-      const length = world.library.lengthOf({ line, voice: world.voice });
-      return length !== undefined && length.syllables <= mostSyllablesOfShortLine;
-    }
-    case "nothing":
-      return false;
-  }
+function growsIn({ mayBeNew }: Workshop, line: LineId, { grows }: Setting): boolean {
+  return grows === "anything" || (grows === "wanted" && mayBeNew.has(line));
 }
 
 function secondTime(shop: Workshop, line: LineId): readonly Planned[] {
@@ -321,11 +372,30 @@ function compileTurn(shop: Workshop, turn: Turn, setting: Setting): readonly Pla
   if (typeof turn === "string") return [story(turn)];
   switch (turn.type) {
     case "told":
-      return [{ is: "words", parts: turn.parts }];
+      return [{ is: "words", parts: turn.parts, isLarge: false }];
+    case "large":
+      return typeof turn.text === "string"
+        ? [story(turn.text, { isLarge: true })]
+        : [{ is: "words", parts: turn.text.parts, isLarge: true }];
     case "note":
-      return [story(turn.text, true)];
+      return [story(turn.text, { isNote: true })];
+    case "quote": {
+      const said = voiceIn(shop, turn.hears);
+      return [story(turn.text, said && { clip: { line: said.line, voice: said.voice } })];
+    }
     case "at":
-      return [{ is: "place", place: turn.place }];
+      return [place(turn.place, { things: turn.things, isEvening: turn.isEvening })];
+    case "remember":
+      return [remembering(turn)];
+    case "closing":
+      return [{ is: "closing", text: turn.text }];
+    case "if-said": {
+      const line = ownLine(shop, turn.lines);
+      const isSaid = line !== undefined && !shop.world.memory.knownLine(line).isNew;
+      return compile(shop, isSaid ? turn.said : turn.never, setting);
+    }
+    case "asked-again":
+      return compileAskedAgain(shop, turn, setting);
     case "extra":
       return shop.minutes === 1 && turn.isInEveryLength !== true
         ? []
@@ -354,7 +424,7 @@ function compileTurn(shop: Workshop, turn: Turn, setting: Setting): readonly Pla
       return [{ is: "choice", id: turn.id, asks: turn.asks, options }];
     }
     case "go":
-      return [{ is: "go", words: turn.words }];
+      return [{ is: "go", words: [turn.words] }];
     case "lengths":
       return compile(shop, turnsFor(shop, turn), setting);
     case "first-of":
@@ -378,9 +448,14 @@ function compileTurn(shop: Workshop, turn: Turn, setting: Setting): readonly Pla
   }
 }
 
-function settingOf({ isUnaided, why, asks, isHeardFirst }: You, setting: Setting): Setting {
+function settingOf(
+  { isUnaided, why, asks, isHeardFirst, isNeeded, means }: You,
+  setting: Setting,
+): Setting {
   return {
     ...setting,
+    ...(isNeeded && { isNeeded }),
+    ...(means !== undefined && { means }),
     ...(asks !== undefined && { asks }),
     ...(isUnaided && { isUnaided }),
     ...(why !== undefined && { why }),
@@ -413,24 +488,66 @@ function compileDeed(shop: Workshop, turn: Deed, setting: Setting): readonly Pla
 
 function compileMistaken(
   shop: Workshop,
-  { hears, believes, situation, answer, nodded, instead }: Mistaken,
+  turn: Mistaken,
   setting: Setting,
 ): readonly Planned[] | undefined {
-  const voice = voiceIn(shop, hears);
-  const turn = compileTurn(shop, answer, { ...setting, to: hears.who })?.[0];
+  const { hears, believes, situation, answer, nodded, instead, near, tellsAfterAll } = turn;
+  const wrong = voiceIn(shop, hears);
+  const to = turn.to ?? hears.who;
+  const said = compileTurn(shop, answer, { ...setting, to })?.[0];
   const afterNod = compile(shop, nodded, setting);
-  if (voice === undefined) return compile(shop, instead, setting);
-  if (turn?.is !== "line" || afterNod === undefined) return undefined;
+  if (wrong === undefined) return compile(shop, instead, { ...setting, to });
+  const right = near && voiceIn(shop, { ...hears, lines: near.right });
+  const whenRight = near && compile(shop, near.whenRight, setting);
+  if (said?.is !== "line" || afterNod === undefined) return undefined;
+  const isRight = right !== undefined && whenRight !== undefined && shop.random() < chanceOfRight;
+  const voice: PlannedVoice = isRight ? right : wrong;
+  const usual = wrongBelief(shop, {
+    who: voice.who,
+    clip: { line: voice.line, voice: voice.voice },
+  });
   const belief: PlannedBelief = {
-    ...wrongBelief(shop, { who: voice.who, clip: { line: voice.line, voice: voice.voice } }),
+    ...usual,
     believes,
-    afterNod,
+    isRight,
+    isNear: near !== undefined,
+    softNo: near === undefined ? usual.softNo : null,
+    spoke: near === undefined ? null : servedAs(near.spoke),
+    afterNod: isRight ? null : afterNod,
+    tellsAfterAll: tellsAfterAll ?? false,
   };
   return [
-    voice,
+    near === undefined ? voice : { ...voice, english: "closed" },
     ...situation.map((text) => story(text)),
-    { ...turn, use: believing(turn.use, belief) },
+    { ...said, use: believing(said.use, belief) },
+    ...(said.use.use === "say-after" ? servedTurns(belief) : []),
+    ...(isRight ? (whenRight ?? []) : []),
   ];
+}
+
+function compileAskedAgain(
+  shop: Workshop,
+  { of, why }: AskedAgain,
+  setting: Setting,
+): readonly Planned[] | undefined {
+  const lines = Object.entries(of.answers).flatMap(([id, { say }]) => {
+    const line = say && ownLine(shop, say);
+    return line === undefined ? [] : [{ id, line }];
+  });
+  const last = shop.street.answers[of.id]?.line;
+  const line = (lines.find((one) => one.line === last) ?? lines[0])?.line;
+  if (line === undefined) return undefined;
+  const turn = spoken(shop, line, {
+    ...setting,
+    isUnaided: true,
+    ...(why !== undefined && { why }),
+  });
+  if (turn.use.use !== "check" || lines.length < 2) return [turn];
+  return [{ ...turn, use: { ...turn.use, either: { question: of.id, lines } } }];
+}
+
+function remembering({ choice, option }: Remember): PlannedRemember {
+  return { is: "remember", choice, option };
 }
 
 function believing(use: LineUse, belief: PlannedBelief): LineUse {
@@ -469,12 +586,14 @@ function compilePlate(shop: Workshop, turn: Plate): readonly Planned[] {
       believes: turn.believes,
       spoke: servedAs(turn.spoke),
       nodded: servedAs(turn.nodded),
+      remembers: turn.remembers === undefined ? null : remembering(turn.remembers),
     },
   ];
 }
 
 function servedAs({ tells, go }: Served): PlannedServed {
-  return { tells: partsOf(tells), go: partsOf(go) };
+  const all = typeof tells === "object" && !("type" in tells) ? tells : [tells];
+  return { tells: all.map(partsOf), go: partsOf(go) };
 }
 
 function partsOf(words: Served["go"]): readonly (string | WordOf)[] {
@@ -526,12 +645,20 @@ function wordsOfTheirs(
   const use: LineUse =
     setting.isUnaided === true
       ? { ...checkOf(shop, own.or, setting), asked }
-      : { use: "say-after", line: own.or, asked, counts: false };
-  return [{ is: "line", use, to: partner(shop, setting), asks: setting.asks ?? null }];
+      : { use: "say-after", line: own.or, asked, counts: false, means: null };
+  return [
+    {
+      is: "line",
+      use,
+      to: partner(shop, setting),
+      ...headingsOf(shop, own.or, { ...setting, isHeardFirst: true }),
+    },
+  ];
 }
 
 function voiceIn(shop: Workshop, says: Says): PlannedVoice | undefined {
-  const { who, lines, instead, isAgain, english } = says;
+  const { who, lines, instead, isAgain, english, means, seenAs } = says;
+  const speaker = speakerOn(who, shop.metUpTo);
   const voice = voiceOf(who);
   const isOwn = isLineOf(lines);
   const line = linesOf(isOwn ? lines.or : lines).find((one) =>
@@ -541,13 +668,14 @@ function voiceIn(shop: Workshop, says: Says): PlannedVoice | undefined {
   if (isOwn) for (const one of answersTo(shop, lines)) isPlayable(shop, { line: one, voice });
   return {
     is: "voice",
-    who: speakerOn(who, shop.metUpTo),
+    who: seenAs === undefined ? speaker : { id: who, pronoun: speaker.pronoun, ...seenAs },
     voice,
     line,
     asked: isOwn ? lines.of.id : null,
     instead: isOwn ? (instead ?? null) : null,
     isAgain: isAgain ?? false,
     english: english ?? (shop.world.memory.knownLine(line).isNew ? "when-new" : "closed"),
+    means: means?.[line] ?? null,
   };
 }
 
@@ -608,7 +736,8 @@ function sentenceOf(
   });
 }
 
-function checkOf(shop: Workshop, line: LineId, { isUnaided, why }: Setting): Check {
+function checkOf(shop: Workshop, line: LineId, setting: Setting): Check {
+  const { isUnaided, why, means } = setting;
   const { memory, voice } = shop.world;
   isPlayable(shop, { line, voice });
   return {
@@ -619,6 +748,8 @@ function checkOf(shop: Workshop, line: LineId, { isUnaided, why }: Setting): Che
     showsMeaning: isUnaided !== true,
     why: why ?? null,
     belief: null,
+    means: means?.[line] ?? null,
+    either: null,
   };
 }
 
@@ -698,5 +829,3 @@ function partnerAt(turns: Turns, index: number): PersonId | undefined {
 const mostKnownLines = 3;
 
 const mostNearOrders = 3;
-
-const mostSyllablesOfShortLine = 3;

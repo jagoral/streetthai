@@ -5,6 +5,7 @@ import type {
   Help,
   Minutes,
   PlannedServed,
+  RightLines,
   Shown,
   Told,
   Turned,
@@ -40,6 +41,14 @@ export function helpAfter({ check, help }: CheckState): Help {
   return check.showsMeaning || help === "meaning" ? "whole" : "meaning";
 }
 
+export function canLetPass({ check: { belief }, hasNodded }: CheckState): boolean {
+  return belief !== null && !(belief.tellsAfterAll && hasNodded);
+}
+
+export function helped({ check, help }: CheckState): RightLines | null {
+  return help === "meaning" ? check.either : null;
+}
+
 export function afterTurn(state: CheckState, turned: Turned): CheckState {
   return { ...state, turned, hasNodded: state.hasNodded || turned === "nodded" };
 }
@@ -61,8 +70,7 @@ export function resultOf(state: CheckState, isSilent: boolean): CheckResult {
     return hadMeaning ? "unsure" : "passed";
   }
   if (turned === "unsaid") return "unsaid";
-  const readIt = isSilent && check.showsMeaning;
-  return hadMeaning || missed || hasNodded || readIt ? "unsure" : "passed";
+  return hadMeaning || missed || hasNodded ? "unsure" : "passed";
 }
 
 export function wentWell(state: CheckState): boolean {

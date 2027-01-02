@@ -113,11 +113,38 @@ describe("a length is kept", () => {
     expect(counts).toEqual([2, 3]);
   });
 
-  test("no new line comes in one minute, one in three, and two in six", () => {
-    const counts = lengths.map(
+  test("one new line comes in three minutes, and two in six", () => {
+    const counts = ([3, 6] as const).map(
       (minutes) => grown(visit({ minutes, world: shortWorld({ memory: due(3) }) })).length,
     );
-    expect(counts).toEqual([0, 1, 2]);
+    expect(counts).toEqual([1, 2]);
+  });
+
+  test("in one minute a new line comes when at most two are due, and in the place of a due one", () => {
+    const counts = [0, 2, 3].map((count) => {
+      const played = visit({ minutes: 1, world: shortWorld({ memory: due(count) }) });
+      const back = of(played, "speak").filter(({ beat }) => beat === "comes-back");
+      return [grown(played).length, back.length];
+    });
+    expect(counts).toEqual([
+      [1, 0],
+      [1, 0],
+      [0, 1],
+    ]);
+  });
+
+  test("in one minute a new line comes at most in every second visit", () => {
+    const memory = due(2);
+    const first = visit({ minutes: 1, world: shortWorld({ memory }) });
+    const nextOn = (days: number, { record }: Played) =>
+      visit({
+        minutes: 1,
+        record,
+        world: shortWorld({ memory, evening: 5 + days, day: dayAfter(days) }),
+      });
+    const second = nextOn(1, first);
+    const third = nextOn(2, second);
+    expect([first, second, third].map((played) => grown(played).length)).toEqual([1, 0, 1]);
   });
 
   test("the very first talk teaches all of its small lines, because nobody has any yet", () => {
@@ -190,6 +217,12 @@ describe("when much is due", () => {
 
   test("no new line comes in the first visit after a week away", () => {
     expect([6, 7].map((days) => grown(visitAfter(days)).length)).toEqual([1, 0]);
+    const inOneMinute = [5, 6].map((days) =>
+      grown(
+        visit({ minutes: 1, world: shortWorld({ day: dayAfter(days) }), learnNow: ["no-bag"] }),
+      ),
+    );
+    expect(inOneMinute.map((lines) => lines.length)).toEqual([1, 0]);
   });
 
   test("after a week away the strongest come back first, in the order of the line memory", () => {
@@ -426,6 +459,11 @@ describe("a new line", () => {
     expect(second - first).toBeGreaterThan(4);
   });
 
+  test("doesn't come once more right after itself, when nothing else is said in between", () => {
+    const scripts = { ...shortStreet, dayQuestions: [], smallTalks: [], exchanges: [] };
+    expect(turnsOf(visit({ world: shortWorld({ scripts }) }))).toEqual(["new hello"]);
+  });
+
   test("the second time somebody believes something wrong, and the Learner sets it right", () => {
     const world = shortWorld({
       scripts: { ...shortStreet, course: ["out-for-walk"], bigTalks: [] },
@@ -573,7 +611,7 @@ describe("an Evening that teaches a line", () => {
       ).toSorted();
     });
     const both = ["no-thank-you", "thats-enough"];
-    expect(taught).toEqual([[], both, both]);
+    expect(taught).toEqual([["no-thank-you"], both, both]);
   });
 
   test("shows no English where the Learner finds out themselves what to say", () => {
@@ -596,12 +634,15 @@ test("nobody listens to the Learner before they have met", () => {
 test("a line that the Learner never said is never asked for from a situation alone", () => {
   const evening = shortEvening(5, { answer: ["Golf opens his door.", answer("thats-enough")] });
   const scripts = { ...shortStreet, evenings: [evening, shortEvening(6)] };
+  const firstIn = (minutes: Minutes, memory: LineMemory) =>
+    visit({ minutes, world: shortWorld({ scripts, memory }) }).moments[0];
+  const clip = { line: "thats-enough" };
   for (const memory of [memoryOf(), nineDue]) {
-    for (const minutes of lengths) {
-      const [first] = visit({ minutes, world: shortWorld({ scripts, memory }) }).moments;
-      expect(first).toMatchObject({ kind: "grow", clip: { line: "thats-enough" } });
+    for (const minutes of [3, 6] as const) {
+      expect(firstIn(minutes, memory)).toMatchObject({ kind: "grow", clip });
     }
   }
+  expect(firstIn(1, nineDue)).toMatchObject({ kind: "say-after", clip });
 });
 
 test("a new line comes back in the next visit before all others, with its English, also in one minute", () => {
@@ -784,6 +825,16 @@ describe("a Big Talk", () => {
       const returns = of(visit({ world }), "line").filter(({ beat }) => beat === "comes-back");
       expect(returns).toHaveLength(1);
     }
+  });
+
+  test("brings no new line, also when the Learner asked for one, and nobody asks what comes next", () => {
+    const bigTalks = street.bigTalks.slice(0, 1).map((talk) => ({ ...talk, evening: 9 }));
+    const scripts = { ...shortStreet, bigTalks };
+    const world = shortWorld({ evening: 9, memory: knows(1), scripts });
+    const played = visit({ world, learnNow: ["gecko-in-my-room"] });
+    expect(heldIn(played)).toEqual(["lunch-with-ploy"]);
+    expect(grown(played)).toEqual([]);
+    expect(of(played, "choice")).toEqual([]);
   });
 
   test("gets its lines in time: answers about the day bring no new line while it would come too late", () => {

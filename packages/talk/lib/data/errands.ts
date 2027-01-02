@@ -10,6 +10,7 @@ import {
   type Errand,
   type Turns,
 } from "../script.ts";
+import { sayLetsGo } from "./story-parts.ts";
 import { ownLunch } from "./day-questions.ts";
 
 const age = choose("colleague-age", "How old is your colleague?", {
@@ -22,13 +23,13 @@ const younger: Turns = [
   says.colleague("eaten-yet#2"),
   you(["there-yet#1", "not-yet-hungry"]),
   says.colleague(["lets-go-eat", "not-yet-hungry#1"]),
-  extra(you(["build-go", "lets-go-eat#1"])),
+  extra(sayLetsGo),
 ];
 
 const older: Turns = [
   you(["have-you-eaten-older", "eaten-yet"]),
   says.colleague(["not-yet-come-along", "there-yet#1", "eaten-already"]),
-  extra(you(["build-go", "lets-go-eat#1"])),
+  extra(sayLetsGo),
 ];
 
 const pity: Turns = [says.ploy("what-a-pity", "Ploy finds that a pity."), you("no-worries")];
@@ -77,6 +78,7 @@ export const errands: readonly Errand[] = [
       question: "What will your colleague say?",
       recap: "You wanted to ask a colleague: Have you eaten yet?",
     },
+    card: { line: "eaten-yet", words: "If you eat with a colleague tomorrow:" },
     news: news({
       id: "lunch-news",
       asks: [
@@ -101,6 +103,7 @@ export const errands: readonly Errand[] = [
       question: "How will your food be?",
       recap: "You wanted to say at the table: It was really delicious.",
     },
+    card: { line: "delicious", words: "If somebody asks you how it was:" },
     news: news({
       id: "table-news",
       asks: [
@@ -137,6 +140,7 @@ export const errands: readonly Errand[] = [
       question: "What will be on your plate?",
       recap: "You wanted to order at a stall: I'll have this one.",
     },
+    card: { line: "have-this-one", words: "If you order something tomorrow:" },
     news: {
       ...ownLunch,
       id: "stall-news",
@@ -162,6 +166,7 @@ export const errands: readonly Errand[] = [
       question: "Where will you get off?",
       recap: "You wanted to tell a driver: To this place, please.",
     },
+    card: { line: "to-this-place", words: "If you take a ride tomorrow:" },
     news: news({
       id: "ride-news",
       asks: [
@@ -205,6 +210,7 @@ export const errands: readonly Errand[] = [
       question: "Whom will you meet on the stairs?",
       recap: "You wanted to say hello to somebody near your home.",
     },
+    card: { line: "hello", words: "If you meet a neighbour tomorrow:" },
     news: news({
       id: "home-news",
       asks: ["You wanted to say hello to somebody near your home.", says.ploy("hows-it-going")],

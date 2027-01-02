@@ -1,4 +1,28 @@
-import { at, extra, go, says, you, type BigTalk } from "../script.ts";
+import {
+  at,
+  extra,
+  firstOf,
+  go,
+  ifSaid,
+  large,
+  lengths,
+  quote,
+  says,
+  you,
+  type BigTalk,
+  type DayQuestion,
+} from "../script.ts";
+import { sayLetsGo } from "./story-parts.ts";
+import { tiredWithGolf } from "./day-questions.ts";
+import { alreadyFull, deliciousButSpicy } from "./story-parts.ts";
+
+const tiredAtLunch: DayQuestion = {
+  ...tiredWithGolf,
+  asks: [
+    says.beam("are-you-tired", "“Are you tired?” asks Beam."),
+    "Beam pushes some cucumber over to you. Then he asks, and he waits for your answer.",
+  ],
+};
 
 export const bigTalks: readonly BigTalk[] = [
   {
@@ -8,7 +32,7 @@ export const bigTalks: readonly BigTalk[] = [
     evening: 8,
     place: "desk",
     turns: [
-      "Lunch with Ploy.",
+      large("Lunch with Ploy."),
       "You know every line of it. You begin.",
       go("Stop at her desk"),
       "Ploy looks up from her screen.",
@@ -21,12 +45,12 @@ export const bigTalks: readonly BigTalk[] = [
       you("not-yet-hungry"),
       says.ploy(["lets-go-eat", "not-yet-hungry#1"]),
       "She takes her bag and waits for you.",
-      you(["lets-go-eat#1", "build-go"]),
+      sayLetsGo,
       at("lunch-two"),
       "The food comes, and you try it.",
       you("delicious"),
       says.ploy(["whats-good#2", "eaten-already#2"]),
-      "That was a whole talk in Thai.",
+      large("That was a whole talk in Thai."),
       "Ploy is already talking about tomorrow's lunch.",
       go("Go back to work"),
     ],
@@ -38,24 +62,53 @@ export const bigTalks: readonly BigTalk[] = [
     evening: 16,
     place: "lunch-four",
     turns: [
-      "A small restaurant near work. Ploy sits there with two colleagues.",
-      says.ploy("hello#1"),
-      says.ploy(["mint-and-beam", "this-is-my-friend"], "These are Mint and Beam."),
-      you("hello"),
-      "Mint orders for everybody.",
       says.mint("eaten-yet"),
-      you(["core-hungry-already", "not-yet-hungry"]),
-      says.mint("eat-here#1"),
-      "You point at a curry on the menu.",
-      you("have-this-one"),
-      says.ploy(["is-this-one-spicy#1", "have-this-one#2"]),
-      says.mint("is-this-one-spicy#2", "Only a little, says Mint."),
-      extra(says.beam("core-not-spicy-at-all", "It isn't spicy at all, says Beam.")),
-      "The curry is on the table. It tastes wonderful, and it burns.",
-      you(["core-delicious-but-spicy", "too-spicy", "delicious"]),
-      "Later. You can't eat any more.",
-      says.ploy(["just-a-little#2", "delicious#2"]),
-      you(["core-already-full", "so-full", "no-thank-you"]),
+      "Mint asks it as others say hello. Your breakfast was a banana, and that was at six.",
+      you("not-yet-hungry", "What do you tell Mint?"),
+      says.mint("not-yet-hungry#1"),
+      "A curry comes that you don't know. It is very red.",
+      firstOf(
+        [you("is-this-one-spicy", "What do you ask them?")],
+        ["You point at it.", you("have-this-one", "What do you tell Mint?")],
+      ),
+      quote(says.ploy("is-this-one-spicy#2"), "“Only a little,” says Ploy."),
+      quote(says.mint("dont-splash-me#2"), "“Just a little,” says Mint."),
+      says.beam("is-this-one-spicy#1", "“Yes, very spicy,” says Beam."),
+      large("Beam says it very calmly, and the others laugh."),
+      go("Try it"),
+      lengths({
+        short: [],
+        long: [],
+        longest: [
+          ifSaid("have-this-one", {
+            said: [
+              says.mint("how-much#2"),
+              "Mint holds the big spoon, and everybody looks at you. You want the red one all the same.",
+              you("have-this-one", "What do you tell Mint?"),
+            ],
+            never: [],
+          }),
+        ],
+      }),
+      says.mint("so-full#2", "“Was it good?” asks Mint."),
+      "You have tried it, and for a moment you can't say anything. Beam was right.",
+      you([...deliciousButSpicy, "delicious"], "And now the truth:"),
+      lengths({
+        short: [],
+        long: [],
+        longest: [ifSaid("are-you-tired#1", { said: [tiredAtLunch], never: [] })],
+      }),
+      says.beam("how-long-staying", "“How long are you staying?” asks Beam."),
+      "Beam pushes the rice over to you. He thinks that you will leave again.",
+      you("live-here", "What do you tell him?"),
+      quote(says.beam("really"), "“Really?” asks Beam."),
+      says.ploy("just-a-little#2", "“Have some more!” says Ploy."),
+      "Mint has ordered for eight people, and Ploy holds out another plate.",
+      you(alreadyFull),
+      says.mint("that-was-fun", "“That was so much fun!” says Mint."),
+      "An hour later you all have to go back.",
+      large("That was lunch for four, in Thai."),
+      go("Get your bag"),
     ],
   },
   {

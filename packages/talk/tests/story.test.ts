@@ -21,6 +21,7 @@ import {
   choose,
   chooseLine,
   dayQuestion,
+  go,
   lineOf,
   mistaken,
   says,
@@ -141,6 +142,12 @@ const nextDay = (record: TalkRecord, learner?: Learner) =>
 
 const daysTold = ({ owed }: TalkRecord) => owed.filter(({ kind }) => kind === "my-day");
 
+const askedFirst = (minutes: 1 | 3, ...dayQuestions: Scripts["dayQuestions"]) => {
+  const scripts = { ...shortStreet, dayQuestions, smallTalks: [] };
+  const world = shortWorld({ scripts, memory: memoryOf({ hello: 1 }) });
+  return of(visit({ minutes, world }), "your-day")[0]?.questionId;
+};
+
 describe("the Learner's own life", () => {
   test("every third Evening asks what comes next, and the next visit asks how it went, once", () => {
     const after = nextDay(thirdEvening(choosing("lunch")));
@@ -154,6 +161,20 @@ describe("the Learner's own life", () => {
     ]);
     const later = visit({ record: after.record, world: shortWorld({ day: dayAfter(2) }) });
     expect(of(later, "your-day").map((one) => one.questionId)).not.toContain("lunch-news");
+  });
+
+  test("one minute asks what comes next only when nothing else stays open, and then without a rehearsal", () => {
+    const rehearsal = "You want to ask a colleague whether it is time for lunch.";
+    const comesNext = (evening: number, scripts: Scripts) => {
+      const world = shortWorld({ evening, scripts });
+      const played = visit({ minutes: 1, world }, choosing("lunch"));
+      const isAsked = of(played, "choice").some(({ beat }) => beat === "stays-open");
+      return [isAsked, textOf(played).includes(rehearsal)];
+    };
+    const onlyOne = { ...shortStreet, evenings: [shortEvening(3)] };
+    expect(comesNext(3, shortStreet)).toEqual([false, false]);
+    expect(comesNext(3, onlyOne)).toEqual([true, false]);
+    expect(comesNext(4, onlyOne)).toEqual([true, true]);
   });
 
   test("nobody asks what comes next when the next Evening has no place to ask how it went", () => {
@@ -304,6 +325,29 @@ describe("the Learner's own life", () => {
     });
     expect(changes).toBe(2);
     expect(record.street.answers["dinner"]?.times).toBe(1);
+  });
+
+  test("one minute asks first what the Learner can answer already, and a picture always can be", () => {
+    const asks = [says.cook("hello#1")];
+    const withWords = (id: string, one: string, other: string) =>
+      dayQuestion(id, {
+        about: "day",
+        asks,
+        answers: { one: { say: one, after: [] }, other: { say: other, after: [] } },
+        after: [],
+      });
+    const inPictures = dayQuestion("meal", {
+      about: "taste",
+      asks,
+      list: "dishes",
+      answers: {},
+      after: [],
+    });
+    const isNew = withWords("new", "no-bag", "yes-please");
+    const isKnown = withWords("known", "hello", "no-rice");
+    expect(askedFirst(3, isNew, isKnown)).toBe("new");
+    expect(askedFirst(1, isNew, isKnown)).toBe("known");
+    expect(askedFirst(1, isNew, inPictures)).toBe("meal");
   });
 
   test("the questions about the day take turns", () => {
@@ -588,7 +632,7 @@ describe("what later Evenings need", () => {
       const scripts = { ...shortStreet, evenings: [evening, shortEvening(6)], exchanges: [] };
       const world = shortWorld({ evening: 6, memory, scripts });
       const played = play(
-        startOneMore({ record: recordBefore(6), world, minutes: 1, random: chanceOf(0.5) }),
+        startOneMore({ record: recordBefore(6), world, minutes: 3, random: chanceOf(0.5) }),
       );
       return of(played, "speak").map(({ belief }) => belief?.who.id);
     };
@@ -624,6 +668,11 @@ describe("small talks", () => {
 const bigTalkOn = (evening: number, known: Readonly<Record<string, number>>) =>
   talkToday(recordBefore(evening), worldOf({ evening, memory: memoryOf(known) })).bigTalk;
 
+const openOn = (evening: number, known: Readonly<Record<string, number>>, days = 0) => {
+  const world = worldOf({ evening, memory: memoryOf(known), day: dayAfter(days) });
+  return talkToday(recordBefore(evening), world).open?.question;
+};
+
 describe("Today", () => {
   const talk = { id: "lunch-with-ploy", title: "Lunch with Ploy", of: 5 };
   const allLinesOfIt = {
@@ -645,7 +694,12 @@ describe("Today", () => {
         said: "like-it-a-lot",
         recap: "Golf brought you a mango, and you told him that you like it a lot.",
       },
-      bigTalk: { ...talk, has: 3, comes: "later" },
+      bigTalk: {
+        ...talk,
+        has: 3,
+        missing: ["not-yet-hungry", "lets-go-eat#1"],
+        comes: "later",
+      },
     });
   });
 
@@ -677,11 +731,54 @@ describe("Today", () => {
   });
 
   test("says when the Big Talk comes: later, tonight, or whenever the Learner wants", () => {
-    expect(bigTalkOn(7, allLinesOfIt)).toEqual({ ...talk, has: 5, comes: "later" });
-    expect(bigTalkOn(8, allLinesOfIt)).toEqual({ ...talk, has: 5, comes: "tonight" });
-    expect(bigTalkOn(8, { hello: 1 })).toEqual({ ...talk, has: 1, comes: "later" });
-    expect(bigTalkOn(11, allLinesOfIt)).toEqual({ ...talk, has: 5, comes: "waiting" });
+    const whole = { ...talk, has: 5, missing: [] };
+    expect(bigTalkOn(7, allLinesOfIt)).toEqual({ ...whole, comes: "later" });
+    expect(bigTalkOn(8, allLinesOfIt)).toEqual({ ...whole, comes: "tonight" });
+    expect(bigTalkOn(8, { hello: 1 })).toMatchObject({ ...talk, has: 1, comes: "later" });
+    expect(bigTalkOn(11, allLinesOfIt)).toEqual({ ...whole, comes: "waiting" });
     expect(bigTalkOn(11, { hello: 1 })).toMatchObject({ id: "lunch-for-four", comes: "later" });
+  });
+
+  test("says tonight's words for a Big Talk, and after three weeks who is calling", () => {
+    expect(openOn(8, allLinesOfIt)).toBe("Then lunch with Ploy. Your first whole talk.");
+    expect(openOn(8, { hello: 1 })).toBe("What did she call when it was ready?");
+    expect(openOn(4, {}, 20)).toBe("Who is calling out to you at the stall?");
+    expect(openOn(9, {}, 20)).toBe("Somebody is waving at you.");
+  });
+
+  test("shows the line of what comes next in the Learner's day before that of the Evening", () => {
+    const evening = shortEvening(3, {
+      opens: {
+        turns: [],
+        question: "Question 3?",
+        recap: "Recap 3.",
+        errand: { line: "delicious", words: "Tomorrow:" },
+      },
+    });
+    const scripts = { ...shortStreet, evenings: [evening, shortEvening(4)] };
+    const cardAfter = (learner: Learner, steps: Readonly<Record<string, number>>) => {
+      const world = shortWorld({ evening: 3, scripts, memory: memoryOf(steps) });
+      return talkToday(visit({ world }, learner).record, world).errand?.line;
+    };
+    const both = { "eaten-yet": 1, delicious: 1 };
+    expect(cardAfter(choosing("lunch"), both)).toBe("eaten-yet");
+    expect(cardAfter(choosing("nobody"), both)).toBe("delicious");
+    expect(cardAfter(choosing("lunch"), { hello: 1 })).toBeUndefined();
+  });
+
+  test("shows the place where the Learner left, as it was there", () => {
+    const script = [at("door", "suitcase"), "A suitcase.", go("Go on"), "It is his."];
+    const today = { last: "It was quiet.", question: "Who?", things: ["bag"] } as const;
+    const written = { ...wholeEvening(5, script), today };
+    const world = shortWorld({ scripts: { ...shortStreet, evenings: [written] } });
+    const record = startEvening({
+      record: recordBefore(5),
+      world,
+      minutes: 3,
+      random: chanceOf(0.5),
+    });
+    expect(talkToday(recordBefore(5), world).things).toEqual(["bag"]);
+    expect(talkToday(record, world).things).toEqual(["suitcase"]);
   });
 
   test("says where the Learner left a talk, what they told whom there, and how long the rest is", () => {
@@ -711,7 +808,7 @@ test("every clip of the next visit is known ahead, whatever its length is and wh
     ["eaten-already", "order-khao-soi", "stop-here", "not-spicy", "hello"],
   );
   const learnNow = ["gecko-in-my-room"];
-  for (const evening of [2, 3, 4, 5, 8, 9, 17, 18]) {
+  for (const evening of [...street.evenings.map((one) => one.evening), 18]) {
     const world = worldOf({ evening, memory });
     const record = recordBefore(evening);
     const ahead = new Set(

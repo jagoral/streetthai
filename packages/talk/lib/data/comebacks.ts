@@ -18,6 +18,7 @@ export const comebacks: readonly Comeback[] = [
     ],
     after: ["They have heard that you were on television, but only from behind."],
     gecko: "You were away? I thought you were in the kitchen.",
+    question: "Who is calling out to you at the stall?",
   },
   {
     afterDays: 21,
@@ -32,5 +33,6 @@ export const comebacks: readonly Comeback[] = [
     ],
     after: ["They have heard that you were on television, but only from behind."],
     gecko: "You were away? I thought you were in the kitchen.",
+    question: "Who is calling out to you at the stall?",
   },
 ];

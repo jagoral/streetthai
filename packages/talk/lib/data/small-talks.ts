@@ -1,4 +1,5 @@
 import { says, you, type SmallTalk } from "../script.ts";
+import { sayLetsGo } from "./story-parts.ts";
 import { dinner } from "./day-questions.ts";
 
 export const smallTalks: readonly SmallTalk[] = [
@@ -35,7 +36,7 @@ export const smallTalks: readonly SmallTalk[] = [
       "Ploy comes to your desk, with her bag.",
       says.ploy(["free-this-evening", "free-tonight#1"]),
       says.ploy("lets-go-eat"),
-      you(["build-go", "lets-go-eat#1"]),
+      sayLetsGo,
     ],
   },
 ];

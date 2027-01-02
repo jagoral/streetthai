@@ -1,5 +1,6 @@
 import type { Place } from "../people.ts";
 import { says, you, type Exchange, type LeadIn, type Turn } from "../script.ts";
+import { sayLetsGo } from "./story-parts.ts";
 
 const around = (place: Place, ...turns: Turn[]): Exchange => ({ place, turns });
 const question = (place: Place, ...turns: Turn[]): Exchange => ({ place, turns, isQuestion: true });
@@ -297,7 +298,7 @@ export const exchanges: readonly Exchange[] = [
     "desk",
     "Ploy stands there with her bag.",
     says.ploy(["lets-go-eat", "not-yet-hungry#1"]),
-    you(["build-go", "lets-go-eat#1"]),
+    sayLetsGo,
     says.ploy(["great", "im-good#1"]),
   ),
   around("stall", "You are thirsty.", you("bottle-of-water"), says.cook("bottle-of-water#2")),

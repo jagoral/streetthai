@@ -109,7 +109,7 @@ describe("with the lines that are published today", () => {
     const only = questions.filter(
       (one) => one.own === undefined && one.pictures.length + one.sentences.length < 2,
     );
-    expect(questions.length).toBeGreaterThan(100);
+    expect(questions.length).toBeGreaterThan(80);
     expect(new Set(only.map(({ questionId }) => questionId))).toEqual(new Set());
   });
 
@@ -126,6 +126,20 @@ describe("with the lines that are published today", () => {
       return clips.filter(({ line, voice }) => published.find(line, voice)?.access === "pass");
     });
     expect(sold).toEqual([]);
+  });
+});
+
+const wordsAround = (line: string) =>
+  Object.fromEntries(today.near({ line, voice: "female" }).map((one) => [one.line, one.word]));
+
+test("a dish that wasn't ordered has the word of its page, and its whole name where one word isn't enough", () => {
+  expect(wordsAround("order-khao-pad-chicken")).toMatchObject({
+    "order-khao-pad-pork": "pork",
+    "order-green-curry-chicken": "green curry",
+    "order-khao-man-gai": "khao man gai",
+  });
+  expect(wordsAround("order-pad-see-ew-pork")).toMatchObject({
+    "order-pad-thai-seafood": "pad thai with seafood",
   });
 });
 

@@ -1,5 +1,6 @@
 import {
   dueAnywhere,
+  dueOn,
   middleParts,
   mostOldLines,
   muchIsDue,
@@ -47,7 +48,7 @@ export interface StartOptions {
   readonly minutes: Minutes;
   /** From 0 up to 1, as `Math.random` gives it. Read only here, never during the visit. */
   readonly random: () => number;
-  /** "Learn it now": these come as the next new lines, also when much is due. In one minute they don't come. */
+  /** "Learn it now": these come as the next new lines, in three and six minutes also when much is due. */
   readonly learnNow?: readonly LineId[];
   /** "Never ask me to speak". No turn waits for speech, and what the Learner does counts alone. */
   readonly isSilent?: boolean;
@@ -103,13 +104,14 @@ export function bigTalksAhead({ scripts, held }: TalkWorld): readonly BigTalk[] 
     .toSorted((one, other) => one.evening - other.evening);
 }
 
-export function linesOfTalk(shop: Workshop, { turns }: BigTalk): readonly LineId[] {
-  return ownLinesOf(shop, turns);
+export function linesOfTalk(shop: Workshop, talk: BigTalk): readonly LineId[] {
+  const planned = linesPlanned({ ...shop, leastTimes: new Map() }, talk);
+  return planned ?? ownLinesOf(shop, talk.turns);
 }
 
 export function canBeHeld(shop: Workshop, talk: BigTalk): boolean {
   const isSaid = (line: LineId) => !shop.world.memory.knownLine(line).isNew;
-  return linesOfTalk(shop, talk).every(isSaid) && compileBigTalk(shop, talk) !== undefined;
+  return linesPlanned(shop, talk)?.every(isSaid) ?? false;
 }
 
 export function openShop(options: StartOptions, metUpTo: number): Workshop {
@@ -126,7 +128,8 @@ export function openShop(options: StartOptions, metUpTo: number): Workshop {
     course: [],
     keepsQuiet: keptQuietSince(world, metUpTo),
     leastTimes: new Map(),
-    hasRoomForNew: hasRoomForNew(options),
+    hasRoomForNew: hasRoomForNew(options, metUpTo),
+    newLines: 0,
     isBack: daysAway(record.street, world) >= daysUntilComeback,
     repeatsNew: true,
   };
@@ -144,7 +147,13 @@ export function openShop(options: StartOptions, metUpTo: number): Workshop {
   ];
   const wishes = learnNow.filter(isNew);
   const mayBeNew = shop.hasRoomForNew ? [...wishes, ...planned.filter(isNew)] : wishes;
-  return { ...shop, course, wishes: new Set(wishes), mayBeNew: new Set(mayBeNew) };
+  return {
+    ...shop,
+    course,
+    wishes: new Set(wishes),
+    mayBeNew: new Set(mayBeNew),
+    newLines: newLinesOf(options, metUpTo, wishes.length),
+  };
 }
 
 export function withOwed<Options extends Pick<StartOptions, "record" | "world">>(
@@ -160,6 +169,12 @@ export function withOwed<Options extends Pick<StartOptions, "record" | "world">>
       held: new Set([...world.held, ...held]),
     },
   };
+}
+
+function linesPlanned(shop: Workshop, talk: BigTalk): readonly LineId[] | undefined {
+  const planned = compileBigTalk(shop, talk);
+  const lines = planned?.flatMap((turn) => (turn.is === "line" ? [turn.use.line] : []));
+  return lines && [...new Set(lines)];
 }
 
 function goingOn({ record, isSilent = false }: StartOptions): TalkRecord {
@@ -266,7 +281,7 @@ function planWhole(
   return {
     parts: [{ beat: "answer", turns: before.turns }, ...parts, ending],
     tellsStory: true,
-    newLines: asManyAsWritten,
+    newLines: shop.minutes === 1 ? shop.newLines : asManyAsWritten,
     gecko: before.comeback?.gecko,
   };
 }
@@ -317,7 +332,7 @@ function planFrame(
   const bigTalk = firstTalk === undefined ? ready.held : undefined;
   const newLines =
     firstTalk === undefined
-      ? Math.max(roomForNew(shop, bigTalk), taughtIn(shop, script))
+      ? Math.max(bigTalk === undefined ? shop.newLines : 0, taughtIn(shop, script))
       : asManyAsWritten;
   const newInStory = ownLinesOf(shop, [...script.answer, ...(script.youAsk ?? [])]).filter((line) =>
     shop.mayBeNew.has(line),
@@ -375,6 +390,9 @@ function isTalkInNeed(shop: Workshop): boolean {
 function bigTalkParts(shop: Workshop, talk: BigTalk): readonly Part[] {
   const due = dueAnywhere(shop, {
     besides: new Set(linesOfTalk(shop, talk)),
+    askedInStory: new Set(),
+    cameAlready: 0,
+    placesLeft: 1,
     mistakes: 0,
     missing: new Set(),
     room: returnsBesideBigTalk,
@@ -387,7 +405,7 @@ function bigTalkParts(shop: Workshop, talk: BigTalk): readonly Part[] {
 
 function planWithoutStory(shop: Workshop, away: number): PlannedStoryOfVisit {
   const { street, world, minutes } = shop;
-  const newLines = roomForNew(shop, undefined);
+  const { newLines } = shop;
   const comeback = compileComeback(shop, away, false);
   const ownLife = street.open?.evening === null ? compileNews(shop) : undefined;
   const answer = [...(comeback?.turns ?? []), ...(ownLife ?? [])];
@@ -431,7 +449,7 @@ function planOneMore(options: StartOptions): Visit {
   const bigTalk = bigTalksAhead(world).find(
     (talk) => talk.evening < world.evening && canBeHeld(shop, talk),
   );
-  const newLines = roomForNew(shop, bigTalk);
+  const { newLines } = shop;
   const today = street.today.day === world.day ? street.today.lines : [];
   const returnsFirst = today
     .filter(({ returns }) => returns < returnsOnFirstDay)
@@ -481,6 +499,8 @@ function visitOf(shop: Workshop, { newLines, parts, ...rest }: VisitParts): Visi
     plannedOn: world.day,
     at: 0,
     beat: parts[0]?.beat ?? "answer",
+    things: [],
+    isEvening: false,
     told: [],
     now: { kind: "story", go: null },
     rest: parts,
@@ -490,9 +510,11 @@ function visitOf(shop: Workshop, { newLines, parts, ...rest }: VisitParts): Visi
     said: [],
     to: null,
     asks: null,
+    asksHelped: null,
     leastTimes: Object.fromEntries(leastTimes),
     servedWord: null,
     held: null,
+    closing: null,
     isFromMemory: true,
     step: 1,
     steps: stepsIn(parts),
@@ -516,24 +538,34 @@ function geckoOf({ world, street }: Workshop, form: StoryForm | undefined): stri
   return form?.gecko ?? geckoLines[street.visits % Math.max(1, geckoLines.length)] ?? null;
 }
 
-function hasRoomForNew({ record, world }: StartOptions): boolean {
-  const { memory, library, voice } = world;
-  const due = memory
-    .due()
-    .filter((line) => memory.knownLine(line).isChecked)
-    .filter((line) => library.lengthOf({ line, voice }) !== undefined);
-  return due.length < muchIsDue && daysAway(record.street, world) < daysUntilComeback;
+function hasRoomForNew({ record, world }: StartOptions, metUpTo: number): boolean {
+  return (
+    checkedDue(world, metUpTo).length < muchIsDue &&
+    daysAway(record.street, world) < daysUntilComeback
+  );
 }
 
-function roomForNew(
-  { hasRoomForNew: hasRoom, minutes, wishes }: Workshop,
-  bigTalk: BigTalk | undefined,
-): number {
-  if (bigTalk !== undefined) return 0;
-  return hasRoom ? newLinesIn[minutes] : Math.min(wishes.size, newLinesIn[minutes]);
+function checkedDue(world: TalkWorld, metUpTo: number): readonly LineId[] {
+  const { memory, library, voice } = world;
+  return dueOn(world, metUpTo)
+    .filter((line) => memory.knownLine(line).isChecked)
+    .filter((line) => library.lengthOf({ line, voice }) !== undefined);
+}
+
+function newLinesOf(options: StartOptions, metUpTo: number, wishes: number): number {
+  const { record, world, minutes } = options;
+  const most = newLinesIn[minutes];
+  const hasRoom = hasRoomForNew(options, metUpTo);
+  if (minutes > 1) return hasRoom ? most : Math.min(wishes, most);
+  const { today, lastDay } = record.street;
+  const hadOneLastTime = today.lines.length > 0 && today.day === lastDay;
+  const isFree = checkedDue(world, metUpTo).length <= mostDueBesideNewInOneMinute;
+  return hasRoom && isFree && !hadOneLastTime ? most : 0;
 }
 
 const asManyAsWritten = 99;
+
+const mostDueBesideNewInOneMinute = 2;
 
 const eveningsWithHints = 3;
 
