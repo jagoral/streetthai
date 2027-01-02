@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { EarlyTaps } from "../features/learner/early-taps.tsx";
 import { PlaceOnDesktop, PlaceOnPhone } from "../features/phrases-place/place-page.tsx";
 import { pageTitle } from "../lib/page-title.ts";
 import { ByWidth } from "../stage/by-width.tsx";
@@ -13,9 +14,12 @@ export const Route = createFileRoute("/new/phrases/places/$id")({
 function Place() {
   const loaded = Route.useLoaderData();
   return (
-    <ByWidth
-      phone={<PlaceOnPhone key={loaded.id} loaded={loaded} />}
-      desktop={<PlaceOnDesktop loaded={loaded} />}
-    />
+    <>
+      <EarlyTaps />
+      <ByWidth
+        phone={<PlaceOnPhone key={loaded.id} loaded={loaded} />}
+        desktop={<PlaceOnDesktop loaded={loaded} />}
+      />
+    </>
   );
 }

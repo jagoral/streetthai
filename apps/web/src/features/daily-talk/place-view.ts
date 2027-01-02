@@ -23,17 +23,34 @@ export function view(zoom: number, x: number, y: number, height = 340): PlaceVie
 export function cameraStyle(
   ratio: number,
   { zoom, x, y, isWhole = false, clearTo = 0 }: PlaceView,
+  { goesOnOutside = false }: PictureOfPlace = {},
 ): CSSProperties {
-  const scale = isWhole ? `${zoom}` : `max(${zoom}, ${ratio} * tan(atan2(100cqh, 100cqw)))`;
-  const across = `clamp(100cqw - 100cqw * ${scale}, 50cqw - ${x * 100}cqw * ${scale}, 0px)`;
+  const near = goesOnOutside ? `max(${farthest}, min(${zoom}, ${zoom} * ${roomOverCard}))` : zoom;
+  const scale = isWhole ? `${zoom}` : `max(${near}, ${ratio} * tan(atan2(100cqh, 100cqw)))`;
+  const beside = `100cqw - 100cqw * ${scale}`;
+  const least = `max(100cqw - ${drawnTo}cqw * ${scale}, min(0px, ${beside}))`;
+  const most = `min(${drawnFrom}cqw * ${scale}, max(0px, ${beside}))`;
+  const across = `clamp(${least}, 50cqw - ${x * 100}cqw * ${scale}, ${most})`;
   const high = 100 / ratio;
   const atFoot = `100cqh - ${high}cqw * ${scale}`;
   const overCard = `100cqh - ${cardOverPicture} - ${clearTo * high}cqw * ${scale}`;
-  const down = `max(${atFoot}, min(58cqh - ${y * high}cqw * ${scale}, ${overCard}, 0px))`;
+  const middle = goesOnOutside ? "min(58cqh, 66cqh - 26px)" : "58cqh";
+  const down = `max(${atFoot}, min(${middle} - ${y * high}cqw * ${scale}, ${overCard}, 0px))`;
   return { aspectRatio: ratio, scale, translate: `${across} ${down}` };
 }
 
+interface PictureOfPlace {
+  /** The drawing goes on beside its box. The camera then steps back in a low frame, so that a whole thing fits. */
+  readonly goesOnOutside?: boolean;
+}
+
 const cardOverPicture = "38px";
+/** 1 from a frame of 240 px on, and less in a lower one. */
+const roomOverCard = "tan(atan2(100cqh - 30px, 210px))";
+/** Farther away the frame would show where the drawing of a street ends. */
+const farthest = 0.63;
+/** How far the drawing of a street goes to the left and to the right, for a box that is 100 wide. */
+const [drawnFrom, drawnTo] = [(60 / 164) * 100, (232 / 164) * 100];
 
 /** How wide the gecko on his wall is for his height. */
 export const geckoRatio = 342 / 262;

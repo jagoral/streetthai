@@ -3,6 +3,7 @@ import type { GeckoTurn } from "../acts/gecko-on-wall.ts";
 import type { PlacePicture } from "../daily-talk/place.tsx";
 import type { PlaceView } from "../daily-talk/place-view.ts";
 import type { TalkPlaceName } from "../daily-talk/talk-classes.ts";
+import { thingAfter } from "../acts/acts.ts";
 import { pictureOf, sceneAt, wall, type Scene, type StoryNow } from "./scenes.ts";
 import { directions, type Direction } from "./stage-directions.ts";
 
@@ -106,9 +107,10 @@ function whoIsThere(moment: Moment): PersonId | undefined {
 
 function usualView(
   moment: Moment,
-  { close, wide }: Pick<Scene, "close" | "wide">,
+  { close, wide, withThing }: Pick<Scene, "close" | "wide" | "withThing">,
   last: Shot | undefined,
 ): PlaceView {
+  if (withThing !== undefined && bringsThing(moment)) return withThing;
   const isHeard = moment.told.some(({ is }) => is === "voice");
   const view = isHeard && moment.kind !== "line" ? close : wide;
   const other = view === close ? wide : close;
@@ -116,6 +118,12 @@ function usualView(
     last?.place === moment.place && last.view.zoom === view.zoom && last.view.x === view.x;
   const shown = isSame ? other : view;
   return moment.kind === "choice" || moment.kind === "your-day" ? withRoomForAnswers(shown) : shown;
+}
+
+/** Whoever speaks last in this moment brings a thing, which then stands beside their own. */
+function bringsThing({ told }: Moment): boolean {
+  const last = told.findLast((one) => one.is === "voice");
+  return last !== undefined && thingAfter(last.clip.line) !== undefined;
 }
 
 function withRoomForAnswers(view: PlaceView): PlaceView {

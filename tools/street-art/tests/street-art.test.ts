@@ -11,14 +11,14 @@ const drawings = await allDrawings();
 
 test("there is a drawing of every picture in each of its formats", () => {
   expect(countsByGroup(drawings.filter(({ over }) => over === undefined))).toEqual({
-    ploy: 3 * 2 + 2,
-    stall: 4 * 2 + 1,
-    ride: 4 * 2,
-    home: 4 * 2,
-    visits: 3 * 2,
-    trips: 3 * 2 + 1,
+    ploy: 5,
+    stall: 5,
+    ride: 4,
+    home: 4,
+    visits: 3,
+    trips: 4,
     profiles: 10 * 2,
-    food: 9 * 3,
+    food: 9 * 2,
     days: 50 * 2,
     gecko: 4 * 5,
   });
@@ -26,7 +26,13 @@ test("there is a drawing of every picture in each of its formats", () => {
 
 test("everything that the story puts somewhere lies over a picture that is there, and is as large", () => {
   const things = drawings.filter(({ over }) => over !== undefined);
-  expect(countsByGroup(things)).toEqual({ ride: 5 + 1, stall: 3 + 1, trips: 3, wall: 6 + 8 });
+  expect(countsByGroup(things)).toEqual({
+    ploy: 2,
+    ride: 5 + 1,
+    stall: 3 + 1,
+    trips: 3,
+    wall: 6 + 8,
+  });
   const sizes = new Map(drawings.map(({ file, size }) => [file, `${size.width} x ${size.height}`]));
   const astray = things.filter(({ file, over = "" }) => sizes.get(file) !== sizes.get(over));
   expect(astray.map(({ file }) => file)).toEqual([]);
@@ -113,10 +119,10 @@ test("shapes of both themes stand once, a colour that changes is a pair, and the
   );
 });
 
-test("a drawing that goes on outside of its box still does so in its file, as every day does", async () => {
+test("a drawing that goes on outside of its box still does so in its file, as every day, scene and dish does", async () => {
   const files = await appFiles();
   const closed = drawings
-    .filter(({ name }) => name.startsWith("days/"))
+    .filter(({ name }) => /^(?:days|food|ploy|stall|ride|home|visits|trips)\//.test(name))
     .filter(({ file }) => files.get(`${file}.svg`)?.includes(' overflow="visible">') !== true);
   expect(closed.map(({ file }) => file)).toEqual([]);
 });

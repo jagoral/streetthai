@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { EarlyTaps } from "../features/learner/early-taps.tsx";
 import { PhrasesOnDesktop } from "../features/phrases-place/phrases-on-desktop.tsx";
 import { PhrasesPage } from "../features/phrases-place/phrases-page.tsx";
 import { pageTitle } from "../lib/page-title.ts";
@@ -14,6 +15,9 @@ export const Route = createFileRoute("/new/phrases/")({
 function Phrases() {
   const { dayOne, eat } = Route.useLoaderData();
   return (
-    <ByWidth phone={<PhrasesPage dayOne={dayOne} />} desktop={<PhrasesOnDesktop first={eat} />} />
+    <>
+      <EarlyTaps />
+      <ByWidth phone={<PhrasesPage dayOne={dayOne} />} desktop={<PhrasesOnDesktop first={eat} />} />
+    </>
   );
 }

@@ -50,7 +50,6 @@ import {
   cabinet,
   cart,
   cat,
-  coat,
   coat2,
   coffee,
   coral,
@@ -117,7 +116,7 @@ const dachshund = still(WalkAroundMarkets, { acts: walkAroundMarketsActs, step: 
 const giraffe = still(TakePhotos, { acts: takePhotosActs, step: 0, only: ["giraffe"] });
 const fox = still(WatchFilm, { acts: watchFilmActs, step: 1, only: ["fox"] });
 const bucket = still(WatchFilm, { acts: watchFilmActs, step: 1, only: ["bucket"] });
-const hot = still(Hot, { acts: hotActs, step: 1, without: ["sun", "lids"] });
+const hot = still(Hot, { acts: hotActs, step: 1, without: ["sun"] });
 const rain = still(Rain, { acts: rainActs, step: 1 });
 const typist = still(WorkCat).replaceAll("#dfe8f4", "#a9bddb").replaceAll("#c3d3e8", "#86a0c6");
 
@@ -146,15 +145,21 @@ const car = (k, body, shade) =>
   R(k.tyre, 8, -4, 7, 5, 1.5) +
   R("#ff8f72", -16, -12, 6, 3.4, 1) +
   R("#ff8f72", 10, -12, 6, 3.4, 1);
-const sideBus = (k) =>
-  P(cream, "M33 15Q33 10 38 10H90V50H35Q33 50 33 47Z") +
-  P(red, "M33 32H90V50H35Q33 50 33 47ZM33 15Q33 10 38 10H90V16H33Z") +
-  R(green, 33, 32, 57, 3) +
-  P(red2, "M40 50A10 10 0 0 1 60 50Z") +
-  [37, 48.5, 60].map((x) => R(k.pane, x, 19, 9, 11, 2)).join("") +
-  P(k.paneLight, "M38.500 30L43 19H46L41.500 30Z") +
-  R(red2, 33, 36, 4, 6, 1) +
-  wheel(k, 50, 50, 7.5);
+/** The bus whole, its front to the left, with somebody at its one large window. */
+const wholeBus = (k, rider) =>
+  P(red, "M3 19Q4 12 11 12H64Q69 12 69 17V53H3Z") +
+  P(cream, "M4 18H69V38H3Z") +
+  R(red2, 3, 48, 66, 5) +
+  R(green, 3, 38, 66, 2.5) +
+  P(k.pane, "M6.500 21H14V36H5Z") +
+  R(k.pane, 17.5, 21, 9, 15, 1.5) +
+  R(k.pane, 56.5, 21, 9, 15, 1.5) +
+  R(k.pane, 29.5, 16.5, 24, 21.5, 2) +
+  rider +
+  R(steel, 28.5, 37, 26, 2.5, 1.2) +
+  C(yellow, 6.5, 45, 2) +
+  wheel(k, 18, 53, 6.5) +
+  wheel(k, 54, 53, 6.5);
 const laptop = (screen) =>
   R(navy, -24, -38, 48, 34, 3) +
   R("#dfe8f4", -21, -35, 42, 28, 1) +
@@ -226,16 +231,21 @@ const eyes = (x, y, s) =>
 
 const pictures = {
   park: (k) =>
-    on(k.blue, 36, 15) +
-    P(wood, "M31 54C33 46 33 42 32 34H41C40 42 40 46 43 54Z") +
+    wall(k.blue[0]) +
+    ground("#9dbb7c", 40) +
+    ground(k.sand, 51) +
+    P("#6b4a3a", "M12 47C14 38 14 34 13 26H21C20 34 20 38 22 47Z") +
     P(
       "#7f9d5a",
-      "M36 2C48 0 57 6 58 14C68 18 67 34 56 37C50 42 42 40 37 38C30 43 20 41 16 36C5 34 4 19 14 15C16 6 26 1 36 2Z",
+      "M17 2C26 0 32 5 32 11C39 14 38 26 31 28C27 33 21 32 17 30C12 33 6 32 4 28C-4 26-5 15 2 12C3 5 10 1 17 2Z",
     ) +
-    P("#68874a", "M58 14C68 18 67 34 56 37C50 42 42 40 37 38C50 37 60 28 58 14Z") +
-    at(36, 23, 0.74, cat.face) +
-    E(coat, 28, 35, 4.5, 3) +
-    E(coat, 44, 35, 4.5, 3),
+    P("#68874a", "M32 11C39 14 38 26 31 28C27 33 21 32 17 30C26 29 32 22 32 11Z") +
+    L(navy2, 2.4, "M50 48V26M68 48V26") +
+    R("#4a8fd0", 47, 24, 23, 4.5, 1.5) +
+    R("#4a8fd0", 47, 30.5, 23, 4.5, 1.5) +
+    R("#2f6fb0", 46, 38, 25, 4, 1.5) +
+    E(k.isLight ? "#d9c391" : "#5f4f38", 23, 59, 18, 1.8) +
+    at(-20.5, 59, 0.41, dachshund),
   birthday: (k) =>
     on(k.rose, 36, 25) +
     candle(24, 33, 5, pink) +
@@ -551,11 +561,7 @@ const pictures = {
       "M4 140L18 64C22 52 62 50 52 42C44 36 24 38 32 31C36 28 38 26 37 22.200H40C43 27 38 30 36 32C34 36 58 34 64 42C70 50 54 54 52 64L60 140Z",
     ) +
     at(33, 57, 0.66, cat.fromBehind),
-  bus: (k) =>
-    on(k.blue, 15, 14, 53) +
-    E(k.blue[2], 66, 53, 24, 2) +
-    at(11, 2.5, 0.88, sideBus(k)) +
-    at(14, 53, 0.5, tortoise),
+  bus: (k) => on(k.blue, 36, 33, 57, 47) + wholeBus(k, at(41.5, 29, 0.47, cat.face)),
   "slept-in": (k) =>
     on(k.lilac, 36, 33, 54, 44) +
     R("#6b8bb5", 3, 43, 66, 10, 5) +
