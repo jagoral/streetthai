@@ -164,12 +164,39 @@ describe("a phone whose storage is full at the last tap", () => {
   });
 });
 
-/** Taps with a finger, which a click from a test alone is not. */
-function tap(button: HTMLElement | undefined): void {
-  const finger = { bubbles: true, cancelable: true, detail: 1 };
-  for (const type of ["pointerdown", "click"])
-    flushSync(() => button?.dispatchEvent(new PointerEvent(type, finger)));
+/** What a finger does, which a click from a test alone is not. */
+function finger(button: HTMLElement | undefined, ...types: readonly string[]): void {
+  const press = { bubbles: true, cancelable: true, isPrimary: true, pointerId: 1, detail: 1 };
+  for (const type of types) flushSync(() => button?.dispatchEvent(new PointerEvent(type, press)));
 }
+
+const tap = (button: HTMLElement | undefined) => finger(button, "pointerdown", "click");
+
+test("“Speak” that is held at once on a new screen counts, and a short tap there doesn’t", async () => {
+  const visit = await begun();
+  await walkUntil(visit, red, "say-and-you");
+  await visit.speak();
+  await visit.settle();
+  const speak = () => visit.button(/^Speak/);
+  tap(visit.button("Go on"));
+  expect(visit.visit?.step).toBe("hello");
+  await expect.poll(() => speak() !== undefined, { interval: 1 }).toBe(true);
+  finger(speak(), "pointerdown");
+  visit.letPass(100);
+  finger(speak(), "pointerup", "click");
+  visit.letPass(150);
+  expect(visit.button("Done")).toBeUndefined();
+
+  const before = visit.results.length;
+  finger(speak(), "pointerdown");
+  visit.pass(300);
+  const held = visit.button("Done");
+  expect(held).toBeDefined();
+  visit.pass(4000);
+  finger(held, "pointerup", "click");
+  await visit.isAt("answer-her");
+  expect(visit.results.slice(before)).toEqual(["hello passed"]);
+});
 
 test("the second of two fast taps skips no screen, and the bar answers at once", async () => {
   const visit = new OpenVisit({ polite: "female" });
