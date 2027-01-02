@@ -95,15 +95,15 @@ export class TalkPhone {
     });
   }
 
-  learner({ lineMemory, talksDone, diary }: DailyTalk): LearnerNow {
+  learner({ lineMemory, talksDone, diary, learnNow }: DailyTalk): LearnerNow {
     const { voice } = this;
     return {
       lineMemory,
       talksDone,
-      today: diary.today,
+      learnNow,
       voice,
+      today: diary.today,
       saved: [],
-      learnNow: [],
       country: undefined,
     };
   }

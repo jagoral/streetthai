@@ -7,7 +7,7 @@ import { TalkFoot } from "../daily-talk/talk-foot.tsx";
 import { GroundText, TalkGround } from "../daily-talk/talk-screen.tsx";
 import { TalkWords } from "../daily-talk/talk-words.tsx";
 import { useLineVoice } from "../daily-talk/use-line-voice.ts";
-import { lineOf, useStage } from "./stage.ts";
+import { lineOf, useTalkNow } from "./talk-now.ts";
 
 export interface WholeTalkBodyProps {
   /** Which Big Talk, by its id. */
@@ -18,7 +18,7 @@ export interface WholeTalkBodyProps {
 
 /** The whole talk once more, one line after the other. In their own lines the Learner can tap a word that they missed. */
 export function WholeTalkBody({ talkId, title, onBack }: WholeTalkBodyProps) {
-  const { talk, voice } = useStage();
+  const { talk, voice } = useTalkNow();
   const [lines] = useState(() => talk.whole(talkId));
   const [now, setNow] = useState(voice.isOff ? lines.length : 0);
   const [missed, setMissed] = useState<ReadonlySet<number>>(new Set());
@@ -77,7 +77,7 @@ type SoundingLineProps = Omit<LineInTalkProps, "isNow" | "onPlay">;
 
 function SoundingLine({ onOver, ...row }: SoundingLineProps) {
   const { said } = row;
-  const { talk, voice, onHeard } = useStage();
+  const { talk, voice, onHeard } = useTalkNow();
   const { line } = lineOf(talk, said.clip);
   const place = useRef<HTMLDivElement>(null);
   const [first] = useState(() => [{ line, speed: "usual" } as const]);
@@ -116,7 +116,7 @@ function LineRow({
   hasFailed = false,
   onPlay,
 }: LineRowProps) {
-  const { talk, voice } = useStage();
+  const { talk, voice } = useTalkNow();
   const { line, meaning } = lineOf(talk, clip);
   const isOwn = by === undefined;
 

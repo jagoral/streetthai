@@ -1,6 +1,7 @@
 import type { TalkLines, Voice } from "@streetthai/content";
 import type { BigTalkFact, MyDayFact } from "@streetthai/talk";
 import type { LineMemory } from "../daily-talk/line-memory.ts";
+import { startingLarge } from "../daily-talk/talk-text.ts";
 import type { TalksDone } from "../daily-talk/talks-done.ts";
 import { dayPictureWords } from "../days/day-picture-words.ts";
 import type { DayTold, TalkHeld } from "../days/diary-entry.ts";
@@ -95,9 +96,7 @@ function wordOf(picture: string): string | undefined {
 }
 
 function sentenceOf(words: string | undefined): string | undefined {
-  return words === undefined
-    ? undefined
-    : `${words.slice(0, 1).toUpperCase()}${words.slice(1).replace(/[.!?]$/, "")}.`;
+  return words === undefined ? undefined : `${startingLarge(words).replace(/[.!?]$/, "")}.`;
 }
 
 const linesOfNotEaten: ReadonlySet<string> = new Set([

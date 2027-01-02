@@ -11,7 +11,7 @@ import { streetPictureFiles } from "../street-pictures/pictures/files.ts";
 import { AnswerList, wordsOfOption } from "./choice-body.tsx";
 import { DaySearch } from "./day-search.tsx";
 import { hasCard, HeardCard } from "./heard-card.tsx";
-import { useStage } from "./stage.ts";
+import { useTalkNow } from "./talk-now.ts";
 import { sentencesOf } from "./turn-words.ts";
 import { usuallyTold } from "./usually-told.ts";
 
@@ -21,7 +21,7 @@ export interface DayBodyProps {
 
 /** A question about the Learner's real day. Each answer is as good as the next, and nobody has to give one. */
 export function DayBody({ moment }: DayBodyProps) {
-  const { talk, send, focusWords } = useStage();
+  const { talk, send, focusWords } = useTalkNow();
   const [view, setView] = useState<"question" | "search">("question");
   const [withWhat, setWithWhat] = useState<ChoiceOption>();
   const { at, told, pictures, sentences, own, dontSay, quiet, notThisTime } = moment;
@@ -127,7 +127,7 @@ interface PictureAnswerProps {
 }
 
 function PictureAnswer({ option, isDish, onPress }: PictureAnswerProps) {
-  const { talk } = useStage();
+  const { talk } = useTalkNow();
   const picture = pictureOf(option.id, isDish);
   const words = option.id === "nothing" ? "I didn't eat" : wordsOfOption(option, talk);
   return (

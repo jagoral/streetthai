@@ -52,10 +52,6 @@ test("a whole evening is held without a signal, from Start on Today to its pictu
   expect(problems).toEqual([]);
 });
 
-/**
- * Speaks where it is the Learner's turn, listens to the line that they then hear, and elsewhere taps what stands first.
- * It answers with the names of the taps.
- */
 async function talkToTheEnd(page: Page): Promise<readonly string[]> {
   const foot = page.locator('[data-slot="talk-foot"]:not([inert])').getByRole("button");
   const pictures = page.locator('main:not(:has([data-slot="talk-foot"])) li').getByRole("button");

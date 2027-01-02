@@ -47,6 +47,10 @@ In one minute a new line comes when at most two lines are due and the last visit
 
 Each place in a script names several lines, the best first, then an English sentence. The plan takes the first that plays: recorded, and on the phone while there is no signal. The **Thailand Pass** makes no difference here ([ADR-0012](0012-entitlements-and-paddle-checkout.md)). So the whole story can be told before the last line is recorded, and also with the free lines alone, and [`tests/street.test.ts`](../../packages/talk/tests/street.test.ts) proves it with the published library. Only a question with fewer than two true answers left is not asked.
 
-While there is a signal, the phone loads the clips of the next visit ahead, about 90 to 140 of them or 2 to 4 MB, and keeps them until that visit is over. Without a signal only clips on the phone count. When too few are there to tell the story, the visit has none, and the **Evening** waits for the next one.
+*Today* (under `/new`) is where a visit begins and where it ends: the page of the talk has no start and no last page of its own, except for a whole talk that is held again. [`today-state.ts`](../../apps/web/src/features/today/today-state.ts) decides from the record, the **Diary** and the signal which of its eleven states *Today* shows, and every word of it.
+
+While there is a signal, the phone loads the clips of the next visit ahead, about 90 to 230 of them or 2 to 6 MB, and keeps them until that visit is over. Without a signal only clips on the phone count. When too few are there to tell the story, the visit has none, and the **Evening** waits for the next one.
+
+A Big Talk that was held can be held again from *My Days* (`startTalkAgain`). It changes neither the story nor what stays open. An **Evening** that was left in its middle begins from its start after it, because the record holds one visit.
 
 New lines come in the order in which the next Big Talks need them, because a Big Talk comes only after each of its lines was said once. `bun run simulate "3 min, every day" 400` in the package walks 400 people through 84 days and shows what a change of these rules does to the number of lines and to the length of a visit.

@@ -18,6 +18,7 @@ import {
 } from "@streetthai/talk";
 import { street } from "@streetthai/talk/street";
 import type { LineMemory } from "../daily-talk/line-memory.ts";
+import { ownLinesOf, startingLarge, startingSmall } from "../daily-talk/talk-text.ts";
 import type { TalksDone } from "../daily-talk/talks-done.ts";
 import { dayPictureWords } from "../days/day-picture-words.ts";
 import type { LocalDay } from "../old-lines/met-days.ts";
@@ -30,8 +31,7 @@ export interface LearnerNow {
   readonly voice: Voice;
   /** The phrases that they saved, the last one first. */
   readonly saved: readonly string[];
-  /** The lines that they want to learn next, the next one first. */
-  readonly learnNow: readonly string[];
+  readonly learnNow: () => readonly string[];
   /** The line that says where they are from, once they chose it. */
   readonly country: string | undefined;
 }
@@ -77,8 +77,11 @@ export function hasLinesOfVisit(
 }
 
 function linesNamed(record: TalkRecord, learner: LearnerNow): readonly string[] {
-  const { learnNow } = learner;
-  return linesToLoad({ record, world: worldBeforeLines(learner), learnNow });
+  return linesToLoad({
+    record,
+    world: worldBeforeLines(learner),
+    learnNow: learner.learnNow(),
+  });
 }
 
 /**
@@ -92,11 +95,6 @@ export function talkWorld(
 ): TalkWorld {
   const world = onlyWith(lines.has, worldBeforeLines(learner));
   return { ...world, library: library(learner.voice, onPhone) };
-}
-
-/** The lines to learn next that these texts have. One that waits since they were loaded is for the next visit. */
-export function wishesIn({ lines }: Pick<TalkTexts, "lines">, { learnNow }: LearnerNow) {
-  return learnNow.filter(lines.has);
 }
 
 function onlyWith(isThere: (line: string) => boolean, world: WorldBeforeLines): WorldBeforeLines {
@@ -158,7 +156,7 @@ function worldBeforeLines(learner: LearnerNow): WorldBeforeLines {
     day: today(),
     voice,
     saved,
-    ownLines: { [exampleCountry]: country ?? countryNotChosen },
+    ownLines: ownLinesOf(country),
   };
 }
 
@@ -183,21 +181,10 @@ function dishToSay({ slug, name }: DishSummary, said: readonly TalkLine[]): Dish
   };
 }
 
-export function startingLarge(words: string): string {
-  return `${words.slice(0, 1).toUpperCase()}${words.slice(1)}`;
-}
-
-function startingSmall(words: string): string {
-  return `${words.slice(0, 1).toLowerCase()}${words.slice(1)}`;
-}
-
 const dayPictures = Object.keys(dayPictureWords).filter(
   (id): id is DayPicture => id in dayPictureWords,
 );
 
 const days = dayPictures.map((id) => ({ id, words: dayPictureWords[id] }));
-
-const exampleCountry = "from-uk";
-const countryNotChosen = "country-not-chosen";
 
 const linesOfPage = ["core-slower-please", "say-that-again", "thank-you"] as const;

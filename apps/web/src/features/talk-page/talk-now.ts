@@ -2,20 +2,21 @@ import type { WordLine } from "@streetthai/content";
 import type { Clip, Move } from "@streetthai/talk";
 import { createContext, use } from "react";
 import type { SaidBefore } from "../daily-talk/speaker-card.tsx";
+import type { TurnFoot } from "../daily-talk/talk-foot.tsx";
 import type { TalkVoice } from "../daily-talk/talk-voice.ts";
 import type { LineEnd } from "../daily-talk/use-line-voice.ts";
 import type { Shot } from "./camera.ts";
 import type { StoryNow } from "./scenes.ts";
-import { startingLarge } from "./talk-world.ts";
+import { startingLarge } from "../daily-talk/talk-text.ts";
 import type { Talk } from "./use-talk.ts";
 
 /** What every screen of a visit needs from the page. */
-export interface Stage {
+export interface TalkNow {
   readonly talk: Talk;
   readonly voice: TalkVoice;
   readonly story: StoryNow;
   readonly shot: Shot;
-  readonly speaking: "aloud" | "quietly" | "never";
+  readonly speaking: TurnFoot["speaking"];
   readonly onCanTalk: (canTalk: boolean) => void;
   /** The moment whose card says "AI voice". */
   readonly firstCardAt: number | undefined;
@@ -26,14 +27,14 @@ export interface Stage {
   readonly focusWords: () => void;
 }
 
-const StageContext = createContext<Stage | undefined>(undefined);
+const TalkNowContext = createContext<TalkNow | undefined>(undefined);
 
-export const StageProvider = StageContext.Provider;
+export const TalkNowProvider = TalkNowContext.Provider;
 
-export function useStage(): Stage {
-  const stage = use(StageContext);
-  if (stage === undefined) throw new NoStageError();
-  return stage;
+export function useTalkNow(): TalkNow {
+  const now = use(TalkNowContext);
+  if (now === undefined) throw new OutsideTalkError();
+  return now;
 }
 
 /**
@@ -52,10 +53,10 @@ export function lineOf(
   return { line: shown, meaning: startingLarge(means ?? meaning) };
 }
 
-class NoStageError extends Error {
+class OutsideTalkError extends Error {
   constructor() {
     super("A screen of a talk stands outside of the page that runs it");
-    this.name = "NoStageError";
+    this.name = "OutsideTalkError";
   }
 }
 

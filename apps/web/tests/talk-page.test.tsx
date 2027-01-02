@@ -1,8 +1,9 @@
-import { startEvening } from "@streetthai/talk";
+import { startEvening, type Minutes } from "@streetthai/talk";
 import { street } from "@streetthai/talk/street";
 import { you } from "@streetthai/talk/write";
 import { beforeEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { createLearnNext } from "../src/features/lines/learn-next.ts";
 import { pageGate } from "../src/features/lines/line-gate.ts";
 import { talkRecordKey } from "../src/features/talk-page/talk-record-key.ts";
 import { talkWorld } from "../src/features/talk-page/talk-world.ts";
@@ -23,7 +24,7 @@ beforeEach(() => page.viewport(390, 844));
 
 const isTurn = (_: string, [first = ""]: readonly string[]) => /^(Speak|Done$)/.test(first);
 
-async function opened(evening: number, minutes: 1 | 3 | 6 = 3, more = {}): Promise<OpenTalk> {
+async function opened(evening: number, minutes: Minutes = 3, more = {}): Promise<OpenTalk> {
   const talk = new OpenTalk({ evening, ...more });
   await talk.start(minutes);
   await talk.settle();
@@ -383,6 +384,17 @@ test("who comes back reads what they told, in the words that fit that day", asyn
   await talk.press("Leave the talk");
   await talk.press(/^Go on/);
   expect(wordsOfScreen(talk)).toMatch(/You told .+: I went to the market\./);
+});
+
+test("a line of “Learn it next” is the new one of the next talk, also when another tab took it just before", async () => {
+  const phone = new TalkPhone();
+  const talk = new OpenTalk({ phone, evening: 4 });
+  await talk.until(() => talk.buttons().length > 2);
+  createLearnNext(phone.openStorage).take("wifi-password");
+  await talk.start(3);
+  const seen = await walkToTheEnd(talk);
+  const grown = seen.flatMap(({ moment }) => (moment?.kind === "grow" ? [moment.clip.line] : []));
+  expect(grown).toContain("wifi-password");
 });
 
 test("the page tells when a voice begins and ends, and when another screen comes", async () => {

@@ -9,7 +9,6 @@ import { forceText } from "./zoom-text.ts";
 
 useTalkPage();
 
-/** The picture goes on behind its edges, because the camera moves over it. Everything else has to fit. */
 function expectWholeScreen({ container }: OpenTalk): void {
   for (const part of container.querySelectorAll(
     '[data-slot="talk-middle"], [data-slot="talk-foot"], [data-slot="talk-bar"]',

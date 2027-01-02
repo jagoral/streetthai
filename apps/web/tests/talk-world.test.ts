@@ -3,7 +3,6 @@ import { street } from "@streetthai/talk/street";
 import { expect, test } from "vitest";
 import {
   addressesAhead,
-  wishesIn,
   hasLinesFor,
   talkWorld,
   type LearnerNow,
@@ -73,6 +72,15 @@ test("whatever the cook brings instead has a name", async () => {
   expect(near.map(({ word }) => word).toSorted()).toEqual(["pork", "seafood", "shrimp"]);
 });
 
+test("a line of “Learn it next” has its words and its recording before the talk", async () => {
+  const wanted = ["wifi-password"];
+  const { world, texts } = await worldWith({ learnNow: () => wanted });
+  const clip = texts.lines.find("wifi-password", "female")?.spoken.clip?.url;
+  expect(clip).toBeDefined();
+  expect(addressesAhead(record, world, texts, wanted)).toContain(clip);
+  expect(addressesAhead(record, world, texts, [])).not.toContain(clip);
+});
+
 test("the recordings of the next talk have their addresses, and no line is missing in the texts", async () => {
   const { world, texts, learner } = await worldWith();
   const urls = addressesAhead(record, world, texts, []);
@@ -81,17 +89,4 @@ test("the recordings of the next talk have their addresses, and no line is missi
   expect(hasLinesFor(texts, record, learner)).toBe(true);
   const saved = { ...learner, saved: ["line-that-nobody-loaded"] };
   expect(hasLinesFor(texts, record, saved)).toBe(false);
-});
-
-test("a line behind “Learn it next” is loaded, and its recording is there before the talk", async () => {
-  const learnNow = ["wifi-password", "line-of-nobody"];
-  const { world, texts, learner } = await worldWith({ learnNow });
-  const url = texts.lines.find("wifi-password", learner.voice)?.spoken.clip?.url;
-  expect(hasLinesFor(texts, record, learner), "a line that is gone is not asked for again").toBe(
-    true,
-  );
-  expect(addressesAhead(record, world, texts, wishesIn(texts, learner))).toContain(url);
-  expect(addressesAhead(record, world, texts, [])).not.toContain(url);
-  const before = (await worldWith()).texts;
-  expect(wishesIn(before, learner)).not.toContain("line-of-nobody");
 });

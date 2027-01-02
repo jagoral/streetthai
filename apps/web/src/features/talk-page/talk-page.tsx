@@ -23,10 +23,11 @@ import {
   type StoryNow,
 } from "./scenes.ts";
 import { SilentPhoneBody } from "./silent-phone-body.tsx";
-import { StageProvider, type Stage } from "./stage.ts";
+import { TalkNowProvider, type TalkNow } from "./talk-now.ts";
 import { StoryBody } from "./story-body.tsx";
 import { TurnBody, type Turn } from "./turn-body.tsx";
-import { inSentence, voicesOf } from "./turn-words.ts";
+import { inSentence } from "../daily-talk/talk-text.ts";
+import { voicesOf } from "./turn-words.ts";
 import { useMoreContrast } from "./use-more-contrast.ts";
 import { useOwnPress } from "./use-own-press.ts";
 import { useTalk, type Talk, type TalkSource } from "./use-talk.ts";
@@ -164,7 +165,6 @@ interface TalkAgainProps {
   onToday: () => void;
 }
 
-/** Before a whole talk that the Learner held once. It begins with a tap here, because only then a phone lets it sound. */
 function TalkAgain({ talk, again, bar, onOpen, onToday }: TalkAgainProps) {
   const scene = sceneAt(
     again.place,
@@ -235,7 +235,7 @@ function RunningTalk({
   const isStillTheTurn = shownTurn !== undefined && shownTurn !== moment;
   const { focus, focusWords } = useScreenFocus(middle, screen, !isHeardFirst && !isStillTheTurn);
 
-  const stage: Stage = {
+  const talkNow: TalkNow = {
     talk,
     voice,
     story,
@@ -283,7 +283,7 @@ function RunningTalk({
           {bar(step)}
         </Place>
         {moves === "goes-dark" && <p className="sr-only">It is dark now.</p>}
-        <StageProvider value={stage}>{body()}</StageProvider>
+        <TalkNowProvider value={talkNow}>{body()}</TalkNowProvider>
       </TalkScreen>
     </div>
   );

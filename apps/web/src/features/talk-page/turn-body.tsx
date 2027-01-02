@@ -17,8 +17,8 @@ import { wordsOfOption } from "./choice-body.tsx";
 import { hasCard, HeardCard } from "./heard-card.tsx";
 import type { StoryNow } from "./scenes.ts";
 import { rowsOfLines } from "./stage-directions.ts";
-import { lineOf, useStage } from "./stage.ts";
-import { startingLarge } from "./talk-world.ts";
+import { lineOf, useTalkNow } from "./talk-now.ts";
+import { startingLarge } from "../daily-talk/talk-text.ts";
 import { sentencesOf, withAsked } from "./turn-words.ts";
 import { useAfter } from "./use-after.ts";
 
@@ -40,7 +40,7 @@ export function TurnBody({ turn, after }: TurnBodyProps) {
 }
 
 function LineTurn({ turn, after }: TurnBodyProps) {
-  const { talk, voice, story, speaking, onCanTalk, send, onHeard } = useStage();
+  const { talk, voice, story, speaking, onCanTalk, send, onHeard } = useTalkNow();
   const clip = clipOf(turn, talk.voice);
   const { line, meaning } = lineOf(talk, clip, turn.means);
   const [phase, setPhase] = useState<"ready" | "speaking">("ready");
@@ -218,7 +218,7 @@ interface OwnWordTurnProps {
 }
 
 function OwnWordTurn({ turn, words }: OwnWordTurnProps) {
-  const { talk, voice, speaking, onCanTalk, send } = useStage();
+  const { talk, voice, speaking, onCanTalk, send } = useTalkNow();
   const { line: thanks } = lineOf(talk, { line: "thank-you", voice: talk.voice });
   const particle = useMemo(() => lineWords(thanks).filter((word) => word.isParticle), [thanks]);
   const word = particle[0];
@@ -301,9 +301,8 @@ interface LinesToTakeProps {
   onTake: (option: ChoiceOption) => void;
 }
 
-/** Lines of which each one is right. They stand where the English of one line stands, and look like it. */
 function LinesToTake({ over, options, onTake }: LinesToTakeProps) {
-  const { talk } = useStage();
+  const { talk } = useTalkNow();
   useStageKeys(
     Object.fromEntries(options.map((option, place) => [`${place + 1}`, () => onTake(option)])),
   );

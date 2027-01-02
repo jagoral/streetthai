@@ -11,6 +11,10 @@ export interface PlaceView {
   readonly height: number;
 }
 
+export function view(zoom: number, x: number, y: number, height = 340): PlaceView {
+  return { zoom, x, y, height };
+}
+
 /** The style of a picture with these proportions, so that its frame shows this view of it. */
 export function cameraStyle(ratio: number, { zoom, x, y }: PlaceView): CSSProperties {
   const scale = `max(${zoom}, ${ratio} * tan(atan2(100cqh, 100cqw)))`;

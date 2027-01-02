@@ -9,13 +9,10 @@ export interface KeptClips {
   find(url: string): Promise<Blob | undefined>;
   /** Deletes a clip that does not play. */
   forget(url: string): Promise<void>;
-  /** The addresses of all clips that are on the device. It never rejects. */
-  addresses(): Promise<ReadonlySet<string>>;
-  /**
-   * These clips go last when the device needs room, also those that come later, because somebody will hear them without
-   * a signal. Another list takes the place of this one. It never rejects.
-   */
-  need(urls: readonly string[]): Promise<void>;
+  /** The database, for `createClipsAhead`, which loads late. It rejects when the browser has none. */
+  open(): Promise<IDBDatabase>;
+  /** These go last when the device needs room, also those that come later. */
+  needed?: ReadonlySet<string>;
 }
 
 export interface KeptClipsOptions {
@@ -36,14 +33,13 @@ export const networkClips: KeptClips = {
   load: async (url, options) => (await fetchClip(url, options, fetch)).blob(),
   find: async () => undefined,
   forget: async () => {},
-  addresses: async () => new Set(),
-  need: async () => {},
+  open: () => Promise.reject(new KeptClipsError(null)),
 };
 
 /**
  * Keeps every clip that the app loads from `address`, in a database of its own. What was not used for the
- * longest time goes first when `limit` is reached, and what is needed last. The database holds no times, only the order. When the
- * browser is short of space, all clips go, so that the app itself, the saves and the Pass can stay. Whatever
+ * longest time goes first when `limit` is reached, and what is needed last. The
+ * database holds no times, only the order. When the browser is short of space, all clips go, so that the app itself, the saves and the Pass can stay. Whatever
  * the database does, a clip still loads from the network, and nobody waits until it is written.
  */
 export function createKeptClips({
@@ -55,7 +51,6 @@ export function createKeptClips({
   databaseName = "streetthai-clips",
 }: KeptClipsOptions): KeptClips {
   let opening: Promise<IDBDatabase> | undefined;
-  let needed: ReadonlySet<string> | undefined;
 
   function open(): Promise<IDBDatabase> {
     opening ??= openDatabase(databaseName, () => (opening = undefined));
@@ -94,7 +89,7 @@ export function createKeptClips({
       const size = bytes?.byteLength ?? known?.size;
       if (size === undefined) return;
       let all = others.reduce((sum, other) => sum + other.size, size);
-      const isNeeded = needed?.has(url) ?? known?.isNeeded ?? false;
+      const isNeeded = clips.needed?.has(url) ?? known?.isNeeded ?? false;
       for (const oldest of others.toSorted(neededLast)) {
         if (all <= limit) break;
         all -= oldest.size;
@@ -129,7 +124,7 @@ export function createKeptClips({
     return (await Promise.race([look(url), patience()])) ?? undefined;
   }
 
-  return {
+  const clips: KeptClips = {
     async load(url, options) {
       const isOurs = new URL(url, address).origin === address;
       const kept = isOurs ? await find(url) : undefined;
@@ -143,6 +138,7 @@ export function createKeptClips({
       return clip;
     },
     find,
+    open,
     async forget(url) {
       try {
         const change = (await open()).transaction(["sounds", "files"], "readwrite");
@@ -154,36 +150,8 @@ export function createKeptClips({
         return;
       }
     },
-    async addresses() {
-      try {
-        const files = (await open()).transaction("files").objectStore("files");
-        const urls = await answerOf(files.getAllKeys());
-        return new Set(urls.filter((url) => typeof url === "string"));
-      } catch {
-        return new Set();
-      }
-    },
-    async need(urls) {
-      const now = new Set(urls.map(keyOf));
-      needed = now;
-      try {
-        const change = (await open()).transaction("files", "readwrite");
-        const done = endOf(change);
-        const reading = change.objectStore("files").openCursor();
-        reading.addEventListener("success", () => {
-          const cursor = reading.result;
-          if (cursor === null) return;
-          const { isNeeded = false, ...file }: KeptFile = cursor.value;
-          const isNow = now.has(file.url);
-          if (isNow !== isNeeded) cursor.update({ ...file, ...(isNow && { isNeeded: true }) });
-          cursor.continue();
-        });
-        await done;
-      } catch {
-        return;
-      }
-    },
   };
+  return clips;
 }
 
 /** Loads a clip from the network. */
@@ -207,11 +175,11 @@ export async function browserFreeSpace(): Promise<number> {
 }
 
 /** One recording is kept once: what stands after `#`, such as a part that must not sound, is not its address. */
-function keyOf(url: string): string {
+export function keyOf(url: string): string {
   return url.replace(/#.*$/u, "");
 }
 
-interface KeptFile {
+export interface KeptFile {
   readonly url: string;
   readonly size: number;
   /** The place in the order of use. The smallest goes first. */
@@ -268,14 +236,14 @@ async function openDatabase(name: string, onClose: () => void): Promise<IDBDatab
   return database;
 }
 
-function answerOf<Value>(asking: IDBRequest<Value>): Promise<Value> {
+export function answerOf<Value>(asking: IDBRequest<Value>): Promise<Value> {
   return new Promise((resolve, reject) => {
     asking.addEventListener("success", () => resolve(asking.result));
     asking.addEventListener("error", () => reject(new KeptClipsError(asking.error)));
   });
 }
 
-function endOf(change: IDBTransaction): Promise<void> {
+export function endOf(change: IDBTransaction): Promise<void> {
   return new Promise((resolve, reject) => {
     change.addEventListener("complete", () => resolve());
     change.addEventListener("abort", () => reject(new KeptClipsError(change.error)));

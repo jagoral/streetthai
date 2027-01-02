@@ -31,7 +31,6 @@ import {
   hasLinesOfVisit,
   loadTalkTexts,
   talkWorld,
-  wishesIn,
   type LearnerNow,
   type OnPhone,
   type TalkTexts,
@@ -45,8 +44,6 @@ export interface TalkSource {
   readonly voice: Voice;
   /** The phrases that the Learner saved, the last one first. */
   readonly saved: readonly string[];
-  /** The lines behind "Learn it next", the next one first. */
-  readonly learnNow: readonly string[];
   readonly country: string | undefined;
   readonly random: () => number;
 }
@@ -82,8 +79,8 @@ export type HowToBegin = "evening" | "anew" | "one more";
 
 /** `undefined` until the words of the talks are there, which comes from the phone and takes a moment. */
 export function useTalk(source: TalkSource): Talk | undefined {
-  const { dailyTalk, content, audio, voice, saved, learnNow, country, random } = source;
-  const { store, lineMemory, talksDone, diary, switches, clips } = dailyTalk;
+  const { dailyTalk, content, audio, voice, saved, country, random } = source;
+  const { store, lineMemory, talksDone, diary, switches, clips, learnNow } = dailyTalk;
   const record = useSyncExternalStore(store.subscribe, store.read, store.read);
   const isSilent = useDeviceSwitch(switches.neverSpeak);
   const onPhone = useOnPhone(dailyTalk);
@@ -135,7 +132,7 @@ export function useTalk(source: TalkSource): Talk | undefined {
     if (!hasSignal) return;
     withTexts((now) => {
       const world = talkWorld(now, learner, undefined);
-      const urls = addressesAhead(store.read(), world, now, wishesIn(now, learner));
+      const urls = addressesAhead(store.read(), world, now, learner.learnNow());
       void clips.need(urls);
       for (const url of urls) void audio.load(url);
     });
@@ -166,7 +163,7 @@ export function useTalk(source: TalkSource): Talk | undefined {
       canTellStory({
         record,
         world: talkWorld(texts, learner, has),
-        learnNow: wishesIn(texts, learner),
+        learnNow: learner.learnNow(),
       }),
     nextEvening: talksDone.nextEvening(),
     texts,
@@ -183,7 +180,7 @@ export function useTalk(source: TalkSource): Talk | undefined {
             minutes,
             random,
             isSilent,
-            learnNow: wishesIn(now, learner),
+            learnNow: learner.learnNow(),
           };
           return how === "one more"
             ? startOneMore(options)

@@ -16,7 +16,6 @@ const anyVisit = record({
   seed: integer({ min: 1, max: 1_000_000 }),
 });
 
-/** The same numbers for the same seed. */
 function chances(seed: number): () => number {
   let now = seed;
   return () => {

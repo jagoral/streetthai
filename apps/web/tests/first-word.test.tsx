@@ -189,7 +189,7 @@ function learnerWhoSaysKa(): DbConnection {
     openStorage: () => ({ getItem: (key) => marks.get(key) ?? null, setItem: () => {} }),
     sleep: () => new Promise(() => {}),
   });
-  return { open, current: () => undefined, learner };
+  return { open, learner };
 }
 
 /** The line and the chosen polite word that are in sight. The switch itself also names the other word. */

@@ -1,7 +1,7 @@
+import { inSentence } from "../src/features/daily-talk/talk-text.ts";
 import type { Speaker, Told, ToldSentence } from "@streetthai/talk";
 import { expect, test } from "vitest";
 import {
-  inSentence,
   labelsOfPair,
   quotedBefore,
   storyWords,
