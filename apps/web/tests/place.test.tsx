@@ -8,6 +8,7 @@ import {
   type TurnFootEvent,
 } from "../src/features/daily-talk/talk-foot.tsx";
 import { TalkGround, TalkScreen } from "../src/features/daily-talk/talk-screen.tsx";
+import { channelsOf, paintedAt } from "./painted-picture.ts";
 import { boxOf } from "./screen-checks.ts";
 import { holdAnimations } from "./stepped-motion.ts";
 import {
@@ -122,6 +123,31 @@ test("what the story puts on the wall is there without a walk, and stays on the 
   const [before] = shots();
   expect(shots()).toHaveLength(2);
   expect(before?.querySelectorAll("use")).toHaveLength(2);
+});
+
+test("the bus leaves and the evening comes without a walk, and each place keeps its own", async () => {
+  await allowMotion();
+  const view = { zoom: 1.1, x: 0.45, y: 0.55, height: 340 };
+  const show = await openPlace({
+    picture: { street: "trips/bus-station", things: ["bus", "helmet", "box"] },
+    view,
+  });
+  const station = part("place-shot");
+  const sky = [0.02, 0.4] as const;
+  expect(station.querySelectorAll("use")).toHaveLength(4);
+  expect(await paintedAt(part("place"), ...sky)).toEqual(channelsOf("#ffc08f"));
+  await holdAnimations();
+
+  show({
+    picture: { street: "trips/bus-station", things: ["helmet", "box"], isEvening: true },
+    view,
+  });
+  expect(shots()).toEqual([station]);
+  expect(station.querySelectorAll("use")).toHaveLength(3);
+  expect(await paintedAt(part("place"), ...sky)).toEqual(channelsOf("#d98b6a"));
+
+  show({ picture: stall, view: views.stall });
+  expect(shots().map((shot) => shot.querySelectorAll("use").length)).toEqual([3, 1]);
 });
 
 test("a picture tells a screen reader something only where the story needs it", async () => {

@@ -1622,8 +1622,103 @@ const desk = {
     );
   },
 };
+// fourteen umbrellas lean at the wall beside her cupboard. She lends out everything, and today all of them came back, and three that are not hers
+const CLOTH = {
+  light: [
+    ["#ef6a55", "#c9492f"],
+    ["#4f96d2", "#3470a8"],
+    ["#ffcb4a", "#dd9f2e"],
+    ["#4fb3a4", "#2f8a82"],
+    ["#a489df", "#8468c0"],
+    ["#f59ab0", "#d6708c"],
+    ["#4a5c86", "#33436b"],
+  ],
+  dark: [
+    ["#e2604c", "#a93d33"],
+    ["#4785c0", "#2c5b8f"],
+    ["#f2cf5e", "#b98a45"],
+    ["#3f9c90", "#256b6c"],
+    ["#9a80dc", "#6a53ad"],
+    ["#e58aa2", "#ad5874"],
+    ["#5a6ba0", "#3a4778"],
+  ],
+};
+const FOLDED =
+  "M-.900 1L-4.800 -14Q-6 -26 -4.200 -43L-1.500 -45H1.500L4.200 -43Q6 -26 4.800 -14L.900 1Z";
+const closedUmbrella = ([a, b], { strap, handle, steel }, its = "") =>
+  S("M0 -44V-54Q0 -58.500 3.600 -58.500T7.200 -54.500V-53", handle, 2.6) +
+  P("M-.9 0V6H.9V0Z", steel) +
+  P(FOLDED, a) +
+  P(
+    "M0 1L1 -14L.5 -45H1.500L4.200 -43Q6 -26 4.800 -14L.900 1ZM-2.700 -12L-2.400 -42L-1.500 -44L-1.700 -20Z",
+    b,
+  ) +
+  its +
+  P("M-5.300 -28.500Q0 -26 5.300 -28.500V-25.500Q0 -23 -5.300 -25.500Z", strap);
+const umbrellas = {
+  tile: (c) => {
+    const isDay = c === C.light,
+      cloth = CLOTH[isDay ? "light" : "dark"],
+      look = isDay
+        ? { strap: "#fff6df", handle: "#8a5b48", steel: "#8a94b8" }
+        : { strap: "#efe0c6", handle: "#3a2a44", steel: "#a9b0d2" };
+    // the cook's: green and white, and mended with a square of her striped towel
+    const cooks = [isDay ? "#25a287" : "#1f8a7b", isDay ? "#fff6e6" : "#e9d3bf"],
+      patch =
+        P("M-4.600 -21L.8 -20.300L.6 -14.300L-4.300 -15Z", "#f57f9d") +
+        P("M-2.900 -20.800L-1.300 -20.600L-1.200 -14.500L-2.700 -14.800Z", "#ffe1e5");
+    const row = [
+      [9, 1, -3],
+      [17, 4, 3],
+      [24.5, 0, -2],
+      [32, 5, 4],
+      [39.5, 2, -4],
+      [47, 3, 2],
+      [54.5, 6, -4],
+      [62, 1, 4],
+      [69.5, 0, -2],
+      [77, 5, 4],
+      [84.5, 3, -3],
+      [92, 1, 4],
+      [99.5, 6, -4],
+      [107.5, 2, 3],
+    ];
+    return (
+      P("M0 0H164V112H0Z", c.wall) +
+      P("M0 0H164V12H0Z", c.ceil) +
+      panel(c, "M20 0H78L80 8H30Z", "M50 2.600H75M50 5.400H76") +
+      P("M0 11H164V15H0Z", c.rail) +
+      P("M0 90H164V94H0Z", c.railD) +
+      P("M0 94H164V112H0Z", c.desk) +
+      // the light of the window runs over the wall, and the umbrellas throw it back as one flat shadow
+      P("M0 15H52L118 90H30L0 58Z", c.glowW) +
+      P("M6 104H116L126 97H18Z", c.sh2, ' opacity=".55"') +
+      P("M118 60H164V106H118Z", c.sh2) +
+      P("M122 65H164V82H122ZM122 86H164V102H122Z", c.sh1) +
+      P("M138 72H152V74.500H138ZM138 93H152V95.500H138Z", c.cupD) +
+      P("M113 54H164V60.500H113Z", c.pw) +
+      P("M113 58H164V60.500H113Z", c.pwD) +
+      shadows(c, [[145, 54.5, 6.5, 2, 12, 1]]) +
+      cup(c, 143, 28.5, 0.5) +
+      row
+        .toSorted((a, b) => a[1] - b[1])
+        .map(([x, y, turn]) => {
+          const i = row.findIndex(([other]) => other === x);
+          return G(
+            x,
+            95 + y,
+            1,
+            i === 9 ? closedUmbrella(cooks, look, patch) : closedUmbrella(cloth[(i * 3) % 7], look),
+            turn,
+            i === 9 ? "her-umbrella" : "",
+          );
+        })
+        .join("")
+    );
+  },
+};
 export default {
-  names: ["desk", "lunch-two", "lunch-two-not-spicy", "lunch-four"],
+  names: ["desk", "lunch-two", "lunch-two-not-spicy", "lunch-four", "umbrellas"],
   draw: ({ name, format, theme }) =>
-    `<svg viewBox="0 0 ${format === "tile" ? "164 112" : "342 168"}">${{ desk, "lunch-two": lunchTwo, "lunch-two-not-spicy": { tile: (c) => lunchTwo.tile(c, true) }, "lunch-four": lunchFour }[name]?.[format](C[theme]) ?? ""}</svg>`,
+    `<svg viewBox="0 0 ${format === "tile" ? "164 112" : "342 168"}">${{ desk, "lunch-two": lunchTwo, "lunch-two-not-spicy": { tile: (c) => lunchTwo.tile(c, true) }, "lunch-four": lunchFour, umbrellas }[name]?.[format](C[theme]) ?? ""}</svg>`,
 };

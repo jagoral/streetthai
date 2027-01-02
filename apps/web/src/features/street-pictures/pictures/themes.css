@@ -5,7 +5,8 @@
   --street-night: ;
 }
 
-.dark {
+.dark,
+[data-street-light="evening"] {
   --street-day: ;
   --street-night: initial;
 }

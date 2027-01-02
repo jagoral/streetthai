@@ -10,20 +10,26 @@ const themes = ["light", "dark"] as const;
 const drawings = await allDrawings();
 
 test("there is a drawing of every picture in each of its formats", () => {
-  const groups = Map.groupBy(drawings, ({ file }) => file.split("-")[0]);
-  expect(Object.fromEntries([...groups].map(([group, { length }]) => [group, length]))).toEqual({
-    ploy: 3 * 2 + 1,
-    stall: 4 * 2,
+  expect(countsByGroup(drawings.filter(({ over }) => over === undefined))).toEqual({
+    ploy: 3 * 2 + 2,
+    stall: 4 * 2 + 1,
     ride: 4 * 2,
     home: 4 * 2,
     visits: 3 * 2,
-    trips: 3 * 2,
+    trips: 3 * 2 + 1,
     profiles: 10 * 2,
     food: 9 * 3,
     days: 50 * 2,
     gecko: 4 * 5,
-    wall: 6,
   });
+});
+
+test("everything that the story puts somewhere lies over a picture that is there, and is as large", () => {
+  const things = drawings.filter(({ over }) => over !== undefined);
+  expect(countsByGroup(things)).toEqual({ ride: 4 + 1, stall: 2 + 1, trips: 3, wall: 6 + 8 });
+  const sizes = new Map(drawings.map(({ file, size }) => [file, `${size.width} x ${size.height}`]));
+  const astray = things.filter(({ file, over = "" }) => sizes.get(file) !== sizes.get(over));
+  expect(astray.map(({ file }) => file)).toEqual([]);
 });
 
 test("the app has the files that `bun tools/street-art/export.ts` writes, and no others", async () => {
@@ -97,6 +103,11 @@ test("shapes of both themes stand once, a colour that changes is a pair, and the
       '<path fill="#dddddd" d="M2" display="var(--c)"/></g></symbol></svg>\n',
   );
 });
+
+function countsByGroup(some: readonly Drawing[]) {
+  const groups = Map.groupBy(some, ({ file }) => file.split("-")[0]);
+  return Object.fromEntries([...groups].map(([group, { length }]) => [group, length]));
+}
 
 function drawn(light: string): Drawing {
   return {

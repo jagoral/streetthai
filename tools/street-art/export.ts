@@ -8,6 +8,7 @@ import {
   geckoDrawings,
   geckoPlaces,
   streetDrawings,
+  streetThingDrawings,
   wallThingDrawings,
   type Drawing,
   type Size,
@@ -34,7 +35,8 @@ const themes = `/* Written by tools/street-art/export.ts. */
   --street-night: ;
 }
 
-.dark {
+.dark,
+[data-street-light="evening"] {
   --street-day: ;
   --street-night: initial;
 }
@@ -42,12 +44,14 @@ const themes = `/* Written by tools/street-art/export.ts. */
 
 async function listOfFiles(): Promise<string> {
   const files = (await allDrawings()).map(({ file }) => file).toSorted();
-  return `/** Written by tools/street-art/export.ts: the file of every picture, of the gecko and of each thing on his wall, and their sizes. */
+  return `/** Written by tools/street-art/export.ts: the file of every picture, of the gecko and of each thing that the story puts there, and their sizes. */
 ${files.map((file) => `import ${inCamelCase(file)} from "./${file}.svg?url&no-inline";`).join("\n")}
 
 export const streetPictureFiles = ${filesByName(await streetDrawings())};
 
 export const streetPictureSizes = ${sizesByName(formats)};
+
+export const streetThingFiles = ${filesByName(streetThingDrawings())};
 
 export const geckoFiles = ${filesByName(geckoDrawings())};
 

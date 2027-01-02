@@ -11,7 +11,9 @@ bun tools/street-art/sheet.ts stall ride   # writes sheet.html: these drawings, 
 |---|---|
 | `drawings/<group>.js` | The drawings of one group, such as `stall` or `days`. Each gives `names` and `draw({ name, format, theme, width })`, which returns one whole `<svg>`. |
 | `drawings/gecko.js` | The gecko: `draw({ place, size, mood, theme })`. |
-| `drawings/wall.js` | What the story puts on his small wall: the envelope, the suitcase, the oranges, and one to three bags. |
+| `drawings/bus-station.js`, `drawings/salt.js` | Two scenes that are large enough for a file of their own. `trips.js` and `stall.js` give them their names. |
+| `drawings/wall.js`, `drawings/gifts.js` | What the story puts on his small wall: the envelope, the suitcase, the oranges and the bags, and what the street brings to the door, such as fans and pots of rice. |
+| `drawings/street-things.js` | What the story puts into a street scene, such as the brown box at the corner. |
 | `drawings.ts` | The formats with their sizes and largest files, and which group has which format. |
 | `check.ts` | The rules that a machine can check. |
 | `both-themes.ts` | Makes one file of the light and the dark drawing. |
@@ -41,9 +43,24 @@ The app shows them with [`StreetPicture`](../../apps/web/src/features/street-pic
 | `food-104`, `food-72`, `food-44` | 104 x 88, 72 x 64, 44 x 40 | Choosing a dish |
 | `small-72`, `small-44` | 72 x 64, 44 x 40 | One day |
 
-`tile` and `wide` are one scene in two cuts: compose each, and never squeeze one into the other. A small size gets a simpler drawing with larger things where the large one is not clear enough. The gecko is `wall`, `wall-small`, `picture` (a circle of 56) or `alone`, in five moods.
+`tile` and `wide` are one scene in two cuts: compose each, and never squeeze one into the other. A scene that only a talk shows has no `wide` one, because a `Place` shows the `tile`. A small size gets a simpler drawing with larger things where the large one is not clear enough. The gecko is `wall`, `wall-small`, `picture` (a circle of 56) or `alone`, in five moods.
 
-**The small wall is bare until the story puts something on it:** `<Gecko place="wall-small" mood="asks" things={["envelope", "oranges"]} />`, and the same `things` in the picture of a `Place`. Each thing is one file in the coordinates of that wall and lies over it, so the five moods don't store it five times. That is why a thing never touches the gecko, and why it brings the knob with it when it hangs there.
+## What the story puts there
+
+**A place is as it always is until the story puts something there:**
+
+```tsx
+<Gecko place="wall-small" mood="asks" things={["envelope", "oranges"]} />
+<StreetPicture name="trips/bus-station" format="tile" things={["bus", "helmet", "box"]} />
+```
+
+The picture of a `Place` takes the same `things`. Each thing is one small file in the coordinates of its wall or its tile, and lies over it. So a thing that should stand behind something draws that once more, as the bus does with the lamp, the post and the seller's ice box. In a street scene the order of `street-things.js` counts, from the back to the front.
+
+On the wall a thing never touches the gecko or the slippers, and brings the knob with it when it hangs there.
+
+## Evening
+
+`isEvening` shows a picture of the street as the dark theme does, also on a light page, with everything that the story put there. It needs no file of its own, because the dark drawing already is the same place in the evening. So draw every new scene in a way that its dark side can tell "it is late" on a light page.
 
 ## The style
 
@@ -71,13 +88,14 @@ The gecko sets it.
 | A guest at the stall | a plastic stool, and a pink bowl with the chopsticks across its rim | rose |
 | The Learner | purple slippers | turquoise |
 
-The colour is the mood of their place, not one flat pastel. Golf's gloves never hang: in Thai, too, hanging up the gloves means that somebody stops boxing. Chopsticks never stand in a bowl, because incense for the dead stands like that. Golf has a second portrait, `profiles/golf-door`, for as long as nobody knows about the gloves.
+The colour is the mood of their place, not one flat pastel. Golf's gloves never hang: in Thai, too, hanging up the gloves means that somebody stops boxing. Chopsticks never stand in a bowl, because incense for the dead stands like that. What is Golf's own among the things of others, such as one fan of four, has the same plaster. Golf has a second portrait, `profiles/golf-door`, for as long as nobody knows about the gloves.
 
 ## Every picture keeps these rules
 
 - **Never a drawn person,** also no hand, shadow or back of one. Things tell who was there.
 - **No colour near a tone colour, no thick coloured stroke with round ends and no round red ball,** because these mean something in this app. `check.ts` measures the colours.
 - **No text, flags, Thai money, royal symbols, alcohol, brands, monks or temples.** No animal above words that name people, and no feet point at a head. A picture of food never promises that something is not in a dish.
+- **No open food on the floor in front of a door,** because it looks like an offering to the spirits. It stands on a small table.
 - **No empty shoes beside water or a railing,** because they look as if somebody had jumped.
 - **No moth besides the small one on the gecko's wall,** because for some Thai families a large moth in the house may be a visit from a dead relative.
 - **A part that may move later is a group of its own,** drawn around its joint: `<g data-part="umbrella">`.

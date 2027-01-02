@@ -26,8 +26,8 @@ const target = join(import.meta.dirname, "sheet.html");
 writeFileSync(target, sheet);
 console.log(`${drawings.length} drawings in ${target}`);
 
-function figure({ file, kind, size }: Drawing): string {
-  const shown = kind === "thing" ? ["gecko-wall-small-asks", file] : [file];
+function figure({ file, over, size }: Drawing): string {
+  const shown = over === undefined ? [file] : [over, file];
   const inPage = shown.map((name) => drawn(name, size)).join("");
   return `<figure><div>${inPage}</div><figcaption>${file}</figcaption></figure>`;
 }

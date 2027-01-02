@@ -3,6 +3,7 @@
 // The wall, in gecko.js: the lamp hangs at 174, the floor begins at 238, the door goes from 257 to the edge, its knob is at 273 158.
 
 import { blob, dot, egg } from "./gecko.js";
+import { atTheDoor } from "./gifts.js";
 
 const COLOURS = {
   light: {
@@ -298,9 +299,13 @@ const THINGS = {
     [[25, 1], false, -1],
     [[0, 6], true, 1],
   ]),
+  ...Object.fromEntries(
+    Object.entries(atTheDoor).map(([name, thing]) => [name, (_, theme) => thing(theme)]),
+  ),
 };
 
 export default {
   names: Object.keys(THINGS),
-  draw: ({ name, theme }) => `<svg viewBox="0 0 342 262">${THINGS[name](COLOURS[theme])}</svg>`,
+  draw: ({ name, theme }) =>
+    `<svg viewBox="0 0 342 262">${THINGS[name](COLOURS[theme], theme)}</svg>`,
 };

@@ -1,4 +1,4 @@
-/** Written by tools/street-art/export.ts: the file of every picture, of the gecko and of each thing on his wall, and their sizes. */
+/** Written by tools/street-art/export.ts: the file of every picture, of the gecko and of each thing that the story puts there, and their sizes. */
 import daysAirportSmall44 from "./days-airport-small-44.svg?url&no-inline";
 import daysAirportSmall72 from "./days-airport-small-72.svg?url&no-inline";
 import daysBirthdaySmall44 from "./days-birthday-small-44.svg?url&no-inline";
@@ -161,6 +161,7 @@ import ployLunchFourWide from "./ploy-lunch-four-wide.svg?url&no-inline";
 import ployLunchTwoNotSpicyTile from "./ploy-lunch-two-not-spicy-tile.svg?url&no-inline";
 import ployLunchTwoTile from "./ploy-lunch-two-tile.svg?url&no-inline";
 import ployLunchTwoWide from "./ploy-lunch-two-wide.svg?url&no-inline";
+import ployUmbrellasTile from "./ploy-umbrellas-tile.svg?url&no-inline";
 import profilesBeamRound40 from "./profiles-beam-round-40.svg?url&no-inline";
 import profilesBeamRound56 from "./profiles-beam-round-56.svg?url&no-inline";
 import profilesCookRound40 from "./profiles-cook-round-40.svg?url&no-inline";
@@ -184,19 +185,32 @@ import profilesSellerRound56 from "./profiles-seller-round-56.svg?url&no-inline"
 import rideBrokenTile from "./ride-broken-tile.svg?url&no-inline";
 import rideBrokenWide from "./ride-broken-wide.svg?url&no-inline";
 import rideMotorbikeTile from "./ride-motorbike-tile.svg?url&no-inline";
+import rideMotorbikeTileBox from "./ride-motorbike-tile-box.svg?url&no-inline";
+import rideMotorbikeTileBoxInBasket from "./ride-motorbike-tile-box-in-basket.svg?url&no-inline";
+import rideMotorbikeTileBoxOpen from "./ride-motorbike-tile-box-open.svg?url&no-inline";
+import rideMotorbikeTileBoxWithTicket from "./ride-motorbike-tile-box-with-ticket.svg?url&no-inline";
 import rideMotorbikeWide from "./ride-motorbike-wide.svg?url&no-inline";
 import rideRainRideTile from "./ride-rain-ride-tile.svg?url&no-inline";
 import rideRainRideWide from "./ride-rain-ride-wide.svg?url&no-inline";
 import rideTrafficTile from "./ride-traffic-tile.svg?url&no-inline";
+import rideTrafficTileFoodBox from "./ride-traffic-tile-food-box.svg?url&no-inline";
 import rideTrafficWide from "./ride-traffic-wide.svg?url&no-inline";
 import stallClosedTile from "./stall-closed-tile.svg?url&no-inline";
+import stallClosedTileThreeFans from "./stall-closed-tile-three-fans.svg?url&no-inline";
 import stallClosedWide from "./stall-closed-wide.svg?url&no-inline";
 import stallDinnerTile from "./stall-dinner-tile.svg?url&no-inline";
+import stallDinnerTileEmptyChair from "./stall-dinner-tile-empty-chair.svg?url&no-inline";
+import stallDinnerTilePies from "./stall-dinner-tile-pies.svg?url&no-inline";
 import stallDinnerWide from "./stall-dinner-wide.svg?url&no-inline";
 import stallRainTile from "./stall-rain-tile.svg?url&no-inline";
 import stallRainWide from "./stall-rain-wide.svg?url&no-inline";
+import stallSaltTile from "./stall-salt-tile.svg?url&no-inline";
 import stallStallTile from "./stall-stall-tile.svg?url&no-inline";
 import stallStallWide from "./stall-stall-wide.svg?url&no-inline";
+import tripsBusStationTile from "./trips-bus-station-tile.svg?url&no-inline";
+import tripsBusStationTileBox from "./trips-bus-station-tile-box.svg?url&no-inline";
+import tripsBusStationTileBus from "./trips-bus-station-tile-bus.svg?url&no-inline";
+import tripsBusStationTileHelmet from "./trips-bus-station-tile-helmet.svg?url&no-inline";
 import tripsChiangMaiTile from "./trips-chiang-mai-tile.svg?url&no-inline";
 import tripsChiangMaiWide from "./trips-chiang-mai-wide.svg?url&no-inline";
 import tripsMarketTile from "./trips-market-tile.svg?url&no-inline";
@@ -210,11 +224,19 @@ import visitsFriendArrivesWide from "./visits-friend-arrives-wide.svg?url&no-inl
 import visitsPloysHomeTile from "./visits-ploys-home-tile.svg?url&no-inline";
 import visitsPloysHomeWide from "./visits-ploys-home-wide.svg?url&no-inline";
 import wallBag from "./wall-bag.svg?url&no-inline";
+import wallBook from "./wall-book.svg?url&no-inline";
 import wallEnvelope from "./wall-envelope.svg?url&no-inline";
+import wallFan from "./wall-fan.svg?url&no-inline";
+import wallFourBooks from "./wall-four-books.svg?url&no-inline";
+import wallFourFans from "./wall-four-fans.svg?url&no-inline";
+import wallFourPots from "./wall-four-pots.svg?url&no-inline";
+import wallIceBucket from "./wall-ice-bucket.svg?url&no-inline";
 import wallOranges from "./wall-oranges.svg?url&no-inline";
+import wallPot from "./wall-pot.svg?url&no-inline";
 import wallSuitcase from "./wall-suitcase.svg?url&no-inline";
 import wallThreeBags from "./wall-three-bags.svg?url&no-inline";
 import wallTwoBags from "./wall-two-bags.svg?url&no-inline";
+import wallTwoPlates from "./wall-two-plates.svg?url&no-inline";
 
 export const streetPictureFiles = {
   "ploy/desk": {
@@ -232,6 +254,9 @@ export const streetPictureFiles = {
     tile: ployLunchFourTile,
     wide: ployLunchFourWide,
   },
+  "ploy/umbrellas": {
+    tile: ployUmbrellasTile,
+  },
   "stall/stall": {
     tile: stallStallTile,
     wide: stallStallWide,
@@ -247,6 +272,9 @@ export const streetPictureFiles = {
   "stall/rain": {
     tile: stallRainTile,
     wide: stallRainWide,
+  },
+  "stall/salt": {
+    tile: stallSaltTile,
   },
   "ride/motorbike": {
     tile: rideMotorbikeTile,
@@ -303,6 +331,9 @@ export const streetPictureFiles = {
   "trips/chiang-mai": {
     tile: tripsChiangMaiTile,
     wide: tripsChiangMaiWide,
+  },
+  "trips/bus-station": {
+    tile: tripsBusStationTile,
   },
   "profiles/ploy": {
     "round-56": profilesPloyRound56,
@@ -630,6 +661,30 @@ export const streetPictureSizes = {
   },
 } as const;
 
+export const streetThingFiles = {
+  "ride/motorbike": {
+    box: rideMotorbikeTileBox,
+    "box-open": rideMotorbikeTileBoxOpen,
+    "box-with-ticket": rideMotorbikeTileBoxWithTicket,
+    "box-in-basket": rideMotorbikeTileBoxInBasket,
+  },
+  "ride/traffic": {
+    "food-box": rideTrafficTileFoodBox,
+  },
+  "stall/dinner": {
+    pies: stallDinnerTilePies,
+    "empty-chair": stallDinnerTileEmptyChair,
+  },
+  "stall/closed": {
+    "three-fans": stallClosedTileThreeFans,
+  },
+  "trips/bus-station": {
+    bus: tripsBusStationTileBus,
+    helmet: tripsBusStationTileHelmet,
+    box: tripsBusStationTileBox,
+  },
+} as const;
+
 export const geckoFiles = {
   wall: {
     asks: geckoWallAsks,
@@ -687,4 +742,12 @@ export const wallThingFiles = {
   bag: wallBag,
   "two-bags": wallTwoBags,
   "three-bags": wallThreeBags,
+  fan: wallFan,
+  "four-fans": wallFourFans,
+  book: wallBook,
+  "four-books": wallFourBooks,
+  pot: wallPot,
+  "four-pots": wallFourPots,
+  "ice-bucket": wallIceBucket,
+  "two-plates": wallTwoPlates,
 } as const;
