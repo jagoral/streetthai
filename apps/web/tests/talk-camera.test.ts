@@ -1,4 +1,5 @@
 import { afterMove, momentNow, startEvening, type Moment } from "@streetthai/talk";
+import { street } from "@streetthai/talk/street";
 import { expect, test } from "vitest";
 import { shotOf, type Shot } from "../src/features/talk-page/camera.ts";
 import {
@@ -45,7 +46,7 @@ async function walk(evening: number): Promise<readonly Walked[]> {
 }
 
 test("the picture is of the place where the talk is, and the camera moves with each new screen", async () => {
-  for (let evening = 2; evening <= 17; evening += 1) {
+  for (const { evening } of street.evenings.slice(1)) {
     const walked = await walk(evening);
     expect(walked.at(-1)?.moment.kind).toBe("done");
     for (const [index, { moment, shot }] of walked.entries()) {

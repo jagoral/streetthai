@@ -245,6 +245,24 @@ const scenes: Readonly<Record<Place, Scene>> = {
     close: view(1.5, 0.6, 0.45),
     wide: view(1.15, 0.5, 0.5),
   }),
+  umbrellas: onStreet("ploy/umbrellas", {
+    ground: "desk",
+    pointsTo: 0.3,
+    close: view(1.5, 0.3, 0.5),
+    wide: view(1.1, 0.5, 0.5),
+  }),
+  "bus-station": onStreet("trips/bus-station", {
+    ground: "ride",
+    pointsTo: 0.36,
+    close: view(1.7, 0.36, 0.6),
+    wide: view(1.1, 0.5, 0.5),
+  }),
+  salt: onStreet("stall/salt", {
+    ground: "stall",
+    pointsTo: 0.6,
+    close: view(2.2, 0.6, 0.58),
+    wide: view(1.3, 0.5, 0.5),
+  }),
   "ploys-home": onStreet("visits/ploys-home", {
     ground: "desk",
     pointsTo: 0.5,

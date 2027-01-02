@@ -102,7 +102,7 @@ export const phones: Readonly<Record<TodayName, () => Promise<TalkPhone>>> = {
     phone.hasSignal = false;
     return phone;
   },
-  "all-told": async () => phoneBefore({ evening: 18 }),
+  "all-told": async () => phoneBefore({ evening: street.evenings.length + 1 }),
 };
 
 export function openToday(

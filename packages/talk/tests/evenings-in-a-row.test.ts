@@ -29,9 +29,10 @@ import {
 } from "./world.ts";
 
 const lengths: readonly Minutes[] = [1, 3, 6];
+const written = street.evenings.length;
 
 const everything = remembering(withCoreLines(publishedLibrary()));
-const free = remembering(publishedLibrary(isForEverybody));
+const offline = remembering(publishedLibrary(isForEverybody));
 
 interface EveningPlayed {
   readonly evening: number;
@@ -48,6 +49,7 @@ interface Comes {
   readonly learner?: Learner;
   readonly isSilent?: boolean;
   readonly on?: Readonly<Record<number, Minutes>>;
+  readonly upTo?: number;
 }
 
 const speaksForLong: Learner = (moment) => {
@@ -55,18 +57,19 @@ const speaksForLong: Learner = (moment) => {
   return move !== undefined && "ms" in move ? { ...move, ms: 9000 } : move;
 };
 
-function twoWeeks({
+function everyEvening({
   minutes,
   library = everything,
   learner = speaksForLong,
   isSilent = false,
   on = {},
+  upTo = written,
 }: Comes): readonly EveningPlayed[] {
   const memory = keepLines();
   const held = new Set<string>();
   const played: EveningPlayed[] = [];
   let record = newRecord;
-  for (let evening = 1; evening <= 17; evening += 1) {
+  for (let evening = 1; evening <= upTo; evening += 1) {
     const day = dayAfter(evening - 1);
     const world = { scripts: street, library, evening, held, day, voice: "female" } as const;
     const now = { ...world, memory: memory.on(evening - 1) };
@@ -106,7 +109,7 @@ function twoWeeks({
   return played;
 }
 
-const walks = lengths.map((minutes) => twoWeeks({ minutes }));
+const walks = lengths.map((minutes) => everyEvening({ minutes }));
 const [short = [], long = [], longest = []] = walks;
 
 const nods: Learner = (moment) =>
@@ -122,14 +125,19 @@ const takes =
       ? moment.options[index % moment.options.length]?.press
       : speaksForLong(moment);
 
+const walksOffline = lengths.map((minutes) => everyEvening({ minutes, library: offline }));
+const walksWithSecondAnswers = lengths.map((minutes) =>
+  everyEvening({ minutes, learner: takes(1) }),
+);
+
 const everyWay: readonly (readonly EveningPlayed[])[] = [
   ...walks,
+  ...walksOffline,
+  ...walksWithSecondAnswers,
   ...lengths.flatMap((minutes) => [
-    twoWeeks({ minutes, library: free }),
-    twoWeeks({ minutes, learner: nods }),
-    twoWeeks({ minutes, learner: neverSpeaks, isSilent: true }),
-    twoWeeks({ minutes, learner: takes(1) }),
-    twoWeeks({ minutes, learner: takes(5), library: free }),
+    everyEvening({ minutes, learner: nods }),
+    everyEvening({ minutes, learner: neverSpeaks, isSilent: true }),
+    everyEvening({ minutes, learner: takes(5), library: offline }),
   ]),
 ];
 
@@ -140,19 +148,19 @@ const momentsOf = (evening: number) =>
 
 const textsOn = ({ told }: Moment) => told.map(textOfTold);
 
-describe("seventeen Evenings in a row", () => {
-  test("each ends with its question, in every length, with the free lines alone, nodding and without a word", () => {
+describe("every written Evening in a row", () => {
+  test("each ends with its question, in every length, without a signal, nodding and without a word", () => {
     for (const walk of everyWay) {
       const ends = walk.map(({ moments }) => moments.at(-1)?.kind);
-      expect(ends).toEqual(Array.from({ length: 17 }, () => "done"));
-      const open = walk.slice(0, 16).map(({ moments }) => {
+      expect(ends).toEqual(Array.from({ length: written }, () => "done"));
+      const open = walk.slice(0, -1).map(({ moments }) => {
         const last = moments.at(-1);
         return last?.kind === "done" ? last.question : undefined;
       });
-      const written = street.evenings
-        .slice(0, 16)
+      const questions = street.evenings
+        .slice(0, -1)
         .map(({ opens }) => (opens === "nothing" ? undefined : opens.question));
-      expect(open).toEqual(written);
+      expect(open).toEqual(questions);
     }
   });
 
@@ -178,8 +186,9 @@ describe("seventeen Evenings in a row", () => {
   });
 
   test("keep their length", () => {
-    const most = walks.map((walk) =>
-      Math.max(...walk.slice(1).map(({ seconds }) => Math.round(seconds))),
+    const afterTheFirst = walks.map((walk) => walk.slice(1));
+    const most = afterTheFirst.map((walk) =>
+      Math.max(...walk.map(({ seconds }) => Math.round(seconds))),
     );
     expect(most[0]).toBeLessThan(95);
     expect(most[1]).toBeLessThan(215);
@@ -190,19 +199,18 @@ describe("seventeen Evenings in a row", () => {
 const talks = (walk: readonly EveningPlayed[]) =>
   walk.flatMap(({ evening, held }) => held.map((talk) => `${evening} ${talk}`));
 
-describe("the first two Big Talks", () => {
+describe("the first three Big Talks", () => {
   test("have all their lines in time for whoever comes for three or six minutes, in every way", () => {
-    const both = ["8 lunch-with-ploy", "16 lunch-for-four"];
-    for (const minutes of [3, 6] as const) {
-      expect(talks(twoWeeks({ minutes }))).toEqual(both);
-      expect(talks(twoWeeks({ minutes, library: free }))).toEqual(both);
-      expect(talks(twoWeeks({ minutes, learner: takes(1) }))).toEqual(both);
+    const all = ["8 lunch-with-ploy", "16 lunch-for-four", "25 dinner-at-the-stall"];
+    for (const [, three, six] of [walks, walksOffline, walksWithSecondAnswers]) {
+      expect(talks(three ?? [])).toEqual(all);
+      expect(talks(six ?? [])).toEqual(all);
     }
   });
 
   test("need three minutes only on the Evenings that teach them", () => {
     const on = { 3: 3, 5: 3, 6: 3, 7: 3, 8: 3 } as const;
-    expect(talks(twoWeeks({ minutes: 1, on }))).toEqual(["8 lunch-with-ploy"]);
+    expect(talks(everyEvening({ minutes: 1, on }))).toEqual(["8 lunch-with-ploy"]);
   });
 
   test("wait for whoever has one minute, and say which lines are missing", () => {
@@ -252,11 +260,11 @@ test("one thing hangs at the knob of the door, and the envelope is there while t
     things.includes("envelope") ? [evening] : [],
   );
   expect(new Set(withEnvelope)).toEqual(new Set([14, 15, 16, 17]));
-  const atTheEnd = everyWay.flatMap((walk) => walk.at(-1)?.after.things ?? []);
+  const atTheEnd = everyWay.flatMap((walk) => walk[16]?.after.things ?? []);
   expect(atTheEnd).not.toContain("envelope");
 });
 
-test("it is late where the words say so: at two red lights, at the stall that closes early, and where you listen", () => {
+test("it is late where the words say so", () => {
   const late = everyWay
     .flat()
     .flatMap(({ evening, moments }) =>
@@ -267,6 +275,12 @@ test("it is late where the words say so: at two red lights, at the stall that cl
     "17 motorbike",
     "17 stall",
     "17 traffic",
+    "18 dinner",
+    "18 motorbike",
+    "19 motorbike",
+    "21 motorbike",
+    "25 dinner",
+    "26 closed",
     "9 traffic",
   ]);
   const withHisBox = everyWay
@@ -277,10 +291,8 @@ test("it is late where the words say so: at two red lights, at the stall that cl
   expect(new Set(withHisBox)).toEqual(new Set([9]));
 });
 
-const thanksAround = (index: number) =>
-  twoWeeks({ minutes: 3, learner: takes(index) })[10]
-    ?.moments.flatMap(textsOn)
-    .join(" ");
+const textOn = (evening: number, walk: readonly EveningPlayed[] = []) =>
+  walk[evening - 1]?.moments.flatMap(textsOn).join(" ");
 
 describe("what one Evening leaves to another", () => {
   test("Lung Chai is thanked, and his answer is never there without the sentence that makes sense of it", () => {
@@ -301,8 +313,10 @@ describe("what one Evening leaves to another", () => {
   });
 
   test("what the Learner told Golf on Evening 9 comes back on Evening 11", () => {
-    expect(thanksAround(0)).toContain("Golf took the box for a joke");
-    expect(thanksAround(1)).toContain("He has noticed that nobody talks about his box.");
+    expect(textOn(11, long)).toContain("Golf took the box for a joke");
+    expect(textOn(11, walksWithSecondAnswers[1])).toContain(
+      "He has noticed that nobody talks about his box.",
+    );
   });
 
   test("the question of Evening 16 is the one of the page before Evening 17", () => {
@@ -315,13 +329,65 @@ describe("what one Evening leaves to another", () => {
 
   test("the name on the card is opened on Evening 17, and whoever wrote none has no envelope", () => {
     const names = [0, 1, 2, 3, 4, 5].map((index) => {
-      const walk = twoWeeks({ minutes: 1, learner: takes(index) });
+      const walk = everyEvening({ minutes: 1, learner: takes(index), upTo: 17 });
       const texts = walk[16]?.moments.flatMap(textsOn) ?? [];
       return texts.find((text) => text.startsWith("Who passes everything on?")) ?? "none";
     });
     expect(new Set(names).size).toBe(names.length);
     expect(names.at(-1)).toBe("none");
   });
+});
+
+const voicesOn = (evening: number) =>
+  momentsOf(evening).flatMap((moments) =>
+    moments.flatMap(({ told }) => told.filter((one) => one.is === "voice")),
+  );
+
+describe("where Lung Chai goes", () => {
+  test("nobody hears him name a place before the Learner asks him on Evening 22", () => {
+    const names = Array.from({ length: written }, (_, index) => index + 1).filter((evening) =>
+      voicesOn(evening).some(
+        ({ who, clip }) => who.id === "driver" && clip.line === "where-off-to#2",
+      ),
+    );
+    expect(names[0]).toBe(22);
+  });
+
+  test("he leaves out the polite word only on the phone with his family", () => {
+    const toFamily = Array.from({ length: written }, (_, index) => index + 1).filter((evening) =>
+      voicesOn(evening).some((one) => one.isToFamily === true),
+    );
+    expect(toFamily).toEqual([21, 24]);
+  });
+
+  test("one brown box stands beside him, and it is open on Evening 24 only", () => {
+    const boxes = everyWay.flat().flatMap(({ evening, moments }) =>
+      moments.map(({ things = [] }) => ({
+        evening,
+        boxes: things.filter((thing) => thing.startsWith("box")),
+      })),
+    );
+    for (const one of boxes) expect(one.boxes.length).toBeLessThanOrEqual(1);
+    const withBox = new Set(
+      boxes.flatMap(({ evening, boxes: [box] }) =>
+        box === undefined ? [] : [`${evening} ${box}`],
+      ),
+    );
+    expect([...withBox].toSorted()).toEqual([
+      "22 box",
+      "23 box",
+      "24 box-open",
+      "26 box-with-ticket",
+    ]);
+  });
+});
+
+test("there is a dish on Bpâa Noi's list of Evening 24, whatever the Learner told her", () => {
+  const lists = momentsOf(24).map((moments) =>
+    moments.flatMap(textsOn).find((text) => text.startsWith("Her list for tomorrow")),
+  );
+  for (const list of lists) expect(list).toMatch(/Not spicy: [a-z]/);
+  expect(lists.filter((list) => list?.includes("nothing"))).toEqual([]);
 });
 
 const allKnown = Object.fromEntries(allLines.map((line) => [line, 4]));
@@ -348,7 +414,7 @@ const atTheMarket: Learner = (moment) =>
   speaksForLong(moment);
 
 test("where the Learner was yesterday has the English of an answer", () => {
-  const said = twoWeeks({ minutes: 3, learner: atTheMarket })
+  const said = everyEvening({ minutes: 3, learner: atTheMarket })
     .flatMap(({ moments }) => moments)
     .flatMap((one) => ("clip" in one && one.clip?.line === "where-off-to#2" ? [one.means] : []));
   expect(said).toContain("I went to the market.");

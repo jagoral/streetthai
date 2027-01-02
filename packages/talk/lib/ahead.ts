@@ -1,6 +1,6 @@
 import { nextStory } from "./ending.ts";
 import type { Clip, LineId } from "./lines.ts";
-import type { Place, PlaceThing, Speaker } from "./people.ts";
+import type { Look, Place, PlaceThing, Speaker } from "./people.ts";
 import {
   bigTalksAhead,
   canBeHeld,
@@ -95,7 +95,7 @@ export function talkToday(record: TalkRecord, world: TalkWorld): TalkToday {
   const words = state === "done" ? undefined : before;
   const comeback = form && "afterDays" in form ? undefined : comebackFor(world, evening, away);
   const errand = state === "done" ? errandOf(record, world) : undefined;
-  const { things, isEvening } = left ?? before ?? {};
+  const { things, isEvening } = left ?? (before && lookBefore(before, street)) ?? {};
   const oneMore = left === null && isOneMoreLeft(record, world) ? visit : null;
   return {
     state,
@@ -161,10 +161,14 @@ export function wholeTalk(
   const talk = world.scripts.bigTalks.find((one) => one.id === id);
   const shop = openShop({ record, world, minutes: 3, random: () => 0 }, world.evening);
   const turns = (talk && compileBigTalk(shop, talk)) ?? [];
+  let where = talk?.place;
   let hasMoved = false;
   let since: string | undefined;
-  return turns.flatMap((turn, index): readonly LineOfTalk[] => {
-    if (turn.is === "place") hasMoved = index > 0;
+  return turns.flatMap((turn): readonly LineOfTalk[] => {
+    if (turn.is === "place") {
+      hasMoved ||= turn.place !== where;
+      where = turn.place;
+    }
     if (turn.is === "story" && hasMoved) {
       since = turn.sentence.text;
       hasMoved = false;
@@ -229,6 +233,15 @@ function writtenFor(
   return line === undefined
     ? { question, last: last.replace(/:$/, ".") }
     : { question, last, said: line };
+}
+
+function lookBefore(
+  { things = [], isEvening = false }: BeforeVisit,
+  { answers }: TalkRecord["street"],
+): Look {
+  if (!("ways" in things)) return { things, isEvening };
+  const { choice, ways } = things;
+  return { things: ways[answers[choice]?.id ?? ""] ?? ways["unknown"] ?? [], isEvening };
 }
 
 function errandOf({ street }: TalkRecord, { scripts, memory }: TalkWorld): ErrandCard | undefined {

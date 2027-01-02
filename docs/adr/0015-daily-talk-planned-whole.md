@@ -37,7 +37,15 @@ An Evening is written out whole, in one, three and six minutes, and `returnsHere
 2. One that fits anywhere ([`anywhere.ts`](../../packages/talk/lib/data/anywhere.ts)): "Are you tired?" before "A little."
 3. For a line that makes sense only elsewhere, such as "Please pull over right here.", one short cut to its own place.
 
-Nobody asks the same question twice in a visit, or one that the story asks itself: the second line waits for the next visit. So does a line that an Evening doesn't fit, such as "I'm hungry!" after the soup, which its script names in `notTonight`. Due lines that the story brings by itself count towards the three of a visit of three minutes, or the six of one of six. With nine lines due, or after a week away, the Evening has a form without new lines. Three kinds of new lines still come: one that the next Big Talk needs, because otherwise nobody who fell behind would ever hold it, one that the story can't do without, and one that the Learner asked for with "Learn it now". A Big Talk waits after a week away, because the first visit back is the short one.
+Nobody asks the same question twice in a visit, or one that the story asks itself: the second line waits for the next visit. So does a line that an Evening doesn't fit, such as "I'm hungry!" after the soup, which its script names in `notTonight`. Due lines that the story brings by itself count towards the three of a visit of three minutes, or the six of one of six. With nine lines due, or after a week away, the Evening has a form without new lines. Three kinds of new lines still come: one that the next Big Talks need, one that the story can't do without, and one that the Learner asked for with "Learn it now". A Big Talk waits after a week away, because the first visit back is the short one.
+
+A sentence may have a short form, `orBriefly`, for a phone on which the page would scroll. One minute always takes the short form.
+
+## The next Big Talks get their lines in time
+
+A Big Talk comes only after each of its lines was said once. Somebody who comes for three minutes every day soon has nine lines due on most days, and so held only three of nine Big Talks on their Evening. So the plan counts the lines that the Big Talks ahead still miss, without those that an Evening before them teaches in one of its lengths. As soon as there are 0.7 of them for each Evening that is left, each visit brings one, also while much is due. Then it takes the place of four old lines in three minutes and of two in six, as "Learn it now" does, and a line that the story teaches takes the place of one. Nobody gets such a line in one minute, on the first visit after a week away, on the Evening of another Big Talk, or beside two new lines of the story.
+
+In the simulation people now hold eight of nine on their Evening, and after twelve weeks they can say as many lines as without the rule. In three minutes the middle visit takes three seconds more, and one with a Big Talk takes forty seconds less, because nothing is missing any more. With three old lines in place of four the middle visit would take five seconds more, and with five it would take none, for two lines fewer.
 
 ## One minute teaches a line in every second visit at most
 
@@ -53,4 +61,4 @@ While there is a signal, the phone loads the clips of the next visit ahead, abou
 
 A Big Talk that was held can be held again from *My Days* (`startTalkAgain`). It changes neither the story nor what stays open. An **Evening** that was left in its middle begins from its start after it, because the record holds one visit.
 
-New lines come in the order in which the next Big Talks need them, because a Big Talk comes only after each of its lines was said once. `bun run simulate "3 min, every day" 400` in the package walks 400 people through 84 days and shows what a change of these rules does to the number of lines and to the length of a visit.
+New lines come in the order in which the next Big Talks need them. `bun run simulate "3 min, every day" 400` in the package walks 400 people through 84 days and shows what a change of these rules does to the number of lines and to the length of a visit.

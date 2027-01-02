@@ -18,11 +18,13 @@ import {
   meaning,
   mistaken,
   needed,
+  orBriefly,
   quote,
   remember,
   returnsHere,
   says,
   seen,
+  toFamily,
   when,
   word,
   told,
@@ -128,6 +130,51 @@ describe("who speaks, and what it means here", () => {
       moment.told.map((one) => one.is === "sentence" && one.isLarge === true),
     );
     expect(marked.slice(0, 3)).toEqual([false, true, true]);
+  });
+});
+
+describe("what the page does differently", () => {
+  const meal = dayQuestion("meal", {
+    about: "day",
+    asks: [says.ploy("eaten-already#1")],
+    list: "dishes",
+    answers: {},
+    after: [],
+  });
+
+  test("a low phone has a shorter sentence, also with the Learner's own word", () => {
+    const script = [
+      orBriefly("She has carried a whole bucket of ice up the stairs.", "She has carried ice."),
+      orBriefly(told`Your ${word(meal, "food")} is ready.`, told`${word(meal, "Food")}!`),
+      "No other words.",
+    ];
+    const [moment] = tell(script, { answers: { meal: "pizza" } }).moments;
+    expect(moment?.told).toMatchObject([
+      {
+        text: "She has carried a whole bucket of ice up the stairs.",
+        brief: "She has carried ice.",
+      },
+      { text: "Your food is ready.", brief: "Food!" },
+      { text: "No other words." },
+    ]);
+    expect(moment?.told[2]).not.toHaveProperty("brief");
+    const [short] = tell(script, { minutes: 1 }).moments;
+    expect(short?.told[0]).toEqual({
+      is: "sentence",
+      text: "She has carried ice.",
+      isNote: false,
+    });
+  });
+
+  test("somebody leaves out the polite word when they speak to their family", () => {
+    const script = [
+      toFamily(says.driver("core-ill-go-tomorrow")),
+      go("Go home"),
+      says.driver("sorry"),
+    ];
+    const voices = voicesOf(tell(script));
+    expect(voices[0]).toMatchObject({ isToFamily: true });
+    expect(voices[1]).not.toHaveProperty("isToFamily");
   });
 });
 

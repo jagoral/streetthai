@@ -270,5 +270,8 @@ const placeNames: Readonly<Record<Place, string>> = {
   boxing: "in front of the house",
   "air-con": "at home",
   saturday: "out with Golf",
+  umbrellas: "at the office",
+  "bus-station": "at the bus station",
+  salt: "at the stall",
   "ploys-home": "at Ploy’s home",
 };
