@@ -1,0 +1,24 @@
+import type { CSSProperties } from "react";
+
+/** What the camera shows of a picture. */
+export interface PlaceView {
+  /** 1 shows the whole width of the picture, and 2 half of it. A frame that is too high for that shows less. */
+  readonly zoom: number;
+  /** The point of the picture to look at, from 0 at the left and the top to 1. The edges of the picture stay outside. */
+  readonly x: number;
+  readonly y: number;
+  /** How high the picture stands on a phone of 844 px. On a smaller one it has the same share, and gives way to words. */
+  readonly height: number;
+}
+
+/** The style of a picture with these proportions, so that its frame shows this view of it. */
+export function cameraStyle(ratio: number, { zoom, x, y }: PlaceView): CSSProperties {
+  const scale = `max(${zoom}, ${ratio} * tan(atan2(100cqh, 100cqw)))`;
+  const across = `clamp(100cqw - 100cqw * ${scale}, 50cqw - ${x * 100}cqw * ${scale}, 0px)`;
+  const high = 100 / ratio;
+  const down = `clamp(100cqh - ${high}cqw * ${scale}, 58cqh - ${y * high}cqw * ${scale}, 0px)`;
+  return { aspectRatio: ratio, scale, translate: `${across} ${down}` };
+}
+
+/** How wide the gecko on his wall is for his height. */
+export const geckoRatio = 342 / 262;

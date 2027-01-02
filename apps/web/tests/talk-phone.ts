@@ -66,8 +66,8 @@ export class TalkPhone {
   /** The last talk was on that day, and so many Evenings came before. */
   hadTalk(day: string, visits: number): void {
     const before = parseTalkRecord(null);
-    const street = { ...before.street, visits, lastDay: day, doneOn: day };
-    this.local.set(talkRecordKey, JSON.stringify({ ...before, count: 100, street }));
+    const memory = { ...before.street, visits, lastDay: day, doneOn: day };
+    this.local.set(talkRecordKey, JSON.stringify({ ...before, count: 100, street: memory }));
   }
 
   readonly openStorage = (): AreaStorage => mapStorage(this.local);

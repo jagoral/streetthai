@@ -1,5 +1,5 @@
 import type { PersonId, Place } from "@streetthai/talk";
-import type { PlaceView } from "../daily-talk/place.tsx";
+import type { PlaceView } from "../daily-talk/place-view.ts";
 
 /** What a page does for one sentence of the story. Without it a page follows the general rules of the camera. */
 export interface Direction {

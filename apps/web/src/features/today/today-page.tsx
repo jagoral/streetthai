@@ -1,12 +1,15 @@
 import { useNavigate, useRouter } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
 import { useTalk, type TalkSource } from "../talk-page/use-talk.ts";
+import { Place } from "../daily-talk/place.tsx";
 import { where } from "../three-places/where.ts";
+import { ErrandCard } from "./errand-card.tsx";
+import { HeldToday, ToldToday } from "./today-kept.tsx";
+import { GeckoAtFirst } from "./gecko-at-first.tsx";
 import { talkChange } from "./talk-change.ts";
 import { lookOf } from "./today-look.ts";
 import type { TodayButton } from "./today-state.ts";
 import { TodayView } from "./today-view.tsx";
-import { wallAtFirst } from "./wall-at-first.ts";
 
 export interface TodayPageProps extends TalkSource {
   /** Three sounds of the last talk did not come. */
@@ -35,10 +38,25 @@ export function TodayPage({ isSoundMissing, ...source }: TodayPageProps) {
     },
     [length, navigate, talk],
   );
+  const { told, held, errand } = look?.shown ?? {};
   return (
     <TodayView
-      {...(look ?? wallAtFirst)}
-      entries={entries}
+      shown={look?.shown}
+      picture={
+        look === undefined ? (
+          <GeckoAtFirst />
+        ) : (
+          <Place picture={look.picture} view={look.view} isMovable />
+        )
+      }
+      ground={look?.ground}
+      held={held !== undefined && <HeldToday held={held} entries={entries} />}
+      kept={
+        <>
+          {errand !== undefined && <ErrandCard {...errand} />}
+          {told !== undefined && <ToldToday told={told} entries={entries} />}
+        </>
+      }
       isSoundMissing={isSoundMissing}
       onStart={start}
     />

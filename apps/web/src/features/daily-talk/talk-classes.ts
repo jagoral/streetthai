@@ -1,3 +1,15 @@
+/** `stairs` is in front of the Learner's own door, and `door` is the door of somebody else. */
+export type TalkPlaceName = "desk" | "stairs" | "stall" | "ride" | "door";
+
+/** The light tint of each place, for the element that carries the page. */
+export const groundClassNames = {
+  desk: "[--background:var(--talk-desk)]",
+  stairs: "[--background:var(--talk-stairs)]",
+  stall: "[--background:var(--talk-stall)]",
+  ride: "[--background:var(--talk-ride)]",
+  door: "[--background:var(--talk-door)]",
+} as const satisfies Readonly<Record<TalkPlaceName, string>>;
+
 /** Large words grow half as much as the text of the phone, as the phone does it itself. */
 export const questionType =
   "text-[calc(14px+0.875rem)]/[calc(17px+1.0625rem)] font-medium tracking-[-0.02em] compact:text-[calc(12.5px+0.78125rem)]/[calc(15.5px+0.96875rem)]";

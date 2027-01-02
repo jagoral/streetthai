@@ -1,27 +1,22 @@
-import { Link } from "@tanstack/react-router";
 import { useEffect, useEffectEvent, type ReactNode } from "react";
 import { actionClassName } from "../../components/action-class.ts";
-import { Chevron } from "../../components/chevron.tsx";
-import { useHere } from "../../lib/came-from.tsx";
 import { cn } from "../../lib/utils.ts";
-import { Place, type PlacePicture, type PlaceView } from "../daily-talk/place.tsx";
-import { answerEdge } from "../daily-talk/talk-classes.ts";
-import { groundClassNames, type TalkPlaceName } from "../daily-talk/talk-screen.tsx";
-import type { DiaryEntry } from "../days/diary-entry.ts";
-import { DayPicture } from "../my-days/day-picture.tsx";
-import { wayToEntry } from "../my-days/diary-links.ts";
+import { answerEdge, groundClassNames, type TalkPlaceName } from "../daily-talk/talk-classes.ts";
 import { SoundMissing } from "../talk-page/sound-missing.tsx";
 import { WayToSettings } from "../three-places/place-parts.tsx";
-import { ErrandCard } from "./errand-card.tsx";
 import type { TodayButton, TodayShown } from "./today-state.ts";
 
 export interface TodayViewProps {
   /** Missing while the phone reads what it has. Then nothing can be started. */
   shown?: TodayShown | undefined;
-  picture: PlacePicture;
-  view: PlaceView;
-  ground: TalkPlaceName;
-  entries?: readonly DiaryEntry[];
+  /** Fills its place. */
+  picture: ReactNode;
+  /** In front of the Learner's own door, when nothing else is known. */
+  ground?: TalkPlaceName | undefined;
+  /** The way to the whole talk of today. */
+  held?: ReactNode;
+  /** What stands over the button after a talk: the line for tomorrow, and the picture of today. */
+  kept?: ReactNode;
   /** The recordings of the last talk did not come. */
   isSoundMissing?: boolean;
   onStart?: (button: TodayButton) => void;
@@ -34,9 +29,9 @@ export interface TodayViewProps {
 export function TodayView({
   shown,
   picture,
-  view,
-  ground,
-  entries = [],
+  ground = "stairs",
+  held,
+  kept,
   isSoundMissing = false,
   onStart,
 }: TodayViewProps) {
@@ -49,7 +44,7 @@ export function TodayView({
     window.addEventListener("keydown", press, { signal: listening.signal });
     return () => listening.abort();
   }, []);
-  const { gecko, lead, said, note, told, held, errand } = shown ?? {};
+  const { gecko, lead, said, note, errand } = shown ?? {};
   const isMore = shown?.large.words === "One more talk now";
   const pictureHeight =
     errand !== undefined
@@ -73,21 +68,21 @@ export function TodayView({
       <div
         className={cn("relative flex shrink-0 flex-col lg:sticky lg:top-0 lg:h-dvh", pictureHeight)}
       >
-        <Place picture={picture} view={{ ...view, height: wholeHeight }} isMovable>
-          <button
-            type="button"
-            tabIndex={-1}
-            aria-hidden="true"
-            disabled={shown === undefined}
-            onClick={() => start(shown?.large)}
-            className="absolute inset-0 touch-control"
-          />
-          {shown?.pill !== undefined && (
-            <p className="absolute top-[max(14px,env(safe-area-inset-top,0px))] left-[max(16px,env(safe-area-inset-left,0px))] max-w-[calc(100%-5.5rem)] rounded-2xl bg-card px-3.5 py-2 text-ui-sm font-medium text-card-foreground">
-              {shown.pill}
-            </p>
-          )}
-        </Place>
+        {picture}
+        <button
+          type="button"
+          data-slot="today-picture"
+          tabIndex={-1}
+          aria-hidden="true"
+          disabled={shown === undefined}
+          onClick={() => start(shown?.large)}
+          className="absolute inset-0 touch-control"
+        />
+        {shown?.pill !== undefined && (
+          <p className="absolute top-[max(14px,env(safe-area-inset-top,0px))] left-[max(16px,env(safe-area-inset-left,0px))] max-w-[calc(100%-5.5rem)] rounded-2xl bg-card px-3.5 py-2 text-ui-sm font-medium text-card-foreground">
+            {shown.pill}
+          </p>
+        )}
         <WayToSettings
           from="Today"
           className="absolute top-[max(14px,env(safe-area-inset-top,0px))] right-[max(16px,env(safe-area-inset-right,0px))] z-10 bg-card text-card-foreground"
@@ -108,32 +103,14 @@ export function TodayView({
           <h1 tabIndex={-1} className={cn(questionClassName, lead !== undefined && "mt-2")}>
             {shown === undefined ? <Waiting /> : shown.question}
           </h1>
-          {held !== undefined && (
-            <WayIn entry={held} entries={entries} className={wordLinkClassName}>
-              See it in My days
-            </WayIn>
-          )}
+          {held}
           {note !== undefined && (
             <p className="mt-3 text-ui-lead text-pretty text-muted-foreground">{note}</p>
           )}
           {isSoundMissing && <SoundMissing />}
         </div>
         <div data-slot="today-foot" className="grid shrink-0 gap-2.5 pb-4">
-          {errand !== undefined && <ErrandCard {...errand} />}
-          {told !== undefined && (
-            <WayIn
-              entry={told}
-              entries={entries}
-              className="flex min-h-14 items-center gap-3.5 rounded-2xl touch-control transition-[scale] duration-120 ease-settle active:scale-98 motion-reduce:active:scale-100"
-            >
-              <DayPicture name={told.picture} travels={told.id} className="size-14 rounded-2xl" />
-              <span className="min-w-0 flex-1">
-                <span className="block text-ui-lead font-medium">{told.english}</span>
-                <span className="block text-ui-sm text-muted-foreground">Now in My days</span>
-              </span>
-              <Chevron direction="forward" className="size-5 shrink-0 text-muted-foreground" />
-            </WayIn>
-          )}
+          {kept}
           <button
             type="button"
             data-slot="today-start"
@@ -204,21 +181,6 @@ function SmallButtons({ buttons, onPress }: SmallButtonsProps) {
   );
 }
 
-interface WayInProps {
-  entry: DiaryEntry;
-  entries: readonly DiaryEntry[];
-  className: string;
-  children: ReactNode;
-}
-
-function WayIn({ entry, entries, className, children }: WayInProps) {
-  return (
-    <Link {...wayToEntry(entries, entry)} state={useHere("Today")} className={className}>
-      {children}
-    </Link>
-  );
-}
-
 function Waiting() {
   return (
     <>
@@ -236,8 +198,6 @@ function isOnPage(target: EventTarget | null): boolean {
   );
 }
 
-const wholeHeight = 844;
-
 /** 330 px of 844, and 178 of 640. Large text makes the picture smaller first. */
 const heights = {
   usual: "h-[clamp(6rem,calc(74.5dvh-18.7rem),50dvh)]",
@@ -248,8 +208,5 @@ const heights = {
 
 const questionClassName =
   "text-[1.875rem]/[1.2] font-medium tracking-[-0.022em] text-balance outline-none compact:text-[1.625rem]/[1.2]";
-
-const wordLinkClassName =
-  "mt-1 inline-flex min-h-11 items-center text-ui-lead underline decoration-input underline-offset-5 touch-control";
 
 const rowOfSmall = "grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-2.5";

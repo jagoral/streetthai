@@ -60,7 +60,7 @@ test("a small button starts at once with its length, and the next talk has it in
 
 test("the picture does the same as the large button", async () => {
   const app = await isOpen("left");
-  today()?.querySelector<HTMLButtonElement>('[data-slot="place"] > button')?.click();
+  today()?.querySelector<HTMLButtonElement>('[data-slot="today-picture"]')?.click();
   await expect.poll(app.address).toBe("/new/talk");
 });
 
@@ -120,7 +120,7 @@ test("before the phone has read its data, nothing can be pressed", async () => {
     },
   });
   await expect.poll(() => start()?.textContent).toBe("Start");
-  await expect.poll(() => document.querySelector('[data-slot="place"]')).not.toBeNull();
+  await expect.poll(() => today()?.querySelector('[data-slot="gecko"]')).not.toBeNull();
   expect(start()?.disabled).toBe(true);
   words.resolve();
   await expect.poll(() => start()?.disabled).toBe(false);

@@ -1,6 +1,6 @@
 import { pictureOf, sceneAt, sceneOfBigTalk, wall, type StoryNow } from "../talk-page/scenes.ts";
 import type { Talk } from "../talk-page/use-talk.ts";
-import { wallView } from "./wall-at-first.ts";
+import { wallView } from "./gecko-at-first.tsx";
 import { todayShown, type TodayNow } from "./today-state.ts";
 
 /** What *Today* shows for this talk: its words, and the picture of what they are about. */
@@ -33,7 +33,7 @@ export function lookOf(talk: Talk, now: Pick<TodayNow, "length" | "entries">) {
   return {
     shown,
     picture,
-    view: picture.gecko === undefined ? scene.wide : wallView,
+    view: picture.gecko === undefined ? { ...scene.wide, height: wallView.height } : wallView,
     ground: scene.ground,
   };
 }

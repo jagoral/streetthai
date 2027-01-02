@@ -1,13 +1,9 @@
 import type { PersonId, Place, PlaceThing, Speaker, TalkToday } from "@streetthai/talk";
 import { street } from "@streetthai/talk/street";
-import type {
-  PlacePicture,
-  PlaceView,
-  StreetScene,
-  StreetSceneName,
-} from "../daily-talk/place.tsx";
+import type { PlacePicture, StreetScene, StreetSceneName } from "../daily-talk/place.tsx";
+import type { PlaceView } from "../daily-talk/place-view.ts";
 import type { Speaker as SpeakerShown } from "../daily-talk/speaker-card.tsx";
-import type { TalkPlaceName } from "../daily-talk/talk-screen.tsx";
+import type { TalkPlaceName } from "../daily-talk/talk-classes.ts";
 import type { TalkHeld } from "../days/diary-entry.ts";
 import { isWallThing, type GeckoMood } from "../street-pictures/gecko.tsx";
 import { isStreetThing } from "../street-pictures/street-picture.tsx";
