@@ -9,7 +9,6 @@ import {
   useState,
   type ComponentType,
   type MouseEvent,
-  type PointerEvent,
 } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
@@ -96,8 +95,6 @@ interface OpenPageProps extends Pick<TalkPageProps, "talkAgain" | "onLeave"> {
   isVoiceHeard: boolean;
   switches: TalkSource["dailyTalk"]["switches"];
 }
-
-const betweenFastTaps = 400;
 
 const MangoTable = lazy(async () => ({
   default: (await import("../acts/mango-table.tsx")).MangoTable,
@@ -255,7 +252,6 @@ function RunningTalk({
   const [plays, setPlays] = useState({ at, taps: 0 });
   const table = useTable();
   const [moved] = useState(() => new Set<string>());
-  const tappedOn = useRef<number>(undefined);
   const [thing, setThing] = useState<ThingInPlace>();
   const [hushedAt, setHushedAt] = useState<number>();
   const [WalkingGecko, setWalkingGecko] = useState<ComponentType<WalkingGeckoProps>>();
@@ -327,10 +323,6 @@ function RunningTalk({
     firstCardAt,
     moved,
     send: talk.send,
-    goOnByTap(move) {
-      tappedOn.current = voice.clock.now();
-      talk.send(move);
-    },
     focusWords,
     onHeard: (end) => {
       if (end !== undefined) onHeard(end);
@@ -338,24 +330,8 @@ function RunningTalk({
     },
   };
 
-  function isSecondTap(event: MouseEvent): boolean {
-    const isSecond =
-      tappedOn.current !== undefined &&
-      voice.clock.now() - tappedOn.current < betweenFastTaps &&
-      (event.type !== "click" || event.detail > 0);
-    if (isSecond) {
-      event.preventDefault();
-      event.stopPropagation();
-    }
-    return isSecond;
-  }
-
-  function press(event: PointerEvent) {
-    if (!isSecondTap(event)) onPointerDownCapture(event);
-  }
-
   function click(event: MouseEvent) {
-    if (!isSecondTap(event) && !isStray(event)) countPlays(event);
+    if (!isStray(event)) countPlays(event);
   }
 
   function countPlays({ target }: MouseEvent) {
@@ -374,7 +350,7 @@ function RunningTalk({
       data-screen={screen}
       data-voice={isVoiceHeard ? "speaks" : "rests"}
       className="contents"
-      onPointerDownCapture={press}
+      onPointerDownCapture={onPointerDownCapture}
       onClickCapture={click}
     >
       <TalkScreen

@@ -2,6 +2,7 @@ import type { SpokenLine } from "@streetthai/content";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { cn } from "../../lib/utils.ts";
 import { useStageKeys } from "../../stage/stage-keys.ts";
+import { timeHeld } from "./held-press.ts";
 import {
   pressRun,
   readyRun,
@@ -55,8 +56,9 @@ export function HoldToSay({
   }, [onEvent]);
 
   const act = useCallback(
-    (action: PressAction) => {
-      const next = pressRun(run.current, { action, now: clock.now(), speech, wasTooShort });
+    (action: PressAction, ago = 0) => {
+      const now = clock.now() - ago;
+      const next = pressRun(run.current, { action, now, speech, wasTooShort });
       ({ run: run.current } = next);
       setIsSpeaking(next.run.type === "speaking");
       if (next.event !== undefined) latest.current(next.event);
@@ -109,7 +111,7 @@ export function HoldToSay({
         if (!event.isPrimary || event.button !== 0) return;
         event.currentTarget.setPointerCapture(event.pointerId);
         isFinger.current = true;
-        act("down");
+        act("down", timeHeld(event.nativeEvent));
       }}
       onPointerUp={(event) => event.isPrimary && act("up")}
       onPointerCancel={() => {
