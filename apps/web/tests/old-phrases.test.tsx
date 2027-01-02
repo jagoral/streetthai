@@ -23,6 +23,14 @@ import {
   underlinedIn,
 } from "./screen-checks.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
+import { libraryIsThere } from "./library-there.ts";
+
+/** Home loads the program of today late. A test doesn't wait for that. */
+await Promise.all([
+  libraryIsThere(),
+  import("../src/features/old-lines/day-on-home.tsx"),
+  import("../src/features/old-lines/old-phrase-stage.tsx"),
+]);
 
 const wholeLibrary = createContentCatalog("internal", committedLibrary);
 

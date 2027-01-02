@@ -8,6 +8,9 @@ import { asTitle } from "../src/lib/as-title.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { daysAfter } from "./billing-harness.ts";
 import { courseUpTo } from "./home-source.ts";
+import { libraryIsThere } from "./library-there.ts";
+
+await libraryIsThere();
 
 useAppPage("moved-phrases", [390, 844]);
 

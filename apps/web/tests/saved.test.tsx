@@ -19,6 +19,9 @@ import {
 } from "./screen-checks.ts";
 import { startFreeDays } from "./start-free-days.ts";
 
+/** The app loads this at the first Save. A test doesn't wait for that. */
+await import("../src/features/saved/ask-to-keep.ts");
+
 useAppPage("saved-phone-test", [360, 740]);
 
 test("Save keeps the phrase on the device, and the first one says where, once per device", async () => {

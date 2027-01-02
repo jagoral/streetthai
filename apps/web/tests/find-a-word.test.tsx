@@ -28,6 +28,9 @@ import {
   wordSetCatalog,
 } from "./word-set-library.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
+import { libraryIsThere } from "./library-there.ts";
+
+await libraryIsThere();
 
 const withPass: AppSetup = {
   content: manySetsCatalog,
