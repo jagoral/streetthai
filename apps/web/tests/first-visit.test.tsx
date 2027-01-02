@@ -296,6 +296,18 @@ describe("the stairs", () => {
   );
 });
 
+test("with the sound off every voice is written, and nobody is asked whether they heard it", async () => {
+  const phone = new TalkPhone();
+  phone.open().switches.soundOff.set(true);
+  const visit = await begun(red, { phone });
+  const names: string[] = [];
+  await walkToEnd(visit, red, () => names.push(...visit.buttons().map(nameOf)));
+  expect(visit.audio.started).toEqual([]);
+  expect(names).not.toContain("I heard nothing");
+  expect(names).not.toContain("Play");
+  expect(visit.talk.talksDone.nextEvening()).toBe(2);
+});
+
 test("the letters ɔ and ʉ are each explained once on this phone", async () => {
   const phone = new TalkPhone();
   const visit = await begun(red, { phone });

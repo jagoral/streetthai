@@ -343,7 +343,7 @@ function PlainTop({ step, isSoundOff, onLeave, onSound, onHeardNothing }: PlainT
     <PlainBar className={isOnPicture ? "relative z-20 -mb-17.5 justify-end" : ""}>
       {step === "whole-talk" && <LeaveButton onPress={onLeave} />}
       <SoundPill isSoundOff={isSoundOff} onPress={onSound} />
-      {asks && onHeardNothing !== undefined && (
+      {asks && !isSoundOff && onHeardNothing !== undefined && (
         <WordLink onPress={onHeardNothing}>I heard nothing</WordLink>
       )}
     </PlainBar>

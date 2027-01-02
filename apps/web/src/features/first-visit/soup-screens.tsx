@@ -157,7 +157,7 @@ export function YourWord() {
         <TalkFoot
           form="step"
           go="Listen to them"
-          other="I heard nothing"
+          {...(!voice.isOff && { other: "I heard nothing" })}
           onEvent={({ type }) => (type === "go" ? send({ type: "go" }) : onHeardNothing())}
         />
       )}
@@ -431,7 +431,7 @@ export function SheAsks() {
           )}
         </div>
         {wrong === null ? (
-          <WordLink onPress={onHeardNothing}>I heard nothing</WordLink>
+          !voice.isOff && <WordLink onPress={onHeardNothing}>I heard nothing</WordLink>
         ) : (
           <WordLink onPress={onOtherSoup}>Other soup</WordLink>
         )}

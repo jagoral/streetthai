@@ -48,7 +48,7 @@ export async function rightAnswers(
     case "has-she-eaten":
       return visit.press(/^Yes/);
     case "banana":
-      await visit.press("Show them in writing");
+      if (!visit.words().includes("kɔ̀ɔp")) await visit.press("Show them in writing");
       return take(visit, "kɔ̀ɔp");
     case "her-word":
       return visit.press("Your banana");

@@ -95,6 +95,7 @@ function SpokenTurn({ card, before, over, asks, showsMeaning, note, says }: Spok
               said={one}
               isSaidFirst={index === 0 && !isSpeaking}
               slowerTaps={index === 0 ? slowerTaps : 0}
+              largest={says.length > 1 ? 30 : 40}
             />
           ))}
         {note !== undefined && help === "none" && (
@@ -125,16 +126,17 @@ interface HelpLineProps {
   said: VisitLine;
   isSaidFirst: boolean;
   slowerTaps: number;
+  largest: number;
 }
 
-function HelpLine({ said, isSaidFirst, slowerTaps }: HelpLineProps) {
+function HelpLine({ said, isSaidFirst, slowerTaps, largest }: HelpLineProps) {
   return (
     <WordsThatSound
       key={slowerTaps}
       said={said}
       isSaidFirst={isSaidFirst}
       isSlow={slowerTaps > 0}
-      largest={40}
+      largest={largest}
       hasMeanings
     />
   );
