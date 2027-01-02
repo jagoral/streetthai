@@ -81,7 +81,7 @@ export function openTalkLines(
   input: unknown,
   source: TalkLineSource,
 ): (ids: readonly string[]) => Promise<TalkLines> {
-  const stored = storedTalkLinesSchema.parse(input);
+  const stored = storedLines(input);
   const inFile = new Set([...stored.lines.map(({ id }) => id), ...stored.notPublished]);
   return async (ids) => {
     const others = ids.filter((id) => !inFile.has(id));
@@ -94,6 +94,17 @@ export function openTalkLines(
     );
     return talkLinesFrom(stored.lines, loaded, new Set([...inFile, ...ids]), source);
   };
+}
+
+const read = new WeakMap<object, StoredTalkLines>();
+
+/** Every catalog gets the same file, and the server makes a catalog for each request. */
+function storedLines(input: unknown): StoredTalkLines {
+  const before = typeof input === "object" && input !== null ? read.get(input) : undefined;
+  if (before !== undefined) return before;
+  const stored = storedTalkLinesSchema.parse(input);
+  if (typeof input === "object" && input !== null) read.set(input, stored);
+  return stored;
 }
 
 const storedTalkLinesSchema = z.strictObject({
@@ -126,13 +137,22 @@ function talkLinesFrom(
     source.shows(line) && source.openPacks.some(({ id }) => id === line.packId);
   const open = new Map([...stored, ...loaded].filter(isOpen).map((line) => [line.id, line]));
 
+  const accessByHolder = new Map<string, TalkLineAccess>();
+
+  function accessOf(line: PackLine): TalkLineAccess {
+    const holderId = holderOf(line);
+    const before = accessByHolder.get(holderId);
+    if (before !== undefined) return before;
+    const access = accessIn(holderId, source);
+    accessByHolder.set(holderId, access);
+    return access;
+  }
+
   function spokenIn(voice: Voice, id: string, meaning?: string): readonly TalkLine[] {
     const line = open.get(id);
     const spoken = line?.lines[voice];
     if (line === undefined || spoken === undefined) return [];
-    return [
-      { id, meaning: meaning ?? line.meaning, voice, access: accessOf(line, source), spoken },
-    ];
+    return [{ id, meaning: meaning ?? line.meaning, voice, access: accessOf(line), spoken }];
   }
 
   function find(ids: string | readonly string[], voice: Voice): TalkLine | undefined {
@@ -181,13 +201,16 @@ class UnnamedLineError extends Error {
   }
 }
 
-function accessOf(
-  { id, packId }: PackLine,
+function holderOf({ id, packId }: PackLine): string {
+  return !accessOfPack.has(packId) && id.startsWith("hobby-") ? wordSetOfHobbies : packId;
+}
+
+function accessIn(
+  holderId: string,
   { openPacks, topics, wordSets }: TalkLineSource,
 ): TalkLineAccess {
-  const ownLabel = accessOfPack.get(packId);
+  const ownLabel = accessOfPack.get(holderId);
   if (ownLabel !== undefined) return ownLabel;
-  const holderId = id.startsWith("hobby-") ? wordSetOfHobbies : packId;
   const holder = [...topics, ...wordSets].find((one) => one.id === holderId);
   if (holder !== undefined) return holder.access;
   return hasNoTopicOrWordSet(openPacks.find((pack) => pack.id === holderId)) ? "free" : "pass";

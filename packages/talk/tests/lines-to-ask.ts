@@ -7,7 +7,6 @@ import {
   nearLineIds,
   talkLineMeanings,
 } from "@streetthai/content/talk-lines";
-import { pictureOf } from "@streetthai/content/word-pictures";
 import { linesIn, type LineId } from "../index.ts";
 import { street } from "../street.ts";
 import type { LineToAsk } from "./act-questions.ts";
@@ -43,5 +42,5 @@ export async function linesToAsk(): Promise<readonly LineToAsk[]> {
 
 function lineToAsk(id: LineId, meaning: string, spoken: WordedLine | undefined): LineToAsk {
   if (spoken === undefined) return { id, meaning };
-  return { id, meaning, spoken, words: lineWords(spoken), picture: pictureOf(spoken)?.picture };
+  return { id, meaning, spoken, words: lineWords(spoken) };
 }

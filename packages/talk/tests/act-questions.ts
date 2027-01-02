@@ -1,5 +1,4 @@
 import { sameWordKey, type LineWord, type WordedLine } from "@streetthai/content";
-import type { WordPicture } from "@streetthai/content/word-pictures";
 import { smallWords, type SmallWord } from "../lib/data/who-acts.ts";
 import type { LineId } from "../index.ts";
 
@@ -9,8 +8,6 @@ export interface LineToAsk {
   /** Missing while the line is not recorded. */
   readonly words?: readonly LineWord[];
   readonly spoken?: WordedLine;
-  /** The Moving Picture of one of its words. */
-  readonly picture?: WordPicture | undefined;
 }
 
 export type Proposal =

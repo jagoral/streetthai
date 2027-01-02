@@ -93,6 +93,43 @@
           }
         ]
       }
+    },
+    {
+      "files": ["e2e/two-devices/*.devices.ts"],
+      "rules": {
+        "eslint/no-restricted-properties": [
+          "error",
+          {
+            "object": "page",
+            "property": "waitForTimeout",
+            "message": "Wait for a condition, never a fixed timeout."
+          },
+          {
+            "property": "only",
+            "message": "Playwright specs never focus, skip or defer a test."
+          },
+          {
+            "property": "skip",
+            "message": "Playwright specs never focus, skip or defer a test."
+          },
+          {
+            "property": "fixme",
+            "message": "Playwright specs never focus, skip or defer a test."
+          },
+          {
+            "property": "todo",
+            "message": "Playwright specs never focus, skip or defer a test."
+          },
+          {
+            "property": "goto",
+            "message": "The server sends the page before the app runs in it, and a tap in between may do nothing. Use `load`, `loadAgain` or `visit` of the device, which wait for the app."
+          },
+          {
+            "property": "reload",
+            "message": "The server sends the page before the app runs in it, and a tap in between may do nothing. Use `load`, `loadAgain` or `visit` of the device, which wait for the app."
+          }
+        ]
+      }
     }
   ]
 }

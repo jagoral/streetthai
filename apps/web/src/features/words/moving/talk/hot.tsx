@@ -23,16 +23,6 @@ export function Hot() {
         <g transform="translate(-3 -13) scale(1.04)">
           <BearHead />
           <ellipse cx="-4" cy="3" rx="3.600" ry="2.400" fill="#e2725c" />
-          <Part is="lids" at={[8.7, -3]}>
-            <path d="M-10.500 -4.500H-2V1H-10.500ZM2 -4.500H10.500V1H2Z" fill="#a06a48" />
-            <path
-              d="M-10 1Q-6 3.500 -2.500 .500M2.500 .500Q6 3.500 10 1"
-              fill="none"
-              stroke="#33201c"
-              strokeWidth="1.800"
-              strokeLinecap="round"
-            />
-          </Part>
           <Part is="tongue" at={[10.5, 9]}>
             <path d="M-4 -1H4V5Q4 9.500 0 9.500T-4 5Z" fill="#ef7f86" />
             <path d="M0 0V5.500" stroke="#d2606a" strokeWidth="1.200" strokeLinecap="round" />
@@ -136,13 +126,6 @@ export const hotActs: Acts = {
       [300, { r: 12 }],
       [900, { r: 12 }],
       [1300, { r: -4 }],
-    ],
-  },
-  lids: {
-    0: { o: 0 },
-    1: [
-      [300, {}],
-      [301, { o: 1 }],
     ],
   },
   tongue: {

@@ -1,5 +1,6 @@
 import type { Minutes } from "@streetthai/talk";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { expect, onTestFinished } from "vitest";
 import { ClipPlaybackError, type ClipEnd, type PlayOptions } from "../src/audio/audio-player.ts";
@@ -39,6 +40,7 @@ export interface TalkPageSetup {
   random?: () => number;
   /** The lines that are published, where a test needs others. */
   content?: TalkPageProps["content"];
+  hasMotion?: boolean;
 }
 
 /** Everything that the first evenings teach. */
@@ -60,6 +62,8 @@ export const linesOfFirstWeeks: readonly string[] = [
   "im-good#2",
   "eaten-already",
 ];
+
+await Promise.all([catalog.loadTalkLines(linesOfFirstWeeks), catalog.loadLists()]);
 
 /** The talk, and before and after it the words and the buttons of *Today*, whose page has tests of its own. */
 function StartAndTalk(props: Omit<TalkPageProps, "onLeave">) {
@@ -115,13 +119,14 @@ function Start({ isSoundMissing, onOpen, ...source }: StartProps) {
 /** The whole page of the Daily Talk, as a person uses it. */
 export class OpenTalk {
   readonly audio = new QuickVoices();
-  readonly clock = new FakeRideMotion(true);
+  readonly clock: FakeRideMotion;
   readonly phone: TalkPhone;
   readonly talk: DailyTalk;
   readonly container = document.createElement("div");
   /** What the line memory got, as "hello passed". */
   readonly results: string[] = [];
   private readonly root = createRoot(this.container);
+  private readonly shown: ReactNode;
 
   constructor({
     phone = new TalkPhone(),
@@ -130,7 +135,9 @@ export class OpenTalk {
     knows = linesOfFirstWeeks,
     random = () => 0.5,
     content = catalog,
+    hasMotion = false,
   }: TalkPageSetup = {}) {
+    this.clock = new FakeRideMotion(!hasMotion);
     this.phone = phone;
     if (phone.open().talksDone.nextEvening() < evening) {
       phone.finished(evening - 1);
@@ -150,7 +157,7 @@ export class OpenTalk {
       },
     };
     document.body.append(this.container);
-    this.root.render(
+    this.shown = (
       <StartAndTalk
         dailyTalk={this.talk}
         content={content}
@@ -160,8 +167,9 @@ export class OpenTalk {
         saved={[]}
         country={undefined}
         random={random}
-      />,
+      />
     );
+    this.root.render(this.shown);
     onTestFinished(() => this.close());
   }
 
@@ -208,9 +216,14 @@ export class OpenTalk {
     await this.press("Done");
   }
 
-  /** Lets time pass, with a frame each 50 ms. */
+  /**
+   * Lets time pass, with a frame each 50 ms. React starts to count a moment after the page shows what it counts, so it
+   * catches up before the first frame and after each one. Throws when nothing counts.
+   */
   pass(ms: number): void {
-    for (let left = ms; left > 0; left -= 50) this.clock.advance(Math.min(50, left));
+    this.catchUp();
+    if (!this.clock.running) throw new Error("nothing counts the time that should pass");
+    this.letPass(ms);
   }
 
   /** Lets every voice end and every wait of the page be over. */
@@ -218,7 +231,7 @@ export class OpenTalk {
     let before: string | undefined;
     for (let same = 0; same < 2;) {
       await turnOfTheBrowser();
-      this.pass(400);
+      this.letPass(400);
       const now = `${this.audio.started.length} ${this.container.innerHTML.length} ${this.talk.store.read().visit?.at}`;
       same = now === before ? same + 1 : 0;
       before = now;
@@ -227,9 +240,21 @@ export class OpenTalk {
 
   async until(isSo: () => boolean): Promise<void> {
     await expectSoon(() => {
-      this.pass(50);
+      this.letPass(50);
       return isSo();
     });
+  }
+
+  private letPass(ms: number): void {
+    this.catchUp();
+    for (let left = ms; left > 0; left -= 50) {
+      this.clock.advance(Math.min(50, left));
+      this.catchUp();
+    }
+  }
+
+  private catchUp(): void {
+    flushSync(() => this.root.render(this.shown));
   }
 }
 

@@ -1,12 +1,12 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useState } from "react";
 import type { TalkVoice } from "../daily-talk/talk-voice.ts";
 import { useAfter } from "../daily-talk/use-after.ts";
-import type { Act, TableEvent } from "./acts.ts";
 
-/** The one word of somebody else's line that is acted, and the picture that does it. */
+/** The picture that acts the one word of somebody else's line. */
 export interface Answering {
-  readonly act: Act;
-  readonly tell: (event: TableEvent) => void;
+  readonly act: () => void;
+  /** Ends what still moves, as if it had come to its end. */
+  readonly rest: () => void;
 }
 
 export interface ActAfterVoiceOptions {
@@ -15,6 +15,8 @@ export interface ActAfterVoiceOptions {
   voice: TalkVoice;
   /** The Learner speaks now, or has spoken. */
   isHushed: boolean;
+  /** Any voice of the page sounds, such as one of two lines that the Learner hears before they choose. */
+  isVoiceHeard?: boolean;
 }
 
 export interface ActAfterVoice {
@@ -32,6 +34,7 @@ export function useActAfterVoice({
   answering,
   voice,
   isHushed,
+  isVoiceHeard = false,
 }: ActAfterVoiceOptions): ActAfterVoice {
   const { clock, onSound } = voice;
   const [step, setStep] = useState<"waits" | "heard" | "acted">("waits");
@@ -39,11 +42,7 @@ export function useActAfterVoice({
   function act() {
     if (step === "acted") return;
     setStep("acted");
-    answering?.tell({ type: "answer", act: answering.act });
-  }
-
-  function rest() {
-    answering?.tell({ type: "rest" });
+    answering?.act();
   }
 
   const onOpen = useEffectEvent(() => {
@@ -53,19 +52,26 @@ export function useActAfterVoice({
 
   const onHush = useEffectEvent(() => {
     act();
-    rest();
+    answering?.rest();
   });
   useEffect(() => {
     if (isHushed) onHush();
   }, [isHushed]);
 
-  const canAct = answering !== undefined && step === "heard" && !isHushed;
+  const onOtherVoice = useEffectEvent(() => {
+    if (!isHushed) answering?.rest();
+  });
+  useEffect(() => {
+    if (isVoiceHeard) onOtherVoice();
+  }, [isVoiceHeard]);
+
+  const canAct = answering !== undefined && step === "heard" && !isHushed && !isVoiceHeard;
   useAfter(clock, canAct ? pauseAfterVoice : undefined, act);
 
   const onSounding = useEffectEvent((isSounding: boolean) => {
     onSound?.(isSounding);
     if (!isSounding) return;
-    rest();
+    answering?.rest();
     setStep((now) => (now === "heard" ? "waits" : now));
   });
   return {

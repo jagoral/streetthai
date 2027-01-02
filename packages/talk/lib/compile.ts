@@ -1,6 +1,6 @@
 import type { Voice } from "@streetthai/content";
 import { chanceOfRight, leastTimeOf } from "./checks.ts";
-import { startingLarge, startingSmall } from "./letters.ts";
+import { startingSmall } from "./letters.ts";
 import type { AnswerToChoose, Clip, KindOfAnswer, LineId, NearLine } from "./lines.ts";
 import {
   isMet,
@@ -37,6 +37,7 @@ import {
   type WordOf,
   type You,
 } from "./script.ts";
+import { readOnce } from "./script-lines.ts";
 import {
   clipKey,
   type Check,
@@ -73,6 +74,8 @@ export interface Workshop {
   readonly newLines: number;
   readonly isBack: boolean;
   readonly repeatsNew: boolean;
+  /** Only the lines of the plan are read. It leaves out everything else, and draws the same numbers from `random`. */
+  readonly isTrial?: true;
 }
 
 export interface Setting {
@@ -104,8 +107,9 @@ export function compile(
   setting: Setting,
 ): readonly Planned[] | undefined {
   const planned: Planned[] = [];
+  const partners = partnersIn(turns);
   for (const [index, turn] of turns.entries()) {
-    const to = partnerAt(turns, index) ?? setting.to;
+    const to = partners[index] ?? setting.to;
     const made = compileTurn(shop, turn, to === undefined ? setting : { ...setting, to });
     if (made === undefined) return undefined;
     planned.push(...made);
@@ -120,10 +124,10 @@ export function ownLine(shop: Workshop, lines: Lines, only?: LineId): LineId | u
   return inOrder.find((line) => isPlayable(shop, { line, voice }));
 }
 
-export function isPlayable({ world, leastTimes }: Workshop, clip: Clip): boolean {
+export function isPlayable({ world, leastTimes, isTrial }: Workshop, clip: Clip): boolean {
   const length = world.library.lengthOf(clip);
   if (length === undefined) return false;
-  leastTimes.set(clipKey(clip), leastTimeOf(length));
+  if (isTrial !== true) leastTimes.set(clipKey(clip), leastTimeOf(length));
   return true;
 }
 
@@ -265,6 +269,7 @@ export function optionOf(
 
 export function spoken(shop: Workshop, line: LineId, setting: Setting): PlannedLine {
   const use = useOf(shop, line, setting);
+  if (shop.isTrial === true) return { is: "line", use, to: null, ...noHeadings };
   const to = partner(shop, setting);
   return { is: "line", use, to, ...headingsOf(shop, line, setting) };
 }
@@ -327,14 +332,17 @@ export function whoSpeaks(turn: Turn): readonly PersonId[] {
 
 type Headings = Pick<PlannedLine, "asks" | "asksNew" | "asksHelped">;
 
+const noHeadings: Headings = { asks: null, asksNew: null, asksHelped: null };
+
 function headingsOf(shop: Workshop, line: LineId, setting: Setting): Headings {
   const { asks, isHeardFirst = false, isUnaided = false } = setting;
   const to = partner(shop, setting);
   const verb = shop.world.library.isQuestion(line) ? "ask" : "tell";
-  const usual = to === null ? null : `${startingLarge(verb)} ${to.pronoun}:`;
+  const firstWord = verb === "ask" ? "Ask" : "Tell";
+  const usual = to === null ? null : `${firstWord} ${to.pronoun}:`;
   const withLine = asks?.endsWith(":") ? asks : usual;
   const question = to === null ? null : `What do you ${verb} ${to.pronoun}?`;
-  const order = withLine?.startsWith(startingLarge(verb)) ? withLine : usual;
+  const order = withLine?.startsWith(firstWord) ? withLine : usual;
   const heardFirst = order && `Listen first, then ${startingSmall(order)}`;
   return {
     asks: asks ?? (isUnaided ? question : withLine),
@@ -374,6 +382,10 @@ function growsIn({ mayBeNew }: Workshop, line: LineId, { grows }: Setting): bool
 }
 
 function secondTime(shop: Workshop, line: LineId): readonly Planned[] {
+  if (shop.isTrial === true) {
+    chooseBelief(shop, line);
+    return [];
+  }
   const known = { ...shop, mayBeNew: new Set<LineId>() };
   return (believed(known, line) ?? afterLeadIn(known, line)).turns;
 }
@@ -516,6 +528,7 @@ function compileMistaken(
   const afterNod = compile(shop, nodded, setting);
   if (wrong === undefined) return compile(shop, instead, { ...setting, to });
   const right = near && voiceIn(shop, { ...hears, lines: near.right });
+  if (near !== undefined) isPlayable(shop, { line: wrong.line, voice: shop.world.voice });
   const whenRight = near && compile(shop, near.whenRight, setting);
   if (said?.is !== "line" || afterNod === undefined) return undefined;
   const isRight = right !== undefined && whenRight !== undefined && shop.random() < chanceOfRight;
@@ -783,7 +796,15 @@ interface Found {
   readonly situation: string | undefined;
 }
 
-function beliefOf(shop: Workshop, line: LineId, only?: PersonId): Found | undefined {
+interface Chosen {
+  readonly one: FoundBelief;
+  readonly who: PersonId;
+  /** What they say when they have it right. Missing when this time they don't. */
+  readonly right: Clip | undefined;
+}
+
+/** All that chance decides about what somebody believes. */
+function chooseBelief(shop: Workshop, line: LineId, only?: PersonId): Chosen | undefined {
   const { world, random, metUpTo } = shop;
   const all: readonly FoundBelief[] = [
     ...(world.scripts.beliefs[line] ?? []),
@@ -799,23 +820,29 @@ function beliefOf(shop: Workshop, line: LineId, only?: PersonId): Found | undefi
     );
     const who = speaking[Math.floor(random() * speaking.length)];
     if (who === undefined) continue;
-    const speaker = { who: speakerOn(who, metUpTo), voice: voiceOf(who) };
-    const right = one.near && { line: one.near.right, voice: speaker.voice };
+    const right = one.near && { line: one.near.right, voice: voiceOf(who) };
     const canBeRight = right !== undefined && isPlayable(shop, right);
-    const isRight = canBeRight && random() < chanceOfRight;
-    const clip = isRight ? right : { line: one.line, voice: speaker.voice };
-    const wrong = wrongBelief(shop, { who: speaker.who, clip });
-    const belief: PlannedBelief = {
-      ...wrong,
-      believes: one.believes,
-      isNear: one.near !== undefined,
-      isRight,
-      word: isRight ? null : (one.word ?? null),
-      softNo: isRight ? null : wrong.softNo,
-    };
-    return { belief, situation: one.situation };
+    return { one, who, right: canBeRight && random() < chanceOfRight ? right : undefined };
   }
   return undefined;
+}
+
+function beliefOf(shop: Workshop, line: LineId, only?: PersonId): Found | undefined {
+  const chosen = chooseBelief(shop, line, only);
+  if (chosen === undefined) return undefined;
+  const { one, who, right } = chosen;
+  const isRight = right !== undefined;
+  const clip = right ?? { line: one.line, voice: voiceOf(who) };
+  const wrong = wrongBelief(shop, { who: speakerOn(who, shop.metUpTo), clip });
+  const belief: PlannedBelief = {
+    ...wrong,
+    believes: one.believes,
+    isNear: one.near !== undefined,
+    isRight,
+    word: isRight ? null : (one.word ?? null),
+    softNo: isRight ? null : wrong.softNo,
+  };
+  return { belief, situation: one.situation };
 }
 
 interface FoundBelief extends Belief {
@@ -833,14 +860,17 @@ function ordersLike(shop: Workshop, line: LineId): readonly FoundBelief[] {
 
 function nearOrders(shop: Workshop, line: LineId, voices: readonly Voice[]): readonly NearLine[] {
   const { world } = shop;
-  return world.library
+  const near = world.library
     .near({ line, voice: world.voice })
     .filter(
       (one) => one.line !== line && one.line.startsWith(world.scripts.sameOrder.orderIdPrefix),
     )
-    .slice(0, mostNearOrders)
-    .filter((one) => voices.every((voice) => isPlayable(shop, { line: one.line, voice })));
+    .slice(0, mostNearOrders);
+  for (const one of near) isPlayable(shop, { line: one.line, voice: world.voice });
+  return near.filter((one) => voices.every((voice) => isPlayable(shop, { line: one.line, voice })));
 }
+
+const partnersIn = readOnce((turns: Turns) => turns.map((_, index) => partnerAt(turns, index)));
 
 function partnerAt(turns: Turns, index: number): PersonId | undefined {
   const from = turns.slice(0, index).findLastIndex(isPlace) + 1;

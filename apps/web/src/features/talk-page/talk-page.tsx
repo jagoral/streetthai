@@ -7,12 +7,15 @@ import {
   useEffectEvent,
   useRef,
   useState,
+  type ComponentType,
   type MouseEvent,
 } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
-import { actsWithMango, answerWithMango } from "../acts/acts.ts";
+import { pictureBeside } from "@streetthai/talk/acts";
+import { actsWithMango, answerWithMango, thingAfter, type ThingAct } from "../acts/acts.ts";
 import { useTable } from "../acts/use-acting.ts";
+import type { WalkingGeckoProps } from "../acts/walking-gecko.tsx";
 import { Place } from "../daily-talk/place.tsx";
 import { SoundSheet } from "../daily-talk/sound-sheet.tsx";
 import { TalkBar } from "../daily-talk/talk-bar.tsx";
@@ -21,7 +24,7 @@ import { TalkScreen } from "../daily-talk/talk-screen.tsx";
 import { useTalkVoice, type TalkVoice } from "../daily-talk/talk-voice.ts";
 import type { LineEnd } from "../daily-talk/use-line-voice.ts";
 import { AgainBody } from "./again-body.tsx";
-import { shotOf, type Shot } from "./camera.ts";
+import { geckoTurn, shotOf, type Shot } from "./camera.ts";
 import { ChoiceBody } from "./choice-body.tsx";
 import { DayBody } from "./day-body.tsx";
 import { LineBody } from "./line-body.tsx";
@@ -38,8 +41,8 @@ import { TalkNowProvider, type TalkNow } from "./talk-now.ts";
 import { StoryBody } from "./story-body.tsx";
 import { TurnBody, type Turn } from "./turn-body.tsx";
 import { inSentence } from "../daily-talk/talk-text.ts";
-import { voicesOf } from "./turn-words.ts";
-import { useMoreContrast } from "./use-more-contrast.ts";
+import { inFewWords, voicesOf } from "./turn-words.ts";
+import { useLowPhone, useMoreContrast } from "./use-media.ts";
 import { useOwnPress } from "./use-own-press.ts";
 import { useTalk, type Talk, type TalkSource } from "./use-talk.ts";
 import { WholeTalkBody } from "./whole-talk-body.tsx";
@@ -96,6 +99,21 @@ interface OpenPageProps extends Pick<TalkPageProps, "talkAgain" | "onLeave"> {
 const MangoTable = lazy(async () => ({
   default: (await import("../acts/mango-table.tsx")).MangoTable,
 }));
+
+const loadGecko = async () => (await import("../acts/walking-gecko.tsx")).WalkingGecko;
+
+const loadPlaceThing = async () => ({
+  default: (await import("../acts/place-thing.tsx")).PlaceThing,
+});
+
+const PlaceThing = lazy(loadPlaceThing);
+
+/** What somebody's line has brought into the picture of this moment. */
+interface ThingInPlace {
+  readonly at: number;
+  readonly act: ThingAct;
+  readonly moves: boolean;
+}
 
 interface VisitOnPage {
   readonly isOpen: boolean;
@@ -226,14 +244,25 @@ function RunningTalk({
   const story: StoryNow = { evening, isRunning: moment.evening !== undefined };
   const neverSpeaks = useDeviceSwitch(switches.neverSpeak);
   const hasMoreContrast = useMoreContrast();
+  const isLow = useLowPhone();
   const [turn, setTurn] = useState<Turn>();
   const [shot, setShot] = useState<Shot>(() => shotOf(moment, story, undefined, false));
   const [firstCardAt, setFirstCardAt] = useState<number>();
   const [wholeTalk, setWholeTalk] = useState<string>();
   const [plays, setPlays] = useState({ at, taps: 0 });
   const table = useTable();
+  const [moved] = useState(() => new Set<string>());
+  const [thing, setThing] = useState<ThingInPlace>();
+  const [hushedAt, setHushedAt] = useState<number>();
+  const [WalkingGecko, setWalkingGecko] = useState<ComponentType<WalkingGeckoProps>>();
+  useEffect(() => {
+    loadPlaceThing().catch(() => undefined);
+    loadGecko().then(
+      (loaded) => setWalkingGecko(() => loaded),
+      () => undefined,
+    );
+  }, []);
   const middle = useRef<HTMLDivElement>(null);
-  const { onPointerDownCapture, isStray } = useOwnPress();
 
   if (
     isTurn(moment) &&
@@ -249,24 +278,50 @@ function RunningTalk({
   const screen = `${at}-${isTurn(moment) ? helpOf(moment) : ""}-${wholeTalk ?? ""}-${isSilentPhone}`;
   const isHeardFirst = !voice.isOff && voicesOf(moment.told).length > 0 && !isSilentPhone;
   const isStillTheTurn = shownTurn !== undefined && shownTurn !== moment;
+  const { onPointerDownCapture, isStray } = useOwnPress(
+    isStillTheTurn ? undefined : screen,
+    voice.clock,
+  );
   const { focus, focusWords } = useScreenFocus(middle, screen, !isHeardFirst && !isStillTheTurn);
 
+  const turnOfGecko = hushedAt === at ? "waits" : geckoTurn(moment, shot);
   const talkNow: TalkNow = {
     talk,
     voice,
+    isVoiceHeard,
     story,
     shot,
+    isGeckoComing: shot.isWallNew && turnOfGecko === "heard" && !voice.clock.reduced(),
+    onHush: () => setHushedAt(at),
     actingOf(id, line) {
       const acts = shot.hasTable ? actsWithMango(id, line) : undefined;
       return acts && { acts, tell: table.tell };
     },
+    picturedIn(id, line) {
+      const isActed = shot.hasTable && actsWithMango(id, line) !== undefined;
+      return isActed ? undefined : pictureBeside(id, line);
+    },
     answeringTo(id) {
-      const act = shot.hasTable ? answerWithMango(id) : undefined;
-      return act && { act, tell: table.tell };
+      if (shot.hasTable) {
+        const act = answerWithMango(id);
+        return (
+          act && {
+            act: () => table.tell({ type: "answer", act }),
+            rest: () => table.tell({ type: "rest" }),
+          }
+        );
+      }
+      const act = thingAfter(id);
+      if (act === undefined || (act === "bag-comes" && hasBag(shot))) return undefined;
+      return {
+        act: () => setThing({ at, act, moves: true }),
+        rest: () => setThing((now) => now && { ...now, moves: false }),
+      };
     },
     speaking: neverSpeaks ? "never" : visit.canTalk ? "aloud" : "quietly",
     onCanTalk: (canTalk) => onChange({ canTalk }),
     firstCardAt,
+    moved,
     send: talk.send,
     focusWords,
     onHeard: (end) => {
@@ -281,7 +336,8 @@ function RunningTalk({
 
   function countPlays({ target }: MouseEvent) {
     const play = target instanceof Element ? target.closest('[aria-label="Play"]') : null;
-    if (play === null || play.getAttribute("aria-pressed") === "true") return;
+    if (play === null || play.closest('[data-slot="lines-to-choose"]') !== null) return;
+    if (play.getAttribute("aria-pressed") === "true") return;
     setPlays((now) => ({ at, taps: now.at === at ? now.taps + 1 : 1 }));
   }
 
@@ -307,14 +363,30 @@ function RunningTalk({
           view={shot.view}
           tells={tells}
           isNight={isNight}
+          isMovable={shot.picture.gecko !== undefined}
           inside={
-            shot.hasTable && (
-              <Suspense>
-                <MangoTable pose={table.pose} />
-              </Suspense>
-            )
+            <>
+              {WalkingGecko !== undefined && shot.picture.gecko !== undefined && (
+                <WalkingGecko
+                  at={at}
+                  turn={turnOfGecko}
+                  clock={voice.clock}
+                  isVoiceHeard={isVoiceHeard}
+                />
+              )}
+              {shot.hasTable && (
+                <Suspense>
+                  <MangoTable pose={table.pose} />
+                </Suspense>
+              )}
+            </>
           }
         >
+          {thing?.at === at && (
+            <Suspense>
+              <PlaceThing act={thing.act} moves={thing.moves} isOnRight={shot.pointsTo < 0.5} />
+            </Suspense>
+          )}
           {shows === "envelope" && <EnvelopeCard told={moment.told} />}
           {bar(step)}
         </Place>
@@ -346,20 +418,21 @@ function RunningTalk({
       return (
         <TurnBody
           key={shownTurn.at}
-          turn={shownTurn}
+          turn={isLow ? inFewWords(shownTurn) : shownTurn}
           after={moment.kind === "line" ? moment : undefined}
         />
       );
     }
-    switch (moment.kind) {
+    const screenNow = isLow ? inFewWords(moment) : moment;
+    switch (screenNow.kind) {
       case "story":
-        return <StoryBody key={at} moment={moment} onHearWhole={setWholeTalk} />;
+        return <StoryBody key={at} moment={screenNow} onHearWhole={setWholeTalk} />;
       case "line":
-        return <LineBody key={at} moment={moment} />;
+        return <LineBody key={at} moment={screenNow} />;
       case "choice":
-        return <ChoiceBody key={at} moment={moment} />;
+        return <ChoiceBody key={at} moment={screenNow} />;
       case "your-day":
-        return <DayBody key={at} moment={moment} />;
+        return <DayBody key={at} moment={screenNow} />;
       default:
         return null;
     }
@@ -394,6 +467,11 @@ function useScreenFocus(
 interface ScreenFocus {
   readonly focus: () => void;
   readonly focusWords: () => void;
+}
+
+/** The bag that the line is about stands there already. */
+function hasBag({ picture }: Shot): boolean {
+  return picture.things?.some((thing) => thing === "bag") === true;
 }
 
 function isTurn(moment: Moment): moment is Turn {

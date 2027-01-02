@@ -56,6 +56,34 @@ test("a place stands from edge to edge, and no view shows what is outside the pi
   }
 });
 
+test("in a low frame the camera steps back, and the drawing still reaches all four sides", async () => {
+  await page.viewport(390, 844);
+  const show = mountTalk(talkWorld(), () => <LowPlace x={0.5} />);
+  for (const x of [0, 0.5, 1]) {
+    show(() => <LowPlace x={x} />);
+    const [frame, picture] = [boxOf(part("place")), boxOf(part("place-camera"))];
+    expect(frame.height).toBe(96);
+    expect(picture.width).toBeLessThan(390);
+    const unit = picture.width / 164;
+    expect(picture.left - 60 * unit).toBeLessThanOrEqual(0.01);
+    expect(picture.left + 232 * unit).toBeGreaterThanOrEqual(389.99);
+    expect(picture.top).toBeLessThanOrEqual(0.01);
+    expect(picture.bottom).toBeGreaterThanOrEqual(95.99);
+  }
+});
+
+interface LowPlaceProps {
+  x: number;
+}
+
+function LowPlace({ x }: LowPlaceProps) {
+  return (
+    <div className="flex h-24 flex-col">
+      <Place picture={desk} view={{ zoom: 1.7, x, y: 0.5, height: 340 }} />
+    </div>
+  );
+}
+
 test("another view of the same picture moves the camera there, and the picture stays the same one", async () => {
   await allowMotion();
   const show = await openPlace({ picture: desk, view: views.deskWide });
@@ -133,9 +161,9 @@ test("the bus leaves and the evening comes without a walk, and each place keeps 
     view,
   });
   const station = part("place-shot");
-  const sky = [0.02, 0.4] as const;
+  const busOrWall = [0.7, 0.42] as const;
   expect(station.querySelectorAll("use")).toHaveLength(4);
-  expect(await paintedAt(part("place"), ...sky)).toEqual(channelsOf("#ffc08f"));
+  expect(await paintedAt(part("place"), ...busOrWall)).toEqual(channelsOf("#fdf0d8"));
   await holdAnimations();
 
   show({
@@ -144,7 +172,7 @@ test("the bus leaves and the evening comes without a walk, and each place keeps 
   });
   expect(shots()).toEqual([station]);
   expect(station.querySelectorAll("use")).toHaveLength(3);
-  expect(await paintedAt(part("place"), ...sky)).toEqual(channelsOf("#d98b6a"));
+  expect(await paintedAt(part("place"), ...busOrWall)).toEqual(channelsOf("#173e55"));
 
   show({ picture: stall, view: views.stall });
   expect(shots().map((shot) => shot.querySelectorAll("use").length)).toEqual([3, 1]);

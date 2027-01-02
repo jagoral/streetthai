@@ -1,6 +1,4 @@
 import { lineWords, sameWordKey, type WordedLine } from "@streetthai/content";
-import type { WordPicture } from "@streetthai/content/word-pictures";
-import { linePictures } from "./data/line-pictures.ts";
 import { smallWords, whoActs, type SmallWord, type WhoActs } from "./data/who-acts.ts";
 import type { LineId } from "./lines.ts";
 
@@ -10,11 +8,6 @@ export type WordAct = SmallWord | "nod";
 /** Missing: nobody acts, and this is so for every line that nobody has read for it. */
 export function whoActsIn(line: LineId): WhoActs | undefined {
   return whoActs[line];
-}
-
-/** The Moving Picture that says the same as the line. Missing: none does, or nobody has read the line for it. */
-export function pictureBeside(line: LineId): WordPicture | undefined {
-  return pictures.get(line);
 }
 
 /** For each word of a line of the Learner what it does, and nothing for a word that only sounds. */
@@ -33,7 +26,3 @@ export function actsOfWords(
 function soundsOf(act: SmallWord): readonly string[] {
   return smallWords[act];
 }
-
-const pictures: ReadonlyMap<LineId, WordPicture> = new Map(
-  linePictures.flatMap(([picture, lines]) => lines.map((line) => [line, picture] as const)),
-);

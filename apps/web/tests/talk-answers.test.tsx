@@ -9,13 +9,14 @@ import { TalkScreen } from "../src/features/daily-talk/talk-screen.tsx";
 import type { TalkVoice } from "../src/features/daily-talk/talk-voice.ts";
 import { boxOf } from "./screen-checks.ts";
 import { OpenTalk, type TalkPageSetup } from "./talk-page-harness.tsx";
-import { catalog } from "./talk-phone.ts";
+import { catalog, TalkPhone } from "./talk-phone.ts";
 import { wordsOfScreen } from "./talk-walker.ts";
 import { holdAnimations } from "./stepped-motion.ts";
 import {
   allowMotion,
   expectStarted,
   finishClip,
+  momentOf,
   mountTalk,
   pass,
   soundTo,
@@ -38,7 +39,11 @@ interface AskingProps {
 
 function Asking({ voice, isHushed = false }: AskingProps) {
   const { pose, tell } = useTable();
-  const after = useActAfterVoice({ answering: { act: "not", tell }, voice, isHushed });
+  const answering = {
+    act: () => tell({ type: "answer", act: "not" }),
+    rest: () => tell({ type: "rest" }),
+  };
+  const after = useActAfterVoice({ answering, voice, isHushed });
   return (
     <TalkScreen ground="stairs">
       <Place
@@ -193,6 +198,37 @@ test.each([
   },
 );
 
+test("beside two lines to choose from the cat waits until the line that somebody plays is over, too", async () => {
+  await page.viewport(390, 844);
+  await allowMotion();
+  await holdAnimations();
+  const phone = new TalkPhone();
+  phone.open().switches.neverSpeak.set(true);
+  const talk = new OpenTalk({ phone, evening: 4, content: withHerQuestion, hasMotion: true });
+  talk.audio.clips = "by hand";
+  await talk.start(3);
+  await expect
+    .poll(() => document.querySelectorAll('[data-slot="lines-to-choose"] li').length)
+    .toBe(2);
+  await expect.poll(() => document.querySelector('[data-slot="mango-table"]')).not.toBeNull();
+  const [first] = document.querySelectorAll<HTMLElement>(
+    '[data-slot="lines-to-choose"] [aria-label="Play"]',
+  );
+  talk.audio.finish();
+  await expect.poll(voiceOfPage).toBe("rests");
+  first?.click();
+  await expect.poll(voiceOfPage).toBe("speaks");
+  talk.pass(1000);
+  expect(table()).toEqual(stillThere);
+  const isOver = momentOf(() => first?.getAttribute("aria-pressed") === "false");
+  talk.audio.finish();
+  await isOver;
+  talk.pass(200);
+  expect(table()).toEqual(stillThere);
+  talk.pass(50);
+  expect(table().refuses).toBe("true");
+});
+
 test("on a laptop the gecko's whole wall stands there, with more wall over it", async () => {
   await page.viewport(1440, 900);
   const talk = new OpenTalk({ evening: 4 });
@@ -216,6 +252,10 @@ function picture(): HTMLElement {
   const found = document.querySelector<HTMLElement>('[data-slot="mango-table"]');
   if (found === null) throw new Error("there is no table");
   return found;
+}
+
+function voiceOfPage(): string | undefined {
+  return document.querySelector<HTMLElement>("[data-slot=running-talk]")?.dataset["voice"];
 }
 
 function table() {

@@ -11,15 +11,15 @@ import { GeckoAtFirst } from "./gecko-at-first.tsx";
 import { talkChange } from "./talk-change.ts";
 import { lookOf } from "./today-look.ts";
 import type { TodayButton } from "./today-state.ts";
-import { TodayView } from "./today-view.tsx";
+import { TodayView, type TodayViewProps } from "./today-view.tsx";
 
-export interface TodayPageProps extends TalkSource {
+export interface TodayPageProps extends TalkSource, Pick<TodayViewProps, "early"> {
   /** Three sounds of the last talk did not come. */
   isSoundMissing: boolean;
 }
 
 /** *Today*, with what the talks and the diary of this phone know. */
-export function TodayPage({ isSoundMissing, ...source }: TodayPageProps) {
+export function TodayPage({ isSoundMissing, early, ...source }: TodayPageProps) {
   const talk = useTalk(source);
   const navigate = useNavigate();
   const router = useRouter();
@@ -60,7 +60,9 @@ export function TodayPage({ isSoundMissing, ...source }: TodayPageProps) {
         </>
       }
       isSoundMissing={isSoundMissing}
+      recordingsAhead={talk?.recordingsAhead}
       onStart={start}
+      early={early}
     />
   );
 }
