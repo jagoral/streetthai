@@ -1,7 +1,18 @@
 import type { LineId } from "../lines.ts";
 import type { Place } from "../people.ts";
 
-export type Topic = "food" | "buying" | "ride" | "day" | "feeling" | "self" | "likes" | "home";
+export const topics = [
+  "food",
+  "buying",
+  "ride",
+  "day",
+  "feeling",
+  "self",
+  "likes",
+  "home",
+] as const;
+
+export type Topic = (typeof topics)[number];
 
 /** What each line is about. Two lines that share no topic never answer the same question. */
 export const linesAbout: Readonly<Record<Topic, readonly LineId[]>> = {

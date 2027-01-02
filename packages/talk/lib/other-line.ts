@@ -2,6 +2,7 @@ import {
   fitNearlyAnywhere,
   linesAbout,
   smallTalk,
+  topics,
   topicsAt,
   type Topic,
 } from "./data/line-topics.ts";
@@ -13,7 +14,8 @@ import type { Check, LineUse, OtherLine, Part, Planned, PlannedLine, ServedLine 
 
 /**
  * Puts a second line beside each line that the Learner says from memory, for whoever doesn't speak: they choose between
- * the two. It is one that they know, and that never fits there.
+ * the two. It is one that they know and that doesn't fit there, or that somebody mixed up with theirs. Two right answers
+ * have none, and neither has an answer that the Learner picks only during the visit.
  */
 export function withOtherLines(shop: Workshop, parts: readonly Part[]): readonly Part[] {
   const choosing: Choosing = {
@@ -28,13 +30,6 @@ export function withOtherLines(shop: Workshop, parts: readonly Part[]): readonly
     here = lastHeard(part.turns, here);
     return { ...part, turns };
   });
-}
-
-/** What a line is about. A reply such as `eaten-yet#2` belongs to its question where nothing else is known of it. */
-export function topicsOf(line: LineId, orderIdPrefix: string): readonly Topic[] {
-  if (line.startsWith(orderIdPrefix)) return ["food"];
-  const own = topicsByLine.get(line);
-  return own ?? topicsByLine.get(line.replace(/#\d+$/, "")) ?? [];
 }
 
 interface Choosing {
@@ -164,7 +159,7 @@ function throughUse(choosing: Choosing, { use }: PlannedLine, here: Heard): Line
 }
 
 function withOther(choosing: Choosing, check: Check, here: Heard): Check {
-  if (check.either !== null) return check;
+  if (check.either !== null || check.asked !== null) return check;
   const { shop } = choosing;
   const heard = check.belief?.clip.line ?? here.line;
   const unfit =
@@ -228,11 +223,12 @@ function lineThatMeansElse(choosing: Choosing, { line }: Check): LineId | undefi
 }
 
 function topicsIn({ world }: Workshop, line: LineId): readonly Topic[] {
-  return topicsOf(line, world.scripts.sameOrder.orderIdPrefix);
+  if (line.startsWith(world.scripts.sameOrder.orderIdPrefix)) return ["food"];
+  return topicsByLine.get(line) ?? topicsByLine.get(line.replace(/#\d+$/, "")) ?? [];
 }
 
-function isAboutNoneOf(shop: Workshop, line: LineId, topics: readonly Topic[]): boolean {
-  return !topicsIn(shop, line).some((topic) => topics.includes(topic));
+function isAboutNoneOf(shop: Workshop, line: LineId, open: readonly Topic[]): boolean {
+  return !topicsIn(shop, line).some((topic) => open.includes(topic));
 }
 
 function likeliest(choosing: Choosing, line: LineId, lines: readonly LineId[]): LineId | undefined {
@@ -262,17 +258,7 @@ const topicsByLine: ReadonlyMap<LineId, readonly Topic[]> = topicsOfLines();
 
 function topicsOfLines(): ReadonlyMap<LineId, readonly Topic[]> {
   const found = new Map<LineId, readonly Topic[]>();
-  const all: readonly Topic[] = [
-    "food",
-    "buying",
-    "ride",
-    "day",
-    "feeling",
-    "self",
-    "likes",
-    "home",
-  ];
-  for (const topic of all) {
+  for (const topic of topics) {
     for (const line of linesAbout[topic]) found.set(line, [...(found.get(line) ?? []), topic]);
   }
   return found;

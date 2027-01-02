@@ -48,7 +48,6 @@ test("a recording without measured times stays whole, in writing too", () => {
   expect(asToFamily(unmeasured)).toBe(unmeasured);
 });
 
-/** Everybody who speaks in the visit of this phone now speaks to their own family. */
 function speaksToFamily(phone: TalkPhone): void {
   const stored = phone.local.get(talkRecordKey) ?? "";
   const changed = stored.replaceAll('"is":"voice"', '"is":"voice","isToFamily":true');
@@ -82,7 +81,6 @@ function spokenOn({ container }: OpenTalk): string {
     .join(" ");
 }
 
-/** The sentences with a short form that came on a screen of this height, and the words that stood there. */
 async function toldInTwoForms(height: number) {
   await page.viewport(360, height);
   const talk = new OpenTalk({ evening: 20 });

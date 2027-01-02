@@ -21,7 +21,6 @@ const turnOf = ({ talk }: OpenTalk): SpeakMoment => {
   return moment;
 };
 
-/** The row of the line that fits, or of the other one. */
 const rowOf = (talk: OpenTalk, which: "fits" | "other") => {
   const { line, toChoose = [] } = turnOf(talk);
   return rows(talk)[toChoose.findIndex(({ clip }) => (clip.line === line) === (which === "fits"))];
@@ -53,6 +52,11 @@ async function cannotTalkHere(): Promise<OpenTalk> {
 test("who never speaks chooses between two lines by their sounds, and nothing asks them to speak", async () => {
   const talk = await neverSpeaks();
   expect(rows(talk)).toHaveLength(2);
+  for (const row of rows(talk)) {
+    const [line, play] = row.querySelectorAll("button");
+    const thai = line?.querySelector('[lang="th"]')?.textContent ?? "";
+    await expect.element(play ?? null).toHaveAccessibleDescription(thai);
+  }
   expect(talk.button("Done")).toBeUndefined();
   expect(talk.button(/^Speak/)).toBeUndefined();
   expect(talk.button("Help")).toBeDefined();
@@ -111,16 +115,18 @@ test("help gives the English first, and then the whole line in the place of the 
   expect(talk.results).toContain(`${line} failed`);
 });
 
-test("on a laptop 1 and 2 choose, and Space does nothing", async () => {
+test.each([1, 2])("on a laptop %s chooses its line, and Space does nothing", async (key) => {
   await page.viewport(1440, 900);
   const talk = await neverSpeaks();
-  const { at } = turnOf(talk);
+  const { at, line, toChoose = [] } = turnOf(talk);
   await userEvent.keyboard(" ");
   await talk.settle();
   expect(turnOf(talk).at).toBe(at);
-  await userEvent.keyboard("2");
+  await userEvent.keyboard(`${key}`);
   await talk.settle();
-  expect(momentNow(talk.talk.store.read())?.at).toBeGreaterThan(at);
+  await walkToTheEnd(talk);
+  const isRight = toChoose[key - 1]?.clip.line === line;
+  expect(talk.results).toContain(`${line} ${isRight ? "passed" : "failed"}`);
 });
 
 test("on a low phone both lines stand there at once, also under somebody who has spoken", async () => {

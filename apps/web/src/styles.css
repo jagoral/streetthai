@@ -608,9 +608,9 @@ html:active-view-transition-type(tune) {
     animation-timing-function: var(--screen-ease), linear;
   }
 
-  &:active-view-transition-type(pop):not(:active-view-transition-type(home))::view-transition-new(
-      root
-    ) {
+  &:active-view-transition-type(pop):not(
+      :active-view-transition-type(home)
+    )::view-transition-new(root) {
     animation-name: screen-come-back-clear;
   }
 }

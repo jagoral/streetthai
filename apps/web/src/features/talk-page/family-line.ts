@@ -14,7 +14,7 @@ export function asToFamily(line: WordLine): WordLine {
   const { starts, ends, length } = clip.timing;
   return {
     ...rest,
-    thai: rest.thai.replace(particleScript[particle], "").trim(),
+    thai: withoutLast(rest.thai, particleScript[particle]),
     syllables: rest.syllables.slice(0, polite.from),
     clip: {
       ...clip,
@@ -22,4 +22,9 @@ export function asToFamily(line: WordLine): WordLine {
       timing: { starts: starts.slice(0, polite.from), ends: ends.slice(0, polite.from), length },
     },
   };
+}
+
+function withoutLast(text: string, word: string): string {
+  const at = text.lastIndexOf(word);
+  return at < 0 ? text : `${text.slice(0, at)}${text.slice(at + word.length)}`.trim();
 }

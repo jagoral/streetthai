@@ -1,6 +1,6 @@
 import { lineWords } from "@streetthai/content";
 import type { SpeakMoment } from "@streetthai/talk";
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { SpelledLine } from "../../components/spelled-line.tsx";
 import { cn } from "../../lib/utils.ts";
 import { useStageKeys } from "../../stage/stage-keys.ts";
@@ -33,10 +33,7 @@ export function LinesToChoose({ lines, isOver, onChoose, other, children }: Line
       <div data-slot="lines-to-choose" className={cn("grid gap-2 pt-1", isOver && "invisible")}>
         <ul className="grid gap-2">
           {lines.map((line) => (
-            <li key={line.clip.line} className="flex items-center gap-2">
-              <ChooseLine line={line} onChoose={() => onChoose(line)} />
-              <HearAnswer clip={line.clip} />
-            </li>
+            <ChooseLine key={line.clip.line} line={line} onChoose={() => onChoose(line)} />
           ))}
         </ul>
         <div className="px-3 empty:hidden">{other}</div>
@@ -54,28 +51,32 @@ interface ChooseLineProps {
 function ChooseLine({ line, onChoose }: ChooseLineProps) {
   const { talk } = useTalkNow();
   const { line: spoken } = lineOf(talk, line.clip);
+  const words = useId();
   return (
-    <button
-      type="button"
-      onClick={onChoose}
-      className={cn(
-        answerEdge,
-        "min-h-14 compact:min-h-12 min-w-0 flex-1 rounded-[22px] bg-card px-4 py-2.5 compact:py-2 text-left text-card-foreground touch-control transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100 forced-colors:border",
-      )}
-    >
-      <span lang="th" className="sr-only">
-        {spoken.thai}
-      </span>
-      <span
-        aria-hidden="true"
-        className="flex flex-wrap gap-x-2 font-sound text-[calc(11px+0.6875rem)]/[1.35] font-semibold"
+    <li className="flex items-center gap-2">
+      <button
+        type="button"
+        onClick={onChoose}
+        className={cn(
+          answerEdge,
+          "min-h-14 compact:min-h-12 min-w-0 flex-1 rounded-[22px] bg-card px-4 py-2.5 compact:py-2 text-left text-card-foreground touch-control transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100 forced-colors:border",
+        )}
       >
-        {lineWords(spoken).map((word) => (
-          <span key={word.from} className="whitespace-nowrap">
-            <SpelledLine syllables={word.syllables} />
-          </span>
-        ))}
-      </span>
-    </button>
+        <span id={words} lang="th" className="sr-only">
+          {spoken.thai}
+        </span>
+        <span
+          aria-hidden="true"
+          className="flex flex-wrap gap-x-2 font-sound text-[calc(11px+0.6875rem)]/[1.35] font-semibold"
+        >
+          {lineWords(spoken).map((word) => (
+            <span key={word.from} className="whitespace-nowrap">
+              <SpelledLine syllables={word.syllables} />
+            </span>
+          ))}
+        </span>
+      </button>
+      <HearAnswer clip={line.clip} describedBy={words} />
+    </li>
   );
 }

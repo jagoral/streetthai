@@ -197,7 +197,6 @@ export function walkCourse(course: Course, seed: number): readonly DayOfCourse[]
   }
   return walked;
 
-  /** Whoever has the line finds it beside another one, and whoever doesn't is right half of the time. */
   function choiceOf({ toChoose = [], line, cannotTalk }: MomentOf<"speak">, day: number): Move {
     const isFound = hidden.now(line, day).has || chance() < 0.5;
     return toChoose.find(({ clip }) => (clip.line === line) === isFound)?.press ?? cannotTalk;

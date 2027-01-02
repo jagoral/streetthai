@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 import { linesIn, type LineId, type SpeakMoment } from "../index.ts";
 import { fitNearlyAnywhere, linesAbout } from "../line-topics.ts";
 import { street } from "../street.ts";
-import { answer, at, mistaken, says, you, type WholeStory } from "../write.ts";
+import { answer, at, chooseLine, lineOf, mistaken, says, you, type WholeStory } from "../write.ts";
 import {
   goodLearner,
   memoryOf,
@@ -87,6 +87,26 @@ describe("two lines to choose from", () => {
       picks("own"),
     );
     expect(linesOf(of(played, "speak")[0])).toBeUndefined();
+  });
+
+  test("are not there for an answer that the Learner picked a moment ago", () => {
+    const aboutToday = chooseLine("about-today", "What do you say?", {
+      food: "delicious",
+      heat: "so-hot-today",
+    });
+    const played = tell(
+      [
+        at("stall"),
+        aboutToday,
+        says.cook("sorry-what"),
+        answer(lineOf(aboutToday, "so-hot-today")),
+      ],
+      { memory: memoryOf({ delicious: 2, "so-hot-today": 2, "stop-here": 2 }, []) },
+      picks("own"),
+    );
+    const turns = of(played, "speak");
+    expect(turns.map(({ line }) => line)).toEqual(["delicious", "delicious"]);
+    expect(linesOf(turns[1])).toBeUndefined();
   });
 
   test("have a line that means something else where the English says which one to take", () => {
