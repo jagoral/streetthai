@@ -31,4 +31,6 @@ The phone stores all of them at the first install, as it does with every other p
 
 A picture is shown from its file. One whose parts must move comes into the page, because nothing can reach the parts of a file.
 
-What a story puts on the wall of the gecko is a small file of its own that lies over the wall. Inside the picture it would be stored once for each of his moods, and every page would load what it doesn't show.
+What a story puts on the wall of the gecko or into a street is a small file of its own that lies over the picture. Inside the picture it would be stored once for each of his moods, and every page would load what it doesn't show.
+
+When it is late in a story, the picture shows its evening on a light page, too. It sets the two variables for itself, so no scene needs a third drawing.

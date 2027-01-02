@@ -16,7 +16,7 @@ const at = (x, y, html, more = "") => `<g transform="translate(${x} ${y})${more}
 const part = (name, x, y, html) =>
   `<g transform="translate(${x} ${y})"><g data-part="${name}"><g transform="translate(${-x} ${-y})">${html}</g></g></g>`;
 
-const BIKE = {
+export const BIKE = {
   light: {
     a: "#f07a5f",
     b: "#e2694f",
@@ -82,7 +82,7 @@ const wheel = (C, front) =>
   `${ring(C.k2, 24.6, 7.8, ' transform="translate(-2.6 -1)"')}${ring(C.k, 24.6, 7.8)}${ring(C.k1, 27.4, 1)}${ring(C.s1, 20, 2)}${SPOKES.map((a) => `<path transform="rotate(${a})" fill="${C.s1}" d="M-2.6 -4L-1.500 -19.500H1.500L2.600 -4Z"/>`).join("")}${front ? ring(C.s2, 9.5, 2.2) : ""}${O(C.s2, 0, 0, 5)}${O(C.s, 0, 0, 2.2)}`;
 
 // his helmet stands on y = 16 and looks to the left. rim: the colour of a lamp in front of it
-const helmet = (C, strap = 1, rim = "") =>
+export const helmet = (C, strap = 1, rim = "") =>
   P(C.k2, "M-15 0C-17 6 -15 11 -12 14L1 14.500C-3 9 -3 4 -2 0C-7 -5 -12 -4 -15 0Z") +
   P(C.y2, "M-15.500 -1C-18 6 -17 12 -13 15L-10.500 13.500C-13 9 -13.500 4 -12.500 -1Z") +
   P(C.k1, "M-4.500 1C-5.500 6 -4.500 11 -1 14.500L2 14C-1.500 9 -2 5 -1.500 1Z") +
@@ -134,6 +134,16 @@ const yours = (C) =>
 // iced tea in a bag, as one buys it at every corner. It hangs at 0 0
 const bag = (C) =>
   `${L(C.s, 1.1, "M-2 3L0 -2L3 3")}${P(C.bag, "M-3 2L4 2C4 6 8 8 8.500 13C9 20 8 26 6 28L-5 28C-7 26 -8 20 -7.500 13C-7 8 -3 6 -3 2Z")}${P(C.tea, "M-7.500 12C-3 11 3 13 8.500 12C9 20 8 26 6 28L-5 28C-7 26 -8 20 -7.500 12Z")}${P(C.ice, "M-5.500 13L-1 12.200L0 16.500L-4.500 17.500ZM1.500 14L6 13L7 17.500L2.500 18.500ZM-3.500 19.500L1 19L1.500 23.500L-3 24Z")}${L(C.straw, 1.8, "M1.500 15L4.500 -3.500L8.500 -5.500")}${L(C.red, 1.6, "M-3.500 3.500H4.500")}`;
+
+// the front of the basket, in the centimetres of the motorbike
+export const wires = (C) =>
+  L(
+    C.k,
+    1,
+    "M-23 -95L-16 -70M-17 -94L-11 -69M-11 -93L-6 -68.500M-4 -92L-2 -68M8 -92L6 -68.500M13 -93L10 -70M-27 -89L3 -84L17 -88M-25 -82L2 -77L16 -81M-23 -76L2 -71.500L15 -75",
+  ) +
+  P(C.k, "M-30 -98L3 -93L19 -97V-94L3 -89.800L-29.500 -94.800Z") +
+  L(C.k, 1.5, "M3 -91L1 -67M-29 -96L-21 -71L1 -67L14 -71L18 -95");
 
 // The motorbike. 1 unit = 1 cm, it looks to the left, the ground is y = 0, the front axle is at 0 -28.5 and the back one at 123 -28.5.
 //   show   what one sees: "front" (fork, wheel, mudguard, basket), "low" (engine, stand), "rear" (all behind the seat's front), "tail" (only what is behind the step)
@@ -248,14 +258,7 @@ const bike = ({
     onSeat = hats.filter(([, x]) => x > 40);
   // the basket stands on a bracket that is bolted to the leg shield and to the fork
   const basket = has("front")
-    ? `${L(C.k, 2.6, "M1 -70L9 -58")}${O(C.s1, 9, -59, 2)}${P(C.k2, "M-29 -96L-11 -100L18 -95L3 -91Z")}${inBasket ? hat(inBasket, 0) : ""}${P(C.k2 + "66", "M-29 -96L3 -91L18 -95L14 -71L1 -67L-21 -71Z")}` +
-      L(
-        C.k,
-        1,
-        "M-23 -95L-16 -70M-17 -94L-11 -69M-11 -93L-6 -68.500M-4 -92L-2 -68M8 -92L6 -68.500M13 -93L10 -70M-27 -89L3 -84L17 -88M-25 -82L2 -77L16 -81M-23 -76L2 -71.500L15 -75",
-      ) +
-      P(C.k, "M-30 -98L3 -93L19 -97V-94L3 -89.800L-29.500 -94.800Z") +
-      L(C.k, 1.5, "M3 -91L1 -67M-29 -96L-21 -71L1 -67L14 -71L18 -95")
+    ? `${L(C.k, 2.6, "M1 -70L9 -58")}${O(C.s1, 9, -59, 2)}${P(C.k2, "M-29 -96L-11 -100L18 -95L3 -91Z")}${inBasket ? hat(inBasket, 0) : ""}${P(C.k2 + "66", "M-29 -96L3 -91L18 -95L14 -71L1 -67L-21 -71Z")}${wires(C)}`
     : "";
   // the glass looks at the rider: from here one sees the dark backs
   const mirror = (x, y, turn) =>

@@ -3,6 +3,8 @@
 // Small things are drawn in centimetres around the point they stand on, and go() puts them into the picture.
 // The quiet story: the umbrella is mended with a square of the striped towel, and the towel lacks that square in all four.
 
+import { salt } from "./salt.js";
+
 const f1 = (v) => +v.toFixed(1),
   s2 = (q) => `${f1(q[0])} ${f1(q[1])}`;
 const norm = (v) => {
@@ -2026,9 +2028,9 @@ const rain = ({ C: B, dark, wide, W, H }) => {
   );
 };
 
-const SCENES = { stall, dinner, closed, rain };
+const SCENES = { stall, dinner, closed, rain, salt };
 export default {
-  names: ["stall", "dinner", "closed", "rain"],
+  names: Object.keys(SCENES),
   draw: ({ name, format, theme }) => {
     const wide = format === "wide",
       W = wide ? 342 : 164,
