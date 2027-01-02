@@ -39,8 +39,7 @@ export interface TalkPageSetup {
   random?: () => number;
   /** The lines that are published, where a test needs others. */
   content?: TalkPageProps["content"];
-  /** With less motion, as in every test that looks at no movement. */
-  isReduced?: boolean;
+  hasMotion?: boolean;
 }
 
 /** Everything that the first evenings teach. */
@@ -132,10 +131,10 @@ export class OpenTalk {
     knows = linesOfFirstWeeks,
     random = () => 0.5,
     content = catalog,
-    isReduced = true,
+    hasMotion = false,
   }: TalkPageSetup = {}) {
+    this.clock = new FakeRideMotion(!hasMotion);
     this.phone = phone;
-    this.clock = new FakeRideMotion(isReduced);
     if (phone.open().talksDone.nextEvening() < evening) {
       phone.finished(evening - 1);
       phone.knows(knows);

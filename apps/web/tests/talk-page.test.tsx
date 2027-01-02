@@ -1,3 +1,4 @@
+import { flushSync } from "react-dom";
 import { momentNow, startEvening, type Minutes } from "@streetthai/talk";
 import { street } from "@streetthai/talk/street";
 import { you } from "@streetthai/talk/write";
@@ -452,26 +453,27 @@ test("after a whole talk somebody can hear it all once more, and a word that the
   await walkToTheEnd(talk);
 });
 
-test("a tap in the first moment of a screen was meant for the one before, and skips nothing", async () => {
+test("the second of two fast taps, and any tap in the first moment of a screen, skips nothing", async () => {
   const talk = await opened(8);
+  await talk.settle();
   const at = () => momentNow(talk.talk.store.read())?.at;
-  const tap = async (afterTheScreenCame: number) => {
+  const tap = () => {
     const button = talk.container.querySelector('[data-slot="talk-foot"] button');
     for (const type of ["pointerdown", "click"]) {
-      const event = new PointerEvent(type, { bubbles: true, cancelable: true, detail: 1 });
-      const timeStamp = performance.now() + afterTheScreenCame;
-      Object.defineProperty(event, "timeStamp", { value: timeStamp });
-      button?.dispatchEvent(event);
+      const finger = { bubbles: true, cancelable: true, detail: 1 };
+      flushSync(() => button?.dispatchEvent(new PointerEvent(type, finger)));
     }
-    await talk.settle();
   };
   const first = at();
-  await tap(400);
+  tap();
   const second = at();
   expect(second).not.toBe(first);
-  await tap(-1000);
+  tap();
+  talk.pass(250);
+  tap();
   expect(at()).toBe(second);
-  await tap(400);
+  talk.pass(50);
+  tap();
   expect(at()).not.toBe(second);
 });
 

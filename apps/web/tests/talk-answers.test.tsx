@@ -204,7 +204,7 @@ test("beside two lines to choose from the cat waits until the line that somebody
   await holdAnimations();
   const phone = new TalkPhone();
   phone.open().switches.neverSpeak.set(true);
-  const talk = new OpenTalk({ phone, evening: 4, content: withHerQuestion, isReduced: false });
+  const talk = new OpenTalk({ phone, evening: 4, content: withHerQuestion, hasMotion: true });
   await talk.start(3);
   talk.audio.clips = "by hand";
   await expect

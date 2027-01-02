@@ -3,7 +3,7 @@ import type { PicturedWord } from "@streetthai/content/word-pictures";
 import { useState } from "react";
 import { LinePictureView } from "../acts/line-picture.tsx";
 import { useActsAlong, type Acting } from "../acts/use-acting.ts";
-import { useLinePicture } from "../acts/use-line-picture.ts";
+import { useLinePicture, type MovedPictures } from "../acts/use-line-picture.ts";
 import type { WordRow } from "./fit-words.ts";
 import { LinePlay } from "./line-play.tsx";
 import { NoSound } from "./no-sound.tsx";
@@ -33,6 +33,8 @@ export interface SaidPageProps {
   acting?: Acting | undefined;
   /** The word of this line that has a Moving Picture, where no word acts. */
   pictured?: PicturedWord | undefined;
+  /** What has moved by itself in this visit already. */
+  moved?: MovedPictures;
   onEvent: (event: SaidPageEvent) => void;
 }
 
@@ -45,7 +47,7 @@ export function SaidPage(props: SaidPageProps) {
   return <OpenPage key={props.line.clip?.url ?? props.line.thai} {...props} />;
 }
 
-function OpenPage({ line, meaning, voice, rows, acting, pictured, onEvent }: SaidPageProps) {
+function OpenPage({ line, meaning, voice, rows, acting, pictured, moved, onEvent }: SaidPageProps) {
   const [first] = useState(() => [{ line, speed: "usual" } as const]);
   const said = useLineVoice({
     line,
@@ -59,8 +61,10 @@ function OpenPage({ line, meaning, voice, rows, acting, pictured, onEvent }: Sai
     },
   });
   const along = useActsAlong({ line, acting, motion: voice.clock, syllable: said.syllable });
+  const [ownMoved] = useState(() => new Set<string>());
   const picture = useLinePicture({
     word: pictured,
+    moved: moved ?? ownMoved,
     motion: voice.clock,
     syllable: said.syllable,
   });

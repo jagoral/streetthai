@@ -1,10 +1,17 @@
 import { momentNow, type MomentOf } from "@streetthai/talk";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { expectNoHorizontalOverflow, expectTargets, expectWordsWhole } from "./screen-checks.ts";
-import { useTalkPage } from "./talk-harness.tsx";
-import { OpenTalk } from "./talk-page-harness.tsx";
-import { TalkPhone } from "./talk-phone.ts";
+import { loadWordPicture } from "../src/features/words/moving/word-pictures.ts";
+import {
+  boxOf,
+  expectNoHorizontalOverflow,
+  expectTargets,
+  expectWordsWhole,
+} from "./screen-checks.ts";
+import { holdAnimations } from "./stepped-motion.ts";
+import { allowMotion, useTalkPage } from "./talk-harness.tsx";
+import { linesOfFirstWeeks, OpenTalk } from "./talk-page-harness.tsx";
+import { catalog, TalkPhone } from "./talk-phone.ts";
 import { walkTo, walkToTheEnd, wordsOfScreen } from "./talk-walker.ts";
 
 useTalkPage();
@@ -115,28 +122,66 @@ test("help gives the English first, and then the whole line in the place of the 
   expect(talk.results).toContain(`${line} failed`);
 });
 
-test("the picture of a line never stands beside the two lines, and it comes once the line is solved", async () => {
-  const phone = new TalkPhone();
-  phone.open().switches.neverSpeak.set(true);
-  const talk = new OpenTalk({ phone, evening: 13 });
-  const picture = () => talk.container.querySelector('[data-slot="line-picture"]');
-  await talk.start(3);
-  let solved = 0;
-  for (;;) {
-    await walkTo(
-      talk,
-      () => rows(talk).length > 0 || momentNow(talk.talk.store.read())?.kind === "done",
-    );
-    if (rows(talk).length === 0) break;
-    expect(picture()).toBeNull();
-    const { line } = turnOf(talk);
+test("no picture stands there while somebody chooses, and after the other line its page has the one that fits", async () => {
+  const talk = await neverSpeaks(13);
+  while (turnOf(talk).line !== "delicious") {
+    expect(pictureOn(talk)).toBeUndefined();
     await choose(talk, "other");
-    if (line !== "delicious") continue;
-    await expect.poll(picture).not.toBeNull();
-    solved += 1;
+    await walkTo(talk, () => rows(talk).length > 0);
   }
-  expect(solved).toBe(1);
+  expect(pictureOn(talk)).toBeUndefined();
+  await choose(talk, "other");
+  await expect.poll(() => pictureOn(talk)).toBe("word-tasty");
 });
+
+test.each([
+  { width: 390, height: 844 },
+  { width: 360, height: 640 },
+])(
+  "on $width x $height the picture comes in the place of the buttons once the right line is chosen, and moves inside the voice",
+  async ({ width, height }) => {
+    await page.viewport(width, height);
+    await loadWordPicture("word-do-go");
+    await allowMotion();
+    await holdAnimations();
+    const phone = new TalkPhone();
+    phone.open().switches.neverSpeak.set(true);
+    const talk = new OpenTalk({
+      phone,
+      evening: 8,
+      hasMotion: true,
+      knows: [...linesOfFirstWeeks, "so-full"],
+    });
+    await talk.start(3);
+    await walkTo(talk, () => rows(talk).length > 0 && turnOf(talk).line === "lets-go-eat#1");
+    expect(pictureOn(talk)).toBeUndefined();
+    const foot = talk.container.querySelector('[data-slot="talk-foot"]') ?? document.body;
+    const before = boxOf(foot);
+    talk.audio.clips = "by hand";
+    rowOf(talk, "fits")?.querySelector("button")?.click();
+    await expect.poll(() => stepOf(talk), { interval: 4 }).toBe("0");
+    expect(pictureOn(talk)).toBe("word-do-go");
+    expect(boxOf(foot)).toEqual(before);
+    const drawn = boxOf(foot.querySelector('[data-slot="line-picture"]') ?? document.body);
+    expect(drawn.top).toBeGreaterThanOrEqual(before.top);
+    expect(drawn.bottom).toBeLessThanOrEqual(height);
+
+    const { starts = [], length = 0 } = clipOf("lets-go-eat#1") ?? {};
+    talk.audio.setClipTime({ position: (starts[0] ?? 0) + 0.05, length });
+    talk.pass(50);
+    await expect.poll(() => stepOf(talk), { interval: 4 }).toBe("1");
+    expect(talk.audio.clipTime()).toBeDefined();
+  },
+);
+
+const spoken = await catalog.loadTalkLines(["lets-go-eat#1"]);
+const clipOf = (line: string) => spoken.find(line, "female")?.spoken.clip?.timing;
+
+const pictureOn = ({ container }: OpenTalk) =>
+  container.querySelector<HTMLElement>('[data-slot="line-picture"]')?.dataset["picture"];
+
+const stepOf = ({ container }: OpenTalk) =>
+  container.querySelector<HTMLElement>('[data-slot="moving-picture"]')?.dataset["step"];
 
 test.each([1, 2])("on a laptop %s chooses its line, and Space does nothing", async (key) => {
   await page.viewport(1440, 900);

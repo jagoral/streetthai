@@ -175,6 +175,7 @@
   "apps/web/tests/talk-page.test.tsx": 24,
   "apps/web/tests/talk-rules.test.tsx": 18.7,
   "apps/web/tests/talk-turn.test.tsx": 2.3,
+  "apps/web/tests/turn-picture.test.tsx": 1.5,
   "apps/web/tests/talk-walks.test.tsx": 28,
   "apps/web/tests/theme-choice.test.tsx": 0.5,
   "apps/web/tests/title-focus.test.tsx": 1.1,

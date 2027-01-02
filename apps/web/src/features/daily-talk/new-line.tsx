@@ -3,7 +3,7 @@ import type { PicturedWord } from "@streetthai/content/word-pictures";
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
 import { cn } from "../../lib/utils.ts";
 import { LinePictureView } from "../acts/line-picture.tsx";
-import { useLinePicture } from "../acts/use-line-picture.ts";
+import { useLinePicture, type MovedPictures } from "../acts/use-line-picture.ts";
 import type { WordRow } from "./fit-words.ts";
 import { NoSound } from "./no-sound.tsx";
 import { QuietButton } from "./quiet-button.tsx";
@@ -36,6 +36,8 @@ export interface NewLineProps {
    * line grows around it. Speaking, "Slower" or the sound that goes off brings the line at once.
    */
   first?: PicturedWord | undefined;
+  /** What has moved by itself in this visit already. */
+  moved?: MovedPictures;
   /** True while the Learner speaks. The voice then stops at once, and the line stays. */
   isHushed: boolean;
   /** Another number says the whole line once more, slowly, as "Slower" in the foot asks for. */
@@ -62,6 +64,7 @@ function OpenLine({
   voice,
   comes,
   first: pictured,
+  moved,
   isHushed,
   slowerTaps = 0,
   rows,
@@ -87,7 +90,13 @@ function OpenLine({
   });
   const parts = useSpokenParts(voice);
   const { stop } = parts;
-  const picture = useLinePicture({ word: pictured, motion: voice.clock, syllable: undefined });
+  const [ownMoved] = useState(() => new Set<string>());
+  const picture = useLinePicture({
+    word: pictured,
+    motion: voice.clock,
+    syllable: undefined,
+    moved: moved ?? ownMoved,
+  });
   const lastTaps = useRef(slowerTaps);
 
   useAfter(voice.clock, stage === "opens" ? timeToLook : undefined, () => {
