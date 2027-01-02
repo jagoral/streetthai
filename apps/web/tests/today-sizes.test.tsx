@@ -92,6 +92,41 @@ test("the moth on the gecko's tail fits on a phone of 360 by 640, too", async ()
   expectTargets(document.body);
 });
 
+/** What is drawn of him, his bag and the tortoise. A turned group says a larger box than the shapes in it fill. */
+const shapes = () =>
+  ["gecko", "hung-bag", "on-floor"].map((part) =>
+    [...document.querySelectorAll(`[data-part="${part}"] :is(path, circle, ellipse)`)].map(
+      (shape) => shape.getBoundingClientRect(),
+    ),
+  );
+
+test.each([
+  [390, 844],
+  [360, 640],
+])(
+  "on %i by %i the gecko is whole over the tortoise, and no card lies on them",
+  async (...size) => {
+    await page.viewport(...size);
+    await show("done");
+    await expect.poll(() => shapes().every((its) => its.length > 0)).toBe(true);
+    const card = document.querySelector('[data-slot="today"] > p')?.getBoundingClientRect();
+    expect(
+      Math.min(
+        ...shapes()
+          .flat()
+          .map(({ top }) => top),
+      ),
+    ).toBeGreaterThan(0);
+    expect(
+      Math.max(
+        ...shapes()
+          .flat()
+          .map(({ bottom }) => bottom),
+      ),
+    ).toBeLessThan((card?.top ?? 0) + 2);
+  },
+);
+
 test.each(names)("%s can be read in the dark", async (name) => {
   document.documentElement.classList.add("dark");
   await show(name);

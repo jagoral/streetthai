@@ -50,7 +50,9 @@ export function lookOf(talk: Talk, now: Pick<TodayNow, "length" | "entries" | "f
       picture.gecko === undefined
         ? { ...scene.wide, height: wallView.height }
         : floor !== undefined
-          ? viewOfFloor
+          ? trouble === undefined
+            ? viewOfFloor
+            : viewOfAll
           : trouble === undefined
             ? wallView
             : viewOfTail,
@@ -63,6 +65,9 @@ const viewOfTail = { ...wallView, y: 0.645 };
 
 /** At the foot of the picture, where the floor is. */
 const viewOfFloor = { ...wallView, y: 1 };
+
+/** The gecko, his bag and the floor of the tortoise. In a low frame the camera steps back for them. */
+const viewOfAll = { ...viewOfFloor, wholeFrom: 70 / 262 };
 
 /** The cat is at home on the router, and nothing of the street stands in its way. */
 const bareWall: PlacePicture = { gecko: "asleep" };
