@@ -21,6 +21,8 @@ export const where = {
   practise: "/new/phrases/practise",
   lines: "/new/phrases/lines",
   phrase: "/new/phrases/$id",
+  /** The page of a phrase with its first reply large. */
+  replies: "/new/phrases/$id/replies",
   dishes: "/new/food",
   dish: "/new/food/$slug",
   topic: "/new/topics/$id",
@@ -33,7 +35,9 @@ export function isInPlaces(path: string): boolean {
 
 /** Whether a page is one phrase, dish or Topic. Its own keys stand on a phone where the bar stands elsewhere. */
 export function hasOwnKeys(path: string): boolean {
-  return /^\/new\/(food|topics|phrases(?!\/(lines|places|practise)(\/|$)))\/[^/]+\/?$/.test(path);
+  return /^\/new\/(food|topics|phrases(?!\/(lines|places|practise)(\/|$)))\/[^/]+(\/replies)?\/?$/.test(
+    path,
+  );
 }
 
 /** Whether a page opens from Phrases, although its address does not begin with that one. */

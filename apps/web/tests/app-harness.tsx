@@ -73,6 +73,7 @@ import { Route as placesRoute } from "../src/routes/new.tsx";
 import { Route as todayRoute } from "../src/routes/new.index.tsx";
 import { Route as placesFoodRoute } from "../src/routes/new.food.index.tsx";
 import { Route as placesDishRoute } from "../src/routes/new.food.$slug.tsx";
+import { Route as placesRepliesRoute } from "../src/routes/new.phrases.$id.replies.tsx";
 import { Route as placesPhraseRoute } from "../src/routes/new.phrases.$id.tsx";
 import { Route as placesTopicRoute } from "../src/routes/new.topics.$id.tsx";
 import { Route as daysRoute } from "../src/routes/new.days.index.tsx";
@@ -393,6 +394,7 @@ function joinRoutes() {
     const inPlaces = path.slice(where.today.length);
     place(route, placesRoute, { id: inPlaces, path: inPlaces });
   }
+  place(placesRepliesRoute, placesPhraseRoute, { id: "/replies", path: "/replies" });
   return rootRoute.addChildren([
     tabsRoute.addChildren([homeRoute, phrasesRoute, foodRoute, settingsRoute]),
     placesRoute.addChildren([
@@ -406,7 +408,7 @@ function joinRoutes() {
       linesRoute,
       placeRoute,
       practiseRoute,
-      placesPhraseRoute,
+      placesPhraseRoute.addChildren([placesRepliesRoute]),
       placesFoodRoute,
       placesDishRoute,
       placesTopicRoute,

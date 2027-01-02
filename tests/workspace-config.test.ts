@@ -105,7 +105,7 @@ test("apps/web is a workspace that builds through turbo and CI", () => {
   );
   assert.match(
     readFileSync(join(repoRoot, ".github/workflows/ci.yml"), "utf8"),
-    /run: bun run check:no-browser\n\s+- run: bun run test:e2e\n/,
+    /run: bun run check:no-browser\n\s+- run: bun run test:e2e --shard=1\/2\n/,
   );
 });
 

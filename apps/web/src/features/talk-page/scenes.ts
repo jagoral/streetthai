@@ -144,10 +144,24 @@ export const wall: Scene = {
   wide: view(1, 0.5, 0.5),
 };
 
+/** What stands on the floor beside the door, so that no card hides it. */
+const onFloor: Pick<Scene, "close" | "wide"> = {
+  close: { ...view(1.06, 0.53, 0.8), clearTo: 0.98 },
+  wide: { ...view(1, 0.53, 0.7), clearTo: 0.98 },
+};
+
 const viewsOfThings: Readonly<Partial<Record<PlaceThing, Pick<Scene, "close" | "wide">>>> = {
   bag: { close: view(2.6, 0.8, 0.74), wide: view(1.9, 0.8, 0.79) },
   envelope: { close: view(1.33, 0.5, 0.62), wide: view(1.12, 0.6, 0.5) },
-  suitcase: { close: view(1.5, 0.8, 0.75, 396), wide: view(1.2, 0.7, 0.62, 396) },
+  suitcase: { close: view(1.5, 0.7, 0.75, 396), wide: view(1.2, 0.62, 0.62, 396) },
+  fan: onFloor,
+  book: onFloor,
+  pot: onFloor,
+  "ice-bucket": onFloor,
+  "two-plates": onFloor,
+  "four-fans": onFloor,
+  "four-books": onFloor,
+  "four-pots": onFloor,
 };
 
 const shutDoor: Scene = {

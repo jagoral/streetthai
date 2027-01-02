@@ -19,7 +19,7 @@ test("there is a drawing of every picture in each of its formats", () => {
     trips: 4,
     profiles: 10 * 2,
     food: 9 * 2,
-    days: 50 * 2,
+    days: 44 * 2,
     gecko: 4 * 5,
   });
 });

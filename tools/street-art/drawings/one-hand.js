@@ -429,6 +429,8 @@ const unlikeTones = {
     "#f3c063": "#f3c46b",
     "#e59a4a": "#e59a4e",
     "#eda64f": "#eda257",
+    "#ffb938": "#ffdd73",
+    "#ee8f2a": "#eda257",
   },
 };
 

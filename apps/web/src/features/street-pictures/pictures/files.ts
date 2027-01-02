@@ -47,18 +47,6 @@ import daysMuayThaiSmall44 from "./days-muay-thai-small-44.svg?url&no-inline";
 import daysMuayThaiSmall72 from "./days-muay-thai-small-72.svg?url&no-inline";
 import daysMusicSmall44 from "./days-music-small-44.svg?url&no-inline";
 import daysMusicSmall72 from "./days-music-small-72.svg?url&no-inline";
-import daysNextAtTheTableSmall44 from "./days-next-at-the-table-small-44.svg?url&no-inline";
-import daysNextAtTheTableSmall72 from "./days-next-at-the-table-small-72.svg?url&no-inline";
-import daysNextBeforeLunchSmall44 from "./days-next-before-lunch-small-44.svg?url&no-inline";
-import daysNextBeforeLunchSmall72 from "./days-next-before-lunch-small-72.svg?url&no-inline";
-import daysNextHomeSmall44 from "./days-next-home-small-44.svg?url&no-inline";
-import daysNextHomeSmall72 from "./days-next-home-small-72.svg?url&no-inline";
-import daysNextNobodySmall44 from "./days-next-nobody-small-44.svg?url&no-inline";
-import daysNextNobodySmall72 from "./days-next-nobody-small-72.svg?url&no-inline";
-import daysNextRideSmall44 from "./days-next-ride-small-44.svg?url&no-inline";
-import daysNextRideSmall72 from "./days-next-ride-small-72.svg?url&no-inline";
-import daysNextStallSmall44 from "./days-next-stall-small-44.svg?url&no-inline";
-import daysNextStallSmall72 from "./days-next-stall-small-72.svg?url&no-inline";
 import daysNothingSpecialSmall44 from "./days-nothing-special-small-44.svg?url&no-inline";
 import daysNothingSpecialSmall72 from "./days-nothing-special-small-72.svg?url&no-inline";
 import daysPaperworkSmall44 from "./days-paperwork-small-44.svg?url&no-inline";
@@ -539,30 +527,6 @@ export const streetPictureFiles = {
   "days/skytrain": {
     "small-72": daysSkytrainSmall72,
     "small-44": daysSkytrainSmall44,
-  },
-  "days/next-before-lunch": {
-    "small-72": daysNextBeforeLunchSmall72,
-    "small-44": daysNextBeforeLunchSmall44,
-  },
-  "days/next-at-the-table": {
-    "small-72": daysNextAtTheTableSmall72,
-    "small-44": daysNextAtTheTableSmall44,
-  },
-  "days/next-stall": {
-    "small-72": daysNextStallSmall72,
-    "small-44": daysNextStallSmall44,
-  },
-  "days/next-ride": {
-    "small-72": daysNextRideSmall72,
-    "small-44": daysNextRideSmall44,
-  },
-  "days/next-home": {
-    "small-72": daysNextHomeSmall72,
-    "small-44": daysNextHomeSmall44,
-  },
-  "days/next-nobody": {
-    "small-72": daysNextNobodySmall72,
-    "small-44": daysNextNobodySmall44,
   },
 } as const;
 

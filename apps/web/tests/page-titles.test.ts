@@ -59,6 +59,10 @@ const pages: Readonly<Record<string, readonly [address: string, name: string]>> 
   "/new/phrases/practise": ["/new/phrases/practise", "Listen and practise"],
   "/new/phrases/lines": ["/new/phrases/lines", "Your lines"],
   "/new/phrases/$id": [`/new/phrases/${phrase.id}`, phrase.meaning.replace(/\.$/, "")],
+  "/new/phrases/$id/replies": [
+    `/new/phrases/${phrase.id}/replies`,
+    phrase.meaning.replace(/\.$/, ""),
+  ],
   "/new/food/": ["/new/food", "Dishes"],
   "/new/food/$slug": [`/new/food/${dish.slug}`, dish.name],
   "/new/topics/$id": [`/new/topics/${topic.id}`, topic.title],
