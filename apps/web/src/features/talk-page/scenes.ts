@@ -162,9 +162,9 @@ const scenes: Readonly<Record<Place, Scene>> = {
     wide: view(1.35, 0.66, 0.36),
   }),
   "lunch-two": onStreet("ploy/lunch-two", {
-    ground: "stall",
+    ground: "desk",
     pointsTo: 0.7,
-    close: view(1.9, 0.7, 0.3),
+    close: view(1.9, 0.66, 0.5),
     wide: view(1.25, 0.5, 0.5),
   }),
   "lunch-four": onStreet("ploy/lunch-four", {
@@ -174,13 +174,13 @@ const scenes: Readonly<Record<Place, Scene>> = {
     wide: view(1.2, 0.5, 0.5),
   }),
   market: onStreet("trips/market", {
-    ground: "stall",
+    ground: "door",
     pointsTo: 0.5,
     close: view(1.5, 0.5, 0.5),
     wide: view(1.15, 0.5, 0.5),
   }),
   rain: onStreet("stall/rain", {
-    ground: "stall",
+    ground: "ride",
     pointsTo: 0.4,
     close: view(1.45, 0.42, 0.5),
     wide: view(1.15, 0.5, 0.5),
@@ -188,7 +188,7 @@ const scenes: Readonly<Record<Place, Scene>> = {
   stall: onStreet("stall/stall", {
     ground: "stall",
     pointsTo: 0.4,
-    close: view(1.7, 0.8, 0.5),
+    close: view(1.7, 0.8, 0.7),
     wide: view(1.2, 0.42, 0.5),
   }),
   closed: onStreet("stall/closed", {
@@ -206,14 +206,14 @@ const scenes: Readonly<Record<Place, Scene>> = {
   motorbike: onStreet("ride/motorbike", {
     ground: "ride",
     pointsTo: 0.75,
-    close: view(1.5, 0.58, 0.42),
-    wide: view(1.15, 0.7, 0.5),
+    close: view(1.5, 0.5, 0.48),
+    wide: view(1.15, 0.57, 0.5),
   }),
   "rain-ride": onStreet("ride/rain-ride", {
     ground: "ride",
     pointsTo: 0.75,
     close: view(1.5, 0.58, 0.42),
-    wide: view(1.15, 0.7, 0.5),
+    wide: view(1.15, 0.57, 0.5),
   }),
   traffic: onStreet("ride/traffic", {
     ground: "ride",
@@ -254,11 +254,11 @@ const scenes: Readonly<Record<Place, Scene>> = {
   "bus-station": onStreet("trips/bus-station", {
     ground: "ride",
     pointsTo: 0.36,
-    close: view(1.7, 0.36, 0.6),
+    close: view(1.7, 0.36, 0.66),
     wide: view(1.1, 0.5, 0.5),
   }),
   salt: onStreet("stall/salt", {
-    ground: "stall",
+    ground: "ride",
     pointsTo: 0.6,
     close: view(2.2, 0.6, 0.58),
     wide: view(1.3, 0.5, 0.5),

@@ -26,7 +26,7 @@ export interface Direction {
 export const directions: Readonly<Record<string, Direction>> = {
   "It is her again.": { speaker: "A woman with keys" },
   "She means your last meal.": { view: view(2, 0.86, 0.5, 300) },
-  "So she takes two bananas, and one is for you.": { view: view(1.9, 0.62, 0.9) },
+  "So she takes two bananas, and one is for you.": { view: view(1.9, 0.68, 0.72) },
   "In the evening you order the same again at the stall. She puts a plate in front of you.": {
     view: view(1.2, 0.42, 0.5),
   },
@@ -40,7 +40,7 @@ export const directions: Readonly<Record<string, Direction>> = {
     tells: "Three bags hang on the knob of your door.",
   },
   "It is a fourth bag, and she holds it out to you.": { view: view(1.2, 0.58, 0.44) },
-  "Her own lunch is still closed.": { view: view(1.7, 0.42, 0.4) },
+  "Her own lunch is still closed.": { view: view(1.7, 0.44, 0.52) },
   "Ploy is hungry. Say it as your landlady did.": { view: view(1, 0.5, 0.5, 300) },
   "She has eaten half of it already.": { view: view(2, 0.86, 0.5) },
   "Golf opens his door, but only a little.": { view: view(2.1, 0.95, 0.6) },
@@ -56,7 +56,7 @@ export const directions: Readonly<Record<string, Direction>> = {
   "He says it to Bpâa Noi, but he looks at you.": { view: view(1.9, 0.2, 0.5) },
 
   "Golf is with you, and your landlady is sitting behind you. One of them has passed your story on.":
-    { view: view(2, 0.9, 0.4) },
+    { view: view(1.7, 0.82, 0.74) },
   "He says it very fast, and goes to look for a table.": { view: pan() },
   "You sit at the last table, and the pan is loud. So the other tables pass your order on.": {
     view: view(1.5, 0.3, 0.62),
@@ -64,15 +64,15 @@ export const directions: Readonly<Record<string, Direction>> = {
   "Six chillies go into the pan. Your eyes are watering already.": { place: "stall", view: pan() },
   "She laughs. One small word got lost on the way.": {
     place: "stall",
-    view: view(1.4, 0.8, 0.5, 300),
+    view: view(1.4, 0.8, 0.66, 300),
   },
 
   "Ploy looks up from her screen.": { view: view(1.35, 0.6, 0.36) },
-  "Her lunch box is still closed.": { view: view(1.7, 0.42, 0.4, 334) },
+  "Her lunch box is still closed.": { view: view(1.7, 0.44, 0.52, 334) },
   "You have had nothing since breakfast, and your stomach is loud.": { view: view(2, 0.86, 0.5) },
   "She takes her bag and waits for you.": { view: view(1.5, 0.75, 0.5) },
-  "The food comes, and you try it.": { view: view(1.7, 0.42, 0.95) },
-  "That was a whole talk in Thai.": { view: view(1.9, 0.7, 0.3) },
+  "The food comes, and you try it.": { view: view(1.7, 0.4, 0.66) },
+  "That was a whole talk in Thai.": { view: view(1.9, 0.7, 0.5) },
   "But you have your food already.": {
     view: view(1.25, 0.7, 0.5),
     tells: "On the blue stool lies a yellow helmet.",
@@ -85,7 +85,7 @@ export const directions: Readonly<Record<string, Direction>> = {
   "He waits at the corner after work. You show him the map.": { view: map() },
   "Now he asks you. You show him the map.": { view: map() },
   "He hasn't looked at the map. You hold your phone closer.": { view: atTheCorner() },
-  "You didn't ask him that.": { view: view(2, 0.47, 0.72) },
+  "You didn't ask him that.": { view: view(2, 0.54, 0.76) },
   "You see your door.": { view: view(1.5, 0.3, 0.5) },
 
   "In the morning Golf is at the corner. He is on the phone, and he has no news for anybody.": {
@@ -95,10 +95,10 @@ export const directions: Readonly<Record<string, Direction>> = {
     view: atTheCorner(),
   },
   "While she is here, there is one more thing. It sits over your door.": {
-    view: view(1.6, 0.2, 0.4),
+    view: view(1.6, 0.3, 0.26),
   },
   "You have eaten, and you put your money on the table. She pushes it back.": {
-    view: view(2.3, 0.5, 0.42),
+    view: view(2.3, 0.54, 0.48),
   },
   "She looks into her pan for a very long time.": { view: pan() },
   "She never forgets an order. So she knows very well who it was.": { view: pan() },
@@ -112,7 +112,8 @@ export const directions: Readonly<Record<string, Direction>> = {
   "Say it so loud that all four tables hear it.": { view: view(1.35, 0.55, 0.4) },
   "Ploy sits at home, and she can't see the street.": { view: view(1.7, 0.8, 0.4) },
   "The rain stops. Golf walks off with his suitcase. Everybody here asks this question.": {
-    view: view(1.8, 0.6, 0.7),
+    place: "stall",
+    view: view(1.35, 0.5, 0.5),
   },
   "He walks once round the stall and sits down again.": { view: view(1.35, 0.3, 0.4) },
   "You didn't order this soup.": { view: soup(396) },
@@ -128,8 +129,8 @@ export const directions: Readonly<Record<string, Direction>> = {
   "She has been waiting for you, and a new bowl is steaming on the table.": { view: soup() },
   "Your ears remember the last one.": { view: view(1.9, 0.2, 0.5) },
   "You try it, and it is the best soup of your life.": { view: soup() },
-  "You eat all of it, and she is coming with the next bowl.": { view: view(1.9, 0.62, 0.42) },
-  "Three bowls are empty, and she is coming with the fourth.": { view: view(1.9, 0.62, 0.42) },
+  "You eat all of it, and she is coming with the next bowl.": { view: view(1.9, 0.56, 0.48) },
+  "Three bowls are empty, and she is coming with the fourth.": { view: view(1.9, 0.56, 0.48) },
 
   "He has looked at the cards, and he wasn't allowed to. He whispers.": {
     view: view(2.1, 0.95, 0.6),
@@ -141,7 +142,7 @@ export const directions: Readonly<Record<string, Direction>> = {
     { view: view(2.1, 0.95, 0.6) },
 
   "A curry comes that you don't know. It is very red.": { view: curry() },
-  "Beam says it very calmly, and the others laugh.": { view: view(2.1, 0.88, 0.8) },
+  "Beam says it very calmly, and the others laugh.": { view: view(2.1, 0.95, 0.74) },
   "Mint holds the big spoon, and everybody looks at you. You want the red one all the same.": {
     view: curry(),
   },
@@ -155,13 +156,13 @@ export const directions: Readonly<Record<string, Direction>> = {
 
   "He knows something.": { view: view(1.2, 0.5, 0.5) },
   "After work you want to see a new shop. You show him the map.": { view: map() },
-  "He has eaten already. Now he asks you.": { view: view(2, 0.24, 0.62, 300) },
+  "He has eaten already. Now he asks you.": { view: view(1.6, 0.5, 0.5, 300) },
   "He says nothing. The light turns green.": { view: view(1.6, 0.74, 0.5) },
   "Late in the evening you come past the stall. Four tables are full, and everybody is listening.":
     {
       view: view(1.5, 0.3, 0.3, 540),
       moves: "goes-dark",
-      tells: "The power is out. A candle burns on the long table, between the bowl and the bottle.",
+      tells: "The power is out. A candle burns on the long table, between the bowl and the glass.",
     },
   "Somebody is on the phone in the dark. You catch a few words.": {
     view: view(1.9, 0.32, 0.38, 300),
@@ -180,7 +181,7 @@ export const directions: Readonly<Record<string, Direction>> = {
   "It was the one who never says a word.": envelope(),
   "And you told him everything all the same.": envelope(),
 
-  "She pulls out a stool for you.": { view: view(1.7, 0.8, 0.5) },
+  "She pulls out a stool for you.": { view: view(1.7, 0.8, 0.72) },
   "She holds the ladle already.": { view: pan() },
   "But nobody is allowed to know.": { place: "dinner", view: view(1.25, 0.7, 0.5) },
 };
@@ -198,15 +199,15 @@ function pan(): PlaceView {
 }
 
 function map(): PlaceView {
-  return view(1.9, 0.58, 0.42);
+  return view(1.9, 0.6, 0.42);
 }
 
 function atTheCorner(): PlaceView {
-  return view(1.35, 0.74, 0.36);
+  return view(1.35, 0.68, 0.4);
 }
 
 function soup(height?: number): PlaceView {
-  return view(2.3, 0.25, 0.42, height);
+  return view(2.3, 0.26, 0.48, height);
 }
 
 function nextTable(): PlaceView {
@@ -214,11 +215,11 @@ function nextTable(): PlaceView {
 }
 
 function curry(): PlaceView {
-  return view(1.7, 0.52, 0.42);
+  return view(1.7, 0.54, 0.56);
 }
 
 function beam(): PlaceView {
-  return view(2, 0.1, 0.2);
+  return view(2, 0.1, 0.7);
 }
 
 function envelope(): Direction {

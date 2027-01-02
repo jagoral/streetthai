@@ -11,12 +11,12 @@ const drawings = await allDrawings();
 
 test("there is a drawing of every picture in each of its formats", () => {
   expect(countsByGroup(drawings.filter(({ over }) => over === undefined))).toEqual({
-    ploy: 3 * 2 + 2,
-    stall: 4 * 2 + 1,
-    ride: 4 * 2,
-    home: 4 * 2,
-    visits: 3 * 2,
-    trips: 3 * 2 + 1,
+    ploy: 5,
+    stall: 5,
+    ride: 4,
+    home: 4,
+    visits: 3,
+    trips: 4,
     profiles: 10 * 2,
     food: 9 * 2,
     days: 50 * 2,
@@ -104,10 +104,10 @@ test("shapes of both themes stand once, a colour that changes is a pair, and the
   );
 });
 
-test("a drawing that goes on outside of its box still does so in its file, as every day and every dish does", async () => {
+test("a drawing that goes on outside of its box still does so in its file, as every scene, day and dish does", async () => {
   const files = await appFiles();
   const closed = drawings
-    .filter(({ name }) => /^(?:days|food)\//.test(name))
+    .filter(({ name }) => /^(?:days|food|ploy|stall|ride|home|visits|trips)\//.test(name))
     .filter(({ file }) => files.get(`${file}.svg`)?.includes(' overflow="visible">') !== true);
   expect(closed.map(({ file }) => file)).toEqual([]);
 });

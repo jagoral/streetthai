@@ -174,7 +174,10 @@ export const motorbike = (k) =>
   ) +
   P(red2, "M30-54L24-54C22-34 16-16 4-14H-22C-26-14-26-20-22-20H4C12-24 16-38 18-54Z") +
   P(red, "M22-30C36-36 50-30 54-18L48-18C44-26 32-28 24-24Z") +
-  P(navy, "M-46-45C-46-50-40-51-34-50L-8-46C-4-45-4-40-8-40C-20-44-34-46-46-45Z");
+  P(
+    k.isLight ? navy : k.tyre,
+    "M-46-45C-46-50-40-51-34-50L-8-46C-4-45-4-40-8-40C-20-44-34-46-46-45Z",
+  );
 /** The head of the tortoise with its helmet, when it rides. */
 export const riderHead =
   L("#c9c27a", 15, "M-26 24C-12 24-12 12-4 6") +
@@ -196,6 +199,129 @@ export const box = (width, height) =>
   ) +
   R(cream2, -3, -height, 6, height * 0.45) +
   R("#ffffff", -width / 2 + 3, -8, 8, 5, 1);
+
+/** A part that the story may move. Its own 0,0 is where it stands or turns, and the group around it holds its place. */
+export const part = (name, x, y, s, drawing, turn = 0) =>
+  at(x, y, s, `<g data-part="${name}">${drawing}</g>`, turn);
+/** A board from `x` to `right` with its darker edge. Things stand on `top`. */
+export const board = (x, right, top, front = wood, edge = wood2) =>
+  R(front, x, top, right - x, 6, 2) + R(edge, x, top + 4, right - x, 3, 1.5);
+export const legs = (x, right, top, floor, colour = wood2) =>
+  R(colour, x, top, 5, floor - top, 1) + R(colour, right - 5, top, 5, floor - top, 1);
+/** The blue plastic stool. It stands on 0,0, 30 wide, and its seat is at -22. */
+export const stool = (front = "#4a8fd0", back = "#2f6fb0") =>
+  L(back, 5, "M-13-2L-10-18M13-2L10-18") + R(front, -15, -22, 30, 6, 3) + L(back, 3.4, "M-11-9H11");
+export const drop = P("#5fb0e5", "M0-8C5-2 5 4 0 4S-5-2 0-8Z");
+export const bucket = (front = red, back = red2) =>
+  P("#a9d9ea", "M-15-24H15L14-19H-14Z") +
+  P(front, "M-16-22H16L12 0H-12Z") +
+  P(back, "M7-22H16L12 0H4Q8-10 7-22Z") +
+  R(back, -17.5, -25, 35, 4.5, 2.2);
+/** A plate from the side with something on it. It stands on 0,0, 44 wide. */
+export const plate = (food = "") =>
+  food + P("#ffffff", "M-22-5H22L14 0H-14Z") + P("#ccd6e6", "M9-5H22L14 0H5Z");
+/** A mound on a plate: rice, or what was cooked. */
+export const mound = (front, back) =>
+  P(front, "M-16-5C-16-20 16-20 16-5Z") +
+  P(back, "M6-15.300C12-14 16-10 16-5H8C9-9 8-12 6-15.300Z");
+export const egg =
+  P("#ffffff", "M-12-14C-13-19-5-21 0-20C6-22 14-18 12-14C9-10-8-10-12-14Z") +
+  E(yellow, 0, -17, 4.5, 3);
+export const chili = (turn, x = 0, y = 0) =>
+  at(
+    x,
+    y,
+    1,
+    P(red, "M-9-2C-4-5 5-4 11 3C3 4-6 3-9 1Z") + L("#6b8a3e", 2.2, "M-9-.500L-13-2"),
+    turn,
+  );
+/** A glass with a straw. It stands on 0,0, 18 wide and 40 high. */
+export const glass = (drink, straw, flower = "") =>
+  L(straw, 2.8, "M2-20L6-41") +
+  P("#eef3fa", "M-9-30H9L7 0H-7Z") +
+  P(drink, "M-8.400-22H8.400L7 0H-7Z") +
+  R("#ffffff", -5, -25, 5, 5, 1) +
+  flower;
+/** A glove without the plaster, for the other hand of Golf. It stands on its laced cuff, 40 wide. */
+export const otherGlove =
+  P(red, "M-10-10C-15-22-14-42 4-43C19-43 22-26 14-10Z") +
+  P(red2, "M10-42C20-38 21-25 14-10H4C11-20 14-32 10-42Z") +
+  P(red2, "M-9-13C-12-15-13-19-12-23L-5-20C-5-17-6-14-9-13Z") +
+  P(red, "M-8-13C-20-13-23-22-20-29C-18-34-10-33-10-26C-10-22-6-22-5-19C-4-15-5-13-8-13Z") +
+  R(paper, -11, -12, 26, 12, 2.5) +
+  L(steel2, 1.6, "M-2-10L6-2M6-10L-2-2");
+/** The glove of Golf with his plaster. */
+export const glove =
+  otherGlove +
+  at(3, -33, 1, R("#f6d3a8", -6, -2.2, 12, 4.4, 2.2) + R("#dba777", -2, -2.2, 4, 4.4), -24);
+/** A car from the side, its nose to the right. Its wheels stand on 2, 62 wide. */
+export const car = (k, front, back) =>
+  P(front, "M-20-15C-16-27-10-29-4-29H8C15-29 19-23 23-15Z") +
+  P(k.pane, "M-14-16C-11-24-9-25-3-25H0V-16ZM4-25H8C12-25 15-21 17-16H4Z") +
+  R(front, -31, -17, 62, 13, 4) +
+  R(back, -31, -10, 62, 6, 3) +
+  R(yellow, 27, -14, 4, 4, 1) +
+  wheel(k, -18, -4, 6) +
+  wheel(k, 18, -4, 6);
+/** A small fan that stands on 0,0, 28 wide and 46 high. */
+export const fan = (front, back) =>
+  R(back, -1.8, -20, 3.6, 18) +
+  R(back, -9, -3.5, 18, 3.5, 1.7) +
+  C(front, 0, -32, 14) +
+  C("#ffffff", 0, -32, 11) +
+  part(
+    "blades",
+    0,
+    -32,
+    1,
+    P(
+      front,
+      "M0 0C-7-3-8-9-2-10C3-9 2-3 0 0ZM0 0C6-4 11-1 9 4C6 7 2 3 0 0ZM0 0C1 7-4 11-8 7C-8 2-3 1 0 0Z",
+    ) + C(back, 0, 0, 2.6),
+  );
+/** A closed umbrella that hangs by its handle from 0,0, 50 long. */
+export const shutUmbrella = (front, back) =>
+  L(wood2, 2.6, "M0 12V3C0-3 8-3 8 3") +
+  P(front, "M-1.500 10H1.500L6 38L0 50L-6 38Z") +
+  P(back, "M0 10H1.500L6 38L0 50Z") +
+  R(cream, -5, 27, 10, 3.5, 1);
+export const pineapple =
+  P("#86b063", "M0-20C-8-21-10-26-10-30L-4-27L0-33L4-27L10-30C10-26 8-21 0-20Z") +
+  E(yellow, 0, -10, 9, 10.5) +
+  L("#c98a2e", 1.7, "M-6.500-17L6.500-4M-6.500-4L6.500-17");
+/** The brown box with its string. It stands on 0,0, 30 wide. */
+export const parcel = (more = "") =>
+  R(brown, -15, -21, 30, 21, 1.5) +
+  P(brown2, "M7-21H13.500Q15-21 15-19.500V-1.500Q15 0 13.500 0H7Z") +
+  L(cream, 2, "M-15-11H15M-2-21V0") +
+  L(cream, 2, "M-2-21C-9-28-12-22-2-21C8-28 10-22-2-21") +
+  more;
+export const slippers = (front) =>
+  [-5, 5]
+    .map((x) => E(front, x, 0, 4, 6) + L(cream, 1.5, `M${x - 2.3}-.500L${x}-3.500L${x + 2.3}-.500`))
+    .join("");
+/** The bike basket. Its rim is 0,0 and it is 28 wide. What lies in it is drawn before it. */
+export const basket = (k) =>
+  P(k.tyre, "M-14 0H14L10 18H-10Z") +
+  L(steel2, 1.6, "M-12 6H12M-11 12H11M-5 1V17M5 1V17") +
+  R(k.tyre, -15.5, -2, 31, 4, 2);
+/** A helmet that lies on something and looks to the left. It lies on 0,0, 38 wide. */
+export const lyingHelmet = (front = yellow, back = yellow2) =>
+  P(front, "M-18-12C-20-29-9-37 2-37C15-37 20-27 20-13C20-4 17 0 12 0H-9C-15 0-17-4-18-12Z") +
+  P(back, "M4-37C15-36 20-27 20-13C20-4 17 0 12 0H2C12-5 14-27 4-37Z") +
+  P(navy, "M-18-26H-4C2-26 4-22 4-17C4-12 1-8-4-8H-16.500C-19.500-13-19.500-21-18-26Z") +
+  P("#8ec4da", "M-17-23H-5C-1-23 1-20.500 1-17S-1-11-5-11H-16C-18-15-18-19-17-23Z") +
+  P("#ffffff", "M-13-23H-9L-12-11H-15.500Z");
+/** Soup from the side: a little of it stands over the rim. */
+export const soup =
+  P("#e8925a", "M-10-9C-8-12.500 8-12.500 10-9Z") +
+  P(coral, "M-6-10C-7-15-1-16 0-12L-2-11C-3-13-4-12-4-10Z") +
+  P("#7f9d42", "M2-10.500C2-14 6-15 8-13C7-11 5-10 2-10.500Z") +
+  bowl(pink, "#e8925a").slice(bowl(pink, "#e8925a").indexOf("/>") + 2);
+export const lampOf = (k) =>
+  R(k.isLight ? navy : "#587093", -1.5, -100, 3, 102) +
+  P(yellow, "M-7 11H7C7 16-7 16-7 11Z") +
+  P(k.isLight ? navy : "#587093", "M-15 11C-15 1-8-3 0-3S15 1 15 11Z");
 
 /** A yellow, a green or a brown of the cast that looks like the colour of a tone in one theme is a little different there. */
 const unlikeTones = {

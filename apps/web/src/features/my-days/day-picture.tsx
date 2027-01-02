@@ -58,13 +58,13 @@ function drawingOf(name: string): DrawnPicture | undefined {
   return {
     href: `${formats?.[format]}#picture`,
     box: `0 0 ${width} ${height}`,
-    goesOn: format !== "wide",
+    goesOn: true,
   };
 }
 
 type Format = keyof typeof streetPictureSizes;
 
-const formatsInOrder = ["small-72", "food-104", "wide"] as const satisfies readonly Format[];
+const formatsInOrder = ["small-72", "food-104", "tile"] as const satisfies readonly Format[];
 
 const streetPictures: ReadonlyMap<string, Partial<Record<Format, string>>> = new Map(
   Object.entries(streetPictureFiles),

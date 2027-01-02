@@ -71,7 +71,6 @@ const files: {
 
 const corners = {
   tile: "rounded-[20px]",
-  wide: "rounded-[26px]",
   "round-56": "rounded-full",
   "round-40": "rounded-full",
   "food-104": "rounded-[22px]",

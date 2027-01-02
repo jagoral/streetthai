@@ -10,16 +10,15 @@ import {
   coral,
   coral2,
   cream,
+  glove,
   ground,
   inTheme,
   inksOf,
   navy,
   navy2,
-  paper,
   pink,
   pink2,
   red,
-  red2,
   steel,
   steel2,
   umbrella,
@@ -29,15 +28,6 @@ import {
   yellow2,
 } from "./one-hand.js";
 
-/** One boxing glove that stands on its laced cuff, 40 wide. The middle of its foot is 0,0. */
-const glove =
-  P(red, "M-10-10C-15-22-14-42 4-43C19-43 22-26 14-10Z") +
-  P(red2, "M10-42C20-38 21-25 14-10H4C11-20 14-32 10-42Z") +
-  P(red2, "M-9-13C-12-15-13-19-12-23L-5-20C-5-17-6-14-9-13Z") +
-  P(red, "M-8-13C-20-13-23-22-20-29C-18-34-10-33-10-26C-10-22-6-22-5-19C-4-15-5-13-8-13Z") +
-  R(paper, -11, -12, 26, 12, 2.5) +
-  L(steel2, 1.6, "M-2-10L6-2M6-10L-2-2") +
-  at(3, -33, 1, R("#f6d3a8", -6, -2.2, 12, 4.4, 2.2) + R("#dba777", -2, -2.2, 4, 4.4), -24);
 const leaf = (x, y, turn, s = 1) =>
   at(
     x,
